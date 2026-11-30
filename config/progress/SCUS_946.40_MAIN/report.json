@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 0.18690644,
+    "fuzzy_match_percent": 0.20866686,
     "total_code": "1029392",
-    "matched_code": "1924",
-    "matched_code_percent": 0.18690644,
+    "matched_code": "2148",
+    "matched_code_percent": 0.20866688,
     "matched_data_percent": 100.0,
-    "total_functions": 1915,
-    "matched_functions": 31,
-    "matched_functions_percent": 1.618799,
+    "total_functions": 1916,
+    "matched_functions": 34,
+    "matched_functions_percent": 1.7745303,
     "complete_data_percent": 100.0,
-    "total_units": 60
+    "total_units": 64
   },
   "units": [
     {
@@ -3365,16 +3365,16 @@
     {
       "name": "core/unrecovered_80036B14",
       "measures": {
-        "total_code": "53880",
+        "total_code": "49856",
         "matched_data_percent": 100.0,
-        "total_functions": 82,
+        "total_functions": 70,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "53880",
+          "size": "49856",
           "metadata": {}
         }
       ],
@@ -3798,78 +3798,197 @@
           "size": "76",
           "metadata": {},
           "address": "49780"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md"
+      }
+    },
+    {
+      "name": "core/BFSet",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "60",
+        "matched_code": "60",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_80042DD4",
+          "name": ".text",
           "size": "60",
-          "metadata": {},
-          "address": "49856"
-        },
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
-          "name": "sub_80042E10",
+          "name": "BFSet",
+          "size": "60",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/bitfield_set.c"
+      }
+    },
+    {
+      "name": "core/BFCompEQ",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "88",
+        "matched_code": "88",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
           "size": "88",
-          "metadata": {},
-          "address": "49916"
-        },
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
-          "name": "sub_80042E68",
-          "size": "1204",
+          "name": "BFCompEQ",
+          "size": "88",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "50004"
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/bitfield_comp_eq.c"
+      }
+    },
+    {
+      "name": "core/BFCompNZ",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "76",
+        "matched_code": "76",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "76",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "BFCompNZ",
+          "size": "76",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/bitfield_comp_nz.c"
+      }
+    },
+    {
+      "name": "core/unrecovered_80042EB4",
+      "measures": {
+        "total_code": "3800",
+        "matched_data_percent": 100.0,
+        "total_functions": 10,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "3800",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "sub_80042EB4",
+          "size": "1128",
+          "metadata": {},
+          "address": "0"
         },
         {
           "name": "sub_8004331C",
           "size": "148",
           "metadata": {},
-          "address": "51208"
+          "address": "1128"
         },
         {
           "name": "sub_800433B0",
           "size": "172",
           "metadata": {},
-          "address": "51356"
+          "address": "1276"
         },
         {
           "name": "sub_8004345C",
           "size": "248",
           "metadata": {},
-          "address": "51528"
+          "address": "1448"
         },
         {
           "name": "sub_80043554",
           "size": "632",
           "metadata": {},
-          "address": "51776"
+          "address": "1696"
         },
         {
           "name": "sub_800437CC",
           "size": "192",
           "metadata": {},
-          "address": "52408"
+          "address": "2328"
         },
         {
           "name": "sub_8004388C",
           "size": "332",
           "metadata": {},
-          "address": "52600"
+          "address": "2520"
         },
         {
           "name": "sub_800439D8",
           "size": "268",
           "metadata": {},
-          "address": "52932"
+          "address": "2852"
         },
         {
           "name": "sub_80043AE4",
           "size": "156",
           "metadata": {},
-          "address": "53200"
+          "address": "3120"
         },
         {
           "name": "sub_80043B80",
           "size": "524",
           "metadata": {},
-          "address": "53356"
+          "address": "3276"
         }
       ],
       "metadata": {

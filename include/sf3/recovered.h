@@ -49,6 +49,7 @@ typedef struct SfListNode {
     SfAddress next;
 } SfListNode;
 
+
 typedef struct SfCollisionBoxOwner12 {
     uint32_t opaque_00[2];
     uint32_t pointer_08;
@@ -154,6 +155,9 @@ void npcForcePath(uint8_t *npc, uint8_t path);
 uint32_t WeaponNumAvailable(const uint8_t *owner);
 uint32_t iBonesModGetSkeletonState(uint8_t a0, uint8_t a1, uint8_t a2,
                                    uint8_t a3, uint8_t a4, uint8_t a5);
+void BFSet(uint32_t *destination, const uint32_t *source, int32_t bit);
+uint32_t BFCompNZ(const uint32_t *left, const uint32_t *right, int32_t bit);
+uint32_t BFCompEQ(const uint32_t *left, const uint32_t *right, int32_t bit);
 uint32_t AddFaceToFaceList(uint8_t *object, uint32_t *node);
 SfAddress EGSListFind(const SfAddress *head, const SfListNode *wanted_node,
                       uint32_t value);
