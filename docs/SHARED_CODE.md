@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **43 exact shared functions, 2,868 code bytes**:
-nine source adaptations from SF1, sixteen from SF2, and eighteen new C reconstructions
+The SF3 retail build now has **44 exact shared functions, 2,944 code bytes**:
+nine source adaptations from SF1, sixteen from SF2, and nineteen new C reconstructions
 guided by the SF2 prototype map. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -65,7 +65,7 @@ matching `iDamageGetDir` body.
 | **SF2-sourced subtotal** | | | | **1,040** |
 | **Subtotal from sibling C** | | | | **1,692** |
 
-The SF2 prototype map names eighteen further routines whose complete instruction
+The SF2 prototype map names nineteen further routines whose complete instruction
 sequences match uniquely in all five supplied SF3 builds. Their C was
 reconstructed in this project and compiled byte for byte against SF3 retail.
 `EGSListFind` also appears in SF1 retail, but its SF1 version returns a Boolean;
@@ -91,7 +91,8 @@ the SF3 code returns the matching node address.
 | `EGSDisplayFlashlightInit` | `0x800175C4` | `0x80017A80` | 84 |
 | `GetTPage` | `0x800EE428` | `0x800F75D0` | 60 |
 | `snd_ToneOwnerProc` | `0x800F433C` | `0x800FCB1C` | 48 |
-| **Grand total** | | | **2,868** |
+| `TextSpriteInitialize` | `0x800A08B4` | `0x800A86B4` | 76 |
+| **Grand total** | | | **2,944** |
 
 The collision-center C marks one read of the output Y word volatile to retain
 the reload present in retail MIPS. This models an observed access; it does not
@@ -99,14 +100,16 @@ establish that the original field or pointer was declared volatile.
 
 `config/shared_functions.json` records the full SF3 retail fingerprints and
 corresponding addresses in the August prototype, October review prototype,
-and both demos. All forty-three code spans have identical bytes in those five SF3
+and both demos. All forty-four code spans have identical bytes in those five SF3
 executables. The addresses differ by build and should never be mixed.
 The SF2 map assigns 64 bytes to `GetTPage`; its final four bytes are an
 alignment `nop` after the return delay slot. The 60-byte C function matches
 the executable body, and the padding is excluded from the matched count.
+`TextSpriteInitialize` reserves eight stack bytes in retail. Its volatile
+local reproduces that frame size; the original local declaration is unknown.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk`, maspsx, and GNU MIPS
-binutils to the forty-three exact SF3 retail function bodies. `SpriteSetMultiXY`
+binutils to the forty-four exact SF3 retail function bodies. `SpriteSetMultiXY`
 requires the pinned `gcc-2.7.2-psx` variant and `--expand-div`; these settings
 are recorded per function. Reproduce locally with
 the supplied retail executable:
@@ -126,7 +129,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 2,868 exact bytes, 2,816 lie in the main code scope
+module ownership. Of the 2,944 exact bytes, 2,892 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
