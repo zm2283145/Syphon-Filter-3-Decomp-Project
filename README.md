@@ -1,0 +1,51 @@
+# Syphon Filter 3 Decomp Project
+
+Early research toward a Syphon Filter 3 PlayStation decompilation. This initial
+repository records disc triage and tests how the existing Syphon Filter 1 and 2
+decompilation research can identify Syphon Filter 3 code. It does not yet contain
+reconstructed Syphon Filter 3 source or a matching build.
+
+## Initial findings
+
+- The supplied August 2001 PAL prototype contains 30 distinct project source
+  path strings in its main executable. These are useful for identifying original
+  modules, but are not source files or a function symbol table.
+- No named `.MAP` or `.SYM` file was found on either supplied SF3 prototype disc.
+  The disc and raw-image scans found no obvious embedded ELF or debug section.
+- Exact code intervals from named SF1 and SF2 prototype linker maps occur in all
+  three SF3 executables. The SF2 map offers more initial matches than the SF1 map.
+- The October review prototype is much closer to USA retail than the August
+  prototype in executable size; all three require separate analysis.
+
+See [the initial investigation](docs/INITIAL_FINDINGS.md) for input hashes,
+methods, counts, examples, and limits.
+
+## Reproduce the local research
+
+Python 3 and the standard library are sufficient. Supply your own extracted
+BIN/CUE images and run `tools/inspect_psx_disc.py` on each BIN:
+
+```sh
+python tools/inspect_psx_disc.py "path/to/Syphon Filter 3 (USA).bin" --out analysis/retail
+python tools/inspect_psx_disc.py "path/to/August prototype.bin" --out analysis/august
+python tools/inspect_psx_disc.py "path/to/October prototype.bin" --out analysis/october
+```
+
+To compare named code from an SF1 or SF2 prototype map with an extracted SF3
+PS-X executable:
+
+```sh
+python tools/compare_mapped_code.py \
+  --map "path/to/SYPHON.MAP" \
+  --source-exe "path/to/SF2-prototype-executable" \
+  --target-exe "analysis/retail/extracted/SCUS_946.40"
+```
+
+The disc inspection tool is carried over from the sibling SF1 research project.
+The comparison tool and this report are specific to the SF3 start.
+
+## Repository policy
+
+Disc images, game executables, assets, original maps, and generated analysis
+stay local. The root `.gitignore` permits only authored documentation and tools.
+Do not force-add game data.
