@@ -6,7 +6,7 @@ covering core code in the USA retail `SCUS_946.40` executable. Overlays and
 data are outside this initial version. The executable's SHA-256 is recorded
 in `config/bytematch.json`.
 
-Nine shared C routines now compile to 652 exact SF3 retail bytes and are
+Twelve shared C routines now compile to 756 exact SF3 retail bytes and are
 rechecked in CI. There is still no full main-code scope or objdiff report.
 Other SF1 and SF2 code intervals found in SF3 remain research leads and must
 not be reported as decompilation progress.
@@ -14,7 +14,7 @@ not be reported as decompilation progress.
 ## CI behavior
 
 On pushes and pull requests, `.github/workflows/bytematch.yml` rebuilds the
-nine shared functions and runs `python tools/bytematch.py --ci`. It checks for
+twelve shared functions and runs `python tools/bytematch.py --ci`. It checks for
 a staged, genuine objdiff
 `report.json` and matching provenance. While no report exists, the check
 succeeds with `ready=false` and uploads nothing. When a validated report

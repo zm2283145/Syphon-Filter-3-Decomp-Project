@@ -23,7 +23,7 @@ assertion or diagnostic references; they are not function symbols.
 
 Searching each demo executable for full named SF2 prototype code intervals
 of 32 to 2,048 bytes found 143 exact candidates in the NTSC-U demo and 140
-in the PAL-S demo. All nine currently reconstructed SF3 routines match the
+in the PAL-S demo. All twelve currently reconstructed SF3 routines match the
 two demos byte for byte at their build-specific addresses, recorded in
 `config/shared_functions.json`. These counts include SDK code and aliases
 and do not measure game-wide shared code or decompilation completion.

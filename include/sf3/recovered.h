@@ -53,6 +53,30 @@ typedef struct SfCollisionBoxFlags12 {
     uint8_t flags_0b;
 } SfCollisionBoxFlags12;
 
+typedef struct SfNpcSlot {
+    uint8_t unknown_00[0x0c];
+    uint32_t word_0c;
+    uint8_t unknown_10[4];
+    uint32_t word_14;
+    uint8_t unknown_18[4];
+    SfAddress flags_owner_1c;
+} SfNpcSlot;
+
+typedef struct SfNpcFlags {
+    uint8_t unknown_00[0x0c];
+    uint32_t flags_0c;
+} SfNpcFlags;
+
+typedef struct SfCollisionGobj {
+    uint8_t unknown_00[0x0c];
+    SfAddress collision_0c;
+} SfCollisionGobj;
+
+typedef struct SfCollisionModeRoot {
+    uint8_t unknown_00[0x160];
+    SfAddress mode_pointer_160;
+} SfCollisionModeRoot;
+
 typedef union SfMultiRecord44 {
     uint32_t word[11];
     struct { uint32_t opaque_00; int16_t x,y; uint32_t opaque_08[8],link; } field;
@@ -90,6 +114,10 @@ _Static_assert(offsetof(SfCollisionBoxOwner12, pointer_08) == 8, "collision poin
 _Static_assert(offsetof(SfCollisionBoxFlags12, flags_0b) == 11, "collision flags offset");
 _Static_assert(sizeof(SfMultiRecord44) == 44, "multi sprite record size");
 _Static_assert(sizeof(SfSpriteMulti) == 12, "multi sprite header size");
+_Static_assert(offsetof(SfNpcSlot, flags_owner_1c) == 0x1c, "NPC flags owner offset");
+_Static_assert(offsetof(SfNpcFlags, flags_0c) == 0x0c, "NPC flags offset");
+_Static_assert(offsetof(SfCollisionGobj, collision_0c) == 0x0c, "collision root offset");
+_Static_assert(offsetof(SfCollisionModeRoot, mode_pointer_160) == 0x160, "collision mode offset");
 #endif
 
 int32_t EGSAnimGetBox(const SfAnim *animation, uint32_t reserved, SfBounds *output);
@@ -104,5 +132,8 @@ int32_t CobjRemoveCollisionBoxGobj(SfCollisionBoxOwner12 *owner);
 void SpriteSetMultiXY(SfSpriteMulti *multi, int32_t x, int32_t y);
 int32_t EGSMathINT_Solve2LinearEquationsIn2Unknowns(const int32_t *input,
                                                     uint32_t *output);
+uint32_t ObjectHelicopterPartsCheck(uint32_t unused, int32_t part);
+void NPCUninitSlot(SfNpcSlot *slot);
+uint32_t CollisionGobjSetMode(const SfCollisionGobj *gobj, const uint8_t *mode);
 
 #endif
