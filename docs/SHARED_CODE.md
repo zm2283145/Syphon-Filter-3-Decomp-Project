@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **45 exact shared functions, 3,044 code bytes**:
-nine source adaptations from SF1, sixteen from SF2, and twenty new C reconstructions
+The SF3 retail build now has **47 exact shared functions, 3,324 code bytes**:
+nine source adaptations from SF1, sixteen from SF2, and twenty-two new C reconstructions
 guided by the SF2 prototype map. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -65,8 +65,8 @@ matching `iDamageGetDir` body.
 | **SF2-sourced subtotal** | | | | **1,040** |
 | **Subtotal from sibling C** | | | | **1,692** |
 
-The SF2 prototype map names twenty further routines whose complete instruction
-sequences match uniquely in all five supplied SF3 builds. Their C was
+The SF2 prototype map names twenty-two further routines whose complete instruction
+sequences match in all five supplied SF3 builds. Their C was
 reconstructed in this project and compiled byte for byte against SF3 retail.
 `EGSListFind` also appears in SF1 retail, but its SF1 version returns a Boolean;
 the SF3 code returns the matching node address.
@@ -93,7 +93,9 @@ the SF3 code returns the matching node address.
 | `snd_ToneOwnerProc` | `0x800F433C` | `0x800FCB1C` | 48 |
 | `TextSpriteInitialize` | `0x800A08B4` | `0x800A86B4` | 76 |
 | `ShadowCalculateProjectionMatrixTranslation` | `0x800AA664` | `0x800B2488` | 100 |
-| **Grand total** | | | **3,044** |
+| `GetFuzzyDistancePoint2Point` | `0x80096F4C` | `0x8009E8D0` | 140 |
+| `GameSysFuzzyDistPt2Pt` | `0x8009CB44` | `0x800A45E0` | 140 |
+| **Grand total** | | | **3,324** |
 
 The collision-center C marks one read of the output Y word volatile to retain
 the reload present in retail MIPS. This models an observed access; it does not
@@ -101,8 +103,11 @@ establish that the original field or pointer was declared volatile.
 
 `config/shared_functions.json` records the full SF3 retail fingerprints and
 corresponding addresses in the August prototype, October review prototype,
-and both demos. All forty-five code spans have identical bytes in those five SF3
+and both demos. All forty-seven code spans have identical bytes in those five SF3
 executables. The addresses differ by build and should never be mixed.
+The two fuzzy distance functions have identical 140-byte bodies in each build.
+Their separate names are inferred from the order of neighboring named
+functions in the SF2 prototype map, not distinguishable from their bytes alone.
 The SF2 map assigns 64 bytes to `GetTPage`; its final four bytes are an
 alignment `nop` after the return delay slot. The 60-byte C function matches
 the executable body, and the padding is excluded from the matched count.
@@ -112,9 +117,11 @@ SF2 commit `c2b6309cdc2f80070f41f1fb126320b9f5e11480` independently
 rebuilt `EGSDisplayHAGetHipMotionArray`,
 `iFaceCollisionClearOutTempProximityBits`, `snd_ToneOwnerProc`, and
 `TextSpriteInitialize` as exact SF2 retail matches from the SF3 C.
+SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
+`ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk`, maspsx, and GNU MIPS
-binutils to the forty-five exact SF3 retail function bodies. `SpriteSetMultiXY`
+binutils to the forty-seven exact SF3 retail function bodies. `SpriteSetMultiXY`
 requires the pinned `gcc-2.7.2-psx` variant and `--expand-div`; these settings
 are recorded per function. Reproduce locally with
 the supplied retail executable:
@@ -134,7 +141,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 3,044 exact bytes, 2,992 lie in the main code scope
+module ownership. Of the 3,324 exact bytes, 3,272 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
