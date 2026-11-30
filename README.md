@@ -4,8 +4,8 @@
 
 Early research toward a Syphon Filter 3 PlayStation decompilation. This
 repository records disc triage and uses the existing Syphon Filter 1 and 2
-research to identify Syphon Filter 3 code. Its first eight reconstructed C
-routines compile to **504 exact bytes** in the USA retail executable. This is
+research to identify Syphon Filter 3 code. Its first nine reconstructed C
+routines compile to **652 exact bytes** in the USA retail executable. This is
 an incremental matching build, not a bootable game or a completion percentage.
 
 ## Initial findings
@@ -26,7 +26,7 @@ The [demo investigation](docs/DEMOS.md) covers the two supplied playable demos.
 
 ## First matching C
 
-The [shared-code report](docs/SHARED_CODE.md) lists eight routines, addresses,
+The [shared-code report](docs/SHARED_CODE.md) lists nine routines, addresses,
 source provenance, and byte-match evidence across SF1, SF2, and SF3. The
 recovered C is under `src/recovered/`, with bounded structure views under
 `include/sf3/`. Function names come from the earlier prototype maps; local
@@ -40,7 +40,7 @@ python tools/match_shared.py --verify --target-exe analysis/retail/extracted/SCU
 ```
 
 Without a local game executable, `python tools/match_shared.py --verify`
-rebuilds and checks all eight functions against the committed retail code hashes.
+rebuilds and checks all nine functions against the committed retail code hashes.
 Toolchain downloads and build output stay under ignored `local/`.
 
 ## ByteMatch tracker
@@ -77,7 +77,7 @@ python tools/compare_mapped_code.py \
 The disc inspection tool is carried over from the sibling SF1 research project.
 The ByteMatch report gate is adapted from the sibling SF2 project. The code
 comparison tool and initial report are specific to the SF3 start. The first
-eight C bodies and PS1 build support are adapted from the current SF1 decomp;
+nine C bodies and PS1 build support are adapted from the current SF1 decomp;
 their exact source commit is recorded in `config/shared_functions.json`.
 
 ## Repository policy

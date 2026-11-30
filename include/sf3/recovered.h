@@ -4,7 +4,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-/* Bounded field views for the eight confirmed shared routines. Field and local
+/* Bounded field views for the confirmed shared routines. Field and local
  * names are authored descriptions; the original source names are unknown. */
 typedef uint32_t SfAddress;
 
@@ -76,6 +76,11 @@ typedef uint32_t SfMultiDelta;
 
 #define SF_COBJ_FLAGS(owner) ((SfCollisionBoxFlags12 *)(uintptr_t)((owner)->pointer_08))
 
+typedef signed long long SfLinearWide;
+#define SF_LINEAR_PRODUCT(a,b) ((uint32_t)((SfLinearWide)(a)*(SfLinearWide)(b)))
+#define SF_LINEAR_READ(p,i) ((p)[i])
+#define SF_LINEAR_WRITE(p,i,v) ((p)[i]=(v))
+
 #ifndef SF_PS1_MATCHING
 _Static_assert(offsetof(SfAnim, bounds) == 0x10, "animation bounds offset");
 _Static_assert(offsetof(SfFrame, node) == 0x20, "frame node offset");
@@ -97,5 +102,7 @@ int32_t CobjAddCollisionBoxGobj(SfCollisionBoxOwner12 *owner, uint32_t unused_1,
                                 uint8_t enable_bit_2);
 int32_t CobjRemoveCollisionBoxGobj(SfCollisionBoxOwner12 *owner);
 void SpriteSetMultiXY(SfSpriteMulti *multi, int32_t x, int32_t y);
+int32_t EGSMathINT_Solve2LinearEquationsIn2Unknowns(const int32_t *input,
+                                                    uint32_t *output);
 
 #endif

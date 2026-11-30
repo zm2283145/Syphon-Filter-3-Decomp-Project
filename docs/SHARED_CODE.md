@@ -1,11 +1,11 @@
 # First shared-engine C reconstructions
 
-Eight authored C routines from the [SF1 decomp](https://github.com/zm2283145/Syphon-Filter-Decompilation)
-at commit `da72bdd0ace557194f1e3efb9270959c65c21df7` were adapted into
+Nine authored C routines from the [SF1 decomp](https://github.com/zm2283145/Syphon-Filter-Decompilation)
+at commit `179a45a02017f904ae8ce159f1c681fe4226aa0a` were adapted into
 `src/recovered/`. SF1's PS1 build ledger marks those routines as exact
 against SF1 retail. Their SF1 retail instruction bytes are also identical
 to the corresponding SF3 USA retail bytes. The SF2 prototype `SYPHON.MAP`
-also identifies seven of these as exact full intervals at separate addresses.
+also identifies eight of these as exact full intervals at separate addresses.
 `EGSFrameLinkParent` was located by a unique full-function byte search from
 SF1 retail; SF2 map evidence is not claimed for that routine.
 The SF2 research snapshot is commit `ea14079520194a7a380f1515d25896d90118b8d1`;
@@ -18,19 +18,20 @@ shared-function manifest.
 | `EGSFrameLinkParent` | `0x800CBF10` | — | `0x801BCBA8` | 52 |
 | `EGSHogGetBlockCount` | `0x800DFCD0` | `0x8002699C` | `0x800276B0` | 36 |
 | `EGSMath_VectorINTtoFIX` | `0x800D94C8` | `0x80022378` | `0x800230E4` | 56 |
+| `EGSMathINT_Solve2LinearEquationsIn2Unknowns` | `0x800DA52C` | `0x80022F40` | `0x80023CAC` | 148 |
 | `TextComputeChecksum` | `0x800865BC` | `0x800A26B4` | `0x800AA56C` | 48 |
 | `CobjAddCollisionBoxGobj` | `0x80073D88` | `0x800929EC` | `0x80099DC4` | 80 |
 | `CobjRemoveCollisionBoxGobj` | `0x80073DD8` | `0x80092A3C` | `0x80099E14` | 32 |
 | `SpriteSetMultiXY` | `0x800398A8` | `0x80054394` | `0x80057E04` | 120 |
-| **Total** | | | | **504** |
+| **Total** | | | | **652** |
 
 `config/shared_functions.json` records the full SF3 retail fingerprints and
 corresponding addresses in the August prototype, October review prototype,
-and both demos. All eight code spans have identical bytes in those five SF3
+and both demos. All nine code spans have identical bytes in those five SF3
 executables. The addresses differ by build and should never be mixed.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk`, maspsx, and GNU MIPS
-binutils to the eight exact SF3 retail function bodies. `SpriteSetMultiXY`
+binutils to the nine exact SF3 retail function bodies. `SpriteSetMultiXY`
 requires the pinned `gcc-2.7.2-psx` variant and `--expand-div`; these settings
 are recorded per function. Reproduce locally with
 the supplied retail executable:
@@ -50,7 +51,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. The 504 exact bytes are verified progress on these eight
+module ownership. The 652 exact bytes are verified progress on these nine
 routines, not a percentage of the full main program. The full code range and
 entry inventory still need to be established before an honest ByteMatch
 objdiff report can be published.

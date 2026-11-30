@@ -1,7 +1,7 @@
 {
   "version": "SCUS_946.40_MAIN",
   "target_executable_sha256": "b4b32cc92e6b8634762893b637bc9a471442edbeb7569afcfb18eafbe82b9460",
-  "sf1_source_commit": "da72bdd0ace557194f1e3efb9270959c65c21df7",
+  "sf1_source_commit": "179a45a02017f904ae8ce159f1c681fe4226aa0a",
   "sf2_research_commit": "ea14079520194a7a380f1515d25896d90118b8d1",
   "sf2_prototype_map_sha256": "04056fbe24873b48c76f36fe01d8868db7f57290b00a87d5cfb90ebadd2f50f0",
   "sf2_prototype_executable_sha256": "a6744fe05a9da32d508baf3b76324584c260cb0887bd97dd0db41fabdaebf269",
@@ -111,7 +111,9 @@
       "name": "SpriteSetMultiXY",
       "source_path": "src/recovered/multi_sprite.c",
       "compiler": "gcc-2.7.2-psx",
-      "assembler_flags": ["--expand-div"],
+      "assembler_flags": [
+        "--expand-div"
+      ],
       "address": "0x80057E04",
       "size": 120,
       "target_sha256": "ac06d75713e59b4e5a0e7740563b0e558b571c8cf9c2c75d1a887baf3740e5c6",
@@ -121,6 +123,24 @@
       "sf3_october_address": "0x80057ED4",
       "sf3_demo_ntsc_address": "0x80058840",
       "sf3_demo_pal_s_address": "0x80057684"
+    },
+    {
+      "name": "EGSMathINT_Solve2LinearEquationsIn2Unknowns",
+      "source_path": "src/recovered/integer_linear.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x80023CAC",
+      "size": 148,
+      "target_sha256": "261a1d1abe3c956a66732ab3ae8757f1d1d3e16b8fd2c63e6094d3747bff3854",
+      "sf1_retail_address": "0x800da52c",
+      "sf2_prototype_address": "0x80022F40",
+      "sf3_august_address": "0x800244AC",
+      "sf3_october_address": "0x80023D68",
+      "sf3_demo_ntsc_address": "0x80023D34",
+      "sf3_demo_pal_s_address": "0x800236CC"
     }
   ]
 }
