@@ -43,6 +43,12 @@ typedef struct SfHogHeader {
     uint32_t block_count;
 } SfHogHeader;
 
+typedef struct SfListNode {
+    uint32_t value;
+    uint32_t unknown_04;
+    SfAddress next;
+} SfListNode;
+
 typedef struct SfCollisionBoxOwner12 {
     uint32_t opaque_00[2];
     uint32_t pointer_08;
@@ -110,6 +116,7 @@ _Static_assert(offsetof(SfAnim, bounds) == 0x10, "animation bounds offset");
 _Static_assert(offsetof(SfFrame, node) == 0x20, "frame node offset");
 _Static_assert(offsetof(SfFrameNode, first_child) == 0x28, "frame first-child offset");
 _Static_assert(offsetof(SfHogHeader, block_count) == 4, "archive block count offset");
+_Static_assert(offsetof(SfListNode, next) == 8, "list next offset");
 _Static_assert(offsetof(SfCollisionBoxOwner12, pointer_08) == 8, "collision pointer offset");
 _Static_assert(offsetof(SfCollisionBoxFlags12, flags_0b) == 11, "collision flags offset");
 _Static_assert(sizeof(SfMultiRecord44) == 44, "multi sprite record size");
@@ -142,5 +149,11 @@ void EGSCameraSetReferenceAnim(uint8_t *camera, uint8_t *animation);
 int32_t EGSDisplaySetFogColor(uint8_t *state, const uint8_t *color);
 uint32_t EGSDisplayGetHAWithType(const uint8_t *owner, int32_t type);
 uint32_t AddFaceToFaceList(uint8_t *object, uint32_t *node);
+SfAddress EGSListFind(const SfAddress *head, const SfListNode *wanted_node,
+                      uint32_t value);
+uint32_t GameCameraCurrentModeGetDefaultDistance(const uint8_t *camera,
+                                                  uint32_t *output);
+uint32_t GameCameraCurrentModeGetDefaultPitchAngle(const uint8_t *camera,
+                                                    uint32_t *output);
 
 #endif
