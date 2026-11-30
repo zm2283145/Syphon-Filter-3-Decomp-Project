@@ -1,7 +1,8 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **14 exact shared functions, 884 code bytes**:
-nine source adaptations from SF1 and five from SF2. All were rebuilt with
+The SF3 retail build now has **16 exact shared functions, 956 code bytes**:
+nine source adaptations from SF1, five from SF2, and two new C reconstructions
+guided by the SF2 prototype map. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
 Nine authored C routines from the [SF1 decomp](https://github.com/zm2283145/Syphon-Filter-Decompilation)
@@ -44,15 +45,25 @@ SF3 retail and were not transferred.
 | `ObjectSoundBlockInit` | `0x80044FDC` | `0x80044A70` | `0x800460AC` | 40 |
 | `Textstrlen` | `0x800A6238` | `0x800A451C` | `0x800A8E00` | 88 |
 | **SF2-sourced subtotal** | | | | **232** |
-| **Grand total** | | | | **884** |
+| **Subtotal from sibling C** | | | | **884** |
+
+The SF2 prototype map also names two short routines whose complete instruction
+sequences match uniquely in all five supplied SF3 builds. Their C was
+reconstructed in this project and compiled byte for byte against SF3 retail.
+
+| Name | SF2 mapped prototype | SF3 retail | Exact bytes |
+| --- | --- | --- | ---: |
+| `EndFlash` | `0x80016B30` | `0x8001701C` | 32 |
+| `EGSCameraSetReferenceAnim` | `0x80015C28` | `0x800160E8` | 40 |
+| **Grand total** | | | **956** |
 
 `config/shared_functions.json` records the full SF3 retail fingerprints and
 corresponding addresses in the August prototype, October review prototype,
-and both demos. All fourteen code spans have identical bytes in those five SF3
+and both demos. All sixteen code spans have identical bytes in those five SF3
 executables. The addresses differ by build and should never be mixed.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk`, maspsx, and GNU MIPS
-binutils to the fourteen exact SF3 retail function bodies. `SpriteSetMultiXY`
+binutils to the sixteen exact SF3 retail function bodies. `SpriteSetMultiXY`
 requires the pinned `gcc-2.7.2-psx` variant and `--expand-div`; these settings
 are recorded per function. Reproduce locally with
 the supplied retail executable:
@@ -72,7 +83,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 884 exact bytes, 832 lie in the main code scope
+module ownership. Of the 956 exact bytes, 904 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

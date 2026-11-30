@@ -137,5 +137,7 @@ void NPCUninitSlot(SfNpcSlot *slot);
 uint32_t CollisionGobjSetMode(const SfCollisionGobj *gobj, const uint8_t *mode);
 void ObjectSoundBlockInit(uint32_t *block);
 uint32_t Textstrlen(const uint8_t *text);
+void EndFlash(uint8_t *display);
+void EGSCameraSetReferenceAnim(uint8_t *camera, uint8_t *animation);
 
 #endif
