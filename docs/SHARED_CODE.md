@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **16 exact shared functions, 956 code bytes**:
-nine source adaptations from SF1, five from SF2, and two new C reconstructions
+The SF3 retail build now has **19 exact shared functions, 1,144 code bytes**:
+nine source adaptations from SF1, nine from SF2, and one new C reconstruction
 guided by the SF2 prototype map. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -13,8 +13,7 @@ to the corresponding SF3 USA retail bytes. The SF2 prototype `SYPHON.MAP`
 also identifies eight of these as exact full intervals at separate addresses.
 `EGSFrameLinkParent` was located by a unique full-function byte search from
 SF1 retail; SF2 map evidence is not claimed for that routine.
-The SF2 research snapshot is commit `ea14079520194a7a380f1515d25896d90118b8d1`;
-the local prototype map and executable fingerprints are recorded in the
+The local prototype map and executable fingerprints are recorded in the
 shared-function manifest.
 
 | Name | SF1 retail | SF2 mapped prototype | SF3 retail | Exact bytes |
@@ -31,9 +30,12 @@ shared-function manifest.
 | **SF1-sourced subtotal** | | | | **652** |
 
 The later [SF2 decomp](https://github.com/zm2283145/Syphon-Filter-2-Decomp-Project)
-at commit `3a1a1aaa85346e02a300d47837e66ca66f355d3b` has seven exact
-SF2 retail routines. Five have unique exact full-function matches in SF3
-retail and in the SF2 prototype map; their C now compiles exactly for SF3.
+at commit `58ec39935b274a43655415e537d11d71d97a73fa` has seven exact
+SF2-specific retail routines, plus shared SF1-derived routines. Five of the
+SF2-specific routines have unique exact full-function matches in SF3 retail.
+Four further SF1-derived routines in SF2 also match SF3, including `EndFlash`
+which was already reconstructed here from the map. Their C compiles exactly
+for SF3.
 `SniperModeHasCursor` and `SniperModeHasScope` have no full exact match in
 SF3 retail and were not transferred.
 
@@ -44,26 +46,29 @@ SF3 retail and were not transferred.
 | `CollisionGobjSetMode` | `0x8008F878` | `0x8008AF80` | `0x800920BC` | 32 |
 | `ObjectSoundBlockInit` | `0x80044FDC` | `0x80044A70` | `0x800460AC` | 40 |
 | `Textstrlen` | `0x800A6238` | `0x800A451C` | `0x800A8E00` | 88 |
-| **SF2-sourced subtotal** | | | | **232** |
-| **Subtotal from sibling C** | | | | **884** |
+| `EndFlash` | `0x80016BC0` | `0x80016B30` | `0x8001701C` | 32 |
+| `EGSDisplaySetFogColor` | `0x80015CC4` | `0x80015C60` | `0x80016120` | 56 |
+| `EGSDisplayGetHAWithType` | `0x80015DC8` | `0x80015D64` | `0x80016224` | 68 |
+| `AddFaceToFaceList` | `0x8009AF88` | `0x80096164` | `0x8009D8A0` | 64 |
+| **SF2-sourced subtotal** | | | | **452** |
+| **Subtotal from sibling C** | | | | **1,104** |
 
-The SF2 prototype map also names two short routines whose complete instruction
-sequences match uniquely in all five supplied SF3 builds. Their C was
-reconstructed in this project and compiled byte for byte against SF3 retail.
+The SF2 prototype map names one further short routine whose complete
+instruction sequence matches uniquely in all five supplied SF3 builds. Its C
+was reconstructed in this project and compiled byte for byte against SF3 retail.
 
 | Name | SF2 mapped prototype | SF3 retail | Exact bytes |
 | --- | --- | --- | ---: |
-| `EndFlash` | `0x80016B30` | `0x8001701C` | 32 |
 | `EGSCameraSetReferenceAnim` | `0x80015C28` | `0x800160E8` | 40 |
-| **Grand total** | | | **956** |
+| **Grand total** | | | **1,144** |
 
 `config/shared_functions.json` records the full SF3 retail fingerprints and
 corresponding addresses in the August prototype, October review prototype,
-and both demos. All sixteen code spans have identical bytes in those five SF3
+and both demos. All nineteen code spans have identical bytes in those five SF3
 executables. The addresses differ by build and should never be mixed.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk`, maspsx, and GNU MIPS
-binutils to the sixteen exact SF3 retail function bodies. `SpriteSetMultiXY`
+binutils to the nineteen exact SF3 retail function bodies. `SpriteSetMultiXY`
 requires the pinned `gcc-2.7.2-psx` variant and `--expand-div`; these settings
 are recorded per function. Reproduce locally with
 the supplied retail executable:
@@ -83,7 +88,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 956 exact bytes, 904 lie in the main code scope
+module ownership. Of the 1,144 exact bytes, 1,092 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

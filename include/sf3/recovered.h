@@ -137,7 +137,10 @@ void NPCUninitSlot(SfNpcSlot *slot);
 uint32_t CollisionGobjSetMode(const SfCollisionGobj *gobj, const uint8_t *mode);
 void ObjectSoundBlockInit(uint32_t *block);
 uint32_t Textstrlen(const uint8_t *text);
-void EndFlash(uint8_t *display);
+uint32_t EndFlash(uint8_t *display);
 void EGSCameraSetReferenceAnim(uint8_t *camera, uint8_t *animation);
+int32_t EGSDisplaySetFogColor(uint8_t *state, const uint8_t *color);
+uint32_t EGSDisplayGetHAWithType(const uint8_t *owner, int32_t type);
+uint32_t AddFaceToFaceList(uint8_t *object, uint32_t *node);
 
 #endif
