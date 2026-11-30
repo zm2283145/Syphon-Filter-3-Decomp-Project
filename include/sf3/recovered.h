@@ -161,6 +161,8 @@ void snd_ToneOwnerProc(uint32_t tone, uint8_t *owner, int32_t event);
 void iDamageGetDir(const int32_t *source, const uint8_t *object,
                    int32_t *output);
 void TextSpriteInitialize(uint8_t *sprites, uint32_t count);
+void ShadowCalculateProjectionMatrixTranslation(const uint8_t *shadow,
+                                                 uint8_t *projection);
 uint32_t IsWideDoor(const uint8_t *gobj);
 void npcForcePath(uint8_t *npc, uint8_t path);
 uint32_t WeaponNumAvailable(const uint8_t *owner);
