@@ -135,5 +135,7 @@ int32_t EGSMathINT_Solve2LinearEquationsIn2Unknowns(const int32_t *input,
 uint32_t ObjectHelicopterPartsCheck(uint32_t unused, int32_t part);
 void NPCUninitSlot(SfNpcSlot *slot);
 uint32_t CollisionGobjSetMode(const SfCollisionGobj *gobj, const uint8_t *mode);
+void ObjectSoundBlockInit(uint32_t *block);
+uint32_t Textstrlen(const uint8_t *text);
 
 #endif

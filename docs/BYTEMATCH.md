@@ -1,14 +1,14 @@
 # ByteMatch tracker setup
 
 The [SF3 project](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project)
-is registered with ByteMatch. Its planned version is `SCUS_946.40_MAIN`,
+is registered with ByteMatch. Its current version is `SCUS_946.40_MAIN`,
 covering core code in the USA retail `SCUS_946.40` executable. Overlays and
 data are outside this initial version. The executable's SHA-256 is recorded
 in `config/bytematch.json`.
 
-The first objdiff report covers `0x80010000` through `0x8010B510`
-(exclusive), or 1,029,392 retail bytes. Eleven reconstructed C routines match
-704 bytes within that range. A twelfth verified routine (52 bytes) lives in an
+The objdiff report covers `0x80010000` through `0x8010B510`
+(exclusive), or 1,029,392 retail bytes. Thirteen reconstructed C routines match
+832 bytes within that range. Another verified routine (52 bytes) lives in an
 overlay and is excluded from this version. Other SF1 and SF2 code intervals
 remain research leads and do not count as decompilation progress.
 
@@ -36,8 +36,7 @@ token. ByteMatch accepts history from successful default-branch push runs.
 
 The artifact format and push-run behavior follow the
 [official ByteMatch guide](https://bytematch.dev/docs/getting-started).
-The README badge uses `matched_code_percent`; it may have no value before
-the first report is ingested.
+The README badge uses `matched_code_percent`.
 
 ## Updating the report
 

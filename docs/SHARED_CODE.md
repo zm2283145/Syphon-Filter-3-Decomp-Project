@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **12 exact shared functions, 756 code bytes**:
-nine source adaptations from SF1 and three from SF2. All were rebuilt with
+The SF3 retail build now has **14 exact shared functions, 884 code bytes**:
+nine source adaptations from SF1 and five from SF2. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
 Nine authored C routines from the [SF1 decomp](https://github.com/zm2283145/Syphon-Filter-Decompilation)
@@ -30,27 +30,29 @@ shared-function manifest.
 | **SF1-sourced subtotal** | | | | **652** |
 
 The later [SF2 decomp](https://github.com/zm2283145/Syphon-Filter-2-Decomp-Project)
-at commit `27eb324711cb636c9f65d0f973eb5989703f8a9d` added four exact
-SF2 retail routines. Three have unique exact full-function matches in SF3
+at commit `3a1a1aaa85346e02a300d47837e66ca66f355d3b` has seven exact
+SF2 retail routines. Five have unique exact full-function matches in SF3
 retail and in the SF2 prototype map; their C now compiles exactly for SF3.
-`SniperModeHasCursor` has no full exact match in SF3 retail and was not
-transferred.
+`SniperModeHasCursor` and `SniperModeHasScope` have no full exact match in
+SF3 retail and were not transferred.
 
 | Name | SF2 retail | SF2 mapped prototype | SF3 retail | Exact bytes |
 | --- | --- | --- | --- | ---: |
 | `ObjectHelicopterPartsCheck` | `0x80047CE0` | `0x800469CC` | `0x80048D14` | 36 |
 | `NPCUninitSlot` | `0x80086C2C` | `0x80082D18` | `0x80089314` | 36 |
 | `CollisionGobjSetMode` | `0x8008F878` | `0x8008AF80` | `0x800920BC` | 32 |
-| **SF2-sourced subtotal** | | | | **104** |
-| **Grand total** | | | | **756** |
+| `ObjectSoundBlockInit` | `0x80044FDC` | `0x80044A70` | `0x800460AC` | 40 |
+| `Textstrlen` | `0x800A6238` | `0x800A451C` | `0x800A8E00` | 88 |
+| **SF2-sourced subtotal** | | | | **232** |
+| **Grand total** | | | | **884** |
 
 `config/shared_functions.json` records the full SF3 retail fingerprints and
 corresponding addresses in the August prototype, October review prototype,
-and both demos. All twelve code spans have identical bytes in those five SF3
+and both demos. All fourteen code spans have identical bytes in those five SF3
 executables. The addresses differ by build and should never be mixed.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk`, maspsx, and GNU MIPS
-binutils to the twelve exact SF3 retail function bodies. `SpriteSetMultiXY`
+binutils to the fourteen exact SF3 retail function bodies. `SpriteSetMultiXY`
 requires the pinned `gcc-2.7.2-psx` variant and `--expand-div`; these settings
 are recorded per function. Reproduce locally with
 the supplied retail executable:
@@ -70,10 +72,9 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. The 756 exact bytes are verified progress on these twelve
-routines, not a percentage of the full main program. The full code range and
-entry inventory still need to be established before an honest ByteMatch
-objdiff report can be published.
+module ownership. Of the 884 exact bytes, 832 lie in the main code scope
+tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
+is described in [the ByteMatch notes](BYTEMATCH.md).
 
 Two tempting names, `EGSListFind` and `EGSMiscMemset`, match SF2 prototype
 intervals in SF3 but differ from SF1 retail bytes. Their SF1 C should be
