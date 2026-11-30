@@ -1,5 +1,7 @@
 # Syphon Filter 3 Decomp Project
 
+[![ByteMatch](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project.svg?version=SCUS_946.40_MAIN&label=Main%20core%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project)
+
 Early research toward a Syphon Filter 3 PlayStation decompilation. This initial
 repository records disc triage and tests how the existing Syphon Filter 1 and 2
 decompilation research can identify Syphon Filter 3 code. It does not yet contain
@@ -19,6 +21,15 @@ reconstructed Syphon Filter 3 source or a matching build.
 
 See [the initial investigation](docs/INITIAL_FINDINGS.md) for input hashes,
 methods, counts, examples, and limits.
+
+## ByteMatch tracker
+
+The registered [ByteMatch project](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project)
+is configured for the USA retail main executable, `SCUS_946.40_MAIN`.
+[The tracker setup](docs/BYTEMATCH.md) explains the CI report gate. There is
+no matching build or objdiff progress report yet, so the workflow currently
+publishes no progress artifact. Prototype byte similarities are research leads,
+not matched decompilation code.
 
 ## Reproduce the local research
 
@@ -42,10 +53,12 @@ python tools/compare_mapped_code.py \
 ```
 
 The disc inspection tool is carried over from the sibling SF1 research project.
-The comparison tool and this report are specific to the SF3 start.
+The ByteMatch report gate is adapted from the sibling SF2 project. The code
+comparison tool and initial report are specific to the SF3 start.
 
 ## Repository policy
 
 Disc images, game executables, assets, original maps, and generated analysis
-stay local. The root `.gitignore` permits only authored documentation and tools.
+stay local. The root `.gitignore` permits only authored source, configuration,
+documentation, tests, and tools.
 Do not force-add game data.

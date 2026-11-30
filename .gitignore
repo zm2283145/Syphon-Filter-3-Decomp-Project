@@ -1,10 +1,15 @@
-# Only authored documentation and tools are eligible for this repository.
+# Only authored source, configuration, documentation, tests, and tools are eligible.
 /*
 !/.gitignore
 !/README.md
 !/LICENSE
+!/.github/
 !/docs/
 !/tools/
+!/config/
+!/src/
+!/include/
+!/tests/
 
 # Keep local disc inputs, extracted game files, maps, and generated results out of Git.
 **/__pycache__/
@@ -23,3 +28,10 @@
 **/*.ovl
 **/*.csv
 **/*.json
+
+# Versioned ByteMatch configuration and metadata-only progress reports.
+!/config/bytematch.json
+!/config/progress/
+!/config/progress/SCUS_946.40_MAIN/
+!/config/progress/SCUS_946.40_MAIN/report.json
+!/config/progress/SCUS_946.40_MAIN/provenance.json
