@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **25 exact shared functions, 1,484 code bytes**:
-nine source adaptations from SF1, twelve from SF2, and four new C reconstructions
+The SF3 retail build now has **27 exact shared functions, 1,592 code bytes**:
+nine source adaptations from SF1, twelve from SF2, and six new C reconstructions
 guided by the SF2 prototype map. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -57,7 +57,7 @@ SF3 retail and were not transferred.
 | **SF2-sourced subtotal** | | | | **608** |
 | **Subtotal from sibling C** | | | | **1,260** |
 
-The SF2 prototype map names four further routines whose complete instruction
+The SF2 prototype map names six further routines whose complete instruction
 sequences match uniquely in all five supplied SF3 builds. Their C was
 reconstructed in this project and compiled byte for byte against SF3 retail.
 `EGSListFind` also appears in SF1 retail, but its SF1 version returns a Boolean;
@@ -69,15 +69,21 @@ the SF3 code returns the matching node address.
 | `EGSListFind` | `0x800256D0` | `0x800263A8` | 64 |
 | `GameCameraCurrentModeGetDefaultDistance` | `0x80035B80` | `0x80036A9C` | 60 |
 | `GameCameraCurrentModeGetDefaultPitchAngle` | `0x80035BBC` | `0x80036AD8` | 60 |
-| **Grand total** | | | **1,484** |
+| `iFaceCollisionClearOutTempProximityBits` | `0x800AEC04` | `0x800B7230` | 52 |
+| `CollisionGetHumanSphereCenter` | `0x800976EC` | `0x8009F0E8` | 56 |
+| **Grand total** | | | **1,592** |
+
+The collision-center C marks one read of the output Y word volatile to retain
+the reload present in retail MIPS. This models an observed access; it does not
+establish that the original field or pointer was declared volatile.
 
 `config/shared_functions.json` records the full SF3 retail fingerprints and
 corresponding addresses in the August prototype, October review prototype,
-and both demos. All twenty-five code spans have identical bytes in those five SF3
+and both demos. All twenty-seven code spans have identical bytes in those five SF3
 executables. The addresses differ by build and should never be mixed.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk`, maspsx, and GNU MIPS
-binutils to the twenty-five exact SF3 retail function bodies. `SpriteSetMultiXY`
+binutils to the twenty-seven exact SF3 retail function bodies. `SpriteSetMultiXY`
 requires the pinned `gcc-2.7.2-psx` variant and `--expand-div`; these settings
 are recorded per function. Reproduce locally with
 the supplied retail executable:
@@ -97,7 +103,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 1,484 exact bytes, 1,432 lie in the main code scope
+module ownership. Of the 1,592 exact bytes, 1,540 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

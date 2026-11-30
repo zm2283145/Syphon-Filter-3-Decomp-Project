@@ -159,5 +159,8 @@ uint32_t iCASRequest(uint8_t *queue, uint32_t request);
 void ObjectSpecialLightDataInit(uint32_t *block, uint32_t a1, uint32_t a2,
                                 uint32_t a3);
 void iMovementInfoInitPathInfo(uint32_t *movement);
+void iFaceCollisionClearOutTempProximityBits(uint8_t *face);
+void CollisionGetHumanSphereCenter(const uint8_t *gobj, int32_t y_offset,
+                                   int32_t *center);
 
 #endif
