@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **30 exact shared functions, 1,808 code bytes**:
-nine source adaptations from SF1, twelve from SF2, and nine new C reconstructions
+The SF3 retail build now has **32 exact shared functions, 1,976 code bytes**:
+nine source adaptations from SF1, fourteen from SF2, and nine new C reconstructions
 guided by the SF2 prototype map. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -30,13 +30,13 @@ shared-function manifest.
 | **SF1-sourced subtotal** | | | | **652** |
 
 The later [SF2 decomp](https://github.com/zm2283145/Syphon-Filter-2-Decomp-Project)
-at commit `abf4d007089b36bd6ed8886643f865af64048ec2` has thirteen exact
-SF2-specific retail routines, plus shared SF1-derived routines. Eight of the
+at commit `d377b6e7d5f9dccf1d8b7ed3ddf393fc252d6b50` has seventeen exact
+SF2-specific retail routines, plus shared SF1-derived routines. Fifteen of the
 SF2-specific routines have unique exact full-function matches in SF3 retail.
 Four further SF1-derived routines in SF2 also match SF3, including `EndFlash`
 which was already reconstructed here from the map. Their C compiles exactly
-for SF3. The same SF2 commit independently confirms the three SF3 camera
-functions previously reconstructed here.
+for SF3. The SF2 decomp independently confirms the three SF3 camera functions,
+`CollisionGetHumanSphereCenter`, and `IsWideDoor` previously reconstructed here.
 `SniperModeHasCursor` and `SniperModeHasScope` have no full exact match in
 SF3 retail and were not transferred.
 
@@ -50,12 +50,14 @@ SF3 retail and were not transferred.
 | `iCASRequest` | `0x80042CBC` | `0x80041A7C` | `0x80043D8C` | 56 |
 | `ObjectSpecialLightDataInit` | `0x80044468` | `0x80043144` | `0x80045540` | 56 |
 | `iMovementInfoInitPathInfo` | `0x80066AEC` | `0x800641F8` | `0x80068F40` | 44 |
+| `WeaponNumAvailable` | `0x80062FF4` | `0x80060920` | `0x80065494` | 80 |
+| `iBonesModGetSkeletonState` | `0x800C06FC` | `0x800BA9E0` | `0x800C3514` | 88 |
 | `EndFlash` | `0x80016BC0` | `0x80016B30` | `0x8001701C` | 32 |
 | `EGSDisplaySetFogColor` | `0x80015CC4` | `0x80015C60` | `0x80016120` | 56 |
 | `EGSDisplayGetHAWithType` | `0x80015DC8` | `0x80015D64` | `0x80016224` | 68 |
 | `AddFaceToFaceList` | `0x8009AF88` | `0x80096164` | `0x8009D8A0` | 64 |
-| **SF2-sourced subtotal** | | | | **608** |
-| **Subtotal from sibling C** | | | | **1,260** |
+| **SF2-sourced subtotal** | | | | **776** |
+| **Subtotal from sibling C** | | | | **1,428** |
 
 The SF2 prototype map names nine further routines whose complete instruction
 sequences match uniquely in all five supplied SF3 builds. Their C was
@@ -74,7 +76,7 @@ the SF3 code returns the matching node address.
 | `EGSDisplayGetHA` | `0x80015D20` | `0x800161E0` | 68 |
 | `IsWideDoor` | `0x800A7468` | `0x800AF20C` | 84 |
 | `npcForcePath` | `0x80083658` | `0x80089D14` | 64 |
-| **Grand total** | | | **1,808** |
+| **Grand total** | | | **1,976** |
 
 The collision-center C marks one read of the output Y word volatile to retain
 the reload present in retail MIPS. This models an observed access; it does not
@@ -82,11 +84,11 @@ establish that the original field or pointer was declared volatile.
 
 `config/shared_functions.json` records the full SF3 retail fingerprints and
 corresponding addresses in the August prototype, October review prototype,
-and both demos. All thirty code spans have identical bytes in those five SF3
+and both demos. All thirty-two code spans have identical bytes in those five SF3
 executables. The addresses differ by build and should never be mixed.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk`, maspsx, and GNU MIPS
-binutils to the thirty exact SF3 retail function bodies. `SpriteSetMultiXY`
+binutils to the thirty-two exact SF3 retail function bodies. `SpriteSetMultiXY`
 requires the pinned `gcc-2.7.2-psx` variant and `--expand-div`; these settings
 are recorded per function. Reproduce locally with
 the supplied retail executable:
@@ -106,7 +108,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 1,808 exact bytes, 1,756 lie in the main code scope
+module ownership. Of the 1,976 exact bytes, 1,924 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
