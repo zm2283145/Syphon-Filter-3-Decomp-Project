@@ -7,8 +7,8 @@ data are outside this initial version. The executable's SHA-256 is recorded
 in `config/bytematch.json`.
 
 The objdiff report covers `0x80010000` through `0x8010B510`
-(exclusive), or 1,029,392 retail bytes. Twenty-one reconstructed C routines match
-1,276 bytes within that range. Another verified routine (52 bytes) lives in an
+(exclusive), or 1,029,392 retail bytes. Twenty-four reconstructed C routines match
+1,432 bytes within that range. Another verified routine (52 bytes) lives in an
 overlay and is excluded from this version. Other SF1 and SF2 code intervals
 remain research leads and do not count as decompilation progress.
 
