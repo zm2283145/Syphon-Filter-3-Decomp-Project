@@ -46,12 +46,11 @@ Toolchain downloads and build output stay under ignored `local/`.
 ## ByteMatch tracker
 
 The registered [ByteMatch project](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project)
-is configured for the USA retail main executable, `SCUS_946.40_MAIN`.
-[The tracker setup](docs/BYTEMATCH.md) explains the CI report gate. The
-shared-function build is checked in CI, but the full retail code scope and
-objdiff progress report are not yet established. The workflow currently
-publishes no ByteMatch artifact. Other prototype byte similarities remain
-research leads, not matched decompilation code.
+tracks the USA retail executable's main code as `SCUS_946.40_MAIN`.
+[The tracker setup](docs/BYTEMATCH.md) documents the code boundary and CI
+report. The initial report counts 704 exact C bytes across eleven functions
+in the 1,029,392-byte core range. The twelfth matched routine is in an overlay
+outside this version. Other prototype byte similarities remain research leads.
 
 ## Reproduce the local research
 
