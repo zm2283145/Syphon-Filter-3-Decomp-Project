@@ -1,0 +1,101 @@
+#ifndef SF3_RECOVERED_H
+#define SF3_RECOVERED_H
+
+#include <stddef.h>
+#include <stdint.h>
+
+/* Bounded field views for the eight confirmed shared routines. Field and local
+ * names are authored descriptions; the original source names are unknown. */
+typedef uint32_t SfAddress;
+
+typedef struct SfOffset4 {
+    uint32_t word[4];
+} SfOffset4;
+
+typedef struct SfAnim {
+    uint8_t unknown_00[0x0c];
+    SfAddress frame;
+    SfAddress bounds;
+} SfAnim;
+
+typedef struct SfBounds {
+    uint32_t word[8];
+} SfBounds;
+
+typedef struct SfFrame {
+    uint8_t unknown_00[0x20];
+    SfAddress node;
+} SfFrame;
+
+typedef struct SfFrameNode {
+    uint8_t unknown_00[0x20];
+    SfAddress parent;
+    SfAddress next_sibling;
+    SfAddress first_child;
+} SfFrameNode;
+
+typedef struct SfHog {
+    SfAddress header;
+} SfHog;
+
+typedef struct SfHogHeader {
+    uint8_t unknown_00[4];
+    uint32_t block_count;
+} SfHogHeader;
+
+typedef struct SfCollisionBoxOwner12 {
+    uint32_t opaque_00[2];
+    uint32_t pointer_08;
+} SfCollisionBoxOwner12;
+
+typedef struct SfCollisionBoxFlags12 {
+    uint8_t opaque_00[11];
+    uint8_t flags_0b;
+} SfCollisionBoxFlags12;
+
+typedef union SfMultiRecord44 {
+    uint32_t word[11];
+    struct { uint32_t opaque_00; int16_t x,y; uint32_t opaque_08[8],link; } field;
+} SfMultiRecord44;
+
+typedef struct SfSpriteMulti {
+    int16_t x,y;
+    int32_t count;
+    uint32_t sprites;
+} SfSpriteMulti;
+
+#ifdef SF_PS1_MATCHING
+typedef int32_t SfMultiDelta;
+#define SF_MULTI_ACCESS(pointer) (pointer)
+#define SF_MULTI_SPRITE(pointer) (pointer)
+#else
+typedef uint32_t SfMultiDelta;
+#define SF_MULTI_ACCESS(pointer) ((volatile SfSpriteMulti *)(pointer))
+#define SF_MULTI_SPRITE(pointer) ((volatile SfMultiRecord44 *)(pointer))
+#endif
+
+#define SF_COBJ_FLAGS(owner) ((SfCollisionBoxFlags12 *)(uintptr_t)((owner)->pointer_08))
+
+#ifndef SF_PS1_MATCHING
+_Static_assert(offsetof(SfAnim, bounds) == 0x10, "animation bounds offset");
+_Static_assert(offsetof(SfFrame, node) == 0x20, "frame node offset");
+_Static_assert(offsetof(SfFrameNode, first_child) == 0x28, "frame first-child offset");
+_Static_assert(offsetof(SfHogHeader, block_count) == 4, "archive block count offset");
+_Static_assert(offsetof(SfCollisionBoxOwner12, pointer_08) == 8, "collision pointer offset");
+_Static_assert(offsetof(SfCollisionBoxFlags12, flags_0b) == 11, "collision flags offset");
+_Static_assert(sizeof(SfMultiRecord44) == 44, "multi sprite record size");
+_Static_assert(sizeof(SfSpriteMulti) == 12, "multi sprite header size");
+#endif
+
+int32_t EGSAnimGetBox(const SfAnim *animation, uint32_t reserved, SfBounds *output);
+int32_t EGSFrameLinkParent(SfFrame *frame, SfFrame *parent);
+uint32_t EGSHogGetBlockCount(const SfHog *hog);
+uint32_t EGSMath_VectorINTtoFIX(const uint32_t *input, uint32_t *output);
+uint32_t TextComputeChecksum(const uint8_t *text);
+int32_t CobjAddCollisionBoxGobj(SfCollisionBoxOwner12 *owner, uint32_t unused_1,
+                                uint32_t unused_2, uint8_t enable_bit_1,
+                                uint8_t enable_bit_2);
+int32_t CobjRemoveCollisionBoxGobj(SfCollisionBoxOwner12 *owner);
+void SpriteSetMultiXY(SfSpriteMulti *multi, int32_t x, int32_t y);
+
+#endif

@@ -2,10 +2,11 @@
 
 [![ByteMatch](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project.svg?version=SCUS_946.40_MAIN&label=Main%20core%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project)
 
-Early research toward a Syphon Filter 3 PlayStation decompilation. This initial
-repository records disc triage and tests how the existing Syphon Filter 1 and 2
-decompilation research can identify Syphon Filter 3 code. It does not yet contain
-reconstructed Syphon Filter 3 source or a matching build.
+Early research toward a Syphon Filter 3 PlayStation decompilation. This
+repository records disc triage and uses the existing Syphon Filter 1 and 2
+research to identify Syphon Filter 3 code. Its first eight reconstructed C
+routines compile to **504 exact bytes** in the USA retail executable. This is
+an incremental matching build, not a bootable game or a completion percentage.
 
 ## Initial findings
 
@@ -21,15 +22,36 @@ reconstructed Syphon Filter 3 source or a matching build.
 
 See [the initial investigation](docs/INITIAL_FINDINGS.md) for input hashes,
 methods, counts, examples, and limits.
+The [demo investigation](docs/DEMOS.md) covers the two supplied playable demos.
+
+## First matching C
+
+The [shared-code report](docs/SHARED_CODE.md) lists eight routines, addresses,
+source provenance, and byte-match evidence across SF1, SF2, and SF3. The
+recovered C is under `src/recovered/`, with bounded structure views under
+`include/sf3/`. Function names come from the earlier prototype maps; local
+variable and structure field names are authored reconstructions.
+
+On Windows with Ubuntu 24.04 WSL, or on Linux with `cpp` and
+`binutils-mipsel-linux-gnu` installed, reproduce the pinned PS1 build:
+
+```sh
+python tools/match_shared.py --verify --target-exe analysis/retail/extracted/SCUS_946.40
+```
+
+Without a local game executable, `python tools/match_shared.py --verify`
+rebuilds and checks all eight functions against the committed retail code hashes.
+Toolchain downloads and build output stay under ignored `local/`.
 
 ## ByteMatch tracker
 
 The registered [ByteMatch project](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project)
 is configured for the USA retail main executable, `SCUS_946.40_MAIN`.
-[The tracker setup](docs/BYTEMATCH.md) explains the CI report gate. There is
-no matching build or objdiff progress report yet, so the workflow currently
-publishes no progress artifact. Prototype byte similarities are research leads,
-not matched decompilation code.
+[The tracker setup](docs/BYTEMATCH.md) explains the CI report gate. The
+shared-function build is checked in CI, but the full retail code scope and
+objdiff progress report are not yet established. The workflow currently
+publishes no ByteMatch artifact. Other prototype byte similarities remain
+research leads, not matched decompilation code.
 
 ## Reproduce the local research
 
@@ -54,7 +76,9 @@ python tools/compare_mapped_code.py \
 
 The disc inspection tool is carried over from the sibling SF1 research project.
 The ByteMatch report gate is adapted from the sibling SF2 project. The code
-comparison tool and initial report are specific to the SF3 start.
+comparison tool and initial report are specific to the SF3 start. The first
+eight C bodies and PS1 build support are adapted from the current SF1 decomp;
+their exact source commit is recorded in `config/shared_functions.json`.
 
 ## Repository policy
 

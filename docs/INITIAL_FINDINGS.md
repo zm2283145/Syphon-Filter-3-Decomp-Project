@@ -93,3 +93,7 @@ shared gameplay code.
 
 The SF1 and SF2 linker maps and disc images remain local research inputs.
 No original map or game content is included in this repository.
+
+Subsequent work verified six matching C routines across SF1, SF2, and SF3;
+see [the shared-code report](SHARED_CODE.md). Two playable demos were also
+scanned; see [demo findings](DEMOS.md).
