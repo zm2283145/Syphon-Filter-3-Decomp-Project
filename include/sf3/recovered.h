@@ -150,6 +150,8 @@ void EGSCameraSetReferenceAnim(uint8_t *camera, uint8_t *animation);
 int32_t EGSDisplaySetFogColor(uint8_t *state, const uint8_t *color);
 uint32_t EGSDisplayGetHAWithType(const uint8_t *owner, int32_t type);
 uint32_t EGSDisplayGetHA(const uint8_t *owner, int32_t type);
+uint8_t *EGSDisplayHAGetHipMotionArray(const uint8_t *owner);
+uint32_t ReadVarLen(const uint8_t *data, uint32_t *length);
 uint32_t IsWideDoor(const uint8_t *gobj);
 void npcForcePath(uint8_t *npc, uint8_t path);
 uint32_t WeaponNumAvailable(const uint8_t *owner);
