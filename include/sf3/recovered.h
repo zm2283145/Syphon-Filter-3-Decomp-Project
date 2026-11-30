@@ -154,6 +154,9 @@ uint8_t *EGSDisplayHAGetHipMotionArray(const uint8_t *owner);
 uint32_t ReadVarLen(const uint8_t *data, uint32_t *length);
 void snd_ResetControllers(uint8_t *state);
 void EGSDisplayFlashlightInit(uint32_t *light);
+uint32_t GetTPage(int32_t texture_mode, int32_t blend_mode,
+                  int32_t x, int32_t y);
+void SpriteInit(uint8_t *sprite, int32_t count);
 uint32_t IsWideDoor(const uint8_t *gobj);
 void npcForcePath(uint8_t *npc, uint8_t path);
 uint32_t WeaponNumAvailable(const uint8_t *owner);
