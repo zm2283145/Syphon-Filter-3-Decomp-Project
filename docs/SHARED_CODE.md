@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **260 exact C functions, 27,300 code bytes**:
-27 source adaptations from SF1, 158 from SF2, and 75 independently reconstructed
+The SF3 retail build now has **261 exact C functions, 27,372 code bytes**:
+27 source adaptations from SF1, 159 from SF2, and 75 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -863,8 +863,36 @@ This does not establish a runtime overlay load address or add caller C credit.
 | `EGSFrameGetPosition` | `0x80025004` | `0x80024A3C` | `0x800257A8` | 300 |
 | `SetDrawMove` | `0x80100200` | `0x800F978C` | `0x800F7930` | 96 |
 | `snd_GetVoiceStatusPtr` | `0x800FD584` | `0x800F68C0` | `0x80100318` | 28 |
-| **SF2-sourced subtotal** | | | | **19,816** |
-| **Subtotal from sibling C** | | | | **21,792** |
+| `snd_InitVoiceAllocator` | `0x800FCDE0` | `0x800F611C` | `0x800FFB74` | 72 |
+| **SF2-sourced subtotal** | | | | **19,888** |
+| **Subtotal from sibling C** | | | | **21,864** |
+
+SF2 pin `eb46385a67ffd24c843de164ae033c8bc96bff05` supplies the complete
+published 72-byte allocator initializer. Only its include changes; it adds
+no types or data definitions. The first private and identical public bodies
+match all five actual builds and both whole named originals using the
+established CDK/G8 native-SDA profile, `--dont-force-G0` and genuine `_gp`.
+No compiler, assembler, adapter or matcher settings are introduced.
+
+Before reading the body or compiling it, the full unique 72-byte routine,
+canonical 28-byte address helper, original EXE/MAP hashes, nine data labels
+in both original MAP orders, and eight actual SWzero/GP word roles were
+independently verified. The real EXE entry sets GP at offsets 124/128 after
+only a closed BSS loop. Its value agrees with the existing explicit
+regional `FindFreeCallback` GP bindings in all five actual builds.
+
+The initializer clears full words NeedsAllocator, VoiceAllocationBlocked
+and TickAttentionNeeded, then word0 for indices 23 down to 0 at 72-byte
+stride, then AwaitingKeyOn/Off, KeyedOn/Off and Reverb. NeedsAllocator is a
+**full request word, not a boolean**. The incomplete byte array remains an
+address-only view compatible with the existing getter. These accesses do
+not establish original record types, total capacity, initialized record
+tails or complete SDK-state initialization. There are no arguments,
+fabricated status, data emission or extra getter/boot/alignment C bytes.
+The request-word caution is also verified in all seven native Lock48 and
+Unlock80 reference spans: a full A0 store is followed by a full-word load,
+clear and JALR of the same word. Neither routine earns C credit here, and
+no original callback type or ABI is inferred.
 
 SF2 pin `ec5af913fdf83728a8baffc530f1e1c1da7f4fc2` supplies the complete
 published28-byte voice-status address helper, adapted by changing only the
@@ -883,9 +911,11 @@ The helper returns base plus **full unsigned input times72, modulo32 bits**.
 It performs no dereferences, writes, guards, narrowing or validity checks.
 The function-local incomplete byte array is an address-only view, not an
 original record type, capacity or host ABI. All seven instructions are
-reachable, including the ADDU return delay at24. The allocator's reverse24
-word0 stores at72-byte stride are reference-only, not evidence of total
-allocation, capacity or initialized tails; no allocator/data C is added.
+reachable, including the ADDU return delay at24. In that getter-only batch,
+the allocator's reverse24 word0 stores at72-byte stride were reference-only;
+the separately verified initializer above now earns its own72 bytes.
+Neither establishes total allocation, capacity or initialized record tails,
+and no data C is added.
 
 SF2 pin `2cdb1f31dd1cafd3b940b14c4d52a88ef51e7b45` supplies the complete
 published native96-byte GPU packet constructor. Its body is unchanged apart
@@ -1607,7 +1637,7 @@ the SF3 code returns the matching node address.
 | `GetVideoMode` | `0x800EFDF0` | `0x800F8FF8` | 16 |
 | `EGSMathArccos` | `0x8002917C` | `0x80029E88` | 80 |
 | **SF3 map-guided/native subtotal** | | | **5,508** |
-| **Grand total** | | | **27,300** |
+| **Grand total** | | | **27,372** |
 
 The **own reconstruction** Arccos80 accepts one full signed word. Its
 low-word square is interpreted signed and divided by 4096 **toward zero**;
@@ -2049,7 +2079,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 260 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 261 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -2084,7 +2114,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 27,300 exact bytes, 27,248 lie in the main code scope
+module ownership. Of the 27,372 exact bytes, 27,320 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

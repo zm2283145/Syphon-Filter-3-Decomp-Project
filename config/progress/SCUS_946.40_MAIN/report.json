@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.6469994,
+    "fuzzy_match_percent": 2.6539938,
     "total_code": "1029392",
-    "matched_code": "27248",
-    "matched_code_percent": 2.6469994,
+    "matched_code": "27320",
+    "matched_code_percent": 2.6539938,
     "matched_data_percent": 100.0,
     "total_functions": 1962,
-    "matched_functions": 259,
-    "matched_functions_percent": 13.200815,
+    "matched_functions": 260,
+    "matched_functions_percent": 13.251784,
     "complete_data_percent": 100.0,
-    "total_units": 389
+    "total_units": 391
   },
   "units": [
     {
@@ -21029,16 +21029,16 @@
     {
       "name": "core/unrecovered_800FF6DC",
       "measures": {
-        "total_code": "3132",
+        "total_code": "1176",
         "matched_data_percent": 100.0,
-        "total_functions": 15,
+        "total_functions": 3,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "3132",
+          "size": "1176",
           "metadata": {}
         }
       ],
@@ -21060,78 +21060,131 @@
           "size": "884",
           "metadata": {},
           "address": "292"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md"
+      }
+    },
+    {
+      "name": "core/snd_InitVoiceAllocator",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "72",
+        "matched_code": "72",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_800FFB74",
+          "name": ".text",
           "size": "72",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "snd_InitVoiceAllocator",
+          "size": "72",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "1176"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/sound_voice_allocator.c"
+      }
+    },
+    {
+      "name": "core/unrecovered_800FFBBC",
+      "measures": {
+        "total_code": "1884",
+        "matched_data_percent": 100.0,
+        "total_functions": 11,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "1884",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_800FFBBC",
           "size": "48",
           "metadata": {},
-          "address": "1248"
+          "address": "0"
         },
         {
           "name": "sub_800FFBEC",
           "size": "80",
           "metadata": {},
-          "address": "1296"
+          "address": "48"
         },
         {
           "name": "sub_800FFC3C",
           "size": "376",
           "metadata": {},
-          "address": "1376"
+          "address": "128"
         },
         {
           "name": "sub_800FFDB4",
           "size": "428",
           "metadata": {},
-          "address": "1752"
+          "address": "504"
         },
         {
           "name": "sub_800FFF60",
           "size": "140",
           "metadata": {},
-          "address": "2180"
+          "address": "932"
         },
         {
           "name": "sub_800FFFEC",
           "size": "76",
           "metadata": {},
-          "address": "2320"
+          "address": "1072"
         },
         {
           "name": "sub_80100038",
           "size": "104",
           "metadata": {},
-          "address": "2396"
+          "address": "1148"
         },
         {
           "name": "sub_801000A0",
           "size": "128",
           "metadata": {},
-          "address": "2500"
+          "address": "1252"
         },
         {
           "name": "sub_80100120",
           "size": "164",
           "metadata": {},
-          "address": "2628"
+          "address": "1380"
         },
         {
           "name": "sub_801001C4",
           "size": "144",
           "metadata": {},
-          "address": "2792"
+          "address": "1544"
         },
         {
           "name": "sub_80100254",
           "size": "196",
           "metadata": {},
-          "address": "2936"
+          "address": "1688"
         }
       ],
       "metadata": {
