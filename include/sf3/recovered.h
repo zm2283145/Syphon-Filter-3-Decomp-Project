@@ -470,8 +470,11 @@ void EGSDisplayRegisterInfraredModel(uint32_t model);
 extern uint32_t sf3_infrared_active, sf3_infrared_model;
 void ParticleInitLifeColorNoInfrared(uint32_t life, uint32_t color);
 void ParticleInitLifeColor(uint32_t life, uint32_t color);
+void ParticleInitDirectionZero(void);
 extern uint32_t sf3_particle_life_color_word0, sf3_particle_life_color_word1;
 extern uint32_t sf3_particle_life_color_word2, sf3_particle_life_color_word3;
+extern uint32_t sf3_particle_direction_word0, sf3_particle_direction_word1;
+extern uint32_t sf3_particle_direction_vector[];
 typedef struct SfParticleAngleView {
     uint16_t half_00, half_02;
     uint32_t word_04;

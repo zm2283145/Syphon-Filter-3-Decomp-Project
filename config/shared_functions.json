@@ -52,6 +52,78 @@
   },
   "functions": [
     {
+      "name": "ParticleInitDirectionZero",
+      "address": "0x8006FA78",
+      "size": 40,
+      "target_sha256": "a6b73cf9a647e57f2f243351dcf6aec224445adb0ec55ce605167c8ba06058d9",
+      "source_path": "src/recovered/particle_direction_zero.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "sf3_particle_direction_word0": "0x801224DC",
+        "sf3_particle_direction_word1": "0x801224E0",
+        "sf3_particle_direction_vector": "0x80133240"
+      },
+      "source_project": "sf3_reconstruction_from_sf2_map",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "sf3_particle_direction_word0": "0x80124670",
+          "sf3_particle_direction_word1": "0x80124674",
+          "sf3_particle_direction_vector": "0x801353E4"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "sf3_particle_direction_word0": "0x80122604",
+          "sf3_particle_direction_word1": "0x80122608",
+          "sf3_particle_direction_vector": "0x80133368"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "sf3_particle_direction_word0": "0x80122FEC",
+          "sf3_particle_direction_word1": "0x80122FF0",
+          "sf3_particle_direction_vector": "0x80133CA0"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "sf3_particle_direction_word0": "0x80120E44",
+          "sf3_particle_direction_word1": "0x80120E48",
+          "sf3_particle_direction_vector": "0x80131BA8"
+        }
+      },
+      "prototype_c_verified": true,
+      "sf3_august_address": "0x80070F24",
+      "sf3_august_sha256": "67fd1ce73f45cabaf50738c359758b37780d4ff2b4a56df3a376c80c5b084fc2",
+      "sf3_october_address": "0x8006FB60",
+      "sf3_october_sha256": "0c0a2a11eb9c9b7f29f475675c146cec8e462084bc766c7998bf9140887fbc64",
+      "sf3_demo_ntsc_address": "0x800705DC",
+      "sf3_demo_ntsc_sha256": "eac132b6e7eb4d59be912f7048e16e4a370ae822c47e27486aa152621988cb97",
+      "sf3_demo_pal_s_address": "0x8006F2E4",
+      "sf3_demo_pal_s_sha256": "67235931da4f7ed76c5c0c23932e7fd30551b5a1a15dd1deab110348008c4f34",
+      "sf2_prototype_address": "0x8006A66C",
+      "sf2_prototype_size": 40,
+      "sf2_prototype_sha256": "3c7124f545ede8468f27accba4d4a6a538df52a0bf5d9bbd3971f4b1861a19d0",
+      "sf2_january_prototype_address": "0x8006CAB0",
+      "sf2_january_prototype_size": 40,
+      "sf2_january_prototype_sha256": "801913d3297291ee2ad86b100594ce8ff50cfd462f2955ac9dd083daaf2e24ee",
+      "source_provenance": "OWNreconstructionfrombothcompleteoriginalMAP/EXEintervalsandactualSF3instructions; pinnedPUBLICSF1386/SF26efexactdefinitionsearchfoundnone.FIRSTnaturalPSX/G8/dontforceG0WHOLE5actual+2wholeoriginalCEXACT8.2655344s.Noasm/constraints/volatile/barrier/dummy/ABI-narrowing/policychange. Existingcolor88andALLoldsource/metadataUNCHANGED; attemptedRGBhelperrefactorrevertedwhenadjacentFade196failednaturaldefined-Cmatching.",
+      "behavior_notes": "UnconditionallywriteFULL32zero to TWO SDA4Bviews, then threeabsolutewordlocations atvector+0/+4/+8; retain actualorder. No inputread/boolean/float/typeconversion or fabricatedreturn. ABIvoid/no newcallerclaim. Rawzero32 carriersNOToriginaldirectiontype/coordinateunitproof.",
+      "minimum_view_evidence": "Only2x4BSDAwords+INCOMPLETEabsoluteuint32arrayminimum3words/12B.AllthreeABSaddresspairsindependentlyresolvebase+0/+4/+8all5. Noexistingboundaliasesfound; externviewsallocateNOstorage/claimNOoriginalobject/arraycapacity/fullstruct/fileownership.",
+      "entry_evidence": {
+        "complete40_unique_all_five": true,
+        "actual_native_predecessor_reference_bytes": 196,
+        "all_five_actual_predecessors_grounded": true,
+        "original_named_map_intervals_bytes": 40,
+        "observed_sda_words": 2,
+        "observed_absolute_words": 3,
+        "no_fade_mask_or_lzc_C_credit": true,
+        "excluded_scope": "ActualColor88successorFade196thenDirection40; originalmasked88/44doNOToccupycorrespondingretailSDKgaps/no broaderabsence.Fade196referenceONLY: naturalPSX/CDKdefined-shiftforms200,NOT196; retainedcountmask/no unsafe-shift or bogusreturnABI.SharedRGBrefactorreverted; existing88unchanged."
+      }
+    },
+    {
       "name": "ParticleInitLifeColor",
       "address": "0x8006F95C",
       "size": 88,

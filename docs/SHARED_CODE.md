@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **224 exact C functions, 22,900 code bytes**:
-20 source adaptations from SF1, 139 from SF2, and 65 independently reconstructed
+The SF3 retail build now has **225 exact C functions, 22,940 code bytes**:
+20 source adaptations from SF1, 139 from SF2, and 66 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -1138,8 +1138,27 @@ the SF3 code returns the matching node address.
 | `EGSDisplayPacketAreaFree` (adapted) | `0x800158A4` (80-byte reference) | `0x80015D50` | 108 |
 | `ParticleInitAngle` | `0x8006A4A0` | `0x8006F930` | 20 |
 | `EGSDisplayRequestAnimateHMD` | `0x8001A0C0` | `0x8001AAA8` | 124 |
-| **SF3 map-guided/native subtotal** | | | **4,860** |
-| **Grand total** | | | **22,900** |
+| `ParticleInitDirectionZero` | `0x8006A66C` | `0x8006FA78` | 40 |
+| **SF3 map-guided/native subtotal** | | | **4,900** |
+| **Grand total** | | | **22,940** |
+
+The **own reconstruction** DirectionZero40 independently matches all five
+actual SF3 bodies and both complete named originals with its first natural
+PSX form. It clears two full SDA words, then three full absolute words in
+observed order. The latter use an incomplete array view with only a 12-byte
+observed footprint; the two scalar views observe four bytes each. These
+external declarations allocate nothing and infer no original coordinate
+type, units, array capacity or complete object.
+
+The actual SDK gap after Color88 contains a 196-byte fade body followed
+directly by DirectionZero40, not the originals' two masked variants.
+This is a corresponding-gap observation, not whole-image absence.
+The fade body remains reference-only: two bounded natural compiler profiles
+produce nonmatching 200-byte defined-shift forms, including the count mask.
+No unsafe shift, invented return ABI or register constraint is used to
+remove that difference. Its private source and the attempted shared RGB
+refactor are excluded; the already credited Color88 source is unchanged.
+Neither fade, masked helper nor Lzc receives additional C credit.
 
 Two more **own reconstructions** complete the previously corroborated
 Angle20/NoIR24 and Reg12/Request124 neighbor groups. The already credited
@@ -1450,7 +1469,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 224 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 225 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -1485,7 +1504,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 22,900 exact bytes, 22,848 lie in the main code scope
+module ownership. Of the 22,940 exact bytes, 22,888 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
