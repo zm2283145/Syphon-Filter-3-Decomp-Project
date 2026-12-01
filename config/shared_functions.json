@@ -52,6 +52,906 @@
   },
   "functions": [
     {
+      "name": "TextAddWindow",
+      "source_path": "src/recovered/text_windows.c",
+      "address": "0x800A8700",
+      "size": 416,
+      "target_sha256": "4855af8a87cd707a85b58c1d2e6983ff30b0bfe09121c541297c3de11c5fe178",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "mWindowList": "0x8013BF78",
+        "gSystemTick": "0x801223B8",
+        "gTextCamera": "0x80122720",
+        "iTextDeleteString": "0x800AB504",
+        "EGSListRemove": "0x80026560",
+        "iTextRemoveString": "0x800A9D90",
+        "iMaybeTextUpdate": "0x800A8224",
+        "EGSDisplayDeletePoly": "0x800129C8"
+      },
+      "source_project": "sf2",
+      "source_commit": "08cc3db0da24b515cc833f8642e12badba22a5f4",
+      "sf2_source_path": "src/recovered/text_windows.c",
+      "sf2_source_git_blob": "55154808ac859db9f4ed3c1e45e5af52fc333df6",
+      "sf2_retail_address": "0x800A5B48",
+      "sf2_retail_size": 416,
+      "sf2_retail_sha256": "11cb7566a09417f2292569d8fc55d9d2b43b31e18f8d65fe90a2ab71a6ef1e69",
+      "behavior_notes": "Compare fullword x/y/width/height arguments against signedLH8/A/C/E, geometry match even inactive. ORflags3; unsigned tick>=deadline08; save NEXT before Delete and Remove ORIGINAL node, preserving callback/head effects. Clear byte7 on reuse. Newslot reads FLAGS before index<8 inclonepast adjacent word, initialize80 colors/low16 geometry/background0/byte7/flags3, DO NOT clear stringhead. Firstmatch index or-1; no new overflow/null/active guards.",
+      "source_provenance": "Only new pinned SF2 window source/header/relocation records Git/API-authenticated and read. Seven semantic bodies retained with helper-prefix/include wiring and definition reordering; Background independently adapted to actual SF3 extra16B word0 guard. Complete first5/1004 sourcegroup in ACTUAL address order; separate Mini/Color/Background groups for coverage/semantic differences. NaturalPSX/noasm/constraints/dummy storage.39freshactualCchecks; sevenpublicoriginal bodies and separately private152 background calibration exact BOTH originals, not public168/original152 equivalence. Inline ordinary guard has no standalone helper/alias credit.",
+      "sf2_prototype_address": "0x800A0900",
+      "sf2_prototype_size": 416,
+      "sf2_prototype_sha256": "5a2e93276771183bb76d186ddaa35b1a731231d9b9dcadf09164afed6ba3d883",
+      "sf2_january_prototype_address": "0x800A3E2C",
+      "sf2_january_prototype_size": 416,
+      "sf2_january_prototype_sha256": "3e87c19c7d9e154624bf6e23969a1ad8522b5203f88c3437b99863ccb96b1966",
+      "sf3_august_address": "0x800A9ED0",
+      "sf3_august_sha256": "d9a1e4c6630592d521f0ad61d60cf60a936141abfc809bb052b3c8837c646b33",
+      "sf3_october_address": "0x800A87E8",
+      "sf3_october_sha256": "820ba1e03eb54f396ca6c96a59a857b8f76480479108509760e50fd9ccc25844",
+      "sf3_demo_ntsc_address": "0x800A940C",
+      "sf3_demo_ntsc_sha256": "a48a402e668d24b416e96be507fe307623f2d9df29b8c24231d21aeee97d6870",
+      "sf3_demo_pal_s_address": "0x800A7DF0",
+      "sf3_demo_pal_s_sha256": "80b07407a59cb1f66a5f3cc49de3fa79b9f706cebb9f421b0394f36e471d5ca7",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "mWindowList": "0x8013E11C",
+          "gSystemTick": "0x8012454C",
+          "gTextCamera": "0x801248B4",
+          "iTextDeleteString": "0x800ACCD4",
+          "EGSListRemove": "0x80026E74",
+          "iTextRemoveString": "0x800AB560",
+          "iMaybeTextUpdate": "0x800A99F4",
+          "EGSDisplayDeletePoly": "0x800129FC"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "mWindowList": "0x8013C0A0",
+          "gSystemTick": "0x801224E0",
+          "gTextCamera": "0x80122848",
+          "iTextDeleteString": "0x800AB5EC",
+          "EGSListRemove": "0x8002661C",
+          "iTextRemoveString": "0x800A9E78",
+          "iMaybeTextUpdate": "0x800A830C",
+          "EGSDisplayDeletePoly": "0x800129E0"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "mWindowList": "0x8013C9D8",
+          "gSystemTick": "0x80122EC8",
+          "gTextCamera": "0x80123230",
+          "iTextDeleteString": "0x800AC210",
+          "EGSListRemove": "0x800266FC",
+          "iTextRemoveString": "0x800AAA9C",
+          "iMaybeTextUpdate": "0x800A8F30",
+          "EGSDisplayDeletePoly": "0x800129E4"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "mWindowList": "0x8013A8E0",
+          "gSystemTick": "0x80120D20",
+          "gTextCamera": "0x80121088",
+          "iTextDeleteString": "0x800AAA74",
+          "EGSListRemove": "0x80025F80",
+          "iTextRemoveString": "0x800A93C0",
+          "iMaybeTextUpdate": "0x800A7914",
+          "EGSDisplayDeletePoly": "0x800129E0"
+        }
+      },
+      "entry_evidence": {
+        "complete_unique_actual_intervals_all_claimed_builds": true,
+        "all_scalar_opcodes_branch_offsets_and_closed_own_j26_preserved": true,
+        "ordinary_inline_guard_no_emitted_or_separately_credited_helper": true,
+        "first_five_shared_source_group_exact_extent": 1004,
+        "seven_native_five_region_plus_mini_four_region_claims": true,
+        "original_bodies_scope": "BOTH named full bounds/hash/C. Background uses SEPARATE original152 private calibration only; no unchanged168/original152 claim."
+      },
+      "shared_callee_references": {
+        "retail": {
+          "iTextDeleteString": {
+            "address": "0x800AB504",
+            "size": 148,
+            "sha256": "b405fe63381280de1b7205c89bd61cc2857ffa4f97819f0910c7cce7bc541de9",
+            "c_credit_here": false,
+            "scope": "Complete independently bounded/closed actual reference only; not a new C function or blanket-original equivalence."
+          },
+          "iTextRemoveString": {
+            "address": "0x800A9D90",
+            "size": 180,
+            "sha256": "3dbdfa5b5920ee243552954947be677fefa65102e3c45899e5005ce0c40bc844",
+            "c_credit_here": false,
+            "scope": "Complete independently bounded/closed actual reference only; not a new C function or blanket-original equivalence."
+          },
+          "EGSDisplayDeletePoly": {
+            "address": "0x800129C8",
+            "size": 72,
+            "sha256": "7fbf8374891272c037ce208bdd289574fbc7947fc8510e46626ebe474efc2c5c",
+            "c_credit_here": false,
+            "scope": "Complete independently bounded/closed actual reference only; not a new C function or blanket-original equivalence."
+          },
+          "EGSListRemove": {
+            "address": "0x80026560",
+            "size": 240,
+            "sha256": "2ce34f32e2436b01afdba31bb789be93e59701ba121ad6023139a3a4d5a5cce8",
+            "c_credit_here": false,
+            "scope": "Known240/native C or264/older assertion external reference; existing exclusions/credit unchanged."
+          },
+          "iMaybeTextUpdate": {
+            "address": "0x800A8224",
+            "size": 172,
+            "sha256": "fda150b8738d58270dbb3338443d071efe9bc87bca73ec488cb282965c570bc4",
+            "c_credit_here": false,
+            "scope": "Existing whole C reused once, no new child C credit."
+          },
+          "EGSDisplayBuildPoly4F": {
+            "address": "0x80012AE0",
+            "size": 64,
+            "sha256": "3a9f99ebc85aa91e1da5ee96ae41e12d58b01b7561bcaf8c3be0b884ade33752",
+            "c_credit_here": false,
+            "scope": "Existing whole C reused once, no new child C credit."
+          }
+        },
+        "august": {
+          "iTextDeleteString": {
+            "address": "0x800ACCD4",
+            "size": 148,
+            "sha256": "a3382d7a852392b35a6551c8c6d1a0fe6798e6e4e08db89ba4d4a9c180a19435",
+            "c_credit_here": false,
+            "scope": "Complete independently bounded/closed actual reference only; not a new C function or blanket-original equivalence."
+          },
+          "iTextRemoveString": {
+            "address": "0x800AB560",
+            "size": 180,
+            "sha256": "c38cad082619fe7375b380a26093a01577e391844874be4b5bbe085dccc54ff0",
+            "c_credit_here": false,
+            "scope": "Complete independently bounded/closed actual reference only; not a new C function or blanket-original equivalence."
+          },
+          "EGSDisplayDeletePoly": {
+            "address": "0x800129FC",
+            "size": 72,
+            "sha256": "c7e44b2963142ddcb862544006bc4d136821140381589bf49d55d2b930ac4cc8",
+            "c_credit_here": false,
+            "scope": "Complete independently bounded/closed actual reference only; not a new C function or blanket-original equivalence."
+          },
+          "EGSListRemove": {
+            "address": "0x80026E74",
+            "size": 264,
+            "sha256": "e96127e71c80afa4ae7030c0fca9836839144a783378d57d23288156cdb9ab35",
+            "c_credit_here": false,
+            "scope": "Known240/native C or264/older assertion external reference; existing exclusions/credit unchanged."
+          },
+          "iMaybeTextUpdate": {
+            "address": "0x800A99F4",
+            "size": 172,
+            "sha256": "37719745528aa1e87571e2cecdca55fe18e0ac9492f337349c42740d2b057587",
+            "c_credit_here": false,
+            "scope": "Existing whole C reused once, no new child C credit."
+          },
+          "EGSDisplayBuildPoly4F": {
+            "address": "0x80012B14",
+            "size": 64,
+            "sha256": "3a9f99ebc85aa91e1da5ee96ae41e12d58b01b7561bcaf8c3be0b884ade33752",
+            "c_credit_here": false,
+            "scope": "Existing whole C reused once, no new child C credit."
+          }
+        },
+        "october": {
+          "iTextDeleteString": {
+            "address": "0x800AB5EC",
+            "size": 148,
+            "sha256": "1dc37ceb85337682b859621fed6684f6091bd37697e67733369872c32960279d",
+            "c_credit_here": false,
+            "scope": "Complete independently bounded/closed actual reference only; not a new C function or blanket-original equivalence."
+          },
+          "iTextRemoveString": {
+            "address": "0x800A9E78",
+            "size": 180,
+            "sha256": "5265afe7f0978cc23fac59d971a19b5b8f31cffa9c65fa85bf9172c20b608736",
+            "c_credit_here": false,
+            "scope": "Complete independently bounded/closed actual reference only; not a new C function or blanket-original equivalence."
+          },
+          "EGSDisplayDeletePoly": {
+            "address": "0x800129E0",
+            "size": 72,
+            "sha256": "1606990ba3f549a7a963f42c9e1ca0ba6328731804af08d6e007ba66c9b68351",
+            "c_credit_here": false,
+            "scope": "Complete independently bounded/closed actual reference only; not a new C function or blanket-original equivalence."
+          },
+          "EGSListRemove": {
+            "address": "0x8002661C",
+            "size": 240,
+            "sha256": "0e3834bcc9a6d86a33a88a8f1681aa0531a2cab5ab71ba5aca94f566f5f3239a",
+            "c_credit_here": false,
+            "scope": "Known240/native C or264/older assertion external reference; existing exclusions/credit unchanged."
+          },
+          "iMaybeTextUpdate": {
+            "address": "0x800A830C",
+            "size": 172,
+            "sha256": "098b0b11060067ff13670a2879e3b76f059c6fc095eb2e8ed787d679f3b56a0b",
+            "c_credit_here": false,
+            "scope": "Existing whole C reused once, no new child C credit."
+          },
+          "EGSDisplayBuildPoly4F": {
+            "address": "0x80012AF8",
+            "size": 64,
+            "sha256": "3a9f99ebc85aa91e1da5ee96ae41e12d58b01b7561bcaf8c3be0b884ade33752",
+            "c_credit_here": false,
+            "scope": "Existing whole C reused once, no new child C credit."
+          }
+        },
+        "demo_ntsc": {
+          "iTextDeleteString": {
+            "address": "0x800AC210",
+            "size": 148,
+            "sha256": "a0e67f49d9c947c6c3468e97be431eb2a7ddf705eed48c854c89072471689b82",
+            "c_credit_here": false,
+            "scope": "Complete independently bounded/closed actual reference only; not a new C function or blanket-original equivalence."
+          },
+          "iTextRemoveString": {
+            "address": "0x800AAA9C",
+            "size": 180,
+            "sha256": "3f3fd38af48a7a8f846eb2b600a78da2a5f002734e21341a57626a8800b72add",
+            "c_credit_here": false,
+            "scope": "Complete independently bounded/closed actual reference only; not a new C function or blanket-original equivalence."
+          },
+          "EGSDisplayDeletePoly": {
+            "address": "0x800129E4",
+            "size": 72,
+            "sha256": "a51e4f1a4d2ba13f814fc1308b6a8797e1eb7b2628c9fdf4fb3f4a8ff7ae2a8a",
+            "c_credit_here": false,
+            "scope": "Complete independently bounded/closed actual reference only; not a new C function or blanket-original equivalence."
+          },
+          "EGSListRemove": {
+            "address": "0x800266FC",
+            "size": 264,
+            "sha256": "8cc4be3fdb294e04c5108ffc99919417ef446fc0d882dc60bc644c871f5326af",
+            "c_credit_here": false,
+            "scope": "Known240/native C or264/older assertion external reference; existing exclusions/credit unchanged."
+          },
+          "iMaybeTextUpdate": {
+            "address": "0x800A8F30",
+            "size": 172,
+            "sha256": "7014adc5b788064518ed9327a70de5bc20af2f703ebb574f8eb36952d3d1c17e",
+            "c_credit_here": false,
+            "scope": "Existing whole C reused once, no new child C credit."
+          },
+          "EGSDisplayBuildPoly4F": {
+            "address": "0x80012AFC",
+            "size": 64,
+            "sha256": "3a9f99ebc85aa91e1da5ee96ae41e12d58b01b7561bcaf8c3be0b884ade33752",
+            "c_credit_here": false,
+            "scope": "Existing whole C reused once, no new child C credit."
+          }
+        },
+        "demo_pal_s": {
+          "iTextDeleteString": {
+            "address": "0x800AAA74",
+            "size": 148,
+            "sha256": "9f04d46cd3f74e49285eb9e55f025dfb87a430a6c81669746817ff29bb6195be",
+            "c_credit_here": false,
+            "scope": "Complete independently bounded/closed actual reference only; not a new C function or blanket-original equivalence."
+          },
+          "iTextRemoveString": {
+            "address": "0x800A93C0",
+            "size": 180,
+            "sha256": "54148af2aa3a6d085f00650654ee9500718119e083cc454af10a6c499839416d",
+            "c_credit_here": false,
+            "scope": "Complete independently bounded/closed actual reference only; not a new C function or blanket-original equivalence."
+          },
+          "EGSDisplayDeletePoly": {
+            "address": "0x800129E0",
+            "size": 72,
+            "sha256": "42cec979538ec8f3df7cd1429067e149e6fd860bdd1df161c13257025479fb5e",
+            "c_credit_here": false,
+            "scope": "Complete independently bounded/closed actual reference only; not a new C function or blanket-original equivalence."
+          },
+          "EGSListRemove": {
+            "address": "0x80025F80",
+            "size": 240,
+            "sha256": "f502015a11ebd4e39ebccfc97022af43475a65ee9a64cc708205769f6f446aa6",
+            "c_credit_here": false,
+            "scope": "Known240/native C or264/older assertion external reference; existing exclusions/credit unchanged."
+          },
+          "iMaybeTextUpdate": {
+            "address": "0x800A7914",
+            "size": 172,
+            "sha256": "4169871b41c2fefa84d58dbc1c40a8d03376de4bbce20ef3ae2741813a4db7a2",
+            "c_credit_here": false,
+            "scope": "Existing whole C reused once, no new child C credit."
+          },
+          "EGSDisplayBuildPoly4F": {
+            "address": "0x80012AF8",
+            "size": 64,
+            "sha256": "3a9f99ebc85aa91e1da5ee96ae41e12d58b01b7561bcaf8c3be0b884ade33752",
+            "c_credit_here": false,
+            "scope": "Existing whole C reused once, no new child C credit."
+          }
+        }
+      },
+      "field_view_scope": "Minimum window24 with fullflags0, RGB4/5/6, byte7, signed16 geometry8/A/C/E, background10, strings14. Stringdeadline08 explicitly refined without changing offsets/oldC. Constructor table address agrees with ALL setter lookups, internalupperbound=base+192. Original onepast may have another MAP label: address identity ONLY, not a new message/runtime-object claim."
+    },
+    {
+      "name": "iTextRemoveWindow",
+      "source_path": "src/recovered/text_windows.c",
+      "address": "0x800A88A0",
+      "size": 128,
+      "target_sha256": "635c153f62bf208e009b59d447f542d0323db8668678dd0d819d43c03f7f86cd",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "mWindowList": "0x8013BF78",
+        "gSystemTick": "0x801223B8",
+        "gTextCamera": "0x80122720",
+        "iTextDeleteString": "0x800AB504",
+        "EGSListRemove": "0x80026560",
+        "iTextRemoveString": "0x800A9D90",
+        "iMaybeTextUpdate": "0x800A8224",
+        "EGSDisplayDeletePoly": "0x800129C8"
+      },
+      "source_project": "sf2",
+      "source_commit": "08cc3db0da24b515cc833f8642e12badba22a5f4",
+      "sf2_source_path": "src/recovered/text_windows.c",
+      "sf2_source_git_blob": "55154808ac859db9f4ed3c1e45e5af52fc333df6",
+      "sf2_retail_address": "0x800A5CE8",
+      "sf2_retail_size": 128,
+      "sf2_retail_sha256": "6605f81c31e2f06b4847b77876227bad55ea1317228c31a1cbe90fa4a72c6341",
+      "behavior_notes": "ONLY unsignedUPPERbound against mWindowList+8, no lower/null/alignment/active check. Walk string list and read NEXT AFTER iTextRemoveString callback. Empty head clearsbit1; otherwise no immediate head/active clear; fullv0one orupperboundzero.",
+      "source_provenance": "Only new pinned SF2 window source/header/relocation records Git/API-authenticated and read. Seven semantic bodies retained with helper-prefix/include wiring and definition reordering; Background independently adapted to actual SF3 extra16B word0 guard. Complete first5/1004 sourcegroup in ACTUAL address order; separate Mini/Color/Background groups for coverage/semantic differences. NaturalPSX/noasm/constraints/dummy storage.39freshactualCchecks; sevenpublicoriginal bodies and separately private152 background calibration exact BOTH originals, not public168/original152 equivalence. Inline ordinary guard has no standalone helper/alias credit.",
+      "sf2_prototype_address": "0x800A0AA0",
+      "sf2_prototype_size": 128,
+      "sf2_prototype_sha256": "5442ae7010aa3bf3bfe6528428e3a6b6993b12464edc24fd7e2ceff6652753ae",
+      "sf2_january_prototype_address": "0x800A3FCC",
+      "sf2_january_prototype_size": 128,
+      "sf2_january_prototype_sha256": "411262cbc87ae56c47a6b9f164846f1af8a61f05654748995e8e1501dcf5dd40",
+      "sf3_august_address": "0x800AA070",
+      "sf3_august_sha256": "1e696e4785c87ee3743f0e22e81c67c726fb3ee246fc97fdbeaf3ad7e9a93f43",
+      "sf3_october_address": "0x800A8988",
+      "sf3_october_sha256": "7f3f1e67a9e3aa89b836a5bcbf694838c720ba5b6b92981cf45ffcb3a3529fc8",
+      "sf3_demo_ntsc_address": "0x800A95AC",
+      "sf3_demo_ntsc_sha256": "b400453f8347363bb52d1c5fe3a8a2106b9fb04e46e63796999d426f72874a8e",
+      "sf3_demo_pal_s_address": "0x800A7F90",
+      "sf3_demo_pal_s_sha256": "e8f902822259b78cb8e45fd54b0e670cc2537099cf5754785afd4e37469b92d5",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "mWindowList": "0x8013E11C",
+          "gSystemTick": "0x8012454C",
+          "gTextCamera": "0x801248B4",
+          "iTextDeleteString": "0x800ACCD4",
+          "EGSListRemove": "0x80026E74",
+          "iTextRemoveString": "0x800AB560",
+          "iMaybeTextUpdate": "0x800A99F4",
+          "EGSDisplayDeletePoly": "0x800129FC"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "mWindowList": "0x8013C0A0",
+          "gSystemTick": "0x801224E0",
+          "gTextCamera": "0x80122848",
+          "iTextDeleteString": "0x800AB5EC",
+          "EGSListRemove": "0x8002661C",
+          "iTextRemoveString": "0x800A9E78",
+          "iMaybeTextUpdate": "0x800A830C",
+          "EGSDisplayDeletePoly": "0x800129E0"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "mWindowList": "0x8013C9D8",
+          "gSystemTick": "0x80122EC8",
+          "gTextCamera": "0x80123230",
+          "iTextDeleteString": "0x800AC210",
+          "EGSListRemove": "0x800266FC",
+          "iTextRemoveString": "0x800AAA9C",
+          "iMaybeTextUpdate": "0x800A8F30",
+          "EGSDisplayDeletePoly": "0x800129E4"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "mWindowList": "0x8013A8E0",
+          "gSystemTick": "0x80120D20",
+          "gTextCamera": "0x80121088",
+          "iTextDeleteString": "0x800AAA74",
+          "EGSListRemove": "0x80025F80",
+          "iTextRemoveString": "0x800A93C0",
+          "iMaybeTextUpdate": "0x800A7914",
+          "EGSDisplayDeletePoly": "0x800129E0"
+        }
+      },
+      "entry_evidence": {
+        "complete_unique_actual_intervals_all_claimed_builds": true,
+        "all_scalar_opcodes_branch_offsets_and_closed_own_j26_preserved": true,
+        "ordinary_inline_guard_no_emitted_or_separately_credited_helper": true,
+        "first_five_shared_source_group_exact_extent": 1004,
+        "seven_native_five_region_plus_mini_four_region_claims": true,
+        "original_bodies_scope": "BOTH named full bounds/hash/C. Background uses SEPARATE original152 private calibration only; no unchanged168/original152 claim."
+      }
+    },
+    {
+      "name": "TextRemoveWindow",
+      "source_path": "src/recovered/text_windows.c",
+      "address": "0x800A8920",
+      "size": 100,
+      "target_sha256": "6fe99e155191dc350f418b09e376ccd4709220dec2ace4ba2592d6d62f47fa0c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "mWindowList": "0x8013BF78",
+        "gSystemTick": "0x801223B8",
+        "gTextCamera": "0x80122720",
+        "iTextDeleteString": "0x800AB504",
+        "EGSListRemove": "0x80026560",
+        "iTextRemoveString": "0x800A9D90",
+        "iMaybeTextUpdate": "0x800A8224",
+        "EGSDisplayDeletePoly": "0x800129C8"
+      },
+      "source_project": "sf2",
+      "source_commit": "08cc3db0da24b515cc833f8642e12badba22a5f4",
+      "sf2_source_path": "src/recovered/text_windows.c",
+      "sf2_source_git_blob": "55154808ac859db9f4ed3c1e45e5af52fc333df6",
+      "sf2_retail_address": "0x800A5D68",
+      "sf2_retail_size": 100,
+      "sf2_retail_sha256": "12f95e13576dfd5017848a26be40d01c580fe98e2f51301255c53d9af78cdac1",
+      "behavior_notes": "Fullunsignedindex8 guard FIRST, but MaybeTextUpdate called EVENinvalid. Ifvalid then call actual internal remover and LOWBYTE its result; invalidreturns0.",
+      "source_provenance": "Only new pinned SF2 window source/header/relocation records Git/API-authenticated and read. Seven semantic bodies retained with helper-prefix/include wiring and definition reordering; Background independently adapted to actual SF3 extra16B word0 guard. Complete first5/1004 sourcegroup in ACTUAL address order; separate Mini/Color/Background groups for coverage/semantic differences. NaturalPSX/noasm/constraints/dummy storage.39freshactualCchecks; sevenpublicoriginal bodies and separately private152 background calibration exact BOTH originals, not public168/original152 equivalence. Inline ordinary guard has no standalone helper/alias credit.",
+      "sf2_prototype_address": "0x800A0B20",
+      "sf2_prototype_size": 100,
+      "sf2_prototype_sha256": "939e4a22550960f2fd565d9bdad65484a25929fd6c2a0510338c743bcd7e4ae8",
+      "sf2_january_prototype_address": "0x800A404C",
+      "sf2_january_prototype_size": 100,
+      "sf2_january_prototype_sha256": "d0356905da27dfcdf7e4d65e9104e32c75da21a66e67b2471eba529f11a2a718",
+      "sf3_august_address": "0x800AA0F0",
+      "sf3_august_sha256": "f40d7b7453feab11c7837c45a226719c843cb7c286266c6553839230437f7433",
+      "sf3_october_address": "0x800A8A08",
+      "sf3_october_sha256": "a29c4421e3f375bf0b03d21acb23cdeddfdf11ea74961859370d229bd725739a",
+      "sf3_demo_ntsc_address": "0x800A962C",
+      "sf3_demo_ntsc_sha256": "ae00eb9954db132f2f87b42719e2492090e6e83c9b2a72baffa8a6c7ff078d4c",
+      "sf3_demo_pal_s_address": "0x800A8010",
+      "sf3_demo_pal_s_sha256": "20b8ba15a7de2147f315dbc66aa5680e282845171fae571cfb0b2ff9f71927ee",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "mWindowList": "0x8013E11C",
+          "gSystemTick": "0x8012454C",
+          "gTextCamera": "0x801248B4",
+          "iTextDeleteString": "0x800ACCD4",
+          "EGSListRemove": "0x80026E74",
+          "iTextRemoveString": "0x800AB560",
+          "iMaybeTextUpdate": "0x800A99F4",
+          "EGSDisplayDeletePoly": "0x800129FC"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "mWindowList": "0x8013C0A0",
+          "gSystemTick": "0x801224E0",
+          "gTextCamera": "0x80122848",
+          "iTextDeleteString": "0x800AB5EC",
+          "EGSListRemove": "0x8002661C",
+          "iTextRemoveString": "0x800A9E78",
+          "iMaybeTextUpdate": "0x800A830C",
+          "EGSDisplayDeletePoly": "0x800129E0"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "mWindowList": "0x8013C9D8",
+          "gSystemTick": "0x80122EC8",
+          "gTextCamera": "0x80123230",
+          "iTextDeleteString": "0x800AC210",
+          "EGSListRemove": "0x800266FC",
+          "iTextRemoveString": "0x800AAA9C",
+          "iMaybeTextUpdate": "0x800A8F30",
+          "EGSDisplayDeletePoly": "0x800129E4"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "mWindowList": "0x8013A8E0",
+          "gSystemTick": "0x80120D20",
+          "gTextCamera": "0x80121088",
+          "iTextDeleteString": "0x800AAA74",
+          "EGSListRemove": "0x80025F80",
+          "iTextRemoveString": "0x800A93C0",
+          "iMaybeTextUpdate": "0x800A7914",
+          "EGSDisplayDeletePoly": "0x800129E0"
+        }
+      },
+      "entry_evidence": {
+        "complete_unique_actual_intervals_all_claimed_builds": true,
+        "all_scalar_opcodes_branch_offsets_and_closed_own_j26_preserved": true,
+        "ordinary_inline_guard_no_emitted_or_separately_credited_helper": true,
+        "first_five_shared_source_group_exact_extent": 1004,
+        "seven_native_five_region_plus_mini_four_region_claims": true,
+        "original_bodies_scope": "BOTH named full bounds/hash/C. Background uses SEPARATE original152 private calibration only; no unchanged168/original152 claim."
+      }
+    },
+    {
+      "name": "TextRemoveWindowNow",
+      "source_path": "src/recovered/text_windows.c",
+      "address": "0x800A8984",
+      "size": 188,
+      "target_sha256": "188852f7a686ecebd179252c7953d7c2b4c918ed1ff291094d1fa5966705eadd",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "mWindowList": "0x8013BF78",
+        "gSystemTick": "0x801223B8",
+        "gTextCamera": "0x80122720",
+        "iTextDeleteString": "0x800AB504",
+        "EGSListRemove": "0x80026560",
+        "iTextRemoveString": "0x800A9D90",
+        "iMaybeTextUpdate": "0x800A8224",
+        "EGSDisplayDeletePoly": "0x800129C8"
+      },
+      "source_project": "sf2",
+      "source_commit": "08cc3db0da24b515cc833f8642e12badba22a5f4",
+      "sf2_source_path": "src/recovered/text_windows.c",
+      "sf2_source_git_blob": "55154808ac859db9f4ed3c1e45e5af52fc333df6",
+      "sf2_retail_address": "0x800A5DCC",
+      "sf2_retail_size": 188,
+      "sf2_retail_sha256": "364b0c5dec378ffc89f01d37313765aa806037c11cc83ded28177dcf5bcb0827",
+      "behavior_notes": "Invalidindex returns0 before anyupdates. Whilehead, Delete current value then RELOADhead for Remove, not cachedoriginalnode. Clearbit1; DeletePoly onlynonzero background AND fullword0!=0, using linked gTextCamera. Then MaybeUpdate/1. Existing Remove240/native or264/assertion external coverage preserved, not recredited.",
+      "source_provenance": "Only new pinned SF2 window source/header/relocation records Git/API-authenticated and read. Seven semantic bodies retained with helper-prefix/include wiring and definition reordering; Background independently adapted to actual SF3 extra16B word0 guard. Complete first5/1004 sourcegroup in ACTUAL address order; separate Mini/Color/Background groups for coverage/semantic differences. NaturalPSX/noasm/constraints/dummy storage.39freshactualCchecks; sevenpublicoriginal bodies and separately private152 background calibration exact BOTH originals, not public168/original152 equivalence. Inline ordinary guard has no standalone helper/alias credit.",
+      "sf2_prototype_address": "0x800A0B84",
+      "sf2_prototype_size": 188,
+      "sf2_prototype_sha256": "9844cf8c9337e911824580b95fde999960c3803ab4b043fe96cb95f7de2ff15f",
+      "sf2_january_prototype_address": "0x800A40B0",
+      "sf2_january_prototype_size": 188,
+      "sf2_january_prototype_sha256": "b6be4bedf6169c6c2214467e0d4b0bb4b3fdf0fa88025083f80b1b6dbf660815",
+      "sf3_august_address": "0x800AA154",
+      "sf3_august_sha256": "fce6495a05715d86e03dbaa54e033de716725b0beff2ee352073fd128793f4de",
+      "sf3_october_address": "0x800A8A6C",
+      "sf3_october_sha256": "de003a2049d82763196142ffa5e258e3943fa49417adf201250c06510d54eea2",
+      "sf3_demo_ntsc_address": "0x800A9690",
+      "sf3_demo_ntsc_sha256": "655eca95ba75f54c68d544a4cbbd9b48ccbff8e5f39a05d9d5a55fa305670ed3",
+      "sf3_demo_pal_s_address": "0x800A8074",
+      "sf3_demo_pal_s_sha256": "ed65468e44adb662ed9fed8f5f765c1c0607191979656bdccf3a271444a3aede",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "mWindowList": "0x8013E11C",
+          "gSystemTick": "0x8012454C",
+          "gTextCamera": "0x801248B4",
+          "iTextDeleteString": "0x800ACCD4",
+          "EGSListRemove": "0x80026E74",
+          "iTextRemoveString": "0x800AB560",
+          "iMaybeTextUpdate": "0x800A99F4",
+          "EGSDisplayDeletePoly": "0x800129FC"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "mWindowList": "0x8013C0A0",
+          "gSystemTick": "0x801224E0",
+          "gTextCamera": "0x80122848",
+          "iTextDeleteString": "0x800AB5EC",
+          "EGSListRemove": "0x8002661C",
+          "iTextRemoveString": "0x800A9E78",
+          "iMaybeTextUpdate": "0x800A830C",
+          "EGSDisplayDeletePoly": "0x800129E0"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "mWindowList": "0x8013C9D8",
+          "gSystemTick": "0x80122EC8",
+          "gTextCamera": "0x80123230",
+          "iTextDeleteString": "0x800AC210",
+          "EGSListRemove": "0x800266FC",
+          "iTextRemoveString": "0x800AAA9C",
+          "iMaybeTextUpdate": "0x800A8F30",
+          "EGSDisplayDeletePoly": "0x800129E4"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "mWindowList": "0x8013A8E0",
+          "gSystemTick": "0x80120D20",
+          "gTextCamera": "0x80121088",
+          "iTextDeleteString": "0x800AAA74",
+          "EGSListRemove": "0x80025F80",
+          "iTextRemoveString": "0x800A93C0",
+          "iMaybeTextUpdate": "0x800A7914",
+          "EGSDisplayDeletePoly": "0x800129E0"
+        }
+      },
+      "entry_evidence": {
+        "complete_unique_actual_intervals_all_claimed_builds": true,
+        "all_scalar_opcodes_branch_offsets_and_closed_own_j26_preserved": true,
+        "ordinary_inline_guard_no_emitted_or_separately_credited_helper": true,
+        "first_five_shared_source_group_exact_extent": 1004,
+        "seven_native_five_region_plus_mini_four_region_claims": true,
+        "original_bodies_scope": "BOTH named full bounds/hash/C. Background uses SEPARATE original152 private calibration only; no unchanged168/original152 claim."
+      }
+    },
+    {
+      "name": "TextSetWindowJustification",
+      "source_path": "src/recovered/text_windows.c",
+      "address": "0x800A8A40",
+      "size": 172,
+      "target_sha256": "5fbba2d5c72e13f64f4985918716eb18e0fea2af3d374400bfe0f7f81ffd717c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "mWindowList": "0x8013BF78",
+        "gSystemTick": "0x801223B8",
+        "gTextCamera": "0x80122720",
+        "iTextDeleteString": "0x800AB504",
+        "EGSListRemove": "0x80026560",
+        "iTextRemoveString": "0x800A9D90",
+        "iMaybeTextUpdate": "0x800A8224",
+        "EGSDisplayDeletePoly": "0x800129C8"
+      },
+      "source_project": "sf2",
+      "source_commit": "08cc3db0da24b515cc833f8642e12badba22a5f4",
+      "sf2_source_path": "src/recovered/text_windows.c",
+      "sf2_source_git_blob": "55154808ac859db9f4ed3c1e45e5af52fc333df6",
+      "sf2_retail_address": "0x800A5E88",
+      "sf2_retail_size": 172,
+      "sf2_retail_sha256": "a82fcfb2467f5d3ea8a54fee8fe54486307ebc44a90e219e4c27f86bcd0db357",
+      "behavior_notes": "Ordinaryguardfirstinline fullunsignedindex8 lookup. SwitchFULL32 -1/0/1 only; preserve independent OR/AND stores and highflagbits.0 sets4/clears8,-1 clears4and8,1 clears4/sets8; other values untouched.",
+      "source_provenance": "Only new pinned SF2 window source/header/relocation records Git/API-authenticated and read. Seven semantic bodies retained with helper-prefix/include wiring and definition reordering; Background independently adapted to actual SF3 extra16B word0 guard. Complete first5/1004 sourcegroup in ACTUAL address order; separate Mini/Color/Background groups for coverage/semantic differences. NaturalPSX/noasm/constraints/dummy storage.39freshactualCchecks; sevenpublicoriginal bodies and separately private152 background calibration exact BOTH originals, not public168/original152 equivalence. Inline ordinary guard has no standalone helper/alias credit.",
+      "sf2_prototype_address": "0x800A0C40",
+      "sf2_prototype_size": 172,
+      "sf2_prototype_sha256": "091c68654295197ab4c5f18da9f5117b088cd5ac4d03deb0c6191f8dd846c249",
+      "sf2_january_prototype_address": "0x800A416C",
+      "sf2_january_prototype_size": 172,
+      "sf2_january_prototype_sha256": "c863f53065922b5e239e81036085b85eb0764a6afd8b670d29c9f4c56b2b5a9e",
+      "sf3_august_address": "0x800AA210",
+      "sf3_august_sha256": "f98ab59ca1cbc46ad6aaebcc381109ae30a984e7d120e3373d52191b8cc8d24a",
+      "sf3_october_address": "0x800A8B28",
+      "sf3_october_sha256": "31e6d9aecfff7ad0a0369387c8348ff22960be8265e2c2431ba15ae6a8cc70a3",
+      "sf3_demo_ntsc_address": "0x800A974C",
+      "sf3_demo_ntsc_sha256": "cb132561fe659eed3bfa1ffd6ff49d8475e86fc60de9e726ae5250b17a4dcb1d",
+      "sf3_demo_pal_s_address": "0x800A8130",
+      "sf3_demo_pal_s_sha256": "55acc21aa68ef2c6817814b5d9157a9df6b8e03827b582964ce791eb50892950",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "mWindowList": "0x8013E11C",
+          "gSystemTick": "0x8012454C",
+          "gTextCamera": "0x801248B4",
+          "iTextDeleteString": "0x800ACCD4",
+          "EGSListRemove": "0x80026E74",
+          "iTextRemoveString": "0x800AB560",
+          "iMaybeTextUpdate": "0x800A99F4",
+          "EGSDisplayDeletePoly": "0x800129FC"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "mWindowList": "0x8013C0A0",
+          "gSystemTick": "0x801224E0",
+          "gTextCamera": "0x80122848",
+          "iTextDeleteString": "0x800AB5EC",
+          "EGSListRemove": "0x8002661C",
+          "iTextRemoveString": "0x800A9E78",
+          "iMaybeTextUpdate": "0x800A830C",
+          "EGSDisplayDeletePoly": "0x800129E0"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "mWindowList": "0x8013C9D8",
+          "gSystemTick": "0x80122EC8",
+          "gTextCamera": "0x80123230",
+          "iTextDeleteString": "0x800AC210",
+          "EGSListRemove": "0x800266FC",
+          "iTextRemoveString": "0x800AAA9C",
+          "iMaybeTextUpdate": "0x800A8F30",
+          "EGSDisplayDeletePoly": "0x800129E4"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "mWindowList": "0x8013A8E0",
+          "gSystemTick": "0x80120D20",
+          "gTextCamera": "0x80121088",
+          "iTextDeleteString": "0x800AAA74",
+          "EGSListRemove": "0x80025F80",
+          "iTextRemoveString": "0x800A93C0",
+          "iMaybeTextUpdate": "0x800A7914",
+          "EGSDisplayDeletePoly": "0x800129E0"
+        }
+      },
+      "entry_evidence": {
+        "complete_unique_actual_intervals_all_claimed_builds": true,
+        "all_scalar_opcodes_branch_offsets_and_closed_own_j26_preserved": true,
+        "ordinary_inline_guard_no_emitted_or_separately_credited_helper": true,
+        "first_five_shared_source_group_exact_extent": 1004,
+        "seven_native_five_region_plus_mini_four_region_claims": true,
+        "original_bodies_scope": "BOTH named full bounds/hash/C. Background uses SEPARATE original152 private calibration only; no unchanged168/original152 claim."
+      }
+    },
+    {
+      "name": "TextSetWindowMini",
+      "source_path": "src/recovered/text_window_mini.c",
+      "address": "0x800A8AEC",
+      "size": 92,
+      "target_sha256": "fffe62246a226d005ab147d4d2e266d5285050e65a5efa40ec4a537ad3817e86",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mWindowList": "0x8013BF78"
+      },
+      "source_project": "sf2",
+      "source_commit": "08cc3db0da24b515cc833f8642e12badba22a5f4",
+      "sf2_source_path": "src/recovered/text_windows.c",
+      "sf2_source_git_blob": "55154808ac859db9f4ed3c1e45e5af52fc333df6",
+      "sf2_retail_address": "0x800A5F34",
+      "sf2_retail_size": 92,
+      "sf2_retail_sha256": "29d11678329f5b0ab2ece9dd834b15fb34cd1b10ede5ca5d4dfbc94ee0051bef",
+      "behavior_notes": "Fullunsignedindex8 guard; onlyLOWBYTE mini controlsbit10. Release92exactfourbuilds. PAL-S72 ignoresmini andalwaysclears10: explicitly excluded/reference-only, NOT92Ccredit.",
+      "source_provenance": "Only new pinned SF2 window source/header/relocation records Git/API-authenticated and read. Seven semantic bodies retained with helper-prefix/include wiring and definition reordering; Background independently adapted to actual SF3 extra16B word0 guard. Complete first5/1004 sourcegroup in ACTUAL address order; separate Mini/Color/Background groups for coverage/semantic differences. NaturalPSX/noasm/constraints/dummy storage.39freshactualCchecks; sevenpublicoriginal bodies and separately private152 background calibration exact BOTH originals, not public168/original152 equivalence. Inline ordinary guard has no standalone helper/alias credit.",
+      "sf2_prototype_address": "0x800A0CEC",
+      "sf2_prototype_size": 92,
+      "sf2_prototype_sha256": "fbc60e2069a21c55bd5db0576e51fda1be14a6a821cc7f30ce77c177f9e775d6",
+      "sf2_january_prototype_address": "0x800A4218",
+      "sf2_january_prototype_size": 92,
+      "sf2_january_prototype_sha256": "c7c9c6a29c4545517319b6205b807a5ef81582b56d735d0210b81eeacb88039d",
+      "sf3_august_address": "0x800AA2BC",
+      "sf3_august_sha256": "4ebc596885c949483200b7dc510e81b40ef0cec246a9be949a82986a088f10aa",
+      "sf3_october_address": "0x800A8BD4",
+      "sf3_october_sha256": "025bcee93043794009e0f15e3530ef6270e6768791862889a554dc17dfe55ac2",
+      "sf3_demo_ntsc_address": "0x800A97F8",
+      "sf3_demo_ntsc_sha256": "e5bd2b6336452a1b2ef2eb8c711f881ab57f4251d87a911bf4c01b1da28c0524",
+      "sf3_demo_pal_s_address": null,
+      "excluded_gameplay_variants": {
+        "demo_pal_s": {
+          "address": "0x800A81DC",
+          "size": 72,
+          "sha256": "57faf3d6c947d0f68b0732920dad42a115f271e07c969888a64ae1798a88a05a",
+          "c_credit_here": false,
+          "behavior": "Complete PAL-S variant ignores mini argument and always CLEARS10 after fullindex8 guard, not release92 conditional setting/clearing. No source/byte credit."
+        }
+      },
+      "regional_linker_symbols": {
+        "august": {
+          "mWindowList": "0x8013E11C"
+        },
+        "october": {
+          "mWindowList": "0x8013C0A0"
+        },
+        "demo_ntsc": {
+          "mWindowList": "0x8013C9D8"
+        }
+      },
+      "entry_evidence": {
+        "complete_unique_actual_intervals_all_claimed_builds": true,
+        "all_scalar_opcodes_branch_offsets_and_closed_own_j26_preserved": true,
+        "ordinary_inline_guard_no_emitted_or_separately_credited_helper": true,
+        "first_five_shared_source_group_exact_extent": null,
+        "seven_native_five_region_plus_mini_four_region_claims": true,
+        "original_bodies_scope": "BOTH named full bounds/hash/C. Background uses SEPARATE original152 private calibration only; no unchanged168/original152 claim."
+      }
+    },
+    {
+      "name": "TextSetWindowColor",
+      "source_path": "src/recovered/text_window_color.c",
+      "address": "0x800A8B48",
+      "size": 68,
+      "target_sha256": "61bea58be0902096f93ab9d74133d2d89edac00ade13c7068543703cff00186d",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mWindowList": "0x8013BF78"
+      },
+      "source_project": "sf2",
+      "source_commit": "08cc3db0da24b515cc833f8642e12badba22a5f4",
+      "sf2_source_path": "src/recovered/text_windows.c",
+      "sf2_source_git_blob": "55154808ac859db9f4ed3c1e45e5af52fc333df6",
+      "sf2_retail_address": "0x800A5F90",
+      "sf2_retail_size": 68,
+      "sf2_retail_sha256": "b68f8f05713483be5350a1f2d00881b7d2b0a73a1c6791ef33ce6feca157bc27",
+      "behavior_notes": "Fullunsignedindex8 guard then threeLOWBYTE stores4/5/6 in observedorder, noactive/extra bounds/null check.",
+      "source_provenance": "Only new pinned SF2 window source/header/relocation records Git/API-authenticated and read. Seven semantic bodies retained with helper-prefix/include wiring and definition reordering; Background independently adapted to actual SF3 extra16B word0 guard. Complete first5/1004 sourcegroup in ACTUAL address order; separate Mini/Color/Background groups for coverage/semantic differences. NaturalPSX/noasm/constraints/dummy storage.39freshactualCchecks; sevenpublicoriginal bodies and separately private152 background calibration exact BOTH originals, not public168/original152 equivalence. Inline ordinary guard has no standalone helper/alias credit.",
+      "sf2_prototype_address": "0x800A0D48",
+      "sf2_prototype_size": 68,
+      "sf2_prototype_sha256": "3253cfa4a7d21e7470558c80bef466cf4ab20edf037397107f476bd2cd06eea7",
+      "sf2_january_prototype_address": "0x800A4274",
+      "sf2_january_prototype_size": 68,
+      "sf2_january_prototype_sha256": "e9a05b37fa6751b7f46ce8d593d95b9e00ea4ba657942b50afd514249a93a99c",
+      "sf3_august_address": "0x800AA318",
+      "sf3_august_sha256": "d5b3bcd65a4325e3906220c660521a804e628d34e9fe014f021e264fcc8a4a2f",
+      "sf3_october_address": "0x800A8C30",
+      "sf3_october_sha256": "6c61b1b6da1ceba0a97d47d91f5de82351b2e2daff7775a8a209a999c162c384",
+      "sf3_demo_ntsc_address": "0x800A9854",
+      "sf3_demo_ntsc_sha256": "55abbd3cc41b74728c08e4431070bddf3234870eba5cbfad1c36ef7498558370",
+      "sf3_demo_pal_s_address": "0x800A8224",
+      "sf3_demo_pal_s_sha256": "9373e47ae7f4b0ca9736163852d75250c17954b27b1bcb58001dd0449df3270d",
+      "regional_linker_symbols": {
+        "august": {
+          "mWindowList": "0x8013E11C"
+        },
+        "october": {
+          "mWindowList": "0x8013C0A0"
+        },
+        "demo_ntsc": {
+          "mWindowList": "0x8013C9D8"
+        },
+        "demo_pal_s": {
+          "mWindowList": "0x8013A8E0"
+        }
+      },
+      "entry_evidence": {
+        "complete_unique_actual_intervals_all_claimed_builds": true,
+        "all_scalar_opcodes_branch_offsets_and_closed_own_j26_preserved": true,
+        "ordinary_inline_guard_no_emitted_or_separately_credited_helper": true,
+        "first_five_shared_source_group_exact_extent": null,
+        "seven_native_five_region_plus_mini_four_region_claims": true,
+        "original_bodies_scope": "BOTH named full bounds/hash/C. Background uses SEPARATE original152 private calibration only; no unchanged168/original152 claim."
+      }
+    },
+    {
+      "name": "TextSetWindowBackground",
+      "source_path": "src/recovered/text_window_background.c",
+      "address": "0x800A8B8C",
+      "size": 168,
+      "target_sha256": "9b8a824136061d3fd5428827d061c30c390c75917de72fa48cdc88648aa58bbf",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mWindowList": "0x8013BF78",
+        "EGSDisplayBuildPoly4F": "0x80012AE0"
+      },
+      "source_project": "sf3_adaptation_from_sf2",
+      "source_commit": "08cc3db0da24b515cc833f8642e12badba22a5f4",
+      "sf2_source_path": "src/recovered/text_windows.c",
+      "sf2_source_git_blob": "55154808ac859db9f4ed3c1e45e5af52fc333df6",
+      "sf2_retail_address": "0x800A5FD4",
+      "sf2_retail_size": 152,
+      "sf2_retail_sha256": "3aadbab5815d18925f1f7295d492f3196badd19e62efca86045214b3d9fe0e13",
+      "behavior_notes": "SF3-SPECIFIC168vsSF2unconditional152: publishnewbackground andOR24 BEFORE testingpacketword0. ONLYwhenword0==0 call existingPoly4F64 thenSH7atpacket+4; initializedpacket skipsBOTHoperations. No packetNULL guard; returnoldbackground or0invalid. Extra16B actualguard, not blanketrelocation or unchangedC claim.",
+      "source_provenance": "Only new pinned SF2 window source/header/relocation records Git/API-authenticated and read. Seven semantic bodies retained with helper-prefix/include wiring and definition reordering; Background independently adapted to actual SF3 extra16B word0 guard. Complete first5/1004 sourcegroup in ACTUAL address order; separate Mini/Color/Background groups for coverage/semantic differences. NaturalPSX/noasm/constraints/dummy storage.39freshactualCchecks; sevenpublicoriginal bodies and separately private152 background calibration exact BOTH originals, not public168/original152 equivalence. Inline ordinary guard has no standalone helper/alias credit.",
+      "sf2_prototype_address": "0x800A0D8C",
+      "sf2_prototype_size": 152,
+      "sf2_prototype_sha256": "ff3a15061086fd41d6e190eb6b2c1b309f044866f77cfe764b3bb505d71d4aa3",
+      "sf2_january_prototype_address": "0x800A42B8",
+      "sf2_january_prototype_size": 152,
+      "sf2_january_prototype_sha256": "cec1381713a804c7e6d6eb4f05574e6ec624af71910c8fc77b2c8da5ed7fcfc3",
+      "sf3_august_address": "0x800AA35C",
+      "sf3_august_sha256": "8ec5c06732f622384ce90da12f88b75b92973497d0f36f55c19b2020ade63361",
+      "sf3_october_address": "0x800A8C74",
+      "sf3_october_sha256": "135743ae2c1889ccb4a099301eb01b9ed27685f7628cc48b8d509145a651ab07",
+      "sf3_demo_ntsc_address": "0x800A9898",
+      "sf3_demo_ntsc_sha256": "c7db0b0a8b142c9cccbdb51302266ea4ba0ead282822b967e9de21400d9a741b",
+      "sf3_demo_pal_s_address": "0x800A8268",
+      "sf3_demo_pal_s_sha256": "003654d47c6c39c0d61f4c54334b300f25177b46c2a4edaf24ad0029ffec9bfc",
+      "regional_linker_symbols": {
+        "august": {
+          "mWindowList": "0x8013E11C",
+          "EGSDisplayBuildPoly4F": "0x80012B14"
+        },
+        "october": {
+          "mWindowList": "0x8013C0A0",
+          "EGSDisplayBuildPoly4F": "0x80012AF8"
+        },
+        "demo_ntsc": {
+          "mWindowList": "0x8013C9D8",
+          "EGSDisplayBuildPoly4F": "0x80012AFC"
+        },
+        "demo_pal_s": {
+          "mWindowList": "0x8013A8E0",
+          "EGSDisplayBuildPoly4F": "0x80012AF8"
+        }
+      },
+      "entry_evidence": {
+        "complete_unique_actual_intervals_all_claimed_builds": true,
+        "all_scalar_opcodes_branch_offsets_and_closed_own_j26_preserved": true,
+        "ordinary_inline_guard_no_emitted_or_separately_credited_helper": true,
+        "first_five_shared_source_group_exact_extent": null,
+        "seven_native_five_region_plus_mini_four_region_claims": true,
+        "original_bodies_scope": "BOTH named full bounds/hash/C. Background uses SEPARATE original152 private calibration only; no unchanged168/original152 claim.",
+        "intentional_native_delta": "FullLW/NOP/BNE/delayguard at+58..+64 contributes16B; realSDKcallmoves+6Cto+7C, existingPoly4F64 exact referencedwithoutnewcredit. Both152/168 byte variants never conflated."
+      }
+    },
+    {
       "name": "iPlaceString",
       "source_path": "src/recovered/text_place_string.c",
       "address": "0x800A8310",

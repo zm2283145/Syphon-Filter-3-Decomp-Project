@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **191 exact C functions, 19,108 code bytes**:
-17 source adaptations from SF1, 115 from SF2, and 59 independently reconstructed
+The SF3 retail build now has **199 exact C functions, 20,440 code bytes**:
+17 source adaptations from SF1, 123 from SF2, and 59 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -646,8 +646,53 @@ This does not establish a runtime overlay load address or add caller C credit.
 | `iPlaceString` | `0x800A5758` | `0x800A0510` | `0x800A8310` | 340 |
 | `iMoveString` | `0x800A5930` | `0x800A06E8` | `0x800A84E8` | 124 |
 | `iMaybeTextUpdate` | `0x800A566C` | `0x800A0424` | `0x800A8224` | 172 |
-| **SF2-sourced subtotal** | | | | **13,604** |
-| **Subtotal from sibling C** | | | | **14,588** |
+| `TextAddWindow` | `0x800A5B48` | `0x800A0900` | `0x800A8700` | 416 |
+| `iTextRemoveWindow` | `0x800A5CE8` | `0x800A0AA0` | `0x800A88A0` | 128 |
+| `TextRemoveWindow` | `0x800A5D68` | `0x800A0B20` | `0x800A8920` | 100 |
+| `TextRemoveWindowNow` | `0x800A5DCC` | `0x800A0B84` | `0x800A8984` | 188 |
+| `TextSetWindowJustification` | `0x800A5E88` | `0x800A0C40` | `0x800A8A40` | 172 |
+| `TextSetWindowMini` | `0x800A5F34` | `0x800A0CEC` | `0x800A8AEC` | 92 |
+| `TextSetWindowColor` | `0x800A5F90` | `0x800A0D48` | `0x800A8B48` | 68 |
+| `TextSetWindowBackground` (adapted) | `0x800A5FD4` (152B) | `0x800A0D8C` (152B) | `0x800A8B8C` | 168 |
+| **SF2-sourced subtotal** | | | | **14,936** |
+| **Subtotal from sibling C** | | | | **15,920** |
+
+Pinned SF2 `08cc3db0da24b515cc833f8642e12badba22a5f4` supplies
+the new window family. Seven semantic bodies retain their ordinary
+guard-first inline lookup, with only include/helper-prefix wiring and
+definition ordering. The first five form one complete 1,004-byte module
+in actual address order; Mini, Color and Background are separate units.
+Natural PSX C independently matches 39 actual regional function bodies:
+all eight in retail/August/October/NTSC and seven in PAL-S. The inline
+lookup emits no separately credited helper, allocation or alias.
+
+Constructor arguments remain full words compared with signed halfword
+geometry in the minimum 24-byte view, even on an inactive geometry match.
+Expiry is unsigned; it saves next **before** Delete and removes the
+original node. New-slot scanning reads flags **before** the eight-slot
+bound, including the adjacent word when all slots are busy, and does
+not clear the string head. The internal remover has only an upper
+pointer bound and reads next **after** its callback. Deferred removal
+updates text even for an invalid index; immediate removal reloads the
+head after Delete. No lower, null, active or ownership guards are added.
+
+SF3 Background168 is a deliberate adaptation of the 152-byte source:
+after publishing the new packet and flags, it initializes Poly4F and
+stores halfword seven at `+4` **only if packet word zero is zero**.
+An already initialized packet skips both writes. The observed four-word
+guard adds 16 bytes; this is not unchanged source or blanket relocation.
+Both original 152-byte bodies were separately calibrated with a private
+complete original C unit, not the public SF3 168-byte source.
+
+PAL-S has a distinct 72-byte Mini that ignores its second argument and
+always clears `0x10`. It remains explicitly **uncredited**, not a
+92-byte regional C match. Other builds test only Mini's low byte.
+Original RemoveString180/Delete144/DeletePoly72 references and actual
+RemoveString180/**Delete148**/DeletePoly72 bodies are fully bounded
+without new SDK C credit or blanket equivalence. Existing Remove240
+and external-only Remove264 coverage, Poly4F64 and Maybe172 credit
+remain unchanged. The internal one-past table address is an identity
+check, not a new message-object or runtime-overlay claim.
 
 Pinned SF2 `a2e6cf83dbaa2b3a0fa6a7772263f3bf6807c52d` supplies
 the new text636 family. Place/Move retain their complete function bodies;
@@ -870,7 +915,7 @@ the SF3 code returns the matching node address.
 | `sf3_hog_close` (authored name) | not in either MAP | `0x80027644` | 108 |
 | `SysIsPaused` | `0x8002B93C` | `0x8002C7BC` | 48 |
 | **SF3 map-guided/native subtotal** | | | **4,520** |
-| **Grand total** | | | **19,108** |
+| **Grand total** | | | **20,440** |
 
 The new SysIsPaused48 dependency is **own C**, not another sibling source
 transfer. Its first natural PSX form matches all five actual SF3 builds
@@ -1133,7 +1178,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 191 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 199 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -1168,7 +1213,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 19,108 exact bytes, 19,056 lie in the main code scope
+module ownership. Of the 20,440 exact bytes, 20,388 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

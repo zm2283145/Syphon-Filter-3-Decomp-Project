@@ -269,12 +269,19 @@ typedef struct SfTextGlyphView {
 
 typedef struct SfTextStringView {
     SfAddress glyphs;
-    uint8_t unknown_04[8];
+    uint32_t unknown_04, deadline_08;
     uint16_t count;
     int16_t anchor_x;
     uint8_t unknown_10[4], flags, unknown_15[3];
     SfAddress next;
 } SfTextStringView;
+
+typedef struct SfTextWindowView {
+    uint32_t flags;
+    uint8_t color[3], unknown_07;
+    int16_t x, y, width, height;
+    SfAddress background, strings;
+} SfTextWindowView;
 
 void FlushStreamReqList(SfAddress *list);
 void FlushAllStreamRequests(void);
@@ -377,6 +384,9 @@ _Static_assert(sizeof(SfTextGlyphView) == 16, "text glyph stride");
 _Static_assert(offsetof(SfTextGlyphView, width) == 0x0e, "text glyph width offset");
 _Static_assert(offsetof(SfTextStringView, count) == 0x0c, "text count offset");
 _Static_assert(offsetof(SfTextStringView, next) == 0x18, "text next offset");
+_Static_assert(offsetof(SfTextStringView, deadline_08) == 8, "text deadline offset");
+_Static_assert(sizeof(SfTextWindowView) == 24, "text window stride");
+_Static_assert(offsetof(SfTextWindowView, strings) == 0x14, "window strings offset");
 _Static_assert(offsetof(SfCollisionBoxOwner12, pointer_08) == 8, "collision pointer offset");
 _Static_assert(offsetof(SfCollisionBoxFlags12, flags_0b) == 11, "collision flags offset");
 _Static_assert(sizeof(SfMultiRecord44) == 44, "multi sprite record size");
@@ -442,6 +452,26 @@ extern uint32_t sf3_system_state;
 void EGSDisplayQueueInterrupt(SfAddress callback, uint32_t first, uint32_t second);
 void SysPostMessage(uint32_t arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3,
                     uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7);
+extern SfTextWindowView mWindowList[];
+extern SfAddress gTextCamera;
+static __inline__ SfTextWindowView *sf3_text_window_for_index(uint32_t index)
+{
+    if (index >= 8)
+        return 0;
+    return &mWindowList[index];
+}
+void TextSetWindowJustification(uint32_t index, int32_t justification);
+void TextSetWindowMini(uint32_t index, uint32_t mini);
+void TextSetWindowColor(uint32_t index, uint32_t color0, uint32_t color1,
+                        uint32_t color2);
+uint8_t *TextSetWindowBackground(uint32_t index, uint8_t *packet);
+uint32_t iTextRemoveWindow(SfTextWindowView *window);
+uint32_t TextRemoveWindow(uint32_t index);
+uint32_t TextRemoveWindowNow(uint32_t index);
+void iTextRemoveString(SfTextStringView *string);
+void iTextDeleteString(SfTextStringView *string);
+void EGSDisplayDeletePoly(SfAddress camera, uint8_t *packet);
+int32_t TextAddWindow(int32_t x, int32_t y, int32_t width, int32_t height);
 void iTranslateString(uint8_t *node, int32_t dx, int32_t dy);
 int32_t imovementGobjIsFrozen(const uint8_t *object, const uint8_t *movement);
 int32_t iObjectRestorePosition(uint32_t unused, const uint8_t *saved,
