@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **247 exact C functions, 25,688 code bytes**:
-24 source adaptations from SF1, 151 from SF2, and 72 independently reconstructed
+The SF3 retail build now has **249 exact C functions, 25,848 code bytes**:
+26 source adaptations from SF1, 151 from SF2, and 72 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -142,7 +142,32 @@ only once. SF1's separately private 136-byte work was not read or searched.
 | `GsInitCoordinate2` (native branch) | `0x800E90D4` | `0x800EDBB8` | `0x800F6D60` | 112 |
 | `EGSDeviceGraphicsSetColorMode` (adapted) | public draft only; unverified | `0x80020DD8` | `0x80021F24` | 44 |
 | `EGSDeviceGraphicsGetResolution` (adapted) | published native getter | `0x80020E3C` | `0x80021F88` | 32 |
-| **SF1-sourced subtotal** | | | | **1,640** |
+| `EGSFrameGetOrientation` (native adaptation) | `0x800DC730` | `0x800249EC` | `0x80025758` | 80 |
+| `EGSFrameGetLocalZ` (native adaptation) | `0x800DCB6C` | `0x80024C70` | `0x800259DC` | 80 |
+| **SF1-sourced subtotal** | | | | **1,800** |
+
+SF1 pin `dfe9c8aec2e00c10f82417165e4afc7dc421968f` supplies only the complete
+native GetOrientation and GetLocalZ definitions plus minimum view declarations,
+not the guest/volatile adapters or matrix provider C. Each adapted complete
+80-byte source matches all five actual SF3 entries and both whole named
+originals on the first natural default CDK/G8/G0 compilation.
+
+Both forward full frame/relative addresses and a local buffer to the genuine
+matrix provider, then sign-extend halfwords at offsets4/10/16 to three ordered
+fullword output stores. Orientation preserves the provider's full result;
+LocalZ deliberately ignores it and returns0. Mandatory outputs receive no
+invented guard, angle unit, normalization, narrowing or formal ABI claim.
+
+The unique complete500-byte provider, canonical TransposeMatrix64 calls,
+closed internal jumps and reviewed data-address relationships independently
+ground identity. Its actual store at output+28 proves a minimum32-byte local
+matrix view, rather than inferring a buffer size from stack-frame padding.
+The unused halfword at18 is not claimed initialized or original padding.
+The vector view is exactly the observed minimum12-byte output. These are
+authored access views, not original allocation/type/capacity declarations.
+The provider's minimum18-byte engine-identity source address is independently
+distinct from SDK GsIDMATRIX; no data-value equality, runtime identity or
+immutability is inferred. Provider500 and SDK references receive no new C credit.
 
 SF1 pin `837a8b8f606d87701b4f7a0be51aaa08cade607c` supplies only the
 published native resolution getter and retained color-mode draft as
@@ -806,7 +831,7 @@ This does not establish a runtime overlay load address or add caller C credit.
 | `EGSDeviceCounterSetPeriodicCallback` | `0x800226D4` | `0x8002210C` | `0x80022E78` | 168 |
 | `EGSMath_ValueTan` | `0x800228DC` | `0x80022314` | `0x80023080` | 100 |
 | **SF2-sourced subtotal** | | | | **18,840** |
-| **Subtotal from sibling C** | | | | **20,480** |
+| **Subtotal from sibling C** | | | | **20,640** |
 
 SF2 pin `a7eb1a6e377f9ae179d7781c50a4b27fd67bd3e7` supplies only the new
 published tangent wrapper and required header delta. Its unchanged plain C
@@ -1420,7 +1445,7 @@ the SF3 code returns the matching node address.
 | `EGSFrameUpdateNode` | `0x80023EA8` | `0x80024C14` | 32 |
 | `EGSFrameRotateLocalYXZ` | `0x800242E0` | `0x8002504C` | 36 |
 | **SF3 map-guided/native subtotal** | | | **5,208** |
-| **Grand total** | | | **25,688** |
+| **Grand total** | | | **25,848** |
 
 The **own reconstruction** RotateLocalYXZ36 forwards the full frame pointer
 in the first two argument slots, followed by the full opaque rotation
@@ -1801,7 +1826,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 247 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 249 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -1836,7 +1861,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 25,688 exact bytes, 25,636 lie in the main code scope
+module ownership. Of the 25,848 exact bytes, 25,796 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

@@ -218,6 +218,16 @@ typedef struct SfFrame {
     SfAddress node;
 } SfFrame;
 
+typedef struct SfMatrixView32 {
+    uint16_t rotation[9];
+    uint16_t unknown_12;
+    uint32_t translation[3];
+} SfMatrixView32;
+
+typedef struct SfVectorWords12 {
+    uint32_t word[3];
+} SfVectorWords12;
+
 typedef struct SfFrameNode {
     uint8_t unknown_00[0x20];
     SfAddress parent;
@@ -417,6 +427,9 @@ typedef signed long long SfLinearWide;
 #ifndef SF_PS1_MATCHING
 _Static_assert(offsetof(SfAnim, bounds) == 0x10, "animation bounds offset");
 _Static_assert(offsetof(SfFrame, node) == 0x20, "frame node offset");
+_Static_assert(sizeof(SfMatrixView32) == 32 && offsetof(SfMatrixView32, translation) == 20,
+               "matrix view layout");
+_Static_assert(sizeof(SfVectorWords12) == 12, "vector view size");
 _Static_assert(offsetof(SfFrameNode, first_child) == 0x28, "frame first-child offset");
 _Static_assert(offsetof(SfHogHeader, block_count) == 4, "archive block count offset");
 _Static_assert(offsetof(SfHogSectorHeaderView, cd_start_sector) == 0x7f8, "archive CD sector offset");
@@ -455,6 +468,12 @@ int32_t iEGSFrameUpdateHierarchyAbove(SfFrame *frame);
 int32_t EGSFrameRotateLocalYXZ(SfFrame *frame, const void *rotation);
 int32_t EGSFrameRotateYXZ(SfFrame *frame, SfFrame *reference,
                           const void *rotation);
+int32_t EGSFrameGetOrientation(const SfFrame *frame, const SfFrame *relative,
+                                SfVectorWords12 *orientation);
+int32_t EGSFrameGetLocalZ(const SfFrame *frame, const SfFrame *relative,
+                           SfVectorWords12 *output);
+int32_t EGSFrameGetRotationMatrix(const SfFrame *frame, const SfFrame *relative,
+                                   SfMatrixView32 *output);
 uint32_t EGSHogGetBlockCount(const SfHog *hog);
 int32_t EGSHogGetBlock(const SfHog *hog, int32_t index, SfAddress *block);
 int32_t EGSHogGetBlockSize(const SfHog *hog, int32_t index, uint32_t *size);

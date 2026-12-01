@@ -1,0 +1,13 @@
+#include "sf3/recovered.h"
+
+int32_t EGSFrameGetLocalZ(const SfFrame *frame, const SfFrame *relative,
+                           SfVectorWords12 *output)
+{
+    SfMatrixView32 matrix;
+
+    EGSFrameGetRotationMatrix(frame, relative, &matrix);
+    output->word[0] = (int16_t)matrix.rotation[2];
+    output->word[1] = (int16_t)matrix.rotation[5];
+    output->word[2] = (int16_t)matrix.rotation[8];
+    return 0;
+}

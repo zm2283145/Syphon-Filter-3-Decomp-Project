@@ -52,6 +52,454 @@
   },
   "functions": [
     {
+      "name": "EGSFrameGetOrientation",
+      "address": "0x80025758",
+      "size": 80,
+      "source_path": "src/recovered/frame_get_orientation.c",
+      "assembler_flags": [],
+      "target_sha256": "fed852e5df09f8566858525f257cae1a8a6b77c52e5bf2901d14c86848377d12",
+      "linker_symbols": {
+        "EGSFrameGetRotationMatrix": "0x80024C34"
+      },
+      "source_project": "sf1",
+      "source_commit": "dfe9c8aec2e00c10f82417165e4afc7dc421968f",
+      "source_file": "src/recovered/sdk_frame.c",
+      "sf1_source_git_blob": "094be1a69f186f4efb8f3b5cc0aecaed81e1f9a0",
+      "sf1_required_header_git_blob": "97fe016d82eb3fdce809c007581130e1992ebcda",
+      "sf1_minimum_matrix_header_git_blob": "062e0ab0c2d0a563e7626718609fa1537ae3632d",
+      "sf1_retail_address": "0x800DC730",
+      "sf1_prototype_address": "0x800D6350",
+      "regional_linker_symbols": {
+        "august": {
+          "EGSFrameGetRotationMatrix": "0x80025434"
+        },
+        "october": {
+          "EGSFrameGetRotationMatrix": "0x80024CF0"
+        },
+        "demo_ntsc": {
+          "EGSFrameGetRotationMatrix": "0x80024CBC"
+        },
+        "demo_pal_s": {
+          "EGSFrameGetRotationMatrix": "0x80024654"
+        }
+      },
+      "prototype_c_verified": true,
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "sf3_august_address": "0x80025F58",
+      "sf3_august_sha256": "4a7ae7b791c7521152b8a9e624bb5655e87144443e05c1ac0f48886c83b5acc8",
+      "sf3_october_address": "0x80025814",
+      "sf3_october_sha256": "12567e9aed39a1db652d608196007400af6a0c60769310be7b8c0cf05b824962",
+      "sf3_demo_ntsc_address": "0x800257E0",
+      "sf3_demo_ntsc_sha256": "34426d7f481c889c9c6245f0cd5564e0170217c0615ad7d251635aa37f40ffaa",
+      "sf3_demo_pal_s_address": "0x80025178",
+      "sf3_demo_pal_s_sha256": "67fe0964b78f803b3d36a0f5bc0399b81c9ebd593d4beab8c7b35767490e4e4a",
+      "sf2_prototype_address": "0x800249EC",
+      "sf2_prototype_size": 80,
+      "sf2_prototype_sha256": "e63640c6df27d9fc6efc73534904432be4cfadbe4c4f7de8e7c03791b9429cf2",
+      "sf2_january_prototype_address": "0x80024CFC",
+      "sf2_january_prototype_size": 80,
+      "sf2_january_prototype_sha256": "c2ad5091c026244544e6c9a6344ebaf36ecbf1c0e8224108bd2abb2df75915cf",
+      "source_provenance": "ONLYtwoFULLpublishednativeSF1querydefinitions atdfe9c8ae andrequiredminimumviewdeclarations; immutablepublicGitblobs read.NOguest/volatileadapters or matrixprovider500C imported.ExistingSfFrame pointerargs reused as fullnativewords; authoredmin32matrix/min12vector views, no originalfulltype/allocation/angleunitABI.BEFOREC: entireunique500provider + twoentire80wrappers, canonicalTranspose64 realJALtwice, reviewed9LUI/LHUaddresspairs andclosedJ396x3/sharedMulMatrix0 establishtrueBOTHMAP/nativeidentity, notgenericJAL80.FIRSTnaturaldefaultCDK/G8/G0 bothcomplete80publicsources/all5actual+BOTHtrueoriginals14wholeCchecks EXACT14.8933738s.ProvideractualSW+28 proves32Blocalview, NOTframepadding-derived;unknown18/19unused/uninitializednotoriginalpaddingclaim.Engineidentitymin18ADDRESSdistinctfromSDKGsIDMATRIX, no tablevalues/runtimeidentity/immutability claim. No provider/SDKC/newbytecredit.All247oldrows/C/APIs unchanged; allprivateSDK/Parent60timeboxes untouched.Noasm/constraints/volatile/barriers/padding/ABIforcing/newflags/policychanges.",
+      "entry_evidence": {
+        "unique_whole80_query_all_five": true,
+        "unique_whole500_provider_all_five": true,
+        "references": {
+          "retail": {
+            "matrix_provider": "0x80024C34",
+            "matrix_provider_bytes": 500,
+            "closed_internal_j_offsets": [
+              396,
+              396,
+              396
+            ],
+            "genuine_canonical_TransposeMatrix": "0x800F9134",
+            "genuine_MulMatrix0": "0x800F9BC8",
+            "engine_identity_min18_address": "0x8010F0D0",
+            "engine_identity_not_sdk_GsIDMATRIX": true,
+            "identity_data_values_or_immutability_claimed": false,
+            "output_minimum_bytes": 32,
+            "output_translation_word_offsets": [
+              20,
+              24,
+              28
+            ],
+            "output_pad18_19_initialization_claimed": false,
+            "query_signed_halfword_offsets": [
+              4,
+              10,
+              16
+            ],
+            "query_output_minimum_bytes": 12,
+            "orientation_preserves_full_provider_result": true,
+            "local_z_returns_full_zero": true,
+            "provider_explicit_v0_zero_offset": 404,
+            "matrix_provider_source_c_verified": false,
+            "scope": "Entireunique500provider + twoentire80wrappers, realcanonicalTranspose64+closedJ/sharedcalls/addressrelationships. ActualSW+28 proves32B localview, not framepadding-derived. No newallocation/fulloriginaltype/angleunits/SDKtablebytes/identityruntimeimmutability/providerC claim."
+          },
+          "august": {
+            "matrix_provider": "0x80025434",
+            "matrix_provider_bytes": 500,
+            "closed_internal_j_offsets": [
+              396,
+              396,
+              396
+            ],
+            "genuine_canonical_TransposeMatrix": "0x800FAF90",
+            "genuine_MulMatrix0": "0x800FBA24",
+            "engine_identity_min18_address": "0x80111218",
+            "engine_identity_not_sdk_GsIDMATRIX": true,
+            "identity_data_values_or_immutability_claimed": false,
+            "output_minimum_bytes": 32,
+            "output_translation_word_offsets": [
+              20,
+              24,
+              28
+            ],
+            "output_pad18_19_initialization_claimed": false,
+            "query_signed_halfword_offsets": [
+              4,
+              10,
+              16
+            ],
+            "query_output_minimum_bytes": 12,
+            "orientation_preserves_full_provider_result": true,
+            "local_z_returns_full_zero": true,
+            "provider_explicit_v0_zero_offset": 404,
+            "matrix_provider_source_c_verified": false,
+            "scope": "Entireunique500provider + twoentire80wrappers, realcanonicalTranspose64+closedJ/sharedcalls/addressrelationships. ActualSW+28 proves32B localview, not framepadding-derived. No newallocation/fulloriginaltype/angleunits/SDKtablebytes/identityruntimeimmutability/providerC claim."
+          },
+          "october": {
+            "matrix_provider": "0x80024CF0",
+            "matrix_provider_bytes": 500,
+            "closed_internal_j_offsets": [
+              396,
+              396,
+              396
+            ],
+            "genuine_canonical_TransposeMatrix": "0x800F9358",
+            "genuine_MulMatrix0": "0x800F9DEC",
+            "engine_identity_min18_address": "0x8010F1F0",
+            "engine_identity_not_sdk_GsIDMATRIX": true,
+            "identity_data_values_or_immutability_claimed": false,
+            "output_minimum_bytes": 32,
+            "output_translation_word_offsets": [
+              20,
+              24,
+              28
+            ],
+            "output_pad18_19_initialization_claimed": false,
+            "query_signed_halfword_offsets": [
+              4,
+              10,
+              16
+            ],
+            "query_output_minimum_bytes": 12,
+            "orientation_preserves_full_provider_result": true,
+            "local_z_returns_full_zero": true,
+            "provider_explicit_v0_zero_offset": 404,
+            "matrix_provider_source_c_verified": false,
+            "scope": "Entireunique500provider + twoentire80wrappers, realcanonicalTranspose64+closedJ/sharedcalls/addressrelationships. ActualSW+28 proves32B localview, not framepadding-derived. No newallocation/fulloriginaltype/angleunits/SDKtablebytes/identityruntimeimmutability/providerC claim."
+          },
+          "demo_ntsc": {
+            "matrix_provider": "0x80024CBC",
+            "matrix_provider_bytes": 500,
+            "closed_internal_j_offsets": [
+              396,
+              396,
+              396
+            ],
+            "genuine_canonical_TransposeMatrix": "0x800F9B78",
+            "genuine_MulMatrix0": "0x800FA60C",
+            "engine_identity_min18_address": "0x8010FB8C",
+            "engine_identity_not_sdk_GsIDMATRIX": true,
+            "identity_data_values_or_immutability_claimed": false,
+            "output_minimum_bytes": 32,
+            "output_translation_word_offsets": [
+              20,
+              24,
+              28
+            ],
+            "output_pad18_19_initialization_claimed": false,
+            "query_signed_halfword_offsets": [
+              4,
+              10,
+              16
+            ],
+            "query_output_minimum_bytes": 12,
+            "orientation_preserves_full_provider_result": true,
+            "local_z_returns_full_zero": true,
+            "provider_explicit_v0_zero_offset": 404,
+            "matrix_provider_source_c_verified": false,
+            "scope": "Entireunique500provider + twoentire80wrappers, realcanonicalTranspose64+closedJ/sharedcalls/addressrelationships. ActualSW+28 proves32B localview, not framepadding-derived. No newallocation/fulloriginaltype/angleunits/SDKtablebytes/identityruntimeimmutability/providerC claim."
+          },
+          "demo_pal_s": {
+            "matrix_provider": "0x80024654",
+            "matrix_provider_bytes": 500,
+            "closed_internal_j_offsets": [
+              396,
+              396,
+              396
+            ],
+            "genuine_canonical_TransposeMatrix": "0x800F7F74",
+            "genuine_MulMatrix0": "0x800F8A08",
+            "engine_identity_min18_address": "0x8010DA3C",
+            "engine_identity_not_sdk_GsIDMATRIX": true,
+            "identity_data_values_or_immutability_claimed": false,
+            "output_minimum_bytes": 32,
+            "output_translation_word_offsets": [
+              20,
+              24,
+              28
+            ],
+            "output_pad18_19_initialization_claimed": false,
+            "query_signed_halfword_offsets": [
+              4,
+              10,
+              16
+            ],
+            "query_output_minimum_bytes": 12,
+            "orientation_preserves_full_provider_result": true,
+            "local_z_returns_full_zero": true,
+            "provider_explicit_v0_zero_offset": 404,
+            "matrix_provider_source_c_verified": false,
+            "scope": "Entireunique500provider + twoentire80wrappers, realcanonicalTranspose64+closedJ/sharedcalls/addressrelationships. ActualSW+28 proves32B localview, not framepadding-derived. No newallocation/fulloriginaltype/angleunits/SDKtablebytes/identityruntimeimmutability/providerC claim."
+          }
+        },
+        "local_matrix_minimum_bytes": 32,
+        "output_vector_minimum_bytes": 12,
+        "local_matrix_size_from_actual_callee_writes": true,
+        "stack_padding_or_original_full_struct_claimed": false,
+        "matrix_provider_or_sdk_source_c_verified": false,
+        "original_formal_abi_or_angle_units_claimed": false
+      },
+      "behavior_notes": "ForwardFULLframe/relativeaddresses + genuine32B localoutput to real EGSFrameGetRotationMatrix. Readsign16 atmatrix+4/+10/+16 andstore threeFULLoutputwords0/4/8 in order, mandatory12Boutput/noguard. PreserveFULLproviderreturnword. No pointer/angle narrowing, field/allocation-capacity/normalization/ originalSDKABI guess; existingframepointers/minimumtypedviews only."
+    },
+    {
+      "name": "EGSFrameGetLocalZ",
+      "address": "0x800259DC",
+      "size": 80,
+      "source_path": "src/recovered/frame_get_local_z.c",
+      "assembler_flags": [],
+      "target_sha256": "90a68dd9105ccfebf34ca6f0dcbd0b4abe32c17f7a2468f0d280f94dfbee49d0",
+      "linker_symbols": {
+        "EGSFrameGetRotationMatrix": "0x80024C34"
+      },
+      "source_project": "sf1",
+      "source_commit": "dfe9c8aec2e00c10f82417165e4afc7dc421968f",
+      "source_file": "src/recovered/frame_axes.c",
+      "sf1_source_git_blob": "7b4a0b1e56be5e9f40531f7f9ee85007b6acdc80",
+      "sf1_required_header_git_blob": "97fe016d82eb3fdce809c007581130e1992ebcda",
+      "sf1_minimum_matrix_header_git_blob": "062e0ab0c2d0a563e7626718609fa1537ae3632d",
+      "sf1_retail_address": "0x800DCB6C",
+      "sf1_prototype_address": "0x800D678C",
+      "regional_linker_symbols": {
+        "august": {
+          "EGSFrameGetRotationMatrix": "0x80025434"
+        },
+        "october": {
+          "EGSFrameGetRotationMatrix": "0x80024CF0"
+        },
+        "demo_ntsc": {
+          "EGSFrameGetRotationMatrix": "0x80024CBC"
+        },
+        "demo_pal_s": {
+          "EGSFrameGetRotationMatrix": "0x80024654"
+        }
+      },
+      "prototype_c_verified": true,
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "sf3_august_address": "0x800261DC",
+      "sf3_august_sha256": "99be711b36a4cca24b6c03590b77e14711fa346927f0f74715f60e358319fa20",
+      "sf3_october_address": "0x80025A98",
+      "sf3_october_sha256": "e567366b1ac343c00d1f7a95cee0c49037e178939c513093ec6285796dd3c252",
+      "sf3_demo_ntsc_address": "0x80025A64",
+      "sf3_demo_ntsc_sha256": "ad289fb4158def429c2954293be7691f1c934f6d4d4674907776c3d331c42e8c",
+      "sf3_demo_pal_s_address": "0x800253FC",
+      "sf3_demo_pal_s_sha256": "510e3a4f763d628697bb5df9e866f2a1a3cef3c0a20fe2c025ae5ee1578e04a0",
+      "sf2_prototype_address": "0x80024C70",
+      "sf2_prototype_size": 80,
+      "sf2_prototype_sha256": "ba33c1f5eb97cbc6e30f9e63400fe7421204d59ea21925e9ae112be7ed4a4436",
+      "sf2_january_prototype_address": "0x80024F80",
+      "sf2_january_prototype_size": 80,
+      "sf2_january_prototype_sha256": "fe3319bcd556a5ae7f7862827921af9b48f13f12a4b438f72250a7c8869650d1",
+      "source_provenance": "ONLYtwoFULLpublishednativeSF1querydefinitions atdfe9c8ae andrequiredminimumviewdeclarations; immutablepublicGitblobs read.NOguest/volatileadapters or matrixprovider500C imported.ExistingSfFrame pointerargs reused as fullnativewords; authoredmin32matrix/min12vector views, no originalfulltype/allocation/angleunitABI.BEFOREC: entireunique500provider + twoentire80wrappers, canonicalTranspose64 realJALtwice, reviewed9LUI/LHUaddresspairs andclosedJ396x3/sharedMulMatrix0 establishtrueBOTHMAP/nativeidentity, notgenericJAL80.FIRSTnaturaldefaultCDK/G8/G0 bothcomplete80publicsources/all5actual+BOTHtrueoriginals14wholeCchecks EXACT14.8933738s.ProvideractualSW+28 proves32Blocalview, NOTframepadding-derived;unknown18/19unused/uninitializednotoriginalpaddingclaim.Engineidentitymin18ADDRESSdistinctfromSDKGsIDMATRIX, no tablevalues/runtimeidentity/immutability claim. No provider/SDKC/newbytecredit.All247oldrows/C/APIs unchanged; allprivateSDK/Parent60timeboxes untouched.Noasm/constraints/volatile/barriers/padding/ABIforcing/newflags/policychanges.",
+      "entry_evidence": {
+        "unique_whole80_query_all_five": true,
+        "unique_whole500_provider_all_five": true,
+        "references": {
+          "retail": {
+            "matrix_provider": "0x80024C34",
+            "matrix_provider_bytes": 500,
+            "closed_internal_j_offsets": [
+              396,
+              396,
+              396
+            ],
+            "genuine_canonical_TransposeMatrix": "0x800F9134",
+            "genuine_MulMatrix0": "0x800F9BC8",
+            "engine_identity_min18_address": "0x8010F0D0",
+            "engine_identity_not_sdk_GsIDMATRIX": true,
+            "identity_data_values_or_immutability_claimed": false,
+            "output_minimum_bytes": 32,
+            "output_translation_word_offsets": [
+              20,
+              24,
+              28
+            ],
+            "output_pad18_19_initialization_claimed": false,
+            "query_signed_halfword_offsets": [
+              4,
+              10,
+              16
+            ],
+            "query_output_minimum_bytes": 12,
+            "orientation_preserves_full_provider_result": true,
+            "local_z_returns_full_zero": true,
+            "provider_explicit_v0_zero_offset": 404,
+            "matrix_provider_source_c_verified": false,
+            "scope": "Entireunique500provider + twoentire80wrappers, realcanonicalTranspose64+closedJ/sharedcalls/addressrelationships. ActualSW+28 proves32B localview, not framepadding-derived. No newallocation/fulloriginaltype/angleunits/SDKtablebytes/identityruntimeimmutability/providerC claim."
+          },
+          "august": {
+            "matrix_provider": "0x80025434",
+            "matrix_provider_bytes": 500,
+            "closed_internal_j_offsets": [
+              396,
+              396,
+              396
+            ],
+            "genuine_canonical_TransposeMatrix": "0x800FAF90",
+            "genuine_MulMatrix0": "0x800FBA24",
+            "engine_identity_min18_address": "0x80111218",
+            "engine_identity_not_sdk_GsIDMATRIX": true,
+            "identity_data_values_or_immutability_claimed": false,
+            "output_minimum_bytes": 32,
+            "output_translation_word_offsets": [
+              20,
+              24,
+              28
+            ],
+            "output_pad18_19_initialization_claimed": false,
+            "query_signed_halfword_offsets": [
+              4,
+              10,
+              16
+            ],
+            "query_output_minimum_bytes": 12,
+            "orientation_preserves_full_provider_result": true,
+            "local_z_returns_full_zero": true,
+            "provider_explicit_v0_zero_offset": 404,
+            "matrix_provider_source_c_verified": false,
+            "scope": "Entireunique500provider + twoentire80wrappers, realcanonicalTranspose64+closedJ/sharedcalls/addressrelationships. ActualSW+28 proves32B localview, not framepadding-derived. No newallocation/fulloriginaltype/angleunits/SDKtablebytes/identityruntimeimmutability/providerC claim."
+          },
+          "october": {
+            "matrix_provider": "0x80024CF0",
+            "matrix_provider_bytes": 500,
+            "closed_internal_j_offsets": [
+              396,
+              396,
+              396
+            ],
+            "genuine_canonical_TransposeMatrix": "0x800F9358",
+            "genuine_MulMatrix0": "0x800F9DEC",
+            "engine_identity_min18_address": "0x8010F1F0",
+            "engine_identity_not_sdk_GsIDMATRIX": true,
+            "identity_data_values_or_immutability_claimed": false,
+            "output_minimum_bytes": 32,
+            "output_translation_word_offsets": [
+              20,
+              24,
+              28
+            ],
+            "output_pad18_19_initialization_claimed": false,
+            "query_signed_halfword_offsets": [
+              4,
+              10,
+              16
+            ],
+            "query_output_minimum_bytes": 12,
+            "orientation_preserves_full_provider_result": true,
+            "local_z_returns_full_zero": true,
+            "provider_explicit_v0_zero_offset": 404,
+            "matrix_provider_source_c_verified": false,
+            "scope": "Entireunique500provider + twoentire80wrappers, realcanonicalTranspose64+closedJ/sharedcalls/addressrelationships. ActualSW+28 proves32B localview, not framepadding-derived. No newallocation/fulloriginaltype/angleunits/SDKtablebytes/identityruntimeimmutability/providerC claim."
+          },
+          "demo_ntsc": {
+            "matrix_provider": "0x80024CBC",
+            "matrix_provider_bytes": 500,
+            "closed_internal_j_offsets": [
+              396,
+              396,
+              396
+            ],
+            "genuine_canonical_TransposeMatrix": "0x800F9B78",
+            "genuine_MulMatrix0": "0x800FA60C",
+            "engine_identity_min18_address": "0x8010FB8C",
+            "engine_identity_not_sdk_GsIDMATRIX": true,
+            "identity_data_values_or_immutability_claimed": false,
+            "output_minimum_bytes": 32,
+            "output_translation_word_offsets": [
+              20,
+              24,
+              28
+            ],
+            "output_pad18_19_initialization_claimed": false,
+            "query_signed_halfword_offsets": [
+              4,
+              10,
+              16
+            ],
+            "query_output_minimum_bytes": 12,
+            "orientation_preserves_full_provider_result": true,
+            "local_z_returns_full_zero": true,
+            "provider_explicit_v0_zero_offset": 404,
+            "matrix_provider_source_c_verified": false,
+            "scope": "Entireunique500provider + twoentire80wrappers, realcanonicalTranspose64+closedJ/sharedcalls/addressrelationships. ActualSW+28 proves32B localview, not framepadding-derived. No newallocation/fulloriginaltype/angleunits/SDKtablebytes/identityruntimeimmutability/providerC claim."
+          },
+          "demo_pal_s": {
+            "matrix_provider": "0x80024654",
+            "matrix_provider_bytes": 500,
+            "closed_internal_j_offsets": [
+              396,
+              396,
+              396
+            ],
+            "genuine_canonical_TransposeMatrix": "0x800F7F74",
+            "genuine_MulMatrix0": "0x800F8A08",
+            "engine_identity_min18_address": "0x8010DA3C",
+            "engine_identity_not_sdk_GsIDMATRIX": true,
+            "identity_data_values_or_immutability_claimed": false,
+            "output_minimum_bytes": 32,
+            "output_translation_word_offsets": [
+              20,
+              24,
+              28
+            ],
+            "output_pad18_19_initialization_claimed": false,
+            "query_signed_halfword_offsets": [
+              4,
+              10,
+              16
+            ],
+            "query_output_minimum_bytes": 12,
+            "orientation_preserves_full_provider_result": true,
+            "local_z_returns_full_zero": true,
+            "provider_explicit_v0_zero_offset": 404,
+            "matrix_provider_source_c_verified": false,
+            "scope": "Entireunique500provider + twoentire80wrappers, realcanonicalTranspose64+closedJ/sharedcalls/addressrelationships. ActualSW+28 proves32B localview, not framepadding-derived. No newallocation/fulloriginaltype/angleunits/SDKtablebytes/identityruntimeimmutability/providerC claim."
+          }
+        },
+        "local_matrix_minimum_bytes": 32,
+        "output_vector_minimum_bytes": 12,
+        "local_matrix_size_from_actual_callee_writes": true,
+        "stack_padding_or_original_full_struct_claimed": false,
+        "matrix_provider_or_sdk_source_c_verified": false,
+        "original_formal_abi_or_angle_units_claimed": false
+      },
+      "behavior_notes": "ForwardFULLframe/relativeaddresses + genuine32B localoutput to real EGSFrameGetRotationMatrix. Readsign16 atmatrix+4/+10/+16 andstore threeFULLoutputwords0/4/8 in order, mandatory12Boutput/noguard. Ignoreproviderreturnword andreturnFULL0. No pointer/angle narrowing, field/allocation-capacity/normalization/ originalSDKABI guess; existingframepointers/minimumtypedviews only."
+    },
+    {
       "name": "EGSFrameRotateLocalYXZ",
       "address": "0x8002504C",
       "size": 36,
