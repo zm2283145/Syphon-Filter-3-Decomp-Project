@@ -113,6 +113,8 @@ uint32_t EGSGeometry_VectorProjectOnPlane(const uint32_t *vector,
 void iAnimateFrameSaveOffLocalMatrix(const uint8_t *frame, uint8_t *output);
 uint32_t *TransMatrix(uint32_t *matrix, const uint32_t *translation);
 uint8_t *TransposeMatrix(const uint8_t *source, uint8_t *output);
+uint32_t *ApplyMatrixLV(const uint8_t *matrix, const uint32_t *input,
+                        uint32_t *output);
 typedef struct SfGsMatrixWords32 {
     uint32_t words[8];
 } SfGsMatrixWords32;
@@ -474,6 +476,11 @@ int32_t EGSFrameGetLocalZ(const SfFrame *frame, const SfFrame *relative,
                            SfVectorWords12 *output);
 int32_t EGSFrameGetRotationMatrix(const SfFrame *frame, const SfFrame *relative,
                                    SfMatrixView32 *output);
+uint32_t EGSMath_MatrixInvert(const SfMatrixView32 *input,
+                             SfMatrixView32 *output);
+uint32_t EGSMath_VectorApplyReverseMatrix(const uint32_t *vector,
+                                          const SfMatrixView32 *matrix,
+                                          uint32_t *output);
 uint32_t EGSHogGetBlockCount(const SfHog *hog);
 int32_t EGSHogGetBlock(const SfHog *hog, int32_t index, SfAddress *block);
 int32_t EGSHogGetBlockSize(const SfHog *hog, int32_t index, uint32_t *size);

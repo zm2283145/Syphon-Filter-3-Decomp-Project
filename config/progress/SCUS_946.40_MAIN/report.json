@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.5059452,
+    "fuzzy_match_percent": 2.5370317,
     "total_code": "1029392",
-    "matched_code": "25796",
-    "matched_code_percent": 2.5059452,
+    "matched_code": "26116",
+    "matched_code_percent": 2.5370317,
     "matched_data_percent": 100.0,
     "total_functions": 1960,
-    "matched_functions": 248,
-    "matched_functions_percent": 12.653062,
+    "matched_functions": 250,
+    "matched_functions_percent": 12.755102,
     "complete_data_percent": 100.0,
-    "total_units": 372
+    "total_units": 375
   },
   "units": [
     {
@@ -3311,16 +3311,16 @@
     {
       "name": "core/unrecovered_800231BC",
       "measures": {
-        "total_code": "2800",
+        "total_code": "2056",
         "matched_data_percent": 100.0,
-        "total_functions": 10,
+        "total_functions": 6,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "2800",
+          "size": "2056",
           "metadata": {}
         }
       ],
@@ -3360,35 +3360,118 @@
           "size": "264",
           "metadata": {},
           "address": "1792"
-        },
-        {
-          "name": "sub_800239C4",
-          "size": "136",
-          "metadata": {},
-          "address": "2056"
-        },
-        {
-          "name": "sub_80023A4C",
-          "size": "100",
-          "metadata": {},
-          "address": "2192"
-        },
-        {
-          "name": "sub_80023AB0",
-          "size": "324",
-          "metadata": {},
-          "address": "2292"
-        },
-        {
-          "name": "sub_80023BF4",
-          "size": "184",
-          "metadata": {},
-          "address": "2616"
         }
       ],
       "metadata": {
         "complete": false,
         "source_path": "src/unrecovered/README.md"
+      }
+    },
+    {
+      "name": "core/EGSMath_VectorApplyReverseMatrix",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "136",
+        "matched_code": "136",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "136",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSMath_VectorApplyReverseMatrix",
+          "size": "136",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/math_vector_apply_reverse.c"
+      }
+    },
+    {
+      "name": "core/unrecovered_80023A4C",
+      "measures": {
+        "total_code": "424",
+        "matched_data_percent": 100.0,
+        "total_functions": 2,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "424",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "sub_80023A4C",
+          "size": "100",
+          "metadata": {},
+          "address": "0"
+        },
+        {
+          "name": "sub_80023AB0",
+          "size": "324",
+          "metadata": {},
+          "address": "100"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md"
+      }
+    },
+    {
+      "name": "core/EGSMath_MatrixInvert",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "184",
+        "matched_code": "184",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "184",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSMath_MatrixInvert",
+          "size": "184",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/math_matrix_invert.c"
       }
     },
     {
