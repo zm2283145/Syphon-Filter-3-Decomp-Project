@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **126 exact shared functions, 10,212 code bytes**:
-fifteen source adaptations from SF1, sixty-five from SF2, and forty-six new C reconstructions
+The SF3 retail build now has **128 exact shared functions, 10,648 code bytes**:
+fifteen source adaptations from SF1, sixty-seven from SF2, and forty-six new C reconstructions
 guided by the SF2 prototype map. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -257,6 +257,21 @@ pointer from offset `0xdc` to `0xf4`; the input byte at `0x1a` and unsigned
 mode check for 2/3 at `0x1f4` remain unchanged. The bounded 32-bit pointer
 adaptation reproduces all 56 bytes in every SF3 build.
 
+Commit `46dfd43a7f58ead1896a78ca31c4c2b929bfdad7` supplies
+`EGSGeometry_VectorProjectOnPlane` and `iAnimateFrameSaveOffLocalMatrix`.
+Both full named prototype intervals transfer unchanged and independently
+compile exactly in all five SF3 builds. Actual callers establish both
+entries. Projection retains six calls to the independently bound
+`EGSMathFIXMul`, the wrapping dot-product sum, stack coefficient reloads,
+and vector-minus-scaled-normal stores. The matrix helper reads the 32-bit
+address at frame offset `0x20`, performs two sequential 16-byte copies,
+negates odd rotation halfwords and Y translation modularly, and preserves
+unchanged stores and copied padding.
+The same commit's 248-byte reflection body has no full exact hit in the
+supplied SF3 builds. The actual interval after plane-distance has different
+instructions, and a shared prologue with projection does not establish a
+reflection entry. That source lead remains unpromoted.
+
 | Name | SF2 retail | SF2 mapped prototype | SF3 retail | Exact bytes |
 | --- | --- | --- | --- | ---: |
 | `ObjectHelicopterPartsCheck` | `0x80047CE0` | `0x800469CC` | `0x80048D14` | 36 |
@@ -324,8 +339,10 @@ adaptation reproduces all 56 bytes in every SF3 build.
 | `SaveVerifyData` (adapted) | `0x800AE02C` | `0x800A8F80` | `0x800B0B88` | 88 |
 | `EGSGeometry_GetDistancePoint2Plane` | `0x80027470` | `0x80027108` | `0x80027E1C` | 176 |
 | `JoystickGobjIsStrafeKeyPressedAndInPureStrafe` (adapted) | `0x800502CC` | `0x8004E1DC` | `0x8005182C` | 56 |
-| **SF2-sourced subtotal** | | | | **5,856** |
-| **Subtotal from sibling C** | | | | **6,804** |
+| `EGSGeometry_VectorProjectOnPlane` | `0x80027E9C` | `0x80027AA0` | `0x80028750` | 244 |
+| `iAnimateFrameSaveOffLocalMatrix` | `0x800A0BD4` | `0x8009BAC0` | `0x800A3540` | 192 |
+| **SF2-sourced subtotal** | | | | **6,292** |
+| **Subtotal from sibling C** | | | | **7,240** |
 
 The SF2 prototype map names forty-six further routines. Thirty-nine have
 complete instruction sequences shared with all five supplied SF3 builds;
@@ -388,7 +405,7 @@ the SF3 code returns the matching node address.
 | `JoystickGobjIsInRetreat` | `0x8004E214` | `0x80051864` | 88 |
 | `JoystickGobjIsInFullRetreat` | `0x8004E26C` | `0x800518BC` | 88 |
 | **SF3 map-guided subtotal** | | | **3,408** |
-| **Grand total** | | | **10,212** |
+| **Grand total** | | | **10,648** |
 
 `SYSGameInit` is a full 24-byte SF3 entry, rather than the named SF2
 prototype's 16 bytes. The startup call at `0x8002B078` targets its first
@@ -460,7 +477,7 @@ establish that the original field or pointer was declared volatile.
 
 `config/shared_functions.json` records the full SF3 retail fingerprints and
 corresponding addresses in the August prototype, October review prototype,
-and both demos. Of the recovered routines, 117 have identical code bytes in
+and both demos. Of the recovered routines, 119 have identical code bytes in
 those five SF3 executables. `iTextGetWindowOffsets` has no full exact PAL-S demo hit.
 `EGSDisplayDeleteMovie` has an exact NTSC demo hit but no full exact hit in the
 August prototype, October prototype, or PAL-S demo. `SaveVerifyData` has
@@ -508,7 +525,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 126 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 128 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -528,7 +545,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 10,212 exact bytes, 10,160 lie in the main code scope
+module ownership. Of the 10,648 exact bytes, 10,596 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

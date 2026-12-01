@@ -51,6 +51,10 @@ void iTextGetWindowOffsets(const uint8_t *window, uint16_t *x,
                            uint16_t *y);
 int32_t GTEMath_VectorNormal(const uint32_t *input, uint32_t *output);
 int32_t EGSMathFIXMul(int32_t left, int32_t right);
+uint32_t EGSGeometry_VectorProjectOnPlane(const uint32_t *vector,
+                                         const uint32_t *normal,
+                                         uint32_t *output);
+void iAnimateFrameSaveOffLocalMatrix(const uint8_t *frame, uint8_t *output);
 uint32_t *TransMatrix(uint32_t *matrix, const uint32_t *translation);
 uint8_t *TransposeMatrix(const uint8_t *source, uint8_t *output);
 int32_t NPCDeltaToPathPoint(const uint8_t *path, const uint8_t *object,

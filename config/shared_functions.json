@@ -52,6 +52,53 @@
   },
   "functions": [
     {
+      "name": "EGSGeometry_VectorProjectOnPlane",
+      "source_path": "src/recovered/vector_project_plane.c",
+      "source_project": "sf2",
+      "source_commit": "46dfd43a7f58ead1896a78ca31c4c2b929bfdad7",
+      "source_file": "src/recovered/core_round37.c",
+      "address": "0x80028750",
+      "size": 244,
+      "target_sha256": "e5708faabad6155b4965ea57b8938e9a8a23145cb86bed4af882fa0f2844d5d1",
+      "sf2_retail_address": "0x80027E9C",
+      "sf2_prototype_address": "0x80027AA0",
+      "sf2_january_prototype_address": "0x80027E90",
+      "linker_symbols": {"EGSMathFIXMul": "0x80010654"},
+      "behavior_notes": "Six actual calls to independently inspected toward-zero fixed multiplier: three wrapped dot terms and three normal scalings, then wrapped vector-minus-scaled output and return zero. Preserve stack coefficient reloads and store order with nonemitting constraints. External callee is not reconstructed or counted.",
+      "entry_evidence": {
+        "unique_full_body_in_all_five_builds": true,
+        "retail_direct_callers": ["0x80056400", "0x80056420"],
+        "inspected_caller": "0x80056400"
+      },
+      "sf3_august_address": "0x80029320",
+      "sf3_october_address": "0x8002880C",
+      "sf3_demo_ntsc_address": "0x80028BA8",
+      "sf3_demo_pal_s_address": "0x80028170"
+    },
+    {
+      "name": "iAnimateFrameSaveOffLocalMatrix",
+      "source_path": "src/recovered/animate_save_local_matrix.c",
+      "source_project": "sf2",
+      "source_commit": "46dfd43a7f58ead1896a78ca31c4c2b929bfdad7",
+      "source_file": "src/recovered/core_round37.c",
+      "address": "0x800A3540",
+      "size": 192,
+      "target_sha256": "5e189e1b3658402d597acf583fef690cb38cba3339068eb1d388408adf6735f2",
+      "sf2_retail_address": "0x800A0BD4",
+      "sf2_prototype_address": "0x8009BAC0",
+      "sf2_january_prototype_address": "0x8009EE08",
+      "behavior_notes": "Frame+20 holds32-bit matrix address. Preserve two sequential16-byte copies, unchanged even rotation halfword stores, odd rotation halfword modular negations, unchanged X/Z translation stores and modular Y negation. Padding remains copied. Volatile bounded output accesses retain observed store order, not an original volatile type claim.",
+      "entry_evidence": {
+        "unique_full_body_in_all_five_builds": true,
+        "retail_direct_callers": ["0x800A3CC8", "0x800A3CEC", "0x800A3D10"],
+        "inspected_caller": "0x800A3CC8"
+      },
+      "sf3_august_address": "0x800A4A80",
+      "sf3_october_address": "0x800A3628",
+      "sf3_demo_ntsc_address": "0x800A3FBC",
+      "sf3_demo_pal_s_address": "0x800A2C30"
+    },
+    {
       "name": "JoystickGobjIsStrafeKeyPressedAndInPureStrafe",
       "source_path": "src/recovered/joystick_strafe.c",
       "source_project": "sf3_adaptation_from_sf2",
