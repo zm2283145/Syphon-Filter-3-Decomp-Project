@@ -52,6 +52,327 @@
   },
   "functions": [
     {
+      "name": "EGSFrameGetPosition",
+      "address": "0x800257A8",
+      "size": 300,
+      "source_path": "src/recovered/frame_get_position.c",
+      "assembler_flags": [],
+      "target_sha256": "9c469faae0966d26b1e5257d39c359603cdd71e0bdbc1bdba1f5b5e174c4bd08",
+      "linker_symbols": {
+        "EGSMath_MatrixInvert": "0x80023BF4",
+        "ApplyMatrixLV": "0x800F3C60"
+      },
+      "source_project": "sf2",
+      "source_commit": "f6440ba94a21776747739b86d0a6c11b911d708d",
+      "source_file": "src/recovered/frame_get_position.c",
+      "sf2_source_git_blob": "29b367ff25a78bce0d864638de573c500ae203c0",
+      "sf2_required_header_git_blob": "001d51f3dae40b3dcd1717a0eed0ec7e8f0d163f",
+      "sf2_retail_address": "0x80025004",
+      "regional_linker_symbols": {
+        "august": {
+          "EGSMath_MatrixInvert": "0x800243F4",
+          "ApplyMatrixLV": "0x800F58E0"
+        },
+        "october": {
+          "EGSMath_MatrixInvert": "0x80023CB0",
+          "ApplyMatrixLV": "0x800F3D48"
+        },
+        "demo_ntsc": {
+          "EGSMath_MatrixInvert": "0x80023C7C",
+          "ApplyMatrixLV": "0x800F9A18"
+        },
+        "demo_pal_s": {
+          "EGSMath_MatrixInvert": "0x80023614",
+          "ApplyMatrixLV": "0x800F7E14"
+        }
+      },
+      "prototype_c_verified": true,
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "sf3_august_address": "0x80025FA8",
+      "sf3_august_sha256": "39a628071cca33735a0e7c0935d30858caec6ca29d9439d52468efcb6a9e1483",
+      "sf3_october_address": "0x80025864",
+      "sf3_october_sha256": "c67ff136dc32a5fb0df09785167aebea7076e871afb0c4ff00181f63362d5642",
+      "sf3_demo_ntsc_address": "0x80025830",
+      "sf3_demo_ntsc_sha256": "fd98608e65cd0ec86fea9ef345974be0ade8a6e42003b242dfe1397672feb422",
+      "sf3_demo_pal_s_address": "0x800251C8",
+      "sf3_demo_pal_s_sha256": "63c5880a607d235e7c2d307d4548436c6639eed513a641f705839ecac8bf47bd",
+      "sf2_prototype_address": "0x80024A3C",
+      "sf2_prototype_size": 300,
+      "sf2_prototype_sha256": "3d1e475d2888ecf699c60a101e1690080c3e326b0606f12be59214ebfba05d0e",
+      "sf2_january_prototype_address": "0x80024D4C",
+      "sf2_january_prototype_size": 300,
+      "sf2_january_prototype_sha256": "75cb9f02a92c69bafc0ea1fb1f9d7d13bf3e8a3099965cd8331a579ec8316cdf",
+      "source_provenance": "ONLYcompletepublishednativeSF2f6440ba94a21776747739b86d0a6c11b911d708d/frame_get_position.c/29b367ff25a78bce0d864638de573c500ae203c0+requiredinclude/sf/recovered.h/001d51f3dae40b3dcd1717a0eed0ec7e8f0d163f authenticatedbyimmutableGitblobSHA. AdaptONLYinclude/min32type/member-pathcasts: existingSfFrameopaque32prefix unchanged, existingSfMatrixView32viewsframe20/24/28; existingvector12andSDK/inverseAPIsunchanged.FIRSTownadaptation/defaultCDK-G8-G0 whole300/all5actual+BOTHtrueoriginals/7completeCchecks EXACT9.382454600010533s.BEFOREC: entireunique300/ONLY3genuineJALfields+3closedJfields->260vary;allbranches48/92/144fixed; actualentryimmediatelyfollowscanonicalOrientation80.TWOgenuinecanonicalInverse184calls/full184freshhashall7; wholeSDKApply352byteidenticalall7/closedJR344+delayFULLoutputA2348, vector0/4/8=>12,matrixLW0/4/8/12/16 physicallyreads20inclunknown18/19.Distinct32locals fromrealoutputargsSP16/SP48 +actualtranslationloadsSP36/40/44 and68/72/76, NOTstackpadding/artificialarray/initializedunknown.All254oldnames+intervals includingnewSF2743LocalAxes176 excludedBEFOREcompiler/bodyimport/countonce. No inverse/SDK newC or bytecredit; no private324/500/parentdraftread/retryinthisround. All254oldrows/C/APIs unchanged;no guestadapters/asm/qualifiers/constraints/volatile/barriers/padding/ABIforcing/newflags/policychanges.",
+      "entry_evidence": {
+        "unique_whole300_all_five_and_both_originals": true,
+        "references": {
+          "retail": {
+            "whole_unique_position_reference_bytes": 300,
+            "closed_internal_j_offsets": [
+              260,
+              260,
+              260
+            ],
+            "closed_branch_offsets": {
+              "6": 48,
+              "12": 92,
+              "23": 144
+            },
+            "canonical_MatrixInvert": "0x80023BF4",
+            "whole_canonical_inverse_bytes": 184,
+            "inverse_sha256": "c3fd90d039e39f8621af8b457a04f7b1d7937fd699a35d74de97a8cd008b27c4",
+            "two_genuine_canonical_inverse_calls": true,
+            "SDK_ApplyMatrixLV": "0x800F3C60",
+            "SDK_whole_reference_bytes": 352,
+            "SDK_sha256": "704b7d8ebd6995ceb4134b7c68371678756cff1becec9850d930302d8aeabd02",
+            "SDK_closed_jr344_delay_full_output_pointer348": true,
+            "local_bases_from_actual_output_arguments": [
+              16,
+              48
+            ],
+            "local_translation_load_offsets": [
+              [
+                36,
+                40,
+                44
+              ],
+              [
+                68,
+                72,
+                76
+              ]
+            ],
+            "local_minimum_bytes_each": 32,
+            "vector_minimum_bytes": 12,
+            "frame_translation_read_offsets": [
+              20,
+              24,
+              28
+            ],
+            "both_nonnull_publishes_all_three_before_inverse": true,
+            "SDK_input_and_output_same_full_pointer": true,
+            "all_paths_final_output_y_unsigned_negation_then_return_zero": true,
+            "canonical_local_axes_176_excluded_before_compiler": true,
+            "callee_or_SDK_new_source_C_credited": false,
+            "unknown18_19_initialization_by_query_claimed": false,
+            "original_layout_units_allocation_or_success_claimed": false
+          },
+          "august": {
+            "whole_unique_position_reference_bytes": 300,
+            "closed_internal_j_offsets": [
+              260,
+              260,
+              260
+            ],
+            "closed_branch_offsets": {
+              "6": 48,
+              "12": 92,
+              "23": 144
+            },
+            "canonical_MatrixInvert": "0x800243F4",
+            "whole_canonical_inverse_bytes": 184,
+            "inverse_sha256": "a96ec87356eef576078a4a3f7b875937ff431b568d31c5d3afc0bac36568c8fe",
+            "two_genuine_canonical_inverse_calls": true,
+            "SDK_ApplyMatrixLV": "0x800F58E0",
+            "SDK_whole_reference_bytes": 352,
+            "SDK_sha256": "704b7d8ebd6995ceb4134b7c68371678756cff1becec9850d930302d8aeabd02",
+            "SDK_closed_jr344_delay_full_output_pointer348": true,
+            "local_bases_from_actual_output_arguments": [
+              16,
+              48
+            ],
+            "local_translation_load_offsets": [
+              [
+                36,
+                40,
+                44
+              ],
+              [
+                68,
+                72,
+                76
+              ]
+            ],
+            "local_minimum_bytes_each": 32,
+            "vector_minimum_bytes": 12,
+            "frame_translation_read_offsets": [
+              20,
+              24,
+              28
+            ],
+            "both_nonnull_publishes_all_three_before_inverse": true,
+            "SDK_input_and_output_same_full_pointer": true,
+            "all_paths_final_output_y_unsigned_negation_then_return_zero": true,
+            "canonical_local_axes_176_excluded_before_compiler": true,
+            "callee_or_SDK_new_source_C_credited": false,
+            "unknown18_19_initialization_by_query_claimed": false,
+            "original_layout_units_allocation_or_success_claimed": false
+          },
+          "october": {
+            "whole_unique_position_reference_bytes": 300,
+            "closed_internal_j_offsets": [
+              260,
+              260,
+              260
+            ],
+            "closed_branch_offsets": {
+              "6": 48,
+              "12": 92,
+              "23": 144
+            },
+            "canonical_MatrixInvert": "0x80023CB0",
+            "whole_canonical_inverse_bytes": 184,
+            "inverse_sha256": "3740d64ea0359e837d893873cf009cde2bf911c9d6986fad630a629b3496a2b9",
+            "two_genuine_canonical_inverse_calls": true,
+            "SDK_ApplyMatrixLV": "0x800F3D48",
+            "SDK_whole_reference_bytes": 352,
+            "SDK_sha256": "704b7d8ebd6995ceb4134b7c68371678756cff1becec9850d930302d8aeabd02",
+            "SDK_closed_jr344_delay_full_output_pointer348": true,
+            "local_bases_from_actual_output_arguments": [
+              16,
+              48
+            ],
+            "local_translation_load_offsets": [
+              [
+                36,
+                40,
+                44
+              ],
+              [
+                68,
+                72,
+                76
+              ]
+            ],
+            "local_minimum_bytes_each": 32,
+            "vector_minimum_bytes": 12,
+            "frame_translation_read_offsets": [
+              20,
+              24,
+              28
+            ],
+            "both_nonnull_publishes_all_three_before_inverse": true,
+            "SDK_input_and_output_same_full_pointer": true,
+            "all_paths_final_output_y_unsigned_negation_then_return_zero": true,
+            "canonical_local_axes_176_excluded_before_compiler": true,
+            "callee_or_SDK_new_source_C_credited": false,
+            "unknown18_19_initialization_by_query_claimed": false,
+            "original_layout_units_allocation_or_success_claimed": false
+          },
+          "demo_ntsc": {
+            "whole_unique_position_reference_bytes": 300,
+            "closed_internal_j_offsets": [
+              260,
+              260,
+              260
+            ],
+            "closed_branch_offsets": {
+              "6": 48,
+              "12": 92,
+              "23": 144
+            },
+            "canonical_MatrixInvert": "0x80023C7C",
+            "whole_canonical_inverse_bytes": 184,
+            "inverse_sha256": "ac31891f89a72334e426347ede807c3a79f152487a0b82b8004d1bc8918dde9b",
+            "two_genuine_canonical_inverse_calls": true,
+            "SDK_ApplyMatrixLV": "0x800F9A18",
+            "SDK_whole_reference_bytes": 352,
+            "SDK_sha256": "704b7d8ebd6995ceb4134b7c68371678756cff1becec9850d930302d8aeabd02",
+            "SDK_closed_jr344_delay_full_output_pointer348": true,
+            "local_bases_from_actual_output_arguments": [
+              16,
+              48
+            ],
+            "local_translation_load_offsets": [
+              [
+                36,
+                40,
+                44
+              ],
+              [
+                68,
+                72,
+                76
+              ]
+            ],
+            "local_minimum_bytes_each": 32,
+            "vector_minimum_bytes": 12,
+            "frame_translation_read_offsets": [
+              20,
+              24,
+              28
+            ],
+            "both_nonnull_publishes_all_three_before_inverse": true,
+            "SDK_input_and_output_same_full_pointer": true,
+            "all_paths_final_output_y_unsigned_negation_then_return_zero": true,
+            "canonical_local_axes_176_excluded_before_compiler": true,
+            "callee_or_SDK_new_source_C_credited": false,
+            "unknown18_19_initialization_by_query_claimed": false,
+            "original_layout_units_allocation_or_success_claimed": false
+          },
+          "demo_pal_s": {
+            "whole_unique_position_reference_bytes": 300,
+            "closed_internal_j_offsets": [
+              260,
+              260,
+              260
+            ],
+            "closed_branch_offsets": {
+              "6": 48,
+              "12": 92,
+              "23": 144
+            },
+            "canonical_MatrixInvert": "0x80023614",
+            "whole_canonical_inverse_bytes": 184,
+            "inverse_sha256": "582335edd2c6382b0c69c29285cd710c8a2d2fa1897d0b348f0a6d0f733e080e",
+            "two_genuine_canonical_inverse_calls": true,
+            "SDK_ApplyMatrixLV": "0x800F7E14",
+            "SDK_whole_reference_bytes": 352,
+            "SDK_sha256": "704b7d8ebd6995ceb4134b7c68371678756cff1becec9850d930302d8aeabd02",
+            "SDK_closed_jr344_delay_full_output_pointer348": true,
+            "local_bases_from_actual_output_arguments": [
+              16,
+              48
+            ],
+            "local_translation_load_offsets": [
+              [
+                36,
+                40,
+                44
+              ],
+              [
+                68,
+                72,
+                76
+              ]
+            ],
+            "local_minimum_bytes_each": 32,
+            "vector_minimum_bytes": 12,
+            "frame_translation_read_offsets": [
+              20,
+              24,
+              28
+            ],
+            "both_nonnull_publishes_all_three_before_inverse": true,
+            "SDK_input_and_output_same_full_pointer": true,
+            "all_paths_final_output_y_unsigned_negation_then_return_zero": true,
+            "canonical_local_axes_176_excluded_before_compiler": true,
+            "callee_or_SDK_new_source_C_credited": false,
+            "unknown18_19_initialization_by_query_claimed": false,
+            "original_layout_units_allocation_or_success_claimed": false
+          }
+        },
+        "both_true_named_original_map_extents_verified": true,
+        "two_distinct_branch_scoped_minimum32_locals_from_actual_arguments": true,
+        "existing_minimum_views_and_SfFrame_and_callee_APIs_unchanged": true,
+        "all254_canonical_names_and_intervals_excluded_before_compiler": true,
+        "callee_or_SDK_new_source_C_credited": false,
+        "original_formal_types_units_allocation_or_success_claimed": false
+      },
+      "behavior_notes": "ThreeFULLnativewords: frame,relative,mandatoryoutput12. EqualpointersINCLUDINGbothNULL writezero3; relativeNULL streamsframe20/24/28;frameNULL callsrealcanonicalInvert(relative,local32) thenstreamslocaltranslation3; bothnonnull publishesALLframe3BEFOREgenuineInvert, thenrealApplyMatrixLV(local32,SAMEoutput,SAMEoutput), orderedunsignedwrapadds3.ALLpaths finaloutputY=0u-outputY/return0, NOTsuccessinterpretation.Twogenuinedistinctbranchscopedmin32locals/SP16andSP48, no artificialarray.Querydoesnotinitialize/interpretunknown18/19; SDKphysicallyreads20.No inventedoutputguard/errorpolicy/units/normalization/originalfulltype/capacity/allocation/calleeABIclaim."
+    },
+    {
       "name": "EGSFrameTransformPoint",
       "address": "0x80025DC4",
       "size": 144,

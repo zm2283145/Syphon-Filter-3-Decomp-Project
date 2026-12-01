@@ -474,6 +474,8 @@ int32_t EGSFrameGetOrientation(const SfFrame *frame, const SfFrame *relative,
                                 SfVectorWords12 *orientation);
 int32_t EGSFrameGetLocalZ(const SfFrame *frame, const SfFrame *relative,
                            SfVectorWords12 *output);
+int32_t EGSFrameGetPosition(const SfFrame *frame, const SfFrame *relative,
+                            uint32_t *output);
 int32_t EGSFrameGetLocalAxes(const SfFrame *frame, const SfFrame *relative,
                               SfVectorWords12 *x, SfVectorWords12 *y,
                               SfVectorWords12 *z);

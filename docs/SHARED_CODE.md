@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **254 exact C functions, 26,576 code bytes**:
-27 source adaptations from SF1, 155 from SF2, and 72 independently reconstructed
+The SF3 retail build now has **255 exact C functions, 26,876 code bytes**:
+27 source adaptations from SF1, 156 from SF2, and 72 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -860,8 +860,33 @@ This does not establish a runtime overlay load address or add caller C credit.
 | `EGSMath_MatrixInvert` | `0x80023450` | `0x80022E88` | `0x80023BF4` | 184 |
 | `EGSFrameTransformPoint` | `0x80025620` | `0x80025058` | `0x80025DC4` | 144 |
 | `EGSFrameTransformVector` | `0x800256B0` | `0x800250E8` | `0x80025E54` | 88 |
-| **SF2-sourced subtotal** | | | | **19,392** |
-| **Subtotal from sibling C** | | | | **21,368** |
+| `EGSFrameGetPosition` | `0x80025004` | `0x80024A3C` | `0x800257A8` | 300 |
+| **SF2-sourced subtotal** | | | | **19,692** |
+| **Subtotal from sibling C** | | | | **21,668** |
+
+SF2 pin `f6440ba94a21776747739b86d0a6c11b911d708d` supplies the complete
+published native300-byte position query and required declarations. The first
+SF3 adaptation matches all five actual builds and both whole named originals
+using default CDK/G8/G0. Only the include, minimum-matrix type and member-path
+casts change: the existing opaque32-byte frame prefix, minimum32-byte matrix
+view, minimum12-byte vector access and inverse/SDK APIs remain unchanged.
+
+Equal frame/reference pointers, including both null, write three zeros.
+A null reference streams frame20/24/28 to output; a null frame instead calls
+the genuine canonical inverse into a local and copies its translation.
+With both nonnull, all three frame words are published **before** inverse,
+then genuine ApplyMatrixLV uses the **same output for input and output**,
+followed by three ordered unsigned wrapping translation additions. Every path
+finally wraps the negation of outputY and returns zero, not an inferred success
+status. There is no invented mandatory-output guard or units claim.
+
+The two branch-scoped32-byte locals are independently measured from actual
+callee output arguments SP16/SP48 and loads SP36/40/44 and SP68/72/76, not stack
+padding or an artificial array. The entire unique300-byte body has three
+closed jumps to byte260 and two genuine calls to the existing inverse184.
+Real ApplyMatrixLV352 is byte-identical across all seven inputs and remains
+reference-only; no new callee or SDK C is counted. New public SF2 LocalAxes176
+was excluded as already canonical before compiler work or source import.
 
 SF2 pin `f9f5f1831e6700cc095cb4a841935d2f7de991f3` supplies only the complete
 published native point/vector transform definitions and required declarations.
@@ -1535,7 +1560,7 @@ the SF3 code returns the matching node address.
 | `EGSFrameUpdateNode` | `0x80023EA8` | `0x80024C14` | 32 |
 | `EGSFrameRotateLocalYXZ` | `0x800242E0` | `0x8002504C` | 36 |
 | **SF3 map-guided/native subtotal** | | | **5,208** |
-| **Grand total** | | | **26,576** |
+| **Grand total** | | | **26,876** |
 
 The **own reconstruction** RotateLocalYXZ36 forwards the full frame pointer
 in the first two argument slots, followed by the full opaque rotation
@@ -1916,7 +1941,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 254 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 255 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -1951,7 +1976,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 26,576 exact bytes, 26,524 lie in the main code scope
+module ownership. Of the 26,876 exact bytes, 26,824 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

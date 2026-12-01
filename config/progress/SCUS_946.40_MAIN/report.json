@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.5766666,
+    "fuzzy_match_percent": 2.60581,
     "total_code": "1029392",
-    "matched_code": "26524",
-    "matched_code_percent": 2.5766666,
+    "matched_code": "26824",
+    "matched_code_percent": 2.60581,
     "matched_data_percent": 100.0,
     "total_functions": 1961,
-    "matched_functions": 253,
-    "matched_functions_percent": 12.901581,
+    "matched_functions": 254,
+    "matched_functions_percent": 12.952575,
     "complete_data_percent": 100.0,
-    "total_units": 379
+    "total_units": 380
   },
   "units": [
     {
@@ -3814,39 +3814,69 @@
       }
     },
     {
-      "name": "core/unrecovered_800257A8",
+      "name": "core/EGSFrameGetPosition",
       "measures": {
-        "total_code": "564",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "300",
+        "matched_code": "300",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 3,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "564",
+          "size": "300",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_800257A8",
+          "name": "EGSFrameGetPosition",
           "size": "300",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/frame_get_position.c"
+      }
+    },
+    {
+      "name": "core/unrecovered_800258D4",
+      "measures": {
+        "total_code": "264",
+        "matched_data_percent": 100.0,
+        "total_functions": 2,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "264",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_800258D4",
           "size": "204",
           "metadata": {},
-          "address": "300"
+          "address": "0"
         },
         {
           "name": "sub_800259A0",
           "size": "60",
           "metadata": {},
-          "address": "504"
+          "address": "204"
         }
       ],
       "metadata": {
