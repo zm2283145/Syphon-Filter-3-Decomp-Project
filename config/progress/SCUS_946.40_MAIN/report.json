@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.0567482,
+    "fuzzy_match_percent": 2.0722911,
     "total_code": "1029392",
-    "matched_code": "21172",
-    "matched_code_percent": 2.0567482,
+    "matched_code": "21332",
+    "matched_code_percent": 2.0722914,
     "matched_data_percent": 100.0,
     "total_functions": 1949,
-    "matched_functions": 205,
-    "matched_functions_percent": 10.518214,
+    "matched_functions": 206,
+    "matched_functions_percent": 10.569523,
     "complete_data_percent": 100.0,
-    "total_units": 309
+    "total_units": 311
   },
   "units": [
     {
@@ -1196,16 +1196,16 @@
     {
       "name": "core/unrecovered_800162B4",
       "measures": {
-        "total_code": "3432",
+        "total_code": "408",
         "matched_data_percent": 100.0,
-        "total_functions": 12,
+        "total_functions": 1,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "3432",
+          "size": "408",
           "metadata": {}
         }
       ],
@@ -1215,72 +1215,125 @@
           "size": "408",
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md"
+      }
+    },
+    {
+      "name": "core/EGSDisplayHAStop",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "160",
+        "matched_code": "160",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_8001644C",
+          "name": ".text",
           "size": "160",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSDisplayHAStop",
+          "size": "160",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "408"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/ha_stop.c"
+      }
+    },
+    {
+      "name": "core/unrecovered_800164EC",
+      "measures": {
+        "total_code": "2864",
+        "matched_data_percent": 100.0,
+        "total_functions": 10,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "2864",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_800164EC",
           "size": "372",
           "metadata": {},
-          "address": "568"
+          "address": "0"
         },
         {
           "name": "sub_80016660",
           "size": "164",
           "metadata": {},
-          "address": "940"
+          "address": "372"
         },
         {
           "name": "sub_80016704",
           "size": "592",
           "metadata": {},
-          "address": "1104"
+          "address": "536"
         },
         {
           "name": "sub_80016954",
           "size": "640",
           "metadata": {},
-          "address": "1696"
+          "address": "1128"
         },
         {
           "name": "sub_80016BD4",
           "size": "504",
           "metadata": {},
-          "address": "2336"
+          "address": "1768"
         },
         {
           "name": "sub_80016DCC",
           "size": "88",
           "metadata": {},
-          "address": "2840"
+          "address": "2272"
         },
         {
           "name": "sub_80016E24",
           "size": "44",
           "metadata": {},
-          "address": "2928"
+          "address": "2360"
         },
         {
           "name": "sub_80016E50",
           "size": "200",
           "metadata": {},
-          "address": "2972"
+          "address": "2404"
         },
         {
           "name": "sub_80016F18",
           "size": "104",
           "metadata": {},
-          "address": "3172"
+          "address": "2604"
         },
         {
           "name": "sub_80016F80",
           "size": "156",
           "metadata": {},
-          "address": "3276"
+          "address": "2708"
         }
       ],
       "metadata": {

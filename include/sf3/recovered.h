@@ -427,6 +427,7 @@ int32_t EGSDisplaySetFogColor(uint8_t *state, const uint8_t *color);
 uint32_t EGSDisplayGetHAWithType(const uint8_t *owner, int32_t type);
 uint32_t EGSDisplayGetHA(const uint8_t *owner, int32_t type);
 uint8_t *EGSDisplayHAGetHipMotionArray(const uint8_t *owner);
+int32_t EGSDisplayHAStop(uint8_t *owner, int32_t selector);
 uint32_t ReadVarLen(const uint8_t *data, uint32_t *length);
 void snd_ResetControllers(uint8_t *state);
 void EGSDisplayFlashlightInit(uint32_t *light);

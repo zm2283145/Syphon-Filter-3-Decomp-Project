@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **206 exact C functions, 21,224 code bytes**:
-18 source adaptations from SF1, 129 from SF2, and 59 independently reconstructed
+The SF3 retail build now has **207 exact C functions, 21,384 code bytes**:
+19 source adaptations from SF1, 129 from SF2, and 59 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -78,6 +78,25 @@ caller at `0x8005AA3C` passes 20; other JAL-shaped words outside the main-code
 scope are not claimed as runtime callers. The same SF1 pin's `EGSDisplayGetHA`
 already matches the existing 68-byte SF3 reconstruction and is not counted again.
 
+SF1 pin `2bc0ef2833a935ba4e278ffd0f3b51ecd44562dd` supplies
+`EGSDisplayHAStop`. Its complete 160-byte C module independently matches all
+five actual SF3 bodies and both full named SF2 originals. It passes the full
+selector to the existing HA lookup, returns 45 when absent, and conditionally
+calls the payload's callback with three words: owner, `0x80000000`, and the
+full value at payload `+36`. The node word at payload `+0` is reloaded after
+the callback, not cached beforehand. Removal uses owner `+32`; subsequent
+halfword/flag/link writes retain their observed order and mask `0xafffffff`.
+The mutable payload view requires only 48 bytes and claims no original type,
+allocation or host-safe guest-callback runtime.
+
+Both real SDK targets are independently grounded in each build. GetHA's
+already credited 68 bytes are unchanged. List removal is the existing 240-byte
+C in three builds and an external-only 264-byte diagnostic variant in August
+and NTSC demo; neither is called equivalent to the original 172-byte SDK.
+No callback, SDK or caller gets extra C credit. The same SF1 pin's
+HipMotionArray76 is already covered at `0x80016268` and was excluded before
+new compiler work.
+
 | Name | SF1 retail | SF2 mapped prototype | SF3 retail | Exact bytes |
 | --- | --- | --- | --- | ---: |
 | `EGSAnimGetBox` | `0x800D8E60` | `0x80017E4C` | `0x80018284` | 80 |
@@ -98,7 +117,8 @@ already matches the existing 68-byte SF3 reconstruction and is not counted again
 | `EGSMemAvail` (adapted) | `0x800DE3FC` | `0x80025534` | `0x80026264` | 16 |
 | `UnpauseTerrainStream` (adapted) | `0x80082EC0` | `0x8009F95C` | `0x800A74BC` | 20 |
 | `InterfaceSetRadarWorldRadius` (adapted) | `0x8003B2A4` (124-byte lead) | `0x800558B8` | `0x8005934C` | 132 |
-| **SF1-sourced subtotal** | | | | **1,116** |
+| `EGSDisplayHAStop` (adapted) | `0x800CB994` | `0x80015F8C` | `0x8001644C` | 160 |
+| **SF1-sourced subtotal** | | | | **1,276** |
 
 The later [SF2 decomp](https://github.com/zm2283145/Syphon-Filter-2-Decomp-Project)
 at commit `d377b6e7d5f9dccf1d8b7ed3ddf393fc252d6b50` has seventeen exact
@@ -677,7 +697,7 @@ This does not establish a runtime overlay load address or add caller C credit.
 | `TextInitialize` | `0x800A59AC` | `0x800A0764` (50-string variant) | `0x800A8564` | 336 |
 | `SysGetMovieStatus` | `0x8002BDCC` | `0x8002BA14` | `0x8002C894` | 16 |
 | **SF2-sourced subtotal** | | | | **15,588** |
-| **Subtotal from sibling C** | | | | **16,704** |
+| **Subtotal from sibling C** | | | | **16,864** |
 
 Pinned SF2 `e69617527d5221937a858a371587b1f73a91cf93` supplies
 TextInitialize336 and SysGetMovieStatus16. Both complete C modules independently
@@ -980,7 +1000,7 @@ the SF3 code returns the matching node address.
 | `sf3_hog_close` (authored name) | not in either MAP | `0x80027644` | 108 |
 | `SysIsPaused` | `0x8002B93C` | `0x8002C7BC` | 48 |
 | **SF3 map-guided/native subtotal** | | | **4,520** |
-| **Grand total** | | | **21,224** |
+| **Grand total** | | | **21,384** |
 
 The new SysIsPaused48 dependency is **own C**, not another sibling source
 transfer. Its first natural PSX form matches all five actual SF3 builds
@@ -1243,7 +1263,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 206 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 207 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -1278,7 +1298,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 21,224 exact bytes, 21,172 lie in the main code scope
+module ownership. Of the 21,384 exact bytes, 21,332 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

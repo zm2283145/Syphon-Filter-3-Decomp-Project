@@ -52,6 +52,105 @@
   },
   "functions": [
     {
+      "address": "0x8001644C",
+      "size": 160,
+      "target_sha256": "2e5c1fe7d87ed4a620bca7bc3f3d09455a55edf977f1b86ecbd10382825a2bfc",
+      "linker_symbols": {
+        "EGSDisplayGetHA": "0x800161E0",
+        "EGSListRemove": "0x80026560"
+      },
+      "name": "EGSDisplayHAStop",
+      "source_path": "src/recovered/ha_stop.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "source_project": "sf1",
+      "source_commit": "2bc0ef2833a935ba4e278ffd0f3b51ecd44562dd",
+      "sf1_source_path": "src/recovered/upstream_named_reuse.c",
+      "sf1_source_git_blob": "617660b000382c09ef0a325a8aefaad2f04d6628",
+      "upstream_source_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_source_path": "game_batch48.c",
+      "sf1_retail_address": "0x800CB994",
+      "sf1_retail_size": 160,
+      "sf1_retail_sha256": "8acc4222947daaf77eefaeef3ac010309874539833c6636479c9a8223c9322ab",
+      "sf1_prototype_address": "0x800C618C",
+      "sf1_prototype_size": 160,
+      "sf1_prototype_sha256": "6e2625fcc72909c68ad0d85ccf2eb391334eed6db419ca6812bbc83ab2eacd02",
+      "regional_linker_symbols": {
+        "august": {
+          "EGSDisplayGetHA": "0x800163E8",
+          "EGSListRemove": "0x80026E74"
+        },
+        "october": {
+          "EGSDisplayGetHA": "0x80016218",
+          "EGSListRemove": "0x8002661C"
+        },
+        "demo_ntsc": {
+          "EGSDisplayGetHA": "0x80016390",
+          "EGSListRemove": "0x800266FC"
+        },
+        "demo_pal_s": {
+          "EGSDisplayGetHA": "0x80016218",
+          "EGSListRemove": "0x80025F80"
+        }
+      },
+      "sf3_august_address": "0x80016654",
+      "sf3_august_sha256": "bee550f543f680821224fc602abc1ee6ba8eab228336e8237ad0683c2c1c49c4",
+      "sf3_october_address": "0x80016484",
+      "sf3_october_sha256": "df81b0c62fe5b199fc593042df171fe8ba10f0958027dcebb2b5bb4e5002e373",
+      "sf3_demo_ntsc_address": "0x800165FC",
+      "sf3_demo_ntsc_sha256": "20c5515328e34b36bc45a3ae1d64ece27136460ff6af5dff1ca457f2e5b8478f",
+      "sf3_demo_pal_s_address": "0x80016484",
+      "sf3_demo_pal_s_sha256": "5aef1c875b06e76f8c5ab783b4e3c77ea24904c018dbf754d45a63191597c73d",
+      "sf2_prototype_address": "0x80015F8C",
+      "sf2_prototype_size": 160,
+      "sf2_prototype_sha256": "2b8d9384a6bb5ee80792dd021f817863fa58e497efff174e08e54d6ec28e0749",
+      "sf2_january_prototype_address": "0x80015F5C",
+      "sf2_january_prototype_size": 160,
+      "sf2_january_prototype_sha256": "f421476dcefa15d986bdf371e6ef4d1674bb2d8dad5125a14412129f2afe8f4c",
+      "source_provenance": "Only pinnedSF12bcnewStop160read/adapted; Hip76alreadytracked16268same57fc976excludedBEFOREbinary/compilerwork. Complete standalonepublic160C firstnaturalPSX/noasmconstraints/all5actual+bothcompleteindependentlynamedSF2originals. SF2e9b3independentStopportnotconsumed/countsSF1once. SourceSF1 fingerprints are attribution, not freshly executedSF1imageverification inthisround.",
+      "behavior_notes": "GetHA(owner,FULLsignedselector), absent45. Signedpayload+32<0 gatescallback+28, nonzero invokes3wordPS1ABI(owner,80000000,FULLwordpayload+36). RELOADpayload+0 AFTERcallback andpassowner+32/reloadedguestnode toREALnativeListRemove; SH-1+4 THENreadflags+8,clear+0/WFFFFFFFF+44/maskAFFFFFFF+8/return0. Byteviewminimum48B; neither fullobject/originaltype/allocation nor host-safeguestcallbackruntimeclaim.",
+      "entry_evidence": {
+        "unique_complete160_all5actual": true,
+        "strict_discovery_seconds": 0.07949909998569638,
+        "variable_discovery_fields": "ONLYgenuineJAL+10/+54/closedrelativeownJ26, ALLscalar/register/branch/callbackbitsfixed",
+        "getha68_full_actual_all5_sha256": "2d118b57b8d7476917d9e8d717993a7d256f26f65ba3b2693c2ec9170fd01c9f",
+        "native_list_remove_full_identity": {
+          "retail": {
+            "address": "0x80026560",
+            "size": 240,
+            "sha256": "2ce34f32e2436b01afdba31bb789be93e59701ba121ad6023139a3a4d5a5cce8",
+            "scope": "existing240C once"
+          },
+          "august": {
+            "address": "0x80026E74",
+            "size": 264,
+            "sha256": "e96127e71c80afa4ae7030c0fca9836839144a783378d57d23288156cdb9ab35",
+            "scope": "excluded264SDKexternalONLY/notC"
+          },
+          "october": {
+            "address": "0x8002661C",
+            "size": 240,
+            "sha256": "0e3834bcc9a6d86a33a88a8f1681aa0531a2cab5ab71ba5aca94f566f5f3239a",
+            "scope": "existing240C once"
+          },
+          "demo_ntsc": {
+            "address": "0x800266FC",
+            "size": 264,
+            "sha256": "8cc4be3fdb294e04c5108ffc99919417ef446fc0d882dc60bc644c871f5326af",
+            "scope": "excluded264SDKexternalONLY/notC"
+          },
+          "demo_pal_s": {
+            "address": "0x80025F80",
+            "size": 240,
+            "sha256": "f502015a11ebd4e39ebccfc97022af43475a65ee9a64cc708205769f6f446aa6",
+            "scope": "existing240C once"
+          }
+        },
+        "original_list_remove_size": 172,
+        "callee_credit_limit": "NoSDKunchanged-equivalence/extraCclaim: original172vsSF3240release3/264old2; old264staysEXTERNAL/notC; callbackroleONLY/noentryorcalleeC."
+      }
+    },
+    {
       "address": "0x800A8564",
       "target_sha256": "95e9c4b9ac87589458cc922fcdf3d33b405ed36674de60469c43774672ffa0e9",
       "linker_symbols": {
