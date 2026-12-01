@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **214 exact C functions, 21,740 code bytes**:
-19 source adaptations from SF1, 132 from SF2, and 63 independently reconstructed
+The SF3 retail build now has **217 exact C functions, 22,176 code bytes**:
+19 source adaptations from SF1, 135 from SF2, and 63 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -699,8 +699,42 @@ This does not establish a runtime overlay load address or add caller C credit.
 | `SysStatePush` | `0x8002BC44` | `0x8002B830` (116-byte reference) | `0x8002C6EC` | 60 |
 | `SysStatePop` | `0x8002BC80` | `0x8002B8A4` (96-byte reference) | `0x8002C728` | 60 |
 | `RestoreIRMode` | `0x8002B980` | `0x8002B550` | `0x8002C3D0` | 40 |
-| **SF2-sourced subtotal** | | | | **15,748** |
-| **Subtotal from sibling C** | | | | **17,024** |
+| `StallOverlayCallback` | `0x8002B788` | `0x8002B388` | `0x8002C1C4` | 16 |
+| `SysStall` (adapted) | `0x8002B7F0` (mode-11 variant) | `0x8002B3F0` (176-byte reference) | `0x8002C22C` | 224 |
+| `SysStallCheck` (adapted) | `0x8002B8D0` (176B) | `0x8002B4A0` (176-byte reference) | `0x8002C30C` | 196 |
+| **SF2-sourced subtotal** | | | | **16,184** |
+| **Subtotal from sibling C** | | | | **17,460** |
+
+SF2 pin `2fe0ff63a823bd994dc0956f7de481fb669aa2eb` supplies three stall
+leads. The separate 16-byte overlay callback and complete contiguous
+224/196-byte parent/check module independently match all five actual SF3
+builds with their first natural PSX C forms. The real parent produces the
+callback's A1 argument; the intervening 88-byte fade callback is external-only,
+not part of either public C module or a new credit.
+
+SF3's 224-byte parent calls InterfaceSetMode with **12**, not SF2's 11.
+Its subsequent full-state reload still tests states 11/12. State nine skips
+all work. Otherwise it preserves Push9, loaded-byte clear, ordered fade
+callback installation, the full third-word completion callback, halfword
+timer clear and PauseXA(1). A nonnull name retains the unchecked formatter,
+copy and stream sequence through a 24-byte local; format bytes and the
+external name capacity remain unknown and are not committed as payload.
+The mapped 176-byte parents are not called equivalent.
+
+The 196-byte check preserves signed-halfword wrap and thresholds 31/76:
+the first fade-completion branch skips that call's timeout path. Unlike
+SF2's 176-byte body, the timeout path reads a mode byte and retains two
+branch-specific address producers. Both independently resolve to the
+already grounded streaming cache base in every supplied SF3 image. An
+authored selected-address view represents that real second producer;
+there is no second allocation, inferred original symbol, copied data or
+alias credit. The mode byte aliases the HOG-footer byte where previously
+covered; its NTSC binding is newly observed in this check, not an NTSC
+HOG-reader C claim. The check reloads both completion bytes and may invoke
+the full saved callback repeatedly, without a null guard or flag clear.
+Only the small callback also matches both complete named originals;
+the original 176-byte checks remain reference-only for this public196 C.
+Loader, fade, interface, audio and library callees get no new C credit.
 
 SF2 pin `e9b3ebbd5bc8ccdc05e4de3c6d48165f934e1d91` supplies the native
 state-stack pair and IR callback. The complete contiguous 120-byte stack
@@ -1032,7 +1066,7 @@ the SF3 code returns the matching node address.
 | `ParticleInitLifeColorNoInfrared` | `0x8006A4B4` | `0x8006F944` | 24 |
 | `EGSDisplayPacketAreaFree` (adapted) | `0x800158A4` (80-byte reference) | `0x80015D50` | 108 |
 | **SF3 map-guided/native subtotal** | | | **4,716** |
-| **Grand total** | | | **21,740** |
+| **Grand total** | | | **22,176** |
 
 Four infrared-related routines are **own reconstructions**, not sibling C
 imports. Each complete module independently matches all five actual builds.
@@ -1322,7 +1356,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 214 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 217 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -1357,7 +1391,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 21,740 exact bytes, 21,688 lie in the main code scope
+module ownership. Of the 22,176 exact bytes, 22,124 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

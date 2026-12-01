@@ -52,6 +52,565 @@
   },
   "functions": [
     {
+      "name": "StallOverlayCallback",
+      "address": "0x8002C1C4",
+      "size": 16,
+      "target_sha256": "e29e9b7139acedcd89a2c325f4df3082605a59b7fd6ae77f08927d8887628578",
+      "source_path": "src/recovered/sys_stall_overlay_callback.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gStallLoaded": "0x8012229C"
+      },
+      "source_project": "sf2",
+      "source_commit": "2fe0ff63a823bd994dc0956f7de481fb669aa2eb",
+      "sf2_source_path": "src/recovered/sys_stall.c",
+      "sf2_source_git_blob": "2481ecf88475ac85419a723134bb793dc1f0d1a4",
+      "sf2_retail_address": "0x8002b788",
+      "sf2_retail_size": 16,
+      "sf2_retail_sha256": "7687029edec86c78f2996efc99867a99e72cf0fde02e3175c5f862c78f2e3425",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "gStallLoaded": "0x80124430"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "gStallLoaded": "0x801223C4"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "gStallLoaded": "0x80122DAC"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "gStallLoaded": "0x80120C04"
+        }
+      },
+      "sf3_august_address": "0x8002CDE4",
+      "sf3_august_sha256": "2f441b2c2f9b2190601e557dbbbffa7c9e3850740f238e90ca17f6babbb0ba78",
+      "sf3_october_address": "0x8002C294",
+      "sf3_october_sha256": "f5f1d07f7777403df8bd1a5569843273819bef645adfddb2e7f9c1eacfac0467",
+      "sf3_demo_ntsc_address": "0x8002C864",
+      "sf3_demo_ntsc_sha256": "346f1220b3290a23c5a47d3bff5a99b85e71a60c3d0edf6b07b0c193b7fd2df1",
+      "sf3_demo_pal_s_address": "0x8002BDE4",
+      "sf3_demo_pal_s_sha256": "e29e9b7139acedcd89a2c325f4df3082605a59b7fd6ae77f08927d8887628578",
+      "sf2_prototype_address": "0x8002B388",
+      "sf2_prototype_size": 16,
+      "sf2_prototype_sha256": "fdfba190a3ad46217ffc3bebb079b3a07dc4d3078e63328a33fef9cd2bace60e",
+      "sf2_january_prototype_address": "0x8002B924",
+      "sf2_january_prototype_size": 16,
+      "sf2_january_prototype_sha256": "8ad394d78d00477d1111c8219d43b345feab05bf09f4b9c29eeeb2a8d5e2099d",
+      "prototype_c_verified": true,
+      "source_provenance": "ONLY3new2feSF2records/pinnedsys_stallblob2481ecf8Git/APIauthenticated. IndependentlydecodedactualSF3Stall224Mode12vs11 and Check196vs176modebranch. FirstnaturalPSX/G8/dont-force-G0/noasmconstraints/barrier/dummy/policychange; 15completeactualCchecks/10wholemodules+2wholeoriginalCB16only. OriginalStall176/Check176referenceONLY/notwholeC/equivalence.",
+      "minimum_view_evidence": "Externallyboundbyteflags/signedhalfwordtimer/fullcallbackword/incomplete nameandcacheviews/address-onlyformatsymbol. Noformatpayload,namecapacity, newallocation,originalsource/type/symbolorfullobjectclaim. SelectedcacheviewisREALsecondconditionaladdressproduceraliasedtoalreadygroundedstreamcachebaseall5/notsecondobject/aliascredit.",
+      "external_only_bindings": "CanonicalSysStatePushcountsONCE/native60three/excluded116two. Fade88/interface/audio/format/copy/stream/loadtargetsareonlyreviewed genuinecall-or-callbackroles/minimumobservedABI; noextracalleeC, runtimeoverlaymapping,privatepeerFadeorloaderCread/import.",
+      "entry_evidence": {
+        "whole_public_modules_C_verified_all_five": true,
+        "separate_callback16_and_contiguous_parent224_check196": true,
+        "actual_callback_a1_producer": {
+          "retail": {
+            "high": "0x8002C2D4",
+            "low": "0x8002C2D8",
+            "consumer_jal": "0x8002C2DC",
+            "consumer_target": "0x8002BC20"
+          },
+          "august": {
+            "high": "0x8002CEF4",
+            "low": "0x8002CEF8",
+            "consumer_jal": "0x8002CEFC",
+            "consumer_target": "0x8002C840"
+          },
+          "october": {
+            "high": "0x8002C3A4",
+            "low": "0x8002C3A8",
+            "consumer_jal": "0x8002C3AC",
+            "consumer_target": "0x8002BCF0"
+          },
+          "demo_ntsc": {
+            "high": "0x8002C974",
+            "low": "0x8002C978",
+            "consumer_jal": "0x8002C97C",
+            "consumer_target": "0x8002C2C0"
+          },
+          "demo_pal_s": {
+            "high": "0x8002BEF4",
+            "low": "0x8002BEF8",
+            "consumer_jal": "0x8002BEFC",
+            "consumer_target": "0x8002B840"
+          }
+        },
+        "actual_main_jal_sites": {
+          "retail": [],
+          "august": [],
+          "october": [],
+          "demo_ntsc": [],
+          "demo_pal_s": []
+        }
+      },
+      "behavior_notes": "SetONLYobservedloadedBYTE1; genuineparentA1produceridentifiesentry; no setteralias/calleecredit."
+    },
+    {
+      "name": "SysStall",
+      "address": "0x8002C22C",
+      "size": 224,
+      "target_sha256": "c12b4dc66a2bb39fb0480e177d180bc4d159bfd9d985afce9b7a0549d7b4bdee",
+      "source_path": "src/recovered/sys_stall.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "sf3_system_state": "0x80121B88",
+        "gStallLoaded": "0x8012229C",
+        "gStallFaded": "0x80122294",
+        "gStallCallback": "0x80122284",
+        "gStallTicks": "0x80122298",
+        "sf3_stall_name_format": "0x80121BD0",
+        "StallFadeCallback": "0x8002C1D4",
+        "gStallName": "0x8012AB88",
+        "StallOverlayCallback": "0x8002C1C4",
+        "SysStatePush": "0x8002C6EC",
+        "InterfaceSetMode": "0x80062D10",
+        "InterfaceSetDoneCallback": "0x800592A4",
+        "SysPauseXA": "0x800908E4",
+        "sprintf": "0x800F3170",
+        "strcpy": "0x800FB028",
+        "SysStreamTextureCacheOverlay": "0x8002BC20",
+        "sf3_stream_texture_cache_base": "0x80146950",
+        "SysLoadOverlay": "0x8002BE6C",
+        "sf3_hog_store_cd_footer": "0x80121B78",
+        "sf3_stall_selected_texture_cache": "0x80146950"
+      },
+      "source_project": "sf2",
+      "source_commit": "2fe0ff63a823bd994dc0956f7de481fb669aa2eb",
+      "sf2_source_path": "src/recovered/sys_stall.c",
+      "sf2_source_git_blob": "2481ecf88475ac85419a723134bb793dc1f0d1a4",
+      "sf2_retail_address": "0x8002b7f0",
+      "sf2_retail_size": 224,
+      "sf2_retail_sha256": "2b4c22cd68b89bbd88c13c0657017cefaa44ea106757f10f730ec88f5ffde3ee",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "sf3_system_state": "0x80123D14",
+          "gStallLoaded": "0x80124430",
+          "gStallFaded": "0x80124428",
+          "gStallCallback": "0x80124418",
+          "gStallTicks": "0x8012442C",
+          "sf3_stall_name_format": "0x80123D5C",
+          "StallFadeCallback": "0x8002CDF4",
+          "gStallName": "0x8012CD2C",
+          "StallOverlayCallback": "0x8002CDE4",
+          "SysStatePush": "0x8002D350",
+          "InterfaceSetMode": "0x800640F4",
+          "InterfaceSetDoneCallback": "0x8005A5E4",
+          "SysPauseXA": "0x80091DD0",
+          "sprintf": "0x800F4DF0",
+          "strcpy": "0x800FCE84",
+          "SysStreamTextureCacheOverlay": "0x8002C840",
+          "sf3_stream_texture_cache_base": "0x80148AF4",
+          "SysLoadOverlay": "0x8002CA8C",
+          "sf3_hog_store_cd_footer": "0x80123D04",
+          "sf3_stall_selected_texture_cache": "0x80148AF4"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "sf3_system_state": "0x80121CB0",
+          "gStallLoaded": "0x801223C4",
+          "gStallFaded": "0x801223BC",
+          "gStallCallback": "0x801223AC",
+          "gStallTicks": "0x801223C0",
+          "sf3_stall_name_format": "0x80121CF8",
+          "StallFadeCallback": "0x8002C2A4",
+          "gStallName": "0x8012ACB0",
+          "StallOverlayCallback": "0x8002C294",
+          "SysStatePush": "0x8002C7BC",
+          "InterfaceSetMode": "0x80062DF8",
+          "InterfaceSetDoneCallback": "0x80059374",
+          "SysPauseXA": "0x800909CC",
+          "sprintf": "0x800F3258",
+          "strcpy": "0x800FB24C",
+          "SysStreamTextureCacheOverlay": "0x8002BCF0",
+          "sf3_stream_texture_cache_base": "0x80146A78",
+          "SysLoadOverlay": "0x8002BF3C",
+          "sf3_hog_store_cd_footer": "0x80121CA0",
+          "sf3_stall_selected_texture_cache": "0x80146A78"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "sf3_system_state": "0x80122690",
+          "gStallLoaded": "0x80122DAC",
+          "gStallFaded": "0x80122DA4",
+          "gStallCallback": "0x80122D94",
+          "gStallTicks": "0x80122DA8",
+          "sf3_stall_name_format": "0x801226D8",
+          "StallFadeCallback": "0x8002C874",
+          "gStallName": "0x8012B6A8",
+          "StallOverlayCallback": "0x8002C864",
+          "SysStatePush": "0x8002CE10",
+          "InterfaceSetMode": "0x800637D8",
+          "InterfaceSetDoneCallback": "0x80059CE0",
+          "SysPauseXA": "0x8009130C",
+          "sprintf": "0x800F3BA4",
+          "strcpy": "0x800FBA6C",
+          "SysStreamTextureCacheOverlay": "0x8002C2C0",
+          "sf3_stream_texture_cache_base": "0x80147380",
+          "SysLoadOverlay": "0x8002C50C",
+          "sf3_hog_store_cd_footer": "0x80122680",
+          "sf3_stall_selected_texture_cache": "0x80147380"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "sf3_system_state": "0x8012050C",
+          "gStallLoaded": "0x80120C04",
+          "gStallFaded": "0x80120BFC",
+          "gStallCallback": "0x80120BEC",
+          "gStallTicks": "0x80120C00",
+          "sf3_stall_name_format": "0x80120554",
+          "StallFadeCallback": "0x8002BDF4",
+          "gStallName": "0x801294F0",
+          "StallOverlayCallback": "0x8002BDE4",
+          "SysStatePush": "0x8002C34C",
+          "InterfaceSetMode": "0x800625A8",
+          "InterfaceSetDoneCallback": "0x80058B24",
+          "SysPauseXA": "0x8008FFD4",
+          "sprintf": "0x800F1EA4",
+          "strcpy": "0x800F9E68",
+          "SysStreamTextureCacheOverlay": "0x8002B840",
+          "sf3_stream_texture_cache_base": "0x80145288",
+          "SysLoadOverlay": "0x8002BA8C",
+          "sf3_hog_store_cd_footer": "0x801204FC",
+          "sf3_stall_selected_texture_cache": "0x80145288"
+        }
+      },
+      "sf3_august_address": "0x8002CE4C",
+      "sf3_august_sha256": "d7a77f9f611d64b443a3e9b35d9a4eefc34873d8a41193899f3cf35ff043d6ab",
+      "sf3_october_address": "0x8002C2FC",
+      "sf3_october_sha256": "df49e3daccaa8707eb40804803d08548303b6e690a475eceb7da753c4dda6878",
+      "sf3_demo_ntsc_address": "0x8002C8CC",
+      "sf3_demo_ntsc_sha256": "40478a22a8191f2969842d159568b5e2b90e2e8bf026e8030847b85163d4c998",
+      "sf3_demo_pal_s_address": "0x8002BE4C",
+      "sf3_demo_pal_s_sha256": "b87971ac8f323b0372de16ca6983162bb6e7a7a29cbbadaa08e658b24be447ea",
+      "sf2_prototype_address": "0x8002B3F0",
+      "sf2_prototype_size": 176,
+      "sf2_prototype_sha256": "60c8d4e44ed2e04e4df8e5fcfed11b8b2eb1730790fce477a7f85e2d7156c5db",
+      "sf2_january_prototype_address": "0x8002B98C",
+      "sf2_january_prototype_size": 176,
+      "sf2_january_prototype_sha256": "97998937c29ef1902941f7ca9f3f3f693a62e9dcc0e364c69229c84d7b6c059c",
+      "prototype_c_verified": false,
+      "source_provenance": "ONLY3new2feSF2records/pinnedsys_stallblob2481ecf8Git/APIauthenticated. IndependentlydecodedactualSF3Stall224Mode12vs11 and Check196vs176modebranch. FirstnaturalPSX/G8/dont-force-G0/noasmconstraints/barrier/dummy/policychange; 15completeactualCchecks/10wholemodules+2wholeoriginalCB16only. OriginalStall176/Check176referenceONLY/notwholeC/equivalence.",
+      "minimum_view_evidence": "Externallyboundbyteflags/signedhalfwordtimer/fullcallbackword/incomplete nameandcacheviews/address-onlyformatsymbol. Noformatpayload,namecapacity, newallocation,originalsource/type/symbolorfullobjectclaim. SelectedcacheviewisREALsecondconditionaladdressproduceraliasedtoalreadygroundedstreamcachebaseall5/notsecondobject/aliascredit.",
+      "external_only_bindings": "CanonicalSysStatePushcountsONCE/native60three/excluded116two. Fade88/interface/audio/format/copy/stream/loadtargetsareonlyreviewed genuinecall-or-callbackroles/minimumobservedABI; noextracalleeC, runtimeoverlaymapping,privatepeerFadeorloaderCread/import.",
+      "entry_evidence": {
+        "whole_public_modules_C_verified_all_five": true,
+        "separate_callback16_and_contiguous_parent224_check196": true,
+        "actual_callback_a1_producer": {
+          "retail": {
+            "high": "0x8002C2D4",
+            "low": "0x8002C2D8",
+            "consumer_jal": "0x8002C2DC",
+            "consumer_target": "0x8002BC20"
+          },
+          "august": {
+            "high": "0x8002CEF4",
+            "low": "0x8002CEF8",
+            "consumer_jal": "0x8002CEFC",
+            "consumer_target": "0x8002C840"
+          },
+          "october": {
+            "high": "0x8002C3A4",
+            "low": "0x8002C3A8",
+            "consumer_jal": "0x8002C3AC",
+            "consumer_target": "0x8002BCF0"
+          },
+          "demo_ntsc": {
+            "high": "0x8002C974",
+            "low": "0x8002C978",
+            "consumer_jal": "0x8002C97C",
+            "consumer_target": "0x8002C2C0"
+          },
+          "demo_pal_s": {
+            "high": "0x8002BEF4",
+            "low": "0x8002BEF8",
+            "consumer_jal": "0x8002BEFC",
+            "consumer_target": "0x8002B840"
+          }
+        },
+        "actual_main_jal_sites": {
+          "retail": [
+            "0x8002C6C8",
+            "0x8002CFD8",
+            "0x80050F58"
+          ],
+          "august": [
+            "0x8002D2E8",
+            "0x8002DCBC",
+            "0x80052298"
+          ],
+          "october": [
+            "0x8002C798",
+            "0x8002D0A8",
+            "0x80051028"
+          ],
+          "demo_ntsc": [
+            "0x8002CDA8",
+            "0x8002D724",
+            "0x80051994"
+          ],
+          "demo_pal_s": [
+            "0x8002C328",
+            "0x8002CBE0",
+            "0x800507D8"
+          ]
+        }
+      },
+      "behavior_notes": "Ignorefullsecondword; fullstate9=>noactions. Push9/loaded0/InterfaceSetMode(0,12)[NOTSF2mode11], THENRELOADfullstate11/12=>faded1elseinstallFadecallbackBEFOREfaded0. Fullthirdcallback/SHticks0/PauseXA1. Nonnullnameuncheckedformat24Blocal/copy/stream;nullsetsloaded1. No176assertion/full-originalequivalence."
+    },
+    {
+      "name": "SysStallCheck",
+      "address": "0x8002C30C",
+      "size": 196,
+      "target_sha256": "9a15384f84215df358a42ed31bc7d65986caf6ab3e6980a0fb7f8e65b73c207e",
+      "source_path": "src/recovered/sys_stall.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "sf3_system_state": "0x80121B88",
+        "gStallLoaded": "0x8012229C",
+        "gStallFaded": "0x80122294",
+        "gStallCallback": "0x80122284",
+        "gStallTicks": "0x80122298",
+        "sf3_stall_name_format": "0x80121BD0",
+        "StallFadeCallback": "0x8002C1D4",
+        "gStallName": "0x8012AB88",
+        "StallOverlayCallback": "0x8002C1C4",
+        "SysStatePush": "0x8002C6EC",
+        "InterfaceSetMode": "0x80062D10",
+        "InterfaceSetDoneCallback": "0x800592A4",
+        "SysPauseXA": "0x800908E4",
+        "sprintf": "0x800F3170",
+        "strcpy": "0x800FB028",
+        "SysStreamTextureCacheOverlay": "0x8002BC20",
+        "sf3_stream_texture_cache_base": "0x80146950",
+        "SysLoadOverlay": "0x8002BE6C",
+        "sf3_hog_store_cd_footer": "0x80121B78",
+        "sf3_stall_selected_texture_cache": "0x80146950"
+      },
+      "source_project": "sf2",
+      "source_commit": "2fe0ff63a823bd994dc0956f7de481fb669aa2eb",
+      "sf2_source_path": "src/recovered/sys_stall.c",
+      "sf2_source_git_blob": "2481ecf88475ac85419a723134bb793dc1f0d1a4",
+      "sf2_retail_address": "0x8002b8d0",
+      "sf2_retail_size": 176,
+      "sf2_retail_sha256": "e661fccb0ddcdd083782df52ea45328ffdc84d56187dd9b80950ead33b12a98b",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "sf3_system_state": "0x80123D14",
+          "gStallLoaded": "0x80124430",
+          "gStallFaded": "0x80124428",
+          "gStallCallback": "0x80124418",
+          "gStallTicks": "0x8012442C",
+          "sf3_stall_name_format": "0x80123D5C",
+          "StallFadeCallback": "0x8002CDF4",
+          "gStallName": "0x8012CD2C",
+          "StallOverlayCallback": "0x8002CDE4",
+          "SysStatePush": "0x8002D350",
+          "InterfaceSetMode": "0x800640F4",
+          "InterfaceSetDoneCallback": "0x8005A5E4",
+          "SysPauseXA": "0x80091DD0",
+          "sprintf": "0x800F4DF0",
+          "strcpy": "0x800FCE84",
+          "SysStreamTextureCacheOverlay": "0x8002C840",
+          "sf3_stream_texture_cache_base": "0x80148AF4",
+          "SysLoadOverlay": "0x8002CA8C",
+          "sf3_hog_store_cd_footer": "0x80123D04",
+          "sf3_stall_selected_texture_cache": "0x80148AF4"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "sf3_system_state": "0x80121CB0",
+          "gStallLoaded": "0x801223C4",
+          "gStallFaded": "0x801223BC",
+          "gStallCallback": "0x801223AC",
+          "gStallTicks": "0x801223C0",
+          "sf3_stall_name_format": "0x80121CF8",
+          "StallFadeCallback": "0x8002C2A4",
+          "gStallName": "0x8012ACB0",
+          "StallOverlayCallback": "0x8002C294",
+          "SysStatePush": "0x8002C7BC",
+          "InterfaceSetMode": "0x80062DF8",
+          "InterfaceSetDoneCallback": "0x80059374",
+          "SysPauseXA": "0x800909CC",
+          "sprintf": "0x800F3258",
+          "strcpy": "0x800FB24C",
+          "SysStreamTextureCacheOverlay": "0x8002BCF0",
+          "sf3_stream_texture_cache_base": "0x80146A78",
+          "SysLoadOverlay": "0x8002BF3C",
+          "sf3_hog_store_cd_footer": "0x80121CA0",
+          "sf3_stall_selected_texture_cache": "0x80146A78"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "sf3_system_state": "0x80122690",
+          "gStallLoaded": "0x80122DAC",
+          "gStallFaded": "0x80122DA4",
+          "gStallCallback": "0x80122D94",
+          "gStallTicks": "0x80122DA8",
+          "sf3_stall_name_format": "0x801226D8",
+          "StallFadeCallback": "0x8002C874",
+          "gStallName": "0x8012B6A8",
+          "StallOverlayCallback": "0x8002C864",
+          "SysStatePush": "0x8002CE10",
+          "InterfaceSetMode": "0x800637D8",
+          "InterfaceSetDoneCallback": "0x80059CE0",
+          "SysPauseXA": "0x8009130C",
+          "sprintf": "0x800F3BA4",
+          "strcpy": "0x800FBA6C",
+          "SysStreamTextureCacheOverlay": "0x8002C2C0",
+          "sf3_stream_texture_cache_base": "0x80147380",
+          "SysLoadOverlay": "0x8002C50C",
+          "sf3_hog_store_cd_footer": "0x80122680",
+          "sf3_stall_selected_texture_cache": "0x80147380"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "sf3_system_state": "0x8012050C",
+          "gStallLoaded": "0x80120C04",
+          "gStallFaded": "0x80120BFC",
+          "gStallCallback": "0x80120BEC",
+          "gStallTicks": "0x80120C00",
+          "sf3_stall_name_format": "0x80120554",
+          "StallFadeCallback": "0x8002BDF4",
+          "gStallName": "0x801294F0",
+          "StallOverlayCallback": "0x8002BDE4",
+          "SysStatePush": "0x8002C34C",
+          "InterfaceSetMode": "0x800625A8",
+          "InterfaceSetDoneCallback": "0x80058B24",
+          "SysPauseXA": "0x8008FFD4",
+          "sprintf": "0x800F1EA4",
+          "strcpy": "0x800F9E68",
+          "SysStreamTextureCacheOverlay": "0x8002B840",
+          "sf3_stream_texture_cache_base": "0x80145288",
+          "SysLoadOverlay": "0x8002BA8C",
+          "sf3_hog_store_cd_footer": "0x801204FC",
+          "sf3_stall_selected_texture_cache": "0x80145288"
+        }
+      },
+      "sf3_august_address": "0x8002CF2C",
+      "sf3_august_sha256": "d5aaa47be14fdc52658566d7122b0ae6b90ba7459b022c2020a36bf59b45ec68",
+      "sf3_october_address": "0x8002C3DC",
+      "sf3_october_sha256": "cc744a811a6946fe094bbc09f95932a5acfe68c0e686cf732b1d2e4558141642",
+      "sf3_demo_ntsc_address": "0x8002C9AC",
+      "sf3_demo_ntsc_sha256": "92c23e0d18ee45a16a0d4b495a0df4a6ebedb0be8d91e6081dfba9069a18f8b2",
+      "sf3_demo_pal_s_address": "0x8002BF2C",
+      "sf3_demo_pal_s_sha256": "77c8484cacec467d334f12fec453881da62fd57adb3a20eb8c9cb93bdc312b50",
+      "sf2_prototype_address": "0x8002B4A0",
+      "sf2_prototype_size": 176,
+      "sf2_prototype_sha256": "4a8d3aafd2caf87a555ecd271e7a9c57e489091bd2cd8c8ecfb67e407c6c053f",
+      "sf2_january_prototype_address": "0x8002BA3C",
+      "sf2_january_prototype_size": 176,
+      "sf2_january_prototype_sha256": "2519ef36418d65f42614ba35029a20f51722ad893fced8b6c12f8619fed593a6",
+      "prototype_c_verified": false,
+      "source_provenance": "ONLY3new2feSF2records/pinnedsys_stallblob2481ecf8Git/APIauthenticated. IndependentlydecodedactualSF3Stall224Mode12vs11 and Check196vs176modebranch. FirstnaturalPSX/G8/dont-force-G0/noasmconstraints/barrier/dummy/policychange; 15completeactualCchecks/10wholemodules+2wholeoriginalCB16only. OriginalStall176/Check176referenceONLY/notwholeC/equivalence.",
+      "minimum_view_evidence": "Externallyboundbyteflags/signedhalfwordtimer/fullcallbackword/incomplete nameandcacheviews/address-onlyformatsymbol. Noformatpayload,namecapacity, newallocation,originalsource/type/symbolorfullobjectclaim. SelectedcacheviewisREALsecondconditionaladdressproduceraliasedtoalreadygroundedstreamcachebaseall5/notsecondobject/aliascredit.",
+      "external_only_bindings": "CanonicalSysStatePushcountsONCE/native60three/excluded116two. Fade88/interface/audio/format/copy/stream/loadtargetsareonlyreviewed genuinecall-or-callbackroles/minimumobservedABI; noextracalleeC, runtimeoverlaymapping,privatepeerFadeorloaderCread/import.",
+      "entry_evidence": {
+        "whole_public_modules_C_verified_all_five": true,
+        "separate_callback16_and_contiguous_parent224_check196": true,
+        "actual_callback_a1_producer": {
+          "retail": {
+            "high": "0x8002C2D4",
+            "low": "0x8002C2D8",
+            "consumer_jal": "0x8002C2DC",
+            "consumer_target": "0x8002BC20"
+          },
+          "august": {
+            "high": "0x8002CEF4",
+            "low": "0x8002CEF8",
+            "consumer_jal": "0x8002CEFC",
+            "consumer_target": "0x8002C840"
+          },
+          "october": {
+            "high": "0x8002C3A4",
+            "low": "0x8002C3A8",
+            "consumer_jal": "0x8002C3AC",
+            "consumer_target": "0x8002BCF0"
+          },
+          "demo_ntsc": {
+            "high": "0x8002C974",
+            "low": "0x8002C978",
+            "consumer_jal": "0x8002C97C",
+            "consumer_target": "0x8002C2C0"
+          },
+          "demo_pal_s": {
+            "high": "0x8002BEF4",
+            "low": "0x8002BEF8",
+            "consumer_jal": "0x8002BEFC",
+            "consumer_target": "0x8002B840"
+          }
+        },
+        "actual_main_jal_sites": {
+          "retail": [
+            "0x8002A74C"
+          ],
+          "august": [
+            "0x8002B328"
+          ],
+          "october": [
+            "0x8002A814"
+          ],
+          "demo_ntsc": [
+            "0x8002ADE4"
+          ],
+          "demo_pal_s": [
+            "0x8002A398"
+          ]
+        }
+      },
+      "behavior_notes": "Signed16wrapticks; if!fadedand>=31setfaded1andskiptimeoutTHATcall;else>=76readmodeBYTEandselecttwoexternaladdressproducerroles;bothactualresolvedaddressesSAMEknownstreamcachebaseall5. RetainmodeLBU/branch/bothproducers; nofakeextraallocation. SysLoadOverlay(name,dest,0)/loaded1; reloadloaded/fadedbytesandinvokeFULLsavedcallbackwithoutnullguard/once-only/flagclear. 196BNOT176B SF2/originalC.",
+      "observed_destination_views": {
+        "retail": {
+          "mode_byte": "0x80121B78",
+          "default": "0x80146950",
+          "selected": "0x80146950",
+          "same_physical_base_no_allocation_or_alias_credit": true
+        },
+        "august": {
+          "mode_byte": "0x80123D04",
+          "default": "0x80148AF4",
+          "selected": "0x80148AF4",
+          "same_physical_base_no_allocation_or_alias_credit": true
+        },
+        "october": {
+          "mode_byte": "0x80121CA0",
+          "default": "0x80146A78",
+          "selected": "0x80146A78",
+          "same_physical_base_no_allocation_or_alias_credit": true
+        },
+        "demo_ntsc": {
+          "mode_byte": "0x80122680",
+          "default": "0x80147380",
+          "selected": "0x80147380",
+          "same_physical_base_no_allocation_or_alias_credit": true
+        },
+        "demo_pal_s": {
+          "mode_byte": "0x801204FC",
+          "default": "0x80145288",
+          "selected": "0x80145288",
+          "same_physical_base_no_allocation_or_alias_credit": true
+        }
+      },
+      "ntsc_mode_byte_scope": "NewactualCheckLBUbinding/16Bbeforeknownstate. FourotherbuildscrosscheckexistingHOGfooterbyte; NOTclaimexistingNTSC HOG-readerC."
+    },
+    {
       "name": "EGSDisplayInfraredOff",
       "size": 52,
       "address": "0x800198C0",
