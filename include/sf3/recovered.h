@@ -52,6 +52,7 @@ void iMovementGobjUpdateMovement(uint8_t *object, uint8_t translate,
 int32_t EGSDisplayDeleteMovie(uint8_t *movie);
 int32_t EGSDisplayFogOn(uint8_t *display);
 void EGSDisplayPointSourceInit(uint8_t *light);
+void EGSDisplayPointSourceFrame(uint32_t *light, SfAddress frame);
 void EGSDisplayPointSourceParams(uint8_t *light, int16_t scale, uint32_t color);
 void EGSDisplayFlashlightParams(uint32_t *light, uint32_t red,
                                 uint32_t green, uint32_t blue);
@@ -226,6 +227,11 @@ int32_t GameSysFuzzyDistPt2Pt(const int32_t *left, const int32_t *right);
 int32_t GetFuzzyDistancePoint2Point(const int32_t *left,
                                     const int32_t *right);
 void iTranslateString(uint8_t *node, int32_t dx, int32_t dy);
+int32_t imovementGobjIsFrozen(const uint8_t *object, const uint8_t *movement);
+int32_t iObjectRestorePosition(uint32_t unused, const uint8_t *saved,
+                                int32_t *output);
+void MovementGobjRegisterCharacterFacing(const uint8_t *object,
+                                           const SfOffset4 *direction);
 uint32_t MovementBasicInfoReset(uint32_t *movement,
                                 const SfOffset4 *initial);
 uint32_t MovementBasicInfoUpdateCurrent(uint32_t *movement);

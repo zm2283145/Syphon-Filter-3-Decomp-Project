@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **89 exact shared functions, 6,428 code bytes**:
-fourteen source adaptations from SF1, thirty-three from SF2, and forty-two new C reconstructions
+The SF3 retail build now has **93 exact shared functions, 6,796 code bytes**:
+fourteen source adaptations from SF1, thirty-seven from SF2, and forty-two new C reconstructions
 guided by the SF2 prototype map. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -103,6 +103,22 @@ at the addresses of all five SF3 builds. Those regional bodies are not
 raw-identical: the direct jump at function offset `0x50` relocates to each
 build's own return sequence at offset `0x60`. The manifest records each
 regional hash and this relocation rather than claiming identical bytes.
+Commit `06881857b098bab5f8b01f5a1fc580f0836f03ef` supplies
+`MovementGobjRegisterCharacterFacing`, `iObjectRestorePosition`, and the
+starting C for `imovementGobjIsFrozen`. The first two full SF2 retail bodies
+are identical in SF3. The frozen check is not: SF3 tests the object's `0x0c`
+pointer first and additionally freezes when the owner's `0x18` pointer is null.
+The adapted SF3 body is 120 bytes, not SF2's 104.
+The facing routine has no same-named entry or identical complete body in the
+fingerprinted SF2 `disc4` prototype. Its named interval is instead verified
+against the separately fingerprinted January `disc8_1` prototype, explicitly
+marked below and recorded in a separate manifest address field.
+Commit `63ace670ae291ef8273b65ff3885043b4efd51c7` supplies the bounded
+`EGSDisplayPointSourceFrame` adaptation of SF1's upstream-reuse C.
+The eight-byte body has one full hit in each SF3 build, between the already
+recovered point-source init and parameter routines. No direct retail `JAL`
+targets this helper; its entry identity rests on the full named SF2 intervals,
+unique body, and neighboring matched functions, not an assumed call site.
 
 | Name | SF2 retail | SF2 mapped prototype | SF3 retail | Exact bytes |
 | --- | --- | --- | --- | ---: |
@@ -139,8 +155,12 @@ regional hash and this relocation rather than claiming identical bytes.
 | `iMovementGobjUpdateMovement` | `0x8006852C` | `0x80065CA0` | `0x8006A98C` | 132 |
 | `iGameCameraScriptedCamGetMidPoint` | `0x80037F00` | `0x80037A30` | `0x80038D48` | 144 |
 | `EGSDisplayBuildPoly4FTrans` (adapted) | `0x80012A20` | `0x800129A8` | `0x80012B20` | 104 |
-| **SF2-sourced subtotal** | | | | **2,504** |
-| **Subtotal from sibling C** | | | | **3,244** |
+| `imovementGobjIsFrozen` (adapted) | `0x800685B0` | `0x80065D24` | `0x8006AA10` | 120 |
+| `MovementGobjRegisterCharacterFacing` | `0x8006969C` | `0x80068DC4` (January) | `0x8006BB0C` | 124 |
+| `iObjectRestorePosition` | `0x80046598` | `0x800451E4` | `0x800475CC` | 116 |
+| `EGSDisplayPointSourceFrame` (SF1-origin) | `0x80017570` | `0x80017510` | `0x800179CC` | 8 |
+| **SF2-sourced subtotal** | | | | **2,872** |
+| **Subtotal from sibling C** | | | | **3,612** |
 
 The SF2 prototype map names forty-two further routines. Thirty-nine have
 complete instruction sequences shared with all five supplied SF3 builds;
@@ -196,7 +216,7 @@ the SF3 code returns the matching node address.
 | `EGSDisplaySetCollideXZ` | `0x80017794` | `0x80017C50` | 16 |
 | `EGSDisplaySetCollideY` | `0x800177A4` | `0x80017C60` | 12 |
 | **SF3 map-guided subtotal** | | | **3,184** |
-| **Grand total** | | | **6,428** |
+| **Grand total** | | | **6,796** |
 
 The flashlight frame helper normalizes its byte flag and writes observed
 words at offsets 4 and 8. The camera getter reads offset `0xdc`, while the
@@ -241,7 +261,7 @@ establish that the original field or pointer was declared volatile.
 
 `config/shared_functions.json` records the full SF3 retail fingerprints and
 corresponding addresses in the August prototype, October review prototype,
-and both demos. Eighty-six code spans have identical bytes in those five SF3
+and both demos. Ninety code spans have identical bytes in those five SF3
 executables. `iTextGetWindowOffsets` has no full exact PAL-S demo hit.
 `EGSDisplayDeleteMovie` has an exact NTSC demo hit but no full exact hit in the
 August prototype, October prototype, or PAL-S demo. These absent matches are
@@ -326,6 +346,15 @@ The NPC path helpers build an X/Z delta with a zero Y component and call the
 map-named `GTEMath_VectorNormal` at `0x80010B14`. Per-function `linker_symbols`
 resolve the genuine direct `JAL`; the callee is not reconstructed or counted
 as matched C. Its prototype body is not byte-identical to SF3 at that address.
+`MovementGobjRegisterCharacterFacing` uses the same direct external callee
+after copying a four-word direction block and clearing a nonzero Y component.
+It preserves the observed null checks on the object, movement, and facing
+record. `iObjectRestorePosition` copies three signed halfword coordinates
+into full-width outputs and tests Y against the `-32768` sentinel.
+Its `gcc-2.7.2-psx` selection and empty operand barriers reproduce the
+signed stack loads; the volatile accesses model the observed reloads, not
+proof of original volatile declarations. No instruction-emitting assembly
+is used.
 The linker-symbol mechanism is adapted from SF2's matching tools and rejects
 invalid symbol names, redefinitions of any grouped function, unaligned or
 out-of-RAM addresses, and inconsistent symbol maps in one source file.
