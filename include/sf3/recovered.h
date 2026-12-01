@@ -51,6 +51,7 @@ void iMovementGobjUpdateMovement(uint8_t *object, uint8_t translate,
                                   uint8_t rotate);
 int32_t EGSDisplayDeleteMovie(uint8_t *movie);
 int32_t EGSDisplayFogOn(uint8_t *display);
+void EGSDisplaySetScreenWashOutBrightness(uint8_t *display, uint8_t brightness);
 void EGSDisplayPointSourceInit(uint8_t *light);
 void EGSDisplayPointSourceFrame(uint32_t *light, SfAddress frame);
 void EGSDisplayPointSourceParams(uint8_t *light, int16_t scale, uint32_t color);
@@ -62,6 +63,7 @@ void EGSDisplaySetCollideXZ(uint32_t collide, uint32_t fine);
 void EGSDisplaySetCollideY(uint16_t collide);
 SfAddress GameCameraGetPrimaryGobj(const uint8_t *camera);
 void GameCameraRequestCut(uint8_t *camera);
+void GameCameraSetCollision(uint8_t *camera, uint8_t collision);
 int32_t snd_RegisterXABlockWithLoc(uint8_t *state, SfAddress block);
 void snd_MuteMIDIChannel(uint8_t *state, uint32_t channel);
 void snd_UnmuteMIDIChannel(uint8_t *state, uint32_t channel);
@@ -232,6 +234,12 @@ int32_t iObjectRestorePosition(uint32_t unused, const uint8_t *saved,
                                 int32_t *output);
 void MovementGobjRegisterCharacterFacing(const uint8_t *object,
                                            const SfOffset4 *direction);
+uint32_t SniperModeHasZoomScope(const uint8_t *owner);
+void JoystickDirInputDeactivate(const uint8_t *object, uint32_t value,
+                                  uint8_t state);
+void iJoystickUpdateLookState(const uint8_t *object);
+uint32_t MovementGobjGetPivotPointHeightAboveLowestPoint(const uint8_t *object);
+void PickupSetDataIDs(uint32_t packed, uint16_t *bit6, uint16_t *data_id);
 uint32_t MovementBasicInfoReset(uint32_t *movement,
                                 const SfOffset4 *initial);
 uint32_t MovementBasicInfoUpdateCurrent(uint32_t *movement);

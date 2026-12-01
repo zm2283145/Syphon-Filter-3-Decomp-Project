@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **93 exact shared functions, 6,796 code bytes**:
-fourteen source adaptations from SF1, thirty-seven from SF2, and forty-two new C reconstructions
+The SF3 retail build now has **100 exact shared functions, 6,940 code bytes**:
+fourteen source adaptations from SF1, forty-four from SF2, and forty-two new C reconstructions
 guided by the SF2 prototype map. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -115,10 +115,21 @@ against the separately fingerprinted January `disc8_1` prototype, explicitly
 marked below and recorded in a separate manifest address field.
 Commit `63ace670ae291ef8273b65ff3885043b4efd51c7` supplies the bounded
 `EGSDisplayPointSourceFrame` adaptation of SF1's upstream-reuse C.
+The original SF1 definition is separately pinned at
+`d0c663884e46849438a3646ca7e3829b50a3bc83`.
 The eight-byte body has one full hit in each SF3 build, between the already
 recovered point-source init and parameter routines. No direct retail `JAL`
 targets this helper; its entry identity rests on the full named SF2 intervals,
 unique body, and neighboring matched functions, not an assumed call site.
+Commit `55158bf5b7f0692437091c82fdea5dd643c00d42` supplies seven more
+short-helper sources. Brightness, camera collision, pivot height, and pickup
+ID extraction transfer unchanged. `SniperModeHasZoomScope` instead reads the
+SF3 mode word at `0x21c`, not SF2's `0x204`. Both joystick helpers follow the
+owner's input pointer at `0xf4`, not SF2's `0xdc`. The three adapted bodies
+compile exactly, and all seven SF3 bodies have a unique full hit in each of
+the five supplied SF3 builds. The similarly small infrared-model registration
+lead remains uncounted: a same-shaped GP store is not sufficient to establish
+the SF3 function and global identity.
 
 | Name | SF2 retail | SF2 mapped prototype | SF3 retail | Exact bytes |
 | --- | --- | --- | --- | ---: |
@@ -159,8 +170,15 @@ unique body, and neighboring matched functions, not an assumed call site.
 | `MovementGobjRegisterCharacterFacing` | `0x8006969C` | `0x80068DC4` (January) | `0x8006BB0C` | 124 |
 | `iObjectRestorePosition` | `0x80046598` | `0x800451E4` | `0x800475CC` | 116 |
 | `EGSDisplayPointSourceFrame` (SF1-origin) | `0x80017570` | `0x80017510` | `0x800179CC` | 8 |
-| **SF2-sourced subtotal** | | | | **2,872** |
-| **Subtotal from sibling C** | | | | **3,612** |
+| `EGSDisplaySetScreenWashOutBrightness` | `0x80013AD0` | `0x80013A28` | `0x80013C88` | 8 |
+| `GameCameraSetCollision` | `0x80035858` | `0x80035480` | `0x80036378` | 8 |
+| `SniperModeHasZoomScope` (adapted) | `0x8004AB70` | `0x800492D8` | `0x8004C090` | 28 |
+| `JoystickDirInputDeactivate` (adapted) | `0x80050180` | `0x8004E0CC` | `0x800516E0` | 28 |
+| `iJoystickUpdateLookState` (adapted) | `0x80051738` | `0x8004F424` | `0x80052C98` | 20 |
+| `MovementGobjGetPivotPointHeightAboveLowestPoint` | `0x8006601C` | `0x80063934` | `0x80068470` | 28 |
+| `PickupSetDataIDs` | `0x800AB584` | `0x800A6344` | `0x800AE0F4` | 24 |
+| **SF2-sourced subtotal** | | | | **3,016** |
+| **Subtotal from sibling C** | | | | **3,756** |
 
 The SF2 prototype map names forty-two further routines. Thirty-nine have
 complete instruction sequences shared with all five supplied SF3 builds;
@@ -216,7 +234,7 @@ the SF3 code returns the matching node address.
 | `EGSDisplaySetCollideXZ` | `0x80017794` | `0x80017C50` | 16 |
 | `EGSDisplaySetCollideY` | `0x800177A4` | `0x80017C60` | 12 |
 | **SF3 map-guided subtotal** | | | **3,184** |
-| **Grand total** | | | **6,796** |
+| **Grand total** | | | **6,940** |
 
 The flashlight frame helper normalizes its byte flag and writes observed
 words at offsets 4 and 8. The camera getter reads offset `0xdc`, while the
@@ -261,7 +279,7 @@ establish that the original field or pointer was declared volatile.
 
 `config/shared_functions.json` records the full SF3 retail fingerprints and
 corresponding addresses in the August prototype, October review prototype,
-and both demos. Ninety code spans have identical bytes in those five SF3
+and both demos. Ninety-seven code spans have identical bytes in those five SF3
 executables. `iTextGetWindowOffsets` has no full exact PAL-S demo hit.
 `EGSDisplayDeleteMovie` has an exact NTSC demo hit but no full exact hit in the
 August prototype, October prototype, or PAL-S demo. These absent matches are

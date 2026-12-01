@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 0.65514404,
+    "fuzzy_match_percent": 0.6691328,
     "total_code": "1029392",
-    "matched_code": "6744",
-    "matched_code_percent": 0.655144,
+    "matched_code": "6888",
+    "matched_code_percent": 0.6691328,
     "matched_data_percent": 100.0,
-    "total_functions": 1929,
-    "matched_functions": 92,
-    "matched_functions_percent": 4.7693105,
+    "total_functions": 1930,
+    "matched_functions": 99,
+    "matched_functions_percent": 5.129534,
     "complete_data_percent": 100.0,
-    "total_units": 159
+    "total_units": 172
   },
   "units": [
     {
@@ -713,16 +713,16 @@
     {
       "name": "core/unrecovered_80013154",
       "measures": {
-        "total_code": "12180",
+        "total_code": "2868",
         "matched_data_percent": 100.0,
-        "total_functions": 25,
+        "total_functions": 6,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "12180",
+          "size": "2868",
           "metadata": {}
         }
       ],
@@ -762,120 +762,173 @@
           "size": "264",
           "metadata": {},
           "address": "2604"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md"
+      }
+    },
+    {
+      "name": "core/EGSDisplaySetScreenWashOutBrightness",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "8",
+        "matched_code": "8",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_80013C88",
+          "name": ".text",
           "size": "8",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSDisplaySetScreenWashOutBrightness",
+          "size": "8",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "2868"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/display_washout_brightness.c"
+      }
+    },
+    {
+      "name": "core/unrecovered_80013C90",
+      "measures": {
+        "total_code": "9304",
+        "matched_data_percent": 100.0,
+        "total_functions": 18,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "9304",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_80013C90",
           "size": "116",
           "metadata": {},
-          "address": "2876"
+          "address": "0"
         },
         {
           "name": "sub_80013D04",
           "size": "64",
           "metadata": {},
-          "address": "2992"
+          "address": "116"
         },
         {
           "name": "sub_80013D44",
           "size": "784",
           "metadata": {},
-          "address": "3056"
+          "address": "180"
         },
         {
           "name": "sub_80014054",
           "size": "516",
           "metadata": {},
-          "address": "3840"
+          "address": "964"
         },
         {
           "name": "sub_80014258",
           "size": "156",
           "metadata": {},
-          "address": "4356"
+          "address": "1480"
         },
         {
           "name": "sub_800142F4",
           "size": "3316",
           "metadata": {},
-          "address": "4512"
+          "address": "1636"
         },
         {
           "name": "sub_80014FE8",
           "size": "184",
           "metadata": {},
-          "address": "7828"
+          "address": "4952"
         },
         {
           "name": "sub_800150A0",
           "size": "524",
           "metadata": {},
-          "address": "8012"
+          "address": "5136"
         },
         {
           "name": "sub_800152AC",
           "size": "1488",
           "metadata": {},
-          "address": "8536"
+          "address": "5660"
         },
         {
           "name": "sub_8001587C",
           "size": "144",
           "metadata": {},
-          "address": "10024"
+          "address": "7148"
         },
         {
           "name": "sub_8001590C",
           "size": "68",
           "metadata": {},
-          "address": "10168"
+          "address": "7292"
         },
         {
           "name": "sub_80015950",
           "size": "220",
           "metadata": {},
-          "address": "10236"
+          "address": "7360"
         },
         {
           "name": "sub_80015A2C",
           "size": "348",
           "metadata": {},
-          "address": "10456"
+          "address": "7580"
         },
         {
           "name": "sub_80015B88",
           "size": "312",
           "metadata": {},
-          "address": "10804"
+          "address": "7928"
         },
         {
           "name": "sub_80015CC0",
           "size": "144",
           "metadata": {},
-          "address": "11116"
+          "address": "8240"
         },
         {
           "name": "sub_80015D50",
           "size": "108",
           "metadata": {},
-          "address": "11260"
+          "address": "8384"
         },
         {
           "name": "sub_80015DBC",
           "size": "524",
           "metadata": {},
-          "address": "11368"
+          "address": "8492"
         },
         {
           "name": "sub_80015FC8",
           "size": "288",
           "metadata": {},
-          "address": "11892"
+          "address": "9016"
         }
       ],
       "metadata": {
@@ -4337,51 +4390,81 @@
       }
     },
     {
-      "name": "core/unrecovered_80036378",
+      "name": "core/GameCameraSetCollision",
       "measures": {
-        "total_code": "1828",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "8",
+        "matched_code": "8",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 5,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "1828",
+          "size": "8",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_80036378",
+          "name": "GameCameraSetCollision",
           "size": "8",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/camera_cut.c"
+      }
+    },
+    {
+      "name": "core/unrecovered_80036380",
+      "measures": {
+        "total_code": "1820",
+        "matched_data_percent": 100.0,
+        "total_functions": 4,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "1820",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_80036380",
           "size": "16",
           "metadata": {},
-          "address": "8"
+          "address": "0"
         },
         {
           "name": "sub_80036390",
           "size": "1660",
           "metadata": {},
-          "address": "24"
+          "address": "16"
         },
         {
           "name": "sub_80036A0C",
           "size": "72",
           "metadata": {},
-          "address": "1684"
+          "address": "1676"
         },
         {
           "name": "sub_80036A54",
           "size": "72",
           "metadata": {},
-          "address": "1756"
+          "address": "1748"
         }
       ],
       "metadata": {
@@ -5764,16 +5847,16 @@
     {
       "name": "core/unrecovered_80048D38",
       "measures": {
-        "total_code": "41660",
+        "total_code": "13144",
         "matched_data_percent": 100.0,
-        "total_functions": 68,
+        "total_functions": 18,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "41660",
+          "size": "13144",
           "metadata": {}
         }
       ],
@@ -5885,306 +5968,465 @@
           "size": "48",
           "metadata": {},
           "address": "13096"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md"
+      }
+    },
+    {
+      "name": "core/SniperModeHasZoomScope",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "28",
+        "matched_code": "28",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_8004C090",
+          "name": ".text",
           "size": "28",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SniperModeHasZoomScope",
+          "size": "28",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "13144"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/sniper_zoom_scope.c"
+      }
+    },
+    {
+      "name": "core/unrecovered_8004C0AC",
+      "measures": {
+        "total_code": "22068",
+        "matched_data_percent": 100.0,
+        "total_functions": 29,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "22068",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_8004C0AC",
           "size": "68",
           "metadata": {},
-          "address": "13172"
+          "address": "0"
         },
         {
           "name": "sub_8004C0F0",
           "size": "716",
           "metadata": {},
-          "address": "13240"
+          "address": "68"
         },
         {
           "name": "sub_8004C3BC",
           "size": "68",
           "metadata": {},
-          "address": "13956"
+          "address": "784"
         },
         {
           "name": "sub_8004C400",
           "size": "1024",
           "metadata": {},
-          "address": "14024"
+          "address": "852"
         },
         {
           "name": "sub_8004C800",
           "size": "1772",
           "metadata": {},
-          "address": "15048"
+          "address": "1876"
         },
         {
           "name": "sub_8004CEEC",
           "size": "32",
           "metadata": {},
-          "address": "16820"
+          "address": "3648"
         },
         {
           "name": "sub_8004CF0C",
           "size": "1728",
           "metadata": {},
-          "address": "16852"
+          "address": "3680"
         },
         {
           "name": "sub_8004D5CC",
           "size": "508",
           "metadata": {},
-          "address": "18580"
+          "address": "5408"
         },
         {
           "name": "sub_8004D7C8",
           "size": "220",
           "metadata": {},
-          "address": "19088"
+          "address": "5916"
         },
         {
           "name": "sub_8004D8A4",
           "size": "1232",
           "metadata": {},
-          "address": "19308"
+          "address": "6136"
         },
         {
           "name": "sub_8004DD74",
           "size": "1240",
           "metadata": {},
-          "address": "20540"
+          "address": "7368"
         },
         {
           "name": "sub_8004E24C",
           "size": "432",
           "metadata": {},
-          "address": "21780"
+          "address": "8608"
         },
         {
           "name": "sub_8004E3FC",
           "size": "2452",
           "metadata": {},
-          "address": "22212"
+          "address": "9040"
         },
         {
           "name": "sub_8004ED90",
           "size": "1384",
           "metadata": {},
-          "address": "24664"
+          "address": "11492"
         },
         {
           "name": "sub_8004F2F8",
           "size": "2880",
           "metadata": {},
-          "address": "26048"
+          "address": "12876"
         },
         {
           "name": "sub_8004FE38",
           "size": "932",
           "metadata": {},
-          "address": "28928"
+          "address": "15756"
         },
         {
           "name": "sub_800501DC",
           "size": "776",
           "metadata": {},
-          "address": "29860"
+          "address": "16688"
         },
         {
           "name": "sub_800504E4",
           "size": "100",
           "metadata": {},
-          "address": "30636"
+          "address": "17464"
         },
         {
           "name": "sub_80050548",
           "size": "188",
           "metadata": {},
-          "address": "30736"
+          "address": "17564"
         },
         {
           "name": "sub_80050604",
           "size": "112",
           "metadata": {},
-          "address": "30924"
+          "address": "17752"
         },
         {
           "name": "sub_80050674",
           "size": "112",
           "metadata": {},
-          "address": "31036"
+          "address": "17864"
         },
         {
           "name": "sub_800506E4",
           "size": "188",
           "metadata": {},
-          "address": "31148"
+          "address": "17976"
         },
         {
           "name": "sub_800507A0",
           "size": "188",
           "metadata": {},
-          "address": "31336"
+          "address": "18164"
         },
         {
           "name": "sub_8005085C",
           "size": "112",
           "metadata": {},
-          "address": "31524"
+          "address": "18352"
         },
         {
           "name": "sub_800508CC",
           "size": "204",
           "metadata": {},
-          "address": "31636"
+          "address": "18464"
         },
         {
           "name": "sub_80050998",
           "size": "784",
           "metadata": {},
-          "address": "31840"
+          "address": "18668"
         },
         {
           "name": "sub_80050CA8",
           "size": "160",
           "metadata": {},
-          "address": "32624"
+          "address": "19452"
         },
         {
           "name": "sub_80050D48",
           "size": "2272",
           "metadata": {},
-          "address": "32784"
+          "address": "19612"
         },
         {
           "name": "sub_80051628",
           "size": "184",
           "metadata": {},
-          "address": "35056"
-        },
+          "address": "21884"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md"
+      }
+    },
+    {
+      "name": "core/JoystickDirInputDeactivate",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "28",
+        "matched_code": "28",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_800516E0",
+          "name": ".text",
           "size": "28",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "JoystickDirInputDeactivate",
+          "size": "28",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "35240"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/joystick_deactivate.c"
+      }
+    },
+    {
+      "name": "core/unrecovered_800516FC",
+      "measures": {
+        "total_code": "5532",
+        "matched_data_percent": 100.0,
+        "total_functions": 17,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "5532",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_800516FC",
           "size": "164",
           "metadata": {},
-          "address": "35268"
+          "address": "0"
         },
         {
           "name": "sub_800517A0",
           "size": "140",
           "metadata": {},
-          "address": "35432"
+          "address": "164"
         },
         {
           "name": "sub_8005182C",
           "size": "56",
           "metadata": {},
-          "address": "35572"
+          "address": "304"
         },
         {
           "name": "sub_80051864",
           "size": "88",
           "metadata": {},
-          "address": "35628"
+          "address": "360"
         },
         {
           "name": "sub_800518BC",
           "size": "88",
           "metadata": {},
-          "address": "35716"
+          "address": "448"
         },
         {
           "name": "sub_80051914",
           "size": "148",
           "metadata": {},
-          "address": "35804"
+          "address": "536"
         },
         {
           "name": "sub_800519A8",
           "size": "676",
           "metadata": {},
-          "address": "35952"
+          "address": "684"
         },
         {
           "name": "sub_80051C4C",
           "size": "772",
           "metadata": {},
-          "address": "36628"
+          "address": "1360"
         },
         {
           "name": "sub_80051F50",
           "size": "416",
           "metadata": {},
-          "address": "37400"
+          "address": "2132"
         },
         {
           "name": "sub_800520F0",
           "size": "248",
           "metadata": {},
-          "address": "37816"
+          "address": "2548"
         },
         {
           "name": "sub_800521E8",
           "size": "192",
           "metadata": {},
-          "address": "38064"
+          "address": "2796"
         },
         {
           "name": "sub_800522A8",
           "size": "380",
           "metadata": {},
-          "address": "38256"
+          "address": "2988"
         },
         {
           "name": "sub_80052424",
           "size": "488",
           "metadata": {},
-          "address": "38636"
+          "address": "3368"
         },
         {
           "name": "sub_8005260C",
           "size": "228",
           "metadata": {},
-          "address": "39124"
+          "address": "3856"
         },
         {
           "name": "sub_800526F0",
           "size": "688",
           "metadata": {},
-          "address": "39352"
+          "address": "4084"
         },
         {
           "name": "sub_800529A0",
           "size": "284",
           "metadata": {},
-          "address": "40040"
+          "address": "4772"
         },
         {
           "name": "sub_80052ABC",
           "size": "476",
           "metadata": {},
-          "address": "40324"
-        },
+          "address": "5056"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md"
+      }
+    },
+    {
+      "name": "core/iJoystickUpdateLookState",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "20",
+        "matched_code": "20",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_80052C98",
+          "name": ".text",
           "size": "20",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "iJoystickUpdateLookState",
+          "size": "20",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "40800"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/joystick_look_state.c"
+      }
+    },
+    {
+      "name": "core/unrecovered_80052CAC",
+      "measures": {
+        "total_code": "840",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "840",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_80052CAC",
           "size": "840",
           "metadata": {},
-          "address": "40820"
+          "address": "0"
         }
       ],
       "metadata": {
@@ -7140,16 +7382,16 @@
     {
       "name": "core/unrecovered_800654E4",
       "measures": {
-        "total_code": "12768",
+        "total_code": "12172",
         "matched_data_percent": 100.0,
-        "total_functions": 29,
+        "total_functions": 28,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "12768",
+          "size": "12172",
           "metadata": {}
         }
       ],
@@ -7321,12 +7563,71 @@
           "size": "192",
           "metadata": {},
           "address": "11980"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md"
+      }
+    },
+    {
+      "name": "core/MovementGobjGetPivotPointHeightAboveLowestPoint",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "28",
+        "matched_code": "28",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_80068470",
-          "size": "596",
+          "name": ".text",
+          "size": "28",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "MovementGobjGetPivotPointHeightAboveLowestPoint",
+          "size": "28",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "12172"
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/movement_pivot_height.c"
+      }
+    },
+    {
+      "name": "core/unrecovered_8006848C",
+      "measures": {
+        "total_code": "568",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "568",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "sub_8006848C",
+          "size": "568",
+          "metadata": {},
+          "address": "0"
         }
       ],
       "metadata": {
@@ -11691,16 +11992,16 @@
     {
       "name": "core/unrecovered_800AB0EC",
       "measures": {
-        "total_code": "16672",
+        "total_code": "12296",
         "matched_data_percent": 100.0,
-        "total_functions": 51,
+        "total_functions": 36,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "16672",
+          "size": "12296",
           "metadata": {}
         }
       ],
@@ -11920,96 +12221,149 @@
           "size": "476",
           "metadata": {},
           "address": "11820"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md"
+      }
+    },
+    {
+      "name": "core/PickupSetDataIDs",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "24",
+        "matched_code": "24",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_800AE0F4",
+          "name": ".text",
           "size": "24",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "PickupSetDataIDs",
+          "size": "24",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "12296"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/pickup_data_ids.c"
+      }
+    },
+    {
+      "name": "core/unrecovered_800AE10C",
+      "measures": {
+        "total_code": "4352",
+        "matched_data_percent": 100.0,
+        "total_functions": 14,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "4352",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_800AE10C",
           "size": "348",
           "metadata": {},
-          "address": "12320"
+          "address": "0"
         },
         {
           "name": "sub_800AE268",
           "size": "240",
           "metadata": {},
-          "address": "12668"
+          "address": "348"
         },
         {
           "name": "sub_800AE358",
           "size": "256",
           "metadata": {},
-          "address": "12908"
+          "address": "588"
         },
         {
           "name": "sub_800AE458",
           "size": "132",
           "metadata": {},
-          "address": "13164"
+          "address": "844"
         },
         {
           "name": "sub_800AE4DC",
           "size": "108",
           "metadata": {},
-          "address": "13296"
+          "address": "976"
         },
         {
           "name": "sub_800AE548",
           "size": "292",
           "metadata": {},
-          "address": "13404"
+          "address": "1084"
         },
         {
           "name": "sub_800AE66C",
           "size": "84",
           "metadata": {},
-          "address": "13696"
+          "address": "1376"
         },
         {
           "name": "sub_800AE6C0",
           "size": "224",
           "metadata": {},
-          "address": "13780"
+          "address": "1460"
         },
         {
           "name": "sub_800AE7A0",
           "size": "336",
           "metadata": {},
-          "address": "14004"
+          "address": "1684"
         },
         {
           "name": "sub_800AE8F0",
           "size": "240",
           "metadata": {},
-          "address": "14340"
+          "address": "2020"
         },
         {
           "name": "sub_800AE9E0",
           "size": "448",
           "metadata": {},
-          "address": "14580"
+          "address": "2260"
         },
         {
           "name": "sub_800AEBA0",
           "size": "168",
           "metadata": {},
-          "address": "15028"
+          "address": "2708"
         },
         {
           "name": "sub_800AEC48",
           "size": "1460",
           "metadata": {},
-          "address": "15196"
+          "address": "2876"
         },
         {
           "name": "sub_800AF1FC",
           "size": "16",
           "metadata": {},
-          "address": "16656"
+          "address": "4336"
         }
       ],
       "metadata": {
