@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 1.5931735,
+    "fuzzy_match_percent": 1.6537918,
     "total_code": "1029392",
-    "matched_code": "16400",
-    "matched_code_percent": 1.5931735,
+    "matched_code": "17024",
+    "matched_code_percent": 1.6537918,
     "matched_data_percent": 100.0,
-    "total_functions": 1942,
-    "matched_functions": 171,
-    "matched_functions_percent": 8.805355,
+    "total_functions": 1943,
+    "matched_functions": 176,
+    "matched_functions_percent": 9.058157,
     "complete_data_percent": 100.0,
-    "total_units": 272
+    "total_units": 279
   },
   "units": [
     {
@@ -13254,16 +13254,16 @@
     {
       "name": "core/unrecovered_800A466C",
       "measures": {
-        "total_code": "11856",
+        "total_code": "8568",
         "matched_data_percent": 100.0,
-        "total_functions": 39,
+        "total_functions": 26,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "11856",
+          "size": "8568",
           "metadata": {}
         }
       ],
@@ -13420,87 +13420,289 @@
         },
         {
           "name": "sub_800A66B0",
-          "size": "400",
+          "size": "308",
           "metadata": {},
           "address": "8260"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md"
+      }
+    },
+    {
+      "name": "core/DataStreamCallback",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "92",
+        "matched_code": "92",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_800A6840",
+          "name": ".text",
+          "size": "92",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "DataStreamCallback",
+          "size": "92",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/data_stream_callback.c"
+      }
+    },
+    {
+      "name": "core/DataStream",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "64",
+        "matched_code": "64",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
           "size": "64",
-          "metadata": {},
-          "address": "8660"
-        },
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
-          "name": "sub_800A6880",
-          "size": "180",
+          "name": "DataStream",
+          "size": "64",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "8724"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/data_stream.c"
+      }
+    },
+    {
+      "name": "core/StreamOverlay",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "180",
+        "matched_code": "180",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "180",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "StreamOverlay",
+          "size": "180",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/stream_overlay.c"
+      }
+    },
+    {
+      "name": "core/unrecovered_800A6934",
+      "measures": {
+        "total_code": "228",
+        "matched_data_percent": 100.0,
+        "total_functions": 2,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "228",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_800A6934",
           "size": "100",
           "metadata": {},
-          "address": "8904"
+          "address": "0"
         },
         {
           "name": "sub_800A6998",
           "size": "128",
           "metadata": {},
-          "address": "9004"
-        },
+          "address": "100"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md"
+      }
+    },
+    {
+      "name": "core/OpenHogForStreaming",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "88",
+        "matched_code": "88",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_800A6A18",
+          "name": ".text",
           "size": "88",
-          "metadata": {},
-          "address": "9132"
-        },
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
-          "name": "sub_800A6A70",
-          "size": "200",
+          "name": "OpenHogForStreaming",
+          "size": "88",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "9220"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/streaming_hog.c"
+      }
+    },
+    {
+      "name": "core/StreamHogBlock",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "200",
+        "matched_code": "200",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "200",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "StreamHogBlock",
+          "size": "200",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/streaming_hog.c"
+      }
+    },
+    {
+      "name": "core/unrecovered_800A6B38",
+      "measures": {
+        "total_code": "2436",
+        "matched_data_percent": 100.0,
+        "total_functions": 7,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "2436",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_800A6B38",
           "size": "180",
           "metadata": {},
-          "address": "9420"
+          "address": "0"
         },
         {
           "name": "sub_800A6BEC",
           "size": "72",
           "metadata": {},
-          "address": "9600"
+          "address": "180"
         },
         {
           "name": "sub_800A6C34",
           "size": "88",
           "metadata": {},
-          "address": "9672"
+          "address": "252"
         },
         {
           "name": "sub_800A6C8C",
           "size": "528",
           "metadata": {},
-          "address": "9760"
+          "address": "340"
         },
         {
           "name": "sub_800A6E9C",
           "size": "272",
           "metadata": {},
-          "address": "10288"
+          "address": "868"
         },
         {
           "name": "sub_800A6FAC",
           "size": "1200",
           "metadata": {},
-          "address": "10560"
+          "address": "1140"
         },
         {
           "name": "sub_800A745C",
           "size": "96",
           "metadata": {},
-          "address": "11760"
+          "address": "2340"
         }
       ],
       "metadata": {

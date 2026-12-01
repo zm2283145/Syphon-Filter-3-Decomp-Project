@@ -215,6 +215,29 @@ extern SfAddress sf3_sound_transfer_callback;
 extern SfAddress sf3_sound_bank_head;
 extern SfAddress sf3_sound_midi_head;
 
+typedef struct SfStreamRequestView {
+    uint8_t unknown_00[20];
+    SfAddress completion;
+    uint32_t context;
+} SfStreamRequestView;
+
+SfStreamRequestView *StreamRequest(SfAddress destination, uint32_t sector,
+                                    uint32_t sectors, uint32_t kind,
+                                    void (*done)(SfStreamRequestView *),
+                                    uint32_t context);
+void DataStreamCallback(SfStreamRequestView *request);
+SfStreamRequestView *DataStream(SfAddress destination, uint32_t sector,
+                                uint32_t sectors, uint32_t context,
+                                SfAddress completion);
+int32_t StreamOverlay(const char *name, SfAddress destination, uint32_t capacity,
+                      uint32_t context, SfAddress completion);
+int32_t OpenHogForStreaming(const char *name, SfHogSectorHeaderView *header);
+int32_t StreamHogBlock(const char *name, SfAddress destination, uint32_t capacity,
+                       uint32_t context, SfAddress completion);
+extern uint8_t sf3_stream_overlay;
+extern SfAddress sf3_stream_hog_header;
+extern uint32_t sf3_stream_hog_sector;
+
 typedef struct SfListNode {
     uint32_t value;
     uint32_t unknown_04;
@@ -294,6 +317,8 @@ _Static_assert(offsetof(SfHogSectorHeaderView, tail_size_word) == 0x7fc, "archiv
 _Static_assert(sizeof(SfHogSectorHeaderView) == 2048, "archive sector view size");
 _Static_assert(offsetof(SfMidiNode, id) == 8, "MIDI node ID offset");
 _Static_assert(offsetof(SfMidiNode, next) == 12, "MIDI node next offset");
+_Static_assert(offsetof(SfStreamRequestView, completion) == 0x14, "stream completion offset");
+_Static_assert(offsetof(SfStreamRequestView, context) == 0x18, "stream context offset");
 _Static_assert(offsetof(SfListNode, next) == 8, "list next offset");
 _Static_assert(offsetof(SfCollisionBoxOwner12, pointer_08) == 8, "collision pointer offset");
 _Static_assert(offsetof(SfCollisionBoxFlags12, flags_0b) == 11, "collision flags offset");

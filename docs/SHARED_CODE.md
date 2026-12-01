@@ -1,6 +1,6 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **172 exact shared functions, 16,452 code bytes**:
+The SF3 retail build now has **177 exact shared functions, 17,076 code bytes**:
 seventeen source adaptations from SF1, ninety-three from SF2, and fifty-six new C reconstructions
 guided by the SF2 prototype map. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
@@ -630,8 +630,40 @@ This does not establish a runtime overlay load address or add caller C credit.
 | `EGSFileReadHogDirectory` | `0x8002723C` | `0x80026ED4` | `0x80027BE8` | 92 |
 | `snd_InitLoader` | `0x800FC124` | `0x800F5460` | `0x800FEEB8` | 24 |
 | `snd_FindMIDIBlock` | `0x800FC910` | `0x800F5C4C` | `0x800FF6A4` | 56 |
-| **SF2-sourced subtotal** | | | | **11,248** |
-| **Subtotal from sibling C** | | | | **12,232** |
+| `DataStreamCallback` | `0x800A3D1C` | `0x8009ECD4` | `0x800A67E4` | 92 |
+| `DataStream` | `0x800A3D78` | `0x8009ED30` (164B) | `0x800A6840` | 64 |
+| `StreamOverlay` | `0x800A3DB8` | `0x8009EDD4` | `0x800A6880` | 180 |
+| `OpenHogForStreaming` | `0x800A3F38` | `0x8009EF54` | `0x800A6A18` | 88 |
+| `StreamHogBlock` | `0x800A3F90` | `0x8009EFAC` | `0x800A6A70` | 200 |
+| **SF2-sourced subtotal** | | | | **11,872** |
+| **Subtotal from sibling C** | | | | **12,856** |
+
+Pinned SF2 `4a3ea24f2b4e404dacd8b137c5022739474f5c37` supplies the
+five streaming bodies. The callback is natural CDK; the others are PSX,
+with only Open's existing v0 carrier/empty tie and no emitted instructions.
+All five are freshly exact in retail, October and PAL-S; four are exact
+in August/NTSC too. Their 164-byte constructor remains a complete reference,
+not the release 64-byte C. Four source groups preserve profiles and
+coverage, including the contiguous Open88/HogBlock200 group in all five.
+
+The callback invokes guest completion `+0x14` with **full** context
+`+0x18`, reloads context after the call, and stores its low byte only when
+the high byte is `0xFF`. Actual dispatch at `0x800A7214` loads the separate
+callback at request `+0x10` and passes the request address. The 28-byte
+typed view is not the allocator's allocation extent: the independently
+inspected allocator uses 30 slots with a 36-byte stride. Its complete
+308-byte release/340-byte older intervals are external bindings, no C
+credit. Constructor kind zero, six-argument ABI, and unguarded completion
+store on a potentially null returned request are preserved.
+
+Overlay loading retains wrapping 2,048-byte upward rounding and unsigned
+capacity checks. Opening a streaming HOG publishes the supplied header
+and starting sector after Search; it does not read that header. Block
+streaming masks HeaderInfo's result to one byte, preserves context
+`0xCD00CD00` as the capacity override, truncates byte offset/size with
+`>>11`, and ignores the queue return. No new null, alignment, overflow or
+success guards are added. Existing Search, position conversion and
+HeaderInfo C are reused without duplicate credit.
 
 Pinned SF2 `1e82d4d3137f8cc68c8c51d16eac5fde0dd5bcf2` supplies the
 natural PSX HOG-open sources. SF3 Common is **360 bytes**, not the native
@@ -746,7 +778,7 @@ the SF3 code returns the matching node address.
 | `EGSHogGetBlockSize` | `0x80026A30` | `0x80027744` | 104 |
 | `EGSHogGetBlockInfoFromHeader` | `0x80026DA4` | `0x80027AB8` | 304 |
 | **SF3 map-guided subtotal** | | | **4,220** |
-| **Grand total** | | | **16,452** |
+| **Grand total** | | | **17,076** |
 
 The two HOG block helpers are independently authored from both named original
 intervals and actual SF3 code/callers; no sibling C was imported. Both complete
@@ -978,7 +1010,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 172 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 177 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -1013,7 +1045,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 16,452 exact bytes, 16,400 lie in the main code scope
+module ownership. Of the 17,076 exact bytes, 17,024 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

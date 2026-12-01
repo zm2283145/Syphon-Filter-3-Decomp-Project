@@ -52,6 +52,396 @@
   },
   "functions": [
     {
+      "name": "DataStreamCallback",
+      "source_path": "src/recovered/data_stream_callback.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "address": "0x800A67E4",
+      "size": 92,
+      "target_sha256": "2f018bc8eebad333c1335b21b2f6a54bf02f6b442b5fe8d18b76449e6d8ab423",
+      "linker_symbols": {
+        "sf3_stream_overlay": "0x8010F32C"
+      },
+      "source_project": "sf2",
+      "source_commit": "4a3ea24f2b4e404dacd8b137c5022739474f5c37",
+      "source_file": "src/recovered/streaming_hog.c",
+      "sf2_retail_address": "0x800A3D1C",
+      "sf2_retail_sha256": "746e4796583355128a846660c1a0bb2014ca4c1892493179f983e25ddcf2b3e7",
+      "source_provenance": "Pinned SF2 C/profile with project include/authored linked scalar aliases only. Split into four complete source groups for compiler/flag/regional coverage; paired Open88/HogBlock200 retain one contiguous288B unit. No emitted assembly; only pin's Open empty constraint. Every claimed actual image freshly C-exact; both named originals freshly C-exact except the deliberately different constructor.",
+      "behavior_notes": "Call nonnull guest completion+14 with FULL context+18, then RELOAD context after possible callback mutation. Upper byteFF stores low byte to actual overlay byte. Minimum28B view, not original36B allocation/stride. No request-null guard. Original SF3 global/type names unknown.",
+      "sf2_prototype_address": "0x8009ECD4",
+      "sf2_prototype_size": 92,
+      "sf2_prototype_sha256": "a1f9d55278a0bd5cc5e7ae255cbba955abb0e2419389fe3c69d91a453bbc9428",
+      "sf2_january_prototype_address": "0x800A2084",
+      "sf2_january_prototype_size": 92,
+      "sf2_january_prototype_sha256": "32e96f702c1a249b771f7a10e72cc074c136d2a7fb1ab443abc9665df83718bb",
+      "entry_evidence": {
+        "unique_complete_body_each_claimed_image": true,
+        "retail_direct_jal_sites_in_declared_payload": [],
+        "no_runtime_overlay_load_address_claim": true,
+        "real_code_pointer_producer": "DataStream+0C/+10, supplied as allocator argument5 and stored request+10.",
+        "actual_dispatch": "Retail JALR800A7214 loads request+10 at800A7204 and passes full request address inA0 via delay-slot move. Completion is distinct word+14; no dispatch/caller C credit."
+      },
+      "sf3_august_address": "0x800A7F34",
+      "sf3_august_sha256": "164af42a3ac29b2e0d2d9d43c54e55b2a6f33bfbc0278bf6a359e75eda090042",
+      "sf3_october_address": "0x800A68CC",
+      "sf3_october_sha256": "4ed0d123fa302722dc7ab847ea91a38732d752377001a2d42dd97996e4861e20",
+      "sf3_demo_ntsc_address": "0x800A7470",
+      "sf3_demo_ntsc_sha256": "38befb9411d11e84b1ce6a8ad785a95156b6cea52ae5210e881106b0f431211b",
+      "sf3_demo_pal_s_address": "0x800A5ED4",
+      "sf3_demo_pal_s_sha256": "1841629c69eb43c923e0742b7e9c14bcec678082f9af762aa2d1dbbcb6048fba",
+      "regional_linker_symbols": {
+        "august": {
+          "sf3_stream_overlay": "0x80111474"
+        },
+        "october": {
+          "sf3_stream_overlay": "0x8010F44C"
+        },
+        "demo_ntsc": {
+          "sf3_stream_overlay": "0x8010FDE8"
+        },
+        "demo_pal_s": {
+          "sf3_stream_overlay": "0x8010DC98"
+        }
+      }
+    },
+    {
+      "name": "DataStream",
+      "source_path": "src/recovered/data_stream.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "address": "0x800A6840",
+      "size": 64,
+      "target_sha256": "230a1fb5cf0ababec6ef490349b4057f140c5599eb1252dceaf16f11a38377e7",
+      "linker_symbols": {
+        "StreamRequest": "0x800A66B0",
+        "DataStreamCallback": "0x800A67E4"
+      },
+      "source_project": "sf2",
+      "source_commit": "4a3ea24f2b4e404dacd8b137c5022739474f5c37",
+      "source_file": "src/recovered/streaming_hog.c",
+      "sf2_retail_address": "0x800A3D78",
+      "sf2_retail_sha256": "f229ac76ee6f238b6fb4975ff6e0f0e832802e7824a0f35cb8428ced8a62bd42",
+      "source_provenance": "Pinned SF2 C/profile with project include/authored linked scalar aliases only. Split into four complete source groups for compiler/flag/regional coverage; paired Open88/HogBlock200 retain one contiguous288B unit. No emitted assembly; only pin's Open empty constraint. Every claimed actual image freshly C-exact; both named originals freshly C-exact except the deliberately different constructor.",
+      "behavior_notes": "Forward destination/sector/count to genuine six-argument allocator(kind0, actualCallback, fullcontext); unconditionally store guest completion to returned request+14 and return guest request pointer. Preserve possible null-result store. Only64B release body; older164B marker/assert variants explicitly not this C. Allocator308/340 external-only; actual36Bstride/30slots and dispatch+10/context+18 independently checked.",
+      "sf2_prototype_address": "0x8009ED30",
+      "sf2_prototype_size": 164,
+      "sf2_prototype_sha256": "8468f0831dd6cf2ced1c95cae1b36f8c17481daf30d92969b29512bc5c09b059",
+      "sf2_january_prototype_address": "0x800A20E0",
+      "sf2_january_prototype_size": 164,
+      "sf2_january_prototype_sha256": "3518593abd72ecdfc6fbdf0e34bc340b84cf311d1b53ab5e29baf2e3db8da488",
+      "entry_evidence": {
+        "unique_complete_body_each_claimed_image": true,
+        "retail_direct_jal_sites_in_declared_payload": [
+          "0x800A68FC",
+          "0x800A6B0C"
+        ],
+        "no_runtime_overlay_load_address_claim": true,
+        "allocator_validation": "Native308B all instructions independently compared to actual SF2 with strict whitelist: GPfields, four specific LUI/low data pairs including indexed+BC, two genuine calls, three closed ownJ26 edges. Existing EGSListAddToEnd entry independently checked; exact bounds before Callback/JR-delay, minimum fields/36Bstride/30slots inspected. No allocator C credit."
+      },
+      "external_request_allocator": {
+        "retail": {
+          "address": "0x800A66B0",
+          "size": 308,
+          "sha256": "4783852dc579be14802b6ebe4715eeefa7cf5b2e2d9c4a7fb6dca69206862211",
+          "c_credit": false
+        },
+        "august": {
+          "address": "0x800A7DE0",
+          "size": 340,
+          "sha256": "7c455a97e688bbc03a20e511df60291d629cc6e200ce3a96cac2c5a5f9ede094",
+          "c_credit": false
+        },
+        "october": {
+          "address": "0x800A6798",
+          "size": 308,
+          "sha256": "7a3febc9d2c3cacc1b89f0c800bc39c75570c086ede991feadf31cee2e0bbbd5",
+          "c_credit": false
+        },
+        "demo_ntsc": {
+          "address": "0x800A731C",
+          "size": 340,
+          "sha256": "78ddedf87cdabc06e9af0b34beaf8490947274cf7588b041c366c2ae67555d29",
+          "c_credit": false
+        },
+        "demo_pal_s": {
+          "address": "0x800A5DA0",
+          "size": 308,
+          "sha256": "833c0f5e2b314cafdf1813753fd8397b1f37ecad936190e2a93a56d056953b5e",
+          "c_credit": false
+        }
+      },
+      "sf3_august_address": null,
+      "uncredited_assertion_variants": {
+        "august": {
+          "address": "0x800A7F90",
+          "size": 164,
+          "sha256": "c7f91a52c3b7441e52042e706998fda35c6d88608bd9b8cd1296c5fbc6262c19",
+          "c_match": false,
+          "notes": "Full164B reference bound by both actual consumer JALs and Callback92/Overlay180 boundaries; uses genuine340B allocator. Not a64B C claim."
+        },
+        "demo_ntsc": {
+          "address": "0x800A74CC",
+          "size": 164,
+          "sha256": "6b31b91375287344cc3177502497e53c6fa7042f802cfa766346fd92c6030126",
+          "c_match": false,
+          "notes": "Full164B reference bound by both actual consumer JALs and Callback92/Overlay180 boundaries; uses genuine340B allocator. Not a64B C claim."
+        }
+      },
+      "sf3_october_address": "0x800A6928",
+      "sf3_october_sha256": "3fe2a671d5509c0ac0c322e7738175e632cba0eb8958e24c5d289325df067ee2",
+      "sf3_demo_ntsc_address": null,
+      "sf3_demo_pal_s_address": "0x800A5F30",
+      "sf3_demo_pal_s_sha256": "8e32d36dd23bfcd22ce3926a5a622362e9f0d52714fa7066a0558dd36f5913f6",
+      "regional_linker_symbols": {
+        "october": {
+          "StreamRequest": "0x800A6798",
+          "DataStreamCallback": "0x800A68CC"
+        },
+        "demo_pal_s": {
+          "StreamRequest": "0x800A5DA0",
+          "DataStreamCallback": "0x800A5ED4"
+        }
+      }
+    },
+    {
+      "name": "StreamOverlay",
+      "source_path": "src/recovered/stream_overlay.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "address": "0x800A6880",
+      "size": 180,
+      "target_sha256": "f40aaea3934e1ba9e26f43520e7d2ff5f6f3650d69b54835af895e44003702ed",
+      "linker_symbols": {
+        "EGSFileSearchCD": "0x800267CC",
+        "CdPosToInt": "0x800FB13C",
+        "DataStream": "0x800A6840"
+      },
+      "source_project": "sf2",
+      "source_commit": "4a3ea24f2b4e404dacd8b137c5022739474f5c37",
+      "source_file": "src/recovered/streaming_hog.c",
+      "sf2_retail_address": "0x800A3DB8",
+      "sf2_retail_sha256": "5afe3302ea939411c0664f2085b251575ea48fe05614c6d028953029a2a4be91",
+      "source_provenance": "Pinned SF2 C/profile with project include/authored linked scalar aliases only. Split into four complete source groups for compiler/flag/regional coverage; paired Open88/HogBlock200 retain one contiguous288B unit. No emitted assembly; only pin's Open empty constraint. Every claimed actual image freshly C-exact; both named originals freshly C-exact except the deliberately different constructor.",
+      "behavior_notes": "Search24B descriptor; missing0. Load size, round UP2048 with uint32 wrap; unsigned capacity gate. Queue at CdPosToInt(entry), rounded>>11, full context/completion; ignore queue return, report1. No overflow/null guard invented.",
+      "sf2_prototype_address": "0x8009EDD4",
+      "sf2_prototype_size": 180,
+      "sf2_prototype_sha256": "f60faba7a7096e784ed5817db60d69c4c51fcaffd04ebce1e4887b751e643477",
+      "sf2_january_prototype_address": "0x800A2184",
+      "sf2_january_prototype_size": 180,
+      "sf2_january_prototype_sha256": "459df6626656c27fef23a9fea9830dddeb365024ee6091fd9bc46298c5a644f3",
+      "entry_evidence": {
+        "unique_complete_body_each_claimed_image": true,
+        "retail_direct_jal_sites_in_declared_payload": [
+          "0x8002BCB4"
+        ],
+        "no_runtime_overlay_load_address_claim": true
+      },
+      "sf3_august_address": "0x800A8034",
+      "sf3_august_sha256": "8698ed7d7e9fde08eb7a68507ec29aa9c125798d0a805e108316e98e7127986b",
+      "sf3_october_address": "0x800A6968",
+      "sf3_october_sha256": "9a897cb2eb4d78df6c954a5fe606442f08b8c195ff348e71e08d92406bdad8bc",
+      "sf3_demo_ntsc_address": "0x800A7570",
+      "sf3_demo_ntsc_sha256": "20bb95cdf69205b0e03352235b3e2ccbfacb6872235b36a22217bae788db885d",
+      "sf3_demo_pal_s_address": "0x800A5F70",
+      "sf3_demo_pal_s_sha256": "7bdf41e35cbbbfda19092eaa71db98e93fa5e3c3236984928430948d95409ebf",
+      "regional_linker_symbols": {
+        "august": {
+          "EGSFileSearchCD": "0x800272C0",
+          "CdPosToInt": "0x800FCF98",
+          "DataStream": "0x800A7F90"
+        },
+        "october": {
+          "EGSFileSearchCD": "0x80026888",
+          "CdPosToInt": "0x800FB360",
+          "DataStream": "0x800A6928"
+        },
+        "demo_ntsc": {
+          "EGSFileSearchCD": "0x80026B48",
+          "CdPosToInt": "0x800FBB80",
+          "DataStream": "0x800A74CC"
+        },
+        "demo_pal_s": {
+          "EGSFileSearchCD": "0x800261EC",
+          "CdPosToInt": "0x800F9F7C",
+          "DataStream": "0x800A5F30"
+        }
+      }
+    },
+    {
+      "name": "OpenHogForStreaming",
+      "source_path": "src/recovered/streaming_hog.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "address": "0x800A6A18",
+      "size": 88,
+      "target_sha256": "580afbf5cc734ff28943ea5a262ed852bcfa1417f654c793e8dd2510b81df18e",
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "sf3_stream_hog_header": "0x80122704",
+        "sf3_stream_hog_sector": "0x80122700",
+        "EGSFileSearchCD": "0x800267CC",
+        "CdPosToInt": "0x800FB13C",
+        "EGSHogGetBlockInfoFromHeader": "0x80027AB8",
+        "DataStream": "0x800A6840"
+      },
+      "source_project": "sf2",
+      "source_commit": "4a3ea24f2b4e404dacd8b137c5022739474f5c37",
+      "source_file": "src/recovered/streaming_hog.c",
+      "sf2_retail_address": "0x800A3F38",
+      "sf2_retail_sha256": "a4419d4a34d98e6d38c6b7a7d5ed882a37f3c9aa84b974765374d48bb9098d1c",
+      "source_provenance": "Pinned SF2 C/profile with project include/authored linked scalar aliases only. Split into four complete source groups for compiler/flag/regional coverage; paired Open88/HogBlock200 retain one contiguous288B unit. No emitted assembly; only pin's Open empty constraint. Every claimed actual image freshly C-exact; both named originals freshly C-exact except the deliberately different constructor.",
+      "behavior_notes": "Missing Search returns5 with globals untouched. Success FIRST publishes supplied guest header, then CdPosToInt(entry) updates sector word; returns0. Does not read the directory, null-check header or allocate data. Localv0/one empty tie retained, emits no instructions; no original local/return declaration claim.",
+      "sf2_prototype_address": "0x8009EF54",
+      "sf2_prototype_size": 88,
+      "sf2_prototype_sha256": "35a03ddb7ec06920cb4875f525f21137a2c8f9f73aa34d160336cf0ec1cab370",
+      "sf2_january_prototype_address": "0x800A2304",
+      "sf2_january_prototype_size": 88,
+      "sf2_january_prototype_sha256": "f63543687d46bdd4d350060b00a35ba30d4685e3416214cd0df51d25035442e5",
+      "entry_evidence": {
+        "unique_complete_body_each_claimed_image": true,
+        "retail_direct_jal_sites_in_declared_payload": [
+          "0x800B2E68",
+          "0x801BD3E0"
+        ],
+        "no_runtime_overlay_load_address_claim": true
+      },
+      "sf3_august_address": "0x800A81CC",
+      "sf3_august_sha256": "881e090d236003fa525b18eddef033a54b5eb7043f5d486d5f1d23b301fba30e",
+      "sf3_october_address": "0x800A6B00",
+      "sf3_october_sha256": "f9f5db5a3b58d0eabac4417c81b5dbea0cf339289ddaa5c6b9ab957ee3f10b3b",
+      "sf3_demo_ntsc_address": "0x800A7708",
+      "sf3_demo_ntsc_sha256": "b0d3082c8ecc8aedcd6075c7832e169abe68eacab1604c5eb27edc31790b8cae",
+      "sf3_demo_pal_s_address": "0x800A6108",
+      "sf3_demo_pal_s_sha256": "b55e62daa3deee95fdc5fefc16c5c40bbb37e7386d745d0f26f136524044ee29",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "sf3_stream_hog_header": "0x80124898",
+          "sf3_stream_hog_sector": "0x80124894",
+          "EGSFileSearchCD": "0x800272C0",
+          "CdPosToInt": "0x800FCF98",
+          "EGSHogGetBlockInfoFromHeader": "0x80028688",
+          "DataStream": "0x800A7F90"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "sf3_stream_hog_header": "0x8012282C",
+          "sf3_stream_hog_sector": "0x80122828",
+          "EGSFileSearchCD": "0x80026888",
+          "CdPosToInt": "0x800FB360",
+          "EGSHogGetBlockInfoFromHeader": "0x80027B74",
+          "DataStream": "0x800A6928"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "sf3_stream_hog_header": "0x80123214",
+          "sf3_stream_hog_sector": "0x80123210",
+          "EGSFileSearchCD": "0x80026B48",
+          "CdPosToInt": "0x800FBB80",
+          "EGSHogGetBlockInfoFromHeader": "0x80027F10",
+          "DataStream": "0x800A74CC"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "sf3_stream_hog_header": "0x8012106C",
+          "sf3_stream_hog_sector": "0x80121068",
+          "EGSFileSearchCD": "0x800261EC",
+          "CdPosToInt": "0x800F9F7C",
+          "EGSHogGetBlockInfoFromHeader": "0x800274D8",
+          "DataStream": "0x800A5F30"
+        }
+      }
+    },
+    {
+      "name": "StreamHogBlock",
+      "source_path": "src/recovered/streaming_hog.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "address": "0x800A6A70",
+      "size": 200,
+      "target_sha256": "e1d1b8459e00981e7e2f23ba569b3db759d687f805183efb482432a9f5360058",
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "sf3_stream_hog_header": "0x80122704",
+        "sf3_stream_hog_sector": "0x80122700",
+        "EGSFileSearchCD": "0x800267CC",
+        "CdPosToInt": "0x800FB13C",
+        "EGSHogGetBlockInfoFromHeader": "0x80027AB8",
+        "DataStream": "0x800A6840"
+      },
+      "source_project": "sf2",
+      "source_commit": "4a3ea24f2b4e404dacd8b137c5022739474f5c37",
+      "source_file": "src/recovered/streaming_hog.c",
+      "sf2_retail_address": "0x800A3F90",
+      "sf2_retail_sha256": "5b4d10f348c31076f1fe7b0e2fbdd2a536b020068a6599a50c59cb3bd53f3e93",
+      "source_provenance": "Pinned SF2 C/profile with project include/authored linked scalar aliases only. Split into four complete source groups for compiler/flag/regional coverage; paired Open88/HogBlock200 retain one contiguous288B unit. No emitted assembly; only pin's Open empty constraint. Every claimed actual image freshly C-exact; both named originals freshly C-exact except the deliberately different constructor.",
+      "behavior_notes": "LOWBYTE HeaderInfo result only; miss5. ContextCD00CD00 substitutes caller capacity, otherwise insufficient UNSIGNED capacity31. Queue gSector+(relative BYTE offset>>11), size>>11 with truncation/wrap/full context/completion; ignore queue result, return0. No alignment/null/overflow repair.",
+      "sf2_prototype_address": "0x8009EFAC",
+      "sf2_prototype_size": 200,
+      "sf2_prototype_sha256": "8260ec4cf14f66d36c654ea1078c3df8f6fb6be4a650f4e68612f766fa239cdb",
+      "sf2_january_prototype_address": "0x800A235C",
+      "sf2_january_prototype_size": 200,
+      "sf2_january_prototype_sha256": "24d8c8d30d6e5984438148e4adab06346f89c760947504ef741a0f6fe8d453b4",
+      "entry_evidence": {
+        "unique_complete_body_each_claimed_image": true,
+        "retail_direct_jal_sites_in_declared_payload": [
+          "0x800B2EE8"
+        ],
+        "no_runtime_overlay_load_address_claim": true
+      },
+      "sf3_august_address": "0x800A8224",
+      "sf3_august_sha256": "a1789a79495b7aa6ec58a8174b929a52b2e73c26f65389be566e5bc4196c35a9",
+      "sf3_october_address": "0x800A6B58",
+      "sf3_october_sha256": "8ca8b144945493b9bece99c5b22fbbb65208b02adfef5b70afe03eb684eb56f2",
+      "sf3_demo_ntsc_address": "0x800A7760",
+      "sf3_demo_ntsc_sha256": "e82ccebfaa1fe52841a3d978d83abe68cc91e60dde7fb28307361c5022bfb09f",
+      "sf3_demo_pal_s_address": "0x800A6160",
+      "sf3_demo_pal_s_sha256": "cb2f638b298e27750704fe0df97485148c0065a8ccbd15b0fcc0e6c44ec62c30",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "sf3_stream_hog_header": "0x80124898",
+          "sf3_stream_hog_sector": "0x80124894",
+          "EGSFileSearchCD": "0x800272C0",
+          "CdPosToInt": "0x800FCF98",
+          "EGSHogGetBlockInfoFromHeader": "0x80028688",
+          "DataStream": "0x800A7F90"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "sf3_stream_hog_header": "0x8012282C",
+          "sf3_stream_hog_sector": "0x80122828",
+          "EGSFileSearchCD": "0x80026888",
+          "CdPosToInt": "0x800FB360",
+          "EGSHogGetBlockInfoFromHeader": "0x80027B74",
+          "DataStream": "0x800A6928"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "sf3_stream_hog_header": "0x80123214",
+          "sf3_stream_hog_sector": "0x80123210",
+          "EGSFileSearchCD": "0x80026B48",
+          "CdPosToInt": "0x800FBB80",
+          "EGSHogGetBlockInfoFromHeader": "0x80027F10",
+          "DataStream": "0x800A74CC"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "sf3_stream_hog_header": "0x8012106C",
+          "sf3_stream_hog_sector": "0x80121068",
+          "EGSFileSearchCD": "0x800261EC",
+          "CdPosToInt": "0x800F9F7C",
+          "EGSHogGetBlockInfoFromHeader": "0x800274D8",
+          "DataStream": "0x800A5F30"
+        }
+      }
+    },
+    {
       "name": "EGSHogOpen_Common",
       "source_path": "src/recovered/hog_open_common.c",
       "compiler": "gcc-2.7.2-psx",
