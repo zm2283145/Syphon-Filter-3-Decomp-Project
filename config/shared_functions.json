@@ -52,6 +52,105 @@
   },
   "functions": [
     {
+      "name": "EGSFileOpen", "source_path": "src/recovered/file_open.c",
+      "source_project": "sf2", "source_commit": "b79ddf7ab824fe018267817518e538c8f2104d15", "source_file": "src/recovered/core_round49.c",
+      "address": "0x80026A9C", "size": 400, "target_sha256": "de6530797398a5ca947a1cda9bef0672874ec2c5b93fcc9b1195d0b98e5cb715",
+      "sf2_retail_address": "0x80026234",
+      "sf2_prototype_address": "0x80025E14", "sf2_prototype_sha256": "a814f47a2c473da128678a676007ce121c39b309f137d5ef1e4e4b02796ff9f4",
+      "sf2_january_prototype_address": "0x80026204", "sf2_january_prototype_sha256": "601cf844194e8c44cc7f250324471795a5b47abe649a4a350b29e28627a7baea",
+      "compiler": "gcc-2.7.2-psx", "assembler_flags": ["--dont-force-G0"],
+      "linker_symbols": {"_gp": "0x80121938", "sf3_is_streaming": "0x80121B3C", "EGSFileStreamPause": "0x80027178", "FindFreeFile": "0x8002697C", "EGSFileSearchCD": "0x800267CC", "fileCallErrorCallback": "0x80026F14", "CdPosToInt": "0x800FB13C", "fileSetCdLocation": "0x80026A04"},
+      "source_provenance": "Pinned SF2 C/profile adaptation independently compiled against actual SF3, with own decoded call/data bindings; natural C without asm/constraints.",
+      "behavior_notes": "Null name/root=>1 without touching output. Exact1 stream flag propagates full pause(0) status before allocation. Writes allocated handle or0; full pool=>3. Status-FIRST search up to5 attempts. Failed search frees marker/clears root BEFORE callback5; zero-size does so BEFORE callback4. Returned search pointer only tested for nullness; actual data comes from local descriptor. Copy both alignment-one locations, size and remaining, return seek status; seek failure leaves handle allocated.",
+      "descriptor_notes": "Minimum24B local view: four alignment-one location bytes, size word+4, unknown16B tail. Not a complete original declaration or a claim that the returned pointer is this local address.",
+      "field_identity_note": "Actual SF3 Open instructions at own+FC..11C independently prove slot word+8 = CdPosToInt(location) + ((size+2047) wrapping-u32 >>11) -1, the CD-open last-sector value. Earlier tentative kind wording was not a recovered enum; other signed/sentinel paths retain raw word tests. No universal original type inferred.",
+      "entry_evidence": {"unique_complete_body_all_five_builds": true, "both_original_mapped_sizes": 400, "retail_direct_callers": ["0x8002690C", "0x8002746C", "0x80027588", "0x80027608", "0x8002BAC8", "0x8002BAEC", "0x8002BB28", "0x8002BF30", "0x8002CDD0"], "data_offset": "0x30", "call_offsets": ["0x40", "0x50", "0x84", "0xB0", "0xD0", "0x14C", "0x168"], "internal_jumps": {"0x28": "0x174", "0x60": "0x174", "0xB8": "0x174", "0x154": "0x174"}, "next_known_entry": "EGSFileGetBufferSize at own+400 in every build"},
+      "callee_bindings": {
+        "EGSFileSearchCD": {
+          "address": "0x800267CC", "validated_size": 248, "target_sha256": "4022eb467ddef05f315fef9d828d6351b6ab8a842475f78d5316cf8362bfacf5",
+          "sf2_prototype_address": "0x80025B20", "sf2_prototype_sha256": "4d29e7d2ccdd8365e770a55297e05cd0df9afe2db6579fee4a38b39afe742a48",
+          "sf2_january_prototype_address": "0x80025F10", "sf2_january_prototype_sha256": "c541d12f99e48f5d165f335f79e6f5b4ae885c5801464722b6ec74553af67981",
+          "gp_data_offsets": ["0x0", "0x64", "0x80"], "fog_header": "0x80121B54",
+          "call_offsets": ["0x30", "0x40", "0x4C", "0x70", "0x8C", "0xCC"], "internal_jumps": {"0xA4": "0xD4", "0xB0": "0xD4"},
+          "c_credit": false,
+          "evidence": "Both full named originals and unique actual full248B bodies, preserving relative own jumps. All three GP loads resolve independently verified gFogHeader slot, not a combined object; +8C calls existing C-verified CdIntToPos. No search/nested-callee C credit.",
+          "regional": {
+            "august": {"address": "0x800272C0", "sha256": "82e6dec771d48bf8c866258bf9ab07f04756002e04150acbb5ec8fa2c57ab2da", "fog_header": "0x80123CDC"},
+            "october": {"address": "0x80026888", "sha256": "043f29a37f53bac15941cc560cc8b5649d4f4b5e61905d7e402b452c648d3f7b", "fog_header": "0x80121C78"},
+            "demo_ntsc": {"address": "0x80026B48", "sha256": "bc165417aaec025b80642ab91fc1666f54d440e32aea947b7d01810a40663e79", "fog_header": "0x80122648"},
+            "demo_pal_s": {"address": "0x800261EC", "sha256": "638e59a8a1d352ee2c0461e93fbb0b646e2f4f9423d6d0373598188df5881ff1", "fog_header": "0x801204C0"}
+          }
+        }
+      },
+      "existing_callees_note": "Allocator/error callback/retry/CD decoder reused at separately verified C entries without extra bytes. Pause remains only96B entry-prefix proof of mapped336B original, NOT full equality/C credit; full returned status observed here.",
+      "sf3_august_address": "0x800275B4", "sf3_august_sha256": "aba136f6ec08116aa52c6d290c20fd0704a84d80d3a130a98c12f12b74a0956b",
+      "sf3_october_address": "0x80026B58", "sf3_october_sha256": "8a3c4c64df8125f1e90aa71e210baa942b7ec3b90f6847b11d0e5a1ef4ffee86",
+      "sf3_demo_ntsc_address": "0x80026E3C", "sf3_demo_ntsc_sha256": "f794ee4deab29f1496e4823de14f344587d7d4d71e6970a56cb368aa5ef1b55c",
+      "sf3_demo_pal_s_address": "0x800264BC", "sf3_demo_pal_s_sha256": "115fe63362ed772492f213658468a5c98c1cd2b792bc4a0569b2d44edbdfc328",
+      "regional_linker_symbols": {
+        "august": {"_gp": "0x80123A80", "sf3_is_streaming": "0x80123CC4", "EGSFileStreamPause": "0x80027CD4", "FindFreeFile": "0x80027494", "EGSFileSearchCD": "0x800272C0", "fileCallErrorCallback": "0x80027A2C", "CdPosToInt": "0x800FCF98", "fileSetCdLocation": "0x8002751C"},
+        "october": {"_gp": "0x80121A58", "sf3_is_streaming": "0x80121C60", "EGSFileStreamPause": "0x80027234", "FindFreeFile": "0x80026A38", "EGSFileSearchCD": "0x80026888", "fileCallErrorCallback": "0x80026FD0", "CdPosToInt": "0x800FB360", "fileSetCdLocation": "0x80026AC0"},
+        "demo_ntsc": {"_gp": "0x801223F0", "sf3_is_streaming": "0x80122630", "EGSFileStreamPause": "0x8002755C", "FindFreeFile": "0x80026D1C", "EGSFileSearchCD": "0x80026B48", "fileCallErrorCallback": "0x800272B4", "CdPosToInt": "0x800FBB80", "fileSetCdLocation": "0x80026DA4"},
+        "demo_pal_s": {"_gp": "0x801202A0", "sf3_is_streaming": "0x801204A8", "EGSFileStreamPause": "0x80026B98", "FindFreeFile": "0x8002639C", "EGSFileSearchCD": "0x800261EC", "fileCallErrorCallback": "0x80026934", "CdPosToInt": "0x800F9F7C", "fileSetCdLocation": "0x80026424"}
+      }
+    },
+    {
+      "name": "EGSFileRead", "source_path": "src/recovered/file_read.c",
+      "source_project": "sf2", "source_commit": "47327968c55c1600d70c74fc32cce6ecfc138563", "source_file": "src/recovered/core_round48.c",
+      "address": "0x80026C7C", "size": 404, "target_sha256": "b69f2be9fb6b7a4b02497f230c97694937494e4690fc12b1f6211f7b90ca28b6",
+      "sf2_retail_address": "0x80026414",
+      "sf2_prototype_address": "0x80025FF4", "sf2_prototype_sha256": "e8d11f9d4a7cd86ed2a50258603e68cd770a3701ce4608563d6ad2c632c7fba7",
+      "sf2_january_prototype_address": "0x800263E4", "sf2_january_prototype_sha256": "6ebf2f4315aac0ba8f31f08ca56179771554acf79fd5c2ce616850b1840bb71a",
+      "compiler": "gcc-2.7.2-psx", "assembler_flags": ["--dont-force-G0"],
+      "linker_symbols": {"_gp": "0x80121938", "sf3_is_streaming": "0x80121B3C", "EGSFileStreamPause": "0x80027178", "CdControl": "0x800F8B80", "CdRead": "0x800FA338", "CdReadSync": "0x800FA4D4", "CdPosToInt": "0x800FB13C", "CdIntToPos": "0x800FB038", "fileCallErrorCallback": "0x80026F14"},
+      "source_provenance": "Pinned SF2 C/profile adaptation, independently complete-C-matched actual SF3. Retains pin's one v0-bound final result/empty tied constraint; no emitted instructions or original declaration claim.",
+      "behavior_notes": "Retain unsigned request floor/remaining cap/wrapping ceil, EOF zero, exact1 pause/fullword status propagation, status-FIRST10attempts. Nonzero command2 calls CdRead(mode128), deliberately IGNORES its return, and accepts CdReadSync != -1. Success advances location by sectors/subtracts reported bytes; failure zeroes output, callback36, return36. Signed slot word+8 gates minimum2048 request; not a recovered kind enum.",
+      "guest_null_output_note": "Invalid-input path explicitly writes zero through output EVEN IF NULL, preserving original guest-memory store. Not repaired or presented as a safe host API.",
+      "entry_evidence": {"unique_complete_body_all_five_builds": true, "both_original_mapped_sizes": 404, "retail_direct_callers": ["0x80026928", "0x80027358", "0x8002748C", "0x800274EC", "0x80027C04", "0x8002BBD4", "0x8002BF78"], "data_offset": "0x80", "call_offsets": ["0x90", "0xF0", "0x108", "0x114", "0x134", "0x140", "0x164"], "internal_jumps": {"0x5C": "0x170", "0x78": "0x170", "0xA0": "0x170", "0xC0": "0xD0", "0x158": "0x170"}, "next_known_entry": "EGSFileRewind at own+404 in every build"},
+      "callee_bindings": {
+        "CdRead": {
+          "address": "0x800FA338", "validated_size": 412, "target_sha256": "e97543a7c32ae162ef286b5cb2a3184cea26bf7efa026f85ddf1ee21c2ebb777",
+          "sf2_prototype_address": "0x800F1170", "sf2_prototype_sha256": "24763956f2b68564ab16e364bee36f2ec09b3b5cb3c7548b1b286b8340e791bb",
+          "sf2_january_prototype_address": "0x800F54C8", "sf2_january_prototype_sha256": "533cdec38704579be9220c212eb79c05ec409d27a9851b69ab3109266147d6a6",
+          "data_low_offsets": ["0x1C", "0x80", "0xB0", "0xE8", "0xF4", "0x124"], "data_high_offsets": ["0x18", "0x7C", "0xAC", "0xE4", "0xF0", "0x120"],
+          "call_offsets": ["0x3C", "0x54", "0xB8", "0x10C", "0x118", "0x138", "0x144", "0x150", "0x168", "0x170"],
+          "internal_jumps": {"0xA4": "0xE4", "0xC4": "0x7C", "0xD0": "0xF0", "0xDC": "0xF0"},
+          "c_credit": false,
+          "retail_state_base": "0x8011FC1C", "retail_flags_word": "0x8011FB80",
+          "data_relationships": "Low80/E8/F4 resolve statebase, low1C=base+24, lowB0=base+28; Sync low1C=base+1C. All are hex offsets. Companion LUI opcode/register pairing checked. No original data type/allocation inferred.",
+          "regional": {
+            "august": {"address": "0x800FC194", "sha256": "b960ce3418c9655a202e06239fc482e008fe0f51e70685f56ace8a6e3d2c26ca", "state_base": "0x80121D84", "flags_word": "0x80121CC8"},
+            "october": {"address": "0x800FA55C", "sha256": "3799681bfd717cf89c84b893c23fedd8f79dc128c4f0d9e99dc4eddc2f597dbd", "state_base": "0x8011FD5C", "flags_word": "0x8011FCA0"},
+            "demo_ntsc": {"address": "0x800FAD7C", "sha256": "11cf1777dd51df6faa8d4d591ce3cefb5d522a77266895e1be3e2f01e4358302", "state_base": "0x801206D4", "flags_word": "0x80120638"},
+            "demo_pal_s": {"address": "0x800F9178", "sha256": "0518100d6e30c0a5f4478da50f41363ceedf19771941c656549ca8cf8a0fe78d", "state_base": "0x8011E5A4", "flags_word": "0x8011E4E8"}
+          }
+        },
+        "CdReadSync": {
+          "address": "0x800FA4D4", "validated_size": 260, "target_sha256": "abff952770d9eb63125ad1a77e33448d2ba7705d60a908fe90528a6b4dbd72e4",
+          "sf2_prototype_address": "0x800F130C", "sf2_prototype_sha256": "c3d2cf3562886e76b5633b542680f57387854b28e022f0e3e337ad66f5d35441",
+          "sf2_january_prototype_address": "0x800F5664", "sf2_january_prototype_sha256": "dd421f8e5d524c898691e66132aca81ab453d2c65929ae67d72c0878603ceb47",
+          "data_low_offsets": ["0x1C"], "data_high_offsets": ["0x18"], "call_offsets": ["0x30", "0x60", "0x80", "0xC0"], "internal_jumps": {"0x8C": "0x98"}, "c_credit": false,
+          "regional": {
+            "august": {"address": "0x800FC330", "sha256": "4d251c3b5ec413c6d85a42966cc5768bdb09330f7cd27fb09398b1a688a1dd88"},
+            "october": {"address": "0x800FA6F8", "sha256": "5e6eb1db0ca9e6c77580690b66c9f681dea61d18c5e6c25fb83d82c7d4188e9f"},
+            "demo_ntsc": {"address": "0x800FAF18", "sha256": "06107c0dbc49eb6d9eb518963b80adccc35622c1b8b9bb5bf1f5ef84110885ce"},
+            "demo_pal_s": {"address": "0x800F9314", "sha256": "c7983fba6878682541737d94a8edf131e6969d353699eb6584645be9d9137ae0"}
+          }
+        }
+      },
+      "callee_credit_scope": "All three newly bound external248/412/260B helpers remain uncredited C, including nested targets. Existing CD converters, error dispatcher and CdControl binding reused without additional credit. Pause only96B entry-prefix identification of mapped336B original; full returned status observed, not a full callee match.",
+      "sf3_august_address": "0x80027794", "sf3_august_sha256": "488eb4c530845200f76cb86d7bbbe10fdfd23563fc6f3b7ff4707ff0c2ef1acc",
+      "sf3_october_address": "0x80026D38", "sf3_october_sha256": "937677c4db9301efa527e7016a1e371a6907ab8463c52fa45f2d286ccceb5865",
+      "sf3_demo_ntsc_address": "0x8002701C", "sf3_demo_ntsc_sha256": "fd33539ba8821f23546e4a0458f3cf31f0aa77d308ef2892e60a4cca781a6a68",
+      "sf3_demo_pal_s_address": "0x8002669C", "sf3_demo_pal_s_sha256": "441cbce59b8d8300e8723bd2b42f80502895103ca78841d542fa64e1228f3b9f",
+      "regional_linker_symbols": {
+        "august": {"_gp": "0x80123A80", "sf3_is_streaming": "0x80123CC4", "EGSFileStreamPause": "0x80027CD4", "CdControl": "0x800FA860", "CdRead": "0x800FC194", "CdReadSync": "0x800FC330", "CdPosToInt": "0x800FCF98", "CdIntToPos": "0x800FCE94", "fileCallErrorCallback": "0x80027A2C"},
+        "october": {"_gp": "0x80121A58", "sf3_is_streaming": "0x80121C60", "EGSFileStreamPause": "0x80027234", "CdControl": "0x800F8C68", "CdRead": "0x800FA55C", "CdReadSync": "0x800FA6F8", "CdPosToInt": "0x800FB360", "CdIntToPos": "0x800FB25C", "fileCallErrorCallback": "0x80026FD0"},
+        "demo_ntsc": {"_gp": "0x801223F0", "sf3_is_streaming": "0x80122630", "EGSFileStreamPause": "0x8002755C", "CdControl": "0x800F9424", "CdRead": "0x800FAD7C", "CdReadSync": "0x800FAF18", "CdPosToInt": "0x800FBB80", "CdIntToPos": "0x800FBA7C", "fileCallErrorCallback": "0x800272B4"},
+        "demo_pal_s": {"_gp": "0x801202A0", "sf3_is_streaming": "0x801204A8", "EGSFileStreamPause": "0x80026B98", "CdControl": "0x800F7724", "CdRead": "0x800F9178", "CdReadSync": "0x800F9314", "CdPosToInt": "0x800F9F7C", "CdIntToPos": "0x800F9E78", "fileCallErrorCallback": "0x80026934"}
+      }
+    },
+    {
       "name": "EGSHogGetBlock", "source_path": "src/recovered/hog_blocks.c",
       "source_project": "sf3_reconstruction_from_sf2_map",
       "address": "0x800276D4", "size": 112,
@@ -146,7 +245,7 @@
       "sf2_january_prototype_sha256": "d26ba98bbe8c212fbf6a457fa861d143eac9e645fa369e2fae4e008dc97415a4",
       "compiler": "gcc-2.7.2-psx", "assembler_flags": ["--dont-force-G0"],
       "linker_symbols": {"_gp": "0x80121938", "sf3_is_streaming": "0x80121B3C", "EGSFileStreamPause": "0x80027178", "fileSetCdLocation": "0x80026A04"},
-      "behavior_notes": "Null file=>1, negative signed kind+8=>4. Exact byteflag1 pauses0 WITHOUT Close's stream-handle identity test. Copy four alignment-one bytes0..3 to12..15 (ULW/USW), reset word+16 from size+4, return actual retry helper status. SfCdLocation byte[4] is minimum aligned-one view, not original complete type. Natural C, no asm/constraints.",
+      "behavior_notes": "Null file=>1, negative signed slot word+8=>4 (CD Open initializes this word as last sector, not a recovered kind enum). Exact byteflag1 pauses0 WITHOUT Close's stream-handle identity test. Copy four alignment-one bytes0..3 to12..15 (ULW/USW), reset word+16 from size+4, return actual retry helper status. SfCdLocation byte[4] is minimum aligned-one view, not original complete type. Natural C, no asm/constraints.",
       "entry_evidence": {"unique_complete_body_all_five_builds": true, "both_original_mapped_sizes": 132, "retail_direct_callers": ["0x800274D4"], "next_known_entry": "EGSFileClose at own+132 in every build", "call_offsets": ["0x44", "0x68"], "data_offset": "0x34", "internal_jumps": {"0x14": "0x70", "0x2C": "0x70"}},
       "callee_evidence": "Pause references independently grounded EGSFileClose entry-prefix proof (96B of originalmapped336B, no full-equivalence/Ccredit). fileSetCdLocation is separately C-verified/counting once in this batch.",
       "sf3_august_address": "0x80027928", "sf3_august_sha256": "784a1c3a328bb6a6a5e065eb016200fe142b3c94e61af8d408a77e8679d83d3d",

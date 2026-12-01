@@ -132,10 +132,21 @@ typedef struct SfCdLocation {
     uint8_t byte[4];
 } SfCdLocation;
 
+typedef struct SfCdFileInfo {
+    SfCdLocation location;
+    uint32_t size;
+    uint8_t unknown_08[16];
+} SfCdFileInfo;
+
 int32_t fileSetCdLocation(SfFileSlot *file);
 int32_t EGSFileRewind(SfFileSlot *file);
 void fileCallErrorCallback(int32_t error);
 int32_t CdControl(uint8_t command, const SfCdLocation *parameters, uint8_t *result);
+int32_t CdRead(int32_t sectors, void *buffer, int32_t mode);
+int32_t CdReadSync(int32_t mode, uint8_t *result);
+int32_t EGSFileOpen(const char *name, SfAddress *file);
+int32_t EGSFileRead(SfFileSlot *file, void *buffer, uint32_t size, uint32_t *read);
+SfCdFileInfo *EGSFileSearchCD(SfCdFileInfo *entry, const char *name);
 
 uint32_t EGSMath_VectorGetModulusAndNormalize(const SfOffset4 *vector,
                                              uint32_t *normal);
