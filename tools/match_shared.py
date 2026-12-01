@@ -8,6 +8,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 from collections import defaultdict
@@ -59,6 +60,27 @@ def run_checked(args, **kwargs):
     subprocess.run(args, cwd=ROOT, check=True, **kwargs)
 
 
+def linker_script(address, function_names, symbols):
+    if not isinstance(symbols, dict):
+        raise ValueError("Linker symbols must map names to PS1 addresses")
+    assignments = []
+    for symbol, value in symbols.items():
+        if (not isinstance(symbol, str)
+                or not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", symbol)
+                or symbol in function_names):
+            raise ValueError(f"Invalid external linker symbol: {symbol}")
+        if (not isinstance(value, str)
+                or not re.fullmatch(r"0x[0-9a-fA-F]{8}", value)
+                or not 0x80010000 <= int(value, 16) < 0x80200000
+                or int(value, 16) % 4):
+            raise ValueError(f"Invalid external PS1 address: {symbol}")
+        assignments.append(f"{symbol} = {value};\n")
+    return ("".join(assignments)
+            + f"SECTIONS {{ .text 0x{address:08X} : SUBALIGN(4) {{ *(.text) }} "
+            "/DISCARD/ : { *(.reginfo) *(.MIPS.abiflags) *(.pdr) "
+            "*(.comment) *(.gnu.attributes) } }\n")
+
+
 def compile_worker(manifest):
     grouped = defaultdict(list)
     for item in manifest["functions"]:
@@ -76,9 +98,13 @@ def compile_worker(manifest):
         stem = Path(source_path).stem
         compiler = items[0].get("compiler", manifest["compiler"])
         assembler_flags = items[0].get("assembler_flags", [])
+        linker_symbols = items[0].get("linker_symbols", {})
         if any(item.get("compiler", manifest["compiler"]) != compiler
-               or item.get("assembler_flags", []) != assembler_flags for item in items):
-            raise ValueError(f"Mixed compiler settings in {source_path}")
+               or item.get("assembler_flags", []) != assembler_flags
+               or item.get("linker_symbols", {}) != linker_symbols for item in items):
+            raise ValueError(f"Mixed compiler/linker settings in {source_path}")
+        script_content = linker_script(base, {item["name"] for item in items},
+                                       linker_symbols)
         folder = BUILD / stem
         folder.mkdir(parents=True, exist_ok=True)
         pp, asm, obj, elf, script = [folder / f"module.{suffix}"
@@ -95,11 +121,7 @@ def compile_worker(manifest):
                          "--run-assembler", *assembler_flags,
                          "-o", obj.relative_to(ROOT).as_posix()],
                         stdin=input_file)
-        script.write_text(
-            f"SECTIONS {{ .text 0x{base:08X} : SUBALIGN(4) {{ *(.text) }} "
-            "/DISCARD/ : { *(.reginfo) *(.MIPS.abiflags) *(.pdr) "
-            "*(.comment) *(.gnu.attributes) } }\n", encoding="ascii"
-        )
+        script.write_text(script_content, encoding="ascii")
         run_checked(["mipsel-linux-gnu-ld", "-T", script.relative_to(ROOT).as_posix(),
                      "-e", items[0]["name"], "-o", elf.relative_to(ROOT).as_posix(),
                      obj.relative_to(ROOT).as_posix()])

@@ -4,8 +4,8 @@
 
 Early research toward a Syphon Filter 3 PlayStation decompilation. This
 repository records disc triage and uses the existing Syphon Filter 1 and 2
-research to identify Syphon Filter 3 code. Seventy-one reconstructed C
-routines compile to **5,644 exact bytes** in the USA retail executable. This is
+research to identify Syphon Filter 3 code. Seventy-four reconstructed C
+routines compile to **5,944 exact bytes** in the USA retail executable. This is
 an incremental matching build, not a bootable game or a completion percentage.
 
 ## Initial findings
@@ -26,7 +26,7 @@ The [demo investigation](docs/DEMOS.md) covers the two supplied playable demos.
 
 ## First matching C
 
-The [shared-code report](docs/SHARED_CODE.md) lists seventy-one routines, addresses,
+The [shared-code report](docs/SHARED_CODE.md) lists seventy-four routines, addresses,
 source provenance, and byte-match evidence across SF1, SF2, and SF3. The
 recovered C is under `src/recovered/`, with bounded structure views under
 `include/sf3/`. Function names come from the earlier prototype maps; local
@@ -40,7 +40,7 @@ python tools/match_shared.py --verify --target-exe analysis/retail/extracted/SCU
 ```
 
 Without a local game executable, `python tools/match_shared.py --verify`
-rebuilds and checks all seventy-one functions against the committed retail code hashes.
+rebuilds and checks all seventy-four functions against the committed retail code hashes.
 Toolchain downloads and build output stay under ignored `local/`.
 
 ## ByteMatch tracker
@@ -48,7 +48,7 @@ Toolchain downloads and build output stay under ignored `local/`.
 The registered [ByteMatch project](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project)
 tracks the USA retail executable's main code as `SCUS_946.40_MAIN`.
 [The tracker setup](docs/BYTEMATCH.md) documents the code boundary and CI
-report. The current report counts 5,592 exact C bytes across seventy functions
+report. The current report counts 5,892 exact C bytes across seventy-three functions
 in the 1,029,392-byte core range. One other matched routine is in an overlay
 outside this version. Other prototype byte similarities remain research leads.
 
@@ -77,7 +77,7 @@ The disc inspection tool is carried over from the sibling SF1 research project.
 The ByteMatch report gate is adapted from the sibling SF2 project. The code
 comparison tool and initial report are specific to the SF3 start. The first
 nine C bodies and PS1 build support are adapted from the current SF1 decomp,
-twenty-eight more bodies from SF2, and thirty-four were reconstructed here using the SF2
+thirty-one more bodies from SF2, and thirty-four were reconstructed here using the SF2
 prototype map. The sibling source commits are recorded in
 `config/shared_functions.json`.
 
@@ -87,3 +87,5 @@ Disc images, game executables, assets, original maps, and generated analysis
 stay local. The root `.gitignore` permits only authored source, configuration,
 documentation, tests, and tools.
 Do not force-add game data.
+Confirmed source-only matching rounds are synchronized to remote `main`, not
+left on separate published work branches.

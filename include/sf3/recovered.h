@@ -39,6 +39,13 @@ void iGameCameraScriptedCamCollapsePathToSinglePoint(uint8_t *path,
 void iTextAnimateStringOff(uint8_t *node);
 void iTextGetWindowOffsets(const uint8_t *window, uint16_t *x,
                            uint16_t *y);
+int32_t GTEMath_VectorNormal(const uint32_t *input, uint32_t *output);
+int32_t NPCDeltaToPathPoint(const uint8_t *path, const uint8_t *object,
+                            uint32_t index, uint32_t *output);
+int32_t NPCPathDeltaToAction(uint32_t unused, const uint8_t *object,
+                             const uint32_t *target, uint32_t *output);
+void iMovementGobjUpdateMovement(uint8_t *object, uint8_t translate,
+                                  uint8_t rotate);
 
 typedef struct SfOffset4 {
     uint32_t word[4];
