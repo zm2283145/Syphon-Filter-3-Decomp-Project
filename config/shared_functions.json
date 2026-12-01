@@ -52,6 +52,49 @@
   },
   "functions": [
     {
+      "name": "iCollisionAugmentBox",
+      "source_path": "src/recovered/collision_augment_box.c",
+      "source_project": "sf2",
+      "source_commit": "0ce35148067d71a3e2e3ea7fd1e95ae6853ca2d2",
+      "address": "0x800B7190",
+      "size": 160,
+      "target_sha256": "9a60ba4feab831779feb6b77272ce8991f85fb9e99e428192f787b5fc1074b24",
+      "sf2_retail_address": "0x800B3F60",
+      "sf2_prototype_address": "0x800AEB64",
+      "sf2_january_prototype_address": "0x800B23DC",
+      "entry_evidence": {
+        "retail_direct_callers": ["0x800BA2B4"],
+        "following_matched_function": "iFaceCollisionClearOutTempProximityBits"
+      },
+      "sf3_august_address": "0x800B8DEC",
+      "sf3_october_address": "0x800B7278",
+      "sf3_demo_ntsc_address": "0x800B7BA0",
+      "sf3_demo_pal_s_address": "0x800B5EC4"
+    },
+    {
+      "name": "CollisionClearFakeFaces",
+      "source_path": "src/recovered/collision_fake_faces.c",
+      "source_project": "sf3_adaptation_from_sf2",
+      "source_commit": "0ce35148067d71a3e2e3ea7fd1e95ae6853ca2d2",
+      "compiler": "gcc-2.7.2-psx",
+      "address": "0x800BBDF8",
+      "size": 152,
+      "target_sha256": "873d3ca6919467be0af5af097199966d23e2cd4c87f9fd513bb954a018f810af",
+      "sf2_retail_address": "0x800B8E8C",
+      "sf2_prototype_address": "0x800B34C0",
+      "sf2_prototype_interval_size": 148,
+      "sf2_january_prototype_address": "0x800B6FE4",
+      "sf2_january_prototype_sha256": "58e2cd555cfc82bd2fe58349f681c95a0c2fc72275e93484774fd0ddc8949270",
+      "layout_notes": "The storage pointer is at owner+0x120 in SF3, not SF2 retail/January's +0x108. The disc4 named interval is only 148 bytes and is not a full-body match.",
+      "entry_evidence": {
+        "retail_direct_callers": ["0x800AC66C"]
+      },
+      "sf3_august_address": "0x800BDA54",
+      "sf3_october_address": "0x800BBEE0",
+      "sf3_demo_ntsc_address": "0x800BC808",
+      "sf3_demo_pal_s_address": "0x800BAB2C"
+    },
+    {
       "name": "SniperModeHasCursor",
       "source_path": "src/recovered/sniper_zoom_scope.c",
       "source_project": "sf3_adaptation_from_sf2",
