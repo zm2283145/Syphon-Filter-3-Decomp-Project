@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **141 exact shared functions, 11,492 code bytes**:
-seventeen source adaptations from SF1, seventy-two from SF2, and fifty-two new C reconstructions
+The SF3 retail build now has **142 exact shared functions, 11,656 code bytes**:
+seventeen source adaptations from SF1, seventy-three from SF2, and fifty-two new C reconstructions
 guided by the SF2 prototype map. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -346,7 +346,23 @@ compile exactly in all five builds with their actual GP/cursor bindings.
 Although SetHeap and the preceding release Free have identical bodies,
 their different mapped entries and separate actual callers establish
 both identities. Larger August/NTSC Free variants are not reclassified.
-No following ListInit body or peer neighborhood length is credited.
+That accessor transfer does not itself credit the following ListInit body
+or adopt the peer neighborhood length.
+
+Commit `329484b0b5a63eca602154babcb03f4b7d508fc4` supplies the natural
+`EGSListInit` form and its matching PSX compiler profile. Initial independent
+SF3 trials under CDK produced a shorter pointer-induction loop, not a match.
+The pinned form with an empty final memory barrier matches SF3 after two
+independently observed changes: 910 nodes rather than 880, and value marker
+`0xbadbadff` rather than zero. This is a 164-byte variant, not SF2's 156.
+The code clears only the halfword count, links the fixed 12-byte nodes
+in both directions with null endpoints, writes each marker, then sets the
+head word. Conditional indexing never forms a preceding out-of-array pointer.
+The existing bounded node's offset 4 is the previous link for this pool.
+All five full bodies are unique and independently C-exact with actual
+pool/cache/count/GP bindings and both relocated internal jumps.
+The minimum observed pool is 10,920 bytes; no pool contents, original
+allocation declaration, dynamic allocation or extra callee C are inferred.
 
 | Name | SF2 retail | SF2 mapped prototype | SF3 retail | Exact bytes |
 | --- | --- | --- | --- | ---: |
@@ -422,8 +438,9 @@ No following ListInit body or peer neighborhood length is credited.
 | `JoystickGobjIsInFastWalkBack` (adapted) | `0x800503B4` | `0x8004E2C4` | `0x80051914` | 148 |
 | `EGSMemSetHeap` | `0x80025B48` | `0x8002561C` | `0x800262EC` | 12 |
 | `EGSMemGetHeap` | `0x80025B54` | `0x80025628` | `0x800262F8` | 12 |
-| **SF2-sourced subtotal** | | | | **6,872** |
-| **Subtotal from sibling C** | | | | **7,856** |
+| `EGSListInit` (adapted) | `0x80025B60` | `0x80025634` | `0x80026304` | 164 |
+| **SF2-sourced subtotal** | | | | **7,036** |
+| **Subtotal from sibling C** | | | | **8,020** |
 
 The SF2 prototype map names fifty-two further routines. Thirty-nine have
 complete instruction sequences shared with all five supplied SF3 builds;
@@ -495,7 +512,7 @@ the SF3 code returns the matching node address.
 | `snd_SetGlobalExcite` | `0x800F2DBC` | `0x800FE844` | 40 |
 | `snd_GetGlobalExcite` | `0x800F2DE4` | `0x800FE86C` | 12 |
 | **SF3 map-guided subtotal** | | | **3,636** |
-| **Grand total** | | | **11,492** |
+| **Grand total** | | | **11,656** |
 
 `SYSGameInit` is a full 24-byte SF3 entry, rather than the named SF2
 prototype's 16 bytes. The startup call at `0x8002B078` targets its first
@@ -628,6 +645,8 @@ FastWalkBack also needs its actual actor-word and FullRetreat call bindings.
 The sound excite pair likewise has independently verified GP-word bindings,
 not raw-identical bytes across all five builds.
 The two heap accessors also require their actual per-build GP/cursor bindings.
+The list initializer has actual per-build pool/count/cache and jump bindings,
+while retaining the independently verified SF3 node count and marker.
 The three movement routines copy four-word blocks and update observed fields
 through byte offset `0x7c`. These accesses bound the current structure view;
 they do not establish the original type or every field meaning.
@@ -664,7 +683,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 141 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 142 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -684,7 +703,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 11,492 exact bytes, 11,440 lie in the main code scope
+module ownership. Of the 11,656 exact bytes, 11,604 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

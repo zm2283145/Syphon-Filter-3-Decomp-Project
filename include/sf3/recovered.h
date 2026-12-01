@@ -309,6 +309,7 @@ void BFSet(uint32_t *destination, const uint32_t *source, int32_t bit);
 uint32_t BFCompNZ(const uint32_t *left, const uint32_t *right, int32_t bit);
 uint32_t BFCompEQ(const uint32_t *left, const uint32_t *right, int32_t bit);
 uint32_t AddFaceToFaceList(uint8_t *object, uint32_t *node);
+void EGSListInit(void);
 SfAddress EGSListFind(const SfAddress *head, const SfListNode *wanted_node,
                       uint32_t value);
 uint32_t GameCameraCurrentModeGetDefaultDistance(const uint8_t *camera,
