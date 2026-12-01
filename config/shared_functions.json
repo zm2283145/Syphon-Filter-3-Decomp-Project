@@ -52,6 +52,48 @@
   },
   "functions": [
     {
+      "name": "EGSMath_VectorGetModulusAndNormalize",
+      "source_path": "src/recovered/vector_modulus_normalize.c",
+      "source_project": "sf2",
+      "source_commit": "b48795b378cc7259689b5299a76729598f13b3ae",
+      "source_file": "src/recovered/core_round38.c",
+      "address": "0x8002311C",
+      "size": 160,
+      "target_sha256": "03ffe2c892a38ce045e8078b88527f5346dba6ac1063fdcb04fcbdf071574676",
+      "sf2_retail_address": "0x80022978",
+      "sf2_prototype_address": "0x800223B0",
+      "sf2_january_prototype_address": "0x800226C0",
+      "linker_symbols": {"GTEMath_VectorNormal": "0x80010B14", "EGSMathFIXMul": "0x80010654"},
+      "behavior_notes": "Copy four input words before normalization, then three toward-zero fixed multiplies, wrapped dot sum, observed stack spill and signed-positive clamp (otherwise zero). Volatile dot retains the actual otherwise-unused spill, not a proven original volatile declaration. Both external callees are bound, not reconstructed or counted.",
+      "external_normal_provenance": {
+        "address": "0x80010B14",
+        "mapped_body_size": 304,
+        "different_instruction_offset_from_january": "0xE4",
+        "difference": "Only signed LO16 of LH into _nrm_dat differs. Callee bodies are not raw-identical.",
+        "january_table_symbol": "_nrm_dat",
+        "january_table_address": "0x800BC288",
+        "observed_table_size": 384,
+        "table_sha256": "98417c6f4c8ee55f2586ead71b0c67586f64ba0b3018fd8ee69e5861ac8c07ca",
+        "regional_table_addresses": {
+          "retail": "0x800C1184",
+          "august": "0x800C2DE0",
+          "october": "0x800C126C",
+          "demo_ntsc": "0x800C1B94",
+          "demo_pal_s": "0x800BFEB8"
+        }
+      },
+      "entry_evidence": {
+        "unique_full_body_in_all_five_builds": true,
+        "retail_direct_callers": ["0x8006A548", "0x800C1640", "0x800C38A0", "0x800C3930", "0x800C3ECC"],
+        "inspected_caller": "0x8006A548",
+        "preceding_verified_function": "EGSMath_VectorINTtoFIX"
+      },
+      "sf3_august_address": "0x8002391C",
+      "sf3_october_address": "0x800231D8",
+      "sf3_demo_ntsc_address": "0x800231A4",
+      "sf3_demo_pal_s_address": "0x80022B3C"
+    },
+    {
       "name": "EGSGeometry_VectorProjectOnPlane",
       "source_path": "src/recovered/vector_project_plane.c",
       "source_project": "sf2",

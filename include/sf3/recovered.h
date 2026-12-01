@@ -104,6 +104,9 @@ typedef struct SfOffset4 {
     uint32_t word[4];
 } SfOffset4;
 
+uint32_t EGSMath_VectorGetModulusAndNormalize(const SfOffset4 *vector,
+                                             uint32_t *normal);
+
 typedef struct SfAnim {
     uint8_t unknown_00[0x0c];
     SfAddress frame;
