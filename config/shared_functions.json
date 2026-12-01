@@ -52,6 +52,127 @@
   },
   "functions": [
     {
+      "name": "ParticleInitAngle",
+      "address": "0x8006F930",
+      "size": 20,
+      "target_sha256": "7645c1fd5c3897ceee8344967dd3041f88ba86e862d42818031fd7eb1f9cc58a",
+      "source_path": "src/recovered/particle_init_angle.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "sf3_particle_angle": "0x801224D4"
+      },
+      "source_project": "sf3_reconstruction_from_sf2_map",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "sf3_particle_angle": "0x80124668"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "sf3_particle_angle": "0x801225FC"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "sf3_particle_angle": "0x80122FE4"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "sf3_particle_angle": "0x80120E3C"
+        }
+      },
+      "prototype_c_verified": true,
+      "sf3_august_address": "0x80070DDC",
+      "sf3_august_sha256": "192a65d45319a34a812040042a15b618f0656ee4fcdc4d9f903059ca1d83cccd",
+      "sf3_october_address": "0x8006FA18",
+      "sf3_october_sha256": "32116e69cdfb3b8ccc649cb715b4fb3676582d9b5f4806ec56860a7c7e2e56a0",
+      "sf3_demo_ntsc_address": "0x80070494",
+      "sf3_demo_ntsc_sha256": "0748b00d4d03ad75ac163f35393c8e8b0103b6d835376b10423e3b267948d75c",
+      "sf3_demo_pal_s_address": "0x8006F19C",
+      "sf3_demo_pal_s_sha256": "7645c1fd5c3897ceee8344967dd3041f88ba86e862d42818031fd7eb1f9cc58a",
+      "sf2_prototype_address": "0x8006A4A0",
+      "sf2_prototype_size": 20,
+      "sf2_prototype_sha256": "a80925553d0867b553f13ffe7e0d691fef941d3ea7e323cd4e41764224972d98",
+      "sf2_january_prototype_address": "0x8006C8E4",
+      "sf2_january_prototype_size": 20,
+      "sf2_january_prototype_sha256": "08687503b4c8bfa065350758c093729de69777bf1e51e3981680cce5fa5db3c1",
+      "source_provenance": "OWNreconstructionfrombothcompleteoriginalMAP/EXEintervalsandactualSF3instructions; no peerCimport. ExactdefinitionsearchONLYpinnedpublicSF1f6cc/SF22fesrcfoundNOdefinitions. TwoFIRSTnaturalPSX/G8/dont-force-G0wholemodules/all10actualC+4wholeoriginalsEXACT/noasmconstraints/barrier/dummy/rodata-policychange. Priorcomplete44/136neighboridentitiescorroborateentries; existingNoIR24/Reg12countONCE.",
+      "behavior_notes": "StoreLOW16arg0at+0,LOW16arg1at+2,FULL32arg2at+4. Minimum8BSDAexternview/nooriginalstruct/fullobject/allocation/signedness/angleunits/thirdwordmeaningclaim. No scalarclamp,floatconversion,storewidthnormalization orneighborCcredit.",
+      "entry_evidence": {
+        "complete_44_neighbor_ends_at_known_no_ir24": true,
+        "three_actual_store_registers": "SHa0/SHa1/SWa2",
+        "minimum_external_view_bytes": 8,
+        "all_actual_fields_offsets": [
+          0,
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "name": "EGSDisplayRequestAnimateHMD",
+      "address": "0x8001AAA8",
+      "size": 124,
+      "target_sha256": "f6cc845c9fc8a449322f1d65bd393cee176d6ce1ef78ebc5abe29a1983a3d1f3",
+      "source_path": "src/recovered/display_request_animate_hmd.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "EGSDisplayAnimateHMD": "0x8001AB24"
+      },
+      "source_project": "sf3_reconstruction_from_sf2_map",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "EGSDisplayAnimateHMD": "0x8001AE80"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "EGSDisplayAnimateHMD": "0x8001AB5C"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "EGSDisplayAnimateHMD": "0x8001ABEC"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "EGSDisplayAnimateHMD": "0x8001A920"
+        }
+      },
+      "prototype_c_verified": true,
+      "sf3_august_address": "0x8001AE04",
+      "sf3_august_sha256": "0a85a02e724090c93ba3b41de16ceecfb01fc65fee2d441444c97455baf270a0",
+      "sf3_october_address": "0x8001AAE0",
+      "sf3_october_sha256": "1a634a4531805ec784d9676a9dcb6aaa08dfd8cae41949b0a1aeea0662f33f88",
+      "sf3_demo_ntsc_address": "0x8001AB70",
+      "sf3_demo_ntsc_sha256": "5c1d8b8323e38f41becf0d3fd338779fc95a9df47baadfb3d036ae096cba7c5a",
+      "sf3_demo_pal_s_address": "0x8001A8A4",
+      "sf3_demo_pal_s_sha256": "a39ff4910de78ab541b5672cf3cd712e648dcdd838526f741e9699d0ded4bef6",
+      "sf2_prototype_address": "0x8001A0C0",
+      "sf2_prototype_size": 124,
+      "sf2_prototype_sha256": "df1afa6420358b9ec982826f62d1aacaa5376046e674cb4eee71bb8fe66a25be",
+      "sf2_january_prototype_address": "0x8001A284",
+      "sf2_january_prototype_size": 124,
+      "sf2_january_prototype_sha256": "aa6b98a8c489db9548b6b395426eae6777284c9c4bb22c39e7707a6ae20de096",
+      "source_provenance": "OWNreconstructionfrombothcompleteoriginalMAP/EXEintervalsandactualSF3instructions; no peerCimport. ExactdefinitionsearchONLYpinnedpublicSF1f6cc/SF22fesrcfoundNOdefinitions. TwoFIRSTnaturalPSX/G8/dont-force-G0wholemodules/all10actualC+4wholeoriginalsEXACT/noasmconstraints/barrier/dummy/rodata-policychange. Priorcomplete44/136neighboridentitiescorroborateentries; existingNoIR24/Reg12countONCE.",
+      "behavior_notes": "ALWAYSLWroot+10guestpointerthenlinked+28FULLflagsBEFOREguards;CACHEflags. Requireflags00400000,root+18FULLnonnull,root+24FULLnonnull,rootBYTE08bit08CLEAR,THENcachedflags02000000CLEAR;callactualfollowingEGSDisplayAnimateHMDwithobservedrootA0. No root/childnullguard,typecheck,additionalABIclaim orflagsreload. Minimumroot40B/state44BONLY; notoriginalobject/storage declarations.",
+      "entry_evidence": {
+        "complete_136_neighbor_starts_known_reg12": true,
+        "observed_minimum_root_bytes": 40,
+        "observed_minimum_state_bytes": 44,
+        "root_argument_a0_preserved": true,
+        "real_jal_offset": "0x64",
+        "callee_is_next_entry_at_parent_plus_124": true,
+        "callee_scope": "actualgenuineedge/minimumobservedrootABIonly/noAnimateHMDCorfullsignatureclaim"
+      }
+    },
+    {
       "name": "StallOverlayCallback",
       "address": "0x8002C1C4",
       "size": 16,

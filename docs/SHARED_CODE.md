@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **217 exact C functions, 22,176 code bytes**:
-19 source adaptations from SF1, 135 from SF2, and 63 independently reconstructed
+The SF3 retail build now has **219 exact C functions, 22,320 code bytes**:
+19 source adaptations from SF1, 135 from SF2, and 65 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -1065,8 +1065,27 @@ the SF3 code returns the matching node address.
 | `EGSDisplayRegisterInfraredModel` | `0x8001A0B4` | `0x8001AA9C` | 12 |
 | `ParticleInitLifeColorNoInfrared` | `0x8006A4B4` | `0x8006F944` | 24 |
 | `EGSDisplayPacketAreaFree` (adapted) | `0x800158A4` (80-byte reference) | `0x80015D50` | 108 |
-| **SF3 map-guided/native subtotal** | | | **4,716** |
-| **Grand total** | | | **22,176** |
+| `ParticleInitAngle` | `0x8006A4A0` | `0x8006F930` | 20 |
+| `EGSDisplayRequestAnimateHMD` | `0x8001A0C0` | `0x8001AAA8` | 124 |
+| **SF3 map-guided/native subtotal** | | | **4,860** |
+| **Grand total** | | | **22,320** |
+
+Two more **own reconstructions** complete the previously corroborated
+Angle20/NoIR24 and Reg12/Request124 neighbor groups. The already credited
+24/12-byte neighbors are unchanged and counted once. Both new complete
+modules independently match all five SF3 builds and both named originals
+with their first natural PSX C forms, without assembly or register constraints.
+
+Angle20 stores the low 16 bits of its first two full-word inputs and all
+32 bits of the third in an eight-byte external view. That is a minimum view,
+not an original storage declaration, signedness, angle-unit or array claim.
+Request124 unconditionally reads the root's `+16` guest pointer and caches
+the linked word at `+40`. It requires cached bit `0x00400000`, nonzero full
+root words `+24/+36`, clear mask `0x08` in root byte `+8`, and clear cached bit
+`0x02000000`, in that order, before invoking the real following AnimateHMD
+callee with the observed root argument. There is no new root/child null
+guard or post-check flags reload. The 40/44-byte views express only observed
+accesses; no full object layout, additional callee ABI or AnimateHMD C is claimed.
 
 Four infrared-related routines are **own reconstructions**, not sibling C
 imports. Each complete module independently matches all five actual builds.
@@ -1356,7 +1375,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 217 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 219 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -1391,7 +1410,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 22,176 exact bytes, 22,124 lie in the main code scope
+module ownership. Of the 22,320 exact bytes, 22,268 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

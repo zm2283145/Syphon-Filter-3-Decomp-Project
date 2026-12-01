@@ -471,6 +471,26 @@ extern uint32_t sf3_infrared_active, sf3_infrared_model;
 void ParticleInitLifeColorNoInfrared(uint32_t life, uint32_t color);
 extern uint32_t sf3_particle_life_color_word0, sf3_particle_life_color_word1;
 extern uint32_t sf3_particle_life_color_word2, sf3_particle_life_color_word3;
+typedef struct SfParticleAngleView {
+    uint16_t half_00, half_02;
+    uint32_t word_04;
+} SfParticleAngleView;
+extern SfParticleAngleView sf3_particle_angle;
+void ParticleInitAngle(uint32_t first, uint32_t second, uint32_t third);
+typedef struct SfHmdRequestStateView {
+    uint8_t unknown_00[40];
+    uint32_t flags_28;
+} SfHmdRequestStateView;
+typedef struct SfHmdRequestView {
+    uint8_t unknown_00[8], flags_08, unknown_09[7];
+    SfAddress state_10;
+    uint32_t unknown_14;
+    SfAddress pointer_18;
+    uint32_t unknown_1c[2];
+    SfAddress pointer_24;
+} SfHmdRequestView;
+void EGSDisplayRequestAnimateHMD(SfHmdRequestView *display);
+void EGSDisplayAnimateHMD(SfHmdRequestView *display);
 void EGSDisplayPacketAreaFree(void);
 extern uint32_t sf3_packet_area_word0, sf3_packet_area_word1;
 extern uint32_t sf3_packet_area_reserved, sf3_packet_area_base;
