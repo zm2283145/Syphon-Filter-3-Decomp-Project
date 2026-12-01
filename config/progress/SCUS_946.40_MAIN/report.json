@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 1.1090041,
+    "fuzzy_match_percent": 1.1113356,
     "total_code": "1029392",
-    "matched_code": "11416",
-    "matched_code_percent": 1.1090041,
+    "matched_code": "11440",
+    "matched_code_percent": 1.1113356,
     "matched_data_percent": 100.0,
     "total_functions": 1935,
-    "matched_functions": 138,
-    "matched_functions_percent": 7.131783,
+    "matched_functions": 140,
+    "matched_functions_percent": 7.2351418,
     "complete_data_percent": 100.0,
-    "total_units": 232
+    "total_units": 234
   },
   "units": [
     {
@@ -3075,39 +3075,99 @@
       }
     },
     {
-      "name": "core/unrecovered_800262EC",
+      "name": "core/EGSMemSetHeap",
       "measures": {
-        "total_code": "188",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "12",
+        "matched_code": "12",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 3,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "188",
+          "size": "12",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_800262EC",
+          "name": "EGSMemSetHeap",
           "size": "12",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/mem_heap_access.c"
+      }
+    },
+    {
+      "name": "core/EGSMemGetHeap",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "12",
+        "matched_code": "12",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_800262F8",
+          "name": ".text",
           "size": "12",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSMemGetHeap",
+          "size": "12",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "12"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/mem_heap_access.c"
+      }
+    },
+    {
+      "name": "core/unrecovered_80026304",
+      "measures": {
+        "total_code": "164",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "164",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_80026304",
           "size": "164",
           "metadata": {},
-          "address": "24"
+          "address": "0"
         }
       ],
       "metadata": {
