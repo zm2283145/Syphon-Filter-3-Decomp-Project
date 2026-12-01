@@ -452,6 +452,21 @@ extern uint32_t gSystemTick[], mNextUpdate;
 extern uint8_t sf3_text_update_entry[];
 int32_t SysIsPaused(void);
 extern uint32_t sf3_system_state;
+extern uint8_t gSysHaltState, gLevelReady;
+void SysSaveScreen(uint32_t value);
+void SysReallyHalt(void);
+void SysHalt(uint32_t state);
+void SysStartLevel(void);
+void SysStatePush(uint32_t state);
+void EGSDeviceControllerVibrate(uint32_t a, uint32_t b, uint32_t c, uint32_t d);
+void SysStopAllSongs(void);
+void SysStopSound(void);
+void iSysCloseWindows(void);
+void TextInitialize(uint32_t value);
+void SysStopMovie(void);
+/* Authored static call roles; no callback name or runtime image is recovered. */
+void sf3_save_screen_selected(uint32_t value);
+void sf3_save_screen_default(uint32_t value);
 void EGSDisplayQueueInterrupt(SfAddress callback, uint32_t first, uint32_t second);
 void SysPostMessage(uint32_t arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3,
                     uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7);

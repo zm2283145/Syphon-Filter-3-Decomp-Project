@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **200 exact C functions, 20,572 code bytes**:
-18 source adaptations from SF1, 123 from SF2, and 59 independently reconstructed
+The SF3 retail build now has **204 exact C functions, 20,872 code bytes**:
+18 source adaptations from SF1, 127 from SF2, and 59 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -670,8 +670,35 @@ This does not establish a runtime overlay load address or add caller C credit.
 | `TextSetWindowMini` | `0x800A5F34` | `0x800A0CEC` | `0x800A8AEC` | 92 |
 | `TextSetWindowColor` | `0x800A5F90` | `0x800A0D48` | `0x800A8B48` | 68 |
 | `TextSetWindowBackground` (adapted) | `0x800A5FD4` (152B) | `0x800A0D8C` (152B) | `0x800A8B8C` | 168 |
-| **SF2-sourced subtotal** | | | | **14,936** |
-| **Subtotal from sibling C** | | | | **16,052** |
+| `SysSaveScreen` (adapted) | `0x8002BCBC` (56B) | `0x8002B904` (56B) | `0x8002C764` | 88 |
+| `SysReallyHalt` | `0x8002BD24` | `0x8002B96C` | `0x8002C7EC` | 156 |
+| `SysHalt` | `0x8002BDC0` | `0x8002BA08` | `0x8002C888` | 12 |
+| `SysStartLevel` | `0x8002BE3C` | `0x8002BA84` | `0x8002C904` | 44 |
+| **SF2-sourced subtotal** | | | | **15,236** |
+| **Subtotal from sibling C** | | | | **16,352** |
+
+Pinned SF2 `5ee7d0618970eb4755e23f26f3d45b9c7f3242a6` supplies the state
+family. Natural PSX C independently matches 18 actual regional bodies in three
+whole-source groups: Save88 in retail/August/October, and Halt156/Halt12/Start44
+in all five builds. The halt pair is one contiguous 168-byte module.
+`SysReallyHalt` caches its byte before both vibration calls: state three stops
+all songs, four skips StopSound, and five also closes windows. It then pushes
+state two and initializes text with zero. `SysHalt` writes only that byte,
+which is distinct from the full system-state word by four bytes in every
+build; its identity follows the actual consumer and adjacency, not generic
+tiny-store uniqueness. StartLevel stores byte one before StopMovie.
+
+SF3 Save88 deliberately differs from the original 56-byte single-call wrapper:
+after PauseTerrainStream and Push4 it reloads the selector byte and dispatches
+the preserved full-word input to one of two static call targets. In retail and
+October this is the already linked HOG footer byte, so no extra global or
+allocation is introduced. The callback names are authored roles, not original
+names or recovered runtime-overlay images. Both demos have no located full
+88-byte body and receive no Save C credit; their observed entries before Pause
+are different stack-pop routines, not guessed Save counterparts. Both complete
+original 56-byte wrappers were calibrated separately with private C, not
+misreported as public88/original56 equivalence. Existing Pause48/PauseTerrain96
+and all SDK callees remain counted once or external-only.
 
 Pinned SF2 `08cc3db0da24b515cc833f8642e12badba22a5f4` supplies
 the new window family. Seven semantic bodies retain their ordinary
@@ -931,7 +958,7 @@ the SF3 code returns the matching node address.
 | `sf3_hog_close` (authored name) | not in either MAP | `0x80027644` | 108 |
 | `SysIsPaused` | `0x8002B93C` | `0x8002C7BC` | 48 |
 | **SF3 map-guided/native subtotal** | | | **4,520** |
-| **Grand total** | | | **20,572** |
+| **Grand total** | | | **20,872** |
 
 The new SysIsPaused48 dependency is **own C**, not another sibling source
 transfer. Its first natural PSX form matches all five actual SF3 builds
@@ -1194,7 +1221,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 200 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 204 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -1229,7 +1256,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 20,572 exact bytes, 20,520 lie in the main code scope
+module ownership. Of the 20,872 exact bytes, 20,820 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

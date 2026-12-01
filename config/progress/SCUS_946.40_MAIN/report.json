@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 1.9934098,
+    "fuzzy_match_percent": 2.0225532,
     "total_code": "1029392",
-    "matched_code": "20520",
-    "matched_code_percent": 1.9934098,
+    "matched_code": "20820",
+    "matched_code_percent": 2.022553,
     "matched_data_percent": 100.0,
-    "total_functions": 1947,
-    "matched_functions": 199,
-    "matched_functions_percent": 10.220853,
+    "total_functions": 1948,
+    "matched_functions": 203,
+    "matched_functions_percent": 10.420944,
     "complete_data_percent": 100.0,
-    "total_units": 303
+    "total_units": 308
   },
   "units": [
     {
@@ -4618,16 +4618,16 @@
     {
       "name": "core/unrecovered_80028844",
       "measures": {
-        "total_code": "16248",
+        "total_code": "16160",
         "matched_data_percent": 100.0,
-        "total_functions": 37,
+        "total_functions": 36,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "16248",
+          "size": "16160",
           "metadata": {}
         }
       ],
@@ -4847,17 +4847,47 @@
           "size": "60",
           "metadata": {},
           "address": "16100"
-        },
-        {
-          "name": "sub_8002C764",
-          "size": "88",
-          "metadata": {},
-          "address": "16160"
         }
       ],
       "metadata": {
         "complete": false,
         "source_path": "src/unrecovered/README.md"
+      }
+    },
+    {
+      "name": "core/SysSaveScreen",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "88",
+        "matched_code": "88",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "88",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SysSaveScreen",
+          "size": "88",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/sys_save_screen.c"
       }
     },
     {
@@ -4897,93 +4927,212 @@
       }
     },
     {
-      "name": "core/unrecovered_8002C7EC",
+      "name": "core/SysReallyHalt",
       "measures": {
-        "total_code": "2716",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "156",
+        "matched_code": "156",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 12,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "2716",
+          "size": "156",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_8002C7EC",
+          "name": "SysReallyHalt",
           "size": "156",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/sys_halt.c"
+      }
+    },
+    {
+      "name": "core/SysHalt",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "12",
+        "matched_code": "12",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_8002C888",
+          "name": ".text",
           "size": "12",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SysHalt",
+          "size": "12",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "156"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/sys_halt.c"
+      }
+    },
+    {
+      "name": "core/unrecovered_8002C894",
+      "measures": {
+        "total_code": "112",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "112",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_8002C894",
-          "size": "156",
+          "size": "112",
           "metadata": {},
-          "address": "168"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md"
+      }
+    },
+    {
+      "name": "core/SysStartLevel",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "44",
+        "matched_code": "44",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "44",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SysStartLevel",
+          "size": "44",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/sys_start_level.c"
+      }
+    },
+    {
+      "name": "core/unrecovered_8002C930",
+      "measures": {
+        "total_code": "2392",
+        "matched_data_percent": 100.0,
+        "total_functions": 9,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "2392",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_8002C930",
           "size": "596",
           "metadata": {},
-          "address": "324"
+          "address": "0"
         },
         {
           "name": "sub_8002CB84",
           "size": "204",
           "metadata": {},
-          "address": "920"
+          "address": "596"
         },
         {
           "name": "sub_8002CC50",
           "size": "324",
           "metadata": {},
-          "address": "1124"
+          "address": "800"
         },
         {
           "name": "sub_8002CD94",
           "size": "316",
           "metadata": {},
-          "address": "1448"
+          "address": "1124"
         },
         {
           "name": "sub_8002CED0",
           "size": "324",
           "metadata": {},
-          "address": "1764"
+          "address": "1440"
         },
         {
           "name": "sub_8002D014",
           "size": "148",
           "metadata": {},
-          "address": "2088"
+          "address": "1764"
         },
         {
           "name": "sub_8002D0A8",
           "size": "212",
           "metadata": {},
-          "address": "2236"
+          "address": "1912"
         },
         {
           "name": "sub_8002D17C",
           "size": "124",
           "metadata": {},
-          "address": "2448"
+          "address": "2124"
         },
         {
           "name": "sub_8002D1F8",
           "size": "144",
           "metadata": {},
-          "address": "2572"
+          "address": "2248"
         }
       ],
       "metadata": {
