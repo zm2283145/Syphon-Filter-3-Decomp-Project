@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **58 exact shared functions, 4,640 code bytes**:
-nine source adaptations from SF1, twenty-one from SF2, and twenty-eight new C reconstructions
+The SF3 retail build now has **61 exact shared functions, 4,832 code bytes**:
+nine source adaptations from SF1, twenty-two from SF2, and thirty new C reconstructions
 guided by the SF2 prototype map. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -51,6 +51,8 @@ Commit `7250b7df5bbe8773bdc4c8e48fb2987e94c0dc1d` supplies
 Commit `6c09a53e5a1ec18c87314efc2b9ca19d34a1e7d7` supplies
 `iGameCameraScriptedCamCollapsePathToSinglePoint` and
 `iTextAnimateStringOff`. Both complete SF2 retail bodies are identical in SF3.
+Commit `889e0c989e39e9fc466846914d0666a8f8c30fbf` supplies
+`EGSMiscMemset`, whose 68-byte SF2 retail body is identical in SF3.
 
 | Name | SF2 retail | SF2 mapped prototype | SF3 retail | Exact bytes |
 | --- | --- | --- | --- | ---: |
@@ -75,10 +77,11 @@ Commit `6c09a53e5a1ec18c87314efc2b9ca19d34a1e7d7` supplies
 | `GetHighestSetState` | `0x8002D134` | `0x8002CDE8` | `0x8002DCA8` | 108 |
 | `iGameCameraScriptedCamCollapsePathToSinglePoint` | `0x800384C0` | `0x80037FF0` | `0x80039308` | 76 |
 | `iTextAnimateStringOff` | `0x800A8444` | `0x800A31FC` | `0x800AB078` | 116 |
-| **SF2-sourced subtotal** | | | | **1,472** |
-| **Subtotal from sibling C** | | | | **2,124** |
+| `EGSMiscMemset` | `0x80025E40` | `0x80025914` | `0x800266A8` | 68 |
+| **SF2-sourced subtotal** | | | | **1,540** |
+| **Subtotal from sibling C** | | | | **2,192** |
 
-The SF2 prototype map names twenty-eight further routines whose complete instruction
+The SF2 prototype map names thirty further routines whose complete instruction
 sequences match in all five supplied SF3 builds. Their C was
 reconstructed in this project and compiled byte for byte against SF3 retail.
 `EGSListFind` also appears in SF1 retail, but its SF1 version returns a Boolean;
@@ -114,7 +117,9 @@ the SF3 code returns the matching node address.
 | `MovementBasicInfoUpdateCurrent` | `0x80063C68` | `0x800689DC` | 136 |
 | `movementGobjIsStopMoving` | `0x80063950` | `0x800686C4` | 144 |
 | `iJoystickGobjIsInRegularOrFallingRunAnimation` | `0x8004F780` | `0x80052FF4` | 112 |
-| **Grand total** | | | **4,640** |
+| `a_prim` | `0x80012F80` | `0x80013114` | 64 |
+| `AddPrim` | `0x800EDD78` | `0x800F6F20` | 60 |
+| **Grand total** | | | **4,832** |
 
 The collision-center C marks one read of the output Y word volatile to retain
 the reload present in retail MIPS. This models an observed access; it does not
@@ -122,7 +127,7 @@ establish that the original field or pointer was declared volatile.
 
 `config/shared_functions.json` records the full SF3 retail fingerprints and
 corresponding addresses in the August prototype, October review prototype,
-and both demos. All fifty-eight code spans have identical bytes in those five SF3
+and both demos. All sixty-one code spans have identical bytes in those five SF3
 executables. The addresses differ by build and should never be mixed.
 The three movement routines copy four-word blocks and update observed fields
 through byte offset `0x7c`. These accesses bound the current structure view;
@@ -140,6 +145,11 @@ functions in the SF2 prototype map, not distinguishable from their bytes alone.
 The SF2 map assigns 64 bytes to `GetTPage`; its final four bytes are an
 alignment `nop` after the return delay slot. The 60-byte C function matches
 the executable body, and the padding is excluded from the matched count.
+The SF2 map also assigns 64 bytes to `AddPrim`. Its last four bytes are
+an alignment `nop`; the 60-byte C body matches exactly and excludes that padding.
+`a_prim` uses the same tag-linking algorithm, with the final store placed
+before the return. Both are graphics helper routines; their register bindings
+and empty compiler barrier express observed instruction selection.
 `TextSpriteInitialize` reserves eight stack bytes in retail. Its volatile
 local reproduces that frame size; the original local declaration is unknown.
 `iTranslateString` also reserves eight stack bytes and uses explicit register
@@ -152,7 +162,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk`, maspsx, and GNU MIPS
-binutils to the fifty-eight exact SF3 retail function bodies. `SpriteSetMultiXY`
+binutils to the sixty-one exact SF3 retail function bodies. `SpriteSetMultiXY`
 requires the pinned `gcc-2.7.2-psx` variant and `--expand-div`; these settings
 are recorded per function. Reproduce locally with
 the supplied retail executable:
@@ -172,12 +182,10 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 4,640 exact bytes, 4,588 lie in the main code scope
+module ownership. Of the 4,832 exact bytes, 4,780 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
-`EGSMiscMemset` matches a named SF2 prototype interval but differs from SF1
-retail: SF3 repeats its supplied byte value across complete words, while SF1
-retail writes `0xFFFFFFFF`. A local C draft expresses the SF3 behavior but
-does not yet reproduce the exact register allocation, so it is excluded from
-the verified build and ByteMatch count.
+`EGSMiscMemset` differs from SF1 retail: SF3 and SF2 repeat the supplied
+byte value across complete words, while SF1 retail writes `0xFFFFFFFF`.
+The SF2 matching C reproduces all 68 SF3 retail bytes and is included above.
