@@ -52,6 +52,142 @@
   },
   "functions": [
     {
+      "name": "EGSFrameRotateLocalYXZ",
+      "address": "0x8002504C",
+      "size": 36,
+      "source_path": "src/recovered/frame_rotate_local_yxz.c",
+      "assembler_flags": [],
+      "target_sha256": "43e4d273d6278681e6ccd67b9b73ba570e894b2c3aa4eb73b09096abc547e4bb",
+      "linker_symbols": {
+        "EGSFrameRotateYXZ": "0x80024F6C"
+      },
+      "source_project": "sf3_reconstruction_from_sf2_map",
+      "regional_linker_symbols": {
+        "august": {
+          "EGSFrameRotateYXZ": "0x8002576C"
+        },
+        "october": {
+          "EGSFrameRotateYXZ": "0x80025028"
+        },
+        "demo_ntsc": {
+          "EGSFrameRotateYXZ": "0x80024FF4"
+        },
+        "demo_pal_s": {
+          "EGSFrameRotateYXZ": "0x8002498C"
+        }
+      },
+      "prototype_c_verified": true,
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "sf3_august_address": "0x8002584C",
+      "sf3_august_sha256": "986cdca51a0d4c3325f0c9f6da4088832ff0b3975abf324598c1417ba6d2489a",
+      "sf3_october_address": "0x80025108",
+      "sf3_october_sha256": "dac777f0fc29471afc8d1fce0dd8abc4a7fa204548ee4ef2a173ea44492382d7",
+      "sf3_demo_ntsc_address": "0x800250D4",
+      "sf3_demo_ntsc_sha256": "8a1856b6a79e6524f359176a7c46c16e99068063f21cf6fee40338d57ce5eaf7",
+      "sf3_demo_pal_s_address": "0x80024A6C",
+      "sf3_demo_pal_s_sha256": "4e27a0b2254011b5c800a2edabc51382d6955fbc79adc3d6b695422f92da52e6",
+      "sf2_prototype_address": "0x800242E0",
+      "sf2_prototype_size": 36,
+      "sf2_prototype_sha256": "3e42a25c725c5567b866a7f0b16d726d8a5cd441a3f86cc5927b55e855593ffb",
+      "sf2_january_prototype_address": "0x800245F0",
+      "sf2_january_prototype_size": 36,
+      "sf2_january_prototype_sha256": "20fc0c0ad5bf47fc274fb383ccfbfe6727401e89b955be447051b724f73a0166",
+      "source_provenance": "OWNreconstructionfromBOTHnamedoriginals/actualSF3 code. PinnedpublicSF1/SF2exactname searchfoundnoLocalwrapperdefinition. Fullunique224+176rootcontexts+contiguous96reference with3reviewedJfields/closedJ72 establishroles beforeC, nottinywrapper-onlyidentity. Sharedrealmemset/RotMatrixYXZ/SetRotationMatrix call edges validatebothoriginalmaps/native400context.UnchangedFIRSTplainLocal36retail exactunderbothnaturalCDK/PSX.FINALpublicsourceis ONLYcompleteLocal36, FRESH7wholemodules/all5actual+BOTHtrueoriginals EXACT16.1561812s/defaultCDK/G8/G0; NOTpartialELFcherrypick.AdjacentParent60naturalCDK56/52/56+PSX64 NONMATCH remainsPRIVATE/timeboxed, noParentC/declarations/SF1algorithmimport/extracredit.Noasm/constraints/volatile/barriers/padding/ABIforcing/newflags/policychanges.All246oldrows/C/APIs unchanged; allotherheldSDK/privatework untouched.",
+      "entry_evidence": {
+        "unique_full96_reference_all_five": true,
+        "full400_root_context_all_five": true,
+        "references": {
+          "retail": {
+            "root_rotate": "0x80024F6C",
+            "root_rotate_bytes": 224,
+            "root_setter": "0x800250AC",
+            "root_setter_bytes": 176,
+            "shared_memset": "0x800F6F00",
+            "shared_RotMatrixYXZ": "0x800F9938",
+            "shared_EGSFrameSetRotationMatrix": "0x80025198",
+            "root_or_sdk_source_c_verified": false,
+            "wrapper_internal_jump_offset": 72,
+            "frame_node_offset": 32,
+            "node_parent_offset": 32,
+            "local_arguments": "FULLframe twice then FULLopaqueangles pointer",
+            "parent_arguments": "mandatoryframe; nullnode->NULLparent else FULLnode.parent; opaqueangles",
+            "scope": "Entireunique224+176 roots + contiguous96 wrappers and closedJ,both true maps/sharedcall edges, NOT tinywrapper/GP/displacement identity.NO root/SDK C, inferred angle units/layout/formal original ABI/allocation."
+          },
+          "august": {
+            "root_rotate": "0x8002576C",
+            "root_rotate_bytes": 224,
+            "root_setter": "0x800258AC",
+            "root_setter_bytes": 176,
+            "shared_memset": "0x800F8BE0",
+            "shared_RotMatrixYXZ": "0x800FB794",
+            "shared_EGSFrameSetRotationMatrix": "0x80025998",
+            "root_or_sdk_source_c_verified": false,
+            "wrapper_internal_jump_offset": 72,
+            "frame_node_offset": 32,
+            "node_parent_offset": 32,
+            "local_arguments": "FULLframe twice then FULLopaqueangles pointer",
+            "parent_arguments": "mandatoryframe; nullnode->NULLparent else FULLnode.parent; opaqueangles",
+            "scope": "Entireunique224+176 roots + contiguous96 wrappers and closedJ,both true maps/sharedcall edges, NOT tinywrapper/GP/displacement identity.NO root/SDK C, inferred angle units/layout/formal original ABI/allocation."
+          },
+          "october": {
+            "root_rotate": "0x80025028",
+            "root_rotate_bytes": 224,
+            "root_setter": "0x80025168",
+            "root_setter_bytes": 176,
+            "shared_memset": "0x800F6FE8",
+            "shared_RotMatrixYXZ": "0x800F9B5C",
+            "shared_EGSFrameSetRotationMatrix": "0x80025254",
+            "root_or_sdk_source_c_verified": false,
+            "wrapper_internal_jump_offset": 72,
+            "frame_node_offset": 32,
+            "node_parent_offset": 32,
+            "local_arguments": "FULLframe twice then FULLopaqueangles pointer",
+            "parent_arguments": "mandatoryframe; nullnode->NULLparent else FULLnode.parent; opaqueangles",
+            "scope": "Entireunique224+176 roots + contiguous96 wrappers and closedJ,both true maps/sharedcall edges, NOT tinywrapper/GP/displacement identity.NO root/SDK C, inferred angle units/layout/formal original ABI/allocation."
+          },
+          "demo_ntsc": {
+            "root_rotate": "0x80024FF4",
+            "root_rotate_bytes": 224,
+            "root_setter": "0x80025134",
+            "root_setter_bytes": 176,
+            "shared_memset": "0x800F77D4",
+            "shared_RotMatrixYXZ": "0x800FA37C",
+            "shared_EGSFrameSetRotationMatrix": "0x80025220",
+            "root_or_sdk_source_c_verified": false,
+            "wrapper_internal_jump_offset": 72,
+            "frame_node_offset": 32,
+            "node_parent_offset": 32,
+            "local_arguments": "FULLframe twice then FULLopaqueangles pointer",
+            "parent_arguments": "mandatoryframe; nullnode->NULLparent else FULLnode.parent; opaqueangles",
+            "scope": "Entireunique224+176 roots + contiguous96 wrappers and closedJ,both true maps/sharedcall edges, NOT tinywrapper/GP/displacement identity.NO root/SDK C, inferred angle units/layout/formal original ABI/allocation."
+          },
+          "demo_pal_s": {
+            "root_rotate": "0x8002498C",
+            "root_rotate_bytes": 224,
+            "root_setter": "0x80024ACC",
+            "root_setter_bytes": 176,
+            "shared_memset": "0x800F5AD4",
+            "shared_RotMatrixYXZ": "0x800F8778",
+            "shared_EGSFrameSetRotationMatrix": "0x80024BB8",
+            "root_or_sdk_source_c_verified": false,
+            "wrapper_internal_jump_offset": 72,
+            "frame_node_offset": 32,
+            "node_parent_offset": 32,
+            "local_arguments": "FULLframe twice then FULLopaqueangles pointer",
+            "parent_arguments": "mandatoryframe; nullnode->NULLparent else FULLnode.parent; opaqueangles",
+            "scope": "Entireunique224+176 roots + contiguous96 wrappers and closedJ,both true maps/sharedcall edges, NOT tinywrapper/GP/displacement identity.NO root/SDK C, inferred angle units/layout/formal original ABI/allocation."
+          }
+        },
+        "final_standalone_whole36_c_verified_all_five": true,
+        "parent60_source_c_verified": false,
+        "parent60_or_sf1_new_credit": 0,
+        "root_and_sdk_source_c_verified": false,
+        "original_formal_abi_or_angle_units_claimed": false
+      },
+      "behavior_notes": "PassFULLframe pointer in firstTWOwordslots thenFULLopaque rotationpointer to genuineEGSFrameRotateYXZ, preserveFULLreturnword.No addedNULLframe/rotation/nodeguard, fieldread/write, angleunit/narrowing,matrix/vectorlayout/allocation or originalformalABI claim.ExistingSfFrame reused. Genuinewhole224root+176neighbor/sharedcallroles are referencesONLY; no root/neighbor/SDKsourceC or extra bytecredit."
+    },
+    {
       "name": "EGSMath_ValueTan",
       "address": "0x80023080",
       "size": 100,

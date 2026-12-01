@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **246 exact C functions, 25,652 code bytes**:
-24 source adaptations from SF1, 151 from SF2, and 71 independently reconstructed
+The SF3 retail build now has **247 exact C functions, 25,688 code bytes**:
+24 source adaptations from SF1, 151 from SF2, and 72 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -1418,8 +1418,29 @@ the SF3 code returns the matching node address.
 | `EGSDeviceGraphicsGetColorMode` | `0x80020E04` | `0x80021F50` | 20 |
 | `EGSDeviceGraphicsSetResolution` | `0x80020E18` | `0x80021F64` | 36 |
 | `EGSFrameUpdateNode` | `0x80023EA8` | `0x80024C14` | 32 |
-| **SF3 map-guided/native subtotal** | | | **5,172** |
-| **Grand total** | | | **25,652** |
+| `EGSFrameRotateLocalYXZ` | `0x800242E0` | `0x8002504C` | 36 |
+| **SF3 map-guided/native subtotal** | | | **5,208** |
+| **Grand total** | | | **25,688** |
+
+The **own reconstruction** RotateLocalYXZ36 forwards the full frame pointer
+in the first two argument slots, followed by the full opaque rotation
+pointer, to genuine `EGSFrameRotateYXZ`; its full return word is preserved.
+No frame/rotation guard, field access, angle unit or narrower ABI is added.
+Existing `SfFrame` is reused without a new vector or matrix layout claim.
+
+Both named original maps and the unique complete224/176-byte root contexts,
+shared genuine call edges, contiguous96-byte wrapper reference and closed
+internal jump establish identity before compilation. This is not a tiny
+wrapper-only or constant-offset match, and no root or SDK C is credited.
+The first plain local wrapper stays unchanged. Its complete final standalone
+source is freshly compiled against all five actual SF3 36-byte bodies and
+both whole named originals using the existing default CDK/G8/G0 profile.
+
+The adjacent parent wrapper remains private and uncredited: natural ordinary
+and early-return forms produce56/52/56 bytes under CDK and64 under PSX, not
+its genuine60. The retained unverified SF1 parent algorithm was inspected
+but is not imported into public C. Neither that routine nor a fragment of
+the failed two-function ELF is credited.
 
 The **own reconstruction** FrameUpdateNode32 forwards the full nullable
 frame address to the genuine `iEGSFrameUpdateHierarchyAbove` and preserves
@@ -1780,7 +1801,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 246 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 247 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -1815,7 +1836,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 25,652 exact bytes, 25,600 lie in the main code scope
+module ownership. Of the 25,688 exact bytes, 25,636 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

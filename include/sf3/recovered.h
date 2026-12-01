@@ -452,6 +452,9 @@ int32_t EGSAnimGetBox(const SfAnim *animation, uint32_t reserved, SfBounds *outp
 int32_t EGSFrameLinkParent(SfFrame *frame, SfFrame *parent);
 int32_t EGSFrameUpdateNode(SfFrame *frame);
 int32_t iEGSFrameUpdateHierarchyAbove(SfFrame *frame);
+int32_t EGSFrameRotateLocalYXZ(SfFrame *frame, const void *rotation);
+int32_t EGSFrameRotateYXZ(SfFrame *frame, SfFrame *reference,
+                          const void *rotation);
 uint32_t EGSHogGetBlockCount(const SfHog *hog);
 int32_t EGSHogGetBlock(const SfHog *hog, int32_t index, SfAddress *block);
 int32_t EGSHogGetBlockSize(const SfHog *hog, int32_t index, uint32_t *size);
