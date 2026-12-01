@@ -52,6 +52,88 @@
   },
   "functions": [
     {
+      "name": "iGameCameraFindFixedCamListEntry",
+      "source_path": "src/recovered/camera_fixed_entry.c",
+      "source_project": "sf3_adaptation_from_sf2",
+      "source_commit": "b4bd48348800d2ba1a6c7d545a1ab666c15fc373",
+      "compiler": "gcc-2.7.2-psx",
+      "address": "0x800376CC",
+      "size": 164,
+      "target_sha256": "0eae69175ed1f791bbad8b60b8552a9b1aba1635788911dd6e10afa6d5bff299",
+      "sf2_retail_address": "0x80036C80",
+      "sf2_prototype_address": "0x800367B0",
+      "sf2_january_prototype_address": "0x80036E1C",
+      "layout_notes": "SF3 reads the camera list head at +0x14ec rather than SF2's +0x14a0; the remaining instructions are unchanged.",
+      "entry_evidence": {
+        "retail_direct_callers": ["0x800378F4", "0x80037994"]
+      },
+      "sf3_august_address": "0x800384D0",
+      "sf3_october_address": "0x8003779C",
+      "sf3_demo_ntsc_address": "0x80037DC4",
+      "sf3_demo_pal_s_address": "0x80037158"
+    },
+    {
+      "name": "JoystickGobjIsInPureStrafeAndDefaultCASModeAndNotCollidingWithWall",
+      "source_path": "src/recovered/joystick_pure_strafe.c",
+      "source_project": "sf3_adaptation_from_sf2",
+      "source_commit": "b4bd48348800d2ba1a6c7d545a1ab666c15fc373",
+      "compiler": "gcc-2.7.2-psx",
+      "address": "0x800517A0",
+      "size": 140,
+      "target_sha256": "fb761838e1a6eff7a969437ac5b34398f8fa108a2c33a1f0b96f464753e860ed",
+      "sf2_retail_address": "0x80050240",
+      "sf2_prototype_address": "0x8004E150",
+      "sf2_january_prototype_address": "0x8004FA88",
+      "layout_notes": "Only the owner input pointer changes from +0xdc to +0xf4; nested input+0x1f4 and movement+0x154 stay unchanged.",
+      "entry_evidence": {
+        "retail_direct_callers": ["0x80098BEC"]
+      },
+      "sf3_august_address": "0x80052AE0",
+      "sf3_october_address": "0x80051870",
+      "sf3_demo_ntsc_address": "0x800521DC",
+      "sf3_demo_pal_s_address": "0x80051020"
+    },
+    {
+      "name": "TransMatrix",
+      "source_path": "src/recovered/matrix_translation.c",
+      "source_project": "sf2",
+      "source_commit": "b4bd48348800d2ba1a6c7d545a1ab666c15fc373",
+      "address": "0x80103AA4",
+      "size": 36,
+      "target_sha256": "e7c83d5bccd6bc52a2f15133283c464864c5087e31234fa07c436e2946e8eac4",
+      "sf2_retail_address": "0x80100D70",
+      "sf2_prototype_address": "0x800FA2FC",
+      "sf2_prototype_interval_size": 48,
+      "sf2_january_prototype_address": "0x800FE970",
+      "alignment_padding_excluded": 12,
+      "entry_evidence": {
+        "retail_direct_callers": ["0x800F735C"]
+      },
+      "sf3_august_address": "0x80105900",
+      "sf3_october_address": "0x80103CC8",
+      "sf3_demo_ntsc_address": "0x80104488",
+      "sf3_demo_pal_s_address": "0x80102884"
+    },
+    {
+      "name": "TransposeMatrix",
+      "source_path": "src/recovered/matrix_transpose.c",
+      "source_project": "sf2",
+      "source_commit": "b4bd48348800d2ba1a6c7d545a1ab666c15fc373",
+      "address": "0x800F9134",
+      "size": 64,
+      "target_sha256": "9fc271c9be12d61166eb7b2f679904083cb1caa92cb3e64d437e44d2598bf93e",
+      "sf2_retail_address": "0x800F6364",
+      "sf2_prototype_address": "0x800EFF6C",
+      "sf2_january_prototype_address": "0x800F42C4",
+      "entry_evidence": {
+        "retail_direct_callers": ["0x80023C08", "0x80024D64", "0x80024D90", "0x800252B8", "0x80025350", "0x8005AC4C", "0x800B1594", "0x800F6FE8"]
+      },
+      "sf3_august_address": "0x800FAF90",
+      "sf3_october_address": "0x800F9358",
+      "sf3_demo_ntsc_address": "0x800F9B78",
+      "sf3_demo_pal_s_address": "0x800F7F74"
+    },
+    {
       "name": "iCollisionAugmentBox",
       "source_path": "src/recovered/collision_augment_box.c",
       "source_project": "sf2",

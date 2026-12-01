@@ -43,6 +43,8 @@ void iTextAnimateStringOff(uint8_t *node);
 void iTextGetWindowOffsets(const uint8_t *window, uint16_t *x,
                            uint16_t *y);
 int32_t GTEMath_VectorNormal(const uint32_t *input, uint32_t *output);
+uint32_t *TransMatrix(uint32_t *matrix, const uint32_t *translation);
+uint8_t *TransposeMatrix(const uint8_t *source, uint8_t *output);
 int32_t NPCDeltaToPathPoint(const uint8_t *path, const uint8_t *object,
                             uint32_t index, uint32_t *output);
 int32_t NPCPathDeltaToAction(uint32_t unused, const uint8_t *object,
@@ -62,6 +64,8 @@ void EGSDisplayFlashlightFrame(uint32_t *light, SfAddress frame,
 void EGSDisplaySetCollideXZ(uint32_t collide, uint32_t fine);
 void EGSDisplaySetCollideY(uint16_t collide);
 SfAddress GameCameraGetPrimaryGobj(const uint8_t *camera);
+uint8_t *iGameCameraFindFixedCamListEntry(const uint8_t *camera, uint32_t mode,
+                                          const uint8_t *frame, SfAddress wanted);
 void GameCameraRequestCut(uint8_t *camera);
 void GameCameraSetCollision(uint8_t *camera, uint8_t collision);
 int32_t snd_RegisterXABlockWithLoc(uint8_t *state, SfAddress block);
@@ -240,6 +244,8 @@ uint32_t SniperModeHasScope(const uint8_t *owner);
 void JoystickDirInputDeactivate(const uint8_t *object, uint32_t value,
                                   uint8_t state);
 void iJoystickUpdateLookState(const uint8_t *object);
+uint32_t JoystickGobjIsInPureStrafeAndDefaultCASModeAndNotCollidingWithWall(
+    const uint8_t *object);
 uint32_t MovementGobjGetPivotPointHeightAboveLowestPoint(const uint8_t *object);
 void PickupSetDataIDs(uint32_t packed, uint16_t *bit6, uint16_t *data_id);
 uint32_t MovementBasicInfoReset(uint32_t *movement,

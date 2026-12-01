@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **105 exact shared functions, 7,396 code bytes**:
-fourteen source adaptations from SF1, forty-nine from SF2, and forty-two new C reconstructions
+The SF3 retail build now has **109 exact shared functions, 7,800 code bytes**:
+fourteen source adaptations from SF1, fifty-three from SF2, and forty-two new C reconstructions
 guided by the SF2 prototype map. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -175,6 +175,19 @@ The disc4 named interval is only 148 bytes and is not claimed as that same body.
 Both full SF3 bodies have a unique hit and exact independent C rebuild in
 each of the five supplied executables.
 
+Commit `b4bd48348800d2ba1a6c7d545a1ab666c15fc373` supplies the fixed-camera
+lookup, pure-strafe predicate, and two SDK matrix helpers.
+SF3's camera list head is at `0x14ec`, not SF2's `0x14a0`.
+The joystick variant changes only the owner's input pointer to `0xf4`;
+the nested input-mode word at `0x1f4` and movement flags at `0x154` do not move.
+Both variants use the pinned PSX compiler profile.
+`TransMatrix` captures all three translation words before writing matrix
+offsets 20, 24, and 28. Its 36-byte C body excludes the twelve following zero
+padding bytes. `TransposeMatrix` preserves the packed word/halfword overwrite
+order, including in-place behavior and the final signed halfword load.
+All four full bodies have unique hits and exact independent C rebuilds in
+each SF3 build.
+
 | Name | SF2 retail | SF2 mapped prototype | SF3 retail | Exact bytes |
 | --- | --- | --- | --- | ---: |
 | `ObjectHelicopterPartsCheck` | `0x80047CE0` | `0x800469CC` | `0x80048D14` | 36 |
@@ -226,8 +239,12 @@ each of the five supplied executables.
 | `SniperModeHasScope` (adapted) | `0x8004AB8C` | `0x800492F4` | `0x8004C0AC` | 68 |
 | `iCollisionAugmentBox` | `0x800B3F60` | `0x800AEB64` | `0x800B7190` | 160 |
 | `CollisionClearFakeFaces` (adapted) | `0x800B8E8C` | `0x800B34C0` (148-byte interval) | `0x800BBDF8` | 152 |
-| **SF2-sourced subtotal** | | | | **3,472** |
-| **Subtotal from sibling C** | | | | **4,212** |
+| `iGameCameraFindFixedCamListEntry` (adapted) | `0x80036C80` | `0x800367B0` | `0x800376CC` | 164 |
+| `JoystickGobjIsInPureStrafeAndDefaultCASModeAndNotCollidingWithWall` (adapted) | `0x80050240` | `0x8004E150` | `0x800517A0` | 140 |
+| `TransMatrix` | `0x80100D70` | `0x800FA2FC` | `0x80103AA4` | 36 |
+| `TransposeMatrix` | `0x800F6364` | `0x800EFF6C` | `0x800F9134` | 64 |
+| **SF2-sourced subtotal** | | | | **3,876** |
+| **Subtotal from sibling C** | | | | **4,616** |
 
 The SF2 prototype map names forty-two further routines. Thirty-nine have
 complete instruction sequences shared with all five supplied SF3 builds;
@@ -283,7 +300,7 @@ the SF3 code returns the matching node address.
 | `EGSDisplaySetCollideXZ` | `0x80017794` | `0x80017C50` | 16 |
 | `EGSDisplaySetCollideY` | `0x800177A4` | `0x80017C60` | 12 |
 | **SF3 map-guided subtotal** | | | **3,184** |
-| **Grand total** | | | **7,396** |
+| **Grand total** | | | **7,800** |
 
 The flashlight frame helper normalizes its byte flag and writes observed
 words at offsets 4 and 8. The camera getter reads offset `0xdc`, while the
@@ -328,8 +345,8 @@ establish that the original field or pointer was declared volatile.
 
 `config/shared_functions.json` records the full SF3 retail fingerprints and
 corresponding addresses in the August prototype, October review prototype,
-and both demos. The 101 code spans have identical bytes in those five SF3
-executables. `iTextGetWindowOffsets` has no full exact PAL-S demo hit.
+and both demos. Of the recovered routines, 105 have identical code bytes in
+those five SF3 executables. `iTextGetWindowOffsets` has no full exact PAL-S demo hit.
 `EGSDisplayDeleteMovie` has an exact NTSC demo hit but no full exact hit in the
 August prototype, October prototype, or PAL-S demo. These absent matches are
 recorded as null addresses rather than inferred matches.
@@ -371,11 +388,10 @@ rebuilt `EGSDisplayHAGetHipMotionArray`,
 SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
-The tracked C compiles with pinned `gcc-2.7.2-cdk`, maspsx, and GNU MIPS
-binutils to all 105 exact SF3 retail function bodies. `SpriteSetMultiXY`,
-`iObjectRestorePosition`, and `CollisionClearFakeFaces` require the pinned
-`gcc-2.7.2-psx` variant; `SpriteSetMultiXY` also requires `--expand-div`. These settings
-are recorded per function. Reproduce locally with
+The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
+maspsx, and GNU MIPS binutils to all 109 exact SF3 retail function bodies.
+Compiler selections and assembler flags are recorded per function;
+`SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
 
 ```sh
@@ -393,7 +409,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 7,396 exact bytes, 7,344 lie in the main code scope
+module ownership. Of the 7,800 exact bytes, 7,748 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
