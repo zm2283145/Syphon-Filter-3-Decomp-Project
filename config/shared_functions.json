@@ -52,6 +52,238 @@
   },
   "functions": [
     {
+      "name": "SetDrawMove",
+      "address": "0x800F7930",
+      "size": 96,
+      "source_path": "src/recovered/gpu_draw_move.c",
+      "assembler_flags": [],
+      "target_sha256": "3474a66b73ddc15d17f0710385bdf88f4cc816b55faf685d836ec49030dc1c22",
+      "linker_symbols": {},
+      "source_project": "sf2",
+      "source_commit": "2cdb1f31dd1cafd3b940b14c4d52a88ef51e7b45",
+      "source_file": "src/recovered/gpu_draw_move.c",
+      "sf2_source_git_blob": "15c5cc4c3d8ca426e916416fd4c9f990d6deb709",
+      "sf2_required_header_git_blob": "75e8d1730d33c364d000aec4111541b62b68d4c1",
+      "sf2_retail_address": "0x80100200",
+      "regional_linker_symbols": {
+        "august": {},
+        "october": {},
+        "demo_ntsc": {},
+        "demo_pal_s": {}
+      },
+      "prototype_c_verified": true,
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "sf3_august_address": "0x800F9610",
+      "sf3_august_sha256": "3474a66b73ddc15d17f0710385bdf88f4cc816b55faf685d836ec49030dc1c22",
+      "sf3_october_address": "0x800F7A18",
+      "sf3_october_sha256": "3474a66b73ddc15d17f0710385bdf88f4cc816b55faf685d836ec49030dc1c22",
+      "sf3_demo_ntsc_address": "0x800F8204",
+      "sf3_demo_ntsc_sha256": "3474a66b73ddc15d17f0710385bdf88f4cc816b55faf685d836ec49030dc1c22",
+      "sf3_demo_pal_s_address": "0x800F6504",
+      "sf3_demo_pal_s_sha256": "3474a66b73ddc15d17f0710385bdf88f4cc816b55faf685d836ec49030dc1c22",
+      "sf2_prototype_address": "0x800F978C",
+      "sf2_prototype_size": 96,
+      "sf2_prototype_sha256": "3474a66b73ddc15d17f0710385bdf88f4cc816b55faf685d836ec49030dc1c22",
+      "sf2_january_prototype_address": "0x800FDE00",
+      "sf2_january_prototype_size": 96,
+      "sf2_january_prototype_sha256": "3474a66b73ddc15d17f0710385bdf88f4cc816b55faf685d836ec49030dc1c22",
+      "source_provenance": "ONLYcompletepublishednativeSF22cdb1f31dd1cafd3b940b14c4d52a88ef51e7b45/gpu_draw_move.c/15c5cc4c3d8ca426e916416fd4c9f990d6deb709+requiredheader75e8d1730d33c364d000aec4111541b62b68d4c1 authenticatedGitblobSHA.SourcebodyUNCHANGED/includeONLY; requiredminimumwordrectangle8/packet24views mirrorpublicdeclarations/reuseexistingSfRectangleViewUNCHANGED.BEFOREC wholeUNMODIFIED96 UNIQUEall5actual+BOTHtrueoriginals/bothMAPs/ZEROrelocationmasks; all24instructionwordsreachable/closedJR88+genuineSWdelay92, ZEROalignmentcredit. No directJALcaller/runtimeGPUuse/submissionclaim. Firstsuccessfulcompleteownadaptation/defaultCDK-G8-G0 whole96/all7/7Cchecks EXACT10.30904510000255s.InitialnewlayoutassertguardcorrectedtoexistingSF_PS1_MATCHING BEFOREcomparison/unchangedbody/types/compiler; no matcher/assemblerpolicychange.SDKpropertypedpacketprefix3preserved/countBYTE3/wordstores4/8/16/12/20;actualsignedhalf4/6checks/nonzeroincludingnegative; actualorderedfullrectanglewordrereads0/4. Bothminimumviews hostlayoutasserted, NOToriginalfulltypes/allocation/SDKABI. No inventedreturn/status/outputguard.All256oldnames+intervalsexcludedBEFOREcompiler/countonce. SF2new3d1bbbSetPosition204 alreadycanonical metadata-only/excludebeforebody/compiler.All256oldrows/C/APIs unchanged; privateEuler176/parent/provider/Axes/TPage/MulCoordholds untouched/noasm/qualifiers/constraints/volatile/barriers/padding/ABIforcing/newflags/policychanges.",
+      "entry_evidence": {
+        "whole_unmodified96_unique_all_five_and_both_originals": true,
+        "references": {
+          "retail": {
+            "whole_unmodified_unique_reference_bytes": 96,
+            "normalized_fields": 0,
+            "all24_instruction_words_reachable": true,
+            "closed_jr88_real_delay_store92": true,
+            "alignment_credit_bytes": 0,
+            "rectangle_minimum_word_view_bytes": 8,
+            "rectangle_signed_halfword_extent_offsets": [
+              4,
+              6
+            ],
+            "rectangle_ordered_fullword_read_offsets": [
+              0,
+              4
+            ],
+            "packet_minimum_bytes": 24,
+            "preserved_prefix_offsets": [
+              0,
+              1,
+              2
+            ],
+            "packet_length_byte_offset": 3,
+            "packet_word_store_offsets": [
+              4,
+              8,
+              16,
+              12,
+              20
+            ],
+            "length5_if_both_extents_nonzero_including_negative": true,
+            "all_command_and_coordinate_writes_also_when_zero_extent": true,
+            "destination_packed_from_low16_X_and_Y": true,
+            "no_fullword_status_fabricated": true,
+            "direct_caller_or_runtime_GPU_use_claimed": false,
+            "original_full_packet_rectangle_types_or_allocation_claimed": false
+          },
+          "august": {
+            "whole_unmodified_unique_reference_bytes": 96,
+            "normalized_fields": 0,
+            "all24_instruction_words_reachable": true,
+            "closed_jr88_real_delay_store92": true,
+            "alignment_credit_bytes": 0,
+            "rectangle_minimum_word_view_bytes": 8,
+            "rectangle_signed_halfword_extent_offsets": [
+              4,
+              6
+            ],
+            "rectangle_ordered_fullword_read_offsets": [
+              0,
+              4
+            ],
+            "packet_minimum_bytes": 24,
+            "preserved_prefix_offsets": [
+              0,
+              1,
+              2
+            ],
+            "packet_length_byte_offset": 3,
+            "packet_word_store_offsets": [
+              4,
+              8,
+              16,
+              12,
+              20
+            ],
+            "length5_if_both_extents_nonzero_including_negative": true,
+            "all_command_and_coordinate_writes_also_when_zero_extent": true,
+            "destination_packed_from_low16_X_and_Y": true,
+            "no_fullword_status_fabricated": true,
+            "direct_caller_or_runtime_GPU_use_claimed": false,
+            "original_full_packet_rectangle_types_or_allocation_claimed": false
+          },
+          "october": {
+            "whole_unmodified_unique_reference_bytes": 96,
+            "normalized_fields": 0,
+            "all24_instruction_words_reachable": true,
+            "closed_jr88_real_delay_store92": true,
+            "alignment_credit_bytes": 0,
+            "rectangle_minimum_word_view_bytes": 8,
+            "rectangle_signed_halfword_extent_offsets": [
+              4,
+              6
+            ],
+            "rectangle_ordered_fullword_read_offsets": [
+              0,
+              4
+            ],
+            "packet_minimum_bytes": 24,
+            "preserved_prefix_offsets": [
+              0,
+              1,
+              2
+            ],
+            "packet_length_byte_offset": 3,
+            "packet_word_store_offsets": [
+              4,
+              8,
+              16,
+              12,
+              20
+            ],
+            "length5_if_both_extents_nonzero_including_negative": true,
+            "all_command_and_coordinate_writes_also_when_zero_extent": true,
+            "destination_packed_from_low16_X_and_Y": true,
+            "no_fullword_status_fabricated": true,
+            "direct_caller_or_runtime_GPU_use_claimed": false,
+            "original_full_packet_rectangle_types_or_allocation_claimed": false
+          },
+          "demo_ntsc": {
+            "whole_unmodified_unique_reference_bytes": 96,
+            "normalized_fields": 0,
+            "all24_instruction_words_reachable": true,
+            "closed_jr88_real_delay_store92": true,
+            "alignment_credit_bytes": 0,
+            "rectangle_minimum_word_view_bytes": 8,
+            "rectangle_signed_halfword_extent_offsets": [
+              4,
+              6
+            ],
+            "rectangle_ordered_fullword_read_offsets": [
+              0,
+              4
+            ],
+            "packet_minimum_bytes": 24,
+            "preserved_prefix_offsets": [
+              0,
+              1,
+              2
+            ],
+            "packet_length_byte_offset": 3,
+            "packet_word_store_offsets": [
+              4,
+              8,
+              16,
+              12,
+              20
+            ],
+            "length5_if_both_extents_nonzero_including_negative": true,
+            "all_command_and_coordinate_writes_also_when_zero_extent": true,
+            "destination_packed_from_low16_X_and_Y": true,
+            "no_fullword_status_fabricated": true,
+            "direct_caller_or_runtime_GPU_use_claimed": false,
+            "original_full_packet_rectangle_types_or_allocation_claimed": false
+          },
+          "demo_pal_s": {
+            "whole_unmodified_unique_reference_bytes": 96,
+            "normalized_fields": 0,
+            "all24_instruction_words_reachable": true,
+            "closed_jr88_real_delay_store92": true,
+            "alignment_credit_bytes": 0,
+            "rectangle_minimum_word_view_bytes": 8,
+            "rectangle_signed_halfword_extent_offsets": [
+              4,
+              6
+            ],
+            "rectangle_ordered_fullword_read_offsets": [
+              0,
+              4
+            ],
+            "packet_minimum_bytes": 24,
+            "preserved_prefix_offsets": [
+              0,
+              1,
+              2
+            ],
+            "packet_length_byte_offset": 3,
+            "packet_word_store_offsets": [
+              4,
+              8,
+              16,
+              12,
+              20
+            ],
+            "length5_if_both_extents_nonzero_including_negative": true,
+            "all_command_and_coordinate_writes_also_when_zero_extent": true,
+            "destination_packed_from_low16_X_and_Y": true,
+            "no_fullword_status_fabricated": true,
+            "direct_caller_or_runtime_GPU_use_claimed": false,
+            "original_full_packet_rectangle_types_or_allocation_claimed": false
+          }
+        },
+        "both_true_named_original_map_extents_verified": true,
+        "body_include_only_adaptation": true,
+        "minimum_packet24_and_word_rectangle8_views_match_actual_accesses": true,
+        "existing_rectangle_definition_and_all_existing_APIs_unchanged": true,
+        "all256_canonical_names_and_intervals_excluded_before_compiler": true,
+        "direct_caller_runtime_GPU_use_or_submission_claimed": false,
+        "original_full_types_allocation_or_formal_ABI_claimed": false
+      },
+      "behavior_notes": "Nativevoidconstructor(packet,rectangle,x,y), FOURfullwords.Count5IFFsigned16widthANDheightBOTHnonzero; negativesAREnonzero.ALLotherwrites stillhappenifoneextent0: fixedcommandwords01000000/80000000, BYTEcountat3, actualfullrectanglewordrereads0/4, destinationpackedLOW16XY. Packetbytes0/1/2preserved/min24, wordrectmin8.No clipping/extentnormalization/returnstatus/GPUexecution/submission/runtimecaller/NULLguard/originalfulltype/capacity/allocationclaim."
+    },
+    {
       "name": "EGSFrameSetPosition",
       "address": "0x800258D4",
       "size": 204,

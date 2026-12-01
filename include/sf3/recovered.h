@@ -683,6 +683,22 @@ void EGSMiscMemcpy(void *destination, const void *source, uint32_t words);
 typedef struct SfRectangleView {
     int16_t x, y, width, height;
 } SfRectangleView;
+typedef union SfRectangleWords8View {
+    SfRectangleView rectangle;
+    uint32_t word[2];
+} SfRectangleWords8View;
+typedef struct SfDrawMove24View {
+    uint8_t unknown_00[3], length;
+    uint32_t word[5];
+} SfDrawMove24View;
+#ifndef SF_PS1_MATCHING
+_Static_assert(sizeof(SfRectangleWords8View) == 8, "rectangle word view size");
+_Static_assert(sizeof(SfDrawMove24View) == 24
+               && offsetof(SfDrawMove24View, length) == 3
+               && offsetof(SfDrawMove24View, word) == 4, "draw-move packet view");
+#endif
+void SetDrawMove(SfDrawMove24View *packet,
+                 const SfRectangleWords8View *rectangle, int32_t x, int32_t y);
 void SysChangeLevel(int32_t level, uint32_t no_continue, uint32_t pushing);
 extern const SfRectangleView sf3_change_clear_rectangle;
 extern uint32_t gContinueLevel[];
