@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **86 exact shared functions, 6,296 code bytes**:
-fourteen source adaptations from SF1, thirty-two from SF2, and forty new C reconstructions
+The SF3 retail build now has **87 exact shared functions, 6,400 code bytes**:
+fourteen source adaptations from SF1, thirty-three from SF2, and forty new C reconstructions
 guided by the SF2 prototype map. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -96,6 +96,13 @@ Commit `82fb6c677f3a2670ec534d526ac7a836ae63216c` supplies
 SF3 builds. The signed 16-bit coordinate pairs are summed in full-width
 temporaries and divided by two with truncation toward zero; operand constraints
 retain the retail register allocation and full-width loads.
+The earlier `81ce8f49ec91ab66377ed792287087ef093f3dee` also supplies
+`EGSDisplayBuildPoly4FTrans`. As with the other packet builders, SF3 adds a
+first-word clear, producing a 104-byte body. The adapted C compiles exactly
+at the addresses of all five SF3 builds. Those regional bodies are not
+raw-identical: the direct jump at function offset `0x50` relocates to each
+build's own return sequence at offset `0x60`. The manifest records each
+regional hash and this relocation rather than claiming identical bytes.
 
 | Name | SF2 retail | SF2 mapped prototype | SF3 retail | Exact bytes |
 | --- | --- | --- | --- | ---: |
@@ -131,8 +138,9 @@ retain the retail register allocation and full-width loads.
 | `NPCPathDeltaToAction` | `0x8007C30C` | `0x80078964` | `0x8007E8B8` | 76 |
 | `iMovementGobjUpdateMovement` | `0x8006852C` | `0x80065CA0` | `0x8006A98C` | 132 |
 | `iGameCameraScriptedCamGetMidPoint` | `0x80037F00` | `0x80037A30` | `0x80038D48` | 144 |
-| **SF2-sourced subtotal** | | | | **2,400** |
-| **Subtotal from sibling C** | | | | **3,140** |
+| `EGSDisplayBuildPoly4FTrans` (adapted) | `0x80012A20` | `0x800129A8` | `0x80012B20` | 104 |
+| **SF2-sourced subtotal** | | | | **2,504** |
+| **Subtotal from sibling C** | | | | **3,244** |
 
 The SF2 prototype map names forty further routines. Thirty-seven have
 complete instruction sequences shared with all five supplied SF3 builds;
@@ -186,7 +194,7 @@ the SF3 code returns the matching node address.
 | `snd_MuteMIDIChannel` | `0x800F6F0C` | `0x80100964` | 24 |
 | `snd_UnmuteMIDIChannel` | `0x800F6F24` | `0x8010097C` | 28 |
 | **SF3 map-guided subtotal** | | | **3,156** |
-| **Grand total** | | | **6,296** |
+| **Grand total** | | | **6,400** |
 
 The flashlight frame helper normalizes its byte flag and writes observed
 words at offsets 4 and 8. The camera getter reads offset `0xdc`, while the
