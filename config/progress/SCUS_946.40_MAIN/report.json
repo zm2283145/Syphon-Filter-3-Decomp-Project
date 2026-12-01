@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 0.31785753,
+    "fuzzy_match_percent": 0.33068064,
     "total_code": "1029392",
-    "matched_code": "3272",
-    "matched_code_percent": 0.31785753,
+    "matched_code": "3404",
+    "matched_code_percent": 0.33068064,
     "matched_data_percent": 100.0,
     "total_functions": 1918,
-    "matched_functions": 46,
-    "matched_functions_percent": 2.3983316,
+    "matched_functions": 47,
+    "matched_functions_percent": 2.4504693,
     "complete_data_percent": 100.0,
-    "total_units": 87
+    "total_units": 89
   },
   "units": [
     {
@@ -9226,16 +9226,16 @@
     {
       "name": "core/unrecovered_800A466C",
       "measures": {
-        "total_code": "16456",
+        "total_code": "15864",
         "matched_data_percent": 100.0,
-        "total_functions": 52,
+        "total_functions": 49,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "16456",
+          "size": "15864",
           "metadata": {}
         }
       ],
@@ -9533,24 +9533,77 @@
           "size": "340",
           "metadata": {},
           "address": "15524"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md"
+      }
+    },
+    {
+      "name": "core/iTranslateString",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "132",
+        "matched_code": "132",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_800A8464",
+          "name": ".text",
           "size": "132",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "iTranslateString",
+          "size": "132",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "15864"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/translate_string.c"
+      }
+    },
+    {
+      "name": "core/unrecovered_800A84E8",
+      "measures": {
+        "total_code": "460",
+        "matched_data_percent": 100.0,
+        "total_functions": 2,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "460",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_800A84E8",
           "size": "124",
           "metadata": {},
-          "address": "15996"
+          "address": "0"
         },
         {
           "name": "sub_800A8564",
           "size": "336",
           "metadata": {},
-          "address": "16120"
+          "address": "124"
         }
       ],
       "metadata": {
