@@ -52,6 +52,53 @@
   },
   "functions": [
     {
+      "name": "EGSHogGetBlockName", "source_path": "src/recovered/hog_block_name.c",
+      "source_project": "sf2", "source_commit": "d7f4f0eb19c4d11e0457734f5553ca8ce1bbb600", "source_file": "src/recovered/hog_block_name.c",
+      "address": "0x800279E4", "size": 212, "target_sha256": "53f5f9cfc5c407dee56bb7b70805a9ff134ad48163d3db58b8670fac2eaf7254",
+      "sf2_retail_address": "0x80027038", "sf2_retail_sha256": "6e0ea99a20a5ebb6ad381f2f69fb7dc50f0e59d278e24a6accd3ea54bebfc1c4",
+      "sf2_prototype_address": "0x80026CD0", "sf2_prototype_sha256": "ee13e42776dbc8178439a7eb345bf3b7c7f2fd5b19215da93846a7f7d1777c75",
+      "sf2_january_prototype_address": "0x800270C0", "sf2_january_prototype_sha256": "163c8569b9c5f834d134cfc6cafbe48b4ede733d3a4ebb22f0798b23a103d0ed",
+      "compiler": "gcc-2.7.2-psx",
+      "source_provenance": "Pinned natural SF2 C/profile with project include only; no asm, constraints, fixed registers, dummy stack, emitted instructions, or original local/type claim. Independently verified against both complete named originals and all five actual SF3 bodies.",
+      "behavior_notes": "Null hog/header/output returns1 before signed index/count validation returns14; failure leaves output untouched. Walk sequential NUL strings including empty names/terminators, using wrapping unsigned offset and inline mutable guest header views. Store full guest name address and return0. Real8B frame, not an invented local array.",
+      "entry_evidence": {
+        "unique_complete_body_all_five_builds": true, "both_original_mapped_sizes": 212,
+        "internal_jumps": {"0x20": "0xC8", "0x44": "0xC8"},
+        "all_other_original_bytes_identical": true, "no_calls_or_global_bindings": true,
+        "prologue": "BEQ hog,NULL followed by real8B stack adjustment in delay slot; stack restored at+C8 before JR+CC/NOP+D0.",
+        "retail_main_direct_callers": [],
+        "retail_embedded_payload_jal": "0x801BD464",
+        "retail_overlay_caller": {"file": "BIN/INIT.OVL", "file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d", "jal_file_offset": "0xE9B4", "context_size": 80, "context_file_offset": "0xE9A4"},
+        "caller_notes": "Unique80B actual overlay context equals declared executable-payload copy; passes full index inS2 and stack output+38, ignores status, increments index and compares saved count. No runtime overlay load-address mapping or caller/overlay C credit asserted."
+      },
+      "sf3_august_address": "0x800285B4", "sf3_august_sha256": "0953fbd3915146185e0a09bdfd0ffe88393e1e2970f1b2f6f64849c050f13de2",
+      "sf3_october_address": "0x80027AA0", "sf3_october_sha256": "ad27ace1dcb14d905d8c61ff981fd14397f5557632e54d7ff5dcabb40eb0184f",
+      "sf3_demo_ntsc_address": "0x80027E3C", "sf3_demo_ntsc_sha256": "6bd7fcacc7ab5472d717294cdc36c50957d762701fc5bf3cfac2ea23ea6c6368",
+      "sf3_demo_pal_s_address": "0x80027404", "sf3_demo_pal_s_sha256": "ad3139fe0ca69d2759ea0406e67b70ad0f1453372c47af43d2612cccd6822b59"
+    },
+    {
+      "name": "EGSHogGetIdByName", "source_path": "src/recovered/hog_id_by_name.c",
+      "source_project": "sf2", "source_commit": "e59e6e8bf9c1fbe1b3bed5932494b8b5e261f533", "source_file": "src/recovered/hog_id_by_name.c",
+      "address": "0x800278F8", "size": 236, "target_sha256": "347e049dacfd24170550509eed2891663031c2c12e5cd200d19845657d09c1a8",
+      "sf2_retail_address": "0x80026F4C", "sf2_retail_sha256": "9cc5fb526e9851df885ae4b33b971f6d00b440df14d10394064f685c5c435b72",
+      "sf2_prototype_address": "0x80026BE4", "sf2_prototype_sha256": "2427aab7fe1dad1dd73af1541d04fec70b76d8b09b11a31c348ff23dde708049",
+      "sf2_january_prototype_address": "0x80026FD4", "sf2_january_prototype_sha256": "ef23499386e1b3f4f4ec342f22cba79c9f6de46065f22cc2e16b47a9ee095885",
+      "compiler": "gcc-2.7.2-psx", "linker_symbols": {"strcmp": "0x800FB018"},
+      "source_provenance": "Pinned SF2 C/profile with project include and typed BIOS declaration, independently verified against complete actual SF3 body. Mutable guest views and pin's local v0-bound tail result/one empty tie retained; no emitted instructions or original qualifier/local-name claim.",
+      "bounded_header_evidence": {"minimum_size": 20, "names_offset_field": "0x0C", "notes": "Two actual LW+0C accesses identify an unsigned relative names offset; replace only previously unknown4B member. Other offsets/size unchanged. Sequential NUL-terminated strings, not fixed stride/case folding or an original complete header declaration."},
+      "behavior_notes": "No hog/header/name null checks. Signed index compared with SIGNED count at+4, reload header/name base after failed strcmp and final count after loop. Wrapping unsigned offset includes each terminating zero, including empty strings. Return full signed index or-1; not bool or low-byte result.",
+      "entry_evidence": {"unique_complete_body_all_five_builds": true, "both_original_mapped_sizes": 236, "only_call_relocation_offset": "0x44", "all_other_original_bytes_identical": true, "no_internal_absolute_jumps": true, "retail_main_direct_caller": "0x8002BDD4", "retail_additional_embedded_payload_jal": "0x801BE688", "main_caller_consumption": "Saves full V0 inS0 thenBLTZ; nonnegative value passed to existing Size/Block helpers at2BDEC/2BDFC. Additional declared-payload copy passes fullV0 as Size index; no runtime overlay load-address mapping asserted. No caller/overlay bytes credited here."},
+      "callee_bindings": {"strcmp": {"address": "0x800FB018", "validated_size": 12, "target_sha256": "06f1ee44ad98f3fdd7dba77c6b8d305cb0094517fb4c8c4b3553c75115f7fd6c", "bios_a0_function": "0x17", "c_credit": false, "notes": "Same independently verified genuine BIOS entry as EGSFileSearchCD in every region; no wrapper/padding C credit."}},
+      "sf3_august_address": "0x800284C8", "sf3_august_sha256": "8e2f17c1ab2b30bba58eb8afdc62e80215cf506795748caf5b7aa173fa02ccfc",
+      "sf3_october_address": "0x800279B4", "sf3_october_sha256": "e779afbd99cd07dcee8d9aa9e4904be5d13e98711b1b6402ac2ae7f1c8c26629",
+      "sf3_demo_ntsc_address": "0x80027D50", "sf3_demo_ntsc_sha256": "59dfb3eef57841404328b350d5c852cdb3502b3992b46ebd9f091b445a083d11",
+      "sf3_demo_pal_s_address": "0x80027318", "sf3_demo_pal_s_sha256": "f4bd251b2829983c72eb0baa132102dde5768aa4f5255d2438b6477c3bcace9c",
+      "regional_linker_symbols": {
+        "august": {"strcmp": "0x800FCE74"}, "october": {"strcmp": "0x800FB23C"},
+        "demo_ntsc": {"strcmp": "0x800FBA5C"}, "demo_pal_s": {"strcmp": "0x800F9E58"}
+      }
+    },
+    {
       "name": "EGSFileSearchCD", "source_path": "src/recovered/file_search_cd.c",
       "source_project": "sf2", "source_commit": "e1ca87e2bb22979fe37d0932fd39baa8f2086705", "source_file": "src/recovered/file_search_cd.c",
       "address": "0x800267CC", "size": 248, "target_sha256": "4022eb467ddef05f315fef9d828d6351b6ab8a842475f78d5316cf8362bfacf5",

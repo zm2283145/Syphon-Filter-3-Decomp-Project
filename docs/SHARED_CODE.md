@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **163 exact shared functions, 14,780 code bytes**:
-seventeen source adaptations from SF1, ninety-one from SF2, and fifty-five new C reconstructions
+The SF3 retail build now has **165 exact shared functions, 15,228 code bytes**:
+seventeen source adaptations from SF1, ninety-three from SF2, and fifty-five new C reconstructions
 guided by the SF2 prototype map. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -504,6 +504,31 @@ delay slots and one indexed add; nine calls and six closed own jumps are
 checked independently in each actual build. SDK, BIOS, nested helpers, and
 the previously reconstructed converter add no new C bytes.
 
+Commit `e59e6e8bf9c1fbe1b3bed5932494b8b5e261f533` supplies the complete
+236-byte `EGSHogGetIdByName` C. All five actual SF3 bodies independently
+match the PSX profile, retaining the pinned tail result/empty tie.
+The minimum header's formerly unknown word `+0x0C` is now the observed
+relative names offset; the existing count/offset/data fields and 20-byte
+extent are unchanged. Preserve missing null guards, signed counts,
+header/name-base reloads after comparisons, and NUL-inclusive advancement
+through sequential names, including empty names. Return the full index
+or `-1`, not a boolean. The main caller saves that full result and tests
+its sign before passing a nonnegative index to the already confirmed block
+helpers; an additional embedded executable-payload copy also passes the full
+result as an index, without establishing a runtime overlay load address.
+The same genuine BIOS comparison entry is reused without extra C credit.
+
+Commit `d7f4f0eb19c4d11e0457734f5553ca8ce1bbb600` supplies the natural
+212-byte `EGSHogGetBlockName` C, unchanged except for the project include.
+Both mapped originals and all five actual SF3 bodies preserve the same
+two own-relative jumps to `+0xC8`; no calls or global bindings are needed.
+Null checks precede signed index/count checks; failures leave output
+untouched. Sequential names include empty strings and terminating zeros.
+Inline guest views retain the genuine eight-byte frame without dummy locals.
+A unique 80-byte caller context in the actual retail `BIN/INIT.OVL` equals
+its embedded executable-payload copy and passes an index plus stack output.
+This does not establish a runtime overlay load address or add caller C credit.
+
 | Name | SF2 retail | SF2 mapped prototype | SF3 retail | Exact bytes |
 | --- | --- | --- | --- | ---: |
 | `ObjectHelicopterPartsCheck` | `0x80047CE0` | `0x800469CC` | `0x80048D14` | 36 |
@@ -597,8 +622,10 @@ the previously reconstructed converter add no new C bytes.
 | `EGSFileRead` | `0x80026414` | `0x80025FF4` | `0x80026C7C` | 404 |
 | `JoystickIsDirInputDeactivated` | `0x8005019C` | not this body | `0x800516FC` | 164 |
 | `EGSFileSearchCD` | `0x80025F64` | `0x80025B20` | `0x800267CC` | 248 |
-| **SF2-sourced subtotal** | | | | **9,880** |
-| **Subtotal from sibling C** | | | | **10,864** |
+| `EGSHogGetIdByName` | `0x80026F4C` | `0x80026BE4` | `0x800278F8` | 236 |
+| `EGSHogGetBlockName` | `0x80027038` | `0x80026CD0` | `0x800279E4` | 212 |
+| **SF2-sourced subtotal** | | | | **10,328** |
+| **Subtotal from sibling C** | | | | **11,312** |
 
 The SF2 prototype map names fifty-five further routines. Forty have
 complete instruction sequences shared with all five supplied SF3 builds;
@@ -673,7 +700,7 @@ the SF3 code returns the matching node address.
 | `EGSHogGetBlock` | `0x800269C0` | `0x800276D4` | 112 |
 | `EGSHogGetBlockSize` | `0x80026A30` | `0x80027744` | 104 |
 | **SF3 map-guided subtotal** | | | **3,916** |
-| **Grand total** | | | **14,780** |
+| **Grand total** | | | **15,228** |
 
 The two HOG block helpers are independently authored from both named original
 intervals and actual SF3 code/callers; no sibling C was imported. Both complete
@@ -883,7 +910,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 163 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 165 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -899,11 +926,26 @@ retail executable hash and each function's original bytes. Build objects,
 compiler downloads, and game inputs stay ignored under `local/` and
 `analysis/`.
 
+For bounded peer-family triage, `tools/triage_candidates.py` accepts a
+source `--map` and `--source-exe`, repeatable `--target PROFILE=EXE`,
+optional mapped `--names`, and an ignored JSON `--out`. Supported profiles
+are `retail`, `august`, `october`, `demo_ntsc`, and `demo_pal_s`.
+It normalizes each target once per invocation, excludes overlapping
+manifest-credited intervals, and ranks uncovered landmarks by regional
+coverage then bytes. Every run reads fresh inputs and records map,
+manifest, payload hashes, load addresses, and policy identity; no persisted
+cache can certify a match. J/JAL, LUI, and GP-immediate masks are discovery
+heuristics and can hide differing constants or bindings. Own J26 relative
+targets remain checked. A landmark is never C credit: independently prove
+boundaries, every field/callee/global/ABI, and complete matching C against
+actual inputs. Explore only affected source groups, then retain all full
+regression, accounting, provenance, and actual/regional publication gates.
+
 The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 14,780 exact bytes, 14,728 lie in the main code scope
+module ownership. Of the 15,228 exact bytes, 15,176 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

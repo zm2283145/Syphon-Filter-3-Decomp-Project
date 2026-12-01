@@ -182,7 +182,7 @@ typedef struct SfHogHeader {
     uint8_t unknown_00[4];
     uint32_t block_count;
     uint32_t offsets_offset;
-    uint8_t unknown_0c[4];
+    uint32_t names_offset;
     uint32_t data_offset;
 } SfHogHeader;
 
@@ -276,6 +276,8 @@ int32_t EGSFrameLinkParent(SfFrame *frame, SfFrame *parent);
 uint32_t EGSHogGetBlockCount(const SfHog *hog);
 int32_t EGSHogGetBlock(const SfHog *hog, int32_t index, SfAddress *block);
 int32_t EGSHogGetBlockSize(const SfHog *hog, int32_t index, uint32_t *size);
+int32_t EGSHogGetIdByName(SfHog *hog, const char *name);
+int32_t EGSHogGetBlockName(SfHog *hog, int32_t index, SfAddress *name);
 uint32_t EGSMath_VectorINTtoFIX(const uint32_t *input, uint32_t *output);
 uint32_t TextComputeChecksum(const uint8_t *text);
 int32_t CobjAddCollisionBoxGobj(SfCollisionBoxOwner12 *owner, uint32_t unused_1,
