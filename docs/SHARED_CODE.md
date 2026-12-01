@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **157 exact shared functions, 13,348 code bytes**:
-seventeen source adaptations from SF1, eighty-seven from SF2, and fifty-three new C reconstructions
+The SF3 retail build now has **159 exact shared functions, 13,564 code bytes**:
+seventeen source adaptations from SF1, eighty-seven from SF2, and fifty-five new C reconstructions
 guided by the SF2 prototype map. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -543,7 +543,7 @@ neither SDK C nor its nested target adds reconstructed bytes.
 | **SF2-sourced subtotal** | | | | **8,664** |
 | **Subtotal from sibling C** | | | | **9,648** |
 
-The SF2 prototype map names fifty-three further routines. Forty have
+The SF2 prototype map names fifty-five further routines. Forty have
 complete instruction sequences shared with all five supplied SF3 builds;
 `EGSDisplayBuildLineF` and `EGSDisplayBuildTile1` instead have the additional
 SF3 first-word clear. `iTextGetWindowOffsets` matches four SF3 builds but has
@@ -613,8 +613,24 @@ the SF3 code returns the matching node address.
 | `snd_SetGlobalExcite` | `0x800F2DBC` | `0x800FE844` | 40 |
 | `snd_GetGlobalExcite` | `0x800F2DE4` | `0x800FE86C` | 12 |
 | `iSniperGetHighestSetMode` | `0x800473D8` (mode-8 variant) | `0x800496CC` | 64 |
-| **SF3 map-guided subtotal** | | | **3,700** |
-| **Grand total** | | | **13,348** |
+| `EGSHogGetBlock` | `0x800269C0` | `0x800276D4` | 112 |
+| `EGSHogGetBlockSize` | `0x80026A30` | `0x80027744` | 104 |
+| **SF3 map-guided subtotal** | | | **3,916** |
+| **Grand total** | | | **13,564** |
+
+The two HOG block helpers are independently authored from both named original
+intervals and actual SF3 code/callers; no sibling C was imported. Both complete
+bodies compile exactly in all five builds with their own internal jumps.
+They retain signed index/count comparisons and statuses 1/14/0. GetBlock
+checks the output pointer and adds the header base, relative-data word at
+`+16`, and selected offset in the header-relative table at `+8`, wrapping
+guest addresses to 32 bits.
+GetBlockSize reads current then successor offsets and writes their unsigned
+difference, deliberately retaining the original's missing output-null check.
+The existing bounded header view is extended only to observed byte 19;
+bytes `+12..15` remain unknown. One bound index-to-entry carrier and two
+empty tied constraints retain the size helper's observed allocation without
+emitted instructions or a claim about original local declarations.
 
 `iSniperGetHighestSetMode` reads the word at substate offset 8 and returns
 the highest enabled mode from 9 down to 1, or zero. Higher bits are ignored.
@@ -807,7 +823,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 157 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 159 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -827,7 +843,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 13,348 exact bytes, 13,296 lie in the main code scope
+module ownership. Of the 13,564 exact bytes, 13,512 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
