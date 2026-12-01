@@ -52,6 +52,156 @@
   },
   "functions": [
     {
+      "name": "sf3_hog_open_with_buffer",
+      "source_path": "src/recovered/hog_open_with_buffer.c",
+      "address": "0x8002753C",
+      "size": 144,
+      "target_sha256": "ea023953e58e3374e24407c447705f6c67cde3d395f2dcdb06aaa514738b840f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "sf3_hog_name_sentinel": "0x80121B5C",
+        "EGSFileOpen": "0x80026A9C",
+        "EGSHogOpen_Common": "0x800272C8"
+      },
+      "source_project": "sf3_reconstruction_from_actual_executable",
+      "source_provenance": "Own reconstruction from complete actual SF3 instructions, genuine neighboring boundaries/callers and previously verified child bindings. Function name is AUTHORED, not a recovered original MAP name. Both available SF2 MAP listings omit these two APIs; no imported sibling C or nonexistent original interval is credited. Natural PSX, no asm/constraints/fixed registers/instruction patches. Fresh complete-source C equality in ALL5 actual images.",
+      "original_symbol_name": null,
+      "entry_evidence": {
+        "authored_role_name": true,
+        "unique_complete_actual_body_all_five_images": true,
+        "retail_bounds": "0x8002753C+144",
+        "closed_own_j26_preserved": true,
+        "no_runtime_overlay_load_address_claim": true,
+        "neighboring_boundaries": "Immediately follows complete DirectoryOnly268/release or328/assertion variant and ends at independently C-exact EGSHogOpen120. Actual retail JAL at275A4 targetsCommon272C8:275A4 is CALLSITE, not another entry."
+      },
+      "sf2_prototype_address": null,
+      "sf2_january_prototype_address": null,
+      "sf3_august_address": "0x8002810C",
+      "sf3_august_sha256": "6388d609ba3b8f97d8e10c39cae79dcfe8e983e622e91d9c4240a0e9a2cb815e",
+      "sf3_october_address": "0x800275F8",
+      "sf3_october_sha256": "136602e4b50d87166152128113021b9fea5408f3ccfa5a071d765ff992c06e5c",
+      "sf3_demo_ntsc_address": "0x80027994",
+      "sf3_demo_ntsc_sha256": "21d51a4b89bf8ea9a595e10724c0a07662d94ad021404cd2ba1444631b0b1571",
+      "sf3_demo_pal_s_address": "0x80026F5C",
+      "sf3_demo_pal_s_sha256": "ee297dc614b019f1adfa2ffe7121726109289b48c26e6148a02ba646029c2263",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "sf3_hog_name_sentinel": "0x80123CE4",
+          "EGSFileOpen": "0x800275B4",
+          "EGSHogOpen_Common": "0x80027E24"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "sf3_hog_name_sentinel": "0x80121C80",
+          "EGSFileOpen": "0x80026B58",
+          "EGSHogOpen_Common": "0x80027384"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "sf3_hog_name_sentinel": "0x80122650",
+          "EGSFileOpen": "0x80026E3C",
+          "EGSHogOpen_Common": "0x800276AC"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "sf3_hog_name_sentinel": "0x801204C8",
+          "EGSFileOpen": "0x800264BC",
+          "EGSHogOpen_Common": "0x80026CE8"
+        }
+      },
+      "behavior_notes": "Five-word wrapper: reject NULL/name-sentinel/outputNULL with1 WITHOUT clearing output. Then clear caller output, real EGSFileOpen(name,&localfile); on success forward full parameter/output/provided BUFFER/fifthword to genuine Common. Fifthword remains uninterpreted, not narrowed or invented ownership flag. Return real Open/Common status. No invented cleanup on Open failure or optional-output relaxation. Existing FileOpen/Common/sentinel bindings reused exactly; older416B Common remains external-only."
+    },
+    {
+      "name": "sf3_hog_close",
+      "source_path": "src/recovered/hog_close.c",
+      "address": "0x80027644",
+      "size": 108,
+      "target_sha256": "ef6d63636a2297c23077799469f7393aa9abaffa451ef50ad5d938d93fe17321",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMemFree": "0x800262E0"
+      },
+      "source_project": "sf3_reconstruction_from_actual_executable",
+      "source_provenance": "Own reconstruction from complete actual SF3 instructions, genuine neighboring boundaries/callers and previously verified child bindings. Function name is AUTHORED, not a recovered original MAP name. Both available SF2 MAP listings omit these two APIs; no imported sibling C or nonexistent original interval is credited. Natural PSX, no asm/constraints/fixed registers/instruction patches. Fresh complete-source C equality in ALL5 actual images.",
+      "original_symbol_name": null,
+      "entry_evidence": {
+        "authored_role_name": true,
+        "unique_complete_actual_body_all_five_images": true,
+        "retail_bounds": "0x80027644+108",
+        "closed_own_j26_preserved": true,
+        "no_runtime_overlay_load_address_claim": true,
+        "neighboring_boundaries": "Immediately follows known Open120 and ends at independently named/mapped36B count-getter landmark; no getter promotion or changed sentinel result."
+      },
+      "sf2_prototype_address": null,
+      "sf2_january_prototype_address": null,
+      "sf3_august_address": "0x80028214",
+      "sf3_august_sha256": "5d32ee588bf1548bb5c021e803aa81ebf09c5baa85ab145f9018f28be5ac16ad",
+      "sf3_october_address": "0x80027700",
+      "sf3_october_sha256": "0fa2c1a00b265906997c3be8bbd31d0afc0f55d0ccef985464ae235777b514ea",
+      "sf3_demo_ntsc_address": "0x80027A9C",
+      "sf3_demo_ntsc_sha256": "acd095eae2b749219d8a31c02615f5ee9e2e6be2837823bac8502e2cc802581b",
+      "sf3_demo_pal_s_address": "0x80027064",
+      "sf3_demo_pal_s_sha256": "77aa88051fcf6df56bd1f2f6787d2329a92cc98477bcc23630348bbca5d7f799",
+      "regional_linker_symbols": {
+        "august": {
+          "EGSMemFree": "0x80026B9C"
+        },
+        "october": {
+          "EGSMemFree": "0x8002639C"
+        },
+        "demo_ntsc": {
+          "EGSMemFree": "0x80026424"
+        },
+        "demo_pal_s": {
+          "EGSMemFree": "0x80025D00"
+        }
+      },
+      "behavior_notes": "Caller holds GUEST handle address in one word. NULL caller pointer/zero handle/zero header returns1 and leaves output unchanged. Success Free(header), then RELOAD handle from caller word for SECOND Free, finally clear caller word and return0. Preserve original call/alias order, no malloc ownership/optional-buffer guard, no access to unknown handle+4. Reuses Free12 native C or older72 assertion reference without extra callee C/byte credit.",
+      "external_free_reference": {
+        "retail": {
+          "address": "0x800262E0",
+          "size": 12,
+          "sha256": "f5781e9298859ed7a83c2d1369b5c9297e80d287ce786a191e66c822a882e82f",
+          "c_credit_here": false,
+          "notes": "Reuse established Free12/native or externally bound72/assertion variant; actual two direct callers and older Common416 independently select same entry; observed heap-current SDA store preserved. No new Free C credit."
+        },
+        "august": {
+          "address": "0x80026B9C",
+          "size": 72,
+          "sha256": "1810245fd11385b78a86cb9659e4490e101eca98a55cb326a356d985e268d405",
+          "c_credit_here": false,
+          "notes": "Reuse established Free12/native or externally bound72/assertion variant; actual two direct callers and older Common416 independently select same entry; observed heap-current SDA store preserved. No new Free C credit."
+        },
+        "october": {
+          "address": "0x8002639C",
+          "size": 12,
+          "sha256": "83b80b8e812b8aeacfa787af2b8353c0afc98bff4d5bee27573a4f121b107202",
+          "c_credit_here": false,
+          "notes": "Reuse established Free12/native or externally bound72/assertion variant; actual two direct callers and older Common416 independently select same entry; observed heap-current SDA store preserved. No new Free C credit."
+        },
+        "demo_ntsc": {
+          "address": "0x80026424",
+          "size": 72,
+          "sha256": "9c7d5f0c5a50deeaa0f60347b5504367912a00c16bd5d9ac37bb091be39d77bf",
+          "c_credit_here": false,
+          "notes": "Reuse established Free12/native or externally bound72/assertion variant; actual two direct callers and older Common416 independently select same entry; observed heap-current SDA store preserved. No new Free C credit."
+        },
+        "demo_pal_s": {
+          "address": "0x80025D00",
+          "size": 12,
+          "sha256": "83b80b8e812b8aeacfa787af2b8353c0afc98bff4d5bee27573a4f121b107202",
+          "c_credit_here": false,
+          "notes": "Reuse established Free12/native or externally bound72/assertion variant; actual two direct callers and older Common416 independently select same entry; observed heap-current SDA store preserved. No new Free C credit."
+        }
+      }
+    },
+    {
       "name": "StreamLock",
       "address": "0x800A6934",
       "size": 100,

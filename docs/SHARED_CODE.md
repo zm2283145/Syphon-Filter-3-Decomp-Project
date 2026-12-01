@@ -1,6 +1,6 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **185 exact shared functions, 18,172 code bytes**:
+The SF3 retail build now has **187 exact shared functions, 18,424 code bytes**:
 seventeen source adaptations from SF1, ninety-three from SF2, and fifty-six new C reconstructions
 guided by the SF2 prototype map. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
@@ -829,8 +829,31 @@ the SF3 code returns the matching node address.
 | `EGSHogGetBlock` | `0x800269C0` | `0x800276D4` | 112 |
 | `EGSHogGetBlockSize` | `0x80026A30` | `0x80027744` | 104 |
 | `EGSHogGetBlockInfoFromHeader` | `0x80026DA4` | `0x80027AB8` | 304 |
-| **SF3 map-guided subtotal** | | | **4,220** |
-| **Grand total** | | | **18,172** |
+| `sf3_hog_open_with_buffer` (authored name) | not in either MAP | `0x8002753C` | 144 |
+| `sf3_hog_close` (authored name) | not in either MAP | `0x80027644` | 108 |
+| **SF3 map-guided/native subtotal** | | | **4,472** |
+| **Grand total** | | | **18,424** |
+
+These two authored-name HOG APIs are reconstructed from complete actual
+SF3 intervals, **not** imported from a sibling source or assigned an
+invented original MAP name. Both available SF2 MAP listings omit them.
+Natural PSX C independently matches all five actual SF3 builds, without
+assembly, constraints or instruction edits. The 144-byte wrapper follows
+DirectoryOnly and precedes the already verified 120-byte Open. It applies
+the same name/sentinel/output guards, clears output before FileOpen, and
+forwards the provided buffer and **full fifth word** to Common only on
+success. That fifth word remains uninterpreted. The retail call at
+`0x800275A4` targets `0x800272C8`; it is not another function entry.
+
+The 108-byte close wrapper follows Open and ends at the named count-getter
+landmark. Null caller pointer, zero handle, or zero header returns one
+without changing output. Success frees the header, **reloads the handle
+from the caller word** for the second Free, then clears that word and
+returns zero. The known Free12 and older external-only Free72 variants
+are reused without extra credit; the older bound is independently checked
+through its complete body, existing Common416 consumer and heap-current
+SDA store. No new ownership, cleanup or optional-buffer guards are added,
+and no change or new credit is made to the adjacent count getter.
 
 The two HOG block helpers are independently authored from both named original
 intervals and actual SF3 code/callers; no sibling C was imported. Both complete
@@ -1062,7 +1085,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 185 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 187 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -1097,7 +1120,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 18,172 exact bytes, 18,120 lie in the main code scope
+module ownership. Of the 18,424 exact bytes, 18,372 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

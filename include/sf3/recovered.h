@@ -198,6 +198,10 @@ int32_t EGSHogOpen_Common(SfAddress file, uint32_t parameter, SfAddress *hog,
 int32_t EGSHogOpenDirectoryOnly(const char *name, uint32_t parameter,
                                SfAddress *header);
 int32_t EGSHogOpen(const char *name, uint32_t parameter, SfAddress *hog);
+int32_t sf3_hog_open_with_buffer(const char *name, uint32_t parameter,
+                                 SfAddress *hog, uint8_t *buffer,
+                                 uint32_t reserved);
+int32_t sf3_hog_close(SfAddress *hog);
 int32_t EGSFileReadHogDirectory(SfFileSlot *file, SfHogSectorHeaderView *header);
 extern const char sf3_hog_name_sentinel;
 extern uint8_t sf3_hog_store_cd_footer;
