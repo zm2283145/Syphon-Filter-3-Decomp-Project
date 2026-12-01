@@ -52,6 +52,194 @@
   },
   "functions": [
     {
+      "name": "iSysCloseWindows",
+      "address": "0x8002AC84",
+      "size": 56,
+      "target_sha256": "f9fa2ba0fcdf3e3af0e90eb7ad3e8a09a66c2811ce93c9f077e1e25e6a2d39f4",
+      "source_path": "src/recovered/sys_close_windows.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "mDemoWin": "0x80121BA0",
+        "_gp": "0x80121938",
+        "TextRemoveWindow": "0x800A8920"
+      },
+      "source_project": "sf2",
+      "source_commit": "6ef5000ed2af227d414bf4fd296754abbacd15b3",
+      "sf2_source_path": "src/recovered/sys_close_windows.c",
+      "sf2_source_git_blob": "33001872650e34fc676b50bfe62b2b6d85af74ae",
+      "sf2_retail_address": "0x8002a300",
+      "sf2_retail_size": 56,
+      "sf2_retail_sha256": "cddfb8ad6caab9b37b17661f0191ede63262636389da78617766077fce154874",
+      "regional_linker_symbols": {
+        "august": {
+          "mDemoWin": "0x80123D2C",
+          "_gp": "0x80123A80",
+          "TextRemoveWindow": "0x800AA0F0"
+        },
+        "october": {
+          "mDemoWin": "0x80121CC8",
+          "_gp": "0x80121A58",
+          "TextRemoveWindow": "0x800A8A08"
+        },
+        "demo_ntsc": {
+          "mDemoWin": "0x801226A8",
+          "_gp": "0x801223F0",
+          "TextRemoveWindow": "0x800A962C"
+        },
+        "demo_pal_s": {
+          "mDemoWin": "0x80120524",
+          "_gp": "0x801202A0",
+          "TextRemoveWindow": "0x800A8010"
+        }
+      },
+      "prototype_c_verified": true,
+      "sf3_august_address": "0x8002B8A4",
+      "sf3_august_sha256": "4383ef00edccb2dea4f14962146081e942cfe891fe3527a1b91cba8bc13b4538",
+      "sf3_october_address": "0x8002AD54",
+      "sf3_october_sha256": "73748e7b12710b877f2bd1b76595c848f316b045f0f965f126a58ae0484061f3",
+      "sf3_demo_ntsc_address": "0x8002B368",
+      "sf3_demo_ntsc_sha256": "912f7ecfcf151f2a44d1a69a458585c4a8f790221a16892bcc3dafa9df44d3ab",
+      "sf3_demo_pal_s_address": "0x8002A8E8",
+      "sf3_demo_pal_s_sha256": "0ed7eb7a484d5d99130617f2b484ab94b53ddcbc14bc5797cd050a2511c1dcb9",
+      "sf2_prototype_address": "0x8002A01C",
+      "sf2_prototype_size": 56,
+      "sf2_prototype_sha256": "08d39a0f4405c764d4299ba7ee63b986520f9ffa7cf6c669c585da4a0f882a33",
+      "sf2_january_prototype_address": "0x8002A564",
+      "sf2_january_prototype_size": 56,
+      "sf2_january_prototype_sha256": "575435e7ac79afacbd7554663b14913b6128387db777cc55ffc031f21bd229f4",
+      "source_provenance": "ONLYtwoNEW6efownsourceblobsGit/APIauthenticated; existingAngle20/Request124excludedBEFOREbinary/compilerwork. Conservativecompletefixedregister/scalar/branch/storetriage0.2944461s; onlyreviewedGPaddressfields/genuineJALvary. FIRSTpinnednaturalPSX56/defaultCDK44whole10actualmodules+4wholephysicaloriginalsCexact14.5249965s. Noasm/constraints/ABI-narrowing/barrier/dummy/matcherpolicychange.",
+      "behavior_notes": "ReadFULLsigned32mDemoWin; ONLYFFFFFFFF(-1)skips. AnyotherFULLwordpassesexistingTextRemoveWindow, THENstoreFFFFFFFF. Noaddedindexguard/byteorhalfwordnarrowing/loop/nullguard.Minimum4BexternSDAview/nooriginalobjecttype/allocationclaim.",
+      "entry_evidence": {
+        "all_five_known_sys_really_halt_call_targets_agree": true,
+        "all_five_known_text_remove_window_targets_agree": true,
+        "existing_text_remove_window_C_counted_once": true,
+        "minimum_data_view_bytes": 4,
+        "existing_same_address_aliases": {
+          "retail": [],
+          "august": [],
+          "october": [],
+          "demo_ntsc": [],
+          "demo_pal_s": []
+        }
+      }
+    },
+    {
+      "name": "SysScriptEvent",
+      "address": "0x8002AE80",
+      "size": 44,
+      "target_sha256": "4501b2968eaec655ad2a160994eff345000207a7380f1dfd175d05a5efd80364",
+      "source_path": "src/recovered/sys_script_event.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "ScriptEvent": "0x800B6AE0"
+      },
+      "static_carrier24": {
+        "address": "0x8010F33C",
+        "callback_offset": "0x10",
+        "callback_word": "0x8010F34C",
+        "target_sha256": "18159f2c11826ac3c6330d6f9e5bfb389f0d00bdd59a16d0868d0d8c169828de",
+        "scope": "ONLY corresponding24Bstaticcarrier; fiveotherwordsfixed;no fulltable/dispatchconsumer/directproducer/returnABI"
+      },
+      "source_project": "sf2",
+      "source_commit": "6ef5000ed2af227d414bf4fd296754abbacd15b3",
+      "sf2_source_path": "src/recovered/sys_script_event.c",
+      "sf2_source_git_blob": "9af68e6c1f93f249b66cac4daeae53419ce3a185",
+      "sf2_retail_address": "0x8002a4ec",
+      "sf2_retail_size": 44,
+      "sf2_retail_sha256": "205da742322ece7c0165c919770313637d1ba2325bcb6d354d484b67b78f4113",
+      "regional_linker_symbols": {
+        "august": {
+          "ScriptEvent": "0x800B86DC"
+        },
+        "october": {
+          "ScriptEvent": "0x800B6BC8"
+        },
+        "demo_ntsc": {
+          "ScriptEvent": "0x800B7490"
+        },
+        "demo_pal_s": {
+          "ScriptEvent": "0x800B5814"
+        }
+      },
+      "prototype_c_verified": true,
+      "sf3_august_address": "0x8002BAA0",
+      "sf3_august_sha256": "25869a5d50ca71d4d5e6a7e200934c86be32644f383f77e6d504561fd390b1f7",
+      "sf3_october_address": "0x8002AF50",
+      "sf3_october_sha256": "fbeb370380088c19d0266f26d67e5a35b00d22af8d925684b15a863a4bfe20b9",
+      "sf3_demo_ntsc_address": "0x8002B520",
+      "sf3_demo_ntsc_sha256": "cd01ec7e864ba72f3293dc3ebbcb80c50e8a8971dab93f0f76f178a6ad19945c",
+      "sf3_demo_pal_s_address": "0x8002AAA0",
+      "sf3_demo_pal_s_sha256": "2d423a1e834b68d283cab76ea71697a9ccbf354779e7acada2fd517882fe3f53",
+      "sf2_prototype_address": "0x8002A1C4",
+      "sf2_prototype_size": 44,
+      "sf2_prototype_sha256": "c08cc6d5e7d1d6ca7092379e89dbca24db623856693712b5d3592fbe94098b44",
+      "sf2_january_prototype_address": "0x8002A70C",
+      "sf2_january_prototype_size": 44,
+      "sf2_january_prototype_sha256": "095b387b38a129fd778e370875db5d92ddc22106b9c1fe152f72eae9907db307",
+      "source_provenance": "ONLYtwoNEW6efownsourceblobsGit/APIauthenticated; existingAngle20/Request124excludedBEFOREbinary/compilerwork. Conservativecompletefixedregister/scalar/branch/storetriage0.2944461s; onlyreviewedGPaddressfields/genuineJALvary. FIRSTpinnednaturalPSX56/defaultCDK44whole10actualmodules+4wholephysicaloriginalsCexact14.5249965s. Noasm/constraints/ABI-narrowing/barrier/dummy/matcherpolicychange.",
+      "behavior_notes": "ReadFULLwordmessage+12viaREADONLYminimum16Bprefix; forwardunsignedhigh16andlow16asTWO FULLwords. No ABI-narrowing/additionalinputguard/completeoriginalmessagetype/ScriptEventC/returnABIclaim.",
+      "entry_evidence": {
+        "minimum_message_prefix_bytes": 16,
+        "observed_message_word_offset": 12,
+        "observed_callee_argument_words": 2,
+        "all_actual_static_carriers24": {
+          "retail": {
+            "address": "0x8010F33C",
+            "callback_offset": "0x10",
+            "callback_word": "0x8010F34C",
+            "target_sha256": "18159f2c11826ac3c6330d6f9e5bfb389f0d00bdd59a16d0868d0d8c169828de",
+            "scope": "ONLY corresponding24Bstaticcarrier; fiveotherwordsfixed;no fulltable/dispatchconsumer/directproducer/returnABI"
+          },
+          "august": {
+            "address": "0x80111484",
+            "callback_offset": "0x10",
+            "callback_word": "0x80111494",
+            "target_sha256": "cb7839da63e328f3cc5abd28a42dc5de3a69f057743b56bfe493ead9e38fb492",
+            "scope": "ONLY corresponding24Bstaticcarrier; fiveotherwordsfixed;no fulltable/dispatchconsumer/directproducer/returnABI"
+          },
+          "october": {
+            "address": "0x8010F45C",
+            "callback_offset": "0x10",
+            "callback_word": "0x8010F46C",
+            "target_sha256": "0cb8deb6f63747b7ef7aaf42803a44c39e70671317bb9094d0c35b7903e02f0f",
+            "scope": "ONLY corresponding24Bstaticcarrier; fiveotherwordsfixed;no fulltable/dispatchconsumer/directproducer/returnABI"
+          },
+          "demo_ntsc": {
+            "address": "0x8010FDF8",
+            "callback_offset": "0x10",
+            "callback_word": "0x8010FE08",
+            "target_sha256": "4639b4d7c4dc07c3dc6841978cfebffc6624a8d678b0fc58a11f5be96fd234fe",
+            "scope": "ONLY corresponding24Bstaticcarrier; fiveotherwordsfixed;no fulltable/dispatchconsumer/directproducer/returnABI"
+          },
+          "demo_pal_s": {
+            "address": "0x8010DCA8",
+            "callback_offset": "0x10",
+            "callback_word": "0x8010DCB8",
+            "target_sha256": "15525d53ee56112ed7dee539aa86a7a167dd25d496ed7c1a08133214a2834546",
+            "scope": "ONLY corresponding24Bstaticcarrier; fiveotherwordsfixed;no fulltable/dispatchconsumer/directproducer/returnABI"
+          }
+        },
+        "original_mapped_sys_table_carriers24": {
+          "disc4": {
+            "address": "0x80105D58",
+            "target_sha256": "7e5f7472a7266be68b775c5b65004051ed163ee04e8a3b838a4949947b7b86eb"
+          },
+          "january": {
+            "address": "0x8010A568",
+            "target_sha256": "339aef6e76423ffcd44bc7c11355f6830a95d4bbf74cf3669ebaa73d8d93099f"
+          }
+        },
+        "carrier_limits": "Onlycorresponding24Bstaticcarrier/+10functionword;otherfivewordsFIXED. No payloadcopied/allocated,fulltablelayout/dispatchconsumerC/directproducer/formalcallbackreturnconvention/runtimeoverlayclaim",
+        "script_event_child_C_credit": false
+      }
+    },
+    {
       "name": "SysLoadTextureCacheOverlay",
       "address": "0x8002BCE8",
       "size": 152,

@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.2012994,
+    "fuzzy_match_percent": 2.2110138,
     "total_code": "1029392",
-    "matched_code": "22660",
-    "matched_code_percent": 2.2012994,
+    "matched_code": "22760",
+    "matched_code_percent": 2.2110138,
     "matched_data_percent": 100.0,
-    "total_functions": 1954,
-    "matched_functions": 220,
-    "matched_functions_percent": 11.258956,
+    "total_functions": 1956,
+    "matched_functions": 222,
+    "matched_functions_percent": 11.349693,
     "complete_data_percent": 100.0,
-    "total_units": 332
+    "total_units": 336
   },
   "units": [
     {
@@ -4866,16 +4866,16 @@
     {
       "name": "core/unrecovered_80028844",
       "measures": {
-        "total_code": "13476",
+        "total_code": "9280",
         "matched_data_percent": 100.0,
-        "total_functions": 28,
+        "total_functions": 21,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "13476",
+          "size": "9280",
           "metadata": {}
         }
       ],
@@ -5005,48 +5005,166 @@
           "size": "428",
           "metadata": {},
           "address": "8852"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md"
+      }
+    },
+    {
+      "name": "core/iSysCloseWindows",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "56",
+        "matched_code": "56",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_8002AC84",
-          "size": "552",
+          "name": ".text",
+          "size": "56",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "iSysCloseWindows",
+          "size": "56",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "9280"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/sys_close_windows.c"
+      }
+    },
+    {
+      "name": "core/unrecovered_8002ACBC",
+      "measures": {
+        "total_code": "452",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "452",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "sub_8002ACBC",
+          "size": "452",
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md"
+      }
+    },
+    {
+      "name": "core/SysScriptEvent",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "44",
+        "matched_code": "44",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "44",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SysScriptEvent",
+          "size": "44",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/sys_script_event.c"
+      }
+    },
+    {
+      "name": "core/unrecovered_8002AEAC",
+      "measures": {
+        "total_code": "3644",
+        "matched_data_percent": 100.0,
+        "total_functions": 6,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "3644",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_8002AEAC",
           "size": "652",
           "metadata": {},
-          "address": "9832"
+          "address": "0"
         },
         {
           "name": "sub_8002B138",
           "size": "1232",
           "metadata": {},
-          "address": "10484"
+          "address": "652"
         },
         {
           "name": "sub_8002B608",
           "size": "796",
           "metadata": {},
-          "address": "11716"
+          "address": "1884"
         },
         {
           "name": "sub_8002B924",
           "size": "300",
           "metadata": {},
-          "address": "12512"
+          "address": "2680"
         },
         {
           "name": "sub_8002BA50",
           "size": "464",
           "metadata": {},
-          "address": "12812"
+          "address": "2980"
         },
         {
           "name": "sub_8002BC20",
           "size": "200",
           "metadata": {},
-          "address": "13276"
+          "address": "3444"
         }
       ],
       "metadata": {

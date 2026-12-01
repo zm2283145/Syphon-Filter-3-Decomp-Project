@@ -530,6 +530,13 @@ void EGSDeviceControllerVibrate(uint32_t a, uint32_t b, uint32_t c, uint32_t d);
 void SysStopAllSongs(void);
 void SysStopSound(void);
 void iSysCloseWindows(void);
+extern int32_t mDemoWin;
+typedef struct SfSystemMessageView {
+    uint8_t unknown_00[12];
+    uint32_t event;
+} SfSystemMessageView;
+void SysScriptEvent(const SfSystemMessageView *message);
+void ScriptEvent(uint32_t first, uint32_t second);
 void TextInitialize(uint32_t value);
 extern const SfOffset4 sf3_text_camera_defaults;
 extern uint8_t sf3_text_camera_parameter;

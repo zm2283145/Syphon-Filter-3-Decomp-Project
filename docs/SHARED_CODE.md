@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **221 exact C functions, 22,712 code bytes**:
-19 source adaptations from SF1, 137 from SF2, and 65 independently reconstructed
+The SF3 retail build now has **223 exact C functions, 22,812 code bytes**:
+19 source adaptations from SF1, 139 from SF2, and 65 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -704,8 +704,33 @@ This does not establish a runtime overlay load address or add caller C credit.
 | `SysStallCheck` (adapted) | `0x8002B8D0` (176B) | `0x8002B4A0` (176-byte reference) | `0x8002C30C` | 196 |
 | `SysLoadTextureCacheOverlay` (adapted) | `0x8002B354` (132B) | `0x8002AFEC` (132-byte reference) | `0x8002BCE8` | 152 |
 | `iSysFinallyPause` (adapted) | `0x8002B698` | `0x8002B2E4` (164-byte reference) | `0x8002C0D4` | 240 |
-| **SF2-sourced subtotal** | | | | **16,576** |
-| **Subtotal from sibling C** | | | | **17,852** |
+| `iSysCloseWindows` | `0x8002A300` | `0x8002A01C` | `0x8002AC84` | 56 |
+| `SysScriptEvent` | `0x8002A4EC` | `0x8002A1C4` | `0x8002AE80` | 44 |
+| **SF2-sourced subtotal** | | | | **16,676** |
+| **Subtotal from sibling C** | | | | **17,952** |
+
+SF2 pin `6ef5000ed2af227d414bf4fd296754abbacd15b3` supplies the two new
+system-wrapper bodies. Both complete modules independently match all five
+actual SF3 builds and both whole mapped originals: Close56 uses natural PSX C,
+ScriptEvent44 the existing default CDK profile. The two other SDK bodies in
+that peer delta were already canonical in SF3 and are not counted again.
+
+Close reads the full 32-bit demo-window word and skips **only** `-1`.
+It forwards every other full word to the already credited TextRemoveWindow,
+then stores `-1`; no index check or ABI narrowing is added. Both its incoming
+ReallyHalt edge and outgoing Remove edge independently agree with the
+existing C bindings in every build. The new external SDA view observes four
+bytes and allocates no storage.
+
+The script wrapper reads the full word at message offset12 through a
+minimum 16-byte read-only prefix, then forwards its unsigned high and low
+16-bit halves as two full argument words. A corresponding 24-byte static
+carrier has the callback at offset `0x10`, with all other five words fixed;
+retail uses `0x8010F33C` and callback word `0x8010F34C`. Both original map
+data entries were independently read, not inferred from a constant address
+delta. This is static-carrier evidence, not a direct producer, recovered
+dispatch consumer, complete message/table type, formal callback-return
+convention or additional ScriptEvent implementation.
 
 SF2 pin `30bf9d567bebc72f5f058d8935a5d8bc8bd408e9` supplies the cache-loader
 and final-pause leads. The complete 152/240-byte SF3 modules independently
@@ -1094,7 +1119,7 @@ the SF3 code returns the matching node address.
 | `ParticleInitAngle` | `0x8006A4A0` | `0x8006F930` | 20 |
 | `EGSDisplayRequestAnimateHMD` | `0x8001A0C0` | `0x8001AAA8` | 124 |
 | **SF3 map-guided/native subtotal** | | | **4,860** |
-| **Grand total** | | | **22,712** |
+| **Grand total** | | | **22,812** |
 
 Two more **own reconstructions** complete the previously corroborated
 Angle20/NoIR24 and Reg12/Request124 neighbor groups. The already credited
@@ -1405,7 +1430,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 221 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 223 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -1440,7 +1465,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 22,712 exact bytes, 22,660 lie in the main code scope
+module ownership. Of the 22,812 exact bytes, 22,760 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
