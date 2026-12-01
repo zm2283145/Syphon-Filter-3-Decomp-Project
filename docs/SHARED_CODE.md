@@ -1,8 +1,8 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **187 exact shared functions, 18,424 code bytes**:
-seventeen source adaptations from SF1, ninety-three from SF2, and fifty-six new C reconstructions
-guided by the SF2 prototype map. All were rebuilt with
+The SF3 retail build now has **191 exact C functions, 19,108 code bytes**:
+17 source adaptations from SF1, 115 from SF2, and 59 independently reconstructed
+routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
 Nine authored C routines from the [SF1 decomp](https://github.com/zm2283145/Syphon-Filter-Decompilation)
@@ -643,8 +643,45 @@ This does not establish a runtime overlay load address or add caller C credit.
 | `FlushStreamRequests` | `0x800A4A84` | `0x8009F970` | `0x800A74D0` | 252 |
 | `InitStreamRequests` | `0x800A3B90` | `0x8009EB28` | `0x800A6658` | 88 |
 | `StreamRequest` | `0x800A3BE8` | `0x8009EB80` (340B) | `0x800A66B0` | 308 |
-| **SF2-sourced subtotal** | | | | **12,968** |
-| **Subtotal from sibling C** | | | | **13,952** |
+| `iPlaceString` | `0x800A5758` | `0x800A0510` | `0x800A8310` | 340 |
+| `iMoveString` | `0x800A5930` | `0x800A06E8` | `0x800A84E8` | 124 |
+| `iMaybeTextUpdate` | `0x800A566C` | `0x800A0424` | `0x800A8224` | 172 |
+| **SF2-sourced subtotal** | | | | **13,604** |
+| **Subtotal from sibling C** | | | | **14,588** |
+
+Pinned SF2 `a2e6cf83dbaa2b3a0fa6a7772263f3bf6807c52d` supplies
+the new text636 family. Place/Move retain their complete function bodies;
+Maybe changes only the address-only callback symbol and include/header
+wiring. Each has a separate whole-source unit because the already
+counted Translate132 and uncredited getter64 intervene. Natural PSX C
+freshly matches **all five actual SF3 images and both complete named
+original SF2 intervals**. No assembly, constraints or dummy storage are
+added. The bounded views retain glyph16/string28; byte `+0x15` remains
+unnamed, not a recovered complete original declaration.
+
+Place uses signed X/anchor and byte width, with flag `0x40` taking
+priority over `0x08` and signed center division truncating toward zero.
+Its next-glyph X read deliberately precedes the final-index check.
+Move reads the first Y even for an empty string, computes its wrapping
+delta **before** Place, then reloads count. Nonempty strings reuse
+Translate132 once; an empty string still receives the low-halfword Y
+store through the reloaded glyph pointer. No extra guards are invented.
+
+Maybe narrows the pause result to one byte and preserves unsigned tick
+wrap. Its overdue branch can run while paused. `0xFFFFFFFF` suppresses
+only queue registration, **not** the eight-word post
+`(29,4,0xFFFE,0xFFFE,0,0,0,0)` or the later tick reload and `+1` store.
+The conservative scan located Place/Move; Maybe additionally required
+explicitly decoded absolute tick LUI/LW pairs, callback LUI/ADDIU and
+consistent next-update GP references, not a widened discovery mask.
+
+All five actual queue260 references call existing **ListAdd100**, not
+append156; mapped queue268 instead calls Remove172 then Add100.
+The actual callback348 differs from mapped396. These complete bounded
+references, actual Post796 and getter64 receive **no new C credit** or
+blanket original-body equivalence. SysIsPaused48 is independently
+reconstructed and counted once below; all callback service targets are
+also corroborated by their genuine calls within the actual callback.
 
 Pinned SF2 `4a3ea24f2b4e404dacd8b137c5022739474f5c37` supplies the
 five streaming bodies. The callback is natural CDK; the others are PSX,
@@ -831,8 +868,19 @@ the SF3 code returns the matching node address.
 | `EGSHogGetBlockInfoFromHeader` | `0x80026DA4` | `0x80027AB8` | 304 |
 | `sf3_hog_open_with_buffer` (authored name) | not in either MAP | `0x8002753C` | 144 |
 | `sf3_hog_close` (authored name) | not in either MAP | `0x80027644` | 108 |
-| **SF3 map-guided/native subtotal** | | | **4,472** |
-| **Grand total** | | | **18,424** |
+| `SysIsPaused` | `0x8002B93C` | `0x8002C7BC` | 48 |
+| **SF3 map-guided/native subtotal** | | | **4,520** |
+| **Grand total** | | | **19,108** |
+
+The new SysIsPaused48 dependency is **own C**, not another sibling source
+transfer. Its first natural PSX form matches all five actual SF3 builds
+and both complete named original intervals. It returns zero for full
+states 0/5/6/9, one otherwise, preserving unsigned subtraction wrap.
+The actual GP-loaded word is independently the **same word** already
+used by the streaming selector in every build. The new scalar SDA view
+and existing incomplete-array view are linked to that one address;
+neither allocates data or adds alias credit. Existing streaming source
+is unchanged, and Maybe still performs the observed low-byte mask.
 
 These two authored-name HOG APIs are reconstructed from complete actual
 SF3 intervals, **not** imported from a sibling source or assigned an
@@ -1085,7 +1133,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 187 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 191 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -1120,7 +1168,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 18,424 exact bytes, 18,372 lie in the main code scope
+module ownership. Of the 19,108 exact bytes, 19,056 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

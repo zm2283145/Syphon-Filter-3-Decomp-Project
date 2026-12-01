@@ -52,6 +52,403 @@
   },
   "functions": [
     {
+      "name": "iPlaceString",
+      "source_path": "src/recovered/text_place_string.c",
+      "address": "0x800A8310",
+      "size": 340,
+      "target_sha256": "22e4169369f0d1dfc23a2ccf253d50eedb29fc7797282fc13911b6a141702463",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "source_project": "sf2",
+      "source_commit": "a2e6cf83dbaa2b3a0fa6a7772263f3bf6807c52d",
+      "sf2_source_path": "src/recovered/text_strings.c",
+      "sf2_source_git_blob": "542907307c1053750c1f3d34a55a2ad2bd0aa548",
+      "sf2_retail_address": "0x800A5758",
+      "sf2_retail_sha256": "2af1b0c196f58faa4156dd743b5821876ce736d8b819b687478fad24fc0277ad",
+      "source_provenance": "Pinned SF2a2e new text636 source blob independently Git-authenticated/read. Place/Move function bodies unchanged; Maybe changes ONLY callback symbol sf2_text_update_entry to authored sf3_text_update_entry, plus include/header wiring. Separate complete source units preserve intervening already-counted Translate132 and uncredited getter64; no cherry-picked submodule certification. Fresh natural PSX C exact ALL5 actual SF3 plus BOTH full named original SF2 executables; no asm/constraints/dummy storage.",
+      "sf2_prototype_address": "0x800A0510",
+      "sf2_prototype_size": 340,
+      "sf2_prototype_sha256": "1eb02e17df39d947fd73310f8c8b5691fdf70173fcd563c6fceb925e155fac3a",
+      "sf2_january_prototype_address": "0x800A3A3C",
+      "sf2_january_prototype_size": 340,
+      "sf2_january_prototype_sha256": "a2fecace5593a210879e5c00897a7ecbfa953bc8d89acc97a6b06d4ad5995829",
+      "sf3_august_address": "0x800A9AE0",
+      "sf3_august_sha256": "2509da32981046223b69e98691578249bcc5a662f8348579146756a6029ae785",
+      "sf3_october_address": "0x800A83F8",
+      "sf3_october_sha256": "b71a0d6d3784188349d7016a641a11c8f8745258f8685af9ec7b8056f1d54fc6",
+      "sf3_demo_ntsc_address": "0x800A901C",
+      "sf3_demo_ntsc_sha256": "3aa6ab2e0a5e8b43de341dbb0b9b9faa28c023bb8631a5457a41a9abc95c6966",
+      "sf3_demo_pal_s_address": "0x800A7A00",
+      "sf3_demo_pal_s_sha256": "5908b8c7655c69845c329d7721883f5d1154c98797fbd75e296414a1c730fa6b",
+      "regional_linker_symbols": {
+        "august": {},
+        "october": {},
+        "demo_ntsc": {},
+        "demo_pal_s": {}
+      },
+      "entry_evidence": {
+        "complete_unique_actual_interval_all_five_images": true,
+        "complete_named_originals_independently_bounded_and_c_exact_both_maps": true,
+        "all_scalar_opcodes_branches_and_closed_own_j26_preserved": true,
+        "whole_source_groups_separate_noncontiguous_functions": true,
+        "neighboring_boundary": "Immediately follows uncredited complete64B iGetString landmark; ends exactly at existing completeTranslate132. Its internal J26 target offsets independently closed in every image."
+      },
+      "behavior_notes": "Signed16 X/anchor, byte width14, glyph16/string minimum28 field views. Read NEXT glyphX BEFORE last-index bound, including final one-past lookahead: do not invent reordered/extra bounds guard. Flag40 right alignment takes priority over08 center; signed division/2 truncates towardzero. Typed glyphbase+(count-1) and uint32 guest/end comparisons retained. All X narrowing/stores and line progression remain real."
+    },
+    {
+      "name": "iMoveString",
+      "source_path": "src/recovered/text_move_string.c",
+      "address": "0x800A84E8",
+      "size": 124,
+      "target_sha256": "6f69181b19d5d03c34b323974d0898684167f4763eac637ae8650a44ec76c659",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iPlaceString": "0x800A8310",
+        "iTranslateString": "0x800A8464"
+      },
+      "source_project": "sf2",
+      "source_commit": "a2e6cf83dbaa2b3a0fa6a7772263f3bf6807c52d",
+      "sf2_source_path": "src/recovered/text_strings.c",
+      "sf2_source_git_blob": "542907307c1053750c1f3d34a55a2ad2bd0aa548",
+      "sf2_retail_address": "0x800A5930",
+      "sf2_retail_sha256": "3c07d5ff148e888883ea980a584b3b2fc2256ed4c841d29b6a990edbfda00940",
+      "source_provenance": "Pinned SF2a2e new text636 source blob independently Git-authenticated/read. Place/Move function bodies unchanged; Maybe changes ONLY callback symbol sf2_text_update_entry to authored sf3_text_update_entry, plus include/header wiring. Separate complete source units preserve intervening already-counted Translate132 and uncredited getter64; no cherry-picked submodule certification. Fresh natural PSX C exact ALL5 actual SF3 plus BOTH full named original SF2 executables; no asm/constraints/dummy storage.",
+      "sf2_prototype_address": "0x800A06E8",
+      "sf2_prototype_size": 124,
+      "sf2_prototype_sha256": "993b5db9e3b818437fc22dbbb56c82987a2693b36e0b0ee8517d876c283d076b",
+      "sf2_january_prototype_address": "0x800A3C14",
+      "sf2_january_prototype_size": 124,
+      "sf2_january_prototype_sha256": "6e42ff9e07fc7555c39248be3d0126b3e656c81bfcab2c134f4070001082d58e",
+      "sf3_august_address": "0x800A9CB8",
+      "sf3_august_sha256": "4b93f9ec167010027e1a014526e8d7b43c03ab9c728e83d989ec2750a07cf6b9",
+      "sf3_october_address": "0x800A85D0",
+      "sf3_october_sha256": "83e2433e754787df0d76c2b3915121800ec9da3e7067e2c419310d2d6ff9dcd5",
+      "sf3_demo_ntsc_address": "0x800A91F4",
+      "sf3_demo_ntsc_sha256": "ff85b0bca171fac1471a4664551cc1afbab8bf26df950f7c17784185e1228e9a",
+      "sf3_demo_pal_s_address": "0x800A7BD8",
+      "sf3_demo_pal_s_sha256": "6886f84722caa5154931bd8ecd8876e15c8e3bc7b5e62e7aa51a9fb13bc717f9",
+      "regional_linker_symbols": {
+        "august": {
+          "iPlaceString": "0x800A9AE0",
+          "iTranslateString": "0x800A9C34"
+        },
+        "october": {
+          "iPlaceString": "0x800A83F8",
+          "iTranslateString": "0x800A854C"
+        },
+        "demo_ntsc": {
+          "iPlaceString": "0x800A901C",
+          "iTranslateString": "0x800A9170"
+        },
+        "demo_pal_s": {
+          "iPlaceString": "0x800A7A00",
+          "iTranslateString": "0x800A7B54"
+        }
+      },
+      "entry_evidence": {
+        "complete_unique_actual_interval_all_five_images": true,
+        "complete_named_originals_independently_bounded_and_c_exact_both_maps": true,
+        "all_scalar_opcodes_branches_and_closed_own_j26_preserved": true,
+        "whole_source_groups_separate_noncontiguous_functions": true,
+        "genuine_jal_bindings": "OnlyJAL+28 targets independently confirmed newPlace340; onlyJAL+44 targets existingTranslate132. Actual complete132 bodies compared to committed-retail template with closed own J26; legacy missing regional hash fields are not invented or used as fallback."
+      },
+      "behavior_notes": "Store low16 anchorX, read/signextend first glyphY EVEN with zero count, compute wrapping32 Ydelta BEFORE Place; reload count AFTER Place. Nonzero count calls unchanged already-credited Translate132 with0/delta; zero count still writes low16 Y through RELOADED glyph guest pointer. No empty-string/null guard; no extra Translate credit."
+    },
+    {
+      "name": "iMaybeTextUpdate",
+      "source_path": "src/recovered/text_maybe_update.c",
+      "address": "0x800A8224",
+      "size": 172,
+      "target_sha256": "fda150b8738d58270dbb3338443d071efe9bc87bca73ec488cb282965c570bc4",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gSystemTick": "0x801223B8",
+        "mNextUpdate": "0x8012271C",
+        "sf3_text_update_entry": "0x800AA6AC",
+        "SysIsPaused": "0x8002C7BC",
+        "EGSDisplayQueueInterrupt": "0x800137C8",
+        "SysPostMessage": "0x8002B608"
+      },
+      "source_project": "sf2",
+      "source_commit": "a2e6cf83dbaa2b3a0fa6a7772263f3bf6807c52d",
+      "sf2_source_path": "src/recovered/text_strings.c",
+      "sf2_source_git_blob": "542907307c1053750c1f3d34a55a2ad2bd0aa548",
+      "sf2_retail_address": "0x800A566C",
+      "sf2_retail_sha256": "d48a6a30bab99bde4397cf2104efc09154aec5aabd02f12f5fc63491407461da",
+      "source_provenance": "Pinned SF2a2e new text636 source blob independently Git-authenticated/read. Place/Move function bodies unchanged; Maybe changes ONLY callback symbol sf2_text_update_entry to authored sf3_text_update_entry, plus include/header wiring. Separate complete source units preserve intervening already-counted Translate132 and uncredited getter64; no cherry-picked submodule certification. Fresh natural PSX C exact ALL5 actual SF3 plus BOTH full named original SF2 executables; no asm/constraints/dummy storage.",
+      "sf2_prototype_address": "0x800A0424",
+      "sf2_prototype_size": 172,
+      "sf2_prototype_sha256": "366b230dc2350052c3e002ede51771054bbf962aab9f98efa05ced1c88080e86",
+      "sf2_january_prototype_address": "0x800A3950",
+      "sf2_january_prototype_size": 172,
+      "sf2_january_prototype_sha256": "9e8967b1a6cf91b2e3e297e162e2bab2babc7823472c1427c1441f05ed3c2839",
+      "sf3_august_address": "0x800A99F4",
+      "sf3_august_sha256": "37719745528aa1e87571e2cecdca55fe18e0ac9492f337349c42740d2b057587",
+      "sf3_october_address": "0x800A830C",
+      "sf3_october_sha256": "098b0b11060067ff13670a2879e3b76f059c6fc095eb2e8ed787d679f3b56a0b",
+      "sf3_demo_ntsc_address": "0x800A8F30",
+      "sf3_demo_ntsc_sha256": "7014adc5b788064518ed9327a70de5bc20af2f703ebb574f8eb36952d3d1c17e",
+      "sf3_demo_pal_s_address": "0x800A7914",
+      "sf3_demo_pal_s_sha256": "4169871b41c2fefa84d58dbc1c40a8d03376de4bbce20ef3ae2741813a4db7a2",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "gSystemTick": "0x8012454C",
+          "mNextUpdate": "0x801248B0",
+          "sf3_text_update_entry": "0x800ABE7C",
+          "SysIsPaused": "0x8002D47C",
+          "EGSDisplayQueueInterrupt": "0x800137FC",
+          "SysPostMessage": "0x8002C228"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "gSystemTick": "0x801224E0",
+          "mNextUpdate": "0x80122844",
+          "sf3_text_update_entry": "0x800AA794",
+          "SysIsPaused": "0x8002C88C",
+          "EGSDisplayQueueInterrupt": "0x800137E0",
+          "SysPostMessage": "0x8002B6D8"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "gSystemTick": "0x80122EC8",
+          "mNextUpdate": "0x8012322C",
+          "sf3_text_update_entry": "0x800AB3B8",
+          "SysIsPaused": "0x8002CEE4",
+          "EGSDisplayQueueInterrupt": "0x800137E4",
+          "SysPostMessage": "0x8002BCA8"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "gSystemTick": "0x80120D20",
+          "mNextUpdate": "0x80121084",
+          "sf3_text_update_entry": "0x800A9CC8",
+          "SysIsPaused": "0x8002C3C4",
+          "EGSDisplayQueueInterrupt": "0x800137E0",
+          "SysPostMessage": "0x8002B228"
+        }
+      },
+      "entry_evidence": {
+        "complete_unique_actual_interval_all_five_images": true,
+        "complete_named_originals_independently_bounded_and_c_exact_both_maps": true,
+        "all_scalar_opcodes_branches_and_closed_own_j26_preserved": true,
+        "whole_source_groups_separate_noncontiguous_functions": true,
+        "triage_scope": "Conservative public scan found Place/Move; Maybe full172 separately verified with ONLY explicit HI/LO pairs14/18,54/58,88/8C masked for discovery. All actual whole C equality freshly compiled, not mask/fingerprint certification."
+      },
+      "behavior_notes": "OnlyLOWBYTE pause result, unsigned wrapped tick+1. Overdue next<tick branch still runs while paused. FFFFFFFF skips ONLY QueueInterrupt(callback,0,0), NOT real eight-word Post(29,4,FFFE,FFFE,0,0,0,0). Reload tick AFTER external calls before store+1. Both explicit absolute tick LUI/LW pairs decode SAME word; callback LUI/ADDIU and three next-update GP references independently consistent. Incomplete tick array preserves absolute code without padding; scalar next field preserves SDA.",
+      "callee_reference_scope": {
+        "retail": {
+          "SysIsPaused": {
+            "address": "0x8002C7BC",
+            "size": 48,
+            "sha256": "79150facbd89ff1bf7be41996350b02bb072450be738ebbb2df24a246ae2d144",
+            "c_credit_here": "SEPARATELY counted SysIsPaused48; never duplicate dependency credit."
+          },
+          "EGSDisplayQueueInterrupt": {
+            "address": "0x800137C8",
+            "size": 260,
+            "sha256": "77ada4b9a48659086104f21a8e2edef45e06a81c90e62842df076ceb1adc701e",
+            "c_credit_here": false,
+            "genuine_list_callee": "0x80026460",
+            "scope": "Known EGSListAdd100, NOT append156. Original268 calls Remove then Add; actual260 only Add. Explicit variant, no whole-original equivalence or SDK C credit."
+          },
+          "SysPostMessage": {
+            "address": "0x8002B608",
+            "size": 796,
+            "sha256": "bdb0e9daca60041398fa33fdc761f4c2fe4c2e21c520205e120c82a499ca356e",
+            "c_credit_here": false
+          },
+          "sf3_text_update_entry": {
+            "address": "0x800AA6AC",
+            "size": 348,
+            "sha256": "7f1d4a6eb651576aa6e7895f9512d73ff0a4cebeec4a83919f87ee3054a041ac",
+            "c_credit_here": false,
+            "scope": "Address-only actual callback with full reference bounds; not C reconstruction/unchanged original396 equivalence or overlay runtime entry claim."
+          }
+        },
+        "august": {
+          "SysIsPaused": {
+            "address": "0x8002D47C",
+            "size": 48,
+            "sha256": "50d615e31590afbdbe25a9c1864557e703f616bd709460b4ba2b01f1ffa85461",
+            "c_credit_here": "SEPARATELY counted SysIsPaused48; never duplicate dependency credit."
+          },
+          "EGSDisplayQueueInterrupt": {
+            "address": "0x800137FC",
+            "size": 260,
+            "sha256": "5e5b69eb4ecccca5474a9c53a4211c5bd4a739d8c10bc5db4669f701159bb0d8",
+            "c_credit_here": false,
+            "genuine_list_callee": "0x80026D74",
+            "scope": "Known EGSListAdd100, NOT append156. Original268 calls Remove then Add; actual260 only Add. Explicit variant, no whole-original equivalence or SDK C credit."
+          },
+          "SysPostMessage": {
+            "address": "0x8002C228",
+            "size": 796,
+            "sha256": "fec7818401f227e4d986ec02cbfbc22fb58b68b382e28a9c937642516d5f437a",
+            "c_credit_here": false
+          },
+          "sf3_text_update_entry": {
+            "address": "0x800ABE7C",
+            "size": 348,
+            "sha256": "be85ad9ea349b95df386bbf0bd6a667b1fee2cf71166ecc2afb0c5be0571f08e",
+            "c_credit_here": false,
+            "scope": "Address-only actual callback with full reference bounds; not C reconstruction/unchanged original396 equivalence or overlay runtime entry claim."
+          }
+        },
+        "october": {
+          "SysIsPaused": {
+            "address": "0x8002C88C",
+            "size": 48,
+            "sha256": "566877ad0575c737171aad12488d94ea6ddb8b01885244b72962b27657a5db43",
+            "c_credit_here": "SEPARATELY counted SysIsPaused48; never duplicate dependency credit."
+          },
+          "EGSDisplayQueueInterrupt": {
+            "address": "0x800137E0",
+            "size": 260,
+            "sha256": "998312964919b078fa7537b48157725cd983947afb2fab4cadbdde78a0a58838",
+            "c_credit_here": false,
+            "genuine_list_callee": "0x8002651C",
+            "scope": "Known EGSListAdd100, NOT append156. Original268 calls Remove then Add; actual260 only Add. Explicit variant, no whole-original equivalence or SDK C credit."
+          },
+          "SysPostMessage": {
+            "address": "0x8002B6D8",
+            "size": 796,
+            "sha256": "9ad27508694b6c8bf6db3f612f6f5b371fc9bbb8f8daab53986a77e281eeee0d",
+            "c_credit_here": false
+          },
+          "sf3_text_update_entry": {
+            "address": "0x800AA794",
+            "size": 348,
+            "sha256": "709dab1c758aa4739047c2fbce2e1f8e8da280bfa9313547015432fc6c149266",
+            "c_credit_here": false,
+            "scope": "Address-only actual callback with full reference bounds; not C reconstruction/unchanged original396 equivalence or overlay runtime entry claim."
+          }
+        },
+        "demo_ntsc": {
+          "SysIsPaused": {
+            "address": "0x8002CEE4",
+            "size": 48,
+            "sha256": "3ef506698dbcc48f766849eae1da3ddd5a5c31e94038b5a80bf774c71ac55c4d",
+            "c_credit_here": "SEPARATELY counted SysIsPaused48; never duplicate dependency credit."
+          },
+          "EGSDisplayQueueInterrupt": {
+            "address": "0x800137E4",
+            "size": 260,
+            "sha256": "cc14bce5abc3f08fd78c051d7209cf5b5e2c328b2ec3676dd75d0c6cb4e8ea21",
+            "c_credit_here": false,
+            "genuine_list_callee": "0x800265FC",
+            "scope": "Known EGSListAdd100, NOT append156. Original268 calls Remove then Add; actual260 only Add. Explicit variant, no whole-original equivalence or SDK C credit."
+          },
+          "SysPostMessage": {
+            "address": "0x8002BCA8",
+            "size": 796,
+            "sha256": "38cf3c090b3c7cce9f11d2c46aea8044612477f9bcea835e9bb2d54c43a4ec35",
+            "c_credit_here": false
+          },
+          "sf3_text_update_entry": {
+            "address": "0x800AB3B8",
+            "size": 348,
+            "sha256": "4e8f4f7c5211fd82fc7d41e8314a17f1fbfe1bff38f600c4c7c168488c0378f8",
+            "c_credit_here": false,
+            "scope": "Address-only actual callback with full reference bounds; not C reconstruction/unchanged original396 equivalence or overlay runtime entry claim."
+          }
+        },
+        "demo_pal_s": {
+          "SysIsPaused": {
+            "address": "0x8002C3C4",
+            "size": 48,
+            "sha256": "04ade2a455fce91b2a30365b37e41a7e971ce2c9101529c9632cb43b3ff7a401",
+            "c_credit_here": "SEPARATELY counted SysIsPaused48; never duplicate dependency credit."
+          },
+          "EGSDisplayQueueInterrupt": {
+            "address": "0x800137E0",
+            "size": 260,
+            "sha256": "ccec9081e420520f8fb36f00fe1864dc240f9d575fba760c64f2bbc920530a99",
+            "c_credit_here": false,
+            "genuine_list_callee": "0x80025E80",
+            "scope": "Known EGSListAdd100, NOT append156. Original268 calls Remove then Add; actual260 only Add. Explicit variant, no whole-original equivalence or SDK C credit."
+          },
+          "SysPostMessage": {
+            "address": "0x8002B228",
+            "size": 796,
+            "sha256": "14a74156b27b05880248a462816ba5a46a70bd8cbc93bdb4550f824f5f34997d",
+            "c_credit_here": false
+          },
+          "sf3_text_update_entry": {
+            "address": "0x800A9CC8",
+            "size": 348,
+            "sha256": "252551a84234a1e81154dbca238db6ab8942092d614d6c8b5e895732271f5591",
+            "c_credit_here": false,
+            "scope": "Address-only actual callback with full reference bounds; not C reconstruction/unchanged original396 equivalence or overlay runtime entry claim."
+          }
+        }
+      },
+      "external_only_variants": "Actual Queue260 ONLY calls existing EGSListAdd100, NOT append156; original268 calls Remove172 then Add100. Actual callback348 vs original396 is address-only, not whole-original equivalence. Actual Post796 has independently closed complete bounds, no SDK C credit. SysIsPaused48 is newly credited ONCE separately."
+    },
+    {
+      "name": "SysIsPaused",
+      "source_path": "src/recovered/sys_is_paused.c",
+      "address": "0x8002C7BC",
+      "size": 48,
+      "target_sha256": "79150facbd89ff1bf7be41996350b02bb072450be738ebbb2df24a246ae2d144",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "sf3_system_state": "0x80121B88"
+      },
+      "source_project": "sf3_reconstruction_from_sf2_map",
+      "source_provenance": "OWN reconstruction from complete actual48B SysIsPaused dependency and BOTH original named48B intervals, NOT borrowed sibling C. First natural PSX source/profile exact ALL5 actual SF3 and BOTH original executables; no asm/constraints/dummy storage. Minimum scalar SDA view aliases SAME existing full state word seen by stream selector, no data allocation or alias/duplicate-function credit.",
+      "sf2_prototype_address": "0x8002B93C",
+      "sf2_prototype_size": 48,
+      "sf2_prototype_sha256": "a2c2de7ad6a8c64078f1539c44e64a9b38bff7822906d1d007dfc6edb0f0735e",
+      "sf2_january_prototype_address": "0x8002BED8",
+      "sf2_january_prototype_size": 48,
+      "sf2_january_prototype_sha256": "3b7b00f941bb1a2d31f743a3ce8b8cb7f521a377a862848fd40c3341d268b40b",
+      "sf3_august_address": "0x8002D47C",
+      "sf3_august_sha256": "50d615e31590afbdbe25a9c1864557e703f616bd709460b4ba2b01f1ffa85461",
+      "sf3_october_address": "0x8002C88C",
+      "sf3_october_sha256": "566877ad0575c737171aad12488d94ea6ddb8b01885244b72962b27657a5db43",
+      "sf3_demo_ntsc_address": "0x8002CEE4",
+      "sf3_demo_ntsc_sha256": "3ef506698dbcc48f766849eae1da3ddd5a5c31e94038b5a80bf774c71ac55c4d",
+      "sf3_demo_pal_s_address": "0x8002C3C4",
+      "sf3_demo_pal_s_sha256": "04ade2a455fce91b2a30365b37e41a7e971ce2c9101529c9632cb43b3ff7a401",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "sf3_system_state": "0x80123D14"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "sf3_system_state": "0x80121CB0"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "sf3_system_state": "0x80122690"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "sf3_system_state": "0x8012050C"
+        }
+      },
+      "entry_evidence": {
+        "complete_unique_actual_interval_all_five_images": true,
+        "complete_named_originals_independently_bounded_and_c_exact_both_maps": true,
+        "all_scalar_opcodes_branches_and_closed_own_j26_preserved": true,
+        "whole_source_groups_separate_noncontiguous_functions": true,
+        "shared_global_identity": "Actual LW-v1-from-GP equals each existing StreamLock/stream-selector state binding; scalar vs incomplete-array views preserve observed GP vs absolute access forms without modifying earlier source."
+      },
+      "behavior_notes": "FULL32 state: return0 for0/5/6/9, otherwise1. Subtract5 uses unsigned wrap before >=2, preserving other full-word states. The GP-decoded word is independently identical to existing sf3_stream_state linked view in ALL5 images. sf3_system_state is a minimum4B scalar SDA view of that SAME word, not a second allocated object, unproved source declaration, extra alias credit or byte-sized pause flag. Parent still explicitly narrows returned result."
+    },
+    {
       "name": "sf3_hog_open_with_buffer",
       "source_path": "src/recovered/hog_open_with_buffer.c",
       "address": "0x8002753C",

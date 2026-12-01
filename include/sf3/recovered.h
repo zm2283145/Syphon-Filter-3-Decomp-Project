@@ -261,6 +261,21 @@ typedef struct SfListNode {
     SfAddress next;
 } SfListNode;
 
+typedef struct SfTextGlyphView {
+    uint8_t unknown_00[8];
+    int16_t x, y;
+    uint8_t unknown_0c[2], width, unknown_0f;
+} SfTextGlyphView;
+
+typedef struct SfTextStringView {
+    SfAddress glyphs;
+    uint8_t unknown_04[8];
+    uint16_t count;
+    int16_t anchor_x;
+    uint8_t unknown_10[4], flags, unknown_15[3];
+    SfAddress next;
+} SfTextStringView;
+
 void FlushStreamReqList(SfAddress *list);
 void FlushAllStreamRequests(void);
 void iStopCD(void);
@@ -358,6 +373,10 @@ _Static_assert(offsetof(SfStreamRequestView, marker_1c) == 0x1c, "stream marker 
 _Static_assert(offsetof(SfStreamPoolSlotView, index_20) == 0x20, "stream slot index offset");
 _Static_assert(sizeof(SfStreamPoolSlotView) == 36, "stream slot stride");
 _Static_assert(offsetof(SfListNode, next) == 8, "list next offset");
+_Static_assert(sizeof(SfTextGlyphView) == 16, "text glyph stride");
+_Static_assert(offsetof(SfTextGlyphView, width) == 0x0e, "text glyph width offset");
+_Static_assert(offsetof(SfTextStringView, count) == 0x0c, "text count offset");
+_Static_assert(offsetof(SfTextStringView, next) == 0x18, "text next offset");
 _Static_assert(offsetof(SfCollisionBoxOwner12, pointer_08) == 8, "collision pointer offset");
 _Static_assert(offsetof(SfCollisionBoxFlags12, flags_0b) == 11, "collision flags offset");
 _Static_assert(sizeof(SfMultiRecord44) == 44, "multi sprite record size");
@@ -413,6 +432,16 @@ void ShadowCalculateProjectionMatrixTranslation(const uint8_t *shadow,
 int32_t GameSysFuzzyDistPt2Pt(const int32_t *left, const int32_t *right);
 int32_t GetFuzzyDistancePoint2Point(const int32_t *left,
                                     const int32_t *right);
+void iPlaceString(SfTextStringView *string);
+void iMoveString(SfTextStringView *string, int32_t x, int32_t y);
+void iMaybeTextUpdate(void);
+extern uint32_t gSystemTick[], mNextUpdate;
+extern uint8_t sf3_text_update_entry[];
+int32_t SysIsPaused(void);
+extern uint32_t sf3_system_state;
+void EGSDisplayQueueInterrupt(SfAddress callback, uint32_t first, uint32_t second);
+void SysPostMessage(uint32_t arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3,
+                    uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7);
 void iTranslateString(uint8_t *node, int32_t dx, int32_t dy);
 int32_t imovementGobjIsFrozen(const uint8_t *object, const uint8_t *movement);
 int32_t iObjectRestorePosition(uint32_t unused, const uint8_t *saved,
