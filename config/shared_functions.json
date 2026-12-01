@@ -52,6 +52,183 @@
   },
   "functions": [
     {
+      "name": "EGSHMDSetAnimationFinishedCallback",
+      "address": "0x80019C04",
+      "size": 12,
+      "source_path": "src/recovered/hmd_animation_callback.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "target_sha256": "501beba694a845d05896c0e25b137ddae8425a708e3e3eba162c17ade3d8a883",
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "mEGSHMDAnimationFinishedCallback": "0x80121A88"
+      },
+      "source_project": "sf2",
+      "source_commit": "0bb503f541f079d87cd8abb33b51e7ae69af1e96",
+      "sf2_source_path": "src/recovered/core_round30.c",
+      "sf2_source_git_blob": "9eea8661eb56e7d05070e4112c6e9461c316c239",
+      "sf2_retail_address": "0x80019840",
+      "sf2_retail_size": 12,
+      "sf2_retail_sha256": "ccebcfce3544ced5a2b6ff42d494f49f17cbeb0bcf4ea1b1c2698f2b52535abe",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "mEGSHMDAnimationFinishedCallback": "0x80123BFC"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "mEGSHMDAnimationFinishedCallback": "0x80121BA8"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "mEGSHMDAnimationFinishedCallback": "0x8012256C"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "mEGSHMDAnimationFinishedCallback": "0x801203F0"
+        }
+      },
+      "prototype_c_verified": true,
+      "sf3_august_address": "0x80019F30",
+      "sf3_august_sha256": "1554ed631c34363ebc04c148c360acc585f05cda34bd52dd5225762f8f0f20ec",
+      "sf3_october_address": "0x80019C3C",
+      "sf3_october_sha256": "501beba694a845d05896c0e25b137ddae8425a708e3e3eba162c17ade3d8a883",
+      "sf3_demo_ntsc_address": "0x80019C9C",
+      "sf3_demo_ntsc_sha256": "1554ed631c34363ebc04c148c360acc585f05cda34bd52dd5225762f8f0f20ec",
+      "sf3_demo_pal_s_address": "0x80019A00",
+      "sf3_demo_pal_s_sha256": "501beba694a845d05896c0e25b137ddae8425a708e3e3eba162c17ade3d8a883",
+      "sf2_prototype_address": "0x80019260",
+      "sf2_prototype_size": 12,
+      "sf2_prototype_sha256": "c0d0f0af89e44f7393ef348ae4056789d9089f6713313b1e71e872c62337ba95",
+      "sf2_january_prototype_address": "0x80019330",
+      "sf2_january_prototype_size": 12,
+      "sf2_january_prototype_sha256": "c0d0f0af89e44f7393ef348ae4056789d9089f6713313b1e71e872c62337ba95",
+      "source_provenance": "ONLYnewcorrected0bb503callback5linepatch/core_round30Gitblob9eea8661eb56e7d05070e4112c6e9461c316c239API/Git-authenticated/read. SourceSF2callback19840/8011EDA0\u2014notitsoldfalseModelname; trueSF3ownModel1AA9C/80121A60alreadycanonicalandUNCHANGED/excludedbeforecompiler. FIRSTexistingnaturalCDK/G8/dont-force-G0 whole5actual+bothTRUEnamedoriginals7CEXACT12.1852031s. Fullminimum4word/raw32guestaddress/view/authoredvoid; noasm/constraints/volatile/barriers/filler/policychange. All228oldrecords/functionbodiesUNCHANGED.",
+      "behavior_notes": "CopyFULL32input intoexternSfAddressminimum4Bcallbackword. NOmask/booleannormalization/nullguard/inputnarrowing/storageallocation.AuthoredvoidAPI/opaqueguestaddressdoesNOTrecoveroriginalfunctionpointerargs/return/type/callbackimplementation/runtimebehavior.",
+      "identity_evidence": {
+        "method": "NOTtiny12byteorGPdisplacementequality. Independentlypaired32Bstartup-loop+genuineJAL/delayA0zeroAND24Bsame-ownerGPload/nonnullbranch/JALRinsidefollowingHMDreference; all5actual+bothTRUEoriginalnamedcallbacks/staticMAPowners. Exactfixedregister/scalar/branchbits; only genuineaddressfieldsvary.",
+        "regions": {
+          "retail": {
+            "genuine_startup_jal": "0x8002AF80",
+            "zero_input_in_delay": true,
+            "fixed_loop_call_context_bytes": 32,
+            "fixed_context_sha256": "bf55938ef7c501646db719d7ca1c20b52d61df814757bc09eb9daa2f92e3e737",
+            "following_hmd_reference": {
+              "address": "0x80019C10",
+              "size": 3724,
+              "target_sha256": "a2e8e9f459c662de3cf4cbcaf2e63bbbc31ad3d0104450f5539cc1ee18b0239b",
+              "next_canonical_or_original": "EGSDisplayRegisterInfraredModel"
+            },
+            "callback_word_read": "0x80019FFC",
+            "same_owner_guarded_jalr_context_bytes": 24,
+            "same_owner_guarded_jalr_sha256": "d77a76cf6063f0576e1d964b40cf0ef92534ecdb158f249b81f75e5fbe00ab66",
+            "limits": "CONTEXTREFERENCEonly/notwholeSortHMDsequivalence/initializerC/hostruntime/callbackformalargsreturn/imageclaim"
+          },
+          "august": {
+            "genuine_startup_jal": "0x8002BBA0",
+            "zero_input_in_delay": true,
+            "fixed_loop_call_context_bytes": 32,
+            "fixed_context_sha256": "daa3be753ddd97901ee5d7beaae3fa8dfc43eaff749d7e8b2ecae345b5403952",
+            "following_hmd_reference": {
+              "address": "0x80019F3C",
+              "size": 3772,
+              "target_sha256": "de2394601eddb13069ab52dca15944433a36fe23f69ac706c69d55516576b32a",
+              "next_canonical_or_original": "EGSDisplayRegisterInfraredModel"
+            },
+            "callback_word_read": "0x8001A328",
+            "same_owner_guarded_jalr_context_bytes": 24,
+            "same_owner_guarded_jalr_sha256": "9e180e5084c8c0effb102e1b0b52030a364ee762728577c29d63ac8f01326da2",
+            "limits": "CONTEXTREFERENCEonly/notwholeSortHMDsequivalence/initializerC/hostruntime/callbackformalargsreturn/imageclaim"
+          },
+          "october": {
+            "genuine_startup_jal": "0x8002B050",
+            "zero_input_in_delay": true,
+            "fixed_loop_call_context_bytes": 32,
+            "fixed_context_sha256": "59e89558948916eba327b11a0e015d6bf9e57269ae714b91c53c4eb0636c8b67",
+            "following_hmd_reference": {
+              "address": "0x80019C48",
+              "size": 3724,
+              "target_sha256": "f485f0a763d5f29bb2fe5f14d1e395e4b2ddfd5c8be853a0ef0e332dc0ce5e1d",
+              "next_canonical_or_original": "EGSDisplayRegisterInfraredModel"
+            },
+            "callback_word_read": "0x8001A034",
+            "same_owner_guarded_jalr_context_bytes": 24,
+            "same_owner_guarded_jalr_sha256": "d77a76cf6063f0576e1d964b40cf0ef92534ecdb158f249b81f75e5fbe00ab66",
+            "limits": "CONTEXTREFERENCEonly/notwholeSortHMDsequivalence/initializerC/hostruntime/callbackformalargsreturn/imageclaim"
+          },
+          "demo_ntsc": {
+            "genuine_startup_jal": "0x8002B620",
+            "zero_input_in_delay": true,
+            "fixed_loop_call_context_bytes": 32,
+            "fixed_context_sha256": "8a41524a10a7aa16612be5f752b22050e81575e38ac265a26a5d7907ae914147",
+            "following_hmd_reference": {
+              "address": "0x80019CA8",
+              "size": 3772,
+              "target_sha256": "90efc9fedd1886d5775aca1da68add36301dd54d4dbda60b619a1c998db13ccd",
+              "next_canonical_or_original": "EGSDisplayRegisterInfraredModel"
+            },
+            "callback_word_read": "0x8001A094",
+            "same_owner_guarded_jalr_context_bytes": 24,
+            "same_owner_guarded_jalr_sha256": "9e180e5084c8c0effb102e1b0b52030a364ee762728577c29d63ac8f01326da2",
+            "limits": "CONTEXTREFERENCEonly/notwholeSortHMDsequivalence/initializerC/hostruntime/callbackformalargsreturn/imageclaim"
+          },
+          "demo_pal_s": {
+            "genuine_startup_jal": "0x8002ABA0",
+            "zero_input_in_delay": true,
+            "fixed_loop_call_context_bytes": 32,
+            "fixed_context_sha256": "25fd62cdf09ec3f135c166bd08e98e48b7ab349a7c33ad502b530c37d486a477",
+            "following_hmd_reference": {
+              "address": "0x80019A0C",
+              "size": 3724,
+              "target_sha256": "1935c28d0095729f98ec85b2cdde74dd0efe46c6ab3adf6ff5de6bf8553d1e16",
+              "next_canonical_or_original": "EGSDisplayRegisterInfraredModel"
+            },
+            "callback_word_read": "0x80019DF8",
+            "same_owner_guarded_jalr_context_bytes": 24,
+            "same_owner_guarded_jalr_sha256": "d77a76cf6063f0576e1d964b40cf0ef92534ecdb158f249b81f75e5fbe00ab66",
+            "limits": "CONTEXTREFERENCEonly/notwholeSortHMDsequivalence/initializerC/hostruntime/callbackformalargsreturn/imageclaim"
+          },
+          "disc4": {
+            "genuine_startup_jal": "0x8002A2C8",
+            "zero_input_in_delay": true,
+            "fixed_loop_call_context_bytes": 32,
+            "fixed_context_sha256": "f2dda0d3557866aed4c3f430623b1d5e6ee4b55ffdc600ef6140ec676bd25acc",
+            "following_hmd_reference": {
+              "address": "0x8001926C",
+              "size": 3656,
+              "target_sha256": "31b67eab0fc77fbf087c5efc82584f4d6093fbd8c5bb64dc15304bc2491ed62c",
+              "next_canonical_or_original": "EGSDisplayRegisterInfraredModel"
+            },
+            "callback_word_read": "0x80019640",
+            "same_owner_guarded_jalr_context_bytes": 24,
+            "same_owner_guarded_jalr_sha256": "f239617dc16d8d3db1a2b09ad41ddbb5e3ae700d611b0841b90d138997aa49a2",
+            "limits": "CONTEXTREFERENCEonly/notwholeSortHMDsequivalence/initializerC/hostruntime/callbackformalargsreturn/imageclaim",
+            "original_static_map_owner_confirmed": true
+          },
+          "january": {
+            "genuine_startup_jal": "0x8002A810",
+            "zero_input_in_delay": true,
+            "fixed_loop_call_context_bytes": 32,
+            "fixed_context_sha256": "2f078fb1b5ca164e9ae6d83b5ba53e1860243fb4166bc8ac448d9a7c6aca4bd3",
+            "following_hmd_reference": {
+              "address": "0x8001933C",
+              "size": 3900,
+              "target_sha256": "9ddeaa7bba92fcbbc138bfd3f5b9cf1f1b74f91beaa3fdccb54c40997c7d558b",
+              "next_canonical_or_original": "EGSDisplayRegisterInfraredModel"
+            },
+            "callback_word_read": "0x80019708",
+            "same_owner_guarded_jalr_context_bytes": 24,
+            "same_owner_guarded_jalr_sha256": "f239617dc16d8d3db1a2b09ad41ddbb5e3ae700d611b0841b90d138997aa49a2",
+            "limits": "CONTEXTREFERENCEonly/notwholeSortHMDsequivalence/initializerC/hostruntime/callbackformalargsreturn/imageclaim",
+            "original_static_map_owner_confirmed": true
+          }
+        },
+        "limits": "FollowingHMDreferenceintervals3724/3772native!=3656/3900SDK.NOwholeSortHMDsC/equivalence/initializerC/callbackC/hostruntime/formalcallbacksignature/overlaymappingclaim. ExistingModel12/Request124andalloldcreditONCE. NewSF1Sniffer12NOTgrounded/notcredited/notbroadabsence; noprivatepeerSysInitCread/reconstruction."
+      }
+    },
+    {
       "name": "SysPostMessage",
       "address": "0x8002B608",
       "size": 796,

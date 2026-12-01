@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.3738284,
+    "fuzzy_match_percent": 2.3749943,
     "total_code": "1029392",
-    "matched_code": "24436",
-    "matched_code_percent": 2.3738284,
+    "matched_code": "24448",
+    "matched_code_percent": 2.3749943,
     "matched_data_percent": 100.0,
     "total_functions": 1956,
-    "matched_functions": 227,
-    "matched_functions_percent": 11.605317,
+    "matched_functions": 228,
+    "matched_functions_percent": 11.656442,
     "complete_data_percent": 100.0,
-    "total_units": 342
+    "total_units": 344
   },
   "units": [
     {
@@ -2207,16 +2207,16 @@
     {
       "name": "core/unrecovered_800198F4",
       "measures": {
-        "total_code": "4520",
+        "total_code": "784",
         "matched_data_percent": 100.0,
-        "total_functions": 6,
+        "total_functions": 4,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "4520",
+          "size": "784",
           "metadata": {}
         }
       ],
@@ -2244,18 +2244,71 @@
           "size": "112",
           "metadata": {},
           "address": "672"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md"
+      }
+    },
+    {
+      "name": "core/EGSHMDSetAnimationFinishedCallback",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "12",
+        "matched_code": "12",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_80019C04",
+          "name": ".text",
           "size": "12",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSHMDSetAnimationFinishedCallback",
+          "size": "12",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "784"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/hmd_animation_callback.c"
+      }
+    },
+    {
+      "name": "core/unrecovered_80019C10",
+      "measures": {
+        "total_code": "3724",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "3724",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_80019C10",
           "size": "3724",
           "metadata": {},
-          "address": "796"
+          "address": "0"
         }
       ],
       "metadata": {

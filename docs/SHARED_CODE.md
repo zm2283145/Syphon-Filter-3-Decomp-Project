@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **228 exact C functions, 24,488 code bytes**:
-20 source adaptations from SF1, 142 from SF2, and 66 independently reconstructed
+The SF3 retail build now has **229 exact C functions, 24,500 code bytes**:
+20 source adaptations from SF1, 143 from SF2, and 66 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -729,8 +729,24 @@ This does not establish a runtime overlay load address or add caller C credit.
 | `SysCopyMsgQueue` | `0x8002AFA4` | `0x8002AC3C` | `0x8002B924` | 300 |
 | `SysChangeLevel` (adapted) | `0x8002A338` (436B) | `0x8002A054` (368-byte reference) | `0x8002ACBC` | 452 |
 | `SysPostMessage` | `0x8002AC88` | `0x8002A920` | `0x8002B608` | 796 |
-| **SF2-sourced subtotal** | | | | **18,224** |
-| **Subtotal from sibling C** | | | | **19,588** |
+| `EGSHMDSetAnimationFinishedCallback` | `0x80019840` | `0x80019260` | `0x80019C04` | 12 |
+| **SF2-sourced subtotal** | | | | **18,236** |
+| **Subtotal from sibling C** | | | | **19,600** |
+
+Corrected SF2 pin `0bb503f541f079d87cd8abb33b51e7ae69af1e96` supplies the
+animation-finished callback setter. Its first natural CDK/G8/dont-force-G0
+build matches all five actual SF3 bodies and both true whole named originals.
+Identity is not inferred from a tiny setter or equal GP displacements: a
+32-byte startup-loop/call context and an independent 24-byte conditional
+pointer-read/JALR context establish the same callback word in every image.
+The original static MAP labels independently confirm that owner. Retail
+`0x80019C04` stores the complete input word at `0x80121A88`, subsequently read
+at `0x80019FFC`. Only the setter is C-credited; the following 3724/3772-byte
+HMD reference intervals are not equivalent to the named 3656/3900-byte
+originals. The external four-byte guest-address view and authored void API
+do not recover a callback signature, implementation, or runtime image.
+SF3's existing own infrared-model setter at `0x8001AA9C` remains correct
+and unchanged; it is not confused with this callback or counted twice.
 
 SF2 pin `3b152603d73cce747fee897b363e571de4533a80` supplies the complete
 message-posting source. The first natural PSX adaptation independently
@@ -1219,7 +1235,7 @@ the SF3 code returns the matching node address.
 | `EGSDisplayRequestAnimateHMD` | `0x8001A0C0` | `0x8001AAA8` | 124 |
 | `ParticleInitDirectionZero` | `0x8006A66C` | `0x8006FA78` | 40 |
 | **SF3 map-guided/native subtotal** | | | **4,900** |
-| **Grand total** | | | **24,488** |
+| **Grand total** | | | **24,500** |
 
 The **own reconstruction** DirectionZero40 independently matches all five
 actual SF3 bodies and both complete named originals with its first natural
@@ -1548,7 +1564,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 228 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 229 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -1583,7 +1599,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 24,488 exact bytes, 24,436 lie in the main code scope
+module ownership. Of the 24,500 exact bytes, 24,448 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
