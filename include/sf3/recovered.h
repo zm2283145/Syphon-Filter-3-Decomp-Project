@@ -95,6 +95,9 @@ void EGSDisplaySetScreenWashOutBrightness(uint8_t *display, uint8_t brightness);
 void EGSDisplayPointSourceInit(uint8_t *light);
 void EGSDisplayPointSourceFrame(uint32_t *light, SfAddress frame);
 void EGSDisplayPointSourceParams(uint8_t *light, int16_t scale, uint32_t color);
+uint32_t EGSDisplayPointSourceOn(uint32_t *light);
+uint32_t EGSDisplayPointSourceOff(uint32_t *light);
+extern SfAddress sf3_point_source_head;
 void EGSDisplayFlashlightParams(uint32_t *light, uint32_t red,
                                 uint32_t green, uint32_t blue);
 void EGSDisplayFlashlightFrame(uint32_t *light, SfAddress frame,

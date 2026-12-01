@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **230 exact C functions, 24,612 code bytes**:
-20 source adaptations from SF1, 143 from SF2, and 67 independently reconstructed
+The SF3 retail build now has **232 exact C functions, 24,772 code bytes**:
+21 source adaptations from SF1, 143 from SF2, and 68 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -138,7 +138,22 @@ only once. SF1's separately private 136-byte work was not read or searched.
 | `InterfaceSetRadarWorldRadius` (adapted) | `0x8003B2A4` (124-byte lead) | `0x800558B8` | `0x8005934C` | 132 |
 | `EGSDisplayHAStop` (adapted) | `0x800CB994` | `0x80015F8C` | `0x8001644C` | 160 |
 | `ParticleInitLifeColor` (adapted) | public draft only; unverified | `0x8006A4CC` | `0x8006F95C` | 88 |
-| **SF1-sourced subtotal** | | | | **1,364** |
+| `EGSDisplayPointSourceOn` (adapted) | public draft only; unverified | `0x80017524` | `0x800179E0` | 88 |
+| **SF1-sourced subtotal** | | | | **1,452** |
+
+The point-source enable algorithm comes from the unverified retained
+`sf_EGSDisplayPointSourceOn` in `src/xport/game_batch148.c`, pinned at SF1
+`1c2717db91edbd2b3147a9c2bba78e3719999f93`. Its draft marker is not an
+SF1 actual-executable certificate or original physical-source attribution.
+The adapted enable body and independently reconstructed disable body
+form one complete 160-byte source module, freshly exact in all five
+actual SF3 builds and both whole named originals with natural PSX C.
+Enable rejects an existing node or zero frame, otherwise stores the full
+list-add result and returns 1 even when that result is zero. Disable
+removes the saved node before clearing it and returning 1; a zero node
+returns 0. Only the observed two-word light prefix and shared four-byte
+list head are exposed. Genuine remove targets in August and NTSC are
+external-only roles, not extra ListRemove C credit.
 
 The later [SF2 decomp](https://github.com/zm2283145/Syphon-Filter-2-Decomp-Project)
 at commit `d377b6e7d5f9dccf1d8b7ed3ddf393fc252d6b50` has seventeen exact
@@ -731,7 +746,7 @@ This does not establish a runtime overlay load address or add caller C credit.
 | `SysPostMessage` | `0x8002AC88` | `0x8002A920` | `0x8002B608` | 796 |
 | `EGSHMDSetAnimationFinishedCallback` | `0x80019840` | `0x80019260` | `0x80019C04` | 12 |
 | **SF2-sourced subtotal** | | | | **18,236** |
-| **Subtotal from sibling C** | | | | **19,600** |
+| **Subtotal from sibling C** | | | | **19,688** |
 
 Corrected SF2 pin `0bb503f541f079d87cd8abb33b51e7ae69af1e96` supplies the
 animation-finished callback setter. Its first natural CDK/G8/dont-force-G0
@@ -1235,8 +1250,9 @@ the SF3 code returns the matching node address.
 | `EGSDisplayRequestAnimateHMD` | `0x8001A0C0` | `0x8001AAA8` | 124 |
 | `ParticleInitDirectionZero` | `0x8006A66C` | `0x8006FA78` | 40 |
 | `EGSDisplayHMDSortOffset` | `0x800191F0` | `0x80019B94` | 112 |
-| **SF3 map-guided/native subtotal** | | | **5,012** |
-| **Grand total** | | | **24,612** |
+| `EGSDisplayPointSourceOff` | `0x8001757C` | `0x80017A38` | 72 |
+| **SF3 map-guided/native subtotal** | | | **5,084** |
+| **Grand total** | | | **24,772** |
 
 The **own reconstruction** HMD sort-offset helper independently matches
 all five actual SF3 bodies and the complete 112-byte disc4 original with
@@ -1581,7 +1597,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 230 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 232 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -1616,7 +1632,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 24,612 exact bytes, 24,560 lie in the main code scope
+module ownership. Of the 24,772 exact bytes, 24,720 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

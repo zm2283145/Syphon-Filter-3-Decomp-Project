@@ -52,6 +52,186 @@
   },
   "functions": [
     {
+      "name": "EGSDisplayPointSourceOn",
+      "address": "0x800179E0",
+      "size": 88,
+      "source_path": "src/recovered/point_source_control.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "target_sha256": "b25e78d8442c72ffac21d4548f0cd716896c33713e66d1d06c7f5ecf3a80f855",
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "sf3_point_source_head": "0x80121978",
+        "EGSListAdd": "0x80026460",
+        "EGSListRemove": "0x80026560"
+      },
+      "source_project": "sf1",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "sf3_point_source_head": "0x80123AC0",
+          "EGSListAdd": "0x80026D74",
+          "EGSListRemove": "0x80026E74"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "sf3_point_source_head": "0x80121A98",
+          "EGSListAdd": "0x8002651C",
+          "EGSListRemove": "0x8002661C"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "sf3_point_source_head": "0x80122430",
+          "EGSListAdd": "0x800265FC",
+          "EGSListRemove": "0x800266FC"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "sf3_point_source_head": "0x801202E0",
+          "EGSListAdd": "0x80025E80",
+          "EGSListRemove": "0x80025F80"
+        }
+      },
+      "prototype_c_verified": true,
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "sf3_august_address": "0x80017C00",
+      "sf3_august_sha256": "beec7e50683db221a4db19a9b11c4a8f7bf766e46f025ea575d4cd5b918f8922",
+      "sf3_october_address": "0x80017A18",
+      "sf3_october_sha256": "ef434ebd89dd64a5a00633dd0f38c30bfc0e2c641fd2523a93c74851535fd0a9",
+      "sf3_demo_ntsc_address": "0x8001796C",
+      "sf3_demo_ntsc_sha256": "5cbef3e0d37daf5bdfc0950de9454e706c8cbaa83e8facde3dc345bd83fc7555",
+      "sf3_demo_pal_s_address": "0x800177DC",
+      "sf3_demo_pal_s_sha256": "e1811decbb4c5b61846b4364cc2f64339d6ebc774be4bc3ad9aa24868bddda18",
+      "sf2_prototype_address": "0x80017524",
+      "sf2_prototype_size": 88,
+      "sf2_prototype_sha256": "b17fe0eda321963418eb80ea70d1037ed901831e8de17396ae788d0294bbbf29",
+      "sf2_january_prototype_address": "0x800174F4",
+      "sf2_january_prototype_size": 88,
+      "sf2_january_prototype_sha256": "838c0a17e49c3b654c6daf523a3d20f84542216d5b7eb47953cdbe7de8cbd4e2",
+      "source_commit": "1c2717db91edbd2b3147a9c2bba78e3719999f93",
+      "sf1_source_path": "src/xport/game_batch148.c",
+      "sf1_source_git_blob": "4ef1f2a90efd400862bf726a584a603ce482d0eb",
+      "sf1_retained_symbol": "sf_EGSDisplayPointSourceOn",
+      "sf1_retained_marker_address": "0x800CD630",
+      "sf1_retained_C_certified": false,
+      "source_provenance": "SF1RETAINEDunverifiedgame_batch148OnalgorithmONLY/pin1c2717/API-Gitblob4ef1f2a90efd400862bf726a584a603ce482d0eb ONLYrelevant12linebodyread; batch25/callbackhitsONLYdeclarationsnotbodies.MarkerCD630REFERENCEONLY/NOTSF1actualcertificate/originalsourcefile.GuestreadwritehelpersreplacedbyobservedminimumPS1wordviews/combinedshortcircuitrejectguard/no extra hostguards.NaturalPSX/G8/dont-force-G0 wholecontiguous160Cmodulein5actual+bothwholeSDKs/14functionchecksEXACT8.9617818s. Noasm/constraints/volatile/barriers/filler/ABI-narrowing/policychange; all230oldrows/functionbodies/prototypesUNCHANGED/only2prototypes+externadded.",
+      "behavior_notes": "FULLnodeword0nonzeroORframeword4zero=>return0/shortcircuitreads.ElsegenuineEGSListAdd(headADDRESS,FULLguestlightADDRESS); storeFULLhelperresultto node0 thenreturn1EVENIFhelperreturned0.No inventedallocation-failureguard/booleanizednode/rollback.",
+      "minimum_view_evidence": "Lightminimum8B/twofullwords0node,4framealreadygroundedbycanonicalInit/Frame/Params; OffaccessesONLYfirst4B. SharedexternSfAddresslistheadminimum4B/SDA; bothcallsderiveSAMEheadall5andbothSDKgPointSourceListstaticMAPlabels. Noexistingexactboundalias/newarraycapacity/fulloriginaltype/storageallocation. Fullpointer/statusABIwords/authoreduint32return; genuine24Bframe/no filler.",
+      "entry_evidence": {
+        "complete_contiguous160_unique_all_five": true,
+        "immediate_previous_canonical": "EGSDisplayPointSourceParams12",
+        "canonical_callees": "EGSListAdd; EGSListAddToEndEND==Removeentry; creditedRemoveonly3regions",
+        "only_varied_gp_addiu_offsets": [
+          "0x30",
+          "0x78"
+        ],
+        "only_varied_genuine_jal_offsets": [
+          "0x34",
+          "0x7C"
+        ],
+        "fixed_all_other_register_scalar_branch_words": true,
+        "external_only_limits": {
+          "august": [
+            "actualListRemovegenuineJAL/previouscanonicalAddToEndboundaryONLY/regionhasNOcanonicalRemoveCcredit"
+          ],
+          "demo_ntsc": [
+            "actualListRemovegenuineJAL/previouscanonicalAddToEndboundaryONLY/regionhasNOcanonicalRemoveCcredit"
+          ]
+        }
+      },
+      "natural_source_diagnostics": "Onseparateearlyguards96/positiveguardPSX96-CDK96/commonresult92allNONMATCH. FinalcombinedrejectORguardOn88/Off72WHOLE160EXACT.Off72initialhashaloneNOTfunctionaddress/modulecertificate;onlyfinalwholemodulecredited. No FIRST-sourceclaim/forcedcode."
+    },
+    {
+      "name": "EGSDisplayPointSourceOff",
+      "address": "0x80017A38",
+      "size": 72,
+      "source_path": "src/recovered/point_source_control.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "target_sha256": "23715c3c98a1bc8815cf4b68ca9c0bb055c3041120954e214b6d2ce792502b4f",
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "sf3_point_source_head": "0x80121978",
+        "EGSListAdd": "0x80026460",
+        "EGSListRemove": "0x80026560"
+      },
+      "source_project": "sf3_reconstruction_from_sf2_map",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "sf3_point_source_head": "0x80123AC0",
+          "EGSListAdd": "0x80026D74",
+          "EGSListRemove": "0x80026E74"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "sf3_point_source_head": "0x80121A98",
+          "EGSListAdd": "0x8002651C",
+          "EGSListRemove": "0x8002661C"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "sf3_point_source_head": "0x80122430",
+          "EGSListAdd": "0x800265FC",
+          "EGSListRemove": "0x800266FC"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "sf3_point_source_head": "0x801202E0",
+          "EGSListAdd": "0x80025E80",
+          "EGSListRemove": "0x80025F80"
+        }
+      },
+      "prototype_c_verified": true,
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "sf3_august_address": "0x80017C58",
+      "sf3_august_sha256": "2f47e9f342342d27bb34973e9ae5e038cd65ef4b7d9486dcf6f0e99483bcd0aa",
+      "sf3_october_address": "0x80017A70",
+      "sf3_october_sha256": "3c9d068b52f395bbda601500ce849f1c92f5d575d368c2255e2bc7a546f6c154",
+      "sf3_demo_ntsc_address": "0x800179C4",
+      "sf3_demo_ntsc_sha256": "0dcdd5766d679ec8a7b29c206f130e0604e23d674a845247b8d51f8d0c1ff43f",
+      "sf3_demo_pal_s_address": "0x80017834",
+      "sf3_demo_pal_s_sha256": "157eaa9b22c5627a9c4f2cf0c8405bc1248b09290f1787b4827aef4cf8e4e749",
+      "sf2_prototype_address": "0x8001757C",
+      "sf2_prototype_size": 72,
+      "sf2_prototype_sha256": "7cbea45bd5239fcd1727559af8e6949a31745d87209e56ba46dba85fa232de19",
+      "sf2_january_prototype_address": "0x8001754C",
+      "sf2_january_prototype_size": 72,
+      "sf2_january_prototype_sha256": "34b0953e2a91ffc8154fd2b53cde5b546005df07aac17938afe3867318493351",
+      "source_provenance": "OWNOffreconstructionfrombothcompleteoriginalMAP/EXEintervals/actualSF3fixedwholebody. No siblingOffsource-definitionhit/no newSF1Offreuse/certificateclaim.NaturalPSX/G8/dont-force-G0 wholecontiguous160Cmodulein5actual+bothwholeSDKs/14functionchecksEXACT8.9617818s. Noasm/constraints/volatile/barriers/filler/ABI-narrowing/policychange; all230oldrows/functionbodies/prototypesUNCHANGED/only2prototypes+externadded.",
+      "behavior_notes": "SnapshotFULLnodeword0; zero=>return0. ElsegenuineEGSListRemove(headADDRESS,FULLguestnodepointer), THENclearnode0/return1.No framewordcheck/calleestatusguard/preremovalclear. No reinventionofcalleeABI/extraListCcredit.",
+      "minimum_view_evidence": "Lightminimum8B/twofullwords0node,4framealreadygroundedbycanonicalInit/Frame/Params; OffaccessesONLYfirst4B. SharedexternSfAddresslistheadminimum4B/SDA; bothcallsderiveSAMEheadall5andbothSDKgPointSourceListstaticMAPlabels. Noexistingexactboundalias/newarraycapacity/fulloriginaltype/storageallocation. Fullpointer/statusABIwords/authoreduint32return; genuine24Bframe/no filler.",
+      "entry_evidence": {
+        "complete_contiguous160_unique_all_five": true,
+        "immediate_previous_canonical": "EGSDisplayPointSourceParams12",
+        "canonical_callees": "EGSListAdd; EGSListAddToEndEND==Removeentry; creditedRemoveonly3regions",
+        "only_varied_gp_addiu_offsets": [
+          "0x30",
+          "0x78"
+        ],
+        "only_varied_genuine_jal_offsets": [
+          "0x34",
+          "0x7C"
+        ],
+        "fixed_all_other_register_scalar_branch_words": true,
+        "external_only_limits": {
+          "august": [
+            "actualListRemovegenuineJAL/previouscanonicalAddToEndboundaryONLY/regionhasNOcanonicalRemoveCcredit"
+          ],
+          "demo_ntsc": [
+            "actualListRemovegenuineJAL/previouscanonicalAddToEndboundaryONLY/regionhasNOcanonicalRemoveCcredit"
+          ]
+        }
+      },
+      "natural_source_diagnostics": "Onseparateearlyguards96/positiveguardPSX96-CDK96/commonresult92allNONMATCH. FinalcombinedrejectORguardOn88/Off72WHOLE160EXACT.Off72initialhashaloneNOTfunctionaddress/modulecertificate;onlyfinalwholemodulecredited. No FIRST-sourceclaim/forcedcode."
+    },
+    {
       "name": "EGSDisplayHMDSortOffset",
       "address": "0x80019B94",
       "size": 112,
