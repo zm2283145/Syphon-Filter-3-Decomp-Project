@@ -70,6 +70,18 @@ SfAddress VSyncCallback(SfAddress callback);
 uint32_t EGSDeviceGraphicsGetDrawingEnvironment(SfAddress *output);
 extern uint8_t GsDRAWENV[];
 uint32_t EGSDeviceCdInit(void);
+typedef struct SfGraphicsDimensionsView {
+    uint8_t unknown[2];
+    uint16_t width;
+    uint16_t height;
+} SfGraphicsDimensionsView;
+extern SfGraphicsDimensionsView sf3_graphics_dimensions;
+extern uint32_t sf3_graphics_color_mode;
+int32_t EGSDeviceGraphicsReInit(int32_t width, int32_t height, uint32_t mode);
+int32_t EGSDeviceGraphicsSetColorMode(uint32_t mode);
+uint32_t EGSDeviceGraphicsGetColorMode(uint32_t *output);
+int32_t EGSDeviceGraphicsSetResolution(int32_t width, int32_t height);
+uint32_t EGSDeviceGraphicsGetResolution(uint16_t *width, uint16_t *height);
 void EGSMemInit(SfAddress top);
 void EGSMemRegisterVariableOverlayEnd(SfAddress end);
 SfAddress EGSMemMalloc(int32_t request);

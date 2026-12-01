@@ -52,6 +52,630 @@
   },
   "functions": [
     {
+      "name": "EGSDeviceGraphicsSetColorMode",
+      "address": "0x80021F24",
+      "size": 44,
+      "source_path": "src/recovered/graphics_controls.c",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "target_sha256": "025478de552719de0a71ba3f418c09275cfee3ece3153059b48e992d571f86c2",
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "sf3_graphics_dimensions": "0x80122258",
+        "sf3_graphics_color_mode": "0x80121AAC",
+        "EGSDeviceGraphicsReInit": "0x80021D90"
+      },
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "sf3_graphics_dimensions": "0x801243EC",
+          "sf3_graphics_color_mode": "0x80123C20",
+          "EGSDeviceGraphicsReInit": "0x80022108"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "sf3_graphics_dimensions": "0x80122380",
+          "sf3_graphics_color_mode": "0x80121BCC",
+          "EGSDeviceGraphicsReInit": "0x80021DE4"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "sf3_graphics_dimensions": "0x80122D68",
+          "sf3_graphics_color_mode": "0x80122590",
+          "EGSDeviceGraphicsReInit": "0x800219F8"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "sf3_graphics_dimensions": "0x80120BC0",
+          "sf3_graphics_color_mode": "0x80120414",
+          "EGSDeviceGraphicsReInit": "0x80021748"
+        }
+      },
+      "prototype_c_verified": true,
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "source_project": "sf1",
+      "source_commit": "837a8b8f606d87701b4f7a0be51aaa08cade607c",
+      "source_file": "src/xport/s/egsdev.c",
+      "sf1_source_git_blob": "b2b1c771bb1d3e826a3fbffb6e1822d9806d4843",
+      "sf1_source_c_equivalence_claimed": false,
+      "sf3_august_address": "0x8002229C",
+      "sf3_august_sha256": "26e8763000790f244936bf2209b10987484acece05da135262c49d115478a2e9",
+      "sf3_october_address": "0x80021F78",
+      "sf3_october_sha256": "744c5d96dcbe1f694183e2233b903e617567fc69747952a1b9cb3ce2b34dcb9b",
+      "sf3_demo_ntsc_address": "0x80021B8C",
+      "sf3_demo_ntsc_sha256": "a420421d16807f4f244f142fee0b46114c61661abade7f31edb44822126186ff",
+      "sf3_demo_pal_s_address": "0x800218DC",
+      "sf3_demo_pal_s_sha256": "ce8e0a182ff0e82df7c4dfe4cd68f2b431d738d2617171cfdb1e4c0bc1e32a45",
+      "sf2_prototype_address": "0x80020DD8",
+      "sf2_prototype_size": 44,
+      "sf2_prototype_sha256": "3426f979c17a6fbb8d4f31140bd958f273188d03db921af0fc4abbc6dbe21178",
+      "sf2_january_prototype_address": "0x800210DC",
+      "sf2_january_prototype_size": 44,
+      "sf2_january_prototype_sha256": "04aa933acdea4a0a7ca2f27fe4be34b1cf8d05aa51edcf1083362e50ecc97d94",
+      "source_provenance": "OwnSF3independentwhole132/all5+bothnamedoriginals beforeC. PinnedSF1public ONLYnativeGetResolution150e8d96 and retainedSetColorb2b1c771 authenticated/read; SetColor is explicitly UNVERIFIEDdraftalgorithm priorart, NOTSF1Ccertification. SF1volatile/guestadapters/GPoffsets/layout/markers NOTimported. OwnGetColor20/SetResolution36.UnchangedFIRSTplainCsource: defaultG0 ABSexpansion52/24/40/40NONMATCH;existingCDK/G8/dont-force-G0 whole7modules/28functionCchecksEXACT6.9949953s (20actual+8wholeoriginals). Noasm/constraints/volatile/barriers/padding/ABIforcing/newflags/policychanges. All238oldrows/Cunchanged.",
+      "entry_evidence": {
+        "unique_whole132_all_five": true,
+        "original_static_names": [
+          "gScreenWidth",
+          "gScreenHeight",
+          "mColorMode"
+        ],
+        "independent_reinit_references": {
+          "retail": {
+            "address": "0x80021D90",
+            "whole_shape_bytes": 220,
+            "source_c_verified": false,
+            "signed_width": "0x8012225A",
+            "signed_height": "0x8012225C",
+            "color_word": "0x80121AAC",
+            "full_result_zero_instruction": 46,
+            "width_height_stores": [
+              33,
+              34
+            ],
+            "full_color_store": 35,
+            "limits": "Genuine two JAL targets + whole220 shape + matching read/write data owners;NO reinitializer/SDK/clear-screen C or original formal ABI credit"
+          },
+          "august": {
+            "address": "0x80022108",
+            "whole_shape_bytes": 220,
+            "source_c_verified": false,
+            "signed_width": "0x801243EE",
+            "signed_height": "0x801243F0",
+            "color_word": "0x80123C20",
+            "full_result_zero_instruction": 46,
+            "width_height_stores": [
+              33,
+              34
+            ],
+            "full_color_store": 35,
+            "limits": "Genuine two JAL targets + whole220 shape + matching read/write data owners;NO reinitializer/SDK/clear-screen C or original formal ABI credit"
+          },
+          "october": {
+            "address": "0x80021DE4",
+            "whole_shape_bytes": 220,
+            "source_c_verified": false,
+            "signed_width": "0x80122382",
+            "signed_height": "0x80122384",
+            "color_word": "0x80121BCC",
+            "full_result_zero_instruction": 46,
+            "width_height_stores": [
+              33,
+              34
+            ],
+            "full_color_store": 35,
+            "limits": "Genuine two JAL targets + whole220 shape + matching read/write data owners;NO reinitializer/SDK/clear-screen C or original formal ABI credit"
+          },
+          "demo_ntsc": {
+            "address": "0x800219F8",
+            "whole_shape_bytes": 220,
+            "source_c_verified": false,
+            "signed_width": "0x80122D6A",
+            "signed_height": "0x80122D6C",
+            "color_word": "0x80122590",
+            "full_result_zero_instruction": 46,
+            "width_height_stores": [
+              33,
+              34
+            ],
+            "full_color_store": 35,
+            "limits": "Genuine two JAL targets + whole220 shape + matching read/write data owners;NO reinitializer/SDK/clear-screen C or original formal ABI credit"
+          },
+          "demo_pal_s": {
+            "address": "0x80021748",
+            "whole_shape_bytes": 220,
+            "source_c_verified": false,
+            "signed_width": "0x80120BC2",
+            "signed_height": "0x80120BC4",
+            "color_word": "0x80120414",
+            "full_result_zero_instruction": 46,
+            "width_height_stores": [
+              33,
+              34
+            ],
+            "full_color_store": 35,
+            "limits": "Genuine two JAL targets + whole220 shape + matching read/write data owners;NO reinitializer/SDK/clear-screen C or original formal ABI credit"
+          }
+        },
+        "dimension_view_minimum_bytes": 6,
+        "width_offset": 2,
+        "height_offset": 4,
+        "dimension_prefix_accessed": false,
+        "color_access_bytes": 4,
+        "view_limit": "Aligned minimumexternaccessview ONLY; NOToriginalstruct/flagtype/allocation/fullglobalextent; separately named width+height+color independently resolved in BOTH maps and genuine ReInit read/writes",
+        "reinit_limit": "220B wholemachine-shape reference ONLY, no callee/SDK/clear-screen C or original formal ABI credit; observed fullV0zero corroborates authored word-preserving setter result"
+      },
+      "behavior_notes": "Full32mode unchanged as3rdcallee word; signed16 currentwidth/height asfirsttwo fullwords. Returnfullcallee result. No caller clamp/SDK claim."
+    },
+    {
+      "name": "EGSDeviceGraphicsGetColorMode",
+      "address": "0x80021F50",
+      "size": 20,
+      "source_path": "src/recovered/graphics_controls.c",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "target_sha256": "664d767ad577e4fbfd9de2d59b998ccfc2db9b886c2abc8a8a96ff1bbc494cc8",
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "sf3_graphics_dimensions": "0x80122258",
+        "sf3_graphics_color_mode": "0x80121AAC",
+        "EGSDeviceGraphicsReInit": "0x80021D90"
+      },
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "sf3_graphics_dimensions": "0x801243EC",
+          "sf3_graphics_color_mode": "0x80123C20",
+          "EGSDeviceGraphicsReInit": "0x80022108"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "sf3_graphics_dimensions": "0x80122380",
+          "sf3_graphics_color_mode": "0x80121BCC",
+          "EGSDeviceGraphicsReInit": "0x80021DE4"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "sf3_graphics_dimensions": "0x80122D68",
+          "sf3_graphics_color_mode": "0x80122590",
+          "EGSDeviceGraphicsReInit": "0x800219F8"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "sf3_graphics_dimensions": "0x80120BC0",
+          "sf3_graphics_color_mode": "0x80120414",
+          "EGSDeviceGraphicsReInit": "0x80021748"
+        }
+      },
+      "prototype_c_verified": true,
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "source_project": "sf3_reconstruction_from_sf2_map",
+      "sf3_august_address": "0x800222C8",
+      "sf3_august_sha256": "1babb4af8c589897ac0f15f81b89602d4edec8738ad361338b66c262628ffcc6",
+      "sf3_october_address": "0x80021FA4",
+      "sf3_october_sha256": "664d767ad577e4fbfd9de2d59b998ccfc2db9b886c2abc8a8a96ff1bbc494cc8",
+      "sf3_demo_ntsc_address": "0x80021BB8",
+      "sf3_demo_ntsc_sha256": "1babb4af8c589897ac0f15f81b89602d4edec8738ad361338b66c262628ffcc6",
+      "sf3_demo_pal_s_address": "0x80021908",
+      "sf3_demo_pal_s_sha256": "664d767ad577e4fbfd9de2d59b998ccfc2db9b886c2abc8a8a96ff1bbc494cc8",
+      "sf2_prototype_address": "0x80020E04",
+      "sf2_prototype_size": 20,
+      "sf2_prototype_sha256": "29263dd87318e45ef0319810ce9005efb328cf2f9c2a4eb8ee673b54e520074e",
+      "sf2_january_prototype_address": "0x80021108",
+      "sf2_january_prototype_size": 20,
+      "sf2_january_prototype_sha256": "6557ad560e0cbb299db2579afb6529c04c5928b3275f5d762e4f87be5c44b05a",
+      "source_provenance": "OwnSF3independentwhole132/all5+bothnamedoriginals beforeC. PinnedSF1public ONLYnativeGetResolution150e8d96 and retainedSetColorb2b1c771 authenticated/read; SetColor is explicitly UNVERIFIEDdraftalgorithm priorart, NOTSF1Ccertification. SF1volatile/guestadapters/GPoffsets/layout/markers NOTimported. OwnGetColor20/SetResolution36.UnchangedFIRSTplainCsource: defaultG0 ABSexpansion52/24/40/40NONMATCH;existingCDK/G8/dont-force-G0 whole7modules/28functionCchecksEXACT6.9949953s (20actual+8wholeoriginals). Noasm/constraints/volatile/barriers/padding/ABIforcing/newflags/policychanges. All238oldrows/Cunchanged.",
+      "entry_evidence": {
+        "unique_whole132_all_five": true,
+        "original_static_names": [
+          "gScreenWidth",
+          "gScreenHeight",
+          "mColorMode"
+        ],
+        "independent_reinit_references": {
+          "retail": {
+            "address": "0x80021D90",
+            "whole_shape_bytes": 220,
+            "source_c_verified": false,
+            "signed_width": "0x8012225A",
+            "signed_height": "0x8012225C",
+            "color_word": "0x80121AAC",
+            "full_result_zero_instruction": 46,
+            "width_height_stores": [
+              33,
+              34
+            ],
+            "full_color_store": 35,
+            "limits": "Genuine two JAL targets + whole220 shape + matching read/write data owners;NO reinitializer/SDK/clear-screen C or original formal ABI credit"
+          },
+          "august": {
+            "address": "0x80022108",
+            "whole_shape_bytes": 220,
+            "source_c_verified": false,
+            "signed_width": "0x801243EE",
+            "signed_height": "0x801243F0",
+            "color_word": "0x80123C20",
+            "full_result_zero_instruction": 46,
+            "width_height_stores": [
+              33,
+              34
+            ],
+            "full_color_store": 35,
+            "limits": "Genuine two JAL targets + whole220 shape + matching read/write data owners;NO reinitializer/SDK/clear-screen C or original formal ABI credit"
+          },
+          "october": {
+            "address": "0x80021DE4",
+            "whole_shape_bytes": 220,
+            "source_c_verified": false,
+            "signed_width": "0x80122382",
+            "signed_height": "0x80122384",
+            "color_word": "0x80121BCC",
+            "full_result_zero_instruction": 46,
+            "width_height_stores": [
+              33,
+              34
+            ],
+            "full_color_store": 35,
+            "limits": "Genuine two JAL targets + whole220 shape + matching read/write data owners;NO reinitializer/SDK/clear-screen C or original formal ABI credit"
+          },
+          "demo_ntsc": {
+            "address": "0x800219F8",
+            "whole_shape_bytes": 220,
+            "source_c_verified": false,
+            "signed_width": "0x80122D6A",
+            "signed_height": "0x80122D6C",
+            "color_word": "0x80122590",
+            "full_result_zero_instruction": 46,
+            "width_height_stores": [
+              33,
+              34
+            ],
+            "full_color_store": 35,
+            "limits": "Genuine two JAL targets + whole220 shape + matching read/write data owners;NO reinitializer/SDK/clear-screen C or original formal ABI credit"
+          },
+          "demo_pal_s": {
+            "address": "0x80021748",
+            "whole_shape_bytes": 220,
+            "source_c_verified": false,
+            "signed_width": "0x80120BC2",
+            "signed_height": "0x80120BC4",
+            "color_word": "0x80120414",
+            "full_result_zero_instruction": 46,
+            "width_height_stores": [
+              33,
+              34
+            ],
+            "full_color_store": 35,
+            "limits": "Genuine two JAL targets + whole220 shape + matching read/write data owners;NO reinitializer/SDK/clear-screen C or original formal ABI credit"
+          }
+        },
+        "dimension_view_minimum_bytes": 6,
+        "width_offset": 2,
+        "height_offset": 4,
+        "dimension_prefix_accessed": false,
+        "color_access_bytes": 4,
+        "view_limit": "Aligned minimumexternaccessview ONLY; NOToriginalstruct/flagtype/allocation/fullglobalextent; separately named width+height+color independently resolved in BOTH maps and genuine ReInit read/writes",
+        "reinit_limit": "220B wholemachine-shape reference ONLY, no callee/SDK/clear-screen C or original formal ABI credit; observed fullV0zero corroborates authored word-preserving setter result"
+      },
+      "behavior_notes": "Mandatoryoutput receives FULLcurrent colorword, returnFULL0; NOTdirect colorreturn/addressout/boolean normalization or byte truncation."
+    },
+    {
+      "name": "EGSDeviceGraphicsSetResolution",
+      "address": "0x80021F64",
+      "size": 36,
+      "source_path": "src/recovered/graphics_controls.c",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "target_sha256": "bcbff077b04f06641bf42d275fb86f9aaf50b1e1187c5f547a949490e520415e",
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "sf3_graphics_dimensions": "0x80122258",
+        "sf3_graphics_color_mode": "0x80121AAC",
+        "EGSDeviceGraphicsReInit": "0x80021D90"
+      },
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "sf3_graphics_dimensions": "0x801243EC",
+          "sf3_graphics_color_mode": "0x80123C20",
+          "EGSDeviceGraphicsReInit": "0x80022108"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "sf3_graphics_dimensions": "0x80122380",
+          "sf3_graphics_color_mode": "0x80121BCC",
+          "EGSDeviceGraphicsReInit": "0x80021DE4"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "sf3_graphics_dimensions": "0x80122D68",
+          "sf3_graphics_color_mode": "0x80122590",
+          "EGSDeviceGraphicsReInit": "0x800219F8"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "sf3_graphics_dimensions": "0x80120BC0",
+          "sf3_graphics_color_mode": "0x80120414",
+          "EGSDeviceGraphicsReInit": "0x80021748"
+        }
+      },
+      "prototype_c_verified": true,
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "source_project": "sf3_reconstruction_from_sf2_map",
+      "sf3_august_address": "0x800222DC",
+      "sf3_august_sha256": "70d2686e11790f0e068a3b04439654f76528b1e0f756dfcde976577fd0ebaec2",
+      "sf3_october_address": "0x80021FB8",
+      "sf3_october_sha256": "9da2e503453cd2ca0e37685a055cd224e73318954e94488a7322b85cfd8ea4ea",
+      "sf3_demo_ntsc_address": "0x80021BCC",
+      "sf3_demo_ntsc_sha256": "a7d7acadc1f9cbebf1cda0d37eb13aa7b236035f67ff845533ef8eb1d1bb18e4",
+      "sf3_demo_pal_s_address": "0x8002191C",
+      "sf3_demo_pal_s_sha256": "1d4fafb3f8ebd150c63b440d715fd556a6799c7e7ad9a602267139e3351546b4",
+      "sf2_prototype_address": "0x80020E18",
+      "sf2_prototype_size": 36,
+      "sf2_prototype_sha256": "76bc9bbe85b0569115c8fecbf97e2c52375dc34fd9de3fe717ede07e83bea187",
+      "sf2_january_prototype_address": "0x8002111C",
+      "sf2_january_prototype_size": 36,
+      "sf2_january_prototype_sha256": "03011fa2a7bf16dbd2bd9c2577cbe01a231e9af41340245e34227fc94cb1803f",
+      "source_provenance": "OwnSF3independentwhole132/all5+bothnamedoriginals beforeC. PinnedSF1public ONLYnativeGetResolution150e8d96 and retainedSetColorb2b1c771 authenticated/read; SetColor is explicitly UNVERIFIEDdraftalgorithm priorart, NOTSF1Ccertification. SF1volatile/guestadapters/GPoffsets/layout/markers NOTimported. OwnGetColor20/SetResolution36.UnchangedFIRSTplainCsource: defaultG0 ABSexpansion52/24/40/40NONMATCH;existingCDK/G8/dont-force-G0 whole7modules/28functionCchecksEXACT6.9949953s (20actual+8wholeoriginals). Noasm/constraints/volatile/barriers/padding/ABIforcing/newflags/policychanges. All238oldrows/Cunchanged.",
+      "entry_evidence": {
+        "unique_whole132_all_five": true,
+        "original_static_names": [
+          "gScreenWidth",
+          "gScreenHeight",
+          "mColorMode"
+        ],
+        "independent_reinit_references": {
+          "retail": {
+            "address": "0x80021D90",
+            "whole_shape_bytes": 220,
+            "source_c_verified": false,
+            "signed_width": "0x8012225A",
+            "signed_height": "0x8012225C",
+            "color_word": "0x80121AAC",
+            "full_result_zero_instruction": 46,
+            "width_height_stores": [
+              33,
+              34
+            ],
+            "full_color_store": 35,
+            "limits": "Genuine two JAL targets + whole220 shape + matching read/write data owners;NO reinitializer/SDK/clear-screen C or original formal ABI credit"
+          },
+          "august": {
+            "address": "0x80022108",
+            "whole_shape_bytes": 220,
+            "source_c_verified": false,
+            "signed_width": "0x801243EE",
+            "signed_height": "0x801243F0",
+            "color_word": "0x80123C20",
+            "full_result_zero_instruction": 46,
+            "width_height_stores": [
+              33,
+              34
+            ],
+            "full_color_store": 35,
+            "limits": "Genuine two JAL targets + whole220 shape + matching read/write data owners;NO reinitializer/SDK/clear-screen C or original formal ABI credit"
+          },
+          "october": {
+            "address": "0x80021DE4",
+            "whole_shape_bytes": 220,
+            "source_c_verified": false,
+            "signed_width": "0x80122382",
+            "signed_height": "0x80122384",
+            "color_word": "0x80121BCC",
+            "full_result_zero_instruction": 46,
+            "width_height_stores": [
+              33,
+              34
+            ],
+            "full_color_store": 35,
+            "limits": "Genuine two JAL targets + whole220 shape + matching read/write data owners;NO reinitializer/SDK/clear-screen C or original formal ABI credit"
+          },
+          "demo_ntsc": {
+            "address": "0x800219F8",
+            "whole_shape_bytes": 220,
+            "source_c_verified": false,
+            "signed_width": "0x80122D6A",
+            "signed_height": "0x80122D6C",
+            "color_word": "0x80122590",
+            "full_result_zero_instruction": 46,
+            "width_height_stores": [
+              33,
+              34
+            ],
+            "full_color_store": 35,
+            "limits": "Genuine two JAL targets + whole220 shape + matching read/write data owners;NO reinitializer/SDK/clear-screen C or original formal ABI credit"
+          },
+          "demo_pal_s": {
+            "address": "0x80021748",
+            "whole_shape_bytes": 220,
+            "source_c_verified": false,
+            "signed_width": "0x80120BC2",
+            "signed_height": "0x80120BC4",
+            "color_word": "0x80120414",
+            "full_result_zero_instruction": 46,
+            "width_height_stores": [
+              33,
+              34
+            ],
+            "full_color_store": 35,
+            "limits": "Genuine two JAL targets + whole220 shape + matching read/write data owners;NO reinitializer/SDK/clear-screen C or original formal ABI credit"
+          }
+        },
+        "dimension_view_minimum_bytes": 6,
+        "width_offset": 2,
+        "height_offset": 4,
+        "dimension_prefix_accessed": false,
+        "color_access_bytes": 4,
+        "view_limit": "Aligned minimumexternaccessview ONLY; NOToriginalstruct/flagtype/allocation/fullglobalextent; separately named width+height+color independently resolved in BOTH maps and genuine ReInit read/writes",
+        "reinit_limit": "220B wholemachine-shape reference ONLY, no callee/SDK/clear-screen C or original formal ABI credit; observed fullV0zero corroborates authored word-preserving setter result"
+      },
+      "behavior_notes": "Both inputdimensions remainFULL32 words including negatives; currentFULLcolor passed3rd. Returnfullcallee result; caller does NOT truncate dimensions, implementcallee fallback or clear/update globals itself."
+    },
+    {
+      "name": "EGSDeviceGraphicsGetResolution",
+      "address": "0x80021F88",
+      "size": 32,
+      "source_path": "src/recovered/graphics_controls.c",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "target_sha256": "adaaec66e15f2278a50923bbb256193e53a8b60170988535a6c0d427e3a5eeb6",
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "sf3_graphics_dimensions": "0x80122258",
+        "sf3_graphics_color_mode": "0x80121AAC",
+        "EGSDeviceGraphicsReInit": "0x80021D90"
+      },
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "sf3_graphics_dimensions": "0x801243EC",
+          "sf3_graphics_color_mode": "0x80123C20",
+          "EGSDeviceGraphicsReInit": "0x80022108"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "sf3_graphics_dimensions": "0x80122380",
+          "sf3_graphics_color_mode": "0x80121BCC",
+          "EGSDeviceGraphicsReInit": "0x80021DE4"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "sf3_graphics_dimensions": "0x80122D68",
+          "sf3_graphics_color_mode": "0x80122590",
+          "EGSDeviceGraphicsReInit": "0x800219F8"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "sf3_graphics_dimensions": "0x80120BC0",
+          "sf3_graphics_color_mode": "0x80120414",
+          "EGSDeviceGraphicsReInit": "0x80021748"
+        }
+      },
+      "prototype_c_verified": true,
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "source_project": "sf1",
+      "source_commit": "837a8b8f606d87701b4f7a0be51aaa08cade607c",
+      "source_file": "src/recovered/device_resolution.c",
+      "sf1_source_git_blob": "150e8d96edcbc5ea6272ff1e892cf9619ab6c6de",
+      "sf1_source_c_equivalence_claimed": false,
+      "sf3_august_address": "0x80022300",
+      "sf3_august_sha256": "9b0ef6d17cae93bcf77aec28197cd51fb5440821879960fd6807af7d3f682cf8",
+      "sf3_october_address": "0x80021FDC",
+      "sf3_october_sha256": "172832cf4cf82452b8a6b212a008731f115d03e84cf97debe7c906462fb3cbdf",
+      "sf3_demo_ntsc_address": "0x80021BF0",
+      "sf3_demo_ntsc_sha256": "b7f8b2d1f01ba9b1a7c0efca9c026136cd15c9c7b0c69cfcc9be50e4d1548026",
+      "sf3_demo_pal_s_address": "0x80021940",
+      "sf3_demo_pal_s_sha256": "adaaec66e15f2278a50923bbb256193e53a8b60170988535a6c0d427e3a5eeb6",
+      "sf2_prototype_address": "0x80020E3C",
+      "sf2_prototype_size": 32,
+      "sf2_prototype_sha256": "8f765cf3067754122f8501534dac8c03ad43f55a5827f6e8d5e5e258bcce3cf4",
+      "sf2_january_prototype_address": "0x80021140",
+      "sf2_january_prototype_size": 32,
+      "sf2_january_prototype_sha256": "fd284467602324b0b501b12d4521c0807058043cdd89f00ab588c7fa87c9224a",
+      "source_provenance": "OwnSF3independentwhole132/all5+bothnamedoriginals beforeC. PinnedSF1public ONLYnativeGetResolution150e8d96 and retainedSetColorb2b1c771 authenticated/read; SetColor is explicitly UNVERIFIEDdraftalgorithm priorart, NOTSF1Ccertification. SF1volatile/guestadapters/GPoffsets/layout/markers NOTimported. OwnGetColor20/SetResolution36.UnchangedFIRSTplainCsource: defaultG0 ABSexpansion52/24/40/40NONMATCH;existingCDK/G8/dont-force-G0 whole7modules/28functionCchecksEXACT6.9949953s (20actual+8wholeoriginals). Noasm/constraints/volatile/barriers/padding/ABIforcing/newflags/policychanges. All238oldrows/Cunchanged.",
+      "entry_evidence": {
+        "unique_whole132_all_five": true,
+        "original_static_names": [
+          "gScreenWidth",
+          "gScreenHeight",
+          "mColorMode"
+        ],
+        "independent_reinit_references": {
+          "retail": {
+            "address": "0x80021D90",
+            "whole_shape_bytes": 220,
+            "source_c_verified": false,
+            "signed_width": "0x8012225A",
+            "signed_height": "0x8012225C",
+            "color_word": "0x80121AAC",
+            "full_result_zero_instruction": 46,
+            "width_height_stores": [
+              33,
+              34
+            ],
+            "full_color_store": 35,
+            "limits": "Genuine two JAL targets + whole220 shape + matching read/write data owners;NO reinitializer/SDK/clear-screen C or original formal ABI credit"
+          },
+          "august": {
+            "address": "0x80022108",
+            "whole_shape_bytes": 220,
+            "source_c_verified": false,
+            "signed_width": "0x801243EE",
+            "signed_height": "0x801243F0",
+            "color_word": "0x80123C20",
+            "full_result_zero_instruction": 46,
+            "width_height_stores": [
+              33,
+              34
+            ],
+            "full_color_store": 35,
+            "limits": "Genuine two JAL targets + whole220 shape + matching read/write data owners;NO reinitializer/SDK/clear-screen C or original formal ABI credit"
+          },
+          "october": {
+            "address": "0x80021DE4",
+            "whole_shape_bytes": 220,
+            "source_c_verified": false,
+            "signed_width": "0x80122382",
+            "signed_height": "0x80122384",
+            "color_word": "0x80121BCC",
+            "full_result_zero_instruction": 46,
+            "width_height_stores": [
+              33,
+              34
+            ],
+            "full_color_store": 35,
+            "limits": "Genuine two JAL targets + whole220 shape + matching read/write data owners;NO reinitializer/SDK/clear-screen C or original formal ABI credit"
+          },
+          "demo_ntsc": {
+            "address": "0x800219F8",
+            "whole_shape_bytes": 220,
+            "source_c_verified": false,
+            "signed_width": "0x80122D6A",
+            "signed_height": "0x80122D6C",
+            "color_word": "0x80122590",
+            "full_result_zero_instruction": 46,
+            "width_height_stores": [
+              33,
+              34
+            ],
+            "full_color_store": 35,
+            "limits": "Genuine two JAL targets + whole220 shape + matching read/write data owners;NO reinitializer/SDK/clear-screen C or original formal ABI credit"
+          },
+          "demo_pal_s": {
+            "address": "0x80021748",
+            "whole_shape_bytes": 220,
+            "source_c_verified": false,
+            "signed_width": "0x80120BC2",
+            "signed_height": "0x80120BC4",
+            "color_word": "0x80120414",
+            "full_result_zero_instruction": 46,
+            "width_height_stores": [
+              33,
+              34
+            ],
+            "full_color_store": 35,
+            "limits": "Genuine two JAL targets + whole220 shape + matching read/write data owners;NO reinitializer/SDK/clear-screen C or original formal ABI credit"
+          }
+        },
+        "dimension_view_minimum_bytes": 6,
+        "width_offset": 2,
+        "height_offset": 4,
+        "dimension_prefix_accessed": false,
+        "color_access_bytes": 4,
+        "view_limit": "Aligned minimumexternaccessview ONLY; NOToriginalstruct/flagtype/allocation/fullglobalextent; separately named width+height+color independently resolved in BOTH maps and genuine ReInit read/writes",
+        "reinit_limit": "220B wholemachine-shape reference ONLY, no callee/SDK/clear-screen C or original formal ABI credit; observed fullV0zero corroborates authored word-preserving setter result"
+      },
+      "behavior_notes": "Mandatorywidth/height outputs receive low16 via ordered widthLOAD/widthSTORE/heightLOAD/heightSTORE, thenFULL0. Aliases retain the post-first-store height reload. PlainC/nonvolatile, no wholeview snapshot."
+    },
+    {
       "name": "EGSDeviceGraphicsGetDrawingEnvironment",
       "address": "0x80022FB8",
       "size": 20,

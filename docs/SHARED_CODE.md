@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **238 exact C functions, 25,084 code bytes**:
-22 source adaptations from SF1, 148 from SF2, and 68 independently reconstructed
+The SF3 retail build now has **242 exact C functions, 25,216 code bytes**:
+24 source adaptations from SF1, 148 from SF2, and 70 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -140,7 +140,39 @@ only once. SF1's separately private 136-byte work was not read or searched.
 | `ParticleInitLifeColor` (adapted) | public draft only; unverified | `0x8006A4CC` | `0x8006F95C` | 88 |
 | `EGSDisplayPointSourceOn` (adapted) | public draft only; unverified | `0x80017524` | `0x800179E0` | 88 |
 | `GsInitCoordinate2` (native branch) | `0x800E90D4` | `0x800EDBB8` | `0x800F6D60` | 112 |
-| **SF1-sourced subtotal** | | | | **1,564** |
+| `EGSDeviceGraphicsSetColorMode` (adapted) | public draft only; unverified | `0x80020DD8` | `0x80021F24` | 44 |
+| `EGSDeviceGraphicsGetResolution` (adapted) | published native getter | `0x80020E3C` | `0x80021F88` | 32 |
+| **SF1-sourced subtotal** | | | | **1,640** |
+
+SF1 pin `837a8b8f606d87701b4f7a0be51aaa08cade607c` supplies only the
+published native resolution getter and retained color-mode draft as
+algorithm leads. The latter is explicitly unverified SF1 source, not a
+certificate or new SF1 exact-reuse claim. SF3's own color getter and
+resolution setter complete an independently unique 132-byte group in
+all five actual SF3 images and both whole named originals.
+
+The unchanged plain C matches all seven complete modules using the
+existing CDK/G8/true-SDA profile. The initial forced-G0 profile expanded
+absolute loads and did not match; no source, return ABI, volatile, padding,
+new compiler flags or matching-policy workaround was introduced to fix it.
+SF1's volatile guest-output compatibility operations were not imported.
+
+Both original maps independently identify `gScreenWidth`, `gScreenHeight`
+and `mColorMode`. The two genuine setter calls reach the independently
+relocated 220-byte ReInit reference, whose signed-halfword reads and
+halfword writes corroborate the dimensions and whose fullword read/write
+corroborates color. Its explicit fullword zero result corroborates the
+authored word-preserving setter boundary, not an original formal API.
+That reinitializer, its SDK calls and ClearScreen remain reference-only.
+
+An aligned minimum six-byte access view reads only width at2 and height
+at4, without touching its unknown prefix or claiming an original struct,
+flag type, allocation or whole-global extent. SetColor forwards signed16
+current dimensions and the **full** input mode; SetResolution forwards
+both **full** input dimensions and the current full color word. Both
+forward the callee result. GetColor writes the full color word through a
+mandatory output and returns0. GetResolution preserves width-load/store
+before the height reload/store, including output aliases, then returns0.
 
 SF1 pin `f73e24ba3d7d40a185c73f9f52c70c3079045483` supplies the new native
 aggregate `GsInitCoordinate2` branch. Its first natural PSX/default-G0
@@ -771,7 +803,7 @@ This does not establish a runtime overlay load address or add caller C credit.
 | `EGSDeviceGraphicsGetDrawingEnvironment` | `0x80022814` | `0x8002224C` | `0x80022FB8` | 20 |
 | `EGSDeviceCdInit` | `0x80022828` | `0x80022260` | `0x80022FCC` | 48 |
 | **SF2-sourced subtotal** | | | | **18,436** |
-| **Subtotal from sibling C** | | | | **20,000** |
+| **Subtotal from sibling C** | | | | **20,076** |
 
 SF2 pin `5cea41a352b18e7cb2765a2bda98b89adb83726d` supplies the two new
 device wrappers. The first natural default CDK/G8/default-G0 whole module
@@ -1332,8 +1364,10 @@ the SF3 code returns the matching node address.
 | `ParticleInitDirectionZero` | `0x8006A66C` | `0x8006FA78` | 40 |
 | `EGSDisplayHMDSortOffset` | `0x800191F0` | `0x80019B94` | 112 |
 | `EGSDisplayPointSourceOff` | `0x8001757C` | `0x80017A38` | 72 |
-| **SF3 map-guided/native subtotal** | | | **5,084** |
-| **Grand total** | | | **25,084** |
+| `EGSDeviceGraphicsGetColorMode` | `0x80020E04` | `0x80021F50` | 20 |
+| `EGSDeviceGraphicsSetResolution` | `0x80020E18` | `0x80021F64` | 36 |
+| **SF3 map-guided/native subtotal** | | | **5,140** |
+| **Grand total** | | | **25,216** |
 
 The **own reconstruction** HMD sort-offset helper independently matches
 all five actual SF3 bodies and the complete 112-byte disc4 original with
@@ -1678,7 +1712,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 238 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 242 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -1713,7 +1747,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 25,084 exact bytes, 25,032 lie in the main code scope
+module ownership. Of the 25,216 exact bytes, 25,164 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
