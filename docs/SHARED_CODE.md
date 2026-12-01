@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **132 exact shared functions, 11,092 code bytes**:
-seventeen source adaptations from SF1, sixty-nine from SF2, and forty-six new C reconstructions
+The SF3 retail build now has **136 exact shared functions, 11,268 code bytes**:
+seventeen source adaptations from SF1, sixty-nine from SF2, and fifty new C reconstructions
 guided by the SF2 prototype map. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -395,14 +395,16 @@ preserve the two observed loads, not a proven original volatile type.
 | **SF2-sourced subtotal** | | | | **6,700** |
 | **Subtotal from sibling C** | | | | **7,684** |
 
-The SF2 prototype map names forty-six further routines. Thirty-nine have
+The SF2 prototype map names fifty further routines. Thirty-nine have
 complete instruction sequences shared with all five supplied SF3 builds;
 `EGSDisplayBuildLineF` and `EGSDisplayBuildTile1` instead have the additional
 SF3 first-word clear. `iTextGetWindowOffsets` matches four SF3 builds but has
 no full exact hit in the PAL-S demo. `SYSGameInit` additionally clears one
 absolute word in SF3, and `GameSysTableHook` needs actual per-build data
 bindings. Both retreat predicates also require data and internal-jump
-relocations. Their C was reconstructed in this project and compiled byte
+relocations. The allocator initialization needs actual heap/GP bindings;
+three other allocator bodies are release variants matched in only three
+builds. Their C was reconstructed in this project and compiled byte
 for byte against SF3 retail.
 `EGSListFind` also appears in SF1 retail, but its SF1 version returns a Boolean;
 the SF3 code returns the matching node address.
@@ -455,8 +457,12 @@ the SF3 code returns the matching node address.
 | `GameSysTableHook` | `0x8002C4E4` | `0x8002D2BC` | 24 |
 | `JoystickGobjIsInRetreat` | `0x8004E214` | `0x80051864` | 88 |
 | `JoystickGobjIsInFullRetreat` | `0x8004E26C` | `0x800518BC` | 88 |
-| **SF3 map-guided subtotal** | | | **3,408** |
-| **Grand total** | | | **11,092** |
+| `EGSMemInit` | `0x800254C0` | `0x8002622C` | 44 |
+| `EGSMemRegisterVariableOverlayEnd` | `0x800254EC` | `0x80026258` | 12 |
+| `EGSMemMalloc` | `0x80025544` | `0x80026274` | 108 |
+| `EGSMemFree` | `0x800255D4` | `0x800262E0` | 12 |
+| **SF3 map-guided subtotal** | | | **3,584** |
+| **Grand total** | | | **11,268** |
 
 `SYSGameInit` is a full 24-byte SF3 entry, rather than the named SF2
 prototype's 16 bytes. The startup call at `0x8002B078` targets its first
@@ -484,6 +490,29 @@ second slot's original symbol remain unknown. Each body has its own J26
 jump at `0x44` to its return at `0x50`. Both independently compile exactly
 in every SF3 build with actual data and code bindings. Empty result
 constraints retain the common return path without emitting instructions.
+
+The allocator routines are independently reconstructed from named
+prototype intervals and actual SF3 instructions, not imported C.
+`EGSMemInit` preserves the observed top/base span arithmetic and four
+state-word stores in all five builds with each actual heap-boundary label
+and GP binding. Its register carriers and empty barriers retain the
+44-byte instruction schedule; the heap label is address-only.
+The release overlay-end setter, allocator, and free routines independently
+compile exactly in retail, October, and PAL-S. August and NTSC instead have
+72/236/72-byte assertion-bearing entries, so their addresses are null for
+these 12/108/12-byte C bodies, not claimed absent from the executables.
+SF3's allocator additionally supports negative requests without clearing;
+the older 144-byte SF2 prototype allocator does not have that path.
+Unsigned magnitude formation preserves `INT_MIN` wraparound. Zero returns
+without changing the cursor. Nonzero allocations align the cursor down
+to four bytes, and positive requests clear only the requested byte count,
+not the alignment-expanded span. The BIOS `memset` veneer is externally
+bound, not reconstructed or counted; its mapped 16-byte interval includes
+four padding bytes beyond the 12-byte veneer.
+Free restores the observed cursor. Its release body also occurs at the
+following genuine `EGSMemSetHeap` entry, which remains unpromoted.
+Named ordering after the complete allocator and separate actual callers
+ground Free's identity without claiming raw uniqueness or duplicate credit.
 
 The flashlight frame helper normalizes its byte flag and writes observed
 words at offsets 4 and 8. The camera getter reads offset `0xdc`, while the
@@ -542,6 +571,9 @@ by build and should never be mixed. The two retreat predicates are likewise
 verified with their per-build data and internal J26 relocations.
 `EGSMemAvail` and `UnpauseTerrainStream` also use independently verified
 per-build GP/absolute data relocations rather than raw-identical bodies.
+The allocator initializer is likewise independently verified in all five
+builds. The other three allocator C bodies match only retail, October,
+and PAL-S with their observed GP, internal jump, and external-call bindings.
 The three movement routines copy four-word blocks and update observed fields
 through byte offset `0x7c`. These accesses bound the current structure view;
 they do not establish the original type or every field meaning.
@@ -578,7 +610,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 132 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 136 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -598,7 +630,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 11,092 exact bytes, 11,040 lie in the main code scope
+module ownership. Of the 11,268 exact bytes, 11,216 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

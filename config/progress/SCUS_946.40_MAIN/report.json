@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 1.0724777,
+    "fuzzy_match_percent": 1.0895752,
     "total_code": "1029392",
-    "matched_code": "11040",
-    "matched_code_percent": 1.0724777,
+    "matched_code": "11216",
+    "matched_code_percent": 1.0895753,
     "matched_data_percent": 100.0,
     "total_functions": 1935,
-    "matched_functions": 131,
-    "matched_functions_percent": 6.7700257,
+    "matched_functions": 135,
+    "matched_functions_percent": 6.9767447,
     "complete_data_percent": 100.0,
-    "total_units": 224
+    "total_units": 228
   },
   "units": [
     {
@@ -2658,16 +2658,16 @@
     {
       "name": "core/unrecovered_80023D40",
       "measures": {
-        "total_code": "9508",
+        "total_code": "9452",
         "matched_data_percent": 100.0,
-        "total_functions": 38,
+        "total_functions": 36,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "9508",
+          "size": "9452",
           "metadata": {}
         }
       ],
@@ -2887,23 +2887,83 @@
           "size": "108",
           "metadata": {},
           "address": "9344"
-        },
-        {
-          "name": "sub_8002622C",
-          "size": "44",
-          "metadata": {},
-          "address": "9452"
-        },
-        {
-          "name": "sub_80026258",
-          "size": "12",
-          "metadata": {},
-          "address": "9496"
         }
       ],
       "metadata": {
         "complete": false,
         "source_path": "src/unrecovered/README.md"
+      }
+    },
+    {
+      "name": "core/EGSMemInit",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "44",
+        "matched_code": "44",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "44",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSMemInit",
+          "size": "44",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/mem_init.c"
+      }
+    },
+    {
+      "name": "core/EGSMemRegisterVariableOverlayEnd",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "12",
+        "matched_code": "12",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "12",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSMemRegisterVariableOverlayEnd",
+          "size": "12",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/mem_register_overlay.c"
       }
     },
     {
@@ -2943,51 +3003,111 @@
       }
     },
     {
-      "name": "core/unrecovered_80026274",
+      "name": "core/EGSMemMalloc",
       "measures": {
-        "total_code": "308",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "108",
+        "matched_code": "108",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 5,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "308",
+          "size": "108",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_80026274",
+          "name": "EGSMemMalloc",
           "size": "108",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/mem_malloc.c"
+      }
+    },
+    {
+      "name": "core/EGSMemFree",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "12",
+        "matched_code": "12",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_800262E0",
+          "name": ".text",
           "size": "12",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSMemFree",
+          "size": "12",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "108"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/mem_malloc.c"
+      }
+    },
+    {
+      "name": "core/unrecovered_800262EC",
+      "measures": {
+        "total_code": "188",
+        "matched_data_percent": 100.0,
+        "total_functions": 3,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "188",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_800262EC",
           "size": "12",
           "metadata": {},
-          "address": "120"
+          "address": "0"
         },
         {
           "name": "sub_800262F8",
           "size": "12",
           "metadata": {},
-          "address": "132"
+          "address": "12"
         },
         {
           "name": "sub_80026304",
           "size": "164",
           "metadata": {},
-          "address": "144"
+          "address": "24"
         }
       ],
       "metadata": {

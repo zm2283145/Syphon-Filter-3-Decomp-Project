@@ -53,6 +53,10 @@ void iTextGetWindowOffsets(const uint8_t *window, uint16_t *x,
 int32_t GTEMath_VectorNormal(const uint32_t *input, uint32_t *output);
 int32_t EGSMathFIXMul(int32_t left, int32_t right);
 uint32_t EGSMemAvail(void);
+void EGSMemInit(SfAddress top);
+void EGSMemRegisterVariableOverlayEnd(SfAddress end);
+SfAddress EGSMemMalloc(int32_t request);
+void EGSMemFree(SfAddress cursor);
 void UnpauseTerrainStream(void);
 uint32_t EGSGeometry_VectorProjectOnPlane(const uint32_t *vector,
                                          const uint32_t *normal,
