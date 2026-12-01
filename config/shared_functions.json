@@ -52,6 +52,107 @@
   },
   "functions": [
     {
+      "name": "JoystickGobjIsStrafeKeyPressedAndInPureStrafe",
+      "source_path": "src/recovered/joystick_strafe.c",
+      "source_project": "sf3_adaptation_from_sf2",
+      "source_commit": "889e0c989e39e9fc466846914d0666a8f8c30fbf",
+      "source_evidence": "Existing SF2 src/recovered/joystick_strafe.c; adapted with bounded32-bit address fields and the actual SF3 owner offset.",
+      "address": "0x8005182C",
+      "size": 56,
+      "target_sha256": "52d514ce33fcaaa37bc8ce4de7c46ac8d27d2fdd22a3c2e2fc6fc8c051d3d072",
+      "sf2_retail_address": "0x800502CC",
+      "sf2_prototype_address": "0x8004E1DC",
+      "sf2_january_prototype_address": "0x8004FB14",
+      "layout_notes": "Only instruction+8 changes owner input pointer+dc to+f4. Input byte+1a must be nonzero and unsigned mode+1f4 must be2 or3.",
+      "entry_evidence": {
+        "unique_full_body_in_all_five_builds": true,
+        "retail_direct_callers": ["0x800565E8"],
+        "preceding_verified_function": "JoystickGobjIsInPureStrafeAndDefaultCASModeAndNotCollidingWithWall",
+        "following_verified_function": "JoystickGobjIsInRetreat"
+      },
+      "sf3_august_address": "0x80052B6C",
+      "sf3_october_address": "0x800518FC",
+      "sf3_demo_ntsc_address": "0x80052268",
+      "sf3_demo_pal_s_address": "0x800510AC"
+    },
+    {
+      "name": "JoystickGobjIsInRetreat",
+      "source_path": "src/recovered/joystick_retreat.c",
+      "source_project": "sf3_reconstruction_from_sf2_map",
+      "address": "0x80051864",
+      "size": 88,
+      "target_sha256": "faa9a866bcb402577798c880729aa6a37569c99a60f4745a239817fb671d4494",
+      "sf2_prototype_address": "0x8004E214",
+      "sf2_january_prototype_address": "0x8004FB4C",
+      "linker_symbols": {"sf3_joystick_actor_0": "0x8012D79C", "sf3_joystick_actor_1": "0x8012DD30"},
+      "data_provenance": "Eligible-object words are independently decoded from actual SF3 loads. January names gPlayerInfo at its first word only; the two C labels are authored bounded word views, not full original player-info declarations or a claimed second symbol.",
+      "behavior_notes": "Require object to equal either observed eligible word, then read object+20 -> owner+f4 -> input unsigned mode+1ec >=2. Both retreat names have this same actual condition. Final nonemitting result constraint preserves the shared return path and empty delay slot.",
+      "entry_evidence": {
+        "unique_full_body_in_all_five_builds": true,
+        "retail_direct_callers": ["0x8006E0A8"],
+        "preceding_verified_function": "JoystickGobjIsStrafeKeyPressedAndInPureStrafe",
+        "following_verified_function": "JoystickGobjIsInFullRetreat",
+        "internal_jump_offset": "0x44",
+        "internal_jump_target_offset": "0x50"
+      },
+      "sf3_august_address": "0x80052BA4",
+      "sf3_august_sha256": "fa4531606347c80ff60e8046e7c6da4131e65f950c608560226b1aef3646e02b",
+      "sf3_october_address": "0x80051934",
+      "sf3_october_sha256": "c4aa4706e012037935778d5f4914323bdbd68a573bfa2b676f5f1c5d312dee3b",
+      "sf3_demo_ntsc_address": "0x800522A0",
+      "sf3_demo_ntsc_sha256": "2dbeeac8f2d535ce6b1e30a9a5652b98be95e1d401243e19060725c47f6db10f",
+      "sf3_demo_pal_s_address": "0x800510E4",
+      "sf3_demo_pal_s_sha256": "a34aecfd4450f3312bede1fb78eb710af7e0a1a85ef10da95ca1f9bbf4461c94",
+      "regional_relocation": {
+        "kind": "MIPS_HI16_LO16_and_J26",
+        "instruction_offsets": ["0x0", "0x4", "0x14", "0x18", "0x44"]
+      },
+      "regional_linker_symbols": {
+        "august": {"sf3_joystick_actor_0": "0x8012F940", "sf3_joystick_actor_1": "0x8012FED4"},
+        "october": {"sf3_joystick_actor_0": "0x8012D8C4", "sf3_joystick_actor_1": "0x8012DE58"},
+        "demo_ntsc": {"sf3_joystick_actor_0": "0x8012E1FC", "sf3_joystick_actor_1": "0x8012E790"},
+        "demo_pal_s": {"sf3_joystick_actor_0": "0x8012C104", "sf3_joystick_actor_1": "0x8012C698"}
+      }
+    },
+    {
+      "name": "JoystickGobjIsInFullRetreat",
+      "source_path": "src/recovered/joystick_retreat.c",
+      "source_project": "sf3_reconstruction_from_sf2_map",
+      "address": "0x800518BC",
+      "size": 88,
+      "target_sha256": "bee6a01053d34dd9e8adde3aa0464565abba20b60e3632ffa82de1cd42299cff",
+      "sf2_prototype_address": "0x8004E26C",
+      "sf2_january_prototype_address": "0x8004FBA4",
+      "linker_symbols": {"sf3_joystick_actor_0": "0x8012D79C", "sf3_joystick_actor_1": "0x8012DD30"},
+      "data_provenance_reference": "JoystickGobjIsInRetreat",
+      "behavior_notes": "Same observed eligible-object and unsigned mode>=2 condition as the preceding retreat routine. This is a separate complete called entry, not an alias at the same address; its internal J26 targets its own+50.",
+      "entry_evidence": {
+        "unique_full_body_in_all_five_builds": true,
+        "retail_direct_callers": ["0x8005195C"],
+        "preceding_verified_function": "JoystickGobjIsInRetreat",
+        "internal_jump_offset": "0x44",
+        "internal_jump_target_offset": "0x50"
+      },
+      "sf3_august_address": "0x80052BFC",
+      "sf3_august_sha256": "bc7515a8e4a5cf773a5b16bcbc31ecdaaa109fd372290a0a06de222705de9cd9",
+      "sf3_october_address": "0x8005198C",
+      "sf3_october_sha256": "c531bebb893484210871a4dfd62a56df4e2ef80118347d12732ffe0ec745e0f1",
+      "sf3_demo_ntsc_address": "0x800522F8",
+      "sf3_demo_ntsc_sha256": "fb956936d8c2789eb164953e07d3d79f3701570be3a1b624fd45806f546d15e4",
+      "sf3_demo_pal_s_address": "0x8005113C",
+      "sf3_demo_pal_s_sha256": "4e6afffce7625f499ebe692be1f2412c852103104e8f85d65e0ed89858c08004",
+      "regional_relocation": {
+        "kind": "MIPS_HI16_LO16_and_J26",
+        "instruction_offsets": ["0x0", "0x4", "0x14", "0x18", "0x44"]
+      },
+      "regional_linker_symbols": {
+        "august": {"sf3_joystick_actor_0": "0x8012F940", "sf3_joystick_actor_1": "0x8012FED4"},
+        "october": {"sf3_joystick_actor_0": "0x8012D8C4", "sf3_joystick_actor_1": "0x8012DE58"},
+        "demo_ntsc": {"sf3_joystick_actor_0": "0x8012E1FC", "sf3_joystick_actor_1": "0x8012E790"},
+        "demo_pal_s": {"sf3_joystick_actor_0": "0x8012C104", "sf3_joystick_actor_1": "0x8012C698"}
+      }
+    },
+    {
       "name": "SaveVerifyData",
       "source_path": "src/recovered/save_verify.c",
       "source_project": "sf2",

@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **123 exact shared functions, 9,980 code bytes**:
-fifteen source adaptations from SF1, sixty-four from SF2, and forty-four new C reconstructions
+The SF3 retail build now has **126 exact shared functions, 10,212 code bytes**:
+fifteen source adaptations from SF1, sixty-five from SF2, and forty-six new C reconstructions
 guided by the SF2 prototype map. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -250,6 +250,13 @@ the independently bound signed fixed-point multiplier three times, stores
 the wrapped sum through its output argument, and returns zero. Its empty
 operand constraint retains the earlier products across the third call.
 
+The existing SF2 `joystick_strafe.c`, pinned at its last source change
+`889e0c989e39e9fc466846914d0666a8f8c30fbf`, supplies
+`JoystickGobjIsStrafeKeyPressedAndInPureStrafe`. SF3 changes its owner input
+pointer from offset `0xdc` to `0xf4`; the input byte at `0x1a` and unsigned
+mode check for 2/3 at `0x1f4` remain unchanged. The bounded 32-bit pointer
+adaptation reproduces all 56 bytes in every SF3 build.
+
 | Name | SF2 retail | SF2 mapped prototype | SF3 retail | Exact bytes |
 | --- | --- | --- | --- | ---: |
 | `ObjectHelicopterPartsCheck` | `0x80047CE0` | `0x800469CC` | `0x80048D14` | 36 |
@@ -316,17 +323,19 @@ operand constraint retains the earlier products across the third call.
 | `iPickupUpdateData` | `0x800AC048` | `0x800A6CFC` | `0x800AEBA0` | 168 |
 | `SaveVerifyData` (adapted) | `0x800AE02C` | `0x800A8F80` | `0x800B0B88` | 88 |
 | `EGSGeometry_GetDistancePoint2Plane` | `0x80027470` | `0x80027108` | `0x80027E1C` | 176 |
-| **SF2-sourced subtotal** | | | | **5,800** |
-| **Subtotal from sibling C** | | | | **6,748** |
+| `JoystickGobjIsStrafeKeyPressedAndInPureStrafe` (adapted) | `0x800502CC` | `0x8004E1DC` | `0x8005182C` | 56 |
+| **SF2-sourced subtotal** | | | | **5,856** |
+| **Subtotal from sibling C** | | | | **6,804** |
 
-The SF2 prototype map names forty-four further routines. Thirty-nine have
+The SF2 prototype map names forty-six further routines. Thirty-nine have
 complete instruction sequences shared with all five supplied SF3 builds;
 `EGSDisplayBuildLineF` and `EGSDisplayBuildTile1` instead have the additional
 SF3 first-word clear. `iTextGetWindowOffsets` matches four SF3 builds but has
 no full exact hit in the PAL-S demo. `SYSGameInit` additionally clears one
 absolute word in SF3, and `GameSysTableHook` needs actual per-build data
-bindings. Their C was reconstructed in this project and compiled byte for
-byte against SF3 retail.
+bindings. Both retreat predicates also require data and internal-jump
+relocations. Their C was reconstructed in this project and compiled byte
+for byte against SF3 retail.
 `EGSListFind` also appears in SF1 retail, but its SF1 version returns a Boolean;
 the SF3 code returns the matching node address.
 
@@ -376,8 +385,10 @@ the SF3 code returns the matching node address.
 | `EGSDisplaySetCollideY` | `0x800177A4` | `0x80017C60` | 12 |
 | `SYSGameInit` (adapted) | `0x8002C4B8` | `0x8002D288` | 24 |
 | `GameSysTableHook` | `0x8002C4E4` | `0x8002D2BC` | 24 |
-| **SF3 map-guided subtotal** | | | **3,232** |
-| **Grand total** | | | **9,980** |
+| `JoystickGobjIsInRetreat` | `0x8004E214` | `0x80051864` | 88 |
+| `JoystickGobjIsInFullRetreat` | `0x8004E26C` | `0x800518BC` | 88 |
+| **SF3 map-guided subtotal** | | | **3,408** |
+| **Grand total** | | | **10,212** |
 
 `SYSGameInit` is a full 24-byte SF3 entry, rather than the named SF2
 prototype's 16 bytes. The startup call at `0x8002B078` targets its first
@@ -392,6 +403,19 @@ map-named `gameSysTable` into an observed anonymous slot. The table remains
 external data, not a reconstructed asset or type. Both functions compile
 exactly in all five builds with independently decoded addresses; their
 regional bytes are not identical.
+
+The retreat predicates are distinct 88-byte entries after the strafe
+predicate, with separate actual callers and named prototype intervals.
+Both observed SF3 conditions require one of two eligible object words and
+an unsigned input mode at `0x1ec` of at least 2, despite their different
+names. The owner input pointer is at `0xf4`. The C keeps both original
+entry bodies rather than replacing either with a call or alias.
+Only bounded word views of the eligible-object storage are claimed; the
+January map names `gPlayerInfo` at the first word, but the complete type and
+second slot's original symbol remain unknown. Each body has its own J26
+jump at `0x44` to its return at `0x50`. Both independently compile exactly
+in every SF3 build with actual data and code bindings. Empty result
+constraints retain the common return path without emitting instructions.
 
 The flashlight frame helper normalizes its byte flag and writes observed
 words at offsets 4 and 8. The camera getter reads offset `0xdc`, while the
@@ -436,7 +460,7 @@ establish that the original field or pointer was declared volatile.
 
 `config/shared_functions.json` records the full SF3 retail fingerprints and
 corresponding addresses in the August prototype, October review prototype,
-and both demos. Of the recovered routines, 116 have identical code bytes in
+and both demos. Of the recovered routines, 117 have identical code bytes in
 those five SF3 executables. `iTextGetWindowOffsets` has no full exact PAL-S demo hit.
 `EGSDisplayDeleteMovie` has an exact NTSC demo hit but no full exact hit in the
 August prototype, October prototype, or PAL-S demo. `SaveVerifyData` has
@@ -446,7 +470,8 @@ than inferred matches.
 `EGSDisplayBuildPoly4FTrans`, `GameSysIsTime`, `SYSGameInit`, and
 `GameSysTableHook` are separately verified with their documented code,
 absolute-data, and GP-relative relocations. Code and data addresses differ
-by build and should never be mixed.
+by build and should never be mixed. The two retreat predicates are likewise
+verified with their per-build data and internal J26 relocations.
 The three movement routines copy four-word blocks and update observed fields
 through byte offset `0x7c`. These accesses bound the current structure view;
 they do not establish the original type or every field meaning.
@@ -483,7 +508,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 123 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 126 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -503,7 +528,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 9,980 exact bytes, 9,928 lie in the main code scope
+module ownership. Of the 10,212 exact bytes, 10,160 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
