@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **227 exact C functions, 23,692 code bytes**:
-20 source adaptations from SF1, 141 from SF2, and 66 independently reconstructed
+The SF3 retail build now has **228 exact C functions, 24,488 code bytes**:
+20 source adaptations from SF1, 142 from SF2, and 66 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -728,8 +728,44 @@ This does not establish a runtime overlay load address or add caller C credit.
 | `SysScriptEvent` | `0x8002A4EC` | `0x8002A1C4` | `0x8002AE80` | 44 |
 | `SysCopyMsgQueue` | `0x8002AFA4` | `0x8002AC3C` | `0x8002B924` | 300 |
 | `SysChangeLevel` (adapted) | `0x8002A338` (436B) | `0x8002A054` (368-byte reference) | `0x8002ACBC` | 452 |
-| **SF2-sourced subtotal** | | | | **17,428** |
-| **Subtotal from sibling C** | | | | **18,792** |
+| `SysPostMessage` | `0x8002AC88` | `0x8002A920` | `0x8002B608` | 796 |
+| **SF2-sourced subtotal** | | | | **18,224** |
+| **Subtotal from sibling C** | | | | **19,588** |
+
+SF2 pin `3b152603d73cce747fee897b363e571de4533a80` supplies the complete
+message-posting source. The first natural PSX adaptation independently
+matches all five actual 796-byte SF3 bodies and both whole named originals.
+The existing public eight-word API and callers remain unchanged: two explicit
+local byte conversions implement the observed low-eight-bit type/priority
+consumption, while all six payload words remain full width. This does not
+assert the original formal parameter or callback-return declarations.
+
+The routine rejects type0 or signed count at least100, without adding a
+negative-count guard. It reserves the old queue slot and writes four payload
+words before the optional five-argument preparer selected by full first-word
+sentinels. Priority5 selects an unguarded one-argument table dispatcher for
+full second-word `0xffff`/`0xfffe`, or constructs a full local message for an
+optional four-argument object handler. Other priorities deduplicate only
+type/first/second, not priority or payload; the two full second-word sentinels
+are exempt.
+
+Preparer side effects are retained. The original reserved pointer remains
+in use, only argument0 is overwritten again, and the final increment reloads
+the current count and wraps modulo32. The read-only scan's count is naturally
+hoisted, not forcibly reloaded through a helper or volatile view.
+Only 28-byte slots, 12-byte dispatch strides, an eight-byte parent prefix and
+two pointer-word owners are declared. Runtime-table address `parent+4` reuses
+the existing level-base view; the incomplete payload array aliases queue+4.
+Object pitch76, byte kind42 and the parallel full-word array are observations,
+not a complete object or array-capacity claim. No new storage is allocated.
+
+All three actual JALR sites retain their observed argument counts and guards.
+Low-byte type1, priority5 and full second-word `0xffff` conditionally select
+`sysTable+16`, whose on-disk value is the already credited ScriptEvent wrapper.
+Because the table is mutable and a preparer may run, this is a conditional
+address producer, not a guaranteed runtime call or extra wrapper C credit.
+Callbacks, runtime overlay images and files remain unrecovered. The peer
+delta's DirectionZero40 was already canonical and is not imported again.
 
 SF2 pin `bc2543af0f66df189b3e1adecbfb350f74f403cc` supplies the two new
 system bodies above. The complete 300-byte queue module independently matches
@@ -1183,7 +1219,7 @@ the SF3 code returns the matching node address.
 | `EGSDisplayRequestAnimateHMD` | `0x8001A0C0` | `0x8001AAA8` | 124 |
 | `ParticleInitDirectionZero` | `0x8006A66C` | `0x8006FA78` | 40 |
 | **SF3 map-guided/native subtotal** | | | **4,900** |
-| **Grand total** | | | **23,692** |
+| **Grand total** | | | **24,488** |
 
 The **own reconstruction** DirectionZero40 independently matches all five
 actual SF3 bodies and both complete named originals with its first natural
@@ -1512,7 +1548,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 227 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 228 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -1547,7 +1583,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 23,692 exact bytes, 23,640 lie in the main code scope
+module ownership. Of the 24,488 exact bytes, 24,436 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

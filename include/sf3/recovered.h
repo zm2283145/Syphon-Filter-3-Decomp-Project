@@ -548,6 +548,32 @@ typedef struct SfSystemMessageCursorView {
     uint8_t unknown_00[4];
     uint16_t type, priority;
 } SfSystemMessageCursorView;
+typedef struct SfSystemMessageSlotView {
+    uint16_t type, priority;
+    uint32_t first, second;
+    uint32_t argument0, argument1, argument2, argument3;
+} SfSystemMessageSlotView;
+typedef void (*SfSystemMessageDispatch)(SfSystemMessageSlotView *);
+typedef void (*SfSystemMessagePrepare)(SfSystemMessageSlotView *, uint32_t,
+                                       uint32_t, uint32_t, uint32_t);
+typedef void (*SfSystemMessageObjectDispatch)(SfSystemMessageSlotView *,
+                                              uint32_t, SfAddress, uint32_t);
+typedef struct SfSystemDispatchView {
+    uint32_t unknown_00;
+    SfSystemMessageDispatch dispatch;
+    SfSystemMessagePrepare prepare;
+} SfSystemDispatchView;
+typedef struct SfSystemTablePointerView {
+    uint32_t unknown_00;
+    SfAddress table;
+} SfSystemTablePointerView;
+extern uint8_t sysMsgQueue[];
+/* This payload view aliases the queue address plus its four-byte header. */
+extern SfSystemMessageSlotView sf3_sys_messages[];
+extern SfSystemDispatchView sysTable[];
+extern uint8_t *gameObjectsInfo;
+extern SfAddress *gGobjArray;
+extern SfSystemMessageObjectDispatch gDispatchFunctions[];
 void SysCopyMsgQueue(uint8_t *input, uint8_t *output);
 extern uint8_t gInEOLState;
 void EGSMiscMemcpy(void *destination, const void *source, uint32_t words);

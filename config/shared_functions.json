@@ -52,6 +52,187 @@
   },
   "functions": [
     {
+      "name": "SysPostMessage",
+      "address": "0x8002B608",
+      "size": 796,
+      "source_path": "src/recovered/sys_post_message.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "target_sha256": "bdb0e9daca60041398fa33fdc761f4c2fe4c2e21c520205e120c82a499ca356e",
+      "linker_symbols": {
+        "sysMsgQueue": "0x80129520",
+        "sysTable": "0x8010F33C",
+        "sf3_level_index": "0x8012E2C4",
+        "gameObjectsInfo": "0x80121BFC",
+        "gGobjArray": "0x80121C00",
+        "gDispatchFunctions": "0x8010F0F0",
+        "sf3_sys_messages": "0x80129524"
+      },
+      "independent_data_aliases": {
+        "sysMsgQueue": [],
+        "sysTable": [],
+        "sf3_level_index": [
+          [
+            "SysChangeLevel",
+            "sf3_level_index"
+          ]
+        ],
+        "gameObjectsInfo": [],
+        "gGobjArray": [],
+        "gDispatchFunctions": [],
+        "sf3_sys_messages": []
+      },
+      "source_project": "sf3_adaptation_from_sf2",
+      "source_commit": "3b152603d73cce747fee897b363e571de4533a80",
+      "sf2_source_path": "src/recovered/sys_post_message.c",
+      "sf2_source_git_blob": "46b22d127029f4cb4f20bf36f7ca9c969885dd1b",
+      "sf2_retail_address": "0x8002ac88",
+      "sf2_retail_size": 796,
+      "sf2_retail_sha256": "defddf4cefd99e8c676bf98a310325c6ac20a8c617fa4cd88906eb7a2d494256",
+      "regional_linker_symbols": {
+        "august": {
+          "sysMsgQueue": "0x8012B6C4",
+          "sysTable": "0x80111484",
+          "sf3_level_index": "0x80130468",
+          "gameObjectsInfo": "0x80123D88",
+          "gGobjArray": "0x80123D8C",
+          "gDispatchFunctions": "0x80111238",
+          "sf3_sys_messages": "0x8012B6C8"
+        },
+        "october": {
+          "sysMsgQueue": "0x80129648",
+          "sysTable": "0x8010F45C",
+          "sf3_level_index": "0x8012E3EC",
+          "gameObjectsInfo": "0x80121D24",
+          "gGobjArray": "0x80121D28",
+          "gDispatchFunctions": "0x8010F210",
+          "sf3_sys_messages": "0x8012964C"
+        },
+        "demo_ntsc": {
+          "sysMsgQueue": "0x8012A040",
+          "sysTable": "0x8010FDF8",
+          "sf3_level_index": "0x8012ED24",
+          "gameObjectsInfo": "0x80122704",
+          "gGobjArray": "0x80122708",
+          "gDispatchFunctions": "0x8010FBAC",
+          "sf3_sys_messages": "0x8012A044"
+        },
+        "demo_pal_s": {
+          "sysMsgQueue": "0x80127E88",
+          "sysTable": "0x8010DCA8",
+          "sf3_level_index": "0x8012CC2C",
+          "gameObjectsInfo": "0x80120580",
+          "gGobjArray": "0x80120584",
+          "gDispatchFunctions": "0x8010DA5C",
+          "sf3_sys_messages": "0x80127E8C"
+        }
+      },
+      "prototype_c_verified": true,
+      "sf3_august_address": "0x8002C228",
+      "sf3_august_sha256": "fec7818401f227e4d986ec02cbfbc22fb58b68b382e28a9c937642516d5f437a",
+      "sf3_october_address": "0x8002B6D8",
+      "sf3_october_sha256": "9ad27508694b6c8bf6db3f612f6f5b371fc9bbb8f8daab53986a77e281eeee0d",
+      "sf3_demo_ntsc_address": "0x8002BCA8",
+      "sf3_demo_ntsc_sha256": "38cf3c090b3c7cce9f11d2c46aea8044612477f9bcea835e9bb2d54c43a4ec35",
+      "sf3_demo_pal_s_address": "0x8002B228",
+      "sf3_demo_pal_s_sha256": "14a74156b27b05880248a462816ba5a46a70bd8cbc93bdb4550f824f5f34997d",
+      "sf2_prototype_address": "0x8002A920",
+      "sf2_prototype_size": 796,
+      "sf2_prototype_sha256": "7ce4b83011c9efb0e1abbd4757e5002e992d8a2760240d867a48eb838dc80aeb",
+      "sf2_january_prototype_address": "0x8002AE70",
+      "sf2_january_prototype_size": 796,
+      "sf2_january_prototype_sha256": "5140ef382b36932f34fdc1e9cc5115a9468d9931fdbc6fec47d42ae2d8ef49ae",
+      "source_provenance": "ONLYnew3b152ownPost796C/API-Gitblob46b22d127029f4cb4f20bf36f7ca9c969885dd1bauthenticated/read+requiredminimumviews; canonicalDirection40excludedbeforebinary/compiler. FIRSTnaturalPSX/defaultG0whole5actual+bothSDK7CEXACT7.6357858s. ExistingEIGHTfulluint32publicAPI/CALLERSunchanged; explicituint8localsfirst2matchobservedruntimeANDI/no formalABI-narrowing.Noasm/constraints/volatile/barriers/filler/policychange; all227oldrecords/functionbodiesUNCHANGED. No callback/wrapper/overlay Ccredit.",
+      "behavior_notes": "ConsumeLOW8type/priority, otherSIXABIwordsFULL32. Type0orSIGNEDcount>=100return; NOinventednegativeguard. Reserveoldqueue+4+uint32(count)*28 BEFORE4payloadstores/optional5argprepareselectedFULLfirstFFFF/FFFE.Priority5: FULLsecondFFFF/FFFEusesUNGUARDED1argdispatch; otherwiseFULL28Blocal/objectoptional4argdispatch. DedupeONLYtype/first/secondnotpriority/payload; FULLsecondFFFE/FFFFexempt. Preparer sideeffectskept/oldreservedpointerretained; overwriteONLYargument0again, notargument1..3. IncrementFRESHpostcallbackcountWRAP32. Read-onlyscanconditionnaturallyhoisted, not helperloopreload/volatile/barrier.",
+      "minimum_view_evidence": "Minheader4/slot28/dispatchstride12unknown0,dispatch4,prepare8/info8.Runtime tableisguestADDRESSwordexisting sf3_level_indexBASE+4; reusesameincompletecanonicalview/no newscalar. Payloadincompletearraysf3_sys_messages==sysMsgQueue+4ALL5/samequeue/no allocation/capacity.TwoactualpointerWORDownersgameObjectsInfo/gGobjArray; objectpitch76/bytekind42/fullparallelword4 plusincompletefunctiontableonly.PS1frame104/fulltemporary28Bsp24/outgoingfifthpreparewordsp16;no fakepadding/originalcompleteobject/types/hostcallbackruntimeclaim.",
+      "entry_evidence": {
+        "whole796_fixed_register_scalar_branch_words_all_five": true,
+        "actual_existing_call_role": "iMaybeTextUpdate",
+        "immediate_next_canonical": "SysCopyMsgQueue300",
+        "reviewed_address_pairs": {
+          "0x58": "0x54",
+          "0xac": "0xa4",
+          "0xcc": "0xc4",
+          "0xf0": "0xec",
+          "0x15c": "0x154",
+          "0x180": "0x17c",
+          "0x1b4": "0x1b0",
+          "0x1c4": "0x1c0",
+          "0x1e0": "0x1d8",
+          "0x228": "0x224",
+          "0x25c": "0x254",
+          "0x274": "0x26c",
+          "0x28c": "0x284",
+          "0x2c4": "0x2c0"
+        },
+        "actual_closed_jumps": {
+          "0xd0": "0x11c",
+          "0x160": "0x190",
+          "0x19c": "0x2e8",
+          "0x21c": "0x2e8"
+        },
+        "all_three_jalr_words_unchanged": [
+          {
+            "offset": "0x120",
+            "target_register": 2
+          },
+          {
+            "offset": "0x194",
+            "target_register": 2
+          },
+          {
+            "offset": "0x214",
+            "target_register": 3
+          }
+        ],
+        "first_pinned_natural_profile": true,
+        "all_seven_full_C_verified": true
+      },
+      "script_carrier_producer": {
+        "retail": {
+          "table": "0x8010F33C",
+          "address": "0x8010F34C",
+          "addressing_load_offset": "0x15C",
+          "shared_jalr_offset": "0x194",
+          "conditions": "LOW8type1/priority5/FULLsecondFFFFselectstable+16",
+          "limits": "Actualondiskword==existingSysScriptEvent44; MUTABLEtable/preparermayrun; onlyconditionalADDRESSproducer/not guaranteedruntimecall/formalcallbackreturn/extraC"
+        },
+        "august": {
+          "table": "0x80111484",
+          "address": "0x80111494",
+          "addressing_load_offset": "0x15C",
+          "shared_jalr_offset": "0x194",
+          "conditions": "LOW8type1/priority5/FULLsecondFFFFselectstable+16",
+          "limits": "Actualondiskword==existingSysScriptEvent44; MUTABLEtable/preparermayrun; onlyconditionalADDRESSproducer/not guaranteedruntimecall/formalcallbackreturn/extraC"
+        },
+        "october": {
+          "table": "0x8010F45C",
+          "address": "0x8010F46C",
+          "addressing_load_offset": "0x15C",
+          "shared_jalr_offset": "0x194",
+          "conditions": "LOW8type1/priority5/FULLsecondFFFFselectstable+16",
+          "limits": "Actualondiskword==existingSysScriptEvent44; MUTABLEtable/preparermayrun; onlyconditionalADDRESSproducer/not guaranteedruntimecall/formalcallbackreturn/extraC"
+        },
+        "demo_ntsc": {
+          "table": "0x8010FDF8",
+          "address": "0x8010FE08",
+          "addressing_load_offset": "0x15C",
+          "shared_jalr_offset": "0x194",
+          "conditions": "LOW8type1/priority5/FULLsecondFFFFselectstable+16",
+          "limits": "Actualondiskword==existingSysScriptEvent44; MUTABLEtable/preparermayrun; onlyconditionalADDRESSproducer/not guaranteedruntimecall/formalcallbackreturn/extraC"
+        },
+        "demo_pal_s": {
+          "table": "0x8010DCA8",
+          "address": "0x8010DCB8",
+          "addressing_load_offset": "0x15C",
+          "shared_jalr_offset": "0x194",
+          "conditions": "LOW8type1/priority5/FULLsecondFFFFselectstable+16",
+          "limits": "Actualondiskword==existingSysScriptEvent44; MUTABLEtable/preparermayrun; onlyconditionalADDRESSproducer/not guaranteedruntimecall/formalcallbackreturn/extraC"
+        }
+      },
+      "external_only_bindings": "ThreegenuineJALRsites/no newJALcallbackimplementations. Optionalprepare/objecthandlerandunguardeddispatchmatchobservedABIonly; callbackreturnconventions/runtimeoverlayimages/filemappingsNOTrecovered.ExistingScriptEvent44/Copy300/text172andallcalleeC countONCE."
+    },
+    {
       "name": "SysCopyMsgQueue",
       "address": "0x8002B924",
       "size": 300,
