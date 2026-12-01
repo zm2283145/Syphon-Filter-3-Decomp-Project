@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **154 exact shared functions, 13,024 code bytes**:
-seventeen source adaptations from SF1, eighty-four from SF2, and fifty-three new C reconstructions
+The SF3 retail build now has **157 exact shared functions, 13,348 code bytes**:
+seventeen source adaptations from SF1, eighty-seven from SF2, and fifty-three new C reconstructions
 guided by the SF2 prototype map. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -433,6 +433,24 @@ Full pause equivalence and callee C credit remain unclaimed. The actual open
 caller passes 0 and tests the full returned word, while Close passes 1 and
 ignores it; the authored status interface does not claim an original C type.
 
+Commit `ec7e2f046eefe87ccfa5624f291a73d7e83e0b12` supplies
+`fileSetCdLocation`, `EGSFileRewind`, and `fileCallErrorCallback`.
+All three complete 152/132/40-byte bodies compile exactly in all five actual
+builds, without assembly or constraints. The retry loop preserves its
+status-first condition and postincrement, tries command 2 with file `+12`,
+and calls command 21 only after result exactly 1. Any final nonzero status
+returns 0; ten failures call the actual error callback with 37 and return 37.
+Rewind returns 1 for null, 4 for negative kind, and pauses on byte flag exactly
+1 without Close's stream-handle identity test. Its alignment-one four-byte
+copy from `+0` to `+12` retains the observed ULW/USW sequence; size `+4`
+resets word `+16`, then the real retry status is returned.
+The callback wrapper forwards the full word only when its separately
+decoded callback slot is nonzero, without a fabricated default handler.
+The actual SDK `CdControl` binding is independently grounded by both full
+316-byte named originals and unique actual bodies, allowing only six
+decoded data accesses and three calls. This is binding evidence only;
+neither SDK C nor its nested target adds reconstructed bytes.
+
 | Name | SF2 retail | SF2 mapped prototype | SF3 retail | Exact bytes |
 | --- | --- | --- | --- | ---: |
 | `ObjectHelicopterPartsCheck` | `0x80047CE0` | `0x800469CC` | `0x80048D14` | 36 |
@@ -519,8 +537,11 @@ ignores it; the authored status interface does not claim an original C type.
 | `EGSFileGetBufferSize` | `0x800263C4` | `0x80025FA4` | `0x80026C2C` | 80 |
 | `FindFreeFile` | `0x80026114` | `0x80025CF4` | `0x8002697C` | 136 |
 | `EGSFileClose` | `0x8002662C` | `0x8002620C` | `0x80026E94` | 128 |
-| **SF2-sourced subtotal** | | | | **8,340** |
-| **Subtotal from sibling C** | | | | **9,324** |
+| `fileSetCdLocation` | `0x8002619C` | `0x80025D7C` | `0x80026A04` | 152 |
+| `EGSFileRewind` | `0x800265A8` | `0x80026188` | `0x80026E10` | 132 |
+| `fileCallErrorCallback` | `0x800266AC` | `0x8002628C` | `0x80026F14` | 40 |
+| **SF2-sourced subtotal** | | | | **8,664** |
+| **Subtotal from sibling C** | | | | **9,648** |
 
 The SF2 prototype map names fifty-three further routines. Forty have
 complete instruction sequences shared with all five supplied SF3 builds;
@@ -593,7 +614,7 @@ the SF3 code returns the matching node address.
 | `snd_GetGlobalExcite` | `0x800F2DE4` | `0x800FE86C` | 12 |
 | `iSniperGetHighestSetMode` | `0x800473D8` (mode-8 variant) | `0x800496CC` | 64 |
 | **SF3 map-guided subtotal** | | | **3,700** |
-| **Grand total** | | | **13,024** |
+| **Grand total** | | | **13,348** |
 
 `iSniperGetHighestSetMode` reads the word at substate offset 8 and returns
 the highest enabled mode from 9 down to 1, or zero. Higher bits are ignored.
@@ -747,6 +768,9 @@ C-verified Close callee; buffer-size uses its relocated internal jump.
 FindFreeFile binds its actual pool/init byte and internal jump. Close binds
 each build's streaming byte, stream word, and independently identified pause
 entry, without claiming a full reconstruction of that external callee.
+The retry helper binds actual SDK/callback entries. Rewind reuses the actual
+stream flag/pause entry and separately matched retry helper, while the callback
+wrapper binds each build's observed callback word.
 The three movement routines copy four-word blocks and update observed fields
 through byte offset `0x7c`. These accesses bound the current structure view;
 they do not establish the original type or every field meaning.
@@ -783,7 +807,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 154 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 157 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -803,7 +827,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 13,024 exact bytes, 12,972 lie in the main code scope
+module ownership. Of the 13,348 exact bytes, 13,296 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

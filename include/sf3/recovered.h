@@ -128,6 +128,15 @@ typedef struct SfFileSlot {
     uint32_t word[5];
 } SfFileSlot;
 
+typedef struct SfCdLocation {
+    uint8_t byte[4];
+} SfCdLocation;
+
+int32_t fileSetCdLocation(SfFileSlot *file);
+int32_t EGSFileRewind(SfFileSlot *file);
+void fileCallErrorCallback(int32_t error);
+int32_t CdControl(uint8_t command, const SfCdLocation *parameters, uint8_t *result);
+
 uint32_t EGSMath_VectorGetModulusAndNormalize(const SfOffset4 *vector,
                                              uint32_t *normal);
 

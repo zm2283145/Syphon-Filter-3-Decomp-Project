@@ -52,6 +52,107 @@
   },
   "functions": [
     {
+      "name": "fileSetCdLocation", "source_path": "src/recovered/file_cd_location.c",
+      "source_project": "sf2", "source_commit": "ec7e2f046eefe87ccfa5624f291a73d7e83e0b12",
+      "source_file": "src/recovered/file_cd_location.c",
+      "address": "0x80026A04", "size": 152,
+      "target_sha256": "43bf626c5d18afa71815255b9e35a3c7cfd0c3642d5fcc4469bfd7da7d04eeaf",
+      "sf2_retail_address": "0x8002619C",
+      "sf2_prototype_address": "0x80025D7C",
+      "sf2_prototype_sha256": "2935f7223521985dd7d4e4cb2399097c84ff375dbaad7aafacae36f8e0b353ef",
+      "sf2_january_prototype_address": "0x8002616C",
+      "sf2_january_prototype_sha256": "a4d5f9417c80b4edbf79d61f9880760bb4dfe6cc2b8a9f03e8e8842eb8b29587",
+      "compiler": "gcc-2.7.2-psx", "assembler_flags": ["--dont-force-G0"],
+      "linker_symbols": {"_gp": "0x80121938", "CdControl": "0x800F8B80", "fileCallErrorCallback": "0x80026F14"},
+      "behavior_notes": "Status-FIRST while(!status && attempt++<10): command2(file+12,NULL), command21(NULL,NULL) only if result EXACTLY1. Any nonzero final status returns0; ten failed attempts call error callback37 and return37. Preserve source condition order/postincrement; no hoist/pretest/break rewrite. Natural C without asm/constraints.",
+      "entry_evidence": {"unique_complete_body_all_five_builds": true, "both_original_mapped_sizes": 152, "retail_direct_callers": ["0x80026BE8", "0x80026E78"], "actual_call_offsets": ["0x3C", "0x54", "0x70"]},
+      "callee_bindings": {
+        "CdControl": {
+          "address": "0x800F8B80", "validated_size": 316,
+          "target_sha256": "8ec920fa0cebfe851bb856357623d6f2b0493ddd8cf2c21c355ed7a3dea3f923",
+          "sf2_prototype_address": "0x800EF978", "sf2_january_prototype_address": "0x800F3CD0",
+          "data_relocation_offsets": ["0x30", "0x3C", "0x64", "0x78", "0xD0", "0x100"],
+          "data_high_relocation_offsets": ["0x2C", "0x38", "0x60", "0x74", "0xCC", "0xFC"],
+          "data_relocation_scope": "Six HI/LO access pairs: opcode/register pairing checked. Disc4 vs January differs in both halves; actual SF3 vs January differs only in the six low fields. These are data-address relocations, not omitted instruction differences.",
+          "call_relocation_offsets": ["0x94", "0xBC", "0xE0"],
+          "decoded_retail_data_addresses": {"0x30": "0x8011FB8C", "0x3C": "0x8011FE90", "0x64": "0x8011FE90", "0x78": "0x8011FE9C", "0xD0": "0x8011FE90", "0x100": "0x8011FE90"},
+          "retail_internal_call_target": "0x8010669C",
+          "c_credit": false,
+          "evidence": "Both complete named original316B intervals and unique actual full bodies agree apart from these six independently decoded HI/LO data accesses and three JALs. All three internal calls have one actual target perbuild. Full SDK binding evidence, NOT reconstructed C or additional matched bytes; nested target also uncredited."
+        }
+      },
+      "sf3_august_address": "0x8002751C", "sf3_august_sha256": "3548a90355e20f1d23a76710a2368d66501c1a0ac1ec54d26967d7cdbb13e393",
+      "sf3_october_address": "0x80026AC0", "sf3_october_sha256": "bb238cb09d7e9f7a2a6372a4d4b492898e532a383fc3fe7ac631c5dc54b739fb",
+      "sf3_demo_ntsc_address": "0x80026DA4", "sf3_demo_ntsc_sha256": "4d01834e48204dd2056cbc25ce7f65c8905ec8c846a299e9bb86f0df475718c4",
+      "sf3_demo_pal_s_address": "0x80026424", "sf3_demo_pal_s_sha256": "736324329aaafa5ab873b9f6b905beb415ac0ec4232f5c1ff1d81f7a38d3c74f",
+      "regional_linker_symbols": {
+        "august": {"_gp": "0x80123A80", "CdControl": "0x800FA860", "fileCallErrorCallback": "0x80027A2C"},
+        "october": {"_gp": "0x80121A58", "CdControl": "0x800F8C68", "fileCallErrorCallback": "0x80026FD0"},
+        "demo_ntsc": {"_gp": "0x801223F0", "CdControl": "0x800F9424", "fileCallErrorCallback": "0x800272B4"},
+        "demo_pal_s": {"_gp": "0x801202A0", "CdControl": "0x800F7724", "fileCallErrorCallback": "0x80026934"}
+      },
+      "regional_sdk_binding_proof": {
+        "august": {"address": "0x800FA860", "size": 316, "sha256": "7615e003535e59aa554b72c513dea9259b29b5fe9d37c1b7011cbf5201ca3066", "internal_call_target": "0x801084F8", "command_table": "0x80121CD4", "saved_word": "0x80121FF8", "status_byte": "0x80122004"},
+        "october": {"address": "0x800F8C68", "size": 316, "sha256": "1dc17b6dbd6e2c589590f691b3702a30cd4f919e86cf9d415e34d1f01ae8971c", "internal_call_target": "0x801068C0", "command_table": "0x8011FCAC", "saved_word": "0x8011FFD0", "status_byte": "0x8011FFDC"},
+        "demo_ntsc": {"address": "0x800F9424", "size": 316, "sha256": "e3bece85510de7351410aebab5b4cb940b6f24a4993b8bb2e33f55ce3907c5f0", "internal_call_target": "0x80107080", "command_table": "0x80120644", "saved_word": "0x80120948", "status_byte": "0x80120954"},
+        "demo_pal_s": {"address": "0x800F7724", "size": 316, "sha256": "c384ca1487fd08c4703705309704472f1d9f52be7956f8fb6df64598c18e5b97", "internal_call_target": "0x8010547C", "command_table": "0x8011E4F4", "saved_word": "0x8011E818", "status_byte": "0x8011E824"}
+      }
+    },
+    {
+      "name": "EGSFileRewind", "source_path": "src/recovered/file_rewind.c",
+      "source_project": "sf2", "source_commit": "ec7e2f046eefe87ccfa5624f291a73d7e83e0b12",
+      "source_file": "src/recovered/core_round47.c",
+      "address": "0x80026E10", "size": 132,
+      "target_sha256": "01d356df91791f4299e344d008e1da6dfde3faabf8b5f12601774daa266a6a27",
+      "sf2_retail_address": "0x800265A8",
+      "sf2_prototype_address": "0x80026188",
+      "sf2_prototype_sha256": "46c317e9abc58181d748b73f2110fc2216d1d6f3158c52cf3f5a2cc2ff0aacf7",
+      "sf2_january_prototype_address": "0x80026578",
+      "sf2_january_prototype_sha256": "d26ba98bbe8c212fbf6a457fa861d143eac9e645fa369e2fae4e008dc97415a4",
+      "compiler": "gcc-2.7.2-psx", "assembler_flags": ["--dont-force-G0"],
+      "linker_symbols": {"_gp": "0x80121938", "sf3_is_streaming": "0x80121B3C", "EGSFileStreamPause": "0x80027178", "fileSetCdLocation": "0x80026A04"},
+      "behavior_notes": "Null file=>1, negative signed kind+8=>4. Exact byteflag1 pauses0 WITHOUT Close's stream-handle identity test. Copy four alignment-one bytes0..3 to12..15 (ULW/USW), reset word+16 from size+4, return actual retry helper status. SfCdLocation byte[4] is minimum aligned-one view, not original complete type. Natural C, no asm/constraints.",
+      "entry_evidence": {"unique_complete_body_all_five_builds": true, "both_original_mapped_sizes": 132, "retail_direct_callers": ["0x800274D4"], "next_known_entry": "EGSFileClose at own+132 in every build", "call_offsets": ["0x44", "0x68"], "data_offset": "0x34", "internal_jumps": {"0x14": "0x70", "0x2C": "0x70"}},
+      "callee_evidence": "Pause references independently grounded EGSFileClose entry-prefix proof (96B of originalmapped336B, no full-equivalence/Ccredit). fileSetCdLocation is separately C-verified/counting once in this batch.",
+      "sf3_august_address": "0x80027928", "sf3_august_sha256": "784a1c3a328bb6a6a5e065eb016200fe142b3c94e61af8d408a77e8679d83d3d",
+      "sf3_october_address": "0x80026ECC", "sf3_october_sha256": "c168bc5e52f944d405909f8f8ba876dad04c65ed883c6f55ff1756ebc8eab698",
+      "sf3_demo_ntsc_address": "0x800271B0", "sf3_demo_ntsc_sha256": "e9b731d354be5033639e122f10ddf50879077f23780aaaba06302ce3c602bb34",
+      "sf3_demo_pal_s_address": "0x80026830", "sf3_demo_pal_s_sha256": "152b6a143ac52bfed6ac52f36a77e04f5f39f9bbe9b70b93eebd5dd66054f5dd",
+      "regional_linker_symbols": {
+        "august": {"_gp": "0x80123A80", "sf3_is_streaming": "0x80123CC4", "EGSFileStreamPause": "0x80027CD4", "fileSetCdLocation": "0x8002751C"},
+        "october": {"_gp": "0x80121A58", "sf3_is_streaming": "0x80121C60", "EGSFileStreamPause": "0x80027234", "fileSetCdLocation": "0x80026AC0"},
+        "demo_ntsc": {"_gp": "0x801223F0", "sf3_is_streaming": "0x80122630", "EGSFileStreamPause": "0x8002755C", "fileSetCdLocation": "0x80026DA4"},
+        "demo_pal_s": {"_gp": "0x801202A0", "sf3_is_streaming": "0x801204A8", "EGSFileStreamPause": "0x80026B98", "fileSetCdLocation": "0x80026424"}
+      }
+    },
+    {
+      "name": "fileCallErrorCallback", "source_path": "src/recovered/file_error_callback.c",
+      "source_project": "sf2", "source_commit": "ec7e2f046eefe87ccfa5624f291a73d7e83e0b12",
+      "source_file": "src/recovered/core_round47.c",
+      "address": "0x80026F14", "size": 40,
+      "target_sha256": "4621c0dd19caf48b47b8fcd42a0c690c117f20f1c28c3328f701b7422ab8ad49",
+      "sf2_retail_address": "0x800266AC",
+      "sf2_prototype_address": "0x8002628C",
+      "sf2_prototype_sha256": "441e48aa307476de6ca95b620cdbad459ae9589baece3d3b01ae9222c4a1f575",
+      "sf2_january_prototype_address": "0x8002667C",
+      "sf2_january_prototype_sha256": "89aad0e9bf3851b7910afb2d759060fbe4135cc16a2a059446291c9a2f501073",
+      "assembler_flags": ["--dont-force-G0"],
+      "linker_symbols": {"_gp": "0x80121938", "sf3_file_error_callback": "0x80121B4C"},
+      "behavior_notes": "Forward full error word unchanged to nonnull callback only; no byte narrowing, fabricated default or extra return semantics. Callback-return prototype remains a minimum ignored-result call view. Natural C without asm/constraints.",
+      "data_provenance": "Raw original maps name gFileErrorCallback at disc4 801181AC/January8011CD00. Actual GP-load resolves separate4B callback slot in each build; indirect function target and complete original declaration not inferred.",
+      "entry_evidence": {"unique_complete_body_all_five_builds": true, "both_original_mapped_sizes": 40, "retail_direct_callers": ["0x80026A74", "0x80026B4C", "0x80026C04", "0x80026DE0", "0x80026FF4", "0x8002729C"], "previous_known_entry": "EGSFileClose ends at callback entry in every build"},
+      "sf3_august_address": "0x80027A2C", "sf3_august_sha256": "1afe9d54ea029bad75c2cdf883cd4c4ce2d613a8c8ade867eac907fd6d4e07b8",
+      "sf3_october_address": "0x80026FD0", "sf3_october_sha256": "c8b64f6d4c35210e221f01178e4464a368d992feebb92b556f2cf59c8053a1b2",
+      "sf3_demo_ntsc_address": "0x800272B4", "sf3_demo_ntsc_sha256": "3c8a2528f147dec669fecd34c30f36d4d7c5d5bfdfd1cd9010c436f0e1dc7b26",
+      "sf3_demo_pal_s_address": "0x80026934", "sf3_demo_pal_s_sha256": "c8b64f6d4c35210e221f01178e4464a368d992feebb92b556f2cf59c8053a1b2",
+      "regional_linker_symbols": {
+        "august": {"_gp": "0x80123A80", "sf3_file_error_callback": "0x80123CD4"},
+        "october": {"_gp": "0x80121A58", "sf3_file_error_callback": "0x80121C70"},
+        "demo_ntsc": {"_gp": "0x801223F0", "sf3_file_error_callback": "0x80122640"},
+        "demo_pal_s": {"_gp": "0x801202A0", "sf3_file_error_callback": "0x801204B8"}
+      }
+    },
+    {
       "name": "EGSFileClose",
       "source_path": "src/recovered/file_close.c",
       "source_project": "sf2",
