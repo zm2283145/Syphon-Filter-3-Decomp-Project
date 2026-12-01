@@ -52,6 +52,279 @@
   },
   "functions": [
     {
+      "name": "SysLoadTextureCacheOverlay",
+      "address": "0x8002BCE8",
+      "size": 152,
+      "target_sha256": "15d181b52b24c1dedc129c622199482f8fd92222fe7d3454eeaadb741b56a808",
+      "source_path": "src/recovered/sys_load_texture_cache.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "sf3_texture_overlay_name": "0x8010F32C",
+        "sf3_stream_texture_cache_base": "0x80146950",
+        "sf3_stall_selected_texture_cache": "0x80146950",
+        "sf3_hog_store_cd_footer": "0x80121B78",
+        "strcmp": "0x800FB018",
+        "SysLoadOverlay": "0x8002BE6C",
+        "strcpy": "0x800FB028"
+      },
+      "source_project": "sf2",
+      "source_commit": "30bf9d567bebc72f5f058d8935a5d8bc8bd408e9",
+      "sf2_source_path": "src/recovered/sys_load_texture_cache.c",
+      "sf2_source_git_blob": "ab689bfc28b31b7e1f45dac3f0f580aa6b8dcd8e",
+      "sf2_retail_address": "0x8002b354",
+      "sf2_retail_size": 132,
+      "sf2_retail_sha256": "c0bbd7ee8ee3cc88de749b542f873e17e92c0f5fb444af5ec7e6c2a9fb12edf4",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "sf3_texture_overlay_name": "0x80111474",
+          "sf3_stream_texture_cache_base": "0x80148AF4",
+          "sf3_stall_selected_texture_cache": "0x80148AF4",
+          "sf3_hog_store_cd_footer": "0x80123D04",
+          "strcmp": "0x800FCE74",
+          "SysLoadOverlay": "0x8002CA8C",
+          "strcpy": "0x800FCE84"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "sf3_texture_overlay_name": "0x8010F44C",
+          "sf3_stream_texture_cache_base": "0x80146A78",
+          "sf3_stall_selected_texture_cache": "0x80146A78",
+          "sf3_hog_store_cd_footer": "0x80121CA0",
+          "strcmp": "0x800FB23C",
+          "SysLoadOverlay": "0x8002BF3C",
+          "strcpy": "0x800FB24C"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "sf3_texture_overlay_name": "0x8010FDE8",
+          "sf3_stream_texture_cache_base": "0x80147380",
+          "sf3_stall_selected_texture_cache": "0x80147380",
+          "sf3_hog_store_cd_footer": "0x80122680",
+          "strcmp": "0x800FBA5C",
+          "SysLoadOverlay": "0x8002C50C",
+          "strcpy": "0x800FBA6C"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "sf3_texture_overlay_name": "0x8010DC98",
+          "sf3_stream_texture_cache_base": "0x80145288",
+          "sf3_stall_selected_texture_cache": "0x80145288",
+          "sf3_hog_store_cd_footer": "0x801204FC",
+          "strcmp": "0x800F9E58",
+          "SysLoadOverlay": "0x8002BA8C",
+          "strcpy": "0x800F9E68"
+        }
+      },
+      "prototype_c_verified": false,
+      "sf3_august_address": "0x8002C908",
+      "sf3_august_sha256": "95b936995ae650f06e8d2e53c43e401ea27e9a0dea6f550b6499fe8b6539a399",
+      "sf3_october_address": "0x8002BDB8",
+      "sf3_october_sha256": "a5fe29a4a86f8b6727b613be708344c6f632dab54873c46b2947d5c4396ae35a",
+      "sf3_demo_ntsc_address": "0x8002C388",
+      "sf3_demo_ntsc_sha256": "5b9029a9e858f9bc628c892a803d2c3a0a2554cacfa049ef6db9a43c26fd53f0",
+      "sf3_demo_pal_s_address": "0x8002B908",
+      "sf3_demo_pal_s_sha256": "5774caee8001fa8e37a74e448aa4fafd3a03a7ed53db33301ae90f0400fab56c",
+      "sf2_prototype_address": "0x8002AFEC",
+      "sf2_prototype_size": 132,
+      "sf2_prototype_sha256": "330d60f5e3e5900363a4174f4d0cb620062eeeb77467488b62fd4ffe78ae48bc",
+      "sf2_january_prototype_address": "0x8002B53C",
+      "sf2_january_prototype_size": 132,
+      "sf2_january_prototype_sha256": "b24234966d51a642984fc9b92f9fdb7b7ca81ebd326e16a433cd234b9e91348a",
+      "source_provenance": "ONLY2new30bfownsourceblobsGit/APIauthenticated; canonicalOff52/NoIR24/Free108notrecounted. FIRSTnaturalPSXwhole10actualmodulesEXACT/noasm/constraints/barrier/dummy/policychange. Native132strictzeroNOTabsence;actualcache152modebranch; pause240notmapped164. Original132/164referenceONLY/notwholepublicC/equivalence. Peerprivate180/236/468/FadeCunread/untouched.",
+      "minimum_view_evidence": "Onlyexternminimum8Bflags/byte/fullword/incompletenamesandcacheviews. CanonicalcameraADDRESS/actor0andmode/default/selectedcacheviewsreused;noadditionalallocation/originalstruct/capacity/type/aliascredit. Newprimary8BflagsviewandexistinggCameraArraybindSAMEknownaddress.",
+      "external_only_bindings": "ExistingOff52andPop60three/excluded96two countONCE. ActualprecedingStream200(notSF2180),Hog236/Load616/Fade88/interface/object-mode/strings/SDKrolesNOTnewC/runtimeoverlaymapping. No fullstarterC/generatedtablecredit.",
+      "behavior_notes": "NullmutablefullnameclearsONLYcachebyte0; equalstrcmpdoesnothing.UnequalcomparisonTHENreadsactualmodeBYTEandselectsREALtwoconditionaladdressproducersBOTHsameknowncachebaseall5. REUSEexistingselected/defaultviews/no newalias/object. ForwardLOW8fullflags; IGNOREloaderresultthenstrcpypossiblymodifiednameevenfailure. Noextent/contents/boolean/success-fallback claim.",
+      "entry_evidence": {
+        "whole_public152_all_five": true,
+        "not_native_or_original132_equivalence": true,
+        "argument_a0_move_observed": "old48->newmodebranchdelay5C; actual48NOP",
+        "actual_mode_branch_offset": "0x58",
+        "actual_load_jal_offset": "0x68",
+        "actual_preceding_streamer": {
+          "retail": {
+            "address": "0x8002BC20",
+            "size": 200,
+            "c_verified": false,
+            "not_native_sf2_180_equivalence": true
+          },
+          "august": {
+            "address": "0x8002C840",
+            "size": 200,
+            "c_verified": false,
+            "not_native_sf2_180_equivalence": true
+          },
+          "october": {
+            "address": "0x8002BCF0",
+            "size": 200,
+            "c_verified": false,
+            "not_native_sf2_180_equivalence": true
+          },
+          "demo_ntsc": {
+            "address": "0x8002C2C0",
+            "size": 200,
+            "c_verified": false,
+            "not_native_sf2_180_equivalence": true
+          },
+          "demo_pal_s": {
+            "address": "0x8002B840",
+            "size": 200,
+            "c_verified": false,
+            "not_native_sf2_180_equivalence": true
+          }
+        }
+      }
+    },
+    {
+      "name": "iSysFinallyPause",
+      "address": "0x8002C0D4",
+      "size": 240,
+      "target_sha256": "b177c64d65e1ac53ed7f306c64283aa2aa7de7ab24db97868a97073664009be8",
+      "source_path": "src/recovered/sys_finally_pause.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "sf3_pause_camera": "0x80123660",
+        "gCameraArray": "0x80123660",
+        "gMultiPlayerFlag": "0x80122374",
+        "sf3_pause_title_display": "0x8012DE28",
+        "sf3_pause_second_camera": "0x80123C00",
+        "sf3_joystick_actor_0": "0x8012D79C",
+        "InterfaceForceOff": "0x80058EE4",
+        "EGSDisplayInfraredOff": "0x800198C0",
+        "sf3_pause_object_mode": "0x80066E58",
+        "SysStatePop": "0x8002C728"
+      },
+      "source_project": "sf2",
+      "source_commit": "30bf9d567bebc72f5f058d8935a5d8bc8bd408e9",
+      "sf2_source_path": "src/recovered/sys_finally_pause.c",
+      "sf2_source_git_blob": "1cc56a2718c0531c23d0501128a2ad0169136034",
+      "sf2_retail_address": "0x8002b698",
+      "sf2_retail_size": 240,
+      "sf2_retail_sha256": "b545fac9b701862823232d43b71b91d19de0422a2e1fda52d590915e5d7e7513",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "sf3_pause_camera": "0x801257F4",
+          "gCameraArray": "0x801257F4",
+          "gMultiPlayerFlag": "0x80124508",
+          "sf3_pause_title_display": "0x8012FFCC",
+          "sf3_pause_second_camera": "0x80125D94",
+          "sf3_joystick_actor_0": "0x8012F940",
+          "InterfaceForceOff": "0x8005A224",
+          "EGSDisplayInfraredOff": "0x80019BEC",
+          "sf3_pause_object_mode": "0x80068270",
+          "SysStatePop": "0x8002D3C4"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "sf3_pause_camera": "0x80123788",
+          "gCameraArray": "0x80123788",
+          "gMultiPlayerFlag": "0x8012249C",
+          "sf3_pause_title_display": "0x8012DF50",
+          "sf3_pause_second_camera": "0x80123D28",
+          "sf3_joystick_actor_0": "0x8012D8C4",
+          "InterfaceForceOff": "0x80058FB4",
+          "EGSDisplayInfraredOff": "0x800198F8",
+          "sf3_pause_object_mode": "0x80066F40",
+          "SysStatePop": "0x8002C7F8"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "sf3_pause_camera": "0x80124170",
+          "gCameraArray": "0x80124170",
+          "gMultiPlayerFlag": "0x80122E84",
+          "sf3_pause_title_display": "0x8012E888",
+          "sf3_pause_second_camera": "0x80124710",
+          "sf3_joystick_actor_0": "0x8012E1FC",
+          "InterfaceForceOff": "0x80059920",
+          "EGSDisplayInfraredOff": "0x80019958",
+          "sf3_pause_object_mode": "0x80067954",
+          "SysStatePop": "0x8002CE84"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "sf3_pause_camera": "0x80121FC8",
+          "gCameraArray": "0x80121FC8",
+          "gMultiPlayerFlag": "0x80120CDC",
+          "sf3_pause_title_display": "0x8012C790",
+          "sf3_pause_second_camera": "0x80122568",
+          "sf3_joystick_actor_0": "0x8012C104",
+          "InterfaceForceOff": "0x80058764",
+          "EGSDisplayInfraredOff": "0x800196BC",
+          "sf3_pause_object_mode": "0x800666F0",
+          "SysStatePop": "0x8002C388"
+        }
+      },
+      "prototype_c_verified": false,
+      "sf3_august_address": "0x8002CCF4",
+      "sf3_august_sha256": "038d1375996cf6d135f5e9330c7671b9a754e8ed02cfd9c65f2985449a9e45ef",
+      "sf3_october_address": "0x8002C1A4",
+      "sf3_october_sha256": "a5faae34e77a10452e678fd0b801890eae757392df803d5e4735590e08b22b6e",
+      "sf3_demo_ntsc_address": "0x8002C774",
+      "sf3_demo_ntsc_sha256": "8ef3f2ba330efae20e45f71e459e5d30652db6672353f757a04601042b91e991",
+      "sf3_demo_pal_s_address": "0x8002BCF4",
+      "sf3_demo_pal_s_sha256": "5f0c2c2677f8887d3b2186789c7a1c2eb4390bcc42ff62978b959c93df708c0f",
+      "sf2_prototype_address": "0x8002B2E4",
+      "sf2_prototype_size": 164,
+      "sf2_prototype_sha256": "55ba7f562b4cc3323b31900760a861bf0323bf62f3dff1a2b7d18f1d1f9bb5c1",
+      "sf2_january_prototype_address": "0x8002B880",
+      "sf2_january_prototype_size": 164,
+      "sf2_january_prototype_sha256": "2306d23be302500717d34413c9173383c2aa1b69d2ed9529e17974f29ebdd51f",
+      "source_provenance": "ONLY2new30bfownsourceblobsGit/APIauthenticated; canonicalOff52/NoIR24/Free108notrecounted. FIRSTnaturalPSXwhole10actualmodulesEXACT/noasm/constraints/barrier/dummy/policychange. Native132strictzeroNOTabsence;actualcache152modebranch; pause240notmapped164. Original132/164referenceONLY/notwholepublicC/equivalence. Peerprivate180/236/468/FadeCunread/untouched.",
+      "minimum_view_evidence": "Onlyexternminimum8Bflags/byte/fullword/incompletenamesandcacheviews. CanonicalcameraADDRESS/actor0andmode/default/selectedcacheviewsreused;noadditionalallocation/originalstruct/capacity/type/aliascredit. Newprimary8BflagsviewandexistinggCameraArraybindSAMEknownaddress.",
+      "external_only_bindings": "ExistingOff52andPop60three/excluded96two countONCE. ActualprecedingStream200(notSF2180),Hog236/Load616/Fade88/interface/object-mode/strings/SDKrolesNOTnewC/runtimeoverlaymapping. No fullstarterC/generatedtablecredit.",
+      "behavior_notes": "ForceOff(0,0); ifprimaryLHU6bit10 callOff(canonicalcameraADDRESS),THENRELOADflags/OR100. FullBYTE MPnonzero->loadglobalguestpointer/guestword0/clearcameraLHU6bit0; otherwise secondcameraLHU6bit0=>OR400/ANDFFFE. RELOADMPbyte beforeauthoredobject-mode(actor0,0);Pop. NoextraNULLguard/boolnormalization/objectlayout/allocation. Actual240NOTmapped164.",
+      "entry_evidence": {
+        "whole_public240_all_five": true,
+        "ends_at_existing_overlay_callback16": true,
+        "genuine_actual_starter_a2_producer": {
+          "retail": {
+            "high": "0x8002C6C0",
+            "low": "0x8002C6C4",
+            "consumer_jal": "0x8002C6C8",
+            "consumer_target": "0x8002C22C",
+            "argument": "a2"
+          },
+          "august": {
+            "high": "0x8002D2E0",
+            "low": "0x8002D2E4",
+            "consumer_jal": "0x8002D2E8",
+            "consumer_target": "0x8002CE4C",
+            "argument": "a2"
+          },
+          "october": {
+            "high": "0x8002C790",
+            "low": "0x8002C794",
+            "consumer_jal": "0x8002C798",
+            "consumer_target": "0x8002C2FC",
+            "argument": "a2"
+          },
+          "demo_ntsc": {
+            "high": "0x8002CDA0",
+            "low": "0x8002CDA4",
+            "consumer_jal": "0x8002CDA8",
+            "consumer_target": "0x8002C8CC",
+            "argument": "a2"
+          },
+          "demo_pal_s": {
+            "high": "0x8002C320",
+            "low": "0x8002C324",
+            "consumer_jal": "0x8002C328",
+            "consumer_target": "0x8002BE4C",
+            "argument": "a2"
+          }
+        },
+        "retail_actual_offsets_not_assumed_from_sf2": "high2C6C0/low2C6C4/JAL2C6C8",
+        "starter_or_object_mode_C_credit": false
+      }
+    },
+    {
       "name": "ParticleInitAngle",
       "address": "0x8006F930",
       "size": 20,
@@ -1169,12 +1442,40 @@
       "prototype_c_verified": false,
       "source_provenance": "OWNreconstructionfrombothcompleteoriginalMAP/EXEintervalsandactualSF3instructions;nopeerCimport. Fourcompletepublicmodules/all20actualCexactPSX/G8/dont-force-G0/noasmconstraints/dummy. Threefirstnatural; native108initialtemporaryformwrongregisterallocationthenSIMPLERdirectglobalCexact. SixpublicoriginalCchecks52/12/24; old80TWOnaturalprivateCformsNONMATCHING/timeboxed/notcredited, neverpublic108/old80equivalence.",
       "behavior_notes": "Actual108NOToriginal80. ZeroreservedskipsEVERYTHINGincludingstatecheck. Nonzero clearsreserved, wrapsword0/word1+=size, wrapsbase+NEWword0intocurrent, realDrawSync(0), THENRELOADSfullstateusingEXISTINGsf3_stream_stateABSview; ifEXACTLY4 callSysStatePush(6). SAMEexistingwordassf3_system_state/min4/notsecondobject/newalias/allocation. AllSDKwordmathisuint32notnativepointeraddition; no sizeguard/clamp or SDKSync/childcredit.",
-      "original_80_scope": "Bothcomplete80Bphysicalreferencesretained; no game-state-tail. TwoPRIVATE80naturalCformswerenonmatching/timeboxed/notcredited; no originalCtest or unchanged-equivalence claim forpublic108.",
+      "original_80_scope": "Bothcomplete80Bphysicalreferencesretained/no game-state-tail. TwoinitialprivateformsNONMATCHING/timeboxed/notcredited. LaterseparatepinnedSF230bfnaturalcounter-updateCmatchesBOTHwholeoriginal80+SF2retail80. NOpublic108/80equivalence, NOnewSF3C, publicprototypeflagremainsFALSE.",
       "entry_evidence": {
         "actual108bound_all5": "genuineOffJALstart, finalJRdelay, nextalreadygroundedCameraCreateentry;all5completeCexact",
         "reuses_existing_stream_state_array_and_system_state_word": true,
         "drawsync_is_role_only_no_whole_callee_equivalence_C": true,
         "sysstatepush_counts_once": "existing60C3builds/excluded116SDK2builds; parent108sameinall5"
+      },
+      "original_80_calibration": {
+        "source_project": "sf2",
+        "source_commit": "30bf9d567bebc72f5f058d8935a5d8bc8bd408e9",
+        "source_path": "src/recovered/display_packet_area_free.c",
+        "source_git_blob": "5d02a420cbf96940d27f186b0636c1b7775f176c",
+        "adaptation_lineage": "SF2pinned80derivesfromSF3public8c0b570108minusabsenttail;privatecalibrationrenamesonlysf2_dataprefixtosf3",
+        "both_full_original80_references_c_verified": true,
+        "sf3_credit": 0,
+        "public108_unchanged": true,
+        "public108_equals80": false,
+        "verified_bodies": {
+          "sf2_actual_retail": {
+            "address": "0x80015910",
+            "size": 80,
+            "target_sha256": "1f17c9d9ef2b1b8850435a329b798518f6ae8311c0db786da9d9b08ceeede424"
+          },
+          "disc4": {
+            "address": "0x800158A4",
+            "size": 80,
+            "target_sha256": "88edb39e558d7d378513fd97208b016af3f7b72862a64a18a269ed6ca33570fd"
+          },
+          "january": {
+            "address": "0x80015874",
+            "size": 80,
+            "target_sha256": "36bcebd8f3da5debe77e7b4a738072108d0ea9167c96243535fb855c200418af"
+          }
+        }
       }
     },
     {

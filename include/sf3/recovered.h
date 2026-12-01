@@ -514,6 +514,18 @@ int32_t sprintf(char *destination, const char *format, ...);
 char *strcpy(char *destination, const char *source);
 void SysStreamTextureCacheOverlay(const char *name, SfAddress callback);
 void SysLoadOverlay(const char *name, uint8_t *destination, uint32_t third);
+void SysLoadTextureCacheOverlay(char *name, uint32_t flags);
+extern char sf3_texture_overlay_name[];
+typedef struct SfCameraFlagsView {
+    uint8_t unknown_00[6];
+    uint16_t flags;
+} SfCameraFlagsView;
+void iSysFinallyPause(void);
+extern SfCameraFlagsView sf3_pause_camera, sf3_pause_second_camera;
+extern uint8_t gMultiPlayerFlag;
+extern SfAddress sf3_pause_title_display;
+void InterfaceForceOff(uint32_t first, uint32_t second);
+void sf3_pause_object_mode(SfAddress object, uint32_t mode);
 void EGSDeviceControllerVibrate(uint32_t a, uint32_t b, uint32_t c, uint32_t d);
 void SysStopAllSongs(void);
 void SysStopSound(void);

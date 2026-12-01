@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.1632187,
+    "fuzzy_match_percent": 2.2012994,
     "total_code": "1029392",
-    "matched_code": "22268",
-    "matched_code_percent": 2.1632187,
+    "matched_code": "22660",
+    "matched_code_percent": 2.2012994,
     "matched_data_percent": 100.0,
-    "total_functions": 1953,
-    "matched_functions": 218,
-    "matched_functions_percent": 11.162314,
+    "total_functions": 1954,
+    "matched_functions": 220,
+    "matched_functions_percent": 11.258956,
     "complete_data_percent": 100.0,
-    "total_units": 329
+    "total_units": 332
   },
   "units": [
     {
@@ -4866,16 +4866,16 @@
     {
       "name": "core/unrecovered_80028844",
       "measures": {
-        "total_code": "14720",
+        "total_code": "13476",
         "matched_data_percent": 100.0,
-        "total_functions": 31,
+        "total_functions": 28,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "14720",
+          "size": "13476",
           "metadata": {}
         }
       ],
@@ -5047,29 +5047,118 @@
           "size": "200",
           "metadata": {},
           "address": "13276"
-        },
-        {
-          "name": "sub_8002BCE8",
-          "size": "152",
-          "metadata": {},
-          "address": "13476"
-        },
-        {
-          "name": "sub_8002BD80",
-          "size": "236",
-          "metadata": {},
-          "address": "13628"
-        },
-        {
-          "name": "sub_8002BE6C",
-          "size": "856",
-          "metadata": {},
-          "address": "13864"
         }
       ],
       "metadata": {
         "complete": false,
         "source_path": "src/unrecovered/README.md"
+      }
+    },
+    {
+      "name": "core/SysLoadTextureCacheOverlay",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "152",
+        "matched_code": "152",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "152",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SysLoadTextureCacheOverlay",
+          "size": "152",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/sys_load_texture_cache.c"
+      }
+    },
+    {
+      "name": "core/unrecovered_8002BD80",
+      "measures": {
+        "total_code": "852",
+        "matched_data_percent": 100.0,
+        "total_functions": 2,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "852",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "sub_8002BD80",
+          "size": "236",
+          "metadata": {},
+          "address": "0"
+        },
+        {
+          "name": "sub_8002BE6C",
+          "size": "616",
+          "metadata": {},
+          "address": "236"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md"
+      }
+    },
+    {
+      "name": "core/iSysFinallyPause",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "240",
+        "matched_code": "240",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "240",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "iSysFinallyPause",
+          "size": "240",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/sys_finally_pause.c"
       }
     },
     {
