@@ -52,6 +52,164 @@
   },
   "functions": [
     {
+      "name": "EGSFrameUpdateNode",
+      "address": "0x80024C14",
+      "size": 32,
+      "source_path": "src/recovered/frame_update_node.c",
+      "assembler_flags": [],
+      "target_sha256": "711cf10684a03610e4857830b47f8a23b1051732abc889c88c2b6011daf205f8",
+      "linker_symbols": {
+        "iEGSFrameUpdateHierarchyAbove": "0x80024668"
+      },
+      "source_project": "sf3_reconstruction_from_sf2_map",
+      "regional_linker_symbols": {
+        "august": {
+          "iEGSFrameUpdateHierarchyAbove": "0x80024E68"
+        },
+        "october": {
+          "iEGSFrameUpdateHierarchyAbove": "0x80024724"
+        },
+        "demo_ntsc": {
+          "iEGSFrameUpdateHierarchyAbove": "0x800246F0"
+        },
+        "demo_pal_s": {
+          "iEGSFrameUpdateHierarchyAbove": "0x80024088"
+        }
+      },
+      "prototype_c_verified": true,
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "sf3_august_address": "0x80025414",
+      "sf3_august_sha256": "8d42b4e28211ef93856b0eb161bae894269d18cc2fd05ee36620de09b5988c33",
+      "sf3_october_address": "0x80024CD0",
+      "sf3_october_sha256": "45fc7f15677109e7661642b061292228621effffa76bef8e4dd591d570850644",
+      "sf3_demo_ntsc_address": "0x80024C9C",
+      "sf3_demo_ntsc_sha256": "93367299f6a11cc622e10b0bd6cdce87e3cb45118e733cb2fd8f8cddf41efbde",
+      "sf3_demo_pal_s_address": "0x80024634",
+      "sf3_demo_pal_s_sha256": "ddebcda91b1270682b3c8ff13b79b6c9b1ac40220ddf0a313912c5ce202be708",
+      "sf2_prototype_address": "0x80023EA8",
+      "sf2_prototype_size": 32,
+      "sf2_prototype_sha256": "994847e5ea0587800098f0952e53351a19c7e0f7b67c934e6d4b70817d056742",
+      "sf2_january_prototype_address": "0x800241B8",
+      "sf2_january_prototype_size": 32,
+      "sf2_january_prototype_sha256": "61e93c84403f70925df2be5bd31a123a40af23ddb2a18e492abec90b788fbe2d",
+      "source_provenance": "OWNreconstructionfromboth namedoriginalFrameUpdateNode32+actualSF3 code.TargetedpinnedpublicSF1/SF2 exactsymbolsearchfoundno wrapperdefinition.BeforeC: uniqueWHOLE316 callee with5individuallyreviewedJfields ONLY/allotherbitsfixed; closedCFG+realrecursiveJAL and namedCompMatrixLV.Then uniqueWHOLE32 wrapperwithgenuinecalltothathelper, not genericJAL32/tinybody-onlyidentity or blind constantoffset. FIRSTnaturalexistingdefaultCDK/G8/G0 whole7modules/all5actual+bothoriginals EXACT8.5945606s.Noasm/constraints/volatile/barriers/padding/ABIforcing/newflags/policychanges.All244oldrows/C/APIs unchanged; previousReInit220 remainsPRIVATE/uncredited.",
+      "entry_evidence": {
+        "unique_whole32_call_wrapper_all_five": true,
+        "whole316_context_all_five": true,
+        "references": {
+          "retail": {
+            "helper": "0x80024668",
+            "helper_bytes": 316,
+            "helper_source_c_verified": false,
+            "CompMatrixLV": "0x800F96E8",
+            "closed_internal_j_offsets": [
+              292,
+              292,
+              208
+            ],
+            "recursive_jal_offset": 0,
+            "initial_frame_input": "A0only before definitions of other arg registers",
+            "frame_node_access_offset": 32,
+            "node_parent_access_offset": 32,
+            "early_fullword_results": [
+              24,
+              43
+            ],
+            "result_limit": "Authored word-preserving status boundary; no original formal ABI claim",
+            "scope": "Whole316 helper identity/closed CFG + uniquely searched complete32call wrapper, not genericJAL32/offset extrapolation. Helper/SDKremain reference-only; no parent traversal/matrix C credit"
+          },
+          "august": {
+            "helper": "0x80024E68",
+            "helper_bytes": 316,
+            "helper_source_c_verified": false,
+            "CompMatrixLV": "0x800FB544",
+            "closed_internal_j_offsets": [
+              292,
+              292,
+              208
+            ],
+            "recursive_jal_offset": 0,
+            "initial_frame_input": "A0only before definitions of other arg registers",
+            "frame_node_access_offset": 32,
+            "node_parent_access_offset": 32,
+            "early_fullword_results": [
+              24,
+              43
+            ],
+            "result_limit": "Authored word-preserving status boundary; no original formal ABI claim",
+            "scope": "Whole316 helper identity/closed CFG + uniquely searched complete32call wrapper, not genericJAL32/offset extrapolation. Helper/SDKremain reference-only; no parent traversal/matrix C credit"
+          },
+          "october": {
+            "helper": "0x80024724",
+            "helper_bytes": 316,
+            "helper_source_c_verified": false,
+            "CompMatrixLV": "0x800F990C",
+            "closed_internal_j_offsets": [
+              292,
+              292,
+              208
+            ],
+            "recursive_jal_offset": 0,
+            "initial_frame_input": "A0only before definitions of other arg registers",
+            "frame_node_access_offset": 32,
+            "node_parent_access_offset": 32,
+            "early_fullword_results": [
+              24,
+              43
+            ],
+            "result_limit": "Authored word-preserving status boundary; no original formal ABI claim",
+            "scope": "Whole316 helper identity/closed CFG + uniquely searched complete32call wrapper, not genericJAL32/offset extrapolation. Helper/SDKremain reference-only; no parent traversal/matrix C credit"
+          },
+          "demo_ntsc": {
+            "helper": "0x800246F0",
+            "helper_bytes": 316,
+            "helper_source_c_verified": false,
+            "CompMatrixLV": "0x800FA12C",
+            "closed_internal_j_offsets": [
+              292,
+              292,
+              208
+            ],
+            "recursive_jal_offset": 0,
+            "initial_frame_input": "A0only before definitions of other arg registers",
+            "frame_node_access_offset": 32,
+            "node_parent_access_offset": 32,
+            "early_fullword_results": [
+              24,
+              43
+            ],
+            "result_limit": "Authored word-preserving status boundary; no original formal ABI claim",
+            "scope": "Whole316 helper identity/closed CFG + uniquely searched complete32call wrapper, not genericJAL32/offset extrapolation. Helper/SDKremain reference-only; no parent traversal/matrix C credit"
+          },
+          "demo_pal_s": {
+            "helper": "0x80024088",
+            "helper_bytes": 316,
+            "helper_source_c_verified": false,
+            "CompMatrixLV": "0x800F8528",
+            "closed_internal_j_offsets": [
+              292,
+              292,
+              208
+            ],
+            "recursive_jal_offset": 0,
+            "initial_frame_input": "A0only before definitions of other arg registers",
+            "frame_node_access_offset": 32,
+            "node_parent_access_offset": 32,
+            "early_fullword_results": [
+              24,
+              43
+            ],
+            "result_limit": "Authored word-preserving status boundary; no original formal ABI claim",
+            "scope": "Whole316 helper identity/closed CFG + uniquely searched complete32call wrapper, not genericJAL32/offset extrapolation. Helper/SDKremain reference-only; no parent traversal/matrix C credit"
+          }
+        },
+        "helper_and_sdk_source_c_verified": false,
+        "original_formal_abi_claimed": false
+      },
+      "behavior_notes": "Forwardonefullnullableframeaddressunchanged throughgenuineJAL to iEGSFrameUpdateHierarchyAbove, returnFULLstatusword. No addedNULL/nodeguard/boolean-normalization or fieldaccesses in wrapper. ExistingSfFramepointertype reused. Whole316reference confirms onlyincomingA0 beforeotherargregisterdefs, frame+20/node-parent+20 accesses, earlyfullwordresults24/43 andstatuspropagation. NO hierarchy/matrix/SDKcallee C credit."
+    },
+    {
       "name": "FindFreeCallback",
       "address": "0x80021B20",
       "size": 136,

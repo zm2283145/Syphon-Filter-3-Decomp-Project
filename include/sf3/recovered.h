@@ -446,6 +446,8 @@ _Static_assert(offsetof(SfCollisionModeRoot, mode_pointer_160) == 0x160, "collis
 
 int32_t EGSAnimGetBox(const SfAnim *animation, uint32_t reserved, SfBounds *output);
 int32_t EGSFrameLinkParent(SfFrame *frame, SfFrame *parent);
+int32_t EGSFrameUpdateNode(SfFrame *frame);
+int32_t iEGSFrameUpdateHierarchyAbove(SfFrame *frame);
 uint32_t EGSHogGetBlockCount(const SfHog *hog);
 int32_t EGSHogGetBlock(const SfHog *hog, int32_t index, SfAddress *block);
 int32_t EGSHogGetBlockSize(const SfHog *hog, int32_t index, uint32_t *size);

@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **244 exact C functions, 25,520 code bytes**:
-24 source adaptations from SF1, 150 from SF2, and 70 independently reconstructed
+The SF3 retail build now has **245 exact C functions, 25,552 code bytes**:
+24 source adaptations from SF1, 150 from SF2, and 71 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -1395,8 +1395,25 @@ the SF3 code returns the matching node address.
 | `EGSDisplayPointSourceOff` | `0x8001757C` | `0x80017A38` | 72 |
 | `EGSDeviceGraphicsGetColorMode` | `0x80020E04` | `0x80021F50` | 20 |
 | `EGSDeviceGraphicsSetResolution` | `0x80020E18` | `0x80021F64` | 36 |
-| **SF3 map-guided/native subtotal** | | | **5,140** |
-| **Grand total** | | | **25,520** |
+| `EGSFrameUpdateNode` | `0x80023EA8` | `0x80024C14` | 32 |
+| **SF3 map-guided/native subtotal** | | | **5,172** |
+| **Grand total** | | | **25,552** |
+
+The **own reconstruction** FrameUpdateNode32 forwards the full nullable
+frame address to the genuine `iEGSFrameUpdateHierarchyAbove` and preserves
+its full status word. Before compiling, the uniquely matched complete
+316-byte helper, closed internal jumps, recursive call and named SDK
+CompMatrixLV context independently establish the uniquely searched complete
+32-byte wrapper in all five actual images. This is not a generic short
+JAL-wrapper signature or an extrapolated address. Both named originals
+and all five actual bodies match the first natural default CDK whole C.
+
+The existing frame pointer view is reused without adding field accesses
+or null/node guards in the wrapper. The helper reference confirms one
+incoming frame argument, frame/node-parent reads at32 and fullword status
+paths including24/43. That larger hierarchy/matrix routine and its SDK
+callee remain reference-only; neither gains C credit or an original formal
+ABI claim.
 
 The **own reconstruction** HMD sort-offset helper independently matches
 all five actual SF3 bodies and the complete 112-byte disc4 original with
@@ -1741,7 +1758,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 244 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 245 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -1776,7 +1793,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 25,520 exact bytes, 25,468 lie in the main code scope
+module ownership. Of the 25,552 exact bytes, 25,500 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
