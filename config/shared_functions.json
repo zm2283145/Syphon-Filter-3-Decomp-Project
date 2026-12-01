@@ -52,6 +52,32 @@
   },
   "functions": [
     {
+      "name": "EGSDisplayGetPointSector",
+      "source_path": "src/recovered/display_point_sector.c",
+      "source_project": "sf1",
+      "source_commit": "d0c663884e46849438a3646ca7e3829b50a3bc83",
+      "source_evidence": "Unpromoted sf_EGSDisplayGetPointSector source lead in src/xport/game_batch40.c; no SF1 certification is claimed.",
+      "sf1_candidate_address": "0x800CCCD4",
+      "sf1_candidate_size": 212,
+      "address": "0x80017108",
+      "size": 208,
+      "target_sha256": "895de931b10780c7037363bac45134be05ae615231228792cef7b2e2b5fcda19",
+      "sf2_prototype_address": "0x80016C1C",
+      "sf2_january_prototype_address": "0x80016BEC",
+      "abi_notes": "SF3 has display and position arguments; its list head is display+0x8c, not the SF1 lead's absolute global. Both complete named SF2 intervals match the 208-byte SF3 body.",
+      "behavior_notes": "Walk next+8 nodes, returning the first object whose region flag0x01000000 is set, signed type is neither -1 nor240, and signed X/Z bounds strictly contain the point; return zero if none.",
+      "entry_evidence": {
+        "unique_full_body_in_all_five_builds": true,
+        "retail_direct_callers": ["0x8001169C", "0x800196E8", "0x8001D040", "0x8006630C", "0x800665D8"],
+        "retail_caller_argument_setup": "0x800196B4",
+        "retail_return_instruction": "0x800171D0"
+      },
+      "sf3_august_address": "0x80017328",
+      "sf3_october_address": "0x80017140",
+      "sf3_demo_ntsc_address": "0x80017094",
+      "sf3_demo_pal_s_address": "0x80016F04"
+    },
+    {
       "name": "CdIntToPos",
       "source_path": "src/recovered/cd_position.c",
       "source_project": "sf2",

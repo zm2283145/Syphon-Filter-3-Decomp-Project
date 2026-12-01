@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 0.8381647,
+    "fuzzy_match_percent": 0.8583708,
     "total_code": "1029392",
-    "matched_code": "8628",
-    "matched_code_percent": 0.8381647,
+    "matched_code": "8836",
+    "matched_code_percent": 0.8583708,
     "matched_data_percent": 100.0,
     "total_functions": 1932,
-    "matched_functions": 113,
-    "matched_functions_percent": 5.848861,
+    "matched_functions": 114,
+    "matched_functions_percent": 5.900621,
     "complete_data_percent": 100.0,
-    "total_units": 195
+    "total_units": 197
   },
   "units": [
     {
@@ -1327,16 +1327,16 @@
     {
       "name": "core/unrecovered_8001703C",
       "measures": {
-        "total_code": "2428",
+        "total_code": "204",
         "matched_data_percent": 100.0,
-        "total_functions": 9,
+        "total_functions": 2,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "2428",
+          "size": "204",
           "metadata": {}
         }
       ],
@@ -1352,48 +1352,101 @@
           "size": "72",
           "metadata": {},
           "address": "132"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md"
+      }
+    },
+    {
+      "name": "core/EGSDisplayGetPointSector",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "208",
+        "matched_code": "208",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_80017108",
+          "name": ".text",
           "size": "208",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSDisplayGetPointSector",
+          "size": "208",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "204"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/display_point_sector.c"
+      }
+    },
+    {
+      "name": "core/unrecovered_800171D8",
+      "measures": {
+        "total_code": "2016",
+        "matched_data_percent": 100.0,
+        "total_functions": 6,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "2016",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_800171D8",
           "size": "40",
           "metadata": {},
-          "address": "412"
+          "address": "0"
         },
         {
           "name": "sub_80017200",
           "size": "908",
           "metadata": {},
-          "address": "452"
+          "address": "40"
         },
         {
           "name": "sub_8001758C",
           "size": "144",
           "metadata": {},
-          "address": "1360"
+          "address": "948"
         },
         {
           "name": "sub_8001761C",
           "size": "68",
           "metadata": {},
-          "address": "1504"
+          "address": "1092"
         },
         {
           "name": "sub_80017660",
           "size": "300",
           "metadata": {},
-          "address": "1572"
+          "address": "1160"
         },
         {
           "name": "sub_8001778C",
           "size": "556",
           "metadata": {},
-          "address": "1872"
+          "address": "1460"
         }
       ],
       "metadata": {
