@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.6349535,
+    "fuzzy_match_percent": 2.6365077,
     "total_code": "1029392",
-    "matched_code": "27124",
-    "matched_code_percent": 2.6349535,
+    "matched_code": "27140",
+    "matched_code_percent": 2.6365077,
     "matched_data_percent": 100.0,
-    "total_functions": 1961,
-    "matched_functions": 256,
-    "matched_functions_percent": 13.054564,
+    "total_functions": 1962,
+    "matched_functions": 257,
+    "matched_functions_percent": 13.098879,
     "complete_data_percent": 100.0,
-    "total_units": 383
+    "total_units": 385
   },
   "units": [
     {
@@ -19588,16 +19588,16 @@
     {
       "name": "core/unrecovered_800F7990",
       "measures": {
-        "total_code": "6052",
+        "total_code": "5736",
         "matched_data_percent": 100.0,
-        "total_functions": 37,
+        "total_functions": 34,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "6052",
+          "size": "5736",
           "metadata": {}
         }
       ],
@@ -19805,24 +19805,83 @@
           "size": "20",
           "metadata": {},
           "address": "5716"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md"
+      }
+    },
+    {
+      "name": "core/GetVideoMode",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "16",
+        "matched_code": "16",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_800F8FF8",
-          "size": "28",
+          "name": ".text",
+          "size": "16",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "GetVideoMode",
+          "size": "16",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "5736"
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/video_mode.c"
+      }
+    },
+    {
+      "name": "core/unrecovered_800F9008",
+      "measures": {
+        "total_code": "300",
+        "matched_data_percent": 100.0,
+        "total_functions": 3,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "300",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "sub_800F9008",
+          "size": "12",
+          "metadata": {},
+          "address": "0"
         },
         {
           "name": "sub_800F9014",
           "size": "128",
           "metadata": {},
-          "address": "5764"
+          "address": "12"
         },
         {
           "name": "sub_800F9094",
           "size": "160",
           "metadata": {},
-          "address": "5892"
+          "address": "140"
         }
       ],
       "metadata": {

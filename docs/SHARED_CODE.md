@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **257 exact C functions, 27,176 code bytes**:
-27 source adaptations from SF1, 157 from SF2, and 73 independently reconstructed
+The SF3 retail build now has **258 exact C functions, 27,192 code bytes**:
+27 source adaptations from SF1, 157 from SF2, and 74 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -1582,8 +1582,25 @@ the SF3 code returns the matching node address.
 | `EGSFrameUpdateNode` | `0x80023EA8` | `0x80024C14` | 32 |
 | `EGSFrameRotateLocalYXZ` | `0x800242E0` | `0x8002504C` | 36 |
 | `EGSFrameSetPosition` | `0x80024B68` | `0x800258D4` | 204 |
-| **SF3 map-guided/native subtotal** | | | **5,412** |
-| **Grand total** | | | **27,176** |
+| `GetVideoMode` | `0x800EFDF0` | `0x800F8FF8` | 16 |
+| **SF3 map-guided/native subtotal** | | | **5,428** |
+| **Grand total** | | | **27,192** |
+
+The **own reconstruction** GetVideoMode is a complete16-byte SDK getter,
+not the entire28-byte mapped span. All four instructions are reachable:
+load a fullword and return atJR8/delayNOP12. The following three unreachable
+NOPs (12 bytes) are excluded in every input. Initial ordinary C and the
+identical public body both match all five actual builds and both closed
+original entries using default CDK/G8/G0.
+
+Before C, the complete adjacent SetVideoMode20/getter16 context and three
+decoded absolute load/store address pairs independently identify the same
+four-byte word in every input. The generic getter shape alone is not claimed
+unique. `sf_video_mode_word` is an authored extern binding, not a proven
+original SDK data name, full storage type or owner. No data definition,
+initial/runtime value, video-mode enumeration or normalization is inferred.
+The setter20 remains reference-only; neither it nor the12 padding bytes
+adds C credit.
 
 The **own reconstruction** SetPosition204 is grounded in the entire unique
 body in all five actual builds and both whole named originals before C work.
@@ -1989,7 +2006,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 257 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 258 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -2024,7 +2041,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 27,176 exact bytes, 27,124 lie in the main code scope
+module ownership. Of the 27,192 exact bytes, 27,140 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

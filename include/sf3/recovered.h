@@ -699,6 +699,8 @@ _Static_assert(sizeof(SfDrawMove24View) == 24
 #endif
 void SetDrawMove(SfDrawMove24View *packet,
                  const SfRectangleWords8View *rectangle, int32_t x, int32_t y);
+extern uint32_t sf_video_mode_word;
+uint32_t GetVideoMode(void);
 void SysChangeLevel(int32_t level, uint32_t no_continue, uint32_t pushing);
 extern const SfRectangleView sf3_change_clear_rectangle;
 extern uint32_t gContinueLevel[];
