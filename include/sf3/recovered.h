@@ -234,7 +234,9 @@ int32_t iObjectRestorePosition(uint32_t unused, const uint8_t *saved,
                                 int32_t *output);
 void MovementGobjRegisterCharacterFacing(const uint8_t *object,
                                            const SfOffset4 *direction);
+uint32_t SniperModeHasCursor(const uint8_t *owner);
 uint32_t SniperModeHasZoomScope(const uint8_t *owner);
+uint32_t SniperModeHasScope(const uint8_t *owner);
 void JoystickDirInputDeactivate(const uint8_t *object, uint32_t value,
                                   uint8_t state);
 void iJoystickUpdateLookState(const uint8_t *object);

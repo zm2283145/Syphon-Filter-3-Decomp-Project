@@ -52,6 +52,48 @@
   },
   "functions": [
     {
+      "name": "SniperModeHasCursor",
+      "source_path": "src/recovered/sniper_zoom_scope.c",
+      "source_project": "sf3_adaptation_from_sf2",
+      "source_commit": "d377b6e7d5f9dccf1d8b7ed3ddf393fc252d6b50",
+      "address": "0x8004C060",
+      "size": 48,
+      "target_sha256": "153caadbd64512971d0e75ffdcb10397b87e3bfc0faf2f721b98dd532ee22f78",
+      "sf2_retail_address": "0x8004AB40",
+      "sf2_prototype_address": "0x800492A8",
+      "sf2_january_prototype_address": "0x8004A600",
+      "layout_notes": "Mode is at state+0x21c in SF3, +0x204 in SF2 retail/January, and +0x47c4 in the disc4 prototype.",
+      "entry_evidence": {
+        "retail_direct_callers": ["0x8005D838"],
+        "following_matched_function": "SniperModeHasZoomScope"
+      },
+      "sf3_august_address": "0x8004D3A0",
+      "sf3_october_address": "0x8004C130",
+      "sf3_demo_ntsc_address": "0x8004CAC8",
+      "sf3_demo_pal_s_address": "0x8004B90C"
+    },
+    {
+      "name": "SniperModeHasScope",
+      "source_path": "src/recovered/sniper_zoom_scope.c",
+      "source_project": "sf3_adaptation_from_sf2",
+      "source_commit": "d377b6e7d5f9dccf1d8b7ed3ddf393fc252d6b50",
+      "address": "0x8004C0AC",
+      "size": 68,
+      "target_sha256": "05ea44e68812f2e2814df006fce1fd1eed6db4d41522868fcb9165c8f62b7128",
+      "sf2_retail_address": "0x8004AB8C",
+      "sf2_prototype_address": "0x800492F4",
+      "sf2_january_prototype_address": "0x8004A64C",
+      "layout_notes": "SF3 uses state+0x21c and additionally accepts mode 4; its full body is 68 bytes, not SF2 retail/January's 56 bytes.",
+      "entry_evidence": {
+        "retail_direct_callers": ["0x80019D48", "0x8004ACD4", "0x80053F70", "0x800544C8"],
+        "preceding_matched_function": "SniperModeHasZoomScope"
+      },
+      "sf3_august_address": "0x8004D3EC",
+      "sf3_october_address": "0x8004C17C",
+      "sf3_demo_ntsc_address": "0x8004CB14",
+      "sf3_demo_pal_s_address": "0x8004B958"
+    },
+    {
       "name": "GameSysIsTime",
       "source_path": "src/recovered/game_time.c",
       "source_project": "sf2",
