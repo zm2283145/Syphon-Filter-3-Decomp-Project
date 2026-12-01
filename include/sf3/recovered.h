@@ -35,6 +35,10 @@ void EGSMiscMemset(uint32_t *dest, uint32_t value, uint32_t size);
 int32_t EGSGeometry_GetFuzzyDistancePoint2Point(const int32_t *left,
                                                 const int32_t *right,
                                                 int32_t *output);
+uint32_t EGSGeometry_GetDistancePoint2Plane(const uint32_t *point,
+                                           const uint32_t *plane,
+                                           uint32_t *output);
+uint32_t SaveVerifyData(const uint32_t *data);
 int32_t GetHighestSetState(const uint8_t *flags, int32_t count);
 int32_t iJoystickGobjIsInRegularOrFallingRunAnimation(uint8_t *object);
 void iGameCameraScriptedCamCollapsePathToSinglePoint(uint8_t *path,

@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **121 exact shared functions, 9,716 code bytes**:
-fifteen source adaptations from SF1, sixty-two from SF2, and forty-four new C reconstructions
+The SF3 retail build now has **123 exact shared functions, 9,980 code bytes**:
+fifteen source adaptations from SF1, sixty-four from SF2, and forty-four new C reconstructions
 guided by the SF2 prototype map. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -237,6 +237,19 @@ count. The pickup helper instead retains the old count for both, intentionally
 copying its sentinel before clearing the old tail. Their array offsets,
 store order, and distinct sentinel materializations remain unchanged.
 
+Commit `d594a8e19ec2e4de85296dd03a6ab18637389836` supplies
+`SaveVerifyData` and `EGSGeometry_GetDistancePoint2Plane`. SF3's verifier
+checks 3,934 payload words, rather than SF2 retail/January's 3,294 or the
+older mapped prototype's 3,198. The full 88-byte comparison differs from
+SF2 retail only in the pointer-end addend (`0x3378` versus `0x3d78`).
+The XOR trailer precedes the wrapping 32-bit sum trailer. Retail, August, and
+October independently rebuild exactly; neither demo has this full body,
+so no demo match is recorded.
+The 176-byte plane helper transfers unchanged in all five builds. It calls
+the independently bound signed fixed-point multiplier three times, stores
+the wrapped sum through its output argument, and returns zero. Its empty
+operand constraint retains the earlier products across the third call.
+
 | Name | SF2 retail | SF2 mapped prototype | SF3 retail | Exact bytes |
 | --- | --- | --- | --- | ---: |
 | `ObjectHelicopterPartsCheck` | `0x80047CE0` | `0x800469CC` | `0x80048D14` | 36 |
@@ -301,8 +314,10 @@ store order, and distinct sentinel materializations remain unchanged.
 | `iInterpColor` | `0x800576A8` | `0x80055168` | `0x80058C10` | 216 |
 | `iUseUpdateStringData` | `0x800AA4F8` | `0x800A520C` | `0x800AD068` | 156 |
 | `iPickupUpdateData` | `0x800AC048` | `0x800A6CFC` | `0x800AEBA0` | 168 |
-| **SF2-sourced subtotal** | | | | **5,536** |
-| **Subtotal from sibling C** | | | | **6,484** |
+| `SaveVerifyData` (adapted) | `0x800AE02C` | `0x800A8F80` | `0x800B0B88` | 88 |
+| `EGSGeometry_GetDistancePoint2Plane` | `0x80027470` | `0x80027108` | `0x80027E1C` | 176 |
+| **SF2-sourced subtotal** | | | | **5,800** |
+| **Subtotal from sibling C** | | | | **6,748** |
 
 The SF2 prototype map names forty-four further routines. Thirty-nine have
 complete instruction sequences shared with all five supplied SF3 builds;
@@ -362,7 +377,7 @@ the SF3 code returns the matching node address.
 | `SYSGameInit` (adapted) | `0x8002C4B8` | `0x8002D288` | 24 |
 | `GameSysTableHook` | `0x8002C4E4` | `0x8002D2BC` | 24 |
 | **SF3 map-guided subtotal** | | | **3,232** |
-| **Grand total** | | | **9,716** |
+| **Grand total** | | | **9,980** |
 
 `SYSGameInit` is a full 24-byte SF3 entry, rather than the named SF2
 prototype's 16 bytes. The startup call at `0x8002B078` targets its first
@@ -421,11 +436,13 @@ establish that the original field or pointer was declared volatile.
 
 `config/shared_functions.json` records the full SF3 retail fingerprints and
 corresponding addresses in the August prototype, October review prototype,
-and both demos. Of the recovered routines, 115 have identical code bytes in
+and both demos. Of the recovered routines, 116 have identical code bytes in
 those five SF3 executables. `iTextGetWindowOffsets` has no full exact PAL-S demo hit.
 `EGSDisplayDeleteMovie` has an exact NTSC demo hit but no full exact hit in the
-August prototype, October prototype, or PAL-S demo. These absent matches are
-recorded as null addresses rather than inferred matches.
+August prototype, October prototype, or PAL-S demo. `SaveVerifyData` has
+full matching bodies in retail and both prototypes, but none found in
+either demo. These absent matches are recorded as null addresses rather
+than inferred matches.
 `EGSDisplayBuildPoly4FTrans`, `GameSysIsTime`, `SYSGameInit`, and
 `GameSysTableHook` are separately verified with their documented code,
 absolute-data, and GP-relative relocations. Code and data addresses differ
@@ -466,7 +483,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 121 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 123 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -486,7 +503,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 9,716 exact bytes, 9,664 lie in the main code scope
+module ownership. Of the 9,980 exact bytes, 9,928 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
