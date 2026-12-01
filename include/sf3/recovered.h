@@ -186,6 +186,12 @@ typedef struct SfHogHeader {
     uint32_t data_offset;
 } SfHogHeader;
 
+typedef struct SfHogSectorHeaderView {
+    SfHogHeader prefix;
+    uint8_t unknown_14[2024];
+    uint32_t tail_size_word;
+} SfHogSectorHeaderView;
+
 typedef struct SfListNode {
     uint32_t value;
     uint32_t unknown_04;
@@ -260,6 +266,7 @@ _Static_assert(offsetof(SfAnim, bounds) == 0x10, "animation bounds offset");
 _Static_assert(offsetof(SfFrame, node) == 0x20, "frame node offset");
 _Static_assert(offsetof(SfFrameNode, first_child) == 0x28, "frame first-child offset");
 _Static_assert(offsetof(SfHogHeader, block_count) == 4, "archive block count offset");
+_Static_assert(offsetof(SfHogSectorHeaderView, tail_size_word) == 0x7fc, "archive sector tail offset");
 _Static_assert(offsetof(SfListNode, next) == 8, "list next offset");
 _Static_assert(offsetof(SfCollisionBoxOwner12, pointer_08) == 8, "collision pointer offset");
 _Static_assert(offsetof(SfCollisionBoxFlags12, flags_0b) == 11, "collision flags offset");
@@ -278,6 +285,9 @@ int32_t EGSHogGetBlock(const SfHog *hog, int32_t index, SfAddress *block);
 int32_t EGSHogGetBlockSize(const SfHog *hog, int32_t index, uint32_t *size);
 int32_t EGSHogGetIdByName(SfHog *hog, const char *name);
 int32_t EGSHogGetBlockName(SfHog *hog, int32_t index, SfAddress *name);
+int32_t EGSHogGetBlockInfoFromHeader(SfHogSectorHeaderView *header,
+                                    const char *name, uint32_t *offset,
+                                    uint32_t *size);
 uint32_t EGSMath_VectorINTtoFIX(const uint32_t *input, uint32_t *output);
 uint32_t TextComputeChecksum(const uint8_t *text);
 int32_t CobjAddCollisionBoxGobj(SfCollisionBoxOwner12 *owner, uint32_t unused_1,

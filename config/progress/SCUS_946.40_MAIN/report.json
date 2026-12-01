@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 1.4742683,
+    "fuzzy_match_percent": 1.5038003,
     "total_code": "1029392",
-    "matched_code": "15176",
-    "matched_code_percent": 1.4742683,
+    "matched_code": "15480",
+    "matched_code_percent": 1.5038003,
     "matched_data_percent": 100.0,
     "total_functions": 1937,
-    "matched_functions": 164,
-    "matched_functions_percent": 8.4667015,
+    "matched_functions": 165,
+    "matched_functions_percent": 8.518327,
     "complete_data_percent": 100.0,
-    "total_units": 261
+    "total_units": 262
   },
   "units": [
     {
@@ -4132,51 +4132,81 @@
       }
     },
     {
-      "name": "core/unrecovered_80027AB8",
+      "name": "core/EGSHogGetBlockInfoFromHeader",
       "measures": {
-        "total_code": "720",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "304",
+        "matched_code": "304",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 5,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "720",
+          "size": "304",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_80027AB8",
+          "name": "EGSHogGetBlockInfoFromHeader",
           "size": "304",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/hog_header_info.c"
+      }
+    },
+    {
+      "name": "core/unrecovered_80027BE8",
+      "measures": {
+        "total_code": "416",
+        "matched_data_percent": 100.0,
+        "total_functions": 4,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "416",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_80027BE8",
           "size": "92",
           "metadata": {},
-          "address": "304"
+          "address": "0"
         },
         {
           "name": "sub_80027C44",
           "size": "92",
           "metadata": {},
-          "address": "396"
+          "address": "92"
         },
         {
           "name": "sub_80027CA0",
           "size": "96",
           "metadata": {},
-          "address": "488"
+          "address": "184"
         },
         {
           "name": "sub_80027D00",
           "size": "136",
           "metadata": {},
-          "address": "584"
+          "address": "280"
         }
       ],
       "metadata": {

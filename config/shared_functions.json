@@ -52,6 +52,30 @@
   },
   "functions": [
     {
+      "name": "EGSHogGetBlockInfoFromHeader", "source_path": "src/recovered/hog_header_info.c",
+      "source_project": "sf3_reconstruction_from_sf2_map",
+      "address": "0x80027AB8", "size": 304, "target_sha256": "014df30d9fe048398731d208b2a888567c39ddb125fae2f991b4c414b8125627",
+      "sf2_prototype_address": "0x80026DA4", "sf2_prototype_sha256": "f4c1df114b42e143c34a59af276a77679d8aaf10c79ff20e0995ecf3ffdf63cc",
+      "sf2_january_prototype_address": "0x80027194", "sf2_january_prototype_sha256": "a83a2f485a8d009387b97c2d497cf9269bbbc0cc5b7b055a7f4d870652daa747",
+      "compiler": "gcc-2.7.2-psx", "linker_symbols": {"strcmp": "0x800FB018"},
+      "source_provenance": "Independently authored natural C from both complete named originals and actual SF3 code/callers; no imported304B C or original declaration claim. Existing HOG typed prefix/name traversal knowledge from pinned SF2 e59e6e8/d7f4f0e is retained as discovery guidance, not unchanged-function source credit. No asm/constraints/fixed registers or tool changes.",
+      "bounded_view_notes": "Separate minimum2048B sector view accesses prefix+4/+8/+C/+10 and tail word+7FC; existing20B SfHogHeader prefix unchanged. Unknown2024B gap is a type-only bounded view, not an allocated buffer or original complete header declaration. Tail field name authored from observed size arithmetic, not an original symbol.",
+      "behavior_notes": "No null guards. UNSIGNED count/index, unlike signed indexed/name-ID helpers. Cache name/table bases once, advance sequential names including terminators, reload count after strcmp. Missing name returns0 with outputs untouched. Found writes relative BYTE offset=data_offset+current offset, NOT guest address; then reload count/table after that store because output can alias them. Last size=tail_word-current_offset-2048, otherwise successor-current; uint32 wrapping retained. Return word0/1 is an authored observed API, not a proved original return declaration.",
+      "entry_evidence": {
+        "unique_complete_body_all_five_builds": true, "both_original_mapped_sizes": 304,
+        "call_offsets": ["0x58"], "internal_jumps": {"0xA0": "0x104", "0xE4": "0xFC"},
+        "all_other_original_bytes_identical": true,
+        "retail_main_direct_caller": "0x800A6AA4", "retail_embedded_payload_jal": "0x801B95F0",
+        "caller_consumption": "Actual main caller passes stack+18/+1C output words, ANDs result withFF before branch, logically shifts BOTH outputs right11 for CD transfer. Embedded caller passes header at root+0 then calls separately uncredited ByName332. No original fullword/byte return declaration, runtime overlay load mapping, or caller/ByName C credit inferred."
+      },
+      "callee_bindings": {"strcmp": {"address": "0x800FB018", "validated_size": 12, "target_sha256": "06f1ee44ad98f3fdd7dba77c6b8d305cb0094517fb4c8c4b3553c75115f7fd6c", "bios_a0_function": "0x17", "c_credit": false}},
+      "sf3_august_address": "0x80028688", "sf3_august_sha256": "1e6b2118094e055c63ae97e23e7dcc484b0f7ce1e9f468af234f0d5af6aa4194",
+      "sf3_october_address": "0x80027B74", "sf3_october_sha256": "1fd0aa54563fdab4e628daf2a0078c3bcefc0c2221bd35c734ddf6f011110967",
+      "sf3_demo_ntsc_address": "0x80027F10", "sf3_demo_ntsc_sha256": "430a9fe84024525aedde5b10be375a1aa67b4cb89fda494f3e3eff1106705cd2",
+      "sf3_demo_pal_s_address": "0x800274D8", "sf3_demo_pal_s_sha256": "d003ec8f50cbd359ba6ade53a5b4d56a168124ceef16c770003205ea1c5ff7df",
+      "regional_linker_symbols": {"august": {"strcmp": "0x800FCE74"}, "october": {"strcmp": "0x800FB23C"}, "demo_ntsc": {"strcmp": "0x800FBA5C"}, "demo_pal_s": {"strcmp": "0x800F9E58"}}
+    },
+    {
       "name": "EGSHogGetBlockName", "source_path": "src/recovered/hog_block_name.c",
       "source_project": "sf2", "source_commit": "d7f4f0eb19c4d11e0457734f5553ca8ce1bbb600", "source_file": "src/recovered/hog_block_name.c",
       "address": "0x800279E4", "size": 212, "target_sha256": "53f5f9cfc5c407dee56bb7b70805a9ff134ad48163d3db58b8670fac2eaf7254",
