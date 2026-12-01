@@ -47,6 +47,7 @@ int32_t JoystickGobjIsInRetreat(const uint8_t *object);
 int32_t JoystickGobjIsInFullRetreat(const uint8_t *object);
 int32_t JoystickGobjIsInFastWalkBack(const uint8_t *object);
 int32_t iJoystickGobjShouldAllowTurning(const uint8_t *object);
+int32_t JoystickIsDirInputDeactivated(const uint8_t *object);
 void iGameCameraScriptedCamCollapsePathToSinglePoint(uint8_t *path,
                                                      int32_t count);
 void iTextAnimateStringOff(uint8_t *node);

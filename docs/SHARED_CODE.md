@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **161 exact shared functions, 14,368 code bytes**:
-seventeen source adaptations from SF1, eighty-nine from SF2, and fifty-five new C reconstructions
+The SF3 retail build now has **162 exact shared functions, 14,532 code bytes**:
+seventeen source adaptations from SF1, ninety from SF2, and fifty-five new C reconstructions
 guided by the SF2 prototype map. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -475,6 +475,18 @@ independently grounded with decoded data/calls and closed relative jumps,
 but add no C credit. Pause still has only entry-prefix identification;
 previously reconstructed converters and dispatchers are not counted again.
 
+Commit `8cda0e5fac6f773614ec23616154e833b28d1b84` supplies the natural
+164-byte native `JoystickIsDirInputDeactivated` body. SF3 independently
+binds its own owner input at `+0xF4` rather than SF2's `+0xDC`, retains
+the full-word and exact-byte tests, and tests the inverse low byte of its
+already verified turning helper. The final input byte is read only after
+the call. All five full C bodies match; each has three actual callers that
+mask the returned result then branch. The SF2 pin's SF1 common-result
+ancestry (`5227ab2e52075b5c8fe5ad3819e0c304c71f8ada`) is retained, not
+counted again. Neither SF1's 104-byte global API nor the older SF2 disc4
+104-byte per-object variant is asserted equivalent: the latter lacks
+the turning test. No asm, constraints, or additional callee credit.
+
 | Name | SF2 retail | SF2 mapped prototype | SF3 retail | Exact bytes |
 | --- | --- | --- | --- | ---: |
 | `ObjectHelicopterPartsCheck` | `0x80047CE0` | `0x800469CC` | `0x80048D14` | 36 |
@@ -566,8 +578,9 @@ previously reconstructed converters and dispatchers are not counted again.
 | `fileCallErrorCallback` | `0x800266AC` | `0x8002628C` | `0x80026F14` | 40 |
 | `EGSFileOpen` | `0x80026234` | `0x80025E14` | `0x80026A9C` | 400 |
 | `EGSFileRead` | `0x80026414` | `0x80025FF4` | `0x80026C7C` | 404 |
-| **SF2-sourced subtotal** | | | | **9,468** |
-| **Subtotal from sibling C** | | | | **10,452** |
+| `JoystickIsDirInputDeactivated` | `0x8005019C` | not this body | `0x800516FC` | 164 |
+| **SF2-sourced subtotal** | | | | **9,632** |
+| **Subtotal from sibling C** | | | | **10,616** |
 
 The SF2 prototype map names fifty-five further routines. Forty have
 complete instruction sequences shared with all five supplied SF3 builds;
@@ -642,7 +655,7 @@ the SF3 code returns the matching node address.
 | `EGSHogGetBlock` | `0x800269C0` | `0x800276D4` | 112 |
 | `EGSHogGetBlockSize` | `0x80026A30` | `0x80027744` | 104 |
 | **SF3 map-guided subtotal** | | | **3,916** |
-| **Grand total** | | | **14,368** |
+| **Grand total** | | | **14,532** |
 
 The two HOG block helpers are independently authored from both named original
 intervals and actual SF3 code/callers; no sibling C was imported. Both complete
@@ -852,7 +865,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 161 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 162 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -872,7 +885,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 14,368 exact bytes, 14,316 lie in the main code scope
+module ownership. Of the 14,532 exact bytes, 14,480 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

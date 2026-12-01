@@ -52,6 +52,31 @@
   },
   "functions": [
     {
+      "name": "JoystickIsDirInputDeactivated", "source_path": "src/recovered/joystick_dir_deactivated.c",
+      "source_project": "sf2", "source_commit": "8cda0e5fac6f773614ec23616154e833b28d1b84", "source_file": "src/recovered/core_round50.c",
+      "address": "0x800516FC", "size": 164, "target_sha256": "c88a90bcd976b5d1e6dbeebf4234f0beadf4da37fa2dbba2fe3c5bbacc29cf28",
+      "sf2_retail_address": "0x8005019C", "sf2_retail_sha256": "365fe179b8b310621f0ff4545e7f48fffb59753aed056b7f1d7e523c6a4cef55",
+      "sf2_prototype_address": null,
+      "sf2_january_prototype_address": "0x8004F9E4", "sf2_january_prototype_sha256": "40fb89bd259448eabf6a10913bffe939f13d18acc0c6ad286896e6e5b74601fe",
+      "linker_symbols": {"iJoystickGobjShouldAllowTurning": "0x800520F0"},
+      "source_lead": {"repo": "zm2283145/Syphon-Filter-Decompilation", "commit": "5227ab2e52075b5c8fe5ad3819e0c304c71f8ada", "source_file": "src/recovered/upstream_named_reuse.c", "notes": "SF2 pin explicitly attributes SF1 common-result form; preserve that ancestry without equating its104B global/void API to this native164B per-object variant."},
+      "older_disc4_named_variant": {"address": "0x8004E0E8", "size": 104, "sha256": "cd22609bb90110b1369138b4e7b805b52bd0ac2a67129663f858159e93213512", "c_credit": false, "notes": "Independently inspected same map name, but per-object104B body lacks the turning test. Not the164B original template or an automatic SF1 ABI equivalence."},
+      "source_provenance": "Pinned SF2 natural C, adapted only project include and independently decoded owner input offsetDC->F4. Existing default CDK profile; no asm/constraints. Complete C verified against actual SF3, not just cross-game signature.",
+      "behavior_notes": "Owner=object+20 pointer, input=owner+F4 pointer. Deactivated if full word input+1FC is nonzero, unsigned byte+200 equals1, full word+8 equals5/7, inverse low byte of actual turning(object), or unsigned byte+14 equals1. Final byte read occurs only after the actual call; retain input pointer across call. All offsets hexadecimal. No extra null guards, generic-byte truth checks or recovered enum/bool declaration.",
+      "entry_evidence": {"unique_complete_body_all_five_builds": true, "january_mapped_size": 164, "owner_input_instruction_offset": "0x1C", "call_offsets": ["0x5C"], "all_other_january_bytes_identical": true, "no_internal_absolute_jumps": true, "retail_direct_callers": ["0x80052688", "0x80053828", "0x800563C8"], "caller_consumption": "All three actual callers in every build mask result withFF and then branch; declaration is authored observed result view."},
+      "callee_bindings": {"iJoystickGobjShouldAllowTurning": {"address": "0x800520F0", "validated_size": 248, "c_credit": true, "notes": "Existing separately C-verified full248B entry reused in all regions; no additional callee credit."}},
+      "sf3_august_address": "0x80052A3C", "sf3_august_sha256": "012079a47363a5c72804b303e30748815089507e6ddb2132be7dc87931e3dbe2",
+      "sf3_october_address": "0x800517CC", "sf3_october_sha256": "de3da657e1eae116b3696b9de7ce4f84deac95e99995e2074d3729dd8d233706",
+      "sf3_demo_ntsc_address": "0x80052138", "sf3_demo_ntsc_sha256": "e61049dd06df0c0204d3a1b0ec6dd2d987469f707a7d1acd81cda7ec9765c378",
+      "sf3_demo_pal_s_address": "0x80050F7C", "sf3_demo_pal_s_sha256": "201bb09e349757f3c6a939e05bdb34b55982d5b9fabc02863da3d9d74278f890",
+      "regional_linker_symbols": {
+        "august": {"iJoystickGobjShouldAllowTurning": "0x80053430"},
+        "october": {"iJoystickGobjShouldAllowTurning": "0x800521C0"},
+        "demo_ntsc": {"iJoystickGobjShouldAllowTurning": "0x80052B2C"},
+        "demo_pal_s": {"iJoystickGobjShouldAllowTurning": "0x80051970"}
+      }
+    },
+    {
       "name": "EGSFileOpen", "source_path": "src/recovered/file_open.c",
       "source_project": "sf2", "source_commit": "b79ddf7ab824fe018267817518e538c8f2104d15", "source_file": "src/recovered/core_round49.c",
       "address": "0x80026A9C", "size": 400, "target_sha256": "de6530797398a5ca947a1cda9bef0672874ec2c5b93fcc9b1195d0b98e5cb715",
