@@ -52,6 +52,304 @@
   },
   "functions": [
     {
+      "name": "SysCopyMsgQueue",
+      "address": "0x8002B924",
+      "size": 300,
+      "source_path": "src/recovered/sys_copy_msg_queue.c",
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "5efcf584ea4e3f6d090b15fba54fecffa7bd8e6e5d3e5366900634ea88a560b1",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gInEOLState": "0x801222FC",
+        "EGSMiscMemcpy": "0x80010750"
+      },
+      "source_project": "sf2",
+      "source_commit": "bc2543af0f66df189b3e1adecbfb350f74f403cc",
+      "sf2_source_path": "src/recovered/sys_copy_msg_queue.c",
+      "sf2_source_git_blob": "9a6e35fff33096e8ca3d01c5c38a9bef0ff3c74e",
+      "sf2_retail_address": "0x8002afa4",
+      "sf2_retail_size": 300,
+      "sf2_retail_sha256": "7cd54774d9b6bca6f8cb07286089494962c3fc5aae9ed55436c8ee634310e587",
+      "regional_linker_symbols": {
+        "august": {
+          "gInEOLState": "0x80124490",
+          "EGSMiscMemcpy": "0x80010750"
+        },
+        "october": {
+          "gInEOLState": "0x80122424",
+          "EGSMiscMemcpy": "0x80010750"
+        },
+        "demo_ntsc": {
+          "gInEOLState": "0x80122E0C",
+          "EGSMiscMemcpy": "0x80010750"
+        },
+        "demo_pal_s": {
+          "gInEOLState": "0x80120C64",
+          "EGSMiscMemcpy": "0x80010750"
+        }
+      },
+      "prototype_c_verified": true,
+      "sf3_august_address": "0x8002C544",
+      "sf3_august_sha256": "a73b488e3d296c36d78143312694627d20fe46f35316609048cb13144769d9f8",
+      "sf3_october_address": "0x8002B9F4",
+      "sf3_october_sha256": "df85dc989bdffceb4afca616cd1b02f892383bb16f5ec09a0e332bf8488874da",
+      "sf3_demo_ntsc_address": "0x8002BFC4",
+      "sf3_demo_ntsc_sha256": "a885f25ee1c75ecc3f0b161b7b1f1892b92a4403f50d6373083b0ca65f0dde12",
+      "sf3_demo_pal_s_address": "0x8002B544",
+      "sf3_demo_pal_s_sha256": "2bac1985e540806de72e0763db416ea29e616eeb08abfbafb04bf39c94e17cc2",
+      "sf2_prototype_address": "0x8002AC3C",
+      "sf2_prototype_size": 300,
+      "sf2_prototype_sha256": "def9511f23e03c26861e967cbcd4b424aa22c7779224e952432f03e34b2dacbd",
+      "sf2_january_prototype_address": "0x8002B18C",
+      "sf2_january_prototype_size": 300,
+      "sf2_january_prototype_sha256": "aaf86efbe2a2baecb74ae6e6d4f78f4ef563e48cc76d0e93f5759f9fdf6c9e43",
+      "source_provenance": "ONLY2NEWbc254SF2ownCblobsAPI/localGitblobauthenticated/read; canonicalLife88excludedbeforebinary/compiler. WHOLE8actual+2SDK10freshCEXACT: Copy3007Cfinalheader10.172285s; Change4523C5.9792498s. ExistingPSXprofiles/no newasm/constraints/volatile/barriers/filler/policychange.ALL225priorrecords/sourceUNCHANGED; nochild/helper/overlayCcredit.",
+      "behavior_notes": "SnapshotSIGNEDcountONCE; fiveprioritypasses0..4, unsignedtype/priorityhalvescursor+4/+6, stride28. Skiptype0; FULL EOLbytenonzeroexcludes9/15. EGSMiscMemcpy7WORDS28B; incrementlocalcopycountBEFOREcall, cleartypeONLYAFTER; no libc scalar/memcpy/memmove substitution. Inputcount0THENoutputcount; zero/negativecountaccessnorecords; no inventedcapacity/null/negativeguard.Frozeninitialcount survivescallee/partialoverlap/aliasheaderwrites.",
+      "minimum_view_evidence": "Header4B/biasedcursor8Bonly; observedrecordstride28NOTarray/capacity/fullmessageclaim. Onefull EOLbyteview/nooldboundaliasesall5. Externonly/NOstorage. Genuinehelper100allbytesidenticalbothnamedSDKs/all5actual; wordunits/blockread-before-store/partialoverlapREFERENCEONLY/nohelperCcredit.",
+      "entry_evidence": {
+        "complete_fixed_scalar_register_branch_words_unique_all_five": true,
+        "only_masked_address_pair": [
+          "0x8c",
+          "0x90"
+        ],
+        "genuine_copy_call_offset": "0xc0",
+        "initial_count_load_offset": "0x3C",
+        "outer_backedge_offset": "0xE8",
+        "outer_backedge_target_offset": "0x40",
+        "copy_helper_reference": {
+          "retail": {
+            "address": "0x80010750",
+            "complete_reference_bytes": 100,
+            "all_words_equal_both_originals": true,
+            "word_count": 7,
+            "bytes_copied": 28,
+            "scope": "REFERENCEonly/block-read-before-store/partialoverlap/NOhelperCcredit"
+          },
+          "august": {
+            "address": "0x80010750",
+            "complete_reference_bytes": 100,
+            "all_words_equal_both_originals": true,
+            "word_count": 7,
+            "bytes_copied": 28,
+            "scope": "REFERENCEonly/block-read-before-store/partialoverlap/NOhelperCcredit"
+          },
+          "october": {
+            "address": "0x80010750",
+            "complete_reference_bytes": 100,
+            "all_words_equal_both_originals": true,
+            "word_count": 7,
+            "bytes_copied": 28,
+            "scope": "REFERENCEonly/block-read-before-store/partialoverlap/NOhelperCcredit"
+          },
+          "demo_ntsc": {
+            "address": "0x80010750",
+            "complete_reference_bytes": 100,
+            "all_words_equal_both_originals": true,
+            "word_count": 7,
+            "bytes_copied": 28,
+            "scope": "REFERENCEonly/block-read-before-store/partialoverlap/NOhelperCcredit"
+          },
+          "demo_pal_s": {
+            "address": "0x80010750",
+            "complete_reference_bytes": 100,
+            "all_words_equal_both_originals": true,
+            "word_count": 7,
+            "bytes_copied": 28,
+            "scope": "REFERENCEonly/block-read-before-store/partialoverlap/NOhelperCcredit"
+          }
+        },
+        "first_pinned_natural_psx_C": true,
+        "old_originals_whole_C_verified": true
+      }
+    },
+    {
+      "name": "SysChangeLevel",
+      "address": "0x8002ACBC",
+      "size": 452,
+      "target_sha256": "5f642003b62bde09db076e607dd37a09295859e89c98b3ac8ba2bd29675dd8aa",
+      "source_path": "src/recovered/sys_change_level.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gContinueLevel": "0x8012236C",
+        "sf3_level_index": "0x8012E2C4",
+        "sf3_change_multiplayer": "0x80122374",
+        "sf3_level_names": "0x8010F594",
+        "sf3_change_fog_format": "0x8010BD34",
+        "sf3_change_overlay_name": "0x8010BD44",
+        "sf3_heap_origin": "0x8015E978",
+        "gLevelStartHeap": "0x80121C04",
+        "sf3_change_sound_format": "0x8010BD50",
+        "gLevelPostSoundHeap": "0x80121C10",
+        "sf3_change_clear_rectangle": "0x80121BB4",
+        "sf3_change_fog_primary": "0x80121BB0",
+        "sf3_change_fog_secondary": "0x80121BBC",
+        "ClearImage": "0x800F421C",
+        "DrawSync": "0x800F4098",
+        "sprintf": "0x800F3170",
+        "EGSFileOpenFog": "0x800268F4",
+        "SysLoadOverlay": "0x8002BE6C",
+        "EGSMemSetHeap": "0x800262EC",
+        "sf3_change_init_sound": "0x8016E60C",
+        "EGSMemGetHeap": "0x800262F8",
+        "sf3_change_clear_heap": "0x80162FCC",
+        "SysStatePush": "0x8002C6EC",
+        "SysHalt": "0x8002C888"
+      },
+      "independent_data_aliases": {
+        "gContinueLevel": [],
+        "sf3_level_index": [],
+        "sf3_change_multiplayer": [
+          [
+            "gMultiPlayerFlag",
+            [
+              "80122374"
+            ]
+          ]
+        ],
+        "sf3_level_names": [],
+        "sf3_change_fog_format": [],
+        "sf3_change_overlay_name": [],
+        "sf3_heap_origin": [
+          [
+            "sf3_heap_origin",
+            [
+              "8015E978"
+            ]
+          ]
+        ],
+        "gLevelStartHeap": [],
+        "sf3_change_sound_format": [],
+        "gLevelPostSoundHeap": [],
+        "sf3_change_clear_rectangle": [],
+        "sf3_change_fog_primary": [],
+        "sf3_change_fog_secondary": []
+      },
+      "native_closed_jumps": {
+        "0x98": "0xa8",
+        "0x188": "0x19c"
+      },
+      "native_genuine_calls": {
+        "0x54": "ClearImage",
+        "0x5c": "DrawSync",
+        "0xe4": "sprintf",
+        "0xec": "EGSFileOpenFog",
+        "0x104": "SysLoadOverlay",
+        "0x114": "EGSMemSetHeap",
+        "0x140": "sprintf",
+        "0x154": "sf3_change_init_sound",
+        "0x15c": "EGSMemGetHeap",
+        "0x170": "sf3_change_clear_heap",
+        "0x180": "SysStatePush",
+        "0x190": "SysHalt"
+      },
+      "source_project": "sf3_adaptation_from_sf2",
+      "source_commit": "bc2543af0f66df189b3e1adecbfb350f74f403cc",
+      "sf2_source_path": "src/recovered/sys_change_level.c",
+      "sf2_source_git_blob": "dac241c8563853f2333a957392df3299395f8cc5",
+      "sf2_retail_address": "0x8002a338",
+      "sf2_retail_size": 436,
+      "sf2_retail_sha256": "5589b6a18016811f52be01cd84f500a84938d5e3be0aa6e74e140db4eb266fd5",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "gContinueLevel": "0x80124500",
+          "sf3_level_index": "0x80130468",
+          "sf3_change_multiplayer": "0x80124508",
+          "sf3_level_names": "0x801116DC",
+          "sf3_change_fog_format": "0x8010DB64",
+          "sf3_change_overlay_name": "0x8010DB74",
+          "sf3_heap_origin": "0x80160BF0",
+          "gLevelStartHeap": "0x80123D90",
+          "sf3_change_sound_format": "0x8010DB80",
+          "gLevelPostSoundHeap": "0x80123D9C",
+          "sf3_change_clear_rectangle": "0x80123D40",
+          "sf3_change_fog_primary": "0x80123D3C",
+          "sf3_change_fog_secondary": "0x80123D48",
+          "ClearImage": "0x800F5EFC",
+          "DrawSync": "0x800F5D78",
+          "sprintf": "0x800F4DF0",
+          "EGSFileOpenFog": "0x800273E8",
+          "SysLoadOverlay": "0x8002CA8C",
+          "EGSMemSetHeap": "0x80026BE4",
+          "sf3_change_init_sound": "0x80171200",
+          "EGSMemGetHeap": "0x80026BF0",
+          "sf3_change_clear_heap": "0x801656E0",
+          "SysStatePush": "0x8002D350",
+          "SysHalt": "0x8002D548"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "gContinueLevel": "0x80122494",
+          "sf3_level_index": "0x8012E3EC",
+          "sf3_change_multiplayer": "0x8012249C",
+          "sf3_level_names": "0x8010F6B4",
+          "sf3_change_fog_format": "0x8010BE54",
+          "sf3_change_overlay_name": "0x8010BE64",
+          "sf3_heap_origin": "0x8015EA80",
+          "gLevelStartHeap": "0x80121D2C",
+          "sf3_change_sound_format": "0x8010BE70",
+          "gLevelPostSoundHeap": "0x80121D38",
+          "sf3_change_clear_rectangle": "0x80121CDC",
+          "sf3_change_fog_primary": "0x80121CD8",
+          "sf3_change_fog_secondary": "0x80121CE4",
+          "ClearImage": "0x800F4304",
+          "DrawSync": "0x800F4180",
+          "sprintf": "0x800F3258",
+          "EGSFileOpenFog": "0x800269B0",
+          "SysLoadOverlay": "0x8002BF3C",
+          "EGSMemSetHeap": "0x800263A8",
+          "sf3_change_init_sound": "0x8016E714",
+          "EGSMemGetHeap": "0x800263B4",
+          "sf3_change_clear_heap": "0x801630D4",
+          "SysStatePush": "0x8002C7BC",
+          "SysHalt": "0x8002C958"
+        }
+      },
+      "prototype_c_verified": false,
+      "sf3_august_address": "0x8002B8DC",
+      "sf3_august_sha256": "ccf1e616833e94371c5361fa7e83997a62368c208f6676b99b9cb7d74fcd3418",
+      "sf3_october_address": "0x8002AD8C",
+      "sf3_october_sha256": "997dc54d63910d5b4619acc5eae2ad5524da6a1e39c2d083480030f380497222",
+      "sf3_demo_ntsc_address": null,
+      "sf3_demo_pal_s_address": null,
+      "sf2_prototype_address": "0x8002A054",
+      "sf2_prototype_size": 368,
+      "sf2_prototype_sha256": "702d17b0c872159ba9b2c27d0d1060c948b19cd566e5f6d4de405076be9f041e",
+      "sf2_january_prototype_address": "0x8002A59C",
+      "sf2_january_prototype_size": 368,
+      "sf2_january_prototype_sha256": "fedfec5866250262c3c31309b45a5402e127feb04c7978144f820d15627d8c49",
+      "source_provenance": "ONLY2NEWbc254SF2ownCblobsAPI/localGitblobauthenticated/read; canonicalLife88excludedbeforebinary/compiler. WHOLE8actual+2SDK10freshCEXACT: Copy3007Cfinalheader10.172285s; Change4523C5.9792498s. ExistingPSXprofiles/no newasm/constraints/volatile/barriers/filler/policychange.ALL225priorrecords/sourceUNCHANGED; nochild/helper/overlayCcredit.",
+      "behavior_notes": "THREEfullinputs. Copyextern8B/align2rectangle; ClearImage3zero/DrawSync0 FIRST. UNSIGNEDlevel>=39=>0; fullcontinue0/SHlevel; SIGNEDlevel>=29 sets canonicalMPbyte. SignedLHlevel>=19 selectssecondaryotherwiseprimaryaddressasEXTRAthirdfog-formatarg;indexednameisFOURTHarg. SharedLH/callerargumentorderretained; secondSIGNEDLHname reloadAFTERFog/Overlay/SetHeapcalls. Soundname/opaque32reservation/fourfullcallwords; storeFULLGetHeapresultthenClearHeaprole. FULLpushing->Push12elseHalt4, ALWAYSfullcontinue=!FULLno_continue. Ignorestatuses/noextraguards.",
+      "minimum_view_evidence": "Onlyexternrectangle8/align2, twoaddress-onlySDAchar1views, incompletelevelSH/nameaddress/heapword/continueviews. Reusescanonicalsf3_heap_originuint8incompletebyNAME/ADDRESSeveryregion;MPincompletebyteviewSAMEcanonicalgMultiPlayerFlag/no secondobject.NOasset/format/filenamepayload/storage/originalcapacity/layout.32/32/80authoredstackreservationsmatchactualframe200/pointeroffsets18/38/58\u2014notprovenoriginaltypes/calleereadwriteextents.",
+      "entry_evidence": {
+        "complete452_fixed_register_scalar_branch_words_all_three": true,
+        "previous_canonical": "iSysCloseWindows56",
+        "next_canonical": "SysScriptEvent44",
+        "prologue_frame": 200,
+        "full_input_moves": [
+          "A0->S0",
+          "A1->S3",
+          "A2->S2"
+        ],
+        "unsigned_clamp": 39,
+        "signed_multiplayer_split": 29,
+        "signed_fog_context_split": 19,
+        "actual_closed_jumps": {
+          "0x98": "0xa8",
+          "0x188": "0x19c"
+        },
+        "fullword_static_address_references_all_three": [],
+        "no_direct_runtime_caller_or_overlay_mapping_claim": true,
+        "natural_source_diagnostics": "separatefolderternary448/guardfirst448;direct<19arg452ONLY3branch/contextdifferences; equivalentdirect>=19conditionalargFULL452EXACT/currentPSX/no forcedcode"
+      },
+      "original_exclusion": "WHOLEnamed368BSDKoriginalsREFERENCEONLY/notpublic452equivalence:actualPlaySong/noClearImage-or-DrawSync/twoinputvsnativethree.Peer436has43/23/no extrafogcontextarg, NOT452unchanged. Actualdemos384haveClearImageprefix/FIXEDlevel7/ignorefirstinput/no release39/29/19logic; addressesNULL/notabsent/noCFallback.",
+      "external_only_bindings": "Genuineall3SoundInit/ClearHeapJALoperandsoutside-mainpairedrolesONLY/no recoveredruntimeoverlayimage/filemapping/calleeC. ClearImage/DrawSync/Fog/Overlay/sprintf remainexternalSDKroles;oldcanonicalheap/Push/HaltcreditUNCHANGED/no inferenceofnewcanonicalregionalcalleeCwhereitsoldmetadataaddressNULL."
+    },
+    {
       "name": "ParticleInitDirectionZero",
       "address": "0x8006FA78",
       "size": 40,

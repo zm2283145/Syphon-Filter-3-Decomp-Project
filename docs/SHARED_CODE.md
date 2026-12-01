@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **225 exact C functions, 22,940 code bytes**:
-20 source adaptations from SF1, 139 from SF2, and 66 independently reconstructed
+The SF3 retail build now has **227 exact C functions, 23,692 code bytes**:
+20 source adaptations from SF1, 141 from SF2, and 66 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -726,8 +726,51 @@ This does not establish a runtime overlay load address or add caller C credit.
 | `iSysFinallyPause` (adapted) | `0x8002B698` | `0x8002B2E4` (164-byte reference) | `0x8002C0D4` | 240 |
 | `iSysCloseWindows` | `0x8002A300` | `0x8002A01C` | `0x8002AC84` | 56 |
 | `SysScriptEvent` | `0x8002A4EC` | `0x8002A1C4` | `0x8002AE80` | 44 |
-| **SF2-sourced subtotal** | | | | **16,676** |
-| **Subtotal from sibling C** | | | | **18,040** |
+| `SysCopyMsgQueue` | `0x8002AFA4` | `0x8002AC3C` | `0x8002B924` | 300 |
+| `SysChangeLevel` (adapted) | `0x8002A338` (436B) | `0x8002A054` (368-byte reference) | `0x8002ACBC` | 452 |
+| **SF2-sourced subtotal** | | | | **17,428** |
+| **Subtotal from sibling C** | | | | **18,792** |
+
+SF2 pin `bc2543af0f66df189b3e1adecbfb350f74f403cc` supplies the two new
+system bodies above. The complete 300-byte queue module independently matches
+all five actual SF3 builds and both whole named originals in its first natural
+PSX form. Its signed input count is captured once, even if the copy helper
+aliases or modifies the input header. Five priority passes preserve unsigned
+halfword filtering, the end-of-level byte's exclusions of 9/15, increment
+before the call, and type clearing afterward. Input count is cleared before
+publishing output count. Only four-byte header and eight-byte biased-cursor
+views are declared; the 28-byte stride is not an array-capacity claim.
+
+The genuine copy helper takes **seven words**, not seven bytes. All five
+actual 100-byte helper bodies independently equal both complete SDK references;
+their block-read/store order and partial-overlap behavior are retained by
+calling the helper, not replacing it with libc or a scalar loop. This is
+reference evidence, not additional helper C credit.
+
+SF3's **452-byte** level change instead adapts SF2's 436-byte source. The
+whole natural PSX C independently matches retail, August and October. It
+copies an eight-byte, alignment-two rectangle and clears/synchronizes the
+screen before unsigned level clamp39 and signed multiplayer split29.
+A signed halfword reload selects one of two address-only fog contexts at
+split19; this is an extra formatting argument before the indexed level name.
+The sound name reloads the level after the preceding external calls.
+All three full input words, Push12/Halt4 choice and unconditional final
+`continue = !no_continue` are preserved.
+
+The overlay destination reuses the existing heap-origin view by name.
+The incomplete multiplayer-byte view aliases the canonical byte, not a second
+object. The two fog-context views observe only their addresses, with one-byte
+SDA declarations; no string payload, original capacity or allocation is added.
+Natural 32/32/80-byte stack reservations match the observed 200-byte frame
+and argument offsets, not proven original local types or callee read lengths.
+Sound-init and heap-clear calls remain genuine paired JAL roles: their operands
+do not establish runtime overlay files, loaded images or callee C.
+
+The old 368-byte originals remain **reference-only**, with PlaySong but no
+ClearImage/DrawSync prefix; they are not equated to this source. Both actual
+384-byte demos instead force level7 and ignore the first input, so their
+addresses are null for the release C. No regional fallback, whole-image absence,
+extra SDK credit or previously credited source/metadata change is implied.
 
 SF2 pin `6ef5000ed2af227d414bf4fd296754abbacd15b3` supplies the two new
 system-wrapper bodies. Both complete modules independently match all five
@@ -1140,7 +1183,7 @@ the SF3 code returns the matching node address.
 | `EGSDisplayRequestAnimateHMD` | `0x8001A0C0` | `0x8001AAA8` | 124 |
 | `ParticleInitDirectionZero` | `0x8006A66C` | `0x8006FA78` | 40 |
 | **SF3 map-guided/native subtotal** | | | **4,900** |
-| **Grand total** | | | **22,940** |
+| **Grand total** | | | **23,692** |
 
 The **own reconstruction** DirectionZero40 independently matches all five
 actual SF3 bodies and both complete named originals with its first natural
@@ -1469,7 +1512,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 225 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 227 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -1504,7 +1547,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 22,940 exact bytes, 22,888 lie in the main code scope
+module ownership. Of the 23,692 exact bytes, 23,640 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

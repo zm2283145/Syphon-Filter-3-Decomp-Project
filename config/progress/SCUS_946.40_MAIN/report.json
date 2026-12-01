@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.2234485,
+    "fuzzy_match_percent": 2.2965012,
     "total_code": "1029392",
-    "matched_code": "22888",
-    "matched_code_percent": 2.2234485,
+    "matched_code": "23640",
+    "matched_code_percent": 2.2965012,
     "matched_data_percent": 100.0,
     "total_functions": 1956,
-    "matched_functions": 224,
-    "matched_functions_percent": 11.451942,
+    "matched_functions": 226,
+    "matched_functions_percent": 11.554192,
     "complete_data_percent": 100.0,
-    "total_units": 339
+    "total_units": 341
   },
   "units": [
     {
@@ -5049,11 +5049,16 @@
       }
     },
     {
-      "name": "core/unrecovered_8002ACBC",
+      "name": "core/SysChangeLevel",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "452",
+        "matched_code": "452",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -5061,20 +5066,22 @@
         {
           "name": ".text",
           "size": "452",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_8002ACBC",
+          "name": "SysChangeLevel",
           "size": "452",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/unrecovered/README.md"
+        "source_path": "src/recovered/sys_change_level.c"
       }
     },
     {
@@ -5116,16 +5123,16 @@
     {
       "name": "core/unrecovered_8002AEAC",
       "measures": {
-        "total_code": "3644",
+        "total_code": "2680",
         "matched_data_percent": 100.0,
-        "total_functions": 6,
+        "total_functions": 3,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "3644",
+          "size": "2680",
           "metadata": {}
         }
       ],
@@ -5147,24 +5154,77 @@
           "size": "796",
           "metadata": {},
           "address": "1884"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md"
+      }
+    },
+    {
+      "name": "core/SysCopyMsgQueue",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "300",
+        "matched_code": "300",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_8002B924",
+          "name": ".text",
           "size": "300",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SysCopyMsgQueue",
+          "size": "300",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "2680"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/sys_copy_msg_queue.c"
+      }
+    },
+    {
+      "name": "core/unrecovered_8002BA50",
+      "measures": {
+        "total_code": "664",
+        "matched_data_percent": 100.0,
+        "total_functions": 2,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "664",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_8002BA50",
           "size": "464",
           "metadata": {},
-          "address": "2980"
+          "address": "0"
         },
         {
           "name": "sub_8002BC20",
           "size": "200",
           "metadata": {},
-          "address": "3444"
+          "address": "464"
         }
       ],
       "metadata": {

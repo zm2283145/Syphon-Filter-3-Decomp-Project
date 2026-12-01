@@ -541,6 +541,37 @@ typedef struct SfSystemMessageView {
 } SfSystemMessageView;
 void SysScriptEvent(const SfSystemMessageView *message);
 void ScriptEvent(uint32_t first, uint32_t second);
+typedef struct SfSystemMessageQueueView {
+    int32_t count;
+} SfSystemMessageQueueView;
+typedef struct SfSystemMessageCursorView {
+    uint8_t unknown_00[4];
+    uint16_t type, priority;
+} SfSystemMessageCursorView;
+void SysCopyMsgQueue(uint8_t *input, uint8_t *output);
+extern uint8_t gInEOLState;
+void EGSMiscMemcpy(void *destination, const void *source, uint32_t words);
+typedef struct SfRectangleView {
+    int16_t x, y, width, height;
+} SfRectangleView;
+void SysChangeLevel(int32_t level, uint32_t no_continue, uint32_t pushing);
+extern const SfRectangleView sf3_change_clear_rectangle;
+extern uint32_t gContinueLevel[];
+extern int16_t sf3_level_index[];
+extern const SfAddress sf3_level_names[];
+extern SfAddress gLevelStartHeap[], gLevelPostSoundHeap[];
+extern uint8_t sf3_heap_origin[];
+/* This incomplete address view reuses the canonical multiplayer byte. */
+extern uint8_t sf3_change_multiplayer[];
+extern const char sf3_change_fog_primary, sf3_change_fog_secondary;
+extern const char sf3_change_fog_format[], sf3_change_sound_format[];
+extern const char sf3_change_overlay_name[];
+void ClearImage(const SfRectangleView *rectangle, uint32_t red,
+                uint32_t green, uint32_t blue);
+void EGSFileOpenFog(const char *name);
+void sf3_change_init_sound(const char *name, uint32_t second,
+                           uint8_t *opaque, uint32_t fourth);
+void sf3_change_clear_heap(SfAddress heap);
 void TextInitialize(uint32_t value);
 extern const SfOffset4 sf3_text_camera_defaults;
 extern uint8_t sf3_text_camera_parameter;
