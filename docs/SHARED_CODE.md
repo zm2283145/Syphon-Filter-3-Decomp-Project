@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **119 exact shared functions, 9,668 code bytes**:
-fifteen source adaptations from SF1, sixty-two from SF2, and forty-two new C reconstructions
+The SF3 retail build now has **121 exact shared functions, 9,716 code bytes**:
+fifteen source adaptations from SF1, sixty-two from SF2, and forty-four new C reconstructions
 guided by the SF2 prototype map. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -304,12 +304,14 @@ store order, and distinct sentinel materializations remain unchanged.
 | **SF2-sourced subtotal** | | | | **5,536** |
 | **Subtotal from sibling C** | | | | **6,484** |
 
-The SF2 prototype map names forty-two further routines. Thirty-nine have
+The SF2 prototype map names forty-four further routines. Thirty-nine have
 complete instruction sequences shared with all five supplied SF3 builds;
 `EGSDisplayBuildLineF` and `EGSDisplayBuildTile1` instead have the additional
 SF3 first-word clear. `iTextGetWindowOffsets` matches four SF3 builds but has
-no full exact hit in the PAL-S demo. Their C was reconstructed in this project
-and compiled byte for byte against SF3 retail.
+no full exact hit in the PAL-S demo. `SYSGameInit` additionally clears one
+absolute word in SF3, and `GameSysTableHook` needs actual per-build data
+bindings. Their C was reconstructed in this project and compiled byte for
+byte against SF3 retail.
 `EGSListFind` also appears in SF1 retail, but its SF1 version returns a Boolean;
 the SF3 code returns the matching node address.
 
@@ -357,8 +359,24 @@ the SF3 code returns the matching node address.
 | `snd_UnmuteMIDIChannel` | `0x800F6F24` | `0x8010097C` | 28 |
 | `EGSDisplaySetCollideXZ` | `0x80017794` | `0x80017C50` | 16 |
 | `EGSDisplaySetCollideY` | `0x800177A4` | `0x80017C60` | 12 |
-| **SF3 map-guided subtotal** | | | **3,184** |
-| **Grand total** | | | **9,668** |
+| `SYSGameInit` (adapted) | `0x8002C4B8` | `0x8002D288` | 24 |
+| `GameSysTableHook` | `0x8002C4E4` | `0x8002D2BC` | 24 |
+| **SF3 map-guided subtotal** | | | **3,232** |
+| **Grand total** | | | **9,716** |
+
+`SYSGameInit` is a full 24-byte SF3 entry, rather than the named SF2
+prototype's 16 bytes. The startup call at `0x8002B078` targets its first
+halfword clear. The two adjacent GP-relative halfwords correspond to the
+prototype's `gMoveRequestCount` and `gPrevMoveRequestCount`; SF3 then clears
+an additional absolute word at `0x80121F84`. The C's two-halfword array and
+anonymous word-storage labels are bounded authored views, not original
+declarations. Pinned PSX compilation, real GP bindings and empty memory
+barriers reproduce the store order and return delay slot.
+`GameSysTableHook`, called at `0x8002B0DC`, stores the address of the
+map-named `gameSysTable` into an observed anonymous slot. The table remains
+external data, not a reconstructed asset or type. Both functions compile
+exactly in all five builds with independently decoded addresses; their
+regional bytes are not identical.
 
 The flashlight frame helper normalizes its byte flag and writes observed
 words at offsets 4 and 8. The camera getter reads offset `0xdc`, while the
@@ -408,8 +426,9 @@ those five SF3 executables. `iTextGetWindowOffsets` has no full exact PAL-S demo
 `EGSDisplayDeleteMovie` has an exact NTSC demo hit but no full exact hit in the
 August prototype, October prototype, or PAL-S demo. These absent matches are
 recorded as null addresses rather than inferred matches.
-`EGSDisplayBuildPoly4FTrans` and `GameSysIsTime` are separately verified with
-their documented code and data relocations. Code and data addresses differ
+`EGSDisplayBuildPoly4FTrans`, `GameSysIsTime`, `SYSGameInit`, and
+`GameSysTableHook` are separately verified with their documented code,
+absolute-data, and GP-relative relocations. Code and data addresses differ
 by build and should never be mixed.
 The three movement routines copy four-word blocks and update observed fields
 through byte offset `0x7c`. These accesses bound the current structure view;
@@ -447,7 +466,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 119 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 121 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -467,7 +486,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 9,668 exact bytes, 9,616 lie in the main code scope
+module ownership. Of the 9,716 exact bytes, 9,664 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

@@ -52,6 +52,87 @@
   },
   "functions": [
     {
+      "name": "SYSGameInit",
+      "source_path": "src/recovered/sys_game_init.c",
+      "source_project": "sf3_reconstruction_from_sf2_map",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": ["-G8", "--dont-force-G0"],
+      "address": "0x8002D288",
+      "size": 24,
+      "target_sha256": "16eb9e021cb8d76f6b86566a961adea5020fc29432b60234aed0986633d3c262",
+      "sf2_prototype_address": "0x8002C4B8",
+      "sf2_prototype_interval_size": 16,
+      "sf2_january_prototype_address": "0x8002CA54",
+      "sf2_january_prototype_interval_size": 16,
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "sf3_move_request_counts": "0x80121BF0",
+        "sf3_game_init_word": "0x80121F84"
+      },
+      "data_provenance": "Both SF2 maps name adjacent halfwords gMoveRequestCount/gPrevMoveRequestCount. The C uses an authored two-halfword view, not a proven original array. SF3 additionally clears an unnamed absolute word; its storage label and incomplete-array view are authored.",
+      "behavior_notes": "Clear both observed GP-relative halfwords, then the additional absolute word. Nonemitting memory barriers retain store ordering and the empty return delay slot. Use the complete 24-byte entry, not its 16-byte suffix.",
+      "entry_evidence": {
+        "unique_full_body_in_all_five_builds": true,
+        "retail_direct_callers": ["0x8002B078"],
+        "following_verified_function": "GameSysIsTime"
+      },
+      "sf3_august_address": "0x8002DFAC",
+      "sf3_august_sha256": "785907f4ee9232fa66fd873f4161ddcebc7101a4ae82b549d65f1d6066da2c33",
+      "sf3_october_address": "0x8002D358",
+      "sf3_october_sha256": "77ffaa7f284d1a9cf9a130f0ad9800c19377f5c387208ec27a6f72f06d5247e7",
+      "sf3_demo_ntsc_address": "0x8002DA14",
+      "sf3_demo_ntsc_sha256": "a96172d111793b96b1bd56f2f286dc053b18d0171a6e7e72eae25f57ffa943b1",
+      "sf3_demo_pal_s_address": "0x8002CE90",
+      "sf3_demo_pal_s_sha256": "505b36b43ff5981017b669fd90d9700f81f8cf5f5551521a472a0f70ca2536e0",
+      "regional_relocation": {
+        "kind": "MIPS_GPREL16_and_HI16_LO16",
+        "instruction_offsets": ["0x0", "0x4", "0x8", "0xc"]
+      },
+      "regional_linker_symbols": {
+        "august": {"_gp": "0x80123A80", "sf3_move_request_counts": "0x80123D7C", "sf3_game_init_word": "0x80124118"},
+        "october": {"_gp": "0x80121A58", "sf3_move_request_counts": "0x80121D18", "sf3_game_init_word": "0x801220AC"},
+        "demo_ntsc": {"_gp": "0x801223F0", "sf3_move_request_counts": "0x801226F8", "sf3_game_init_word": "0x80122A94"},
+        "demo_pal_s": {"_gp": "0x801202A0", "sf3_move_request_counts": "0x80120574", "sf3_game_init_word": "0x80120908"}
+      }
+    },
+    {
+      "name": "GameSysTableHook",
+      "source_path": "src/recovered/game_sys_table_hook.c",
+      "source_project": "sf3_reconstruction_from_sf2_map",
+      "address": "0x8002D2BC",
+      "size": 24,
+      "target_sha256": "97050bf4290506a1f035735da111bb7eb3f4e554a1df25374b7fa340c7fa894d",
+      "sf2_prototype_address": "0x8002C4E4",
+      "sf2_january_prototype_address": "0x8002CA80",
+      "linker_symbols": {"gameSysTable": "0x8010F354", "sf3_game_sys_table_slot": "0x8012E2C8"},
+      "data_provenance": "Both SF2 maps name gameSysTable at the loaded source address. The SF3 table and destination slot are independently decoded from its full routine; the slot label is authored. The opaque external table has no reconstructed data/type credit.",
+      "behavior_notes": "Store the actual table address into the observed slot; a nonemitting final memory barrier preserves the store before the return and empty delay slot. Actual startup ignores the return register.",
+      "entry_evidence": {
+        "unique_full_body_in_all_five_builds": true,
+        "retail_direct_callers": ["0x8002B0DC"],
+        "preceding_verified_function": "GameSysIsTime",
+        "following_mapped_function": "GameSysUpdate"
+      },
+      "sf3_august_address": "0x8002DFE0",
+      "sf3_august_sha256": "d95a3a8c940ac12208de7592f2c3a04417e711623998bd0c55df6a7054408395",
+      "sf3_october_address": "0x8002D38C",
+      "sf3_october_sha256": "87ae1e23ee88963aeb1c3e806e0b76b5c8400200a3c95c461d6fb86e2e0116e5",
+      "sf3_demo_ntsc_address": "0x8002DA48",
+      "sf3_demo_ntsc_sha256": "e2ba1ce892a8ddf93a56222db0a6af129cdea7b2b17f5c4a8c26e414e87448f5",
+      "sf3_demo_pal_s_address": "0x8002CEC4",
+      "sf3_demo_pal_s_sha256": "5d86c08f614b58c83232d6cd4beb368a0cdbefc33cf0515a538fde55c175869c",
+      "regional_relocation": {
+        "kind": "MIPS_HI16_LO16",
+        "instruction_offsets": ["0x0", "0x4", "0x8", "0xc"]
+      },
+      "regional_linker_symbols": {
+        "august": {"gameSysTable": "0x8011149C", "sf3_game_sys_table_slot": "0x8013046C"},
+        "october": {"gameSysTable": "0x8010F474", "sf3_game_sys_table_slot": "0x8012E3F0"},
+        "demo_ntsc": {"gameSysTable": "0x8010FE10", "sf3_game_sys_table_slot": "0x8012ED28"},
+        "demo_pal_s": {"gameSysTable": "0x8010DCC0", "sf3_game_sys_table_slot": "0x8012CC30"}
+      }
+    },
+    {
       "name": "PhysicsGobjDampenRotation",
       "source_path": "src/recovered/physics_dampen_rotation.c",
       "source_project": "sf2",
