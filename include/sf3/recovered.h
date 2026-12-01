@@ -43,6 +43,7 @@ void iTextAnimateStringOff(uint8_t *node);
 void iTextGetWindowOffsets(const uint8_t *window, uint16_t *x,
                            uint16_t *y);
 int32_t GTEMath_VectorNormal(const uint32_t *input, uint32_t *output);
+int32_t EGSMathFIXMul(int32_t left, int32_t right);
 uint32_t *TransMatrix(uint32_t *matrix, const uint32_t *translation);
 uint8_t *TransposeMatrix(const uint8_t *source, uint8_t *output);
 int32_t NPCDeltaToPathPoint(const uint8_t *path, const uint8_t *object,
@@ -73,6 +74,11 @@ uint8_t *iGameCameraFindFixedCamListEntry(const uint8_t *camera, uint32_t mode,
                                           const uint8_t *frame, SfAddress wanted);
 void GameCameraRequestCut(uint8_t *camera);
 void GameCameraSetCollision(uint8_t *camera, uint8_t collision);
+void PhysicsGobjDampenRotation(const uint8_t *object, uint32_t coefficient);
+uint32_t iInterpColor(uint32_t from_color, uint32_t to_color,
+                      int32_t duration, int32_t phase);
+void iUseUpdateStringData(uint8_t *data, int32_t index);
+void iPickupUpdateData(uint8_t *data, int32_t index);
 int32_t snd_RegisterXABlockWithLoc(uint8_t *state, SfAddress block);
 uint8_t *CdIntToPos(int32_t sector, uint8_t *position);
 int32_t CdPosToInt(const uint8_t *position);

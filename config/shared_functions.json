@@ -52,6 +52,99 @@
   },
   "functions": [
     {
+      "name": "PhysicsGobjDampenRotation",
+      "source_path": "src/recovered/physics_dampen_rotation.c",
+      "source_project": "sf2",
+      "source_commit": "6e6ae29fec24161a90624b78fa502788a1f8d711",
+      "address": "0x8003A9C8",
+      "size": 240,
+      "target_sha256": "7b8e72773622ca83ff2214196b0750df902a6d51540c64bd1f911b52dd9abbdc",
+      "sf2_retail_address": "0x80039B24",
+      "sf2_prototype_address": "0x8003955C",
+      "sf2_january_prototype_address": "0x80039C54",
+      "linker_symbols": {"EGSMathFIXMul": "0x80010654"},
+      "callee_evidence": {
+        "address_in_all_five_builds": "0x80010654",
+        "size": 68,
+        "target_sha256": "e3e08755e0d607774e70f3b91d05fb5970999f033185da0a62ccce722239d5ca",
+        "notes": "Both complete named SF2 intervals equal the actual SF3 callee. Signed product division by4096 rounds toward zero. External binding only; no reconstructed callee C is counted."
+      },
+      "behavior_notes": "Six observed object+0x0c pointer loads; sums owner+e0/f0,e4/f4,e8/f8 wrap to32 bits, three actual math calls, then modular additions at f0/f4/f8. Volatile views preserve observed loads without claiming original volatile declarations.",
+      "entry_evidence": {
+        "unique_full_body_in_all_five_builds": true,
+        "retail_direct_callers": ["0x80094344"],
+        "retail_math_calls": ["0x8003AA2C", "0x8003AA3C", "0x8003AA4C"]
+      },
+      "sf3_august_address": "0x8003B7CC",
+      "sf3_october_address": "0x8003AA98",
+      "sf3_demo_ntsc_address": "0x8003B0C0",
+      "sf3_demo_pal_s_address": "0x8003A454"
+    },
+    {
+      "name": "iInterpColor",
+      "source_path": "src/recovered/interp_color.c",
+      "source_project": "sf2",
+      "source_commit": "6e6ae29fec24161a90624b78fa502788a1f8d711",
+      "address": "0x80058C10",
+      "size": 216,
+      "target_sha256": "9d00f91659fdb0b00a040333682f253b3d1c2a676a4ac862dff87fb3e15b5bf7",
+      "sf2_retail_address": "0x800576A8",
+      "sf2_prototype_address": "0x80055168",
+      "sf2_january_prototype_address": "0x80056F3C",
+      "assembler_flags": ["--expand-div"],
+      "behavior_notes": "Retains reflected phase, signed division, widened products truncated to signed low words, the unchanged fourth color byte and signed32 stack-address loop comparison; empty tied-output constraints emit no instructions.",
+      "entry_evidence": {
+        "unique_full_body_in_all_five_builds": true,
+        "retail_direct_callers": ["0x80059B9C", "0x80059BBC", "0x80059C00", "0x8005F734", "0x80060F78", "0x80060F98", "0x80060FB8", "0x800618E4", "0x80061904", "0x80061924"]
+      },
+      "sf3_august_address": "0x80059F50",
+      "sf3_october_address": "0x80058CE0",
+      "sf3_demo_ntsc_address": "0x8005964C",
+      "sf3_demo_pal_s_address": "0x80058490"
+    },
+    {
+      "name": "iUseUpdateStringData",
+      "source_path": "src/recovered/use_update_string_data.c",
+      "source_project": "sf2",
+      "source_commit": "6e6ae29fec24161a90624b78fa502788a1f8d711",
+      "address": "0x800AD068",
+      "size": 156,
+      "target_sha256": "10a2d8aea84f2a726cf6772ce563892feaf8bd6870fa2161cb9d64c407f9b37a",
+      "sf2_retail_address": "0x800AA4F8",
+      "sf2_prototype_address": "0x800A520C",
+      "sf2_january_prototype_address": "0x800A8714",
+      "behavior_notes": "Decrement first and use NEW count for loop/tail: word+4, halfwords+54/+24; writes -1 sentinels. Nonemitting constraints preserve distinct word/halfword sentinel materializations.",
+      "entry_evidence": {
+        "unique_full_body_in_all_five_builds": true,
+        "retail_direct_callers": ["0x800AD8D0"]
+      },
+      "sf3_august_address": "0x800AE838",
+      "sf3_october_address": "0x800AD150",
+      "sf3_demo_ntsc_address": "0x800ADD74",
+      "sf3_demo_pal_s_address": "0x800AC524"
+    },
+    {
+      "name": "iPickupUpdateData",
+      "source_path": "src/recovered/pickup_update_data.c",
+      "source_project": "sf2",
+      "source_commit": "6e6ae29fec24161a90624b78fa502788a1f8d711",
+      "address": "0x800AEBA0",
+      "size": 168,
+      "target_sha256": "317de3a2626d7f058dba653ecd4b252a59ed70e4da1f6c9bcbd6f6bcf382b23e",
+      "sf2_retail_address": "0x800AC048",
+      "sf2_prototype_address": "0x800A6CFC",
+      "sf2_january_prototype_address": "0x800AA2E0",
+      "behavior_notes": "Store decremented count but retain OLD count for loop/tail, intentionally copying its sentinel. Fields are halfword+4, bytes+36/+2c, halfword+18 and byte+40; tail writes -1/zeros.",
+      "entry_evidence": {
+        "unique_full_body_in_all_five_builds": true,
+        "retail_direct_callers": ["0x800AD96C", "0x800AF164"]
+      },
+      "sf3_august_address": "0x800B0404",
+      "sf3_october_address": "0x800AEC88",
+      "sf3_demo_ntsc_address": "0x800AF940",
+      "sf3_demo_pal_s_address": "0x800AE05C"
+    },
+    {
       "name": "EGSDisplayGetPointSector",
       "source_path": "src/recovered/display_point_sector.c",
       "source_project": "sf1",
