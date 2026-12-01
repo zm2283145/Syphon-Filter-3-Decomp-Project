@@ -442,6 +442,9 @@ void ShadowCalculateProjectionMatrixTranslation(const uint8_t *shadow,
 int32_t GameSysFuzzyDistPt2Pt(const int32_t *left, const int32_t *right);
 int32_t GetFuzzyDistancePoint2Point(const int32_t *left,
                                     const int32_t *right);
+int32_t InterfaceSetRadarWorldRadius(int32_t radius);
+/* Minimum four-byte linked view; the full storage declaration is unknown. */
+extern int16_t sf3_radar_scale[];
 void iPlaceString(SfTextStringView *string);
 void iMoveString(SfTextStringView *string, int32_t x, int32_t y);
 void iMaybeTextUpdate(void);

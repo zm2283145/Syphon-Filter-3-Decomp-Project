@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **199 exact C functions, 20,440 code bytes**:
-17 source adaptations from SF1, 123 from SF2, and 59 independently reconstructed
+The SF3 retail build now has **200 exact C functions, 20,572 code bytes**:
+18 source adaptations from SF1, 123 from SF2, and 59 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -63,6 +63,21 @@ reproduced 36-byte signature has no full relocated-body hit in the supplied
 SF3 builds or either named SF2 prototype. This is not a claim that every
 possible compiler/layout variant is absent.
 
+SF1 commit `969baeb2b1c8b845e5b9fc9738676b22a39a2550` supplies the corrected
+`InterfaceSetRadarWorldRadius` algorithm, not its old constant-return draft.
+SF3's complete body is 132 bytes rather than SF1's 124: it writes two adjacent
+absolute halfwords instead of separate SDA views. Both full named SF2 originals
+independently contain this 132-byte form. The adapted C compiles exactly in
+all five actual SF3 builds. It wraps the input shift by five, performs signed
+`98304 / divisor` and `-81920 / divisor`, writes both low halfwords only after
+both divisions, and returns the full second quotient. The existing DIV
+expansion retains the native BREAK guards, including wrapped-zero divisors.
+`sf3_radar_scale[]` is only a minimum four-byte linked view, not an original
+array declaration, allocation, or storage-extent claim. Retail's verified main
+caller at `0x8005AA3C` passes 20; other JAL-shaped words outside the main-code
+scope are not claimed as runtime callers. The same SF1 pin's `EGSDisplayGetHA`
+already matches the existing 68-byte SF3 reconstruction and is not counted again.
+
 | Name | SF1 retail | SF2 mapped prototype | SF3 retail | Exact bytes |
 | --- | --- | --- | --- | ---: |
 | `EGSAnimGetBox` | `0x800D8E60` | `0x80017E4C` | `0x80018284` | 80 |
@@ -82,7 +97,8 @@ possible compiler/layout variant is absent.
 | `EGSDisplayGetPointSector` (adapted) | `0x800CCCD4` (lead) | `0x80016C1C` | `0x80017108` | 208 |
 | `EGSMemAvail` (adapted) | `0x800DE3FC` | `0x80025534` | `0x80026264` | 16 |
 | `UnpauseTerrainStream` (adapted) | `0x80082EC0` | `0x8009F95C` | `0x800A74BC` | 20 |
-| **SF1-sourced subtotal** | | | | **984** |
+| `InterfaceSetRadarWorldRadius` (adapted) | `0x8003B2A4` (124-byte lead) | `0x800558B8` | `0x8005934C` | 132 |
+| **SF1-sourced subtotal** | | | | **1,116** |
 
 The later [SF2 decomp](https://github.com/zm2283145/Syphon-Filter-2-Decomp-Project)
 at commit `d377b6e7d5f9dccf1d8b7ed3ddf393fc252d6b50` has seventeen exact
@@ -655,7 +671,7 @@ This does not establish a runtime overlay load address or add caller C credit.
 | `TextSetWindowColor` | `0x800A5F90` | `0x800A0D48` | `0x800A8B48` | 68 |
 | `TextSetWindowBackground` (adapted) | `0x800A5FD4` (152B) | `0x800A0D8C` (152B) | `0x800A8B8C` | 168 |
 | **SF2-sourced subtotal** | | | | **14,936** |
-| **Subtotal from sibling C** | | | | **15,920** |
+| **Subtotal from sibling C** | | | | **16,052** |
 
 Pinned SF2 `08cc3db0da24b515cc833f8642e12badba22a5f4` supplies
 the new window family. Seven semantic bodies retain their ordinary
@@ -915,7 +931,7 @@ the SF3 code returns the matching node address.
 | `sf3_hog_close` (authored name) | not in either MAP | `0x80027644` | 108 |
 | `SysIsPaused` | `0x8002B93C` | `0x8002C7BC` | 48 |
 | **SF3 map-guided/native subtotal** | | | **4,520** |
-| **Grand total** | | | **20,440** |
+| **Grand total** | | | **20,572** |
 
 The new SysIsPaused48 dependency is **own C**, not another sibling source
 transfer. Its first natural PSX form matches all five actual SF3 builds
@@ -1178,7 +1194,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 199 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 200 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -1213,7 +1229,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 20,440 exact bytes, 20,388 lie in the main code scope
+module ownership. Of the 20,572 exact bytes, 20,520 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

@@ -52,6 +52,74 @@
   },
   "functions": [
     {
+      "address": "0x8005934C",
+      "size": 132,
+      "target_sha256": "56343ba4f38474d601780116ccf4f3d49f3d7bcad4a17028814ed84a1c8f9a1d",
+      "linker_symbols": {
+        "sf3_radar_scale": "0x80117474"
+      },
+      "name": "InterfaceSetRadarWorldRadius",
+      "source_path": "src/recovered/radar_world_radius.c",
+      "source_project": "sf1",
+      "source_commit": "969baeb2b1c8b845e5b9fc9738676b22a39a2550",
+      "sf1_source_path": "src/recovered/upstream_named_reuse.c",
+      "sf1_source_git_blob": "cd8bb8ee187555e0468ff8088a2fd5ae1c6084ef",
+      "sf1_upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "sf1_retail_address": "0x8003B2A4",
+      "sf1_prototype_address": "0x8003B9B4",
+      "sf1_retail_size": 124,
+      "sf1_prototype_size": 124,
+      "sf1_retail_sha256": "09368e87862b68cc3c1d8c728b3460b8e1ae79ef5dee0758aa662cf6129e192a",
+      "sf1_prototype_sha256": "6810a11a55b65a0271dcd2967294dc93acd1eef84130d86eefe4ff44bb4a9e1a",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "sf2_prototype_address": "0x800558B8",
+      "sf2_prototype_size": 132,
+      "sf2_prototype_sha256": "f68a367ace131f6e1d7c09831848852b7066f55d559513693fc7948587c8686b",
+      "sf2_january_prototype_address": "0x8005768C",
+      "sf2_january_prototype_size": 132,
+      "sf2_january_prototype_sha256": "a48845fd4a78dfa43b4db29f992442edc890cf05736c8dbe3550108356128197",
+      "regional_linker_symbols": {
+        "august": {
+          "sf3_radar_scale": "0x801195BC"
+        },
+        "october": {
+          "sf3_radar_scale": "0x80117594"
+        },
+        "demo_ntsc": {
+          "sf3_radar_scale": "0x80117F30"
+        },
+        "demo_pal_s": {
+          "sf3_radar_scale": "0x80115DE0"
+        }
+      },
+      "sf3_august_address": "0x8005A68C",
+      "sf3_august_sha256": "eed12f1521d16fd36032b81d1f347d658de94cbc968a83c4b3f4d2a5394bab67",
+      "sf3_october_address": "0x8005941C",
+      "sf3_october_sha256": "8b55aa40483c3a55c43b4be7110cd3bcfa2e96873279574eeb1027b80686c2a6",
+      "sf3_demo_ntsc_address": "0x80059D88",
+      "sf3_demo_ntsc_sha256": "d2902ef87af8ade09c3dab41d2834c20526a678d7f005e4bf5184631efc9f9cc",
+      "sf3_demo_pal_s_address": "0x80058BCC",
+      "sf3_demo_pal_s_sha256": "1362aa5d5dc00b67be1687624ded82ea3aad2b52cf021f2a904142acc9f2db02",
+      "source_provenance": "New pinned SF1 source/API-Git blob authenticated. Corrected two-division body adapted to independently decoded SF3 absolute adjacent halfword stores instead of separate2B SDA views. SF1 exact124 is NOT a relocated132 claim: calibrated124GPshape has0hitsall5, BOTH named original132 intervals independently bounded/decoded, and first natural PSX incomplete-array C matchesall5actualSF3 plusbothfullnamedoriginals. No asm/constraints/dummy storage, new runtime allocation, original variable/type/declaration or embedded-overlay caller claim.",
+      "behavior_notes": "Signed32(uint32(radius)<<5) divisor preserves wrapping. Signed98304/divisor then-81920/divisor; BOTH lowhalfword writes AFTER BOTH DIV; return fullsigned second quotient, not constant/truncated return. Native expanded BREAK7/6 paths retained, no zero fallback. Actual min4B nonallocated incomplete16bit linked view at retail80117474/76; original size/type/owner unknown.",
+      "entry_evidence": {
+        "complete_unique_full_intervals_in_all_five_actual_builds": true,
+        "actual_previous_function_jr_ra_and_delay_nop": true,
+        "retail_main_caller": "0x8005AA3C",
+        "retail_main_caller_delay_argument": 20,
+        "raw_jal_encodings_outside_main_not_claimed": true,
+        "only_declared_two_lui_sh_pairs_vary_in_named_original_discovery": true,
+        "complete_c_exact_actual_regions": 5,
+        "complete_c_exact_named_originals": 2,
+        "minimum_linked_storage_view_bytes": 4
+      }
+    },
+    {
       "name": "TextAddWindow",
       "source_path": "src/recovered/text_windows.c",
       "address": "0x800A8700",
