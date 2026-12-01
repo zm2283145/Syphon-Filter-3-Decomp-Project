@@ -247,6 +247,7 @@ int32_t movementGobjIsStopMoving(uint8_t *object);
 uint32_t MovementBasicInfoUpdate(uint32_t *movement,
                                  const SfOffset4 *position);
 int32_t GameVelocityToMilesPerHour(int32_t value);
+int32_t GameSysIsTime(uint32_t start, uint32_t duration);
 int32_t snd_GetDopplerPitchMod(int32_t value);
 uint32_t IsWideDoor(const uint8_t *gobj);
 void npcForcePath(uint8_t *npc, uint8_t path);

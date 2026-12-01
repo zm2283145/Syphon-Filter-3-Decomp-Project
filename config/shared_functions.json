@@ -52,6 +52,47 @@
   },
   "functions": [
     {
+      "name": "GameSysIsTime",
+      "source_path": "src/recovered/game_time.c",
+      "source_project": "sf2",
+      "source_commit": "4396b374b4211d607afe53fe8d2183ea18b61705",
+      "source_origin_project": "sf1",
+      "source_origin_commit": "d0c663884e46849438a3646ca7e3829b50a3bc83",
+      "address": "0x8002D2A0",
+      "size": 28,
+      "target_sha256": "0c1d92645b916541be295388e49b186d43c9908efcfb4beeacb6a84264067216",
+      "linker_symbols": {"gExeTick": "0x80122354"},
+      "sf1_retail_address": "0x80016AE0",
+      "sf2_retail_address": "0x8002C7DC",
+      "sf2_prototype_address": "0x8002C4C8",
+      "sf2_january_prototype_address": "0x8002CA64",
+      "entry_evidence": {
+        "retail_direct_callers": ["0x800400DC", "0x80086490"],
+        "retail_counter_increment_load": "0x8002B198",
+        "retail_counter_increment_store": "0x8002B1A8",
+        "following_mapped_context": ["GameSysTableHook", "GameSysUpdate"]
+      },
+      "sf3_august_address": "0x8002DFC4",
+      "sf3_august_sha256": "0b05b0f87c1451b84efb54678531fb4ebc1747273284ea76a4fd868fed4088c3",
+      "sf3_october_address": "0x8002D370",
+      "sf3_october_sha256": "b622e5996abe6826623bd43c9f761d272a4bacfb674b326ade87bdee4ce356de",
+      "sf3_demo_ntsc_address": "0x8002DA2C",
+      "sf3_demo_ntsc_sha256": "b2c7a38e254df678f76f1ad877f9c283164ff7bb4b9073693fade8290cb554f9",
+      "sf3_demo_pal_s_address": "0x8002CEA8",
+      "sf3_demo_pal_s_sha256": "a28fbe71c5d30ace79ad236144888ef5db51b45a023911ad39216e68137dbe02",
+      "regional_relocation": {
+        "kind": "MIPS_HI16_LO16",
+        "instruction_offsets": ["0x0", "0x4"],
+        "symbol": "gExeTick"
+      },
+      "regional_linker_symbols": {
+        "august": {"gExeTick": "0x801244E8"},
+        "october": {"gExeTick": "0x8012247C"},
+        "demo_ntsc": {"gExeTick": "0x80122E64"},
+        "demo_pal_s": {"gExeTick": "0x80120CBC"}
+      }
+    },
+    {
       "name": "EGSDisplaySetScreenWashOutBrightness",
       "source_path": "src/recovered/display_washout_brightness.c",
       "source_project": "sf2",
