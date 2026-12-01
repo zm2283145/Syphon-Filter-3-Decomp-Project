@@ -479,6 +479,12 @@ int32_t EGSFrameGetLocalAxes(const SfFrame *frame, const SfFrame *relative,
                               SfVectorWords12 *z);
 int32_t EGSFrameGetRotationMatrix(const SfFrame *frame, const SfFrame *relative,
                                    SfMatrixView32 *output);
+int32_t EGSFrameGetMatrix(const SfFrame *frame, const SfFrame *relative,
+                           SfMatrixView32 *output);
+int32_t EGSFrameTransformPoint(const uint32_t *vector, const SfFrame *frame,
+                              const SfFrame *relative, uint32_t *output);
+int32_t EGSFrameTransformVector(const uint32_t *vector, const SfFrame *frame,
+                               const SfFrame *relative, uint32_t *output);
 uint32_t EGSMath_MatrixInvert(const SfMatrixView32 *input,
                              SfMatrixView32 *output);
 uint32_t EGSMath_VectorApplyReverseMatrix(const uint32_t *vector,

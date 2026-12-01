@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **252 exact C functions, 26,344 code bytes**:
-27 source adaptations from SF1, 153 from SF2, and 72 independently reconstructed
+The SF3 retail build now has **254 exact C functions, 26,576 code bytes**:
+27 source adaptations from SF1, 155 from SF2, and 72 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -858,8 +858,38 @@ This does not establish a runtime overlay load address or add caller C credit.
 | `EGSMath_ValueTan` | `0x800228DC` | `0x80022314` | `0x80023080` | 100 |
 | `EGSMath_VectorApplyReverseMatrix` | `0x80023220` | `0x80022C58` | `0x800239C4` | 136 |
 | `EGSMath_MatrixInvert` | `0x80023450` | `0x80022E88` | `0x80023BF4` | 184 |
-| **SF2-sourced subtotal** | | | | **19,160** |
-| **Subtotal from sibling C** | | | | **21,136** |
+| `EGSFrameTransformPoint` | `0x80025620` | `0x80025058` | `0x80025DC4` | 144 |
+| `EGSFrameTransformVector` | `0x800256B0` | `0x800250E8` | `0x80025E54` | 88 |
+| **SF2-sourced subtotal** | | | | **19,392** |
+| **Subtotal from sibling C** | | | | **21,368** |
+
+SF2 pin `f9f5f1831e6700cc095cb4a841935d2f7de991f3` supplies only the complete
+published native point/vector transform definitions and required declarations.
+The first SF3 adaptation of the entire232-byte module matches all five actual
+builds and both whole named originals using default CDK/G8/G0. Existing
+minimum32-byte matrix and minimum12-byte vector views and the ApplyMatrixLV API
+are reused; only matrix type identifiers and translation-member syntax differ.
+
+Both use **vector-first** order for their four full native argument words.
+The point wrapper calls genuine GetMatrix324, applies the matrix, then performs
+three ordered unsigned wrapping additions of translation20/24/28 to output0/4/8.
+The vector wrapper instead calls GetRotationMatrix500 and performs no translation
+adds. Each preserves its own provider's full return word across ApplyMatrixLV;
+the SDK result is ignored. No guards, units, normalization or success/error
+interpretation are invented.
+
+The complete distinct324-byte provider, three closed internal jumps and its
+two genuine canonical MatrixInvert184 calls independently ground the point
+binding. Its32-byte engine-identity copy shares the already measured18-byte
+prefix owner without establishing any data values or runtime immutability.
+The complete500-byte rotation provider is independently rechecked. Real
+ApplyMatrixLV352 and CompMatrixLV592 are byte-identical across all seven inputs;
+Comp's closed entry ends with JR at584 and the full output-pointer return at588,
+and its output stores require32 bytes. Neither provider nor SDK receives new
+C credit, no private provider drafts are imported, and the canonical inverse
+is counted once. The wrappers do not initialize or interpret unknown18/19;
+ApplyMatrixLV physically reads20 bytes including these bytes, without
+establishing their original role.
 
 SF2 pin `975e86ab9df6122c169c164e75b38561dc25fbed` supplies both complete
 published matrix routines and their required header delta. Only the source
@@ -1505,7 +1535,7 @@ the SF3 code returns the matching node address.
 | `EGSFrameUpdateNode` | `0x80023EA8` | `0x80024C14` | 32 |
 | `EGSFrameRotateLocalYXZ` | `0x800242E0` | `0x8002504C` | 36 |
 | **SF3 map-guided/native subtotal** | | | **5,208** |
-| **Grand total** | | | **26,344** |
+| **Grand total** | | | **26,576** |
 
 The **own reconstruction** RotateLocalYXZ36 forwards the full frame pointer
 in the first two argument slots, followed by the full opaque rotation
@@ -1886,7 +1916,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 252 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 254 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -1921,7 +1951,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 26,344 exact bytes, 26,292 lie in the main code scope
+module ownership. Of the 26,576 exact bytes, 26,524 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
