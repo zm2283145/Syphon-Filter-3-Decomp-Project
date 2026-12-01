@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **152 exact shared functions, 12,760 code bytes**:
-seventeen source adaptations from SF1, eighty-two from SF2, and fifty-three new C reconstructions
+The SF3 retail build now has **154 exact shared functions, 13,024 code bytes**:
+seventeen source adaptations from SF1, eighty-four from SF2, and fifty-three new C reconstructions
 guided by the SF2 prototype map. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -407,12 +407,31 @@ the actual `EGSFileClose` with the separate file-pointer slot's address,
 and clears the header regardless of close status. Both raw original maps
 name `gFogFilePtr` and `gFogHeader`; those are distinct from `fogHeader`.
 The SF3 aliases are minimum separate four-byte views, not a combined object.
-The full 128-byte Close callee is independently grounded but has no C credit.
+The full 128-byte Close callee was initially external-only; its separately
+verified C is now counted once below.
 The size helper returns 1 without writing for either null pointer; otherwise
 negative signed kind copies raw size, while nonnegative kind rounds with
 wrapping add-2047, logical right-11/left-11, then returns 0. Both complete
 48/80-byte bodies are unique and C-exact in all five actual builds with
 their independently decoded GP/data/callee and internal-jump bindings.
+
+Commit `97e61240cda458206cba36d5997ff99cddf78c68` supplies `FindFreeFile`
+and `EGSFileClose`. Both complete 136/128-byte bodies independently compile
+exactly in all five actual SF3 builds. The allocator initializes only word
+`+4` of five 20-byte slots, descending from offset 80, with `0xCACACACA`;
+it claims the first ascending marker by clearing only that word and returns
+zero if full. The 100-byte array and separate initialization byte are
+independently decoded per build. `SfFileSlot` is a bounded stride view, not
+an original complete structure. The PSX profile retains the pinned source's
+one empty tied-marker constraint, without fixed registers or emitted opcodes.
+Close returns 1 for a null root/handle, pauses only when the streaming byte
+equals exactly 1 and the handle equals the stream word, reloads the handle
+after the call, marks word `+4`, clears the root, and returns 0.
+The pause entry is identified from actual callers and a verified 96-byte
+entry prefix, not a 96-byte function: both original maps allocate 336 bytes.
+Full pause equivalence and callee C credit remain unclaimed. The actual open
+caller passes 0 and tests the full returned word, while Close passes 1 and
+ignores it; the authored status interface does not claim an original C type.
 
 | Name | SF2 retail | SF2 mapped prototype | SF3 retail | Exact bytes |
 | --- | --- | --- | --- | ---: |
@@ -498,8 +517,10 @@ their independently decoded GP/data/callee and internal-jump bindings.
 | `SysUpdateMusicExciteLevel` | `0x8008E468` | `0x80089BE4` | `0x80090CAC` | 84 |
 | `FileCloseFog` | `0x8002605C` | `0x80025C18` | `0x800268C4` | 48 |
 | `EGSFileGetBufferSize` | `0x800263C4` | `0x80025FA4` | `0x80026C2C` | 80 |
-| **SF2-sourced subtotal** | | | | **8,076** |
-| **Subtotal from sibling C** | | | | **9,060** |
+| `FindFreeFile` | `0x80026114` | `0x80025CF4` | `0x8002697C` | 136 |
+| `EGSFileClose` | `0x8002662C` | `0x8002620C` | `0x80026E94` | 128 |
+| **SF2-sourced subtotal** | | | | **8,340** |
+| **Subtotal from sibling C** | | | | **9,324** |
 
 The SF2 prototype map names fifty-three further routines. Forty have
 complete instruction sequences shared with all five supplied SF3 builds;
@@ -572,7 +593,7 @@ the SF3 code returns the matching node address.
 | `snd_GetGlobalExcite` | `0x800F2DE4` | `0x800FE86C` | 12 |
 | `iSniperGetHighestSetMode` | `0x800473D8` (mode-8 variant) | `0x800496CC` | 64 |
 | **SF3 map-guided subtotal** | | | **3,700** |
-| **Grand total** | | | **12,760** |
+| **Grand total** | | | **13,024** |
 
 `iSniperGetHighestSetMode` reads the word at substate offset 8 and returns
 the highest enabled mode from 9 down to 1, or zero. Higher bits are ignored.
@@ -721,8 +742,11 @@ Remove additionally binds the actual Find entry and is C-matched in only
 three builds; Flush is C-exact in all five with each actual Remove callee.
 BitCopy has internal jump relocations; both music wrappers bind each build's
 already verified actual word-getter/store-only sound entries.
-Fog close binds separate actual pointer/header words and the actual external
-Close callee; buffer-size uses its relocated internal jump.
+Fog close binds separate actual pointer/header words and the separately
+C-verified Close callee; buffer-size uses its relocated internal jump.
+FindFreeFile binds its actual pool/init byte and internal jump. Close binds
+each build's streaming byte, stream word, and independently identified pause
+entry, without claiming a full reconstruction of that external callee.
 The three movement routines copy four-word blocks and update observed fields
 through byte offset `0x7c`. These accesses bound the current structure view;
 they do not establish the original type or every field meaning.
@@ -759,7 +783,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 152 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 154 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -779,7 +803,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 12,760 exact bytes, 12,708 lie in the main code scope
+module ownership. Of the 13,024 exact bytes, 12,972 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

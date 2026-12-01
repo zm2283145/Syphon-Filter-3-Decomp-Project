@@ -64,6 +64,8 @@ SfAddress EGSMemGetHeap(void);
 void FileCloseFog(void);
 uint32_t EGSFileGetBufferSize(const uint8_t *file, uint32_t *size);
 int32_t EGSFileClose(SfAddress *file);
+SfAddress FindFreeFile(void);
+int32_t EGSFileStreamPause(int32_t mode);
 void snd_SetGlobalExcite(int32_t value);
 int32_t snd_GetGlobalExcite(void);
 void SysSetMusicExciteLevel(uint8_t value);
@@ -121,6 +123,10 @@ void iGameCameraScriptedCamGetMidPoint(const int16_t *left,
 typedef struct SfOffset4 {
     uint32_t word[4];
 } SfOffset4;
+
+typedef struct SfFileSlot {
+    uint32_t word[5];
+} SfFileSlot;
 
 uint32_t EGSMath_VectorGetModulusAndNormalize(const SfOffset4 *vector,
                                              uint32_t *normal);
