@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **137 exact shared functions, 11,416 code bytes**:
-seventeen source adaptations from SF1, seventy from SF2, and fifty new C reconstructions
+The SF3 retail build now has **139 exact shared functions, 11,468 code bytes**:
+seventeen source adaptations from SF1, seventy from SF2, and fifty-two new C reconstructions
 guided by the SF2 prototype map. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -409,7 +409,7 @@ empty constraints preserve the call-result/comparison/shared-return schedule.
 | **SF2-sourced subtotal** | | | | **6,848** |
 | **Subtotal from sibling C** | | | | **7,832** |
 
-The SF2 prototype map names fifty further routines. Thirty-nine have
+The SF2 prototype map names fifty-two further routines. Thirty-nine have
 complete instruction sequences shared with all five supplied SF3 builds;
 `EGSDisplayBuildLineF` and `EGSDisplayBuildTile1` instead have the additional
 SF3 first-word clear. `iTextGetWindowOffsets` matches four SF3 builds but has
@@ -418,7 +418,8 @@ absolute word in SF3, and `GameSysTableHook` needs actual per-build data
 bindings. Both retreat predicates also require data and internal-jump
 relocations. The allocator initialization needs actual heap/GP bindings;
 three other allocator bodies are release variants matched in only three
-builds. Their C was reconstructed in this project and compiled byte
+builds. The sound excite setter/getter also need their actual per-build GP
+word bindings. Their C was reconstructed in this project and compiled byte
 for byte against SF3 retail.
 `EGSListFind` also appears in SF1 retail, but its SF1 version returns a Boolean;
 the SF3 code returns the matching node address.
@@ -475,8 +476,10 @@ the SF3 code returns the matching node address.
 | `EGSMemRegisterVariableOverlayEnd` | `0x800254EC` | `0x80026258` | 12 |
 | `EGSMemMalloc` | `0x80025544` | `0x80026274` | 108 |
 | `EGSMemFree` | `0x800255D4` | `0x800262E0` | 12 |
-| **SF3 map-guided subtotal** | | | **3,584** |
-| **Grand total** | | | **11,416** |
+| `snd_SetGlobalExcite` | `0x800F2DBC` | `0x800FE844` | 40 |
+| `snd_GetGlobalExcite` | `0x800F2DE4` | `0x800FE86C` | 12 |
+| **SF3 map-guided subtotal** | | | **3,636** |
+| **Grand total** | | | **11,468** |
 
 `SYSGameInit` is a full 24-byte SF3 entry, rather than the named SF2
 prototype's 16 bytes. The startup call at `0x8002B078` targets its first
@@ -527,6 +530,21 @@ Free restores the observed cursor. Its release body also occurs at the
 following genuine `EGSMemSetHeap` entry, which remains unpromoted.
 Named ordering after the complete allocator and separate actual callers
 ground Free's identity without claiming raw uniqueness or duplicate credit.
+
+The sound excite pair is independently reconstructed from the complete
+named SF2 intervals, not imported SF1 C. SF1 commit
+`cf2d4cd74e73fb93215aede6f016810e81651a4f` prompted the investigation,
+but its 36-byte low-byte-argument/returned-value setter does not match SF3.
+The map-named `snd_SetGlobalExcite` instead clamps a signed full-word
+argument to 0..127 and stores the word without a returned-value contract.
+The named `snd_GetGlobalExcite` reads a full word, not SF1's unsigned byte.
+Both original maps and each actual SF3 build independently pair the same
+GP-addressed storage through the complete 40+12-byte interval. Actual
+callers confirm the store-only setter and signed word comparisons after
+the getter. Pure C with genuine G8 assembly reproduces both bodies in all
+five builds; no assembly constraints or original global declaration are
+inferred. The anonymous scalar word is an authored minimum view.
+Neither SF1's setter nor a standalone same-shaped byte getter is credited.
 
 The flashlight frame helper normalizes its byte flag and writes observed
 words at offsets 4 and 8. The camera getter reads offset `0xdc`, while the
@@ -589,6 +607,8 @@ The allocator initializer is likewise independently verified in all five
 builds. The other three allocator C bodies match only retail, October,
 and PAL-S with their observed GP, internal jump, and external-call bindings.
 FastWalkBack also needs its actual actor-word and FullRetreat call bindings.
+The sound excite pair likewise has independently verified GP-word bindings,
+not raw-identical bytes across all five builds.
 The three movement routines copy four-word blocks and update observed fields
 through byte offset `0x7c`. These accesses bound the current structure view;
 they do not establish the original type or every field meaning.
@@ -625,7 +645,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 137 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 139 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -645,7 +665,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 11,416 exact bytes, 11,364 lie in the main code scope
+module ownership. Of the 11,468 exact bytes, 11,416 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

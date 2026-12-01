@@ -58,6 +58,8 @@ void EGSMemInit(SfAddress top);
 void EGSMemRegisterVariableOverlayEnd(SfAddress end);
 SfAddress EGSMemMalloc(int32_t request);
 void EGSMemFree(SfAddress cursor);
+void snd_SetGlobalExcite(int32_t value);
+int32_t snd_GetGlobalExcite(void);
 void UnpauseTerrainStream(void);
 uint32_t EGSGeometry_VectorProjectOnPlane(const uint32_t *vector,
                                          const uint32_t *normal,
