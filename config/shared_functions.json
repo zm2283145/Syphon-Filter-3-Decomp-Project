@@ -52,6 +52,264 @@
   },
   "functions": [
     {
+      "name": "EGSFrameGetLocalAxes",
+      "address": "0x80025A2C",
+      "size": 176,
+      "source_path": "src/recovered/frame_get_local_axes.c",
+      "assembler_flags": [],
+      "target_sha256": "6002920f8826bdafccb1a5154158721b8d3f976124bbec46efb0835e1fca2ade",
+      "linker_symbols": {
+        "EGSFrameGetRotationMatrix": "0x80024C34"
+      },
+      "source_project": "sf1",
+      "source_commit": "e4a31f786e1a4c5de15f98fe134d35134c256ec3",
+      "source_file": "src/xport/game_batch32.c",
+      "source_function": "sf_EGSFrameGetLocalAxes",
+      "sf1_source_git_blob": "e7879855a16bc14818a049a11e4ade144b7bbe63",
+      "sf1_public_unverified_guest_algorithm_only": true,
+      "sf1_source_c_certified": false,
+      "regional_linker_symbols": {
+        "august": {
+          "EGSFrameGetRotationMatrix": "0x80025434"
+        },
+        "october": {
+          "EGSFrameGetRotationMatrix": "0x80024CF0"
+        },
+        "demo_ntsc": {
+          "EGSFrameGetRotationMatrix": "0x80024CBC"
+        },
+        "demo_pal_s": {
+          "EGSFrameGetRotationMatrix": "0x80024654"
+        }
+      },
+      "prototype_c_verified": true,
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "sf3_august_address": "0x8002622C",
+      "sf3_august_sha256": "1f63333939ff7799431cfb35da885f2851495cb8bff0430a6feb2963316eba16",
+      "sf3_october_address": "0x80025AE8",
+      "sf3_october_sha256": "243ccf7eb95510e268b9bc8b242f356ead120851b93c2bb263238824adfd57fc",
+      "sf3_demo_ntsc_address": "0x80025AB4",
+      "sf3_demo_ntsc_sha256": "8d9145b2862fe2e562d742326c801ee269a148684bb24089b702902d15b16b1a",
+      "sf3_demo_pal_s_address": "0x8002544C",
+      "sf3_demo_pal_s_sha256": "a57a0f33418a632cd45d9ead322bee638bc0c148e3666a02d14fef332082e4d2",
+      "sf2_prototype_address": "0x80024CC0",
+      "sf2_prototype_size": 176,
+      "sf2_prototype_sha256": "2aca9000eafad83fb3f0d2c0bbe425cfdb7aedf0f9453a9fabbe1282867023c4",
+      "sf2_january_prototype_address": "0x80024FD0",
+      "sf2_january_prototype_size": 176,
+      "sf2_january_prototype_sha256": "71a47082d37e8d833b789becee8aa3043497648cfdabc3304cb98b974db456e2",
+      "source_provenance": "ONLYcompletePUBLIC-UNVERIFIEDSF1guest sf_EGSFrameGetLocalAxes algorithmfrome4a31f786e1a4c5de15f98fe134d35134c256ec3/src/xport/game_batch32.c/e7879855a16bc14818a049a11e4ade144b7bbe63.SourceattributionNOTSF1native/sourceCcertification. NoFUNCTION_MARKER/guestadapter/inferredviewcast/volatile/hostruntime/header import.FIRSTownplainnativeSF3adaptation/defaultCDK-G8-G0 whole176C/all5actual+BOTHtrueoriginals7completechecks EXACT12.9252986s.BEFOREC: entireunique176/ONLYgenuineJAL8fieldvaries, canonicalZ80immediateneighbor/name+intervalexcludedBEFOREcompiler/countonce.WHOLEuniqueactualiCameraScale260/all7/ONLYrealnamedJALfieldsvary;itsstacklocalpointerSWentrySP16 beforecall +calleeSPminus64/LWS2SP80proveFIFTHnativeword, notguestvariablea9guessedargumentnumber.CallerLUI0x4BDA12F7ismultiplyconstant/unmasked/notdatarelocation.Full500providerverifiedcalltarget/actualSW28provesmin32matrix;reuseexistingSfFrame/SfMatrixView32/SfVectorWords12 unchanged.Unknown18/19notinitialized/originalpaddingclaim, alloutputsminimum12.ProviderCtimebox staysPRIVATE/uncredited; no caller/SDKC/angleunits/newallocation/fulloriginaltype/ABI claim. All251oldrows/C/APIs unchanged.Noasm/constraints/volatile/barriers/padding/ABIforcing/newflags/policychanges.",
+      "entry_evidence": {
+        "unique_whole176_all_five_and_both_originals": true,
+        "references": {
+          "retail": {
+            "provider": "0x80024C34",
+            "whole_provider_reference_bytes": 500,
+            "provider_sha256": "545ba1ecfa73747df0edf4921435d87c0b94cfbee2194250493be47a007e5467",
+            "provider_source_c_verified": false,
+            "minimum_local_matrix_bytes": 32,
+            "minimum_from_actual_provider_SW28": true,
+            "unknown18_19_initialization_claimed": false,
+            "three_output_minimum_bytes_each": 12,
+            "ordered_signed_halfword_offsets": [
+              [
+                0,
+                6,
+                12
+              ],
+              [
+                2,
+                8,
+                14
+              ],
+              [
+                4,
+                10,
+                16
+              ]
+            ],
+            "callee_stack_allocation_bytes": 64,
+            "fifth_argument_entry_sp_offset": 16,
+            "genuine_named_caller": "iCameraScale",
+            "whole_caller_address": "0x80031BBC",
+            "whole_caller_reference_bytes": 260,
+            "caller_sha256": "9ff9f727e0d013f5b9409bb58e272e6806ceab71e4b4dee304ed9aaff968634f",
+            "caller_real_jal_offset": 60,
+            "caller_fifth_pointer_store_offset": 56,
+            "caller_fifth_pointer_local_offset": 56,
+            "new_caller_source_c_credit": false,
+            "guessed_guest_a9_name_not_argument_number": true,
+            "scope": "Wholeunique176/allscalarbitsfixed/ONLYgenuineJAL8fieldvaries;wholeuniqueactualnamedcaller260/ONLYrealnamedJALfieldsvary,stacklocalpointerSWentrySP16 beforecall+calleeLWoldSP16establishnative5thword, NOTguestvariablea9guess. Full500producerSW28 proves32minimum, Z80canonicalneighbor excluded.NO guestadapter/provider/caller/SDKC or originalfulltype/units."
+          },
+          "august": {
+            "provider": "0x80025434",
+            "whole_provider_reference_bytes": 500,
+            "provider_sha256": "50b4e010f968349201aaee37d6d548e73281cf8165f9ba1ee43d726d682b496f",
+            "provider_source_c_verified": false,
+            "minimum_local_matrix_bytes": 32,
+            "minimum_from_actual_provider_SW28": true,
+            "unknown18_19_initialization_claimed": false,
+            "three_output_minimum_bytes_each": 12,
+            "ordered_signed_halfword_offsets": [
+              [
+                0,
+                6,
+                12
+              ],
+              [
+                2,
+                8,
+                14
+              ],
+              [
+                4,
+                10,
+                16
+              ]
+            ],
+            "callee_stack_allocation_bytes": 64,
+            "fifth_argument_entry_sp_offset": 16,
+            "genuine_named_caller": "iCameraScale",
+            "whole_caller_address": "0x800329C0",
+            "whole_caller_reference_bytes": 260,
+            "caller_sha256": "375c0fb5aa09439453f4169a187b0931c9ddb3b8262a687f219d9708de0a4810",
+            "caller_real_jal_offset": 60,
+            "caller_fifth_pointer_store_offset": 56,
+            "caller_fifth_pointer_local_offset": 56,
+            "new_caller_source_c_credit": false,
+            "guessed_guest_a9_name_not_argument_number": true,
+            "scope": "Wholeunique176/allscalarbitsfixed/ONLYgenuineJAL8fieldvaries;wholeuniqueactualnamedcaller260/ONLYrealnamedJALfieldsvary,stacklocalpointerSWentrySP16 beforecall+calleeLWoldSP16establishnative5thword, NOTguestvariablea9guess. Full500producerSW28 proves32minimum, Z80canonicalneighbor excluded.NO guestadapter/provider/caller/SDKC or originalfulltype/units."
+          },
+          "october": {
+            "provider": "0x80024CF0",
+            "whole_provider_reference_bytes": 500,
+            "provider_sha256": "3bb9f29b05652c5e09e1ad6eaadd9cbcde404ffe894d4cc92b71c17b8c324305",
+            "provider_source_c_verified": false,
+            "minimum_local_matrix_bytes": 32,
+            "minimum_from_actual_provider_SW28": true,
+            "unknown18_19_initialization_claimed": false,
+            "three_output_minimum_bytes_each": 12,
+            "ordered_signed_halfword_offsets": [
+              [
+                0,
+                6,
+                12
+              ],
+              [
+                2,
+                8,
+                14
+              ],
+              [
+                4,
+                10,
+                16
+              ]
+            ],
+            "callee_stack_allocation_bytes": 64,
+            "fifth_argument_entry_sp_offset": 16,
+            "genuine_named_caller": "iCameraScale",
+            "whole_caller_address": "0x80031C8C",
+            "whole_caller_reference_bytes": 260,
+            "caller_sha256": "c89e49a4d5b1ecd557d985e81dbf9a3cf4209a052b4e806a6ff735f6ae768fa0",
+            "caller_real_jal_offset": 60,
+            "caller_fifth_pointer_store_offset": 56,
+            "caller_fifth_pointer_local_offset": 56,
+            "new_caller_source_c_credit": false,
+            "guessed_guest_a9_name_not_argument_number": true,
+            "scope": "Wholeunique176/allscalarbitsfixed/ONLYgenuineJAL8fieldvaries;wholeuniqueactualnamedcaller260/ONLYrealnamedJALfieldsvary,stacklocalpointerSWentrySP16 beforecall+calleeLWoldSP16establishnative5thword, NOTguestvariablea9guess. Full500producerSW28 proves32minimum, Z80canonicalneighbor excluded.NO guestadapter/provider/caller/SDKC or originalfulltype/units."
+          },
+          "demo_ntsc": {
+            "provider": "0x80024CBC",
+            "whole_provider_reference_bytes": 500,
+            "provider_sha256": "451e51635f916a4703159900e3f7501aead54a1461b34605c085729e963bd324",
+            "provider_source_c_verified": false,
+            "minimum_local_matrix_bytes": 32,
+            "minimum_from_actual_provider_SW28": true,
+            "unknown18_19_initialization_claimed": false,
+            "three_output_minimum_bytes_each": 12,
+            "ordered_signed_halfword_offsets": [
+              [
+                0,
+                6,
+                12
+              ],
+              [
+                2,
+                8,
+                14
+              ],
+              [
+                4,
+                10,
+                16
+              ]
+            ],
+            "callee_stack_allocation_bytes": 64,
+            "fifth_argument_entry_sp_offset": 16,
+            "genuine_named_caller": "iCameraScale",
+            "whole_caller_address": "0x800322B4",
+            "whole_caller_reference_bytes": 260,
+            "caller_sha256": "2fc05189062a9b003d172184ecc080a13956247a0ccc4438cbc6010fa1192731",
+            "caller_real_jal_offset": 60,
+            "caller_fifth_pointer_store_offset": 56,
+            "caller_fifth_pointer_local_offset": 56,
+            "new_caller_source_c_credit": false,
+            "guessed_guest_a9_name_not_argument_number": true,
+            "scope": "Wholeunique176/allscalarbitsfixed/ONLYgenuineJAL8fieldvaries;wholeuniqueactualnamedcaller260/ONLYrealnamedJALfieldsvary,stacklocalpointerSWentrySP16 beforecall+calleeLWoldSP16establishnative5thword, NOTguestvariablea9guess. Full500producerSW28 proves32minimum, Z80canonicalneighbor excluded.NO guestadapter/provider/caller/SDKC or originalfulltype/units."
+          },
+          "demo_pal_s": {
+            "provider": "0x80024654",
+            "whole_provider_reference_bytes": 500,
+            "provider_sha256": "f7c033da4606ccdbb0945bfd86568d4ba25c4c4cccda47a7715b6e779e603be1",
+            "provider_source_c_verified": false,
+            "minimum_local_matrix_bytes": 32,
+            "minimum_from_actual_provider_SW28": true,
+            "unknown18_19_initialization_claimed": false,
+            "three_output_minimum_bytes_each": 12,
+            "ordered_signed_halfword_offsets": [
+              [
+                0,
+                6,
+                12
+              ],
+              [
+                2,
+                8,
+                14
+              ],
+              [
+                4,
+                10,
+                16
+              ]
+            ],
+            "callee_stack_allocation_bytes": 64,
+            "fifth_argument_entry_sp_offset": 16,
+            "genuine_named_caller": "iCameraScale",
+            "whole_caller_address": "0x80031648",
+            "whole_caller_reference_bytes": 260,
+            "caller_sha256": "a27acd1f5507d24a0a73885f1ed25be9e5f6dbd8e1d92063c960d9e49437824c",
+            "caller_real_jal_offset": 60,
+            "caller_fifth_pointer_store_offset": 56,
+            "caller_fifth_pointer_local_offset": 56,
+            "new_caller_source_c_credit": false,
+            "guessed_guest_a9_name_not_argument_number": true,
+            "scope": "Wholeunique176/allscalarbitsfixed/ONLYgenuineJAL8fieldvaries;wholeuniqueactualnamedcaller260/ONLYrealnamedJALfieldsvary,stacklocalpointerSWentrySP16 beforecall+calleeLWoldSP16establishnative5thword, NOTguestvariablea9guess. Full500producerSW28 proves32minimum, Z80canonicalneighbor excluded.NO guestadapter/provider/caller/SDKC or originalfulltype/units."
+          }
+        },
+        "native_fifth_argument_entry_sp_offset": 16,
+        "genuine_caller_and_callee_fifth_word_independently_grounded": true,
+        "existing_minimum_32_and_12_byte_views_reused": true,
+        "canonical_local_z_excluded_before_compiler": true,
+        "source_sf1_draft_not_native_certification": true,
+        "provider_caller_or_sdk_new_source_c_credit": false,
+        "original_formal_abi_or_units_or_allocation_claimed": false
+      },
+      "behavior_notes": "ForwardFULLframe/relativeaddresses and real32Blocal to genuine500provider;ignoreFULLproviderresult. ThenorderedXthreewordstores fromsignedLH0/6/12,Ythree from2/8/14,Zthree from4/10/16, returnFULL0. Preserveeachsigned16tofull32conversion andX-thenY-thenZpublication, no wholematrix/vectorsnapshot or memmove. Native5FULLpointerwords/frame,relative,X,Y,Z;Zis5thstackwordentrySP16. Mandatory3outputsmin12each/no nullguard,pointer/angle narrowing, normalization, errorpolicy, originaltype/units claim."
+    },
+    {
       "name": "EGSMath_VectorApplyReverseMatrix",
       "address": "0x800239C4",
       "size": 136,

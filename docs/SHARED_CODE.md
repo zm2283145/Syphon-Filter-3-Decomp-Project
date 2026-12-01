@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **251 exact C functions, 26,168 code bytes**:
-26 source adaptations from SF1, 153 from SF2, and 72 independently reconstructed
+The SF3 retail build now has **252 exact C functions, 26,344 code bytes**:
+27 source adaptations from SF1, 153 from SF2, and 72 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -144,7 +144,33 @@ only once. SF1's separately private 136-byte work was not read or searched.
 | `EGSDeviceGraphicsGetResolution` (adapted) | published native getter | `0x80020E3C` | `0x80021F88` | 32 |
 | `EGSFrameGetOrientation` (native adaptation) | `0x800DC730` | `0x800249EC` | `0x80025758` | 80 |
 | `EGSFrameGetLocalZ` (native adaptation) | `0x800DCB6C` | `0x80024C70` | `0x800259DC` | 80 |
-| **SF1-sourced subtotal** | | | | **1,800** |
+| `EGSFrameGetLocalAxes` (adapted) | public draft only; unverified | `0x80024CC0` | `0x80025A2C` | 176 |
+| **SF1-sourced subtotal** | | | | **1,976** |
+
+The complete **public, unverified** `sf_EGSFrameGetLocalAxes` algorithm in
+SF1 pin `e4a31f786e1a4c5de15f98fe134d35134c256ec3`,
+`src/xport/game_batch32.c`, supplies the combined-axis getter. This is source
+attribution, not an SF1 native-C certification. Guest adapters, marker macros,
+host-volatile operations and inferred guest views were not imported. The first
+plain native adaptation matches the complete176 bytes in all five actual SF3
+builds and both whole named originals using the default CDK/G8/G0 profile.
+
+The full176-byte entry and independently unique260-byte `iCameraScale` caller
+establish the five native pointer words: frame, relative frame, X, Y and Z.
+The caller stores its local Z pointer at stack+16 before the call; the callee's
+64-byte frame reads the same fifth word at its new stack+80. The guest variable
+name `a9` is not treated as an argument number. Only genuine named JAL fields
+vary in the complete caller shape; its multiply constant remains unchanged.
+
+After calling the real500-byte matrix provider, the getter ignores its result,
+sign-extends matrix halfwords0/6/12 to X, then2/8/14 to Y, then4/10/16 to Z,
+and returns0. Each mandatory output has only the observed minimum12-byte view.
+The existing minimum32-byte local matrix is justified by the actual provider's
+store at+28, not stack padding; unknown18/19 are not initialized or assigned
+an original purpose. Existing views and provider APIs are unchanged, and the
+canonical Z getter is counted once. No null guards, snapshot copies, units,
+normalization or original type/allocation claims are added. The provider's
+private nonmatching C remains uncredited; neither caller nor SDK gains C credit.
 
 SF1 pin `dfe9c8aec2e00c10f82417165e4afc7dc421968f` supplies only the complete
 native GetOrientation and GetLocalZ definitions plus minimum view declarations,
@@ -833,7 +859,7 @@ This does not establish a runtime overlay load address or add caller C credit.
 | `EGSMath_VectorApplyReverseMatrix` | `0x80023220` | `0x80022C58` | `0x800239C4` | 136 |
 | `EGSMath_MatrixInvert` | `0x80023450` | `0x80022E88` | `0x80023BF4` | 184 |
 | **SF2-sourced subtotal** | | | | **19,160** |
-| **Subtotal from sibling C** | | | | **20,960** |
+| **Subtotal from sibling C** | | | | **21,136** |
 
 SF2 pin `975e86ab9df6122c169c164e75b38561dc25fbed` supplies both complete
 published matrix routines and their required header delta. Only the source
@@ -1479,7 +1505,7 @@ the SF3 code returns the matching node address.
 | `EGSFrameUpdateNode` | `0x80023EA8` | `0x80024C14` | 32 |
 | `EGSFrameRotateLocalYXZ` | `0x800242E0` | `0x8002504C` | 36 |
 | **SF3 map-guided/native subtotal** | | | **5,208** |
-| **Grand total** | | | **26,168** |
+| **Grand total** | | | **26,344** |
 
 The **own reconstruction** RotateLocalYXZ36 forwards the full frame pointer
 in the first two argument slots, followed by the full opaque rotation
@@ -1860,7 +1886,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 251 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 252 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -1895,7 +1921,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 26,168 exact bytes, 26,116 lie in the main code scope
+module ownership. Of the 26,344 exact bytes, 26,292 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
