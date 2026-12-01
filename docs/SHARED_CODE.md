@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **142 exact shared functions, 11,656 code bytes**:
-seventeen source adaptations from SF1, seventy-three from SF2, and fifty-two new C reconstructions
+The SF3 retail build now has **143 exact shared functions, 11,720 code bytes**:
+seventeen source adaptations from SF1, seventy-three from SF2, and fifty-three new C reconstructions
 guided by the SF2 prototype map. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -442,7 +442,7 @@ allocation declaration, dynamic allocation or extra callee C are inferred.
 | **SF2-sourced subtotal** | | | | **7,036** |
 | **Subtotal from sibling C** | | | | **8,020** |
 
-The SF2 prototype map names fifty-two further routines. Thirty-nine have
+The SF2 prototype map names fifty-three further routines. Forty have
 complete instruction sequences shared with all five supplied SF3 builds;
 `EGSDisplayBuildLineF` and `EGSDisplayBuildTile1` instead have the additional
 SF3 first-word clear. `iTextGetWindowOffsets` matches four SF3 builds but has
@@ -511,8 +511,18 @@ the SF3 code returns the matching node address.
 | `EGSMemFree` | `0x800255D4` | `0x800262E0` | 12 |
 | `snd_SetGlobalExcite` | `0x800F2DBC` | `0x800FE844` | 40 |
 | `snd_GetGlobalExcite` | `0x800F2DE4` | `0x800FE86C` | 12 |
-| **SF3 map-guided subtotal** | | | **3,636** |
-| **Grand total** | | | **11,656** |
+| `iSniperGetHighestSetMode` | `0x800473D8` (mode-8 variant) | `0x800496CC` | 64 |
+| **SF3 map-guided subtotal** | | | **3,700** |
+| **Grand total** | | | **11,720** |
+
+`iSniperGetHighestSetMode` reads the word at substate offset 8 and returns
+the highest enabled mode from 9 down to 1, or zero. Higher bits are ignored.
+Three actual callers load the owner address from object offset `0x20` and
+pass its `0x218` substate; one clears the returned bit and calls again.
+Both original maps name the
+complete 64-byte interval, but disc4 has maximum mode 8, not 9. January and
+all five SF3 builds share the mode-9 body. The independently reconstructed
+natural C matches all 64 bytes without assembly, constraints, or globals.
 
 `SYSGameInit` is a full 24-byte SF3 entry, rather than the named SF2
 prototype's 16 bytes. The startup call at `0x8002B078` targets its first
@@ -624,7 +634,7 @@ establish that the original field or pointer was declared volatile.
 
 `config/shared_functions.json` records the full SF3 retail fingerprints and
 corresponding addresses in the August prototype, October review prototype,
-and both demos. Of the recovered routines, 121 have identical code bytes in
+and both demos. Of the recovered routines, 122 have identical code bytes in
 those five SF3 executables. `iTextGetWindowOffsets` has no full exact PAL-S demo hit.
 `EGSDisplayDeleteMovie` has an exact NTSC demo hit but no full exact hit in the
 August prototype, October prototype, or PAL-S demo. `SaveVerifyData` has
@@ -683,7 +693,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 142 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 143 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -703,7 +713,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 11,656 exact bytes, 11,604 lie in the main code scope
+module ownership. Of the 11,720 exact bytes, 11,668 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

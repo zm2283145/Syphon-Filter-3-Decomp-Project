@@ -52,6 +52,32 @@
   },
   "functions": [
     {
+      "name": "iSniperGetHighestSetMode",
+      "source_path": "src/recovered/sniper_highest_mode.c",
+      "source_project": "sf3_reconstruction_from_sf2_map",
+      "address": "0x800496CC",
+      "size": 64,
+      "target_sha256": "4c6b9090de3398976f5c895fb013710cc6b1a7252eb72252808add09944f5798",
+      "sf2_prototype_address": "0x800473D8",
+      "sf2_prototype_sha256": "39d8234274767dedfa8b691cffbe5a270eeb4f2837a7beeebb2611bdc7889e67",
+      "sf2_january_prototype_address": "0x80048328",
+      "sf2_january_prototype_sha256": "4c6b9090de3398976f5c895fb013710cc6b1a7252eb72252808add09944f5798",
+      "source_provenance": "Independently authored natural C from both full named original intervals and actual SF3 body/callers; no sibling C imported. Both existing compilers reproduce the complete64B body; default CDK is used without assembly or constraints.",
+      "prototype_variant": "Both maps name64B. Disc4 highest mode8 differs only ANDI mask at+8 (100 vs200) and starting mode at+10 (8 vs9). January and all5 actual SF3 bodies have mode9; older bound not generalized.",
+      "behavior_notes": "Read unsigned modes word at argument+8, return highest enabled bit index9..1 or0; ignore bits above9. No writes, globals, callees or undefined shifts. Argument is bounded substate pointer, not owner pointer.",
+      "entry_evidence": {
+        "unique_full_body_in_all_five_builds": true,
+        "both_original_named_interval_sizes": 64,
+        "retail_direct_callers": ["0x8004975C", "0x80049CE4", "0x80049F8C"],
+        "inspected_callers": ["0x8004975C", "0x80049CE4", "0x80049F8C"],
+        "caller_evidence": "Actual callers pass owner+20 word plus218 as substate, compare returned mode or clear its selected bit in substate+8 and call again. All3 target the first instruction; following named original function is iSniperUpdateMode."
+      },
+      "sf3_august_address": "0x8004AA0C",
+      "sf3_october_address": "0x8004979C",
+      "sf3_demo_ntsc_address": "0x8004A314",
+      "sf3_demo_pal_s_address": "0x80049158"
+    },
+    {
       "name": "EGSListInit",
       "source_path": "src/recovered/list_init.c",
       "source_project": "sf3_adaptation_from_sf2",
