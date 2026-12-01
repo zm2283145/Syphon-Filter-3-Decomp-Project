@@ -167,6 +167,13 @@ int32_t GameSysFuzzyDistPt2Pt(const int32_t *left, const int32_t *right);
 int32_t GetFuzzyDistancePoint2Point(const int32_t *left,
                                     const int32_t *right);
 void iTranslateString(uint8_t *node, int32_t dx, int32_t dy);
+uint32_t MovementBasicInfoReset(uint32_t *movement,
+                                const SfOffset4 *initial);
+uint32_t MovementBasicInfoUpdateCurrent(uint32_t *movement);
+uint32_t MovementBasicInfoUpdate(uint32_t *movement,
+                                 const SfOffset4 *position);
+int32_t GameVelocityToMilesPerHour(int32_t value);
+int32_t snd_GetDopplerPitchMod(int32_t value);
 uint32_t IsWideDoor(const uint8_t *gobj);
 void npcForcePath(uint8_t *npc, uint8_t path);
 uint32_t WeaponNumAvailable(const uint8_t *owner);
