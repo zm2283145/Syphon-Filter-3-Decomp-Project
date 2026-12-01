@@ -52,6 +52,15 @@ void EGSDisplayPointSourceInit(uint8_t *light);
 void EGSDisplayPointSourceParams(uint8_t *light, int16_t scale, uint32_t color);
 void EGSDisplayFlashlightParams(uint32_t *light, uint32_t red,
                                 uint32_t green, uint32_t blue);
+void EGSDisplayFlashlightFrame(uint32_t *light, SfAddress frame,
+                               uint8_t enabled);
+SfAddress GameCameraGetPrimaryGobj(const uint8_t *camera);
+void GameCameraRequestCut(uint8_t *camera);
+int32_t snd_RegisterXABlockWithLoc(uint8_t *state, SfAddress block);
+void snd_MuteMIDIChannel(uint8_t *state, uint32_t channel);
+void snd_UnmuteMIDIChannel(uint8_t *state, uint32_t channel);
+void iGameCameraScriptedCamGetMidPoint(const int16_t *left,
+                                       const int16_t *right, int16_t *output);
 
 typedef struct SfOffset4 {
     uint32_t word[4];

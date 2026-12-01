@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **79 exact shared functions, 6,032 code bytes**:
-fourteen source adaptations from SF1, thirty-one from SF2, and thirty-four new C reconstructions
+The SF3 retail build now has **86 exact shared functions, 6,296 code bytes**:
+fourteen source adaptations from SF1, thirty-two from SF2, and forty new C reconstructions
 guided by the SF2 prototype map. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -16,7 +16,8 @@ SF1 retail; SF2 map evidence is not claimed for that routine.
 The local prototype map and executable fingerprints are recorded in the
 shared-function manifest.
 
-Five later SF1 leads from its `reconstruction_batch25` research supply
+Five later SF1 leads from its `reconstruction_batch25` research, committed as
+`163ce1dc96b62eb44167326f1af2779cdf928530`, supply
 `EGSDisplayDeleteMovie`, `EGSDisplayFogOn`, `EGSDisplayPointSourceInit`,
 `EGSDisplayPointSourceParams`, and `EGSDisplayFlashlightParams`.
 That research traces the algorithms to pinned upstream commit
@@ -90,6 +91,11 @@ Commit `81ce8f49ec91ab66377ed792287087ef093f3dee` supplies
 supplies `NPCDeltaToPathPoint` and `iMovementGobjUpdateMovement`.
 Their complete SF2 retail bodies each have a unique aligned exact hit in
 all five SF3 builds, and the transferred C reproduces those SF3 bytes.
+Commit `82fb6c677f3a2670ec534d526ac7a836ae63216c` supplies
+`iGameCameraScriptedCamGetMidPoint`. Its 144-byte body is identical in all five
+SF3 builds. The signed 16-bit coordinate pairs are summed in full-width
+temporaries and divided by two with truncation toward zero; operand constraints
+retain the retail register allocation and full-width loads.
 
 | Name | SF2 retail | SF2 mapped prototype | SF3 retail | Exact bytes |
 | --- | --- | --- | --- | ---: |
@@ -124,10 +130,11 @@ all five SF3 builds, and the transferred C reproduces those SF3 bytes.
 | `NPCDeltaToPathPoint` | `0x8007C2B0` | `0x80078908` | `0x8007E85C` | 92 |
 | `NPCPathDeltaToAction` | `0x8007C30C` | `0x80078964` | `0x8007E8B8` | 76 |
 | `iMovementGobjUpdateMovement` | `0x8006852C` | `0x80065CA0` | `0x8006A98C` | 132 |
-| **SF2-sourced subtotal** | | | | **2,256** |
-| **Subtotal from sibling C** | | | | **2,996** |
+| `iGameCameraScriptedCamGetMidPoint` | `0x80037F00` | `0x80037A30` | `0x80038D48` | 144 |
+| **SF2-sourced subtotal** | | | | **2,400** |
+| **Subtotal from sibling C** | | | | **3,140** |
 
-The SF2 prototype map names thirty-four further routines. Thirty-one have
+The SF2 prototype map names forty further routines. Thirty-seven have
 complete instruction sequences shared with all five supplied SF3 builds;
 `EGSDisplayBuildLineF` and `EGSDisplayBuildTile1` instead have the additional
 SF3 first-word clear. `iTextGetWindowOffsets` matches four SF3 builds but has
@@ -172,7 +179,25 @@ the SF3 code returns the matching node address.
 | `EGSDisplayBuildLineF` | `0x80012C08` | `0x80012D8C` | 48 |
 | `EGSDisplayBuildTile1` | `0x80012C34` | `0x80012DBC` | 44 |
 | `iTextGetWindowOffsets` | `0x800A1874` | `0x800A96CC` | 156 |
-| **Grand total** | | | **6,032** |
+| `EGSDisplayFlashlightFrame` | `0x80017618` | `0x80017AD4` | 20 |
+| `GameCameraGetPrimaryGobj` | `0x80031488` | `0x800321EC` | 12 |
+| `GameCameraRequestCut` | `0x80035474` | `0x8003636C` | 12 |
+| `snd_RegisterXABlockWithLoc` | `0x800F4450` | `0x800FCC30` | 24 |
+| `snd_MuteMIDIChannel` | `0x800F6F0C` | `0x80100964` | 24 |
+| `snd_UnmuteMIDIChannel` | `0x800F6F24` | `0x8010097C` | 28 |
+| **SF3 map-guided subtotal** | | | **3,156** |
+| **Grand total** | | | **6,296** |
+
+The flashlight frame helper normalizes its byte flag and writes observed
+words at offsets 4 and 8. The camera getter reads offset `0xdc`, while the
+cut request sets byte `0x129a`. XA registration stores the address at
+offset `0x84`, returning zero for a non-null block and `-7` otherwise.
+Its empty compiler barrier preserves the store and return-value scheduling;
+SF2 independently verified this scheduling adjustment against both retail discs.
+MIDI mute and unmute update the halfword mask at offset `0x40`.
+Host builds explicitly mask shift counts to five bits; the PS1 build uses
+the R3000 variable-shift behavior directly. These offsets describe observed
+accesses, not a reconstruction of the complete original structures.
 
 The collision-center C marks one read of the output Y word volatile to retain
 the reload present in retail MIPS. This models an observed access; it does not
@@ -180,7 +205,7 @@ establish that the original field or pointer was declared volatile.
 
 `config/shared_functions.json` records the full SF3 retail fingerprints and
 corresponding addresses in the August prototype, October review prototype,
-and both demos. Seventy-seven code spans have identical bytes in those five SF3
+and both demos. Eighty-four code spans have identical bytes in those five SF3
 executables. `iTextGetWindowOffsets` has no full exact PAL-S demo hit.
 `EGSDisplayDeleteMovie` has an exact NTSC demo hit but no full exact hit in the
 August prototype, October prototype, or PAL-S demo. These absent matches are
