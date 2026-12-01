@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **136 exact shared functions, 11,268 code bytes**:
-seventeen source adaptations from SF1, sixty-nine from SF2, and fifty new C reconstructions
+The SF3 retail build now has **137 exact shared functions, 11,416 code bytes**:
+seventeen source adaptations from SF1, seventy from SF2, and fifty new C reconstructions
 guided by the SF2 prototype map. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -321,6 +321,19 @@ register constraints. Empty compare/result constraints retain the exact
 shared return without emitted instructions. Volatile pointer views
 preserve the two observed loads, not a proven original volatile type.
 
+Commit `acc10d65f3e2494dfcf1427a9c47e99d26c73774` supplies
+`JoystickGobjIsInFastWalkBack`. Its only nonrelocation change in SF3 is the
+independently observed owner input-pointer load from `0xf4`, not `0xdc`.
+The helper requires one of two eligible actors, state byte `0x0c` equal to
+one, a nonzero low byte of the actual `JoystickGobjIsInFullRetreat` return,
+and input byte `0x211` not equal to two. The cast is deliberately not a test
+of the full return word. The full 148-byte interval is named in both original
+prototypes, and the complete SF3 variant is unique in each build with actual
+callers and a call to its already verified FullRetreat entry.
+All five C rebuilds match independently using actual per-build actor words
+and call bindings; these bodies are not raw-identical. The three imported
+empty constraints preserve the call-result/comparison/shared-return schedule.
+
 | Name | SF2 retail | SF2 mapped prototype | SF3 retail | Exact bytes |
 | --- | --- | --- | --- | ---: |
 | `ObjectHelicopterPartsCheck` | `0x80047CE0` | `0x800469CC` | `0x80048D14` | 36 |
@@ -392,8 +405,9 @@ preserve the two observed loads, not a proven original volatile type.
 | `iAnimateFrameSaveOffLocalMatrix` | `0x800A0BD4` | `0x8009BAC0` | `0x800A3540` | 192 |
 | `EGSMath_VectorGetModulusAndNormalize` | `0x80022978` | `0x800223B0` | `0x8002311C` | 160 |
 | `iJoystickGobjShouldAllowTurning` | `0x80050B90` | `0x800503D8` (January) | `0x800520F0` | 248 |
-| **SF2-sourced subtotal** | | | | **6,700** |
-| **Subtotal from sibling C** | | | | **7,684** |
+| `JoystickGobjIsInFastWalkBack` (adapted) | `0x800503B4` | `0x8004E2C4` | `0x80051914` | 148 |
+| **SF2-sourced subtotal** | | | | **6,848** |
+| **Subtotal from sibling C** | | | | **7,832** |
 
 The SF2 prototype map names fifty further routines. Thirty-nine have
 complete instruction sequences shared with all five supplied SF3 builds;
@@ -462,7 +476,7 @@ the SF3 code returns the matching node address.
 | `EGSMemMalloc` | `0x80025544` | `0x80026274` | 108 |
 | `EGSMemFree` | `0x800255D4` | `0x800262E0` | 12 |
 | **SF3 map-guided subtotal** | | | **3,584** |
-| **Grand total** | | | **11,268** |
+| **Grand total** | | | **11,416** |
 
 `SYSGameInit` is a full 24-byte SF3 entry, rather than the named SF2
 prototype's 16 bytes. The startup call at `0x8002B078` targets its first
@@ -574,6 +588,7 @@ per-build GP/absolute data relocations rather than raw-identical bodies.
 The allocator initializer is likewise independently verified in all five
 builds. The other three allocator C bodies match only retail, October,
 and PAL-S with their observed GP, internal jump, and external-call bindings.
+FastWalkBack also needs its actual actor-word and FullRetreat call bindings.
 The three movement routines copy four-word blocks and update observed fields
 through byte offset `0x7c`. These accesses bound the current structure view;
 they do not establish the original type or every field meaning.
@@ -610,7 +625,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 136 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 137 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -630,7 +645,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 11,268 exact bytes, 11,216 lie in the main code scope
+module ownership. Of the 11,416 exact bytes, 11,364 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

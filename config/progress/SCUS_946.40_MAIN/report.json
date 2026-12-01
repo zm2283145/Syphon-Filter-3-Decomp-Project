@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 1.0895752,
+    "fuzzy_match_percent": 1.1039526,
     "total_code": "1029392",
-    "matched_code": "11216",
-    "matched_code_percent": 1.0895753,
+    "matched_code": "11364",
+    "matched_code_percent": 1.1039526,
     "matched_data_percent": 100.0,
     "total_functions": 1935,
-    "matched_functions": 135,
-    "matched_functions_percent": 6.9767447,
+    "matched_functions": 136,
+    "matched_functions_percent": 7.028424,
     "complete_data_percent": 100.0,
-    "total_units": 228
+    "total_units": 229
   },
   "units": [
     {
@@ -7048,45 +7048,75 @@
       }
     },
     {
-      "name": "core/unrecovered_80051914",
+      "name": "core/JoystickGobjIsInFastWalkBack",
       "measures": {
-        "total_code": "2012",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "148",
+        "matched_code": "148",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 4,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "2012",
+          "size": "148",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_80051914",
+          "name": "JoystickGobjIsInFastWalkBack",
           "size": "148",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/joystick_fast_walk_back.c"
+      }
+    },
+    {
+      "name": "core/unrecovered_800519A8",
+      "measures": {
+        "total_code": "1864",
+        "matched_data_percent": 100.0,
+        "total_functions": 3,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "1864",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_800519A8",
           "size": "676",
           "metadata": {},
-          "address": "148"
+          "address": "0"
         },
         {
           "name": "sub_80051C4C",
           "size": "772",
           "metadata": {},
-          "address": "824"
+          "address": "676"
         },
         {
           "name": "sub_80051F50",
           "size": "416",
           "metadata": {},
-          "address": "1596"
+          "address": "1448"
         }
       ],
       "metadata": {
