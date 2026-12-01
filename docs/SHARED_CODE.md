@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **70 exact shared functions, 5,488 code bytes**:
-nine source adaptations from SF1, twenty-eight from SF2, and thirty-three new C reconstructions
+The SF3 retail build now has **71 exact shared functions, 5,644 code bytes**:
+nine source adaptations from SF1, twenty-eight from SF2, and thirty-four new C reconstructions
 guided by the SF2 prototype map. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -100,11 +100,12 @@ adapted bodies compile exactly and each occurs once in all five SF3 builds.
 | **SF2-sourced subtotal** | | | | **1,956** |
 | **Subtotal from sibling C** | | | | **2,608** |
 
-The SF2 prototype map names thirty-three further routines. Thirty-one have
+The SF2 prototype map names thirty-four further routines. Thirty-one have
 complete instruction sequences shared with all five supplied SF3 builds;
 `EGSDisplayBuildLineF` and `EGSDisplayBuildTile1` instead have the additional
-SF3 first-word clear. Their C was reconstructed in this project and compiled
-byte for byte against SF3 retail.
+SF3 first-word clear. `iTextGetWindowOffsets` matches four SF3 builds but has
+no full exact hit in the PAL-S demo. Their C was reconstructed in this project
+and compiled byte for byte against SF3 retail.
 `EGSListFind` also appears in SF1 retail, but its SF1 version returns a Boolean;
 the SF3 code returns the matching node address.
 
@@ -143,7 +144,8 @@ the SF3 code returns the matching node address.
 | `EGSGeometry_GetFuzzyDistancePoint2Point` | `0x80027074` | `0x80027D88` | 148 |
 | `EGSDisplayBuildLineF` | `0x80012C08` | `0x80012D8C` | 48 |
 | `EGSDisplayBuildTile1` | `0x80012C34` | `0x80012DBC` | 44 |
-| **Grand total** | | | **5,488** |
+| `iTextGetWindowOffsets` | `0x800A1874` | `0x800A96CC` | 156 |
+| **Grand total** | | | **5,644** |
 
 The collision-center C marks one read of the output Y word volatile to retain
 the reload present in retail MIPS. This models an observed access; it does not
@@ -151,8 +153,10 @@ establish that the original field or pointer was declared volatile.
 
 `config/shared_functions.json` records the full SF3 retail fingerprints and
 corresponding addresses in the August prototype, October review prototype,
-and both demos. All seventy code spans have identical bytes in those five SF3
-executables. The addresses differ by build and should never be mixed.
+and both demos. Seventy code spans have identical bytes in those five SF3
+executables; `iTextGetWindowOffsets` has no full exact PAL-S demo hit, recorded
+as a null address rather than an inferred match. The addresses differ by build
+and should never be mixed.
 The three movement routines copy four-word blocks and update observed fields
 through byte offset `0x7c`. These accesses bound the current structure view;
 they do not establish the original type or every field meaning.
@@ -189,7 +193,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk`, maspsx, and GNU MIPS
-binutils to the seventy exact SF3 retail function bodies. `SpriteSetMultiXY`
+binutils to the seventy-one exact SF3 retail function bodies. `SpriteSetMultiXY`
 requires the pinned `gcc-2.7.2-psx` variant and `--expand-div`; these settings
 are recorded per function. Reproduce locally with
 the supplied retail executable:
@@ -209,7 +213,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 5,488 exact bytes, 5,436 lie in the main code scope
+module ownership. Of the 5,644 exact bytes, 5,592 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
@@ -220,3 +224,10 @@ The SF2 matching C reproduces all 68 SF3 retail bytes and is included above.
 The six adapted packet builders retain SF2's volatile accesses and register
 bindings to reproduce the observed instruction order. These are matching
 constraints, not evidence that the original source used those declarations.
+
+`iTextGetWindowOffsets` sums byte-sized glyph widths from the observed linked
+list, applies the window's scale and alignment flags, and writes two halfword
+offsets. Its register bindings and empty barriers retain retail's explicit
+byte sign extension and delayed read of the multiplication result from LO.
+The null check around one flag read is retained from the executable; earlier
+accesses still require a non-null window.

@@ -37,6 +37,8 @@ int32_t iJoystickGobjIsInRegularOrFallingRunAnimation(uint8_t *object);
 void iGameCameraScriptedCamCollapsePathToSinglePoint(uint8_t *path,
                                                      int32_t count);
 void iTextAnimateStringOff(uint8_t *node);
+void iTextGetWindowOffsets(const uint8_t *window, uint16_t *x,
+                           uint16_t *y);
 
 typedef struct SfOffset4 {
     uint32_t word[4];
