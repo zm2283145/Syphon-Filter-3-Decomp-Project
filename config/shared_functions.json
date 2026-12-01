@@ -52,6 +52,231 @@
   },
   "functions": [
     {
+      "name": "EGSFrameSetPosition",
+      "address": "0x800258D4",
+      "size": 204,
+      "source_path": "src/recovered/frame_set_position.c",
+      "assembler_flags": [],
+      "target_sha256": "d13e7b39b9a513dcd446f8a75f5d52a730523eeea6772ba3370be34359575e2c",
+      "linker_symbols": {
+        "EGSFrameTransformPoint": "0x80025DC4"
+      },
+      "source_project": "sf3_reconstruction_from_sf2_map",
+      "regional_linker_symbols": {
+        "august": {
+          "EGSFrameTransformPoint": "0x800265C4"
+        },
+        "october": {
+          "EGSFrameTransformPoint": "0x80025E80"
+        },
+        "demo_ntsc": {
+          "EGSFrameTransformPoint": "0x80025E4C"
+        },
+        "demo_pal_s": {
+          "EGSFrameTransformPoint": "0x800257E4"
+        }
+      },
+      "prototype_c_verified": true,
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "sf3_august_address": "0x800260D4",
+      "sf3_august_sha256": "1f8f69cde4fdacf730abbf8e92840abf9c6afb11a9d143e81531929f4ac7eef9",
+      "sf3_october_address": "0x80025990",
+      "sf3_october_sha256": "7c93cd8945ae7252865afba420c86384e556a3ca4d6607cd53cff2a26f42f919",
+      "sf3_demo_ntsc_address": "0x8002595C",
+      "sf3_demo_ntsc_sha256": "b3330965c96b8d58597d0450a034bf4711f1f8f6520b7eef2e0906010663211c",
+      "sf3_demo_pal_s_address": "0x800252F4",
+      "sf3_demo_pal_s_sha256": "2c6a36e906ea9d4c98f43e8cc81c881034829a940f8f96e766872be852c7ae80",
+      "sf2_prototype_address": "0x80024B68",
+      "sf2_prototype_size": 204,
+      "sf2_prototype_sha256": "08376a2953bd17b578559d8dac097b1d11d5bbf2e92d938ce6927e941cb5e9aa",
+      "sf2_january_prototype_address": "0x80024E78",
+      "sf2_january_prototype_size": 204,
+      "sf2_january_prototype_sha256": "69bd1c3215a03d095521e33bf248853ddd04854000c115ce74e0c2c69bb0752c",
+      "source_provenance": "OWNplainnative reconstruction from completeactual204/BOTHnamedoriginals.BoundedpublicSF1e4a31/game_batch32.c/e7879855 symbollookup foundNOsetterdefinition inTHATFILE; no globalabsence/firstsource-everclaim and no peerC/guestalgorithm/headerimport. BEFOREC entireunique204/all7; ONLY2genuineJALfields+closedJ180vary; closedbranch124/JR196+delayNOP200 unchanged.BothcallsbindrealcanonicalTransformPoint144/full144freshhashall7;actualentryfollowscanonicalGetPosition300, mappedboundary204followedbyseparateParent60. FIRSTplainnative/defaultCDK-G8-G0 whole204/all5actual+BOTHtrueoriginals7completeCchecks EXACT9.10386259999359s.UseexistingSfFrame/SfFrameNode/min32matrix/min12vector/addresscasts;no field/typeextent/APIchange. ActualargsSP16/SP32 andrealproducer12Boutput+loadsproveTWObranchscoped12Blocals, NOT16Bpadding/artificialarray.Preserveallmutableframe->node reloads foreachtranslationstore+finalbyte.Byte44=1provesONLYmin45accessednodebytes, NOToriginal48Bstruct/allocation/flagmeaning; parentword32forwardedasFULLreferenceword withoutoriginalformalpointertypeclaim. All255oldnames+intervalsexcludedBEFOREcompiler,includingSF1ce88GetDrawing20/CdInit48 andSF2743Axes176 beforebodyimport.Canonicalpointcountonce/no newcallee/SDK C; Parent60notreconstructed.All255oldrows/C/APIs unchanged; no private324/500/parent/SDKholds retried,asm/qualifiers/constraints/volatile/barriers/padding/ABIforcing/newflags/matcherpolicychanges.",
+      "entry_evidence": {
+        "own_complete204_native_reconstruction": true,
+        "unique_whole204_all_five_and_both_originals": true,
+        "references": {
+          "retail": {
+            "whole_unique_setter_reference_bytes": 204,
+            "closed_internal_j_offset": 180,
+            "closed_branch_target_offset": 124,
+            "closed_jr196_delay_nop200": true,
+            "genuine_canonical_transform_point_two_calls": "0x80025DC4",
+            "canonical_point_reference_bytes": 144,
+            "canonical_point_sha256": "3c0edf0b1f07692945cd4cc1f223fd84585c557b568630e1e8df1c3ee7f27d80",
+            "mandatory_frame_node_word_offset": 32,
+            "optional_node_parent_word_offset": 32,
+            "optional_node_translation_offsets": [
+              20,
+              24,
+              28
+            ],
+            "node_reloaded_for_each_translation_store_and_final_byte": true,
+            "optional_node_byte44_written_one": true,
+            "optional_node_access_minimum_bytes": 45,
+            "node_parent_original_formal_pointer_type_claimed": false,
+            "two_distinct_branch_local_bases": [
+              16,
+              32
+            ],
+            "local_vector_minimum_bytes_each": 12,
+            "local_y_unsigned_negation_before_destination_stores": true,
+            "node_null_translation_destination_is_frame_prefix": true,
+            "full_point_status_preserved_in_both_paths": true,
+            "existing_SfFrame_SfFrameNode_matrix32_vector12_views_reused": true,
+            "canonical_point_new_source_C_or_byte_credit": false,
+            "parent60_source_C_or_byte_credit": false,
+            "sdk_provider_or_private_source_import": false,
+            "original_extent_units_capacity_allocation_or_flag_role_claimed": false
+          },
+          "august": {
+            "whole_unique_setter_reference_bytes": 204,
+            "closed_internal_j_offset": 180,
+            "closed_branch_target_offset": 124,
+            "closed_jr196_delay_nop200": true,
+            "genuine_canonical_transform_point_two_calls": "0x800265C4",
+            "canonical_point_reference_bytes": 144,
+            "canonical_point_sha256": "dc35e943a6ada69039c7507c725e048138a7063c4ff9fe81a9ca4ddfd19031cc",
+            "mandatory_frame_node_word_offset": 32,
+            "optional_node_parent_word_offset": 32,
+            "optional_node_translation_offsets": [
+              20,
+              24,
+              28
+            ],
+            "node_reloaded_for_each_translation_store_and_final_byte": true,
+            "optional_node_byte44_written_one": true,
+            "optional_node_access_minimum_bytes": 45,
+            "node_parent_original_formal_pointer_type_claimed": false,
+            "two_distinct_branch_local_bases": [
+              16,
+              32
+            ],
+            "local_vector_minimum_bytes_each": 12,
+            "local_y_unsigned_negation_before_destination_stores": true,
+            "node_null_translation_destination_is_frame_prefix": true,
+            "full_point_status_preserved_in_both_paths": true,
+            "existing_SfFrame_SfFrameNode_matrix32_vector12_views_reused": true,
+            "canonical_point_new_source_C_or_byte_credit": false,
+            "parent60_source_C_or_byte_credit": false,
+            "sdk_provider_or_private_source_import": false,
+            "original_extent_units_capacity_allocation_or_flag_role_claimed": false
+          },
+          "october": {
+            "whole_unique_setter_reference_bytes": 204,
+            "closed_internal_j_offset": 180,
+            "closed_branch_target_offset": 124,
+            "closed_jr196_delay_nop200": true,
+            "genuine_canonical_transform_point_two_calls": "0x80025E80",
+            "canonical_point_reference_bytes": 144,
+            "canonical_point_sha256": "208d46e4f5c68668e9a59f7ff4d196a296c37addc8a350e3e905e0121b46b056",
+            "mandatory_frame_node_word_offset": 32,
+            "optional_node_parent_word_offset": 32,
+            "optional_node_translation_offsets": [
+              20,
+              24,
+              28
+            ],
+            "node_reloaded_for_each_translation_store_and_final_byte": true,
+            "optional_node_byte44_written_one": true,
+            "optional_node_access_minimum_bytes": 45,
+            "node_parent_original_formal_pointer_type_claimed": false,
+            "two_distinct_branch_local_bases": [
+              16,
+              32
+            ],
+            "local_vector_minimum_bytes_each": 12,
+            "local_y_unsigned_negation_before_destination_stores": true,
+            "node_null_translation_destination_is_frame_prefix": true,
+            "full_point_status_preserved_in_both_paths": true,
+            "existing_SfFrame_SfFrameNode_matrix32_vector12_views_reused": true,
+            "canonical_point_new_source_C_or_byte_credit": false,
+            "parent60_source_C_or_byte_credit": false,
+            "sdk_provider_or_private_source_import": false,
+            "original_extent_units_capacity_allocation_or_flag_role_claimed": false
+          },
+          "demo_ntsc": {
+            "whole_unique_setter_reference_bytes": 204,
+            "closed_internal_j_offset": 180,
+            "closed_branch_target_offset": 124,
+            "closed_jr196_delay_nop200": true,
+            "genuine_canonical_transform_point_two_calls": "0x80025E4C",
+            "canonical_point_reference_bytes": 144,
+            "canonical_point_sha256": "7e8cee4278138dbfd492fb7d0aede3f45c5cb0c35b519ece27297c7e1aae7a2e",
+            "mandatory_frame_node_word_offset": 32,
+            "optional_node_parent_word_offset": 32,
+            "optional_node_translation_offsets": [
+              20,
+              24,
+              28
+            ],
+            "node_reloaded_for_each_translation_store_and_final_byte": true,
+            "optional_node_byte44_written_one": true,
+            "optional_node_access_minimum_bytes": 45,
+            "node_parent_original_formal_pointer_type_claimed": false,
+            "two_distinct_branch_local_bases": [
+              16,
+              32
+            ],
+            "local_vector_minimum_bytes_each": 12,
+            "local_y_unsigned_negation_before_destination_stores": true,
+            "node_null_translation_destination_is_frame_prefix": true,
+            "full_point_status_preserved_in_both_paths": true,
+            "existing_SfFrame_SfFrameNode_matrix32_vector12_views_reused": true,
+            "canonical_point_new_source_C_or_byte_credit": false,
+            "parent60_source_C_or_byte_credit": false,
+            "sdk_provider_or_private_source_import": false,
+            "original_extent_units_capacity_allocation_or_flag_role_claimed": false
+          },
+          "demo_pal_s": {
+            "whole_unique_setter_reference_bytes": 204,
+            "closed_internal_j_offset": 180,
+            "closed_branch_target_offset": 124,
+            "closed_jr196_delay_nop200": true,
+            "genuine_canonical_transform_point_two_calls": "0x800257E4",
+            "canonical_point_reference_bytes": 144,
+            "canonical_point_sha256": "8e7a182c814ad3e716438bc379c21e8c20a4ec0277546ca8383cd64da7510857",
+            "mandatory_frame_node_word_offset": 32,
+            "optional_node_parent_word_offset": 32,
+            "optional_node_translation_offsets": [
+              20,
+              24,
+              28
+            ],
+            "node_reloaded_for_each_translation_store_and_final_byte": true,
+            "optional_node_byte44_written_one": true,
+            "optional_node_access_minimum_bytes": 45,
+            "node_parent_original_formal_pointer_type_claimed": false,
+            "two_distinct_branch_local_bases": [
+              16,
+              32
+            ],
+            "local_vector_minimum_bytes_each": 12,
+            "local_y_unsigned_negation_before_destination_stores": true,
+            "node_null_translation_destination_is_frame_prefix": true,
+            "full_point_status_preserved_in_both_paths": true,
+            "existing_SfFrame_SfFrameNode_matrix32_vector12_views_reused": true,
+            "canonical_point_new_source_C_or_byte_credit": false,
+            "parent60_source_C_or_byte_credit": false,
+            "sdk_provider_or_private_source_import": false,
+            "original_extent_units_capacity_allocation_or_flag_role_claimed": false
+          }
+        },
+        "both_true_named_original_map_extents_verified": true,
+        "existing_minimum_views_and_existing_APIs_unchanged": true,
+        "two_distinct_branch_local_vectors_are12_not16_padding": true,
+        "mutable_node_reloads_and_byte44_write_preserved": true,
+        "all255_canonical_names_and_intervals_excluded_before_compiler": true,
+        "peer_source_C_imported": false,
+        "callee_or_SDK_new_source_C_credited": false,
+        "parent60_source_C_credited": false,
+        "original_full_node_extent_units_flag_role_or_allocation_claimed": false
+      },
+      "behavior_notes": "ThreeFULLnativewords: mandatorymutableframe,relative,inputvector12.Ifnodeword32nonnull: genuinePoint(input,relative,node.parentword32,local12); wrapnegatelocalY; RELOADframe.node beforeEACHstorelocalXYZtonode20/24/28 andbeforeBYTE44=1. Else Point(input,relative,NULL,local12),wrapnegatelocalY, storelocalXYZtoframe20/24/28. PreserveFULLPointreturnBOTHpaths; writesareNOTgatedonstatus. Real12BlocalsSP16/SP32, no arrays/stackpaddingcredit. No inventedframe/inputguard/errorfallback/units/normalization/originalfulltype/capacity/allocation/flagmeaning/calleeABI."
+    },
+    {
       "name": "EGSFrameGetPosition",
       "address": "0x800257A8",
       "size": 300,

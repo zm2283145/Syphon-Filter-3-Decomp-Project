@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **255 exact C functions, 26,876 code bytes**:
-27 source adaptations from SF1, 156 from SF2, and 72 independently reconstructed
+The SF3 retail build now has **256 exact C functions, 27,080 code bytes**:
+27 source adaptations from SF1, 156 from SF2, and 73 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -1559,8 +1559,34 @@ the SF3 code returns the matching node address.
 | `EGSDeviceGraphicsSetResolution` | `0x80020E18` | `0x80021F64` | 36 |
 | `EGSFrameUpdateNode` | `0x80023EA8` | `0x80024C14` | 32 |
 | `EGSFrameRotateLocalYXZ` | `0x800242E0` | `0x8002504C` | 36 |
-| **SF3 map-guided/native subtotal** | | | **5,208** |
-| **Grand total** | | | **26,876** |
+| `EGSFrameSetPosition` | `0x80024B68` | `0x800258D4` | 204 |
+| **SF3 map-guided/native subtotal** | | | **5,412** |
+| **Grand total** | | | **27,080** |
+
+The **own reconstruction** SetPosition204 is grounded in the entire unique
+body in all five actual builds and both whole named originals before C work.
+The first ordinary native reconstruction matches all seven with default
+CDK/G8/G0, using the existing frame, node, minimum32-byte matrix and
+minimum12-byte vector access views. No peer C or guest algorithm is imported;
+a bounded lookup in SF1's pinned `game_batch32.c` found no setter definition
+in that file, not proof of absence from the complete peer repository.
+
+The mandatory frame has an optional node word at32. With a node, real
+canonical TransformPoint144 receives the input vector, relative pointer,
+node word32 and a local12-byte output. LocalY is wrapping-negated, then
+**frame.node is reloaded before each ordered destination store** to node20/24/28
+and before setting node byte44 to one. Without a node, the third transform
+argument is null and the ordered stores instead target frame20/24/28.
+Both paths preserve the full transform return word; writes are not status-gated.
+
+Actual output arguments SP16/SP32 and the known producer's12-byte access
+establish two branch-scoped12-byte locals, not16-byte stack padding.
+The byte44 write establishes only a45-byte minimum accessed node span, not an
+original48-byte structure, allocation size or flag meaning. The full144-byte
+canonical callee is independently rechecked in every input and counted once;
+the separate mapped Parent60 remains reference-only with no C or header API.
+SF1's newly published drawing-environment20/CD-init48 routines were excluded
+as already canonical before source import or compiler work.
 
 The **own reconstruction** RotateLocalYXZ36 forwards the full frame pointer
 in the first two argument slots, followed by the full opaque rotation
@@ -1941,7 +1967,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 255 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 256 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -1976,7 +2002,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 26,876 exact bytes, 26,824 lie in the main code scope
+module ownership. Of the 27,080 exact bytes, 27,028 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
