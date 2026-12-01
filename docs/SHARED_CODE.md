@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **56 exact shared functions, 4,448 code bytes**:
-nine source adaptations from SF1, nineteen from SF2, and twenty-eight new C reconstructions
+The SF3 retail build now has **58 exact shared functions, 4,640 code bytes**:
+nine source adaptations from SF1, twenty-one from SF2, and twenty-eight new C reconstructions
 guided by the SF2 prototype map. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -48,6 +48,9 @@ Commit `0eee9223bf485a7f6bc1f25e4bec402a279ae2d4` supplies
 SF2 retail hashes each have one aligned SF3 hit in all five builds.
 Commit `7250b7df5bbe8773bdc4c8e48fb2987e94c0dc1d` supplies
 `GetHighestSetState`, whose 108-byte SF2 retail body is identical in SF3.
+Commit `6c09a53e5a1ec18c87314efc2b9ca19d34a1e7d7` supplies
+`iGameCameraScriptedCamCollapsePathToSinglePoint` and
+`iTextAnimateStringOff`. Both complete SF2 retail bodies are identical in SF3.
 
 | Name | SF2 retail | SF2 mapped prototype | SF3 retail | Exact bytes |
 | --- | --- | --- | --- | ---: |
@@ -70,8 +73,10 @@ Commit `7250b7df5bbe8773bdc4c8e48fb2987e94c0dc1d` supplies
 | `GameVelocityToMilesPerHour` | `0x8002D0E8` | `0x8002D3A4` | `0x8002DC5C` | 76 |
 | `snd_GetDopplerPitchMod` | `0x800F8744` | `0x800F66A4` | `0x800FB514` | 56 |
 | `GetHighestSetState` | `0x8002D134` | `0x8002CDE8` | `0x8002DCA8` | 108 |
-| **SF2-sourced subtotal** | | | | **1,280** |
-| **Subtotal from sibling C** | | | | **1,932** |
+| `iGameCameraScriptedCamCollapsePathToSinglePoint` | `0x800384C0` | `0x80037FF0` | `0x80039308` | 76 |
+| `iTextAnimateStringOff` | `0x800A8444` | `0x800A31FC` | `0x800AB078` | 116 |
+| **SF2-sourced subtotal** | | | | **1,472** |
+| **Subtotal from sibling C** | | | | **2,124** |
 
 The SF2 prototype map names twenty-eight further routines whose complete instruction
 sequences match in all five supplied SF3 builds. Their C was
@@ -109,7 +114,7 @@ the SF3 code returns the matching node address.
 | `MovementBasicInfoUpdateCurrent` | `0x80063C68` | `0x800689DC` | 136 |
 | `movementGobjIsStopMoving` | `0x80063950` | `0x800686C4` | 144 |
 | `iJoystickGobjIsInRegularOrFallingRunAnimation` | `0x8004F780` | `0x80052FF4` | 112 |
-| **Grand total** | | | **4,448** |
+| **Grand total** | | | **4,640** |
 
 The collision-center C marks one read of the output Y word volatile to retain
 the reload present in retail MIPS. This models an observed access; it does not
@@ -117,7 +122,7 @@ establish that the original field or pointer was declared volatile.
 
 `config/shared_functions.json` records the full SF3 retail fingerprints and
 corresponding addresses in the August prototype, October review prototype,
-and both demos. All fifty-six code spans have identical bytes in those five SF3
+and both demos. All fifty-eight code spans have identical bytes in those five SF3
 executables. The addresses differ by build and should never be mixed.
 The three movement routines copy four-word blocks and update observed fields
 through byte offset `0x7c`. These accesses bound the current structure view;
@@ -147,7 +152,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk`, maspsx, and GNU MIPS
-binutils to the fifty-six exact SF3 retail function bodies. `SpriteSetMultiXY`
+binutils to the fifty-eight exact SF3 retail function bodies. `SpriteSetMultiXY`
 requires the pinned `gcc-2.7.2-psx` variant and `--expand-div`; these settings
 are recorded per function. Reproduce locally with
 the supplied retail executable:
@@ -167,7 +172,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 4,448 exact bytes, 4,396 lie in the main code scope
+module ownership. Of the 4,640 exact bytes, 4,588 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

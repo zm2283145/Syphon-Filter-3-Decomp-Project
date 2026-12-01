@@ -10,6 +10,9 @@ typedef uint32_t SfAddress;
 
 int32_t GetHighestSetState(const uint8_t *flags, int32_t count);
 int32_t iJoystickGobjIsInRegularOrFallingRunAnimation(uint8_t *object);
+void iGameCameraScriptedCamCollapsePathToSinglePoint(uint8_t *path,
+                                                     int32_t count);
+void iTextAnimateStringOff(uint8_t *node);
 
 typedef struct SfOffset4 {
     uint32_t word[4];
