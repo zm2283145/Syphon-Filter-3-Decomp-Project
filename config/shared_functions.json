@@ -52,6 +52,968 @@
   },
   "functions": [
     {
+      "name": "StreamLock",
+      "address": "0x800A6934",
+      "size": 100,
+      "target_sha256": "fbddb92a35b54fe9c8013f7f528d0ad9806c84f1af450e8ce97a3c067c13f672",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "source_path": "src/recovered/stream_lock.c",
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "sf3_stream_pause_head": "0x80122708",
+        "sf3_stream_run_head": "0x801226F4",
+        "sf3_terrain_stream_pause": "0x80121F40",
+        "sf3_stream_state": "0x80121B88",
+        "PauseTerrainStream": "0x800A745C"
+      },
+      "source_project": "sf2",
+      "source_commit": "44d41686b57945faee3e38699ea8ca1638954501",
+      "source_file": "src/recovered/streaming_control.c",
+      "sf2_retail_address": "0x800A3E6C",
+      "sf2_retail_sha256": "ef7418753a0c82f44cbb18fbd4ae9041c9862e1a35b8104d4de4c8019ba4a695",
+      "source_provenance": "Pinned natural PSX C with project include/authored linked aliases/field views only; no asm, constraints, fixed registers, dummy padding or instruction edits. Six complete source units preserve native/regional coverage. Every claimed actual SF3 body freshly C-exact. Four whole-source modules also fresh C-exact in BOTH full named originals; no cherry-picked original-C claim for mixed native252/original232 Flush module.",
+      "behavior_notes": "Test pause BYTE first; select Run/Pause head by FULL state word==0. Empty selected list calls PauseTerrainStream and returns1 even if Pause sentinel case performs no change; otherwise0. No new guard.",
+      "entry_evidence": {
+        "unique_complete_actual_body_each_claimed_image": true,
+        "fresh_actual_executable_verification": true,
+        "no_runtime_overlay_load_address_claim": true
+      },
+      "sf2_prototype_address": "0x8009EE88",
+      "sf2_prototype_size": 100,
+      "sf2_prototype_sha256": "7aea7f05b335b487d22447e27108c735b233a5590418c1f443afe4711fb2d58f",
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_address": "0x800A2238",
+      "sf2_january_prototype_size": 100,
+      "sf2_january_prototype_sha256": "2215c3b9b9883f6bbb4f9e4fd64b33103e61bfbc2278ed8c16e84c3ef5ea7aee",
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "sf3_august_address": "0x800A80E8",
+      "sf3_august_sha256": "acc9200a6ba2f3c8153574695178394afcca650ef6f948c407ebf6fa6442241c",
+      "sf3_october_address": "0x800A6A1C",
+      "sf3_october_sha256": "2d6fe8428badf2a0cf7773e1ef7322f7452325974988f94025cbbe303f2ed42f",
+      "sf3_demo_ntsc_address": "0x800A7624",
+      "sf3_demo_ntsc_sha256": "9b99e734d3c4a56990b4364e1ce47b131a883b428da0797f628b3aec80e9f156",
+      "sf3_demo_pal_s_address": "0x800A6024",
+      "sf3_demo_pal_s_sha256": "5b6e5bccabc92584165e23fba763fab94608683b19808bacef93d0f30be4612f",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "sf3_stream_pause_head": "0x8012489C",
+          "sf3_stream_run_head": "0x80124888",
+          "sf3_terrain_stream_pause": "0x801240D4",
+          "sf3_stream_state": "0x80123D14",
+          "PauseTerrainStream": "0x800A8C2C"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "sf3_stream_pause_head": "0x80122830",
+          "sf3_stream_run_head": "0x8012281C",
+          "sf3_terrain_stream_pause": "0x80122068",
+          "sf3_stream_state": "0x80121CB0",
+          "PauseTerrainStream": "0x800A7544"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "sf3_stream_pause_head": "0x80123218",
+          "sf3_stream_run_head": "0x80123204",
+          "sf3_terrain_stream_pause": "0x80122A50",
+          "sf3_stream_state": "0x80122690",
+          "PauseTerrainStream": "0x800A8168"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "sf3_stream_pause_head": "0x80121070",
+          "sf3_stream_run_head": "0x8012105C",
+          "sf3_terrain_stream_pause": "0x801208C4",
+          "sf3_stream_state": "0x8012050C",
+          "PauseTerrainStream": "0x800A6B4C"
+        }
+      },
+      "uncredited_adjacent_synchronous_variant": {
+        "retail_address": "0x800A6998",
+        "size": 128,
+        "c_credit": false,
+        "notes": "SF3 adds mode0 call to independently bounded240B helper plus existing Unpause before two-Check0 loop. Two natural C forms compile136B/cache S0, not128; Sync and helper stay private/uncredited. No unchanged104B SF2 import."
+      }
+    },
+    {
+      "name": "FlushStreamReqList",
+      "address": "0x800A6B38",
+      "size": 104,
+      "target_sha256": "fc5ae825abc69c46cee97fdff5c1abd148080460239b455ca94d60fc9d0accad",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "source_path": "src/recovered/stream_flush_all.c",
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "EGSListRemove": "0x80026560",
+        "CdControlF": "0x800F8CBC",
+        "sf3_stream_pause_head": "0x80122708",
+        "sf3_stream_run_head": "0x801226F4",
+        "sf3_current_stream_request": "0x80121F3C",
+        "sf3_terrain_stream_pause": "0x80121F40",
+        "sf3_stream_state": "0x80121B88",
+        "CdControlB": "0x800F8DF0",
+        "CdSync": "0x800F8B18",
+        "sf3_stream_cd_result": "0x801226F8"
+      },
+      "source_project": "sf2",
+      "source_commit": "44d41686b57945faee3e38699ea8ca1638954501",
+      "source_file": "src/recovered/streaming_control.c",
+      "sf2_retail_address": "0x800A4058",
+      "sf2_retail_sha256": "2fa476084ffd13a10d2adbf4096314d6ecbdf4a0865b1552e0d74d70c6f6efd0",
+      "source_provenance": "Pinned natural PSX C with project include/authored linked aliases/field views only; no asm, constraints, fixed registers, dummy padding or instruction edits. Six complete source units preserve native/regional coverage. Every claimed actual SF3 body freshly C-exact. Four whole-source modules also fresh C-exact in BOTH full named originals; no cherry-picked original-C claim for mixed native252/original232 Flush module.",
+      "behavior_notes": "Capture next NODE and its request VALUE before genuine Remove; AFTER Remove write full marker+1C=-1 on saved request. Actual SF3 uses release240B/older264B Remove, not SF2's172B body. Original mapped84B Flush omits marker/frame differs and is reference-only, not this104B C.",
+      "entry_evidence": {
+        "unique_complete_actual_body_each_claimed_image": true,
+        "fresh_actual_executable_verification": true,
+        "no_runtime_overlay_load_address_claim": true
+      },
+      "sf2_prototype_address": "0x8009F074",
+      "sf2_prototype_size": 84,
+      "sf2_prototype_sha256": "a9281f63c2204a622282a27ea2d98e9156b3a207321e173211a05e4968b0890c",
+      "sf2_prototype_whole_source_c_verified": false,
+      "sf2_january_prototype_address": "0x800A2424",
+      "sf2_january_prototype_size": 84,
+      "sf2_january_prototype_sha256": "040b20b008ae1809ddd58b17e7a32a691bec2e0334c5bac2f881c1a6a09b390b",
+      "sf2_january_prototype_whole_source_c_verified": false,
+      "sf3_august_address": "0x800A82EC",
+      "sf3_august_sha256": "d05ba0dfb23dec119c2298092a0072931db669d8e080860480285420935a5653",
+      "sf3_october_address": "0x800A6C20",
+      "sf3_october_sha256": "2c992a1c4e9175ae643f0740fcd4b719916737521fbef6a8a32d4fb12538e2c2",
+      "sf3_demo_ntsc_address": "0x800A7828",
+      "sf3_demo_ntsc_sha256": "f68b4ef8c26d31109d3c4f597f4b39d49f5ceced4558bcc926829f4783366307",
+      "sf3_demo_pal_s_address": "0x800A6228",
+      "sf3_demo_pal_s_sha256": "d55b7aad3448cc22347e90ffa455744c1bcf93a9642b0252912953b3735819c8",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "EGSListRemove": "0x80026E74",
+          "CdControlF": "0x800FA99C",
+          "sf3_stream_pause_head": "0x8012489C",
+          "sf3_stream_run_head": "0x80124888",
+          "sf3_current_stream_request": "0x801240D0",
+          "sf3_terrain_stream_pause": "0x801240D4",
+          "sf3_stream_state": "0x80123D14",
+          "CdControlB": "0x800FAAD0",
+          "CdSync": "0x800FA7F8",
+          "sf3_stream_cd_result": "0x8012488C"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "EGSListRemove": "0x8002661C",
+          "CdControlF": "0x800F8DA4",
+          "sf3_stream_pause_head": "0x80122830",
+          "sf3_stream_run_head": "0x8012281C",
+          "sf3_current_stream_request": "0x80122064",
+          "sf3_terrain_stream_pause": "0x80122068",
+          "sf3_stream_state": "0x80121CB0",
+          "CdControlB": "0x800F8ED8",
+          "CdSync": "0x800F8C00",
+          "sf3_stream_cd_result": "0x80122820"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "EGSListRemove": "0x800266FC",
+          "CdControlF": "0x800F9560",
+          "sf3_stream_pause_head": "0x80123218",
+          "sf3_stream_run_head": "0x80123204",
+          "sf3_current_stream_request": "0x80122A4C",
+          "sf3_terrain_stream_pause": "0x80122A50",
+          "sf3_stream_state": "0x80122690",
+          "CdControlB": "0x800F9694",
+          "CdSync": "0x800F93BC",
+          "sf3_stream_cd_result": "0x80123208"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "EGSListRemove": "0x80025F80",
+          "CdControlF": "0x800F7860",
+          "sf3_stream_pause_head": "0x80121070",
+          "sf3_stream_run_head": "0x8012105C",
+          "sf3_current_stream_request": "0x801208C0",
+          "sf3_terrain_stream_pause": "0x801208C4",
+          "sf3_stream_state": "0x8012050C",
+          "CdControlB": "0x800F7994",
+          "CdSync": "0x800F76BC",
+          "sf3_stream_cd_result": "0x80121060"
+        }
+      }
+    },
+    {
+      "name": "FlushAllStreamRequests",
+      "address": "0x800A6BA0",
+      "size": 76,
+      "target_sha256": "b8bdb57c72593403495b4926b80f64ed04fad7534726a37e04ffda8bff403394",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "source_path": "src/recovered/stream_flush_all.c",
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "EGSListRemove": "0x80026560",
+        "CdControlF": "0x800F8CBC",
+        "sf3_stream_pause_head": "0x80122708",
+        "sf3_stream_run_head": "0x801226F4",
+        "sf3_current_stream_request": "0x80121F3C",
+        "sf3_terrain_stream_pause": "0x80121F40",
+        "sf3_stream_state": "0x80121B88",
+        "CdControlB": "0x800F8DF0",
+        "CdSync": "0x800F8B18",
+        "sf3_stream_cd_result": "0x801226F8"
+      },
+      "source_project": "sf2",
+      "source_commit": "44d41686b57945faee3e38699ea8ca1638954501",
+      "source_file": "src/recovered/streaming_control.c",
+      "sf2_retail_address": "0x800A40C0",
+      "sf2_retail_sha256": "54d594ca88acf72186c2a3fff9e2567db0bd39622c03f614106a29a3641de4bf",
+      "source_provenance": "Pinned natural PSX C with project include/authored linked aliases/field views only; no asm, constraints, fixed registers, dummy padding or instruction edits. Six complete source units preserve native/regional coverage. Every claimed actual SF3 body freshly C-exact. Four whole-source modules also fresh C-exact in BOTH full named originals; no cherry-picked original-C claim for mixed native252/original232 Flush module.",
+      "behavior_notes": "CdControlF(9,NULL), select head by FULL state==0 Run/otherwisePause, flush then clear CURRENT NODE word and pause BYTE. F308 is distinct from existing CdControl316/B332; no SDK C credit.",
+      "entry_evidence": {
+        "unique_complete_actual_body_each_claimed_image": true,
+        "fresh_actual_executable_verification": true,
+        "no_runtime_overlay_load_address_claim": true
+      },
+      "sf2_prototype_address": "0x8009F0C8",
+      "sf2_prototype_size": 76,
+      "sf2_prototype_sha256": "ab591f71e3fac96e3f452b172a65916e837d313e42010ec1211f8ef32c2c671d",
+      "sf2_prototype_whole_source_c_verified": false,
+      "sf2_january_prototype_address": "0x800A2478",
+      "sf2_january_prototype_size": 76,
+      "sf2_january_prototype_sha256": "de612c5a5622a4698f20472b9fc3dfa88a6c24a2ec3ef2ac3ce69a352aff676b",
+      "sf2_january_prototype_whole_source_c_verified": false,
+      "sf3_august_address": "0x800A8354",
+      "sf3_august_sha256": "c503c6de3a8ff6a518ba3042b9b18a43e15770962597f9153be673e45dd70d7f",
+      "sf3_october_address": "0x800A6C88",
+      "sf3_october_sha256": "e3cafbbc335bdd76f5881666c42ef290abcdd5bdc51233753c5a5f8f48dc040f",
+      "sf3_demo_ntsc_address": "0x800A7890",
+      "sf3_demo_ntsc_sha256": "4b621b7f9c9a5f60ef0eeb0605edc132c6a7b9ff4dbfd8d2bee0ca911ab49c44",
+      "sf3_demo_pal_s_address": "0x800A6290",
+      "sf3_demo_pal_s_sha256": "265318329af9109a33574dc488516aa813c4df1b6b03093ac4910cac01b3d472",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "EGSListRemove": "0x80026E74",
+          "CdControlF": "0x800FA99C",
+          "sf3_stream_pause_head": "0x8012489C",
+          "sf3_stream_run_head": "0x80124888",
+          "sf3_current_stream_request": "0x801240D0",
+          "sf3_terrain_stream_pause": "0x801240D4",
+          "sf3_stream_state": "0x80123D14",
+          "CdControlB": "0x800FAAD0",
+          "CdSync": "0x800FA7F8",
+          "sf3_stream_cd_result": "0x8012488C"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "EGSListRemove": "0x8002661C",
+          "CdControlF": "0x800F8DA4",
+          "sf3_stream_pause_head": "0x80122830",
+          "sf3_stream_run_head": "0x8012281C",
+          "sf3_current_stream_request": "0x80122064",
+          "sf3_terrain_stream_pause": "0x80122068",
+          "sf3_stream_state": "0x80121CB0",
+          "CdControlB": "0x800F8ED8",
+          "CdSync": "0x800F8C00",
+          "sf3_stream_cd_result": "0x80122820"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "EGSListRemove": "0x800266FC",
+          "CdControlF": "0x800F9560",
+          "sf3_stream_pause_head": "0x80123218",
+          "sf3_stream_run_head": "0x80123204",
+          "sf3_current_stream_request": "0x80122A4C",
+          "sf3_terrain_stream_pause": "0x80122A50",
+          "sf3_stream_state": "0x80122690",
+          "CdControlB": "0x800F9694",
+          "CdSync": "0x800F93BC",
+          "sf3_stream_cd_result": "0x80123208"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "EGSListRemove": "0x80025F80",
+          "CdControlF": "0x800F7860",
+          "sf3_stream_pause_head": "0x80121070",
+          "sf3_stream_run_head": "0x8012105C",
+          "sf3_current_stream_request": "0x801208C0",
+          "sf3_terrain_stream_pause": "0x801208C4",
+          "sf3_stream_state": "0x8012050C",
+          "CdControlB": "0x800F7994",
+          "CdSync": "0x800F76BC",
+          "sf3_stream_cd_result": "0x80121060"
+        }
+      },
+      "complete_external_sdk_bindings": {
+        "retail": {
+          "CdControlF": {
+            "address": "0x800F8CBC",
+            "size": 308,
+            "sha256": "8a336d3c8ee3649fc8a958ef15c6dfcb0bc396c244fa79e60cfa0a554e625014",
+            "c_credit": false
+          }
+        },
+        "august": {
+          "CdControlF": {
+            "address": "0x800FA99C",
+            "size": 308,
+            "sha256": "a5ce6d89c5a9747d12e5d6f1860a219fcef6859f5ad28de518fbf3d6fcc40588",
+            "c_credit": false
+          }
+        },
+        "october": {
+          "CdControlF": {
+            "address": "0x800F8DA4",
+            "size": 308,
+            "sha256": "451b1a8cb6d521abd38fdde9f7049e82e3299c439876d3402107b7f343e66c8d",
+            "c_credit": false
+          }
+        },
+        "demo_ntsc": {
+          "CdControlF": {
+            "address": "0x800F9560",
+            "size": 308,
+            "sha256": "c1d8e23450e0d2c4c41524f684282bec351c50ec3e4addad91420694a1bdbf81",
+            "c_credit": false
+          }
+        },
+        "demo_pal_s": {
+          "CdControlF": {
+            "address": "0x800F7860",
+            "size": 308,
+            "sha256": "cfb7c61cdb48d46df278760a9bbc8badbc0a02238a74f17205d027715685c100",
+            "c_credit": false
+          }
+        }
+      },
+      "sdk_binding_scope": "Full native308/332/32 SDK bodies independently strict-compared against actual SF2 with explicitly decoded LUI/low pairs incl nonadjacent delay slots, nested-call shared targets/data and closed J26. Both original SDK intervals independently named/bounded/hashed; no SDK/nested C credit."
+    },
+    {
+      "name": "iStopCD",
+      "address": "0x800A6BEC",
+      "size": 72,
+      "target_sha256": "0f06052ff43871b850be375fbadf53ceaa717e703451d711ca0fe3d985519219",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "source_path": "src/recovered/stream_flush_all.c",
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "EGSListRemove": "0x80026560",
+        "CdControlF": "0x800F8CBC",
+        "sf3_stream_pause_head": "0x80122708",
+        "sf3_stream_run_head": "0x801226F4",
+        "sf3_current_stream_request": "0x80121F3C",
+        "sf3_terrain_stream_pause": "0x80121F40",
+        "sf3_stream_state": "0x80121B88",
+        "CdControlB": "0x800F8DF0",
+        "CdSync": "0x800F8B18",
+        "sf3_stream_cd_result": "0x801226F8"
+      },
+      "source_project": "sf2",
+      "source_commit": "44d41686b57945faee3e38699ea8ca1638954501",
+      "source_file": "src/recovered/streaming_control.c",
+      "sf2_retail_address": "0x800A410C",
+      "sf2_retail_sha256": "3410961de2a69717688af5c02f05785f94aab26b8a88375ed6a6fae103a848a2",
+      "source_provenance": "Pinned natural PSX C with project include/authored linked aliases/field views only; no asm, constraints, fixed registers, dummy padding or instruction edits. Six complete source units preserve native/regional coverage. Every claimed actual SF3 body freshly C-exact. Four whole-source modules also fresh C-exact in BOTH full named originals; no cherry-picked original-C claim for mixed native252/original232 Flush module.",
+      "behavior_notes": "One stack parameter BYTE0, CdControlB(14,&parameter,result), then B(8,...), then CdSync(0,result); statuses ignored. Result is linked8B minimum byte view, no new allocation.",
+      "entry_evidence": {
+        "unique_complete_actual_body_each_claimed_image": true,
+        "fresh_actual_executable_verification": true,
+        "no_runtime_overlay_load_address_claim": true
+      },
+      "sf2_prototype_address": "0x8009F114",
+      "sf2_prototype_size": 72,
+      "sf2_prototype_sha256": "2b5ae3388a1925f65ba0bf2d172cec862fb808a424308ca7a6a00da8425af152",
+      "sf2_prototype_whole_source_c_verified": false,
+      "sf2_january_prototype_address": "0x800A24C4",
+      "sf2_january_prototype_size": 72,
+      "sf2_january_prototype_sha256": "b2549c5e91b7f72abbc35cc9052236acbd259a93c1d20be3b6836f82c03323e3",
+      "sf2_january_prototype_whole_source_c_verified": false,
+      "sf3_august_address": "0x800A83A0",
+      "sf3_august_sha256": "c6866ff6d5964ac853e9b60aa4d4473f844eba164d87062926ca2970479b80d8",
+      "sf3_october_address": "0x800A6CD4",
+      "sf3_october_sha256": "10f53ac20922b7f161a9a741c84907e02dac4327f3965e1d232e0c5ac79f9434",
+      "sf3_demo_ntsc_address": "0x800A78DC",
+      "sf3_demo_ntsc_sha256": "bd17150670d94d495ef8798d8d72cba2a2c70815e086c38174d00d5e3b99e186",
+      "sf3_demo_pal_s_address": "0x800A62DC",
+      "sf3_demo_pal_s_sha256": "4bfbc7c3d8cb307929edb473b63fc143aa2cede99379980f225f14318e2cdf79",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "EGSListRemove": "0x80026E74",
+          "CdControlF": "0x800FA99C",
+          "sf3_stream_pause_head": "0x8012489C",
+          "sf3_stream_run_head": "0x80124888",
+          "sf3_current_stream_request": "0x801240D0",
+          "sf3_terrain_stream_pause": "0x801240D4",
+          "sf3_stream_state": "0x80123D14",
+          "CdControlB": "0x800FAAD0",
+          "CdSync": "0x800FA7F8",
+          "sf3_stream_cd_result": "0x8012488C"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "EGSListRemove": "0x8002661C",
+          "CdControlF": "0x800F8DA4",
+          "sf3_stream_pause_head": "0x80122830",
+          "sf3_stream_run_head": "0x8012281C",
+          "sf3_current_stream_request": "0x80122064",
+          "sf3_terrain_stream_pause": "0x80122068",
+          "sf3_stream_state": "0x80121CB0",
+          "CdControlB": "0x800F8ED8",
+          "CdSync": "0x800F8C00",
+          "sf3_stream_cd_result": "0x80122820"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "EGSListRemove": "0x800266FC",
+          "CdControlF": "0x800F9560",
+          "sf3_stream_pause_head": "0x80123218",
+          "sf3_stream_run_head": "0x80123204",
+          "sf3_current_stream_request": "0x80122A4C",
+          "sf3_terrain_stream_pause": "0x80122A50",
+          "sf3_stream_state": "0x80122690",
+          "CdControlB": "0x800F9694",
+          "CdSync": "0x800F93BC",
+          "sf3_stream_cd_result": "0x80123208"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "EGSListRemove": "0x80025F80",
+          "CdControlF": "0x800F7860",
+          "sf3_stream_pause_head": "0x80121070",
+          "sf3_stream_run_head": "0x8012105C",
+          "sf3_current_stream_request": "0x801208C0",
+          "sf3_terrain_stream_pause": "0x801208C4",
+          "sf3_stream_state": "0x8012050C",
+          "CdControlB": "0x800F7994",
+          "CdSync": "0x800F76BC",
+          "sf3_stream_cd_result": "0x80121060"
+        }
+      },
+      "complete_external_sdk_bindings": {
+        "retail": {
+          "CdControlB": {
+            "address": "0x800F8DF0",
+            "size": 332,
+            "sha256": "cb7fceee40f9dbf9bd48e78b51f27a2246046b74376707284775b08b7d25894a",
+            "c_credit": false
+          },
+          "CdSync": {
+            "address": "0x800F8B18",
+            "size": 32,
+            "sha256": "ea057474f481b628ee90105c3d911c0439463266599f7d2a99fac01fd913a653",
+            "c_credit": false
+          }
+        },
+        "august": {
+          "CdControlB": {
+            "address": "0x800FAAD0",
+            "size": 332,
+            "sha256": "7440c0b3293bb79abea64a67021aae9805e3451898f3626cba980fa2bb680d06",
+            "c_credit": false
+          },
+          "CdSync": {
+            "address": "0x800FA7F8",
+            "size": 32,
+            "sha256": "312276b681259c84ea60d507004d1d97ac1be36be117c5d34945f0cd974cba77",
+            "c_credit": false
+          }
+        },
+        "october": {
+          "CdControlB": {
+            "address": "0x800F8ED8",
+            "size": 332,
+            "sha256": "ad0f3725b761b1830767461d06834ea69970440ef18789df58b227e0a10539c2",
+            "c_credit": false
+          },
+          "CdSync": {
+            "address": "0x800F8C00",
+            "size": 32,
+            "sha256": "eb04afe24e2f2839998f2a0444afeef98aa3c9c76a4ede86ad292e66f13e23c8",
+            "c_credit": false
+          }
+        },
+        "demo_ntsc": {
+          "CdControlB": {
+            "address": "0x800F9694",
+            "size": 332,
+            "sha256": "0fea270b84ecd94c20483ad22fc83fefa82de5b31aca1205aee161c6b4ac41a1",
+            "c_credit": false
+          },
+          "CdSync": {
+            "address": "0x800F93BC",
+            "size": 32,
+            "sha256": "4e8cea3f5a84771ae809ceb563657ddddf0d9c21a000118e387bfee54e4426ce",
+            "c_credit": false
+          }
+        },
+        "demo_pal_s": {
+          "CdControlB": {
+            "address": "0x800F7994",
+            "size": 332,
+            "sha256": "5579554fe0893982e2de95592bd6a1287f0903d73aa1bb7c3235f485281bf077",
+            "c_credit": false
+          },
+          "CdSync": {
+            "address": "0x800F76BC",
+            "size": 32,
+            "sha256": "ff977c21f5e4e85279e2144ee8ea56599a6d286a3a934273ae1af77878a71afb",
+            "c_credit": false
+          }
+        }
+      },
+      "sdk_binding_scope": "Full native308/332/32 SDK bodies independently strict-compared against actual SF2 with explicitly decoded LUI/low pairs incl nonadjacent delay slots, nested-call shared targets/data and closed J26. Both original SDK intervals independently named/bounded/hashed; no SDK/nested C credit."
+    },
+    {
+      "name": "PauseTerrainStream",
+      "address": "0x800A745C",
+      "size": 96,
+      "target_sha256": "b996aba5348feec8f1711589805626575418cfc1d1cedc93f3abb14ff171b9a3",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "source_path": "src/recovered/stream_pause.c",
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "sf3_current_stream_request": "0x80121F3C",
+        "sf3_terrain_stream_pause": "0x80121F40",
+        "CheckStreamRequests": "0x800A6FAC"
+      },
+      "source_project": "sf2",
+      "source_commit": "44d41686b57945faee3e38699ea8ca1638954501",
+      "source_file": "src/recovered/streaming_control.c",
+      "sf2_retail_address": "0x800A4A10",
+      "sf2_retail_sha256": "4c42fe44a87fcd4ead0bc60901148ad353fd413b5965fa1a89e92f2371e10233",
+      "source_provenance": "Pinned natural PSX C with project include/authored linked aliases/field views only; no asm, constraints, fixed registers, dummy padding or instruction edits. Six complete source units preserve native/regional coverage. Every claimed actual SF3 body freshly C-exact. Four whole-source modules also fresh C-exact in BOTH full named originals; no cherry-picked original-C claim for mixed native252/original232 Flush module.",
+      "behavior_notes": "Snapshot CURRENT LIST NODE, not request value. Skip if paused BYTE or exact CACA sentinel. For nonzero current call Check(1) AT LEAST ONCE until reloaded current changes, then set pause BYTE1. Preserve possible indefinite wait and no extra guard.",
+      "entry_evidence": {
+        "unique_complete_actual_body_each_claimed_image": true,
+        "fresh_actual_executable_verification": true,
+        "no_runtime_overlay_load_address_claim": true
+      },
+      "sf2_prototype_address": "0x8009F8FC",
+      "sf2_prototype_size": 96,
+      "sf2_prototype_sha256": "e1b6af5e605bd767e3bcf4d2a6752224c01032a5224b8647cfaac7dbf070bb43",
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_address": "0x800A2CF4",
+      "sf2_january_prototype_size": 96,
+      "sf2_january_prototype_sha256": "1ba8ed242c5b9865ec67a37fca7ff6db9d065614ba613159e0c21cdea02e544b",
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "sf3_august_address": "0x800A8C2C",
+      "sf3_august_sha256": "ddee0d72ae0b635bf2dcb8baa2eb56c0c657d07642e6b8169a675dc1552389b1",
+      "sf3_october_address": "0x800A7544",
+      "sf3_october_sha256": "e9417c45a44c2108bb79df095e1f74798a840ab590c14002dac3e6db788f590b",
+      "sf3_demo_ntsc_address": "0x800A8168",
+      "sf3_demo_ntsc_sha256": "a678fd5a6728fbb33cf1482aa26e66c10be2c89e23ce709331c57a86bda8790d",
+      "sf3_demo_pal_s_address": "0x800A6B4C",
+      "sf3_demo_pal_s_sha256": "e5d3adca377888dc28ed005339a3f57c1527616423d98ab89a0a3587762941e6",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "sf3_current_stream_request": "0x801240D0",
+          "sf3_terrain_stream_pause": "0x801240D4",
+          "CheckStreamRequests": "0x800A8760"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "sf3_current_stream_request": "0x80122064",
+          "sf3_terrain_stream_pause": "0x80122068",
+          "CheckStreamRequests": "0x800A7094"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "sf3_current_stream_request": "0x80122A4C",
+          "sf3_terrain_stream_pause": "0x80122A50",
+          "CheckStreamRequests": "0x800A7C9C"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "sf3_current_stream_request": "0x801208C0",
+          "sf3_terrain_stream_pause": "0x801208C4",
+          "CheckStreamRequests": "0x800A669C"
+        }
+      },
+      "external_check_service": {
+        "retail": {
+          "address": "0x800A6FAC",
+          "size": 1200,
+          "sha256": "9d1e199be88680f23a9c818364fc286ac30899b7ee4673b261593dec3fbc2901",
+          "c_credit": false,
+          "notes": "Complete actual interval, ends at independently bounded Pause; no relocation-equivalence or reconstructed-C claim."
+        },
+        "august": {
+          "address": "0x800A8760",
+          "size": 1228,
+          "sha256": "aa8a6a205299f47160d716052416bfdd0dfdedd2d9b6f9bb940cdd45ab868a03",
+          "c_credit": false,
+          "notes": "Complete actual interval, ends at independently bounded Pause; no relocation-equivalence or reconstructed-C claim."
+        },
+        "october": {
+          "address": "0x800A7094",
+          "size": 1200,
+          "sha256": "5c45ab739f2f6dc8b7a001fec8ba008f26aa4f5e8ac3b859a3e747074f0be56f",
+          "c_credit": false,
+          "notes": "Complete actual interval, ends at independently bounded Pause; no relocation-equivalence or reconstructed-C claim."
+        },
+        "demo_ntsc": {
+          "address": "0x800A7C9C",
+          "size": 1228,
+          "sha256": "fb46dbcc8294db7f44cf1f302ce81aa003e72fb42b64e46b1f6707b0b0605e00",
+          "c_credit": false,
+          "notes": "Complete actual interval, ends at independently bounded Pause; no relocation-equivalence or reconstructed-C claim."
+        },
+        "demo_pal_s": {
+          "address": "0x800A669C",
+          "size": 1200,
+          "sha256": "3af68ee9bf21b2559588d56c6838116dd25b3a2eeec91b2c0b23890591814a01",
+          "c_credit": false,
+          "notes": "Complete actual interval, ends at independently bounded Pause; no relocation-equivalence or reconstructed-C claim."
+        }
+      }
+    },
+    {
+      "name": "FlushStreamRequests",
+      "address": "0x800A74D0",
+      "size": 252,
+      "target_sha256": "1c2be50a79243a9f90a2f236d0883288bb96b417a65e98d3b8db689eba21eef7",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "source_path": "src/recovered/stream_flush_context.c",
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "EGSListRemove": "0x80026560",
+        "sf3_stream_pause_head": "0x80122708",
+        "sf3_stream_run_head": "0x801226F4",
+        "sf3_current_stream_request": "0x80121F3C",
+        "sf3_stream_state": "0x80121B88",
+        "sf3_stream_ack_identity": "0x8016879C",
+        "FlushedStreamCallback": "0x800A4D24"
+      },
+      "source_project": "sf2",
+      "source_commit": "44d41686b57945faee3e38699ea8ca1638954501",
+      "source_file": "src/recovered/streaming_control.c",
+      "sf2_retail_address": "0x800A4A84",
+      "sf2_retail_sha256": "2d42bdb579232479967e0c20d6411f1fa0115f9536760991c1e0977bcc394271",
+      "source_provenance": "Pinned natural PSX C with project include/authored linked aliases/field views only; no asm, constraints, fixed registers, dummy padding or instruction edits. Six complete source units preserve native/regional coverage. Every claimed actual SF3 body freshly C-exact. Four whole-source modules also fresh C-exact in BOTH full named originals; no cherry-picked original-C claim for mixed native252/original232 Flush module.",
+      "behavior_notes": "Snapshot selected walk head and CURRENT NODE; full32-bit context equality. Current request whose dispatch differs from mapped AckVram-derived ADDRESS IDENTITY gets actual Flushed callback, marker-1,current0. Loop caches request and next before Remove; reselect actual removal head after full state reload; marker-1 AFTER. No overlay runtime entry/execute claim. Two adjacent identical8B callbacks clear context+18; actual +74/+78 pointer producer selects SECOND, not empty callback/unique bytes.",
+      "entry_evidence": {
+        "unique_complete_actual_body_each_claimed_image": true,
+        "fresh_actual_executable_verification": true,
+        "no_runtime_overlay_load_address_claim": true
+      },
+      "sf2_prototype_address": "0x8009F970",
+      "sf2_prototype_size": 252,
+      "sf2_prototype_sha256": "8c18762e12d7ca67758795282c80600a5df2b9c079d9e97ddc4027f36e9b56fc",
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_address": "0x800A2D68",
+      "sf2_january_prototype_size": 252,
+      "sf2_january_prototype_sha256": "6b1a33049d7359bc55af8935d157b6b9a1015dd2f28333eb69ad66254fd717ef",
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "sf3_august_address": "0x800A8CA0",
+      "sf3_august_sha256": "cdd7c0e5b21f2a7355b41bc81ce97c3664a43ec2d308a2911c2bf51b473422b5",
+      "sf3_october_address": "0x800A75B8",
+      "sf3_october_sha256": "fb43ecf3a0a2c73493ce9be946e014e92eb6bd1e215833cec56efc66234944c3",
+      "sf3_demo_ntsc_address": "0x800A81DC",
+      "sf3_demo_ntsc_sha256": "b0ad67d96fc487a0636f79d49591c81aaf6af209d4c7330bb4136fe8605ce861",
+      "sf3_demo_pal_s_address": "0x800A6BC0",
+      "sf3_demo_pal_s_sha256": "5df7daadac07bfc713b52615fbabbd9bb59bf1a40057ec2a4d9c5515b7957a23",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "EGSListRemove": "0x80026E74",
+          "sf3_stream_pause_head": "0x8012489C",
+          "sf3_stream_run_head": "0x80124888",
+          "sf3_current_stream_request": "0x801240D0",
+          "sf3_stream_state": "0x80123D14",
+          "sf3_stream_ack_identity": "0x8016B134",
+          "FlushedStreamCallback": "0x800A631C"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "EGSListRemove": "0x8002661C",
+          "sf3_stream_pause_head": "0x80122830",
+          "sf3_stream_run_head": "0x8012281C",
+          "sf3_current_stream_request": "0x80122064",
+          "sf3_stream_state": "0x80121CB0",
+          "sf3_stream_ack_identity": "0x801688A4",
+          "FlushedStreamCallback": "0x800A4E0C"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "EGSListRemove": "0x800266FC",
+          "sf3_stream_pause_head": "0x80123218",
+          "sf3_stream_run_head": "0x80123204",
+          "sf3_current_stream_request": "0x80122A4C",
+          "sf3_stream_state": "0x80122690",
+          "sf3_stream_ack_identity": "0x80165F44",
+          "FlushedStreamCallback": "0x800A5858"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "EGSListRemove": "0x80025F80",
+          "sf3_stream_pause_head": "0x80121070",
+          "sf3_stream_run_head": "0x8012105C",
+          "sf3_current_stream_request": "0x801208C0",
+          "sf3_stream_state": "0x8012050C",
+          "sf3_stream_ack_identity": "0x8016369C",
+          "FlushedStreamCallback": "0x800A4414"
+        }
+      },
+      "external_flushed_callback": {
+        "retail": {
+          "address": "0x800A4D24",
+          "size": 8,
+          "sha256": "300eb0f9e586f55b7d5f259947478c232ad528458fc44d20b8584ee43638715c",
+          "c_credit": false,
+          "notes": "Two adjacent identical8B clear-context callbacks; actual full pointer producer at FlushStreamRequests+74/+78 selects SECOND entry. Following stack prologue independently bounds it. Never unique-bytes/empty-callback/C-credit."
+        },
+        "august": {
+          "address": "0x800A631C",
+          "size": 8,
+          "sha256": "300eb0f9e586f55b7d5f259947478c232ad528458fc44d20b8584ee43638715c",
+          "c_credit": false,
+          "notes": "Two adjacent identical8B clear-context callbacks; actual full pointer producer at FlushStreamRequests+74/+78 selects SECOND entry. Following stack prologue independently bounds it. Never unique-bytes/empty-callback/C-credit."
+        },
+        "october": {
+          "address": "0x800A4E0C",
+          "size": 8,
+          "sha256": "300eb0f9e586f55b7d5f259947478c232ad528458fc44d20b8584ee43638715c",
+          "c_credit": false,
+          "notes": "Two adjacent identical8B clear-context callbacks; actual full pointer producer at FlushStreamRequests+74/+78 selects SECOND entry. Following stack prologue independently bounds it. Never unique-bytes/empty-callback/C-credit."
+        },
+        "demo_ntsc": {
+          "address": "0x800A5858",
+          "size": 8,
+          "sha256": "300eb0f9e586f55b7d5f259947478c232ad528458fc44d20b8584ee43638715c",
+          "c_credit": false,
+          "notes": "Two adjacent identical8B clear-context callbacks; actual full pointer producer at FlushStreamRequests+74/+78 selects SECOND entry. Following stack prologue independently bounds it. Never unique-bytes/empty-callback/C-credit."
+        },
+        "demo_pal_s": {
+          "address": "0x800A4414",
+          "size": 8,
+          "sha256": "300eb0f9e586f55b7d5f259947478c232ad528458fc44d20b8584ee43638715c",
+          "c_credit": false,
+          "notes": "Two adjacent identical8B clear-context callbacks; actual full pointer producer at FlushStreamRequests+74/+78 selects SECOND entry. Following stack prologue independently bounds it. Never unique-bytes/empty-callback/C-credit."
+        }
+      }
+    },
+    {
+      "name": "InitStreamRequests",
+      "address": "0x800A6658",
+      "size": 88,
+      "target_sha256": "1dc27fa36547ea3a6e7821ca652de0cbc61835458004f287cce7f621d9458fba",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "source_path": "src/recovered/stream_init.c",
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "sf3_stream_requests": "0x8013A770",
+        "sf3_stream_texture_cache": "0x801226E0",
+        "sf3_stream_texture_cache_base": "0x80146950",
+        "sf3_current_stream_request": "0x80121F3C",
+        "sf3_stream_run_head": "0x801226F4",
+        "sf3_stream_pause_head": "0x80122708"
+      },
+      "source_project": "sf2",
+      "source_commit": "16ee228cf48e6df130f68720b25a51fef36ea03d",
+      "source_file": "src/recovered/streaming_queue.c",
+      "sf2_retail_address": "0x800A3B90",
+      "sf2_retail_sha256": "bc54ac2e8960bc62bff478db6998283490e44a28fd293d855c8760d34f0e2c99",
+      "source_provenance": "Pinned natural PSX C with project include/authored linked aliases/field views only; no asm, constraints, fixed registers, dummy padding or instruction edits. Six complete source units preserve native/regional coverage. Every claimed actual SF3 body freshly C-exact. Four whole-source modules also fresh C-exact in BOTH full named originals; no cherry-picked original-C claim for mixed native252/original232 Flush module.",
+      "behavior_notes": "Publish address-only texture-cache base, clear CURRENT NODE/Run/Pause HEAD WORDS, then exactly30 real36B slots: marker+1C=-1,index+20=0..29 only. Does NOT clear pause BYTE or other request/padding fields. Incomplete linked cache/pool views allocate no data; no original full global declaration or cache-base allocation extent claimed.",
+      "entry_evidence": {
+        "unique_complete_actual_body_each_claimed_image": true,
+        "fresh_actual_executable_verification": true,
+        "no_runtime_overlay_load_address_claim": true
+      },
+      "sf2_prototype_address": "0x8009EB28",
+      "sf2_prototype_size": 88,
+      "sf2_prototype_sha256": "25058dba8debdf48e0fa889939416854fabd0ab22a3d011a27520dd63b6e59fc",
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_address": "0x800A1ED8",
+      "sf2_january_prototype_size": 88,
+      "sf2_january_prototype_sha256": "e29ed5943471e0397d68e62003bb32791f1d74a9363773aa1b275f3196c1a668",
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "sf3_august_address": "0x800A7D88",
+      "sf3_august_sha256": "bd1f05be1833bda9d711e583661d687bc3cba54aeeb1c8711e503c8b33310a43",
+      "sf3_october_address": "0x800A6740",
+      "sf3_october_sha256": "3d08f9a290f312d5149035a26daeaa8e6a385749d6306a0a7a5aa8d4836daf8b",
+      "sf3_demo_ntsc_address": "0x800A72C4",
+      "sf3_demo_ntsc_sha256": "8f2ccdd1540b9e0304d81799b326f4997a50c0bd2d1ff07e43e94be696e0ac5d",
+      "sf3_demo_pal_s_address": "0x800A5D48",
+      "sf3_demo_pal_s_sha256": "0e8b5266c722c7675fd50db1f265b831c0c145a736a09c904807c75c662caaf0",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "sf3_stream_requests": "0x8013C914",
+          "sf3_stream_texture_cache": "0x80124874",
+          "sf3_stream_texture_cache_base": "0x80148AF4",
+          "sf3_current_stream_request": "0x801240D0",
+          "sf3_stream_run_head": "0x80124888",
+          "sf3_stream_pause_head": "0x8012489C"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "sf3_stream_requests": "0x8013A898",
+          "sf3_stream_texture_cache": "0x80122808",
+          "sf3_stream_texture_cache_base": "0x80146A78",
+          "sf3_current_stream_request": "0x80122064",
+          "sf3_stream_run_head": "0x8012281C",
+          "sf3_stream_pause_head": "0x80122830"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "sf3_stream_requests": "0x8013B1D0",
+          "sf3_stream_texture_cache": "0x801231F0",
+          "sf3_stream_texture_cache_base": "0x80147380",
+          "sf3_current_stream_request": "0x80122A4C",
+          "sf3_stream_run_head": "0x80123204",
+          "sf3_stream_pause_head": "0x80123218"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "sf3_stream_requests": "0x801390D8",
+          "sf3_stream_texture_cache": "0x80121048",
+          "sf3_stream_texture_cache_base": "0x80145288",
+          "sf3_current_stream_request": "0x801208C0",
+          "sf3_stream_run_head": "0x8012105C",
+          "sf3_stream_pause_head": "0x80121070"
+        }
+      }
+    },
+    {
+      "name": "StreamRequest",
+      "address": "0x800A66B0",
+      "size": 308,
+      "target_sha256": "4783852dc579be14802b6ebe4715eeefa7cf5b2e2d9c4a7fb6dca69206862211",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "source_path": "src/recovered/stream_request.c",
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "sf3_stream_state": "0x80121B88",
+        "sf3_stream_run_head": "0x801226F4",
+        "sf3_stream_pause_head": "0x80122708",
+        "CheckStreamRequests": "0x800A6FAC",
+        "sf3_stream_requests": "0x8013A770",
+        "EGSListAddToEnd": "0x800264C4"
+      },
+      "source_project": "sf2",
+      "source_commit": "16ee228cf48e6df130f68720b25a51fef36ea03d",
+      "source_file": "src/recovered/streaming_queue.c",
+      "sf2_retail_address": "0x800A3BE8",
+      "sf2_retail_sha256": "ffe77476c05468249117593426e841000a66e24e7fe8fae6ec527df987309299",
+      "source_provenance": "Pinned natural PSX C with project include/authored linked aliases/field views only; no asm, constraints, fixed registers, dummy padding or instruction edits. Six complete source units preserve native/regional coverage. Every claimed actual SF3 body freshly C-exact. Four whole-source modules also fresh C-exact in BOTH full named originals; no cherry-picked original-C claim for mixed native252/original232 Flush module.",
+      "behavior_notes": "Six-word API. FIRST FULL destination/context duplicate returnsNULL. Cache last NODE; FIRST NONZERO marker among30 real36B slots claims record. Write destination/sector/sectors/context/dispatch, completion0,marker0,and LOWBYTEkind; preserve3padding/index. Reselect full state/head, ListAddToEnd, RELOAD storedkind then Check(0) if nonzero. EXHAUSTION still appendsNULL then reads kind+C: no invented guard. Original340B assertion/S1/frame32 vs native308B/frame24 NOT full relocation equivalence.",
+      "entry_evidence": {
+        "unique_complete_actual_body_each_claimed_image": true,
+        "fresh_actual_executable_verification": true,
+        "no_runtime_overlay_load_address_claim": true
+      },
+      "sf2_prototype_address": "0x8009EB80",
+      "sf2_prototype_size": 340,
+      "sf2_prototype_sha256": "ca9ed71e5c797c41d75838f2a61b752806efcc9ba1572b656dd26713f981e2a7",
+      "sf2_prototype_whole_source_c_verified": false,
+      "sf2_january_prototype_address": "0x800A1F30",
+      "sf2_january_prototype_size": 340,
+      "sf2_january_prototype_sha256": "3fbd461906bb36ba2ab77d99f402e735bc91e6ef01f955f53a6559da4b121f4f",
+      "sf2_january_prototype_whole_source_c_verified": false,
+      "sf3_august_address": null,
+      "sf3_october_address": "0x800A6798",
+      "sf3_october_sha256": "7a3febc9d2c3cacc1b89f0c800bc39c75570c086ede991feadf31cee2e0bbbd5",
+      "sf3_demo_ntsc_address": null,
+      "sf3_demo_pal_s_address": "0x800A5DA0",
+      "sf3_demo_pal_s_sha256": "833c0f5e2b314cafdf1813753fd8397b1f37ecad936190e2a93a56d056953b5e",
+      "regional_linker_symbols": {
+        "october": {
+          "_gp": "0x80121A58",
+          "sf3_stream_state": "0x80121CB0",
+          "sf3_stream_run_head": "0x8012281C",
+          "sf3_stream_pause_head": "0x80122830",
+          "CheckStreamRequests": "0x800A7094",
+          "sf3_stream_requests": "0x8013A898",
+          "EGSListAddToEnd": "0x80026580"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "sf3_stream_state": "0x8012050C",
+          "sf3_stream_run_head": "0x8012105C",
+          "sf3_stream_pause_head": "0x80121070",
+          "CheckStreamRequests": "0x800A669C",
+          "sf3_stream_requests": "0x801390D8",
+          "EGSListAddToEnd": "0x80025EE4"
+        }
+      },
+      "external_check_service": {
+        "retail": {
+          "address": "0x800A6FAC",
+          "size": 1200,
+          "sha256": "9d1e199be88680f23a9c818364fc286ac30899b7ee4673b261593dec3fbc2901",
+          "c_credit": false,
+          "notes": "Complete actual interval, ends at independently bounded Pause; no relocation-equivalence or reconstructed-C claim."
+        },
+        "august": {
+          "address": "0x800A8760",
+          "size": 1228,
+          "sha256": "aa8a6a205299f47160d716052416bfdd0dfdedd2d9b6f9bb940cdd45ab868a03",
+          "c_credit": false,
+          "notes": "Complete actual interval, ends at independently bounded Pause; no relocation-equivalence or reconstructed-C claim."
+        },
+        "october": {
+          "address": "0x800A7094",
+          "size": 1200,
+          "sha256": "5c45ab739f2f6dc8b7a001fec8ba008f26aa4f5e8ac3b859a3e747074f0be56f",
+          "c_credit": false,
+          "notes": "Complete actual interval, ends at independently bounded Pause; no relocation-equivalence or reconstructed-C claim."
+        },
+        "demo_ntsc": {
+          "address": "0x800A7C9C",
+          "size": 1228,
+          "sha256": "fb46dbcc8294db7f44cf1f302ce81aa003e72fb42b64e46b1f6707b0b0605e00",
+          "c_credit": false,
+          "notes": "Complete actual interval, ends at independently bounded Pause; no relocation-equivalence or reconstructed-C claim."
+        },
+        "demo_pal_s": {
+          "address": "0x800A669C",
+          "size": 1200,
+          "sha256": "3af68ee9bf21b2559588d56c6838116dd25b3a2eeec91b2c0b23890591814a01",
+          "c_credit": false,
+          "notes": "Complete actual interval, ends at independently bounded Pause; no relocation-equivalence or reconstructed-C claim."
+        }
+      },
+      "uncredited_assertion_variants": {
+        "august": {
+          "address": "0x800A7DE0",
+          "size": 340,
+          "sha256": "7c455a97e688bbc03a20e511df60291d629cc6e200ce3a96cac2c5a5f9ede094",
+          "c_credit": false,
+          "notes": "Complete340B original-like assertion variant, genuinely called by older164B constructor; no308B C/padding/truncation claim."
+        },
+        "demo_ntsc": {
+          "address": "0x800A731C",
+          "size": 340,
+          "sha256": "78ddedf87cdabc06e9af0b34beaf8490947274cf7588b041c366c2ae67555d29",
+          "c_credit": false,
+          "notes": "Complete340B original-like assertion variant, genuinely called by older164B constructor; no308B C/padding/truncation claim."
+        }
+      }
+    },
+    {
       "name": "DataStreamCallback",
       "source_path": "src/recovered/data_stream_callback.c",
       "compiler": "gcc-2.7.2-cdk",
@@ -123,7 +1085,7 @@
       "sf2_retail_address": "0x800A3D78",
       "sf2_retail_sha256": "f229ac76ee6f238b6fb4975ff6e0f0e832802e7824a0f35cb8428ced8a62bd42",
       "source_provenance": "Pinned SF2 C/profile with project include/authored linked scalar aliases only. Split into four complete source groups for compiler/flag/regional coverage; paired Open88/HogBlock200 retain one contiguous288B unit. No emitted assembly; only pin's Open empty constraint. Every claimed actual image freshly C-exact; both named originals freshly C-exact except the deliberately different constructor.",
-      "behavior_notes": "Forward destination/sector/count to genuine six-argument allocator(kind0, actualCallback, fullcontext); unconditionally store guest completion to returned request+14 and return guest request pointer. Preserve possible null-result store. Only64B release body; older164B marker/assert variants explicitly not this C. Allocator308/340 external-only; actual36Bstride/30slots and dispatch+10/context+18 independently checked.",
+      "behavior_notes": "Forward destination/sector/count to genuine six-argument allocator(kind0, actualCallback, fullcontext); unconditionally store guest completion to returned request+14 and return guest request pointer. Preserve possible null-result store. Only64B release body; older164B marker/assert variants explicitly not this C. Native308 now separately C-credited at StreamRequest; older340 remains external-only; actual36Bstride/30slots and dispatch+10/context+18 independently checked.",
       "sf2_prototype_address": "0x8009ED30",
       "sf2_prototype_size": 164,
       "sf2_prototype_sha256": "8468f0831dd6cf2ced1c95cae1b36f8c17481daf30d92969b29512bc5c09b059",
@@ -137,14 +1099,15 @@
           "0x800A6B0C"
         ],
         "no_runtime_overlay_load_address_claim": true,
-        "allocator_validation": "Native308B all instructions independently compared to actual SF2 with strict whitelist: GPfields, four specific LUI/low data pairs including indexed+BC, two genuine calls, three closed ownJ26 edges. Existing EGSListAddToEnd entry independently checked; exact bounds before Callback/JR-delay, minimum fields/36Bstride/30slots inspected. No allocator C credit."
+        "allocator_validation": "Native308B all instructions independently compared to actual SF2 with strict whitelist: GPfields, four specific LUI/low data pairs including indexed+BC, two genuine calls, three closed ownJ26 edges. Existing EGSListAddToEnd entry independently checked; exact bounds before Callback/JR-delay, minimum fields/36Bstride/30slots inspected. Native308 subsequently freshly C-verified and counted ONCE at separate StreamRequest; this binding record adds no bytes. Older340 stays reference-only."
       },
       "external_request_allocator": {
         "retail": {
           "address": "0x800A66B0",
           "size": 308,
           "sha256": "4783852dc579be14802b6ebe4715eeefa7cf5b2e2d9c4a7fb6dca69206862211",
-          "c_credit": false
+          "c_credit": false,
+          "credited_separately": "StreamRequest"
         },
         "august": {
           "address": "0x800A7DE0",
@@ -156,7 +1119,8 @@
           "address": "0x800A6798",
           "size": 308,
           "sha256": "7a3febc9d2c3cacc1b89f0c800bc39c75570c086ede991feadf31cee2e0bbbd5",
-          "c_credit": false
+          "c_credit": false,
+          "credited_separately": "StreamRequest"
         },
         "demo_ntsc": {
           "address": "0x800A731C",
@@ -168,7 +1132,8 @@
           "address": "0x800A5DA0",
           "size": 308,
           "sha256": "833c0f5e2b314cafdf1813753fd8397b1f37ecad936190e2a93a56d056953b5e",
-          "c_credit": false
+          "c_credit": false,
+          "credited_separately": "StreamRequest"
         }
       },
       "sf3_august_address": null,

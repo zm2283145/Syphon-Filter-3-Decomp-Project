@@ -1,6 +1,6 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **177 exact shared functions, 17,076 code bytes**:
+The SF3 retail build now has **185 exact shared functions, 18,172 code bytes**:
 seventeen source adaptations from SF1, ninety-three from SF2, and fifty-six new C reconstructions
 guided by the SF2 prototype map. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
@@ -635,8 +635,16 @@ This does not establish a runtime overlay load address or add caller C credit.
 | `StreamOverlay` | `0x800A3DB8` | `0x8009EDD4` | `0x800A6880` | 180 |
 | `OpenHogForStreaming` | `0x800A3F38` | `0x8009EF54` | `0x800A6A18` | 88 |
 | `StreamHogBlock` | `0x800A3F90` | `0x8009EFAC` | `0x800A6A70` | 200 |
-| **SF2-sourced subtotal** | | | | **11,872** |
-| **Subtotal from sibling C** | | | | **12,856** |
+| `StreamLock` | `0x800A3E6C` | `0x8009EE88` | `0x800A6934` | 100 |
+| `FlushStreamReqList` | `0x800A4058` | `0x8009F074` (84B) | `0x800A6B38` | 104 |
+| `FlushAllStreamRequests` | `0x800A40C0` | `0x8009F0C8` | `0x800A6BA0` | 76 |
+| `iStopCD` | `0x800A410C` | `0x8009F114` | `0x800A6BEC` | 72 |
+| `PauseTerrainStream` | `0x800A4A10` | `0x8009F8FC` | `0x800A745C` | 96 |
+| `FlushStreamRequests` | `0x800A4A84` | `0x8009F970` | `0x800A74D0` | 252 |
+| `InitStreamRequests` | `0x800A3B90` | `0x8009EB28` | `0x800A6658` | 88 |
+| `StreamRequest` | `0x800A3BE8` | `0x8009EB80` (340B) | `0x800A66B0` | 308 |
+| **SF2-sourced subtotal** | | | | **12,968** |
+| **Subtotal from sibling C** | | | | **13,952** |
 
 Pinned SF2 `4a3ea24f2b4e404dacd8b137c5022739474f5c37` supplies the
 five streaming bodies. The callback is natural CDK; the others are PSX,
@@ -649,11 +657,12 @@ coverage, including the contiguous Open88/HogBlock200 group in all five.
 The callback invokes guest completion `+0x14` with **full** context
 `+0x18`, reloads context after the call, and stores its low byte only when
 the high byte is `0xFF`. Actual dispatch at `0x800A7214` loads the separate
-callback at request `+0x10` and passes the request address. The 28-byte
-typed view is not the allocator's allocation extent: the independently
-inspected allocator uses 30 slots with a 36-byte stride. Its complete
-308-byte release/340-byte older intervals are external bindings, no C
-credit. Constructor kind zero, six-argument ABI, and unguarded completion
+callback at request `+0x10` and passes the request address. The initial
+28-byte view is refined below to a 32-byte request within a genuine
+36-byte pool slot. The independently inspected allocator uses 30 slots;
+its 308-byte release body is now separately C-credited as `StreamRequest`,
+while older 340-byte intervals remain external-only. Constructor kind
+zero, six-argument ABI, and unguarded completion
 store on a potentially null returned request are preserved.
 
 Overlay loading retains wrapping 2,048-byte upward rounding and unsigned
@@ -664,6 +673,49 @@ streaming masks HeaderInfo's result to one byte, preserves context
 `>>11`, and ignores the queue return. No new null, alignment, overflow or
 success guards are added. Existing Search, position conversion and
 HeaderInfo C are reused without duplicate credit.
+
+Pinned SF2 `44d41686b57945faee3e38699ea8ca1638954501` supplies six
+control bodies (700 bytes), and `16ee228cf48e6df130f68720b25a51fef36ea03d`
+supplies Init88/Request308. All eight are natural PSX without assembly or
+constraints, using six complete source modules. Seven are freshly exact
+in **all five actual SF3 builds**; Request308 is exact in retail, October
+and PAL-S, with the older assertion-bearing 340-byte variants uncredited.
+The actual 104-byte Flush saves both node-next and request value before
+Remove, then writes marker `+0x1C = -1` **after** it. Original 84-byte
+Flush omits that store and is not an unchanged C match. Existing
+Remove240 and older external-only Remove264 bindings retain their
+previous separate coverage; neither is newly credited.
+
+The state selector is a **full word**, zero selecting Run and otherwise
+Pause. Pause snapshots the current **list node**, skips CACA/already-paused,
+and calls Check(1) at least once until current changes. Lock returns one
+after its Pause call even when the sentinel makes Pause a no-op. Context
+flush compares full context, caches its walk head but reselects the
+removal head, and treats the mapped AckVram-derived constant only as an
+**address identity**, not a proved runtime overlay entry. The replacement
+is the second of two adjacent identical eight-byte callbacks: the full
+pointer producer selects it, and its JR delay slot **clears context
+`+0x18`**, not an empty callback. The complete Check1200 release and
+Check1228 older SF3 intervals are external-only, not an asserted match
+to the mapped 1220-byte original.
+
+The SDK APIs here are separate complete F308/B332/Sync32 bindings, not
+the earlier CdControl316. Explicit high/low pairs, including nonadjacent
+delay-slot accesses, nested shared targets/data and closed jumps are
+independently checked. They add no SDK C credit. Init clears current and
+both head words, **not** the terrain-pause byte, and initializes only
+30 markers and indices in real 36-byte slots. Texture-cache storage is
+an incomplete linked word view; its assigned base is address-only.
+Request rejects the first full destination/context duplicate, claims the
+first **nonzero** marker, preserves padding/index, truncates kind to one
+byte, reselects its head, and reloads kind after ListAddToEnd.
+Exhaustion still appends null and then reads kind: no new guard is added.
+
+The adjacent SF3 synchronous wrapper is **128 bytes**, adding a mode-zero
+call to a separately bounded 240-byte helper and the existing Unpause
+before the two-Check(0) loop. Two bounded natural C shapes produce 136
+bytes with a cached S0 base instead. Both that wrapper and helper stay
+private/uncredited; the pinned 104-byte SF2 C is not imported unchanged.
 
 Pinned SF2 `1e82d4d3137f8cc68c8c51d16eac5fde0dd5bcf2` supplies the
 natural PSX HOG-open sources. SF3 Common is **360 bytes**, not the native
@@ -778,7 +830,7 @@ the SF3 code returns the matching node address.
 | `EGSHogGetBlockSize` | `0x80026A30` | `0x80027744` | 104 |
 | `EGSHogGetBlockInfoFromHeader` | `0x80026DA4` | `0x80027AB8` | 304 |
 | **SF3 map-guided subtotal** | | | **4,220** |
-| **Grand total** | | | **17,076** |
+| **Grand total** | | | **18,172** |
 
 The two HOG block helpers are independently authored from both named original
 intervals and actual SF3 code/callers; no sibling C was imported. Both complete
@@ -1010,7 +1062,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 177 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 185 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -1045,7 +1097,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 17,076 exact bytes, 17,024 lie in the main code scope
+module ownership. Of the 18,172 exact bytes, 18,120 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

@@ -216,11 +216,24 @@ extern SfAddress sf3_sound_bank_head;
 extern SfAddress sf3_sound_midi_head;
 
 typedef struct SfStreamRequestView {
-    uint8_t unknown_00[20];
+    SfAddress destination;
+    uint32_t sector, sectors;
+    uint8_t kind, unknown_0d[3];
+    SfAddress dispatch;
     SfAddress completion;
     uint32_t context;
+    int32_t marker_1c;
 } SfStreamRequestView;
 
+typedef struct SfStreamPoolSlotView {
+    SfStreamRequestView request;
+    int32_t index_20;
+} SfStreamPoolSlotView;
+
+void InitStreamRequests(void);
+extern SfStreamPoolSlotView sf3_stream_requests[];
+extern SfAddress sf3_stream_texture_cache[];
+extern uint8_t sf3_stream_texture_cache_base[];
 SfStreamRequestView *StreamRequest(SfAddress destination, uint32_t sector,
                                     uint32_t sectors, uint32_t kind,
                                     void (*done)(SfStreamRequestView *),
@@ -243,6 +256,23 @@ typedef struct SfListNode {
     uint32_t unknown_04;
     SfAddress next;
 } SfListNode;
+
+void FlushStreamReqList(SfAddress *list);
+void FlushAllStreamRequests(void);
+void iStopCD(void);
+void PauseTerrainStream(void);
+int32_t StreamLock(void);
+void FlushStreamRequests(uint32_t context);
+void CheckStreamRequests(int32_t mode);
+void FlushedStreamCallback(SfStreamRequestView *request);
+int32_t CdControlF(uint8_t command, const uint8_t *parameters);
+int32_t CdControlB(uint8_t command, const uint8_t *parameters, uint8_t *result);
+int32_t CdSync(int32_t mode, uint8_t *result);
+extern int32_t sf3_stream_state[];
+extern SfAddress sf3_stream_run_head, sf3_stream_pause_head;
+extern SfAddress sf3_current_stream_request;
+extern uint8_t sf3_terrain_stream_pause;
+extern uint8_t sf3_stream_cd_result[8], sf3_stream_ack_identity[];
 
 
 typedef struct SfCollisionBoxOwner12 {
@@ -319,6 +349,10 @@ _Static_assert(offsetof(SfMidiNode, id) == 8, "MIDI node ID offset");
 _Static_assert(offsetof(SfMidiNode, next) == 12, "MIDI node next offset");
 _Static_assert(offsetof(SfStreamRequestView, completion) == 0x14, "stream completion offset");
 _Static_assert(offsetof(SfStreamRequestView, context) == 0x18, "stream context offset");
+_Static_assert(offsetof(SfStreamRequestView, dispatch) == 0x10, "stream dispatch offset");
+_Static_assert(offsetof(SfStreamRequestView, marker_1c) == 0x1c, "stream marker offset");
+_Static_assert(offsetof(SfStreamPoolSlotView, index_20) == 0x20, "stream slot index offset");
+_Static_assert(sizeof(SfStreamPoolSlotView) == 36, "stream slot stride");
 _Static_assert(offsetof(SfListNode, next) == 8, "list next offset");
 _Static_assert(offsetof(SfCollisionBoxOwner12, pointer_08) == 8, "collision pointer offset");
 _Static_assert(offsetof(SfCollisionBoxFlags12, flags_0b) == 11, "collision flags offset");
