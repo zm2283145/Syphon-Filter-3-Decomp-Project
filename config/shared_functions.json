@@ -52,6 +52,144 @@
   },
   "functions": [
     {
+      "name": "EGSMath_ValueTan",
+      "address": "0x80023080",
+      "size": 100,
+      "source_path": "src/recovered/math_value_tan.c",
+      "assembler_flags": [],
+      "target_sha256": "1b6770135cf97c8896a32a04014334b962767834909e4b935f944edd67ab5250",
+      "linker_symbols": {
+        "rsin": "0x800F9344",
+        "rcos": "0x800F92A4",
+        "EGSMathFIXDiv": "0x80010698"
+      },
+      "source_project": "sf2",
+      "source_commit": "a7eb1a6e377f9ae179d7781c50a4b27fd67bd3e7",
+      "source_file": "src/recovered/math_value_tan.c",
+      "sf2_source_git_blob": "78bedd86dcf6cd6639f291e02f22751b402965cf",
+      "sf2_required_header_git_blob": "5ea41807fc8e5a65a754198be5f0de0b6e840295",
+      "sf2_retail_address": "0x800228DC",
+      "regional_linker_symbols": {
+        "august": {
+          "rsin": "0x800FB1A0",
+          "rcos": "0x800FB100",
+          "EGSMathFIXDiv": "0x80010698"
+        },
+        "october": {
+          "rsin": "0x800F9568",
+          "rcos": "0x800F94C8",
+          "EGSMathFIXDiv": "0x80010698"
+        },
+        "demo_ntsc": {
+          "rsin": "0x800F9D88",
+          "rcos": "0x800F9CE8",
+          "EGSMathFIXDiv": "0x80010698"
+        },
+        "demo_pal_s": {
+          "rsin": "0x800F8184",
+          "rcos": "0x800F80E4",
+          "EGSMathFIXDiv": "0x80010698"
+        }
+      },
+      "prototype_c_verified": true,
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "sf3_august_address": "0x80023880",
+      "sf3_august_sha256": "804b8afe73140ede013f308e4178e5ef7c5244377a2f5ad41cba5aceed679fd0",
+      "sf3_october_address": "0x8002313C",
+      "sf3_october_sha256": "def2b90aa943b332360bd68db0b79c70f47efdf6672a38ffc74a2409a24be81b",
+      "sf3_demo_ntsc_address": "0x80023108",
+      "sf3_demo_ntsc_sha256": "c191501c2137805a135081bd588ba2772fb463b456275e40d6feebb9072ce731",
+      "sf3_demo_pal_s_address": "0x80022AA0",
+      "sf3_demo_pal_s_sha256": "763d19fbaa528e33833ad492288bb6f62b6eb3abeb7612c0489cc4e7ef58f7dd",
+      "sf2_prototype_address": "0x80022314",
+      "sf2_prototype_size": 100,
+      "sf2_prototype_sha256": "421eb7f17f1923e55b1fc6ce08cb7503855fcdf44bdef3aa5e13ec22cb04db1c",
+      "sf2_january_prototype_address": "0x80022624",
+      "sf2_january_prototype_size": 100,
+      "sf2_january_prototype_sha256": "9b05cdec3f87a63d706dba4b1d7364d38507b9a539c52f136e1228cfcdd47b0e",
+      "source_provenance": "ONLYnewpublica7eb1a6e math_value_tan.c78bedd86dcf6cd6639f291e02f22751b402965cf+requiredheader5ea41807fc8e5a65a754198be5f0de0b6e840295 API/Gitauthread.FIRSTunchangedpublicsource naturaldefaultCDK/G8/G0 whole7modules/all5actual+BOTHnamedoriginals EXACT8.4560849s. Independently validatewhole100 andrealrcos160/rsin60/address-only table+closedJ roles; no SDKsource/tablebytes or units/ABI credit. CanonicalSF1Vector56 excludedBEFOREcompiler,unchanged/countedONCE; true100+56adjacency corroborates each nativeentry.Noasm/constraints/volatile/barriers/padding/ABIforcing/newflags/policychanges.All245oldrows/C/APIs unchanged; private timeboxes untouched.",
+      "entry_evidence": {
+        "unique_whole100_all_five": true,
+        "closed_internal_j_offset": 76,
+        "sdk_contexts": {
+          "retail": {
+            "sine": "0x800F9344",
+            "sine_reference_bytes": 60,
+            "cosine": "0x800F92A4",
+            "cosine_reference_bytes": 160,
+            "divider": "0x80010698",
+            "divider_mapped_context_bytes": 184,
+            "divider_closed_entry_body_bytes": 148,
+            "separate_unmapped_tail_bytes": 36,
+            "separate_tail_name_claimed": false,
+            "sdk_source_c_verified": false,
+            "limits": "Whole genuine rcos160/rsin60 reference shapes with ONLYreviewed tableaddresses+closedJ/realJAL fields varying. FIXDiv184 is byte-identical mappedCONTEXT: 148Bclosed division entry returns BEFORE separate36B copy-like tail. NO184Bfunction/C/extrahelper/tablebytes-capacity-immutability/units/original SDK ABI claim."
+          },
+          "august": {
+            "sine": "0x800FB1A0",
+            "sine_reference_bytes": 60,
+            "cosine": "0x800FB100",
+            "cosine_reference_bytes": 160,
+            "divider": "0x80010698",
+            "divider_mapped_context_bytes": 184,
+            "divider_closed_entry_body_bytes": 148,
+            "separate_unmapped_tail_bytes": 36,
+            "separate_tail_name_claimed": false,
+            "sdk_source_c_verified": false,
+            "limits": "Whole genuine rcos160/rsin60 reference shapes with ONLYreviewed tableaddresses+closedJ/realJAL fields varying. FIXDiv184 is byte-identical mappedCONTEXT: 148Bclosed division entry returns BEFORE separate36B copy-like tail. NO184Bfunction/C/extrahelper/tablebytes-capacity-immutability/units/original SDK ABI claim."
+          },
+          "october": {
+            "sine": "0x800F9568",
+            "sine_reference_bytes": 60,
+            "cosine": "0x800F94C8",
+            "cosine_reference_bytes": 160,
+            "divider": "0x80010698",
+            "divider_mapped_context_bytes": 184,
+            "divider_closed_entry_body_bytes": 148,
+            "separate_unmapped_tail_bytes": 36,
+            "separate_tail_name_claimed": false,
+            "sdk_source_c_verified": false,
+            "limits": "Whole genuine rcos160/rsin60 reference shapes with ONLYreviewed tableaddresses+closedJ/realJAL fields varying. FIXDiv184 is byte-identical mappedCONTEXT: 148Bclosed division entry returns BEFORE separate36B copy-like tail. NO184Bfunction/C/extrahelper/tablebytes-capacity-immutability/units/original SDK ABI claim."
+          },
+          "demo_ntsc": {
+            "sine": "0x800F9D88",
+            "sine_reference_bytes": 60,
+            "cosine": "0x800F9CE8",
+            "cosine_reference_bytes": 160,
+            "divider": "0x80010698",
+            "divider_mapped_context_bytes": 184,
+            "divider_closed_entry_body_bytes": 148,
+            "separate_unmapped_tail_bytes": 36,
+            "separate_tail_name_claimed": false,
+            "sdk_source_c_verified": false,
+            "limits": "Whole genuine rcos160/rsin60 reference shapes with ONLYreviewed tableaddresses+closedJ/realJAL fields varying. FIXDiv184 is byte-identical mappedCONTEXT: 148Bclosed division entry returns BEFORE separate36B copy-like tail. NO184Bfunction/C/extrahelper/tablebytes-capacity-immutability/units/original SDK ABI claim."
+          },
+          "demo_pal_s": {
+            "sine": "0x800F8184",
+            "sine_reference_bytes": 60,
+            "cosine": "0x800F80E4",
+            "cosine_reference_bytes": 160,
+            "divider": "0x80010698",
+            "divider_mapped_context_bytes": 184,
+            "divider_closed_entry_body_bytes": 148,
+            "separate_unmapped_tail_bytes": 36,
+            "separate_tail_name_claimed": false,
+            "sdk_source_c_verified": false,
+            "limits": "Whole genuine rcos160/rsin60 reference shapes with ONLYreviewed tableaddresses+closedJ/realJAL fields varying. FIXDiv184 is byte-identical mappedCONTEXT: 148Bclosed division entry returns BEFORE separate36B copy-like tail. NO184Bfunction/C/extrahelper/tablebytes-capacity-immutability/units/original SDK ABI claim."
+          }
+        },
+        "canonical_vector56_reused": true,
+        "vector56_new_credit": false,
+        "divider_mapped_context_bytes": 184,
+        "divider_closed_entry_bytes": 148,
+        "separate_unmapped_copy_like_tail_bytes": 36,
+        "divider_or_tail_source_c_verified": false,
+        "original_formal_abi_or_angle_units_claimed": false
+      },
+      "behavior_notes": "Fullinputword to genuinersinTHENrcos, no caller angle narrowing.If FULLcosine0: mandatory*out FULL0 thenreturn7, NOdivisioncall.Otherwise genuineEGSMathFIXDiv(fullsine,fullcosine) resultto mandatoryfullwordoutput andreturn0. No NULLoutputguard, units,tablecapacity/immutability, original SDK callback/returnABI or runtimeclaim. FIXDiv184 is mappedCONTEXT ONLY: closedentry148 returnsbefore separate36Bcopy-like tail, notone184Bfunction or extra C credit."
+    },
+    {
       "name": "EGSFrameUpdateNode",
       "address": "0x80024C14",
       "size": 32,

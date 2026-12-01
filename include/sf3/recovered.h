@@ -55,6 +55,10 @@ void iTextGetWindowOffsets(const uint8_t *window, uint16_t *x,
                            uint16_t *y);
 int32_t GTEMath_VectorNormal(const uint32_t *input, uint32_t *output);
 int32_t EGSMathFIXMul(int32_t left, int32_t right);
+int32_t EGSMathFIXDiv(int32_t numerator, int32_t denominator);
+int32_t rsin(int32_t value);
+int32_t rcos(int32_t value);
+uint32_t EGSMath_ValueTan(int32_t value, int32_t *output);
 uint32_t EGSMemAvail(void);
 typedef struct SfDebugFlagView {
     uint8_t unknown_00[2], flag_02;

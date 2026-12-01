@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **245 exact C functions, 25,552 code bytes**:
-24 source adaptations from SF1, 150 from SF2, and 71 independently reconstructed
+The SF3 retail build now has **246 exact C functions, 25,652 code bytes**:
+24 source adaptations from SF1, 151 from SF2, and 71 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -804,8 +804,30 @@ This does not establish a runtime overlay load address or add caller C credit.
 | `EGSDeviceCdInit` | `0x80022828` | `0x80022260` | `0x80022FCC` | 48 |
 | `FindFreeCallback` | `0x8002137C` | `0x800209D4` | `0x80021B20` | 136 |
 | `EGSDeviceCounterSetPeriodicCallback` | `0x800226D4` | `0x8002210C` | `0x80022E78` | 168 |
-| **SF2-sourced subtotal** | | | | **18,740** |
-| **Subtotal from sibling C** | | | | **20,380** |
+| `EGSMath_ValueTan` | `0x800228DC` | `0x80022314` | `0x80023080` | 100 |
+| **SF2-sourced subtotal** | | | | **18,840** |
+| **Subtotal from sibling C** | | | | **20,480** |
+
+SF2 pin `a7eb1a6e377f9ae179d7781c50a4b27fd67bd3e7` supplies only the new
+published tangent wrapper and required header delta. Its unchanged plain C
+matches all five actual SF3 100-byte bodies and both whole named originals
+under the existing default CDK/G8/G0 profile. Each real entry ends at the
+already canonical SF1-derived VectorINTtoFIX56; that existing routine is
+excluded before compilation and receives no duplicate source or byte credit.
+
+The full input word goes to the genuine sine then cosine callees. A zero
+cosine writes full output0 and returns7 without calling division. Otherwise
+the genuine fixed-divider result is stored through the mandatory fullword
+output and the wrapper returns0. No null-output guard, angle unit or argument
+narrowing is invented.
+
+Complete genuine sine60/cosine160 reference shapes, reviewed table-address
+fields and closed control flow independently establish the SDK targets,
+without table bytes, table capacity, immutability or callee C credit.
+The byte-identical **184-byte mapped divider context** must not be called a
+single184-byte function: its closed division entry returns after148 bytes;
+a separate36-byte copy-like tail follows and is unreachable from that entry.
+Neither piece receives C credit or a newly inferred tail name.
 
 SF2 pin `bff5b8298a299941f26a24498ebea029bc80f0cf` supplies only the two
 published callback functions and required header delta. Both complete C
@@ -1397,7 +1419,7 @@ the SF3 code returns the matching node address.
 | `EGSDeviceGraphicsSetResolution` | `0x80020E18` | `0x80021F64` | 36 |
 | `EGSFrameUpdateNode` | `0x80023EA8` | `0x80024C14` | 32 |
 | **SF3 map-guided/native subtotal** | | | **5,172** |
-| **Grand total** | | | **25,552** |
+| **Grand total** | | | **25,652** |
 
 The **own reconstruction** FrameUpdateNode32 forwards the full nullable
 frame address to the genuine `iEGSFrameUpdateHierarchyAbove` and preserves
@@ -1758,7 +1780,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 245 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 246 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -1793,7 +1815,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 25,552 exact bytes, 25,500 lie in the main code scope
+module ownership. Of the 25,652 exact bytes, 25,600 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
