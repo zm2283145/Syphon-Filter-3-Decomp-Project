@@ -52,6 +52,205 @@
   },
   "functions": [
     {
+      "name": "EGSDeviceGraphicsGetDrawingEnvironment",
+      "address": "0x80022FB8",
+      "size": 20,
+      "source_path": "src/recovered/device_sdk_helpers.c",
+      "assembler_flags": [],
+      "target_sha256": "f78683ee14947faa7ad6cb3d742e38d1873ee60d8ac6a8325634d08bb414758c",
+      "linker_symbols": {
+        "GsDRAWENV": "0x80142E44",
+        "CdInit": "0x800F897C",
+        "CdControl": "0x800F8B80"
+      },
+      "source_project": "sf2",
+      "source_commit": "5cea41a352b18e7cb2765a2bda98b89adb83726d",
+      "source_file": "src/recovered/device_sdk_helpers.c",
+      "sf2_source_git_blob": "2b6f9f3be3ece1cbeccad52550b22686287d4d5a",
+      "sf2_retail_address": "0x80022814",
+      "regional_linker_symbols": {
+        "august": {
+          "GsDRAWENV": "0x80144FE8",
+          "CdInit": "0x800FA65C",
+          "CdControl": "0x800FA860"
+        },
+        "october": {
+          "GsDRAWENV": "0x80142F6C",
+          "CdInit": "0x800F8A64",
+          "CdControl": "0x800F8C68"
+        },
+        "demo_ntsc": {
+          "GsDRAWENV": "0x801438A4",
+          "CdInit": "0x800F9220",
+          "CdControl": "0x800F9424"
+        },
+        "demo_pal_s": {
+          "GsDRAWENV": "0x801417AC",
+          "CdInit": "0x800F7520",
+          "CdControl": "0x800F7724"
+        }
+      },
+      "prototype_c_verified": true,
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "sf3_august_address": "0x800237B8",
+      "sf3_august_sha256": "43853cdebaeb222d3022f7e076697e3b2ce6e38dbbc8adcc6fffefab3b26f8b4",
+      "sf3_october_address": "0x80023074",
+      "sf3_october_sha256": "a60a4e220d2cca7a9e1652f50f6eef440b635334b58dea19b2a35623979a5cce",
+      "sf3_demo_ntsc_address": "0x80023040",
+      "sf3_demo_ntsc_sha256": "5893c3caf00e4ffdb94477bdc8f96d194ba3a485ba2cc1dd20a102a7d6337f0e",
+      "sf3_demo_pal_s_address": "0x800229D8",
+      "sf3_demo_pal_s_sha256": "83b7baf455ec604838b01786e95a6b5c32fa541944af46bcb7ec92e4a9349069",
+      "sf2_prototype_address": "0x8002224C",
+      "sf2_prototype_size": 20,
+      "sf2_prototype_sha256": "b7c9d94b8da26a0f1036029e90aea1c30bfc0a5a921f8045f0c60f1cd64651f5",
+      "sf2_january_prototype_address": "0x8002255C",
+      "sf2_january_prototype_size": 20,
+      "sf2_january_prototype_sha256": "a6875d45801c843b377a3db81a93f3711d40aab12a3714dac53635d52b882d84",
+      "source_provenance": "ONLYnewpublic5cea14line device_sdk_helpers.c/blob2b6f9f3be3ece1cbeccad52550b22686287d4d5a+requiredheader8e3e1d25API/Gitauthread; ownSF3independentfull68anddataownerproof.FIRSTnaturalexistingdefaultCDK/G8/defaultG0 WHOLE5actual+bothSDKs/14functionCchecksEXACT13.0881816s. Noasm/constraints/volatile/barriers/padding/returnABIforcing/policychanges. All236oldrows/C/APIsUNCHANGED.",
+      "behavior_notes": "MandatoryoutputwordreceivesADDRESSofGsDRAWENV/returnFULL0.NOTenvironmentdatadereference/pointerreturn; noNULLguard.Incompleteexternaddressviewallocatesnothing, preservesabsoluteLAwithoutinventedDRAWENVstruct/fullsize/capacity/runtimeownership.",
+      "entry_evidence": {
+        "unique_whole68_all_five": true,
+        "independent_named_sdk_consumer": "GsSetDrawBuffClip",
+        "consumer_regions": {
+          "retail": {
+            "address": "0x80103144",
+            "body_bytes": 120,
+            "mapped_context_bytes": 128,
+            "alignment_bytes": 8,
+            "PutDrawEnv": "0x800F459C",
+            "environment": "0x80142E44",
+            "source_c_verified": false,
+            "initializer_reference_call": "0x8002AFB4",
+            "initializer_limit": "bounded real code after canonical Event44, not whole initializer C"
+          },
+          "august": {
+            "address": "0x80104FA0",
+            "body_bytes": 120,
+            "mapped_context_bytes": 128,
+            "alignment_bytes": 8,
+            "PutDrawEnv": "0x800F627C",
+            "environment": "0x80144FE8",
+            "source_c_verified": false,
+            "initializer_reference_call": "0x8002BBD4",
+            "initializer_limit": "bounded real code after canonical Event44, not whole initializer C"
+          },
+          "october": {
+            "address": "0x80103368",
+            "body_bytes": 120,
+            "mapped_context_bytes": 128,
+            "alignment_bytes": 8,
+            "PutDrawEnv": "0x800F4684",
+            "environment": "0x80142F6C",
+            "source_c_verified": false,
+            "initializer_reference_call": "0x8002B084",
+            "initializer_limit": "bounded real code after canonical Event44, not whole initializer C"
+          },
+          "demo_ntsc": {
+            "address": "0x80103B28",
+            "body_bytes": 120,
+            "mapped_context_bytes": 128,
+            "alignment_bytes": 8,
+            "PutDrawEnv": "0x800F4E70",
+            "environment": "0x801438A4",
+            "source_c_verified": false,
+            "initializer_reference_call": "0x8002B654",
+            "initializer_limit": "bounded real code after canonical Event44, not whole initializer C"
+          },
+          "demo_pal_s": {
+            "address": "0x80101F24",
+            "body_bytes": 120,
+            "mapped_context_bytes": 128,
+            "alignment_bytes": 8,
+            "PutDrawEnv": "0x800F3170",
+            "environment": "0x801417AC",
+            "source_c_verified": false,
+            "initializer_reference_call": "0x8002ABD4",
+            "initializer_limit": "bounded real code after canonical Event44, not whole initializer C"
+          }
+        },
+        "original_static_owner": "GsDRAWENV named independently in BOTH maps",
+        "consumer_limits": "120Bbody+8mappedalignmentREFERENCEONLY, notC/SDKreturnABI",
+        "owner_proof": "Same directly produced ADDRESS in wholegetter+independentSDK SHclip0/2/4/6 consumer and genuine PutDrawEnv call"
+      }
+    },
+    {
+      "name": "EGSDeviceCdInit",
+      "address": "0x80022FCC",
+      "size": 48,
+      "source_path": "src/recovered/device_sdk_helpers.c",
+      "assembler_flags": [],
+      "target_sha256": "2413f810976d85d69183f874e63391b7f66bdc0bb3ef6031e3391ac6a590a7d3",
+      "linker_symbols": {
+        "GsDRAWENV": "0x80142E44",
+        "CdInit": "0x800F897C",
+        "CdControl": "0x800F8B80"
+      },
+      "source_project": "sf2",
+      "source_commit": "5cea41a352b18e7cb2765a2bda98b89adb83726d",
+      "source_file": "src/recovered/device_sdk_helpers.c",
+      "sf2_source_git_blob": "2b6f9f3be3ece1cbeccad52550b22686287d4d5a",
+      "sf2_retail_address": "0x80022828",
+      "regional_linker_symbols": {
+        "august": {
+          "GsDRAWENV": "0x80144FE8",
+          "CdInit": "0x800FA65C",
+          "CdControl": "0x800FA860"
+        },
+        "october": {
+          "GsDRAWENV": "0x80142F6C",
+          "CdInit": "0x800F8A64",
+          "CdControl": "0x800F8C68"
+        },
+        "demo_ntsc": {
+          "GsDRAWENV": "0x801438A4",
+          "CdInit": "0x800F9220",
+          "CdControl": "0x800F9424"
+        },
+        "demo_pal_s": {
+          "GsDRAWENV": "0x801417AC",
+          "CdInit": "0x800F7520",
+          "CdControl": "0x800F7724"
+        }
+      },
+      "prototype_c_verified": true,
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "sf3_august_address": "0x800237CC",
+      "sf3_august_sha256": "325e5795a32974a317b1817d10938e4d94adf3c1ee06a67d07575795aa63d3da",
+      "sf3_october_address": "0x80023088",
+      "sf3_october_sha256": "afa9b4d47fdd144a827baa5b78c85972f9aabb2ecdeca7100e9a86e31d68776c",
+      "sf3_demo_ntsc_address": "0x80023054",
+      "sf3_demo_ntsc_sha256": "cfe22e1e6768440395fc69afb782ec2ba8865cac209d437c4e918e16a64d1fad",
+      "sf3_demo_pal_s_address": "0x800229EC",
+      "sf3_demo_pal_s_sha256": "bf1654b9f92e724680b0bdeacf78566e9dabd9d079ef37a9f89b23b367ee667d",
+      "sf2_prototype_address": "0x80022260",
+      "sf2_prototype_size": 48,
+      "sf2_prototype_sha256": "17fdd527bbf5ed073093768a292b70631ba884e26d33e358d819e4f5bd1976c4",
+      "sf2_january_prototype_address": "0x80022570",
+      "sf2_january_prototype_size": 48,
+      "sf2_january_prototype_sha256": "478dd6cb368ff6964ca86b246ffc5e4d2c963e63f8651e5bedc05b7eb71be520",
+      "source_provenance": "ONLYnewpublic5cea14line device_sdk_helpers.c/blob2b6f9f3be3ece1cbeccad52550b22686287d4d5a+requiredheader8e3e1d25API/Gitauthread; ownSF3independentfull68anddataownerproof.FIRSTnaturalexistingdefaultCDK/G8/defaultG0 WHOLE5actual+bothSDKs/14functionCchecksEXACT13.0881816s. Noasm/constraints/volatile/barriers/padding/returnABIforcing/policychanges. All236oldrows/C/APIsUNCHANGED.",
+      "behavior_notes": "RealCdInitthenrealexistingCdControlwithexactFULLregisterwords14,128,0.BOTHSDKresultsignored/unconditionalFULL0returnisNOTinitializationsuccess/errorpropagationclaim. Existingpointer-shapedCdControlAPIretained via literaladdress-widthcast0x80; NOTinventedparameterbuffer,mode-byteinterpretationornewSDKABI. No addedSDKcallee/initializerC.",
+      "entry_evidence": {
+        "unique_whole68_all_five": true,
+        "canonical_callee_reused": "fileSetCdLocation.CdControl exact all5",
+        "startup_calls": {
+          "retail": "0x8002AFB4",
+          "august": "0x8002BBD4",
+          "october": "0x8002B084",
+          "demo_ntsc": "0x8002B654",
+          "demo_pal_s": "0x8002ABD4"
+        },
+        "startup_limit": "Bounded genuine code after canonical Event44, not wholeInitC or blindSF2offset; SF3retailcall2AFB4 independently decoded",
+        "sdk_calls_only_relocated_addresses": [
+          8,
+          24
+        ],
+        "all_argument_scalar_words_fixed": true
+      }
+    },
+    {
       "name": "GsInitCoordinate2",
       "address": "0x800F6D60",
       "size": 112,

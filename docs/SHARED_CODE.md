@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **236 exact C functions, 25,016 code bytes**:
-22 source adaptations from SF1, 146 from SF2, and 68 independently reconstructed
+The SF3 retail build now has **238 exact C functions, 25,084 code bytes**:
+22 source adaptations from SF1, 148 from SF2, and 68 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -768,8 +768,33 @@ This does not establish a runtime overlay load address or add caller C credit.
 | `EGSDebugInit` | `0x80025F58` | `0x80025A2C` | `0x800267C0` | 12 |
 | `EGSDeviceCounterInitSystemClock` | `0x800226A0` | `0x800220D8` | `0x80022E44` | 52 |
 | `SYSRelocInit` (adapted) | `0x8002A050` (132 iterations) | `0x80029A70` (131-iteration reference) | `0x8002A9D4` | 68 |
-| **SF2-sourced subtotal** | | | | **18,368** |
-| **Subtotal from sibling C** | | | | **19,932** |
+| `EGSDeviceGraphicsGetDrawingEnvironment` | `0x80022814` | `0x8002224C` | `0x80022FB8` | 20 |
+| `EGSDeviceCdInit` | `0x80022828` | `0x80022260` | `0x80022FCC` | 48 |
+| **SF2-sourced subtotal** | | | | **18,436** |
+| **Subtotal from sibling C** | | | | **20,000** |
+
+SF2 pin `5cea41a352b18e7cb2765a2bda98b89adb83726d` supplies the two new
+device wrappers. The first natural default CDK/G8/default-G0 whole module
+matches all five actual SF3 20+48-byte bodies and both whole named originals.
+The unique 68-byte context, two original static `GsDRAWENV` labels and an
+independently relocated SDK `GsSetDrawBuffClip` consumer establish the
+getter's data owner. That consumer's 120-byte body plus eight mapped
+alignment bytes are reference-only, not additional SDK C credit.
+
+The getter stores the full **address** of `GsDRAWENV` through a mandatory
+output pointer and returns0; it neither copies environment data nor returns
+the pointer. Its incomplete external address view allocates nothing and
+does not guess the original drawing-environment type or size. The consumer
+writes clip halfwords0/2/4/6 at the same direct address before PutDrawEnv.
+
+CD initialization calls the genuine CdInit then the already canonical
+CdControl with exact argument words14,128,0. Both SDK results are ignored;
+the wrapper's unconditional return0 is not a claim that initialization
+succeeded. The existing pointer-shaped CdControl API is unchanged: the
+literal address0x80 is preserved through an address-width cast, not replaced
+with an invented parameter buffer or new SDK declaration. Actual startup
+calls are independently decoded, including retail2AFB4; neither that
+initializer nor either SDK callee gains C credit.
 
 SF2 pin `269ab3c10023aeef35b305ba76f4e102e32da23b` supplies only the newly
 published three-helper source and required minimum views. Three separate
@@ -1308,7 +1333,7 @@ the SF3 code returns the matching node address.
 | `EGSDisplayHMDSortOffset` | `0x800191F0` | `0x80019B94` | 112 |
 | `EGSDisplayPointSourceOff` | `0x8001757C` | `0x80017A38` | 72 |
 | **SF3 map-guided/native subtotal** | | | **5,084** |
-| **Grand total** | | | **25,016** |
+| **Grand total** | | | **25,084** |
 
 The **own reconstruction** HMD sort-offset helper independently matches
 all five actual SF3 bodies and the complete 112-byte disc4 original with
@@ -1653,7 +1678,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 236 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 238 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -1688,7 +1713,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 25,016 exact bytes, 24,964 lie in the main code scope
+module ownership. Of the 25,084 exact bytes, 25,032 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

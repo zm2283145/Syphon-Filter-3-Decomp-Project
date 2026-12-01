@@ -67,6 +67,9 @@ extern SfAddress gCounterCallbackList;
 extern uint8_t gIsCounterCallbackCodeInProgress;
 extern uint8_t sf3_clock_callback_entry[];
 SfAddress VSyncCallback(SfAddress callback);
+uint32_t EGSDeviceGraphicsGetDrawingEnvironment(SfAddress *output);
+extern uint8_t GsDRAWENV[];
+uint32_t EGSDeviceCdInit(void);
 void EGSMemInit(SfAddress top);
 void EGSMemRegisterVariableOverlayEnd(SfAddress end);
 SfAddress EGSMemMalloc(int32_t request);
@@ -168,6 +171,7 @@ typedef struct SfCdFileInfo {
 int32_t fileSetCdLocation(SfFileSlot *file);
 int32_t EGSFileRewind(SfFileSlot *file);
 void fileCallErrorCallback(int32_t error);
+int32_t CdInit(void);
 int32_t CdControl(uint8_t command, const SfCdLocation *parameters, uint8_t *result);
 int32_t CdRead(int32_t sectors, void *buffer, int32_t mode);
 int32_t CdReadSync(int32_t mode, uint8_t *result);
