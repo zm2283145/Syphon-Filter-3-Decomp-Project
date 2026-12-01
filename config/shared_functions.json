@@ -52,6 +52,74 @@
   },
   "functions": [
     {
+      "name": "EGSDisplayHMDSortOffset",
+      "address": "0x80019B94",
+      "size": 112,
+      "source_path": "src/recovered/hmd_sort_offset.c",
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "bdcfa9ec53189df38b5695a4fbec85912f47afa42c74f8dd0c13737c5b24e867",
+      "linker_symbols": {
+        "gCameraArray": "0x80123660"
+      },
+      "source_project": "sf3_reconstruction_from_sf2_map",
+      "regional_linker_symbols": {
+        "august": {
+          "gCameraArray": "0x801257F4"
+        },
+        "october": {
+          "gCameraArray": "0x80123788"
+        },
+        "demo_ntsc": {
+          "gCameraArray": "0x80124170"
+        },
+        "demo_pal_s": {
+          "gCameraArray": "0x80121FC8"
+        }
+      },
+      "prototype_c_verified": true,
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_whole_source_c_verified": false,
+      "sf3_august_address": "0x80019EC0",
+      "sf3_august_sha256": "ad0ef8700796f4ed52d79bd21b7ded4a3f13d9f57a1139b39e4be1e1d007c5be",
+      "sf3_october_address": "0x80019BCC",
+      "sf3_october_sha256": "48d7e3773140243a37e9ea7513912eca6d088e7639227e97dbaa21bb757e0d6b",
+      "sf3_demo_ntsc_address": "0x80019C2C",
+      "sf3_demo_ntsc_sha256": "31c3b600e887e455f6a428f5c739ccb8cb8821a708752bcb5e0d048e6348a557",
+      "sf3_demo_pal_s_address": "0x80019990",
+      "sf3_demo_pal_s_sha256": "286dc3a2e09fa4d41b00fc0dbb899c35aba9cce23427c4d71e684309be88b942",
+      "sf2_prototype_address": "0x800191F0",
+      "sf2_prototype_size": 112,
+      "sf2_prototype_sha256": "8236dc8623952cb184f2a42a5510a16d2c6886c256b5e0b011aaa6db5d30c66b",
+      "sf2_january_prototype_address": "0x800192AC",
+      "sf2_january_prototype_size": 132,
+      "sf2_january_prototype_sha256": "bfa65ae95effb25f254c82c112b27826e0ff31d7fcac7bcca4269cac2bfb820d",
+      "source_provenance": "OWNreconstructionfromcompleteactualSF3instructions/nameddisc4112/January132REFERENCEONLY. PinnedpublicSF11c2717/SF20bb503exactdefinitionsearchfoundnone/no siblingCimport or originalfilenameclaim.NaturalexistingPSX/defaultG0 WHOLE5actual+disc4112 SIXCEXACT7.7445391s.Noasm/registerconstraints/volatile/barriers/filler/profilepolicychange.ALL229oldrows/functionbodies/prototypesUNCHANGED/onlyoneprototypeadded.",
+      "behavior_notes": "CompareFULL32guestdisplayaddress withinputcamera+9Cword; observeduint8selectedLOCAL only/fullwordpointerinputs. Controlworddisplay+14bit01000000 returnsarithmeticSIGNEDword>>25 FIRST. OtherwiseselectedcameraSIGNEDLH+1A2 elseoverlappingdisplaySIGNEDLB+16.GLOBALcanonicalgCameraArray+6halfwordbit40\u2014notinputcamera+6\u2014appliesBOTHselectedpaths: clear=>fullsignedoffset; set=>subtract20infull32THENsigned16truncate/signextend. No Januarybyte+0Bbit20earlyZEROguard/full32authoredreturn/noABI-narrowing.",
+      "minimum_view_evidence": "Onlyconstbytepointerinputs/sparsecamera+9C4B/+1A22B/display+144Boverlapping+161B; nofulloriginalcamera/objecttypes/arraycapacity/storage. ReuseEXISTINGgCameraArrayincompleteuint8canonicalbaseall5/observedhalfword+6=>minimum8Bglobalcamera; nosecondalias/newglobal/allocation. ExistingEGSCameraSetReferenceAnimindependentlystoresselectedguestwordinputcamera+9C. Localuint8comparisonNOTformalinput/returntypeclaim.",
+      "entry_evidence": {
+        "complete112_unique_all_five": true,
+        "immediate_next_canonical": "EGSHMDSetAnimationFinishedCallback12",
+        "original_named_disc4_interval_bytes": 112,
+        "reviewed_absolute_camera_pair_offsets": [
+          64,
+          68
+        ],
+        "actual_closed_jumps": {
+          "0x34": "0x40",
+          "0x5c": "0x68"
+        },
+        "fixed_all_other_register_scalar_branch_words": true,
+        "no_new_actual_caller_or_runtime_image_claim": true
+      },
+      "january_original_exclusion": {
+        "address": "0x800192AC",
+        "size": 132,
+        "target_sha256": "bfa65ae95effb25f254c82c112b27826e0ff31d7fcac7bcca4269cac2bfb820d",
+        "exclusion": "AFTERfullwordbit24earlyreturn, extraobjectbyte+11bit20earlyZEROguard BEFOREselectedcameradepth. AbsentALL5native112/disc4112; notwholeCeq/noFALSEJanflag/macro/fallback."
+      },
+      "natural_source_diagnostics": "Initialint16localPSX120NONMATCH(unsignedloads/commonextensions);full32local/adjustedearlyreturn112NONMATCH5CFGwords; full32local/castassignmentPSX108/CDK104NONMATCH. FinalidiomaticguardfirstreturnunadjustedELSEsigned16adjustPSX112EXACTall6/no forcedcode.January132flagfalse/deliberatenocompilation/equivalenceclaim."
+    },
+    {
       "name": "EGSHMDSetAnimationFinishedCallback",
       "address": "0x80019C04",
       "size": 12,

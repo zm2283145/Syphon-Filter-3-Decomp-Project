@@ -470,6 +470,7 @@ void EGSDisplayRegisterInfraredModel(uint32_t model);
 extern uint32_t sf3_infrared_active, sf3_infrared_model;
 void EGSHMDSetAnimationFinishedCallback(SfAddress callback);
 extern SfAddress mEGSHMDAnimationFinishedCallback;
+int32_t EGSDisplayHMDSortOffset(const uint8_t *camera, const uint8_t *display);
 void ParticleInitLifeColorNoInfrared(uint32_t life, uint32_t color);
 void ParticleInitLifeColor(uint32_t life, uint32_t color);
 void ParticleInitDirectionZero(void);

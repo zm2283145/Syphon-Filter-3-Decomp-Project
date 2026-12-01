@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.3749943,
+    "fuzzy_match_percent": 2.3858743,
     "total_code": "1029392",
-    "matched_code": "24448",
-    "matched_code_percent": 2.3749943,
+    "matched_code": "24560",
+    "matched_code_percent": 2.3858745,
     "matched_data_percent": 100.0,
     "total_functions": 1956,
-    "matched_functions": 228,
-    "matched_functions_percent": 11.656442,
+    "matched_functions": 229,
+    "matched_functions_percent": 11.707566,
     "complete_data_percent": 100.0,
-    "total_units": 344
+    "total_units": 345
   },
   "units": [
     {
@@ -2207,16 +2207,16 @@
     {
       "name": "core/unrecovered_800198F4",
       "measures": {
-        "total_code": "784",
+        "total_code": "672",
         "matched_data_percent": 100.0,
-        "total_functions": 4,
+        "total_functions": 3,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "784",
+          "size": "672",
           "metadata": {}
         }
       ],
@@ -2238,17 +2238,47 @@
           "size": "40",
           "metadata": {},
           "address": "632"
-        },
-        {
-          "name": "sub_80019B94",
-          "size": "112",
-          "metadata": {},
-          "address": "672"
         }
       ],
       "metadata": {
         "complete": false,
         "source_path": "src/unrecovered/README.md"
+      }
+    },
+    {
+      "name": "core/EGSDisplayHMDSortOffset",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "112",
+        "matched_code": "112",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "112",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSDisplayHMDSortOffset",
+          "size": "112",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/hmd_sort_offset.c"
       }
     },
     {

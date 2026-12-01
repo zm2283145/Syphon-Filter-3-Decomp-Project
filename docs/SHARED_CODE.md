@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **229 exact C functions, 24,500 code bytes**:
-20 source adaptations from SF1, 143 from SF2, and 66 independently reconstructed
+The SF3 retail build now has **230 exact C functions, 24,612 code bytes**:
+20 source adaptations from SF1, 143 from SF2, and 67 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -1234,8 +1234,25 @@ the SF3 code returns the matching node address.
 | `ParticleInitAngle` | `0x8006A4A0` | `0x8006F930` | 20 |
 | `EGSDisplayRequestAnimateHMD` | `0x8001A0C0` | `0x8001AAA8` | 124 |
 | `ParticleInitDirectionZero` | `0x8006A66C` | `0x8006FA78` | 40 |
-| **SF3 map-guided/native subtotal** | | | **4,900** |
-| **Grand total** | | | **24,500** |
+| `EGSDisplayHMDSortOffset` | `0x800191F0` | `0x80019B94` | 112 |
+| **SF3 map-guided/native subtotal** | | | **5,012** |
+| **Grand total** | | | **24,612** |
+
+The **own reconstruction** HMD sort-offset helper independently matches
+all five actual SF3 bodies and the complete 112-byte disc4 original with
+natural PSX C. The full display address is compared with the input camera's
+word at `+0x9c`, already written by `EGSCameraSetReferenceAnim`. Control-word
+bit `0x01000000` selects the signed high-seven-bit result; otherwise the
+offset comes from signed camera `+0x1a2` or signed display byte `+0x16`.
+Bit `0x40` of the **global** canonical `gCameraArray+6` halfword, not the
+input camera's flags, subtracts 20 and narrows to signed 16 bits on either
+path. The clear-bit path preserves the full signed offset. The guard-first
+return form naturally reproduces all 112 bytes without constraints or
+padding. January's named 132-byte original adds a display `+0x0b`/`0x20`
+early-zero guard absent in all five SF3 builds; it is explicitly
+reference-only, not whole-C equivalent. Only sparse field views and the
+existing external camera binding are used; no original object capacity,
+callback implementation, or additional neighboring C is claimed.
 
 The **own reconstruction** DirectionZero40 independently matches all five
 actual SF3 bodies and both complete named originals with its first natural
@@ -1564,7 +1581,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 229 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 230 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -1599,7 +1616,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 24,500 exact bytes, 24,448 lie in the main code scope
+module ownership. Of the 24,612 exact bytes, 24,560 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
