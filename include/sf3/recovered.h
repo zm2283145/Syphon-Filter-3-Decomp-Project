@@ -8,6 +8,9 @@
  * names are authored descriptions; the original source names are unknown. */
 typedef uint32_t SfAddress;
 
+int32_t GetHighestSetState(const uint8_t *flags, int32_t count);
+int32_t iJoystickGobjIsInRegularOrFallingRunAnimation(uint8_t *object);
+
 typedef struct SfOffset4 {
     uint32_t word[4];
 } SfOffset4;

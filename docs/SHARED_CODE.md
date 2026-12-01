@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **54 exact shared functions, 4,228 code bytes**:
-nine source adaptations from SF1, eighteen from SF2, and twenty-seven new C reconstructions
+The SF3 retail build now has **56 exact shared functions, 4,448 code bytes**:
+nine source adaptations from SF1, nineteen from SF2, and twenty-eight new C reconstructions
 guided by the SF2 prototype map. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -46,6 +46,8 @@ matching `iDamageGetDir` body.
 Commit `0eee9223bf485a7f6bc1f25e4bec402a279ae2d4` supplies
 `GameVelocityToMilesPerHour` and `snd_GetDopplerPitchMod`. Their complete
 SF2 retail hashes each have one aligned SF3 hit in all five builds.
+Commit `7250b7df5bbe8773bdc4c8e48fb2987e94c0dc1d` supplies
+`GetHighestSetState`, whose 108-byte SF2 retail body is identical in SF3.
 
 | Name | SF2 retail | SF2 mapped prototype | SF3 retail | Exact bytes |
 | --- | --- | --- | --- | ---: |
@@ -67,10 +69,11 @@ SF2 retail hashes each have one aligned SF3 hit in all five builds.
 | `iDamageGetDir` | `0x80087D70` | `0x80083CBC` | `0x8008A400` | 124 |
 | `GameVelocityToMilesPerHour` | `0x8002D0E8` | `0x8002D3A4` | `0x8002DC5C` | 76 |
 | `snd_GetDopplerPitchMod` | `0x800F8744` | `0x800F66A4` | `0x800FB514` | 56 |
-| **SF2-sourced subtotal** | | | | **1,172** |
-| **Subtotal from sibling C** | | | | **1,824** |
+| `GetHighestSetState` | `0x8002D134` | `0x8002CDE8` | `0x8002DCA8` | 108 |
+| **SF2-sourced subtotal** | | | | **1,280** |
+| **Subtotal from sibling C** | | | | **1,932** |
 
-The SF2 prototype map names twenty-seven further routines whose complete instruction
+The SF2 prototype map names twenty-eight further routines whose complete instruction
 sequences match in all five supplied SF3 builds. Their C was
 reconstructed in this project and compiled byte for byte against SF3 retail.
 `EGSListFind` also appears in SF1 retail, but its SF1 version returns a Boolean;
@@ -105,7 +108,8 @@ the SF3 code returns the matching node address.
 | `MovementBasicInfoUpdate` | `0x80063B9C` | `0x80068910` | 204 |
 | `MovementBasicInfoUpdateCurrent` | `0x80063C68` | `0x800689DC` | 136 |
 | `movementGobjIsStopMoving` | `0x80063950` | `0x800686C4` | 144 |
-| **Grand total** | | | **4,228** |
+| `iJoystickGobjIsInRegularOrFallingRunAnimation` | `0x8004F780` | `0x80052FF4` | 112 |
+| **Grand total** | | | **4,448** |
 
 The collision-center C marks one read of the output Y word volatile to retain
 the reload present in retail MIPS. This models an observed access; it does not
@@ -113,7 +117,7 @@ establish that the original field or pointer was declared volatile.
 
 `config/shared_functions.json` records the full SF3 retail fingerprints and
 corresponding addresses in the August prototype, October review prototype,
-and both demos. All fifty-four code spans have identical bytes in those five SF3
+and both demos. All fifty-six code spans have identical bytes in those five SF3
 executables. The addresses differ by build and should never be mixed.
 The three movement routines copy four-word blocks and update observed fields
 through byte offset `0x7c`. These accesses bound the current structure view;
@@ -122,6 +126,9 @@ they do not establish the original type or every field meaning.
 movement axis values lie within the inclusive `-0x1800` to `0x1800` range.
 Its register binding reproduces the retail compiler allocation; it does not
 establish an original local declaration.
+The joystick animation check reads an observed type byte and bit 3 of its
+animation record. Its register bindings and empty compiler barrier reproduce
+the retail instruction selection; they do not establish original declarations.
 The two fuzzy distance functions have identical 140-byte bodies in each build.
 Their separate names are inferred from the order of neighboring named
 functions in the SF2 prototype map, not distinguishable from their bytes alone.
@@ -140,7 +147,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk`, maspsx, and GNU MIPS
-binutils to the fifty-four exact SF3 retail function bodies. `SpriteSetMultiXY`
+binutils to the fifty-six exact SF3 retail function bodies. `SpriteSetMultiXY`
 requires the pinned `gcc-2.7.2-psx` variant and `--expand-div`; these settings
 are recorded per function. Reproduce locally with
 the supplied retail executable:
@@ -160,7 +167,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 4,228 exact bytes, 4,176 lie in the main code scope
+module ownership. Of the 4,448 exact bytes, 4,396 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
