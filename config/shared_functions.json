@@ -52,6 +52,61 @@
   },
   "functions": [
     {
+      "name": "EGSFileSearchCD", "source_path": "src/recovered/file_search_cd.c",
+      "source_project": "sf2", "source_commit": "e1ca87e2bb22979fe37d0932fd39baa8f2086705", "source_file": "src/recovered/file_search_cd.c",
+      "address": "0x800267CC", "size": 248, "target_sha256": "4022eb467ddef05f315fef9d828d6351b6ab8a842475f78d5316cf8362bfacf5",
+      "sf2_retail_address": "0x80025F64", "sf2_retail_sha256": "e74b17ab9955973eb9824747f52266ecc9e95f23c87ab51d1fea18a4a27b1a27",
+      "sf2_prototype_address": "0x80025B20", "sf2_prototype_sha256": "4d29e7d2ccdd8365e770a55297e05cd0df9afe2db6579fee4a38b39afe742a48",
+      "sf2_january_prototype_address": "0x80025F10", "sf2_january_prototype_sha256": "c541d12f99e48f5d165f335f79e6f5b4ae885c5801464722b6ec74553af67981",
+      "compiler": "gcc-2.7.2-psx", "assembler_flags": ["--dont-force-G0"],
+      "linker_symbols": {"_gp": "0x80121938", "sf3_fog_header": "0x80121B54", "strrchr": "0x800F9DC8", "strcpy": "0x800FB028", "strchr": "0x800FB008", "strcmp": "0x800FB018", "CdSearchFile": "0x800FA688", "CdIntToPos": "0x800FB038"},
+      "source_provenance": "Pinned SF2 natural C/profile, project include/global alias and explicit typed minimum BIOS/SDK call declarations; independently matched against actual SF3, no asm/constraints.",
+      "bounded_view_notes": "Forty-byte scratch occupies observed stack+10..37 of80B frame; not original array declaration. Fog items begin+16, stride28, count20: minimum576B accessed view, consistent with independently inspected144-word FogOpen copy, not a recovered complete original allocation/type.",
+      "behavior_notes": "With header, copy only substring after last backslash then truncate at semicolon. Preserve UNINITIALIZED scratch when no backslash exists, no invented safe path/null guards. Reload header across real calls/iterations. Matching entry calls CdIntToPos BEFORE testing sector count; zero sectors returnsNULL with location already written and size untouched; otherwise sectors<<11 wraps unsigned into size. No match/header forwards original descriptor/name to actual SDK.",
+      "entry_evidence": {"unique_complete_body_all_five_builds": true, "both_original_mapped_sizes": 248, "gp_data_offsets": ["0x0", "0x64", "0x80"], "call_offsets": ["0x30", "0x40", "0x4C", "0x70", "0x8C", "0xCC"], "internal_jumps": {"0xA4": "0xD4", "0xB0": "0xD4"}, "retail_direct_callers": ["0x80026B20", "0x8008F39C", "0x8008F430", "0x800A68B4", "0x800A6A30"]},
+      "callee_bindings": {
+        "strrchr": {"address": "0x800F9DC8", "validated_size": 12, "target_sha256": "f67b5b90802b5f904a23edd8b73c9d27bb89dd8de7587332f701c9b96c327611", "bios_a0_function": "0x1F", "c_credit": false},
+        "strcpy": {"address": "0x800FB028", "validated_size": 12, "target_sha256": "e920b48b8ffc89dc112ed9402a2880876d4654cbf215e0ecc3e47a016560f197", "bios_a0_function": "0x19", "c_credit": false},
+        "strchr": {"address": "0x800FB008", "validated_size": 12, "target_sha256": "45199c6cd00f00cd3a9304fabd30e00c33c4eaf25647c67aa0a6f28227b6ded6", "bios_a0_function": "0x1E", "c_credit": false},
+        "strcmp": {"address": "0x800FB018", "validated_size": 12, "target_sha256": "06f1ee44ad98f3fdd7dba77c6b8d305cb0094517fb4c8c4b3553c75115f7fd6c", "bios_a0_function": "0x17", "c_credit": false},
+        "CdIntToPos": {"address": "0x800FB038", "validated_size": 260, "c_credit": true, "notes": "Existing separately full-C-verified converter reused; no extra bytes."},
+        "CdSearchFile": {
+          "address": "0x800FA688", "validated_size": 728, "target_sha256": "a7c1c97a45cac54669c2e85b1a70e1f40874744e2fe504ff5d33898d010b487a",
+          "sf2_prototype_address": "0x800F14C0", "sf2_prototype_sha256": "e52d59f164802f960042851db5ade903814e4689744941a63cd6c4ea7c076ebf",
+          "sf2_january_prototype_address": "0x800F5818", "sf2_january_prototype_sha256": "505af4b0c86f831aeb352e2f6b13cf47f258079ffcb5f759f4ab7a0a54204c6b",
+          "original_mapped_gap": 2416, "c_credit": false,
+          "boundary_evidence": "Actual/original JR at+2D0 and delay-slot stack restoration+2D4 end728B; next prologue+2D8. The2416B original map gap contains separately called helpers, not this function. Unique whole728B actual bodies in all5.",
+          "data_low_offsets": ["0x4", "0xC", "0x54", "0x5C", "0x118", "0x12C", "0x154", "0x16C", "0x184", "0x19C", "0x1AC", "0x1C4", "0x1D8", "0x1F0", "0x214", "0x22C", "0x28C", "0x2A0"],
+          "data_high_offsets": ["0x0", "0x8", "0x50", "0x58", "0x114", "0x128", "0x150", "0x164", "0x180", "0x194", "0x1A8", "0x1C0", "0x1D4", "0x1E8", "0x210", "0x228", "0x288", "0x29C"],
+          "indexed_reference": {"high": "0x1E8", "index_add": "0x1EC", "low": "0x1F0", "index_register": "s1", "notes": "Preserve actual index ADDU and paired LUI/base register; constant base only, no original table type/allocation inferred."},
+          "call_offsets": ["0x40", "0xE4", "0x130", "0x170", "0x198", "0x1C8", "0x200", "0x230", "0x2A4"],
+          "cluster_helper_relative_targets": {"0x40": "0x2F8", "0xE4": "0x5BC", "0x170": "0x660", "0x200": "0x2D8"},
+          "printf_call_offsets": ["0x130", "0x198", "0x1C8", "0x230", "0x2A4"], "printf": "0x800F6F10",
+          "internal_jumps": {"0x70": "0x2B0", "0x78": "0x108", "0x138": "0x2B0", "0x168": "0x2A4", "0x1A0": "0x2B0", "0x268": "0x2B0"},
+          "data_reference_groups": {"word04": ["0x4", "0x5C"], "word0C": ["0xC", "0x54"], "word118": ["0x118", "0x154", "0x184", "0x1AC", "0x214", "0x28C"], "indexed_base": ["0x1D8", "0x1F0"]},
+          "string_relative_addresses": {"0x12C": "0x0", "0x16C": "0x1C", "0x19C": "0x34", "0x1C4": "0x50", "0x22C": "0x70", "0x2A0": "0x7C"},
+          "retail_data": {"word04": "0x8011FC60", "word0C": "0x8011FEA4", "word118": "0x8011FE98", "indexed_base": "0x801431F8", "string_base": "0x8010E8A8"},
+          "regional": {
+            "august": {"address": "0x800FC4E4", "sha256": "f32a596b764e7203d0bed1de26dd8f727b29e65f46d0424f9344d849ea498624", "printf": "0x800F8BF0", "data": {"word04": "0x80121DC8", "word0C": "0x8012200C", "word118": "0x80122000", "indexed_base": "0x8014539C", "string_base": "0x80110994"}},
+            "october": {"address": "0x800FA8AC", "sha256": "7ffb386ee28bfad7a427dc0a9998c003487856ea1423cb613573ebf4cf2ea290", "printf": "0x800F6FF8", "data": {"word04": "0x8011FDA0", "word0C": "0x8011FFE4", "word118": "0x8011FFD8", "indexed_base": "0x80143320", "string_base": "0x8010E9C8"}},
+            "demo_ntsc": {"address": "0x800FB0CC", "sha256": "6a9b7c4b3f1fc5eae61cd375fb80625969230941b581733829116f70d58dbc59", "printf": "0x800F77E4", "data": {"word04": "0x80120718", "word0C": "0x8012095C", "word118": "0x80120950", "indexed_base": "0x80143C58", "string_base": "0x8010F308"}},
+            "demo_pal_s": {"address": "0x800F94C8", "sha256": "076fa162c47a1e75bb746b531a40ad696458020d2e94cac7e693c559674043b4", "printf": "0x800F5AE4", "data": {"word04": "0x8011E5E8", "word0C": "0x8011E82C", "word118": "0x8011E820", "indexed_base": "0x80141B60", "string_base": "0x8010D214"}}
+          }
+        }
+      },
+      "bios_binding_scope": "All four actual12B BIOS A0 wrappers independently unique/exact in every build and match named original stubs; regional addresses are in same-name linker_symbols. Padding/map gaps excluded. Nested printf also independently genuine12B A0/3F at listed address. No BIOS/SDK/nested helper C credit.",
+      "sf3_august_address": "0x800272C0", "sf3_august_sha256": "82e6dec771d48bf8c866258bf9ab07f04756002e04150acbb5ec8fa2c57ab2da",
+      "sf3_october_address": "0x80026888", "sf3_october_sha256": "043f29a37f53bac15941cc560cc8b5649d4f4b5e61905d7e402b452c648d3f7b",
+      "sf3_demo_ntsc_address": "0x80026B48", "sf3_demo_ntsc_sha256": "bc165417aaec025b80642ab91fc1666f54d440e32aea947b7d01810a40663e79",
+      "sf3_demo_pal_s_address": "0x800261EC", "sf3_demo_pal_s_sha256": "638e59a8a1d352ee2c0461e93fbb0b646e2f4f9423d6d0373598188df5881ff1",
+      "regional_linker_symbols": {
+        "august": {"_gp": "0x80123A80", "sf3_fog_header": "0x80123CDC", "strrchr": "0x800FBC24", "strcpy": "0x800FCE84", "strchr": "0x800FCE64", "strcmp": "0x800FCE74", "CdSearchFile": "0x800FC4E4", "CdIntToPos": "0x800FCE94"},
+        "october": {"_gp": "0x80121A58", "sf3_fog_header": "0x80121C78", "strrchr": "0x800F9FEC", "strcpy": "0x800FB24C", "strchr": "0x800FB22C", "strcmp": "0x800FB23C", "CdSearchFile": "0x800FA8AC", "CdIntToPos": "0x800FB25C"},
+        "demo_ntsc": {"_gp": "0x801223F0", "sf3_fog_header": "0x80122648", "strrchr": "0x800FA80C", "strcpy": "0x800FBA6C", "strchr": "0x800FBA4C", "strcmp": "0x800FBA5C", "CdSearchFile": "0x800FB0CC", "CdIntToPos": "0x800FBA7C"},
+        "demo_pal_s": {"_gp": "0x801202A0", "sf3_fog_header": "0x801204C0", "strrchr": "0x800F8C08", "strcpy": "0x800F9E68", "strchr": "0x800F9E48", "strcmp": "0x800F9E58", "CdSearchFile": "0x800F94C8", "CdIntToPos": "0x800F9E78"}
+      }
+    },
+    {
       "name": "JoystickIsDirInputDeactivated", "source_path": "src/recovered/joystick_dir_deactivated.c",
       "source_project": "sf2", "source_commit": "8cda0e5fac6f773614ec23616154e833b28d1b84", "source_file": "src/recovered/core_round50.c",
       "address": "0x800516FC", "size": 164, "target_sha256": "c88a90bcd976b5d1e6dbeebf4234f0beadf4da37fa2dbba2fe3c5bbacc29cf28",
@@ -97,8 +152,8 @@
           "sf2_january_prototype_address": "0x80025F10", "sf2_january_prototype_sha256": "c541d12f99e48f5d165f335f79e6f5b4ae885c5801464722b6ec74553af67981",
           "gp_data_offsets": ["0x0", "0x64", "0x80"], "fog_header": "0x80121B54",
           "call_offsets": ["0x30", "0x40", "0x4C", "0x70", "0x8C", "0xCC"], "internal_jumps": {"0xA4": "0xD4", "0xB0": "0xD4"},
-          "c_credit": false,
-          "evidence": "Both full named originals and unique actual full248B bodies, preserving relative own jumps. All three GP loads resolve independently verified gFogHeader slot, not a combined object; +8C calls existing C-verified CdIntToPos. No search/nested-callee C credit.",
+          "c_credit": true, "c_source_reference": "EGSFileSearchCD",
+          "evidence": "Both full named originals and unique actual full248B bodies, preserving relative own jumps. All three GP loads resolve independently verified gFogHeader slot, not a combined object; +8C calls existing C-verified CdIntToPos. Initially external-only; subsequently independently C-matched as EGSFileSearchCD, counted once there. No nested-callee C credit.",
           "regional": {
             "august": {"address": "0x800272C0", "sha256": "82e6dec771d48bf8c866258bf9ab07f04756002e04150acbb5ec8fa2c57ab2da", "fog_header": "0x80123CDC"},
             "october": {"address": "0x80026888", "sha256": "043f29a37f53bac15941cc560cc8b5649d4f4b5e61905d7e402b452c648d3f7b", "fog_header": "0x80121C78"},
@@ -163,7 +218,7 @@
           }
         }
       },
-      "callee_credit_scope": "All three newly bound external248/412/260B helpers remain uncredited C, including nested targets. Existing CD converters, error dispatcher and CdControl binding reused without additional credit. Pause only96B entry-prefix identification of mapped336B original; full returned status observed, not a full callee match.",
+      "callee_credit_scope": "SDKRead412/Sync260 and nested targets remain uncredited C. The initially external Search248 is subsequently C-verified and counted once at EGSFileSearchCD. Existing CD converters, error dispatcher and CdControl binding reused without additional credit. Pause only96B entry-prefix identification of mapped336B original; full returned status observed, not a full callee match.",
       "sf3_august_address": "0x80027794", "sf3_august_sha256": "488eb4c530845200f76cb86d7bbbe10fdfd23563fc6f3b7ff4707ff0c2ef1acc",
       "sf3_october_address": "0x80026D38", "sf3_october_sha256": "937677c4db9301efa527e7016a1e371a6907ab8463c52fa45f2d286ccceb5865",
       "sf3_demo_ntsc_address": "0x8002701C", "sf3_demo_ntsc_sha256": "fd33539ba8821f23546e4a0458f3cf31f0aa77d308ef2892e60a4cca781a6a68",

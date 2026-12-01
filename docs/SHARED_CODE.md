@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **162 exact shared functions, 14,532 code bytes**:
-seventeen source adaptations from SF1, ninety from SF2, and fifty-five new C reconstructions
+The SF3 retail build now has **163 exact shared functions, 14,780 code bytes**:
+seventeen source adaptations from SF1, ninety-one from SF2, and fifty-five new C reconstructions
 guided by the SF2 prototype map. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -471,8 +471,9 @@ is the success predicate. Success advances location and subtracts reported
 bytes; failure clears the output and dispatches/returns 36.
 The existing PSX profiles are retained, including Read's bound result and
 one empty tie. Whole search/SDK Read/Sync intervals of 248/412/260 bytes are
-independently grounded with decoded data/calls and closed relative jumps,
-but add no C credit. Pause still has only entry-prefix identification;
+independently grounded with decoded data/calls and closed relative jumps.
+Search was initially external-only and is subsequently reconstructed below;
+the SDK bindings add no C credit. Pause still has only entry-prefix identification;
 previously reconstructed converters and dispatchers are not counted again.
 
 Commit `8cda0e5fac6f773614ec23616154e833b28d1b84` supplies the natural
@@ -486,6 +487,22 @@ ancestry (`5227ab2e52075b5c8fe5ad3819e0c304c71f8ada`) is retained, not
 counted again. Neither SF1's 104-byte global API nor the older SF2 disc4
 104-byte per-object variant is asserted equivalent: the latter lacks
 the turning test. No asm, constraints, or additional callee credit.
+
+Commit `e1ca87e2bb22979fe37d0932fd39baa8f2086705` supplies the complete
+248-byte `EGSFileSearchCD` C. It independently matches all five actual SF3
+builds with the existing PSX profile, no asm or constraints. Preserve the
+uninitialized 40-byte scratch path when the name has no backslash, header
+reloads across calls, and conversion before the zero-sector null return:
+location can already be written while size remains untouched. Twenty
+28-byte entries begin at header `+16`, a minimum 576-byte view, not an
+inferred complete original structure. The four BIOS string wrappers are
+genuine 12-byte A0 entries; mapped gaps and padding are excluded. The real
+SDK search is 728 bytes, ending at its JR/delay slot before the next
+prologue, not the 2,416-byte map gap containing additional helpers. All
+18 data references have explicit LUI/base checks, including two branch/call
+delay slots and one indexed add; nine calls and six closed own jumps are
+checked independently in each actual build. SDK, BIOS, nested helpers, and
+the previously reconstructed converter add no new C bytes.
 
 | Name | SF2 retail | SF2 mapped prototype | SF3 retail | Exact bytes |
 | --- | --- | --- | --- | ---: |
@@ -579,8 +596,9 @@ the turning test. No asm, constraints, or additional callee credit.
 | `EGSFileOpen` | `0x80026234` | `0x80025E14` | `0x80026A9C` | 400 |
 | `EGSFileRead` | `0x80026414` | `0x80025FF4` | `0x80026C7C` | 404 |
 | `JoystickIsDirInputDeactivated` | `0x8005019C` | not this body | `0x800516FC` | 164 |
-| **SF2-sourced subtotal** | | | | **9,632** |
-| **Subtotal from sibling C** | | | | **10,616** |
+| `EGSFileSearchCD` | `0x80025F64` | `0x80025B20` | `0x800267CC` | 248 |
+| **SF2-sourced subtotal** | | | | **9,880** |
+| **Subtotal from sibling C** | | | | **10,864** |
 
 The SF2 prototype map names fifty-five further routines. Forty have
 complete instruction sequences shared with all five supplied SF3 builds;
@@ -655,7 +673,7 @@ the SF3 code returns the matching node address.
 | `EGSHogGetBlock` | `0x800269C0` | `0x800276D4` | 112 |
 | `EGSHogGetBlockSize` | `0x80026A30` | `0x80027744` | 104 |
 | **SF3 map-guided subtotal** | | | **3,916** |
-| **Grand total** | | | **14,532** |
+| **Grand total** | | | **14,780** |
 
 The two HOG block helpers are independently authored from both named original
 intervals and actual SF3 code/callers; no sibling C was imported. Both complete
@@ -865,7 +883,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 162 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 163 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -885,7 +903,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 14,532 exact bytes, 14,480 lie in the main code scope
+module ownership. Of the 14,780 exact bytes, 14,728 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
