@@ -52,6 +52,492 @@
   },
   "functions": [
     {
+      "name": "EGSHogOpen_Common",
+      "source_path": "src/recovered/hog_open_common.c",
+      "compiler": "gcc-2.7.2-psx",
+      "address": "0x800272C8",
+      "size": 360,
+      "target_sha256": "fd9bab8d52f16b9351c260a387d1f07ae56f3a25202a9820ce9d79552ce77026",
+      "linker_symbols": {
+        "CdPosToInt": "0x800FB13C",
+        "EGSFileGetBufferSize": "0x80026C2C",
+        "EGSFileClose": "0x80026E94",
+        "EGSMemMalloc": "0x80026274",
+        "EGSFileRead": "0x80026C7C",
+        "EGSMemFree": "0x800262E0",
+        "sf3_hog_store_cd_footer": "0x80121B78"
+      },
+      "assembler_flags": [],
+      "source_project": "sf2",
+      "source_commit": "1e82d4d3137f8cc68c8c51d16eac5fde0dd5bcf2",
+      "source_file": "src/recovered/hog_open.c",
+      "sf2_retail_address": "0x80026A60",
+      "sf2_retail_size": 288,
+      "sf2_retail_sha256": "9738982b88dd0d60734f3824e59ccfd5b90336cd8d022348461edfa5e0cf0e58",
+      "source_provenance": "Adapted pinned SF2 release288B C with independently reconstructed SF3-only72B footer path; NOT unchanged288/344B or blanket-relocation equivalence. Natural PSX, no asm/constraints/fixed registers.",
+      "behavior_notes": "BEFORE GetBufferSize/read/close, capture CdPosToInt(file leading location) and raw file word+4. Preserve source error precedence, initial malloc failure without close, freeing even provided buffers on later failures, optional output, eight-byte handle allocation with only first word initialized. Inside nonnull-output path only, after publishing header, nonzero absolute byteflag and data_offset==2048 stamp captured sector+7F8 and RAW file size+7FC. No null-file guard or reordered/reloaded captures invented. Second/fifth words unused in release; five-word call-view retained.",
+      "sf2_prototype_address": "0x80026684",
+      "sf2_prototype_size": 344,
+      "sf2_prototype_sha256": "1ab27f449efceed24ac2ddeff2d9667130fec75f12cb620c90a36f47a35b3791",
+      "sf2_january_prototype_address": "0x80026A74",
+      "sf2_january_prototype_size": 344,
+      "sf2_january_prototype_sha256": "5663e9eaf8c0ecd5ebdb8b4240c73bb92df2f4d85f15c6312b04d95b7eb07827",
+      "entry_evidence": {
+        "unique_complete_body_in_each_claimed_build": true,
+        "retail_direct_jal_sites_in_declared_payload": [
+          "0x800275A4",
+          "0x80027624",
+          "0x801D4C48"
+        ],
+        "no_runtime_overlay_load_address_claim": true
+      },
+      "sf3_august_address": null,
+      "uncredited_assertion_variants": {
+        "august": {
+          "address": "0x80027E24",
+          "size": 416,
+          "sha256": "555a0ab53793076f153945b35ecd8df99d02aa71551ed32ee4132b951f8d7499",
+          "c_match": false,
+          "notes": "Full unique interval/real return boundary and ordered genuine callees inspected; not a release-size match or C credit."
+        },
+        "demo_ntsc": {
+          "address": "0x800276AC",
+          "size": 416,
+          "sha256": "bf55cd4e8617f991a2f6d72dba51c014a8e558f2a1999d1da00648541897efd6",
+          "c_match": false,
+          "notes": "Full unique interval/real return boundary and ordered genuine callees inspected; not a release-size match or C credit."
+        }
+      },
+      "sf3_october_address": "0x80027384",
+      "sf3_october_sha256": "17069c3f80eed3eb111e245e86ab622f4d2c4b96e2dd8bee92fc4043f4bec669",
+      "sf3_demo_ntsc_address": null,
+      "sf3_demo_pal_s_address": "0x80026CE8",
+      "sf3_demo_pal_s_sha256": "7b08543399505a39babd67c4d894cd2b531688ea20f1e25ad2efc59e5f020179",
+      "regional_linker_symbols": {
+        "october": {
+          "CdPosToInt": "0x800FB360",
+          "EGSFileGetBufferSize": "0x80026CE8",
+          "EGSFileClose": "0x80026F50",
+          "EGSMemMalloc": "0x80026330",
+          "EGSFileRead": "0x80026D38",
+          "EGSMemFree": "0x8002639C",
+          "sf3_hog_store_cd_footer": "0x80121CA0"
+        },
+        "demo_pal_s": {
+          "CdPosToInt": "0x800F9F7C",
+          "EGSFileGetBufferSize": "0x8002664C",
+          "EGSFileClose": "0x800268B4",
+          "EGSMemMalloc": "0x80025C94",
+          "EGSFileRead": "0x8002669C",
+          "EGSMemFree": "0x80025D00",
+          "sf3_hog_store_cd_footer": "0x801204FC"
+        }
+      }
+    },
+    {
+      "name": "EGSHogOpenDirectoryOnly",
+      "source_path": "src/recovered/hog_open_directory.c",
+      "compiler": "gcc-2.7.2-psx",
+      "address": "0x80027430",
+      "size": 268,
+      "target_sha256": "b64b31df766800a00a7d5618073994aa00fd681a158bf25a99416630f8b743d8",
+      "linker_symbols": {
+        "EGSMemMalloc": "0x80026274",
+        "EGSFileOpen": "0x80026A9C",
+        "EGSFileRead": "0x80026C7C",
+        "EGSMemFree": "0x800262E0",
+        "EGSFileRewind": "0x80026E10",
+        "EGSFileClose": "0x80026E94"
+      },
+      "assembler_flags": [],
+      "source_project": "sf2",
+      "source_commit": "1e82d4d3137f8cc68c8c51d16eac5fde0dd5bcf2",
+      "source_file": "src/recovered/hog_open.c",
+      "sf2_retail_address": "0x80026B80",
+      "sf2_retail_size": 268,
+      "sf2_retail_sha256": "2992d480c3469590f188c56a6192f5a0b98bd1547008c5ec7a7ce9aabd34b078",
+      "source_provenance": "Pinned SF2 natural PSX body with include-only adaptation; split file because whole-source ordering/coverage/profile must remain honest. No asm/constraints. Three release builds only; older328B assertion variants explicitly excluded.",
+      "behavior_notes": "Allocate2048 BEFORE null-name/Open checks; preserve unchecked allocations, early leaks, signed max(2048,data_offset), free/reallocate/rewind/read path and untouched failures. Failure closes/returns4 without freeing data; success publishes RAW header, ignores Close status and returns0. No output-null or read-count guard. This is not Open's allocated-handle API.",
+      "sf2_prototype_address": "0x800267DC",
+      "sf2_prototype_size": 328,
+      "sf2_prototype_sha256": "5f50562223f6ffe6b67d1a3feb4c640a103069070e682e6b201f631a5416a601",
+      "sf2_january_prototype_address": "0x80026BCC",
+      "sf2_january_prototype_size": 328,
+      "sf2_january_prototype_sha256": "ba59dd0f72e38dae5017cf100ed962de21573443d41b605d8123aa4f16955ecd",
+      "entry_evidence": {
+        "unique_complete_body_in_each_claimed_build": true,
+        "retail_direct_jal_sites_in_declared_payload": [
+          "0x801B8C38"
+        ],
+        "no_runtime_overlay_load_address_claim": true,
+        "retail_overlay": {
+          "file": "BIN/INIT.OVL",
+          "file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+          "unique_actual_contexts": [
+            {
+              "payload_jal": "0x801B8C38",
+              "file_jal_offset": "0xA188",
+              "context_start": "0xA178",
+              "context_size": 96
+            }
+          ],
+          "c_credit": false
+        }
+      },
+      "sf3_august_address": null,
+      "uncredited_assertion_variants": {
+        "august": {
+          "address": "0x80027FC4",
+          "size": 328,
+          "sha256": "e3909970730cd149adac1dfd31feee1fbade576820dafa42ae5c653a05b15f53",
+          "c_match": false,
+          "notes": "Full unique interval/real return boundary and ordered genuine callees inspected; not a release-size match or C credit."
+        },
+        "demo_ntsc": {
+          "address": "0x8002784C",
+          "size": 328,
+          "sha256": "f8315ccc7f39daaa322c1e92d5d82d47b873ff266ab75699c1ae95cdb83924e8",
+          "c_match": false,
+          "notes": "Full unique interval/real return boundary and ordered genuine callees inspected; not a release-size match or C credit."
+        }
+      },
+      "sf3_october_address": "0x800274EC",
+      "sf3_october_sha256": "6a88265e18ec857119fdd5b177362dee59fa39732c9862b2f09c83006df58d4e",
+      "sf3_demo_ntsc_address": null,
+      "sf3_demo_pal_s_address": "0x80026E50",
+      "sf3_demo_pal_s_sha256": "2df2541016e82a3393d777a2f4b9847fc4e070649b662a17246719d984343136",
+      "regional_linker_symbols": {
+        "october": {
+          "EGSMemMalloc": "0x80026330",
+          "EGSFileOpen": "0x80026B58",
+          "EGSFileRead": "0x80026D38",
+          "EGSMemFree": "0x8002639C",
+          "EGSFileRewind": "0x80026ECC",
+          "EGSFileClose": "0x80026F50"
+        },
+        "demo_pal_s": {
+          "EGSMemMalloc": "0x80025C94",
+          "EGSFileOpen": "0x800264BC",
+          "EGSFileRead": "0x8002669C",
+          "EGSMemFree": "0x80025D00",
+          "EGSFileRewind": "0x80026830",
+          "EGSFileClose": "0x800268B4"
+        }
+      }
+    },
+    {
+      "name": "EGSHogOpen",
+      "source_path": "src/recovered/hog_open.c",
+      "compiler": "gcc-2.7.2-psx",
+      "address": "0x800275CC",
+      "size": 120,
+      "target_sha256": "bad5c668fbf8a9b499570bc8cabdbd81ce1efdfbf8d386d49fffc04c4c107ed6",
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "sf3_hog_name_sentinel": "0x80121B5C",
+        "EGSFileOpen": "0x80026A9C",
+        "EGSHogOpen_Common": "0x800272C8"
+      },
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "source_project": "sf2",
+      "source_commit": "1e82d4d3137f8cc68c8c51d16eac5fde0dd5bcf2",
+      "source_file": "src/recovered/hog_open.c",
+      "sf2_retail_address": "0x80026C8C",
+      "sf2_retail_size": 120,
+      "sf2_retail_sha256": "b7b6420c87cd6484db381af8702705951066cffad269cd6249f063664162e189",
+      "source_provenance": "Pinned natural PSX body with project include/address-only sentinel alias and separate source unit. Backend dont-force-G0 retained; no asm/constraints. All five actual bodies exact.",
+      "behavior_notes": "Null name, sentinel ADDRESS identity, or null output return1 BEFORE clearing output. Never compare string contents or identify sentinel text. Clear slot, propagate full Open status, call actual Common(file,parameter,output,NULL,0). Older416B Common bindings are complete reference variants, not360B C claims.",
+      "sf2_prototype_address": "0x80026924",
+      "sf2_prototype_size": 120,
+      "sf2_prototype_sha256": "0382773e317b88f625f1cce0420a02a7f90b54eabb95cc616c27a07f892016d9",
+      "sf2_january_prototype_address": "0x80026D14",
+      "sf2_january_prototype_size": 120,
+      "sf2_january_prototype_sha256": "62e659523b2036bacc7b18d031445aea93d38ff49182d90ff66f422cc1f75354",
+      "entry_evidence": {
+        "unique_complete_body_in_each_claimed_build": true,
+        "retail_direct_jal_sites_in_declared_payload": [
+          "0x801AEFB0",
+          "0x801B3748",
+          "0x801BE754"
+        ],
+        "no_runtime_overlay_load_address_claim": true,
+        "retail_overlay": {
+          "file": "BIN/INIT.OVL",
+          "file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+          "unique_actual_contexts": [
+            {
+              "payload_jal": "0x801AEFB0",
+              "file_jal_offset": "0x500",
+              "context_start": "0x4F0",
+              "context_size": 96
+            },
+            {
+              "payload_jal": "0x801B3748",
+              "file_jal_offset": "0x4C98",
+              "context_start": "0x4C88",
+              "context_size": 96
+            },
+            {
+              "payload_jal": "0x801BE754",
+              "file_jal_offset": "0xFCA4",
+              "context_start": "0xFC94",
+              "context_size": 96
+            }
+          ],
+          "c_credit": false
+        }
+      },
+      "sf3_august_address": "0x8002819C",
+      "sf3_august_sha256": "680a63c825b701f93299bedabed749312897f4cb83bc7c0c862bec735173d5ff",
+      "sf3_october_address": "0x80027688",
+      "sf3_october_sha256": "a6c2d030f6d3c073de09b66d4ab1db451974b581d9d33930fff2968a5900b0cb",
+      "sf3_demo_ntsc_address": "0x80027A24",
+      "sf3_demo_ntsc_sha256": "28941f6a172151d60830844a2f5a0c97ea3248de791dc62666055f17bfb0a64a",
+      "sf3_demo_pal_s_address": "0x80026FEC",
+      "sf3_demo_pal_s_sha256": "409081563eeb5f75ab5f33dd12662aff27fa14dbf0751263eeb50e0c451ed926",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "sf3_hog_name_sentinel": "0x80123CE4",
+          "EGSFileOpen": "0x800275B4",
+          "EGSHogOpen_Common": "0x80027E24"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "sf3_hog_name_sentinel": "0x80121C80",
+          "EGSFileOpen": "0x80026B58",
+          "EGSHogOpen_Common": "0x80027384"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "sf3_hog_name_sentinel": "0x80122650",
+          "EGSFileOpen": "0x80026E3C",
+          "EGSHogOpen_Common": "0x800276AC"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "sf3_hog_name_sentinel": "0x801204C8",
+          "EGSFileOpen": "0x800264BC",
+          "EGSHogOpen_Common": "0x80026CE8"
+        }
+      }
+    },
+    {
+      "name": "EGSFileReadHogDirectory",
+      "source_path": "src/recovered/file_read_hog_directory.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "address": "0x80027BE8",
+      "size": 92,
+      "target_sha256": "7c293143da2017b2874155230185f3042ed657c4a6d71b78aeaf88763a2f82ee",
+      "linker_symbols": {
+        "EGSFileRead": "0x80026C7C",
+        "CdPosToInt": "0x800FB13C"
+      },
+      "assembler_flags": [],
+      "source_project": "sf2",
+      "source_commit": "befab002ea78672903df48c74febf7867b52dda3",
+      "source_file": "src/recovered/file_read_hog_directory.c",
+      "sf2_retail_address": "0x8002723C",
+      "sf2_retail_size": 92,
+      "sf2_retail_sha256": "cad3409d0c87967207f7e1d77562ce85af7da77d8465f2d395434bc9443e31f4",
+      "source_provenance": "Pinned natural default-CDK body with project include and sector-field spelling only; no asm/constraints. Both complete named originals independently inspected; all five actual bodies freshly C-exact.",
+      "behavior_notes": "Read2048(file,header,&read); nonzero=>0 without stamping, but read itself can modify buffer. No null/count/Close guard. Success stamps CdPosToInt(file) at+7F8, THEN reloads raw file word+4 into+7FC, return1. Unlike Common, size is not captured before read/first store. Mutable views/order preserve aliasing. Authored return call-view, not original declaration.",
+      "sf2_prototype_address": "0x80026ED4",
+      "sf2_prototype_size": 92,
+      "sf2_prototype_sha256": "e7fce9a8eeab7fdf4f8ee79a1908f63f083d9a036721e4ac4a4f5b1d589a90ae",
+      "sf2_january_prototype_address": "0x800272C4",
+      "sf2_january_prototype_size": 92,
+      "sf2_january_prototype_sha256": "523f02b99f8753e82bc6c1f3cbed3ab048ca86c10d2333658e1b89e3108aa944",
+      "entry_evidence": {
+        "unique_complete_body_in_each_claimed_build": true,
+        "retail_direct_jal_sites_in_declared_payload": [
+          "0x8002CDF8",
+          "0x801BD3B4"
+        ],
+        "no_runtime_overlay_load_address_claim": true,
+        "retail_overlay": {
+          "file": "BIN/INIT.OVL",
+          "file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+          "unique_actual_contexts": [
+            {
+              "payload_jal": "0x801BD3B4",
+              "file_jal_offset": "0xE904",
+              "context_start": "0xE8F4",
+              "context_size": 96
+            }
+          ],
+          "c_credit": false
+        }
+      },
+      "sf3_august_address": "0x800287B8",
+      "sf3_august_sha256": "4446a7b629bf98ca70d109ef382ad9ea1abc4ef9126c6c71bf34c1dff17f9fe1",
+      "sf3_october_address": "0x80027CA4",
+      "sf3_october_sha256": "421e8674ff17a1bbf241edc3084a0431337fea7ca6c2524fb1801595156a29fc",
+      "sf3_demo_ntsc_address": "0x80028040",
+      "sf3_demo_ntsc_sha256": "1c2bd934ff347ad7153fa89fe366d00b3932f318e7f7643096bf9248efda9658",
+      "sf3_demo_pal_s_address": "0x80027608",
+      "sf3_demo_pal_s_sha256": "cacc4a30343d1cbe22555757364d9c00d94914fe6fa0931c9685109250092f32",
+      "regional_linker_symbols": {
+        "august": {
+          "EGSFileRead": "0x80027794",
+          "CdPosToInt": "0x800FCF98"
+        },
+        "october": {
+          "EGSFileRead": "0x80026D38",
+          "CdPosToInt": "0x800FB360"
+        },
+        "demo_ntsc": {
+          "EGSFileRead": "0x8002701C",
+          "CdPosToInt": "0x800FBB80"
+        },
+        "demo_pal_s": {
+          "EGSFileRead": "0x8002669C",
+          "CdPosToInt": "0x800F9F7C"
+        }
+      }
+    },
+    {
+      "name": "snd_InitLoader",
+      "source_path": "src/recovered/sound_loader_init.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "address": "0x800FEEB8",
+      "size": 24,
+      "target_sha256": "0600fb681af3b090a40ab72032e08d9bcc05ab42c519f6d2c31d6220bec132c7",
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "sf3_sound_transferring": "0x8012214C",
+        "sf3_sound_transfer_callback": "0x80122150",
+        "sf3_sound_bank_head": "0x80122154",
+        "sf3_sound_midi_head": "0x80122158"
+      },
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "source_project": "sf2",
+      "source_commit": "e20e6b0ff483d504547a926cfe36259d1e225929",
+      "source_file": "src/recovered/sound_bank_midi.c",
+      "sf2_retail_address": "0x800FC124",
+      "sf2_retail_size": 24,
+      "sf2_retail_sha256": "a87af133bab82856112ca1b0a23f5826b7fcd7e4aa756efde44ec7a0323d9ea2",
+      "source_provenance": "Pinned native SF2 default-CDK C with project include and linked authored global aliases only; backend dont-force-G0, no asm/constraints. Source split from noncontiguous MIDI56 to preserve whole-source invariant.",
+      "behavior_notes": "Clear four actual word slots: transfer state, callback guest word, bank head, MIDI head. Minimum scalar views/no allocation/original SF3 symbol or callback declaration claim. GP roles independently tied to both uncredited native bank64 references and MIDI56, not a short-body hit alone. Real main caller immediately calls another routine without using V0; void is an authored store-only API.",
+      "sf2_prototype_address": "0x800F5460",
+      "sf2_prototype_size": 24,
+      "sf2_prototype_sha256": "90ce9af9e073d5fce7e4512389251589d5bade3d5b3d908813ef9ada61416a9d",
+      "sf2_january_prototype_address": "0x800F9A98",
+      "sf2_january_prototype_size": 24,
+      "sf2_january_prototype_sha256": "d0e8accfa9392971ab57fb4b7bbee4fca76015053a932379d4f774c55f830b9e",
+      "entry_evidence": {
+        "unique_complete_body_in_each_claimed_build": true,
+        "retail_direct_jal_sites_in_declared_payload": [
+          "0x800FD014"
+        ],
+        "no_runtime_overlay_load_address_claim": true
+      },
+      "sf3_august_address": "0x80100D14",
+      "sf3_august_sha256": "3c1150a215b697b2e6f8805bf3e3e906e088bc8d236c0eeb5460804f1597516d",
+      "sf3_october_address": "0x800FF0DC",
+      "sf3_october_sha256": "9e1f9d21727042978e1541fb5caa563e23b7cdc987112d1140eba92561823cee",
+      "sf3_demo_ntsc_address": "0x800FF8FC",
+      "sf3_demo_ntsc_sha256": "d3dc560a4fa9ee6602be1094eb23f9d72f21f61bd76591830c00adf7d2505c88",
+      "sf3_demo_pal_s_address": "0x800FDCF8",
+      "sf3_demo_pal_s_sha256": "0600fb681af3b090a40ab72032e08d9bcc05ab42c519f6d2c31d6220bec132c7",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "sf3_sound_transferring": "0x801242E0",
+          "sf3_sound_transfer_callback": "0x801242E4",
+          "sf3_sound_bank_head": "0x801242E8",
+          "sf3_sound_midi_head": "0x801242EC"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "sf3_sound_transferring": "0x80122274",
+          "sf3_sound_transfer_callback": "0x80122278",
+          "sf3_sound_bank_head": "0x8012227C",
+          "sf3_sound_midi_head": "0x80122280"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "sf3_sound_transferring": "0x80122C5C",
+          "sf3_sound_transfer_callback": "0x80122C60",
+          "sf3_sound_bank_head": "0x80122C64",
+          "sf3_sound_midi_head": "0x80122C68"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "sf3_sound_transferring": "0x80120AB4",
+          "sf3_sound_transfer_callback": "0x80120AB8",
+          "sf3_sound_bank_head": "0x80120ABC",
+          "sf3_sound_midi_head": "0x80120AC0"
+        }
+      }
+    },
+    {
+      "name": "snd_FindMIDIBlock",
+      "source_path": "src/recovered/sound_midi_find.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "address": "0x800FF6A4",
+      "size": 56,
+      "target_sha256": "c099860d09c81a1779f4548e21a6d569ad663beecc0bfe46d5d382c1df9639c4",
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "sf3_sound_midi_head": "0x80122158"
+      },
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "source_project": "sf2",
+      "source_commit": "e20e6b0ff483d504547a926cfe36259d1e225929",
+      "source_file": "src/recovered/sound_bank_midi.c",
+      "sf2_retail_address": "0x800FC910",
+      "sf2_retail_size": 56,
+      "sf2_retail_sha256": "15f24ef2e21faed459da4594f1454f30f085530d03cb73d4c58915f56e43de3c",
+      "source_provenance": "Pinned native SF2 default-CDK C with project include/global alias only; backend dont-force-G0, no asm/constraints. Minimum16B guest node view, not original complete type.",
+      "behavior_notes": "Load actual MIDI-list head, return FIRST guest node whose fullword+8 equals full input ID; follow next+C, zero miss. No index/bool result, key narrowing, null-node dereference or cycle guard invented. Real caller loads full ID from record+C and stores full V0 to record+1C. Distinct from SF1 descriptor-array APIs; bank64 references add no C credit.",
+      "sf2_prototype_address": "0x800F5C4C",
+      "sf2_prototype_size": 56,
+      "sf2_prototype_sha256": "bf41c28da2d9c0f60b0101c566629e348a95edbed9838d10b6c08f4f9c1b8f42",
+      "sf2_january_prototype_address": "0x800FA284",
+      "sf2_january_prototype_size": 56,
+      "sf2_january_prototype_sha256": "bd0fb1e224a0e0467b5853659e470a51c173a521a01c5df904d4a4fda80fb49c",
+      "entry_evidence": {
+        "unique_complete_body_in_each_claimed_build": true,
+        "retail_direct_jal_sites_in_declared_payload": [
+          "0x800FF3E0"
+        ],
+        "no_runtime_overlay_load_address_claim": true
+      },
+      "sf3_august_address": "0x80101500",
+      "sf3_august_sha256": "3276345f839586319c97012eba1c79035fa0532f3d6678b0f8b9c05051cc92c2",
+      "sf3_october_address": "0x800FF8C8",
+      "sf3_october_sha256": "368579cf8d5511159e36921b5c5e22519ea999ecd44718eb6a0118a431b053f1",
+      "sf3_demo_ntsc_address": "0x801000E8",
+      "sf3_demo_ntsc_sha256": "14dbbc29dffb2270ec1a100f68f8cd47bd9d740c8fe44f5662544e8931e347d4",
+      "sf3_demo_pal_s_address": "0x800FE4E4",
+      "sf3_demo_pal_s_sha256": "c099860d09c81a1779f4548e21a6d569ad663beecc0bfe46d5d382c1df9639c4",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "sf3_sound_midi_head": "0x801242EC"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "sf3_sound_midi_head": "0x80122280"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "sf3_sound_midi_head": "0x80122C68"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "sf3_sound_midi_head": "0x80120AC0"
+        }
+      }
+    },
+    {
       "name": "EGSHogGetBlockInfoFromHeader", "source_path": "src/recovered/hog_header_info.c",
       "source_project": "sf3_reconstruction_from_sf2_map",
       "address": "0x80027AB8", "size": 304, "target_sha256": "014df30d9fe048398731d208b2a888567c39ddb125fae2f991b4c414b8125627",
@@ -59,7 +545,7 @@
       "sf2_january_prototype_address": "0x80027194", "sf2_january_prototype_sha256": "a83a2f485a8d009387b97c2d497cf9269bbbc0cc5b7b055a7f4d870652daa747",
       "compiler": "gcc-2.7.2-psx", "linker_symbols": {"strcmp": "0x800FB018"},
       "source_provenance": "Independently authored natural C from both complete named originals and actual SF3 code/callers; no imported304B C or original declaration claim. Existing HOG typed prefix/name traversal knowledge from pinned SF2 e59e6e8/d7f4f0e is retained as discovery guidance, not unchanged-function source credit. No asm/constraints/fixed registers or tool changes.",
-      "bounded_view_notes": "Separate minimum2048B sector view accesses prefix+4/+8/+C/+10 and tail word+7FC; existing20B SfHogHeader prefix unchanged. Unknown2024B gap is a type-only bounded view, not an allocated buffer or original complete header declaration. Tail field name authored from observed size arithmetic, not an original symbol.",
+      "bounded_view_notes": "Separate minimum2048B sector view accesses prefix+4/+8/+C/+10 and tail word+7FC; existing20B SfHogHeader prefix unchanged. Later verified Common360/Reader92 producers identify conditional runtime sector+7F8/raw-file-size+7FC, leaving2020 unknown bytes. Type-only bounded view, no allocated data/original complete header declaration or original field-name claim. This consumer's C is unchanged.",
       "behavior_notes": "No null guards. UNSIGNED count/index, unlike signed indexed/name-ID helpers. Cache name/table bases once, advance sequential names including terminators, reload count after strcmp. Missing name returns0 with outputs untouched. Found writes relative BYTE offset=data_offset+current offset, NOT guest address; then reload count/table after that store because output can alias them. Last size=tail_word-current_offset-2048, otherwise successor-current; uint32 wrapping retained. Return word0/1 is an authored observed API, not a proved original return declaration.",
       "entry_evidence": {
         "unique_complete_body_all_five_builds": true, "both_original_mapped_sizes": 304,

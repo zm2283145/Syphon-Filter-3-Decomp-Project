@@ -1,6 +1,6 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **166 exact shared functions, 15,532 code bytes**:
+The SF3 retail build now has **172 exact shared functions, 16,452 code bytes**:
 seventeen source adaptations from SF1, ninety-three from SF2, and fifty-six new C reconstructions
 guided by the SF2 prototype map. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
@@ -624,8 +624,53 @@ This does not establish a runtime overlay load address or add caller C credit.
 | `EGSFileSearchCD` | `0x80025F64` | `0x80025B20` | `0x800267CC` | 248 |
 | `EGSHogGetIdByName` | `0x80026F4C` | `0x80026BE4` | `0x800278F8` | 236 |
 | `EGSHogGetBlockName` | `0x80027038` | `0x80026CD0` | `0x800279E4` | 212 |
-| **SF2-sourced subtotal** | | | | **10,328** |
-| **Subtotal from sibling C** | | | | **11,312** |
+| `EGSHogOpen_Common` (adapted) | `0x80026A60` (288B) | `0x80026684` (344B) | `0x800272C8` | 360 |
+| `EGSHogOpenDirectoryOnly` | `0x80026B80` | `0x800267DC` (328B) | `0x80027430` | 268 |
+| `EGSHogOpen` | `0x80026C8C` | `0x80026924` | `0x800275CC` | 120 |
+| `EGSFileReadHogDirectory` | `0x8002723C` | `0x80026ED4` | `0x80027BE8` | 92 |
+| `snd_InitLoader` | `0x800FC124` | `0x800F5460` | `0x800FEEB8` | 24 |
+| `snd_FindMIDIBlock` | `0x800FC910` | `0x800F5C4C` | `0x800FF6A4` | 56 |
+| **SF2-sourced subtotal** | | | | **11,248** |
+| **Subtotal from sibling C** | | | | **12,232** |
+
+Pinned SF2 `1e82d4d3137f8cc68c8c51d16eac5fde0dd5bcf2` supplies the
+natural PSX HOG-open sources. SF3 Common is **360 bytes**, not the native
+SF2 288-byte or named 344-byte body: it captures the initial CD sector and
+raw file-size word before reading/closing, then conditionally stamps
+`+0x7F8/+0x7FC` only for nonnull output, a nonzero byte flag, and
+`data_offset == 2048`. Its extra path is independently reconstructed C;
+all 360 bytes match retail, October and PAL-S. Common's 416-byte and
+DirectoryOnly's 328-byte August/NTSC assertion variants are full reference
+bindings only, explicitly uncredited as release C.
+
+DirectoryOnly retains its unchecked allocations, early leaks, signed
+directory-size maximum, and **raw-header** output. Open instead returns an
+allocated eight-byte handle whose observed first word holds the header.
+Its sentinel test is address identity, not a string comparison or a
+recovered sentinel value. Open's complete 120 bytes match all five builds.
+Source units are split to preserve whole-source ordering and differing
+regional coverage/assembler profiles; no extraction guard was weakened.
+
+Pinned SF2 `befab002ea78672903df48c74febf7867b52dda3` supplies the
+natural CDK 92-byte reader, exact in both named originals and all five
+actual SF3 builds. Success writes the initial CD sector at `+0x7F8`,
+**then reloads** raw file size from `file+4` into `+0x7FC`; failure returns
+zero without stamping, but the read itself can modify its buffer.
+It neither checks the byte count nor closes the file. Unlike Common,
+its size is not captured before reading or the first footer write.
+These two independently checked producers ground the formerly neutral
+tail word as runtime file-size metadata, not necessarily an on-disc value.
+The minimum sector view remains 2,048 bytes with no allocated data.
+
+Pinned SF2 `e20e6b0ff483d504547a926cfe36259d1e225929` supplies the
+natural CDK loader reset and linked MIDI lookup, exact in all five builds.
+Four GP word bindings are independently tied to both native bank64
+references and the MIDI56 head load; those bank bodies receive no C
+credit. MIDI lookup compares the full ID at node `+8`, follows `+12`,
+and returns the first guest node or zero. The real caller stores full
+V0 at record `+28`; this is not SF1's descriptor-array index API.
+Linked aliases and the 16-byte node are minimum authored views, not
+recovered original SF3 declarations.
 
 The SF2 prototype map names fifty-six further routines. These include
 complete instruction sequences shared with all five supplied SF3 builds;
@@ -701,7 +746,7 @@ the SF3 code returns the matching node address.
 | `EGSHogGetBlockSize` | `0x80026A30` | `0x80027744` | 104 |
 | `EGSHogGetBlockInfoFromHeader` | `0x80026DA4` | `0x80027AB8` | 304 |
 | **SF3 map-guided subtotal** | | | **4,220** |
-| **Grand total** | | | **15,532** |
+| **Grand total** | | | **16,452** |
 
 The two HOG block helpers are independently authored from both named original
 intervals and actual SF3 code/callers; no sibling C was imported. Both complete
@@ -725,7 +770,9 @@ real comparison call and two closed own jumps. Its count/index comparisons
 are **unsigned**, unlike the signed HOG accessors. No null guards are added.
 A separate minimum 2,048-byte sector view reaches the word at `+0x7FC`;
 the existing 20-byte prefix remains unchanged and the unknown gap allocates
-no data. Missing names return zero without output writes. Success writes a
+no data. Later verified reader/Common producers identify the conditional
+runtime CD-sector/file-size footer at `+0x7F8/+0x7FC`. Missing names return
+zero without output writes. Success writes a
 relative **byte offset**, not a guest pointer, then a size: last entry uses
 `tail_word - current_offset - 2048`, others `next_offset - current_offset`,
 with unsigned wrapping. Mutable header/table views preserve actual reloads
@@ -931,7 +978,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 166 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 172 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -966,7 +1013,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 15,532 exact bytes, 15,480 lie in the main code scope
+module ownership. Of the 16,452 exact bytes, 16,400 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
