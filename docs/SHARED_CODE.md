@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **210 exact C functions, 21,544 code bytes**:
-19 source adaptations from SF1, 132 from SF2, and 59 independently reconstructed
+The SF3 retail build now has **214 exact C functions, 21,740 code bytes**:
+19 source adaptations from SF1, 132 from SF2, and 63 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -1027,8 +1027,39 @@ the SF3 code returns the matching node address.
 | `sf3_hog_open_with_buffer` (authored name) | not in either MAP | `0x8002753C` | 144 |
 | `sf3_hog_close` (authored name) | not in either MAP | `0x80027644` | 108 |
 | `SysIsPaused` | `0x8002B93C` | `0x8002C7BC` | 48 |
-| **SF3 map-guided/native subtotal** | | | **4,520** |
-| **Grand total** | | | **21,544** |
+| `EGSDisplayInfraredOff` | `0x80018F18` | `0x800198C0` | 52 |
+| `EGSDisplayRegisterInfraredModel` | `0x8001A0B4` | `0x8001AA9C` | 12 |
+| `ParticleInitLifeColorNoInfrared` | `0x8006A4B4` | `0x8006F944` | 24 |
+| `EGSDisplayPacketAreaFree` (adapted) | `0x800158A4` (80-byte reference) | `0x80015D50` | 108 |
+| **SF3 map-guided/native subtotal** | | | **4,716** |
+| **Grand total** | | | **21,740** |
+
+Four infrared-related routines are **own reconstructions**, not sibling C
+imports. Each complete module independently matches all five actual builds.
+Off52 tests the full active word before any display access; a nonzero word
+reads the `+6` halfword before clearing the active word, masks only bit `0x10`,
+then calls the actual packet-area helper. Reg12 preserves all input bits.
+Its 13 raw setter lookalikes per image are resolved by the complete mapped
+136-byte Reg/RequestAnimateHMD neighbor group, not raw signature uniqueness.
+NoIR24 forwards two full words and zeros two more; the complete adjacent
+Angle20/NoIR24 group independently corroborates its identity. Neither the
+124-byte HMD neighbor nor the angle initializer gets new C credit.
+
+The actual packet-area helper is **108**, not the original 80, bytes. A zero
+reservation skips everything. Otherwise it clears that word, wraps the two
+observed words and base/current arithmetic, and invokes DrawSync(0).
+Only then does it reload the existing full system-state word and Push6 if it
+equals four. It reuses the already bound incomplete `sf3_stream_state` view;
+there is no new array, duplicate state object, allocation or alias credit.
+The three smaller public modules also match both full originals. The older
+80-byte helper is reference-only: two private natural C calibrations were
+nonmatching and timeboxed, never credited or called equivalent to public108.
+
+All scalar views are bounded by observed field accesses, not inferred original
+layouts or capacities. The separate IR-on callee remains external-only:
+actual SF3 spans are 184 bytes in three builds and 268 in August/NTSC, not the
+two original 248/304-byte variants. No SDK, generated table or runtime-overlay
+mapping is inferred merely from these differences.
 
 The new SysIsPaused48 dependency is **own C**, not another sibling source
 transfer. Its first natural PSX form matches all five actual SF3 builds
@@ -1291,7 +1322,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 210 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 214 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -1326,7 +1357,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 21,544 exact bytes, 21,492 lie in the main code scope
+module ownership. Of the 21,740 exact bytes, 21,688 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
