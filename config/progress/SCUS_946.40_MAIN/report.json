@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.0225532,
+    "fuzzy_match_percent": 2.0567482,
     "total_code": "1029392",
-    "matched_code": "20820",
-    "matched_code_percent": 2.022553,
+    "matched_code": "21172",
+    "matched_code_percent": 2.0567482,
     "matched_data_percent": 100.0,
-    "total_functions": 1948,
-    "matched_functions": 203,
-    "matched_functions_percent": 10.420944,
+    "total_functions": 1949,
+    "matched_functions": 205,
+    "matched_functions_percent": 10.518214,
     "complete_data_percent": 100.0,
-    "total_units": 308
+    "total_units": 309
   },
   "units": [
     {
@@ -4999,9 +4999,45 @@
       }
     },
     {
-      "name": "core/unrecovered_8002C894",
+      "name": "core/SysGetMovieStatus",
       "measures": {
-        "total_code": "112",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "16",
+        "matched_code": "16",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "16",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SysGetMovieStatus",
+          "size": "16",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/sys_movie_status.c"
+      }
+    },
+    {
+      "name": "core/unrecovered_8002C8A4",
+      "measures": {
+        "total_code": "96",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -5010,14 +5046,14 @@
       "sections": [
         {
           "name": ".text",
-          "size": "112",
+          "size": "96",
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_8002C894",
-          "size": "112",
+          "name": "sub_8002C8A4",
+          "size": "96",
           "metadata": {},
           "address": "0"
         }
@@ -14506,11 +14542,16 @@
       }
     },
     {
-      "name": "core/unrecovered_800A8564",
+      "name": "core/TextInitialize",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "336",
+        "matched_code": "336",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -14518,20 +14559,22 @@
         {
           "name": ".text",
           "size": "336",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_800A8564",
+          "name": "TextInitialize",
           "size": "336",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/unrecovered/README.md"
+        "source_path": "src/recovered/text_initialize.c"
       }
     },
     {

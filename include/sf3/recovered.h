@@ -463,6 +463,17 @@ void SysStopAllSongs(void);
 void SysStopSound(void);
 void iSysCloseWindows(void);
 void TextInitialize(uint32_t value);
+extern const SfOffset4 sf3_text_camera_defaults;
+extern uint8_t sf3_text_camera_parameter;
+extern uint32_t mCurSpriteIndex, mCurStringIndex;
+extern SfAddress mPersistentText;
+extern SfTextStringView mStringCache[];
+extern uint8_t mTextSpriteCache[];
+void EGSCameraCreate(uint32_t first, const SfOffset4 *defaults, uint32_t third,
+                     uint8_t *fourth, uint32_t fifth, uint32_t sixth,
+                     uint32_t seventh, SfAddress *output);
+uint32_t SysGetMovieStatus(void);
+extern uint8_t sf3_movie_status_bytes[4];
 void SysStopMovie(void);
 /* Authored static call roles; no callback name or runtime image is recovered. */
 void sf3_save_screen_selected(uint32_t value);
