@@ -57,6 +57,8 @@ void EGSDisplayFlashlightParams(uint32_t *light, uint32_t red,
                                 uint32_t green, uint32_t blue);
 void EGSDisplayFlashlightFrame(uint32_t *light, SfAddress frame,
                                uint8_t enabled);
+void EGSDisplaySetCollideXZ(uint32_t collide, uint32_t fine);
+void EGSDisplaySetCollideY(uint16_t collide);
 SfAddress GameCameraGetPrimaryGobj(const uint8_t *camera);
 void GameCameraRequestCut(uint8_t *camera);
 int32_t snd_RegisterXABlockWithLoc(uint8_t *state, SfAddress block);

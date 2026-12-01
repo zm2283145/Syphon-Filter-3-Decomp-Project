@@ -15,7 +15,80 @@
     "-msoft-float"
   ],
   "assembler_version": "2.77",
+  "runtime_gp": {
+    "retail": {
+      "value": "0x80121938",
+      "entry_address": "0x800FB368",
+      "initialization_address": "0x800FB3E4",
+      "initialization_sha256": "0b28eeb46b707326476a85d80ec3b4e7f5df9ad1e2662c09ca70cb2ff96c2d02"
+    },
+    "august": {
+      "value": "0x80123A80",
+      "initialization_address": "0x800FD240",
+      "initialization_sha256": "ace9784e55d268f08556942972e5e89fd38491beb7ecc97484b24fff7a519a49"
+    },
+    "october": {
+      "value": "0x80121A58",
+      "initialization_address": "0x800FB608",
+      "initialization_sha256": "be0a88b218f1e25816a8fef3a33cc66b6b055a4fe5937c4e4941a327d95fd06f"
+    },
+    "demo_ntsc": {
+      "value": "0x801223F0",
+      "initialization_address": "0x800FBE28",
+      "initialization_sha256": "7ceeee07c69d431b04c957a48e543144a06d3ef6944405cf523d131bd19b2434"
+    },
+    "demo_pal_s": {
+      "value": "0x801202A0",
+      "initialization_address": "0x800FA224",
+      "initialization_sha256": "62ec77827f749a5b6da2bb98a14fb9a5808ea3bfda3acaa7e25d79926ee16ef2"
+    },
+    "sf2_prototype": {
+      "value": "0x80117F74",
+      "initialization_address": "0x800F221C",
+      "initialization_sha256": "30a89a427d91f66cd0293859980090defd3456d6d5989b9a8d1647ca2ebc9884"
+    }
+  },
   "functions": [
+    {
+      "name": "EGSDisplaySetCollideXZ",
+      "source_path": "src/recovered/display_collide.c",
+      "source_project": "sf3_reconstruction_from_sf2_map",
+      "assembler_flags": ["-G8", "--dont-force-G0"],
+      "address": "0x80017C50",
+      "size": 16,
+      "target_sha256": "8bbb303b2f26d7efdc80d6f9e9d19430f244863355fb1ae43cbcfd429536df71",
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gCollideXZ": "0x801219B8",
+        "gCollideY": "0x801219BC",
+        "gFineCollideXZ": "0x801219C0"
+      },
+      "sf2_prototype_address": "0x80017794",
+      "sf3_august_address": "0x80017E70",
+      "sf3_october_address": "0x80017C88",
+      "sf3_demo_ntsc_address": "0x80017BDC",
+      "sf3_demo_pal_s_address": "0x80017A4C"
+    },
+    {
+      "name": "EGSDisplaySetCollideY",
+      "source_path": "src/recovered/display_collide.c",
+      "source_project": "sf3_reconstruction_from_sf2_map",
+      "assembler_flags": ["-G8", "--dont-force-G0"],
+      "address": "0x80017C60",
+      "size": 12,
+      "target_sha256": "0893d6ee9ff6b0b2944507a0a811e2a6b7f13025ee30a9219c38d5d662ea64ed",
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gCollideXZ": "0x801219B8",
+        "gCollideY": "0x801219BC",
+        "gFineCollideXZ": "0x801219C0"
+      },
+      "sf2_prototype_address": "0x800177A4",
+      "sf3_august_address": "0x80017E80",
+      "sf3_october_address": "0x80017C98",
+      "sf3_demo_ntsc_address": "0x80017BEC",
+      "sf3_demo_pal_s_address": "0x80017A5C"
+    },
     {
       "name": "EGSDisplayBuildPoly4FTrans",
       "source_path": "src/recovered/display_poly4f_trans.c",

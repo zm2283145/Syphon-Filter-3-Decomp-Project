@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **87 exact shared functions, 6,400 code bytes**:
-fourteen source adaptations from SF1, thirty-three from SF2, and forty new C reconstructions
+The SF3 retail build now has **89 exact shared functions, 6,428 code bytes**:
+fourteen source adaptations from SF1, thirty-three from SF2, and forty-two new C reconstructions
 guided by the SF2 prototype map. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -142,7 +142,7 @@ regional hash and this relocation rather than claiming identical bytes.
 | **SF2-sourced subtotal** | | | | **2,504** |
 | **Subtotal from sibling C** | | | | **3,244** |
 
-The SF2 prototype map names forty further routines. Thirty-seven have
+The SF2 prototype map names forty-two further routines. Thirty-nine have
 complete instruction sequences shared with all five supplied SF3 builds;
 `EGSDisplayBuildLineF` and `EGSDisplayBuildTile1` instead have the additional
 SF3 first-word clear. `iTextGetWindowOffsets` matches four SF3 builds but has
@@ -193,8 +193,10 @@ the SF3 code returns the matching node address.
 | `snd_RegisterXABlockWithLoc` | `0x800F4450` | `0x800FCC30` | 24 |
 | `snd_MuteMIDIChannel` | `0x800F6F0C` | `0x80100964` | 24 |
 | `snd_UnmuteMIDIChannel` | `0x800F6F24` | `0x8010097C` | 28 |
-| **SF3 map-guided subtotal** | | | **3,156** |
-| **Grand total** | | | **6,400** |
+| `EGSDisplaySetCollideXZ` | `0x80017794` | `0x80017C50` | 16 |
+| `EGSDisplaySetCollideY` | `0x800177A4` | `0x80017C60` | 12 |
+| **SF3 map-guided subtotal** | | | **3,184** |
+| **Grand total** | | | **6,428** |
 
 The flashlight frame helper normalizes its byte flag and writes observed
 words at offsets 4 and 8. The camera getter reads offset `0xdc`, while the
@@ -207,13 +209,39 @@ Host builds explicitly mask shift counts to five bits; the PS1 build uses
 the R3000 variable-shift behavior directly. These offsets describe observed
 accesses, not a reconstruction of the complete original structures.
 
+The collision setters use genuine small-data globals, not a fabricated GP
+or fixed instruction encodings. Although the retail PS-X header supplies zero
+for GP, startup at `0x800FB368` sets it to `0x80121938` with the two
+instructions at `0x800FB3E4`. The SF2 prototype startup independently sets GP
+to `0x80117F74`; its map places `gCollideXZ`, `gCollideY`, and
+`gFineCollideXZ` at GP offsets `0x80`, `0x84`, and `0x88`.
+Those same observed offsets resolve to SF3 retail addresses `0x801219B8`,
+`0x801219BC`, and `0x801219C0`. The extern declarations express the accessed
+word/halfword widths, not complete original data definitions.
+Both setters have direct retail callers at `0x80042980`/`0x800429C8` and
+`0x80042998`/`0x800429D8`, respectively.
+
+The existing extern-aware assembler mode (`-G8 --dont-force-G0`) emits
+`R_MIPS_GPREL16` relocations. The per-group linker symbols bind `_gp` and
+the three globals to the independently established addresses. Each regional
+startup initializer was inspected and fingerprinted in the manifest, and
+both functions were independently compiled with that build's real GP:
+
+| Build | Runtime GP | GP initialization address |
+| --- | --- | --- |
+| USA retail | `0x80121938` | `0x800FB3E4` |
+| August prototype | `0x80123A80` | `0x800FD240` |
+| October prototype | `0x80121A58` | `0x800FB608` |
+| NTSC demo | `0x801223F0` | `0x800FBE28` |
+| PAL-S demo | `0x801202A0` | `0x800FA224` |
+
 The collision-center C marks one read of the output Y word volatile to retain
 the reload present in retail MIPS. This models an observed access; it does not
 establish that the original field or pointer was declared volatile.
 
 `config/shared_functions.json` records the full SF3 retail fingerprints and
 corresponding addresses in the August prototype, October review prototype,
-and both demos. Eighty-four code spans have identical bytes in those five SF3
+and both demos. Eighty-six code spans have identical bytes in those five SF3
 executables. `iTextGetWindowOffsets` has no full exact PAL-S demo hit.
 `EGSDisplayDeleteMovie` has an exact NTSC demo hit but no full exact hit in the
 August prototype, October prototype, or PAL-S demo. These absent matches are
