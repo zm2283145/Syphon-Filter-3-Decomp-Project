@@ -32,6 +32,7 @@ void EGSDisplayBuildPoly4G(uint8_t *packet, uint32_t color0, uint32_t xy0,
                            uint32_t xy1, uint32_t xy2, uint32_t xy3,
                            uint32_t color1, uint32_t color2, uint32_t color3);
 void EGSMiscMemset(uint32_t *dest, uint32_t value, uint32_t size);
+void EGSMiscBitCopy(uint8_t *destination, const uint8_t *source, int32_t bits);
 int32_t EGSGeometry_GetFuzzyDistancePoint2Point(const int32_t *left,
                                                 const int32_t *right,
                                                 int32_t *output);
@@ -62,6 +63,8 @@ void EGSMemSetHeap(SfAddress address);
 SfAddress EGSMemGetHeap(void);
 void snd_SetGlobalExcite(int32_t value);
 int32_t snd_GetGlobalExcite(void);
+void SysSetMusicExciteLevel(uint8_t value);
+void SysUpdateMusicExciteLevel(int32_t target);
 void UnpauseTerrainStream(void);
 uint32_t EGSGeometry_VectorProjectOnPlane(const uint32_t *vector,
                                          const uint32_t *normal,

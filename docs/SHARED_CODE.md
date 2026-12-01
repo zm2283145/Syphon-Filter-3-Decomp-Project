@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **147 exact shared functions, 12,304 code bytes**:
-seventeen source adaptations from SF1, seventy-seven from SF2, and fifty-three new C reconstructions
+The SF3 retail build now has **150 exact shared functions, 12,632 code bytes**:
+seventeen source adaptations from SF1, eighty from SF2, and fifty-three new C reconstructions
 guided by the SF2 prototype map. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -384,6 +384,23 @@ external Flush callees, not C-matched Remove bodies. Their full bounds and
 hashes are recorded separately. No SF2 172-byte Remove equivalence, added
 marker store, or guessed uniform function shift is claimed.
 
+Commit `9cce0e33b771c2b9cbbb21304bd7bd5d707f8e31` supplies three more
+complete bodies. `EGSMiscBitCopy` selects forward 1/2/4-byte units from both
+pointers' low alignment bits, copying whole units while the signed bit count
+is positive. It rounds the final unit up rather than copying a partial bit
+tail, and it is not memmove. Existing PSX compilation reproduces all 212 bytes
+with each build's internal jumps, without data or external bindings.
+
+`SysSetMusicExciteLevel` and `SysUpdateMusicExciteLevel` bind the already
+verified SF3 signed-word/store-only sound pair. The updater reads the full
+word, compares signed target, subtracts 5 modulo 32 bits when lower, compares
+again, and narrows only before calling Set. Both wrappers use a minimal void
+side-effect interface, not a claimed original return contract. Their 32/84-byte
+bodies and actual caller/callee graph independently match all five builds.
+SF1 commit `c62bcad114ccfa62053410b199130ab1ae9a2de0` supplies the original
+algorithm lead through SF2; SF1's byte getter and result-returning setter
+remain distinct. No callee, global, or source-lineage credit is duplicated.
+
 | Name | SF2 retail | SF2 mapped prototype | SF3 retail | Exact bytes |
 | --- | --- | --- | --- | ---: |
 | `ObjectHelicopterPartsCheck` | `0x80047CE0` | `0x800469CC` | `0x80048D14` | 36 |
@@ -463,8 +480,11 @@ marker store, or guessed uniform function shift is claimed.
 | `EGSListAddToEnd` | `0x80025CA0` | `0x80025774` | `0x800264C4` | 156 |
 | `EGSListRemove` (adapted) | `0x80025D3C` | `0x80025810` (172-byte interval) | `0x80026560` | 240 |
 | `EGSListFlush` | `0x80025DE8` | `0x800258BC` | `0x80026650` | 88 |
-| **SF2-sourced subtotal** | | | | **7,620** |
-| **Subtotal from sibling C** | | | | **8,604** |
+| `EGSMiscBitCopy` | `0x80025E84` | `0x80025958` | `0x800266EC` | 212 |
+| `SysSetMusicExciteLevel` | `0x8008E448` | `0x80089BC4` | `0x80090C8C` | 32 |
+| `SysUpdateMusicExciteLevel` | `0x8008E468` | `0x80089BE4` | `0x80090CAC` | 84 |
+| **SF2-sourced subtotal** | | | | **7,948** |
+| **Subtotal from sibling C** | | | | **8,932** |
 
 The SF2 prototype map names fifty-three further routines. Forty have
 complete instruction sequences shared with all five supplied SF3 builds;
@@ -537,7 +557,7 @@ the SF3 code returns the matching node address.
 | `snd_GetGlobalExcite` | `0x800F2DE4` | `0x800FE86C` | 12 |
 | `iSniperGetHighestSetMode` | `0x800473D8` (mode-8 variant) | `0x800496CC` | 64 |
 | **SF3 map-guided subtotal** | | | **3,700** |
-| **Grand total** | | | **12,304** |
+| **Grand total** | | | **12,632** |
 
 `iSniperGetHighestSetMode` reads the word at substate offset 8 and returns
 the highest enabled mode from 9 down to 1, or zero. Higher bits are ignored.
@@ -684,6 +704,8 @@ while retaining the independently verified SF3 node count and marker.
 The insertion helpers likewise need actual cache/count and internal jumps.
 Remove additionally binds the actual Find entry and is C-matched in only
 three builds; Flush is C-exact in all five with each actual Remove callee.
+BitCopy has internal jump relocations; both music wrappers bind each build's
+already verified actual word-getter/store-only sound entries.
 The three movement routines copy four-word blocks and update observed fields
 through byte offset `0x7c`. These accesses bound the current structure view;
 they do not establish the original type or every field meaning.
@@ -720,7 +742,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 147 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 150 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -740,7 +762,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 12,304 exact bytes, 12,252 lie in the main code scope
+module ownership. Of the 12,632 exact bytes, 12,580 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
