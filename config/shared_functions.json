@@ -52,6 +52,93 @@
   },
   "functions": [
     {
+      "name": "ParticleInitLifeColor",
+      "address": "0x8006F95C",
+      "size": 88,
+      "target_sha256": "971b6ceee3a54cff29df5d91d2480dce8070806d4007a39281e193234bb60295",
+      "source_path": "src/recovered/particle_life_color.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gCameraArray": "0x80123660",
+        "sf3_particle_life_color_word0": "0x801224A4",
+        "sf3_particle_life_color_word1": "0x801224A8",
+        "sf3_particle_life_color_word2": "0x801224AC",
+        "sf3_particle_life_color_word3": "0x801224B0"
+      },
+      "source_project": "sf1",
+      "source_commit": "f6cc2a3d19ef08bac3bfa7cbd88e89bc354cf3ef",
+      "sf1_source_path": "src/xport/s/particle.c",
+      "sf1_source_git_blob": "b6c09cde65ce8098ba76705756c20ae6807e5c41",
+      "sf1_source_definition": "sf_ParticleInitLifeColor lines533-558 PUBLICDRAFTONLY",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "gCameraArray": "0x801257F4",
+          "sf3_particle_life_color_word0": "0x80124638",
+          "sf3_particle_life_color_word1": "0x8012463C",
+          "sf3_particle_life_color_word2": "0x80124640",
+          "sf3_particle_life_color_word3": "0x80124644"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "gCameraArray": "0x80123788",
+          "sf3_particle_life_color_word0": "0x801225CC",
+          "sf3_particle_life_color_word1": "0x801225D0",
+          "sf3_particle_life_color_word2": "0x801225D4",
+          "sf3_particle_life_color_word3": "0x801225D8"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "gCameraArray": "0x80124170",
+          "sf3_particle_life_color_word0": "0x80122FB4",
+          "sf3_particle_life_color_word1": "0x80122FB8",
+          "sf3_particle_life_color_word2": "0x80122FBC",
+          "sf3_particle_life_color_word3": "0x80122FC0"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "gCameraArray": "0x80121FC8",
+          "sf3_particle_life_color_word0": "0x80120E0C",
+          "sf3_particle_life_color_word1": "0x80120E10",
+          "sf3_particle_life_color_word2": "0x80120E14",
+          "sf3_particle_life_color_word3": "0x80120E18"
+        }
+      },
+      "prototype_c_verified": true,
+      "sf1_draft_c_verified": false,
+      "sf3_august_address": "0x80070E08",
+      "sf3_august_sha256": "b652a5d9245f4b566598da86b731cfec8ab8022fd2ed5617f184445dadd902d0",
+      "sf3_october_address": "0x8006FA44",
+      "sf3_october_sha256": "abc06d57dde3df9336a0bb7beaf322a2f4a7188874b5cd2184561c70585cd287",
+      "sf3_demo_ntsc_address": "0x800704C0",
+      "sf3_demo_ntsc_sha256": "d87b86f80244b2fd36fc99208350b4ff602c2a9bf8e1da86bbf7a563fe13a7f6",
+      "sf3_demo_pal_s_address": "0x8006F1C8",
+      "sf3_demo_pal_s_sha256": "ad05800468be85be503f4323e1a4eaaad6770bae9e262d2cc73ad3d920e32039",
+      "sf2_prototype_address": "0x8006A4CC",
+      "sf2_prototype_size": 88,
+      "sf2_prototype_sha256": "ed14ede17e276a0cdc81ab955bae4ace008d91d8326a3437ec2b8c094bf9be8b",
+      "sf2_january_prototype_address": "0x8006C910",
+      "sf2_january_prototype_size": 88,
+      "sf2_january_prototype_sha256": "6231cea5f96e2c4b1e7c9dcfaedc8cff3379b8c28efcd9454399877cf75e9a83",
+      "source_provenance": "PinnedPUBLICSF1draftsf_ParticleInitLifeColorONLYRGBsumalgorithmlead;Git/APIblobauthenticatedb6c09cde65ce8098ba76705756c20ae6807e5c41. NOTSF1nativeCcertification/private136source/compilersearch/equivalence. IndependentlyreadWHOLEbothmappedSF2SDK88andactualSF3: cameraLHU6bit10replacesdraftsniper/weapon gates; fourthwordALSOcleared; olddraftreturnnotassumed. FIRSTnaturalPSX/G8/dontforceG0whole5actual+2wholeoriginalCEXACT6.7122926s/noasm/constraints/volatile/barrier/dummy/helper/policychange.",
+      "behavior_notes": "ReadcanonicalcameraFLAGS16at+6FIRST, thenFULLwordlife->knownword0. Ifbit10: signednonnegativeRGBbyteSUM(0..765), arithmeticshift2thenleft8->knownword1. ElseFULL32colorunchanged->word1. AlwaysFULL32zeroword2andword3. No addedboolean-normalization/nullguard/lifeclamp ornarrowing. ColorhighbyteignoredONLYinfraredpath; offpathpreservesit. No formalreturnABI/originalparticlestruct/lifetimeunit/field3meaningclaim.",
+      "minimum_view_evidence": "ReusecanonicalINCOMPLETEgCameraArrayandEXISTINGminimum8Bflagsviewbycast; no newSDAcameraalias/inventedextent/allocation. FourEXISTINGuint32particlewordsidenticaltocertifiedNoIR24bindingsall5; no array/fullobject/originalfolderclaim or otherhelperCcredit.",
+      "entry_evidence": {
+        "complete88_unique_all_five": true,
+        "actual_entry_is_known_no_infrared24_end_all_five": true,
+        "all_five_camera_base_agrees_existing_restore_ir": true,
+        "all_four_words_agree_existing_no_infrared": true,
+        "original_camera_data_symbols_independently_read": true,
+        "prototype_c_scope": "ONLYbothcompleteSF2SDK88namedoriginals; NOTSF1draft/native136",
+        "new_data_allocations": 0,
+        "new_alias_credit": 0
+      }
+    },
+    {
       "name": "iSysCloseWindows",
       "address": "0x8002AC84",
       "size": 56,

@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **223 exact C functions, 22,812 code bytes**:
-19 source adaptations from SF1, 139 from SF2, and 65 independently reconstructed
+The SF3 retail build now has **224 exact C functions, 22,900 code bytes**:
+20 source adaptations from SF1, 139 from SF2, and 65 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -97,6 +97,25 @@ No callback, SDK or caller gets extra C credit. The same SF1 pin's
 HipMotionArray76 is already covered at `0x80016268` and was excluded before
 new compiler work.
 
+The **public, unpromoted** `sf_ParticleInitLifeColor` draft in
+`src/xport/s/particle.c` at SF1 pin
+`f6cc2a3d19ef08bac3bfa7cbd88e89bc354cf3ef` supplies another RGB-arithmetic
+lead, not an SF1 C certification. Both full mapped SF2 SDK originals and all
+five actual SF3 builds instead contain the same 88-byte camera-flag variant.
+Its first natural PSX C form independently matches all seven complete bodies.
+The source draft's sniper/weapon guards and return convention are not imported.
+
+The routine reads the canonical camera halfword at offset6 before storing
+the full life word. Flag `0x10` selects the signed nonnegative RGB-byte sum,
+shifted right two then left eight; otherwise the full color word is retained,
+including its high byte. Both remaining particle words are always cleared,
+not only the single clear in the SF1 draft. It casts the existing incomplete
+camera-array address to the existing minimum eight-byte flag view and reuses
+all four known external particle words. No new camera alias, storage, original
+particle layout, lifetime unit, helper C or formal return ABI is claimed.
+The complete 24-byte NoInfrared neighbor corroborates the entry and is counted
+only once. SF1's separately private 136-byte work was not read or searched.
+
 | Name | SF1 retail | SF2 mapped prototype | SF3 retail | Exact bytes |
 | --- | --- | --- | --- | ---: |
 | `EGSAnimGetBox` | `0x800D8E60` | `0x80017E4C` | `0x80018284` | 80 |
@@ -118,7 +137,8 @@ new compiler work.
 | `UnpauseTerrainStream` (adapted) | `0x80082EC0` | `0x8009F95C` | `0x800A74BC` | 20 |
 | `InterfaceSetRadarWorldRadius` (adapted) | `0x8003B2A4` (124-byte lead) | `0x800558B8` | `0x8005934C` | 132 |
 | `EGSDisplayHAStop` (adapted) | `0x800CB994` | `0x80015F8C` | `0x8001644C` | 160 |
-| **SF1-sourced subtotal** | | | | **1,276** |
+| `ParticleInitLifeColor` (adapted) | public draft only; unverified | `0x8006A4CC` | `0x8006F95C` | 88 |
+| **SF1-sourced subtotal** | | | | **1,364** |
 
 The later [SF2 decomp](https://github.com/zm2283145/Syphon-Filter-2-Decomp-Project)
 at commit `d377b6e7d5f9dccf1d8b7ed3ddf393fc252d6b50` has seventeen exact
@@ -707,7 +727,7 @@ This does not establish a runtime overlay load address or add caller C credit.
 | `iSysCloseWindows` | `0x8002A300` | `0x8002A01C` | `0x8002AC84` | 56 |
 | `SysScriptEvent` | `0x8002A4EC` | `0x8002A1C4` | `0x8002AE80` | 44 |
 | **SF2-sourced subtotal** | | | | **16,676** |
-| **Subtotal from sibling C** | | | | **17,952** |
+| **Subtotal from sibling C** | | | | **18,040** |
 
 SF2 pin `6ef5000ed2af227d414bf4fd296754abbacd15b3` supplies the two new
 system-wrapper bodies. Both complete modules independently match all five
@@ -1119,7 +1139,7 @@ the SF3 code returns the matching node address.
 | `ParticleInitAngle` | `0x8006A4A0` | `0x8006F930` | 20 |
 | `EGSDisplayRequestAnimateHMD` | `0x8001A0C0` | `0x8001AAA8` | 124 |
 | **SF3 map-guided/native subtotal** | | | **4,860** |
-| **Grand total** | | | **22,812** |
+| **Grand total** | | | **22,900** |
 
 Two more **own reconstructions** complete the previously corroborated
 Angle20/NoIR24 and Reg12/Request124 neighbor groups. The already credited
@@ -1430,7 +1450,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 223 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 224 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -1465,7 +1485,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 22,812 exact bytes, 22,760 lie in the main code scope
+module ownership. Of the 22,900 exact bytes, 22,848 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
