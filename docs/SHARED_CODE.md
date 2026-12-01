@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **207 exact C functions, 21,384 code bytes**:
-19 source adaptations from SF1, 129 from SF2, and 59 independently reconstructed
+The SF3 retail build now has **210 exact C functions, 21,544 code bytes**:
+19 source adaptations from SF1, 132 from SF2, and 59 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -696,8 +696,36 @@ This does not establish a runtime overlay load address or add caller C credit.
 | `SysStartLevel` | `0x8002BE3C` | `0x8002BA84` | `0x8002C904` | 44 |
 | `TextInitialize` | `0x800A59AC` | `0x800A0764` (50-string variant) | `0x800A8564` | 336 |
 | `SysGetMovieStatus` | `0x8002BDCC` | `0x8002BA14` | `0x8002C894` | 16 |
-| **SF2-sourced subtotal** | | | | **15,588** |
-| **Subtotal from sibling C** | | | | **16,864** |
+| `SysStatePush` | `0x8002BC44` | `0x8002B830` (116-byte reference) | `0x8002C6EC` | 60 |
+| `SysStatePop` | `0x8002BC80` | `0x8002B8A4` (96-byte reference) | `0x8002C728` | 60 |
+| `RestoreIRMode` | `0x8002B980` | `0x8002B550` | `0x8002C3D0` | 40 |
+| **SF2-sourced subtotal** | | | | **15,748** |
+| **Subtotal from sibling C** | | | | **17,024** |
+
+SF2 pin `e9b3ebbd5bc8ccdc05e4de3c6d48165f934e1d91` supplies the native
+state-stack pair and IR callback. The complete contiguous 120-byte stack
+module independently matches retail, October and PAL-S. Depth arithmetic is
+unsigned and wraps; both routines store the new depth before accessing the
+selected full-word slot. Push forwards its unchanged argument with literal
+one, while Pop forwards the selected word with zero. No native bounds check
+or inferred array capacity is added. The four-byte depth view independently
+lies immediately before the already bound full system-state word.
+
+The original mapped 116-byte Push and 96-byte Pop, plus the same-sized actual
+August/NTSC assertion variants, remain reference-only, not 60-byte C matches.
+The older Pop stores depth after reading its slot, unlike the new native C.
+Those builds therefore have null native-stack coverage, not numeric fallbacks.
+Actual caller roles, complete boundaries and depth/starter identities are
+retained for the exclusions without inflating C progress.
+
+The separate 40-byte IR module matches all five actual builds and both full
+mapped originals. It forwards the named camera-root **address** and literal
+three to the actual infrared helper, not a loaded third array word or Boolean.
+An actual main-code starter produces its callback argument in every build;
+SF3's observed producer offset is independently decoded, not copied from SF2.
+The camera byte view is incomplete and externally bound, with no layout or
+allocation claim. Neither starter, infrared helper nor generated switch table
+gets new C credit.
 
 Pinned SF2 `e69617527d5221937a858a371587b1f73a91cf93` supplies
 TextInitialize336 and SysGetMovieStatus16. Both complete C modules independently
@@ -1000,7 +1028,7 @@ the SF3 code returns the matching node address.
 | `sf3_hog_close` (authored name) | not in either MAP | `0x80027644` | 108 |
 | `SysIsPaused` | `0x8002B93C` | `0x8002C7BC` | 48 |
 | **SF3 map-guided/native subtotal** | | | **4,520** |
-| **Grand total** | | | **21,384** |
+| **Grand total** | | | **21,544** |
 
 The new SysIsPaused48 dependency is **own C**, not another sibling source
 transfer. Its first natural PSX form matches all five actual SF3 builds
@@ -1263,7 +1291,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 207 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 210 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -1298,7 +1326,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 21,384 exact bytes, 21,332 lie in the main code scope
+module ownership. Of the 21,544 exact bytes, 21,492 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

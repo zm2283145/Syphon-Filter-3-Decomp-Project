@@ -52,6 +52,264 @@
   },
   "functions": [
     {
+      "address": "0x8002C6EC",
+      "target_sha256": "eeba23b47a7c7c1e670e2706338f7c42dcf82c2e222308335a0ea4fa74e95e57",
+      "linker_symbols": {
+        "mSystemStateStack": "0x8010F304",
+        "mSystemStateDepth": "0x80121B84",
+        "iSysStartState": "0x8002C3F8",
+        "_gp": "0x80121938"
+      },
+      "name": "SysStatePush",
+      "size": 60,
+      "source_path": "src/recovered/sys_state_stack.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "source_project": "sf2",
+      "source_commit": "e9b3ebbd5bc8ccdc05e4de3c6d48165f934e1d91",
+      "sf2_source_path": "src/recovered/sys_state.c",
+      "sf2_source_git_blob": "7f82feadc96f0912db2fddde644bf5edb8399b0e",
+      "sf2_retail_address": "0x8002bc44",
+      "sf2_retail_size": 60,
+      "sf2_retail_sha256": "6ad711539792c835a1e5957a689e18a37feacff3aca6fc32da53a0977616bfa6",
+      "regional_linker_symbols": {
+        "october": {
+          "mSystemStateStack": "0x8010F424",
+          "mSystemStateDepth": "0x80121CAC",
+          "iSysStartState": "0x8002C4C8",
+          "_gp": "0x80121A58"
+        },
+        "demo_pal_s": {
+          "mSystemStateStack": "0x8010DC70",
+          "mSystemStateDepth": "0x80120508",
+          "iSysStartState": "0x8002C018",
+          "_gp": "0x801202A0"
+        }
+      },
+      "sf3_august_address": null,
+      "sf3_october_address": "0x8002C7BC",
+      "sf3_october_sha256": "56aa0dff04d6067d7a0284571c80d32dee47707d06cfc00d514181121b20431a",
+      "sf3_demo_ntsc_address": null,
+      "sf3_demo_pal_s_address": "0x8002C34C",
+      "sf3_demo_pal_s_sha256": "829bdd107fd19b62fecd97eed10422ae1ce65da684bd056d7c4d36c14a1def5e",
+      "sf2_prototype_address": "0x8002B830",
+      "sf2_prototype_size": 116,
+      "sf2_prototype_sha256": "0c1a1cabf712e831c19d8eec1333184120a1d3be3130d37d547e631363d7a239",
+      "sf2_january_prototype_address": "0x8002BDCC",
+      "sf2_january_prototype_size": 116,
+      "sf2_january_prototype_sha256": "d48082943ca89baecf7dee742abaab8eb25177ec7ea999c4f3d1fc02664fcec6",
+      "prototype_c_verified": false,
+      "source_provenance": "Only3newSF2e9b3records/pinnedsys_stateblobGit/APIauthenticated; priorstatebodiesandnewduplicateHAStopnotrecounted. CompletepublicmodulesfirstnaturalPSX/G8/dont-force-G0/noasmconstraints: nativePush/Pop120contiguous3builds plus IR40all5,13Cchecks/10compiles includeONLY2wholeoriginalIR40s. No original116/96C/equivalence claim.",
+      "behavior_notes": "Unsigned32depthwrap; STOREupdateddepthBEFOREstackaccess. Increment/indexstoreFULLinput, calliSysStartState(sameinput,1). No nativeguard/clamp/capacity/newallocation. Depth4B/incompletewordstackviews; depth=existingSystemStateword-4inall3. Old116/96assertionparentsandoldpopdepthstoreAFTERslotloadareNOTnative60C.",
+      "excluded_assertion_variants": {
+        "august": {
+          "name": "SysStatePush",
+          "address": "0x8002D350",
+          "size": 116,
+          "sha256": "6312d09cc162abc0135556be96cece00c24b8dc504104a4eeb1594b05d522de8",
+          "c_verified": false,
+          "scope": "realnamedrole/genuinecalls/wholeJRdelayboundary/nextknownentry/depthwordidentity ONLY; no60C equivalence"
+        },
+        "demo_ntsc": {
+          "name": "SysStatePush",
+          "address": "0x8002CE10",
+          "size": 116,
+          "sha256": "f74aa6b560d784380ca1ea0210b60c80b0401d2027778aa27978349b767cc662",
+          "c_verified": false,
+          "scope": "realnamedrole/genuinecalls/wholeJRdelayboundary/nextknownentry/depthwordidentity ONLY; no60C equivalence"
+        }
+      },
+      "regional_limit": "Native60C ONLYretail/October/PALS. AugustandNTSCactual116Push/96Pop havegenuineknowncaller/nextknownboundary/JRdelay/depth/starteridentity, remainexternal/notC. No zero-hitclaimaboutalladaptedvariants.",
+      "entry_evidence": {
+        "existing_reallyhalt_push_target_matches_native_entry": true,
+        "same_native_links_and_contiguous120_3builds": true,
+        "depth_minimum_bytes": 4,
+        "stack_capacity_claimed": false,
+        "starter_actual_target_scope": "externalroleonly/noentirestarterC or generatedtablepolicychange"
+      }
+    },
+    {
+      "address": "0x8002C728",
+      "target_sha256": "337bc21f008f00d4e9b50df5385c6b75680a60871b73c51b481afc5382a62024",
+      "linker_symbols": {
+        "mSystemStateStack": "0x8010F304",
+        "mSystemStateDepth": "0x80121B84",
+        "iSysStartState": "0x8002C3F8",
+        "_gp": "0x80121938"
+      },
+      "name": "SysStatePop",
+      "size": 60,
+      "source_path": "src/recovered/sys_state_stack.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "source_project": "sf2",
+      "source_commit": "e9b3ebbd5bc8ccdc05e4de3c6d48165f934e1d91",
+      "sf2_source_path": "src/recovered/sys_state.c",
+      "sf2_source_git_blob": "7f82feadc96f0912db2fddde644bf5edb8399b0e",
+      "sf2_retail_address": "0x8002bc80",
+      "sf2_retail_size": 60,
+      "sf2_retail_sha256": "966af418e779ebe43f150611063cdcfca430097a7521d8ee74bd564b0dee3148",
+      "regional_linker_symbols": {
+        "october": {
+          "mSystemStateStack": "0x8010F424",
+          "mSystemStateDepth": "0x80121CAC",
+          "iSysStartState": "0x8002C4C8",
+          "_gp": "0x80121A58"
+        },
+        "demo_pal_s": {
+          "mSystemStateStack": "0x8010DC70",
+          "mSystemStateDepth": "0x80120508",
+          "iSysStartState": "0x8002C018",
+          "_gp": "0x801202A0"
+        }
+      },
+      "sf3_august_address": null,
+      "sf3_october_address": "0x8002C7F8",
+      "sf3_october_sha256": "f8da54910d043e0a80b60578ce7cf580fa739dff640ff79537244cfd11bca10c",
+      "sf3_demo_ntsc_address": null,
+      "sf3_demo_pal_s_address": "0x8002C388",
+      "sf3_demo_pal_s_sha256": "fa6c36eaa58df0581226c89b9a0fd382731dba264e821eba492819f548d8150b",
+      "sf2_prototype_address": "0x8002B8A4",
+      "sf2_prototype_size": 96,
+      "sf2_prototype_sha256": "a2faf77637a2db6b5018fb250ed7008298f5670d500357e8fd74d7e69a3421f7",
+      "sf2_january_prototype_address": "0x8002BE40",
+      "sf2_january_prototype_size": 96,
+      "sf2_january_prototype_sha256": "9618eed808909f6b4eb7530dfd878108b0b5a85391424686200a44c7d5a232ff",
+      "prototype_c_verified": false,
+      "source_provenance": "Only3newSF2e9b3records/pinnedsys_stateblobGit/APIauthenticated; priorstatebodiesandnewduplicateHAStopnotrecounted. CompletepublicmodulesfirstnaturalPSX/G8/dont-force-G0/noasmconstraints: nativePush/Pop120contiguous3builds plus IR40all5,13Cchecks/10compiles includeONLY2wholeoriginalIR40s. No original116/96C/equivalence claim.",
+      "behavior_notes": "Unsigned32depthwrap; STOREupdateddepthBEFOREstackaccess. Decrement/indexloadFULLword, calliSysStartState(loadedword,0). No nativeguard/clamp/capacity/newallocation. Depth4B/incompletewordstackviews; depth=existingSystemStateword-4inall3. Old116/96assertionparentsandoldpopdepthstoreAFTERslotloadareNOTnative60C.",
+      "excluded_assertion_variants": {
+        "august": {
+          "name": "SysStatePop",
+          "address": "0x8002D3C4",
+          "size": 96,
+          "sha256": "cb9c3a0f33ce2cf55539a3d4348c69c26da9d0d7f345d9184025b0d92213f06e",
+          "c_verified": false,
+          "scope": "realnamedrole/genuinecalls/wholeJRdelayboundary/nextknownentry/depthwordidentity ONLY; no60C equivalence"
+        },
+        "demo_ntsc": {
+          "name": "SysStatePop",
+          "address": "0x8002CE84",
+          "size": 96,
+          "sha256": "8d7b625a2356cee01d30583ef13e6234bfa807d2c86cb3c979bbf615491feda7",
+          "c_verified": false,
+          "scope": "realnamedrole/genuinecalls/wholeJRdelayboundary/nextknownentry/depthwordidentity ONLY; no60C equivalence"
+        }
+      },
+      "regional_limit": "Native60C ONLYretail/October/PALS. AugustandNTSCactual116Push/96Pop havegenuineknowncaller/nextknownboundary/JRdelay/depth/starteridentity, remainexternal/notC. No zero-hitclaimaboutalladaptedvariants.",
+      "entry_evidence": {
+        "existing_reallyhalt_push_target_matches_native_entry": true,
+        "same_native_links_and_contiguous120_3builds": true,
+        "depth_minimum_bytes": 4,
+        "stack_capacity_claimed": false,
+        "starter_actual_target_scope": "externalroleonly/noentirestarterC or generatedtablepolicychange"
+      }
+    },
+    {
+      "address": "0x8002C3D0",
+      "target_sha256": "6ce5cf4b26dcd2ef3910077c370f2d9d430c32c622e917eb83c573f9776373c2",
+      "linker_symbols": {
+        "gCameraArray": "0x80123660",
+        "EGSDisplayInfraredOn": "0x80019808"
+      },
+      "name": "RestoreIRMode",
+      "size": 40,
+      "source_path": "src/recovered/sys_restore_ir.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "actual_callback_producer": {
+        "parent_role_entry": "0x8002C3F8",
+        "high": "0x8002C4C4",
+        "low": "0x8002C4C8",
+        "genuine_consumer_jal": "0x8002C4CC",
+        "consumer_role_only": "0x800137C8"
+      },
+      "source_project": "sf2",
+      "source_commit": "e9b3ebbd5bc8ccdc05e4de3c6d48165f934e1d91",
+      "sf2_source_path": "src/recovered/sys_state.c",
+      "sf2_source_git_blob": "7f82feadc96f0912db2fddde644bf5edb8399b0e",
+      "sf2_retail_address": "0x8002B980",
+      "sf2_retail_size": 40,
+      "sf2_retail_sha256": "999534e6f70b554a8db1017374c36a78785bf0ccf9b73848ae922a59bbcd1d5d",
+      "regional_linker_symbols": {
+        "august": {
+          "gCameraArray": "0x801257F4",
+          "EGSDisplayInfraredOn": "0x80019AE0"
+        },
+        "october": {
+          "gCameraArray": "0x80123788",
+          "EGSDisplayInfraredOn": "0x80019840"
+        },
+        "demo_ntsc": {
+          "gCameraArray": "0x80124170",
+          "EGSDisplayInfraredOn": "0x8001984C"
+        },
+        "demo_pal_s": {
+          "gCameraArray": "0x80121FC8",
+          "EGSDisplayInfraredOn": "0x80019604"
+        }
+      },
+      "sf3_august_address": "0x8002CFF0",
+      "sf3_august_sha256": "a4d275140609ef58544a63f2e1793a4a67beadfe26b7d0fb686ee34504f50601",
+      "sf3_october_address": "0x8002C4A0",
+      "sf3_october_sha256": "31b574c2e2f152719906a4ae8dce7b4e1ca413d95b11e5805c0cf24f42fd4428",
+      "sf3_demo_ntsc_address": "0x8002CA70",
+      "sf3_demo_ntsc_sha256": "7640fed93bac5c44b67d95adcf71a2fdba749341024b633babb2489205c6386e",
+      "sf3_demo_pal_s_address": "0x8002BFF0",
+      "sf3_demo_pal_s_sha256": "6f186fa237e0f185df0bf34e235e6c336ce25ed056f8618783ad44b1aafdc9c5",
+      "sf2_prototype_address": "0x8002B550",
+      "sf2_prototype_size": 40,
+      "sf2_prototype_sha256": "ba09313be7d6479601c283ff9716ff48bb18c552dffd204a5471f99de23bfa18",
+      "sf2_january_prototype_address": "0x8002BAEC",
+      "sf2_january_prototype_size": 40,
+      "sf2_january_prototype_sha256": "83d2d2e00d204a2fb18549bab107f9d13bd4a92b04f987af75087b51b0d5a530",
+      "prototype_c_verified": true,
+      "source_provenance": "Only3newSF2e9b3records/pinnedsys_stateblobGit/APIauthenticated; priorstatebodiesandnewduplicateHAStopnotrecounted. CompletepublicmodulesfirstnaturalPSX/G8/dont-force-G0/noasmconstraints: nativePush/Pop120contiguous3builds plus IR40all5,13Cchecks/10compiles includeONLY2wholeoriginalIR40s. No original116/96C/equivalence claim.",
+      "behavior_notes": "ForwardactualgCameraArrayADDRESSandliteralFULLword3toactualEGSDisplayInfraredOn; no word3memoryload/Boolean/narrowing/NULLguard. Ignorechildresult. Incompleteexternalbyteviewhasnooriginalarraylayout/capacity/allocation/data payload. The40BcallerONLYgetsCcredit.",
+      "regional_callback_producer": {
+        "august": {
+          "parent_role_entry": "0x8002D018",
+          "high": "0x8002D0E4",
+          "low": "0x8002D0E8",
+          "genuine_consumer_jal": "0x8002D0EC",
+          "consumer_role_only": "0x800137FC"
+        },
+        "october": {
+          "parent_role_entry": "0x8002C4C8",
+          "high": "0x8002C594",
+          "low": "0x8002C598",
+          "genuine_consumer_jal": "0x8002C59C",
+          "consumer_role_only": "0x800137E0"
+        },
+        "demo_ntsc": {
+          "parent_role_entry": "0x8002CA98",
+          "high": "0x8002CB64",
+          "low": "0x8002CB68",
+          "genuine_consumer_jal": "0x8002CB6C",
+          "consumer_role_only": "0x800137E4"
+        },
+        "demo_pal_s": {
+          "parent_role_entry": "0x8002C018",
+          "high": "0x8002C0E4",
+          "low": "0x8002C0E8",
+          "genuine_consumer_jal": "0x8002C0EC",
+          "consumer_role_only": "0x800137E0"
+        }
+      },
+      "entry_evidence": {
+        "unique_full40_all5actual": true,
+        "actual_starter_argument_a0_producer_all5": true,
+        "retail_producer_offsets": "CC/D0/genuineJALD4; notSF2BC/C0/C4byassumption",
+        "callback_role_not_runtime_overlay_or_callee_C": true
+      }
+    },
+    {
       "address": "0x8001644C",
       "size": 160,
       "target_sha256": "2e5c1fe7d87ed4a620bca7bc3f3d09455a55edf977f1b86ecbd10382825a2bfc",

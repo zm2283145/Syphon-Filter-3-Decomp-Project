@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.0722911,
+    "fuzzy_match_percent": 2.0878344,
     "total_code": "1029392",
-    "matched_code": "21332",
-    "matched_code_percent": 2.0722914,
+    "matched_code": "21492",
+    "matched_code_percent": 2.0878344,
     "matched_data_percent": 100.0,
-    "total_functions": 1949,
-    "matched_functions": 206,
-    "matched_functions_percent": 10.569523,
+    "total_functions": 1950,
+    "matched_functions": 209,
+    "matched_functions_percent": 10.717949,
     "complete_data_percent": 100.0,
-    "total_units": 311
+    "total_units": 315
   },
   "units": [
     {
@@ -4671,16 +4671,16 @@
     {
       "name": "core/unrecovered_80028844",
       "measures": {
-        "total_code": "16160",
+        "total_code": "15244",
         "matched_data_percent": 100.0,
-        "total_functions": 36,
+        "total_functions": 33,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "16160",
+          "size": "15244",
           "metadata": {}
         }
       ],
@@ -4879,32 +4879,151 @@
         },
         {
           "name": "sub_8002C30C",
-          "size": "236",
+          "size": "196",
           "metadata": {},
           "address": "15048"
-        },
-        {
-          "name": "sub_8002C3F8",
-          "size": "756",
-          "metadata": {},
-          "address": "15284"
-        },
-        {
-          "name": "sub_8002C6EC",
-          "size": "60",
-          "metadata": {},
-          "address": "16040"
-        },
-        {
-          "name": "sub_8002C728",
-          "size": "60",
-          "metadata": {},
-          "address": "16100"
         }
       ],
       "metadata": {
         "complete": false,
         "source_path": "src/unrecovered/README.md"
+      }
+    },
+    {
+      "name": "core/RestoreIRMode",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "40",
+        "matched_code": "40",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "40",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "RestoreIRMode",
+          "size": "40",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/sys_restore_ir.c"
+      }
+    },
+    {
+      "name": "core/unrecovered_8002C3F8",
+      "measures": {
+        "total_code": "756",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "756",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "sub_8002C3F8",
+          "size": "756",
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md"
+      }
+    },
+    {
+      "name": "core/SysStatePush",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "60",
+        "matched_code": "60",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "60",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SysStatePush",
+          "size": "60",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/sys_state_stack.c"
+      }
+    },
+    {
+      "name": "core/SysStatePop",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "60",
+        "matched_code": "60",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "60",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SysStatePop",
+          "size": "60",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/sys_state_stack.c"
       }
     },
     {
