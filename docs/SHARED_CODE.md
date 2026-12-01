@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **258 exact C functions, 27,192 code bytes**:
-27 source adaptations from SF1, 157 from SF2, and 74 independently reconstructed
+The SF3 retail build now has **259 exact C functions, 27,220 code bytes**:
+27 source adaptations from SF1, 158 from SF2, and 74 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -862,8 +862,30 @@ This does not establish a runtime overlay load address or add caller C credit.
 | `EGSFrameTransformVector` | `0x800256B0` | `0x800250E8` | `0x80025E54` | 88 |
 | `EGSFrameGetPosition` | `0x80025004` | `0x80024A3C` | `0x800257A8` | 300 |
 | `SetDrawMove` | `0x80100200` | `0x800F978C` | `0x800F7930` | 96 |
-| **SF2-sourced subtotal** | | | | **19,788** |
-| **Subtotal from sibling C** | | | | **21,764** |
+| `snd_GetVoiceStatusPtr` | `0x800FD584` | `0x800F68C0` | `0x80100318` | 28 |
+| **SF2-sourced subtotal** | | | | **19,816** |
+| **Subtotal from sibling C** | | | | **21,792** |
+
+SF2 pin `ec5af913fdf83728a8baffc530f1e1c1da7f4fc2` supplies the complete
+published28-byte voice-status address helper, adapted by changing only the
+include and reusing the existing native `SfAddress`. Initial and identical
+public whole-source comparisons match all five actual builds and both whole
+originals using default CDK/G8/G0.
+
+Before C, both the complete getter28 and independently complete allocator72
+are unique in every input and materialize the same full array base. Both
+original MAP orders identify `gChannelStatus`. Only decoded LUI/ADDIU address
+fields and eight actual SWzero/GP immediate fields vary; all eight GP fields
+share one consistent displacement delta. This does not introduce a general
+relocation policy or assert actual GP-global owners.
+
+The helper returns base plus **full unsigned input times72, modulo32 bits**.
+It performs no dereferences, writes, guards, narrowing or validity checks.
+The function-local incomplete byte array is an address-only view, not an
+original record type, capacity or host ABI. All seven instructions are
+reachable, including the ADDU return delay at24. The allocator's reverse24
+word0 stores at72-byte stride are reference-only, not evidence of total
+allocation, capacity or initialized tails; no allocator/data C is added.
 
 SF2 pin `2cdb1f31dd1cafd3b940b14c4d52a88ef51e7b45` supplies the complete
 published native96-byte GPU packet constructor. Its body is unchanged apart
@@ -1584,7 +1606,7 @@ the SF3 code returns the matching node address.
 | `EGSFrameSetPosition` | `0x80024B68` | `0x800258D4` | 204 |
 | `GetVideoMode` | `0x800EFDF0` | `0x800F8FF8` | 16 |
 | **SF3 map-guided/native subtotal** | | | **5,428** |
-| **Grand total** | | | **27,192** |
+| **Grand total** | | | **27,220** |
 
 The **own reconstruction** GetVideoMode is a complete16-byte SDK getter,
 not the entire28-byte mapped span. All four instructions are reachable:
@@ -2006,7 +2028,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 258 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 259 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -2041,7 +2063,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 27,192 exact bytes, 27,140 lie in the main code scope
+module ownership. Of the 27,220 exact bytes, 27,168 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
