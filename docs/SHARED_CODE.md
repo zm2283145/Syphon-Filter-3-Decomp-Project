@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **109 exact shared functions, 7,800 code bytes**:
-fourteen source adaptations from SF1, fifty-three from SF2, and forty-two new C reconstructions
+The SF3 retail build now has **114 exact shared functions, 8,680 code bytes**:
+fourteen source adaptations from SF1, fifty-eight from SF2, and forty-two new C reconstructions
 guided by the SF2 prototype map. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -188,6 +188,24 @@ order, including in-place behavior and the final signed halfword load.
 All four full bodies have unique hits and exact independent C rebuilds in
 each SF3 build.
 
+Commit `c4756b0ee21beef85ffd58b9399f9cd37f086350` supplies four CD-position
+converters and `npcIsPosInThisDirection`. The signed 260-byte `CdIntToPos`
+and unsigned 216-byte `snd_CDLongToPos` retain different division semantics;
+their initial sector addition explicitly wraps to 32 bits.
+`CdPosToInt` and `snd_CDPosToLong` share the same 128-byte decoder code but
+are genuinely separate entries. Named prototype ordering, the unique signed
+encoder immediately before the SDK decoder, the unique unsigned encoder
+immediately after the sound decoder, and distinct direct callers establish
+their identities in every SF3 build. Neither is an interior suffix or a
+second name for the same address. Twelve zero padding bytes after the SDK
+decoder are excluded.
+The NPC helper flattens the position delta's Y component, normalizes it through
+the independently bound `GTEMath_VectorNormal`, and returns the signed low
+word of the XZ dot product, not a Boolean. Its empty memory constraint retains
+the intermediate Y write; widened products avoid signed multiplication
+overflow before explicit 32-bit truncation.
+All five full C bodies independently compile exactly in each SF3 build.
+
 | Name | SF2 retail | SF2 mapped prototype | SF3 retail | Exact bytes |
 | --- | --- | --- | --- | ---: |
 | `ObjectHelicopterPartsCheck` | `0x80047CE0` | `0x800469CC` | `0x80048D14` | 36 |
@@ -243,8 +261,13 @@ each SF3 build.
 | `JoystickGobjIsInPureStrafeAndDefaultCASModeAndNotCollidingWithWall` (adapted) | `0x80050240` | `0x8004E150` | `0x800517A0` | 140 |
 | `TransMatrix` | `0x80100D70` | `0x800FA2FC` | `0x80103AA4` | 36 |
 | `TransposeMatrix` | `0x800F6364` | `0x800EFF6C` | `0x800F9134` | 64 |
-| **SF2-sourced subtotal** | | | | **3,876** |
-| **Subtotal from sibling C** | | | | **4,616** |
+| `CdIntToPos` | `0x800F8268` | `0x800F1E70` | `0x800FB038` | 260 |
+| `CdPosToInt` | `0x800F836C` | `0x800F1F74` | `0x800FB13C` | 128 |
+| `snd_CDPosToLong` | `0x800F9A94` | `0x800F3640` | `0x800FBE04` | 128 |
+| `snd_CDLongToPos` | `0x800F9B14` | `0x800F36C0` | `0x800FBE84` | 216 |
+| `npcIsPosInThisDirection` | `0x80077C00` | `0x80074660` | `0x8007A080` | 148 |
+| **SF2-sourced subtotal** | | | | **4,756** |
+| **Subtotal from sibling C** | | | | **5,496** |
 
 The SF2 prototype map names forty-two further routines. Thirty-nine have
 complete instruction sequences shared with all five supplied SF3 builds;
@@ -300,7 +323,7 @@ the SF3 code returns the matching node address.
 | `EGSDisplaySetCollideXZ` | `0x80017794` | `0x80017C50` | 16 |
 | `EGSDisplaySetCollideY` | `0x800177A4` | `0x80017C60` | 12 |
 | **SF3 map-guided subtotal** | | | **3,184** |
-| **Grand total** | | | **7,800** |
+| **Grand total** | | | **8,680** |
 
 The flashlight frame helper normalizes its byte flag and writes observed
 words at offsets 4 and 8. The camera getter reads offset `0xdc`, while the
@@ -345,7 +368,7 @@ establish that the original field or pointer was declared volatile.
 
 `config/shared_functions.json` records the full SF3 retail fingerprints and
 corresponding addresses in the August prototype, October review prototype,
-and both demos. Of the recovered routines, 105 have identical code bytes in
+and both demos. Of the recovered routines, 110 have identical code bytes in
 those five SF3 executables. `iTextGetWindowOffsets` has no full exact PAL-S demo hit.
 `EGSDisplayDeleteMovie` has an exact NTSC demo hit but no full exact hit in the
 August prototype, October prototype, or PAL-S demo. These absent matches are
@@ -389,7 +412,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 109 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 114 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -409,7 +432,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 7,800 exact bytes, 7,748 lie in the main code scope
+module ownership. Of the 8,680 exact bytes, 8,628 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

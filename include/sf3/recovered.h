@@ -49,6 +49,9 @@ int32_t NPCDeltaToPathPoint(const uint8_t *path, const uint8_t *object,
                             uint32_t index, uint32_t *output);
 int32_t NPCPathDeltaToAction(uint32_t unused, const uint8_t *object,
                              const uint32_t *target, uint32_t *output);
+int32_t npcIsPosInThisDirection(const int32_t *position,
+                                const int32_t *direction,
+                                const int32_t *origin);
 void iMovementGobjUpdateMovement(uint8_t *object, uint8_t translate,
                                   uint8_t rotate);
 int32_t EGSDisplayDeleteMovie(uint8_t *movie);
@@ -69,6 +72,10 @@ uint8_t *iGameCameraFindFixedCamListEntry(const uint8_t *camera, uint32_t mode,
 void GameCameraRequestCut(uint8_t *camera);
 void GameCameraSetCollision(uint8_t *camera, uint8_t collision);
 int32_t snd_RegisterXABlockWithLoc(uint8_t *state, SfAddress block);
+uint8_t *CdIntToPos(int32_t sector, uint8_t *position);
+int32_t CdPosToInt(const uint8_t *position);
+uint8_t *snd_CDLongToPos(uint32_t sector, uint8_t *position);
+int32_t snd_CDPosToLong(const uint8_t *position);
 void snd_MuteMIDIChannel(uint8_t *state, uint32_t channel);
 void snd_UnmuteMIDIChannel(uint8_t *state, uint32_t channel);
 void iGameCameraScriptedCamGetMidPoint(const int16_t *left,

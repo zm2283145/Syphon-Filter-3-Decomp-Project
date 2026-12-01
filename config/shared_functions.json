@@ -52,6 +52,117 @@
   },
   "functions": [
     {
+      "name": "CdIntToPos",
+      "source_path": "src/recovered/cd_position.c",
+      "source_project": "sf2",
+      "source_commit": "c4756b0ee21beef85ffd58b9399f9cd37f086350",
+      "address": "0x800FB038",
+      "size": 260,
+      "target_sha256": "0a1c7f9f7ebeb18dbab609cb4fd849c837d080e6c69147c0b0ae91235a9d8c9b",
+      "sf2_retail_address": "0x800F8268",
+      "sf2_prototype_address": "0x800F1E70",
+      "sf2_january_prototype_address": "0x800F61C8",
+      "arithmetic_notes": "Unsigned sector+150 wraps to 32 bits before signed division; this is distinct from the unsigned sound encoder.",
+      "entry_evidence": {
+        "retail_direct_callers": ["0x80026858", "0x80026DBC", "0x800A73E0", "0x800FADF4", "0x800FAFA0", "0x80101D1C"],
+        "following_matched_function": "CdPosToInt"
+      },
+      "sf3_august_address": "0x800FCE94",
+      "sf3_october_address": "0x800FB25C",
+      "sf3_demo_ntsc_address": "0x800FBA7C",
+      "sf3_demo_pal_s_address": "0x800F9E78"
+    },
+    {
+      "name": "CdPosToInt",
+      "source_path": "src/recovered/cd_position.c",
+      "source_project": "sf2",
+      "source_commit": "c4756b0ee21beef85ffd58b9399f9cd37f086350",
+      "address": "0x800FB13C",
+      "size": 128,
+      "target_sha256": "91ea1fb723b4ee635699703080fc31c086af6ade091e87f0fb3c93316bdfecf2",
+      "sf2_retail_address": "0x800F836C",
+      "sf2_prototype_address": "0x800F1F74",
+      "sf2_prototype_interval_size": 140,
+      "sf2_january_prototype_address": "0x800F62CC",
+      "alignment_padding_excluded": 12,
+      "byte_identical_with": "snd_CDPosToLong",
+      "entry_evidence": {
+        "retail_direct_callers": ["0x80026950", "0x80026B6C", "0x80026DB0", "0x80027094", "0x800272EC", "0x80027C14", "0x8002CDE8", "0x800A4B18", "0x800A5FA0", "0x800A68E4", "0x800A6A44", "0x800A7194", "0x800F9EAC", "0x800FA2B0"],
+        "retail_aligned_full_body_hits": ["0x800FB13C", "0x800FBE04"],
+        "preceding_unique_encoder": "CdIntToPos",
+        "selection_notes": "Named prototype ordering, the adjacent unique signed encoder, and direct callers distinguish this SDK entry from the identical sound entry."
+      },
+      "sf3_august_address": "0x800FCF98",
+      "sf3_october_address": "0x800FB360",
+      "sf3_demo_ntsc_address": "0x800FBB80",
+      "sf3_demo_pal_s_address": "0x800F9F7C"
+    },
+    {
+      "name": "snd_CDPosToLong",
+      "source_path": "src/recovered/sound_cd_position.c",
+      "source_project": "sf2",
+      "source_commit": "c4756b0ee21beef85ffd58b9399f9cd37f086350",
+      "address": "0x800FBE04",
+      "size": 128,
+      "target_sha256": "91ea1fb723b4ee635699703080fc31c086af6ade091e87f0fb3c93316bdfecf2",
+      "sf2_retail_address": "0x800F9A94",
+      "sf2_prototype_address": "0x800F3640",
+      "sf2_january_prototype_address": "0x800F79F4",
+      "byte_identical_with": "CdPosToInt",
+      "entry_evidence": {
+        "retail_direct_callers": ["0x8008F3AC", "0x8008F44C"],
+        "retail_aligned_full_body_hits": ["0x800FB13C", "0x800FBE04"],
+        "following_unique_encoder": "snd_CDLongToPos",
+        "selection_notes": "This separately called sound entry precedes the unique unsigned encoder; it is not a suffix or a second name for the SDK address."
+      },
+      "sf3_august_address": "0x800FDC60",
+      "sf3_october_address": "0x800FC028",
+      "sf3_demo_ntsc_address": "0x800FC848",
+      "sf3_demo_pal_s_address": "0x800FAC44"
+    },
+    {
+      "name": "snd_CDLongToPos",
+      "source_path": "src/recovered/sound_cd_position.c",
+      "source_project": "sf2",
+      "source_commit": "c4756b0ee21beef85ffd58b9399f9cd37f086350",
+      "address": "0x800FBE84",
+      "size": 216,
+      "target_sha256": "6599a279a1a312f8e447ec2265904f1f99f2868b54289503486e6356f54bc8c5",
+      "sf2_retail_address": "0x800F9B14",
+      "sf2_prototype_address": "0x800F36C0",
+      "sf2_january_prototype_address": "0x800F7A74",
+      "arithmetic_notes": "Sector addition and divisions are unsigned; do not merge this with the signed SDK encoder.",
+      "entry_evidence": {
+        "retail_direct_callers": ["0x800FC294"],
+        "preceding_matched_function": "snd_CDPosToLong"
+      },
+      "sf3_august_address": "0x800FDCE0",
+      "sf3_october_address": "0x800FC0A8",
+      "sf3_demo_ntsc_address": "0x800FC8C8",
+      "sf3_demo_pal_s_address": "0x800FACC4"
+    },
+    {
+      "name": "npcIsPosInThisDirection",
+      "source_path": "src/recovered/npc_direction.c",
+      "source_project": "sf2",
+      "source_commit": "c4756b0ee21beef85ffd58b9399f9cd37f086350",
+      "address": "0x8007A080",
+      "size": 148,
+      "target_sha256": "153abd0fec6b2a4dfbb9c0994e6844c35f2a766669afffea35833a4dc42029ff",
+      "sf2_retail_address": "0x80077C00",
+      "sf2_prototype_address": "0x80074660",
+      "sf2_january_prototype_address": "0x80076D4C",
+      "linker_symbols": {"GTEMath_VectorNormal": "0x80010B14"},
+      "return_notes": "Returns the signed low 32 bits of the normalized XZ dot product, not a Boolean.",
+      "entry_evidence": {
+        "retail_direct_callers": ["0x8007CD60", "0x8007DDC0"]
+      },
+      "sf3_august_address": "0x8007B52C",
+      "sf3_october_address": "0x8007A168",
+      "sf3_demo_ntsc_address": "0x8007ABE4",
+      "sf3_demo_pal_s_address": "0x800798EC"
+    },
+    {
       "name": "iGameCameraFindFixedCamListEntry",
       "source_path": "src/recovered/camera_fixed_entry.c",
       "source_project": "sf3_adaptation_from_sf2",
