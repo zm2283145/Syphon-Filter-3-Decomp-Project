@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 1.1334846,
+    "fuzzy_match_percent": 1.1902171,
     "total_code": "1029392",
-    "matched_code": "11668",
-    "matched_code_percent": 1.1334846,
+    "matched_code": "12252",
+    "matched_code_percent": 1.1902171,
     "matched_data_percent": 100.0,
     "total_functions": 1935,
-    "matched_functions": 142,
-    "matched_functions_percent": 7.3385015,
+    "matched_functions": 146,
+    "matched_functions_percent": 7.5452194,
     "complete_data_percent": 100.0,
-    "total_units": 236
+    "total_units": 240
   },
   "units": [
     {
@@ -3221,16 +3221,16 @@
     {
       "name": "core/unrecovered_800263E8",
       "measures": {
-        "total_code": "704",
+        "total_code": "120",
         "matched_data_percent": 100.0,
-        "total_functions": 5,
+        "total_functions": 1,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "704",
+          "size": "120",
           "metadata": {}
         }
       ],
@@ -3240,35 +3240,155 @@
           "size": "120",
           "metadata": {},
           "address": "0"
-        },
-        {
-          "name": "sub_80026460",
-          "size": "100",
-          "metadata": {},
-          "address": "120"
-        },
-        {
-          "name": "sub_800264C4",
-          "size": "156",
-          "metadata": {},
-          "address": "220"
-        },
-        {
-          "name": "sub_80026560",
-          "size": "240",
-          "metadata": {},
-          "address": "376"
-        },
-        {
-          "name": "sub_80026650",
-          "size": "88",
-          "metadata": {},
-          "address": "616"
         }
       ],
       "metadata": {
         "complete": false,
         "source_path": "src/unrecovered/README.md"
+      }
+    },
+    {
+      "name": "core/EGSListAdd",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "100",
+        "matched_code": "100",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "100",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSListAdd",
+          "size": "100",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/list_add.c"
+      }
+    },
+    {
+      "name": "core/EGSListAddToEnd",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "156",
+        "matched_code": "156",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "156",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSListAddToEnd",
+          "size": "156",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/list_add.c"
+      }
+    },
+    {
+      "name": "core/EGSListRemove",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "240",
+        "matched_code": "240",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "240",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSListRemove",
+          "size": "240",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/list_remove.c"
+      }
+    },
+    {
+      "name": "core/EGSListFlush",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "88",
+        "matched_code": "88",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "88",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSListFlush",
+          "size": "88",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/list_flush.c"
       }
     },
     {

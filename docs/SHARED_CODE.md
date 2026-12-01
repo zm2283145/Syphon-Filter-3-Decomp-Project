@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **143 exact shared functions, 11,720 code bytes**:
-seventeen source adaptations from SF1, seventy-three from SF2, and fifty-three new C reconstructions
+The SF3 retail build now has **147 exact shared functions, 12,304 code bytes**:
+seventeen source adaptations from SF1, seventy-seven from SF2, and fifty-three new C reconstructions
 guided by the SF2 prototype map. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -364,6 +364,26 @@ pool/cache/count/GP bindings and both relocated internal jumps.
 The minimum observed pool is 10,920 bytes; no pool contents, original
 allocation declaration, dynamic allocation or extra callee C are inferred.
 
+Commit `c489c93fed85a6d6815893ce7747aae79dba7f2f` supplies `EGSListAdd`,
+`EGSListAddToEnd`, `EGSListRemove`, and `EGSListFlush`. Actual SF3 Add/End
+and Flush are complete 100/156/88-byte relocated matches in all five builds.
+The first two use explicit assembler `-G8 --dont-force-G0` for the correct
+extern-aware load hazards; Flush uses the existing PSX compiler profile.
+Both insertion helpers preserve the unconditional free-successor previous
+write and wrapping halfword count; End returns the list head, not necessarily
+the new node. Flush saves next before the actual Remove call.
+
+SF3 Remove is instead a 240-byte variant: after the original address gates,
+it additionally calls the already verified `EGSListFind(list, node, 0)` and
+returns without mutation when the node is absent. Next is saved before that
+call, but the previous-node update reloads node's next afterward. The adapted
+C preserves both accesses and the unconditional old-cache previous write.
+It matches retail, October and PAL-S exactly. August/NTSC have 264-byte
+variants with an additional missing-member diagnostic call; those remain
+external Flush callees, not C-matched Remove bodies. Their full bounds and
+hashes are recorded separately. No SF2 172-byte Remove equivalence, added
+marker store, or guessed uniform function shift is claimed.
+
 | Name | SF2 retail | SF2 mapped prototype | SF3 retail | Exact bytes |
 | --- | --- | --- | --- | ---: |
 | `ObjectHelicopterPartsCheck` | `0x80047CE0` | `0x800469CC` | `0x80048D14` | 36 |
@@ -439,8 +459,12 @@ allocation declaration, dynamic allocation or extra callee C are inferred.
 | `EGSMemSetHeap` | `0x80025B48` | `0x8002561C` | `0x800262EC` | 12 |
 | `EGSMemGetHeap` | `0x80025B54` | `0x80025628` | `0x800262F8` | 12 |
 | `EGSListInit` (adapted) | `0x80025B60` | `0x80025634` | `0x80026304` | 164 |
-| **SF2-sourced subtotal** | | | | **7,036** |
-| **Subtotal from sibling C** | | | | **8,020** |
+| `EGSListAdd` | `0x80025C3C` | `0x80025710` | `0x80026460` | 100 |
+| `EGSListAddToEnd` | `0x80025CA0` | `0x80025774` | `0x800264C4` | 156 |
+| `EGSListRemove` (adapted) | `0x80025D3C` | `0x80025810` (172-byte interval) | `0x80026560` | 240 |
+| `EGSListFlush` | `0x80025DE8` | `0x800258BC` | `0x80026650` | 88 |
+| **SF2-sourced subtotal** | | | | **7,620** |
+| **Subtotal from sibling C** | | | | **8,604** |
 
 The SF2 prototype map names fifty-three further routines. Forty have
 complete instruction sequences shared with all five supplied SF3 builds;
@@ -513,7 +537,7 @@ the SF3 code returns the matching node address.
 | `snd_GetGlobalExcite` | `0x800F2DE4` | `0x800FE86C` | 12 |
 | `iSniperGetHighestSetMode` | `0x800473D8` (mode-8 variant) | `0x800496CC` | 64 |
 | **SF3 map-guided subtotal** | | | **3,700** |
-| **Grand total** | | | **11,720** |
+| **Grand total** | | | **12,304** |
 
 `iSniperGetHighestSetMode` reads the word at substate offset 8 and returns
 the highest enabled mode from 9 down to 1, or zero. Higher bits are ignored.
@@ -657,6 +681,9 @@ not raw-identical bytes across all five builds.
 The two heap accessors also require their actual per-build GP/cursor bindings.
 The list initializer has actual per-build pool/count/cache and jump bindings,
 while retaining the independently verified SF3 node count and marker.
+The insertion helpers likewise need actual cache/count and internal jumps.
+Remove additionally binds the actual Find entry and is C-matched in only
+three builds; Flush is C-exact in all five with each actual Remove callee.
 The three movement routines copy four-word blocks and update observed fields
 through byte offset `0x7c`. These accesses bound the current structure view;
 they do not establish the original type or every field meaning.
@@ -693,7 +720,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 143 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 147 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -713,7 +740,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 11,720 exact bytes, 11,668 lie in the main code scope
+module ownership. Of the 12,304 exact bytes, 12,252 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
