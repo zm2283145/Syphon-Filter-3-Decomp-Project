@@ -52,6 +52,72 @@
   },
   "functions": [
     {
+      "name": "GsInitCoordinate2",
+      "address": "0x800F6D60",
+      "size": 112,
+      "source_path": "src/recovered/gs_init_coordinate2.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "target_sha256": "6047dccf14c8922c9df1012f5e39a06b9fa182ec8d0dc2c2c9a12a444b0ff553",
+      "linker_symbols": {
+        "GsIDMATRIX": "0x80141410"
+      },
+      "source_project": "sf1",
+      "source_commit": "f73e24ba3d7d40a185c73f9f52c70c3079045483",
+      "sf1_source_path": "src/recovered/sdk_frame.c",
+      "sf1_source_git_blob": "094be1a69f186f4efb8f3b5cc0aecaed81e1f9a0",
+      "sf1_header_git_blob": "4a6e99547b025f98cabbbcdda2b2647e8a6d549a",
+      "sf1_retail_address": "0x800E90D4",
+      "sf1_prototype_address": "0x800E2D24",
+      "regional_linker_symbols": {
+        "august": {
+          "GsIDMATRIX": "0x801435B4"
+        },
+        "october": {
+          "GsIDMATRIX": "0x80141538"
+        },
+        "demo_ntsc": {
+          "GsIDMATRIX": "0x80141E70"
+        },
+        "demo_pal_s": {
+          "GsIDMATRIX": "0x8013FD78"
+        }
+      },
+      "prototype_c_verified": true,
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "sf3_august_address": "0x800F8A40",
+      "sf3_august_sha256": "d992be35289221526d6ae799d749f8559eeb2ed49456be1427745d8be302f0da",
+      "sf3_october_address": "0x800F6E48",
+      "sf3_october_sha256": "8353e479cd1da734e82bd909fac57e57af657057d2322cf6d8cdc0017ab4f220",
+      "sf3_demo_ntsc_address": "0x800F7634",
+      "sf3_demo_ntsc_sha256": "71bdaefd2373c06a3214774bbc11d7f2d54e79a80867dd23bbaf32eb1158342c",
+      "sf3_demo_pal_s_address": "0x800F5934",
+      "sf3_demo_pal_s_sha256": "ba0bf4e099b7032c01dc351417b6e3111cf82a074b21a41caca7f7012a422e12",
+      "sf2_prototype_address": "0x800EDBB8",
+      "sf2_prototype_size": 112,
+      "sf2_prototype_sha256": "4d2955b025ef16227b7600471e53be4100448159fdaf97b4879d2bb4bcaacc46",
+      "sf2_january_prototype_address": "0x800F1F10",
+      "sf2_january_prototype_size": 112,
+      "sf2_january_prototype_sha256": "6f264d2defee545508553e0434efd725cd2aa510ef5c21d83e99b262af2fcafc",
+      "source_provenance": "AdaptedONLYnewnativeGsInitCoordinate2branchofSF1f73e24/sdk_frame.c/blob094be1a69f186f4efb8f3b5cc0aecaed81e1f9a0;requiredheader4a6e9954andnewGsdescriptorGit/APIauthenticated.Hostguestcompatibility/portable-overlapbranch/otherSDKframebodiesnotimported. Retainedscalar132/CDK108NONMATCHnotexact-reusecredit.FIRSTnaturalaggregatePSX/defaultG0whole5actual+bothnamedwholeSDKs/7CchecksEXACT9.9582214s; noasm/constraints/volatile/barriers/filler/ABInarrowing/policychanges. All235oldrows/C/APIsUNCHANGED.",
+      "behavior_notes": "CopyGsIDMATRIX32Btooutput+4inactual3/3/2wordloadstoresnapshots.StoreFULLparentat72thenFULLflags0=0; unsignedFULLparent>=2RELOADSoutput.parent72afterflagstorethenwritesFULLoutputwordtoreloadedparent+76. Preserve0/1gate/noextraNULLoralignmentguard.Nativevoid/TWOfull32guestwordsAUTHORED, notscratchV0returncontract.No portable-host-overlap or existingretainedguestABI equivalence claim.",
+      "minimum_view_evidence": "Mutableexternmatrix32B/eightwordaccessview andcoordinate80B(flags0,matrix4,unknown36..71,parent72,child76). NeitherisoriginalSDKstructdeclaration/fullallocation; no allocatedtabledata.BOTHoriginalmapsnameGsIDMATRIXandcompleteGsInitCoordinate2.ActualoneaddressLUI/ADDIUpairindependentlydecodedall5/noexistingboundalias, NOTgEGSIdentityMatrix. Allsevenread-onlyfiletablesnapshotsare32ZEROBYTES; equalityNOTidentitymatrixruntimevalues/immutableconstant/sharedallocationproof. No game/table bytespushed.",
+      "entry_evidence": {
+        "unique_complete112_all_five": true,
+        "varying_only_observed_lui_addiu_addresses": [
+          4,
+          8
+        ],
+        "fixed_all_other_register_scalar_branch_words": true,
+        "preceding_complete_return": "JRra/SHa0,6(a1) atentry-8/-4 inall5andbothSDKs",
+        "no_jal_or_callback_credit": true,
+        "table_file_snapshot_all_zero": true,
+        "table_file_snapshot_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+        "sdk_original_name_independently_mapped_twice": true
+      }
+    },
+    {
       "name": "EGSDebugInit",
       "address": "0x800267C0",
       "size": 12,

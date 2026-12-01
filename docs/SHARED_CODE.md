@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **235 exact C functions, 24,904 code bytes**:
-21 source adaptations from SF1, 146 from SF2, and 68 independently reconstructed
+The SF3 retail build now has **236 exact C functions, 25,016 code bytes**:
+22 source adaptations from SF1, 146 from SF2, and 68 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -139,7 +139,27 @@ only once. SF1's separately private 136-byte work was not read or searched.
 | `EGSDisplayHAStop` (adapted) | `0x800CB994` | `0x80015F8C` | `0x8001644C` | 160 |
 | `ParticleInitLifeColor` (adapted) | public draft only; unverified | `0x8006A4CC` | `0x8006F95C` | 88 |
 | `EGSDisplayPointSourceOn` (adapted) | public draft only; unverified | `0x80017524` | `0x800179E0` | 88 |
-| **SF1-sourced subtotal** | | | | **1,452** |
+| `GsInitCoordinate2` (native branch) | `0x800E90D4` | `0x800EDBB8` | `0x800F6D60` | 112 |
+| **SF1-sourced subtotal** | | | | **1,564** |
+
+SF1 pin `f73e24ba3d7d40a185c73f9f52c70c3079045483` supplies the new native
+aggregate `GsInitCoordinate2` branch. Its first natural PSX/default-G0
+build matches all five actual SF3 112-byte bodies and both whole named
+SDK originals. The complete shape is unique in each actual image; only
+one reviewed matrix-address LUI/ADDIU pair changes. Both original maps
+independently name `GsIDMATRIX`, which is not the engine identity matrix.
+
+The target copies 32 bytes to output+4 in three/three/two-word load/store
+groups, stores the full parent word at72 and clears the full flags word.
+Unsigned parent at least2 reloads output.parent72 after the flag store and
+writes the full output address to that parent's child76. The mutable
+32-byte matrix and 80-byte coordinate are authored minimum access views,
+not original SDK declarations or allocation extents. The authored void
+API takes two full guest-address words; scratchV0 is not a return contract.
+Only the native branch is imported, not portable host-overlap behavior,
+guest compatibility wrappers or retained nonmatching scalar forms.
+The seven file-side matrix snapshots are all zero, not evidence that the
+runtime identity matrix is immutable or zero. No matrix data is embedded.
 
 The point-source enable algorithm comes from the unverified retained
 `sf_EGSDisplayPointSourceOn` in `src/xport/game_batch148.c`, pinned at SF1
@@ -749,7 +769,7 @@ This does not establish a runtime overlay load address or add caller C credit.
 | `EGSDeviceCounterInitSystemClock` | `0x800226A0` | `0x800220D8` | `0x80022E44` | 52 |
 | `SYSRelocInit` (adapted) | `0x8002A050` (132 iterations) | `0x80029A70` (131-iteration reference) | `0x8002A9D4` | 68 |
 | **SF2-sourced subtotal** | | | | **18,368** |
-| **Subtotal from sibling C** | | | | **19,820** |
+| **Subtotal from sibling C** | | | | **19,932** |
 
 SF2 pin `269ab3c10023aeef35b305ba76f4e102e32da23b` supplies only the newly
 published three-helper source and required minimum views. Three separate
@@ -1288,7 +1308,7 @@ the SF3 code returns the matching node address.
 | `EGSDisplayHMDSortOffset` | `0x800191F0` | `0x80019B94` | 112 |
 | `EGSDisplayPointSourceOff` | `0x8001757C` | `0x80017A38` | 72 |
 | **SF3 map-guided/native subtotal** | | | **5,084** |
-| **Grand total** | | | **24,904** |
+| **Grand total** | | | **25,016** |
 
 The **own reconstruction** HMD sort-offset helper independently matches
 all five actual SF3 bodies and the complete 112-byte disc4 original with
@@ -1633,7 +1653,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 235 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 236 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -1668,7 +1688,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 24,904 exact bytes, 24,852 lie in the main code scope
+module ownership. Of the 25,016 exact bytes, 24,964 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

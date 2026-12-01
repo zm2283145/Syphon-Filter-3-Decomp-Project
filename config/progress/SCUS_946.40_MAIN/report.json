@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.4142406,
+    "fuzzy_match_percent": 2.4251208,
     "total_code": "1029392",
-    "matched_code": "24852",
-    "matched_code_percent": 2.4142406,
+    "matched_code": "24964",
+    "matched_code_percent": 2.4251208,
     "matched_data_percent": 100.0,
     "total_functions": 1957,
-    "matched_functions": 234,
-    "matched_functions_percent": 11.957077,
+    "matched_functions": 235,
+    "matched_functions_percent": 12.008176,
     "complete_data_percent": 100.0,
-    "total_units": 350
+    "total_units": 352
   },
   "units": [
     {
@@ -18047,16 +18047,16 @@
     {
       "name": "core/unrecovered_800C356C",
       "measures": {
-        "total_code": "211380",
+        "total_code": "210932",
         "matched_data_percent": 100.0,
-        "total_functions": 71,
+        "total_functions": 65,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "211380",
+          "size": "210932",
           "metadata": {}
         }
       ],
@@ -18450,42 +18450,95 @@
           "size": "544",
           "metadata": {},
           "address": "210388"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md"
+      }
+    },
+    {
+      "name": "core/GsInitCoordinate2",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "112",
+        "matched_code": "112",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_800F6D60",
+          "name": ".text",
           "size": "112",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "GsInitCoordinate2",
+          "size": "112",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "210932"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/gs_init_coordinate2.c"
+      }
+    },
+    {
+      "name": "core/unrecovered_800F6DD0",
+      "measures": {
+        "total_code": "336",
+        "matched_data_percent": 100.0,
+        "total_functions": 5,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "336",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_800F6DD0",
           "size": "128",
           "metadata": {},
-          "address": "211044"
+          "address": "0"
         },
         {
           "name": "sub_800F6E50",
           "size": "128",
           "metadata": {},
-          "address": "211172"
+          "address": "128"
         },
         {
           "name": "sub_800F6ED0",
           "size": "48",
           "metadata": {},
-          "address": "211300"
+          "address": "256"
         },
         {
           "name": "sub_800F6F00",
           "size": "16",
           "metadata": {},
-          "address": "211348"
+          "address": "304"
         },
         {
           "name": "sub_800F6F10",
           "size": "16",
           "metadata": {},
-          "address": "211364"
+          "address": "320"
         }
       ],
       "metadata": {

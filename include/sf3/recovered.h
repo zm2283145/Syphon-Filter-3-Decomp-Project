@@ -89,6 +89,18 @@ uint32_t EGSGeometry_VectorProjectOnPlane(const uint32_t *vector,
 void iAnimateFrameSaveOffLocalMatrix(const uint8_t *frame, uint8_t *output);
 uint32_t *TransMatrix(uint32_t *matrix, const uint32_t *translation);
 uint8_t *TransposeMatrix(const uint8_t *source, uint8_t *output);
+typedef struct SfGsMatrixWords32 {
+    uint32_t words[8];
+} SfGsMatrixWords32;
+typedef struct SfGsCoordinate80 {
+    uint32_t flags00;
+    SfGsMatrixWords32 matrix04;
+    uint32_t opaque36[9];
+    SfAddress parent72;
+    SfAddress child76;
+} SfGsCoordinate80;
+extern SfGsMatrixWords32 GsIDMATRIX;
+void GsInitCoordinate2(SfAddress parent, SfAddress output_word);
 int32_t NPCDeltaToPathPoint(const uint8_t *path, const uint8_t *object,
                             uint32_t index, uint32_t *output);
 int32_t NPCPathDeltaToAction(uint32_t unused, const uint8_t *object,
