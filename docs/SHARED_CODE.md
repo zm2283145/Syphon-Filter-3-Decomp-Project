@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **129 exact shared functions, 10,808 code bytes**:
-fifteen source adaptations from SF1, sixty-eight from SF2, and forty-six new C reconstructions
+The SF3 retail build now has **131 exact shared functions, 10,844 code bytes**:
+seventeen source adaptations from SF1, sixty-eight from SF2, and forty-six new C reconstructions
 guided by the SF2 prototype map. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -44,6 +44,25 @@ flag `0x01000000` and signed types -1/240, and returns the first object
 strictly containing the point's signed X/Z coordinates, or zero. It compiles
 exactly in each SF3 build without assembly or external global bindings.
 
+SF1 commit `1e7c97e6b2b3cbdd3a24aa07dde35b56bb37aaf2` supplies two
+more pinned-upstream algorithms: `EGSMemAvail` and `UnpauseTerrainStream`.
+Both independently match full named SF2 intervals and compile exactly with
+each SF3 build's actual GP and data bindings. The memory helper subtracts
+two scalar words modulo 32 bits; it does not dereference either stored
+address or use host pointer subtraction. The observed allocator-init
+stores corroborate retail base/current words `0x80121b14`/`0x80121b18`.
+The terrain helper clears only the pause byte at `0x80121f40` and cdError
+low byte at `0x80117da8`, preserving neighboring bytes. The preceding
+pause routine and actual consecutive pause/unpause calls corroborate its
+entry and state byte. Its bounded absolute byte view needs the existing
+PSX compiler profile and two empty memory barriers to preserve the original
+store scheduling and return delay slot; these emit no instructions.
+Neither helper's GP offsets are extrapolated between builds.
+The same SF1 commit's `ClearMIDIMuteStatus` remains unpromoted: its
+reproduced 36-byte signature has no full relocated-body hit in the supplied
+SF3 builds or either named SF2 prototype. This is not a claim that every
+possible compiler/layout variant is absent.
+
 | Name | SF1 retail | SF2 mapped prototype | SF3 retail | Exact bytes |
 | --- | --- | --- | --- | ---: |
 | `EGSAnimGetBox` | `0x800D8E60` | `0x80017E4C` | `0x80018284` | 80 |
@@ -61,7 +80,9 @@ exactly in each SF3 build without assembly or external global bindings.
 | `EGSDisplayPointSourceParams` | `0x800CD624` | `0x80017518` | `0x800179D4` | 12 |
 | `EGSDisplayFlashlightParams` | `0x800CD724` | `0x8001762C` | `0x80017AE8` | 16 |
 | `EGSDisplayGetPointSector` (adapted) | `0x800CCCD4` (lead) | `0x80016C1C` | `0x80017108` | 208 |
-| **SF1-sourced subtotal** | | | | **948** |
+| `EGSMemAvail` (adapted) | `0x800DE3FC` | `0x80025534` | `0x80026264` | 16 |
+| `UnpauseTerrainStream` (adapted) | `0x80082EC0` | `0x8009F95C` | `0x800A74BC` | 20 |
+| **SF1-sourced subtotal** | | | | **984** |
 
 The later [SF2 decomp](https://github.com/zm2283145/Syphon-Filter-2-Decomp-Project)
 at commit `d377b6e7d5f9dccf1d8b7ed3ddf393fc252d6b50` has seventeen exact
@@ -357,7 +378,7 @@ the external normalizer bodies are not claimed as raw-identical.
 | `iAnimateFrameSaveOffLocalMatrix` | `0x800A0BD4` | `0x8009BAC0` | `0x800A3540` | 192 |
 | `EGSMath_VectorGetModulusAndNormalize` | `0x80022978` | `0x800223B0` | `0x8002311C` | 160 |
 | **SF2-sourced subtotal** | | | | **6,452** |
-| **Subtotal from sibling C** | | | | **7,400** |
+| **Subtotal from sibling C** | | | | **7,436** |
 
 The SF2 prototype map names forty-six further routines. Thirty-nine have
 complete instruction sequences shared with all five supplied SF3 builds;
@@ -420,7 +441,7 @@ the SF3 code returns the matching node address.
 | `JoystickGobjIsInRetreat` | `0x8004E214` | `0x80051864` | 88 |
 | `JoystickGobjIsInFullRetreat` | `0x8004E26C` | `0x800518BC` | 88 |
 | **SF3 map-guided subtotal** | | | **3,408** |
-| **Grand total** | | | **10,808** |
+| **Grand total** | | | **10,844** |
 
 `SYSGameInit` is a full 24-byte SF3 entry, rather than the named SF2
 prototype's 16 bytes. The startup call at `0x8002B078` targets its first
@@ -504,6 +525,8 @@ than inferred matches.
 absolute-data, and GP-relative relocations. Code and data addresses differ
 by build and should never be mixed. The two retreat predicates are likewise
 verified with their per-build data and internal J26 relocations.
+`EGSMemAvail` and `UnpauseTerrainStream` also use independently verified
+per-build GP/absolute data relocations rather than raw-identical bodies.
 The three movement routines copy four-word blocks and update observed fields
 through byte offset `0x7c`. These accesses bound the current structure view;
 they do not establish the original type or every field meaning.
@@ -540,7 +563,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 129 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 131 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -560,7 +583,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 10,808 exact bytes, 10,756 lie in the main code scope
+module ownership. Of the 10,844 exact bytes, 10,792 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
