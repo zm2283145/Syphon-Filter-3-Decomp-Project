@@ -52,6 +52,227 @@
   },
   "functions": [
     {
+      "name": "EGSDebugInit",
+      "address": "0x800267C0",
+      "size": 12,
+      "source_path": "src/recovered/sys_debug_init.c",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "target_sha256": "36298e9cba5313a1a094cdcbda719b23adcf6b23b9971a59145d626c21262b39",
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "sf3_debug_flags": "0x80121B28"
+      },
+      "source_project": "sf2",
+      "source_commit": "269ab3c10023aeef35b305ba76f4e102e32da23b",
+      "source_file": "src/recovered/system_init_helpers.c",
+      "sf2_source_git_blob": "6e5e3ee636ee4b02b236e108de3e95de2b8b2ae6",
+      "sf2_retail_address": "0x80025F58",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "sf3_debug_flags": "0x80123CB0"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "sf3_debug_flags": "0x80121C4C"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "sf3_debug_flags": "0x8012261C"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "sf3_debug_flags": "0x80120494"
+        }
+      },
+      "prototype_c_verified": true,
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "sf3_august_address": "0x800271CC",
+      "sf3_august_sha256": "1df571bbb39765c6f4d6e375219c77c6bc5dcbff4694ade9410f37b9770d4c4a",
+      "sf3_october_address": "0x8002687C",
+      "sf3_october_sha256": "0ea73b9e99d1d7cf3e049ecd0f50807b99aece263ba7b65e6ff9bbbe6b74b119",
+      "sf3_demo_ntsc_address": "0x80026A54",
+      "sf3_demo_ntsc_sha256": "323f8cee96435740ab88f21a5406dd44f94a4acd4110665eebac1931130cc40c",
+      "sf3_demo_pal_s_address": "0x800261E0",
+      "sf3_demo_pal_s_sha256": "0ea73b9e99d1d7cf3e049ecd0f50807b99aece263ba7b65e6ff9bbbe6b74b119",
+      "sf2_prototype_address": "0x80025A2C",
+      "sf2_prototype_size": 12,
+      "sf2_prototype_sha256": "6afeb884ca07f37ee1b3628fd53e473ac57dfea6ec7156de0dfcd76f66ab9720",
+      "sf2_january_prototype_address": "0x80025E1C",
+      "sf2_january_prototype_size": 12,
+      "sf2_january_prototype_sha256": "1f75610ae9770dd60d60e3d8d98a5033cfa6706e03a8653c31cf39601daa4afe",
+      "source_provenance": "ONLYnew27linepublicSF2helpers269ab3/blob6e5e3ee636ee4b02b236e108de3e95de2b8b2ae6+requiredheaderd32c3502API/Gitauthenticated. No privateSysInit712source read/search.Independent5actualrole-and-bodyproofs; debug12/clock52alsoBOTHwholeSDKoriginals.FirstnaturalCDKdebug12/PSXclock52-reloc68/G8; dont-force-G0onlySDAmodules.19completeCchecks23.2499711s. Threelegitimatewholefilesfornoncontiguousentries/mixedprofiles, notcherry-pickeddefinitions. Noasm/constraints/ABI-narrowing/barriers/filler/policychanges. All232oldrows/C/prototypesunchanged.",
+      "behavior_notes": "Storelow8ofFULLinputwithoutbooleanizationatviewbyte2/returnFULL0.DoNOTtouchbytes0/1: thesealreadyholdcanonicaluint16sf3_list_count.Minimum3BexternalaccessviewsharesalignedANCHORwithcounter, notoverlappingaccesses/newstorage/originalsharedcontainerclaim.",
+      "entry_evidence": {
+        "unique_role_bracket_bytes": 28,
+        "role": "Debug0/canonicalEGSMemInit801FF000/Debug0; three genuine JALs",
+        "actual_brackets": {
+          "retail": "0x8002AECC",
+          "august": "0x8002BAEC",
+          "october": "0x8002AF9C",
+          "demo_ntsc": "0x8002B56C",
+          "demo_pal_s": "0x8002AAEC"
+        },
+        "original_static_labels": "gDebugFlag==listCount+2 in BOTH maps",
+        "exclusions": "Following stage-mask ANDI register differs: NOT32B-equivalence. Augustdebug271CC is NOT immediately before canonical FileSearchCD272C0."
+      }
+    },
+    {
+      "name": "EGSDeviceCounterInitSystemClock",
+      "address": "0x80022E44",
+      "size": 52,
+      "source_path": "src/recovered/system_clock_init.c",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "target_sha256": "776ee762186fb09722945922f4ca040d81c323766c26716744eebb452e6f0fad",
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "sf3_clock_counter_word": "0x80122268",
+        "gCounterCallbackList": "0x8012226C",
+        "gIsCounterCallbackCodeInProgress": "0x80122270",
+        "sf3_clock_callback_entry": "0x80022D28",
+        "VSyncCallback": "0x800F7A20"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "source_project": "sf2",
+      "source_commit": "269ab3c10023aeef35b305ba76f4e102e32da23b",
+      "source_file": "src/recovered/system_init_helpers.c",
+      "sf2_source_git_blob": "6e5e3ee636ee4b02b236e108de3e95de2b8b2ae6",
+      "sf2_retail_address": "0x800226A0",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "sf3_clock_counter_word": "0x801243FC",
+          "gCounterCallbackList": "0x80124400",
+          "gIsCounterCallbackCodeInProgress": "0x80124404",
+          "sf3_clock_callback_entry": "0x800231E0",
+          "VSyncCallback": "0x800F9700"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "sf3_clock_counter_word": "0x80122390",
+          "gCounterCallbackList": "0x80122394",
+          "gIsCounterCallbackCodeInProgress": "0x80122398",
+          "sf3_clock_callback_entry": "0x80022D7C",
+          "VSyncCallback": "0x800F7B08"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "sf3_clock_counter_word": "0x80122D78",
+          "gCounterCallbackList": "0x80122D7C",
+          "gIsCounterCallbackCodeInProgress": "0x80122D80",
+          "sf3_clock_callback_entry": "0x80022AD0",
+          "VSyncCallback": "0x800F82F4"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "sf3_clock_counter_word": "0x80120BD0",
+          "gCounterCallbackList": "0x80120BD4",
+          "gIsCounterCallbackCodeInProgress": "0x80120BD8",
+          "sf3_clock_callback_entry": "0x800226E0",
+          "VSyncCallback": "0x800F65F4"
+        }
+      },
+      "prototype_c_verified": true,
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "sf3_august_address": "0x800235DC",
+      "sf3_august_sha256": "576548ee37476c0a5ea9efc8cb2d1fff947343971b49d5b6b602f9afd128ed7d",
+      "sf3_october_address": "0x80022E98",
+      "sf3_october_sha256": "56810c3a3068fefa05819cb961682c6e0e0a67ca1b66f9356fda4c0f86b74e7b",
+      "sf3_demo_ntsc_address": "0x80022ECC",
+      "sf3_demo_ntsc_sha256": "28f9547dfbc5f35bf5cebe9399b78538bb5ac642bba1bc7178e0961400c8934e",
+      "sf3_demo_pal_s_address": "0x800227FC",
+      "sf3_demo_pal_s_sha256": "fdc072f11dabb637036eb6316867b1bfb81bd9b12838db5dab483337e2ee222c",
+      "sf2_prototype_address": "0x800220D8",
+      "sf2_prototype_size": 52,
+      "sf2_prototype_sha256": "02d15bab706a0b25002f5f08ea5a5ad1806723aea12aca487794f701aa16184e",
+      "sf2_january_prototype_address": "0x800223E8",
+      "sf2_january_prototype_size": 52,
+      "sf2_january_prototype_sha256": "b59be97da5e725ca93f2544d52e6ae10f60429daf6bd7c11eef50211d0738b87",
+      "source_provenance": "ONLYnew27linepublicSF2helpers269ab3/blob6e5e3ee636ee4b02b236e108de3e95de2b8b2ae6+requiredheaderd32c3502API/Gitauthenticated. No privateSysInit712source read/search.Independent5actualrole-and-bodyproofs; debug12/clock52alsoBOTHwholeSDKoriginals.FirstnaturalCDKdebug12/PSXclock52-reloc68/G8; dont-force-G0onlySDAmodules.19completeCchecks23.2499711s. Threelegitimatewholefilesfornoncontiguousentries/mixedprofiles, notcherry-pickeddefinitions. Noasm/constraints/ABI-narrowing/barriers/filler/policychanges. All232oldrows/C/prototypesunchanged.",
+      "behavior_notes": "ClearseparateFULLcounterword/FULLgCounterCallbackList/bytegIsCounterCallbackCodeInProgressinorder; passactualcallbackCODEADDRESSto genuineVSyncCallback, ignoreoldcallbackreturn/return0.No callbackimplementation/formalABI/return/runtimeimagecredit.",
+      "minimum_view_evidence": "Separate4B/4B/1BexternSDAviews plusincompletecode-addressview;BOTHoriginalmapsnameCounterCallbackList/progress andServiceCallbacks/VSyncCallback. Firstwordunnamed; proximitytogSystemClockDOESNOTprove64-bitlayout/sharedallocation/timeunits.",
+      "entry_evidence": {
+        "unique_complete52_all_five": true,
+        "varying_only_observed_addresses": [
+          "callbackLUI+ADDIU@4/8",
+          "GPstoreoffsets@16/20/24",
+          "genuineJAL@28"
+        ],
+        "fixed_all_register_scalar_branch_words": true
+      }
+    },
+    {
+      "name": "SYSRelocInit",
+      "address": "0x8002A9D4",
+      "size": 68,
+      "source_path": "src/recovered/sys_reloc_init.c",
+      "assembler_flags": [],
+      "target_sha256": "7b4f9f65b8d96e53093317476b0801048122f69e69ae47a4ad451b44c5067435",
+      "linker_symbols": {
+        "gDispatchFunctions": "0x8010F0F0"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "source_project": "sf3_adaptation_from_sf2",
+      "source_commit": "269ab3c10023aeef35b305ba76f4e102e32da23b",
+      "source_file": "src/recovered/system_init_helpers.c",
+      "sf2_source_git_blob": "6e5e3ee636ee4b02b236e108de3e95de2b8b2ae6",
+      "sf2_retail_address": "0x8002A050",
+      "regional_linker_symbols": {
+        "august": {
+          "gDispatchFunctions": "0x80111238"
+        },
+        "october": {
+          "gDispatchFunctions": "0x8010F210"
+        },
+        "demo_ntsc": {
+          "gDispatchFunctions": "0x8010FBAC"
+        },
+        "demo_pal_s": {
+          "gDispatchFunctions": "0x8010DA5C"
+        }
+      },
+      "prototype_c_verified": false,
+      "sf2_prototype_whole_source_c_verified": false,
+      "sf2_january_prototype_whole_source_c_verified": false,
+      "sf3_august_address": "0x8002B5D0",
+      "sf3_august_sha256": "29b2285ef5b68b2724b6b6008ca1aab421f083a51cfde1d6192bf3c6a12addea",
+      "sf3_october_address": "0x8002AAA4",
+      "sf3_october_sha256": "ba9235798188f0fb5386aa70565c01c4123968dadae03b6e2f098133ea9e9d56",
+      "sf3_demo_ntsc_address": "0x8002B094",
+      "sf3_demo_ntsc_sha256": "a3ae7a83b793fee4e47909180871ae33a03c472e41ced932ffdaddb6f9237904",
+      "sf3_demo_pal_s_address": "0x8002A638",
+      "sf3_demo_pal_s_sha256": "c2ec0ed27411a373ec48ac8430dc29b218b83ebd0267b54191167edfb4740aae",
+      "sf2_prototype_address": "0x80029A70",
+      "sf2_prototype_size": 68,
+      "sf2_prototype_sha256": "72291cac64a358f3b61c4bd0ce51fc6456fa92c0b92a753baa9a71b72a25a170",
+      "sf2_january_prototype_address": "0x80029F6C",
+      "sf2_january_prototype_size": 68,
+      "sf2_january_prototype_sha256": "0237f06149f00b0842492b42d35a0491dc9b14c90c77ac95bceddf040775cb67",
+      "source_provenance": "ONLYnew27linepublicSF2helpers269ab3/blob6e5e3ee636ee4b02b236e108de3e95de2b8b2ae6+requiredheaderd32c3502API/Gitauthenticated. No privateSysInit712source read/search.Independent5actualrole-and-bodyproofs; debug12/clock52alsoBOTHwholeSDKoriginals.FirstnaturalCDKdebug12/PSXclock52-reloc68/G8; dont-force-G0onlySDAmodules.19completeCchecks23.2499711s. Threelegitimatewholefilesfornoncontiguousentries/mixedprofiles, notcherry-pickeddefinitions. Noasm/constraints/ABI-narrowing/barriers/filler/policychanges. All232oldrows/C/prototypesunchanged.",
+      "source_adaptations": "SF3exactly133iterations vs pinnedSF2native/January132/disc4131.Bothwholeoriginal68BintervalsREFERENCEONLY/notunchangedequivalence.ExistingcanonicalgDispatchFunctionsfunction-pointerarrayreusedunchanged;convert eachcarrier throughuintptr_t to observedcodeword20view.",
+      "behavior_notes": "Exactly133mandatorypointerloads/word20reads; clearFULLwordONLY==1.Preserveallothervalues/noNULLguard. Minimum24BaccessviewONLY,notfullstub/header/allocation/tablecapacity/handlerimplementation.",
+      "entry_evidence": {
+        "unique_complete68_all_five_with_fixed_bound133": true,
+        "canonical_owner": "SysPostMessage.gDispatchFunctions independently identical all5",
+        "varied_only_observed_lui_addiu_addresses": [
+          8,
+          12
+        ],
+        "original_iterations": {
+          "disc4": 131,
+          "january": 132,
+          "sf2_actual": 132
+        },
+        "fixed_all_other_register_scalar_branch_words": true
+      }
+    },
+    {
       "name": "EGSDisplayPointSourceOn",
       "address": "0x800179E0",
       "size": 88,

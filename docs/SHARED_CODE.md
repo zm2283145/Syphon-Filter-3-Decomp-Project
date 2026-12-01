@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **232 exact C functions, 24,772 code bytes**:
-21 source adaptations from SF1, 143 from SF2, and 68 independently reconstructed
+The SF3 retail build now has **235 exact C functions, 24,904 code bytes**:
+21 source adaptations from SF1, 146 from SF2, and 68 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -745,8 +745,44 @@ This does not establish a runtime overlay load address or add caller C credit.
 | `SysChangeLevel` (adapted) | `0x8002A338` (436B) | `0x8002A054` (368-byte reference) | `0x8002ACBC` | 452 |
 | `SysPostMessage` | `0x8002AC88` | `0x8002A920` | `0x8002B608` | 796 |
 | `EGSHMDSetAnimationFinishedCallback` | `0x80019840` | `0x80019260` | `0x80019C04` | 12 |
-| **SF2-sourced subtotal** | | | | **18,236** |
-| **Subtotal from sibling C** | | | | **19,688** |
+| `EGSDebugInit` | `0x80025F58` | `0x80025A2C` | `0x800267C0` | 12 |
+| `EGSDeviceCounterInitSystemClock` | `0x800226A0` | `0x800220D8` | `0x80022E44` | 52 |
+| `SYSRelocInit` (adapted) | `0x8002A050` (132 iterations) | `0x80029A70` (131-iteration reference) | `0x8002A9D4` | 68 |
+| **SF2-sourced subtotal** | | | | **18,368** |
+| **Subtotal from sibling C** | | | | **19,820** |
+
+SF2 pin `269ab3c10023aeef35b305ba76f4e102e32da23b` supplies only the newly
+published three-helper source and required minimum views. Three separate
+whole-source modules preserve their noncontiguous entries and mixed natural
+profiles: CDK for debug12, PSX for clock52 and relocation68. All fifteen
+actual SF3 bodies match, as do the four whole original debug/clock bodies.
+The first natural forms need no assembly, constraints or ABI narrowing.
+
+Debug identity comes from a unique 28-byte Debug0/previously matched
+MemInit(801FF000)/Debug0 call bracket, not a tiny setter or guessed adjacency.
+The following stage-mask instruction uses different registers and is not
+part of an unchanged 32-byte claim. In August, debug271CC is not immediately
+before the canonical FileSearchCD272C0. Both original maps independently
+name the byte as `gDebugFlag`, two bytes after `listCount`. The aligned
+three-byte external view writes only byte2; the already canonical 16-bit
+counter occupies bytes0/1. This is adjacent non-overlapping access, not
+new storage or a claim that the original variables shared a structure.
+
+Clock initialization clears two separate words and one byte, then passes
+the actual callback code address to the genuine VSyncCallback target.
+The original callback/list/progress names are independently mapped. The
+unnamed first word is not automatically part of the preceding gSystemClock,
+nor evidence of a 64-bit timer, shared allocation or time units. Callback
+implementation, formal ABI and runtime-image ownership remain uncredited.
+
+Relocation initialization reuses the already canonical `gDispatchFunctions`
+owner without changing its declaration. SF3 processes exactly **133**
+mandatory pointers and clears each observed word20 only when it equals1.
+The source's 132 and disc4 original's 131 are genuine differences: both
+original 68-byte relocation intervals are reference-only, not whole-C
+equivalents. A minimum 24-byte access view does not establish a complete
+stub/header type, table capacity or handler C. No private initializer
+drafts were read or promoted.
 
 Corrected SF2 pin `0bb503f541f079d87cd8abb33b51e7ae69af1e96` supplies the
 animation-finished callback setter. Its first natural CDK/G8/dont-force-G0
@@ -1252,7 +1288,7 @@ the SF3 code returns the matching node address.
 | `EGSDisplayHMDSortOffset` | `0x800191F0` | `0x80019B94` | 112 |
 | `EGSDisplayPointSourceOff` | `0x8001757C` | `0x80017A38` | 72 |
 | **SF3 map-guided/native subtotal** | | | **5,084** |
-| **Grand total** | | | **24,772** |
+| **Grand total** | | | **24,904** |
 
 The **own reconstruction** HMD sort-offset helper independently matches
 all five actual SF3 bodies and the complete 112-byte disc4 original with
@@ -1597,7 +1633,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 232 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 235 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -1632,7 +1668,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 24,772 exact bytes, 24,720 lie in the main code scope
+module ownership. Of the 24,904 exact bytes, 24,852 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

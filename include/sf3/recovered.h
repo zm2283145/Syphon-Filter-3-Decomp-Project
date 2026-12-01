@@ -56,6 +56,17 @@ void iTextGetWindowOffsets(const uint8_t *window, uint16_t *x,
 int32_t GTEMath_VectorNormal(const uint32_t *input, uint32_t *output);
 int32_t EGSMathFIXMul(int32_t left, int32_t right);
 uint32_t EGSMemAvail(void);
+typedef struct SfDebugFlagView {
+    uint8_t unknown_00[2], flag_02;
+} SfDebugFlagView;
+uint32_t EGSDebugInit(uint32_t value);
+extern SfDebugFlagView sf3_debug_flags;
+uint32_t EGSDeviceCounterInitSystemClock(void);
+extern uint32_t sf3_clock_counter_word;
+extern SfAddress gCounterCallbackList;
+extern uint8_t gIsCounterCallbackCodeInProgress;
+extern uint8_t sf3_clock_callback_entry[];
+SfAddress VSyncCallback(SfAddress callback);
 void EGSMemInit(SfAddress top);
 void EGSMemRegisterVariableOverlayEnd(SfAddress end);
 SfAddress EGSMemMalloc(int32_t request);
@@ -580,6 +591,11 @@ extern SfSystemDispatchView sysTable[];
 extern uint8_t *gameObjectsInfo;
 extern SfAddress *gGobjArray;
 extern SfSystemMessageObjectDispatch gDispatchFunctions[];
+typedef struct SfDispatchWord20View {
+    uint8_t unknown_00[20];
+    uint32_t word_14;
+} SfDispatchWord20View;
+void SYSRelocInit(void);
 void SysCopyMsgQueue(uint8_t *input, uint8_t *output);
 extern uint8_t gInEOLState;
 void EGSMiscMemcpy(void *destination, const void *source, uint32_t words);
