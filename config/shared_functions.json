@@ -52,6 +52,262 @@
   },
   "functions": [
     {
+      "name": "FindFreeCallback",
+      "address": "0x80021B20",
+      "size": 136,
+      "source_path": "src/recovered/counter_find_free.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "target_sha256": "7de506a3d05a1bd6aa2cd96d4850f22372575272c5bb1f347f8e2b43446083de",
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "sf3_callbacks_initialized": "0x80121AD0",
+        "gCallbackArray": "0x8012646C"
+      },
+      "source_project": "sf2",
+      "source_commit": "bff5b8298a299941f26a24498ebea029bc80f0cf",
+      "source_file": "src/recovered/device_counter_callback.c",
+      "sf2_source_git_blob": "6a468149baf1d324f0eb6f1136f26bac4d2f5d4b",
+      "sf2_required_header_git_blob": "091c6ce0646d109bdbab20ab646c2f5032cc5fb9",
+      "sf2_retail_address": "0x8002137C",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "sf3_callbacks_initialized": "0x80123C44",
+          "gCallbackArray": "0x80128610"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "sf3_callbacks_initialized": "0x80121BF0",
+          "gCallbackArray": "0x80126594"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "sf3_callbacks_initialized": "0x801225B4",
+          "gCallbackArray": "0x80126F8C"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "sf3_callbacks_initialized": "0x80120438",
+          "gCallbackArray": "0x80124DD4"
+        }
+      },
+      "prototype_c_verified": true,
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "sf3_august_address": "0x80021E7C",
+      "sf3_august_sha256": "c322a741f051fda53cee45b5f1abd1a05b28d62456cb5d82dcf607bd1d5af09c",
+      "sf3_october_address": "0x80021B58",
+      "sf3_october_sha256": "103915439e22d8f1053259947b067ad1b514caba001dc764f648d405489b78b6",
+      "sf3_demo_ntsc_address": "0x80021788",
+      "sf3_demo_ntsc_sha256": "90d2e56dc9227fef952be12994d2035df533d5b7af7358fe8bc7f3773c6f29d6",
+      "sf3_demo_pal_s_address": "0x800214BC",
+      "sf3_demo_pal_s_sha256": "dfd58ae15a5e3998b2c166ef26447848428941eadd3d8e748602b641d3795b62",
+      "sf2_prototype_address": "0x800209D4",
+      "sf2_prototype_size": 136,
+      "sf2_prototype_sha256": "d331d96e78a8b1614f44419d47051fe7921bf1e1a415613a868a7a15079a46ac",
+      "sf2_january_prototype_address": "0x80020CD8",
+      "sf2_january_prototype_size": 136,
+      "sf2_january_prototype_sha256": "40162cac4e91351a7eb440bd01288e1eadefeb60c36479d9c995d3524c30fd65",
+      "source_provenance": "ONLYnewpublicbff5b829 source6a468149baf1d324f0eb6f1136f26bac4d2f5d4b+requiredheader091c6ce0646d109bdbab20ab646c2f5032cc5fb9 API/Gitauthread.BOTHfunctions imported, split into2wholemodules solelybecause truecodeentriesareNONcontiguous; no linkerpadding/cherry-picked fragments.Unchangedexceptinclude+SF3initbyte name. FIRSTnaturalexistingPSX/G8/dont-force-G0 wholeall5actual+bothnamedoriginals/14CchecksEXACT11.6989318s. Noasm/constraints/volatile/barriers/ABIforcing/newflags/policychanges; FindFreeFile constraint NOTcopied. PrivateUnset/ModulusNOTread/imported/searched. All242oldrows/C/APIs unchanged.",
+      "entry_evidence": {
+        "whole_function_shape_all_five": true,
+        "direct_setter_jal_identifies_helper": true,
+        "closed_internal_j_offsets": [
+          128
+        ],
+        "original_static_owner": "gCallbackArray independently named in BOTH maps",
+        "independent_owners": {
+          "retail": {
+            "initialized_byte": "0x80121AD0",
+            "callback_array": "0x8012646C",
+            "canonical_head": "0x8012226C",
+            "canonical_progress_byte": "0x80122270",
+            "initializer_is_progress_byte": false,
+            "marker": "0xCACACACA at+4/five visited stride16 slots descending4..0, ascending scan",
+            "limits": "Incompleteouterarray/min16returnedslot; NOcapacity/allocation/callbacksignature/clockunits/ServiceCallbacksC claim"
+          },
+          "august": {
+            "initialized_byte": "0x80123C44",
+            "callback_array": "0x80128610",
+            "canonical_head": "0x80124400",
+            "canonical_progress_byte": "0x80124404",
+            "initializer_is_progress_byte": false,
+            "marker": "0xCACACACA at+4/five visited stride16 slots descending4..0, ascending scan",
+            "limits": "Incompleteouterarray/min16returnedslot; NOcapacity/allocation/callbacksignature/clockunits/ServiceCallbacksC claim"
+          },
+          "october": {
+            "initialized_byte": "0x80121BF0",
+            "callback_array": "0x80126594",
+            "canonical_head": "0x80122394",
+            "canonical_progress_byte": "0x80122398",
+            "initializer_is_progress_byte": false,
+            "marker": "0xCACACACA at+4/five visited stride16 slots descending4..0, ascending scan",
+            "limits": "Incompleteouterarray/min16returnedslot; NOcapacity/allocation/callbacksignature/clockunits/ServiceCallbacksC claim"
+          },
+          "demo_ntsc": {
+            "initialized_byte": "0x801225B4",
+            "callback_array": "0x80126F8C",
+            "canonical_head": "0x80122D7C",
+            "canonical_progress_byte": "0x80122D80",
+            "initializer_is_progress_byte": false,
+            "marker": "0xCACACACA at+4/five visited stride16 slots descending4..0, ascending scan",
+            "limits": "Incompleteouterarray/min16returnedslot; NOcapacity/allocation/callbacksignature/clockunits/ServiceCallbacksC claim"
+          },
+          "demo_pal_s": {
+            "initialized_byte": "0x80120438",
+            "callback_array": "0x80124DD4",
+            "canonical_head": "0x80120BD4",
+            "canonical_progress_byte": "0x80120BD8",
+            "initializer_is_progress_byte": false,
+            "marker": "0xCACACACA at+4/five visited stride16 slots descending4..0, ascending scan",
+            "limits": "Incompleteouterarray/min16returnedslot; NOcapacity/allocation/callbacksignature/clockunits/ServiceCallbacksC claim"
+          }
+        },
+        "existing_canonical_owner": "Clock52 head/progress links reused exactly all5",
+        "initialization_name_limit": "sf3_callbacks_initialized is authored from actual byte read/write role, NOToriginal symbol claim and NOTcallback-code progress byte",
+        "slot_minimum_bytes": 16,
+        "slot_stride_bytes": 16,
+        "visited_slots": 5,
+        "allocation_or_original_pool_capacity_claimed": false,
+        "callback_signature_or_clock_units_claimed": false
+      },
+      "behavior_notes": "When rawinitbyte==0 ONLY: set1 first, mark word+4 in visitedslots descending4..0 with CACA repeated32bit. Scanascending0..4, clear ONLYfirst markerword and returnFULLslotbase, else0. No otherslotwords initialized or clamped. Incompleteouterarray/min16slot access, notoriginaltablecapacity/allocation or callbackABI."
+    },
+    {
+      "name": "EGSDeviceCounterSetPeriodicCallback",
+      "address": "0x80022E78",
+      "size": 168,
+      "source_path": "src/recovered/counter_set_periodic.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "target_sha256": "cc18e59bf0d799241445c315a47862fee0f8433d600bc4c54d7ab001eb661e64",
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gCounterCallbackList": "0x8012226C",
+        "gIsCounterCallbackCodeInProgress": "0x80122270",
+        "FindFreeCallback": "0x80021B20"
+      },
+      "source_project": "sf2",
+      "source_commit": "bff5b8298a299941f26a24498ebea029bc80f0cf",
+      "source_file": "src/recovered/device_counter_callback.c",
+      "sf2_source_git_blob": "6a468149baf1d324f0eb6f1136f26bac4d2f5d4b",
+      "sf2_required_header_git_blob": "091c6ce0646d109bdbab20ab646c2f5032cc5fb9",
+      "sf2_retail_address": "0x800226D4",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "gCounterCallbackList": "0x80124400",
+          "gIsCounterCallbackCodeInProgress": "0x80124404",
+          "FindFreeCallback": "0x80021E7C"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "gCounterCallbackList": "0x80122394",
+          "gIsCounterCallbackCodeInProgress": "0x80122398",
+          "FindFreeCallback": "0x80021B58"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "gCounterCallbackList": "0x80122D7C",
+          "gIsCounterCallbackCodeInProgress": "0x80122D80",
+          "FindFreeCallback": "0x80021788"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "gCounterCallbackList": "0x80120BD4",
+          "gIsCounterCallbackCodeInProgress": "0x80120BD8",
+          "FindFreeCallback": "0x800214BC"
+        }
+      },
+      "prototype_c_verified": true,
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "sf3_august_address": "0x80023610",
+      "sf3_august_sha256": "d0e825f0777babfff36e2ef4897501e8682d8f7130a22ff5f971a6c0b4ab6718",
+      "sf3_october_address": "0x80022ECC",
+      "sf3_october_sha256": "65d600ae3efe36bb848c05f2aa63a18d137fcc4378b889b4e2fb672ba30ee1e5",
+      "sf3_demo_ntsc_address": "0x80022F00",
+      "sf3_demo_ntsc_sha256": "69c96685b770fdec017d4bac71fb509d3987ec9f53345d660d3ac9c2268151c1",
+      "sf3_demo_pal_s_address": "0x80022830",
+      "sf3_demo_pal_s_sha256": "b17e139ea5fe12a28dc2c3ce8314fd634f3faa8ae9072b5937128d09f492f928",
+      "sf2_prototype_address": "0x8002210C",
+      "sf2_prototype_size": 168,
+      "sf2_prototype_sha256": "5a09b4fd6064b083be41c36c6f38e55450a61dc93dabc5d6d3607aac904f6027",
+      "sf2_january_prototype_address": "0x8002241C",
+      "sf2_january_prototype_size": 168,
+      "sf2_january_prototype_sha256": "75bbe8fb59566061c1bc22e5a97ff221eb2dbcfd78dc9106f38091668f7b1ac5",
+      "source_provenance": "ONLYnewpublicbff5b829 source6a468149baf1d324f0eb6f1136f26bac4d2f5d4b+requiredheader091c6ce0646d109bdbab20ab646c2f5032cc5fb9 API/Gitauthread.BOTHfunctions imported, split into2wholemodules solelybecause truecodeentriesareNONcontiguous; no linkerpadding/cherry-picked fragments.Unchangedexceptinclude+SF3initbyte name. FIRSTnaturalexistingPSX/G8/dont-force-G0 wholeall5actual+bothnamedoriginals/14CchecksEXACT11.6989318s. Noasm/constraints/volatile/barriers/ABIforcing/newflags/policychanges; FindFreeFile constraint NOTcopied. PrivateUnset/ModulusNOTread/imported/searched. All242oldrows/C/APIs unchanged.",
+      "entry_evidence": {
+        "whole_function_shape_all_five": true,
+        "direct_setter_jal_identifies_helper": true,
+        "closed_internal_j_offsets": [
+          136,
+          136
+        ],
+        "original_static_owner": "gCallbackArray independently named in BOTH maps",
+        "independent_owners": {
+          "retail": {
+            "initialized_byte": "0x80121AD0",
+            "callback_array": "0x8012646C",
+            "canonical_head": "0x8012226C",
+            "canonical_progress_byte": "0x80122270",
+            "initializer_is_progress_byte": false,
+            "marker": "0xCACACACA at+4/five visited stride16 slots descending4..0, ascending scan",
+            "limits": "Incompleteouterarray/min16returnedslot; NOcapacity/allocation/callbacksignature/clockunits/ServiceCallbacksC claim"
+          },
+          "august": {
+            "initialized_byte": "0x80123C44",
+            "callback_array": "0x80128610",
+            "canonical_head": "0x80124400",
+            "canonical_progress_byte": "0x80124404",
+            "initializer_is_progress_byte": false,
+            "marker": "0xCACACACA at+4/five visited stride16 slots descending4..0, ascending scan",
+            "limits": "Incompleteouterarray/min16returnedslot; NOcapacity/allocation/callbacksignature/clockunits/ServiceCallbacksC claim"
+          },
+          "october": {
+            "initialized_byte": "0x80121BF0",
+            "callback_array": "0x80126594",
+            "canonical_head": "0x80122394",
+            "canonical_progress_byte": "0x80122398",
+            "initializer_is_progress_byte": false,
+            "marker": "0xCACACACA at+4/five visited stride16 slots descending4..0, ascending scan",
+            "limits": "Incompleteouterarray/min16returnedslot; NOcapacity/allocation/callbacksignature/clockunits/ServiceCallbacksC claim"
+          },
+          "demo_ntsc": {
+            "initialized_byte": "0x801225B4",
+            "callback_array": "0x80126F8C",
+            "canonical_head": "0x80122D7C",
+            "canonical_progress_byte": "0x80122D80",
+            "initializer_is_progress_byte": false,
+            "marker": "0xCACACACA at+4/five visited stride16 slots descending4..0, ascending scan",
+            "limits": "Incompleteouterarray/min16returnedslot; NOcapacity/allocation/callbacksignature/clockunits/ServiceCallbacksC claim"
+          },
+          "demo_pal_s": {
+            "initialized_byte": "0x80120438",
+            "callback_array": "0x80124DD4",
+            "canonical_head": "0x80120BD4",
+            "canonical_progress_byte": "0x80120BD8",
+            "initializer_is_progress_byte": false,
+            "marker": "0xCACACACA at+4/five visited stride16 slots descending4..0, ascending scan",
+            "limits": "Incompleteouterarray/min16returnedslot; NOcapacity/allocation/callbacksignature/clockunits/ServiceCallbacksC claim"
+          }
+        },
+        "existing_canonical_owner": "Clock52 head/progress links reused exactly all5",
+        "initialization_name_limit": "sf3_callbacks_initialized is authored from actual byte read/write role, NOToriginal symbol claim and NOTcallback-code progress byte",
+        "slot_minimum_bytes": 16,
+        "slot_stride_bytes": 16,
+        "visited_slots": 5,
+        "allocation_or_original_pool_capacity_claimed": false,
+        "callback_signature_or_clock_units_claimed": false
+      },
+      "behavior_notes": "SaveRAWprogressbyte BEFOREargzero tests. FULLcallback0 OR FULLvalue0 ->1/outputunchanged/no flagwrite. Setflag1 then realFindFreeCallback; slot0orFFFFFFFF restoresrawflag/returns3. Fullcallback/value/value stores at0/4/8; publishnewHEAD BEFORE next+12=oldHEAD and mandatory*output=FULLnode; restoreRAWbyte/return0. No NULLoutputguard, units,boolean normalization, callback functiontype or runtime invocation claim."
+    },
+    {
       "name": "EGSDeviceGraphicsSetColorMode",
       "address": "0x80021F24",
       "size": 44,

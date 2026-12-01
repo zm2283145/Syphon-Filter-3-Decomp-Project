@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **242 exact C functions, 25,216 code bytes**:
-24 source adaptations from SF1, 148 from SF2, and 70 independently reconstructed
+The SF3 retail build now has **244 exact C functions, 25,520 code bytes**:
+24 source adaptations from SF1, 150 from SF2, and 70 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -802,8 +802,37 @@ This does not establish a runtime overlay load address or add caller C credit.
 | `SYSRelocInit` (adapted) | `0x8002A050` (132 iterations) | `0x80029A70` (131-iteration reference) | `0x8002A9D4` | 68 |
 | `EGSDeviceGraphicsGetDrawingEnvironment` | `0x80022814` | `0x8002224C` | `0x80022FB8` | 20 |
 | `EGSDeviceCdInit` | `0x80022828` | `0x80022260` | `0x80022FCC` | 48 |
-| **SF2-sourced subtotal** | | | | **18,436** |
-| **Subtotal from sibling C** | | | | **20,076** |
+| `FindFreeCallback` | `0x8002137C` | `0x800209D4` | `0x80021B20` | 136 |
+| `EGSDeviceCounterSetPeriodicCallback` | `0x800226D4` | `0x8002210C` | `0x80022E78` | 168 |
+| **SF2-sourced subtotal** | | | | **18,740** |
+| **Subtotal from sibling C** | | | | **20,380** |
+
+SF2 pin `bff5b8298a299941f26a24498ebea029bc80f0cf` supplies only the two
+published callback functions and required header delta. Both complete C
+bodies independently match all five actual SF3 images and both whole
+named originals under the existing PSX/G8/true-SDA profile. Separate source
+files reflect their genuinely noncontiguous entries; both functions are
+imported, without padding or cherry-picked fragments. The peer's private
+Unset and Modulus variants were neither searched nor imported.
+
+FindFreeCallback uses a separate initialization byte (`0x80121AD0` in retail),
+not the canonical clock progress byte. It sets an initially zero byte to1
+before marking word+4 of five stride16 slots in descending4..0 order,
+then scans ascending and clears only the first matching `0xCACACACA`
+marker. It returns that full slot base or0. Both original maps independently
+name `gCallbackArray`; the actual setter's genuine JAL corroborates the
+helper. The incomplete outer array and minimum16-byte returned-slot
+accesses claim neither an original pool capacity nor an allocation.
+
+The setter reuses the already canonical clock head/progress owners. It
+saves the raw progress byte before testing full callback/value words.
+Either zero input returns1 without changing the output. Otherwise it sets
+the flag to1 and calls the genuine helper; a zero or `0xffffffff` slot
+restores the raw byte and returns3. Success writes full callback/value/value
+words, publishes the **new head before** linking the old head at node+12,
+stores the full node address through a mandatory output and restores the
+raw byte before returning0. No null-output guard, boolean normalization,
+clock unit, callback signature or callback-runtime guarantee is introduced.
 
 SF2 pin `5cea41a352b18e7cb2765a2bda98b89adb83726d` supplies the two new
 device wrappers. The first natural default CDK/G8/default-G0 whole module
@@ -1367,7 +1396,7 @@ the SF3 code returns the matching node address.
 | `EGSDeviceGraphicsGetColorMode` | `0x80020E04` | `0x80021F50` | 20 |
 | `EGSDeviceGraphicsSetResolution` | `0x80020E18` | `0x80021F64` | 36 |
 | **SF3 map-guided/native subtotal** | | | **5,140** |
-| **Grand total** | | | **25,216** |
+| **Grand total** | | | **25,520** |
 
 The **own reconstruction** HMD sort-offset helper independently matches
 all five actual SF3 bodies and the complete 112-byte disc4 original with
@@ -1712,7 +1741,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 242 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 244 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -1747,7 +1776,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 25,216 exact bytes, 25,164 lie in the main code scope
+module ownership. Of the 25,520 exact bytes, 25,468 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
