@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **62 exact shared functions, 4,980 code bytes**:
-nine source adaptations from SF1, twenty-two from SF2, and thirty-one new C reconstructions
+The SF3 retail build now has **65 exact shared functions, 5,164 code bytes**:
+nine source adaptations from SF1, twenty-five from SF2, and thirty-one new C reconstructions
 guided by the SF2 prototype map. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -53,6 +53,15 @@ Commit `6c09a53e5a1ec18c87314efc2b9ca19d34a1e7d7` supplies
 `iTextAnimateStringOff`. Both complete SF2 retail bodies are identical in SF3.
 Commit `889e0c989e39e9fc466846914d0666a8f8c30fbf` supplies
 `EGSMiscMemset`, whose 68-byte SF2 retail body is identical in SF3.
+Commit `f150de5ff4cb62f366c220c849da78d024729601` supplies the source
+for `EGSDisplayBuildPoly3F`, `EGSDisplayBuildPoly3G`, and
+`EGSDisplayBuildLineG`. None of those SF2 retail bodies is byte-identical
+to SF3: each SF3 routine additionally clears the packet's first word.
+The line builder also has a different final store order. The adapted C
+rebuilds all three complete SF3 bodies exactly, and each body has one aligned
+hit in each of the five supplied SF3 executables. The prototype addresses
+below refer to the fingerprinted SF2 `disc4` map used by this manifest,
+not the January map used by SF2's packet reconstruction.
 
 | Name | SF2 retail | SF2 mapped prototype | SF3 retail | Exact bytes |
 | --- | --- | --- | --- | ---: |
@@ -78,8 +87,11 @@ Commit `889e0c989e39e9fc466846914d0666a8f8c30fbf` supplies
 | `iGameCameraScriptedCamCollapsePathToSinglePoint` | `0x800384C0` | `0x80037FF0` | `0x80039308` | 76 |
 | `iTextAnimateStringOff` | `0x800A8444` | `0x800A31FC` | `0x800AB078` | 116 |
 | `EGSMiscMemset` | `0x80025E40` | `0x80025914` | `0x800266A8` | 68 |
-| **SF2-sourced subtotal** | | | | **1,540** |
-| **Subtotal from sibling C** | | | | **2,192** |
+| `EGSDisplayBuildPoly3F` (adapted) | `0x80012920` | `0x800128A8` | `0x80012A10` | 56 |
+| `EGSDisplayBuildPoly3G` (adapted) | `0x800129A0` | `0x80012928` | `0x80012A98` | 72 |
+| `EGSDisplayBuildLineG` (adapted) | `0x80012C4C` | `0x80012BD4` | `0x80012D54` | 56 |
+| **SF2-sourced subtotal** | | | | **1,724** |
+| **Subtotal from sibling C** | | | | **2,376** |
 
 The SF2 prototype map names thirty-one further routines whose complete instruction
 sequences match in all five supplied SF3 builds. Their C was
@@ -120,7 +132,7 @@ the SF3 code returns the matching node address.
 | `a_prim` | `0x80012F80` | `0x80013114` | 64 |
 | `AddPrim` | `0x800EDD78` | `0x800F6F20` | 60 |
 | `EGSGeometry_GetFuzzyDistancePoint2Point` | `0x80027074` | `0x80027D88` | 148 |
-| **Grand total** | | | **4,980** |
+| **Grand total** | | | **5,164** |
 
 The collision-center C marks one read of the output Y word volatile to retain
 the reload present in retail MIPS. This models an observed access; it does not
@@ -128,7 +140,7 @@ establish that the original field or pointer was declared volatile.
 
 `config/shared_functions.json` records the full SF3 retail fingerprints and
 corresponding addresses in the August prototype, October review prototype,
-and both demos. All sixty-two code spans have identical bytes in those five SF3
+and both demos. All sixty-five code spans have identical bytes in those five SF3
 executables. The addresses differ by build and should never be mixed.
 The three movement routines copy four-word blocks and update observed fields
 through byte offset `0x7c`. These accesses bound the current structure view;
@@ -166,7 +178,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk`, maspsx, and GNU MIPS
-binutils to the sixty-two exact SF3 retail function bodies. `SpriteSetMultiXY`
+binutils to the sixty-five exact SF3 retail function bodies. `SpriteSetMultiXY`
 requires the pinned `gcc-2.7.2-psx` variant and `--expand-div`; these settings
 are recorded per function. Reproduce locally with
 the supplied retail executable:
@@ -186,10 +198,14 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 4,980 exact bytes, 4,928 lie in the main code scope
+module ownership. Of the 5,164 exact bytes, 5,112 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
 `EGSMiscMemset` differs from SF1 retail: SF3 and SF2 repeat the supplied
 byte value across complete words, while SF1 retail writes `0xFFFFFFFF`.
 The SF2 matching C reproduces all 68 SF3 retail bytes and is included above.
+
+The three adapted packet builders retain SF2's volatile accesses and register
+bindings to reproduce the observed instruction order. These are matching
+constraints, not evidence that the original source used those declarations.
