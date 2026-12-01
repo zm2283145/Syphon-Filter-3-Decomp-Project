@@ -46,6 +46,12 @@ int32_t NPCPathDeltaToAction(uint32_t unused, const uint8_t *object,
                              const uint32_t *target, uint32_t *output);
 void iMovementGobjUpdateMovement(uint8_t *object, uint8_t translate,
                                   uint8_t rotate);
+int32_t EGSDisplayDeleteMovie(uint8_t *movie);
+int32_t EGSDisplayFogOn(uint8_t *display);
+void EGSDisplayPointSourceInit(uint8_t *light);
+void EGSDisplayPointSourceParams(uint8_t *light, int16_t scale, uint32_t color);
+void EGSDisplayFlashlightParams(uint32_t *light, uint32_t red,
+                                uint32_t green, uint32_t blue);
 
 typedef struct SfOffset4 {
     uint32_t word[4];

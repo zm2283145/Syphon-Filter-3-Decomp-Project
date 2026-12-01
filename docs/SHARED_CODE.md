@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **74 exact shared functions, 5,944 code bytes**:
-nine source adaptations from SF1, thirty-one from SF2, and thirty-four new C reconstructions
+The SF3 retail build now has **79 exact shared functions, 6,032 code bytes**:
+fourteen source adaptations from SF1, thirty-one from SF2, and thirty-four new C reconstructions
 guided by the SF2 prototype map. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -16,6 +16,20 @@ SF1 retail; SF2 map evidence is not claimed for that routine.
 The local prototype map and executable fingerprints are recorded in the
 shared-function manifest.
 
+Five later SF1 leads from its `reconstruction_batch25` research supply
+`EGSDisplayDeleteMovie`, `EGSDisplayFogOn`, `EGSDisplayPointSourceInit`,
+`EGSDisplayPointSourceParams`, and `EGSDisplayFlashlightParams`.
+That research traces the algorithms to pinned upstream commit
+`fd6cfe6512b384fba66d58790814fc4b544c28cb`; it is source attribution,
+not a claim that the upstream commit itself certified SF3 matching.
+Their complete named SF2 prototype intervals independently match SF3 retail,
+and the adapted C reproduces all 88 bytes.
+The 16-byte flashlight-parameter sequence also occurs inside the already
+matched `EGSDisplayBuildLineF` at `0x80012DAC`. That interior suffix is not
+counted again. The selected entry at `0x80017AE8` follows the mapped flashlight
+init/frame sequence and has direct retail callers at `0x80014C60` and
+`0x800479FC`.
+
 | Name | SF1 retail | SF2 mapped prototype | SF3 retail | Exact bytes |
 | --- | --- | --- | --- | ---: |
 | `EGSAnimGetBox` | `0x800D8E60` | `0x80017E4C` | `0x80018284` | 80 |
@@ -27,7 +41,12 @@ shared-function manifest.
 | `CobjAddCollisionBoxGobj` | `0x80073D88` | `0x800929EC` | `0x80099DC4` | 80 |
 | `CobjRemoveCollisionBoxGobj` | `0x80073DD8` | `0x80092A3C` | `0x80099E14` | 32 |
 | `SpriteSetMultiXY` | `0x800398A8` | `0x80054394` | `0x80057E04` | 120 |
-| **SF1-sourced subtotal** | | | | **652** |
+| `EGSDisplayDeleteMovie` | `0x800C7A8C` | `0x8001271C` | `0x8001281C` | 24 |
+| `EGSDisplayFogOn` | `0x800CB570` | `0x80015C50` | `0x80016110` | 16 |
+| `EGSDisplayPointSourceInit` | `0x800CD608` | `0x800174FC` | `0x800179B8` | 20 |
+| `EGSDisplayPointSourceParams` | `0x800CD624` | `0x80017518` | `0x800179D4` | 12 |
+| `EGSDisplayFlashlightParams` | `0x800CD724` | `0x8001762C` | `0x80017AE8` | 16 |
+| **SF1-sourced subtotal** | | | | **740** |
 
 The later [SF2 decomp](https://github.com/zm2283145/Syphon-Filter-2-Decomp-Project)
 at commit `d377b6e7d5f9dccf1d8b7ed3ddf393fc252d6b50` has seventeen exact
@@ -106,7 +125,7 @@ all five SF3 builds, and the transferred C reproduces those SF3 bytes.
 | `NPCPathDeltaToAction` | `0x8007C30C` | `0x80078964` | `0x8007E8B8` | 76 |
 | `iMovementGobjUpdateMovement` | `0x8006852C` | `0x80065CA0` | `0x8006A98C` | 132 |
 | **SF2-sourced subtotal** | | | | **2,256** |
-| **Subtotal from sibling C** | | | | **2,908** |
+| **Subtotal from sibling C** | | | | **2,996** |
 
 The SF2 prototype map names thirty-four further routines. Thirty-one have
 complete instruction sequences shared with all five supplied SF3 builds;
@@ -153,7 +172,7 @@ the SF3 code returns the matching node address.
 | `EGSDisplayBuildLineF` | `0x80012C08` | `0x80012D8C` | 48 |
 | `EGSDisplayBuildTile1` | `0x80012C34` | `0x80012DBC` | 44 |
 | `iTextGetWindowOffsets` | `0x800A1874` | `0x800A96CC` | 156 |
-| **Grand total** | | | **5,944** |
+| **Grand total** | | | **6,032** |
 
 The collision-center C marks one read of the output Y word volatile to retain
 the reload present in retail MIPS. This models an observed access; it does not
@@ -161,10 +180,12 @@ establish that the original field or pointer was declared volatile.
 
 `config/shared_functions.json` records the full SF3 retail fingerprints and
 corresponding addresses in the August prototype, October review prototype,
-and both demos. Seventy-three code spans have identical bytes in those five SF3
-executables; `iTextGetWindowOffsets` has no full exact PAL-S demo hit, recorded
-as a null address rather than an inferred match. The addresses differ by build
-and should never be mixed.
+and both demos. Seventy-seven code spans have identical bytes in those five SF3
+executables. `iTextGetWindowOffsets` has no full exact PAL-S demo hit.
+`EGSDisplayDeleteMovie` has an exact NTSC demo hit but no full exact hit in the
+August prototype, October prototype, or PAL-S demo. These absent matches are
+recorded as null addresses rather than inferred matches. The addresses differ
+by build and should never be mixed.
 The three movement routines copy four-word blocks and update observed fields
 through byte offset `0x7c`. These accesses bound the current structure view;
 they do not establish the original type or every field meaning.
@@ -201,7 +222,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk`, maspsx, and GNU MIPS
-binutils to the seventy-four exact SF3 retail function bodies. `SpriteSetMultiXY`
+binutils to the seventy-nine exact SF3 retail function bodies. `SpriteSetMultiXY`
 requires the pinned `gcc-2.7.2-psx` variant and `--expand-div`; these settings
 are recorded per function. Reproduce locally with
 the supplied retail executable:
@@ -221,7 +242,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 5,944 exact bytes, 5,892 lie in the main code scope
+module ownership. Of the 6,032 exact bytes, 5,980 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
