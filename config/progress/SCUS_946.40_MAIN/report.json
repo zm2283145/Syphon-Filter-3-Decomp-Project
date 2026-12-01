@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 1.0483859,
+    "fuzzy_match_percent": 1.0724777,
     "total_code": "1029392",
-    "matched_code": "10792",
-    "matched_code_percent": 1.0483859,
+    "matched_code": "11040",
+    "matched_code_percent": 1.0724777,
     "matched_data_percent": 100.0,
     "total_functions": 1935,
-    "matched_functions": 130,
-    "matched_functions_percent": 6.7183466,
+    "matched_functions": 131,
+    "matched_functions_percent": 6.7700257,
     "complete_data_percent": 100.0,
-    "total_units": 222
+    "total_units": 224
   },
   "units": [
     {
@@ -6930,16 +6930,16 @@
     {
       "name": "core/unrecovered_80051914",
       "measures": {
-        "total_code": "4996",
+        "total_code": "2012",
         "matched_data_percent": 100.0,
-        "total_functions": 12,
+        "total_functions": 4,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "4996",
+          "size": "2012",
           "metadata": {}
         }
       ],
@@ -6967,54 +6967,107 @@
           "size": "416",
           "metadata": {},
           "address": "1596"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md"
+      }
+    },
+    {
+      "name": "core/iJoystickGobjShouldAllowTurning",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "248",
+        "matched_code": "248",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_800520F0",
+          "name": ".text",
           "size": "248",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "iJoystickGobjShouldAllowTurning",
+          "size": "248",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "2012"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/joystick_allow_turning.c"
+      }
+    },
+    {
+      "name": "core/unrecovered_800521E8",
+      "measures": {
+        "total_code": "2736",
+        "matched_data_percent": 100.0,
+        "total_functions": 7,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "2736",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_800521E8",
           "size": "192",
           "metadata": {},
-          "address": "2260"
+          "address": "0"
         },
         {
           "name": "sub_800522A8",
           "size": "380",
           "metadata": {},
-          "address": "2452"
+          "address": "192"
         },
         {
           "name": "sub_80052424",
           "size": "488",
           "metadata": {},
-          "address": "2832"
+          "address": "572"
         },
         {
           "name": "sub_8005260C",
           "size": "228",
           "metadata": {},
-          "address": "3320"
+          "address": "1060"
         },
         {
           "name": "sub_800526F0",
           "size": "688",
           "metadata": {},
-          "address": "3548"
+          "address": "1288"
         },
         {
           "name": "sub_800529A0",
           "size": "284",
           "metadata": {},
-          "address": "4236"
+          "address": "1976"
         },
         {
           "name": "sub_80052ABC",
           "size": "476",
           "metadata": {},
-          "address": "4520"
+          "address": "2260"
         }
       ],
       "metadata": {

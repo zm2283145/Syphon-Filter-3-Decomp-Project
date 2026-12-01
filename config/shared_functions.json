@@ -52,6 +52,32 @@
   },
   "functions": [
     {
+      "name": "iJoystickGobjShouldAllowTurning",
+      "source_path": "src/recovered/joystick_allow_turning.c",
+      "source_project": "sf2",
+      "source_commit": "0990b02829e69e46e60e7aa959d6bc70a0a11848",
+      "source_file": "src/recovered/core_round39.c",
+      "source_bitfield_macro": "include/sf/recovered.h:SF_BITFIELD_TEST, retained locally because existing SF3 bit helpers have different register/loop contracts.",
+      "address": "0x800520F0",
+      "size": 248,
+      "target_sha256": "3e2ce440d024c5684cd0354275e3d0aea9162a8454c9a6452d35d49981789511",
+      "sf2_retail_address": "0x80050B90",
+      "sf2_prototype_address": null,
+      "sf2_january_prototype_address": "0x800503D8",
+      "prototype_notes": "Complete named248B January interval. Older disc4 has neither this exact map name nor this full raw body; no general function-absence claim.",
+      "behavior_notes": "Reject initial type5 at object+10 pointer+0c, then bit29 && !bit41 && !bit40, then independently reloaded type16. Byte-pointer bit numbering retains address&3 adjustment, aligned32-bit reads and single evaluation of macro inputs. Volatile32-bit pointer views retain actual reloads, not an original volatile declaration. Nonemitting compare/result constraints preserve the shared return.",
+      "entry_evidence": {
+        "unique_full_body_in_all_five_builds": true,
+        "retail_direct_callers": ["0x80051758", "0x80055C84"],
+        "inspected_caller": "0x80051758",
+        "no_internal_absolute_jumps": true
+      },
+      "sf3_august_address": "0x80053430",
+      "sf3_october_address": "0x800521C0",
+      "sf3_demo_ntsc_address": "0x80052B2C",
+      "sf3_demo_pal_s_address": "0x80051970"
+    },
+    {
       "name": "EGSMemAvail",
       "source_path": "src/recovered/mem_avail.c",
       "source_project": "sf1",
