@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import subprocess
 import tarfile
+import time
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,7 +25,18 @@ def linux_run(arguments, **kwargs):
 def download(path, url, sha256):
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
-        urllib.request.urlretrieve(url, path)
+        # GitHub release redirects carry expiring JWTs. A fresh query avoids
+        # stale cached redirects while the pinned hash verifies the asset.
+        if url.startswith('https://github.com/') and '/releases/download/' in url:
+            url += ('&' if '?' in url else '?') + f'fresh={time.time_ns()}'
+        temporary = path.with_name(path.name + '.part')
+        try:
+            urllib.request.urlretrieve(url, temporary)
+            if hashlib.sha256(temporary.read_bytes()).hexdigest() != sha256:
+                raise ValueError(f'Pinned download checksum mismatch: {path.name}')
+            temporary.replace(path)
+        finally:
+            temporary.unlink(missing_ok=True)
     if hashlib.sha256(path.read_bytes()).hexdigest() != sha256:
         raise ValueError(f'Pinned download checksum mismatch: {path.name}')
 
