@@ -1,0 +1,126 @@
+{
+  "version": "SCUS_946.40_OVERLAY_ROUND14",
+  "scope": "Complete INIT DOORObjInit at file offsets; internal J26 targets give inferred link addresses, not a loader trace",
+  "compiler": "gcc-2.7.2-psx",
+  "compiler_flags": [
+    "-quiet",
+    "-O2",
+    "-G8",
+    "-mips1",
+    "-mcpu=3000",
+    "-msoft-float"
+  ],
+  "assembler_version": "2.77",
+  "function": {
+    "name": "DOORObjInit",
+    "source_path": "src/recovered/door_obj_init.c",
+    "size": 332,
+    "sf2_dec1999_map_address": "0x80161998",
+    "sf2_dec1999_file_offset": "0x7128",
+    "sf2_retail_file_offset": "0x6BA0",
+    "sf2_dec1999_callees": [
+      "LevelCreateGOBJ@0x8015E0A4",
+      "PathSetupEX@0x8016546C",
+      "PathSetPositionToPoint@0x800397B4",
+      "IsWideDoor@0x800A7468"
+    ],
+    "jal_word_indices": [
+      9,
+      15,
+      21,
+      55
+    ],
+    "internal_jump_word_index": 24,
+    "internal_jump_target_offset": "0x74",
+    "second_internal_jump_word_index": 48,
+    "second_internal_jump_target_offset": "0xD0"
+  },
+  "profiles": [
+    {
+      "build": "retail",
+      "executable": "SCUS_946.40",
+      "file": "BIN/INIT.OVL",
+      "file_offset": "0x6BDC",
+      "file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "body_sha256": "28e1247e4054a3282c82574357b729060c73d21fdb9ad3dd291028cc156dedf9",
+      "embedded_address": "0x801B568C",
+      "inferred_link_address": "0x80165554",
+      "second_internal_jump_target": "0x80165624",
+      "callees": {
+        "sf3_level_create_gobj_role": "0x80161B70",
+        "sf3_path_setup_ex_role": "0x80169448",
+        "sf3_path_set_position_to_point_role": "0x8003ABB4",
+        "sf3_is_wide_door_role": "0x800AF20C"
+      },
+      "report_unit": "INIT.OVL:DOORObjInit"
+    },
+    {
+      "build": "august",
+      "executable": "SCES_036.97",
+      "file": "BIN/INIT.OVL",
+      "file_offset": "0x71FC",
+      "file_sha256": "e63ba90fb863032ff3eaa6c76f49ff78149febb776284dee90281237c80e1eb2",
+      "body_sha256": "4b34d73c8d82151e62ac736dc2e5875a2131388144b6ba64b5a37afefeeacf23",
+      "embedded_address": "0x801B88BC",
+      "inferred_link_address": "0x80167DEC",
+      "second_internal_jump_target": "0x80167EBC",
+      "callees": {
+        "sf3_level_create_gobj_role": "0x80164268",
+        "sf3_path_setup_ex_role": "0x8016BED8",
+        "sf3_path_set_position_to_point_role": "0x8003BA24",
+        "sf3_is_wide_door_role": "0x800B0A70"
+      }
+    },
+    {
+      "build": "october",
+      "executable": "SCES_036.97",
+      "file": "BIN/INIT.OVL",
+      "file_offset": "0x6BDC",
+      "file_sha256": "3a5be7d6856166dbcc0929458db776c22b26c716eca21786f24e972b636c6487",
+      "body_sha256": "f7a7ca511a643ed64953c0cce0dce4ceea29b35a6ac2fd733d94444abe6f1bf4",
+      "embedded_address": "0x801B5794",
+      "inferred_link_address": "0x8016565C",
+      "second_internal_jump_target": "0x8016572C",
+      "callees": {
+        "sf3_level_create_gobj_role": "0x80161C78",
+        "sf3_path_setup_ex_role": "0x80169550",
+        "sf3_path_set_position_to_point_role": "0x8003AC84",
+        "sf3_is_wide_door_role": "0x800AF2F4"
+      }
+    },
+    {
+      "build": "demo_ntsc",
+      "executable": "SCUS_946.61",
+      "file": "BIN/INIT.OVL",
+      "file_offset": "0x71FC",
+      "file_sha256": "3d759a1e50cc3ec2b2bb309515d14712e59aee57a3a55f6290fc3c9f21d8cfb2",
+      "body_sha256": "d65a156b2bba4bef9b1fac9e4bab26d5964ff9707e66351f1c02224025239230",
+      "embedded_address": "0x801B36CC",
+      "inferred_link_address": "0x80162BFC",
+      "second_internal_jump_target": "0x80162CCC",
+      "callees": {
+        "sf3_level_create_gobj_role": "0x8015F078",
+        "sf3_path_setup_ex_role": "0x80166CE8",
+        "sf3_path_set_position_to_point_role": "0x8003B318",
+        "sf3_is_wide_door_role": "0x800AFFAC"
+      }
+    },
+    {
+      "build": "demo_pal_s",
+      "executable": "SCED_037.80",
+      "file": "BIN/INIT.OVL",
+      "file_offset": "0x6BDC",
+      "file_sha256": "5c44416655dcb70afae70b8d56873367ea9c11565a72f73b147d2f41af74711a",
+      "body_sha256": "e8d61b450af1e9e1a3e40f0ed255b4a5919089739e7757915bd6c0fdc70523ad",
+      "embedded_address": "0x801B08A8",
+      "inferred_link_address": "0x80160454",
+      "second_internal_jump_target": "0x80160524",
+      "callees": {
+        "sf3_level_create_gobj_role": "0x8015CA70",
+        "sf3_path_setup_ex_role": "0x80164348",
+        "sf3_path_set_position_to_point_role": "0x8003A640",
+        "sf3_is_wide_door_role": "0x800AE6C8"
+      }
+    }
+  ]
+}

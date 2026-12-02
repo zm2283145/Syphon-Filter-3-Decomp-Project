@@ -252,6 +252,24 @@ hashes, placements, JAL targets, and link anchors. Verify with:
 python tools/match_retail_overlays_round13.py --analysis-root analysis
 ```
 
+`DOORObjInit` adds 332 exact retail `INIT.OVL` bytes at `0x6BDC`.
+The December 1999 SF2 map names and bounds this complete function; the
+December prototype and SF2 retail INIT files have the same fixed native
+shape at `0x7128` and `0x6BA0`, respectively, when J26 call/jump operands
+are excluded. The map identifies the four callees as `LevelCreateGOBJ`,
+`PathSetupEX`, `PathSetPositionToPoint`, and `IsWideDoor`. The authored C
+initializes door path fields, updates object flags, and applies the common
+wide-door setup after the mode-specific branch. It compiles exactly in all
+five SF3 builds with the pinned PSX compiler and native call targets.
+Two internal jumps independently infer the same INIT file-to-link base
+recorded above, `0x8015E978` in retail; loader placement remains untraced.
+`config/overlay_retail_round14.json` pins original file/function hashes,
+placements, call targets, and link anchors. Verify with:
+
+```sh
+python tools/match_retail_overlays_round14.py --analysis-root analysis
+```
+
 Verify against a locally supplied retail extraction:
 
 ```sh
