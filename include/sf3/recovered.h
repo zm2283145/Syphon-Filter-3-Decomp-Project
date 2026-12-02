@@ -285,6 +285,8 @@ uint32_t snd_GetXAPos(void);
 uint32_t snd_IsCurrentTransferComplete(void);
 uint32_t snd_PlayingXA(void);
 uint32_t SysSoundIsXAPlaying(void);
+int32_t SysXAGetQuipID(void);
+extern int16_t sf3_xa_quip_id_halfword;
 void snd_PauseAllMIDIStreams(void);
 void snd_UnpauseAllMIDIStreams(void);
 extern uint32_t sf3_midi_pause_word;

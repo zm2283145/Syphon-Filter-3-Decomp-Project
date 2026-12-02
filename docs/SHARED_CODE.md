@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **290 exact C functions, 28,288 code bytes**:
-27 source adaptations from SF1, 164 from SF2, and 99 independently reconstructed
+The SF3 retail build now has **291 exact C functions, 28,304 code bytes**:
+27 source adaptations from SF1, 164 from SF2, and 100 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -1756,8 +1756,35 @@ the SF3 code returns the matching node address.
 | `EGSDisplaySetTerrainFog` | `0x80015C98` | `0x80016158` | 28 |
 | `EGSDisplayRegisterLevel` | `0x80012680` | `0x80012780` | 12 |
 | `EGSHAnimationInit` | `0x80015CB4` | `0x80016174` | 36 |
-| **SF3 map-guided/native subtotal** | | | **6,360** |
-| **Grand total** | | | **28,288** |
+| `SysXAGetQuipID` | `0x800891DC` | `0x80090048` | 16 |
+| **SF3 map-guided/native subtotal** | | | **6,376** |
+| **Grand total** | | | **28,304** |
+
+The **own reconstructed** `SysXAGetQuipID`16 returns a signed halfword
+from retail `0x801388A8`, sign-extended to the full32 result. There is no
+input use, guard, store, call or root GP access. The minimum2-byte view and
+int32/void interface do not establish an original global type or name,
+owner, allocation, initial contents, identifier domain, status convention,
+formal prototype, ABI or runtime outcome.
+
+Before C, complete48 with the preceding canonical `SysSoundIsXAPlaying`32
+was independently unique in all seven inputs. Both original maps/extents
+and executable hashes, all290 canonical intervals, 1311 recursive native-
+JSON files, prior private intervals and real startup GP/BSS were checked.
+The canonical neighbor's full32 hashes, actual addresses and genuine
+callee bindings were freshly verified in every input. Only reference
+JAL8 and root LUI32/LH36 address fields vary; ANDI255, stack operations,
+registers and delays remain fixed. A generic LUI/LH/JR/NOP16 is not
+standalone identity. January's named root is `0x8008BEE8`; neither original
+map has an exact label for the halfword.
+
+First ordinary private and identical public complete16 match all seven
+inputs with existing CDK/G8/default-G0/noGP settings, without retries,
+source variants, new flags, types, qualifiers, barriers, forcing or tooling
+changes. All seven data addresses are also word-aligned, so this does not
+relax halfword alignment validation or import sibling tooling. Only the
+four reachable root instructions count; the canonical32 neighbor, its
+callee, boot code, data and alignment add no extra C credit.
 
 The **own reconstructed** `EGSHAnimationInit`36 clears one full word at
 each offset2236,2064,...,0 from retail `0x80122908`: fourteen writes with
@@ -2681,7 +2708,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 290 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 291 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -2716,7 +2743,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 28,288 exact bytes, 28,236 lie in the main code scope
+module ownership. Of the 28,304 exact bytes, 28,252 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
