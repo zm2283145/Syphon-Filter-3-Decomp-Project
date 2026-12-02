@@ -15,7 +15,11 @@ MANIFESTS = (ROOT / "config/shared_functions.json",
              ROOT / "config/overlay_functions.json",
              ROOT / "config/overlay_init_functions.json",
              ROOT / "config/overlay_retail_round2.json",
-             ROOT / "config/overlay_menu_pending.json")
+             ROOT / "config/overlay_menu_pending.json",
+             ROOT / "config/overlay_retail_round3.json",
+             ROOT / "config/overlay_retail_round4.json",
+             ROOT / "config/overlay_title_peers.json",
+             ROOT / "config/overlay_title2_peers.json")
 
 
 def sha256(data):
@@ -29,15 +33,10 @@ def scopes():
 
 def expected_overlay_units():
     code, data = scopes()
-    functions = {}
     manifests = {}
     for manifest in MANIFESTS:
         content = json.loads(manifest.read_text(encoding="utf-8"))
         manifests[manifest.stem] = content
-        for row in content["functions"]:
-            if row["name"] in functions:
-                raise ValueError(f"Duplicate recovered function: {row['name']}")
-            functions[row["name"]] = (row, manifest.stem)
     credits = code["credited_exact_c"]
     if len({(row["file"], row["name"]) for row in credits}) != len(credits):
         raise ValueError("Duplicate credited overlay file/function pair")
@@ -77,14 +76,22 @@ def expected_overlay_units():
             if offset < cursor or offset + size > end or size <= 0 or size & 3:
                 raise ValueError(f"Credited function exceeds {name} code range")
             gap(offset)
-            match = functions.get(credit["name"])
-            original, manifest_name = match if match else (None, None)
-            if (original is None or original["size"] != size
-                    or original["target_sha256"] != credit["target_sha256"]):
+            manifest_name = credit.get("source_manifest", "").removesuffix(".json")
+            manifest = manifests.get(manifest_name)
+            rows = manifest.get("functions", []) if manifest else []
+            if manifest_name in {"overlay_retail_round3", "overlay_retail_round4"}:
+                rows = [manifest["function"]]
+            found = [row for row in rows if row["name"] == credit["name"]]
+            if len(found) != 1 or found[0]["size"] != size:
                 raise ValueError(f"Invalid credited overlay function: {credit['name']}")
+            original = found[0]
+            if (manifest_name not in {"overlay_retail_round3", "overlay_retail_round4"}
+                    and original["target_sha256"] != credit["target_sha256"]):
+                raise ValueError(f"Overlay function fingerprint differs: {credit['name']}")
             if credit.get("source_manifest") != f"{manifest_name}.json":
                 raise ValueError("Credited overlay source manifest differs")
-            if manifest_name in {"overlay_functions", "overlay_menu_pending"} and (
+            if manifest_name in {"overlay_functions", "overlay_menu_pending",
+                                 "overlay_title_peers", "overlay_title2_peers"} and (
                     original.get("target_file") != filename
                     or int(original.get("target_file_offset", "-1"), 16) != offset
                     or original.get("target_file_sha256") != overlay["sha256"]):
@@ -105,6 +112,27 @@ def expected_overlay_units():
                         or placements[0]["file_sha256"] != overlay["sha256"]
                         or placements[0]["report_unit"] != credit.get("report_unit")):
                     raise ValueError("Retail placement differs from credited overlay unit")
+            if manifest_name == "overlay_retail_round3":
+                placements = [place for profile in manifest["profiles"]
+                              if profile["build"] == "retail"
+                              for place in profile["placements"]
+                              if place["file"] == filename
+                              and int(place["file_offset"], 16) == offset]
+                if (len(placements) != 1
+                        or placements[0]["file_sha256"] != overlay["sha256"]
+                        or placements[0]["body_sha256"] != credit["target_sha256"]
+                        or placements[0]["report_unit"] != credit.get("report_unit")):
+                    raise ValueError("TITLE placement differs from credited overlay unit")
+            if manifest_name == "overlay_retail_round4":
+                placements = [place for place in manifest["profiles"]
+                              if place["build"] == "retail"
+                              and place["file"] == filename
+                              and int(place["file_offset"], 16) == offset]
+                if (len(placements) != 1
+                        or placements[0]["file_sha256"] != overlay["sha256"]
+                        or placements[0]["body_sha256"] != credit["target_sha256"]
+                        or placements[0]["report_unit"] != credit.get("report_unit")):
+                    raise ValueError("TITLE movie placement differs from credited overlay unit")
             units.append({"name": credit.get(
                               "report_unit", f"overlay/{name}/{credit['name']}"),
                           "file": filename, "offset": offset, "size": size,

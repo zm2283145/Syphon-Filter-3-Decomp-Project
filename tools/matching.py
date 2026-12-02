@@ -23,7 +23,11 @@ OVERLAY_BUILDS = {"shared_functions": BUILD,
                   "overlay_functions": ROOT / "local/build/overlays",
                   "overlay_init_functions": ROOT / "local/build/overlay_init",
                   "overlay_retail_round2": ROOT / "local/build/overlay_retail_round2",
-                  "overlay_menu_pending": ROOT / "local/build/menu_pending"}
+                  "overlay_menu_pending": ROOT / "local/build/menu_pending",
+                  "overlay_retail_round3": ROOT / "local/build/overlay_retail_round3/retail",
+                  "overlay_retail_round4": ROOT / "local/build/overlay_retail_round4/retail",
+                  "overlay_title_peers": ROOT / "local/build/title_peers",
+                  "overlay_title2_peers": ROOT / "local/build/title2_peers"}
 
 
 def overlay_build_root(item):
@@ -31,6 +35,9 @@ def overlay_build_root(item):
             and item["file"] == "BIN/MENU2.OVL"
             and item["function"] == "iMenuSetupTextPointers"):
         return ROOT / "local/build/overlay_retail_round2_menu2"
+    if (item["manifest"] == "overlay_retail_round3"
+            and item["file"] == "BIN/TITLE2.OVL"):
+        return ROOT / "local/build/overlay_retail_round3/retail_title2_anchor"
     return OVERLAY_BUILDS[item["manifest"]]
 
 

@@ -31,7 +31,8 @@ def verify(extracted: Path) -> None:
     manifests = {"shared_functions.json": read_json("shared_functions.json")}
     for name in ("overlay_functions.json", "overlay_init_functions.json",
                  "overlay_retail_round2.json", "overlay_menu_pending.json",
-                 "overlay_retail_round3.json", "overlay_retail_round4.json"):
+                 "overlay_retail_round3.json", "overlay_retail_round4.json",
+                 "overlay_title_peers.json", "overlay_title2_peers.json"):
         if (ROOT / "config" / name).is_file():
             manifests[name] = read_json(name)
     data_by_file = {row["file"]: row for row in data["overlays"]}

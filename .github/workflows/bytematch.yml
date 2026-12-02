@@ -27,6 +27,14 @@ jobs:
         run: python tools/match_retail_overlays_round2.py
       - name: Rebuild and verify menu pending-state C
         run: python tools/match_menu_pending.py --verify
+      - name: Rebuild and verify retail title leave-level C
+        run: python tools/match_retail_overlays_round3.py --verify
+      - name: Rebuild and verify retail title movie C
+        run: python tools/match_retail_overlays_round4.py --verify
+      - name: Rebuild and verify retail title C
+        run: python tools/match_title_peers.py --verify
+      - name: Rebuild and verify retail title2 C
+        run: python tools/match_title2_peers.py --verify
       - name: Validate ByteMatch report readiness
         id: bytematch
         run: python tools/bytematch.py --ci
