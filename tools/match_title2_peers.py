@@ -21,6 +21,8 @@ def load_manifest():
         "iExecuteLevel": ("0x4C0C", 64, "src/recovered/title_execute_level.c"),
         "iCardWaitForCompletion": ("0x37C4", 72, "src/recovered/title_card_wait.c"),
         "iSetupMpPlayer": ("0xB0FC", 72, "src/recovered/title2_setup_mp_player.c"),
+        "Title2PopModeWrapper_4AC4": ("0x4AC4", 32, "src/recovered/title2_pop_wrapper_4ac4.c"),
+        "Title2PopModeWrapper_4D10": ("0x4D10", 32, "src/recovered/title2_pop_wrapper_4d10.c"),
     }
     rows = manifest["functions"]
     if (manifest["version"] != "SCUS_946.40_MAIN" or len(rows) != len(expected)
@@ -51,7 +53,9 @@ def verify_original(manifest, analysis_root):
             while at >= 0:
                 hits.append((name, at))
                 at = blob.find(needle, at + 1)
-        if hits != [("TITLE2.OVL", offset)]:
+        expected_hits = [("TITLE2.OVL", 0x4AC4), ("TITLE2.OVL", 0x4D10)] \
+            if row["name"].startswith("Title2PopModeWrapper_") else [("TITLE2.OVL", offset)]
+        if hits != expected_hits:
             raise ValueError(f"TITLE2 native body is not unique: {row['name']} {hits}")
 
 

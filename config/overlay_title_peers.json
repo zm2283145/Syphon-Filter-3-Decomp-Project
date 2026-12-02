@@ -98,6 +98,23 @@
       },
       "source_provenance": "Independent complete 20-byte SF3 retail TITLE body between prior return and next entry; unique among six retail overlays. Natural C sets the same mapped mode word used by the proven iInitializeSave routine. Name follows an SF2 working decomp source and is provisional for SF3; no runtime load-address claim.",
       "report_unit": "TITLE_iInitializeChooser_4F0C"
+    },
+    {
+      "name": "TitlePopModeWrapper_3EA0",
+      "scope": "title_overlay",
+      "address": "0x80153114",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256; neutral function label",
+      "size": 32,
+      "target_sha256": "09f1a0dff9027dbb613901f2cd158da5e6c2b52b235d1ae2e734a17bf3c39493",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x3EA0",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_pop_wrapper_3ea0.c",
+      "linker_symbols": {
+        "titlePopMode": "0x80151B64"
+      },
+      "source_provenance": "Independent complete retail TITLE.OVL 32-byte entry at file +0x3EA0; predecessor returns before entry and this body ends at JR RA delay slot. It calls decoded target 0x80151B64. Corresponds structurally to SF2 title mode-pop wrappers, but specific original SF3 name is unproven; neutral label and minimal C signature.",
+      "report_unit": "TITLE_TitlePopModeWrapper_3EA0_3EA0"
     }
   ]
 }

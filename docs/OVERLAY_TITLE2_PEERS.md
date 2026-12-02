@@ -2,7 +2,8 @@
 
 Three functions matched in retail `TITLE.OVL` also have separate, complete
 native bodies in the USA retail `BIN/TITLE2.OVL` file. A fourth TITLE2 routine
-adapts the published SF2 `iSetupMpPlayer` C. The TITLE2 file SHA-256 is
+adapts the published SF2 `iSetupMpPlayer` C. Two further mode-pop wrappers
+compile exactly at separate physical offsets. The TITLE2 file SHA-256 is
 `e26d0786c2f67950faf0de9055738e155776e2f03697b958023974ac230d0efe`.
 The TITLE2 target bodies have the same fixed instructions and branches as
 the TITLE counterparts, with changes confined to decoded data addresses and
@@ -14,15 +15,20 @@ JAL targets.
 | `iExecuteLevel` | `0x4C0C` | 64 | `0c648298fbbf1827494209038d1dae2acd4c9e1daab6f6b3f2c3d91dfee1fbd5` |
 | `iCardWaitForCompletion` | `0x37C4` | 72 | `19e8b7727ac6c7884f4561fe0e219b323a19318c10c7c645351011e2c9ef7228` |
 | `iSetupMpPlayer` (provisional SF3 label) | `0xB0FC` | 72 | `9e5194db0e6f7f0ce8cc435715a8bdfca07ed244a878908ffc186d9f73997aef` |
+| `Title2PopModeWrapper_4AC4` (neutral label) | `0x4AC4` | 32 | `09791e45dbb6bbac6dae7899e00007fbba1651167cdaebd8d588d334448af651` |
+| `Title2PopModeWrapper_4D10` (neutral label) | `0x4D10` | 32 | `09791e45dbb6bbac6dae7899e00007fbba1651167cdaebd8d588d334448af651` |
 
 The first three authored C files are separately linked with independently
 decoded TITLE2 bindings. The `iSetupMpPlayer` body multiplies its input index
 by 50 and copies 100 bytes; SF2's published routine indexes 20-byte entries.
 The adapted C compiles exactly under the pinned CDK profile. These are
-**252 TITLE2 file bytes** beyond the TITLE file's own matches; the
+**316 TITLE2 file bytes** beyond the TITLE file's own matches; the
 two overlay files are separate ByteMatch targets. Original source types and
 runtime load addresses remain unproven. The physical retail verifier checks
-that each complete body occurs once among the six retail overlays.
+that each complete body occurs at its pinned retail placement. The two
+32-byte wrappers are byte-identical but separate function entries; both call
+decoded target `0x80152B8C`. Their specific original mode names are not
+established by these bodies alone.
 
 ```powershell
 python tools/match_title2_peers.py --verify --analysis-root D:\Claude\SF3\analysis

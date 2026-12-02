@@ -22,6 +22,7 @@ def load_manifest():
         "iExecuteLevel": ("0x3FE8", 64, "src/recovered/title_execute_level.c"),
         "iCardWaitForCompletion": ("0x27F0", 72, "src/recovered/title_card_wait.c"),
         "iInitializeChooser": ("0x4F0C", 20, "src/recovered/title_initialize_chooser.c"),
+        "TitlePopModeWrapper_3EA0": ("0x3EA0", 32, "src/recovered/title_pop_wrapper_3ea0.c"),
     }
     rows = manifest["functions"]
     if (manifest["version"] != "SCUS_946.40_MAIN" or len(rows) != len(expected)
