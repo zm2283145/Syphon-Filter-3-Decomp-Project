@@ -70,6 +70,13 @@ retail `MENU2.OVL` at offsets `0x430` and `0x3D14`; this manifest credits only
 the `MENU.OVL` intervals. The eleven MENU functions total **620 exact C
 bytes**.
 
+A further 68-byte nine-entry byte/word comparison loop occurs uniquely at
+MENU offset `0x4368`. Its fixed native instructions match the corresponding
+SF2 working decomp routine; the SF3 retail table addresses are `0x8014FB68`
+and `0x80116E3C`. Authored natural C using the pinned PSX compiler matches
+all 68 bytes. The `MenuFunction_04014` label is provisional for SF3. The
+manifest now verifies **12 MENU functions / 688 exact C bytes**.
+
 ```powershell
 python tools/match_menu_pending.py --verify --analysis-root D:\Claude\SF3\analysis
 ```

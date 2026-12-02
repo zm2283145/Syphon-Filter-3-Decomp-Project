@@ -26,6 +26,7 @@ def load_manifest():
         "MenuFunction_01634": ("0x1830", 48, "src/recovered/menu_peer_1634.c"),
         "MenuFunction_021D4": ("0x2360", 64, "src/recovered/menu_peer_21d4.c"),
         "MenuFunction_01BF4": ("0x1E28", 64, "src/recovered/menu_peer_1bf4.c"),
+        "MenuFunction_04014": ("0x42A8", 68, "src/recovered/menu_peer_4014.c"),
     }
     rows = manifest["functions"]
     if (manifest["version"] != "SCUS_946.40_MAIN" or len(rows) != len(expected)

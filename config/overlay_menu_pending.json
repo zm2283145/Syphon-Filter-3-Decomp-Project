@@ -209,6 +209,25 @@
       },
       "source_provenance": "Adapted SF2 b57391d public natural C (src/recovered/overlay_menu_round4.c) after independent complete SF3 retail MENU native proof. Genuine JAL fields differ; SF3 literal differs for 00458/03A6C (27 versus SF2 23) or field offset differs for 06F4C (0x49 versus SF2 0x48). Original SF2 name provisional; external names/types minimum views.",
       "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "MenuFunction_04014",
+      "scope": "menu_overlay",
+      "address": "0x80146000",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256; name follows SF2 working decomp and is provisional for SF3",
+      "size": 68,
+      "target_sha256": "9194c76f4f15cd761dee803e4f19686ac2d9f93f34a337f646e29409dcef6dc4",
+      "target_file": "BIN/MENU.OVL",
+      "target_file_offset": "0x4368",
+      "target_file_sha256": "59c51285dd19a05aa4c69b41f9f7bceb6c90128726be2dac40437fdb2b4c8f97",
+      "source_path": "src/recovered/menu_peer_4014.c",
+      "linker_symbols": {
+        "menuByteTable_4014": "0x8014FB68",
+        "mainWordTable_4014": "0x80116E3C"
+      },
+      "source_provenance": "Independently located complete 68-byte SF3 retail MENU loop at 0x4368; unique among six retail overlays. Fixed instructions match the SF2 nine-entry byte/word comparison routine; only table addresses differ. Authored natural C with minimum external types; label provisional for SF3, no runtime load-address claim.",
+      "report_unit": "MENU_MenuFunction_04014_4368",
+      "compiler": "gcc-2.7.2-psx"
     }
   ]
 }
