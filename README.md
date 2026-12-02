@@ -4,8 +4,8 @@
 
 Early research toward a Syphon Filter 3 PlayStation decompilation. This
 repository records disc triage and uses the existing Syphon Filter 1 and 2
-research to identify Syphon Filter 3 code. The 451 reconstructed C
-routines account for **45,452 exact retail code bytes** across the executable
+research to identify Syphon Filter 3 code. The 452 reconstructed C
+routines account for **45,492 exact retail code bytes** across the executable
 and its overlays. This is
 an incremental matching build, not a bootable game or a completion percentage.
 
@@ -31,7 +31,7 @@ and the next executable and overlay tasks.
 
 The [shared-code report](docs/SHARED_CODE.md) lists 329 reconstructed routines,
 and the [retail overlay reports](docs/OVERLAYS.md) record 119 more. The
-[FOG level overlay report](docs/FOG_LEVEL_OVERLAYS.md) adds three authored routines.
+[FOG level overlay report](docs/FOG_LEVEL_OVERLAYS.md) adds four authored routines.
 The reports provide addresses,
 source provenance, and byte-match evidence across SF1, SF2, and SF3. The
 recovered C is under `src/recovered/`, with bounded structure views under
@@ -58,8 +58,8 @@ tracks the USA retail main executable, six standalone overlays, and four
 unique FOG level overlay modules as `SCUS_946.40_MAIN`.
 [The tracker setup](docs/BYTEMATCH.md) documents per-file overlay categories and CI.
 The main-code category counts 30,856 exact C bytes across 328 functions in
-1,029,392 bytes. Overlay code counts 14,596 exact C bytes in 226,416 scoped bytes;
-FOG level overlays contribute 100 matched bytes in their 5,528-byte partial scope. Overlay
+1,029,392 bytes. Overlay code counts 14,636 exact C bytes in 226,416 scoped bytes;
+FOG level overlays contribute 140 matched bytes in their 5,528-byte partial scope. Overlay
 data tracks 20,664 file-backed non-code bytes with zero matched source bytes.
 Prototype byte similarities remain research leads.
 

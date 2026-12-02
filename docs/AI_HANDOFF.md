@@ -9,7 +9,12 @@ The original checkout at `D:\Claude\SF3` has separate unfinished user work.
 Do not overwrite or import it without reviewing its state.
 
 **Resumed at the user's request.** This source snapshot adds the independently
-qualified SF2 HMD-sector76. Camera-flush72 was published at
+qualified JUNGLE3 flag40. The earlier SF2 HMD-sector76 was published at
+`efee39183f2ca47f69333ebe52b3d347317fb0ec`; exact CI46941818412 completed
+successfully. Its REST step details were incomplete despite successful run/job:
+all29 mandatory matcher outputs and guards were checked in immutable combined
+logs, and the downloaded report equalled the verified local payload. Do not
+describe those REST details as40 successful steps. Camera-flush72 was published at
 `ae0d6ac8f3318b7e9d53eec9ab477666b43e46eb` with successful CI46936264584
 and a downloaded report identical to the verified local payload.
 The retail AFRICA1 whole60 was published at
@@ -35,7 +40,7 @@ pickup note or private stash is not evidence of publication.
   **328 / 30,856 bytes** lie in the main executable's ByteMatch code scope;
   one 52-byte shared function lies in an overlay.
 - The six standalone retail overlays have **164 exact C placements / 14,496
-  bytes**. Three FOG functions add100 bytes. The tracker has **495 exact physical placements / 45,452 bytes**
+  bytes**. Four FOG functions add140 bytes. The tracker has **496 exact physical placements / 45,492 bytes**
   overall. Its full code denominator is **1,255,808 bytes**; data scope is
   **20,664 target-only bytes**.
 - Six standalone overlay categories and four FOG level-overlay categories
@@ -44,7 +49,7 @@ pickup note or private stash is not evidence of publication.
   count each unique scoped unit once.
 - The 19 retail `FOG/*.FOG` containers have four unique level-overlay modules:
   `GENERIC.OVL` 8 code bytes, `AFRICA1.OVL` 60, `AFRICA2.OVL` 1,984, and
-  `JUNGLE3.OVL` 3,476. These **5,528 scoped bytes include100 exact C bytes**. Sixteen
+  `JUNGLE3.OVL` 3,476. These **5,528 scoped bytes include140 exact C bytes**. Sixteen
   `GENERIC.OVL` copies and the copied standalone overlays are recorded as
   provenance without duplicate ByteMatch coverage. FOG post-code tails and
   `JUNGLE3` pre-code bytes remain unclassified. Level `.BIN` entries are
@@ -77,8 +82,8 @@ shape as a match: require complete function boundaries, unique attribution
 where needed, pinned source provenance, and exact pinned-toolchain builds.
 
 The R189 sibling check found SF1 `origin/main` at `4ed5220` and SF2 at
-`681a49d`; the latest published FOG round checked SF1 `72a34ae5` and SF2
-`3b25ff43` with both live Git and REST.
+`681a49d`; the HMD and subsequent native ResetOTs round checked SF1 `72a34ae5`
+and SF2 `3f121f2b` with both live Git and REST.
 Its new TextOverMovies44 is already canonical SF3 C, not another import.
 SF1's three newly published frame callers are already present
 as exact SF3 C functions. SF2's `NPCDisableGenerator` is now imported and
@@ -223,6 +228,39 @@ baseline,command-receipt,finish-result,publication-result}.json` preserve
 the proof/publication chronology. Original D-drive/user/other-AI work
 remains untouched.
 
+## Retail JUNGLE3 flag40 and held ResetOTs72
+
+`SF3FOG_Jungle3SetFlagIfZero`40 is `[0x3B8,0x3E0)` at `0x80150D08`.
+Before any C, fresh actual image/all19 placements/main-INIT load binding and
+full module/code hashes passed. The root40, preceding888 and following
+pointer-referencing1828-byte caller are whole unique bodies with closed CFGs.
+Caller `0x55C/0x560` materializes the entry into A2 before genuine JAL `0x570`;
+it separately zero-stores the same tail byte `0x80151768` at `0x578/0x57C`.
+This is native pointer-reference evidence, not original callback/registration
+ABI or runtime proof. The recursive1506JSON audit found no prior candidate C.
+
+The root reads word-address input+28 (minimum32/natural4), unsigned pointed
+byte+18 (minimum19/natural1), and only on zero stores1 to the minimum1-byte
+tail view. It has no calls/GP/data allocation. First ordinary private whole40
+matched in1.339746835s; the public source is unchanged, using the existing
+CDK/default-G0/noGP profile. No variants/types/qualifiers/barriers/newflags or
+tool forcing. No caller/neighbor/callee/tail/header/copy/data credit is added.
+Baseline438 canonical complete ELF modules, all329 shared rows/C and all3
+prior FOG rows are retained; the new module makes439. Ignored
+`local/analysis/fog-jungle3-flag-*` preserves native/private/public/baseline,
+command/finish/publication receipts. Current authored C total is452.
+
+The preceding distinct own `EGSDisplayResetOTs`72 candidate is **held,
+unpublished and nonmatching**, not a source lead. Native ALL8 root72 and
+NoSort32/full104, both MAPs/fullEXE/boot/realGP and1502JSON were qualified;
+11 bare17BEC C metadata coordinates were explicitly resolved by exact image
+(August PointSourceFrame8 / NTSC SetCollideY12 versus PAL Reset72).
+First ordinary private CDK/native-SDA/realGP emitted whole symbol56, not72;
+the extent guard stopped before normal build.json. Existing ELF measurement
+was not a retry. Private source stays unshared/unretried; no new flags,
+profiles, types or other forcing. `local/analysis/reset-ots-*` preserves
+proof and first-nonmatch receipts. All older holds remain untouched.
+
 ## Reproduce this tracker
 
 Run from the assigned writable checkout. WSL Ubuntu 24.04 provides the
@@ -250,7 +288,7 @@ contain metadata only, never game bytes.
 
 ## Continue bounded rounds
 
-1. Continue retail FOG `AFRICA2.OVL` and `JUNGLE3.OVL` beyond the three
+1. Continue retail FOG `AFRICA2.OVL` and `JUNGLE3.OVL` beyond the four
    now-canonical functions. Runtime loading is grounded, but additional
    whole-function boundaries, calls and field ownership still require proof
    before C. Keep `GENERIC` and copied overlays from being counted
@@ -264,7 +302,7 @@ contain metadata only, never game bytes.
    concentrates on new US retail matches, with regional checking separate.
 3. Investigate FOG header and tail ownership before classifying more bytes
    as data. The current partial code scopes deliberately exclude uncertain
-   bytes; the existing100 FOG code bytes do not establish data credit.
+   bytes; the existing140 FOG code bytes do not establish data credit.
 4. After any change, rebuild the retail report, run the verification commands,
    commit and push confirmed matches with Git CLI, and check the GitHub
    ByteMatch workflow and live tracker totals.

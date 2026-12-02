@@ -28,8 +28,8 @@ its final `jr ra` and delay-slot `nop`. `JUNGLE3.OVL` has 24 bytes between its
 disassembly-based scope. A section map or stronger native usage and ownership
 evidence is still needed to settle whether the short pre-code and post-code ranges are data,
 alignment, or initialized BSS. They have hashes in the manifest but are **not
-credited as data**. The three whole functions below match C; the remaining
-5,428 code bytes and all uncertain non-code ranges remain uncredited.
+credited as data**. The four whole functions below match C; the remaining
+5,388 code bytes and all uncertain non-code ranges remain uncredited.
 
 ## First matched C and actual runtime binding
 
@@ -38,6 +38,7 @@ credited as data**. The three whole functions below match C; the remaining
 | `SF3FOG_GenericNoOp` | `GENERIC.OVL` | `[0x28, 0x30)` | `0x80150978` | 8 |
 | `SF3FOG_Africa1GatedCall` | `AFRICA1.OVL` | `[0x28, 0x64)` | `0x80150978` | 60 |
 | `SF3FOG_Africa2ClearState` | `AFRICA2.OVL` | `[0x28, 0x48)` | `0x80150978` | 32 |
+| `SF3FOG_Jungle3SetFlagIfZero` | `JUNGLE3.OVL` | `[0x3B8, 0x3E0)` | `0x80150D08` | 40 |
 
 The identical virtual entry belongs to three mutually exclusive module images;
 the matcher compiles them separately. These are authored labels, not recovered
@@ -92,6 +93,19 @@ existing profile. The general native binder now checks actual reads and
 genuine JALs separately from stores; it changes no compiler flags or alignment
 rules and retains the two previous source bodies and whole ELFs.
 
+Jungle3's whole40 reads the guest-address word at input+28, then the unsigned
+byte at referenced+18. Only when that byte is zero does it write1 to tail byte
+`0x80151768`. The input and referenced minimum accessed views are32/natural4
+and19/natural1, not original types, layouts, capacities, owners or null-safety
+guarantees. The extern byte allocates no data. Before C, the complete40,
+preceding888 and following1828-byte caller had unique whole hashes and closed
+native control flow. The caller materializes entry `0x80150D08` as A2 at file
+`0x55C/0x560` before JAL `0x570` to `0x80079AEC`; it also zero-stores the same
+tail byte at `0x578/0x57C`. This is a genuine pointer reference, not a proven
+runtime registration interface or callback ABI. The first private and unchanged
+public whole40 forms match the existing profile. Other caller/callback bytes,
+the external callee and the tail receive no additional C or data credit.
+
 Each FOG also carries copied standalone `BIN/MOVIE.OVL`, `MENU.OVL`,
 `TITLE.OVL`, `INIT.OVL`, and `TITLE2.OVL` payloads. Their prefixes match the
 retail standalone OVL files exactly; the remaining sector bytes are `0xCD`.
@@ -119,7 +133,7 @@ retail game bytes belong in Git. Existing output files are checked by hash.
 
 ByteMatch partitions the four unique code intervals into recovered and
 target-only units in `level_overlay_code` and per-module categories. It counts
-three recovered functions / 100 bytes, never their data views. All 19 FOG placements remain
+four recovered functions / 140 bytes, never their data views. All 19 FOG placements remain
 provenance, with `GENERIC.OVL` counted once in the denominator. The source-only
 tracker needs canonical local extracts: run the verifier above with `--out`
 before generating a fresh report. The committed report and CI do not contain
