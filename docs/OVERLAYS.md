@@ -154,6 +154,23 @@ complete function hashes, offsets, and executable link anchors are pinned in
 python tools/match_retail_overlays_round7.py --analysis-root analysis
 ```
 
+`iFinishHelicopterInit` adds 64 exact retail `INIT.OVL` bytes at `0x7710`,
+and `iLightRotatingFlashlightSetup` adds 80 at `0x8274`. Their complete
+December 1999 SF2 map entries identify the helicopter rotor attachment and
+flashlight initialization/parameter callees. The helicopter function writes
+`0xFF` to object byte `0x25`, then attaches rotor parts `46` and `25`.
+The flashlight routine initializes its second argument, sets parameters
+`100, 14, 4`, then stores its third argument at object offset `0x1C`.
+The first argument's role is unknown and unused by this C body. Both authored
+functions compile exactly in all five SF3 builds with the pinned PSX compiler
+and native call destinations. `config/overlay_retail_round8.json` pins the
+original file and function hashes, offsets, and executable link anchors.
+Verify with:
+
+```sh
+python tools/match_retail_overlays_round8.py --analysis-root analysis
+```
+
 Verify against a locally supplied retail extraction:
 
 ```sh

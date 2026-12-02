@@ -1,0 +1,193 @@
+{
+  "version": "SCUS_946.40_OVERLAY_ROUND8",
+  "scope": "Two complete INIT functions at file offsets; embedded executable addresses are link anchors, not runtime load proof",
+  "compiler": "gcc-2.7.2-psx",
+  "compiler_flags": [
+    "-quiet",
+    "-O2",
+    "-G8",
+    "-mips1",
+    "-mcpu=3000",
+    "-msoft-float"
+  ],
+  "assembler_version": "2.77",
+  "functions": [
+    {
+      "name": "iFinishHelicopterInit",
+      "source_path": "src/recovered/finish_helicopter_init.c",
+      "size": 64,
+      "sf2_dec1999_map_address": "0x801624AC",
+      "sf2_dec1999_file_offset": "0x7C3C",
+      "sf2_dec1999_callees": [
+        "iObjectHelicopterAttachRotor@0x8016241C",
+        "iObjectHelicopterAttachRotor@0x8016241C"
+      ],
+      "callee_roles": [
+        "sf3_helicopter_attach_rotor_role",
+        "sf3_helicopter_attach_rotor_role"
+      ],
+      "jal_word_indices": [
+        6,
+        9
+      ]
+    },
+    {
+      "name": "iLightRotatingFlashlightSetup",
+      "source_path": "src/recovered/rotating_flashlight_setup.c",
+      "size": 80,
+      "sf2_dec1999_map_address": "0x80163094",
+      "sf2_dec1999_file_offset": "0x8824",
+      "sf2_dec1999_callees": [
+        "EGSDisplayFlashlightInit@0x800175C4",
+        "EGSDisplayFlashlightParams@0x8001762C"
+      ],
+      "callee_roles": [
+        "sf3_flashlight_init_role",
+        "sf3_flashlight_params_role"
+      ],
+      "jal_word_indices": [
+        6,
+        11
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "build": "retail",
+      "executable": "SCUS_946.40",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "placements": [
+        {
+          "name": "iFinishHelicopterInit",
+          "file_offset": "0x7710",
+          "body_sha256": "2a5a70fd2d50a9f5ccf4ceb373ebe3a309928ba2271e283fe7fadac85c640815",
+          "embedded_address": "0x801B61C0",
+          "callees": {
+            "sf3_helicopter_attach_rotor_role": "0x80165FF8"
+          },
+          "report_unit": "INIT.OVL:iFinishHelicopterInit"
+        },
+        {
+          "name": "iLightRotatingFlashlightSetup",
+          "file_offset": "0x8274",
+          "body_sha256": "55cf7f7466681063b77d80ae827ce1e8a083b8486b1e1344a8bc7878a28208cb",
+          "embedded_address": "0x801B6D24",
+          "callees": {
+            "sf3_flashlight_init_role": "0x80017A80",
+            "sf3_flashlight_params_role": "0x80017AE8"
+          },
+          "report_unit": "INIT.OVL:iLightRotatingFlashlightSetup"
+        }
+      ]
+    },
+    {
+      "build": "august",
+      "executable": "SCES_036.97",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "e63ba90fb863032ff3eaa6c76f49ff78149febb776284dee90281237c80e1eb2",
+      "placements": [
+        {
+          "name": "iFinishHelicopterInit",
+          "file_offset": "0x7D30",
+          "body_sha256": "88f07b546327c4c9e92219126b5f10ceeafcdf93e805ac471f747b52187acd63",
+          "embedded_address": "0x801B93F0",
+          "callees": {
+            "sf3_helicopter_attach_rotor_role": "0x80168890"
+          }
+        },
+        {
+          "name": "iLightRotatingFlashlightSetup",
+          "file_offset": "0x88DC",
+          "body_sha256": "342c8b1e276b4969a36e94c0cb0baeac8adea869c62cd440e60523744f6012f0",
+          "embedded_address": "0x801B9F9C",
+          "callees": {
+            "sf3_flashlight_init_role": "0x80017CA0",
+            "sf3_flashlight_params_role": "0x80017D08"
+          }
+        }
+      ]
+    },
+    {
+      "build": "october",
+      "executable": "SCES_036.97",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "3a5be7d6856166dbcc0929458db776c22b26c716eca21786f24e972b636c6487",
+      "placements": [
+        {
+          "name": "iFinishHelicopterInit",
+          "file_offset": "0x7710",
+          "body_sha256": "a0556f9a5df0584fe79e9f4924d2717806db71db65edd2d70aca17982cd6e1c3",
+          "embedded_address": "0x801B62C8",
+          "callees": {
+            "sf3_helicopter_attach_rotor_role": "0x80166100"
+          }
+        },
+        {
+          "name": "iLightRotatingFlashlightSetup",
+          "file_offset": "0x8274",
+          "body_sha256": "09fbbf9717b3c5d1bec61d39d7cc4e1debbd116a1a0f84737a78683c3ab13b63",
+          "embedded_address": "0x801B6E2C",
+          "callees": {
+            "sf3_flashlight_init_role": "0x80017AB8",
+            "sf3_flashlight_params_role": "0x80017B20"
+          }
+        }
+      ]
+    },
+    {
+      "build": "demo_ntsc",
+      "executable": "SCUS_946.61",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "3d759a1e50cc3ec2b2bb309515d14712e59aee57a3a55f6290fc3c9f21d8cfb2",
+      "placements": [
+        {
+          "name": "iFinishHelicopterInit",
+          "file_offset": "0x7D30",
+          "body_sha256": "7a87e8220d68be29e3c719aa37a7a8f8737bbd81a42b52e4829f0ac921ccf369",
+          "embedded_address": "0x801B4200",
+          "callees": {
+            "sf3_helicopter_attach_rotor_role": "0x801636A0"
+          }
+        },
+        {
+          "name": "iLightRotatingFlashlightSetup",
+          "file_offset": "0x88DC",
+          "body_sha256": "9e34f6e0f5f3e881fb6b3cfd0f48146a48842e83be259f7a5a5e75b12c41b72b",
+          "embedded_address": "0x801B4DAC",
+          "callees": {
+            "sf3_flashlight_init_role": "0x80017A0C",
+            "sf3_flashlight_params_role": "0x80017A74"
+          }
+        }
+      ]
+    },
+    {
+      "build": "demo_pal_s",
+      "executable": "SCED_037.80",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "5c44416655dcb70afae70b8d56873367ea9c11565a72f73b147d2f41af74711a",
+      "placements": [
+        {
+          "name": "iFinishHelicopterInit",
+          "file_offset": "0x7710",
+          "body_sha256": "f0f6f5c5e28676750b7e69999ed64e27513218c09dac32d3853b458ce25e0e2c",
+          "embedded_address": "0x801B13DC",
+          "callees": {
+            "sf3_helicopter_attach_rotor_role": "0x80160EF8"
+          }
+        },
+        {
+          "name": "iLightRotatingFlashlightSetup",
+          "file_offset": "0x8274",
+          "body_sha256": "5695ee97569aacbafe868bb4fb2fe85692ced725b87ed68c5c59e8e2679a2951",
+          "embedded_address": "0x801B1F40",
+          "callees": {
+            "sf3_flashlight_init_role": "0x8001787C",
+            "sf3_flashlight_params_role": "0x800178E4"
+          }
+        }
+      ]
+    }
+  ]
+}
