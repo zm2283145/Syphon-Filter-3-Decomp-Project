@@ -22457,6 +22457,36 @@
       "sf3_demo_pal_s_address": "0x800F6628", "sf3_demo_pal_s_sha256": "12c76e1f0b4d8aaad2672dc63fef715817ecb05f9b5f9cc6070619048b808444",
       "regional_linker_symbols": {"august": {"sf3_callback_halfword_start": "0x80120C0E"}, "october": {"sf3_callback_halfword_start": "0x8011EBE6"}, "demo_ntsc": {"sf3_callback_halfword_start": "0x8011F57E"}, "demo_pal_s": {"sf3_callback_halfword_start": "0x8011D42E"}},
       "source_provenance": "The SF1 prototype and SF2 January prototype maps both name a 16-byte CheckCallback; SF1's published matching ledger also pins retail and prototype fingerprints. In SF2 January it sits immediately before SetIntrMask. Its unique four-instruction getter shape occurs once in each SF3 main executable at the listed addresses, with the same next-function instruction prefix as SF2 SetIntrMask. Adapted natural C from SF2 compiles exact at SF2 January, SF2 retail, and all five SF3 builds using pinned CDK and build-specific halfword addresses. SF1 executable bytes were not independently rebuilt here. The byte linker label is the first byte of the observed halfword, not evidence for the original global declaration. The return is zero-extended from an unsigned halfword."
+    },
+    {
+      "name": "GameCameraSetScrimFlag",
+      "source_path": "src/recovered/game_camera_scrim.c",
+      "source_project": "sf2",
+      "sf2_source_commit": "d263cb4d58159ff68d0e2aa64d1f5d7e598b2d03",
+      "address": "0x80038788", "size": 8,
+      "target_sha256": "89524d2a79b5ad00c419e4760e12d3b2eadc50c7452d5c5bb554954892a20f00",
+      "sf2_january_prototype_address": "0x80037ADC", "sf2_january_prototype_sha256": "89524d2a79b5ad00c419e4760e12d3b2eadc50c7452d5c5bb554954892a20f00",
+      "sf2_retail_address": "0x80037940", "sf2_retail_sha256": "89524d2a79b5ad00c419e4760e12d3b2eadc50c7452d5c5bb554954892a20f00",
+      "sf3_august_address": "0x8003958C", "sf3_august_sha256": "89524d2a79b5ad00c419e4760e12d3b2eadc50c7452d5c5bb554954892a20f00",
+      "sf3_october_address": "0x80038858", "sf3_october_sha256": "89524d2a79b5ad00c419e4760e12d3b2eadc50c7452d5c5bb554954892a20f00",
+      "sf3_demo_ntsc_address": "0x80038E80", "sf3_demo_ntsc_sha256": "89524d2a79b5ad00c419e4760e12d3b2eadc50c7452d5c5bb554954892a20f00",
+      "sf3_demo_pal_s_address": "0x80038214", "sf3_demo_pal_s_sha256": "89524d2a79b5ad00c419e4760e12d3b2eadc50c7452d5c5bb554954892a20f00",
+      "source_provenance": "The SF2 January map names the adjacent 8- and 12-byte camera setters. Their complete 20-byte sequence has one aligned raw-identical hit in SF2 January and all five SF3 executables. SF2 natural C compiles exact at both SF2 builds and all five SF3 builds using pinned CDK. The byte offset 0x132C is the observed flag field in a partial camera view; the complete layout and original source declaration are not established."
+    },
+    {
+      "name": "GameCameraSetScrimFR",
+      "source_path": "src/recovered/game_camera_scrim.c",
+      "source_project": "sf2",
+      "sf2_source_commit": "d263cb4d58159ff68d0e2aa64d1f5d7e598b2d03",
+      "address": "0x80038790", "size": 12,
+      "target_sha256": "990205c1eae6c0882d15ac757d13216d3cafcb73e2c9f77b9a682ad2f985c4ba",
+      "sf2_january_prototype_address": "0x80037AE4", "sf2_january_prototype_sha256": "990205c1eae6c0882d15ac757d13216d3cafcb73e2c9f77b9a682ad2f985c4ba",
+      "sf2_retail_address": "0x80037948", "sf2_retail_sha256": "990205c1eae6c0882d15ac757d13216d3cafcb73e2c9f77b9a682ad2f985c4ba",
+      "sf3_august_address": "0x80039594", "sf3_august_sha256": "990205c1eae6c0882d15ac757d13216d3cafcb73e2c9f77b9a682ad2f985c4ba",
+      "sf3_october_address": "0x80038860", "sf3_october_sha256": "990205c1eae6c0882d15ac757d13216d3cafcb73e2c9f77b9a682ad2f985c4ba",
+      "sf3_demo_ntsc_address": "0x80038E88", "sf3_demo_ntsc_sha256": "990205c1eae6c0882d15ac757d13216d3cafcb73e2c9f77b9a682ad2f985c4ba",
+      "sf3_demo_pal_s_address": "0x8003821C", "sf3_demo_pal_s_sha256": "990205c1eae6c0882d15ac757d13216d3cafcb73e2c9f77b9a682ad2f985c4ba",
+      "source_provenance": "Contiguous with GameCameraSetScrimFlag in the SF2 January map, SF2 retail, and all five SF3 executables. SF2 natural C compiles exact in all seven builds. The store at camera byte offset 0x1328 retains only the low byte of the input word. The complete camera layout and formal source types are unknown."
     }
   ]
 }

@@ -514,6 +514,8 @@ int32_t EGSMathINT_ValueGetScaleForMultiplication(int32_t value, uint32_t *outpu
 int32_t EGSMath_ValueModulus(int32_t value, int32_t period, int32_t *output);
 int32_t EGSTextureSetSpriteTransparency(SfSprite *sprite, uint32_t mode);
 uint32_t CheckCallback(void);
+void GameCameraSetScrimFlag(void *camera, uint8_t flag);
+void GameCameraSetScrimFR(void *camera, uint32_t fr);
 int32_t EGSGeometry_ReverseTransformVector(SfOffset4 *input, uint32_t *matrix,
                                             SfOffset4 *output);
 int32_t EGSGeometry_VectorGetXZAngleFromZAxis(SfOffset4 *input,
