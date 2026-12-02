@@ -1,6 +1,6 @@
 # Retail overlay scope
 
-The current tracker credits 101 exact C placements totaling 6,780 bytes in
+The current tracker credits 104 exact C placements totaling 7,304 bytes in
 the six retail overlay code intervals. Some C routines have distinct exact
 placements in both `MENU.OVL` and `MENU2.OVL`, or in `TITLE.OVL` and
 `TITLE2.OVL`. Prototype and demo overlays supply comparisons only.
