@@ -7,7 +7,7 @@ and six `BIN/*.OVL` targets are identified by pinned SHA-256 values in
 `config/bytematch.json` and the [overlay scopes](OVERLAYS.md).
 
 The main-code category covers `0x80010000` through `0x8010B510` (exclusive),
-or 1,029,392 retail bytes. Its 306 reconstructed C routines match 29,484 bytes.
+or 1,029,392 retail bytes. Its 307 reconstructed C routines match 29,500 bytes.
 The six overlay-code intervals cover 220,888 file bytes; 127 verified overlay
 function placements match 10,156 bytes from C. Reused C bodies in distinct
 retail overlay files are counted at each verified file placement. The

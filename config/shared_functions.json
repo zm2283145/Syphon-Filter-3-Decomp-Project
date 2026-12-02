@@ -22438,6 +22438,25 @@
       "sf3_demo_pal_s_sha256": "f91c78e646a1b59ff26ccda6b74c31972e0f9ee16928c46682311b1075b6b81e",
       "regional_linker_symbols": {"august": {"SHReq": "0x800A726C"}, "october": {"SHReq": "0x800A5D04"}, "demo_ntsc": {"SHReq": "0x800A67A8"}, "demo_pal_s": {"SHReq": "0x800A530C"}},
       "source_provenance": "Own natural C from both complete named SF2 map intervals and all five uniquely located SF3 bodies. Both wrappers differ across builds only at their genuine JAL to mapped SHReq. First plain pinned CDK build matched both complete functions in all seven inputs, with no source variants or instruction-emitting assembly. Authored byte-pointer view observes signed halfword at +2 and, for deactivation, bit 0 of byte +39; it does not establish the original structure, callee prototype, or formal return type. SHReq code is not credited here."
+    },
+    {
+      "name": "CheckCallback",
+      "source_path": "src/recovered/check_callback.c",
+      "source_project": "sf2",
+      "sf2_source_commit": "3e4a01b7699f5259d8a91522a65c1d3a732b6800",
+      "address": "0x800F7A84", "size": 16,
+      "target_sha256": "3edc6bf75da9266a52a17119e24dcfeea707e0c772e17e5e7ab114d57a781bb4",
+      "linker_symbols": {"sf3_callback_halfword_start": "0x8011EAC6"},
+      "sf1_retail_address": "0x800E42D8", "sf1_retail_sha256": "d4be3027531057ff9a5e418495482c5f3a171f97d51a23d535a8d768a40f0aa3",
+      "sf1_prototype_address": "0x800DDEE8", "sf1_prototype_sha256": "057453d845f120c1d00bcd6b80e9d2287624d005c168eb6523b93de932c579b0",
+      "sf2_january_prototype_address": "0x800F2BD4", "sf2_january_prototype_sha256": "53c654a6cdccf5eb03834b3ccf7b7cd01d5a9cf33e66684710db7b0180ed3d28",
+      "sf2_retail_address": "0x800F4CB4", "sf2_retail_sha256": "04d2c7e9d660e54c377df03edd68a955c84303e9af17645f4e4c4ae20b0dff19",
+      "sf3_august_address": "0x800F9764", "sf3_august_sha256": "e841dc4bba2ca4d4b5f8d7584a2a71cb613444a45bcefbf4a5256960a4e5b3b1",
+      "sf3_october_address": "0x800F7B6C", "sf3_october_sha256": "726cacca68d1af644a0019c8686fc90dab588056781243007fea860dd841e9ce",
+      "sf3_demo_ntsc_address": "0x800F8328", "sf3_demo_ntsc_sha256": "daf28db2b3d8f1cc67d20700d66cbf774b0de65cfa99c2ec2e01018ddd2702d3",
+      "sf3_demo_pal_s_address": "0x800F6628", "sf3_demo_pal_s_sha256": "12c76e1f0b4d8aaad2672dc63fef715817ecb05f9b5f9cc6070619048b808444",
+      "regional_linker_symbols": {"august": {"sf3_callback_halfword_start": "0x80120C0E"}, "october": {"sf3_callback_halfword_start": "0x8011EBE6"}, "demo_ntsc": {"sf3_callback_halfword_start": "0x8011F57E"}, "demo_pal_s": {"sf3_callback_halfword_start": "0x8011D42E"}},
+      "source_provenance": "The SF1 prototype and SF2 January prototype maps both name a 16-byte CheckCallback; SF1's published matching ledger also pins retail and prototype fingerprints. In SF2 January it sits immediately before SetIntrMask. Its unique four-instruction getter shape occurs once in each SF3 main executable at the listed addresses, with the same next-function instruction prefix as SF2 SetIntrMask. Adapted natural C from SF2 compiles exact at SF2 January, SF2 retail, and all five SF3 builds using pinned CDK and build-specific halfword addresses. SF1 executable bytes were not independently rebuilt here. The byte linker label is the first byte of the observed halfword, not evidence for the original global declaration. The return is zero-extended from an unsigned halfword."
     }
   ]
 }
