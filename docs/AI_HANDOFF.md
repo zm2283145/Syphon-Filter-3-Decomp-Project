@@ -8,8 +8,14 @@ Use the Git CLI for GitHub work; push confirmed exact matches to `origin/main`.
 The original checkout at `D:\Claude\SF3` has separate unfinished user work.
 Do not overwrite or import it without reviewing its state.
 
-**Resumed at the user's request.** This source snapshot adds the independently
-qualified JUNGLE3 gated-vector148. The prior JUNGLE3 flag40 was published at
+**Resumed at the user's request.** This source snapshot adds independently
+reconstructed core `npcSetupHooks`72 after native qualification and unchanged
+first private/public matches in all eight inputs. The prior JUNGLE3
+gated-vector148 was published at `e8e0b3a01305ae6398ea8cbb4740cc822d646be3`;
+its exact push CI46957348815 finished successfully, with all40 final direct
+REST steps and immutable29-matcher/23-guard log proof. The actual report
+artifact's entire bytes equal both the published and verified local report.
+The prior JUNGLE3 flag40 was published at
 `9bbbfc49619c7feec57b9ef816cd46a3f2a5a374`; its original push CI46948724428
 recovered from the provider outage with all40 steps successful. The downloaded
 report's entire bytes equal both the published and verified local payload.
@@ -40,11 +46,11 @@ pickup note or private stash is not evidence of publication.
   Its SHA-256 is pinned in `config/bytematch.json`. Retail disc image:
   `D:\Claude\SF3\local\retail\Syphon Filter 3 (USA).bin`, pinned in
   `config/level_overlay_scope.json`. Neither binary is committed.
-- `config/shared_functions.json` has **329 exact C functions / 30,908 bytes**.
-  **328 / 30,856 bytes** lie in the main executable's ByteMatch code scope;
+- `config/shared_functions.json` has **330 exact C functions / 30,980 bytes**.
+  **329 / 30,928 bytes** lie in the main executable's ByteMatch code scope;
   one 52-byte shared function lies in an overlay.
 - The six standalone retail overlays have **164 exact C placements / 14,496
-  bytes**. Five FOG functions add288 bytes. The tracker has **497 exact physical placements / 45,640 bytes**
+  bytes**. Five FOG functions add288 bytes. The tracker has **498 exact physical placements / 45,712 bytes**
   overall. Its full code denominator is **1,255,808 bytes**; data scope is
   **20,664 target-only bytes**.
 - Six standalone overlay categories and four FOG level-overlay categories
@@ -290,7 +296,7 @@ derived runtime address/whole hash/genuine JAL, without changing compiler,
 alignment or existing main-callee policy. The1828 callee and236 reference
 remain native-only. All439 prior complete canonical ELF modules,329 shared
 rows/C/APIs and4 old FOG rows are retained; the new module makes440.
-Current authored C total is453. Ignored `local/analysis/fog-jungle3-gated-*`
+That round's authored C total was453. Ignored `local/analysis/fog-jungle3-gated-*`
 holds native/private/public/baseline/finish/publication proof and inventory.
 
 The distinct installer at `[0xD9C,0xDD4)`/`0x801516EC` is held56/52
@@ -310,6 +316,45 @@ No peer C body read/import/compiler attempt, masks/register broadening or
 semantic-function absence claim follows. `anim-sector-native-absence.json`
 preserves the native-only rejection. SF1's HMD92/A0/Point212 differs from the
 already canonical SF3 HMD76/A1/Point208 and adds no source or duplicate credit.
+
+## Native core NPC hooks
+
+`npcSetupHooks`72 at `0x80079AEC` is independently authored C, not a peer
+source import or a retry of the JUNGLE3 caller. Both actual SF2 prototype
+maps name the complete72; strict full72 with only its eight genuine
+HI16/LO16 fields is unique in all eight inputs. Full EXE/MAP/boot pins,
+previous JR/delay, next prologue, fresh canonical PostMessage796/table
+bindings, all329 old C ranges and1548 recursive JSON files were checked
+before C. The sole prior observation was a native-only callee reference.
+
+The routine saves the indexed canonical guest-address array value, stores
+raw A1/A2/A3 words to `0x80138640/638/63C` in that order, then follows
+object-address28 and sets bit `0x40000` in pointed word4. Minimum32/natural4
+object and8/natural4 pointed views, and4/natural4 global views, do not recover
+callback prototypes, original layout, capacity, ownership, null-safety,
+formal return/ABI or runtime behavior. Extern slots allocate no data.
+
+First ordinary private retail72 matched in1.224897720s, followed by the
+same source in the other seven inputs; the public source is unchanged and
+also checked in all eight. No variants/new types/qualifiers/barriers/new
+flags/PSX/profile/tool forcing. All440 old complete canonical ELF modules,
+all329 old shared rows/C/APIs, five FOG rows and all tools/tests/scopes are
+retained; the new core module makes441. The authored total is454. Ignored
+`local/analysis/npc-hooks-*` holds native/private/public/baseline/finish/
+publication evidence and the exact canonical inventory.
+
+The distinct JUNGLE3 event entry `[CB0,D9C)`/`80151600` remains a private
+first236/232 nonmatch, unshared and unretried. Its address-only888 and
+canonical148 references, direct72/140 callees, table and tail bindings were
+qualified before C; no code-address binder workaround was added afterward.
+The AFRICA2 chain entry is `[604,774)`/`80150F54`/368, not the360-byte
+stack-prologue slice starting60C: preceding LUI/LW and genuine entry
+materialization pin the corrected boundary before C. Its first ordinary372
+is also held private/unretried. Thus the preceding context is1468, not1476.
+The separate AFRICA2 helper116/112 is likewise held, as are installer56/52
+and Reset72/56. Their ignored `fog-jungle3-object-*`, `fog-africa2-chain-*`
+and `fog-africa2-vector-*` receipts preserve first-attempt evidence; none
+receives new C, data, callee or copy credit.
 
 ## Reproduce this tracker
 

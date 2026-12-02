@@ -1,9 +1,21 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **329 exact C functions, 30,908 code bytes**:
-38 source adaptations from SF1, 186 from SF2, and 105 independently reconstructed
+The SF3 retail build now has **330 exact C functions, 30,980 code bytes**:
+38 source adaptations from SF1, 186 from SF2, and 106 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
+
+`npcSetupHooks` adds the complete72 at retail `0x80079AEC`, independently
+reconstructed from native code rather than imported C. Both SF2 prototype
+maps name the72-byte function; strict whole-body identity, the canonical
+object-address table and genuine JUNGLE3 caller were qualified before C.
+The first ordinary private and unchanged public source each match all five
+SF3 inputs plus SF2 disc4, January and retail with the pinned CDK/default-G0
+profile. It saves the indexed object address, writes three raw argument words
+in native order, then follows object-address28 and sets bit `0x40000` in
+pointed word4. Minimum32/natural4 object and8/natural4 state views do not
+establish original callback types, layout, capacity, ownership or runtime
+safety. No data allocation or JUNGLE3 caller bytes receive new credit.
 
 Nine authored C routines from the [SF1 decomp](https://github.com/zm2283145/Syphon-Filter-Decompilation)
 at commit `179a45a02017f904ae8ce159f1c681fe4226aa0a` were adapted into
