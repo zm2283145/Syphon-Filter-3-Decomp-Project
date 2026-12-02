@@ -38,14 +38,22 @@ body compiles exactly with the project's pinned PSX profile. The same C
 under the pinned CDK profile was 88 bytes because it scheduled one address
 setup into a call delay slot; the PSX profile reproduces the original NOP.
 The global and callee names in the C are descriptive minimum views.
-Together the six C routines credit 220 retail overlay code bytes, separately
+The 124-byte `DecDCTin` at `[0x1430, 0x14AC)` updates two flags in the input
+header and passes its low halfword to a decoded callee. Its two internal J26
+targets independently map file offsets `0x1460` and `0x148C` to runtime
+addresses using the same inferred additive base `0x80146950`; the linked
+entry is therefore `0x80147D80`. This inference is checked by the complete
+CDK rebuild and does not replace a loader trace. The entire body matches,
+SHA-256 `fb4e784ae8ca88ff1a1fb4cdd864aef7cbc798b490bd7927836082f094921d7b`.
+The authored header view and callee prototype are minimum C representations.
+Together the seven C routines credit 344 retail overlay code bytes, separately
 from the main EXE.
 
 The retail code partition is `[0x340, 0x4580)` (16,960 bytes, SHA-256
 `c14fd4e2a73ff0e044067f84f0de6e273dc6d9712baf73120c57a223f668ca1f`).
 The preceding string and padding end at `0x33F`. At the far end, the last
 `JR T2` stub has its delay instruction at `0x4578` and a NOP at `0x457C`;
-the data table begins at `0x4580`. The 220 matched C bytes lie within this
+the data table begins at `0x4580`. The 344 matched C bytes lie within this
 code range; the rest remains unmatched.
 
 The same SF2 map lists `movie.data` as `0x1040` bytes and `movie.bss` as

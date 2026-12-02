@@ -885,6 +885,7 @@ void MovieResync(void);
 void DecDCTout(void);
 void DecDCToutCallback(uint32_t value);
 int32_t MovieClose(void);
+void DecDCTin(uint32_t *header, uint32_t mode);
 void MenuSetPendingStateIfActive(void);
 void GSActivateGameObject(const uint8_t *object);
 void GSDeactivateGameObject(const uint8_t *object);

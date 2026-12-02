@@ -112,6 +112,22 @@
       },
       "source_provenance": "SF2 mapped MovieClose occupies 92B before DecDCTReset; SF3 retail starts 0x1390 with bounded 92-byte body then a NOP alignment word. C independently reconstructed from full SF3 body and decoded references; callee/data names and types are authored minimum views. Existing pinned PSX profile first trial is exact, while pinned default CDK first trial compiled 88B with a different address-setup delay slot.",
       "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "DecDCTin",
+      "scope": "movie_overlay",
+      "address": "0x80147D80",
+      "address_role": "runtime_mapping_inferred_from_two_independent_internal_J26_targets; loader validation pending; retail identity is target file, offset and SHA-256",
+      "size": 124,
+      "target_sha256": "fb4e784ae8ca88ff1a1fb4cdd864aef7cbc798b490bd7927836082f094921d7b",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x1430",
+      "target_file_sha256": "6efbb6baaefadb8aec9553df10dc1f3189a79585c099f108ea3a5850cbd3161c",
+      "source_path": "src/recovered/movie_dct_input.c",
+      "linker_symbols": {
+        "movieDecodeInput": "0x80147F30"
+      },
+      "source_provenance": "SF2 Dec 1999 SYPHON.MAP names DecDCTin before DecDCTout. Independently reconstructed from complete SF3 retail MOVIE body. Two internal J26s consistently map file offset to runtime address with additive base 0x80146950; external JAL target separately decoded. Authored argument and callee types are minimum C views."
     }
   ],
   "retail_movie_data": {
