@@ -10,5 +10,5 @@
   "code_sha256": "59bf5107f18bde27d81d59d59b0ea24720745723d4040b7753395b9639691647",
   "matching_build_ready": true,
   "report_directory": "config/progress",
-  "note": "Categories main_code, overlay_code and overlay_data partition the pinned retail inputs. Main and overlay function inventories are provisional; only exact linked C receives matched credit. Overlay coordinates are file offsets, not verified runtime load addresses."
+  "note": "The main_code category tracks retail executable code. Aggregate overlays, overlay_code and overlay_data categories and one category for each of the six retail overlay files expose supported code and data scopes, following the SF1 tracker layout. A file's code or data units appear in both its file category and the corresponding aggregate categories; overall totals count each unit once. Only exact linked C receives matched credit. Overlay coordinates are file offsets, not verified runtime load addresses."
 }

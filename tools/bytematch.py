@@ -13,8 +13,9 @@ import shutil
 import struct
 from pathlib import Path, PurePosixPath
 
-from overlay_progress import (CODE_SCOPE, DATA_SCOPE, expected_overlay_units,
-                              verify_overlay_inputs)
+from overlay_progress import (CODE_SCOPE, DATA_SCOPE, category_definitions,
+                              category_totals, expected_overlay_units,
+                              overlay_categories, verify_overlay_inputs)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -105,13 +106,13 @@ def validate_report(report, expected_total):
                 or not candidate.exists()):
             raise ValueError("Unit source_path must exist inside this repository")
         if unit["name"].startswith("core/"):
-            category = "main_code"
+            categories_for_unit = ["main_code"]
         elif unit["name"] in {item["name"] for item in overlay}:
-            category = next(item["category"] for item in overlay
-                            if item["name"] == unit["name"])
+            categories_for_unit = overlay_categories(next(
+                item for item in overlay if item["name"] == unit["name"]))
         else:
             raise ValueError(f"Unexpected report unit: {unit['name']}")
-        if unit["metadata"].get("progress_categories") != [category]:
+        if unit["metadata"].get("progress_categories") != categories_for_unit:
             raise ValueError(f"Incorrect report category: {unit['name']}")
     for item in overlay:
         unit = by_name.get(item["name"])
@@ -125,12 +126,11 @@ def validate_report(report, expected_total):
             raise ValueError(f"Incorrect overlay unit measures: {item['name']}")
     categories = report.get("categories", [])
     if [category.get("id") for category in categories] != [
-            "main_code", "overlay_code", "overlay_data"]:
+            category["id"] for category in category_definitions()]:
         raise ValueError("Missing ByteMatch categories")
-    for category, expected_code, expected_match, expected_data in zip(
-            categories, (expected_total, overlay_code, 0),
-            (matched - overlay_matched, overlay_matched, 0),
-            (0, 0, overlay_data)):
+    targets = category_totals(overlay, expected_total, matched - overlay_matched)
+    for category in categories:
+        expected_code, expected_match, expected_data = targets[category["id"]]
         values = category.get("measures", {})
         if (int(values.get("total_code", 0)) != expected_code
                 or int(values.get("matched_code", 0)) != expected_match

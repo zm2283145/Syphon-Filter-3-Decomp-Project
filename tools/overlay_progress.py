@@ -11,6 +11,40 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CODE_SCOPE = ROOT / "config/overlay_code_scope.json"
 DATA_SCOPE = ROOT / "config/overlay_data_scope.json"
+
+
+def overlay_categories(item):
+    """Aggregate and file-specific ByteMatch categories for one overlay unit."""
+    return [item["category"], "overlays", "overlay_" + Path(item["file"]).stem.lower()]
+
+
+def category_definitions():
+    code, _ = scopes()
+    categories = [
+        {"id": "main_code", "name": "Main executable code"},
+        {"id": "overlays", "name": "Supported overlays"},
+        {"id": "overlay_code", "name": "Overlay code"},
+        {"id": "overlay_data", "name": "Overlay data"},
+    ]
+    categories.extend({"id": "overlay_" + row["name"].lower(),
+                       "name": row["name"] + ".OVL"}
+                      for row in code["overlays"])
+    return categories
+
+
+def category_totals(overlay, main_total, main_matched):
+    totals = {row["id"]: [0, 0, 0] for row in category_definitions()}
+    totals["main_code"] = [main_total, main_matched, 0]
+    for item in overlay:
+        for category in overlay_categories(item):
+            values = totals[category]
+            if item["kind"] == "code":
+                values[0] += item["size"]
+                if item["recovered"]:
+                    values[1] += item["size"]
+            else:
+                values[2] += item["size"]
+    return totals
 MANIFESTS = (ROOT / "config/shared_functions.json",
              ROOT / "config/overlay_functions.json",
              ROOT / "config/overlay_init_functions.json",
@@ -35,6 +69,7 @@ MANIFESTS = (ROOT / "config/shared_functions.json",
              ROOT / "config/overlay_retail_round19.json",
              ROOT / "config/overlay_retail_round20.json",
              ROOT / "config/overlay_retail_round21.json",
+             ROOT / "config/overlay_retail_round22.json",
              ROOT / "config/overlay_title_peers.json",
              ROOT / "config/overlay_title2_peers.json",
              ROOT / "config/overlay_menu2_peers.json")
@@ -116,7 +151,7 @@ def expected_overlay_units():
                                       "overlay_retail_round15", "overlay_retail_round16",
                                       "overlay_retail_round17", "overlay_retail_round18",
                                       "overlay_retail_round19", "overlay_retail_round20",
-                                      "overlay_retail_round21"}
+                                      "overlay_retail_round21", "overlay_retail_round22"}
                     and original["target_sha256"] != credit["target_sha256"]):
                 raise ValueError(f"Overlay function fingerprint differs: {credit['name']}")
             if credit.get("source_manifest") != f"{manifest_name}.json":
@@ -183,7 +218,7 @@ def expected_overlay_units():
             if manifest_name in {"overlay_retail_round7", "overlay_retail_round8",
                                  "overlay_retail_round9", "overlay_retail_round18",
                                  "overlay_retail_round19", "overlay_retail_round20",
-                                 "overlay_retail_round21"}:
+                                 "overlay_retail_round21", "overlay_retail_round22"}:
                 profile = next(p for p in manifest["profiles"] if p["build"] == "retail")
                 placements = [place for place in profile["placements"]
                               if place["name"] == credit["name"]]

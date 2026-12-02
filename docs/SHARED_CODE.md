@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **316 exact C functions, 29,896 code bytes**:
-34 source adaptations from SF1, 177 from SF2, and 105 independently reconstructed
+The SF3 retail build now has **322 exact C functions, 30,588 code bytes**:
+38 source adaptations from SF1, 179 from SF2, and 105 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -15,6 +15,16 @@ also identifies eight of these as exact full intervals at separate addresses.
 SF1 retail; SF2 map evidence is not claimed for that routine.
 The local prototype map and executable fingerprints are recorded in the
 shared-function manifest.
+
+SF1's natural C for `CameraDisplay` and `EGSHogGetBlockByName` now matches
+complete SF3 retail bodies at `0x8002F404` and `0x800277AC`. Both SF2
+prototype and retail bodies also rebuild exactly from the adapted sources.
+The HOG routine calls the independently identified `strcmp` in each build;
+its header and stack-frame views do not establish original declarations.
+SF1's `EGSTextureCreate` adds a 100-byte exact SF3 retail body at
+`0x80025EAC`. It calls the map-named `GsGetTimInfo` at the native address
+for each build. The adapted C rebuilds exactly in SF2 January and retail and
+all five SF3 executables; its 44-byte sprite record is an observed view.
 
 SF1's prototype map also names the 16-byte `CheckCallback`, and its matching
 ledger pins retail and prototype fingerprints. SF2's January prototype map
@@ -185,7 +195,18 @@ only once. SF1's separately private 136-byte work was not read or searched.
 | `EGSGeometry_ReverseTransformVector` | `0x800E2338` | `0x80028830` | `0x800290F0` | 40 |
 | `EGSTextureSetSpriteTransparency` | `0x800DE31C` | `0x80025764` | `0x800261C0` | 108 |
 | `EGSMath_ValueModulus` | `0x800D92F0` | `0x800225A0` | `0x80022FFC` | 132 |
-| **SF1-sourced subtotal** | | | | **2,608** |
+| `CameraDisplay` | `0x80018388` | `0x8002EBCC` | `0x8002F404` | 76 |
+| `EGSHogGetBlockByName` | `0x800DFD64` | `0x80026E88` | `0x800277AC` | 332 |
+| `EGSTextureCreate` | `0x800DDD24` | `0x80025450` | `0x80025EAC` | 100 |
+| `LevelGetGameObjectMatrix` | `0x8001704C` | `0x8002D570` | `0x8002DE28` | 140 |
+| **SF1-sourced subtotal** | | | | **3,256** |
+
+`LevelGetGameObjectMatrix` copies the 32-byte matrix at offset 4 of a
+76-byte level object record, after checking the object index against a
+GP-relative count. The adapted SF1 C compiles to the complete 140-byte
+body in SF2 January and retail and all five supplied SF3 executables.
+The SF2 January map supplies its name and boundary. The observed offsets
+support this limited record view, not an original full structure definition.
 
 SF1 recovered the signed-magnitude threshold routine in C. Both SF2
 prototype maps name the same complete 104-byte function; unique aligned
@@ -940,8 +961,20 @@ This does not establish a runtime overlay load address or add caller C credit.
 | `EGSDisplayDeletePoly` | `0x80012878` | `0x800128D8` | `0x800129C8` | 72 |
 | `NPCGetGeneratorNumRemaining` | `0x8007EE84` (different body) | `0x800801C8` | `0x800827A8` | 28 |
 | `iCollisionGobjGetLowCeilingBox` | `0x8008FE94` (different offset) | `0x80091B80` | `0x800943C4` | 28 |
-| **SF2-sourced subtotal** | | | | **20,684** |
-| **Subtotal from sibling C** | | | | **23,292** |
+| `ResetProbTimers` | `0x8004B460` | `0x8004B9DC` | `0x8004CEEC` | 32 |
+| `CdLastPos` | `0x800F3C3C` | `0x800F5D1C` | `0x800F8AEC` | 12 |
+| **SF2-sourced subtotal** | | | | **20,728** |
+| **Subtotal from sibling C** | | | | **23,984** |
+
+SF2's newly published `ResetProbTimers` source matches a unique complete
+32-byte body in each SF3 executable. The SF2 January map supplies its name,
+and the adapted C rebuilds exactly in SF2 January, SF2 retail, and all five
+SF3 builds. The global's address changes by build; its original name and the
+full state structure remain unknown.
+The SF2 January map also names `CdLastPos`. Its complete 12-byte return of a
+data address occurs once in each of the seven supplied SF2/SF3 executables,
+and the adapted C compiles exactly at every address. The returned data
+object's original type and size are still unknown.
 
 `SpriteDestroyMulti` is an eight-byte `JR RA` with a word store at input
 offset 4 in the delay slot. Both SF2 prototype maps name it immediately
@@ -1852,7 +1885,7 @@ the SF3 code returns the matching node address.
 | `GSDeactivateGameObject` | `0x8009E114` | `0x800A5CEC` | 56 |
 | `SetNextTickAllowMsgLongText` | `0x800A4D7C` | `0x800ACC00` | 32 |
 | **SF3 map-guided/native subtotal** | | | **6,604** |
-| **Grand total** | | | **29,896** |
+| **Grand total** | | | **30,588** |
 
 The newly reconstructed `TextSetStringSpeed` calls the independently bounded
 64-byte `iGetString` entry, returns zero when that entry yields no string,
@@ -2863,7 +2896,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 316 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 322 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -2898,7 +2931,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 29,896 exact bytes, 29,844 lie in the main code scope
+module ownership. Of the 30,588 exact bytes, 30,536 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

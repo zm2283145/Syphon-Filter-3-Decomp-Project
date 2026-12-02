@@ -15,7 +15,9 @@ from bootstrap_matching import ROOT, bootstrap
 from bytematch import CONFIG_PATH, prepare, scope, sha256, verify_target
 from elf32 import function_bytes, write_data_elf, write_text_elf
 from match_shared import BUILD, MANIFEST
-from overlay_progress import expected_overlay_units, verify_overlay_inputs
+from overlay_progress import (category_definitions, category_totals,
+                              expected_overlay_units, overlay_categories,
+                              verify_overlay_inputs)
 
 PROGRESS = ROOT / "config/progress/SCUS_946.40_MAIN"
 OUTPUT = ROOT / "local/build/objdiff"
@@ -43,6 +45,7 @@ OVERLAY_BUILDS = {"shared_functions": BUILD,
                   "overlay_retail_round19": ROOT / "local/build/overlay_retail_round19/retail",
                   "overlay_retail_round20": ROOT / "local/build/overlay_retail_round20/retail",
                   "overlay_retail_round21": ROOT / "local/build/overlay_retail_round21/retail",
+                  "overlay_retail_round22": ROOT / "local/build/overlay_retail_round22/retail",
                   "overlay_title_peers": ROOT / "local/build/title_peers",
                   "overlay_title2_peers": ROOT / "local/build/title2_peers",
                   "overlay_menu2_peers": ROOT / "local/build/menu2_peers"}
@@ -59,7 +62,7 @@ def overlay_build_root(item):
     if item["manifest"] in {"overlay_retail_round7", "overlay_retail_round8",
                             "overlay_retail_round9", "overlay_retail_round18",
                             "overlay_retail_round19", "overlay_retail_round20",
-                            "overlay_retail_round21"}:
+                            "overlay_retail_round21", "overlay_retail_round22"}:
         return ROOT / "local/build" / item["manifest"] / "retail" / item["function"]
     return OVERLAY_BUILDS[item["manifest"]]
 
@@ -143,7 +146,7 @@ def summary(config, report):
         elif name in overlay_by_name:
             item = overlay_by_name[name]
             if name in overlay_observed or unit["metadata"].get(
-                    "progress_categories") != [item["category"]]:
+                    "progress_categories") != overlay_categories(item):
                 raise ValueError(f"Invalid overlay category: {name}")
             total_field = "total_code" if item["kind"] == "code" else "total_data"
             matched_field = "matched_code" if item["kind"] == "code" else "matched_data"
@@ -166,11 +169,11 @@ def summary(config, report):
         raise ValueError("Objdiff units do not cover the complete code/data scope")
     categories = report.get("categories", [])
     if [item.get("id") for item in categories] != [
-            "main_code", "overlay_code", "overlay_data"]:
+            item["id"] for item in category_definitions()]:
         raise ValueError("ByteMatch category list differs from the configured scope")
-    targets = [(end - start, matched_bytes, 0),
-               (overlay_code, overlay_matched, 0), (0, 0, overlay_data)]
-    for category, (code_bytes, exact_bytes, data_bytes) in zip(categories, targets):
+    targets = category_totals(overlay, end - start, matched_bytes)
+    for category in categories:
+        code_bytes, exact_bytes, data_bytes = targets[category["id"]]
         values = category["measures"]
         if (int(values.get("total_code", 0)) != code_bytes
                 or int(values.get("matched_code", 0)) != exact_bytes
@@ -254,7 +257,7 @@ def generate(config, target):
         target_name = f"target_{slug}.elf"
         base_name = f"base_{slug}.elf"
         metadata = {"source_path": item.get("source_path", "src/unrecovered/README.md"),
-                    "progress_categories": [item["category"]], "complete": False}
+                    "progress_categories": overlay_categories(item), "complete": False}
         if item["kind"] == "data":
             write_data_elf(OUTPUT / target_name, payload)
         else:
@@ -274,11 +277,7 @@ def generate(config, target):
         units.append(row)
     (OUTPUT / "objdiff.json").write_text(
         json.dumps({"build_target": False, "build_base": False,
-                    "progress_categories": [
-                        {"id": "main_code", "name": "Main executable code"},
-                        {"id": "overlay_code", "name": "Overlay code"},
-                        {"id": "overlay_data", "name": "Overlay data"},
-                    ],
+                    "progress_categories": category_definitions(),
                     "units": units}, indent=2) + "\n"
     )
     objdiff = bootstrap()
@@ -288,9 +287,9 @@ def generate(config, target):
     report = json.loads(report_path.read_text())
     # objdiff omits zero-valued data matches for target-only .data sections.
     data_rows = [report] + [row for row in report.get("categories", [])
-                            if row.get("id") == "overlay_data"] + [
+                            if int(row.get("measures", {}).get("total_data", 0))] + [
         row for row in report["units"] if row.get("metadata", {}).get(
-            "progress_categories") == ["overlay_data"]]
+            "progress_categories", [None])[0] == "overlay_data"]
     for row in data_rows:
         values = row["measures"]
         if int(values.get("total_data", 0)) and "matched_data" not in values:

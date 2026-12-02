@@ -22675,6 +22675,284 @@
         }
       },
       "source_provenance": "SF2 January prototype map names this complete function. Its full native body has one aligned masked-shape hit in each of the five SF3 main executables. The only variable instruction is the genuine JAL to the version-specific EGSListAdd or EGSListRemove already identified in SF3. Adapted SF2 natural C compiled exact at SF2 January, SF2 retail, and all five SF3 addresses with pinned CDK. Display/list field offsets are minimum observed views, not complete original type declarations."
+    },
+    {
+      "name": "CameraDisplay",
+      "source_path": "src/recovered/camera_display.c",
+      "source_project": "sf1",
+      "sf1_source_commit": "dbd1ccf0ce71749e0c7099a98a0a2596edd40bd4",
+      "address": "0x8002F404",
+      "size": 76,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "dd07ecca4821b4699df66520316f9d512214e532e16572008cda3f0d73d06fe6",
+      "sf1_retail_address": "0x80018388",
+      "sf1_retail_sha256": "e58c5df98cee96c0f7b5dcca8d308a87cf823095e19971395ae86133937e7241",
+      "sf1_prototype_address": "0x80017FC8",
+      "sf2_january_prototype_address": "0x8002EBCC",
+      "sf2_january_prototype_sha256": "5d6b93b97ac51ddc8032701ddfd698764ab3be65ad9676147d7f833b9f625ff2",
+      "sf2_retail_address": "0x8002E93C",
+      "sf2_retail_sha256": "85d46f14a0ec0b03630db87c003fcc94737e46ec42d8e994c28b3b037bc8ce03",
+      "sf3_august_address": "0x80030198",
+      "sf3_august_sha256": "1e45d56f7e4d23b5fdea24c5748ec34eb7c9214fe1da6853fc85829788ad0c2f",
+      "sf3_october_address": "0x8002F4D4",
+      "sf3_october_sha256": "6ba712aa00c651622760a4cdd2dd5527c51a4628289fdebb66d3c486a4c06a8f",
+      "sf3_demo_ntsc_address": "0x8002FA8C",
+      "sf3_demo_ntsc_sha256": "6a2f6a365e50f4cdb4de15c906f0a3ecf28a60a74b318b53400488ebda3c0e28",
+      "sf3_demo_pal_s_address": "0x8002EE90",
+      "sf3_demo_pal_s_sha256": "963912b81cd68da8591f02276c289684beca50e27b9c01c3cb74219373c8fa45",
+      "source_provenance": "Adapted from SF1 natural C and its pinned exact retail ledger. Both SF2 prototype map and complete native body identify this routine. One corresponding complete body occurs in each of the five SF3 main executables. The adapted C compiles exact at SF2 January, SF2 retail, and all five SF3 addresses with the pinned gcc-2.7.2-psx. The observed camera display pointer and halfword flag at offset 6 are partial structure views; the original full types are unknown."
+    },
+    {
+      "name": "EGSHogGetBlockByName",
+      "source_path": "src/recovered/hog_get_block_by_name.c",
+      "source_project": "sf1",
+      "sf1_source_commit": "a2a51b2b4151c5081d49a386bf700a4f7c224a2e",
+      "address": "0x800277AC",
+      "size": 332,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "c92d1762f31ade9c7abb1823ca2c14dc7245fdd50d0a21dffc6b377485f91702",
+      "sf1_retail_address": "0x800DFD64",
+      "sf1_retail_sha256": "404548c9973c07ed469119e4e8dfad451b349550679ade271952a7b5c7d0f2f4",
+      "sf1_prototype_address": "0x800D99F0",
+      "linker_symbols": {
+        "strcmp": "0x800FB018"
+      },
+      "sf2_january_prototype_address": "0x80026E88",
+      "sf2_january_prototype_sha256": "84f73f4fb976df82cc1309eda78460970375b43799487a95b335ab61029c0a11",
+      "sf2_retail_address": "0x80026E00",
+      "sf2_retail_sha256": "7d3f5b117f33795d38f1110e652e6ffefefc9129b9bf82ca20b502a2480e6a0a",
+      "sf3_august_address": "0x8002837C",
+      "sf3_august_sha256": "3c0833826a81f7f5b1b03b187e182da578fcc664e7ecddc879be61a0ad8d894f",
+      "sf3_october_address": "0x80027868",
+      "sf3_october_sha256": "3b2e6008fa16e09922627efcd54b5cff7acfd4415f2e5f89814e32c417562c80",
+      "sf3_demo_ntsc_address": "0x80027C04",
+      "sf3_demo_ntsc_sha256": "2237cb1743909e4f72ade6f99f90e043410b4b0f7215d7dea78bbe22c03f37d1",
+      "sf3_demo_pal_s_address": "0x800271CC",
+      "sf3_demo_pal_s_sha256": "67891c81e4f39f5607cafaf6bb29c9e48c95add3fcca1dae49fb23170cdb0184",
+      "regional_linker_symbols": {
+        "august": {
+          "strcmp": "0x800FCE74"
+        },
+        "october": {
+          "strcmp": "0x800FB23C"
+        },
+        "demo_ntsc": {
+          "strcmp": "0x800FBA5C"
+        },
+        "demo_pal_s": {
+          "strcmp": "0x800F9E58"
+        }
+      },
+      "source_provenance": "Adapted from SF1 natural C and its pinned exact retail ledger. Both SF2 prototype map and complete native body identify this routine. One corresponding complete body occurs in each of the five SF3 main executables. The adapted C compiles exact at SF2 January, SF2 retail, and all five SF3 addresses with the pinned gcc-2.7.2-cdk. The only external call binds the independently identified strcmp entry in each build. HOG header offsets and the observed stack frame area are bounded views, not proof of original declarations."
+    },
+    {
+      "name": "EGSTextureCreate",
+      "source_path": "src/recovered/texture_create.c",
+      "source_project": "sf1",
+      "sf1_source_commit": "a2a51b2b4151c5081d49a386bf700a4f7c224a2e",
+      "address": "0x80025EAC",
+      "size": 100,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "target_sha256": "74ee8d9b2a442e062f15a74776bdb68e77f6f1ed0f1441204c4c4d2f5b8952ee",
+      "linker_symbols": {
+        "GsGetTimInfo": "0x800F9CD8"
+      },
+      "sf1_retail_address": "0x800DDD24",
+      "sf1_retail_sha256": "1aaa9f13e9662924068c0926fbd521b22fd762125c819e46c86781ff31ff43c7",
+      "sf1_prototype_address": "0x800D7944",
+      "sf2_january_prototype_address": "0x80025450",
+      "sf2_january_prototype_sha256": "b106bf8c61d0ee2e43d8ec337b3fc0cdd052af752a5e4debf30840e02fb869dc",
+      "sf2_retail_address": "0x80025708",
+      "sf2_retail_sha256": "05935a4e8af8f31739b22030c15a67c26daef8b180da5c2b2dcf9a933caff739",
+      "sf3_august_address": "0x800266AC",
+      "sf3_august_sha256": "80c100a2948ae61ff9d93f9cf9d8191ac01a28ea510ca80599578b529ff7abfd",
+      "sf3_october_address": "0x80025F68",
+      "sf3_october_sha256": "7f8e1ace426286a687ba645f3f728341c11167e77330790fdd0a5ae8ceaba9ac",
+      "sf3_demo_ntsc_address": "0x80025F34",
+      "sf3_demo_ntsc_sha256": "2a5616bf91ba23cc16a7734817968961fd2c85575db720951361c01754cfee31",
+      "sf3_demo_pal_s_address": "0x800258CC",
+      "sf3_demo_pal_s_sha256": "f789f6f91b6d01eea6cf45da837eb20c23f749af023776ef2f06b660bc198cc2",
+      "regional_linker_symbols": {
+        "august": {
+          "GsGetTimInfo": "0x800FBB34"
+        },
+        "october": {
+          "GsGetTimInfo": "0x800F9EFC"
+        },
+        "demo_ntsc": {
+          "GsGetTimInfo": "0x800FA71C"
+        },
+        "demo_pal_s": {
+          "GsGetTimInfo": "0x800F8B18"
+        }
+      },
+      "source_provenance": "Adapted from SF1 natural C and its pinned exact retail ledger. SF2 January's prototype map names the complete 100-byte function and its GsGetTimInfo callee. One corresponding full body occurs in each SF3 executable. The adapted C compiles exact at SF2 January, SF2 retail, and all five SF3 addresses with pinned PSX GCC and the genuine version-specific JAL. Only the observed 44-byte sprite record fields and TIM header checks are represented; original full declarations and texture runtime behavior are not established."
+    },
+    {
+      "name": "LevelGetGameObjectMatrix",
+      "source_path": "src/recovered/level_object_matrix.c",
+      "source_project": "sf1",
+      "sf1_source_commit": "179a45a02017f904ae8ce159f1c681fe4226aa0a",
+      "address": "0x8002DE28",
+      "size": 140,
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "target_sha256": "2878b0f739faf521834278342cba6322eeaac22d38aa4d4440ecfb2d148d8863",
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gLevelGameObjCount": "0x801222B4",
+        "gameObjectsInfo": "0x80121BFC"
+      },
+      "sf1_retail_address": "0x8001704C",
+      "sf1_retail_sha256": "33bbbccd8808bfbb1a550a0bc8207fd730a8c630d2a8ac385120d35995d087b3",
+      "sf2_january_prototype_address": "0x8002D570",
+      "sf2_january_prototype_sha256": "37efb229249f7326bd0bc5fcf91865a7edf9b15b612e92f71ba4550bba67c555",
+      "sf2_retail_address": "0x8002D2B4",
+      "sf2_retail_sha256": "079cfaee7835f5d80891c140badf7bc58f1835814f5689a1954f1cc0fa4a306d",
+      "sf3_august_address": "0x8002EBC4",
+      "sf3_august_sha256": "cbd3bb32caf895d9f71980ac661ee3b304e13ab665cc066bca1bd226abd8b8d9",
+      "sf3_october_address": "0x8002DEF8",
+      "sf3_october_sha256": "f7579e28e903dbd8f399e8e1dacf15e1d701e9a289c75fdb9d00d4991015885c",
+      "sf3_demo_ntsc_address": "0x8002E4B0",
+      "sf3_demo_ntsc_sha256": "606dd63160773ce18dc6fdc0d74360b376f43ac252537c5ea05f1d7d0b571db1",
+      "sf3_demo_pal_s_address": "0x8002D8B4",
+      "sf3_demo_pal_s_sha256": "bd3909cc8878707fbd297e95faccefd75bb6c379dcb7d0635037048f02ec1ca5",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "gLevelGameObjCount": "0x80124448",
+          "gameObjectsInfo": "0x80123D88"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "gLevelGameObjCount": "0x801223DC",
+          "gameObjectsInfo": "0x80121D24"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "gLevelGameObjCount": "0x80122DC4",
+          "gameObjectsInfo": "0x80122704"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "gLevelGameObjCount": "0x80120C1C",
+          "gameObjectsInfo": "0x80120580"
+        }
+      },
+      "sf2_linker_symbols": {
+        "sf2_january_prototype": {
+          "_gp": "0x8011CACC",
+          "gLevelGameObjCount": "0x8011D40C",
+          "gameObjectsInfo": "0x8011CDB8"
+        },
+        "sf2_retail": {
+          "_gp": "0x8011EC64",
+          "gLevelGameObjCount": "0x8011F564",
+          "gameObjectsInfo": "0x8011EEF8"
+        }
+      },
+      "source_provenance": "Adapted from SF1 natural C and its pinned 140-byte exact retail ledger. The SF2 January prototype map names the complete function; its body and the SF2 retail and five SF3 bodies each compile exactly from this adapted C with pinned CDK GCC, a 76-byte level record, and genuine GP-relative globals. Each address is a unique complete body in its executable. The partial record view establishes only the matrix at offset 4."
+    },
+    {
+      "name": "ResetProbTimers",
+      "source_path": "src/recovered/reset_prob_timers.c",
+      "source_project": "sf2",
+      "sf2_source_commit": "675f83abea10d45d453272f6742172d325d353b4",
+      "address": "0x8004CEEC",
+      "size": 32,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "0440b0ec6c2bd856a36f94ff865695d897617d6966d8e433e6eeee60fa59cc5b",
+      "linker_symbols": {
+        "sf3_prob_timer_word": "0x80122354"
+      },
+      "sf2_january_prototype_address": "0x8004B460",
+      "sf2_january_prototype_sha256": "cfcdff5c3f4194d89a098bff271fe6160301384bd3754653242980ce600d90d0",
+      "sf2_retail_address": "0x8004B9DC",
+      "sf2_retail_sha256": "86e3deeb0d44b8f41f1b7167029debb09e61fc319e2986a0a7cbb1d3204784ad",
+      "sf3_august_address": "0x8004E22C",
+      "sf3_august_sha256": "87a347558220fb79bf8f1e62bb7c087a0bc214bffb054443a585c9bf4a6a784c",
+      "sf3_october_address": "0x8004CFBC",
+      "sf3_october_sha256": "a15636ab9f6ed30fbdc0282e9abf3047e5d9afad00f08806d491b2e80f708e1a",
+      "sf3_demo_ntsc_address": "0x8004D954",
+      "sf3_demo_ntsc_sha256": "beca8fe86894576e3acb170747dd0a104ac60cb5306423681a68ef0ae748b30c",
+      "sf3_demo_pal_s_address": "0x8004C798",
+      "sf3_demo_pal_s_sha256": "85a88d680030b7a53e5c3c294c3dfdf6f2102b322445e3aa07d724dccf85aa7c",
+      "regional_linker_symbols": {
+        "august": {
+          "sf3_prob_timer_word": "0x801244E8"
+        },
+        "october": {
+          "sf3_prob_timer_word": "0x8012247C"
+        },
+        "demo_ntsc": {
+          "sf3_prob_timer_word": "0x80122E64"
+        },
+        "demo_pal_s": {
+          "sf3_prob_timer_word": "0x80120CBC"
+        }
+      },
+      "sf2_linker_symbols": {
+        "sf2_january_prototype": {
+          "sf3_prob_timer_word": "0x8011D4AC"
+        },
+        "sf2_retail": {
+          "sf3_prob_timer_word": "0x8011F604"
+        }
+      },
+      "source_provenance": "Adapted from published SF2 natural C at the pinned source commit. The January prototype map names ResetProbTimers at 0x8004B460, and the complete 32-byte body has one fixed-instruction-shape hit in every SF3 executable. The adapted C compiles exactly at both SF2 and all five SF3 addresses using the genuine version-specific loaded global address. The global role and four state offsets are observed; the original global name and full state type are not established."
+    },
+    {
+      "name": "CdLastPos",
+      "source_path": "src/recovered/cd_last_pos.c",
+      "source_project": "sf2",
+      "sf2_source_commit": "a258b37fcdf491a509f75c0e04a9f89da8ba9974",
+      "address": "0x800F8AEC",
+      "size": 12,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "c574cc73209669cdd870741fcf23223e0642d23c09bbf09c16cb06f64142c503",
+      "linker_symbols": {
+        "sf3_cd_last_pos": "0x8011FEA8"
+      },
+      "sf2_january_prototype_address": "0x800F3C3C",
+      "sf2_january_prototype_sha256": "7e1df334ca1ca912a0db0319ce24c9a29c71246ab7d410aaba70646db6ef443a",
+      "sf2_retail_address": "0x800F5D1C",
+      "sf2_retail_sha256": "1b1491493ae396a7cf93bc91c6867e20cfe769ae91e6a0e7b143a509f17d2e56",
+      "sf3_august_address": "0x800FA7CC",
+      "sf3_august_sha256": "5b759962ae8c1836204555f472384530dcb407992baafab261f74bdd365af3c0",
+      "sf3_october_address": "0x800F8BD4",
+      "sf3_october_sha256": "a5a2653fde29f8a5f75b3a0a7bbef10aac9314fcce1309d29917be244b0a1622",
+      "sf3_demo_ntsc_address": "0x800F9390",
+      "sf3_demo_ntsc_sha256": "19ed6b538800bca76e112125bbeeeff9facfbc75adce5eff8bf46cde208b69b3",
+      "sf3_demo_pal_s_address": "0x800F7690",
+      "sf3_demo_pal_s_sha256": "d3b3fa2cbca803252a800c41cd09101870342c1c06c4365112c5de7fbe2a8b6a",
+      "regional_linker_symbols": {
+        "august": {
+          "sf3_cd_last_pos": "0x80122010"
+        },
+        "october": {
+          "sf3_cd_last_pos": "0x8011FFE8"
+        },
+        "demo_ntsc": {
+          "sf3_cd_last_pos": "0x80120960"
+        },
+        "demo_pal_s": {
+          "sf3_cd_last_pos": "0x8011E830"
+        }
+      },
+      "sf2_linker_symbols": {
+        "sf2_january_prototype": {
+          "sf3_cd_last_pos": "0x8011B03C"
+        },
+        "sf2_retail": {
+          "sf3_cd_last_pos": "0x8011D1D4"
+        }
+      },
+      "source_provenance": "Adapted from published SF2 natural C at the pinned source commit. The SF2 January prototype map names a complete 12-byte CdLastPos at 0x800F3C3C. Its LUI/JR/ADDIU body has one aligned complete hit in each supplied SF2 and SF3 executable. The adapted C compiles exactly at both SF2 and all five SF3 addresses using the observed returned data address. The data object's original name, type, and size remain unknown."
     }
   ]
 }

@@ -8,6 +8,23 @@
  * names are authored descriptions; the original source names are unknown. */
 typedef uint32_t SfAddress;
 
+typedef struct SfCameraDisplayView {
+    SfAddress display;
+} SfCameraDisplayView;
+
+typedef struct SfCameraDisplayPacketView {
+    uint8_t unknown_00[6];
+    uint16_t flags;
+} SfCameraDisplayPacketView;
+
+typedef struct SfHogHandleView4 SfHogHandleView4;
+typedef struct SfSpriteRecord44 { uint32_t word[11]; } SfSpriteRecord44;
+
+int32_t CameraDisplay(const SfCameraDisplayView *camera, uint32_t enabled);
+uint32_t EGSHogGetBlockByName(SfHogHandleView4 *handle, const char *name,
+                              uint32_t *output);
+uint32_t EGSTextureCreate(SfSpriteRecord44 *texture);
+
 void a_prim(uint32_t *primitive, uint32_t *head);
 void AddPrim(uint32_t *primitive, uint32_t *head);
 void EGSDisplayBuildPoly3F(uint8_t *packet, uint32_t color, uint32_t xy0,
@@ -754,6 +771,10 @@ extern uint8_t sysMsgQueue[];
 extern SfSystemMessageSlotView sf3_sys_messages[];
 extern SfSystemDispatchView sysTable[];
 extern uint8_t *gameObjectsInfo;
+extern int32_t gLevelGameObjCount;
+int32_t LevelGetGameObjectMatrix(int32_t index, SfMatrixView32 *output);
+void ResetProbTimers(void *state);
+uint8_t *CdLastPos(void);
 extern SfAddress *gGobjArray;
 extern SfSystemMessageObjectDispatch gDispatchFunctions[];
 typedef struct SfDispatchWord20View {
