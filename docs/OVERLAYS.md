@@ -45,8 +45,9 @@ once as overlay code, not again as main-core code.
 
 `DecDCTBufSize` adds a separate 12-byte exact C match at `MOVIE.OVL` offset
 `0x1424`. Its source and pinned PS1 build are tracked in the overlay matching
-manifest. `MovieSetStreamBufferNumSectors` adds another 16 bytes at `0xD00`.
-All five credited functions are inside the file-offset code scopes above.
+manifest. `MovieSetStreamBufferNumSectors` adds 16 bytes at `0xD00`, and
+`MovieResync` adds 32 bytes at `0xF58`. All six credited functions are inside
+the file-offset code scopes above.
 
 Two contiguous `INIT.OVL` functions, `iLevelDatGetShort` at `0xBDC` and
 `iLevelDatGetLong` at `0xC18`, now add 120 exact C bytes. The December 1999

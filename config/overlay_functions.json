@@ -39,6 +39,22 @@
         "movieStreamBufferSectorCount": "0x8014AF04"
       },
       "source_provenance": "Adapted only SF2 published retail natural C name/body and independently decoded SF3 retail LUI/SW address. SF2 Dec 1999 SYPHON.MAP also names this routine. Full SF3 retail 16-byte body and pinned CDK result verified; nominal link address is not a runtime overlay load address."
+    },
+    {
+      "name": "MovieResync",
+      "scope": "movie_overlay",
+      "address": "0x8014466C",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 32,
+      "target_sha256": "5de5d461d8ddf97f9787cfb027925e0bfc401b85947f33e6d8dafe8e524a00ae",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0xF58",
+      "target_file_sha256": "6efbb6baaefadb8aec9553df10dc1f3189a79585c099f108ea3a5850cbd3161c",
+      "source_path": "src/recovered/movie_resync.c",
+      "linker_symbols": {
+        "movieResyncStream": "0x801029A0"
+      },
+      "source_provenance": "Both SF2 mapped prototype and retail MOVIE distinguish 32-byte MovieResync immediately before MovieRewind; SF3 retail preserves 32-byte bounded wrapper at offset 0xF58. C independently reconstructs full SF3 body; descriptive callee name is not original source name."
     }
   ],
   "retail_movie_data": {
@@ -50,5 +66,14 @@
     "sha256": "7da373080711e238009e14644f7dbb19efe85b92b2e0abf193bd38b950930c25",
     "bss_zero_suffix_size": 1072,
     "reference": "SF2 Dec 1999 SYPHON.MAP movie.data 0x1040 and movie.bss 0x430; the same 0x1040-byte initialized data occurs at the retail SF2 MOVIE offset 0x4580 and SF3 retail MOVIE offset 0x4580. BSS classification follows the identical section sizes and all-zero tail."
+  },
+  "retail_movie_code": {
+    "file": "BIN/MOVIE.OVL",
+    "file_size": 23024,
+    "file_sha256": "6efbb6baaefadb8aec9553df10dc1f3189a79585c099f108ea3a5850cbd3161c",
+    "start": "0x340",
+    "end": "0x4580",
+    "sha256": "c14fd4e2a73ff0e044067f84f0de6e273dc6d9712baf73120c57a223f668ca1f",
+    "boundary_evidence": "Rdata string and padding end at 0x33F; first executable LUI/LW/prologue at 0x340. Last JR T2 stub at 0x4574 has ADDIU delay slot at 0x4578 and NOP padding at 0x457C. Data table begins at 0x4580 and full 0x1040-byte data block exactly matches SF2 mapped retail movie.data."
   }
 }

@@ -18,8 +18,21 @@ retail provides its natural C. The SF3 retail `MOVIE.OVL` function at
 SF2 retail. The pinned CDK compiler rebuilds the complete 16-byte SF3 body,
 SHA-256 `73723b51350b50414da63917a2c9d67f4f02abd9a6fd2e9faa4168694f0af077`.
 The field's data owner and overlay runtime load address remain unproven.
-Together the two C routines credit 28 retail overlay code bytes, separately
+SF2's mapped `MovieResync` is a complete 32-byte wrapper directly before
+`MovieRewind`. SF2 retail and SF3 retail preserve that boundary at
+`[0xF58, 0xF78)`; only the genuine JAL target differs. The SF3 call target is
+`0x801029A0`. Independent C rebuilds all 32 bytes exactly, SHA-256
+`5de5d461d8ddf97f9787cfb027925e0bfc401b85947f33e6d8dafe8e524a00ae`.
+Its authored callee name is descriptive, and no callee C credit is inferred.
+Together the three C routines credit 60 retail overlay code bytes, separately
 from the main EXE.
+
+The retail code partition is `[0x340, 0x4580)` (16,960 bytes, SHA-256
+`c14fd4e2a73ff0e044067f84f0de6e273dc6d9712baf73120c57a223f668ca1f`).
+The preceding string and padding end at `0x33F`. At the far end, the last
+`JR T2` stub has its delay instruction at `0x4578` and a NOP at `0x457C`;
+the data table begins at `0x4580`. The 60 matched C bytes lie within this
+code range; the rest remains unmatched.
 
 The same SF2 map lists `movie.data` as `0x1040` bytes and `movie.bss` as
 `0x430` bytes. The complete SF2 retail initialized data is byte-identical to
@@ -28,9 +41,7 @@ SF3 retail `MOVIE.OVL` at `[0x4580, 0x55C0)`, SHA-256
 The rest of the SF3 file, `[0x55C0, 0x59F0)`, is exactly `0x430` zero bytes.
 The combined map, exact data, and suffix evidence supports tracking 4,160
 initialized data bytes and excluding the BSS tail from ByteMatch data credit.
-The [retail overlay scope](OVERLAYS.md) separately establishes the
-`MOVIE.OVL` code start at file offset `0x340`. Other section names remain
-unconfirmed.
+Other retail overlay sections still need their own boundary proofs.
 
 `config/overlay_functions.json` pins the retail function and data intervals.
 To rebuild the C and verify the physical retail overlay:

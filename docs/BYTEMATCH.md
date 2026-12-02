@@ -8,8 +8,8 @@ and six `BIN/*.OVL` targets are identified by pinned SHA-256 values in
 
 The main-code category covers `0x80010000` through `0x8010B510` (exclusive),
 or 1,029,392 retail bytes. Its 293 reconstructed C routines match 28,644 bytes.
-The six overlay-code intervals cover 220,888 file bytes; five verified overlay
-functions match 200 bytes from C. The overlay-data category covers
+The six overlay-code intervals cover 220,888 file bytes; six verified overlay
+functions match 232 bytes from C. The overlay-data category covers
 20,664 file-backed non-code bytes, with no matched source yet. All uncovered
 scoped bytes remain in their denominators. Prototype matches are research
 evidence and receive no ByteMatch credit.
