@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **286 exact C functions, 28,204 code bytes**:
-27 source adaptations from SF1, 163 from SF2, and 96 independently reconstructed
+The SF3 retail build now has **287 exact C functions, 28,232 code bytes**:
+27 source adaptations from SF1, 163 from SF2, and 97 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -1729,8 +1729,31 @@ the SF3 code returns the matching node address.
 | `LevelGetModel` | `0x8002D168` | `0x8002E028` | 72 |
 | `LevelRemoveContactMeiXingMsgForRadio` | `0x8002E394` | `0x8002F160` | 68 |
 | `iLevelAddingObjectiveMsgDelayedByXA` | `0x8002E34C` | `0x8002F118` | 72 |
-| **SF3 map-guided/native subtotal** | | | **6,284** |
-| **Grand total** | | | **28,204** |
+| `EGSDisplaySetTerrainFog` | `0x80015C98` | `0x80016158` | 28 |
+| **SF3 map-guided/native subtotal** | | | **6,312** |
+| **Grand total** | | | **28,232** |
+
+The **own reconstructed** `EGSDisplaySetTerrainFog`28 stores the unsigned
+32-bit sum of the second incoming word shifted left16 and the sign-extended
+low16 of the first word. This is addition modulo32, not bitwise OR: the
+signed low halfword can affect the upper halfword. The minimum4 word view
+at `0x80121958` has the original-map label `gTerrainFog`, but the source does
+not certify its original type, owner, initial contents, fog distance units
+or original API/ABI. The void interface and unsigned word view are authored.
+No input guard, normalization, extra store or data allocation is added.
+
+Before C, complete28 and the full100 context with canonical fog16/color56
+were independently unique in all seven inputs. Both original maps/extents
+and executable hashes, complete unchanged canonical neighbor hashes and
+actual addresses, current286 canonical and prior private native intervals,
+and real startup GP/BSS were checked. Only the genuine GP-relative SW16
+address field varies; shifts, signed extension, addition, registers and
+delay slots remain fixed. The first ordinary private and identical public
+C match whole28 in all seven inputs with existing CDK/G8/native-SDA/real-GP
+settings, without a PSX retry, variants, new flags, types, qualifiers,
+barriers, asm, forcing or tooling changes. Only seven reachable
+instructions/JR20/NOP24 count; canonical fog16/color56, startup code,
+global data and alignment add no C credit.
 
 The **own reconstructed** `iLevelAddingObjectiveMsgDelayedByXA`72 is the
 callback that the earlier radio reconstruction treated only as an entry
@@ -2584,7 +2607,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 286 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 287 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -2619,7 +2642,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 28,204 exact bytes, 28,152 lie in the main code scope
+module ownership. Of the 28,232 exact bytes, 28,180 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

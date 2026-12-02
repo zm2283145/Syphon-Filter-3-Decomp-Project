@@ -52,6 +52,192 @@
   },
   "functions": [
     {
+      "name": "EGSDisplaySetTerrainFog",
+      "address": "0x80016158",
+      "size": 28,
+      "source_path": "src/recovered/display_terrain_fog.c",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "compiler": "gcc-2.7.2-cdk",
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "sf3_terrain_fog_word": "0x80121958"
+      },
+      "target_sha256": "094b1f2a38649cedcdaee629c82b2c0b2171d8734445b958ff97524bc2264137",
+      "source_project": "sf3_reconstruction_from_sf2_map",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "sf3_terrain_fog_word": "0x80123AA0"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "sf3_terrain_fog_word": "0x80121A78"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "sf3_terrain_fog_word": "0x80122410"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "sf3_terrain_fog_word": "0x801202C0"
+        }
+      },
+      "prototype_c_verified": true,
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "sf3_august_address": "0x80016360",
+      "sf3_august_sha256": "094b1f2a38649cedcdaee629c82b2c0b2171d8734445b958ff97524bc2264137",
+      "sf3_october_address": "0x80016190",
+      "sf3_october_sha256": "094b1f2a38649cedcdaee629c82b2c0b2171d8734445b958ff97524bc2264137",
+      "sf3_demo_ntsc_address": "0x80016308",
+      "sf3_demo_ntsc_sha256": "094b1f2a38649cedcdaee629c82b2c0b2171d8734445b958ff97524bc2264137",
+      "sf3_demo_pal_s_address": "0x80016190",
+      "sf3_demo_pal_s_sha256": "094b1f2a38649cedcdaee629c82b2c0b2171d8734445b958ff97524bc2264137",
+      "sf2_prototype_address": "0x80015C98",
+      "sf2_prototype_size": 28,
+      "sf2_prototype_sha256": "094b1f2a38649cedcdaee629c82b2c0b2171d8734445b958ff97524bc2264137",
+      "sf2_january_prototype_address": "0x80015C68",
+      "sf2_january_prototype_size": 28,
+      "sf2_january_prototype_sha256": "094b1f2a38649cedcdaee629c82b2c0b2171d8734445b958ff97524bc2264137",
+      "source_provenance": "OWN EGSDisplaySetTerrainFog28 reconstructed from complete native code, not peer C or a held source. BEFORE first C: full28 AND canonicalFog16+canonicalColor56+root28 context100 fresh independently unique ALL5 actualSF3 and BOTH originals; BOTHMAP16/56/28 and full EXE-MAP SHAs, canonical neighbors complete unchanged leaf hashes+actual addresses, current286 canonical names/intervals and private native-JSON intervals, real boot GP/BSS verified. Only genuine GP-relative SW16 address field varies; all shifts/sign-extension/ADDU/registers/delays fixed. Store unsigned32 (fullA1<<16) plus sign-extended low16A0 modulo32 to min4 aligned word actual80121958; ADDITION not bitwise OR/normalization. BOTHMAP gTerrainFog labels only; no original global or parameter types, allocation/owner/initialvalues, fog distance units, formal return/prototype/ABI inferred. Void root/uint32 inputs and word store view authored; no guards, pointer dereference, additional store or emitted data. FIRST proper ordinary private CDK 8.962325499975123s and identical FIRST public CDK 9.31122730000061s whole28 ALL7 EXACT. Existing CDK/G8/native-SDA/realGP/noPSXretry, no source variants/new flags/types/qualifiers/barriers/asm/constraints/forcing/tool changes. Only seven reachable instructions/JR20/NOP24 count, no alignment. Canonical Fog16/Color56, boot and data0 extra C. All286 old rows/C/APIs preserved. All private lock48, StopMIDI48, transfer48/freeEvent76/eventInit68/objectives68/SRAM56-76/pause112/HogByName and UNLINKED objective52/other delayed72 mixedGP holds untouched/unread/unretried; no array/struct/object-size/qualifier/address/profile/tool workaround or duplicate import/credit.",
+      "entry_evidence": {
+        "OWN_complete28_native_reconstruction_no_peer_or_held_source_import": true,
+        "whole28_AND_context100_unique_ALL7_BOTHMAP16_56_28_full_EXE_MAP_SHAs_before_C": true,
+        "references": {
+          "retail": {
+            "whole28_AND_context100_unique_ALL7_BOTHMAP16_56_28_full_EXE_MAP_SHAs_before_C": true,
+            "canonical_fog16_color56_complete_identical_leaf_hashes_and_actual_addresses_verified": true,
+            "only_real_GP_SW16_vary_all_arithmetic_registers_shifts_delays_fixed": true,
+            "MAP_word_labels": [],
+            "real_boot_GP": "0x80121938",
+            "boot136_sha256": "46f444229714b3962edd0c38d53f22f8c5c31187829ed351d7f32c66182133e3",
+            "min4_aligned_word_no_original_types_owner_initialvalues_fog_units_or_API_ABI_claim": true,
+            "full_mod32_sum_A1_shift16_plus_sign_extended_low16_A0_not_bitwise_OR": true,
+            "no_input_guard_normalization_dereference_or_extra_store": true,
+            "authored_void_root_word_view_no_original_formal_return_prototype_or_ABI": true,
+            "all7_reachable_JR20_NOP24_no_alignment": true,
+            "current286_canonical_private_native_JSON_intervals_checked": true,
+            "canonical_neighbors_boot_data_no_extra_C_credit": true,
+            "no_peer_C_import_or_held_source_read_retry": true
+          },
+          "august": {
+            "whole28_AND_context100_unique_ALL7_BOTHMAP16_56_28_full_EXE_MAP_SHAs_before_C": true,
+            "canonical_fog16_color56_complete_identical_leaf_hashes_and_actual_addresses_verified": true,
+            "only_real_GP_SW16_vary_all_arithmetic_registers_shifts_delays_fixed": true,
+            "MAP_word_labels": [],
+            "real_boot_GP": "0x80123A80",
+            "boot136_sha256": "8bc11c0bce6d02b5cba9fbd498d561ced30e98d8b1039fc439fed31142cf81fa",
+            "min4_aligned_word_no_original_types_owner_initialvalues_fog_units_or_API_ABI_claim": true,
+            "full_mod32_sum_A1_shift16_plus_sign_extended_low16_A0_not_bitwise_OR": true,
+            "no_input_guard_normalization_dereference_or_extra_store": true,
+            "authored_void_root_word_view_no_original_formal_return_prototype_or_ABI": true,
+            "all7_reachable_JR20_NOP24_no_alignment": true,
+            "current286_canonical_private_native_JSON_intervals_checked": true,
+            "canonical_neighbors_boot_data_no_extra_C_credit": true,
+            "no_peer_C_import_or_held_source_read_retry": true
+          },
+          "october": {
+            "whole28_AND_context100_unique_ALL7_BOTHMAP16_56_28_full_EXE_MAP_SHAs_before_C": true,
+            "canonical_fog16_color56_complete_identical_leaf_hashes_and_actual_addresses_verified": true,
+            "only_real_GP_SW16_vary_all_arithmetic_registers_shifts_delays_fixed": true,
+            "MAP_word_labels": [],
+            "real_boot_GP": "0x80121A58",
+            "boot136_sha256": "0ddd7e5ab17607f7ffefe762da8de83f907f05dde1897529e1e7841764d096a7",
+            "min4_aligned_word_no_original_types_owner_initialvalues_fog_units_or_API_ABI_claim": true,
+            "full_mod32_sum_A1_shift16_plus_sign_extended_low16_A0_not_bitwise_OR": true,
+            "no_input_guard_normalization_dereference_or_extra_store": true,
+            "authored_void_root_word_view_no_original_formal_return_prototype_or_ABI": true,
+            "all7_reachable_JR20_NOP24_no_alignment": true,
+            "current286_canonical_private_native_JSON_intervals_checked": true,
+            "canonical_neighbors_boot_data_no_extra_C_credit": true,
+            "no_peer_C_import_or_held_source_read_retry": true
+          },
+          "demo_ntsc": {
+            "whole28_AND_context100_unique_ALL7_BOTHMAP16_56_28_full_EXE_MAP_SHAs_before_C": true,
+            "canonical_fog16_color56_complete_identical_leaf_hashes_and_actual_addresses_verified": true,
+            "only_real_GP_SW16_vary_all_arithmetic_registers_shifts_delays_fixed": true,
+            "MAP_word_labels": [],
+            "real_boot_GP": "0x801223F0",
+            "boot136_sha256": "97c9e5968228c456e76a2552c5dd118e6754f9f476b0bce6f61bae03bfade0bd",
+            "min4_aligned_word_no_original_types_owner_initialvalues_fog_units_or_API_ABI_claim": true,
+            "full_mod32_sum_A1_shift16_plus_sign_extended_low16_A0_not_bitwise_OR": true,
+            "no_input_guard_normalization_dereference_or_extra_store": true,
+            "authored_void_root_word_view_no_original_formal_return_prototype_or_ABI": true,
+            "all7_reachable_JR20_NOP24_no_alignment": true,
+            "current286_canonical_private_native_JSON_intervals_checked": true,
+            "canonical_neighbors_boot_data_no_extra_C_credit": true,
+            "no_peer_C_import_or_held_source_read_retry": true
+          },
+          "demo_pal_s": {
+            "whole28_AND_context100_unique_ALL7_BOTHMAP16_56_28_full_EXE_MAP_SHAs_before_C": true,
+            "canonical_fog16_color56_complete_identical_leaf_hashes_and_actual_addresses_verified": true,
+            "only_real_GP_SW16_vary_all_arithmetic_registers_shifts_delays_fixed": true,
+            "MAP_word_labels": [],
+            "real_boot_GP": "0x801202A0",
+            "boot136_sha256": "4e33ad439aff1a1aaf94a5a178bc072850ec024942c38506eab9e9c9ffbf3433",
+            "min4_aligned_word_no_original_types_owner_initialvalues_fog_units_or_API_ABI_claim": true,
+            "full_mod32_sum_A1_shift16_plus_sign_extended_low16_A0_not_bitwise_OR": true,
+            "no_input_guard_normalization_dereference_or_extra_store": true,
+            "authored_void_root_word_view_no_original_formal_return_prototype_or_ABI": true,
+            "all7_reachable_JR20_NOP24_no_alignment": true,
+            "current286_canonical_private_native_JSON_intervals_checked": true,
+            "canonical_neighbors_boot_data_no_extra_C_credit": true,
+            "no_peer_C_import_or_held_source_read_retry": true
+          },
+          "disc4": {
+            "whole28_AND_context100_unique_ALL7_BOTHMAP16_56_28_full_EXE_MAP_SHAs_before_C": true,
+            "canonical_fog16_color56_complete_identical_leaf_hashes_and_actual_addresses_verified": true,
+            "only_real_GP_SW16_vary_all_arithmetic_registers_shifts_delays_fixed": true,
+            "MAP_word_labels": [
+              "gTerrainFog"
+            ],
+            "real_boot_GP": "0x80117F74",
+            "boot136_sha256": "a7370364746184f47cfdef1d98f6500cac81e9b643d1929b3862c5bbc5af93e0",
+            "min4_aligned_word_no_original_types_owner_initialvalues_fog_units_or_API_ABI_claim": true,
+            "full_mod32_sum_A1_shift16_plus_sign_extended_low16_A0_not_bitwise_OR": true,
+            "no_input_guard_normalization_dereference_or_extra_store": true,
+            "authored_void_root_word_view_no_original_formal_return_prototype_or_ABI": true,
+            "all7_reachable_JR20_NOP24_no_alignment": true,
+            "current286_canonical_private_native_JSON_intervals_checked": true,
+            "canonical_neighbors_boot_data_no_extra_C_credit": true,
+            "no_peer_C_import_or_held_source_read_retry": true
+          },
+          "january": {
+            "whole28_AND_context100_unique_ALL7_BOTHMAP16_56_28_full_EXE_MAP_SHAs_before_C": true,
+            "canonical_fog16_color56_complete_identical_leaf_hashes_and_actual_addresses_verified": true,
+            "only_real_GP_SW16_vary_all_arithmetic_registers_shifts_delays_fixed": true,
+            "MAP_word_labels": [
+              "gTerrainFog"
+            ],
+            "real_boot_GP": "0x8011CACC",
+            "boot136_sha256": "60e637d24bf0dfd0c3b6a4352cfbb4d028cc0118562de8264c3136c15d4af7dc",
+            "min4_aligned_word_no_original_types_owner_initialvalues_fog_units_or_API_ABI_claim": true,
+            "full_mod32_sum_A1_shift16_plus_sign_extended_low16_A0_not_bitwise_OR": true,
+            "no_input_guard_normalization_dereference_or_extra_store": true,
+            "authored_void_root_word_view_no_original_formal_return_prototype_or_ABI": true,
+            "all7_reachable_JR20_NOP24_no_alignment": true,
+            "current286_canonical_private_native_JSON_intervals_checked": true,
+            "canonical_neighbors_boot_data_no_extra_C_credit": true,
+            "no_peer_C_import_or_held_source_read_retry": true
+          }
+        },
+        "all286_canonical_and_private_native_JSON_intervals_and_real_boot_GP_BSS_before_C": true,
+        "canonical_fog16_color56_complete_unchanged_leaf_hashes_actual_addresses_verified": true,
+        "only_real_GP_SW16_varies_all_arithmetic_shifts_signed_extension_registers_delays_fixed": true,
+        "min4_aligned_word_store_unsigned32_A1_shift16_plus_sign_extended_low16_A0_modulo32_NOT_OR": true,
+        "authored_void_word_views_no_original_types_owner_initialvalues_fog_units_prototype_or_ABI": true,
+        "no_guard_normalization_extra_store_pointer_dereference_or_emitted_data": true,
+        "FIRST_ordinary_private_and_identical_FIRST_public_CDK_whole28_ALL7_EXACT": true,
+        "existing_CDK_G8_nativeSDA_realGP_no_PSXretry_variants_new_flags_types_qualifiers_barriers_forcing_or_tools": true,
+        "all7_reachable_JR20_NOP24_no_alignment": true,
+        "canonical_neighbors_boot_data_extra_C_credit_zero": true,
+        "all_old_rows_C_APIs_and_private_holds_preserved": true
+      },
+      "behavior_notes": "Own min4 word store of unsigned32(second<<16)+sign-extendedlow16first modulo32, NOT OR; void/uint32 views authored, no original types/fog units/owner/initialcontents/formalreturn/ABI inferred. Whole28+100 uniqueALL7/BOTHMAP16-56-28/fullSHAs/canonicalFog16+Color56 hashes-actualaddresses/current286-privateintervals/realbootGP beforeC. Firstprivate and identical firstpublic CDK whole28ALL7 exact/existingG8-nativeSDA-realGP/noPSXretry/variants/newflags-types-qualifiers-barriers-forcing-tools. Seven reachable/JR20NOP24; canonicalneighbors/boot/data/alignment0extraC/allprivateholds untouched; no additional stores/guards or emitteddata."
+    },
+    {
       "name": "iLevelAddingObjectiveMsgDelayedByXA",
       "address": "0x8002F118",
       "size": 72,

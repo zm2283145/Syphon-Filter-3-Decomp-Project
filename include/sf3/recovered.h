@@ -555,6 +555,8 @@ uint32_t Textstrlen(const uint8_t *text);
 uint32_t EndFlash(uint8_t *display);
 void EGSCameraSetReferenceAnim(uint8_t *camera, uint8_t *animation);
 int32_t EGSDisplaySetFogColor(uint8_t *state, const uint8_t *color);
+void EGSDisplaySetTerrainFog(uint32_t first, uint32_t second);
+extern uint32_t sf3_terrain_fog_word;
 uint32_t EGSDisplayGetHAWithType(const uint8_t *owner, int32_t type);
 uint32_t EGSDisplayGetHA(const uint8_t *owner, int32_t type);
 uint8_t *EGSDisplayHAGetHipMotionArray(const uint8_t *owner);

@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.7348182,
+    "fuzzy_match_percent": 2.7375383,
     "total_code": "1029392",
-    "matched_code": "28152",
-    "matched_code_percent": 2.7348182,
+    "matched_code": "28180",
+    "matched_code_percent": 2.7375383,
     "matched_data_percent": 100.0,
     "total_functions": 1975,
-    "matched_functions": 285,
-    "matched_functions_percent": 14.43038,
+    "matched_functions": 286,
+    "matched_functions_percent": 14.481012,
     "complete_data_percent": 100.0,
-    "total_units": 432
+    "total_units": 433
   },
   "units": [
     {
@@ -1098,39 +1098,69 @@
       }
     },
     {
-      "name": "core/unrecovered_80016158",
+      "name": "core/EGSDisplaySetTerrainFog",
       "measures": {
-        "total_code": "136",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "28",
+        "matched_code": "28",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 3,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "136",
+          "size": "28",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_80016158",
+          "name": "EGSDisplaySetTerrainFog",
           "size": "28",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/display_terrain_fog.c"
+      }
+    },
+    {
+      "name": "core/unrecovered_80016174",
+      "measures": {
+        "total_code": "108",
+        "matched_data_percent": 100.0,
+        "total_functions": 2,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "108",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_80016174",
           "size": "36",
           "metadata": {},
-          "address": "28"
+          "address": "0"
         },
         {
           "name": "sub_80016198",
           "size": "72",
           "metadata": {},
-          "address": "64"
+          "address": "36"
         }
       ],
       "metadata": {
