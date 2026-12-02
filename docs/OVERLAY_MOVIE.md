@@ -53,14 +53,22 @@ J26s to the common epilogue corroborate the same inferred MOVIE address base.
 Natural C with the success branch written first compiles exactly under the
 pinned PSX profile; the data and callee names are descriptive views. The full
 body SHA-256 is `4b7937c2247ffea01c471965888ed6701bf00bb3d54ef7b9679b6ddd6a98dc36`.
-Together the eight C routines credit 496 retail overlay code bytes, separately
+The newer SF2 retail overlay source adds ten further SF3 retail matches. Eight
+contiguous 20-byte `funcEvSp*` event callbacks occupy `[0x31C0, 0x3260)`,
+each storing the value one to a distinct word at `0x8014C040` through
+`0x8014C05C`. `UserFuncComplete` at `[0x31A8, 0x31B8)` returns the
+high bit of the word at `0x8014BF00` (16 bytes). `MemCardInit` at
+`[0x18C0, 0x18F0)` makes three calls to decoded SF3 targets (48 bytes).
+All ten full C bodies compile exactly with the pinned CDK profile; their
+external names and types are minimum views.
+Together the eighteen C routines credit 720 retail overlay code bytes, separately
 from the main EXE.
 
 The retail code partition is `[0x340, 0x4580)` (16,960 bytes, SHA-256
 `c14fd4e2a73ff0e044067f84f0de6e273dc6d9712baf73120c57a223f668ca1f`).
 The preceding string and padding end at `0x33F`. At the far end, the last
 `JR T2` stub has its delay instruction at `0x4578` and a NOP at `0x457C`;
-the data table begins at `0x4580`. The 496 matched C bytes lie within this
+the data table begins at `0x4580`. The 720 matched C bytes lie within this
 code range; the rest remains unmatched.
 
 The same SF2 map lists `movie.data` as `0x1040` bytes and `movie.bss` as
