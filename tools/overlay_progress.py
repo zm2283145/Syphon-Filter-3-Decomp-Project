@@ -32,6 +32,7 @@ MANIFESTS = (ROOT / "config/shared_functions.json",
              ROOT / "config/overlay_retail_round16.json",
              ROOT / "config/overlay_retail_round17.json",
              ROOT / "config/overlay_retail_round18.json",
+             ROOT / "config/overlay_retail_round19.json",
              ROOT / "config/overlay_title_peers.json",
              ROOT / "config/overlay_title2_peers.json",
              ROOT / "config/overlay_menu2_peers.json")
@@ -111,7 +112,8 @@ def expected_overlay_units():
                                       "overlay_retail_round11", "overlay_retail_round12",
                                       "overlay_retail_round13", "overlay_retail_round14",
                                       "overlay_retail_round15", "overlay_retail_round16",
-                                      "overlay_retail_round17", "overlay_retail_round18"}
+                                      "overlay_retail_round17", "overlay_retail_round18",
+                                      "overlay_retail_round19"}
                     and original["target_sha256"] != credit["target_sha256"]):
                 raise ValueError(f"Overlay function fingerprint differs: {credit['name']}")
             if credit.get("source_manifest") != f"{manifest_name}.json":
@@ -176,7 +178,8 @@ def expected_overlay_units():
                         or profile["report_units"][index] != credit.get("report_unit")):
                     raise ValueError("INIT path placement differs from credited overlay unit")
             if manifest_name in {"overlay_retail_round7", "overlay_retail_round8",
-                                 "overlay_retail_round9", "overlay_retail_round18"}:
+                                 "overlay_retail_round9", "overlay_retail_round18",
+                                 "overlay_retail_round19"}:
                 profile = next(p for p in manifest["profiles"] if p["build"] == "retail")
                 placements = [place for place in profile["placements"]
                               if place["name"] == credit["name"]]
