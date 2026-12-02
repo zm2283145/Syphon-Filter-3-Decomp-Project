@@ -891,5 +891,9 @@ void GSDeactivateGameObject(const uint8_t *object);
 void MenuFunction_01BCC(void);
 void MenuFunction_01D20(void);
 void MenuFunction_00EEC(const int16_t *rect);
+void iInitializeSave(void);
+void iStartFirstLevel(int32_t should_start);
+void iExecuteLevel(void);
+int32_t iCardWaitForCompletion(void);
 
 #endif

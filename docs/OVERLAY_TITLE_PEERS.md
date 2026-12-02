@@ -1,0 +1,24 @@
+# Retail TITLE overlay matches from SF2
+
+Four published SF2 `TITLE.OVL` C routines have unique, complete native
+counterparts in SF3 USA retail `BIN/TITLE.OVL`. The SF3 file SHA-256 is
+`3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4`.
+Only genuine data-address and JAL fields change between the SF2 and SF3
+retail bodies; every fixed instruction and branch remains the same.
+
+| Function | SF3 retail file offset | Exact C bytes | SF3 target SHA-256 |
+| --- | ---: | ---: | --- |
+| `iInitializeSave` | `0x4E68` | 44 | `7a225fa02ad0a6fc84184d6cc0fb6fb02cee88f98c7ddc4152391355bc3da730` |
+| `iStartFirstLevel` | `0x385C` | 44 | `a84876d9de342b2500c79a5ea7d10b51a484b79066946692b8b94ab80b6d3e52` |
+| `iExecuteLevel` | `0x3FE8` | 64 | `c34cb1a0a1fc3d10512e778bddabb6b05b4400c2690889c0cf8538ae186bc6b5` |
+| `iCardWaitForCompletion` | `0x27F0` | 72 | `5971f44d6db1cf1945262c15028fb952680180c44b718967f0b11c85c70b6bc2` |
+
+The adapted natural C compiles with the project's pinned CDK profile to all
+224 retail target bytes. Addresses in `config/overlay_title_peers.json` are
+nominal link anchors; the file offsets and hashes identify the retail code.
+External names and C types are minimum views, and callee C is not credited.
+No match for `TITLE2.OVL` is counted here.
+
+```powershell
+python tools/match_title_peers.py --verify --analysis-root D:\Claude\SF3\analysis
+```

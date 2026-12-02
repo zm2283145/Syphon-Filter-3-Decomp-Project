@@ -1,0 +1,86 @@
+{
+  "version": "SCUS_946.40_MAIN",
+  "compiler": "gcc-2.7.2-cdk",
+  "compiler_flags": [
+    "-quiet",
+    "-O2",
+    "-G8",
+    "-mips1",
+    "-mcpu=3000",
+    "-msoft-float"
+  ],
+  "assembler_version": "2.77",
+  "functions": [
+    {
+      "name": "iInitializeSave",
+      "scope": "title_overlay",
+      "address": "0x80153114",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 44,
+      "target_sha256": "7a225fa02ad0a6fc84184d6cc0fb6fb02cee88f98c7ddc4152391355bc3da730",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x4E68",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_initialize_save.c",
+      "linker_symbols": {
+        "titleModeWord": "0x80157424",
+        "titleContinueSaveInitialization": "0x80155678"
+      },
+      "source_provenance": "Adapted SF2 public natural C at 4da687011f66ba6dadddbc9e91d52c0e567bf8d4 (src/recovered/title_overlay.c) after independent strict full SF3 retail TITLE native proof. Only genuine data-address/JAL fields differ; all fixed instructions retained. Authored external names/types are minimum views, not original SF3 declarations."
+    },
+    {
+      "name": "iStartFirstLevel",
+      "scope": "title_overlay",
+      "address": "0x801512BC",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 44,
+      "target_sha256": "a84876d9de342b2500c79a5ea7d10b51a484b79066946692b8b94ab80b6d3e52",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x385C",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_start_first_level.c",
+      "linker_symbols": {
+        "titleLevelStartState": "0x8012236C",
+        "titleBeginLevel": "0x80151AF4"
+      },
+      "source_provenance": "Adapted SF2 public natural C at 4da687011f66ba6dadddbc9e91d52c0e567bf8d4 (src/recovered/title_overlay_round2.c) after independent strict full SF3 retail TITLE native proof. Only genuine data-address/JAL fields differ; all fixed instructions retained. Authored external names/types are minimum views, not original SF3 declarations."
+    },
+    {
+      "name": "iExecuteLevel",
+      "scope": "title_overlay",
+      "address": "0x801519D4",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 64,
+      "target_sha256": "c34cb1a0a1fc3d10512e778bddabb6b05b4400c2690889c0cf8538ae186bc6b5",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x3FE8",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_execute_level.c",
+      "linker_symbols": {
+        "titleModeWord": "0x80157424",
+        "titleLevelStartState": "0x8012236C",
+        "titleSelectedLevel": "0x80158DD0",
+        "titleBeginLevel": "0x80151AF4",
+        "titleFinishLevelSelection": "0x80151600"
+      },
+      "source_provenance": "Adapted SF2 public natural C at 4da687011f66ba6dadddbc9e91d52c0e567bf8d4 (src/recovered/title_overlay_round2.c) after independent strict full SF3 retail TITLE native proof. Only genuine data-address/JAL fields differ; all fixed instructions retained. Authored external names/types are minimum views, not original SF3 declarations."
+    },
+    {
+      "name": "iCardWaitForCompletion",
+      "scope": "title_overlay",
+      "address": "0x8014EE88",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 72,
+      "target_sha256": "5971f44d6db1cf1945262c15028fb952680180c44b718967f0b11c85c70b6bc2",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x27F0",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_card_wait.c",
+      "linker_symbols": {
+        "MemCardSync": "0x8014948C",
+        "iCardCheckError": "0x80153458"
+      },
+      "source_provenance": "Adapted SF2 public natural C at 4da687011f66ba6dadddbc9e91d52c0e567bf8d4 (src/recovered/title_overlay_round3.c) after independent strict full SF3 retail TITLE native proof. Only genuine data-address/JAL fields differ; all fixed instructions retained. Authored external names/types are minimum views, not original SF3 declarations."
+    }
+  ]
+}
