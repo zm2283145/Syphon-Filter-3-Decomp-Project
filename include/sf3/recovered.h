@@ -601,6 +601,8 @@ void LevelTimerSetParameterAndDeath(uint32_t parameter, uint32_t death);
 extern SfAddress sf3_level_timer_target_word;
 uint32_t LevelGetModel(uint32_t value, uint32_t *output);
 extern SfAddress sf3_level_permanent_hog_word;
+void LevelRemoveContactMeiXingMsgForRadio(void);
+extern uint8_t sf3_level_contact_message_byte;
 void SysStatePush(uint32_t state);
 void SysStatePop(void);
 extern uint32_t mSystemStateDepth, mSystemStateStack[];

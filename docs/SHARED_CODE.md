@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **284 exact C functions, 28,064 code bytes**:
-27 source adaptations from SF1, 163 from SF2, and 94 independently reconstructed
+The SF3 retail build now has **285 exact C functions, 28,132 code bytes**:
+27 source adaptations from SF1, 163 from SF2, and 95 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -1727,8 +1727,33 @@ the SF3 code returns the matching node address.
 | `LevelTimerSetParameterAndDeath` | `0x8002DA04` | `0x8002E7C4` | 32 |
 | `LevelDoRestart` | `0x8002D55C` | `0x8002E3B8` | 68 |
 | `LevelGetModel` | `0x8002D168` | `0x8002E028` | 72 |
-| **SF3 map-guided/native subtotal** | | | **6,144** |
-| **Grand total** | | | **28,064** |
+| `LevelRemoveContactMeiXingMsgForRadio` | `0x8002E394` | `0x8002F160` | 68 |
+| **SF3 map-guided/native subtotal** | | | **6,212** |
+| **Grand total** | | | **28,132** |
+
+The **own reconstructed** `LevelRemoveContactMeiXingMsgForRadio`68 first
+calls one entry with the full word zero, then reads the minimum byte view at
+`0x80122314`. If nonzero, it clears that byte and calls another entry with
+the raw code address `0x8002F118`, full40 and full0. The callback and both
+callees remain address-only views, not reconstructed bodies, actual callback
+extent, original prototypes or ABIs. The void root and word-call interfaces
+are authored; the byte is not certified as original boolean storage.
+Neither timing units for40 nor actual Mei Xing runtime presence are claimed.
+
+Before C, both the complete68 and its full120 context with the next named52
+were independently unique in all seven inputs. Both original map extents,
+full executable/map hashes, current284 canonical and prior private native
+intervals, and real startup GP/BSS were checked. Four LBU/SB fields co-bind
+the same byte, two JALs share one entry, and the callback address is72 bytes
+before the root; only genuine address/call fields vary. The first CDK68
+has three words scheduled differently. One unchanged-source existing PSX
+profile matches whole68 in all seven private and identical public builds.
+Existing PSX/G8/native-SDA settings suffice, without new flags, types,
+qualifiers, barriers, asm, source variants or tooling changes.
+The separate unlinked52 and its far-word source model are untouched and
+not exported. Only seventeen reachable instructions/RA52/SP56/JR60/NOP64
+count; the adjoining52, original callback72/actual callback entry, other
+entries, startup code, data and alignment add no C credit.
 
 The **own reconstructed** `LevelGetModel`72 loads the full word at
 `0x8012235C`, passes it with the unchanged first input and second input address
@@ -2532,7 +2557,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 284 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 285 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -2567,7 +2592,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 28,064 exact bytes, 28,012 lie in the main code scope
+module ownership. Of the 28,132 exact bytes, 28,080 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
