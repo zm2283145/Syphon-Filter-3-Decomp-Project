@@ -273,6 +273,29 @@
       "compiler": "gcc-2.7.2-psx",
       "source_provenance": "Adapted committed SF2 natural C iTitleRestart to the complete unique SF3 retail TITLE body immediately after iOperationNext. All nonrelocation instructions match SF2, and internal J26 fixes the link address. External data and callee addresses are decoded from SF3 instructions. The same C is separately matched in retail TITLE2; original SF3 name/types provisional.",
       "report_unit": "TITLE_iTitleRestart_1A1C"
+    },
+    {
+      "name": "iTitleCheat",
+      "scope": "title_overlay",
+      "address": "0x801564B4",
+      "address_role": "inferred_runtime_address_from_internal_J26; retail identity is target file, offset and SHA-256; original SF3 name provisional",
+      "size": 148,
+      "target_sha256": "59220f948f4d2f6600f1bb25d0f4ea863b483b66ad8b323fc227611793f8299b",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x5B64",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_cheat.c",
+      "linker_symbols": {
+        "gDifficultyHard": "0x80122388",
+        "gCheatAvailableFlag": "0x801223A4",
+        "gCheatModeFlags": "0x801223F4",
+        "EGSMenuSetItem": "0x8008FA58",
+        "iPrepareCheat": "0x80154060",
+        "iTitleSetMode": "0x80151AF4"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "source_provenance": "Adapted SF2 published iTitleCheat natural C at 1def553 to the unique complete SF3 retail TITLE body. SF3 changes the cheat bit mask from 0x18 to 0x06; the remaining differences from SF2 are address/J26 fields only. Native internal jumps fix inferred link address. Same complete fixed body appears in all four nonretail SF3 TITLE reference builds; only retail receives credit. Original SF3 name/types provisional.",
+      "report_unit": "TITLE_iTitleCheat_5B64"
     }
   ]
 }

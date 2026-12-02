@@ -44,6 +44,7 @@ def load_manifest():
         "MenuFunction_00B80": ("0x4E8", 100, "src/recovered/menu_peer_0b80.c"),
         "iMenuSelectSlider": ("0x1B8C", 164, "src/recovered/menu_slider_select.c"),
         "iMenuDeleteSlider": ("0x1CB4", 144, "src/recovered/menu_slider_delete.c"),
+        "MenuStoreAndBeginMode": ("0x6A30", 64, "src/recovered/menu_store_and_start.c"),
     }
     if (manifest["version"] != "SCUS_946.40_MAIN"
             or len(manifest["functions"]) != len(expected)

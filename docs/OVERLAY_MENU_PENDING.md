@@ -173,6 +173,15 @@ and both demo builds. The two new MENU placements raise its manifest to
 **27 functions / 2,248 exact C bytes**. Details and reference hashes are in
 `docs/OVERLAY_SLIDER_MEMCARD.md`.
 
+A separate complete 64-byte SF3 retail function at MENU `0x6A30` shares
+the store-and-two-calls suffix of SF2's new `MenuFunction_06848`. Its first
+instruction is a function prologue and it ends at the return delay slot;
+the preceding SF2 selection logic is absent. The neutral authored name is
+`MenuStoreAndBeginMode`. The corresponding MENU2 function is at `0x6620`.
+Both compile exactly, and all four other SF3 builds retain the fixed body.
+Only retail receives tracker credit. MENU now verifies **28 functions /
+2,312 exact C bytes**. See `docs/TITLE_CHEAT_MENU_STORE.md`.
+
 ```powershell
 python tools/match_menu_pending.py --verify --analysis-root D:\Claude\SF3\analysis
 python tools/verify_menu_overlay_references.py --analysis-root D:\Claude\SF3\analysis

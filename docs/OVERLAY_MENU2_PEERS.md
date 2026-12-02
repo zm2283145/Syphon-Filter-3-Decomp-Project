@@ -2,7 +2,7 @@
 
 The USA retail `BIN/MENU2.OVL` file (37,600 bytes, SHA-256
 `c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292`)
-has twenty-five complete functions rebuilt exactly from the same natural C sources
+has twenty-six complete functions rebuilt exactly from the same natural C sources
 used for separately verified retail `MENU.OVL` bodies:
 
 | SF2 provisional label | `MENU2.OVL` offset | Exact C bytes | Distinct report unit |
@@ -32,19 +32,21 @@ used for separately verified retail `MENU.OVL` bodies:
 | `MenuFunction_00B80` | `0x4A0` | 100 | `MENU2_MenuFunction_00B80_04A0` |
 | `iMenuSelectSlider` | `0x1B2C` | 164 | `MENU2_iMenuSelectSlider_1B2C` |
 | `iMenuDeleteSlider` | `0x1C54` | 144 | `MENU2_iMenuDeleteSlider_1C54` |
+| `MenuStoreAndBeginMode` | `0x6620` | 64 | `MENU2_MenuStoreAndBeginMode_6620` |
 
 All placements fall inside the separately pinned MENU2 code range
 `[0x430, 0x8888)`. The `00458`, `03A6C`, `01F44`, `00980`, `0954`, `09B4`,
 `0628`, `068C`, `07C0`, `06F0`, `0A14`, `0C44`, `00B80`, and `iMenuDeleteSlider` complete bodies are
-byte-identical at their stated MENU and MENU2 file offsets. The other eleven
+byte-identical at their stated MENU and MENU2 file offsets. The other twelve
 complete bodies are unique to MENU2
 among the retail overlays: their complete bodies preserve the MENU instruction
 shape, with only data or JAL address fields changed. Rebuilding the natural C
-sources using MENU2's pinned bindings yields 2,148 exact MENU2 code bytes.
+sources using MENU2's pinned bindings yields 2,212 exact MENU2 code bytes.
 Distinct report units use file identity and offset so the two files are
 tracked independently. The slider selection body's internal J26 pins an
 inferred link address; the runtime loader and original SF3 symbol spelling
-remain untraced. Cross-build evidence is in `docs/OVERLAY_SLIDER_MEMCARD.md`.
+remain untraced. Cross-build evidence is in `docs/OVERLAY_SLIDER_MEMCARD.md`
+and `docs/TITLE_CHEAT_MENU_STORE.md`.
 
 ```powershell
 python tools/match_menu2_peers.py --verify --analysis-root D:\Claude\SF3\analysis
