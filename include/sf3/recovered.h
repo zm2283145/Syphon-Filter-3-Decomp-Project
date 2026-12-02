@@ -603,6 +603,8 @@ uint32_t LevelGetModel(uint32_t value, uint32_t *output);
 extern SfAddress sf3_level_permanent_hog_word;
 void LevelRemoveContactMeiXingMsgForRadio(void);
 extern uint8_t sf3_level_contact_message_byte;
+void iLevelAddingObjectiveMsgDelayedByXA(void);
+extern uint8_t sf3_level_objective_delay_byte;
 void SysStatePush(uint32_t state);
 void SysStatePop(void);
 extern uint32_t mSystemStateDepth, mSystemStateStack[];

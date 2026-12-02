@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **285 exact C functions, 28,132 code bytes**:
-27 source adaptations from SF1, 163 from SF2, and 95 independently reconstructed
+The SF3 retail build now has **286 exact C functions, 28,204 code bytes**:
+27 source adaptations from SF1, 163 from SF2, and 96 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -1728,15 +1728,42 @@ the SF3 code returns the matching node address.
 | `LevelDoRestart` | `0x8002D55C` | `0x8002E3B8` | 68 |
 | `LevelGetModel` | `0x8002D168` | `0x8002E028` | 72 |
 | `LevelRemoveContactMeiXingMsgForRadio` | `0x8002E394` | `0x8002F160` | 68 |
-| **SF3 map-guided/native subtotal** | | | **6,212** |
-| **Grand total** | | | **28,132** |
+| `iLevelAddingObjectiveMsgDelayedByXA` | `0x8002E34C` | `0x8002F118` | 72 |
+| **SF3 map-guided/native subtotal** | | | **6,284** |
+| **Grand total** | | | **28,204** |
+
+The **own reconstructed** `iLevelAddingObjectiveMsgDelayedByXA`72 is the
+callback that the earlier radio reconstruction treated only as an entry
+address. If the minimum byte view at `0x80122420` is nonzero, it calls the
+existing three-word queue view with its own raw entry address, full1 and
+full0; otherwise it calls another entry with full0. The root has no direct
+data stores. Both callee bodies remain unclaimed, and the void and word
+call views do not establish original prototypes, formal returns or ABIs.
+Neither original boolean storage, the byte's original owner/type/contents,
+actual XA runtime state, timing units for1 nor scheduler guarantees are
+inferred from the provisional map name.
+
+Before C, the complete72 and its full192 context with radio68/objective52
+were independently unique in all seven inputs. Both original maps/extents
+and executable hashes, current285 canonical and prior private native
+intervals, and real startup GP/BSS were checked. Fresh complete canonical
+radio68 hashes co-bind this callback entry and the queue entry. Self-address
+LUI20/ADDIU24 points at the root and internal J40 closes at56; only genuine
+address/call fields vary, with constants, relative branches and delay slots
+fixed. The first ordinary private and identical public C match whole72 in
+all seven inputs with existing CDK/G8/default-G0/noGP settings, without
+source variants, new flags, types, qualifiers, barriers, asm or tooling
+changes. Only eighteen reachable instructions/RA56/SP60/JR64/NOP68 count;
+canonical radio68, the separate unlinked objective52, other callee entries,
+startup code, data and alignment add no C credit.
 
 The **own reconstructed** `LevelRemoveContactMeiXingMsgForRadio`68 first
 calls one entry with the full word zero, then reads the minimum byte view at
 `0x80122314`. If nonzero, it clears that byte and calls another entry with
-the raw code address `0x8002F118`, full40 and full0. The callback and both
-callees remain address-only views, not reconstructed bodies, actual callback
-extent, original prototypes or ABIs. The void root and word-call interfaces
+the raw code address `0x8002F118`, full40 and full0. This round treated the
+callback and both callees as address-only views; the later independent72
+callback reconstruction is described above. Neither round certifies the
+callees' bodies, original prototypes or ABIs. The void root and word-call interfaces
 are authored; the byte is not certified as original boolean storage.
 Neither timing units for40 nor actual Mei Xing runtime presence are claimed.
 
@@ -2557,7 +2584,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 285 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 286 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -2592,7 +2619,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 28,132 exact bytes, 28,080 lie in the main code scope
+module ownership. Of the 28,204 exact bytes, 28,152 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
