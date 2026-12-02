@@ -372,6 +372,20 @@
       "source_path": "src/recovered/menu_transform_0a14.c",
       "source_provenance": "Complete 96-byte retail transform, byte-identical in both MENU overlay files; magic constants decode to low=input[2]/175-13 and high=input[0]/197-4. Unique complete body also occurs in both MENU files across August, October, NTSC demo, and PAL demo reference builds. Only retail receives tracker credit; neutral label.",
       "report_unit": "MENU2_MenuTransform_0A14_09CC"
+    },
+    {
+      "name": "MenuTransform_0C44",
+      "scope": "menu2_overlay",
+      "address": "0x80146000",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256; neutral function label",
+      "size": 100,
+      "target_sha256": "39cdc3c19e0545952362bca5d9a8cd60cc092337345d95c3d1b6829e3cc89e4f",
+      "target_file": "BIN/MENU2.OVL",
+      "target_file_offset": "0xBFC",
+      "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "source_path": "src/recovered/menu_transform_0c44.c",
+      "source_provenance": "Complete 100-byte retail MENU transform also byte-identical in separate MENU2 placement. Native magic/shift/bias instructions decode to x=input[0]/155+65 and y=input[2]/-153+53; natural CDK C exact. Same full body uniquely observed in both MENU files across August, October, NTSC demo, and PAL demo references. SF2 shares coordinate-transform routine family; original SF3 symbol unproven. Only retail gets tracker credit.",
+      "report_unit": "MENU2_MenuTransform_0C44_0BFC"
     }
   ]
 }

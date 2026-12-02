@@ -38,6 +38,7 @@ def load_manifest():
         "MenuTransform_07C0": ("0x778", 100, "src/recovered/menu_transform_07c0.c"),
         "MenuTransform_06F0": ("0x6A8", 100, "src/recovered/menu_transform_06f0.c"),
         "MenuTransform_0A14": ("0x9CC", 96, "src/recovered/menu_transform_0a14.c"),
+        "MenuTransform_0C44": ("0xBFC", 100, "src/recovered/menu_transform_0c44.c"),
     }
     rows = manifest["functions"]
     if (manifest["version"] != "SCUS_946.40_MAIN" or len(rows) != len(expected)
@@ -62,7 +63,7 @@ def verify_original(manifest, analysis_root):
              "MenuTransform_0954": 0x954, "MenuTransform_09B4": 0x9B4,
              "MenuTransform_0628": 0x628, "MenuTransform_068C": 0x68C,
              "MenuTransform_07C0": 0x7C0, "MenuTransform_06F0": 0x6F0,
-             "MenuTransform_0A14": 0xA14}
+             "MenuTransform_0A14": 0xA14, "MenuTransform_0C44": 0xC44}
     for row in manifest["functions"]:
         offset = int(row["target_file_offset"], 0)
         needle = data[offset:offset + row["size"]]

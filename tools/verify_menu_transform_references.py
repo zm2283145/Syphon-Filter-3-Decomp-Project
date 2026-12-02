@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check reference-build occurrences of two retail-matched MENU transforms.
+"""Check reference-build occurrences of retail-matched MENU transforms.
 
 These checks corroborate identity; only the retail manifest receives progress
 credit. The game files remain outside the repository.
@@ -14,6 +14,8 @@ BODY_SHA256 = "7ea0d9509ea54869fbd8defd45dcc0f9766d2c54405428f6f9120d1b32c7d5bc"
 BODY_SIZE = 100
 SECOND_SHA256 = "de41ca143d1a7c869752ae45a0c501eb129e82c1e9199181427b349b6ee1075d"
 SECOND_SIZE = 96
+THIRD_SHA256 = "39cdc3c19e0545952362bca5d9a8cd60cc092337345d95c3d1b6829e3cc89e4f"
+THIRD_SIZE = 100
 FILES = {
     "retail": {
         "MENU.OVL": (0x6F0, "59c51285dd19a05aa4c69b41f9f7bceb6c90128726be2dac40437fdb2b4c8f97"),
@@ -43,6 +45,13 @@ SECOND_OFFSETS = {
     "demo_ntsc": {"MENU.OVL": 0xA04, "MENU2.OVL": 0x9E4},
     "demo_pal_s": {"MENU.OVL": 0x9E4, "MENU2.OVL": 0x9C4},
 }
+THIRD_OFFSETS = {
+    "retail": {"MENU.OVL": 0xC44, "MENU2.OVL": 0xBFC},
+    "august": {"MENU.OVL": 0xC60, "MENU2.OVL": 0xC18},
+    "october": {"MENU.OVL": 0xC44, "MENU2.OVL": 0xBFC},
+    "demo_ntsc": {"MENU.OVL": 0xC34, "MENU2.OVL": 0xC14},
+    "demo_pal_s": {"MENU.OVL": 0xC14, "MENU2.OVL": 0xBF4},
+}
 
 
 def sha(data):
@@ -68,8 +77,14 @@ def main():
                     or data.find(second) != second_offset
                     or data.find(second, second_offset + 1) != -1):
                 raise ValueError(f"Reference body differs: {path} +0x{second_offset:X}")
-            print(f"{build} {name}: 0x{offset:X} and 0x{second_offset:X} exact")
-    print("Verified 20 occurrences in 5 builds; only 4 retail placements are tracked.")
+            third_offset = THIRD_OFFSETS[build][name]
+            third = data[third_offset:third_offset + THIRD_SIZE]
+            if (sha(third) != THIRD_SHA256
+                    or data.find(third) != third_offset
+                    or data.find(third, third_offset + 1) != -1):
+                raise ValueError(f"Reference body differs: {path} +0x{third_offset:X}")
+            print(f"{build} {name}: 0x{offset:X}, 0x{second_offset:X}, 0x{third_offset:X} exact")
+    print("Verified 30 occurrences in 5 builds; only 6 retail placements are tracked.")
 
 
 if __name__ == "__main__":

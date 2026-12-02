@@ -140,9 +140,18 @@ file in all five builds:
 | PAL demo | `0x9E4` | `0x9C4` |
 
 `tools/verify_menu_transform_references.py` checks each full file hash,
-unique body offset, and body hash for both routines. The extra builds are
+unique body offset, and body hash for the first two routines. The extra builds are
 reference evidence only; ByteMatch credits the four retail placements. MENU
 now verifies **23 functions / 1,740 exact C bytes**.
+
+`MenuTransform_0C44` adds a complete 100-byte exact CDK C body at retail
+MENU `0xC44` and byte-identical MENU2 `0xBFC`. Its arithmetic is
+`input[0] / 155 + 65` in the low half and `input[2] / -153 + 53` in the
+high half. The same complete body appears once in each MENU file in the
+other four builds: August `0xC60/0xC18`, October `0xC44/0xBFC`, NTSC demo
+`0xC34/0xC14`, and PAL demo `0xC14/0xBF4`. The reference verifier now checks
+all three transform bodies in all five builds. Only retail receives ByteMatch
+credit. MENU now verifies **24 functions / 1,840 exact C bytes**.
 
 ```powershell
 python tools/match_menu_pending.py --verify --analysis-root D:\Claude\SF3\analysis
