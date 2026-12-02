@@ -13,6 +13,9 @@ import shutil
 import struct
 from pathlib import Path, PurePosixPath
 
+from overlay_progress import (CODE_SCOPE, DATA_SCOPE, expected_overlay_units,
+                              verify_overlay_inputs)
+
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = ROOT / "config/bytematch.json"
@@ -75,11 +78,20 @@ def validate_report(report, expected_total):
     measures = report.get("measures", {})
     total = int(measures.get("total_code", -1))
     matched = int(measures.get("matched_code", -1))
-    if total != expected_total or not 0 <= matched <= total:
+    overlay = expected_overlay_units()
+    overlay_code = sum(unit["size"] for unit in overlay if unit["kind"] == "code")
+    overlay_data = sum(unit["size"] for unit in overlay if unit["kind"] == "data")
+    overlay_matched = sum(unit["size"] for unit in overlay if unit["recovered"])
+    if (total != expected_total + overlay_code or not 0 <= matched <= total
+            or int(measures.get("total_data", 0)) != overlay_data
+            or int(measures.get("matched_data", 0)) != 0):
         raise ValueError("Objdiff code totals do not match the configured retail scope")
     units = report.get("units")
     if not isinstance(units, list) or not units:
         raise ValueError("Objdiff report has no units")
+    by_name = {unit["name"]: unit for unit in units}
+    if len(by_name) != len(units):
+        raise ValueError("Duplicate objdiff unit names")
     for unit in units:
         if not isinstance(unit, dict) or not unit.get("name"):
             raise ValueError("Every objdiff unit needs a name")
@@ -92,6 +104,39 @@ def validate_report(report, expected_total):
                 or not candidate.resolve().is_relative_to(ROOT.resolve())
                 or not candidate.exists()):
             raise ValueError("Unit source_path must exist inside this repository")
+        if unit["name"].startswith("core/"):
+            category = "main_code"
+        elif unit["name"] in {item["name"] for item in overlay}:
+            category = next(item["category"] for item in overlay
+                            if item["name"] == unit["name"])
+        else:
+            raise ValueError(f"Unexpected report unit: {unit['name']}")
+        if unit["metadata"].get("progress_categories") != [category]:
+            raise ValueError(f"Incorrect report category: {unit['name']}")
+    for item in overlay:
+        unit = by_name.get(item["name"])
+        if unit is None:
+            raise ValueError(f"Missing overlay unit: {item['name']}")
+        key = "total_code" if item["kind"] == "code" else "total_data"
+        matched_key = "matched_code" if item["kind"] == "code" else "matched_data"
+        if (int(unit.get("measures", {}).get(key, -1)) != item["size"]
+                or int(unit["measures"].get(matched_key, 0)) !=
+                (item["size"] if item["recovered"] else 0)):
+            raise ValueError(f"Incorrect overlay unit measures: {item['name']}")
+    categories = report.get("categories", [])
+    if [category.get("id") for category in categories] != [
+            "main_code", "overlay_code", "overlay_data"]:
+        raise ValueError("Missing ByteMatch categories")
+    for category, expected_code, expected_match, expected_data in zip(
+            categories, (expected_total, overlay_code, 0),
+            (matched - overlay_matched, overlay_matched, 0),
+            (0, 0, overlay_data)):
+        values = category.get("measures", {})
+        if (int(values.get("total_code", 0)) != expected_code
+                or int(values.get("matched_code", 0)) != expected_match
+                or int(values.get("total_data", 0)) != expected_data
+                or int(values.get("matched_data", 0)) != 0):
+            raise ValueError(f"Incorrect ByteMatch category: {category['id']}")
 
     def metadata_only(value):
         if isinstance(value, dict):
@@ -124,6 +169,8 @@ def prepare(config):
         "code_start": f"0x{start:08X}",
         "code_end_exclusive": f"0x{end:08X}",
         "code_sha256": expected_code_hash,
+        "overlay_code_scope_sha256": sha256(CODE_SCOPE.read_bytes()),
+        "overlay_data_scope_sha256": sha256(DATA_SCOPE.read_bytes()),
     }:
         raise ValueError("Staged report provenance is stale or incomplete")
     validate_report(json.loads(raw), end - start)
@@ -146,6 +193,7 @@ def main():
         if not config["matching_build_ready"]:
             raise ValueError("First establish the retail code scope and matching build")
         expected_total = verify_target(args.target_exe, config)
+        verify_overlay_inputs(args.target_exe)
         raw = args.stage_report.read_bytes()
         validate_report(json.loads(raw), expected_total)
         start, end, expected_code_hash = scope(config)
@@ -159,10 +207,11 @@ def main():
             "code_start": f"0x{start:08X}",
             "code_end_exclusive": f"0x{end:08X}",
             "code_sha256": expected_code_hash,
+            "overlay_code_scope_sha256": sha256(CODE_SCOPE.read_bytes()),
+            "overlay_data_scope_sha256": sha256(DATA_SCOPE.read_bytes()),
         }
-        (folder / "provenance.json").write_text(
-            json.dumps(provenance, indent=2) + "\n", encoding="utf-8"
-        )
+        (folder / "provenance.json").write_bytes(
+            (json.dumps(provenance, indent=2) + "\n").encode("utf-8"))
     output = prepare(config)
     ready = output is not None
     message = (f"ByteMatch artifact ready: {output}" if ready else

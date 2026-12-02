@@ -4,11 +4,11 @@
   "project_url": "https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project",
   "version": "SCUS_946.40_MAIN",
   "target_executable_sha256": "b4b32cc92e6b8634762893b637bc9a471442edbeb7569afcfb18eafbe82b9460",
-  "scope": "USA retail main executable core code. Overlays and data are excluded.",
+  "scope": "USA retail main executable core code, six BIN/*.OVL code regions, and verified file-backed overlay non-code ranges. Zero-only tails and unresolved content are excluded.",
   "code_start": "0x80010000",
   "code_end_exclusive": "0x8010B510",
   "code_sha256": "59bf5107f18bde27d81d59d59b0ea24720745723d4040b7753395b9639691647",
   "matching_build_ready": true,
   "report_directory": "config/progress",
-  "note": "Core .text boundary is supported by the SF2 prototype map and the unique FlushCache tail in SF3 retail. Function inventory from direct JAL targets is provisional; byte coverage includes every byte in this scope. The overlay match is excluded."
+  "note": "Categories main_code, overlay_code and overlay_data partition the pinned retail inputs. Main and overlay function inventories are provisional; only exact linked C receives matched credit. Overlay coordinates are file offsets, not verified runtime load addresses."
 }

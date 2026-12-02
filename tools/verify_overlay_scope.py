@@ -1,0 +1,104 @@
+"""Verify source-only retail overlay scope metadata against supplied disc files.
+
+The file offsets are deliberate: embedded executable addresses do not prove
+where an overlay executes after the loader copies it into RAM.
+"""
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def read_json(name: str) -> dict:
+    return json.loads((ROOT / "config" / name).read_text(encoding="utf-8"))
+
+
+def digest(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def number(value: str) -> int:
+    return int(value, 0)
+
+
+def verify(extracted: Path) -> None:
+    code = read_json("overlay_code_scope.json")
+    data = read_json("overlay_data_scope.json")
+    manifests = {"shared_functions.json": read_json("shared_functions.json")}
+    for name in ("overlay_functions.json", "overlay_init_functions.json"):
+        if (ROOT / "config" / name).is_file():
+            manifests[name] = read_json(name)
+    data_by_file = {row["file"]: row for row in data["overlays"]}
+    assert len(data_by_file) == len(data["overlays"])
+    assert len(code["overlays"]) == len(data["overlays"])
+
+    for row in code["overlays"]:
+        name = row["file"]
+        source = extracted / name
+        contents = source.read_bytes()
+        assert len(contents) == row["size"], name
+        assert digest(contents) == row["sha256"], name
+        start = number(row["code_start"])
+        end = number(row["code_end"])
+        assert 0 <= start < end <= len(contents), name
+        assert start % 4 == end % 4 == 0, name
+        assert digest(contents[start:end]) == row["code_sha256"], name
+        data_row = data_by_file.pop(name)
+        assert data_row["sha256"] == row["sha256"], name
+        assert data_row["size"] == len(contents), name
+        assert len(data_row["ranges"]) == 2, name
+        prefix, suffix = data_row["ranges"]
+        assert number(prefix["start"]) == 0, name
+        assert number(prefix["end"]) == start, name
+        assert number(suffix["start"]) == end, name
+        for part in (prefix, suffix):
+            left = number(part["start"])
+            right = number(part["end"])
+            assert 0 <= left < right <= len(contents), name
+            assert digest(contents[left:right]) == part["sha256"], name
+            assert any(contents[left:right]), name
+        last_nonzero = max(i for i, value in enumerate(contents) if value)
+        assert number(suffix["end"]) >= (last_nonzero + 4) & ~3, name
+        assert not any(contents[number(suffix["end"]):]), name
+        print(f"{name}: code {end-start:,} bytes; file-backed non-code "
+              f"{start + number(suffix['end']) - end:,} bytes")
+
+    assert not data_by_file, sorted(data_by_file)
+    for credit in code["credited_exact_c"]:
+        row = next(row for row in code["overlays"] if row["file"] == credit["file"])
+        contents = (extracted / credit["file"]).read_bytes()
+        start = number(credit["file_offset"])
+        size = credit["size"]
+        assert number(row["code_start"]) <= start
+        assert start + size <= number(row["code_end"])
+        assert digest(contents[start:start + size]) == credit["target_sha256"]
+        source_manifest = credit["source_manifest"]
+        if source_manifest in manifests:
+            function = next(f for f in manifests[source_manifest]["functions"]
+                            if f["name"] == credit["name"])
+            assert function["target_sha256"] == credit["target_sha256"]
+            assert function["size"] == size
+            if source_manifest in ("overlay_functions.json", "overlay_init_functions.json"):
+                assert function.get("target_file", manifests[source_manifest].get("file")) == credit["file"]
+                assert number(function["target_file_offset"]) == start
+                assert function.get("target_file_sha256", row["sha256"]) == row["sha256"]
+        else:
+            print(f"{source_manifest}: source manifest absent in this worktree")
+        assert contents.count(contents[start:start + size]) == 1
+        print(f"{credit['name']}: {size} exact bytes at {credit['file']}+{start:#x}")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--extracted", type=Path,
+                        default=Path(r"D:\Claude\SF3\analysis\retail\extracted"))
+    args = parser.parse_args()
+    verify(args.extracted)
+
+
+if __name__ == "__main__":
+    main()

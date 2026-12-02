@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "target": "SF3 USA retail BIN overlay files",
+  "coordinate_system": "file offsets, end exclusive; no runtime load address claimed",
+  "overlays": [
+    {
+      "name": "INIT",
+      "file": "BIN/INIT.OVL",
+      "size": 73136,
+      "sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "code_start": "0x4C0",
+      "code_end": "0x100F0",
+      "code_sha256": "28f6ffc64727fad153ec23761ae6c0bfb6ac9e80b0cadf36662d9e003f882d4f"
+    },
+    {
+      "name": "MENU",
+      "file": "BIN/MENU.OVL",
+      "size": 38896,
+      "sha256": "59c51285dd19a05aa4c69b41f9f7bceb6c90128726be2dac40437fdb2b4c8f97",
+      "code_start": "0x478",
+      "code_end": "0x8D60",
+      "code_sha256": "233201021d35204e8e211dcb217441d09c322dd979d9e9f44c465ee95fa43de6"
+    },
+    {
+      "name": "MENU2",
+      "file": "BIN/MENU2.OVL",
+      "size": 37600,
+      "sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "code_start": "0x430",
+      "code_end": "0x8888",
+      "code_sha256": "24a4817cba28dca2fc337bcc68ca228be66ce27e2d18cdbce3a3c046be78e323"
+    },
+    {
+      "name": "MOVIE",
+      "file": "BIN/MOVIE.OVL",
+      "size": 23024,
+      "sha256": "6efbb6baaefadb8aec9553df10dc1f3189a79585c099f108ea3a5850cbd3161c",
+      "code_start": "0x340",
+      "code_end": "0x4580",
+      "code_sha256": "c14fd4e2a73ff0e044067f84f0de6e273dc6d9712baf73120c57a223f668ca1f"
+    },
+    {
+      "name": "TITLE",
+      "file": "BIN/TITLE.OVL",
+      "size": 34872,
+      "sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "code_start": "0x560",
+      "code_end": "0x6498",
+      "code_sha256": "87bb42eb69522a1f6572b67f8685598656cbe3ed02e525260f452223e9b3f10e"
+    },
+    {
+      "name": "TITLE2",
+      "file": "BIN/TITLE2.OVL",
+      "size": 57384,
+      "sha256": "e26d0786c2f67950faf0de9055738e155776e2f03697b958023974ac230d0efe",
+      "code_start": "0x978",
+      "code_end": "0xBD68",
+      "code_sha256": "32250cf32b60e838b46ae11aec51187f0c595f97e75621031ad57ce1830b616e"
+    }
+  ],
+  "credited_exact_c": [
+    {
+      "name": "EGSFrameLinkParent",
+      "file": "BIN/INIT.OVL",
+      "file_offset": "0xE0F8",
+      "size": 52,
+      "target_sha256": "d352d1f844590e6da8f90a4bde64a2233f96a158ce6941198a0671851c65d9e7",
+      "source_manifest": "shared_functions.json"
+    },
+    {
+      "name": "DecDCTBufSize",
+      "file": "BIN/MOVIE.OVL",
+      "file_offset": "0x1424",
+      "size": 12,
+      "target_sha256": "6e858a1dcb7a2a22e0fb2bc4f8208f80ac219e47cce678ed91fbfb091f09a528",
+      "source_manifest": "overlay_functions.json"
+    },
+    {
+      "name": "MovieSetStreamBufferNumSectors",
+      "file": "BIN/MOVIE.OVL",
+      "file_offset": "0xD00",
+      "size": 16,
+      "target_sha256": "73723b51350b50414da63917a2c9d67f4f02abd9a6fd2e9faa4168694f0af077",
+      "source_manifest": "overlay_functions.json"
+    },
+    {
+      "name": "iLevelDatGetShort",
+      "file": "BIN/INIT.OVL",
+      "file_offset": "0xBDC",
+      "size": 60,
+      "target_sha256": "7d9e2bda089eb6ae657cd8d414792a6bc0720627f6460661448a2ac1df9cc560",
+      "source_manifest": "overlay_init_functions.json"
+    },
+    {
+      "name": "iLevelDatGetLong",
+      "file": "BIN/INIT.OVL",
+      "file_offset": "0xC18",
+      "size": 60,
+      "target_sha256": "9fd98b9cbbaadcd1a6a2d015fb4e01d42f4125cfaa17456237a8d4ce8d191b41",
+      "source_manifest": "overlay_init_functions.json"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+# Retail overlay scope
+
+The USA retail disc has six `BIN/*.OVL` files. The offsets below are offsets
+within the extracted files, not runtime addresses. `INIT.OVL`, `MOVIE.OVL`,
+and `TITLE.OVL` also occur byte for byte in the main executable's payload;
+their embedded payload locations are not assumed to be execution locations.
+`MENU.OVL`, `MENU2.OVL`, and `TITLE2.OVL` have no complete embedded copy.
+
+| File | Code start | Code end, exclusive | Code bytes | File-backed non-code bytes |
+| --- | ---: | ---: | ---: | ---: |
+| `INIT.OVL` | `0x4C0` | `0x100F0` | 64,560 | 2,072 |
+| `MENU.OVL` | `0x478` | `0x8D60` | 35,048 | 2,424 |
+| `MENU2.OVL` | `0x430` | `0x8888` | 33,880 | 2,300 |
+| `MOVIE.OVL` | `0x340` | `0x4580` | 16,960 | 4,992 |
+| `TITLE.OVL` | `0x560` | `0x6498` | 24,376 | 3,528 |
+| `TITLE2.OVL` | `0x978` | `0xBD68` | 46,064 | 5,348 |
+
+Each code start follows a string or pointer table and begins a continuous
+MIPS instruction region. Each code end follows the last observed return and
+delay slot, including immediately following alignment words. The next bytes
+are pointers, structured values, or the `FFFFFFFF` marker. In `MOVIE.OVL`,
+the final short `jr $t2` stubs precede the marker and are included in code.
+These are file-level code boundaries, supported by instruction decoding and
+neighboring content, not a linker map or proof of every individual function.
+The SF2 prototype map independently identifies `init.text`, `menu.text`,
+`movie.text`, and `title.text` as separate text sections, but it does not give
+the SF3 retail offsets.
+
+The non-code ranges in `config/overlay_data_scope.json` cover the file prefix
+before code and the interval after code through at least the final nonzero
+word. `MOVIE.OVL` has stronger evidence for its full `0x1040`-byte initialized
+data region, `0x4580` to `0x55C0`: it is byte-identical to the SF2 retail and
+December 1999 prototype movie data. The SF2 prototype linker map names a
+`0x1040`-byte `movie.data` followed by a `0x430`-byte `movie.bss`; SF3 has
+the same `0x430`-byte zero suffix. Other zero-only tails remain unclassified:
+they may contain initialized zeros, zero-fill, or padding. Neither their
+original section ownership nor runtime load address is established. All six
+file hashes and every interval hash are pinned in the two scope manifests.
+
+`EGSFrameLinkParent` already has a 52-byte exact C build in the main matching
+manifest. The same 52 bytes occur once in retail `INIT.OVL`, at file offset
+`0xE0F8`, inside the pinned code interval. The old executable-payload address
+`0x801BCBA8` maps to that occurrence in the embedded copy. It must be counted
+once as overlay code, not again as main-core code.
+
+`DecDCTBufSize` adds a separate 12-byte exact C match at `MOVIE.OVL` offset
+`0x1424`. Its source and pinned PS1 build are tracked in the overlay matching
+manifest. `MovieSetStreamBufferNumSectors` adds another 16 bytes at `0xD00`.
+All five credited functions are inside the file-offset code scopes above.
+
+Two contiguous `INIT.OVL` functions, `iLevelDatGetShort` at `0xBDC` and
+`iLevelDatGetLong` at `0xC18`, now add 120 exact C bytes. The December 1999
+SF2 linker map names both complete 60-byte routines; their full native bodies
+occur once each in SF2 retail and in all five supplied SF3 `INIT.OVL` files.
+Their source copies two or four bytes from a cursor stored at input offset 4,
+incrementing that cursor once per byte. This is a minimum observed view, not
+a claim about the original containing structure. The first natural CDK build
+reproduced both complete 60-byte bodies without assembly constraints. See
+`config/overlay_init_functions.json` for file hashes and build offsets, and
+run `python tools/match_init_overlays.py --analysis-root analysis` to verify
+the source and all supplied SF3 overlay files.
+
+Verify against a locally supplied retail extraction:
+
+```sh
+python tools/verify_overlay_scope.py --extracted analysis/retail/extracted
+```
+
+The verifier checks full file hashes, scope bounds and hashes, the nonzero
+boundary for conservative file-backed non-code ranges, and each exact
+function's unique file occurrence. Original game files stay untracked.

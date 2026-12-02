@@ -1,0 +1,40 @@
+# Retail MOVIE overlay: first exact C and data partition
+
+The USA retail disc contains `BIN/MOVIE.OVL` (23,024 bytes; SHA-256
+`6efbb6baaefadb8aec9553df10dc1f3189a79585c099f108ea3a5850cbd3161c`).
+Its identity for matching is the filename and file offset. A nominal RAM
+address used to link independent C is not a verified runtime load address.
+
+The SF2 December 1999 `SYPHON.MAP` names the complete `DecDCTBufSize` body;
+SF2's published retail source supplies its natural C form. SF3 retail has
+the same complete 12-byte `LHU V0, 0(A0); JR RA; NOP` body at file offset
+`0x1424`, once among its six overlay files. The pinned CDK compiler rebuilds
+`src/recovered/movie_overlay.c` to all 12 target bytes. The target slice hash
+is `6e858a1dcb7a2a22e0fb2bc4f8208f80ac219e47cce678ed91fbfb091f09a528`.
+SF2's prototype map also names `MovieSetStreamBufferNumSectors`, and SF2
+retail provides its natural C. The SF3 retail `MOVIE.OVL` function at
+`[0xD00, 0xD10)` stores the input count to the independently decoded address
+`0x8014AF04` and returns zero. Only its LUI/SW address fields differ from
+SF2 retail. The pinned CDK compiler rebuilds the complete 16-byte SF3 body,
+SHA-256 `73723b51350b50414da63917a2c9d67f4f02abd9a6fd2e9faa4168694f0af077`.
+The field's data owner and overlay runtime load address remain unproven.
+Together the two C routines credit 28 retail overlay code bytes, separately
+from the main EXE.
+
+The same SF2 map lists `movie.data` as `0x1040` bytes and `movie.bss` as
+`0x430` bytes. The complete SF2 retail initialized data is byte-identical to
+SF3 retail `MOVIE.OVL` at `[0x4580, 0x55C0)`, SHA-256
+`7da373080711e238009e14644f7dbb19efe85b92b2e0abf193bd38b950930c25`.
+The rest of the SF3 file, `[0x55C0, 0x59F0)`, is exactly `0x430` zero bytes.
+The combined map, exact data, and suffix evidence supports tracking 4,160
+initialized data bytes and excluding the BSS tail from ByteMatch data credit.
+The [retail overlay scope](OVERLAYS.md) separately establishes the
+`MOVIE.OVL` code start at file offset `0x340`. Other section names remain
+unconfirmed.
+
+`config/overlay_functions.json` pins the retail function and data intervals.
+To rebuild the C and verify the physical retail overlay:
+
+```powershell
+python tools/match_overlays.py --verify --analysis-root D:\Claude\SF3\analysis
+```

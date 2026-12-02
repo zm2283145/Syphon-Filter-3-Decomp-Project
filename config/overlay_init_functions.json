@@ -1,0 +1,84 @@
+{
+  "version": "SCUS_946.40_INIT_OVL",
+  "scope": "SF3 retail INIT.OVL code, file offsets; embedded addresses are link anchors only, not proven runtime load addresses",
+  "compiler": "gcc-2.7.2-cdk",
+  "compiler_flags": [
+    "-quiet",
+    "-O2",
+    "-G8",
+    "-mips1",
+    "-mcpu=3000",
+    "-msoft-float"
+  ],
+  "assembler_version": "2.77",
+  "file": "BIN/INIT.OVL",
+  "profiles": [
+    {
+      "build": "retail",
+      "executable": "SCUS_946.40",
+      "file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "short_file_offset": "0xBDC",
+      "long_file_offset": "0xC18",
+      "short_embedded_exe_address": "0x801AF68C",
+      "long_embedded_exe_address": "0x801AF6C8"
+    },
+    {
+      "build": "august",
+      "executable": "SCES_036.97",
+      "file_sha256": "e63ba90fb863032ff3eaa6c76f49ff78149febb776284dee90281237c80e1eb2",
+      "short_file_offset": "0xC04",
+      "long_file_offset": "0xC40",
+      "short_embedded_exe_address": "0x801B22C4",
+      "long_embedded_exe_address": "0x801B2300"
+    },
+    {
+      "build": "october",
+      "executable": "SCES_036.97",
+      "file_sha256": "3a5be7d6856166dbcc0929458db776c22b26c716eca21786f24e972b636c6487",
+      "short_file_offset": "0xBDC",
+      "long_file_offset": "0xC18",
+      "short_embedded_exe_address": "0x801AF794",
+      "long_embedded_exe_address": "0x801AF7D0"
+    },
+    {
+      "build": "demo_ntsc",
+      "executable": "SCUS_946.61",
+      "file_sha256": "3d759a1e50cc3ec2b2bb309515d14712e59aee57a3a55f6290fc3c9f21d8cfb2",
+      "short_file_offset": "0xC04",
+      "long_file_offset": "0xC40",
+      "short_embedded_exe_address": "0x801AD0D4",
+      "long_embedded_exe_address": "0x801AD110"
+    },
+    {
+      "build": "demo_pal_s",
+      "executable": "SCED_037.80",
+      "file_sha256": "5c44416655dcb70afae70b8d56873367ea9c11565a72f73b147d2f41af74711a",
+      "short_file_offset": "0xBDC",
+      "long_file_offset": "0xC18",
+      "short_embedded_exe_address": "0x801AA8A8",
+      "long_embedded_exe_address": "0x801AA8E4"
+    }
+  ],
+  "functions": [
+    {
+      "name": "iLevelDatGetShort",
+      "source_path": "src/recovered/level_dat_overlay.c",
+      "address": "0x801AF68C",
+      "target_file_offset": "0xBDC",
+      "size": 60,
+      "target_sha256": "7d9e2bda089eb6ae657cd8d414792a6bc0720627f6460661448a2ac1df9cc560",
+      "sf2_dec1999_map_address": "0x8015B604",
+      "sf2_retail_file_offset": "0xC7C"
+    },
+    {
+      "name": "iLevelDatGetLong",
+      "source_path": "src/recovered/level_dat_overlay.c",
+      "address": "0x801AF6C8",
+      "target_file_offset": "0xC18",
+      "size": 60,
+      "target_sha256": "9fd98b9cbbaadcd1a6a2d015fb4e01d42f4125cfaa17456237a8d4ce8d191b41",
+      "sf2_dec1999_map_address": "0x8015B640",
+      "sf2_retail_file_offset": "0xCB8"
+    }
+  ]
+}

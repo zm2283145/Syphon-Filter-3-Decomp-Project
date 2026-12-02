@@ -1,0 +1,151 @@
+"""Partition verified retail overlay files for the ByteMatch code/data report.
+
+Offsets are file offsets. They do not assert a runtime overlay load address.
+"""
+
+import hashlib
+import json
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+CODE_SCOPE = ROOT / "config/overlay_code_scope.json"
+DATA_SCOPE = ROOT / "config/overlay_data_scope.json"
+MANIFESTS = (ROOT / "config/shared_functions.json",
+             ROOT / "config/overlay_functions.json",
+             ROOT / "config/overlay_init_functions.json")
+
+
+def sha256(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def scopes():
+    return (json.loads(CODE_SCOPE.read_text(encoding="utf-8")),
+            json.loads(DATA_SCOPE.read_text(encoding="utf-8")))
+
+
+def expected_overlay_units():
+    code, data = scopes()
+    functions = {}
+    manifests = {}
+    for manifest in MANIFESTS:
+        content = json.loads(manifest.read_text(encoding="utf-8"))
+        manifests[manifest.stem] = content
+        for row in content["functions"]:
+            if row["name"] in functions:
+                raise ValueError(f"Duplicate recovered function: {row['name']}")
+            functions[row["name"]] = (row, manifest.stem)
+    credits = code["credited_exact_c"]
+    if len({row["name"] for row in credits}) != len(credits):
+        raise ValueError("Duplicate credited overlay function")
+    data_files = {row["file"]: row for row in data["overlays"]}
+    if len(data_files) != len(data["overlays"]):
+        raise ValueError("Duplicate overlay data file")
+    units = []
+    names = set()
+    for overlay in code["overlays"]:
+        filename = overlay["file"]
+        name = Path(filename).stem.upper()
+        if filename != f"BIN/{name}.OVL" or name in names:
+            raise ValueError("Invalid or duplicate overlay file")
+        names.add(name)
+        if filename not in data_files or data_files[filename]["sha256"] != overlay["sha256"]:
+            raise ValueError("Overlay code/data scope fingerprints differ")
+        start, end = int(overlay["code_start"], 16), int(overlay["code_end"], 16)
+        if start < 0 or end <= start or end > overlay["size"] or (start | end) & 3:
+            raise ValueError(f"Invalid {name} code range")
+        cursor = start
+        rows = sorted((row for row in credits if row["file"] == filename),
+                      key=lambda row: int(row["file_offset"], 16))
+
+        def gap(stop):
+            nonlocal cursor
+            if stop > cursor:
+                unit_name = f"overlay/{name}/unrecovered_{cursor:05X}_{stop:05X}"
+                units.append({"name": unit_name, "file": filename,
+                              "offset": cursor, "size": stop - cursor,
+                              "kind": "code", "category": "overlay_code",
+                              "recovered": False,
+                              "symbols": [(f"Unknown_{name}_{cursor:05X}", 0, stop - cursor)]})
+                cursor = stop
+
+        for credit in rows:
+            offset, size = int(credit["file_offset"], 16), credit["size"]
+            if offset < cursor or offset + size > end or size <= 0 or size & 3:
+                raise ValueError(f"Credited function exceeds {name} code range")
+            gap(offset)
+            match = functions.get(credit["name"])
+            original, manifest_name = match if match else (None, None)
+            if (original is None or original["size"] != size
+                    or original["target_sha256"] != credit["target_sha256"]):
+                raise ValueError(f"Invalid credited overlay function: {credit['name']}")
+            if manifest_name == "overlay_functions" and (
+                    original.get("target_file") != filename
+                    or int(original.get("target_file_offset", "-1"), 16) != offset
+                    or original.get("target_file_sha256") != overlay["sha256"]):
+                raise ValueError("Overlay C manifest differs from retail file scope")
+            if manifest_name == "overlay_init_functions" and (
+                    manifests[manifest_name]["file"] != filename
+                    or int(original["target_file_offset"], 16) != offset
+                    or next(profile["file_sha256"] for profile in
+                            manifests[manifest_name]["profiles"]
+                            if profile["build"] == "retail") != overlay["sha256"]):
+                raise ValueError("INIT C manifest differs from retail file scope")
+            units.append({"name": f"overlay/{name}/{credit['name']}",
+                          "file": filename, "offset": offset, "size": size,
+                          "target_sha256": credit["target_sha256"],
+                          "source_path": original["source_path"],
+                          "manifest": manifest_name,
+                          "function": credit["name"],
+                          "kind": "code", "category": "overlay_code",
+                          "recovered": True,
+                          "symbols": [(credit["name"], 0, size)]})
+            cursor = offset + size
+        gap(end)
+        if cursor != end:
+            raise ValueError(f"Incomplete {name} code partition")
+        data_row = data_files[filename]
+        if data_row["size"] != overlay["size"] or len(data_row["ranges"]) != 2:
+            raise ValueError(f"Invalid {name} data scope")
+        prefix, suffix = data_row["ranges"]
+        if (int(prefix["start"], 16) != 0
+                or int(prefix["end"], 16) != start
+                or int(suffix["start"], 16) != end):
+            raise ValueError(f"Code/data partition differs for {name}")
+        for part in (prefix, suffix):
+            left, right = int(part["start"], 16), int(part["end"], 16)
+            if left < 0 or right <= left or right > overlay["size"]:
+                raise ValueError(f"Invalid {name} data interval")
+            units.append({"name": f"overlay/{name}/data_{left:05X}_{right:05X}",
+                          "file": filename, "offset": left, "size": right - left,
+                          "target_sha256": part["sha256"],
+                          "kind": "data", "category": "overlay_data",
+                          "recovered": False, "symbols": []})
+    if names != {"INIT", "MENU", "MENU2", "MOVIE", "TITLE", "TITLE2"}:
+        raise ValueError("Expected six retail SF3 overlays")
+    if len(credits) != sum(unit["recovered"] for unit in units):
+        raise ValueError("Credited overlay function has no file")
+    return units
+
+
+def verify_overlay_inputs(executable):
+    """Verify supplied retail BIN/*.OVL files and every reported byte range."""
+    code, _ = scopes()
+    root = Path(executable).parent
+    binaries = {}
+    for row in code["overlays"]:
+        raw = (root / row["file"]).read_bytes()
+        if len(raw) != row["size"] or sha256(raw) != row["sha256"]:
+            raise ValueError(f"Retail overlay fingerprint changed: {row['file']}")
+        start, end = int(row["code_start"], 16), int(row["code_end"], 16)
+        if sha256(raw[start:end]) != row["code_sha256"]:
+            raise ValueError(f"Retail overlay code fingerprint changed: {row['file']}")
+        binaries[row["file"]] = raw
+    for unit in expected_overlay_units():
+        payload = binaries[unit["file"]][unit["offset"]:unit["offset"] + unit["size"]]
+        if len(payload) != unit["size"]:
+            raise ValueError(f"Overlay unit exceeds file: {unit['name']}")
+        if "target_sha256" in unit and sha256(payload) != unit["target_sha256"]:
+            raise ValueError(f"Overlay unit fingerprint changed: {unit['name']}")
+    return binaries

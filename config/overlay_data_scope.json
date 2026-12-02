@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "target": "SF3 USA retail BIN overlay files",
+  "scope": "File-backed non-code intervals with observed nonzero contents; zero-only tails are unclassified pending loader/BSS proof. These ranges do not assert original section names or runtime addresses.",
+  "overlays": [
+    {
+      "name": "INIT",
+      "file": "BIN/INIT.OVL",
+      "size": 73136,
+      "sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "ranges": [
+        {
+          "kind": "pre_code_file_backed_noncode",
+          "start": "0x0",
+          "end": "0x4C0",
+          "sha256": "baeae0345d2b2b2517a26ad960484679f89860dd6d60d4cd13f0945a4daf418a"
+        },
+        {
+          "kind": "post_code_file_backed_noncode_through_last_nonzero_word",
+          "start": "0x100F0",
+          "end": "0x10448",
+          "sha256": "3dc3a8d331a50431f999885aaf31ba1f24103467c971af08b29482c1eb3e148b"
+        }
+      ],
+      "zero_only_tail_start": "0x10448"
+    },
+    {
+      "name": "MENU",
+      "file": "BIN/MENU.OVL",
+      "size": 38896,
+      "sha256": "59c51285dd19a05aa4c69b41f9f7bceb6c90128726be2dac40437fdb2b4c8f97",
+      "ranges": [
+        {
+          "kind": "pre_code_file_backed_noncode",
+          "start": "0x0",
+          "end": "0x478",
+          "sha256": "54ce69bb3291fed8cc0a9fa59fe020c30e5497b23f3848cf9d4c2688391ebe7e"
+        },
+        {
+          "kind": "post_code_file_backed_noncode_through_last_nonzero_word",
+          "start": "0x8D60",
+          "end": "0x9260",
+          "sha256": "cbe0319fcb0de628c7600b26dbbce2506b2a1244162575d576ae250bd7fa3c32"
+        }
+      ],
+      "zero_only_tail_start": "0x9260"
+    },
+    {
+      "name": "MENU2",
+      "file": "BIN/MENU2.OVL",
+      "size": 37600,
+      "sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "ranges": [
+        {
+          "kind": "pre_code_file_backed_noncode",
+          "start": "0x0",
+          "end": "0x430",
+          "sha256": "d29b33ec9db5cd994855dc65036c3f8c434b72f2d1eb5dfe42e2d149ab062425"
+        },
+        {
+          "kind": "post_code_file_backed_noncode_through_last_nonzero_word",
+          "start": "0x8888",
+          "end": "0x8D54",
+          "sha256": "ccf65190a7925cffc65ca17d9de119c697705070a29487064847c325e861e339"
+        }
+      ],
+      "zero_only_tail_start": "0x8D54"
+    },
+    {
+      "name": "MOVIE",
+      "file": "BIN/MOVIE.OVL",
+      "size": 23024,
+      "sha256": "6efbb6baaefadb8aec9553df10dc1f3189a79585c099f108ea3a5850cbd3161c",
+      "ranges": [
+        {
+          "kind": "pre_code_file_backed_noncode",
+          "start": "0x0",
+          "end": "0x340",
+          "sha256": "2d22bccfe31a25425700362632108b87472a6c17823ae6fda39ed73412f4f78f"
+        },
+        {
+          "kind": "post_code_initialized_data_corresponding_to_sf2_mapped_movie_data",
+          "start": "0x4580",
+          "end": "0x55C0",
+          "sha256": "7da373080711e238009e14644f7dbb19efe85b92b2e0abf193bd38b950930c25"
+        }
+      ],
+      "zero_only_tail_start": "0x55C0",
+      "data_partition_evidence": "Entire 0x1040-byte interval is identical to SF2 retail MOVIE.OVL+0x4580 and SF2 Dec 1999 prototype MOVIE.OVL+0x45CC; prototype SYPHON.MAP names movie.data size 0x1040 and movie.bss size 0x430; SF3 zero tail is 0x430."
+    },
+    {
+      "name": "TITLE",
+      "file": "BIN/TITLE.OVL",
+      "size": 34872,
+      "sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "ranges": [
+        {
+          "kind": "pre_code_file_backed_noncode",
+          "start": "0x0",
+          "end": "0x560",
+          "sha256": "c969ea07307bd7d290c40e92588afb8954fed71dc4b394e65802554b16b1e30a"
+        },
+        {
+          "kind": "post_code_file_backed_noncode_through_last_nonzero_word",
+          "start": "0x6498",
+          "end": "0x6D00",
+          "sha256": "9dd3a4d5409f628c973dd33fd557a749a4677abee2984a5bb8d9b81c85cd9e1e"
+        }
+      ],
+      "zero_only_tail_start": "0x6D00"
+    },
+    {
+      "name": "TITLE2",
+      "file": "BIN/TITLE2.OVL",
+      "size": 57384,
+      "sha256": "e26d0786c2f67950faf0de9055738e155776e2f03697b958023974ac230d0efe",
+      "ranges": [
+        {
+          "kind": "pre_code_file_backed_noncode",
+          "start": "0x0",
+          "end": "0x978",
+          "sha256": "7ff3bcbcb231d42b7a8630b1c9fc95fb04c2f2ccd35f3b169db72780e51245e0"
+        },
+        {
+          "kind": "post_code_file_backed_noncode_through_last_nonzero_word",
+          "start": "0xBD68",
+          "end": "0xC8D4",
+          "sha256": "ac9db63f6e98924fe231392135c70da8440926b25a9735348a3ab2431c8f4c4f"
+        }
+      ],
+      "zero_only_tail_start": "0xC8D4"
+    }
+  ]
+}

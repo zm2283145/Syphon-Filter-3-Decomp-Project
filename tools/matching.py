@@ -13,11 +13,15 @@ from pathlib import Path
 
 from bootstrap_matching import ROOT, bootstrap
 from bytematch import CONFIG_PATH, prepare, scope, sha256, verify_target
-from elf32 import function_bytes, write_text_elf
+from elf32 import function_bytes, write_data_elf, write_text_elf
 from match_shared import BUILD, MANIFEST
+from overlay_progress import expected_overlay_units, verify_overlay_inputs
 
 PROGRESS = ROOT / "config/progress/SCUS_946.40_MAIN"
 OUTPUT = ROOT / "local/build/objdiff"
+OVERLAY_BUILDS = {"shared_functions": BUILD,
+                  "overlay_functions": ROOT / "local/build/overlays",
+                  "overlay_init_functions": ROOT / "local/build/overlay_init"}
 
 
 def core_matches(config):
@@ -41,6 +45,11 @@ def summary(config, report):
     start, end, _ = scope(config)
     matches = core_matches(config)
     expected = {f"core/{item['name']}": item for item in matches}
+    overlay = expected_overlay_units()
+    overlay_by_name = {item["name"]: item for item in overlay}
+    overlay_code = sum(item["size"] for item in overlay if item["kind"] == "code")
+    overlay_data = sum(item["size"] for item in overlay if item["kind"] == "data")
+    overlay_matched = sum(item["size"] for item in overlay if item["recovered"])
     build = json.loads((BUILD / "build.json").read_text())
     compiled = {item["name"]: item for item in build["functions"]}
     for item in matches:
@@ -48,14 +57,30 @@ def summary(config, report):
         if (not result["exact"] or result["bytes"] != item["size"]
                 or result["compiled_sha256"] != item["target_sha256"]):
             raise ValueError(f"Invalid compiled match: {item['name']}")
+    for manifest_name, build_root in OVERLAY_BUILDS.items():
+        if manifest_name == "shared_functions" or not any(
+                item["manifest"] == manifest_name for item in overlay if item["recovered"]):
+            continue
+        overlay_compiled = {item["name"]: item for item in
+                            json.loads((build_root / "build.json").read_text())["functions"]}
+        for item in overlay:
+            if item["recovered"] and item["manifest"] == manifest_name:
+                result = overlay_compiled[item["function"]]
+                if (not result["exact"] or result["bytes"] != item["size"]
+                        or result["compiled_sha256"] != item["target_sha256"]):
+                    raise ValueError(f"Invalid compiled overlay match: {item['name']}")
     matched_bytes = sum(item["size"] for item in matches)
     measures = report["measures"]
-    if (int(measures["total_code"]) != end - start
-            or int(measures["matched_code"]) != matched_bytes
-            or measures["matched_functions"] != len(matches)):
-        raise ValueError("Objdiff totals differ from the rebuilt main-code matches")
+    if (int(measures["total_code"]) != end - start + overlay_code
+            or int(measures["matched_code"]) != matched_bytes + overlay_matched
+            or int(measures.get("total_data", 0)) != overlay_data
+            or int(measures.get("matched_data", 0)) != 0
+            or measures["matched_functions"] != len(matches) + sum(
+                item["recovered"] for item in overlay)):
+        raise ValueError("Objdiff totals differ from the rebuilt code/data matches")
     observed = set()
     unknown_bytes = 0
+    overlay_observed = set()
     for unit in report["units"]:
         name = unit["name"]
         if name in expected:
@@ -63,28 +88,68 @@ def summary(config, report):
             if (name in observed or int(unit["measures"]["total_code"]) != item["size"]
                     or int(unit["measures"]["matched_code"]) != item["size"]
                     or unit["metadata"]["source_path"] != item["source_path"]
+                    or unit["metadata"].get("progress_categories") != ["main_code"]
                     or len(unit["functions"]) != 1
                     or unit["functions"][0]["name"] != item["name"]):
                 raise ValueError(f"Invalid recovered objdiff unit: {name}")
             observed.add(name)
         elif name.startswith("core/unrecovered_"):
-            if unit["metadata"]["source_path"] != "src/unrecovered/README.md":
+            if (unit["metadata"]["source_path"] != "src/unrecovered/README.md"
+                    or unit["metadata"].get("progress_categories") != ["main_code"]):
                 raise ValueError(f"Invalid target-only unit: {name}")
             unknown_bytes += int(unit["measures"]["total_code"])
             if unit["measures"].get("matched_code") not in (None, "0"):
                 raise ValueError(f"Unrecovered code counted as matched: {name}")
+        elif name in overlay_by_name:
+            item = overlay_by_name[name]
+            if name in overlay_observed or unit["metadata"].get(
+                    "progress_categories") != [item["category"]]:
+                raise ValueError(f"Invalid overlay category: {name}")
+            total_field = "total_code" if item["kind"] == "code" else "total_data"
+            matched_field = "matched_code" if item["kind"] == "code" else "matched_data"
+            if (int(unit["measures"].get(total_field, -1)) != item["size"]
+                    or int(unit["measures"].get(matched_field, 0)) !=
+                    (item["size"] if item["recovered"] else 0)
+                    or len(unit.get("functions", [])) != len(item["symbols"])):
+                raise ValueError(f"Invalid overlay report unit: {name}")
+            if item["recovered"]:
+                if (unit["metadata"].get("source_path") != item["source_path"]
+                        or unit["functions"][0]["name"] != item["function"]):
+                    raise ValueError(f"Invalid credited overlay function: {name}")
+            elif unit["metadata"].get("source_path") != "src/unrecovered/README.md":
+                raise ValueError(f"Invalid target-only overlay unit: {name}")
+            overlay_observed.add(name)
         else:
             raise ValueError(f"Unexpected report unit: {name}")
-    if observed != set(expected) or unknown_bytes + matched_bytes != end - start:
-        raise ValueError("Objdiff units do not cover the complete main-code range")
-    return {"version": config["version"], "code_bytes": end - start,
-            "matched_bytes": matched_bytes, "matched_functions": len(matches),
+    if (observed != set(expected) or unknown_bytes + matched_bytes != end - start
+            or overlay_observed != set(overlay_by_name)):
+        raise ValueError("Objdiff units do not cover the complete code/data scope")
+    categories = report.get("categories", [])
+    if [item.get("id") for item in categories] != [
+            "main_code", "overlay_code", "overlay_data"]:
+        raise ValueError("ByteMatch category list differs from the configured scope")
+    targets = [(end - start, matched_bytes, 0),
+               (overlay_code, overlay_matched, 0), (0, 0, overlay_data)]
+    for category, (code_bytes, exact_bytes, data_bytes) in zip(categories, targets):
+        values = category["measures"]
+        if (int(values.get("total_code", 0)) != code_bytes
+                or int(values.get("matched_code", 0)) != exact_bytes
+                or int(values.get("total_data", 0)) != data_bytes
+                or int(values.get("matched_data", 0)) != 0):
+            raise ValueError(f"Incorrect ByteMatch category: {category['id']}")
+    return {"version": config["version"], "code_bytes": end - start + overlay_code,
+            "matched_bytes": matched_bytes + overlay_matched,
+            "main_code_bytes": end - start, "main_matched_bytes": matched_bytes,
+            "overlay_code_bytes": overlay_code, "overlay_matched_bytes": overlay_matched,
+            "overlay_data_bytes": overlay_data,
+            "matched_functions": len(matches) + sum(item["recovered"] for item in overlay),
             "provisional_functions": measures["total_functions"],
             "unit_count": len(report["units"])}
 
 
 def generate(config, target):
     verify_target(target, config)
+    overlay_binaries = verify_overlay_inputs(target)
     start, end, _ = scope(config)
     raw = target.read_bytes()
     load = struct.unpack_from("<I", raw, 0x18)[0]
@@ -117,6 +182,7 @@ def generate(config, target):
                        functions=entries)
         units.append({"name": f"core/{name}", "target_path": file,
                       "metadata": {"source_path": "src/unrecovered/README.md",
+                                   "progress_categories": ["main_code"],
                                    "complete": False}})
         cursor = stop
 
@@ -137,25 +203,70 @@ def generate(config, target):
         units.append({"name": f"core/{item['name']}", "target_path": target_name,
                       "base_path": base_name,
                       "metadata": {"source_path": item["source_path"],
+                                   "progress_categories": ["main_code"],
                                    "complete": False}})
         cursor = address + size
     gap(end)
+    for item in expected_overlay_units():
+        payload = overlay_binaries[item["file"]][item["offset"]:
+                                                 item["offset"] + item["size"]]
+        slug = item["name"].replace("/", "_")
+        target_name = f"target_{slug}.elf"
+        base_name = f"base_{slug}.elf"
+        metadata = {"source_path": item.get("source_path", "src/unrecovered/README.md"),
+                    "progress_categories": [item["category"]], "complete": False}
+        if item["kind"] == "data":
+            write_data_elf(OUTPUT / target_name, payload)
+        else:
+            write_text_elf(OUTPUT / target_name, payload, item["offset"],
+                           functions=item["symbols"])
+        row = {"name": item["name"], "target_path": target_name,
+               "metadata": metadata}
+        if item["recovered"]:
+            build_root = OVERLAY_BUILDS[item["manifest"]]
+            compiled = function_bytes(build_root / Path(item["source_path"]).stem / "module.elf",
+                                      item["function"])
+            if (compiled != payload or sha256(payload) != item["target_sha256"]):
+                raise ValueError(f"Retail overlay mismatch: {item['name']}")
+            write_text_elf(OUTPUT / base_name, compiled, item["offset"],
+                           function=item["function"])
+            row["base_path"] = base_name
+        units.append(row)
     (OUTPUT / "objdiff.json").write_text(
-        json.dumps({"build_target": False, "build_base": False, "units": units}, indent=2) + "\n"
+        json.dumps({"build_target": False, "build_base": False,
+                    "progress_categories": [
+                        {"id": "main_code", "name": "Main executable code"},
+                        {"id": "overlay_code", "name": "Overlay code"},
+                        {"id": "overlay_data", "name": "Overlay data"},
+                    ],
+                    "units": units}, indent=2) + "\n"
     )
     objdiff = bootstrap()
     report_path = OUTPUT / "report.json"
     subprocess.run([str(objdiff), "report", "generate", "-p", str(OUTPUT),
                     "-o", str(report_path), "-f", "json-pretty"], check=True)
     report = json.loads(report_path.read_text())
+    # objdiff omits zero-valued data matches for target-only .data sections.
+    data_rows = [report] + [row for row in report.get("categories", [])
+                            if row.get("id") == "overlay_data"] + [
+        row for row in report["units"] if row.get("metadata", {}).get(
+            "progress_categories") == ["overlay_data"]]
+    for row in data_rows:
+        values = row["measures"]
+        if int(values.get("total_data", 0)) and "matched_data" not in values:
+            values["matched_data"] = "0"
+            values["matched_data_percent"] = 0.0
+    report_path.write_bytes((json.dumps(report, indent=2) + "\n").encode())
     result = summary(config, report)
     PROGRESS.mkdir(parents=True, exist_ok=True)
-    (PROGRESS / "build.json").write_text(json.dumps(result, indent=2) + "\n")
+    (PROGRESS / "build.json").write_bytes(
+        (json.dumps(result, indent=2) + "\n").encode("utf-8"))
     subprocess.run([sys.executable, str(ROOT / "tools/bytematch.py"),
                     "--stage-report", str(report_path), "--target-exe", str(target)],
                    check=True)
-    print(f"Staged {result['matched_bytes']} / {result['code_bytes']} main-code bytes"
-          f" across {result['matched_functions']} exact C functions")
+    print(f"Staged {result['matched_bytes']} / {result['code_bytes']} code bytes"
+          f" across {result['matched_functions']} exact C functions;"
+          f" {result['overlay_data_bytes']} target-only overlay data bytes")
 
 
 def verify(config):
@@ -165,7 +276,7 @@ def verify(config):
     result = summary(config, report)
     if result != json.loads((PROGRESS / "build.json").read_text()):
         raise ValueError("Committed build summary differs from rebuilt report")
-    print(f"Verified ByteMatch report: {result['matched_bytes']} exact main-code bytes")
+    print(f"Verified ByteMatch report: {result['matched_bytes']} exact code bytes")
 
 
 def main():

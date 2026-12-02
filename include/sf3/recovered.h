@@ -879,5 +879,7 @@ void iCollisionAugmentBox(const int32_t *delta, uint32_t *box);
 void CollisionClearFakeFaces(const uint8_t *object);
 void CollisionGetHumanSphereCenter(const uint8_t *gobj, int32_t y_offset,
                                    int32_t *center);
+uint16_t DecDCTBufSize(const uint16_t *header);
+int32_t MovieSetStreamBufferNumSectors(int32_t sector_count);
 
 #endif
