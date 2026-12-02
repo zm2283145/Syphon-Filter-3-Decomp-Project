@@ -2,7 +2,7 @@
 
 The USA retail `BIN/MENU2.OVL` file (37,600 bytes, SHA-256
 `c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292`)
-has thirty-one complete functions rebuilt exactly from the same natural C sources
+has thirty complete functions rebuilt exactly from the same natural C sources
 used for separately verified retail `MENU.OVL` bodies:
 
 | SF2 provisional label | `MENU2.OVL` offset | Exact C bytes | Distinct report unit |
@@ -34,7 +34,6 @@ used for separately verified retail `MENU.OVL` bodies:
 | `iMenuDeleteSlider` | `0x1C54` | 144 | `MENU2_iMenuDeleteSlider_1C54` |
 | `MenuStoreAndBeginMode` | `0x6620` | 64 | `MENU2_MenuStoreAndBeginMode_6620` |
 | `Menu_iExecuteQuery` | `0x22D8` | 136 | `MENU2_Menu_iExecuteQuery_22D8` |
-| `MenuFunction_00F2C` | `0x1168` | 96 | `MENU2_MenuFunction_00F2C_1168` |
 | `iMenuChangeSlider` | `0x1BD0` | 132 | `MENU2_iMenuChangeSlider_1BD0` |
 | `MenuFunction_03FB0` | `0x4244` | 100 | `MENU2_MenuFunction_03FB0_4244` |
 | `MenuFunction_05004` | `0x4E34` | 148 | `MENU2_MenuFunction_05004_4E34` |
@@ -42,19 +41,19 @@ used for separately verified retail `MENU.OVL` bodies:
 All placements fall inside the separately pinned MENU2 code range
 `[0x430, 0x8888)`. The `00458`, `03A6C`, `01F44`, `00980`, `0954`, `09B4`,
 `0628`, `068C`, `07C0`, `06F0`, `0A14`, `0C44`, `00B80`, `iMenuDeleteSlider`,
-`MenuFunction_00F2C`, and `iMenuChangeSlider` complete bodies are byte-identical
+and `iMenuChangeSlider` complete bodies are byte-identical
 at their stated MENU and MENU2 file offsets. The other fifteen
 complete bodies are unique to MENU2
 among the retail overlays: their complete bodies preserve the MENU instruction
 shape, with only data or JAL address fields changed. Rebuilding the natural C
-sources using MENU2's pinned bindings yields 2,824 exact MENU2 code bytes.
+sources using MENU2's pinned bindings yields 2,728 exact MENU2 code bytes.
 Distinct report units use file identity and offset so the two files are
 tracked independently. The slider selection body's internal J26 pins an
 inferred link address; the runtime loader and original SF3 symbol spelling
 remain untraced. Cross-build evidence is in `docs/OVERLAY_SLIDER_MEMCARD.md`
 and `docs/TITLE_CHEAT_MENU_STORE.md`.
 The new query match is documented in `docs/D6_OVERLAY_MATCHES.md`.
-The four older SF2 matches are documented in `docs/OLDER_OVERLAY_MATCHES.md`.
+The three older SF2 matches are documented in `docs/OLDER_OVERLAY_MATCHES.md`.
 
 ```powershell
 python tools/match_menu2_peers.py --verify --analysis-root D:\Claude\SF3\analysis

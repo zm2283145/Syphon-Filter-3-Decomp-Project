@@ -190,11 +190,13 @@ in August, October, and both demo builds. Only retail receives tracker credit.
 MENU now verifies **29 functions / 2,448 exact C bytes**. See
 `docs/D6_OVERLAY_MATCHES.md`.
 
-Four older SF2 C routines also compile exactly to retail MENU functions:
-the 96-byte entry parser at `0x1188`, 132-byte slider change at `0x1C30`,
-100-byte two-record comparison at `0x4304`, and 148-byte name extension
-at `0x51D0`. Their separate MENU2 bodies receive their own credit. MENU now
-verifies **33 functions / 2,924 exact C bytes**. See
+Three older SF2 C routines also compile exactly to retail MENU functions:
+the 132-byte slider change at `0x1C30`, 100-byte two-record comparison at
+`0x4304`, and 148-byte name extension at `0x51D0`. Their separate MENU2
+bodies receive their own credit. The 96-byte parser at `0x1188` is the
+already credited `iMenuSetupTextPointers`, also published by SF2 under the
+provisional offset label `MenuFunction_00F2C`; it adds no new credit. MENU now
+verifies **32 functions / 2,828 exact C bytes**. See
 `docs/OLDER_OVERLAY_MATCHES.md`.
 
 ```powershell

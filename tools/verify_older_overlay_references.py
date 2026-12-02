@@ -24,11 +24,6 @@ DEMO_TITLE_HASHES = {
 # Names and exact locations are reference evidence. Only retail manifests
 # receive ByteMatch credits. Each pair lists MENU/TITLE, then MENU2/TITLE2.
 FUNCTIONS = {
-    "MenuFunction_00F2C": ("MENU", 96, set(), {
-        "retail": (0x1188, 0x1168), "august": (0x11A4, 0x1184),
-        "october": (0x1188, 0x1168), "demo_ntsc": (0x11A0, 0x1180),
-        "demo_pal_s": (0x1180, 0x1160),
-    }),
     "iMenuChangeSlider": ("MENU", 132, {18, 25}, {
         "retail": (0x1C30, 0x1BD0), "august": (0x1C4C, 0x1BEC),
         "october": (0x1C30, 0x1BD0), "demo_ntsc": (0x1C48, 0x1BE8),
