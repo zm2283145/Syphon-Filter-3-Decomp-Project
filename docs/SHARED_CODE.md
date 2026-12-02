@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **293 exact C functions, 28,636 code bytes**:
-27 source adaptations from SF1, 165 from SF2, and 101 independently reconstructed
+The SF3 retail build now has **294 exact C functions, 28,696 code bytes**:
+27 source adaptations from SF1, 165 from SF2, and 102 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -1759,8 +1759,18 @@ the SF3 code returns the matching node address.
 | `EGSHAnimationInit` | `0x80015CB4` | `0x80016174` | 36 |
 | `SysXAGetQuipID` | `0x800891DC` | `0x80090048` | 16 |
 | `EGSDisplayTextOverMovies` | `0x80017860` | `0x80017D1C` | 44 |
-| **SF3 map-guided/native subtotal** | | | **6,420** |
-| **Grand total** | | | **28,636** |
+| `TextSetStringSpeed` | `0x800A204C` | `0x800A9EBC` | 60 |
+| **SF3 map-guided/native subtotal** | | | **6,480** |
+| **Grand total** | | | **28,696** |
+
+The newly reconstructed `TextSetStringSpeed` calls the independently bounded
+64-byte `iGetString` entry, returns zero when that entry yields no string,
+and otherwise returns the previous unsigned speed halfword at offset22 before
+storing the low halfword of the new value. Its complete 60-byte C body compiles
+exactly in both named SF2 prototypes and all five SF3 executables. Only the
+genuine JAL target differs across those bodies. The getter is an address and
+native-body reference here, with no added C credit. The ticket and string
+views describe observed accesses, not recovered original types or ABI.
 
 The **own reconstructed** `EGSDisplayTextOverMovies`44 sets bit4 of
 halfword6 when the incoming second word's low byte is nonzero, and clears
@@ -2743,7 +2753,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 293 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 294 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -2778,7 +2788,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 28,636 exact bytes, 28,584 lie in the main code scope
+module ownership. Of the 28,696 exact bytes, 28,644 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

@@ -841,6 +841,7 @@ uint32_t MovementBasicInfoReset(uint32_t *movement,
 uint32_t MovementBasicInfoUpdateCurrent(uint32_t *movement);
 int32_t movementGobjIsStopMoving(uint8_t *object);
 int32_t movementGobjIsStopMovingAndRotating(uint8_t *object);
+uint32_t TextSetStringSpeed(uint32_t ticket, uint32_t speed);
 uint32_t MovementBasicInfoUpdate(uint32_t *movement,
                                  const SfOffset4 *position);
 int32_t GameVelocityToMilesPerHour(int32_t value);
