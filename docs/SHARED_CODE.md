@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **271 exact C functions, 27,596 code bytes**:
-27 source adaptations from SF1, 161 from SF2, and 83 independently reconstructed
+The SF3 retail build now has **272 exact C functions, 27,616 code bytes**:
+27 source adaptations from SF1, 161 from SF2, and 84 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -1691,8 +1691,29 @@ the SF3 code returns the matching node address.
 | `snd_UnlockEventProcessing` | `0x800FE6D0` | `0x80107E68` | 12 |
 | `snd_PauseAllSoundEvents` | `0x800FE6DC` | `0x80107E74` | 16 |
 | `snd_UnpauseAllSoundEvents` | `0x800FE6EC` | `0x80107E84` | 12 |
-| **SF3 map-guided/native subtotal** | | | **5,708** |
-| **Grand total** | | | **27,596** |
+| `snd_SetXACallbackFunction` | `0x800F2F00` | `0x800FB6C4` | 20 |
+| **SF3 map-guided/native subtotal** | | | **5,728** |
+| **Grand total** | | | **27,616** |
+
+The **own reconstructed** 20-byte XA registration routine stores the
+three full raw input words, in order, to retail `0x8012210C`,
+`0x801227A8` and `0x801227A4`. It does not narrow or dereference them,
+invoke a callback, add guards or define data. The aliases and void
+store API are authored views, not recovered callback types, original
+SDK symbols, return/status semantics, allocation, ownership, units or ABI.
+
+Before C, the complete XAFunctionsNeeded24/ProcessXATick200/setter20
+context244 was independently unique in all seven inputs. Two genuine
+constructor LUI/low address pairs, thirteen individual GP fields, three
+real calls, the closed jump176 to196, fixed JALR200, real boot GP and
+both maps/hashes were checked. The calls freshly bind the actual SDK
+PlayingXA56 and canonical XA-position12; its context68 and canonical
+tick12 were also rechecked. Actual loads/stores separately co-bind all
+three setter words. The captured callback/JALR is reference evidence,
+not a recovered callback ABI. First ordinary private and identical public
+whole20 match all seven inputs with existing CDK/G8/native-SDA settings,
+without new types, flags or forcing. Constructor24, tick200, callees,
+boot, data and alignment receive no additional credit.
 
 The **own reconstructed** event-control module contains three complete
 leaves totaling 40 bytes. Unlock stores full-word zero to retail
@@ -2231,7 +2252,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 271 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 272 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -2266,7 +2287,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 27,596 exact bytes, 27,544 lie in the main code scope
+module ownership. Of the 27,616 exact bytes, 27,564 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

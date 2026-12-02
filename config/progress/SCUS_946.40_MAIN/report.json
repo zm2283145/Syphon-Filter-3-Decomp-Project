@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.6757543,
+    "fuzzy_match_percent": 2.6776972,
     "total_code": "1029392",
-    "matched_code": "27544",
-    "matched_code_percent": 2.6757543,
+    "matched_code": "27564",
+    "matched_code_percent": 2.6776972,
     "matched_data_percent": 100.0,
     "total_functions": 1966,
-    "matched_functions": 270,
-    "matched_functions_percent": 13.733469,
+    "matched_functions": 271,
+    "matched_functions_percent": 13.784334,
     "complete_data_percent": 100.0,
-    "total_units": 407
+    "total_units": 409
   },
   "units": [
     {
@@ -20427,16 +20427,16 @@
     {
       "name": "core/unrecovered_800FB54C",
       "measures": {
-        "total_code": "2220",
+        "total_code": "376",
         "matched_data_percent": 100.0,
-        "total_functions": 14,
+        "total_functions": 5,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "2220",
+          "size": "376",
           "metadata": {}
         }
       ],
@@ -20470,60 +20470,113 @@
           "size": "224",
           "metadata": {},
           "address": "152"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md"
+      }
+    },
+    {
+      "name": "core/snd_SetXACallbackFunction",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "20",
+        "matched_code": "20",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_800FB6C4",
+          "name": ".text",
           "size": "20",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "snd_SetXACallbackFunction",
+          "size": "20",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "376"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/sound_xa_callback.c"
+      }
+    },
+    {
+      "name": "core/unrecovered_800FB6D8",
+      "measures": {
+        "total_code": "1824",
+        "matched_data_percent": 100.0,
+        "total_functions": 8,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "1824",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_800FB6D8",
           "size": "128",
           "metadata": {},
-          "address": "396"
+          "address": "0"
         },
         {
           "name": "sub_800FB758",
           "size": "112",
           "metadata": {},
-          "address": "524"
+          "address": "128"
         },
         {
           "name": "sub_800FB7C8",
           "size": "292",
           "metadata": {},
-          "address": "636"
+          "address": "240"
         },
         {
           "name": "sub_800FB8EC",
           "size": "564",
           "metadata": {},
-          "address": "928"
+          "address": "532"
         },
         {
           "name": "sub_800FBB20",
           "size": "128",
           "metadata": {},
-          "address": "1492"
+          "address": "1096"
         },
         {
           "name": "sub_800FBBA0",
           "size": "480",
           "metadata": {},
-          "address": "1620"
+          "address": "1224"
         },
         {
           "name": "sub_800FBD80",
           "size": "64",
           "metadata": {},
-          "address": "2100"
+          "address": "1704"
         },
         {
           "name": "sub_800FBDC0",
           "size": "56",
           "metadata": {},
-          "address": "2164"
+          "address": "1768"
         }
       ],
       "metadata": {
