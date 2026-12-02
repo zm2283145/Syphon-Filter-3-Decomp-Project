@@ -1,5 +1,10 @@
 # Retail overlay scope
 
+The current tracker credits 60 exact C placements totaling 3,064 bytes in
+the six retail overlay code intervals. Some C routines have distinct exact
+placements in both `MENU.OVL` and `MENU2.OVL`, or in `TITLE.OVL` and
+`TITLE2.OVL`. Prototype and demo overlays supply comparisons only.
+
 The USA retail disc has six `BIN/*.OVL` files. The offsets below are offsets
 within the extracted files, not runtime addresses. `INIT.OVL`, `MOVIE.OVL`,
 and `TITLE.OVL` also occur byte for byte in the main executable's payload;
@@ -158,3 +163,10 @@ python tools/verify_overlay_scope.py --extracted analysis/retail/extracted
 The verifier checks full file hashes, scope bounds and hashes, the nonzero
 boundary for conservative file-backed non-code ranges, and each exact
 function's unique file occurrence. Original game files stay untracked.
+
+The later retail matches are documented with their exact source and native
+evidence in [MOVIE](OVERLAY_MOVIE.md), [MENU](OVERLAY_MENU_PENDING.md),
+[MENU2](OVERLAY_MENU2_PEERS.md), [TITLE](OVERLAY_TITLE_PEERS.md), and
+[TITLE2](OVERLAY_TITLE2_PEERS.md). The INIT additions are pinned in the
+round 6 and round 7 manifests. Only the retail file placements contribute
+to the ByteMatch matched count.

@@ -28,6 +28,7 @@ OVERLAY_BUILDS = {"shared_functions": BUILD,
                   "overlay_retail_round4": ROOT / "local/build/overlay_retail_round4/retail",
                   "overlay_retail_round5": ROOT / "local/build/overlay_retail_round5/retail",
                   "overlay_retail_round6": ROOT / "local/build/overlay_retail_round6/retail",
+                  "overlay_retail_round7": ROOT / "local/build/overlay_retail_round7/retail",
                   "overlay_title_peers": ROOT / "local/build/title_peers",
                   "overlay_title2_peers": ROOT / "local/build/title2_peers",
                   "overlay_menu2_peers": ROOT / "local/build/menu2_peers"}
@@ -41,6 +42,8 @@ def overlay_build_root(item):
     if (item["manifest"] == "overlay_retail_round3"
             and item["file"] == "BIN/TITLE2.OVL"):
         return ROOT / "local/build/overlay_retail_round3/retail_title2_anchor"
+    if item["manifest"] == "overlay_retail_round7":
+        return ROOT / "local/build/overlay_retail_round7/retail" / item["function"]
     return OVERLAY_BUILDS[item["manifest"]]
 
 

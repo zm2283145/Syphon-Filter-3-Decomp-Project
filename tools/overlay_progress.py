@@ -20,6 +20,7 @@ MANIFESTS = (ROOT / "config/shared_functions.json",
              ROOT / "config/overlay_retail_round4.json",
              ROOT / "config/overlay_retail_round5.json",
              ROOT / "config/overlay_retail_round6.json",
+             ROOT / "config/overlay_retail_round7.json",
              ROOT / "config/overlay_title_peers.json",
              ROOT / "config/overlay_title2_peers.json",
              ROOT / "config/overlay_menu2_peers.json")
@@ -90,7 +91,8 @@ def expected_overlay_units():
                 raise ValueError(f"Invalid credited overlay function: {credit['name']}")
             original = found[0]
             if (manifest_name not in {"overlay_retail_round3", "overlay_retail_round4",
-                                      "overlay_retail_round5", "overlay_retail_round6"}
+                                      "overlay_retail_round5", "overlay_retail_round6",
+                                      "overlay_retail_round7"}
                     and original["target_sha256"] != credit["target_sha256"]):
                 raise ValueError(f"Overlay function fingerprint differs: {credit['name']}")
             if credit.get("source_manifest") != f"{manifest_name}.json":
@@ -150,6 +152,16 @@ def expected_overlay_units():
                         != credit["target_sha256"]
                         or profile["report_units"][index] != credit.get("report_unit")):
                     raise ValueError("INIT path placement differs from credited overlay unit")
+            if manifest_name == "overlay_retail_round7":
+                profile = next(p for p in manifest["profiles"] if p["build"] == "retail")
+                placements = [place for place in profile["placements"]
+                              if place["name"] == credit["name"]]
+                if (len(placements) != 1 or profile["file"] != filename
+                        or profile["file_sha256"] != overlay["sha256"]
+                        or int(placements[0]["file_offset"], 16) != offset
+                        or placements[0]["body_sha256"] != credit["target_sha256"]
+                        or placements[0]["report_unit"] != credit.get("report_unit")):
+                    raise ValueError("INIT utility placement differs from credited overlay unit")
             units.append({"name": credit.get(
                               "report_unit", f"overlay/{name}/{credit['name']}"),
                           "file": filename, "offset": offset, "size": size,
