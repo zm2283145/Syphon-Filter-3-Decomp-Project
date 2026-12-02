@@ -63,6 +63,8 @@ def run_checked(args, **kwargs):
 def validate_external_alignment(symbol, address, assembly):
     if address % 4 == 0:
         return
+    if symbol == "_gp":
+        raise ValueError(f"Invalid external PS1 address: {symbol}")
     lines = [line.split("#", 1)[0].strip() for line in assembly.splitlines()]
     declaration = re.compile(
         rf"\.extern\s+{re.escape(symbol)}\s*(?:,\s*(0[xX][0-9a-fA-F]+|[0-9]+))?\s*")

@@ -72,6 +72,13 @@ class LinkerSymbolsTests(unittest.TestCase):
                 linker_script(
                     0x8009107C, {"caller"}, {"byte_flag": "0x80121EDB"}, assembly)
 
+    def test_reserved_gp_remains_word_aligned_despite_byte_evidence(self):
+        assembly = ".extern _gp, 1\nsb $2,_gp\n"
+        with self.assertRaises(ValueError):
+            linker_script(0x8009107C, {"caller"}, {"_gp": "0x80121939"}, assembly)
+        self.assertIn("_gp = 0x80121938;", linker_script(
+            0x8009107C, {"caller"}, {"_gp": "0x80121938"}, assembly))
+
     def test_byte_object_still_requires_aligned_wider_accesses(self):
         for instruction in ("lw $2,byte_flag", "sw $2,byte_flag",
                             "lh $2,byte_flag", "lhu $2,byte_flag", "sh $2,byte_flag",

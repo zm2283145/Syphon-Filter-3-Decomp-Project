@@ -2347,7 +2347,8 @@ both functions were independently compiled with that build's real GP:
 | PAL-S demo | `0x801202A0` | `0x800FA224` |
 
 External bindings remain word-aligned by default, including function entries,
-address-only incomplete arrays and `_gp`. The shared matcher also accepts an
+and address-only incomplete arrays. Reserved `_gp` remains word-aligned even
+if supplied a byte declaration. The shared matcher also accepts an
 unaligned data address when the unchanged compiler output declares that
 external object with `.extern name, 1`. Direct byte accesses and address loads
 are permitted; direct halfword/word accesses still require their effective
