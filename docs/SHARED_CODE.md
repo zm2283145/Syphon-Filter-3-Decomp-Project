@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **305 exact C functions, 29,296 code bytes**:
-32 source adaptations from SF1, 168 from SF2, and 105 independently reconstructed
+The SF3 retail build now has **307 exact C functions, 29,536 code bytes**:
+34 source adaptations from SF1, 168 from SF2, and 105 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -150,7 +150,9 @@ only once. SF1's separately private 136-byte work was not read or searched.
 | `EGSGeometryFIX_VectorGetAngleFromXZPlane` | `0x800E0C00` | `0x80027924` | `0x80028150` | 84 |
 | `EGSGeometry_VectorGetXZAngleFromZAxis` | `0x800E0D14` | `0x80027978` | `0x800281A4` | 64 |
 | `EGSGeometry_ReverseTransformVector` | `0x800E2338` | `0x80028830` | `0x800290F0` | 40 |
-| **SF1-sourced subtotal** | | | | **2,368** |
+| `EGSTextureSetSpriteTransparency` | `0x800DE31C` | `0x80025764` | `0x800261C0` | 108 |
+| `EGSMath_ValueModulus` | `0x800D92F0` | `0x800225A0` | `0x80022FFC` | 132 |
+| **SF1-sourced subtotal** | | | | **2,608** |
 
 SF1 recovered the signed-magnitude threshold routine in C. Both SF2
 prototype maps name the same complete 104-byte function; unique aligned
@@ -163,6 +165,12 @@ both SF2 prototypes, SF2 retail, and all five SF3 main executables. Their
 adapted C rebuilds each 100-, 84-, 64-, and 40-byte body exactly at those
 eight SF2/SF3 placements. Call targets and each full body are pinned in the
 manifest; the callee implementations receive no additional credit here.
+
+`EGSTextureSetSpriteTransparency` and `EGSMath_ValueModulus` are further
+SF1 C adaptations. Both SF2 prototype maps name their complete functions;
+SF2 retail and all five SF3 builds retain unique aligned bodies. The pinned
+compiler rebuilds the 108- and 132-byte SF3 bodies exactly. The modulus
+build requires the recorded division expansion flag.
 
 The complete **public, unverified** `sf_EGSFrameGetLocalAxes` algorithm in
 SF1 pin `e4a31f786e1a4c5de15f98fe134d35134c256ec3`,
@@ -891,7 +899,7 @@ This does not establish a runtime overlay load address or add caller C credit.
 | `GameSysFrameInit` | `0x8002CA78` | `0x8002C700` | `0x8002D5C8` | 8 |
 | `movementGobjIsStopMovingAndRotating` | `0x80066300` | `0x800639E0` (different body) | `0x80068754` | 288 |
 | **SF2-sourced subtotal** | | | | **20,324** |
-| **Subtotal from sibling C** | | | | **22,692** |
+| **Subtotal from sibling C** | | | | **22,932** |
 
 `SpriteDestroyMulti` is an eight-byte `JR RA` with a word store at input
 offset 4 in the delay slot. Both SF2 prototype maps name it immediately
@@ -1802,7 +1810,7 @@ the SF3 code returns the matching node address.
 | `GSDeactivateGameObject` | `0x8009E114` | `0x800A5CEC` | 56 |
 | `SetNextTickAllowMsgLongText` | `0x800A4D7C` | `0x800ACC00` | 32 |
 | **SF3 map-guided/native subtotal** | | | **6,604** |
-| **Grand total** | | | **29,296** |
+| **Grand total** | | | **29,536** |
 
 The newly reconstructed `TextSetStringSpeed` calls the independently bounded
 64-byte `iGetString` entry, returns zero when that entry yields no string,
@@ -2813,7 +2821,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 305 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 307 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -2848,7 +2856,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 29,296 exact bytes, 29,244 lie in the main code scope
+module ownership. Of the 29,536 exact bytes, 29,484 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

@@ -440,6 +440,13 @@ typedef union SfMultiRecord44 {
     struct { uint32_t opaque_00; int16_t x,y; uint32_t opaque_08[8],link; } field;
 } SfMultiRecord44;
 
+typedef struct SfSprite {
+    uint32_t flags;
+    uint8_t unknown_04[4];
+    uint16_t width;
+    uint16_t height;
+} SfSprite;
+
 typedef struct SfSpriteMulti {
     int16_t x,y;
     int32_t count;
@@ -504,6 +511,8 @@ int32_t EGSAnimGetBox(const SfAnim *animation, uint32_t reserved, SfBounds *outp
 int32_t EGSAnimGetFrame(const SfAnim *animation, SfAddress *frame);
 int32_t EGSDisplayAddMovie(uint8_t *movie);
 int32_t EGSMathINT_ValueGetScaleForMultiplication(int32_t value, uint32_t *output);
+int32_t EGSMath_ValueModulus(int32_t value, int32_t period, int32_t *output);
+int32_t EGSTextureSetSpriteTransparency(SfSprite *sprite, uint32_t mode);
 int32_t EGSGeometry_ReverseTransformVector(SfOffset4 *input, uint32_t *matrix,
                                             SfOffset4 *output);
 int32_t EGSGeometry_VectorGetXZAngleFromZAxis(SfOffset4 *input,
