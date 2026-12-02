@@ -63,6 +63,8 @@ jobs:
         run: python tools/match_retail_overlays_round19.py
       - name: Rebuild and verify retail INIT camera, beam, and NPC routines
         run: python tools/match_retail_overlays_round20.py
+      - name: Rebuild and verify retail INIT mapped setup routines
+        run: python tools/match_retail_overlays_round21.py
       - name: Rebuild and verify retail title C
         run: python tools/match_title_peers.py --verify
       - name: Rebuild and verify retail title2 C
