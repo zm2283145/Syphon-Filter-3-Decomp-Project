@@ -216,6 +216,29 @@
       "compiler": "gcc-2.7.2-psx",
       "source_provenance": "Adapted SF2 published iModifyMpController natural C to the unique complete SF3 retail TITLE2 body at +0xAF0C. All control-flow words are identical to SF2; three changed words resolve only the current-item global and controller-programming callee. Both external addresses are decoded from the SF3 instructions. Same complete shape occurs in four nonretail SF3 TITLE2 reference builds, with relocation fields changed. Original SF3 symbol name and declarations remain provisional.",
       "report_unit": "TITLE2_iModifyMpController_AF0C"
+    },
+    {
+      "name": "iTitleRestart",
+      "scope": "title2_overlay",
+      "address": "0x8015330C",
+      "address_role": "inferred_runtime_address_from_internal_J26; retail identity is target file, offset and SHA-256; loader base not independently traced",
+      "size": 156,
+      "target_sha256": "d5ef959f6415cb731f0cfd8f5ae6cc050e920ddbca651ce82098a039cb49db05",
+      "target_file": "BIN/TITLE2.OVL",
+      "target_file_offset": "0x29BC",
+      "target_file_sha256": "e26d0786c2f67950faf0de9055738e155776e2f03697b958023974ac230d0efe",
+      "source_path": "src/recovered/title_restart.c",
+      "linker_symbols": {
+        "iOperationFlush": "0x80153270",
+        "mUsesMemCard": "0x80150E44",
+        "mTitleMode": "0x8015CCCC",
+        "iTitlePopMode": "0x80152B8C",
+        "mCardSuccessCallback": "0x8015CCDC",
+        "mCardFailedCallback": "0x8015CCE0"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "source_provenance": "Adapted committed SF2 natural C iTitleRestart to the complete unique SF3 retail TITLE2 body immediately after iOperationNext. All nonrelocation instructions match the separate SF3 retail TITLE body. Internal J26 fixes the link address and external symbols are decoded from SF3 instructions. Original SF3 name/types provisional.",
+      "report_unit": "TITLE2_iTitleRestart_29BC"
     }
   ]
 }

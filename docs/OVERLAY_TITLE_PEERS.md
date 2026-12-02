@@ -1,7 +1,7 @@
 # Retail TITLE overlay matches from SF2
 
-Four published SF2 `TITLE.OVL` C routines and nine additional SF3 routines
-have unique, complete native bodies in SF3 USA retail `BIN/TITLE.OVL`. The SF3 file SHA-256 is
+Fourteen C routines adapted from SF2 or reconstructed for SF3 have unique,
+complete native bodies in SF3 USA retail `BIN/TITLE.OVL`. The SF3 file SHA-256 is
 `3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4`.
 Only genuine data-address and JAL fields change between the SF2 and SF3
 retail bodies; every fixed instruction and branch remains the same.
@@ -21,14 +21,15 @@ retail bodies; every fixed instruction and branch remains the same.
 | `iOperationPop` | `0x1908` | 120 | `80c2279fc402daaf70adf797408a396e42dd3fcecf29175c45ef6dc579dcb89f` |
 | `iOperationFlush` | `0x1980` | 60 | `66a2b33bc903e57987495a9f49afc3a7dfcb47ef4b6bdc4da1a8f4742bf7cda3` |
 | `iOperationNext` | `0x19BC` | 96 | `c6654e54fe051d8047f8db42d0534a4ed02fa55b5a083ad71e72b5adf3f7e1e4` |
+| `iTitleRestart` | `0x1A1C` | 156 | `b2fa72f4fcebcb50a0b99581732a8da5df489c2d5cc8a86e3b1893e3d9e69201` |
 
-The adapted natural C compiles with the project's pinned CDK profile to all
-804 retail target bytes. `iInitializeChooser` writes 1 to the same mode word
+The adapted natural C compiles with the project's pinned CDK/PSX profiles to all
+960 retail target bytes. `iInitializeChooser` writes 1 to the same mode word
 used by `iInitializeSave`; its 20-byte body lies between a preceding return
 and the next function entry. Its label follows the SF2 working decomp and is
 not established as an original SF3 symbol. Addresses in
-`config/overlay_title_peers.json` are
-nominal link anchors; the file offsets and hashes identify the retail code.
+`config/overlay_title_peers.json` are nominal link anchors unless marked as
+inferred from internal jumps; the file offsets and hashes identify the retail code.
 The 32-byte wrapper calls the decoded target `0x80151B64`. Its neutral label
 avoids assigning one of several SF2 title mode names without caller proof.
 The two update routines each test the previously pinned `movieOpenFlag` at
@@ -46,6 +47,8 @@ retail TITLE receives tracking credit.
 The four contiguous operation queue functions add 384 exact TITLE bytes.
 Their source, data bindings, internal jump evidence, and cross-build
 comparison are recorded in `docs/TITLE_OPERATION_QUEUE.md`.
+The following 156-byte `iTitleRestart` body is documented in
+`docs/TITLE_RESTART.md` and also matches the separate retail TITLE2 file.
 External names and C types are minimum views, and callee C is not credited.
 No match for `TITLE2.OVL` is counted here.
 

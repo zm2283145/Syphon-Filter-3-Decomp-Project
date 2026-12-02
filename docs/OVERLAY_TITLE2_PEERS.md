@@ -1,10 +1,11 @@
 # Retail TITLE2 overlay matches
 
-Three functions matched in retail `TITLE.OVL` also have separate, complete
-native bodies in the USA retail `BIN/TITLE2.OVL` file. A fourth TITLE2 routine
-adapts the published SF2 `iSetupMpPlayer` C. Two further mode-pop wrappers
-and four contiguous operation queue functions compile exactly at separate
-physical offsets. The TITLE2 file SHA-256 is
+Twelve C routines have separate, complete native bodies in the USA retail
+`BIN/TITLE2.OVL` file. Shared TITLE functions are linked against their own
+TITLE2 addresses. `iSetupMpPlayer` adapts published SF2 C; the two mode-pop
+wrappers and four contiguous operation queue functions compile exactly at
+distinct physical offsets. `iModifyMpController` and `iTitleRestart` add two
+further complete matches. The TITLE2 file SHA-256 is
 `e26d0786c2f67950faf0de9055738e155776e2f03697b958023974ac230d0efe`.
 The TITLE2 target bodies have the same fixed instructions and branches as
 the TITLE counterparts, with changes confined to decoded data addresses and
@@ -22,12 +23,14 @@ JAL targets.
 | `iOperationPop` | `0x28A8` | 120 | `d6bfba8b07c05f6333028021e24d126fade12a43dbb497e92878dd398c4d1354` |
 | `iOperationFlush` | `0x2920` | 60 | `46840f65a38a371656f8ce1f5952354cb5a528d7163192323e1663ca2e31b6e7` |
 | `iOperationNext` | `0x295C` | 96 | `edc17e8bd01fe4a327d4b6cd96a4b89a7007a21f0535c37f969c1066e48ff093` |
+| `iModifyMpController` | `0xAF0C` | 72 | `128fa7179f1c67ed484125ed793be6f44eafde97404110e552a23ad402696f6c` |
+| `iTitleRestart` | `0x29BC` | 156 | `d5ef959f6415cb731f0cfd8f5ae6cc050e920ddbca651ce82098a039cb49db05` |
 
 The first three authored C files are separately linked with independently
 decoded TITLE2 bindings. The `iSetupMpPlayer` body multiplies its input index
 by 50 and copies 100 bytes; SF2's published routine indexes 20-byte entries.
-The adapted C compiles exactly under the pinned CDK profile. These are
-**700 TITLE2 file bytes** beyond the TITLE file's own matches; the
+The adapted C compiles exactly under the pinned CDK/PSX profiles. These are
+**928 TITLE2 file bytes** beyond the TITLE file's own matches; the
 two overlay files are separate ByteMatch targets. Original source types and
 runtime load addresses remain unproven. The physical retail verifier checks
 that each complete body occurs at its pinned retail placement. The two
@@ -37,6 +40,8 @@ established by these bodies alone.
 The four contiguous operation queue functions add 384 exact TITLE2 bytes;
 `docs/TITLE_OPERATION_QUEUE.md` records the block boundaries, data bindings,
 internal jump evidence, and cross-build checks.
+The controller choice and restart bodies are documented in
+`docs/TITLE2_MP_CONTROLLER.md` and `docs/TITLE_RESTART.md`.
 
 ```powershell
 python tools/match_title2_peers.py --verify --analysis-root D:\Claude\SF3\analysis

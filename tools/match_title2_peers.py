@@ -28,6 +28,7 @@ def load_manifest():
         "iOperationFlush": ("0x2920", 60, "src/recovered/title_operation_queue.c"),
         "iOperationNext": ("0x295C", 96, "src/recovered/title_operation_queue.c"),
         "iModifyMpController": ("0xAF0C", 72, "src/recovered/title2_modify_mp_controller.c"),
+        "iTitleRestart": ("0x29BC", 156, "src/recovered/title_restart.c"),
     }
     rows = manifest["functions"]
     if (manifest["version"] != "SCUS_946.40_MAIN" or len(rows) != len(expected)

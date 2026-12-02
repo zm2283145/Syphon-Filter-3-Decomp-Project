@@ -250,6 +250,29 @@
       "compiler": "gcc-2.7.2-psx",
       "source_provenance": "Complete contiguous SF3 retail TITLE operation queue body at +0x19BC, adapted from committed SF2 natural C at 1cb67ae. Fixed instructions retain SF2 shape; data addresses and internal J26 fields independently decoded. Four C functions together span 384 exact code bytes per file. Address mapping is inferred from internal jumps, not loader tracing. Original SF3 names/types provisional.",
       "report_unit": "TITLE_iOperationNext_19BC"
+    },
+    {
+      "name": "iTitleRestart",
+      "scope": "title_overlay",
+      "address": "0x8015236C",
+      "address_role": "inferred_runtime_address_from_internal_J26; retail identity is target file, offset and SHA-256; loader base not independently traced",
+      "size": 156,
+      "target_sha256": "b2fa72f4fcebcb50a0b99581732a8da5df489c2d5cc8a86e3b1893e3d9e69201",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x1A1C",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_restart.c",
+      "linker_symbols": {
+        "iOperationFlush": "0x801522D0",
+        "mUsesMemCard": "0x80150B5C",
+        "mTitleMode": "0x8015741C",
+        "iTitlePopMode": "0x80151B64",
+        "mCardSuccessCallback": "0x8015742C",
+        "mCardFailedCallback": "0x80157430"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "source_provenance": "Adapted committed SF2 natural C iTitleRestart to the complete unique SF3 retail TITLE body immediately after iOperationNext. All nonrelocation instructions match SF2, and internal J26 fixes the link address. External data and callee addresses are decoded from SF3 instructions. The same C is separately matched in retail TITLE2; original SF3 name/types provisional.",
+      "report_unit": "TITLE_iTitleRestart_1A1C"
     }
   ]
 }
