@@ -900,6 +900,7 @@ void DecDCTin(uint32_t *header, uint32_t mode);
 void MenuSetPendingStateIfActive(void);
 void GSActivateGameObject(const uint8_t *object);
 void GSDeactivateGameObject(const uint8_t *object);
+void SetNextTickAllowMsgLongText(uint32_t value);
 void MenuFunction_01BCC(void);
 void MenuFunction_01D20(void);
 void MenuFunction_00EEC(const int16_t *rect);

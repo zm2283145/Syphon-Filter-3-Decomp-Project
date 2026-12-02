@@ -22177,6 +22177,36 @@
       "source_provenance": "Own natural C from both complete named SF2 map intervals and all five uniquely located SF3 bodies. Both wrappers differ across builds only at their genuine JAL to mapped SHReq. First plain pinned CDK build matched both complete functions in all seven inputs, with no source variants or instruction-emitting assembly. Authored byte-pointer view observes signed halfword at +2 and, for deactivation, bit 0 of byte +39; it does not establish the original structure, callee prototype, or formal return type. SHReq code is not credited here."
     },
     {
+      "name": "SetNextTickAllowMsgLongText",
+      "source_path": "src/recovered/next_tick_long_text.c",
+      "source_project": "sf3_reconstruction_from_sf2_map",
+      "address": "0x800ACC00",
+      "size": 32,
+      "target_sha256": "cc01a1ef70b83284cb7c2bc3e538a79e5831ae05729fa2e18921b226defd60e1",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": ["--dont-force-G0"],
+      "linker_symbols": {"_gp": "0x80121938", "gNextTickAllowMsgLongText": "0x801222CC"},
+      "sf2_prototype_address": "0x800A4D7C",
+      "sf2_prototype_sha256": "aef55c8077b90bc35e1ad5540142b677cc9f8a465381494662b5c25d92cb670f",
+      "sf2_january_prototype_address": "0x800A82AC",
+      "sf2_january_prototype_sha256": "31d7f15614a63f83f4212dce623752460cc7ee154830ecec4ce75aa9f5a1dfc3",
+      "sf3_august_address": "0x800AE3D0",
+      "sf3_august_sha256": "11ca5852df3b434f6809c2462fdc6d8a3a18799644edfea64484edb702fb9ae8",
+      "sf3_october_address": "0x800ACCE8",
+      "sf3_october_sha256": "4178ed14274c4119776f065a4b8f3a0fc53d873328de5fc8c32c48ae2e598c6a",
+      "sf3_demo_ntsc_address": "0x800AD90C",
+      "sf3_demo_ntsc_sha256": "cc0ff61285d9728ac24a60e7f47b3f3232be1ec3abe92b5b90958423c60132cf",
+      "sf3_demo_pal_s_address": "0x800AC0BC",
+      "sf3_demo_pal_s_sha256": "cc01a1ef70b83284cb7c2bc3e538a79e5831ae05729fa2e18921b226defd60e1",
+      "regional_linker_symbols": {
+        "august": {"_gp": "0x80123A80", "gNextTickAllowMsgLongText": "0x80124460"},
+        "october": {"_gp": "0x80121A58", "gNextTickAllowMsgLongText": "0x801223F4"},
+        "demo_ntsc": {"_gp": "0x801223F0", "gNextTickAllowMsgLongText": "0x80122DDC"},
+        "demo_pal_s": {"_gp": "0x801202A0", "gNextTickAllowMsgLongText": "0x80120C34"}
+      },
+      "source_provenance": "Both SF2 prototype maps name and bound the complete 32-byte function and its gNextTickAllowMsgLongText word. The seven complete native bodies have identical instructions except the two genuine GP-relative word offsets. Each SF3 word address is computed from the independently established boot GP plus the native load/store offset. One unchanged natural C source compiled exact under the pinned CDK and native SDA assembler mode at both SF2 originals and all five SF3 builds. The C tests an unsigned word and updates it only when the incoming value is larger; it does not establish the original formal argument type or wider ownership of the word."
+    },
+    {
       "name": "GSDeactivateGameObject",
       "source_path": "src/recovered/game_object_activate.c",
       "source_project": "sf3_reconstruction_from_sf2_map",

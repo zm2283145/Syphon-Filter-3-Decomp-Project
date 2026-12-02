@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **296 exact C functions, 28,788 code bytes**:
-27 source adaptations from SF1, 165 from SF2, and 104 independently reconstructed
+The SF3 retail build now has **297 exact C functions, 28,820 code bytes**:
+27 source adaptations from SF1, 165 from SF2, and 105 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -1762,8 +1762,9 @@ the SF3 code returns the matching node address.
 | `TextSetStringSpeed` | `0x800A204C` | `0x800A9EBC` | 60 |
 | `GSActivateGameObject` | `0x8009E0F0` | `0x800A5CC8` | 36 |
 | `GSDeactivateGameObject` | `0x8009E114` | `0x800A5CEC` | 56 |
-| **SF3 map-guided/native subtotal** | | | **6,572** |
-| **Grand total** | | | **28,788** |
+| `SetNextTickAllowMsgLongText` | `0x800A4D7C` | `0x800ACC00` | 32 |
+| **SF3 map-guided/native subtotal** | | | **6,604** |
+| **Grand total** | | | **28,820** |
 
 The newly reconstructed `TextSetStringSpeed` calls the independently bounded
 64-byte `iGetString` entry, returns zero when that entry yields no string,
@@ -1782,6 +1783,16 @@ reproduces both complete functions at all seven addresses with the pinned CDK
 compiler, adding 92 main-code bytes. The minimum input view reads a signed
 halfword at offset 2; deactivation also checks bit 0 of byte 39. It does not
 recover the original structure, formal return type, or `SHReq` C body.
+
+`SetNextTickAllowMsgLongText` is a complete 32-byte function in both SF2
+prototype maps. Both maps name its GP-relative word as
+`gNextTickAllowMsgLongText`. The same eight-instruction body occurs in all
+five SF3 main executables; only the two GP offsets change. Its unchanged
+natural C compares the unsigned current word with the incoming value and
+stores the larger value. Pinned CDK builds match both SF2 originals and all
+five SF3 bodies. The SF3 word addresses are derived from each verified boot
+GP and the native load/store offset; the original formal parameter type
+remains unconfirmed.
 
 The **own reconstructed** `EGSDisplayTextOverMovies`44 sets bit4 of
 halfword6 when the incoming second word's low byte is nonzero, and clears
@@ -2764,7 +2775,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 296 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 297 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -2799,7 +2810,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 28,788 exact bytes, 28,736 lie in the main code scope
+module ownership. Of the 28,820 exact bytes, 28,768 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
