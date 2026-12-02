@@ -841,6 +841,7 @@ int32_t GameVelocityToMilesPerHour(int32_t value);
 void SYSGameInit(void);
 int32_t GameSysIsTime(uint32_t start, uint32_t duration);
 void GameSysTableHook(void);
+void GameSysFrameInit(void);
 int32_t snd_GetDopplerPitchMod(int32_t value);
 uint32_t IsWideDoor(const uint8_t *gobj);
 void npcForcePath(uint8_t *npc, uint8_t path);
