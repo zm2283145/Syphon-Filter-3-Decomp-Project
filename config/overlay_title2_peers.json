@@ -1,0 +1,69 @@
+{
+  "version": "SCUS_946.40_MAIN",
+  "compiler": "gcc-2.7.2-cdk",
+  "compiler_flags": [
+    "-quiet",
+    "-O2",
+    "-G8",
+    "-mips1",
+    "-mcpu=3000",
+    "-msoft-float"
+  ],
+  "assembler_version": "2.77",
+  "functions": [
+    {
+      "name": "iInitializeSave",
+      "scope": "title2_overlay",
+      "address": "0x80153114",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 44,
+      "target_sha256": "9bd00aba1cecb934bbe287edf44aa35122c51cf46e7f30cfe3ed8a06e5356a01",
+      "target_file": "BIN/TITLE2.OVL",
+      "target_file_offset": "0x76D0",
+      "target_file_sha256": "e26d0786c2f67950faf0de9055738e155776e2f03697b958023974ac230d0efe",
+      "source_path": "src/recovered/title_initialize_save.c",
+      "linker_symbols": {
+        "titleModeWord": "0x8015CCD4",
+        "titleContinueSaveInitialization": "0x80157EE0"
+      },
+      "source_provenance": "SF3 retail TITLE2 complete native body independently matched against the SF3 retail TITLE routine and SF2 mapped counterpart; only genuine data-address/JAL fields differ. Same adapted natural C rebuilt separately at this exact TITLE2 file/offset; no TITLE credit duplication or runtime load address claim."
+    },
+    {
+      "name": "iExecuteLevel",
+      "scope": "title2_overlay",
+      "address": "0x801519D4",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 64,
+      "target_sha256": "0c648298fbbf1827494209038d1dae2acd4c9e1daab6f6b3f2c3d91dfee1fbd5",
+      "target_file": "BIN/TITLE2.OVL",
+      "target_file_offset": "0x4C0C",
+      "target_file_sha256": "e26d0786c2f67950faf0de9055738e155776e2f03697b958023974ac230d0efe",
+      "source_path": "src/recovered/title_execute_level.c",
+      "linker_symbols": {
+        "titleModeWord": "0x8015CCD4",
+        "titleLevelStartState": "0x8012236C",
+        "titleSelectedLevel": "0x8015E0B0",
+        "titleBeginLevel": "0x80152B1C",
+        "titleFinishLevelSelection": "0x801524FC"
+      },
+      "source_provenance": "SF3 retail TITLE2 complete native body independently matched against the SF3 retail TITLE routine and SF2 mapped counterpart; only genuine data-address/JAL fields differ. Same adapted natural C rebuilt separately at this exact TITLE2 file/offset; no TITLE credit duplication or runtime load address claim."
+    },
+    {
+      "name": "iCardWaitForCompletion",
+      "scope": "title2_overlay",
+      "address": "0x8014EE88",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 72,
+      "target_sha256": "19e8b7727ac6c7884f4561fe0e219b323a19318c10c7c645351011e2c9ef7228",
+      "target_file": "BIN/TITLE2.OVL",
+      "target_file_offset": "0x37C4",
+      "target_file_sha256": "e26d0786c2f67950faf0de9055738e155776e2f03697b958023974ac230d0efe",
+      "source_path": "src/recovered/title_card_wait.c",
+      "linker_symbols": {
+        "MemCardSync": "0x8014948C",
+        "iCardCheckError": "0x801543FC"
+      },
+      "source_provenance": "SF3 retail TITLE2 complete native body independently matched against the SF3 retail TITLE routine and SF2 mapped counterpart; only genuine data-address/JAL fields differ. Same adapted natural C rebuilt separately at this exact TITLE2 file/offset; no TITLE credit duplication or runtime load address claim."
+    }
+  ]
+}
