@@ -16,7 +16,7 @@ BUILD = ROOT / "local/build/menu_pending"
 
 def load_manifest():
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    if manifest["version"] != "SCUS_946.40_MAIN" or len(manifest["functions"]) != 8:
+    if manifest["version"] != "SCUS_946.40_MAIN" or len(manifest["functions"]) != 11:
         raise ValueError("Unexpected menu overlay manifest")
     expected = {
         "MenuSetPendingStateIfActive": ("0x51AC", 36, "src/recovered/menu_pending_state.c"),
@@ -27,6 +27,9 @@ def load_manifest():
         "MenuFunction_01494": ("0x16F0", 64, "src/recovered/menu_peer_1494.c"),
         "MenuFunction_021D4": ("0x23F8", 64, "src/recovered/menu_peer_21d4.c"),
         "MenuFunction_01BF4": ("0x1E50", 64, "src/recovered/menu_peer_1bf4.c"),
+        "MenuFunction_00458": ("0x478", 72, "src/recovered/menu_peer_0458.c"),
+        "MenuFunction_03A6C": ("0x3DD4", 72, "src/recovered/menu_peer_3a6c.c"),
+        "MenuFunction_06F4C": ("0x7100", 44, "src/recovered/menu_peer_6f4c.c"),
     }
     if {row["name"] for row in manifest["functions"]} != set(expected):
         raise ValueError("Unexpected menu function set")
@@ -56,7 +59,12 @@ def verify_original(manifest, analysis_root):
             while at >= 0:
                 hits.append((name, at))
                 at = blob.find(needle, at + 1)
-        if hits != [("MENU.OVL", offset)]:
+        expected_hits = [("MENU.OVL", offset)]
+        if row["name"] == "MenuFunction_00458":
+            expected_hits.append(("MENU2.OVL", 0x430))
+        if row["name"] == "MenuFunction_03A6C":
+            expected_hits.append(("MENU2.OVL", 0x3D14))
+        if hits != expected_hits:
             raise ValueError(f"MENU function identity is ambiguous: {row['name']} {hits}")
 
 

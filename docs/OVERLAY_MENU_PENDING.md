@@ -55,6 +55,21 @@ All eight complete retail MENU functions now total **432 exact C bytes**.
 The four new bodies are each unique among the six retail overlays; no SF2
 prototype or demo file receives ByteMatch credit.
 
+Three older SF2 public routines also have complete SF3 retail MENU bodies
+after independently checking one game-specific literal or field offset:
+
+| SF2 provisional label | SF3 retail `MENU.OVL` offset | Exact C bytes | SF3 adaptation |
+| --- | ---: | ---: | --- |
+| `MenuFunction_00458` | `0x478` | 72 | second call uses 27 rather than SF2's 23 |
+| `MenuFunction_03A6C` | `0x3DD4` | 72 | second call uses 27 rather than SF2's 23 |
+| `MenuFunction_06F4C` | `0x7100` | 44 | object field offset `0x49` rather than `0x48` |
+
+All three adapted C bodies are exact under the existing pinned compiler
+profiles. The two 72-byte bodies also occur byte-identically in the separate
+retail `MENU2.OVL` at offsets `0x430` and `0x3D14`; this manifest credits only
+the `MENU.OVL` intervals. The eleven MENU functions total **620 exact C
+bytes**.
+
 ```powershell
 python tools/match_menu_pending.py --verify --analysis-root D:\Claude\SF3\analysis
 ```
