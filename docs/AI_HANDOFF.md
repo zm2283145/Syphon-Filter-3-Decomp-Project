@@ -9,9 +9,15 @@ The original checkout at `D:\Claude\SF3` has separate unfinished user work.
 Do not overwrite or import it without reviewing its state.
 
 **Resumed at the user's request.** This source snapshot adds independently
-reconstructed core `npcCrouchRelease`140 after native qualification and unchanged
-first private/public matches in all five SF3 inputs plus SF2 January and retail.
-Disc4's strict140 search has zero hits, not a semantic-absence or C claim.
+reconstructed `SysSoundSetExciteConstant`12 after native qualification and
+unchanged first private/public matches in all five SF3 inputs plus January.
+Disc4's rejected adjacency and unqualified SF2 retail receive no C or
+semantic-absence claim. The prior core `npcCrouchRelease`140 was published
+at `25d8365138aa51b504137e318290c54269eab3d9`; original push CI46972170788
+completed successfully with all40 directRESTsteps, immutable29matcher/
+23guard logs and actual artifact15657080038/47361B. Its entire report
+equals published/local bytes SHA256
+`e6ae5a98659ef68293e96ad15c0c95d129f36e5a5c74c264e50fad6727460814`.
 The prior `npcSetupHooks`72 was published at
 `7a11683aebe4ef800ce6e47d60ebdd3ef5793c97`; its original push CI46968020367
 completed successfully with all40 REST steps, independent immutable logs and
@@ -52,11 +58,11 @@ pickup note or private stash is not evidence of publication.
   Its SHA-256 is pinned in `config/bytematch.json`. Retail disc image:
   `D:\Claude\SF3\local\retail\Syphon Filter 3 (USA).bin`, pinned in
   `config/level_overlay_scope.json`. Neither binary is committed.
-- `config/shared_functions.json` has **331 exact C functions / 31,120 bytes**.
-  **330 / 31,068 bytes** lie in the main executable's ByteMatch code scope;
+- `config/shared_functions.json` has **332 exact C functions / 31,132 bytes**.
+  **331 / 31,080 bytes** lie in the main executable's ByteMatch code scope;
   one 52-byte shared function lies in an overlay.
 - The six standalone retail overlays have **164 exact C placements / 14,496
-  bytes**. Five FOG functions add288 bytes. The tracker has **499 exact physical placements / 45,852 bytes**
+  bytes**. Five FOG functions add288 bytes. The tracker has **500 exact physical placements / 45,864 bytes**
   overall. Its full code denominator is **1,255,808 bytes**; data scope is
   **20,664 target-only bytes**.
 - Six standalone overlay categories and four FOG level-overlay categories
@@ -386,10 +392,62 @@ source matched the other six eligible inputs; unchanged public C also
 matches all seven. No source/type/qualifier/barrier/PSX/flag/profile/tool
 variants or forcing. All441 prior complete canonical ELF modules, all330
 old shared rows/C/APIs, all FOG/standalone scopes and every tool/test are
-retained; the new module makes442. Current authored C total is455.
+retained; the new module makes442. That round's authored C total was455.
 Ignored `local/analysis/npc-crouch-*` holds native/strict-absence/private/
 public/baseline/finish/publication proof and the canonical inventory.
 Native212, JUNGLE3 caller236/232, data and copies get no new credit.
+
+## Native sound excite constant setter
+
+`SysSoundSetExciteConstant`12 at `0x800910B0` is a fresh own reconstruction.
+January's original map names its complete12. Each of the five SF3 and
+January roots follows a unique already-canonical whole52 by52 bytes, and
+each full12 is unique in its pinned executable with all3 words reachable.
+It stores rawA0word to the min4/natural4 GP cell, then JR/NOP; no V0 write.
+The void/raw32 view does not assert original signedness/type, return/formal
+ABI, ownership, allocation, null-safety or runtime guarantees.
+
+Before C: full EXEs/boots, original map, genuine GP store lower16 only,
+current331regionalranges and1608JSON audited. OldR55 generic GP-setter
+hits were resolved against all28 actual native/C selections for different
+infrared/particle/packet functions; none selects these new six roots.
+The initial disc4 adjacency guard correctly rejected its next named
+`iSoundPlayPeriodicSongCB`384 at `0x80089F90`, with no setter map label.
+That failed hypothesis is preserved, not repaired by broader masks or
+different scalar/register shapes. SF2 retail has no pinned canonical52
+coordinate; no generic12-only selection or C/absence claim there.
+
+First ordinary private retail12 matched in0.975200225s; unchanged C matches
+the other five eligible inputs and first public C matches all six.
+The preselected canonical `EGSDisplayRegisterLevel`12 idiom and unchanged
+CDK/G8/dont-force-G0 recipe were reused, with no variants, types, arrays,
+qualifiers, barriers, new profiles/flags/tools or data allocation.
+All442 old canonical ENTIREELFs/331 old rows/C/APIs/tools/scopes retained;
+the new module makes443 and the authored C total is456. The tracker now
+has500 unique physical placements, not500 authored routines. Ignored
+`local/analysis/sound-excite-*` contains proof/receipts/inventory.
+
+## Latest private stopped follow-ups
+
+Independent `CASRequestAction`212 at80043DC4 was native-qualified in all8
+inputs before first private C. Existing canonical callees56/64/100 and
+native GP bindings were retained. First ordinary CDK/existing explicitG8/
+dont-force-G0 in0.787058917s emitted208/text208 SHA256
+`b9411dbc2b3f4b87c75374c84ef10dd72f17c95ae159442ec815d621c9d38c12`.
+Extent guard stopped before buildJSON; the existing whole ELF was measured
+once, with no proto/region/PSX/type/qualifier/GP/flag/tool/source variants.
+Private/unshared/unretried/zero credit; `cas-action-*` receipts remain ignored.
+
+The source-free SF1/SF2 `LevelGetPathInfo`104 lead was independently
+native-qualified all8 with319 original R3000 load/branch-delay boundary,
+output and alias cases per input before C. First ordinary private
+CDK/existing matrix GP recipe in0.914004181s emitted104/text112 SHA256
+`8bb770e549c24d6f862e88d617c3c57c57280af9c2b91a62884e3f8fbc35d4d2`,
+normal build0matched. NEWretail MAX112 `[8002DF1C,8002DF8C)` includes the
+next entry's first8 bytes: exclude before another candidate body read.
+Allother7native104 stops retained. Private/unshared/unretried/zero credit,
+no other regional/PSX/type/qualifier/GP/flag/tool/source variants. No peer
+C/held body was read/imported. `level-path-*` receipts remain ignored.
 
 ## Reproduce this tracker
 

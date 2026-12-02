@@ -1,9 +1,18 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **331 exact C functions, 31,120 code bytes**:
-38 source adaptations from SF1, 186 from SF2, and 107 independently reconstructed
+The SF3 retail build now has **332 exact C functions, 31,132 code bytes**:
+38 source adaptations from SF1, 186 from SF2, and 108 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
+
+`SysSoundSetExciteConstant` adds the complete12 at retail `0x800910B0`.
+January's original map names it. A unique complete canonical52 immediately
+before the root pins each of the five SF3 and January entries, not a generic
+GP-setter signature. First private and unchanged public C match all six.
+It stores rawA0word to a min4/natural4 cell, not a claim about original
+signedness/type/return ABI, ownership or allocation. Disc4's rejected
+adjacency and unqualified SF2 retail receive no C or semantic-absence claim.
+The prior52, callbacks, copies and data receive no new credit.
 
 `npcCrouchRelease` adds the complete140 at retail `0x80089DE8`.
 January's original map names it and its212-byte `CASRequestAction` callee.

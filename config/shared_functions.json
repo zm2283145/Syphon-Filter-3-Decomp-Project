@@ -52,6 +52,56 @@
   },
   "functions": [
     {
+      "name": "SysSoundSetExciteConstant",
+      "source_path": "src/recovered/sound_excite_constant.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800910B0",
+      "size": 12,
+      "target_sha256": "f9a1e1f7d11681b45700f61107e2c4818df8db6eec5dbfc418233f92bae47e40",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": ["--dont-force-G0"],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "sf3_sound_excite_constant_word": "0x80121EE0"
+      },
+      "sf2_january_prototype_address": "0x8008CD7C",
+      "sf2_january_prototype_size": 12,
+      "sf2_january_prototype_sha256": "4e3eebaeffb0024cdc650fb028f4d78b73ba5285835bee349f5620314ccc731f",
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "sf3_august_address": "0x8009259C",
+      "sf3_august_sha256": "fbda7af02712e388b2da4f6baca828653141c4a03ec765770ce022266775e41c",
+      "sf3_october_address": "0x80091198",
+      "sf3_october_sha256": "d47ded05ba0f65b40f6298fde3242e92a53313b89fade2e2737e2e2bc92276f4",
+      "sf3_demo_ntsc_address": "0x80091AD8",
+      "sf3_demo_ntsc_sha256": "36bcb3b80917fc9be9e51af5eafce50f71bf0f4d926052fc56f25526e7c865c5",
+      "sf3_demo_pal_s_address": "0x800907A0",
+      "sf3_demo_pal_s_sha256": "ae8024793285ed1d22a6d32dadb262e2dabb447e06da092b55913a45a04b27d1",
+      "regional_linker_symbols": {
+        "august": { "_gp": "0x80123A80", "sf3_sound_excite_constant_word": "0x80124074" },
+        "october": { "_gp": "0x80121A58", "sf3_sound_excite_constant_word": "0x80122008" },
+        "demo_ntsc": { "_gp": "0x801223F0", "sf3_sound_excite_constant_word": "0x801229F0" },
+        "demo_pal_s": { "_gp": "0x801202A0", "sf3_sound_excite_constant_word": "0x80120864" }
+      },
+      "sf2_linker_symbols": {
+        "sf2_january_prototype": { "_gp": "0x8011CACC", "sf3_sound_excite_constant_word": "0x8011D064" }
+      },
+      "entry_evidence": {
+        "whole12_January_MAP_name": "SysSoundSetExciteConstant",
+        "all3_words_reachable_with_closed_JR_delay_and_no_calls": true,
+        "unique_raw12_in_each_qualified_full_executable": true,
+        "root_pinned_at_unique_complete_canonical_SysSoundSetShootingExciteLevel_plus52": true,
+        "full_EXE_and_boot_GP_hashes_before_C": true,
+        "recursive_pre_C_JSON_audit_count": 1608,
+        "old_R55_generic12_shapes_resolved_to28_unrelated_actual_selections_before_C": true,
+        "all331_old_regional_ranges_disjoint_and_all442_old_ENTIRE_ELFs_retained": true,
+        "disc4_rejected_context": "Canonical52 is followed by MAP iSoundPlayPeriodicSongCB384 at80089F90, not the12 setter. No setter MAP name; no body/scalar/register mask broadening, C attempt, different-counterpart or semantic-absence claim.",
+        "SF2_retail_unqualified": "No pinned canonical52 coordinate; no generic12-signature-only selection, absence assertion, C attempt or credit."
+      },
+      "native_relocation": "Only genuine SW rawA0,imm(GP) lower16 at wordbyte0. Opcode43/base28/source4 and every remaining full12 bit fixed.",
+      "behavior_notes": "Store the full rawA0word to the bound min4/natural4 cell before JR/NOP. No V0 write/readback; void view, not original return/formalABI, signedness/type/ownership/allocation/null/runtime guarantee. Extern-only binding: zero source data credit.",
+      "source_provenance": "OWN fresh reconstruction, no peer C import or held retry. Complete fullinputs/bootGP/JanuaryMAP12, unique whole12, preceding unique canonical52, current331regionalranges and recursive1608JSON plus explicit28 oldR55physical-role resolutions BEFOREC. Reused canonical EGSDisplayRegisterLevel12 rawword setter idiom and unchanged CDKG8/dont-force-G0 recipe selected BEFOREC. FIRSTordinaryprivate retail0.975200225s plus unchangedother5 and unchangedFIRSTpublic all5SF3+January12exact. Disc4 context rejected; SF2retail unqualified; no source or semanticabsence claim there. No variants/newtypes/arrays/qualifiers/barriers/profiles/flags/tools or source data. All442oldENTIREELFs/331oldrows/C/APIs/tools/scopes retained. Only newmain12 receives credit; prior52/oldholds/nativecallbacks/data/copies get none."
+    },
+    {
       "name": "npcCrouchRelease",
       "source_path": "src/recovered/npc_crouch_release.c",
       "source_project": "sf3_reconstruction",
