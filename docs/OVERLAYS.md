@@ -237,6 +237,21 @@ Verify with:
 python tools/match_retail_overlays_round12.py --analysis-root analysis
 ```
 
+`EFFECTS2ObjInit` adds 184 exact retail `INIT.OVL` bytes at `0x6DE4`.
+The December 1999 SF2 map names and bounds this complete routine and maps
+its callees to `LevelCreateGOBJ` and `LevelGetPathInfo`. The authored C
+initializes linked effect fields and handles mode `0x52` or `0x53` with
+separate flag/path updates. It compiles exactly in all five supplied SF3
+builds under the pinned PSX compiler with their native call targets.
+Its internal J26 independently agrees with the INIT file-to-link base
+inferred from the animation and path routines: `0x8015E978` in retail.
+`config/overlay_retail_round13.json` pins full original file/function
+hashes, placements, JAL targets, and link anchors. Verify with:
+
+```sh
+python tools/match_retail_overlays_round13.py --analysis-root analysis
+```
+
 Verify against a locally supplied retail extraction:
 
 ```sh

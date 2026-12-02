@@ -1,0 +1,104 @@
+{
+  "version": "SCUS_946.40_OVERLAY_ROUND13",
+  "scope": "Complete INIT EFFECTS2ObjInit at file offsets; internal J26 gives inferred link addresses, not loader trace",
+  "compiler": "gcc-2.7.2-psx",
+  "compiler_flags": [
+    "-quiet",
+    "-O2",
+    "-G8",
+    "-mips1",
+    "-mcpu=3000",
+    "-msoft-float"
+  ],
+  "assembler_version": "2.77",
+  "function": {
+    "name": "EFFECTS2ObjInit",
+    "source_path": "src/recovered/effects2_obj_init.c",
+    "size": 184,
+    "sf2_dec1999_map_address": "0x80161BA0",
+    "sf2_dec1999_file_offset": "0x7330",
+    "sf2_dec1999_callees": [
+      "LevelCreateGOBJ@0x8015E0A4",
+      "LevelGetPathInfo@0x8002D05C"
+    ],
+    "jal_word_indices": [
+      9,
+      33
+    ],
+    "internal_jump_word_index": 26,
+    "internal_jump_target_offset": "0xA0"
+  },
+  "profiles": [
+    {
+      "build": "retail",
+      "executable": "SCUS_946.40",
+      "file": "BIN/INIT.OVL",
+      "file_offset": "0x6DE4",
+      "file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "body_sha256": "62e13f6231b1322e91f50d96c284231b86563b51b86680aefafd262b28046884",
+      "embedded_address": "0x801B5894",
+      "inferred_link_address": "0x8016575C",
+      "callees": {
+        "sf3_level_create_gobj_role": "0x80161B70",
+        "sf3_level_get_path_info_role": "0x8002DF1C"
+      },
+      "report_unit": "INIT.OVL:EFFECTS2ObjInit"
+    },
+    {
+      "build": "august",
+      "executable": "SCES_036.97",
+      "file": "BIN/INIT.OVL",
+      "file_offset": "0x7404",
+      "file_sha256": "e63ba90fb863032ff3eaa6c76f49ff78149febb776284dee90281237c80e1eb2",
+      "body_sha256": "d10f21787688cbc50098fd9e1f0cb15536789d9e273845736b1670717edf9193",
+      "embedded_address": "0x801B8AC4",
+      "inferred_link_address": "0x80167FF4",
+      "callees": {
+        "sf3_level_create_gobj_role": "0x80164268",
+        "sf3_level_get_path_info_role": "0x8002ECB8"
+      }
+    },
+    {
+      "build": "october",
+      "executable": "SCES_036.97",
+      "file": "BIN/INIT.OVL",
+      "file_offset": "0x6DE4",
+      "file_sha256": "3a5be7d6856166dbcc0929458db776c22b26c716eca21786f24e972b636c6487",
+      "body_sha256": "b06762b61a6f9bd6a89196f3e3d10ddaa65b7501a211f097f4940563a52e8f3b",
+      "embedded_address": "0x801B599C",
+      "inferred_link_address": "0x80165864",
+      "callees": {
+        "sf3_level_create_gobj_role": "0x80161C78",
+        "sf3_level_get_path_info_role": "0x8002DFEC"
+      }
+    },
+    {
+      "build": "demo_ntsc",
+      "executable": "SCUS_946.61",
+      "file": "BIN/INIT.OVL",
+      "file_offset": "0x7404",
+      "file_sha256": "3d759a1e50cc3ec2b2bb309515d14712e59aee57a3a55f6290fc3c9f21d8cfb2",
+      "body_sha256": "028b726e1e44c39dd61161a9963b0a1ede7afc9151af72bfe17ed6ee6ae5da23",
+      "embedded_address": "0x801B38D4",
+      "inferred_link_address": "0x80162E04",
+      "callees": {
+        "sf3_level_create_gobj_role": "0x8015F078",
+        "sf3_level_get_path_info_role": "0x8002E5A4"
+      }
+    },
+    {
+      "build": "demo_pal_s",
+      "executable": "SCED_037.80",
+      "file": "BIN/INIT.OVL",
+      "file_offset": "0x6DE4",
+      "file_sha256": "5c44416655dcb70afae70b8d56873367ea9c11565a72f73b147d2f41af74711a",
+      "body_sha256": "bcae6ac3e615db22a8f1ac856f3e9c0da985c473a4d6412485b6a1abf521c4cb",
+      "embedded_address": "0x801B0AB0",
+      "inferred_link_address": "0x8016065C",
+      "callees": {
+        "sf3_level_create_gobj_role": "0x8015CA70",
+        "sf3_level_get_path_info_role": "0x8002D9A8"
+      }
+    }
+  ]
+}
