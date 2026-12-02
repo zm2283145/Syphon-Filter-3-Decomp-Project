@@ -46,7 +46,9 @@ once as overlay code, not again as main-core code.
 `DecDCTBufSize` adds a separate 12-byte exact C match at `MOVIE.OVL` offset
 `0x1424`. Its source and pinned PS1 build are tracked in the overlay matching
 manifest. `MovieSetStreamBufferNumSectors` adds 16 bytes at `0xD00`, and
-`MovieResync` adds 32 bytes at `0xF58`. All six credited functions are inside
+`MovieResync` adds 32 bytes at `0xF58`; `DecDCTout` and
+`DecDCToutCallback` add 68 bytes at `0x14AC` and `0x14CC`;
+`MovieClose` adds 92 bytes at `0x1390`. All credited functions are inside
 the file-offset code scopes above.
 
 Two contiguous `INIT.OVL` functions, `iLevelDatGetShort` at `0xBDC` and
@@ -60,6 +62,14 @@ reproduced both complete 60-byte bodies without assembly constraints. See
 `config/overlay_init_functions.json` for file hashes and build offsets, and
 run `python tools/match_init_overlays.py --analysis-root analysis` to verify
 the source and all supplied SF3 overlay files.
+
+The next retail batch adds `EFFECTS4ObjInit` and `VIRTUALObjInit` (20 bytes
+each) in `INIT.OVL`. `iMenuSetupTextPointers` matches 96 bytes in each of
+`MENU.OVL` and `MENU2.OVL`; the two file placements use one authored C body
+and have distinct ByteMatch units. `MenuSetPendingStateIfActive` adds 36 bytes
+in `MENU.OVL`. The file-offset evidence, exact C builds, and peer name
+provenance are pinned in `config/overlay_retail_round2.json` and
+`config/overlay_menu_pending.json`.
 
 Verify against a locally supplied retail extraction:
 

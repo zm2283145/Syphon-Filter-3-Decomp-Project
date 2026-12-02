@@ -882,5 +882,9 @@ void CollisionGetHumanSphereCenter(const uint8_t *gobj, int32_t y_offset,
 uint16_t DecDCTBufSize(const uint16_t *header);
 int32_t MovieSetStreamBufferNumSectors(int32_t sector_count);
 void MovieResync(void);
+void DecDCTout(void);
+void DecDCToutCallback(uint32_t value);
+int32_t MovieClose(void);
+void MenuSetPendingStateIfActive(void);
 
 #endif

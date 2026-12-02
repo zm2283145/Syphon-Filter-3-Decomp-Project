@@ -1,0 +1,32 @@
+{
+  "version": "SCUS_946.40_MAIN",
+  "compiler": "gcc-2.7.2-cdk",
+  "compiler_flags": [
+    "-quiet",
+    "-O2",
+    "-G8",
+    "-mips1",
+    "-mcpu=3000",
+    "-msoft-float"
+  ],
+  "assembler_version": "2.77",
+  "functions": [
+    {
+      "name": "MenuSetPendingStateIfActive",
+      "scope": "menu_overlay",
+      "address": "0x80147130",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 36,
+      "target_sha256": "15da1c17edcb748929ae8cb8c4a307767bb190e16297035d3ae83205e85eaa67",
+      "target_file": "BIN/MENU.OVL",
+      "target_file_offset": "0x51AC",
+      "target_file_sha256": "59c51285dd19a05aa4c69b41f9f7bceb6c90128726be2dac40437fdb2b4c8f97",
+      "source_path": "src/recovered/menu_pending_state.c",
+      "linker_symbols": {
+        "menuActive": "0x801223F4",
+        "menuPendingState": "0x8014F9E4"
+      },
+      "source_provenance": "Adapted SF2 published natural C at commit 4da687011f66ba6dadddbc9e91d52c0e567bf8d4, source src/recovered/overlay_menu_round2.c. Independent strict 36-byte SF3 retail MENU body is unique at offset 0x51AC, preserving fixed branch/value/registers while only true LUI/LW/SW address fields differ. Authored data names/types are minimum C views."
+    }
+  ]
+}

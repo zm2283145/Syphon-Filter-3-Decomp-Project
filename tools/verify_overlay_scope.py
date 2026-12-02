@@ -29,7 +29,8 @@ def verify(extracted: Path) -> None:
     code = read_json("overlay_code_scope.json")
     data = read_json("overlay_data_scope.json")
     manifests = {"shared_functions.json": read_json("shared_functions.json")}
-    for name in ("overlay_functions.json", "overlay_init_functions.json"):
+    for name in ("overlay_functions.json", "overlay_init_functions.json",
+                 "overlay_retail_round2.json", "overlay_menu_pending.json"):
         if (ROOT / "config" / name).is_file():
             manifests[name] = read_json(name)
     data_by_file = {row["file"]: row for row in data["overlays"]}
@@ -82,7 +83,15 @@ def verify(extracted: Path) -> None:
                             if f["name"] == credit["name"])
             assert function["target_sha256"] == credit["target_sha256"]
             assert function["size"] == size
-            if source_manifest in ("overlay_functions.json", "overlay_init_functions.json"):
+            if source_manifest == "overlay_retail_round2.json":
+                placements = [p for p in function["placements"]
+                              if p["build"] == "retail" and p["file"] == credit["file"]
+                              and number(p["file_offset"]) == start]
+                assert len(placements) == 1
+                assert placements[0]["file_sha256"] == row["sha256"]
+                assert placements[0]["report_unit"] == credit["report_unit"]
+            elif source_manifest in ("overlay_functions.json", "overlay_init_functions.json",
+                                     "overlay_menu_pending.json"):
                 assert function.get("target_file", manifests[source_manifest].get("file")) == credit["file"]
                 assert number(function["target_file_offset"]) == start
                 assert function.get("target_file_sha256", row["sha256"]) == row["sha256"]

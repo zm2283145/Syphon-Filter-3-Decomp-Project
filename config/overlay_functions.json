@@ -55,6 +55,63 @@
         "movieResyncStream": "0x801029A0"
       },
       "source_provenance": "Both SF2 mapped prototype and retail MOVIE distinguish 32-byte MovieResync immediately before MovieRewind; SF3 retail preserves 32-byte bounded wrapper at offset 0xF58. C independently reconstructs full SF3 body; descriptive callee name is not original source name."
+    },
+    {
+      "name": "DecDCTout",
+      "scope": "movie_overlay",
+      "address": "0x80144BBC",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 32,
+      "target_sha256": "8f896fe422c601584dd018f0cc382d10655635933d4a4592d775954481a9b524",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x14AC",
+      "target_file_sha256": "6efbb6baaefadb8aec9553df10dc1f3189a79585c099f108ea3a5850cbd3161c",
+      "source_path": "src/recovered/movie_dct_output.c",
+      "linker_symbols": {
+        "movieOutputBackend": "0x80147FC0",
+        "movieOutputCallbackBackend": "0x800F79F0"
+      },
+      "source_provenance": "SF2 Dec 1999 SYPHON.MAP names adjacent complete DCT output wrappers; SF2 retail preserves the same boundaries. SF3 retail full bodies independently reviewed; only genuine JAL field differs from SF2 retail. Authored callee names and C argument/return types are minimum views, not original declarations."
+    },
+    {
+      "name": "DecDCToutCallback",
+      "scope": "movie_overlay",
+      "address": "0x80144BDC",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 36,
+      "target_sha256": "de9897a1405f88661a5c7a83003e1adb5303eb9a83b55e92470a3781dec4a096",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x14CC",
+      "target_file_sha256": "6efbb6baaefadb8aec9553df10dc1f3189a79585c099f108ea3a5850cbd3161c",
+      "source_path": "src/recovered/movie_dct_output.c",
+      "linker_symbols": {
+        "movieOutputBackend": "0x80147FC0",
+        "movieOutputCallbackBackend": "0x800F79F0"
+      },
+      "source_provenance": "SF2 Dec 1999 SYPHON.MAP names adjacent complete DCT output wrappers; SF2 retail preserves the same boundaries. SF3 retail full bodies independently reviewed; only genuine JAL field differs from SF2 retail. Authored callee names and C argument/return types are minimum views, not original declarations."
+    },
+    {
+      "name": "MovieClose",
+      "scope": "movie_overlay",
+      "address": "0x80144AA4",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 92,
+      "target_sha256": "207b375156bf4645a493563587f2acae71e649b71cbc7034fdc9b566e0c54c96",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x1390",
+      "target_file_sha256": "6efbb6baaefadb8aec9553df10dc1f3189a79585c099f108ea3a5850cbd3161c",
+      "source_path": "src/recovered/movie_close.c",
+      "linker_symbols": {
+        "movieOpenFlag": "0x8014AF10",
+        "movieState": "0x8014AED0",
+        "movieStopInput": "0x80147C6C",
+        "movieStopStream": "0x80102A00",
+        "movieClearDecoder": "0x80147D40",
+        "movieClearOutput": "0x80147E1C",
+        "movieFreeState": "0x80026E94"
+      },
+      "source_provenance": "SF2 mapped MovieClose occupies 92B before DecDCTReset; SF3 retail starts 0x1390 with bounded 92-byte body then a NOP alignment word. C independently reconstructed from full SF3 body and decoded references; callee/data names and types are authored minimum views. Existing pinned PSX profile first trial is exact, while pinned default CDK first trial compiled 88B with a different address-setup delay slot.",
+      "compiler": "gcc-2.7.2-psx"
     }
   ],
   "retail_movie_data": {

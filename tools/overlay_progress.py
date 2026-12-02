@@ -13,7 +13,9 @@ CODE_SCOPE = ROOT / "config/overlay_code_scope.json"
 DATA_SCOPE = ROOT / "config/overlay_data_scope.json"
 MANIFESTS = (ROOT / "config/shared_functions.json",
              ROOT / "config/overlay_functions.json",
-             ROOT / "config/overlay_init_functions.json")
+             ROOT / "config/overlay_init_functions.json",
+             ROOT / "config/overlay_retail_round2.json",
+             ROOT / "config/overlay_menu_pending.json")
 
 
 def sha256(data):
@@ -37,8 +39,8 @@ def expected_overlay_units():
                 raise ValueError(f"Duplicate recovered function: {row['name']}")
             functions[row["name"]] = (row, manifest.stem)
     credits = code["credited_exact_c"]
-    if len({row["name"] for row in credits}) != len(credits):
-        raise ValueError("Duplicate credited overlay function")
+    if len({(row["file"], row["name"]) for row in credits}) != len(credits):
+        raise ValueError("Duplicate credited overlay file/function pair")
     data_files = {row["file"]: row for row in data["overlays"]}
     if len(data_files) != len(data["overlays"]):
         raise ValueError("Duplicate overlay data file")
@@ -80,7 +82,9 @@ def expected_overlay_units():
             if (original is None or original["size"] != size
                     or original["target_sha256"] != credit["target_sha256"]):
                 raise ValueError(f"Invalid credited overlay function: {credit['name']}")
-            if manifest_name == "overlay_functions" and (
+            if credit.get("source_manifest") != f"{manifest_name}.json":
+                raise ValueError("Credited overlay source manifest differs")
+            if manifest_name in {"overlay_functions", "overlay_menu_pending"} and (
                     original.get("target_file") != filename
                     or int(original.get("target_file_offset", "-1"), 16) != offset
                     or original.get("target_file_sha256") != overlay["sha256"]):
@@ -92,7 +96,17 @@ def expected_overlay_units():
                             manifests[manifest_name]["profiles"]
                             if profile["build"] == "retail") != overlay["sha256"]):
                 raise ValueError("INIT C manifest differs from retail file scope")
-            units.append({"name": f"overlay/{name}/{credit['name']}",
+            if manifest_name == "overlay_retail_round2":
+                placements = [placement for placement in original["placements"]
+                              if placement["build"] == "retail"
+                              and placement["file"] == filename
+                              and int(placement["file_offset"], 16) == offset]
+                if (len(placements) != 1
+                        or placements[0]["file_sha256"] != overlay["sha256"]
+                        or placements[0]["report_unit"] != credit.get("report_unit")):
+                    raise ValueError("Retail placement differs from credited overlay unit")
+            units.append({"name": credit.get(
+                              "report_unit", f"overlay/{name}/{credit['name']}"),
                           "file": filename, "offset": offset, "size": size,
                           "target_sha256": credit["target_sha256"],
                           "source_path": original["source_path"],
@@ -124,6 +138,8 @@ def expected_overlay_units():
                           "recovered": False, "symbols": []})
     if names != {"INIT", "MENU", "MENU2", "MOVIE", "TITLE", "TITLE2"}:
         raise ValueError("Expected six retail SF3 overlays")
+    if len({unit["name"] for unit in units}) != len(units):
+        raise ValueError("Duplicate overlay report unit")
     if len(credits) != sum(unit["recovered"] for unit in units):
         raise ValueError("Credited overlay function has no file")
     return units

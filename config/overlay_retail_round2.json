@@ -1,0 +1,177 @@
+{
+  "version": "SCUS_946.40_OVERLAY_ROUND2",
+  "scope": "Retail file-offset overlay code; link anchors only, no runtime load address claim",
+  "compiler": "gcc-2.7.2-cdk",
+  "compiler_flags": [
+    "-quiet",
+    "-O2",
+    "-G8",
+    "-mips1",
+    "-mcpu=3000",
+    "-msoft-float"
+  ],
+  "assembler_version": "2.77",
+  "functions": [
+    {
+      "name": "EFFECTS4ObjInit",
+      "source_path": "src/recovered/effects4_obj_init.c",
+      "address": "0x801B594C",
+      "size": 20,
+      "target_sha256": "fd711ce12e77c9fd2f581fa6caf6d821c907c5254543f75b24bad213e9f646eb",
+      "sf2_dec1999_map_address": "0x80161C58",
+      "sf2_retail_file_offset": "0x6E60",
+      "placements": [
+        {
+          "build": "retail",
+          "file": "BIN/INIT.OVL",
+          "file_offset": "0x6E9C",
+          "file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+          "nominal_link_anchor": "0x801B594C",
+          "report_unit": "INIT.OVL:EFFECTS4ObjInit"
+        },
+        {
+          "build": "august",
+          "file": "BIN/INIT.OVL",
+          "file_offset": "0x74BC",
+          "file_sha256": "e63ba90fb863032ff3eaa6c76f49ff78149febb776284dee90281237c80e1eb2"
+        },
+        {
+          "build": "october",
+          "file": "BIN/INIT.OVL",
+          "file_offset": "0x6E9C",
+          "file_sha256": "3a5be7d6856166dbcc0929458db776c22b26c716eca21786f24e972b636c6487"
+        },
+        {
+          "build": "demo_ntsc",
+          "file": "BIN/INIT.OVL",
+          "file_offset": "0x74BC",
+          "file_sha256": "3d759a1e50cc3ec2b2bb309515d14712e59aee57a3a55f6290fc3c9f21d8cfb2"
+        },
+        {
+          "build": "demo_pal_s",
+          "file": "BIN/INIT.OVL",
+          "file_offset": "0x6E9C",
+          "file_sha256": "5c44416655dcb70afae70b8d56873367ea9c11565a72f73b147d2f41af74711a"
+        }
+      ]
+    },
+    {
+      "name": "VIRTUALObjInit",
+      "source_path": "src/recovered/virtual_obj_init.c",
+      "address": "0x801B83C0",
+      "size": 20,
+      "target_sha256": "166167c1eac3ce6249f5dddaee0268e1956718b1b5281faef9b09d183ddc1cd5",
+      "sf2_dec1999_map_address": "0x801643C0",
+      "sf2_retail_file_offset": "0x9948",
+      "placements": [
+        {
+          "build": "retail",
+          "file": "BIN/INIT.OVL",
+          "file_offset": "0x9910",
+          "file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+          "nominal_link_anchor": "0x801B83C0",
+          "report_unit": "INIT.OVL:VIRTUALObjInit"
+        },
+        {
+          "build": "august",
+          "file": "BIN/INIT.OVL",
+          "file_offset": "0xA008",
+          "file_sha256": "e63ba90fb863032ff3eaa6c76f49ff78149febb776284dee90281237c80e1eb2"
+        },
+        {
+          "build": "october",
+          "file": "BIN/INIT.OVL",
+          "file_offset": "0x9910",
+          "file_sha256": "3a5be7d6856166dbcc0929458db776c22b26c716eca21786f24e972b636c6487"
+        },
+        {
+          "build": "demo_ntsc",
+          "file": "BIN/INIT.OVL",
+          "file_offset": "0xA008",
+          "file_sha256": "3d759a1e50cc3ec2b2bb309515d14712e59aee57a3a55f6290fc3c9f21d8cfb2"
+        },
+        {
+          "build": "demo_pal_s",
+          "file": "BIN/INIT.OVL",
+          "file_offset": "0x9910",
+          "file_sha256": "5c44416655dcb70afae70b8d56873367ea9c11565a72f73b147d2f41af74711a"
+        }
+      ]
+    },
+    {
+      "name": "iMenuSetupTextPointers",
+      "source_path": "src/recovered/menu_text_pointers.c",
+      "address": "0x8014FFBC",
+      "size": 96,
+      "target_sha256": "4c6b656afde455f8cb84273c97796351c6a602d95ba45ae9842e97f117c9592c",
+      "sf2_dec1999_map_address": "0x8014738C",
+      "sf2_retail_file_offset": "0xF2C",
+      "placements": [
+        {
+          "build": "retail",
+          "file": "BIN/MENU.OVL",
+          "file_offset": "0x1188",
+          "file_sha256": "59c51285dd19a05aa4c69b41f9f7bceb6c90128726be2dac40437fdb2b4c8f97",
+          "nominal_link_anchor": "0x8014FFBC",
+          "report_unit": "MENU.OVL:iMenuSetupTextPointers"
+        },
+        {
+          "build": "retail",
+          "file": "BIN/MENU2.OVL",
+          "file_offset": "0x1168",
+          "file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+          "nominal_link_anchor": "0x8014FB44",
+          "report_unit": "MENU2.OVL:iMenuSetupTextPointers"
+        },
+        {
+          "build": "august",
+          "file": "BIN/MENU.OVL",
+          "file_offset": "0x11A4",
+          "file_sha256": "480bdb247ebc48b96f0f080e35bfc157df76c791ed4c6217188898fe1b11f467"
+        },
+        {
+          "build": "august",
+          "file": "BIN/MENU2.OVL",
+          "file_offset": "0x1184",
+          "file_sha256": "76e4e2c62b1adee996fbee2d3f248e4b4894a2325ab4ec1a10d838b2b420a1cd"
+        },
+        {
+          "build": "october",
+          "file": "BIN/MENU.OVL",
+          "file_offset": "0x1188",
+          "file_sha256": "7585016d452ab31d965368b5472b313757c82ca82e602a7cfaf82916838c10fc"
+        },
+        {
+          "build": "october",
+          "file": "BIN/MENU2.OVL",
+          "file_offset": "0x1168",
+          "file_sha256": "b1866543d642ffb3f8c171e45fcea769a0a2d2bd427792137ffbc51700573829"
+        },
+        {
+          "build": "demo_ntsc",
+          "file": "BIN/MENU.OVL",
+          "file_offset": "0x11A0",
+          "file_sha256": "6d05574d7b8d2d62b28aa706930a1662c7fd874f375657a9d4725408abf60d9e"
+        },
+        {
+          "build": "demo_ntsc",
+          "file": "BIN/MENU2.OVL",
+          "file_offset": "0x1180",
+          "file_sha256": "a8302b9b54d01d4c28e440ac5166df4fd7f63e454587251712a694096b5062b2"
+        },
+        {
+          "build": "demo_pal_s",
+          "file": "BIN/MENU.OVL",
+          "file_offset": "0x1180",
+          "file_sha256": "db2101cc1aaa9a3d5738f57c8ba599078341eee15d425b37d8ea71794fbb9b29"
+        },
+        {
+          "build": "demo_pal_s",
+          "file": "BIN/MENU2.OVL",
+          "file_offset": "0x1160",
+          "file_sha256": "85a2de9edf425ede8aa5a0cbb61e3a72db58dbff7aeb5c2aa1184f3f6e9e3343"
+        }
+      ]
+    }
+  ]
+}

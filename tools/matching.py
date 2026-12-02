@@ -21,7 +21,17 @@ PROGRESS = ROOT / "config/progress/SCUS_946.40_MAIN"
 OUTPUT = ROOT / "local/build/objdiff"
 OVERLAY_BUILDS = {"shared_functions": BUILD,
                   "overlay_functions": ROOT / "local/build/overlays",
-                  "overlay_init_functions": ROOT / "local/build/overlay_init"}
+                  "overlay_init_functions": ROOT / "local/build/overlay_init",
+                  "overlay_retail_round2": ROOT / "local/build/overlay_retail_round2",
+                  "overlay_menu_pending": ROOT / "local/build/menu_pending"}
+
+
+def overlay_build_root(item):
+    if (item["manifest"] == "overlay_retail_round2"
+            and item["file"] == "BIN/MENU2.OVL"
+            and item["function"] == "iMenuSetupTextPointers"):
+        return ROOT / "local/build/overlay_retail_round2_menu2"
+    return OVERLAY_BUILDS[item["manifest"]]
 
 
 def core_matches(config):
@@ -57,18 +67,18 @@ def summary(config, report):
         if (not result["exact"] or result["bytes"] != item["size"]
                 or result["compiled_sha256"] != item["target_sha256"]):
             raise ValueError(f"Invalid compiled match: {item['name']}")
-    for manifest_name, build_root in OVERLAY_BUILDS.items():
-        if manifest_name == "shared_functions" or not any(
-                item["manifest"] == manifest_name for item in overlay if item["recovered"]):
+    overlay_builds = {}
+    for item in overlay:
+        if not item["recovered"] or item["manifest"] == "shared_functions":
             continue
-        overlay_compiled = {item["name"]: item for item in
-                            json.loads((build_root / "build.json").read_text())["functions"]}
-        for item in overlay:
-            if item["recovered"] and item["manifest"] == manifest_name:
-                result = overlay_compiled[item["function"]]
-                if (not result["exact"] or result["bytes"] != item["size"]
-                        or result["compiled_sha256"] != item["target_sha256"]):
-                    raise ValueError(f"Invalid compiled overlay match: {item['name']}")
+        build_root = overlay_build_root(item)
+        if build_root not in overlay_builds:
+            overlay_builds[build_root] = {row["name"]: row for row in json.loads(
+                (build_root / "build.json").read_text())["functions"]}
+        result = overlay_builds[build_root][item["function"]]
+        if (not result["exact"] or result["bytes"] != item["size"]
+                or result["compiled_sha256"] != item["target_sha256"]):
+            raise ValueError(f"Invalid compiled overlay match: {item['name']}")
     matched_bytes = sum(item["size"] for item in matches)
     measures = report["measures"]
     if (int(measures["total_code"]) != end - start + overlay_code
@@ -210,7 +220,7 @@ def generate(config, target):
     for item in expected_overlay_units():
         payload = overlay_binaries[item["file"]][item["offset"]:
                                                  item["offset"] + item["size"]]
-        slug = item["name"].replace("/", "_")
+        slug = item["name"].replace("/", "_").replace(":", "_")
         target_name = f"target_{slug}.elf"
         base_name = f"base_{slug}.elf"
         metadata = {"source_path": item.get("source_path", "src/unrecovered/README.md"),
@@ -223,7 +233,7 @@ def generate(config, target):
         row = {"name": item["name"], "target_path": target_name,
                "metadata": metadata}
         if item["recovered"]:
-            build_root = OVERLAY_BUILDS[item["manifest"]]
+            build_root = overlay_build_root(item)
             compiled = function_bytes(build_root / Path(item["source_path"]).stem / "module.elf",
                                       item["function"])
             if (compiled != payload or sha256(payload) != item["target_sha256"]):
@@ -265,7 +275,7 @@ def generate(config, target):
                     "--stage-report", str(report_path), "--target-exe", str(target)],
                    check=True)
     print(f"Staged {result['matched_bytes']} / {result['code_bytes']} code bytes"
-          f" across {result['matched_functions']} exact C functions;"
+          f" across {result['matched_functions']} exact function placements;"
           f" {result['overlay_data_bytes']} target-only overlay data bytes")
 
 
