@@ -138,6 +138,7 @@ int32_t npcIsPosInThisDirection(const int32_t *position,
 void iMovementGobjUpdateMovement(uint8_t *object, uint8_t translate,
                                   uint8_t rotate);
 int32_t EGSDisplayDeleteMovie(uint8_t *movie);
+void EGSDisplayTextOverMovies(uint8_t *display, uint8_t enabled);
 int32_t EGSDisplayFogOn(uint8_t *display);
 SfAddress EGSDisplayGetPointSector(const uint8_t *display,
                                    const int32_t *position);

@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.7445326,
+    "fuzzy_match_percent": 2.748807,
     "total_code": "1029392",
-    "matched_code": "28252",
-    "matched_code_percent": 2.7445328,
+    "matched_code": "28296",
+    "matched_code_percent": 2.7488072,
     "matched_data_percent": 100.0,
     "total_functions": 1978,
-    "matched_functions": 290,
-    "matched_functions_percent": 14.661273,
+    "matched_functions": 291,
+    "matched_functions_percent": 14.71183,
     "complete_data_percent": 100.0,
-    "total_units": 439
+    "total_units": 441
   },
   "units": [
     {
@@ -2083,16 +2083,16 @@
     {
       "name": "core/unrecovered_80017C6C",
       "measures": {
-        "total_code": "1560",
+        "total_code": "176",
         "matched_data_percent": 100.0,
-        "total_functions": 9,
+        "total_functions": 1,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "1560",
+          "size": "176",
           "metadata": {}
         }
       ],
@@ -2102,54 +2102,107 @@
           "size": "176",
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md"
+      }
+    },
+    {
+      "name": "core/EGSDisplayTextOverMovies",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "44",
+        "matched_code": "44",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_80017D1C",
+          "name": ".text",
           "size": "44",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSDisplayTextOverMovies",
+          "size": "44",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "176"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/display_text_over_movies.c"
+      }
+    },
+    {
+      "name": "core/unrecovered_80017D48",
+      "measures": {
+        "total_code": "1340",
+        "matched_data_percent": 100.0,
+        "total_functions": 7,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "1340",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_80017D48",
           "size": "64",
           "metadata": {},
-          "address": "220"
+          "address": "0"
         },
         {
           "name": "sub_80017D88",
           "size": "72",
           "metadata": {},
-          "address": "284"
+          "address": "64"
         },
         {
           "name": "sub_80017DD0",
           "size": "32",
           "metadata": {},
-          "address": "356"
+          "address": "136"
         },
         {
           "name": "sub_80017DF0",
           "size": "72",
           "metadata": {},
-          "address": "388"
+          "address": "168"
         },
         {
           "name": "sub_80017E38",
           "size": "672",
           "metadata": {},
-          "address": "460"
+          "address": "240"
         },
         {
           "name": "sub_800180D8",
           "size": "312",
           "metadata": {},
-          "address": "1132"
+          "address": "912"
         },
         {
           "name": "sub_80018210",
           "size": "116",
           "metadata": {},
-          "address": "1444"
+          "address": "1224"
         }
       ],
       "metadata": {

@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **291 exact C functions, 28,304 code bytes**:
-27 source adaptations from SF1, 164 from SF2, and 100 independently reconstructed
+The SF3 retail build now has **292 exact C functions, 28,348 code bytes**:
+27 source adaptations from SF1, 164 from SF2, and 101 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -1757,8 +1757,34 @@ the SF3 code returns the matching node address.
 | `EGSDisplayRegisterLevel` | `0x80012680` | `0x80012780` | 12 |
 | `EGSHAnimationInit` | `0x80015CB4` | `0x80016174` | 36 |
 | `SysXAGetQuipID` | `0x800891DC` | `0x80090048` | 16 |
-| **SF3 map-guided/native subtotal** | | | **6,376** |
-| **Grand total** | | | **28,304** |
+| `EGSDisplayTextOverMovies` | `0x80017860` | `0x80017D1C` | 44 |
+| **SF3 map-guided/native subtotal** | | | **6,420** |
+| **Grand total** | | | **28,348** |
+
+The **own reconstructed** `EGSDisplayTextOverMovies`44 sets bit4 of
+halfword6 when the incoming second word's low byte is nonzero, and clears
+bit4 otherwise, preserving the other low16 bits. Only the low byte is
+tested: an incoming word256 takes the clear path. The required view is
+at least8 bytes and naturally halfword-aligned. There is one conditional
+halfword read and one halfword write in the return delay slot, with no
+null guard, calls, GP access or stack frame. The authored byte pointer,
+byte flag, uint16 access and void call view do not establish original
+display types, layout, allocation, ownership, prior contents, boolean
+conventions, formal return/prototype/ABI or rendering/runtime guarantees.
+
+Before C, complete44 was independently unique in all seven inputs.
+Both original maps/extents and executable hashes, all291 canonical
+intervals, 1339 recursive native-JSON files, prior private intervals and
+real startup GP/BSS were checked. Only genuine J16 relocation varies,
+and must close at root36; ANDI255, OR4, ANDIfffb, LHU/SH6, branch4-to24,
+registers and delays stay fixed. January's named root is `0x80017830`.
+First ordinary private and identical public complete44 match all seven
+inputs with existing CDK/G8/default-G0/noGP settings, without retries,
+source variants, new flags, types, qualifiers, barriers, forcing or
+tooling changes. All eleven reachable instructions count, including both
+branch arms and the SH return delay; boot code, data, reference routines
+and alignment add no extra C credit. All older rows, C, APIs and private
+holds remain unchanged; this is not sibling-source import credit.
 
 The **own reconstructed** `SysXAGetQuipID`16 returns a signed halfword
 from retail `0x801388A8`, sign-extended to the full32 result. There is no
@@ -2708,7 +2734,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 291 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 292 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -2743,7 +2769,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 28,304 exact bytes, 28,252 lie in the main code scope
+module ownership. Of the 28,348 exact bytes, 28,296 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
