@@ -98,6 +98,14 @@ the two halfwords. The adapted natural C compiles exactly under the pinned
 CDK profile. This body is byte-identical in retail MENU2 at `0xC60`, with
 independent physical credit. MENU now verifies **16 functions / 1,052 bytes**.
 
+Two adjacent 96-byte transforms at MENU `0x954` and `0x9B4` are also exact
+CDK C matches. Their decoded `(x divisor, x bias, y divisor, y bias)` tuples
+are `(119, -33, -115, 35)` and `(104, -199, -103, 154)` respectively.
+Each body has a clear entry after the prior return and ends in its own return.
+Both are byte-identical at separate MENU2 offsets `0x90C` and `0x96C`.
+Neutral `MenuTransform_*` labels avoid assigning unproven original names.
+MENU now verifies **18 functions / 1,244 exact C bytes**.
+
 ```powershell
 python tools/match_menu_pending.py --verify --analysis-root D:\Claude\SF3\analysis
 ```

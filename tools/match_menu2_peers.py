@@ -31,6 +31,8 @@ def load_manifest():
         "MenuFunction_014D4": ("0x16D0", 92, "src/recovered/menu_peer_14d4.c"),
         "MenuFunction_01F44": ("0x20D0", 96, "src/recovered/menu_peer_1f44.c"),
         "MenuFunction_00980": ("0xC60", 96, "src/recovered/menu_peer_0980.c"),
+        "MenuTransform_0954": ("0x90C", 96, "src/recovered/menu_transform_0954.c"),
+        "MenuTransform_09B4": ("0x96C", 96, "src/recovered/menu_transform_09b4.c"),
     }
     rows = manifest["functions"]
     if (manifest["version"] != "SCUS_946.40_MAIN" or len(rows) != len(expected)
@@ -51,7 +53,8 @@ def verify_original(manifest, analysis_root):
     overlays = [(p.name, p.read_bytes()) for p in
                 sorted((analysis_root / "retail/extracted/BIN").glob("*.OVL"))]
     peers = {"MenuFunction_00458": 0x478, "MenuFunction_03A6C": 0x3DD4,
-             "MenuFunction_01F44": 0x2168, "MenuFunction_00980": 0xCA8}
+             "MenuFunction_01F44": 0x2168, "MenuFunction_00980": 0xCA8,
+             "MenuTransform_0954": 0x954, "MenuTransform_09B4": 0x9B4}
     for row in manifest["functions"]:
         offset = int(row["target_file_offset"], 0)
         needle = data[offset:offset + row["size"]]
