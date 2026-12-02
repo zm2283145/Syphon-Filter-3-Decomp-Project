@@ -304,6 +304,8 @@ int32_t SysSoundIsXAQueued(void);
 extern int32_t sf3_xa_queue_word;
 int32_t SysSoundGetMasterVolume(uint32_t index);
 extern int8_t sf3_master_volume_bytes[];
+void SysFlushXA(void);
+void sf3_unprepare_xa_call_view(void);
 extern uint32_t sf3_sound_transferring;
 extern SfAddress sf3_sound_transfer_callback;
 extern SfAddress sf3_sound_bank_head;

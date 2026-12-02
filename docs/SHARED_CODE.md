@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **275 exact C functions, 27,684 code bytes**:
-27 source adaptations from SF1, 161 from SF2, and 87 independently reconstructed
+The SF3 retail build now has **276 exact C functions, 27,724 code bytes**:
+27 source adaptations from SF1, 161 from SF2, and 88 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -1695,8 +1695,35 @@ the SF3 code returns the matching node address.
 | `snd_XAFunctionsNeeded` | `0x800F2E20` | `0x800FB5E4` | 24 |
 | `SysSoundIsXAQueued` | `0x80089A9C` | `0x80090B64` | 24 |
 | `SysSoundGetMasterVolume` | `0x800887D0` | `0x8008F4F4` | 20 |
-| **SF3 map-guided/native subtotal** | | | **5,796** |
-| **Grand total** | | | **27,684** |
+| `SysFlushXA` | `0x800887E4` | `0x8008F508` | 40 |
+| **SF3 map-guided/native subtotal** | | | **5,836** |
+| **Grand total** | | | **27,724** |
+
+The **own reconstructed** game XA-flush wrapper40 preserves the
+two observed calls in order: native SDK UnprepareXA112 at retail
+`0x800FB758`, then canonical UnpauseTerrainStream20. Its nullary
+SDK call view and void wrapper API are authored descriptions of
+the caller, not recovered SDK prototypes, formal returns, status,
+callback types or ABI guarantees. No argument setup or guard is
+added.
+
+Before C, the whole40 was independently unique in all seven
+inputs and the SDK112 reference was separately unique, with
+both maps/extents and executable hashes checked. Only genuine
+JALs, the SDK's actual GP fields and real LUI/SW pair vary;
+remaining instructions are fixed. Its full-word minimum-four-byte
+data roles, canonical master20/unpause20 and real startup GP
+were freshly checked. The SDK's four internal callees remain
+address references, not reconstructed C or callback/type/ABI
+certification.
+
+The first ordinary private and identical public whole40 match
+all seven inputs under the existing PSX/G8/default-G0 profile,
+without new types, flags, qualifiers, barriers or forcing.
+Only the ten reachable wrapper instructions, including
+RA24/SP28/JR32/NOP36, count. SDK112, both canonical routines,
+boot, data and alignment gain no additional credit; no
+existing unpause barriers or private SDK bodies were imported.
 
 The **own reconstructed** master-volume getter20 performs a
 **signed** byte load at retail base `0x80121ED8` plus the **full**
@@ -2323,7 +2350,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 275 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 276 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -2358,7 +2385,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 27,684 exact bytes, 27,632 lie in the main code scope
+module ownership. Of the 27,724 exact bytes, 27,672 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

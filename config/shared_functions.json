@@ -52,6 +52,207 @@
   },
   "functions": [
     {
+      "name": "SysFlushXA",
+      "address": "0x8008F508",
+      "size": 40,
+      "source_path": "src/recovered/sound_xa_flush.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "sf3_unprepare_xa_call_view": "0x800FB758",
+        "UnpauseTerrainStream": "0x800A74BC"
+      },
+      "target_sha256": "6a44d8979057d2132995cd20b45b80a701f4e8ba90a7121e4ea5586e0a6bf32c",
+      "source_project": "sf3_reconstruction_from_sf2_map",
+      "regional_linker_symbols": {
+        "august": {
+          "sf3_unprepare_xa_call_view": "0x800FD5B4",
+          "UnpauseTerrainStream": "0x800A8C8C"
+        },
+        "october": {
+          "sf3_unprepare_xa_call_view": "0x800FB97C",
+          "UnpauseTerrainStream": "0x800A75A4"
+        },
+        "demo_ntsc": {
+          "sf3_unprepare_xa_call_view": "0x800FC19C",
+          "UnpauseTerrainStream": "0x800A81C8"
+        },
+        "demo_pal_s": {
+          "sf3_unprepare_xa_call_view": "0x800FA598",
+          "UnpauseTerrainStream": "0x800A6BAC"
+        }
+      },
+      "prototype_c_verified": true,
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "sf3_august_address": "0x800909CC",
+      "sf3_august_sha256": "84ae8a0c873fb691414f40fc5021b149f9e873e6bc044a2dd21d8abf3f08a176",
+      "sf3_october_address": "0x8008F5F0",
+      "sf3_october_sha256": "ab4a92ac36da85384759fd2910e996c94048e69a3c0a4ef2d4f963cf115a6d5a",
+      "sf3_demo_ntsc_address": "0x8008FF08",
+      "sf3_demo_ntsc_sha256": "ef5d4d281ce2f04109fb9432f8db0bc3727b9e16f6b946f5837ce5c148a8ff1d",
+      "sf3_demo_pal_s_address": "0x8008EBF8",
+      "sf3_demo_pal_s_sha256": "da089708d8de310307c4510cdde7239440d55fd7afda26e4450555262bf4d580",
+      "sf2_prototype_address": "0x800887E4",
+      "sf2_prototype_size": 40,
+      "sf2_prototype_sha256": "bfcdcfca2f5e0ba65be93146daf1991021b50fa68b48245e8727d7aef473b485",
+      "sf2_january_prototype_address": "0x8008B3FC",
+      "sf2_january_prototype_size": 40,
+      "sf2_january_prototype_sha256": "5387a824d3964a16528e33039c892478f5c4e77649c63f5aa00ba6473c326403",
+      "source_provenance": "OWNnativecompletegameSysFlushXA40 reconstruction/NOpeerC/headerbodyimport. R115following40wasREFERENCEONLY/noearlierC/attempt/credit. BEFOREfirstC all275names+actualintervalsexcluded/priorprivateholdschecked/FRESHwhole40independentlyuniqueALL5actual+BOTHtrueoriginals/BOTHMAP40+SDK112+EXE-MAPSHAs.Rootonly2genuineJAL8-16vary/allotherwordsfixed; freshadjacentcanonicalMaster20FULLhash/JAL16canonicalUnpause20FULLhash+realbootGP136hash/LUI124ADDIU128+closedBSS28to16.JAL8boundtoINDEPENDENTLYFULL112uniqueSDKUnprepareactual800FB758/disc4800F2F94/Jan800F7348. SDK112only3actualGP-LWfields1actualGP-SWsameactiveword/1realLUI-SWpair/4genuineJALfields vary/allothersfixed; eachmin4GPwordrole+separateminus1worddecoded/realstartupGP-grounded/FULLwordnotbool/originaltypeownerunitsstatusinitialvalueABIclaim. SDK112internal4calleesADDRESSONLY/notbodyC/SDKtypes/callbackprototypes/ABIcertification. AuthorednullarySDKcallview+voidwrapperAPI describetwocalleroperationsinorder/noargsetup/guards/newtypes/returns/status/runtimeguarantee/originalSDKprototype/ABIclaim.No canonicalUnpausebarriers orprivateSDKbodyimport/retry.Closed40/all10reachable/RA24SP28JR32NOP36/noalignment;SDK112/canonicalMaster20-Unpause20/boot/data0extraC.FIRSTproperordinaryOWNprivatePSXwhole40ALL7EXACT10.728258799994364s;identicalFIRSTpublicPSXwhole40ALL7EXACT7.052175299992086s/EXISTINGPSX-G8-defaultG0(rootnoGP)/no newtypes/profiles/flags/qualifiers/volatile/barriers/constraints/asm/sourcevariants/ABIforcing/matcherchanges. Whole40/no partialELFfragments/no canonicalCduplicate/countonce/all275oldrows/C/APIs unchanged. PrivateSDKVol124/AME72/Cue56/MIDI60/bank128/MIDIinsert76/scale104/twoVector324/peerprivateSDK/math/scalar/frame/GPUdrafts untouched/notread/retried.SF2NEWa8aevent40alreadyowncanonical/excludedbeforebodyC/import/noextraC. Publiccamera64/stream104eligiblemixedC bodiesremainUNREAD/nativeNO-CANDIDATE/all5SF3.",
+      "entry_evidence": {
+        "OWNcomplete40_native_reconstruction_no_peer_C_import": true,
+        "previously_R115_reference_only_no_earlier_wrapper_C_attempt_or_credit": true,
+        "fresh_full_root40_and_independent_nativeSDK112_unique_ALL7_before_C": true,
+        "references": {
+          "retail": {
+            "full_root40_unique_ALL7_only_two_genuine_JALs_vary_all_other_words_fixed": true,
+            "root_adjacent_to_fresh_canonicalMaster20_fullhash": true,
+            "first_JAL8_nativeSDKUnprepare112_independently_unique_ALL7": "0x800FB758",
+            "nativeSDK112_full_sha256": "adab57abb3df7759d92320352d1942191bdfaef4d9f7436d252e1a99507a74ef",
+            "SDK112_only_three_LW_GPfields_one_SW_GPfield_one_real_LUI_SWpair_four_genuine_JALs_vary": true,
+            "SDK112_fullword_active_load_clear_co_binding_min4": "0x801220E4",
+            "SDK112_three_distinct_GP_min4_roles": [
+              "0x801220E4",
+              "0x801220E8",
+              "0x80122108"
+            ],
+            "SDK112_separate_LUI_SW_full_minus1_word_min4": "0x80122140",
+            "SDK112_internal_four_callees_ADDRESS_ONLY_not_body_C_types_callbacks_or_ABI_certification": true,
+            "second_JAL16_fresh_canonicalUnpause20_fullhash": "0x800A74BC",
+            "real_boot_GP": "0x80121938",
+            "boot136_sha256": "46f444229714b3962edd0c38d53f22f8c5c31187829ed351d7f32c66182133e3",
+            "boot_entry_LUI124_ADDIU128_earlier_closed_BSS28_to16_fresh": true,
+            "authored_nullary_callee_and_void_wrapper_call_views_not_original_SDK_prototypes_returns_status_or_ABI": true,
+            "preserve_two_observed_calls_in_order_no_argument_setup_or_new_guard": true,
+            "closed40_all10_reachable_RA24_SP28_JR32_NOP36_no_alignment": true,
+            "existing_PSX_default_G8_G0_root_no_GP_access_no_new_types_flags_barriers_or_forcing": true,
+            "SDK112_canonicalMaster20_Unpause20_boot_data_and_alignment_extra_C_credit_zero": true,
+            "no_existing_unpause_barrier_or_private_SDK_Vol_AME_Cue_math_frame_GPU_body_import_or_retry": true,
+            "all275_current_names_intervals_prior_private_holds_gated_before_C": true
+          },
+          "august": {
+            "full_root40_unique_ALL7_only_two_genuine_JALs_vary_all_other_words_fixed": true,
+            "root_adjacent_to_fresh_canonicalMaster20_fullhash": true,
+            "first_JAL8_nativeSDKUnprepare112_independently_unique_ALL7": "0x800FD5B4",
+            "nativeSDK112_full_sha256": "4d4235595966dfa425f7207954d458f0fe02ab5f4553274b21a3697413b22481",
+            "SDK112_only_three_LW_GPfields_one_SW_GPfield_one_real_LUI_SWpair_four_genuine_JALs_vary": true,
+            "SDK112_fullword_active_load_clear_co_binding_min4": "0x80124278",
+            "SDK112_three_distinct_GP_min4_roles": [
+              "0x80124278",
+              "0x8012427C",
+              "0x8012429C"
+            ],
+            "SDK112_separate_LUI_SW_full_minus1_word_min4": "0x801242D4",
+            "SDK112_internal_four_callees_ADDRESS_ONLY_not_body_C_types_callbacks_or_ABI_certification": true,
+            "second_JAL16_fresh_canonicalUnpause20_fullhash": "0x800A8C8C",
+            "real_boot_GP": "0x80123A80",
+            "boot136_sha256": "8bc11c0bce6d02b5cba9fbd498d561ced30e98d8b1039fc439fed31142cf81fa",
+            "boot_entry_LUI124_ADDIU128_earlier_closed_BSS28_to16_fresh": true,
+            "authored_nullary_callee_and_void_wrapper_call_views_not_original_SDK_prototypes_returns_status_or_ABI": true,
+            "preserve_two_observed_calls_in_order_no_argument_setup_or_new_guard": true,
+            "closed40_all10_reachable_RA24_SP28_JR32_NOP36_no_alignment": true,
+            "existing_PSX_default_G8_G0_root_no_GP_access_no_new_types_flags_barriers_or_forcing": true,
+            "SDK112_canonicalMaster20_Unpause20_boot_data_and_alignment_extra_C_credit_zero": true,
+            "no_existing_unpause_barrier_or_private_SDK_Vol_AME_Cue_math_frame_GPU_body_import_or_retry": true,
+            "all275_current_names_intervals_prior_private_holds_gated_before_C": true
+          },
+          "october": {
+            "full_root40_unique_ALL7_only_two_genuine_JALs_vary_all_other_words_fixed": true,
+            "root_adjacent_to_fresh_canonicalMaster20_fullhash": true,
+            "first_JAL8_nativeSDKUnprepare112_independently_unique_ALL7": "0x800FB97C",
+            "nativeSDK112_full_sha256": "38c4a1073f2339783880acd54357cb45ddcae682a386d2a1b6de4e803034b83c",
+            "SDK112_only_three_LW_GPfields_one_SW_GPfield_one_real_LUI_SWpair_four_genuine_JALs_vary": true,
+            "SDK112_fullword_active_load_clear_co_binding_min4": "0x8012220C",
+            "SDK112_three_distinct_GP_min4_roles": [
+              "0x8012220C",
+              "0x80122210",
+              "0x80122230"
+            ],
+            "SDK112_separate_LUI_SW_full_minus1_word_min4": "0x80122268",
+            "SDK112_internal_four_callees_ADDRESS_ONLY_not_body_C_types_callbacks_or_ABI_certification": true,
+            "second_JAL16_fresh_canonicalUnpause20_fullhash": "0x800A75A4",
+            "real_boot_GP": "0x80121A58",
+            "boot136_sha256": "0ddd7e5ab17607f7ffefe762da8de83f907f05dde1897529e1e7841764d096a7",
+            "boot_entry_LUI124_ADDIU128_earlier_closed_BSS28_to16_fresh": true,
+            "authored_nullary_callee_and_void_wrapper_call_views_not_original_SDK_prototypes_returns_status_or_ABI": true,
+            "preserve_two_observed_calls_in_order_no_argument_setup_or_new_guard": true,
+            "closed40_all10_reachable_RA24_SP28_JR32_NOP36_no_alignment": true,
+            "existing_PSX_default_G8_G0_root_no_GP_access_no_new_types_flags_barriers_or_forcing": true,
+            "SDK112_canonicalMaster20_Unpause20_boot_data_and_alignment_extra_C_credit_zero": true,
+            "no_existing_unpause_barrier_or_private_SDK_Vol_AME_Cue_math_frame_GPU_body_import_or_retry": true,
+            "all275_current_names_intervals_prior_private_holds_gated_before_C": true
+          },
+          "demo_ntsc": {
+            "full_root40_unique_ALL7_only_two_genuine_JALs_vary_all_other_words_fixed": true,
+            "root_adjacent_to_fresh_canonicalMaster20_fullhash": true,
+            "first_JAL8_nativeSDKUnprepare112_independently_unique_ALL7": "0x800FC19C",
+            "nativeSDK112_full_sha256": "d57266b226135d6eb3f1fe3fad66b43f6fbacdf74150dffb667666755fc56716",
+            "SDK112_only_three_LW_GPfields_one_SW_GPfield_one_real_LUI_SWpair_four_genuine_JALs_vary": true,
+            "SDK112_fullword_active_load_clear_co_binding_min4": "0x80122BF4",
+            "SDK112_three_distinct_GP_min4_roles": [
+              "0x80122BF4",
+              "0x80122BF8",
+              "0x80122C18"
+            ],
+            "SDK112_separate_LUI_SW_full_minus1_word_min4": "0x80122C50",
+            "SDK112_internal_four_callees_ADDRESS_ONLY_not_body_C_types_callbacks_or_ABI_certification": true,
+            "second_JAL16_fresh_canonicalUnpause20_fullhash": "0x800A81C8",
+            "real_boot_GP": "0x801223F0",
+            "boot136_sha256": "97c9e5968228c456e76a2552c5dd118e6754f9f476b0bce6f61bae03bfade0bd",
+            "boot_entry_LUI124_ADDIU128_earlier_closed_BSS28_to16_fresh": true,
+            "authored_nullary_callee_and_void_wrapper_call_views_not_original_SDK_prototypes_returns_status_or_ABI": true,
+            "preserve_two_observed_calls_in_order_no_argument_setup_or_new_guard": true,
+            "closed40_all10_reachable_RA24_SP28_JR32_NOP36_no_alignment": true,
+            "existing_PSX_default_G8_G0_root_no_GP_access_no_new_types_flags_barriers_or_forcing": true,
+            "SDK112_canonicalMaster20_Unpause20_boot_data_and_alignment_extra_C_credit_zero": true,
+            "no_existing_unpause_barrier_or_private_SDK_Vol_AME_Cue_math_frame_GPU_body_import_or_retry": true,
+            "all275_current_names_intervals_prior_private_holds_gated_before_C": true
+          },
+          "demo_pal_s": {
+            "full_root40_unique_ALL7_only_two_genuine_JALs_vary_all_other_words_fixed": true,
+            "root_adjacent_to_fresh_canonicalMaster20_fullhash": true,
+            "first_JAL8_nativeSDKUnprepare112_independently_unique_ALL7": "0x800FA598",
+            "nativeSDK112_full_sha256": "68a762cdffb75e7aeb544ddf93dfc804af454a85b4dd84d87489d15ba5e50aa6",
+            "SDK112_only_three_LW_GPfields_one_SW_GPfield_one_real_LUI_SWpair_four_genuine_JALs_vary": true,
+            "SDK112_fullword_active_load_clear_co_binding_min4": "0x80120A4C",
+            "SDK112_three_distinct_GP_min4_roles": [
+              "0x80120A4C",
+              "0x80120A50",
+              "0x80120A70"
+            ],
+            "SDK112_separate_LUI_SW_full_minus1_word_min4": "0x80120AA8",
+            "SDK112_internal_four_callees_ADDRESS_ONLY_not_body_C_types_callbacks_or_ABI_certification": true,
+            "second_JAL16_fresh_canonicalUnpause20_fullhash": "0x800A6BAC",
+            "real_boot_GP": "0x801202A0",
+            "boot136_sha256": "4e33ad439aff1a1aaf94a5a178bc072850ec024942c38506eab9e9c9ffbf3433",
+            "boot_entry_LUI124_ADDIU128_earlier_closed_BSS28_to16_fresh": true,
+            "authored_nullary_callee_and_void_wrapper_call_views_not_original_SDK_prototypes_returns_status_or_ABI": true,
+            "preserve_two_observed_calls_in_order_no_argument_setup_or_new_guard": true,
+            "closed40_all10_reachable_RA24_SP28_JR32_NOP36_no_alignment": true,
+            "existing_PSX_default_G8_G0_root_no_GP_access_no_new_types_flags_barriers_or_forcing": true,
+            "SDK112_canonicalMaster20_Unpause20_boot_data_and_alignment_extra_C_credit_zero": true,
+            "no_existing_unpause_barrier_or_private_SDK_Vol_AME_Cue_math_frame_GPU_body_import_or_retry": true,
+            "all275_current_names_intervals_prior_private_holds_gated_before_C": true
+          }
+        },
+        "both_true_original_MAP40_SDK112_and_EXE_MAP_SHAs_verified": true,
+        "only_two_genuine_root_JALs_vary_all_other_words_fixed": true,
+        "first_JAL8_independent_nativeSDK112_three_GP_loads_one_GP_store_one_real_LUI_SWpair_four_JALs_only_vary": true,
+        "SDK112_fullword_min4_roles_startup_GP_grounded_not_bool_type_owner_status_or_ABI_claim": true,
+        "SDK112_internal_four_callees_ADDRESS_ONLY_not_body_C_SDK_types_callbacks_or_ABI_certification": true,
+        "fresh_canonicalMaster20_Unpause20_fullhashes_and_real_boot_GP_BSS": true,
+        "authored_nullary_callee_and_void_wrapper_views_not_original_SDK_prototypes_returns_status_or_ABI": true,
+        "preserve_two_observed_calls_in_order_no_argument_setup_guard_or_data_emission": true,
+        "all275_prior_names_and_intervals_excluded_before_compiler": true,
+        "whole40_all10_reachable_RA24_SP28_JR32_NOP36_no_alignment": true,
+        "SDK112_canonicalMaster20_Unpause20_boot_data_extra_C_or_byte_credit_zero": true,
+        "first_ordinary_private_and_identical_public_existing_PSX40_ALL7_EXACT": true,
+        "existing_PSX_G8_default_G0_no_root_GP_new_flags_qualifiers_barriers_or_forcing": true,
+        "no_canonical_unpause_barrier_or_private_SDK_math_scalar_frame_GPU_body_import_or_retry": true
+      },
+      "behavior_notes": "Twoobservedcallsordered:nativeSDKUnprepare112thenexistingcanonicalUnpause20/noargsetup/guard/dataemit. AuthorednullarySDKcallview+voidwrapperAPI/notoriginalSDKprototype/formalreturnstatus/units/runtimeguarantee/callbackABI.BEFOREfirstCfull40+independentnativeSDK112 uniqueALL7/BOTHMAPsEXEs/current275intervals/canonicalMaster20-Unpause20FULLhashes+bootGPBSS. SDK1123GPloads1GPstore1realLUI-SWpair4genuineJALonlyvary/allotherwordsfixed/min4fullwordrolesnotbooltypeownerstatusABI. Internal4SDKcalleesADDRESSONLY/nobodyCtypecallbackABI/no privatebodyreadretry/canonicalbarrierimport. FIRSTordinaryprivate+identicalpublicPSX40ALL7exact/EXISTINGG8-G0/no rootGP/variants/flags/qualifiers/barriers/forcing. Closed40/all10reachable/RA24SP28JR32NOP36/noalignment. SDK112/canonical20s/boot/data0extraC/all275oldpreserved."
+    },
+    {
       "name": "SysSoundGetMasterVolume",
       "address": "0x8008F4F4",
       "size": 20,

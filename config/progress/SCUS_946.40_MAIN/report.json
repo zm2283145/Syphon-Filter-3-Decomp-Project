@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.684303,
+    "fuzzy_match_percent": 2.6881888,
     "total_code": "1029392",
-    "matched_code": "27632",
-    "matched_code_percent": 2.684303,
+    "matched_code": "27672",
+    "matched_code_percent": 2.6881886,
     "matched_data_percent": 100.0,
     "total_functions": 1967,
-    "matched_functions": 274,
-    "matched_functions_percent": 13.929842,
+    "matched_functions": 275,
+    "matched_functions_percent": 13.98068,
     "complete_data_percent": 100.0,
-    "total_units": 415
+    "total_units": 416
   },
   "units": [
     {
@@ -14411,81 +14411,111 @@
       }
     },
     {
-      "name": "core/unrecovered_8008F508",
+      "name": "core/SysFlushXA",
       "measures": {
-        "total_code": "2848",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "40",
+        "matched_code": "40",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 10,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "2848",
+          "size": "40",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_8008F508",
+          "name": "SysFlushXA",
           "size": "40",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/sound_xa_flush.c"
+      }
+    },
+    {
+      "name": "core/unrecovered_8008F530",
+      "measures": {
+        "total_code": "2808",
+        "matched_data_percent": 100.0,
+        "total_functions": 9,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "2808",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_8008F530",
           "size": "220",
           "metadata": {},
-          "address": "40"
+          "address": "0"
         },
         {
           "name": "sub_8008F60C",
           "size": "1100",
           "metadata": {},
-          "address": "260"
+          "address": "220"
         },
         {
           "name": "sub_8008FA58",
           "size": "640",
           "metadata": {},
-          "address": "1360"
+          "address": "1320"
         },
         {
           "name": "sub_8008FCD8",
           "size": "228",
           "metadata": {},
-          "address": "2000"
+          "address": "1960"
         },
         {
           "name": "sub_8008FDBC",
           "size": "220",
           "metadata": {},
-          "address": "2228"
+          "address": "2188"
         },
         {
           "name": "sub_8008FE98",
           "size": "192",
           "metadata": {},
-          "address": "2448"
+          "address": "2408"
         },
         {
           "name": "sub_8008FF58",
           "size": "44",
           "metadata": {},
-          "address": "2640"
+          "address": "2600"
         },
         {
           "name": "sub_8008FF84",
           "size": "64",
           "metadata": {},
-          "address": "2684"
+          "address": "2644"
         },
         {
           "name": "sub_8008FFC4",
           "size": "100",
           "metadata": {},
-          "address": "2748"
+          "address": "2708"
         }
       ],
       "metadata": {
