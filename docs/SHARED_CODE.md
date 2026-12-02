@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **294 exact C functions, 28,696 code bytes**:
-27 source adaptations from SF1, 165 from SF2, and 102 independently reconstructed
+The SF3 retail build now has **296 exact C functions, 28,788 code bytes**:
+27 source adaptations from SF1, 165 from SF2, and 104 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -1760,8 +1760,10 @@ the SF3 code returns the matching node address.
 | `SysXAGetQuipID` | `0x800891DC` | `0x80090048` | 16 |
 | `EGSDisplayTextOverMovies` | `0x80017860` | `0x80017D1C` | 44 |
 | `TextSetStringSpeed` | `0x800A204C` | `0x800A9EBC` | 60 |
-| **SF3 map-guided/native subtotal** | | | **6,480** |
-| **Grand total** | | | **28,696** |
+| `GSActivateGameObject` | `0x8009E0F0` | `0x800A5CC8` | 36 |
+| `GSDeactivateGameObject` | `0x8009E114` | `0x800A5CEC` | 56 |
+| **SF3 map-guided/native subtotal** | | | **6,572** |
+| **Grand total** | | | **28,788** |
 
 The newly reconstructed `TextSetStringSpeed` calls the independently bounded
 64-byte `iGetString` entry, returns zero when that entry yields no string,
@@ -1771,6 +1773,15 @@ exactly in both named SF2 prototypes and all five SF3 executables. Only the
 genuine JAL target differs across those bodies. The getter is an address and
 native-body reference here, with no added C credit. The ticket and string
 views describe observed accesses, not recovered original types or ABI.
+
+`GSActivateGameObject` and `GSDeactivateGameObject` are adjacent complete
+map-named functions in both SF2 prototypes. Each occurs uniquely in all five
+SF3 main executables. Their only cross-build instruction difference is the
+genuine `SHReq` call target. One unchanged, independently authored C module
+reproduces both complete functions at all seven addresses with the pinned CDK
+compiler, adding 92 main-code bytes. The minimum input view reads a signed
+halfword at offset 2; deactivation also checks bit 0 of byte 39. It does not
+recover the original structure, formal return type, or `SHReq` C body.
 
 The **own reconstructed** `EGSDisplayTextOverMovies`44 sets bit4 of
 halfword6 when the incoming second word's low byte is nonzero, and clears
@@ -2753,7 +2764,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 294 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 296 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -2788,7 +2799,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 28,696 exact bytes, 28,644 lie in the main code scope
+module ownership. Of the 28,788 exact bytes, 28,736 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

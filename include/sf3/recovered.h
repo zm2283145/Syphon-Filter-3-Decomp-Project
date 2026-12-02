@@ -886,5 +886,7 @@ void DecDCTout(void);
 void DecDCToutCallback(uint32_t value);
 int32_t MovieClose(void);
 void MenuSetPendingStateIfActive(void);
+void GSActivateGameObject(const uint8_t *object);
+void GSDeactivateGameObject(const uint8_t *object);
 
 #endif
