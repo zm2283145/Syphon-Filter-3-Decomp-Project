@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **281 exact C functions, 27,892 code bytes**:
-27 source adaptations from SF1, 163 from SF2, and 91 independently reconstructed
+The SF3 retail build now has **282 exact C functions, 27,924 code bytes**:
+27 source adaptations from SF1, 163 from SF2, and 92 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -1724,8 +1724,28 @@ the SF3 code returns the matching node address.
 | `SysSoundSetReverbDepth` | `0x80089AB4` | `0x80090B7C` | 56 |
 | `SysSoundSetShootingExciteLevel` | `0x80089F5C` | `0x8009107C` | 52 |
 | `DamageInit` | `0x800851EC` | `0x8008B8F4` | 28 |
-| **SF3 map-guided/native subtotal** | | | **5,972** |
-| **Grand total** | | | **27,892** |
+| `LevelTimerSetParameterAndDeath` | `0x8002DA04` | `0x8002E7C4` | 32 |
+| **SF3 map-guided/native subtotal** | | | **6,004** |
+| **Grand total** | | | **27,924** |
+
+The **own reconstructed** `LevelTimerSetParameterAndDeath`32 loads an
+address word at retail `0x80122414`, stores the low byte of full incoming
+A0 at loaded address+45, reloads the same address word, then stores the
+low byte of full A1 at address+18. Existing `SfAddress`/byte views and
+the fullword arguments/void interface are authored, not original global
+or pointee types, allocation, bounds, nullability guarantees, ownership,
+field meanings, prior contents, units, status or ABI.
+
+Before C, the complete32 was independently unique in all seven inputs.
+Both original maps/extents and executable hashes, current281 intervals
+and private holds, and real startup GP were checked. Only two genuine
+repeated LUI/LW address pairs vary; all other words, including offsets45/18,
+remain fixed. First ordinary private and identical public whole32 match
+all seven using existing default CDK/G8-G0/native-LUI settings, with no GP
+reference, new types, flags, qualifiers, barriers, variants, forcing or
+tool change. The reload is preserved without caching or `volatile`.
+Only eight reachable instructions, including JR24/SB-delay28, count;
+the original neighbor140, boot, data and alignment receive no extra credit.
 
 The **own reconstructed** `DamageInit`28 clears both existing callback
 words, then stores byte zero at retail `0x8012263E` and byte16 at
@@ -2464,7 +2484,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 281 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 282 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -2499,7 +2519,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 27,892 exact bytes, 27,840 lie in the main code scope
+module ownership. Of the 27,924 exact bytes, 27,872 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

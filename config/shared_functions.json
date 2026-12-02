@@ -52,6 +52,165 @@
   },
   "functions": [
     {
+      "name": "LevelTimerSetParameterAndDeath",
+      "address": "0x8002E7C4",
+      "size": 32,
+      "source_path": "src/recovered/level_timer_parameter.c",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "sf3_level_timer_target_word": "0x80122414"
+      },
+      "target_sha256": "37a4019574a3ec8eed10b3fa9dfb10a381318cdf80c2c86dceaa8394a2db3443",
+      "source_project": "sf3_reconstruction_from_sf2_map",
+      "regional_linker_symbols": {
+        "august": {
+          "sf3_level_timer_target_word": "0x801245A8"
+        },
+        "october": {
+          "sf3_level_timer_target_word": "0x8012253C"
+        },
+        "demo_ntsc": {
+          "sf3_level_timer_target_word": "0x80122F24"
+        },
+        "demo_pal_s": {
+          "sf3_level_timer_target_word": "0x80120D7C"
+        }
+      },
+      "prototype_c_verified": true,
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "sf3_august_address": "0x8002F558",
+      "sf3_august_sha256": "ff22de0109df1e4f4ba506394456423d6910723f0e168808bb2abf01f3d25dc6",
+      "sf3_october_address": "0x8002E894",
+      "sf3_october_sha256": "6d3b4d13d7eace40017d984ff55ba771d950521d84206f514deb165a15aa8bc0",
+      "sf3_demo_ntsc_address": "0x8002EE4C",
+      "sf3_demo_ntsc_sha256": "8fa79eda6efa3b6b47a6f8a1f64dd0593e58d867f715a5919a39bb9e7077e02e",
+      "sf3_demo_pal_s_address": "0x8002E250",
+      "sf3_demo_pal_s_sha256": "8500454dbf4680bfa5527394fb1895d3d12bd435b9027604e4840de638ada5a3",
+      "sf2_prototype_address": "0x8002DA04",
+      "sf2_prototype_size": 32,
+      "sf2_prototype_sha256": "a617523a77bf7b7bc26da9f57680acbeea06e63e426639ab259f4ac1795a936d",
+      "sf2_january_prototype_address": "0x8002DF6C",
+      "sf2_january_prototype_size": 32,
+      "sf2_january_prototype_sha256": "7bda14f546f1ec21754b4f76b839d02a9fa007f82df2869417caedcb74c75062",
+      "source_provenance": "OWN complete LevelTimerSetParameterAndDeath32 reconstructed from native bytes, not peer C. BEFORE first C: full32 independently unique in ALL5 SF3 and BOTH named originals; BOTH MAP32 and full EXE/MAP hashes, all281 canonical names/intervals, prior native-JSON/private held intervals and real bootGP/BSS checked. Only two genuine repeated LUI-LW address pairs vary; all other words including NOP8, SB offsets45/18 and JR24/SB-delay28 fixed. Both pairs co-bind one aligned minimum4 loaded address word, retail80122414. Observed low8 FULL A0 store at loaded address+45, reload same full address word, then low8 FULL A1 store at address+18. Existing SfAddress and uint8_t address views, fullword incoming arguments and void root are authored, NOT original pointer/global/pointee type, allocation, bounds, nullability guarantee, ownership, prior contents, domain meaning, units, status, formal returns or ABI. Reload between byte stores preserved; no caching/restrict/volatile/type container. FIRST proper ordinary private whole32 ALL7 EXACT 9.72020439998596s; identical FIRST public ALL7 EXACT 10.383331699995324s. Existing default CDK/G8-G0 nativeLUI, noGP root, no variants/new types/flags/qualifiers/barriers/constraints/forcing/tool changes. Only eight reachable instructions including JR24/SB-delay28 count. Neighbor140/boot/data/alignment0 extra C. All281 old rows/C/APIs unchanged; private SRAMSearch56/SRAMInit76/SDKpause112 and other SDK/math/frame/GPU holds unretried.",
+      "entry_evidence": {
+        "OWN_complete32_native_reconstruction_no_peer_C_import": true,
+        "whole32_independently_unique_ALL7_before_C_BOTHMAP32_EXE_MAP_SHAs": true,
+        "all281_canonical_and_prior_native_JSON_private_intervals_gated_before_C": true,
+        "references": {
+          "retail": {
+            "whole32_independently_unique_ALL7_before_C": true,
+            "only_two_genuine_repeated_LUI_LW_address_pairs_vary_all_other_words_fixed": true,
+            "repeated_pair_cobinds_one_aligned_min4_loaded_address_word": true,
+            "lowbyte_A0_store45_then_reload_address_word_then_lowbyte_A1_store18": true,
+            "no_pointee_allocation_globaltype_bounds_meaning_initialvalue_or_ABI_claim": true,
+            "all281_canonical_and_prior_native_JSON_intervals_checked": true,
+            "prior_native_JSON_retail_rows": 105,
+            "real_gp": "0x80121938",
+            "boot136_sha256": "46f444229714b3962edd0c38d53f22f8c5c31187829ed351d7f32c66182133e3",
+            "whole32_eight_reachable_instructions_JR24_SB_A1_18_delay28_no_alignment": true,
+            "neighbor140_and_boot_data_no_extra_C_credit": true,
+            "no_private_hold_body_read_import_or_retry": true
+          },
+          "august": {
+            "whole32_independently_unique_ALL7_before_C": true,
+            "only_two_genuine_repeated_LUI_LW_address_pairs_vary_all_other_words_fixed": true,
+            "repeated_pair_cobinds_one_aligned_min4_loaded_address_word": true,
+            "lowbyte_A0_store45_then_reload_address_word_then_lowbyte_A1_store18": true,
+            "no_pointee_allocation_globaltype_bounds_meaning_initialvalue_or_ABI_claim": true,
+            "all281_canonical_and_prior_native_JSON_intervals_checked": true,
+            "prior_native_JSON_retail_rows": 105,
+            "real_gp": "0x80123A80",
+            "boot136_sha256": "8bc11c0bce6d02b5cba9fbd498d561ced30e98d8b1039fc439fed31142cf81fa",
+            "whole32_eight_reachable_instructions_JR24_SB_A1_18_delay28_no_alignment": true,
+            "neighbor140_and_boot_data_no_extra_C_credit": true,
+            "no_private_hold_body_read_import_or_retry": true
+          },
+          "october": {
+            "whole32_independently_unique_ALL7_before_C": true,
+            "only_two_genuine_repeated_LUI_LW_address_pairs_vary_all_other_words_fixed": true,
+            "repeated_pair_cobinds_one_aligned_min4_loaded_address_word": true,
+            "lowbyte_A0_store45_then_reload_address_word_then_lowbyte_A1_store18": true,
+            "no_pointee_allocation_globaltype_bounds_meaning_initialvalue_or_ABI_claim": true,
+            "all281_canonical_and_prior_native_JSON_intervals_checked": true,
+            "prior_native_JSON_retail_rows": 105,
+            "real_gp": "0x80121A58",
+            "boot136_sha256": "0ddd7e5ab17607f7ffefe762da8de83f907f05dde1897529e1e7841764d096a7",
+            "whole32_eight_reachable_instructions_JR24_SB_A1_18_delay28_no_alignment": true,
+            "neighbor140_and_boot_data_no_extra_C_credit": true,
+            "no_private_hold_body_read_import_or_retry": true
+          },
+          "demo_ntsc": {
+            "whole32_independently_unique_ALL7_before_C": true,
+            "only_two_genuine_repeated_LUI_LW_address_pairs_vary_all_other_words_fixed": true,
+            "repeated_pair_cobinds_one_aligned_min4_loaded_address_word": true,
+            "lowbyte_A0_store45_then_reload_address_word_then_lowbyte_A1_store18": true,
+            "no_pointee_allocation_globaltype_bounds_meaning_initialvalue_or_ABI_claim": true,
+            "all281_canonical_and_prior_native_JSON_intervals_checked": true,
+            "prior_native_JSON_retail_rows": 105,
+            "real_gp": "0x801223F0",
+            "boot136_sha256": "97c9e5968228c456e76a2552c5dd118e6754f9f476b0bce6f61bae03bfade0bd",
+            "whole32_eight_reachable_instructions_JR24_SB_A1_18_delay28_no_alignment": true,
+            "neighbor140_and_boot_data_no_extra_C_credit": true,
+            "no_private_hold_body_read_import_or_retry": true
+          },
+          "demo_pal_s": {
+            "whole32_independently_unique_ALL7_before_C": true,
+            "only_two_genuine_repeated_LUI_LW_address_pairs_vary_all_other_words_fixed": true,
+            "repeated_pair_cobinds_one_aligned_min4_loaded_address_word": true,
+            "lowbyte_A0_store45_then_reload_address_word_then_lowbyte_A1_store18": true,
+            "no_pointee_allocation_globaltype_bounds_meaning_initialvalue_or_ABI_claim": true,
+            "all281_canonical_and_prior_native_JSON_intervals_checked": true,
+            "prior_native_JSON_retail_rows": 105,
+            "real_gp": "0x801202A0",
+            "boot136_sha256": "4e33ad439aff1a1aaf94a5a178bc072850ec024942c38506eab9e9c9ffbf3433",
+            "whole32_eight_reachable_instructions_JR24_SB_A1_18_delay28_no_alignment": true,
+            "neighbor140_and_boot_data_no_extra_C_credit": true,
+            "no_private_hold_body_read_import_or_retry": true
+          },
+          "disc4": {
+            "whole32_independently_unique_ALL7_before_C": true,
+            "only_two_genuine_repeated_LUI_LW_address_pairs_vary_all_other_words_fixed": true,
+            "repeated_pair_cobinds_one_aligned_min4_loaded_address_word": true,
+            "lowbyte_A0_store45_then_reload_address_word_then_lowbyte_A1_store18": true,
+            "no_pointee_allocation_globaltype_bounds_meaning_initialvalue_or_ABI_claim": true,
+            "all281_canonical_and_prior_native_JSON_intervals_checked": true,
+            "prior_native_JSON_retail_rows": 105,
+            "real_gp": "0x80117F74",
+            "boot136_sha256": "a7370364746184f47cfdef1d98f6500cac81e9b643d1929b3862c5bbc5af93e0",
+            "whole32_eight_reachable_instructions_JR24_SB_A1_18_delay28_no_alignment": true,
+            "neighbor140_and_boot_data_no_extra_C_credit": true,
+            "no_private_hold_body_read_import_or_retry": true
+          },
+          "january": {
+            "whole32_independently_unique_ALL7_before_C": true,
+            "only_two_genuine_repeated_LUI_LW_address_pairs_vary_all_other_words_fixed": true,
+            "repeated_pair_cobinds_one_aligned_min4_loaded_address_word": true,
+            "lowbyte_A0_store45_then_reload_address_word_then_lowbyte_A1_store18": true,
+            "no_pointee_allocation_globaltype_bounds_meaning_initialvalue_or_ABI_claim": true,
+            "all281_canonical_and_prior_native_JSON_intervals_checked": true,
+            "prior_native_JSON_retail_rows": 105,
+            "real_gp": "0x8011CACC",
+            "boot136_sha256": "60e637d24bf0dfd0c3b6a4352cfbb4d028cc0118562de8264c3136c15d4af7dc",
+            "whole32_eight_reachable_instructions_JR24_SB_A1_18_delay28_no_alignment": true,
+            "neighbor140_and_boot_data_no_extra_C_credit": true,
+            "no_private_hold_body_read_import_or_retry": true
+          }
+        },
+        "only_two_genuine_repeated_LUI_LW_pairs_vary_all_other_words_fixed": true,
+        "one_aligned_min4_loaded_address_word_then_lowbyte_A0_offset45_reload_lowbyte_A1_offset18": true,
+        "authored_SfAddress_uint8_fullword_arguments_void_views_not_original_types_or_ABI": true,
+        "no_cache_restrict_volatile_struct_arraycontainer_bounds_or_nullability_claim": true,
+        "first_ordinary_private_and_identical_public_CDK32_ALL7_EXACT": true,
+        "existing_CDK_G8_G0_nativeLUI_noGP_no_flags_variants_newtypes_barriers_forcing_or_toolchange": true,
+        "whole32_eight_reachable_JR24_SB_A1_offset18_delay28_no_alignment": true,
+        "neighbor140_boot_data_extra_C_credit_zero": true,
+        "no_private_hold_body_read_import_or_retry": true
+      },
+      "behavior_notes": "Own native32: read minimum4 address word, store low8 fullA0 at+45, RELOAD same word, store low8 fullA1 at+18. Authored SfAddress/uint8/fullword arguments/void views, not original pointer/pointee/global types, bounds, allocation, nullability, owner, domain, initial contents, units, status or ABI. Full32 uniqueALL7/BOTHMAP32/EXE-MAPSHAs/current281/private intervals/realGP beforeC. First private+identical public whole32ALL7exact/defaultCDK-G8-G0/nativeLUI/noGP/no variants/types/flags/barriers/forcing/toolchange. Eight reachable/JR24SB-delay28; neighbor140/boot/data/alignment0 extra C."
+    },
+    {
       "name": "DamageInit",
       "address": "0x8008B8F4",
       "size": 28,
