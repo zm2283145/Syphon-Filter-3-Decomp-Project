@@ -306,6 +306,8 @@ int32_t SysSoundGetMasterVolume(uint32_t index);
 extern int8_t sf3_master_volume_bytes[];
 void SysFlushXA(void);
 void sf3_unprepare_xa_call_view(void);
+void SysSoundSetReverbDepth(uint32_t depth, uint32_t value);
+void sf3_auto_reverb_call_view(int32_t first, int32_t second, uint32_t third);
 extern uint32_t sf3_sound_transferring;
 extern SfAddress sf3_sound_transfer_callback;
 extern SfAddress sf3_sound_bank_head;
