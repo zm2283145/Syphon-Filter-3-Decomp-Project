@@ -1,0 +1,126 @@
+{
+  "version": "SCUS_946.40_OVERLAY_ROUND3",
+  "scope": "File-offset TITLE/TITLE2 overlay code; embedded TITLE address is a build link anchor, not a runtime load address",
+  "compiler": "gcc-2.7.2-psx",
+  "compiler_flags": [
+    "-quiet",
+    "-O2",
+    "-G8",
+    "-mips1",
+    "-mcpu=3000",
+    "-msoft-float"
+  ],
+  "assembler_version": "2.77",
+  "function": {
+    "name": "iLeaveLevel",
+    "source_path": "src/recovered/title_leave_level.c",
+    "size": 36,
+    "sf2_dec1999_map_address": "0x801556B0",
+    "sf2_jan2000_map_address": "0x80153C2C",
+    "sf2_retail_title_file_offset": "0x6FF4"
+  },
+  "profiles": [
+    {
+      "build": "retail",
+      "executable": "SCUS_946.40",
+      "embedded_title_address": "0x801D8D38",
+      "interface_force_off": "0x80058EE4",
+      "placements": [
+        {
+          "file": "BIN/TITLE.OVL",
+          "file_offset": "0x55F0",
+          "file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+          "body_sha256": "5a7dcf50fb9a57f38a9cda947b90a6a41ef11ec2e454a196d5eb0561b1ff30de",
+          "report_unit": "TITLE.OVL:iLeaveLevel"
+        },
+        {
+          "file": "BIN/TITLE2.OVL",
+          "file_offset": "0x7F20",
+          "file_sha256": "e26d0786c2f67950faf0de9055738e155776e2f03697b958023974ac230d0efe",
+          "body_sha256": "5a7dcf50fb9a57f38a9cda947b90a6a41ef11ec2e454a196d5eb0561b1ff30de",
+          "report_unit": "TITLE2.OVL:iLeaveLevel"
+        }
+      ]
+    },
+    {
+      "build": "august",
+      "executable": "SCES_036.97",
+      "embedded_title_address": "0x801DC3D4",
+      "interface_force_off": "0x8005A224",
+      "placements": [
+        {
+          "file": "BIN/TITLE.OVL",
+          "file_offset": "0x56B8",
+          "file_sha256": "0930050ea0c5654953a534a9c0288385df827d7c6d5c44e0f03275ec0854e5f3",
+          "body_sha256": "dbe545ed92bf660c85746752ee043e3a1369e3ad32e713ffc99f0b5f42b14dcb"
+        },
+        {
+          "file": "BIN/TITLE2.OVL",
+          "file_offset": "0x7FF8",
+          "file_sha256": "54039fe78383e11e518553fc1e19f1bef6ec29176acc92e33b7c30f90f24b03f",
+          "body_sha256": "dbe545ed92bf660c85746752ee043e3a1369e3ad32e713ffc99f0b5f42b14dcb"
+        }
+      ]
+    },
+    {
+      "build": "october",
+      "executable": "SCES_036.97",
+      "embedded_title_address": "0x801D8E40",
+      "interface_force_off": "0x80058FB4",
+      "placements": [
+        {
+          "file": "BIN/TITLE.OVL",
+          "file_offset": "0x55F0",
+          "file_sha256": "5a3e6695adbe5a0c360563da5d6a34537b32d163e22b9309ecc8b664d294db48",
+          "body_sha256": "91b58804ed046c5bdee74e66c77b44628d5e870ce56a1a6b71740b7936697bbd"
+        },
+        {
+          "file": "BIN/TITLE2.OVL",
+          "file_offset": "0x7F00",
+          "file_sha256": "ccbbba17f4092f550720be1c5440c89e7c792a4881061d2fb0ca72f8abded657",
+          "body_sha256": "91b58804ed046c5bdee74e66c77b44628d5e870ce56a1a6b71740b7936697bbd"
+        }
+      ]
+    },
+    {
+      "build": "demo_ntsc",
+      "executable": "SCUS_946.61",
+      "embedded_title_address": "0x801D0F5C",
+      "interface_force_off": "0x80059920",
+      "placements": [
+        {
+          "file": "BIN/TITLE.OVL",
+          "file_offset": "0x2474",
+          "file_sha256": "ede15cf7bafe1c66f64fe4fac4c8fe7401d61b4521d397727cfa416ab36b2e8d",
+          "body_sha256": "e2151d71f68335024fff37094c8fc6ddf7ddad873a39c8f2003db44e297d04ee"
+        },
+        {
+          "file": "BIN/TITLE2.OVL",
+          "file_offset": "0x4ED8",
+          "file_sha256": "0bb8d96b60a13f4a29fff4f240a7ea9fc28f1bda56b5d975480b6b93e488dcb6",
+          "body_sha256": "e2151d71f68335024fff37094c8fc6ddf7ddad873a39c8f2003db44e297d04ee"
+        }
+      ]
+    },
+    {
+      "build": "demo_pal_s",
+      "executable": "SCED_037.80",
+      "embedded_title_address": "0x801CE26C",
+      "interface_force_off": "0x80058764",
+      "placements": [
+        {
+          "file": "BIN/TITLE.OVL",
+          "file_offset": "0x23E0",
+          "file_sha256": "096c323bc31b655529e0b42e9b92a7bb331ff454da3d1588a82e6051b0178af6",
+          "body_sha256": "747a85f533e2a798ba53ceadc5b39fa799f47471911312fe991a390ee54bbc27"
+        },
+        {
+          "file": "BIN/TITLE2.OVL",
+          "file_offset": "0x4E44",
+          "file_sha256": "71ad07bb906ef4b238a45090d7b6a397ce309d9094613bc5ca3b87c3b9b45a0a",
+          "body_sha256": "747a85f533e2a798ba53ceadc5b39fa799f47471911312fe991a390ee54bbc27"
+        }
+      ]
+    }
+  ]
+}

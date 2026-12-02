@@ -71,6 +71,23 @@ in `MENU.OVL`. The file-offset evidence, exact C builds, and peer name
 provenance are pinned in `config/overlay_retail_round2.json` and
 `config/overlay_menu_pending.json`.
 
+`iLeaveLevel` adds another 36-byte source match at retail `TITLE.OVL`
+`0x55F0` and `TITLE2.OVL` `0x7F20` (72 file bytes). Both SF2 prototype maps
+name and bound this entire routine, and the December 1999 native body differs
+from SF3 retail only in the call field to `InterfaceForceOff`. Its authored C
+calls `InterfaceForceOff(0, 0)`; the existing pinned PSX compiler reproduces
+the complete routine in all five SF3 builds when linked to each build's
+independently known callee. The full body occurs once in each corresponding
+TITLE file per build. `config/overlay_retail_round3.json` pins all ten
+file/offset/hash placements and distinct retail report units. Reproduce with:
+
+```sh
+python tools/match_retail_overlays_round3.py --analysis-root analysis
+```
+
+The retail TITLE byte-identical file copies inside the main executable are
+only link anchors for this check; runtime loading remains unproven.
+
 Verify against a locally supplied retail extraction:
 
 ```sh
