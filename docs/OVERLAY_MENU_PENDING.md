@@ -30,9 +30,23 @@ The SF2 labels are provisional offset-based names, not proven original SF3
 symbols. The three source files preserve the SF2 natural algorithms while
 using actual SF3 retail bindings. `MenuFunction_01D20` uses the project's
 pinned PSX compiler profile; the other three MENU functions use pinned CDK.
-All four complete MENU functions total **192 exact C bytes**. Physical retail
+All four complete MENU functions total 192 exact C bytes. Physical retail
 verification checks each function occurs exactly once among the six overlay
 files; no code is credited to their callees.
+
+The newer SF2 retail overlay source supplied three more complete SF3 retail
+MENU matches. Their source algorithms are retained with independently decoded
+SF3 data and call addresses:
+
+| SF2 provisional label | SF3 retail `MENU.OVL` offset | Exact C bytes | Compiler profile |
+| --- | ---: | ---: | --- |
+| `MenuFunction_01634` | `0x1890` | 48 | pinned PSX |
+| `MenuFunction_01494` | `0x16F0` | 64 | pinned PSX |
+| `MenuFunction_021D4` | `0x23F8` | 64 | pinned CDK |
+
+All seven complete retail MENU functions now total **368 exact C bytes**.
+The three new bodies are each unique among the six retail overlays; no SF2
+prototype or demo file receives ByteMatch credit.
 
 ```powershell
 python tools/match_menu_pending.py --verify --analysis-root D:\Claude\SF3\analysis
