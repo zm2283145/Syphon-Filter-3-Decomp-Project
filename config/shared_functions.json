@@ -52,6 +52,193 @@
   },
   "functions": [
     {
+      "name": "EGSHAnimationInit",
+      "address": "0x80016174",
+      "size": 36,
+      "source_path": "src/recovered/hanimation_init.c",
+      "assembler_flags": [],
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "sf3_hanimation_records": "0x80122908"
+      },
+      "target_sha256": "85af1c0cf741fa837fd51b0127f9a072f5ea664e90e0130933653155d5f476e0",
+      "source_project": "sf3_reconstruction_from_sf2_map",
+      "regional_linker_symbols": {
+        "august": {
+          "sf3_hanimation_records": "0x80124A9C"
+        },
+        "october": {
+          "sf3_hanimation_records": "0x80122A30"
+        },
+        "demo_ntsc": {
+          "sf3_hanimation_records": "0x80123418"
+        },
+        "demo_pal_s": {
+          "sf3_hanimation_records": "0x80121270"
+        }
+      },
+      "prototype_c_verified": true,
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "sf3_august_address": "0x8001637C",
+      "sf3_august_sha256": "f23ceabb6331ecc70997c428ed674cca2f8fcd84eb953c3afe813fd2cb389474",
+      "sf3_october_address": "0x800161AC",
+      "sf3_october_sha256": "729e610f9f9ac8cd510e0d641cfa69d0117fd8babeb4e25a6bd4dd59bf5c283a",
+      "sf3_demo_ntsc_address": "0x80016324",
+      "sf3_demo_ntsc_sha256": "fe41644fa8bee129b2efac2edf387b98ec9c41241fbc7931ba3f9b3757a5ae19",
+      "sf3_demo_pal_s_address": "0x800161AC",
+      "sf3_demo_pal_s_sha256": "fb89d597f203345cea3966bb2e05fc112f05b64280957ff3540d0bcad74b6ed1",
+      "sf2_prototype_address": "0x80015CB4",
+      "sf2_prototype_size": 36,
+      "sf2_prototype_sha256": "15621f7b60188aeaedb8ca332a2a9ea6b1729e1da2e74791ac626363df502a21",
+      "sf2_january_prototype_address": "0x80015C84",
+      "sf2_january_prototype_size": 36,
+      "sf2_january_prototype_sha256": "cc77de9f06941616b4a3f45c4653337c9f86858838bf32e4beaa9c63644fb7fc",
+      "source_provenance": "OWN EGSHAnimationInit36 reconstructed from complete native code, not peer C or any held source. BEFORE C: complete36 AND canonicalTerrain28+root36 context64 fresh independently unique ALL5 actual SF3 and BOTH originals; BOTHMAP28/36/full EXE-MAP SHAs/current289 canonical intervals, 1291 recursive native JSON files/122 retail interval records/real boot GP/BSS checked. CanonicalTerrain28 complete hashes AND actual addresses freshly verified ALL7. Only genuine terrainGP and root dynamic indexed LUI4/SW12 address fields vary; literal2236/stride172/ADDU/BGEZ20to4/registers/delay slots fixed. Root makes fourteen aligned word-zero stores from base+2236 down to base+0 step172, and no other stores or root calls/GP/input uses. Authored incomplete opaque byte-array view only minimum2240 observed access span; BOTHMAPgHAnimationArray labels only, not original record layout/type, complete allocation, array capacity, owner, initial contents, formalreturn/prototype/ABI or runtime initialization guarantee. Actual dynamic indexed LUI/ADDU/SW instructions independently justify array view, NOT scalar mixedGP/size/type/qualifier workaround. FIRST ordinary private CDK 6.153619099990465s whole36 NONMATCH firstretail only: hoisted base/address and different registers, not compiledALL7. ONE unchanged-source existing PSX FIRST private 7.676906100008637s and identical FIRST public 10.01386169999023s whole36 ALL7 EXACT. Existing PSX/G8/default-G0/noGP/no source variants/newflags/types/qualifiers/barriers/asm/constraints/forcing/tool changes. All nine reachable instructions/JR28/NOP32 count; no alignment. Terrain28/boot/data/14clearedwords/referenceFindFreeHAnimation72 add0extraC. All289 old rows/C/APIs preserved. All private AnimGetFrame32/SectorLight44/lock48/StopMIDI48/transfer48/freeEvent76/eventInit68/objectives68/SRAM56-76/pause112/HogByName and mixedGP objective52/otherdelayed72/Flash24 holds untouched/unread/unretried. No peer public/private body import or duplicate credit.",
+      "entry_evidence": {
+        "OWN_complete36_native_reconstruction_no_peer_or_held_source_import": true,
+        "whole36_and_full64_unique_ALL7_BOTHMAP28_36_full_EXE_MAP_SHAs_before_C": true,
+        "references": {
+          "retail": {
+            "complete36_and64_unique_ALL7_BOTHMAP28_36_full_EXE_MAP_SHAs_before_C": true,
+            "canonicalTerrain28_fresh_full_hash_and_address_checked": true,
+            "only_real_terrain_GP_and_dynamic_indexed_root_LUI_SW_address_fields_vary": true,
+            "literal2236_stride172_BGEZ20_to4_ADDU_registers_all_delays_fixed": true,
+            "real_boot_GP": "0x80121938",
+            "boot136_sha256": "46f444229714b3962edd0c38d53f22f8c5c31187829ed351d7f32c66182133e3",
+            "minimum2240_byte_indexed_view_14_word_stores_offsets2236_down_to0_step172_no_other_bytes_written": true,
+            "original_MAP_labels_only": [],
+            "genuine_dynamic_indexing_no_mixedGP_scalar_array_workaround": true,
+            "authored_opaque_byte_array_view_not_original_record_type_capacity_owner_initialcontents_prototype_ABI_or_runtime_guarantee": true,
+            "no_calls_GP_access_or_input_uses_in_root": true,
+            "canonicalTerrain28_boot_data_alignment_no_extra_C_credit": true,
+            "all289_canonical_and_prior_native_intervals_checked": true,
+            "no_peer_or_held_source_read_retry": true
+          },
+          "august": {
+            "complete36_and64_unique_ALL7_BOTHMAP28_36_full_EXE_MAP_SHAs_before_C": true,
+            "canonicalTerrain28_fresh_full_hash_and_address_checked": true,
+            "only_real_terrain_GP_and_dynamic_indexed_root_LUI_SW_address_fields_vary": true,
+            "literal2236_stride172_BGEZ20_to4_ADDU_registers_all_delays_fixed": true,
+            "real_boot_GP": "0x80123A80",
+            "boot136_sha256": "8bc11c0bce6d02b5cba9fbd498d561ced30e98d8b1039fc439fed31142cf81fa",
+            "minimum2240_byte_indexed_view_14_word_stores_offsets2236_down_to0_step172_no_other_bytes_written": true,
+            "original_MAP_labels_only": [],
+            "genuine_dynamic_indexing_no_mixedGP_scalar_array_workaround": true,
+            "authored_opaque_byte_array_view_not_original_record_type_capacity_owner_initialcontents_prototype_ABI_or_runtime_guarantee": true,
+            "no_calls_GP_access_or_input_uses_in_root": true,
+            "canonicalTerrain28_boot_data_alignment_no_extra_C_credit": true,
+            "all289_canonical_and_prior_native_intervals_checked": true,
+            "no_peer_or_held_source_read_retry": true
+          },
+          "october": {
+            "complete36_and64_unique_ALL7_BOTHMAP28_36_full_EXE_MAP_SHAs_before_C": true,
+            "canonicalTerrain28_fresh_full_hash_and_address_checked": true,
+            "only_real_terrain_GP_and_dynamic_indexed_root_LUI_SW_address_fields_vary": true,
+            "literal2236_stride172_BGEZ20_to4_ADDU_registers_all_delays_fixed": true,
+            "real_boot_GP": "0x80121A58",
+            "boot136_sha256": "0ddd7e5ab17607f7ffefe762da8de83f907f05dde1897529e1e7841764d096a7",
+            "minimum2240_byte_indexed_view_14_word_stores_offsets2236_down_to0_step172_no_other_bytes_written": true,
+            "original_MAP_labels_only": [],
+            "genuine_dynamic_indexing_no_mixedGP_scalar_array_workaround": true,
+            "authored_opaque_byte_array_view_not_original_record_type_capacity_owner_initialcontents_prototype_ABI_or_runtime_guarantee": true,
+            "no_calls_GP_access_or_input_uses_in_root": true,
+            "canonicalTerrain28_boot_data_alignment_no_extra_C_credit": true,
+            "all289_canonical_and_prior_native_intervals_checked": true,
+            "no_peer_or_held_source_read_retry": true
+          },
+          "demo_ntsc": {
+            "complete36_and64_unique_ALL7_BOTHMAP28_36_full_EXE_MAP_SHAs_before_C": true,
+            "canonicalTerrain28_fresh_full_hash_and_address_checked": true,
+            "only_real_terrain_GP_and_dynamic_indexed_root_LUI_SW_address_fields_vary": true,
+            "literal2236_stride172_BGEZ20_to4_ADDU_registers_all_delays_fixed": true,
+            "real_boot_GP": "0x801223F0",
+            "boot136_sha256": "97c9e5968228c456e76a2552c5dd118e6754f9f476b0bce6f61bae03bfade0bd",
+            "minimum2240_byte_indexed_view_14_word_stores_offsets2236_down_to0_step172_no_other_bytes_written": true,
+            "original_MAP_labels_only": [],
+            "genuine_dynamic_indexing_no_mixedGP_scalar_array_workaround": true,
+            "authored_opaque_byte_array_view_not_original_record_type_capacity_owner_initialcontents_prototype_ABI_or_runtime_guarantee": true,
+            "no_calls_GP_access_or_input_uses_in_root": true,
+            "canonicalTerrain28_boot_data_alignment_no_extra_C_credit": true,
+            "all289_canonical_and_prior_native_intervals_checked": true,
+            "no_peer_or_held_source_read_retry": true
+          },
+          "demo_pal_s": {
+            "complete36_and64_unique_ALL7_BOTHMAP28_36_full_EXE_MAP_SHAs_before_C": true,
+            "canonicalTerrain28_fresh_full_hash_and_address_checked": true,
+            "only_real_terrain_GP_and_dynamic_indexed_root_LUI_SW_address_fields_vary": true,
+            "literal2236_stride172_BGEZ20_to4_ADDU_registers_all_delays_fixed": true,
+            "real_boot_GP": "0x801202A0",
+            "boot136_sha256": "4e33ad439aff1a1aaf94a5a178bc072850ec024942c38506eab9e9c9ffbf3433",
+            "minimum2240_byte_indexed_view_14_word_stores_offsets2236_down_to0_step172_no_other_bytes_written": true,
+            "original_MAP_labels_only": [],
+            "genuine_dynamic_indexing_no_mixedGP_scalar_array_workaround": true,
+            "authored_opaque_byte_array_view_not_original_record_type_capacity_owner_initialcontents_prototype_ABI_or_runtime_guarantee": true,
+            "no_calls_GP_access_or_input_uses_in_root": true,
+            "canonicalTerrain28_boot_data_alignment_no_extra_C_credit": true,
+            "all289_canonical_and_prior_native_intervals_checked": true,
+            "no_peer_or_held_source_read_retry": true
+          },
+          "disc4": {
+            "complete36_and64_unique_ALL7_BOTHMAP28_36_full_EXE_MAP_SHAs_before_C": true,
+            "canonicalTerrain28_fresh_full_hash_and_address_checked": true,
+            "only_real_terrain_GP_and_dynamic_indexed_root_LUI_SW_address_fields_vary": true,
+            "literal2236_stride172_BGEZ20_to4_ADDU_registers_all_delays_fixed": true,
+            "real_boot_GP": "0x80117F74",
+            "boot136_sha256": "a7370364746184f47cfdef1d98f6500cac81e9b643d1929b3862c5bbc5af93e0",
+            "minimum2240_byte_indexed_view_14_word_stores_offsets2236_down_to0_step172_no_other_bytes_written": true,
+            "original_MAP_labels_only": [
+              "gHAnimationArray"
+            ],
+            "genuine_dynamic_indexing_no_mixedGP_scalar_array_workaround": true,
+            "authored_opaque_byte_array_view_not_original_record_type_capacity_owner_initialcontents_prototype_ABI_or_runtime_guarantee": true,
+            "no_calls_GP_access_or_input_uses_in_root": true,
+            "canonicalTerrain28_boot_data_alignment_no_extra_C_credit": true,
+            "all289_canonical_and_prior_native_intervals_checked": true,
+            "no_peer_or_held_source_read_retry": true
+          },
+          "january": {
+            "complete36_and64_unique_ALL7_BOTHMAP28_36_full_EXE_MAP_SHAs_before_C": true,
+            "canonicalTerrain28_fresh_full_hash_and_address_checked": true,
+            "only_real_terrain_GP_and_dynamic_indexed_root_LUI_SW_address_fields_vary": true,
+            "literal2236_stride172_BGEZ20_to4_ADDU_registers_all_delays_fixed": true,
+            "real_boot_GP": "0x8011CACC",
+            "boot136_sha256": "60e637d24bf0dfd0c3b6a4352cfbb4d028cc0118562de8264c3136c15d4af7dc",
+            "minimum2240_byte_indexed_view_14_word_stores_offsets2236_down_to0_step172_no_other_bytes_written": true,
+            "original_MAP_labels_only": [
+              "gHAnimationArray"
+            ],
+            "genuine_dynamic_indexing_no_mixedGP_scalar_array_workaround": true,
+            "authored_opaque_byte_array_view_not_original_record_type_capacity_owner_initialcontents_prototype_ABI_or_runtime_guarantee": true,
+            "no_calls_GP_access_or_input_uses_in_root": true,
+            "canonicalTerrain28_boot_data_alignment_no_extra_C_credit": true,
+            "all289_canonical_and_prior_native_intervals_checked": true,
+            "no_peer_or_held_source_read_retry": true
+          }
+        },
+        "all289_canonical_1291_recursive_native_JSON_files_122_retail_records_real_boot_GP_BSS_before_C": true,
+        "canonicalTerrain28_fresh_complete_hashes_and_addresses_ALL7": true,
+        "only_real_terrain_GP_and_root_dynamic_indexed_LUI4_SW12_vary_literal2236_stride172_BGEZ20to4_ADDU_registers_delays_fixed": true,
+        "fourteen_word_zero_stores_offsets2236_down_to0_step172_no_other_bytes_written": true,
+        "opaque_incomplete_byte_array_minimum2240_access_span_not_original_record_type_capacity_allocation_owner_initialcontents_formalreturn_prototype_ABI_or_runtime_guarantee": true,
+        "genuine_native_dynamic_indexing_NOT_mixedGP_scalar_array_or_object_size_workaround": true,
+        "root_no_calls_GP_access_or_input_uses": true,
+        "FIRST_CDK36_NONMATCH_firstretail_only_hoisted_base_registers_no_compiled_ALL7_claim": {
+          "name": "EGSHAnimationInit",
+          "address": "0x80016174",
+          "bytes": 36,
+          "compiled_sha256": "ca0ad88252bcaffda5a40c8222aed7fcb08e0599047944dc0cc463fac7e2da82",
+          "exact": false
+        },
+        "ONE_unchanged_source_existing_PSX_FIRST_private_and_identical_FIRST_public_whole36_ALL7_EXACT": true,
+        "existing_PSX_G8_defaultG0_noGP_no_source_variants_new_flags_types_qualifiers_barriers_forcing_tools": true,
+        "all9_reachable_JR28_NOP32_no_alignment": true,
+        "canonicalTerrain28_boot_data_14clearedwords_referenceFindFree72_extra_C_credit_zero": true,
+        "all_old_rows_C_APIs_and_private_holds_preserved": true
+      },
+      "behavior_notes": "Own fourteenwordzero loop base+2236down0step172; opaque incompletebytearray min2240span/not original recordtype-capacity-allocation-owner-initialcontents/formalreturn-prototype-ABI/runtimeinit guarantee. Genuine native dynamic LUI-ADDU-SW indexing/not mixedGPscalar workaround; rootnoGP-calls-inputuses. BeforeC whole36ANDterrain28+root36context64uniqueALL7/BOTHMAP28-36/fullSHAs/current289/1291recursiveJSON/122retailrecords/bootGPBSS/freshcanonicalterrain28hashes-addresses. OnlyterrainGP+rootLUI4-SW12vary/2236-172-ADDU-BGEZ20to4-registers-delaysfixed. FIRSTCDK36NONMATCHfirstretailhoistedbase-regs; ONEunchangedexistingPSXprivate/identicalpublicwhole36ALL7exact/G8-defaultG0-noGP/no sourcevariants-newflags-types-qualifiers-barriers-forcing-tools. All9reachable/JR28NOP32/noalignment. Terrain28/boot/data/14words/referenceFindFree72 extraC0/alloldrows-C-APIs-privateholds unchanged."
+    },
+    {
       "name": "GameSysFrameInit",
       "address": "0x8002D5C8",
       "size": 8,

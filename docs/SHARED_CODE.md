@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **289 exact C functions, 28,252 code bytes**:
-27 source adaptations from SF1, 164 from SF2, and 98 independently reconstructed
+The SF3 retail build now has **290 exact C functions, 28,288 code bytes**:
+27 source adaptations from SF1, 164 from SF2, and 99 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -1755,8 +1755,35 @@ the SF3 code returns the matching node address.
 | `iLevelAddingObjectiveMsgDelayedByXA` | `0x8002E34C` | `0x8002F118` | 72 |
 | `EGSDisplaySetTerrainFog` | `0x80015C98` | `0x80016158` | 28 |
 | `EGSDisplayRegisterLevel` | `0x80012680` | `0x80012780` | 12 |
-| **SF3 map-guided/native subtotal** | | | **6,324** |
-| **Grand total** | | | **28,252** |
+| `EGSHAnimationInit` | `0x80015CB4` | `0x80016174` | 36 |
+| **SF3 map-guided/native subtotal** | | | **6,360** |
+| **Grand total** | | | **28,288** |
+
+The **own reconstructed** `EGSHAnimationInit`36 clears one full word at
+each offset2236,2064,...,0 from retail `0x80122908`: fourteen writes with
+stride172, not a byte fill. Before C, whole36 and canonical terrain28 plus
+root36 context64 were independently unique in all seven inputs. Both
+original maps/extents and executable hashes, all289 canonical intervals,
+1291 recursive native-JSON files, prior private intervals and real startup
+GP/BSS were checked. The terrain28's complete hashes and addresses were
+freshly verified. Only genuine terrain-GP and dynamic indexed root LUI4/
+SW12 address fields vary; literal2236, stride172, ADDU, BGEZ20-to4,
+registers and delays remain fixed.
+
+Both original maps label the indexed base `gHAnimationArray`; January's
+root is `0x80015C84`. The external opaque byte-array view covers only the
+minimum2240 bytes required by the observed word accesses. It recovers no
+original record type, complete allocation, array capacity, owner, initial
+contents, formal prototype, ABI or runtime initialization guarantee.
+Dynamic indexing is present in the native instructions: this is not an
+array workaround for a mixed-GP scalar, and the root has no GP accesses.
+
+First ordinary CDK36 is a nonmatch with hoisted base/address and different
+registers. One unchanged-source build with the existing PSX profile, then
+identical public source, match whole36 in all seven inputs using G8/default-
+G0/noGP. No source variants, new flags, types, qualifiers, barriers, forcing
+or tooling changes are used. Terrain28, startup, data, padding, reference
+helpers and the fourteen cleared words add no further C credit.
 
 The **own reconstructed** `EGSDisplayRegisterLevel`12 stores the full
 incoming A0 word once at the minimum4 word view `0x80121974`. It neither
@@ -2654,7 +2681,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 289 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 290 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -2689,7 +2716,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 28,252 exact bytes, 28,200 lie in the main code scope
+module ownership. Of the 28,288 exact bytes, 28,236 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
