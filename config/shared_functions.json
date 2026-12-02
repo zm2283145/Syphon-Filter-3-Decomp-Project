@@ -52,6 +52,68 @@
   },
   "functions": [
     {
+      "name": "EGSDisplayGetHMDSector",
+      "source_path": "src/recovered/display_get_hmd_sector.c",
+      "source_project": "sf2",
+      "source_commit": "3f121f2b27c7499b66c8f01f3a1ebdd3183bfcfd",
+      "source_file": "src/recovered/display_get_hmd_sector.c",
+      "source_blob": "9a0f989e317f94f4e570304f0e3c3cef2c19d297",
+      "address": "0x800196B4",
+      "size": 76,
+      "target_sha256": "869e3a09a2bc395cafc88b5fe3ac1af8225267af71b7a8cb40c30e88f9193288",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": { "EGSDisplayGetPointSector": "0x80017108" },
+      "sf2_prototype_address": "0x80018CB8",
+      "sf2_prototype_size": 76,
+      "sf2_prototype_sha256": "e2d76b480e93cd94a2dd010f9522595e8c76404276cf77eb5c41aa97b00aa940",
+      "sf2_january_prototype_address": "0x80018D00",
+      "sf2_january_prototype_size": 76,
+      "sf2_january_prototype_sha256": "4eb333cc6add5abd4ed42aa2edb171b3686e25965ed2ed55df8af5b6a879385b",
+      "sf2_retail_address": "0x8001926C",
+      "sf2_retail_size": 76,
+      "sf2_retail_sha256": "751bac98baa294158726c065b4acc33a54ba93fc1e52a90f87a8baa8ae339329",
+      "sf3_august_address": "0x8001998C",
+      "sf3_august_sha256": "6da1d9c284ba675c3c3d28306d1c03fb6bb77dc73fdf0c8365a2fa8ef45c3385",
+      "sf3_october_address": "0x800196EC",
+      "sf3_october_sha256": "64bc461e471035cc0b69a11324547ec4f28b44117139eb3d6cd79a69555b52d2",
+      "sf3_demo_ntsc_address": "0x800196F8",
+      "sf3_demo_ntsc_sha256": "51c755866dbfd506d1543bc16ff1d5e788497ed802f1d94716f78ff43b93bc7b",
+      "sf3_demo_pal_s_address": "0x800194B0",
+      "sf3_demo_pal_s_sha256": "3cced48ca31156793da6db40ef6630228d0547c5ff7121eef34c06628e050a26",
+      "regional_linker_symbols": {
+        "august": { "EGSDisplayGetPointSector": "0x80017328" },
+        "october": { "EGSDisplayGetPointSector": "0x80017140" },
+        "demo_ntsc": { "EGSDisplayGetPointSector": "0x80017094" },
+        "demo_pal_s": { "EGSDisplayGetPointSector": "0x80016F04" }
+      },
+      "sf2_linker_symbols": {
+        "sf2_prototype": { "EGSDisplayGetPointSector": "0x80016C1C" },
+        "sf2_january_prototype": { "EGSDisplayGetPointSector": "0x80016BEC" },
+        "sf2_retail": { "EGSDisplayGetPointSector": "0x80016CAC" }
+      },
+      "prototype_c_verified": true,
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "entry_evidence": {
+        "unique_complete76_all_eight_originals_before_source_read": true,
+        "both_original_MAP_root_and_provider_sizes": [76, 208],
+        "whole_canonical_provider_sha256_all_eight": "895de931b10780c7037363bac45134be05ae615231228792cef7b2e2b5fcda19",
+        "prior_canonical_native_caller_binding": "0x800196E8",
+        "sf2_retail_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
+        "recursive_pre_C_json_audit_count": 1479,
+        "retained_prior_native_only_reference_records": 5,
+        "prior_C_or_compiled_nonmatch_overlap": false,
+        "held_predicate_or_132_context_used": false
+      },
+      "regional_relocation": {
+        "kind": "MIPS_J26",
+        "instruction_offsets": ["0x34"]
+      },
+      "behavior_notes": "Preserve full A0, read guestaddress word at A1+12, then referenced words20/24/28 into a local vector with modulo32 Ynegation. One canonical PointSector208 call at52/delay56 preserves full V0. Minimum16/natural4 HMD and minimum32/natural4 referenced views only; no original type/layout/owner/capacity/formal ABI/runtime-safety claims.",
+      "source_provenance": "Before reading pinned public SF2 C, independently verified all original EXE/MAP hashes, boot contexts, unique complete76 roots and fresh unique whole canonical PointSector208 in all five SF3 inputs plus disc4/January/SF2 retail. Five historical following-HMD metadata records were native references only, not prior C or retries. Include-only unchanged first private and public C each matches all eight whole76 bodies with existing CDK/default-G0/noGP and the already compatible SF3 point API. No source/type/qualifier/barrier/flag/profile/tool changes, local extern reconciliation, held predicate/Fuzzy body reads or retries. Existing canonical208 C/source/credit, data and overlay scopes unchanged; new76 root bytes only. Generic SF2 prototype fields mean disc4, not January."
+    },
+    {
       "name": "EGSDisplayFlushCamera",
       "source_path": "src/recovered/display_flush_camera.c",
       "source_project": "sf2",

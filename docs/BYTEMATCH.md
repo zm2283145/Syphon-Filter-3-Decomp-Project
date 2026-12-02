@@ -10,7 +10,7 @@ values in `config/bytematch.json` and the [overlay scopes](OVERLAYS.md). The
 the four unique module payloads.
 
 The main-code category covers `0x80010000` through `0x8010B510` (exclusive),
-or 1,029,392 retail bytes. Its 327 reconstructed C routines match 30,780 bytes.
+or 1,029,392 retail bytes. Its 328 reconstructed C routines match 30,856 bytes.
 The six standalone overlay-code intervals cover 220,888 file bytes; 164 verified
 overlay function placements match 14,496 bytes from C. Four FOG level overlay
 intervals add 5,528 scoped code bytes, including three exact C functions / 100 bytes.
@@ -29,7 +29,7 @@ count each unique scoped unit once.
 
 | Category | Total code | Exact C code | File-backed data |
 | --- | ---: | ---: | ---: |
-| `main_code` | 1,029,392 | 30,780 | 0 |
+| `main_code` | 1,029,392 | 30,856 | 0 |
 | `overlays` | 226,416 | 14,596 | 20,664 |
 | `overlay_code` | 226,416 | 14,596 | 0 |
 | `overlay_data` | 0 | 0 | 20,664 |

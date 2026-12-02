@@ -9,7 +9,10 @@ The original checkout at `D:\Claude\SF3` has separate unfinished user work.
 Do not overwrite or import it without reviewing its state.
 
 **Resumed at the user's request.** This source snapshot adds the independently
-qualified SF2 camera-flush72. The retail AFRICA1 whole60 was published at
+qualified SF2 HMD-sector76. Camera-flush72 was published at
+`ae0d6ac8f3318b7e9d53eec9ab477666b43e46eb` with successful CI46936264584
+and a downloaded report identical to the verified local payload.
+The retail AFRICA1 whole60 was published at
 `891ed4b7f092aa0c6a5c7d3c0090463fa0a171f1` with successful CI46934112456,
 after the first FOG8/32 round was published as
 `d5f205d56b634b22324dba3d9bdffb2bba9ea303` with successful CI46932403350.
@@ -28,11 +31,11 @@ pickup note or private stash is not evidence of publication.
   Its SHA-256 is pinned in `config/bytematch.json`. Retail disc image:
   `D:\Claude\SF3\local\retail\Syphon Filter 3 (USA).bin`, pinned in
   `config/level_overlay_scope.json`. Neither binary is committed.
-- `config/shared_functions.json` has **328 exact C functions / 30,832 bytes**.
-  **327 / 30,780 bytes** lie in the main executable's ByteMatch code scope;
+- `config/shared_functions.json` has **329 exact C functions / 30,908 bytes**.
+  **328 / 30,856 bytes** lie in the main executable's ByteMatch code scope;
   one 52-byte shared function lies in an overlay.
 - The six standalone retail overlays have **164 exact C placements / 14,496
-  bytes**. Three FOG functions add100 bytes. The tracker has **494 exact physical placements / 45,376 bytes**
+  bytes**. Three FOG functions add100 bytes. The tracker has **495 exact physical placements / 45,452 bytes**
   overall. Its full code denominator is **1,255,808 bytes**; data scope is
   **20,664 target-only bytes**.
 - Six standalone overlay categories and four FOG level-overlay categories
@@ -52,7 +55,7 @@ pickup note or private stash is not evidence of publication.
 
 ## Latest shared-engine matches
 
-The last main-code round imported and independently rebuilt `CameraDisplay`
+Earlier main-code rounds imported and independently rebuilt `CameraDisplay`
 (76 bytes), `EGSHogGetBlockByName` (332), `EGSTextureCreate` (100), and
 `LevelGetGameObjectMatrix` (140) from SF1 C, plus `ResetProbTimers` (32),
 `CdLastPos` (12), `SpriteFootFxTextureGet` (36), and `NPCDisableGenerator`
@@ -128,7 +131,7 @@ Evidence under ignored `local/analysis` includes `resume-fog-native-proof.json`
 Do not overwrite historical receipts as if already-authored C were absent.
 The first two sources receive40 code bytes only. The subsequent Africa1
 source raises FOG credit to100; the subsequent camera-flush72 raises the
-current authored total to450.
+authored total to450; the subsequent HMD-sector76 raises it to451.
 
 ## AFRICA1 native gated caller
 
@@ -178,9 +181,47 @@ Ignored `local/analysis/camera-flush-{native-proof,private-result,public-result,
 baseline,command-receipt,finish-result,publication-result}.json` preserve
 proof and publication chronology.
 
-SF2's newer HMD predicate56 first compiled60 is held/nonmatching,
+SF2's HMD predicate56 first compiled60 is held/nonmatching,
 unshared/unread/unretried here. Its PointSector208 provider is already
 canonical C, not a new uncredited lead. No held-body retry is implied.
+
+## Public SF2 HMD-sector import
+
+SF2 `3f121f2b27c7499b66c8f01f3a1ebdd3183bfcfd` published
+`src/recovered/display_get_hmd_sector.c`, blob
+`9a0f989e317f94f4e570304f0e3c3cef2c19d297`; exact CI46936235396 succeeded.
+Only the include path is adapted here. Before public body read, complete76
+roots and unique whole canonical PointSector208 were verified across all
+five SF3 inputs, disc4, January and SF2 retail. Full EXE/MAP/boot hashes,
+the current328-row ledger, the prior point-sector caller at `0x800196E8`
+and1479 recursive JSON files were audited. Five historical following-HMD
+records are native references only. No prior C/nonmatch conflict exists.
+
+SF3 retail entry is `0x800196B4`; August/October/NTSCdemo/PALdemo are
+`0x8001998C/196EC/196F8/194B0`. Disc4/January/actual SF2 entries are
+`0x80018CB8/18D00/1926C`. Only genuine JAL52 varies in the complete76.
+All eight point-sector callees have the same208-byte SHA
+`895de931b10780c7037363bac45134be05ae615231228792cef7b2e2b5fcda19`.
+That callee's existing source, API and credit are unchanged.
+
+First private and unchanged public C each match all eight whole76 bodies
+with ordinary CDK/default-G0/noGP and the existing compatible API; no
+local extern correction, compiler failure, variants or forcing occurred
+here. HMD+12 supplies a guest-address slot (minimum16/natural4);
+referenced words20/24/28 (minimum32/natural4) form the local vector with
+modulo32 Y negation. Full A0 and callee V0 are preserved. These are
+accessed views, not original types/layout/capacity/ownership/formal ABI or
+runtime-safety guarantees.
+
+No adjacent held56/60 body or132 context was read or used. Fuzzy64/68 and
+all other holds remain untouched. The baseline contains all437 prior
+canonical whole ELF modules, all328 old shared rows/C and all3 FOG rows.
+Current canonical modules will total438 after this source; historical,
+private and duplicate build folders are not that baseline. Ignored
+`local/analysis/hmd-sector-{native-proof,private-result,public-result,
+baseline,command-receipt,finish-result,publication-result}.json` preserve
+the proof/publication chronology. Original D-drive/user/other-AI work
+remains untouched.
 
 ## Reproduce this tracker
 

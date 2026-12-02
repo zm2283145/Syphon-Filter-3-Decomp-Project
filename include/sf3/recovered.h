@@ -164,6 +164,7 @@ void EGSDisplayNoSort(void);
 int32_t EGSDisplayFogOn(uint8_t *display);
 SfAddress EGSDisplayGetPointSector(const uint8_t *display,
                                    const int32_t *position);
+SfAddress EGSDisplayGetHMDSector(const uint8_t *display, const uint8_t *hmd);
 void EGSDisplaySetScreenWashOutBrightness(uint8_t *display, uint8_t brightness);
 void EGSDisplayPointSourceInit(uint8_t *light);
 void EGSDisplayPointSourceFrame(uint32_t *light, SfAddress frame);

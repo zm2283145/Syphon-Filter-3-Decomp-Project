@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **328 exact C functions, 30,832 code bytes**:
-38 source adaptations from SF1, 185 from SF2, and 105 independently reconstructed
+The SF3 retail build now has **329 exact C functions, 30,908 code bytes**:
+38 source adaptations from SF1, 186 from SF2, and 105 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -969,8 +969,9 @@ This does not establish a runtime overlay load address or add caller C credit.
 | `EGSGeometry_ReverseTransformPoint` | `0x80028810` (January map) | `0x80028420` | `0x800290D0` | 32 |
 | `GameCameraDisplay` | `0x80035A98` (January map) | `0x80035410` | `0x80036308` | 32 |
 | `EGSDisplayFlushCamera` | `0x8001792C` | `0x800178CC` | `0x80017D88` | 72 |
-| **SF2-sourced subtotal** | | | | **20,972** |
-| **Subtotal from sibling C** | | | | **24,156** |
+| `EGSDisplayGetHMDSector` | `0x8001926C` | `0x80018CB8` | `0x800196B4` | 76 |
+| **SF2-sourced subtotal** | | | | **21,048** |
+| **Subtotal from sibling C** | | | | **24,304** |
 
 The three 32-byte wrappers above complete the preserved, previously unpublished
 R189 drafts. Their immutable SF2 source is pinned to
@@ -1931,7 +1932,7 @@ the SF3 code returns the matching node address.
 | `GSDeactivateGameObject` | `0x8009E114` | `0x800A5CEC` | 56 |
 | `SetNextTickAllowMsgLongText` | `0x800A4D7C` | `0x800ACC00` | 32 |
 | **SF3 map-guided/native subtotal** | | | **6,604** |
-| **Grand total** | | | **30,832** |
+| **Grand total** | | | **30,908** |
 
 The pinned public SF2 `EGSDisplayFlushCamera` at
 `3b25ff43f8886d4685c3fa072ae5a8eed7a488b2` supplies an include-only C
@@ -1949,6 +1950,26 @@ naturally aligned accessed view does not establish an original camera
 layout, array, capacity, count, ownership, formal ABI or runtime guarantee.
 Only the new72 root bytes receive credit; existing callees and FOG scopes
 are unchanged.
+
+SF2's public `EGSDisplayGetHMDSector` at
+`3f121f2b27c7499b66c8f01f3a1ebdd3183bfcfd`, blob
+`9a0f989e317f94f4e570304f0e3c3cef2c19d297`, supplies another include-only
+adaptation. Complete76 roots and the existing complete208-byte point-sector
+callee were independently unique in all eight originals before reading C.
+Both original maps, full EXE/boot hashes, the prior canonical caller at
+`0x800196E8`, and a1479-file metadata audit preceded the first compile.
+Five historical native reference records were retained, not treated as
+prior C. The adjacent held56/60 predicate was not read, retried or used for
+132-byte context qualification.
+
+First private and unchanged public76 C each matched all eight whole bodies
+with the existing CDK/default-G0/noGP profile and compatible point API.
+It reads a guest-address slot at HMD+12, then referenced words20/24/28,
+preserves wrapping32-bit Y negation in a local vector, and returns the
+full result of the canonical208 call. Minimum16/32 naturally aligned
+accessed views are not original types/layout/ownership/capacity/formal ABI
+or runtime-safety claims. The existing point-sector C, declaration and
+208-byte credit remain unchanged; only the new76-byte root is added.
 
 The newly reconstructed `TextSetStringSpeed` calls the independently bounded
 64-byte `iGetString` entry, returns zero when that entry yields no string,
@@ -2959,7 +2980,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 328 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 329 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -2994,7 +3015,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 30,832 exact bytes, 30,780 lie in the main code scope
+module ownership. Of the 30,908 exact bytes, 30,856 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
