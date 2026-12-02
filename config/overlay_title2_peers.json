@@ -197,6 +197,25 @@
       "compiler": "gcc-2.7.2-psx",
       "source_provenance": "Complete contiguous SF3 retail TITLE2 operation queue body at +0x295C, adapted from committed SF2 natural C at 1cb67ae. Fixed instructions retain SF2 shape; data addresses and internal J26 fields independently decoded. Four C functions together span 384 exact code bytes per file. Address mapping is inferred from internal jumps, not loader tracing. Original SF3 names/types provisional.",
       "report_unit": "TITLE2_iOperationNext_295C"
+    },
+    {
+      "name": "iModifyMpController",
+      "scope": "title2_overlay",
+      "address": "0x80153114",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256; name follows shared SF2 routine and is provisional for SF3",
+      "size": 72,
+      "target_sha256": "128fa7179f1c67ed484125ed793be6f44eafde97404110e552a23ad402696f6c",
+      "target_file": "BIN/TITLE2.OVL",
+      "target_file_offset": "0xAF0C",
+      "target_file_sha256": "e26d0786c2f67950faf0de9055738e155776e2f03697b958023974ac230d0efe",
+      "source_path": "src/recovered/title2_modify_mp_controller.c",
+      "linker_symbols": {
+        "titleMpCurrentItem": "0x8015CCD4",
+        "titleMpProgramController": "0x8015C0DC"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "source_provenance": "Adapted SF2 published iModifyMpController natural C to the unique complete SF3 retail TITLE2 body at +0xAF0C. All control-flow words are identical to SF2; three changed words resolve only the current-item global and controller-programming callee. Both external addresses are decoded from the SF3 instructions. Same complete shape occurs in four nonretail SF3 TITLE2 reference builds, with relocation fields changed. Original SF3 symbol name and declarations remain provisional.",
+      "report_unit": "TITLE2_iModifyMpController_AF0C"
     }
   ]
 }
