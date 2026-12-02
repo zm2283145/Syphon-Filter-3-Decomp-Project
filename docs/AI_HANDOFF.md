@@ -1,14 +1,20 @@
 # SF3 decomp pickup
 
-Updated 2026-12-02. The source checkout is `D:\Claude\SF3\AI-Continuation` on `main`.
+Updated 2026-12-02 after the user's explicit resumption. Work in the currently
+assigned isolated SF3 checkout, not another AI's or the original worktree.
+`D:\Claude\SF3\AI-Continuation` is the preserved prior continuation checkout.
 The remote is `https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project.git`.
 Use the Git CLI for GitHub work; push confirmed exact matches to `origin/main`.
 The original checkout at `D:\Claude\SF3` has separate unfinished user work.
 Do not overwrite or import it without reviewing its state.
 
-**Paused at the user's request.** The last published matching checkpoint is
-`b725c401c588ee70561976bff92416898074fdd1`. Do not resume matching
-until the user asks. The main worktree is clean at this checkpoint.
+**Resumed at the user's request.** This source snapshot completes the preserved
+R189 wrappers. Its previous published parent is
+`896a1473356b52293d86efa6c7f0a2e65ae1e5c2`; that was a pause/handoff commit
+with the same manifest as matching checkpoint
+`b725c401c588ee70561976bff92416898074fdd1`, not an additional matching round.
+Reconcile actual local and remote Git refs before working; an older D-drive
+pickup note or private stash is not evidence of publication.
 
 ## Current verified state
 
@@ -16,11 +22,11 @@ until the user asks. The main worktree is clean at this checkpoint.
   Its SHA-256 is pinned in `config/bytematch.json`. Retail disc image:
   `D:\Claude\SF3\local\retail\Syphon Filter 3 (USA).bin`, pinned in
   `config/level_overlay_scope.json`. Neither binary is committed.
-- `config/shared_functions.json` has **324 exact C functions / 30,664 bytes**.
-  **323 / 30,612 bytes** lie in the main executable's ByteMatch code scope;
+- `config/shared_functions.json` has **327 exact C functions / 30,760 bytes**.
+  **326 / 30,708 bytes** lie in the main executable's ByteMatch code scope;
   one 52-byte shared function lies in an overlay.
 - The six standalone retail overlays have **164 exact C placements / 14,496
-  bytes**. The tracker has **487 exact physical placements / 45,108 bytes**
+  bytes**. The tracker has **490 exact physical placements / 45,204 bytes**
   overall. Its full code denominator is **1,255,808 bytes**; data scope is
   **20,664 target-only bytes**.
 - Six standalone overlay categories and four FOG level-overlay categories
@@ -55,9 +61,9 @@ Check sibling repositories after every round:
 - SF1: `D:\Claude\SF1\SF1-Continuation-0351fc6`
 - SF2: `D:\Claude\SF2\AI-Continuation`
 
-`git fetch origin main` in each sibling checkout, then inspect new recovered
-C and map evidence. Use read-only comparisons in siblings unless the user
-separately asks for edits there. Do not treat a name or a partial instruction
+Read sibling changes without updating their worktrees; inspect public commits
+from the owned checkout or exchange material findings with the coordinated
+SF1/SF2 agents. Do not treat a name or a partial instruction
 shape as a match: require complete function boundaries, unique attribution
 where needed, pinned source provenance, and exact pinned-toolchain builds.
 
@@ -66,22 +72,31 @@ At the last sibling check, SF1 `origin/main` was `4ed5220` and SF2 was
 as exact SF3 C functions. SF2's `NPCDisableGenerator` is now imported and
 verified in both SF2 builds and all five SF3 builds. SF2's newer
 `EGSGeometry_ReverseTransformVector` is already tracked in SF3; its
-`EGSDisplayNoSort` (32 bytes), `EGSGeometry_ReverseTransformPoint`
-(32 bytes), and `GameCameraDisplay` (32 bytes) were tested in isolation:
-all three natural C adaptations rebuilt exactly in SF2 January, SF2 retail,
-and all five supplied SF3 executables. The full 327-function retail rebuild
-was interrupted when the user asked to stop, so these three receive **no
-committed source or ByteMatch credit**. The unpublished draft edits are
-preserved in local Git stash
-`18d707a76f7e251d6eb09c7386e4354b97bc7cd8`; ignored probe scripts are
-under `local/analysis/round189_*`. `EGSDisplayNoSort` has a second wrapper
-shape hit late in the executable; only the early display-module body calls
-the independently identified `DrawSync`. If the user resumes decomp work,
-inspect the stash and re-run full verification before publishing it.
+`EGSDisplayNoSort`, `EGSGeometry_ReverseTransformPoint`, and `GameCameraDisplay`
+(32 bytes each) are now integrated from the preserved unchanged R189 C.
+The earlier full327 build was interrupted, and its isolated receipts did
+not establish publication. The resumed batch independently re-grounded all
+three before reading C, then verified private and public C in all five SF3
+inputs, disc4, January and SF2 retail. The complete327 retail rebuild and
+tracker gates retain all324 old rows/C and430 distinct full ELF hashes.
+Only96 new main bytes receive credit.
+
+The original local stash `18d707a76f7e251d6eb09c7386e4354b97bc7cd8` and
+`local/analysis/round189_*` evidence in the prior continuation remain untouched.
+The legitimate transfer is preserved under the active checkout's ignored
+`local/analysis/r189-transfer`; all31 payloads were independently hash-verified.
+Imported scripts and stale documentation/report patch sections were not run
+or blindly applied. Fresh evidence is in `resume-r189-native-proof.json`,
+`resume-r189-private-timing.json`, `resume-r189-public-timing.json` and
+`resume-r189-finish-result.json`, under `local/analysis`.
+`EGSDisplayNoSort`'s late generic hit receives no credit. The reverse-matrix136
+provider and `CameraDisplay`76 retain their old canonical credit; only new
+wrappers are counted. Authored views/declarations do not establish original
+types, layout, formal returns or ABI.
 
 ## Reproduce this tracker
 
-Run from `D:\Claude\SF3\AI-Continuation`. WSL Ubuntu 24.04 provides the
+Run from the assigned writable checkout. WSL Ubuntu 24.04 provides the
 pinned PS1 compilers and MIPS binutils, bootstrapped under ignored `local/`.
 
 ```powershell
@@ -103,7 +118,7 @@ verifier extracts one canonical sector payload per unique module to ignored
 checks the six standalone overlays. The committed ByteMatch report and CI
 contain metadata only, never game bytes.
 
-## Work if the user resumes decomp
+## Continue bounded rounds
 
 1. Begin the retail FOG level overlays with `AFRICA2.OVL` and `JUNGLE3.OVL`.
    Resolve runtime load addresses and identify function boundaries before
@@ -111,9 +126,10 @@ contain metadata only, never game bytes.
    twice. The manifest and format investigation are in
    `config/level_overlay_scope.json` and `docs/FOG_LEVEL_OVERLAYS.md`.
 2. Continue main executable matching from new SF1/SF2 decomp commits. The
-   eight published functions above are integrated. Inspect the local stash
-   of three isolated wrapper matches, finish the full retail build and tracker
-   checks, then search for further complete, distinct bodies.
+   eight earlier published functions and the three resumed wrappers above are
+   integrated. Do not replay the old stash or count canonical callees again.
+   Search for further complete, distinct bodies; SF1's main decomp agent now
+   concentrates on new US retail matches, with regional checking separate.
 3. Investigate FOG header and tail ownership before classifying more bytes
    as data. The current partial code scopes deliberately exclude uncertain
    bytes and have no FOG C credit.
@@ -123,3 +139,13 @@ contain metadata only, never game bytes.
 
 An older stopped handoff remains in `D:\Claude\SF3\AI-Handoff`; it describes
 an earlier checkpoint and should not supersede this document.
+
+Preserve the original user's modified `config/shared_functions.json`,
+`include/sf3/recovered.h` and untracked
+`src/recovered/sprite_recenter_multi.c` in the original D-drive checkout.
+Do not reset, clean, stash, rebase or overwrite either original or other-AI work.
+Push only verified source/metadata to the personal-account repository's `main`,
+nonforce, after exact originals, pinned-toolchain and report/provenance gates.
+Keep sanitized ancestry; never restore unsafe binary-bearing history, publish
+private holds/assets/generated binaries or retry held variants by changing
+flags/types/tooling. Local receipts and local commits alone are not syncing.

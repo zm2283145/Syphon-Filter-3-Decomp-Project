@@ -21,6 +21,7 @@ typedef struct SfHogHandleView4 SfHogHandleView4;
 typedef struct SfSpriteRecord44 { uint32_t word[11]; } SfSpriteRecord44;
 
 int32_t CameraDisplay(const SfCameraDisplayView *camera, uint32_t enabled);
+void GameCameraDisplay(const SfCameraDisplayView *camera, uint32_t flags);
 uint32_t EGSHogGetBlockByName(SfHogHandleView4 *handle, const char *name,
                               uint32_t *output);
 uint32_t EGSTextureCreate(SfSpriteRecord44 *texture);
@@ -156,6 +157,7 @@ void iMovementGobjUpdateMovement(uint8_t *object, uint8_t translate,
                                   uint8_t rotate);
 int32_t EGSDisplayDeleteMovie(uint8_t *movie);
 void EGSDisplayTextOverMovies(uint8_t *display, uint8_t enabled);
+void EGSDisplayNoSort(void);
 int32_t EGSDisplayFogOn(uint8_t *display);
 SfAddress EGSDisplayGetPointSector(const uint8_t *display,
                                    const int32_t *position);
@@ -533,6 +535,7 @@ int32_t EGSTextureSetSpriteTransparency(SfSprite *sprite, uint32_t mode);
 uint32_t CheckCallback(void);
 void GameCameraSetScrimFlag(void *camera, uint8_t flag);
 void GameCameraSetScrimFR(void *camera, uint32_t fr);
+int32_t EGSGeometry_ReverseTransformPoint(void *point);
 int32_t EGSGeometry_ReverseTransformVector(SfOffset4 *input, uint32_t *matrix,
                                             SfOffset4 *output);
 int32_t EGSGeometry_VectorGetXZAngleFromZAxis(SfOffset4 *input,

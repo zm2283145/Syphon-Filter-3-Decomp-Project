@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **324 exact C functions, 30,664 code bytes**:
-38 source adaptations from SF1, 181 from SF2, and 105 independently reconstructed
+The SF3 retail build now has **327 exact C functions, 30,760 code bytes**:
+38 source adaptations from SF1, 184 from SF2, and 105 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -965,8 +965,45 @@ This does not establish a runtime overlay load address or add caller C credit.
 | `CdLastPos` | `0x800F3C3C` | `0x800F5D1C` | `0x800F8AEC` | 12 |
 | `SpriteFootFxTextureGet` | `0x800565EC` | `0x80056D28` | `0x80058288` | 36 |
 | `NPCDisableGenerator` | `0x8007FBD0` | `0x80080F14` | `0x80083504` | 40 |
-| **SF2-sourced subtotal** | | | | **20,804** |
-| **Subtotal from sibling C** | | | | **24,060** |
+| `EGSDisplayNoSort` | `0x800178F8` (January map) | `0x80017928` | `0x80017DD0` | 32 |
+| `EGSGeometry_ReverseTransformPoint` | `0x80028810` (January map) | `0x80028420` | `0x800290D0` | 32 |
+| `GameCameraDisplay` | `0x80035A98` (January map) | `0x80035410` | `0x80036308` | 32 |
+| **SF2-sourced subtotal** | | | | **20,900** |
+| **Subtotal from sibling C** | | | | **24,156** |
+
+The three 32-byte wrappers above complete the preserved, previously unpublished
+R189 drafts. Their immutable SF2 source is pinned to
+`681a49d518d06953fc18ecf67ab91e47e517564a`, with individual Git blobs recorded
+in the manifest. The transfer's 31 payloads were hash-verified before use; its
+old isolated receipts and interrupted full build were not treated as published
+matches. Fresh native qualification preceded reading C, followed by unchanged
+private and public C checks of all 24 complete bodies: five SF3 executables,
+SF2 disc4, SF2 January and SF2 retail. Only genuine JAL8 varies in each wrapper.
+An initial public-file guard rejected Windows line endings before compilation;
+normalizing text comparison changed no C, compiler flags or native masks.
+
+`EGSDisplayNoSort` has two generic shape hits per input. Fresh canonical
+`EGSDisplayPacketAreaFree`108 and the independently bound `DrawSync` select the
+early display-module body; the late body receives no credit. The wrapper calls
+`DrawSync(0)` and leaves its result unchanged. Its authored void return is not
+proof of the original formal declaration or ABI.
+
+`EGSGeometry_ReverseTransformPoint` has one complete32 hit and a unique72
+context with the existing `EGSGeometry_ReverseTransformVector`40. Its genuine
+call resolves to the independently rechecked complete136
+`EGSMath_VectorApplyReverseMatrix`. That provider already has canonical C and
+retains its existing credit; isolated wrapper checks use its native entry,
+not newly reconstructed callee C. The wrapper preserves incoming argument
+registers before the call and returns zero afterward. Its one-pointer helper
+declaration establishes no original parameter count or pointee layout.
+
+`GameCameraDisplay` has one complete32 hit calling the freshly hash-checked
+canonical `CameraDisplay`76. It passes full A0 and low8 A1 and preserves the
+provider's result. It reuses the existing SF3 view/API without claiming original
+layout, formal return or ABI. The batch adds only96 retail main bytes. Existing
+324 rows/C and all430 distinct prior complete ELF hashes are retained; overlay
+placements, data scopes, target-only FOG modules and copied-overlay accounting
+are unchanged.
 
 SF2's newly published `ResetProbTimers` source matches a unique complete
 32-byte body in each SF3 executable. The SF2 January map supplies its name,
@@ -1893,7 +1930,7 @@ the SF3 code returns the matching node address.
 | `GSDeactivateGameObject` | `0x8009E114` | `0x800A5CEC` | 56 |
 | `SetNextTickAllowMsgLongText` | `0x800A4D7C` | `0x800ACC00` | 32 |
 | **SF3 map-guided/native subtotal** | | | **6,604** |
-| **Grand total** | | | **30,664** |
+| **Grand total** | | | **30,760** |
 
 The newly reconstructed `TextSetStringSpeed` calls the independently bounded
 64-byte `iGetString` entry, returns zero when that entry yields no string,
@@ -2904,7 +2941,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 324 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 327 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -2939,7 +2976,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 30,664 exact bytes, 30,612 lie in the main code scope
+module ownership. Of the 30,760 exact bytes, 30,708 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
