@@ -438,6 +438,29 @@
       "compiler": "gcc-2.7.2-psx",
       "source_provenance": "Independent complete 36-byte SF3 retail MOVIE body unique at +0xCDC. Native masks requested to 8 bits, selects one or two decode buffers, stores to decoded 0x8014AEEC, returns 1. Natural C shared with SF2 working decomp compiles exact under pinned PSX profile; CDK reordered the first instructions and is not credited. Name follows SF2 and is provisional for SF3.",
       "report_unit": "MOVIE_MovieSetDoubleDecodeBuffers_0CDC"
+    },
+    {
+      "name": "MoviePause",
+      "scope": "movie_overlay",
+      "address": "0x80147C6C",
+      "address_role": "inferred_runtime_address_from_internal_J26; retail identity is target file, offset and SHA-256; loader runtime base not independently traced",
+      "size": 116,
+      "target_sha256": "0e05597217ec366350e9eda463a118d4f01cba40472aa6c811644d475a13855c",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x131C",
+      "target_file_sha256": "6efbb6baaefadb8aec9553df10dc1f3189a79585c099f108ea3a5850cbd3161c",
+      "source_path": "src/recovered/movie_pause.c",
+      "linker_symbols": {
+        "movieOpenFlag": "0x8014AF10",
+        "moviePausedFlag": "0x8014AF1C",
+        "movieStreamWord": "0x8014AEDC",
+        "moviePauseDisplay": "0x80027178",
+        "moviePauseStream": "0x80102B10",
+        "movieSyncStream": "0x801029A0"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "source_provenance": "Complete unique SF3 retail MOVIE 116-byte body at +0x131C independently compared to SF2 working natural C. Decoded flag/data and three call addresses pinned. Internal J26 at +0x14 targets file +0x1380, corroborating inferred runtime base 0x80146950 and function link address 0x80147C6C; loader base remains untraced. Pinned PSX C must reproduce complete body; no callee credit.",
+      "report_unit": "MOVIE_MoviePause_131C"
     }
   ],
   "retail_movie_data": {
