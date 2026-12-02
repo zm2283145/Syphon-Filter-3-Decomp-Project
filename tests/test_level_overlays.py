@@ -9,7 +9,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import match_level_overlays as matcher
@@ -20,11 +20,11 @@ class LevelOverlayTests(unittest.TestCase):
     def test_partitions_unique_modules_without_data_or_copy_credit(self):
         units = progress.level_overlay_units()
         self.assertEqual(sum(row["size"] for row in units), 5528)
-        self.assertEqual(sum(row["size"] for row in units if row["recovered"]), 140)
-        self.assertEqual(sum(row["recovered"] for row in units), 4)
+        self.assertEqual(sum(row["size"] for row in units if row["recovered"]), 288)
+        self.assertEqual(sum(row["recovered"] for row in units), 5)
         self.assertEqual(sum(row["size"] for row in units if row["file"] == "FOG/GENERIC.OVL"), 8)
         self.assertEqual(progress.category_totals(units, 0, 0)["level_overlay_code"],
-                         [5528, 140, 0])
+                         [5528, 288, 0])
         for module in progress.level_modules():
             ranges = [(row["offset"], row["offset"] + row["size"])
                       for row in units if row["file"] == "FOG/" + module["name"]]
@@ -39,9 +39,10 @@ class LevelOverlayTests(unittest.TestCase):
             matcher.build_worker(manifest)
         compiled = [call.args[0]["functions"] for call in compile_worker.call_args_list]
         self.assertEqual(len(compiled), 4)
-        self.assertTrue(all(len(rows) == 1 for rows in compiled))
-        self.assertEqual([rows[0]["address"] for rows in compiled],
-                         ["0x80150978", "0x80150978", "0x80150978", "0x80150D08"])
+        self.assertEqual([len(rows) for rows in compiled], [1, 1, 1, 2])
+        self.assertEqual([[row["address"] for row in rows] for rows in compiled],
+                         [["0x80150978"], ["0x80150978"], ["0x80150978"],
+                          ["0x80150D08", "0x8015156C"]])
         self.assertNotEqual(compiled[0][0]["module"], compiled[1][0]["module"])
 
     def test_rejects_wrong_module_extent_fingerprint_and_source(self):
@@ -123,6 +124,35 @@ class LevelOverlayTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 matcher.verify_function_bindings(
                     dict(row, target_sha256=hashlib.sha256(changed).hexdigest()), changed)
+
+    def test_same_module_callee_requires_scoped_identity_offset_and_fingerprint(self):
+        original = progress.level_functions()
+        name = "sf3_fog_jungle3_vector_call"
+        for field, value in (("module", "AFRICA2.OVL"), ("file_offset", True),
+                             ("file_offset", 996), ("size", 0x1000),
+                             ("sha256", "invalid"), ("address", "0x80043DC4")):
+            manifest = copy.deepcopy(original)
+            manifest["functions"][-1]["function_references"][name][field] = value
+            with self.subTest(field=field), patch("overlay_progress.LEVEL_FUNCTIONS") as path:
+                path.read_text.return_value = json.dumps(manifest)
+                with self.assertRaises(ValueError):
+                    progress.level_functions()
+
+    def test_same_module_callee_verifies_entire_payload_not_main_image(self):
+        code = struct.pack("<II", 0x03E00008, 0)
+        reference = {"module": "JUNGLE3.OVL", "file_offset": 4,
+                     "address": "0x80150954", "size": len(code),
+                     "sha256": hashlib.sha256(code).hexdigest()}
+        row = {"module": "JUNGLE3.OVL", "function_references": {"callee": reference}}
+        native = Mock(side_effect=AssertionError("Must not read main image"))
+        matcher.verify_function_references(row, bytes(4) + code, native)
+        for payload in (bytes(4) + code[:-4], bytes(4) + code[:-1] + b"\x01"):
+            with self.assertRaises(ValueError):
+                matcher.verify_function_references(row, payload, native)
+        cross_module = dict(row, module="AFRICA2.OVL")
+        with self.assertRaises(ValueError):
+            matcher.verify_function_references(cross_module, bytes(4) + code, native)
+        native.assert_not_called()
 
     def test_raw_provenance_bytes_survive_autocrlf_checkout(self):
         with tempfile.TemporaryDirectory() as directory:

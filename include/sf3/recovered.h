@@ -26,6 +26,7 @@ void SF3FOG_GenericNoOp(void);
 void SF3FOG_Africa2ClearState(void);
 void SF3FOG_Africa1GatedCall(void);
 void SF3FOG_Jungle3SetFlagIfZero(const uint8_t *input);
+void SF3FOG_Jungle3GatedVectorCall(uint8_t *input);
 uint32_t EGSHogGetBlockByName(SfHogHandleView4 *handle, const char *name,
                               uint32_t *output);
 uint32_t EGSTextureCreate(SfSpriteRecord44 *texture);

@@ -42,6 +42,19 @@ def verify_function_bindings(row, body):
             raise ValueError("Native level data-store binding changed")
 
 
+def verify_function_references(row, module_payload, native):
+    for reference in row.get("function_references", {}).values():
+        if "module" in reference:
+            if reference["module"] != row["module"]:
+                raise ValueError("Level callee belongs to a different module image")
+            start = reference["file_offset"]
+            code = module_payload[start:start + reference["size"]]
+        else:
+            code = native(int(reference["address"], 16), reference["size"])
+        if len(code) != reference["size"] or digest(code) != reference["sha256"]:
+            raise ValueError("Whole native level callee reference changed")
+
+
 def verify_originals(manifest, image, target):
     verify_level_inputs(image, ROOT / "local/level_overlays")
     evidence = manifest["runtime_evidence"]
@@ -94,10 +107,8 @@ def verify_originals(manifest, image, target):
         if placements["FOG/" + name + ".FOG"]["name"] != module:
             raise ValueError("Level name no longer selects the verified FOG module")
     for row in manifest["functions"]:
-        for reference in row.get("function_references", {}).values():
-            if digest(native(int(reference["address"], 16), reference["size"])) != reference["sha256"]:
-                raise ValueError("Whole native level callee reference changed")
         data = (ROOT / "local/level_overlays" / row["module"]).read_bytes()
+        verify_function_references(row, data, native)
         body = data[row["file_offset"]:row["file_offset"] + row["size"]]
         verify_function_bindings(row, body)
     print("Actual image, 19 FOG placements, runtime load chain and complete C bodies verified.")

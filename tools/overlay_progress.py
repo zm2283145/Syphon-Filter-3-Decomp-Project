@@ -84,10 +84,21 @@ def level_functions():
             if name in references:
                 reference = references[name]
                 size = reference["size"]
+                if "module" in reference:
+                    start = reference.get("file_offset")
+                    if (reference["module"] != row["module"] or type(start) is not int
+                            or start & 3 or absolute != base + start):
+                        raise ValueError("Invalid same-module level callee reference")
+                    code_start = base + module["code_start"]
+                    code_end = base + module["code_end"]
+                else:
+                    if "file_offset" in reference:
+                        raise ValueError("Level callee file offset requires a module identity")
+                    code_start = int(config["code_start"], 16)
+                    code_end = int(config["code_end_exclusive"], 16)
                 if (reference["address"] != address or type(size) is not int
                         or size <= 0 or size & 3 or absolute & 3
-                        or absolute < int(config["code_start"], 16)
-                        or absolute + size > int(config["code_end_exclusive"], 16)
+                        or absolute < code_start or absolute + size > code_end
                         or len(reference["sha256"]) != 64
                         or any(c not in "0123456789abcdef" for c in reference["sha256"])
                         or len(sites) != 1 or type(sites[0]) is not int

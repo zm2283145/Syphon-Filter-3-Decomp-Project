@@ -28,8 +28,8 @@ its final `jr ra` and delay-slot `nop`. `JUNGLE3.OVL` has 24 bytes between its
 disassembly-based scope. A section map or stronger native usage and ownership
 evidence is still needed to settle whether the short pre-code and post-code ranges are data,
 alignment, or initialized BSS. They have hashes in the manifest but are **not
-credited as data**. The four whole functions below match C; the remaining
-5,388 code bytes and all uncertain non-code ranges remain uncredited.
+credited as data**. The five whole functions below match C; the remaining
+5,240 code bytes and all uncertain non-code ranges remain uncredited.
 
 ## First matched C and actual runtime binding
 
@@ -39,6 +39,7 @@ credited as data**. The four whole functions below match C; the remaining
 | `SF3FOG_Africa1GatedCall` | `AFRICA1.OVL` | `[0x28, 0x64)` | `0x80150978` | 60 |
 | `SF3FOG_Africa2ClearState` | `AFRICA2.OVL` | `[0x28, 0x48)` | `0x80150978` | 32 |
 | `SF3FOG_Jungle3SetFlagIfZero` | `JUNGLE3.OVL` | `[0x3B8, 0x3E0)` | `0x80150D08` | 40 |
+| `SF3FOG_Jungle3GatedVectorCall` | `JUNGLE3.OVL` | `[0xC1C, 0xCB0)` | `0x8015156C` | 148 |
 
 The identical virtual entry belongs to three mutually exclusive module images;
 the matcher compiles them separately. These are authored labels, not recovered
@@ -106,6 +107,25 @@ runtime registration interface or callback ABI. The first private and unchanged
 public whole40 forms match the existing profile. Other caller/callback bytes,
 the external callee and the tail receive no additional C or data credit.
 
+Jungle3's separate whole148 reads the address at input+24, requiring the
+signed halfword at referenced+14 to equal18. It then admits only word-gate
+values16/17 at `0x8012D880`, using unsigned modulo32 subtraction and comparison.
+Only after both conditions pass does it read canonical actor slot `0x8012D79C`,
+follow its address at offset12 and copy four words to a local16-byte
+`SfOffset4`. It calls same-module native `0x80150D30` once with original A0,
+the local copy and A2=1. The input/state/actor/copied minimum views are
+28/natural4,16/natural2,16/natural4 and16/natural4; no original types, full
+layouts, capacities, owners, null-safety, return or ABI guarantees are inferred.
+
+Before C, root148, callee1828 and the separate236-byte pointer-reference routine
+were whole unique closed native CFGs; the pointer references at `0x568/0x56C`
+and `0xD04/0xD08` are genuine A3 materializations, not runtime invocation proof.
+The first ordinary private and unchanged public148 forms match the existing
+compiler profile. The general binder now validates local callee module identity,
+file/code bounds, derived runtime address, whole native hash and genuine JAL;
+main-executable references remain separate. The1828-byte callee and236-byte
+reference remain native-only and receive no C, data or copy credit.
+
 Each FOG also carries copied standalone `BIN/MOVIE.OVL`, `MENU.OVL`,
 `TITLE.OVL`, `INIT.OVL`, and `TITLE2.OVL` payloads. Their prefixes match the
 retail standalone OVL files exactly; the remaining sector bytes are `0xCD`.
@@ -133,7 +153,7 @@ retail game bytes belong in Git. Existing output files are checked by hash.
 
 ByteMatch partitions the four unique code intervals into recovered and
 target-only units in `level_overlay_code` and per-module categories. It counts
-four recovered functions / 140 bytes, never their data views. All 19 FOG placements remain
+five recovered functions / 288 bytes, never their data views. All 19 FOG placements remain
 provenance, with `GENERIC.OVL` counted once in the denominator. The source-only
 tracker needs canonical local extracts: run the verifier above with `--out`
 before generating a fresh report. The committed report and CI do not contain
