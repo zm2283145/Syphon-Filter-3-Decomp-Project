@@ -33,6 +33,9 @@ def load_manifest():
         "MenuFunction_00980": ("0xC60", 96, "src/recovered/menu_peer_0980.c"),
         "MenuTransform_0954": ("0x90C", 96, "src/recovered/menu_transform_0954.c"),
         "MenuTransform_09B4": ("0x96C", 96, "src/recovered/menu_transform_09b4.c"),
+        "MenuTransform_0628": ("0x5E0", 100, "src/recovered/menu_transform_0628.c"),
+        "MenuTransform_068C": ("0x644", 100, "src/recovered/menu_transform_068c.c"),
+        "MenuTransform_07C0": ("0x778", 100, "src/recovered/menu_transform_07c0.c"),
     }
     rows = manifest["functions"]
     if (manifest["version"] != "SCUS_946.40_MAIN" or len(rows) != len(expected)
@@ -54,7 +57,9 @@ def verify_original(manifest, analysis_root):
                 sorted((analysis_root / "retail/extracted/BIN").glob("*.OVL"))]
     peers = {"MenuFunction_00458": 0x478, "MenuFunction_03A6C": 0x3DD4,
              "MenuFunction_01F44": 0x2168, "MenuFunction_00980": 0xCA8,
-             "MenuTransform_0954": 0x954, "MenuTransform_09B4": 0x9B4}
+             "MenuTransform_0954": 0x954, "MenuTransform_09B4": 0x9B4,
+             "MenuTransform_0628": 0x628, "MenuTransform_068C": 0x68C,
+             "MenuTransform_07C0": 0x7C0}
     for row in manifest["functions"]:
         offset = int(row["target_file_offset"], 0)
         needle = data[offset:offset + row["size"]]

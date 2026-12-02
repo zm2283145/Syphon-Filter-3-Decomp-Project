@@ -106,6 +106,13 @@ Both are byte-identical at separate MENU2 offsets `0x90C` and `0x96C`.
 Neutral `MenuTransform_*` labels avoid assigning unproven original names.
 MENU now verifies **18 functions / 1,244 exact C bytes**.
 
+Three more complete 100-byte transforms at MENU offsets `0x628`, `0x68C`,
+and `0x7C0` have exact natural C rebuilds. Their decoded tuples are
+`(129, -27, -127, -47)`, `(186, -1, -182, 12)`, and
+`(51, -51, -52, -8)`. The complete bodies also occur byte-identically at
+MENU2 `0x5E0`, `0x644`, and `0x778`. Each placement has its own pinned file
+offset and report unit. MENU now verifies **21 functions / 1,544 exact C bytes**.
+
 ```powershell
 python tools/match_menu_pending.py --verify --analysis-root D:\Claude\SF3\analysis
 ```
