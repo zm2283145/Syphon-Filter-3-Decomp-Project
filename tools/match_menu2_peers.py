@@ -43,6 +43,7 @@ def load_manifest():
         "iMenuSelectSlider": ("0x1B2C", 164, "src/recovered/menu_slider_select.c"),
         "iMenuDeleteSlider": ("0x1C54", 144, "src/recovered/menu_slider_delete.c"),
         "MenuStoreAndBeginMode": ("0x6620", 64, "src/recovered/menu_store_and_start.c"),
+        "Menu_iExecuteQuery": ("0x22D8", 136, "src/recovered/menu_execute_query.c"),
     }
     rows = manifest["functions"]
     if (manifest["version"] != "SCUS_946.40_MAIN" or len(rows) != len(expected)

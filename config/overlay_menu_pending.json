@@ -487,6 +487,27 @@
       "compiler": "gcc-2.7.2-psx",
       "source_provenance": "Newly bounded complete 64-byte SF3 retail MENU function from prologue at +0x6A30 to return delay slot at +0x6A6C. It shares the store-and-two-calls suffix of SF2 published MenuFunction_06848 at 1def553 but lacks that function's preceding selection logic, so a neutral SF3 name is used. Separate MENU2 placement and all four reference builds preserve the full fixed body. Only retail receives code credit.",
       "report_unit": "MENU_MenuStoreAndBeginMode_6A30"
+    },
+    {
+      "name": "Menu_iExecuteQuery",
+      "scope": "menu_overlay",
+      "address": "0x80148CC0",
+      "address_role": "inferred_runtime_address_from_internal_J26; retail identity is target file, offset and SHA-256; SF2 name provisional for SF3",
+      "size": 136,
+      "target_sha256": "7c716842345b90cd740ceecf811081046844a0a32d8eaaee985f6e48a5fd5bcb",
+      "target_file": "BIN/MENU.OVL",
+      "target_file_offset": "0x2370",
+      "target_file_sha256": "59c51285dd19a05aa4c69b41f9f7bceb6c90128726be2dac40437fdb2b4c8f97",
+      "source_path": "src/recovered/menu_execute_query.c",
+      "linker_symbols": {
+        "menuQuerySaved": "0x8014F6C0",
+        "menuQueryMode": "0x8014F964",
+        "menuQueryCallback": "0x8014F968",
+        "menuQueryPrepare": "0x80147F24"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "source_provenance": "Published SF2 Menu_iExecuteQuery natural C at d6b2022 reproduces complete unique SF3 retail MENU body with only data/call and internal J26 fields changed. Internal jumps fix inferred link address. Separate MENU2 placement also exact. All four other SF3 builds retain fixed shape. Only retail credited; original SF3 symbol name provisional.",
+      "report_unit": "MENU_Menu_iExecuteQuery_2370"
     }
   ]
 }

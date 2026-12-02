@@ -459,6 +459,27 @@
       "compiler": "gcc-2.7.2-psx",
       "source_provenance": "Separate complete 64-byte SF3 retail MENU2 body at +0x6620 with same fixed instructions as neutral MENU counterpart. Published SF2 MenuFunction_06848 provides the shared store-and-two-calls suffix but its full selection logic is absent here. Independently linked SF3 C against decoded MENU2 addresses; all four reference builds preserve the fixed body. Only retail receives code credit.",
       "report_unit": "MENU2_MenuStoreAndBeginMode_6620"
+    },
+    {
+      "name": "Menu_iExecuteQuery",
+      "scope": "menu2_overlay",
+      "address": "0x80148C28",
+      "address_role": "inferred_runtime_address_from_internal_J26; retail identity is target file, offset and SHA-256; SF2 name provisional for SF3",
+      "size": 136,
+      "target_sha256": "d98c3b54601d9ca182e3b9e7c27183512332934b08968437e46fbd77cbf475f1",
+      "target_file": "BIN/MENU2.OVL",
+      "target_file_offset": "0x22D8",
+      "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "source_path": "src/recovered/menu_execute_query.c",
+      "linker_symbols": {
+        "menuQuerySaved": "0x8014F1E8",
+        "menuQueryMode": "0x8014F460",
+        "menuQueryCallback": "0x8014F464",
+        "menuQueryPrepare": "0x80147F04"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "source_provenance": "Separate complete SF3 retail MENU2 Menu_iExecuteQuery body at +0x22D8 compiled from SF2 published natural C and independently decoded data/callee addresses. Internal jumps fix inferred link address. Same fixed shape in all four other SF3 builds; only retail credited. Original SF3 name provisional.",
+      "report_unit": "MENU2_Menu_iExecuteQuery_22D8"
     }
   ]
 }

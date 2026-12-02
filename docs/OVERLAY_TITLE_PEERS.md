@@ -1,6 +1,6 @@
 # Retail TITLE overlay matches from SF2
 
-Fifteen C routines adapted from SF2 or reconstructed for SF3 have unique,
+Eighteen C routines adapted from SF2 or reconstructed for SF3 have unique,
 complete native bodies in SF3 USA retail `BIN/TITLE.OVL`. The SF3 file SHA-256 is
 `3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4`.
 Only genuine data-address and JAL fields change between the SF2 and SF3
@@ -23,9 +23,12 @@ retail bodies; every fixed instruction and branch remains the same.
 | `iOperationNext` | `0x19BC` | 96 | `c6654e54fe051d8047f8db42d0534a4ed02fa55b5a083ad71e72b5adf3f7e1e4` |
 | `iTitleRestart` | `0x1A1C` | 156 | `b2fa72f4fcebcb50a0b99581732a8da5df489c2d5cc8a86e3b1893e3d9e69201` |
 | `iTitleCheat` | `0x5B64` | 148 | `59220f948f4d2f6600f1bb25d0f4ea863b483b66ad8b323fc227611793f8299b` |
+| `iSetupNamer` | `0x4AE0` | 72 | `c4d16db611f573ad71399eb0e81514afd7aa02b9a940d58c114fc6956a8c50f3` |
+| `iCardWriteFile` | `0x28F8` | 92 | `edfe0569ffb43263c7d648ed4fe4c5d58a714205b42444df7f4986a37b1a1023` |
+| `TitleSaveScreen` | `0x6428` | 108 | `83edfff7ffbe719e99c5cbf882bdbf026856e8029ba0330363e443bf34be942a` |
 
 The adapted natural C compiles with the project's pinned CDK/PSX profiles to all
-1,108 retail target bytes. `iInitializeChooser` writes 1 to the same mode word
+1,380 retail target bytes. `iInitializeChooser` writes 1 to the same mode word
 used by `iInitializeSave`; its 20-byte body lies between a preceding return
 and the next function entry. Its label follows the SF2 working decomp and is
 not established as an original SF3 symbol. Addresses in
@@ -52,6 +55,8 @@ The following 156-byte `iTitleRestart` body is documented in
 `docs/TITLE_RESTART.md` and also matches the separate retail TITLE2 file.
 The 148-byte `iTitleCheat` body is documented in
 `docs/TITLE_CHEAT_MENU_STORE.md`; SF3's cheat mask differs from SF2's.
+The three further SF2 leads and their distinct retail TITLE/TITLE2 placements
+are documented in `docs/D6_OVERLAY_MATCHES.md`.
 External names and C types are minimum views, and callee C is not credited.
 No match for `TITLE2.OVL` is counted here.
 

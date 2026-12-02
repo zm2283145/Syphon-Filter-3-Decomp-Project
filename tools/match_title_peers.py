@@ -32,6 +32,9 @@ def load_manifest():
         "iOperationNext": ("0x19BC", 96, "src/recovered/title_operation_queue.c"),
         "iTitleRestart": ("0x1A1C", 156, "src/recovered/title_restart.c"),
         "iTitleCheat": ("0x5B64", 148, "src/recovered/title_cheat.c"),
+        "iSetupNamer": ("0x4AE0", 72, "src/recovered/title_setup_namer.c"),
+        "iCardWriteFile": ("0x28F8", 92, "src/recovered/title_card_write_file.c"),
+        "TitleSaveScreen": ("0x6428", 108, "src/recovered/title_save_screen.c"),
     }
     rows = manifest["functions"]
     if (manifest["version"] != "SCUS_946.40_MAIN" or len(rows) != len(expected)

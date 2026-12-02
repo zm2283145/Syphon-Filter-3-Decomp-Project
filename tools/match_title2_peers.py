@@ -29,6 +29,8 @@ def load_manifest():
         "iOperationNext": ("0x295C", 96, "src/recovered/title_operation_queue.c"),
         "iModifyMpController": ("0xAF0C", 72, "src/recovered/title2_modify_mp_controller.c"),
         "iTitleRestart": ("0x29BC", 156, "src/recovered/title_restart.c"),
+        "iSetupNamer": ("0x55B4", 72, "src/recovered/title_setup_namer.c"),
+        "iCardWriteFile": ("0x38CC", 92, "src/recovered/title_card_write_file.c"),
     }
     rows = manifest["functions"]
     if (manifest["version"] != "SCUS_946.40_MAIN" or len(rows) != len(expected)

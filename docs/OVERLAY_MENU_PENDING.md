@@ -182,6 +182,14 @@ Both compile exactly, and all four other SF3 builds retain the fixed body.
 Only retail receives tracker credit. MENU now verifies **28 functions /
 2,312 exact C bytes**. See `docs/TITLE_CHEAT_MENU_STORE.md`.
 
+SF2's published `Menu_iExecuteQuery` C also compiles to a complete SF3
+retail MENU body at `0x2370` and a separate MENU2 body at `0x22D8`, each
+136 bytes. The fixed control flow is shared with SF2; data addresses and
+internal jump targets are bound to SF3 retail. The query's full shape appears
+in August, October, and both demo builds. Only retail receives tracker credit.
+MENU now verifies **29 functions / 2,448 exact C bytes**. See
+`docs/D6_OVERLAY_MATCHES.md`.
+
 ```powershell
 python tools/match_menu_pending.py --verify --analysis-root D:\Claude\SF3\analysis
 python tools/verify_menu_overlay_references.py --analysis-root D:\Claude\SF3\analysis
