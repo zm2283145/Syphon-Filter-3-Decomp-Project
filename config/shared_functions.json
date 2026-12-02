@@ -22487,6 +22487,162 @@
       "sf3_demo_ntsc_address": "0x80038E88", "sf3_demo_ntsc_sha256": "990205c1eae6c0882d15ac757d13216d3cafcb73e2c9f77b9a682ad2f985c4ba",
       "sf3_demo_pal_s_address": "0x8003821C", "sf3_demo_pal_s_sha256": "990205c1eae6c0882d15ac757d13216d3cafcb73e2c9f77b9a682ad2f985c4ba",
       "source_provenance": "Contiguous with GameCameraSetScrimFlag in the SF2 January map, SF2 retail, and all five SF3 executables. SF2 natural C compiles exact in all seven builds. The store at camera byte offset 0x1328 retains only the low byte of the input word. The complete camera layout and formal source types are unknown."
+    },
+    {
+      "name": "EGSDisplayDeleteChar",
+      "source_path": "src/recovered/display_delete_char.c",
+      "source_project": "sf2",
+      "sf2_source_commit": "76a5a1d1953784a18bc49f715fc68346aa041064",
+      "address": "0x8001289C",
+      "size": 72,
+      "target_sha256": "e6adff33d7c4c99d6557cd90fb9be407bc01b58a32d6983afaf73e83dc78ab4e",
+      "linker_symbols": {
+        "EGSListRemove": "0x80026560"
+      },
+      "sf2_january_prototype_address": "0x80012780",
+      "sf2_january_prototype_sha256": "acbf159e94be23137f1829bb3619f26b904435a4f249d6006f3fe57b3d3f0c50",
+      "sf2_retail_address": "0x800127E0",
+      "sf2_retail_sha256": "f70e01aa583bd8899d3cec7e5657a44fb031c5389fe5fc61956930b0022a9a7b",
+      "sf3_august_address": "0x800128D0",
+      "sf3_august_sha256": "0356f08431d81a0e36d2532aa94692632d13a9a67c0557d96ac352d2c7ec1243",
+      "sf3_october_address": "0x800128B4",
+      "sf3_october_sha256": "41b95552e0f62ac4088f26e3725f3c385664ea4a80b4914e9cf4d17502edce94",
+      "sf3_demo_ntsc_address": "0x800128B8",
+      "sf3_demo_ntsc_sha256": "77edd8a9cbad51c7d1aa816d28d3f6d47d95f25a014b343c400b18d685a6a19f",
+      "sf3_demo_pal_s_address": "0x800128B4",
+      "sf3_demo_pal_s_sha256": "e64504c7ba3a657b3c369f03767aba7c3e95c116b842b7efadf79026642975e2",
+      "regional_linker_symbols": {
+        "august": {
+          "EGSListRemove": "0x80026E74"
+        },
+        "october": {
+          "EGSListRemove": "0x8002661C"
+        },
+        "demo_ntsc": {
+          "EGSListRemove": "0x800266FC"
+        },
+        "demo_pal_s": {
+          "EGSListRemove": "0x80025F80"
+        }
+      },
+      "source_provenance": "SF2 January prototype map names this complete function. Its full native body has one aligned masked-shape hit in each of the five SF3 main executables. The only variable instruction is the genuine JAL to the version-specific EGSListAdd or EGSListRemove already identified in SF3. Adapted SF2 natural C compiled exact at SF2 January, SF2 retail, and all five SF3 addresses with pinned CDK. Display/list field offsets are minimum observed views, not complete original type declarations."
+    },
+    {
+      "name": "EGSDisplayAddSprite",
+      "source_path": "src/recovered/display_add_sprite.c",
+      "source_project": "sf2",
+      "sf2_source_commit": "1dc5194a37e5fe3681bee41380e84b6c7cdf1788",
+      "address": "0x800128E4",
+      "size": 52,
+      "target_sha256": "deda4658f0e7db6cc248d1b01fee75871a0f9fd51a5f4f80bd51de0a74745a13",
+      "linker_symbols": {
+        "EGSListAdd": "0x80026460"
+      },
+      "sf2_january_prototype_address": "0x800127C8",
+      "sf2_january_prototype_sha256": "1fff77f98119a5ce936be30403633a39fe5053020f1dc69a14608b65c849507a",
+      "sf2_retail_address": "0x80012828",
+      "sf2_retail_sha256": "c5ff47d307e3e853ef3e318ec6e5d6cf44d075a0320af967de509834e49fb9ad",
+      "sf3_august_address": "0x80012918",
+      "sf3_august_sha256": "601a1ec3618f2a8365b87e34ec16504c8737fb7961975aa3dbb7f1fbbb2c66b0",
+      "sf3_october_address": "0x800128FC",
+      "sf3_october_sha256": "1e3e71b2690dc4f85ef9bbea1c500221a3e4d6fe760766404d215922206536b6",
+      "sf3_demo_ntsc_address": "0x80012900",
+      "sf3_demo_ntsc_sha256": "573bc45649717647953bd8e0d3c3a67641225e31a38259abe83b72e205b911de",
+      "sf3_demo_pal_s_address": "0x800128FC",
+      "sf3_demo_pal_s_sha256": "8c8373d2581d17944269a6a1acfcc6432a0d6bc70777e80e791ebbb495541dc6",
+      "regional_linker_symbols": {
+        "august": {
+          "EGSListAdd": "0x80026D74"
+        },
+        "october": {
+          "EGSListAdd": "0x8002651C"
+        },
+        "demo_ntsc": {
+          "EGSListAdd": "0x800265FC"
+        },
+        "demo_pal_s": {
+          "EGSListAdd": "0x80025E80"
+        }
+      },
+      "source_provenance": "SF2 January prototype map names this complete function. Its full native body has one aligned masked-shape hit in each of the five SF3 main executables. The only variable instruction is the genuine JAL to the version-specific EGSListAdd or EGSListRemove already identified in SF3. Adapted SF2 natural C compiled exact at SF2 January, SF2 retail, and all five SF3 addresses with pinned CDK. Display/list field offsets are minimum observed views, not complete original type declarations."
+    },
+    {
+      "name": "EGSDisplayDeleteSprite",
+      "source_path": "src/recovered/display_delete_sprite.c",
+      "source_project": "sf2",
+      "sf2_source_commit": "76a5a1d1953784a18bc49f715fc68346aa041064",
+      "address": "0x80012918",
+      "size": 72,
+      "target_sha256": "f175b881d4b0ae015119b21aab61cf8baa822ec4f876d4804f22c6f1f2d8c577",
+      "linker_symbols": {
+        "EGSListRemove": "0x80026560"
+      },
+      "sf2_january_prototype_address": "0x800127FC",
+      "sf2_january_prototype_sha256": "b83f6b355ae11e644b3ff8c6d1f016200bed06bf13953f62f18c1d857ccb4d4e",
+      "sf2_retail_address": "0x8001285C",
+      "sf2_retail_sha256": "e8e22826c42c679f70a1e6318ce2c374d0bdf2c337d2d2b044ea69a9ad0fbcb7",
+      "sf3_august_address": "0x8001294C",
+      "sf3_august_sha256": "2f784ea6a09926d22066b7ff3793290f7c7c391c4c70b3d0f7fbe687c9c4865a",
+      "sf3_october_address": "0x80012930",
+      "sf3_october_sha256": "228227c2560602d5ee751bbe0b67d272336e03981f95bc04dfe61a150a9c8959",
+      "sf3_demo_ntsc_address": "0x80012934",
+      "sf3_demo_ntsc_sha256": "fc531de0f2262b2a7faf4c9fe8e473fd6be209b8317d4373eb9a81038a55db33",
+      "sf3_demo_pal_s_address": "0x80012930",
+      "sf3_demo_pal_s_sha256": "66c1afc8dd44bc0730c7a4e7c7d38174ed01b044f391dd80e295f7bb43770b53",
+      "regional_linker_symbols": {
+        "august": {
+          "EGSListRemove": "0x80026E74"
+        },
+        "october": {
+          "EGSListRemove": "0x8002661C"
+        },
+        "demo_ntsc": {
+          "EGSListRemove": "0x800266FC"
+        },
+        "demo_pal_s": {
+          "EGSListRemove": "0x80025F80"
+        }
+      },
+      "source_provenance": "SF2 January prototype map names this complete function. Its full native body has one aligned masked-shape hit in each of the five SF3 main executables. The only variable instruction is the genuine JAL to the version-specific EGSListAdd or EGSListRemove already identified in SF3. Adapted SF2 natural C compiled exact at SF2 January, SF2 retail, and all five SF3 addresses with pinned CDK. Display/list field offsets are minimum observed views, not complete original type declarations."
+    },
+    {
+      "name": "EGSDisplayDeletePoly",
+      "source_path": "src/recovered/display_delete_poly.c",
+      "source_project": "sf2",
+      "sf2_source_commit": "76a5a1d1953784a18bc49f715fc68346aa041064",
+      "address": "0x800129C8",
+      "size": 72,
+      "target_sha256": "7fbf8374891272c037ce208bdd289574fbc7947fc8510e46626ebe474efc2c5c",
+      "linker_symbols": {
+        "EGSListRemove": "0x80026560"
+      },
+      "sf2_january_prototype_address": "0x80012878",
+      "sf2_january_prototype_sha256": "607880b8629c47cf775bfa4e49f59da3737b972f3e6ca64bd6d49248f9cb8d87",
+      "sf2_retail_address": "0x800128D8",
+      "sf2_retail_sha256": "edf6044338e5d7806d4e12813a914a1502ac20f0f6977a9964243033fd55fe85",
+      "sf3_august_address": "0x800129FC",
+      "sf3_august_sha256": "c7e44b2963142ddcb862544006bc4d136821140381589bf49d55d2b930ac4cc8",
+      "sf3_october_address": "0x800129E0",
+      "sf3_october_sha256": "1606990ba3f549a7a963f42c9e1ca0ba6328731804af08d6e007ba66c9b68351",
+      "sf3_demo_ntsc_address": "0x800129E4",
+      "sf3_demo_ntsc_sha256": "a51e4f1a4d2ba13f814fc1308b6a8797e1eb7b2628c9fdf4fb3f4a8ff7ae2a8a",
+      "sf3_demo_pal_s_address": "0x800129E0",
+      "sf3_demo_pal_s_sha256": "42cec979538ec8f3df7cd1429067e149e6fd860bdd1df161c13257025479fb5e",
+      "regional_linker_symbols": {
+        "august": {
+          "EGSListRemove": "0x80026E74"
+        },
+        "october": {
+          "EGSListRemove": "0x8002661C"
+        },
+        "demo_ntsc": {
+          "EGSListRemove": "0x800266FC"
+        },
+        "demo_pal_s": {
+          "EGSListRemove": "0x80025F80"
+        }
+      },
+      "source_provenance": "SF2 January prototype map names this complete function. Its full native body has one aligned masked-shape hit in each of the five SF3 main executables. The only variable instruction is the genuine JAL to the version-specific EGSListAdd or EGSListRemove already identified in SF3. Adapted SF2 natural C compiled exact at SF2 January, SF2 retail, and all five SF3 addresses with pinned CDK. Display/list field offsets are minimum observed views, not complete original type declarations."
     }
   ]
 }
