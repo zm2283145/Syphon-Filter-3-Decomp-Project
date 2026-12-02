@@ -2295,6 +2295,19 @@ both functions were independently compiled with that build's real GP:
 | NTSC demo | `0x801223F0` | `0x800FBE28` |
 | PAL-S demo | `0x801202A0` | `0x800FA224` |
 
+External bindings remain word-aligned by default, including function entries,
+address-only incomplete arrays and `_gp`. The shared matcher also accepts an
+unaligned data address when the unchanged compiler output declares that
+external object with `.extern name, 1`. Direct byte accesses and address loads
+are permitted; direct halfword/word accesses still require their effective
+symbol-plus-constant address to be aligned to two/four bytes. Direct code
+targets and unsupported unaligned operand forms fail closed. Object size
+alone does not establish the alignment of larger arrays or incomplete types,
+so those keep the legacy check. Names, PS1 address bounds, grouped settings,
+allocated-data rejection, function extents and exact fingerprints are still
+checked. This is a linker-validation capability, not reconstructed C credit
+or a claim about original data types, allocation sizes or runtime behavior.
+
 The collision-center C marks one read of the output Y word volatile to retain
 the reload present in retail MIPS. This models an observed access; it does not
 establish that the original field or pointer was declared volatile.

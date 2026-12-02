@@ -60,7 +60,44 @@ def run_checked(args, **kwargs):
     subprocess.run(args, cwd=ROOT, check=True, **kwargs)
 
 
-def linker_script(address, function_names, symbols):
+def validate_external_alignment(symbol, address, assembly):
+    if address % 4 == 0:
+        return
+    lines = [line.split("#", 1)[0].strip() for line in assembly.splitlines()]
+    declaration = re.compile(
+        rf"\.extern\s+{re.escape(symbol)}\s*(?:,\s*(0[xX][0-9a-fA-F]+|[0-9]+))?\s*")
+    sizes = [match[1] for line in lines if (match := declaration.fullmatch(line))]
+    if not sizes or any(size is None or int(size, 16 if size.lower().startswith("0x") else 10) != 1
+                        for size in sizes):
+        raise ValueError(f"Invalid external PS1 address: {symbol}")
+    # Only compiler-declared one-byte objects relax the legacy word alignment.
+    # Check direct accesses too: a cast must not allow an unaligned wider load.
+    widths = dict(lb=1, lbu=1, sb=1, lwl=1, lwr=1, swl=1, swr=1, la=1,
+                  lh=2, lhu=2, sh=2, lw=4, sw=4,
+                  lwc0=4, lwc1=4, lwc2=4, lwc3=4,
+                  swc0=4, swc1=4, swc2=4, swc3=4)
+    reference = re.compile(rf"(?<![A-Za-z_0-9.$]){re.escape(symbol)}(?![A-Za-z_0-9.$])")
+    operand_pattern = re.compile(
+        rf"{re.escape(symbol)}([+-](?:0[xX][0-9a-fA-F]+|[0-9]+))?")
+    for line in lines:
+        if not line or line.startswith(".") or not reference.search(line):
+            continue
+        pieces = line.split(None, 1)
+        opcode = pieces[0]
+        operand = pieces[1].rsplit(",", 1)[-1].strip() if len(pieces) == 2 else ""
+        match = operand_pattern.fullmatch(operand)
+        if opcode not in widths or match is None:
+            raise ValueError(f"Unsupported unaligned external use: {symbol}: {line}")
+        offset = int(match[1], 16 if "0x" in match[1].lower() else 10) if match[1] else 0
+        if (not 0x80010000 <= address + offset < 0x80200000
+                or (address + offset) % widths[opcode]):
+            raise ValueError(f"Unaligned or out-of-range external access: {symbol}: {line}")
+
+
+def linker_script(address, function_names, symbols, assembly=""):
+    if (type(address) is not int or not 0x80010000 <= address < 0x80200000
+            or address % 4):
+        raise ValueError("Invalid PS1 code address")
     if not isinstance(symbols, dict):
         raise ValueError("Linker symbols must map names to PS1 addresses")
     assignments = []
@@ -71,9 +108,9 @@ def linker_script(address, function_names, symbols):
             raise ValueError(f"Invalid external linker symbol: {symbol}")
         if (not isinstance(value, str)
                 or not re.fullmatch(r"0x[0-9a-fA-F]{8}", value)
-                or not 0x80010000 <= int(value, 16) < 0x80200000
-                or int(value, 16) % 4):
+                or not 0x80010000 <= int(value, 16) < 0x80200000):
             raise ValueError(f"Invalid external PS1 address: {symbol}")
+        validate_external_alignment(symbol, int(value, 16), assembly)
         assignments.append(f"{symbol} = {value};\n")
     return ("".join(assignments)
             + f"SECTIONS {{ .text 0x{address:08X} : SUBALIGN(4) {{ *(.text) }} "
@@ -103,8 +140,6 @@ def compile_worker(manifest):
                or item.get("assembler_flags", []) != assembler_flags
                or item.get("linker_symbols", {}) != linker_symbols for item in items):
             raise ValueError(f"Mixed compiler/linker settings in {source_path}")
-        script_content = linker_script(base, {item["name"] for item in items},
-                                       linker_symbols)
         folder = BUILD / stem
         folder.mkdir(parents=True, exist_ok=True)
         pp, asm, obj, elf, script = [folder / f"module.{suffix}"
@@ -115,6 +150,8 @@ def compile_worker(manifest):
         run_checked([f"local/toolchain/{compiler}/cc1",
                      *manifest["compiler_flags"], pp.relative_to(ROOT).as_posix(),
                      "-o", asm.relative_to(ROOT).as_posix()])
+        script_content = linker_script(base, {item["name"] for item in items},
+                                       linker_symbols, asm.read_text())
         with asm.open("rb") as input_file:
             run_checked(["python3", "tools/maspsx_adapter.py",
                          f"--aspsx-version={manifest['assembler_version']}",

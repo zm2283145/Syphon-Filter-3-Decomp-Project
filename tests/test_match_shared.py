@@ -1,3 +1,5 @@
+import hashlib
+import json
 import sys
 import tempfile
 import unittest
@@ -33,6 +35,94 @@ class LinkerSymbolsTests(unittest.TestCase):
                 linker_script(0x8007E85C, {"caller"}, {"callee": value})
         with self.assertRaises(ValueError):
             linker_script(0x8007E85C, {"caller"}, [])
+
+    def test_accepts_compiler_declared_byte_data_at_unaligned_address(self):
+        assembly = ".extern byte_flag, 1\nsb $2,byte_flag\nlbu $3,byte_flag\n"
+        for address in ("0x80121EDB", "0x801FFFFF"):
+            with self.subTest(address=address):
+                script = linker_script(
+                    0x8009107C, {"caller"}, {"byte_flag": address}, assembly)
+                self.assertIn(f"byte_flag = {address};", script)
+                self.assertIn(".text 0x8009107C : SUBALIGN(4)", script)
+        self.assertIn("byte_flag = 0x80121EDB;", linker_script(
+            0x8009107C, {"caller"}, {"byte_flag": "0x80121EDB"},
+            ".extern byte_flag, 0x1\nla $2,byte_flag\n"))
+
+    def test_byte_evidence_does_not_relax_other_address_safety(self):
+        assembly = ".extern byte_flag, 1\nsb $2,byte_flag\n"
+        for address in (None, True, 0x80121EDB, "0x80121EDB; injected",
+                        "0x8000FFFF", "0x80200000"):
+            with self.subTest(address=address), self.assertRaises(ValueError):
+                linker_script(0x8009107C, {"caller"}, {"byte_flag": address}, assembly)
+        for symbol in ("bad; injected", "caller", "", 123):
+            with self.subTest(symbol=symbol), self.assertRaises(ValueError):
+                linker_script(0x8009107C, {"caller"}, {symbol: "0x80121EDB"}, assembly)
+        for address in (True, "0x8009107C", 0x8009107D, 0x8000FFFC, 0x80200000):
+            with self.subTest(code_address=address), self.assertRaises(ValueError):
+                linker_script(address, {"caller"}, {"byte_flag": "0x80121EDB"}, assembly)
+
+    def test_unknown_wider_and_code_symbols_remain_word_aligned(self):
+        for assembly in ("", ".extern byte_flag\n",
+                         ".extern byte_flag, 0\n", ".extern byte_flag, 2\n",
+                         ".extern byte_flag, 4\n", ".extern byte_flag, 16\n",
+                         ".extern byte_flag, 1\n.extern byte_flag, 4\n",
+                         ".extern byte_flag, 1\nj byte_flag\n",
+                         ".extern byte_flag, 1\njal byte_flag\n"):
+            with self.subTest(assembly=assembly), self.assertRaises(ValueError):
+                linker_script(
+                    0x8009107C, {"caller"}, {"byte_flag": "0x80121EDB"}, assembly)
+
+    def test_byte_object_still_requires_aligned_wider_accesses(self):
+        for instruction in ("lw $2,byte_flag", "sw $2,byte_flag",
+                            "lh $2,byte_flag", "lhu $2,byte_flag", "sh $2,byte_flag",
+                            "lwc2 $2,byte_flag", "swc2 $2,byte_flag",
+                            "lw $2,byte_flag+2", "lw $2,byte_flag+(1)",
+                            "lbu $2,byte_flag+0xDE125"):
+            with self.subTest(instruction=instruction), self.assertRaises(ValueError):
+                linker_script(
+                    0x8009107C, {"caller"}, {"byte_flag": "0x80121EDB"},
+                    ".extern byte_flag, 1\n" + instruction + "\n")
+        for instruction in ("lw $2,byte_flag+1", "lh $2,byte_flag+1",
+                            "lwl $2,byte_flag", "lwr $2,byte_flag"):
+            with self.subTest(instruction=instruction):
+                linker_script(
+                    0x8009107C, {"caller"}, {"byte_flag": "0x80121EDB"},
+                    ".extern byte_flag, 1\n" + instruction + "\n")
+
+    def test_compile_uses_byte_evidence_before_assembling_and_linking(self):
+        root = Path(__file__).resolve().parents[1]
+        code = bytes(4)
+        manifest = {
+            "compiler": "unused", "compiler_flags": [], "assembler_version": "2.77",
+            "version": "test",
+            "functions": [
+                {"name": "caller", "address": "0x8009107C", "size": 4,
+                 "source_path": "group.c",
+                 "target_sha256": hashlib.sha256(code).hexdigest(),
+                 "linker_symbols": {"byte_flag": "0x80121EDB"}},
+            ],
+        }
+        with tempfile.TemporaryDirectory(dir=root) as folder:
+            build = Path(folder)
+
+            def run(args, **kwargs):
+                if args[0].endswith("/cc1"):
+                    (build / "group" / "module.s").write_text(
+                        ".extern byte_flag, 1\nsb $0,byte_flag\n")
+                if args[0] == "mipsel-linux-gnu-ld":
+                    self.assertIn("byte_flag = 0x80121EDB;",
+                                  (build / "group" / "module.ld").read_text())
+
+            linked = {"sections": [{"name": ".text", "data": code, "size": 4, "flags": 6}],
+                      "symbols": [{"name": "caller", "type": 2, "value": 0x8009107C}]}
+            with patch("match_shared.BUILD", build), \
+                    patch("match_shared.run_checked", side_effect=run) as checked, \
+                    patch("match_shared.read_elf", return_value=linked), \
+                    patch("match_shared.function_bytes", return_value=code):
+                compile_worker(manifest)
+                self.assertEqual(checked.call_count, 4)
+            self.assertTrue(json.loads(
+                (build / "build.json").read_text())["functions"][0]["exact"])
 
     def test_rejects_inconsistent_symbols_before_compiling_group(self):
         manifest = {
