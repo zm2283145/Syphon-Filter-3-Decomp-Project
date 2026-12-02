@@ -1,0 +1,205 @@
+{
+  "version": "SCUS_946.40_OVERLAY_ROUND9",
+  "scope": "Two complete INIT functions at file offsets; embedded addresses are link anchors and animation link address is inferred from in-function jump, neither proves runtime loader placement",
+  "compiler": "gcc-2.7.2-psx",
+  "compiler_flags": [
+    "-quiet",
+    "-O2",
+    "-G8",
+    "-mips1",
+    "-mcpu=3000",
+    "-msoft-float"
+  ],
+  "assembler_version": "2.77",
+  "functions": [
+    {
+      "name": "EGSAnimCreateMasterAnim",
+      "source_path": "src/recovered/egs_anim_create_master.c",
+      "size": 120,
+      "sf2_dec1999_map_address": "0x80168F0C",
+      "sf2_dec1999_file_offset": "0xE69C",
+      "sf2_dec1999_callees": [
+        "FindMasterAnim@0x80168760",
+        "EGSAnimInitBox@0x80017EBC"
+      ],
+      "callee_roles": [
+        "sf3_find_master_anim_role",
+        "sf3_egs_anim_init_box_role"
+      ],
+      "jal_word_indices": [
+        12,
+        19
+      ],
+      "internal_jump_word_index": 8,
+      "internal_jump_target_offset": "0x5C"
+    },
+    {
+      "name": "SpriteInitTextureRam",
+      "source_path": "src/recovered/sprite_init_texture_ram.c",
+      "size": 96,
+      "sf2_dec1999_map_address": "0x80167FE8",
+      "sf2_dec1999_file_offset": "0xD778",
+      "sf2_dec1999_callees": [
+        "EGSHogGetBlockByName@0x80026A98",
+        "EGSTextureCreate@0x80025140"
+      ],
+      "callee_roles": [
+        "sf3_egs_hog_get_block_by_name_role",
+        "sf3_egs_texture_create_role"
+      ],
+      "jal_word_indices": [
+        4,
+        12
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "build": "retail",
+      "executable": "SCUS_946.40",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "placements": [
+        {
+          "name": "EGSAnimCreateMasterAnim",
+          "file_offset": "0xE718",
+          "body_sha256": "7695c4c035d974bf1ff9262deb1522c8be4a63a2a7b8de44ef4a6abeff4e5c8f",
+          "embedded_address": "0x801BD1C8",
+          "callees": {
+            "sf3_find_master_anim_role": "0x8016C8E4",
+            "sf3_egs_anim_init_box_role": "0x800182F4"
+          },
+          "inferred_link_address": "0x8016D090",
+          "report_unit": "INIT.OVL:EGSAnimCreateMasterAnim"
+        },
+        {
+          "name": "SpriteInitTextureRam",
+          "file_offset": "0xD7EC",
+          "body_sha256": "fc235c4b14a2631a1bd5c5e4a9b49b13f5d0416bd2e99f8304548c33d4946c77",
+          "embedded_address": "0x801BC29C",
+          "callees": {
+            "sf3_egs_hog_get_block_by_name_role": "0x800277AC",
+            "sf3_egs_texture_create_role": "0x80025EAC"
+          },
+          "report_unit": "INIT.OVL:SpriteInitTextureRam"
+        }
+      ]
+    },
+    {
+      "build": "august",
+      "executable": "SCES_036.97",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "e63ba90fb863032ff3eaa6c76f49ff78149febb776284dee90281237c80e1eb2",
+      "placements": [
+        {
+          "name": "EGSAnimCreateMasterAnim",
+          "file_offset": "0xF050",
+          "body_sha256": "d5a8ed0a81401279888a775b470123d16d7a5935b2cba74e85d26561a7e96401",
+          "embedded_address": "0x801C0710",
+          "callees": {
+            "sf3_find_master_anim_role": "0x8016F494",
+            "sf3_egs_anim_init_box_role": "0x8001858C"
+          },
+          "inferred_link_address": "0x8016FC40"
+        },
+        {
+          "name": "SpriteInitTextureRam",
+          "file_offset": "0xE124",
+          "body_sha256": "32d12c3e7b23c855dea7f2014025c18ed0df9a54dfa0537c4534236a5e902528",
+          "embedded_address": "0x801BF7E4",
+          "callees": {
+            "sf3_egs_hog_get_block_by_name_role": "0x8002837C",
+            "sf3_egs_texture_create_role": "0x800266AC"
+          }
+        }
+      ]
+    },
+    {
+      "build": "october",
+      "executable": "SCES_036.97",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "3a5be7d6856166dbcc0929458db776c22b26c716eca21786f24e972b636c6487",
+      "placements": [
+        {
+          "name": "EGSAnimCreateMasterAnim",
+          "file_offset": "0xE718",
+          "body_sha256": "dc1081f4416888aa784e470bdaf92d4b53c7a09348fbede42daf78292efcb993",
+          "embedded_address": "0x801BD2D0",
+          "callees": {
+            "sf3_find_master_anim_role": "0x8016C9EC",
+            "sf3_egs_anim_init_box_role": "0x8001832C"
+          },
+          "inferred_link_address": "0x8016D198"
+        },
+        {
+          "name": "SpriteInitTextureRam",
+          "file_offset": "0xD7EC",
+          "body_sha256": "d1c821b33510c17f962a7bf1324a8e51e23c6d6d2d615e4245eb350b2f735482",
+          "embedded_address": "0x801BC3A4",
+          "callees": {
+            "sf3_egs_hog_get_block_by_name_role": "0x80027868",
+            "sf3_egs_texture_create_role": "0x80025F68"
+          }
+        }
+      ]
+    },
+    {
+      "build": "demo_ntsc",
+      "executable": "SCUS_946.61",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "3d759a1e50cc3ec2b2bb309515d14712e59aee57a3a55f6290fc3c9f21d8cfb2",
+      "placements": [
+        {
+          "name": "EGSAnimCreateMasterAnim",
+          "file_offset": "0xF050",
+          "body_sha256": "23beddbac132be9b6a3e1522f111059e1643d85d508f48a7cc4359821c02a28f",
+          "embedded_address": "0x801BB520",
+          "callees": {
+            "sf3_find_master_anim_role": "0x8016A2A4",
+            "sf3_egs_anim_init_box_role": "0x800182F8"
+          },
+          "inferred_link_address": "0x8016AA50"
+        },
+        {
+          "name": "SpriteInitTextureRam",
+          "file_offset": "0xE124",
+          "body_sha256": "63e5ff90d4b9e3d7cbe8c5144d00a0d8968e5e17acdb8f83b1f47952ed1104e0",
+          "embedded_address": "0x801BA5F4",
+          "callees": {
+            "sf3_egs_hog_get_block_by_name_role": "0x80027C04",
+            "sf3_egs_texture_create_role": "0x80025F34"
+          }
+        }
+      ]
+    },
+    {
+      "build": "demo_pal_s",
+      "executable": "SCED_037.80",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "5c44416655dcb70afae70b8d56873367ea9c11565a72f73b147d2f41af74711a",
+      "placements": [
+        {
+          "name": "EGSAnimCreateMasterAnim",
+          "file_offset": "0xE718",
+          "body_sha256": "8acb4fe68fb26f4dcfbcd70eb39fa454de460373ae6ab47feb5481f121bca64b",
+          "embedded_address": "0x801B83E4",
+          "callees": {
+            "sf3_find_master_anim_role": "0x801677E4",
+            "sf3_egs_anim_init_box_role": "0x800180F0"
+          },
+          "inferred_link_address": "0x80167F90"
+        },
+        {
+          "name": "SpriteInitTextureRam",
+          "file_offset": "0xD7EC",
+          "body_sha256": "9a8b8b8460ec47d0311394921007ea85034a1b493d451772c510b5689a24584c",
+          "embedded_address": "0x801B74B8",
+          "callees": {
+            "sf3_egs_hog_get_block_by_name_role": "0x800271CC",
+            "sf3_egs_texture_create_role": "0x800258CC"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -171,6 +171,23 @@ Verify with:
 python tools/match_retail_overlays_round8.py --analysis-root analysis
 ```
 
+`EGSAnimCreateMasterAnim` adds 120 exact retail `INIT.OVL` bytes at `0xE718`,
+and `SpriteInitTextureRam` adds 96 at `0xD7EC`. The December 1999 SF2 map
+names and bounds both complete functions. The animation routine calls mapped
+`FindMasterAnim`, optionally calls `EGSAnimInitBox` when flag `0x01000000` is
+clear, stores the object at result offset `0x20`, and returns that result.
+Its in-function jump to the epilogue yields a consistent nominal link address
+for each SF3 build; it does not prove runtime loader placement. The sprite
+routine calls mapped `EGSHogGetBlockByName` and conditionally
+`EGSTextureCreate`, returning a byte result. Both authored functions compile
+exactly in all five supplied SF3 builds with the pinned PSX compiler and
+build-specific native call targets. `config/overlay_retail_round9.json` pins
+full original file/function hashes and all placements. Verify with:
+
+```sh
+python tools/match_retail_overlays_round9.py --analysis-root analysis
+```
+
 Verify against a locally supplied retail extraction:
 
 ```sh
