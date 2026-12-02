@@ -16,7 +16,7 @@ BUILD = ROOT / "local/build/menu_pending"
 
 def load_manifest():
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    if manifest["version"] != "SCUS_946.40_MAIN" or len(manifest["functions"]) != 7:
+    if manifest["version"] != "SCUS_946.40_MAIN" or len(manifest["functions"]) != 8:
         raise ValueError("Unexpected menu overlay manifest")
     expected = {
         "MenuSetPendingStateIfActive": ("0x51AC", 36, "src/recovered/menu_pending_state.c"),
@@ -26,6 +26,7 @@ def load_manifest():
         "MenuFunction_01634": ("0x1890", 48, "src/recovered/menu_peer_1634.c"),
         "MenuFunction_01494": ("0x16F0", 64, "src/recovered/menu_peer_1494.c"),
         "MenuFunction_021D4": ("0x23F8", 64, "src/recovered/menu_peer_21d4.c"),
+        "MenuFunction_01BF4": ("0x1E50", 64, "src/recovered/menu_peer_1bf4.c"),
     }
     if {row["name"] for row in manifest["functions"]} != set(expected):
         raise ValueError("Unexpected menu function set")

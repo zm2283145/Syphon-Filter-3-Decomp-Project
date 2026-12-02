@@ -44,8 +44,15 @@ SF3 data and call addresses:
 | `MenuFunction_01494` | `0x16F0` | 64 | pinned PSX |
 | `MenuFunction_021D4` | `0x23F8` | 64 | pinned CDK |
 
-All seven complete retail MENU functions now total **368 exact C bytes**.
-The three new bodies are each unique among the six retail overlays; no SF2
+The previously omitted `MenuFunction_01BF4` is also a complete 64-byte match
+at SF3 retail `[0x1E50, 0x1E90)`, directly after `MenuFunction_01BCC`.
+Its callback pointer uses a relocated LUI/ADDIU pair, which a narrower
+screen missed; the full native body and the adapted PSX C were then checked.
+The complete target SHA-256 is
+`5f6c13dca0ded6135711ab60026319c0bc7b22adefbbcea3f3c58bb778141341`.
+
+All eight complete retail MENU functions now total **432 exact C bytes**.
+The four new bodies are each unique among the six retail overlays; no SF2
 prototype or demo file receives ByteMatch credit.
 
 ```powershell

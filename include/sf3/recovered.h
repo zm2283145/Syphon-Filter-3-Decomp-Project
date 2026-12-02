@@ -906,6 +906,7 @@ void MenuFunction_00EEC(const int16_t *rect);
 void MenuFunction_01634(int32_t index);
 void MenuFunction_01494(int32_t enabled);
 void MenuFunction_021D4(void);
+void MenuFunction_01BF4(void);
 void iInitializeSave(void);
 void iStartFirstLevel(int32_t should_start);
 void iExecuteLevel(void);
