@@ -1,10 +1,14 @@
 # SF3 decomp pickup
 
-Updated 2026-12-02. Continue in `D:\Claude\SF3\AI-Continuation` on `main`.
+Updated 2026-12-02. The source checkout is `D:\Claude\SF3\AI-Continuation` on `main`.
 The remote is `https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project.git`.
 Use the Git CLI for GitHub work; push confirmed exact matches to `origin/main`.
 The original checkout at `D:\Claude\SF3` has separate unfinished user work.
 Do not overwrite or import it without reviewing its state.
+
+**Paused at the user's request.** The last published matching checkpoint is
+`b725c401c588ee70561976bff92416898074fdd1`. Do not resume matching
+until the user asks. The main worktree is clean at this checkpoint.
 
 ## Current verified state
 
@@ -63,7 +67,17 @@ as exact SF3 C functions. SF2's `NPCDisableGenerator` is now imported and
 verified in both SF2 builds and all five SF3 builds. SF2's newer
 `EGSGeometry_ReverseTransformVector` is already tracked in SF3; its
 `EGSDisplayNoSort` (32 bytes), `EGSGeometry_ReverseTransformPoint`
-(32 bytes), and `GameCameraDisplay` (32 bytes) are **untested SF3 leads**.
+(32 bytes), and `GameCameraDisplay` (32 bytes) were tested in isolation:
+all three natural C adaptations rebuilt exactly in SF2 January, SF2 retail,
+and all five supplied SF3 executables. The full 327-function retail rebuild
+was interrupted when the user asked to stop, so these three receive **no
+committed source or ByteMatch credit**. The unpublished draft edits are
+preserved in local Git stash
+`18d707a76f7e251d6eb09c7386e4354b97bc7cd8`; ignored probe scripts are
+under `local/analysis/round189_*`. `EGSDisplayNoSort` has a second wrapper
+shape hit late in the executable; only the early display-module body calls
+the independently identified `DrawSync`. If the user resumes decomp work,
+inspect the stash and re-run full verification before publishing it.
 
 ## Reproduce this tracker
 
@@ -89,7 +103,7 @@ verifier extracts one canonical sector payload per unique module to ignored
 checks the six standalone overlays. The committed ByteMatch report and CI
 contain metadata only, never game bytes.
 
-## Next work
+## Work if the user resumes decomp
 
 1. Begin the retail FOG level overlays with `AFRICA2.OVL` and `JUNGLE3.OVL`.
    Resolve runtime load addresses and identify function boundaries before
@@ -97,9 +111,9 @@ contain metadata only, never game bytes.
    twice. The manifest and format investigation are in
    `config/level_overlay_scope.json` and `docs/FOG_LEVEL_OVERLAYS.md`.
 2. Continue main executable matching from new SF1/SF2 decomp commits. The
-   eight functions above are integrated. Start with SF2's three untested
-   leads named above, then search for further complete, distinct bodies and
-   test all supplied SF3 builds.
+   eight published functions above are integrated. Inspect the local stash
+   of three isolated wrapper matches, finish the full retail build and tracker
+   checks, then search for further complete, distinct bodies.
 3. Investigate FOG header and tail ownership before classifying more bytes
    as data. The current partial code scopes deliberately exclude uncertain
    bytes and have no FOG C credit.
