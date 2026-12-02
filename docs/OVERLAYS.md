@@ -134,6 +134,21 @@ full file and body hashes, offsets, and executable link anchors. Verify with:
 python tools/match_retail_overlays_round6.py --analysis-root analysis
 ```
 
+`FaceListGobjInit` adds 48 exact retail `INIT.OVL` bytes at `0xDE90`, and
+`ShadowCreateAndLoadTexture` adds 40 at `0xFB64`. The December 1999 SF2 map
+names and bounds both complete functions and identifies their two callees:
+face-list bounding-box/fake-face pool initialization, and shadow texture
+creation/loading. The authored C follows those call sequences. Each function
+compiles byte for byte in all five SF3 builds with the pinned PSX compiler
+and that build's actual JAL destinations. SF3 callee names remain role
+inferences until independently mapped. The full original file hashes,
+complete function hashes, offsets, and executable link anchors are pinned in
+`config/overlay_retail_round7.json`. Verify with:
+
+```sh
+python tools/match_retail_overlays_round7.py --analysis-root analysis
+```
+
 Verify against a locally supplied retail extraction:
 
 ```sh

@@ -1,0 +1,198 @@
+{
+  "version": "SCUS_946.40_OVERLAY_ROUND7",
+  "scope": "Two complete INIT functions at file offsets; embedded executable addresses are link anchors, not runtime load proof",
+  "compiler": "gcc-2.7.2-psx",
+  "compiler_flags": [
+    "-quiet",
+    "-O2",
+    "-G8",
+    "-mips1",
+    "-mcpu=3000",
+    "-msoft-float"
+  ],
+  "assembler_version": "2.77",
+  "functions": [
+    {
+      "name": "FaceListGobjInit",
+      "source_path": "src/recovered/face_list_gobj_init.c",
+      "size": 48,
+      "sf2_dec1999_map_address": "0x80168684",
+      "sf2_dec1999_file_offset": "0xDE14",
+      "sf2_dec1999_callees": [
+        "iFaceListInitBoundingBoxPool@0x80168358",
+        "iFaceListInitFakeFacePool@0x801685DC"
+      ],
+      "callee_roles": [
+        "sf3_face_list_init_bounding_box_pool_role",
+        "sf3_face_list_init_fake_face_pool_role"
+      ],
+      "jal_word_indices": [
+        3,
+        5
+      ]
+    },
+    {
+      "name": "ShadowCreateAndLoadTexture",
+      "source_path": "src/recovered/shadow_create_load.c",
+      "size": 40,
+      "sf2_dec1999_map_address": "0x8016A1D4",
+      "sf2_dec1999_file_offset": "0xF964",
+      "sf2_dec1999_callees": [
+        "ShadowCreateTexture@0x8016A024",
+        "ShadowLoadTexture@0x8016A18C"
+      ],
+      "callee_roles": [
+        "sf3_shadow_create_texture_role",
+        "sf3_shadow_load_texture_role"
+      ],
+      "jal_word_indices": [
+        2,
+        4
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "build": "retail",
+      "executable": "SCUS_946.40",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "placements": [
+        {
+          "name": "FaceListGobjInit",
+          "file_offset": "0xDE90",
+          "body_sha256": "9dbc48eedafc25b69d6c647f95731be675c5bf3797dc7b4cec3330b79d9b4839",
+          "embedded_address": "0x801BC940",
+          "callees": {
+            "sf3_face_list_init_bounding_box_pool_role": "0x8016C4D4",
+            "sf3_face_list_init_fake_face_pool_role": "0x8016C75C"
+          },
+          "report_unit": "INIT.OVL:FaceListGobjInit"
+        },
+        {
+          "name": "ShadowCreateAndLoadTexture",
+          "file_offset": "0xFB64",
+          "body_sha256": "3dcf26264bdb4941d37ec8a26da037fb01166712cc7fadc495f751681b8e332c",
+          "embedded_address": "0x801BE614",
+          "callees": {
+            "sf3_shadow_create_texture_role": "0x8016E32C",
+            "sf3_shadow_load_texture_role": "0x8016E494"
+          },
+          "report_unit": "INIT.OVL:ShadowCreateAndLoadTexture"
+        }
+      ]
+    },
+    {
+      "build": "august",
+      "executable": "SCES_036.97",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "e63ba90fb863032ff3eaa6c76f49ff78149febb776284dee90281237c80e1eb2",
+      "placements": [
+        {
+          "name": "FaceListGobjInit",
+          "file_offset": "0xE7C8",
+          "body_sha256": "33815d14c950016bfa5689ff24dcb07c342aad9dfa9afaf6f0dfe85add1710f0",
+          "embedded_address": "0x801BFE88",
+          "callees": {
+            "sf3_face_list_init_bounding_box_pool_role": "0x8016F084",
+            "sf3_face_list_init_fake_face_pool_role": "0x8016F30C"
+          }
+        },
+        {
+          "name": "ShadowCreateAndLoadTexture",
+          "file_offset": "0x104E0",
+          "body_sha256": "d2ce883af5f242e72c9e958655c27a9e19f9f871fa67f27e6b544a70222013eb",
+          "embedded_address": "0x801C1BA0",
+          "callees": {
+            "sf3_shadow_create_texture_role": "0x80170F20",
+            "sf3_shadow_load_texture_role": "0x80171088"
+          }
+        }
+      ]
+    },
+    {
+      "build": "october",
+      "executable": "SCES_036.97",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "3a5be7d6856166dbcc0929458db776c22b26c716eca21786f24e972b636c6487",
+      "placements": [
+        {
+          "name": "FaceListGobjInit",
+          "file_offset": "0xDE90",
+          "body_sha256": "7ad384fa07082b5eb7517e3d0a8b0fef17ced7237fe821e649cfb2a35dcbe423",
+          "embedded_address": "0x801BCA48",
+          "callees": {
+            "sf3_face_list_init_bounding_box_pool_role": "0x8016C5DC",
+            "sf3_face_list_init_fake_face_pool_role": "0x8016C864"
+          }
+        },
+        {
+          "name": "ShadowCreateAndLoadTexture",
+          "file_offset": "0xFB64",
+          "body_sha256": "932095e4fc41ed1dbb260c01b28d3a204f85f69a2b6ae671ec55ee29fa6e485e",
+          "embedded_address": "0x801BE71C",
+          "callees": {
+            "sf3_shadow_create_texture_role": "0x8016E434",
+            "sf3_shadow_load_texture_role": "0x8016E59C"
+          }
+        }
+      ]
+    },
+    {
+      "build": "demo_ntsc",
+      "executable": "SCUS_946.61",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "3d759a1e50cc3ec2b2bb309515d14712e59aee57a3a55f6290fc3c9f21d8cfb2",
+      "placements": [
+        {
+          "name": "FaceListGobjInit",
+          "file_offset": "0xE7C8",
+          "body_sha256": "ea5360ca61515c1e079fd9fcbbbe2abc6ad7f6d8860369dd7e8fc01044d1bf0f",
+          "embedded_address": "0x801BAC98",
+          "callees": {
+            "sf3_face_list_init_bounding_box_pool_role": "0x80169E94",
+            "sf3_face_list_init_fake_face_pool_role": "0x8016A11C"
+          }
+        },
+        {
+          "name": "ShadowCreateAndLoadTexture",
+          "file_offset": "0x104E0",
+          "body_sha256": "7ff0bb61ea1c6e0be5c2ef69eb6bfbad9b2468e1bc540928b0768f68e1ced511",
+          "embedded_address": "0x801BC9B0",
+          "callees": {
+            "sf3_shadow_create_texture_role": "0x8016BD30",
+            "sf3_shadow_load_texture_role": "0x8016BE98"
+          }
+        }
+      ]
+    },
+    {
+      "build": "demo_pal_s",
+      "executable": "SCED_037.80",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "5c44416655dcb70afae70b8d56873367ea9c11565a72f73b147d2f41af74711a",
+      "placements": [
+        {
+          "name": "FaceListGobjInit",
+          "file_offset": "0xDE90",
+          "body_sha256": "20f30b9b120713aff3ce07885acb16ecb76889f3200d36e8a7d3971a2202d525",
+          "embedded_address": "0x801B7B5C",
+          "callees": {
+            "sf3_face_list_init_bounding_box_pool_role": "0x801673D4",
+            "sf3_face_list_init_fake_face_pool_role": "0x8016765C"
+          }
+        },
+        {
+          "name": "ShadowCreateAndLoadTexture",
+          "file_offset": "0xFB64",
+          "body_sha256": "3b57472310d8d15dcb43d7a2a836d8193abdb934142c8a53235d51425a181742",
+          "embedded_address": "0x801B9830",
+          "callees": {
+            "sf3_shadow_create_texture_role": "0x8016922C",
+            "sf3_shadow_load_texture_role": "0x80169394"
+          }
+        }
+      ]
+    }
+  ]
+}
