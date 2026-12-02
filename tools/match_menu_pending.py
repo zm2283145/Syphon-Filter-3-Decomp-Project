@@ -32,6 +32,7 @@ def load_manifest():
         "MenuFunction_030C8": ("0x346C", 80, "src/recovered/menu_peer_30c8.c"),
         "MenuFunction_014D4": ("0x1730", 92, "src/recovered/menu_peer_14d4.c"),
         "MenuFunction_01F44": ("0x2168", 96, "src/recovered/menu_peer_1f44.c"),
+        "MenuFunction_00980": ("0xCA8", 96, "src/recovered/menu_peer_0980.c"),
     }
     if (manifest["version"] != "SCUS_946.40_MAIN"
             or len(manifest["functions"]) != len(expected)
@@ -70,6 +71,8 @@ def verify_original(manifest, analysis_root):
             expected_hits.append(("MENU2.OVL", 0x3D14))
         if row["name"] == "MenuFunction_01F44":
             expected_hits.append(("MENU2.OVL", 0x20D0))
+        if row["name"] == "MenuFunction_00980":
+            expected_hits.append(("MENU2.OVL", 0xC60))
         if hits != expected_hits:
             raise ValueError(f"MENU function identity is ambiguous: {row['name']} {hits}")
 

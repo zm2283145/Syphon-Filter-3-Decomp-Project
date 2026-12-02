@@ -91,6 +91,13 @@ has its own pinned retail hash and exact natural C rebuild. The 96-byte
 `0x20D0`, tracked as a separate physical unit. The MENU manifest now verifies
 **15 functions / 956 exact C bytes**.
 
+The coordinate transform `MenuFunction_00980` has a complete 96-byte retail
+body at MENU `0xCA8`. SF3's arithmetic magic constants decode to divisors
+`87` and `-86`; the function applies biases `-18` and `-76` before packing
+the two halfwords. The adapted natural C compiles exactly under the pinned
+CDK profile. This body is byte-identical in retail MENU2 at `0xC60`, with
+independent physical credit. MENU now verifies **16 functions / 1,052 bytes**.
+
 ```powershell
 python tools/match_menu_pending.py --verify --analysis-root D:\Claude\SF3\analysis
 ```
