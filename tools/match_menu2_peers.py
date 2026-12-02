@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild two separate SF3 retail MENU2 overlay targets."""
+"""Rebuild separately pinned SF3 retail MENU2 overlay targets."""
 
 import argparse
 import json
@@ -19,9 +19,12 @@ def load_manifest():
     expected = {
         "MenuFunction_00458": ("0x430", 72, "src/recovered/menu_peer_0458.c"),
         "MenuFunction_03A6C": ("0x3D14", 72, "src/recovered/menu_peer_3a6c.c"),
+        "MenuFunction_00EEC": ("0x1128", 64, "src/recovered/menu_peer_0eec.c"),
+        "MenuFunction_06F4C": ("0x6CF0", 44, "src/recovered/menu_peer_6f4c.c"),
+        "MenuFunction_01BCC": ("0x1E00", 40, "src/recovered/menu_peer_1bcc.c"),
     }
     rows = manifest["functions"]
-    if (manifest["version"] != "SCUS_946.40_MAIN" or len(rows) != 2
+    if (manifest["version"] != "SCUS_946.40_MAIN" or len(rows) != len(expected)
             or {row["name"] for row in rows} != set(expected)):
         raise ValueError("Unexpected MENU2 function manifest")
     for row in rows:
@@ -51,7 +54,10 @@ def verify_original(manifest, analysis_root):
             while at >= 0:
                 hits.append((name, at))
                 at = blob.find(needle, at + 1)
-        if hits != [("MENU.OVL", peers[row["name"]]), ("MENU2.OVL", offset)]:
+        expected_hits = [("MENU2.OVL", offset)]
+        if row["name"] in peers:
+            expected_hits.insert(0, ("MENU.OVL", peers[row["name"]]))
+        if hits != expected_hits:
             raise ValueError(f"MENU2 counterpart differs: {row['name']} {hits}")
 
 
