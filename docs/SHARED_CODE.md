@@ -1,9 +1,18 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **332 exact C functions, 31,132 code bytes**:
-38 source adaptations from SF1, 186 from SF2, and 108 independently reconstructed
+The SF3 retail build now has **333 exact C functions, 31,144 code bytes**:
+38 source adaptations from SF1, 186 from SF2, and 109 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
+
+`FriendlyInit` adds the complete12 at retail `0x800BBDEC`, named by
+January's original map. Each of the five SF3 and January entries is pinned
+immediately before a unique complete canonical `CollisionClearFakeFaces`152,
+not by a generic zero-word setter signature. First private and unchanged
+public C match all six. It clears one min4/natural4 GP word, without
+claiming original types, return/formal ABI, ownership or allocation.
+Disc4 and actual SF2 remain unqualified in this round, with no C or
+semantic-absence claim. The prior152, copies and data get no new credit.
 
 `SysSoundSetExciteConstant` adds the complete12 at retail `0x800910B0`.
 January's original map names it. A unique complete canonical52 immediately

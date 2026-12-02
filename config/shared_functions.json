@@ -52,6 +52,62 @@
   },
   "functions": [
     {
+      "name": "FriendlyInit",
+      "source_path": "src/recovered/friendly_init.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800BBDEC",
+      "size": 12,
+      "target_sha256": "94bf680569feb0507b1caca745ce9e31e22cf510bb27da088845c72e7c97890f",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": ["--dont-force-G0"],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "sf3_friendly_word": "0x801220A0"
+      },
+      "sf2_january_prototype_address": "0x800B6FD8",
+      "sf2_january_prototype_size": 12,
+      "sf2_january_prototype_sha256": "582c4f27aa10c91ac3a1a6d6228e7ffe15ecdc50e7d8ce6d45ddbdb1f018293e",
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "sf3_august_address": "0x800BDA48",
+      "sf3_august_sha256": "be6c8f822edb628c39d1c510f7750867c82ba362439221d7453437b82960cdd9",
+      "sf3_october_address": "0x800BBED4",
+      "sf3_october_sha256": "376e30e2f7b99992e1efb8cc571d64475545736a98473d198943be9c573ed22e",
+      "sf3_demo_ntsc_address": "0x800BC7FC",
+      "sf3_demo_ntsc_sha256": "0aa3de139cb26a849d99339f0b728c9e49d7af84c760a040820f5097465c43a0",
+      "sf3_demo_pal_s_address": "0x800BAB20",
+      "sf3_demo_pal_s_sha256": "94bf680569feb0507b1caca745ce9e31e22cf510bb27da088845c72e7c97890f",
+      "regional_linker_symbols": {
+        "august": { "_gp": "0x80123A80", "sf3_friendly_word": "0x80124234" },
+        "october": { "_gp": "0x80121A58", "sf3_friendly_word": "0x801221C8" },
+        "demo_ntsc": { "_gp": "0x801223F0", "sf3_friendly_word": "0x80122BB0" },
+        "demo_pal_s": { "_gp": "0x801202A0", "sf3_friendly_word": "0x80120A08" }
+      },
+      "sf2_linker_symbols": {
+        "sf2_january_prototype": { "_gp": "0x8011CACC", "sf3_friendly_word": "0x8011D200" }
+      },
+      "entry_evidence": {
+        "January_MAP_name_and_complete_size": "FriendlyInit/12",
+        "all3_words_reachable_with_closed_JR_delay_and_no_calls": true,
+        "unique_raw12_in_each_qualified_full_executable": true,
+        "preceding_JR_delay_and_next_unique_complete_CollisionClearFakeFaces152": true,
+        "full_EXE_and_boot_GP_hashes_before_C": true,
+        "prebody_recursive_JSON_files": 1631,
+        "prebody_nearby_metadata_observations": 152,
+        "all56_distinct_nearby_records_resolved_to_canonical_refs_or_target_only_report_rows": true,
+        "supplemental_post_first_C_audit": {
+          "old_exact_root_scalar_list_observations": 0,
+          "old_greater_than4096_MAX_interval_observations": 0,
+          "timing": "After first C, before publication; not retroactive prebody evidence."
+        },
+        "all332_old_regional_ranges_disjoint_and_all443_old_ENTIRE_ELFs_retained": true,
+        "disc4_excluded": "Existing canonical metadata marks its context interval148, not full152; no selected body, compilation, absence assertion or C credit.",
+        "SF2_retail_excluded": "Canonical metadata has a coordinate, but no original MAP/full152 pin qualified in this round; no selected body, compilation, absence assertion or C credit."
+      },
+      "native_relocation": "Only genuine SW zero,imm(GP) lower16 at wordbyte0. Opcode43/base28/source0 and every remaining full12 bit fixed.",
+      "behavior_notes": "Zero the bound min4/natural4 cell before JR/NOP. No inputs, calls, readback or V0 write. Void/raw32 view does not assert original types/return-formalABI, owner/allocation/null/runtime guarantees. Extern-only binding: zero source data credit.",
+      "source_provenance": "OWN fresh reconstruction; no peer C import or held retry. Complete fullinputs/bootGP/JanuaryMAP12, unique whole12, previousJR-delay and next unique complete canonical152 with closedCFG. Before candidate words, current332regionalranges/443ENTIREELFs and recursive1631JSON/152observations/56distinct metadata individually resolved. Reused canonical EGSDisplayRegisterLevel12 GP rawword setter idiom and unchanged CDKG8/dont-force-G0 recipe selected BEFOREC. FIRSTordinaryprivate retail1.002987915s and unchangedother5 then unchangedFIRSTpublic all5SF3+January12exact. No variants/newtypes/arrays/qualifiers/barriers/profiles/flags/tools or source data. All443oldENTIREELFs/332oldrows/C/APIs/tools/scopes retained. Only newmain12 receives credit; prior152/heldbodies/data/copies get none."
+    },
+    {
       "name": "SysSoundSetExciteConstant",
       "source_path": "src/recovered/sound_excite_constant.c",
       "source_project": "sf3_reconstruction",

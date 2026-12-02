@@ -941,6 +941,7 @@ void ObjectSpecialLightDataInit(uint32_t *block, uint32_t a1, uint32_t a2,
 void iMovementInfoInitPathInfo(uint32_t *movement);
 void iFaceCollisionClearOutTempProximityBits(uint8_t *face);
 void iCollisionAugmentBox(const int32_t *delta, uint32_t *box);
+void FriendlyInit(void);
 void CollisionClearFakeFaces(const uint8_t *object);
 void CollisionGetHumanSphereCenter(const uint8_t *gobj, int32_t y_offset,
                                    int32_t *center);

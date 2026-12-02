@@ -9,10 +9,16 @@ The original checkout at `D:\Claude\SF3` has separate unfinished user work.
 Do not overwrite or import it without reviewing its state.
 
 **Resumed at the user's request.** This source snapshot adds independently
-reconstructed `SysSoundSetExciteConstant`12 after native qualification and
+reconstructed `FriendlyInit`12 after native qualification and
 unchanged first private/public matches in all five SF3 inputs plus January.
-Disc4's rejected adjacency and unqualified SF2 retail receive no C or
-semantic-absence claim. The prior core `npcCrouchRelease`140 was published
+Disc4 and actual SF2 remain unqualified in this round with no C or
+semantic-absence claim. The prior `SysSoundSetExciteConstant`12 was published
+at `494d12c2c6eed2f0bb9320f44c92ba6bc344cfb3`; exact original push
+CI46980385309/job143819499361 succeeded with all40 directRESTsteps,
+immutable29matcher/23guard logs and actual artifact15660751052/47393B.
+Its entire report equals published/local bytes SHA256
+`fc53227e1e53a248612978387b3e65e3af61e5421c92fbf1ffe0a3045b167671`.
+The prior core `npcCrouchRelease`140 was published
 at `25d8365138aa51b504137e318290c54269eab3d9`; original push CI46972170788
 completed successfully with all40 directRESTsteps, immutable29matcher/
 23guard logs and actual artifact15657080038/47361B. Its entire report
@@ -58,11 +64,11 @@ pickup note or private stash is not evidence of publication.
   Its SHA-256 is pinned in `config/bytematch.json`. Retail disc image:
   `D:\Claude\SF3\local\retail\Syphon Filter 3 (USA).bin`, pinned in
   `config/level_overlay_scope.json`. Neither binary is committed.
-- `config/shared_functions.json` has **332 exact C functions / 31,132 bytes**.
-  **331 / 31,080 bytes** lie in the main executable's ByteMatch code scope;
+- `config/shared_functions.json` has **333 exact C functions / 31,144 bytes**.
+  **332 / 31,092 bytes** lie in the main executable's ByteMatch code scope;
   one 52-byte shared function lies in an overlay.
 - The six standalone retail overlays have **164 exact C placements / 14,496
-  bytes**. Five FOG functions add288 bytes. The tracker has **500 exact physical placements / 45,864 bytes**
+  bytes**. Five FOG functions add288 bytes. The tracker has **501 exact physical placements / 45,876 bytes**
   overall. Its full code denominator is **1,255,808 bytes**; data scope is
   **20,664 target-only bytes**.
 - Six standalone overlay categories and four FOG level-overlay categories
@@ -397,6 +403,35 @@ Ignored `local/analysis/npc-crouch-*` holds native/strict-absence/private/
 public/baseline/finish/publication proof and the canonical inventory.
 Native212, JUNGLE3 caller236/232, data and copies get no new credit.
 
+## Native friendly initialization
+
+`FriendlyInit`12 at `0x800BBDEC` is a fresh own reconstruction, with
+January MAP12 at `0x800B6FD8`. The unique complete canonical
+`CollisionClearFakeFaces`152 immediately after each root pins all five SF3
+and January entries. Each full12 is unique, with all3 words reachable,
+previous JR/delay and a closed JR/delay. Only the genuine SWzero GP lower16
+varies; no calls/readback/V0 write. It clears a min4/natural4 word, not a
+claim of original types/return-formal ABI, owner/allocation/null/runtime.
+
+Before candidate words,332 current regional ranges and443 old ENTIREELFs
+were checked, and1631JSON/152 nearby metadata observations were audited.
+All56 distinct records resolve to existing canonical C and its references,
+cross-image/data coordinates, or target-only unrecovered report rows.
+No prior FriendlyInit C or held selection was found or retried.
+Original fullEXE/bootGP/JanuaryMAP, whole12 and next whole152 CFGs/uniqueness
+were then checked before C. Disc4's existing context interval148 is not
+the canonical152. Actual SF2 has no original MAP/full152 pin qualified
+in this round. Neither excluded profile was compiled; no absence claim.
+
+First ordinary private retail12 matched in1.002987915s; unchanged other5
+and unchanged first public C match all six. The preselected canonical GP
+word-setter idiom and unchanged CDK/G8/dont-force-G0 recipe were reused.
+No variants, new types/arrays/qualifiers/barriers/profiles/flags/tools or
+allocated data. All443 old ENTIREELFs/332 old rows/C/APIs/tools/scopes
+retained; the new module makes444 and authored C total457. The tracker
+has501 unique physical placements, not501 authored routines.
+Ignored `local/analysis/friendly-*` contains proof/receipts/inventory.
+
 ## Native sound excite constant setter
 
 `SysSoundSetExciteConstant`12 at `0x800910B0` is a fresh own reconstruction.
@@ -423,8 +458,8 @@ The preselected canonical `EGSDisplayRegisterLevel`12 idiom and unchanged
 CDK/G8/dont-force-G0 recipe were reused, with no variants, types, arrays,
 qualifiers, barriers, new profiles/flags/tools or data allocation.
 All442 old canonical ENTIREELFs/331 old rows/C/APIs/tools/scopes retained;
-the new module makes443 and the authored C total is456. The tracker now
-has500 unique physical placements, not500 authored routines. Ignored
+that round's new module made443 and the authored C total was456. Its tracker
+had500 unique physical placements, not500 authored routines. Ignored
 `local/analysis/sound-excite-*` contains proof/receipts/inventory.
 
 ## Latest private stopped follow-ups
