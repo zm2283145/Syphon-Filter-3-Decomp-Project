@@ -596,6 +596,7 @@ void SysSaveScreen(uint32_t value);
 void SysReallyHalt(void);
 void SysHalt(uint32_t state);
 void SysStartLevel(void);
+void LevelDoRestart(void);
 void LevelTimerSetParameterAndDeath(uint32_t parameter, uint32_t death);
 extern SfAddress sf3_level_timer_target_word;
 void SysStatePush(uint32_t state);
