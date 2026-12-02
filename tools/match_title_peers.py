@@ -23,6 +23,8 @@ def load_manifest():
         "iCardWaitForCompletion": ("0x27F0", 72, "src/recovered/title_card_wait.c"),
         "iInitializeChooser": ("0x4F0C", 20, "src/recovered/title_initialize_chooser.c"),
         "TitlePopModeWrapper_3EA0": ("0x3EA0", 32, "src/recovered/title_pop_wrapper_3ea0.c"),
+        "iUpdateIntro": ("0x531C", 44, "src/recovered/title_update_intro.c"),
+        "iUpdateDemo": ("0x5564", 44, "src/recovered/title_update_demo.c"),
     }
     rows = manifest["functions"]
     if (manifest["version"] != "SCUS_946.40_MAIN" or len(rows) != len(expected)

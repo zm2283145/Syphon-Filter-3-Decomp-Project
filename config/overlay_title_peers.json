@@ -115,6 +115,42 @@
       },
       "source_provenance": "Independent complete retail TITLE.OVL 32-byte entry at file +0x3EA0; predecessor returns before entry and this body ends at JR RA delay slot. It calls decoded target 0x80151B64. Corresponds structurally to SF2 title mode-pop wrappers, but specific original SF3 name is unproven; neutral label and minimal C signature.",
       "report_unit": "TITLE_TitlePopModeWrapper_3EA0_3EA0"
+    },
+    {
+      "name": "iUpdateIntro",
+      "scope": "title_overlay",
+      "address": "0x80153114",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256; name follows SF2 working decomp and is provisional for SF3",
+      "size": 44,
+      "target_sha256": "8fd6bb1f5e18559639b5699007f08cfc6db8e7b3ff03d02e90c86aaaf25d7d59",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x531C",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_update_intro.c",
+      "linker_symbols": {
+        "movieOpenFlag": "0x8014AF10",
+        "titleExecuteIntro": "0x8015450C"
+      },
+      "source_provenance": "Independently located complete unique 44-byte SF3 retail TITLE body at +0x531C. Same fixed conditional native shape as SF2 title update routines; it reads the already verified movieOpenFlag and calls decoded target 0x8015450C. SF2 name inferred from call target and analogous order, provisional for SF3; minimum C types, nominal link only.",
+      "report_unit": "TITLE_iUpdateIntro_531C"
+    },
+    {
+      "name": "iUpdateDemo",
+      "scope": "title_overlay",
+      "address": "0x80153114",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256; name follows SF2 working decomp and is provisional for SF3",
+      "size": 44,
+      "target_sha256": "b3f9daa2e93530fc1508995c615ca19ea59e6a871adca1aa11c65db5c00ccb78",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x5564",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_update_demo.c",
+      "linker_symbols": {
+        "movieOpenFlag": "0x8014AF10",
+        "titlePopMode": "0x80151B64"
+      },
+      "source_provenance": "Independently located complete unique 44-byte SF3 retail TITLE body at +0x5564. Same fixed conditional native shape as SF2 title update routines; it reads the already verified movieOpenFlag and calls decoded target 0x80151B64. SF2 name inferred from call target and analogous order, provisional for SF3; minimum C types, nominal link only.",
+      "report_unit": "TITLE_iUpdateDemo_5564"
     }
   ]
 }
