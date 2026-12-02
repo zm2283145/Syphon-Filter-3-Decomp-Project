@@ -4,6 +4,8 @@ The current tracker credits 164 exact C placements totaling 14,496 bytes in
 the six retail overlay code intervals. Some C routines have distinct exact
 placements in both `MENU.OVL` and `MENU2.OVL`, or in `TITLE.OVL` and
 `TITLE2.OVL`. Prototype and demo overlays supply comparisons only.
+Four unique code-only FOG level overlay scopes are documented separately in
+[the FOG investigation](FOG_LEVEL_OVERLAYS.md); they currently have no C credit.
 
 The USA retail disc has six `BIN/*.OVL` files. The offsets below are offsets
 within the extracted files, not runtime addresses. `INIT.OVL`, `MOVIE.OVL`,

@@ -11,11 +11,44 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CODE_SCOPE = ROOT / "config/overlay_code_scope.json"
 DATA_SCOPE = ROOT / "config/overlay_data_scope.json"
+LEVEL_SCOPE = ROOT / "config/level_overlay_scope.json"
+
+
+def level_modules():
+    scope = json.loads(LEVEL_SCOPE.read_text(encoding="utf-8"))
+    modules = scope["modules"]
+    if len(modules) != 4 or {row["name"] for row in modules} != {
+            "GENERIC.OVL", "AFRICA1.OVL", "AFRICA2.OVL", "JUNGLE3.OVL"}:
+        raise ValueError("Unexpected retail level overlay scope")
+    return modules
+
+
+def level_overlay_units():
+    units = []
+    for module in level_modules():
+        start, end = module["code_start"], module["code_end"]
+        if (start % 4 or end % 4 or start < module["header_end"]
+                or end > module["meaningful_end"] or end <= start):
+            raise ValueError(f"Invalid level overlay code interval: {module['name']}")
+        name = Path(module["name"]).stem
+        units.append({
+            "name": f"overlay/{name}/unrecovered_{start:05X}_{end:05X}",
+            "file": "FOG/" + module["name"],
+            "offset": start, "size": end - start,
+            "target_sha256": module["code_sha256"],
+            "kind": "code", "category": "overlay_code", "recovered": False,
+            "symbols": [(f"Unknown_{name}_{start:05X}", 0, end - start)],
+        })
+    return units
 
 
 def overlay_categories(item):
     """Aggregate and file-specific ByteMatch categories for one overlay unit."""
-    return [item["category"], "overlays", "overlay_" + Path(item["file"]).stem.lower()]
+    categories = [item["category"], "overlays"]
+    if item["file"].startswith("FOG/"):
+        categories.append("level_overlay_code")
+    categories.append("overlay_" + Path(item["file"]).stem.lower())
+    return categories
 
 
 def category_definitions():
@@ -25,10 +58,14 @@ def category_definitions():
         {"id": "overlays", "name": "Supported overlays"},
         {"id": "overlay_code", "name": "Overlay code"},
         {"id": "overlay_data", "name": "Overlay data"},
+        {"id": "level_overlay_code", "name": "FOG level overlay code"},
     ]
     categories.extend({"id": "overlay_" + row["name"].lower(),
                        "name": row["name"] + ".OVL"}
                       for row in code["overlays"])
+    categories.extend({"id": "overlay_" + Path(row["name"]).stem.lower(),
+                       "name": row["name"] + " (FOG)"}
+                      for row in level_modules())
     return categories
 
 
@@ -265,11 +302,11 @@ def expected_overlay_units():
         raise ValueError("Duplicate overlay report unit")
     if len(credits) != sum(unit["recovered"] for unit in units):
         raise ValueError("Credited overlay function has no file")
-    return units
+    return units + level_overlay_units()
 
 
 def verify_overlay_inputs(executable):
-    """Verify supplied retail BIN/*.OVL files and every reported byte range."""
+    """Verify retail overlay files and extracted canonical FOG modules."""
     code, _ = scopes()
     root = Path(executable).parent
     binaries = {}
@@ -281,6 +318,14 @@ def verify_overlay_inputs(executable):
         if sha256(raw[start:end]) != row["code_sha256"]:
             raise ValueError(f"Retail overlay code fingerprint changed: {row['file']}")
         binaries[row["file"]] = raw
+    for module in level_modules():
+        raw = (ROOT / "local/level_overlays" / module["name"]).read_bytes()
+        if (len(raw) != module["sector_count"] * 2048
+                or sha256(raw) != module["sector_sha256"]
+                or sha256(raw[:module["meaningful_end"]]) != module["meaningful_sha256"]
+                or sha256(raw[module["code_start"]:module["code_end"]]) != module["code_sha256"]):
+            raise ValueError(f"Retail level overlay fingerprint changed: {module['name']}")
+        binaries["FOG/" + module["name"]] = raw
     for unit in expected_overlay_units():
         payload = binaries[unit["file"]][unit["offset"]:unit["offset"] + unit["size"]]
         if len(payload) != unit["size"]:

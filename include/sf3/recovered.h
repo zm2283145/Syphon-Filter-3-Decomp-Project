@@ -775,6 +775,7 @@ extern int32_t gLevelGameObjCount;
 int32_t LevelGetGameObjectMatrix(int32_t index, SfMatrixView32 *output);
 void ResetProbTimers(void *state);
 uint8_t *CdLastPos(void);
+uint8_t *SpriteFootFxTextureGet(int index);
 extern SfAddress *gGobjArray;
 extern SfSystemMessageObjectDispatch gDispatchFunctions[];
 typedef struct SfDispatchWord20View {

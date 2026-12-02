@@ -22953,6 +22953,54 @@
         }
       },
       "source_provenance": "Adapted from published SF2 natural C at the pinned source commit. The SF2 January prototype map names a complete 12-byte CdLastPos at 0x800F3C3C. Its LUI/JR/ADDIU body has one aligned complete hit in each supplied SF2 and SF3 executable. The adapted C compiles exactly at both SF2 and all five SF3 addresses using the observed returned data address. The data object's original name, type, and size remain unknown."
+    },
+    {
+      "name": "SpriteFootFxTextureGet",
+      "source_path": "src/recovered/sprite_foot_fx_texture_get.c",
+      "source_project": "sf2",
+      "sf2_source_commit": "606142fd8213a58f55e6feca4d4fbd936e58122c",
+      "address": "0x80058288",
+      "size": 36,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "87186ccde34bf6ad1bbf67dafce2b87cab93ca0122122adcb499b46fe0d44085",
+      "linker_symbols": {
+        "sf3_foot_fx_texture_table": "0x8013202C"
+      },
+      "sf2_january_prototype_address": "0x800565EC",
+      "sf2_january_prototype_sha256": "517fe55b05bf74205573aaa32be3b4ce84628fc4757aba70ce33fcbf03941fea",
+      "sf2_retail_address": "0x80056D28",
+      "sf2_retail_sha256": "d8a584bb0cdb0de47b8fffd43af5c2f3f018738437ba257e23386fde57651d1c",
+      "sf3_august_address": "0x800595C8",
+      "sf3_august_sha256": "7623930354b0253ccb1cdeffbe464753bd68db152d39ce152c3c4486c5963621",
+      "sf3_october_address": "0x80058358",
+      "sf3_october_sha256": "598dd27b4925fb67de83d4a4b0de00c4567b52612f3489cf844f1025a74d117a",
+      "sf3_demo_ntsc_address": "0x80058CC4",
+      "sf3_demo_ntsc_sha256": "2468ff3ca745f448925bf566e48895cbce8ca89cb466ac0ead2276ad6ded1b91",
+      "sf3_demo_pal_s_address": "0x80057B08",
+      "sf3_demo_pal_s_sha256": "1b320ab07111aaa8805fc4e2bf79a403e8e3161a41392806debe5c93bd9ad0b6",
+      "regional_linker_symbols": {
+        "august": {
+          "sf3_foot_fx_texture_table": "0x801341D0"
+        },
+        "october": {
+          "sf3_foot_fx_texture_table": "0x80132154"
+        },
+        "demo_ntsc": {
+          "sf3_foot_fx_texture_table": "0x80132A8C"
+        },
+        "demo_pal_s": {
+          "sf3_foot_fx_texture_table": "0x80130994"
+        }
+      },
+      "sf2_linker_symbols": {
+        "sf2_january_prototype": {
+          "sf3_foot_fx_texture_table": "0x801301AC"
+        },
+        "sf2_retail": {
+          "sf3_foot_fx_texture_table": "0x8012EBE4"
+        }
+      },
+      "source_provenance": "Adapted from published SF2 natural C at the pinned source commit. The SF2 January prototype map names the complete 36-byte function at 0x800565EC. Its full instruction shape has one hit in each supplied SF2 and SF3 executable. The adapted C compiles exactly at both SF2 and all five SF3 addresses with the observed texture-table address. The 44-byte record stride is established; record fields remain unverified."
     }
   ]
 }

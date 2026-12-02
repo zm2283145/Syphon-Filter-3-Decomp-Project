@@ -3,36 +3,46 @@
 The [SF3 project](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project)
 is registered with ByteMatch. Its retail version `SCUS_946.40_MAIN` has a main
 code category, aggregate overlay code/data categories, and one category for
-each of the six retail overlays. The main executable
-and six `BIN/*.OVL` targets are identified by pinned SHA-256 values in
-`config/bytematch.json` and the [overlay scopes](OVERLAYS.md).
+each of six standalone overlays and four unique FOG level overlays. The main
+executable and standalone `BIN/*.OVL` targets are identified by pinned SHA-256
+values in `config/bytematch.json` and the [overlay scopes](OVERLAYS.md). The
+[FOG scope](FOG_LEVEL_OVERLAYS.md) pins all 19 retail container placements and
+the four unique module payloads.
 
 The main-code category covers `0x80010000` through `0x8010B510` (exclusive),
-or 1,029,392 retail bytes. Its 321 reconstructed C routines match 30,536 bytes.
-The six overlay-code intervals cover 220,888 file bytes; 164 verified overlay
-function placements match 14,496 bytes from C. Reused C bodies in distinct
+or 1,029,392 retail bytes. Its 322 reconstructed C routines match 30,572 bytes.
+The six standalone overlay-code intervals cover 220,888 file bytes; 164 verified
+overlay function placements match 14,496 bytes from C. Four FOG level overlay
+intervals add 5,528 target-only code bytes. Reused C bodies in distinct
 retail overlay files are counted at each verified file placement. The
 overlay-data category covers
 20,664 file-backed non-code bytes, with no matched source yet. All uncovered
 scoped bytes remain in their denominators. Prototype matches are research
 evidence and receive no ByteMatch credit.
 
-The file categories follow the SF1 tracker pattern. Each file category shows
-its supported code and file-backed data together; the aggregate categories
-show those same units by code/data type. Overall totals count each unit once.
+The file categories follow the SF1 tracker pattern. Each category shows its
+supported code and file-backed data; the aggregate categories show those same
+units by code/data type. The FOG level modules have code-only partial scopes.
+`GENERIC.OVL` appears in 16 FOG containers but is counted once. Overall totals
+count each unique scoped unit once.
 
 | Category | Total code | Exact C code | File-backed data |
 | --- | ---: | ---: | ---: |
-| `main_code` | 1,029,392 | 30,536 | 0 |
-| `overlays` | 220,888 | 14,496 | 20,664 |
-| `overlay_code` | 220,888 | 14,496 | 0 |
+| `main_code` | 1,029,392 | 30,572 | 0 |
+| `overlays` | 226,416 | 14,496 | 20,664 |
+| `overlay_code` | 226,416 | 14,496 | 0 |
 | `overlay_data` | 0 | 0 | 20,664 |
+| `level_overlay_code` | 5,528 | 0 | 0 |
 | `overlay_init` | 64,560 | 4,392 | 2,072 |
 | `overlay_menu` | 35,048 | 2,924 | 2,424 |
 | `overlay_menu2` | 33,880 | 2,824 | 2,300 |
 | `overlay_movie` | 16,960 | 1,056 | 4,992 |
 | `overlay_title` | 24,376 | 1,752 | 3,528 |
 | `overlay_title2` | 46,064 | 1,548 | 5,348 |
+| `overlay_generic` | 8 | 0 | 0 |
+| `overlay_africa1` | 60 | 0 | 0 |
+| `overlay_africa2` | 1,984 | 0 | 0 |
+| `overlay_jungle3` | 3,476 | 0 | 0 |
 
 The PS-X payload begins at `0x80010000`. The SF2 prototype linker map ends
 its core `.text` with a 16-byte `FlushCache` function immediately before

@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **322 exact C functions, 30,588 code bytes**:
-38 source adaptations from SF1, 179 from SF2, and 105 independently reconstructed
+The SF3 retail build now has **323 exact C functions, 30,624 code bytes**:
+38 source adaptations from SF1, 180 from SF2, and 105 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -963,8 +963,9 @@ This does not establish a runtime overlay load address or add caller C credit.
 | `iCollisionGobjGetLowCeilingBox` | `0x8008FE94` (different offset) | `0x80091B80` | `0x800943C4` | 28 |
 | `ResetProbTimers` | `0x8004B460` | `0x8004B9DC` | `0x8004CEEC` | 32 |
 | `CdLastPos` | `0x800F3C3C` | `0x800F5D1C` | `0x800F8AEC` | 12 |
-| **SF2-sourced subtotal** | | | | **20,728** |
-| **Subtotal from sibling C** | | | | **23,984** |
+| `SpriteFootFxTextureGet` | `0x800565EC` | `0x80056D28` | `0x80058288` | 36 |
+| **SF2-sourced subtotal** | | | | **20,764** |
+| **Subtotal from sibling C** | | | | **24,020** |
 
 SF2's newly published `ResetProbTimers` source matches a unique complete
 32-byte body in each SF3 executable. The SF2 January map supplies its name,
@@ -975,6 +976,9 @@ The SF2 January map also names `CdLastPos`. Its complete 12-byte return of a
 data address occurs once in each of the seven supplied SF2/SF3 executables,
 and the adapted C compiles exactly at every address. The returned data
 object's original type and size are still unknown.
+SF2's `SpriteFootFxTextureGet` also retains its complete 36-byte shape in
+all five SF3 executables. The adapted C reproduces each build using the
+observed table address and 44-byte stride; table fields are not established.
 
 `SpriteDestroyMulti` is an eight-byte `JR RA` with a word store at input
 offset 4 in the delay slot. Both SF2 prototype maps name it immediately
@@ -1885,7 +1889,7 @@ the SF3 code returns the matching node address.
 | `GSDeactivateGameObject` | `0x8009E114` | `0x800A5CEC` | 56 |
 | `SetNextTickAllowMsgLongText` | `0x800A4D7C` | `0x800ACC00` | 32 |
 | **SF3 map-guided/native subtotal** | | | **6,604** |
-| **Grand total** | | | **30,588** |
+| **Grand total** | | | **30,624** |
 
 The newly reconstructed `TextSetStringSpeed` calls the independently bounded
 64-byte `iGetString` entry, returns zero when that entry yields no string,
@@ -2896,7 +2900,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 322 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 323 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -2931,7 +2935,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 30,588 exact bytes, 30,536 lie in the main code scope
+module ownership. Of the 30,624 exact bytes, 30,572 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

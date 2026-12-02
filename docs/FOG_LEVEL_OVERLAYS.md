@@ -54,8 +54,10 @@ hashes, selected code intervals, and terminal return instructions. Extraction
 writes one canonical full-sector payload per unique module to `local/`; no
 retail game bytes belong in Git. Existing output files are checked by hash.
 
-For ByteMatch, use four unique `level_overlay_code` target scopes keyed by
-module and sector SHA256. Retain all 19 FOG placements as provenance, with
-`GENERIC.OVL` counted once in the code denominator. Add a level-overlay data
-scope only after the loader or a section map establishes actual initialized
-data boundaries.
+ByteMatch now tracks the four unique code intervals as target-only units in
+`level_overlay_code` and per-module categories. All 19 FOG placements remain
+provenance, with `GENERIC.OVL` counted once in the denominator. The source-only
+tracker needs canonical local extracts: run the verifier above with `--out`
+before generating a fresh report. The committed report and CI do not contain
+game bytes. A level-overlay data scope needs stronger loader or section-map
+evidence for the uncertain ranges.
