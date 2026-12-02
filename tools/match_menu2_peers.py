@@ -22,6 +22,10 @@ def load_manifest():
         "MenuFunction_00EEC": ("0x1128", 64, "src/recovered/menu_peer_0eec.c"),
         "MenuFunction_06F4C": ("0x6CF0", 44, "src/recovered/menu_peer_6f4c.c"),
         "MenuFunction_01BCC": ("0x1E00", 40, "src/recovered/menu_peer_1bcc.c"),
+        "MenuFunction_01D20": ("0x1ED8", 52, "src/recovered/menu_peer_1d20.c"),
+        "MenuFunction_01634": ("0x1830", 48, "src/recovered/menu_peer_1634.c"),
+        "MenuFunction_021D4": ("0x2360", 64, "src/recovered/menu_peer_21d4.c"),
+        "MenuFunction_01BF4": ("0x1E28", 64, "src/recovered/menu_peer_1bf4.c"),
     }
     rows = manifest["functions"]
     if (manifest["version"] != "SCUS_946.40_MAIN" or len(rows) != len(expected)
