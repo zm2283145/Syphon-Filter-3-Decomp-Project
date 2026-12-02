@@ -281,6 +281,7 @@ SfAddress snd_FindMIDIBlock(uint32_t id);
 SfAddress snd_GetVoiceStatusPtr(uint32_t voice);
 void snd_InitVoiceAllocator(void);
 uint32_t snd_GetTick(void);
+uint32_t snd_GetXAPos(void);
 extern uint32_t sf3_sound_transferring;
 extern SfAddress sf3_sound_transfer_callback;
 extern SfAddress sf3_sound_bank_head;

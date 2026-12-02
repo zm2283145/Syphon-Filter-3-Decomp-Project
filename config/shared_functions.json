@@ -52,6 +52,284 @@
   },
   "functions": [
     {
+      "name": "snd_GetXAPos",
+      "address": "0x800FBDF8",
+      "size": 12,
+      "source_path": "src/recovered/sound_xa_position.c",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "sf_xa_position_word": "0x801220E0"
+      },
+      "target_sha256": "3a24616ff22c8661491d6c5e5fa82b296e5a3843993d6027565aabc3467f8e70",
+      "source_project": "sf2",
+      "source_commit": "38407921880263c17168a112ed077aabcc7f3f86",
+      "source_file": "src/recovered/sound_xa_position.c",
+      "sf2_source_git_blob": "ac095306dc4a9b51cf519e76e9057a4ebbe67bf9",
+      "sf2_required_header_git_blob": "b61b6894e9b30848067f125b01a4a7267c5ee7e2",
+      "sf2_native_ledger_git_blob": "dda968550e047e3ab9a4938c9ea91db582c9452f",
+      "sf2_retail_address": "0x800F9A88",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "sf_xa_position_word": "0x80124274"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "sf_xa_position_word": "0x80122208"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "sf_xa_position_word": "0x80122BF0"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "sf_xa_position_word": "0x80120A48"
+        }
+      },
+      "prototype_c_verified": true,
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "sf3_august_address": "0x800FDC54",
+      "sf3_august_sha256": "5ffa91fa25fdd0f893736aeb9c3f528379ce76a4a8e7068e7fd2a931b887455f",
+      "sf3_october_address": "0x800FC01C",
+      "sf3_october_sha256": "9c72a78e7b200fe4e761f57c801e1f3cdd1617108ef504f0cd554970a2d941d7",
+      "sf3_demo_ntsc_address": "0x800FC83C",
+      "sf3_demo_ntsc_sha256": "a37b7b2367d624e52c3184c37d8b5ae606bbac9745306a1115413d9621a8f642",
+      "sf3_demo_pal_s_address": "0x800FAC38",
+      "sf3_demo_pal_s_sha256": "3a24616ff22c8661491d6c5e5fa82b296e5a3843993d6027565aabc3467f8e70",
+      "sf2_prototype_address": "0x800F3634",
+      "sf2_prototype_size": 12,
+      "sf2_prototype_sha256": "99838d9736e278330a1eb76b9981b0b5c8ee4c201930b9908bf3bcfab8d89631",
+      "sf2_january_prototype_address": "0x800F79E8",
+      "sf2_january_prototype_size": 12,
+      "sf2_january_prototype_sha256": "dbe01adab058bbe2493e1e5b7f1a95b7c3411690e0c0f123b38cd0b4636d19fc",
+      "source_provenance": "ONLYcompletePUBLICSF2R102/SANITIZED38407921880263c17168a112ed077aabcc7f3f86/sound_xa_position.c/ac095306dc4a9b51cf519e76e9057a4ebbe67bf9,requiredheaderb61b6894e9b30848067f125b01a4a7267c5ee7e2/ownledgerdda968550e047e3ab9a4938c9ea91db582c9452f GitblobSHAauthenticated.UNCHANGEDbody/includeONLY/existinguint32/no newtypes.BEFOREbody/C WHOLE68=PlayingXA56+namedGetXAPos12 EACHuniqueALL5actual+BOTHtrueoriginals/bothMAP56-12extents/EXE+MAPSHA. THREEindividuallydecodedGP-LWfields/realJAL16/closedJ28target40 onlyvary; allrelativebranches/delaysFIXED. GenuineJAL16 MUST freshlymatchcompletecanonicalGetTick12 includingitsrealGP+wordbinding.RealentrybootGP+124LUI/+128ADDIU/onlypriorBSS28to16 verifiedALL7/canonicalinitializer+TickGPbindingsagree. NotgenericGPgetterorblanketdatadelta. RootANONYMOUSmin4word actual801220E0/disc48011869C/Jan8011D244; contextflag actual801220E8 andnameddone_lag80122110 independentlydecoded. Contextflag/root spacings8remain, namedlag differs36originalvs40actual; unequaldatarelocationsNOTtransplanted. BOTHrawMAPorders done_lag verified.sf_xa_position_word AUTHOREDmutablealias/NOToriginalSDKglobalname/type/dataowner/initialvalues/contents/units/origin/status/enum/capacity/hostABI. FULLraw32loadreturn/no guards/narrowing/normalization/scaling/interpretation/status/dataemission.Closed12/JR4+NOP8/all3instructions/noalignment; PlayingXA56/canonicalTick12/boot/data onlyREFERENCE/noextraC.FIRSTunchangedpeerbodyprivatewhole12/all7 EXACT12.659231400000863s; identicalFIRSTpublicwhole7 EXACT11.12776329999906s/defaultCDK-G8/EXISTINGnativeSDA/dont-force-G0/real_gp/no newprofile/flags/tools.All263oldnames+intervalsexcludedBEFOREbody/compiler/countonce/all263oldrows/C/APIs unchanged; no peerprivateLock/Unlock/TickRate/MIDI/volume/scalar/math/provider/parent/GPUdraftread/retry/qualifiers/constraints/volatile/barriers/padding/returnABIforcing.SanitizedPUBLICsourcepin/source-header-ledgerblobs independentlyauthenticated BEFOREpromotion.",
+      "entry_evidence": {
+        "entire_published_native_peer12_include_only_adaptation": true,
+        "sanitized_public_source_counterpart_same_C_header_ledger_blobs_authenticated": true,
+        "whole68_PlayingXA56_getter12_independently_unique_all7": true,
+        "references": {
+          "retail": {
+            "complete68_PlayingXA56_plus_GetXAPos12_unique_ALL7": true,
+            "full_context_address": "0x800FBDC0",
+            "full_context_sha256": "74eb4ab28fc285391ad4add1f01dfb3a0d8c3cc16b5296c752e5db477f26dc5f",
+            "only_three_separate_decoded_GP_fields_one_genuine_JAL_one_closed_J_vary": true,
+            "all_relative_branches_and_delays_fixed": true,
+            "genuine_J28_target40_verified": true,
+            "genuine_JAL16_points_to_independently_fresh_canonical_whole_GetTick12": true,
+            "actual_canonical_GetTick_address": "0x80107A94",
+            "actual_canonical_GetTick_sha256": "77a91d9b4b9a2f0cbf0616257a871ea8c237bf01148cf113125d18f344404cf1",
+            "three_GP_roles_independently_decoded_NOT_uniform_data_delta": {
+              "anonymous_context_flag": {
+                "site_offset": 0,
+                "signed_GP_offset": 1968,
+                "absolute_address": "0x801220E8"
+              },
+              "named_original_done_lag_context": {
+                "site_offset": 24,
+                "signed_GP_offset": 2008,
+                "absolute_address": "0x80122110"
+              },
+              "anonymous_root_word": {
+                "site_offset": 56,
+                "signed_GP_offset": 1960,
+                "absolute_address": "0x801220E0"
+              }
+            },
+            "root_not_generic_GP_getter_identity": true,
+            "anonymous_root_min4_raw_mutable_word_no_SDK_original_symbol_type_or_owner": true,
+            "real_PS1_EXE_entry": "0x800FB368",
+            "boot_reference_136_sha256": "46f444229714b3962edd0c38d53f22f8c5c31187829ed351d7f32c66182133e3",
+            "boot_only_prior_control_flow_closed_BSS_loop28_to16": true,
+            "actual_boot_GP_LUI_entry_plus124_ADDIU128": true,
+            "actual_boot_GP_agrees_with_canonical_initializer_and_tick_bindings": true,
+            "full_raw32_return_no_guard_normalization_narrowing_scaling_status_or_units": true,
+            "root_closed12_JR4_NOP8_all_three_instructions_no_alignment": true,
+            "context56_Tick12_boot_data_extra_C_or_data_emission": false,
+            "original_global_name_type_owner_initial_value_units_origin_status_enum_capacity_or_ABI_claimed": false,
+            "private_peer_SDK_or_other_held_source_read_or_retried": false
+          },
+          "august": {
+            "complete68_PlayingXA56_plus_GetXAPos12_unique_ALL7": true,
+            "full_context_address": "0x800FDC1C",
+            "full_context_sha256": "86105e68400e1df2dbe4dd56d3e4b1fdb69f22010ced75a10e2c2c9de758aeb1",
+            "only_three_separate_decoded_GP_fields_one_genuine_JAL_one_closed_J_vary": true,
+            "all_relative_branches_and_delays_fixed": true,
+            "genuine_J28_target40_verified": true,
+            "genuine_JAL16_points_to_independently_fresh_canonical_whole_GetTick12": true,
+            "actual_canonical_GetTick_address": "0x801098F0",
+            "actual_canonical_GetTick_sha256": "e8d5bdf90e982747522c93ca3daea6e777ecd4a03938ae57491f40264c004ace",
+            "three_GP_roles_independently_decoded_NOT_uniform_data_delta": {
+              "anonymous_context_flag": {
+                "site_offset": 0,
+                "signed_GP_offset": 2044,
+                "absolute_address": "0x8012427C"
+              },
+              "named_original_done_lag_context": {
+                "site_offset": 24,
+                "signed_GP_offset": 2084,
+                "absolute_address": "0x801242A4"
+              },
+              "anonymous_root_word": {
+                "site_offset": 56,
+                "signed_GP_offset": 2036,
+                "absolute_address": "0x80124274"
+              }
+            },
+            "root_not_generic_GP_getter_identity": true,
+            "anonymous_root_min4_raw_mutable_word_no_SDK_original_symbol_type_or_owner": true,
+            "real_PS1_EXE_entry": "0x800FD1C4",
+            "boot_reference_136_sha256": "8bc11c0bce6d02b5cba9fbd498d561ced30e98d8b1039fc439fed31142cf81fa",
+            "boot_only_prior_control_flow_closed_BSS_loop28_to16": true,
+            "actual_boot_GP_LUI_entry_plus124_ADDIU128": true,
+            "actual_boot_GP_agrees_with_canonical_initializer_and_tick_bindings": true,
+            "full_raw32_return_no_guard_normalization_narrowing_scaling_status_or_units": true,
+            "root_closed12_JR4_NOP8_all_three_instructions_no_alignment": true,
+            "context56_Tick12_boot_data_extra_C_or_data_emission": false,
+            "original_global_name_type_owner_initial_value_units_origin_status_enum_capacity_or_ABI_claimed": false,
+            "private_peer_SDK_or_other_held_source_read_or_retried": false
+          },
+          "october": {
+            "complete68_PlayingXA56_plus_GetXAPos12_unique_ALL7": true,
+            "full_context_address": "0x800FBFE4",
+            "full_context_sha256": "2c9889fb831cffc84fb48fbae2ddc05217b0491f8c113dd1132b622b906bbb6f",
+            "only_three_separate_decoded_GP_fields_one_genuine_JAL_one_closed_J_vary": true,
+            "all_relative_branches_and_delays_fixed": true,
+            "genuine_J28_target40_verified": true,
+            "genuine_JAL16_points_to_independently_fresh_canonical_whole_GetTick12": true,
+            "actual_canonical_GetTick_address": "0x80107CB8",
+            "actual_canonical_GetTick_sha256": "c67d8389b5d382a54b1877b58b031b1b0d5536ad592bfa2711ef30dbd8948d4d",
+            "three_GP_roles_independently_decoded_NOT_uniform_data_delta": {
+              "anonymous_context_flag": {
+                "site_offset": 0,
+                "signed_GP_offset": 1976,
+                "absolute_address": "0x80122210"
+              },
+              "named_original_done_lag_context": {
+                "site_offset": 24,
+                "signed_GP_offset": 2016,
+                "absolute_address": "0x80122238"
+              },
+              "anonymous_root_word": {
+                "site_offset": 56,
+                "signed_GP_offset": 1968,
+                "absolute_address": "0x80122208"
+              }
+            },
+            "root_not_generic_GP_getter_identity": true,
+            "anonymous_root_min4_raw_mutable_word_no_SDK_original_symbol_type_or_owner": true,
+            "real_PS1_EXE_entry": "0x800FB58C",
+            "boot_reference_136_sha256": "0ddd7e5ab17607f7ffefe762da8de83f907f05dde1897529e1e7841764d096a7",
+            "boot_only_prior_control_flow_closed_BSS_loop28_to16": true,
+            "actual_boot_GP_LUI_entry_plus124_ADDIU128": true,
+            "actual_boot_GP_agrees_with_canonical_initializer_and_tick_bindings": true,
+            "full_raw32_return_no_guard_normalization_narrowing_scaling_status_or_units": true,
+            "root_closed12_JR4_NOP8_all_three_instructions_no_alignment": true,
+            "context56_Tick12_boot_data_extra_C_or_data_emission": false,
+            "original_global_name_type_owner_initial_value_units_origin_status_enum_capacity_or_ABI_claimed": false,
+            "private_peer_SDK_or_other_held_source_read_or_retried": false
+          },
+          "demo_ntsc": {
+            "complete68_PlayingXA56_plus_GetXAPos12_unique_ALL7": true,
+            "full_context_address": "0x800FC804",
+            "full_context_sha256": "f525614d25d618acf60c5d120e627a59c59d4567e90966b1ed633106868ca223",
+            "only_three_separate_decoded_GP_fields_one_genuine_JAL_one_closed_J_vary": true,
+            "all_relative_branches_and_delays_fixed": true,
+            "genuine_J28_target40_verified": true,
+            "genuine_JAL16_points_to_independently_fresh_canonical_whole_GetTick12": true,
+            "actual_canonical_GetTick_address": "0x80108478",
+            "actual_canonical_GetTick_sha256": "788f73cf9384f6626b53549666280eaeb48627569423699d4bfce37695c4eaec",
+            "three_GP_roles_independently_decoded_NOT_uniform_data_delta": {
+              "anonymous_context_flag": {
+                "site_offset": 0,
+                "signed_GP_offset": 2056,
+                "absolute_address": "0x80122BF8"
+              },
+              "named_original_done_lag_context": {
+                "site_offset": 24,
+                "signed_GP_offset": 2096,
+                "absolute_address": "0x80122C20"
+              },
+              "anonymous_root_word": {
+                "site_offset": 56,
+                "signed_GP_offset": 2048,
+                "absolute_address": "0x80122BF0"
+              }
+            },
+            "root_not_generic_GP_getter_identity": true,
+            "anonymous_root_min4_raw_mutable_word_no_SDK_original_symbol_type_or_owner": true,
+            "real_PS1_EXE_entry": "0x800FBDAC",
+            "boot_reference_136_sha256": "97c9e5968228c456e76a2552c5dd118e6754f9f476b0bce6f61bae03bfade0bd",
+            "boot_only_prior_control_flow_closed_BSS_loop28_to16": true,
+            "actual_boot_GP_LUI_entry_plus124_ADDIU128": true,
+            "actual_boot_GP_agrees_with_canonical_initializer_and_tick_bindings": true,
+            "full_raw32_return_no_guard_normalization_narrowing_scaling_status_or_units": true,
+            "root_closed12_JR4_NOP8_all_three_instructions_no_alignment": true,
+            "context56_Tick12_boot_data_extra_C_or_data_emission": false,
+            "original_global_name_type_owner_initial_value_units_origin_status_enum_capacity_or_ABI_claimed": false,
+            "private_peer_SDK_or_other_held_source_read_or_retried": false
+          },
+          "demo_pal_s": {
+            "complete68_PlayingXA56_plus_GetXAPos12_unique_ALL7": true,
+            "full_context_address": "0x800FAC00",
+            "full_context_sha256": "cc56a0bd140580fa88d506542d42e89d08afb85ec05b269707334741d3120fa8",
+            "only_three_separate_decoded_GP_fields_one_genuine_JAL_one_closed_J_vary": true,
+            "all_relative_branches_and_delays_fixed": true,
+            "genuine_J28_target40_verified": true,
+            "genuine_JAL16_points_to_independently_fresh_canonical_whole_GetTick12": true,
+            "actual_canonical_GetTick_address": "0x80106874",
+            "actual_canonical_GetTick_sha256": "77a91d9b4b9a2f0cbf0616257a871ea8c237bf01148cf113125d18f344404cf1",
+            "three_GP_roles_independently_decoded_NOT_uniform_data_delta": {
+              "anonymous_context_flag": {
+                "site_offset": 0,
+                "signed_GP_offset": 1968,
+                "absolute_address": "0x80120A50"
+              },
+              "named_original_done_lag_context": {
+                "site_offset": 24,
+                "signed_GP_offset": 2008,
+                "absolute_address": "0x80120A78"
+              },
+              "anonymous_root_word": {
+                "site_offset": 56,
+                "signed_GP_offset": 1960,
+                "absolute_address": "0x80120A48"
+              }
+            },
+            "root_not_generic_GP_getter_identity": true,
+            "anonymous_root_min4_raw_mutable_word_no_SDK_original_symbol_type_or_owner": true,
+            "real_PS1_EXE_entry": "0x800FA1A8",
+            "boot_reference_136_sha256": "4e33ad439aff1a1aaf94a5a178bc072850ec024942c38506eab9e9c9ffbf3433",
+            "boot_only_prior_control_flow_closed_BSS_loop28_to16": true,
+            "actual_boot_GP_LUI_entry_plus124_ADDIU128": true,
+            "actual_boot_GP_agrees_with_canonical_initializer_and_tick_bindings": true,
+            "full_raw32_return_no_guard_normalization_narrowing_scaling_status_or_units": true,
+            "root_closed12_JR4_NOP8_all_three_instructions_no_alignment": true,
+            "context56_Tick12_boot_data_extra_C_or_data_emission": false,
+            "original_global_name_type_owner_initial_value_units_origin_status_enum_capacity_or_ABI_claimed": false,
+            "private_peer_SDK_or_other_held_source_read_or_retried": false
+          }
+        },
+        "both_true_named_original_map56_12_extents_and_EXE_MAP_SHAs_verified": true,
+        "named_done_lag_label_BOTH_raw_MAP_orders_verified": true,
+        "genuine_JAL16_freshly_matches_complete_canonical_GetTick12_and_GP_word": true,
+        "closed_J28_target40_only_three_GP_fields_one_JAL_one_J_reviewed": true,
+        "all_relative_branches_and_delays_fixed": true,
+        "real_boot_GP_plus_canonical_initializer_tick_bindings_corrobate_identity": true,
+        "root_flag_named_done_lag_GP_roles_independent_nonuniform_data_relocations": true,
+        "authored_alias_NOT_official_SDK_global_name_or_original_data_type": true,
+        "existing_same_CDK_G8_dont_force_G0_profile_no_new_flags_or_tool_changes": true,
+        "all263_canonical_names_and_intervals_excluded_before_body_or_compiler": true,
+        "root_full_raw_word_no_guard_narrowing_scaling_normalization_or_status": true,
+        "original_data_owner_contents_initial_value_units_origin_enum_capacity_or_host_ABI_claimed": false,
+        "PlayingXA56_Tick12_boot_data_or_alignment_extra_C_or_byte_credit": false
+      },
+      "behavior_notes": "ReturnFULL32-bitrawloadfromANONYMOUSminimum4mutableSDKword.Functionlocaluint32extern sf_xa_position_word isAUTHOREDalias/notoriginalSDKglobalname/type/dataowner/contents/initialvalues/units/origin/status/enum/capacity/hostABI. Noargs/guards/narrowing/scaling/normalization/status/writes/dataemission. BEFOREbody/Cwhole68 PlayingXA56+getter12 uniqueall7/realJAL16freshcanonicalTick12/closedJ28to40/bootGP+3individualGPloads/BOTHMAPnames+done_lagbothorders. Unequaldatarelocations independentlydecoded/notgenericGPgetteridentity. Only12/JR4NOP8 credited; context56/canonicalTick12/boot/data/alignmentcreditZERO. ExistingnativeSDAprofileunchanged/publicsanitizedsourcepin3840792."
+    },
+    {
       "name": "EGSMathINT_SolveLinear3VectorEquationForParameters",
       "address": "0x800245D8",
       "size": 88,

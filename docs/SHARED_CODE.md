@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **263 exact C functions, 27,472 code bytes**:
-27 source adaptations from SF1, 160 from SF2, and 76 independently reconstructed
+The SF3 retail build now has **264 exact C functions, 27,484 code bytes**:
+27 source adaptations from SF1, 161 from SF2, and 76 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -865,8 +865,30 @@ This does not establish a runtime overlay load address or add caller C credit.
 | `snd_GetVoiceStatusPtr` | `0x800FD584` | `0x800F68C0` | `0x80100318` | 28 |
 | `snd_InitVoiceAllocator` | `0x800FCDE0` | `0x800F611C` | `0x800FFB74` | 72 |
 | `snd_GetTick` | `0x80104D30` | `0x800FE2CC` | `0x80107A94` | 12 |
-| **SF2-sourced subtotal** | | | | **19,900** |
-| **Subtotal from sibling C** | | | | **21,876** |
+| `snd_GetXAPos` | `0x800F9A88` | `0x800F3634` | `0x800FBDF8` | 12 |
+| **SF2-sourced subtotal** | | | | **19,912** |
+| **Subtotal from sibling C** | | | | **21,888** |
+
+Sanitized public SF2 `38407921880263c17168a112ed077aabcc7f3f86`
+supplies the complete 12-byte XA-position getter, with unchanged body and
+include-path adaptation only. Before reading that body, the entire paired
+`snd_PlayingXA`56/getter12 context was independently unique in all five
+actual builds and both whole named originals. Its real JAL at 16 freshly
+matches the complete canonical `snd_GetTick`12; the closed jump at 28
+targets 40. Three separate GP loads and the actual startup GP were
+decoded independently. The root/context flag and named `done_lag` do not
+share a uniform data relocation.
+
+The function returns the full raw word from an anonymous mutable minimum
+4-byte view. `sf_xa_position_word` is an authored alias, not a recovered
+SDK global name, type, data owner or initial value. No units, origin,
+status, enum, allocation or host ABI is inferred; no guard, normalization,
+narrowing, scaling, write or data definition is introduced. All three
+instructions, JR4/NOP8, are matched; context56, canonical tick12, boot and
+data remain references with no additional C or alignment credit. The
+first unchanged private and identical public modules match all seven
+executables using the existing CDK/G8/native-SDA profile and real GP,
+without new types, flags or tool changes.
 
 SF2 pin `88d4c8dc446fd6a547e6c266e0aff6417e35d6df` supplies the complete
 12-byte tick getter, changed only at the include. The first private and
@@ -1663,7 +1685,7 @@ the SF3 code returns the matching node address.
 | `EGSMathArccos` | `0x8002917C` | `0x80029E88` | 80 |
 | `EGSMathINT_SolveLinear3VectorEquationForParameters` | `0x8002386C` | `0x800245D8` | 88 |
 | **SF3 map-guided/native subtotal** | | | **5,596** |
-| **Grand total** | | | **27,472** |
+| **Grand total** | | | **27,484** |
 
 The **own reconstruction** 88-byte linear-vector wrapper reads three full
 signed words at offsets 0/4/8 from each of four **16-byte-stride** records.
@@ -2127,7 +2149,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 263 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 264 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -2162,7 +2184,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 27,472 exact bytes, 27,420 lie in the main code scope
+module ownership. Of the 27,484 exact bytes, 27,432 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
