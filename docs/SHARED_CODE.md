@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **265 exact C functions, 27,496 code bytes**:
-27 source adaptations from SF1, 161 from SF2, and 77 independently reconstructed
+The SF3 retail build now has **266 exact C functions, 27,528 code bytes**:
+27 source adaptations from SF1, 161 from SF2, and 78 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -1685,8 +1685,27 @@ the SF3 code returns the matching node address.
 | `EGSMathArccos` | `0x8002917C` | `0x80029E88` | 80 |
 | `EGSMathINT_SolveLinear3VectorEquationForParameters` | `0x8002386C` | `0x800245D8` | 88 |
 | `snd_IsCurrentTransferComplete` | `0x800F55A4` | `0x800FEFFC` | 12 |
-| **SF3 map-guided/native subtotal** | | | **5,608** |
-| **Grand total** | | | **27,496** |
+| `SysSoundIsXAPlaying` | `0x800891BC` | `0x80090028` | 32 |
+| **SF3 map-guided/native subtotal** | | | **5,640** |
+| **Grand total** | | | **27,528** |
+
+The **own reconstruction** `SysSoundIsXAPlaying`32 returns the unsigned
+low eight bits of the full result from the actual `snd_PlayingXA`56.
+This is not boolean normalization: 256 becomes 0 and 511 becomes 255
+at the wrapper's full-word call boundary, not a claim that the native
+callee produces those runtime values. Public SF1
+`396f375740b9417a064bd22ea0272f44d1b57e93` supplied a metadata lead only;
+its mixed 59-function C body was not read or partially imported.
+
+SF1's 12-byte `PlayingXA` is **not** SF3's 56-byte SDK callee. Before
+own C, the complete wrapper32 was uniquely located in all seven inputs
+with its genuine call target fixed. The full SDK56/canonical XA getter12
+context68, canonical tick12, individual GP word roles, real boot GP and
+both original maps and hashes were independently rechecked. The first
+ordinary private and identical public whole32 match all seven inputs
+with default CDK/G8/G0. The SDK declaration is only an authored nullary
+full-word call view, not recovered SDK C or an original type/ABI claim.
+SDK56, existing getters, boot, data and alignment earn no additional credit.
 
 The **own reconstruction** 12-byte transfer-complete predicate returns 1
 exactly when the **full** existing `sf3_sound_transferring` word is zero,
@@ -2170,7 +2189,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 265 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 266 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -2205,7 +2224,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 27,496 exact bytes, 27,444 lie in the main code scope
+module ownership. Of the 27,528 exact bytes, 27,476 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

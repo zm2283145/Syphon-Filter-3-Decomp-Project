@@ -52,6 +52,258 @@
   },
   "functions": [
     {
+      "name": "SysSoundIsXAPlaying",
+      "address": "0x80090028",
+      "size": 32,
+      "source_path": "src/recovered/sound_xa_playing.c",
+      "linker_symbols": {
+        "snd_PlayingXA": "0x800FBDC0"
+      },
+      "target_sha256": "8b501dd80ba030f0542c492d44315a34f4bf5f7f25c3bce6072c6227a112fae6",
+      "source_project": "sf3_reconstruction_from_sf2_map",
+      "regional_linker_symbols": {
+        "august": {
+          "snd_PlayingXA": "0x800FDC1C"
+        },
+        "october": {
+          "snd_PlayingXA": "0x800FBFE4"
+        },
+        "demo_ntsc": {
+          "snd_PlayingXA": "0x800FC804"
+        },
+        "demo_pal_s": {
+          "snd_PlayingXA": "0x800FAC00"
+        }
+      },
+      "prototype_c_verified": true,
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "sf3_august_address": "0x800914EC",
+      "sf3_august_sha256": "aca41d592e3be3bfe530302e5edc85d4a2a1c84a6068fd7048a2d7742c6af856",
+      "sf3_october_address": "0x80090110",
+      "sf3_october_sha256": "ec7ef270fd005dc1bdb7db36f3e1849073e04489a10ed55f2eed1a0c460826f7",
+      "sf3_demo_ntsc_address": "0x80090A28",
+      "sf3_demo_ntsc_sha256": "c3178f5fb42eab4885fa4e4ed1610b5ff70942cf63b02d5bba3e65511ba24f78",
+      "sf3_demo_pal_s_address": "0x8008F718",
+      "sf3_demo_pal_s_sha256": "1c39bbea6099733ac7b4c101edc424db170d88bba2c7be5661d56597f2dfea81",
+      "sf2_prototype_address": "0x800891BC",
+      "sf2_prototype_size": 32,
+      "sf2_prototype_sha256": "b6a1739752c2a00798018758617f948d4665d24c9984c1a27d3741b5d1bb0ec6",
+      "sf2_january_prototype_address": "0x8008BEC8",
+      "sf2_january_prototype_size": 32,
+      "sf2_january_prototype_sha256": "0829ec5f97a068cd44e261537340818431ac3eccd7e599f12c64fc38d2345f7e",
+      "source_provenance": "OWNnativecomplete32 reconstruction/NOpeerC/headerbodyimport.PUBLICSF1R48396f375740b9417a064bd22ea0272f44d1b57e93 METAleadONLY/authenticatedmetadata86d4a2b747addceba4d36eaba710c87d97fc6bf4/mixed59C7dbedbe6d4c0f380dc469751d64a4499d9bf119dNOTread/NOpartialmodulefragmentC/ELFcredit.All265names+actualintervalsexcludedBEFOREC/priorholdschecked/SF2publicae7e9ade math88 alreadyownR97canonical excludedBEFOREbody/C. SF1voice80 fullactual7e3540/protod28e hashesauthenticated/onlygenuineclosedJ44to72 varies/zeroWHOLE80candidatesALL7/no voiceC/bodyread/import/credit.BEFOREOWNwrapperC ownBOTHMAPnamedSysSoundIsXAPlaying32(disc4891BC/Jan8BEC8) independentlyuniqueALL5actual+BOTHtrueoriginals withGENUINEJAL8 fixedtoindependentlygroundedACTUALsnd_PlayingXA56. Complete68=SDK56+canonicalGetXAPos12freshuniqueALL7/fullhashesverified; ONLY3individualGPfields/JAL16freshcanonicalGetTick12/closedJ28to40 vary; allotherwords/relativebranches/delaysfixed. RealEXEentryGP+124LUI/+128ADDIU/onlypriorBSS28to16/freshboot136hash/3nonuniformGPwordroles/canonicalXA12andTick12hashes+bindings/BOTHMAP32-56-12-12+EXE-MAPSHAs verified. SF1genuinePlayingXA12NOTSF3SDK56/no calleeidentitytransplant/GPRAMsymboltransplant/getterC.Ownuint32nullarycallview/snd_PlayingXAexternalONLY/no originalSDKtype/prototype/ABI/units/status/runtimeoutcomeclaim.ReturnunsignedLOW8 ofFULL32actualcallee result/&ffu:256to0/511to255 areWRAPPERport-carriersemantics, NOTnativecallee runtimevalues guarantee/notboolean normalization/guard/caching/replacementalgorithm. Onlyclosed32/all8reachable/RA16/realANDIff20/JR24/SPdelay28/noalignment credited;SDK56/canonicalgetters/boot/data0extraC/no newtypes/dataemit.FIRSTproperOWNprivatewhole32ALL7 EXACT11.815847999998368s;identicalFIRSTpublicwhole7 EXACT14.67512210001587s/defaultCDK-G8-G0/no newprofiles/flags/qualifiers/volatile/barriers/constraints/asm/ABIforcing/matcherchanges.All265oldrows/C/APIs preserved/countonce. Privateheldbank128/MIDIinsert76/scale104/twoVector324/peerprivateSDK/math/scalar/frame/GPUdrafts untouched/notread/retried; pause28 uncompilednativequeue/referenceONLY/no extraC.",
+      "entry_evidence": {
+        "OWNcomplete32_native_reconstruction_peer_PUBLIC_metadata_only": true,
+        "peer_metadata_lead_only": {
+          "commit": "396f375740b9417a064bd22ea0272f44d1b57e93",
+          "metadata_blob": "86d4a2b747addceba4d36eaba710c87d97fc6bf4",
+          "public_mixed59_C_blob_NOT_READ": "7dbedbe6d4c0f380dc469751d64a4499d9bf119d",
+          "full_voice80_zero_candidates_all7": true
+        },
+        "mixed59_peer_C_body_NOT_read_or_cherry_picked": true,
+        "voice80_zero_full_native_candidates_all7_no_C_read_or_import": true,
+        "whole_root32_unique_with_fixed_fresh_genuine_snd_PlayingXA56_JAL": true,
+        "references": {
+          "retail": {
+            "complete_root32_unique_with_fresh_actual_genuine_callee_JAL_fixed": true,
+            "root_JAL8_points_to_fresh_whole_actual_snd_PlayingXA56": true,
+            "full_snd_PlayingXA56_plus_canonical_XAposition12_context68_unique_ALL7": true,
+            "context68_full_sha256": "74eb4ab28fc285391ad4add1f01dfb3a0d8c3cc16b5296c752e5db477f26dc5f",
+            "actual_snd_PlayingXA56_address": "0x800FBDC0",
+            "actual_snd_PlayingXA56_sha256": "aef51484eb46d5e7d5b88bd680c459eaead06a2e30a3e8406f70acbd20497d8a",
+            "context_only_three_individually_GP_roles_genuine_TickJAL16_closedJ28_to40_vary": true,
+            "canonical_GetTick12_address": "0x80107A94",
+            "canonical_GetTick12_sha256": "77a91d9b4b9a2f0cbf0616257a871ea8c237bf01148cf113125d18f344404cf1",
+            "canonical_XAposition12_full_bytes_and_binding_fresh": true,
+            "boot_GP_fresh_real_entry124_128_and_closed_prior_BSS28_to16": true,
+            "gp_word_roles": {
+              "anonymous_context_flag": {
+                "site_offset": 0,
+                "signed_GP_offset": 1968,
+                "absolute_address": "0x801220E8"
+              },
+              "named_original_done_lag_context": {
+                "site_offset": 24,
+                "signed_GP_offset": 2008,
+                "absolute_address": "0x80122110"
+              },
+              "anonymous_root_word": {
+                "site_offset": 56,
+                "signed_GP_offset": 1960,
+                "absolute_address": "0x801220E0"
+              }
+            },
+            "wrapper_unsigned_low8_of_full_actual_callee_result_not_bool": true,
+            "wrapper_256_to0_511_to255_are_full_callee_port_carrier_semantics_NOT_native_runtime_outcome_claim": true,
+            "full32_real_RA16_ANDI255_at20_JR24_stack_delay28_no_alignment": true,
+            "ONLYauthored_nullary_full32_callee_view_not_original_type_or_ABI": true,
+            "SF1_callee12_NOT_transplanted_or_equated_to_actualSDK56": true,
+            "SDK56_canonical12_boot_GP_data_no_extra_C_or_data_emission": true,
+            "mixed59_public_C_body_and_private_held_drafts_NOT_read_or_retried": true
+          },
+          "august": {
+            "complete_root32_unique_with_fresh_actual_genuine_callee_JAL_fixed": true,
+            "root_JAL8_points_to_fresh_whole_actual_snd_PlayingXA56": true,
+            "full_snd_PlayingXA56_plus_canonical_XAposition12_context68_unique_ALL7": true,
+            "context68_full_sha256": "86105e68400e1df2dbe4dd56d3e4b1fdb69f22010ced75a10e2c2c9de758aeb1",
+            "actual_snd_PlayingXA56_address": "0x800FDC1C",
+            "actual_snd_PlayingXA56_sha256": "1ed5da6cb1d0f377b57aa693151f4555885f8fcf9e4cfa7a90ddb123f78c0101",
+            "context_only_three_individually_GP_roles_genuine_TickJAL16_closedJ28_to40_vary": true,
+            "canonical_GetTick12_address": "0x801098F0",
+            "canonical_GetTick12_sha256": "e8d5bdf90e982747522c93ca3daea6e777ecd4a03938ae57491f40264c004ace",
+            "canonical_XAposition12_full_bytes_and_binding_fresh": true,
+            "boot_GP_fresh_real_entry124_128_and_closed_prior_BSS28_to16": true,
+            "gp_word_roles": {
+              "anonymous_context_flag": {
+                "site_offset": 0,
+                "signed_GP_offset": 2044,
+                "absolute_address": "0x8012427C"
+              },
+              "named_original_done_lag_context": {
+                "site_offset": 24,
+                "signed_GP_offset": 2084,
+                "absolute_address": "0x801242A4"
+              },
+              "anonymous_root_word": {
+                "site_offset": 56,
+                "signed_GP_offset": 2036,
+                "absolute_address": "0x80124274"
+              }
+            },
+            "wrapper_unsigned_low8_of_full_actual_callee_result_not_bool": true,
+            "wrapper_256_to0_511_to255_are_full_callee_port_carrier_semantics_NOT_native_runtime_outcome_claim": true,
+            "full32_real_RA16_ANDI255_at20_JR24_stack_delay28_no_alignment": true,
+            "ONLYauthored_nullary_full32_callee_view_not_original_type_or_ABI": true,
+            "SF1_callee12_NOT_transplanted_or_equated_to_actualSDK56": true,
+            "SDK56_canonical12_boot_GP_data_no_extra_C_or_data_emission": true,
+            "mixed59_public_C_body_and_private_held_drafts_NOT_read_or_retried": true
+          },
+          "october": {
+            "complete_root32_unique_with_fresh_actual_genuine_callee_JAL_fixed": true,
+            "root_JAL8_points_to_fresh_whole_actual_snd_PlayingXA56": true,
+            "full_snd_PlayingXA56_plus_canonical_XAposition12_context68_unique_ALL7": true,
+            "context68_full_sha256": "2c9889fb831cffc84fb48fbae2ddc05217b0491f8c113dd1132b622b906bbb6f",
+            "actual_snd_PlayingXA56_address": "0x800FBFE4",
+            "actual_snd_PlayingXA56_sha256": "8268ab235c5cdbc4654c747ab7f9cbdd4333e0a0cf64634e282ef2dabef8865f",
+            "context_only_three_individually_GP_roles_genuine_TickJAL16_closedJ28_to40_vary": true,
+            "canonical_GetTick12_address": "0x80107CB8",
+            "canonical_GetTick12_sha256": "c67d8389b5d382a54b1877b58b031b1b0d5536ad592bfa2711ef30dbd8948d4d",
+            "canonical_XAposition12_full_bytes_and_binding_fresh": true,
+            "boot_GP_fresh_real_entry124_128_and_closed_prior_BSS28_to16": true,
+            "gp_word_roles": {
+              "anonymous_context_flag": {
+                "site_offset": 0,
+                "signed_GP_offset": 1976,
+                "absolute_address": "0x80122210"
+              },
+              "named_original_done_lag_context": {
+                "site_offset": 24,
+                "signed_GP_offset": 2016,
+                "absolute_address": "0x80122238"
+              },
+              "anonymous_root_word": {
+                "site_offset": 56,
+                "signed_GP_offset": 1968,
+                "absolute_address": "0x80122208"
+              }
+            },
+            "wrapper_unsigned_low8_of_full_actual_callee_result_not_bool": true,
+            "wrapper_256_to0_511_to255_are_full_callee_port_carrier_semantics_NOT_native_runtime_outcome_claim": true,
+            "full32_real_RA16_ANDI255_at20_JR24_stack_delay28_no_alignment": true,
+            "ONLYauthored_nullary_full32_callee_view_not_original_type_or_ABI": true,
+            "SF1_callee12_NOT_transplanted_or_equated_to_actualSDK56": true,
+            "SDK56_canonical12_boot_GP_data_no_extra_C_or_data_emission": true,
+            "mixed59_public_C_body_and_private_held_drafts_NOT_read_or_retried": true
+          },
+          "demo_ntsc": {
+            "complete_root32_unique_with_fresh_actual_genuine_callee_JAL_fixed": true,
+            "root_JAL8_points_to_fresh_whole_actual_snd_PlayingXA56": true,
+            "full_snd_PlayingXA56_plus_canonical_XAposition12_context68_unique_ALL7": true,
+            "context68_full_sha256": "f525614d25d618acf60c5d120e627a59c59d4567e90966b1ed633106868ca223",
+            "actual_snd_PlayingXA56_address": "0x800FC804",
+            "actual_snd_PlayingXA56_sha256": "df82cde2e9f0fb0c1735511d0e99a7f9df224fd76a88b056e0b1c48fce5e22b4",
+            "context_only_three_individually_GP_roles_genuine_TickJAL16_closedJ28_to40_vary": true,
+            "canonical_GetTick12_address": "0x80108478",
+            "canonical_GetTick12_sha256": "788f73cf9384f6626b53549666280eaeb48627569423699d4bfce37695c4eaec",
+            "canonical_XAposition12_full_bytes_and_binding_fresh": true,
+            "boot_GP_fresh_real_entry124_128_and_closed_prior_BSS28_to16": true,
+            "gp_word_roles": {
+              "anonymous_context_flag": {
+                "site_offset": 0,
+                "signed_GP_offset": 2056,
+                "absolute_address": "0x80122BF8"
+              },
+              "named_original_done_lag_context": {
+                "site_offset": 24,
+                "signed_GP_offset": 2096,
+                "absolute_address": "0x80122C20"
+              },
+              "anonymous_root_word": {
+                "site_offset": 56,
+                "signed_GP_offset": 2048,
+                "absolute_address": "0x80122BF0"
+              }
+            },
+            "wrapper_unsigned_low8_of_full_actual_callee_result_not_bool": true,
+            "wrapper_256_to0_511_to255_are_full_callee_port_carrier_semantics_NOT_native_runtime_outcome_claim": true,
+            "full32_real_RA16_ANDI255_at20_JR24_stack_delay28_no_alignment": true,
+            "ONLYauthored_nullary_full32_callee_view_not_original_type_or_ABI": true,
+            "SF1_callee12_NOT_transplanted_or_equated_to_actualSDK56": true,
+            "SDK56_canonical12_boot_GP_data_no_extra_C_or_data_emission": true,
+            "mixed59_public_C_body_and_private_held_drafts_NOT_read_or_retried": true
+          },
+          "demo_pal_s": {
+            "complete_root32_unique_with_fresh_actual_genuine_callee_JAL_fixed": true,
+            "root_JAL8_points_to_fresh_whole_actual_snd_PlayingXA56": true,
+            "full_snd_PlayingXA56_plus_canonical_XAposition12_context68_unique_ALL7": true,
+            "context68_full_sha256": "cc56a0bd140580fa88d506542d42e89d08afb85ec05b269707334741d3120fa8",
+            "actual_snd_PlayingXA56_address": "0x800FAC00",
+            "actual_snd_PlayingXA56_sha256": "1c33481ef598bbda56864b2ea936dd4c86df84bf9dcd81a198e0f5d26d6af549",
+            "context_only_three_individually_GP_roles_genuine_TickJAL16_closedJ28_to40_vary": true,
+            "canonical_GetTick12_address": "0x80106874",
+            "canonical_GetTick12_sha256": "77a91d9b4b9a2f0cbf0616257a871ea8c237bf01148cf113125d18f344404cf1",
+            "canonical_XAposition12_full_bytes_and_binding_fresh": true,
+            "boot_GP_fresh_real_entry124_128_and_closed_prior_BSS28_to16": true,
+            "gp_word_roles": {
+              "anonymous_context_flag": {
+                "site_offset": 0,
+                "signed_GP_offset": 1968,
+                "absolute_address": "0x80120A50"
+              },
+              "named_original_done_lag_context": {
+                "site_offset": 24,
+                "signed_GP_offset": 2008,
+                "absolute_address": "0x80120A78"
+              },
+              "anonymous_root_word": {
+                "site_offset": 56,
+                "signed_GP_offset": 1960,
+                "absolute_address": "0x80120A48"
+              }
+            },
+            "wrapper_unsigned_low8_of_full_actual_callee_result_not_bool": true,
+            "wrapper_256_to0_511_to255_are_full_callee_port_carrier_semantics_NOT_native_runtime_outcome_claim": true,
+            "full32_real_RA16_ANDI255_at20_JR24_stack_delay28_no_alignment": true,
+            "ONLYauthored_nullary_full32_callee_view_not_original_type_or_ABI": true,
+            "SF1_callee12_NOT_transplanted_or_equated_to_actualSDK56": true,
+            "SDK56_canonical12_boot_GP_data_no_extra_C_or_data_emission": true,
+            "mixed59_public_C_body_and_private_held_drafts_NOT_read_or_retried": true
+          }
+        },
+        "both_true_original_MAP32_56_12_12_and_EXE_MAP_SHAs_verified": true,
+        "canonical_Tick12_and_XAposition12_full_bytes_bindings_and_boot_GP_fresh": true,
+        "SF1_PlayingXA12_NOT_actual_SDK56_no_callee_or_RAM_identity_transfer": true,
+        "unsigned_low8_full_callee_port_carrier_not_bool_or_runtime_value_guarantee": true,
+        "only_authored_nullary_full32_callee_view_not_original_SDK_type_or_ABI": true,
+        "all265_prior_names_and_intervals_excluded_before_compiler": true,
+        "closed32_all8_real_ANDI20_JR24_SPdelay28_no_alignment_credit": true,
+        "no_SDK56_getter_boot_GP_data_extra_C_or_data_emission": true,
+        "existing_types_profiles_flags_no_variants_qualifiers_or_forcing": true
+      },
+      "behavior_notes": "Callactualsnd_PlayingXA56 once/returnunsignedLOW8(&ffu)ofFULLcallee word/notbool/guard/status/inferrednativeoutcome/units/SDKtype/prototype/ABI. Own32fromactual/originalMAP+code/peerPUBLICmetadataONLY/mixed59bodyNOTread/no partialCimport.FixedgenuineSDK56JAL8/whole68withcanonicalXA12+Tick12/bootGP/individualwordroles/BOTHMAP+SHAs freshALL7BEFOREC.SF1callee12NOTSF3SDK56/no transplantedidentity/data/calleeC.Onlyclosed32/ANDIff20-JR24-SPdelay28/noalignment; SDK56/canonicalgetters/boot/data0extraC. All265oldrows/C/APIs preserved."
+    },
+    {
       "name": "snd_IsCurrentTransferComplete",
       "address": "0x800FEFFC",
       "size": 12,
