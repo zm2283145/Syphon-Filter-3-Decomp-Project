@@ -1,0 +1,443 @@
+{
+  "version": "SCUS_946.40_OVERLAY_ROUND21",
+  "scope": "Five complete SF3 retail INIT functions named by SF2 December 1999 map; retail tracker credit only",
+  "compiler": "gcc-2.7.2-psx",
+  "compiler_flags": [
+    "-quiet",
+    "-O2",
+    "-G8",
+    "-mips1",
+    "-mcpu=3000",
+    "-msoft-float"
+  ],
+  "assembler_version": "2.77",
+  "source_provenance": "TargetInit, LoadHogFile, SniperGobjInit, and SpriteCreateFootFx adapted from MIT-licensed SF2 recovered sources (2026 Timur Gagiev); InterfaceInit reconstructed from SF3 native instructions with name and boundary from SF2 December 1999 MAP.",
+  "sf2_dec_init_sha256": "49a538dcb0f2f7a2a231278c16ac00ba822830adba1f7b19f1cb02bbc510edac",
+  "functions": [
+    {
+      "name": "InterfaceInit",
+      "size": 64,
+      "source_path": "src/recovered/interface_init_overlay.c",
+      "sf2_dec_map_address": "0x801673BC",
+      "sf2_dec_file_offset": "0xCB4C",
+      "sf2_dec_body_sha256": "a3194ec7703e77b108933db02d7e4cc25a0f37de4969ca1ef184e3f4a126d745",
+      "symbol_sites": {
+        "Sf3InterfaceClearRole": [
+          "jal",
+          20
+        ],
+        "Sf3InterfaceBuffer": [
+          "addr",
+          4,
+          8
+        ],
+        "Sf3InterfaceGlobal0": [
+          "addr",
+          32,
+          36
+        ],
+        "Sf3InterfaceGlobal1": [
+          "addr",
+          40,
+          44
+        ]
+      }
+    },
+    {
+      "name": "SniperGobjInit",
+      "size": 24,
+      "source_path": "src/recovered/sniper_gobj_init_overlay.c",
+      "sf2_dec_map_address": "0x801686B4",
+      "sf2_dec_file_offset": "0xDE44",
+      "sf2_dec_body_sha256": "344c81e5ab6b057226f1a3d9bdc97c3c4d2c83ba22179977db03c02cd5db66bc",
+      "symbol_sites": {}
+    },
+    {
+      "name": "SpriteCreateFootFx",
+      "size": 88,
+      "source_path": "src/recovered/sprite_create_foot_fx_overlay.c",
+      "sf2_dec_map_address": "0x80168300",
+      "sf2_dec_file_offset": "0xDA90",
+      "sf2_dec_body_sha256": "8d828c556d9a0b02e3a61496fef034dd14614845e3390ff16c959dec634780b4",
+      "symbol_sites": {
+        "SpriteInitTextureRam": [
+          "jal",
+          36
+        ],
+        "Sf3FootEffect0": [
+          "addr",
+          24,
+          28
+        ],
+        "Sf3FootEffect1": [
+          "addr",
+          48,
+          52
+        ],
+        "Sf3FootEffectBuffer": [
+          "addr",
+          16,
+          20
+        ]
+      }
+    },
+    {
+      "name": "TargetInit",
+      "size": 72,
+      "source_path": "src/recovered/target_init_overlay.c",
+      "sf2_dec_map_address": "0x80166CBC",
+      "sf2_dec_file_offset": "0xC44C",
+      "sf2_dec_body_sha256": "46fd1384d835b96ccbdae5fd947883ef092ee4959c4db6ff1b1c31aa869045b3",
+      "symbol_sites": {
+        "Sf3TargetArrayRole": [
+          "addr",
+          8,
+          16
+        ],
+        "Sf3TargetOwnerRole": [
+          "addr",
+          32,
+          36
+        ],
+        "Sf3TargetMarkerRole": [
+          "addr",
+          48,
+          52
+        ],
+        "Sf3TargetResultRole": [
+          "addr",
+          56,
+          60
+        ]
+      }
+    },
+    {
+      "name": "LoadHogFile",
+      "size": 100,
+      "source_path": "src/recovered/load_hog_file_overlay.c",
+      "sf2_dec_map_address": "0x8015AEE8",
+      "sf2_dec_file_offset": "0x678",
+      "sf2_dec_body_sha256": "62ba7b8e94d1df0e5ead60495b375a527ada551f0d9630f10e704e23484fa7ac",
+      "symbol_sites": {
+        "Sf3LoadHogFormatRole": [
+          "addr",
+          32,
+          36
+        ],
+        "sprintf": [
+          "jal",
+          48
+        ],
+        "EGSHogOpen": [
+          "jal",
+          64
+        ]
+      }
+    }
+  ],
+  "profiles": [
+    {
+      "build": "retail",
+      "executable": "SCUS_946.40",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "placements": [
+        {
+          "name": "InterfaceInit",
+          "file_offset": "0xCBAC",
+          "body_sha256": "ee1d1f888e019524ddc2f04fd91f52a42f64e9138a2f230c2aa4c859d43759b6",
+          "embedded_address": "0x801BB65C",
+          "linker_symbols": {
+            "Sf3InterfaceClearRole": "0x800266A8",
+            "Sf3InterfaceBuffer": "0x8011746C",
+            "Sf3InterfaceGlobal0": "0x80117478",
+            "Sf3InterfaceGlobal1": "0x8011747C"
+          },
+          "report_unit": "INIT.OVL:InterfaceInit"
+        },
+        {
+          "name": "SniperGobjInit",
+          "file_offset": "0xDEC0",
+          "body_sha256": "dd9bf6b4ce9f352c9c8d8f668c644eaa67e55984b9914da853ddf897fd0930c2",
+          "embedded_address": "0x801BC970",
+          "linker_symbols": {},
+          "report_unit": "INIT.OVL:SniperGobjInit"
+        },
+        {
+          "name": "SpriteCreateFootFx",
+          "file_offset": "0xDB04",
+          "body_sha256": "01fb0510b92150ad49ec2f48b743aac58f6acaee8347623745ddf8463ea68cd8",
+          "embedded_address": "0x801BC5B4",
+          "linker_symbols": {
+            "SpriteInitTextureRam": "0x8016C164",
+            "Sf3FootEffect0": "0x8016EDA8",
+            "Sf3FootEffect1": "0x8016EDAC",
+            "Sf3FootEffectBuffer": "0x8013202C"
+          },
+          "report_unit": "INIT.OVL:SpriteCreateFootFx"
+        },
+        {
+          "name": "TargetInit",
+          "file_offset": "0xC430",
+          "body_sha256": "2bb9bc2e7e517bf41721f6d50af4b4b7c8acf426559d5382004617cde63406b7",
+          "embedded_address": "0x801BAEE0",
+          "linker_symbols": {
+            "Sf3TargetArrayRole": "0x8012FD94",
+            "Sf3TargetOwnerRole": "0x80122430",
+            "Sf3TargetMarkerRole": "0x80122364",
+            "Sf3TargetResultRole": "0x80116DE6"
+          },
+          "report_unit": "INIT.OVL:TargetInit"
+        },
+        {
+          "name": "LoadHogFile",
+          "file_offset": "0x4C0",
+          "body_sha256": "0f986428fe668eaa56f47605616a51f08127806b8e685d622f4a51b135accb72",
+          "embedded_address": "0x801AEF70",
+          "linker_symbols": {
+            "Sf3LoadHogFormatRole": "0x8015EB0C",
+            "sprintf": "0x800F3170",
+            "EGSHogOpen": "0x800275CC"
+          },
+          "report_unit": "INIT.OVL:LoadHogFile"
+        }
+      ]
+    },
+    {
+      "build": "august",
+      "executable": "SCES_036.97",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "e63ba90fb863032ff3eaa6c76f49ff78149febb776284dee90281237c80e1eb2",
+      "placements": [
+        {
+          "name": "SniperGobjInit",
+          "file_offset": "0xE7F8",
+          "body_sha256": "dd9bf6b4ce9f352c9c8d8f668c644eaa67e55984b9914da853ddf897fd0930c2",
+          "embedded_address": "0x801BFEB8",
+          "linker_symbols": {}
+        },
+        {
+          "name": "SpriteCreateFootFx",
+          "file_offset": "0xE43C",
+          "body_sha256": "65b4ccd5dc7c3f7697cbf06736f93eda1f1bc7f84587331e669d7fd7fd49526b",
+          "embedded_address": "0x801BFAFC",
+          "linker_symbols": {
+            "SpriteInitTextureRam": "0x8016ED14",
+            "Sf3FootEffect0": "0x801719B8",
+            "Sf3FootEffect1": "0x801719BC",
+            "Sf3FootEffectBuffer": "0x801341D0"
+          }
+        },
+        {
+          "name": "TargetInit",
+          "file_offset": "0xCD68",
+          "body_sha256": "0f4bf3b2e70b2c6fa085ee9a4eeebd7eba3820b4fe278bfe84261e2ec7d35d41",
+          "embedded_address": "0x801BE428",
+          "linker_symbols": {
+            "Sf3TargetArrayRole": "0x80131F38",
+            "Sf3TargetOwnerRole": "0x801245C4",
+            "Sf3TargetMarkerRole": "0x801244F8",
+            "Sf3TargetResultRole": "0x80118F2E"
+          }
+        },
+        {
+          "name": "LoadHogFile",
+          "file_offset": "0x4E8",
+          "body_sha256": "0a6f5f2ad07b5266a1daa5d9f8fc12d1e2df327fc06517e38d9bcbe0a31921a8",
+          "embedded_address": "0x801B1BA8",
+          "linker_symbols": {
+            "Sf3LoadHogFormatRole": "0x80160D90",
+            "sprintf": "0x800F4DF0",
+            "EGSHogOpen": "0x8002819C"
+          }
+        }
+      ]
+    },
+    {
+      "build": "october",
+      "executable": "SCES_036.97",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "3a5be7d6856166dbcc0929458db776c22b26c716eca21786f24e972b636c6487",
+      "placements": [
+        {
+          "name": "InterfaceInit",
+          "file_offset": "0xCBAC",
+          "body_sha256": "00b3a9e3a1671dd25754d025bbbe708e504c1a4c2643e7049fb94f4412bd6278",
+          "embedded_address": "0x801BB764",
+          "linker_symbols": {
+            "Sf3InterfaceClearRole": "0x80026764",
+            "Sf3InterfaceBuffer": "0x8011758C",
+            "Sf3InterfaceGlobal0": "0x80117598",
+            "Sf3InterfaceGlobal1": "0x8011759C"
+          }
+        },
+        {
+          "name": "SniperGobjInit",
+          "file_offset": "0xDEC0",
+          "body_sha256": "dd9bf6b4ce9f352c9c8d8f668c644eaa67e55984b9914da853ddf897fd0930c2",
+          "embedded_address": "0x801BCA78",
+          "linker_symbols": {}
+        },
+        {
+          "name": "SpriteCreateFootFx",
+          "file_offset": "0xDB04",
+          "body_sha256": "4ff7d8a4479ff59051a6d41b850774ef380e1b1cae8922a7cb59c49a6ad2e5f3",
+          "embedded_address": "0x801BC6BC",
+          "linker_symbols": {
+            "SpriteInitTextureRam": "0x8016C26C",
+            "Sf3FootEffect0": "0x8016EEB0",
+            "Sf3FootEffect1": "0x8016EEB4",
+            "Sf3FootEffectBuffer": "0x80132154"
+          }
+        },
+        {
+          "name": "TargetInit",
+          "file_offset": "0xC430",
+          "body_sha256": "b6c69f4cf4108c5adc3d291f576e2f882ab907d9d3139a9727ccd68f972daec5",
+          "embedded_address": "0x801BAFE8",
+          "linker_symbols": {
+            "Sf3TargetArrayRole": "0x8012FEBC",
+            "Sf3TargetOwnerRole": "0x80122558",
+            "Sf3TargetMarkerRole": "0x8012248C",
+            "Sf3TargetResultRole": "0x80116F06"
+          }
+        },
+        {
+          "name": "LoadHogFile",
+          "file_offset": "0x4C0",
+          "body_sha256": "0a126d12808e6893c05ad4ca1f7b8333da9e3335d52d8086bff9bde82f8d510a",
+          "embedded_address": "0x801AF078",
+          "linker_symbols": {
+            "Sf3LoadHogFormatRole": "0x8015EC14",
+            "sprintf": "0x800F3258",
+            "EGSHogOpen": "0x80027688"
+          }
+        }
+      ]
+    },
+    {
+      "build": "demo_ntsc",
+      "executable": "SCUS_946.61",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "3d759a1e50cc3ec2b2bb309515d14712e59aee57a3a55f6290fc3c9f21d8cfb2",
+      "placements": [
+        {
+          "name": "InterfaceInit",
+          "file_offset": "0xD4E4",
+          "body_sha256": "5a5e7f354b9a6dabc7a03778406334145de3ef342e4f45131f55bedf9c55415a",
+          "embedded_address": "0x801B99B4",
+          "linker_symbols": {
+            "Sf3InterfaceClearRole": "0x8002685C",
+            "Sf3InterfaceBuffer": "0x80117F28",
+            "Sf3InterfaceGlobal0": "0x80117F34",
+            "Sf3InterfaceGlobal1": "0x80117F38"
+          }
+        },
+        {
+          "name": "SniperGobjInit",
+          "file_offset": "0xE7F8",
+          "body_sha256": "dd9bf6b4ce9f352c9c8d8f668c644eaa67e55984b9914da853ddf897fd0930c2",
+          "embedded_address": "0x801BACC8",
+          "linker_symbols": {}
+        },
+        {
+          "name": "SpriteCreateFootFx",
+          "file_offset": "0xE43C",
+          "body_sha256": "1637cec7a2882c767b6a6cc6e4c329ffab7e8adcbf3023809c8bdcbfed69c01e",
+          "embedded_address": "0x801BA90C",
+          "linker_symbols": {
+            "SpriteInitTextureRam": "0x80169B24",
+            "Sf3FootEffect0": "0x8016C7C8",
+            "Sf3FootEffect1": "0x8016C7CC",
+            "Sf3FootEffectBuffer": "0x80132A8C"
+          }
+        },
+        {
+          "name": "TargetInit",
+          "file_offset": "0xCD68",
+          "body_sha256": "e473683b745af32ad108a0873e2b4ee1a892e43280dd6a78e7926d8acd879d3c",
+          "embedded_address": "0x801B9238",
+          "linker_symbols": {
+            "Sf3TargetArrayRole": "0x801307F4",
+            "Sf3TargetOwnerRole": "0x80122F40",
+            "Sf3TargetMarkerRole": "0x80122E74",
+            "Sf3TargetResultRole": "0x801178A2"
+          }
+        },
+        {
+          "name": "LoadHogFile",
+          "file_offset": "0x4E8",
+          "body_sha256": "0974541b578cf673ce6846e27656c7346810acf3fd2e8e95a4904cfd52d140d5",
+          "embedded_address": "0x801AC9B8",
+          "linker_symbols": {
+            "Sf3LoadHogFormatRole": "0x8015BBA0",
+            "sprintf": "0x800F3BA4",
+            "EGSHogOpen": "0x80027A24"
+          }
+        }
+      ]
+    },
+    {
+      "build": "demo_pal_s",
+      "executable": "SCED_037.80",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "5c44416655dcb70afae70b8d56873367ea9c11565a72f73b147d2f41af74711a",
+      "placements": [
+        {
+          "name": "InterfaceInit",
+          "file_offset": "0xCBAC",
+          "body_sha256": "bf60a2e15d8dfc6902fb0724161037f5579c91b9f5d861a3b8d86af4c71e250f",
+          "embedded_address": "0x801B6878",
+          "linker_symbols": {
+            "Sf3InterfaceClearRole": "0x800260C8",
+            "Sf3InterfaceBuffer": "0x80115DD8",
+            "Sf3InterfaceGlobal0": "0x80115DE4",
+            "Sf3InterfaceGlobal1": "0x80115DE8"
+          }
+        },
+        {
+          "name": "SniperGobjInit",
+          "file_offset": "0xDEC0",
+          "body_sha256": "dd9bf6b4ce9f352c9c8d8f668c644eaa67e55984b9914da853ddf897fd0930c2",
+          "embedded_address": "0x801B7B8C",
+          "linker_symbols": {}
+        },
+        {
+          "name": "SpriteCreateFootFx",
+          "file_offset": "0xDB04",
+          "body_sha256": "31c460f75e3b4fd815b944072f4c7d212b2cf4aa8e347273594bae54c9f52f27",
+          "embedded_address": "0x801B77D0",
+          "linker_symbols": {
+            "SpriteInitTextureRam": "0x80167064",
+            "Sf3FootEffect0": "0x80169CA8",
+            "Sf3FootEffect1": "0x80169CAC",
+            "Sf3FootEffectBuffer": "0x80130994"
+          }
+        },
+        {
+          "name": "TargetInit",
+          "file_offset": "0xC430",
+          "body_sha256": "e03f8dc995d82ed6e892a6bd8486b8e36e638acdc5b0db1da043f5e45d5be268",
+          "embedded_address": "0x801B60FC",
+          "linker_symbols": {
+            "Sf3TargetArrayRole": "0x8012E6FC",
+            "Sf3TargetOwnerRole": "0x80120D98",
+            "Sf3TargetMarkerRole": "0x80120CCC",
+            "Sf3TargetResultRole": "0x80115752"
+          }
+        },
+        {
+          "name": "LoadHogFile",
+          "file_offset": "0x4C0",
+          "body_sha256": "724ce796fd38a82be14aed0777e7654731e6cae3e2c98c2f88576b7b581b09d9",
+          "embedded_address": "0x801AA18C",
+          "linker_symbols": {
+            "Sf3LoadHogFormatRole": "0x80159A0C",
+            "sprintf": "0x800F1EA4",
+            "EGSHogOpen": "0x80026FEC"
+          }
+        }
+      ]
+    }
+  ]
+}

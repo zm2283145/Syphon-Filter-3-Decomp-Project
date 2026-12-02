@@ -371,6 +371,25 @@ Only the three retail placements receive tracker credit. Verify with:
 python tools/match_retail_overlays_round20.py --analysis-root analysis --sf2-retail-bin ../../SF2/analysis/disc1/extracted/BIN
 ```
 
+Five complete retail `INIT.OVL` functions named in the SF2 December 1999 MAP
+add 348 exact C bytes: `InterfaceInit` at `0xCBAC` (64),
+`SniperGobjInit` at `0xDEC0` (24), `SpriteCreateFootFx` at `0xDB04` (88),
+`TargetInit` at `0xC430` (72), and `LoadHogFile` at `0x4C0` (100). The SF2
+December MAP establishes each name and the next symbol boundary; the pinned
+SF2 prototype native bodies and SF3 retail bodies have matching complete
+instruction layouts after address operands. Four of the five are adapted
+from MIT-licensed SF2 recovered C; `InterfaceInit` was reconstructed from its
+SF3 native instructions. The pinned PSX GCC rebuilds all five retail bodies
+exactly. Non-retail SF3 builds also rebuild where the complete body is
+present; they receive no tracker credit. SF2's latest publication added
+`EGSAnimHMDLink` and `EGSFrameLinkParent`, both already exact and credited in
+SF3. `config/overlay_retail_round21.json` pins full file and body hashes,
+map addresses, placements, and external symbols. Verify with:
+
+```sh
+python tools/match_retail_overlays_round21.py --analysis-root analysis --sf2-dec-bin ../../SF2/analysis/disc4/extracted/BIN --sf2-dec-map ../../SF2/analysis/disc4/extracted/SYPHON.MAP
+```
+
 Verify against a locally supplied retail extraction:
 
 ```sh
