@@ -120,6 +120,20 @@ full file and body hash. Reproduce the native-file checks and five C builds:
 python tools/match_retail_overlays_round5.py --analysis-root analysis
 ```
 
+`PathSetupEX` and `PathSetupEX_NoMoveInfo` add two adjacent 36-byte exact
+matches in retail `INIT.OVL` at `0xAAD0` and `0xAAF4`. The December 1999 SF2
+map names and bounds both complete wrappers and identifies their common
+callee as `iPathSetupEX`. The SF3 wrappers pass the same first two arguments,
+then pass `1` and `0` respectively for the move-info flag; both return the
+low byte of the callee result. The authored C reproduces both full bodies
+in all five supplied SF3 builds using the pinned PSX compiler and each
+build's native callee address. `config/overlay_retail_round6.json` records
+full file and body hashes, offsets, and executable link anchors. Verify with:
+
+```sh
+python tools/match_retail_overlays_round6.py --analysis-root analysis
+```
+
 Verify against a locally supplied retail extraction:
 
 ```sh
