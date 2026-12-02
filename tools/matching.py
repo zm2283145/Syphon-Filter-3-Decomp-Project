@@ -36,6 +36,7 @@ OVERLAY_BUILDS = {"shared_functions": BUILD,
                   "overlay_retail_round12": ROOT / "local/build/overlay_retail_round12/retail",
                   "overlay_retail_round13": ROOT / "local/build/overlay_retail_round13/retail",
                   "overlay_retail_round14": ROOT / "local/build/overlay_retail_round14/retail",
+                  "overlay_retail_round15": ROOT / "local/build/overlay_retail_round15/retail",
                   "overlay_title_peers": ROOT / "local/build/title_peers",
                   "overlay_title2_peers": ROOT / "local/build/title2_peers",
                   "overlay_menu2_peers": ROOT / "local/build/menu2_peers"}

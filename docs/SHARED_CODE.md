@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **298 exact C functions, 28,828 code bytes**:
-27 source adaptations from SF1, 166 from SF2, and 105 independently reconstructed
+The SF3 retail build now has **300 exact C functions, 28,904 code bytes**:
+27 source adaptations from SF1, 168 from SF2, and 105 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -721,6 +721,8 @@ This does not establish a runtime overlay load address or add caller C credit.
 | `AddFaceToFaceList` | `0x8009AF88` | `0x80096164` | `0x8009D8A0` | 64 |
 | `SpriteInit` | `0x80056AF8` | `0x800545E8` | `0x80058058` | 140 |
 | `SpriteDestroyMulti` | `0x8005689C` | `0x8005438C` | `0x80057DFC` | 8 |
+| `EGSAnimGetFrame` | `0x80017E8C` | `0x80017E9C` | `0x800182D4` | 32 |
+| `EGSDisplayAddMovie` | `0x80012768` | `0x800126F0` | `0x800127F0` | 44 |
 | `iDamageGetDir` | `0x80087D70` | `0x80083CBC` | `0x8008A400` | 124 |
 | `GameVelocityToMilesPerHour` | `0x8002D0E8` | `0x8002D3A4` | `0x8002DC5C` | 76 |
 | `snd_GetDopplerPitchMod` | `0x800F8744` | `0x800F66A4` | `0x800FB514` | 56 |
@@ -871,8 +873,8 @@ This does not establish a runtime overlay load address or add caller C credit.
 | `DamageSetDestroyedCallback` | `0x800892A8` | `0x800851DC` | `0x8008B8E4` | 16 |
 | `GameSysFrameInit` | `0x8002CA78` | `0x8002C700` | `0x8002D5C8` | 8 |
 | `movementGobjIsStopMovingAndRotating` | `0x80066300` | `0x800639E0` (different body) | `0x80068754` | 288 |
-| **SF2-sourced subtotal** | | | | **20,248** |
-| **Subtotal from sibling C** | | | | **22,224** |
+| **SF2-sourced subtotal** | | | | **20,324** |
+| **Subtotal from sibling C** | | | | **22,300** |
 
 `SpriteDestroyMulti` is an eight-byte `JR RA` with a word store at input
 offset 4 in the delay slot. Both SF2 prototype maps name it immediately
@@ -880,6 +882,17 @@ before `SpriteSetMultiXY`; SF2 retail and all five SF3 builds retain the same
 body and adjacency. The unchanged SF2 natural C compiles exactly at all
 eight checked addresses. This proves the observed count-word clear, without
 establishing the rest of the sprite's lifecycle.
+
+`EGSAnimGetFrame` has complete named intervals in both SF2 prototype maps.
+Its eight-word body has one aligned match in each SF3 build; the local jump
+relocates with the function. The SF2 typed C compiles exactly in both mapped
+prototypes, SF2 retail, and all five SF3 main executables.
+
+`EGSDisplayAddMovie` is named and bounded in both SF2 prototype maps. Its
+complete 44-byte shape occurs once in SF3 retail and the NTSC demo, with a
+local jump relocated in each build. The SF2 natural C compiles exactly in
+both mapped prototypes, SF2 retail, SF3 retail, and the NTSC demo. The other
+supplied SF3 builds differ and are not credited for this routine.
 
 Sanitized public SF2 `a0de2e9310d89bfc3d02534392c7ea24b54dc81c`
 supplies `GameSysFrameInit`8, adapted only for the include path. The root
@@ -1772,7 +1785,7 @@ the SF3 code returns the matching node address.
 | `GSDeactivateGameObject` | `0x8009E114` | `0x800A5CEC` | 56 |
 | `SetNextTickAllowMsgLongText` | `0x800A4D7C` | `0x800ACC00` | 32 |
 | **SF3 map-guided/native subtotal** | | | **6,604** |
-| **Grand total** | | | **28,828** |
+| **Grand total** | | | **28,904** |
 
 The newly reconstructed `TextSetStringSpeed` calls the independently bounded
 64-byte `iGetString` entry, returns zero when that entry yields no string,
@@ -2783,7 +2796,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 298 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 300 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -2818,7 +2831,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 28,828 exact bytes, 28,776 lie in the main code scope
+module ownership. Of the 28,904 exact bytes, 28,852 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
