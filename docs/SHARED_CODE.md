@@ -1,9 +1,19 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **334 exact C functions, 31,156 code bytes**:
-38 source adaptations from SF1, 186 from SF2, and 110 independently reconstructed
+The SF3 retail build now has **335 exact C functions, 31,164 code bytes**:
+38 source adaptations from SF1, 186 from SF2, and 111 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
+
+`NPCFlashlightToggle` adds the complete8 at retail `0x80089E74`.
+January's original map names the entry immediately after canonical
+`npcCrouchRelease`140. A unique full148 context independently pins each of
+the five SF3, January and actual SF2 entries; the generic8 itself is not
+unique. First private and unchanged public C match all seven with the
+ordinary CDK/default-G0 recipe. It is a return-only stub, not evidence of
+flashlight behavior, original formal/return ABI or runtime invocation.
+No new extern, type, data, GP or compiler flag is needed. The parent140,
+callee212, next function and regional copies receive no new credit.
 
 `iSndExciteShootCB` adds the complete12 at retail `0x80091070`.
 Both original maps name the complete12 immediately before the canonical

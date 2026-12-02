@@ -9,9 +9,19 @@ The original checkout at `D:\Claude\SF3` has separate unfinished user work.
 Do not overwrite or import it without reviewing its state.
 
 **Resumed at the user's request.** This source snapshot adds independently
-reconstructed `iSndExciteShootCB`12 after fresh native qualification and
-unchanged first private/public matches in all five SF3 inputs and both
-prototypes. Actual SF2 retail remains unqualified with no C or
+reconstructed `NPCFlashlightToggle`8 after fresh native qualification and
+unchanged first private/public matches in all five SF3 inputs, January and
+actual SF2 retail. January's original map and unique full148 context after
+canonical `npcCrouchRelease`140 identify the return-only stub, not its
+generic8 body. No flashlight behavior, original ABI or runtime invocation
+is inferred; parent140/callee212/copies/data get no new credit.
+The prior `iSndExciteShootCB`12 was published at
+`ea2191e27d38c40ca93efd285b6c1112d78ff6eb`; exact original push
+CI46988741283/job143849574014 succeeded with all40 directRESTsteps,
+immutable29matcher/23guard logs and actual artifact15663919294/47461B.
+Its entire report equals published/local bytes SHA256
+`db62d901ef47b4418bab864111cceaf4fb5f7de67551463f7516f25f2c33e0f5`.
+Its actual SF2 retail coordinate remains unqualified with no C or
 semantic-absence claim. The prior `FriendlyInit`12 was published at
 `25a2bd10c310f5d9ad7fe59a370947a260e3b361`; exact original push
 CI46984572638/job143834647009 succeeded with all40 directRESTsteps,
@@ -70,11 +80,11 @@ pickup note or private stash is not evidence of publication.
   Its SHA-256 is pinned in `config/bytematch.json`. Retail disc image:
   `D:\Claude\SF3\local\retail\Syphon Filter 3 (USA).bin`, pinned in
   `config/level_overlay_scope.json`. Neither binary is committed.
-- `config/shared_functions.json` has **334 exact C functions / 31,156 bytes**.
-  **333 / 31,104 bytes** lie in the main executable's ByteMatch code scope;
+- `config/shared_functions.json` has **335 exact C functions / 31,164 bytes**.
+  **334 / 31,112 bytes** lie in the main executable's ByteMatch code scope;
   one 52-byte shared function lies in an overlay.
 - The six standalone retail overlays have **164 exact C placements / 14,496
-  bytes**. Five FOG functions add288 bytes. The tracker has **502 exact physical placements / 45,888 bytes**
+  bytes**. Five FOG functions add288 bytes. The tracker has **503 exact physical placements / 45,896 bytes**
   overall. Its full code denominator is **1,255,808 bytes**; data scope is
   **20,664 target-only bytes**.
 - Six standalone overlay categories and four FOG level-overlay categories
@@ -408,6 +418,37 @@ retained; the new module makes442. That round's authored C total was455.
 Ignored `local/analysis/npc-crouch-*` holds native/strict-absence/private/
 public/baseline/finish/publication proof and the canonical inventory.
 Native212, JUNGLE3 caller236/232, data and copies get no new credit.
+
+## Native flashlight return stub
+
+`NPCFlashlightToggle`8 at `0x80089E74` is a fresh own reconstruction.
+January's original MAP names8 at `0x800861F4`, directly after canonical
+`npcCrouchRelease`140. Each of the five SF3, January and actual SF2
+entries has a unique full148 context whose first140 is the exact canonical
+parent. The generic8 body is not unique. Both instructions form a closed
+return/delay with no input, memory, call or V0 effect. The authored void
+view does not establish original formal/return ABI, flashlight behavior,
+registration or runtime invocation.
+
+Before candidate words:1686JSON/21 observations/9 distinct metadata
+records, scalar-list0,38 size and43 pair observations,334 regional C
+intervals and445 ENTIREELFs. All23 ELF-header overlaps were resolved
+without held payloads: exact parent140 symbols do not extend into their
+four alignment bytes; October's stub coordinate is not disc4's same-PC
+setter52/callback12 namespace. Target-only gap wrappers are denominator
+bookkeeping; old GP-reference pairs are offsets/data addresses, not
+intervals. No namespace or held-MAX waiver. Full7 executable pins,
+January MAP8/140 and incoming-interior checks precede first C. Six old
+boot136 subhashes are retained; actual SF2's newly recorded boot subhash
+is bound by its authenticated full input, not an old independent GP pin.
+
+First ordinary private retail8 matched in1.048183612s; unchanged other6
+and first public C match all seven. Existing CDK/G8/default-G0, no new
+extern/type/data/flag/tool, source variants or held retry. All445 old
+ENTIREELFs/334 rows/C/APIs/tools/scopes are retained; the new module makes446,
+authored459 and503 unique placements. Only the new retail8 gets credit,
+not parent140/callee212/next function/copies. Ignored
+`local/analysis/flashlight-*` contains proof/receipts/inventory.
 
 ## Native shooting-excite byte clear
 
