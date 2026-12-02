@@ -18,6 +18,7 @@ MANIFESTS = (ROOT / "config/shared_functions.json",
              ROOT / "config/overlay_menu_pending.json",
              ROOT / "config/overlay_retail_round3.json",
              ROOT / "config/overlay_retail_round4.json",
+             ROOT / "config/overlay_retail_round5.json",
              ROOT / "config/overlay_title_peers.json",
              ROOT / "config/overlay_title2_peers.json")
 
@@ -79,13 +80,15 @@ def expected_overlay_units():
             manifest_name = credit.get("source_manifest", "").removesuffix(".json")
             manifest = manifests.get(manifest_name)
             rows = manifest.get("functions", []) if manifest else []
-            if manifest_name in {"overlay_retail_round3", "overlay_retail_round4"}:
+            if manifest_name in {"overlay_retail_round3", "overlay_retail_round4",
+                                 "overlay_retail_round5"}:
                 rows = [manifest["function"]]
             found = [row for row in rows if row["name"] == credit["name"]]
             if len(found) != 1 or found[0]["size"] != size:
                 raise ValueError(f"Invalid credited overlay function: {credit['name']}")
             original = found[0]
-            if (manifest_name not in {"overlay_retail_round3", "overlay_retail_round4"}
+            if (manifest_name not in {"overlay_retail_round3", "overlay_retail_round4",
+                                      "overlay_retail_round5"}
                     and original["target_sha256"] != credit["target_sha256"]):
                 raise ValueError(f"Overlay function fingerprint differs: {credit['name']}")
             if credit.get("source_manifest") != f"{manifest_name}.json":
@@ -123,7 +126,7 @@ def expected_overlay_units():
                         or placements[0]["body_sha256"] != credit["target_sha256"]
                         or placements[0]["report_unit"] != credit.get("report_unit")):
                     raise ValueError("TITLE placement differs from credited overlay unit")
-            if manifest_name == "overlay_retail_round4":
+            if manifest_name in {"overlay_retail_round4", "overlay_retail_round5"}:
                 placements = [place for place in manifest["profiles"]
                               if place["build"] == "retail"
                               and place["file"] == filename
