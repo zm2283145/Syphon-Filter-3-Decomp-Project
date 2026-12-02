@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **292 exact C functions, 28,348 code bytes**:
-27 source adaptations from SF1, 164 from SF2, and 101 independently reconstructed
+The SF3 retail build now has **293 exact C functions, 28,636 code bytes**:
+27 source adaptations from SF1, 165 from SF2, and 101 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -869,8 +869,9 @@ This does not establish a runtime overlay load address or add caller C credit.
 | `DamageSetDamagedCallback` | `0x80089298` | `0x800851CC` | `0x8008B8D4` | 16 |
 | `DamageSetDestroyedCallback` | `0x800892A8` | `0x800851DC` | `0x8008B8E4` | 16 |
 | `GameSysFrameInit` | `0x8002CA78` | `0x8002C700` | `0x8002D5C8` | 8 |
-| **SF2-sourced subtotal** | | | | **19,952** |
-| **Subtotal from sibling C** | | | | **21,928** |
+| `movementGobjIsStopMovingAndRotating` | `0x80066300` | `0x800639E0` (different body) | `0x80068754` | 288 |
+| **SF2-sourced subtotal** | | | | **20,240** |
+| **Subtotal from sibling C** | | | | **22,216** |
 
 Sanitized public SF2 `a0de2e9310d89bfc3d02534392c7ea24b54dc81c`
 supplies `GameSysFrameInit`8, adapted only for the include path. The root
@@ -1759,7 +1760,7 @@ the SF3 code returns the matching node address.
 | `SysXAGetQuipID` | `0x800891DC` | `0x80090048` | 16 |
 | `EGSDisplayTextOverMovies` | `0x80017860` | `0x80017D1C` | 44 |
 | **SF3 map-guided/native subtotal** | | | **6,420** |
-| **Grand total** | | | **28,348** |
+| **Grand total** | | | **28,636** |
 
 The **own reconstructed** `EGSDisplayTextOverMovies`44 sets bit4 of
 halfword6 when the incoming second word's low byte is nonzero, and clears
@@ -2705,6 +2706,14 @@ they do not establish the original type or every field meaning.
 movement axis values lie within the inclusive `-0x1800` to `0x1800` range.
 Its register binding reproduces the retail compiler allocation; it does not
 establish an original local declaration.
+The SF2-sourced `movementGobjIsStopMovingAndRotating` extends that test to
+translation, rotation, and pivot axes. Its complete 288-byte retail body occurs
+once in each of the five supplied SF3 main executables and once in SF2 January.
+The SF2 disc4 map names the routine at `0x800639E0`, but its body differs and
+is not credited as an exact match. The copied SF2 C, with only the include path
+changed, compiles to the full SF3 retail interval at `0x80068754`; the SF3
+tracker previously held this interval as unrecovered. The observed field
+offsets and register choice do not establish original structure declarations.
 The joystick animation check reads an observed type byte and bit 3 of its
 animation record. Its register bindings and empty compiler barrier reproduce
 the retail instruction selection; they do not establish original declarations.
@@ -2734,7 +2743,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 292 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 293 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -2769,7 +2778,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 28,348 exact bytes, 28,296 lie in the main code scope
+module ownership. Of the 28,636 exact bytes, 28,584 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
