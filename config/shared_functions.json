@@ -52,6 +52,226 @@
   },
   "functions": [
     {
+      "name": "EGSDisplayRegisterLevel",
+      "address": "0x80012780",
+      "size": 12,
+      "source_path": "src/recovered/display_register_level.c",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "compiler": "gcc-2.7.2-cdk",
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "sf3_registered_level_word": "0x80121974"
+      },
+      "target_sha256": "cb7ce66b3c49735221a2d338b467f0bd8415dc7a95bf74a9f3635d28d303d8d1",
+      "source_project": "sf3_reconstruction_from_sf2_map",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "sf3_registered_level_word": "0x80123ABC"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "sf3_registered_level_word": "0x80121A94"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "sf3_registered_level_word": "0x8012242C"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "sf3_registered_level_word": "0x801202DC"
+        }
+      },
+      "prototype_c_verified": true,
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "sf3_august_address": "0x8001279C",
+      "sf3_august_sha256": "cb7ce66b3c49735221a2d338b467f0bd8415dc7a95bf74a9f3635d28d303d8d1",
+      "sf3_october_address": "0x80012780",
+      "sf3_october_sha256": "cb7ce66b3c49735221a2d338b467f0bd8415dc7a95bf74a9f3635d28d303d8d1",
+      "sf3_demo_ntsc_address": "0x8001279C",
+      "sf3_demo_ntsc_sha256": "cb7ce66b3c49735221a2d338b467f0bd8415dc7a95bf74a9f3635d28d303d8d1",
+      "sf3_demo_pal_s_address": "0x80012780",
+      "sf3_demo_pal_s_sha256": "cb7ce66b3c49735221a2d338b467f0bd8415dc7a95bf74a9f3635d28d303d8d1",
+      "sf2_prototype_address": "0x80012680",
+      "sf2_prototype_size": 12,
+      "sf2_prototype_sha256": "cb7ce66b3c49735221a2d338b467f0bd8415dc7a95bf74a9f3635d28d303d8d1",
+      "sf2_january_prototype_address": "0x80012698",
+      "sf2_january_prototype_size": 12,
+      "sf2_january_prototype_sha256": "cb7ce66b3c49735221a2d338b467f0bd8415dc7a95bf74a9f3635d28d303d8d1",
+      "source_provenance": "OWN EGSDisplayRegisterLevel12 reconstructed from complete native code, not peer C or a held source. BEFORE first C: root12+referenceEGSDisplayInit100 complete112 fresh independently unique ALL5 actualSF3 and BOTH originals; BOTHMAP12/100/full EXE-MAP SHAs, current287 canonical names/intervals and private native-JSON intervals, real boot GP/BSS checked. GenericGPstore/JR/NOP12 NOT standalone identity. Only genuine GP data fields, reference LUI/dynamicADDU/SW address pair and five JAL targets vary; repeated JAL76/84 share one ENTRY; all180/20-loop/BGEZ60to44/registers/delays fixed. Root stores FULLrawA0 once to min4 aligned word actual80121974; no dereference, call, input guard, normalization or additional store. Void/uint32 root and word view authored, no original global or argument types, pointee layout/bounds, allocation/owner/initialcontents, original formalreturn/prototype/ABI or runtime registration guarantee. FIRST proper ordinary private CDK 8.024959899979876s and identical FIRST public CDK 8.582749400025932s whole12 ALL7 EXACT. Existing CDK/G8/native-SDA/realGP/no retries/source variants/newflags/types/qualifiers/barriers/asm/constraints/forcing/tool changes. Only three reachable instructions/JR4/NOP8 count; no alignment. ReferenceInit100/its callee entries/indexed array/boot/data0 extraC. All287 old rows/C/APIs preserved. All private lock48/StopMIDI48/transfer48/freeEvent76/eventInit68/objectives68/SRAM56-76/pause112/HogByName and mixedGP objective52/otherdelayed72/Flash24 holds untouched/unread/unretried; no array/struct/object-size/qualifier/address/profile/tool workaround or duplicate credit/import.",
+      "entry_evidence": {
+        "OWN_complete12_native_reconstruction_no_peer_or_held_source_import": true,
+        "full112_unique_ALL7_BOTHMAP12_100_full_EXE_MAP_SHAs_before_C": true,
+        "references": {
+          "retail": {
+            "full112_unique_BOTHMAP12_100_full_EXE_MAP_SHAs_before_C": true,
+            "only_real_GP_fields_LUI_dynamic_ADDU_SW_pair_and_fiveJALs_vary_all_others_fixed": true,
+            "repeated_JAL76_84_same_ENTRY_fixed_loop180_stride20_BGEZ60_to44": true,
+            "min4_aligned_word_store_full_raw_A0_no_root_dereference_or_extra_store": true,
+            "MAP_word_labels": [],
+            "real_boot_GP": "0x80121938",
+            "boot136_sha256": "46f444229714b3962edd0c38d53f22f8c5c31187829ed351d7f32c66182133e3",
+            "authored_void_uint32_view_no_original_type_owner_initialcontents_pointee_bounds_prototype_ABI_or_registration_guarantee": true,
+            "all3_reachable_JR4_NOP8_no_alignment": true,
+            "referenceInit100_its_callees_array_boot_data_no_C_credit": true,
+            "reference_callee_entries_ONLY": [
+              "0x80026304",
+              "0x80016174",
+              "0x80012F24",
+              "0x80021BA8",
+              "0x80021BA8"
+            ],
+            "current287_and_prior_native_intervals_checked": true,
+            "no_held_source_read_retry_or_peer_C_import": true
+          },
+          "august": {
+            "full112_unique_BOTHMAP12_100_full_EXE_MAP_SHAs_before_C": true,
+            "only_real_GP_fields_LUI_dynamic_ADDU_SW_pair_and_fiveJALs_vary_all_others_fixed": true,
+            "repeated_JAL76_84_same_ENTRY_fixed_loop180_stride20_BGEZ60_to44": true,
+            "min4_aligned_word_store_full_raw_A0_no_root_dereference_or_extra_store": true,
+            "MAP_word_labels": [],
+            "real_boot_GP": "0x80123A80",
+            "boot136_sha256": "8bc11c0bce6d02b5cba9fbd498d561ced30e98d8b1039fc439fed31142cf81fa",
+            "authored_void_uint32_view_no_original_type_owner_initialcontents_pointee_bounds_prototype_ABI_or_registration_guarantee": true,
+            "all3_reachable_JR4_NOP8_no_alignment": true,
+            "referenceInit100_its_callees_array_boot_data_no_C_credit": true,
+            "reference_callee_entries_ONLY": [
+              "0x80026BFC",
+              "0x8001637C",
+              "0x80012F58",
+              "0x80021F04",
+              "0x80021F04"
+            ],
+            "current287_and_prior_native_intervals_checked": true,
+            "no_held_source_read_retry_or_peer_C_import": true
+          },
+          "october": {
+            "full112_unique_BOTHMAP12_100_full_EXE_MAP_SHAs_before_C": true,
+            "only_real_GP_fields_LUI_dynamic_ADDU_SW_pair_and_fiveJALs_vary_all_others_fixed": true,
+            "repeated_JAL76_84_same_ENTRY_fixed_loop180_stride20_BGEZ60_to44": true,
+            "min4_aligned_word_store_full_raw_A0_no_root_dereference_or_extra_store": true,
+            "MAP_word_labels": [],
+            "real_boot_GP": "0x80121A58",
+            "boot136_sha256": "0ddd7e5ab17607f7ffefe762da8de83f907f05dde1897529e1e7841764d096a7",
+            "authored_void_uint32_view_no_original_type_owner_initialcontents_pointee_bounds_prototype_ABI_or_registration_guarantee": true,
+            "all3_reachable_JR4_NOP8_no_alignment": true,
+            "referenceInit100_its_callees_array_boot_data_no_C_credit": true,
+            "reference_callee_entries_ONLY": [
+              "0x800263C0",
+              "0x800161AC",
+              "0x80012F3C",
+              "0x80021BE0",
+              "0x80021BE0"
+            ],
+            "current287_and_prior_native_intervals_checked": true,
+            "no_held_source_read_retry_or_peer_C_import": true
+          },
+          "demo_ntsc": {
+            "full112_unique_BOTHMAP12_100_full_EXE_MAP_SHAs_before_C": true,
+            "only_real_GP_fields_LUI_dynamic_ADDU_SW_pair_and_fiveJALs_vary_all_others_fixed": true,
+            "repeated_JAL76_84_same_ENTRY_fixed_loop180_stride20_BGEZ60_to44": true,
+            "min4_aligned_word_store_full_raw_A0_no_root_dereference_or_extra_store": true,
+            "MAP_word_labels": [],
+            "real_boot_GP": "0x801223F0",
+            "boot136_sha256": "97c9e5968228c456e76a2552c5dd118e6754f9f476b0bce6f61bae03bfade0bd",
+            "authored_void_uint32_view_no_original_type_owner_initialcontents_pointee_bounds_prototype_ABI_or_registration_guarantee": true,
+            "all3_reachable_JR4_NOP8_no_alignment": true,
+            "referenceInit100_its_callees_array_boot_data_no_C_credit": true,
+            "reference_callee_entries_ONLY": [
+              "0x80026484",
+              "0x80016324",
+              "0x80012F40",
+              "0x80021810",
+              "0x80021810"
+            ],
+            "current287_and_prior_native_intervals_checked": true,
+            "no_held_source_read_retry_or_peer_C_import": true
+          },
+          "demo_pal_s": {
+            "full112_unique_BOTHMAP12_100_full_EXE_MAP_SHAs_before_C": true,
+            "only_real_GP_fields_LUI_dynamic_ADDU_SW_pair_and_fiveJALs_vary_all_others_fixed": true,
+            "repeated_JAL76_84_same_ENTRY_fixed_loop180_stride20_BGEZ60_to44": true,
+            "min4_aligned_word_store_full_raw_A0_no_root_dereference_or_extra_store": true,
+            "MAP_word_labels": [],
+            "real_boot_GP": "0x801202A0",
+            "boot136_sha256": "4e33ad439aff1a1aaf94a5a178bc072850ec024942c38506eab9e9c9ffbf3433",
+            "authored_void_uint32_view_no_original_type_owner_initialcontents_pointee_bounds_prototype_ABI_or_registration_guarantee": true,
+            "all3_reachable_JR4_NOP8_no_alignment": true,
+            "referenceInit100_its_callees_array_boot_data_no_C_credit": true,
+            "reference_callee_entries_ONLY": [
+              "0x80025D24",
+              "0x800161AC",
+              "0x80012F3C",
+              "0x80021544",
+              "0x80021544"
+            ],
+            "current287_and_prior_native_intervals_checked": true,
+            "no_held_source_read_retry_or_peer_C_import": true
+          },
+          "disc4": {
+            "full112_unique_BOTHMAP12_100_full_EXE_MAP_SHAs_before_C": true,
+            "only_real_GP_fields_LUI_dynamic_ADDU_SW_pair_and_fiveJALs_vary_all_others_fixed": true,
+            "repeated_JAL76_84_same_ENTRY_fixed_loop180_stride20_BGEZ60_to44": true,
+            "min4_aligned_word_store_full_raw_A0_no_root_dereference_or_extra_store": true,
+            "MAP_word_labels": [
+              "gEGSLevel"
+            ],
+            "real_boot_GP": "0x80117F74",
+            "boot136_sha256": "a7370364746184f47cfdef1d98f6500cac81e9b643d1929b3862c5bbc5af93e0",
+            "authored_void_uint32_view_no_original_type_owner_initialcontents_pointee_bounds_prototype_ABI_or_registration_guarantee": true,
+            "all3_reachable_JR4_NOP8_no_alignment": true,
+            "referenceInit100_its_callees_array_boot_data_no_C_credit": true,
+            "reference_callee_entries_ONLY": [
+              "0x80025634",
+              "0x80015CB4",
+              "0x80012D98",
+              "0x80020A5C",
+              "0x80020A5C"
+            ],
+            "current287_and_prior_native_intervals_checked": true,
+            "no_held_source_read_retry_or_peer_C_import": true
+          },
+          "january": {
+            "full112_unique_BOTHMAP12_100_full_EXE_MAP_SHAs_before_C": true,
+            "only_real_GP_fields_LUI_dynamic_ADDU_SW_pair_and_fiveJALs_vary_all_others_fixed": true,
+            "repeated_JAL76_84_same_ENTRY_fixed_loop180_stride20_BGEZ60_to44": true,
+            "min4_aligned_word_store_full_raw_A0_no_root_dereference_or_extra_store": true,
+            "MAP_word_labels": [
+              "gEGSLevel"
+            ],
+            "real_boot_GP": "0x8011CACC",
+            "boot136_sha256": "60e637d24bf0dfd0c3b6a4352cfbb4d028cc0118562de8264c3136c15d4af7dc",
+            "authored_void_uint32_view_no_original_type_owner_initialcontents_pointee_bounds_prototype_ABI_or_registration_guarantee": true,
+            "all3_reachable_JR4_NOP8_no_alignment": true,
+            "referenceInit100_its_callees_array_boot_data_no_C_credit": true,
+            "reference_callee_entries_ONLY": [
+              "0x80025944",
+              "0x80015C84",
+              "0x80012DB0",
+              "0x80020D60",
+              "0x80020D60"
+            ],
+            "current287_and_prior_native_intervals_checked": true,
+            "no_held_source_read_retry_or_peer_C_import": true
+          }
+        },
+        "all287_canonical_and_private_native_JSON_intervals_real_boot_GP_BSS_before_C": true,
+        "generic_GPstore_JR_NOP12_NOT_standalone_identity": true,
+        "only_real_address_fields_and_fiveJALs_vary_repeated76_84_ENTRY_closed_loop60_44_constants180_20_fixed": true,
+        "min4_aligned_word_store_FULLrawA0_once_no_dereference_call_guard_normalization_or_extra_store": true,
+        "authored_void_uint32_views_not_original_types_owner_initialcontents_pointee_bounds_formalreturn_prototype_ABI_or_registration_guarantee": true,
+        "FIRST_ordinary_private_and_identical_FIRST_public_CDK_whole12_ALL7_EXACT": true,
+        "existing_CDK_G8_nativeSDA_realGP_no_retry_variants_new_flags_types_qualifiers_barriers_forcing_or_tools": true,
+        "all3_reachable_JR4_NOP8_no_alignment": true,
+        "referenceInit100_callees_array_boot_data_extra_C_credit_zero": true,
+        "all_old_rows_C_APIs_and_private_holds_preserved": true
+      },
+      "behavior_notes": "Own min4 word store FULLrawA0 once, void/uint32 authoredviews, no pointer dereference/call/guard/normalization or extra store. No originaltypes/pointee-layout-bounds-owner-initialcontents/formalreturn-prototype-ABI/registrationguarantee inferred. Full112 uniqueALL7/BOTHMAP12-100/fullSHAs/current287-privateintervals/realbootGP beforeC; generic12notstandalone identity. ReferencefiveJAL/repeated76-84entry/dataLUI-dynamicADDU-SWpair only vary/all180-20-loop60to44/registersdelaysfixed. Firstprivate and identical firstpublicCDK whole12ALL7 exact/G8-nativeSDA-realGP/no retries-variants/newflags-types-qualifiers-barriers-forcing-tools. Three reachable/JR4NOP8; referenceInit100/callees/array/boot/data/alignment0extraC. All oldrows-C-APIs/privateholds unchanged/no duplicateimportcredit."
+    },
+    {
       "name": "EGSDisplaySetTerrainFog",
       "address": "0x80016158",
       "size": 28,

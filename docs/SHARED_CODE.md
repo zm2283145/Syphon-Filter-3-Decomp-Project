@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **287 exact C functions, 28,232 code bytes**:
-27 source adaptations from SF1, 163 from SF2, and 97 independently reconstructed
+The SF3 retail build now has **288 exact C functions, 28,244 code bytes**:
+27 source adaptations from SF1, 163 from SF2, and 98 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -1730,8 +1730,31 @@ the SF3 code returns the matching node address.
 | `LevelRemoveContactMeiXingMsgForRadio` | `0x8002E394` | `0x8002F160` | 68 |
 | `iLevelAddingObjectiveMsgDelayedByXA` | `0x8002E34C` | `0x8002F118` | 72 |
 | `EGSDisplaySetTerrainFog` | `0x80015C98` | `0x80016158` | 28 |
-| **SF3 map-guided/native subtotal** | | | **6,312** |
-| **Grand total** | | | **28,232** |
+| `EGSDisplayRegisterLevel` | `0x80012680` | `0x80012780` | 12 |
+| **SF3 map-guided/native subtotal** | | | **6,324** |
+| **Grand total** | | | **28,244** |
+
+The **own reconstructed** `EGSDisplayRegisterLevel`12 stores the full
+incoming A0 word once at the minimum4 word view `0x80121974`. It neither
+dereferences that word nor validates it, calls another routine, normalizes
+it or adds another store. The void/unsigned word interface is authored;
+neither original type, pointee layout/bounds, owner, initial contents,
+formal return, prototype, ABI nor runtime registration guarantees are
+inferred from the provisional map name.
+
+Before C, the complete112 context with the next named initializer100 was
+independently unique in all seven inputs. Both original maps/extents and
+executable hashes, current287 canonical and prior private native intervals,
+and real startup GP/BSS were checked. Only genuine GP data fields, the
+reference's LUI/dynamic-ADDU/SW address pair and five JAL targets vary. The
+repeated JAL76/84 pair shares one entry, while loop constants180/20,
+BGEZ60-to44, registers and delay slots remain fixed. The generic store/
+JR/NOP12 is not standalone identity. First ordinary private and identical
+public C match whole12 in all seven inputs using existing
+CDK/G8/native-SDA/real-GP settings, without retries, source variants,
+new flags, types, qualifiers, barriers, forcing or tooling changes.
+Only three reachable instructions/JR4/NOP8 count; initializer100, its
+callee entries and indexed data, startup code and alignment add no C credit.
 
 The **own reconstructed** `EGSDisplaySetTerrainFog`28 stores the unsigned
 32-bit sum of the second incoming word shifted left16 and the sign-extended
@@ -2607,7 +2630,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 287 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 288 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -2642,7 +2665,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 28,232 exact bytes, 28,180 lie in the main code scope
+module ownership. Of the 28,244 exact bytes, 28,192 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
