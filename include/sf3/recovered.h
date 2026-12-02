@@ -546,6 +546,7 @@ int32_t CobjAddCollisionBoxGobj(SfCollisionBoxOwner12 *owner, uint32_t unused_1,
                                 uint8_t enable_bit_2);
 int32_t CobjRemoveCollisionBoxGobj(SfCollisionBoxOwner12 *owner);
 void SpriteSetMultiXY(SfSpriteMulti *multi, int32_t x, int32_t y);
+void SpriteDestroyMulti(SfSpriteMulti *multi);
 int32_t EGSMathINT_Solve2LinearEquationsIn2Unknowns(const int32_t *input,
                                                     uint32_t *output);
 int32_t EGSMathINT_SolveLinear3VectorEquationForParameters(
