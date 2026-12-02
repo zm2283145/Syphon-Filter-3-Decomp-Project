@@ -26,6 +26,10 @@ def load_manifest():
         "iUpdateIntro": ("0x531C", 44, "src/recovered/title_update_intro.c"),
         "iUpdateDemo": ("0x5564", 44, "src/recovered/title_update_demo.c"),
         "iSaveGameComplete": ("0x25E0", 56, "src/recovered/title_save_game_complete.c"),
+        "iOperationPush": ("0x189C", 108, "src/recovered/title_operation_queue.c"),
+        "iOperationPop": ("0x1908", 120, "src/recovered/title_operation_queue.c"),
+        "iOperationFlush": ("0x1980", 60, "src/recovered/title_operation_queue.c"),
+        "iOperationNext": ("0x19BC", 96, "src/recovered/title_operation_queue.c"),
     }
     rows = manifest["functions"]
     if (manifest["version"] != "SCUS_946.40_MAIN" or len(rows) != len(expected)
@@ -56,7 +60,10 @@ def verify_original(manifest, analysis_root):
             while at >= 0:
                 hits.append((name, at))
                 at = blob.find(needle, at + 1)
-        if hits != [("TITLE.OVL", offset)]:
+        expected_hits = [("TITLE.OVL", offset)]
+        if row["name"] == "iOperationPush":
+            expected_hits.append(("TITLE2.OVL", 0x283C))
+        if hits != expected_hits:
             raise ValueError(f"TITLE native body is not unique: {row['name']} {hits}")
 
 

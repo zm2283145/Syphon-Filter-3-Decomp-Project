@@ -23,6 +23,10 @@ def load_manifest():
         "iSetupMpPlayer": ("0xB0FC", 72, "src/recovered/title2_setup_mp_player.c"),
         "Title2PopModeWrapper_4AC4": ("0x4AC4", 32, "src/recovered/title2_pop_wrapper_4ac4.c"),
         "Title2PopModeWrapper_4D10": ("0x4D10", 32, "src/recovered/title2_pop_wrapper_4d10.c"),
+        "iOperationPush": ("0x283C", 108, "src/recovered/title_operation_queue.c"),
+        "iOperationPop": ("0x28A8", 120, "src/recovered/title_operation_queue.c"),
+        "iOperationFlush": ("0x2920", 60, "src/recovered/title_operation_queue.c"),
+        "iOperationNext": ("0x295C", 96, "src/recovered/title_operation_queue.c"),
     }
     rows = manifest["functions"]
     if (manifest["version"] != "SCUS_946.40_MAIN" or len(rows) != len(expected)
@@ -55,6 +59,8 @@ def verify_original(manifest, analysis_root):
                 at = blob.find(needle, at + 1)
         expected_hits = [("TITLE2.OVL", 0x4AC4), ("TITLE2.OVL", 0x4D10)] \
             if row["name"].startswith("Title2PopModeWrapper_") else [("TITLE2.OVL", offset)]
+        if row["name"] == "iOperationPush":
+            expected_hits = [("TITLE.OVL", 0x189C), ("TITLE2.OVL", 0x283C)]
         if hits != expected_hits:
             raise ValueError(f"TITLE2 native body is not unique: {row['name']} {hits}")
 

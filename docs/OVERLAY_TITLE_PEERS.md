@@ -1,6 +1,6 @@
 # Retail TITLE overlay matches from SF2
 
-Four published SF2 `TITLE.OVL` C routines and five additional SF3 routines
+Four published SF2 `TITLE.OVL` C routines and nine additional SF3 routines
 have unique, complete native bodies in SF3 USA retail `BIN/TITLE.OVL`. The SF3 file SHA-256 is
 `3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4`.
 Only genuine data-address and JAL fields change between the SF2 and SF3
@@ -17,9 +17,13 @@ retail bodies; every fixed instruction and branch remains the same.
 | `iUpdateIntro` (provisional SF3 label) | `0x531C` | 44 | `8fd6bb1f5e18559639b5699007f08cfc6db8e7b3ff03d02e90c86aaaf25d7d59` |
 | `iUpdateDemo` (provisional SF3 label) | `0x5564` | 44 | `b3f9daa2e93530fc1508995c615ca19ea59e6a871adca1aa11c65db5c00ccb78` |
 | `iSaveGameComplete` (provisional SF3 label) | `0x25E0` | 56 | `98fce63c88df31b8746c287b9b0466ec041d0567d95d9691d05296b25cf8fc1b` |
+| `iOperationPush` | `0x189C` | 108 | `03de40297f998ec98a94560bad83b3680af1e53d464253b333d28d6a396da233` |
+| `iOperationPop` | `0x1908` | 120 | `80c2279fc402daaf70adf797408a396e42dd3fcecf29175c45ef6dc579dcb89f` |
+| `iOperationFlush` | `0x1980` | 60 | `66a2b33bc903e57987495a9f49afc3a7dfcb47ef4b6bdc4da1a8f4742bf7cda3` |
+| `iOperationNext` | `0x19BC` | 96 | `c6654e54fe051d8047f8db42d0534a4ed02fa55b5a083ad71e72b5adf3f7e1e4` |
 
 The adapted natural C compiles with the project's pinned CDK profile to all
-420 retail target bytes. `iInitializeChooser` writes 1 to the same mode word
+804 retail target bytes. `iInitializeChooser` writes 1 to the same mode word
 used by `iInitializeSave`; its 20-byte body lies between a preceding return
 and the next function entry. Its label follows the SF2 working decomp and is
 not established as an original SF3 symbol. Addresses in
@@ -39,6 +43,9 @@ and October TITLE preserve the complete fixed body at their own offsets,
 while neither demo nor any TITLE2 has this strict body shape. The separate
 reference verifier checks all ten file hashes and those occurrences; only
 retail TITLE receives tracking credit.
+The four contiguous operation queue functions add 384 exact TITLE bytes.
+Their source, data bindings, internal jump evidence, and cross-build
+comparison are recorded in `docs/TITLE_OPERATION_QUEUE.md`.
 External names and C types are minimum views, and callee C is not credited.
 No match for `TITLE2.OVL` is counted here.
 

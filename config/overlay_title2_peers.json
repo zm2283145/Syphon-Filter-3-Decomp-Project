@@ -117,6 +117,86 @@
       },
       "source_provenance": "Independent complete retail TITLE2.OVL 32-byte entry at file +0x4D10; predecessor returns before entry and this body ends at JR RA delay slot. It calls decoded target 0x80152B8C. Corresponds structurally to SF2 title mode-pop wrappers, but specific original SF3 name is unproven; neutral label and minimal C signature.",
       "report_unit": "TITLE2_Title2PopModeWrapper_4D10_4D10"
+    },
+    {
+      "name": "iOperationPush",
+      "scope": "title2_overlay",
+      "address": "0x8015318C",
+      "address_role": "inferred_runtime_address_from_internal_J26; retail identity is target file, offset and SHA-256; loader base not independently traced",
+      "size": 108,
+      "target_sha256": "03de40297f998ec98a94560bad83b3680af1e53d464253b333d28d6a396da233",
+      "target_file": "BIN/TITLE2.OVL",
+      "target_file_offset": "0x283C",
+      "target_file_sha256": "e26d0786c2f67950faf0de9055738e155776e2f03697b958023974ac230d0efe",
+      "source_path": "src/recovered/title_operation_queue.c",
+      "linker_symbols": {
+        "mData": "0x8015E5F0",
+        "mCardSuccessCallback": "0x8015CCDC",
+        "mCardFailedCallback": "0x8015CCE0"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "source_provenance": "Complete contiguous SF3 retail TITLE2 operation queue body at +0x283C, adapted from committed SF2 natural C at 1cb67ae. Fixed instructions retain SF2 shape; data addresses and internal J26 fields independently decoded. Four C functions together span 384 exact code bytes per file. Address mapping is inferred from internal jumps, not loader tracing. Original SF3 names/types provisional.",
+      "report_unit": "TITLE2_iOperationPush_283C"
+    },
+    {
+      "name": "iOperationPop",
+      "scope": "title2_overlay",
+      "address": "0x801531F8",
+      "address_role": "inferred_runtime_address_from_internal_J26; retail identity is target file, offset and SHA-256; loader base not independently traced",
+      "size": 120,
+      "target_sha256": "d6bfba8b07c05f6333028021e24d126fade12a43dbb497e92878dd398c4d1354",
+      "target_file": "BIN/TITLE2.OVL",
+      "target_file_offset": "0x28A8",
+      "target_file_sha256": "e26d0786c2f67950faf0de9055738e155776e2f03697b958023974ac230d0efe",
+      "source_path": "src/recovered/title_operation_queue.c",
+      "linker_symbols": {
+        "mData": "0x8015E5F0",
+        "mCardSuccessCallback": "0x8015CCDC",
+        "mCardFailedCallback": "0x8015CCE0"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "source_provenance": "Complete contiguous SF3 retail TITLE2 operation queue body at +0x28A8, adapted from committed SF2 natural C at 1cb67ae. Fixed instructions retain SF2 shape; data addresses and internal J26 fields independently decoded. Four C functions together span 384 exact code bytes per file. Address mapping is inferred from internal jumps, not loader tracing. Original SF3 names/types provisional.",
+      "report_unit": "TITLE2_iOperationPop_28A8"
+    },
+    {
+      "name": "iOperationFlush",
+      "scope": "title2_overlay",
+      "address": "0x80153270",
+      "address_role": "inferred_runtime_address_from_internal_J26; retail identity is target file, offset and SHA-256; loader base not independently traced",
+      "size": 60,
+      "target_sha256": "46840f65a38a371656f8ce1f5952354cb5a528d7163192323e1663ca2e31b6e7",
+      "target_file": "BIN/TITLE2.OVL",
+      "target_file_offset": "0x2920",
+      "target_file_sha256": "e26d0786c2f67950faf0de9055738e155776e2f03697b958023974ac230d0efe",
+      "source_path": "src/recovered/title_operation_queue.c",
+      "linker_symbols": {
+        "mData": "0x8015E5F0",
+        "mCardSuccessCallback": "0x8015CCDC",
+        "mCardFailedCallback": "0x8015CCE0"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "source_provenance": "Complete contiguous SF3 retail TITLE2 operation queue body at +0x2920, adapted from committed SF2 natural C at 1cb67ae. Fixed instructions retain SF2 shape; data addresses and internal J26 fields independently decoded. Four C functions together span 384 exact code bytes per file. Address mapping is inferred from internal jumps, not loader tracing. Original SF3 names/types provisional.",
+      "report_unit": "TITLE2_iOperationFlush_2920"
+    },
+    {
+      "name": "iOperationNext",
+      "scope": "title2_overlay",
+      "address": "0x801532AC",
+      "address_role": "inferred_runtime_address_from_internal_J26; retail identity is target file, offset and SHA-256; loader base not independently traced",
+      "size": 96,
+      "target_sha256": "edc17e8bd01fe4a327d4b6cd96a4b89a7007a21f0535c37f969c1066e48ff093",
+      "target_file": "BIN/TITLE2.OVL",
+      "target_file_offset": "0x295C",
+      "target_file_sha256": "e26d0786c2f67950faf0de9055738e155776e2f03697b958023974ac230d0efe",
+      "source_path": "src/recovered/title_operation_queue.c",
+      "linker_symbols": {
+        "mData": "0x8015E5F0",
+        "mCardSuccessCallback": "0x8015CCDC",
+        "mCardFailedCallback": "0x8015CCE0"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "source_provenance": "Complete contiguous SF3 retail TITLE2 operation queue body at +0x295C, adapted from committed SF2 natural C at 1cb67ae. Fixed instructions retain SF2 shape; data addresses and internal J26 fields independently decoded. Four C functions together span 384 exact code bytes per file. Address mapping is inferred from internal jumps, not loader tracing. Original SF3 names/types provisional.",
+      "report_unit": "TITLE2_iOperationNext_295C"
     }
   ]
 }

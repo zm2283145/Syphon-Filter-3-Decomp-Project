@@ -3,7 +3,8 @@
 Three functions matched in retail `TITLE.OVL` also have separate, complete
 native bodies in the USA retail `BIN/TITLE2.OVL` file. A fourth TITLE2 routine
 adapts the published SF2 `iSetupMpPlayer` C. Two further mode-pop wrappers
-compile exactly at separate physical offsets. The TITLE2 file SHA-256 is
+and four contiguous operation queue functions compile exactly at separate
+physical offsets. The TITLE2 file SHA-256 is
 `e26d0786c2f67950faf0de9055738e155776e2f03697b958023974ac230d0efe`.
 The TITLE2 target bodies have the same fixed instructions and branches as
 the TITLE counterparts, with changes confined to decoded data addresses and
@@ -17,18 +18,25 @@ JAL targets.
 | `iSetupMpPlayer` (provisional SF3 label) | `0xB0FC` | 72 | `9e5194db0e6f7f0ce8cc435715a8bdfca07ed244a878908ffc186d9f73997aef` |
 | `Title2PopModeWrapper_4AC4` (neutral label) | `0x4AC4` | 32 | `09791e45dbb6bbac6dae7899e00007fbba1651167cdaebd8d588d334448af651` |
 | `Title2PopModeWrapper_4D10` (neutral label) | `0x4D10` | 32 | `09791e45dbb6bbac6dae7899e00007fbba1651167cdaebd8d588d334448af651` |
+| `iOperationPush` | `0x283C` | 108 | `03de40297f998ec98a94560bad83b3680af1e53d464253b333d28d6a396da233` |
+| `iOperationPop` | `0x28A8` | 120 | `d6bfba8b07c05f6333028021e24d126fade12a43dbb497e92878dd398c4d1354` |
+| `iOperationFlush` | `0x2920` | 60 | `46840f65a38a371656f8ce1f5952354cb5a528d7163192323e1663ca2e31b6e7` |
+| `iOperationNext` | `0x295C` | 96 | `edc17e8bd01fe4a327d4b6cd96a4b89a7007a21f0535c37f969c1066e48ff093` |
 
 The first three authored C files are separately linked with independently
 decoded TITLE2 bindings. The `iSetupMpPlayer` body multiplies its input index
 by 50 and copies 100 bytes; SF2's published routine indexes 20-byte entries.
 The adapted C compiles exactly under the pinned CDK profile. These are
-**316 TITLE2 file bytes** beyond the TITLE file's own matches; the
+**700 TITLE2 file bytes** beyond the TITLE file's own matches; the
 two overlay files are separate ByteMatch targets. Original source types and
 runtime load addresses remain unproven. The physical retail verifier checks
 that each complete body occurs at its pinned retail placement. The two
 32-byte wrappers are byte-identical but separate function entries; both call
 decoded target `0x80152B8C`. Their specific original mode names are not
 established by these bodies alone.
+The four contiguous operation queue functions add 384 exact TITLE2 bytes;
+`docs/TITLE_OPERATION_QUEUE.md` records the block boundaries, data bindings,
+internal jump evidence, and cross-build checks.
 
 ```powershell
 python tools/match_title2_peers.py --verify --analysis-root D:\Claude\SF3\analysis
