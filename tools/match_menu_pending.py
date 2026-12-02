@@ -16,36 +16,44 @@ BUILD = ROOT / "local/build/menu_pending"
 
 def load_manifest():
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    if manifest["version"] != "SCUS_946.40_MAIN" or len(manifest["functions"]) != 1:
+    if manifest["version"] != "SCUS_946.40_MAIN" or len(manifest["functions"]) != 4:
         raise ValueError("Unexpected menu overlay manifest")
-    row = manifest["functions"][0]
-    if (row["name"] != "MenuSetPendingStateIfActive"
-            or row["target_file"] != "BIN/MENU.OVL"
-            or row["target_file_offset"] != "0x51AC" or row["size"] != 36
-            or row["source_path"] != "src/recovered/menu_pending_state.c"
-            or not (ROOT / row["source_path"]).is_file()):
-        raise ValueError("Unexpected menu overlay function")
+    expected = {
+        "MenuSetPendingStateIfActive": ("0x51AC", 36, "src/recovered/menu_pending_state.c"),
+        "MenuFunction_01BCC": ("0x1E28", 40, "src/recovered/menu_peer_1bcc.c"),
+        "MenuFunction_01D20": ("0x1F44", 52, "src/recovered/menu_peer_1d20.c"),
+        "MenuFunction_00EEC": ("0x1148", 64, "src/recovered/menu_peer_0eec.c"),
+    }
+    if {row["name"] for row in manifest["functions"]} != set(expected):
+        raise ValueError("Unexpected menu function set")
+    for row in manifest["functions"]:
+        if (row["target_file"] != "BIN/MENU.OVL"
+                or (row["target_file_offset"], row["size"], row["source_path"]) != expected[row["name"]]
+                or not (ROOT / row["source_path"]).is_file()):
+            raise ValueError("Unexpected menu overlay function")
     return manifest
 
 
 def verify_original(manifest, analysis_root):
-    row = manifest["functions"][0]
-    path = analysis_root / "retail/extracted" / row["target_file"]
+    path = analysis_root / "retail/extracted/BIN/MENU.OVL"
     data = path.read_bytes()
-    offset = int(row["target_file_offset"], 0)
-    if (match_shared.sha(data) != row["target_file_sha256"]
-            or match_shared.sha(data[offset:offset + row["size"]]) != row["target_sha256"]):
+    if any(match_shared.sha(data) != row["target_file_sha256"] for row in manifest["functions"]):
         raise ValueError(f"Retail MENU overlay differs: {path}")
-    needle = data[offset:offset + row["size"]]
-    hits = []
-    for overlay in sorted((analysis_root / "retail/extracted/BIN").glob("*.OVL")):
-        blob = overlay.read_bytes()
-        at = blob.find(needle)
-        while at >= 0:
-            hits.append((overlay.name, at))
-            at = blob.find(needle, at + 1)
-    if hits != [("MENU.OVL", offset)]:
-        raise ValueError(f"MENU function identity is ambiguous: {hits}")
+    overlays = [(p.name, p.read_bytes()) for p in
+                sorted((analysis_root / "retail/extracted/BIN").glob("*.OVL"))]
+    for row in manifest["functions"]:
+        offset = int(row["target_file_offset"], 0)
+        needle = data[offset:offset + row["size"]]
+        if match_shared.sha(needle) != row["target_sha256"]:
+            raise ValueError(f"Retail MENU function differs: {row['name']}")
+        hits = []
+        for name, blob in overlays:
+            at = blob.find(needle)
+            while at >= 0:
+                hits.append((name, at))
+                at = blob.find(needle, at + 1)
+        if hits != [("MENU.OVL", offset)]:
+            raise ValueError(f"MENU function identity is ambiguous: {row['name']} {hits}")
 
 
 def main():

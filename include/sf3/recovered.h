@@ -888,5 +888,8 @@ int32_t MovieClose(void);
 void MenuSetPendingStateIfActive(void);
 void GSActivateGameObject(const uint8_t *object);
 void GSDeactivateGameObject(const uint8_t *object);
+void MenuFunction_01BCC(void);
+void MenuFunction_01D20(void);
+void MenuFunction_00EEC(const int16_t *rect);
 
 #endif

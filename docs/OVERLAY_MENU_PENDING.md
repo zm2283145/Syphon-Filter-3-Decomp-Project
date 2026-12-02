@@ -1,4 +1,4 @@
-# Retail MENU pending-state function
+# Retail MENU shared-function matches
 
 The published SF2 source for `MenuSetPendingStateIfActive` supplies a natural
 C form. The complete SF3 USA retail `BIN/MENU.OVL` body is uniquely located
@@ -14,6 +14,25 @@ CDK build matches the complete 36-byte body, SHA-256
 The retail `MENU.OVL` file SHA-256 is
 `59c51285dd19a05aa4c69b41f9f7bceb6c90128726be2dac40437fdb2b4c8f97`.
 No runtime overlay load address is claimed by the nominal linker anchor.
+
+Three more complete SF2 retail MENU functions have unique strict native
+counterparts in SF3 retail. The SF2 published natural C compiles exactly for
+the complete SF3 bodies after binding SF3's independently decoded data and
+call addresses:
+
+| SF2 provisional label | SF3 retail `MENU.OVL` offset | Exact C bytes | Changed fields |
+| --- | ---: | ---: | --- |
+| `MenuFunction_01BCC` | `0x1E28` | 40 | one data address, one JAL |
+| `MenuFunction_01D20` | `0x1F44` | 52 | two JAL targets |
+| `MenuFunction_00EEC` | `0x1148` | 64 | one JAL target |
+
+The SF2 labels are provisional offset-based names, not proven original SF3
+symbols. The three source files preserve the SF2 natural algorithms while
+using actual SF3 retail bindings. `MenuFunction_01D20` uses the project's
+pinned PSX compiler profile; the other three MENU functions use pinned CDK.
+All four complete MENU functions total **192 exact C bytes**. Physical retail
+verification checks each function occurs exactly once among the six overlay
+files; no code is credited to their callees.
 
 ```powershell
 python tools/match_menu_pending.py --verify --analysis-root D:\Claude\SF3\analysis
