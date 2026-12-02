@@ -22,7 +22,8 @@ def load_manifest():
     for row in manifest["functions"]:
         if (row["name"] in names or row["scope"] != f"{Path(row['target_file']).stem.lower()}_overlay"
                 or not row["address_role"].startswith(("nominal_link_anchor_only",
-                                                      "runtime_mapping_inferred_from"))
+                                                      "runtime_mapping_inferred_from",
+                                                      "inferred_runtime_address_from_internal_J26"))
                 or row["size"] <= 0 or row["size"] & 3
                 or not (ROOT / row["source_path"]).is_file()):
             raise ValueError(f"Invalid overlay function: {row['name']}")

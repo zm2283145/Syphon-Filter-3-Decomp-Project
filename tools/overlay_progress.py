@@ -23,6 +23,10 @@ MANIFESTS = (ROOT / "config/shared_functions.json",
              ROOT / "config/overlay_retail_round7.json",
              ROOT / "config/overlay_retail_round8.json",
              ROOT / "config/overlay_retail_round9.json",
+             ROOT / "config/overlay_retail_round10.json",
+             ROOT / "config/overlay_retail_round11.json",
+             ROOT / "config/overlay_retail_round12.json",
+             ROOT / "config/overlay_retail_round13.json",
              ROOT / "config/overlay_title_peers.json",
              ROOT / "config/overlay_title2_peers.json",
              ROOT / "config/overlay_menu2_peers.json")
@@ -86,7 +90,9 @@ def expected_overlay_units():
             manifest = manifests.get(manifest_name)
             rows = manifest.get("functions", []) if manifest else []
             if manifest_name in {"overlay_retail_round3", "overlay_retail_round4",
-                                 "overlay_retail_round5"}:
+                                 "overlay_retail_round5", "overlay_retail_round10",
+                                 "overlay_retail_round11", "overlay_retail_round12",
+                                 "overlay_retail_round13"}:
                 rows = [manifest["function"]]
             found = [row for row in rows if row["name"] == credit["name"]]
             if len(found) != 1 or found[0]["size"] != size:
@@ -95,7 +101,9 @@ def expected_overlay_units():
             if (manifest_name not in {"overlay_retail_round3", "overlay_retail_round4",
                                       "overlay_retail_round5", "overlay_retail_round6",
                                       "overlay_retail_round7", "overlay_retail_round8",
-                                      "overlay_retail_round9"}
+                                      "overlay_retail_round9", "overlay_retail_round10",
+                                      "overlay_retail_round11", "overlay_retail_round12",
+                                      "overlay_retail_round13"}
                     and original["target_sha256"] != credit["target_sha256"]):
                 raise ValueError(f"Overlay function fingerprint differs: {credit['name']}")
             if credit.get("source_manifest") != f"{manifest_name}.json":
@@ -134,7 +142,9 @@ def expected_overlay_units():
                         or placements[0]["body_sha256"] != credit["target_sha256"]
                         or placements[0]["report_unit"] != credit.get("report_unit")):
                     raise ValueError("TITLE placement differs from credited overlay unit")
-            if manifest_name in {"overlay_retail_round4", "overlay_retail_round5"}:
+            if manifest_name in {"overlay_retail_round4", "overlay_retail_round5",
+                                 "overlay_retail_round10", "overlay_retail_round11",
+                                 "overlay_retail_round12", "overlay_retail_round13"}:
                 placements = [place for place in manifest["profiles"]
                               if place["build"] == "retail"
                               and place["file"] == filename

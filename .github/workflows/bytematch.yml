@@ -41,6 +41,14 @@ jobs:
         run: python tools/match_retail_overlays_round8.py
       - name: Rebuild and verify retail INIT animation routines
         run: python tools/match_retail_overlays_round9.py
+      - name: Rebuild and verify retail INIT HMD link
+        run: python tools/match_retail_overlays_round10.py
+      - name: Rebuild and verify retail INIT path object
+        run: python tools/match_retail_overlays_round11.py
+      - name: Rebuild and verify retail INIT simple animation
+        run: python tools/match_retail_overlays_round12.py
+      - name: Rebuild and verify retail INIT effects object
+        run: python tools/match_retail_overlays_round13.py
       - name: Rebuild and verify retail title C
         run: python tools/match_title_peers.py --verify
       - name: Rebuild and verify retail title2 C
