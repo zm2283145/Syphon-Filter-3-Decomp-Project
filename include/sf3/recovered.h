@@ -300,6 +300,8 @@ extern uint32_t sf3_xa_callback_context_word;
 void snd_XAFunctionsNeeded(void);
 extern uint8_t sf3_xa_process_tick_entry[];
 extern SfAddress sf3_xa_tick_handler_word;
+int32_t SysSoundIsXAQueued(void);
+extern int32_t sf3_xa_queue_word;
 extern uint32_t sf3_sound_transferring;
 extern SfAddress sf3_sound_transfer_callback;
 extern SfAddress sf3_sound_bank_head;

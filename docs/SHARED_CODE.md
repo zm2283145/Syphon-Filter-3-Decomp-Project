@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **273 exact C functions, 27,640 code bytes**:
-27 source adaptations from SF1, 161 from SF2, and 85 independently reconstructed
+The SF3 retail build now has **274 exact C functions, 27,664 code bytes**:
+27 source adaptations from SF1, 161 from SF2, and 86 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -1693,8 +1693,31 @@ the SF3 code returns the matching node address.
 | `snd_UnpauseAllSoundEvents` | `0x800FE6EC` | `0x80107E84` | 12 |
 | `snd_SetXACallbackFunction` | `0x800F2F00` | `0x800FB6C4` | 20 |
 | `snd_XAFunctionsNeeded` | `0x800F2E20` | `0x800FB5E4` | 24 |
-| **SF3 map-guided/native subtotal** | | | **5,752** |
-| **Grand total** | | | **27,640** |
+| `SysSoundIsXAQueued` | `0x80089A9C` | `0x80090B64` | 24 |
+| **SF3 map-guided/native subtotal** | | | **5,776** |
+| **Grand total** | | | **27,664** |
+
+The **own reconstructed** game-level XA-queued query24 returns one
+exactly when the **full** word at retail `0x801388B0` equals
+`0xFFFFFFFD`, otherwise zero. Its anonymous minimum-four-byte word
+view and nullary predicate API are authored; this is not a low-byte
+test, a boolean-storage claim or a recovered queue state machine,
+initial value, input domain, units, SDK global/type, ownership or
+host ABI guarantee.
+
+Before C, the complete query24 plus reference reverb-wrapper56
+context80 was independently unique in all seven inputs, with both
+maps/extents and executable hashes checked. Only the real LUI/LW
+data-address pair and the context's genuine JAL vary; arithmetic,
+constants and remaining instructions are fixed. That JAL target
+is an address reference only, not SDK callee identity/body/C/type
+or ABI certification. No private SDK body was read or retried.
+The first ordinary private and identical public whole24 match
+all seven inputs with existing default CDK/G8/G0, without new
+types, flags, qualifiers, barriers or forcing. Only its six
+reachable instructions, including JR16 and the real SLTIU1
+delay20, count. Following56, its callee, data and alignment add
+no C or byte credit.
 
 The **own reconstructed** XAFunctionsNeeded24 stores the full raw
 address of actual ProcessXATick200 (`0x800FB5FC` in retail) to the
@@ -2272,7 +2295,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 273 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 274 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -2307,7 +2330,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 27,640 exact bytes, 27,588 lie in the main code scope
+module ownership. Of the 27,664 exact bytes, 27,612 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
