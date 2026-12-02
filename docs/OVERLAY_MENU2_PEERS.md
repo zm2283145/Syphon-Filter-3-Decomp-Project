@@ -2,7 +2,7 @@
 
 The USA retail `BIN/MENU2.OVL` file (37,600 bytes, SHA-256
 `c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292`)
-has twenty complete functions rebuilt exactly from the same natural C sources
+has twenty-one complete functions rebuilt exactly from the same natural C sources
 used for separately verified retail `MENU.OVL` bodies:
 
 | SF2 provisional label | `MENU2.OVL` offset | Exact C bytes | Distinct report unit |
@@ -27,15 +27,16 @@ used for separately verified retail `MENU.OVL` bodies:
 | `MenuTransform_068C` | `0x644` | 100 | `MENU2_MenuTransform_068C_0644` |
 | `MenuTransform_07C0` | `0x778` | 100 | `MENU2_MenuTransform_07C0_0778` |
 | `MenuTransform_06F0` | `0x6A8` | 100 | `MENU2_MenuTransform_06F0_06A8` |
+| `MenuTransform_0A14` | `0x9CC` | 96 | `MENU2_MenuTransform_0A14_09CC` |
 
 All placements fall inside the separately pinned MENU2 code range
 `[0x430, 0x8888)`. The `00458`, `03A6C`, `01F44`, `00980`, `0954`, `09B4`,
-`0628`, `068C`, `07C0`, and `06F0` complete bodies are
+`0628`, `068C`, `07C0`, `06F0`, and `0A14` complete bodies are
 byte-identical at their stated MENU and MENU2 file offsets. The other ten
 are unique to MENU2
 among the retail overlays: their complete bodies preserve the MENU instruction
 shape, with only data or JAL address fields changed. Rebuilding the natural C
-sources using MENU2's pinned bindings yields 1,544 exact MENU2 code bytes.
+sources using MENU2's pinned bindings yields 1,640 exact MENU2 code bytes.
 Distinct report units use file identity and offset so the two files are
 tracked independently. Neither a runtime load address nor original symbol
 spelling is inferred.

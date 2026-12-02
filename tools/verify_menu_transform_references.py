@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check reference-build occurrences of one retail-matched MENU transform.
+"""Check reference-build occurrences of two retail-matched MENU transforms.
 
 These checks corroborate identity; only the retail manifest receives progress
 credit. The game files remain outside the repository.
@@ -12,6 +12,8 @@ from pathlib import Path
 
 BODY_SHA256 = "7ea0d9509ea54869fbd8defd45dcc0f9766d2c54405428f6f9120d1b32c7d5bc"
 BODY_SIZE = 100
+SECOND_SHA256 = "de41ca143d1a7c869752ae45a0c501eb129e82c1e9199181427b349b6ee1075d"
+SECOND_SIZE = 96
 FILES = {
     "retail": {
         "MENU.OVL": (0x6F0, "59c51285dd19a05aa4c69b41f9f7bceb6c90128726be2dac40437fdb2b4c8f97"),
@@ -34,6 +36,13 @@ FILES = {
         "MENU2.OVL": (0x6A0, "85a2de9edf425ede8aa5a0cbb61e3a72db58dbff7aeb5c2aa1184f3f6e9e3343"),
     },
 }
+SECOND_OFFSETS = {
+    "retail": {"MENU.OVL": 0xA14, "MENU2.OVL": 0x9CC},
+    "august": {"MENU.OVL": 0xA30, "MENU2.OVL": 0x9E8},
+    "october": {"MENU.OVL": 0xA14, "MENU2.OVL": 0x9CC},
+    "demo_ntsc": {"MENU.OVL": 0xA04, "MENU2.OVL": 0x9E4},
+    "demo_pal_s": {"MENU.OVL": 0x9E4, "MENU2.OVL": 0x9C4},
+}
 
 
 def sha(data):
@@ -53,8 +62,14 @@ def main():
                     or data.find(body) != offset
                     or data.find(body, offset + 1) != -1):
                 raise ValueError(f"Reference body differs: {path} +0x{offset:X}")
-            print(f"{build} {name} +0x{offset:X}: exact complete body")
-    print("Verified 10 occurrences in 5 builds; only 2 retail placements are tracked.")
+            second_offset = SECOND_OFFSETS[build][name]
+            second = data[second_offset:second_offset + SECOND_SIZE]
+            if (sha(second) != SECOND_SHA256
+                    or data.find(second) != second_offset
+                    or data.find(second, second_offset + 1) != -1):
+                raise ValueError(f"Reference body differs: {path} +0x{second_offset:X}")
+            print(f"{build} {name}: 0x{offset:X} and 0x{second_offset:X} exact")
+    print("Verified 20 occurrences in 5 builds; only 4 retail placements are tracked.")
 
 
 if __name__ == "__main__":

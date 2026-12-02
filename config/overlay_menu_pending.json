@@ -386,6 +386,20 @@
       "source_path": "src/recovered/menu_transform_06f0.c",
       "source_provenance": "Complete SF3 retail 100-byte arithmetic transform, byte-identical in separate MENU and MENU2 physical targets. Signed-division magic decodes to x/185 and y/-188+11. Exact complete body also occurs in both overlay files across August, October, NTSC demo, and PAL demo reference builds; only retail receives tracker credit.",
       "report_unit": "MENU_MenuTransform_06F0_06F0"
+    },
+    {
+      "name": "MenuTransform_0A14",
+      "scope": "menu_overlay",
+      "address": "0x80146000",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256; neutral function label",
+      "size": 96,
+      "target_sha256": "de41ca143d1a7c869752ae45a0c501eb129e82c1e9199181427b349b6ee1075d",
+      "target_file": "BIN/MENU.OVL",
+      "target_file_offset": "0xA14",
+      "target_file_sha256": "59c51285dd19a05aa4c69b41f9f7bceb6c90128726be2dac40437fdb2b4c8f97",
+      "source_path": "src/recovered/menu_transform_0a14.c",
+      "source_provenance": "Complete 96-byte retail transform, byte-identical in both MENU overlay files; magic constants decode to low=input[2]/175-13 and high=input[0]/197-4. Unique complete body also occurs in both MENU files across August, October, NTSC demo, and PAL demo reference builds. Only retail receives tracker credit; neutral label.",
+      "report_unit": "MENU_MenuTransform_0A14_0A14"
     }
   ]
 }

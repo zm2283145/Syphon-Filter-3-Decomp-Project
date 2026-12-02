@@ -126,12 +126,25 @@ body occurs once in each MENU file in every available reference build:
 | NTSC demo | `0x6E0` | `0x6C0` |
 | PAL demo | `0x6C0` | `0x6A0` |
 
-`tools/verify_menu_transform_06f0_references.py` checks each full file hash,
-the unique body offset, and the 100-byte body hash. Those extra builds are
-reference evidence only; ByteMatch credits the two retail placements. MENU
-now verifies **22 functions / 1,644 exact C bytes**.
+`MenuTransform_0A14` is a separate complete 96-byte exact C match at retail
+MENU `0xA14` and MENU2 `0x9CC`. Its low half is `input[2] / 175 - 13`;
+its high half is `input[0] / 197 - 4`. This body also occurs once per MENU
+file in all five builds:
+
+| Build | MENU offset | MENU2 offset |
+| --- | ---: | ---: |
+| Retail | `0xA14` | `0x9CC` |
+| August | `0xA30` | `0x9E8` |
+| October | `0xA14` | `0x9CC` |
+| NTSC demo | `0xA04` | `0x9E4` |
+| PAL demo | `0x9E4` | `0x9C4` |
+
+`tools/verify_menu_transform_references.py` checks each full file hash,
+unique body offset, and body hash for both routines. The extra builds are
+reference evidence only; ByteMatch credits the four retail placements. MENU
+now verifies **23 functions / 1,740 exact C bytes**.
 
 ```powershell
 python tools/match_menu_pending.py --verify --analysis-root D:\Claude\SF3\analysis
-python tools/verify_menu_transform_06f0_references.py --analysis-root D:\Claude\SF3\analysis
+python tools/verify_menu_transform_references.py --analysis-root D:\Claude\SF3\analysis
 ```
