@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **283 exact C functions, 27,992 code bytes**:
-27 source adaptations from SF1, 163 from SF2, and 93 independently reconstructed
+The SF3 retail build now has **284 exact C functions, 28,064 code bytes**:
+27 source adaptations from SF1, 163 from SF2, and 94 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -1726,8 +1726,31 @@ the SF3 code returns the matching node address.
 | `DamageInit` | `0x800851EC` | `0x8008B8F4` | 28 |
 | `LevelTimerSetParameterAndDeath` | `0x8002DA04` | `0x8002E7C4` | 32 |
 | `LevelDoRestart` | `0x8002D55C` | `0x8002E3B8` | 68 |
-| **SF3 map-guided/native subtotal** | | | **6,072** |
-| **Grand total** | | | **27,992** |
+| `LevelGetModel` | `0x8002D168` | `0x8002E028` | 72 |
+| **SF3 map-guided/native subtotal** | | | **6,144** |
+| **Grand total** | | | **28,064** |
+
+The **own reconstructed** `LevelGetModel`72 loads the full word at
+`0x8012235C`, passes it with the unchanged first input and second input address
+to one call entry, and preserves the full returned word. A nonzero result
+causes one full zero-word store through that same second input; zero causes
+no root store. The word address is a minimum four-byte view, not a proven
+original output type, allocation, nullability contract, or model format.
+Both original maps label the loaded address word `gPermHogFile`; its contents
+are not certified as a valid header pointer. The actual callee `0x800277AC`
+is an address-only call view, not reconstructed callee C, its original
+prototype, result-status semantics, or ABI.
+
+Before C, the complete72 was independently unique in all seven inputs.
+Both named map extents and full executable/map hashes, current283 canonical
+and prior private native intervals, and real startup GP/BSS were checked.
+Only the genuine LUI20/LW24 address pair and JAL32 vary; all other words,
+branches and delay slots remain fixed. The first ordinary private and
+identical public C match the full72 in all seven inputs using existing
+CDK/G8/default-G0/noGP settings, without source variants, new flags, types,
+qualifiers, barriers, asm, or tooling changes. Only the eighteen reachable
+instructions, including RA52/S056/SP60/JR64/NOP68, count; the call entry,
+loaded data, startup code and alignment add no C credit.
 
 The **own reconstructed** `LevelDoRestart`68 performs five calls in native
 order: two entries without argument setup, existing `InterfaceForceOff(0, 0)`
@@ -2509,7 +2532,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 283 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 284 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -2544,7 +2567,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 27,992 exact bytes, 27,940 lie in the main code scope
+module ownership. Of the 28,064 exact bytes, 28,012 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
