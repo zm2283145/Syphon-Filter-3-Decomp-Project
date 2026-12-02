@@ -4,8 +4,8 @@
 
 Early research toward a Syphon Filter 3 PlayStation decompilation. This
 repository records disc triage and uses the existing Syphon Filter 1 and 2
-research to identify Syphon Filter 3 code. The 380 reconstructed C
-routines account for **37,020 exact retail code bytes** across the executable
+research to identify Syphon Filter 3 code. The 382 reconstructed C
+routines account for **37,220 exact retail code bytes** across the executable
 and its overlays. This is
 an incremental matching build, not a bootable game or a completion percentage.
 
@@ -28,7 +28,7 @@ The [demo investigation](docs/DEMOS.md) covers the two supplied playable demos.
 ## First matching C
 
 The [shared-code report](docs/SHARED_CODE.md) lists 300 reconstructed routines,
-and the [retail overlay reports](docs/OVERLAYS.md) record 80 more.
+and the [retail overlay reports](docs/OVERLAYS.md) record 82 more.
 The reports provide addresses,
 source provenance, and byte-match evidence across SF1, SF2, and SF3. The
 recovered C is under `src/recovered/`, with bounded structure views under
@@ -54,7 +54,7 @@ The registered [ByteMatch project](https://bytematch.dev/zm2283145/Syphon-Filter
 tracks the USA retail main executable and six overlays as `SCUS_946.40_MAIN`.
 [The tracker setup](docs/BYTEMATCH.md) documents three categories and CI.
 The main-code category counts 28,852 exact C bytes across 299 functions in
-1,029,392 bytes. Overlay code counts 8,168 exact C bytes in 220,888 bytes; overlay
+1,029,392 bytes. Overlay code counts 8,368 exact C bytes in 220,888 bytes; overlay
 data tracks 20,664 file-backed non-code bytes with zero matched source bytes.
 Prototype byte similarities remain research leads.
 

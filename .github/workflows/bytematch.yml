@@ -53,6 +53,8 @@ jobs:
         run: python tools/match_retail_overlays_round14.py
       - name: Rebuild and verify retail INIT generic object
         run: python tools/match_retail_overlays_round15.py
+      - name: Rebuild and verify retail INIT helicopter rotor
+        run: python tools/match_retail_overlays_round16.py
       - name: Rebuild and verify retail title C
         run: python tools/match_title_peers.py --verify
       - name: Rebuild and verify retail title2 C
