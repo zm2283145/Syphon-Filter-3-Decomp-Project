@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.6551595,
+    "fuzzy_match_percent": 2.6637082,
     "total_code": "1029392",
-    "matched_code": "27332",
-    "matched_code_percent": 2.6551595,
+    "matched_code": "27420",
+    "matched_code_percent": 2.6637082,
     "matched_data_percent": 100.0,
     "total_functions": 1962,
-    "matched_functions": 261,
-    "matched_functions_percent": 13.3027525,
+    "matched_functions": 262,
+    "matched_functions_percent": 13.353721,
     "complete_data_percent": 100.0,
-    "total_units": 393
+    "total_units": 395
   },
   "units": [
     {
@@ -3513,16 +3513,16 @@
     {
       "name": "core/unrecovered_80023D40",
       "measures": {
-        "total_code": "3796",
+        "total_code": "2200",
         "matched_data_percent": 100.0,
-        "total_functions": 11,
+        "total_functions": 3,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "3796",
+          "size": "2200",
           "metadata": {}
         }
       ],
@@ -3544,54 +3544,107 @@
           "size": "324",
           "metadata": {},
           "address": "1876"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md"
+      }
+    },
+    {
+      "name": "core/EGSMathINT_SolveLinear3VectorEquationForParameters",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "88",
+        "matched_code": "88",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_800245D8",
+          "name": ".text",
           "size": "88",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSMathINT_SolveLinear3VectorEquationForParameters",
+          "size": "88",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "2200"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/linear_vector_parameters.c"
+      }
+    },
+    {
+      "name": "core/unrecovered_80024630",
+      "measures": {
+        "total_code": "1508",
+        "matched_data_percent": 100.0,
+        "total_functions": 7,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "1508",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_80024630",
           "size": "56",
           "metadata": {},
-          "address": "2288"
+          "address": "0"
         },
         {
           "name": "sub_80024668",
           "size": "316",
           "metadata": {},
-          "address": "2344"
+          "address": "56"
         },
         {
           "name": "sub_800247A4",
           "size": "148",
           "metadata": {},
-          "address": "2660"
+          "address": "372"
         },
         {
           "name": "sub_80024838",
           "size": "92",
           "metadata": {},
-          "address": "2808"
+          "address": "520"
         },
         {
           "name": "sub_80024894",
           "size": "232",
           "metadata": {},
-          "address": "2900"
+          "address": "612"
         },
         {
           "name": "sub_8002497C",
           "size": "428",
           "metadata": {},
-          "address": "3132"
+          "address": "844"
         },
         {
           "name": "sub_80024B28",
           "size": "236",
           "metadata": {},
-          "address": "3560"
+          "address": "1272"
         }
       ],
       "metadata": {

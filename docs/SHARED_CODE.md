@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **262 exact C functions, 27,384 code bytes**:
-27 source adaptations from SF1, 160 from SF2, and 75 independently reconstructed
+The SF3 retail build now has **263 exact C functions, 27,472 code bytes**:
+27 source adaptations from SF1, 160 from SF2, and 76 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -1661,8 +1661,31 @@ the SF3 code returns the matching node address.
 | `EGSFrameSetPosition` | `0x80024B68` | `0x800258D4` | 204 |
 | `GetVideoMode` | `0x800EFDF0` | `0x800F8FF8` | 16 |
 | `EGSMathArccos` | `0x8002917C` | `0x80029E88` | 80 |
-| **SF3 map-guided/native subtotal** | | | **5,508** |
-| **Grand total** | | | **27,384** |
+| `EGSMathINT_SolveLinear3VectorEquationForParameters` | `0x8002386C` | `0x800245D8` | 88 |
+| **SF3 map-guided/native subtotal** | | | **5,596** |
+| **Grand total** | | | **27,472** |
+
+The **own reconstruction** 88-byte linear-vector wrapper reads three full
+signed words at offsets 0/4/8 from each of four **16-byte-stride** records.
+Its minimum observed input is 60 bytes, not an array of 12-byte vectors.
+The unused fourth word is not assigned an original padding/type role.
+All twelve values are transposed into a fully initialized 48-byte local
+array before the original full output pointer is forwarded to the genuine
+3-equation solver. Input/output aliasing therefore retains the complete
+input snapshot. Indexed source accesses avoid even an unused C pointer
+beyond that minimum input after the final iteration.
+
+The provider's six full output words (minimum 24 bytes), reloads at 0/8/16
+and full return are preserved without guards, output gating or status
+normalization. No original record/fraction type, allocation, units or host
+ABI is inferred. Before C, the full 88-byte wrapper, 1772-byte solver and
+104-byte scale helper were each independently unique in all five actual
+builds and both whole named originals. Only genuine calls and closed
+internal jumps vary; all arithmetic LUI constants and branches remain
+fixed. The first ordinary indexed C and identical public body both match
+all seven inputs with default CDK/G8/G0 and no new types or settings.
+The 1772/104-byte callees remain reference-only and earn no additional C,
+data or alignment credit.
 
 The **own reconstruction** Arccos80 accepts one full signed word. Its
 low-word square is interpreted signed and divided by 4096 **toward zero**;
@@ -2104,7 +2127,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 262 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 263 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -2139,7 +2162,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 27,384 exact bytes, 27,332 lie in the main code scope
+module ownership. Of the 27,472 exact bytes, 27,420 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
