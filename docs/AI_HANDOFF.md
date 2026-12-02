@@ -9,10 +9,16 @@ The original checkout at `D:\Claude\SF3` has separate unfinished user work.
 Do not overwrite or import it without reviewing its state.
 
 **Resumed at the user's request.** This source snapshot adds independently
-reconstructed `FriendlyInit`12 after native qualification and
-unchanged first private/public matches in all five SF3 inputs plus January.
-Disc4 and actual SF2 remain unqualified in this round with no C or
-semantic-absence claim. The prior `SysSoundSetExciteConstant`12 was published
+reconstructed `iSndExciteShootCB`12 after fresh native qualification and
+unchanged first private/public matches in all five SF3 inputs and both
+prototypes. Actual SF2 retail remains unqualified with no C or
+semantic-absence claim. The prior `FriendlyInit`12 was published at
+`25a2bd10c310f5d9ad7fe59a370947a260e3b361`; exact original push
+CI46984572638/job143834647009 succeeded with all40 directRESTsteps,
+immutable29matcher/23guard logs and actual artifact15660883869/47409B.
+Its entire report equals published/local bytes SHA256
+`7a63c35323e5b97b4e6cd9e8cd7057c51171a89af47b4f87e336196a84220384`.
+The prior `SysSoundSetExciteConstant`12 was published
 at `494d12c2c6eed2f0bb9320f44c92ba6bc344cfb3`; exact original push
 CI46980385309/job143819499361 succeeded with all40 directRESTsteps,
 immutable29matcher/23guard logs and actual artifact15660751052/47393B.
@@ -64,11 +70,11 @@ pickup note or private stash is not evidence of publication.
   Its SHA-256 is pinned in `config/bytematch.json`. Retail disc image:
   `D:\Claude\SF3\local\retail\Syphon Filter 3 (USA).bin`, pinned in
   `config/level_overlay_scope.json`. Neither binary is committed.
-- `config/shared_functions.json` has **333 exact C functions / 31,144 bytes**.
-  **332 / 31,092 bytes** lie in the main executable's ByteMatch code scope;
+- `config/shared_functions.json` has **334 exact C functions / 31,156 bytes**.
+  **333 / 31,104 bytes** lie in the main executable's ByteMatch code scope;
   one 52-byte shared function lies in an overlay.
 - The six standalone retail overlays have **164 exact C placements / 14,496
-  bytes**. Five FOG functions add288 bytes. The tracker has **501 exact physical placements / 45,876 bytes**
+  bytes**. Five FOG functions add288 bytes. The tracker has **502 exact physical placements / 45,888 bytes**
   overall. Its full code denominator is **1,255,808 bytes**; data scope is
   **20,664 target-only bytes**.
 - Six standalone overlay categories and four FOG level-overlay categories
@@ -403,6 +409,35 @@ Ignored `local/analysis/npc-crouch-*` holds native/strict-absence/private/
 public/baseline/finish/publication proof and the canonical inventory.
 Native212, JUNGLE3 caller236/232, data and copies get no new credit.
 
+## Native shooting-excite byte clear
+
+`iSndExciteShootCB`12 at `0x80091070` is a fresh own reconstruction.
+Both original maps name12 directly before the canonical shooting-excite52.
+All seven full12 bodies and full64 contexts are unique in their pinned
+inputs. Only the genuine SBzero GP lower16 varies; all3 words are
+reachable with previous JR/delay and a closed JR/delay. No calls, inputs,
+readback or V0 write. It clears the already-declared co-bound min1/natural1
+byte; no new extern, type, allocation, original callback ABI, invocation
+or runtime-registration claim. The prior52's native-reference-only
+callback exclusion is local to that52 source; this separate complete12
+now gets its own credit without changing the old code-address array view.
+
+Before candidate words:1656JSON/146 observations/14 distinct reference
+records, scalar-list0,333 regional C ranges and444 ENTIREELFs.
+All19 interval observations were individually resolved:84 is callee/MAP
+metadata, not the inspected caller's extent; Crouch140 October's exact
+input/native/compiled bindings are not disc4's same-PC namespace.
+No field waiver, held body reread, source import or retry. Before C:
+all7 fullEXE/bootGP, both MAP12+52 and fresh full64/byte co-binding.
+
+First ordinary private retail12 matched in1.618662477s; unchanged other6
+and unchanged first public C match all seven. Existing declaration and
+parent CDK/G8/dont-force-G0 recipe were selected before C, with no variants,
+new externs/types/qualifiers/arrays/barriers/profiles/flags/tools or data.
+All444 old ENTIREELFs/333 old rows/C/APIs/tools/scopes retained; new445,
+authored458 and502 unique physical placements, not502 authored routines.
+Ignored `local/analysis/shoot-clear-*` contains proof/receipts/inventory.
+
 ## Native friendly initialization
 
 `FriendlyInit`12 at `0x800BBDEC` is a fresh own reconstruction, with
@@ -428,8 +463,8 @@ and unchanged first public C match all six. The preselected canonical GP
 word-setter idiom and unchanged CDK/G8/dont-force-G0 recipe were reused.
 No variants, new types/arrays/qualifiers/barriers/profiles/flags/tools or
 allocated data. All443 old ENTIREELFs/332 old rows/C/APIs/tools/scopes
-retained; the new module makes444 and authored C total457. The tracker
-has501 unique physical placements, not501 authored routines.
+retained; that round's new module made444 and authored C total was457.
+Its tracker had501 unique physical placements, not501 authored routines.
 Ignored `local/analysis/friendly-*` contains proof/receipts/inventory.
 
 ## Native sound excite constant setter

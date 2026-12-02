@@ -1,9 +1,18 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **333 exact C functions, 31,144 code bytes**:
-38 source adaptations from SF1, 186 from SF2, and 109 independently reconstructed
+The SF3 retail build now has **334 exact C functions, 31,156 code bytes**:
+38 source adaptations from SF1, 186 from SF2, and 110 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
+
+`iSndExciteShootCB` adds the complete12 at retail `0x80091070`.
+Both original maps name the complete12 immediately before the canonical
+shooting-excite52. Fresh native qualification, unique full64 context and
+the existing byte co-binding precede first C; unchanged first private
+and public C match all five SF3 builds and both prototypes. It clears the
+existing min1/natural1 byte, not a claim about original callback ABI or
+runtime registration. The existing52/code-address alias/data/copies are
+unchanged and get no new credit. Actual SF2 retail remains unqualified.
 
 `FriendlyInit` adds the complete12 at retail `0x800BBDEC`, named by
 January's original map. Each of the five SF3 and January entries is pinned

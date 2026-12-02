@@ -337,6 +337,7 @@ void sf3_unprepare_xa_call_view(void);
 void SysSoundSetReverbDepth(uint32_t depth, uint32_t value);
 void sf3_auto_reverb_call_view(int32_t first, int32_t second, uint32_t third);
 void SysSoundSetShootingExciteLevel(void);
+void iSndExciteShootCB(void);
 void SysSoundSetExciteConstant(uint32_t value);
 extern uint8_t sf3_shooting_excite_byte;
 extern uint8_t sf3_shooting_excite_clear_entry[];
