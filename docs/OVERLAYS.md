@@ -287,6 +287,21 @@ hashes, offsets, and call/jump targets are pinned in
 python tools/match_retail_overlays_round15.py --analysis-root analysis
 ```
 
+`iObjectHelicopterAttachRotor` adds 144 exact retail `INIT.OVL` bytes at
+`0x7680`. The December 1999 SF2 map names and bounds this complete function;
+SF2 prototype and retail INIT contain the same fixed native shape at
+`0x7BAC` and `0x7758` with JAL operands excluded. Mapped SF2 callees are
+`ObjectMatchToRefID` and the game-system frame creation routine. The
+authored C locates a rotor object, creates a linked frame when its object ID
+differs, then copies a frame dimension and sets rotor flags. It compiles
+exactly in all five supplied SF3 builds with their native call targets.
+`config/overlay_retail_round16.json` pins full original file/function
+hashes, placements, call addresses, and executable link anchors. Verify:
+
+```sh
+python tools/match_retail_overlays_round16.py --analysis-root analysis
+```
+
 Verify against a locally supplied retail extraction:
 
 ```sh

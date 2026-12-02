@@ -1,0 +1,98 @@
+{
+  "version": "SCUS_946.40_OVERLAY_ROUND16",
+  "scope": "Complete INIT rotor attachment routine at file offsets; embedded executable addresses are link anchors, not loader proof",
+  "compiler": "gcc-2.7.2-psx",
+  "compiler_flags": [
+    "-quiet",
+    "-O2",
+    "-G8",
+    "-mips1",
+    "-mcpu=3000",
+    "-msoft-float"
+  ],
+  "assembler_version": "2.77",
+  "function": {
+    "name": "iObjectHelicopterAttachRotor",
+    "source_path": "src/recovered/helicopter_attach_rotor.c",
+    "size": 144,
+    "sf2_dec1999_map_address": "0x8016241C",
+    "sf2_dec1999_file_offset": "0x7BAC",
+    "sf2_retail_file_offset": "0x7758",
+    "sf2_dec1999_callees": [
+      "ObjectMatchToRefID@0x800446E8",
+      "GAMESYS_CREATE_FRAME_WITH_HIERARCHY_AND_COPY_MATRIX__FOR_GOBJ_WITH_MOVE_INFO@0x8002CC94"
+    ],
+    "jal_word_indices": [
+      7,
+      18
+    ]
+  },
+  "profiles": [
+    {
+      "build": "retail",
+      "executable": "SCUS_946.40",
+      "file": "BIN/INIT.OVL",
+      "file_offset": "0x7680",
+      "file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "body_sha256": "7aaafb834f177727db6292d11a88cbe540ec08c6dc1cbacf5094cad1f77b7a7a",
+      "embedded_address": "0x801B6130",
+      "callees": {
+        "sf3_object_match_to_ref_id_role": "0x80046AD8",
+        "sf3_create_gobj_frame_role": "0x8002DB40"
+      },
+      "report_unit": "INIT.OVL:iObjectHelicopterAttachRotor"
+    },
+    {
+      "build": "august",
+      "executable": "SCES_036.97",
+      "file": "BIN/INIT.OVL",
+      "file_offset": "0x7CA0",
+      "file_sha256": "e63ba90fb863032ff3eaa6c76f49ff78149febb776284dee90281237c80e1eb2",
+      "body_sha256": "f9c3514fec9b10909147a1b3af9350b6cbbcafad97ea8a1ce8320f1e48de5635",
+      "embedded_address": "0x801B9360",
+      "callees": {
+        "sf3_object_match_to_ref_id_role": "0x80047ACC",
+        "sf3_create_gobj_frame_role": "0x8002E8A4"
+      }
+    },
+    {
+      "build": "october",
+      "executable": "SCES_036.97",
+      "file": "BIN/INIT.OVL",
+      "file_offset": "0x7680",
+      "file_sha256": "3a5be7d6856166dbcc0929458db776c22b26c716eca21786f24e972b636c6487",
+      "body_sha256": "0ae0b8f1971402a5bb2e5013f4264a34cbeb6ae035f4d465775747b140abedec",
+      "embedded_address": "0x801B6238",
+      "callees": {
+        "sf3_object_match_to_ref_id_role": "0x80046BA8",
+        "sf3_create_gobj_frame_role": "0x8002DC10"
+      }
+    },
+    {
+      "build": "demo_ntsc",
+      "executable": "SCUS_946.61",
+      "file": "BIN/INIT.OVL",
+      "file_offset": "0x7CA0",
+      "file_sha256": "3d759a1e50cc3ec2b2bb309515d14712e59aee57a3a55f6290fc3c9f21d8cfb2",
+      "body_sha256": "9a450c3c9a0a630d9ef976480300fc294bee50d5072900d1acd4d3747b1b4aff",
+      "embedded_address": "0x801B4170",
+      "callees": {
+        "sf3_object_match_to_ref_id_role": "0x800473D4",
+        "sf3_create_gobj_frame_role": "0x8002E190"
+      }
+    },
+    {
+      "build": "demo_pal_s",
+      "executable": "SCED_037.80",
+      "file": "BIN/INIT.OVL",
+      "file_offset": "0x7680",
+      "file_sha256": "5c44416655dcb70afae70b8d56873367ea9c11565a72f73b147d2f41af74711a",
+      "body_sha256": "d9695d27fc6d12aff1a03ca9bf03912db0ff00a32172a4b3cab0befe16981023",
+      "embedded_address": "0x801B134C",
+      "callees": {
+        "sf3_object_match_to_ref_id_role": "0x80046564",
+        "sf3_create_gobj_frame_role": "0x8002D5CC"
+      }
+    }
+  ]
+}
