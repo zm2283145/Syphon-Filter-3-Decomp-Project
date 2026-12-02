@@ -52,6 +52,77 @@
   },
   "functions": [
     {
+      "name": "EGSDisplayFlushCamera",
+      "source_path": "src/recovered/display_flush_camera.c",
+      "source_project": "sf2",
+      "source_commit": "3b25ff43f8886d4685c3fa072ae5a8eed7a488b2",
+      "source_file": "src/recovered/display_flush_camera.c",
+      "source_blob": "826c5c7f411bbadf551f8503c1a2681f8f845db7",
+      "address": "0x80017D88",
+      "size": 72,
+      "target_sha256": "f479410d73e2fc4eb19dfa37b2ddc8c8a440fb4ce567732106a8b97e51d00b7a",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": { "EGSListFlush": "0x80026650" },
+      "sf2_prototype_address": "0x800178CC",
+      "sf2_prototype_size": 72,
+      "sf2_prototype_sha256": "9b0d6c6035f8e178dd283fdd4b57bee8160304aac7778bfbef714d5f745885a7",
+      "sf2_january_prototype_address": "0x8001789C",
+      "sf2_january_prototype_size": 72,
+      "sf2_january_prototype_sha256": "34a8b0da33260765330d65e2acee80ae90acd4c406a96f87227caca482d3ed91",
+      "sf2_retail_address": "0x8001792C",
+      "sf2_retail_size": 72,
+      "sf2_retail_sha256": "3471e473aa10004c8d906e284b2b79cff381426858b965a19b8ace4f71c529a5",
+      "sf3_august_address": "0x80017FA8",
+      "sf3_august_sha256": "3b5de6c5c657667efb3b16b903ee93be7433c8573208f360300f2779f191c950",
+      "sf3_october_address": "0x80017DC0",
+      "sf3_october_sha256": "581910931da01affede923cac4ddba466f2d3e05a78db40f9f962753a3c7050c",
+      "sf3_demo_ntsc_address": "0x80017D14",
+      "sf3_demo_ntsc_sha256": "d28cb665b63dfb3a75f8bb02d4048abf0af8b64e6b1d057c59913d5ed0373a50",
+      "sf3_demo_pal_s_address": "0x80017B84",
+      "sf3_demo_pal_s_sha256": "39677404714577310c5ab3352c49e818cdb4d84ba7b2494c979320c5c0d69d54",
+      "regional_linker_symbols": {
+        "august": { "EGSListFlush": "0x80026F7C" },
+        "october": { "EGSListFlush": "0x8002670C" },
+        "demo_ntsc": { "EGSListFlush": "0x80026804" },
+        "demo_pal_s": { "EGSListFlush": "0x80026070" }
+      },
+      "sf2_linker_symbols": {
+        "sf2_prototype": { "EGSListFlush": "0x800258BC" },
+        "sf2_january_prototype": { "EGSListFlush": "0x80025BCC" },
+        "sf2_retail": { "EGSListFlush": "0x80025DE8" }
+      },
+      "prototype_c_verified": true,
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "entry_evidence": {
+        "unique_complete72_all_eight_originals_before_source_read": true,
+        "both_original_MAP_boundaries": "72-byte FlushCamera then distinct20-byte FogScrim then canonical32-byte NoSort; full124 context",
+        "sf3_context": "All five SF3 inputs instead have immediate canonical32-byte NoSort, giving a unique complete104 context; no shared neighborhood equivalence",
+        "sf3_retail_direct_caller": "0x80016FE8",
+        "canonical_list_flush_size": 88,
+        "fresh_canonical_list_flush_sha256": {
+          "retail": "c3870a565048cbd62d1582c3e46e16b1685248e0f11c3146664ad2a973fc8419",
+          "august": "6acf771d5fa3301acca0cd346fdda2d87a77ae5ed0d4b409091846ee085aa635",
+          "october": "43163e0209876eaa11bc8646faa9e7a8824473edb3067ca9bf043bfc06457585",
+          "demo_ntsc": "a383a4f03ce3b75160529768132313d8151e02a2202c37eaa6816b732736d847",
+          "demo_pal_s": "cc5bad9a8fc6ab2c074e8f8ccab90b096d72a46e49ffda32111bca2194fcc820",
+          "sf2_prototype": "24a03d978f521df4e1aecaf5b11c7fbf6d9298d78083ad2ac70bff5ba3a63411",
+          "sf2_january_prototype": "321463e3809defe79f2e195394503cd88c727f77a8169058db644f6ab1b15b1d",
+          "sf2_retail": "f8172ec796efc50a7bc457336382e2653311a0c5d2229dd3f060abb32cb4208b"
+        },
+        "sf2_retail_executable_sha256": "75a360bf7465dfdec85c14f9ba93862aae2531b48d83fd8d82ba8c9fffa13d33",
+        "recursive_pre_C_json_audit_count": 1456,
+        "prior_C_or_compiled_nonmatch_overlap": false
+      },
+      "regional_relocation": {
+        "kind": "MIPS_J26",
+        "instruction_offsets": ["0x10", "0x18", "0x20", "0x28"]
+      },
+      "behavior_notes": "Four ordered calls to the same canonical ListFlush88 with base+140/144/148/152, then full wordzero at+156. Minimum160/natural4 accessed view only; no original camera layout, array, capacity, count, owner, formal ABI or runtime guarantee.",
+      "source_provenance": "Independently authenticated complete72 roots, all original EXE/MAP hashes, boot contexts, fresh canonical ListFlush88/NoSort32 and image-specific104/124 boundaries before reading the pinned public SF2 C. Include-only adaptation, unchanged first private and public C each exact in all five SF3 builds plus disc4/January/SF2 retail with existing CDK/default-G0/noGP. No source variants, new types, qualifiers, barriers, flags, profile/tool changes, callee/data/overlay credit or private held-body retry. Generic SF2 prototype fields mean disc4, explicit January fields remain separate."
+    },
+    {
       "name": "EGSDisplayTextOverMovies",
       "address": "0x80017D1C",
       "size": 44,

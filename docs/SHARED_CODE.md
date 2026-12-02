@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **327 exact C functions, 30,760 code bytes**:
-38 source adaptations from SF1, 184 from SF2, and 105 independently reconstructed
+The SF3 retail build now has **328 exact C functions, 30,832 code bytes**:
+38 source adaptations from SF1, 185 from SF2, and 105 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -968,7 +968,8 @@ This does not establish a runtime overlay load address or add caller C credit.
 | `EGSDisplayNoSort` | `0x800178F8` (January map) | `0x80017928` | `0x80017DD0` | 32 |
 | `EGSGeometry_ReverseTransformPoint` | `0x80028810` (January map) | `0x80028420` | `0x800290D0` | 32 |
 | `GameCameraDisplay` | `0x80035A98` (January map) | `0x80035410` | `0x80036308` | 32 |
-| **SF2-sourced subtotal** | | | | **20,900** |
+| `EGSDisplayFlushCamera` | `0x8001792C` | `0x800178CC` | `0x80017D88` | 72 |
+| **SF2-sourced subtotal** | | | | **20,972** |
 | **Subtotal from sibling C** | | | | **24,156** |
 
 The three 32-byte wrappers above complete the preserved, previously unpublished
@@ -1930,7 +1931,24 @@ the SF3 code returns the matching node address.
 | `GSDeactivateGameObject` | `0x8009E114` | `0x800A5CEC` | 56 |
 | `SetNextTickAllowMsgLongText` | `0x800A4D7C` | `0x800ACC00` | 32 |
 | **SF3 map-guided/native subtotal** | | | **6,604** |
-| **Grand total** | | | **30,760** |
+| **Grand total** | | | **30,832** |
+
+The pinned public SF2 `EGSDisplayFlushCamera` at
+`3b25ff43f8886d4685c3fa072ae5a8eed7a488b2` supplies an include-only C
+adaptation. Before reading that body, the complete72 routine was independently
+unique in all five SF3 inputs, SF2 disc4, January and retail. Both original
+maps give72-byte bounds; all four genuine calls bind the fresh canonical
+88-byte `EGSListFlush`. The SF3 full104 context ends with canonical
+`EGSDisplayNoSort`32, whereas SF2 has a separate20-byte fog routine between
+them, giving124 bytes. Those neighborhoods are not equivalent.
+
+First private and unchanged public C each matched all eight whole72 bodies
+with the existing CDK/default-G0/noGP profile. Four ordered calls use byte
+offsets140/144/148/152, then a word-zero store at156. The minimum160-byte,
+naturally aligned accessed view does not establish an original camera
+layout, array, capacity, count, ownership, formal ABI or runtime guarantee.
+Only the new72 root bytes receive credit; existing callees and FOG scopes
+are unchanged.
 
 The newly reconstructed `TextSetStringSpeed` calls the independently bounded
 64-byte `iGetString` entry, returns zero when that entry yields no string,
@@ -2941,7 +2959,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 327 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 328 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -2976,7 +2994,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 30,760 exact bytes, 30,708 lie in the main code scope
+module ownership. Of the 30,832 exact bytes, 30,780 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

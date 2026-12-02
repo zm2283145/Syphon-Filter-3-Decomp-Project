@@ -921,6 +921,7 @@ SfAddress EGSListAdd(SfAddress *list, uint32_t value);
 SfAddress EGSListAddToEnd(SfAddress *list, SfListNode *end, uint32_t value);
 void EGSListRemove(SfAddress *list, SfListNode *node);
 void EGSListFlush(SfAddress *list);
+void EGSDisplayFlushCamera(uint8_t *display);
 SfAddress EGSListFind(const SfAddress *head, const SfListNode *wanted_node,
                       uint32_t value);
 uint32_t GameCameraCurrentModeGetDefaultDistance(const uint8_t *camera,

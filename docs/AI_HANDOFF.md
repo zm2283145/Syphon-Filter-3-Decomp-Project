@@ -8,8 +8,10 @@ Use the Git CLI for GitHub work; push confirmed exact matches to `origin/main`.
 The original checkout at `D:\Claude\SF3` has separate unfinished user work.
 Do not overwrite or import it without reviewing its state.
 
-**Resumed at the user's request.** This source snapshot adds the first retail
-AFRICA1 whole60 after the first FOG8/32 round was published as
+**Resumed at the user's request.** This source snapshot adds the independently
+qualified SF2 camera-flush72. The retail AFRICA1 whole60 was published at
+`891ed4b7f092aa0c6a5c7d3c0090463fa0a171f1` with successful CI46934112456,
+after the first FOG8/32 round was published as
 `d5f205d56b634b22324dba3d9bdffb2bba9ea303` with successful CI46932403350.
 The preserved R189 wrappers were published at
 `657f589c16a9165aaffa4c951af1e6644b04ba40` with successful push CI46923204550.
@@ -26,11 +28,11 @@ pickup note or private stash is not evidence of publication.
   Its SHA-256 is pinned in `config/bytematch.json`. Retail disc image:
   `D:\Claude\SF3\local\retail\Syphon Filter 3 (USA).bin`, pinned in
   `config/level_overlay_scope.json`. Neither binary is committed.
-- `config/shared_functions.json` has **327 exact C functions / 30,760 bytes**.
-  **326 / 30,708 bytes** lie in the main executable's ByteMatch code scope;
+- `config/shared_functions.json` has **328 exact C functions / 30,832 bytes**.
+  **327 / 30,780 bytes** lie in the main executable's ByteMatch code scope;
   one 52-byte shared function lies in an overlay.
 - The six standalone retail overlays have **164 exact C placements / 14,496
-  bytes**. Three FOG functions add100 bytes. The tracker has **493 exact physical placements / 45,304 bytes**
+  bytes**. Three FOG functions add100 bytes. The tracker has **494 exact physical placements / 45,376 bytes**
   overall. Its full code denominator is **1,255,808 bytes**; data scope is
   **20,664 target-only bytes**.
 - Six standalone overlay categories and four FOG level-overlay categories
@@ -72,7 +74,8 @@ shape as a match: require complete function boundaries, unique attribution
 where needed, pinned source provenance, and exact pinned-toolchain builds.
 
 The R189 sibling check found SF1 `origin/main` at `4ed5220` and SF2 at
-`681a49d`; the current FOG-round live REST check also finds SF2 at `9cf54b2`.
+`681a49d`; the latest published FOG round checked SF1 `72a34ae5` and SF2
+`3b25ff43` with both live Git and REST.
 Its new TextOverMovies44 is already canonical SF3 C, not another import.
 SF1's three newly published frame callers are already present
 as exact SF3 C functions. SF2's `NPCDisableGenerator` is now imported and
@@ -124,7 +127,8 @@ Evidence under ignored `local/analysis` includes `resume-fog-native-proof.json`
 `resume-fog-command-receipt.json` and `resume-fog-finish-result.json`.
 Do not overwrite historical receipts as if already-authored C were absent.
 The first two sources receive40 code bytes only. The subsequent Africa1
-source raises FOG credit to100 and the current authored total to449.
+source raises FOG credit to100; the subsequent camera-flush72 raises the
+current authored total to450.
 
 ## AFRICA1 native gated caller
 
@@ -146,6 +150,37 @@ New ignored evidence: `fog-africa1-native-proof.json`,
 `fog-africa1-first-c-result.json`, `fog-africa1-baseline.json`,
 `fog-africa1-command-receipt.json`, `fog-africa1-finish-result.json`.
 All19 FOG originals and unchanged code/data denominators remain required.
+
+## Public SF2 camera-flush import
+
+The source at SF2 `3b25ff43f8886d4685c3fa072ae5a8eed7a488b2`,
+`src/recovered/display_flush_camera.c`, blob
+`826c5c7f411bbadf551f8503c1a2681f8f845db7`, is adapted only by its include
+path. Full EXE/MAP hashes, boot contexts, complete72 roots, freshly verified
+canonical ListFlush88/NoSort32 and a1456-file recursive metadata audit
+preceded reading C. No prior root C/compiled hold overlaps were found.
+
+SF3 retail entry is `0x80017D88`; August/October/NTSCdemo/PALdemo are
+`0x80017FA8/17DC0/17D14/17B84`. Both SF2 maps bound72 at disc4
+`0x800178CC` and January `0x8001789C`; actual SF2 is `0x8001792C`.
+SF3 has immediate NoSort32/full104 context; SF2 has an intervening native
+FogScrim20/full124 context. An initial pre-C script adjacency assertion was
+corrected from the real maps, not through source/compiler variants.
+
+First private and unchanged public72 C each matched all eight originals,
+ordinary CDK/default-G0/noGP only. Four ordered ListFlush88 calls at
+base+140/144/148/152 precede full wordzero+156; minimum160/natural4 view
+only, no original layout/capacity/owner/ABI/runtime claims or new callee,
+data, overlay or copied-module credit. The baseline contains all436 prior
+canonical complete ELF modules, all327 old shared rows/C and all3 FOG rows.
+Historical private/duplicate build artifacts are not that canonical baseline.
+Ignored `local/analysis/camera-flush-{native-proof,private-result,public-result,
+baseline,command-receipt,finish-result,publication-result}.json` preserve
+proof and publication chronology.
+
+SF2's newer HMD predicate56 first compiled60 is held/nonmatching,
+unshared/unread/unretried here. Its PointSector208 provider is already
+canonical C, not a new uncredited lead. No held-body retry is implied.
 
 ## Reproduce this tracker
 
