@@ -219,6 +219,24 @@ hashes, offsets, JAL targets, and link anchors. Verify with:
 python tools/match_retail_overlays_round11.py --analysis-root analysis
 ```
 
+`EGSAnimSimpleCreate` adds 268 exact retail `INIT.OVL` bytes at `0xE60C`,
+immediately before `EGSAnimCreateMasterAnim`. The December 1999 SF2 map
+names and bounds the complete function and maps its three callees to
+`EGSMemMalloc`, `FindMasterAnim`, and `EGSAnimInitBox`. The authored C allocates
+a 28-byte state record, obtains and links the master animation, initializes
+state fields, and returns `1` for a null input or `0` after initialization.
+There is no allocation failure guard in the matched native body. The C
+compiles exactly in all five supplied SF3 builds with native call targets.
+Its internal jump independently gives the same file-to-link base as the
+earlier INIT functions, `0x8015E978` for retail; loader placement remains
+untraced. `config/overlay_retail_round12.json` pins complete original
+file/function hashes, placements, call targets, and inferred link anchors.
+Verify with:
+
+```sh
+python tools/match_retail_overlays_round12.py --analysis-root analysis
+```
+
 Verify against a locally supplied retail extraction:
 
 ```sh

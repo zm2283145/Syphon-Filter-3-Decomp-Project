@@ -1,0 +1,111 @@
+{
+  "version": "SCUS_946.40_OVERLAY_ROUND12",
+  "scope": "Complete INIT EGSAnimSimpleCreate at file offsets; internal J26 gives inferred link addresses, not loader trace",
+  "compiler": "gcc-2.7.2-psx",
+  "compiler_flags": [
+    "-quiet",
+    "-O2",
+    "-G8",
+    "-mips1",
+    "-mcpu=3000",
+    "-msoft-float"
+  ],
+  "assembler_version": "2.77",
+  "function": {
+    "name": "EGSAnimSimpleCreate",
+    "source_path": "src/recovered/egs_anim_simple_create.c",
+    "size": 268,
+    "sf2_dec1999_map_address": "0x80168E00",
+    "sf2_dec1999_file_offset": "0xE590",
+    "sf2_dec1999_callees": [
+      "EGSMemMalloc@0x80025544",
+      "FindMasterAnim@0x80168760",
+      "EGSAnimInitBox@0x80017EBC"
+    ],
+    "jal_word_indices": [
+      14,
+      19,
+      28
+    ],
+    "internal_jump_word_index": 12,
+    "internal_jump_target_offset": "0xE8"
+  },
+  "profiles": [
+    {
+      "build": "retail",
+      "executable": "SCUS_946.40",
+      "file": "BIN/INIT.OVL",
+      "file_offset": "0xE60C",
+      "file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "body_sha256": "cd4375040f04228020760ca547e742ec77d05ec8afdbb9f6b4b2168bda508bb4",
+      "embedded_address": "0x801BD0BC",
+      "inferred_link_address": "0x8016CF84",
+      "callees": {
+        "sf3_egs_mem_malloc_role": "0x80026274",
+        "sf3_find_master_anim_role": "0x8016C8E4",
+        "sf3_egs_anim_init_box_role": "0x800182F4"
+      },
+      "report_unit": "INIT.OVL:EGSAnimSimpleCreate"
+    },
+    {
+      "build": "august",
+      "executable": "SCES_036.97",
+      "file": "BIN/INIT.OVL",
+      "file_offset": "0xEF44",
+      "file_sha256": "e63ba90fb863032ff3eaa6c76f49ff78149febb776284dee90281237c80e1eb2",
+      "body_sha256": "f0a7e85044012e74783c547a13b406bb9ddf408d48a127d43fa5c4aedf2482e4",
+      "embedded_address": "0x801C0604",
+      "inferred_link_address": "0x8016FB34",
+      "callees": {
+        "sf3_egs_mem_malloc_role": "0x80026AB0",
+        "sf3_find_master_anim_role": "0x8016F494",
+        "sf3_egs_anim_init_box_role": "0x8001858C"
+      }
+    },
+    {
+      "build": "october",
+      "executable": "SCES_036.97",
+      "file": "BIN/INIT.OVL",
+      "file_offset": "0xE60C",
+      "file_sha256": "3a5be7d6856166dbcc0929458db776c22b26c716eca21786f24e972b636c6487",
+      "body_sha256": "d0681b1d451b40df376aace29625ad8c4225e69cb263aacafe229e02932543e8",
+      "embedded_address": "0x801BD1C4",
+      "inferred_link_address": "0x8016D08C",
+      "callees": {
+        "sf3_egs_mem_malloc_role": "0x80026330",
+        "sf3_find_master_anim_role": "0x8016C9EC",
+        "sf3_egs_anim_init_box_role": "0x8001832C"
+      }
+    },
+    {
+      "build": "demo_ntsc",
+      "executable": "SCUS_946.61",
+      "file": "BIN/INIT.OVL",
+      "file_offset": "0xEF44",
+      "file_sha256": "3d759a1e50cc3ec2b2bb309515d14712e59aee57a3a55f6290fc3c9f21d8cfb2",
+      "body_sha256": "bcd8dd1d39d9a03f38b0469536365c1c18ff34f5742a627b260a0769ee05b3a8",
+      "embedded_address": "0x801BB414",
+      "inferred_link_address": "0x8016A944",
+      "callees": {
+        "sf3_egs_mem_malloc_role": "0x80026338",
+        "sf3_find_master_anim_role": "0x8016A2A4",
+        "sf3_egs_anim_init_box_role": "0x800182F8"
+      }
+    },
+    {
+      "build": "demo_pal_s",
+      "executable": "SCED_037.80",
+      "file": "BIN/INIT.OVL",
+      "file_offset": "0xE60C",
+      "file_sha256": "5c44416655dcb70afae70b8d56873367ea9c11565a72f73b147d2f41af74711a",
+      "body_sha256": "71de0f0a3c6f65afe9a3491e9ad159115d00b55dbe985cfa4fbac763865e7922",
+      "embedded_address": "0x801B82D8",
+      "inferred_link_address": "0x80167E84",
+      "callees": {
+        "sf3_egs_mem_malloc_role": "0x80025C94",
+        "sf3_find_master_anim_role": "0x801677E4",
+        "sf3_egs_anim_init_box_role": "0x800180F0"
+      }
+    }
+  ]
+}
