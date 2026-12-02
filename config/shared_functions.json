@@ -23001,6 +23001,54 @@
         }
       },
       "source_provenance": "Adapted from published SF2 natural C at the pinned source commit. The SF2 January prototype map names the complete 36-byte function at 0x800565EC. Its full instruction shape has one hit in each supplied SF2 and SF3 executable. The adapted C compiles exactly at both SF2 and all five SF3 addresses with the observed texture-table address. The 44-byte record stride is established; record fields remain unverified."
+    },
+    {
+      "name": "NPCDisableGenerator",
+      "source_path": "src/recovered/npc_disable_generator.c",
+      "source_project": "sf2",
+      "sf2_source_commit": "445718643eb5322280dee82cf595d5e7e741749f",
+      "address": "0x80083504",
+      "size": 40,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "3b960de89e365123026661ad3926ac40541cd4864387448beedb3b4405b99397",
+      "linker_symbols": {
+        "sf3_npc_generator_table": "0x80122308"
+      },
+      "sf2_january_prototype_address": "0x8007FBD0",
+      "sf2_january_prototype_sha256": "ad82932bde86dedff05c422c879ed8ea2c180fbec5a005e282735ab3fb2eb2b5",
+      "sf2_retail_address": "0x80080F14",
+      "sf2_retail_sha256": "fc0a70865429c75586bf5b5cd7883d4ed444523edb2c21b730bc2fb5259682ee",
+      "sf3_august_address": "0x800849B0",
+      "sf3_august_sha256": "a2b23ca9291e90237d04443b9861e1d9d0af1624fa53a8657713901d91f3f842",
+      "sf3_october_address": "0x800835EC",
+      "sf3_october_sha256": "0c5f9c69e3405721269c4397eed26fefb9a0e2c8eebc7c69e981beac655ba5e9",
+      "sf3_demo_ntsc_address": "0x80084068",
+      "sf3_demo_ntsc_sha256": "ab01f09ea14ad4f1f9f94b76c7672006ea37d6736ac398b5cb502de6f133e032",
+      "sf3_demo_pal_s_address": "0x80082D70",
+      "sf3_demo_pal_s_sha256": "54f51329445492d003b97a064444511cdfe8a1c821afadd76d699332b37c92ca",
+      "regional_linker_symbols": {
+        "august": {
+          "sf3_npc_generator_table": "0x8012449C"
+        },
+        "october": {
+          "sf3_npc_generator_table": "0x80122430"
+        },
+        "demo_ntsc": {
+          "sf3_npc_generator_table": "0x80122E18"
+        },
+        "demo_pal_s": {
+          "sf3_npc_generator_table": "0x80120C70"
+        }
+      },
+      "sf2_linker_symbols": {
+        "sf2_january_prototype": {
+          "sf3_npc_generator_table": "0x8011D460"
+        },
+        "sf2_retail": {
+          "sf3_npc_generator_table": "0x8011F5B8"
+        }
+      },
+      "source_provenance": "Adapted from published SF2 natural C at the pinned source commit. SF2 January's SYPHON.MAP names the complete 40-byte function at 0x8007FBD0. Its ten-instruction shape has one hit in each supplied SF2 and SF3 executable, with only the loaded table address varying. The adapted C compiles exactly in SF2 January, SF2 retail, and all five SF3 builds. The 16-byte generator-record stride and bit-15 clear are observed; table identity and full record layout remain unverified."
     }
   ]
 }

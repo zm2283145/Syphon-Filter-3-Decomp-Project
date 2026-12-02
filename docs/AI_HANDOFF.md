@@ -12,11 +12,11 @@ Do not overwrite or import it without reviewing its state.
   Its SHA-256 is pinned in `config/bytematch.json`. Retail disc image:
   `D:\Claude\SF3\local\retail\Syphon Filter 3 (USA).bin`, pinned in
   `config/level_overlay_scope.json`. Neither binary is committed.
-- `config/shared_functions.json` has **323 exact C functions / 30,624 bytes**.
-  **322 / 30,572 bytes** lie in the main executable's ByteMatch code scope;
+- `config/shared_functions.json` has **324 exact C functions / 30,664 bytes**.
+  **323 / 30,612 bytes** lie in the main executable's ByteMatch code scope;
   one 52-byte shared function lies in an overlay.
 - The six standalone retail overlays have **164 exact C placements / 14,496
-  bytes**. The tracker has **486 exact physical placements / 45,068 bytes**
+  bytes**. The tracker has **487 exact physical placements / 45,108 bytes**
   overall. Its full code denominator is **1,255,808 bytes**; data scope is
   **20,664 target-only bytes**.
 - Six standalone overlay categories and four FOG level-overlay categories
@@ -39,7 +39,8 @@ Do not overwrite or import it without reviewing its state.
 The last main-code round imported and independently rebuilt `CameraDisplay`
 (76 bytes), `EGSHogGetBlockByName` (332), `EGSTextureCreate` (100), and
 `LevelGetGameObjectMatrix` (140) from SF1 C, plus `ResetProbTimers` (32),
-`CdLastPos` (12), and `SpriteFootFxTextureGet` (36) from SF2 C. Each complete
+`CdLastPos` (12), `SpriteFootFxTextureGet` (36), and `NPCDisableGenerator`
+(40) from SF2 C. Each complete
 function matches SF3 retail and all four supplied other SF3 executables;
 the SF2 sourced functions also match SF2 January and retail. Source commits,
 addresses, SHA-256 values, and per-build external addresses are pinned in
@@ -56,10 +57,13 @@ separately asks for edits there. Do not treat a name or a partial instruction
 shape as a match: require complete function boundaries, unique attribution
 where needed, pinned source provenance, and exact pinned-toolchain builds.
 
-At the final sibling check, SF1 `origin/main` was `4ed5220` and SF2 was
-`4457186`. SF1's three newly published frame callers are already present
-as exact SF3 C functions. SF2's new 40-byte `NPCDisableGenerator` is a fresh
-main-code lead; its SF3 body and C build have **not** been checked yet.
+At the last sibling check, SF1 `origin/main` was `4ed5220` and SF2 was
+`681a49d`. SF1's three newly published frame callers are already present
+as exact SF3 C functions. SF2's `NPCDisableGenerator` is now imported and
+verified in both SF2 builds and all five SF3 builds. SF2's newer
+`EGSGeometry_ReverseTransformVector` is already tracked in SF3; its
+`EGSDisplayNoSort` (32 bytes), `EGSGeometry_ReverseTransformPoint`
+(32 bytes), and `GameCameraDisplay` (32 bytes) are **untested SF3 leads**.
 
 ## Reproduce this tracker
 
@@ -93,9 +97,9 @@ contain metadata only, never game bytes.
    twice. The manifest and format investigation are in
    `config/level_overlay_scope.json` and `docs/FOG_LEVEL_OVERLAYS.md`.
 2. Continue main executable matching from new SF1/SF2 decomp commits. The
-   seven functions above are integrated. Start with SF2's newly published
-   `NPCDisableGenerator` lead, then search for further complete, distinct
-   bodies and test all supplied SF3 builds.
+   eight functions above are integrated. Start with SF2's three untested
+   leads named above, then search for further complete, distinct bodies and
+   test all supplied SF3 builds.
 3. Investigate FOG header and tail ownership before classifying more bytes
    as data. The current partial code scopes deliberately exclude uncertain
    bytes and have no FOG C credit.
