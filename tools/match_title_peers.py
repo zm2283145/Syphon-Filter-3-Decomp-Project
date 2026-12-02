@@ -25,6 +25,7 @@ def load_manifest():
         "TitlePopModeWrapper_3EA0": ("0x3EA0", 32, "src/recovered/title_pop_wrapper_3ea0.c"),
         "iUpdateIntro": ("0x531C", 44, "src/recovered/title_update_intro.c"),
         "iUpdateDemo": ("0x5564", 44, "src/recovered/title_update_demo.c"),
+        "iSaveGameComplete": ("0x25E0", 56, "src/recovered/title_save_game_complete.c"),
     }
     rows = manifest["functions"]
     if (manifest["version"] != "SCUS_946.40_MAIN" or len(rows) != len(expected)

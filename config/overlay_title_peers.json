@@ -151,6 +151,25 @@
       },
       "source_provenance": "Independently located complete unique 44-byte SF3 retail TITLE body at +0x5564. Same fixed conditional native shape as SF2 title update routines; it reads the already verified movieOpenFlag and calls decoded target 0x80151B64. SF2 name inferred from call target and analogous order, provisional for SF3; minimum C types, nominal link only.",
       "report_unit": "TITLE_iUpdateDemo_5564"
+    },
+    {
+      "name": "iSaveGameComplete",
+      "scope": "title_overlay",
+      "address": "0x80153114",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256; SF2 name provisional for SF3",
+      "size": 56,
+      "target_sha256": "98fce63c88df31b8746c287b9b0466ec041d0567d95d9691d05296b25cf8fc1b",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x25E0",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_save_game_complete.c",
+      "linker_symbols": {
+        "titleVerifyFileBuffers": "0x801525B8",
+        "titlePopMode": "0x80151B64",
+        "titleSaveCheats": "0x8015272C"
+      },
+      "source_provenance": "SF2 working natural C source title_overlay_round18.c has strict 56-byte whole-body shape at unique SF3 retail TITLE+0x25E0, with only three decoded JAL fields changed. Retail CDK C exact. August and October TITLE retain all fixed words and equivalent three-call structure with relocated targets; no strict counterpart in either demo TITLE or any TITLE2. Name provisional for SF3.",
+      "report_unit": "TITLE_iSaveGameComplete_25E0"
     }
   ]
 }
