@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild three distinct SF3 retail TITLE2 overlay C targets."""
+"""Rebuild distinct SF3 retail TITLE2 overlay C targets."""
 
 import argparse
 import json
@@ -20,9 +20,10 @@ def load_manifest():
         "iInitializeSave": ("0x76D0", 44, "src/recovered/title_initialize_save.c"),
         "iExecuteLevel": ("0x4C0C", 64, "src/recovered/title_execute_level.c"),
         "iCardWaitForCompletion": ("0x37C4", 72, "src/recovered/title_card_wait.c"),
+        "iSetupMpPlayer": ("0xB0FC", 72, "src/recovered/title2_setup_mp_player.c"),
     }
     rows = manifest["functions"]
-    if (manifest["version"] != "SCUS_946.40_MAIN" or len(rows) != 3
+    if (manifest["version"] != "SCUS_946.40_MAIN" or len(rows) != len(expected)
             or {row["name"] for row in rows} != set(expected)):
         raise ValueError("Unexpected TITLE2 function manifest")
     for row in rows:

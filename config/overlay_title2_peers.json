@@ -64,6 +64,25 @@
         "iCardCheckError": "0x801543FC"
       },
       "source_provenance": "SF3 retail TITLE2 complete native body independently matched against the SF3 retail TITLE routine and SF2 mapped counterpart; only genuine data-address/JAL fields differ. Same adapted natural C rebuilt separately at this exact TITLE2 file/offset; no TITLE credit duplication or runtime load address claim."
+    },
+    {
+      "name": "iSetupMpPlayer",
+      "scope": "title2_overlay",
+      "address": "0x80153114",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256; name follows shared SF2 routine and is provisional for SF3",
+      "size": 72,
+      "target_sha256": "9e5194db0e6f7f0ce8cc435715a8bdfca07ed244a878908ffc186d9f73997aef",
+      "target_file": "BIN/TITLE2.OVL",
+      "target_file_offset": "0xB0FC",
+      "target_file_sha256": "e26d0786c2f67950faf0de9055738e155776e2f03697b958023974ac230d0efe",
+      "source_path": "src/recovered/title2_setup_mp_player.c",
+      "linker_symbols": {
+        "titleMpPlayerEntries": "0x8015E268",
+        "titleMpPlayerSource": "0x8015E868",
+        "titleMpPlayerCopy": "0x800F3170"
+      },
+      "source_provenance": "Adapted the published SF2 iSetupMpPlayer natural C to SF3 retail TITLE2: independently located complete unique 72B body at 0xB0FC shows a 50-byte entry stride and 100-byte copy length, with pinned external source/destination/callee addresses. SF2 routine uses a 20-byte stride. C name and types are minimum views, not original SF3 declarations.",
+      "report_unit": "TITLE2_iSetupMpPlayer_B0FC"
     }
   ]
 }
