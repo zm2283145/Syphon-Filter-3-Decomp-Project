@@ -420,6 +420,24 @@
       },
       "source_provenance": "Independently located complete 60-byte SF3 retail MOVIE event-status body at file +0x37E4, unique among six retail overlays. Fixed instruction shape matches SF2 working decomp; eight event flags were already pinned by the eight exact SF3 callback functions. Natural C reads flags and combines bits 0..3. Name/types are minimum views, nominal link address is not a runtime-load claim.",
       "report_unit": "MOVIE_MemCardEventStatusSecondary_37E4"
+    },
+    {
+      "name": "MovieSetDoubleDecodeBuffers",
+      "scope": "movie_overlay",
+      "address": "0x80146000",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 36,
+      "target_sha256": "8e5d69bd55f09a55fd82dc94e48460165981c197152b282b3a7a0d84459a1d28",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0xCDC",
+      "target_file_sha256": "6efbb6baaefadb8aec9553df10dc1f3189a79585c099f108ea3a5850cbd3161c",
+      "source_path": "src/recovered/movie_double_decode_buffers.c",
+      "linker_symbols": {
+        "gNumDecodingBuffers": "0x8014AEEC"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "source_provenance": "Independent complete 36-byte SF3 retail MOVIE body unique at +0xCDC. Native masks requested to 8 bits, selects one or two decode buffers, stores to decoded 0x8014AEEC, returns 1. Natural C shared with SF2 working decomp compiles exact under pinned PSX profile; CDK reordered the first instructions and is not credited. Name follows SF2 and is provisional for SF3.",
+      "report_unit": "MOVIE_MovieSetDoubleDecodeBuffers_0CDC"
     }
   ],
   "retail_movie_data": {
