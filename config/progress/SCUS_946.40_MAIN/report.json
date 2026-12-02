@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.6823602,
+    "fuzzy_match_percent": 2.684303,
     "total_code": "1029392",
-    "matched_code": "27612",
-    "matched_code_percent": 2.6823602,
+    "matched_code": "27632",
+    "matched_code_percent": 2.684303,
     "matched_data_percent": 100.0,
     "total_functions": 1967,
-    "matched_functions": 273,
-    "matched_functions_percent": 13.8790045,
+    "matched_functions": 274,
+    "matched_functions_percent": 13.929842,
     "complete_data_percent": 100.0,
-    "total_units": 413
+    "total_units": 415
   },
   "units": [
     {
@@ -14198,16 +14198,16 @@
     {
       "name": "core/unrecovered_8008A47C",
       "measures": {
-        "total_code": "23468",
+        "total_code": "20600",
         "matched_data_percent": 100.0,
-        "total_functions": 37,
+        "total_functions": 26,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "23468",
+          "size": "20600",
           "metadata": {}
         }
       ],
@@ -14367,72 +14367,125 @@
           "size": "72",
           "metadata": {},
           "address": "20528"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md"
+      }
+    },
+    {
+      "name": "core/SysSoundGetMasterVolume",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "20",
+        "matched_code": "20",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_8008F4F4",
+          "name": ".text",
           "size": "20",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SysSoundGetMasterVolume",
+          "size": "20",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "20600"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/sound_master_volume_get.c"
+      }
+    },
+    {
+      "name": "core/unrecovered_8008F508",
+      "measures": {
+        "total_code": "2848",
+        "matched_data_percent": 100.0,
+        "total_functions": 10,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "2848",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_8008F508",
           "size": "40",
           "metadata": {},
-          "address": "20620"
+          "address": "0"
         },
         {
           "name": "sub_8008F530",
           "size": "220",
           "metadata": {},
-          "address": "20660"
+          "address": "40"
         },
         {
           "name": "sub_8008F60C",
           "size": "1100",
           "metadata": {},
-          "address": "20880"
+          "address": "260"
         },
         {
           "name": "sub_8008FA58",
           "size": "640",
           "metadata": {},
-          "address": "21980"
+          "address": "1360"
         },
         {
           "name": "sub_8008FCD8",
           "size": "228",
           "metadata": {},
-          "address": "22620"
+          "address": "2000"
         },
         {
           "name": "sub_8008FDBC",
           "size": "220",
           "metadata": {},
-          "address": "22848"
+          "address": "2228"
         },
         {
           "name": "sub_8008FE98",
           "size": "192",
           "metadata": {},
-          "address": "23068"
+          "address": "2448"
         },
         {
           "name": "sub_8008FF58",
           "size": "44",
           "metadata": {},
-          "address": "23260"
+          "address": "2640"
         },
         {
           "name": "sub_8008FF84",
           "size": "64",
           "metadata": {},
-          "address": "23304"
+          "address": "2684"
         },
         {
           "name": "sub_8008FFC4",
           "size": "100",
           "metadata": {},
-          "address": "23368"
+          "address": "2748"
         }
       ],
       "metadata": {

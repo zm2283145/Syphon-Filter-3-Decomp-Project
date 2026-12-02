@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **274 exact C functions, 27,664 code bytes**:
-27 source adaptations from SF1, 161 from SF2, and 86 independently reconstructed
+The SF3 retail build now has **275 exact C functions, 27,684 code bytes**:
+27 source adaptations from SF1, 161 from SF2, and 87 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -1694,8 +1694,36 @@ the SF3 code returns the matching node address.
 | `snd_SetXACallbackFunction` | `0x800F2F00` | `0x800FB6C4` | 20 |
 | `snd_XAFunctionsNeeded` | `0x800F2E20` | `0x800FB5E4` | 24 |
 | `SysSoundIsXAQueued` | `0x80089A9C` | `0x80090B64` | 24 |
-| **SF3 map-guided/native subtotal** | | | **5,776** |
-| **Grand total** | | | **27,664** |
+| `SysSoundGetMasterVolume` | `0x800887D0` | `0x8008F4F4` | 20 |
+| **SF3 map-guided/native subtotal** | | | **5,796** |
+| **Grand total** | | | **27,684** |
+
+The **own reconstructed** master-volume getter20 performs a
+**signed** byte load at retail base `0x80121ED8` plus the **full**
+unmasked index, returning its sign-extended 32-bit value. Its
+minimum-one-byte address view and API are authored; no unsigned
+conversion, clamping, channel mask, bounds, array capacity,
+allocation, original global/type, units, volume scale, status or
+host ABI is inferred.
+
+The original preceding stereo/setter context76 did not match
+SF3 and was not credited. Before C, the independent **following**
+getter20 plus XA-flush40 context60 was unique in all seven
+inputs. Both maps/extents, executable hashes, its real indexed
+LUI/ADDU/LB address pair and two genuine JALs were checked without
+loosening other instructions. The second JAL freshly binds
+canonical UnpauseTerrainStream20 and its full bytes/startup GP;
+the first SDK entry is an address reference only, not callee
+body/C/type or ABI certification.
+
+The first ordinary CDK build was a 24-byte nonmatch. **One
+unchanged-source existing PSX build** matches the whole20 in
+all seven inputs, as does its identical public C. No source
+variants, new types, flags, qualifiers, barriers or forcing
+are used. Only the five reachable getter instructions, including
+JR12/NOP16, count. Following40, its SDK entry, canonical
+UnpauseTerrainStream20, boot, data and alignment gain no
+additional credit; no existing unpause barriers were imported.
 
 The **own reconstructed** game-level XA-queued query24 returns one
 exactly when the **full** word at retail `0x801388B0` equals
@@ -2295,7 +2323,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 274 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 275 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -2330,7 +2358,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 27,664 exact bytes, 27,612 lie in the main code scope
+module ownership. Of the 27,684 exact bytes, 27,632 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
