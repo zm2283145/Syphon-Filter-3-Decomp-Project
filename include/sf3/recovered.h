@@ -504,6 +504,13 @@ int32_t EGSAnimGetBox(const SfAnim *animation, uint32_t reserved, SfBounds *outp
 int32_t EGSAnimGetFrame(const SfAnim *animation, SfAddress *frame);
 int32_t EGSDisplayAddMovie(uint8_t *movie);
 int32_t EGSMathINT_ValueGetScaleForMultiplication(int32_t value, uint32_t *output);
+int32_t EGSGeometry_ReverseTransformVector(SfOffset4 *input, uint32_t *matrix,
+                                            SfOffset4 *output);
+int32_t EGSGeometry_VectorGetXZAngleFromZAxis(SfOffset4 *input,
+                                               uint32_t *output);
+int32_t EGSGeometryFIX_VectorGetAngleFromXZPlane(SfOffset4 *input,
+                                                  uint32_t *output);
+int32_t EGSMathFIX_VectorGetXZComponent(SfOffset4 *input, int32_t *output);
 int32_t EGSFrameLinkParent(SfFrame *frame, SfFrame *parent);
 int32_t EGSFrameUpdateNode(SfFrame *frame);
 int32_t iEGSFrameUpdateHierarchyAbove(SfFrame *frame);
