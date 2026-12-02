@@ -203,6 +203,22 @@ Reproduce with:
 python tools/match_retail_overlays_round10.py --analysis-root analysis
 ```
 
+`PATHObjInit` adds 144 exact retail `INIT.OVL` bytes at `0x84A4`.
+The December 1999 SF2 map names and bounds this function and maps its two
+callees to `LevelCreateGOBJ` and `PathSetupEX`. The authored C clears an
+object byte, creates a level object, initializes linked path fields, and
+updates two object flag bytes. It compiles byte for byte in all five SF3
+builds with the pinned PSX compiler. Its internal J26 supplies an inferred
+link address; the resulting file-to-link base matches the independently
+inferred base from `EGSAnimCreateMasterAnim` in every build. For retail,
+both give `0x8015E978`. This cross-check does not trace the loader.
+`config/overlay_retail_round11.json` pins whole original file/function
+hashes, offsets, JAL targets, and link anchors. Verify with:
+
+```sh
+python tools/match_retail_overlays_round11.py --analysis-root analysis
+```
+
 Verify against a locally supplied retail extraction:
 
 ```sh
