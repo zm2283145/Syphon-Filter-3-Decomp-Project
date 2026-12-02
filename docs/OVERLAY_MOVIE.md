@@ -46,14 +46,21 @@ entry is therefore `0x80147D80`. This inference is checked by the complete
 CDK rebuild and does not replace a loader trace. The entire body matches,
 SHA-256 `fb4e784ae8ca88ff1a1fb4cdd864aef7cbc798b490bd7927836082f094921d7b`.
 The authored header view and callee prototype are minimum C representations.
-Together the seven C routines credit 344 retail overlay code bytes, separately
+`MovieRewind` at `[0xF78, 0x1010)` is a complete 152-byte routine. It checks
+the open flag, resets five byte flags, starts the stream again, then either
+clears the decoder on failure or finishes the rewind on success. Its internal
+J26s to the common epilogue corroborate the same inferred MOVIE address base.
+Natural C with the success branch written first compiles exactly under the
+pinned PSX profile; the data and callee names are descriptive views. The full
+body SHA-256 is `4b7937c2247ffea01c471965888ed6701bf00bb3d54ef7b9679b6ddd6a98dc36`.
+Together the eight C routines credit 496 retail overlay code bytes, separately
 from the main EXE.
 
 The retail code partition is `[0x340, 0x4580)` (16,960 bytes, SHA-256
 `c14fd4e2a73ff0e044067f84f0de6e273dc6d9712baf73120c57a223f668ca1f`).
 The preceding string and padding end at `0x33F`. At the far end, the last
 `JR T2` stub has its delay instruction at `0x4578` and a NOP at `0x457C`;
-the data table begins at `0x4580`. The 344 matched C bytes lie within this
+the data table begins at `0x4580`. The 496 matched C bytes lie within this
 code range; the rest remains unmatched.
 
 The same SF2 map lists `movie.data` as `0x1040` bytes and `movie.bss` as

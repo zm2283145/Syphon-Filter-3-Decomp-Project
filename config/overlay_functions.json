@@ -128,6 +128,32 @@
         "movieDecodeInput": "0x80147F30"
       },
       "source_provenance": "SF2 Dec 1999 SYPHON.MAP names DecDCTin before DecDCTout. Independently reconstructed from complete SF3 retail MOVIE body. Two internal J26s consistently map file offset to runtime address with additive base 0x80146950; external JAL target separately decoded. Authored argument and callee types are minimum C views."
+    },
+    {
+      "name": "MovieRewind",
+      "scope": "movie_overlay",
+      "address": "0x801478C8",
+      "address_role": "runtime_mapping_inferred_from internal J26 targets plus DecDCTin J26s; loader validation pending; retail identity is target file and offset",
+      "size": 152,
+      "target_sha256": "4b7937c2247ffea01c471965888ed6701bf00bb3d54ef7b9679b6ddd6a98dc36",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0xF78",
+      "target_file_sha256": "6efbb6baaefadb8aec9553df10dc1f3189a79585c099f108ea3a5850cbd3161c",
+      "source_path": "src/recovered/movie_rewind.c",
+      "linker_symbols": {
+        "movieOpenFlag": "0x8014AF10",
+        "movieStateWord": "0x8014AED0",
+        "movieFlag19": "0x8014AF19",
+        "movieFlag1A": "0x8014AF1A",
+        "movieFlag1B": "0x8014AF1B",
+        "movieFlag1C": "0x8014AF1C",
+        "movieFlag1E": "0x8014AF1E",
+        "movieRewindStream": "0x80146C90",
+        "movieClearDecoder": "0x80147D40",
+        "movieRewindComplete": "0x80147CE0"
+      },
+      "source_provenance": "SF2 Dec 1999 SYPHON.MAP names MovieRewind after 32-byte MovieResync. SF3 retail full bounded 152B independently decoded, including internal J26s to common epilogue that corroborate inferred MOVIE base 0x80146950. All data and call addresses independently decoded; authored names/types are minimum C views. Natural C with positive-result first return compiles exact under existing pinned PSX profile; prior CDK and alternate CFG C had reversed branch layout but no credit.",
+      "compiler": "gcc-2.7.2-psx"
     }
   ],
   "retail_movie_data": {
