@@ -52,6 +52,361 @@
   },
   "functions": [
     {
+      "name": "snd_GetTick",
+      "address": "0x80107A94",
+      "size": 12,
+      "source_path": "src/recovered/sound_tick.c",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "sf_sound_tick_word": "0x801221B0"
+      },
+      "target_sha256": "77a91d9b4b9a2f0cbf0616257a871ea8c237bf01148cf113125d18f344404cf1",
+      "source_project": "sf2",
+      "source_commit": "88d4c8dc446fd6a547e6c266e0aff6417e35d6df",
+      "source_file": "src/recovered/sound_tick.c",
+      "sf2_source_git_blob": "6f1baa5c85b1fa208fd3968d234582ee4f14ef3f",
+      "sf2_required_header_git_blob": "175cbe28d986f6bd1c74e10079b6484aff3930d7",
+      "sf2_native_ledger_git_blob": "22dafde6d04f18c2baee07459074c7a36603e17f",
+      "sf2_retail_address": "0x80104D30",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "sf_sound_tick_word": "0x80124344"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "sf_sound_tick_word": "0x801222D8"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "sf_sound_tick_word": "0x80122CC0"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "sf_sound_tick_word": "0x80120B18"
+        }
+      },
+      "prototype_c_verified": true,
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "sf3_august_address": "0x801098F0",
+      "sf3_august_sha256": "e8d5bdf90e982747522c93ca3daea6e777ecd4a03938ae57491f40264c004ace",
+      "sf3_october_address": "0x80107CB8",
+      "sf3_october_sha256": "c67d8389b5d382a54b1877b58b031b1b0d5536ad592bfa2711ef30dbd8948d4d",
+      "sf3_demo_ntsc_address": "0x80108478",
+      "sf3_demo_ntsc_sha256": "788f73cf9384f6626b53549666280eaeb48627569423699d4bfce37695c4eaec",
+      "sf3_demo_pal_s_address": "0x80106874",
+      "sf3_demo_pal_s_sha256": "77a91d9b4b9a2f0cbf0616257a871ea8c237bf01148cf113125d18f344404cf1",
+      "sf2_prototype_address": "0x800FE2CC",
+      "sf2_prototype_size": 12,
+      "sf2_prototype_sha256": "368c20b155cc8e9b89a8559da55f7b876dbc3e57882f8be6737d16a9c546c06e",
+      "sf2_january_prototype_address": "0x80102930",
+      "sf2_january_prototype_size": 12,
+      "sf2_january_prototype_sha256": "f7a1fd52dc0bb7b979e95fa1e988ea781378480fdc203fe7c7c7059fbd3e9f3c",
+      "source_provenance": "ONLYcompletePUBLICSF2R98/88d4c8dc446fd6a547e6c266e0aff6417e35d6df/sound_tick.c/6f1baa5c85b1fa208fd3968d234582ee4f14ef3f,requiredheader175cbe28d986f6bd1c74e10079b6484aff3930d7 andownledger22dafde6d04f18c2baee07459074c7a36603e17f GitblobSHAauthenticated.UNCHANGEDbody/includeONLY/existinguint32/no newtypes.BEFOREbody/C whole508=SDKSoundTickHandler496+namedgetter12 UNIQUEALL5actual+BOTHtrueoriginals/bothMAP496-12extents/originalEXE+MAPSHA.ONLY8actualADJACENTLUI-lowpairs/9actualGPfields(includinggetter)/9GENUINEJALfields/3same-offsetclosedJtargets448-356-340 reviewed;allrelativebranches/twoactualJALRs fixed/no generalpolicychange.R95independentlynativeUnlock80JALpointstoSAMEhandler; actualbootGP/canonicalInit72array+fivewordbindings/busyword corroborateidentity,NOTgenericGP12match. HandlerLW100/ADDIU108/SW112 andgetterLW496co-bindANONYMOUSminimum4word actual801221B0/disc480118764/Jan8011D30C.sf_sound_tick_word isAUTHOREDalias/NOToriginalSDKglobalname/type/owner/contents/units/rate/wallclock/epoch/data/hostABIclaim.Fullrawwordloadreturn/noguards/narrowing/normalization/scaling/status.Getter3reachable/JR4+NOP8/12only/noalignment. Handler496 closedJR488+genuineSPdelay492/Unlock80/callees/boot/data referenceONLY/noextraC or callbackformaltype/ABIclaim.FIRSTprivateunchangedpeerbodywhole12/all7 EXACT12.15235119999852s; identicalFIRSTpublicwhole7C EXACT7.567789599997923s/defaultCDK-G8/EXISTINGnativeSDA/dont-force-G0/real_gp/no newprofile/flags/toolchanges.All261oldnames+intervalsexcludedBEFOREbody/compiler/countonce/all261oldrows/C/APIs unchanged; no privateLock48/Unlock80/TickRate88/MIDI/volume/provider/parent/GPUdraftread/retry/qualifiers/constraints/volatile/barriers/padding/returnABI/forcing. PeerArccos80alreadycanonical/sourceexcludedBEFOREbody/C; SF1regionalTan0uniqueC.",
+      "entry_evidence": {
+        "entire_published_native_peer12_include_only_adaptation": true,
+        "whole508_handler496_getter12_independently_unique_all7": true,
+        "references": {
+          "retail": {
+            "whole508_handler496_plus_getter12_unique_ALL7": true,
+            "handler_actual_entry": "0x801078A4",
+            "handler_reference496_sha256": "85a3f60983df0642fb87bbac941e3aa7bf95ada6b7f048d56b9b200f0fedff92",
+            "genuine_R95_Unlock80_JAL_independently_points_to_same_handler": true,
+            "only_eight_real_adjacent_LUI_low_address_pairs_vary": {
+              "64/68": "0x80122170",
+              "84/88": "0x80122168",
+              "124/128": "0x80146270",
+              "132/136": "0x80146258",
+              "140/144": "0x80145AC0",
+              "164/168": "0x80122178",
+              "216/220": "0x80122184",
+              "256/260": "0x80122180"
+            },
+            "nine_actual_LW_SW_GP_field_offsets_including_getter": [
+              32,
+              48,
+              72,
+              100,
+              112,
+              384,
+              408,
+              448,
+              496
+            ],
+            "nine_actual_genuine_JAL_relocation_fields": {
+              "24": "0x80108034",
+              "116": "0x80100120",
+              "192": "0x8010AAA0",
+              "240": "0x801000A0",
+              "332": "0x801001C4",
+              "376": "0x80107B84",
+              "432": "0x800FFFEC",
+              "440": "0x800FFF60",
+              "452": "0x8010804C"
+            },
+            "genuine_JALs_to_already_canonical_functions_rechecked": [],
+            "only_three_closed_J_offsets": [
+              448,
+              356,
+              340
+            ],
+            "all_relative_branches_and_two_actual_JALRs_fixed": true,
+            "canonical_Init72_array_and_five_full_word_bindings_plus_busyword_corrobated": true,
+            "anonymous_word_bound_by_handler_LW100_ADDIU108_SW112_and_getter496": true,
+            "anonymous_min4_word_address": "0x801221B0",
+            "real_boot_GP_reused_from_verified_R95_all7": true,
+            "closed_handler_JR488_actual_SPdelay492_and_named_getter12": true,
+            "getter_all3_reachable_JR4_NOP8_no_alignment": true,
+            "full_raw_word_return_no_guards_narrowing_normalization_or_status": true,
+            "authored_alias_NOT_official_SDK_global_name_or_original_type": true,
+            "original_data_owner_contents_units_rate_wallclock_capacity_or_host_ABI_claimed": false,
+            "handler_Unlock_callees_boot_or_data_extra_C_or_byte_credit": false,
+            "private_peer_Lock_Unlock_or_other_held_C_read_or_retried": false
+          },
+          "august": {
+            "whole508_handler496_plus_getter12_unique_ALL7": true,
+            "handler_actual_entry": "0x80109700",
+            "handler_reference496_sha256": "3fdf8744ff9681d040c907b51163b7915d86916cc9f8d5c3ca2dc1e068b08e60",
+            "genuine_R95_Unlock80_JAL_independently_points_to_same_handler": true,
+            "only_eight_real_adjacent_LUI_low_address_pairs_vary": {
+              "64/68": "0x80124304",
+              "84/88": "0x801242FC",
+              "124/128": "0x80148414",
+              "132/136": "0x801483FC",
+              "140/144": "0x80147C64",
+              "164/168": "0x8012430C",
+              "216/220": "0x80124318",
+              "256/260": "0x80124314"
+            },
+            "nine_actual_LW_SW_GP_field_offsets_including_getter": [
+              32,
+              48,
+              72,
+              100,
+              112,
+              384,
+              408,
+              448,
+              496
+            ],
+            "nine_actual_genuine_JAL_relocation_fields": {
+              "24": "0x80109D8C",
+              "116": "0x80101F7C",
+              "192": "0x8010C7F8",
+              "240": "0x80101EFC",
+              "332": "0x80102020",
+              "376": "0x801099E0",
+              "432": "0x80101E48",
+              "440": "0x80101DBC",
+              "452": "0x80109DA4"
+            },
+            "genuine_JALs_to_already_canonical_functions_rechecked": [],
+            "only_three_closed_J_offsets": [
+              448,
+              356,
+              340
+            ],
+            "all_relative_branches_and_two_actual_JALRs_fixed": true,
+            "canonical_Init72_array_and_five_full_word_bindings_plus_busyword_corrobated": true,
+            "anonymous_word_bound_by_handler_LW100_ADDIU108_SW112_and_getter496": true,
+            "anonymous_min4_word_address": "0x80124344",
+            "real_boot_GP_reused_from_verified_R95_all7": true,
+            "closed_handler_JR488_actual_SPdelay492_and_named_getter12": true,
+            "getter_all3_reachable_JR4_NOP8_no_alignment": true,
+            "full_raw_word_return_no_guards_narrowing_normalization_or_status": true,
+            "authored_alias_NOT_official_SDK_global_name_or_original_type": true,
+            "original_data_owner_contents_units_rate_wallclock_capacity_or_host_ABI_claimed": false,
+            "handler_Unlock_callees_boot_or_data_extra_C_or_byte_credit": false,
+            "private_peer_Lock_Unlock_or_other_held_C_read_or_retried": false
+          },
+          "october": {
+            "whole508_handler496_plus_getter12_unique_ALL7": true,
+            "handler_actual_entry": "0x80107AC8",
+            "handler_reference496_sha256": "f4f0dad778c2eb0a6fbe322b1163c2f5e3e709b2e0795a9cbcee52f6d2897425",
+            "genuine_R95_Unlock80_JAL_independently_points_to_same_handler": true,
+            "only_eight_real_adjacent_LUI_low_address_pairs_vary": {
+              "64/68": "0x80122298",
+              "84/88": "0x80122290",
+              "124/128": "0x80146398",
+              "132/136": "0x80146380",
+              "140/144": "0x80145BE8",
+              "164/168": "0x801222A0",
+              "216/220": "0x801222AC",
+              "256/260": "0x801222A8"
+            },
+            "nine_actual_LW_SW_GP_field_offsets_including_getter": [
+              32,
+              48,
+              72,
+              100,
+              112,
+              384,
+              408,
+              448,
+              496
+            ],
+            "nine_actual_genuine_JAL_relocation_fields": {
+              "24": "0x80108154",
+              "116": "0x80100344",
+              "192": "0x8010ABC0",
+              "240": "0x801002C4",
+              "332": "0x801003E8",
+              "376": "0x80107DA8",
+              "432": "0x80100210",
+              "440": "0x80100184",
+              "452": "0x8010816C"
+            },
+            "genuine_JALs_to_already_canonical_functions_rechecked": [],
+            "only_three_closed_J_offsets": [
+              448,
+              356,
+              340
+            ],
+            "all_relative_branches_and_two_actual_JALRs_fixed": true,
+            "canonical_Init72_array_and_five_full_word_bindings_plus_busyword_corrobated": true,
+            "anonymous_word_bound_by_handler_LW100_ADDIU108_SW112_and_getter496": true,
+            "anonymous_min4_word_address": "0x801222D8",
+            "real_boot_GP_reused_from_verified_R95_all7": true,
+            "closed_handler_JR488_actual_SPdelay492_and_named_getter12": true,
+            "getter_all3_reachable_JR4_NOP8_no_alignment": true,
+            "full_raw_word_return_no_guards_narrowing_normalization_or_status": true,
+            "authored_alias_NOT_official_SDK_global_name_or_original_type": true,
+            "original_data_owner_contents_units_rate_wallclock_capacity_or_host_ABI_claimed": false,
+            "handler_Unlock_callees_boot_or_data_extra_C_or_byte_credit": false,
+            "private_peer_Lock_Unlock_or_other_held_C_read_or_retried": false
+          },
+          "demo_ntsc": {
+            "whole508_handler496_plus_getter12_unique_ALL7": true,
+            "handler_actual_entry": "0x80108288",
+            "handler_reference496_sha256": "48dfad722b31f7308b6f1018e493f662324059c2b3334e813a3cd08b294e4ac7",
+            "genuine_R95_Unlock80_JAL_independently_points_to_same_handler": true,
+            "only_eight_real_adjacent_LUI_low_address_pairs_vary": {
+              "64/68": "0x80122C80",
+              "84/88": "0x80122C78",
+              "124/128": "0x80146CD0",
+              "132/136": "0x80146CB8",
+              "140/144": "0x80146520",
+              "164/168": "0x80122C88",
+              "216/220": "0x80122C94",
+              "256/260": "0x80122C90"
+            },
+            "nine_actual_LW_SW_GP_field_offsets_including_getter": [
+              32,
+              48,
+              72,
+              100,
+              112,
+              384,
+              408,
+              448,
+              496
+            ],
+            "nine_actual_genuine_JAL_relocation_fields": {
+              "24": "0x80108A18",
+              "116": "0x80100B64",
+              "192": "0x8010B174",
+              "240": "0x80100AE4",
+              "332": "0x80100C08",
+              "376": "0x80108568",
+              "432": "0x80100A30",
+              "440": "0x801009A4",
+              "452": "0x80108A30"
+            },
+            "genuine_JALs_to_already_canonical_functions_rechecked": [],
+            "only_three_closed_J_offsets": [
+              448,
+              356,
+              340
+            ],
+            "all_relative_branches_and_two_actual_JALRs_fixed": true,
+            "canonical_Init72_array_and_five_full_word_bindings_plus_busyword_corrobated": true,
+            "anonymous_word_bound_by_handler_LW100_ADDIU108_SW112_and_getter496": true,
+            "anonymous_min4_word_address": "0x80122CC0",
+            "real_boot_GP_reused_from_verified_R95_all7": true,
+            "closed_handler_JR488_actual_SPdelay492_and_named_getter12": true,
+            "getter_all3_reachable_JR4_NOP8_no_alignment": true,
+            "full_raw_word_return_no_guards_narrowing_normalization_or_status": true,
+            "authored_alias_NOT_official_SDK_global_name_or_original_type": true,
+            "original_data_owner_contents_units_rate_wallclock_capacity_or_host_ABI_claimed": false,
+            "handler_Unlock_callees_boot_or_data_extra_C_or_byte_credit": false,
+            "private_peer_Lock_Unlock_or_other_held_C_read_or_retried": false
+          },
+          "demo_pal_s": {
+            "whole508_handler496_plus_getter12_unique_ALL7": true,
+            "handler_actual_entry": "0x80106684",
+            "handler_reference496_sha256": "08ba6e47c2d75659471911bcf5b16d75925b8790a4e97b3d019e509a5679af9a",
+            "genuine_R95_Unlock80_JAL_independently_points_to_same_handler": true,
+            "only_eight_real_adjacent_LUI_low_address_pairs_vary": {
+              "64/68": "0x80120AD8",
+              "84/88": "0x80120AD0",
+              "124/128": "0x80144BD8",
+              "132/136": "0x80144BC0",
+              "140/144": "0x80144428",
+              "164/168": "0x80120AE0",
+              "216/220": "0x80120AEC",
+              "256/260": "0x80120AE8"
+            },
+            "nine_actual_LW_SW_GP_field_offsets_including_getter": [
+              32,
+              48,
+              72,
+              100,
+              112,
+              384,
+              408,
+              448,
+              496
+            ],
+            "nine_actual_genuine_JAL_relocation_fields": {
+              "24": "0x80106D10",
+              "116": "0x800FEF60",
+              "192": "0x8010946C",
+              "240": "0x800FEEE0",
+              "332": "0x800FF004",
+              "376": "0x80106964",
+              "432": "0x800FEE2C",
+              "440": "0x800FEDA0",
+              "452": "0x80106D28"
+            },
+            "genuine_JALs_to_already_canonical_functions_rechecked": [],
+            "only_three_closed_J_offsets": [
+              448,
+              356,
+              340
+            ],
+            "all_relative_branches_and_two_actual_JALRs_fixed": true,
+            "canonical_Init72_array_and_five_full_word_bindings_plus_busyword_corrobated": true,
+            "anonymous_word_bound_by_handler_LW100_ADDIU108_SW112_and_getter496": true,
+            "anonymous_min4_word_address": "0x80120B18",
+            "real_boot_GP_reused_from_verified_R95_all7": true,
+            "closed_handler_JR488_actual_SPdelay492_and_named_getter12": true,
+            "getter_all3_reachable_JR4_NOP8_no_alignment": true,
+            "full_raw_word_return_no_guards_narrowing_normalization_or_status": true,
+            "authored_alias_NOT_official_SDK_global_name_or_original_type": true,
+            "original_data_owner_contents_units_rate_wallclock_capacity_or_host_ABI_claimed": false,
+            "handler_Unlock_callees_boot_or_data_extra_C_or_byte_credit": false,
+            "private_peer_Lock_Unlock_or_other_held_C_read_or_retried": false
+          }
+        },
+        "both_true_named_original_map496_12_extents_and_EXE_MAP_SHAs_verified": true,
+        "genuine_Unlock80_JAL_and_real_boot_GP_plus_canonical_Init72_corrobate_identity": true,
+        "eight_adjacent_LUI_low_pairs_nine_GP_fields_nine_JALs_three_closed_Js_reviewed": true,
+        "all_relative_branches_and_two_JALRs_fixed": true,
+        "handler_LW100_ADDIU108_SW112_and_getter496_co_bind_anonymous_min4_word": true,
+        "authored_alias_NOT_official_SDK_global_name_or_original_data_type": true,
+        "existing_same_CDK_G8_dont_force_G0_profile_no_new_flags_or_tool_changes": true,
+        "all261_canonical_names_and_intervals_excluded_before_body_or_compiler": true,
+        "original_data_owner_contents_units_rate_wallclock_epoch_or_host_ABI_claimed": false,
+        "getter_full_raw_word_no_guard_narrowing_scaling_normalization_or_status": true,
+        "handler_Unlock_callees_boot_data_or_alignment_extra_C_or_byte_credit": false
+      },
+      "behavior_notes": "ReturnFULL32-bitrawloadfromANONYMOUSminimum4SDKword. Functionlocaluint32extern sf_sound_tick_word isAUTHOREDalias/notoriginalSDKglobalname/type/owner/contents/units/rate/wallclock/epoch/hostABI.Noargs/guards/narrowing/scaling/normalization/status. Whole508SDKhandler496+getter12 uniqueall7/genuineUnlock80JAL/bootGP/Init72corroboratedBEFOREbody/C. HandlerLW100/increment108/SW112+getter496co-bindSAMEword; notreadofTickAttentionNeeded orTickMode.Onlygetter12/JR4NOP8 credited; handler496/Unlock80/callees/boot/data/alignmentcreditZERO. ExistingnativeSDAprofileunchanged."
+    },
+    {
       "name": "snd_InitVoiceAllocator",
       "address": "0x800FFB74",
       "size": 72,

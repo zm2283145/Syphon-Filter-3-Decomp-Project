@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **261 exact C functions, 27,372 code bytes**:
-27 source adaptations from SF1, 159 from SF2, and 75 independently reconstructed
+The SF3 retail build now has **262 exact C functions, 27,384 code bytes**:
+27 source adaptations from SF1, 160 from SF2, and 75 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -864,8 +864,33 @@ This does not establish a runtime overlay load address or add caller C credit.
 | `SetDrawMove` | `0x80100200` | `0x800F978C` | `0x800F7930` | 96 |
 | `snd_GetVoiceStatusPtr` | `0x800FD584` | `0x800F68C0` | `0x80100318` | 28 |
 | `snd_InitVoiceAllocator` | `0x800FCDE0` | `0x800F611C` | `0x800FFB74` | 72 |
-| **SF2-sourced subtotal** | | | | **19,888** |
-| **Subtotal from sibling C** | | | | **21,864** |
+| `snd_GetTick` | `0x80104D30` | `0x800FE2CC` | `0x80107A94` | 12 |
+| **SF2-sourced subtotal** | | | | **19,900** |
+| **Subtotal from sibling C** | | | | **21,876** |
+
+SF2 pin `88d4c8dc446fd6a547e6c266e0aff6417e35d6df` supplies the complete
+12-byte tick getter, changed only at the include. The first private and
+identical public bodies match all five actual builds and both whole named
+originals using the existing CDK/G8 native-SDA profile and actual boot GP.
+It returns a full raw word without guards, narrowing, scaling,
+normalization or fabricated status.
+
+Identity is **not** a generic GP-load match. Before reading the body or
+compiling it, the full unique 508-byte context (named SoundTickHandler496
+plus getter12), both original MAP boundaries and EXE/MAP hashes were
+verified in every input. Only eight actual adjacent LUI/low address pairs,
+nine actual GP fields including the getter, nine genuine JAL fields and
+three closed internal J targets vary; branches and both JALRs are fixed.
+The independently verified native Unlock80 JAL points to that same handler,
+and the canonical initializer's array/word bindings corroborate it.
+
+Handler LW100/ADDIU108/SW112 and getter LW496 co-reference one **anonymous
+minimum4-byte mutable word**. `sf_sound_tick_word` is an authored alias,
+not an original SDK global name, type, owner or contents claim. Neither
+time units, rate, wallclock, epoch nor a host ABI is inferred. All three
+getter instructions are reachable, including JR4/NOP8. The closed
+handler496, Unlock80, callees, boot and data remain reference-only and earn
+no additional C or alignment bytes.
 
 SF2 pin `eb46385a67ffd24c843de164ae033c8bc96bff05` supplies the complete
 published 72-byte allocator initializer. Only its include changes; it adds
@@ -1637,7 +1662,7 @@ the SF3 code returns the matching node address.
 | `GetVideoMode` | `0x800EFDF0` | `0x800F8FF8` | 16 |
 | `EGSMathArccos` | `0x8002917C` | `0x80029E88` | 80 |
 | **SF3 map-guided/native subtotal** | | | **5,508** |
-| **Grand total** | | | **27,372** |
+| **Grand total** | | | **27,384** |
 
 The **own reconstruction** Arccos80 accepts one full signed word. Its
 low-word square is interpreted signed and divided by 4096 **toward zero**;
@@ -2079,7 +2104,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 261 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 262 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -2114,7 +2139,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 27,372 exact bytes, 27,320 lie in the main code scope
+module ownership. Of the 27,384 exact bytes, 27,332 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
