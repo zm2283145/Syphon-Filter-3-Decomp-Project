@@ -1,0 +1,136 @@
+{
+  "version": "SCUS_946.40_OVERLAY_ROUND15",
+  "scope": "Complete INIT GENObjInit at file offsets; internal J26s infer link address, not loader trace",
+  "compiler": "gcc-2.7.2-psx",
+  "compiler_flags": [
+    "-quiet",
+    "-O2",
+    "-G8",
+    "-mips1",
+    "-mcpu=3000",
+    "-msoft-float"
+  ],
+  "assembler_version": "2.77",
+  "function": {
+    "name": "GENObjInit",
+    "source_path": "src/recovered/gen_obj_init.c",
+    "size": 464,
+    "sf2_dec1999_map_address": "0x80162068",
+    "sf2_dec1999_file_offset": "0x77F8",
+    "sf2_retail_file_offset": "0x7320",
+    "sf2_dec1999_callees": [
+      "LevelCreateGOBJ@0x8015E0A4",
+      "InitBxv@0x80093E68",
+      "ObjectMakeMinimumBox@0x8016083C"
+    ],
+    "jal_word_indices": [
+      8,
+      86,
+      108
+    ],
+    "internal_jumps": [
+      {
+        "word_index": 27,
+        "target_offset": "0x19C"
+      },
+      {
+        "word_index": 37,
+        "target_offset": "0x19C"
+      },
+      {
+        "word_index": 47,
+        "target_offset": "0x1A4"
+      },
+      {
+        "word_index": 64,
+        "target_offset": "0x18C"
+      },
+      {
+        "word_index": 73,
+        "target_offset": "0x1A4"
+      },
+      {
+        "word_index": 92,
+        "target_offset": "0x1A4"
+      }
+    ]
+  },
+  "profiles": [
+    {
+      "build": "retail",
+      "executable": "SCUS_946.40",
+      "file": "BIN/INIT.OVL",
+      "file_offset": "0x7248",
+      "file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "body_sha256": "ab1fb0cb4b527d1e9a1acd4aecef54f59de223d225aeb0ee3bdc5ce784845a57",
+      "embedded_address": "0x801B5CF8",
+      "inferred_link_address": "0x80165BC0",
+      "callees": {
+        "sf3_level_create_gobj_role": "0x80161B70",
+        "sf3_init_bxv_role": "0x8009B464",
+        "sf3_object_make_minimum_box_role": "0x801644AC"
+      },
+      "report_unit": "INIT.OVL:GENObjInit"
+    },
+    {
+      "build": "august",
+      "executable": "SCES_036.97",
+      "file": "BIN/INIT.OVL",
+      "file_offset": "0x7868",
+      "file_sha256": "e63ba90fb863032ff3eaa6c76f49ff78149febb776284dee90281237c80e1eb2",
+      "body_sha256": "6366414bce31f54866101ba882573ed8e5eae87f7f4aa64583435135f0030432",
+      "embedded_address": "0x801B8F28",
+      "inferred_link_address": "0x80168458",
+      "callees": {
+        "sf3_level_create_gobj_role": "0x80164268",
+        "sf3_init_bxv_role": "0x8009C974",
+        "sf3_object_make_minimum_box_role": "0x80166C90"
+      }
+    },
+    {
+      "build": "october",
+      "executable": "SCES_036.97",
+      "file": "BIN/INIT.OVL",
+      "file_offset": "0x7248",
+      "file_sha256": "3a5be7d6856166dbcc0929458db776c22b26c716eca21786f24e972b636c6487",
+      "body_sha256": "0197d04119f8fef81f926ff16632e98dcca3918dc0e7f0fcffb02a965cbf7e20",
+      "embedded_address": "0x801B5E00",
+      "inferred_link_address": "0x80165CC8",
+      "callees": {
+        "sf3_level_create_gobj_role": "0x80161C78",
+        "sf3_init_bxv_role": "0x8009B54C",
+        "sf3_object_make_minimum_box_role": "0x801645B4"
+      }
+    },
+    {
+      "build": "demo_ntsc",
+      "executable": "SCUS_946.61",
+      "file": "BIN/INIT.OVL",
+      "file_offset": "0x7868",
+      "file_sha256": "3d759a1e50cc3ec2b2bb309515d14712e59aee57a3a55f6290fc3c9f21d8cfb2",
+      "body_sha256": "e4268eb2500332ec3364d5fa64794ff7f67168714bf1edb16a2f116b47022b54",
+      "embedded_address": "0x801B3D38",
+      "inferred_link_address": "0x80163268",
+      "callees": {
+        "sf3_level_create_gobj_role": "0x8015F078",
+        "sf3_init_bxv_role": "0x8009BEB0",
+        "sf3_object_make_minimum_box_role": "0x80161AA0"
+      }
+    },
+    {
+      "build": "demo_pal_s",
+      "executable": "SCED_037.80",
+      "file": "BIN/INIT.OVL",
+      "file_offset": "0x7248",
+      "file_sha256": "5c44416655dcb70afae70b8d56873367ea9c11565a72f73b147d2f41af74711a",
+      "body_sha256": "db47a2341d00fc36353b97789d9d43d0f08927e6d22dcbc52d0fe13b505cc9f2",
+      "embedded_address": "0x801B0F14",
+      "inferred_link_address": "0x80160AC0",
+      "callees": {
+        "sf3_level_create_gobj_role": "0x8015CA70",
+        "sf3_init_bxv_role": "0x8009AB54",
+        "sf3_object_make_minimum_box_role": "0x8015F3AC"
+      }
+    }
+  ]
+}

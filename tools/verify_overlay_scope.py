@@ -38,7 +38,7 @@ def verify(extracted: Path) -> None:
                  "overlay_retail_round8.json", "overlay_retail_round9.json",
                  "overlay_retail_round10.json", "overlay_retail_round11.json",
                  "overlay_retail_round12.json", "overlay_retail_round13.json",
-                 "overlay_retail_round14.json"):
+                 "overlay_retail_round14.json", "overlay_retail_round15.json"):
         if (ROOT / "config" / name).is_file():
             manifests[name] = read_json(name)
     data_by_file = {row["file"]: row for row in data["overlays"]}
@@ -94,7 +94,8 @@ def verify(extracted: Path) -> None:
                                    "overlay_retail_round11.json",
                                    "overlay_retail_round12.json",
                                    "overlay_retail_round13.json",
-                                   "overlay_retail_round14.json"):
+                                   "overlay_retail_round14.json",
+                                   "overlay_retail_round15.json"):
                 function = source["function"]
                 assert function["name"] == credit["name"] and function["size"] == size
                 retail = next(p for p in source["profiles"] if p["build"] == "retail")

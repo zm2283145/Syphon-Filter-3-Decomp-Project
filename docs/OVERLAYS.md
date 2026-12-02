@@ -270,6 +270,23 @@ placements, call targets, and link anchors. Verify with:
 python tools/match_retail_overlays_round14.py --analysis-root analysis
 ```
 
+`GENObjInit` adds 464 exact retail `INIT.OVL` bytes at `0x7248`.
+The December 1999 SF2 map names and bounds it, and the SF2 prototype and
+retail INIT files have the same fixed native shape at `0x77F8` and `0x7320`
+when call/jump address operands are excluded. Mapped callees are
+`LevelCreateGOBJ`, `InitBxv`, and `ObjectMakeMinimumBox`. The authored C
+handles seven mode-specific branches before the common minimum-box setup.
+It compiles exactly in all five SF3 builds with the pinned PSX compiler and
+each build's native call targets. Six internal jumps independently agree
+with the established INIT file-to-link base, `0x8015E978` in retail, while
+runtime loader placement remains untraced. Complete original file/function
+hashes, offsets, and call/jump targets are pinned in
+`config/overlay_retail_round15.json`. Verify with:
+
+```sh
+python tools/match_retail_overlays_round15.py --analysis-root analysis
+```
+
 Verify against a locally supplied retail extraction:
 
 ```sh
