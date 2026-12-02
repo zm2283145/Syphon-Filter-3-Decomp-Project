@@ -113,6 +113,25 @@ and `0x7C0` have exact natural C rebuilds. Their decoded tuples are
 MENU2 `0x5E0`, `0x644`, and `0x778`. Each placement has its own pinned file
 offset and report unit. MENU now verifies **21 functions / 1,544 exact C bytes**.
 
+`MenuTransform_06F0` is another complete 100-byte exact CDK C match at retail
+MENU `0x6F0`, with a byte-identical retail MENU2 placement at `0x6A8`.
+The decoded arithmetic is `x / 185` and `y / -188 + 11`. The same complete
+body occurs once in each MENU file in every available reference build:
+
+| Build | MENU offset | MENU2 offset |
+| --- | ---: | ---: |
+| Retail | `0x6F0` | `0x6A8` |
+| August | `0x70C` | `0x6C4` |
+| October | `0x6F0` | `0x6A8` |
+| NTSC demo | `0x6E0` | `0x6C0` |
+| PAL demo | `0x6C0` | `0x6A0` |
+
+`tools/verify_menu_transform_06f0_references.py` checks each full file hash,
+the unique body offset, and the 100-byte body hash. Those extra builds are
+reference evidence only; ByteMatch credits the two retail placements. MENU
+now verifies **22 functions / 1,644 exact C bytes**.
+
 ```powershell
 python tools/match_menu_pending.py --verify --analysis-root D:\Claude\SF3\analysis
+python tools/verify_menu_transform_06f0_references.py --analysis-root D:\Claude\SF3\analysis
 ```
