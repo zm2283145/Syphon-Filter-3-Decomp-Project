@@ -1,0 +1,146 @@
+{
+  "version": "SCUS_946.40_OVERLAY_ROUND19",
+  "scope": "Two complete SF3 retail INIT functions; October prototype and PAL demo are references only",
+  "compiler": "gcc-2.7.2-cdk",
+  "compiler_flags": [
+    "-quiet",
+    "-O2",
+    "-G8",
+    "-mips1",
+    "-mcpu=3000",
+    "-msoft-float"
+  ],
+  "assembler_version": "2.77",
+  "source_provenance": "Adapted from SF2 public MIT-licensed overlay_init_round52.c and overlay_init_round81.c; project LICENSE retains 2026 Timur Gagiev copyright and permission notice.",
+  "functions": [
+    {
+      "name": "iObjHasPath",
+      "source_path": "src/recovered/obj_has_path_overlay.c",
+      "size": 72,
+      "sf2_retail_file_offset": "0x5E70",
+      "sf2_retail_body_sha256": "c6cb544ddf4e70f2116ec71f59f71724f1ee471aef20989a32ee223174315fb3",
+      "jal_offsets": [
+        "0x14"
+      ]
+    },
+    {
+      "name": "iPathSetupEX",
+      "source_path": "src/recovered/i_path_setup_ex_overlay.c",
+      "size": 212,
+      "sf2_retail_file_offset": "0xA874",
+      "sf2_retail_body_sha256": "0760467973b9e21d4dcbde1ec202d4c7b5419814c250d138a26fd637d077b23f",
+      "jal_offsets": [
+        "0x38",
+        "0x98"
+      ]
+    }
+  ],
+  "sf2_retail_init_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+  "profiles": [
+    {
+      "build": "retail",
+      "executable": "SCUS_946.40",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "wrapper_file_offset": "0xAAD0",
+      "wrapper_callee": "0x80169374",
+      "placements": [
+        {
+          "name": "iObjHasPath",
+          "file_offset": "0x5EAC",
+          "body_sha256": "66318d671f4d67dc082655c41a6ee85381b70c2ed890e5646e77b4a72ebe1f00",
+          "embedded_address": "0x801B495C",
+          "inferred_link_address": "0x80164824",
+          "callees": [
+            "0x8002DF1C"
+          ],
+          "report_unit": "INIT.OVL:iObjHasPath"
+        },
+        {
+          "name": "iPathSetupEX",
+          "file_offset": "0xA9FC",
+          "body_sha256": "738c6ae1907d5cedcba4e61f6d39b7cb98b9ef9130bc1a539b00ec1658dc3bc4",
+          "embedded_address": "0x801B94AC",
+          "inferred_link_address": "0x80169374",
+          "callees": [
+            "0x8002DF1C",
+            "0x80068F6C"
+          ],
+          "report_unit": "INIT.OVL:iPathSetupEX"
+        }
+      ]
+    },
+    {
+      "build": "october",
+      "executable": "SCES_036.97",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "3a5be7d6856166dbcc0929458db776c22b26c716eca21786f24e972b636c6487",
+      "wrapper_file_offset": "0xAAD0",
+      "wrapper_callee": "0x8016947C",
+      "placements": [
+        {
+          "name": "iObjHasPath",
+          "file_offset": "0x5EAC",
+          "body_sha256": "2532c7759a7c7ef4304dc0325b8a8bcae416aea847ef9bb37372fc54289d819c",
+          "embedded_address": "0x801B4A64",
+          "inferred_link_address": "0x8016492C",
+          "callees": [
+            "0x8002DFEC"
+          ]
+        },
+        {
+          "name": "iPathSetupEX",
+          "file_offset": "0xA9FC",
+          "body_sha256": "03b592c44ce17dfec72742698dccc59a8c1824301ce426cb75030e55c4d6cb0b",
+          "embedded_address": "0x801B95B4",
+          "inferred_link_address": "0x8016947C",
+          "callees": [
+            "0x8002DFEC",
+            "0x80069054"
+          ]
+        }
+      ]
+    },
+    {
+      "build": "demo_pal_s",
+      "executable": "SCED_037.80",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "5c44416655dcb70afae70b8d56873367ea9c11565a72f73b147d2f41af74711a",
+      "wrapper_file_offset": "0xAAD0",
+      "wrapper_callee": "0x80164274",
+      "placements": [
+        {
+          "name": "iObjHasPath",
+          "file_offset": "0x5EAC",
+          "body_sha256": "1fa7f0ca22af3a8b968ee52de5af07d7eeb77a0f24344a044cd607b5825b7571",
+          "embedded_address": "0x801AFB78",
+          "inferred_link_address": "0x8015F724",
+          "callees": [
+            "0x8002D9A8"
+          ]
+        },
+        {
+          "name": "iPathSetupEX",
+          "file_offset": "0xA9FC",
+          "body_sha256": "fbcef26eed089e38b4b4390984a5e2f88059efc1c84061326f565983fabcf7d6",
+          "embedded_address": "0x801B46C8",
+          "inferred_link_address": "0x80164274",
+          "callees": [
+            "0x8002D9A8",
+            "0x800687D8"
+          ]
+        }
+      ]
+    }
+  ],
+  "unmatched_variants": [
+    {
+      "build": "august",
+      "file_sha256": "e63ba90fb863032ff3eaa6c76f49ff78149febb776284dee90281237c80e1eb2"
+    },
+    {
+      "build": "demo_ntsc",
+      "file_sha256": "3d759a1e50cc3ec2b2bb309515d14712e59aee57a3a55f6290fc3c9f21d8cfb2"
+    }
+  ]
+}

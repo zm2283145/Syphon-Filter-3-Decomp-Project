@@ -339,6 +339,22 @@ python tools/match_retail_overlays_round18.py --analysis-root analysis
 python tools/match_retail_overlays_round18.py --analysis-root analysis --sf2-retail-bin ../../SF2/analysis/disc1/extracted/BIN
 ```
 
+Two SF2-derived path routines add 284 complete C-matched retail `INIT.OVL`
+bytes: `iObjHasPath` at `0x5EAC` (72 bytes) and `iPathSetupEX` at `0xA9FC`
+(212 bytes). Both differ from their SF2 retail counterparts only in JAL
+addresses. The latter directly precedes the previously matched `PathSetupEX`
+wrapper, whose JAL points to its inferred link entry. The pinned CDK build
+matches retail, October prototype, and PAL demo bodies exactly. No complete
+JAL-masked body match was found in the August prototype or NTSC demo INIT
+files; those builds receive no credit.
+`config/overlay_retail_round19.json` pins each verified file hash, placement,
+call address, and full function hash. To reproduce the native rebuild and SF2
+comparison:
+
+```sh
+python tools/match_retail_overlays_round19.py --analysis-root analysis --sf2-retail-bin ../../SF2/analysis/disc1/extracted/BIN
+```
+
 Verify against a locally supplied retail extraction:
 
 ```sh

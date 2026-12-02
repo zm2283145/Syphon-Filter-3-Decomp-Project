@@ -40,7 +40,7 @@ def verify(extracted: Path) -> None:
                  "overlay_retail_round12.json", "overlay_retail_round13.json",
                  "overlay_retail_round14.json", "overlay_retail_round15.json",
                  "overlay_retail_round16.json", "overlay_retail_round17.json",
-                 "overlay_retail_round18.json"):
+                 "overlay_retail_round18.json", "overlay_retail_round19.json"):
         if (ROOT / "config" / name).is_file():
             manifests[name] = read_json(name)
     data_by_file = {row["file"]: row for row in data["overlays"]}
@@ -107,7 +107,8 @@ def verify(extracted: Path) -> None:
                 assert retail["file_sha256"] == row["sha256"]
                 assert retail["body_sha256"] == credit["target_sha256"]
                 assert retail["report_unit"] == credit["report_unit"]
-            elif source_manifest == "overlay_retail_round18.json":
+            elif source_manifest in ("overlay_retail_round18.json",
+                                     "overlay_retail_round19.json"):
                 function = next(f for f in source["functions"]
                                 if f["name"] == credit["name"])
                 assert function["size"] == size
