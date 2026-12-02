@@ -163,7 +163,18 @@ only that one proven relocation word when comparing the five builds.
 These extra builds receive no tracker credit. MENU now verifies
 **25 functions / 1,940 exact C bytes**.
 
+SF2's newly published slider functions also compile exactly in both SF3
+retail MENU files. `iMenuSelectSlider` contributes 164 bytes at MENU `0x1B8C`
+and MENU2 `0x1B2C`; `iMenuDeleteSlider` contributes 144 bytes at MENU
+`0x1CB4` and MENU2 `0x1C54`. The deletion bodies are byte-identical across
+the two files, while selection differs only at internal jump targets. The
+complete routines preserve their fixed instruction shape in August, October,
+and both demo builds. The two new MENU placements raise its manifest to
+**27 functions / 2,248 exact C bytes**. Details and reference hashes are in
+`docs/OVERLAY_SLIDER_MEMCARD.md`.
+
 ```powershell
 python tools/match_menu_pending.py --verify --analysis-root D:\Claude\SF3\analysis
 python tools/verify_menu_overlay_references.py --analysis-root D:\Claude\SF3\analysis
+python tools/verify_overlay_slider_memcard_references.py --analysis-root D:\Claude\SF3\analysis
 ```

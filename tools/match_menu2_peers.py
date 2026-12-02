@@ -40,6 +40,8 @@ def load_manifest():
         "MenuTransform_0A14": ("0x9CC", 96, "src/recovered/menu_transform_0a14.c"),
         "MenuTransform_0C44": ("0xBFC", 100, "src/recovered/menu_transform_0c44.c"),
         "MenuFunction_00B80": ("0x4A0", 100, "src/recovered/menu_peer_0b80.c"),
+        "iMenuSelectSlider": ("0x1B2C", 164, "src/recovered/menu_slider_select.c"),
+        "iMenuDeleteSlider": ("0x1C54", 144, "src/recovered/menu_slider_delete.c"),
     }
     rows = manifest["functions"]
     if (manifest["version"] != "SCUS_946.40_MAIN" or len(rows) != len(expected)
@@ -65,7 +67,7 @@ def verify_original(manifest, analysis_root):
              "MenuTransform_0628": 0x628, "MenuTransform_068C": 0x68C,
              "MenuTransform_07C0": 0x7C0, "MenuTransform_06F0": 0x6F0,
              "MenuTransform_0A14": 0xA14, "MenuTransform_0C44": 0xC44,
-             "MenuFunction_00B80": 0x4E8}
+             "MenuFunction_00B80": 0x4E8, "iMenuDeleteSlider": 0x1CB4}
     for row in manifest["functions"]:
         offset = int(row["target_file_offset"], 0)
         needle = data[offset:offset + row["size"]]

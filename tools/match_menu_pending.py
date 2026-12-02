@@ -42,6 +42,8 @@ def load_manifest():
         "MenuTransform_0A14": ("0xA14", 96, "src/recovered/menu_transform_0a14.c"),
         "MenuTransform_0C44": ("0xC44", 100, "src/recovered/menu_transform_0c44.c"),
         "MenuFunction_00B80": ("0x4E8", 100, "src/recovered/menu_peer_0b80.c"),
+        "iMenuSelectSlider": ("0x1B8C", 164, "src/recovered/menu_slider_select.c"),
+        "iMenuDeleteSlider": ("0x1CB4", 144, "src/recovered/menu_slider_delete.c"),
     }
     if (manifest["version"] != "SCUS_946.40_MAIN"
             or len(manifest["functions"]) != len(expected)
@@ -100,6 +102,8 @@ def verify_original(manifest, analysis_root):
             expected_hits.append(("MENU2.OVL", 0xBFC))
         if row["name"] == "MenuFunction_00B80":
             expected_hits.append(("MENU2.OVL", 0x4A0))
+        if row["name"] == "iMenuDeleteSlider":
+            expected_hits.append(("MENU2.OVL", 0x1C54))
         if hits != expected_hits:
             raise ValueError(f"MENU function identity is ambiguous: {row['name']} {hits}")
 

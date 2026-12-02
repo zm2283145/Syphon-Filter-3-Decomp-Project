@@ -76,14 +76,18 @@ tests the open and pause flags, pauses display and stream, then marks the
 paused flag. Its internal J26 to file offset `0x1380` corroborates the
 inferred MOVIE address base `0x80146950`. The pinned PSX source and decoded
 data/call bindings reproduce all 116 bytes. The runtime loader remains to be
-traced. Together the twenty-two C routines credit 992 retail overlay code bytes, separately
+traced. `MemCardStop` adds a complete 64-byte body at `[0x1960, 0x19A0)`;
+the pinned PSX build matches its volatile wait and two decoded calls exactly.
+August and October retain the fixed body, as documented in
+`docs/OVERLAY_SLIDER_MEMCARD.md`. Together the twenty-three C routines credit
+1,056 retail overlay code bytes, separately
 from the main EXE.
 
 The retail code partition is `[0x340, 0x4580)` (16,960 bytes, SHA-256
 `c14fd4e2a73ff0e044067f84f0de6e273dc6d9712baf73120c57a223f668ca1f`).
 The preceding string and padding end at `0x33F`. At the far end, the last
 `JR T2` stub has its delay instruction at `0x4578` and a NOP at `0x457C`;
-the data table begins at `0x4580`. The 992 matched C bytes lie within this
+the data table begins at `0x4580`. The 1,056 matched C bytes lie within this
 code range; the rest remains unmatched.
 
 The same SF2 map lists `movie.data` as `0x1040` bytes and `movie.bss` as

@@ -404,6 +404,40 @@
       "compiler": "gcc-2.7.2-psx",
       "source_provenance": "SF2 working natural C MenuFunction_00B80 (src/recovered/overlay_menu_round36.c) has the same complete 100B fixed native body in SF3 retail, with only the state global load offset changed. Independently pinned retail MENU and MENU2 physical copies are byte-identical. All four other SF3 builds retain the fixed body at corresponding offsets with distinct global load values; original SF3 name provisional.",
       "report_unit": "MENU2_MenuFunction_00B80_04A0"
+    },
+    {
+      "name": "iMenuSelectSlider",
+      "scope": "menu2_overlay",
+      "address": "0x8014847C",
+      "address_role": "inferred_runtime_address_from_internal_J26; retail identity is target file, offset and SHA-256; original SF3 name provisional",
+      "size": 164,
+      "target_sha256": "f19c29e21e2780d28a3318eb12aa75b93472f5ac4a9c06395923f6eaec644a0f",
+      "target_file": "BIN/MENU2.OVL",
+      "target_file_offset": "0x1B2C",
+      "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "source_path": "src/recovered/menu_slider_select.c",
+      "compiler": "gcc-2.7.2-psx",
+      "source_provenance": "Same complete 164-byte slider selection body as retail MENU with two different internal J26 targets. Independently linked published SF2 natural C to this distinct SF3 retail MENU2 physical placement. All four other SF3 builds retain the fixed shape; only retail receives tracker credit.",
+      "report_unit": "MENU2_iMenuSelectSlider_1B2C"
+    },
+    {
+      "name": "iMenuDeleteSlider",
+      "scope": "menu2_overlay",
+      "address": "0x80146000",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256; original SF3 name provisional",
+      "size": 144,
+      "target_sha256": "356d1eb3b2492d8f8602d9a7166b0ebb9cf7a59758f1563f333b6a3b464ff75a",
+      "target_file": "BIN/MENU2.OVL",
+      "target_file_offset": "0x1C54",
+      "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "source_path": "src/recovered/menu_slider_delete.c",
+      "linker_symbols": {
+        "menuDisplay": "0x80122720",
+        "menuDeletePrimitive": "0x800129C8"
+      },
+      "compiler": "gcc-2.7.2-cdk",
+      "source_provenance": "Byte-identical complete slider deletion body to the distinct retail MENU placement. Independently linked published SF2 natural C to retail MENU2 and pinned the same decoded display global and four primitive deletion calls. All four other SF3 builds retain fixed shape; original SF3 name/types provisional.",
+      "report_unit": "MENU2_iMenuDeleteSlider_1C54"
     }
   ]
 }

@@ -461,6 +461,26 @@
       "compiler": "gcc-2.7.2-psx",
       "source_provenance": "Complete unique SF3 retail MOVIE 116-byte body at +0x131C independently compared to SF2 working natural C. Decoded flag/data and three call addresses pinned. Internal J26 at +0x14 targets file +0x1380, corroborating inferred runtime base 0x80146950 and function link address 0x80147C6C; loader base remains untraced. Pinned PSX C must reproduce complete body; no callee credit.",
       "report_unit": "MOVIE_MoviePause_131C"
+    },
+    {
+      "name": "MemCardStop",
+      "scope": "movie_overlay",
+      "address": "0x801482B0",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256; original SF3 name provisional",
+      "size": 64,
+      "target_sha256": "37be561bfeb004a9bd4be3f2bf88ea9aaa9f0dbf83dc97093472c4dca081c53a",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x1960",
+      "target_file_sha256": "6efbb6baaefadb8aec9553df10dc1f3189a79585c099f108ea3a5850cbd3161c",
+      "source_path": "src/recovered/movie_memcard_stop.c",
+      "linker_symbols": {
+        "movieCardSyncPending": "0x8014BF70",
+        "movieCardSetEvent": "0x800F7A54",
+        "movieCardStopCore": "0x80149D8C"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "source_provenance": "Adapted SF2 published MemCardStop natural C at 3e4a01b to complete unique SF3 retail MOVIE body. Four differing words resolve only one volatile sync-pending global and two callee addresses; all control-flow instructions match SF2. August and October SF3 MOVIE retain the fixed body, while demos do not; only retail receives code credit.",
+      "report_unit": "MOVIE_MemCardStop_1960"
     }
   ],
   "retail_movie_data": {

@@ -16,11 +16,39 @@ BUILD = ROOT / "local/build/overlays"
 
 def load_manifest():
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    if manifest["version"] != "SCUS_946.40_MAIN" or not manifest["functions"]:
-        raise ValueError("Unexpected overlay function manifest")
+    expected = {
+        "DecDCTBufSize": ("0x1424", 12, "src/recovered/movie_overlay.c"),
+        "MovieSetStreamBufferNumSectors": ("0xD00", 16, "src/recovered/movie_stream_buffer.c"),
+        "MovieResync": ("0xF58", 32, "src/recovered/movie_resync.c"),
+        "DecDCTout": ("0x14AC", 32, "src/recovered/movie_dct_output.c"),
+        "DecDCToutCallback": ("0x14CC", 36, "src/recovered/movie_dct_output.c"),
+        "MovieClose": ("0x1390", 92, "src/recovered/movie_close.c"),
+        "DecDCTin": ("0x1430", 124, "src/recovered/movie_dct_input.c"),
+        "MovieRewind": ("0xF78", 152, "src/recovered/movie_rewind.c"),
+        "funcEvSpIOE": ("0x31C0", 20, "src/recovered/movie_event_callbacks.c"),
+        "funcEvSpError": ("0x31D4", 20, "src/recovered/movie_event_callbacks.c"),
+        "funcEvSpTimeout": ("0x31E8", 20, "src/recovered/movie_event_callbacks.c"),
+        "funcEvSpNewcard": ("0x31FC", 20, "src/recovered/movie_event_callbacks.c"),
+        "funcEvSpIOEx": ("0x3210", 20, "src/recovered/movie_event_callbacks.c"),
+        "funcEvSpErrorx": ("0x3224", 20, "src/recovered/movie_event_callbacks.c"),
+        "funcEvSpTimeoutx": ("0x3238", 20, "src/recovered/movie_event_callbacks.c"),
+        "funcEvSpNewcardx": ("0x324C", 20, "src/recovered/movie_event_callbacks.c"),
+        "UserFuncComplete": ("0x31A8", 16, "src/recovered/movie_user_complete.c"),
+        "MemCardInit": ("0x18C0", 48, "src/recovered/movie_memcard_init.c"),
+        "MemCardEventStatusPrimary": ("0x37A8", 60, "src/recovered/movie_event_status.c"),
+        "MemCardEventStatusSecondary": ("0x37E4", 60, "src/recovered/movie_event_status.c"),
+        "MovieSetDoubleDecodeBuffers": ("0xCDC", 36, "src/recovered/movie_double_decode_buffers.c"),
+        "MoviePause": ("0x131C", 116, "src/recovered/movie_pause.c"),
+        "MemCardStop": ("0x1960", 64, "src/recovered/movie_memcard_stop.c"),
+    }
+    if (manifest["version"] != "SCUS_946.40_MAIN"
+            or len(manifest["functions"]) != len(expected)
+            or {row["name"] for row in manifest["functions"]} != set(expected)):
+        raise ValueError("Unexpected overlay function names")
     names = set()
     for row in manifest["functions"]:
         if (row["name"] in names or row["scope"] != f"{Path(row['target_file']).stem.lower()}_overlay"
+                or (row["target_file_offset"], row["size"], row["source_path"]) != expected[row["name"]]
                 or not row["address_role"].startswith(("nominal_link_anchor_only",
                                                       "runtime_mapping_inferred_from",
                                                       "inferred_runtime_address_from_internal_J26"))
