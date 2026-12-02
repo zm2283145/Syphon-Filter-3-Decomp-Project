@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **277 exact C functions, 27,780 code bytes**:
-27 source adaptations from SF1, 161 from SF2, and 89 independently reconstructed
+The SF3 retail build now has **278 exact C functions, 27,832 code bytes**:
+27 source adaptations from SF1, 161 from SF2, and 90 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -1697,8 +1697,34 @@ the SF3 code returns the matching node address.
 | `SysSoundGetMasterVolume` | `0x800887D0` | `0x8008F4F4` | 20 |
 | `SysFlushXA` | `0x800887E4` | `0x8008F508` | 40 |
 | `SysSoundSetReverbDepth` | `0x80089AB4` | `0x80090B7C` | 56 |
-| **SF3 map-guided/native subtotal** | | | **5,892** |
-| **Grand total** | | | **27,780** |
+| `SysSoundSetShootingExciteLevel` | `0x80089F5C` | `0x8009107C` | 52 |
+| **SF3 map-guided/native subtotal** | | | **5,944** |
+| **Grand total** | | | **27,832** |
+
+The **own reconstructed** shooting-excite wrapper52 stores byte1 to the
+anonymous minimum-one-byte field at retail `0x80121EDB`, then calls the
+known Queue entry with raw callback entry `0x80091070` and full words ten
+and zero. Before C, its complete callback12+root52 context64 was unique
+in all seven inputs; both maps/extents, executable hashes, all277 prior
+intervals, private holds, startup GP and the existing canonical
+`iMaybeTextUpdate`172 caller were checked. The code-address pair points
+back12 to the native callback, whose SB0 and the root's SB1 bind the same
+byte. This establishes the observed relationship, not generic callback
+identity or an original global name, boolean type, owner, initial value,
+units, callback prototype, formal return or ABI.
+
+R123 originally stopped **before compilation** because the matcher rejected
+that genuine byte address; it was neither a C nonmatch nor a match.
+[The separately published general tooling fix](https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project/commit/a84d739bdbca9032ec0faf7e699b295cf87adeae)
+uses existing compiler extern-byte metadata while preserving code,
+wider-access and exact-link checks. The unchanged first private and
+identical public whole52 then match all seven inputs with existing
+CDK/G8/native-SDA/real-GP settings, without source variants, new types,
+flags, qualifiers, barriers or forcing. Only its thirteen instructions,
+including RA36/SP40/JR44/NOP48, count. The callback12 remains native-only,
+its incomplete byte-array declaration is code-address-only, and the Queue
+service is an entry reference, **not reconstructed C**. Callback, service,
+existing caller, boot, data and alignment receive no extra credit.
 
 The **own reconstructed** game reverb wrapper56 sign-extends the
 low16 of its first full input word. Its second argument is the
@@ -2389,7 +2415,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 277 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 278 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -2424,7 +2450,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 27,780 exact bytes, 27,728 lie in the main code scope
+module ownership. Of the 27,832 exact bytes, 27,780 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
