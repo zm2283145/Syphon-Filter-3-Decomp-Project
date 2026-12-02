@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **266 exact C functions, 27,528 code bytes**:
-27 source adaptations from SF1, 161 from SF2, and 78 independently reconstructed
+The SF3 retail build now has **268 exact C functions, 27,556 code bytes**:
+27 source adaptations from SF1, 161 from SF2, and 80 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -1686,8 +1686,29 @@ the SF3 code returns the matching node address.
 | `EGSMathINT_SolveLinear3VectorEquationForParameters` | `0x8002386C` | `0x800245D8` | 88 |
 | `snd_IsCurrentTransferComplete` | `0x800F55A4` | `0x800FEFFC` | 12 |
 | `SysSoundIsXAPlaying` | `0x800891BC` | `0x80090028` | 32 |
-| **SF3 map-guided/native subtotal** | | | **5,640** |
-| **Grand total** | | | **27,528** |
+| `snd_PauseAllMIDIStreams` | `0x800F70B8` | `0x80100B10` | 16 |
+| `snd_UnpauseAllMIDIStreams` | `0x800F70C8` | `0x80100B20` | 12 |
+| **SF3 map-guided/native subtotal** | | | **5,668** |
+| **Grand total** | | | **27,556** |
+
+The **own reconstructed** MIDI pause/unpause pair stores full-word 1
+and 0 to the same anonymous mutable word at retail `0x80122190`.
+`sf3_midi_pause_word` is an authored minimum-four-byte view, not an
+original SDK symbol/type, allocation, ownership, unit or ABI claim.
+The authored void APIs describe those stores, not original return values.
+Neither routine allocates or emits data.
+
+The generic 28-byte setter pair is repeated elsewhere, so identity was
+grounded before C with the full named StopMIDI296/pause16/unpause12
+context324 in all seven inputs. Eight individual GP fields, five genuine
+call fields, the closed jump88 to156, real boot GP, both maps/hashes
+and the canonical 28-byte voice-pointer target of JAL172 were checked.
+Parent stores and both leaves co-bind the same word. Other call fields
+are reference-only, not independently certified callee C or identities.
+The first ordinary private and identical public complete pair match
+all seven inputs with existing CDK/G8/native-SDA settings and no new
+types, flags or forcing. Only 16+12 bytes are credited; parent296,
+callees, boot, data and alignment remain uncredited.
 
 The **own reconstruction** `SysSoundIsXAPlaying`32 returns the unsigned
 low eight bits of the full result from the actual `snd_PlayingXA`56.
@@ -2189,7 +2210,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 266 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 268 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -2224,7 +2245,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 27,528 exact bytes, 27,476 lie in the main code scope
+module ownership. Of the 27,556 exact bytes, 27,504 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

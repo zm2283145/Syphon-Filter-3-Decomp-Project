@@ -52,6 +52,544 @@
   },
   "functions": [
     {
+      "name": "snd_PauseAllMIDIStreams",
+      "address": "0x80100B10",
+      "size": 16,
+      "source_path": "src/recovered/sound_midi_pause.c",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "sf3_midi_pause_word": "0x80122190"
+      },
+      "target_sha256": "44edc7cf502b58e84c0e0f2bdd4e1b1af4588fbb31d0c16fc4779d875944caa1",
+      "source_project": "sf3_reconstruction_from_sf2_map",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "sf3_midi_pause_word": "0x80124324"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "sf3_midi_pause_word": "0x801222B8"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "sf3_midi_pause_word": "0x80122CA0"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "sf3_midi_pause_word": "0x80120AF8"
+        }
+      },
+      "prototype_c_verified": true,
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "sf3_august_address": "0x8010296C",
+      "sf3_august_sha256": "b32871058a04554d3ce9bd81a16f5b115855f9908c2dc496d2a7d46552ade29b",
+      "sf3_october_address": "0x80100D34",
+      "sf3_october_sha256": "20c67ace55b2cb2dba1bc311b097c17c91b85a4c6adae841e1e4b0798864584b",
+      "sf3_demo_ntsc_address": "0x80101554",
+      "sf3_demo_ntsc_sha256": "1b70658ca0dafd2a7e1f7994e28d1c68a374f610fa10f89cddcc4491e4fb7e9b",
+      "sf3_demo_pal_s_address": "0x800FF950",
+      "sf3_demo_pal_s_sha256": "44edc7cf502b58e84c0e0f2bdd4e1b1af4588fbb31d0c16fc4779d875944caa1",
+      "sf2_prototype_address": "0x800F70B8",
+      "sf2_prototype_size": 16,
+      "sf2_prototype_sha256": "4ce626ec4b0c09a29203b643a612f409b097f5a46c243fbcaee05fb21588687e",
+      "sf2_january_prototype_address": "0x800FB6F0",
+      "sf2_january_prototype_size": 16,
+      "sf2_january_prototype_sha256": "00f3dddcefd3f14fd5bd596b30378b31f13dee5bef885ecc37fe1fb54cf65b63",
+      "source_provenance": "OWNnativecompletepause16/unpause12 module28 reconstruction/NOpeerC/headerbodyimport. BeforeC all266names+actualintervalsexcluded/priorholdschecked/fullStopMIDI296+pair28 context324independentlyuniqueALL5actual+BOTHtrueoriginals. Generic28setterpair REPEATEDnotidentity; fullcontext andBOTHMAP296-16-12/EXE-MAPSHAs fixentry. Only8realGPfields/5genuineJALfields/closedJ88to156 vary; allotherwords/numericconstants/relativebranches/delaysfixed. RealbootentryGP+124LUI/+128ADDIU+onlypriorclosedBSS28to16/R95GPbindings fresh.ActualJAL172 targetsindependentlyfreshcanonicalGetVoiceStatusPtr28/fullactualhashandoriginals verified. FourOTHERJALaddressfields REFERENCEONLY/notindependentlycertifiedcalleeC/identity; no heldSDKLock48/Unlock80Cread/retry.ParentSW60/80/252+Pause300/Unpause312 individuallyco-bindsameanonymousmin4mutableword actual80122190/disc480118744/Jan8011D2EC. Authoredsf3_midi_pause_word isFULLuint32wordview NOToriginalSDKglobalname/type/owner/contents/allocation/units/status/capacity/ABI/dataemitclaim. StoreFULLconstant1andFULL0 only/authoredvoidsideeffectAPIs NOToriginalreturnvalues/prototypes/booleanfieldtype. Completepair28 only/pause16JR8NOP12/unpause12JR4NOP8/all7instructions/noalignment. Parent296/canonicalvoice28/othercallees/boot/data0extraC. FIRSTproperOWNprivatewholePAIR28 ALL7 EXACT10.06006229997729s; identicalFIRSTpublicwholePAIR28 ALL7 EXACT6.935214599972824s/defaultCDK-G8/EXISTINGnativeSDA/dont-force-G0/real_gp/no newtypes/profiles/flags/qualifiers/volatile/barriers/constraints/asm/ABIforcing/matcherchanges. Entire2functionmodule compiled/notpartialELF-fragments/no canonicalCduplicated/countonce/all266oldrows/C/APIs unchanged.Privatebank128/MIDIinsert76/scale104/twoVector324/peerprivateSDK/math/scalar/frame/GPUdrafts untouched/notread/retried. SF1voice80zeroall7 andmixed59bodyNOTread;ownXA32previouslycanonical/no extraC.",
+      "entry_evidence": {
+        "OWNcomplete_two_function_module28_native_reconstruction": true,
+        "no_peer_C_body_import_or_private_hold_retry": true,
+        "generic_pair28_repeated_NOT_identity_full324_unique_ALL7": true,
+        "references": {
+          "retail": {
+            "whole_StopMIDI296_plus_pause16_unpause12_context324_unique_ALL7": true,
+            "context_address": "0x801009E8",
+            "context_sha256": "5ec98e4c91820e87cc3990ed70701bef40d9e628380942cabb1a7ddbce18266a",
+            "generic_pause_unpause28_repeated_pair_NOT_identity": true,
+            "eight_actual_GP_fields_five_real_JALs_closed_J88_to156_only_vary": true,
+            "all_other_words_numeric_constants_relative_branches_delays_fixed": true,
+            "genuine_JAL172_points_to_fresh_canonical_GetVoiceStatusPtr28": true,
+            "canonical_voice28_address": "0x80100318",
+            "canonical_voice28_sha256": "20f42414fb704cfe8a28601ce61337170d5b654c207d8c9b9070c0356c221d06",
+            "four_OTHER_JAL_address_fields_REFERENCEONLY_NOT_independent_callee_C_or_identity": true,
+            "other_JALs": [
+              {
+                "offset": 156,
+                "target": "0x800FFBBC"
+              },
+              {
+                "offset": 216,
+                "target": "0x801001C4"
+              },
+              {
+                "offset": 240,
+                "target": "0x800FFBEC"
+              },
+              {
+                "offset": 264,
+                "target": "0x80100B2C"
+              }
+            ],
+            "real_boot_GP_plus124128_prior_closed_BSS28to16_verified": true,
+            "boot136_sha256": "46f444229714b3962edd0c38d53f22f8c5c31187829ed351d7f32c66182133e3",
+            "five_SW_parent60_80_252_pause300_unpause312_cobind_mutable_min4_word": true,
+            "authored_anonymous_fullword_alias": "0x80122190",
+            "anonymous_word_no_original_SDK_name_type_owner_contents_allocation_units_or_ABI": true,
+            "pause_stores_full32_constant1_unpause_full32_zero_no_data_emit": true,
+            "authored_void_store_APIs_NOT_original_return_status_or_prototype_claim": true,
+            "pause16_JR8_NOP12_unpause12_JR4_NOP8_no_alignment_or_extra_C": true,
+            "parent296_voice28_othercallee_boot_data_NO_extra_C": true,
+            "private_held_Lock48_Unlock80_bank128_insert76_scale104_vector324_C_NOT_read_or_retried": true
+          },
+          "august": {
+            "whole_StopMIDI296_plus_pause16_unpause12_context324_unique_ALL7": true,
+            "context_address": "0x80102844",
+            "context_sha256": "f4c97698669cef292bc460580beb3a7c01a73dc6b658c498544d62ac2134412f",
+            "generic_pause_unpause28_repeated_pair_NOT_identity": true,
+            "eight_actual_GP_fields_five_real_JALs_closed_J88_to156_only_vary": true,
+            "all_other_words_numeric_constants_relative_branches_delays_fixed": true,
+            "genuine_JAL172_points_to_fresh_canonical_GetVoiceStatusPtr28": true,
+            "canonical_voice28_address": "0x80102174",
+            "canonical_voice28_sha256": "4d1a720f0beefa86efa90bcdcc17b918c7725f0cb7790f6e3a1e0a9f9c029c59",
+            "four_OTHER_JAL_address_fields_REFERENCEONLY_NOT_independent_callee_C_or_identity": true,
+            "other_JALs": [
+              {
+                "offset": 156,
+                "target": "0x80101A18"
+              },
+              {
+                "offset": 216,
+                "target": "0x80102020"
+              },
+              {
+                "offset": 240,
+                "target": "0x80101A48"
+              },
+              {
+                "offset": 264,
+                "target": "0x80102988"
+              }
+            ],
+            "real_boot_GP_plus124128_prior_closed_BSS28to16_verified": true,
+            "boot136_sha256": "8bc11c0bce6d02b5cba9fbd498d561ced30e98d8b1039fc439fed31142cf81fa",
+            "five_SW_parent60_80_252_pause300_unpause312_cobind_mutable_min4_word": true,
+            "authored_anonymous_fullword_alias": "0x80124324",
+            "anonymous_word_no_original_SDK_name_type_owner_contents_allocation_units_or_ABI": true,
+            "pause_stores_full32_constant1_unpause_full32_zero_no_data_emit": true,
+            "authored_void_store_APIs_NOT_original_return_status_or_prototype_claim": true,
+            "pause16_JR8_NOP12_unpause12_JR4_NOP8_no_alignment_or_extra_C": true,
+            "parent296_voice28_othercallee_boot_data_NO_extra_C": true,
+            "private_held_Lock48_Unlock80_bank128_insert76_scale104_vector324_C_NOT_read_or_retried": true
+          },
+          "october": {
+            "whole_StopMIDI296_plus_pause16_unpause12_context324_unique_ALL7": true,
+            "context_address": "0x80100C0C",
+            "context_sha256": "34327b0d36bfaf8be75bf840ba1dc109b26f5c0c7e0c20a764a76af10a74fe05",
+            "generic_pause_unpause28_repeated_pair_NOT_identity": true,
+            "eight_actual_GP_fields_five_real_JALs_closed_J88_to156_only_vary": true,
+            "all_other_words_numeric_constants_relative_branches_delays_fixed": true,
+            "genuine_JAL172_points_to_fresh_canonical_GetVoiceStatusPtr28": true,
+            "canonical_voice28_address": "0x8010053C",
+            "canonical_voice28_sha256": "c170a9b600cfb57d83e3ecf3edcc32e188d7965a3e00174724354f8d9d6adfc4",
+            "four_OTHER_JAL_address_fields_REFERENCEONLY_NOT_independent_callee_C_or_identity": true,
+            "other_JALs": [
+              {
+                "offset": 156,
+                "target": "0x800FFDE0"
+              },
+              {
+                "offset": 216,
+                "target": "0x801003E8"
+              },
+              {
+                "offset": 240,
+                "target": "0x800FFE10"
+              },
+              {
+                "offset": 264,
+                "target": "0x80100D50"
+              }
+            ],
+            "real_boot_GP_plus124128_prior_closed_BSS28to16_verified": true,
+            "boot136_sha256": "0ddd7e5ab17607f7ffefe762da8de83f907f05dde1897529e1e7841764d096a7",
+            "five_SW_parent60_80_252_pause300_unpause312_cobind_mutable_min4_word": true,
+            "authored_anonymous_fullword_alias": "0x801222B8",
+            "anonymous_word_no_original_SDK_name_type_owner_contents_allocation_units_or_ABI": true,
+            "pause_stores_full32_constant1_unpause_full32_zero_no_data_emit": true,
+            "authored_void_store_APIs_NOT_original_return_status_or_prototype_claim": true,
+            "pause16_JR8_NOP12_unpause12_JR4_NOP8_no_alignment_or_extra_C": true,
+            "parent296_voice28_othercallee_boot_data_NO_extra_C": true,
+            "private_held_Lock48_Unlock80_bank128_insert76_scale104_vector324_C_NOT_read_or_retried": true
+          },
+          "demo_ntsc": {
+            "whole_StopMIDI296_plus_pause16_unpause12_context324_unique_ALL7": true,
+            "context_address": "0x8010142C",
+            "context_sha256": "05e77027a8baebc7f0d53f9d1a1efa75e464fb3bde15b601c493dea061b1d0a1",
+            "generic_pause_unpause28_repeated_pair_NOT_identity": true,
+            "eight_actual_GP_fields_five_real_JALs_closed_J88_to156_only_vary": true,
+            "all_other_words_numeric_constants_relative_branches_delays_fixed": true,
+            "genuine_JAL172_points_to_fresh_canonical_GetVoiceStatusPtr28": true,
+            "canonical_voice28_address": "0x80100D5C",
+            "canonical_voice28_sha256": "c6d852f2fd8633f7f9d9cd327a3704a5ccaeb4a056023019b71e6fe01e175ef1",
+            "four_OTHER_JAL_address_fields_REFERENCEONLY_NOT_independent_callee_C_or_identity": true,
+            "other_JALs": [
+              {
+                "offset": 156,
+                "target": "0x80100600"
+              },
+              {
+                "offset": 216,
+                "target": "0x80100C08"
+              },
+              {
+                "offset": 240,
+                "target": "0x80100630"
+              },
+              {
+                "offset": 264,
+                "target": "0x80101570"
+              }
+            ],
+            "real_boot_GP_plus124128_prior_closed_BSS28to16_verified": true,
+            "boot136_sha256": "97c9e5968228c456e76a2552c5dd118e6754f9f476b0bce6f61bae03bfade0bd",
+            "five_SW_parent60_80_252_pause300_unpause312_cobind_mutable_min4_word": true,
+            "authored_anonymous_fullword_alias": "0x80122CA0",
+            "anonymous_word_no_original_SDK_name_type_owner_contents_allocation_units_or_ABI": true,
+            "pause_stores_full32_constant1_unpause_full32_zero_no_data_emit": true,
+            "authored_void_store_APIs_NOT_original_return_status_or_prototype_claim": true,
+            "pause16_JR8_NOP12_unpause12_JR4_NOP8_no_alignment_or_extra_C": true,
+            "parent296_voice28_othercallee_boot_data_NO_extra_C": true,
+            "private_held_Lock48_Unlock80_bank128_insert76_scale104_vector324_C_NOT_read_or_retried": true
+          },
+          "demo_pal_s": {
+            "whole_StopMIDI296_plus_pause16_unpause12_context324_unique_ALL7": true,
+            "context_address": "0x800FF828",
+            "context_sha256": "09ea0e7e12712979fd457f0cf0e0d8b7d90a455deca87ba534a145187565ae6b",
+            "generic_pause_unpause28_repeated_pair_NOT_identity": true,
+            "eight_actual_GP_fields_five_real_JALs_closed_J88_to156_only_vary": true,
+            "all_other_words_numeric_constants_relative_branches_delays_fixed": true,
+            "genuine_JAL172_points_to_fresh_canonical_GetVoiceStatusPtr28": true,
+            "canonical_voice28_address": "0x800FF158",
+            "canonical_voice28_sha256": "c6b00f3ae4f66a767dbab766f4751156083817ab8b9f22625dfaf55924d5a597",
+            "four_OTHER_JAL_address_fields_REFERENCEONLY_NOT_independent_callee_C_or_identity": true,
+            "other_JALs": [
+              {
+                "offset": 156,
+                "target": "0x800FE9FC"
+              },
+              {
+                "offset": 216,
+                "target": "0x800FF004"
+              },
+              {
+                "offset": 240,
+                "target": "0x800FEA2C"
+              },
+              {
+                "offset": 264,
+                "target": "0x800FF96C"
+              }
+            ],
+            "real_boot_GP_plus124128_prior_closed_BSS28to16_verified": true,
+            "boot136_sha256": "4e33ad439aff1a1aaf94a5a178bc072850ec024942c38506eab9e9c9ffbf3433",
+            "five_SW_parent60_80_252_pause300_unpause312_cobind_mutable_min4_word": true,
+            "authored_anonymous_fullword_alias": "0x80120AF8",
+            "anonymous_word_no_original_SDK_name_type_owner_contents_allocation_units_or_ABI": true,
+            "pause_stores_full32_constant1_unpause_full32_zero_no_data_emit": true,
+            "authored_void_store_APIs_NOT_original_return_status_or_prototype_claim": true,
+            "pause16_JR8_NOP12_unpause12_JR4_NOP8_no_alignment_or_extra_C": true,
+            "parent296_voice28_othercallee_boot_data_NO_extra_C": true,
+            "private_held_Lock48_Unlock80_bank128_insert76_scale104_vector324_C_NOT_read_or_retried": true
+          }
+        },
+        "both_true_original_MAP296_16_12_and_EXE_MAP_SHAs_verified": true,
+        "canonical_voice28_real_JAL172_full_bytes_fresh": true,
+        "other_four_JAL_fields_reference_only_not_callee_C_or_identity": true,
+        "real_boot_GP_and_closed_BSS28to16_freshly_rechecked": true,
+        "five_SW_roles_cobind_authored_anonymous_mutable_min4_word": true,
+        "full32_one_and_zero_stores_only_no_data_emission": true,
+        "authored_void_store_APIs_not_original_returns_types_status_or_ABI": true,
+        "all266_prior_names_and_intervals_excluded_before_compiler": true,
+        "whole_pair28_no_alignment_parent_callee_boot_data_credit": true,
+        "existing_native_SDA_profile_no_new_types_flags_or_forcing": true
+      },
+      "behavior_notes": "StoreFULLconstant1 tosameauthoredanonymousmin4uint32sf3_midi_pause_word/voidsideeffectAPI NOToriginalreturn/status/prototype.No originalSDKglobalname/type/owner/allocation/units/capacity/ABI/dataemitclaim. Whole2functionmodule28/all7nativeC BEFOREC fullStop296+pair28context324unique/8GPfields/5realJAL+closedJ88to156/canonicalvoice28/boot/BOTHMAPsSHAs. Genericpair28NOTidentity; other4JALreferencefieldsONLY/notcalleeC/identity. No partialmodule/ELFcredit/all266oldC/APIs preserved. Parent296/voice28/othercallees/boot/data/alignment0extraC."
+    },
+    {
+      "name": "snd_UnpauseAllMIDIStreams",
+      "address": "0x80100B20",
+      "size": 12,
+      "source_path": "src/recovered/sound_midi_pause.c",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "sf3_midi_pause_word": "0x80122190"
+      },
+      "target_sha256": "cc7764b30728ed17247ac9db235a928f1104388445dcf7b3b239911847e797df",
+      "source_project": "sf3_reconstruction_from_sf2_map",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "sf3_midi_pause_word": "0x80124324"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "sf3_midi_pause_word": "0x801222B8"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "sf3_midi_pause_word": "0x80122CA0"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "sf3_midi_pause_word": "0x80120AF8"
+        }
+      },
+      "prototype_c_verified": true,
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "sf3_august_address": "0x8010297C",
+      "sf3_august_sha256": "6cadedac93f47e49eba37bcf329e48297073ad5164ecd590eadf22f939516394",
+      "sf3_october_address": "0x80100D44",
+      "sf3_october_sha256": "0cc1dda052f3f038f338a8b5fee17f963d3493b572a55dc11ead7615a74a97ef",
+      "sf3_demo_ntsc_address": "0x80101564",
+      "sf3_demo_ntsc_sha256": "383172728871d00980fa7fa25ea7f27f3e4f3a74a54011c370b50d4c759c60c1",
+      "sf3_demo_pal_s_address": "0x800FF960",
+      "sf3_demo_pal_s_sha256": "cc7764b30728ed17247ac9db235a928f1104388445dcf7b3b239911847e797df",
+      "sf2_prototype_address": "0x800F70C8",
+      "sf2_prototype_size": 12,
+      "sf2_prototype_sha256": "ffeb95132d293ccb2ff53afdd679b714327ea8ee6bcb3c5926f6a4c4cc1c9870",
+      "sf2_january_prototype_address": "0x800FB700",
+      "sf2_january_prototype_size": 12,
+      "sf2_january_prototype_sha256": "7030c601a1b156dd67389eb8c863007c3eca97ccc1a5004d2b6376421666e1dc",
+      "source_provenance": "OWNnativecompletepause16/unpause12 module28 reconstruction/NOpeerC/headerbodyimport. BeforeC all266names+actualintervalsexcluded/priorholdschecked/fullStopMIDI296+pair28 context324independentlyuniqueALL5actual+BOTHtrueoriginals. Generic28setterpair REPEATEDnotidentity; fullcontext andBOTHMAP296-16-12/EXE-MAPSHAs fixentry. Only8realGPfields/5genuineJALfields/closedJ88to156 vary; allotherwords/numericconstants/relativebranches/delaysfixed. RealbootentryGP+124LUI/+128ADDIU+onlypriorclosedBSS28to16/R95GPbindings fresh.ActualJAL172 targetsindependentlyfreshcanonicalGetVoiceStatusPtr28/fullactualhashandoriginals verified. FourOTHERJALaddressfields REFERENCEONLY/notindependentlycertifiedcalleeC/identity; no heldSDKLock48/Unlock80Cread/retry.ParentSW60/80/252+Pause300/Unpause312 individuallyco-bindsameanonymousmin4mutableword actual80122190/disc480118744/Jan8011D2EC. Authoredsf3_midi_pause_word isFULLuint32wordview NOToriginalSDKglobalname/type/owner/contents/allocation/units/status/capacity/ABI/dataemitclaim. StoreFULLconstant1andFULL0 only/authoredvoidsideeffectAPIs NOToriginalreturnvalues/prototypes/booleanfieldtype. Completepair28 only/pause16JR8NOP12/unpause12JR4NOP8/all7instructions/noalignment. Parent296/canonicalvoice28/othercallees/boot/data0extraC. FIRSTproperOWNprivatewholePAIR28 ALL7 EXACT10.06006229997729s; identicalFIRSTpublicwholePAIR28 ALL7 EXACT6.935214599972824s/defaultCDK-G8/EXISTINGnativeSDA/dont-force-G0/real_gp/no newtypes/profiles/flags/qualifiers/volatile/barriers/constraints/asm/ABIforcing/matcherchanges. Entire2functionmodule compiled/notpartialELF-fragments/no canonicalCduplicated/countonce/all266oldrows/C/APIs unchanged.Privatebank128/MIDIinsert76/scale104/twoVector324/peerprivateSDK/math/scalar/frame/GPUdrafts untouched/notread/retried. SF1voice80zeroall7 andmixed59bodyNOTread;ownXA32previouslycanonical/no extraC.",
+      "entry_evidence": {
+        "OWNcomplete_two_function_module28_native_reconstruction": true,
+        "no_peer_C_body_import_or_private_hold_retry": true,
+        "generic_pair28_repeated_NOT_identity_full324_unique_ALL7": true,
+        "references": {
+          "retail": {
+            "whole_StopMIDI296_plus_pause16_unpause12_context324_unique_ALL7": true,
+            "context_address": "0x801009E8",
+            "context_sha256": "5ec98e4c91820e87cc3990ed70701bef40d9e628380942cabb1a7ddbce18266a",
+            "generic_pause_unpause28_repeated_pair_NOT_identity": true,
+            "eight_actual_GP_fields_five_real_JALs_closed_J88_to156_only_vary": true,
+            "all_other_words_numeric_constants_relative_branches_delays_fixed": true,
+            "genuine_JAL172_points_to_fresh_canonical_GetVoiceStatusPtr28": true,
+            "canonical_voice28_address": "0x80100318",
+            "canonical_voice28_sha256": "20f42414fb704cfe8a28601ce61337170d5b654c207d8c9b9070c0356c221d06",
+            "four_OTHER_JAL_address_fields_REFERENCEONLY_NOT_independent_callee_C_or_identity": true,
+            "other_JALs": [
+              {
+                "offset": 156,
+                "target": "0x800FFBBC"
+              },
+              {
+                "offset": 216,
+                "target": "0x801001C4"
+              },
+              {
+                "offset": 240,
+                "target": "0x800FFBEC"
+              },
+              {
+                "offset": 264,
+                "target": "0x80100B2C"
+              }
+            ],
+            "real_boot_GP_plus124128_prior_closed_BSS28to16_verified": true,
+            "boot136_sha256": "46f444229714b3962edd0c38d53f22f8c5c31187829ed351d7f32c66182133e3",
+            "five_SW_parent60_80_252_pause300_unpause312_cobind_mutable_min4_word": true,
+            "authored_anonymous_fullword_alias": "0x80122190",
+            "anonymous_word_no_original_SDK_name_type_owner_contents_allocation_units_or_ABI": true,
+            "pause_stores_full32_constant1_unpause_full32_zero_no_data_emit": true,
+            "authored_void_store_APIs_NOT_original_return_status_or_prototype_claim": true,
+            "pause16_JR8_NOP12_unpause12_JR4_NOP8_no_alignment_or_extra_C": true,
+            "parent296_voice28_othercallee_boot_data_NO_extra_C": true,
+            "private_held_Lock48_Unlock80_bank128_insert76_scale104_vector324_C_NOT_read_or_retried": true
+          },
+          "august": {
+            "whole_StopMIDI296_plus_pause16_unpause12_context324_unique_ALL7": true,
+            "context_address": "0x80102844",
+            "context_sha256": "f4c97698669cef292bc460580beb3a7c01a73dc6b658c498544d62ac2134412f",
+            "generic_pause_unpause28_repeated_pair_NOT_identity": true,
+            "eight_actual_GP_fields_five_real_JALs_closed_J88_to156_only_vary": true,
+            "all_other_words_numeric_constants_relative_branches_delays_fixed": true,
+            "genuine_JAL172_points_to_fresh_canonical_GetVoiceStatusPtr28": true,
+            "canonical_voice28_address": "0x80102174",
+            "canonical_voice28_sha256": "4d1a720f0beefa86efa90bcdcc17b918c7725f0cb7790f6e3a1e0a9f9c029c59",
+            "four_OTHER_JAL_address_fields_REFERENCEONLY_NOT_independent_callee_C_or_identity": true,
+            "other_JALs": [
+              {
+                "offset": 156,
+                "target": "0x80101A18"
+              },
+              {
+                "offset": 216,
+                "target": "0x80102020"
+              },
+              {
+                "offset": 240,
+                "target": "0x80101A48"
+              },
+              {
+                "offset": 264,
+                "target": "0x80102988"
+              }
+            ],
+            "real_boot_GP_plus124128_prior_closed_BSS28to16_verified": true,
+            "boot136_sha256": "8bc11c0bce6d02b5cba9fbd498d561ced30e98d8b1039fc439fed31142cf81fa",
+            "five_SW_parent60_80_252_pause300_unpause312_cobind_mutable_min4_word": true,
+            "authored_anonymous_fullword_alias": "0x80124324",
+            "anonymous_word_no_original_SDK_name_type_owner_contents_allocation_units_or_ABI": true,
+            "pause_stores_full32_constant1_unpause_full32_zero_no_data_emit": true,
+            "authored_void_store_APIs_NOT_original_return_status_or_prototype_claim": true,
+            "pause16_JR8_NOP12_unpause12_JR4_NOP8_no_alignment_or_extra_C": true,
+            "parent296_voice28_othercallee_boot_data_NO_extra_C": true,
+            "private_held_Lock48_Unlock80_bank128_insert76_scale104_vector324_C_NOT_read_or_retried": true
+          },
+          "october": {
+            "whole_StopMIDI296_plus_pause16_unpause12_context324_unique_ALL7": true,
+            "context_address": "0x80100C0C",
+            "context_sha256": "34327b0d36bfaf8be75bf840ba1dc109b26f5c0c7e0c20a764a76af10a74fe05",
+            "generic_pause_unpause28_repeated_pair_NOT_identity": true,
+            "eight_actual_GP_fields_five_real_JALs_closed_J88_to156_only_vary": true,
+            "all_other_words_numeric_constants_relative_branches_delays_fixed": true,
+            "genuine_JAL172_points_to_fresh_canonical_GetVoiceStatusPtr28": true,
+            "canonical_voice28_address": "0x8010053C",
+            "canonical_voice28_sha256": "c170a9b600cfb57d83e3ecf3edcc32e188d7965a3e00174724354f8d9d6adfc4",
+            "four_OTHER_JAL_address_fields_REFERENCEONLY_NOT_independent_callee_C_or_identity": true,
+            "other_JALs": [
+              {
+                "offset": 156,
+                "target": "0x800FFDE0"
+              },
+              {
+                "offset": 216,
+                "target": "0x801003E8"
+              },
+              {
+                "offset": 240,
+                "target": "0x800FFE10"
+              },
+              {
+                "offset": 264,
+                "target": "0x80100D50"
+              }
+            ],
+            "real_boot_GP_plus124128_prior_closed_BSS28to16_verified": true,
+            "boot136_sha256": "0ddd7e5ab17607f7ffefe762da8de83f907f05dde1897529e1e7841764d096a7",
+            "five_SW_parent60_80_252_pause300_unpause312_cobind_mutable_min4_word": true,
+            "authored_anonymous_fullword_alias": "0x801222B8",
+            "anonymous_word_no_original_SDK_name_type_owner_contents_allocation_units_or_ABI": true,
+            "pause_stores_full32_constant1_unpause_full32_zero_no_data_emit": true,
+            "authored_void_store_APIs_NOT_original_return_status_or_prototype_claim": true,
+            "pause16_JR8_NOP12_unpause12_JR4_NOP8_no_alignment_or_extra_C": true,
+            "parent296_voice28_othercallee_boot_data_NO_extra_C": true,
+            "private_held_Lock48_Unlock80_bank128_insert76_scale104_vector324_C_NOT_read_or_retried": true
+          },
+          "demo_ntsc": {
+            "whole_StopMIDI296_plus_pause16_unpause12_context324_unique_ALL7": true,
+            "context_address": "0x8010142C",
+            "context_sha256": "05e77027a8baebc7f0d53f9d1a1efa75e464fb3bde15b601c493dea061b1d0a1",
+            "generic_pause_unpause28_repeated_pair_NOT_identity": true,
+            "eight_actual_GP_fields_five_real_JALs_closed_J88_to156_only_vary": true,
+            "all_other_words_numeric_constants_relative_branches_delays_fixed": true,
+            "genuine_JAL172_points_to_fresh_canonical_GetVoiceStatusPtr28": true,
+            "canonical_voice28_address": "0x80100D5C",
+            "canonical_voice28_sha256": "c6d852f2fd8633f7f9d9cd327a3704a5ccaeb4a056023019b71e6fe01e175ef1",
+            "four_OTHER_JAL_address_fields_REFERENCEONLY_NOT_independent_callee_C_or_identity": true,
+            "other_JALs": [
+              {
+                "offset": 156,
+                "target": "0x80100600"
+              },
+              {
+                "offset": 216,
+                "target": "0x80100C08"
+              },
+              {
+                "offset": 240,
+                "target": "0x80100630"
+              },
+              {
+                "offset": 264,
+                "target": "0x80101570"
+              }
+            ],
+            "real_boot_GP_plus124128_prior_closed_BSS28to16_verified": true,
+            "boot136_sha256": "97c9e5968228c456e76a2552c5dd118e6754f9f476b0bce6f61bae03bfade0bd",
+            "five_SW_parent60_80_252_pause300_unpause312_cobind_mutable_min4_word": true,
+            "authored_anonymous_fullword_alias": "0x80122CA0",
+            "anonymous_word_no_original_SDK_name_type_owner_contents_allocation_units_or_ABI": true,
+            "pause_stores_full32_constant1_unpause_full32_zero_no_data_emit": true,
+            "authored_void_store_APIs_NOT_original_return_status_or_prototype_claim": true,
+            "pause16_JR8_NOP12_unpause12_JR4_NOP8_no_alignment_or_extra_C": true,
+            "parent296_voice28_othercallee_boot_data_NO_extra_C": true,
+            "private_held_Lock48_Unlock80_bank128_insert76_scale104_vector324_C_NOT_read_or_retried": true
+          },
+          "demo_pal_s": {
+            "whole_StopMIDI296_plus_pause16_unpause12_context324_unique_ALL7": true,
+            "context_address": "0x800FF828",
+            "context_sha256": "09ea0e7e12712979fd457f0cf0e0d8b7d90a455deca87ba534a145187565ae6b",
+            "generic_pause_unpause28_repeated_pair_NOT_identity": true,
+            "eight_actual_GP_fields_five_real_JALs_closed_J88_to156_only_vary": true,
+            "all_other_words_numeric_constants_relative_branches_delays_fixed": true,
+            "genuine_JAL172_points_to_fresh_canonical_GetVoiceStatusPtr28": true,
+            "canonical_voice28_address": "0x800FF158",
+            "canonical_voice28_sha256": "c6b00f3ae4f66a767dbab766f4751156083817ab8b9f22625dfaf55924d5a597",
+            "four_OTHER_JAL_address_fields_REFERENCEONLY_NOT_independent_callee_C_or_identity": true,
+            "other_JALs": [
+              {
+                "offset": 156,
+                "target": "0x800FE9FC"
+              },
+              {
+                "offset": 216,
+                "target": "0x800FF004"
+              },
+              {
+                "offset": 240,
+                "target": "0x800FEA2C"
+              },
+              {
+                "offset": 264,
+                "target": "0x800FF96C"
+              }
+            ],
+            "real_boot_GP_plus124128_prior_closed_BSS28to16_verified": true,
+            "boot136_sha256": "4e33ad439aff1a1aaf94a5a178bc072850ec024942c38506eab9e9c9ffbf3433",
+            "five_SW_parent60_80_252_pause300_unpause312_cobind_mutable_min4_word": true,
+            "authored_anonymous_fullword_alias": "0x80120AF8",
+            "anonymous_word_no_original_SDK_name_type_owner_contents_allocation_units_or_ABI": true,
+            "pause_stores_full32_constant1_unpause_full32_zero_no_data_emit": true,
+            "authored_void_store_APIs_NOT_original_return_status_or_prototype_claim": true,
+            "pause16_JR8_NOP12_unpause12_JR4_NOP8_no_alignment_or_extra_C": true,
+            "parent296_voice28_othercallee_boot_data_NO_extra_C": true,
+            "private_held_Lock48_Unlock80_bank128_insert76_scale104_vector324_C_NOT_read_or_retried": true
+          }
+        },
+        "both_true_original_MAP296_16_12_and_EXE_MAP_SHAs_verified": true,
+        "canonical_voice28_real_JAL172_full_bytes_fresh": true,
+        "other_four_JAL_fields_reference_only_not_callee_C_or_identity": true,
+        "real_boot_GP_and_closed_BSS28to16_freshly_rechecked": true,
+        "five_SW_roles_cobind_authored_anonymous_mutable_min4_word": true,
+        "full32_one_and_zero_stores_only_no_data_emission": true,
+        "authored_void_store_APIs_not_original_returns_types_status_or_ABI": true,
+        "all266_prior_names_and_intervals_excluded_before_compiler": true,
+        "whole_pair28_no_alignment_parent_callee_boot_data_credit": true,
+        "existing_native_SDA_profile_no_new_types_flags_or_forcing": true
+      },
+      "behavior_notes": "StoreFULLconstant0 tosameauthoredanonymousmin4uint32sf3_midi_pause_word/voidsideeffectAPI NOToriginalreturn/status/prototype.No originalSDKglobalname/type/owner/allocation/units/capacity/ABI/dataemitclaim. Whole2functionmodule28/all7nativeC BEFOREC fullStop296+pair28context324unique/8GPfields/5realJAL+closedJ88to156/canonicalvoice28/boot/BOTHMAPsSHAs. Genericpair28NOTidentity; other4JALreferencefieldsONLY/notcalleeC/identity. No partialmodule/ELFcredit/all266oldC/APIs preserved. Parent296/voice28/othercallees/boot/data/alignment0extraC."
+    },
+    {
       "name": "SysSoundIsXAPlaying",
       "address": "0x80090028",
       "size": 32,
