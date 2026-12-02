@@ -77,6 +77,20 @@ and `0x80116E3C`. Authored natural C using the pinned PSX compiler matches
 all 68 bytes. The `MenuFunction_04014` label is provisional for SF3. The
 manifest now verifies **12 MENU functions / 688 exact C bytes**.
 
+Three further SF2 working decomp routines have complete retail MENU bodies:
+
+| Provisional label | MENU offset | Exact C bytes | Retail adaptation |
+| --- | ---: | ---: | --- |
+| `MenuFunction_030C8` | `0x346C` | 80 | heap word, slot offset, loop callee |
+| `MenuFunction_014D4` | `0x1730` | 92 | six calls and menu ID word |
+| `MenuFunction_01F44` | `0x2168` | 96 | state word and loop callee |
+
+Their full fixed instruction sequences preserve the SF2 routines. Each target
+has its own pinned retail hash and exact natural C rebuild. The 96-byte
+`MenuFunction_01F44` body also occurs byte-identically in retail MENU2 at
+`0x20D0`, tracked as a separate physical unit. The MENU manifest now verifies
+**15 functions / 956 exact C bytes**.
+
 ```powershell
 python tools/match_menu_pending.py --verify --analysis-root D:\Claude\SF3\analysis
 ```

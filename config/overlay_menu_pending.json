@@ -228,6 +228,66 @@
       "source_provenance": "Independently located complete 68-byte SF3 retail MENU loop at 0x4368; unique among six retail overlays. Fixed instructions match the SF2 nine-entry byte/word comparison routine; only table addresses differ. Authored natural C with minimum external types; label provisional for SF3, no runtime load-address claim.",
       "report_unit": "MENU_MenuFunction_04014_4368",
       "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "MenuFunction_030C8",
+      "scope": "menu_overlay",
+      "address": "0x80146000",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256; SF2 offset label is provisional for SF3",
+      "size": 80,
+      "target_sha256": "3f692736e0290f0c5aec333be105c504d1c661beb147f27e7a101ad29c4b79e3",
+      "target_file": "BIN/MENU.OVL",
+      "target_file_offset": "0x346C",
+      "target_file_sha256": "59c51285dd19a05aa4c69b41f9f7bceb6c90128726be2dac40437fdb2b4c8f97",
+      "source_path": "src/recovered/menu_peer_30c8.c",
+      "linker_symbols": {
+        "menuHeap_30C8": "0x80117688",
+        "MenuCallee_30C8": "0x80148604"
+      },
+      "source_provenance": "Independent complete SF3 retail MENU native body at +0x346C, compared against SF2 working decomp C with all fixed instructions retained and genuine address/call fields decoded from retail. Original SF3 symbol spelling unproven; minimum external C views, nominal link anchor only.",
+      "report_unit": "MENU_MenuFunction_030C8_346C"
+    },
+    {
+      "name": "MenuFunction_014D4",
+      "scope": "menu_overlay",
+      "address": "0x80146000",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256; SF2 offset label is provisional for SF3",
+      "size": 92,
+      "target_sha256": "af2e6321d6069abd4275ca57221a91042ee95e18d721ef849ea21e29849fd083",
+      "target_file": "BIN/MENU.OVL",
+      "target_file_offset": "0x1730",
+      "target_file_sha256": "59c51285dd19a05aa4c69b41f9f7bceb6c90128726be2dac40437fdb2b4c8f97",
+      "source_path": "src/recovered/menu_peer_14d4.c",
+      "linker_symbols": {
+        "MenuCallee_14D4_A": "0x800AFACC",
+        "MenuCallee_14D4_B": "0x8014EBEC",
+        "MenuCallee_14D4_C": "0x80062D10",
+        "MenuCallee_14D4_D": "0x8002D364",
+        "MenuCallee_14D4_E": "0x800907A4",
+        "MenuCallee_14D4_F": "0x8002ACBC",
+        "menuId_14D4": "0x8012E2C4"
+      },
+      "source_provenance": "Independent complete SF3 retail MENU native body at +0x1730, compared against SF2 working decomp C with all fixed instructions retained and genuine address/call fields decoded from retail. Original SF3 symbol spelling unproven; minimum external C views, nominal link anchor only.",
+      "report_unit": "MENU_MenuFunction_014D4_1730",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "MenuFunction_01F44",
+      "scope": "menu_overlay",
+      "address": "0x80146000",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256; SF2 offset label is provisional for SF3",
+      "size": 96,
+      "target_sha256": "d37031753a29921bbcaa9379473e82557f3ba9ba77937d754a2b45fda2bf85d2",
+      "target_file": "BIN/MENU.OVL",
+      "target_file_offset": "0x2168",
+      "target_file_sha256": "59c51285dd19a05aa4c69b41f9f7bceb6c90128726be2dac40437fdb2b4c8f97",
+      "source_path": "src/recovered/menu_peer_1f44.c",
+      "linker_symbols": {
+        "menuState_1F44": "0x8012D79C",
+        "MenuCallee_1F44": "0x80065C34"
+      },
+      "source_provenance": "Independent complete SF3 retail MENU native body at +0x2168, compared against SF2 working decomp C with all fixed instructions retained and genuine address/call fields decoded from retail. Original SF3 symbol spelling unproven; minimum external C views, nominal link anchor only.",
+      "report_unit": "MENU_MenuFunction_01F44_2168"
     }
   ]
 }
