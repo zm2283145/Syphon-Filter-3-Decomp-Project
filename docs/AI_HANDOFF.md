@@ -9,8 +9,14 @@ The original checkout at `D:\Claude\SF3` has separate unfinished user work.
 Do not overwrite or import it without reviewing its state.
 
 **Resumed at the user's request.** This source snapshot adds independently
-reconstructed core `npcSetupHooks`72 after native qualification and unchanged
-first private/public matches in all eight inputs. The prior JUNGLE3
+reconstructed core `npcCrouchRelease`140 after native qualification and unchanged
+first private/public matches in all five SF3 inputs plus SF2 January and retail.
+Disc4's strict140 search has zero hits, not a semantic-absence or C claim.
+The prior `npcSetupHooks`72 was published at
+`7a11683aebe4ef800ce6e47d60ebdd3ef5793c97`; its original push CI46968020367
+completed successfully with all40 REST steps, independent immutable logs and
+an actual report artifact whose entire bytes equal the published/local report.
+The prior JUNGLE3
 gated-vector148 was published at `e8e0b3a01305ae6398ea8cbb4740cc822d646be3`;
 its exact push CI46957348815 finished successfully, with all40 final direct
 REST steps and immutable29-matcher/23-guard log proof. The actual report
@@ -46,11 +52,11 @@ pickup note or private stash is not evidence of publication.
   Its SHA-256 is pinned in `config/bytematch.json`. Retail disc image:
   `D:\Claude\SF3\local\retail\Syphon Filter 3 (USA).bin`, pinned in
   `config/level_overlay_scope.json`. Neither binary is committed.
-- `config/shared_functions.json` has **330 exact C functions / 30,980 bytes**.
-  **329 / 30,928 bytes** lie in the main executable's ByteMatch code scope;
+- `config/shared_functions.json` has **331 exact C functions / 31,120 bytes**.
+  **330 / 31,068 bytes** lie in the main executable's ByteMatch code scope;
   one 52-byte shared function lies in an overlay.
 - The six standalone retail overlays have **164 exact C placements / 14,496
-  bytes**. Five FOG functions add288 bytes. The tracker has **498 exact physical placements / 45,712 bytes**
+  bytes**. Five FOG functions add288 bytes. The tracker has **499 exact physical placements / 45,852 bytes**
   overall. Its full code denominator is **1,255,808 bytes**; data scope is
   **20,664 target-only bytes**.
 - Six standalone overlay categories and four FOG level-overlay categories
@@ -339,7 +345,7 @@ same source in the other seven inputs; the public source is unchanged and
 also checked in all eight. No variants/new types/qualifiers/barriers/new
 flags/PSX/profile/tool forcing. All440 old complete canonical ELF modules,
 all329 old shared rows/C/APIs, five FOG rows and all tools/tests/scopes are
-retained; the new core module makes441. The authored total is454. Ignored
+retained; the new core module makes441. That round's authored total was454. Ignored
 `local/analysis/npc-hooks-*` holds native/private/public/baseline/finish/
 publication evidence and the exact canonical inventory.
 
@@ -355,6 +361,35 @@ The separate AFRICA2 helper116/112 is likewise held, as are installer56/52
 and Reset72/56. Their ignored `fog-jungle3-object-*`, `fog-africa2-chain-*`
 and `fog-africa2-vector-*` receipts preserve first-attempt evidence; none
 receives new C, data, callee or copy credit.
+
+## Native core NPC crouch release
+
+`npcCrouchRelease`140 at `0x80089DE8` is a distinct own reconstruction,
+not the held236 caller or a peer import. Before C, full original EXE/MAP/boot
+pins, strict whole140 with only genuine JAL64/internal J72->root100 masks,
+unique closed35-word CFG roots and unique complete212 callees passed in all
+five SF3 inputs plus January and SF2 retail. January's original map names
+`npcCrouchRelease`140 and `CASRequestAction`212. Disc4 has zero strict140
+hits and no map name; its excluded counterpart is not broadened or compiled,
+and semantic absence or a different unqualified counterpart is not inferred.
+The1575JSON audit found one prior native-only reference and no C/nonmatch.
+
+The root follows input-address28/min32/natural4 to state/min23/natural4.
+If stateword0 bit `0x80` is set, it calls native212(signedLHinput2,12) only
+when stateword4 bit `0x200` is clear; otherwise it sets bit `0x200`.
+It then writes byte22=255 and clears bit `0x100` in a fresh stateword4 read.
+These are minimum views, not original layout/type/capacity/owner/null-safety,
+return/formal ABI or runtime guarantees. It allocates no source data.
+
+First ordinary private retail140 matched in1.016241332s and the identical
+source matched the other six eligible inputs; unchanged public C also
+matches all seven. No source/type/qualifier/barrier/PSX/flag/profile/tool
+variants or forcing. All441 prior complete canonical ELF modules, all330
+old shared rows/C/APIs, all FOG/standalone scopes and every tool/test are
+retained; the new module makes442. Current authored C total is455.
+Ignored `local/analysis/npc-crouch-*` holds native/strict-absence/private/
+public/baseline/finish/publication proof and the canonical inventory.
+Native212, JUNGLE3 caller236/232, data and copies get no new credit.
 
 ## Reproduce this tracker
 

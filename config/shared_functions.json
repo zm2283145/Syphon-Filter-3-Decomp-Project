@@ -52,6 +52,64 @@
   },
   "functions": [
     {
+      "name": "npcCrouchRelease",
+      "source_path": "src/recovered/npc_crouch_release.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80089DE8",
+      "size": 140,
+      "target_sha256": "66306d53235f6e93af17696204d45ccb40ee620a4fb2475515fc7b634117fbf2",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": { "sf3_npc_crouch_request_action": "0x80043DC4" },
+      "sf2_january_prototype_address": "0x80086168",
+      "sf2_january_prototype_size": 140,
+      "sf2_january_prototype_sha256": "e014a81ca3f285f997b1383059d409b0072060babf689fba7bc32b2760cccf74",
+      "sf2_retail_address": "0x80087758",
+      "sf2_retail_size": 140,
+      "sf2_retail_sha256": "e1e591ee7acdc273e0fcbf47460a6b18f1848b5e75d31d785ef52a1e73ced4f1",
+      "sf3_august_address": "0x8008B2AC",
+      "sf3_august_sha256": "403aafb8bcd58ecc49b6c2cb91d9bc60ee04b84bc3b7f00c532719a319f072f3",
+      "sf3_october_address": "0x80089ED0",
+      "sf3_october_sha256": "d17da91c00f6c5c231c769de07c71713998c3ef7ebf0ae344f38a20af0c3d3f4",
+      "sf3_demo_ntsc_address": "0x8008A80C",
+      "sf3_demo_ntsc_sha256": "7743ac98b4603eb615466164adca178db839f05cab74061537e39e3d666ca787",
+      "sf3_demo_pal_s_address": "0x800894FC",
+      "sf3_demo_pal_s_sha256": "8b3f54903c0a01ff8fba98b6969864a2ad63dce6b2b1d49479e9efb238d2b45c",
+      "regional_linker_symbols": {
+        "august": { "sf3_npc_crouch_request_action": "0x80044D28" },
+        "october": { "sf3_npc_crouch_request_action": "0x80043E94" },
+        "demo_ntsc": { "sf3_npc_crouch_request_action": "0x80044630" },
+        "demo_pal_s": { "sf3_npc_crouch_request_action": "0x80043850" }
+      },
+      "sf2_linker_symbols": {
+        "sf2_january_prototype": { "sf3_npc_crouch_request_action": "0x800427E0" },
+        "sf2_retail": { "sf3_npc_crouch_request_action": "0x80042CF4" }
+      },
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "sf2_retail_whole_source_c_verified": true,
+      "entry_evidence": {
+        "unique_complete140_all_five_SF3_plus_January_and_SF2retail_before_C": true,
+        "January_MAP_root_and_callee": ["npcCrouchRelease/140", "CASRequestAction/212"],
+        "all35_root_words_reachable_with_closed_CFG": true,
+        "genuine_JAL64_and_internal_J72_to_root100": true,
+        "whole212_callee_unique_closed_CFG_in_all_seven_inputs": true,
+        "retail212_hash": "9284fc5057a6bc2924e9c335fd2f8018aeeb512b3f0fe17b6edafb57ca6af636",
+        "retained_native_only_JUNGLE3_whole236_caller_offset": 128,
+        "recursive_pre_C_json_audit_count": 1575,
+        "one_prior_native_only_reference_and_zero_C_or_nonmatch_conflicts": true,
+        "disc4_strict140_hits": 0,
+        "disc4_MAP_name_absent_not_semantic_absence_or_C_credit": true,
+        "all330_prior_rows_and_all441_prior_complete_ELFs_retained": true
+      },
+      "regional_relocation": {
+        "kind": "MIPS_J26",
+        "instruction_offsets": ["0x40", "0x48"],
+        "internal_jump_target_offset": "0x64"
+      },
+      "behavior_notes": "Input guestaddress28/min32natural4 gives state/min23natural4. If stateword0 bit0x80 is set, request212(signedLHinput2,12) only if stateword4 bit0x200 is clear; otherwise set stateword4 bit0x200. Then byte22=255 and fresh stateword4 clears bit0x100. Minimum views only, no original type/layout/capacity/owner/null-safety/return/formalABI/runtime claim. No source global/data allocation or nested212/overlay/copy credit.",
+      "source_provenance": "Own reconstruction after full native qualification, not peer C import or JUNGLE3 held236 retry. Full8EXEs/boot+originalMAP hashes, strict140 uniqueness in all5SF3/January/SF2retail, only true JAL64/internalJ72 masks, wholeunique closedCFG callees212, current330ranges and recursive1575JSON audit precede C. Disc4 has zero strict140 hits and no MAP label; no scalar/register/mask broadening, different-counterpart or semantic-absence assertion, C attempt or source-credit claim there. FIRST ordinary private retail1.016241332s plus identical other6 and unchanged first public C each whole140 exact/CDK/default-G0/noGP. No variants/newtypes/qualifiers/barriers/newflags/PSX/profile/tool forcing. Existing NPC72/330rows/C/APIs/tools/scopes unchanged; only new retail main140 receives credit."
+    },
+    {
       "name": "npcSetupHooks",
       "source_path": "src/recovered/npc_setup_hooks.c",
       "source_project": "sf3_reconstruction",
