@@ -390,6 +390,23 @@ map addresses, placements, and external symbols. Verify with:
 python tools/match_retail_overlays_round21.py --analysis-root analysis --sf2-dec-bin ../../SF2/analysis/disc4/extracted/BIN --sf2-dec-map ../../SF2/analysis/disc4/extracted/SYPHON.MAP
 ```
 
+Two more complete retail `INIT.OVL` functions add 284 exact C bytes:
+`EGSLensFlareInitSystem` at `0xE9EC` (116 bytes) and
+`SpriteSetupInterface` at `0xD904` (168 bytes). Both adapt public MIT-licensed
+SF2 recovered C and share complete SF2 retail instruction layouts. The SF2
+December 1999 MAP confirms their names and boundaries. SF3's sprite routine
+iterates `0x53` entries, compared with SF2's `0x43`; the three intra-INIT
+calls also resolve consistently to `SpriteInitTextureRam`, `SpriteCreateMap`,
+and `InterfaceHealthMeterTexture` under the inferred INIT link base. The
+pinned PSX GCC rebuilds both bodies exactly in all five supplied SF3 builds.
+Only retail receives ByteMatch credit. `config/overlay_retail_round22.json`
+pins each file hash, body hash, placement, and external symbol address.
+Verify with:
+
+```sh
+python tools/match_retail_overlays_round22.py --analysis-root analysis --sf2-retail-bin ../../SF2/analysis/disc1/extracted/BIN --sf2-dec-map ../../SF2/analysis/disc4/extracted/SYPHON.MAP
+```
+
 Verify against a locally supplied retail extraction:
 
 ```sh

@@ -1,0 +1,237 @@
+{
+  "version": "SCUS_946.40_OVERLAY_ROUND22",
+  "scope": "Two complete SF2-derived SF3 retail INIT functions; non-retail builds are references only",
+  "compiler": "gcc-2.7.2-psx",
+  "compiler_flags": [
+    "-quiet",
+    "-O2",
+    "-G8",
+    "-mips1",
+    "-mcpu=3000",
+    "-msoft-float"
+  ],
+  "assembler_version": "2.77",
+  "source_provenance": "Adapted from MIT-licensed SF2 recovered overlay_init_round33.c and overlay_init_round68.c (2026 Timur Gagiev); the latter uses SF3 loop bound 0x53 rather than SF2 0x43.",
+  "sf2_retail_init_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+  "functions": [
+    {
+      "name": "EGSLensFlareInitSystem",
+      "size": 116,
+      "source_path": "src/recovered/egs_lens_flare_init_system_overlay.c",
+      "sf2_dec_map_address": "0x801691E0",
+      "sf2_retail_file_offset": "0xe770",
+      "sf2_retail_body_sha256": "5db7610dea076ae1c0de4d74b58a86d679c03a02e3f514a44d952af74cd6bfd2",
+      "symbol_sites": {
+        "Sf3LensFlareSourcesRole": [
+          "addr",
+          36,
+          40
+        ],
+        "Sf3LensFlareResultsRole": [
+          "addr",
+          24,
+          28
+        ],
+        "Sf3LensFlareCreateRole": [
+          "jal",
+          60
+        ]
+      }
+    },
+    {
+      "name": "SpriteSetupInterface",
+      "size": 168,
+      "source_path": "src/recovered/sprite_setup_interface_overlay.c",
+      "sf2_dec_map_address": "0x80168100",
+      "sf2_retail_file_offset": "0xd688",
+      "sf2_retail_body_sha256": "f8b8638ddab4b55b163c4d3874e1d7a43cf4f6b83b8eddcf11534ac839c8f8c5",
+      "symbol_sites": {
+        "Sf3SpriteInterfaceTableRole": [
+          "addr",
+          24,
+          28
+        ],
+        "SpriteInitTextureRam": [
+          "jal",
+          48
+        ],
+        "Sf3SpriteSetupCheckRole": [
+          "jal",
+          72
+        ],
+        "SpriteCreateMap": [
+          "jal",
+          92
+        ],
+        "InterfaceHealthMeterTexture": [
+          "jal",
+          108
+        ]
+      }
+    }
+  ],
+  "profiles": [
+    {
+      "build": "retail",
+      "executable": "SCUS_946.40",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "placements": [
+        {
+          "name": "EGSLensFlareInitSystem",
+          "file_offset": "0xE9EC",
+          "body_sha256": "7ad700cb4a7b2f9cc19d2a2e3eec3de7f5f209d62ce3469b36c142c24bea6fa1",
+          "embedded_address": "0x801BD49C",
+          "linker_symbols": {
+            "Sf3LensFlareSourcesRole": "0x80119884",
+            "Sf3LensFlareResultsRole": "0x801411B0",
+            "Sf3LensFlareCreateRole": "0x80010654"
+          },
+          "report_unit": "INIT.OVL:EGSLensFlareInitSystem"
+        },
+        {
+          "name": "SpriteSetupInterface",
+          "file_offset": "0xD904",
+          "body_sha256": "3de594fb89a622410fb088760b041db557dc0f560a95fd9f08cbf2cb393fc19c",
+          "embedded_address": "0x801BC3B4",
+          "linker_symbols": {
+            "Sf3SpriteInterfaceTableRole": "0x8016EC30",
+            "SpriteInitTextureRam": "0x8016C164",
+            "Sf3SpriteSetupCheckRole": "0x80025F10",
+            "SpriteCreateMap": "0x8016C1C4",
+            "InterfaceHealthMeterTexture": "0x8016C0C4"
+          },
+          "report_unit": "INIT.OVL:SpriteSetupInterface"
+        }
+      ]
+    },
+    {
+      "build": "august",
+      "executable": "SCES_036.97",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "e63ba90fb863032ff3eaa6c76f49ff78149febb776284dee90281237c80e1eb2",
+      "placements": [
+        {
+          "name": "EGSLensFlareInitSystem",
+          "file_offset": "0xF324",
+          "body_sha256": "2f090687b7081ae560fcea6fc397660f4288fff28a567ad88c64a3e022b5bf2d",
+          "embedded_address": "0x801C09E4",
+          "linker_symbols": {
+            "Sf3LensFlareSourcesRole": "0x8011B9CC",
+            "Sf3LensFlareResultsRole": "0x80143354",
+            "Sf3LensFlareCreateRole": "0x80010654"
+          }
+        },
+        {
+          "name": "SpriteSetupInterface",
+          "file_offset": "0xE23C",
+          "body_sha256": "125eb99860d7df92548729bd2757fceb8e4aea016bb37d46b9501317eaf6945d",
+          "embedded_address": "0x801BF8FC",
+          "linker_symbols": {
+            "Sf3SpriteInterfaceTableRole": "0x80171840",
+            "SpriteInitTextureRam": "0x8016ED14",
+            "Sf3SpriteSetupCheckRole": "0x80026710",
+            "SpriteCreateMap": "0x8016ED74",
+            "InterfaceHealthMeterTexture": "0x8016EC74"
+          }
+        }
+      ]
+    },
+    {
+      "build": "october",
+      "executable": "SCES_036.97",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "3a5be7d6856166dbcc0929458db776c22b26c716eca21786f24e972b636c6487",
+      "placements": [
+        {
+          "name": "EGSLensFlareInitSystem",
+          "file_offset": "0xE9EC",
+          "body_sha256": "062472505e6e4e007d8c6f4749f817dbdde7e6e84353f92fd05407ba955787dc",
+          "embedded_address": "0x801BD5A4",
+          "linker_symbols": {
+            "Sf3LensFlareSourcesRole": "0x801199A4",
+            "Sf3LensFlareResultsRole": "0x801412D8",
+            "Sf3LensFlareCreateRole": "0x80010654"
+          }
+        },
+        {
+          "name": "SpriteSetupInterface",
+          "file_offset": "0xD904",
+          "body_sha256": "eeb509574e70083d0c9f2618f237ebbfc2aa8e925d46b694cc248ca2113547a1",
+          "embedded_address": "0x801BC4BC",
+          "linker_symbols": {
+            "Sf3SpriteInterfaceTableRole": "0x8016ED38",
+            "SpriteInitTextureRam": "0x8016C26C",
+            "Sf3SpriteSetupCheckRole": "0x80025FCC",
+            "SpriteCreateMap": "0x8016C2CC",
+            "InterfaceHealthMeterTexture": "0x8016C1CC"
+          }
+        }
+      ]
+    },
+    {
+      "build": "demo_ntsc",
+      "executable": "SCUS_946.61",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "3d759a1e50cc3ec2b2bb309515d14712e59aee57a3a55f6290fc3c9f21d8cfb2",
+      "placements": [
+        {
+          "name": "EGSLensFlareInitSystem",
+          "file_offset": "0xF324",
+          "body_sha256": "8f9c81d9ca048c381c2b5cd6de4a9f2e7046a888117f97298c9d7590f12ee20e",
+          "embedded_address": "0x801BB7F4",
+          "linker_symbols": {
+            "Sf3LensFlareSourcesRole": "0x8011A33C",
+            "Sf3LensFlareResultsRole": "0x80141C10",
+            "Sf3LensFlareCreateRole": "0x80010654"
+          }
+        },
+        {
+          "name": "SpriteSetupInterface",
+          "file_offset": "0xE23C",
+          "body_sha256": "bd30627b3b54b26112598e7b6d615645355a17fa5ba42bcb4c41498c2d9a5b60",
+          "embedded_address": "0x801BA70C",
+          "linker_symbols": {
+            "Sf3SpriteInterfaceTableRole": "0x8016C650",
+            "SpriteInitTextureRam": "0x80169B24",
+            "Sf3SpriteSetupCheckRole": "0x80025F98",
+            "SpriteCreateMap": "0x80169B84",
+            "InterfaceHealthMeterTexture": "0x80169A84"
+          }
+        }
+      ]
+    },
+    {
+      "build": "demo_pal_s",
+      "executable": "SCED_037.80",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "5c44416655dcb70afae70b8d56873367ea9c11565a72f73b147d2f41af74711a",
+      "placements": [
+        {
+          "name": "EGSLensFlareInitSystem",
+          "file_offset": "0xE9EC",
+          "body_sha256": "0c765a072c3dea809b5d08954ee83a2c3c380507970c1ae313bd7b06313c36c5",
+          "embedded_address": "0x801B86B8",
+          "linker_symbols": {
+            "Sf3LensFlareSourcesRole": "0x801181EC",
+            "Sf3LensFlareResultsRole": "0x8013FB18",
+            "Sf3LensFlareCreateRole": "0x80010654"
+          }
+        },
+        {
+          "name": "SpriteSetupInterface",
+          "file_offset": "0xD904",
+          "body_sha256": "bdef139416f5193f6b67a9db9d58bfac4f304df3ec40c971c12744cf18261ff3",
+          "embedded_address": "0x801B75D0",
+          "linker_symbols": {
+            "Sf3SpriteInterfaceTableRole": "0x80169B30",
+            "SpriteInitTextureRam": "0x80167064",
+            "Sf3SpriteSetupCheckRole": "0x80025930",
+            "SpriteCreateMap": "0x801670C4",
+            "InterfaceHealthMeterTexture": "0x80166FC4"
+          }
+        }
+      ]
+    }
+  ]
+}
