@@ -145,13 +145,25 @@ def verify(extracted: Path) -> None:
                 assert placements[0]["file_sha256"] == row["sha256"]
                 assert placements[0]["report_unit"] == credit["report_unit"]
             elif source_manifest in ("overlay_functions.json", "overlay_init_functions.json",
-                                     "overlay_menu_pending.json"):
+                                     "overlay_menu_pending.json", "overlay_title_peers.json",
+                                     "overlay_title2_peers.json", "overlay_menu2_peers.json"):
                 assert function.get("target_file", manifests[source_manifest].get("file")) == credit["file"]
                 assert number(function["target_file_offset"]) == start
                 assert function.get("target_file_sha256", row["sha256"]) == row["sha256"]
         else:
             print(f"{source_manifest}: source manifest absent in this worktree")
-        assert contents.count(contents[start:start + size]) == 1
+        body = contents[start:start + size]
+        actual = []
+        position = contents.find(body)
+        while position >= 0:
+            actual.append(position)
+            position = contents.find(body, position + 1)
+        expected = sorted(number(item["file_offset"])
+                          for item in code["credited_exact_c"]
+                          if item["file"] == credit["file"]
+                          and item["size"] == size
+                          and item["target_sha256"] == credit["target_sha256"])
+        assert actual == expected, (credit["file"], credit["name"], actual, expected)
         print(f"{credit['name']}: {size} exact bytes at {credit['file']}+{start:#x}")
 
 
