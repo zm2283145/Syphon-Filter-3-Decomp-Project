@@ -52,6 +52,8 @@ OVERLAY_BUILDS = {"shared_functions": BUILD,
 
 
 def overlay_build_root(item):
+    if item["manifest"] == "level_overlay_functions":
+        return ROOT / "local/build/level_overlays" / Path(item["file"]).stem
     if (item["manifest"] == "overlay_retail_round2"
             and item["file"] == "BIN/MENU2.OVL"
             and item["function"] == "iMenuSetupTextPointers"):

@@ -8,8 +8,10 @@ Use the Git CLI for GitHub work; push confirmed exact matches to `origin/main`.
 The original checkout at `D:\Claude\SF3` has separate unfinished user work.
 Do not overwrite or import it without reviewing its state.
 
-**Resumed at the user's request.** This source snapshot completes the preserved
-R189 wrappers. Its previous published parent is
+**Resumed at the user's request.** This source snapshot adds the first retail
+FOG8/32 matches after the preserved R189 wrappers were published at
+`657f589c16a9165aaffa4c951af1e6644b04ba40` with successful push CI46923204550.
+That wrapper batch's published parent is
 `896a1473356b52293d86efa6c7f0a2e65ae1e5c2`; that was a pause/handoff commit
 with the same manifest as matching checkpoint
 `b725c401c588ee70561976bff92416898074fdd1`, not an additional matching round.
@@ -26,7 +28,7 @@ pickup note or private stash is not evidence of publication.
   **326 / 30,708 bytes** lie in the main executable's ByteMatch code scope;
   one 52-byte shared function lies in an overlay.
 - The six standalone retail overlays have **164 exact C placements / 14,496
-  bytes**. The tracker has **490 exact physical placements / 45,204 bytes**
+  bytes**. Two FOG functions add 40 bytes. The tracker has **492 exact physical placements / 45,244 bytes**
   overall. Its full code denominator is **1,255,808 bytes**; data scope is
   **20,664 target-only bytes**.
 - Six standalone overlay categories and four FOG level-overlay categories
@@ -35,7 +37,7 @@ pickup note or private stash is not evidence of publication.
   count each unique scoped unit once.
 - The 19 retail `FOG/*.FOG` containers have four unique level-overlay modules:
   `GENERIC.OVL` 8 code bytes, `AFRICA1.OVL` 60, `AFRICA2.OVL` 1,984, and
-  `JUNGLE3.OVL` 3,476. These **5,528 bytes are target-only**. Sixteen
+  `JUNGLE3.OVL` 3,476. These **5,528 scoped bytes include 40 exact C bytes**. Sixteen
   `GENERIC.OVL` copies and the copied standalone overlays are recorded as
   provenance without duplicate ByteMatch coverage. FOG post-code tails and
   `JUNGLE3` pre-code bytes remain unclassified. Level `.BIN` entries are
@@ -67,8 +69,10 @@ SF1/SF2 agents. Do not treat a name or a partial instruction
 shape as a match: require complete function boundaries, unique attribution
 where needed, pinned source provenance, and exact pinned-toolchain builds.
 
-At the last sibling check, SF1 `origin/main` was `4ed5220` and SF2 was
-`681a49d`. SF1's three newly published frame callers are already present
+The R189 sibling check found SF1 `origin/main` at `4ed5220` and SF2 at
+`681a49d`; the current FOG-round live REST check also finds SF2 at `9cf54b2`.
+Its new TextOverMovies44 is already canonical SF3 C, not another import.
+SF1's three newly published frame callers are already present
 as exact SF3 C functions. SF2's `NPCDisableGenerator` is now imported and
 verified in both SF2 builds and all five SF3 builds. SF2's newer
 `EGSGeometry_ReverseTransformVector` is already tracked in SF3; its
@@ -94,6 +98,31 @@ provider and `CameraDisplay`76 retain their old canonical credit; only new
 wrappers are counted. Authored views/declarations do not establish original
 types, layout, formal returns or ABI.
 
+## First retail FOG source round
+
+`SF3FOG_GenericNoOp`8 is the entire GENERIC code scope `[0x28,0x30)`;
+`SF3FOG_Africa2ClearState`32 is `[0x28,0x48)`, followed by a separate prologue.
+Both derive entry `0x80150978` from actual retail main/INIT loading at
+`0x80150950`, in mutually exclusive module images. Compile them separately
+with `tools/match_level_overlays.py`; do not link both into one coexistent image.
+The native loading chain, original 19 container identities, data bindings and
+whole boundaries preceded the first C attempt. First private and unchanged
+public C both matched using ordinary existing CDK/default-G0/noGP settings.
+The native raw-read body is404, not its earlier536-byte two-function window.
+
+Minimum 4/4/1 writes at `0x801511AC/B0/B4` remain views into unclassified
+Africa2 tail bytes. No data, original type/layout/prototype/ABI, initializer
+dispatch, emulated execution or duplicated GENERIC-copy credit is claimed.
+Sources and native metadata are in `config/level_overlay_functions.json`.
+All327 previous rows/C, all433 previous complete ELF modules, the six
+standalone scopes and the four module denominators remain unchanged.
+Evidence under ignored `local/analysis` includes `resume-fog-native-proof.json`
+(historical pre-C state), `resume-fog-private-result.json`,
+`resume-fog-public-result.json`, `resume-fog-baseline.json`,
+`resume-fog-command-receipt.json` and `resume-fog-finish-result.json`.
+Do not overwrite historical receipts as if already-authored C were absent.
+The two sources receive40 code bytes only; the current authored total is448.
+
 ## Reproduce this tracker
 
 Run from the assigned writable checkout. WSL Ubuntu 24.04 provides the
@@ -101,6 +130,7 @@ pinned PS1 compilers and MIPS binutils, bootstrapped under ignored `local/`.
 
 ```powershell
 python tools/verify_level_overlays.py "D:\Claude\SF3\local\retail\Syphon Filter 3 (USA).bin" --out local/level_overlays
+python tools\match_level_overlays.py --image "D:\Claude\SF3\local\retail\Syphon Filter 3 (USA).bin" --target-exe "D:\Claude\SF3\analysis\retail\extracted\SCUS_946.40"
 python tools/match_shared.py --verify --target-exe D:\Claude\SF3\analysis\retail\extracted\SCUS_946.40
 python tools/matching.py --target-exe D:\Claude\SF3\analysis\retail\extracted\SCUS_946.40
 python tools/matching.py --verify
@@ -120,11 +150,13 @@ contain metadata only, never game bytes.
 
 ## Continue bounded rounds
 
-1. Begin the retail FOG level overlays with `AFRICA2.OVL` and `JUNGLE3.OVL`.
-   Resolve runtime load addresses and identify function boundaries before
-   adding C matches. Keep `GENERIC` and copied overlays from being counted
+1. Continue retail FOG `AFRICA2.OVL` and `JUNGLE3.OVL` beyond the two
+   now-canonical functions. Runtime loading is grounded, but additional
+   whole-function boundaries, calls and field ownership still require proof
+   before C. Keep `GENERIC` and copied overlays from being counted
    twice. The manifest and format investigation are in
-   `config/level_overlay_scope.json` and `docs/FOG_LEVEL_OVERLAYS.md`.
+   `config/level_overlay_scope.json`, `config/level_overlay_functions.json`
+   and `docs/FOG_LEVEL_OVERLAYS.md`.
 2. Continue main executable matching from new SF1/SF2 decomp commits. The
    eight earlier published functions and the three resumed wrappers above are
    integrated. Do not replay the old stash or count canonical callees again.
@@ -132,7 +164,7 @@ contain metadata only, never game bytes.
    concentrates on new US retail matches, with regional checking separate.
 3. Investigate FOG header and tail ownership before classifying more bytes
    as data. The current partial code scopes deliberately exclude uncertain
-   bytes and have no FOG C credit.
+   bytes; the existing40 FOG code bytes do not establish data credit.
 4. After any change, rebuild the retail report, run the verification commands,
    commit and push confirmed matches with Git CLI, and check the GitHub
    ByteMatch workflow and live tracker totals.

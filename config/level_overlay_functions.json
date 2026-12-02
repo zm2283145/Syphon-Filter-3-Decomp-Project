@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "version": "SCUS_946.40_LEVEL_OVERLAYS",
+  "runtime_load_address": "0x80150950",
+  "runtime_evidence": {
+    "retail_executable_sha256": "b4b32cc92e6b8634762893b637bc9a471442edbeb7569afcfb18eafbe82b9460",
+    "retail_image_sha256": "2c36429649e50036fd5c9187bdc3ff23e04039499e7cdf1aba5cfd5a3badcb38",
+    "init_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+    "init_load_address": "0x8015E978",
+    "init_loader_call_offsets": [12492, 18896],
+    "init_level_name_table_offset": 65776,
+    "init_name_format_offset": 452,
+    "canonical_caller": "SysChangeLevel",
+    "canonical_caller_sha256": "5f642003b62bde09db076e607dd37a09295859e89c98b3ac8ba2bd29675dd8aa",
+    "native_references": [
+      {"address": "0x8002BE6C", "size": 616, "sha256": "9b8f1693e632a0a361338b8f4fff0fe2abbe140cdde1050198a91aa7c2c3ef93"},
+      {"address": "0x8002BD80", "size": 236, "sha256": "783137845502103d2b7172ffc04b47fb93313ca39383fff7f2e74be9930ae430"},
+      {"address": "0x800268F4", "size": 132, "sha256": "e7baadf68b930767252a7dcd9027a0be2cee58938d35ad8593f3d5950e3e0d6b"},
+      {"address": "0x800267CC", "size": 248, "sha256": "4022eb467ddef05f315fef9d828d6351b6ab8a842475f78d5316cf8362bfacf5"},
+      {"address": "0x80010750", "size": 100, "sha256": "56355dc16bf36eab106acab6b98865bd20e2c9ca50ff07575e639acba66f91ff"},
+      {"address": "0x80026C7C", "size": 404, "sha256": "b69f2be9fb6b7a4b02497f230c97694937494e4690fc12b1f6211f7b90ca28b6"}
+    ],
+    "scope": "Actual canonical caller binds INIT at 8015E978. Two genuine INIT calls format the 19 level names as %s.OVL and pass A1=80150950/A2=1. Native CD-sector read and raw word-copy routes place the original module at that base; no executable-header subtraction or relocation assumed. FOG lookup uses slot10 before its 20-slot scan reaches the two CD-fill slots beyond the 18 structural records. Reference routines and BIOS A0 string contracts receive no new C credit; no emulated runtime success or original ABI guarantee."
+  },
+  "functions": [
+    {
+      "name": "SF3FOG_GenericNoOp",
+      "module": "GENERIC.OVL",
+      "source_path": "src/recovered/fog_generic_noop.c",
+      "source_project": "sf3_reconstruction_from_actual_retail_level_overlay",
+      "file_offset": 40,
+      "size": 8,
+      "sector_sha256": "824fa79cdc2c39d0015abfbc473d6c9f10d18421bfb246d3fe5e9f47a6c3b280",
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "symbol_sites": {},
+      "minimum_write_bytes": {},
+      "source_provenance": "Own authored label for the entire eight-byte GENERIC code scope, not original symbol/prototype/return/ABI or generic JR-shape attribution. Full-image/all19 container and module hashes, all16 original GENERIC copies, real INIT level-name binding and raw load base qualified before C. First ordinary private CDK/default-G0/noGP exact1.599389654s, no variants or forcing. This source defines no data and preserves native V0; one unique physical module counted, not16 copies or an additional shared/core match."
+    },
+    {
+      "name": "SF3FOG_Africa2ClearState",
+      "module": "AFRICA2.OVL",
+      "source_path": "src/recovered/fog_africa2_clear_state.c",
+      "source_project": "sf3_reconstruction_from_actual_retail_level_overlay",
+      "file_offset": 40,
+      "size": 32,
+      "sector_sha256": "d472e1166102bcb5db9e58b8ed9b6281970aa3671de68f0c52dda04c729ffb63",
+      "target_sha256": "3710ec4cedcb5062c9a60a5c64e733a23f876110c8a1062bddcbc734fff7dbea",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "sf3_fog_africa2_word_a": "0x801511AC",
+        "sf3_fog_africa2_word_b": "0x801511B0",
+        "sf3_fog_africa2_byte": "0x801511B4"
+      },
+      "symbol_sites": {
+        "sf3_fog_africa2_word_a": [0, 4],
+        "sf3_fog_africa2_word_b": [8, 12],
+        "sf3_fog_africa2_byte": [16, 20]
+      },
+      "minimum_write_bytes": {
+        "sf3_fog_africa2_word_a": 4,
+        "sf3_fog_africa2_word_b": 4,
+        "sf3_fog_africa2_byte": 1
+      },
+      "source_provenance": "Own authored clear-state label, no recovered original name or initialization/ABI promise. Unique complete straight-line32 at existing code-start40, JR24/NOP28, next distinct prologue at file72. Actual full image/module/name/load-base and each LUI/store binding qualified before C; first ordinary private CDK/default-G0/noGP exact2.017901629s, no variants/qualifiers/barriers/flags/tool forcing. Exactly zero word/word/byte writes to minimum4/4/1 views inside the unclassified post-code tail; extern declarations allocate no data. No original types, complete object sizes, prior contents, ownership or source data credit."
+    }
+  ]
+}

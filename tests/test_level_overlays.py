@@ -1,0 +1,142 @@
+import contextlib
+import copy
+import hashlib
+import io
+import json
+import struct
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import match_level_overlays as matcher
+import overlay_progress as progress
+
+
+class LevelOverlayTests(unittest.TestCase):
+    def test_partitions_unique_modules_without_data_or_copy_credit(self):
+        units = progress.level_overlay_units()
+        self.assertEqual(sum(row["size"] for row in units), 5528)
+        self.assertEqual(sum(row["size"] for row in units if row["recovered"]), 40)
+        self.assertEqual(sum(row["recovered"] for row in units), 2)
+        self.assertEqual(sum(row["size"] for row in units if row["file"] == "FOG/GENERIC.OVL"), 8)
+        self.assertEqual(progress.category_totals(units, 0, 0)["level_overlay_code"],
+                         [5528, 40, 0])
+        for module in progress.level_modules():
+            ranges = [(row["offset"], row["offset"] + row["size"])
+                      for row in units if row["file"] == "FOG/" + module["name"]]
+            self.assertEqual(ranges[0][0], module["code_start"])
+            self.assertEqual(ranges[-1][1], module["code_end"])
+            self.assertTrue(all(a[1] == b[0] for a, b in zip(ranges, ranges[1:])))
+
+    def test_same_virtual_entry_compiles_in_separate_module_images(self):
+        manifest = progress.level_functions()
+        with patch("match_shared.BUILD", matcher.match_shared.BUILD), \
+                patch("match_shared.compile_worker") as compile_worker:
+            matcher.build_worker(manifest)
+        compiled = [call.args[0]["functions"] for call in compile_worker.call_args_list]
+        self.assertEqual(len(compiled), 2)
+        self.assertTrue(all(len(rows) == 1 for rows in compiled))
+        self.assertEqual([rows[0]["address"] for rows in compiled],
+                         ["0x80150978", "0x80150978"])
+        self.assertNotEqual(compiled[0][0]["module"], compiled[1][0]["module"])
+
+    def test_rejects_wrong_module_extent_fingerprint_and_source(self):
+        original = progress.level_functions()
+        for field, value in (("module", "MISSING.OVL"), ("size", True),
+                             ("file_offset", 41), ("size", 12),
+                             ("sector_sha256", "0" * 64),
+                             ("target_sha256", "0" * 64),
+                             ("source_path", "src/recovered/../../outside.c")):
+            manifest = copy.deepcopy(original)
+            manifest["functions"][0][field] = value
+            with self.subTest(field=field), \
+                    patch("overlay_progress.LEVEL_FUNCTIONS") as path:
+                path.read_text.return_value = json.dumps(manifest)
+                with self.assertRaises(ValueError):
+                    progress.level_functions()
+
+    def test_rejects_overlap_and_invalid_write_binding(self):
+        original = progress.level_functions()
+        variants = []
+        overlap = copy.deepcopy(original)
+        row = dict(overlap["functions"][1], name="overlap", file_offset=44)
+        overlap["functions"].append(row)
+        variants.append(overlap)
+        for field, value in (("minimum_write_bytes", {"sf3_fog_africa2_word_a": True,
+                                                      "sf3_fog_africa2_word_b": 4,
+                                                      "sf3_fog_africa2_byte": 1}),
+                             ("symbol_sites", {}),
+                             ("linker_symbols", {"sf3_fog_africa2_word_a": "0x80150978",
+                                                  "sf3_fog_africa2_word_b": "0x801511B0",
+                                                  "sf3_fog_africa2_byte": "0x801511B4"})):
+            manifest = copy.deepcopy(original)
+            manifest["functions"][1][field] = value
+            variants.append(manifest)
+        for manifest in variants:
+            with patch("overlay_progress.LEVEL_FUNCTIONS") as path:
+                path.read_text.return_value = json.dumps(manifest)
+                with self.assertRaises(ValueError):
+                    progress.level_functions()
+
+    def test_native_binding_uses_signed_low_and_real_store_width(self):
+        body = struct.pack("<II", 0x3C018016, 0xAC2091AC)
+        row = {"size": 8, "target_sha256": hashlib.sha256(body).hexdigest(),
+               "symbol_sites": {"word": [0, 4]}, "minimum_write_bytes": {"word": 4},
+               "linker_symbols": {"word": "0x801591AC"}}
+        matcher.verify_function_bindings(row, body)
+        bad_address = dict(row, linker_symbols={"word": "0x801691AC"})
+        with self.assertRaises(ValueError):
+            matcher.verify_function_bindings(bad_address, body)
+        for upper, store in ((0x3C028016, 0xAC2091AC),
+                             (0x3C218016, 0xAC2091AC),
+                             (0x3C018016, 0xA42091AC)):
+            changed = struct.pack("<II", upper, store)
+            changed_row = dict(row, target_sha256=hashlib.sha256(changed).hexdigest())
+            with self.assertRaises(ValueError):
+                matcher.verify_function_bindings(changed_row, changed)
+
+    def test_original_validation_requires_paired_inputs_before_building(self):
+        for argument in ("--image", "--target-exe"):
+            with patch("sys.argv", ["match_level_overlays.py", argument, "missing"]), \
+                    patch("match_level_overlays.bootstrap") as bootstrap, \
+                    contextlib.redirect_stderr(io.StringIO()):
+                with self.assertRaises(SystemExit) as exit:
+                    matcher.main()
+                self.assertEqual(exit.exception.code, 2)
+                bootstrap.assert_not_called()
+
+    def test_raw_provenance_bytes_survive_autocrlf_checkout(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+
+            def git(*args):
+                subprocess.run(["git", *args], cwd=root, check=True,
+                               stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+
+            git("init", "--quiet")
+            git("config", "core.autocrlf", "true")
+            (root / ".gitattributes").write_bytes((progress.ROOT / ".gitattributes").read_bytes())
+            paths = ("config/overlay_code_scope.json", "config/overlay_data_scope.json",
+                     "config/level_overlay_scope.json",
+                     "config/level_overlay_functions.json",
+                     "config/progress/SCUS_946.40_MAIN/report.json",
+                     "config/progress/SCUS_946.40_MAIN/provenance.json",
+                     "config/progress/SCUS_946.40_MAIN/build.json")
+            for name in paths:
+                file = root / name
+                file.parent.mkdir(parents=True, exist_ok=True)
+                file.write_bytes(b'{\n  "raw_hash_input": true\n}\n')
+            git("add", ".")
+            for name in paths:
+                (root / name).unlink()
+            git("checkout-index", "--all", "--force")
+            self.assertTrue(all((root / name).read_bytes() ==
+                                b'{\n  "raw_hash_input": true\n}\n' for name in paths))
+
+
+if __name__ == "__main__":
+    unittest.main()

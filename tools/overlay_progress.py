@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CODE_SCOPE = ROOT / "config/overlay_code_scope.json"
 DATA_SCOPE = ROOT / "config/overlay_data_scope.json"
 LEVEL_SCOPE = ROOT / "config/level_overlay_scope.json"
+LEVEL_FUNCTIONS = ROOT / "config/level_overlay_functions.json"
 
 
 def level_modules():
@@ -23,7 +24,77 @@ def level_modules():
     return modules
 
 
+def level_functions():
+    manifest = json.loads(LEVEL_FUNCTIONS.read_text(encoding="utf-8"))
+    modules = {row["name"]: row for row in level_modules()}
+    if manifest["schema_version"] != 1 or manifest["version"] != "SCUS_946.40_LEVEL_OVERLAYS":
+        raise ValueError("Unexpected level C manifest")
+    evidence = manifest["runtime_evidence"]
+    scope = json.loads(LEVEL_SCOPE.read_text(encoding="utf-8"))
+    config = json.loads((ROOT / "config/bytematch.json").read_text(encoding="utf-8"))
+    init = next(row for row in scopes()[0]["overlays"] if row["name"] == "INIT")
+    if (evidence["retail_image_sha256"] != scope["image_sha256"]
+            or evidence["retail_executable_sha256"] != config["target_executable_sha256"]
+            or evidence["init_file_sha256"] != init["sha256"]):
+        raise ValueError("Level runtime proof fingerprints differ from retail inputs")
+    base = int(manifest["runtime_load_address"], 16)
+    if base != 0x80150950:
+        raise ValueError("Invalid level runtime base")
+    identities = set()
+    intervals = {name: [] for name in modules}
+    for row in manifest["functions"]:
+        module = modules.get(row["module"])
+        if module is None or row["sector_sha256"] != module["sector_sha256"]:
+            raise ValueError("Level C module fingerprint differs")
+        offset, size = row["file_offset"], row["size"]
+        if (type(offset) is not int or type(size) is not int or size <= 0
+                or (offset | size) & 3 or offset < module["code_start"]
+                or offset + size > module["code_end"]
+                or base + module["sector_count"] * 2048 > 0x80200000):
+            raise ValueError("Level C exceeds its code scope")
+        identity = (row["module"], row["name"])
+        if identity in identities:
+            raise ValueError("Duplicate level C module/function")
+        identities.add(identity)
+        intervals[row["module"]].append((offset, offset + size))
+        source = Path(row["source_path"])
+        if (not row["source_path"].startswith("src/recovered/")
+                or ".." in source.parts or source.suffix != ".c"
+                or not (ROOT / source).resolve().is_relative_to(ROOT.resolve())
+                or not (ROOT / source).is_file()):
+            raise ValueError("Invalid level C source path")
+        if row["compiler"] != "gcc-2.7.2-cdk" or row["assembler_flags"] != []:
+            raise ValueError("Level C must preserve its qualified compiler profile")
+        if (len(row["target_sha256"]) != 64
+                or any(c not in "0123456789abcdef" for c in row["target_sha256"])):
+            raise ValueError("Invalid level function fingerprint")
+        if (offset == module["code_start"] and offset + size == module["code_end"]
+                and row["target_sha256"] != module["code_sha256"]):
+            raise ValueError("Whole level C fingerprint differs from its scope")
+        if not (row["linker_symbols"].keys() == row["symbol_sites"].keys()
+                == row["minimum_write_bytes"].keys()):
+            raise ValueError("Level symbol binding evidence is incomplete")
+        for name, address in row["linker_symbols"].items():
+            width = row["minimum_write_bytes"][name]
+            relative = int(address, 16) - base
+            sites = row["symbol_sites"][name]
+            if (type(width) is not int or width not in (1, 2, 4)
+                    or len(sites) != 2 or any(type(i) is not int or i < 0
+                                              or i & 3 or i + 4 > size for i in sites)
+                    or int(address, 16) % width
+                    or relative < 0 or relative + width > module["meaningful_end"]
+                    or (relative < module["code_end"]
+                        and relative + width > module["code_start"])):
+                raise ValueError("Invalid level data binding or minimum write view")
+    for ranges in intervals.values():
+        ranges.sort()
+        if any(first[1] > second[0] for first, second in zip(ranges, ranges[1:])):
+            raise ValueError("Overlapping level C function extents")
+    return manifest
+
+
 def level_overlay_units():
+    manifest = level_functions()
     units = []
     for module in level_modules():
         start, end = module["code_start"], module["code_end"]
@@ -31,14 +102,35 @@ def level_overlay_units():
                 or end > module["meaningful_end"] or end <= start):
             raise ValueError(f"Invalid level overlay code interval: {module['name']}")
         name = Path(module["name"]).stem
-        units.append({
-            "name": f"overlay/{name}/unrecovered_{start:05X}_{end:05X}",
-            "file": "FOG/" + module["name"],
-            "offset": start, "size": end - start,
-            "target_sha256": module["code_sha256"],
-            "kind": "code", "category": "overlay_code", "recovered": False,
-            "symbols": [(f"Unknown_{name}_{start:05X}", 0, end - start)],
-        })
+        cursor = start
+
+        def gap(stop):
+            nonlocal cursor
+            if stop > cursor:
+                item = {
+                    "name": f"overlay/{name}/unrecovered_{cursor:05X}_{stop:05X}",
+                    "file": "FOG/" + module["name"], "offset": cursor, "size": stop - cursor,
+                    "kind": "code", "category": "overlay_code", "recovered": False,
+                    "symbols": [(f"Unknown_{name}_{cursor:05X}", 0, stop - cursor)],
+                }
+                if cursor == start and stop == end:
+                    item["target_sha256"] = module["code_sha256"]
+                units.append(item)
+                cursor = stop
+
+        for row in sorted((r for r in manifest["functions"] if r["module"] == module["name"]),
+                          key=lambda r: r["file_offset"]):
+            gap(row["file_offset"])
+            units.append({
+                "name": f"overlay/{name}/{row['name']}", "file": "FOG/" + module["name"],
+                "offset": row["file_offset"], "size": row["size"],
+                "target_sha256": row["target_sha256"], "source_path": row["source_path"],
+                "manifest": "level_overlay_functions", "function": row["name"],
+                "kind": "code", "category": "overlay_code", "recovered": True,
+                "symbols": [(row["name"], 0, row["size"])],
+            })
+            cursor = row["file_offset"] + row["size"]
+        gap(end)
     return units
 
 

@@ -25,10 +25,55 @@ These four unique intervals total **5,528 retail code bytes**. The interval
 starts are the first identified MIPS instructions; each interval ends after
 its final `jr ra` and delay-slot `nop`. `JUNGLE3.OVL` has 24 bytes between its
 40-byte header and first identified instruction. This is a conservative
-disassembly-based scope. A loader trace or original section map is still
-needed to settle whether the short pre-code and post-code ranges are data,
+disassembly-based scope. A section map or stronger native usage and ownership
+evidence is still needed to settle whether the short pre-code and post-code ranges are data,
 alignment, or initialized BSS. They have hashes in the manifest but are **not
-credited as data**. Nothing here claims a byte-matched C function yet.
+credited as data**. The two whole functions below match C; the remaining
+5,488 code bytes and all uncertain non-code ranges remain uncredited.
+
+## First matched C and actual runtime binding
+
+| Authored function | Unique module | Whole file interval | Derived runtime entry | Exact bytes |
+| --- | --- | --- | --- | ---: |
+| `SF3FOG_GenericNoOp` | `GENERIC.OVL` | `[0x28, 0x30)` | `0x80150978` | 8 |
+| `SF3FOG_Africa2ClearState` | `AFRICA2.OVL` | `[0x28, 0x48)` | `0x80150978` | 32 |
+
+The identical virtual entry belongs to two mutually exclusive module images;
+the matcher compiles them separately. These are authored labels, not recovered
+original names, formal prototypes, returns or ABI promises. `GENERIC` is the
+entire eight-byte code scope of its independently identified module, not a
+claim that a generic `jr ra` / `nop` pair uniquely identifies a cross-game routine.
+
+Actual retail `SysChangeLevel` binds the exact `INIT.OVL` at `0x8015E978`.
+Two genuine calls in that file, at offsets `0x30CC` and `0x49D0`, supply
+`A1=0x80150950`, `A2=1` to the native overlay loader. INIT's `%s.OVL` format
+and level-name table at `0x100F0` bind all 19 retail level names to the
+original container's record-10 module. Native cached-HOG and CD-sector/raw
+word-copy paths place the full module at that base, without a PS-X-header
+subtraction. This is native loading evidence, not emulated runtime success or
+a guarantee that either function is invoked as an initializer.
+
+The actual FOG reader copies 576 header bytes and its lookup scans 20 records;
+the structural format still defines 18. The extra two slots are `0xCD` fill
+in all 19 actual headers, and slot 10 is found before them. No extra record
+or data scope is inferred. The native raw file-read function is 404 bytes;
+the earlier 536-byte research window also included the next 132-byte
+seek/reset function. Similarly, a 424-byte FogOpen window is not a whole
+424-byte FogOpen function. These native references receive no new C credit.
+
+Africa2's whole 32-byte function ends with `jr ra` / `nop` at offsets
+`0x40` / `0x44`; the next distinct prologue begins at `0x48`.
+Its only effects are zero writes to minimum 4/4/1-byte views at
+`0x801511AC`, `0x801511B0`, `0x801511B4`, in the existing unclassified
+post-code tail. The extern declarations allocate no source data and imply no
+original object sizes, types, ownership, prior contents or complete layout.
+
+Full image/module identities, native boundaries and bindings were qualified
+before C. The first ordinary private and unchanged public forms both matched
+the complete 8/32-byte bodies using the existing CDK/default-G0/noGP profile,
+without source variants, qualifiers, barriers or new compiler flags.
+[`config/level_overlay_functions.json`](../config/level_overlay_functions.json)
+records exact hashes, source paths, minimum writes and native evidence.
 
 Each FOG also carries copied standalone `BIN/MOVIE.OVL`, `MENU.OVL`,
 `TITLE.OVL`, `INIT.OVL`, and `TITLE2.OVL` payloads. Their prefixes match the
@@ -46,6 +91,7 @@ claim that SF2's level-overlay code or runtime addresses match SF3.
 ```powershell
 python tools/verify_level_overlays.py "D:\Claude\SF3\local\retail\Syphon Filter 3 (USA).bin"
 python tools/verify_level_overlays.py "D:\Claude\SF3\local\retail\Syphon Filter 3 (USA).bin" --out local/level_overlays
+python tools\match_level_overlays.py --image "D:\Claude\SF3\local\retail\Syphon Filter 3 (USA).bin" --target-exe "D:\Claude\SF3\analysis\retail\extracted\SCUS_946.40"
 ```
 
 The verifier checks the retail image SHA256, ISO extents, every FOG hash and
@@ -54,10 +100,14 @@ hashes, selected code intervals, and terminal return instructions. Extraction
 writes one canonical full-sector payload per unique module to `local/`; no
 retail game bytes belong in Git. Existing output files are checked by hash.
 
-ByteMatch now tracks the four unique code intervals as target-only units in
-`level_overlay_code` and per-module categories. All 19 FOG placements remain
+ByteMatch partitions the four unique code intervals into recovered and
+target-only units in `level_overlay_code` and per-module categories. It counts
+two recovered functions / 40 bytes, never their data views. All 19 FOG placements remain
 provenance, with `GENERIC.OVL` counted once in the denominator. The source-only
 tracker needs canonical local extracts: run the verifier above with `--out`
 before generating a fresh report. The committed report and CI do not contain
-game bytes. A level-overlay data scope needs stronger loader or section-map
-evidence for the uncertain ranges.
+game bytes. `match_level_overlays.py` with no input arguments is the ordinary
+source-only CI rebuild against these committed fingerprints; it is not fresh
+disc verification. Both `--image` and `--target-exe` must be supplied together
+for original input and native load/binding checks. A level-overlay data scope
+still needs stronger ownership or section-map evidence for the uncertain ranges.

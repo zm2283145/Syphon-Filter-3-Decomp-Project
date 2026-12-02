@@ -13,7 +13,8 @@ The main-code category covers `0x80010000` through `0x8010B510` (exclusive),
 or 1,029,392 retail bytes. Its 326 reconstructed C routines match 30,708 bytes.
 The six standalone overlay-code intervals cover 220,888 file bytes; 164 verified
 overlay function placements match 14,496 bytes from C. Four FOG level overlay
-intervals add 5,528 target-only code bytes. Reused C bodies in distinct
+intervals add 5,528 scoped code bytes, including two exact C functions / 40 bytes.
+Reused C bodies in distinct
 retail overlay files are counted at each verified file placement. The
 overlay-data category covers
 20,664 file-backed non-code bytes, with no matched source yet. All uncovered
@@ -29,19 +30,19 @@ count each unique scoped unit once.
 | Category | Total code | Exact C code | File-backed data |
 | --- | ---: | ---: | ---: |
 | `main_code` | 1,029,392 | 30,708 | 0 |
-| `overlays` | 226,416 | 14,496 | 20,664 |
-| `overlay_code` | 226,416 | 14,496 | 0 |
+| `overlays` | 226,416 | 14,536 | 20,664 |
+| `overlay_code` | 226,416 | 14,536 | 0 |
 | `overlay_data` | 0 | 0 | 20,664 |
-| `level_overlay_code` | 5,528 | 0 | 0 |
+| `level_overlay_code` | 5,528 | 40 | 0 |
 | `overlay_init` | 64,560 | 4,392 | 2,072 |
 | `overlay_menu` | 35,048 | 2,924 | 2,424 |
 | `overlay_menu2` | 33,880 | 2,824 | 2,300 |
 | `overlay_movie` | 16,960 | 1,056 | 4,992 |
 | `overlay_title` | 24,376 | 1,752 | 3,528 |
 | `overlay_title2` | 46,064 | 1,548 | 5,348 |
-| `overlay_generic` | 8 | 0 | 0 |
+| `overlay_generic` | 8 | 8 | 0 |
 | `overlay_africa1` | 60 | 0 | 0 |
-| `overlay_africa2` | 1,984 | 0 | 0 |
+| `overlay_africa2` | 1,984 | 32 | 0 |
 | `overlay_jungle3` | 3,476 | 0 | 0 |
 
 The PS-X payload begins at `0x80010000`. The SF2 prototype linker map ends
@@ -60,7 +61,7 @@ the current function count is an estimate, not a confirmed symbol inventory.
 ## CI behavior
 
 On pushes and pull requests, `.github/workflows/bytematch.yml` rebuilds the
-main and retail overlay C routines, checks report provenance, and runs
+main, standalone and module-separated FOG overlay C routines, checks report provenance, and runs
 `python tools/matching.py --verify` against the rebuilt exact matches.
 Only then does CI upload the metadata artifact
 `SCUS_946.40_MAIN_report`. The workflow includes no game data or upload
@@ -82,6 +83,16 @@ The README badge uses `matched_code_percent`.
    python tools/verify_overlay_scope.py --extracted analysis/retail/extracted
    ```
 
+   For recovered FOG C, verify all 19 original containers and the actual
+   main/INIT loading chain, then compile each unique module separately:
+
+   ```powershell
+   python tools\match_level_overlays.py --image "D:\Claude\SF3\local\retail\Syphon Filter 3 (USA).bin" --target-exe "D:\Claude\SF3\analysis\retail\extracted\SCUS_946.40"
+   ```
+
+   Both input arguments are required together; omitting both is the
+   source-only CI fingerprint rebuild, not fresh original-image proof.
+
 2. Generate target-only ELF units for uncovered code/data and matched
    base/target ELF units for recovered C. The tool runs objdiff and stages
    the report:
@@ -100,3 +111,6 @@ The staging validator checks target and overlay file hashes, scoped-range
 hashes, category totals, unit source paths, and source/provenance digests. It
 rejects binary payloads in the report. CI reproduces both matching builds
 before publishing the metadata artifact.
+The raw scope and progress JSON files use enforced LF checkout bytes through
+`.gitattributes`; source digests normalize CRLF, but their raw provenance
+hashes do not. Do not edit stored hashes to conceal an EOL mismatch.

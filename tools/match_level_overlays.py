@@ -1,0 +1,127 @@
+"""Rebuild retail FOG level C; actual input checks require both image and EXE."""
+
+import argparse
+import hashlib
+import json
+import os
+import struct
+from pathlib import Path
+
+import match_shared
+from bootstrap_matching import ROOT, bootstrap, linux_run
+from overlay_progress import level_functions, level_modules
+from verify_level_overlays import verify as verify_level_inputs
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def verify_function_bindings(row, body):
+    if len(body) != row["size"] or digest(body) != row["target_sha256"]:
+        raise ValueError("Original complete level function fingerprint changed")
+    for name, sites in row["symbol_sites"].items():
+        upper, store = (int.from_bytes(body[i:i + 4], "little") for i in sites)
+        low = store & 0xFFFF
+        low = low - 0x10000 if low & 0x8000 else low
+        address = ((upper & 0xFFFF) << 16) + low
+        if (upper >> 26 != 15 or (upper >> 21) & 31
+                or (upper >> 16) & 31 != (store >> 21) & 31
+                or {40: 1, 41: 2, 43: 4}.get(store >> 26) != row["minimum_write_bytes"][name]
+                or address != int(row["linker_symbols"][name], 16)):
+            raise ValueError("Native level data-store binding changed")
+
+
+def verify_originals(manifest, image, target):
+    verify_level_inputs(image, ROOT / "local/level_overlays")
+    evidence = manifest["runtime_evidence"]
+    exe = target.read_bytes()
+    init = (target.parent / "BIN/INIT.OVL").read_bytes()
+    if digest(exe) != evidence["retail_executable_sha256"] or digest(init) != evidence["init_file_sha256"]:
+        raise ValueError("Level loader executable or INIT fingerprint changed")
+
+    def native(address, size):
+        offset = address - int.from_bytes(exe[0x18:0x1C], "little") + 2048
+        return exe[offset:offset + size]
+
+    def word(address):
+        return int.from_bytes(native(address, 4), "little")
+
+    def string(data, offset):
+        return data[offset:data.index(b"\0", offset, offset + 256)].decode("ascii")
+
+    shared = match_shared.load_manifest()
+    caller = next(row for row in shared["functions"] if row["name"] == evidence["canonical_caller"])
+    if digest(native(int(caller["address"], 16), caller["size"])) != evidence["canonical_caller_sha256"]:
+        raise ValueError("Canonical level caller changed")
+    init_base = int(evidence["init_load_address"], 16)
+    base = int(manifest["runtime_load_address"], 16)
+    symbols = caller["linker_symbols"]
+    if (int(symbols["sf3_heap_origin"], 16) != init_base
+            or string(exe, int(symbols["sf3_change_overlay_name"], 16)
+                      - int.from_bytes(exe[0x18:0x1C], "little") + 2048) != "INIT.OVL"):
+        raise ValueError("Canonical caller no longer binds INIT at its load base")
+    for reference in evidence["native_references"]:
+        if digest(native(int(reference["address"], 16), reference["size"])) != reference["sha256"]:
+            raise ValueError("Native level load/copy reference changed")
+    loader = int(symbols["SysLoadOverlay"], 16)
+    for offset in evidence["init_loader_call_offsets"]:
+        instruction, delay = struct.unpack_from("<II", init, offset)
+        preceding = struct.unpack_from("<9I", init, offset - 36)
+        if (instruction != 0x0C000000 | ((loader & 0x0FFFFFFF) >> 2)
+                or delay != 0x24060001
+                or 0x3C058015 not in preceding or 0x24A50950 not in preceding):
+            raise ValueError("INIT level-loader call arguments changed")
+    if base != 0x80150950 or string(init, evidence["init_name_format_offset"]) != "%s.OVL":
+        raise ValueError("Level load base or filename format changed")
+    scope = json.loads((ROOT / "config/level_overlay_scope.json").read_text())
+    placements = {row["fog_path"]: row for row in scope["placements"]}
+    for index in range(19):
+        pointer = struct.unpack_from("<I", init, evidence["init_level_name_table_offset"] + index * 4)[0]
+        module = string(init, pointer - init_base) + ".OVL"
+        level_pointer = word(int(symbols["sf3_level_names"], 16) + index * 4)
+        name = string(exe, level_pointer - int.from_bytes(exe[0x18:0x1C], "little") + 2048)
+        if placements["FOG/" + name + ".FOG"]["name"] != module:
+            raise ValueError("Level name no longer selects the verified FOG module")
+    for row in manifest["functions"]:
+        data = (ROOT / "local/level_overlays" / row["module"]).read_bytes()
+        body = data[row["file_offset"]:row["file_offset"] + row["size"]]
+        verify_function_bindings(row, body)
+    print("Actual image, 19 FOG placements, runtime load chain and complete C bodies verified.")
+
+
+def build_worker(manifest):
+    for module in level_modules():
+        rows = [row for row in manifest["functions"] if row["module"] == module["name"]]
+        if not rows:
+            continue
+        functions = [dict(row, address=f"0x{int(manifest['runtime_load_address'], 16) + row['file_offset']:08X}")
+                     for row in rows]
+        match_shared.BUILD = ROOT / "local/build/level_overlays" / Path(module["name"]).stem
+        match_shared.compile_worker(dict(match_shared.load_manifest(),
+                                         version=manifest["version"], functions=functions))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--image", type=Path)
+    parser.add_argument("--target-exe", type=Path)
+    parser.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
+    args = parser.parse_args()
+    if bool(args.image) != bool(args.target_exe):
+        parser.error("--image and --target-exe must be supplied together")
+    manifest = level_functions()
+    if args.image:
+        verify_originals(manifest, args.image, args.target_exe)
+    if args.worker:
+        build_worker(manifest)
+        return
+    bootstrap()
+    if os.name == "nt":
+        linux_run(["python3", "tools/match_level_overlays.py", "--worker"])
+    else:
+        build_worker(manifest)
+
+
+if __name__ == "__main__":
+    main()
