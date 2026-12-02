@@ -103,6 +103,23 @@ unrecovered. Verify the three claimed original files and C builds with:
 python tools/match_retail_overlays_round4.py --analysis-root analysis
 ```
 
+`iModifyMpBool` adds 124 exact retail `TITLE2.OVL` bytes at `0xAA14`.
+The December 1999 SF2 map names and bounds the entire 124-byte function,
+and the SF2 prototype and retail TITLE files contain the same fixed native
+shape. The mapped SF2 callee is `TextSetStringIntensity`. The SF3 function
+selects one of two intensity triples for each of two strings, depending on
+the input boolean. All three call instructions in each
+SF3 version point to the same build-specific callee. The in-function jump
+supplies a consistent link address for each build; this does not establish
+where the loader places the overlay at runtime. Authored C compiles to the
+complete native body in retail, August, October, and both supplied demos
+with the pinned PSX compiler. `config/overlay_retail_round5.json` pins every
+full file and body hash. Reproduce the native-file checks and five C builds:
+
+```sh
+python tools/match_retail_overlays_round5.py --analysis-root analysis
+```
+
 Verify against a locally supplied retail extraction:
 
 ```sh

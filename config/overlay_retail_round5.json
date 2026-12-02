@@ -1,0 +1,73 @@
+{
+  "version": "SCUS_946.40_OVERLAY_ROUND5",
+  "scope": "File-offset TITLE2 code; function link anchors inferred from each native in-function jump, not a loader trace",
+  "compiler": "gcc-2.7.2-psx",
+  "compiler_flags": [
+    "-quiet",
+    "-O2",
+    "-G8",
+    "-mips1",
+    "-mcpu=3000",
+    "-msoft-float"
+  ],
+  "assembler_version": "2.77",
+  "function": {
+    "name": "iModifyMpBool",
+    "source_path": "src/recovered/title_modify_mp_bool.c",
+    "size": 124,
+    "sf2_dec1999_map_address": "0x80157BFC",
+    "sf2_dec1999_map_next_address": "0x80157C78",
+    "sf2_dec1999_callee": "TextSetStringIntensity@0x800A2DC8",
+    "sf2_dec1999_title_file_offset": "0x7EDC",
+    "sf2_retail_title_file_offset": "0x98EC",
+    "source_provenance": "Own C from the complete named SF2 prototype function and all five SF3 TITLE2 native bodies. SF2's mapped callee names a role, while the SF3 binding uses only each actual native JAL destination."
+  },
+  "profiles": [
+    {
+      "build": "retail",
+      "file": "BIN/TITLE2.OVL",
+      "file_offset": "0xAA14",
+      "file_sha256": "e26d0786c2f67950faf0de9055738e155776e2f03697b958023974ac230d0efe",
+      "body_sha256": "108e5c7a56c8f6e8bb6bef53d11b0caa59f11b7d484f46993f5824d56cc243b6",
+      "inferred_link_address": "0x8015B364",
+      "callee": "0x800AAC44",
+      "report_unit": "TITLE2.OVL:iModifyMpBool"
+    },
+    {
+      "build": "august",
+      "file": "BIN/TITLE2.OVL",
+      "file_offset": "0xAAEC",
+      "file_sha256": "54039fe78383e11e518553fc1e19f1bef6ec29176acc92e33b7c30f90f24b03f",
+      "body_sha256": "4c38c42562a3097d34a02776518ec5c00793c3d88bbb53e154c0ec993a6f3a8f",
+      "inferred_link_address": "0x8015D5DC",
+      "callee": "0x800AC414"
+    },
+    {
+      "build": "october",
+      "file": "BIN/TITLE2.OVL",
+      "file_offset": "0xA9F4",
+      "file_sha256": "ccbbba17f4092f550720be1c5440c89e7c792a4881061d2fb0ca72f8abded657",
+      "body_sha256": "97d450426aa511666012d3a82ca6df69e05b026661375ab21537967378e7ccf8",
+      "inferred_link_address": "0x8015B46C",
+      "callee": "0x800AAD2C"
+    },
+    {
+      "build": "demo_ntsc",
+      "file": "BIN/TITLE2.OVL",
+      "file_offset": "0x7834",
+      "file_sha256": "0bb8d96b60a13f4a29fff4f240a7ea9fc28f1bda56b5d975480b6b93e488dcb6",
+      "body_sha256": "ca7fff16c4e13e3cfa633307d592f3177851674faaf3d8d8dea16e10dc5d2ce7",
+      "inferred_link_address": "0x80158BB4",
+      "callee": "0x800AB950"
+    },
+    {
+      "build": "demo_pal_s",
+      "file": "BIN/TITLE2.OVL",
+      "file_offset": "0x77A0",
+      "file_sha256": "71ad07bb906ef4b238a45090d7b6a397ce309d9094613bc5ca3b87c3b9b45a0a",
+      "body_sha256": "f61a0f72ba57b74c4223977cc82966bc9f3657471dd78b0c989b2834317444c4",
+      "inferred_link_address": "0x80156A28",
+      "callee": "0x800AA1B4"
+    }
+  ]
+}
