@@ -21,6 +21,7 @@ MANIFESTS = (ROOT / "config/shared_functions.json",
              ROOT / "config/overlay_retail_round5.json",
              ROOT / "config/overlay_retail_round6.json",
              ROOT / "config/overlay_retail_round7.json",
+             ROOT / "config/overlay_retail_round8.json",
              ROOT / "config/overlay_title_peers.json",
              ROOT / "config/overlay_title2_peers.json",
              ROOT / "config/overlay_menu2_peers.json")
@@ -92,7 +93,7 @@ def expected_overlay_units():
             original = found[0]
             if (manifest_name not in {"overlay_retail_round3", "overlay_retail_round4",
                                       "overlay_retail_round5", "overlay_retail_round6",
-                                      "overlay_retail_round7"}
+                                      "overlay_retail_round7", "overlay_retail_round8"}
                     and original["target_sha256"] != credit["target_sha256"]):
                 raise ValueError(f"Overlay function fingerprint differs: {credit['name']}")
             if credit.get("source_manifest") != f"{manifest_name}.json":
@@ -152,7 +153,7 @@ def expected_overlay_units():
                         != credit["target_sha256"]
                         or profile["report_units"][index] != credit.get("report_unit")):
                     raise ValueError("INIT path placement differs from credited overlay unit")
-            if manifest_name == "overlay_retail_round7":
+            if manifest_name in {"overlay_retail_round7", "overlay_retail_round8"}:
                 profile = next(p for p in manifest["profiles"] if p["build"] == "retail")
                 placements = [place for place in profile["placements"]
                               if place["name"] == credit["name"]]
