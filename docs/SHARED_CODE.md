@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **314 exact C functions, 29,840 code bytes**:
-34 source adaptations from SF1, 175 from SF2, and 105 independently reconstructed
+The SF3 retail build now has **316 exact C functions, 29,896 code bytes**:
+34 source adaptations from SF1, 177 from SF2, and 105 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -39,6 +39,15 @@ sit at `0x8001289C`, `0x800128E4`, `0x80012918`, and `0x800129C8`. Each
 complete body is exact in both SF2 builds and all five supplied SF3 builds
 with only its call target relocated. The callees are the already matched
 SF3 `EGSListAdd` and `EGSListRemove`; the field offsets are bounded views.
+
+SF2's January map also identifies `NPCGetGeneratorNumRemaining` and
+`iCollisionGobjGetLowCeilingBox`. Each 28-byte retail function has one
+corresponding body in every supplied SF3 executable. The NPC function reads
+a version-specific table pointer and masks the count to 11 bits. The
+collision helper follows observed pointer offsets; SF2's January prototype
+uses a different box offset, so its body is evidence for the name rather
+than a claimed byte match. Both adapted SF2 C functions rebuild exactly in
+SF2 retail and all five SF3 builds.
 
 Five later SF1 leads from its `reconstruction_batch25` research, committed as
 `163ce1dc96b62eb44167326f1af2779cdf928530`, supply
@@ -929,8 +938,10 @@ This does not establish a runtime overlay load address or add caller C credit.
 | `EGSDisplayAddSprite` | `0x800127C8` | `0x80012828` | `0x800128E4` | 52 |
 | `EGSDisplayDeleteSprite` | `0x800127FC` | `0x8001285C` | `0x80012918` | 72 |
 | `EGSDisplayDeletePoly` | `0x80012878` | `0x800128D8` | `0x800129C8` | 72 |
-| **SF2-sourced subtotal** | | | | **20,628** |
-| **Subtotal from sibling C** | | | | **23,236** |
+| `NPCGetGeneratorNumRemaining` | `0x8007EE84` (different body) | `0x800801C8` | `0x800827A8` | 28 |
+| `iCollisionGobjGetLowCeilingBox` | `0x8008FE94` (different offset) | `0x80091B80` | `0x800943C4` | 28 |
+| **SF2-sourced subtotal** | | | | **20,684** |
+| **Subtotal from sibling C** | | | | **23,292** |
 
 `SpriteDestroyMulti` is an eight-byte `JR RA` with a word store at input
 offset 4 in the delay slot. Both SF2 prototype maps name it immediately
@@ -1841,7 +1852,7 @@ the SF3 code returns the matching node address.
 | `GSDeactivateGameObject` | `0x8009E114` | `0x800A5CEC` | 56 |
 | `SetNextTickAllowMsgLongText` | `0x800A4D7C` | `0x800ACC00` | 32 |
 | **SF3 map-guided/native subtotal** | | | **6,604** |
-| **Grand total** | | | **29,840** |
+| **Grand total** | | | **29,896** |
 
 The newly reconstructed `TextSetStringSpeed` calls the independently bounded
 64-byte `iGetString` entry, returns zero when that entry yields no string,
@@ -2852,7 +2863,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 314 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 316 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -2887,7 +2898,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 29,840 exact bytes, 29,788 lie in the main code scope
+module ownership. Of the 29,896 exact bytes, 29,844 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

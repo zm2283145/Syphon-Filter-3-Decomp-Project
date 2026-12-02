@@ -844,6 +844,8 @@ int32_t EGSDisplayDeletePoly(SfAddress camera, uint8_t *packet);
 int32_t EGSDisplayDeleteChar(uint8_t *display, uint8_t *object);
 int32_t EGSDisplayAddSprite(uint8_t *display, uint8_t *object);
 int32_t EGSDisplayDeleteSprite(uint8_t *display, uint8_t *object);
+uint32_t NPCGetGeneratorNumRemaining(uint32_t index);
+void iCollisionGobjGetLowCeilingBox(void *gobj, void **out);
 int32_t TextAddWindow(int32_t x, int32_t y, int32_t width, int32_t height);
 void iTranslateString(uint8_t *node, int32_t dx, int32_t dy);
 int32_t imovementGobjIsFrozen(const uint8_t *object, const uint8_t *movement);
