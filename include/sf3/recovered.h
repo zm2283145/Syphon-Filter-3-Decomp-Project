@@ -503,6 +503,7 @@ _Static_assert(offsetof(SfCollisionModeRoot, mode_pointer_160) == 0x160, "collis
 int32_t EGSAnimGetBox(const SfAnim *animation, uint32_t reserved, SfBounds *output);
 int32_t EGSAnimGetFrame(const SfAnim *animation, SfAddress *frame);
 int32_t EGSDisplayAddMovie(uint8_t *movie);
+int32_t EGSMathINT_ValueGetScaleForMultiplication(int32_t value, uint32_t *output);
 int32_t EGSFrameLinkParent(SfFrame *frame, SfFrame *parent);
 int32_t EGSFrameUpdateNode(SfFrame *frame);
 int32_t iEGSFrameUpdateHierarchyAbove(SfFrame *frame);
