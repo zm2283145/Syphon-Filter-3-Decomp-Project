@@ -52,6 +52,255 @@
   },
   "functions": [
     {
+      "name": "snd_IsCurrentTransferComplete",
+      "address": "0x800FEFFC",
+      "size": 12,
+      "source_path": "src/recovered/sound_transfer_complete.c",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "sf3_sound_transferring": "0x8012214C"
+      },
+      "target_sha256": "11c969c0d958266eef0cdd98572ddcf8e3911a75d1350eb0941788b9540ec9da",
+      "source_project": "sf3_reconstruction_from_sf2_map",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "sf3_sound_transferring": "0x801242E0"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "sf3_sound_transferring": "0x80122274"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "sf3_sound_transferring": "0x80122C5C"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "sf3_sound_transferring": "0x80120AB4"
+        }
+      },
+      "prototype_c_verified": true,
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "sf3_august_address": "0x80100E58",
+      "sf3_august_sha256": "c33f46cf696d00c1408f57fa2988f79f11954cac2de0a194212df2a721afe379",
+      "sf3_october_address": "0x800FF220",
+      "sf3_october_sha256": "5974878bc021c47843ae82848a9ab6f24b999b4b4eee64c7c3f3bf7e3d4cf1f1",
+      "sf3_demo_ntsc_address": "0x800FFA40",
+      "sf3_demo_ntsc_sha256": "cd4b56b24d13e6ece90837be74602eb9e5f654fb2f998b62a1bea3da50b317dd",
+      "sf3_demo_pal_s_address": "0x800FDE3C",
+      "sf3_demo_pal_s_sha256": "11c969c0d958266eef0cdd98572ddcf8e3911a75d1350eb0941788b9540ec9da",
+      "sf2_prototype_address": "0x800F55A4",
+      "sf2_prototype_size": 12,
+      "sf2_prototype_sha256": "486526b3952ee041a83b2eb06dcff99f221998135d0e874d230c76934a62ad1a",
+      "sf2_january_prototype_address": "0x800F9BDC",
+      "sf2_january_prototype_size": 12,
+      "sf2_january_prototype_sha256": "b4676fabc95682313291b7312a8440975de2f73c38ad303fa12063df8546ab51",
+      "source_provenance": "OWNnativecomplete12 reconstruction/NOpeerC/headerbodyimport.PUBLICSF2R103201bdb25ee7559f1340cf900314d98cfbffe2fd3 METAleadONLY.Mixedpublicmodule sound_bank_midi.c03e34249ad0cdc7783f48cef055d7efd4b679962 hasInit24/MIDI56 ALREADYcanonical/discontiguous:excludedBEFOREbody/C, sourcebodyNOTread/NOpartialpublicmoduleorELF-fragmenttransfer/no duplicateoldC. Owncomplete12 usesexistinguint32sf3_sound_transferring alias, NOTpeernewgTransferingC/SDKtype/data/ownerclaim.BEFOREOWNC whole336=canonicalInitLoader24+nativeBankTransfer300+getter12 AND genuinecallback48 EACHindependentlyuniqueALL5actual+BOTHtrueoriginals/bothMAP24-300-12-48extents/EXE-MAPSHAs.8individualGPfields/5genuineJALs/3closedJtargets300-136-300/oneLO256linkedBOTHgenuineLUI76-188 only vary; allotherwords/relativebranches/delaysFIXED. RealbootentryGP+124LUI/+128ADDIU/onlypriorBSS28to16+canonicalInit24hashes/fourGPwordbindingsfreshlyverified. InitSW0/parentLW24-SW284/getterLW324 co-bindFULLword actual8012214C/disc480118700/Jan8011D2A8; namedgTransferingBOTHoriginalrawMAPorders verified. Callback48 GPonlyunique andmaterializedaddress/canonicalwordroles agree; NOcallbackformalABI/bankrecordlayout/helperCclaim. SF3opcode3valuehitsobserved/unqualifiedNOTverifiedruntimeusage; SF2zero-referenceclaimexplicitlyNOTcopied/no unused/runtimeDMAstatusinference.Return1IFFentire32bitwordZERO, else0; underlyingwordNOTassumedboolean/no narrowflag/rawreturn/units/origin/status/DMAguarantee/ownership/type/capacity/hostABI/dataemission. Existingmin4mutablewordview only. Closed12/LW0/JR4/REALSLTIU1delay8/3reachable/noalignment; parent300/callback48/callees/boot/data0extraC.FIRSTproperOWNprivatewhole12/all7 EXACT9.864566800009925s; identicalFIRSTpublicwhole7 EXACT9.975642300007166s/defaultCDK-G8/EXISTINGnativeSDA/dont-force-G0/real_gp/no newtypes/profiles/flags/qualifiers/volatile/barriers/constraints/asm/ABIforcing/matcherchanges. All264names+intervalsexcludedBEFOREcompiler/countonce/all264oldrows/C/APIs unchanged. Held104/324/peerprivateSDK/math/scalar/frame/GPUdrafts untouched/notread/retried.",
+      "entry_evidence": {
+        "OWNcomplete12_native_reconstruction_not_peer_C_adaptation": true,
+        "public_peer_metadata_lead_only": "201bdb25ee7559f1340cf900314d98cfbffe2fd3",
+        "peer_mixed_source_body_NOT_read_or_cherry_picked": "03e34249ad0cdc7783f48cef055d7efd4b679962",
+        "two_old_peer_module_functions_canonical_excluded_before_body_or_compiler": true,
+        "whole336_and_callback48_independently_unique_ALL7": true,
+        "references": {
+          "retail": {
+            "whole336_Init24_Bank300_Getter12_unique_ALL7": true,
+            "context_address": "0x800FEEB8",
+            "context_sha256": "c0ae4427aa2e919d828c43f52d5b63e9c92b5b06aa4effb3359420234b51b93e",
+            "four_canonical_loader_GP_word_bindings_fresh_exact": {
+              "_gp": "0x80121938",
+              "sf3_sound_transferring": "0x8012214C",
+              "sf3_sound_transfer_callback": "0x80122150",
+              "sf3_sound_bank_head": "0x80122154",
+              "sf3_sound_midi_head": "0x80122158"
+            },
+            "real_boot_GP_entry_plus124_128_and_closed_BSS28to16_verified": true,
+            "three_closed_J_targets300_136_300_five_real_JALs_only": true,
+            "five_actual_JAL_targets": [
+              "0x801080B8",
+              "0x80108284",
+              "0x801086B0",
+              "0x80108710",
+              "0x80108740"
+            ],
+            "callback_one_signed_LO256_linked_BOTH_LUI76_188": "0x800FF728",
+            "callback48_independently_unique_GP_fields_only": true,
+            "all_other_words_relative_branches_and_delays_fixed": true,
+            "loader_SW0_parent_LW24_SW284_getter_LW324_co_bind_same_fullword": true,
+            "callback_pointer_slot_and_other_canonical_words_separately_decoded": true,
+            "observed_opcode3_value_hits_NOT_verified_runtime_usage_claim": [
+              "0x801BE6F8",
+              "0x801BEB3C"
+            ],
+            "full_uint32_word_zero_to1_other_values0_no_underlying_boolean_claim": true,
+            "existing_min4_uint32_alias_no_new_data_name_type_or_definition": true,
+            "native_JR4_real_SLTIU1_return_delay8_all3instructions_closed12": true,
+            "parent300_callback48_callees_boot_data_or_alignment_extra_C": false,
+            "no_bank_record_layout_callback_ABI_runtime_DMA_status_units_or_owner_claim": true,
+            "OWNcomplete12_from_native_peer_mixed_module_body_NOT_read_or_cherry_picked": true
+          },
+          "august": {
+            "whole336_Init24_Bank300_Getter12_unique_ALL7": true,
+            "context_address": "0x80100D14",
+            "context_sha256": "1cc28b0dcc9125c6b7385f03260be8193becd81d632b6a048c2599c164e1e7e5",
+            "four_canonical_loader_GP_word_bindings_fresh_exact": {
+              "_gp": "0x80123A80",
+              "sf3_sound_transferring": "0x801242E0",
+              "sf3_sound_transfer_callback": "0x801242E4",
+              "sf3_sound_bank_head": "0x801242E8",
+              "sf3_sound_midi_head": "0x801242EC"
+            },
+            "real_boot_GP_entry_plus124_128_and_closed_BSS28to16_verified": true,
+            "three_closed_J_targets300_136_300_five_real_JALs_only": true,
+            "five_actual_JAL_targets": [
+              "0x80109E10",
+              "0x80109FDC",
+              "0x8010A408",
+              "0x8010A468",
+              "0x8010A498"
+            ],
+            "callback_one_signed_LO256_linked_BOTH_LUI76_188": "0x80101584",
+            "callback48_independently_unique_GP_fields_only": true,
+            "all_other_words_relative_branches_and_delays_fixed": true,
+            "loader_SW0_parent_LW24_SW284_getter_LW324_co_bind_same_fullword": true,
+            "callback_pointer_slot_and_other_canonical_words_separately_decoded": true,
+            "observed_opcode3_value_hits_NOT_verified_runtime_usage_claim": [
+              "0x801C1C84",
+              "0x801C20E4"
+            ],
+            "full_uint32_word_zero_to1_other_values0_no_underlying_boolean_claim": true,
+            "existing_min4_uint32_alias_no_new_data_name_type_or_definition": true,
+            "native_JR4_real_SLTIU1_return_delay8_all3instructions_closed12": true,
+            "parent300_callback48_callees_boot_data_or_alignment_extra_C": false,
+            "no_bank_record_layout_callback_ABI_runtime_DMA_status_units_or_owner_claim": true,
+            "OWNcomplete12_from_native_peer_mixed_module_body_NOT_read_or_cherry_picked": true
+          },
+          "october": {
+            "whole336_Init24_Bank300_Getter12_unique_ALL7": true,
+            "context_address": "0x800FF0DC",
+            "context_sha256": "e45081b9a16317dd5c1213ca2220751abe02fe2522b425ae96a1d299205d2a05",
+            "four_canonical_loader_GP_word_bindings_fresh_exact": {
+              "_gp": "0x80121A58",
+              "sf3_sound_transferring": "0x80122274",
+              "sf3_sound_transfer_callback": "0x80122278",
+              "sf3_sound_bank_head": "0x8012227C",
+              "sf3_sound_midi_head": "0x80122280"
+            },
+            "real_boot_GP_entry_plus124_128_and_closed_BSS28to16_verified": true,
+            "three_closed_J_targets300_136_300_five_real_JALs_only": true,
+            "five_actual_JAL_targets": [
+              "0x801081D8",
+              "0x801083A4",
+              "0x801087D0",
+              "0x80108830",
+              "0x80108860"
+            ],
+            "callback_one_signed_LO256_linked_BOTH_LUI76_188": "0x800FF94C",
+            "callback48_independently_unique_GP_fields_only": true,
+            "all_other_words_relative_branches_and_delays_fixed": true,
+            "loader_SW0_parent_LW24_SW284_getter_LW324_co_bind_same_fullword": true,
+            "callback_pointer_slot_and_other_canonical_words_separately_decoded": true,
+            "observed_opcode3_value_hits_NOT_verified_runtime_usage_claim": [
+              "0x801BE800",
+              "0x801BEC44"
+            ],
+            "full_uint32_word_zero_to1_other_values0_no_underlying_boolean_claim": true,
+            "existing_min4_uint32_alias_no_new_data_name_type_or_definition": true,
+            "native_JR4_real_SLTIU1_return_delay8_all3instructions_closed12": true,
+            "parent300_callback48_callees_boot_data_or_alignment_extra_C": false,
+            "no_bank_record_layout_callback_ABI_runtime_DMA_status_units_or_owner_claim": true,
+            "OWNcomplete12_from_native_peer_mixed_module_body_NOT_read_or_cherry_picked": true
+          },
+          "demo_ntsc": {
+            "whole336_Init24_Bank300_Getter12_unique_ALL7": true,
+            "context_address": "0x800FF8FC",
+            "context_sha256": "620d24785e1e40a4779dd9756c64d9c25b43336041488523c67f93527eca6f02",
+            "four_canonical_loader_GP_word_bindings_fresh_exact": {
+              "_gp": "0x801223F0",
+              "sf3_sound_transferring": "0x80122C5C",
+              "sf3_sound_transfer_callback": "0x80122C60",
+              "sf3_sound_bank_head": "0x80122C64",
+              "sf3_sound_midi_head": "0x80122C68"
+            },
+            "real_boot_GP_entry_plus124_128_and_closed_BSS28to16_verified": true,
+            "three_closed_J_targets300_136_300_five_real_JALs_only": true,
+            "five_actual_JAL_targets": [
+              "0x80108A9C",
+              "0x80108C68",
+              "0x80109084",
+              "0x801090E4",
+              "0x80109114"
+            ],
+            "callback_one_signed_LO256_linked_BOTH_LUI76_188": "0x8010016C",
+            "callback48_independently_unique_GP_fields_only": true,
+            "all_other_words_relative_branches_and_delays_fixed": true,
+            "loader_SW0_parent_LW24_SW284_getter_LW324_co_bind_same_fullword": true,
+            "callback_pointer_slot_and_other_canonical_words_separately_decoded": true,
+            "observed_opcode3_value_hits_NOT_verified_runtime_usage_claim": [
+              "0x801BCA94",
+              "0x801BCEF4"
+            ],
+            "full_uint32_word_zero_to1_other_values0_no_underlying_boolean_claim": true,
+            "existing_min4_uint32_alias_no_new_data_name_type_or_definition": true,
+            "native_JR4_real_SLTIU1_return_delay8_all3instructions_closed12": true,
+            "parent300_callback48_callees_boot_data_or_alignment_extra_C": false,
+            "no_bank_record_layout_callback_ABI_runtime_DMA_status_units_or_owner_claim": true,
+            "OWNcomplete12_from_native_peer_mixed_module_body_NOT_read_or_cherry_picked": true
+          },
+          "demo_pal_s": {
+            "whole336_Init24_Bank300_Getter12_unique_ALL7": true,
+            "context_address": "0x800FDCF8",
+            "context_sha256": "e7bbe5a0f3b32f36c7515fe642258de032be2fb2091d63e7ad56f04c0e55901e",
+            "four_canonical_loader_GP_word_bindings_fresh_exact": {
+              "_gp": "0x801202A0",
+              "sf3_sound_transferring": "0x80120AB4",
+              "sf3_sound_transfer_callback": "0x80120AB8",
+              "sf3_sound_bank_head": "0x80120ABC",
+              "sf3_sound_midi_head": "0x80120AC0"
+            },
+            "real_boot_GP_entry_plus124_128_and_closed_BSS28to16_verified": true,
+            "three_closed_J_targets300_136_300_five_real_JALs_only": true,
+            "five_actual_JAL_targets": [
+              "0x80106D94",
+              "0x80106F60",
+              "0x8010737C",
+              "0x801073DC",
+              "0x8010740C"
+            ],
+            "callback_one_signed_LO256_linked_BOTH_LUI76_188": "0x800FE568",
+            "callback48_independently_unique_GP_fields_only": true,
+            "all_other_words_relative_branches_and_delays_fixed": true,
+            "loader_SW0_parent_LW24_SW284_getter_LW324_co_bind_same_fullword": true,
+            "callback_pointer_slot_and_other_canonical_words_separately_decoded": true,
+            "observed_opcode3_value_hits_NOT_verified_runtime_usage_claim": [
+              "0x801B9914",
+              "0x801B9D58"
+            ],
+            "full_uint32_word_zero_to1_other_values0_no_underlying_boolean_claim": true,
+            "existing_min4_uint32_alias_no_new_data_name_type_or_definition": true,
+            "native_JR4_real_SLTIU1_return_delay8_all3instructions_closed12": true,
+            "parent300_callback48_callees_boot_data_or_alignment_extra_C": false,
+            "no_bank_record_layout_callback_ABI_runtime_DMA_status_units_or_owner_claim": true,
+            "OWNcomplete12_from_native_peer_mixed_module_body_NOT_read_or_cherry_picked": true
+          }
+        },
+        "both_true_named_original_MAP24_300_12_48_extents_and_EXE_MAP_SHAs_verified": true,
+        "canonical_Init24_four_word_GP_bindings_and_boot_GP_freshly_rechecked": true,
+        "getter_full_word_zero_predicate_existing_min4_uint32_alias": true,
+        "all264_prior_names_and_intervals_excluded_before_compiler": true,
+        "no_original_bank_layout_callback_ABI_underlying_boolean_runtime_DMA_units_owner_or_data_claim": true,
+        "no_unverified_SF2_zero_direct_reference_claim_imported": true,
+        "whole12_real_SLTIU_return_delay8_no_alignment_or_extra_reference_C": true,
+        "existing_native_SDA_profile_no_new_flags_types_or_forcing": true
+      },
+      "behavior_notes": "Return1iffFULL32-bitexistingmin4sf3_sound_transferring wordzero,else0/no rawwordreturn/narrowing/underlyingbool/runtimeDMAstatus/units/origin/ownership/SDKtype/capacity/ABI/dataemitclaim.OWNcompleteC12/peerPUBLICmetadataONLY/mixedpublicmodulebodyNOTread (2oldfunctions alreadycanonical/discontiguous)/no partialmodule orELFfragment/duplicateC. Whole336+callback48 uniqueall7/realboot+canonicalInit24/fourGPwords/originalMAPs verified BEFOREC.Onlygetter12/LW0-JR4-realSLTIU1delay8 credited; parent300/callback48/callees/boot/data/alignment0extraC."
+    },
+    {
       "name": "snd_GetXAPos",
       "address": "0x800FBDF8",
       "size": 12,

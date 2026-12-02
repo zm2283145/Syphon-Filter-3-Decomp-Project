@@ -282,6 +282,7 @@ SfAddress snd_GetVoiceStatusPtr(uint32_t voice);
 void snd_InitVoiceAllocator(void);
 uint32_t snd_GetTick(void);
 uint32_t snd_GetXAPos(void);
+uint32_t snd_IsCurrentTransferComplete(void);
 extern uint32_t sf3_sound_transferring;
 extern SfAddress sf3_sound_transfer_callback;
 extern SfAddress sf3_sound_bank_head;

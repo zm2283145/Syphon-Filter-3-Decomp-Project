@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **264 exact C functions, 27,484 code bytes**:
-27 source adaptations from SF1, 161 from SF2, and 76 independently reconstructed
+The SF3 retail build now has **265 exact C functions, 27,496 code bytes**:
+27 source adaptations from SF1, 161 from SF2, and 77 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -1684,8 +1684,29 @@ the SF3 code returns the matching node address.
 | `GetVideoMode` | `0x800EFDF0` | `0x800F8FF8` | 16 |
 | `EGSMathArccos` | `0x8002917C` | `0x80029E88` | 80 |
 | `EGSMathINT_SolveLinear3VectorEquationForParameters` | `0x8002386C` | `0x800245D8` | 88 |
-| **SF3 map-guided/native subtotal** | | | **5,596** |
-| **Grand total** | | | **27,484** |
+| `snd_IsCurrentTransferComplete` | `0x800F55A4` | `0x800FEFFC` | 12 |
+| **SF3 map-guided/native subtotal** | | | **5,608** |
+| **Grand total** | | | **27,496** |
+
+The **own reconstruction** 12-byte transfer-complete predicate returns 1
+exactly when the **full** existing `sf3_sound_transferring` word is zero,
+otherwise 0. It does not return the raw word or narrow it to a flag. The
+underlying word is not assumed boolean, and no runtime DMA guarantee,
+units, original type, ownership or host ABI is inferred. The actual
+JR4/SLTIU1 delay8 is preserved; no data definition or alignment is credited.
+
+Public SF2 `201bdb25ee7559f1340cf900314d98cfbffe2fd3` supplied a metadata
+lead, not this C body. Its mixed module already contained two separately
+canonical SF3 functions, so that body was excluded before reading or
+compiling instead of partially importing it or duplicating their credit.
+Before own C, the full loader24/bank300/getter12 context336 and genuine
+callback48 were independently unique in all seven inputs. Actual boot
+GP, the existing loader's four word bindings, both original maps and
+hashes, five real calls, three closed jumps and the callback's paired
+address carriers were checked. Context300, callback48, callees, boot and
+data remain reference-only. Both first private and identical public whole
+C match all seven executables using the existing CDK/G8/native-SDA
+profile, without new types, settings or forcing.
 
 The **own reconstruction** 88-byte linear-vector wrapper reads three full
 signed words at offsets 0/4/8 from each of four **16-byte-stride** records.
@@ -2149,7 +2170,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 264 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 265 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -2184,7 +2205,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 27,484 exact bytes, 27,432 lie in the main code scope
+module ownership. Of the 27,496 exact bytes, 27,444 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 
