@@ -1,0 +1,55 @@
+{
+  "version": "SCUS_946.40_MAIN",
+  "compiler": "gcc-2.7.2-cdk",
+  "compiler_flags": [
+    "-quiet",
+    "-O2",
+    "-G8",
+    "-mips1",
+    "-mcpu=3000",
+    "-msoft-float"
+  ],
+  "assembler_version": "2.77",
+  "functions": [
+    {
+      "name": "MenuFunction_00458",
+      "scope": "menu2_overlay",
+      "address": "0x801425a8",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256; name is SF2 provisional label",
+      "size": 72,
+      "target_sha256": "315c23a0af36987fb902f8cafc9aebe51201b215f4c28bf91fec5d6eb52499b1",
+      "target_file": "BIN/MENU2.OVL",
+      "target_file_offset": "0x430",
+      "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "source_path": "src/recovered/menu_peer_0458.c",
+      "linker_symbols": {
+        "MenuCallee_8008FFC4": "0x8008FFC4",
+        "MenuCallee_8008FCD8": "0x8008FCD8",
+        "MenuCallee_80090028": "0x80090028",
+        "MenuCallee_800907A4": "0x800907A4"
+      },
+      "source_provenance": "SF3 retail MENU2 complete 72-byte native body independently checked at this separate file offset. It is byte-identical to the proven MENU placement and separately rebuilt with the same authored natural C. MENU2 is a distinct physical target/reported unit; no runtime load-address or original-symbol claim.",
+      "report_unit": "MENU2_MenuFunction_00458_0430"
+    },
+    {
+      "name": "MenuFunction_03A6C",
+      "scope": "menu2_overlay",
+      "address": "0x80145bbc",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256; name is SF2 provisional label",
+      "size": 72,
+      "target_sha256": "6a2dc7937f5f3bf8d3bf2e6b1d25c4cbbf22348dc34eec30f525380083068bb5",
+      "target_file": "BIN/MENU2.OVL",
+      "target_file_offset": "0x3D14",
+      "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "source_path": "src/recovered/menu_peer_3a6c.c",
+      "linker_symbols": {
+        "MenuCallee_8008FFC4": "0x8008FFC4",
+        "MenuCallee_8008FCD8": "0x8008FCD8",
+        "MenuCallee_80090028": "0x80090028",
+        "MenuCallee_800907A4": "0x800907A4"
+      },
+      "source_provenance": "SF3 retail MENU2 complete 72-byte native body independently checked at this separate file offset. It is byte-identical to the proven MENU placement and separately rebuilt with the same authored natural C. MENU2 is a distinct physical target/reported unit; no runtime load-address or original-symbol claim.",
+      "report_unit": "MENU2_MenuFunction_03A6C_3D14"
+    }
+  ]
+}
