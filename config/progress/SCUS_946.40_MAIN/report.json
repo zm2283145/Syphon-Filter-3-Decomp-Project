@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.6776972,
+    "fuzzy_match_percent": 2.6800287,
     "total_code": "1029392",
-    "matched_code": "27564",
-    "matched_code_percent": 2.6776972,
+    "matched_code": "27588",
+    "matched_code_percent": 2.6800287,
     "matched_data_percent": 100.0,
-    "total_functions": 1966,
-    "matched_functions": 271,
-    "matched_functions_percent": 13.784334,
+    "total_functions": 1967,
+    "matched_functions": 272,
+    "matched_functions_percent": 13.828164,
     "complete_data_percent": 100.0,
-    "total_units": 409
+    "total_units": 411
   },
   "units": [
     {
@@ -20427,16 +20427,16 @@
     {
       "name": "core/unrecovered_800FB54C",
       "measures": {
-        "total_code": "376",
+        "total_code": "152",
         "matched_data_percent": 100.0,
-        "total_functions": 5,
+        "total_functions": 4,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "376",
+          "size": "152",
           "metadata": {}
         }
       ],
@@ -20464,12 +20464,71 @@
           "size": "16",
           "metadata": {},
           "address": "136"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md"
+      }
+    },
+    {
+      "name": "core/snd_XAFunctionsNeeded",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "24",
+        "matched_code": "24",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_800FB5E4",
-          "size": "224",
+          "name": ".text",
+          "size": "24",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "snd_XAFunctionsNeeded",
+          "size": "24",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "152"
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/sound_xa_constructor.c"
+      }
+    },
+    {
+      "name": "core/unrecovered_800FB5FC",
+      "measures": {
+        "total_code": "200",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "200",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "sub_800FB5FC",
+          "size": "200",
+          "metadata": {},
+          "address": "0"
         }
       ],
       "metadata": {

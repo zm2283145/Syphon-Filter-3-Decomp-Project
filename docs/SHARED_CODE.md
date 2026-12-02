@@ -1,7 +1,7 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **272 exact C functions, 27,616 code bytes**:
-27 source adaptations from SF1, 161 from SF2, and 84 independently reconstructed
+The SF3 retail build now has **273 exact C functions, 27,640 code bytes**:
+27 source adaptations from SF1, 161 from SF2, and 85 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
 
@@ -1692,8 +1692,28 @@ the SF3 code returns the matching node address.
 | `snd_PauseAllSoundEvents` | `0x800FE6DC` | `0x80107E74` | 16 |
 | `snd_UnpauseAllSoundEvents` | `0x800FE6EC` | `0x80107E84` | 12 |
 | `snd_SetXACallbackFunction` | `0x800F2F00` | `0x800FB6C4` | 20 |
-| **SF3 map-guided/native subtotal** | | | **5,728** |
-| **Grand total** | | | **27,616** |
+| `snd_XAFunctionsNeeded` | `0x800F2E20` | `0x800FB5E4` | 24 |
+| **SF3 map-guided/native subtotal** | | | **5,752** |
+| **Grand total** | | | **27,640** |
+
+The **own reconstructed** XAFunctionsNeeded24 stores the full raw
+address of actual ProcessXATick200 (`0x800FB5FC` in retail) to the
+separate mutable minimum-four-byte word at `0x801221B8`. Its incomplete
+extern byte-array code-entry view is **address-only**, following existing
+code-entry views; it neither reads/emits code payload nor claims a
+function type or callback ABI. The word alias and void store API are
+authored, not original SDK names/types, ownership, allocation, units,
+return/status semantics or host ABI claims.
+
+Before this separate C attempt, the complete context244 was freshly
+unique in all seven inputs. Both constructor LUI/low address pairs,
+actual SDK56/canonical getter calls, fixed remaining instructions,
+canonical setter20 and its three word bindings, both maps/hashes and
+real boot GP were rechecked. The first ordinary private and identical
+public whole24 match all seven inputs with default CDK/G8/G0, using
+the native LUI pairs rather than forcing GP addressing. No new types,
+flags, barriers or other forcing are used. Tick200, the existing
+setter20, callees, boot, data and alignment gain no additional credit.
 
 The **own reconstructed** 20-byte XA registration routine stores the
 three full raw input words, in order, to retail `0x8012210C`,
@@ -2252,7 +2272,7 @@ SF2 commit `aed4e4d8bac3210906c6f870611f3a45929157f0` also rebuilt
 `ShadowCalculateProjectionMatrixTranslation` exactly in SF2 retail.
 
 The tracked C compiles with pinned `gcc-2.7.2-cdk` or `gcc-2.7.2-psx`,
-maspsx, and GNU MIPS binutils to all 272 exact SF3 retail function bodies.
+maspsx, and GNU MIPS binutils to all 273 exact SF3 retail function bodies.
 Compiler selections and assembler flags are recorded per function;
 `SpriteSetMultiXY` also uses `--expand-div`. Reproduce locally with
 the supplied retail executable:
@@ -2287,7 +2307,7 @@ The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
 structure views are bounded by observed field accesses, and filenames under
 `src/recovered/` indicate current organization rather than proven original
-module ownership. Of the 27,616 exact bytes, 27,564 lie in the main code scope
+module ownership. Of the 27,640 exact bytes, 27,588 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).
 

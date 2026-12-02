@@ -297,6 +297,9 @@ void snd_SetXACallbackFunction(uint32_t callback, uint32_t argument, uint32_t co
 extern uint32_t sf3_xa_callback_word;
 extern uint32_t sf3_xa_callback_argument_word;
 extern uint32_t sf3_xa_callback_context_word;
+void snd_XAFunctionsNeeded(void);
+extern uint8_t sf3_xa_process_tick_entry[];
+extern SfAddress sf3_xa_tick_handler_word;
 extern uint32_t sf3_sound_transferring;
 extern SfAddress sf3_sound_transfer_callback;
 extern SfAddress sf3_sound_bank_head;
