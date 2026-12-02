@@ -139,7 +139,7 @@ file in all five builds:
 | NTSC demo | `0xA04` | `0x9E4` |
 | PAL demo | `0x9E4` | `0x9C4` |
 
-`tools/verify_menu_transform_references.py` checks each full file hash,
+`tools/verify_menu_overlay_references.py` checks each full file hash,
 unique body offset, and body hash for the first two routines. The extra builds are
 reference evidence only; ByteMatch credits the four retail placements. MENU
 now verifies **23 functions / 1,740 exact C bytes**.
@@ -153,7 +153,17 @@ other four builds: August `0xC60/0xC18`, October `0xC44/0xBFC`, NTSC demo
 all three transform bodies in all five builds. Only retail receives ByteMatch
 credit. MENU now verifies **24 functions / 1,840 exact C bytes**.
 
+The SF2 `MenuFunction_00B80` C reconstructs a full 100-byte SF3 retail body
+at MENU `0x4E8` and a byte-identical MENU2 body at `0x4A0`. Only the loaded
+state global address changes from the SF2 body; SF3 retail uses
+`0x8012D79C`. All fixed instructions are unchanged in August, October,
+NTSC demo, and PAL demo as well, with each build's own load offset. The
+reference verifier checks each full file hash and complete body, masking
+only that one proven relocation word when comparing the five builds.
+These extra builds receive no tracker credit. MENU now verifies
+**25 functions / 1,940 exact C bytes**.
+
 ```powershell
 python tools/match_menu_pending.py --verify --analysis-root D:\Claude\SF3\analysis
-python tools/verify_menu_transform_references.py --analysis-root D:\Claude\SF3\analysis
+python tools/verify_menu_overlay_references.py --analysis-root D:\Claude\SF3\analysis
 ```

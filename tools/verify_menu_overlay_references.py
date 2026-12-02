@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check reference-build occurrences of retail-matched MENU transforms.
+"""Check reference-build occurrences of retail-matched MENU code.
 
 These checks corroborate identity; only the retail manifest receives progress
 credit. The game files remain outside the repository.
@@ -52,6 +52,14 @@ THIRD_OFFSETS = {
     "demo_ntsc": {"MENU.OVL": 0xC34, "MENU2.OVL": 0xC14},
     "demo_pal_s": {"MENU.OVL": 0xC14, "MENU2.OVL": 0xBF4},
 }
+STATE_BODY_SIZE = 100
+STATE_BODY = {
+    "retail": (0x4E8, 0x4A0, "378f2a49a79ecbc10143094c5d0bf85a909a55596a518d9d6a5b3db38be57d9d"),
+    "august": (0x504, 0x4BC, "34e1324a9e3f6a7e014dad80cfc06d6847f41726768478dd8089831193222941"),
+    "october": (0x4E8, 0x4A0, "74fabc7526d2d8175c6e46c16e99024df0596792e8063817475a214afbac3ed3"),
+    "demo_ntsc": (0x4D8, 0x4B8, "cae8812730d496116c5dadbbaac9d37f9b020f43ed055f7e5f7e9d507755ee49"),
+    "demo_pal_s": (0x4B8, 0x498, "52f0e9a2ea7d3d50e3671e1b5972fb0e9b2f929a148f5812575336026a56b8eb"),
+}
 
 
 def sha(data):
@@ -62,6 +70,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--analysis-root", type=Path, required=True)
     args = parser.parse_args()
+    state_retail = (args.analysis_root / "retail/extracted/BIN/MENU.OVL").read_bytes()[0x4E8:0x54C]
     for build, files in FILES.items():
         for name, (offset, full_sha) in files.items():
             path = args.analysis_root / build / "extracted/BIN" / name
@@ -83,8 +92,17 @@ def main():
                     or data.find(third) != third_offset
                     or data.find(third, third_offset + 1) != -1):
                 raise ValueError(f"Reference body differs: {path} +0x{third_offset:X}")
-            print(f"{build} {name}: 0x{offset:X}, 0x{second_offset:X}, 0x{third_offset:X} exact")
-    print("Verified 30 occurrences in 5 builds; only 6 retail placements are tracked.")
+            menu_offset, menu2_offset, state_sha = STATE_BODY[build]
+            state_offset = menu_offset if name == "MENU.OVL" else menu2_offset
+            state = data[state_offset:state_offset + STATE_BODY_SIZE]
+            if (sha(state) != state_sha
+                    or state[:4] + state[8:] != state_retail[:4] + state_retail[8:]
+                    or data.find(state) != state_offset
+                    or data.find(state, state_offset + 1) != -1):
+                raise ValueError(f"Reference body differs: {path} +0x{state_offset:X}")
+            print(f"{build} {name}: 0x{offset:X}, 0x{second_offset:X}, "
+                  f"0x{third_offset:X}, 0x{state_offset:X} verified")
+    print("Verified 40 occurrences in 5 builds; only 8 retail placements are tracked.")
 
 
 if __name__ == "__main__":

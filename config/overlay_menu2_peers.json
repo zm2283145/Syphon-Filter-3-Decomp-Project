@@ -386,6 +386,24 @@
       "source_path": "src/recovered/menu_transform_0c44.c",
       "source_provenance": "Complete 100-byte retail MENU transform also byte-identical in separate MENU2 placement. Native magic/shift/bias instructions decode to x=input[0]/155+65 and y=input[2]/-153+53; natural CDK C exact. Same full body uniquely observed in both MENU files across August, October, NTSC demo, and PAL demo references. SF2 shares coordinate-transform routine family; original SF3 symbol unproven. Only retail gets tracker credit.",
       "report_unit": "MENU2_MenuTransform_0C44_0BFC"
+    },
+    {
+      "name": "MenuFunction_00B80",
+      "scope": "menu2_overlay",
+      "address": "0x80146000",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256; SF2 offset label provisional for SF3",
+      "size": 100,
+      "target_sha256": "378f2a49a79ecbc10143094c5d0bf85a909a55596a518d9d6a5b3db38be57d9d",
+      "target_file": "BIN/MENU2.OVL",
+      "target_file_offset": "0x4A0",
+      "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "source_path": "src/recovered/menu_peer_0b80.c",
+      "linker_symbols": {
+        "menuState_00B80": "0x8012D79C"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "source_provenance": "SF2 working natural C MenuFunction_00B80 (src/recovered/overlay_menu_round36.c) has the same complete 100B fixed native body in SF3 retail, with only the state global load offset changed. Independently pinned retail MENU and MENU2 physical copies are byte-identical. All four other SF3 builds retain the fixed body at corresponding offsets with distinct global load values; original SF3 name provisional.",
+      "report_unit": "MENU2_MenuFunction_00B80_04A0"
     }
   ]
 }
