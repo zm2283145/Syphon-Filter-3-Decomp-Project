@@ -1,0 +1,113 @@
+{
+  "version": "SCUS_946.40_OVERLAY_ROUND17",
+  "scope": "Two adjacent complete INIT object bounding-box functions at file offsets; only SF3 retail counts toward tracker",
+  "compiler": "gcc-2.7.2-cdk",
+  "compiler_flags": [
+    "-quiet",
+    "-O2",
+    "-G8",
+    "-mips1",
+    "-mcpu=3000",
+    "-msoft-float"
+  ],
+  "assembler_version": "2.77",
+  "source_provenance": "Adapted from SF2 public MIT-licensed src/recovered/overlay_init_round63.c and overlay_init_round65.c; project LICENSE retains 2026 Timur Gagiev copyright and permission notice.",
+  "functions": [
+    {
+      "name": "ObjectMakeMinimumBox",
+      "source_path": "src/recovered/object_bounds_overlay.c",
+      "size": 188,
+      "sf1_nov1998_map_address": "0x80147AAC",
+      "sf2_dec1999_map_address": "0x8016083C"
+    },
+    {
+      "name": "ObjectMakeMaximumBox",
+      "source_path": "src/recovered/object_bounds_overlay.c",
+      "size": 188,
+      "sf1_nov1998_map_address": "0x80147B68",
+      "sf2_dec1999_map_address": "0x801608F8"
+    }
+  ],
+  "profiles": [
+    {
+      "build": "retail",
+      "executable": "SCUS_946.40",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "first_file_offset": "0x5B34",
+      "first_body_sha256": "1d94e45bacc6f927f3b1fccbc52a09c1fa05d10782e918ba339587ea704b382c",
+      "second_body_sha256": "30de78e110bfd550f6f8d78f1357fb74c7e4de4f061572b37de3466a2a331405",
+      "first_embedded_address": "0x801B45E4",
+      "report_units": [
+        "INIT.OVL:ObjectMakeMinimumBox",
+        "INIT.OVL:ObjectMakeMaximumBox"
+      ]
+    },
+    {
+      "build": "august",
+      "executable": "SCES_036.97",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "e63ba90fb863032ff3eaa6c76f49ff78149febb776284dee90281237c80e1eb2",
+      "first_file_offset": "0x60A0",
+      "first_body_sha256": "1d94e45bacc6f927f3b1fccbc52a09c1fa05d10782e918ba339587ea704b382c",
+      "second_body_sha256": "30de78e110bfd550f6f8d78f1357fb74c7e4de4f061572b37de3466a2a331405",
+      "first_embedded_address": "0x801B7760"
+    },
+    {
+      "build": "october",
+      "executable": "SCES_036.97",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "3a5be7d6856166dbcc0929458db776c22b26c716eca21786f24e972b636c6487",
+      "first_file_offset": "0x5B34",
+      "first_body_sha256": "1d94e45bacc6f927f3b1fccbc52a09c1fa05d10782e918ba339587ea704b382c",
+      "second_body_sha256": "30de78e110bfd550f6f8d78f1357fb74c7e4de4f061572b37de3466a2a331405",
+      "first_embedded_address": "0x801B46EC"
+    },
+    {
+      "build": "demo_ntsc",
+      "executable": "SCUS_946.61",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "3d759a1e50cc3ec2b2bb309515d14712e59aee57a3a55f6290fc3c9f21d8cfb2",
+      "first_file_offset": "0x60A0",
+      "first_body_sha256": "1d94e45bacc6f927f3b1fccbc52a09c1fa05d10782e918ba339587ea704b382c",
+      "second_body_sha256": "30de78e110bfd550f6f8d78f1357fb74c7e4de4f061572b37de3466a2a331405",
+      "first_embedded_address": "0x801B2570"
+    },
+    {
+      "build": "demo_pal_s",
+      "executable": "SCED_037.80",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "5c44416655dcb70afae70b8d56873367ea9c11565a72f73b147d2f41af74711a",
+      "first_file_offset": "0x5B34",
+      "first_body_sha256": "1d94e45bacc6f927f3b1fccbc52a09c1fa05d10782e918ba339587ea704b382c",
+      "second_body_sha256": "30de78e110bfd550f6f8d78f1357fb74c7e4de4f061572b37de3466a2a331405",
+      "first_embedded_address": "0x801AF800"
+    }
+  ],
+  "shared_peers": [
+    {
+      "name": "sf1_nov1998",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "6347d271743be87eb80cab747c9ee629132c1cbf93c37a7c9899654471a7e949",
+      "first_file_offset": "0x1EBC",
+      "first_body_sha256": "1d94e45bacc6f927f3b1fccbc52a09c1fa05d10782e918ba339587ea704b382c",
+      "second_body_sha256": "30de78e110bfd550f6f8d78f1357fb74c7e4de4f061572b37de3466a2a331405"
+    },
+    {
+      "name": "sf2_dec1999",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "49a538dcb0f2f7a2a231278c16ac00ba822830adba1f7b19f1cb02bbc510edac",
+      "first_file_offset": "0x5FCC",
+      "first_body_sha256": "1d94e45bacc6f927f3b1fccbc52a09c1fa05d10782e918ba339587ea704b382c",
+      "second_body_sha256": "30de78e110bfd550f6f8d78f1357fb74c7e4de4f061572b37de3466a2a331405"
+    },
+    {
+      "name": "sf2_retail",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+      "first_file_offset": "0x5AF8",
+      "first_body_sha256": "1d94e45bacc6f927f3b1fccbc52a09c1fa05d10782e918ba339587ea704b382c",
+      "second_body_sha256": "30de78e110bfd550f6f8d78f1357fb74c7e4de4f061572b37de3466a2a331405"
+    }
+  ]
+}

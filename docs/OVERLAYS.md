@@ -302,6 +302,24 @@ hashes, placements, call addresses, and executable link anchors. Verify:
 python tools/match_retail_overlays_round16.py --analysis-root analysis
 ```
 
+`ObjectMakeMinimumBox` and `ObjectMakeMaximumBox` add two adjacent 188-byte
+exact retail `INIT.OVL` matches at `0x5B34` and `0x5BF0` (376 bytes total).
+The function names and full boundaries are mapped in the November 1998 SF1
+and December 1999 SF2 prototypes. Both native bodies are byte-identical in
+SF1 November, SF2 December, SF2 retail, and all five supplied SF3 builds.
+The C is adapted from the MIT-licensed SF2 recovered sources, with its
+copyright and permission notice retained in this project's `LICENSE`.
+The pinned CDK compiler rebuilds the two functions as one contiguous exact
+unit for each SF3 build. `config/overlay_retail_round17.json` pins full file
+and function hashes and offsets for all eight game builds. Peer builds are
+cross-game evidence; ByteMatch credits only the two SF3 retail placements.
+Verify the SF3 builds and optionally the peer files with:
+
+```sh
+python tools/match_retail_overlays_round17.py --analysis-root analysis
+python tools/match_retail_overlays_round17.py --sf1-nov-bin ../../SF1/Syphon-Filter-Decompilation/analysis/prototype-1998-11-11/extracted/BIN --sf2-dec-bin ../../SF2/analysis/disc4/extracted/BIN --sf2-retail-bin ../../SF2/analysis/disc1/extracted/BIN
+```
+
 Verify against a locally supplied retail extraction:
 
 ```sh
