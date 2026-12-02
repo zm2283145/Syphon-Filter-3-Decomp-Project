@@ -355,6 +355,22 @@ comparison:
 python tools/match_retail_overlays_round19.py --analysis-root analysis --sf2-retail-bin ../../SF2/analysis/disc1/extracted/BIN
 ```
 
+Three more complete retail `INIT.OVL` C functions come from SF2's newly
+published overlay source: `SYSCameraInit` at `0xEEA0` (116 bytes),
+`BEAMObjInit` at `0x6A48` (144 bytes), and `NPCDispatchInit` at `0xC0A8`
+(148 bytes). All 408 retail bytes rebuild exactly with the pinned PSX GCC.
+Their SF2 retail bodies share every instruction word except address operands.
+The camera and beam functions also rebuild exactly in all four supplied
+non-retail SF3 builds; NPC dispatch rebuilds in the October prototype and PAL
+demo. `PATHObjInit` and `EGSFrameLinkParent` from the same SF2 publication
+were already credited in earlier SF3 rounds. `config/overlay_retail_round20.json`
+pins full file and function hashes, placements, and external symbol addresses.
+Only the three retail placements receive tracker credit. Verify with:
+
+```sh
+python tools/match_retail_overlays_round20.py --analysis-root analysis --sf2-retail-bin ../../SF2/analysis/disc1/extracted/BIN
+```
+
 Verify against a locally supplied retail extraction:
 
 ```sh

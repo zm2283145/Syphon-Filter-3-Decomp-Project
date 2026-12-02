@@ -1,0 +1,344 @@
+{
+  "version": "SCUS_946.40_OVERLAY_ROUND20",
+  "scope": "Three SF2-derived complete SF3 retail INIT functions; only retail receives ByteMatch credit",
+  "compiler": "gcc-2.7.2-psx",
+  "compiler_flags": [
+    "-quiet",
+    "-O2",
+    "-G8",
+    "-mips1",
+    "-mcpu=3000",
+    "-msoft-float"
+  ],
+  "assembler_version": "2.77",
+  "source_provenance": "Adapted from SF2 public MIT-licensed overlay_init_round92.c, overlay_init_round93.c, and overlay_init_round95.c; project LICENSE retains 2026 Timur Gagiev copyright and permission notice.",
+  "functions": [
+    {
+      "name": "SYSCameraInit",
+      "size": 116,
+      "source_path": "src/recovered/sys_camera_init_overlay.c",
+      "sf2_retail_file_offset": "0xEC24",
+      "sf2_retail_body_sha256": "b8192681f15f067fa9d2a3a304ec2b8c5b236c79e080367b8407b0a74b1ccbc4",
+      "symbol_sites": {
+        "Sf3CameraClearRole": [
+          "jal",
+          44
+        ],
+        "Sf3CameraSmallClearRole": [
+          "jal",
+          84
+        ],
+        "Sf3CameraBuffer0": [
+          "addr",
+          4,
+          8
+        ],
+        "Sf3CameraBuffer1": [
+          "addr",
+          52,
+          56
+        ],
+        "Sf3CameraBuffer2": [
+          "addr",
+          72,
+          76
+        ],
+        "Sf3CameraGlobal0": [
+          "addr",
+          20,
+          24
+        ],
+        "Sf3CameraGlobal1": [
+          "addr",
+          28,
+          32
+        ],
+        "Sf3CameraGlobal2": [
+          "addr",
+          36,
+          40
+        ],
+        "Sf3CameraGlobal3": [
+          "addr",
+          92,
+          96
+        ]
+      }
+    },
+    {
+      "name": "BEAMObjInit",
+      "size": 144,
+      "source_path": "src/recovered/beam_obj_init_overlay.c",
+      "sf2_retail_file_offset": "0x6A0C",
+      "sf2_retail_body_sha256": "707b62c1a29e91beac299e94be4345df20264ab8bd2f0047d7686a85a3986014",
+      "symbol_sites": {
+        "Sf3InitLookupObjectRole": [
+          "jal",
+          24
+        ],
+        "Sf3InitObjectTableRole": [
+          "addr",
+          96,
+          100
+        ]
+      }
+    },
+    {
+      "name": "NPCDispatchInit",
+      "size": 148,
+      "source_path": "src/recovered/npc_dispatch_init_overlay.c",
+      "sf2_retail_file_offset": "0xBE84",
+      "sf2_retail_body_sha256": "00cd6c46b0af22d3fdf45b550bc4211edcddb030ce6ebf4e3f7f323d47ac7bf6",
+      "symbol_sites": {
+        "Sf3InitLookupObjectRole": [
+          "jal",
+          44
+        ],
+        "Sf3InitAllocateRole": [
+          "jal",
+          52
+        ],
+        "Sf3InitNpcDataRole": [
+          "jal",
+          68
+        ],
+        "Sf3InitNpcOptionsRole": [
+          "jal",
+          88
+        ],
+        "Sf3InitNpcFinishRole": [
+          "jal",
+          108
+        ],
+        "Sf3InitNpcGlobalRole": [
+          "addr",
+          36,
+          40
+        ]
+      }
+    }
+  ],
+  "profiles": [
+    {
+      "build": "retail",
+      "executable": "SCUS_946.40",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "placements": [
+        {
+          "name": "SYSCameraInit",
+          "file_offset": "0xEEA0",
+          "body_sha256": "7aa55c4d5b14b152ccf1b04b77a7322095be65f4d7bf4e92e6af013565dc3c94",
+          "embedded_address": "0x801BD950",
+          "linker_symbols": {
+            "Sf3CameraClearRole": "0x800266A8",
+            "Sf3CameraSmallClearRole": "0x800F6F00",
+            "Sf3CameraBuffer0": "0x8012B5A0",
+            "Sf3CameraBuffer1": "0x8012B7D0",
+            "Sf3CameraBuffer2": "0x80122320",
+            "Sf3CameraGlobal0": "0x8016EDC0",
+            "Sf3CameraGlobal1": "0x8012231C",
+            "Sf3CameraGlobal2": "0x8012232C",
+            "Sf3CameraGlobal3": "0x80122328"
+          },
+          "report_unit": "INIT.OVL:SYSCameraInit"
+        },
+        {
+          "name": "BEAMObjInit",
+          "file_offset": "0x6A48",
+          "body_sha256": "337e1dca6c980d63b9432f1d03075d50847875b25e07a1bd0df82791d6241cb6",
+          "embedded_address": "0x801B54F8",
+          "linker_symbols": {
+            "Sf3InitLookupObjectRole": "0x80161B70",
+            "Sf3InitObjectTableRole": "0x80121BFC"
+          },
+          "report_unit": "INIT.OVL:BEAMObjInit"
+        },
+        {
+          "name": "NPCDispatchInit",
+          "file_offset": "0xC0A8",
+          "body_sha256": "99d8e66a727530edd6d8080a18288b8e865b50909e0cb344326a05a5535caadd",
+          "embedded_address": "0x801BAB58",
+          "linker_symbols": {
+            "Sf3InitLookupObjectRole": "0x80161B70",
+            "Sf3InitAllocateRole": "0x80026274",
+            "Sf3InitNpcDataRole": "0x8002DE28",
+            "Sf3InitNpcOptionsRole": "0x800254EC",
+            "Sf3InitNpcFinishRole": "0x8007B2A0",
+            "Sf3InitNpcGlobalRole": "0x8012D3C8"
+          },
+          "report_unit": "INIT.OVL:NPCDispatchInit"
+        }
+      ]
+    },
+    {
+      "build": "august",
+      "executable": "SCES_036.97",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "e63ba90fb863032ff3eaa6c76f49ff78149febb776284dee90281237c80e1eb2",
+      "placements": [
+        {
+          "name": "SYSCameraInit",
+          "file_offset": "0xF7D8",
+          "body_sha256": "90f2a0b59c74e709cfc8951c85bdfbb4e75891a7cb75a190ea224fde6d609323",
+          "embedded_address": "0x801C0E98",
+          "linker_symbols": {
+            "Sf3CameraClearRole": "0x80026FD4",
+            "Sf3CameraSmallClearRole": "0x800F8BE0",
+            "Sf3CameraBuffer0": "0x8012D744",
+            "Sf3CameraBuffer1": "0x8012D974",
+            "Sf3CameraBuffer2": "0x801244B4",
+            "Sf3CameraGlobal0": "0x801719D0",
+            "Sf3CameraGlobal1": "0x801244B0",
+            "Sf3CameraGlobal2": "0x801244C0",
+            "Sf3CameraGlobal3": "0x801244BC"
+          }
+        },
+        {
+          "name": "BEAMObjInit",
+          "file_offset": "0x7068",
+          "body_sha256": "dfc852d0d31f0fecceda5a21401fc76ad97db6b58cc15513092e31e951683375",
+          "embedded_address": "0x801B8728",
+          "linker_symbols": {
+            "Sf3InitLookupObjectRole": "0x80164268",
+            "Sf3InitObjectTableRole": "0x80123D88"
+          }
+        }
+      ]
+    },
+    {
+      "build": "october",
+      "executable": "SCES_036.97",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "3a5be7d6856166dbcc0929458db776c22b26c716eca21786f24e972b636c6487",
+      "placements": [
+        {
+          "name": "SYSCameraInit",
+          "file_offset": "0xEEA0",
+          "body_sha256": "47dc480ffaa7ad82522a96d582e93eb90374c98d68e0380400f5b1fc9575d64d",
+          "embedded_address": "0x801BDA58",
+          "linker_symbols": {
+            "Sf3CameraClearRole": "0x80026764",
+            "Sf3CameraSmallClearRole": "0x800F6FE8",
+            "Sf3CameraBuffer0": "0x8012B6C8",
+            "Sf3CameraBuffer1": "0x8012B8F8",
+            "Sf3CameraBuffer2": "0x80122448",
+            "Sf3CameraGlobal0": "0x8016EEC8",
+            "Sf3CameraGlobal1": "0x80122444",
+            "Sf3CameraGlobal2": "0x80122454",
+            "Sf3CameraGlobal3": "0x80122450"
+          }
+        },
+        {
+          "name": "BEAMObjInit",
+          "file_offset": "0x6A48",
+          "body_sha256": "52b3c68e7888dea235ece7095c38be30c851fb93fc098a1ce378f61a3d77fc5e",
+          "embedded_address": "0x801B5600",
+          "linker_symbols": {
+            "Sf3InitLookupObjectRole": "0x80161C78",
+            "Sf3InitObjectTableRole": "0x80121D24"
+          }
+        },
+        {
+          "name": "NPCDispatchInit",
+          "file_offset": "0xC0A8",
+          "body_sha256": "0057a60fbfe767e7922c76217ba6efdcfb50219975997f31c202b2507b75a2ba",
+          "embedded_address": "0x801BAC60",
+          "linker_symbols": {
+            "Sf3InitLookupObjectRole": "0x80161C78",
+            "Sf3InitAllocateRole": "0x80026330",
+            "Sf3InitNpcDataRole": "0x8002DEF8",
+            "Sf3InitNpcOptionsRole": "0x800255A8",
+            "Sf3InitNpcFinishRole": "0x8007B388",
+            "Sf3InitNpcGlobalRole": "0x8012D4F0"
+          }
+        }
+      ]
+    },
+    {
+      "build": "demo_ntsc",
+      "executable": "SCUS_946.61",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "3d759a1e50cc3ec2b2bb309515d14712e59aee57a3a55f6290fc3c9f21d8cfb2",
+      "placements": [
+        {
+          "name": "SYSCameraInit",
+          "file_offset": "0xF7D8",
+          "body_sha256": "914405c1f078ba031c1bda15459191da39f2cc8fc17164f6437533d153cfac67",
+          "embedded_address": "0x801BBCA8",
+          "linker_symbols": {
+            "Sf3CameraClearRole": "0x8002685C",
+            "Sf3CameraSmallClearRole": "0x800F77D4",
+            "Sf3CameraBuffer0": "0x8012C000",
+            "Sf3CameraBuffer1": "0x8012C230",
+            "Sf3CameraBuffer2": "0x80122E30",
+            "Sf3CameraGlobal0": "0x8016C7E0",
+            "Sf3CameraGlobal1": "0x80122E2C",
+            "Sf3CameraGlobal2": "0x80122E3C",
+            "Sf3CameraGlobal3": "0x80122E38"
+          }
+        },
+        {
+          "name": "BEAMObjInit",
+          "file_offset": "0x7068",
+          "body_sha256": "2b4b7ac47b73761a4c550de5d9bac6bdacbb10876cd496d1747c1fa50eb6de30",
+          "embedded_address": "0x801B3538",
+          "linker_symbols": {
+            "Sf3InitLookupObjectRole": "0x8015F078",
+            "Sf3InitObjectTableRole": "0x80122704"
+          }
+        }
+      ]
+    },
+    {
+      "build": "demo_pal_s",
+      "executable": "SCED_037.80",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "5c44416655dcb70afae70b8d56873367ea9c11565a72f73b147d2f41af74711a",
+      "placements": [
+        {
+          "name": "SYSCameraInit",
+          "file_offset": "0xEEA0",
+          "body_sha256": "2029a971d42792e1e0c0de5bdff99448a8e4e3488e948515ff2f441a9feef305",
+          "embedded_address": "0x801B8B6C",
+          "linker_symbols": {
+            "Sf3CameraClearRole": "0x800260C8",
+            "Sf3CameraSmallClearRole": "0x800F5AD4",
+            "Sf3CameraBuffer0": "0x80129F08",
+            "Sf3CameraBuffer1": "0x8012A138",
+            "Sf3CameraBuffer2": "0x80120C88",
+            "Sf3CameraGlobal0": "0x80169CC0",
+            "Sf3CameraGlobal1": "0x80120C84",
+            "Sf3CameraGlobal2": "0x80120C94",
+            "Sf3CameraGlobal3": "0x80120C90"
+          }
+        },
+        {
+          "name": "BEAMObjInit",
+          "file_offset": "0x6A48",
+          "body_sha256": "f08353096d1e37efb261aab94eae9d0181bca25483e3b3c385041acb8cf4aad1",
+          "embedded_address": "0x801B0714",
+          "linker_symbols": {
+            "Sf3InitLookupObjectRole": "0x8015CA70",
+            "Sf3InitObjectTableRole": "0x80120580"
+          }
+        },
+        {
+          "name": "NPCDispatchInit",
+          "file_offset": "0xC0A8",
+          "body_sha256": "2c07f7613f3021e22715aeb814293498068cc89234cbedcbe6bd208724453cef",
+          "embedded_address": "0x801B5D74",
+          "linker_symbols": {
+            "Sf3InitLookupObjectRole": "0x8015CA70",
+            "Sf3InitAllocateRole": "0x80025C94",
+            "Sf3InitNpcDataRole": "0x8002D8B4",
+            "Sf3InitNpcOptionsRole": "0x80024F0C",
+            "Sf3InitNpcFinishRole": "0x8007AB0C",
+            "Sf3InitNpcGlobalRole": "0x8012BD30"
+          }
+        }
+      ]
+    }
+  ],
+  "sf2_retail_init_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7"
+}
