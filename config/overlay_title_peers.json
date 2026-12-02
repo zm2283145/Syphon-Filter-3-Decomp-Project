@@ -81,6 +81,23 @@
         "iCardCheckError": "0x80153458"
       },
       "source_provenance": "Adapted SF2 public natural C at 4da687011f66ba6dadddbc9e91d52c0e567bf8d4 (src/recovered/title_overlay_round3.c) after independent strict full SF3 retail TITLE native proof. Only genuine data-address/JAL fields differ; all fixed instructions retained. Authored external names/types are minimum views, not original SF3 declarations."
+    },
+    {
+      "name": "iInitializeChooser",
+      "scope": "title_overlay",
+      "address": "0x80153114",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256; name follows SF2 working decomp and is provisional for SF3",
+      "size": 20,
+      "target_sha256": "0c93387fd670b00e6dd91516f5bfc056f204964cf14223ea44365bda2f18efb8",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x4F0C",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_initialize_chooser.c",
+      "linker_symbols": {
+        "titleModeWord": "0x80157424"
+      },
+      "source_provenance": "Independent complete 20-byte SF3 retail TITLE body between prior return and next entry; unique among six retail overlays. Natural C sets the same mapped mode word used by the proven iInitializeSave routine. Name follows an SF2 working decomp source and is provisional for SF3; no runtime load-address claim.",
+      "report_unit": "TITLE_iInitializeChooser_4F0C"
     }
   ]
 }

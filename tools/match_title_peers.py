@@ -21,9 +21,10 @@ def load_manifest():
         "iStartFirstLevel": ("0x385C", 44, "src/recovered/title_start_first_level.c"),
         "iExecuteLevel": ("0x3FE8", 64, "src/recovered/title_execute_level.c"),
         "iCardWaitForCompletion": ("0x27F0", 72, "src/recovered/title_card_wait.c"),
+        "iInitializeChooser": ("0x4F0C", 20, "src/recovered/title_initialize_chooser.c"),
     }
     rows = manifest["functions"]
-    if (manifest["version"] != "SCUS_946.40_MAIN" or len(rows) != 4
+    if (manifest["version"] != "SCUS_946.40_MAIN" or len(rows) != len(expected)
             or {row["name"] for row in rows} != set(expected)):
         raise ValueError("Unexpected TITLE function manifest")
     for row in rows:
