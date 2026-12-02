@@ -33,10 +33,14 @@ jobs:
         run: python tools/match_retail_overlays_round4.py --verify
       - name: Rebuild and verify retail title2 multiplayer C
         run: python tools/match_retail_overlays_round5.py
+      - name: Rebuild and verify retail INIT path wrappers
+        run: python tools/match_retail_overlays_round6.py
       - name: Rebuild and verify retail title C
         run: python tools/match_title_peers.py --verify
       - name: Rebuild and verify retail title2 C
         run: python tools/match_title2_peers.py --verify
+      - name: Rebuild and verify retail menu2 C
+        run: python tools/match_menu2_peers.py --verify
       - name: Validate ByteMatch report readiness
         id: bytematch
         run: python tools/bytematch.py --ci

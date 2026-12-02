@@ -33,7 +33,8 @@ def verify(extracted: Path) -> None:
                  "overlay_retail_round2.json", "overlay_menu_pending.json",
                  "overlay_retail_round3.json", "overlay_retail_round4.json",
                  "overlay_retail_round5.json", "overlay_title_peers.json",
-                 "overlay_title2_peers.json", "overlay_retail_round6.json"):
+                 "overlay_title2_peers.json", "overlay_retail_round6.json",
+                 "overlay_menu2_peers.json"):
         if (ROOT / "config" / name).is_file():
             manifests[name] = read_json(name)
     data_by_file = {row["file"]: row for row in data["overlays"]}
