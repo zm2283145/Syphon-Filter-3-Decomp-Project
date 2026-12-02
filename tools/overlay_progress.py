@@ -71,20 +71,42 @@ def level_functions():
         if (offset == module["code_start"] and offset + size == module["code_end"]
                 and row["target_sha256"] != module["code_sha256"]):
             raise ValueError("Whole level C fingerprint differs from its scope")
-        if not (row["linker_symbols"].keys() == row["symbol_sites"].keys()
-                == row["minimum_write_bytes"].keys()):
+        writes = row.get("minimum_write_bytes", {})
+        reads = row.get("minimum_read_bytes", {})
+        references = row.get("function_references", {})
+        if (writes.keys() & reads.keys() or (writes.keys() | reads.keys()) & references.keys()
+                or row["linker_symbols"].keys() != writes.keys() | reads.keys() | references.keys()
+                or row["symbol_sites"].keys() != row["linker_symbols"].keys()):
             raise ValueError("Level symbol binding evidence is incomplete")
         for name, address in row["linker_symbols"].items():
-            width = row["minimum_write_bytes"][name]
-            relative = int(address, 16) - base
+            absolute = int(address, 16)
             sites = row["symbol_sites"][name]
-            if (type(width) is not int or width not in (1, 2, 4)
-                    or len(sites) != 2 or any(type(i) is not int or i < 0
-                                              or i & 3 or i + 4 > size for i in sites)
-                    or int(address, 16) % width
-                    or relative < 0 or relative + width > module["meaningful_end"]
-                    or (relative < module["code_end"]
-                        and relative + width > module["code_start"])):
+            if name in references:
+                reference = references[name]
+                size = reference["size"]
+                if (reference["address"] != address or type(size) is not int
+                        or size <= 0 or size & 3 or absolute & 3
+                        or absolute < int(config["code_start"], 16)
+                        or absolute + size > int(config["code_end_exclusive"], 16)
+                        or len(reference["sha256"]) != 64
+                        or any(c not in "0123456789abcdef" for c in reference["sha256"])
+                        or len(sites) != 1 or type(sites[0]) is not int
+                        or sites[0] < 0 or sites[0] & 3 or sites[0] + 4 > row["size"]):
+                    raise ValueError("Invalid native level callee reference")
+                continue
+            width = (writes if name in writes else reads)[name]
+            if type(width) is not int or width not in (1, 2, 4):
+                raise ValueError("Invalid level minimum access width")
+            relative = absolute - base
+            in_module_data = (0 <= relative and relative + width <= module["meaningful_end"]
+                              and not (relative < module["code_end"]
+                                       and relative + width > module["code_start"]))
+            in_main_noncode = (name in reads
+                               and int(config["code_end_exclusive"], 16) <= absolute
+                               and absolute + width <= base)
+            if (len(sites) != 2 or any(type(i) is not int or i < 0
+                                              or i & 3 or i + 4 > row["size"] for i in sites)
+                    or absolute % width or not (in_module_data or in_main_noncode)):
                 raise ValueError("Invalid level data binding or minimum write view")
     for ranges in intervals.values():
         ranges.sort()

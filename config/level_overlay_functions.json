@@ -66,6 +66,41 @@
         "sf3_fog_africa2_byte": 1
       },
       "source_provenance": "Own authored clear-state label, no recovered original name or initialization/ABI promise. Unique complete straight-line32 at existing code-start40, JR24/NOP28, next distinct prologue at file72. Actual full image/module/name/load-base and each LUI/store binding qualified before C; first ordinary private CDK/default-G0/noGP exact2.017901629s, no variants/qualifiers/barriers/flags/tool forcing. Exactly zero word/word/byte writes to minimum4/4/1 views inside the unclassified post-code tail; extern declarations allocate no data. No original types, complete object sizes, prior contents, ownership or source data credit."
+    },
+    {
+      "name": "SF3FOG_Africa1GatedCall",
+      "module": "AFRICA1.OVL",
+      "source_path": "src/recovered/fog_africa1_gated_call.c",
+      "source_project": "sf3_reconstruction_from_actual_retail_level_overlay",
+      "file_offset": 40,
+      "size": 60,
+      "sector_sha256": "770e9a61fee41f6de5c8d818b7da004d1fea539b9aa0ce49c98e084f5ccbbd87",
+      "target_sha256": "f909a826208783dc3de7c02dfe2f8bae7071508f45b058126ddec05650bfeaca",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "sf3_fog_africa1_gate_word": "0x8012236C",
+        "sf3_fog_africa1_actor_slot": "0x8012D79C",
+        "sf3_fog_africa1_native_call": "0x80043DC4"
+      },
+      "symbol_sites": {
+        "sf3_fog_africa1_gate_word": [0, 4],
+        "sf3_fog_africa1_actor_slot": [20, 24],
+        "sf3_fog_africa1_native_call": [36]
+      },
+      "minimum_write_bytes": {},
+      "minimum_read_bytes": {
+        "sf3_fog_africa1_gate_word": 4,
+        "sf3_fog_africa1_actor_slot": 4
+      },
+      "function_references": {
+        "sf3_fog_africa1_native_call": {
+          "address": "0x80043DC4",
+          "size": 212,
+          "sha256": "9284fc5057a6bc2924e9c335fd2f8018aeeb512b3f0fe17b6edafb57ca6af636"
+        }
+      },
+      "source_provenance": "Own authored label for entire AFRICA1 code60; no original name/prototype/return/ABI/init-dispatch/runtime claim. Before C whole module and code hashes, actual main/INIT runtime base and slot10 binding, complete unique native callee212/JR-next-prologue, current shared canonical gate/actor-slot aliases and recursive own metadata no-prior-C audit passed. On word-gate0 only, read signedhalfword+2 through minimum4 pointed view and call212 once with sign-extended A0/A1=114. No original types/layout/capacity/null-safety/prior-contents/owner guarantee; no root writes/new data allocation/callee C credit. First ordinary private CDK/default-G0/noGP whole60 exact; unchanged public form uses same aliases/flags, no variants/qualifiers/barriers or source/tool forcing."
     }
   ]
 }

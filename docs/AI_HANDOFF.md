@@ -9,7 +9,9 @@ The original checkout at `D:\Claude\SF3` has separate unfinished user work.
 Do not overwrite or import it without reviewing its state.
 
 **Resumed at the user's request.** This source snapshot adds the first retail
-FOG8/32 matches after the preserved R189 wrappers were published at
+AFRICA1 whole60 after the first FOG8/32 round was published as
+`d5f205d56b634b22324dba3d9bdffb2bba9ea303` with successful CI46932403350.
+The preserved R189 wrappers were published at
 `657f589c16a9165aaffa4c951af1e6644b04ba40` with successful push CI46923204550.
 That wrapper batch's published parent is
 `896a1473356b52293d86efa6c7f0a2e65ae1e5c2`; that was a pause/handoff commit
@@ -28,7 +30,7 @@ pickup note or private stash is not evidence of publication.
   **326 / 30,708 bytes** lie in the main executable's ByteMatch code scope;
   one 52-byte shared function lies in an overlay.
 - The six standalone retail overlays have **164 exact C placements / 14,496
-  bytes**. Two FOG functions add 40 bytes. The tracker has **492 exact physical placements / 45,244 bytes**
+  bytes**. Three FOG functions add100 bytes. The tracker has **493 exact physical placements / 45,304 bytes**
   overall. Its full code denominator is **1,255,808 bytes**; data scope is
   **20,664 target-only bytes**.
 - Six standalone overlay categories and four FOG level-overlay categories
@@ -37,7 +39,7 @@ pickup note or private stash is not evidence of publication.
   count each unique scoped unit once.
 - The 19 retail `FOG/*.FOG` containers have four unique level-overlay modules:
   `GENERIC.OVL` 8 code bytes, `AFRICA1.OVL` 60, `AFRICA2.OVL` 1,984, and
-  `JUNGLE3.OVL` 3,476. These **5,528 scoped bytes include 40 exact C bytes**. Sixteen
+  `JUNGLE3.OVL` 3,476. These **5,528 scoped bytes include100 exact C bytes**. Sixteen
   `GENERIC.OVL` copies and the copied standalone overlays are recorded as
   provenance without duplicate ByteMatch coverage. FOG post-code tails and
   `JUNGLE3` pre-code bytes remain unclassified. Level `.BIN` entries are
@@ -121,7 +123,29 @@ Evidence under ignored `local/analysis` includes `resume-fog-native-proof.json`
 `resume-fog-public-result.json`, `resume-fog-baseline.json`,
 `resume-fog-command-receipt.json` and `resume-fog-finish-result.json`.
 Do not overwrite historical receipts as if already-authored C were absent.
-The two sources receive40 code bytes only; the current authored total is448.
+The first two sources receive40 code bytes only. The subsequent Africa1
+source raises FOG credit to100 and the current authored total to449.
+
+## AFRICA1 native gated caller
+
+`SF3FOG_Africa1GatedCall`60 is AFRICA1's entire code `[0x28,0x64)` at
+derived `0x80150978`. Native whole module/code hashes, original load binding,
+word gate `0x8012236C`, actor pointer slot `0x8012D79C`, canonical co-bindings,
+whole unique callee212 at `0x80043DC4`, and recursive own metadata audit
+preceded C. On gate0 it reads signedhalfword+2 through a minimum4 pointed
+view and makes one genuine call with A0 sign-extended/A1=114. Minimum4
+gate/pointer reads are not original types/layout/capacity/null-safety/ABI
+claims. Root writes/allocation and callee C credit are zero.
+
+First ordinary private and unchanged public60 C were exact using the same
+default profile, without variants or forcing. General read/call binding
+validation keeps store width/alignment rules unchanged. All327 shared rows,
+the two earlier FOG rows/C and all435 prior complete ELF modules are retained.
+The first-round native/private receipts remain historical and unchanged.
+New ignored evidence: `fog-africa1-native-proof.json`,
+`fog-africa1-first-c-result.json`, `fog-africa1-baseline.json`,
+`fog-africa1-command-receipt.json`, `fog-africa1-finish-result.json`.
+All19 FOG originals and unchanged code/data denominators remain required.
 
 ## Reproduce this tracker
 
@@ -150,7 +174,7 @@ contain metadata only, never game bytes.
 
 ## Continue bounded rounds
 
-1. Continue retail FOG `AFRICA2.OVL` and `JUNGLE3.OVL` beyond the two
+1. Continue retail FOG `AFRICA2.OVL` and `JUNGLE3.OVL` beyond the three
    now-canonical functions. Runtime loading is grounded, but additional
    whole-function boundaries, calls and field ownership still require proof
    before C. Keep `GENERIC` and copied overlays from being counted
@@ -164,7 +188,7 @@ contain metadata only, never game bytes.
    concentrates on new US retail matches, with regional checking separate.
 3. Investigate FOG header and tail ownership before classifying more bytes
    as data. The current partial code scopes deliberately exclude uncertain
-   bytes; the existing40 FOG code bytes do not establish data credit.
+   bytes; the existing100 FOG code bytes do not establish data credit.
 4. After any change, rebuild the retail report, run the verification commands,
    commit and push confirmed matches with Git CLI, and check the GitHub
    ByteMatch workflow and live tracker totals.

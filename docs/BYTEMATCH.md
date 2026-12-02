@@ -13,7 +13,7 @@ The main-code category covers `0x80010000` through `0x8010B510` (exclusive),
 or 1,029,392 retail bytes. Its 326 reconstructed C routines match 30,708 bytes.
 The six standalone overlay-code intervals cover 220,888 file bytes; 164 verified
 overlay function placements match 14,496 bytes from C. Four FOG level overlay
-intervals add 5,528 scoped code bytes, including two exact C functions / 40 bytes.
+intervals add 5,528 scoped code bytes, including three exact C functions / 100 bytes.
 Reused C bodies in distinct
 retail overlay files are counted at each verified file placement. The
 overlay-data category covers
@@ -30,10 +30,10 @@ count each unique scoped unit once.
 | Category | Total code | Exact C code | File-backed data |
 | --- | ---: | ---: | ---: |
 | `main_code` | 1,029,392 | 30,708 | 0 |
-| `overlays` | 226,416 | 14,536 | 20,664 |
-| `overlay_code` | 226,416 | 14,536 | 0 |
+| `overlays` | 226,416 | 14,596 | 20,664 |
+| `overlay_code` | 226,416 | 14,596 | 0 |
 | `overlay_data` | 0 | 0 | 20,664 |
-| `level_overlay_code` | 5,528 | 40 | 0 |
+| `level_overlay_code` | 5,528 | 100 | 0 |
 | `overlay_init` | 64,560 | 4,392 | 2,072 |
 | `overlay_menu` | 35,048 | 2,924 | 2,424 |
 | `overlay_menu2` | 33,880 | 2,824 | 2,300 |
@@ -41,7 +41,7 @@ count each unique scoped unit once.
 | `overlay_title` | 24,376 | 1,752 | 3,528 |
 | `overlay_title2` | 46,064 | 1,548 | 5,348 |
 | `overlay_generic` | 8 | 8 | 0 |
-| `overlay_africa1` | 60 | 0 | 0 |
+| `overlay_africa1` | 60 | 60 | 0 |
 | `overlay_africa2` | 1,984 | 32 | 0 |
 | `overlay_jungle3` | 3,476 | 0 | 0 |
 

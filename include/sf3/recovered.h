@@ -24,6 +24,7 @@ int32_t CameraDisplay(const SfCameraDisplayView *camera, uint32_t enabled);
 void GameCameraDisplay(const SfCameraDisplayView *camera, uint32_t flags);
 void SF3FOG_GenericNoOp(void);
 void SF3FOG_Africa2ClearState(void);
+void SF3FOG_Africa1GatedCall(void);
 uint32_t EGSHogGetBlockByName(SfHogHandleView4 *handle, const char *name,
                               uint32_t *output);
 uint32_t EGSTextureCreate(SfSpriteRecord44 *texture);

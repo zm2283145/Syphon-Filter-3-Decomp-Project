@@ -20,11 +20,11 @@ class LevelOverlayTests(unittest.TestCase):
     def test_partitions_unique_modules_without_data_or_copy_credit(self):
         units = progress.level_overlay_units()
         self.assertEqual(sum(row["size"] for row in units), 5528)
-        self.assertEqual(sum(row["size"] for row in units if row["recovered"]), 40)
-        self.assertEqual(sum(row["recovered"] for row in units), 2)
+        self.assertEqual(sum(row["size"] for row in units if row["recovered"]), 100)
+        self.assertEqual(sum(row["recovered"] for row in units), 3)
         self.assertEqual(sum(row["size"] for row in units if row["file"] == "FOG/GENERIC.OVL"), 8)
         self.assertEqual(progress.category_totals(units, 0, 0)["level_overlay_code"],
-                         [5528, 40, 0])
+                         [5528, 100, 0])
         for module in progress.level_modules():
             ranges = [(row["offset"], row["offset"] + row["size"])
                       for row in units if row["file"] == "FOG/" + module["name"]]
@@ -38,10 +38,10 @@ class LevelOverlayTests(unittest.TestCase):
                 patch("match_shared.compile_worker") as compile_worker:
             matcher.build_worker(manifest)
         compiled = [call.args[0]["functions"] for call in compile_worker.call_args_list]
-        self.assertEqual(len(compiled), 2)
+        self.assertEqual(len(compiled), 3)
         self.assertTrue(all(len(rows) == 1 for rows in compiled))
         self.assertEqual([rows[0]["address"] for rows in compiled],
-                         ["0x80150978", "0x80150978"])
+                         ["0x80150978", "0x80150978", "0x80150978"])
         self.assertNotEqual(compiled[0][0]["module"], compiled[1][0]["module"])
 
     def test_rejects_wrong_module_extent_fingerprint_and_source(self):
@@ -108,6 +108,21 @@ class LevelOverlayTests(unittest.TestCase):
                     matcher.main()
                 self.assertEqual(exit.exception.code, 2)
                 bootstrap.assert_not_called()
+
+    def test_native_read_and_call_bindings_do_not_accept_store_or_jump(self):
+        body = struct.pack("<III", 0x3C018012, 0x8C22236C, 0x0C010F71)
+        row = {"size": 12, "target_sha256": hashlib.sha256(body).hexdigest(),
+               "symbol_sites": {"gate": [0, 4], "callee": [8]},
+               "minimum_read_bytes": {"gate": 4},
+               "linker_symbols": {"gate": "0x8012236C", "callee": "0x80043DC4"},
+               "function_references": {"callee": {"address": "0x80043DC4",
+                                                  "size": 212, "sha256": "0" * 64}}}
+        matcher.verify_function_bindings(row, body)
+        for load, call in ((0xAC22236C, 0x0C010F71), (0x8C22236C, 0x08010F71)):
+            changed = struct.pack("<III", 0x3C018012, load, call)
+            with self.assertRaises(ValueError):
+                matcher.verify_function_bindings(
+                    dict(row, target_sha256=hashlib.sha256(changed).hexdigest()), changed)
 
     def test_raw_provenance_bytes_survive_autocrlf_checkout(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -28,17 +28,18 @@ its final `jr ra` and delay-slot `nop`. `JUNGLE3.OVL` has 24 bytes between its
 disassembly-based scope. A section map or stronger native usage and ownership
 evidence is still needed to settle whether the short pre-code and post-code ranges are data,
 alignment, or initialized BSS. They have hashes in the manifest but are **not
-credited as data**. The two whole functions below match C; the remaining
-5,488 code bytes and all uncertain non-code ranges remain uncredited.
+credited as data**. The three whole functions below match C; the remaining
+5,428 code bytes and all uncertain non-code ranges remain uncredited.
 
 ## First matched C and actual runtime binding
 
 | Authored function | Unique module | Whole file interval | Derived runtime entry | Exact bytes |
 | --- | --- | --- | --- | ---: |
 | `SF3FOG_GenericNoOp` | `GENERIC.OVL` | `[0x28, 0x30)` | `0x80150978` | 8 |
+| `SF3FOG_Africa1GatedCall` | `AFRICA1.OVL` | `[0x28, 0x64)` | `0x80150978` | 60 |
 | `SF3FOG_Africa2ClearState` | `AFRICA2.OVL` | `[0x28, 0x48)` | `0x80150978` | 32 |
 
-The identical virtual entry belongs to two mutually exclusive module images;
+The identical virtual entry belongs to three mutually exclusive module images;
 the matcher compiles them separately. These are authored labels, not recovered
 original names, formal prototypes, returns or ABI promises. `GENERIC` is the
 entire eight-byte code scope of its independently identified module, not a
@@ -75,6 +76,22 @@ without source variants, qualifiers, barriers or new compiler flags.
 [`config/level_overlay_functions.json`](../config/level_overlay_functions.json)
 records exact hashes, source paths, minimum writes and native evidence.
 
+Africa1's whole 60-byte code scope reads a word gate at `0x8012236C`.
+Only when it is zero does it load the pointer slot at `0x8012D79C`, read a
+signed halfword at pointed offset2, and call native `0x80043DC4` with its
+sign-extended value in A0 and literal114 in A1. The gate and pointer are
+minimum4-byte read views; the pointed view is minimum4 bytes, not an
+original layout or allocation size. No null, index-capacity, owner, original
+type, ABI or initializer-dispatch guarantee is inferred. The root writes no
+data. The callee's entire212-byte unique native body ends before the next
+prologue at `0x80043E98` and receives reference-only credit, not new callee C.
+Whole module identity, canonical slot co-bindings, native control/call bounds
+and an own metadata no-prior-C audit preceded its first private attempt.
+First ordinary private and unchanged public60 C were exact with the same
+existing profile. The general native binder now checks actual reads and
+genuine JALs separately from stores; it changes no compiler flags or alignment
+rules and retains the two previous source bodies and whole ELFs.
+
 Each FOG also carries copied standalone `BIN/MOVIE.OVL`, `MENU.OVL`,
 `TITLE.OVL`, `INIT.OVL`, and `TITLE2.OVL` payloads. Their prefixes match the
 retail standalone OVL files exactly; the remaining sector bytes are `0xCD`.
@@ -102,7 +119,7 @@ retail game bytes belong in Git. Existing output files are checked by hash.
 
 ByteMatch partitions the four unique code intervals into recovered and
 target-only units in `level_overlay_code` and per-module categories. It counts
-two recovered functions / 40 bytes, never their data views. All 19 FOG placements remain
+three recovered functions / 100 bytes, never their data views. All 19 FOG placements remain
 provenance, with `GENERIC.OVL` counted once in the denominator. The source-only
 tracker needs canonical local extracts: run the verifier above with `--out`
 before generating a fresh report. The committed report and CI do not contain

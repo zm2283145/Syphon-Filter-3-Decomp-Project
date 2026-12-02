@@ -21,13 +21,23 @@ def verify_function_bindings(row, body):
     if len(body) != row["size"] or digest(body) != row["target_sha256"]:
         raise ValueError("Original complete level function fingerprint changed")
     for name, sites in row["symbol_sites"].items():
+        if name in row.get("function_references", {}):
+            instruction = int.from_bytes(body[sites[0]:sites[0] + 4], "little")
+            target = int(row["linker_symbols"][name], 16)
+            if instruction != 0x0C000000 | ((target & 0x0FFFFFFF) >> 2):
+                raise ValueError("Native level direct-call binding changed")
+            continue
         upper, store = (int.from_bytes(body[i:i + 4], "little") for i in sites)
         low = store & 0xFFFF
         low = low - 0x10000 if low & 0x8000 else low
         address = ((upper & 0xFFFF) << 16) + low
+        writes = row.get("minimum_write_bytes", {})
+        reads = row.get("minimum_read_bytes", {})
+        widths = {40: 1, 41: 2, 43: 4} if name in writes else {32: 1, 36: 1, 33: 2, 37: 2, 35: 4}
+        minimum = (writes if name in writes else reads)[name]
         if (upper >> 26 != 15 or (upper >> 21) & 31
                 or (upper >> 16) & 31 != (store >> 21) & 31
-                or {40: 1, 41: 2, 43: 4}.get(store >> 26) != row["minimum_write_bytes"][name]
+                or widths.get(store >> 26) != minimum
                 or address != int(row["linker_symbols"][name], 16)):
             raise ValueError("Native level data-store binding changed")
 
@@ -84,6 +94,9 @@ def verify_originals(manifest, image, target):
         if placements["FOG/" + name + ".FOG"]["name"] != module:
             raise ValueError("Level name no longer selects the verified FOG module")
     for row in manifest["functions"]:
+        for reference in row.get("function_references", {}).values():
+            if digest(native(int(reference["address"], 16), reference["size"])) != reference["sha256"]:
+                raise ValueError("Whole native level callee reference changed")
         data = (ROOT / "local/level_overlays" / row["module"]).read_bytes()
         body = data[row["file_offset"]:row["file_offset"] + row["size"]]
         verify_function_bindings(row, body)
