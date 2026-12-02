@@ -568,6 +568,10 @@ void SpriteInit(uint8_t *sprite, int32_t count);
 void snd_ToneOwnerProc(uint32_t tone, uint8_t *owner, int32_t event);
 void iDamageGetDir(const int32_t *source, const uint8_t *object,
                    int32_t *output);
+uint32_t DamageSetDamagedCallback(uint32_t callback_word);
+uint32_t DamageSetDestroyedCallback(uint32_t callback_word);
+extern uint32_t sf_damage_damaged_callback_word;
+extern uint32_t sf_damage_destroyed_callback_word;
 void TextSpriteInitialize(uint8_t *sprites, uint32_t count);
 void ShadowCalculateProjectionMatrixTranslation(const uint8_t *shadow,
                                                  uint8_t *projection);
