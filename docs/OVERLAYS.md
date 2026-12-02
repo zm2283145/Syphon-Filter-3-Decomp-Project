@@ -88,6 +88,21 @@ python tools/match_retail_overlays_round3.py --analysis-root analysis
 The retail TITLE byte-identical file copies inside the main executable are
 only link anchors for this check; runtime loading remains unproven.
 
+`iTitleMovieDone` adds 40 exact retail `TITLE.OVL` bytes at `0x3784`.
+Both SF2 prototype maps name a complete 40-byte routine. The December 1999
+mapped caller invokes `TitleScreenDone` and then `iTitlePushMode(12)`.
+The SF3 retail wrapper has the same fixed eight MIPS words; its two genuine
+call operands resolve to `0x80154060` and `0x80151AF4`. The authored C uses
+role-named external bindings for those two SF3 addresses. Pinned CDK builds
+match the complete retail, August, and October TITLE bodies, each unique in
+its respective overlay set. The two supplied demos differ in this shape and
+are not credited. The callee source and their original SF3 names remain
+unrecovered. Verify the three claimed original files and C builds with:
+
+```sh
+python tools/match_retail_overlays_round4.py --analysis-root analysis
+```
+
 Verify against a locally supplied retail extraction:
 
 ```sh

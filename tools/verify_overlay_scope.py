@@ -31,7 +31,7 @@ def verify(extracted: Path) -> None:
     manifests = {"shared_functions.json": read_json("shared_functions.json")}
     for name in ("overlay_functions.json", "overlay_init_functions.json",
                  "overlay_retail_round2.json", "overlay_menu_pending.json",
-                 "overlay_retail_round3.json"):
+                 "overlay_retail_round3.json", "overlay_retail_round4.json"):
         if (ROOT / "config" / name).is_file():
             manifests[name] = read_json(name)
     data_by_file = {row["file"]: row for row in data["overlays"]}
@@ -81,7 +81,16 @@ def verify(extracted: Path) -> None:
         source_manifest = credit["source_manifest"]
         if source_manifest in manifests:
             source = manifests[source_manifest]
-            if source_manifest == "overlay_retail_round3.json":
+            if source_manifest == "overlay_retail_round4.json":
+                function = source["function"]
+                assert function["name"] == credit["name"] and function["size"] == size
+                retail = next(p for p in source["profiles"] if p["build"] == "retail")
+                assert retail["file"] == credit["file"]
+                assert number(retail["file_offset"]) == start
+                assert retail["file_sha256"] == row["sha256"]
+                assert retail["body_sha256"] == credit["target_sha256"]
+                assert retail["report_unit"] == credit["report_unit"]
+            elif source_manifest == "overlay_retail_round3.json":
                 function = source["function"]
                 assert function["name"] == credit["name"] and function["size"] == size
                 retail = next(p for p in source["profiles"] if p["build"] == "retail")

@@ -1,0 +1,62 @@
+{
+  "version": "SCUS_946.40_OVERLAY_ROUND4",
+  "scope": "Retail TITLE.OVL file-offset code; embedded address only a link anchor, not runtime load proof",
+  "compiler": "gcc-2.7.2-cdk",
+  "compiler_flags": [
+    "-quiet",
+    "-O2",
+    "-G8",
+    "-mips1",
+    "-mcpu=3000",
+    "-msoft-float"
+  ],
+  "assembler_version": "2.77",
+  "function": {
+    "name": "iTitleMovieDone",
+    "source_path": "src/recovered/title_movie_done.c",
+    "size": 40,
+    "sf2_dec1999_map_address": "0x80153078",
+    "sf2_jan2000_map_address": "0x801511E4",
+    "source_provenance": "Own natural C from complete named mapped SF2 original and actual SF3 TITLE bodies; two external SF3 call roles are inferred from SF2 mapped callee names and only their actual JAL addresses are bound."
+  },
+  "profiles": [
+    {
+      "build": "retail",
+      "executable": "SCUS_946.40",
+      "file": "BIN/TITLE.OVL",
+      "file_offset": "0x3784",
+      "file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "embedded_address": "0x801D6ECC",
+      "body_sha256": "414689341bb0fd52c0ee21cebe3b9ad7329c93fd88dae9e6bd4c84accbb8e568",
+      "first_callee": "0x80154060",
+      "second_callee": "0x80151AF4",
+      "report_unit": "TITLE.OVL:iTitleMovieDone"
+    },
+    {
+      "build": "august",
+      "executable": "SCES_036.97",
+      "file": "BIN/TITLE.OVL",
+      "file_offset": "0x3824",
+      "file_sha256": "0930050ea0c5654953a534a9c0288385df827d7c6d5c44e0f03275ec0854e5f3",
+      "embedded_address": "0x801DA540",
+      "body_sha256": "ffd6e441c18aa28aa1896be7cf1bab9fbcd426837936939d9b1b5051535585d1",
+      "first_callee": "0x801562A0",
+      "second_callee": "0x80153CC4"
+    },
+    {
+      "build": "october",
+      "executable": "SCES_036.97",
+      "file": "BIN/TITLE.OVL",
+      "file_offset": "0x3784",
+      "file_sha256": "5a3e6695adbe5a0c360563da5d6a34537b32d163e22b9309ecc8b664d294db48",
+      "embedded_address": "0x801D6FD4",
+      "body_sha256": "bbf1f02c15789f2b771aae03e263f4c1957736ee7c526f435d2b1167b1883da6",
+      "first_callee": "0x80154188",
+      "second_callee": "0x80151C1C"
+    }
+  ],
+  "uncredited_builds": [
+    "demo_ntsc",
+    "demo_pal_s"
+  ]
+}
