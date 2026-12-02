@@ -61,14 +61,19 @@ high bit of the word at `0x8014BF00` (16 bytes). `MemCardInit` at
 `[0x18C0, 0x18F0)` makes three calls to decoded SF3 targets (48 bytes).
 All ten full C bodies compile exactly with the pinned CDK profile; their
 external names and types are minimum views.
-Together the eighteen C routines credit 720 retail overlay code bytes, separately
+The adjacent event status functions at `[0x37A8, 0x37E4)` and
+`[0x37E4, 0x3820)` each assemble four of those event flags into one return
+word, matching the corresponding SF2 routine shape. Their complete 60-byte
+bodies uniquely occur at those retail MOVIE offsets and rebuild exactly under
+the pinned CDK profile using the event globals already proved by the callback
+matches. Together the twenty C routines credit 840 retail overlay code bytes, separately
 from the main EXE.
 
 The retail code partition is `[0x340, 0x4580)` (16,960 bytes, SHA-256
 `c14fd4e2a73ff0e044067f84f0de6e273dc6d9712baf73120c57a223f668ca1f`).
 The preceding string and padding end at `0x33F`. At the far end, the last
 `JR T2` stub has its delay instruction at `0x4578` and a NOP at `0x457C`;
-the data table begins at `0x4580`. The 720 matched C bytes lie within this
+the data table begins at `0x4580`. The 840 matched C bytes lie within this
 code range; the rest remains unmatched.
 
 The same SF2 map lists `movie.data` as `0x1040` bytes and `movie.bss` as
