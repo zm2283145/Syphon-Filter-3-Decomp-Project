@@ -1,0 +1,76 @@
+{
+  "version": "SCUS_946.40_OVERLAY_ROUND10",
+  "scope": "Complete INIT EGSAnimHMDLink function at file offsets; embedded executable addresses are link anchors, not runtime load proof",
+  "compiler": "gcc-2.7.2-psx",
+  "compiler_flags": [
+    "-quiet",
+    "-O2",
+    "-G8",
+    "-mips1",
+    "-mcpu=3000",
+    "-msoft-float"
+  ],
+  "assembler_version": "2.77",
+  "function": {
+    "name": "EGSAnimHMDLink",
+    "source_path": "src/recovered/egs_anim_hmd_link.c",
+    "size": 164,
+    "sf2_dec1999_map_address": "0x80168BC4",
+    "sf2_dec1999_file_offset": "0xE354",
+    "sf2_dec1999_callee": "EGSAnimCreateHMDCache@0x80168920",
+    "jal_word_index": 29
+  },
+  "profiles": [
+    {
+      "build": "retail",
+      "executable": "SCUS_946.40",
+      "file": "BIN/INIT.OVL",
+      "file_offset": "0xE3D0",
+      "file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "body_sha256": "2c73e23fa1b90394cc19889686177c8e105685acbb86bc73cbf99f375d43b20c",
+      "embedded_address": "0x801BCE80",
+      "callee": "0x8016CAA4",
+      "report_unit": "INIT.OVL:EGSAnimHMDLink"
+    },
+    {
+      "build": "august",
+      "executable": "SCES_036.97",
+      "file": "BIN/INIT.OVL",
+      "file_offset": "0xED08",
+      "file_sha256": "e63ba90fb863032ff3eaa6c76f49ff78149febb776284dee90281237c80e1eb2",
+      "body_sha256": "32f0bffc6103b6a6bad72e4a8c3395fce5dbf72c871a98c39b657953247c9e21",
+      "embedded_address": "0x801C03C8",
+      "callee": "0x8016F654"
+    },
+    {
+      "build": "october",
+      "executable": "SCES_036.97",
+      "file": "BIN/INIT.OVL",
+      "file_offset": "0xE3D0",
+      "file_sha256": "3a5be7d6856166dbcc0929458db776c22b26c716eca21786f24e972b636c6487",
+      "body_sha256": "9c634f694f1563814a202248bd5aeb4bb5349388c1176f1533870ea6b7c8d936",
+      "embedded_address": "0x801BCF88",
+      "callee": "0x8016CBAC"
+    },
+    {
+      "build": "demo_ntsc",
+      "executable": "SCUS_946.61",
+      "file": "BIN/INIT.OVL",
+      "file_offset": "0xED08",
+      "file_sha256": "3d759a1e50cc3ec2b2bb309515d14712e59aee57a3a55f6290fc3c9f21d8cfb2",
+      "body_sha256": "e46d888d857fc81e5951cd225d07e9eef54a3f402c29e90c5cbc57740ad1a1de",
+      "embedded_address": "0x801BB1D8",
+      "callee": "0x8016A464"
+    },
+    {
+      "build": "demo_pal_s",
+      "executable": "SCED_037.80",
+      "file": "BIN/INIT.OVL",
+      "file_offset": "0xE3D0",
+      "file_sha256": "5c44416655dcb70afae70b8d56873367ea9c11565a72f73b147d2f41af74711a",
+      "body_sha256": "46ae4ad30d0de9353d6f100b5ba32c5aae6a9fa0136484cb71369f509496d7c3",
+      "embedded_address": "0x801B809C",
+      "callee": "0x801679A4"
+    }
+  ]
+}

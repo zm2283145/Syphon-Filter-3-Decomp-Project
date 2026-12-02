@@ -188,6 +188,21 @@ full original file/function hashes and all placements. Verify with:
 python tools/match_retail_overlays_round9.py --analysis-root analysis
 ```
 
+`EGSAnimHMDLink` adds 164 exact retail `INIT.OVL` bytes at `0xE3D0`.
+The December 1999 SF2 map names and bounds this complete function, and maps
+its callee to `EGSAnimCreateHMDCache`. The authored C links the model to the
+object's HMD record, updates flag and pointer fields, conditionally creates
+the cache, and stores the supplied value. Its complete body compiles exactly
+with the pinned PSX compiler in all five supplied SF3 builds, using each
+build's native JAL target. `config/overlay_retail_round10.json` pins whole
+original file/function hashes, offsets, and executable link anchors. The
+callee's original SF3 name and runtime loader placement remain unverified.
+Reproduce with:
+
+```sh
+python tools/match_retail_overlays_round10.py --analysis-root analysis
+```
+
 Verify against a locally supplied retail extraction:
 
 ```sh
