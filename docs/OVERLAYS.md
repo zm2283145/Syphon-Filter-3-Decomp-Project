@@ -320,6 +320,25 @@ python tools/match_retail_overlays_round17.py --analysis-root analysis
 python tools/match_retail_overlays_round17.py --sf1-nov-bin ../../SF1/Syphon-Filter-Decompilation/analysis/prototype-1998-11-11/extracted/BIN --sf2-dec-bin ../../SF2/analysis/disc4/extracted/BIN --sf2-retail-bin ../../SF2/analysis/disc1/extracted/BIN
 ```
 
+Three more complete retail `INIT.OVL` functions match C adapted from public
+SF2 recovered sources: `InitFunction_0B68C` at `0xB68C` (88 bytes),
+`CollisionDetectorAddToList` at `0xB01C` (92 bytes), and
+`InitFunction_0AFCC` at `0xAFCC` (80 bytes). The neutral `InitFunction` names
+use SF3 retail file offsets; the SF2 source names used SF2 offsets. The flag
+setup body is byte-identical to SF2 retail. The other two retain SF2's full
+instruction shape with changed jump/call addresses. The SF3 retail C rebuild
+is exact for all 260 bytes, and all three C functions also rebuild exactly
+against each of the four supplied non-retail SF3 builds. Only SF3 retail
+placements receive ByteMatch credit. Call/jump fields determine the two
+internal link anchors and one external callee role; they do not establish the
+runtime overlay load address. `config/overlay_retail_round18.json` pins the
+file and body hashes and each build's placements. Verify with:
+
+```sh
+python tools/match_retail_overlays_round18.py --analysis-root analysis
+python tools/match_retail_overlays_round18.py --analysis-root analysis --sf2-retail-bin ../../SF2/analysis/disc1/extracted/BIN
+```
+
 Verify against a locally supplied retail extraction:
 
 ```sh

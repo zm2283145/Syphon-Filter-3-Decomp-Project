@@ -1,0 +1,197 @@
+{
+  "version": "SCUS_946.40_OVERLAY_ROUND18",
+  "scope": "Three complete SF3 retail INIT functions; prototypes and demos are reference-only",
+  "compiler": "gcc-2.7.2-cdk",
+  "compiler_flags": [
+    "-quiet",
+    "-O2",
+    "-G8",
+    "-mips1",
+    "-mcpu=3000",
+    "-msoft-float"
+  ],
+  "assembler_version": "2.77",
+  "source_provenance": "Adapted from SF2 public MIT-licensed overlay_init_round20.c, overlay_init_round45.c, and overlay_init_round19.c; project LICENSE retains 2026 Timur Gagiev copyright and permission notice.",
+  "functions": [
+    {
+      "name": "InitFunction_0B68C",
+      "source_path": "src/recovered/init_flag_setup_overlay.c",
+      "size": 88,
+      "compiler": "gcc-2.7.2-cdk",
+      "sf2_retail_file_offset": "0xB4C8",
+      "sf2_retail_body_sha256": "87ae5f1795426bc4cc06c342d7f66ecbe0e0125140b1ac646c6071fbd59a72f1"
+    },
+    {
+      "name": "CollisionDetectorAddToList",
+      "source_path": "src/recovered/collision_list_overlay.c",
+      "size": 92,
+      "compiler": "gcc-2.7.2-psx",
+      "sf2_retail_file_offset": "0xAE58",
+      "sf2_retail_body_sha256": "20406fcbea36da79520c6de91df8303e663b04158a2babd063160d0dee657daa",
+      "internal_jump_offset": "0x44",
+      "internal_target_offset": "0x50"
+    },
+    {
+      "name": "InitFunction_0AFCC",
+      "source_path": "src/recovered/init_selected_value_overlay.c",
+      "size": 80,
+      "compiler": "gcc-2.7.2-cdk",
+      "sf2_retail_file_offset": "0xAE08",
+      "sf2_retail_body_sha256": "18216333c9bab142d8f8c77f0c6c589058960c8c0602e50cfb114a3b350912d7",
+      "internal_jump_offset": "0x30",
+      "internal_target_offset": "0x3C",
+      "jal_offset": "0x10"
+    }
+  ],
+  "sf2_retail_init_sha256": "94b0089117da794a33b57d3026e3786e288dd9a1e1614bafb41f2ecc091142f7",
+  "profiles": [
+    {
+      "build": "retail",
+      "executable": "SCUS_946.40",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "placements": [
+        {
+          "name": "InitFunction_0B68C",
+          "file_offset": "0xB68C",
+          "body_sha256": "87ae5f1795426bc4cc06c342d7f66ecbe0e0125140b1ac646c6071fbd59a72f1",
+          "embedded_address": "0x801BA13C",
+          "report_unit": "INIT.OVL:InitFunction_0B68C"
+        },
+        {
+          "name": "CollisionDetectorAddToList",
+          "file_offset": "0xB01C",
+          "body_sha256": "f8bfc50628cfa5482a3b4e7375f66da1611f2d7c3fde2492ccec98405688f498",
+          "embedded_address": "0x801B9ACC",
+          "report_unit": "INIT.OVL:CollisionDetectorAddToList",
+          "inferred_link_address": "0x80169994"
+        },
+        {
+          "name": "InitFunction_0AFCC",
+          "file_offset": "0xAFCC",
+          "body_sha256": "8ae6b986fc6204ba002a0a6a40b566d1c38e7af69295ff23a1d18ad2ff6603a1",
+          "embedded_address": "0x801B9A7C",
+          "report_unit": "INIT.OVL:InitFunction_0AFCC",
+          "inferred_link_address": "0x80169944",
+          "select_object_role": "0x80092088"
+        }
+      ]
+    },
+    {
+      "build": "august",
+      "executable": "SCES_036.97",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "e63ba90fb863032ff3eaa6c76f49ff78149febb776284dee90281237c80e1eb2",
+      "placements": [
+        {
+          "name": "InitFunction_0B68C",
+          "file_offset": "0xBF20",
+          "body_sha256": "87ae5f1795426bc4cc06c342d7f66ecbe0e0125140b1ac646c6071fbd59a72f1",
+          "embedded_address": "0x801BD5E0"
+        },
+        {
+          "name": "CollisionDetectorAddToList",
+          "file_offset": "0xB8B0",
+          "body_sha256": "699bc78493a16ba0bdf8ca83b70e155bb0b58655830ffe69e6a6cf3d9f7c5a72",
+          "embedded_address": "0x801BCF70",
+          "inferred_link_address": "0x8016C4A0"
+        },
+        {
+          "name": "InitFunction_0AFCC",
+          "file_offset": "0xB860",
+          "body_sha256": "d648cba484aafbf83aa59d08fd52f2af7292ce96da6cb50773bb1ab63c63b823",
+          "embedded_address": "0x801BCF20",
+          "inferred_link_address": "0x8016C450",
+          "select_object_role": "0x80093574"
+        }
+      ]
+    },
+    {
+      "build": "october",
+      "executable": "SCES_036.97",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "3a5be7d6856166dbcc0929458db776c22b26c716eca21786f24e972b636c6487",
+      "placements": [
+        {
+          "name": "InitFunction_0B68C",
+          "file_offset": "0xB68C",
+          "body_sha256": "87ae5f1795426bc4cc06c342d7f66ecbe0e0125140b1ac646c6071fbd59a72f1",
+          "embedded_address": "0x801BA244"
+        },
+        {
+          "name": "CollisionDetectorAddToList",
+          "file_offset": "0xB01C",
+          "body_sha256": "e65f68e108b6bfa34a6e4be632828789eda29de79072de658066ced3c22273b1",
+          "embedded_address": "0x801B9BD4",
+          "inferred_link_address": "0x80169A9C"
+        },
+        {
+          "name": "InitFunction_0AFCC",
+          "file_offset": "0xAFCC",
+          "body_sha256": "7ed22745ba46dd65d61560d85b3b5f792838ad12b61c14fb6261c92ad64bc41a",
+          "embedded_address": "0x801B9B84",
+          "inferred_link_address": "0x80169A4C",
+          "select_object_role": "0x80092170"
+        }
+      ]
+    },
+    {
+      "build": "demo_ntsc",
+      "executable": "SCUS_946.61",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "3d759a1e50cc3ec2b2bb309515d14712e59aee57a3a55f6290fc3c9f21d8cfb2",
+      "placements": [
+        {
+          "name": "InitFunction_0B68C",
+          "file_offset": "0xBF20",
+          "body_sha256": "87ae5f1795426bc4cc06c342d7f66ecbe0e0125140b1ac646c6071fbd59a72f1",
+          "embedded_address": "0x801B83F0"
+        },
+        {
+          "name": "CollisionDetectorAddToList",
+          "file_offset": "0xB8B0",
+          "body_sha256": "bed580f58a85b36b787f1aa0fe5c68867af4325e003b339d8466fe45a01bc627",
+          "embedded_address": "0x801B7D80",
+          "inferred_link_address": "0x801672B0"
+        },
+        {
+          "name": "InitFunction_0AFCC",
+          "file_offset": "0xB860",
+          "body_sha256": "06fc2142c8afaafa1aa02f2f810c808915d454cc533a1a1e3bc9aac016b1562f",
+          "embedded_address": "0x801B7D30",
+          "inferred_link_address": "0x80167260",
+          "select_object_role": "0x80092AB0"
+        }
+      ]
+    },
+    {
+      "build": "demo_pal_s",
+      "executable": "SCED_037.80",
+      "file": "BIN/INIT.OVL",
+      "file_sha256": "5c44416655dcb70afae70b8d56873367ea9c11565a72f73b147d2f41af74711a",
+      "placements": [
+        {
+          "name": "InitFunction_0B68C",
+          "file_offset": "0xB68C",
+          "body_sha256": "87ae5f1795426bc4cc06c342d7f66ecbe0e0125140b1ac646c6071fbd59a72f1",
+          "embedded_address": "0x801B5358"
+        },
+        {
+          "name": "CollisionDetectorAddToList",
+          "file_offset": "0xB01C",
+          "body_sha256": "a61ffcea54de45a3f69d2f32df344b134ed1bf66f079da5af9c9607da95f0a57",
+          "embedded_address": "0x801B4CE8",
+          "inferred_link_address": "0x80164894"
+        },
+        {
+          "name": "InitFunction_0AFCC",
+          "file_offset": "0xAFCC",
+          "body_sha256": "03dde7a62b9fec3a92be01f70e5c0264649f2eecf1aed913ffa9a19cbd35ba96",
+          "embedded_address": "0x801B4C98",
+          "inferred_link_address": "0x80164844",
+          "select_object_role": "0x80091778"
+        }
+      ]
+    }
+  ]
+}
