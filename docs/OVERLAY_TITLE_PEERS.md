@@ -1,10 +1,10 @@
 # Retail TITLE overlay matches from SF2
 
-Eighteen C routines adapted from SF2 or reconstructed for SF3 have unique,
-complete native bodies in SF3 USA retail `BIN/TITLE.OVL`. The SF3 file SHA-256 is
+Twenty C routines adapted from SF2 or reconstructed for SF3 have complete
+native bodies in SF3 USA retail `BIN/TITLE.OVL`. The SF3 file SHA-256 is
 `3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4`.
-Only genuine data-address and JAL fields change between the SF2 and SF3
-retail bodies; every fixed instruction and branch remains the same.
+Most preserve SF2's fixed instructions and branches after SF3 address
+binding; a few require explicitly documented SF3 constant changes.
 
 | Function | SF3 retail file offset | Exact C bytes | SF3 target SHA-256 |
 | --- | ---: | ---: | --- |
@@ -26,9 +26,11 @@ retail bodies; every fixed instruction and branch remains the same.
 | `iSetupNamer` | `0x4AE0` | 72 | `c4d16db611f573ad71399eb0e81514afd7aa02b9a940d58c114fc6956a8c50f3` |
 | `iCardWriteFile` | `0x28F8` | 92 | `edfe0569ffb43263c7d648ed4fe4c5d58a714205b42444df7f4986a37b1a1023` |
 | `TitleSaveScreen` | `0x6428` | 108 | `83edfff7ffbe719e99c5cbf882bdbf026856e8029ba0330363e443bf34be942a` |
+| `iTitleInit` | `0x1314` | 136 | `e9f232d97f8f294a81a30ac1c060b9b6547f38973ae782c7a595d4252d35b2d8` |
+| `iRemoveWindows` | `0x1018` | 160 | `ce16f653ad33fe3e9dea619411b00992fe5fc6c7ed7c9758f576011f6827d56c` |
 
 The adapted natural C compiles with the project's pinned CDK/PSX profiles to all
-1,380 retail target bytes. `iInitializeChooser` writes 1 to the same mode word
+1,676 retail target bytes. `iInitializeChooser` writes 1 to the same mode word
 used by `iInitializeSave`; its 20-byte body lies between a preceding return
 and the next function entry. Its label follows the SF2 working decomp and is
 not established as an original SF3 symbol. Addresses in
@@ -57,6 +59,7 @@ The 148-byte `iTitleCheat` body is documented in
 `docs/TITLE_CHEAT_MENU_STORE.md`; SF3's cheat mask differs from SF2's.
 The three further SF2 leads and their distinct retail TITLE/TITLE2 placements
 are documented in `docs/D6_OVERLAY_MATCHES.md`.
+The two older TITLE functions are documented in `docs/OLDER_OVERLAY_MATCHES.md`.
 External names and C types are minimum views, and callee C is not credited.
 No match for `TITLE2.OVL` is counted here.
 

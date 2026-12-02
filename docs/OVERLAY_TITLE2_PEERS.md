@@ -1,6 +1,6 @@
 # Retail TITLE2 overlay matches
 
-Fourteen C routines have separate, complete native bodies in the USA retail
+Sixteen C routines have separate, complete native bodies in the USA retail
 `BIN/TITLE2.OVL` file. Shared TITLE functions are linked against their own
 TITLE2 addresses. `iSetupMpPlayer` adapts published SF2 C; the two mode-pop
 wrappers and four contiguous operation queue functions compile exactly at
@@ -27,12 +27,14 @@ JAL targets.
 | `iTitleRestart` | `0x29BC` | 156 | `d5ef959f6415cb731f0cfd8f5ae6cc050e920ddbca651ce82098a039cb49db05` |
 | `iSetupNamer` | `0x55B4` | 72 | `08a480d130ebfdca50fea17d10455f025151f2491547ec84a782dcd3b9486ead` |
 | `iCardWriteFile` | `0x38CC` | 92 | `cf79776a859718a73608af46813685057801b3041294bf92ea3324f7d7c24c14` |
+| `iTitleInit` | `0x233C` | 136 | `e9f232d97f8f294a81a30ac1c060b9b6547f38973ae782c7a595d4252d35b2d8` |
+| `iRemoveWindows` | `0x1F7C` | 160 | `ce16f653ad33fe3e9dea619411b00992fe5fc6c7ed7c9758f576011f6827d56c` |
 
 The first three authored C files are separately linked with independently
 decoded TITLE2 bindings. The `iSetupMpPlayer` body multiplies its input index
 by 50 and copies 100 bytes; SF2's published routine indexes 20-byte entries.
 The adapted C compiles exactly under the pinned CDK/PSX profiles. These are
-**1,092 TITLE2 file bytes** beyond the TITLE file's own matches; the
+**1,388 TITLE2 file bytes** beyond the TITLE file's own matches; the
 two overlay files are separate ByteMatch targets. Original source types and
 runtime load addresses remain unproven. The physical retail verifier checks
 that each complete body occurs at its pinned retail placement. The two
@@ -45,6 +47,8 @@ internal jump evidence, and cross-build checks.
 The controller choice and restart bodies are documented in
 `docs/TITLE2_MP_CONTROLLER.md` and `docs/TITLE_RESTART.md`.
 The two further TITLE2 matches are documented in `docs/D6_OVERLAY_MATCHES.md`.
+The two byte-identical older TITLE matches are documented in
+`docs/OLDER_OVERLAY_MATCHES.md`.
 
 ```powershell
 python tools/match_title2_peers.py --verify --analysis-root D:\Claude\SF3\analysis

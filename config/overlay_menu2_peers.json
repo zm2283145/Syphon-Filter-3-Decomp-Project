@@ -480,6 +480,78 @@
       "compiler": "gcc-2.7.2-psx",
       "source_provenance": "Separate complete SF3 retail MENU2 Menu_iExecuteQuery body at +0x22D8 compiled from SF2 published natural C and independently decoded data/callee addresses. Internal jumps fix inferred link address. Same fixed shape in all four other SF3 builds; only retail credited. Original SF3 name provisional.",
       "report_unit": "MENU2_Menu_iExecuteQuery_22D8"
+    },
+    {
+      "name": "MenuFunction_00F2C",
+      "scope": "menu2_overlay",
+      "address": "0x80146000",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256; SF2 name provisional for SF3",
+      "size": 96,
+      "target_sha256": "4c6b656afde455f8cb84273c97796351c6a602d95ba45ae9842e97f117c9592c",
+      "target_file": "BIN/MENU2.OVL",
+      "target_file_offset": "0x1168",
+      "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "source_path": "src/recovered/menu_parse_entries.c",
+      "compiler": "gcc-2.7.2-psx",
+      "source_provenance": "Published SF2 natural C for a full entry-string parser, byte-identical in separate SF3 retail MENU and MENU2 bodies. Complete retail function boundaries and physical placements pinned; original SF3 symbol is provisional. Only retail credited; other builds are reference evidence.",
+      "report_unit": "MENU2_MenuFunction_00F2C_1168"
+    },
+    {
+      "name": "iMenuChangeSlider",
+      "scope": "menu2_overlay",
+      "address": "0x80146000",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256; SF2 name provisional for SF3",
+      "size": 132,
+      "target_sha256": "2a25a160add33eb528ec5a324b1b7bc67f77b39eb9b1236eeb42a23b55594e69",
+      "target_file": "BIN/MENU2.OVL",
+      "target_file_offset": "0x1BD0",
+      "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "source_path": "src/recovered/menu_change_slider.c",
+      "linker_symbols": {
+        "menuUpdateSliderPrimitive": "0x80058FEC"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "source_provenance": "Published SF2 natural C for complete slider-change routine; only two JAL fields differ in SF3 retail. Both MENU physical copies are byte-identical and separately credited. Native callee binding decoded; original SF3 name provisional. Only retail credited; other builds are reference evidence.",
+      "report_unit": "MENU2_iMenuChangeSlider_1BD0"
+    },
+    {
+      "name": "MenuFunction_03FB0",
+      "scope": "menu2_overlay",
+      "address": "0x80146000",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256; SF2 name provisional for SF3",
+      "size": 100,
+      "target_sha256": "f13cd59fd2ac387df427433f1a7032a4c139a510cacf7ae509790b0476a84907",
+      "target_file": "BIN/MENU2.OVL",
+      "target_file_offset": "0x4244",
+      "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "source_path": "src/recovered/menu_compare_candidates.c",
+      "linker_symbols": {
+        "menuReference": "0x8014F65C",
+        "menuCandidates": "0x8014F668"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "source_provenance": "Published SF2 natural C for complete two-record byte comparison; SF3 retail changes only two data relocations. Distinct MENU/MENU2 bodies independently built, with original SF3 name provisional. Only retail credited; other builds are reference evidence.",
+      "report_unit": "MENU2_MenuFunction_03FB0_4244"
+    },
+    {
+      "name": "MenuFunction_05004",
+      "scope": "menu2_overlay",
+      "address": "0x80146000",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256; SF2 name provisional for SF3",
+      "size": 148,
+      "target_sha256": "7b277db4087ec40ab6b389057e3acb18d1b922146ba6d7f60bd6b0716f913e8e",
+      "target_file": "BIN/MENU2.OVL",
+      "target_file_offset": "0x4E34",
+      "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "source_path": "src/recovered/menu_name_extension.c",
+      "linker_symbols": {
+        "menuNames": "0x80132B70",
+        "menuExtension": "0x80146CBC",
+        "menuCopyName": "0x800FB028"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "source_provenance": "Published SF2 natural C for name extension copied as four unaligned bytes; complete SF3 retail bodies differ only at name-table, extension, and copy-call addresses. The SF3 MENU and MENU2 placements are separately rebuilt; original name provisional. Only retail credited; other builds are reference evidence.",
+      "report_unit": "MENU2_MenuFunction_05004_4E34"
     }
   ]
 }

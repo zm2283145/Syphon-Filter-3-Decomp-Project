@@ -44,6 +44,10 @@ def load_manifest():
         "iMenuDeleteSlider": ("0x1C54", 144, "src/recovered/menu_slider_delete.c"),
         "MenuStoreAndBeginMode": ("0x6620", 64, "src/recovered/menu_store_and_start.c"),
         "Menu_iExecuteQuery": ("0x22D8", 136, "src/recovered/menu_execute_query.c"),
+        "MenuFunction_00F2C": ("0x1168", 96, "src/recovered/menu_parse_entries.c"),
+        "iMenuChangeSlider": ("0x1BD0", 132, "src/recovered/menu_change_slider.c"),
+        "MenuFunction_03FB0": ("0x4244", 100, "src/recovered/menu_compare_candidates.c"),
+        "MenuFunction_05004": ("0x4E34", 148, "src/recovered/menu_name_extension.c"),
     }
     rows = manifest["functions"]
     if (manifest["version"] != "SCUS_946.40_MAIN" or len(rows) != len(expected)
@@ -69,7 +73,8 @@ def verify_original(manifest, analysis_root):
              "MenuTransform_0628": 0x628, "MenuTransform_068C": 0x68C,
              "MenuTransform_07C0": 0x7C0, "MenuTransform_06F0": 0x6F0,
              "MenuTransform_0A14": 0xA14, "MenuTransform_0C44": 0xC44,
-             "MenuFunction_00B80": 0x4E8, "iMenuDeleteSlider": 0x1CB4}
+             "MenuFunction_00B80": 0x4E8, "iMenuDeleteSlider": 0x1CB4,
+             "MenuFunction_00F2C": 0x1188, "iMenuChangeSlider": 0x1C30}
     for row in manifest["functions"]:
         offset = int(row["target_file_offset"], 0)
         needle = data[offset:offset + row["size"]]

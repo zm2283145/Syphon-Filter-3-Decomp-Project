@@ -362,6 +362,43 @@
       "compiler": "gcc-2.7.2-psx",
       "source_provenance": "Adapted published SF2 TitleSaveScreen natural C at d6b2022. SF3 retail TITLE changes title-mode comparison from 15 to 16 and interface mode from 9 to 10; all other differences are decoded data/call address fields. Complete 108-byte body unique in retail and fixed shape appears in August/October TITLE only. Original name/types provisional.",
       "report_unit": "TITLE_TitleSaveScreen_6428"
+    },
+    {
+      "name": "iTitleInit",
+      "scope": "title_overlay",
+      "address": "0x80153114",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256; SF2 name provisional for SF3",
+      "size": 136,
+      "target_sha256": "e9f232d97f8f294a81a30ac1c060b9b6547f38973ae782c7a595d4252d35b2d8",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x1314",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_init_data.c",
+      "linker_symbols": {
+        "EGSMiscMemset": "0x800266A8"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "source_provenance": "Published SF2 natural C adapted to SF3 retail title data clear size 0x1D524 (SF2 uses 0x1F1D4). Complete TITLE and TITLE2 bodies are byte-identical at separate physical offsets; only retail credited.",
+      "report_unit": "TITLE_iTitleInit_1314"
+    },
+    {
+      "name": "iRemoveWindows",
+      "scope": "title_overlay",
+      "address": "0x80153114",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256; SF2 name provisional for SF3",
+      "size": 160,
+      "target_sha256": "ce16f653ad33fe3e9dea619411b00992fe5fc6c7ed7c9758f576011f6827d56c",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x1018",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_remove_windows.c",
+      "linker_symbols": {
+        "mData": "0x8015E5F0",
+        "TextRemoveWindowNow": "0x800A8984"
+      },
+      "compiler": "gcc-2.7.2-cdk",
+      "source_provenance": "Published SF2 natural C for complete seven-window removal loop. SF3 retail differs only in data-pointer loads and removal call; TITLE and TITLE2 bodies are byte-identical at separate physical offsets. Original SF3 name provisional; only retail credited.",
+      "report_unit": "TITLE_iRemoveWindows_1018"
     }
   ]
 }

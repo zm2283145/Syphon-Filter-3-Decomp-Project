@@ -35,6 +35,8 @@ def load_manifest():
         "iSetupNamer": ("0x4AE0", 72, "src/recovered/title_setup_namer.c"),
         "iCardWriteFile": ("0x28F8", 92, "src/recovered/title_card_write_file.c"),
         "TitleSaveScreen": ("0x6428", 108, "src/recovered/title_save_screen.c"),
+        "iTitleInit": ("0x1314", 136, "src/recovered/title_init_data.c"),
+        "iRemoveWindows": ("0x1018", 160, "src/recovered/title_remove_windows.c"),
     }
     rows = manifest["functions"]
     if (manifest["version"] != "SCUS_946.40_MAIN" or len(rows) != len(expected)
@@ -68,6 +70,10 @@ def verify_original(manifest, analysis_root):
         expected_hits = [("TITLE.OVL", offset)]
         if row["name"] == "iOperationPush":
             expected_hits.append(("TITLE2.OVL", 0x283C))
+        if row["name"] == "iTitleInit":
+            expected_hits.append(("TITLE2.OVL", 0x233C))
+        if row["name"] == "iRemoveWindows":
+            expected_hits.append(("TITLE2.OVL", 0x1F7C))
         if hits != expected_hits:
             raise ValueError(f"TITLE native body is not unique: {row['name']} {hits}")
 
