@@ -56,6 +56,11 @@ separately asks for edits there. Do not treat a name or a partial instruction
 shape as a match: require complete function boundaries, unique attribution
 where needed, pinned source provenance, and exact pinned-toolchain builds.
 
+At the final sibling check, SF1 `origin/main` was `4ed5220` and SF2 was
+`4457186`. SF1's three newly published frame callers are already present
+as exact SF3 C functions. SF2's new 40-byte `NPCDisableGenerator` is a fresh
+main-code lead; its SF3 body and C build have **not** been checked yet.
+
 ## Reproduce this tracker
 
 Run from `D:\Claude\SF3\AI-Continuation`. WSL Ubuntu 24.04 provides the
@@ -88,8 +93,9 @@ contain metadata only, never game bytes.
    twice. The manifest and format investigation are in
    `config/level_overlay_scope.json` and `docs/FOG_LEVEL_OVERLAYS.md`.
 2. Continue main executable matching from new SF1/SF2 decomp commits. The
-   seven functions above are integrated; search for further complete,
-   distinct bodies and test all supplied SF3 builds.
+   seven functions above are integrated. Start with SF2's newly published
+   `NPCDisableGenerator` lead, then search for further complete, distinct
+   bodies and test all supplied SF3 builds.
 3. Investigate FOG header and tail ownership before classifying more bytes
    as data. The current partial code scopes deliberately exclude uncertain
    bytes and have no FOG C credit.
