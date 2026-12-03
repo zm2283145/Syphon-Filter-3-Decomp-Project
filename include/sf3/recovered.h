@@ -74,6 +74,10 @@ int32_t JoystickIsDirInputDeactivated(const uint8_t *object);
 void iGameCameraScriptedCamCollapsePathToSinglePoint(uint8_t *path,
                                                      int32_t count);
 void getClosestEquivalentAngle(int32_t angle, int32_t reference, int32_t *output);
+uint32_t ssDATAIsEqual(uint16_t value);
+uint32_t ssTHISIsEqual(uint16_t value);
+extern uint32_t sf3_script_data_word;
+extern uint32_t sf3_script_this_word;
 void iTextAnimateStringOff(uint8_t *node);
 void iTextGetWindowOffsets(const uint8_t *window, uint16_t *x,
                            uint16_t *y);
