@@ -24922,6 +24922,26 @@
       "source_provenance": "Ported from SF1 particle_initializers.c; SF1 also needs -fno-schedule-insns. Names from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "ParticleDamageDelay",
+      "address": "0x80070270",
+      "size": 484,
+      "source_path": "src/recovered/particle_damage_delay.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "gPlayerInfo": "0x8012D79C",
+        "gPlayer2Info": "0x8012DD30",
+        "gameObjectsInfo": "0x80121BFC",
+        "WeaponGetTip": "0x80065980",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027D88"
+      },
+      "target_sha256": "d3c2395502c8278975475b0b3cc95a87579c3294605c4610e8539de036856dfb",
+      "sf2_prototype_address": "0x8006AE64",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail. Name from SF2 SYPHON.MAP by position (ParticleStart, ParticleDamageDelay, ParticleTaserRetract; SF3 484 vs SF2 480 bytes). Inline helper iParticleTypeIsShielded is a guessed name."
+    },
+    {
       "name": "ParticleTaserRetract",
       "address": "0x80070454",
       "size": 72,
