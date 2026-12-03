@@ -52,6 +52,79 @@
   },
   "functions": [
     {
+      "name": "GobjGetViewZ",
+      "source_path": "src/recovered/gobj_get_view_z.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B1D5C",
+      "size": 116,
+      "target_sha256": "9ec34f28aff55efc01e9c025b8989c7eaea500e6e0035f460dca514702ab3cfb",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "RotTrans": "0x80101C2C"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). SF3-only routine (no SF2 prototype counterpart). Name is a GUESS: RotTrans of the gobj position with Y negated, returns the transformed Z. Compiled with gcc-2.7.2-psx. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "GobjCollisionCheckAtPosition",
+      "source_path": "src/recovered/gobj_collision_check_at_position.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80095CF8",
+      "size": 124,
+      "target_sha256": "cfc02ecda6b51dc5109380cdebf0eec5fe6a51d52f4493c1041d342c9197999b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "D_8010D760": "0x8010D760",
+        "iGobjCollisionCheck": "0x80095820"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). SF3-only routine after iCollisionGobjGetLowCeilingBox (no SF2 prototype counterpart). Names are GUESSES (this routine and its callee 0x80095820 iGobjCollisionCheck): copies the zero vector D_8010D760 and the gobj position, then calls the checker with flags 0. Compiled with gcc-2.7.2-psx. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ssCmd41",
+      "source_path": "src/recovered/script_cmd_41.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B5838",
+      "size": 144,
+      "target_sha256": "538e919288d51586a74a1ea5543f1e69791326d75d579a3cfefc74e3e25b52bb",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "EGSFrameUpdateHierarchy": "0x80011084"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). Script command 0x41 (ssCmdArray slot ssCmd41; no SF2 prototype counterpart, placeholder name kept). Compiled with gcc-2.7.2-psx. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "PolyOwnerDeletePolys",
+      "source_path": "src/recovered/poly_owner_delete_polys.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B1BB0",
+      "size": 132,
+      "target_sha256": "68d697947e68dbd2b27a19ab8477fef7e608066eb9cf0df40ae48b1facaee8cc",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayDeletePoly": "0x800129C8"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). SF3-only routine (no SF2 prototype counterpart). Name is a GUESS: for its single 48-byte record, if active, deletes the owner's display poly with EGSDisplayDeletePoly and clears the pointer. Compiled with gcc-2.7.2-psx. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "GobjDisplaySortDepth",
+      "source_path": "src/recovered/gobj_display_sort_depth.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B107C",
+      "size": 152,
+      "target_sha256": "aafed2f96b1e1422d7ded43a60272c80487bfd6067fcdd1ea7af04e7da0be3c5",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayHMDSortOffset": "0x80019B94",
+        "GobjClampByInfoField2": "0x8009214C"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). SF3-only routine (no SF2 prototype counterpart). Name is a GUESS: sort depth = view depth*3/16 + EGSDisplayHMDSortOffset, clamped by GobjClampByInfoField2 when the gobj has an info record. Compiled with gcc-2.7.2-psx. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "GobjGetBit30State",
       "source_path": "src/recovered/gobj_get_bit30_state.c",
       "source_project": "sf3_reconstruction",
