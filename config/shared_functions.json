@@ -25654,6 +25654,31 @@
       }
     },
     {
+      "name": "DoSortHMD",
+      "address": "0x800199D0",
+      "size": 412,
+      "source_path": "src/recovered/do_sort_hmd.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "EGSFrameUpdateHierarchy": "0x80011084",
+        "gDLA_npc_gun_flash": "0x8010EFF4",
+        "gHMDDLA": "0x80121A5C",
+        "GsLIGHTWSMATRIX": "0x80141490",
+        "egsDisplaySetupDamage": "0x800198F4",
+        "EGSDisplaySortSmallHMD": "0x8001BC50",
+        "EGSDisplaySortHMD": "0x8001B10C",
+        "gDLA_none": "0x8010EF40",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "047085faecc68c0c62b7474a0739ba40f9bf2adb17256eb479e9a7d1c35d2bfb",
+      "sf2_prototype_address": "0x8001902C",
+      "source_project": "sf3",
+      "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a) - same source, SF3 header. Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx, maspsx --dont-force-G0. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "InitImages",
       "address": "0x80019B6C",
       "size": 40,
@@ -32908,6 +32933,30 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_player_edge_grab_with_left_hand.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "PlayerEdgeGrabCASAnimCB",
+      "address": "0x8003D35C",
+      "size": 348,
+      "source_path": "src/recovered/player_edge_grab_cas_anim_cb.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "gPlayerInfo": "0x8012D79C",
+        "iPlayerEdgeGrabInfoPul4": "0x801162C4",
+        "iPlayerEdgeGrabInfoPul8": "0x80116444",
+        "iPlayerEdgeGrabInfoClimbA": "0x801164C4",
+        "SysPlaySong": "0x8008FA58",
+        "iPlayerEdgeGrabInfoShimL": "0x801166C4",
+        "iPlayerEdgeGrabInfoShimR": "0x801167C4",
+        "iPlayerEdgeGrabInfoIdle13": "0x801168C4",
+        "CollisionGobjSetModeEdgeGrab": "0x80093768"
+      },
+      "target_sha256": "0f27bf60cffa478c2a200c352f956f7520ebd5a2a5b873258c0331c74da0afd0", "rdata_address": "0x8010CC48", "rdata_sha256": "f35762ffd42695991aee47acae2efcb70f494b58e021b04254fdf545a51a3371",
+      "sf2_prototype_address": "0x8003BD28",
+      "source_project": "sf3",
+      "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a); second player-info pointer at gPlayerInfo+1428 in SF3 (+1372 in SF2). Switch jump table placed at its retail .rdata address 0x8010CC48 (280 bytes; rdata_address/rdata_sha256, table bytes credited to data). Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx. Whole function and table rebuild byte-exact against SF3 retail."
+    },
+    {
       "name": "PlayerOpenDoorCASAnimCB",
       "address": "0x8003D528",
       "size": 108,
@@ -35258,6 +35307,23 @@
       "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a) - same source, SF3 header. Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
+      "name": "iGameCameraScriptedCamRecordTimeAtSplinePoints",
+      "address": "0x80039168",
+      "size": 416,
+      "source_path": "src/recovered/game_camera_scripted_cam_record_time_at_spline_points.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "EGSMath_VectorModulus": "0x800231BC"
+      },
+      "target_sha256": "617196bc8c2452f3232e564de046de00584a67cb54b0870d1e6f43e48e9e6071",
+      "sf2_prototype_address": "0x80037E50",
+      "source_project": "sf3",
+      "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a) - same source, SF3 header. Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx, maspsx --expand-div. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "EGSDisplayFlashlightFrame",
       "source_path": "src/recovered/flashlight_frame.c",
       "source_project": "sf3_reconstruction_from_sf2_map",
@@ -35913,6 +35979,25 @@
       "sf2_prototype_address": "0x8007965C",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_npcroll_away_from_path.c (SF2 integrator agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "NPCNavigateActionPath",
+      "address": "0x8007F774",
+      "size": 416,
+      "source_path": "src/recovered/npc_navigate_action_path.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "pathInfo": "0x80122598",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "ff986866155ce40e39a2e53e00457ca59262f21aef8f22d31841b2173106beb4",
+      "sf2_prototype_address": "0x80079798",
+      "source_project": "sf3",
+      "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a) - same source, SF3 header. Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx, maspsx --dont-force-G0. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
       "name": "NPCWalkToPoint",
@@ -37666,6 +37751,21 @@
       "sf3_demo_pal_s_address": "0x80036564"
     },
     {
+      "name": "iGameCameraApplyStackValue",
+      "address": "0x8003713C",
+      "size": 356,
+      "source_path": "src/recovered/game_camera_apply_stack_value.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "CameraSetTarget": "0x8002FCD0"
+      },
+      "target_sha256": "96462c6e1bb215dab44f9bcd86506215ab296babc5d4edb4719bd7715e6ba524", "rdata_address": "0x8010C174", "rdata_sha256": "a3809cf472383733e3810c8a846311d282f2dfba8451334f50b646157e502915",
+      "sf2_prototype_address": "0x80036220",
+      "source_project": "sf3",
+      "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a) - same source, SF3 header. Switch jump table placed at its retail .rdata address 0x8010C174 (24 bytes; rdata_address/rdata_sha256, table bytes credited to data). Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx. Whole function and table rebuild byte-exact against SF3 retail."
+    },
+    {
       "name": "GameCameraPushStackValue",
       "address": "0x800372A0",
       "size": 296,
@@ -39012,6 +39112,35 @@
       "sf3_october_address": "0x80068AC4",
       "sf3_demo_ntsc_address": "0x800694AC",
       "sf3_demo_pal_s_address": "0x80068248"
+    },
+    {
+      "name": "MovementGobjReset",
+      "address": "0x80068A64",
+      "size": 752,
+      "source_path": "src/recovered/movement_gobj_reset.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSFrameSetMatrix": "0x800254EC",
+        "EGSFrameSetPosition": "0x800258D4",
+        "EGSFrameSetRotationMatrix": "0x80025198",
+        "EGSFrameSetRotationYXZ": "0x800250AC",
+        "EGSFrameSetOrientation": "0x80025B64",
+        "EGSFrameUpdateNode": "0x80024C14",
+        "EGSFrameLookAtPoint": "0x80025D20",
+        "EGSFrameUpdateHierarchy": "0x80011084",
+        "MovementGobjDetachFromParent": "0x800697A4",
+        "MovementGobjDetachChildren": "0x800697C4",
+        "EGSFrameGetPosition": "0x800257A8",
+        "MovementBasicInfoReset": "0x80068874",
+        "EGSFrameGetRotationMatrix": "0x80024C34",
+        "EGSGeometry_RotationMatrixToAngleYXZ": "0x800281E4",
+        "iMovementGobjUpdateExtendedBodyInfo": "0x80069398"
+      },
+      "target_sha256": "e023f6654a738fab1f9ef954e9c4af3461e3ae2258f0c9881ae931af1e97538e", "rdata_address": "0x8010D4DC", "rdata_sha256": "bf246f2dd6907020b82e6269566ba58af8d2a6ce2d34db5eeab10d04b61c8195",
+      "sf2_prototype_address": "0x80063CF0",
+      "source_project": "sf3",
+      "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a) - same source, SF3 header. Switch jump table placed at its retail .rdata address 0x8010D4DC (24 bytes; rdata_address/rdata_sha256, table bytes credited to data). Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx. Whole function and table rebuild byte-exact against SF3 retail."
     },
     {
       "name": "MovementInfoInit",
