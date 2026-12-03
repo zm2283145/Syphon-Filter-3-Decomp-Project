@@ -3,17 +3,19 @@
 > **SF3 note:** written for SF2; SF3 uses the same format (verified on the SF3 retail disc). SF3-specific files are listed in README.md.
 
 ## Embedded HOGs in the main executable
-`SCUS_944.51` contains five complete HOG images linked into RAM (prototype map names
-follow the SF1 pattern `gINTRFACEHog` / `gSPFXHog`):
+`SCUS_946.40` contains five complete HOG images linked into RAM (as in SF2; offsets found with
+`hog.py --scan`, RAM = file offset + 0x8000F800):
 
 | File offset | RAM | Content |
 |---|---|---|
-| 0x0B3BF0 | 0x800C33F0 | player animations (166 `.HAN/.UPR/.LWR`, SF1's `COMMON\PCHAN.HOG`) |
-| 0x15AC08 | 0x8016A408 | HUD / interface TIMs (87) |
-| 0x180C18 | 0x80190418 | effect TIMs (97) |
-| 0x1A9AA8 | 0x801B92A8 | XLOAD bundle (BEEPSX.VB/VH, GLOBAL.DAT, INIT/MOVIE/TITLE.OVL, TITLE.HOG, ZZZZLOAD.TXT) |
-| 0x1C4310 | 0x801D3B10 | TITLE.HOG |
+| 0x0B6968 | 0x800C6168 | player animations (166 `.HAN/.UPR/.LWR`, SF1's `COMMON\PCHAN.HOG`) |
+| 0x160F28 | 0x80170728 | HUD / interface TIMs (97) |
+| 0x17BB38 | 0x8018B338 | effect TIMs (118) |
+| 0x19BCA0 | 0x801AB4A0 | XLOAD bundle (BEEPSX.VB/VH, GLOBAL.DAT, overlays, TITLE.HOG, ...; 8 blocks) |
+| 0x1B6A50 | 0x801C6250 | TITLE.HOG (9 TIMs, adds `MINIGAME.TIM`) |
 
+(SF2 `SCUS_944.51`: 0x0B3BF0 animations, 0x15AC08 HUD TIMs (87), 0x180C18 effect TIMs (97),
+0x1A9AA8 XLOAD, 0x1C4310 TITLE.)
 (The RAM addresses are past the end of `.bss`; these HOGs occupy the load-time heap.)
 Animation encoding is unchanged ([ANIM.md](ANIM.md)).
 
@@ -24,7 +26,11 @@ and `TITLE.TXT`.
 ## MPLAYER
 `MPLAYER\<NAME>1.HOG` (29 characters, ~47 KB each): `AMODEL.TIM` (the character's own
 texture page as a TIM), `MODEL.HMD` (full detail) and `MODELX.HMD` (low detail, flag bit 0)
-- the same HMD format as SF1 ([MODELS.md](MODELS.md)). `MPTITLE.HOG` holds the
+- the same HMD format as SF1 ([MODELS.md](MODELS.md)). `AMODEL.TIM` is one full 8-bit page stored
+with position (512, 0) / CLUT (768, 480), but every MP model's polygons address page 15 with
+CLUT row 30 (`tpage 0x8F`, CLUT (768, 510)): the loader uploads the page where the model
+points, not at the TIM's own position (export: `gltf.py char MODEL.HMD --model-tim <NAME>1.HOG`;
+checked on `BAGLAD1`, every UV sample lands on opaque texels). `MPTITLE.HOG` holds the
 arena preview TIMs. Disc 2 carries only `MPTITLE.HOG`.
 
 ## NPC.HOG (in some FOGs, e.g. AIRBASEX)
