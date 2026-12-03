@@ -52,6 +52,32 @@
   },
   "functions": [
     {
+      "name": "SaveEOL",
+      "source_path": "src/recovered/save_eol.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800AFB6C",
+      "size": 592,
+      "target_sha256": "b02db729db192b090d1c9cd5bfb1b16e6ea4d13e8f804d9bc8696f0bd11e679a",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=mSaveEOLLock"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gLevelIsGabe": "0x801223FC",
+        "gLevelIsCarryover": "0x80122404",
+        "gSysInfo": "0x8012E2C4",
+        "mLevelData": "0x8013E15C",
+        "mSolData": "0x8013C5DC",
+        "mPlayerData": "0x8013E0AC",
+        "mSaveEOLLock": "0x8012238C",
+        "SavePlayerPreserve": "0x800AFDBC",
+        "EGSMiscMemcpy": "0x80010750"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). SaveEOL 0x800AFB6C (592). Gabe test via a 0/1 inline helper, carry-over test via a raw-mask inline helper (retail tests the masked word directly). Compiler gcc-2.7.2-psx. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "RegisterScenery",
       "source_path": "src/recovered/register_scenery.c",
       "source_project": "sf3_reconstruction",
