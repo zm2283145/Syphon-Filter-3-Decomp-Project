@@ -9115,6 +9115,25 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_npcput_fire_on_npchide.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "NPCDeadContactTheLiving",
+      "address": "0x8007C108",
+      "size": 288,
+      "source_path": "src/recovered/npc_dead_contact_the_living.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "npcGetActive": "0x8007A2AC",
+        "gGobjArray": "0x80121C00",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027D88",
+        "NPCRecordPlayerSighting": "0x8007D2B0",
+        "NPCSetAwarenessLevel": "0x8007D418"
+      },
+      "target_sha256": "55c1e55bf014420116c074e7bb00b6d10a4a0cce501a7292f65d861ba82f0ca8",
+      "sf2_prototype_address": "0x80076424",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP (positional after NPCPutFireOnNPCMove)."
+    },
+    {
       "name": "npcGetThreatFromPC",
       "address": "0x8007C228",
       "size": 180,
@@ -33822,6 +33841,21 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_i_create_lines.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "iDeleteDoodads",
+      "address": "0x80058DEC",
+      "size": 248,
+      "source_path": "src/recovered/i_delete_doodads.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayDeletePoly": "0x800129C8"
+      },
+      "target_sha256": "15dd35dc718795ae458265d72877d340bc04a880dee519cf185f8f384b809cf9",
+      "sf2_prototype_address": "0x80055344",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP (positional after iCreateLines); doodad group layout is a guess."
+    },
+    {
       "name": "InterfaceForceOff",
       "address": "0x80058EE4",
       "size": 264,
@@ -37360,6 +37394,28 @@
       "sf3_october_address": "0x8001312C",
       "sf3_demo_ntsc_address": "0x80013130",
       "sf3_demo_pal_s_address": "0x8001312C"
+    },
+    {
+      "name": "EGSDisplayCheckInterruptQueue",
+      "address": "0x800138CC",
+      "size": 280,
+      "source_path": "src/recovered/egs_display_check_interrupt_queue.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gDisplayInterruptQueue": "0x801219D0",
+        "gSystemState": "0x80121B88",
+        "gLevelSerial": "0x801236FC",
+        "gDisplayFrameCounter": "0x80121940",
+        "EGSListRemove": "0x80026560",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "6c5bedcffa34f40bcab7a69b82da722b83d479f7c0071531f14550a3b007e64d",
+      "sf2_prototype_address": "0x80013688",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP (positional after EGSDisplayQueueInterrupt); queue/counter global names are guesses."
     },
     {
       "name": "EGSDisplaySetupTransformLocalToScreen",
