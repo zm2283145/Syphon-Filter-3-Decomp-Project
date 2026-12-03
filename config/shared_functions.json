@@ -52,6 +52,20 @@
   },
   "functions": [
     {
+      "name": "CobjHandleHotBoxXZ",
+      "source_path": "src/recovered/cobj_handle_hot_box_xz.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8009A050",
+      "size": 128,
+      "target_sha256": "23e5ddce7f0b5cb1c0da7f55cc3c340cce0e4a1ea46fbc5b9898c3988a82bba0",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). CobjHandleHotBoxXZ: SYPHON.MAP name (SF2 counterpart after CobjInit, same code apart from the player record stride: SF3 0x594). Reports whether the player's current sector flag byte (+317) for the hotbox's sector is set; always returns 1. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iShadowAdd",
       "source_path": "src/recovered/shadow_add.c",
       "source_project": "sf3_reconstruction",
