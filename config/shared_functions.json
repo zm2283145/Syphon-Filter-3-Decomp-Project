@@ -10104,6 +10104,33 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_npcdo_no_damage.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "NPCRadarAdd",
+      "address": "0x8007DF34",
+      "size": 368,
+      "source_path": "src/recovered/npc_radar_add.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "gameObjectsInfo": "0x80121BFC",
+        "gNpcRadarEscortID": "0x801225FC",
+        "gNpcRadarEscortOn": "0x80122620",
+        "SysPostMessage": "0x8002B608",
+        "NPCGetSpecialString": "0x80079D24",
+        "gFlakJacketMarker": "0x8012D88C",
+        "InterfaceAddMarker": "0x80063900",
+        "ObjectTurnOnString": "0x8004702C",
+        "ObjectRadarAdd": "0x80045388",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "4d82b362d914f2708f25ed04727ddd2e67767fdc1824cb8e8480f0d5a41179d6",
+      "sf2_prototype_address": "0x80078094",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP; escort gp global names are guesses."
+    },
+    {
       "name": "NPCRadarRemove",
       "address": "0x8007E0A4",
       "size": 136,
@@ -10715,6 +10742,23 @@
       },
       "behavior_notes": "Full32 index selects canonical guest-address array word. Save object address before ordered raw A1/A2/A3 word stores to first/second/third slots (not their address order). Read guestaddress object28/min32natural4, then OR0x40000 into pointed word4/min8natural4; final store is real return delay. Minimum4/natural4 global views only, no source data allocation, original callback prototypes/layout/capacity/owner/null-safety/return/formalABI/runtime claim.",
       "source_provenance": "Own reconstruction from complete actual SF3 native72 reached by independently qualified JUNGLE3 native236 JAL; no peer C body read/import or held236 retry. Both actual SF2 prototype MAPs name the complete72; strict full72/eight genuine HI16-LO16 fields is unique in disc4/January/SF2 retail and all five SF3 executables. Full EXE/MAP/boot pins, canonical PostMessage796/table co-binding, previousJR-delay/nextprologue, no old C overlap and recursive1548JSON audit precede C. FIRST ordinary private retail1.224897720s and same C in other7 are whole72 exact/CDK/default-G0/noGP; unchanged public C likewise checked all8. No variants/newtypes/qualifiers/barriers/newflags/compiler/tool forcing. Existing gGobjArray/API/old C retained; new main72 only, no overlay236/888/148/callee/data/copy credit. Generic SF2 prototype means disc4, not January."
+    },
+    {
+      "name": "npcMovementGobjSetPathEndPoints",
+      "address": "0x80079B34",
+      "size": 348,
+      "source_path": "src/recovered/npc_movement_gobj_set_path_end_points.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "LevelGetPathInfo": "0x8002DF1C",
+        "MovementGobjTeleport": "0x8006CFB0",
+        "movementExecuteResetFunction_ByRotation": "0x8006D250"
+      },
+      "target_sha256": "dccb23300d6062024e46b9662dd5bd857b101e608581fead953446a51d1e336e",
+      "sf2_prototype_address": "0x8007437C",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP (positional, same size as SF2); field names are guesses."
     },
     {
       "name": "NPCGetSpecialString",
