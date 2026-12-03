@@ -13,3 +13,21 @@ void SpriteSetMultiXY(SfSpriteMulti *multi,int32_t x,int32_t y)
     SF_MULTI_ACCESS(multi)->x=(int16_t)x;
     SF_MULTI_ACCESS(multi)->y=(int16_t)y;
 }
+
+void SpriteShowMulti(uint32_t window,SfSpriteMulti *multi)
+{
+    int32_t i;
+    for (i=0;i<SF_MULTI_ACCESS(multi)->count;++i) {
+        SfMultiRecord44 *sprite=(SfMultiRecord44 *)(uintptr_t)SF_MULTI_ACCESS(multi)->sprites+i;
+        SF_MULTI_SPRITE(sprite)->field.link=
+            EGSListAdd((SfAddress *)(uintptr_t)(window+144u),(uint32_t)(uintptr_t)sprite);
+    }
+}
+
+void SpriteHideMulti(uint32_t window,SfSpriteMulti *multi)
+{
+    int32_t i;
+    for (i=0;i<multi->count;++i)
+        EGSDisplayDeleteSprite((uint8_t *)(uintptr_t)window,
+                               (uint8_t *)((SfMultiRecord44 *)(uintptr_t)multi->sprites+i));
+}
