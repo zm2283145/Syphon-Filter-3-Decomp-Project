@@ -33010,6 +33010,19 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_i_joystick_is_there_any_directional_input.c (SF2 agent source) with SF3 offsets/constants (220->244); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "iJoystickUpdateStrafeDir",
+      "address": "0x800522A8",
+      "size": 380,
+      "source_path": "src/recovered/i_joystick_update_strafe_dir.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "target_sha256": "e73824a57bbfb541c53dcea27d52c3290af478e11de4e4d6f60d6a75b2131aec",
+      "sf2_prototype_address": "0x8004E934",
+      "source_project": "sf3",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_i_joystick_update_strafe_dir.c (SF2 integrator source), adapted: SF3 movement-info offsets (+24) and 2852; name from SF2 disc4 SYPHON.MAP (positional)."
+    },
+    {
       "name": "iJoystickHandleDirectionalInputDeactivation",
       "address": "0x8005260C",
       "size": 228,
@@ -42648,6 +42661,34 @@
       "sf2_prototype_address": "0x8007D604",
       "source_project": "sf3",
       "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a), SF3 header. SF3 tests the +8 id with >= 0 (SF2: != -1). Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "NPCActivationOK",
+      "address": "0x800839E8",
+      "size": 452,
+      "source_path": "src/recovered/npc_activation_ok.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "NPCPopRemoveID": "0x801225A8",
+        "NPCPopAddID": "0x801225E4",
+        "gExeTick": "0x80122354",
+        "deactivatedIDTick": "0x8012259C",
+        "gGobjArray": "0x80121C00",
+        "NPCNumActive": "0x80122614",
+        "LevelGetPathInfo": "0x8002DF1C",
+        "NPCEndActivationFlag": "0x801225CC",
+        "generatedID": "0x801225F8",
+        "gLevData": "0x80122430",
+        "NPCTryToDeactivate": "0x8008355C",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "76529148f1f72c18add0a1abc81ecbe5061696558f837029d0b6f23a30475666",
+      "sf2_prototype_address": "0x8007D774",
+      "source_project": "sf3",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_npcactivation_ok.c (SF2 integrator source), adapted: SF3 adds the 0x80 flag refusal and drops the n == -2 case; name from SF2 disc4 SYPHON.MAP (positional)."
     },
     {
       "name": "NPCPickAimer",
