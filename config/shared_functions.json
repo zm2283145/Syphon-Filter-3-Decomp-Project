@@ -52,6 +52,125 @@
   },
   "functions": [
     {
+      "name": "ssNightVision",
+      "source_path": "src/recovered/script_night_vision.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B563C",
+      "size": 84,
+      "target_sha256": "33b07dec45c4adb3d091e4eaef23df414809a6b104353264cbff6c0083d81073",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "CASRequestAction": "0x80043DC4"
+      },
+      "sf2_prototype_address": "0x800AD5C4",
+      "sf2_prototype_size": 84,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x800ad5c4); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ssNpcFlashlight",
+      "source_path": "src/recovered/script_npc_flashlight.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B57F0",
+      "size": 56,
+      "target_sha256": "6d3f62b097baee3738db1372266820b9c9c035a03505476eda6e2bb9a6ffd443",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "NPCFlashlightToggle": "0x80089E74"
+      },
+      "sf2_prototype_address": "0x800AD794",
+      "sf2_prototype_size": 56,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x800ad794); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ssGobjLookAt",
+      "source_path": "src/recovered/script_gobj_look_at.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B4B64",
+      "size": 84,
+      "target_sha256": "727bb3a9075e781a60a040af7a6b5c1010307d60ab4363c97dcd956a0dba4171",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "MovementGobjTeleport": "0x8006CFB0",
+        "movementExecuteResetFunction_ByXZLookAtGobj": "0x8006D470"
+      },
+      "sf2_prototype_address": "0x800ACBA0",
+      "sf2_prototype_size": 84,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x800acba0); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ssLevelDisableNPCs",
+      "source_path": "src/recovered/script_level_disable_npcs.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B27E0",
+      "size": 120,
+      "target_sha256": "d2474a217d23a2e0e9f6326a48ee41d988621e676cd00e4cfbc6a8632807510a",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "gLevelGameObjCount": "0x801222B4"
+      },
+      "sf2_prototype_address": "0x800AA8A8",
+      "sf2_prototype_size": 120,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x800aa8a8); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ssLevelDisableGenerators",
+      "source_path": "src/recovered/script_level_disable_generators.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B2858",
+      "size": 80,
+      "target_sha256": "fa60b6909c8e2b7f03ad90f36c119565efb233bc09affb9944daaa7dad102eb6",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "NPCDisableGenerator": "0x80083504",
+        "gNPCGeneratorCount": "0x801223B4"
+      },
+      "sf2_prototype_address": "0x800AA920",
+      "sf2_prototype_size": 80,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x800aa920); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ssSectorOp",
+      "source_path": "src/recovered/script_sector_op.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B2B30",
+      "size": 64,
+      "target_sha256": "2c7a14dae5e02a18d9343ab8cb3075befb87b6a15ba9e3bec4bc54d0252e454e",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gTerrSector": "0x801223D0"
+      },
+      "sf2_prototype_address": "0x800AAC1C",
+      "sf2_prototype_size": 64,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x800aac1c); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ssGabeForceWalk",
+      "source_path": "src/recovered/script_gabe_force_walk.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B386C",
+      "size": 84,
+      "target_sha256": "fd4d8ff6b57dec01d0d047fa3a6ff72fa30a90609e20c0b8d8c52ca69cb6ab1e",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "CASRequestAction": "0x80043DC4"
+      },
+      "sf2_prototype_address": "0x800AB838",
+      "sf2_prototype_size": 84,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x800ab838); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "ssVarAdd",
       "source_path": "src/recovered/script_var_add.c",
       "source_project": "sf3_reconstruction",
