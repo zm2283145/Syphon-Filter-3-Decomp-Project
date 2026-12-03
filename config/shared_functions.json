@@ -26896,6 +26896,28 @@
       "sf3_demo_pal_s_address": "0x80049158"
     },
     {
+      "name": "SniperSetMode",
+      "address": "0x80049FE4",
+      "size": 260,
+      "source_path": "src/recovered/sniper_set_mode.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gWeaponInfo": "0x80132B70",
+        "sf3SniperScopeAltFlag": "0x8012E2C4",
+        "sf3SniperScopeSound": "0x80121E08",
+        "iSniperUpdateMode": "0x8004970C",
+        "iSniperClearMode": "0x80049CB0",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "9fd136bf02d1db36d524f41abba65d924c1220ac216839f66a15ad7c37ca607e",
+      "sf2_prototype_address": "0x80047AA8",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_sniper_set_mode.c (SF2 agent source), adapted to SF3: player record +24, SF3 scope sound select; the two new globals have guessed names; name from SF2 disc4 SYPHON.MAP."
+    },
+    {
       "name": "EGSListInit",
       "source_path": "src/recovered/list_init.c",
       "source_project": "sf3_adaptation_from_sf2",
@@ -32170,6 +32192,38 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_object_flashlight_sectors_hide.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "ObjectGetSong",
+      "address": "0x80045E48",
+      "size": 212,
+      "source_path": "src/recovered/object_get_song.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gObjectSoundTable": "0x8012FA90"
+      },
+      "target_sha256": "9ea4a485b1b04d4df701f6cfc73877c163b76aa9fa2ec2277266dae5e6f33e02",
+      "sf2_prototype_address": "0x80043A94",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_object_get_song.c (SF2 agent source), adapted to SF3: SF3 clears *song to -1 first; name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "ObjectStopSong",
+      "address": "0x80045FD8",
+      "size": 120,
+      "source_path": "src/recovered/object_stop_song.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "ObjectGetSong": "0x80045E48",
+        "SysStopSong": "0x8008FCD8",
+        "SysSoundStopPeriodicSong": "0x8009132C"
+      },
+      "target_sha256": "8609b5587c373a6271c021c117ea86fe9f03ee96c4ae9dde5e04023d9b6aafc4",
+      "sf2_prototype_address": "0x80043BB4",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_object_stop_song.c (SF2 agent source), adapted to SF3: periodic song id 13->0; name from SF2 disc4 SYPHON.MAP."
+    },
+    {
       "name": "ObjectStartAmbientSoundCheck",
       "address": "0x80046050",
       "size": 52,
@@ -34536,6 +34590,19 @@
       "sf2_prototype_address": "0x800549B4",
       "source_project": "sf1",
       "source_provenance": "Ported from SF1 sprite_helpers.c; function name from SF2 disc4 SYPHON.MAP; pool global names are descriptive guesses (no map symbol)."
+    },
+    {
+      "name": "LOSGetGobjLOSTestPoint",
+      "address": "0x80058524",
+      "size": 228,
+      "source_path": "src/recovered/los_get_gobj_los_test_point.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "target_sha256": "f2cb06d4d1fdfec1890c69a8842695b9c9e16ca0db0039d1455d984c5549c76b",
+      "sf2_prototype_address": "0x80054AB4",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_losget_gobj_lostest_point.c (SF2 agent source), adapted to SF3: SF3 reorders the checks and tests the frame list pointer; name from SF2 disc4 SYPHON.MAP."
     },
     {
       "name": "iFadeColor",
