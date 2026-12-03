@@ -52,6 +52,40 @@
   },
   "functions": [
     {
+      "name": "ssNpcSetBrightness",
+      "source_path": "src/recovered/script_npc_brightness.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B3FD8",
+      "size": 44,
+      "target_sha256": "a3d0f55664f577468ca32e274cbc38fc361c271977187a41dd84af5b8a38da72",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00"
+      },
+      "source_provenance": "Own SF3 C reconstruction of an SF3-specific routine with no SF2/SF1 prototype MAP counterpart; the function name is a best guess in engine style. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ssLinkedGobjOp",
+      "source_path": "src/recovered/script_linked_gobj_op.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B4E90",
+      "size": 184,
+      "target_sha256": "395b192c82061b6b4ee4c066245bfa7e698301e34f696d9d8fc562523d26575a",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "ssLinkedGobjA": "0x80122042",
+        "ssLinkedGobjB": "0x80122044",
+        "ssLinkedGobjActive": "0x80122048",
+        "SysPostMessage": "0x8002B608"
+      },
+      "source_provenance": "Own SF3 C reconstruction of an SF3-specific routine with no SF2/SF1 prototype MAP counterpart; the function name is a best guess in engine style. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "ssGobjMessage",
       "source_path": "src/recovered/script_gobj_message.c",
       "source_project": "sf3_reconstruction",
