@@ -52,6 +52,74 @@
   },
   "functions": [
     {
+      "name": "ssXAPlay",
+      "source_path": "src/recovered/script_xa_play.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B532C",
+      "size": 140,
+      "target_sha256": "e472e1a4a0780b64daa8070413ae5c96b18de428dd54ae050d99777435434db1",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "ssLevelScript": "0x80122764",
+        "ssCurrentScript": "0x8012277C",
+        "ssThisXA": "0x8012204C",
+        "ssThisXATime": "0x80122050",
+        "ssExecuteTime": "0x80122054",
+        "ssXAVolume": "0x80122058",
+        "SysPlayXA": "0x80090408"
+      },
+      "source_provenance": "Ported from the SF2 repository matched source (src/recovered/script_xa_commands.c, gcc-2.7.2-psx); ssThisXA is a word in SF3. Name from the SF2 SYPHON.MAP (same position in the ss* XA sequence). Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ssXAPlayLow",
+      "source_path": "src/recovered/script_xa_play_low.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B548C",
+      "size": 140,
+      "target_sha256": "49696925dc01a40e993f3782509f42fa1b98a25735e6c659a2b10019452cb018",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "ssLevelScript": "0x80122764",
+        "ssCurrentScript": "0x8012277C",
+        "ssThisXA": "0x8012204C",
+        "ssThisXATime": "0x80122050",
+        "ssExecuteTime": "0x80122054",
+        "ssXAVolume": "0x80122058",
+        "SysPlayXA": "0x80090408"
+      },
+      "source_provenance": "Ported from the SF2 repository matched source (src/recovered/script_xa_commands.c, gcc-2.7.2-psx); ssThisXA is a word in SF3. Name from the SF2 SYPHON.MAP (same position in the ss* XA sequence). Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "StreamSynchronous",
+      "source_path": "src/recovered/stream_synchronous.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A6998",
+      "size": 128,
+      "target_sha256": "a89e05dc08e50d4082ddbb86fa6a0a7a4e0e41be73a73c143dd16aabd3e74bdb",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gSystemState": "0x80121B88",
+        "gStreamReqListRun": "0x801226F4",
+        "gStreamReqListPause": "0x80122708",
+        "SysStopXA": "0x800907A4",
+        "UnpauseTerrainStream": "0x800A74BC",
+        "CheckStreamRequests": "0x800A6FAC"
+      },
+      "source_provenance": "Adapted from the SF2 repository matched source (src/recovered/streaming_control.c); SF3 adds SysStopXA/UnpauseTerrainStream before the wait loop; the first gSystemState test uses a block-scope \"gSystemState+0\" alias so its address is not CSEd into a saved register. Name from the SF2 SYPHON.MAP. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "snd_PlayXA_LL",
       "source_path": "src/recovered/snd_play_xa_ll.c",
       "source_project": "sf3_reconstruction",
