@@ -24707,6 +24707,36 @@
       }
     },
     {
+      "name": "SysStreamTextureCacheOverlay",
+      "address": "0x8002BC20",
+      "size": 200,
+      "source_path": "src/recovered/sys_stream_texture_cache_overlay.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "DrawSync": "0x800F4098",
+        "sf3_bin_overlay_path_format": "0x8010BDA8",
+        "sprintf": "0x800F3170",
+        "sf3_texture_overlay_name": "0x8010F32C",
+        "strcmp": "0x800FB018",
+        "sf3_hog_store_cd_footer": "0x80121B78",
+        "sf3_stream_texture_cache_base": "0x80146950",
+        "sf3_stall_selected_texture_cache": "0x80146950",
+        "StreamOverlay": "0x800A6880",
+        "strcpy": "0x800FB028",
+        "_gp": "0x80121938"
+      },
+      "absolute_symbols": {
+        "sf3_texture_cache_stream_size": "0x0000A000"
+      },
+      "target_sha256": "423eb4718d7ea031eac51fb65afd50c8a60de83b278c6259e32525733a87eefc",
+      "sf2_prototype_address": "0x8002AF38",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail. Name from the SF2 prototype SYPHON.MAP. The 0xA000 stream size is a link-time absolute symbol (lui/addiu of a constant), declared in absolute_symbols; other names are guesses."
+    },
+    {
       "name": "SysChangeLevel",
       "address": "0x8002ACBC",
       "size": 452,
