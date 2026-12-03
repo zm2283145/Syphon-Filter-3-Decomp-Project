@@ -879,6 +879,7 @@ int32_t EGSDisplayAddSprite(uint8_t *display, uint8_t *object);
 int32_t EGSDisplayDeleteSprite(uint8_t *display, uint8_t *object);
 uint32_t NPCGetGeneratorNumRemaining(uint32_t index);
 void NPCDisableGenerator(uint32_t index);
+void NPCSetGeneratorMaxActive(uint32_t index, uint32_t maximum);
 void npcSetupHooks(int32_t index, SfAddress first, SfAddress second,
                    SfAddress third);
 void npcCrouchRelease(const uint8_t *input);

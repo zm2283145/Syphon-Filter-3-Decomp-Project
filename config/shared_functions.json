@@ -52,6 +52,64 @@
   },
   "functions": [
     {
+      "name": "NPCSetGeneratorMaxActive",
+      "source_path": "src/recovered/npc_generator_max_active.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80082914",
+      "size": 48,
+      "target_sha256": "9f9957710bec02e43a5e914a8a6ee4e64ea48daaf60ca4b18d24c31401d93198",
+      "compiler": "gcc-2.7.2-cdk",
+      "linker_symbols": {
+        "sf3_npc_generator_table": "0x80122308"
+      },
+      "sf2_prototype_address": "0x8007C6A4",
+      "sf2_prototype_size": 48,
+      "sf2_prototype_sha256": "e78c2f42fc234067367e1c86d1f120b42cb740ba21a30fca04f64b368283e440",
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_address": "0x8007EFF0",
+      "sf2_january_prototype_size": 48,
+      "sf2_january_prototype_sha256": "bc043bfa7c07a56d7b6250b53c70af198ba7947117b951ff5e3ba05d27ee35d7",
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "sf2_retail_address": "0x80080334",
+      "sf2_retail_size": 48,
+      "sf2_retail_sha256": "9d296e9a6296849111c5e47dd37556a80ab4929da82988cce5dd7fe488420a8a",
+      "sf2_retail_whole_source_c_verified": true,
+      "sf3_august_address": "0x80083DC0",
+      "sf3_august_sha256": "09c38cd10e150ca946973f92f612edc707e4f8afbe00d01075a9f946181ba4ef",
+      "sf3_october_address": "0x800829FC",
+      "sf3_october_sha256": "e22aac91d7cf54747755cbc28cf81542e7b43c8c38eace7f7c6121daa96e10cf",
+      "sf3_demo_ntsc_address": "0x80083478",
+      "sf3_demo_ntsc_sha256": "8883d01ae54ce2bd73942dc463470cfc4f4f491084813e83c9cb318c365f23e8",
+      "sf3_demo_pal_s_address": "0x80082180",
+      "sf3_demo_pal_s_sha256": "176ddb531ddb97c9ab5e787cedcb5b2fedf01dc053d14fb9400c8be75061fead",
+      "regional_linker_symbols": {
+        "august": {
+          "sf3_npc_generator_table": "0x8012449C"
+        },
+        "october": {
+          "sf3_npc_generator_table": "0x80122430"
+        },
+        "demo_ntsc": {
+          "sf3_npc_generator_table": "0x80122E18"
+        },
+        "demo_pal_s": {
+          "sf3_npc_generator_table": "0x80120C70"
+        }
+      },
+      "sf2_linker_symbols": {
+        "sf2_prototype": {
+          "sf3_npc_generator_table": "0x801188C8"
+        },
+        "sf2_january_prototype": {
+          "sf3_npc_generator_table": "0x8011D460"
+        },
+        "sf2_retail": {
+          "sf3_npc_generator_table": "0x8011F5B8"
+        }
+      },
+      "source_provenance": "Independently reconstructed from both original prototype MAP-named complete 48-byte routines. Unique complete eligible native matches in all eight images vary only at the genuine LUI/LW generatorInfo word-address pair, bound to the existing canonical generator table in each build. First unchanged actual-source compilation is exact in all eight with the ordinary CDK/default-G0 recipe and no GP binding or new flags; each full emitted .text is exactly 48 bytes. Changes only bits 11-13 of the selected word using maximum & 7, with unsigned index-shift/address arithmetic and the observed 16-byte stride. Original formal types, full record layout, ownership and data allocation remain unclaimed."
+    },
+    {
       "name": "PlayerClearNoFallFlag",
       "source_path": "src/recovered/player_no_fall_clear.c",
       "source_project": "sf3_reconstruction",

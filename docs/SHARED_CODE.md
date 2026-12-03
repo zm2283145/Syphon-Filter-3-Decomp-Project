@@ -1,9 +1,22 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **340 exact C functions, 31,256 code bytes**:
-38 source adaptations from SF1, 186 from SF2, and 116 independently reconstructed
+The SF3 retail build now has **341 exact C functions, 31,304 code bytes**:
+38 source adaptations from SF1, 186 from SF2, and 117 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
+
+`NPCSetGeneratorMaxActive` adds the complete48 at retail `0x80082914`.
+Both original MAPs name the routine; its complete native shape and the
+already-canonical generator table identify all eight input-specific entries.
+It replaces bits11-13 of the selected word with `maximum & 7`, preserving
+the other bits, using the observed16-byte stride. All4096 original cases
+include real load/JR-store delays, wrapped index arithmetic and table-word
+aliasing. First unchanged C in its actual source path matches all five SF3
+builds, actual SF2, disc4 and January with ordinary CDK/default-G0, no GP
+binding or new flags. Every full emitted section is48, without padding or
+data credit. Retained source masks limit incoming checks; no complete
+global incoming absence or original formal types/full record layout,
+ownership or allocation is claimed.
 
 `PlayerClearNoFallFlag` adds the complete16 at retail `0x800424DC`.
 Both original MAPs name it after `ParachuteCAS`96; the complete112 context,

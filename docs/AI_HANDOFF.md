@@ -1,6 +1,6 @@
 # SF3 decomp pickup
 
-Updated 2026-12-02 after the user's explicit resumption. Work in the currently
+Updated 2026-12-03 after the user's explicit resumption. Work in the currently
 assigned isolated SF3 checkout, not another AI's or the original worktree.
 `D:\Claude\SF3\AI-Continuation` is the preserved prior continuation checkout.
 The remote is `https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project.git`.
@@ -8,7 +8,18 @@ Use the Git CLI for GitHub work; push confirmed exact matches to `origin/main`.
 The original checkout at `D:\Claude\SF3` has separate unfinished user work.
 Do not overwrite or import it without reviewing its state.
 
-**Resumed at the user's request.** This source snapshot adds separately
+**Resumed at the user's request.** This source snapshot adds
+`NPCSetGeneratorMaxActive`48 at retail80082914. Both original MAPs,
+complete native48 identities, the existing generatorInfo/table binding
+and4096 actual-delay/wrapped-index/alias cases precede first unchanged C
+matches in all eight supplied images. The actual source path is compiled
+directly, without a duplicate private/public compilation stage. Ordinary
+CDK/default-G0 needs no new flag or GP binding; all full emitted sections
+are48. Only bits11-13 of one selected word change via maximum&7; the
+observed16-byte stride is not a full original record/ABI/allocation claim.
+All451 old whole ELFs and every old full extent/unknown/private hold stay
+preserved. Existing SF3 scopes and required production checks are unchanged.
+The prior source snapshot added separately
 qualified `PlayerClearNoFallFlag`16 at retail800424DC. Fresh1859JSON/
 97individually resolved metadata roles, both original MAP96+16, complete
 seven-input112 contexts, canonical SysPostMessage796 and independent
@@ -155,11 +166,11 @@ pickup note or private stash is not evidence of publication.
   Its SHA-256 is pinned in `config/bytematch.json`. Retail disc image:
   `D:\Claude\SF3\local\retail\Syphon Filter 3 (USA).bin`, pinned in
   `config/level_overlay_scope.json`. Neither binary is committed.
-- `config/shared_functions.json` has **340 exact C functions / 31,256 bytes**.
-  **339 / 31,204 bytes** lie in the main executable's ByteMatch code scope;
+- `config/shared_functions.json` has **341 exact C functions / 31,304 bytes**.
+  **340 / 31,252 bytes** lie in the main executable's ByteMatch code scope;
   one 52-byte shared function lies in an overlay.
 - The six standalone retail overlays have **164 exact C placements / 14,496
-  bytes**. Five FOG functions add288 bytes. The tracker has **508 exact physical placements / 45,988 bytes**
+  bytes**. Five FOG functions add288 bytes. The tracker has **509 exact physical placements / 46,036 bytes**
   overall. Its full code denominator is **1,255,808 bytes**; data scope is
   **20,664 target-only bytes**.
 - Six standalone overlay categories and four FOG level-overlay categories
