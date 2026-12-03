@@ -52,6 +52,59 @@
   },
   "functions": [
     {
+      "name": "TransformGobjFaceToWorld",
+      "source_path": "src/recovered/transform_gobj_face_to_world.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8009B4A0",
+      "size": 204,
+      "target_sha256": "1d9e24436ed477bc9e4a28c633def49ae09d836429cc506229b8c492aa641931",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "ApplyMatrixSV": "0x800FB1C8"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). TransformGobjFaceToWorld: SYPHON.MAP name (SF2 counterpart at the same position before GTELOSFinish, same 204-byte size, single call to ApplyMatrixSV). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iLOSSetupAnimFace",
+      "source_path": "src/recovered/los_setup_anim_face.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8009B56C",
+      "size": 204,
+      "target_sha256": "614380e1e264ab889b7cd92ec7ca246b564730a16ed2158e30ba839c887eed4b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iLOSSetupAnimFace: name is a GUESS (SF3 routine between TransformGobjFaceToWorld and GTELOSFinish; no SF2 counterpart of this size). Fills a 3- or 4-vertex animated face (count from the sign of the poly header word) with pointers into the vertex array using the poly's vertex indices. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "GTELOSFinish",
+      "source_path": "src/recovered/gte_los_finish.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8009B638",
+      "size": 364,
+      "target_sha256": "529a71726eeaeeda50ba3b684a62851eae7b9007136ad23ac1927c1af7073e29",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "losWindowCount": "0x8012267C",
+        "losHitCount": "0x80122678",
+        "losWindowList": "0x80139A10",
+        "losHitArray": "0x801393D0",
+        "losAnimFace": "0x80139C70",
+        "losGobjFace": "0x80139C98",
+        "losLine": "0x80139CC0",
+        "iLOSSetupAnimFace": "0x8009B56C",
+        "TransformGobjFaceToWorld": "0x8009B4A0",
+        "LOSGeometry_GetIntersectLine2AnimFacePlane": "0x8009CFC8",
+        "LOSProcessHits": "0x8009D69C"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). GTELOSFinish: name is a GUESS by position and role (SF2's GTELOSFinish at the same place is 672 bytes; SF3 split the face setup into iLOSSetupAnimFace). Intersects the LOS line with every candidate window face, records hits in losHitArray (max 20) and finishes with LOSProcessHits. Global names losWindowCount/losHitCount/losHitArray follow the SF2 MAP; losWindowList, losAnimFace, losGobjFace, losLine are guesses. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "LOSRotBoxV",
       "address": "0x8009BF70",
       "size": 1532,
