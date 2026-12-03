@@ -52,6 +52,22 @@
   },
   "functions": [
     {
+      "name": "iPlasmaHotspot",
+      "source_path": "src/recovered/plasma_hotspot.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800C52F4",
+      "size": 504,
+      "target_sha256": "f8a90596c460157a14f773aa80a34240bf820b78191954efcca34deb2b4f35bf",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "rand": "0x800F6F60"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iPlasmaHotspot: name from the SF2 prototype SYPHON.MAP (same 504-byte size and three rand calls as SF2 0x800BC7BC); seeds random hotspot values inside the plasma's hotspot rectangle (second buffer when the flag bit is set). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iEdgeCheckYRange",
       "source_path": "src/recovered/edge_check_y_range.c",
       "source_project": "sf3_reconstruction",
