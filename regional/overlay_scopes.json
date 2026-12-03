@@ -1,0 +1,515 @@
+{
+ "method": "US code range mapped by relocation-masked word alignment; first and last US code words must fall inside aligned runs. LEVEL/* are FOG entry-10 payloads (sector-rounded).",
+ "versions": {
+  "SCES_036.97_MAIN": [
+   {
+    "file": "BIN/INIT.OVL",
+    "category": "overlay_init",
+    "file_sha256": "3a5be7d6856166dbcc0929458db776c22b26c716eca21786f24e972b636c6487",
+    "code_start": "0x4C0",
+    "code_end": "0x100F0",
+    "code_sha256": "8be48b5252bf59e89cd095e9592c5e45946242252168697082b3b082c3abf4e8",
+    "us_code_start": "0x4C0",
+    "us_code_end": "0x100F0"
+   },
+   {
+    "file": "BIN/MENU.OVL",
+    "category": "overlay_menu",
+    "file_sha256": "7585016d452ab31d965368b5472b313757c82ca82e602a7cfaf82916838c10fc",
+    "code_start": "0x478",
+    "code_end": "0x8DA8",
+    "code_sha256": "eca8e1bdc4523c1adf9392e5d6090623845a4072bc22c01e57982ca5924a559d",
+    "us_code_start": "0x478",
+    "us_code_end": "0x8D60"
+   },
+   {
+    "file": "BIN/MENU2.OVL",
+    "category": "overlay_menu2",
+    "file_sha256": "b1866543d642ffb3f8c171e45fcea769a0a2d2bd427792137ffbc51700573829",
+    "code_start": "0x430",
+    "code_end": "0x8888",
+    "code_sha256": "caf7f9adea0dc43beafd1bfe6b08bbbaee800c3b3caeb7676e74b62c765cf368",
+    "us_code_start": "0x430",
+    "us_code_end": "0x8888"
+   },
+   {
+    "file": "BIN/MOVIE.OVL",
+    "category": "overlay_movie",
+    "file_sha256": "091e83f07ee281efc0799eb5a10da4ecc3f3700713af9ac568cb999c774988d0",
+    "code_start": "0x340",
+    "code_end": "0x4580",
+    "code_sha256": "27a824830829d1351a66feece204213bc4761e46abd7475c08b472d75d2cbb44",
+    "us_code_start": "0x340",
+    "us_code_end": "0x4580"
+   },
+   {
+    "file": "BIN/TITLE.OVL",
+    "category": "overlay_title",
+    "file_sha256": "5a3e6695adbe5a0c360563da5d6a34537b32d163e22b9309ecc8b664d294db48",
+    "code_start": "0x560",
+    "code_end": "0x6498",
+    "code_sha256": "266632dab042ad05d8b2ff4998a0f0bca44d54e8c9f9d218245a1b8a952eefa1",
+    "us_code_start": "0x560",
+    "us_code_end": "0x6498"
+   },
+   {
+    "file": "BIN/TITLE2.OVL",
+    "category": "overlay_title2",
+    "file_sha256": "ccbbba17f4092f550720be1c5440c89e7c792a4881061d2fb0ca72f8abded657",
+    "code_start": "0x978",
+    "code_end": "0xBD48",
+    "code_sha256": "b4f2035d0075489b683328188e771bcb7fbde81998e70d909c07ca3215f59d45",
+    "us_code_start": "0x978",
+    "us_code_end": "0xBD68"
+   },
+   {
+    "file": "LEVEL/GENERIC.OVL",
+    "category": "overlay_generic",
+    "file_sha256": "824fa79cdc2c39d0015abfbc473d6c9f10d18421bfb246d3fe5e9f47a6c3b280",
+    "code_start": "0x28",
+    "code_end": "0x30",
+    "code_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+    "us_code_start": "0x28",
+    "us_code_end": "0x30"
+   },
+   {
+    "file": "LEVEL/AFRICA1.OVL",
+    "category": "overlay_africa1",
+    "file_sha256": "3c20d29f631e3fdb8ccd967c551cebb8ad5283a68cc751c31a7dccf5ebc00ef0",
+    "code_start": "0x28",
+    "code_end": "0x64",
+    "code_sha256": "240e845e449fa52fd1e59af9411bf7ad768e2dcf51e4b8a995420a7b09f90920",
+    "us_code_start": "0x28",
+    "us_code_end": "0x64"
+   },
+   {
+    "file": "LEVEL/AFRICA2.OVL",
+    "category": "overlay_africa2",
+    "file_sha256": "3a0183153b6f152f326c7827906587186e634815dcb7b634edc446ea45e04fea",
+    "code_start": "0x28",
+    "code_end": "0x7E8",
+    "code_sha256": "f77b9ef5684398a564ff952b2467fa5c3053b49569b4d2fcbfc2ab2c60a0081a",
+    "us_code_start": "0x28",
+    "us_code_end": "0x7E8"
+   },
+   {
+    "file": "LEVEL/JUNGLE3.OVL",
+    "category": "overlay_jungle3",
+    "file_sha256": "1ee8ff8505e7ee157bfcf8f49a2920e075019957df24a55017f934144c2de89a",
+    "code_start": "0x40",
+    "code_end": "0xDD4",
+    "code_sha256": "71dab523517bf6861b6c2997d445d64b3115d8111dfef756ecf6f4cda1246e57",
+    "us_code_start": "0x40",
+    "us_code_end": "0xDD4"
+   }
+  ],
+  "SCES_036.98_MAIN": [
+   {
+    "file": "BIN/INIT.OVL",
+    "category": "overlay_init",
+    "file_sha256": "a74a072fd368c6e056379bead5a3d9f116fad78b9c44263f2847920fff6a580c",
+    "code_start": "0x4C0",
+    "code_end": "0x100F0",
+    "code_sha256": "1962b6a68d448949b040b594cebb6771ac08e1f361c74766849da226e0c9a936",
+    "us_code_start": "0x4C0",
+    "us_code_end": "0x100F0"
+   },
+   {
+    "file": "BIN/MENU.OVL",
+    "category": "overlay_menu",
+    "file_sha256": "829e53af9b7566660182898f0688dbeb27c8cf309b958d204caea652a775a766",
+    "code_start": "0x478",
+    "code_end": "0x8DA8",
+    "code_sha256": "1dee00c88efeb2f04977a3d5a18724c79b1f15a69d73a9b0042d01613ff88a30",
+    "us_code_start": "0x478",
+    "us_code_end": "0x8D60"
+   },
+   {
+    "file": "BIN/MENU2.OVL",
+    "category": "overlay_menu2",
+    "file_sha256": "92034ede2bb672259d63b72338409c2d8d9da06ae7bd8de6db16055866b37024",
+    "code_start": "0x430",
+    "code_end": "0x8888",
+    "code_sha256": "98a9e9d7a16e20341cda2f3afb221f0aea559dc2d9b891b48101d648d65d58b7",
+    "us_code_start": "0x430",
+    "us_code_end": "0x8888"
+   },
+   {
+    "file": "BIN/MOVIE.OVL",
+    "category": "overlay_movie",
+    "file_sha256": "a5b20d42c15c96bd9e998d6f0a24afa635a2e7f15c16f0ddd7e794435cd6d9d5",
+    "code_start": "0x340",
+    "code_end": "0x4580",
+    "code_sha256": "d764959e24821c63c108d358943a89c81b74892602e0d1c71f41de7888203bea",
+    "us_code_start": "0x340",
+    "us_code_end": "0x4580"
+   },
+   {
+    "file": "BIN/TITLE.OVL",
+    "category": "overlay_title",
+    "file_sha256": "83d6b4650d1b367e9ed67839f61770715cbffa071b34566547fd91897501b3f3",
+    "code_start": "0x560",
+    "code_end": "0x6498",
+    "code_sha256": "33dcfd7c90bfa5371198717f8ccfa94ce1ad92cb8f343985f3f3ad237b2efb9a",
+    "us_code_start": "0x560",
+    "us_code_end": "0x6498"
+   },
+   {
+    "file": "BIN/TITLE2.OVL",
+    "category": "overlay_title2",
+    "file_sha256": "2e170c1422d888a7071ed647cd3ab9d2bc40dd649712515a8f3cfd0eb6545092",
+    "code_start": "0x978",
+    "code_end": "0xBD48",
+    "code_sha256": "847840ac7cfe8646677c2f8692798704e8c56ea4c03dce897e76c63c4c2a5a32",
+    "us_code_start": "0x978",
+    "us_code_end": "0xBD68"
+   },
+   {
+    "file": "LEVEL/GENERIC.OVL",
+    "category": "overlay_generic",
+    "file_sha256": "824fa79cdc2c39d0015abfbc473d6c9f10d18421bfb246d3fe5e9f47a6c3b280",
+    "code_start": "0x28",
+    "code_end": "0x30",
+    "code_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+    "us_code_start": "0x28",
+    "us_code_end": "0x30"
+   },
+   {
+    "file": "LEVEL/AFRICA1.OVL",
+    "category": "overlay_africa1",
+    "file_sha256": "bfde94835298902fba1509867b4cbe53e287df55067e807800cb562386242705",
+    "code_start": "0x28",
+    "code_end": "0x64",
+    "code_sha256": "c33080f4bb4128371430360c220e15522f490e44595d00c1ef54bfe5eb30d5d3",
+    "us_code_start": "0x28",
+    "us_code_end": "0x64"
+   },
+   {
+    "file": "LEVEL/AFRICA2.OVL",
+    "category": "overlay_africa2",
+    "file_sha256": "3eb99b79f4eb7831cd6d44a74587156adc9b498e19430b89a150092662a7fa3a",
+    "code_start": "0x28",
+    "code_end": "0x7E8",
+    "code_sha256": "df6e99b43a6b4aa13f1751339ad875d3d47aaf66ecffe26bcf9e88f2e54f18a4",
+    "us_code_start": "0x28",
+    "us_code_end": "0x7E8"
+   },
+   {
+    "file": "LEVEL/JUNGLE3.OVL",
+    "category": "overlay_jungle3",
+    "file_sha256": "742645148537df59d90510bf69b96f2748ccaa0bbc6389484afd5d5e31cb5add",
+    "code_start": "0x40",
+    "code_end": "0xDD4",
+    "code_sha256": "b7cc9b7f228dee98e22c3a3c0788c7a4a1fa5b23177d936dc02fcffd3ce7530b",
+    "us_code_start": "0x40",
+    "us_code_end": "0xDD4"
+   }
+  ],
+  "SCES_036.99_MAIN": [
+   {
+    "file": "BIN/INIT.OVL",
+    "category": "overlay_init",
+    "file_sha256": "2c6ca8c8b308c96ea8b6081254466c32233d17f2cad5dff76d06f8ebbdbccf4e",
+    "code_start": "0x4C0",
+    "code_end": "0x100F0",
+    "code_sha256": "75a6f0aa182d637f2ea602dedc60572911b8c5d3d40862adfdb920eabbac8c10",
+    "us_code_start": "0x4C0",
+    "us_code_end": "0x100F0"
+   },
+   {
+    "file": "BIN/MENU.OVL",
+    "category": "overlay_menu",
+    "file_sha256": "a3ffcec94c5cf36b92cedf7e80474be2ec2c990045aaeae6541385c893636fd0",
+    "code_start": "0x478",
+    "code_end": "0x8DA8",
+    "code_sha256": "2dd1df8a438111ff67ddb33ae21f4472bd73f71657c4a7b2b65bde09d2a713e6",
+    "us_code_start": "0x478",
+    "us_code_end": "0x8D60"
+   },
+   {
+    "file": "BIN/MENU2.OVL",
+    "category": "overlay_menu2",
+    "file_sha256": "2742cf5da1cb847a0e9f414f3762737d8ddbc10456a6e304e9b4d4a53e06f3d4",
+    "code_start": "0x430",
+    "code_end": "0x8888",
+    "code_sha256": "7767f624632b78197f3419411d12ace4213990c290dbd7dd90ec9ccd8ffb2698",
+    "us_code_start": "0x430",
+    "us_code_end": "0x8888"
+   },
+   {
+    "file": "BIN/MOVIE.OVL",
+    "category": "overlay_movie",
+    "file_sha256": "188c6502c3d378e885c850e85ff190c709de8d0fdb3f30acef02c95c52152fb5",
+    "code_start": "0x340",
+    "code_end": "0x4580",
+    "code_sha256": "88977b55c2c415f294716c6c12f0e7d16a45dbc25229b75e7a4e19501abdee74",
+    "us_code_start": "0x340",
+    "us_code_end": "0x4580"
+   },
+   {
+    "file": "BIN/TITLE.OVL",
+    "category": "overlay_title",
+    "file_sha256": "3eec7e878e6a5f42df2021e69f7b78fe2d5dbc887485ab0c314d6d7711fbd38e",
+    "code_start": "0x560",
+    "code_end": "0x6498",
+    "code_sha256": "1f95d45627f9923e21155f6e80015f356c229fe5b6405547e0e9fb62ed78fedf",
+    "us_code_start": "0x560",
+    "us_code_end": "0x6498"
+   },
+   {
+    "file": "BIN/TITLE2.OVL",
+    "category": "overlay_title2",
+    "file_sha256": "f80eac947bf27e4efd708056a08e592ba31d5ff087a6cd2474feeb426920ee5b",
+    "code_start": "0x978",
+    "code_end": "0xBD48",
+    "code_sha256": "7b8c415e1347eeee21349fcec79fb490114add22277b27f60f9d2544fd376976",
+    "us_code_start": "0x978",
+    "us_code_end": "0xBD68"
+   },
+   {
+    "file": "LEVEL/GENERIC.OVL",
+    "category": "overlay_generic",
+    "file_sha256": "824fa79cdc2c39d0015abfbc473d6c9f10d18421bfb246d3fe5e9f47a6c3b280",
+    "code_start": "0x28",
+    "code_end": "0x30",
+    "code_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+    "us_code_start": "0x28",
+    "us_code_end": "0x30"
+   },
+   {
+    "file": "LEVEL/AFRICA1.OVL",
+    "category": "overlay_africa1",
+    "file_sha256": "2245d0e35233795a66ddc723ffe30f0be534de1e99310e7b9f0c36be1048110a",
+    "code_start": "0x28",
+    "code_end": "0x64",
+    "code_sha256": "907a1d873273a12c1c851b5633e35365bd758f359edd25a22c6fda819f204e5c",
+    "us_code_start": "0x28",
+    "us_code_end": "0x64"
+   },
+   {
+    "file": "LEVEL/AFRICA2.OVL",
+    "category": "overlay_africa2",
+    "file_sha256": "5094ce2955d99fc56f846e67a811c3261075eeba68a845e63599c5f1363a2dcf",
+    "code_start": "0x28",
+    "code_end": "0x7E8",
+    "code_sha256": "c4afdf365c6471bdfe3473b460fad71d13046bf47c55a0479cb2d1df15f7407b",
+    "us_code_start": "0x28",
+    "us_code_end": "0x7E8"
+   },
+   {
+    "file": "LEVEL/JUNGLE3.OVL",
+    "category": "overlay_jungle3",
+    "file_sha256": "616c2c3a4fee894e8efadbb5804361059abe236bd2ef5601334e6dd0efbe32c9",
+    "code_start": "0x40",
+    "code_end": "0xDD4",
+    "code_sha256": "84ebf1cfa2de461b48c4e2f383eb85fa03b5b1cb35d6885f6ec8b61e25c69de5",
+    "us_code_start": "0x40",
+    "us_code_end": "0xDD4"
+   }
+  ],
+  "SCES_037.00_MAIN": [
+   {
+    "file": "BIN/INIT.OVL",
+    "category": "overlay_init",
+    "file_sha256": "bd841edce9db302d1d44cd5684e89c9c74cba0603aa2c06956e9ec4cf8b6e5d7",
+    "code_start": "0x4C0",
+    "code_end": "0x100F0",
+    "code_sha256": "5e322f047ce9289ed18765738178eea237bc26c829d21388edf9b90dbf019c3b",
+    "us_code_start": "0x4C0",
+    "us_code_end": "0x100F0"
+   },
+   {
+    "file": "BIN/MENU.OVL",
+    "category": "overlay_menu",
+    "file_sha256": "9e7ff4a5e4555e82eb894bb97baadc9a548a48b59cfb1e4cc1cb5b203cbafc79",
+    "code_start": "0x478",
+    "code_end": "0x8DA8",
+    "code_sha256": "7b9972ef22ed727ddfb8e4db9afc79e72beffb243d4c7e6291e1b102911f84ca",
+    "us_code_start": "0x478",
+    "us_code_end": "0x8D60"
+   },
+   {
+    "file": "BIN/MENU2.OVL",
+    "category": "overlay_menu2",
+    "file_sha256": "c5e1b88f2f5126e962b2b1d98cbd0d1985e8c3cd6d1e4cb43dde354849d291ba",
+    "code_start": "0x430",
+    "code_end": "0x8888",
+    "code_sha256": "b9296146d57d6304b615e48ccc8cd79997e689811ae0982f69d5030372311dd3",
+    "us_code_start": "0x430",
+    "us_code_end": "0x8888"
+   },
+   {
+    "file": "BIN/MOVIE.OVL",
+    "category": "overlay_movie",
+    "file_sha256": "a5b20d42c15c96bd9e998d6f0a24afa635a2e7f15c16f0ddd7e794435cd6d9d5",
+    "code_start": "0x340",
+    "code_end": "0x4580",
+    "code_sha256": "d764959e24821c63c108d358943a89c81b74892602e0d1c71f41de7888203bea",
+    "us_code_start": "0x340",
+    "us_code_end": "0x4580"
+   },
+   {
+    "file": "BIN/TITLE.OVL",
+    "category": "overlay_title",
+    "file_sha256": "77fcece910a1a1dc5f698bbd7a246e43b365fce0048a3fb3c781d2048ac110af",
+    "code_start": "0x560",
+    "code_end": "0x6498",
+    "code_sha256": "e4a6c76e92c9f49614827adc508530d85df719461769d004d51fa74571f8d86c",
+    "us_code_start": "0x560",
+    "us_code_end": "0x6498"
+   },
+   {
+    "file": "BIN/TITLE2.OVL",
+    "category": "overlay_title2",
+    "file_sha256": "b5aa40050027de0e9cf5c3afb6eee326170f974ef70c09b7f3ba0f8e2d06612f",
+    "code_start": "0x978",
+    "code_end": "0xBD48",
+    "code_sha256": "e388cddf5271f44977fea04901373cc8ff708ca7c781e7b8c1a71b22e81ac3eb",
+    "us_code_start": "0x978",
+    "us_code_end": "0xBD68"
+   },
+   {
+    "file": "LEVEL/GENERIC.OVL",
+    "category": "overlay_generic",
+    "file_sha256": "824fa79cdc2c39d0015abfbc473d6c9f10d18421bfb246d3fe5e9f47a6c3b280",
+    "code_start": "0x28",
+    "code_end": "0x30",
+    "code_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+    "us_code_start": "0x28",
+    "us_code_end": "0x30"
+   },
+   {
+    "file": "LEVEL/AFRICA1.OVL",
+    "category": "overlay_africa1",
+    "file_sha256": "bfde94835298902fba1509867b4cbe53e287df55067e807800cb562386242705",
+    "code_start": "0x28",
+    "code_end": "0x64",
+    "code_sha256": "c33080f4bb4128371430360c220e15522f490e44595d00c1ef54bfe5eb30d5d3",
+    "us_code_start": "0x28",
+    "us_code_end": "0x64"
+   },
+   {
+    "file": "LEVEL/AFRICA2.OVL",
+    "category": "overlay_africa2",
+    "file_sha256": "3eb99b79f4eb7831cd6d44a74587156adc9b498e19430b89a150092662a7fa3a",
+    "code_start": "0x28",
+    "code_end": "0x7E8",
+    "code_sha256": "df6e99b43a6b4aa13f1751339ad875d3d47aaf66ecffe26bcf9e88f2e54f18a4",
+    "us_code_start": "0x28",
+    "us_code_end": "0x7E8"
+   },
+   {
+    "file": "LEVEL/JUNGLE3.OVL",
+    "category": "overlay_jungle3",
+    "file_sha256": "742645148537df59d90510bf69b96f2748ccaa0bbc6389484afd5d5e31cb5add",
+    "code_start": "0x40",
+    "code_end": "0xDD4",
+    "code_sha256": "b7cc9b7f228dee98e22c3a3c0788c7a4a1fa5b23177d936dc02fcffd3ce7530b",
+    "us_code_start": "0x40",
+    "us_code_end": "0xDD4"
+   }
+  ],
+  "SCES_037.01_MAIN": [
+   {
+    "file": "BIN/INIT.OVL",
+    "category": "overlay_init",
+    "file_sha256": "bd841edce9db302d1d44cd5684e89c9c74cba0603aa2c06956e9ec4cf8b6e5d7",
+    "code_start": "0x4C0",
+    "code_end": "0x100F0",
+    "code_sha256": "5e322f047ce9289ed18765738178eea237bc26c829d21388edf9b90dbf019c3b",
+    "us_code_start": "0x4C0",
+    "us_code_end": "0x100F0"
+   },
+   {
+    "file": "BIN/MENU.OVL",
+    "category": "overlay_menu",
+    "file_sha256": "59f7abe3d49d12ee0b3ced1931e3233505a9cb62580a7ef0ec488d8bb7eb7801",
+    "code_start": "0x478",
+    "code_end": "0x8DA8",
+    "code_sha256": "a086a1ec824d5d5744887c01947d0b7983d9df5f77906f9cd2bf3432b97d5408",
+    "us_code_start": "0x478",
+    "us_code_end": "0x8D60"
+   },
+   {
+    "file": "BIN/MENU2.OVL",
+    "category": "overlay_menu2",
+    "file_sha256": "4dfcd2714f35c02efe721541941c6996e00afc350eb3673c849eb96544586c23",
+    "code_start": "0x430",
+    "code_end": "0x8888",
+    "code_sha256": "d03e27e9b5256570c0232492c340041fb5271a5b72d0957565b9c350eecff5d8",
+    "us_code_start": "0x430",
+    "us_code_end": "0x8888"
+   },
+   {
+    "file": "BIN/MOVIE.OVL",
+    "category": "overlay_movie",
+    "file_sha256": "a5b20d42c15c96bd9e998d6f0a24afa635a2e7f15c16f0ddd7e794435cd6d9d5",
+    "code_start": "0x340",
+    "code_end": "0x4580",
+    "code_sha256": "d764959e24821c63c108d358943a89c81b74892602e0d1c71f41de7888203bea",
+    "us_code_start": "0x340",
+    "us_code_end": "0x4580"
+   },
+   {
+    "file": "BIN/TITLE.OVL",
+    "category": "overlay_title",
+    "file_sha256": "3f36cd71a71aa174b5a9b2fb32f37f73881f1b0d24aaeb26fa592639e6f52a3d",
+    "code_start": "0x560",
+    "code_end": "0x6498",
+    "code_sha256": "e4a6c76e92c9f49614827adc508530d85df719461769d004d51fa74571f8d86c",
+    "us_code_start": "0x560",
+    "us_code_end": "0x6498"
+   },
+   {
+    "file": "BIN/TITLE2.OVL",
+    "category": "overlay_title2",
+    "file_sha256": "748e7f0752771dc49cfdc06fd8395515e40d68fac398b0af4a080a24c0136c5f",
+    "code_start": "0x978",
+    "code_end": "0xBD48",
+    "code_sha256": "e388cddf5271f44977fea04901373cc8ff708ca7c781e7b8c1a71b22e81ac3eb",
+    "us_code_start": "0x978",
+    "us_code_end": "0xBD68"
+   },
+   {
+    "file": "LEVEL/GENERIC.OVL",
+    "category": "overlay_generic",
+    "file_sha256": "824fa79cdc2c39d0015abfbc473d6c9f10d18421bfb246d3fe5e9f47a6c3b280",
+    "code_start": "0x28",
+    "code_end": "0x30",
+    "code_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+    "us_code_start": "0x28",
+    "us_code_end": "0x30"
+   },
+   {
+    "file": "LEVEL/AFRICA1.OVL",
+    "category": "overlay_africa1",
+    "file_sha256": "bfde94835298902fba1509867b4cbe53e287df55067e807800cb562386242705",
+    "code_start": "0x28",
+    "code_end": "0x64",
+    "code_sha256": "c33080f4bb4128371430360c220e15522f490e44595d00c1ef54bfe5eb30d5d3",
+    "us_code_start": "0x28",
+    "us_code_end": "0x64"
+   },
+   {
+    "file": "LEVEL/AFRICA2.OVL",
+    "category": "overlay_africa2",
+    "file_sha256": "3eb99b79f4eb7831cd6d44a74587156adc9b498e19430b89a150092662a7fa3a",
+    "code_start": "0x28",
+    "code_end": "0x7E8",
+    "code_sha256": "df6e99b43a6b4aa13f1751339ad875d3d47aaf66ecffe26bcf9e88f2e54f18a4",
+    "us_code_start": "0x28",
+    "us_code_end": "0x7E8"
+   },
+   {
+    "file": "LEVEL/JUNGLE3.OVL",
+    "category": "overlay_jungle3",
+    "file_sha256": "742645148537df59d90510bf69b96f2748ccaa0bbc6389484afd5d5e31cb5add",
+    "code_start": "0x40",
+    "code_end": "0xDD4",
+    "code_sha256": "b7cc9b7f228dee98e22c3a3c0788c7a4a1fa5b23177d936dc02fcffd3ce7530b",
+    "us_code_start": "0x40",
+    "us_code_end": "0xDD4"
+   }
+  ]
+ }
+}

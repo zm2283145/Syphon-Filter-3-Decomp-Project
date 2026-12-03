@@ -13,7 +13,7 @@ from pathlib import Path
 
 from bootstrap_matching import ROOT, bootstrap
 from bytematch import CONFIG_PATH, prepare, scope, sha256, verify_target
-from data_progress import main_code_exclusions, main_code_total
+from data_progress import main_code_exclusions, main_code_total, main_unit_keys
 import match_sdk
 from match_sdk import MANIFEST as SDK_MANIFEST
 from data_progress import (extra_data_units, main_code_categories, sdk_range,
@@ -105,18 +105,20 @@ def summary(config, report):
     start, end, _ = scope(config)
     main_total = main_code_total(start, end)
     matches = core_matches(config)
-    expected = {f"core/{item['name']}": item for item in matches}
+    keys = main_unit_keys()
+    expected = {f"core/{keys[(item['name'], int(item['address'], 16))]}": item
+                for item in matches}
     overlay = expected_overlay_units()
     overlay_by_name = {item["name"]: item for item in overlay}
     overlay_code = sum(item["size"] for item in overlay if item["kind"] == "code")
     overlay_data = sum(item["size"] for item in overlay if item["kind"] == "data")
     overlay_matched = sum(item["size"] for item in overlay if item["recovered"])
     build = json.loads((BUILD / "build.json").read_text())
-    compiled = {item["name"]: item for item in build["functions"]}
+    compiled = {(item["name"], int(item["address"], 16)): item for item in build["functions"]}
     for item in matches:
         if item.get("sdk"):  # linked from the PsyQ objects and checked in generate()
             continue
-        result = compiled[item["name"]]
+        result = compiled[(item["name"], int(item["address"], 16))]
         if (not result["exact"] or result["bytes"] != item["size"]
                 or result["compiled_sha256"] != item["target_sha256"]):
             raise ValueError(f"Invalid compiled match: {item['name']}")
@@ -296,8 +298,10 @@ def generate(config, target):
                                    "complete": False}})
         cursor = stop
 
+    keys = main_unit_keys()
     for item in matches:
         address = int(item["address"], 16)
+        key = keys[(item["name"], address)]
         gap(address)
         size = item["size"]
         target_bytes = code[address - start:address + size - start]
@@ -309,11 +313,11 @@ def generate(config, target):
         if (sha256(target_bytes) != item["target_sha256"]
                 or compiled != target_bytes):
             raise ValueError(f"Retail mismatch: {item['name']}")
-        target_name = f"target_{item['name']}.elf"
-        base_name = f"base_{item['name']}.elf"
+        target_name = f"target_{key}.elf"
+        base_name = f"base_{key}.elf"
         write_text_elf(OUTPUT / target_name, target_bytes, address, function=item["name"])
         write_text_elf(OUTPUT / base_name, compiled, address, function=item["name"])
-        units.append({"name": f"core/{item['name']}", "target_path": target_name,
+        units.append({"name": f"core/{key}", "target_path": target_name,
                       "base_path": base_name,
                       "metadata": {"source_path": item["source_path"],
                                    "progress_categories": main_code_categories(address),

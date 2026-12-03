@@ -1,0 +1,705 @@
+{
+ "note": "Region-specific overlay C: each entry rebuilds a US manifest row from a regional source with per-version preprocessor values; verified exactly like the US overlay matches.",
+ "functions": [
+  {
+   "manifest": "overlay_menu_pending",
+   "file": "BIN/MENU.OVL",
+   "name": "MenuFunction_030C8",
+   "source_path": "regional/src/menu/menu_peer_30c8.c",
+   "us_source_path": "src/recovered/menu_peer_30c8.c",
+   "variants": [
+    {
+     "versions": [
+      "SCES_036.97_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x28C",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x2A)"
+     }
+    },
+    {
+     "versions": [
+      "SCES_036.98_MAIN",
+      "SCES_037.00_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x2FC",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+     }
+    },
+    {
+     "versions": [
+      "SCES_036.99_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x45C",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+     }
+    },
+    {
+     "versions": [
+      "SCES_037.01_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x42C",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+     }
+    }
+   ]
+  },
+  {
+   "manifest": "overlay_ovlb",
+   "file": "BIN/MENU.OVL",
+   "name": "iInitializeOption",
+   "source_path": "regional/src/menu/menu_i_initialize_option.c",
+   "us_source_path": "src/recovered/menu_i_initialize_option.c",
+   "variants": [
+    {
+     "versions": [
+      "SCES_036.97_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x28C",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x2A)"
+     }
+    },
+    {
+     "versions": [
+      "SCES_036.98_MAIN",
+      "SCES_037.00_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x2FC",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+     }
+    },
+    {
+     "versions": [
+      "SCES_036.99_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x45C",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+     }
+    },
+    {
+     "versions": [
+      "SCES_037.01_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x42C",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+     }
+    }
+   ]
+  },
+  {
+   "manifest": "overlay_ovlb",
+   "file": "BIN/MENU.OVL",
+   "name": "iLeaveWeapon",
+   "source_path": "regional/src/menu/menu_i_leave_weapon.c",
+   "us_source_path": "src/recovered/menu_i_leave_weapon.c",
+   "variants": [
+    {
+     "versions": [
+      "SCES_036.97_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x28C",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x2A)"
+     }
+    },
+    {
+     "versions": [
+      "SCES_036.98_MAIN",
+      "SCES_037.00_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x2FC",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+     }
+    },
+    {
+     "versions": [
+      "SCES_036.99_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x45C",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+     }
+    },
+    {
+     "versions": [
+      "SCES_037.01_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x42C",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+     }
+    }
+   ]
+  },
+  {
+   "manifest": "overlay_ovlb",
+   "file": "BIN/MENU.OVL",
+   "name": "MenuFunction_05500",
+   "source_path": "regional/src/menu/menu_menu_function_05500.c",
+   "us_source_path": "src/recovered/menu_menu_function_05500.c",
+   "variants": [
+    {
+     "versions": [
+      "SCES_036.97_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x28C",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x2A)"
+     }
+    },
+    {
+     "versions": [
+      "SCES_036.98_MAIN",
+      "SCES_037.00_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x2FC",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+     }
+    },
+    {
+     "versions": [
+      "SCES_036.99_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x45C",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+     }
+    },
+    {
+     "versions": [
+      "SCES_037.01_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x42C",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+     }
+    }
+   ]
+  },
+  {
+   "manifest": "overlay_menu2_peers",
+   "file": "BIN/MENU2.OVL",
+   "name": "MenuFunction_030C8",
+   "source_path": "regional/src/menu/menu_peer_30c8.c",
+   "us_source_path": "src/recovered/menu_peer_30c8.c",
+   "variants": [
+    {
+     "versions": [
+      "SCES_036.97_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x28C",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x2A)"
+     }
+    },
+    {
+     "versions": [
+      "SCES_036.98_MAIN",
+      "SCES_037.00_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x2FC",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+     }
+    },
+    {
+     "versions": [
+      "SCES_036.99_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x45C",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+     }
+    },
+    {
+     "versions": [
+      "SCES_037.01_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x42C",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+     }
+    }
+   ]
+  },
+  {
+   "manifest": "overlay_ovla_menu2",
+   "file": "BIN/MENU2.OVL",
+   "name": "MenuFunction_02130",
+   "source_path": "regional/src/menu/menu2_function_02130.c",
+   "us_source_path": "src/recovered/menu2_function_02130.c",
+   "variants": [
+    {
+     "versions": [
+      "SCES_036.97_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x28C",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x2A)"
+     }
+    },
+    {
+     "versions": [
+      "SCES_036.98_MAIN",
+      "SCES_037.00_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x2FC",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+     }
+    },
+    {
+     "versions": [
+      "SCES_036.99_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x45C",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+     }
+    },
+    {
+     "versions": [
+      "SCES_037.01_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x42C",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+     }
+    }
+   ]
+  },
+  {
+   "manifest": "overlay_ovla_menu2",
+   "file": "BIN/MENU2.OVL",
+   "name": "MenuFunction_02210",
+   "source_path": "regional/src/menu/menu2_function_02210.c",
+   "us_source_path": "src/recovered/menu2_function_02210.c",
+   "variants": [
+    {
+     "versions": [
+      "SCES_036.97_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x28C",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x2A)"
+     }
+    },
+    {
+     "versions": [
+      "SCES_036.98_MAIN",
+      "SCES_037.00_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x2FC",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+     }
+    },
+    {
+     "versions": [
+      "SCES_036.99_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x45C",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+     }
+    },
+    {
+     "versions": [
+      "SCES_037.01_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x42C",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+     }
+    }
+   ]
+  },
+  {
+   "manifest": "overlay_ovla_menu2",
+   "file": "BIN/MENU2.OVL",
+   "name": "MenuFunction_03C40",
+   "source_path": "regional/src/menu/menu2_function_03c40.c",
+   "us_source_path": "src/recovered/menu2_function_03c40.c",
+   "variants": [
+    {
+     "versions": [
+      "SCES_036.97_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x28C",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x2A)"
+     }
+    },
+    {
+     "versions": [
+      "SCES_036.98_MAIN",
+      "SCES_037.00_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x2FC",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+     }
+    },
+    {
+     "versions": [
+      "SCES_036.99_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x45C",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+     }
+    },
+    {
+     "versions": [
+      "SCES_037.01_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x42C",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+     }
+    }
+   ]
+  },
+  {
+   "manifest": "overlay_ovla_menu2",
+   "file": "BIN/MENU2.OVL",
+   "name": "MenuFunction_03DBC",
+   "source_path": "regional/src/menu/menu2_function_03dbc.c",
+   "us_source_path": "src/recovered/menu2_function_03dbc.c",
+   "variants": [
+    {
+     "versions": [
+      "SCES_036.97_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x28C",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x2A)"
+     }
+    },
+    {
+     "versions": [
+      "SCES_036.98_MAIN",
+      "SCES_037.00_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x2FC",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+     }
+    },
+    {
+     "versions": [
+      "SCES_036.99_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x45C",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+     }
+    },
+    {
+     "versions": [
+      "SCES_037.01_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x42C",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+     }
+    }
+   ]
+  },
+  {
+   "manifest": "overlay_ovla_menu2",
+   "file": "BIN/MENU2.OVL",
+   "name": "MenuFunction_053B8",
+   "source_path": "regional/src/menu/menu2_function_053b8.c",
+   "us_source_path": "src/recovered/menu2_function_053b8.c",
+   "variants": [
+    {
+     "versions": [
+      "SCES_036.97_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x28C",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x2A)"
+     }
+    },
+    {
+     "versions": [
+      "SCES_036.98_MAIN",
+      "SCES_037.00_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x2FC",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+     }
+    },
+    {
+     "versions": [
+      "SCES_036.99_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x45C",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+     }
+    },
+    {
+     "versions": [
+      "SCES_037.01_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x42C",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+     }
+    }
+   ]
+  },
+  {
+   "manifest": "overlay_ovla_menu2",
+   "file": "BIN/MENU2.OVL",
+   "name": "MenuFunction_05500",
+   "source_path": "regional/src/menu/menu2_function_05500.c",
+   "us_source_path": "src/recovered/menu2_function_05500.c",
+   "variants": [
+    {
+     "versions": [
+      "SCES_036.97_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x28C",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x2A)"
+     }
+    },
+    {
+     "versions": [
+      "SCES_036.98_MAIN",
+      "SCES_037.00_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x2FC",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+     }
+    },
+    {
+     "versions": [
+      "SCES_036.99_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x45C",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+     }
+    },
+    {
+     "versions": [
+      "SCES_037.01_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x42C",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+     }
+    }
+   ]
+  },
+  {
+   "manifest": "overlay_ovla_menu2",
+   "file": "BIN/MENU2.OVL",
+   "name": "iInitializeOption",
+   "source_path": "regional/src/menu/menu2_initialize_option.c",
+   "us_source_path": "src/recovered/menu2_initialize_option.c",
+   "variants": [
+    {
+     "versions": [
+      "SCES_036.97_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x28C",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x2A)"
+     }
+    },
+    {
+     "versions": [
+      "SCES_036.98_MAIN",
+      "SCES_037.00_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x2FC",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+     }
+    },
+    {
+     "versions": [
+      "SCES_036.99_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x45C",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+     }
+    },
+    {
+     "versions": [
+      "SCES_037.01_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x42C",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+     }
+    }
+   ]
+  },
+  {
+   "manifest": "overlay_ovla_menu2",
+   "file": "BIN/MENU2.OVL",
+   "name": "iLeaveWeapon",
+   "source_path": "regional/src/menu/menu2_leave_weapon.c",
+   "us_source_path": "src/recovered/menu2_leave_weapon.c",
+   "variants": [
+    {
+     "versions": [
+      "SCES_036.97_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x28C",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x2A)"
+     }
+    },
+    {
+     "versions": [
+      "SCES_036.98_MAIN",
+      "SCES_037.00_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x2FC",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+     }
+    },
+    {
+     "versions": [
+      "SCES_036.99_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x45C",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+     }
+    },
+    {
+     "versions": [
+      "SCES_037.01_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x42C",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+     }
+    }
+   ]
+  },
+  {
+   "manifest": "overlay_ovla_menu2",
+   "file": "BIN/MENU2.OVL",
+   "name": "MenuUpdate",
+   "source_path": "regional/src/menu/menu2_update.c",
+   "us_source_path": "src/recovered/menu2_update.c",
+   "variants": [
+    {
+     "versions": [
+      "SCES_036.97_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x28C",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x2A)"
+     }
+    },
+    {
+     "versions": [
+      "SCES_036.98_MAIN",
+      "SCES_037.00_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x2FC",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+     }
+    },
+    {
+     "versions": [
+      "SCES_036.99_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x45C",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+     }
+    },
+    {
+     "versions": [
+      "SCES_037.01_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C",
+      "SF3_PAL_MENU_DELTA_B": "0x42C",
+      "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+     }
+    }
+   ]
+  }
+ ]
+}

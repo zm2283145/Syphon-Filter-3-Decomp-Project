@@ -19,12 +19,12 @@ import overlay_progress as progress
 class LevelOverlayTests(unittest.TestCase):
     def test_partitions_unique_modules_without_data_or_copy_credit(self):
         units = progress.level_overlay_units()
-        self.assertEqual(sum(row["size"] for row in units), 5528)
-        self.assertEqual(sum(row["size"] for row in units if row["recovered"]), 288)
-        self.assertEqual(sum(row["recovered"] for row in units), 5)
+        self.assertEqual(sum(row["size"] for row in units), 9748)
+        self.assertEqual(sum(row["size"] for row in units if row["recovered"]), 604)
+        self.assertEqual(sum(row["recovered"] for row in units), 8)
         self.assertEqual(sum(row["size"] for row in units if row["file"] == "FOG/GENERIC.OVL"), 8)
         self.assertEqual(progress.category_totals(units, 0, 0)["level_overlay_code"],
-                         [5528, 288, 0, 0])
+                         [9748, 604, 0, 0])
         for module in progress.level_modules():
             ranges = [(row["offset"], row["offset"] + row["size"])
                       for row in units if row["file"] == "FOG/" + module["name"]]
@@ -38,11 +38,12 @@ class LevelOverlayTests(unittest.TestCase):
                 patch("match_shared.compile_worker") as compile_worker:
             matcher.build_worker(manifest)
         compiled = [call.args[0]["functions"] for call in compile_worker.call_args_list]
-        self.assertEqual(len(compiled), 4)
-        self.assertEqual([len(rows) for rows in compiled], [1, 1, 1, 2])
+        self.assertEqual(len(compiled), 5)
+        self.assertEqual([len(rows) for rows in compiled], [1, 1, 1, 2, 3])
         self.assertEqual([[row["address"] for row in rows] for rows in compiled],
                          [["0x80150978"], ["0x80150978"], ["0x80150978"],
-                          ["0x80150D08", "0x8015156C"]])
+                          ["0x80150D08", "0x8015156C"],
+                          ["0x80150980", "0x80150E68", "0x80150EDC"]])
         self.assertNotEqual(compiled[0][0]["module"], compiled[1][0]["module"])
 
     def test_rejects_wrong_module_extent_fingerprint_and_source(self):
@@ -132,7 +133,8 @@ class LevelOverlayTests(unittest.TestCase):
                              ("file_offset", 996), ("size", 0x1000),
                              ("sha256", "invalid"), ("address", "0x80043DC4")):
             manifest = copy.deepcopy(original)
-            manifest["functions"][-1]["function_references"][name][field] = value
+            row = next(r for r in manifest["functions"] if name in r.get("function_references", {}))
+            row["function_references"][name][field] = value
             with self.subTest(field=field), patch("overlay_progress.LEVEL_FUNCTIONS") as path:
                 path.read_text.return_value = json.dumps(manifest)
                 with self.assertRaises(ValueError):
