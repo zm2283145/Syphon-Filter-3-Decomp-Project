@@ -52,6 +52,40 @@
   },
   "functions": [
     {
+      "name": "NPCListAdd",
+      "source_path": "src/recovered/npc_list_add.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80089338",
+      "size": 176,
+      "target_sha256": "4ade827729eaa0a27632e6153743707fbd3564bb3f3bc16cc1ba4f4d42e4023c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "npcList": "0x80138460",
+        "npcActiveIQ": "0x801384C8",
+        "EGSMiscMemset": "0x800266A8",
+        "NPCInitSlot": "0x80088F38"
+      },
+      "sf2_prototype_address": "0x80082D3C",
+      "sf2_prototype_size": 136,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart at 0x80082D3C (same position in the SF2 ss* sequence and same callee/behaviour; SF3 code differs). Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "TextWindowRect",
+      "source_path": "src/recovered/text_window_rect.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800AA4AC",
+      "size": 72,
+      "target_sha256": "92a919e3eb61703937080800d30e638648d3db5609ede8638a4f8545bee3555a",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mWindowList": "0x8013BF78",
+        "iTextWindowRect": "0x800AA2F8"
+      },
+      "source_provenance": "Own SF3 C reconstruction of an SF3-specific routine with no SF2/SF1 prototype MAP counterpart; the function name is a best guess in engine style. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iCobjRemove",
       "source_path": "src/recovered/cobj_remove.c",
       "source_project": "sf3_reconstruction",
