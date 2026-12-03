@@ -11677,6 +11677,31 @@
       "source_provenance": "Decompiled from SF3 retail; name from existing SF3 linker symbols (no SF2 map entry); text global name is a GUESS."
     },
     {
+      "name": "LevelCheckParametersForDeath",
+      "address": "0x8002EF54",
+      "size": 380,
+      "source_path": "src/recovered/level_check_parameters_for_death.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gMissionFailed": "0x80122390",
+        "gameObjectsInfo": "0x80121BFC",
+        "mLevelObjectives": "0x8012AE68",
+        "gObjectives": "0x801222C0",
+        "gLevelAlerted": "0x8012230C",
+        "gSneakFailObjID": "0x8012237C",
+        "SysPostMessage": "0x8002B608",
+        "LevelMissionFailed": "0x8002E528",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "d9256fd157bddea2a5fe24042eebd9cbd9af2a151583ba79452dd191fe7001d9",
+      "sf2_prototype_address": "0x8002E17C",
+      "source_project": "sf3",
+      "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a), SF3 header. mLevelObjectives arrays start 16 bytes later in SF3 (gap 0xB4). Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx, maspsx --dont-force-G0. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iLevelAddingObjectiveMsgDelayed",
       "address": "0x8002F0D0",
       "size": 72,
@@ -23458,6 +23483,32 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_particle_update_sprite_camera2.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "particleProcessCamera2",
+      "address": "0x80077D7C",
+      "size": 340,
+      "source_path": "src/recovered/particle_process_camera2.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "camera2": "0x801224C4",
+        "camera": "0x801224C0",
+        "EGSDisplaySetupTransformWorldToScreen": "0x80013AF0",
+        "groupUpdateList": "0x80122540",
+        "player2UpdateFlag": "0x80122548",
+        "drawFunc": "0x801179EC",
+        "particleGroupPool": "0x8012255C",
+        "ParticleUpdateShell": "0x80078B94",
+        "gPlayerInfo": "0x8012D79C",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "a7b3ff6156558e699a353ef9b97d421cfdee2d48c06b6c09e523f3b71e5ba5a1",
+      "sf2_prototype_address": "0x80072658",
+      "source_project": "sf3",
+      "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a), SF3 header. Movement-info field +248 in SF3 (+224 in SF2). Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx, maspsx --dont-force-G0. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "ssUpdateAndDisplay",
       "address": "0x80078E94",
       "size": 316,
@@ -32391,6 +32442,21 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_player_goggles_cas.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "iWeaponShootCB",
+      "address": "0x8003F700",
+      "size": 204,
+      "source_path": "src/recovered/weapon_shoot_cb.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "CASRequestAction": "0x80043DC4"
+      },
+      "target_sha256": "837c41c159a4c2d82c9e022fd703556991c36bc9f643784bf1a128fbbce9f666",
+      "sf2_prototype_address": "0x8003DA54",
+      "source_project": "sf3",
+      "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a), SF3 header. Weapon-state field +228 and weapon id 23 in SF3 (+204 / 18 in SF2). Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iPlayerCountdownGrenadeTargetPointAvailableTime_Callback",
       "address": "0x8003FC28",
       "size": 80,
@@ -32585,6 +32651,41 @@
       "sf2_prototype_address": "0x8003FF8C",
       "source_project": "sf3",
       "source_provenance": "Decompiled from SF3 retail; name by position from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "PlayerBeatCASAnimCB",
+      "address": "0x800422B8",
+      "size": 156,
+      "source_path": "src/recovered/player_beat_cas_anim_cb.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gSysInfo": "0x8012E2C4",
+        "gGobjArray": "0x80121C00",
+        "SysPlaySong": "0x8008FA58",
+        "gameObjectsInfo": "0x80121BFC",
+        "CASRequestAction": "0x80043DC4"
+      },
+      "target_sha256": "5f009ee0fb4b91081a954c7d59e3150d37c92b2393a4bb5a0a6aaa2f89e4b162",
+      "sf2_prototype_address": "0x800400F4",
+      "source_project": "sf3",
+      "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a), SF3 header. Level id 1 and song id 43 in SF3 (14 / 32 in SF2). Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "PlayerPeekCASAnimCB",
+      "address": "0x80042354",
+      "size": 296,
+      "source_path": "src/recovered/player_peek_cas_anim_cb.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "gPlayerInfo": "0x8012D79C",
+        "EGSMathINT_VectorClipToLength": "0x800238BC"
+      },
+      "target_sha256": "7c4e18ccd0dc8d0d65c658194d9ecdee4cde637d16172efea80b83b5273787d5",
+      "source_project": "sf3",
+      "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a), SF3 header. Movement-info position at +1384 and 0x594-byte gPlayerInfo records in SF3. Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
       "name": "iInterpColor",
@@ -33209,6 +33310,22 @@
       "sf2_prototype_address": "0x8004932C",
       "source_project": "sf3",
       "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a) - same source, SF3 header. Second player-info pointer at gPlayerInfo+1428 in SF3 (+1372 in SF2). Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iTargetProbCrouch",
+      "address": "0x8004C29C",
+      "size": 288,
+      "source_path": "src/recovered/target_prob_crouch.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "gPlayerInfo": "0x8012D79C"
+      },
+      "target_sha256": "2cf018fc909e81d725c43a161e8a2ed0816dd4ee13adca430572c1dca978bb61",
+      "sf2_prototype_address": "0x80049470",
+      "source_project": "sf3",
+      "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a), SF3 header. gPlayerInfo records are 0x594 bytes in SF3 (0x55C in SF2). Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
       "name": "GameSysIsTime",
@@ -34206,6 +34323,25 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_movement_execute_reset_function_by_xzlook_at_gobj.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "MovementGobjGetSetPositionCAS",
+      "address": "0x8006EA58",
+      "size": 328,
+      "source_path": "src/recovered/movement_gobj_get_set_position_cas.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "gPlayerInfo": "0x8012D79C",
+        "CollisionGobjAllowSlidingFlag": "0x800920DC",
+        "MovementGobjReset": "0x80068A64",
+        "movementExecuteResetFunction_ByRotation": "0x8006D250"
+      },
+      "target_sha256": "4fcc7aef9e92b3d662073b63693b892559fbd90e72b5a13b90253f16d34e0837",
+      "sf2_prototype_address": "0x800696BC",
+      "source_project": "sf3",
+      "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a), SF3 header. Movement-info position at +1384 and 0x594-byte gPlayerInfo records in SF3. Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iPlayerClimbDownResetOrientationCallback",
       "address": "0x8006EBA0",
       "size": 244,
@@ -34465,6 +34601,42 @@
       "sf2_prototype_address": "0x800460D4",
       "source_project": "sf1",
       "source_provenance": "Ported from SF1 game_control_callers.c; names from SF2 disc4 SYPHON.MAP (callee SysStopSong)."
+    },
+    {
+      "name": "ObjectElectricStartShockedSnd",
+      "address": "0x80048350",
+      "size": 68,
+      "source_path": "src/recovered/object_electric_start_shocked_snd.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SysPlaySong": "0x8008FA58",
+        "iElectronicStopShockSnd": "0x8004832C",
+        "SysExeTickQueueTimer": "0x8002D0A8"
+      },
+      "target_sha256": "030c790f5198cedd021ef140865ed6bc2c9c27c4d3b06b31b7f57684eb2dc404",
+      "sf2_prototype_address": "0x800460F8",
+      "source_project": "sf3",
+      "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a), SF3 header. Song id 48 in SF3 (44 in SF2). Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ObjectElectronicDestruction",
+      "address": "0x80048394",
+      "size": 256,
+      "source_path": "src/recovered/object_electronic_destruction.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gExploDir": "0x80116D40",
+        "ParticleSmoke": "0x80072BA8",
+        "SysPlaySong": "0x8008FA58",
+        "ObjectElectricStartShockedSnd": "0x80048350",
+        "EGSAnimShowDetailDef": "0x80018384"
+      },
+      "target_sha256": "f3fece4346032052c1402fd99376f7dedf6445b672ee45de725e7850cd24ed10",
+      "sf2_prototype_address": "0x8004613C",
+      "source_project": "sf3",
+      "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a), SF3 header. Song id 14 in SF3 (18 in SF2). Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
       "name": "ObjectSmallFireSndStart",
@@ -34869,6 +35041,21 @@
       "sf2_prototype_address": "0x800321D4",
       "source_project": "sf3",
       "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a) - same source, SF3 header. Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "GameCameraResetModeToDefault",
+      "address": "0x800335E8",
+      "size": 272,
+      "source_path": "src/recovered/game_camera_reset_mode_to_default.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "GameCameraSetMode": "0x800331D4"
+      },
+      "target_sha256": "58cb8e4dc40f839e46d3ad726e1a7e81cbc11ef931f687f9896d8d5de3a9e387",
+      "sf2_prototype_address": "0x8003277C",
+      "source_project": "sf3",
+      "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a), SF3 header. Camera mode stack at +5356 in SF3 (+5280 in SF2). Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
       "name": "GameCameraGetDirectionToTarget",
@@ -36042,6 +36229,36 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_i_joystick_adjust_camera_pitch_and_distance.c (SF2 agent source) with SF3 offsets/constants (220->244, 224->248); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "JoystickSetFlightControls",
+      "address": "0x80055654",
+      "size": 148,
+      "source_path": "src/recovered/joystick_set_flight_controls.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "gMpGameInfo": "0x8012D6AC"
+      },
+      "target_sha256": "24b091c0606d03cc39e2610b0548a01558b1084b3fa53deec373dc2c62958fb9",
+      "source_project": "sf3",
+      "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a), SF3 header. Movement-info field +0xF4 and 0x594-byte gPlayerInfo records in SF3. Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iJoystickUpdateFlightControls",
+      "address": "0x800556E8",
+      "size": 356,
+      "source_path": "src/recovered/joystick_update_flight_controls.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMathFIX_VectorClipToLength": "0x800237B4"
+      },
+      "target_sha256": "c08ea3fbc6aa1489a3b9515d4a96b4602364e00846aeebb9c795ff2fb44d4cd9",
+      "sf2_prototype_address": "0x80051D40",
+      "source_project": "sf3",
+      "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a), SF3 header. Movement-info field +244 in SF3 (+220 in SF2). Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iJoystickResetRotationInfo",
       "address": "0x8005584C",
       "size": 112,
@@ -37000,6 +37217,25 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_object_ref_multi_syspostmsg4_ex.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "ObjectTurnOnString",
+      "address": "0x8004702C",
+      "size": 356,
+      "source_path": "src/recovered/object_turn_on_string.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mHStringObjectInfo": "0x8012F9C8",
+        "gObjectStringTable": "0x8012F9EC",
+        "gameObjectsInfo": "0x80121BFC",
+        "gPlayerInfo": "0x8012D7B4",
+        "InterfaceAddMarker": "0x80063900"
+      },
+      "target_sha256": "6a150097a94c819fdae54ead0a3e54e85a7fd3752a1bbd935f64c31edf5a7d80",
+      "sf2_prototype_address": "0x80044C3C",
+      "source_project": "sf3",
+      "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a), SF3 header. gObjectStringTable has 20-entry arrays in SF3 (4 in SF2). Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "ObjectTurnOffString",
       "address": "0x80047190",
       "size": 344,
@@ -37032,6 +37268,24 @@
       "sf2_prototype_address": "0x80044EF8",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_i_object_explosion_fx.c (SF2 agent source) with the SF3 player camera offset (0xe0->0xf8); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "ObjectExplosion",
+      "address": "0x800473F4",
+      "size": 116,
+      "source_path": "src/recovered/object_explosion.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iObjectExplosionFX": "0x800472E8",
+        "gExploDir": "0x80116D40",
+        "ParticleExplosion": "0x80072914",
+        "DamageExplosion": "0x8008EBFC"
+      },
+      "target_sha256": "17609817a8e08b3489d80396633d930014eecd25adae580c3a218d2dc2173be6",
+      "sf2_prototype_address": "0x8004500C",
+      "source_project": "sf3",
+      "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a), SF3 header. Explosion FX id 20 in SF3 (16 in SF2). Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
       "name": "ObjectNightVisionGetState",
@@ -38014,6 +38268,23 @@
       "sf2_prototype_address": "0x80060C10",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_weapon_has_max_ammo.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "WeaponAddAmmo",
+      "address": "0x80065794",
+      "size": 360,
+      "source_path": "src/recovered/weapon_add_ammo.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gWeaponInfo": "0x80132B70",
+        "WeaponReload": "0x80066738",
+        "InterfaceWeaponDisplayUpdate": "0x8005E538"
+      },
+      "target_sha256": "72a39447ae69bd6776661c167796ab60bed21ec7364dc68f7be3389230da3ab7",
+      "sf2_prototype_address": "0x80060CA4",
+      "source_project": "sf3",
+      "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a), SF3 header. Weapon-state fields +228/+240 in SF3 (+204/+216 in SF2). Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
       "name": "WeaponSetAmmo",
@@ -40453,6 +40724,24 @@
       "sf2_prototype_address": "0x8007D2AC",
       "source_project": "sf3",
       "source_provenance": "Reconstructed for SF3; name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "NPCRemoveDead",
+      "address": "0x80083878",
+      "size": 368,
+      "source_path": "src/recovered/npc_remove_dead.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "gPlayerInfo": "0x8012D79C",
+        "npcGetActive": "0x8007A2AC",
+        "NPCDeactivateGenerated": "0x800833CC"
+      },
+      "target_sha256": "8cccd39de80fd74edb6760e1888f82da839dc04d0c925ec5450d922638908e5d",
+      "sf2_prototype_address": "0x8007D604",
+      "source_project": "sf3",
+      "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a), SF3 header. SF3 tests the +8 id with >= 0 (SF2: != -1). Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
       "name": "NPCPickAimer",
