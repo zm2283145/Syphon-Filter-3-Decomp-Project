@@ -45518,6 +45518,30 @@
       "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP (EGSRotMatYXZ; table rcossin_tbl from the same map)."
     },
     {
+      "name": "EGSDisplayGetGMDTextureInfo",
+      "address": "0x800192D8",
+      "size": 464,
+      "source_path": "src/asm/egs_display_get_gmd_texture_info.s",
+      "linker_symbols": {},
+      "target_sha256": "0049eec32d323468816f7d7fb9289fb578dfeb259e8abf6277c235b58bb5fd58",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "trapping addi/sub, all s-registers plus fp saved and fp used as scratch, unfilled delay slots; Counted in the source: 9 trapping add/addi/sub/neg (gcc 2.7.2 emits addu/addiu/subu for C int code), 14 explicit $at uses.",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP."
+    },
+    {
+      "name": "EGSDisplayPointColor",
+      "address": "0x8001C1EC",
+      "size": 612,
+      "source_path": "src/asm/egs_display_point_color.s",
+      "linker_symbols": {},
+      "target_sha256": "52d99b9528f5d30802648b9a0ede4c96638006eef382e8e75e7c228196fef87c",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "trapping add/sub/neg, div with no break checks, li into $at for compares, all s-registers plus fp saved; Counted in the source: 20 trapping add/addi/sub/neg (gcc 2.7.2 emits addu/addiu/subu for C int code), 2 explicit $at uses.",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP."
+    },
+    {
       "name": "EGSMathFIXMul",
       "address": "0x80010654",
       "size": 68,
