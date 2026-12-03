@@ -52,6 +52,30 @@
   },
   "functions": [
     {
+      "name": "PickupInitData",
+      "source_path": "src/recovered/pickup_init_data.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800ACB34",
+      "size": 204,
+      "target_sha256": "ba86494d9fe44ea7b29011a72be915cb9b5d8659c35b3b388d93b24aa57597d6",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gUseStringTable": "0x8013C478",
+        "gLockedStringTable": "0x8013C454",
+        "gExeTickFar": "0x80122354",
+        "gNextTickAllowMsgLongText": "0x801222CC",
+        "gDeviceDetonated": "0x80122724",
+        "UseSetLevSpecObjCallback": "0x800AF1FC"
+      },
+      "sf2_prototype_address": "0x800A4CB0",
+      "sf2_prototype_size": 204,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x800a4cb0); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "SysStopSong",
       "source_path": "src/recovered/sound_stop_song.c",
       "source_project": "sf3_reconstruction",
