@@ -31717,6 +31717,31 @@
       "source_provenance": "Reconstructed for SF3; names from SF2 disc4 SYPHON.MAP (callees bound in prototype call order)."
     },
     {
+      "name": "GameSysLevelStop",
+      "address": "0x8002D364",
+      "size": 144,
+      "source_path": "src/recovered/game_sys_level_stop.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gContinueLevel": "0x8012236C",
+        "InterfaceForceOff": "0x80058EE4",
+        "SysStopAllSongs": "0x8008FDBC",
+        "SysStopSound": "0x8008F530",
+        "EGSDisplayStopMonitors": "0x80016F80",
+        "EGSDisplayClear": "0x80012F24",
+        "gStreamReqListRun": "0x801226F4",
+        "FlushStreamReqList": "0x800A6B38",
+        "gPlayerInfo": "0x8012D79C",
+        "memset": "0x800F6F00",
+        "gInterface": "0x8011746C"
+      },
+      "target_sha256": "eb1a8be44ca5a0e305fd3d04ebd020c216f08eb2329b6a0913129efeece68adc",
+      "sf2_prototype_address": "0x8002C58C",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name by position from SF2 disc4 SYPHON.MAP."
+    },
+    {
       "name": "PhysicsGobjDampenRotation",
       "source_path": "src/recovered/physics_dampen_rotation.c",
       "source_project": "sf2",
@@ -33004,6 +33029,29 @@
       "sf2_prototype_address": "0x80015534",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_egsdisplay_camera_malloc.c (SF2 main-a agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "EGSDisplayPacketAreaMalloc",
+      "address": "0x80015CC0",
+      "size": 144,
+      "source_path": "src/recovered/egs_display_packet_area_malloc.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "DrawSync": "0x800F4098",
+        "sf3_packet_area_word0": "0x801219A4",
+        "sf3_packet_area_word1": "0x801219A8",
+        "sf3_packet_area_reserved": "0x801219AC",
+        "sf3_packet_area_base": "0x801221EC",
+        "sf3_packet_area_current": "0x801221F0",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "aae0f2139d65a595ab5a8a4c42a852a86b693e76f39a15c60c282026fbb02d1f",
+      "sf2_prototype_address": "0x800157C4",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name by position from SF2 disc4 SYPHON.MAP."
     },
     {
       "name": "GameCameraSetCollision",
