@@ -36256,6 +36256,22 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_i_movement_gobj_reset_casfor_teleport.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "MovementGobjInitCAS",
+      "address": "0x8006BF30",
+      "size": 276,
+      "source_path": "src/recovered/movement_gobj_init_cas.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMemMalloc": "0x80026274",
+        "MovementGobjResetCAS": "0x8006BC74"
+      },
+      "target_sha256": "b1c4d75ed4d35a352a6e0074d4d87bc354283e8f942ac04aaaf76e1b890cba39",
+      "sf2_prototype_address": "0x80067118",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail. Name from the SF2 prototype SYPHON.MAP by position (MovementGobjInitCAS follows MovementGobjResetCAS in both games, same 276-byte size); field names are guesses."
+    },
+    {
       "name": "MovementGobjTeleport",
       "address": "0x8006CFB0",
       "size": 264,
