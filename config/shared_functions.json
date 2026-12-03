@@ -52,6 +52,120 @@
   },
   "functions": [
     {
+      "name": "iCobjInfoAdd",
+      "source_path": "src/recovered/cobj_info_add.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80099A94",
+      "size": 80,
+      "target_sha256": "8e37b125abc8c9a3497fb866fb669e8d23d7b863e50a4041eb395e4ffa003b79",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x8009278C",
+      "sf2_prototype_size": 80,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x8009278c); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "TextRemoveString",
+      "source_path": "src/recovered/text_remove_string.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A9D58",
+      "size": 56,
+      "target_sha256": "c99940da9e6fefc0d54910f435afcd54ed5e59384ae27f59ef25ec59d534fa47",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iGetString": "0x800A82D0",
+        "iTextRemoveString": "0x800A9D90",
+        "iMaybeTextUpdate": "0x800A8224"
+      },
+      "sf2_prototype_address": "0x800A1F00",
+      "sf2_prototype_size": 56,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x800a1f00); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "TextMoveString",
+      "source_path": "src/recovered/text_move_string.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A9FD4",
+      "size": 72,
+      "target_sha256": "d0d13baa64a7476a57940599d385c6f1093accfefa744e2f5331b490eb342dae",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iGetString": "0x800A82D0",
+        "iMoveString": "0x800A84E8"
+      },
+      "sf2_prototype_address": "0x800A2164",
+      "sf2_prototype_size": 72,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x800a2164); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "StringObjectiveMsg",
+      "source_path": "src/recovered/string_objective_msg.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800AC818",
+      "size": 68,
+      "target_sha256": "c5606c21dac46e045c1c01b90ae547212edc3659b4a73f26b97caa58b62a1582",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gStringTable": "0x8013C328"
+      },
+      "sf2_prototype_address": "0x800A4994",
+      "sf2_prototype_size": 68,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x800a4994); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "StringInitMessages",
+      "source_path": "src/recovered/string_init_messages.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800AC9D8",
+      "size": 56,
+      "target_sha256": "e474c7dc1bd4d287b68786f0783e06cb2d96d41d34531a078e344c3dc83c10be",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mStringSubObjectiveInfo": "0x8013C318"
+      },
+      "sf2_prototype_address": "0x800A4B54",
+      "sf2_prototype_size": 56,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x800a4b54); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iGetString",
+      "source_path": "src/recovered/text_get_string.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A82D0",
+      "size": 64,
+      "target_sha256": "462542e97860ee56ead21f9391486ed4967f318601f87d0d3c878a639d6f1e47",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mStringCache": "0x8013B878"
+      },
+      "sf2_prototype_address": "0x800A04D0",
+      "sf2_prototype_size": 64,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x800a04d0); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "TextStringRect",
+      "source_path": "src/recovered/text_string_rect.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800AA2B4",
+      "size": 68,
+      "target_sha256": "878953d52f16b05d301feeb125fd7ded8736f05bf02d5e5ac63f311d5bf6241a",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iGetString": "0x800A82D0",
+        "iTextStringRect": "0x800AA10C"
+      },
+      "sf2_prototype_address": "0x800A2444",
+      "sf2_prototype_size": 68,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x800a2444); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "CollisionGobjGetInfo",
       "source_path": "src/recovered/collision_gobj_get_info.c",
       "source_project": "sf3_reconstruction",
