@@ -52,6 +52,25 @@
   },
   "functions": [
     {
+      "name": "iCobjRemove",
+      "source_path": "src/recovered/cobj_remove.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80099BB0",
+      "size": 148,
+      "target_sha256": "e256a9a475e1c56924835e29cea6835e293842b470beebdab39454676894a495",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "mCobjInfoUnusedList": "0x80121F00"
+      },
+      "sf2_prototype_address": "0x800928A8",
+      "sf2_prototype_size": 148,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x800928a8); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "CollisionGobjBasicInit",
       "source_path": "src/recovered/collision_basic_init.c",
       "source_project": "sf3_reconstruction",
