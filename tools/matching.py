@@ -16,6 +16,7 @@ from bytematch import CONFIG_PATH, prepare, scope, sha256, verify_target
 from data_progress import (extra_data_units, main_code_categories, sdk_range,
                            verify_main_data)
 from level_scripts import load_local as load_level_scripts
+from level_script_asm import assemble as assemble_level_script
 from elf32 import function_bytes, write_data_elf, write_text_elf
 from match_data import BUILD as DATA_BUILD, object_bytes
 from match_shared import BUILD, MANIFEST
@@ -315,7 +316,11 @@ def generate(config, target):
                "metadata": {"source_path": item["source_path"],
                             "progress_categories": item["categories"], "complete": False}}
         if item["recovered"]:
-            compiled = object_bytes(item["symbol"])
+            if "file" in item:
+                compiled = assemble_level_script(
+                    (ROOT / item["source_path"]).read_text(encoding="latin-1"))
+            else:
+                compiled = object_bytes(item["symbol"])
             if compiled != payload or sha256(payload) != item["target_sha256"]:
                 raise ValueError(f"Retail data mismatch: {item['name']}")
             base_name = f"base_{slug}.elf"
