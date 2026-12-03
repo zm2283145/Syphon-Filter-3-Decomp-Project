@@ -52,6 +52,25 @@
   },
   "functions": [
     {
+      "name": "FriendlyGobjEdgeProcess",
+      "source_path": "src/recovered/friendly_gobj_edge_process.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800C0C88",
+      "size": 960,
+      "target_sha256": "e3fc5d9b38d3e580f1e45100e94d88f435b428a821007aaba4ce68078749b944",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "GetSp": "0x800FB5D4",
+        "iFriendlyGobjEdgeProcess": "0x800C0874",
+        "iFriendlyGobjEdgeObjectIsMoving": "0x800C0BFC"
+      },
+      "rdata_address": "0x8010E27C",
+      "rdata_sha256": "7613b77fdb4ec036e88f09a748a70a2304d48292446d5af9642fbe2fb9aca881",
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). FriendlyGobjEdgeProcess: name from the SF2 prototype SYPHON.MAP (SF2 0x800B8198, 816 bytes; same callees GetSp and iFriendlyGobjEdgeProcess, follows it in both games). Mode switch uses the jump table at 0x8010E27C (second half of the data agent's jtbl_8010E22C). Scratchpad stack call via the shared sf3/scratchpad.h ENTER/LEAVE sequences (listed in INLINE-ASM-FUNCTIONS.txt). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iFriendlyGobjEdgeProcess",
       "source_path": "src/recovered/i_friendly_gobj_edge_process.c",
       "source_project": "sf3_reconstruction",
@@ -4172,8 +4191,8 @@
       "source_provenance": "Ported from the SF2 repository matched source (src/recovered/script_subtitle.c, compiler gcc-2.7.2-cdk); SF3 struct offsets/constants adjusted where SF3 differs. Name from the SF2 SYPHON.MAP counterpart (masked-relocation match with SF2 retail 0x800B3A84); global names from the same MAP. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
-      "name": "FriendlyGobjEdgeProcess",
-      "source_path": "src/recovered/friendly_gobj_edge_process.c",
+      "name": "iFriendlyGobjEdgeObjectIsMoving",
+      "source_path": "src/recovered/friendly_gobj_edge_object_is_moving.c",
       "source_project": "sf3_reconstruction",
       "address": "0x800C0BFC",
       "size": 140,
@@ -4183,7 +4202,7 @@
       "linker_symbols": {
         "EGSMath_VectorModulus": "0x800231BC"
       },
-      "source_provenance": "Ported from the SF2 repository matched source (src/recovered/friendly_edge_process.c, compiler gcc-2.7.2-psx); SF3 struct offsets/constants adjusted where SF3 differs. Name from the SF2 SYPHON.MAP counterpart (masked-relocation match with SF2 retail 0x800BDCCC); global names from the same MAP. Whole function rebuilds byte-exact against SF3 retail."
+      "source_provenance": "Ported from the SF2 repository matched source (src/recovered/friendly_edge_process.c, compiler gcc-2.7.2-psx); SF3 struct offsets/constants adjusted where SF3 differs. Name is a GUESS (formerly FriendlyGobjEdgeProcess; the prototype MAP's FriendlyGobjEdgeProcess is SF3 0x800C0C88, which calls this helper); masked-relocation match with SF2 retail 0x800BDCCC. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
       "name": "SysSoundPlayPeriodicSong",
