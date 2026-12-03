@@ -37377,6 +37377,23 @@
       "sf3_demo_pal_s_address": "0x80067CDC"
     },
     {
+      "name": "MovementCalculateApproachSpeed",
+      "address": "0x8006848C",
+      "size": 568,
+      "source_path": "src/recovered/movement_calculate_approach_speed.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "sf_gPlayer2Info": "0x8012DD30",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "EGSMathFIXMul": "0x80010654"
+      },
+      "target_sha256": "81727243d38d5355d95f6066e20605ac2956e29e5f6bd78c30ca4eec5a1a3ce0",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 (claude/sf2-main-a src/recovered/sf2_movement_calculate_approach_speed.c) with the SF3 tracker offset (+248). Found by masked byte search."
+    },
+    {
       "name": "PickupSetDataIDs",
       "source_path": "src/recovered/pickup_data_ids.c",
       "source_project": "sf2",
@@ -46037,6 +46054,26 @@
       "hand_written_assembly": true,
       "hand_written_evidence": "Self-modifying code patcher: 8-byte frame without the gcc argument area, a dead load, and a tail jump into another routine's epilogue. Counted in the source: 0 trapping add/addi/sub/neg (gcc 2.7.2 emits addu/addiu/subu for C int code), 0 explicit $at uses.",
       "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from SF2 SYPHON.MAP by position (ParticleUpdateGlass 80 bytes, then ParticleTransformWorldToScreen 112 bytes in both games)."
+    },
+    {
+      "name": "ParticleUpdateTracer",
+      "address": "0x800789BC",
+      "size": 472,
+      "source_path": "src/recovered/particle_update_tracer.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "ParticleFree": "0x8006EFBC",
+        "ParticleTransformWorldToScreen": "0x800784F4",
+        "tracerGroup": "0x8012250C",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "96289d63b1486c966b5fe3e4424ed5b3ba4f8b9dc10c3323f6cbef511f1ffc82",
+      "sf2_prototype_address": "0x8007327C",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 (claude/sf2-main-a src/recovered/sf2_particle_update_tracer.c) with the SF3 particle next-link offset (+28). Found by masked byte search."
     },
     {
       "name": "EGSMathFIXMul",
