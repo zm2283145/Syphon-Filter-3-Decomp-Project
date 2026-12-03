@@ -91,7 +91,10 @@ def validate_report(report, expected_total):
     overlay = expected_overlay_units()
     overlay_code = sum(unit["size"] for unit in overlay if unit["kind"] == "code")
     overlay_data = sum(unit["size"] for unit in overlay if unit["kind"] == "data")
-    overlay_matched = sum(unit["size"] for unit in overlay if unit["recovered"])
+    overlay_matched = sum(unit["size"] for unit in overlay
+                          if unit["recovered"] and unit["kind"] == "code")
+    overlay_data_matched = sum(unit["size"] for unit in overlay
+                               if unit["recovered"] and unit["kind"] == "data")
     main_data = extra_data_units()
     function_address = {key: address for (_, address), key in main_unit_keys().items()}
     main_data_by_name = {unit["name"]: unit for unit in main_data}
@@ -99,7 +102,7 @@ def validate_report(report, expected_total):
     main_data_matched = sum(unit["size"] for unit in main_data if unit["recovered"])
     if (total != expected_total + overlay_code or not 0 <= matched <= total
             or int(measures.get("total_data", 0)) != overlay_data + main_data_total
-            or int(measures.get("matched_data", 0)) != main_data_matched):
+            or int(measures.get("matched_data", 0)) != main_data_matched + overlay_data_matched):
         raise ValueError("Objdiff code totals do not match the configured retail scope")
     units = report.get("units")
     if not isinstance(units, list) or not units:

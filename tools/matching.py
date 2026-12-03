@@ -60,6 +60,7 @@ OVERLAY_BUILDS = {"shared_functions": BUILD,
                   "overlay_ovla_menu2": ROOT / "local/build/ovla_menu2",
                   "overlay_ovla_title": ROOT / "local/build/ovla_title"}
 OVLB_BUILD = ROOT / "local/build/overlay_ovlb"
+OVERLAY_DATA_BUILD = ROOT / "local/build/overlay_data"
 
 
 def overlay_build_root(item):
@@ -112,7 +113,10 @@ def summary(config, report):
     overlay_by_name = {item["name"]: item for item in overlay}
     overlay_code = sum(item["size"] for item in overlay if item["kind"] == "code")
     overlay_data = sum(item["size"] for item in overlay if item["kind"] == "data")
-    overlay_matched = sum(item["size"] for item in overlay if item["recovered"])
+    overlay_matched = sum(item["size"] for item in overlay
+                          if item["recovered"] and item["kind"] == "code")
+    overlay_data_matched = sum(item["size"] for item in overlay
+                               if item["recovered"] and item["kind"] == "data")
     build = json.loads((BUILD / "build.json").read_text())
     compiled = {(item["name"], int(item["address"], 16)): item for item in build["functions"]}
     for item in matches:
@@ -123,8 +127,17 @@ def summary(config, report):
                 or result["compiled_sha256"] != item["target_sha256"]):
             raise ValueError(f"Invalid compiled match: {item['name']}")
     overlay_builds = {}
+    overlay_data_build = None
     for item in overlay:
         if not item["recovered"] or item["manifest"] == "shared_functions":
+            continue
+        if item["manifest"] == "overlay_data":
+            if overlay_data_build is None:
+                overlay_data_build = {row["name"]: row for row in json.loads(
+                    (OVERLAY_DATA_BUILD / "build.json").read_text())["objects"]}
+            result = overlay_data_build.get(item["object"])
+            if not result or not result["exact"] or result["size"] != item["size"]:
+                raise ValueError(f"Invalid compiled overlay data: {item['name']}")
             continue
         build_root = overlay_build_root(item)
         if build_root not in overlay_builds:
@@ -153,9 +166,9 @@ def summary(config, report):
     if (int(measures["total_code"]) != main_total + overlay_code
             or int(measures["matched_code"]) != matched_bytes + overlay_matched
             or int(measures.get("total_data", 0)) != overlay_data + main_data_total
-            or int(measures.get("matched_data", 0)) != main_data_matched
+            or int(measures.get("matched_data", 0)) != main_data_matched + overlay_data_matched
             or measures["matched_functions"] != len(matches) + sum(
-                item["recovered"] for item in overlay)):
+                item["recovered"] and item["kind"] == "code" for item in overlay)):
         raise ValueError("Objdiff totals differ from the rebuilt code/data matches")
     observed = set()
     unknown_bytes = 0
@@ -207,7 +220,8 @@ def summary(config, report):
                 raise ValueError(f"Invalid overlay report unit: {name}")
             if item["recovered"]:
                 if (unit["metadata"].get("source_path") != item["source_path"]
-                        or unit["functions"][0]["name"] != item["function"]):
+                        or (item["kind"] == "code"
+                            and unit["functions"][0]["name"] != item["function"])):
                     raise ValueError(f"Invalid credited overlay function: {name}")
             elif unit["metadata"].get("source_path") != "src/unrecovered/README.md":
                 raise ValueError(f"Invalid target-only overlay unit: {name}")
@@ -240,9 +254,11 @@ def summary(config, report):
             "main_code_bytes": main_total, "main_matched_bytes": matched_bytes,
             "overlay_code_bytes": overlay_code, "overlay_matched_bytes": overlay_matched,
             "overlay_data_bytes": overlay_data,
+            "overlay_data_matched_bytes": overlay_data_matched,
             "data_bytes": main_data_total, "data_matched_bytes": main_data_matched,
             "sdk_code_bytes": sdk_end - sdk_start, "sdk_matched_bytes": sdk_matched,
-            "matched_functions": len(matches) + sum(item["recovered"] for item in overlay),
+            "matched_functions": len(matches) + sum(item["recovered"] and item["kind"] == "code"
+                                                    for item in overlay),
             "provisional_functions": measures["total_functions"],
             "unit_count": len(report["units"])}
 
@@ -365,7 +381,13 @@ def generate(config, target):
                            functions=item["symbols"])
         row = {"name": item["name"], "target_path": target_name,
                "metadata": metadata}
-        if item["recovered"]:
+        if item["recovered"] and item["kind"] == "data":
+            compiled = (OVERLAY_DATA_BUILD / f"{item['object']}.bin").read_bytes()
+            if compiled != payload or sha256(payload) != item["target_sha256"]:
+                raise ValueError(f"Retail overlay data mismatch: {item['name']}")
+            write_data_elf(OUTPUT / base_name, compiled)
+            row["base_path"] = base_name
+        elif item["recovered"]:
             build_root = overlay_build_root(item)
             compiled = function_bytes(build_root / Path(item["source_path"]).stem / "module.elf",
                                       item["function"])

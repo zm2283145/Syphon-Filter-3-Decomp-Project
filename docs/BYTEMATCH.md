@@ -20,7 +20,8 @@ intervals add 5,528 scoped code bytes, including five exact C functions / 288 by
 Reused C bodies in distinct
 retail overlay files are counted at each verified file placement. The
 overlay-data category covers
-20,664 file-backed non-code bytes, with no matched source yet. All uncovered
+the standalone overlays' id word, .rdata and .data (20,644 bytes, all rebuilt from C; see
+"Standalone overlay data" below) plus the FOG level-module non-code bytes. All uncovered
 scoped bytes remain in their denominators. Prototype matches are research
 evidence and receive no ByteMatch credit.
 
@@ -60,6 +61,46 @@ Unrecovered code is represented as target-only objdiff units. Their provisional
 function boundaries come from direct `JAL` targets within the range, plus
 unit boundaries around verified functions. This gives a full byte denominator;
 the current function count is an estimate, not a confirmed symbol inventory.
+
+## Standalone overlay data
+
+`config/overlay_data_objects.json` (same format as SF2) records, per standalone
+`BIN/*.OVL`, its runtime load address and data sections, and one data object per
+section rebuilt from `src/data/overlay/*.c` by `tools/match_overlay_data.py`
+(pinned gcc 2.7.2, `-G0`, linked at load address + file offset; CI runs
+`--verify` against the tracked fingerprints, locally `--target-exe` also compares
+the retail overlay bytes). `tools/overlay_progress.py` partitions each overlay's
+reviewed non-code ranges (`config/overlay_data_scope.json`) into these objects
+and gaps; a recovered data unit earns `matched_data` only with its exact
+compiled bytes.
+
+* Load addresses: INIT `0x8015E978`; MENU, MENU2, MOVIE `0x80146950`; TITLE,
+  TITLE2 `0x80150950` (every in-overlay `jal` target lands on a function
+  prologue at that base).
+* Sections: the overlay id word `[0,4)` (bytes 4-7 are alignment padding before
+  the 8-aligned `.rdata`, as in the SF2 prototype maps, and are not counted),
+  `.rdata` `[8, code_start)` (INIT has no id word: `[0, code_start)`), `.data`
+  `[code_end, last nonzero word)`. The zero tail stays unclassified: without an
+  SF3 map, BSS and trailing zero data cannot be separated.
+* Objects are split at code references, pointer targets and string literals.
+  Names come from the SF2 overlay data (SF2 SYPHON.MAP / SF2 `overlay_data_objects.json`)
+  where the SF2 object aligns uniquely with SF3 bytes (pointers compared through
+  their targets): `mMapPlayerPointerOffsets`, `mMainLinks`, `controllerAssignments`,
+  `mPresetControllerConfiguration`, `mFileHeader`, `LoadLevFileBlock`,
+  `mBorderPaletteColors`, `gParticleTextureFnames`, `gBulletTextureFnames`; the
+  rest are `D_<address>` placeholders.
+
+| Overlay | id word | .rdata | .data | Total |
+| --- | ---: | ---: | ---: | ---: |
+| INIT | - | 1,216 | 856 | 2,072 |
+| MENU | 4 | 1,136 | 1,280 | 2,420 |
+| MENU2 | 4 | 1,064 | 1,228 | 2,296 |
+| MOVIE | 4 | 824 | 4,160 | 4,988 |
+| TITLE | 4 | 1,368 | 2,152 | 3,524 |
+| TITLE2 | 4 | 2,416 | 2,924 | 5,344 |
+
+All 20,644 bytes match (the old 20,664-byte denominator included the 5 x 4
+padding bytes after the id words).
 
 ## CI behavior
 
