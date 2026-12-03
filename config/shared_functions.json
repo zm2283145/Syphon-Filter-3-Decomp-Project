@@ -41129,6 +41129,426 @@
       "hand_written_assembly": true,
       "hand_written_evidence": "reads the GTE screen-coordinate FIFO directly with mfc2, takes inputs in t3/t7/s6 and returns its result in t6 (not the C ABI), no prologue, branch-delay tricks and a j back into its own body. Counted in the source: 0 trapping add/addi/sub (gcc 2.7.2 emits addu/addiu/subu for C int code), 2 explicit $at uses, 3 GTE cop2 transfers/raw cop2 command words.",
       "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name is a guess (no prototype-map symbol)."
+    },
+    {
+      "name": "EGSMathFIXDiv",
+      "address": "0x80010698",
+      "size": 148,
+      "source_path": "src/asm/egs_math_fix_div.s",
+      "linker_symbols": {},
+      "target_sha256": "9f61f72e629938923f50a809ee71ab408f950e1c1e7b6eb149f7a68bd62b7bee",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "trapping neg x3 (0x800106B8, 0x800106C4, 0x80010720); unconditional branch encoded bgez zero (0x800106A8) - never emitted by gcc/aspsx in 1151 matched C functions; manual 64-bit style quotient assembly (two divu + multu, sign via xor t0,a0,a1); t0-t4 temps, v1 never used. [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic, bgez-zero branches or addi on sp; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP. "
+    },
+    {
+      "name": "EGSMiscMemcpy",
+      "address": "0x80010750",
+      "size": 100,
+      "source_path": "src/asm/egs_misc_memcpy.s",
+      "linker_symbols": {},
+      "target_sha256": "56355dc16bf36eab106acab6b98865bd20e2c9ca50ff07575e639acba66f91ff",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "trapping addi a2,a2,-4 / addi a2,a2,4 / addi a2,a2,-1 (0x80010750, 0x80010790, 0x800107A0) - gcc 2.7.2 emits addiu only (0 trapping add/addi/sub in 1151 matched C functions); 4x unrolled body + tail loop, two jr ra returns, t1-t4 temps. [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic, bgez-zero branches or addi on sp; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP. "
+    },
+    {
+      "name": "EGSDisplayTransformWorldToScreen",
+      "address": "0x800107B4",
+      "size": 92,
+      "source_path": "src/asm/egs_display_transform_world_to_screen.s",
+      "linker_symbols": {},
+      "target_sha256": "2bae882cda2de156361d32c1407d46fcc2732bda6a720303f0c15423955fe384",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "trapping neg (sub) at 0x800107BC and 0x800107F8 - gcc emits negu (subu); 0 in 1151 matched C functions. A C+gte-macro attempt (local/r6/tw1.c) gives subu and v0/v1 temps. GTE RTPS core (VXY0 packed from x and -y, lwc2 VZ0, mfc2 SXY2/SZ3). [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic, bgez-zero branches or addi on sp; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP. "
+    },
+    {
+      "name": "EGSDisplaySetupGTE",
+      "address": "0x8001084C",
+      "size": 712,
+      "source_path": "src/asm/egs_display_setup_gte.s",
+      "linker_symbols": {},
+      "target_sha256": "7eac4d63fda355604a70c52ef87a61e09b1b97f366f138a3689abf8d99642da9",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "trapping add/addi/sub/neg x3 at 0x80010AB8,0x80010ABC,0x80010AC0...; GTE ops: 66; t-regs only, v1 never written; the four SetupGTE variants are one hand-written template (identical shape, 66 GTE ops each). [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic, bgez-zero branches or addi on sp; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP. Machine-converted from the retail disassembly (dis2s.py) with labels/names; per-instruction commentary pending.",
+      "commentary_pending": true
+    },
+    {
+      "name": "GTEMath_VectorNormal",
+      "address": "0x80010B14",
+      "size": 304,
+      "source_path": "src/asm/gte_math_vector_normal.s",
+      "linker_symbols": {},
+      "target_sha256": "c711daf293c555a219bdd9fc194a602c1436f7d0de6db7dbb2518c4d72ed6ff3",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "trapping add/addi/sub/neg x10 at 0x80010B28,0x80010B34,0x80010B40...; computes into $at x1 at 0x80010BB8...; GTE ops: 19 [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic, bgez-zero branches or addi on sp; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP. Machine-converted from the retail disassembly (dis2s.py) with labels/names; per-instruction commentary pending.",
+      "commentary_pending": true
+    },
+    {
+      "name": "EGSCompMatrixLV",
+      "address": "0x80010C44",
+      "size": 748,
+      "source_path": "src/asm/egs_comp_matrix_lv.s",
+      "linker_symbols": {},
+      "target_sha256": "5de414fe6170248314592ca41fa769b0933653d60511cb34f9cae9e9786f9c0f",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "computes into $at x2 at 0x80010CAC,0x80010D0C...; GTE ops: 37; t-regs only, v1 never written [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic, bgez-zero branches or addi on sp; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP. Machine-converted from the retail disassembly (dis2s.py) with labels/names; per-instruction commentary pending.",
+      "commentary_pending": true
+    },
+    {
+      "name": "EGSFrameUpdateHierarchy",
+      "address": "0x80011084",
+      "size": 92,
+      "source_path": "src/asm/egs_frame_update_hierarchy.s",
+      "linker_symbols": {
+        "EGSFrameUpdateHierarchyDown": "0x80010F30"
+      },
+      "target_sha256": "3276b184a4ab914d262d45cc048e9855abd68203f82e02756ccb2b93c849eac3",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "trapping add/addi/sub/neg x2 at 0x80011084,0x800110D4...; addi on sp (trapping frame adjust) x2 at 0x80011084,0x800110D4 [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic, bgez-zero branches or addi on sp; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP. "
+    },
+    {
+      "name": "EGSDisplayPatchOTPrimitives",
+      "address": "0x800110E0",
+      "size": 208,
+      "source_path": "src/asm/egs_display_patch_ot_primitives.s",
+      "linker_symbols": {},
+      "target_sha256": "e1c8ec221a9b32548fd8dc6798b180d7aef1ab6c4297fd173a6f02c902f3f7c9",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "six beq-with-immediate assembler macros through $at (addiu at,zero,52/36/60/44/32/490 then beq t5,at at 0x80011154..0x80011188) - 0 such non-(-1) $at immediates in 1151 matched C functions (the only C ones are the div -1 check); every branch delay slot is an assembler nop (.set reorder hand source); t0-t9 temps, v0/v1 never used. Name is a guess. [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic, bgez-zero branches or addi on sp; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name is a guess. Machine-converted from the retail disassembly (dis2s.py) with labels/names; per-instruction commentary pending.",
+      "commentary_pending": true
+    },
+    {
+      "name": "EGSDisplayTMDSetupGTE",
+      "address": "0x800189E8",
+      "size": 712,
+      "source_path": "src/asm/egs_display_tmd_setup_gte.s",
+      "linker_symbols": {},
+      "target_sha256": "7eac4d63fda355604a70c52ef87a61e09b1b97f366f138a3689abf8d99642da9",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "trapping add/addi/sub/neg x3 at 0x80018C54,0x80018C58,0x80018C5C...; GTE ops: 66; t-regs only, v1 never written [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic, bgez-zero branches or addi on sp; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP. Machine-converted from the retail disassembly (dis2s.py) with labels/names; per-instruction commentary pending.",
+      "commentary_pending": true
+    },
+    {
+      "name": "EGSDisplaySortGMD",
+      "address": "0x80018D28",
+      "size": 1456,
+      "source_path": "src/asm/egs_display_sort_gmd.s",
+      "linker_symbols": {},
+      "target_sha256": "26da9093eaaf4712640f0f0ec072d961630624c2894f24894280a1cf1f2a7d47",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "trapping add/addi/sub/neg x13 at 0x80018D64,0x80018DAC,0x80018DB0...; computes into $at x7 at 0x80018F58,0x80018F70,0x80018FC8...; GTE ops: 40 [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic, bgez-zero branches or addi on sp; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name is a guess. Machine-converted from the retail disassembly (dis2s.py) with labels/names; per-instruction commentary pending.",
+      "commentary_pending": true
+    },
+    {
+      "name": "EGSDisplaySetupGTE_SP",
+      "address": "0x8001AE50",
+      "size": 700,
+      "source_path": "src/asm/egs_display_setup_gte_sp.s",
+      "linker_symbols": {},
+      "target_sha256": "bb3a46a42509ac19ba26ffba32d0bed9a45fa064c979dbbe2b3e98706ba06be4",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "trapping add/addi/sub/neg x3 at 0x8001B0B0,0x8001B0B4,0x8001B0B8...; GTE ops: 66; t-regs only, v1 never written [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic, bgez-zero branches or addi on sp; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP. Machine-converted from the retail disassembly (dis2s.py) with labels/names; per-instruction commentary pending.",
+      "commentary_pending": true
+    },
+    {
+      "name": "EGSDisplaySortHMD",
+      "address": "0x8001B10C",
+      "size": 2184,
+      "source_path": "src/asm/egs_display_sort_hmd.s",
+      "linker_symbols": {
+        "EGSDisplaySetupGTE_SP": "0x8001AE50"
+      },
+      "target_sha256": "38f2d40ae9cbf62880e138f362441fd941c05d33838a456adbd72fa62c1bd0ee",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "trapping add/addi/sub/neg x31 at 0x8001B234,0x8001B2BC,0x8001B2EC...; computes into $at x23 at 0x8001B2B0,0x8001B2D0,0x8001B308...; GTE ops: 68; also switches sp to the scratchpad (lui sp,0x1F80) inside the body. [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic, bgez-zero branches or addi on sp; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name is a guess. Machine-converted from the retail disassembly (dis2s.py) with labels/names; per-instruction commentary pending.",
+      "commentary_pending": true
+    },
+    {
+      "name": "iegsSetupGTE_8001B994",
+      "address": "0x8001B994",
+      "size": 700,
+      "source_path": "src/asm/iegs_setup_gte_8001b994.s",
+      "linker_symbols": {},
+      "target_sha256": "b9a28387065628e7b47b8f47cc90dbc3e5af26b3cf6c6db48d84f60b095b7d01",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "trapping add/addi/sub/neg x3 at 0x8001BBF4,0x8001BBF8,0x8001BBFC...; GTE ops: 66; t-regs only, v1 never written [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic, bgez-zero branches or addi on sp; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name is a guess. Machine-converted from the retail disassembly (dis2s.py) with labels/names; per-instruction commentary pending.",
+      "commentary_pending": true
+    },
+    {
+      "name": "EGSDisplaySortSmallHMD",
+      "address": "0x8001BC50",
+      "size": 1120,
+      "source_path": "src/asm/egs_display_sort_small_hmd.s",
+      "linker_symbols": {
+        "iegsSetupGTE_8001B994": "0x8001B994"
+      },
+      "target_sha256": "7ad54373f956de989dabd90e841d973e5f8d6814159fbd5a9753edd1f4f8d176",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "trapping add/addi/sub/neg x11 at 0x8001BD78,0x8001BE94,0x8001BEF8...; computes into $at x4 at 0x8001BF60,0x8001BF88,0x8001BFA4...; GTE ops: 47 [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic, bgez-zero branches or addi on sp; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name is a guess. Machine-converted from the retail disassembly (dis2s.py) with labels/names; per-instruction commentary pending.",
+      "commentary_pending": true
+    },
+    {
+      "name": "EGSDisplayFindHMDBoneNormalFacing",
+      "address": "0x8001C450",
+      "size": 484,
+      "source_path": "src/asm/egs_display_find_hmd_bone_normal_facing.s",
+      "linker_symbols": {
+        "EGSDisplaySetupGTE": "0x8001084C",
+        "GsSetFlatLight": "0x800F2A50"
+      },
+      "target_sha256": "ebed9ca1874990ffa73022d89ed05753dde3f2a27dd7e6c81b7cc7f962622c79",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "trapping add/addi/sub/neg x5 at 0x8001C4FC,0x8001C518,0x8001C5A0...; computes into $at x2 at 0x8001C47C,0x8001C598...; GTE ops: 17; trapping add/addi/sub + slti into $at (0x8001C47C) - both impossible for gcc. [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic, bgez-zero branches or addi on sp; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP. Machine-converted from the retail disassembly (dis2s.py) with labels/names; per-instruction commentary pending.",
+      "commentary_pending": true
+    },
+    {
+      "name": "EGSDisplayFindAnimBoneVertexNearAndFacing",
+      "address": "0x8001C634",
+      "size": 632,
+      "source_path": "src/asm/egs_display_find_anim_bone_vertex_near_and_facing.s",
+      "linker_symbols": {
+        "EGSDisplaySetupGTE": "0x8001084C",
+        "GsSetFlatLight": "0x800F2A50"
+      },
+      "target_sha256": "837c3e60c0db34b64e491566915805821e9e65ddc564eee947df2d1806001dc8",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "trapping add/addi/sub/neg x11 at 0x8001C6D4,0x8001C734,0x8001C750...; computes into $at x2 at 0x8001C660,0x8001C83C...; GTE ops: 23; trapping add/addi/sub + slti into $at (0x8001C660) - both impossible for gcc. [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic, bgez-zero branches or addi on sp; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP. Machine-converted from the retail disassembly (dis2s.py) with labels/names; per-instruction commentary pending.",
+      "commentary_pending": true
+    },
+    {
+      "name": "iEGSDisplayAnimateFromStream",
+      "address": "0x8001CB3C",
+      "size": 612,
+      "source_path": "src/asm/i_egs_display_animate_from_stream.s",
+      "linker_symbols": {
+        "EGSRotMatYXZ": "0x8001C8AC"
+      },
+      "target_sha256": "7d39222f261acb11e4f27e0c8feb6b35588eab1feaf9afe84a5683e3810555e0",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "trapping add/addi/sub/neg x20 at 0x8001CB3C,0x8001CB6C,0x8001CBA4...; addi on sp (trapping frame adjust) x2 at 0x8001CB3C,0x8001CD98; addi sp,sp,-44 / addi sp,sp,44 frame (0x8001CB3C, 0x8001CD98) and 19 trapping adds: cannot be gcc output. [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic, bgez-zero branches or addi on sp; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP. Machine-converted from the retail disassembly (dis2s.py) with labels/names; per-instruction commentary pending.",
+      "commentary_pending": true
+    },
+    {
+      "name": "iegsDisplay_8001D7B0",
+      "address": "0x8001D7B0",
+      "size": 476,
+      "source_path": "src/asm/iegs_display_8001d7b0.s",
+      "linker_symbols": {},
+      "target_sha256": "857d49e266cc8fd40588092b8a3fcdb45404b1e8690e29f38a0f5e1855c6625b",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "trapping add/addi/sub/neg x3 at 0x8001D91C,0x8001D920,0x8001D924...; GTE ops: 38; t-regs only, v1 never written; prologue saves a0-a3 and t6 ($14) to the stack - gcc never saves argument/temp regs in a prologue; called by jal from EGSDisplaySortSector with register-passed state. [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic, bgez-zero branches or addi on sp; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name is a guess. Machine-converted from the retail disassembly (dis2s.py) with labels/names; per-instruction commentary pending.",
+      "commentary_pending": true
+    },
+    {
+      "name": "iegsDisplay_8001D98C",
+      "address": "0x8001D98C",
+      "size": 436,
+      "source_path": "src/asm/iegs_display_8001d98c.s",
+      "linker_symbols": {},
+      "target_sha256": "aa31fa61d917cc71a02e2af244af08c05c10e170c6f873045225bc2c777b1fd6",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "trapping add/addi/sub/neg x3 at 0x8001DAE4,0x8001DAE8,0x8001DAEC...; GTE ops: 38; t-regs only, v1 never written [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic, bgez-zero branches or addi on sp; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name is a guess. Machine-converted from the retail disassembly (dis2s.py) with labels/names; per-instruction commentary pending.",
+      "commentary_pending": true
+    },
+    {
+      "name": "iegsDisplay_8001DB40",
+      "address": "0x8001DB40",
+      "size": 224,
+      "source_path": "src/asm/iegs_display_8001db40.s",
+      "linker_symbols": {
+        "iegsAddColorSaturate": "0x8001DC68"
+      },
+      "target_sha256": "8276e9585b8adcddcf172f5648c2818091af9d6dee13a58cfb61b3d1ce868cc3",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "trapping add/addi/sub/neg x9 at 0x8001DB64,0x8001DB7C,0x8001DB80...; computes into $at x5 at 0x8001DB48,0x8001DB84,0x8001DB9C...; t-regs only, v1 never written; non-ABI inputs v0,t3-t6,t8,t9 (first instruction bltz t5); called from EGSDisplaySortSector. [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic, bgez-zero branches or addi on sp; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name is a guess. Machine-converted from the retail disassembly (dis2s.py) with labels/names; per-instruction commentary pending.",
+      "commentary_pending": true
+    },
+    {
+      "name": "iegsDisplay_8001DD04",
+      "address": "0x8001DD04",
+      "size": 456,
+      "source_path": "src/asm/iegs_display_8001dd04.s",
+      "linker_symbols": {
+        "iegsAddColorSaturate": "0x8001DC68"
+      },
+      "target_sha256": "f85690da7a7a0cf63552b3be544af30f2f0de57d1880c2c6caa836f9a04a3578",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "trapping add/addi/sub/neg x13 at 0x8001DD38,0x8001DD44,0x8001DD48...; computes into $at x15 at 0x8001DD44,0x8001DD48,0x8001DD74...; non-ABI inputs t1,t3,v0,s2,t9; saves v0 to the stack. [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic, bgez-zero branches or addi on sp; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name is a guess. Machine-converted from the retail disassembly (dis2s.py) with labels/names; per-instruction commentary pending.",
+      "commentary_pending": true
+    },
+    {
+      "name": "iegsDisplay_8001DECC",
+      "address": "0x8001DECC",
+      "size": 432,
+      "source_path": "src/asm/iegs_display_8001decc.s",
+      "linker_symbols": {
+        "iegsDisplay_8001DD04": "0x8001DD04"
+      },
+      "target_sha256": "f0c040eafaa0ae4ade331316173e801af79da5648590af40fbe412c84a895c6d",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "trapping add/addi/sub/neg x34 at 0x8001DEF0,0x8001DEFC,0x8001DF00...; addi on sp (trapping frame adjust) x6 at 0x8001DF4C,0x8001DF64,0x8001DFCC; non-ABI inputs t0,t2,s0,s1,s5-s7; push/pop of ra with addi sp,-4 around each jal. [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic, bgez-zero branches or addi on sp; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name is a guess. Machine-converted from the retail disassembly (dis2s.py) with labels/names; per-instruction commentary pending.",
+      "commentary_pending": true
+    },
+    {
+      "name": "EGSDisplaySortSector",
+      "address": "0x8001E07C",
+      "size": 6308,
+      "source_path": "src/asm/egs_display_sort_sector.s",
+      "linker_symbols": {
+        "iegsDisplay_8001D7B0": "0x8001D7B0",
+        "iegsDisplay_8001DB40": "0x8001DB40",
+        "iegsLoadGTEMatrix": "0x8001DC20",
+        "iegsDisplay_8001DECC": "0x8001DECC",
+        "iegsDisplay_8001F9BC": "0x8001F9BC",
+        "iegsCheckScreenSplit": "0x8001FAFC",
+        "iegsDisplay_8001FB90": "0x8001FB90"
+      },
+      "target_sha256": "5be7a2508c2cb56c2e5492d03fa4bf6a741372bd8ee8e83c16f53893f2c94799",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "trapping add/addi/sub/neg x157 at 0x8001E110,0x8001E1AC,0x8001E2C8...; computes into $at x61 at 0x8001E144,0x8001E1E4,0x8001E8E8...; GTE ops: 115 [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic, bgez-zero branches or addi on sp; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name is a guess. Machine-converted from the retail disassembly (dis2s.py) with labels/names; per-instruction commentary pending.",
+      "commentary_pending": true
+    },
+    {
+      "name": "iegsDisplay_8001F9BC",
+      "address": "0x8001F9BC",
+      "size": 320,
+      "source_path": "src/asm/iegs_display_8001f9bc.s",
+      "linker_symbols": {
+        "iegsGetFaceUVs": "0x8001F920"
+      },
+      "target_sha256": "69a1b2d5ec1e967bf653cda751fa997eed5c2e83c64243668547e700675be0d7",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "trapping add/addi/sub/neg x2 at 0x8001FA40,0x8001FADC...; computes into $at x16 at 0x8001F9D4,0x8001F9D8,0x8001F9EC...; GTE ops: 3; non-ABI inputs t7,t8,t9 (first instruction bne t7,zero). [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic, bgez-zero branches or addi on sp; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name is a guess. Machine-converted from the retail disassembly (dis2s.py) with labels/names; per-instruction commentary pending.",
+      "commentary_pending": true
+    },
+    {
+      "name": "iegsDisplay_8001FB90",
+      "address": "0x8001FB90",
+      "size": 424,
+      "source_path": "src/asm/iegs_display_8001fb90.s",
+      "linker_symbols": {},
+      "target_sha256": "4bd630d000982a38715309bffdc7ccd8b93449ca841bb3846010671e135e8468",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "trapping add/addi/sub/neg x6 at 0x8001FC24,0x8001FC2C,0x8001FC38...; computes into $at x14 at 0x8001FBBC,0x8001FBCC,0x8001FBDC...; GTE ops: 6; t-regs only, v1 never written; non-ABI inputs t3,t7. [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic, bgez-zero branches or addi on sp; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name is a guess. Machine-converted from the retail disassembly (dis2s.py) with labels/names; per-instruction commentary pending.",
+      "commentary_pending": true
+    },
+    {
+      "name": "EGSDisplaySubdivideEMDPoly",
+      "address": "0x8001FD38",
+      "size": 404,
+      "source_path": "src/asm/egs_display_subdivide_emd_poly.s",
+      "linker_symbols": {
+        "iegsSubdivideH4": "0x8001FECC"
+      },
+      "target_sha256": "bc866f7a05d853ac22b041fe65ad8028675540e2f87837ee33369f4ac9a5e771",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "trapping add/addi/sub/neg x27 at 0x8001FDA0,0x8001FDA8,0x8001FDB0...; computes into $at x8 at 0x8001FDDC,0x8001FDE0,0x8001FDF4... [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic, bgez-zero branches or addi on sp; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name is a guess. Machine-converted from the retail disassembly (dis2s.py) with labels/names; per-instruction commentary pending.",
+      "commentary_pending": true
+    },
+    {
+      "name": "iegsSubdivideH4",
+      "address": "0x8001FECC",
+      "size": 4000,
+      "source_path": "src/asm/iegs_subdivide_h4.s",
+      "linker_symbols": {
+        "iegsDisplay_8001FB90": "0x8001FB90"
+      },
+      "target_sha256": "56af3218eebb87e7098c5a395eb3aded336de75d7e4836ec8938463e2fb9d00c",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "trapping add/addi/sub/neg x135 at 0x8001FF18,0x8001FF2C,0x8001FF78...; computes into $at x29 at 0x8001FF30,0x800201F4,0x80020244...; GTE ops: 7; recursive (jal 0x8001FECC at 0x80020DE4); prologue stores $zero to four stack slots. [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic, bgez-zero branches or addi on sp; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name is a guess. Machine-converted from the retail disassembly (dis2s.py) with labels/names; per-instruction commentary pending.",
+      "commentary_pending": true
+    },
+    {
+      "name": "iegsDisplay_80020F9C",
+      "address": "0x80020F9C",
+      "size": 276,
+      "source_path": "src/asm/iegs_display_80020f9c.s",
+      "linker_symbols": {},
+      "target_sha256": "d5fc534b2de4b8d6e656bb655153154cce9d3a2128d2dd1b2bc192767d3e9907",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "trapping add/addi/sub/neg x5 at 0x80021004,0x80021008,0x80021054...; GTE ops: 27; t-regs only, v1 never written [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic, bgez-zero branches or addi on sp; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name is a guess. Machine-converted from the retail disassembly (dis2s.py) with labels/names; per-instruction commentary pending.",
+      "commentary_pending": true
+    },
+    {
+      "name": "EGSDisplayLOSSectorPolys",
+      "address": "0x800210B0",
+      "size": 792,
+      "source_path": "src/asm/egs_display_los_sector_polys.s",
+      "linker_symbols": {},
+      "target_sha256": "f0c840074c3cdc1c6197dfb3003300c9a1894605352bb203f62b02eab6f52728",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "trapping add/addi/sub/neg x8 at 0x80021128,0x80021198,0x8002119C...; computes into $at x2 at 0x800211A8,0x80021340...; GTE ops: 28 [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic, bgez-zero branches or addi on sp; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name is a guess. Machine-converted from the retail disassembly (dis2s.py) with labels/names; per-instruction commentary pending.",
+      "commentary_pending": true
+    },
+    {
+      "name": "iegsDisplay_800213C8",
+      "address": "0x800213C8",
+      "size": 448,
+      "source_path": "src/asm/iegs_display_800213c8.s",
+      "linker_symbols": {},
+      "target_sha256": "7f887f21f1e028118109c2841a06ca399a9c129abddd02ed6d822dd124526414",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "trapping add/addi/sub/neg x3 at 0x80021418,0x80021450,0x8002153C...; GTE ops: 10 [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic, bgez-zero branches or addi on sp; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name is a guess. Machine-converted from the retail disassembly (dis2s.py) with labels/names; per-instruction commentary pending.",
+      "commentary_pending": true
     }
   ]
 }
