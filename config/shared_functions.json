@@ -18803,6 +18803,21 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_particle_fire_hide.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "ParticleFireSetTime",
+      "address": "0x80073284",
+      "size": 136,
+      "source_path": "src/recovered/particle_fire_set_time.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "ParticleFindGroup": "0x80072D0C"
+      },
+      "target_sha256": "1e9f043ccba807cdc15d76f90f8a9ac7b16533433ad6c66f103d1eac96be127d",
+      "sf2_prototype_address": "0x8006DF28",
+      "source_project": "sf3",
+      "source_provenance": "Authored for SF3 from the retail bytes; names from the SF2 disc4 SYPHON.MAP."
+    },
+    {
       "name": "ParticleFireFade",
       "address": "0x8007330C",
       "size": 88,
@@ -27657,6 +27672,22 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_weapon_start_throw_grenade.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "PlayerChangeSniperWpnCAS",
+      "address": "0x80041C00",
+      "size": 136,
+      "source_path": "src/recovered/player_change_sniper_wpn_cas.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "SniperSetMode": "0x80049FE4"
+      },
+      "target_sha256": "8f5cbaf56bdfc1c6439417e5b4bd934a2df14e39359279abbf4bb159e63c37bc",
+      "sf2_prototype_address": "0x8003FA5C",
+      "source_project": "sf3",
+      "source_provenance": "Authored for SF3 from the retail bytes (bit-array test as the shared statement-expression macro); names from the SF2 disc4 SYPHON.MAP."
+    },
+    {
       "name": "PlayerConfirmOrders",
       "address": "0x80041FE4",
       "size": 164,
@@ -27976,6 +28007,25 @@
       "sf2_prototype_address": "0x800746F4",
       "source_project": "sf3",
       "source_provenance": "Reconstructed for SF3; names from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "npcGetActive",
+      "address": "0x8007A2AC",
+      "size": 120,
+      "source_path": "src/recovered/npc_get_active.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "npcGetActiveIndex": "0x80122590",
+        "npcList": "0x80138460",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "cb15cdbab2a7d2474c48204e4e2d58a77bd8d1dac54fef9b0ef4f9574f81f246",
+      "sf2_prototype_address": "0x80074804",
+      "source_project": "sf3",
+      "source_provenance": "Authored for SF3 from the retail bytes; names from the SF2 disc4 SYPHON.MAP (the cursor is the function-static index.399 there; npcGetActiveIndex is a guess name)."
     },
     {
       "name": "npcReturnNextEnemyNPCID",
@@ -29480,6 +29530,19 @@
       "sf3_october_address": "0x800322BC",
       "sf3_demo_ntsc_address": "0x800328E4",
       "sf3_demo_pal_s_address": "0x80031C78"
+    },
+    {
+      "name": "iGameCameraGetFrameFromFrameNumber",
+      "address": "0x800321F8",
+      "size": 96,
+      "source_path": "src/recovered/i_game_camera_get_frame_from_frame_number.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "target_sha256": "e26baf9a1bfb761742341f207724a5f75dedea11c95144cb1956c3f21242e2b7",
+      "sf2_prototype_address": "0x80031494",
+      "source_project": "sf3",
+      "source_provenance": "Authored for SF3 from the retail bytes; name from the SF2 disc4 SYPHON.MAP."
     },
     {
       "name": "iGameCameraGetGobjFromFrameNumber",
