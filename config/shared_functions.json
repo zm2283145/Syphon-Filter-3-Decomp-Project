@@ -23034,6 +23034,29 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_particle_npcfire_fade.c (SF2 agent source) with the SF3 0x594-byte player record (pad 0x558->0x590); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "ParticleNPCFireMove",
+      "address": "0x800735EC",
+      "size": 352,
+      "source_path": "src/recovered/particle_npcfire_move.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "ParticleFindGroup": "0x80072D0C",
+        "gGobjArray": "0x80121C00",
+        "fireLightGroup": "0x80122568",
+        "fireLightPos": "0x80133220",
+        "gCameraArray": "0x80123660",
+        "EGSDisplayHMDSortOffset": "0x80019B94",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "07d440aa6c40686a4e5eb36a0cb01964dbcb9e0e3888b1dd424ebb0728e330eb",
+      "sf2_prototype_address": "0x8006E290",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_particle_npcfire_move.c (SF2 main-a agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
       "name": "ParticleTearGasLauncher",
       "address": "0x8007374C",
       "size": 76,
@@ -31415,6 +31438,22 @@
       "sf3_october_address": "0x8002880C",
       "sf3_demo_ntsc_address": "0x80028BA8",
       "sf3_demo_pal_s_address": "0x80028170"
+    },
+    {
+      "name": "iEGSGeometryFIX_PointProjectOnPlaneAlongY",
+      "address": "0x80028AD4",
+      "size": 352,
+      "source_path": "src/recovered/i_egsgeometry_fix_point_project_on_plane_along_y.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMathFIXMul": "0x80010654",
+        "EGSMathFIXDiv": "0x80010698"
+      },
+      "target_sha256": "1230c250afb2513d377c28c2d514c43dc98f26796c19b2f3faa7c576d43a897a",
+      "sf2_prototype_address": "0x80027E24",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_i_egsgeometry_fix_point_project_on_plane_along_y.c (SF2 main-a agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
       "name": "EGSGeometryINT_PointProjectOnFacePlaneAlongY",
