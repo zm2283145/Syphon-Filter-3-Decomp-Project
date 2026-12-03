@@ -52,6 +52,40 @@
   },
   "functions": [
     {
+      "name": "CollisionGetBox",
+      "source_path": "src/recovered/collision_get_box.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8009F120",
+      "size": 324,
+      "target_sha256": "abffc1acd2a3abde422118cae448ad71b7b6dd3f31f180b1b84a7c77d8b5dadb",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "CollisionGetHumanSphereCenter": "0x8009F0E8",
+        "EGSFrameTransformPoint": "0x80025DC4"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). CollisionGetBox / CollisionHumanSphere2Cylinder: SYPHON.MAP names (SF2 counterparts at the same position, both 324 bytes; Sphere2Cylinder calls CollisionGetHumanSphereCenter, EGSFrameTransformPoint, CollisionGetBox as in SF2). CollisionGetBox copies the model box, flips Y and swaps min/max Y through the engine's inlined generic swap; the cylinder radius falls back to the largest box extent via a max helper. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "CollisionHumanSphere2Cylinder",
+      "source_path": "src/recovered/collision_get_box.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8009F264",
+      "size": 324,
+      "target_sha256": "777e7ce35bcb718afb54ad33d834358d432ec246892287e4ca472dc779df4ccd",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "CollisionGetHumanSphereCenter": "0x8009F0E8",
+        "EGSFrameTransformPoint": "0x80025DC4"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). CollisionHumanSphere2Cylinder: SYPHON.MAP name (see file comment). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "UseActionStringMsg",
       "source_path": "src/recovered/use_action_string_msg.c",
       "source_project": "sf3_reconstruction",
