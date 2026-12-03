@@ -52,6 +52,145 @@
   },
   "functions": [
     {
+      "name": "snd_ResolveBankXREFS",
+      "source_path": "src/recovered/snd_resolve_bank_xrefs.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800FF184",
+      "size": 696,
+      "target_sha256": "4e9a14b5ad3f314a1d60749ea06b7ac3b3304968a374f1f08e746edd8410252d",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gBankListHead": "0x80122154",
+        "snd_FindBankByID": "0x800FF43C",
+        "snd_FindBankByNum": "0x800FF47C",
+        "snd_FindMIDIBlock": "0x800FF6A4"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). 989 Studios sound driver (989snd): resolve cross-bank sound references (types 7-13) of every loaded bank and look up MIDI blocks for the rest. Name and gBankListHead from the SF2 SYPHON.MAP; compiled with gcc-2.8.1-psx. Compiler gcc-2.8.1-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ssCmd4B",
+      "source_path": "src/recovered/script_cmd_4b.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B5564",
+      "size": 80,
+      "target_sha256": "81b5641c3b763cb8fb606d361e4425fc958ed359bedfebe9b5d38f884165fdff",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SysPlaySong": "0x8008FA58"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). Script command 0x4B (ssCmdArray slot; the SF2 prototype MAP has no counterpart, name kept as the ssCmdArray placeholder ssCmd4B). Plays song 0 and 24 when the argument is 0, else the given song on channel 0. Compiled with gcc-2.7.2-psx. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ssCmd4C",
+      "source_path": "src/recovered/script_cmd_4c.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B55B4",
+      "size": 64,
+      "target_sha256": "ffbee45e164b6e85b3ce8f66281161c26947d3fd52f5d90932a8a57cb0f44b30",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SysPlaySong": "0x8008FA58",
+        "gGobjArray": "0x80121C00"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). Script command 0x4C (ssCmdArray slot; no SF2 prototype counterpart, name kept as the placeholder ssCmd4C). Plays a song positioned at a gobj (gGobjArray). Compiled with gcc-2.7.2-psx. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ssCmd4D",
+      "source_path": "src/recovered/script_cmd_4d.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B55F4",
+      "size": 36,
+      "target_sha256": "fa3cdd7452acf622f2ddab3e8a525d59519d170fd26d42e93dd4ade290c6c51b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SysStopSong": "0x8008FCD8"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). Script command 0x4D (ssCmdArray slot; no SF2 prototype counterpart, name kept as the placeholder ssCmd4D). Stops a song on channel 0. Compiled with gcc-2.7.2-psx. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "GobjGetInfoField2",
+      "source_path": "src/recovered/gobj_get_info_field2.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80092130",
+      "size": 28,
+      "target_sha256": "c9b8ff3e39f4044e385238d90682304ea53fe6444288b333a8600ce469eae01f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). SF3-only routine between CollisionGobjGetFaceBelow and CollisionAnimFaceGetTextureClass (no SF2 prototype counterpart). Name is a GUESS: returns the int16 at +2 of the record at gobj->info(+0x0C)->+0x160. Compiled with gcc-2.7.2-psx. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "SaveReturnToSOL",
+      "source_path": "src/recovered/save_sol_state.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800AFACC",
+      "size": 80,
+      "target_sha256": "5ba5f713d8664131861c143926a560ac379131285b109da69c8f057069cae469",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mPlayerData": "0x8013E0AC",
+        "mSolData": "0x8013C5DC",
+        "gSysInfo": "0x8012E2C4",
+        "EGSMiscMemcpy": "0x80010750"
+      },
+      "source_provenance": "Ported from the SF2 repository matched source (src/recovered/save_player_virginal.c, compiler gcc-2.7.2-cdk); SF3 start-of-level slots are 0xB0 bytes and the player block 0x2C bytes (SF2 0x98/0x26). Name from the SF2 SYPHON.MAP counterpart (same position after iPickupAutomaticActionMsgHandler); global names from the same MAP. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "SaveSOLState",
+      "source_path": "src/recovered/save_sol_state.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800AFB1C",
+      "size": 80,
+      "target_sha256": "6cd34b7f211a5f036fa9b7228411ed33e3c722c0707a6d1f9884bdd130e4b570",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mPlayerData": "0x8013E0AC",
+        "mSolData": "0x8013C5DC",
+        "gSysInfo": "0x8012E2C4",
+        "EGSMiscMemcpy": "0x80010750"
+      },
+      "source_provenance": "Ported from the SF2 repository matched source (src/recovered/save_player_virginal.c, compiler gcc-2.7.2-cdk); SF3 start-of-level slots are 0xB0 bytes and the player block 0x2C bytes (SF2 0x98/0x26). Name from the SF2 SYPHON.MAP counterpart (same position after iPickupAutomaticActionMsgHandler); global names from the same MAP. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "CobjAddBulletCollisionBoxGobj",
+      "source_path": "src/recovered/cobj_add_bullet_window_gobj.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80099D14",
+      "size": 88,
+      "target_sha256": "85593cbf1f475a59701c8c22519382bd3186a79604c6a67db30712067c52081e",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gCobjDummySector_Gobj": "0x80139C04",
+        "iCobjAdd": "0x80099AE4"
+      },
+      "source_provenance": "Decompiled for SF3 (SF2 counterpart still unmatched in the SF2 repo; started from SF2 main-b WIP). Name and gCobjDummySector_Gobj from the SF2 SYPHON.MAP counterpart (same position after iCobjRemove, same size). Window flag computed into a uint8_t local first. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "CobjAddWindowGobj",
+      "source_path": "src/recovered/cobj_add_bullet_window_gobj.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80099D6C",
+      "size": 88,
+      "target_sha256": "e1dd9b022987ace8af94b23eee763d382c30e91bba682501de6050f487d2c5c0",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gCobjDummySector_Gobj": "0x80139C04",
+        "iCobjAdd": "0x80099AE4"
+      },
+      "source_provenance": "Decompiled for SF3 (SF2 counterpart still unmatched in the SF2 repo; started from SF2 main-b WIP). Name and gCobjDummySector_Gobj from the SF2 SYPHON.MAP counterpart (same position after iCobjRemove, same size). Window flag computed into a uint8_t local first. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "snd_SRAMAddNode",
       "source_path": "src/recovered/snd_sramadd_node.c",
       "source_project": "sf3_reconstruction",
