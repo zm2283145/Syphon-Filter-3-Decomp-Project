@@ -38794,6 +38794,47 @@
       "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a) - same source, SF3 header. Player-info field +540 in SF3 (+516 in SF2). Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx, maspsx --dont-force-G0. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
+      "name": "NPCPeekStart",
+      "address": "0x8007FF48",
+      "size": 320,
+      "source_path": "src/recovered/npc_peek_start.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo"
+      ],
+      "linker_symbols": {
+        "pathInfo": "0x80122598",
+        "NPCDeltaToPathPoint": "0x8007E85C",
+        "MovementGobjSetOrientationXZ": "0x800683B0",
+        "CASRequestAction": "0x80043DC4",
+        "gameObjectsInfo": "0x80121BFC",
+        "gWeaponInfo": "0x80132B70",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "cf22308744f763feae65269464c6ce178827b509d3e67adc37e9602960aef705",
+      "sf2_prototype_address": "0x80079F6C",
+      "source_project": "sf2",
+      "source_provenance": "Ported unchanged from SF2 (claude/sf2-main-a src/recovered/sf2_npcpeek_start.c). Name from SF2 SYPHON.MAP by position (after NPCGoFromSafePoint; SF3 320 vs SF2 328 bytes)."
+    },
+    {
+      "name": "NPCPeekStop",
+      "address": "0x80080088",
+      "size": 300,
+      "source_path": "src/recovered/npc_peek_stop.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "CASRequestAction": "0x80043DC4",
+        "npcForceReload": "0x8007F9B0",
+        "rand": "0x800F6F60"
+      },
+      "target_sha256": "254368acdc66167040f70fe9450a7cc8a69187df6fd576b3be7bee22cfaf1ec4",
+      "sf2_prototype_address": "0x8007A0B4",
+      "source_project": "sf2",
+      "source_provenance": "Ported unchanged from SF2 (claude/sf2-main-a src/recovered/sf2_npcpeek_stop.c). Name from SF2 SYPHON.MAP by position (follows NPCPeekStart; SF3 300 vs SF2 316 bytes)."
+    },
+    {
       "name": "doPointAction",
       "address": "0x800801B4",
       "size": 120,
