@@ -42129,6 +42129,43 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_post_event_cas.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "ObjectInitData",
+      "address": "0x80044D78",
+      "size": 480,
+      "source_path": "src/recovered/object_init_data.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "mObjectTargetableList": "0x8012F9B8",
+        "gNotKilledByMovingObject": "0x80122464",
+        "mFlashlightData": "0x8012FD50",
+        "iObjectFlashlightShow": "0x80045948",
+        "iObjectFlashlightHide": "0x80045A5C",
+        "ObjectSpecialLightDataInit": "0x80045540",
+        "mFallingCatwalkSndData": "0x80116A90",
+        "ObjectSoundBlockInit": "0x800460AC",
+        "mFallingDebrisSndData": "0x80116AD0",
+        "mFanSndData": "0x80116B10",
+        "mGenSndData": "0x80116B50",
+        "mSmallFireSndData": "0x80116B90",
+        "mMedFireSndData": "0x80116BD0",
+        "mTgtSpecialSndData": "0x80116C50",
+        "mSirenSndData": "0x80116C10",
+        "mVehicleSndData": "0x80116C90",
+        "mWaterSndData": "0x80116CD0",
+        "gObjectSoundTable": "0x8012FA90",
+        "gObjectStringTable": "0x8012F9EC",
+        "mHStringObjectInfo": "0x8012F9C8",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "48d415a05d405b8b2e4e3b0faeb72b0ba3852c5224057807a60e16d910d0fc18",
+      "sf2_prototype_address": "0x80042A4C",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 (claude/sf2-main-a src/recovered/sf2_object_init_data.c) without the SF2-only per-level fan/vehicle sound modes and with SF3's 20-entry string-table clears. Name from SF2 SYPHON.MAP by position (SF3 480 vs SF2 560 bytes)."
+    },
+    {
       "name": "objIDGetInitPosition",
       "address": "0x80044F58",
       "size": 76,
