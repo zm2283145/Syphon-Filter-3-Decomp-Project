@@ -13727,6 +13727,18 @@
       "behavior_notes": "Read4records at16byte stride, ONLYDWORD0/4/8 each/min60input.Transpose12rawS32words into3rows4columns/local48, thenforwardFULLoriginaloutputpointer toGENUINE1772solver. PreserveALL6provideroutputwords/min24+reloads0/8/16 andFULLreturn, no guard/outputgating/statusnormalization. CompleteinputcopyBEFOREcallpreservesaliasing. Sourceindexedinput[4*i+j] avoids evenunusedpointerpastmin60/notarrayof12bytevectors. No originalvector16type/unusedwordpadding/fractiontype/capacity/units/hostABIclaim.Only88/JR80NOP84 credited; full1772/104nativecontextsREFERENCEONLY.Existingplainint32/uint32/defaultCDK-G8-G0/no newtypes/forcing."
     },
     {
+      "name": "EGSMath_ValueLimitMagnitude",
+      "address": "0x80024630",
+      "size": 56,
+      "source_path": "src/recovered/egs_math_value_limit_magnitude.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "target_sha256": "9d16f094812ac4d748632ac3256919ad716da0d8163ca48cb6be2ddba1533e83",
+      "source_project": "sf3",
+      "source_provenance": "Authored for SF3 from the retail bytes; name from the SF2 disc4 SYPHON.MAP."
+    },
+    {
       "name": "iEGSFrameUpdateHierarchyAbove",
       "address": "0x80024668",
       "size": 316,
@@ -29607,6 +29619,21 @@
       "sf3_demo_pal_s_address": "0x8002783C"
     },
     {
+      "name": "EGSGeometryINT_VectorGetAngleFromXZPlane",
+      "address": "0x800280DC",
+      "size": 116,
+      "source_path": "src/recovered/egs_geometry_int_vector_get_angle_from_xz_plane.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SquareRoot0": "0x800F9174",
+        "ratan2": "0x800F2FC0"
+      },
+      "target_sha256": "fd9366b9b53e91ad1fd7da90d98b16db848b92f70e52e2007ebb91f9bb8c71ec",
+      "source_project": "sf3",
+      "source_provenance": "Authored for SF3 from the retail bytes; names from the SF2 disc4 SYPHON.MAP. Stores through an alias pointer reproduce retail's delayed stack store."
+    },
+    {
       "name": "SYSGameInit",
       "source_path": "src/recovered/sys_game_init.c",
       "source_project": "sf3_reconstruction_from_sf2_map",
@@ -36928,6 +36955,22 @@
       "sf2_prototype_address": "0x80054AB4",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_losget_gobj_lostest_point.c (SF2 agent source), adapted to SF3: SF3 reorders the checks and tests the frame list pointer; name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "_LOSPointAlongDirection",
+      "address": "0x800589E8",
+      "size": 192,
+      "source_path": "src/recovered/los_point_along_direction.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMathFIXMul": "0x80010654",
+        "_LOSPoint2Point": "0x80058608"
+      },
+      "target_sha256": "1f56e3ab795aff28f19bd79b940bb4ac0ec0a77e4ba454da8a2c645dac5c4a07",
+      "sf2_prototype_address": "0x80054F40",
+      "source_project": "sf3",
+      "source_provenance": "Authored for SF3 following the SF1 main-a source of _LOSPointAlongDirection; names from the SF2 disc4 SYPHON.MAP."
     },
     {
       "name": "iFadeColor",
