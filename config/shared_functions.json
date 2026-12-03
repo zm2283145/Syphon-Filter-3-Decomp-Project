@@ -40289,6 +40289,37 @@
       "source_provenance": "Decompiled from SF3 retail. AUTHORED name (guess): SF3-only callback (address stored by a level overlay at 0x801B3830), no SF2 SYPHON.MAP counterpart."
     },
     {
+      "name": "iEndScriptedCam",
+      "address": "0x80039AE4",
+      "size": 308,
+      "source_path": "src/recovered/i_end_scripted_cam.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gPlayerInfo,gScriptedCamEndCallback",
+        "-G8"
+      ],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "gScriptedCamActive": "0x80122338",
+        "gScriptedCamObjID": "0x80122334",
+        "InterfaceSetMode": "0x80062D10",
+        "iGameCamFadeEndCB": "0x800399E4",
+        "InterfaceSetDoneCallback": "0x800592A4",
+        "JoystickSetCamtrollerModeScripted": "0x80057B84",
+        "JoystickCameraRequestGetBehind": "0x80057418",
+        "gScriptedCamTime": "0x80122330",
+        "gScriptedCamPoint": "0x8012233C",
+        "UseReAddUseStringsAfterScriptCamEnd": "0x800ADC74",
+        "gScriptedCamEndCallback": "0x80122368",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "cc1f8f9930624139a4214fe2c223543d1bdd8dfb914a80b1ef00f09129d335c3",
+      "sf2_prototype_address": "0x80038744",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail. Name from SF2 SYPHON.MAP by position (iGameCamFadeEndCB, iEndScriptedCam; SF3 308 vs SF2 328 bytes). -G8 reproduces the load-delay nop before the gp store; scripted-camera global names are guesses."
+    },
+    {
       "name": "PhysicsGobjBasicInit",
       "address": "0x8003A5F4",
       "size": 80,
