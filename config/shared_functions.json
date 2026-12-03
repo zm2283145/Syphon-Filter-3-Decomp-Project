@@ -52,6 +52,41 @@
   },
   "functions": [
     {
+      "name": "ssGobjMessage",
+      "source_path": "src/recovered/script_gobj_message.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B4BE4",
+      "size": 128,
+      "target_sha256": "003d675c78478f60a484859fa39987c9f845e044e7604265aec53e4c8f8797ee",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "gPlayerInfo": "0x8012D79C",
+        "SysPostMessage": "0x8002B608"
+      },
+      "sf2_prototype_address": "0x800AC9E4",
+      "sf2_prototype_size": 68,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart at 0x800AC9E4 (same position in the SF2 ss* sequence and same callee/behaviour; SF3 code differs). Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ssGobjRadarBlink",
+      "source_path": "src/recovered/script_gobj_radar_blink.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B498C",
+      "size": 52,
+      "target_sha256": "8daaa5d6a39fcf89a26cab3bc4d8da618c79d00dcded537ab62de84f93abc122",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "ObjectSetBlinkingRadarOn": "0x800453F8",
+        "ObjectSetBlinkingRadar": "0x800454C8"
+      },
+      "sf2_prototype_address": "0x800ACA28",
+      "sf2_prototype_size": 32,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart at 0x800ACA28 (same position in the SF2 ss* sequence and same callee/behaviour; SF3 code differs). Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iSndXAFrameCB",
       "source_path": "src/recovered/sound_xa_frame_cb.c",
       "source_project": "sf3_reconstruction",
