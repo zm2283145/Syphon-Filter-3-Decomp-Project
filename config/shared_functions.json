@@ -52,6 +52,184 @@
   },
   "functions": [
     {
+      "name": "HMDLOSLoop",
+      "source_path": "src/recovered/hmd_los_loop.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8009AC28",
+      "size": 516,
+      "target_sha256": "46f0db0111830b2325206d08a5ee4f7a56f59e8a46237673e22fd4705166b3a5",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gGobjArray,gameObjectsInfo"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "losMaxDistance": "0x801226BC",
+        "losBlocker": "0x80122680",
+        "losAnimFace": "0x80139C70",
+        "losLine": "0x80139CC0",
+        "gPlayerInfo": "0x8012D79C",
+        "gPlayer2Info": "0x8012DD30",
+        "gWeaponInfo": "0x80132B70",
+        "gGobjArray": "0x80121C00",
+        "gameObjectsInfo": "0x80121BFC",
+        "InitBxv2": "0x8009B074",
+        "LOSSetupGTE": "0x8009C750",
+        "LOSRotBoxV": "0x8009BF70"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). HMDLOSLoop: name from the SF2 prototype SYPHON.MAP (same position and size, 516 bytes). Tests the LOS line against every HMD box of a game object (InitBxv2/LOSSetupGTE/LOSRotBoxV); for the top box of the player/NPC it uses the weapon hit box from gWeaponInfo. Returns a bit mask of hit boxes and stores the hit point/normal in losBlocker. losAnimFace/losLine/losBlocker names as in the other LOS files; SfLosBox layout is a guess. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "LOSVerifyHits",
+      "source_path": "src/recovered/los_verify_hits.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8009D47C",
+      "size": 544,
+      "target_sha256": "bd843af466c30a12ff881ef80433d9c1bd7e9acf98d86fd954af2c37377ab526",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "losSortedCount": "0x80122698",
+        "losTestHit": "0x80122694",
+        "losBlocker": "0x80122680",
+        "losHitsSorted": "0x80139380",
+        "losMaterialLevel": "0x801226A8",
+        "losMaterialLimit": "0x80116D50",
+        "losMaterialStrength": "0x80116D78",
+        "losMaxDistance": "0x801226BC",
+        "losMaterialCheck": "0x80122684",
+        "losResultCount": "0x8012268C",
+        "losResultHits": "0x80139B50",
+        "losResultGobjs": "0x80139C44",
+        "gGobjArray": "0x80121C00"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). LOSVerifyHits: name from the SF2 prototype SYPHON.MAP by position (after LOSSortHits, called from LOSProcessHits); the SF3 body differs from SF2's (material penetration test added). Walks the sorted LOS hits, marks blocking/penetrable hits and collects up to 7 type-2 hits within losMaxDistance+20. Global names losTestHit/losBlocker/losSortedCount/losHitsSorted follow the SF2 MAP by layout; losMaterialCheck, losMaterialLevel, losMaterialLimit, losMaterialStrength, losResultCount, losResultHits, losResultGobjs are GUESSES. Material compare through int locals keeps the signed slt. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "TransformGobjFaceToWorld",
+      "source_path": "src/recovered/transform_gobj_face_to_world.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8009B4A0",
+      "size": 204,
+      "target_sha256": "1d9e24436ed477bc9e4a28c633def49ae09d836429cc506229b8c492aa641931",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "ApplyMatrixSV": "0x800FB1C8"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). TransformGobjFaceToWorld: SYPHON.MAP name (SF2 counterpart at the same position before GTELOSFinish, same 204-byte size, single call to ApplyMatrixSV). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iLOSSetupAnimFace",
+      "source_path": "src/recovered/los_setup_anim_face.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8009B56C",
+      "size": 204,
+      "target_sha256": "614380e1e264ab889b7cd92ec7ca246b564730a16ed2158e30ba839c887eed4b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iLOSSetupAnimFace: name is a GUESS (SF3 routine between TransformGobjFaceToWorld and GTELOSFinish; no SF2 counterpart of this size). Fills a 3- or 4-vertex animated face (count from the sign of the poly header word) with pointers into the vertex array using the poly's vertex indices. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "GTELOSFinish",
+      "source_path": "src/recovered/gte_los_finish.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8009B638",
+      "size": 364,
+      "target_sha256": "529a71726eeaeeda50ba3b684a62851eae7b9007136ad23ac1927c1af7073e29",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "losWindowCount": "0x8012267C",
+        "losHitCount": "0x80122678",
+        "losWindowList": "0x80139A10",
+        "losHitArray": "0x801393D0",
+        "losAnimFace": "0x80139C70",
+        "losGobjFace": "0x80139C98",
+        "losLine": "0x80139CC0",
+        "iLOSSetupAnimFace": "0x8009B56C",
+        "TransformGobjFaceToWorld": "0x8009B4A0",
+        "LOSGeometry_GetIntersectLine2AnimFacePlane": "0x8009CFC8",
+        "LOSProcessHits": "0x8009D69C"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). GTELOSFinish: name is a GUESS by position and role (SF2's GTELOSFinish at the same place is 672 bytes; SF3 split the face setup into iLOSSetupAnimFace). Intersects the LOS line with every candidate window face, records hits in losHitArray (max 20) and finishes with LOSProcessHits. Global names losWindowCount/losHitCount/losHitArray follow the SF2 MAP; losWindowList, losAnimFace, losGobjFace, losLine are guesses. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "LOSRotBoxV",
+      "address": "0x8009BF70",
+      "size": 1532,
+      "source_path": "src/asm/los_rot_box_v.s",
+      "linker_symbols": {
+        "gLOSFace": "0x8009BDF0"
+      },
+      "target_sha256": "d518635990063e798a07fcab641803f0ddad99dfd09a4cdcf81b4325a3d4c556",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "trapping add/addi/sub/neg x14; s0 saved at 68(sp) above the others; arguments parked in the scratchpad and in .text words; GTE RTPT/RTPS [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-b); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP (same position after gLOSFace, same 1532-byte size as SF2 0x80094980). Machine-converted from the retail disassembly (main-a dis2s.py) with a descriptive header; per-instruction commentary pending.",
+      "commentary_pending": true
+    },
+    {
+      "name": "gLOSFace",
+      "address": "0x8009BDF0",
+      "size": 384,
+      "source_path": "src/asm/los_face.s",
+      "linker_symbols": {
+        "LosTransformFaceToWorld": "0x8009C904",
+        "LOSGeometry_GetIntersectLine2AnimFacePlane": "0x8009CFC8"
+      },
+      "target_sha256": "d653ed07e52714e82452a11771e28ccc4990fc6d4575ceaf5d802d9210c90d89",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "28-byte frame (not 8-aligned); trapping sub/add x3; cop2 register shuffles; caller state read from s1 and the scratchpad [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-b); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP (the MAP symbol gLOSFace at the same position before gTestHit/gTestRay/LOSRotBoxV). Machine-converted from the retail disassembly (main-a dis2s.py) with a descriptive header; per-instruction commentary pending.",
+      "commentary_pending": true
+    },
+    {
+      "name": "LOSVectorNormal",
+      "address": "0x8009C56C",
+      "size": 304,
+      "source_path": "src/asm/los_vector_normal.s",
+      "linker_symbols": {},
+      "target_sha256": "50e49038d7d8a9246b0b6a0923e7a1c6fc917891c0ee17deb0d1ca5374b54209",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "trapping neg/sub/add/addi x10 at 0x8009C580..0x8009C640; at used as a data register (li at,-2; and); t-regs only; GTE SQR, GPF, LZCS/LZCR [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-b); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP (same position before LOSCalculateZ, same 304-byte size as SF2 0x80094F7C). Machine-converted from the retail disassembly (main-a dis2s.py) with a descriptive header; per-instruction commentary pending.",
+      "commentary_pending": true
+    },
+    {
+      "name": "LOSOnScreen",
+      "address": "0x8009C6D8",
+      "size": 120,
+      "source_path": "src/asm/los_on_screen.s",
+      "linker_symbols": {},
+      "target_sha256": "12ba1bd3a06a37d0025dd7fe30e6df3c1ee39846903c5f0ee23699058482c5aa",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "trapping sub/neg/add x5 at 0x8009C704,0x8009C72C,0x8009C730,0x8009C73C,0x8009C740; t-regs only, v1 never written; GTE RTPS [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-b); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP (same position after LOSCalculateZ, same 120-byte size as SF2 0x800950E8). Machine-converted from the retail disassembly (main-a dis2s.py) with a descriptive header; per-instruction commentary pending.",
+      "commentary_pending": true
+    },
+    {
+      "name": "LOSCalculateZ",
+      "address": "0x8009C69C",
+      "size": 60,
+      "source_path": "src/asm/los_calculate_z.s",
+      "linker_symbols": {},
+      "target_sha256": "5a1178a901c0acb7df54f99459aa2475216263871eb4a8a9e1d7607e39fbba38",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "trapping neg (sub t0,zero,t0) at 0x8009C6A0; result built in t0 and returned through a move; GTE RTPS [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-b); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP (same position before LOSOnScreen/LOSSetupGTE, same 60-byte size as SF2 0x800950AC). Machine-converted from the retail disassembly (main-a dis2s.py) with a descriptive header; per-instruction commentary pending.",
+      "commentary_pending": true
+    },
+    {
       "name": "ssNearestChainObjectWithin",
       "source_path": "src/recovered/ss_nearest_chain.c",
       "source_project": "sf3_reconstruction",
@@ -28582,7 +28760,9 @@
         "EGSDisplayAddPoly": "0x80012960",
         "EGSDisplayBuildPoly3F": "0x80012A10"
       },
-      "target_sha256": "09dff7929e8fbec740de2d4dc56630d3255e7c23a06020c0d7229597923952f0", "rdata_address": "0x8010D300", "rdata_sha256": "633cb61181c7636e119ca16a7a0a62aa04c7c757b0f8f9bfeb693fc286799fd6",
+      "target_sha256": "09dff7929e8fbec740de2d4dc56630d3255e7c23a06020c0d7229597923952f0",
+      "rdata_address": "0x8010D300",
+      "rdata_sha256": "633cb61181c7636e119ca16a7a0a62aa04c7c757b0f8f9bfeb693fc286799fd6",
       "sf2_prototype_address": "0x8005806C",
       "source_project": "sf3",
       "source_provenance": "Decompiled from SF3 retail. Name from the SF2 prototype SYPHON.MAP by position (iAddTargetCursor follows iInterfaceUpdatePointers in both games, same 716-byte size); type switch uses the jump table at 0x8010D300; field names are guesses."
