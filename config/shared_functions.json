@@ -36575,6 +36575,21 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_i_movement_gobj_reset_casfor_teleport.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "MovementGobjResetCAS",
+      "address": "0x8006BC74",
+      "size": 700,
+      "source_path": "src/recovered/movement_gobj_reset_cas.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iMovementGobjResetCAS_PositionAndRotation": "0x8006BC08"
+      },
+      "target_sha256": "104bb5510d8b673e50fe26fe61ab52680f2bd567fd1657e3571da037dae2756e",
+      "sf2_prototype_address": "0x80066E58",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail. Name from the SF2 prototype SYPHON.MAP by position (MovementGobjResetCAS precedes MovementGobjInitCAS in both games, 700 vs 704 bytes); field names are guesses."
+    },
+    {
       "name": "MovementGobjInitCAS",
       "address": "0x8006BF30",
       "size": 276,
@@ -43102,6 +43117,29 @@
       "sf2_prototype_address": "0x8004A70C",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_i_target_camera_update.c (SF2 agent source) with SF3 offsets/constants (220->244, 1352->1408); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "TargetInitGobj",
+      "address": "0x8004E24C",
+      "size": 432,
+      "source_path": "src/recovered/target_init_gobj.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMemMalloc": "0x80026274",
+        "memset": "0x800F6F00",
+        "mProbTable": "0x80116D98",
+        "iTargetProbDistance": "0x8004C110",
+        "iTargetProbCrouch": "0x8004C29C",
+        "iTargetProbLos": "0x8004C3BC",
+        "iTargetProbMotion": "0x8004C708",
+        "iTargetProbAiming": "0x8004CAD8",
+        "gExeTick": "0x80122354"
+      },
+      "target_sha256": "539da7e0bea28080b136432c66aa8cd1474c44709223ff1bd1e555c69c6eab57",
+      "sf2_prototype_address": "0x8004B14C",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail. Name from the SF2 prototype SYPHON.MAP by position (TargetInitGobj precedes TargetAcquireNext in both games, same 432-byte size); callback names follow the SF2 list order (iTargetProbDistance/Crouch/Los/Motion/Aiming); field names are guesses."
     },
     {
       "name": "TargetAcquireNext",
