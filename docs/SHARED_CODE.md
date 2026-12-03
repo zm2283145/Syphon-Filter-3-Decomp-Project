@@ -1,9 +1,24 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **345 exact C functions, 31,432 code bytes**:
-38 source adaptations from SF1, 186 from SF2, and 121 independently reconstructed
+The SF3 retail build now has **346 exact C functions, 31,476 code bytes**:
+38 source adaptations from SF1, 186 from SF2, and 122 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
+
+`SysXASetFrameCB` adds44 at retail `0x800900A0`. It calls the already
+canonical `snd_SetXACallbackFunction` with a fixed opaque code-address
+word, the complete input word and zero context. The referenced callback
+code is neither read nor invoked. Both original MAP44 entries, strict
+complete44 identities and full64 preflights qualify six inputs.6144
+original delay/call/caller-clobber/stack cases and1024 actual-C cases
+compose the unchanged wrapper and canonical setter; a protected page
+ensures the opaque code-address symbol is not dereferenced. First
+unchanged natural C matches44/full.text48 in all six with the existing
+CDK/default-G0 recipe. August strict44zero and actual SF2's unadmitted
+provider remain unqualified/uncompiled/not absent. Every full48 is
+retained, without native next4, padding, reference callback/provider code,
+data, exclusive span, original formal callback/return ABI, ownership or
+allocation credit.
 
 `ssGobjSetActivationDist` adds32 at retail `0x800B49C0`. Its signed16
 index selects a word from the existing canonical `gGobjArray`; only

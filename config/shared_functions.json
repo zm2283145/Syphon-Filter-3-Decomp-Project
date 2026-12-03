@@ -52,6 +52,61 @@
   },
   "functions": [
     {
+      "name": "SysXASetFrameCB",
+      "source_path": "src/recovered/xa_set_frame_callback.c",
+      "address": "0x800900A0",
+      "size": 44,
+      "target_sha256": "a0961344df00d983d599310a79c58d85e9f19bae4cfcaf3c435739c6700773a4",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "snd_SetXACallbackFunction": "0x800FB6C4",
+        "sf3_xa_frame_callback_entry": "0x80090058"
+      },
+      "source_project": "sf3_reconstruction",
+      "actual_full_text_address": "0x800900A0",
+      "actual_full_text_size": 48,
+      "source_provenance": "Own reconstruction from both authenticated original MAP44 functions and independent strict complete44 entries in six inputs. Only genuine code-address LUI4/ADDIU4 lower16 at12/16 and JAL26 at20 vary; all other words, raw A0-to-A1 move, zero A2 delay, saved return address and24-byte stack restoration stay fixed. Existing canonical snd_SetXACallbackFunction raw-three-word/void setter contract reused; fixed opaque code-address reference is neither invoked, read, independently recovered as a callback entry/body nor assigned an original formal callback ABI/owner/allocation. 6144 original call-delay/load-delay/caller-clobber/stack cases pass. FIRST unchanged actual-source C exact44/full allocations in six inputs with existing SysSoundIsXAPlaying CDK/default-G0/[] recipe, no variants. August strict44zero and actualSF2 provider not admitted remain unqualified/uncompiled/not absent. Every actual whole ELF/allocation retained; only44 unique instruction bytes credited, no padding, reference callback/provider code, copies or data.",
+      "sf2_prototype_address": "0x80089234",
+      "sf2_prototype_size": 44,
+      "sf2_prototype_sha256": "2304934884846525bd72d323b99f3bb07eb98f0d0ba083761a71d28c2a99ffaf",
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_address": "0x8008BF40",
+      "sf2_january_prototype_size": 44,
+      "sf2_january_prototype_sha256": "a49aabfb86b6d053cd1331b885ae36667d2d7a38554284b5c104932b7baa9f9d",
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "sf3_october_address": "0x80090188",
+      "sf3_october_sha256": "283371e21a246fde106b436d5eaca848b4f32e667b20625642434da7d1c60255",
+      "sf3_demo_ntsc_address": "0x80090AA0",
+      "sf3_demo_ntsc_sha256": "85e01af5ef8a4f402cecd8a02a86d1d2a7a4f923374edbd40b1431edc9d04799",
+      "sf3_demo_pal_s_address": "0x8008F790",
+      "sf3_demo_pal_s_sha256": "f02f84e4338d138f74438f42476a8c30cfe50b5d964ff621008ecdce23370b00",
+      "regional_linker_symbols": {
+        "october": {
+          "snd_SetXACallbackFunction": "0x800FB8E8",
+          "sf3_xa_frame_callback_entry": "0x80090140"
+        },
+        "demo_ntsc": {
+          "snd_SetXACallbackFunction": "0x800FC108",
+          "sf3_xa_frame_callback_entry": "0x80090A58"
+        },
+        "demo_pal_s": {
+          "snd_SetXACallbackFunction": "0x800FA504",
+          "sf3_xa_frame_callback_entry": "0x8008F748"
+        }
+      },
+      "sf2_linker_symbols": {
+        "sf2_prototype": {
+          "snd_SetXACallbackFunction": "0x800F2F00",
+          "sf3_xa_frame_callback_entry": "0x800891EC"
+        },
+        "sf2_january_prototype": {
+          "snd_SetXACallbackFunction": "0x800F72B4",
+          "sf3_xa_frame_callback_entry": "0x8008BEF8"
+        }
+      }
+    },
+    {
       "name": "ssGobjSetActivationDist",
       "source_path": "src/recovered/script_gobj_activation_distance.c",
       "address": "0x800B49C0",

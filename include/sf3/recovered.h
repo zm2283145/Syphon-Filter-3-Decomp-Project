@@ -328,6 +328,7 @@ void snd_UnpauseAllSoundEvents(void);
 extern uint32_t sf3_event_processing_lock_word;
 extern uint32_t sf3_sound_event_pause_word;
 void snd_SetXACallbackFunction(uint32_t callback, uint32_t argument, uint32_t context);
+void SysXASetFrameCB(uint32_t argument);
 extern uint32_t sf3_xa_callback_word;
 extern uint32_t sf3_xa_callback_argument_word;
 extern uint32_t sf3_xa_callback_context_word;

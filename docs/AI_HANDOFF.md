@@ -9,6 +9,22 @@ The original checkout at `D:\Claude\SF3` has separate unfinished user work.
 Do not overwrite or import it without reviewing its state.
 
 **Resumed at the user's request.** This source snapshot adds
+`SysXASetFrameCB`44 at retail800900A0. Both original MAP44 entries,
+strict complete44 identities, full64 source preflights and6144 original
+delay/call/caller-clobber/stack cases qualify six inputs. It reuses the
+already-canonical snd_SetXACallbackFunction raw-three-word/void setter:
+fixed opaque code-address word, full input word, zero context. The
+referenced callback body is neither read nor invoked and has no recovered
+formal callback ABI/owner/allocation. First unchanged natural actual C
+matches44/full.text48 all six with the existing CDK/default-G0 recipe,
+no variants.1024 actual-C cases compose the real wrapper/setter with a
+protected opaque code-address page. August strict44zero and actual SF2's
+unadmitted canonical provider stay unqualified/uncompiled/not absent.
+All455 old entire ELFs/all345 old rows remain unchanged; every real full48
+is retained, without native next4, padding, reference callback/provider,
+data, original formal/return ABI, owner, exclusive-span or allocation credit.
+All old unknown/private/full-allocation holds and SF3 scopes are preserved.
+The prior source snapshot added
 `ssGobjSetActivationDist`32 at retail800B49C0. Both original MAP32
 entries, complete32 identities and full64 preflights qualify seven
 inputs. Only genuine RAM LUI2/LW2 lower16@4/8 varies; every other bit
@@ -203,11 +219,11 @@ pickup note or private stash is not evidence of publication.
   Its SHA-256 is pinned in `config/bytematch.json`. Retail disc image:
   `D:\Claude\SF3\local\retail\Syphon Filter 3 (USA).bin`, pinned in
   `config/level_overlay_scope.json`. Neither binary is committed.
-- `config/shared_functions.json` has **345 exact C functions / 31,432 bytes**.
-  **344 / 31,380 bytes** lie in the main executable's ByteMatch code scope;
+- `config/shared_functions.json` has **346 exact C functions / 31,476 bytes**.
+  **345 / 31,424 bytes** lie in the main executable's ByteMatch code scope;
   one 52-byte shared function lies in an overlay.
 - The six standalone retail overlays have **164 exact C placements / 14,496
-  bytes**. Five FOG functions add288 bytes. The tracker has **513 exact physical placements / 46,164 bytes**
+  bytes**. Five FOG functions add288 bytes. The tracker has **514 exact physical placements / 46,208 bytes**
   overall. Its full code denominator is **1,255,808 bytes**; data scope is
   **20,664 target-only bytes**.
 - Six standalone overlay categories and four FOG level-overlay categories
