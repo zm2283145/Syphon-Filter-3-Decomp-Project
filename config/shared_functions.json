@@ -52,6 +52,32 @@
   },
   "functions": [
     {
+      "name": "iScriptEventRun",
+      "source_path": "src/recovered/script_event_run.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B6894",
+      "size": 588,
+      "target_sha256": "4661807fe61b7aa15b66a89cff2ba50c15c145aba3e95d40ebaf881e8c1ed00b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "ssLevelScript": "0x80122764",
+        "ssCurrentScript": "0x8012277C",
+        "ssData": "0x8012276C",
+        "ssThis": "0x80122770",
+        "PushScriptState": "0x800B5C5C",
+        "PopScriptState": "0x800B5CB4",
+        "iScriptEvent": "0x800B6838",
+        "evgobjCheck": "0x800B6754",
+        "evgenCheck": "0x800B67B8",
+        "ssBlockExecute": "0x800B6330"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iScriptEventRun: guessed name - counterpart of the SF2 prototype SYPHON.MAP iScriptEvent (540 bytes); the name iScriptEvent is already used in the repositories for the 92-byte helper at 0x800B6838. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "ssNpcTrackElevator",
       "source_path": "src/recovered/ss_npc_track_elevator.c",
       "source_project": "sf3_reconstruction",
