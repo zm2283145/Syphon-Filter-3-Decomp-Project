@@ -9,6 +9,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 from collections import defaultdict
@@ -129,8 +130,15 @@ def compile_worker(manifest):
     for item in manifest["functions"]:
         grouped[item["source_path"]].append(item)
     BUILD.mkdir(parents=True, exist_ok=True)
-    results = []
-    for source_path, items in grouped.items():
+    tool_fingerprint = None
+    if os.environ.get("SF_MATCH_CACHE"):
+        tools = Path(__file__).resolve().parent
+        tool_fingerprint = sha(b"".join(path.read_bytes() for path in (
+            tools / "match_shared.py", tools / "maspsx_adapter.py",
+            tools.parent / "config/matching_toolchain.json") if path.is_file()))
+
+    def build_one(source_path, items):
+        results = []
         items.sort(key=lambda item: int(item["address"], 16))
         base = int(items[0]["address"], 16)
         cursor = base
@@ -155,21 +163,49 @@ def compile_worker(manifest):
         run_checked(["cpp", "-P", "-DSF_PS1_MATCHING", "-nostdinc",
                      "-Itools/ps1_compat", "-Iinclude", source_path,
                      "-o", pp.relative_to(ROOT).as_posix()])
-        run_checked([f"local/toolchain/{compiler}/cc1",
-                     *manifest["compiler_flags"], *extra_flags, pp.relative_to(ROOT).as_posix(),
-                     "-o", asm.relative_to(ROOT).as_posix()])
-        script_content = linker_script(base, {item["name"] for item in items},
-                                       linker_symbols, asm.read_text())
-        with asm.open("rb") as input_file:
-            run_checked(["python3", "tools/maspsx_adapter.py",
-                         f"--aspsx-version={manifest['assembler_version']}",
-                         "--run-assembler", *assembler_flags,
-                         "-o", obj.relative_to(ROOT).as_posix()],
-                        stdin=input_file)
-        script.write_text(script_content, encoding="ascii")
-        run_checked(["mipsel-linux-gnu-ld", "-T", script.relative_to(ROOT).as_posix(),
-                     "-e", items[0]["name"], "-o", elf.relative_to(ROOT).as_posix(),
-                     obj.relative_to(ROOT).as_posix()])
+        cache = None
+        if tool_fingerprint is not None and pp.is_file():
+            # Opt-in compile cache (SF_MATCH_CACHE=1): keyed by the preprocessed
+            # source, every compiler/assembler/linker input and the tool bytes.
+            # The linked code is still checked against the fingerprints below.
+            cache = ROOT / "local/build/compile_cache" / sha(json.dumps([
+                pp.read_text(encoding="utf-8", errors="surrogateescape"), compiler,
+                manifest["compiler_flags"], extra_flags, assembler_flags,
+                manifest["assembler_version"], linker_symbols, base,
+                sorted(item["name"] for item in items), tool_fingerprint]).encode(
+                    "utf-8", "surrogateescape"))
+        suffixes = ("s", "o", "elf")
+        if cache is not None and all((cache / f"module.{x}").is_file() for x in suffixes):
+            for x in suffixes:
+                shutil.copyfile(cache / f"module.{x}", folder / f"module.{x}")
+            script.write_text(linker_script(base, {item["name"] for item in items},
+                                            linker_symbols, asm.read_text()),
+                              encoding="ascii")
+        else:
+            run_checked([f"local/toolchain/{compiler}/cc1",
+                         *manifest["compiler_flags"], *extra_flags, pp.relative_to(ROOT).as_posix(),
+                         "-o", asm.relative_to(ROOT).as_posix()])
+            script_content = linker_script(base, {item["name"] for item in items},
+                                           linker_symbols, asm.read_text())
+            with asm.open("rb") as input_file:
+                run_checked(["python3", "tools/maspsx_adapter.py",
+                             f"--aspsx-version={manifest['assembler_version']}",
+                             "--run-assembler", *assembler_flags,
+                             "-o", obj.relative_to(ROOT).as_posix()],
+                            stdin=input_file)
+            script.write_text(script_content, encoding="ascii")
+            run_checked(["mipsel-linux-gnu-ld", "-T", script.relative_to(ROOT).as_posix(),
+                         "-e", items[0]["name"], "-o", elf.relative_to(ROOT).as_posix(),
+                         obj.relative_to(ROOT).as_posix()])
+            if cache is not None:
+                tmp = cache.with_name(cache.name + f".tmp{os.getpid()}_{id(items)}")
+                tmp.mkdir(parents=True, exist_ok=True)
+                for x in suffixes:
+                    shutil.copyfile(folder / f"module.{x}", tmp / f"module.{x}")
+                try:
+                    tmp.rename(cache)
+                except OSError:
+                    shutil.rmtree(tmp, ignore_errors=True)
         linked = read_elf(elf)
         code_sections = [section for section in linked["sections"]
                          if section["name"] == ".text"]
@@ -192,6 +228,18 @@ def compile_worker(manifest):
                           compiled_sha256=sha(code), exact=exact)
             results.append(result)
             print(f"{name}: {len(code)} bytes, {'EXACT' if exact else 'NONMATCHING'}", flush=True)
+        return results
+
+    # Optional parallel rebuild (SF_MATCH_JOBS, default 1); result order is unchanged.
+    jobs = max(1, int(os.environ.get("SF_MATCH_JOBS", "1") or "1"))
+    groups = list(grouped.items())
+    if jobs > 1:
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=jobs) as pool:
+            chunks = list(pool.map(lambda group: build_one(*group), groups))
+    else:
+        chunks = [build_one(*group) for group in groups]
+    results = [result for chunk in chunks for result in chunk]
     report = dict(version=manifest["version"], matched_bytes=sum(r["bytes"] for r in results if r["exact"]),
                   functions=results)
     (BUILD / "build.json").write_text(json.dumps(report, indent=2) + "\n")

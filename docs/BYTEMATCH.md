@@ -86,6 +86,13 @@ The README badge uses `matched_code_percent`.
    python tools/verify_overlay_scope.py --extracted analysis/retail/extracted
    ```
 
+   Local rebuilds can opt in to speed: `SF_MATCH_JOBS=N` builds N source files of
+   `match_shared.py` at a time (keep it small on a shared machine), and
+   `SF_MATCH_CACHE=1` reuses compiled objects from `local/build/compile_cache`
+   keyed by the preprocessed source, every compiler/assembler/linker input and the
+   matcher tool bytes. Every function is still linked and compared with its
+   committed fingerprint. Both switches are forwarded into WSL; CI does not set them.
+
    For recovered FOG C, verify all 19 original containers and the actual
    main/INIT loading chain, then compile each unique module separately:
 
