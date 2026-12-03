@@ -52,6 +52,31 @@
   },
   "functions": [
     {
+      "name": "iFriendlyGobjEdgeProcess",
+      "source_path": "src/recovered/i_friendly_gobj_edge_process.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800C0874",
+      "size": 904,
+      "target_sha256": "09dfa5295b187c8621c2433373a639214188e6f4ac20e35b25c315aaf716186c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iFriendlyGobjPrepareEdges": "0x80051F50",
+        "FriendlyGobjGetReferenceY": "0x800AC2C4",
+        "iFriendlyLinkUpEdges": "0x800BCE20",
+        "iFriendlyGobjClassifyEdge": "0x800BD298",
+        "iFriendlyGobjHandleEdges0": "0x800BFCF4",
+        "iFriendlyGobjHandleEdges0Jump": "0x800BFE80",
+        "iFriendlyGobjHandleEdges4": "0x800BFEA0",
+        "iFriendlyGobjHandleEdges8": "0x800BFEC0",
+        "iFriendlyGobjHandleEdges8Up": "0x800BFEE0",
+        "iFriendlyGobjHandleEdges12": "0x800BFF00"
+      },
+      "rdata_address": "0x8010E22C",
+      "rdata_sha256": "336146b70873f23f2d451596f8dfd5692bba1d5eff6fcff7b5d8357bad8de1b2",
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iFriendlyGobjEdgeProcess: name from the SF2 prototype SYPHON.MAP (SF2 0x800B7E08, 912 bytes, same callees: FriendlyGobjGetReferenceY, iFriendlyLinkUpEdges, iFriendlyGobjClassifyEdge, iFriendlyGobjHandleEdges*); mode switch uses the jump table at 0x8010E22C (first 80 bytes). iFriendlyGobjPrepareEdges (0x80051F50) is a guessed name. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "ssModelOp",
       "source_path": "src/recovered/script_model_op.c",
       "source_project": "sf3_reconstruction",
