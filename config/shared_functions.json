@@ -37395,6 +37395,23 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_weapon_remove.c (SF2 agent source) with SF3 offsets/constants (204->228); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "WeaponTransferAmmo",
+      "address": "0x80065670",
+      "size": 144,
+      "source_path": "src/recovered/weapon_transfer_ammo.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "WeaponAdd": "0x800654E4",
+        "WeaponSelect": "0x8006606C",
+        "WeaponRemove": "0x800655A8"
+      },
+      "target_sha256": "8b0ac850273e5b783ed3be864d67a605b992ce39433f472913be62647062fb2a",
+      "sf2_prototype_address": "0x80060AFC",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name by position from SF2 disc4 SYPHON.MAP."
+    },
+    {
       "name": "WeaponHasMaxAmmo",
       "address": "0x80065700",
       "size": 148,
@@ -37455,6 +37472,22 @@
       "sf2_prototype_address": "0x8006107C",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_weapon_set_previous_next_ids.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "WeaponReload",
+      "address": "0x80066738",
+      "size": 164,
+      "source_path": "src/recovered/weapon_reload.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gWeaponSpriteInfo": "0x80132B78",
+        "InterfaceWeaponDisplayUpdate": "0x8005E538"
+      },
+      "target_sha256": "0d5499cf28ced46db800e0f794ba8712074689736f4d2f0162387cf7e0691b0e",
+      "sf2_prototype_address": "0x80061C24",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name by position from SF2 disc4 SYPHON.MAP."
     },
     {
       "name": "WeaponPlayReloadSndCASAnimCB",
