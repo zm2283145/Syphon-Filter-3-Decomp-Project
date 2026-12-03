@@ -33116,6 +33116,38 @@
       "source_provenance": "Decompiled from SF3 retail; name by position from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "GameSysEOL",
+      "address": "0x8002D3F4",
+      "size": 468,
+      "source_path": "src/recovered/game_sys_eol.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDeviceControllerVibrate": "0x80022BCC",
+        "TextInitialize": "0x800A8564",
+        "gSysInfo": "0x8012E2C4",
+        "gPlayerInfo": "0x8012D79C",
+        "gPlayerHitpoints": "0x801223E8",
+        "gPlayerArmor": "0x801223C0",
+        "SaveEOL": "0x800AFB6C",
+        "GameSysLevelStop": "0x8002D364",
+        "SysSaveScreen": "0x8002C764",
+        "sf3_hog_store_cd_footer": "0x80121B78",
+        "gMultiPlayerFlag": "0x80122374",
+        "gLevelStageTable": "0x8012D6DC",
+        "gLevelStageIndex": "0x80121B70",
+        "gLevelStage": "0x80121B72",
+        "gLevelStageRestart": "0x80121B74",
+        "SysHalt": "0x8002C888",
+        "gCheatInfo": "0x801223F4",
+        "gEOLMultiPlayerDone": "0x80121B7B"
+      },
+      "target_sha256": "bb82994bece574519d1514ebcdc65df6b8f09e88d4795adc1e0c84a73daed68c",
+      "sf2_prototype_address": "0x8002C604",
+      "source_project": "sf3",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_game_sys_eol.c (SF2 data agent source), adapted: SF3 level limit 18 and the CD single-player stage-record branch (SF3-only globals have guessed names); name from SF2 disc4 SYPHON.MAP (positional)."
+    },
+    {
       "name": "PhysicsGobjDampenRotation",
       "source_path": "src/recovered/physics_dampen_rotation.c",
       "source_project": "sf2",
@@ -34147,6 +34179,22 @@
       "sf3_october_address": "0x8003779C",
       "sf3_demo_ntsc_address": "0x80037DC4",
       "sf3_demo_pal_s_address": "0x80037158"
+    },
+    {
+      "name": "iGameCameraHandleFixedCam",
+      "address": "0x80037770",
+      "size": 264,
+      "source_path": "src/recovered/i_game_camera_handle_fixed_cam.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iGameCameraAddFixedCam": "0x80037878",
+        "iGameCameraRemoveFixedCam": "0x80037984"
+      },
+      "target_sha256": "7b08b153a9f639a6d1e126fb3cf6e9026f4f73a6b14f43342caad37b69e8fd6c",
+      "sf2_prototype_address": "0x80036854",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP (positional between iGameCameraFindFixedCamListEntry and iGameCameraAddFixedCam, same size)."
     },
     {
       "name": "iGameCameraAddFixedCam",
