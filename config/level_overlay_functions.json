@@ -160,6 +160,128 @@
         }
       },
       "source_provenance": "Own authored bounded label, not original name/type/layout/prototype/return/ABI/runtime guarantee. BEFORE C actualimage/all19FOG/mainINITbase/module/code pins; root148, localcallee1828 and pointer-reference236 wholeunique/closedCFG/allinstructionsreachable; genuine A3 entry materializations568/56C andD04/D08 before same80079AEC JAL;1526recursiveJSON zero priorC/nonmatch conflicts. SignedLH inputguestaddress24+14 must equal18; unsigned modulo32 gateword8012D880 minus16 must be<2, so only16/17. Onlythen canonicalactorword8012D79C ->guestaddress12 -> fourword16-byte localcopy using existing SfOffset4 view; genuine JAL124/delay128 to same-module1828 with originalA0/local16/A2=1. Minimuminput28natural4/state16natural2/actor16natural4/copied16natural4 views, no new nullguards/owner/capacity/type guarantee. No rootglobalwrites/data allocation, no localcallee1828/neighbor236/copy/tail/header/data credit. FIRSTordinaryprivate CDK/default-G0/noGP whole148 exact0.934974946s; unchangedpublic/no variants/newtypes/qualifiers/barriers/newflags/compilerforcing. General binder now explicitly validates same-module code identity/fileoffset/runtimeaddress/wholehash and true JAL separately from main-native callees; no profile/alignment change or held-installer retry."
+    },
+    {
+      "name": "SF3FOG_Arena1ResetState",
+      "module": "ARENA1.OVL",
+      "source_path": "src/recovered/fog_arena1_reset_state.c",
+      "source_project": "sf3_reconstruction_from_actual_retail_level_overlay",
+      "file_offset": 48,
+      "size": 60,
+      "sector_sha256": "806beea75ab8515bc37b2e216cf98462ec490ae092c71cac29a807bbc08bc505",
+      "target_sha256": "814add06ac4e7e64eab42a3f6ee171913916514ca3812c82c135496eb0c106d5",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "sf3_fog_arena1_word_1188": "0x80151AD8",
+        "sf3_fog_arena1_word_118C": "0x80151ADC",
+        "sf3_fog_arena1_word_1190": "0x80151AE0",
+        "SysSoundSetExciteConstant": "0x800910B0"
+      },
+      "symbol_sites": {
+        "sf3_fog_arena1_word_1188": [
+          12,
+          16
+        ],
+        "sf3_fog_arena1_word_118C": [
+          20,
+          24
+        ],
+        "sf3_fog_arena1_word_1190": [
+          28,
+          32
+        ],
+        "SysSoundSetExciteConstant": [
+          36
+        ]
+      },
+      "minimum_write_bytes": {
+        "sf3_fog_arena1_word_1188": 4,
+        "sf3_fog_arena1_word_118C": 4,
+        "sf3_fog_arena1_word_1190": 4
+      },
+      "minimum_read_bytes": {},
+      "function_references": {
+        "SysSoundSetExciteConstant": {
+          "address": "0x800910B0",
+          "size": 12,
+          "sha256": "f9a1e1f7d11681b45700f61107e2c4818df8db6eec5dbfc418233f92bae47e40"
+        }
+      },
+      "source_provenance": "Authored label (guess) for the first ARENA1.OVL routine (FOG2 multiplayer arena module, 20 identical placements). Clears two module words, sets a third to -1 and calls existing SysSoundSetExciteConstant(100). No original name/ABI claimed."
+    },
+    {
+      "module": "ARENA1.OVL",
+      "source_project": "sf3_reconstruction_from_actual_retail_level_overlay",
+      "sector_sha256": "806beea75ab8515bc37b2e216cf98462ec490ae092c71cac29a807bbc08bc505",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "name": "SF3FOG_Arena1SetupObject_518",
+      "source_path": "src/recovered/fog_arena1_setup_object_518.c",
+      "file_offset": 1304,
+      "size": 116,
+      "target_sha256": "1f9f1498772716fc7eaea495e3165ac83c79ce3a8f96db21b752a0ca655cf9df",
+      "linker_symbols": {
+        "sf3_fog_arena1_native_call_160E8": "0x800160E8"
+      },
+      "symbol_sites": {
+        "sf3_fog_arena1_native_call_160E8": [
+          92
+        ]
+      },
+      "minimum_write_bytes": {},
+      "minimum_read_bytes": {},
+      "function_references": {
+        "sf3_fog_arena1_native_call_160E8": {
+          "address": "0x800160E8",
+          "size": 40,
+          "sha256": "dc770441fdf75adc079dc43144254317bd7a1fbbe6ed6670dc685ebdd9f9d9bd"
+        }
+      },
+      "source_provenance": "Authored label (guess). Sets halfwords 6/8/14 of the record at object+0x18 to 600/150/0, ORs 0x10000 into the word at object+0x14, then calls native 0x800160E8 with the first word of the object+0x20 record's slot 0xF8 and object+8. Reference extent is to the callee's first JR RA; no original name or ABI claimed."
+    },
+    {
+      "module": "ARENA1.OVL",
+      "source_project": "sf3_reconstruction_from_actual_retail_level_overlay",
+      "sector_sha256": "806beea75ab8515bc37b2e216cf98462ec490ae092c71cac29a807bbc08bc505",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "name": "SF3FOG_Arena1ResetObject_58C",
+      "source_path": "src/recovered/fog_arena1_reset_object_58c.c",
+      "file_offset": 1420,
+      "size": 140,
+      "target_sha256": "bedf0afc70a5a47fdc72d83ba0cd1f1c602cb642d0e67a9157bb11cd5b4d2718",
+      "linker_symbols": {
+        "sf3_fog_arena1_actor_slot": "0x8012D79C",
+        "sf3_fog_arena1_second_actor_slot": "0x8012DD30",
+        "sf3_fog_arena1_native_call_920DC": "0x800920DC"
+      },
+      "symbol_sites": {
+        "sf3_fog_arena1_actor_slot": [
+          60,
+          64
+        ],
+        "sf3_fog_arena1_second_actor_slot": [
+          80,
+          84
+        ],
+        "sf3_fog_arena1_native_call_920DC": [
+          52
+        ]
+      },
+      "minimum_write_bytes": {},
+      "minimum_read_bytes": {
+        "sf3_fog_arena1_actor_slot": 4,
+        "sf3_fog_arena1_second_actor_slot": 4
+      },
+      "function_references": {
+        "sf3_fog_arena1_native_call_920DC": {
+          "address": "0x800920DC",
+          "size": 40,
+          "sha256": "4a959e231b03969e98633a003e675a6dba6e48d4a8370bf58c2485eed005e8d1"
+        }
+      },
+      "source_provenance": "Authored label (guess). For a non-null object, calls native 0x800920DC(object, 1) when its +12 view has a nonzero word at +0x160, and when the object is either canonical actor slot (0x8012D79C / 0x8012DD30) sets three words at +0x568..0x570 of its +0x20 record to -1. No original name or ABI claimed."
     }
   ]
 }

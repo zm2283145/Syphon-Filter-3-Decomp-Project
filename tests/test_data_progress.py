@@ -25,6 +25,10 @@ class DataProgressTests(unittest.TestCase):
         start, end = data_progress.sdk_range()
         self.assertEqual((start, end), (0x800F2980, 0x8010B510))
         self.assertEqual(data_progress.main_code_categories(start - 4), ["main_code"])
+        rows = data_progress.main_code_exclusions()
+        self.assertEqual([(hex(a), hex(b)) for a, b, _ in rows], [("0x800c6168", "0x800f2980")])
+        self.assertEqual(data_progress.main_code_total(0x80010000, 0x8010B510),
+                         1029392 - 182296)
         self.assertEqual(data_progress.main_code_categories(start),
                          ["main_code", "sdk_library"])
 

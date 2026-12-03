@@ -32,13 +32,24 @@ def scope():
     return data
 
 
+SOURCES = ROOT / "src/scripts"
+
+
+def script_source(name):
+    """Disassembled source of a .SS file (src/scripts/<LEVEL>.ss), if tracked."""
+    return SOURCES / (Path(name).stem + ".ss")
+
+
 def script_units():
     units = []
     for row in scope()["scripts"]:
+        source = script_source(row["name"])
+        recovered = source.exists()
         units.append({"name": f"level_script/{row['name']}", "file": row["name"],
                       "offset": 0, "size": row["size"], "kind": "data",
-                      "categories": ["level_script"], "recovered": False,
-                      "source_path": "src/unrecovered/README.md",
+                      "categories": ["level_script"], "recovered": recovered,
+                      "source_path": (source.relative_to(ROOT).as_posix() if recovered
+                                      else "src/unrecovered/README.md"),
                       "symbol": "Script_" + row["name"].replace(".", "_"),
                       "target_sha256": row["sha256"]})
     return units

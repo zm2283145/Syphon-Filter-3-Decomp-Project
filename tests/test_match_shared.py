@@ -7,7 +7,25 @@ from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from match_shared import compile_worker, linker_script
+from match_shared import compile_worker, linker_script, rdata_address
+
+
+class JumpTableTests(unittest.TestCase):
+    def test_rdata_is_placed_at_its_retail_address_only_when_configured(self):
+        self.assertNotIn(".rdata", linker_script(0x8003713C, {"f"}, {}))
+        script = linker_script(0x8003713C, {"f"}, {}, rdata_address=0x8010C174)
+        self.assertIn(".rdata 0x8010C174 : SUBALIGN(4) { *(.rdata) *(.rodata) }", script)
+        for bad in (0x8010C176, 0x7FFFFFFC, 0x80200000):
+            with self.assertRaises(ValueError):
+                linker_script(0x8003713C, {"f"}, {}, rdata_address=bad)
+
+    def test_rdata_address_requires_a_table_fingerprint(self):
+        row = {"name": "f", "rdata_address": "0x8010C174"}
+        with self.assertRaises(ValueError):
+            rdata_address(row)
+        row["rdata_sha256"] = "0" * 64
+        self.assertEqual(rdata_address(row), 0x8010C174)
+        self.assertIsNone(rdata_address({"name": "g"}))
 
 
 class LinkerSymbolsTests(unittest.TestCase):

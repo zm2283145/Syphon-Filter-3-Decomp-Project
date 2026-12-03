@@ -13,9 +13,13 @@ from pathlib import Path
 
 from bootstrap_matching import ROOT, bootstrap
 from bytematch import CONFIG_PATH, prepare, scope, sha256, verify_target
+from data_progress import main_code_exclusions, main_code_total, main_unit_keys
+import match_sdk
+from match_sdk import MANIFEST as SDK_MANIFEST
 from data_progress import (extra_data_units, main_code_categories, sdk_range,
                            verify_main_data)
 from level_scripts import load_local as load_level_scripts
+from level_script_asm import assemble as assemble_level_script
 from elf32 import function_bytes, write_data_elf, write_text_elf
 from match_data import BUILD as DATA_BUILD, object_bytes
 from match_shared import BUILD, MANIFEST
@@ -56,6 +60,7 @@ OVERLAY_BUILDS = {"shared_functions": BUILD,
                   "overlay_ovla_menu2": ROOT / "local/build/ovla_menu2",
                   "overlay_ovla_title": ROOT / "local/build/ovla_title"}
 OVLB_BUILD = ROOT / "local/build/overlay_ovlb"
+OVERLAY_DATA_BUILD = ROOT / "local/build/overlay_data"
 
 
 def overlay_build_root(item):
@@ -81,8 +86,10 @@ def overlay_build_root(item):
 def core_matches(config):
     start, end, _ = scope(config)
     manifest = json.loads(MANIFEST.read_text())
+    sdk = [dict(item, source_path="config/sdk_functions.json", sdk=True)
+           for item in json.loads(SDK_MANIFEST.read_text())["functions"]]
     matches = sorted(
-        (item for item in manifest["functions"]
+        (item for item in manifest["functions"] + sdk
          if start <= int(item["address"], 16) < end),
         key=lambda item: int(item["address"], 16),
     )
@@ -97,23 +104,40 @@ def core_matches(config):
 
 def summary(config, report):
     start, end, _ = scope(config)
+    main_total = main_code_total(start, end)
     matches = core_matches(config)
-    expected = {f"core/{item['name']}": item for item in matches}
+    keys = main_unit_keys()
+    expected = {f"core/{keys[(item['name'], int(item['address'], 16))]}": item
+                for item in matches}
     overlay = expected_overlay_units()
     overlay_by_name = {item["name"]: item for item in overlay}
     overlay_code = sum(item["size"] for item in overlay if item["kind"] == "code")
     overlay_data = sum(item["size"] for item in overlay if item["kind"] == "data")
-    overlay_matched = sum(item["size"] for item in overlay if item["recovered"])
+    overlay_matched = sum(item["size"] for item in overlay
+                          if item["recovered"] and item["kind"] == "code")
+    overlay_data_matched = sum(item["size"] for item in overlay
+                               if item["recovered"] and item["kind"] == "data")
     build = json.loads((BUILD / "build.json").read_text())
-    compiled = {item["name"]: item for item in build["functions"]}
+    compiled = {(item["name"], int(item["address"], 16)): item for item in build["functions"]}
     for item in matches:
-        result = compiled[item["name"]]
+        if item.get("sdk"):  # linked from the PsyQ objects and checked in generate()
+            continue
+        result = compiled[(item["name"], int(item["address"], 16))]
         if (not result["exact"] or result["bytes"] != item["size"]
                 or result["compiled_sha256"] != item["target_sha256"]):
             raise ValueError(f"Invalid compiled match: {item['name']}")
     overlay_builds = {}
+    overlay_data_build = None
     for item in overlay:
         if not item["recovered"] or item["manifest"] == "shared_functions":
+            continue
+        if item["manifest"] == "overlay_data":
+            if overlay_data_build is None:
+                overlay_data_build = {row["name"]: row for row in json.loads(
+                    (OVERLAY_DATA_BUILD / "build.json").read_text())["objects"]}
+            result = overlay_data_build.get(item["object"])
+            if not result or not result["exact"] or result["size"] != item["size"]:
+                raise ValueError(f"Invalid compiled overlay data: {item['name']}")
             continue
         build_root = overlay_build_root(item)
         if build_root not in overlay_builds:
@@ -132,19 +156,19 @@ def summary(config, report):
         data_build = {row["name"]: row for row in json.loads(
             (DATA_BUILD / "build.json").read_text())["objects"]}
     for item in main_data:
-        if item["recovered"]:
+        if item["recovered"] and "file" not in item:  # level scripts are assembled in generate()
             result = data_build[item["symbol"]]
             if (not result["exact"] or result["bytes"] != item["size"]
                     or result["compiled_sha256"] != item["target_sha256"]):
                 raise ValueError(f"Invalid compiled data match: {item['name']}")
     matched_bytes = sum(item["size"] for item in matches)
     measures = report["measures"]
-    if (int(measures["total_code"]) != end - start + overlay_code
+    if (int(measures["total_code"]) != main_total + overlay_code
             or int(measures["matched_code"]) != matched_bytes + overlay_matched
             or int(measures.get("total_data", 0)) != overlay_data + main_data_total
-            or int(measures.get("matched_data", 0)) != main_data_matched
+            or int(measures.get("matched_data", 0)) != main_data_matched + overlay_data_matched
             or measures["matched_functions"] != len(matches) + sum(
-                item["recovered"] for item in overlay)):
+                item["recovered"] and item["kind"] == "code" for item in overlay)):
         raise ValueError("Objdiff totals differ from the rebuilt code/data matches")
     observed = set()
     unknown_bytes = 0
@@ -196,14 +220,15 @@ def summary(config, report):
                 raise ValueError(f"Invalid overlay report unit: {name}")
             if item["recovered"]:
                 if (unit["metadata"].get("source_path") != item["source_path"]
-                        or unit["functions"][0]["name"] != item["function"]):
+                        or (item["kind"] == "code"
+                            and unit["functions"][0]["name"] != item["function"])):
                     raise ValueError(f"Invalid credited overlay function: {name}")
             elif unit["metadata"].get("source_path") != "src/unrecovered/README.md":
                 raise ValueError(f"Invalid target-only overlay unit: {name}")
             overlay_observed.add(name)
         else:
             raise ValueError(f"Unexpected report unit: {name}")
-    if (observed != set(expected) or unknown_bytes + matched_bytes != end - start
+    if (observed != set(expected) or unknown_bytes + matched_bytes != main_total
             or overlay_observed != set(overlay_by_name)
             or data_observed != set(main_data_by_name)):
         raise ValueError("Objdiff units do not cover the complete code/data scope")
@@ -214,7 +239,7 @@ def summary(config, report):
     sdk_start, sdk_end = sdk_range()
     sdk_matched = sum(item["size"] for item in matches
                       if sdk_start <= int(item["address"], 16) < sdk_end)
-    targets = category_totals(overlay, end - start, matched_bytes, main_data,
+    targets = category_totals(overlay, main_total, matched_bytes, main_data,
                               (sdk_end - sdk_start, sdk_matched))
     for category in categories:
         code_bytes, exact_bytes, data_bytes, data_matched = targets[category["id"]]
@@ -224,14 +249,16 @@ def summary(config, report):
                 or int(values.get("total_data", 0)) != data_bytes
                 or int(values.get("matched_data", 0)) != data_matched):
             raise ValueError(f"Incorrect ByteMatch category: {category['id']}")
-    return {"version": config["version"], "code_bytes": end - start + overlay_code,
+    return {"version": config["version"], "code_bytes": main_total + overlay_code,
             "matched_bytes": matched_bytes + overlay_matched,
-            "main_code_bytes": end - start, "main_matched_bytes": matched_bytes,
+            "main_code_bytes": main_total, "main_matched_bytes": matched_bytes,
             "overlay_code_bytes": overlay_code, "overlay_matched_bytes": overlay_matched,
             "overlay_data_bytes": overlay_data,
+            "overlay_data_matched_bytes": overlay_data_matched,
             "data_bytes": main_data_total, "data_matched_bytes": main_data_matched,
             "sdk_code_bytes": sdk_end - sdk_start, "sdk_matched_bytes": sdk_matched,
-            "matched_functions": len(matches) + sum(item["recovered"] for item in overlay),
+            "matched_functions": len(matches) + sum(item["recovered"] and item["kind"] == "code"
+                                                    for item in overlay),
             "provisional_functions": measures["total_functions"],
             "unit_count": len(report["units"])}
 
@@ -244,6 +271,7 @@ def generate(config, target):
     load = struct.unpack_from("<I", raw, 0x18)[0]
     code = raw[2048 + start - load:2048 + end - load]
     matches = core_matches(config)
+    sdk_linked = match_sdk.link_all(target)
     call_targets = set()
     for offset in range(0, len(code), 4):
         word = struct.unpack_from("<I", code, offset)[0]
@@ -257,9 +285,16 @@ def generate(config, target):
     cursor = start
 
     sdk_start, _ = sdk_range()
+    exclusions = main_code_exclusions()
 
     def gap(stop):
         nonlocal cursor
+        for low, high, _ in exclusions:
+            if cursor <= low < stop:
+                gap(low)
+                if high > stop:
+                    raise ValueError("Recovered function inside a main-code exclusion")
+                cursor = high
         if cursor < sdk_start < stop:
             gap(sdk_start)
         if stop == cursor:
@@ -279,21 +314,26 @@ def generate(config, target):
                                    "complete": False}})
         cursor = stop
 
+    keys = main_unit_keys()
     for item in matches:
         address = int(item["address"], 16)
+        key = keys[(item["name"], address)]
         gap(address)
         size = item["size"]
         target_bytes = code[address - start:address + size - start]
-        compiled = function_bytes(BUILD / Path(item["source_path"]).stem / "module.elf",
-                                  item["name"])
+        if item.get("sdk"):
+            compiled = sdk_linked[item["name"]]
+        else:
+            compiled = function_bytes(BUILD / Path(item["source_path"]).stem / "module.elf",
+                                      item["name"])
         if (sha256(target_bytes) != item["target_sha256"]
                 or compiled != target_bytes):
             raise ValueError(f"Retail mismatch: {item['name']}")
-        target_name = f"target_{item['name']}.elf"
-        base_name = f"base_{item['name']}.elf"
+        target_name = f"target_{key}.elf"
+        base_name = f"base_{key}.elf"
         write_text_elf(OUTPUT / target_name, target_bytes, address, function=item["name"])
         write_text_elf(OUTPUT / base_name, compiled, address, function=item["name"])
-        units.append({"name": f"core/{item['name']}", "target_path": target_name,
+        units.append({"name": f"core/{key}", "target_path": target_name,
                       "base_path": base_name,
                       "metadata": {"source_path": item["source_path"],
                                    "progress_categories": main_code_categories(address),
@@ -315,7 +355,11 @@ def generate(config, target):
                "metadata": {"source_path": item["source_path"],
                             "progress_categories": item["categories"], "complete": False}}
         if item["recovered"]:
-            compiled = object_bytes(item["symbol"])
+            if "file" in item:
+                compiled = assemble_level_script(
+                    (ROOT / item["source_path"]).read_text(encoding="latin-1"))
+            else:
+                compiled = object_bytes(item["symbol"])
             if compiled != payload or sha256(payload) != item["target_sha256"]:
                 raise ValueError(f"Retail data mismatch: {item['name']}")
             base_name = f"base_{slug}.elf"
@@ -337,7 +381,13 @@ def generate(config, target):
                            functions=item["symbols"])
         row = {"name": item["name"], "target_path": target_name,
                "metadata": metadata}
-        if item["recovered"]:
+        if item["recovered"] and item["kind"] == "data":
+            compiled = (OVERLAY_DATA_BUILD / f"{item['object']}.bin").read_bytes()
+            if compiled != payload or sha256(payload) != item["target_sha256"]:
+                raise ValueError(f"Retail overlay data mismatch: {item['name']}")
+            write_data_elf(OUTPUT / base_name, compiled)
+            row["base_path"] = base_name
+        elif item["recovered"]:
             build_root = overlay_build_root(item)
             compiled = function_bytes(build_root / Path(item["source_path"]).stem / "module.elf",
                                       item["function"])

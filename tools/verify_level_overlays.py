@@ -63,8 +63,8 @@ def verify(image, out=None):
     disc = Disc(image)
     inventory = {row["path"]: row for row in disc.inventory()}
     modules = {module["name"]: module for module in scope["modules"]}
-    check(len(modules), 4, "unique module count")
-    check(len(scope["placements"]), 19, "FOG placement count")
+    check(len(modules), 5, "unique module count")
+    check(len(scope["placements"]), 39, "FOG and FOG2 placement count")
     seen = set()
     for placement in scope["placements"]:
         path = placement["fog_path"]

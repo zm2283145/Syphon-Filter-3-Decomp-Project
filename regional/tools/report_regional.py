@@ -1,13 +1,16 @@
 """Generate / verify per-build ByteMatch reports for the SF3 regional retail builds.
 
-  --generate --analysis-root D:/.../analysis [--version V]   local, needs the EXEs and
-      compiled ELFs under local/build/regional (from match_regional.py)
+  --generate --analysis-root D:/.../analysis [--version V]   local, needs the game files and
+      compiled ELFs under local/build/regional (match_regional*.py)
   --verify [--version V]                                    CI, ROM-free
 
-Each version reports one category, main_code: the whole main-executable code
-range of that build (see regional/versions.json). Unrecovered code stays in the
-denominator as target-only units; only routines in regional/functions/<V>.json
-(rebuilt from tracked C by match_regional.py) count as matched.
+Categories per version: main_code (whole main-executable code range, see
+regional/versions.json), overlay_code (standalone BIN/*.OVL and unique FOG level
+overlay code ranges mapped from the US scopes, regional/overlay_scopes.json),
+level_overlay_code, and one overlay_<name> category per file. Unrecovered code
+stays in the denominator as target-only units; only routines in
+regional/functions/<V>.json and regional/overlays/<V>.json (rebuilt from tracked
+C) count as matched. Overlay coordinates are file offsets, as in the US report.
 """
 import argparse
 import hashlib
@@ -17,6 +20,7 @@ import shutil
 import struct
 import subprocess
 import sys
+from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -27,8 +31,8 @@ from elf32 import function_bytes, write_text_elf  # noqa: E402
 REGIONAL = ROOT / "regional"
 VERSIONS = REGIONAL / "versions.json"
 PROGRESS = REGIONAL / "progress"
+SCOPES = REGIONAL / "overlay_scopes.json"
 BUILD = ROOT / "local/build/regional"
-CATEGORIES = [{"id": "main_code", "name": "Main executable code"}]
 UNRECOVERED = "src/unrecovered/README.md"
 
 
@@ -39,8 +43,13 @@ def sha(data):
 def digest(version):
     """Binds a report to the regional inputs that define it (not to unrelated US work)."""
     h = hashlib.sha256()
-    for path in (VERSIONS, REGIONAL / "functions" / f"{version}.json",
-                 REGIONAL / "tools/match_regional.py", REGIONAL / "tools/report_regional.py"):
+    paths = [VERSIONS, REGIONAL / "functions" / f"{version}.json",
+             REGIONAL / "tools/match_regional.py", REGIONAL / "tools/report_regional.py"]
+    for extra in (REGIONAL / "sources.json", SCOPES, REGIONAL / "overlays" / f"{version}.json",
+                  REGIONAL / "tools/match_regional_overlays.py", REGIONAL / "tools/overlay_scopes.py"):
+        if extra.exists():
+            paths.append(extra)
+    for path in paths:
         h.update(path.relative_to(ROOT).as_posix().encode() + b"\0"
                  + bytes.fromhex(sha(path.read_bytes().replace(b"\r\n", b"\n"))))
     return h.hexdigest()
@@ -55,39 +64,115 @@ def ledger_for(version):
     return json.loads((REGIONAL / "functions" / f"{version['version']}.json").read_text())
 
 
+def overlay_ledger(version):
+    path = REGIONAL / "overlays" / f"{version['version']}.json"
+    return json.loads(path.read_text()) if path.exists() else {"functions": []}
+
+
+def overlay_scope(version):
+    if not SCOPES.exists():
+        return []
+    return json.loads(SCOPES.read_text())["versions"].get(version["version"], [])
+
+
+def file_categories(row):
+    cats = ["overlay_code"]
+    if row["file"].startswith("LEVEL/"):
+        cats.append("level_overlay_code")
+    return cats + [row["category"]]
+
+
+def category_definitions(scopes):
+    cats = [{"id": "main_code", "name": "Main executable code"}]
+    if scopes:
+        cats.append({"id": "overlay_code", "name": "Overlay code"})
+        if any(s["file"].startswith("LEVEL/") for s in scopes):
+            cats.append({"id": "level_overlay_code", "name": "FOG level overlay code"})
+        cats += [{"id": s["category"], "name": Path(s["file"]).name} for s in scopes]
+    return cats
+
+
+def overlay_rows_in_scope(version):
+    """Credited overlay rows: verified rows lying wholly inside a mapped code scope."""
+    scopes = {s["file"]: s for s in overlay_scope(version)}
+    rows = []
+    for row in overlay_ledger(version)["functions"]:
+        s = scopes.get(row["file"])
+        off = int(row["file_offset"], 16)
+        if s and int(s["code_start"], 16) <= off and off + row["size"] <= int(s["code_end"], 16):
+            rows.append(row)
+    return rows
+
+
+def unit_name(file, name):
+    return f"{Path(file).name}:{name}"
+
+
 def summary(version, report, ledger):
     start = int(version["code_start"], 16)
     end = int(version["code_end_exclusive"], 16)
+    scopes = overlay_scope(version)
+    orows = overlay_rows_in_scope(version)
+    ovl_total = sum(int(s["code_end"], 16) - int(s["code_start"], 16) for s in scopes)
+    ovl_matched = sum(r["size"] for r in orows)
     matched = {f"core/{row['name']}": row for row in ledger["functions"]}
+    omatched = {unit_name(r["file"], r["name"]): r for r in orows}
+    scope_by_file = {s["file"]: s for s in scopes}
     m = report["measures"]
-    if (int(m["total_code"]) != end - start
-            or int(m.get("matched_code", 0)) != ledger["verified_bytes"]
-            or m.get("matched_functions", 0) != ledger["verified_functions"]
+    if (int(m["total_code"]) != end - start + ovl_total
+            or int(m.get("matched_code", 0)) != ledger["verified_bytes"] + ovl_matched
+            or m.get("matched_functions", 0) != ledger["verified_functions"] + len(orows)
             or int(m.get("total_data", 0)) != 0):
-        raise ValueError(f"{version['version']}: report totals differ from the regional ledger/scope")
-    seen, unknown = set(), 0
+        raise ValueError(f"{version['version']}: report totals differ from the regional ledgers/scope")
+    seen, oseen, unknown = set(), set(), 0
+    ounknown = defaultdict(int)
     for unit in report["units"]:
         name, meta = unit["name"], unit.get("metadata", {})
-        if meta.get("progress_categories") != ["main_code"]:
-            raise ValueError(f"Bad category: {name}")
-        if name in matched:
-            row = matched[name]
-            if (name in seen or int(unit["measures"]["total_code"]) != row["size"]
+        if name.startswith("core/"):
+            if meta.get("progress_categories") != ["main_code"]:
+                raise ValueError(f"Bad category: {name}")
+            if name in matched:
+                row = matched[name]
+                if (name in seen or int(unit["measures"]["total_code"]) != row["size"]
+                        or int(unit["measures"].get("matched_code", 0)) != row["size"]
+                        or meta.get("source_path") != row["source_path"]
+                        or [f["name"] for f in unit["functions"]] != [row["name"]]):
+                    raise ValueError(f"Invalid matched unit: {name}")
+                seen.add(name)
+            elif name.startswith("core/unrecovered_"):
+                if (meta.get("source_path") != UNRECOVERED
+                        or unit["measures"].get("matched_code") not in (None, "0")):
+                    raise ValueError(f"Invalid target-only unit: {name}")
+                unknown += int(unit["measures"]["total_code"])
+            else:
+                raise ValueError(f"Unexpected unit: {name}")
+            continue
+        file = next((f for f in scope_by_file if name.startswith(Path(f).name + ":")), None)
+        if file is None or meta.get("progress_categories") != file_categories(scope_by_file[file]):
+            raise ValueError(f"Unexpected or miscategorised unit: {name}")
+        if name in omatched:
+            row = omatched[name]
+            if (name in oseen or int(unit["measures"]["total_code"]) != row["size"]
                     or int(unit["measures"].get("matched_code", 0)) != row["size"]
-                    or meta.get("source_path") != row["source_path"]
-                    or [f["name"] for f in unit["functions"]] != [row["name"]]):
-                raise ValueError(f"Invalid matched unit: {name}")
-            seen.add(name)
-        elif name.startswith("core/unrecovered_"):
+                    or meta.get("source_path") != row["source_path"]):
+                raise ValueError(f"Invalid matched overlay unit: {name}")
+            oseen.add(name)
+        elif ":unrecovered_" in name:
             if (meta.get("source_path") != UNRECOVERED
                     or unit["measures"].get("matched_code") not in (None, "0")):
-                raise ValueError(f"Invalid target-only unit: {name}")
-            unknown += int(unit["measures"]["total_code"])
+                raise ValueError(f"Invalid target-only overlay unit: {name}")
+            ounknown[file] += int(unit["measures"]["total_code"])
         else:
-            raise ValueError(f"Unexpected unit: {name}")
+            raise ValueError(f"Unexpected overlay unit: {name}")
     if seen != set(matched) or unknown + ledger["verified_bytes"] != end - start:
-        raise ValueError(f"{version['version']}: units do not cover the code scope exactly")
-    if [c.get("id") for c in report.get("categories", [])] != ["main_code"]:
+        raise ValueError(f"{version['version']}: units do not cover the main code scope exactly")
+    if oseen != set(omatched):
+        raise ValueError(f"{version['version']}: overlay matches missing from the report")
+    for file, s in scope_by_file.items():
+        credited = sum(r["size"] for r in orows if r["file"] == file)
+        if ounknown[file] + credited != int(s["code_end"], 16) - int(s["code_start"], 16):
+            raise ValueError(f"{version['version']}: units do not cover {file} exactly")
+    if [c.get("id") for c in report.get("categories", [])] != [c["id"] for c in category_definitions(scopes)]:
         raise ValueError("Unexpected categories")
 
     def metadata_only(value):
@@ -100,10 +185,58 @@ def summary(version, report, ledger):
             for child in value:
                 metadata_only(child)
     metadata_only(report)
-    return {"version": version["version"], "main_code_bytes": end - start,
-            "main_matched_bytes": ledger["verified_bytes"],
-            "matched_functions": ledger["verified_functions"],
-            "provisional_functions": m["total_functions"], "unit_count": len(report["units"])}
+    result = {"version": version["version"], "main_code_bytes": end - start,
+              "main_matched_bytes": ledger["verified_bytes"],
+              "matched_functions": ledger["verified_functions"],
+              "provisional_functions": m["total_functions"], "unit_count": len(report["units"])}
+    if scopes:
+        result.update(overlay_code_bytes=ovl_total, overlay_matched_bytes=ovl_matched,
+                      overlay_matched_functions=len(orows))
+    return result
+
+
+def target_units(out, units, code, base, start, end, matches, categories, prefix, builder):
+    """Gap units (JAL-target boundaries) plus matched units over [start, end) of one code blob."""
+    calls = set()
+    for off in range(0, len(code), 4):
+        w = struct.unpack_from("<I", code, off)[0]
+        if w >> 26 == 3:
+            t = ((base + start + off + 4) & 0xF0000000) | ((w & 0x03FFFFFF) << 2)
+            t -= base
+            if start <= t < end:
+                calls.add(t)
+    cursor = start
+
+    def gap(stop):
+        nonlocal cursor
+        if stop == cursor:
+            return
+        bounds = sorted({cursor, *(a for a in calls if cursor < a < stop)})
+        entries = [(f"sub_{a + base:08X}", a - cursor,
+                    (bounds[i + 1] if i + 1 < len(bounds) else stop) - a) for i, a in enumerate(bounds)]
+        name = f"unrecovered_{cursor + base:08X}"
+        fname = f"target_{prefix}{name}.elf".replace("/", "_").replace(":", "_")
+        write_text_elf(out / fname, code[cursor - start:stop - start], cursor + base, functions=entries)
+        units.append({"name": f"{prefix}{name}", "target_path": fname,
+                      "metadata": {"source_path": UNRECOVERED, "progress_categories": categories,
+                                   "complete": False}})
+        cursor = stop
+
+    for address, row in matches:
+        gap(address)
+        target = code[address - start:address - start + row["size"]]
+        compiled = builder(row)
+        if compiled != target or sha(target) != row["target_sha256"]:
+            raise ValueError(f"Regional mismatch: {prefix}{row['name']}")
+        tname = f"target_{prefix}{row['name']}.elf".replace("/", "_").replace(":", "_")
+        bname = f"base_{prefix}{row['name']}.elf".replace("/", "_").replace(":", "_")
+        write_text_elf(out / tname, target, address + base, function=row["name"])
+        write_text_elf(out / bname, compiled, address + base, function=row["name"])
+        units.append({"name": f"{prefix}{row['name']}", "target_path": tname, "base_path": bname,
+                      "metadata": {"source_path": row["source_path"], "progress_categories": categories,
+                                   "complete": False}})
+        cursor = address + row["size"]
+    gap(end)
 
 
 def generate(version, analysis):
@@ -118,52 +251,32 @@ def generate(version, analysis):
         raise ValueError("Code range hash mismatch")
     built = {row["name"]: row for row in json.loads(
         (BUILD / version["version"] / "build.json").read_text())}
-    calls = set()
-    for off in range(0, len(code), 4):
-        w = struct.unpack_from("<I", code, off)[0]
-        if w >> 26 == 3:
-            t = ((start + off + 4) & 0xF0000000) | ((w & 0x03FFFFFF) << 2)
-            if start <= t < end:
-                calls.add(t)
     out = BUILD / "objdiff" / version["version"]
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
-    units, cursor = [], start
-
-    def gap(stop):
-        nonlocal cursor
-        if stop == cursor:
-            return
-        bounds = sorted({cursor, *(a for a in calls if cursor < a < stop)})
-        entries = [(f"sub_{a:08X}", a - cursor,
-                    (bounds[i + 1] if i + 1 < len(bounds) else stop) - a)
-                   for i, a in enumerate(bounds)]
-        name = f"unrecovered_{cursor:08X}"
-        write_text_elf(out / f"target_{name}.elf", code[cursor - start:stop - start], cursor,
-                       functions=entries)
-        units.append({"name": f"core/{name}", "target_path": f"target_{name}.elf",
-                      "metadata": {"source_path": UNRECOVERED, "progress_categories": ["main_code"],
-                                   "complete": False}})
-        cursor = stop
-
-    for row in ledger["functions"]:
-        address = int(row["address"], 16)
-        gap(address)
-        target = code[address - start:address - start + row["size"]]
-        compiled = function_bytes(ROOT / built[row["name"]]["elf"], row["name"])
-        if compiled != target or sha(target) != row["target_sha256"]:
-            raise ValueError(f"Regional mismatch: {row['name']}")
-        write_text_elf(out / f"target_{row['name']}.elf", target, address, function=row["name"])
-        write_text_elf(out / f"base_{row['name']}.elf", compiled, address, function=row["name"])
-        units.append({"name": f"core/{row['name']}", "target_path": f"target_{row['name']}.elf",
-                      "base_path": f"base_{row['name']}.elf",
-                      "metadata": {"source_path": row["source_path"],
-                                   "progress_categories": ["main_code"], "complete": False}})
-        cursor = address + row["size"]
-    gap(end)
+    units = []
+    target_units(out, units, code, 0, start, end,
+                 [(int(r["address"], 16), r) for r in ledger["functions"]], ["main_code"], "core/",
+                 lambda r: function_bytes(ROOT / built[r["name"]]["elf"], r["name"]))
+    scopes = overlay_scope(version)
+    if scopes:
+        obuilt = {(r["file"], r["name"]): r for r in json.loads(
+            (BUILD / version["version"] / "overlay_build.json").read_text())}
+        orows = overlay_rows_in_scope(version)
+        for s in scopes:
+            data = (analysis / version["build"] / "extracted" / s["file"]).read_bytes()
+            if sha(data) != s["file_sha256"]:
+                raise ValueError(f"Overlay hash mismatch: {s['file']}")
+            a, b = int(s["code_start"], 16), int(s["code_end"], 16)
+            if sha(data[a:b]) != s["code_sha256"]:
+                raise ValueError(f"Overlay code hash mismatch: {s['file']}")
+            rows = sorted((int(r["file_offset"], 16), r) for r in orows if r["file"] == s["file"])
+            target_units(out, units, data[a:b], 0, a, b, rows, file_categories(s),
+                         Path(s["file"]).name + ":",
+                         lambda r: function_bytes(ROOT / obuilt[(r["file"], r["name"])]["elf"], r["name"]))
     (out / "objdiff.json").write_text(json.dumps({"build_target": False, "build_base": False,
-                                                  "progress_categories": CATEGORIES,
+                                                  "progress_categories": category_definitions(scopes),
                                                   "units": units}, indent=2) + "\n")
     objdiff = bootstrap()
     report_path = out / "report.json"
@@ -182,8 +295,9 @@ def generate(version, analysis):
                   "code_end_exclusive": version["code_end_exclusive"],
                   "code_sha256": version["code_sha256"]}
     (folder / "provenance.json").write_bytes((json.dumps(provenance, indent=2) + "\n").encode())
-    print(f"{version['version']}: staged {result['main_matched_bytes']} / {result['main_code_bytes']}"
-          f" bytes, {result['matched_functions']} functions", flush=True)
+    print(f"{version['version']}: staged main {result['main_matched_bytes']} / {result['main_code_bytes']},"
+          f" overlays {result.get('overlay_matched_bytes', 0)} / {result.get('overlay_code_bytes', 0)} bytes",
+          flush=True)
 
 
 def verify(version):
@@ -200,16 +314,23 @@ def verify(version):
     result = summary(version, json.loads(raw), ledger)
     if result != json.loads((folder / "build.json").read_text()):
         raise ValueError(f"{version['version']}: build summary differs")
-    # The code must have been rebuilt from source by match_regional.py --verify in this run.
+    # The code must have been rebuilt from source by match_regional*.py --verify in this run.
     built = json.loads((BUILD / version["version"] / "build.json").read_text())
     if sorted((r["name"], r["compiled_sha256"]) for r in built) != sorted(
             (r["name"], r["target_sha256"]) for r in ledger["functions"]):
         raise ValueError(f"{version['version']}: rebuilt code differs from the ledger")
+    orows = overlay_ledger(version)["functions"]
+    if orows:
+        obuilt = json.loads((BUILD / version["version"] / "overlay_build.json").read_text())
+        if sorted((r["file"], r["name"], r["compiled_sha256"]) for r in obuilt) != sorted(
+                (r["file"], r["name"], r["target_sha256"]) for r in orows):
+            raise ValueError(f"{version['version']}: rebuilt overlay code differs from the ledger")
     output = ROOT / "local/build/bytematch" / version["version"]
     output.mkdir(parents=True, exist_ok=True)
     (output / "report.json").write_bytes(raw)
-    print(f"{version['version']}: verified report, {result['main_matched_bytes']} /"
-          f" {result['main_code_bytes']} exact bytes", flush=True)
+    print(f"{version['version']}: verified report, main {result['main_matched_bytes']} /"
+          f" {result['main_code_bytes']}, overlays {result.get('overlay_matched_bytes', 0)} /"
+          f" {result.get('overlay_code_bytes', 0)} exact bytes", flush=True)
 
 
 def main():

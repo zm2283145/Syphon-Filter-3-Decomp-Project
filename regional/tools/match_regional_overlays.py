@@ -1,0 +1,321 @@
+"""Rebuild published SF3 standalone-overlay C in each regional build's BIN/*.OVL.
+
+Same rule as match_regional.py: the tracked C, compiled exactly as for the US
+match, must link byte-for-byte at the regional file offset. The regional
+overlay link base is decoded from local J/JAL sites (must agree within a file);
+external symbol values from relocation sites. Results: regional/overlays/<V>.json.
+
+  --discover --analysis-root D:/.../analysis   local (needs the OVL files)
+  --verify                                     CI (ROM-free)
+"""
+import argparse
+import json
+import os
+import struct
+import subprocess
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT / "regional/tools"))
+import match_regional as mr  # noqa: E402
+from bootstrap_matching import bootstrap, linux_run  # noqa: E402
+from elf32 import function_bytes  # noqa: E402
+
+MANIFESTS = ["overlay_functions", "overlay_menu2_peers", "overlay_menu_pending", "overlay_ovla_menu2",
+             "overlay_ovla_title", "overlay_ovlb", "overlay_title2_peers", "overlay_title_peers"]
+OUT = mr.REGIONAL / "overlays"
+BUILD = mr.BUILD / "ovl"
+
+
+def groups():
+    result = []
+    for name in MANIFESTS:
+        manifest = json.loads((ROOT / "config" / f"{name}.json").read_text())
+        grouped = defaultdict(list)
+        for row in manifest["functions"]:
+            grouped[(row["target_file"], row["source_path"])].append(row)
+        for (target_file, source), rows in sorted(grouped.items()):
+            rows.sort(key=lambda r: int(r["target_file_offset"], 16))
+            start = int(rows[0]["target_file_offset"], 16)
+            cursor = start
+            ok = True
+            for r in rows:
+                if int(r["target_file_offset"], 16) != cursor:
+                    ok = False
+                cursor += r["size"]
+            if not ok:
+                continue
+            result.append(dict(manifest=name, manifest_data=manifest, target_file=target_file,
+                               source_path=source,
+                               items=[dict(name=r["name"], address=r["address"], size=r["size"]) for r in rows],
+                               compiler=rows[0].get("compiler", manifest["compiler"]),
+                               assembler_flags=rows[0].get("assembler_flags", []),
+                               extra_flags=rows[0].get("compiler_extra_flags", []),
+                               linker_symbols=rows[0].get("linker_symbols", {}),
+                               us_address=int(rows[0]["address"], 16), us_offset=start,
+                               size=cursor - start))
+    # FOG entry-10 level overlays (compiled with the shared MAIN settings, like match_level_overlays.py).
+    level = json.loads((ROOT / "config/level_overlay_functions.json").read_text())
+    shared = json.loads((ROOT / "config/shared_functions.json").read_text())
+    base = int(level["runtime_load_address"], 16)
+    for row in level["functions"]:
+        address = base + row["file_offset"]
+        result.append(dict(manifest="level_overlay_functions", manifest_data=shared,
+                           target_file="LEVEL/" + row["module"], source_path=row["source_path"],
+                           items=[dict(name=row["name"], address=f"0x{address:08X}", size=row["size"])],
+                           compiler=row.get("compiler", shared["compiler"]),
+                           assembler_flags=row.get("assembler_flags", []),
+                           extra_flags=row.get("compiler_extra_flags", []),
+                           linker_symbols=row.get("linker_symbols", {}),
+                           us_address=address, us_offset=row["file_offset"], size=row["size"]))
+    # Region-specific overlay C: a US manifest row rebuilt from a regional source with
+    # per-version preprocessor values (regional/overlay_sources.json).
+    path = mr.REGIONAL / "overlay_sources.json"
+    variants = json.loads(path.read_text())["functions"] if path.exists() else []
+    us_rows = {}
+    for name in MANIFESTS:
+        manifest = json.loads((ROOT / "config" / f"{name}.json").read_text())
+        for row in manifest["functions"]:
+            us_rows[(name, row["target_file"], row["name"])] = (manifest, row)
+    for entry in variants:
+        if not entry["source_path"].startswith("regional/src/"):
+            raise ValueError("Region-specific C lives under regional/src/")
+        manifest, row = us_rows[(entry["manifest"], entry["file"], entry["name"])]
+        for variant in entry["variants"]:
+            result.append(dict(manifest=entry["manifest"], manifest_data=manifest, target_file=entry["file"],
+                               source_path=entry["source_path"], defines=variant["defines"],
+                               versions=variant["versions"],
+                               items=[dict(name=row["name"], address=row["address"], size=row["size"])],
+                               compiler=row.get("compiler", manifest["compiler"]),
+                               assembler_flags=row.get("assembler_flags", []),
+                               extra_flags=row.get("compiler_extra_flags", []),
+                               linker_symbols=row.get("linker_symbols", {}),
+                               us_address=int(row["address"], 16),
+                               us_offset=int(row["target_file_offset"], 16), size=row["size"]))
+    return result
+
+
+def gkey(g):
+    return (g["manifest"], g["target_file"], g["source_path"],
+            json.dumps(g.get("defines", {}), sort_keys=True))
+
+
+def folder(kind, version, group):
+    name = group["manifest"] + "_" + mr.stem_of(group["source_path"])
+    if group.get("defines"):
+        name += "_" + mr.sha(json.dumps(group["defines"], sort_keys=True).encode())[:10]
+    return BUILD / kind / version / Path(group["target_file"]).stem / name
+
+
+def pseudo(data, load):
+    return dict(payload=data, load=load)
+
+
+def local_bases(relocs, obj_text, region, offset):
+    """Group link addresses implied by local J/JAL sites at a regional file offset."""
+    out = set()
+    for r in relocs:
+        if r["symbol"] is None and r["type"] == mr.R_26:
+            ow = struct.unpack_from("<I", obj_text, r["offset"])[0]
+            rw = struct.unpack_from("<I", region, offset + r["offset"])[0]
+            local = (ow & 0x03FFFFFF) << 2
+            out.add((((rw & 0x03FFFFFF) << 2) - local) & 0x0FFFFFFF)
+    return out
+
+
+def discover(analysis, selected):
+    config = mr.load_versions()
+    gs = groups()
+    compiled = {}
+    for version in config["versions"]:
+        if selected and version["version"] not in selected:
+            continue
+        rows, missing = [], []
+        by_file = defaultdict(list)
+        for g in gs:
+            if "versions" in g and version["version"] not in g["versions"]:
+                continue
+            by_file[g["target_file"]].append(g)
+        for target_file, fgroups in sorted(by_file.items()):
+            us = (analysis / "retail/extracted" / target_file).read_bytes()
+            region = (analysis / version["build"] / "extracted" / target_file).read_bytes()
+            located = []
+            for g in fgroups:
+                key = gkey(g)
+                if key not in compiled:
+                    obj, asm = mr.compile_object(g["manifest_data"], g)
+                    relocs, obj_text = mr.relocations(obj)
+                    try:
+                        _, us_code = mr.link(obj, asm, g, g["us_address"], g["linker_symbols"],
+                                             folder("us", "SCUS_946.40_MAIN", g))
+                    except (subprocess.CalledProcessError, ValueError):
+                        us_code = None
+                    compiled[key] = (obj, asm, relocs, obj_text, us_code)
+                obj, asm, relocs, obj_text, us_code = compiled[key]
+                if us_code is None or ("defines" not in g and us_code != us[g["us_offset"]:g["us_offset"] + g["size"]]):
+                    missing.append(dict(file=target_file, names=[i["name"] for i in g["items"]],
+                                        reason="us_rebuild_differs_in_regional_tool"))
+                    continue
+                cands = mr.find_candidates(pseudo(region, 0), us_code, mr.mask_for(relocs, g["size"]),
+                                           0, len(region))
+                located.append([g, cands])
+            # displacement of uniquely located groups resolves repeats
+            deltas = sorted((g["us_offset"], c[0] - g["us_offset"]) for g, c in located if len(c) == 1)
+            for entry in located:
+                g, cands = entry
+                if len(cands) > 1 and deltas:
+                    below = [d for o, d in deltas if o < g["us_offset"]]
+                    above = [d for o, d in deltas if o > g["us_offset"]]
+                    if below and above and below[-1] == above[0] and g["us_offset"] + below[-1] in cands:
+                        entry[1] = [g["us_offset"] + below[-1]]
+            bases = set()
+            for g, cands in located:
+                if len(cands) == 1:
+                    obj, asm, relocs, obj_text, us_code = compiled[gkey(g)]
+                    for b in local_bases(relocs, obj_text, region, cands[0]):
+                        bases.add((b | 0x80000000) - cands[0])
+            us_base = fgroups[0]["us_address"] - fgroups[0]["us_offset"]
+            if len(bases) > 1:
+                print(f"{version['version']} {target_file}: inconsistent overlay base {sorted(map(hex, bases))}")
+            base = bases.pop() if len(bases) == 1 else us_base
+            base_evidence = "local J/JAL sites" if base != us_base or len(bases) == 0 and False else "local J/JAL sites or US base (no local absolute jumps)"
+            for g, cands in located:
+                obj, asm, relocs, obj_text, us_code = compiled[gkey(g)]
+                names = [i["name"] for i in g["items"]]
+                if len(cands) != 1:
+                    missing.append(dict(file=target_file, names=names,
+                                        reason="changed_in_region" if not cands else f"ambiguous_{len(cands)}"))
+                    continue
+                off = cands[0]
+                address = base + off
+                exe = pseudo(region, base)
+                symbols, reason = mr.decode_symbols(relocs, obj_text,
+                                                    lambda a: struct.unpack_from("<I", region, a - base)[0],
+                                                    address, None)
+                if symbols is None:
+                    missing.append(dict(file=target_file, names=names, reason=reason))
+                    continue
+                for k, v in g["linker_symbols"].items():
+                    if k == "_gp":
+                        symbols["_gp"] = version["runtime_gp"]
+                try:
+                    _, code = mr.link(obj, asm, g, address, symbols, folder("rg", version["version"], g))
+                except (subprocess.CalledProcessError, ValueError) as error:
+                    missing.append(dict(file=target_file, names=names, reason=f"link_failed: {error}"))
+                    continue
+                if code != region[off:off + g["size"]]:
+                    missing.append(dict(file=target_file, names=names, reason="nonmatching_after_regional_link"))
+                    continue
+                if not mr.boundary_ok(pseudo(us, 0), pseudo(region, 0), g["us_offset"], off, g["size"]):
+                    missing.append(dict(file=target_file, names=names, reason="boundary_differs_from_US"))
+                    continue
+                o = 0
+                first = len(rows)
+                for item in g["items"]:
+                    piece = code[o:o + item["size"]]
+                    rows.append(dict(file=target_file, name=item["name"], source_path=g["source_path"],
+                                     manifest=g["manifest"], us_file_offset=f"0x{g['us_offset'] + o:X}",
+                                     file_offset=f"0x{off + o:X}", link_address=f"0x{address + o:08X}",
+                                     size=item["size"], target_sha256=mr.sha(piece)))
+                    o += item["size"]
+                rows[first]["group_linker_symbols"] = dict(sorted(symbols.items()))
+                if g.get("defines"):
+                    rows[first]["defines"] = g["defines"]
+                    rows[first]["regional_variant"] = True
+        rows.sort(key=lambda r: (r["file"], int(r["file_offset"], 16)))
+        out = dict(version=version["version"], manifests=MANIFESTS,
+                   verified_functions=len(rows), verified_bytes=sum(r["size"] for r in rows),
+                   functions=rows, not_verified=missing)
+        OUT.mkdir(parents=True, exist_ok=True)
+        (OUT / f"{version['version']}.json").write_bytes((json.dumps(out, indent=1) + "\n").encode())
+        print(f"{version['version']}: {len(rows)} overlay functions / {out['verified_bytes']} bytes verified;"
+              f" {len(missing)} groups not verified", flush=True)
+
+
+def verify(selected):
+    config = mr.load_versions()
+    index = {gkey(g): g for g in groups()}
+    compiled = {}
+    for version in config["versions"]:
+        if selected and version["version"] not in selected:
+            continue
+        path = OUT / f"{version['version']}.json"
+        if not path.exists():
+            continue
+        ledger = json.loads(path.read_text())
+        grouped = defaultdict(list)
+        for row in ledger["functions"]:
+            grouped[None].append(row)
+        regrouped = defaultdict(list)
+        current = None
+        for row in grouped.pop(None, []):
+            if "group_linker_symbols" in row:
+                current = (row["manifest"], row["file"], row["source_path"],
+                           json.dumps(row.get("defines", {}), sort_keys=True))
+            regrouped[current].append(row)
+        grouped = regrouped
+        results = []
+        for key, rows in grouped.items():
+            g = index.get(key)
+            if g is None or [i["name"] for i in g["items"]] != [r["name"] for r in rows]:
+                raise ValueError(f"Overlay rows differ from the US manifest group: {key}")
+            ck = key
+            if ck not in compiled:
+                compiled[ck] = mr.compile_object(g["manifest_data"], g)
+            obj, asm = compiled[ck]
+            address = int(rows[0]["link_address"], 16)
+            elf, code = mr.link(obj, asm, g, address, rows[0]["group_linker_symbols"],
+                                folder("rg", version["version"], g))
+            o = 0
+            for r in rows:
+                piece = code[o:o + r["size"]]
+                if mr.sha(piece) != r["target_sha256"] or function_bytes(elf, r["name"]) != piece:
+                    raise ValueError(f"{version['version']}: {r['file']} {r['name']} does not rebuild exactly")
+                results.append(dict(file=r["file"], name=r["name"], file_offset=r["file_offset"],
+                                    bytes=r["size"], compiled_sha256=mr.sha(piece),
+                                    elf=elf.relative_to(ROOT).as_posix()))
+                o += r["size"]
+        if sum(r["bytes"] for r in results) != ledger["verified_bytes"]:
+            raise ValueError("Overlay ledger totals differ")
+        out = mr.BUILD / version["version"]
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "overlay_build.json").write_text(json.dumps(results, indent=1) + "\n")
+        print(f"{version['version']}: rebuilt {len(results)} overlay functions /"
+              f" {ledger['verified_bytes']} bytes exactly", flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--discover", action="store_true")
+    parser.add_argument("--verify", action="store_true")
+    parser.add_argument("--analysis-root", type=str)
+    parser.add_argument("--version", action="append")
+    parser.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
+    args = parser.parse_args()
+    if args.discover == args.verify:
+        parser.error("choose exactly one of --discover or --verify")
+    if not args.worker:
+        bootstrap()
+    if args.worker or os.name != "nt":
+        if args.discover:
+            discover(Path(args.analysis_root), args.version)
+        else:
+            verify(args.version)
+        return
+    forward = ["python3", "regional/tools/match_regional_overlays.py", "--worker"]
+    if args.discover:
+        root = args.analysis_root
+        forward += ["--discover", "--analysis-root", "/mnt/" + root[0].lower() + root[2:].replace("\\", "/")]
+    else:
+        forward += ["--verify"]
+    for version in args.version or []:
+        forward += ["--version", version]
+    linux_run(forward)
+
+
+if __name__ == "__main__":
+    main()
