@@ -10469,6 +10469,24 @@
       "source_provenance": "Ported from SF2 (claude/sf2-main-a src/recovered/sf2_multi_player_lens_flare.c); SF3 player-info stride 0x594 (SF2 0x55C). Found by masked byte search; name from SF2 SYPHON.MAP."
     },
     {
+      "name": "MultiPlayerIRLensFlare",
+      "address": "0x80042BC0",
+      "size": 288,
+      "source_path": "src/recovered/multi_player_ir_lens_flare.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "EGSLensFlareAddLightSourceToCamera": "0x800C1304",
+        "gMultiPlayerFlag": "0x80122374",
+        "EGSLensFlareRemoveLightSourceFromCamera": "0x800C1424"
+      },
+      "target_sha256": "61c82658b38c29964cb23780acafc44bea04c08ebb8ce07493b20ad1a8c3f48e",
+      "sf2_prototype_address": "0x80040884",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail (infrared twin of MultiPlayerLensFlare). Name from SF2 SYPHON.MAP by position (MultiPlayerLensFlare, MultiPlayerIRLensFlare in both games; 288 bytes in both)."
+    },
+    {
       "name": "PlayerGetJoystickFromGameCamera",
       "address": "0x80042CE0",
       "size": 80,
