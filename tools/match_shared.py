@@ -133,7 +133,39 @@ def validate_external_alignment(symbol, address, assembly):
             raise ValueError(f"Unaligned or out-of-range external access: {symbol}: {line}")
 
 
-def linker_script(address, function_names, symbols, assembly="", rdata_address=None):
+ABSOLUTE_SYMBOL_OPCODES = {"la", "li", "lui", "addiu", "ori"}
+
+
+def validate_absolute_symbols(absolute_symbols, symbols, function_names, assembly):
+    """Rows may declare link-time constants (e.g. a buffer size the original program
+    took from a linker-defined symbol, reached with lui/addiu). They are plain values,
+    never PS1 addresses: each must be explicitly listed per ledger row, lie below
+    0x80000000, and may only be used to materialise the value (no memory access)."""
+    if not isinstance(absolute_symbols, dict):
+        raise ValueError("Absolute symbols must map names to constant values")
+    lines = [line.split("#", 1)[0].strip() for line in assembly.splitlines()]
+    assignments = []
+    for symbol, value in absolute_symbols.items():
+        if (not isinstance(symbol, str)
+                or not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", symbol)
+                or symbol in function_names or symbol in symbols or symbol == "_gp"):
+            raise ValueError(f"Invalid absolute linker symbol: {symbol}")
+        if (not isinstance(value, str)
+                or not re.fullmatch(r"0x[0-9a-fA-F]{8}", value)
+                or int(value, 16) >= 0x80000000):
+            raise ValueError(f"Invalid absolute symbol value: {symbol}")
+        reference = re.compile(rf"(?<![A-Za-z_0-9.$]){re.escape(symbol)}(?![A-Za-z_0-9.$])")
+        for line in lines:
+            if not line or line.startswith(".") or not reference.search(line):
+                continue
+            if line.split(None, 1)[0] not in ABSOLUTE_SYMBOL_OPCODES:
+                raise ValueError(f"Absolute symbol used as memory: {symbol}: {line}")
+        assignments.append(f"{symbol} = {value};\n")
+    return "".join(assignments)
+
+
+def linker_script(address, function_names, symbols, assembly="", rdata_address=None,
+                  absolute_symbols=None):
     if (type(address) is not int or not 0x80010000 <= address < 0x80200000
             or address % 4):
         raise ValueError("Invalid PS1 code address")
@@ -159,6 +191,9 @@ def linker_script(address, function_names, symbols, assembly="", rdata_address=N
                 or rdata_address % 4):
             raise ValueError("Invalid PS1 .rdata address")
         rdata = f".rdata 0x{rdata_address:08X} : SUBALIGN(4) {{ *(.rdata) *(.rodata) }} "
+    if absolute_symbols is not None:
+        assignments.append(validate_absolute_symbols(absolute_symbols, symbols,
+                                                     function_names, assembly))
     return ("".join(assignments)
             + f"SECTIONS {{ .text 0x{address:08X} : SUBALIGN(4) {{ *(.text) }} " + rdata
             + "/DISCARD/ : { *(.reginfo) *(.MIPS.abiflags) *(.pdr) "
@@ -219,6 +254,7 @@ def compile_worker(manifest):
         compiler = items[0].get("compiler", manifest["compiler"])
         assembler_flags = items[0].get("assembler_flags", [])
         linker_symbols = items[0].get("linker_symbols", {})
+        absolute = items[0].get("absolute_symbols", {})
         rdata = rdata_address(items[0])
         if any(rdata_address(item) is not None for item in items[1:]):
             raise ValueError(f"rdata_address only on the first function of {source_path}")
@@ -226,7 +262,8 @@ def compile_worker(manifest):
         if any(item.get("compiler", manifest["compiler"]) != compiler
                or item.get("compiler_extra_flags", []) != extra_flags
                or item.get("assembler_flags", []) != assembler_flags
-               or item.get("linker_symbols", {}) != linker_symbols for item in items):
+               or item.get("linker_symbols", {}) != linker_symbols
+               or item.get("absolute_symbols", {}) != absolute for item in items):
             raise ValueError(f"Mixed compiler/linker settings in {source_path}")
         folder = BUILD / stem
         folder.mkdir(parents=True, exist_ok=True)
@@ -238,7 +275,8 @@ def compile_worker(manifest):
             run_checked(["mipsel-linux-gnu-as", *ASM_FLAGS,
                          "-o", obj.relative_to(ROOT).as_posix(), source_path])
             script.write_text(linker_script(base, {item["name"] for item in items},
-                                            linker_symbols, (ROOT / source_path).read_text()),
+                                            linker_symbols, (ROOT / source_path).read_text(),
+                                            absolute_symbols=absolute),
                               encoding="ascii")
             run_checked(["mipsel-linux-gnu-ld", "-T", script.relative_to(ROOT).as_posix(),
                          "-e", items[0]["name"], "-o", elf.relative_to(ROOT).as_posix(),
@@ -255,7 +293,7 @@ def compile_worker(manifest):
                 cache = ROOT / "local/build/compile_cache" / sha(json.dumps([
                     pp.read_text(encoding="utf-8", errors="surrogateescape"), compiler,
                     manifest["compiler_flags"], extra_flags, assembler_flags,
-                    manifest["assembler_version"], linker_symbols, base,
+                    manifest["assembler_version"], linker_symbols, absolute, base,
                     sorted(item["name"] for item in items), tool_fingerprint]
                     + ([items[0]["rdata_address"]] if rdata is not None else [])).encode(
                         "utf-8", "surrogateescape"))
@@ -264,14 +302,16 @@ def compile_worker(manifest):
                 for x in suffixes:
                     shutil.copyfile(cache / f"module.{x}", folder / f"module.{x}")
                 script.write_text(linker_script(base, {item["name"] for item in items},
-                                                linker_symbols, asm.read_text(), rdata),
+                                                linker_symbols, asm.read_text(), rdata,
+                                               absolute_symbols=absolute),
                                   encoding="ascii")
             else:
                 run_checked([f"local/toolchain/{compiler}/cc1",
                              *manifest["compiler_flags"], *extra_flags, pp.relative_to(ROOT).as_posix(),
                              "-o", asm.relative_to(ROOT).as_posix()])
                 script_content = linker_script(base, {item["name"] for item in items},
-                                               linker_symbols, asm.read_text(), rdata)
+                                               linker_symbols, asm.read_text(), rdata,
+                                               absolute_symbols=absolute)
                 with asm.open("rb") as input_file:
                     run_checked(["python3", "tools/maspsx_adapter.py",
                                  f"--aspsx-version={manifest['assembler_version']}",

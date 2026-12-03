@@ -28,6 +28,29 @@ class JumpTableTests(unittest.TestCase):
         self.assertIsNone(rdata_address({"name": "g"}))
 
 
+class AbsoluteSymbolsTests(unittest.TestCase):
+    def test_declared_constant_is_defined_only_when_listed(self):
+        assembly = "la $5,stream_size\nlui $2,%hi(stream_size)\naddiu $2,$2,%lo(stream_size)\n"
+        script = linker_script(0x8002BC20, {"f"}, {}, assembly,
+                               absolute_symbols={"stream_size": "0x0000A000"})
+        self.assertIn("stream_size = 0x0000A000;", script)
+        self.assertNotIn("stream_size", linker_script(0x8002BC20, {"f"}, {}, assembly))
+
+    def test_rejects_addresses_bad_names_and_memory_use(self):
+        for value in ("0x80010000", "0xA000", 0xA000, "0x0000A000; x"):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                linker_script(0x8002BC20, {"f"}, {}, absolute_symbols={"size": value})
+        for symbol in ("f", "callee", "_gp", "bad name"):
+            with self.subTest(symbol=symbol), self.assertRaises(ValueError):
+                linker_script(0x8002BC20, {"f"}, {"callee": "0x80010B14"},
+                              absolute_symbols={symbol: "0x0000A000"})
+        with self.assertRaises(ValueError):
+            linker_script(0x8002BC20, {"f"}, {}, "lw $2,size\n",
+                          absolute_symbols={"size": "0x0000A000"})
+        with self.assertRaises(ValueError):
+            linker_script(0x8002BC20, {"f"}, {}, absolute_symbols=[])
+
+
 class LinkerSymbolsTests(unittest.TestCase):
     def test_external_callee_preserves_group_text_address(self):
         script = linker_script(
