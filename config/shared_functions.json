@@ -6706,6 +6706,22 @@
       "source_provenance": "Authored for SF3 from the retail bytes; names from the SF2 disc4 SYPHON.MAP. cc1 -G16 with a 12-byte gameObjectsInfo view keeps lui addressing beside GP-relative module variables."
     },
     {
+      "name": "NPCDeactivateGenerated",
+      "address": "0x800833CC",
+      "size": 116,
+      "source_path": "src/recovered/npc_deactivate_generated.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gSysInfo": "0x8012E2C4",
+        "GSDeactivateGameObject": "0x800A5CEC"
+      },
+      "target_sha256": "a085e9b1e413368ddb58f4c14fcf7768d921a892ca78354a80398e63fc2f1f81",
+      "sf2_prototype_address": "0x8007D184",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail (SF2 source shape extended); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
       "name": "npcInitGenerator",
       "address": "0x80083440",
       "size": 48,
@@ -10068,6 +10084,30 @@
       "sf2_prototype_address": "0x8002D654",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_i_level_game_over_fade.c (SF2 agent source) with SF3 offsets/constants (11->12); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "LevelGameOverMsg",
+      "address": "0x8002E44C",
+      "size": 124,
+      "source_path": "src/recovered/level_game_over_msg.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gMultiPlayerFlag": "0x80122374",
+        "mGameOverMsgFlag": "0x80121BF9",
+        "mMissionFailedMsgFlag": "0x80121BF8",
+        "gMissionFailed": "0x80122390",
+        "gLevelGameOverText": "0x8013C348",
+        "strlen": "0x800FB5B4",
+        "LevelMissionCenterMsg": "0x8002E198",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "49e42d0793a2524ba7976b2df680ff8a51274dcbb750061f5c65a4e83e14e849",
+      "sf2_prototype_address": "0x8002D6A4",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name by position from SF2 disc4 SYPHON.MAP."
     },
     {
       "name": "LevelGameOver",
@@ -21898,6 +21938,21 @@
       "sf2_prototype_address": "0x8006ED34",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_particle_hit_dirt.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "ParticleFindFloor",
+      "address": "0x8007432C",
+      "size": 104,
+      "source_path": "src/recovered/particle_find_floor.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gLevData2": "0x80122414"
+      },
+      "target_sha256": "292d932592f4f7d244b4786d739c0c61a7917444d98ce43eaf07048841dac534",
+      "sf2_prototype_address": "0x8006EDF8",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name by position from SF2 disc4 SYPHON.MAP."
     },
     {
       "name": "ParticleSparkShowerTime",
