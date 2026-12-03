@@ -32349,6 +32349,31 @@
       }
     },
     {
+      "name": "EGSFileOpenFog",
+      "address": "0x800268F4",
+      "size": 136,
+      "source_path": "src/recovered/egs_file_open_fog.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "FileCloseFog": "0x800268C4",
+        "sf3_fog_file_pointer": "0x80121B50",
+        "EGSFileOpen": "0x80026A9C",
+        "EGSFileRead": "0x80026C7C",
+        "sf3_fog_header_buffer": "0x80129220",
+        "EGSMiscMemcpy": "0x80010750",
+        "sf3_fog_header": "0x80121B54",
+        "CdPosToInt": "0x800FB13C",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "e57703214fa67f6df0d856a58fb2c5436a560c34721cc5fbf51694fb287ef2b1",
+      "sf2_prototype_address": "0x80025C48",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP (positional between FileCloseFog and FindFreeFile); header buffer name is a guess."
+    },
+    {
       "name": "EGSFileGetBufferSize",
       "source_path": "src/recovered/file_get_buffer_size.c",
       "source_project": "sf2",
@@ -35963,6 +35988,19 @@
       "sf3_demo_pal_s_address": "0x8006B378"
     },
     {
+      "name": "iMovementGobjResetCAS_Rotation",
+      "address": "0x8006BB88",
+      "size": 128,
+      "source_path": "src/recovered/i_movement_gobj_reset_cas_rotation.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "target_sha256": "8d2dab1566f82b7c952707aafbc142938a1d14d01430079e8ce29c5cd2e96189",
+      "sf2_prototype_address": "0x80066D90",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP (callee of iMovementGobjResetCAS_PositionAndRotation); field names are guesses."
+    },
+    {
       "name": "iMovementGobjResetCAS_PositionAndRotation",
       "address": "0x8006BC08",
       "size": 44,
@@ -37962,6 +38000,27 @@
       "sf3_october_address": "0x8001312C",
       "sf3_demo_ntsc_address": "0x80013130",
       "sf3_demo_pal_s_address": "0x8001312C"
+    },
+    {
+      "name": "EGSDisplayQueueInterrupt",
+      "address": "0x800137C8",
+      "size": 260,
+      "source_path": "src/recovered/egs_display_queue_interrupt.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gDisplayInterruptQueue": "0x801219D0",
+        "gDisplayInterruptPoolReset": "0x801219F0",
+        "gDisplayInterruptPool": "0x80123FC0",
+        "EGSListAdd": "0x80026460",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "77ada4b9a48659086104f21a8e2edef45e06a81c90e62842df076ceb1adc701e",
+      "sf2_prototype_address": "0x8001357C",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP; pool/queue/reset-flag global names are guesses."
     },
     {
       "name": "EGSDisplayCheckInterruptQueue",
