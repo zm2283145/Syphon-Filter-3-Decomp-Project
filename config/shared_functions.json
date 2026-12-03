@@ -22611,6 +22611,23 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_i_modify_target_animate_factor.c (SF2 agent source) with SF3 offsets/constants (84->88); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "InterfaceCountdownAbort",
+      "address": "0x8005E29C",
+      "size": 164,
+      "source_path": "src/recovered/interface_countdown_abort.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gInterface": "0x8011746C",
+        "TextIsStringShowing": "0x800A9E44",
+        "TextRemoveString": "0x800A9D58"
+      },
+      "target_sha256": "d2292df70b64cf71acafb4797b4db566b37f1615dfb8e30d56aa02b9ac7c5833",
+      "sf2_prototype_address": "0x8005A688",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_interface_countdown_abort.c (SF2 agent source) with SF3 interface offsets (+4); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
       "name": "InterfaceWeaponChange",
       "address": "0x8005E590",
       "size": 172,
@@ -22676,6 +22693,24 @@
       "sf2_prototype_address": "0x8005E714",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_i_interface_set_binoculars_doodads.c (SF2 agent source) with SF3 offsets/constants (84->88); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "InterfaceSetSniperDoodads",
+      "address": "0x800630F0",
+      "size": 308,
+      "source_path": "src/recovered/interface_set_sniper_doodads.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "iInterfaceSetScopeDoodads": "0x80062E14",
+        "iInterfaceSetBinocularsDoodads": "0x80063060"
+      },
+      "target_sha256": "75b53b3d644b6a0b9ee07d77023fb8e79ea26db9332819a7f4d89dd0993a595e",
+      "sf2_prototype_address": "0x8005E7A4",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_interface_set_sniper_doodads.c (SF2 agent source) with SF3 offsets (224->248, 96->100); name from SF2 disc4 SYPHON.MAP."
     },
     {
       "name": "InterfaceMessage",
@@ -31646,6 +31681,24 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_object_ref_multi_syspostmsg4_ex.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "iObjectExplosionFX",
+      "address": "0x800472E8",
+      "size": 120,
+      "source_path": "src/recovered/i_object_explosion_fx.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "SysPlaySong": "0x8008FA58",
+        "gExploShakeVector": "0x80116D30",
+        "GameCameraShakeStart": "0x800374F8"
+      },
+      "target_sha256": "c1bbf22410d24142e87c2cae206beaab89309b6d273e2ecf0833f4afe2f64c79",
+      "sf2_prototype_address": "0x80044EF8",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_i_object_explosion_fx.c (SF2 agent source) with the SF3 player camera offset (0xe0->0xf8); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
       "name": "ObjectNightVisionGetState",
       "address": "0x80047468",
       "size": 72,
@@ -31883,6 +31936,19 @@
       "sf2_prototype_address": "0x800364AC",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_game_camera_pop_stack_value.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "iGameCameraFindFirstFixedCamWithMatchingCameraMode",
+      "address": "0x8003768C",
+      "size": 64,
+      "source_path": "src/recovered/i_game_camera_find_first_fixed_cam_with_matching_camera_mode.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "target_sha256": "5589a577346953b0f46d0fd38a050ef6fa2e1932874f0608c49ce3f7f7fd21db",
+      "sf2_prototype_address": "0x80036770",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/core_round9.c (SF2 agent source) with the SF3 camera offset (0x14a0->0x14ec); name from SF2 disc4 SYPHON.MAP."
     },
     {
       "name": "iCASRequest",
@@ -32216,6 +32282,21 @@
       "source_provenance": "Reconstructed for SF3; names from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "MovementGobjDetachFromParent",
+      "address": "0x800697A4",
+      "size": 32,
+      "source_path": "src/recovered/movement_gobj_detach_from_parent.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "MovementGobjAttachToParent": "0x800695D8"
+      },
+      "target_sha256": "fbf6094b4c102b07080b50b0a1f2236d677c05150da53f7f866f7437e5cdc472",
+      "sf2_prototype_address": "0x80064A6C",
+      "source_project": "sf3",
+      "source_provenance": "Authored for SF3; name from the SF2 disc4 SYPHON.MAP (DetachFromParent follows AttachToParent; one-line wrapper)."
+    },
+    {
       "name": "MovementGobjUpdateVelocity",
       "address": "0x8006A654",
       "size": 156,
@@ -32405,6 +32486,24 @@
       "sf2_prototype_address": "0x8006107C",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_weapon_set_previous_next_ids.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "WeaponPlayReloadSndCASAnimCB",
+      "address": "0x800667DC",
+      "size": 204,
+      "source_path": "src/recovered/weapon_play_reload_snd_cas_anim_cb.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "gPlayerInfo": "0x8012D79C",
+        "gameObjectsInfo": "0x80121BFC",
+        "SysPlaySong": "0x8008FA58"
+      },
+      "target_sha256": "3a9e929cbb6a0ee02576153b48613e046630526d84020a9c531c11506b9436ce",
+      "sf2_prototype_address": "0x80061CC8",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_weapon_play_reload_snd_casanim_cb.c (SF2 agent source) with the SF3 0x594-byte player record and SF3 constants (204->228, 8->16, 6->7, 19->23); name from SF2 disc4 SYPHON.MAP."
     },
     {
       "name": "WeaponDoFiredCallback",
@@ -33273,6 +33372,22 @@
       "sf2_prototype_address": "0x80017FC0",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_egsanim_hide_detail_def.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "AnimFaceCalculateUnitNormal",
+      "address": "0x80018458",
+      "size": 264,
+      "source_path": "src/recovered/anim_face_calculate_unit_normal.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "OuterProduct0": "0x800F3E18",
+        "LOSVectorNormal": "0x8009C56C"
+      },
+      "target_sha256": "e091eca4e7779e728d71155263a89a8575bfeb1a6e0f952c39f0588b91d1efb9",
+      "sf2_prototype_address": "0x8009605C",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/anim_face_normal.c (SF2 agent source) with the SF3 operand order of OuterProduct0; name from SF2 disc4 SYPHON.MAP."
     },
     {
       "name": "SpriteDestroyMulti",
