@@ -52,6 +52,19 @@
   },
   "functions": [
     {
+      "name": "LOSVectorNormal",
+      "address": "0x8009C56C",
+      "size": 304,
+      "source_path": "src/asm/los_vector_normal.s",
+      "linker_symbols": {},
+      "target_sha256": "50e49038d7d8a9246b0b6a0923e7a1c6fc917891c0ee17deb0d1ca5374b54209",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "trapping neg/sub/add/addi x10 at 0x8009C580..0x8009C640; at used as a data register (li at,-2; and); t-regs only; GTE SQR, GPF, LZCS/LZCR [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-b); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP (same position before LOSCalculateZ, same 304-byte size as SF2 0x80094F7C). Machine-converted from the retail disassembly (main-a dis2s.py) with a descriptive header; per-instruction commentary pending.",
+      "commentary_pending": true
+    },
+    {
       "name": "LOSOnScreen",
       "address": "0x8009C6D8",
       "size": 120,
