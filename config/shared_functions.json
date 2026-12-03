@@ -52,6 +52,36 @@
   },
   "functions": [
     {
+      "name": "iEdgeINT_IsIntersectXZLine2Line",
+      "source_path": "src/recovered/edge_intersect_xz_line2line.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800BD5E8",
+      "size": 380,
+      "target_sha256": "19d9464c66d141698b68108c3a514c60c06a66f887be95609f98874efa5d328c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMathFIXDiv": "0x80010698",
+        "EGSMathFIXMul": "0x80010654"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iEdgeINT_IsIntersectXZLine2Line: name from the SF2 prototype SYPHON.MAP (same 380-byte size, neighbour after FriendlyRevertPlayerAndCameraFaceListsAfterUse); callees EGSMathFIXDiv/EGSMathFIXMul from the same MAP. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iEdgeINT_IsIntersectXZLine2LineSegment",
+      "source_path": "src/recovered/edge_intersect_xz_line2line_segment.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800BE828",
+      "size": 416,
+      "target_sha256": "d45d78edcb36bbf5ce4d4a0aa5d7ae48eabb956c2d52ef21c6739d1f023fcc6b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMathFIXDiv": "0x80010698",
+        "EGSMathFIXMul": "0x80010654"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iEdgeINT_IsIntersectXZLine2LineSegment: name from the SF2 prototype SYPHON.MAP (neighbour after iEdgeIsIntersectXYPointToFace, segment variant of iEdgeINT_IsIntersectXZLine2Line); callees from the same MAP. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "FriendlyGobjEdgeProcess",
       "source_path": "src/recovered/friendly_gobj_edge_process.c",
       "source_project": "sf3_reconstruction",
