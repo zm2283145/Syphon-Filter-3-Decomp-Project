@@ -30113,6 +30113,21 @@
       "source_provenance": "Ported from SF1 character_animation_controls.c; names from SF2 disc4 SYPHON.MAP (callee PlayerFootCB)."
     },
     {
+      "name": "PlayerFootCASAnimCB",
+      "address": "0x8003CB8C",
+      "size": 88,
+      "source_path": "src/recovered/player_foot_cas_anim_cb.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00"
+      },
+      "target_sha256": "db710f19cbb2f014784264a5333cc08138d04a94229add7165070b5e27726e46",
+      "sf2_prototype_address": "0x8003B624",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name by position from SF2 disc4 SYPHON.MAP."
+    },
+    {
       "name": "PlayerEdgeGrabWithLeftHand",
       "address": "0x8003D310",
       "size": 76,
@@ -30165,6 +30180,23 @@
       "sf2_prototype_address": "0x8003D350",
       "source_project": "sf2",
       "source_provenance": "Adapted from SF2 IRModeCB source: SF3 gPlayerInfo stride 0x594, interface at +0xf0; name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "PlayerGogglesCASAnimCB",
+      "address": "0x8003EB18",
+      "size": 108,
+      "source_path": "src/recovered/player_goggles_cas_anim_cb.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gInfraredMode": "0x80121A80",
+        "IRModeCB": "0x8003EA88",
+        "EGSDisplayQueueInterrupt": "0x800137C8"
+      },
+      "target_sha256": "5cb93ea4e73c51146483cecb3992f3efd149508d1619af8630f7233a765e3abb",
+      "sf2_prototype_address": "0x8003D3E0",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP."
     },
     {
       "name": "PlayerGogglesCAS",
@@ -37174,6 +37206,36 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_i_joystick_set_default_mode.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "iJoystickSetFixedMode",
+      "address": "0x80050604",
+      "size": 112,
+      "source_path": "src/recovered/i_joystick_set_fixed_hang_mode.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mJoyBtnInfo": "0x8012FDD4"
+      },
+      "target_sha256": "2bfd5396b90826d055a7659bb2ef2160cd869e05c0eb5cb6e6e14b5c99bb750c",
+      "sf2_prototype_address": "0x8004D308",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name by position from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "iJoystickSetHangMode",
+      "address": "0x80050674",
+      "size": 112,
+      "source_path": "src/recovered/i_joystick_set_fixed_hang_mode.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mJoyBtnInfo": "0x8012FDD4"
+      },
+      "target_sha256": "444d77ae0df60b17551f5fc1210133d79e01ae8e71b481071276d007549db73a",
+      "sf2_prototype_address": "0x8004D368",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name by position from SF2 disc4 SYPHON.MAP."
+    },
+    {
       "name": "iJoystickSetSniperMode",
       "address": "0x800506E4",
       "size": 188,
@@ -37208,6 +37270,21 @@
       "sf2_prototype_address": "0x8004D45C",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_i_joystick_set_weapon_sel_mode.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "iJoystickSetDeactivateDirInputMode",
+      "address": "0x8005085C",
+      "size": 112,
+      "source_path": "src/recovered/i_joystick_set_deactivate_dir_input_mode.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mJoyBtnInfo": "0x8012FDD4"
+      },
+      "target_sha256": "53a3c53b6f9a334ede5fde96a596e8a117650a6155be4c56d739dad4a44c36ec",
+      "sf2_prototype_address": "0x8004D4F0",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name by position from SF2 disc4 SYPHON.MAP."
     },
     {
       "name": "iJoystickGobjReset",
