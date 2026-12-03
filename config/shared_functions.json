@@ -52,6 +52,26 @@
   },
   "functions": [
     {
+      "name": "PlasmaInitPalette",
+      "source_path": "src/recovered/plasma_init_palette.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800C4F10",
+      "size": 600,
+      "target_sha256": "309eb2d5fc53df4e1b033e3dad20cac3611ebcde0e018dd4b460ab4f0a0df638",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div",
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "mPlasmaPaletteRect": "0x801220B0",
+        "DrawSync": "0x800F4098",
+        "LoadImage": "0x800F42AC"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). PlasmaInitPalette: name from the SF2 prototype SYPHON.MAP (same position and 600-byte size as SF2 0x800BC3D8; callees DrawSync/LoadImage from the same MAP refs). Builds a 256-entry 15-bit CLUT by interpolating between colour keys {pos,r,g,b} and uploads it; mPlasmaPaletteRect (gp 0x801220B0, an 8-byte RECT) is a guessed name. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "ActivateSector",
       "source_path": "src/recovered/activate_sector.c",
       "source_project": "sf3_reconstruction",
