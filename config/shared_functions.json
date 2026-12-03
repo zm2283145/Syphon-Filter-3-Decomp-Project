@@ -52,6 +52,147 @@
   },
   "functions": [
     {
+      "name": "ssNearestChainObjectWithin",
+      "source_path": "src/recovered/ss_nearest_chain.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B5AA0",
+      "size": 80,
+      "target_sha256": "5b0f5f41f3547539af8379e5fd513dc9bf158a8fa93c91210d1eadafb32949d4",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "ssNearestChainValid": "0x8012205E",
+        "ssNearestChainDistance": "0x80122064",
+        "ssNearestChainObjectUpdate": "0x800B5924"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). Names are GUESSES (see file comment). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ssNearestChainNop",
+      "source_path": "src/recovered/ss_nearest_chain.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B5AF0",
+      "size": 8,
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "ssNearestChainValid": "0x8012205E",
+        "ssNearestChainDistance": "0x80122064",
+        "ssNearestChainObjectUpdate": "0x800B5924"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). Names are GUESSES (see file comment). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iCollisionTallyUpPositionAdjustments",
+      "source_path": "src/recovered/collision_tally_position_adjustments.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800BBC1C",
+      "size": 464,
+      "target_sha256": "7942b8d17b107c4ead8b672ea9f0bba1b229b5f899359499227377fa2a65315b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iCollisionZeroVector": "0x8010E1BC"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iCollisionTallyUpPositionAdjustments: SYPHON.MAP name (SF2 counterpart at the same position, same 464-byte size). Averages the per-object position adjustments: (max+min)/3 on X/Z and /4 on Y, starting from the 16-byte zero vector iCollisionZeroVector (guessed name). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "LosTransformFaceToWorld",
+      "source_path": "src/recovered/los_transform_face_to_world.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8009C904",
+      "size": 548,
+      "target_sha256": "47b2ea86dccb9ad837a49607874da0db6305e39633416435fbebed5442292bf0",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "ApplyMatrixLV": "0x800F3C60"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). LosTransformFaceToWorld: SYPHON.MAP name (SF2 counterpart at the same position after LOSSetupGTE, same 548-byte size). Transforms the three face vertices with ApplyMatrixLV plus the matrix translation, in place. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "LOSSetupGTE",
+      "address": "0x8009C750",
+      "size": 436,
+      "source_path": "src/asm/los_setup_gte.s",
+      "linker_symbols": {},
+      "target_sha256": "aa31fa61d917cc71a02e2af244af08c05c10e170c6f873045225bc2c777b1fd6",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "trapping add x3 at 0x8009C8A8,0x8009C8AC,0x8009C8B0; 36-byte frame (not 8-aligned) saving s0-s8 from 0(sp) with no ra slot; s8 as data base pointer; GTE ops: 3 MVMVA + ctc2/mtc2/mfc2 [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-b); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP (same position after InitBxv, same 436-byte size as SF2 0x80095160). Machine-converted from the retail disassembly (main-a dis2s.py) with a descriptive header; per-instruction commentary pending.",
+      "commentary_pending": true
+    },
+    {
+      "name": "iCollisionCopy_tEGSAnimFace_To_tEGSFace",
+      "source_path": "src/recovered/collision_copy_anim_face.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800BA8D4",
+      "size": 372,
+      "target_sha256": "7903b446c976c9257302d8719f9207f39f4692bc8ccf281998b8f79f0c12ae5f",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iCollisionCopy_tEGSAnimFace_To_tEGSFace: SYPHON.MAP name (SF2 counterpart at the same position, same 372-byte size). Copies an animated face (vertex pointers + normal pointer) into a flat face, reversing the winding and negating the normal when flip is set. gcc-2.7.2-cdk; the unused 8-byte local reproduces the empty frame. Compiler gcc-2.7.2-cdk. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iGameSysGobjForceFemaleSkeletonHackStep1",
+      "source_path": "src/recovered/game_sys_force_female_skeleton.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800C1F04",
+      "size": 336,
+      "target_sha256": "43b2777eae1a284570708caca443860070f35f5739cf9e74c1b3d851dd19df94",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mBonesModShoulderWidth": "0x801220A8",
+        "mBonesModArmLength": "0x80119BAC",
+        "iBonesModGetSkeletonType": "0x800C1EA8"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iGameSysGobjForceFemaleSkeletonHackStep1: SYPHON.MAP name (SF2 counterpart by size 336 and references iBonesModGetSkeletonType, mBonesModShoulderWidth, mBonesModArmLength). Writes per-skeleton shoulder width and arm lengths into the bone frames. The comparison kept in a boolean local reproduces retail's xori/beqz. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "CollisionGetBox",
+      "source_path": "src/recovered/collision_get_box.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8009F120",
+      "size": 324,
+      "target_sha256": "abffc1acd2a3abde422118cae448ad71b7b6dd3f31f180b1b84a7c77d8b5dadb",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "CollisionGetHumanSphereCenter": "0x8009F0E8",
+        "EGSFrameTransformPoint": "0x80025DC4"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). CollisionGetBox / CollisionHumanSphere2Cylinder: SYPHON.MAP names (SF2 counterparts at the same position, both 324 bytes; Sphere2Cylinder calls CollisionGetHumanSphereCenter, EGSFrameTransformPoint, CollisionGetBox as in SF2). CollisionGetBox copies the model box, flips Y and swaps min/max Y through the engine's inlined generic swap; the cylinder radius falls back to the largest box extent via a max helper. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "CollisionHumanSphere2Cylinder",
+      "source_path": "src/recovered/collision_get_box.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8009F264",
+      "size": 324,
+      "target_sha256": "777e7ce35bcb718afb54ad33d834358d432ec246892287e4ca472dc779df4ccd",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "CollisionGetHumanSphereCenter": "0x8009F0E8",
+        "EGSFrameTransformPoint": "0x80025DC4"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). CollisionHumanSphere2Cylinder: SYPHON.MAP name (see file comment). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "UseActionStringMsg",
       "source_path": "src/recovered/use_action_string_msg.c",
       "source_project": "sf3_reconstruction",
@@ -118,7 +259,7 @@
       "compiler": "gcc-2.7.2-psx",
       "assembler_flags": [],
       "linker_symbols": {
-        "losHitCount": "0x8012268C",
+        "losResultCount": "0x8012268C",
         "losSortedCount": "0x80122698",
         "losMaxDistance": "0x801226BC",
         "losHitsSorted": "0x80139380",
@@ -42232,9 +42373,7 @@
         "EGSMiscMemcpy": "0x80010750",
         "CameraGetMoveValue": "0x8002FB54"
       },
-      "target_sha256": "2424c53f0990f9b38e0949e8d7a1914e25608f222ba3015ec0f177f251608c15",
-      "rdata_address": "0x8010C084",
-      "rdata_sha256": "5dde3a3766e20dacdf11593c9b3e19970f9bb4b1ea6c7816d3e3fa72de2efa40",
+      "target_sha256": "2424c53f0990f9b38e0949e8d7a1914e25608f222ba3015ec0f177f251608c15", "rdata_address": "0x8010C084", "rdata_sha256": "5dde3a3766e20dacdf11593c9b3e19970f9bb4b1ea6c7816d3e3fa72de2efa40",
       "sf2_prototype_address": "0x8002E67C",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_camera_set_mode.c (SF2 main-a agent source); name from SF2 disc4 SYPHON.MAP."
