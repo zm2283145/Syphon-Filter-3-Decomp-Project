@@ -52,6 +52,25 @@
   },
   "functions": [
     {
+      "name": "iFriendlyGobjHandleEdges",
+      "source_path": "src/recovered/i_friendly_gobj_handle_edges.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800BF734",
+      "size": 564,
+      "target_sha256": "9dd9d1818f11e7ed3498623577e0e133ecc035cf8195862a0a2f71d7458c0050",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iEdgeListUpdateMovingEdgePositions": "0x800BCA14",
+        "iEdgeFind": "0x800BEA28",
+        "iEdgeValidate": "0x800BD764",
+        "CollisionGobj2ConstrainingEdge": "0x80092460",
+        "mEdgeConstrainInfo": "0x80119874",
+        "iEdgeCheckYRange": "0x800BF5A8"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iFriendlyGobjHandleEdges: name from the SF2 prototype SYPHON.MAP (SF2 0x800B6CAC, same 564 bytes, same callees). Tagged bit-array test written as a static inline (word and mask computed before the load). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iEdgeINT_IsIntersectXZLine2Line",
       "source_path": "src/recovered/edge_intersect_xz_line2line.c",
       "source_project": "sf3_reconstruction",
