@@ -102,6 +102,21 @@ compiled bytes.
 All 20,644 bytes match (the old 20,664-byte denominator included the 5 x 4
 padding bytes after the id words).
 
+The same manifest covers the FOG level modules and the DLF.RFF object modules:
+
+* FOG modules (GENERIC, AFRICA1, AFRICA2, JUNGLE3, ARENA1; runtime base
+  `0x80150950` from `config/level_overlay_functions.json`): id word `[0,4)`,
+  `.rdata` `[8, code_start)` and `.data` `[code_end, meaningful_end)` (before the
+  0xCD sector padding); 688 bytes in 14 objects (`level_overlay_data`; the 5 x 4
+  id-word padding bytes leave the denominator as for the BIN overlays).
+* OBJ_*.BNR modules with a nonzero tail after their code (GEN 44, INTR 60,
+  PARA 72, SCEN 1,584, SNKF 80, SNOW 64, VEH 128 = 2,032 bytes; nominal load
+  address 0, as in SF2): data from the code end up to the last nonzero word, in the
+  module's own `overlay_obj_*` category (`overlay_data` aggregate). The trailing
+  zero suffix stays excluded.
+
+Overlay data in all: 23,364 bytes in 38 objects, all rebuilt from C.
+
 ## CI behavior
 
 On pushes and pull requests, `.github/workflows/bytematch.yml` rebuilds the
