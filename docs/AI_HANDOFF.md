@@ -9,6 +9,18 @@ The original checkout at `D:\Claude\SF3` has separate unfinished user work.
 Do not overwrite or import it without reviewing its state.
 
 **Resumed at the user's request.** This source snapshot adds
+`getClosestEquivalentAngle`56 at retail80030358. Both original MAPs,
+strict complete56 identities, genuine incoming calls and8192 original
+native-delay/wrap/threshold cases qualify all eight images. First unchanged
+C in its actual source path matches all eight with ordinary CDK/default-G0
+and no new flags, GP or dependencies;1024 actual-C cases preserve output
+canaries. The signed wrapped32 difference selects zero or one4096-period
+adjustment and one min4/alignment4 output store. All full64 emitted
+sections remain protected, without neighboring8/padding/data/exclusive
+span or original formal/numeric-return ABI credit. All452 old entire ELFs,
+all341 old rows and every old unknown/private/full-allocation hold stay
+unchanged. Existing SF3 scopes and required production checks are unchanged.
+The prior source snapshot added
 `NPCSetGeneratorMaxActive`48 at retail80082914. Both original MAPs,
 complete native48 identities, the existing generatorInfo/table binding
 and4096 actual-delay/wrapped-index/alias cases precede first unchanged C
@@ -166,11 +178,11 @@ pickup note or private stash is not evidence of publication.
   Its SHA-256 is pinned in `config/bytematch.json`. Retail disc image:
   `D:\Claude\SF3\local\retail\Syphon Filter 3 (USA).bin`, pinned in
   `config/level_overlay_scope.json`. Neither binary is committed.
-- `config/shared_functions.json` has **341 exact C functions / 31,304 bytes**.
-  **340 / 31,252 bytes** lie in the main executable's ByteMatch code scope;
+- `config/shared_functions.json` has **342 exact C functions / 31,360 bytes**.
+  **341 / 31,308 bytes** lie in the main executable's ByteMatch code scope;
   one 52-byte shared function lies in an overlay.
 - The six standalone retail overlays have **164 exact C placements / 14,496
-  bytes**. Five FOG functions add288 bytes. The tracker has **509 exact physical placements / 46,036 bytes**
+  bytes**. Five FOG functions add288 bytes. The tracker has **510 exact physical placements / 46,092 bytes**
   overall. Its full code denominator is **1,255,808 bytes**; data scope is
   **20,664 target-only bytes**.
 - Six standalone overlay categories and four FOG level-overlay categories

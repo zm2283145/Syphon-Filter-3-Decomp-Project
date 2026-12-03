@@ -1,9 +1,23 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **341 exact C functions, 31,304 code bytes**:
-38 source adaptations from SF1, 186 from SF2, and 117 independently reconstructed
+The SF3 retail build now has **342 exact C functions, 31,360 code bytes**:
+38 source adaptations from SF1, 186 from SF2, and 118 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
+
+`getClosestEquivalentAngle` adds56 at retail `0x80030358`. Both original
+MAPs name the complete56; strict full-body identities and genuine incoming
+calls independently bind all eight images. Only two internal jumps
+relocate, both to entry+48. The routine compares the signed wrapped32
+difference against -2048/2048 and writes the input or its single-period
+4096 adjustment to one aligned word. All8192 original cases include
+threshold boundaries, raw32 wrap and real branch/store/JR delays;
+1024 actual-C cases also preserve output canaries. First unchanged
+actual-source C matches all eight with ordinary CDK/default-G0 and no
+new flags or dependencies. Every full emitted64-byte section is retained;
+only56 instruction bytes are credited. Native neighboring8 bytes are not
+read or claimed, and no exclusive/in-place64, original formal type or
+numeric return ABI is inferred.
 
 `NPCSetGeneratorMaxActive` adds the complete48 at retail `0x80082914`.
 Both original MAPs name the routine; its complete native shape and the

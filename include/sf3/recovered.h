@@ -73,6 +73,7 @@ int32_t iJoystickGobjShouldAllowTurning(const uint8_t *object);
 int32_t JoystickIsDirInputDeactivated(const uint8_t *object);
 void iGameCameraScriptedCamCollapsePathToSinglePoint(uint8_t *path,
                                                      int32_t count);
+void getClosestEquivalentAngle(int32_t angle, int32_t reference, int32_t *output);
 void iTextAnimateStringOff(uint8_t *node);
 void iTextGetWindowOffsets(const uint8_t *window, uint16_t *x,
                            uint16_t *y);
