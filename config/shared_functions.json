@@ -52,6 +52,73 @@
   },
   "functions": [
     {
+      "name": "iSndXAFrameCB",
+      "source_path": "src/recovered/sound_xa_frame_cb.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80090058",
+      "size": 72,
+      "target_sha256": "65488f4ffbe04009b9a43b8aef2300cc7c8f032e633bb4781226a8681ff0ea54",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SysPostMessage": "0x8002B608"
+      },
+      "sf2_prototype_address": "0x800891EC",
+      "sf2_prototype_size": 72,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x800891ec); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ssCheckpoint",
+      "source_path": "src/recovered/script_checkpoint.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B4D88",
+      "size": 112,
+      "target_sha256": "88a8c11bd1191497cf3de91da3813dc8a2c6a761734412adcb7fbbc362a98760",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gMissionFailedFar": "0x80122390",
+        "gPlayerInfo": "0x8012D79C",
+        "LevelCheckpointMsg": "0x8002E9AC",
+        "SaveCreateContinue": "0x800AFFB8"
+      },
+      "sf2_prototype_address": "0x800ACCFC",
+      "sf2_prototype_size": 144,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart at 0x800ACCFC (same position in the SF2 ss* sequence and same callee/behaviour; SF3 code differs). Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ssObjectiveOp",
+      "source_path": "src/recovered/script_objective_op.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B4C9C",
+      "size": 236,
+      "target_sha256": "a5988ced0a87fbee97f7e622dbbdb61990fc9f15a14205869d651937505f8399",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gObjectives": "0x801222C0",
+        "LevelObjectiveAdd": "0x8002F1D8",
+        "LevelObjectiveComplete": "0x8002E528",
+        "LevelObjectiveFail": "0x8002E9F4"
+      },
+      "source_provenance": "Own SF3 C reconstruction of an SF3-specific routine with no SF2/SF1 prototype MAP counterpart; the function name is a best guess in engine style. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ssParameterOp",
+      "source_path": "src/recovered/script_parameter_op.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B4DF8",
+      "size": 152,
+      "target_sha256": "e023ecca911f95de6b1d665880c6f124d98e2fcdf5e5b151539fdafe8eada385",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gObjectives": "0x801222C0",
+        "LevelObjectiveComplete": "0x8002E528"
+      },
+      "source_provenance": "Own SF3 C reconstruction of an SF3-specific routine with no SF2/SF1 prototype MAP counterpart; the function name is a best guess in engine style. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "ssNpcRadarBlink",
       "source_path": "src/recovered/script_npc_radar_blink.c",
       "source_project": "sf3_reconstruction",
