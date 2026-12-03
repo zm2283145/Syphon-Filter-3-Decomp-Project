@@ -11858,6 +11858,24 @@
       "behavior_notes": "Own native72: loaded fullword plus unchanged first input and same second word-address to one ENTRYONLY call; preserve full raw V0, iff nonzero store fullzero through original second input, return unchanged V0/no bool or guard. Original gPermHogFile MAP label only/min4 authored loadedword and output views, no original global-pointee-output/result types, validpointer/header/model format/bounds-owner-priorcontents/status/prototype/ABI claims. Full72 uniqueALL7/BOTHMAP72+SHAs/current283/private intervals/realGP beforeC; only real LUI20-LW24 pair and JAL32 vary/allotherwords fixed. FIRSTordinaryCDK/private-identicalpublic whole72ALL7 exact/defaultG8-G0/rootnoGP/no retry/variants/newtypes-flags-qualifiers-barriers-forcing-toolchange. All18 reachable/RA52S056SP60JR64NOP68; calleeentry/data/boot/alignment0extraC."
     },
     {
+      "name": "LevelGameObjectIsInvisibleClass",
+      "address": "0x8002E070",
+      "size": 104,
+      "source_path": "src/recovered/level_game_object_is_invisible_class.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gameObjectsInfo": "0x80121BFC",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "9b0a279bb59a794273cf6963617a60e47ec61651b14def686f3c24bdf3505ce9", "rdata_address": "0x8010BE6C", "rdata_sha256": "063e136fd6bc41e19f3bb5fe08c696c8e6e95a0800bd496dddb43b6cfa601ef7",
+      "sf2_prototype_address": "0x8002D1B0",
+      "source_project": "sf3",
+      "source_provenance": "Ported to SF3 from the SF2 match (SF2 integrator/main-a) - same source, SF3 header. Switch jump table placed at its retail .rdata address 0x8010BE6C (488 bytes; rdata_address/rdata_sha256, table bytes credited to data). Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx, maspsx --dont-force-G0. Whole function and table rebuild byte-exact against SF3 retail."
+    },
+    {
       "name": "LevelSetupLights",
       "address": "0x8002E0D8",
       "size": 192,
@@ -35165,6 +35183,32 @@
       "sf2_prototype_address": "0x800698C8",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_particle_delete_poly.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "particleAddPoly",
+      "address": "0x8006EE44",
+      "size": 376,
+      "source_path": "src/recovered/particle_add_poly.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8"
+      ],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "camera": "0x801224C0",
+        "EGSDisplayAddSprite": "0x800128E4",
+        "gMultiPlayerFlag": "0x80122374",
+        "camera2": "0x801224C4",
+        "camera2Particle": "0x80122544",
+        "EGSDisplayAddPoly": "0x80012960",
+        "EGSDisplayBuildTile1": "0x80012DBC",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "0cfae2c9783273a71e65c3317fb0bd10f9bab1127889056833768f49ec06ee7d",
+      "sf2_prototype_address": "0x800699D8",
+      "source_project": "sf3",
+      "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a), SF3 header. Movement-info camera field +248 and second gPlayerInfo record at +0x594 in SF3 (+224 / +0x55C in SF2). Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx, maspsx --dont-force-G0 -G8. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
       "name": "ParticleGroupFree",
