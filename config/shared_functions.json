@@ -9356,6 +9356,18 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_level_mission_center_msg.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "sf3_level_restart_fourth_call_view",
+      "address": "0x8002E3A8",
+      "size": 16,
+      "source_path": "src/recovered/level_empty_stub.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "target_sha256": "04aab7042349a045d34c0127ae917b727a1c9c7c5ae1c458c90c78fa6f6cfc46",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail (empty routine); name is a GUESS kept from existing SF3 linker symbols."
+    },
+    {
       "name": "LevelDoRestart",
       "address": "0x8002E3B8",
       "size": 68,
@@ -15881,6 +15893,21 @@
       "behavior_notes": "ThreeFULLnativewords: mandatorymutableframe,relative,inputvector12.Ifnodeword32nonnull: genuinePoint(input,relative,node.parentword32,local12); wrapnegatelocalY; RELOADframe.node beforeEACHstorelocalXYZtonode20/24/28 andbeforeBYTE44=1. Else Point(input,relative,NULL,local12),wrapnegatelocalY, storelocalXYZtoframe20/24/28. PreserveFULLPointreturnBOTHpaths; writesareNOTgatedonstatus. Real12BlocalsSP16/SP32, no arrays/stackpaddingcredit. No inventedframe/inputguard/errorfallback/units/normalization/originalfulltype/capacity/allocation/flagmeaning/calleeABI."
     },
     {
+      "name": "EGSFrameSetPositionParent",
+      "address": "0x800259A0",
+      "size": 60,
+      "source_path": "src/recovered/egs_frame_set_position_parent.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSFrameSetPosition": "0x800258D4"
+      },
+      "target_sha256": "9ccdcce7c3c1e9fd34e93a642768ce0c6807f702780b640c97f0e3460f2773fd",
+      "sf2_prototype_address": "0x80024C34",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP (shape as SF1 egs_frame_b.c)."
+    },
+    {
       "name": "EGSFrameGetPosition",
       "address": "0x800257A8",
       "size": 300,
@@ -18031,6 +18058,21 @@
       "behavior_notes": "PassFULLframe pointer in firstTWOwordslots thenFULLopaque rotationpointer to genuineEGSFrameRotateYXZ, preserveFULLreturnword.No addedNULLframe/rotation/nodeguard, fieldread/write, angleunit/narrowing,matrix/vectorlayout/allocation or originalformalABI claim.ExistingSfFrame reused. Genuinewhole224root+176neighbor/sharedcallroles are referencesONLY; no root/neighbor/SDKsourceC or extra bytecredit."
     },
     {
+      "name": "EGSFrameSetRotationParentYXZ",
+      "address": "0x80025070",
+      "size": 60,
+      "source_path": "src/recovered/egs_frame_set_rotation_parent_yxz.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSFrameSetRotationYXZ": "0x800250AC"
+      },
+      "target_sha256": "a66c9816c6a168f3835d54b69314607a2dbc9fb7ec0b1a6ad9d1a8a38cc4c30c",
+      "sf2_prototype_address": "0x80024304",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP (shape as SF1 egs_frame_b.c)."
+    },
+    {
       "name": "EGSFrameSetRotationYXZ",
       "address": "0x800250AC",
       "size": 176,
@@ -18046,6 +18088,21 @@
       "sf2_prototype_address": "0x80024340",
       "source_project": "sf3",
       "source_provenance": "Authored for SF3 from the retail bytes; names from the SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "EGSFrameSetRotationMatrixParent",
+      "address": "0x8002515C",
+      "size": 60,
+      "source_path": "src/recovered/egs_frame_set_rotation_matrix_parent.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSFrameSetRotationMatrix": "0x80025198"
+      },
+      "target_sha256": "cf2e8499247502c064e8cfd52671ee0da6e57c63f49241973d0efedd5c91ab62",
+      "sf2_prototype_address": "0x800243F0",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP (shape as SF1 egs_frame_b.c)."
     },
     {
       "name": "EGSFrameRotationMatrixOrthonormalize",
@@ -31006,6 +31063,19 @@
       "sf3_demo_pal_s_address": "0x80035E04"
     },
     {
+      "name": "iGameCameraUpdateTargetCollisionOffset",
+      "address": "0x80036380",
+      "size": 16,
+      "source_path": "src/recovered/i_game_camera_update_target_collision_offset.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "target_sha256": "70cab538e87be7b63bf98cc9e06170c5f74e6c879f7dec837c02f80d7d1525a2",
+      "sf2_prototype_address": "0x80035488",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name by position from SF2 disc4 SYPHON.MAP (SF3 body differs from SF2)."
+    },
+    {
       "name": "GameCameraModeGetDefaultLeadOffset",
       "address": "0x80036A0C",
       "size": 72,
@@ -34952,6 +35022,21 @@
       "sf2_prototype_address": "0x80064A6C",
       "source_project": "sf3",
       "source_provenance": "Authored for SF3; name from the SF2 disc4 SYPHON.MAP (DetachFromParent follows AttachToParent; one-line wrapper)."
+    },
+    {
+      "name": "MovementGobjDetachChildren",
+      "address": "0x800697C4",
+      "size": 56,
+      "source_path": "src/recovered/movement_gobj_detach_children.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "MovementGobjDetachFromParent": "0x800697A4"
+      },
+      "target_sha256": "cf8a55aa04bb159de4bfd1abafe53b4cf8fbfb05b436873c6418845f57eb622b",
+      "sf2_prototype_address": "0x80064A8C",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name by position from SF2 disc4 SYPHON.MAP (SF3 body differs from SF2)."
     },
     {
       "name": "MovementGobjUpdateVelocity",
