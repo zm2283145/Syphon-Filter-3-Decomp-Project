@@ -29,6 +29,35 @@
       "report_unit": "TITLE_iSetupTextPointers_139C"
     },
     {
+      "name": "iTitleStop",
+      "scope": "title_overlay",
+      "address": "0x801520AC",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 152,
+      "target_sha256": "6dac1a09b73896231260a609511194664e1488e849ed3130dc3aa689980e9fde",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x175C",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_stop.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "MemCardStop": "0x801482B0",
+        "mCursorPoly": "0x80158EF0",
+        "gTextCamera": "0x80122720",
+        "EGSDisplayDeletePoly": "0x800129C8",
+        "mData": "0x8015E5F0",
+        "EGSFileClose": "0x80026E94",
+        "InterfaceForceOff": "0x80058EE4",
+        "iRemoveWindows": "0x80151968",
+        "EGSDisplayPacketAreaFree": "0x80015D50",
+        "titleStopFlag_GUESS": "0x8012AB73",
+        "EGSDisplayTextOverMovies": "0x80017D1C"
+      },
+      "source_provenance": "Adapted from MIT-licensed SF2 recovered title_overlay_round40.c (SF2 TITLE iTitleStop); SF3 file handle at mData+0x18CEC and an extra byte-flag clear (flag name is a guess).",
+      "name_source": "SF2 prototype SYPHON.MAP name of the byte-matching SF2 counterpart",
+      "report_unit": "TITLE_iTitleStop_175C"
+    },
+    {
       "name": "iSaveReallyComplete",
       "scope": "title_overlay",
       "address": "0x80152144",
@@ -102,6 +131,28 @@
       "source_provenance": "Adapted unchanged from MIT-licensed SF2 recovered title_overlay_round23.c (SF2 TITLE iCardFileExist).",
       "name_source": "SF2 prototype SYPHON.MAP name of the byte-matching SF2 counterpart",
       "report_unit": "TITLE_iCardFileExist_2F18"
+    },
+    {
+      "name": "TitleScreenDone",
+      "scope": "title_overlay",
+      "address": "0x80154060",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 116,
+      "target_sha256": "f1998a00809a9957f2b9e9a60e3952577e8a0752027aa5503de945633a7bcfee",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x3710",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_screen_done.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "SysStopMovie": "0x8002C930",
+        "mData": "0x8015E5F0",
+        "gTextCamera": "0x80122720",
+        "EGSDisplayDeleteSprite": "0x80012918"
+      },
+      "source_provenance": "Adapted from MIT-licensed SF2 recovered title_overlay_round19.c (SF2 TITLE TitleScreenDone); SF3 clears 6 sprite rows instead of 5.",
+      "name_source": "SF2 prototype SYPHON.MAP name of the byte-matching SF2 counterpart",
+      "report_unit": "TITLE_TitleScreenDone_3710"
     },
     {
       "name": "iSetTextRect",
