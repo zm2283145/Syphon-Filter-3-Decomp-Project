@@ -52,6 +52,20 @@
   },
   "functions": [
     {
+      "name": "ssSetSelectedItem",
+      "source_path": "src/recovered/script_set_selected_item.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B5828",
+      "size": 16,
+      "target_sha256": "c0d3bb5f5f2b3ee8203d5ed4ef953c3cf19baa000519905ff46a82e0323dd483",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "ssScriptSelectedItem": "0x80121E40"
+      },
+      "source_provenance": "Own SF3 C reconstruction of an SF3-specific routine with no SF2/SF1 prototype MAP counterpart; the function name is a best guess in engine style. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "ssMoviePlay",
       "source_path": "src/recovered/script_movie_play.c",
       "source_project": "sf3_reconstruction",
