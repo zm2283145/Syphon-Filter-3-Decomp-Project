@@ -52,6 +52,34 @@
   },
   "functions": [
     {
+      "name": "iCollisionCopy_tEGSAnimFace_To_tEGSFace",
+      "source_path": "src/recovered/collision_copy_anim_face.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800BA8D4",
+      "size": 372,
+      "target_sha256": "7903b446c976c9257302d8719f9207f39f4692bc8ccf281998b8f79f0c12ae5f",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iCollisionCopy_tEGSAnimFace_To_tEGSFace: SYPHON.MAP name (SF2 counterpart at the same position, same 372-byte size). Copies an animated face (vertex pointers + normal pointer) into a flat face, reversing the winding and negating the normal when flip is set. gcc-2.7.2-cdk; the unused 8-byte local reproduces the empty frame. Compiler gcc-2.7.2-cdk. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iGameSysGobjForceFemaleSkeletonHackStep1",
+      "source_path": "src/recovered/game_sys_force_female_skeleton.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800C1F04",
+      "size": 336,
+      "target_sha256": "43b2777eae1a284570708caca443860070f35f5739cf9e74c1b3d851dd19df94",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mBonesModShoulderWidth": "0x801220A8",
+        "mBonesModArmLength": "0x80119BAC",
+        "iBonesModGetSkeletonType": "0x800C1EA8"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iGameSysGobjForceFemaleSkeletonHackStep1: SYPHON.MAP name (SF2 counterpart by size 336 and references iBonesModGetSkeletonType, mBonesModShoulderWidth, mBonesModArmLength). Writes per-skeleton shoulder width and arm lengths into the bone frames. The comparison kept in a boolean local reproduces retail's xori/beqz. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "CollisionGetBox",
       "source_path": "src/recovered/collision_get_box.c",
       "source_project": "sf3_reconstruction",
