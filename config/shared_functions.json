@@ -38079,6 +38079,27 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_movement_gobj_move_cas.c (SF2 main-a agent source), adapted: SF3 scratchpad call macros; name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "MovementGobjCrouchCAS",
+      "address": "0x8006E56C",
+      "size": 376,
+      "source_path": "src/recovered/movement_gobj_crouch_cas.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--absolute-externs=gGobjArray,gPlayerInfo,gPlayer2Info"
+      ],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "gPlayerInfo": "0x8012D79C",
+        "gPlayer2Info": "0x8012DD30",
+        "FriendlyGobjEdgeProcess": "0x800C0C88",
+        "CASRequestAction": "0x80043DC4"
+      },
+      "target_sha256": "37af25ddc6344570675c1a2d7dcbe11dd9ca53ede12c9b1ef3bb471bf926893b",
+      "sf2_prototype_address": "0x800691D0",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail. Name from SF2 SYPHON.MAP by position (376 bytes in both games). gPlayer2Info is a guessed name."
+    },
+    {
       "name": "MovementGobjGetSetPositionCAS",
       "address": "0x8006EA58",
       "size": 328,
