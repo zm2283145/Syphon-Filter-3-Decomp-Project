@@ -30,9 +30,14 @@ def load_manifest():
     manifest = json.loads(MANIFEST.read_text())
     if manifest["version"] != "SCUS_946.40_MAIN":
         raise ValueError("Unexpected matching version")
-    names = [item["name"] for item in manifest["functions"]]
-    if len(names) != len(set(names)) or not names:
+    # A prototype-map name may appear at two addresses; (name, address) is the key.
+    pairs = [(item["name"], int(item["address"], 16)) for item in manifest["functions"]]
+    if len(pairs) != len(set(pairs)) or not pairs:
         raise ValueError("Duplicate or empty function list")
+    stems = [Path(path).stem.lower()
+             for path in {item["source_path"] for item in manifest["functions"]}]
+    if len(stems) != len(set(stems)):
+        raise ValueError("Source file names must differ by more than letter case")
     for item in manifest["functions"]:
         address = int(item["address"], 16)
         if address % 4 or item["size"] <= 0 or item["size"] % 4:

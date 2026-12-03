@@ -1,0 +1,2060 @@
+{
+  "schema_version": 1,
+  "target": "SF3 NTSC-U retail",
+  "image_sha256": "2c36429649e50036fd5c9187bdc3ff23e04039499e7cdf1aba5cfd5a3badcb38",
+  "scope": "SF3 NTSC-U retail DLF.RFF object-behaviour modules (OBJ_*.BNR), each unique module counted once as overlay code. Code interval = offset 0 to the final JR RA plus delay slot; trailing bytes (zero padding, and in some modules small constant tables) are not counted and get no data credit. Position-independent MIPS loaded into a heap buffer by INIT; placements list every FOG record-2 (DLF.RFF) copy.",
+  "modules": [
+    {
+      "id": "OBJ_BEAM",
+      "category_id": "overlay_obj_beam",
+      "name": "OBJ_BEAM.BNR",
+      "file": "BNR/OBJ_BEAM.BNR",
+      "input": "local/bnr/OBJ_BEAM.BNR",
+      "file_size": 488,
+      "file_sha256": "222fc9c7c3ca4834b5ec991e5bf91ca47992443a4bcc4070e159e04ea0f3abd1",
+      "code": {
+        "start": "0x0",
+        "end": "0x1C4",
+        "sha256": "c4d1a5dd67b23ec83ac30d8083d05ca0312b86a04d5a516ea0c7106ad0bb1c82"
+      },
+      "tail_nonzero": false,
+      "placements": [
+        {
+          "fog_path": "FOG/AFRICA1.FOG",
+          "fog_lba": 7333,
+          "dlf_record_sector": 491,
+          "dlf_chunk_offset": 86408,
+          "offset_in_dlf": 86580
+        },
+        {
+          "fog_path": "FOG/AFRICA2.FOG",
+          "fog_lba": 9440,
+          "dlf_record_sector": 443,
+          "dlf_chunk_offset": 114004,
+          "offset_in_dlf": 114244
+        },
+        {
+          "fog_path": "FOG/LONDON1.FOG",
+          "fog_lba": 16246,
+          "dlf_record_sector": 467,
+          "dlf_chunk_offset": 88692,
+          "offset_in_dlf": 88868
+        },
+        {
+          "fog_path": "FOG/MCAVES.FOG",
+          "fog_lba": 21268,
+          "dlf_record_sector": 439,
+          "dlf_chunk_offset": 109036,
+          "offset_in_dlf": 109260
+        },
+        {
+          "fog_path": "FOG/RIDGE.FOG",
+          "fog_lba": 22829,
+          "dlf_record_sector": 509,
+          "dlf_chunk_offset": 98540,
+          "offset_in_dlf": 98716
+        },
+        {
+          "fog_path": "FOG/TRIAGE1.FOG",
+          "fog_lba": 30903,
+          "dlf_record_sector": 498,
+          "dlf_chunk_offset": 89808,
+          "offset_in_dlf": 89948
+        },
+        {
+          "fog_path": "FOG/TRIAGE2.FOG",
+          "fog_lba": 32560,
+          "dlf_record_sector": 434,
+          "dlf_chunk_offset": 66420,
+          "offset_in_dlf": 66596
+        },
+        {
+          "fog_path": "FOG2/ARENA01.FOG",
+          "fog_lba": 34111,
+          "dlf_record_sector": 493,
+          "dlf_chunk_offset": 87848,
+          "offset_in_dlf": 88008
+        },
+        {
+          "fog_path": "FOG2/ARENA08.FOG",
+          "fog_lba": 45740,
+          "dlf_record_sector": 493,
+          "dlf_chunk_offset": 82436,
+          "offset_in_dlf": 82612
+        },
+        {
+          "fog_path": "FOG2/ARENA14.FOG",
+          "fog_lba": 54338,
+          "dlf_record_sector": 460,
+          "dlf_chunk_offset": 57572,
+          "offset_in_dlf": 57632
+        },
+        {
+          "fog_path": "FOG2/ARENA19.FOG",
+          "fog_lba": 60651,
+          "dlf_record_sector": 396,
+          "dlf_chunk_offset": 53836,
+          "offset_in_dlf": 53896
+        }
+      ]
+    },
+    {
+      "id": "OBJ_DOOR",
+      "category_id": "overlay_obj_door",
+      "name": "OBJ_DOOR.BNR",
+      "file": "BNR/OBJ_DOOR.BNR",
+      "input": "local/bnr/OBJ_DOOR.BNR",
+      "file_size": 3096,
+      "file_sha256": "8798f4c3b1dcd9e01ca2f945b58217f034be5c4f388950c77cfa744fb00a33d5",
+      "code": {
+        "start": "0x0",
+        "end": "0xBF8",
+        "sha256": "27b3b8dec037bd90b8fe96de8e9694386ce4a393702aa6509b14b45e3c4781b2"
+      },
+      "tail_nonzero": false,
+      "placements": [
+        {
+          "fog_path": "FOG/AFGHAN1.FOG",
+          "fog_lba": 2411,
+          "dlf_record_sector": 444,
+          "dlf_chunk_offset": 89920,
+          "offset_in_dlf": 90076
+        },
+        {
+          "fog_path": "FOG/JUNGLE2.FOG",
+          "fog_lba": 13255,
+          "dlf_record_sector": 499,
+          "dlf_chunk_offset": 107248,
+          "offset_in_dlf": 107356
+        },
+        {
+          "fog_path": "FOG/JUNGLE3.FOG",
+          "fog_lba": 14876,
+          "dlf_record_sector": 503,
+          "dlf_chunk_offset": 99712,
+          "offset_in_dlf": 99836
+        },
+        {
+          "fog_path": "FOG/LONDON2.FOG",
+          "fog_lba": 18140,
+          "dlf_record_sector": 476,
+          "dlf_chunk_offset": 87584,
+          "offset_in_dlf": 87792
+        },
+        {
+          "fog_path": "FOG/MCAVES.FOG",
+          "fog_lba": 21268,
+          "dlf_record_sector": 439,
+          "dlf_chunk_offset": 109036,
+          "offset_in_dlf": 109748
+        },
+        {
+          "fog_path": "FOG/RIDGE.FOG",
+          "fog_lba": 22829,
+          "dlf_record_sector": 509,
+          "dlf_chunk_offset": 98540,
+          "offset_in_dlf": 99204
+        },
+        {
+          "fog_path": "FOG/SENATE.FOG",
+          "fog_lba": 24479,
+          "dlf_record_sector": 473,
+          "dlf_chunk_offset": 88756,
+          "offset_in_dlf": 88912
+        },
+        {
+          "fog_path": "FOG/TOKYO.FOG",
+          "fog_lba": 29147,
+          "dlf_record_sector": 514,
+          "dlf_chunk_offset": 87568,
+          "offset_in_dlf": 87728
+        }
+      ]
+    },
+    {
+      "id": "OBJ_DORP",
+      "category_id": "overlay_obj_dorp",
+      "name": "OBJ_DORP.BNR",
+      "file": "BNR/OBJ_DORP.BNR",
+      "input": "local/bnr/OBJ_DORP.BNR",
+      "file_size": 3552,
+      "file_sha256": "ee9144f69b24453af0eb0f46d6e1fb6ed10eb287b28ed86bd99c4cf6a1537dd9",
+      "code": {
+        "start": "0x0",
+        "end": "0xDC0",
+        "sha256": "4528af448e1a63e34adf5358be468d59c4e4d6f5459876407bb0f8400df531cf"
+      },
+      "tail_nonzero": false,
+      "placements": [
+        {
+          "fog_path": "FOG/AFRICA2.FOG",
+          "fog_lba": 9440,
+          "dlf_record_sector": 443,
+          "dlf_chunk_offset": 114004,
+          "offset_in_dlf": 114732
+        },
+        {
+          "fog_path": "FOG/LONDON2.FOG",
+          "fog_lba": 18140,
+          "dlf_record_sector": 476,
+          "dlf_chunk_offset": 87584,
+          "offset_in_dlf": 90888
+        },
+        {
+          "fog_path": "FOG/LONDON3.FOG",
+          "fog_lba": 19743,
+          "dlf_record_sector": 462,
+          "dlf_chunk_offset": 85292,
+          "offset_in_dlf": 85432
+        },
+        {
+          "fog_path": "FOG/MCAVES.FOG",
+          "fog_lba": 21268,
+          "dlf_record_sector": 439,
+          "dlf_chunk_offset": 109036,
+          "offset_in_dlf": 112844
+        },
+        {
+          "fog_path": "FOG/SENATE.FOG",
+          "fog_lba": 24479,
+          "dlf_record_sector": 473,
+          "dlf_chunk_offset": 88756,
+          "offset_in_dlf": 92008
+        },
+        {
+          "fog_path": "FOG/SENATE2.FOG",
+          "fog_lba": 26041,
+          "dlf_record_sector": 411,
+          "dlf_chunk_offset": 114756,
+          "offset_in_dlf": 114932
+        },
+        {
+          "fog_path": "FOG/TOKYO.FOG",
+          "fog_lba": 29147,
+          "dlf_record_sector": 514,
+          "dlf_chunk_offset": 87568,
+          "offset_in_dlf": 90824
+        },
+        {
+          "fog_path": "FOG2/ARENA09.FOG",
+          "fog_lba": 47159,
+          "dlf_record_sector": 445,
+          "dlf_chunk_offset": 94792,
+          "offset_in_dlf": 94936
+        }
+      ]
+    },
+    {
+      "id": "OBJ_EFX",
+      "category_id": "overlay_obj_efx",
+      "name": "OBJ_EFX.BNR",
+      "file": "BNR/OBJ_EFX.BNR",
+      "input": "local/bnr/OBJ_EFX.BNR",
+      "file_size": 520,
+      "file_sha256": "929988f28fabcd5b1da2ea7500016c28d5aa472df8191828fb41a4dc6f5fe580",
+      "code": {
+        "start": "0x0",
+        "end": "0x1E8",
+        "sha256": "147ea98e7b636eb24dfe8c61b24758c38e5d1b03096aa2b386969b083f07fb9a"
+      },
+      "tail_nonzero": false,
+      "placements": [
+        {
+          "fog_path": "FOG/AFGHAN2.FOG",
+          "fog_lba": 4226,
+          "dlf_record_sector": 504,
+          "dlf_chunk_offset": 76888,
+          "offset_in_dlf": 77012
+        },
+        {
+          "fog_path": "FOG/AFRICA1.FOG",
+          "fog_lba": 7333,
+          "dlf_record_sector": 491,
+          "dlf_chunk_offset": 86408,
+          "offset_in_dlf": 87068
+        },
+        {
+          "fog_path": "FOG/AFRICA2.FOG",
+          "fog_lba": 9440,
+          "dlf_record_sector": 443,
+          "dlf_chunk_offset": 114004,
+          "offset_in_dlf": 118284
+        },
+        {
+          "fog_path": "FOG/JUNGLE.FOG",
+          "fog_lba": 11545,
+          "dlf_record_sector": 410,
+          "dlf_chunk_offset": 97164,
+          "offset_in_dlf": 97320
+        },
+        {
+          "fog_path": "FOG/LONDON1.FOG",
+          "fog_lba": 16246,
+          "dlf_record_sector": 467,
+          "dlf_chunk_offset": 88692,
+          "offset_in_dlf": 89356
+        },
+        {
+          "fog_path": "FOG/LONDON2.FOG",
+          "fog_lba": 18140,
+          "dlf_record_sector": 476,
+          "dlf_chunk_offset": 87584,
+          "offset_in_dlf": 94440
+        },
+        {
+          "fog_path": "FOG/LONDON3.FOG",
+          "fog_lba": 19743,
+          "dlf_record_sector": 462,
+          "dlf_chunk_offset": 85292,
+          "offset_in_dlf": 88984
+        },
+        {
+          "fog_path": "FOG/MCAVES.FOG",
+          "fog_lba": 21268,
+          "dlf_record_sector": 439,
+          "dlf_chunk_offset": 109036,
+          "offset_in_dlf": 116396
+        },
+        {
+          "fog_path": "FOG/RIDGE.FOG",
+          "fog_lba": 22829,
+          "dlf_record_sector": 509,
+          "dlf_chunk_offset": 98540,
+          "offset_in_dlf": 102300
+        },
+        {
+          "fog_path": "FOG/SENATE.FOG",
+          "fog_lba": 24479,
+          "dlf_record_sector": 473,
+          "dlf_chunk_offset": 88756,
+          "offset_in_dlf": 95560
+        },
+        {
+          "fog_path": "FOG/SENATE2.FOG",
+          "fog_lba": 26041,
+          "dlf_record_sector": 411,
+          "dlf_chunk_offset": 114756,
+          "offset_in_dlf": 118484
+        },
+        {
+          "fog_path": "FOG/SNOWCAMP.FOG",
+          "fog_lba": 27532,
+          "dlf_record_sector": 473,
+          "dlf_chunk_offset": 81440,
+          "offset_in_dlf": 81580
+        },
+        {
+          "fog_path": "FOG/TRIAGE2.FOG",
+          "fog_lba": 32560,
+          "dlf_record_sector": 434,
+          "dlf_chunk_offset": 66420,
+          "offset_in_dlf": 67084
+        },
+        {
+          "fog_path": "FOG2/ARENA01.FOG",
+          "fog_lba": 34111,
+          "dlf_record_sector": 493,
+          "dlf_chunk_offset": 87848,
+          "offset_in_dlf": 88496
+        }
+      ]
+    },
+    {
+      "id": "OBJ_ELEV",
+      "category_id": "overlay_obj_elev",
+      "name": "OBJ_ELEV.BNR",
+      "file": "BNR/OBJ_ELEV.BNR",
+      "input": "local/bnr/OBJ_ELEV.BNR",
+      "file_size": 2608,
+      "file_sha256": "c0c7cb5599a0ee326f771c2df3bce77c37801bf473fb190a6e7698fd11aa9ddc",
+      "code": {
+        "start": "0x0",
+        "end": "0xA0C",
+        "sha256": "3a10405fa1c603e29e4e50d75d9bbb44218454ee5664fdfdd2856ce15638c345"
+      },
+      "tail_nonzero": false,
+      "placements": [
+        {
+          "fog_path": "FOG/AFRICA2.FOG",
+          "fog_lba": 9440,
+          "dlf_record_sector": 443,
+          "dlf_chunk_offset": 114004,
+          "offset_in_dlf": 118804
+        },
+        {
+          "fog_path": "FOG/LONDON1.FOG",
+          "fog_lba": 16246,
+          "dlf_record_sector": 467,
+          "dlf_chunk_offset": 88692,
+          "offset_in_dlf": 89876
+        },
+        {
+          "fog_path": "FOG/MCAVES.FOG",
+          "fog_lba": 21268,
+          "dlf_record_sector": 439,
+          "dlf_chunk_offset": 109036,
+          "offset_in_dlf": 116916
+        }
+      ]
+    },
+    {
+      "id": "OBJ_FIRE",
+      "category_id": "overlay_obj_fire",
+      "name": "OBJ_FIRE.BNR",
+      "file": "BNR/OBJ_FIRE.BNR",
+      "input": "local/bnr/OBJ_FIRE.BNR",
+      "file_size": 608,
+      "file_sha256": "0fbe47416220c66f4c666ec15a459219ec2a762b41aeeb08da8bea62e394a07a",
+      "code": {
+        "start": "0x0",
+        "end": "0x240",
+        "sha256": "4f6ddabd201a7ad698bb71db5e50f54b69ef286a0145df48bd35729de3f6efab"
+      },
+      "tail_nonzero": false,
+      "placements": [
+        {
+          "fog_path": "FOG/AFGHAN1.FOG",
+          "fog_lba": 2411,
+          "dlf_record_sector": 444,
+          "dlf_chunk_offset": 89920,
+          "offset_in_dlf": 93172
+        },
+        {
+          "fog_path": "FOG/AFGHAN2.FOG",
+          "fog_lba": 4226,
+          "dlf_record_sector": 504,
+          "dlf_chunk_offset": 76888,
+          "offset_in_dlf": 77532
+        },
+        {
+          "fog_path": "FOG/AFGHAN3.FOG",
+          "fog_lba": 5886,
+          "dlf_record_sector": 477,
+          "dlf_chunk_offset": 84288,
+          "offset_in_dlf": 84380
+        },
+        {
+          "fog_path": "FOG/AFRICA1.FOG",
+          "fog_lba": 7333,
+          "dlf_record_sector": 491,
+          "dlf_chunk_offset": 86408,
+          "offset_in_dlf": 87588
+        },
+        {
+          "fog_path": "FOG/AFRICA2.FOG",
+          "fog_lba": 9440,
+          "dlf_record_sector": 443,
+          "dlf_chunk_offset": 114004,
+          "offset_in_dlf": 121412
+        },
+        {
+          "fog_path": "FOG/JUNGLE.FOG",
+          "fog_lba": 11545,
+          "dlf_record_sector": 410,
+          "dlf_chunk_offset": 97164,
+          "offset_in_dlf": 97840
+        },
+        {
+          "fog_path": "FOG/LONDON2.FOG",
+          "fog_lba": 18140,
+          "dlf_record_sector": 476,
+          "dlf_chunk_offset": 87584,
+          "offset_in_dlf": 94960
+        },
+        {
+          "fog_path": "FOG/LONDON3.FOG",
+          "fog_lba": 19743,
+          "dlf_record_sector": 462,
+          "dlf_chunk_offset": 85292,
+          "offset_in_dlf": 89504
+        },
+        {
+          "fog_path": "FOG/MCAVES.FOG",
+          "fog_lba": 21268,
+          "dlf_record_sector": 439,
+          "dlf_chunk_offset": 109036,
+          "offset_in_dlf": 119524
+        },
+        {
+          "fog_path": "FOG/SENATE2.FOG",
+          "fog_lba": 26041,
+          "dlf_record_sector": 411,
+          "dlf_chunk_offset": 114756,
+          "offset_in_dlf": 119004
+        },
+        {
+          "fog_path": "FOG/SNOWCAMP.FOG",
+          "fog_lba": 27532,
+          "dlf_record_sector": 473,
+          "dlf_chunk_offset": 81440,
+          "offset_in_dlf": 82100
+        },
+        {
+          "fog_path": "FOG/TRIAGE1.FOG",
+          "fog_lba": 30903,
+          "dlf_record_sector": 498,
+          "dlf_chunk_offset": 89808,
+          "offset_in_dlf": 90436
+        },
+        {
+          "fog_path": "FOG/TRIAGE2.FOG",
+          "fog_lba": 32560,
+          "dlf_record_sector": 434,
+          "dlf_chunk_offset": 66420,
+          "offset_in_dlf": 67604
+        },
+        {
+          "fog_path": "FOG2/ARENA08.FOG",
+          "fog_lba": 45740,
+          "dlf_record_sector": 493,
+          "dlf_chunk_offset": 82436,
+          "offset_in_dlf": 83100
+        }
+      ]
+    },
+    {
+      "id": "OBJ_FNPC",
+      "category_id": "overlay_obj_fnpc",
+      "name": "OBJ_FNPC.BNR",
+      "file": "BNR/OBJ_FNPC.BNR",
+      "input": "local/bnr/OBJ_FNPC.BNR",
+      "file_size": 10408,
+      "file_sha256": "9f4c7603b435d2079d75d7041ce56f1ecb08f69741aa03d739eb6d4ca69fb500",
+      "code": {
+        "start": "0x0",
+        "end": "0x1B5C",
+        "sha256": "48dfc87eec7ff51804d56dbe0cb18a83d48b2234afd5407f35b244249e0346d7"
+      },
+      "tail_nonzero": false,
+      "placements": [
+        {
+          "fog_path": "FOG/AFGHAN1.FOG",
+          "fog_lba": 2411,
+          "dlf_record_sector": 444,
+          "dlf_chunk_offset": 89920,
+          "offset_in_dlf": 93780
+        },
+        {
+          "fog_path": "FOG/JUNGLE.FOG",
+          "fog_lba": 11545,
+          "dlf_record_sector": 410,
+          "dlf_chunk_offset": 97164,
+          "offset_in_dlf": 98448
+        },
+        {
+          "fog_path": "FOG/LONDON2.FOG",
+          "fog_lba": 18140,
+          "dlf_record_sector": 476,
+          "dlf_chunk_offset": 87584,
+          "offset_in_dlf": 95568
+        },
+        {
+          "fog_path": "FOG/LONDON3.FOG",
+          "fog_lba": 19743,
+          "dlf_record_sector": 462,
+          "dlf_chunk_offset": 85292,
+          "offset_in_dlf": 90112
+        }
+      ]
+    },
+    {
+      "id": "OBJ_GEN",
+      "category_id": "overlay_obj_gen",
+      "name": "OBJ_GEN.BNR",
+      "file": "BNR/OBJ_GEN.BNR",
+      "input": "local/bnr/OBJ_GEN.BNR",
+      "file_size": 1872,
+      "file_sha256": "e0be74d77530cd2f669f49a5554f3e01c34f0d5d4dcf80d6443fd871e5eecada",
+      "code": {
+        "start": "0x0",
+        "end": "0x714",
+        "sha256": "bb42dd5f1ed404e557d93ecc561fc83aa97de0a4afa18d5400ed5e1021704ea2"
+      },
+      "tail_nonzero": true,
+      "placements": [
+        {
+          "fog_path": "FOG/AFGHAN1.FOG",
+          "fog_lba": 2411,
+          "dlf_record_sector": 444,
+          "dlf_chunk_offset": 89920,
+          "offset_in_dlf": 104188
+        },
+        {
+          "fog_path": "FOG/AFGHAN2.FOG",
+          "fog_lba": 4226,
+          "dlf_record_sector": 504,
+          "dlf_chunk_offset": 76888,
+          "offset_in_dlf": 78140
+        },
+        {
+          "fog_path": "FOG/AFGHAN3.FOG",
+          "fog_lba": 5886,
+          "dlf_record_sector": 477,
+          "dlf_chunk_offset": 84288,
+          "offset_in_dlf": 84988
+        },
+        {
+          "fog_path": "FOG/AFRICA1.FOG",
+          "fog_lba": 7333,
+          "dlf_record_sector": 491,
+          "dlf_chunk_offset": 86408,
+          "offset_in_dlf": 88196
+        },
+        {
+          "fog_path": "FOG/AFRICA2.FOG",
+          "fog_lba": 9440,
+          "dlf_record_sector": 443,
+          "dlf_chunk_offset": 114004,
+          "offset_in_dlf": 122020
+        },
+        {
+          "fog_path": "FOG/JUNGLE.FOG",
+          "fog_lba": 11545,
+          "dlf_record_sector": 410,
+          "dlf_chunk_offset": 97164,
+          "offset_in_dlf": 108856
+        },
+        {
+          "fog_path": "FOG/JUNGLE2.FOG",
+          "fog_lba": 13255,
+          "dlf_record_sector": 499,
+          "dlf_chunk_offset": 107248,
+          "offset_in_dlf": 110452
+        },
+        {
+          "fog_path": "FOG/JUNGLE3.FOG",
+          "fog_lba": 14876,
+          "dlf_record_sector": 503,
+          "dlf_chunk_offset": 99712,
+          "offset_in_dlf": 102932
+        },
+        {
+          "fog_path": "FOG/LONDON1.FOG",
+          "fog_lba": 16246,
+          "dlf_record_sector": 467,
+          "dlf_chunk_offset": 88692,
+          "offset_in_dlf": 92484
+        },
+        {
+          "fog_path": "FOG/LONDON2.FOG",
+          "fog_lba": 18140,
+          "dlf_record_sector": 476,
+          "dlf_chunk_offset": 87584,
+          "offset_in_dlf": 105976
+        },
+        {
+          "fog_path": "FOG/MCAVES.FOG",
+          "fog_lba": 21268,
+          "dlf_record_sector": 439,
+          "dlf_chunk_offset": 109036,
+          "offset_in_dlf": 120132
+        },
+        {
+          "fog_path": "FOG/RIDGE.FOG",
+          "fog_lba": 22829,
+          "dlf_record_sector": 509,
+          "dlf_chunk_offset": 98540,
+          "offset_in_dlf": 102820
+        },
+        {
+          "fog_path": "FOG/SENATE.FOG",
+          "fog_lba": 24479,
+          "dlf_record_sector": 473,
+          "dlf_chunk_offset": 88756,
+          "offset_in_dlf": 96080
+        },
+        {
+          "fog_path": "FOG/SENATE2.FOG",
+          "fog_lba": 26041,
+          "dlf_record_sector": 411,
+          "dlf_chunk_offset": 114756,
+          "offset_in_dlf": 119612
+        },
+        {
+          "fog_path": "FOG/SNOWCAMP.FOG",
+          "fog_lba": 27532,
+          "dlf_record_sector": 473,
+          "dlf_chunk_offset": 81440,
+          "offset_in_dlf": 82708
+        },
+        {
+          "fog_path": "FOG/TOKYO.FOG",
+          "fog_lba": 29147,
+          "dlf_record_sector": 514,
+          "dlf_chunk_offset": 87568,
+          "offset_in_dlf": 94376
+        },
+        {
+          "fog_path": "FOG/TRIAGE1.FOG",
+          "fog_lba": 30903,
+          "dlf_record_sector": 498,
+          "dlf_chunk_offset": 89808,
+          "offset_in_dlf": 91044
+        },
+        {
+          "fog_path": "FOG/TRIAGE2.FOG",
+          "fog_lba": 32560,
+          "dlf_record_sector": 434,
+          "dlf_chunk_offset": 66420,
+          "offset_in_dlf": 68212
+        },
+        {
+          "fog_path": "FOG2/ARENA01.FOG",
+          "fog_lba": 34111,
+          "dlf_record_sector": 493,
+          "dlf_chunk_offset": 87848,
+          "offset_in_dlf": 89016
+        },
+        {
+          "fog_path": "FOG2/ARENA02.FOG",
+          "fog_lba": 35524,
+          "dlf_record_sector": 493,
+          "dlf_chunk_offset": 88396,
+          "offset_in_dlf": 88504
+        },
+        {
+          "fog_path": "FOG2/ARENA03.FOG",
+          "fog_lba": 37492,
+          "dlf_record_sector": 413,
+          "dlf_chunk_offset": 82892,
+          "offset_in_dlf": 83016
+        },
+        {
+          "fog_path": "FOG2/ARENA04.FOG",
+          "fog_lba": 39343,
+          "dlf_record_sector": 429,
+          "dlf_chunk_offset": 86376,
+          "offset_in_dlf": 86516
+        },
+        {
+          "fog_path": "FOG2/ARENA05.FOG",
+          "fog_lba": 41257,
+          "dlf_record_sector": 445,
+          "dlf_chunk_offset": 97592,
+          "offset_in_dlf": 97700
+        },
+        {
+          "fog_path": "FOG2/ARENA06.FOG",
+          "fog_lba": 42973,
+          "dlf_record_sector": 493,
+          "dlf_chunk_offset": 89544,
+          "offset_in_dlf": 89684
+        },
+        {
+          "fog_path": "FOG2/ARENA07.FOG",
+          "fog_lba": 44351,
+          "dlf_record_sector": 461,
+          "dlf_chunk_offset": 85096,
+          "offset_in_dlf": 85236
+        },
+        {
+          "fog_path": "FOG2/ARENA08.FOG",
+          "fog_lba": 45740,
+          "dlf_record_sector": 493,
+          "dlf_chunk_offset": 82436,
+          "offset_in_dlf": 83708
+        },
+        {
+          "fog_path": "FOG2/ARENA09.FOG",
+          "fog_lba": 47159,
+          "dlf_record_sector": 445,
+          "dlf_chunk_offset": 94792,
+          "offset_in_dlf": 98488
+        },
+        {
+          "fog_path": "FOG2/ARENA10.FOG",
+          "fog_lba": 49236,
+          "dlf_record_sector": 477,
+          "dlf_chunk_offset": 94156,
+          "offset_in_dlf": 94280
+        }
+      ]
+    },
+    {
+      "id": "OBJ_GLSS",
+      "category_id": "overlay_obj_glss",
+      "name": "OBJ_GLSS.BNR",
+      "file": "BNR/OBJ_GLSS.BNR",
+      "input": "local/bnr/OBJ_GLSS.BNR",
+      "file_size": 2288,
+      "file_sha256": "cc52a0f62f3401678ce7970333c140794b04d2bd5f7876404e31fb2eabd6ab3b",
+      "code": {
+        "start": "0x0",
+        "end": "0x8D0",
+        "sha256": "a3e7987c8fe9bf26c6524cb3103e2a79a69f37043ade47df3be2f8f13bc47e3e"
+      },
+      "tail_nonzero": false,
+      "placements": [
+        {
+          "fog_path": "FOG/AFRICA2.FOG",
+          "fog_lba": 9440,
+          "dlf_record_sector": 443,
+          "dlf_chunk_offset": 114004,
+          "offset_in_dlf": 123892
+        },
+        {
+          "fog_path": "FOG/JUNGLE3.FOG",
+          "fog_lba": 14876,
+          "dlf_record_sector": 503,
+          "dlf_chunk_offset": 99712,
+          "offset_in_dlf": 104804
+        },
+        {
+          "fog_path": "FOG/LONDON1.FOG",
+          "fog_lba": 16246,
+          "dlf_record_sector": 467,
+          "dlf_chunk_offset": 88692,
+          "offset_in_dlf": 94356
+        },
+        {
+          "fog_path": "FOG/LONDON2.FOG",
+          "fog_lba": 18140,
+          "dlf_record_sector": 476,
+          "dlf_chunk_offset": 87584,
+          "offset_in_dlf": 107848
+        },
+        {
+          "fog_path": "FOG/RIDGE.FOG",
+          "fog_lba": 22829,
+          "dlf_record_sector": 509,
+          "dlf_chunk_offset": 98540,
+          "offset_in_dlf": 104692
+        },
+        {
+          "fog_path": "FOG/SENATE.FOG",
+          "fog_lba": 24479,
+          "dlf_record_sector": 473,
+          "dlf_chunk_offset": 88756,
+          "offset_in_dlf": 97952
+        },
+        {
+          "fog_path": "FOG/SENATE2.FOG",
+          "fog_lba": 26041,
+          "dlf_record_sector": 411,
+          "dlf_chunk_offset": 114756,
+          "offset_in_dlf": 121484
+        },
+        {
+          "fog_path": "FOG/TOKYO.FOG",
+          "fog_lba": 29147,
+          "dlf_record_sector": 514,
+          "dlf_chunk_offset": 87568,
+          "offset_in_dlf": 96248
+        },
+        {
+          "fog_path": "FOG/TRIAGE1.FOG",
+          "fog_lba": 30903,
+          "dlf_record_sector": 498,
+          "dlf_chunk_offset": 89808,
+          "offset_in_dlf": 92916
+        },
+        {
+          "fog_path": "FOG2/ARENA01.FOG",
+          "fog_lba": 34111,
+          "dlf_record_sector": 493,
+          "dlf_chunk_offset": 87848,
+          "offset_in_dlf": 90888
+        },
+        {
+          "fog_path": "FOG2/ARENA03.FOG",
+          "fog_lba": 37492,
+          "dlf_record_sector": 413,
+          "dlf_chunk_offset": 82892,
+          "offset_in_dlf": 84888
+        },
+        {
+          "fog_path": "FOG2/ARENA04.FOG",
+          "fog_lba": 39343,
+          "dlf_record_sector": 429,
+          "dlf_chunk_offset": 86376,
+          "offset_in_dlf": 88388
+        },
+        {
+          "fog_path": "FOG2/ARENA06.FOG",
+          "fog_lba": 42973,
+          "dlf_record_sector": 493,
+          "dlf_chunk_offset": 89544,
+          "offset_in_dlf": 91556
+        },
+        {
+          "fog_path": "FOG2/ARENA07.FOG",
+          "fog_lba": 44351,
+          "dlf_record_sector": 461,
+          "dlf_chunk_offset": 85096,
+          "offset_in_dlf": 87108
+        },
+        {
+          "fog_path": "FOG2/ARENA09.FOG",
+          "fog_lba": 47159,
+          "dlf_record_sector": 445,
+          "dlf_chunk_offset": 94792,
+          "offset_in_dlf": 100360
+        },
+        {
+          "fog_path": "FOG2/ARENA10.FOG",
+          "fog_lba": 49236,
+          "dlf_record_sector": 477,
+          "dlf_chunk_offset": 94156,
+          "offset_in_dlf": 96152
+        },
+        {
+          "fog_path": "FOG2/ARENA16.FOG",
+          "fog_lba": 57233,
+          "dlf_record_sector": 396,
+          "dlf_chunk_offset": 68376,
+          "offset_in_dlf": 68436
+        }
+      ]
+    },
+    {
+      "id": "OBJ_INTR",
+      "category_id": "overlay_obj_intr",
+      "name": "OBJ_INTR.BNR",
+      "file": "BNR/OBJ_INTR.BNR",
+      "input": "local/bnr/OBJ_INTR.BNR",
+      "file_size": 5424,
+      "file_sha256": "d2a0fde88cb4f5d90d96794495196bb27974079c1c5bf98623dad89c7ca1522f",
+      "code": {
+        "start": "0x0",
+        "end": "0x148C",
+        "sha256": "3d6db417757916c639f0b9d551dd2e7daaf5c58dc3a5bb663e102207f3644fca"
+      },
+      "tail_nonzero": true,
+      "placements": [
+        {
+          "fog_path": "FOG/AFGHAN1.FOG",
+          "fog_lba": 2411,
+          "dlf_record_sector": 444,
+          "dlf_chunk_offset": 89920,
+          "offset_in_dlf": 106060
+        },
+        {
+          "fog_path": "FOG/AFGHAN2.FOG",
+          "fog_lba": 4226,
+          "dlf_record_sector": 504,
+          "dlf_chunk_offset": 76888,
+          "offset_in_dlf": 80012
+        },
+        {
+          "fog_path": "FOG/AFGHAN3.FOG",
+          "fog_lba": 5886,
+          "dlf_record_sector": 477,
+          "dlf_chunk_offset": 84288,
+          "offset_in_dlf": 86860
+        },
+        {
+          "fog_path": "FOG/AFRICA1.FOG",
+          "fog_lba": 7333,
+          "dlf_record_sector": 491,
+          "dlf_chunk_offset": 86408,
+          "offset_in_dlf": 90068
+        },
+        {
+          "fog_path": "FOG/AFRICA2.FOG",
+          "fog_lba": 9440,
+          "dlf_record_sector": 443,
+          "dlf_chunk_offset": 114004,
+          "offset_in_dlf": 126180
+        },
+        {
+          "fog_path": "FOG/JUNGLE.FOG",
+          "fog_lba": 11545,
+          "dlf_record_sector": 410,
+          "dlf_chunk_offset": 97164,
+          "offset_in_dlf": 110728
+        },
+        {
+          "fog_path": "FOG/JUNGLE2.FOG",
+          "fog_lba": 13255,
+          "dlf_record_sector": 499,
+          "dlf_chunk_offset": 107248,
+          "offset_in_dlf": 112324
+        },
+        {
+          "fog_path": "FOG/JUNGLE3.FOG",
+          "fog_lba": 14876,
+          "dlf_record_sector": 503,
+          "dlf_chunk_offset": 99712,
+          "offset_in_dlf": 107092
+        },
+        {
+          "fog_path": "FOG/LONDON1.FOG",
+          "fog_lba": 16246,
+          "dlf_record_sector": 467,
+          "dlf_chunk_offset": 88692,
+          "offset_in_dlf": 96644
+        },
+        {
+          "fog_path": "FOG/LONDON2.FOG",
+          "fog_lba": 18140,
+          "dlf_record_sector": 476,
+          "dlf_chunk_offset": 87584,
+          "offset_in_dlf": 110136
+        },
+        {
+          "fog_path": "FOG/LONDON3.FOG",
+          "fog_lba": 19743,
+          "dlf_record_sector": 462,
+          "dlf_chunk_offset": 85292,
+          "offset_in_dlf": 100520
+        },
+        {
+          "fog_path": "FOG/MCAVES.FOG",
+          "fog_lba": 21268,
+          "dlf_record_sector": 439,
+          "dlf_chunk_offset": 109036,
+          "offset_in_dlf": 122004
+        },
+        {
+          "fog_path": "FOG/RIDGE.FOG",
+          "fog_lba": 22829,
+          "dlf_record_sector": 509,
+          "dlf_chunk_offset": 98540,
+          "offset_in_dlf": 106980
+        },
+        {
+          "fog_path": "FOG/SENATE.FOG",
+          "fog_lba": 24479,
+          "dlf_record_sector": 473,
+          "dlf_chunk_offset": 88756,
+          "offset_in_dlf": 100240
+        },
+        {
+          "fog_path": "FOG/SENATE2.FOG",
+          "fog_lba": 26041,
+          "dlf_record_sector": 411,
+          "dlf_chunk_offset": 114756,
+          "offset_in_dlf": 123772
+        },
+        {
+          "fog_path": "FOG/SNOWCAMP.FOG",
+          "fog_lba": 27532,
+          "dlf_record_sector": 473,
+          "dlf_chunk_offset": 81440,
+          "offset_in_dlf": 84580
+        },
+        {
+          "fog_path": "FOG/TOKYO.FOG",
+          "fog_lba": 29147,
+          "dlf_record_sector": 514,
+          "dlf_chunk_offset": 87568,
+          "offset_in_dlf": 98536
+        },
+        {
+          "fog_path": "FOG/TRIAGE1.FOG",
+          "fog_lba": 30903,
+          "dlf_record_sector": 498,
+          "dlf_chunk_offset": 89808,
+          "offset_in_dlf": 95204
+        },
+        {
+          "fog_path": "FOG/TRIAGE2.FOG",
+          "fog_lba": 32560,
+          "dlf_record_sector": 434,
+          "dlf_chunk_offset": 66420,
+          "offset_in_dlf": 70084
+        },
+        {
+          "fog_path": "FOG2/ARENA01.FOG",
+          "fog_lba": 34111,
+          "dlf_record_sector": 493,
+          "dlf_chunk_offset": 87848,
+          "offset_in_dlf": 93176
+        },
+        {
+          "fog_path": "FOG2/ARENA02.FOG",
+          "fog_lba": 35524,
+          "dlf_record_sector": 493,
+          "dlf_chunk_offset": 88396,
+          "offset_in_dlf": 90376
+        },
+        {
+          "fog_path": "FOG2/ARENA03.FOG",
+          "fog_lba": 37492,
+          "dlf_record_sector": 413,
+          "dlf_chunk_offset": 82892,
+          "offset_in_dlf": 87176
+        },
+        {
+          "fog_path": "FOG2/ARENA04.FOG",
+          "fog_lba": 39343,
+          "dlf_record_sector": 429,
+          "dlf_chunk_offset": 86376,
+          "offset_in_dlf": 90676
+        },
+        {
+          "fog_path": "FOG2/ARENA05.FOG",
+          "fog_lba": 41257,
+          "dlf_record_sector": 445,
+          "dlf_chunk_offset": 97592,
+          "offset_in_dlf": 99572
+        },
+        {
+          "fog_path": "FOG2/ARENA06.FOG",
+          "fog_lba": 42973,
+          "dlf_record_sector": 493,
+          "dlf_chunk_offset": 89544,
+          "offset_in_dlf": 93844
+        },
+        {
+          "fog_path": "FOG2/ARENA07.FOG",
+          "fog_lba": 44351,
+          "dlf_record_sector": 461,
+          "dlf_chunk_offset": 85096,
+          "offset_in_dlf": 89396
+        },
+        {
+          "fog_path": "FOG2/ARENA08.FOG",
+          "fog_lba": 45740,
+          "dlf_record_sector": 493,
+          "dlf_chunk_offset": 82436,
+          "offset_in_dlf": 85580
+        },
+        {
+          "fog_path": "FOG2/ARENA09.FOG",
+          "fog_lba": 47159,
+          "dlf_record_sector": 445,
+          "dlf_chunk_offset": 94792,
+          "offset_in_dlf": 102648
+        },
+        {
+          "fog_path": "FOG2/ARENA10.FOG",
+          "fog_lba": 49236,
+          "dlf_record_sector": 477,
+          "dlf_chunk_offset": 94156,
+          "offset_in_dlf": 98440
+        }
+      ]
+    },
+    {
+      "id": "OBJ_LDET",
+      "category_id": "overlay_obj_ldet",
+      "name": "OBJ_LDET.BNR",
+      "file": "BNR/OBJ_LDET.BNR",
+      "input": "local/bnr/OBJ_LDET.BNR",
+      "file_size": 800,
+      "file_sha256": "498460166a9408563bce1402e011c93b932705b25163276eb067694d0763f1ba",
+      "code": {
+        "start": "0x0",
+        "end": "0x300",
+        "sha256": "1bfe78fcfbd651713c8c60c4041be9201d71ba7022a240418e4fd09b547b919a"
+      },
+      "tail_nonzero": false,
+      "placements": [
+        {
+          "fog_path": "FOG/TRIAGE2.FOG",
+          "fog_lba": 32560,
+          "dlf_record_sector": 434,
+          "dlf_chunk_offset": 66420,
+          "offset_in_dlf": 75508
+        }
+      ]
+    },
+    {
+      "id": "OBJ_LIR",
+      "category_id": "overlay_obj_lir",
+      "name": "OBJ_LIR.BNR",
+      "file": "BNR/OBJ_LIR.BNR",
+      "input": "local/bnr/OBJ_LIR.BNR",
+      "file_size": 592,
+      "file_sha256": "ef36b0e129cd6ea6f47ff1c0d1f70f589956079e96a710f41d61060e9389c26f",
+      "code": {
+        "start": "0x0",
+        "end": "0x230",
+        "sha256": "e2446db4cb6d40199c268f4beaf9a4ebe2e4d40af45e0c09e844f87308823263"
+      },
+      "tail_nonzero": false,
+      "placements": [
+        {
+          "fog_path": "FOG/MCAVES.FOG",
+          "fog_lba": 21268,
+          "dlf_record_sector": 439,
+          "dlf_chunk_offset": 109036,
+          "offset_in_dlf": 127428
+        }
+      ]
+    },
+    {
+      "id": "OBJ_LIT",
+      "category_id": "overlay_obj_lit",
+      "name": "OBJ_LIT.BNR",
+      "file": "BNR/OBJ_LIT.BNR",
+      "input": "local/bnr/OBJ_LIT.BNR",
+      "file_size": 2848,
+      "file_sha256": "761cc2cf05be7b4692f5812c5c9583e90d833e707c6fb253f1563056f95d91e5",
+      "code": {
+        "start": "0x0",
+        "end": "0xAFC",
+        "sha256": "c1504163c2e448ff2ca009eaeef02d504147c3c4192e53663e0971c728490519"
+      },
+      "tail_nonzero": false,
+      "placements": [
+        {
+          "fog_path": "FOG/AFGHAN1.FOG",
+          "fog_lba": 2411,
+          "dlf_record_sector": 444,
+          "dlf_chunk_offset": 89920,
+          "offset_in_dlf": 111484
+        },
+        {
+          "fog_path": "FOG/AFGHAN2.FOG",
+          "fog_lba": 4226,
+          "dlf_record_sector": 504,
+          "dlf_chunk_offset": 76888,
+          "offset_in_dlf": 85436
+        },
+        {
+          "fog_path": "FOG/AFRICA1.FOG",
+          "fog_lba": 7333,
+          "dlf_record_sector": 491,
+          "dlf_chunk_offset": 86408,
+          "offset_in_dlf": 95492
+        },
+        {
+          "fog_path": "FOG/AFRICA2.FOG",
+          "fog_lba": 9440,
+          "dlf_record_sector": 443,
+          "dlf_chunk_offset": 114004,
+          "offset_in_dlf": 131604
+        },
+        {
+          "fog_path": "FOG/JUNGLE.FOG",
+          "fog_lba": 11545,
+          "dlf_record_sector": 410,
+          "dlf_chunk_offset": 97164,
+          "offset_in_dlf": 116152
+        },
+        {
+          "fog_path": "FOG/JUNGLE2.FOG",
+          "fog_lba": 13255,
+          "dlf_record_sector": 499,
+          "dlf_chunk_offset": 107248,
+          "offset_in_dlf": 117748
+        },
+        {
+          "fog_path": "FOG/JUNGLE3.FOG",
+          "fog_lba": 14876,
+          "dlf_record_sector": 503,
+          "dlf_chunk_offset": 99712,
+          "offset_in_dlf": 112516
+        },
+        {
+          "fog_path": "FOG/LONDON1.FOG",
+          "fog_lba": 16246,
+          "dlf_record_sector": 467,
+          "dlf_chunk_offset": 88692,
+          "offset_in_dlf": 102068
+        },
+        {
+          "fog_path": "FOG/LONDON2.FOG",
+          "fog_lba": 18140,
+          "dlf_record_sector": 476,
+          "dlf_chunk_offset": 87584,
+          "offset_in_dlf": 115560
+        },
+        {
+          "fog_path": "FOG/LONDON3.FOG",
+          "fog_lba": 19743,
+          "dlf_record_sector": 462,
+          "dlf_chunk_offset": 85292,
+          "offset_in_dlf": 105944
+        },
+        {
+          "fog_path": "FOG/MCAVES.FOG",
+          "fog_lba": 21268,
+          "dlf_record_sector": 439,
+          "dlf_chunk_offset": 109036,
+          "offset_in_dlf": 128020
+        },
+        {
+          "fog_path": "FOG/RIDGE.FOG",
+          "fog_lba": 22829,
+          "dlf_record_sector": 509,
+          "dlf_chunk_offset": 98540,
+          "offset_in_dlf": 112404
+        },
+        {
+          "fog_path": "FOG/SENATE.FOG",
+          "fog_lba": 24479,
+          "dlf_record_sector": 473,
+          "dlf_chunk_offset": 88756,
+          "offset_in_dlf": 105664
+        },
+        {
+          "fog_path": "FOG/SENATE2.FOG",
+          "fog_lba": 26041,
+          "dlf_record_sector": 411,
+          "dlf_chunk_offset": 114756,
+          "offset_in_dlf": 129196
+        },
+        {
+          "fog_path": "FOG/SNOWCAMP.FOG",
+          "fog_lba": 27532,
+          "dlf_record_sector": 473,
+          "dlf_chunk_offset": 81440,
+          "offset_in_dlf": 90004
+        },
+        {
+          "fog_path": "FOG/TOKYO.FOG",
+          "fog_lba": 29147,
+          "dlf_record_sector": 514,
+          "dlf_chunk_offset": 87568,
+          "offset_in_dlf": 103960
+        },
+        {
+          "fog_path": "FOG/TRIAGE1.FOG",
+          "fog_lba": 30903,
+          "dlf_record_sector": 498,
+          "dlf_chunk_offset": 89808,
+          "offset_in_dlf": 100628
+        },
+        {
+          "fog_path": "FOG/TRIAGE2.FOG",
+          "fog_lba": 32560,
+          "dlf_record_sector": 434,
+          "dlf_chunk_offset": 66420,
+          "offset_in_dlf": 76308
+        },
+        {
+          "fog_path": "FOG2/ARENA01.FOG",
+          "fog_lba": 34111,
+          "dlf_record_sector": 493,
+          "dlf_chunk_offset": 87848,
+          "offset_in_dlf": 98600
+        },
+        {
+          "fog_path": "FOG2/ARENA02.FOG",
+          "fog_lba": 35524,
+          "dlf_record_sector": 493,
+          "dlf_chunk_offset": 88396,
+          "offset_in_dlf": 95800
+        },
+        {
+          "fog_path": "FOG2/ARENA03.FOG",
+          "fog_lba": 37492,
+          "dlf_record_sector": 413,
+          "dlf_chunk_offset": 82892,
+          "offset_in_dlf": 92600
+        },
+        {
+          "fog_path": "FOG2/ARENA04.FOG",
+          "fog_lba": 39343,
+          "dlf_record_sector": 429,
+          "dlf_chunk_offset": 86376,
+          "offset_in_dlf": 96100
+        },
+        {
+          "fog_path": "FOG2/ARENA05.FOG",
+          "fog_lba": 41257,
+          "dlf_record_sector": 445,
+          "dlf_chunk_offset": 97592,
+          "offset_in_dlf": 104996
+        },
+        {
+          "fog_path": "FOG2/ARENA06.FOG",
+          "fog_lba": 42973,
+          "dlf_record_sector": 493,
+          "dlf_chunk_offset": 89544,
+          "offset_in_dlf": 99268
+        },
+        {
+          "fog_path": "FOG2/ARENA07.FOG",
+          "fog_lba": 44351,
+          "dlf_record_sector": 461,
+          "dlf_chunk_offset": 85096,
+          "offset_in_dlf": 94820
+        },
+        {
+          "fog_path": "FOG2/ARENA08.FOG",
+          "fog_lba": 45740,
+          "dlf_record_sector": 493,
+          "dlf_chunk_offset": 82436,
+          "offset_in_dlf": 91004
+        },
+        {
+          "fog_path": "FOG2/ARENA09.FOG",
+          "fog_lba": 47159,
+          "dlf_record_sector": 445,
+          "dlf_chunk_offset": 94792,
+          "offset_in_dlf": 108072
+        },
+        {
+          "fog_path": "FOG2/ARENA10.FOG",
+          "fog_lba": 49236,
+          "dlf_record_sector": 477,
+          "dlf_chunk_offset": 94156,
+          "offset_in_dlf": 103864
+        },
+        {
+          "fog_path": "FOG2/ARENA11.FOG",
+          "fog_lba": 50820,
+          "dlf_record_sector": 412,
+          "dlf_chunk_offset": 49256,
+          "offset_in_dlf": 49296
+        },
+        {
+          "fog_path": "FOG2/ARENA14.FOG",
+          "fog_lba": 54338,
+          "dlf_record_sector": 460,
+          "dlf_chunk_offset": 57572,
+          "offset_in_dlf": 58120
+        },
+        {
+          "fog_path": "FOG2/ARENA15.FOG",
+          "fog_lba": 56052,
+          "dlf_record_sector": 444,
+          "dlf_chunk_offset": 55584,
+          "offset_in_dlf": 55624
+        },
+        {
+          "fog_path": "FOG2/ARENA16.FOG",
+          "fog_lba": 57233,
+          "dlf_record_sector": 396,
+          "dlf_chunk_offset": 68376,
+          "offset_in_dlf": 70724
+        },
+        {
+          "fog_path": "FOG2/ARENA19.FOG",
+          "fog_lba": 60651,
+          "dlf_record_sector": 396,
+          "dlf_chunk_offset": 53836,
+          "offset_in_dlf": 54384
+        }
+      ]
+    },
+    {
+      "id": "OBJ_LSPT",
+      "category_id": "overlay_obj_lspt",
+      "name": "OBJ_LSPT.BNR",
+      "file": "BNR/OBJ_LSPT.BNR",
+      "input": "local/bnr/OBJ_LSPT.BNR",
+      "file_size": 1320,
+      "file_sha256": "ce411369e1e7bf9f92fda77fdd175551e2bbc7279e9e9b534c0f8ae529b6356c",
+      "code": {
+        "start": "0x0",
+        "end": "0x504",
+        "sha256": "44c6d4a7a4320ef0051cc8631747c912a6eb5ed09788cea9043ae3860ad83250"
+      },
+      "tail_nonzero": false,
+      "placements": [
+        {
+          "fog_path": "FOG/TRIAGE2.FOG",
+          "fog_lba": 32560,
+          "dlf_record_sector": 434,
+          "dlf_chunk_offset": 66420,
+          "offset_in_dlf": 79156
+        }
+      ]
+    },
+    {
+      "id": "OBJ_NVIS",
+      "category_id": "overlay_obj_nvis",
+      "name": "OBJ_NVIS.BNR",
+      "file": "BNR/OBJ_NVIS.BNR",
+      "input": "local/bnr/OBJ_NVIS.BNR",
+      "file_size": 352,
+      "file_sha256": "1e386b2fae39d1b9235bcf841f0ec91487c1ffd30439a5ef7a3af7065eadf6ff",
+      "code": {
+        "start": "0x0",
+        "end": "0x140",
+        "sha256": "4d8ad720a8e7da4ac6f5e87c5dad67273ca0ee2dbfd0eb7179bd5e122656a680"
+      },
+      "tail_nonzero": false,
+      "placements": [
+        {
+          "fog_path": "FOG/MCAVES.FOG",
+          "fog_lba": 21268,
+          "dlf_record_sector": 439,
+          "dlf_chunk_offset": 109036,
+          "offset_in_dlf": 130868
+        }
+      ]
+    },
+    {
+      "id": "OBJ_PARA",
+      "category_id": "overlay_obj_para",
+      "name": "OBJ_PARA.BNR",
+      "file": "BNR/OBJ_PARA.BNR",
+      "input": "local/bnr/OBJ_PARA.BNR",
+      "file_size": 10968,
+      "file_sha256": "35ddad4d214bafaa600c3cf4a7b173ecd461e4381712e38bcee5d7b3d5b47df6",
+      "code": {
+        "start": "0x0",
+        "end": "0x2A78",
+        "sha256": "028c591a43f0e651d710bc22e79aa0cd843f86042bd3ca5b4998ca63852a47c8"
+      },
+      "tail_nonzero": true,
+      "placements": [
+        {
+          "fog_path": "FOG/AFRICA1.FOG",
+          "fog_lba": 7333,
+          "dlf_record_sector": 491,
+          "dlf_chunk_offset": 86408,
+          "offset_in_dlf": 98340
+        }
+      ]
+    },
+    {
+      "id": "OBJ_PART",
+      "category_id": "overlay_obj_part",
+      "name": "OBJ_PART.BNR",
+      "file": "BNR/OBJ_PART.BNR",
+      "input": "local/bnr/OBJ_PART.BNR",
+      "file_size": 400,
+      "file_sha256": "afaaac3001d47eec22c5f41c12bb1ecd2839bfb462c4f5cff23d5a97d26762fe",
+      "code": {
+        "start": "0x0",
+        "end": "0x16C",
+        "sha256": "0ca5bf19dee8813589c5dfc6e74c262c5af49b31b32d9fdfcc94c03824d81ec5"
+      },
+      "tail_nonzero": false,
+      "placements": [
+        {
+          "fog_path": "FOG/SNOWCAMP.FOG",
+          "fog_lba": 27532,
+          "dlf_record_sector": 473,
+          "dlf_chunk_offset": 81440,
+          "offset_in_dlf": 92852
+        }
+      ]
+    },
+    {
+      "id": "OBJ_PATH",
+      "category_id": "overlay_obj_path",
+      "name": "OBJ_PATH.BNR",
+      "file": "BNR/OBJ_PATH.BNR",
+      "input": "local/bnr/OBJ_PATH.BNR",
+      "file_size": 1192,
+      "file_sha256": "3fce73652679fcaf7ba4d8cad43a81fd9eaa785728f2a69911a0291b7218b870",
+      "code": {
+        "start": "0x0",
+        "end": "0x484",
+        "sha256": "d98f013cadb05130bd495d3b4464e35b779f603a204ec4522ba24c1bbe611bc2"
+      },
+      "tail_nonzero": false,
+      "placements": [
+        {
+          "fog_path": "FOG2/ARENA01.FOG",
+          "fog_lba": 34111,
+          "dlf_record_sector": 493,
+          "dlf_chunk_offset": 87848,
+          "offset_in_dlf": 101448
+        },
+        {
+          "fog_path": "FOG2/ARENA02.FOG",
+          "fog_lba": 35524,
+          "dlf_record_sector": 493,
+          "dlf_chunk_offset": 88396,
+          "offset_in_dlf": 98648
+        },
+        {
+          "fog_path": "FOG2/ARENA03.FOG",
+          "fog_lba": 37492,
+          "dlf_record_sector": 413,
+          "dlf_chunk_offset": 82892,
+          "offset_in_dlf": 95448
+        },
+        {
+          "fog_path": "FOG2/ARENA04.FOG",
+          "fog_lba": 39343,
+          "dlf_record_sector": 429,
+          "dlf_chunk_offset": 86376,
+          "offset_in_dlf": 98948
+        },
+        {
+          "fog_path": "FOG2/ARENA05.FOG",
+          "fog_lba": 41257,
+          "dlf_record_sector": 445,
+          "dlf_chunk_offset": 97592,
+          "offset_in_dlf": 107844
+        },
+        {
+          "fog_path": "FOG2/ARENA06.FOG",
+          "fog_lba": 42973,
+          "dlf_record_sector": 493,
+          "dlf_chunk_offset": 89544,
+          "offset_in_dlf": 102116
+        },
+        {
+          "fog_path": "FOG2/ARENA07.FOG",
+          "fog_lba": 44351,
+          "dlf_record_sector": 461,
+          "dlf_chunk_offset": 85096,
+          "offset_in_dlf": 97668
+        },
+        {
+          "fog_path": "FOG2/ARENA08.FOG",
+          "fog_lba": 45740,
+          "dlf_record_sector": 493,
+          "dlf_chunk_offset": 82436,
+          "offset_in_dlf": 93852
+        },
+        {
+          "fog_path": "FOG2/ARENA09.FOG",
+          "fog_lba": 47159,
+          "dlf_record_sector": 445,
+          "dlf_chunk_offset": 94792,
+          "offset_in_dlf": 110920
+        },
+        {
+          "fog_path": "FOG2/ARENA10.FOG",
+          "fog_lba": 49236,
+          "dlf_record_sector": 477,
+          "dlf_chunk_offset": 94156,
+          "offset_in_dlf": 106712
+        }
+      ]
+    },
+    {
+      "id": "OBJ_ROT",
+      "category_id": "overlay_obj_rot",
+      "name": "OBJ_ROT.BNR",
+      "file": "BNR/OBJ_ROT.BNR",
+      "input": "local/bnr/OBJ_ROT.BNR",
+      "file_size": 2056,
+      "file_sha256": "7d05108f6fd50421865065edcb6bd3ed5c349b9a0b2a8f27ccb5913ca6820bcf",
+      "code": {
+        "start": "0x0",
+        "end": "0x7D4",
+        "sha256": "00e513f8491b4f5babd1d304b3cf5ba8bfaa0e09f5dfd05653912bd8f1899d68"
+      },
+      "tail_nonzero": false,
+      "placements": [
+        {
+          "fog_path": "FOG/AFRICA1.FOG",
+          "fog_lba": 7333,
+          "dlf_record_sector": 491,
+          "dlf_chunk_offset": 86408,
+          "offset_in_dlf": 109308
+        },
+        {
+          "fog_path": "FOG/AFRICA2.FOG",
+          "fog_lba": 9440,
+          "dlf_record_sector": 443,
+          "dlf_chunk_offset": 114004,
+          "offset_in_dlf": 134452
+        },
+        {
+          "fog_path": "FOG/JUNGLE.FOG",
+          "fog_lba": 11545,
+          "dlf_record_sector": 410,
+          "dlf_chunk_offset": 97164,
+          "offset_in_dlf": 119000
+        },
+        {
+          "fog_path": "FOG/LONDON1.FOG",
+          "fog_lba": 16246,
+          "dlf_record_sector": 467,
+          "dlf_chunk_offset": 88692,
+          "offset_in_dlf": 104916
+        },
+        {
+          "fog_path": "FOG/TRIAGE1.FOG",
+          "fog_lba": 30903,
+          "dlf_record_sector": 498,
+          "dlf_chunk_offset": 89808,
+          "offset_in_dlf": 103476
+        },
+        {
+          "fog_path": "FOG/TRIAGE2.FOG",
+          "fog_lba": 32560,
+          "dlf_record_sector": 434,
+          "dlf_chunk_offset": 66420,
+          "offset_in_dlf": 80476
+        }
+      ]
+    },
+    {
+      "id": "OBJ_SCEN",
+      "category_id": "overlay_obj_scen",
+      "name": "OBJ_SCEN.BNR",
+      "file": "BNR/OBJ_SCEN.BNR",
+      "input": "local/bnr/OBJ_SCEN.BNR",
+      "file_size": 5160,
+      "file_sha256": "b203adc95b1566edba91e723c1e25aaec35f97fcfdeb5579918454ba7b56d53d",
+      "code": {
+        "start": "0x0",
+        "end": "0xBD8",
+        "sha256": "5be590bfa998cb540ef66699a42b4b1330e5fd4273e6aa8cd290344dc82de75a"
+      },
+      "tail_nonzero": true,
+      "placements": [
+        {
+          "fog_path": "FOG/SENATE2.FOG",
+          "fog_lba": 26041,
+          "dlf_record_sector": 411,
+          "dlf_chunk_offset": 114756,
+          "offset_in_dlf": 132044
+        }
+      ]
+    },
+    {
+      "id": "OBJ_SND",
+      "category_id": "overlay_obj_snd",
+      "name": "OBJ_SND.BNR",
+      "file": "BNR/OBJ_SND.BNR",
+      "input": "local/bnr/OBJ_SND.BNR",
+      "file_size": 584,
+      "file_sha256": "400d49f356b237c89582c604489b27db210153b5fc390905e7073ca2cc57991c",
+      "code": {
+        "start": "0x0",
+        "end": "0x224",
+        "sha256": "5e29f9c402977d9eafd9c339513e3ac6fe328af17ae0d04f740e8211fe1384c5"
+      },
+      "tail_nonzero": false,
+      "placements": [
+        {
+          "fog_path": "FOG/JUNGLE3.FOG",
+          "fog_lba": 14876,
+          "dlf_record_sector": 503,
+          "dlf_chunk_offset": 99712,
+          "offset_in_dlf": 115364
+        }
+      ]
+    },
+    {
+      "id": "OBJ_SNKF",
+      "category_id": "overlay_obj_snkf",
+      "name": "OBJ_SNKF.BNR",
+      "file": "BNR/OBJ_SNKF.BNR",
+      "input": "local/bnr/OBJ_SNKF.BNR",
+      "file_size": 1248,
+      "file_sha256": "053d011968d48cd97b857cacf385b88bf1474e1f1adddcbdddb992d4efaef298",
+      "code": {
+        "start": "0x0",
+        "end": "0x48C",
+        "sha256": "75645e767fd6c11adc79cd7697aef3d878c94161c50dc4a8697b41dae7a54679"
+      },
+      "tail_nonzero": true,
+      "placements": [
+        {
+          "fog_path": "FOG/RIDGE.FOG",
+          "fog_lba": 22829,
+          "dlf_record_sector": 509,
+          "dlf_chunk_offset": 98540,
+          "offset_in_dlf": 115252
+        }
+      ]
+    },
+    {
+      "id": "OBJ_SNOW",
+      "category_id": "overlay_obj_snow",
+      "name": "OBJ_SNOW.BNR",
+      "file": "BNR/OBJ_SNOW.BNR",
+      "input": "local/bnr/OBJ_SNOW.BNR",
+      "file_size": 3632,
+      "file_sha256": "8181311eea48abc04ba9ab7ef25251c9ca03aa9ccc8d6bfcc30acba252d2a966",
+      "code": {
+        "start": "0x0",
+        "end": "0xDDC",
+        "sha256": "c77b793f73ab4c28a1954c0a8abfae912af58ac384029ce2565ba8afbc6563b6"
+      },
+      "tail_nonzero": true,
+      "placements": [
+        {
+          "fog_path": "FOG/SNOWCAMP.FOG",
+          "fog_lba": 27532,
+          "dlf_record_sector": 473,
+          "dlf_chunk_offset": 81440,
+          "offset_in_dlf": 93252
+        }
+      ]
+    },
+    {
+      "id": "OBJ_SWIT",
+      "category_id": "overlay_obj_swit",
+      "name": "OBJ_SWIT.BNR",
+      "file": "BNR/OBJ_SWIT.BNR",
+      "input": "local/bnr/OBJ_SWIT.BNR",
+      "file_size": 2536,
+      "file_sha256": "e8fb8c7b46c362a8f27c054df72fd9dcd885b52d1288a5bfa92e0047a3f9f87a",
+      "code": {
+        "start": "0x0",
+        "end": "0x9C8",
+        "sha256": "1a75b3873a0a6d26503f8b12b074fbb020c2e3d652672c7b0dff56f4d6d09c0d"
+      },
+      "tail_nonzero": false,
+      "placements": [
+        {
+          "fog_path": "FOG/AFRICA2.FOG",
+          "fog_lba": 9440,
+          "dlf_record_sector": 443,
+          "dlf_chunk_offset": 114004,
+          "offset_in_dlf": 136508
+        },
+        {
+          "fog_path": "FOG/LONDON1.FOG",
+          "fog_lba": 16246,
+          "dlf_record_sector": 467,
+          "dlf_chunk_offset": 88692,
+          "offset_in_dlf": 106972
+        },
+        {
+          "fog_path": "FOG/TOKYO.FOG",
+          "fog_lba": 29147,
+          "dlf_record_sector": 514,
+          "dlf_chunk_offset": 87568,
+          "offset_in_dlf": 106808
+        },
+        {
+          "fog_path": "FOG2/ARENA01.FOG",
+          "fog_lba": 34111,
+          "dlf_record_sector": 493,
+          "dlf_chunk_offset": 87848,
+          "offset_in_dlf": 102640
+        },
+        {
+          "fog_path": "FOG2/ARENA02.FOG",
+          "fog_lba": 35524,
+          "dlf_record_sector": 493,
+          "dlf_chunk_offset": 88396,
+          "offset_in_dlf": 99840
+        },
+        {
+          "fog_path": "FOG2/ARENA03.FOG",
+          "fog_lba": 37492,
+          "dlf_record_sector": 413,
+          "dlf_chunk_offset": 82892,
+          "offset_in_dlf": 96640
+        },
+        {
+          "fog_path": "FOG2/ARENA04.FOG",
+          "fog_lba": 39343,
+          "dlf_record_sector": 429,
+          "dlf_chunk_offset": 86376,
+          "offset_in_dlf": 100140
+        },
+        {
+          "fog_path": "FOG2/ARENA05.FOG",
+          "fog_lba": 41257,
+          "dlf_record_sector": 445,
+          "dlf_chunk_offset": 97592,
+          "offset_in_dlf": 109036
+        },
+        {
+          "fog_path": "FOG2/ARENA06.FOG",
+          "fog_lba": 42973,
+          "dlf_record_sector": 493,
+          "dlf_chunk_offset": 89544,
+          "offset_in_dlf": 103308
+        },
+        {
+          "fog_path": "FOG2/ARENA07.FOG",
+          "fog_lba": 44351,
+          "dlf_record_sector": 461,
+          "dlf_chunk_offset": 85096,
+          "offset_in_dlf": 98860
+        },
+        {
+          "fog_path": "FOG2/ARENA08.FOG",
+          "fog_lba": 45740,
+          "dlf_record_sector": 493,
+          "dlf_chunk_offset": 82436,
+          "offset_in_dlf": 95044
+        },
+        {
+          "fog_path": "FOG2/ARENA09.FOG",
+          "fog_lba": 47159,
+          "dlf_record_sector": 445,
+          "dlf_chunk_offset": 94792,
+          "offset_in_dlf": 112112
+        },
+        {
+          "fog_path": "FOG2/ARENA10.FOG",
+          "fog_lba": 49236,
+          "dlf_record_sector": 477,
+          "dlf_chunk_offset": 94156,
+          "offset_in_dlf": 107904
+        }
+      ]
+    },
+    {
+      "id": "OBJ_TGT",
+      "category_id": "overlay_obj_tgt",
+      "name": "OBJ_TGT.BNR",
+      "file": "BNR/OBJ_TGT.BNR",
+      "input": "local/bnr/OBJ_TGT.BNR",
+      "file_size": 3544,
+      "file_sha256": "94bb90e1b6d502f9731aa5d19a08933b8ae3118b9a0eb5d3fe7addc6c213e54a",
+      "code": {
+        "start": "0x0",
+        "end": "0xDB4",
+        "sha256": "997bb1948f06d8c04b0bfae315ba11d55ad5da71f3c6a961fc7b09256e99089e"
+      },
+      "tail_nonzero": false,
+      "placements": [
+        {
+          "fog_path": "FOG/AFGHAN1.FOG",
+          "fog_lba": 2411,
+          "dlf_record_sector": 444,
+          "dlf_chunk_offset": 89920,
+          "offset_in_dlf": 114332
+        },
+        {
+          "fog_path": "FOG/AFGHAN2.FOG",
+          "fog_lba": 4226,
+          "dlf_record_sector": 504,
+          "dlf_chunk_offset": 76888,
+          "offset_in_dlf": 88284
+        },
+        {
+          "fog_path": "FOG/AFRICA1.FOG",
+          "fog_lba": 7333,
+          "dlf_record_sector": 491,
+          "dlf_chunk_offset": 86408,
+          "offset_in_dlf": 111364
+        },
+        {
+          "fog_path": "FOG/AFRICA2.FOG",
+          "fog_lba": 9440,
+          "dlf_record_sector": 443,
+          "dlf_chunk_offset": 114004,
+          "offset_in_dlf": 139044
+        },
+        {
+          "fog_path": "FOG/JUNGLE.FOG",
+          "fog_lba": 11545,
+          "dlf_record_sector": 410,
+          "dlf_chunk_offset": 97164,
+          "offset_in_dlf": 121056
+        },
+        {
+          "fog_path": "FOG/JUNGLE2.FOG",
+          "fog_lba": 13255,
+          "dlf_record_sector": 499,
+          "dlf_chunk_offset": 107248,
+          "offset_in_dlf": 120596
+        },
+        {
+          "fog_path": "FOG/LONDON2.FOG",
+          "fog_lba": 18140,
+          "dlf_record_sector": 476,
+          "dlf_chunk_offset": 87584,
+          "offset_in_dlf": 118408
+        },
+        {
+          "fog_path": "FOG/MCAVES.FOG",
+          "fog_lba": 21268,
+          "dlf_record_sector": 439,
+          "dlf_chunk_offset": 109036,
+          "offset_in_dlf": 131220
+        },
+        {
+          "fog_path": "FOG/RIDGE.FOG",
+          "fog_lba": 22829,
+          "dlf_record_sector": 509,
+          "dlf_chunk_offset": 98540,
+          "offset_in_dlf": 116500
+        },
+        {
+          "fog_path": "FOG/SENATE2.FOG",
+          "fog_lba": 26041,
+          "dlf_record_sector": 411,
+          "dlf_chunk_offset": 114756,
+          "offset_in_dlf": 137204
+        },
+        {
+          "fog_path": "FOG/TOKYO.FOG",
+          "fog_lba": 29147,
+          "dlf_record_sector": 514,
+          "dlf_chunk_offset": 87568,
+          "offset_in_dlf": 109344
+        },
+        {
+          "fog_path": "FOG2/ARENA06.FOG",
+          "fog_lba": 42973,
+          "dlf_record_sector": 493,
+          "dlf_chunk_offset": 89544,
+          "offset_in_dlf": 105844
+        },
+        {
+          "fog_path": "FOG2/ARENA07.FOG",
+          "fog_lba": 44351,
+          "dlf_record_sector": 461,
+          "dlf_chunk_offset": 85096,
+          "offset_in_dlf": 101396
+        },
+        {
+          "fog_path": "FOG2/ARENA08.FOG",
+          "fog_lba": 45740,
+          "dlf_record_sector": 493,
+          "dlf_chunk_offset": 82436,
+          "offset_in_dlf": 97580
+        }
+      ]
+    },
+    {
+      "id": "OBJ_VEH",
+      "category_id": "overlay_obj_veh",
+      "name": "OBJ_VEH.BNR",
+      "file": "BNR/OBJ_VEH.BNR",
+      "input": "local/bnr/OBJ_VEH.BNR",
+      "file_size": 11688,
+      "file_sha256": "cb9c9fdab062bda59e9e64aa6d5753b4b93d9ff4340ceb52fb8bc7d8ca0292ab",
+      "code": {
+        "start": "0x0",
+        "end": "0x2D28",
+        "sha256": "fca00a9f8c77bd20e3cabffed626af1631e0bc4bc2619aa212cd9a30a8ee431f"
+      },
+      "tail_nonzero": true,
+      "placements": [
+        {
+          "fog_path": "FOG/AFGHAN1.FOG",
+          "fog_lba": 2411,
+          "dlf_record_sector": 444,
+          "dlf_chunk_offset": 89920,
+          "offset_in_dlf": 117876
+        },
+        {
+          "fog_path": "FOG/AFGHAN3.FOG",
+          "fog_lba": 5886,
+          "dlf_record_sector": 477,
+          "dlf_chunk_offset": 84288,
+          "offset_in_dlf": 92284
+        },
+        {
+          "fog_path": "FOG/AFRICA2.FOG",
+          "fog_lba": 9440,
+          "dlf_record_sector": 443,
+          "dlf_chunk_offset": 114004,
+          "offset_in_dlf": 142588
+        },
+        {
+          "fog_path": "FOG/LONDON2.FOG",
+          "fog_lba": 18140,
+          "dlf_record_sector": 476,
+          "dlf_chunk_offset": 87584,
+          "offset_in_dlf": 121952
+        },
+        {
+          "fog_path": "FOG/LONDON3.FOG",
+          "fog_lba": 19743,
+          "dlf_record_sector": 462,
+          "dlf_chunk_offset": 85292,
+          "offset_in_dlf": 108792
+        },
+        {
+          "fog_path": "FOG/SENATE.FOG",
+          "fog_lba": 24479,
+          "dlf_record_sector": 473,
+          "dlf_chunk_offset": 88756,
+          "offset_in_dlf": 108512
+        },
+        {
+          "fog_path": "FOG2/ARENA04.FOG",
+          "fog_lba": 39343,
+          "dlf_record_sector": 429,
+          "dlf_chunk_offset": 86376,
+          "offset_in_dlf": 102676
+        },
+        {
+          "fog_path": "FOG2/ARENA08.FOG",
+          "fog_lba": 45740,
+          "dlf_record_sector": 493,
+          "dlf_chunk_offset": 82436,
+          "offset_in_dlf": 101124
+        }
+      ]
+    }
+  ]
+}
