@@ -52,6 +52,86 @@
   },
   "functions": [
     {
+      "name": "TerrainGetCollisionSector",
+      "source_path": "src/recovered/terrain_get_collision_sector.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A4F8C",
+      "size": 500,
+      "target_sha256": "082a6dec139748fcf51040f687e71ffca09f0263b655db0f29cb52476e73b8e9",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gTerrSectorCount": "0x801223B0",
+        "gTerrSector": "0x801223D0"
+      },
+      "source_provenance": "Ported to SF3 from the matched SF2 source (claude/sf2-main-b terrain_get_collision_sector.c, SF2 round 7 fix: box pointers computed before x/z are copied). TerrainGetCollisionSector: SYPHON.MAP name. Picks the collision terrain sector from the object's per-sector hit counts (best/second best, XZ box test of the root position); stores index and sector data pointer. Compiler gcc-2.7.2-psx. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iCollisionPhysicsVectorProjectOnFaces",
+      "source_path": "src/recovered/collision_physics_vector_project_on_faces.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80098E18",
+      "size": 524,
+      "target_sha256": "d345bf3411a3e972fd7835e1839878cc5df4e899ff2bcecbb3e49c23c8cf74a8",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMathFIXMul": "0x80010654",
+        "EGSMath_VectorModulus": "0x800231BC"
+      },
+      "source_provenance": "Ported to SF3 from the matched SF2 source (claude/sf2-main-b collision_physics_vector_project_on_faces.c, SF2 0x800966D0; dot products stored through a pointer, direction as a struct). iCollisionPhysicsVectorProjectOnFaces: SYPHON.MAP name. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iCollisionGobjHandleLowCeiling",
+      "source_path": "src/recovered/collision_gobj_handle_low_ceiling.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800943E0",
+      "size": 656,
+      "target_sha256": "9fd611b4c806ded6c8f6392f07ab2690be2e4b662b79ca4b5601848866a01942",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iCollisionGobjGetLowCeilingBox": "0x800943C4"
+      },
+      "source_provenance": "Ported to SF3 from the matched SF2 source (claude/sf2-main-b, SF2 0x80091B9C); symbols relocated to SF3 addresses. iCollisionGobjHandleLowCeiling: SYPHON.MAP name (ported from SF2). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "AnimateGobjRequestAim",
+      "source_path": "src/recovered/animate_gobj_request_aim.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A30D4",
+      "size": 644,
+      "target_sha256": "dfbdfcc907adbd74512420c63b162a0d4c88bcfc2801e001fdfcb7d92ff91d98",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iAnimateGobjAddToAimList": "0x800A2F44",
+        "mAnimateAimListInfo": "0x80139E00",
+        "gGobjArray": "0x80121C00",
+        "LOSGetGobjLOSTestPoint": "0x80058524",
+        "EGSMathFIXMul": "0x80010654"
+      },
+      "source_provenance": "Ported to SF3 from the matched SF2 source (claude/sf2-main-b, SF2 0x800A0768); symbols relocated to SF3 addresses. AnimateGobjRequestAim: SYPHON.MAP name (ported from SF2). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iCollisionCalculateRelocation",
+      "source_path": "src/recovered/collision_calculate_relocation.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B7264",
+      "size": 620,
+      "target_sha256": "3c58c75176f3c11f96afd6b81729ee9fce7a89137605bafddd0e059ea1dcf0ea",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMathFIXMul": "0x80010654",
+        "EGSMathFIXDiv": "0x80010698"
+      },
+      "source_provenance": "Ported to SF3 from the matched SF2 source (claude/sf2-main-b, SF2 0x800B4034); symbols relocated to SF3 addresses. iCollisionCalculateRelocation: SYPHON.MAP name (ported from SF2). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "ssModelOpCallback",
       "source_path": "src/recovered/script_model_op_callback.c",
       "source_project": "sf3_reconstruction",
