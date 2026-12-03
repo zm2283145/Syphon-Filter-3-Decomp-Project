@@ -52,6 +52,85 @@
   },
   "functions": [
     {
+      "name": "CollisionGobjSetModeGrab",
+      "source_path": "src/recovered/collision_gobj_set_mode_grab.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80092A48",
+      "size": 228,
+      "target_sha256": "b4e499ba3d3500f49a3dcd0b19950f9e423e13de54c61bbe469c7b869c03a6cd",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "CollisionGobjSetGrabInfo": "0x80092898"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). CollisionGobjSetModeGrab: name from the SF2 prototype SYPHON.MAP (neighbour after CollisionGobjBasicInit, same 228-byte size as SF2 0x80090204); switches a game object's collision mode into/out of grab (mode 1), remembering the previous mode. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iTextAllocateSpriteBlock",
+      "source_path": "src/recovered/text_allocate_sprite_block.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A8E58",
+      "size": 192,
+      "target_sha256": "00c6a97b90c06fa0c295dd8e066fe1417998c164750607ed182519528d5e36c7",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "mCurSpriteIndex": "0x80121F88",
+        "mTextSpriteCache": "0x8013AD88"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iTextAllocateSpriteBlock: name from the SF2 prototype SYPHON.MAP (neighbour after Textstrlen, same 192-byte size as SF2 0x800A103C; globals mCurSpriteIndex/mTextSpriteCache from the same MAP refs); finds count free 16-byte sprite cache slots, wrapping once. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "DeactivateSector",
+      "source_path": "src/recovered/deactivate_sector.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A613C",
+      "size": 256,
+      "target_sha256": "826add123a6bdac0d03c7da061a1f4a54037e692b4b4b2de8868d6523c05e7e1",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gTerrSector": "0x801223D0",
+        "gNumTerrainDataBlocks": "0x801226C8",
+        "gTUTime": "0x80121F2C",
+        "gTerrainCache": "0x801226C4",
+        "gTerrainCacheInactiveBlocks": "0x801226DC",
+        "gTerrainCacheFreeBlocks": "0x801226CC",
+        "FlushStreamRequests": "0x800A74D0",
+        "GSDeleteAnim": "0x800A6268"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). DeactivateSector: name from the SF2 prototype SYPHON.MAP (neighbour after GSDeactivateGameObject, same 256-byte size as SF2 0x8009E564; globals from the same MAP refs); marks a sector's terrain cache blocks inactive/free, flushes stream requests and deletes the sector animation. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ShadowProcess",
+      "source_path": "src/recovered/shadow_process.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B1F94",
+      "size": 180,
+      "target_sha256": "ac3828ef961c2245b2dbbb2b13f60b4142b04e9af1bc525bb567882c5941748e",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "mShadowPool": "0x8014030C",
+        "gPlayerInfo": "0x8012D79C",
+        "gMultiPlayerFlag_far": "0x80122374",
+        "mShadowRequestList": "0x8012272C",
+        "iShadowRemove": "0x800B1BB0",
+        "iShadowAddIfSlotAvailable": "0x800B1E80",
+        "EGSListFlush": "0x80026650"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). ShadowProcess: SF3 counterpart of the SF2 prototype SYPHON.MAP ShadowProcess (same call shape: remove all 6 mShadowPool shadows, add the player shadows through iShadowAddIfSlotAvailable, second player when gMultiPlayerFlag, then EGSListFlush(&mShadowRequestList)); SF3 body is shorter (180 vs 220 bytes), callee names from the SF2 MAP by the same correspondence. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "SysPlayWpnSnd",
       "source_path": "src/recovered/sys_play_wpn_snd.c",
       "source_project": "sf3_reconstruction",
@@ -506,8 +585,8 @@
       "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). Script command 0x41 (ssCmdArray slot ssCmd41; no SF2 prototype counterpart, placeholder name kept). Compiled with gcc-2.7.2-psx. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
-      "name": "PolyOwnerDeletePolys",
-      "source_path": "src/recovered/poly_owner_delete_polys.c",
+      "name": "iShadowRemove",
+      "source_path": "src/recovered/shadow_remove.c",
       "source_project": "sf3_reconstruction",
       "address": "0x800B1BB0",
       "size": 132,
@@ -517,7 +596,7 @@
       "linker_symbols": {
         "EGSDisplayDeletePoly": "0x800129C8"
       },
-      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). SF3-only routine (no SF2 prototype counterpart). Name is a GUESS: for its single 48-byte record, if active, deletes the owner's display poly with EGSDisplayDeletePoly and clears the pointer. Compiled with gcc-2.7.2-psx. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). Name from the SF2 prototype SYPHON.MAP iShadowRemove (SF3 counterpart: called by ShadowProcess for each mShadowPool entry and deletes the shadow display poly with EGSDisplayDeletePoly; formerly guessed as PolyOwnerDeletePolys). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
       "name": "GobjDisplaySortDepth",
