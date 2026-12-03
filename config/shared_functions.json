@@ -35243,6 +35243,21 @@
       "sf3_demo_pal_s_address": "0x800387D4"
     },
     {
+      "name": "iGameCameraScriptedCamSubdividePathCurve",
+      "address": "0x80038DD8",
+      "size": 384,
+      "source_path": "src/recovered/game_camera_scripted_cam_subdivide_path_curve.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iGameCameraScriptedCamGetMidPoint": "0x80038D48"
+      },
+      "target_sha256": "bd19a71625a89be39c8f6af088fe2ce0e84852df209a1d2c9db80c2c1b40794f",
+      "sf2_prototype_address": "0x80037AC0",
+      "source_project": "sf3",
+      "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a) - same source, SF3 header. Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "EGSDisplayFlashlightFrame",
       "source_path": "src/recovered/flashlight_frame.c",
       "source_project": "sf3_reconstruction_from_sf2_map",
@@ -35339,6 +35354,19 @@
       "source_provenance": "Decompiled from SF3 retail; name is a guess (no SF1/SF2 counterpart)."
     },
     {
+      "name": "iGameCameraSetModeParams",
+      "address": "0x80033040",
+      "size": 404,
+      "source_path": "src/recovered/game_camera_set_mode_params.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "target_sha256": "69a1c936ce7cd77719344ff8f3ebfe4c69cf40b48445d5529e424f382c965957",
+      "sf2_prototype_address": "0x800321D4",
+      "source_project": "sf3",
+      "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a) - same source, SF3 header. Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "GameCameraGetDirectionToTarget",
       "address": "0x80033DC8",
       "size": 360,
@@ -35367,6 +35395,23 @@
       "sf2_prototype_address": "0x80033B6C",
       "source_project": "sf3",
       "source_provenance": "Reconstructed for SF3 (dead local copy as in retail); function name from SF2 disc4 SYPHON.MAP, constant name is a guess."
+    },
+    {
+      "name": "iGameCameraUpdateTargetLookAtPoint",
+      "address": "0x80034E50",
+      "size": 380,
+      "source_path": "src/recovered/game_camera_update_target_look_at_point.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "sf_game_camera_look_at_up_8010941c": "0x8010C124",
+        "EGSGeometry_VectorRotateYXZ": "0x80027ECC",
+        "CameraSetTarget": "0x8002FCD0"
+      },
+      "target_sha256": "b637d3ed7a0d645cab2a2b97d6bd81e6b1fcc9ee406fba2d3c3ebd277c25c922",
+      "sf2_prototype_address": "0x80033F3C",
+      "source_project": "sf3",
+      "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a) - same source, SF3 header. Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
       "name": "iGameCameraNoCut",
@@ -37649,6 +37694,23 @@
       "sf2_prototype_address": "0x800364AC",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_game_camera_pop_stack_value.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "GameCameraShakeStart",
+      "address": "0x800374F8",
+      "size": 396,
+      "source_path": "src/recovered/game_camera_shake_start.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSFrameSetPosition": "0x800258D4",
+        "EGSListFind": "0x800263A8",
+        "EGSListAdd": "0x80026460"
+      },
+      "target_sha256": "8d1495587772f8f0ae9991217bcddc54fb0a390dcb6a6d8e27063191198f6171",
+      "sf2_prototype_address": "0x800365DC",
+      "source_project": "sf3",
+      "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a) - same source, SF3 header. Camera shake list/array offsets adjusted to the SF3 camera layout (+0x4C: 4988/4992). Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
       "name": "iGameCameraFindFirstFixedCamWithMatchingCameraMode",
