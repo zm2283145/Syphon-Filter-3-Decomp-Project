@@ -52,6 +52,25 @@
   },
   "functions": [
     {
+      "name": "iCollisionGobjUpdateDetectorsInfo",
+      "source_path": "src/recovered/collision_gobj_update_detectors_info.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80091A7C",
+      "size": 780,
+      "target_sha256": "4de9dd53f52324da0aecc5c52fe6fddff62dcd0c09aba155edb7d7b375919ccb",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mCollisionDetectorOffset": "0x8010D760",
+        "EGSFrameTransformPoint": "0x80025DC4",
+        "MovementBasicInfoUpdateCurrent": "0x800689DC",
+        "MovementBasicInfoUpdate": "0x80068910",
+        "EGSMath_VectorModulus": "0x800231BC",
+        "EGSMathINT_VectorScaleToLength": "0x800235C0"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iCollisionGobjUpdateDetectorsInfo: SYPHON.MAP name by position (SF2 0x8008A940, same size and callees). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iCollisionGobjUpdateStiffDetectorInfo",
       "source_path": "src/recovered/collision_gobj_update_stiff_detector_info.c",
       "source_project": "sf3_reconstruction",
