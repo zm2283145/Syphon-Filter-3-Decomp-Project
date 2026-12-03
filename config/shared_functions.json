@@ -52,6 +52,70 @@
   },
   "functions": [
     {
+      "name": "iCollisionRemoveFaceFromListAndDecrementIndex",
+      "source_path": "src/recovered/collision_remove_face_from_list.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800BBB10",
+      "size": 268,
+      "target_sha256": "4728ed4f1f0c695827e1b9d2b8197f5688b25eafe6bf3ae7ca0f1afa01da54c7",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {},
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iCollisionRemoveFaceFromListAndDecrementIndex: name from the SF2 prototype SYPHON.MAP (neighbour after PlayerCollisionWithWall, same 268-byte size as SF2 0x800B31D8); swaps the face with the last list entry through an inlined generic swap and decrements count and index. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iCollisionGobjGetCurrentMoveDir",
+      "source_path": "src/recovered/collision_gobj_get_current_move_dir.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800BB1C4",
+      "size": 232,
+      "target_sha256": "651160d89739f39f9d021f8b703c8dcbe4bfa7185624e31dfcc1df4d3af72595",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iCollisionZeroVector": "0x8010E1BC",
+        "EGSGeometryINT_VectorToAngleYX": "0x800282EC",
+        "EGSGeometry_VectorRotateYXZ": "0x80027ECC"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iCollisionGobjGetCurrentMoveDir: name from the SF2 prototype SYPHON.MAP (same 232-byte size and call pattern as SF2 0x800B2924, after iCollisionGetIntersectSphere2Face); yaw difference between two collision vectors, rotated by the object orientation. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "DeactivateCurrentTerrain",
+      "source_path": "src/recovered/deactivate_current_terrain.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A5D24",
+      "size": 408,
+      "target_sha256": "70afe085c91054456d1068b13f53cb366131514a9b9c2a7f91ff4bba657ac60a",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "gLevData": "0x80122430",
+        "objActivationList": "0x801222E0",
+        "DeactivateSector": "0x800A613C",
+        "SHReq": "0x800A5C1C"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). DeactivateCurrentTerrain: name from the SF2 prototype SYPHON.MAP (neighbour after GSDeactivateGameObject, same 408-byte size and references as SF2 0x8009E14C); deactivates the camera sector and its adjacent sectors and turns off sound for their non-player objects via SHReq. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "CollisionGobjBasicUpdate_PathHuman",
+      "source_path": "src/recovered/collision_gobj_basic_update_path_human.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80095BB0",
+      "size": 328,
+      "target_sha256": "450342a4fdff6502604c7dab80ea50603a19c480d1f4157b1db3ab15bf6bed2d",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iCollisionPathZeroVector": "0x8010D760",
+        "CASGetHipMotion": "0x80043B80",
+        "iCollisionGobjBasicUpdate_Path": "0x80095820"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). CollisionGobjBasicUpdate_PathHuman: name from the SF2 prototype SYPHON.MAP (same 328-byte size and call pattern as SF2 0x8008E7B4); path update for humans using the CAS hip motion (or the bounding-box height when there is none). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iDamageDestroyedGobjChecks",
       "source_path": "src/recovered/damage_destroyed_gobj_checks.c",
       "source_project": "sf3_reconstruction",
