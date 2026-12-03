@@ -40746,6 +40746,23 @@
       "source_provenance": "Name from the SF2 disc4 SYPHON.MAP by position and size (after iGameCameraScriptedCamCollapsePathToSinglePoint in both games, 480 bytes in both). Covers report units 0x80039354 (140) + 0x800393E0 (340), which were one function split at an internal jal target. Callee names iGameCameraScriptedCamCreateSplineFromPath (0x80038F58), iGameCameraScriptedCamGetPathFromGobj (0x80038BD4) and iGameCameraFixUpLastPathPointOfScriptedCamera (0x8003879C) are SF2 positional names."
     },
     {
+      "name": "iGameCameraHardModeMessageCB",
+      "address": "0x80039A98",
+      "size": 76,
+      "source_path": "src/recovered/i_game_camera_hard_mode_message_cb.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gDifficultyHard": "0x80122388",
+        "gSysInfo": "0x8012E2C4",
+        "gStringTable": "0x8013C328",
+        "InterfaceMessage": "0x80063870"
+      },
+      "target_sha256": "9eeeca4253c966aa9d97ee0c808de31c040062b22c1ab91b99626f44ea96d6a3",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail. AUTHORED name (guess): SF3-only callback (address stored by a level overlay at 0x801B3830), no SF2 SYPHON.MAP counterpart."
+    },
+    {
       "name": "PhysicsGobjBasicInit",
       "address": "0x8003A5F4",
       "size": 80,
