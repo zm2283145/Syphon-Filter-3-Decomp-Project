@@ -10988,6 +10988,31 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_npcrecord_player_sighting.c (SF2 data agent source), adapted: SF3 0x594-byte player records, frame position as word offsets; name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "NPCSetAwarenessLevel",
+      "address": "0x8007D418",
+      "size": 484,
+      "source_path": "src/recovered/npcset_awareness_level.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8"
+      ],
+      "linker_symbols": {
+        "npcPCInvisibleFlag": "0x80121EA8",
+        "NPCRecordPlayerSighting": "0x8007D2B0",
+        "mNPCCombatModeCallback": "0x80121E98",
+        "npcRequestKneelRelease": "0x8007C408",
+        "aimID": "0x801225E0",
+        "npcRequestKneel": "0x8007C2DC",
+        "SysPostMessage": "0x8002B608",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "fc484981b573f94ccd79dd97f2ddb501d6afe1adb9d9c3155e704eea5e3d82c0",
+      "sf2_prototype_address": "0x80077724",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 (claude/sf2-main-a src/recovered/sf2_npcset_awareness_level.c) without the SF2-only level-14 pcPos block. Name from SF2 SYPHON.MAP by position (SF3 484 vs SF2 580 bytes)."
+    },
+    {
       "name": "npcSetLevelAlert",
       "address": "0x8007D5FC",
       "size": 132,
