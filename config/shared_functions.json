@@ -52,6 +52,34 @@
   },
   "functions": [
     {
+      "name": "LOSGeometry_GetIntersectLine2AnimFacePlane",
+      "source_path": "src/recovered/los_geometry_intersect_line2animfaceplane.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8009CFC8",
+      "size": 636,
+      "target_sha256": "d9d5b2a858379826e1c639554065a6a32e9f852789db31b74b2c512bd9d77873",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "losZeroVector": "0x8010D7F0",
+        "losMatrix308": "0x80139CE0",
+        "inverseLosMatrix309": "0x80139D00",
+        "AnimFaceCalculateUnitNormal": "0x8009D798",
+        "PushMatrix": "0x800F3B10",
+        "PopMatrix": "0x800F3BB4",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "EGSGeometry_UnitVectorToRotationMatrix": "0x800283F4",
+        "EGSMath_MatrixInvert": "0x80023BF4",
+        "SetRotMatrix": "0x80101CAC",
+        "SetTransMatrix": "0x80101C5C",
+        "RotTrans": "0x80101C2C",
+        "ApplyRotMatrix": "0x80101C7C",
+        "ApplyMatrixLV": "0x800F3C60",
+        "iLOSGeometry_GetIntersectXYPoint2Face": "0x8009CE58"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). LOSGeometry_GetIntersectLine2AnimFacePlane: name from the SF2 prototype SYPHON.MAP (same position and size, 636 bytes). Transforms an animated face into LOS-line space (losMatrix.308/inverseLosMatrix.309 are function statics in the SF2 MAP; here externs losMatrix308/inverseLosMatrix309), intersects it with iLOSGeometry_GetIntersectXYPoint2Face and maps the hit back to world space. SDK callees named from the SF2 MAP LIBGTE order (RotTrans, SetTransMatrix, ApplyRotMatrix, SetRotMatrix). losZeroVector (rodata 0x8010D7F0) is a guessed name. Struct layouts are guesses. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "HMDLOSLoop",
       "source_path": "src/recovered/hmd_los_loop.c",
       "source_project": "sf3_reconstruction",
