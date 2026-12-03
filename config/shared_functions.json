@@ -1234,17 +1234,17 @@
         "losTestHit": "0x80122694",
         "losBlocker": "0x80122680",
         "losHitsSorted": "0x80139380",
-        "losMaterialLevel": "0x801226A8",
+        "losSourceWeapon": "0x801226A8",
         "losMaterialLimit": "0x80116D50",
         "losMaterialStrength": "0x80116D78",
         "losMaxDistance": "0x801226BC",
-        "losMaterialCheck": "0x80122684",
+        "losSourceGobj": "0x80122684",
         "losResultCount": "0x8012268C",
         "losResultHits": "0x80139B50",
         "losResultGobjs": "0x80139C44",
         "gGobjArray": "0x80121C00"
       },
-      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). LOSVerifyHits: name from the SF2 prototype SYPHON.MAP by position (after LOSSortHits, called from LOSProcessHits); the SF3 body differs from SF2's (material penetration test added). Walks the sorted LOS hits, marks blocking/penetrable hits and collects up to 7 type-2 hits within losMaxDistance+20. Global names losTestHit/losBlocker/losSortedCount/losHitsSorted follow the SF2 MAP by layout; losMaterialCheck, losMaterialLevel, losMaterialLimit, losMaterialStrength, losResultCount, losResultHits, losResultGobjs are GUESSES. Material compare through int locals keeps the signed slt. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). LOSVerifyHits: name from the SF2 prototype SYPHON.MAP by position (after LOSSortHits, called from LOSProcessHits); the SF3 body differs from SF2's (material penetration test added). Walks the sorted LOS hits, marks blocking/penetrable hits and collects up to 7 type-2 hits within losMaxDistance+20. Global names losTestHit/losBlocker/losSortedCount/losHitsSorted follow the SF2 MAP by layout; losSourceGobj (the LOS source gobj, los->0xA0), losSourceWeapon (weapon index of the source), losMaterialLimit, losMaterialStrength, losResultCount, losResultHits, losResultGobjs are GUESSES. Material compare through int locals keeps the signed slt. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
       "name": "TransformGobjFaceToWorld",
