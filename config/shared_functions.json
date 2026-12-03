@@ -27815,6 +27815,21 @@
       "source_provenance": "Reconstructed for SF3; names from SF2 disc4 SYPHON.MAP (AnimateTitleMode is in the TITLE overlay)."
     },
     {
+      "name": "InterfaceSetMode",
+      "address": "0x80062D10",
+      "size": 260,
+      "source_path": "src/recovered/interface_set_mode.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gInterface": "0x8011746C"
+      },
+      "target_sha256": "c6d1f2335b89be7302cb7dc22370d2deb2fd9b4645d404d13eaa97abc59778e5",
+      "sf2_prototype_address": "0x8005E3CC",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP."
+    },
+    {
       "name": "iInterfaceSetBinocularsDoodads",
       "address": "0x80063060",
       "size": 144,
@@ -38406,6 +38421,31 @@
       "sf2_prototype_address": "0x80046AD8",
       "source_project": "sf3",
       "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "sf3_player_return_to_saved_point",
+      "address": "0x800491FC",
+      "size": 156,
+      "source_path": "src/recovered/sf3_player_return_to_saved_point.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [
+        "-G16"
+      ],
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gSavedPointSector": "0x80121E04",
+        "gSavedPointPos": "0x8012FAFC",
+        "TerrainZoom": "0x800A631C",
+        "gSavedPointDir": "0x8012FAEC",
+        "ratan2": "0x800F2FC0",
+        "EGSGeometryFIX_VectorGetAngleFromXZPlane": "0x80028150",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "17806efa7f39c6a4af9a59dc2070dbc3ab7b7aacccef91324832e5a2b40f8f49",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; SF3-only routine, guessed name (no SF2 prototype counterpart); saved-point global names are guesses. -G16 keeps the 16-byte saved-point vectors as per-use lui accesses."
     },
     {
       "name": "ObjectDoQuip",
