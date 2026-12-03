@@ -52,6 +52,83 @@
   },
   "functions": [
     {
+      "name": "GabeSector",
+      "source_path": "src/recovered/terrain_gabe_sector.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A4E48",
+      "size": 216,
+      "target_sha256": "ee5e5be2bd4542dcb81c183c766c5457277c2b4eb30cdee12153c90e89d14980",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D7B4",
+        "SysPostMessage": "0x8002B608"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). GabeSector: SYPHON.MAP name by position (between TerrainStreamCallback and FindSectorInNewMap) with the same SF2 references (gPlayerInfo+0xE0 camera gobj slot, SysPostMessage); a sized gPlayerInfo view keeps retail's per-access lui. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "TerrainStreamCallback",
+      "source_path": "src/recovered/terrain_stream_callback.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A4D2C",
+      "size": 284,
+      "target_sha256": "a7780b834fb8ae0a8234513cb55f784bbb3e227fc87dd7c4a4dea6d16a512cdf",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=gGobjArray"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gTerrSector": "0x801223D0",
+        "gSectorsPerBlock": "0x801226E8",
+        "gGobjArray": "0x80121C00",
+        "SectorActivated": "0x800A4B70",
+        "EGSDisplayGetSectorBox": "0x8001C0B0",
+        "InitBxv": "0x8009B464",
+        "ObjectSetSectorLighting": "0x800489D8",
+        "ClearTerrainCachePending": "0x800A4CA8"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). TerrainStreamCallback: SYPHON.MAP name by position (after FlushedStreamCallback) with the same SF2 references; SF3 drops SF2's EGSDebugAssert. Divisions use --expand-div (divu with the divide-by-zero break). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iSectorPostObjectMessages",
+      "source_path": "src/recovered/sector_post_object_messages.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A5180",
+      "size": 168,
+      "target_sha256": "01f20b7fae99369a931f4ab72859bdb93879c0a20d281ac3bd9217647fb0f8fc",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--absolute-externs=gGobjArray"
+      ],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "SysPostMessage": "0x8002B608"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iSectorPostObjectMessages: GUESSED name (SF3-only routine between TerrainGetCollisionSector and TerrainUpdateActivation, no SYPHON.MAP counterpart). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iHotboxFlushQueue",
+      "source_path": "src/recovered/hotbox_queue.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A8138",
+      "size": 236,
+      "target_sha256": "533e9737fccfdc227324304d90045efb546de2250afc06e6de5b52aa033a99d9",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gHotboxQueueCount": "0x80121F84",
+        "gHotboxQueue": "0x8013ABA8",
+        "HotboxCallback": "0x800A76AC"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iHotboxFlushQueue: GUESSED name (SF3-only, no SYPHON.MAP counterpart; calls HotboxCallback 0x800A76AC). Bit test written as the shared statement-expression BIT_ARRAY_TEST macro. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "NPCActivateImmediate",
       "source_path": "src/recovered/npc_activate_immediate.c",
       "source_project": "sf3_reconstruction",
