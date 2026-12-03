@@ -26,6 +26,42 @@ static inline uint16_t ssVarGet(uint16_t var)
     return script->vars_0c[(uint8_t)var];
 }
 
+static inline void ssVarSetValue(uint16_t var, uint16_t value)
+{
+    SfScriptView *script;
+
+    if (var & 0x8000) {
+        script = ssLevelScript;
+    } else {
+        script = ssCurrentScript;
+    }
+    script->vars_0c[(uint8_t)var] = value;
+}
+
+static inline void ssVarAddValue(uint16_t var, uint16_t value)
+{
+    SfScriptView *script;
+
+    if (var & 0x8000) {
+        script = ssLevelScript;
+    } else {
+        script = ssCurrentScript;
+    }
+    script->vars_0c[(uint8_t)var] += value;
+}
+
+static inline void ssVarSubValue(uint16_t var, uint16_t value)
+{
+    SfScriptView *script;
+
+    if (var & 0x8000) {
+        script = ssLevelScript;
+    } else {
+        script = ssCurrentScript;
+    }
+    script->vars_0c[(uint8_t)var] -= value;
+}
+
 #define SS_GOBJ(index) (gGobjArray[(int16_t)(index)])
 #define SS_GOBJ_HITPOINTS(index) \
     (*(int16_t *)(uintptr_t)(*(SfAddress *)(uintptr_t)(SS_GOBJ(index) + 0x18u) + 8u))
