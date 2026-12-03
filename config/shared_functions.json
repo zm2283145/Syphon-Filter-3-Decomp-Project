@@ -52,6 +52,79 @@
   },
   "functions": [
     {
+      "name": "snd_SRAMAddNode",
+      "source_path": "src/recovered/snd_sramadd_node.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x801084EC",
+      "size": 140,
+      "target_sha256": "f39714e7a1ab61ce29c1e1960a00fe98692ded8d658a0e1bcca628cb2f7ed4de",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gSRAMFreeListHead": "0x801221D0",
+        "gSRAMFreeNodesInUse": "0x801221D4"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). 989 Studios sound driver (989snd): insert a free SRAM node into the size-ordered free tree. Name from the SF2 SYPHON.MAP (snd_SRAMAddNode); compiled with gcc-2.8.1-psx. Compiler gcc-2.8.1-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "snd_BankTransfer",
+      "source_path": "src/recovered/snd_bank_transfer.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800FEED0",
+      "size": 300,
+      "target_sha256": "a2734e93febbf61eab40da9fd56b356ad297a4ac41d3ac98a3f75290b28a359b",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gTransfering": "0x8012214C",
+        "gTransferDoneCallback": "0x80122150",
+        "snd_SRAMMalloc": "0x801080B8",
+        "snd_SRAMMarkUsed": "0x80108284",
+        "SpuSetTransferStartAddr": "0x801086B0",
+        "SpuSetTransferCallback": "0x80108710",
+        "SpuWritePartly": "0x80108740",
+        "snd_TransCallback": "0x800FF728"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). 989 Studios sound driver (989snd): start a sound-bank upload to SPU RAM (allocate or mark SRAM, relocate the bank's table pointers once, SpuWritePartly with the transfer callback). Name and global names (gTransfering, gTransferDoneCallback) from the SF2 SYPHON.MAP; compiled with gcc-2.8.1-psx. Compiler gcc-2.8.1-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "snd_EndBankTransfer",
+      "source_path": "src/recovered/snd_end_bank_transfer.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800FF008",
+      "size": 220,
+      "target_sha256": "7b4d07dadb03c5de1048fa75894df1c09f3f83317af186e2679c0f9b473f80f7",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gBankListHead": "0x80122154"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). 989 Studios sound driver (989snd): finish a bank upload (rebase tone SRAM addresses and program tone pointers, append the bank to gBankListHead). Name and gBankListHead from the SF2 SYPHON.MAP; compiled with gcc-2.8.1-psx. Started from SF2 main-b's WIP; the program loop indexes a typed progs pointer. Compiler gcc-2.8.1-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "snd_CollectTones",
+      "source_path": "src/recovered/snd_collect_tones.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800FCA90",
+      "size": 140,
+      "target_sha256": "89f2e9638421bb931e1d68b4c1d1b651f1dbb24519f96c3e8d7ec5ad225a7919",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). 989 Studios sound driver (989snd): collect the tones of a bank program whose key range covers a note. Name from the SF2 SYPHON.MAP; compiled with gcc-2.8.1-psx. Keys: program address as integer sound*8 + table, count in a local, tones indexed tone[i]. Compiler gcc-2.8.1-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "snd_FindMatchingEvent",
       "source_path": "src/recovered/snd_find_matching_event.c",
       "source_project": "sf3_reconstruction",
