@@ -52,6 +52,180 @@
   },
   "functions": [
     {
+      "name": "iLOSGeometry_GetIntersectXYPoint2Face",
+      "source_path": "src/recovered/los_intersect_xy_point_face.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8009CE58",
+      "size": 368,
+      "target_sha256": "0789db585a521951005535c48f5b04a475a8f7eea60fe82df38247b222937cd3",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "LOSVectorNormal": "0x8009C56C",
+        "EGSGeometryINT_PointProjectOnFacePlaneAlongZ": "0x80028CE0"
+      },
+      "source_provenance": "Ported to SF3 from the matched SF2 source (claude/sf2-main-b, SF2 0x8009A670); symbols relocated to SF3 addresses. iLOSGeometry_GetIntersectXYPoint2Face: SYPHON.MAP name (ported from SF2 main-b). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iPickupObjectDetermineAmmo",
+      "source_path": "src/recovered/pickup_determine_ammo.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800AE10C",
+      "size": 348,
+      "target_sha256": "fb0a892baa93d38df537f8b79ee706c684e62e99f950c1e7f7364b10dad1af7e",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gWeaponInfo": "0x80132B70",
+        "gMultiPlayerFlag": "0x80122374"
+      },
+      "source_provenance": "Ported to SF3 from the matched SF2 source (claude/sf2-main-b, SF2 0x800AB59C); symbols relocated to SF3 addresses. iPickupObjectDetermineAmmo: SYPHON.MAP name (ported from SF2 main-b). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "PickupObjectSet",
+      "source_path": "src/recovered/pickup_object_set.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800AE358",
+      "size": 256,
+      "target_sha256": "0c6550f00654662029378b9eae9128621c6736cfff5ad8da625920e71dc487f1",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mScriptedCamInUse": "0x80122330",
+        "gGobjArray": "0x80121C00",
+        "gPlayerInfo": "0x8012D79C",
+        "gMultiPlayerFlag": "0x80122374",
+        "gPlayerCameraArray": "0x80129CD0"
+      },
+      "source_provenance": "Ported to SF3 from the matched SF2 source (claude/sf2-main-b, SF2 0x800AB7E8); symbols relocated to SF3 addresses. PickupObjectSet: SYPHON.MAP name (ported from SF2 main-b). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iEdgeListUpdateMovingEdgePositions",
+      "source_path": "src/recovered/edge_list_update_moving_edges.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800BCA14",
+      "size": 256,
+      "target_sha256": "86829f9ac11273da94f48ac2ebda4ea567807996ff7252d138111f4607c77947",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSFrameTransformPoint": "0x80025DC4",
+        "GTEMath_VectorNormal": "0x80010B14"
+      },
+      "source_provenance": "Ported to SF3 from the matched SF2 source (claude/sf2-main-b, SF2 0x800B9AA8); symbols relocated to SF3 addresses. iEdgeListUpdateMovingEdgePositions: SYPHON.MAP name (ported from SF2 main-b). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "snd_PlayXA",
+      "source_path": "src/recovered/snd_play_xa.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800FB8EC",
+      "size": 564,
+      "target_sha256": "c4b8c69a55c37f911fc8f23627785ce844e523b0f4c14a6421e8348051d19275",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gCurrentXAVolGroup,gCurrentXAVol,gCurrentXAPan,gAwaitingReverbChange,gReverbDepthL,gReverbDepthR"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "sf_xa_word_8011F3A4": "0x801220EC",
+        "sf_xa_word_8011F3B0": "0x801220F8",
+        "sf_xa_word_8011F398": "0x801220E0",
+        "sf_xa_word_8011F3A8": "0x801220F0",
+        "sf_xa_reverb_word": "0x801220FC",
+        "gEndPos": "0x8012279C",
+        "gStartPos": "0x80122798",
+        "gIndex": "0x801227A0",
+        "gCurrentXAVolGroup": "0x80122140",
+        "gCurrentXAVol": "0x80122144",
+        "gCurrentXAPan": "0x80122148",
+        "gAwaitingReverbChange": "0x801221AC",
+        "gReverbDepthL": "0x801221A8",
+        "gReverbDepthR": "0x801221AA",
+        "CueNextWrite": "0x80122794",
+        "TheCue": "0x801455F0",
+        "snd_PlayingXA": "0x800FBDC0",
+        "snd_RemoveAllEventsForSound": "0x80107DE8",
+        "CdControlF": "0x800F8CBC",
+        "snd_MakeVolumes": "0x800FE9C4",
+        "snd_AdjustVolToGroup": "0x800FECF8",
+        "SpuSetCommonCDVolume": "0x80107B20",
+        "SpuSetCommonCDReverb": "0x80107AE0",
+        "snd_PlayXA_LL": "0x800FC280",
+        "SpuSetReverbModeDepth": "0x80107874"
+      },
+      "source_provenance": "Ported to SF3 from the matched SF2 source (claude/sf2-main-b, SF2 0x800F957C); symbols relocated to SF3 addresses. snd_PlayXA: SYPHON.MAP name (ported from SF2 main-b). Compiler gcc-2.8.1-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "snd_XAReadyCallback",
+      "source_path": "src/recovered/snd_xa_ready_callback.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800FBF94",
+      "size": 748,
+      "target_sha256": "b3160e24e15d750ff9b392973f310d98b9b6f73d19ebd630e4348b47c74997e7",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gCurrentXAVolGroup,gCurrentXAVol,gCurrentXAPan"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "sf_xa_playing_word": "0x801220E8",
+        "sf_xa_position_word": "0x801220E0",
+        "sf_xa_word_8011F3A8": "0x801220F0",
+        "sf_xa_word_8011F3B0": "0x801220F8",
+        "sf_xa_word_8011F3BC": "0x80122104",
+        "sf_xa_half_8011F3AC": "0x801220F4",
+        "sf_xa_reverb_word": "0x801220FC",
+        "done_lag": "0x80122110",
+        "gXAStreamPlayCallback": "0x80122100",
+        "gEndPos": "0x8012279C",
+        "gStartPos": "0x80122798",
+        "gIndex": "0x801227A0",
+        "gCurrentXAVolGroup": "0x80122140",
+        "gCurrentXAVol": "0x80122144",
+        "gCurrentXAPan": "0x80122148",
+        "CueNextRead": "0x80122790",
+        "TheCue": "0x801455F0",
+        "sf_xa_sector_header": "0x801456F0",
+        "CdControlF": "0x800F8CBC",
+        "snd_ClearXACue": "0x800FBF5C",
+        "SpuSetCommonCDVolume": "0x80107B20",
+        "SpuSetCommonCDReverb": "0x80107AE0",
+        "snd_PlayXA_LL": "0x800FC280",
+        "snd_GetTick": "0x80107A94",
+        "CdGetSector": "0x800F8F5C",
+        "snd_MakeVolumes": "0x800FE9C4",
+        "snd_AdjustVolToGroup": "0x800FECF8"
+      },
+      "source_provenance": "Ported to SF3 from the matched SF2 source (claude/sf2-main-b, SF2 0x800F9C24); symbols relocated to SF3 addresses. snd_XAReadyCallback: SYPHON.MAP name (ported from SF2 main-b). Compiler gcc-2.8.1-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "snd_AutoReverb",
+      "source_path": "src/recovered/snd_auto_reverb.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800FF800",
+      "size": 652,
+      "target_sha256": "52c9e0045b10f7b8a33d76be9b157ac1e6f610be9da4e0a2dc6be4f20b462f0c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--expand-div",
+        "--absolute-externs=gReverbDepthL,gReverbDepthR"
+      ],
+      "linker_symbols": {
+        "gReverbDepthL": "0x801221A8",
+        "gReverbDepthR": "0x801221AA",
+        "snd_FindMatchingEvent": "0x80107D7C",
+        "snd_RemoveEvent": "0x80107C5C",
+        "snd_UnlockEventProcessing": "0x80107E68",
+        "snd_SetReverbDepth": "0x80102F58",
+        "snd_GetFreeEvent": "0x80107CCC",
+        "snd_AutoVerbHandler": "0x800FFA8C",
+        "snd_StartEvent": "0x80107D18"
+      },
+      "source_provenance": "Ported to SF3 from the matched SF2 source (claude/sf2-main-b, SF2 0x800FCA6C); symbols relocated to SF3 addresses. snd_AutoReverb: SYPHON.MAP name (ported from SF2 main-b). Compiler gcc-2.8.1-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "PlasmaInitPalette",
       "source_path": "src/recovered/plasma_init_palette.c",
       "source_project": "sf3_reconstruction",
