@@ -52,6 +52,159 @@
   },
   "functions": [
     {
+      "name": "ClearTerrainCachePending",
+      "source_path": "src/recovered/terrain_cache_pending.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A4CA8",
+      "size": 116,
+      "target_sha256": "4f1c1720bee233cb1b2ca7ccd8b06a7d25e79a88bff77be2481efd299d056937",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gNumTerrainDataBlocks": "0x801226C8",
+        "gTerrainCache": "0x801226C4",
+        "gTerrainCacheFreeBlocks": "0x801226CC"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). Names from the SF2 prototype SYPHON.MAP by position (SectorActivated .. FindSectorInNewMap): ClearTerrainCachePending (SF3 drops SF2's EGSDebugAssert), TerrainPartCallback, FlushedStreamCallback; globals gNumTerrainDataBlocks/gTerrainCache/gTerrainCacheFreeBlocks by the same SF2 references. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "TerrainPartCallback",
+      "source_path": "src/recovered/terrain_cache_pending.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A4D1C",
+      "size": 8,
+      "target_sha256": "300eb0f9e586f55b7d5f259947478c232ad528458fc44d20b8584ee43638715c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gNumTerrainDataBlocks": "0x801226C8",
+        "gTerrainCache": "0x801226C4",
+        "gTerrainCacheFreeBlocks": "0x801226CC"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). Names from the SF2 prototype SYPHON.MAP by position (SectorActivated .. FindSectorInNewMap): ClearTerrainCachePending (SF3 drops SF2's EGSDebugAssert), TerrainPartCallback, FlushedStreamCallback; globals gNumTerrainDataBlocks/gTerrainCache/gTerrainCacheFreeBlocks by the same SF2 references. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "FlushedStreamCallback",
+      "source_path": "src/recovered/terrain_cache_pending.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A4D24",
+      "size": 8,
+      "target_sha256": "300eb0f9e586f55b7d5f259947478c232ad528458fc44d20b8584ee43638715c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gNumTerrainDataBlocks": "0x801226C8",
+        "gTerrainCache": "0x801226C4",
+        "gTerrainCacheFreeBlocks": "0x801226CC"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). Names from the SF2 prototype SYPHON.MAP by position (SectorActivated .. FindSectorInNewMap): ClearTerrainCachePending (SF3 drops SF2's EGSDebugAssert), TerrainPartCallback, FlushedStreamCallback; globals gNumTerrainDataBlocks/gTerrainCache/gTerrainCacheFreeBlocks by the same SF2 references. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "EdgeGobjInit",
+      "source_path": "src/recovered/edge_gobj_init.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800BC9C4",
+      "size": 80,
+      "target_sha256": "1a644117f07dd91528b4359b2d6c3040ac4954d66d2ddfd9da8e698f6b519660",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mEdgeDetectionInfo": "0x80118350"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). EdgeGobjInit: SYPHON.MAP name by position (between FriendlyRevertPlayerAndCameraFaceListsAfterUse and iEdgeListUpdateMovingEdgePositions); copies mEdgeDetectionInfo (SF2 MAP global, same reference) into the gobj's edge block. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iCollisionGobjFaceScreenDepth",
+      "source_path": "src/recovered/collision_gobj_face_depth.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800921C0",
+      "size": 272,
+      "target_sha256": "2a7e250be94e163f96ec9bdc3385a6974519ee361fd77e54c468305bb9a68799",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "PushMatrix": "0x800F3B10",
+        "PopMatrix": "0x800F3BB4",
+        "EGSDisplaySetupTransformWorldToScreen": "0x80013AF0",
+        "EGSFastCalculateZ": "0x80010810"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iCollisionGobjFaceScreenDepth: GUESSED name (SF3-only routine between GobjClampByInfoField2 and CollisionAnimFaceGetTextureClass, no SYPHON.MAP counterpart). For player 1/2 gobjs it averages EGSFastCalculateZ over the face vertices in the gobj camera's world-to-screen transform (sum>>4, or sum*3>>6 for quads), clamped at 0. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iTerrainZoom",
+      "source_path": "src/recovered/terrain_zoom_internal.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A6294",
+      "size": 136,
+      "target_sha256": "c6e3a1d6821b9f7a3cca1e94e034b1e664177473d8a5877cd1a1cf0e46c71a21",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "SniperSetMode": "0x80049FE4",
+        "DeactivateCurrentTerrain": "0x800A5D24",
+        "FindBadCacheEntries": "0x800A466C",
+        "GabeSector": "0x800A4E48",
+        "TerrainUpdateActivation": "0x800A5228",
+        "StreamSynchronous": "0x800A6998"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iTerrainZoom: SYPHON.MAP name by position (between GSDeleteAnim and TerrainZoom; TerrainZoom calls it). SF3 drops SF2's EGSDebugAssert and calls FindBadCacheEntries (0x800A466C, SYPHON.MAP position) when no terrain sector is current. Callee names GabeSector/TerrainUpdateActivation by SYPHON.MAP order and SF2 references; gPlayerInfo+0xF8 is the camera gobj slot (SF2 gPlayerInfo+0xE0). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "StreamVramPage",
+      "source_path": "src/recovered/terrain_stream_vram_page.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A4AC8",
+      "size": 168,
+      "target_sha256": "fd737d08ca796c1d4235c42e58a3532fb24bf4ecc43c9b359ce284e369b37f52",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gVRAMMap": "0x8013A2C0",
+        "gTextureCache": "0x801226E0",
+        "VramSwap": "0x800A44CC",
+        "CdPosToInt": "0x800FB13C",
+        "StreamRequest": "0x800A66B0",
+        "SysLoadTextureCacheOverlay": "0x8002BCE8"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). StreamVramPage: SYPHON.MAP name by position (before SectorActivated) and identical SF2 references (gVRAMMap, CdPosToInt, VramSwap, gTextureCache, StreamRequest, SysLoadTextureCacheOverlay); SF3 adds the 12-sector case for page 29 of the first half. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "FindBadCacheEntries",
+      "source_path": "src/recovered/terrain_find_bad_cache_entries.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A466C",
+      "size": 248,
+      "target_sha256": "4064d7b79a827d9d59abcad6d09da37620895f1792706989a3da4ec3b026a14f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gNumTerrainDataBlocks": "0x801226C8",
+        "gTerrainCache": "0x801226C4",
+        "gLevData": "0x80122430",
+        "gPlayerInfo": "0x8012D79C",
+        "FindSectorInNewMap": "0x800A4F20",
+        "DeactivateSector": "0x800A613C"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). FindBadCacheEntries: SYPHON.MAP name by position (after GameSysFuzzyDistPt2Pt) with the same SF2 references (gLevData, gNumTerrainDataBlocks, gTerrainCache, FindSectorInNewMap, DeactivateSector); deactivates cached sectors that are idle and not visible from the camera gobj's current sector. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iLOSGeometry_GetIntersectXYPoint2Face",
       "source_path": "src/recovered/los_intersect_xy_point_face.c",
       "source_project": "sf3_reconstruction",
