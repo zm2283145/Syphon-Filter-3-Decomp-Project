@@ -52,6 +52,23 @@
   },
   "functions": [
     {
+      "name": "iShrinkPlayerWhenCrawling",
+      "source_path": "src/recovered/shrink_player_when_crawling.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800C29D4",
+      "size": 604,
+      "target_sha256": "abbbbaccb96b84be3fb67cc385214c9b9f55bccb6ae6d9e9dd6e23fa03ad39d8",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "EGSFrameGetPosition": "0x800257A8",
+        "EGSFrameSetPositionParent": "0x800259A0",
+        "EGSMathFIXMul": "0x80010654"
+      },
+      "source_provenance": "Ported to SF3 from the matched SF2 source (claude/sf2-main-b shrink_player_when_crawling.c, SF2 0x800B9EB0); SF3 player record stride 0x594, work offsets +24, extra frame-list check. iShrinkPlayerWhenCrawling: SYPHON.MAP name (SF2 order: after iGameSysGobjForceFemaleSkeletonHackStep2, before BonesModLengths, which calls it). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "TerrainGetCollisionSector",
       "source_path": "src/recovered/terrain_get_collision_sector.c",
       "source_project": "sf3_reconstruction",
