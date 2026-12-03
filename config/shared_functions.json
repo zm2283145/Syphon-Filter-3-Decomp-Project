@@ -9092,6 +9092,19 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_level_remove_contact_mei_xing_msg_for_adding_objective_msg.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "LevelGetMenuHogHeader",
+      "address": "0x8002F2F8",
+      "size": 8,
+      "source_path": "src/recovered/level_get_menu_hog_header.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "target_sha256": "b4914883f502de83b0479e4ce2383e65652133dc4d402d8c3e6f13e1bb854414",
+      "sf2_prototype_address": "0x8002E520",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name by position from SF2 disc4 SYPHON.MAP (SF3 body differs from SF2)."
+    },
+    {
       "name": "CameraActivate",
       "address": "0x8002F300",
       "size": 260,
@@ -24609,6 +24622,19 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_interface_countdown_abort.c (SF2 agent source) with SF3 interface offsets (+4); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "InterfaceCountdownGet",
+      "address": "0x8005E3D0",
+      "size": 36,
+      "source_path": "src/recovered/interface_countdown_get.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "target_sha256": "a0a0dd62592f6be38c9d9c5e8827defb9122fd5ea4c2b8081c85b35f1623f386",
+      "sf2_prototype_address": "0x8005A7BC",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name by position from SF2 disc4 SYPHON.MAP (SF3 body differs from SF2)."
+    },
+    {
       "name": "InterfaceWeaponChange",
       "address": "0x8005E590",
       "size": 172,
@@ -30146,6 +30172,19 @@
       "source_provenance": "Adapted from SF2 src/recovered/sf2_player_confirm_orders.c (SF3 player record stride 0x594, camera at +0xf8); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "PlayerFailMission",
+      "address": "0x80042088",
+      "size": 8,
+      "source_path": "src/recovered/player_fail_mission.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "sf2_prototype_address": "0x8003FEDC",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name by position from SF2 disc4 SYPHON.MAP (SF3 body differs from SF2)."
+    },
+    {
       "name": "PlayerRollSndCASAnimCB",
       "address": "0x80042090",
       "size": 44,
@@ -34809,6 +34848,25 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_movement_gobj_basic_init.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "SYSMovementInit",
+      "address": "0x80068F98",
+      "size": 16,
+      "source_path": "src/recovered/sys_movement_init.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "mMovementList": "0x80121E88",
+        "mMovementTeleportRequestCount": "0x80122478",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "a57db2b5d55dfe498024d3f7aa28e1b8c9c1e5f6c469f514ddcd498518697590",
+      "sf2_prototype_address": "0x80064250",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name by position from SF2 disc4 SYPHON.MAP (SF3 body differs from SF2)."
+    },
+    {
       "name": "MovementAddGobj",
       "address": "0x80068FA8",
       "size": 140,
@@ -35606,6 +35664,21 @@
       "sf3_october_address": "0x80068AC4",
       "sf3_demo_ntsc_address": "0x800694AC",
       "sf3_demo_pal_s_address": "0x80068248"
+    },
+    {
+      "name": "MovementInfoInit",
+      "address": "0x80068D54",
+      "size": 36,
+      "source_path": "src/recovered/movement_info_init.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "memset": "0x800F6F00"
+      },
+      "target_sha256": "0f464e4a912195c0a5ad4941c34fa098e55479c9ce3341285e25e38084d1d8ca",
+      "sf2_prototype_address": "0x80063FE0",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name by position from SF2 disc4 SYPHON.MAP (SF3 body differs from SF2)."
     },
     {
       "name": "MovementBasicInfoUpdate",
@@ -37300,6 +37373,20 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_losoverride.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "LOSGetOverrideValue",
+      "address": "0x80085B80",
+      "size": 16,
+      "source_path": "src/recovered/los_get_override_value.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mLosOverride": "0x80138450"
+      },
+      "target_sha256": "9b912b760271e029a150a983086ec15e93b4756f6e5fcf0aa99ae585fbfec834",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name is a GUESS (no SF2 counterpart)."
+    },
+    {
       "name": "NPCProcessLos",
       "address": "0x80086CFC",
       "size": 192,
@@ -37392,6 +37479,24 @@
       "sf2_prototype_address": "0x80017DA4",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_create_monitor_anim_list.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "EGSDisplayMonitorOff",
+      "address": "0x80018264",
+      "size": 32,
+      "source_path": "src/recovered/egs_display_monitor_off.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gEGSMonitor": "0x80121948",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "eaa70adbfb4498c01a3bbd64622d06d1f00cd09f5eb9739fe742f03034fa9444",
+      "sf2_prototype_address": "0x80017DF8",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name by position from SF2 disc4 SYPHON.MAP (SF3 body differs from SF2)."
     },
     {
       "name": "EGSGeometry_ReverseTransformPoint",
