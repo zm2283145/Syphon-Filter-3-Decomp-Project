@@ -52,6 +52,162 @@
   },
   "functions": [
     {
+      "name": "ssXAIsDone",
+      "source_path": "src/recovered/script_xa_is_done.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B2F4C",
+      "size": 8,
+      "target_sha256": "207819bf4ebe30789debac4affc1a07c833e14f530eef04dc87a6cf369209b43",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match or same position in the ss* sequence); field names authored. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ssDo",
+      "source_path": "src/recovered/script_do.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B5634",
+      "size": 8,
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match or same position in the ss* sequence); field names authored. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ssScriptFlag2IsSet",
+      "source_path": "src/recovered/script_flag2_is_set.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B3654",
+      "size": 16,
+      "target_sha256": "1afadba805c36b22f9fe2f855446edb77a94a766b25c3887adde94789a687818",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "ssScriptFlag2": "0x80122278"
+      },
+      "source_provenance": "Own SF3 C reconstruction of an SF3-specific script routine with no SF2/SF1 prototype MAP counterpart; function and global names are best guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ssGabeReturnToSavedPoint",
+      "source_path": "src/recovered/script_gabe_return_saved_point.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B38F0",
+      "size": 40,
+      "target_sha256": "20b7ce3c9bd0b696cdb9c35e1d476dfcb57e39a10dcb597f0abeaade1abd92c9",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "sf3_player_return_to_saved_point": "0x800491FC"
+      },
+      "source_provenance": "Own SF3 C reconstruction of an SF3-specific script routine with no SF2/SF1 prototype MAP counterpart; function and global names are best guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ssControllerVibrate",
+      "source_path": "src/recovered/script_controller_vibrate.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B3B54",
+      "size": 44,
+      "target_sha256": "79094470e80d51240b25503b8fbcc026f17d7254a58326917ac53fc963f2fb97",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDeviceControllerVibrate": "0x80022BCC"
+      },
+      "source_provenance": "Own SF3 C reconstruction of an SF3-specific script routine with no SF2/SF1 prototype MAP counterpart; function and global names are best guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ssNpcSetAwareness",
+      "source_path": "src/recovered/script_npc_set_awareness.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B3BA8",
+      "size": 56,
+      "target_sha256": "101973d50eadccdcbd61abbd7703db0585b5d89f538c2b9a050ad7ee2b6c296f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray_far": "0x80121C00",
+        "npcForceAwarenessLevel": "0x80089D54"
+      },
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (same position in the ss* sequence; SF3 code differs). Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ssNpcSetTargetModifier",
+      "source_path": "src/recovered/script_npc_set_target_modifier.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B3F3C",
+      "size": 92,
+      "target_sha256": "73816a097601d06f31f62cba89629b0b80c132f2d79504313477c4717b1de728",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "gameObjectsInfo": "0x80121BFC"
+      },
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match or same position in the ss* sequence); field names authored. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ssNpcFakeSetFireMode",
+      "source_path": "src/recovered/script_npc_fake_set_fire_mode.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B45E0",
+      "size": 92,
+      "target_sha256": "4788b0027b39bfe82a23a576d6a82da69bbe8f1ca54ebc9160e3e0480f876da8",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "gameObjectsInfo": "0x80121BFC"
+      },
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match or same position in the ss* sequence); field names authored. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ssNpcFakeSetMissFire",
+      "source_path": "src/recovered/script_npc_fake_set_miss_fire.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B46E4",
+      "size": 92,
+      "target_sha256": "ce775948011a7e12d47515586b0e5ce0260845bd9374bf00a8a667d7cdbc961c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "gameObjectsInfo": "0x80121BFC"
+      },
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match or same position in the ss* sequence); field names authored. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ssNpcSetFireMode",
+      "source_path": "src/recovered/script_npc_set_fire_mode.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B3C1C",
+      "size": 156,
+      "target_sha256": "f4379598a93855afa9efa72879c68192622b63331b6c938ef8925927a865e688",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00"
+      },
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match or same position in the ss* sequence); field names authored. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ssNpcSetTarget",
+      "source_path": "src/recovered/script_npc_set_target.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B3DB8",
+      "size": 148,
+      "target_sha256": "377bfdaa13365e0d4e3b9be2d40e1eeac2e4bb4468c8fecb15ba0e61793f5caf",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "NPCChangingTarget": "0x8007A428"
+      },
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match or same position in the ss* sequence); field names authored. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "ssXAPlay",
       "source_path": "src/recovered/script_xa_play.c",
       "source_project": "sf3_reconstruction",
