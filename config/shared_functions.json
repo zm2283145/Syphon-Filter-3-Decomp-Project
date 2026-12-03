@@ -52,6 +52,51 @@
   },
   "functions": [
     {
+      "name": "NPCKillParachuter",
+      "source_path": "src/recovered/npc_kill_parachuter.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80089E7C",
+      "size": 292,
+      "target_sha256": "ba79d90874be781e24c9a33dcf658432eee988326a94d69c641f62c49d5d72e2",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gParachuteGroundY": "0x80137C3C",
+        "NPCShortScream": "0x80079DDC",
+        "DamageDestroyImmediately": "0x8008E19C",
+        "CASRequestAction": "0x80043DC4",
+        "NPCRadarRemove": "0x8007E0A4",
+        "CobjRemoveCollisionBoxGobj": "0x80099E14"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). NPCKillParachuter: SYPHON.MAP name by position (between NPCFlashlightToggle and NPCRadio); SF2 references CASRequestAction / NPCRadarRemove kept, SF3 body extended; gParachuteGroundY (0x80137C3C) is an authored name. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iTextRemoveString",
+      "source_path": "src/recovered/text_remove_string_internal.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A9D90",
+      "size": 180,
+      "target_sha256": "3dbdfa5b5920ee243552954947be677fefa65102e3c45899e5005ce0c40bc844",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gSystemTick": "0x801223B8"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iTextRemoveString: SYPHON.MAP name by position (between TextRemoveString and TextIsStringShowing, same 180-byte size as the SF2 prototype). gSystemTick is reached through a block-scope scalar alias so each loop iteration reloads it with lui as in retail. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iCollisionSetUpBox",
+      "source_path": "src/recovered/collision_set_up_box.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B704C",
+      "size": 324,
+      "target_sha256": "479595a958807e1074888efec271f4a380a4d0b21b750e2735e566cbf4ffb395",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iCollisionSetUpBox: SYPHON.MAP name by position (between ScriptReset and iCollisionAugmentBox, same 324-byte size as the SF2 prototype). The negative/positive parts of the movement use the branch-free forms v & (v >> 31) and v & -(v > 0) (the latter through a statement expression). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "UseLockedStringMsg",
       "source_path": "src/recovered/use_locked_string_msg.c",
       "source_project": "sf3_reconstruction",
