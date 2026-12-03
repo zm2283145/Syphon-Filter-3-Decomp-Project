@@ -52,6 +52,54 @@
   },
   "functions": [
     {
+      "name": "EGSLensFlareRemoveLightSourceFromCamera",
+      "source_path": "src/recovered/lens_flare_remove_light_source.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800C1424",
+      "size": 152,
+      "target_sha256": "082bd95e725698d0d76c473a9f6c1e12ea6ef9d0e0baed2c009001852781cce5",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSListFind": "0x800263A8",
+        "EGSListRemove": "0x80026560"
+      },
+      "source_provenance": "Decompiled for SF3 (SF2 counterpart unmatched; started from SF2 main-b WIP). Name from the SF2 SYPHON.MAP counterpart (same size and position). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "PlasmaInit",
+      "source_path": "src/recovered/plasma_init.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800C5278",
+      "size": 124,
+      "target_sha256": "659966de4846bc716486197fd31cb25f7dbd95c33b14b932414ad0304ee4ae10",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMiscMemset": "0x800266A8"
+      },
+      "source_provenance": "Decompiled for SF3 (SF2 counterpart unmatched; started from SF2 main-b WIP). Name from the SF2 SYPHON.MAP counterpart (same size and module position). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "SavePlayerPreserve",
+      "source_path": "src/recovered/save_player_preserve.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800AFDBC",
+      "size": 248,
+      "target_sha256": "5fa0fa59fd047b1a821de65304ee85b3cda96e3f888864224f359b391f810e39",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "mPlayerData": "0x8013E0AC",
+        "gSysInfo": "0x8012E2C4",
+        "mLevelData": "0x8013E15C",
+        "SaveIsPlayerVirginal": "0x800B0E30",
+        "SaveSOLState": "0x800AFB1C"
+      },
+      "source_provenance": "Decompiled for SF3 (SF2 counterpart unmatched) as the mirror of the matched SavePlayerRestore. Name and global names from the SF2 SYPHON.MAP counterpart (same size and position). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iEdgeIsIntersectXZPointToFace",
       "source_path": "src/recovered/edge_point_to_face.c",
       "source_project": "sf3_reconstruction",
