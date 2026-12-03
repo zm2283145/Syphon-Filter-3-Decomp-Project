@@ -24798,6 +24798,22 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_interface_countdown_abort.c (SF2 agent source) with SF3 interface offsets (+4); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "InterfaceCountdownReset",
+      "address": "0x8005E340",
+      "size": 144,
+      "source_path": "src/recovered/interface_countdown_reset.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gInterface": "0x8011746C",
+        "InterfaceCountdownAbort": "0x8005E29C"
+      },
+      "target_sha256": "07a79aded1e3350c76a62bf435f7bb35ece00db3f424020aaf0eab47b48b6646",
+      "sf2_prototype_address": "0x8005A72C",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name by position from SF2 disc4 SYPHON.MAP."
+    },
+    {
       "name": "InterfaceCountdownGet",
       "address": "0x8005E3D0",
       "size": 36,
