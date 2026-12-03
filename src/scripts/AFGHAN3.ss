@@ -277,7 +277,7 @@ script MOVETANK
     if
       cond ssVarIsEqual 0x0000 0x0000
       cond ssGabeIsNear 0x001A 0x00C8 /and
-      cond SysSoundGetStereoFlag 0x0000 /and
+      cond ssScriptFlagIsSet 0x0000 /and
     then
       ssVarSet #0 0x0063
       ssDo #0
@@ -321,7 +321,7 @@ script MOVETANK
   endevent
   event 11 0x0000
     if
-      cond SysSoundGetStereoFlag 0x0000
+      cond ssScriptFlagIsSet 0x0000
       cond ssGabeIsNear 0x001A 0x001C /not,and
       cond ssVarIsEqual 0x0001 0x0000 /and
       cond ssNpcIsAlive 0x0008 /and
@@ -373,7 +373,7 @@ script MOVETANK
   endevent
   event 8 0x0004
     if
-      cond SysSoundGetStereoFlag 0x0000
+      cond ssScriptFlagIsSet 0x0000
     then
       ssCmd20 #2
       ssTimerSet #7 0x001E

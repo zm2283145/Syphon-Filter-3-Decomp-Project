@@ -305,7 +305,7 @@ its kind is not `-`.
 | 0x27 | `ssCond27` | 0 | - | 145 | new in SF3 (SF2 slot unused) |
 | 0x28 | `ssCond28` | 0 | word | 2 | new in SF3 (SF2 slot unused) |
 | 0x29 | `ssCond29` | - | - | 1 | new in SF3 (SF2 slot unused) |
-| 0x2A | `SysSoundGetStereoFlag` | - | - | 3 | repo |
+| 0x2A | `ssScriptFlagIsSet` | - | - | 3 | repo |
 | 0x2B | `0` | 0 | 0 | 0 | unused |
 | 0x2C | `0` | 0 | 0 | 0 | unused |
 | 0x2D | `0` | 0 | 0 | 0 | unused |
