@@ -1,9 +1,24 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **339 exact C functions, 31,240 code bytes**:
-38 source adaptations from SF1, 186 from SF2, and 115 independently reconstructed
+The SF3 retail build now has **340 exact C functions, 31,256 code bytes**:
+38 source adaptations from SF1, 186 from SF2, and 116 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
+
+`PlayerClearNoFallFlag` adds the complete16 at retail `0x800424DC`.
+Both original MAPs name it after `ParachuteCAS`96; the complete112 context,
+independent `gParachuteSystemGobjID` word binding and canonical
+`SysPostMessage`796 identify it, not the generic byte-clear16 shape.
+First unchanged private/public C match retail, August, October, PAL-demo,
+actual SF2, disc4 and January with ordinary CDK/default-G0 and no GP binding.
+All3584 original four-instruction cases cover its one byte-zero store,
+not execution or recovery of96/796. Actual full sections and function
+symbols are both16 at offset0; every emitted extent is retained, with no
+padding or data credit. NTSC-demo remains unqualified/uncompiled, not
+absent. Incoming checks exclude retained source spans and assert no
+complete global absence across unsearched sources. Minimum byte and void
+views establish no original signedness, formal/return ABI, volatility,
+ownership, initialization, callback arity, atomicity or runtime invocation.
 
 `npcReturnFirstEnemyNPCID` adds the complete36 at retail `0x8007A404`.
 It clears a GP byte before forwarding its raw object argument to

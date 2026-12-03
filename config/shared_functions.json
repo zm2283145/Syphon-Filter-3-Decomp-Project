@@ -52,6 +52,77 @@
   },
   "functions": [
     {
+      "name": "PlayerClearNoFallFlag",
+      "source_path": "src/recovered/player_no_fall_clear.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800424DC",
+      "size": 16,
+      "target_sha256": "b79844e66a75624c9ae9aeff56ed78a58e1d38dbc872e9b623ee867d22e894ee",
+      "compiler": "gcc-2.7.2-cdk",
+      "linker_symbols": {
+        "sf3_player_no_fall_flag": "0x801223A8"
+      },
+      "sf2_prototype_address": "0x800401B4",
+      "sf2_prototype_size": 16,
+      "sf2_prototype_sha256": "3cfb910ed2ffbef0e5bc055287ef3648f1eca55426ba34f74bfac7ac187270cd",
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_address": "0x80040ECC",
+      "sf2_january_prototype_size": 16,
+      "sf2_january_prototype_sha256": "8e74f8c5ad8679a5c0e639b05a9b4e6d72c11c291de5c932f5645c18ee388f26",
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "sf2_retail_address": "0x8004140C",
+      "sf2_retail_size": 16,
+      "sf2_retail_sha256": "f36a58a3b5c56f3f77047fe40f5aaf4ee4ecb886b860131425b32fb4bf6c9b6c",
+      "sf2_retail_whole_source_c_verified": true,
+      "sf3_august_address": "0x800433E0",
+      "sf3_august_sha256": "1254377fd2c79c1e626b26b1852e1bde57abe58166ad7aa26bacaac14062a8bf",
+      "sf3_october_address": "0x800425AC",
+      "sf3_october_sha256": "1af85da318f963ff016d6306177c796fcd2b3d0c7e5f09d3d1bf59100d51102d",
+      "sf3_demo_pal_s_address": "0x80041F68",
+      "sf3_demo_pal_s_sha256": "0df194557380caa9f74e80a8bd5dd315e516421490894acb3b8f9e679b65ace1",
+      "regional_linker_symbols": {
+        "august": {
+          "sf3_player_no_fall_flag": "0x8012453C"
+        },
+        "october": {
+          "sf3_player_no_fall_flag": "0x801224D0"
+        },
+        "demo_pal_s": {
+          "sf3_player_no_fall_flag": "0x80120D10"
+        }
+      },
+      "sf2_linker_symbols": {
+        "sf2_prototype": {
+          "sf3_player_no_fall_flag": "0x80118958"
+        },
+        "sf2_january_prototype": {
+          "sf3_player_no_fall_flag": "0x8011D4F8"
+        },
+        "sf2_retail": {
+          "sf3_player_no_fall_flag": "0x8011F658"
+        }
+      },
+      "entry_evidence": {
+        "both_original_MAPs_name_ParachuteCAS96_and_whole_PlayerClearNoFallFlag16": true,
+        "complete112_context_and_canonical_SysPostMessage796_not_generic16_identity": true,
+        "both_original_MAPs_bind_parent_word_gParachuteSystemGobjID_not_joystick_actor": true,
+        "all7_native_contexts_closed_and_all_words_reachable": true,
+        "retail_whole112_unique_among_eligible_windows_not_global_unsearched_absence": true,
+        "other_profiles_use_explicit_neighborhood_scope_not_fullinput_uniqueness": true,
+        "all3584_original_four_instruction_byte_store_cases_passed": true,
+        "source_masked_incoming_checks_not_complete_global_incoming_absence": true,
+        "all97_final_metadata_roles_individually_resolved_BEFORE_first_C": true,
+        "all450_old_ENTIRE_ELFs_retained": true,
+        "first_private_and_unchanged_public_whole16_exact_all7_qualified_inputs": true,
+        "all14_first_private_public_full_text16_and_symbol16_extents_retained": true,
+        "NTSC_demo_unqualified_uncompiled_no_counterpart_absence": true,
+        "all_old_holds_full48_spans_and_full16_Combat_unions_retained": true
+      },
+      "native_relocation": "Selected16 varies only genuine LUI1/SBzero paired lower16 fields at bytes0/4. Identity requires the complete preceding ParachuteCAS96: only paired LUI7/LW7 address lower16 at48/52, canonical SysPostMessage JAL26 at72 and verified internal J26 at20 targeting entry+40 also vary across112. All other bits/registers/event114/115/message16/17/operation5/stack40/RA32/signed-half shifts/delays/outgoing zero slots remain fixed.",
+      "behavior_notes": "Store zero to one min1/natural1 byte via an absolute address; native AT is clobbered and V0/SP are unchanged. No calls, stack use or argument reads. The authored uint8/void view establishes no original formal/return ABI, signedness/bool/volatility, callback arity, ownership, runtime invocation, initialization or atomicity. The mapped96 remains native reference only; existing SysPostMessage796 receives no new credit. No data allocation or copies are credited.",
+      "source_provenance": "OWN reconstruction from both authenticated original MAP16+preceding96 and independently qualified seven-input whole112 contexts; no peer C/API/profile or held source/vector/body imported. Both original data MAPs bind the parent's raw word to gParachuteSystemGobjID, not the joystick actor global. Fresh1859JSON final17records/39size echoes/3scalars/38integer pairs and two verified raw denominator ELF headers were individually resolved97 roles BEFORE first C; current native-reference fields are not historical failures and instruction-offset/data pairs are not executable ranges. All450 old entire ELFs remain unchanged. Full input/entry boot pins, actual native byte aliases, canonical SysPostMessage796 and3584 original clear16 cases precede the FIRST ordinary existing CDK-G8/default maspsx force-G0 recipe, with no GP binding or flags/types/variants/retries. FIRST private and unchanged FIRST public whole16 match retail/August/October/PAL-demo, actual SF2, disc4 and January. Every actual first private/public .text is16 with STT_FUNC16 at offset0, exactly the precleared native interval; retain those full extents without a padding exemption. NTSC-demo is unqualified/uncompiled, not absent. Source-scoped incoming scans skip exclusions before decoding and make no complete global-absence claim. All prior holds and full positive-section unions remain ineligible. Only newmain16 is credited, not96/112/canonical796/padding/data/copies."
+    },
+    {
       "name": "npcReturnFirstEnemyNPCID",
       "source_path": "src/recovered/npc_return_first_enemy_id.c",
       "source_project": "sf3_reconstruction",
