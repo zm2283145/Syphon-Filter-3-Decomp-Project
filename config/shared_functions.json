@@ -4350,6 +4350,24 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_npcdamaged.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "NPCSoundGobj",
+      "address": "0x8007B00C",
+      "size": 172,
+      "source_path": "src/recovered/npc_sound_gobj.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "gPlayerInfo": "0x8012D79C",
+        "gPlayer2Info": "0x8012DD30",
+        "NPCSound": "0x8007AD28"
+      },
+      "target_sha256": "08f5e4e3c4fd858ca15d8ffd705814f57daed117a2ea1c5d2d321f7e5a8ff85e",
+      "sf2_prototype_address": "0x800754B4",
+      "source_project": "sf3",
+      "source_provenance": "Authored for SF3 from the retail bytes; names from the SF2 disc4 SYPHON.MAP."
+    },
+    {
       "name": "NPCRegPCSound",
       "address": "0x8007B0B8",
       "size": 176,
@@ -27129,6 +27147,36 @@
       "sf3_demo_pal_s_address": "0x80028170"
     },
     {
+      "name": "EGSGeometryINT_PointProjectOnFacePlaneAlongY",
+      "address": "0x80028C34",
+      "size": 172,
+      "source_path": "src/recovered/egs_geometry_int_point_project_on_face_plane_along_y.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iEGSGeometryINT_PointProjectOnPlaneAlongY": "0x800289B4"
+      },
+      "target_sha256": "7be7b52e442cd2e912500f64bca3da55c879bf14a49be18f0e5f8085095c66f6",
+      "sf2_prototype_address": "0x80027F84",
+      "source_project": "sf3",
+      "source_provenance": "Authored for SF3 from the retail bytes; names from the SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "EGSGeometryINT_PointProjectOnFacePlaneAlongZ",
+      "address": "0x80028CE0",
+      "size": 244,
+      "source_path": "src/recovered/egs_geometry_int_point_project_on_face_plane_along_z.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iEGSGeometryINT_PointProjectOnPlaneAlongY": "0x800289B4"
+      },
+      "target_sha256": "83d5016e165e44641d687fc71124d7d4ce17fb6b9c97af65383dd1f40145c202",
+      "sf2_prototype_address": "0x80028030",
+      "source_project": "sf3",
+      "source_provenance": "Authored for SF3 from the retail bytes; names from the SF2 disc4 SYPHON.MAP."
+    },
+    {
       "name": "EGSGeometry_TransformPoint",
       "address": "0x80029054",
       "size": 124,
@@ -30066,6 +30114,27 @@
       "sf2_prototype_address": "0x80078FA8",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_npcget_grenade_link.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "NPCWalkToPoint",
+      "address": "0x8007F914",
+      "size": 156,
+      "source_path": "src/recovered/npc_walk_to_point.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "pathInfo": "0x80122598",
+        "NPCDeltaToPathPoint": "0x8007E85C",
+        "pointActionMoveMode": "0x801225AC",
+        "NPCNavigateActionPath": "0x8007F774",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "645706804f981b399023d7c40905a35d1cbc0a43520daffadad09fe7b479695e",
+      "sf2_prototype_address": "0x80079938",
+      "source_project": "sf3",
+      "source_provenance": "Authored for SF3 from the retail bytes; names from the SF2 disc4 SYPHON.MAP."
     },
     {
       "name": "npcForceReload",
@@ -33381,6 +33450,29 @@
       "sf2_prototype_address": "0x8007C554",
       "source_project": "sf3",
       "source_provenance": "Reconstructed for SF3; names from SF2 disc4 SYPHON.MAP (npcGetActive, NPCGetGeneratorIndex)."
+    },
+    {
+      "name": "NPCGeneratorDeactivateNPCsImmediate",
+      "address": "0x80082868",
+      "size": 172,
+      "source_path": "src/recovered/npc_generator_deactivate_npcs_immediate.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "NPCGetGeneratorIndex": "0x80082750",
+        "NPCDeactivateImmediate": "0x80089B30",
+        "npcGetActive": "0x8007A2AC",
+        "generatedID": "0x801225F8",
+        "gGobjArray": "0x80121C00",
+        "NPCAbortGenerator": "0x80083018",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "9e86a254ec740a3d90c1948e5efee227708558749b22bc95da3e9fa6d4a3898d",
+      "sf2_prototype_address": "0x8007C5F8",
+      "source_project": "sf3",
+      "source_provenance": "Authored for SF3 from the retail bytes; names from the SF2 disc4 SYPHON.MAP. gGobjArray declared unsized to keep lui addressing beside GP-relative generatedID."
     },
     {
       "name": "iCollisionGobjGetLowCeilingBox",
