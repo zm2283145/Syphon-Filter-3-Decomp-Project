@@ -1,6 +1,6 @@
 #include "sf3/recovered.h"
 
-/* SF3-only routine (no SF2 prototype counterpart). Name is a GUESS: for its single 48-byte record, if active, deletes the owner's display poly with EGSDisplayDeletePoly and clears the pointer. Compiled with gcc-2.7.2-psx. */
+/* iShadowRemove: SF3 counterpart of the SF2 prototype SYPHON.MAP iShadowRemove (called by ShadowProcess for each of the 6 mShadowPool entries; deletes the shadow's display poly with EGSDisplayDeletePoly). Formerly guessed as PolyOwnerDeletePolys. Compiled with gcc-2.7.2-psx. */
 
 typedef struct SfPolyRec48 {
     int32_t active_00;
@@ -12,7 +12,7 @@ typedef struct SfPolyOwner {
     void *poly_34;
 } SfPolyOwner;
 
-void PolyOwnerDeletePolys(SfPolyOwner *owner)
+void iShadowRemove(SfPolyOwner *owner)
 {
     int32_t i;
     for (i = 0; i < 1; i++) {
