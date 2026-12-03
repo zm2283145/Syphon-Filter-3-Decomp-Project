@@ -52,6 +52,36 @@
   },
   "functions": [
     {
+      "name": "SavePrepareMemoryCardSave",
+      "source_path": "src/recovered/save_prepare_memory_card_save.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B0940",
+      "size": 584,
+      "target_sha256": "e8e5c9f8c505fba2e37c5e597e8c4ff677c4abebd3b82b9169b5d2a52aee4451",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gGameOptionFlags,gAmbientLight,gScreenOffset,gDifficultyHard,gSaveContinueFlag,mLevelData"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "mSolData": "0x8013C5DC",
+        "mPlayerData": "0x8013E0AC",
+        "mLevelData": "0x8013E15C",
+        "gJoyMap": "0x80116E3C",
+        "gGameOptionFlags": "0x8012D6B4",
+        "gAmbientLight": "0x8001D7A4",
+        "gScreenOffset": "0x80121ACC",
+        "gDifficultyHard": "0x80122388",
+        "gSaveTimer": "0x80122020",
+        "gSaveContinueFlag": "0x8012236C",
+        "SysSoundGetMasterVolume": "0x8008F4F4",
+        "SysSoundGetStereoFlag": "0x8008F4A0",
+        "EGSMiscMemcpy": "0x80010750"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). SavePrepareMemoryCardSave: SYPHON.MAP name by position (SF2 order after SaveRestoreContinue, before SaveVerifyData). The image parameter is taken as a byte pointer and cast to the image struct in a local (retail copies the argument after the checksum initialisers). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "SaveEOL",
       "source_path": "src/recovered/save_eol.c",
       "source_project": "sf3_reconstruction",
