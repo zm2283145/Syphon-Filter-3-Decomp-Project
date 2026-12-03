@@ -1,6 +1,6 @@
 #include "sf3/recovered.h"
 
-/* LOSVerifyHits: name from the SF2 prototype SYPHON.MAP by position (after LOSSortHits, called from LOSProcessHits); the SF3 body differs from SF2's (material penetration test added). Walks the sorted LOS hits, marks blocking/penetrable hits and collects up to 7 type-2 hits within losMaxDistance+20. Global names losTestHit/losBlocker/losSortedCount/losHitsSorted follow the SF2 MAP by layout; losMaterialCheck, losMaterialLevel, losMaterialLimit, losMaterialStrength, losResultCount, losResultHits, losResultGobjs are GUESSES. Material compare through int locals keeps the signed slt. */
+/* LOSVerifyHits: name from the SF2 prototype SYPHON.MAP by position (after LOSSortHits, called from LOSProcessHits); the SF3 body differs from SF2's (material penetration test added). Walks the sorted LOS hits, marks blocking/penetrable hits and collects up to 7 type-2 hits within losMaxDistance+20. Global names losTestHit/losBlocker/losSortedCount/losHitsSorted follow the SF2 MAP by layout; losSourceGobj (the LOS source gobj, los->0xA0), losSourceWeapon (weapon index of the source), losMaterialLimit, losMaterialStrength, losResultCount, losResultHits, losResultGobjs are GUESSES. Material compare through int locals keeps the signed slt. */
 
 typedef struct SfLosVHit {
     uint32_t flags;
@@ -15,11 +15,11 @@ extern uint32_t losSortedCount;
 extern SfLosVHit *losTestHit;
 extern SfLosVHit *losBlocker;
 extern SfLosVHit *losHitsSorted[];
-extern int32_t losMaterialLevel;
+extern int32_t losSourceWeapon;
 extern uint8_t losMaterialLimit[];
 extern uint8_t losMaterialStrength[];
 extern int16_t losMaxDistance;
-extern int32_t losMaterialCheck;
+extern uint8_t *losSourceGobj;
 extern uint32_t losResultCount;
 extern SfLosVHit *losResultHits[];
 extern SfAddress losResultGobjs[];
@@ -41,7 +41,7 @@ void LOSVerifyHits(void)
             int32_t mat = face[1] & 0x1F;
             int32_t limit, strength;
             hit->flags = 0x402;
-            if (losMaterialCheck && (limit = losMaterialLimit[losMaterialLevel], strength = losMaterialStrength[mat], limit >= strength)) {
+            if (losSourceGobj && (limit = losMaterialLimit[losSourceWeapon], strength = losMaterialStrength[mat], limit >= strength)) {
                 hit->type = -1;
                 hit->flags = 1;
                 if (face[1] & 0x20) {
