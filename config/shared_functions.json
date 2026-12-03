@@ -52,6 +52,71 @@
   },
   "functions": [
     {
+      "name": "SubtitleContinue",
+      "source_path": "src/recovered/subtitle_continue.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B5F5C",
+      "size": 52,
+      "target_sha256": "8d588eeceaf8207785a90a9fe5c4db6280cc190ddefc30eef3acfc27bc93571e",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "ssSubtitleXAPlaying": "0x80122090",
+        "iSubtitle": "0x800B6090"
+      },
+      "sf2_prototype_address": "0x800ADAC0",
+      "sf2_prototype_size": 48,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart at 0x800ADAC0 (same position in the SF2 ss* sequence and same callee/behaviour; SF3 code differs). Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "Subtitle",
+      "source_path": "src/recovered/subtitle.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B5F90",
+      "size": 96,
+      "target_sha256": "9cc70407d1e01ef9c0efb7123bbaf94fe35604721861d41984b4259b86786852",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "ssSubtitleXAPlaying": "0x80122090",
+        "iSubtitle": "0x800B6090"
+      },
+      "sf2_prototype_address": "0x800ADAF0",
+      "sf2_prototype_size": 92,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart at 0x800ADAF0 (same position in the SF2 ss* sequence and same callee/behaviour; SF3 code differs). Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "SubtitleXAStart",
+      "source_path": "src/recovered/subtitle_xa_start.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B62C8",
+      "size": 104,
+      "target_sha256": "8e0b642b0267db73e531d2717d72f0a424865df9db983e38e7977165ac34c210",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "ssSubtitleXAPlaying": "0x80122090",
+        "ssSubtitleText": "0x80122094",
+        "ssSubtitleFrames": "0x80122734",
+        "ssThisXA": "0x8012204C",
+        "ssSubtitleBuffer": "0x80140730",
+        "iSubtitle": "0x800B6090",
+        "strcpy": "0x800FB028"
+      },
+      "sf2_prototype_address": "0x800ADD20",
+      "sf2_prototype_size": 84,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart at 0x800ADD20 (same position in the SF2 ss* sequence and same callee/behaviour; SF3 code differs). Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "ssXARadio",
       "source_path": "src/recovered/script_xa_radio.c",
       "source_project": "sf3_reconstruction",
