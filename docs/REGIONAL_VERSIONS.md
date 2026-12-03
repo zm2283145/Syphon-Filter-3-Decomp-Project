@@ -103,3 +103,24 @@ every recorded routine at its regional address with the recorded symbols. It
 checks the report totals and provenance, then uploads one
 `<VERSION>_report` artifact per version. The job is `continue-on-error` so it
 never blocks the US report.
+
+## Current status
+
+Generated from `regional/functions/*.json`. Counts are per version and overlap heavily, so do not add them up.
+
+| Version | Verified functions | Verified bytes | of main code | Region-specific C | US routines not reproduced |
+| --- | ---: | ---: | ---: | ---: | --- |
+| `SCES_036.97_MAIN` | 646 | 55,396 | 1,029,680 | 2 | `EGSDisplayAddMovie`, `EGSDisplayDeleteMovie` |
+| `SCES_036.98_MAIN` | 645 | 55,220 | 1,029,116 | 3 | `EGSDisplayAddMovie`, `EGSDisplayDeleteMovie`, `TextSetWindowMini`, `iTextGetWindowOffsets` |
+| `SCES_036.99_MAIN` | 645 | 55,220 | 1,028,704 | 3 | `EGSDisplayAddMovie`, `EGSDisplayDeleteMovie`, `TextSetWindowMini`, `iTextGetWindowOffsets` |
+| `SCES_037.00_MAIN` | 645 | 55,220 | 1,029,116 | 3 | `EGSDisplayAddMovie`, `EGSDisplayDeleteMovie`, `TextSetWindowMini`, `iTextGetWindowOffsets` |
+| `SCES_037.01_MAIN` | 645 | 55,220 | 1,029,116 | 3 | `EGSDisplayAddMovie`, `EGSDisplayDeleteMovie`, `TextSetWindowMini`, `iTextGetWindowOffsets` |
+
+Region-specific C (`regional/sources.json`):
+
+* `EGSDisplayAddMovie`: `regional/src/pal/display_add_movie.c`, versions SCES_036.97_MAIN, SCES_036.98_MAIN, SCES_036.99_MAIN, SCES_037.00_MAIN, SCES_037.01_MAIN
+* `EGSDisplayDeleteMovie`: `regional/src/pal/delete_movie.c`, versions SCES_036.97_MAIN, SCES_036.98_MAIN, SCES_036.99_MAIN, SCES_037.00_MAIN, SCES_037.01_MAIN
+* `TextSetWindowMini`: `regional/src/pal_lang/text_window_mini.c`, versions SCES_036.98_MAIN, SCES_036.99_MAIN, SCES_037.00_MAIN, SCES_037.01_MAIN
+
+Each listed US routine that is not reproduced differs in that build. Where a region-specific
+routine of the same name is verified, the region-specific C replaces it for that build.
