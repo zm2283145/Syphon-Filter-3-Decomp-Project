@@ -32414,6 +32414,40 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_egsmath_fix_vector_scale_to_length.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "EGSMathFIX_VectorClipToLength",
+      "address": "0x800237B4",
+      "size": 264,
+      "source_path": "src/recovered/egs_math_vector_clip_to_length.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMath_VectorModulus": "0x800231BC",
+        "EGSMathFIXDiv": "0x80010698",
+        "EGSMathFIXMul": "0x80010654"
+      },
+      "target_sha256": "a5f2c7062ca58765a95206f62e2085690c583bd7cd520b001bf5ec1c62dfbd46",
+      "sf2_prototype_address": "0x80022A48",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled for SF3 from retail bytes. Names from the SF2 prototype SYPHON.MAP. |max| written with the abs builtin (gcc abssi2). Compiled with gcc-2.7.2-psx. Both functions rebuild byte-exact against SF3 retail."
+    },
+    {
+      "name": "EGSMathINT_VectorClipToLength",
+      "address": "0x800238BC",
+      "size": 264,
+      "source_path": "src/recovered/egs_math_vector_clip_to_length.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMath_VectorModulus": "0x800231BC",
+        "EGSMathFIXDiv": "0x80010698",
+        "EGSMathFIXMul": "0x80010654"
+      },
+      "target_sha256": "fe62f1a348b09e15de604cc93d436ee6dc51d2cd569742434007acc50ea61210",
+      "sf2_prototype_address": "0x80022B50",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled for SF3 from retail bytes. Names from the SF2 prototype SYPHON.MAP. |max| written with the abs builtin (gcc abssi2). Compiled with gcc-2.7.2-psx. Both functions rebuild byte-exact against SF3 retail."
+    },
+    {
       "name": "EGSGeometry_VectorProjectOnPlane",
       "source_path": "src/recovered/vector_project_plane.c",
       "source_project": "sf2",
@@ -32690,6 +32724,42 @@
       "sf3_october_address": "0x80027ED8",
       "sf3_demo_ntsc_address": "0x80028274",
       "sf3_demo_pal_s_address": "0x8002783C"
+    },
+    {
+      "name": "EGSGeometry_VectorRotateYXZ",
+      "address": "0x80027ECC",
+      "size": 264,
+      "source_path": "src/recovered/egs_geometry_vector_rotate_yxz.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "memset": "0x800F6F00",
+        "RotMatrixYXZ": "0x800F9938",
+        "ApplyMatrixLV": "0x800F3C60",
+        "ApplyTransposeMatrixLV": "0x800F9414"
+      },
+      "target_sha256": "5cc345693d1ae6a5d50686d7d25085d52ccaedde0ef72d6a875da25e5a3e9be5",
+      "sf2_prototype_address": "0x800272B0",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled for SF3 from retail bytes. Names from the SF2 prototype SYPHON.MAP (PsyQ RotMatrixYXZ/ApplyMatrixLV/ApplyTransposeMatrixLV callees). Matrix reached through a pointer local, as retail keeps &m in s0. Compiled with gcc-2.7.2-psx. Both functions rebuild byte-exact against SF3 retail."
+    },
+    {
+      "name": "EGSGeometry_VectorReverseRotateYXZ",
+      "address": "0x80027FD4",
+      "size": 264,
+      "source_path": "src/recovered/egs_geometry_vector_rotate_yxz.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "memset": "0x800F6F00",
+        "RotMatrixYXZ": "0x800F9938",
+        "ApplyMatrixLV": "0x800F3C60",
+        "ApplyTransposeMatrixLV": "0x800F9414"
+      },
+      "target_sha256": "b8d2684ffba237ab443b5216c3f25d610ce50ba0a6f7a7b42ef9cf8ce7fa0201",
+      "sf2_prototype_address": "0x800273B8",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled for SF3 from retail bytes. Names from the SF2 prototype SYPHON.MAP (PsyQ RotMatrixYXZ/ApplyMatrixLV/ApplyTransposeMatrixLV callees). Matrix reached through a pointer local, as retail keeps &m in s0. Compiled with gcc-2.7.2-psx. Both functions rebuild byte-exact against SF3 retail."
     },
     {
       "name": "EGSGeometryINT_VectorGetAngleFromXZPlane",
