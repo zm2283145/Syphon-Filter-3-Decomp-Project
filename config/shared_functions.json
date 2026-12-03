@@ -52,6 +52,62 @@
   },
   "functions": [
     {
+      "name": "snd_ClearXACue",
+      "source_path": "src/recovered/sound_clear_xa_cue.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800FBF5C",
+      "size": 56,
+      "target_sha256": "4de4e04700626bbd058068fcd1bf7abb664a086f3961e95a46d3d323322234bf",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "TheCue": "0x801455F0",
+        "CueNextRead": "0x80122790",
+        "CueNextWrite": "0x80122794"
+      },
+      "sf2_prototype_address": "0x800F3798",
+      "sf2_prototype_size": 56,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x800f3798); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iDamageShowParticleGlassSpark",
+      "source_path": "src/recovered/damage_glass_spark.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8008A758",
+      "size": 104,
+      "target_sha256": "79b9931bb3eee23bea08f3aa7272961629d598824b277e09e7b9faa4f7497273",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "NPCSoundGobj": "0x8007B00C",
+        "ParticleHitWall": "0x80073F78"
+      },
+      "sf2_prototype_address": "0x80084014",
+      "sf2_prototype_size": 104,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x80084014); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "EGSCollideGetTransformedBox",
+      "source_path": "src/recovered/collide_transformed_box.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80091674",
+      "size": 104,
+      "target_sha256": "f057b1550600b566a77706409ad9d3def972a5dca5b028d755fb3de5360f3bee",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSCollideGetUntransformedBox": "0x80091490",
+        "EGSFrameGetMatrix": "0x80024E28",
+        "collideTransformBox": "0x800914E4"
+      },
+      "sf2_prototype_address": "0x8008A538",
+      "sf2_prototype_size": 104,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x8008a538); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "SysPauseSound",
       "source_path": "src/recovered/sound_pause.c",
       "source_project": "sf3_reconstruction",
