@@ -52,6 +52,24 @@
   },
   "functions": [
     {
+      "name": "iCollisionGobjUpdateStiffDetectorInfo",
+      "source_path": "src/recovered/collision_gobj_update_stiff_detector_info.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80091D88",
+      "size": 736,
+      "target_sha256": "a403b87b4c039db1a7f4ed2992a5873ecebffe4ac386294e5ef717395262fd0d",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "CASGetHipMotion": "0x80043B80",
+        "EGSFrameTransformVector": "0x80025E54",
+        "MovementBasicInfoUpdateCurrent": "0x800689DC",
+        "MovementBasicInfoUpdate": "0x80068910",
+        "JoystickGobjAlterHipMotion": "0x80051C4C"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iCollisionGobjUpdateStiffDetectorInfo: SYPHON.MAP name by position (SF2 0x8008AC4C, same size and callees). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "RELOC_OBJ_SCEN",
       "source_path": "src/recovered/reloc_obj_scen.c",
       "source_project": "sf3_reconstruction",
