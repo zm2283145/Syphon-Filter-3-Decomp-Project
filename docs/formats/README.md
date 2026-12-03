@@ -36,6 +36,20 @@ python docs/formats/tools/rff.py local/assets/sf3/fogx/AFGHAN1/DLF.RFF -x local/
 | `DUMMY.DAT` | 27 MB disc filler: text "This is a DUMMY ..." then 0xCD bytes |
 | `SCUS_946.40` | embeds 5 HOGs like SF2: anims (file 0xB6968), HUD TIMs (0x160F28), effect TIMs (0x17BB38, 118), XLOAD bundle (0x19BCA0), TITLE (0x1B6A50, adds `MINIGAME.TIM`, `SINGLE.TIM`) |
 
+## One-command extraction
+```
+python docs/formats/tools/extract_all.py "Syphon Filter 3 (USA).bin" -o local/export [--levels A,B] [--all-anims]
+```
+Detects the game from the executable, unpacks the disc, every FOG / RFF / HOG, and writes an
+organised tree: `common/png` (all TIMs, including the HOGs embedded in the executable),
+`common/sound`, and per level `world.gltf` (textured), `models/*.gltf`, `characters/*.gltf`
+(skinned; the player with every animation), `sound/<bank>/*.wav`, `music/*.mid`, `png/menu`,
+`level.json` (and SF1 `mission.json`), plus `mplayer/` characters for SF2/SF3.
+Each step is logged to `extract_log.txt`; a failing step is logged and skipped. STR movies and
+XA audio stay in `disc/` (standard Sony formats). Checked on the extracted retail discs (LONDON1: world 28 987 triangles / 50 textures, 43 objects, 8 characters (incl. NPC.HOG), banks, MIDI, level.json; 14 MPLAYER / MINIGAME characters).
+Give an already extracted disc folder instead of the image to skip the ISO step. Output goes
+only to `-o` - keep it in an ignored folder such as `local/`.
+
 ## Coverage
 
 All documents in this directory are standalone (SF3-verified). "Extractor-ready" = the layout
@@ -55,7 +69,9 @@ is known well enough to convert the data offline and a tool in `docs/formats/too
 | Level BIN / DAT (+ DAT section stream: briefing, objectives, use/lock/object/NPC strings, sounds, movies) | [LEVEL.md](LEVEL.md) | high (object parameter words medium) | yes (JSON) | `level.py` |
 | SBNK / MMID sound banks, VB | [SOUND.md](SOUND.md) | high (a few header words open) | yes: WAV per sample (loops, unity note) + JSON sounds/programs/tones, MIDI per stream | `rff.py` (split), `sound.py` |
 | MOVIE*.HOG (STR) | [MISC.md](MISC.md) | high | yes (sector offsets) | `psxdisc.py` |
-| DISK*.INF / GLOBAL.DAT tables | [MISC.md](MISC.md) | high (weapon ammo / damage / rate / noise / flash fields traced; a few flags open) | yes (JSON, incl. weapon table and bitfields) | `level.py` |
+| DISK*.INF / GLOBAL.DAT tables | [MISC.md](MISC.md) | high (weapon ammo / damage / rate / noise / flash fields traced; a few flags open) | yes (JSON, incl. weapon table and bitfields) | `extract_all.py` | one-command extraction of a whole disc (see above) |
+| `ovltext.py` | SF1 briefings / objectives from the level-spec overlays (SF1 only) |
+| `level.py` |
 | Text / fonts | [TEXT.md](TEXT.md) | medium | yes | `hog.py`, `tim.py` |
 | `.SS` level scripts | [../LEVEL_SCRIPTS.md](../LEVEL_SCRIPTS.md) (data agent) | - | see that doc | - |
 | STR / XA | - | Sony standard | yes | - |
