@@ -39379,6 +39379,54 @@
       "source_provenance": "Name from the SF2 disc4 SYPHON.MAP by position and size (after iGameCameraScriptedCamCollapsePathToSinglePoint in both games, 480 bytes in both). Covers report units 0x80039354 (140) + 0x800393E0 (340), which were one function split at an internal jal target. Callee names iGameCameraScriptedCamCreateSplineFromPath (0x80038F58), iGameCameraScriptedCamGetPathFromGobj (0x80038BD4) and iGameCameraFixUpLastPathPointOfScriptedCamera (0x8003879C) are SF2 positional names."
     },
     {
+      "name": "iGameCamFadeStartCB",
+      "address": "0x8003993C",
+      "size": 168,
+      "source_path": "src/recovered/i_game_cam_fade_start_cb.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gPlayerInfo"
+      ],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "InterfaceSetMode": "0x80062D10",
+        "gScriptedCamObjID": "0x80122334",
+        "SysPostMessage": "0x8002B608",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "eeac8376a6eefa196adf6692f5b9482bc92a3d1e3057cf4a26497fd6c671b509",
+      "sf2_prototype_address": "0x80038624",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail (SF2 body plus a player-alive check). Name from SF2 SYPHON.MAP by position (iGameCamFadeStartCB; SF3 168 vs SF2 140 bytes). gScriptedCamObjID is a guessed name."
+    },
+    {
+      "name": "iGameCamFadeEndCB",
+      "address": "0x800399E4",
+      "size": 180,
+      "source_path": "src/recovered/i_game_cam_fade_end_cb.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gPlayerInfo,gGobjArray"
+      ],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "InterfaceSetMode": "0x80062D10",
+        "gScriptedCamActive": "0x80122338",
+        "gScriptedCamObjID": "0x80122334",
+        "SysPostMessage": "0x8002B608",
+        "gGobjArray": "0x80121C00",
+        "iEndScriptedCam": "0x80039AE4",
+        "gScriptedCamPending": "0x801223A0",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "a7eb71960e05c33b346d9010df7be231f7bf829358669657b44a821297a45fba",
+      "sf2_prototype_address": "0x800386B0",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail (SF2 body plus a player-alive check and a second flag). Name from SF2 SYPHON.MAP by position (iGameCamFadeEndCB; SF3 180 vs SF2 148 bytes). Global names are guesses; 0x80039AE4 named iEndScriptedCam by SF2 position."
+    },
+    {
       "name": "iGameCameraHardModeMessageCB",
       "address": "0x80039A98",
       "size": 76,
