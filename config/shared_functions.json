@@ -11851,6 +11851,30 @@
       "source_provenance": "Decompiled from SF3 retail. Name HMDInitOT by position from the SF2 prototype SYPHON.MAP (between EGSDisplayGetAnimSector and EGSDisplayInfraredOn); hmdOtbl from the SF2 map; gDisplayLevelType is a guess. goto-built loop keeps the per-iteration hmdOtbl+offset address like retail."
     },
     {
+      "name": "EGSDisplayInfraredOn",
+      "address": "0x80019808",
+      "size": 184,
+      "source_path": "src/recovered/egsdisplay_infrared_on.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gInfraredMode": "0x80121A80",
+        "gInfraredColors": "0x8010F0C0",
+        "gImageSize": "0x8012224C",
+        "gInfraredColor": "0x80122240",
+        "EGSDisplayPacketAreaMalloc": "0x80015CC0",
+        "gImages": "0x80125E38",
+        "gImagePtr": "0x80121A7C",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "b3fc66235c0e0e8e9c38cd1700c1aa1b5e9bf88c0daebb391786e6e8d946ff82",
+      "sf2_prototype_address": "0x80018E20",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 (claude/sf2-main-a src/recovered/sf2_egsdisplay_infrared_on.c) without the SF2-only per-level buffer size. Name from SF2 SYPHON.MAP by position."
+    },
+    {
       "name": "EGSDisplayFlushCamera",
       "source_path": "src/recovered/display_flush_camera.c",
       "source_project": "sf2",
