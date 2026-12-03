@@ -52,6 +52,38 @@
   },
   "functions": [
     {
+      "name": "iSubtitle",
+      "source_path": "src/recovered/subtitle_internal.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B6090",
+      "size": 568,
+      "target_sha256": "6b27a0a1bd21882ac45562109624c5e0dc1e3092a6126b830827ede962717cef",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "ssSubtitleString": "0x8012208C",
+        "ssSubtitlePacket": "0x801406E4",
+        "Subtitle": "0x800B5F90",
+        "SubtitleContinue": "0x800B5F5C",
+        "EGSDisplayQueueInterrupt": "0x800137C8",
+        "TextAddWindow": "0x800A8700",
+        "TextIsStringShowing": "0x800A9E44",
+        "TextRemoveWindowNow": "0x800A8984",
+        "TextSetWindowJustification": "0x800A8A40",
+        "TextSetWindowBackground": "0x800A8B8C",
+        "EGSDisplayBuildPoly4FTrans": "0x80012B20",
+        "TextAddString": "0x800A9768",
+        "TextSetStringIntensity": "0x800AAC44",
+        "TextShowStringNow": "0x800A9EF8"
+      },
+      "sf2_prototype_address": "0x800ADB4C",
+      "sf2_prototype_size": 468,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart at 0x800ADB4C (same position in the SF2 ss* sequence and same callee/behaviour; SF3 code differs). Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "SubtitleRequest",
       "source_path": "src/recovered/subtitle_request.c",
       "source_project": "sf3_reconstruction",
