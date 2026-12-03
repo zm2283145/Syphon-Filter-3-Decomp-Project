@@ -52,6 +52,25 @@
   },
   "functions": [
     {
+      "name": "CollisionGobjRegisterShake",
+      "source_path": "src/recovered/collision_gobj_register_shake.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8009736C",
+      "size": 600,
+      "target_sha256": "19b085f0f7132787401dfa359ca37caa6d9ff0eba218617d89288d006f48d183",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "gMultiPlayerFlag_far": "0x80122374",
+        "EGSMath_VectorModulus": "0x800231BC",
+        "SquareRoot12": "0x800F9204",
+        "EGSMathFIXMul": "0x80010654",
+        "GameCameraShakeStart": "0x800374F8"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). CollisionGobjRegisterShake: name and callee names from the SF2 prototype SYPHON.MAP (same 600-byte size and call sequence as SF2 0x8009005C); turns a collision force above a threshold into a camera shake scaled by sqrt(mass), for the player camera(s). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "CollisionGobjUpdate",
       "source_path": "src/recovered/collision_gobj_update.c",
       "source_project": "sf3_reconstruction",
