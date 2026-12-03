@@ -6874,6 +6874,39 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_i_parachute_revert_player_collision_radius_after_detached.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "PlayerGetJoystickFromGameCamera",
+      "address": "0x80042CE0",
+      "size": 80,
+      "source_path": "src/recovered/player_get_joystick_from_game_camera.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "gMultiPlayerFlag": "0x80122374",
+        "sf3_pause_object_mode": "0x80066E58"
+      },
+      "target_sha256": "21d1fb570482261247904756b5e57d0e3e40bb80ab2fcb1f3287cd3c47f6e2a1",
+      "sf2_prototype_address": "0x800409A4",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; PlayerGetJoystickFromGameCamera name from SF2 disc4 SYPHON.MAP; PlayerResetWeaponMode is a GUESS."
+    },
+    {
+      "name": "PlayerResetWeaponMode",
+      "address": "0x80042D30",
+      "size": 52,
+      "source_path": "src/recovered/player_get_joystick_from_game_camera.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "gMultiPlayerFlag": "0x80122374",
+        "sf3_pause_object_mode": "0x80066E58"
+      },
+      "target_sha256": "81a131d8ab5e127b1059a33fc009890b206231ec8cf00f65472e94d5f7d1b924",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; PlayerGetJoystickFromGameCamera name from SF2 disc4 SYPHON.MAP; PlayerResetWeaponMode is a GUESS."
+    },
+    {
       "name": "SYSCasInit",
       "address": "0x80042D64",
       "size": 36,
@@ -30902,6 +30935,25 @@
       "source_provenance": "Adapted from SF2 src/recovered/sf2_player_exit_sniper_mode.c: SF3 gPlayerInfo stride 0x594, sniper flag +0x21c; name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "PlayerRequestRadio",
+      "address": "0x80042138",
+      "size": 132,
+      "source_path": "src/recovered/player_request_radio.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "SysSoundQueueXA": "0x800909D8",
+        "CASRequestAction": "0x80043DC4",
+        "sf3_pause_object_mode": "0x80066E58",
+        "StringContactMeiXingMsg": "0x800ACA10"
+      },
+      "target_sha256": "94445ffa97fd73da549cf1ad9b588d76fd2121f778030b43ae0cca542846f62a",
+      "sf2_prototype_address": "0x8003FF8C",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name by position from SF2 disc4 SYPHON.MAP."
+    },
+    {
       "name": "iInterpColor",
       "source_path": "src/recovered/interp_color.c",
       "source_project": "sf2",
@@ -31598,6 +31650,28 @@
       "sf2_prototype_address": "0x80013AA4",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_i_egsdisplay_sort_screen_irlight.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "EGSDisplayFogSort",
+      "address": "0x80014258",
+      "size": 116,
+      "source_path": "src/recovered/egs_display_fog_sort.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gCameraArray": "0x80123660",
+        "iEGSDisplayFogSortPass": "0x80014054",
+        "gFogDebugEnable": "0x8012199C",
+        "gFogDebugText": "0x80122218",
+        "gFogDebugFormat": "0x801219F8",
+        "sprintf": "0x800F3170",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "82b283dc3ae7db8fda45dabb3095b78f80a50b06513fcefb62eba20ef79db0e8",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name is a GUESS (no SF2 counterpart)."
     },
     {
       "name": "FogFlashlightOff",
