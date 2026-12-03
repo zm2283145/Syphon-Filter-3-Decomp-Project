@@ -26496,6 +26496,23 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_interface_weapon_change.c (SF2 agent source) with SF3 offsets/constants (2736->2740, 204->228, 2604->2608, 2600->2604, 2740->2744); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "iDestroyWeaponMenuSprites",
+      "address": "0x8005E79C",
+      "size": 132,
+      "source_path": "src/recovered/i_destroy_weapon_menu_sprites.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SpriteHideMulti": "0x80057F08",
+        "SpriteDisposeTemporary": "0x80058424",
+        "SpriteDestroyMulti": "0x80057DFC"
+      },
+      "target_sha256": "4f719540940ab524f2d3016f313efdb4d78980e9124471976d02c692497cbf84",
+      "sf2_prototype_address": "0x8005AB90",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP."
+    },
+    {
       "name": "iModifyAnimateFactor",
       "address": "0x8005ED6C",
       "size": 80,
@@ -30765,6 +30782,21 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_sniper_set_mode.c (SF2 agent source), adapted to SF3: player record +24, SF3 scope sound select; the two new globals have guessed names; name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "SniperGetTargetHighVelocity",
+      "address": "0x8004A1E0",
+      "size": 152,
+      "source_path": "src/recovered/sniper_get_target_high_velocity.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SniperGetTarget": "0x8004A0E8"
+      },
+      "target_sha256": "b42466fdbb4f0fe4f59ecdb2175c21688a47dab795f823e511d41b6c570e97eb",
+      "sf2_prototype_address": "0x80047C18",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name by position from SF2 disc4 SYPHON.MAP."
+    },
+    {
       "name": "EGSListInit",
       "source_path": "src/recovered/list_init.c",
       "source_project": "sf3_adaptation_from_sf2",
@@ -31964,6 +31996,22 @@
       "sf2_prototype_address": "0x8003D42C",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_player_goggles_cas.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "PlayerSniperShoot",
+      "address": "0x8003FC78",
+      "size": 136,
+      "source_path": "src/recovered/player_sniper_shoot.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SniperGetTarget": "0x8004A0E8",
+        "iPlayerSniperShotCB": "0x8003FC28",
+        "EGSDisplayQueueInterrupt": "0x800137C8"
+      },
+      "target_sha256": "1dabe1324646704a21446a27b98f3d456a67fcebe41cc3acba4f95bdd4a92717",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name is a GUESS."
     },
     {
       "name": "PlayerGrenadeContinueCASAnimCB",
