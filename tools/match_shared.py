@@ -142,7 +142,9 @@ def compile_worker(manifest):
         compiler = items[0].get("compiler", manifest["compiler"])
         assembler_flags = items[0].get("assembler_flags", [])
         linker_symbols = items[0].get("linker_symbols", {})
+        extra_flags = items[0].get("compiler_extra_flags", [])
         if any(item.get("compiler", manifest["compiler"]) != compiler
+               or item.get("compiler_extra_flags", []) != extra_flags
                or item.get("assembler_flags", []) != assembler_flags
                or item.get("linker_symbols", {}) != linker_symbols for item in items):
             raise ValueError(f"Mixed compiler/linker settings in {source_path}")
@@ -154,7 +156,7 @@ def compile_worker(manifest):
                      "-Itools/ps1_compat", "-Iinclude", source_path,
                      "-o", pp.relative_to(ROOT).as_posix()])
         run_checked([f"local/toolchain/{compiler}/cc1",
-                     *manifest["compiler_flags"], pp.relative_to(ROOT).as_posix(),
+                     *manifest["compiler_flags"], *extra_flags, pp.relative_to(ROOT).as_posix(),
                      "-o", asm.relative_to(ROOT).as_posix()])
         script_content = linker_script(base, {item["name"] for item in items},
                                        linker_symbols, asm.read_text())

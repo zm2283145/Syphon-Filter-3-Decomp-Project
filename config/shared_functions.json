@@ -16348,6 +16348,9 @@
       "target_sha256": "a6b73cf9a647e57f2f243351dcf6aec224445adb0ec55ce605167c8ba06058d9",
       "source_path": "src/recovered/particle_direction_zero.c",
       "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [
+        "-fno-schedule-insns"
+      ],
       "assembler_flags": [
         "--dont-force-G0"
       ],
@@ -16412,6 +16415,52 @@
         "no_fade_mask_or_lzc_C_credit": true,
         "excluded_scope": "ActualColor88successorFade196thenDirection40; originalmasked88/44doNOToccupycorrespondingretailSDKgaps/no broaderabsence.Fade196referenceONLY: naturalPSX/CDKdefined-shiftforms200,NOT196; retainedcountmask/no unsafe-shift or bogusreturnABI.SharedRGBrefactorreverted; existing88unchanged."
       }
+    },
+    {
+      "name": "ParticleInitDirection",
+      "address": "0x8006FAA0",
+      "size": 76,
+      "source_path": "src/recovered/particle_direction_zero.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [
+        "-fno-schedule-insns"
+      ],
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "sf3_particle_direction_word0": "0x801224DC",
+        "sf3_particle_direction_word1": "0x801224E0",
+        "sf3_particle_direction_vector": "0x80133240"
+      },
+      "target_sha256": "35a70b84b7139d93e06ceef07e2fc563d98184a4079eeea9878fae8c58f2eed8",
+      "sf2_prototype_address": "0x8006A694",
+      "source_project": "sf1",
+      "source_provenance": "Ported from SF1 particle_initializers.c; SF1 also needs -fno-schedule-insns. Names from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "ParticleInitNegativeDirection",
+      "address": "0x8006FAEC",
+      "size": 88,
+      "source_path": "src/recovered/particle_direction_zero.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [
+        "-fno-schedule-insns"
+      ],
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "sf3_particle_direction_word0": "0x801224DC",
+        "sf3_particle_direction_word1": "0x801224E0",
+        "sf3_particle_direction_vector": "0x80133240"
+      },
+      "target_sha256": "3e167006673a10c23b45c4f849436519bc41ff7c5f27964baa5a24c92ca93b81",
+      "sf2_prototype_address": "0x8006A6E0",
+      "source_project": "sf1",
+      "source_provenance": "Ported from SF1 particle_initializers.c; SF1 also needs -fno-schedule-insns. Names from SF2 disc4 SYPHON.MAP."
     },
     {
       "name": "ParticleInitLifeColor",
