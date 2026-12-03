@@ -37387,6 +37387,21 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_egsanim_hide_detail_def.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "EGSDisplayGMDFindAndApply",
+      "address": "0x8001896C",
+      "size": 124,
+      "source_path": "src/recovered/egs_display_gmd_find_and_apply.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iEGSDisplayGMDFind": "0x80018560",
+        "iEGSDisplayGMDApply": "0x80018728"
+      },
+      "target_sha256": "ef6825a31917ce39ae2be709b981906f2406d158f56f54aa181fd8d16fc66b3f",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name is a guess (no SF1/SF2 counterpart)."
+    },
+    {
       "name": "SpriteDestroyMulti",
       "source_path": "src/recovered/sprite_destroy_multi.c",
       "source_project": "sf2",
@@ -38772,6 +38787,22 @@
       "sf2_prototype_address": "0x8008083C",
       "source_project": "sf3",
       "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "GetSortOrder",
+      "address": "0x80086DBC",
+      "size": 64,
+      "source_path": "src/recovered/get_sort_order.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gExeTick": "0x80122354",
+        "LOSGetSortOrder": "0x8009AE2C"
+      },
+      "target_sha256": "d53f40ef98d31bac095aec8da7d5467402686a1b2ff76ceea1618631e15fac1e",
+      "sf2_prototype_address": "0x800808FC",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name by position from SF2 disc4 SYPHON.MAP."
     },
     {
       "name": "EGSDisplayNoSort",
