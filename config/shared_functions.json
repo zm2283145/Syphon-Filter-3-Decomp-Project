@@ -45401,6 +45401,18 @@
       "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP."
     },
     {
+      "name": "EGSDisplaySectorLight",
+      "address": "0x80010444",
+      "size": 528,
+      "source_path": "src/asm/egs_display_sector_light.s",
+      "linker_symbols": {},
+      "target_sha256": "41b2d33746a852903b840e393b45fa4977173f33bf0aff5e66222d3ada4b3ed9",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "trapping add/addi/sub throughout, slti/sll into $at as data registers, s2 used as a running vertex base that is only set inside the loop (inherited from the caller on entry), fp/s7 as scratch, unfilled branch delay slots, copies encoded as addu rd,rs,$zero; the same routine sits at the same address in SF2 retail (131/132 words identical). Counted in the source: 13 trapping add/addi/sub (gcc 2.7.2 emits addu/addiu/subu for C int code), 10 explicit $at uses, 0 GTE cop2 transfers/raw cop2 command words.",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP (same address 0x80010444 in SF2)."
+    },
+    {
       "name": "EGSMathFIXMul",
       "address": "0x80010654",
       "size": 68,
