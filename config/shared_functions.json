@@ -35108,6 +35108,38 @@
       "source_provenance": "Authored for SF3 from the retail bytes; names from the SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "EGSGeometryINT_PointProjectOnPlaneAlongY",
+      "address": "0x80028DD4",
+      "size": 320,
+      "source_path": "src/recovered/egs_geometry_point_project_on_plane_along_y.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iEGSGeometryINT_PointProjectOnPlaneAlongY": "0x800289B4",
+        "iEGSGeometryFIX_PointProjectOnPlaneAlongY": "0x80028AD4"
+      },
+      "target_sha256": "058b61ed06a12b810813b107672304da9e70dce7360254ac85ce204eb05f5d8a",
+      "sf2_prototype_address": "0x80028124",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail. Names from SF2 SYPHON.MAP by position (INT then FIX version, 320 bytes each in both games). __builtin_abs reproduces retail's in-place abs."
+    },
+    {
+      "name": "EGSGeometryFIX_PointProjectOnPlaneAlongY",
+      "address": "0x80028F14",
+      "size": 320,
+      "source_path": "src/recovered/egs_geometry_point_project_on_plane_along_y.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iEGSGeometryINT_PointProjectOnPlaneAlongY": "0x800289B4",
+        "iEGSGeometryFIX_PointProjectOnPlaneAlongY": "0x80028AD4"
+      },
+      "target_sha256": "5f16ab473b9219eb8e394165d4f92d7ccc7c4a3d99e5b0fb3b7e1d75f32a64da",
+      "sf2_prototype_address": "0x80028264",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail. Names from SF2 SYPHON.MAP by position (INT then FIX version, 320 bytes each in both games). __builtin_abs reproduces retail's in-place abs."
+    },
+    {
       "name": "EGSGeometry_TransformPoint",
       "address": "0x80029054",
       "size": 124,
