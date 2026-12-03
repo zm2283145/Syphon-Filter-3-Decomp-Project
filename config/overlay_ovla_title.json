@@ -86,6 +86,46 @@
       "report_unit": "TITLE_iSaveReallyComplete_17F4"
     },
     {
+      "name": "iTitleOpenWindowA",
+      "scope": "title_overlay",
+      "address": "0x80152684",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 48,
+      "target_sha256": "cd105a241139ae3f267aebbc5aa63508241323ff6b02a41ccef7b5616e425022",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x1D34",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_open_window_a.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "titleWindow_8015E91C": "0x8015E91C",
+        "TitleCallee_80152408": "0x80152408"
+      },
+      "source_provenance": "Authored for SF3 retail TITLE: forwards a stored window word with (1, 0, 0).",
+      "name_source": "GUESS - descriptive name, no SF1/SF2 counterpart identified",
+      "report_unit": "TITLE_iTitleOpenWindowA_1D34"
+    },
+    {
+      "name": "iTitleOpenWindowB",
+      "scope": "title_overlay",
+      "address": "0x801526B4",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 48,
+      "target_sha256": "ed833d06c4a59cb30811c0a755d45d0112a5aae557c3da342ae245f7ec15b84c",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x1D64",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_open_window_b.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "titleWindow_8015E920": "0x8015E920",
+        "TitleCallee_80152408": "0x80152408"
+      },
+      "source_provenance": "Authored for SF3 retail TITLE: forwards the second stored window word with (1, 0, 0).",
+      "name_source": "GUESS - descriptive name, no SF1/SF2 counterpart identified",
+      "report_unit": "TITLE_iTitleOpenWindowB_1D64"
+    },
+    {
       "name": "iCardFormat",
       "scope": "title_overlay",
       "address": "0x80153188",
@@ -198,6 +238,25 @@
       "source_provenance": "Adapted unchanged from MIT-licensed SF2 recovered title_overlay_round24.c (SF2 TITLE iExecuteQuery).",
       "name_source": "SF2 prototype SYPHON.MAP name of the byte-matching SF2 counterpart",
       "report_unit": "TITLE_iExecuteQuery_39B4"
+    },
+    {
+      "name": "iTitleSetModeIfTrue",
+      "scope": "title_overlay",
+      "address": "0x8015465C",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 36,
+      "target_sha256": "18fcd136d02ed6d485f43326a18efa48bf294448f85be15dfa7d004c4e7ff449",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x3D0C",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_set_mode_if_true.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "TitleCallee_80151AF4": "0x80151AF4"
+      },
+      "source_provenance": "Authored for SF3 retail TITLE: calls a TITLE routine with 7 when its argument is nonzero.",
+      "name_source": "GUESS - descriptive name, no SF1/SF2 counterpart identified",
+      "report_unit": "TITLE_iTitleSetModeIfTrue_3D0C"
     },
     {
       "name": "iChangeTitle",
