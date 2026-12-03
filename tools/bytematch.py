@@ -13,6 +13,7 @@ import shutil
 import struct
 from pathlib import Path, PurePosixPath
 
+from data_progress import (MAIN_CODE_EXCLUSIONS, main_code_exclusions, main_code_total)
 from data_progress import (MAIN_DATA_SCOPE, SDK_RANGES, extra_data_units,
                            main_code_categories, sdk_range, verify_main_data)
 from level_scripts import SCOPE as LEVEL_SCRIPT_SCOPE
@@ -73,8 +74,11 @@ def verify_target(path, config):
     code = raw[2048 + start - load:2048 + end - load]
     if sha256(code) != expected_hash:
         raise ValueError("Configured main-code hash does not match retail target")
+    for low, high, digest in main_code_exclusions():
+        if sha256(raw[2048 + low - load:2048 + high - load]) != digest:
+            raise ValueError(f"Main-code exclusion fingerprint changed at 0x{low:08X}")
     verify_main_data(raw)
-    return end - start
+    return main_code_total(start, end)
 
 
 def validate_report(report, expected_total):
@@ -200,9 +204,10 @@ def prepare(config):
         "main_data_scope_sha256": sha256(MAIN_DATA_SCOPE.read_bytes()),
         "sdk_ranges_sha256": sha256(SDK_RANGES.read_bytes()),
         "level_script_scope_sha256": sha256(LEVEL_SCRIPT_SCOPE.read_bytes()),
+        "main_code_exclusions_sha256": sha256(MAIN_CODE_EXCLUSIONS.read_bytes()),
     }:
         raise ValueError("Staged report provenance is stale or incomplete")
-    validate_report(json.loads(raw), end - start)
+    validate_report(json.loads(raw), main_code_total(start, end))
     output = ROOT / "local/build/bytematch" / version
     output.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(report_path, output / "report.json")
@@ -241,6 +246,7 @@ def main():
             "main_data_scope_sha256": sha256(MAIN_DATA_SCOPE.read_bytes()),
             "sdk_ranges_sha256": sha256(SDK_RANGES.read_bytes()),
             "level_script_scope_sha256": sha256(LEVEL_SCRIPT_SCOPE.read_bytes()),
+            "main_code_exclusions_sha256": sha256(MAIN_CODE_EXCLUSIONS.read_bytes()),
         }
         (folder / "provenance.json").write_bytes(
             (json.dumps(provenance, indent=2) + "\n").encode("utf-8"))

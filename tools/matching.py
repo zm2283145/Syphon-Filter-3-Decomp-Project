@@ -13,6 +13,7 @@ from pathlib import Path
 
 from bootstrap_matching import ROOT, bootstrap
 from bytematch import CONFIG_PATH, prepare, scope, sha256, verify_target
+from data_progress import main_code_exclusions, main_code_total
 from data_progress import (extra_data_units, main_code_categories, sdk_range,
                            verify_main_data)
 from level_scripts import load_local as load_level_scripts
@@ -98,6 +99,7 @@ def core_matches(config):
 
 def summary(config, report):
     start, end, _ = scope(config)
+    main_total = main_code_total(start, end)
     matches = core_matches(config)
     expected = {f"core/{item['name']}": item for item in matches}
     overlay = expected_overlay_units()
@@ -133,14 +135,14 @@ def summary(config, report):
         data_build = {row["name"]: row for row in json.loads(
             (DATA_BUILD / "build.json").read_text())["objects"]}
     for item in main_data:
-        if item["recovered"]:
+        if item["recovered"] and "file" not in item:  # level scripts are assembled in generate()
             result = data_build[item["symbol"]]
             if (not result["exact"] or result["bytes"] != item["size"]
                     or result["compiled_sha256"] != item["target_sha256"]):
                 raise ValueError(f"Invalid compiled data match: {item['name']}")
     matched_bytes = sum(item["size"] for item in matches)
     measures = report["measures"]
-    if (int(measures["total_code"]) != end - start + overlay_code
+    if (int(measures["total_code"]) != main_total + overlay_code
             or int(measures["matched_code"]) != matched_bytes + overlay_matched
             or int(measures.get("total_data", 0)) != overlay_data + main_data_total
             or int(measures.get("matched_data", 0)) != main_data_matched
@@ -204,7 +206,7 @@ def summary(config, report):
             overlay_observed.add(name)
         else:
             raise ValueError(f"Unexpected report unit: {name}")
-    if (observed != set(expected) or unknown_bytes + matched_bytes != end - start
+    if (observed != set(expected) or unknown_bytes + matched_bytes != main_total
             or overlay_observed != set(overlay_by_name)
             or data_observed != set(main_data_by_name)):
         raise ValueError("Objdiff units do not cover the complete code/data scope")
@@ -215,7 +217,7 @@ def summary(config, report):
     sdk_start, sdk_end = sdk_range()
     sdk_matched = sum(item["size"] for item in matches
                       if sdk_start <= int(item["address"], 16) < sdk_end)
-    targets = category_totals(overlay, end - start, matched_bytes, main_data,
+    targets = category_totals(overlay, main_total, matched_bytes, main_data,
                               (sdk_end - sdk_start, sdk_matched))
     for category in categories:
         code_bytes, exact_bytes, data_bytes, data_matched = targets[category["id"]]
@@ -225,9 +227,9 @@ def summary(config, report):
                 or int(values.get("total_data", 0)) != data_bytes
                 or int(values.get("matched_data", 0)) != data_matched):
             raise ValueError(f"Incorrect ByteMatch category: {category['id']}")
-    return {"version": config["version"], "code_bytes": end - start + overlay_code,
+    return {"version": config["version"], "code_bytes": main_total + overlay_code,
             "matched_bytes": matched_bytes + overlay_matched,
-            "main_code_bytes": end - start, "main_matched_bytes": matched_bytes,
+            "main_code_bytes": main_total, "main_matched_bytes": matched_bytes,
             "overlay_code_bytes": overlay_code, "overlay_matched_bytes": overlay_matched,
             "overlay_data_bytes": overlay_data,
             "data_bytes": main_data_total, "data_matched_bytes": main_data_matched,
@@ -258,9 +260,16 @@ def generate(config, target):
     cursor = start
 
     sdk_start, _ = sdk_range()
+    exclusions = main_code_exclusions()
 
     def gap(stop):
         nonlocal cursor
+        for low, high, _ in exclusions:
+            if cursor <= low < stop:
+                gap(low)
+                if high > stop:
+                    raise ValueError("Recovered function inside a main-code exclusion")
+                cursor = high
         if cursor < sdk_start < stop:
             gap(sdk_start)
         if stop == cursor:

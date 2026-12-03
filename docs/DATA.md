@@ -6,13 +6,15 @@ reconstructed from the startup code and the SF2 prototype `SYPHON.MAP`.
 
 | Range (exclusive end) | Bytes | Content | ByteMatch |
 | --- | ---: | --- | --- |
-| `0x80010000`-`0x8010B510` | 1,029,392 | core `.text` | `main_code` (unchanged) |
+| `0x80010000`-`0x8010B510` | 1,029,392 | core `.text` (incl. the 182,296-byte animation HOG at `0x800C6168`) | `main_code` (847,096 bytes after the HOG exclusion) |
 | `0x8010B510`-`0x8010EF00` | 14,832 | `.rdata`: string literals, jump tables, const tables | `main_data`, `main_rdata` |
 | `0x8010EF00`-`0x80121938` | 76,344 | `.data`: initialized globals and tables | `main_data`, `main_idata` |
 | `0x80121938`-`0x801221D8` | 2,208 | `.sdata`: gp-relative small initialized globals | `main_data`, `main_sdata` |
 | `0x801221D8`-`0x80146950` | 149,368 | `.sbss`/`.bss` (zero in the file) | not data; excluded |
 | `0x80146950`-`0x80170728` | 171,480 | overlay load region (zero in the file) | excluded |
-| `0x80170728`-`0x801DC000` | 440,536 | embedded HOG asset archives | excluded (assets) |
+| `0x80170728`-`0x8018B338` | 109,584 | embedded HUD TIM HOG + padding | excluded (archive) |
+| `0x8018B338`-`0x801AB4A0` | 131,432 | embedded effect TIM HOG + padding | excluded (archive) |
+| `0x801AB4A0`-`0x801DC000` | 199,520 | embedded XLOAD bundle HOG (nests the TITLE HOG and an INIT.OVL copy) + padding | excluded (archive) |
 
 All 93,384 initialized-data bytes are target-only objdiff data units until a
 source file reproduces them. Code totals and percentages are unaffected:
@@ -43,13 +45,21 @@ from the heap (`0x80015B34` stores the base `0x80170728`):
 | `0x801AB4A0` | XLOAD bundle (`BEEPSX.VB/VH`, `GLOBAL.DAT`, `INIT.OVL`, ..., `ZZZZLOAD.TXT`); block `0x801C6250` is the TITLE HOG (`LOAD.TIM`, `MINIGAME.TIM`, ...) | 8 | `0x801DBF83` |
 
 The rest of the range is zero padding. These are assets (documented by the
-assets agent, not tracked by ByteMatch), so the range stays excluded from the
-data denominator; its hash is pinned in `config/main_data_scope.json`.
+assets agent, not tracked by ByteMatch), so they are excluded from the data
+denominator; each archive's range, size, SHA-256 and header evidence is pinned
+as its own `excluded` row in `config/main_data_scope.json`.
+
+Embedded archives are excluded from both the code and the data denominators
+(user decision 2026-12-03); compiled data tables stay tracked as data. A scan of
+MAIN, the six `BIN/*.OVL` files and the four unique FOG level modules for HOG
+headers finds exactly these five HOGs (four top-level plus the nested TITLE
+HOG) and nothing in the overlays.
 
 A fourth embedded HOG, the player animations (166 blocks, `CLIMBA.HAN` ...
 `WKRHL2.UPR`), sits inside core `.text` at `0x800C6168`-`0x800F2964` (game
 code ends at `0x800C6168`, the SDK starts at `0x800F2980`). It is currently
-counted in `main_code`; whether to exclude it is an open decision.
+excluded from `main_code` by `config/main_code_exclusions.json` (user decision
+2026-12-03; old and new denominators in [BYTEMATCH](BYTEMATCH.md)).
 
 ## Overlay data
 

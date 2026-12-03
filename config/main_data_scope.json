@@ -44,9 +44,24 @@
     },
     {
       "start": "0x80170728",
+      "end": "0x8018B338",
+      "size": 109584,
+      "sha256": "ac59d0142532c25c569db1466ddf969251d1cadd2f571a3f8aac6532e891e438",
+      "reason": "Embedded archive (asset, not tracked): HUD TIM HOG, 97 blocks AMGA.TIM ... WEPTRIM.TIM; HOG header at 0x80170728 (count 97, offsets at +0x14, names at +0x19C, data at +0x5D8), data to 0x8018B334, then zero padding. 0x80015B34 uses 0x80170728 as the base of the appended archives."
+    },
+    {
+      "start": "0x8018B338",
+      "end": "0x801AB4A0",
+      "size": 131432,
+      "sha256": "00cea043289f94cc138810e0a5356876dde8aa4cac432a6f46e13993f581ebe1",
+      "reason": "Embedded archive (asset, not tracked): effect TIM HOG, 118 blocks 90SIDE.TIM ... YELOSHOT.TIM; HOG header at 0x8018B338 (count 118, names at +0x1F0, data at +0x750), data to 0x801AB46A, then zero padding."
+    },
+    {
+      "start": "0x801AB4A0",
       "end": "0x801DC000",
-      "sha256": "ca6e94f205a5485bc9d254ddd8ed6b7e5d9c99aca9688f809e98860b85d11658",
-      "reason": "Embedded HOG asset archives appended after the load image's .bss (assets, not ByteMatch-tracked; docs/DATA.md, docs/formats): HUD TIM HOG 0x80170728 (97 blocks), effect TIM HOG 0x8018B338 (118 blocks), XLOAD bundle HOG 0x801AB4A0 (8 blocks incl. INIT.OVL and the TITLE HOG at 0x801C6250), each followed by zero padding."
+      "size": 199520,
+      "sha256": "fb36b790a8e46ba1e37c5faaca466d0bb553015cf9be51e9f35c6d770f464992",
+      "reason": "Embedded archive (asset, not tracked): XLOAD bundle HOG, 8 blocks BEEPSX.VB/VH, GLOBAL.DAT, INIT.OVL (a copy of the overlay), ..., ZZZZLOAD.TXT; one block at 0x801C6250 is the TITLE HOG (9 blocks LOAD.TIM, MINIGAME.TIM, ...). Header at 0x801AB4A0 (names at +0x38, data at +0x8C), data to 0x801DBF83, then zero padding to the end of the PS-X payload."
     }
   ]
 }

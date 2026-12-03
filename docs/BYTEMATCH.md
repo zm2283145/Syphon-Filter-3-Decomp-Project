@@ -10,7 +10,10 @@ values in `config/bytematch.json` and the [overlay scopes](OVERLAYS.md). The
 the four unique module payloads.
 
 The main-code category covers `0x80010000` through `0x8010B510` (exclusive),
-or 1,029,392 retail bytes. Its 346 reconstructed C routines match 31,456 bytes.
+1,029,392 retail bytes, minus the non-code ranges in
+`config/main_code_exclusions.json`: the embedded player-animation HOG archive at
+`0x800C6168`-`0x800F2980` (182,296 bytes; see "Main-code exclusions" below), so
+the denominator is 847,096 bytes. Its 346 reconstructed C routines match 31,456 bytes.
 The six standalone overlay-code intervals cover 220,888 file bytes; 164 verified
 overlay function placements match 14,496 bytes from C. Four FOG level overlay
 intervals add 5,528 scoped code bytes, including five exact C functions / 288 bytes.
@@ -29,7 +32,7 @@ count each unique scoped unit once.
 
 | Category | Total code | Exact C code | File-backed data |
 | --- | ---: | ---: | ---: |
-| `main_code` | 1,029,392 | 31,456 | 0 |
+| `main_code` | 847,096 (was 1,029,392) | 31,456 | 0 |
 | `overlays` | 226,416 | 14,784 | 20,664 |
 | `overlay_code` | 226,416 | 14,784 | 0 |
 | `overlay_data` | 0 | 0 | 20,664 |
@@ -114,6 +117,25 @@ before publishing the metadata artifact.
 The raw scope and progress JSON files use enforced LF checkout bytes through
 `.gitattributes`; source digests normalize CRLF, but their raw provenance
 hashes do not. Do not edit stored hashes to conceal an EOL mismatch.
+
+## Main-code exclusions
+
+`config/main_code_exclusions.json` lists ranges inside the core code range that
+are not code; `tools/matching.py` emits no objdiff unit for them and
+`bytematch.py` verifies each range's SHA-256 against the retail EXE and
+subtracts it from the `main_code` total (the provenance pins the file's hash).
+
+| Range | Bytes | Content | Evidence |
+| --- | ---: | --- | --- |
+| `0x800C6168`-`0x800F2980` | 182,296 | player-animation HOG (166 blocks, `CLIMBA.HAN` ... `WKRHL2.UPR`, data to `0x800F2964`) + 28 zero bytes | HOG header/block table at `0x800C6168` (`docs/formats/tools/hog.py`); the last game function returns at `0x800C6160` (`jr ra` + delay slot); the SDK starts at `0x800F2980`; no J/JAL target or recovered function inside |
+
+Effect on the percentages (user decision 2026-12-03): the `main_code`
+denominator falls from 1,029,392 to 847,096 bytes and the overall code
+denominator by the same 182,296 bytes; matched byte counts are unchanged, so
+the main-code percentage rises from 31,456 / 1,029,392 = 3.06% to
+31,456 / 847,096 = 3.71% at the counts quoted above. These bytes were never
+matchable as code. Only this archive is excluded; other data inside `.text`
+stays in the denominator unless a further decision moves it.
 
 ## Data, SDK and level-script categories
 
