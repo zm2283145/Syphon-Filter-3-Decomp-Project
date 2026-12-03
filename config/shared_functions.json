@@ -25702,6 +25702,28 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_particle_taser_set_target.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "ParticleTaserGetDestination",
+      "address": "0x800704BC",
+      "size": 352,
+      "source_path": "src/recovered/particle_taser_get_destination.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "taserTargetBone": "0x801224F2",
+        "taserScopeMode": "0x801224F4",
+        "taserTargetOffset": "0x80133280",
+        "taserShooterGobj": "0x801224E8",
+        "SniperGetTarget": "0x8004A0E8",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "f812bc1d5a041e2e230dd95279e088b89b0d2abd16a997227c69d9bb4c355f32",
+      "sf2_prototype_address": "0x8006B0AC",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail. Name from SF2 SYPHON.MAP by position (ParticleTaserSetTarget, ParticleTaserGetDestination; SF3 352 vs SF2 276 bytes). Globals taserScopeMode, taserShooterGobj, taserTargetOffset are guessed names."
+    },
+    {
       "name": "ParticleSmoke",
       "address": "0x80072BA8",
       "size": 52,
