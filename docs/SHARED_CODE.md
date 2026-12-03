@@ -1,9 +1,23 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **335 exact C functions, 31,164 code bytes**:
-38 source adaptations from SF1, 186 from SF2, and 111 independently reconstructed
+The SF3 retail build now has **336 exact C functions, 31,180 code bytes**:
+38 source adaptations from SF1, 186 from SF2, and 112 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
+
+`NPCSetDeactivateCallback` adds the complete16 at retail `0x80089C64`.
+It returns the previous raw word before storing its raw argument to the
+same min4/natural4 GP cell. Original map/data names and a complete40
+context identify the release entries before canonical Crouch140; the
+intervening372 bytes are not inspected or credited. The retail context
+is unique among199596 eligible windows;57743 excluded windows remain
+unsearched/unwaived, not a claim of all-code uniqueness. First private
+and unchanged public C match all five SF3 builds and actual SF2 retail
+with the existing GP-preserving recipe. January's raw jump at800D6A40
+targets the16's interior80085FE8: that reference remains unresolved,
+so January is reference-only, uncompiled and uncredited. The raw32
+view does not establish a callback-target ABI, registration, invocation,
+ownership, allocation or atomicity. No adjacent/copy/data credit is added.
 
 `NPCFlashlightToggle` adds the complete8 at retail `0x80089E74`.
 January's original map names the entry immediately after canonical

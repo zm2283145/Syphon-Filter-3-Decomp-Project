@@ -52,6 +52,81 @@
   },
   "functions": [
     {
+      "name": "NPCSetDeactivateCallback",
+      "source_path": "src/recovered/npc_deactivate_callback.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80089C64",
+      "size": 16,
+      "target_sha256": "20405964d22ae0c53f31d41c3f5c7facdbab003202b424fd0b2e55c6d2bf4436",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "mNPCDeactivateCallback": "0x80121E9C"
+      },
+      "sf2_retail_address": "0x800875D4",
+      "sf2_retail_size": 16,
+      "sf2_retail_sha256": "42930687cb3bc5129ef4d0e512cf6009df40a74787cd1f7bbf5889cb805e9fec",
+      "sf2_retail_whole_source_c_verified": true,
+      "sf3_august_address": "0x8008B128",
+      "sf3_august_sha256": "57c3ab617f18fae43661f2e175872d40e37c499d4c6b2849851b8c68579b5967",
+      "sf3_october_address": "0x80089D4C",
+      "sf3_october_sha256": "e15d49837cacca090545a180989da8b2946871379736c061c3d458be50046a5c",
+      "sf3_demo_ntsc_address": "0x8008A688",
+      "sf3_demo_ntsc_sha256": "24b26e115bd34e5c67ea7b9a771eb884fddb99dc43a2073372e95f7fd1ee5d88",
+      "sf3_demo_pal_s_address": "0x80089378",
+      "sf3_demo_pal_s_sha256": "23576355eb680562627b3521de2c437b83ddcf330960db5c5d0af7de9ae39ba0",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "mNPCDeactivateCallback": "0x80124030"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "mNPCDeactivateCallback": "0x80121FC4"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "mNPCDeactivateCallback": "0x801229AC"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "mNPCDeactivateCallback": "0x80120820"
+        }
+      },
+      "sf2_linker_symbols": {
+        "sf2_retail": {
+          "_gp": "0x8011EC64",
+          "mNPCDeactivateCallback": "0x8011F174"
+        }
+      },
+      "entry_evidence": {
+        "January_MAP_names16_and_mNPCDeactivateCallback_data_word": true,
+        "all6_release_complete40_contexts_match_original_MAP8_16_16_layout": true,
+        "MAP_relative_context_before_independent_canonical_Crouch140_not_generic16_shape": true,
+        "intervening372_bytes_not_inspected_or_credited": true,
+        "retail_unique_eligible_full40_context_windows": 199596,
+        "excluded57743_full40_windows_unsearched_unwaived_not_all_code_uniqueness": true,
+        "all6_complete16_closed_JR_delay_no_calls_no_outside_raw_interior_refs_including_COP": true,
+        "all1536_original_raw32_exchange_cases_with_load_delay_passed": true,
+        "all446_old_ENTIRE_ELFs_retained": true,
+        "January_unqualified_reference_only": {
+          "address": "0x80085FE4",
+          "size": 16,
+          "native_sha256": "7fce654e2b0a30476343cfca77d235d3121dbbc3ad52e8205782e93460b4bbf7",
+          "raw_J_reference": "0x800D6A40",
+          "interior_target": "0x80085FE8",
+          "unresolved_no_caller_body_expansion_C_attempt_or_guard_waiver": true
+        },
+        "disc4_unqualified_no_body_or_C_attempt_or_absence_claim": true
+      },
+      "native_relocation": "Only genuine GP LW lower16 at byte0 and same-cell GP SW lower16 at byte4 vary. Preserve op35/destination2/base28, op43/source4/base28, JR/NOP and all other bits.",
+      "behavior_notes": "Read the aligned min4 word into raw V0 before storing full raw A0 to that same GP cell. Return the previous word, not void or a boolean. Existing SfAddress32 is an opaque word view, not original target callback type/ABI, ownership, allocation, registration, invocation, safety or atomicity. Extern-only binding gives zero source-data credit.",
+      "source_provenance": "OWN fresh reconstruction; no peer C, held body, flags or source variant imported. Original MAP/name/data and fresh1725JSON/17observations/76sizes/5scalars/37pairs/7ELF roles before release context words; old R55 store-only12 windows individually resolved as unselected generic shapes against actual publication bindings, not whole16 entries or failed MAX. Fresh conservative retail eligibility retains all prior exclusions and every nonwrapper executable section;229 raw-input gap wrappers independently metadata-verified as denominator bookkeeping. All6 original whole16/40 contexts, full-input/real-boot GP bindings, incoming guards and1536 native cases BEFORE FIRST ordinary CDK-G8/dont-force-G0 C. FIRST private and unchanged FIRST public all5SF3+actualSF2 whole16 exact. January raw interior reference remains unresolved/unqualified/uncompiled, not silently waived; disc4 not selected. No new types/arrays/qualifiers/barriers/profiles/tools/flags/data allocation; old holds/C/APIs/scopes retained. Only newmain16 gets credit; adjacent24/Crouch140/Jan/copies/data get none."
+    },
+    {
       "name": "NPCFlashlightToggle",
       "source_path": "src/recovered/npc_flashlight_toggle.c",
       "source_project": "sf3_reconstruction",
