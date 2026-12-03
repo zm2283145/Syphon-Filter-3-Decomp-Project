@@ -1,0 +1,23 @@
+/* particleEffectTexture: MAIN data 0x80117A00, 232 bytes. Name from the SF2 prototype SYPHON.MAP
+ * (0x8010DFCC): SF3 counterpart of the prototype object (4 of 58 words differ, 0 pointer slots).
+ * Pointer targets are named after matched symbols where known, otherwise by address.
+ * Element type is the storage width only; the original declaration is not reconstructed. */
+
+
+unsigned int particleEffectTexture[58] = {
+    0x00408000, 0x030C0608, 0x00080003, 0x00408010,
+    0x000C0308, 0x00080103, 0x08408000, 0x010C0604,
+    0x00080201, 0x00000010, 0x071E0308, 0x00100102,
+    0x08101010, 0x000C0604, 0x00080201, 0x00000010,
+    0x00060300, 0x00080103, 0x00008010, 0x07080204,
+    0x00400101, 0x00001000, 0x00050504, 0x00080301,
+    0x00201000, 0x00080408, 0x00080201, 0x00000010,
+    0x00060200, 0x00080002, 0x00008000, 0x00120608,
+    0x00180003, 0x00400010, 0x03120608, 0x00060003,
+    0x10200000, 0x00120908, 0x000C0003, 0x00000010,
+    0x00060308, 0x00060101, 0x00000000, 0x00060604,
+    0x00200003, 0x00200000, 0x00120608, 0x00180003,
+    0x00200000, 0x00200808, 0x00100102, 0x00200000,
+    0x00100804, 0x00080301, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000,
+};

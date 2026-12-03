@@ -60,3 +60,26 @@ exactly the listed bytes (all its `.rdata/.data/.sdata` in one output
 section). Only exact objects receive `matched_data` credit; `matching.py`
 writes matched base/target data ELFs for them and the remaining bytes stay
 target-only.
+
+## What is reconstructed
+
+`src/data/` holds the reconstructed objects. Kinds, in order of certainty:
+
+* **Prototype-identical objects**: SF2 `SYPHON.MAP` data symbols whose bytes
+  occur exactly once in SF3 data (animation sequences `seq_*`, joystick maps,
+  edge-grab tables, LIBGTE `rsin_tbl`/`rcossin_tbl`/`ratan_tbl`/`SQRT`,
+  LIBSPU/LIBCD tables, ...). Name from the map; extent to the next map symbol.
+* **Prototype pointer tables**: same layout as the SF2 object with pointer
+  slots relocated (`gDispatchFunctions`, `gCASAnimSeqList`, `gGabeAnimFiles`,
+  `ssCmdArray`, `ssCondArray`, ...). Pointer targets are linker symbols named
+  after matched functions or by address.
+* **SF3 counterparts**: same size and relative position as an SF2 object with
+  at least 75% identical words (`mEdgeDetectionInfo`, `mGameCameraParams`,
+  several `seq_*`); contents are the SF3 values.
+* **String literals** (`strings_<address>.c`) and **code-address tables**
+  (`jtbl_<address>.c`, switch tables and function-pointer arrays) with
+  placeholder `D_`/`L_`/`jtbl_` names.
+
+Element types are storage widths (`unsigned int`/`short`/`char`) unless the
+layout is known; the original struct declarations are still to be written.
+Unidentified data is not dumped as anonymous byte arrays: it stays unmatched.
