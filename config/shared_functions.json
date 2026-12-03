@@ -52,6 +52,79 @@
   },
   "functions": [
     {
+      "name": "GobjGetBit30State",
+      "source_path": "src/recovered/gobj_get_bit30_state.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800C1EA8",
+      "size": 92,
+      "target_sha256": "3f5369f72f158f9c16ba7d5a277b4e4523ff464b427caba5268e65687effb98a",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). SF3-only routine (no SF2 prototype counterpart). Name is a GUESS: returns 5 when bit 30 of the gobj's tagged state bit array (+0x10) is set, else 4. Bit test written as the BIT_ARRAY_TEST statement-expression macro. Compiled with gcc-2.7.2-psx. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "GobjClampByInfoField2",
+      "source_path": "src/recovered/gobj_clamp_by_info_field2.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8009214C",
+      "size": 116,
+      "target_sha256": "aca53bb9d61c9adf7cf6837bb71b7aef8b0b73d128a82577a3245b37207c0a64",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "GobjGetInfoField2": "0x80092130"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). SF3-only routine (no SF2 prototype counterpart). Name is a GUESS: unless the gobj class flag 0x1000000 is set, clamps value to GobjGetInfoField2(gobj) + offset when that is positive. Compiled with gcc-2.7.2-psx. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ObjectIDGetFuzzyXZDistance",
+      "source_path": "src/recovered/object_id_get_fuzzy_xz_distance.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B58C8",
+      "size": 92,
+      "target_sha256": "80bf70c69e322ee52e003c37b6d2075ceff6ca6528e5a1e11ebbd84a7c49b6f9",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "ObjectIDGetPosition": "0x80044FA4",
+        "EGSGeometry_GetFuzzyXZDistancePoint2Point": "0x80027D00"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). SF3-only routine beside the script commands (no SF2 prototype counterpart). Name is a GUESS: fuzzy XZ distance between two object ids via ObjectIDGetPosition and EGSGeometry_GetFuzzyXZDistancePoint2Point. Compiled with gcc-2.7.2-psx. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "evgenCheck",
+      "source_path": "src/recovered/script_evgen_check.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B67B8",
+      "size": 128,
+      "target_sha256": "6dd52c31ce439aee6ba305d1586fd1e405d9099f666f04926c25c9c1adccdad6",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "NPCGetGeneratorIndex": "0x80082750",
+        "gGobjArray": "0x80121C00"
+      },
+      "source_provenance": "Decompiled for SF3 (SF2 counterpart unmatched; started from SF2 main-b WIP). Name from the SF2 SYPHON.MAP counterpart evgenCheck (same position after evgobjCheck, same size 128). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "evgobjCheck",
+      "source_path": "src/recovered/script_evgobj_check.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B6754",
+      "size": 100,
+      "target_sha256": "3c9845238a10c99f0da8388294c6aa11156cdd87a56addeeacc70be223e3799d",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "ssCurrentScript": "0x8012277C"
+      },
+      "source_provenance": "Decompiled for SF3 (SF2 counterpart unmatched). Name from the SF2 SYPHON.MAP counterpart evgobjCheck; ssCurrentScript as already named in SF3. Unused 8-byte local reproduces the retail frame. Compiler gcc-2.7.2-cdk. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "snd_ResolveBankXREFS",
       "source_path": "src/recovered/snd_resolve_bank_xrefs.c",
       "source_project": "sf3_reconstruction",
