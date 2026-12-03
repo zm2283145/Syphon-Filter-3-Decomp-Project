@@ -52,6 +52,31 @@
   },
   "functions": [
     {
+      "name": "SubtitleRequest",
+      "source_path": "src/recovered/subtitle_request.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B5FF0",
+      "size": 160,
+      "target_sha256": "b5f50c1009fec38d583e944f803f44ea95947520ff18d77f1b4c7587f75ac276",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "ssSubtitleXAPlaying": "0x80122090",
+        "ssSubtitleText": "0x80122094",
+        "ssSubtitleFrames": "0x80122734",
+        "ssThisXA": "0x8012204C",
+        "ssThisXATime": "0x80122050",
+        "ssExecuteTime": "0x80122054",
+        "ssSubtitleBuffer": "0x80140730",
+        "iSubtitle": "0x800B6090",
+        "strcpy": "0x800FB028"
+      },
+      "source_provenance": "Own SF3 C reconstruction of an SF3-specific routine with no SF2/SF1 prototype MAP counterpart; the function name is a best guess in engine style. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "SubtitleContinue",
       "source_path": "src/recovered/subtitle_continue.c",
       "source_project": "sf3_reconstruction",
