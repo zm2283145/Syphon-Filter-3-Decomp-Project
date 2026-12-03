@@ -52,6 +52,22 @@
   },
   "functions": [
     {
+      "name": "iFriendlyGobjPutUpFakeEdgePolys",
+      "source_path": "src/recovered/i_friendly_gobj_put_up_fake_edge_polys.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800BF968",
+      "size": 580,
+      "target_sha256": "d32d9fff0677c96ec8acc9c0b7a57e2f11ce31bd1432b4814f33154fe55aed4c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "JoystickGobjShouldCollideWithEdges": "0x800519A8",
+        "EGSMathFIXMul": "0x80010654",
+        "CollisionGobjAddFakeFace": "0x800BBE90"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iFriendlyGobjPutUpFakeEdgePolys: name from the SF2 prototype SYPHON.MAP (SF2 0x800B6EE0, same 580 bytes and callees JoystickGobjShouldCollideWithEdges, EGSMathFIXMul, CollisionGobjAddFakeFace). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iFriendlyGobjHandleEdges",
       "source_path": "src/recovered/i_friendly_gobj_handle_edges.c",
       "source_project": "sf3_reconstruction",
