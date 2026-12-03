@@ -28814,6 +28814,48 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_i_get_target_cursor_position.c (SF2 integrator agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "iConstrainTargetPos",
+      "address": "0x8005D620",
+      "size": 384,
+      "source_path": "src/recovered/i_constrain_target_pos.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "SquareRoot0": "0x800F9174"
+      },
+      "target_sha256": "0fc10c45486ee4685543ab64c2362954abcd51624146c5378097dd0437b6ae80",
+      "sf2_prototype_address": "0x80059AB4",
+      "source_project": "sf2",
+      "source_provenance": "Name from the SF2 disc4 SYPHON.MAP by position and size (after iGetTargetCursorPosition in both games, 384 bytes in both)."
+    },
+    {
+      "name": "InterfaceUpdate",
+      "address": "0x8005DC60",
+      "size": 368,
+      "source_path": "src/recovered/interface_update.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gInterface": "0x8011746C",
+        "iPlaceTargetCursor": "0x8005D7A0",
+        "iInterfaceUpdateRadar": "0x8005A8E8",
+        "WeaponUpdate": "0x800652A0",
+        "iInterfaceCountdownUpdate": "0x8005DF74",
+        "iInterfaceUpdateMarkers": "0x80064230",
+        "InterfaceAnimate": "0x800590D8",
+        "iInterfaceDoScope": "0x80063358",
+        "iInterfaceModeFiveUpdate": "0x80063224",
+        "InterfaceSetSniperDoodads": "0x800630F0",
+        "iInterfaceUpdateBars": "0x8005AE54"
+      },
+      "target_sha256": "1718c8b3596c7f5ed5e42c01421122aa70f8d1cd6c1174ef24af3d173bd2e384", "rdata_address": "0x8010D330", "rdata_sha256": "57e468af6e11fa4d7c578bb474c60fcd186649906f848d33df3c2c68ec87646f",
+      "sf2_prototype_address": "0x8005A0E8",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail. Name from the SF2 prototype SYPHON.MAP by position (InterfaceUpdate follows iPlaceTargetCursor in both games; SF3 368 vs SF2 348 bytes, SF3 adds a mode-5 case). Mode switch uses the jump table at 0x8010D330. Callee names are the SF2 MAP names at the same call sites; iInterfaceModeFiveUpdate (0x80063224) is an AUTHORED guess."
+    },
+    {
       "name": "iInterfaceCountdownDisplay",
       "address": "0x8005DDD0",
       "size": 296,
@@ -38973,6 +39015,29 @@
       "sf3_demo_pal_s_address": "0x80038D94"
     },
     {
+      "name": "iGameCameraScriptedCamSetupPath",
+      "address": "0x80039354",
+      "size": 480,
+      "source_path": "src/recovered/i_game_camera_scripted_cam_setup_path.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gameObjectsInfo": "0x80121BFC",
+        "FriendlyPreparePlayerAndCameraFaceListsBeforeUse": "0x800BC8C4",
+        "gPlayerInfo": "0x8012D79C",
+        "iGameCameraFixUpLastPathPointOfScriptedCamera": "0x8003879C",
+        "FriendlyRevertPlayerAndCameraFaceListsAfterUse": "0x800BC960",
+        "iGameCameraScriptedCamGetPathFromGobj": "0x80038BD4",
+        "iGameCameraScriptedCamCreateSplineFromPath": "0x80038F58",
+        "iGameCameraScriptedCamRecordTimeAtSplinePoints": "0x80039168",
+        "iGameCameraScriptedCamCollapsePathToSinglePoint": "0x80039308"
+      },
+      "target_sha256": "b9e05704d3ac76e2345079878bdb9e20f958eac9b889f3236947649b10280d2b",
+      "sf2_prototype_address": "0x8003803C",
+      "source_project": "sf2",
+      "source_provenance": "Name from the SF2 disc4 SYPHON.MAP by position and size (after iGameCameraScriptedCamCollapsePathToSinglePoint in both games, 480 bytes in both). Covers report units 0x80039354 (140) + 0x800393E0 (340), which were one function split at an internal jal target. Callee names iGameCameraScriptedCamCreateSplineFromPath (0x80038F58), iGameCameraScriptedCamGetPathFromGobj (0x80038BD4) and iGameCameraFixUpLastPathPointOfScriptedCamera (0x8003879C) are SF2 positional names."
+    },
+    {
       "name": "PhysicsGobjBasicInit",
       "address": "0x8003A5F4",
       "size": 80,
@@ -43638,6 +43703,32 @@
       "sf2_prototype_address": "0x8004D4F0",
       "source_project": "sf3",
       "source_provenance": "Decompiled from SF3 retail; name by position from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "SysJoystickInit",
+      "address": "0x800508CC",
+      "size": 204,
+      "source_path": "src/recovered/sys_joystick_init.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gJoyMap": "0x80116E3C",
+        "gDemoJoyIndex": "0x80121E10",
+        "gPlayerInfo": "0x8012D79C",
+        "iJoystickSetDefaultMode": "0x80050548",
+        "iJoystickSetFixedMode": "0x80050604",
+        "iJoystickSetHangMode": "0x80050674",
+        "iJoystickSetSniperMode": "0x800506E4",
+        "iJoystickSetWeaponSelMode": "0x800507A0",
+        "iJoystickSetDeactivateDirInputMode": "0x8005085C",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "5c86a986b6ba423fe225ef53004558dd6a2f180fa1018fe520b828b98954bde5",
+      "sf2_prototype_address": "0x8004D550",
+      "source_project": "sf2",
+      "source_provenance": "Name from the SF2 disc4 SYPHON.MAP by position (SF2 SysJoystickInit sits right after iJoystickSetDeactivateDirInputMode; SF3 version loops over both players). gDemoJoyIndex is the SF2 MAP name of the gp word."
     },
     {
       "name": "iJoystickGobjReset",
