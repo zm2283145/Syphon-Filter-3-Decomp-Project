@@ -30525,6 +30525,22 @@
       "source_provenance": "Decompiled from SF3 retail; name by position from SF2 disc4 SYPHON.MAP (SF3 body differs from SF2)."
     },
     {
+      "name": "InterfaceWeaponDisplayUpdate",
+      "address": "0x8005E538",
+      "size": 88,
+      "source_path": "src/recovered/interface_weapon_display_update.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "WeaponMakeRoundsString": "0x80068078",
+        "TextReplaceString": "0x800AAC9C"
+      },
+      "target_sha256": "4530cd73066d398721b2dbcd67977b5370ee4e3f3c2861f3a08e57c4ffde062c",
+      "sf2_prototype_address": "0x8005A910",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 (claude/sf2-main-a src/recovered/sf2_interface_weapon_display_update.c) with SF3 offsets (weapon +228, text handle +2848). Name from SF2 SYPHON.MAP."
+    },
+    {
       "name": "InterfaceWeaponChange",
       "address": "0x8005E590",
       "size": 172,
@@ -42555,6 +42571,24 @@
       "sf2_prototype_address": "0x8004317C",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_object_special_light_start.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "iObjectFlashlightShow",
+      "address": "0x80045948",
+      "size": 276,
+      "source_path": "src/recovered/i_object_flashlight_show.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gameObjectsInfo": "0x80121BFC",
+        "SysPostMessage": "0x8002B608",
+        "MovementAddGobj": "0x80068FA8",
+        "EGSDisplayFlashlightOn": "0x80017AF8"
+      },
+      "target_sha256": "770ae29cd702dd0c7fc5b56b5c839303751d441b2f5d30695cc8d0084e7b5705",
+      "sf2_prototype_address": "0x8004354C",
+      "source_project": "sf2",
+      "source_provenance": "Ported unchanged from SF2 (claude/sf2-main-a src/recovered/sf2_i_object_flashlight_show.c); found by masked byte search. Name from SF2 SYPHON.MAP."
     },
     {
       "name": "iObjectFlashlightHide",
