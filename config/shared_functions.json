@@ -52,6 +52,74 @@
   },
   "functions": [
     {
+      "name": "npcReturnFirstEnemyNPCID",
+      "source_path": "src/recovered/npc_return_first_enemy_id.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8007A404",
+      "size": 36,
+      "target_sha256": "78867c3f67a20a8961b5a481de67f2c1250a62a2c49bd3a54cfa5eaa7c5ad58e",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "sf3_enemy_npc_iteration_cursor": "0x801225A0",
+        "npcReturnNextEnemyNPCID": "0x8007A324"
+      },
+      "sf2_retail_address": "0x80077EFC",
+      "sf2_retail_size": 36,
+      "sf2_retail_sha256": "86974c045fc04a0c0279aca3c15ceec2572c674a85d0185d05ee8c01d191c993",
+      "sf2_retail_whole_source_c_verified": true,
+      "sf3_august_address": "0x8007B8B0",
+      "sf3_august_sha256": "c4d5b9ec1fa91236f7d2747fc78b2557577834eec8d8fe853bfced7efea35c0a",
+      "sf3_october_address": "0x8007A4EC",
+      "sf3_october_sha256": "c8a98451a9fa0525a81535c56b7f585af031b6d11dd27f268fac6f2f31be8a0e",
+      "sf3_demo_ntsc_address": "0x8007AF68",
+      "sf3_demo_ntsc_sha256": "6340c9742ef2f2cb1e1cf48b1783d2d9ff2ad1a66c785c9e00cad9629f3cc664",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "sf3_enemy_npc_iteration_cursor": "0x80124734",
+          "npcReturnNextEnemyNPCID": "0x8007B7D0"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "sf3_enemy_npc_iteration_cursor": "0x801226C8",
+          "npcReturnNextEnemyNPCID": "0x8007A40C"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "sf3_enemy_npc_iteration_cursor": "0x801230B0",
+          "npcReturnNextEnemyNPCID": "0x8007AE88"
+        }
+      },
+      "sf2_linker_symbols": {
+        "sf2_retail": {
+          "_gp": "0x8011EC64",
+          "sf3_enemy_npc_iteration_cursor": "0x8011F850",
+          "npcReturnNextEnemyNPCID": "0x80077E1C"
+        }
+      },
+      "entry_evidence": {
+        "original_January_MAP_names_whole_callee224_and_wrapper36": true,
+        "complete260_pair_and_canonical_gGobjArray_binding_not_generic_wrapper_shape": true,
+        "all_five_native_contexts_closed_and_all65_words_reachable": true,
+        "same_byte_cursor_and_wrapper_call_to_exact224_entry_independently_verified": true,
+        "all2560_original_instruction_caller_only_cases_passed": true,
+        "no_considered_source_outside_interior_references_including_COP": true,
+        "retained_source_coordinates_masked_not_complete_global_incoming_absence": true,
+        "first_private_and_unchanged_public_whole36_exact_all_five_qualified_inputs": true,
+        "all449_old_ENTIRE_ELFs_retained": true,
+        "full48_emitted_sections_retained_not36_or_padding_credit": true,
+        "January_disc4_and_PAL_unqualified_for_C_no_counterpart_absence_inference": true,
+        "all_old_holds_and_full_positive_section_Combat_unions_retained": true
+      },
+      "native_relocation": "Selected36 varies only GP-SB lower16 at byte8 and JAL26 at byte12. Identity additionally requires the complete preceding224: all fixed bits, six same-cell GP fields across260, two genuine adjacent HI16/LO16 pairs including canonical gGobjArray, three external JAL26 fields, internal J at104 targeting entry+136 and wrapper JAL236 targeting exact callee entry.",
+      "behavior_notes": "Store zero to one min1/natural1 GP byte BEFORE the call, forward raw A0 object unchanged to npcReturnNextEnemyNPCID and pass its raw V0 result back. The native reference224 actually reads the forwarded object, so this is not a void-parameter thunk. Source int32/SfAddress and the external callee declaration are minimum caller views, not original formal ABI, complete callee behavior, ownership, runtime invocation or data allocation. Caller-only cases model an opaque service, not execution of224.",
+      "source_provenance": "OWN reconstruction after independent MAP-backed January224+36 and complete five-input260 context qualification; no peer C, private held source/vector/profile or helper C imported. Fresh1822JSON/12records/36size echoes/1scalar/37pairs/4ELF headers individually role-resolved BEFORE first C; target-only sub36 and foreign-namespace sub1664 are raw-gap denominator symbols, own ongoing native-reference fields are not failed MAX, GP offset/data pairs are not code intervals. All449 old whole ELFs retained; same byte cursor, canonical gGobjArray, full inputs/actual bootGP/closed CFG and2560 original nine-instruction caller-only cases precede FIRST ordinary existing CDK-G8/dont-force-G0 C. FIRST private and unchanged FIRST public whole36 exact in retail/August/October/NTSC-demo and actual SF2. January, disc4 and PAL are not C-qualified or compiled. Incoming checks mask retained source coordinates and assert no absence across unsearched sources. Full48 emitted sections are preserved and disjoint from all preexisting conservative exclusions, with only symbol36 credit and no universal padding exemption. Old e5 full16/Combat unions, January deactivate raw-J stop and every old hold remain intact. No224/260/context/copy/callee/data credit."
+    },
+    {
       "name": "NPCDamagedByPC",
       "source_path": "src/recovered/npc_damaged_by_pc.c",
       "source_project": "sf3_reconstruction",

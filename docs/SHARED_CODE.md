@@ -1,9 +1,23 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **338 exact C functions, 31,204 code bytes**:
-38 source adaptations from SF1, 186 from SF2, and 114 independently reconstructed
+The SF3 retail build now has **339 exact C functions, 31,240 code bytes**:
+38 source adaptations from SF1, 186 from SF2, and 115 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
+
+`npcReturnFirstEnemyNPCID` adds the complete36 at retail `0x8007A404`.
+It clears a GP byte before forwarding its raw object argument to
+`npcReturnNextEnemyNPCID`, then returns that call's raw result. The mapped
+224-byte callee and36-byte wrapper form an independently qualified260-byte
+context; canonical `gGobjArray` and the shared cursor bind its identity,
+not the generic wrapper shape. First unchanged private/public C match
+retail, August, October, NTSC-demo and actual SF2. January, disc4 and PAL
+remain unqualified for C. The2560 instruction cases cover only the caller
+with an opaque service, not the224's complete behavior. Incoming checks
+exclude retained source spans, with no global-absence assertion across
+them. Every actual48-byte emitted section is retained and disjoint from
+prior conservative exclusions; only symbol36 is credited, not padding,
+callee224, context260, data or copies. No original formal ABI is claimed.
 
 `NPCDamagedByPC` adds the complete8 at retail `0x80089C4C`.
 Original MAP8 and the previously qualified complete40 context before
