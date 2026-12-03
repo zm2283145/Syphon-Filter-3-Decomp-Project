@@ -52,6 +52,35 @@
   },
   "functions": [
     {
+      "name": "RELOC_OBJ_SCEN",
+      "source_path": "src/recovered/reloc_obj_scen.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800C583C",
+      "size": 688,
+      "target_sha256": "369fdd68937d1b3fa1529625dc1c7df955aabf300af5d1014f623f7c7627a362",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gGobjArray"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gGobjArray": "0x80121C00",
+        "gTrainSpeed": "0x801220BC",
+        "gTunnelMode": "0x801220CE",
+        "gTunnelCount": "0x801220CC",
+        "dummyMoveInfo": "0x801411E0",
+        "mSceneryZeroVector": "0x8010E37C",
+        "UpdateScenery": "0x800C5CD4",
+        "DamageGOBJDestroy": "0x8008E258",
+        "LevelCreateGOBJ": "0x80161B70",
+        "PathSetupEX": "0x80169448",
+        "RegisterScenery": "0x800C5AEC",
+        "memset": "0x800F6F00"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). RELOC_OBJ_SCEN: SYPHON.MAP name by position (SF2 0x800BCD04, same size and references). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iScriptEventRun",
       "source_path": "src/recovered/script_event_run.c",
       "source_project": "sf3_reconstruction",
