@@ -29273,6 +29273,31 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_check_end_of_stream_callback.c; name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "EGSFileStreamPlay",
+      "address": "0x800270D4",
+      "size": 164,
+      "source_path": "src/recovered/egs_file_stream_play.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gIsStreamingFlag": "0x80121B3C",
+        "EGSFileStreamPause": "0x80027178",
+        "checkStreamReadyCallback": "0x80026F3C",
+        "gCheckStreamReadyCallbackID": "0x80121B48",
+        "gStreamFilePointer": "0x80121B38",
+        "gEndOfStreamCallback": "0x80121B40",
+        "gPlaySoundOnlyFlag": "0x80121B3D",
+        "EGSDeviceCounterSetPeriodicCallback": "0x80022E78",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "df5425001aeb5abcfb0c81139dfcc08aa43f7e18256776dbf50d4f98ba58c0b7",
+      "sf2_prototype_address": "0x8002644C",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name and globals from SF2 disc4 SYPHON.MAP."
+    },
+    {
       "name": "EGSFileClose",
       "source_path": "src/recovered/file_close.c",
       "source_project": "sf2",
