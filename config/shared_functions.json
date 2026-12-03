@@ -52,6 +52,48 @@
   },
   "functions": [
     {
+      "name": "ssGobjSetActivationDist",
+      "source_path": "src/recovered/script_gobj_activation_distance.c",
+      "address": "0x800B49C0",
+      "size": 32,
+      "target_sha256": "09a8671542c0ffc754d5847396b8b3fb104ad69c81ad3403e006faabb3342f8c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {"gGobjArray": "0x80121C00"},
+      "source_project": "sf3_reconstruction",
+      "actual_full_text_address": "0x800B49C0",
+      "actual_full_text_size": 32,
+      "source_provenance": "Own reconstruction from both authenticated original MAP32 functions and independent strict complete32 native entries. Only genuine RAM LUI2/LW2 lower16 fields at4/8 vary; every other instruction, signed16 index*4, canonical table-word lookup and one byte+0x25 JR-delay store stays fixed. All seven table-cell bindings independently equal existing canonical gGobjArray; its established SfAddress pointer view is reused without a new global, native4-byte record, full table/object layout, owner, allocation, bounds or original formal/numeric-return ABI claim. 7168 original load-delay/raw32-wrap/byte-alias cases pass. FIRST unchanged actual-source C exact32/full.text32 in seven inputs using existing npcSetupHooks CDK/default-G0/[] recipe, no variants. PAL strict32 zero remains unqualified/uncompiled/not absent. Every real full.text32 retained, only32 unique instruction bytes credited, no padding, copies or data.",
+      "sf2_prototype_address": "0x800ACA48",
+      "sf2_prototype_size": 32,
+      "sf2_prototype_sha256": "d53fa3f3ddd6cc6a3bfd434aec921e79204d940c8403e41a5fe7b364c0a998bf",
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_address": "0x800B0140",
+      "sf2_january_prototype_size": 32,
+      "sf2_january_prototype_sha256": "0d8d2b8e8b87d2cca406b57316d1989624be8fbc868454f2a223700f476d6e78",
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "sf2_retail_address": "0x800B1C0C",
+      "sf2_retail_size": 32,
+      "sf2_retail_sha256": "f7c1f75c88496088c56080f2a07efe03597a875f5c3e60629ce2f3cf912843d1",
+      "sf2_retail_whole_source_c_verified": true,
+      "sf3_august_address": "0x800B653C",
+      "sf3_august_sha256": "1519d1d266891a39d1735207d82f64e2c2c9b3cfcf6ff77b36604d2ba4c84216",
+      "sf3_october_address": "0x800B4AA8",
+      "sf3_october_sha256": "0d7abd760c0f2e24682f9ca16726af496fbd3f2255550e6c4c23b2c2ef41202a",
+      "sf3_demo_ntsc_address": "0x800B52F0",
+      "sf3_demo_ntsc_sha256": "d42f3cceb706d61c09f5df8a3c3f291e1c1018328d0285f67b9ee911c484142d",
+      "regional_linker_symbols": {
+        "august": {"gGobjArray": "0x80123D8C"},
+        "october": {"gGobjArray": "0x80121D28"},
+        "demo_ntsc": {"gGobjArray": "0x80122708"}
+      },
+      "sf2_linker_symbols": {
+        "sf2_prototype": {"gGobjArray": "0x80118250"},
+        "sf2_january_prototype": {"gGobjArray": "0x8011CDBC"},
+        "sf2_retail": {"gGobjArray": "0x8011EEFC"}
+      }
+    },
+    {
       "name": "ssDATAIsEqual",
       "source_path": "src/recovered/script_identity_equal.c",
       "source_project": "sf3_reconstruction",

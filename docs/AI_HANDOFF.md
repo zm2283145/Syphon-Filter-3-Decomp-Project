@@ -9,6 +9,19 @@ The original checkout at `D:\Claude\SF3` has separate unfinished user work.
 Do not overwrite or import it without reviewing its state.
 
 **Resumed at the user's request.** This source snapshot adds
+`ssGobjSetActivationDist`32 at retail800B49C0. Both original MAP32
+entries, complete32 identities and full64 preflights qualify seven
+inputs. Only genuine RAM LUI2/LW2 lower16@4/8 varies; every other bit
+and signed16-index/one-byte+0x25 store is fixed. Existing canonical
+gGobjArray bindings/address view are independently identical in all seven.
+7168 original load-delay/wrap/alias cases and1024 actual-C cases cover
+native64 table pointers, negative indices, byte aliases and protected
+one-byte width. First unchanged natural C matches32/full.text32 all seven,
+ordinary CDK/default-G0/no new flags or variants. PAL-demo stays unqualified/
+uncompiled/not absent. All454 old entire ELFs/all344 old rows are unchanged;
+all old unknown/private/full-allocation holds and SF3 scopes are preserved.
+No new global, native4-byte record, bounds, original formal/numeric-return
+ABI, owner, allocation or data credit. The prior source snapshot added
 `ssDATAIsEqual`20/`ssTHISIsEqual`20 at retail800B361C/800B3630. Both
 original MAP entries, complete40 contexts, actual return boundaries,
 unchanged authenticated entry-GP facts and7168 original-delay cases qualify
@@ -190,11 +203,11 @@ pickup note or private stash is not evidence of publication.
   Its SHA-256 is pinned in `config/bytematch.json`. Retail disc image:
   `D:\Claude\SF3\local\retail\Syphon Filter 3 (USA).bin`, pinned in
   `config/level_overlay_scope.json`. Neither binary is committed.
-- `config/shared_functions.json` has **344 exact C functions / 31,400 bytes**.
-  **343 / 31,348 bytes** lie in the main executable's ByteMatch code scope;
+- `config/shared_functions.json` has **345 exact C functions / 31,432 bytes**.
+  **344 / 31,380 bytes** lie in the main executable's ByteMatch code scope;
   one 52-byte shared function lies in an overlay.
 - The six standalone retail overlays have **164 exact C placements / 14,496
-  bytes**. Five FOG functions add288 bytes. The tracker has **512 exact physical placements / 46,132 bytes**
+  bytes**. Five FOG functions add288 bytes. The tracker has **513 exact physical placements / 46,164 bytes**
   overall. Its full code denominator is **1,255,808 bytes**; data scope is
   **20,664 target-only bytes**.
 - Six standalone overlay categories and four FOG level-overlay categories

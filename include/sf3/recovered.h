@@ -76,6 +76,7 @@ void iGameCameraScriptedCamCollapsePathToSinglePoint(uint8_t *path,
 void getClosestEquivalentAngle(int32_t angle, int32_t reference, int32_t *output);
 uint32_t ssDATAIsEqual(uint16_t value);
 uint32_t ssTHISIsEqual(uint16_t value);
+void ssGobjSetActivationDist(int16_t index, uint32_t distance);
 extern uint32_t sf3_script_data_word;
 extern uint32_t sf3_script_this_word;
 void iTextAnimateStringOff(uint8_t *node);

@@ -1,9 +1,21 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **344 exact C functions, 31,400 code bytes**:
-38 source adaptations from SF1, 186 from SF2, and 120 independently reconstructed
+The SF3 retail build now has **345 exact C functions, 31,432 code bytes**:
+38 source adaptations from SF1, 186 from SF2, and 121 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
+
+`ssGobjSetActivationDist` adds32 at retail `0x800B49C0`. Its signed16
+index selects a word from the existing canonical `gGobjArray`; only
+the selected address's byte+0x25 changes, from the raw value's low8.
+Both original MAP32 entries, complete32 identities, full64 source
+preflights and7168 original load-delay/wrap/alias cases qualify seven
+images. First unchanged actual-source C matches32/full.text32 in all
+seven with the existing CDK/default-G0 recipe.1024 actual-C cases cover
+native64 table pointers, signed indices, byte aliases and protected
+one-byte stores. PAL-demo stays unqualified/uncompiled/not absent.
+Existing address views are reused, without new globals, native4-byte
+records, bounds, original formal/numeric-return ABI, owner or data credit.
 
 `ssDATAIsEqual`20 and `ssTHISIsEqual`20 add40 at retail `0x800B361C`
 and `0x800B3630`. Each reads one full32 GP word, compares it against
