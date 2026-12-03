@@ -52,6 +52,38 @@
   },
   "functions": [
     {
+      "name": "ssSndSetReverb",
+      "source_path": "src/recovered/script_sound_reverb.c",
+      "address": "0x800B5718",
+      "size": 32,
+      "target_sha256": "2fd4e85d229e2d8f387f794249b42987218d8772182e9390b773a45764eeacff",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SysSoundSetReverbDepth": "0x80090B7C"
+      },
+      "source_project": "sf3_reconstruction",
+      "actual_full_text_address": "0x800B5718",
+      "actual_full_text_size": 32,
+      "source_provenance": "Own reconstruction from both authenticated original MAP32 functions and independent strict complete32 retail entry with preceding JRRA/NOP8 and full64 source preflights. Only genuine JAL26 lower26 at8 varies, independently binding the existing canonical SysSoundSetReverbDepth56 in all three inputs; every other instruction, unsigned low16 A0 mask in the actual call delay, full raw A1 and24-byte stack/return restoration stays fixed. Existing minimum raw-two-word/void provider API reused without original formal parameter/return, layout, owner, allocation or data claims. 6144 original call-delay/load-delay/caller-clobber/stack cases pass. FIRST unchanged actual-source C exact32/full allocations in retail and both genuine originals using existing SysXASetFrameCB CDK/default-G0/[] recipe, no variants or private/public duplicate compilation. Other five inputs were not queried or compiled, not claimed absent or negative. Every real entire ELF/allocation retained; only32 unique instruction bytes credited, no provider code, copies, padding or data.",
+      "sf2_prototype_address": "0x800AD6BC",
+      "sf2_prototype_size": 32,
+      "sf2_prototype_sha256": "8256c91d232c7bfb5a732ea9f0edc2f18fb1325067bb78f7ff7cbe3d38366458",
+      "sf2_prototype_whole_source_c_verified": true,
+      "sf2_january_prototype_address": "0x800B0E28",
+      "sf2_january_prototype_size": 32,
+      "sf2_january_prototype_sha256": "c25bf14846d863ebafa51fd95cca96ad95831bb22b515e972ac94ab244bf5a76",
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "sf2_linker_symbols": {
+        "sf2_prototype": {
+          "SysSoundSetReverbDepth": "0x80089AB4"
+        },
+        "sf2_january_prototype": {
+          "SysSoundSetReverbDepth": "0x8008C868"
+        }
+      }
+    },
+    {
       "name": "SysXASetFrameCB",
       "source_path": "src/recovered/xa_set_frame_callback.c",
       "address": "0x800900A0",

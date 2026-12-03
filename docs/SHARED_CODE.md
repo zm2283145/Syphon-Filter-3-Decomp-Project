@@ -1,9 +1,24 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **346 exact C functions, 31,476 code bytes**:
-38 source adaptations from SF1, 186 from SF2, and 122 independently reconstructed
+The SF3 retail build now has **347 exact C functions, 31,508 code bytes**:
+38 source adaptations from SF1, 186 from SF2, and 123 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
+
+`ssSndSetReverb` adds32 at retail `0x800B5718`. It forwards the unsigned
+low16 of the first word and the complete second word to the already
+canonical `SysSoundSetReverbDepth`. Both original MAP32 entries, strict
+complete32 identities, full64 source preflights and the retail preceding
+JRRA/NOP boundary qualify three inputs. Only the genuine JAL26 at8 varies;
+the first argument's mask executes in its delay slot.6144 original
+delay/call/caller-clobber/stack cases pass. First unchanged natural
+actual-source C matches32/full.text32 in retail and both originals using
+the existing CDK/default-G0 recipe.1024 actual-C cases inspect the provider
+call boundary, not just its later effects, so its own narrowing cannot
+hide a missing caller mask. The other five inputs were not queried or
+compiled and are not claimed absent or negative. Whole allocations are
+retained, without provider-code, padding, data, original formal/return
+ABI, layout, ownership or allocation credit.
 
 `SysXASetFrameCB` adds44 at retail `0x800900A0`. It calls the already
 canonical `snd_SetXACallbackFunction` with a fixed opaque code-address

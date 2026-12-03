@@ -9,6 +9,22 @@ The original checkout at `D:\Claude\SF3` has separate unfinished user work.
 Do not overwrite or import it without reviewing its state.
 
 **Resumed at the user's request.** This source snapshot adds
+`ssSndSetReverb`32 at retail800B5718. Both authentic original MAP32
+entries, strict complete32 identities, full64 source preflights and
+the retail precedingJRRA/NOP boundary qualify three inputs. Only the
+genuine JAL26@8 varies, independently binding existing canonical
+SysSoundSetReverbDepth56. Low16 A0 is explicitly unsigned-masked in the
+call delay; full A1 is unchanged.6144 original delay/call/caller-clobber/
+stack cases and1024 actual-C provider-call-boundary cases pass. The latter
+checks the actual mask before the provider's own narrowing can hide a
+missing mask. First unchanged natural C matches32/full.text32 all three
+with the existing CDK/default-G0 recipe, no variants. Other five inputs
+were not queried/compiled, not claimed absent or negative. All456 old
+entire ELFs/all346 old rows remain unchanged; all whole allocations and
+old unknown/private/full-allocation holds remain protected. No new
+provider code, data, original formal/return ABI, layout, owner or allocation
+credit. Existing SF3 scopes are unchanged.
+The prior source snapshot added
 `SysXASetFrameCB`44 at retail800900A0. Both original MAP44 entries,
 strict complete44 identities, full64 source preflights and6144 original
 delay/call/caller-clobber/stack cases qualify six inputs. It reuses the
@@ -219,11 +235,11 @@ pickup note or private stash is not evidence of publication.
   Its SHA-256 is pinned in `config/bytematch.json`. Retail disc image:
   `D:\Claude\SF3\local\retail\Syphon Filter 3 (USA).bin`, pinned in
   `config/level_overlay_scope.json`. Neither binary is committed.
-- `config/shared_functions.json` has **346 exact C functions / 31,476 bytes**.
-  **345 / 31,424 bytes** lie in the main executable's ByteMatch code scope;
+- `config/shared_functions.json` has **347 exact C functions / 31,508 bytes**.
+  **346 / 31,456 bytes** lie in the main executable's ByteMatch code scope;
   one 52-byte shared function lies in an overlay.
 - The six standalone retail overlays have **164 exact C placements / 14,496
-  bytes**. Five FOG functions add288 bytes. The tracker has **514 exact physical placements / 46,208 bytes**
+  bytes**. Five FOG functions add288 bytes. The tracker has **515 exact physical placements / 46,240 bytes**
   overall. Its full code denominator is **1,255,808 bytes**; data scope is
   **20,664 target-only bytes**.
 - Six standalone overlay categories and four FOG level-overlay categories
