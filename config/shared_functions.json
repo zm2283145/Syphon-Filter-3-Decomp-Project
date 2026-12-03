@@ -45946,6 +45946,48 @@
       "source_provenance": "Reconstructed for SF3; names from SF2 disc4 SYPHON.MAP. An unused one-word local reproduces the retail 8-byte frame."
     },
     {
+      "name": "EGSDisplayFogSprite",
+      "address": "0x80017E38",
+      "size": 324,
+      "source_path": "src/recovered/egs_display_fog_sprite.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "gTerrainFog": "0x80121958",
+        "gTerrainFogEnable": "0x8012194C",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "fedc2454e88dafe262abcea36e2254ec059224b647554c979307f5bbcce0e81c",
+      "sf2_prototype_address": "0x80017990",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail. Name from SF2 SYPHON.MAP by position (EGSDisplayResetOTs, EGSDisplayFogSprite; SF3 324 vs SF2 316 bytes). gTerrainFogEnable is a guessed name."
+    },
+    {
+      "name": "EGSDisplayMonitorInit",
+      "address": "0x80017F7C",
+      "size": 272,
+      "source_path": "src/recovered/egs_display_monitor_init.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "EGSMemMalloc": "0x80026274",
+        "gMonitorCam": "0x80121948",
+        "sf3_monitor_camera_position": "0x8010B570",
+        "sf3_monitor_camera_angles": "0x80121A4C",
+        "EGSCameraCreate": "0x80015DBC",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "83e48150faea0a7d03fbd17ebe281bffcb93edeed84cbedcd101c59e00fd6360",
+      "sf2_prototype_address": "0x80017ACC",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail. Name from SF2 SYPHON.MAP by position (EGSDisplayFogSprite, EGSDisplayMonitorInit, EGSDisplayMonitorOn; SF3 272 bytes, SF2 272). Camera default globals carry AUTHORED names."
+    },
+    {
       "name": "EGSDisplayMonitorOn",
       "address": "0x8001808C",
       "size": 76,
