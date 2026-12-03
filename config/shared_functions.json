@@ -19997,6 +19997,21 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_egsdevice_controller_init.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "EGSDeviceControllerRead",
+      "address": "0x80022A60",
+      "size": 56,
+      "source_path": "src/recovered/egs_device_controller_read.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gControllerStates": "0x8012604C"
+      },
+      "target_sha256": "a586132310efcb9f738306c2d2ad4eecd10b113f9dfbd2bdaf00d0c255165725",
+      "sf2_prototype_address": "0x800218F8",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name by position from SF2 disc4 SYPHON.MAP (SF3 body differs)."
+    },
+    {
       "name": "EGSDeviceControllerUpdateVibration",
       "address": "0x80022A98",
       "size": 308,
@@ -30515,6 +30530,28 @@
       "sf2_prototype_address": "0x80039EC4",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_npcaction_done_cas.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "PlayerResetActionRecords",
+      "address": "0x8003B2F0",
+      "size": 48,
+      "source_path": "src/recovered/player_reset_action_records.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [
+        "-G16"
+      ],
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G16"
+      ],
+      "linker_symbols": {
+        "gPlayerActionRecordA": "0x80121D5C",
+        "gPlayerActionRecordB": "0x80121D68",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "cbdcee751cdf6f1429bebce53725e1b3e50535aa4496014da3471900d3d09b06",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name is a GUESS (no SF2 counterpart)."
     },
     {
       "name": "PlayerCleanupBeforeNastiness",
