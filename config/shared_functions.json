@@ -52,6 +52,38 @@
   },
   "functions": [
     {
+      "name": "RegisterScenery",
+      "source_path": "src/recovered/register_scenery.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800C5AEC",
+      "size": 408,
+      "target_sha256": "0ce82ea923f6e3ab0794bff6537d3805f503946cb9ed5b85a2cf062d9d564af7",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo_far,ssSceneryId"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gameObjectsInfo_far": "0x80121BFC",
+        "mLastSceneryId": "0x801220D4",
+        "gRestartFlag": "0x801220C4",
+        "gSceneryCount": "0x801220C8",
+        "gActiveSceneryCount": "0x801220CA",
+        "gTunnelMode": "0x801220CE",
+        "gSceneryMasterAnimCount": "0x801220C6",
+        "gTrackOffset": "0x801220C0",
+        "mSceneryResetByte": "0x801220D0",
+        "gSceneryMasterAnims": "0x801413A0",
+        "gSceneryAnims": "0x80141370",
+        "mSceneryKindModels": "0x80119D4C",
+        "ssSceneryId": "0x80122040",
+        "SysSceneryUpdate": "0x8002D22C",
+        "EGSDisplayQueueInterrupt": "0x800137C8"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). RegisterScenery: SYPHON.MAP name by position (between RELOC_OBJ_SCEN and InitScenery). Compiler gcc-2.7.2-psx. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iShadowGetColor",
       "source_path": "src/recovered/shadow_get_color.c",
       "source_project": "sf3_reconstruction",
