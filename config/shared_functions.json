@@ -26683,6 +26683,22 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_i_get_target_cursor_position.c (SF2 integrator agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "InterfaceStartCountdown",
+      "address": "0x8005E1E4",
+      "size": 184,
+      "source_path": "src/recovered/interface_start_countdown.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gInterface": "0x8011746C",
+        "iInterfaceCountdownSetup": "0x8005E17C"
+      },
+      "target_sha256": "cbc13663685a0f75d4c434aa68eda6f0df6f8bc3b2b9e412f5b3314ee14219f0",
+      "sf2_prototype_address": "0x8005A5AC",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled for SF3 from retail bytes. Name from the SF2 prototype SYPHON.MAP; callee iInterfaceCountdownSetup name is a GUESS. Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "InterfaceCountdownAbort",
       "address": "0x8005E29C",
       "size": 164,
@@ -32829,6 +32845,21 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_interface_place_quad.c (SF2 main-a); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "InterfaceSetDoneCallback",
+      "address": "0x800592A4",
+      "size": 168,
+      "source_path": "src/recovered/interface_set_done_callback.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gInterface": "0x8011746C"
+      },
+      "target_sha256": "a6660013dd25cc9754d51454c4c9b89e4fbec3390ece85e65149740c227a37da",
+      "sf2_prototype_address": "0x80055810",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled for SF3 from retail bytes. Name from the SF2 prototype SYPHON.MAP; field names are guesses. Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iUseUpdateStringData",
       "source_path": "src/recovered/use_update_string_data.c",
       "source_project": "sf2",
@@ -34893,6 +34924,23 @@
       "sf2_prototype_address": "0x800463C0",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_object_glass_force_shatter.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "ObjectBlinkingLightUpdateForShow",
+      "address": "0x80048B84",
+      "size": 156,
+      "source_path": "src/recovered/object_blinking_light_update_for_show.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "ObjectSetLightState": "0x80048684",
+        "gPlayerInfo": "0x8012D79C",
+        "DamageDestroyImmediately": "0x8008E19C"
+      },
+      "target_sha256": "933e841d63aa6e2ab859b47b47c30ac50762a21c920c19903a060dccc592d7c2",
+      "sf2_prototype_address": "0x80046854",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled for SF3 from retail bytes. Name from the SF2 prototype SYPHON.MAP; callee ObjectSetLightState named by position (GUESS). Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
       "name": "ObjectBeaconUpdate",
@@ -38026,6 +38074,23 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_object_get_song.c (SF2 agent source), adapted to SF3: SF3 clears *song to -1 first; name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "ObjectPlaySong",
+      "address": "0x80045F1C",
+      "size": 188,
+      "source_path": "src/recovered/object_play_song.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "ObjectGetSong": "0x80045E48",
+        "SysPlaySong": "0x8008FA58",
+        "SysSoundPlayPeriodicSong": "0x800912FC"
+      },
+      "target_sha256": "a41782828161556e781499edb72abd1761317f5d2341937616bf3ce95f457c56",
+      "sf2_prototype_address": "0x80043B5C",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled for SF3 from retail bytes. Name from the SF2 prototype SYPHON.MAP; parameter names are guesses. Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "ObjectStopSong",
       "address": "0x80045FD8",
       "size": 120,
@@ -39845,6 +39910,21 @@
       "sf3_demo_pal_s_address": "0x8002EE90",
       "sf3_demo_pal_s_sha256": "963912b81cd68da8591f02276c289684beca50e27b9c01c3cb74219373c8fa45",
       "source_provenance": "Adapted from SF1 natural C and its pinned exact retail ledger. Both SF2 prototype map and complete native body identify this routine. One corresponding complete body occurs in each of the five SF3 main executables. The adapted C compiles exact at SF2 January, SF2 retail, and all five SF3 addresses with the pinned gcc-2.7.2-psx. The observed camera display pointer and halfword flag at offset 6 are partial structure views; the original full types are unknown."
+    },
+    {
+      "name": "CameraResetFrameInfo",
+      "address": "0x8002FAB8",
+      "size": 156,
+      "source_path": "src/recovered/camera_reset_frame_info.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iCameraUpdateFrameInfo": "0x800307FC"
+      },
+      "target_sha256": "89041bc6a49390464894a43ee0a7467cfc7521cd8626377c722d927d387e9590",
+      "sf2_prototype_address": "0x8002ECE4",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled for SF3 from retail bytes. Name from the SF2 prototype SYPHON.MAP; field names are guesses. Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
       "name": "CameraGetMoveValue",
