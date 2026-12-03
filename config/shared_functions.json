@@ -52,6 +52,48 @@
   },
   "functions": [
     {
+      "name": "UseLockedStringMsg",
+      "source_path": "src/recovered/use_locked_string_msg.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800AD258",
+      "size": 380,
+      "target_sha256": "8ddaa82a3bec6f6473ee17a7c16e852024ddf5f8636886c3c82c6c1745bbe98d",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--absolute-externs=gMultiPlayerFlag,gameObjectsInfo_far"
+      ],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "gMultiPlayerFlag": "0x80122374",
+        "gameObjectsInfo_far": "0x80121BFC",
+        "iUseCheckLockedStringTable": "0x800AD1C8",
+        "TextIsStringShowing": "0x800A9E44",
+        "TextComputeChecksum": "0x800AA56C",
+        "TextChangeStringDuration": "0x800AA4F4",
+        "InterfaceMessage": "0x80063870"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). UseLockedStringMsg: SYPHON.MAP name by position (between iUseCheckLockedStringTable and iUseCheckUseStringTable) with the same SF2 references. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ScriptSave",
+      "source_path": "src/recovered/script_save.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B6D00",
+      "size": 348,
+      "target_sha256": "46795a221a704a32fe53604d2da2ab89132e44b0ded953498a1b245a6a81e277",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "ssScriptCount": "0x80122774",
+        "ssScriptArray": "0x80140830",
+        "FindScriptEntry": "0x800B6BDC"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). ScriptSave: SYPHON.MAP name by position (between ScriptFlush and ScriptRestore) with the same SF2 references; SF3 drops SF2's EGSDebugAssert. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "SwapStart",
       "source_path": "src/recovered/swap_start.c",
       "source_project": "sf3_reconstruction",
