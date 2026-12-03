@@ -52,6 +52,82 @@
   },
   "functions": [
     {
+      "name": "UseActionStringMsg",
+      "source_path": "src/recovered/use_action_string_msg.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800ADA80",
+      "size": 176,
+      "target_sha256": "8360bc1c87cb9134b60644797237ceaa5cf9044b3e50107b1b6b9f92150becc7",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gMultiPlayerFlag"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gPlayerInfo": "0x8012D79C",
+        "gMultiPlayerFlag": "0x80122374",
+        "iUseCheckActionStringTable": "0x800AD9A8",
+        "InterfaceMessage": "0x80063870"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). UseActionStringMsg: SYPHON.MAP name (SF2 counterpart by position, size 176 and references: iUseCheckActionStringTable, gPlayerInfo, gMultiPlayerFlag, InterfaceMessage). Shows the use-action string on the HUD of the player whose gobj id matches. The ?: player index is folded by gcc into per-branch byte offsets (index -1 becomes 0x1FFFFA6C, the gcc 2.x bit-size wrap), exactly as in retail. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ssGobjForceSorting",
+      "source_path": "src/recovered/ss_gobj_force_sorting.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B28A8",
+      "size": 180,
+      "target_sha256": "8802ec5a6140ae0801e3f68745e4a7090521064414cd6092a733ff6868e4c1d5",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gGobjArray"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gGobjArray": "0x80121C00"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). ssGobjForceSorting: SYPHON.MAP name (SF2 counterpart by position, size 180 and references gGobjArray). Sets/clears the forced-sorting flag (bit 24) of a gobj model and its 7-bit depth bias (bits 25-31). The goto layout reproduces retail's linear compare chain with the case bodies in reverse order. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "StringInteractObjectsRemaining",
+      "source_path": "src/recovered/string_interact_objects_remaining.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800AC884",
+      "size": 264,
+      "target_sha256": "245d7c10284e319d660710aa6f2966b8ce04efe273f649ba003534244df8650e",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "sprintf": "0x800F3170",
+        "mStringSubObjectiveInfo": "0x8013C318",
+        "TextIsStringShowing": "0x800A9E44",
+        "TextRemoveString": "0x800A9D58",
+        "InterfaceMessage": "0x80063870"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). StringInteractObjectsRemaining: SYPHON.MAP name (SF2 counterpart by position, size 264 and references sprintf, mStringSubObjectiveInfo, TextIsStringShowing, TextRemoveString, InterfaceMessage). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "LOSProcessHits",
+      "source_path": "src/recovered/los_process_hits.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8009D69C",
+      "size": 252,
+      "target_sha256": "a9d3024a064eb75558b36580f581b7cdbe3c652878e028204a6748e7edd69365",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "losHitCount": "0x8012268C",
+        "losSortedCount": "0x80122698",
+        "losMaxDistance": "0x801226BC",
+        "losHitsSorted": "0x80139380",
+        "LOSSortHits": "0x8009D244",
+        "LOSVerifyHits": "0x8009D47C"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). LOSProcessHits: name is a GUESS (SF3-only routine between LOSVerifyHits and AnimFaceCalculateUnitNormal; no SF2 counterpart). Callees 0x8009D244 LOSSortHits and 0x8009D47C LOSVerifyHits are guessed by SF2 map order; globals losHitCount 0x8012268C and losMaxDistance 0x801226BC are guessed names. Copies the nearest sorted hit into the LOS request. The block-scope alias of losHitsSorted keeps gcc from reusing the pointer loaded for the test, as retail reloads it. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iSoundPlayPeriodicSongCB",
       "source_path": "src/recovered/sound_periodic_song.c",
       "source_project": "sf3_reconstruction",
