@@ -45776,6 +45776,27 @@
       "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a) - same source, SF3 header. Second player-info pointer at gPlayerInfo+1428 in SF3 (+1372 in SF2). Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
+      "name": "TargetViewConeCheck",
+      "address": "0x800501DC",
+      "size": 696,
+      "source_path": "src/recovered/target_view_cone_check.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027D88",
+        "gGobjArray": "0x80121C00",
+        "ratan2": "0x800F2FC0",
+        "gPlayerInfo": "0x8012D79C",
+        "gPlayer2Info": "0x8012DD30",
+        "gWeaponPickupAmmo": "0x80132B7C",
+        "EGSGeometryINT_VectorGetAngleFromXZPlane": "0x800280DC"
+      },
+      "target_sha256": "3f58e9f067b4c30fe384556e002bbf95f82cfe37ffdd6050af763a84cf6abbd3",
+      "sf2_prototype_address": "0x8004CF34",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail. Name from SF2 SYPHON.MAP by position (same 696-byte routine between iTargetGobjGetRandomNearbyPoint and iJoystickRelTimerCB). Yaw store via a non-struct lvalue and struct-typed eye/target reads (gcc 2.7.2 alias rule), __builtin_abs for the yaw difference."
+    },
+    {
       "name": "iJoystickRelTimerCB",
       "address": "0x80050494",
       "size": 80,
