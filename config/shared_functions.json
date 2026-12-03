@@ -52,6 +52,49 @@
   },
   "functions": [
     {
+      "name": "StringContactMeiXingMsg",
+      "source_path": "src/recovered/string_contact_mei_xing_msg.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800ACA10",
+      "size": 184,
+      "target_sha256": "aa164eb775f34be48006218b1af324d54a8d1d160a5fdfd5217d69b8b47ef039",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gButtonStrings": "0x80116E84",
+        "gJoyMap": "0x80116E3C",
+        "mContactLianXingMsg": "0x8013C038",
+        "gStringTable": "0x8013C338",
+        "sprintf": "0x800F3170",
+        "InterfaceMessage": "0x80063870",
+        "LevelRemoveContactMeiXingMsgForAddingObjectiveMsg": "0x8002F1A4",
+        "gContactLianXingMsgH": "0x80122010",
+        "SysExeTickQueueTimer": "0x8002D0A8",
+        "TextStringMakeNoise": "0x800A9F7C"
+      },
+      "source_provenance": "Decompiled for SF3 (SF2 counterpart unmatched; started from SF2 main-b WIP). Name and global names from the SF2 SYPHON.MAP counterpart (same size and position). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "SwapCancel",
+      "source_path": "src/recovered/swap_cancel.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A6C34",
+      "size": 88,
+      "target_sha256": "ab0f130d7e56753c0589e57920624a8b7f52d043e68ba195d1aa1a856b2ae707",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gInterface": "0x8011746C",
+        "gSystemState": "0x80121B88",
+        "TextRemoveWindowNow": "0x800A8984",
+        "SysStatePop": "0x8002C728"
+      },
+      "source_provenance": "Decompiled for SF3 (SF2 counterpart unmatched). Name and global names from the SF2 SYPHON.MAP counterpart (same size and position after iStopCD). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "EGSLensFlareRemoveLightSourceFromCamera",
       "source_path": "src/recovered/lens_flare_remove_light_source.c",
       "source_project": "sf3_reconstruction",
