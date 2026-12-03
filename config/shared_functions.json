@@ -40337,6 +40337,154 @@
       "target_sha256": "d6c0503fb8e68ea8471cfa63015a97a78ee2439ceb649a66138b47727ad261a9",
       "source_project": "sf3",
       "source_provenance": "Authored for SF3 from the retail bytes (main-a draft); name from the SF2 disc4 SYPHON.MAP (differs from CameraUpdate only by case; its report unit carries the address)."
+    },
+    {
+      "name": "EGSDisplayGetSectorLightArray",
+      "address": "0x80010418",
+      "size": 44,
+      "source_path": "src/asm/egs_display_get_sector_light_array.s",
+      "linker_symbols": {},
+      "target_sha256": "1b7e650078c5a0fdfd6b27f54170d5687fb3a0de35385c59ab6de9f5a0fa49c2",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "compares through t0 loaded with li -1 before the branch, keeps unfilled branch delay slots and two separate jr returns; gcc would test a0 against -1 with addiu/bne on v-registers and share one return. Counted in the source: 0 trapping add/addi/sub (gcc 2.7.2 emits addu/addiu/subu for C int code), 0 explicit $at uses, 0 GTE cop2 transfers/raw cop2 command words.",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP."
+    },
+    {
+      "name": "EGSMathFIXMul",
+      "address": "0x80010654",
+      "size": 68,
+      "source_path": "src/asm/egs_math_fix_mul.s",
+      "linker_symbols": {},
+      "target_sha256": "e3e08755e0d607774e70f3b91d05fb5970999f033185da0a62ccce722239d5ca",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "a 64-bit 20.12 fixed-point multiply that reads HI/LO directly, negates the 64-bit product by hand (nor/negu with carry) and uses the trapping 'neg' (sub); gcc 2.7.2 does not produce 64-bit products from int code. Counted in the source: 1 trapping add/addi/sub (gcc 2.7.2 emits addu/addiu/subu for C int code), 0 explicit $at uses, 0 GTE cop2 transfers/raw cop2 command words.",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP."
+    },
+    {
+      "name": "EGSFastCalculateZ",
+      "address": "0x80010810",
+      "size": 60,
+      "source_path": "src/asm/egs_fast_calculate_z.s",
+      "linker_symbols": {},
+      "target_sha256": "5a1178a901c0acb7df54f99459aa2475216263871eb4a8a9e1d7607e39fbba38",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "a GTE routine that packs VXY0 by hand, waits with explicit nops for the GTE pipeline, issues RTPS as a raw cop2 word and works only in t-registers with no stack frame; gcc 2.7.2 cannot emit cop2 code. Counted in the source: 1 trapping add/addi/sub (gcc 2.7.2 emits addu/addiu/subu for C int code), 1 explicit $at uses, 4 GTE cop2 transfers/raw cop2 command words.",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP."
+    },
+    {
+      "name": "EGSFrameUpdateHierarchyDown",
+      "address": "0x80010F30",
+      "size": 340,
+      "source_path": "src/asm/egs_frame_update_hierarchy_down.s",
+      "linker_symbols": {
+        "EGSCompMatrixLV": "0x80010C44"
+      },
+      "target_sha256": "96457934bb285dfd918b4b8b95efe3d20740d215fe4686abe5f38d1e51eea329",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "trapping addi for the stack adjust, saves and restores its own argument registers a0-a2 (and s5, which it never uses) so callers can rely on a0-a2 surviving the recursive calls, copies registers with addiu rd, rs, 0 as well as addu, keeps unfilled delay slots and a far \"return 43\" stub after the epilogue; none of that is gcc 2.7.2 output. Counted in the source: 2 trapping add/addi/sub (gcc 2.7.2 emits addu/addiu/subu for C int code), 0 explicit $at uses, 0 GTE cop2 transfers/raw cop2 command words.",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP."
+    },
+    {
+      "name": "EGSDisplayTMDOnScreen",
+      "address": "0x80018CB0",
+      "size": 120,
+      "source_path": "src/asm/egs_display_tmd_on_screen.s",
+      "linker_symbols": {},
+      "target_sha256": "12ba1bd3a06a37d0025dd7fe30e6df3c1ee39846903c5f0ee23699058482c5aa",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "GTE code with explicit pipeline nops, RTPS as a raw cop2 word, only t-registers, no stack frame and the trapping add/sub forms (add/sub instead of addu/subu) that gcc 2.7.2 never emits for int code. NOTE: EGSDisplayTMDOnScreen (0x80018CB0) and EGSDisplayOnScreen (0x8001ADC4) are byte-identical copies. Counted in the source: 5 trapping add/addi/sub (gcc 2.7.2 emits addu/addiu/subu for C int code), 1 explicit $at uses, 5 GTE cop2 transfers/raw cop2 command words.",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP."
+    },
+    {
+      "name": "EGSDisplayOnScreen",
+      "address": "0x8001ADC4",
+      "size": 120,
+      "source_path": "src/asm/egs_display_on_screen.s",
+      "linker_symbols": {},
+      "target_sha256": "12ba1bd3a06a37d0025dd7fe30e6df3c1ee39846903c5f0ee23699058482c5aa",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "GTE code with explicit pipeline nops, RTPS as a raw cop2 word, only t-registers, no stack frame and the trapping add/sub forms (add/sub instead of addu/subu) that gcc 2.7.2 never emits for int code. NOTE: EGSDisplayTMDOnScreen (0x80018CB0) and EGSDisplayOnScreen (0x8001ADC4) are byte-identical copies. Counted in the source: 5 trapping add/addi/sub (gcc 2.7.2 emits addu/addiu/subu for C int code), 1 explicit $at uses, 5 GTE cop2 transfers/raw cop2 command words.",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP."
+    },
+    {
+      "name": "EGSDisplayGetSectorBox",
+      "address": "0x8001C0B0",
+      "size": 316,
+      "source_path": "src/asm/egs_display_get_sector_box.s",
+      "linker_symbols": {},
+      "target_sha256": "80def8508913b03b995c5179379dbd982144be3b90354f84c5188896f185368c",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "saves every s-register plus fp although it uses only s1-s6, compares with the trapping sub and an explicit $at constant, leaves all branch delay slots empty and walks the list with a pre-incremented byte offset; none of that is gcc 2.7.2 output. Counted in the source: 2 trapping add/addi/sub (gcc 2.7.2 emits addu/addiu/subu for C int code), 2 explicit $at uses, 0 GTE cop2 transfers/raw cop2 command words.",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP."
+    },
+    {
+      "name": "iegsLoadGTEMatrix",
+      "address": "0x8001DC20",
+      "size": 72,
+      "source_path": "src/asm/iegs_load_gte_matrix.s",
+      "linker_symbols": {},
+      "target_sha256": "f2a4dcb1f85cdd8d32975b70bef8b3806afc288dbd528edd9ba7fe56ce7b506d",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "takes its argument in t5 ($13), which is not an ABI argument register, loads the GTE rotation and translation control registers with ctc2 and has no prologue; gcc 2.7.2 cannot emit cop2 code. Counted in the source: 0 trapping add/addi/sub (gcc 2.7.2 emits addu/addiu/subu for C int code), 1 explicit $at uses, 8 GTE cop2 transfers/raw cop2 command words.",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name is a guess (no prototype-map symbol)."
+    },
+    {
+      "name": "iegsAddColorSaturate",
+      "address": "0x8001DC68",
+      "size": 156,
+      "source_path": "src/asm/iegs_add_color_saturate.s",
+      "linker_symbols": {},
+      "target_sha256": "8906e45eb434d5086b78502f4b10280b8e2eee751527e7878cc40bec7be54b18",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "arguments and result in t4/t5 ($12/$13) and HI, uses $at freely, parks a value in the GTE data register MAC1 as scratch, no prologue; nothing a C compiler would produce. Counted in the source: 1 trapping add/addi/sub (gcc 2.7.2 emits addu/addiu/subu for C int code), 16 explicit $at uses, 2 GTE cop2 transfers/raw cop2 command words.",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name is a guess (no prototype-map symbol)."
+    },
+    {
+      "name": "EGSDisplaySortDamage",
+      "address": "0x80020E6C",
+      "size": 304,
+      "source_path": "src/asm/egs_display_sort_damage.s",
+      "linker_symbols": {
+        "GsOUT_PACKET_P": "0x80142EDC"
+      },
+      "target_sha256": "217a12f5b1ea23bb2196e7cd594927f72596aebb0c1c9b86a58651f4c36ad674",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "a leaf GTE routine (lwc2/swc2, raw RTPT/NCLIP/RTPS cop2 words with explicit pipeline nops), trapping add/addi, $at compares and an open-coded OT insertion; gcc 2.7.2 cannot emit cop2 code. Counted in the source: 4 trapping add/addi/sub (gcc 2.7.2 emits addu/addiu/subu for C int code), 8 explicit $at uses, 19 GTE cop2 transfers/raw cop2 command words.",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP."
+    },
+    {
+      "name": "iegsGetFaceUVs",
+      "address": "0x8001F920",
+      "size": 156,
+      "source_path": "src/asm/iegs_get_face_uvs.s",
+      "linker_symbols": {},
+      "target_sha256": "832f8fb4a70dcd54297fb682479fbb3f1ca8c0f5fa20334662f1b12e52c71002",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "input in v1 and output in t4-t7 (not the C ABI), no prologue, the trapping add, a load placed in a branch delay path and 10-bit index fields unpacked with shift/mask pairs. Counted in the source: 4 trapping add/addi/sub (gcc 2.7.2 emits addu/addiu/subu for C int code), 0 explicit $at uses, 0 GTE cop2 transfers/raw cop2 command words.",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name is a guess (no prototype-map symbol)."
+    },
+    {
+      "name": "iegsCheckScreenSplit",
+      "address": "0x8001FAFC",
+      "size": 148,
+      "source_path": "src/asm/iegs_check_screen_split.s",
+      "linker_symbols": {},
+      "target_sha256": "c9b4ae1421b389bd784f901a17091b2fcf92119c9b16ad21a71c484fb1f8ac64",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "reads the GTE screen-coordinate FIFO directly with mfc2, takes inputs in t3/t7/s6 and returns its result in t6 (not the C ABI), no prologue, branch-delay tricks and a j back into its own body. Counted in the source: 0 trapping add/addi/sub (gcc 2.7.2 emits addu/addiu/subu for C int code), 2 explicit $at uses, 3 GTE cop2 transfers/raw cop2 command words.",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name is a guess (no prototype-map symbol)."
     }
   ]
 }

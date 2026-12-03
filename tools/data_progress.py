@@ -148,9 +148,27 @@ def main_code_total(start, end):
     return total
 
 
+def main_asm_routines():
+    """Address -> size of every MAIN routine matched as hand-written assembly (src/asm/*.s)."""
+    global _MAIN_ASM
+    if _MAIN_ASM is None:
+        rows = json.loads((ROOT / "config/shared_functions.json").read_text(
+            encoding="utf-8"))["functions"]
+        _MAIN_ASM = {int(row["address"], 16): row["size"] for row in rows
+                     if row["source_path"].endswith(".s")}
+    return _MAIN_ASM
+
+
+_MAIN_ASM = None
+
+
 def main_code_categories(address):
     start, end = sdk_range()
-    return ["main_code", "sdk_library"] if start <= address < end else ["main_code"]
+    categories = ["main_code", "sdk_library"] if start <= address < end else ["main_code"]
+    # Hand-written assembly is also shown on its own, apart from C-matched code.
+    if address in main_asm_routines():
+        categories.append("main_asm")
+    return categories
 
 
 def extra_data_units():
@@ -165,7 +183,9 @@ def category_definitions():
             {"id": "main_idata", "name": "Main initialized data (.data)"},
             {"id": "main_sdata", "name": "Main small data (.sdata)"},
             {"id": "sdk_library", "name": "Sony SDK library code (PsyQ, 989snd)"},
-            {"id": "level_script", "name": "Level scripts (FOG .SS bytecode)"}]
+            {"id": "level_script", "name": "Level scripts (FOG .SS bytecode)"}] + (
+                [{"id": "main_asm", "name": "Main code matched as hand-written assembly"}]
+                if main_asm_routines() else [])
 
 
 def main_unit_keys():

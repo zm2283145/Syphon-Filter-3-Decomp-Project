@@ -264,6 +264,10 @@ def category_totals(overlay, main_total, main_matched, main_data=(), sdk=(0, 0))
     totals = {row["id"]: [0, 0, 0, 0] for row in category_definitions()}
     totals["main_code"] = [main_total, main_matched, 0, 0]
     totals["sdk_library"] = [sdk[0], sdk[1], 0, 0]
+    if "main_asm" in totals:
+        # Every listed assembly routine is a verified exact MAIN placement.
+        asm_bytes = sum(data_progress.main_asm_routines().values())
+        totals["main_asm"] = [asm_bytes, asm_bytes, 0, 0]
     rows = [(item, overlay_categories(item)) for item in overlay]
     rows += [(item, item["categories"]) for item in main_data]
     for item, categories in rows:
