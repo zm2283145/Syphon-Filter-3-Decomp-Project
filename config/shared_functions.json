@@ -52,6 +52,44 @@
   },
   "functions": [
     {
+      "name": "SaveClearData",
+      "source_path": "src/recovered/save_clear_data.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B0E64",
+      "size": 104,
+      "target_sha256": "f34bc8c3ef2494d99078c5a5d3139ef68d968ef72ac1af9cbf22596f19d1a06c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "mSolData": "0x8013C5DC",
+        "mPlayerData": "0x8013E0AC",
+        "mLevelData": "0x8013E15C",
+        "sf3_save_word_2728": "0x80122728",
+        "sf3_save_word_2020": "0x80122020",
+        "EGSMiscMemset": "0x800266A8"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). SF3-only routine (no SF2 prototype counterpart between SaveIsPlayerVirginal and iShadowGetColor). Name is a GUESS: clears mSolData (6864), mPlayerData (176), mLevelData (8624) with EGSMiscMemset plus two gp save words (sf3_save_word_2728 / sf3_save_word_2020, guessed names). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iShadowBuildAndAddPolys",
+      "source_path": "src/recovered/shadow_build_and_add_polys.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B1114",
+      "size": 392,
+      "target_sha256": "883068b35e1887fe9e4d6c784417749d246672f152e9d1371c8a7950736e0165",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayBuildPoly4FT": "0x80012B88",
+        "GobjDisplaySortDepth": "0x800B107C",
+        "EGSDisplayAddPoly": "0x80012960"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iShadowBuildAndAddPolys: SYPHON.MAP name by position and shape (SF2 counterpart 396 B: same four-vertex z test, EGSDisplayBuildPoly4FT with a stacked texture record and mode 2, flag 0x02 at poly+19, sort depth at poly+8, EGSDisplayAddPoly). SF3 adds the gobj argument for GobjDisplaySortDepth and stores the camera at poly+52. Texture record field names are guesses. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "PickupObjectIsNotMaxed",
       "source_path": "src/recovered/pickup_object_is_not_maxed.c",
       "source_project": "sf3_reconstruction",
