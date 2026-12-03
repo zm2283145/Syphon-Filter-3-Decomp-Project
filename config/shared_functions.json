@@ -6831,6 +6831,21 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_npcshoot.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "getPointActionLink",
+      "address": "0x8007E7FC",
+      "size": 96,
+      "source_path": "src/recovered/get_point_action_link.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "npcFindPathPointLink": "0x8007C664"
+      },
+      "target_sha256": "d96785013f4d72010ffd61ff25c52a7bbe617f16eaea520f67e1f9fb4c932fe4",
+      "sf2_prototype_address": "0x800788DC",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP."
+    },
+    {
       "name": "NPCDamagedByPC",
       "source_path": "src/recovered/npc_damaged_by_pc.c",
       "source_project": "sf3_reconstruction",
@@ -32301,6 +32316,22 @@
       "sf3_demo_pal_s_address": null
     },
     {
+      "name": "EGSDisplayAddChar",
+      "address": "0x80012834",
+      "size": 104,
+      "source_path": "src/recovered/egs_display_add_char.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSListIsValidMember": "0x800263E8",
+        "EGSListAdd": "0x80026460"
+      },
+      "target_sha256": "4ab9238fb9cdc7b34c4cda08fb48ac9e19125c9c7634a3658e55072653cf5f0f",
+      "sf2_prototype_address": "0x80012734",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP."
+    },
+    {
       "name": "EGSDisplayFogOn",
       "source_path": "src/recovered/fog_on.c",
       "source_project": "sf1",
@@ -34291,6 +34322,18 @@
       "sf3_october_address": "0x80026464",
       "sf3_demo_ntsc_address": "0x80026528",
       "sf3_demo_pal_s_address": "0x80025DC8"
+    },
+    {
+      "name": "EGSListIsValidMember",
+      "address": "0x800263E8",
+      "size": 120,
+      "source_path": "src/recovered/egs_list_is_valid_member.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "target_sha256": "04ce16e0819b689b825b85d28c4018dffbae618bdd1ab89abc2433b3e046c9f0",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; SF3-only routine between EGSListFind and EGSListAdd (no SF2 prototype counterpart): name is a GUESS."
     },
     {
       "name": "GameCameraCurrentModeGetDefaultDistance",
