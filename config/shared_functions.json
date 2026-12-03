@@ -52,6 +52,152 @@
   },
   "functions": [
     {
+      "name": "DamageGasCloud",
+      "source_path": "src/recovered/damage_gas_cloud.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8008F114",
+      "size": 460,
+      "target_sha256": "ad8f461f8241282c462e8c74d3c558646227aa63328c5099fff1b41eb5981276",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gMultiPlayerFlag"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "DamageRadius": "0x8008E3E4",
+        "gasCloudSoundID": "0x80121EC8",
+        "gMultiPlayerFlag": "0x80122374",
+        "SysPlaySong": "0x8008FA58",
+        "NPCSoundGobj": "0x8007B00C",
+        "ParticleExplosion": "0x80072914",
+        "ParticleFire": "0x80072BDC",
+        "iDamageGasCloudCB": "0x8008EFC4",
+        "mGasDamageInfo": "0x80138854",
+        "SysExeTickQueueTimer": "0x8002D0A8"
+      },
+      "rdata_address": "0x8010D684",
+      "rdata_sha256": "babe6c808271fe64a7dfbbbace8ad2af8d06bc89875c721edee6af2831802c4a",
+      "source_provenance": "Ported to SF3 from the matched SF2 source (claude/sf2-main-b, SF2 0x8008C8E8); symbols relocated to SF3 addresses. DamageGasCloud: SYPHON.MAP name (ported from SF2). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iDamagePacketFree",
+      "source_path": "src/recovered/i_damage_packet_free.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8008A198",
+      "size": 56,
+      "target_sha256": "134357bd43a3644dfe6155f850948f3364bac89d5f31a4bba3664b1aae677c48",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8"
+      ],
+      "linker_symbols": {
+        "damagePacketList": "0x80138654",
+        "damagePacketListStart": "0x8012263D",
+        "_gp": "0x80121938"
+      },
+      "source_provenance": "Ported to SF3 from the matched SF2 source (claude/sf2-main-a, SF2 0x80087B08); symbols relocated to SF3 addresses. iDamagePacketFree: SYPHON.MAP name (ported from SF2). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "CobjInit",
+      "source_path": "src/recovered/cobj_init.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80099E84",
+      "size": 460,
+      "target_sha256": "4c38b3dc720d69bb1f51e75681e0dbdc697fe627f717d7272cf42130d2a3c696",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gTerrSector,gTerrSectorCount"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "mCobjInfoAllocation": "0x80138A84",
+        "mCobjInfoUnusedList": "0x80121F00",
+        "iCobjInfoAdd": "0x80099A94",
+        "gCobjDummySector_RotBox": "0x80139B6C",
+        "gCobjDummySector_Gobj": "0x80139C04",
+        "tempAnimFace": "0x80139C98",
+        "tempAnimFaceVertices": "0x80139BE4",
+        "losAnimFace": "0x80139C70",
+        "gTerrSectorCount": "0x801223B0",
+        "gTerrSector": "0x801223D0"
+      },
+      "source_provenance": "Ported to SF3 from the matched SF2 source (claude/sf2-main-b, SF2 0x8009766C); symbols relocated to SF3 addresses. CobjInit: SYPHON.MAP name (ported from SF2). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iFaceListCalculateHumanBox",
+      "source_path": "src/recovered/face_list_calculate_human_box.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8009D8E0",
+      "size": 440,
+      "target_sha256": "c59968a92958dd25e8fad87ca99c01c2641b28b4f456b87bb90a89c49b233fb9",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "EGSFrameGetPosition": "0x800257A8",
+        "iFaceListHumanBoxBones": "0x80121F08"
+      },
+      "source_provenance": "Ported to SF3 from the matched SF2 source (claude/sf2-main-b, SF2 0x8009AFC8); symbols relocated to SF3 addresses. iFaceListCalculateHumanBox: SYPHON.MAP name (ported from SF2). Compiler gcc-2.7.2-cdk. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iTextGetButton",
+      "source_path": "src/recovered/text_get_button.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800AB858",
+      "size": 464,
+      "target_sha256": "bc20dafbde814b2489e47c2a7e1a5bd4bd9dc123b3ff8d427d5d831ca5dbef44",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "mButtonCoords": "0x8010DA60",
+        "mPercentCoords": "0x80121FCC",
+        "mButtonDCoords": "0x80121FF4",
+        "mButtonUCoords": "0x80121FF8",
+        "mButtonRLCoords": "0x80121FFC"
+      },
+      "rdata_address": "0x8010DE40",
+      "rdata_sha256": "a1e5f42a01c0389c86ed91de63d8b1f4a0504f9bcedca380366422d35e498501",
+      "source_provenance": "Ported to SF3 from the matched SF2 source (claude/sf2-main-b, SF2 0x800A8C24); symbols relocated to SF3 addresses. iTextGetButton: SYPHON.MAP name (ported from SF2). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "CollisionGobjAddFakeFace",
+      "source_path": "src/recovered/collision_gobj_add_fake_face.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800BBE90",
+      "size": 452,
+      "target_sha256": "0ecae8e0b426644aa8a64a61741ed1b5cf793d513f15b0f3aa5bb6a454f229eb",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "source_provenance": "Ported to SF3 from the matched SF2 source (claude/sf2-main-b, SF2 0x800B8F24); symbols relocated to SF3 addresses. CollisionGobjAddFakeFace: SYPHON.MAP name (ported from SF2). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "snd_AutoVerbHandler",
+      "source_path": "src/recovered/snd_auto_verb_handler.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800FFA8C",
+      "size": 232,
+      "target_sha256": "be3093d9205dd17b897303e8bd0bf5441b5382d930ef0575b5603ab1577a806c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--absolute-externs=gReverbDepthL,gReverbDepthR"
+      ],
+      "linker_symbols": {
+        "gReverbDepthL": "0x801221A8",
+        "gReverbDepthR": "0x801221AA",
+        "snd_SetReverbDepth": "0x80102F58"
+      },
+      "source_provenance": "Ported to SF3 from the matched SF2 source (claude/sf2-main-b, SF2 0x800FCCF8); symbols relocated to SF3 addresses. snd_AutoVerbHandler: SYPHON.MAP name (ported from SF2). Compiler gcc-2.8.1-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "SysSoundStartSystem",
       "source_path": "src/recovered/sound_start_system.c",
       "source_project": "sf3_reconstruction",
