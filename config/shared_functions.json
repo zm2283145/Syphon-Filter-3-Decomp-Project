@@ -27431,6 +27431,67 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_i_sys_start_movie.c (SF2 main-a agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "SysMovieInit",
+      "address": "0x8002CD94",
+      "size": 316,
+      "source_path": "src/recovered/sys_movie_init.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8"
+      ],
+      "linker_symbols": {
+        "gLanguage": "0x80122358",
+        "gMovieFileNames": "0x80121F44",
+        "EGSFileOpen": "0x80026A9C",
+        "CdPosToInt": "0x800FB13C",
+        "EGSFileReadHogDirectory": "0x80027BE8",
+        "gMovieCount": "0x80121B94",
+        "gMovieEndSector": "0x8012AC04",
+        "gMovieStartSector": "0x8012AB98",
+        "EGSFileClose": "0x80026E94",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "f3e874d921f16a137b3337a7042e01c85c158fed4fda1bedb3677550319cc58a",
+      "sf2_prototype_address": "0x8002BF14",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP (positional between iSysStartMovie and SysPlayMovie); language and file-table names are guesses."
+    },
+    {
+      "name": "SysPlayMovie",
+      "address": "0x8002CED0",
+      "size": 324,
+      "source_path": "src/recovered/sys_play_movie.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gMovieCount": "0x80121B94",
+        "SysMovieInit": "0x8002CD94",
+        "gTextCamera": "0x80122720",
+        "EGSDisplayTextOverMovies": "0x80017D1C",
+        "gPlayerInfo": "0x8012D79C",
+        "PlayerCleanupBeforeNastiness": "0x8003B320",
+        "StreamLock": "0x800A6934",
+        "SysSoundIsXAPlaying": "0x80090028",
+        "SysStopXA": "0x800907A4",
+        "PauseTerrainStream": "0x800A745C",
+        "UnpauseTerrainStream": "0x800A74BC",
+        "gMovieInfo": "0x8012AB70",
+        "gSystemState": "0x80121B88",
+        "gMovieStallToken": "0x80121BE8",
+        "iSysStartMovie": "0x8002CC50",
+        "SysStall": "0x8002C22C",
+        "SysStopMovie": "0x8002C930",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "0e832ede6daffaece7cc6d1dc5d9862bc208b4506b8f06d94aeb7aeced3ee6d6",
+      "sf2_prototype_address": "0x8002C09C",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP; the stall token name is a guess."
+    },
+    {
       "name": "SysScriptPlayMovie",
       "address": "0x8002D014",
       "size": 76,
