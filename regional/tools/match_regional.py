@@ -99,12 +99,15 @@ def us_groups():
 # ---------------------------------------------------------------- compile/link
 def compile_object(manifest, group):
     stem = stem_of(group["source_path"])
+    defines = group.get("defines", {})
+    if defines:
+        stem += "_" + sha(json.dumps(defines, sort_keys=True).encode())[:10]
     folder = BUILD / "obj" / stem
     folder.mkdir(parents=True, exist_ok=True)
     pp, asm, obj = (folder / f"module.{suffix}" for suffix in ("i", "s", "o"))
     stamp = folder / "stamp.txt"
     key = hashlib.sha256(json.dumps([group["source_path"], group["compiler"], group["assembler_flags"],
-                                     group["extra_flags"],
+                                     group["extra_flags"], sorted(defines.items()),
                                      manifest["compiler_flags"], manifest["assembler_version"],
                                      input_digest(group["source_path"])]).encode()).hexdigest()
     if stamp.exists() and obj.exists() and asm.exists() and stamp.read_text() == key:
@@ -113,6 +116,7 @@ def compile_object(manifest, group):
     def rel(path):
         return path.relative_to(ROOT).as_posix()
     run_checked(["cpp", "-P", "-DSF_PS1_MATCHING", "-nostdinc", "-Itools/ps1_compat",
+                 *[f"-D{k}={v}" for k, v in sorted(defines.items())],
                  "-Iinclude", group["source_path"], "-o", rel(pp)])
     run_checked([f"local/toolchain/{group['compiler']}/cc1", *manifest["compiler_flags"],
                  *group["extra_flags"], rel(pp), "-o", rel(asm)])

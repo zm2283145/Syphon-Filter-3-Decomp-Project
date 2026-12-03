@@ -71,12 +71,43 @@ def groups():
                            extra_flags=row.get("compiler_extra_flags", []),
                            linker_symbols=row.get("linker_symbols", {}),
                            us_address=address, us_offset=row["file_offset"], size=row["size"]))
+    # Region-specific overlay C: a US manifest row rebuilt from a regional source with
+    # per-version preprocessor values (regional/overlay_sources.json).
+    path = mr.REGIONAL / "overlay_sources.json"
+    variants = json.loads(path.read_text())["functions"] if path.exists() else []
+    us_rows = {}
+    for name in MANIFESTS:
+        manifest = json.loads((ROOT / "config" / f"{name}.json").read_text())
+        for row in manifest["functions"]:
+            us_rows[(name, row["target_file"], row["name"])] = (manifest, row)
+    for entry in variants:
+        if not entry["source_path"].startswith("regional/src/"):
+            raise ValueError("Region-specific C lives under regional/src/")
+        manifest, row = us_rows[(entry["manifest"], entry["file"], entry["name"])]
+        for variant in entry["variants"]:
+            result.append(dict(manifest=entry["manifest"], manifest_data=manifest, target_file=entry["file"],
+                               source_path=entry["source_path"], defines=variant["defines"],
+                               versions=variant["versions"],
+                               items=[dict(name=row["name"], address=row["address"], size=row["size"])],
+                               compiler=row.get("compiler", manifest["compiler"]),
+                               assembler_flags=row.get("assembler_flags", []),
+                               extra_flags=row.get("compiler_extra_flags", []),
+                               linker_symbols=row.get("linker_symbols", {}),
+                               us_address=int(row["address"], 16),
+                               us_offset=int(row["target_file_offset"], 16), size=row["size"]))
     return result
 
 
+def gkey(g):
+    return (g["manifest"], g["target_file"], g["source_path"],
+            json.dumps(g.get("defines", {}), sort_keys=True))
+
+
 def folder(kind, version, group):
-    return BUILD / kind / version / Path(group["target_file"]).stem / (
-        group["manifest"] + "_" + mr.stem_of(group["source_path"]))
+    name = group["manifest"] + "_" + mr.stem_of(group["source_path"])
+    if group.get("defines"):
+        name += "_" + mr.sha(json.dumps(group["defines"], sort_keys=True).encode())[:10]
+    return BUILD / kind / version / Path(group["target_file"]).stem / name
 
 
 def pseudo(data, load):
@@ -105,13 +136,15 @@ def discover(analysis, selected):
         rows, missing = [], []
         by_file = defaultdict(list)
         for g in gs:
+            if "versions" in g and version["version"] not in g["versions"]:
+                continue
             by_file[g["target_file"]].append(g)
         for target_file, fgroups in sorted(by_file.items()):
             us = (analysis / "retail/extracted" / target_file).read_bytes()
             region = (analysis / version["build"] / "extracted" / target_file).read_bytes()
             located = []
             for g in fgroups:
-                key = (g["manifest"], g["target_file"], g["source_path"])
+                key = gkey(g)
                 if key not in compiled:
                     obj, asm = mr.compile_object(g["manifest_data"], g)
                     relocs, obj_text = mr.relocations(obj)
@@ -122,7 +155,7 @@ def discover(analysis, selected):
                         us_code = None
                     compiled[key] = (obj, asm, relocs, obj_text, us_code)
                 obj, asm, relocs, obj_text, us_code = compiled[key]
-                if us_code != us[g["us_offset"]:g["us_offset"] + g["size"]]:
+                if us_code is None or ("defines" not in g and us_code != us[g["us_offset"]:g["us_offset"] + g["size"]]):
                     missing.append(dict(file=target_file, names=[i["name"] for i in g["items"]],
                                         reason="us_rebuild_differs_in_regional_tool"))
                     continue
@@ -141,7 +174,7 @@ def discover(analysis, selected):
             bases = set()
             for g, cands in located:
                 if len(cands) == 1:
-                    obj, asm, relocs, obj_text, us_code = compiled[(g["manifest"], g["target_file"], g["source_path"])]
+                    obj, asm, relocs, obj_text, us_code = compiled[gkey(g)]
                     for b in local_bases(relocs, obj_text, region, cands[0]):
                         bases.add((b | 0x80000000) - cands[0])
             us_base = fgroups[0]["us_address"] - fgroups[0]["us_offset"]
@@ -150,7 +183,7 @@ def discover(analysis, selected):
             base = bases.pop() if len(bases) == 1 else us_base
             base_evidence = "local J/JAL sites" if base != us_base or len(bases) == 0 and False else "local J/JAL sites or US base (no local absolute jumps)"
             for g, cands in located:
-                obj, asm, relocs, obj_text, us_code = compiled[(g["manifest"], g["target_file"], g["source_path"])]
+                obj, asm, relocs, obj_text, us_code = compiled[gkey(g)]
                 names = [i["name"] for i in g["items"]]
                 if len(cands) != 1:
                     missing.append(dict(file=target_file, names=names,
@@ -189,6 +222,9 @@ def discover(analysis, selected):
                                      size=item["size"], target_sha256=mr.sha(piece)))
                     o += item["size"]
                 rows[first]["group_linker_symbols"] = dict(sorted(symbols.items()))
+                if g.get("defines"):
+                    rows[first]["defines"] = g["defines"]
+                    rows[first]["regional_variant"] = True
         rows.sort(key=lambda r: (r["file"], int(r["file_offset"], 16)))
         out = dict(version=version["version"], manifests=MANIFESTS,
                    verified_functions=len(rows), verified_bytes=sum(r["size"] for r in rows),
@@ -201,7 +237,7 @@ def discover(analysis, selected):
 
 def verify(selected):
     config = mr.load_versions()
-    index = {(g["manifest"], g["target_file"], g["source_path"]): g for g in groups()}
+    index = {gkey(g): g for g in groups()}
     compiled = {}
     for version in config["versions"]:
         if selected and version["version"] not in selected:
@@ -212,7 +248,15 @@ def verify(selected):
         ledger = json.loads(path.read_text())
         grouped = defaultdict(list)
         for row in ledger["functions"]:
-            grouped[(row["manifest"], row["file"], row["source_path"])].append(row)
+            grouped[None].append(row)
+        regrouped = defaultdict(list)
+        current = None
+        for row in grouped.pop(None, []):
+            if "group_linker_symbols" in row:
+                current = (row["manifest"], row["file"], row["source_path"],
+                           json.dumps(row.get("defines", {}), sort_keys=True))
+            regrouped[current].append(row)
+        grouped = regrouped
         results = []
         for key, rows in grouped.items():
             g = index.get(key)

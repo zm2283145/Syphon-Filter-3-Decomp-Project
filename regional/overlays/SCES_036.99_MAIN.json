@@ -10,8 +10,8 @@
   "overlay_title2_peers",
   "overlay_title_peers"
  ],
- "verified_functions": 239,
- "verified_bytes": 27012,
+ "verified_functions": 253,
+ "verified_bytes": 29620,
  "functions": [
   {
    "file": "BIN/INIT.OVL",
@@ -837,6 +837,51 @@
   },
   {
    "file": "BIN/MENU.OVL",
+   "name": "MenuFunction_030C8",
+   "source_path": "regional/src/menu/menu_peer_30c8.c",
+   "manifest": "overlay_menu_pending",
+   "us_file_offset": "0x346C",
+   "file_offset": "0x346C",
+   "link_address": "0x80149AA4",
+   "size": 80,
+   "target_sha256": "daeef1b4f32af827dc999afb5d76c9c3a637b328233e9a560ecead4bba14a0e6",
+   "group_linker_symbols": {
+    "MenuCallee_30C8": "0x801482EC",
+    "menuHeap_30C8": "0x80117388"
+   },
+   "defines": {
+    "SF3_PAL_MENU_DELTA_A": "0x28C",
+    "SF3_PAL_MENU_DELTA_B": "0x45C",
+    "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+   },
+   "regional_variant": true
+  },
+  {
+   "file": "BIN/MENU.OVL",
+   "name": "iLeaveWeapon",
+   "source_path": "regional/src/menu/menu_i_leave_weapon.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x3798",
+   "file_offset": "0x3798",
+   "link_address": "0x80149DD0",
+   "size": 156,
+   "target_sha256": "ffb7cf111cc28aa5bef4d0746cc2cf19af915443a1c909f955756e71430d5114",
+   "group_linker_symbols": {
+    "MenuCallee_80012918": "0x80012930",
+    "MenuCallee_800A6BA0": "0x800A6B30",
+    "MenuGlobal_80117688": "0x80117388",
+    "MenuGlobal_80122720": "0x80122408",
+    "MenuGlobal_8014F6C4": "0x8014F3F4"
+   },
+   "defines": {
+    "SF3_PAL_MENU_DELTA_A": "0x28C",
+    "SF3_PAL_MENU_DELTA_B": "0x45C",
+    "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+   },
+   "regional_variant": true
+  },
+  {
+   "file": "BIN/MENU.OVL",
    "name": "PlayerClearNoFallFlag",
    "source_path": "src/recovered/menu_player_clear_no_fall_flag.c",
    "manifest": "overlay_ovlb",
@@ -926,6 +971,56 @@
     "menuExtension": "0x801469EC",
     "menuNames": "0x80132858"
    }
+  },
+  {
+   "file": "BIN/MENU.OVL",
+   "name": "MenuFunction_05500",
+   "source_path": "regional/src/menu/menu_menu_function_05500.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x56CC",
+   "file_offset": "0x56CC",
+   "link_address": "0x8014BD04",
+   "size": 152,
+   "target_sha256": "b67ee4c1a22e26167c1fefe97e692cc8c4ccd7f18c339e7744c8bb531423ab01",
+   "group_linker_symbols": {
+    "MenuCallee_80026460": "0x8002651C",
+    "MenuCallee_80149520": "0x80149208",
+    "menuBase_80117688": "0x80117388",
+    "menuFlags_8014F6C4": "0x8014F3F4",
+    "menuPool_80122720": "0x80122408"
+   },
+   "defines": {
+    "SF3_PAL_MENU_DELTA_A": "0x28C",
+    "SF3_PAL_MENU_DELTA_B": "0x45C",
+    "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+   },
+   "regional_variant": true
+  },
+  {
+   "file": "BIN/MENU.OVL",
+   "name": "iInitializeOption",
+   "source_path": "regional/src/menu/menu_i_initialize_option.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x6798",
+   "file_offset": "0x6798",
+   "link_address": "0x8014CDD0",
+   "size": 180,
+   "target_sha256": "621b7e1f13244a214619a1a70fdc975bb2ed5552fbf74cfe6175fad24494a9ec",
+   "group_linker_symbols": {
+    "MenuCallee_8008F4A0": "0x8008F430",
+    "MenuCallee_8008F4F4": "0x8008F484",
+    "MenuCallee_80148210": "0x80147EF8",
+    "MenuCallee_8014833C": "0x80148024",
+    "MenuGlobal_80117688": "0x80117388",
+    "MenuGlobal_8014F6C4": "0x8014F3F4",
+    "MenuGlobal_8014F830": "0x8014F560"
+   },
+   "defines": {
+    "SF3_PAL_MENU_DELTA_A": "0x28C",
+    "SF3_PAL_MENU_DELTA_B": "0x45C",
+    "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+   },
+   "regional_variant": true
   },
   {
    "file": "BIN/MENU.OVL",
@@ -1610,6 +1705,63 @@
   },
   {
    "file": "BIN/MENU2.OVL",
+   "name": "MenuFunction_02130",
+   "source_path": "regional/src/menu/menu2_function_02130.c",
+   "manifest": "overlay_ovla_menu2",
+   "us_file_offset": "0x2130",
+   "file_offset": "0x2130",
+   "link_address": "0x80148768",
+   "size": 224,
+   "target_sha256": "c575d6c5465993370277066d208dd9b84707d323f59ec6fecdf3bbbaa4fac1b3",
+   "group_linker_symbols": {
+    "EGSDisplayDeleteSprite": "0x80012930",
+    "MenuCallee_8006606C": "0x80066154",
+    "MenuCallee_80148180": "0x80147E68",
+    "MenuCallee_80148904": "0x801485EC",
+    "MenuCallee_80148A20": "0x80148708",
+    "MenuCallee_8014E74C": "0x8014E434",
+    "gTextCamera": "0x80122408",
+    "menuBase_80117688": "0x80117388",
+    "menuIndex_8014F47C": "0x8014F164",
+    "menuState_8012D79C": "0x8012D484",
+    "menuTable_8014F8F8": "0x8014F5E0"
+   },
+   "defines": {
+    "SF3_PAL_MENU_DELTA_A": "0x28C",
+    "SF3_PAL_MENU_DELTA_B": "0x45C",
+    "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+   },
+   "regional_variant": true
+  },
+  {
+   "file": "BIN/MENU2.OVL",
+   "name": "MenuFunction_02210",
+   "source_path": "regional/src/menu/menu2_function_02210.c",
+   "manifest": "overlay_ovla_menu2",
+   "us_file_offset": "0x2210",
+   "file_offset": "0x2210",
+   "link_address": "0x80148848",
+   "size": 200,
+   "target_sha256": "a0c3df97c565485c0c8c68f62362f90ee050d0146ffb4c0adde40d56ff4b4ca0",
+   "group_linker_symbols": {
+    "MenuCallee_800A6998": "0x800A6928",
+    "MenuCallee_801477CC": "0x801474B4",
+    "MenuCallee_8014807C": "0x80147D64",
+    "MenuCallee_80148904": "0x801485EC",
+    "MenuCallee_80148A20": "0x80148708",
+    "MenuFunction_02130": "0x80148768",
+    "menuBase_80117688": "0x80117388",
+    "menuSelection_8014F1E8": "0x8014EED0"
+   },
+   "defines": {
+    "SF3_PAL_MENU_DELTA_A": "0x28C",
+    "SF3_PAL_MENU_DELTA_B": "0x45C",
+    "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+   },
+   "regional_variant": true
+  },
+  {
+   "file": "BIN/MENU2.OVL",
    "name": "Menu_iExecuteQuery",
    "source_path": "src/recovered/menu_execute_query.c",
    "manifest": "overlay_menu2_peers",
@@ -1661,6 +1813,51 @@
     "menuSelection_8014F1E8": "0x8014EED0",
     "menuSprites_8014F45C": "0x8014F144"
    }
+  },
+  {
+   "file": "BIN/MENU2.OVL",
+   "name": "MenuFunction_030C8",
+   "source_path": "regional/src/menu/menu_peer_30c8.c",
+   "manifest": "overlay_menu2_peers",
+   "us_file_offset": "0x33D4",
+   "file_offset": "0x33D4",
+   "link_address": "0x80149A0C",
+   "size": 80,
+   "target_sha256": "ecbeef17edb6649d7406fdea15a8db09dba54323a0fa32a52abc6a2e8a444cc8",
+   "group_linker_symbols": {
+    "MenuCallee_30C8": "0x8014828C",
+    "menuHeap_30C8": "0x80117388"
+   },
+   "defines": {
+    "SF3_PAL_MENU_DELTA_A": "0x28C",
+    "SF3_PAL_MENU_DELTA_B": "0x45C",
+    "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+   },
+   "regional_variant": true
+  },
+  {
+   "file": "BIN/MENU2.OVL",
+   "name": "iLeaveWeapon",
+   "source_path": "regional/src/menu/menu2_leave_weapon.c",
+   "manifest": "overlay_ovla_menu2",
+   "us_file_offset": "0x3700",
+   "file_offset": "0x3700",
+   "link_address": "0x80149D38",
+   "size": 156,
+   "target_sha256": "1e6a755a12844eabbde919cc5cfa1f0bb9424ff2b6c49c3443dbbd48bb9b6e89",
+   "group_linker_symbols": {
+    "MenuCallee_8001285C": "0x80012930",
+    "MenuCallee_800A40C0": "0x800A6B30",
+    "MenuGlobal_80114920": "0x80117388",
+    "MenuGlobal_8011F9C4": "0x80122408",
+    "MenuGlobal_8014AC44": "0x8014EED4"
+   },
+   "defines": {
+    "SF3_PAL_MENU_DELTA_A": "0x28C",
+    "SF3_PAL_MENU_DELTA_B": "0x45C",
+    "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+   },
+   "regional_variant": true
   },
   {
    "file": "BIN/MENU2.OVL",
@@ -1751,6 +1948,33 @@
   },
   {
    "file": "BIN/MENU2.OVL",
+   "name": "MenuFunction_03C40",
+   "source_path": "regional/src/menu/menu2_function_03c40.c",
+   "manifest": "overlay_ovla_menu2",
+   "us_file_offset": "0x3C40",
+   "file_offset": "0x3C40",
+   "link_address": "0x8014A278",
+   "size": 212,
+   "target_sha256": "cf40e77f8eb083591ad3db5c617f118959c2033053ac707e57ff742cb8f4148e",
+   "group_linker_symbols": {
+    "MenuCallee_800681E0": "0x800682C8",
+    "MenuCallee_8008FFC4": "0x8008FF54",
+    "MenuCallee_80090028": "0x8008FFB8",
+    "MenuCallee_800907A4": "0x80090734",
+    "SysPlaySong": "0x8008F9E8",
+    "menuBase_80117688": "0x80117388",
+    "menuState_8012D79C": "0x8012D484",
+    "menuTime_801223B8": "0x801220A0"
+   },
+   "defines": {
+    "SF3_PAL_MENU_DELTA_A": "0x28C",
+    "SF3_PAL_MENU_DELTA_B": "0x45C",
+    "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+   },
+   "regional_variant": true
+  },
+  {
+   "file": "BIN/MENU2.OVL",
    "name": "MenuFunction_03A6C",
    "source_path": "src/recovered/menu_peer_3a6c.c",
    "manifest": "overlay_menu2_peers",
@@ -1783,6 +2007,32 @@
     "MenuCallee_80090408": "0x80090398",
     "MenuCallee_800908E4": "0x80090874"
    }
+  },
+  {
+   "file": "BIN/MENU2.OVL",
+   "name": "MenuFunction_03DBC",
+   "source_path": "regional/src/menu/menu2_function_03dbc.c",
+   "manifest": "overlay_ovla_menu2",
+   "us_file_offset": "0x3DBC",
+   "file_offset": "0x3DBC",
+   "link_address": "0x8014A3F4",
+   "size": 208,
+   "target_sha256": "a638380060c706a8a8c5405ce44a53ab94870031a23b64b04773b86b3ad72f18",
+   "group_linker_symbols": {
+    "MenuCallee_8008F4AC": "0x8008F43C",
+    "MenuCallee_8008F4F4": "0x8008F484",
+    "MenuCallee_80090028": "0x8008FFB8",
+    "MenuCallee_80148520": "0x80148208",
+    "MenuCallee_8014A6AC": "0x8014A394",
+    "menuBase_80117688": "0x80117388",
+    "menuSelection_8014F1E8": "0x8014EED0"
+   },
+   "defines": {
+    "SF3_PAL_MENU_DELTA_A": "0x28C",
+    "SF3_PAL_MENU_DELTA_B": "0x45C",
+    "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+   },
+   "regional_variant": true
   },
   {
    "file": "BIN/MENU2.OVL",
@@ -1888,6 +2138,55 @@
   },
   {
    "file": "BIN/MENU2.OVL",
+   "name": "MenuFunction_05500",
+   "source_path": "regional/src/menu/menu2_function_05500.c",
+   "manifest": "overlay_ovla_menu2",
+   "us_file_offset": "0x5320",
+   "file_offset": "0x5320",
+   "link_address": "0x8014B958",
+   "size": 152,
+   "target_sha256": "5d314a01e5c08b8ea6980edb63ee490429b822ddc3ccdb3905bb212fb96ecb4d",
+   "group_linker_symbols": {
+    "MenuCallee_80025C3C": "0x8002651C",
+    "MenuCallee_80144AFC": "0x80149170",
+    "menuBase_80114920": "0x80117388",
+    "menuFlags_8014AC44": "0x8014EED4",
+    "menuPool_8011F9C4": "0x80122408"
+   },
+   "defines": {
+    "SF3_PAL_MENU_DELTA_A": "0x28C",
+    "SF3_PAL_MENU_DELTA_B": "0x45C",
+    "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+   },
+   "regional_variant": true
+  },
+  {
+   "file": "BIN/MENU2.OVL",
+   "name": "MenuFunction_053B8",
+   "source_path": "regional/src/menu/menu2_function_053b8.c",
+   "manifest": "overlay_ovla_menu2",
+   "us_file_offset": "0x53B8",
+   "file_offset": "0x53B8",
+   "link_address": "0x8014B9F0",
+   "size": 280,
+   "target_sha256": "1ca00afcf91c6a6f7d325a27322cc93e114b06a5a6f92b27a7e34f0fff054b5c",
+   "group_linker_symbols": {
+    "MenuCallee_80025EAC": "0x80025F68",
+    "MenuCallee_80025F10": "0x80025FCC",
+    "MenuCallee_80025FE4": "0x800260A0",
+    "MenuCallee_800F4098": "0x800F3DB0",
+    "MenuCallee_8014BC70": "0x8014B958",
+    "menuBase_80117688": "0x80117388"
+   },
+   "defines": {
+    "SF3_PAL_MENU_DELTA_A": "0x28C",
+    "SF3_PAL_MENU_DELTA_B": "0x45C",
+    "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+   },
+   "regional_variant": true
+  },
+  {
+   "file": "BIN/MENU2.OVL",
    "name": "MenuFunction_06268",
    "source_path": "src/recovered/menu2_function_06268.c",
    "manifest": "overlay_ovla_menu2",
@@ -1922,6 +2221,32 @@
     "menuFlags_801223F4": "0x801220DC",
     "menuItem_8014F778": "0x8014F460"
    }
+  },
+  {
+   "file": "BIN/MENU2.OVL",
+   "name": "iInitializeOption",
+   "source_path": "regional/src/menu/menu2_initialize_option.c",
+   "manifest": "overlay_ovla_menu2",
+   "us_file_offset": "0x6388",
+   "file_offset": "0x6388",
+   "link_address": "0x8014C9C0",
+   "size": 180,
+   "target_sha256": "d1ac733c5ee11c536d4f636abd254d02e32d5cbfc405baf51de2572f4e579c83",
+   "group_linker_symbols": {
+    "MenuCallee_8008CC64": "0x8008F430",
+    "MenuCallee_8008CCB8": "0x8008F484",
+    "MenuCallee_801437B4": "0x80147E98",
+    "MenuCallee_801438E0": "0x80147FC4",
+    "MenuGlobal_80114920": "0x80117388",
+    "MenuGlobal_8014AC44": "0x8014EED4",
+    "MenuGlobal_8014ADA8": "0x8014F014"
+   },
+   "defines": {
+    "SF3_PAL_MENU_DELTA_A": "0x28C",
+    "SF3_PAL_MENU_DELTA_B": "0x45C",
+    "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+   },
+   "regional_variant": true
   },
   {
    "file": "BIN/MENU2.OVL",
@@ -2032,6 +2357,42 @@
     "MenuCallee_800F045C": "0x800F2E88",
     "MenuFormat_80142578": "0x80146A38"
    }
+  },
+  {
+   "file": "BIN/MENU2.OVL",
+   "name": "MenuUpdate",
+   "source_path": "regional/src/menu/menu2_update.c",
+   "manifest": "overlay_ovla_menu2",
+   "us_file_offset": "0x872C",
+   "file_offset": "0x872C",
+   "link_address": "0x8014ED64",
+   "size": 348,
+   "target_sha256": "1fa9b77a355d3e6c77edd3feafafebd3c4edab6670415c4817b5e7a83572852a",
+   "group_linker_symbols": {
+    "MenuCallee_8005DC60": "0x8005DD30",
+    "MenuCallee_80062D10": "0x80062DF8",
+    "MenuCallee_800AA6AC": "0x800AA568",
+    "MenuCallee_800C54EC": "0x800C5200",
+    "MenuCallee_8014D33C": "0x8014D024",
+    "MenuCallee_8014D66C": "0x8014D354",
+    "MenuCallee_8014E2D4": "0x8014DFBC",
+    "MenuCallee_8014E684": "0x8014E36C",
+    "MenuCallee_8014EC28": "0x8014E910",
+    "mCursorStep": "0x8014F430",
+    "menuBase_80117688": "0x80117388",
+    "menuEndTime_8014F46C": "0x8014F154",
+    "menuFlag_801219AC": "0x801216A8",
+    "menuNextUpdate_8014F468": "0x8014F150",
+    "menuTables_8014F484": "0x8014F16C",
+    "menuTime_801223B8": "0x801220A0",
+    "menuWord_8014F478": "0x8014F160"
+   },
+   "defines": {
+    "SF3_PAL_MENU_DELTA_A": "0x28C",
+    "SF3_PAL_MENU_DELTA_B": "0x45C",
+    "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+   },
+   "regional_variant": true
   },
   {
    "file": "BIN/MOVIE.OVL",

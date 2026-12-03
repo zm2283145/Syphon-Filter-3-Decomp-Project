@@ -38,6 +38,14 @@ must agree within a file, and the external symbols from relocation sites. Result
 entry 10 into the ignored `analysis/<build>/extracted/LEVEL/`. The `OBJ_*.BNR` modules have no
 published US C yet; `regional/disc_inventory.json` records their hashes.
 
+Region-specific overlay C is listed in `regional/overlay_sources.json`. Fourteen MENU/MENU2
+routines read fields of the large menu state block, and PAL moved those fields. Fields from
+0x3B00 on move by 0x28C in every PAL build. Fields from 0x6C74 on move by a language-dependent
+amount: 0x28C (E), 0x2FC (F, I), 0x45C (G) or 0x42C (S). MENU `iInitializeOption` also starts
+at option id -0x22 instead of -0x2A outside PAL-E. The copies under `regional/src/menu/` write
+these values as base + `SF3_PAL_MENU_DELTA_*` macros. The tool compiles one object per value set
+and verifies it exactly like the US overlay matches.
+
 ## Identical releases (aliases)
 
 | Release | Alias of | Evidence |
@@ -123,11 +131,11 @@ Generated from `regional/functions/*.json`. Counts are per version and overlap h
 
 | Version | Verified functions | Verified bytes | of main code | Region-specific C | US routines not reproduced |
 | --- | ---: | ---: | ---: | ---: | --- |
-| `SCES_036.97_MAIN` | 646 | 55,396 | 1,029,680 | 2 | `EGSDisplayAddMovie`, `EGSDisplayDeleteMovie` |
-| `SCES_036.98_MAIN` | 645 | 55,220 | 1,029,116 | 3 | `EGSDisplayAddMovie`, `EGSDisplayDeleteMovie`, `TextSetWindowMini`, `iTextGetWindowOffsets` |
-| `SCES_036.99_MAIN` | 645 | 55,220 | 1,028,704 | 3 | `EGSDisplayAddMovie`, `EGSDisplayDeleteMovie`, `TextSetWindowMini`, `iTextGetWindowOffsets` |
-| `SCES_037.00_MAIN` | 645 | 55,220 | 1,029,116 | 3 | `EGSDisplayAddMovie`, `EGSDisplayDeleteMovie`, `TextSetWindowMini`, `iTextGetWindowOffsets` |
-| `SCES_037.01_MAIN` | 645 | 55,220 | 1,029,116 | 3 | `EGSDisplayAddMovie`, `EGSDisplayDeleteMovie`, `TextSetWindowMini`, `iTextGetWindowOffsets` |
+| `SCES_036.97_MAIN` | 667 | 58,516 | 1,029,680 | 2 | `EGSDisplayAddMovie`, `EGSDisplayDeleteMovie` |
+| `SCES_036.98_MAIN` | 665 | 57,772 | 1,029,116 | 3 | `EGSDisplayAddMovie`, `EGSDisplayDeleteMovie`, `TextSetWindowMini`, `iTextGetWindowOffsets`, `iSubtitle` |
+| `SCES_036.99_MAIN` | 665 | 57,772 | 1,028,704 | 3 | `EGSDisplayAddMovie`, `EGSDisplayDeleteMovie`, `TextSetWindowMini`, `iTextGetWindowOffsets`, `iSubtitle` |
+| `SCES_037.00_MAIN` | 665 | 57,772 | 1,029,116 | 3 | `EGSDisplayAddMovie`, `EGSDisplayDeleteMovie`, `TextSetWindowMini`, `iTextGetWindowOffsets`, `iSubtitle` |
+| `SCES_037.01_MAIN` | 665 | 57,772 | 1,029,116 | 3 | `EGSDisplayAddMovie`, `EGSDisplayDeleteMovie`, `TextSetWindowMini`, `iTextGetWindowOffsets`, `iSubtitle` |
 
 Region-specific C (`regional/sources.json`):
 
@@ -140,9 +148,9 @@ routine of the same name is verified, the region-specific C replaces it for that
 
 | Version | Verified overlay functions | Verified overlay bytes | of overlay code | US overlay groups not reproduced |
 | --- | ---: | ---: | ---: | --- |
-| `SCES_036.97_MAIN` | 239 | 27,012 | 226,456 | MENU.OVL 4, MENU2.OVL 10 |
-| `SCES_036.98_MAIN` | 239 | 27,012 | 226,456 | MENU.OVL 4, MENU2.OVL 10 |
-| `SCES_036.99_MAIN` | 239 | 27,012 | 226,456 | MENU.OVL 4, MENU2.OVL 10 |
-| `SCES_037.00_MAIN` | 239 | 27,012 | 226,456 | MENU.OVL 4, MENU2.OVL 10 |
-| `SCES_037.01_MAIN` | 239 | 27,012 | 226,456 | MENU.OVL 4, MENU2.OVL 10 |
+| `SCES_036.97_MAIN` | 253 | 29,620 | 226,456 | MENU.OVL 4, MENU2.OVL 10 |
+| `SCES_036.98_MAIN` | 253 | 29,620 | 226,456 | MENU.OVL 4, MENU2.OVL 10 |
+| `SCES_036.99_MAIN` | 253 | 29,620 | 226,456 | MENU.OVL 4, MENU2.OVL 10 |
+| `SCES_037.00_MAIN` | 253 | 29,620 | 226,456 | MENU.OVL 4, MENU2.OVL 10 |
+| `SCES_037.01_MAIN` | 253 | 29,620 | 226,456 | MENU.OVL 4, MENU2.OVL 10 |
 
