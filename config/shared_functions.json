@@ -52,6 +52,20 @@
   },
   "functions": [
     {
+      "name": "iShadowIsInFrontOfCamera",
+      "source_path": "src/recovered/shadow_is_in_front_of_camera.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B1C34",
+      "size": 296,
+      "target_sha256": "0c0d7fde78ff4bc89d13a5d7bebdc9c8bf3a3377f61f9c2882e233411884e193",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "RotTrans": "0x80101C2C"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iShadowIsInFrontOfCamera: SYPHON.MAP name by position and role (SF2 counterpart between iShadowCalculateVertices and iShadowAdd: camera-position minus light-position dot light normal). SF3 rewrote it: first RotTrans of the light position (reject when behind, z <= 0), then the sign of (light - camera) . normal. The light record is gobj->12->344 (+374 normal, +392 position); the double stores of the negated Y components and the stored dot product come from the stacked vector locals. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "DamagePacketUpdate",
       "source_path": "src/recovered/damage_packet_update.c",
       "source_project": "sf3_reconstruction",
