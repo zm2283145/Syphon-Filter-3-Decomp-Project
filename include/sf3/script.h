@@ -104,18 +104,20 @@ typedef struct SfNpcAiFlagsView {
 /* gPlayerInfo is the SF2 prototype SYPHON.MAP name of the counterpart global. */
 extern SfAddress gPlayerInfo;
 
-/* Tagged bit-array test: the low two pointer bits select a byte bias.
- * Helper name is a guess. */
-static inline uint32_t iBitArrayTest(int32_t index, uint32_t bits)
+/* Tagged bit array: the low two pointer bits bias the bit index by tag*8.
+ * Helper name is a guess; retail code is consistent with an inline. */
+static inline uint32_t iBitArrayTest(int32_t index, uint32_t *bits)
 {
-    uint32_t tag = bits & 3;
+    int32_t word;
     uint32_t mask;
+    uint32_t tag = (uint32_t)bits & 3;
 
     if (tag) {
-        index += tag * 8;
-        bits &= ~3u;
+        index += tag << 3;
+        bits = (uint32_t *)((uint32_t)bits & ~3u);
     }
-    mask = 1u << (index & 0x1f);
-    return (((uint32_t *)(uintptr_t)bits)[index >> 5] & mask) != 0;
+    word = index >> 5;
+    mask = 1 << (index & 0x1f);
+    return (bits[word] & mask) != 0;
 }
 #endif

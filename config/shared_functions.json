@@ -52,6 +52,102 @@
   },
   "functions": [
     {
+      "name": "ssGabeIsRunning",
+      "source_path": "src/recovered/script_gabe_is_running.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B34A4",
+      "size": 88,
+      "target_sha256": "f548272923ed4c234b291413021d28312d73c842c7817cbc4cf6a427f1211418",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C"
+      },
+      "sf2_prototype_address": "0x800AB560",
+      "sf2_prototype_size": 88,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x800ab560); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ssGabeIsCrouching",
+      "source_path": "src/recovered/script_gabe_is_crouching.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B34FC",
+      "size": 88,
+      "target_sha256": "72b6ec565113139094c2a6cce64a91d2adb5aeab9decc474303c83d915814c2f",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C"
+      },
+      "sf2_prototype_address": "0x800AB5B8",
+      "sf2_prototype_size": 88,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x800ab5b8); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ssBoxIsInUse",
+      "source_path": "src/recovered/script_box_is_in_use.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B3344",
+      "size": 96,
+      "target_sha256": "39947d99884bb9edaf149afcdd943dedc11bfb8119333ac147bffded0ef29a96",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C"
+      },
+      "sf2_prototype_address": "0x800AB400",
+      "sf2_prototype_size": 96,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x800ab400); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ssBoxEnable",
+      "source_path": "src/recovered/script_box_enable.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B4FB0",
+      "size": 80,
+      "target_sha256": "d25f67597b2e3df868c1385aabc379fc7162a867f1bbf2092927b86dd92addf8",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gbfHotboxOn": "0x80121F80"
+      },
+      "sf2_prototype_address": "0x800ACE7C",
+      "sf2_prototype_size": 80,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x800ace7c); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ssBoxDisable",
+      "source_path": "src/recovered/script_box_disable.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B5000",
+      "size": 84,
+      "target_sha256": "15cb1c0c31405d2b98cc4ccc0c87141d6dce36e0ffa67e107287e7c000860e41",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gbfHotboxOn": "0x80121F80"
+      },
+      "sf2_prototype_address": "0x800ACECC",
+      "sf2_prototype_size": 84,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x800acecc); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iUseObjectReactivateMessage",
+      "source_path": "src/recovered/use_object_reactivate_message.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800ADF18",
+      "size": 136,
+      "target_sha256": "49d8a605aadbe8d62ae880c9aa3506b579a20ed9e02d57fd1c4f8cc19b8dc844",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SysPostMessage": "0x8002B608"
+      },
+      "sf2_prototype_address": "0x800A6168",
+      "sf2_prototype_size": 136,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x800a6168); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "ssSetSelectedItem",
       "source_path": "src/recovered/script_set_selected_item.c",
       "source_project": "sf3_reconstruction",
