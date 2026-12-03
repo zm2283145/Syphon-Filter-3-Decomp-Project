@@ -52,6 +52,38 @@
   },
   "functions": [
     {
+      "name": "ssMoviePlay",
+      "source_path": "src/recovered/script_movie_play.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B56F8",
+      "size": 32,
+      "target_sha256": "a8bbd82420f6f901ace0209520cfabbfc617e113ed5cc86a4c5b257f84f8c7d8",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SysScriptPlayMovie": "0x8002D014"
+      },
+      "sf2_prototype_address": "0x800AD69C",
+      "sf2_prototype_size": 32,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart at 0x800AD69C (same position in the SF2 ss* sequence and same callee/behaviour; SF3 code differs). Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ssOnScreenTimerSetParameterAndDeath",
+      "source_path": "src/recovered/script_onscreen_timer_param.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B57D0",
+      "size": 32,
+      "target_sha256": "17191b2d985fa5b4d577d259808a387c66687ff309ef256e01cff8664ea57a5d",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "LevelTimerSetParameterAndDeath": "0x8002E7C4"
+      },
+      "sf2_prototype_address": "0x800AD774",
+      "sf2_prototype_size": 32,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart at 0x800AD774 (same position in the SF2 ss* sequence and same callee/behaviour; SF3 code differs). Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "ssNpcSetBrightness",
       "source_path": "src/recovered/script_npc_brightness.c",
       "source_project": "sf3_reconstruction",
