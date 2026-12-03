@@ -52,6 +52,85 @@
   },
   "functions": [
     {
+      "name": "SwapStart",
+      "source_path": "src/recovered/swap_start.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A6E9C",
+      "size": 272,
+      "target_sha256": "be1698ec4207f45ff66ddf52f837c34de9a77162a3f5de99379826d6722d23c3",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=mSwapCurrentDisc"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "mSwapState": "0x801226F0",
+        "mSwapCurrentDisc": "0x80122358",
+        "sf3_stream_cd_result": "0x801226F8",
+        "CdSync": "0x800F8B18",
+        "CdControl": "0x800F8B80",
+        "SysStatePush": "0x8002C6EC"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). SwapStart: SYPHON.MAP name by position (between SwapExec and CheckStreamRequests); SF3 body checks the CD shell instead of opening SF2's text window. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "CollisionHumanSphere2Box",
+      "source_path": "src/recovered/collision_human_sphere_box.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8009F3A8",
+      "size": 268,
+      "target_sha256": "e30d16bc92c93b001376cfc087627c3291b6804716cf49748c46415210faa8f8",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "CollisionGetHumanSphereCenter": "0x8009F0E8",
+        "EGSFrameTransformPoint": "0x80025DC4",
+        "CollisionGetBox": "0x8009F120"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). CollisionHumanSphere2Box: SYPHON.MAP name by position (after CollisionHumanSphere2Cylinder) with the same SF2 callees. The in-box flag is written through a pointer by an inlined helper, which keeps it in a stack byte as in retail. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "DamageTerrain",
+      "source_path": "src/recovered/damage_terrain.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8008D86C",
+      "size": 320,
+      "target_sha256": "6ce81a5e2f11d389b5221899fdba8ebd5abeea5d00100a2d8d66b4d3b7d93e72",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--absolute-externs=gGobjArray,gameObjectsInfo_far"
+      ],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "gPlayerInfo": "0x8012D79C",
+        "gameObjectsInfo_far": "0x80121BFC",
+        "iDamageHandleCrossbowEffect": "0x8008BA80",
+        "iDamageTerrain": "0x8008D6E0"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). DamageTerrain: SYPHON.MAP name by position (between iDamageTerrain and DamageShowTerrainBulletHole) with the same SF2 references. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iDamageTerrain",
+      "source_path": "src/recovered/damage_terrain_internal.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8008D6E0",
+      "size": 396,
+      "target_sha256": "889c233b812c39313fd7c1fe732e97e7b544754143bfe73f72b1a11ec794d186",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iDamageTerrainType18": "0x8008EBFC",
+        "ParticleGrenadeLauncher": "0x80073798",
+        "ParticleTearGasLauncher": "0x8007374C",
+        "ParticleTracer": "0x800713D0",
+        "iDamagePacketAlloc": "0x8008A0E8",
+        "ParticleDamageDelay": "0x80070270",
+        "iDamageShowParticle": "0x8008A7C0"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iDamageTerrain: SYPHON.MAP name by position (after DamageDeathCAS) with the SF2 callees; 0x8008EBFC (new weapon-type-18 case) has the authored name iDamageTerrainType18. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "GabeSector",
       "source_path": "src/recovered/terrain_gabe_sector.c",
       "source_project": "sf3_reconstruction",
