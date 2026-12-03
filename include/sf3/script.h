@@ -39,7 +39,9 @@ typedef struct SfNpcAiFlagsView {
     unsigned int stopped : 1;
     unsigned int flags_00_18 : 5;
     unsigned int moving : 1;
-    unsigned int flags_00_24 : 8;
+    unsigned int flags_00_24 : 6;
+    unsigned int walking : 1;
+    unsigned int running : 1;
     unsigned int head_shot : 1;
     unsigned int flags_04_1 : 2;
     unsigned int cover_fire : 1;
