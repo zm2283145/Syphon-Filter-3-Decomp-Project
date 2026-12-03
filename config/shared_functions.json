@@ -24200,6 +24200,25 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_egsface_list_init.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "EGSFastInitFaceList",
+      "address": "0x80016E24",
+      "size": 44,
+      "source_path": "src/recovered/egs_fast_init_face_list.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gFaceCache": "0x801219D4",
+        "EGSFaceListInit": "0x80016DCC",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "341e7661fcfc0120e059c79385f1b362100dfcab153c7f7be0354313fb21de7e",
+      "sf2_prototype_address": "0x80016954",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail (SF1 egs_display_b.c shape adapted: SF3 takes the face list from a display-info argument); name from SF1/SF2 prototype maps."
+    },
+    {
       "name": "EGSDisplaySetFlashTime",
       "address": "0x80016E50",
       "size": 24,
@@ -30668,6 +30687,21 @@
       "sf2_prototype_address": "0x80055240",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_i_create_lines.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "InterfacePlaceQuad",
+      "address": "0x80058FEC",
+      "size": 236,
+      "source_path": "src/recovered/interface_place_quad.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayAddPoly": "0x80012960"
+      },
+      "target_sha256": "7a2c25d12d0b515d3b724853b56745b2e625420793e122d3c34b2fceae0c3138",
+      "sf2_prototype_address": "0x80055558",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_interface_place_quad.c (SF2 main-a); name from SF2 disc4 SYPHON.MAP."
     },
     {
       "name": "iUseUpdateStringData",
