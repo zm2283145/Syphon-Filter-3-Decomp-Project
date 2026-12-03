@@ -52,6 +52,22 @@
   },
   "functions": [
     {
+      "name": "npcTeleportToPoint",
+      "source_path": "src/recovered/npc_teleport_to_point.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80089C74",
+      "size": 160,
+      "target_sha256": "2ee2b7d3c61e4c3d2fbb56441fc44a951503a895de139ec44c12e1e98333a938",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "npcMovementGobjSetPathEndPoints": "0x80079B34"
+      },
+      "sf2_prototype_address": "0x800835B0",
+      "sf2_prototype_size": 168,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart at 0x800835B0 (same position in the SF2 ss* sequence and same callee/behaviour; SF3 code differs). Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iTextDeleteString",
       "source_path": "src/recovered/text_delete_string.c",
       "source_project": "sf3_reconstruction",
