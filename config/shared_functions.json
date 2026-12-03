@@ -52,6 +52,64 @@
   },
   "functions": [
     {
+      "name": "iDamageDestroyedGobjChecks",
+      "source_path": "src/recovered/damage_destroyed_gobj_checks.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8008B960",
+      "size": 288,
+      "target_sha256": "8ad7774c6b0a251e9acb9727e17628b7f6ce67a26e46e875e1be2a4203c01bae",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gameObjectsInfo_far": "0x80121BFC",
+        "gSneakFailObjID_far": "0x8012237C",
+        "SysPostMessage": "0x8002B608",
+        "mDamageDestroyedCallback": "0x80121EC4",
+        "LevelCheckObjectives": "0x8002EBC4",
+        "gPlayerInfo": "0x8012D79C",
+        "gMultiPlayerFlag_far": "0x80122374",
+        "LevelCheckParametersForDeath": "0x8002EF54"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iDamageDestroyedGobjChecks: name from the SF2 prototype SYPHON.MAP (neighbour after DamageShowFlakJacketMsg, same 288-byte size and references as SF2 0x80085258); posts the sneak-fail message, runs the destroyed callback, objective checks and death-parameter checks (whether a player caused it). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iDamageGasCloudCB",
+      "source_path": "src/recovered/damage_gas_cloud_cb.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8008EFC4",
+      "size": 336,
+      "target_sha256": "3fcd0de62cd269d9a139d9a411f9f49a9b39cbb63b6b6ac2c94fff33c0b6cc18",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "gMultiPlayerFlag_far": "0x80122374",
+        "npcGrenadeLandedCheck": "0x80122600",
+        "DamageRadius": "0x8008E3E4",
+        "rand": "0x800F6F60",
+        "SysExeTickQueueTimer": "0x8002D0A8"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iDamageGasCloudCB: name from the SF2 prototype SYPHON.MAP (same 336-byte size and references as SF2 0x800882E4); gas cloud tick: radius damage shrinking with time, re-queued with a random 2-4 tick timer, then clears the npcGrenadeLandedCheck bit for the owner. Player-2 record reached through a gPlayerInfo+0x594 alias. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "collideTransformBox",
+      "source_path": "src/recovered/collide_transform_box.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800914E4",
+      "size": 400,
+      "target_sha256": "6ab2da546e16eac4b2d1a47bd491f9ebbbd5e2ce50c7485358f88e0062e1650a",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMathFIXMul": "0x80010654",
+        "EGSGeometry_TransformPoint": "0x80029054"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). collideTransformBox: name from the SF2 prototype SYPHON.MAP (neighbour after EGSCollideGetUntransformedBox, same 400-byte size and references as SF2 0x8008A3A8); scales the transposed rotation axes by the box extents and transforms the box origin. Compiler gcc-2.7.2-cdk. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "ScriptRestore",
       "source_path": "src/recovered/script_restore.c",
       "source_project": "sf3_reconstruction",
