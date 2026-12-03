@@ -52,6 +52,29 @@
   },
   "functions": [
     {
+      "name": "SysStopSong",
+      "source_path": "src/recovered/sound_stop_song.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8008FCD8",
+      "size": 228,
+      "target_sha256": "cfaceb0fc1da11c23ffaa3774df946294a0e82a660586a70513966d40a9d20a1",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "mSndBankList": "0x80138878",
+        "mLoopSongUpdateList": "0x801388D0",
+        "mLoopSongUpdateCounter": "0x80121EE4",
+        "snd_StopSound": "0x800FC774",
+        "snd_IsSoundALooper": "0x800FC9F0"
+      },
+      "sf2_prototype_address": "0x80088E90",
+      "sf2_prototype_size": 228,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x80088e90); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "DamageDeathCAS",
       "source_path": "src/recovered/damage_death_cas.c",
       "source_project": "sf3_reconstruction",
