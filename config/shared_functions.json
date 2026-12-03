@@ -36196,6 +36196,36 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_egsdisplay_camera_malloc.c (SF2 main-a agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "EGSDisplayMalloc",
+      "address": "0x80015B88",
+      "size": 312,
+      "source_path": "src/recovered/egs_display_malloc.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gHMDVertTriplets": "0x80122234",
+        "gInitHeap": "0x801219B0",
+        "EGSMemMalloc": "0x80026274",
+        "gCameraID": "0x80121944",
+        "gSortInfo": "0x8001CD9C",
+        "HMDInitOT": "0x80019738",
+        "gCameraArray": "0x80123660",
+        "EGSDisplayCameraMalloc": "0x80015A2C",
+        "gPacketAreaSize": "0x801219A4",
+        "gPacketAreaSafeSize": "0x801219A8",
+        "sf3_packet_area_reserved": "0x801219AC",
+        "gOutPacket": "0x801221EC",
+        "gMaxPackets": "0x8012223C",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "9ff2797164609e275cea72efb91925bd8e7da86a535454b52ea3b277619c88c5",
+      "sf2_prototype_address": "0x80015690",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail. Name from the SF2 prototype SYPHON.MAP by position (EGSDisplayMalloc precedes EGSDisplayPacketAreaMalloc in both games); globals take the SF2 MAP names of the same slots (gSortInfo, gMaxPackets, gOutPacket, gHMDVertTriplets); HMDInitOT is the SF2 name of 0x80019738."
+    },
+    {
       "name": "EGSDisplayPacketAreaMalloc",
       "address": "0x80015CC0",
       "size": 144,
