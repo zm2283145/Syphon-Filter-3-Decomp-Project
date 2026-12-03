@@ -52,6 +52,21 @@
   },
   "functions": [
     {
+      "name": "iShadowAdd",
+      "source_path": "src/recovered/shadow_add.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B1DD0",
+      "size": 176,
+      "target_sha256": "3eef4c2340d958006375091a9cb686a1452cc922162620c62b0d4315b993faa4",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iShadowIsInFrontOfCamera": "0x800B1C34",
+        "GobjGetViewZ": "0x800B1D5C"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iShadowAdd: SYPHON.MAP name (SF2 iShadowAdd's front half: null gobj / info / light checks, the gobj model flag 0x08 test and iShadowIsInFrontOfCamera). SF3 split SF2's iShadowAdd: this part records the gobj and its GobjGetViewZ depth in the 60-byte shadow slot; the vertex/colour/poly stage moved to 0x800B1A64, which iShadowAddIfSlotAvailable calls separately. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iShadowIsInFrontOfCamera",
       "source_path": "src/recovered/shadow_is_in_front_of_camera.c",
       "source_project": "sf3_reconstruction",
