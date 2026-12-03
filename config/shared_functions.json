@@ -52,6 +52,184 @@
   },
   "functions": [
     {
+      "name": "HMDLOSLoop",
+      "source_path": "src/recovered/hmd_los_loop.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8009AC28",
+      "size": 516,
+      "target_sha256": "46f0db0111830b2325206d08a5ee4f7a56f59e8a46237673e22fd4705166b3a5",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gGobjArray,gameObjectsInfo"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "losMaxDistance": "0x801226BC",
+        "losBlocker": "0x80122680",
+        "losAnimFace": "0x80139C70",
+        "losLine": "0x80139CC0",
+        "gPlayerInfo": "0x8012D79C",
+        "gPlayer2Info": "0x8012DD30",
+        "gWeaponInfo": "0x80132B70",
+        "gGobjArray": "0x80121C00",
+        "gameObjectsInfo": "0x80121BFC",
+        "InitBxv2": "0x8009B074",
+        "LOSSetupGTE": "0x8009C750",
+        "LOSRotBoxV": "0x8009BF70"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). HMDLOSLoop: name from the SF2 prototype SYPHON.MAP (same position and size, 516 bytes). Tests the LOS line against every HMD box of a game object (InitBxv2/LOSSetupGTE/LOSRotBoxV); for the top box of the player/NPC it uses the weapon hit box from gWeaponInfo. Returns a bit mask of hit boxes and stores the hit point/normal in losBlocker. losAnimFace/losLine/losBlocker names as in the other LOS files; SfLosBox layout is a guess. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "LOSVerifyHits",
+      "source_path": "src/recovered/los_verify_hits.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8009D47C",
+      "size": 544,
+      "target_sha256": "bd843af466c30a12ff881ef80433d9c1bd7e9acf98d86fd954af2c37377ab526",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "losSortedCount": "0x80122698",
+        "losTestHit": "0x80122694",
+        "losBlocker": "0x80122680",
+        "losHitsSorted": "0x80139380",
+        "losMaterialLevel": "0x801226A8",
+        "losMaterialLimit": "0x80116D50",
+        "losMaterialStrength": "0x80116D78",
+        "losMaxDistance": "0x801226BC",
+        "losMaterialCheck": "0x80122684",
+        "losResultCount": "0x8012268C",
+        "losResultHits": "0x80139B50",
+        "losResultGobjs": "0x80139C44",
+        "gGobjArray": "0x80121C00"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). LOSVerifyHits: name from the SF2 prototype SYPHON.MAP by position (after LOSSortHits, called from LOSProcessHits); the SF3 body differs from SF2's (material penetration test added). Walks the sorted LOS hits, marks blocking/penetrable hits and collects up to 7 type-2 hits within losMaxDistance+20. Global names losTestHit/losBlocker/losSortedCount/losHitsSorted follow the SF2 MAP by layout; losMaterialCheck, losMaterialLevel, losMaterialLimit, losMaterialStrength, losResultCount, losResultHits, losResultGobjs are GUESSES. Material compare through int locals keeps the signed slt. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "TransformGobjFaceToWorld",
+      "source_path": "src/recovered/transform_gobj_face_to_world.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8009B4A0",
+      "size": 204,
+      "target_sha256": "1d9e24436ed477bc9e4a28c633def49ae09d836429cc506229b8c492aa641931",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "ApplyMatrixSV": "0x800FB1C8"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). TransformGobjFaceToWorld: SYPHON.MAP name (SF2 counterpart at the same position before GTELOSFinish, same 204-byte size, single call to ApplyMatrixSV). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iLOSSetupAnimFace",
+      "source_path": "src/recovered/los_setup_anim_face.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8009B56C",
+      "size": 204,
+      "target_sha256": "614380e1e264ab889b7cd92ec7ca246b564730a16ed2158e30ba839c887eed4b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iLOSSetupAnimFace: name is a GUESS (SF3 routine between TransformGobjFaceToWorld and GTELOSFinish; no SF2 counterpart of this size). Fills a 3- or 4-vertex animated face (count from the sign of the poly header word) with pointers into the vertex array using the poly's vertex indices. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "GTELOSFinish",
+      "source_path": "src/recovered/gte_los_finish.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8009B638",
+      "size": 364,
+      "target_sha256": "529a71726eeaeeda50ba3b684a62851eae7b9007136ad23ac1927c1af7073e29",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "losWindowCount": "0x8012267C",
+        "losHitCount": "0x80122678",
+        "losWindowList": "0x80139A10",
+        "losHitArray": "0x801393D0",
+        "losAnimFace": "0x80139C70",
+        "losGobjFace": "0x80139C98",
+        "losLine": "0x80139CC0",
+        "iLOSSetupAnimFace": "0x8009B56C",
+        "TransformGobjFaceToWorld": "0x8009B4A0",
+        "LOSGeometry_GetIntersectLine2AnimFacePlane": "0x8009CFC8",
+        "LOSProcessHits": "0x8009D69C"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). GTELOSFinish: name is a GUESS by position and role (SF2's GTELOSFinish at the same place is 672 bytes; SF3 split the face setup into iLOSSetupAnimFace). Intersects the LOS line with every candidate window face, records hits in losHitArray (max 20) and finishes with LOSProcessHits. Global names losWindowCount/losHitCount/losHitArray follow the SF2 MAP; losWindowList, losAnimFace, losGobjFace, losLine are guesses. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "LOSRotBoxV",
+      "address": "0x8009BF70",
+      "size": 1532,
+      "source_path": "src/asm/los_rot_box_v.s",
+      "linker_symbols": {
+        "gLOSFace": "0x8009BDF0"
+      },
+      "target_sha256": "d518635990063e798a07fcab641803f0ddad99dfd09a4cdcf81b4325a3d4c556",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "trapping add/addi/sub/neg x14; s0 saved at 68(sp) above the others; arguments parked in the scratchpad and in .text words; GTE RTPT/RTPS [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-b); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP (same position after gLOSFace, same 1532-byte size as SF2 0x80094980). Machine-converted from the retail disassembly (main-a dis2s.py) with a descriptive header; per-instruction commentary pending.",
+      "commentary_pending": true
+    },
+    {
+      "name": "gLOSFace",
+      "address": "0x8009BDF0",
+      "size": 384,
+      "source_path": "src/asm/los_face.s",
+      "linker_symbols": {
+        "LosTransformFaceToWorld": "0x8009C904",
+        "LOSGeometry_GetIntersectLine2AnimFacePlane": "0x8009CFC8"
+      },
+      "target_sha256": "d653ed07e52714e82452a11771e28ccc4990fc6d4575ceaf5d802d9210c90d89",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "28-byte frame (not 8-aligned); trapping sub/add x3; cop2 register shuffles; caller state read from s1 and the scratchpad [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-b); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP (the MAP symbol gLOSFace at the same position before gTestHit/gTestRay/LOSRotBoxV). Machine-converted from the retail disassembly (main-a dis2s.py) with a descriptive header; per-instruction commentary pending.",
+      "commentary_pending": true
+    },
+    {
+      "name": "LOSVectorNormal",
+      "address": "0x8009C56C",
+      "size": 304,
+      "source_path": "src/asm/los_vector_normal.s",
+      "linker_symbols": {},
+      "target_sha256": "50e49038d7d8a9246b0b6a0923e7a1c6fc917891c0ee17deb0d1ca5374b54209",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "trapping neg/sub/add/addi x10 at 0x8009C580..0x8009C640; at used as a data register (li at,-2; and); t-regs only; GTE SQR, GPF, LZCS/LZCR [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-b); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP (same position before LOSCalculateZ, same 304-byte size as SF2 0x80094F7C). Machine-converted from the retail disassembly (main-a dis2s.py) with a descriptive header; per-instruction commentary pending.",
+      "commentary_pending": true
+    },
+    {
+      "name": "LOSOnScreen",
+      "address": "0x8009C6D8",
+      "size": 120,
+      "source_path": "src/asm/los_on_screen.s",
+      "linker_symbols": {},
+      "target_sha256": "12ba1bd3a06a37d0025dd7fe30e6df3c1ee39846903c5f0ee23699058482c5aa",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "trapping sub/neg/add x5 at 0x8009C704,0x8009C72C,0x8009C730,0x8009C73C,0x8009C740; t-regs only, v1 never written; GTE RTPS [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-b); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP (same position after LOSCalculateZ, same 120-byte size as SF2 0x800950E8). Machine-converted from the retail disassembly (main-a dis2s.py) with a descriptive header; per-instruction commentary pending.",
+      "commentary_pending": true
+    },
+    {
+      "name": "LOSCalculateZ",
+      "address": "0x8009C69C",
+      "size": 60,
+      "source_path": "src/asm/los_calculate_z.s",
+      "linker_symbols": {},
+      "target_sha256": "5a1178a901c0acb7df54f99459aa2475216263871eb4a8a9e1d7607e39fbba38",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "trapping neg (sub t0,zero,t0) at 0x8009C6A0; result built in t0 and returned through a move; GTE RTPS [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-b); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP (same position before LOSOnScreen/LOSSetupGTE, same 60-byte size as SF2 0x800950AC). Machine-converted from the retail disassembly (main-a dis2s.py) with a descriptive header; per-instruction commentary pending.",
+      "commentary_pending": true
+    },
+    {
       "name": "ssNearestChainObjectWithin",
       "source_path": "src/recovered/ss_nearest_chain.c",
       "source_project": "sf3_reconstruction",
@@ -9812,6 +9990,26 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_npcsurrender.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "NPCSetSurrenderFlag",
+      "address": "0x8007B928",
+      "size": 312,
+      "source_path": "src/recovered/npc_set_surrender_flag.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "NPCSurrender": "0x8007B83C",
+        "gameObjectsInfo": "0x80121BFC",
+        "gWeaponSpriteInfo": "0x80132B78",
+        "PlayerCASInit": "0x8003B178",
+        "CASRequestAction": "0x80043DC4"
+      },
+      "target_sha256": "23601ec9545ecd3b3ee3031c0caa38a3aafd457eb215d1fbf7f3bf29d36d2e33",
+      "sf2_prototype_address": "0x80075D64",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP (positional after NPCSurrender); struct field names are guesses."
+    },
+    {
       "name": "NPCPutFireOnNPCHide",
       "address": "0x8007BC64",
       "size": 168,
@@ -10082,6 +10280,33 @@
       "sf2_prototype_address": "0x80078060",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_npcdo_no_damage.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "NPCRadarAdd",
+      "address": "0x8007DF34",
+      "size": 368,
+      "source_path": "src/recovered/npc_radar_add.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "gameObjectsInfo": "0x80121BFC",
+        "gNpcRadarEscortID": "0x801225FC",
+        "gNpcRadarEscortOn": "0x80122620",
+        "SysPostMessage": "0x8002B608",
+        "NPCGetSpecialString": "0x80079D24",
+        "gFlakJacketMarker": "0x8012D88C",
+        "InterfaceAddMarker": "0x80063900",
+        "ObjectTurnOnString": "0x8004702C",
+        "ObjectRadarAdd": "0x80045388",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "4d82b362d914f2708f25ed04727ddd2e67767fdc1824cb8e8480f0d5a41179d6",
+      "sf2_prototype_address": "0x80078094",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP; escort gp global names are guesses."
     },
     {
       "name": "NPCRadarRemove",
@@ -10695,6 +10920,23 @@
       },
       "behavior_notes": "Full32 index selects canonical guest-address array word. Save object address before ordered raw A1/A2/A3 word stores to first/second/third slots (not their address order). Read guestaddress object28/min32natural4, then OR0x40000 into pointed word4/min8natural4; final store is real return delay. Minimum4/natural4 global views only, no source data allocation, original callback prototypes/layout/capacity/owner/null-safety/return/formalABI/runtime claim.",
       "source_provenance": "Own reconstruction from complete actual SF3 native72 reached by independently qualified JUNGLE3 native236 JAL; no peer C body read/import or held236 retry. Both actual SF2 prototype MAPs name the complete72; strict full72/eight genuine HI16-LO16 fields is unique in disc4/January/SF2 retail and all five SF3 executables. Full EXE/MAP/boot pins, canonical PostMessage796/table co-binding, previousJR-delay/nextprologue, no old C overlap and recursive1548JSON audit precede C. FIRST ordinary private retail1.224897720s and same C in other7 are whole72 exact/CDK/default-G0/noGP; unchanged public C likewise checked all8. No variants/newtypes/qualifiers/barriers/newflags/compiler/tool forcing. Existing gGobjArray/API/old C retained; new main72 only, no overlay236/888/148/callee/data/copy credit. Generic SF2 prototype means disc4, not January."
+    },
+    {
+      "name": "npcMovementGobjSetPathEndPoints",
+      "address": "0x80079B34",
+      "size": 348,
+      "source_path": "src/recovered/npc_movement_gobj_set_path_end_points.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "LevelGetPathInfo": "0x8002DF1C",
+        "MovementGobjTeleport": "0x8006CFB0",
+        "movementExecuteResetFunction_ByRotation": "0x8006D250"
+      },
+      "target_sha256": "dccb23300d6062024e46b9662dd5bd857b101e608581fead953446a51d1e336e",
+      "sf2_prototype_address": "0x8007437C",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP (positional, same size as SF2); field names are guesses."
     },
     {
       "name": "NPCGetSpecialString",
@@ -28078,6 +28320,67 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_i_sys_start_movie.c (SF2 main-a agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "SysMovieInit",
+      "address": "0x8002CD94",
+      "size": 316,
+      "source_path": "src/recovered/sys_movie_init.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8"
+      ],
+      "linker_symbols": {
+        "gLanguage": "0x80122358",
+        "gMovieFileNames": "0x80121F44",
+        "EGSFileOpen": "0x80026A9C",
+        "CdPosToInt": "0x800FB13C",
+        "EGSFileReadHogDirectory": "0x80027BE8",
+        "gMovieCount": "0x80121B94",
+        "gMovieEndSector": "0x8012AC04",
+        "gMovieStartSector": "0x8012AB98",
+        "EGSFileClose": "0x80026E94",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "f3e874d921f16a137b3337a7042e01c85c158fed4fda1bedb3677550319cc58a",
+      "sf2_prototype_address": "0x8002BF14",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP (positional between iSysStartMovie and SysPlayMovie); language and file-table names are guesses."
+    },
+    {
+      "name": "SysPlayMovie",
+      "address": "0x8002CED0",
+      "size": 324,
+      "source_path": "src/recovered/sys_play_movie.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gMovieCount": "0x80121B94",
+        "SysMovieInit": "0x8002CD94",
+        "gTextCamera": "0x80122720",
+        "EGSDisplayTextOverMovies": "0x80017D1C",
+        "gPlayerInfo": "0x8012D79C",
+        "PlayerCleanupBeforeNastiness": "0x8003B320",
+        "StreamLock": "0x800A6934",
+        "SysSoundIsXAPlaying": "0x80090028",
+        "SysStopXA": "0x800907A4",
+        "PauseTerrainStream": "0x800A745C",
+        "UnpauseTerrainStream": "0x800A74BC",
+        "gMovieInfo": "0x8012AB70",
+        "gSystemState": "0x80121B88",
+        "gMovieStallToken": "0x80121BE8",
+        "iSysStartMovie": "0x8002CC50",
+        "SysStall": "0x8002C22C",
+        "SysStopMovie": "0x8002C930",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "0e832ede6daffaece7cc6d1dc5d9862bc208b4506b8f06d94aeb7aeced3ee6d6",
+      "sf2_prototype_address": "0x8002C09C",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP; the stall token name is a guess."
+    },
+    {
       "name": "SysScriptPlayMovie",
       "address": "0x8002D014",
       "size": 76,
@@ -28328,6 +28631,22 @@
       "source_provenance": "Decompiled for SF3 from retail bytes. Name from the SF2 prototype SYPHON.MAP; record layout is a guess. Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
+      "name": "iDeleteTargetCursor",
+      "address": "0x8005BE3C",
+      "size": 264,
+      "source_path": "src/recovered/i_delete_target_cursor.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayDeletePoly": "0x800129C8",
+        "iDeleteDoodads": "0x80058DEC"
+      },
+      "target_sha256": "57af6f7bd59941fa42e148f5971decd01f2023c067743d53ba34193625cb3785",
+      "sf2_prototype_address": "0x80058338",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP; primitive group names are guesses."
+    },
+    {
       "name": "iModifyTargetAnimateFactor",
       "address": "0x8005BF44",
       "size": 140,
@@ -28524,6 +28843,21 @@
       "sf2_prototype_address": "0x8005DDA8",
       "source_project": "sf3",
       "source_provenance": "Reconstructed for SF3; names from SF2 disc4 SYPHON.MAP (AnimateTitleMode is in the TITLE overlay)."
+    },
+    {
+      "name": "InterfaceSetMode",
+      "address": "0x80062D10",
+      "size": 260,
+      "source_path": "src/recovered/interface_set_mode.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gInterface": "0x8011746C"
+      },
+      "target_sha256": "c6d1f2335b89be7302cb7dc22370d2deb2fd9b4645d404d13eaa97abc59778e5",
+      "sf2_prototype_address": "0x8005E3CC",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP."
     },
     {
       "name": "iInterfaceSetBinocularsDoodads",
@@ -39117,6 +39451,31 @@
       "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "sf3_player_return_to_saved_point",
+      "address": "0x800491FC",
+      "size": 156,
+      "source_path": "src/recovered/sf3_player_return_to_saved_point.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [
+        "-G16"
+      ],
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gSavedPointSector": "0x80121E04",
+        "gSavedPointPos": "0x8012FAFC",
+        "TerrainZoom": "0x800A631C",
+        "gSavedPointDir": "0x8012FAEC",
+        "ratan2": "0x800F2FC0",
+        "EGSGeometryFIX_VectorGetAngleFromXZPlane": "0x80028150",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "17806efa7f39c6a4af9a59dc2070dbc3ab7b7aacccef91324832e5a2b40f8f49",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; SF3-only routine, guessed name (no SF2 prototype counterpart); saved-point global names are guesses. -G16 keeps the 16-byte saved-point vectors as per-use lui accesses."
+    },
+    {
       "name": "ObjectDoQuip",
       "address": "0x80049298",
       "size": 76,
@@ -39289,6 +39648,23 @@
       "sf2_prototype_address": "0x8004438C",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_object_force_anim_display_state.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "ObjectHierarchialPartsProcessing",
+      "address": "0x80046884",
+      "size": 404,
+      "source_path": "src/recovered/object_hierarchial_parts_processing.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gLevelGameObjCount": "0x801222B4",
+        "gGobjArray": "0x80121C00",
+        "gameObjectsInfo": "0x80121BFC"
+      },
+      "target_sha256": "b551750d793399bfd4ec46d61d9c8b099c5069e662ddc5ff70779377bc458594",
+      "sf2_prototype_address": "0x8004446C",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP; object-info field names are guesses."
     },
     {
       "name": "ObjectInvisibleMatchToRefID",
@@ -39818,6 +40194,25 @@
       "sf2_prototype_address": "0x80041AB4",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_casrequest_action.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "iCASProcessAnimDep",
+      "address": "0x80044610",
+      "size": 420,
+      "source_path": "src/recovered/i_cas_process_anim_dep.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gCASActionList": "0x8012F480",
+        "gCASAnimDataList": "0x8012F6D4",
+        "iCASUpdateActionData": "0x80043554",
+        "gCASDepCallbacks": "0x80115EE4",
+        "SysPostMessage": "0x8002B608"
+      },
+      "target_sha256": "4d88c875b9c8a68cd0228985539cd8b7080c0e07aa3e66a240b1af1baf80ca27",
+      "sf2_prototype_address": "0x80042300",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP; table/struct names other than gCASAnimDataList are guesses (0x80043554 named iCASUpdateActionData from the SF2 map position)."
     },
     {
       "name": "iCASCopyRequestList",
@@ -40823,6 +41218,24 @@
       "sf2_prototype_address": "0x8004145C",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_i_casupdate_anim_data.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "CASInit",
+      "address": "0x800439D8",
+      "size": 268,
+      "source_path": "src/recovered/cas_init.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "EGSMemMalloc": "0x80026274",
+        "BFClear": "0x80042D88",
+        "mCASRtBuf": "0x801169C4"
+      },
+      "target_sha256": "ed0ea24c6ffaf3bf33f431b9de6cb2e71bae03f56296fc20cca23460c057e60f",
+      "sf2_prototype_address": "0x80041668",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP; CAS field names are guesses."
     },
     {
       "name": "CASReset",
