@@ -52,6 +52,23 @@
   },
   "functions": [
     {
+      "name": "SysSoundPlaySongVolPan",
+      "source_path": "src/recovered/sound_play_song_vol_pan.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8008FF84",
+      "size": 64,
+      "target_sha256": "7a774e532cec1fba59d355a1908e5ee58e7cef5e2c998eb08af5be119a89d1f2",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mSndBankList": "0x80138878",
+        "snd_PlaySoundVolPan": "0x800FC2D8"
+      },
+      "sf2_prototype_address": "0x8008911C",
+      "sf2_prototype_size": 60,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart at 0x8008911C (same position in the SF2 ss* sequence and same callee/behaviour; SF3 code differs). Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "NPCListAdd",
       "source_path": "src/recovered/npc_list_add.c",
       "source_project": "sf3_reconstruction",
