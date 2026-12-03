@@ -38763,6 +38763,23 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_object_force_anim_display_state.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "ObjectHierarchialPartsProcessing",
+      "address": "0x80046884",
+      "size": 404,
+      "source_path": "src/recovered/object_hierarchial_parts_processing.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gLevelGameObjCount": "0x801222B4",
+        "gGobjArray": "0x80121C00",
+        "gameObjectsInfo": "0x80121BFC"
+      },
+      "target_sha256": "b551750d793399bfd4ec46d61d9c8b099c5069e662ddc5ff70779377bc458594",
+      "sf2_prototype_address": "0x8004446C",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP; object-info field names are guesses."
+    },
+    {
       "name": "ObjectInvisibleMatchToRefID",
       "address": "0x80046A18",
       "size": 192,
@@ -39292,6 +39309,25 @@
       "sf2_prototype_address": "0x80041AB4",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_casrequest_action.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "iCASProcessAnimDep",
+      "address": "0x80044610",
+      "size": 420,
+      "source_path": "src/recovered/i_cas_process_anim_dep.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gCASActionList": "0x8012F480",
+        "gCASAnimDataList": "0x8012F6D4",
+        "iCASUpdateActionData": "0x80043554",
+        "gCASDepCallbacks": "0x80115EE4",
+        "SysPostMessage": "0x8002B608"
+      },
+      "target_sha256": "4d88c875b9c8a68cd0228985539cd8b7080c0e07aa3e66a240b1af1baf80ca27",
+      "sf2_prototype_address": "0x80042300",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP; table/struct names other than gCASAnimDataList are guesses (0x80043554 named iCASUpdateActionData from the SF2 map position)."
     },
     {
       "name": "iCASCopyRequestList",
