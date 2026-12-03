@@ -93,7 +93,9 @@ def validate_report(report, expected_total):
     overlay_matched = sum(unit["size"] for unit in overlay if unit["recovered"])
     main_data = extra_data_units()
     shared = json.loads((ROOT / "config/shared_functions.json").read_text())
-    function_address = {row["name"]: int(row["address"], 16) for row in shared["functions"]}
+    sdk = json.loads((ROOT / "config/sdk_functions.json").read_text())
+    function_address = {row["name"]: int(row["address"], 16)
+                        for row in shared["functions"] + sdk["functions"]}
     main_data_by_name = {unit["name"]: unit for unit in main_data}
     main_data_total = sum(unit["size"] for unit in main_data)
     main_data_matched = sum(unit["size"] for unit in main_data if unit["recovered"])

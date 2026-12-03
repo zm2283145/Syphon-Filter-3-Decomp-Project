@@ -53,18 +53,28 @@ Inc." The SF2 prototype, SF2 retail and SF3 August builds carry the same ids,
 so all three games link the same early-1998 PsyQ runtime (libgpu 1.140 is the
 PsyQ 4.3-era LIBGPU). The exact release number is not proven by these strings.
 
-## Matching the SDK
+## Credit from the original library objects
 
-Library objects were not compiled with the game's compiler settings (several
-are hand-written assembly, e.g. LIBGTE and the BIOS stubs), so they are best
-matched from the original library objects. That needs, supplied by the user
-(nothing is downloaded): the PsyQ 4.3 (or the release whose LIBGPU contains
-`sys.c 1.140`) `LIB` folder - `LIBAPI.LIB`, `LIBC2.LIB`, `LIBCD.LIB`,
-`LIBDS.LIB`, `LIBETC.LIB`, `LIBGPU.LIB`, `LIBGS.LIB`, `LIBGTE.LIB`,
-`LIBPAD.LIB`, `LIBSN.LIB`, `LIBSPU.LIB` - and the matching SCEA 989snd
-library. Until then SDK functions can still be matched from C like any other
-routine (36 small ones already are); they count in both `main_code` and
-`sdk_library`.
+The release is PsyQ **Runtime Library 4.4** (the SF2 data agent showed 4.3 is a strict
+subset and lacks several modules present here). `config/sdk_functions.json` lists 255
+library routines (66,136 bytes) with library, module, symbol, retail address, size and
+retail SHA-256. `tools/match_sdk.py` (shared design with SF2, `tools/psyq_lib.py` parses
+the LIB/OBJ format) reads each routine's `.text` from the LIB files supplied outside the
+repository (`SF_PSYQ_LIB`, default `../../sdk/4.4/lib`, i.e. `D:\Claude\SF3\sdk\4.4\lib`
+next to the worktrees) and places it at its address: non-relocated bytes must equal
+retail, relocated words keep their instruction bits, calls between listed routines must
+reach their retail addresses; only relocation fields take the linked values from the
+image, as a linker would. Nothing from the SDK is committed.
+
+* `tools/matching.py` links the routines while generating the report (the LIB files must
+  be present locally) and credits each as a recovered `core/<name>` unit (source path
+  `config/sdk_functions.json`) in `main_code` and `sdk_library`.
+* CI (`python tools/match_sdk.py --verify`) has no SDK files and checks the manifest and
+  its placement (inside an SDK run, ascending, no overlap, not already credited from C).
+* Not listed: the 11 library routines already rebuilt from C (`config/shared_functions.json`
+  wins), `CdGetDiskType` (its 4.4 object does not reproduce the retail bytes) and the
+  989snd sound driver (29,420 bytes; not part of PsyQ and decompiled as game code by the
+  main agents, user decision 2026-12-03).
 
 SDK library data (for example `rsin_tbl`, `SQRT`, `GEnv`, `_spu_*`) lives in
 the normal `.rdata/.data/.sdata` ranges and is tracked there (docs/DATA.md).
