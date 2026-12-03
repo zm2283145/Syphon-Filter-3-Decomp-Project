@@ -14437,6 +14437,38 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_level_mission_center_msg.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "LevelDoEOL",
+      "address": "0x8002E24C",
+      "size": 348,
+      "source_path": "src/recovered/level_do_eol.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gMissionFailed,gPlayerHitpoints,gPlayerArmor"
+      ],
+      "linker_symbols": {
+        "gMissionFailed": "0x80122390",
+        "iLevelObjectivesAreComplete": "0x8002E8EC",
+        "mGameOverMsgFlag": "0x80121BF9",
+        "mMissionFailedMsgFlag": "0x80121BF8",
+        "InterfaceSetMode": "0x80062D10",
+        "gPlayerInfo": "0x8012D79C",
+        "gPlayerHitpoints": "0x801223E8",
+        "gPlayerArmor": "0x801223C0",
+        "EGSDeviceControllerVibrate": "0x80022BCC",
+        "LevelDoRestart": "0x8002E3B8",
+        "InterfaceSetDoneCallback": "0x800592A4",
+        "SysStopAllSongs": "0x8008FDBC",
+        "SysStatePush": "0x8002C6EC",
+        "LevelObjectivesIncomplete": "0x8002E968",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "572462eaab7d54fc2ea8de2c78b6a32d3fc8879b29b4646f9d08c60f6645c028",
+      "sf2_prototype_address": "0x8002D38C",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 (claude/sf2-main-a src/recovered/sf2_level_do_eol.c, struct-field health reads) with SF3 layouts (+244, interface mode 12, no WeaponRemove calls). Name from SF2 SYPHON.MAP by position (follows LevelMissionCenterMsg)."
+    },
+    {
       "name": "sf3_level_restart_fourth_call_view",
       "address": "0x8002E3A8",
       "size": 16,
