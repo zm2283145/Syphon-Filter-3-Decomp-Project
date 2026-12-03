@@ -132,16 +132,17 @@ Generated from `regional/functions/*.json`. Counts are per version and overlap h
 | Version | Verified functions | Verified bytes | of main code | Region-specific C | US routines not reproduced |
 | --- | ---: | ---: | ---: | ---: | --- |
 | `SCES_036.97_MAIN` | 667 | 58,516 | 1,029,680 | 2 | `EGSDisplayAddMovie`, `EGSDisplayDeleteMovie` |
-| `SCES_036.98_MAIN` | 665 | 57,772 | 1,029,116 | 3 | `EGSDisplayAddMovie`, `EGSDisplayDeleteMovie`, `TextSetWindowMini`, `iTextGetWindowOffsets`, `iSubtitle` |
-| `SCES_036.99_MAIN` | 665 | 57,772 | 1,028,704 | 3 | `EGSDisplayAddMovie`, `EGSDisplayDeleteMovie`, `TextSetWindowMini`, `iTextGetWindowOffsets`, `iSubtitle` |
-| `SCES_037.00_MAIN` | 665 | 57,772 | 1,029,116 | 3 | `EGSDisplayAddMovie`, `EGSDisplayDeleteMovie`, `TextSetWindowMini`, `iTextGetWindowOffsets`, `iSubtitle` |
-| `SCES_037.01_MAIN` | 665 | 57,772 | 1,029,116 | 3 | `EGSDisplayAddMovie`, `EGSDisplayDeleteMovie`, `TextSetWindowMini`, `iTextGetWindowOffsets`, `iSubtitle` |
+| `SCES_036.98_MAIN` | 666 | 58,340 | 1,029,116 | 4 | `EGSDisplayAddMovie`, `EGSDisplayDeleteMovie`, `TextSetWindowMini`, `iTextGetWindowOffsets`, `iSubtitle` |
+| `SCES_036.99_MAIN` | 666 | 58,340 | 1,028,704 | 4 | `EGSDisplayAddMovie`, `EGSDisplayDeleteMovie`, `TextSetWindowMini`, `iTextGetWindowOffsets`, `iSubtitle` |
+| `SCES_037.00_MAIN` | 666 | 58,340 | 1,029,116 | 4 | `EGSDisplayAddMovie`, `EGSDisplayDeleteMovie`, `TextSetWindowMini`, `iTextGetWindowOffsets`, `iSubtitle` |
+| `SCES_037.01_MAIN` | 666 | 58,340 | 1,029,116 | 4 | `EGSDisplayAddMovie`, `EGSDisplayDeleteMovie`, `TextSetWindowMini`, `iTextGetWindowOffsets`, `iSubtitle` |
 
 Region-specific C (`regional/sources.json`):
 
 * `EGSDisplayAddMovie`: `regional/src/pal/display_add_movie.c`, versions SCES_036.97_MAIN, SCES_036.98_MAIN, SCES_036.99_MAIN, SCES_037.00_MAIN, SCES_037.01_MAIN
 * `EGSDisplayDeleteMovie`: `regional/src/pal/delete_movie.c`, versions SCES_036.97_MAIN, SCES_036.98_MAIN, SCES_036.99_MAIN, SCES_037.00_MAIN, SCES_037.01_MAIN
 * `TextSetWindowMini`: `regional/src/pal_lang/text_window_mini.c`, versions SCES_036.98_MAIN, SCES_036.99_MAIN, SCES_037.00_MAIN, SCES_037.01_MAIN
+* `iSubtitle`: `regional/src/pal_lang/subtitle_internal.c`, versions SCES_036.98_MAIN, SCES_036.99_MAIN, SCES_037.00_MAIN, SCES_037.01_MAIN
 
 Each listed US routine that is not reproduced differs in that build. Where a region-specific
 routine of the same name is verified, the region-specific C replaces it for that build.

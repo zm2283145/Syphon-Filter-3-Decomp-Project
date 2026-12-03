@@ -2,9 +2,9 @@
  "version": "SCES_036.98_MAIN",
  "executable_sha256": "bb5a8a4acf41c0c4f631d93a8aa547dd5fc99d3cdc46e56a66341d68a6cbf553",
  "runtime_gp": "0x801217D4",
- "us_manifest_functions": 670,
- "verified_functions": 665,
- "verified_bytes": 57772,
+ "us_manifest_functions": 671,
+ "verified_functions": 666,
+ "verified_bytes": 58340,
  "functions": [
   {
    "name": "EGSDisplayRegisterLevel",
@@ -8686,6 +8686,35 @@
     "ssThisXA": "0x80121ED4",
     "ssThisXATime": "0x80121ED8",
     "strcpy": "0x800FB018"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
+   "name": "iSubtitle",
+   "source_path": "regional/src/pal_lang/subtitle_internal.c",
+   "us_address": "0x800B6090",
+   "address": "0x800B5F44",
+   "size": 568,
+   "target_sha256": "3d2fbfaa747077149091d05fec14eef46cdda44992459ead2deba28032c4aec6",
+   "bytes_identical_to_us": true,
+   "regional_variant": true,
+   "source_sha256": "83c3c2141b742e091023caa8ea6665e7dee25701bb6f18fe25ac1951a405407a",
+   "group_linker_symbols": {
+    "EGSDisplayBuildPoly4FTrans": "0x80012B38",
+    "EGSDisplayQueueInterrupt": "0x800137E0",
+    "Subtitle": "0x800B5E44",
+    "SubtitleContinue": "0x800B5E10",
+    "TextAddString": "0x800A9790",
+    "TextAddWindow": "0x800A87E8",
+    "TextIsStringShowing": "0x800A9E6C",
+    "TextRemoveWindowNow": "0x800A8A6C",
+    "TextSetStringIntensity": "0x800AABAC",
+    "TextSetWindowBackground": "0x800A8C60",
+    "TextSetWindowJustification": "0x800A8B28",
+    "TextShowStringNow": "0x800A9F20",
+    "_gp": "0x801217D4",
+    "ssSubtitlePacket": "0x8014056C",
+    "ssSubtitleString": "0x80121F14"
    },
    "location_evidence": "unique_relocation_masked_occurrence"
   },
