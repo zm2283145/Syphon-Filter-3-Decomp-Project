@@ -52,6 +52,34 @@
   },
   "functions": [
     {
+      "name": "snd_PlaySoundVolPan",
+      "source_path": "src/recovered/snd_play_sound_vol_pan.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800FC2D8",
+      "size": 1180,
+      "target_sha256": "5bd6e0dff7363909be44d90e162fb3b004dec976078fa3e13a3263d15d551b84",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "snd_StopSound": "0x800FC774",
+        "g_sndproc_PlayMIDISoundProc": "0x80122114",
+        "snd_IsSoundPlaying": "0x800FC8D0",
+        "snd_CollectTones": "0x800FCA90",
+        "snd_LockVoiceAllocator": "0x800FFBBC",
+        "snd_ToneOwnerProc": "0x800FCB1C",
+        "snd_StartVoiceAllocation": "0x800FFC3C",
+        "snd_MakeVolumes": "0x800FE9C4",
+        "snd_FinishVoiceAllocation": "0x800FFDB4",
+        "snd_UnlockVoiceAllocator": "0x800FFBEC"
+      },
+      "rdata_address": "0x8010EA98",
+      "rdata_sha256": "5318286f70a8db19179718dbf7e39bbbc0a4265b42e441b22ed079a61a7775b2",
+      "source_provenance": "Ported from the SF2 main-b matched draft (989snd). snd_PlaySoundVolPan: name from the SF2 SYPHON.MAP; ported from the SF2 main-b exact draft (_wip/main-b/snd_PlaySoundVolPan_EXACT.c, gcc-2.8.1-psx, SF2 retail 0x800F9F68, same 1180 bytes). Switch on the sound type uses the jump table at 0x8010EA98 (first 60 bytes). Compiler gcc-2.8.1-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "snd_SetSoundVolPan",
       "source_path": "src/recovered/snd_set_sound_vol_pan.c",
       "source_project": "sf3_reconstruction",
