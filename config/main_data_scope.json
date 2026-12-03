@@ -46,7 +46,7 @@
       "start": "0x80170728",
       "end": "0x801DC000",
       "sha256": "ca6e94f205a5485bc9d254ddd8ed6b7e5d9c99aca9688f809e98860b85d11658",
-      "reason": "440,536-byte blob past .bss inside the runtime heap: 0x80015B34 uses 0x80170728 only as a computed buffer base. It is absent from the August/October SF3 and SF2 executables and is not compiler section output. Tracked as excluded pending identification (docs/DATA.md)."
+      "reason": "Embedded HOG asset archives appended after the load image's .bss (assets, not ByteMatch-tracked; docs/DATA.md, docs/formats): HUD TIM HOG 0x80170728 (97 blocks), effect TIM HOG 0x8018B338 (118 blocks), XLOAD bundle HOG 0x801AB4A0 (8 blocks incl. INIT.OVL and the TITLE HOG at 0x801C6250), each followed by zero padding."
     }
   ]
 }

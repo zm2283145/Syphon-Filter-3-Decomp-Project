@@ -12,7 +12,7 @@ reconstructed from the startup code and the SF2 prototype `SYPHON.MAP`.
 | `0x80121938`-`0x801221D8` | 2,208 | `.sdata`: gp-relative small initialized globals | `main_data`, `main_sdata` |
 | `0x801221D8`-`0x80146950` | 149,368 | `.sbss`/`.bss` (zero in the file) | not data; excluded |
 | `0x80146950`-`0x80170728` | 171,480 | overlay load region (zero in the file) | excluded |
-| `0x80170728`-`0x801DC000` | 440,536 | unidentified blob in the runtime heap | excluded, open item |
+| `0x80170728`-`0x801DC000` | 440,536 | embedded HOG asset archives | excluded (assets) |
 
 All 93,384 initialized-data bytes are target-only objdiff data units until a
 source file reproduces them. Code totals and percentages are unaffected:
@@ -32,11 +32,24 @@ data units carry no code bytes and the `main_code` category is unchanged.
 * `.sdata` end: the startup BSS clear loop (`0x800FB438`) starts at
   `0x801221D8` and stops at `0x80146950`.
 
-The excluded heap blob starts exactly at the buffer base `0x80170728` that
-`0x80015B34` stores into gp-relative globals; it is absent from the August and
-October SF3 executables and from SF2. It is not compiler section output. It
-is recorded (with its hash) in `config/main_data_scope.json` and excluded from
-the denominator until it is identified.
+The region after the overlay load area holds three HOG archives (format:
+`docs/formats/tools/hog.py`), appended to the load image and used in place
+from the heap (`0x80015B34` stores the base `0x80170728`):
+
+| Address | Archive | Blocks | Last data byte |
+| --- | --- | ---: | --- |
+| `0x80170728` | HUD TIMs (`AMGA.TIM` ... `WEPTRIM.TIM`) | 97 | `0x8018B334` |
+| `0x8018B338` | effect TIMs (`90SIDE.TIM` ... `YELOSHOT.TIM`) | 118 | `0x801AB46A` |
+| `0x801AB4A0` | XLOAD bundle (`BEEPSX.VB/VH`, `GLOBAL.DAT`, `INIT.OVL`, ..., `ZZZZLOAD.TXT`); block `0x801C6250` is the TITLE HOG (`LOAD.TIM`, `MINIGAME.TIM`, ...) | 8 | `0x801DBF83` |
+
+The rest of the range is zero padding. These are assets (documented by the
+assets agent, not tracked by ByteMatch), so the range stays excluded from the
+data denominator; its hash is pinned in `config/main_data_scope.json`.
+
+A fourth embedded HOG, the player animations (166 blocks, `CLIMBA.HAN` ...
+`WKRHL2.UPR`), sits inside core `.text` at `0x800C6168`-`0x800F2964` (game
+code ends at `0x800C6168`, the SDK starts at `0x800F2980`). It is currently
+counted in `main_code`; whether to exclude it is an open decision.
 
 ## Overlay data
 
