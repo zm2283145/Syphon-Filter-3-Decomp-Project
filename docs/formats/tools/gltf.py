@@ -401,7 +401,7 @@ def model_page(vr, spec, tpage, clut):
 
 
 def export_char(path, data, a, vr):
-    h = models.parse_hmd(data)
+    h = models.parse_hmd(data, a.game)
     P = h['parts']
     n = len(P)
     root = [i for i, p in enumerate(P) if p['parent'] < 0][0]
@@ -527,7 +527,7 @@ def export_gmd(path, data, out, a, vr):
         vr = sector_vram(vr, {0: hog_pages(a.vram), 1: hog_pages(a.vram1)}, data)
         prims = {}
         m = {'verts': [], 'faces': []}
-        for sub in models.parse_emd(data):
+        for sub in models.parse_emd(data, a.game):
             verts = [v[:3] for v in sub['verts']]
             faces_to_prims(g, vr, sub['faces'], verts, emd_tex, prims, colors=[c555(v[3]) for v in sub['verts']])
             m['verts'] += verts
@@ -585,7 +585,7 @@ def export_world(path, a, base):
         emd = d[st:st + sz]
         vr = sector_vram(base, sets, emd)
         prims = {}
-        for s in models.parse_emd(emd):
+        for s in models.parse_emd(emd, a.game):
             verts = [v[:3] for v in s['verts']]
             cols = [c555(v[3]) for v in s['verts']]
             faces_to_prims(g, vr, s['faces'], verts, emd_tex, prims, colors=cols)
@@ -716,6 +716,7 @@ def main(argv=None):
     ap.add_argument('--combine', action='append', help='play blocks together, e.g. RN0.UPR+RN0.LWR')
     ap.add_argument('--root-motion', action='store_true', help='accumulate the per-frame steps of the root-motion prefix')
     ap.add_argument('--no-ground', action='store_true', help='no ground heuristic for animations without root-motion prefix')
+    ap.add_argument('--game', type=int, default=1, help='1 = SF1, 2 = SF2, 3 = SF3 (EMD / HMD vertex reference rules)')
     ap.add_argument('--fps', type=float, default=30.0)
     ap.add_argument('--scale', type=float, default=1 / 115.0)
     ap.add_argument('--vlf')
