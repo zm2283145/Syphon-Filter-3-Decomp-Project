@@ -35234,6 +35234,25 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_movement_add_gobj.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "MovementRemoveGobj",
+      "address": "0x80069034",
+      "size": 176,
+      "source_path": "src/recovered/movement_remove_gobj.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8"
+      ],
+      "linker_symbols": {
+        "mMovementList": "0x80121E88",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "f28ed16f5bfe93425c49d60dea0a7758731392dc697328446cae9080d9cadded",
+      "sf2_prototype_address": "0x800642EC",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP."
+    },
+    {
       "name": "iMovementFindGobjOnList",
       "address": "0x800690E4",
       "size": 68,
