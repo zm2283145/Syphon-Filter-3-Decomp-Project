@@ -33711,6 +33711,31 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_egscamera_set_projection_angle.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "EGSDisplayMovieMalloc",
+      "address": "0x80015950",
+      "size": 220,
+      "source_path": "src/recovered/egs_display_movie_malloc.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "sf3_packet_area_current": "0x801221F0",
+        "sf3_packet_area_word0": "0x801219A4",
+        "sf3_packet_area_saved_word0": "0x80121A24",
+        "sf3_packet_area_saved_base": "0x80121A1C",
+        "sf3_packet_area_saved_current": "0x80121A20",
+        "sf3_packet_area_base": "0x801221EC",
+        "sf3_movie_malloc_message": "0x8010B560",
+        "printf": "0x800F6F10",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "4bdeafd38b2a8cdbccd37d3081a772357bef2ddd23873f2d90d8684b5fc3c5d1",
+      "sf2_prototype_address": "0x80015458",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled for SF3 from retail bytes. Name from the SF2 prototype SYPHON.MAP; packet-area names follow EGSDisplayPacketAreaMalloc, saved-copy globals and message symbol are GUESSES. Compiled with gcc-2.7.2-psx, maspsx --dont-force-G0. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "EGSDisplayCameraMalloc",
       "address": "0x80015A2C",
       "size": 348,
