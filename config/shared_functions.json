@@ -845,7 +845,7 @@
       "compiler": "gcc-2.7.2-psx",
       "assembler_flags": [],
       "linker_symbols": {
-        "gPlayerInfo": "0x8012D7B4",
+        "gPlayerInfo": "0x8012D79C",
         "SysPostMessage": "0x8002B608"
       },
       "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). GabeSector: SYPHON.MAP name by position (between TerrainStreamCallback and FindSectorInNewMap) with the same SF2 references (gPlayerInfo+0xE0 camera gobj slot, SysPostMessage); a sized gPlayerInfo view keeps retail's per-access lui. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
@@ -988,7 +988,7 @@
       "compiler": "gcc-2.7.2-psx",
       "assembler_flags": [],
       "linker_symbols": {
-        "gPlayerInfo": "0x8012D7B4",
+        "gPlayerInfo": "0x8012D79C",
         "MovementGobjTeleport": "0x8006CFB0",
         "MovementGobjRequestTeleport": "0x8006D0B8",
         "movementExecuteResetFunction_ByDirection": "0x8006D2FC",
@@ -5734,7 +5734,7 @@
       "compiler": "gcc-2.7.2-psx",
       "assembler_flags": [],
       "linker_symbols": {
-        "gPlayerInfo": "0x8012D7B4",
+        "gPlayerInfo": "0x8012D79C",
         "SysStopXA": "0x800907A4",
         "MovementGobjTeleport": "0x8006CFB0",
         "MovementGobjRequestTeleport": "0x8006D0B8",
@@ -41886,7 +41886,7 @@
         "mHStringObjectInfo": "0x8012F9C8",
         "gObjectStringTable": "0x8012F9EC",
         "gameObjectsInfo": "0x80121BFC",
-        "gPlayerInfo": "0x8012D7B4",
+        "gPlayerInfo": "0x8012D79C",
         "InterfaceAddMarker": "0x80063900"
       },
       "target_sha256": "6a150097a94c819fdae54ead0a3e54e85a7fd3752a1bbd935f64c31edf5a7d80",
@@ -46308,7 +46308,7 @@
       "target_sha256": "c4ef4df5443f1c455dc3e5e87da68e8f89a07535f18eecc904163288464ddf8b",
       "source_project": "sf3",
       "hand_written_assembly": true,
-      "hand_written_evidence": "saves all s-registers, fp and a0-a3, parks sp/ra in globals through $at for a longjmp-style return, calls through jalr t0; Part of one hand-written module (EGSDeviceProtectedCall, EGSDeviceProtectReturn, _patch1Array, _Patch1) in a single source file.",
+      "hand_written_evidence": "saves all s-registers, fp and a0-a3, parks sp/ra in globals through $at for a longjmp-style return, calls through jalr t0; Part of one hand-written module (EGSDeviceProtectedCall, EGSDeviceProtectReturn, _patch1Array, _Patch1); _Patch1 is assembled from src/asm/patch1.s and the _patch1Array zero buffer is an excluded in-text data span (config/main_code_exclusions.json), credited neither as C nor as assembly.",
       "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name and size from the SF2 prototype SYPHON.MAP (same four symbols, same sizes)."
     },
     {
@@ -46320,31 +46320,21 @@
       "target_sha256": "b98897c3fb173a3d0c023c37d762a2a960e66f37d3c49f33a67f90bd8b616ac7",
       "source_project": "sf3",
       "hand_written_assembly": true,
-      "hand_written_evidence": "reloads sp from a global (lui sp / lw sp) and restores the registers saved by EGSDeviceProtectedCall - a longjmp; stores through $at; Part of one hand-written module (EGSDeviceProtectedCall, EGSDeviceProtectReturn, _patch1Array, _Patch1) in a single source file.",
-      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name and size from the SF2 prototype SYPHON.MAP (same four symbols, same sizes)."
-    },
-    {
-      "name": "_patch1Array",
-      "address": "0x800112FC",
-      "size": 48,
-      "source_path": "src/asm/egs_device_protected_call.s",
-      "linker_symbols": {},
-      "target_sha256": "17b0761f87b081d5cf10757ccc89f12be355c70e2e29df288b65b30710dcbcd1",
-      "source_project": "sf3",
-      "hand_written_assembly": true,
-      "hand_written_evidence": "48-byte zero-initialised buffer inside .text written by _Patch1 (map symbol _patch1Array; 12 zero words); Part of one hand-written module (EGSDeviceProtectedCall, EGSDeviceProtectReturn, _patch1Array, _Patch1) in a single source file.",
+      "hand_written_evidence": "reloads sp from a global (lui sp / lw sp) and restores the registers saved by EGSDeviceProtectedCall - a longjmp; stores through $at; Part of one hand-written module (EGSDeviceProtectedCall, EGSDeviceProtectReturn, _patch1Array, _Patch1); _Patch1 is assembled from src/asm/patch1.s and the _patch1Array zero buffer is an excluded in-text data span (config/main_code_exclusions.json), credited neither as C nor as assembly.",
       "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name and size from the SF2 prototype SYPHON.MAP (same four symbols, same sizes)."
     },
     {
       "name": "_Patch1",
       "address": "0x8001132C",
       "size": 88,
-      "source_path": "src/asm/egs_device_protected_call.s",
-      "linker_symbols": {},
+      "source_path": "src/asm/patch1.s",
+      "linker_symbols": {
+        "_patch1Array": "0x800112FC"
+      },
       "target_sha256": "00df8fd80de7cecf195a8429c3adac4677099e4ccf92e812798fbd3f11dde465",
       "source_project": "sf3",
       "hand_written_assembly": true,
-      "hand_written_evidence": "non-ABI inputs t0/t5-t8, trapping add, li into $at, ends with jr t0; Part of one hand-written module (EGSDeviceProtectedCall, EGSDeviceProtectReturn, _patch1Array, _Patch1) in a single source file.",
+      "hand_written_evidence": "non-ABI inputs t0/t5-t8, trapping add, li into $at, ends with jr t0; Part of one hand-written module (EGSDeviceProtectedCall, EGSDeviceProtectReturn, _patch1Array, _Patch1); _Patch1 is assembled from src/asm/patch1.s and the _patch1Array zero buffer is an excluded in-text data span (config/main_code_exclusions.json), credited neither as C nor as assembly.",
       "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name and size from the SF2 prototype SYPHON.MAP (same four symbols, same sizes)."
     },
     {
