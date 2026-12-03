@@ -7319,6 +7319,27 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_npc_set_level_alert.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "NPCGetVisibilityDistance",
+      "address": "0x8007D680",
+      "size": 152,
+      "source_path": "src/recovered/npc_get_visibility_distance.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "ObjectNightVisionGetState": "0x80047468",
+        "npcCluelessVisibilityOverride": "0x801225D8",
+        "gNPCVisibilityRange": "0x801225BC",
+        "npcCombatVisibilityOverride": "0x801225DC",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "f6c022c52372e158132d3971e1c3ba53ec4fcfb408b970f6ece269275cd8a68d",
+      "sf2_prototype_address": "0x8007798C",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name by position from SF2 disc4 SYPHON.MAP."
+    },
+    {
       "name": "NPCDoNoDamage",
       "address": "0x8007DF00",
       "size": 52,
