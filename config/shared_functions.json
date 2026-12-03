@@ -28328,6 +28328,22 @@
       "source_provenance": "Decompiled for SF3 from retail bytes. Name from the SF2 prototype SYPHON.MAP; record layout is a guess. Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
+      "name": "iDeleteTargetCursor",
+      "address": "0x8005BE3C",
+      "size": 264,
+      "source_path": "src/recovered/i_delete_target_cursor.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayDeletePoly": "0x800129C8",
+        "iDeleteDoodads": "0x80058DEC"
+      },
+      "target_sha256": "57af6f7bd59941fa42e148f5971decd01f2023c067743d53ba34193625cb3785",
+      "sf2_prototype_address": "0x80058338",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP; primitive group names are guesses."
+    },
+    {
       "name": "iModifyTargetAnimateFactor",
       "address": "0x8005BF44",
       "size": 140,
@@ -40863,6 +40879,24 @@
       "sf2_prototype_address": "0x8004145C",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_i_casupdate_anim_data.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "CASInit",
+      "address": "0x800439D8",
+      "size": 268,
+      "source_path": "src/recovered/cas_init.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "EGSMemMalloc": "0x80026274",
+        "BFClear": "0x80042D88",
+        "mCASRtBuf": "0x801169C4"
+      },
+      "target_sha256": "ed0ea24c6ffaf3bf33f431b9de6cb2e71bae03f56296fc20cca23460c057e60f",
+      "sf2_prototype_address": "0x80041668",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP; CAS field names are guesses."
     },
     {
       "name": "CASReset",
