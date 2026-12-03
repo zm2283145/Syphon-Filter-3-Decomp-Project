@@ -60,6 +60,13 @@ def verify_original(path, manifest):
             raise ValueError(f"Code slot outside retail executable: {item['name']}")
         if sha(data[offset:offset + size]) != item["target_sha256"]:
             raise ValueError(f"Retail fingerprint mismatch: {item['name']}")
+        if rdata_address(item) is not None:
+            # The table length is not stored; accept the first word-multiple prefix
+            # (up to 4 KiB) of the retail .rdata whose hash equals the fingerprint.
+            table = 2048 + rdata_address(item) - load
+            if not any(sha(data[table:table + n]) == item["rdata_sha256"]
+                       for n in range(4, 4097, 4)):
+                raise ValueError(f"Retail .rdata fingerprint mismatch: {item['name']}")
 
 
 def run_checked(args, **kwargs):
@@ -106,7 +113,7 @@ def validate_external_alignment(symbol, address, assembly):
             raise ValueError(f"Unaligned or out-of-range external access: {symbol}: {line}")
 
 
-def linker_script(address, function_names, symbols, assembly=""):
+def linker_script(address, function_names, symbols, assembly="", rdata_address=None):
     if (type(address) is not int or not 0x80010000 <= address < 0x80200000
             or address % 4):
         raise ValueError("Invalid PS1 code address")
@@ -124,10 +131,32 @@ def linker_script(address, function_names, symbols, assembly=""):
             raise ValueError(f"Invalid external PS1 address: {symbol}")
         validate_external_alignment(symbol, int(value, 16), assembly)
         assignments.append(f"{symbol} = {value};\n")
+    rdata = ""
+    if rdata_address is not None:
+        # Switch jump tables (the routine's own read-only data) are placed at their
+        # retail .rdata address so the lui/lw table references match exactly.
+        if (type(rdata_address) is not int or not 0x80010000 <= rdata_address < 0x80200000
+                or rdata_address % 4):
+            raise ValueError("Invalid PS1 .rdata address")
+        rdata = f".rdata 0x{rdata_address:08X} : SUBALIGN(4) {{ *(.rdata) *(.rodata) }} "
     return ("".join(assignments)
-            + f"SECTIONS {{ .text 0x{address:08X} : SUBALIGN(4) {{ *(.text) }} "
-            "/DISCARD/ : { *(.reginfo) *(.MIPS.abiflags) *(.pdr) "
+            + f"SECTIONS {{ .text 0x{address:08X} : SUBALIGN(4) {{ *(.text) }} " + rdata
+            + "/DISCARD/ : { *(.reginfo) *(.MIPS.abiflags) *(.pdr) "
             "*(.comment) *(.gnu.attributes) } }\n")
+
+
+def rdata_address(item):
+    """Optional retail address of the routine's own .rdata (switch jump tables).
+    Rows that set it also carry rdata_sha256, the fingerprint of the retail table bytes
+    (table bytes stay credited to the data category, not to the routine)."""
+    value = item.get("rdata_address")
+    if value is None:
+        return None
+    if not isinstance(value, str) or not re.fullmatch(r"0x[0-9a-fA-F]{8}", value):
+        raise ValueError(f"Invalid rdata_address: {item['name']}")
+    if not re.fullmatch(r"[0-9a-f]{64}", item.get("rdata_sha256", "")):
+        raise ValueError(f"rdata_address needs rdata_sha256: {item['name']}")
+    return int(value, 16)
 
 
 def compile_worker(manifest):
@@ -155,6 +184,9 @@ def compile_worker(manifest):
         compiler = items[0].get("compiler", manifest["compiler"])
         assembler_flags = items[0].get("assembler_flags", [])
         linker_symbols = items[0].get("linker_symbols", {})
+        rdata = rdata_address(items[0])
+        if any(rdata_address(item) is not None for item in items[1:]):
+            raise ValueError(f"rdata_address only on the first function of {source_path}")
         extra_flags = items[0].get("compiler_extra_flags", [])
         if any(item.get("compiler", manifest["compiler"]) != compiler
                or item.get("compiler_extra_flags", []) != extra_flags
@@ -177,21 +209,22 @@ def compile_worker(manifest):
                 pp.read_text(encoding="utf-8", errors="surrogateescape"), compiler,
                 manifest["compiler_flags"], extra_flags, assembler_flags,
                 manifest["assembler_version"], linker_symbols, base,
-                sorted(item["name"] for item in items), tool_fingerprint]).encode(
+                sorted(item["name"] for item in items), tool_fingerprint]
+                + ([items[0]["rdata_address"]] if rdata is not None else [])).encode(
                     "utf-8", "surrogateescape"))
         suffixes = ("s", "o", "elf")
         if cache is not None and all((cache / f"module.{x}").is_file() for x in suffixes):
             for x in suffixes:
                 shutil.copyfile(cache / f"module.{x}", folder / f"module.{x}")
             script.write_text(linker_script(base, {item["name"] for item in items},
-                                            linker_symbols, asm.read_text()),
+                                            linker_symbols, asm.read_text(), rdata),
                               encoding="ascii")
         else:
             run_checked([f"local/toolchain/{compiler}/cc1",
                          *manifest["compiler_flags"], *extra_flags, pp.relative_to(ROOT).as_posix(),
                          "-o", asm.relative_to(ROOT).as_posix()])
             script_content = linker_script(base, {item["name"] for item in items},
-                                           linker_symbols, asm.read_text())
+                                           linker_symbols, asm.read_text(), rdata)
             with asm.open("rb") as input_file:
                 run_checked(["python3", "tools/maspsx_adapter.py",
                              f"--aspsx-version={manifest['assembler_version']}",
@@ -218,6 +251,7 @@ def compile_worker(manifest):
                 or any(code_sections[0]["data"][cursor - base:])):
             raise ValueError(f"Unexpected code extent: {source_path}")
         if any(s["size"] and s["flags"] & 2 and s["name"] != ".text"
+               and not (rdata is not None and s["name"] == ".rdata")
                for s in linked["sections"]):
             raise ValueError(f"Unexpected allocated data in {source_path}")
         actual_names = {s["name"] for s in linked["symbols"] if s["type"] == 2}
@@ -229,6 +263,10 @@ def compile_worker(manifest):
             code = function_bytes(elf, name)
             exact = (len(symbols) == 1 and symbols[0]["value"] == int(item["address"], 16)
                      and len(code) == item["size"] and sha(code) == item["target_sha256"])
+            if rdata is not None and item is items[0]:
+                # The jump tables must also come out byte-exact at their retail address.
+                tables = [s["data"] for s in linked["sections"] if s["name"] == ".rdata"]
+                exact = exact and len(tables) == 1 and sha(tables[0]) == item["rdata_sha256"]
             result = dict(name=name, address=item["address"], bytes=len(code),
                           compiled_sha256=sha(code), exact=exact)
             results.append(result)
