@@ -21937,6 +21937,21 @@
       "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP (shape as SF1 egs_frame_b.c)."
     },
     {
+      "name": "EGSFrameSetMatrixParent",
+      "address": "0x800254B0",
+      "size": 60,
+      "source_path": "src/recovered/egs_frame_set_matrix_parent.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSFrameSetMatrix": "0x800254EC"
+      },
+      "target_sha256": "ac3d65b7f7b29d9ad0cf7e3e2f625bfa50e70ddf5feeacd08d0ff3eaeeddc415",
+      "sf2_prototype_address": "0x80024744",
+      "source_project": "sf2",
+      "source_provenance": "Ported unchanged from SF2 (claude/sf2-main-a src/recovered/sf2_egsframe_set_matrix_parent.c). Name from SF2 SYPHON.MAP by position (EGSFrameSetMatrix, EGSFrameSetMatrixParent; 60 bytes in both)."
+    },
+    {
       "name": "EGSFrameRotationMatrixOrthonormalize",
       "address": "0x800256F0",
       "size": 104,
@@ -41239,6 +41254,23 @@
       "sf2_prototype_address": "0x80043684",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_i_object_flashlight_hide.c (SF2 main-a agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "ObjectRotatingFlashlightSectorsShow",
+      "address": "0x80045AC8",
+      "size": 164,
+      "source_path": "src/recovered/object_rotating_flashlight_sectors_show.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gLevData": "0x80122430",
+        "EGSDisplayFlashlightSector": "0x80017B98",
+        "gPlayerInfo": "0x8012D79C"
+      },
+      "target_sha256": "c8f8163ccc8974c02e809e968f946e3b3e10cd7c81598af2281c7ab0d969d9b3",
+      "sf2_prototype_address": "0x80043714",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail (shape of iObjectFlashlightSectorsShow). Name from SF2 SYPHON.MAP by position (iObjectFlashlightHide, ObjectRotatingFlashlightSectorsShow; 164 bytes in both)."
     },
     {
       "name": "iObjectFlashlightSectorsShow",
