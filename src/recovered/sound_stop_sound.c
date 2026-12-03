@@ -1,9 +1,9 @@
 #include "sf3/recovered.h"
 
-/* SysStopSound: SYPHON.MAP name by position (between SysFlushXA and iSndCalcVolPan) with the same SF2 references (mSoundSystemInitFlag, mSndBankList, snd_RemoveBank, mSndMMD/mMMD, snd_UnregisterMIDI, mLoopSongUpdateList, mLoopSongUpdateCounter); SF3 also clears one more gp word (sf3_loop_song_extra, authored name). */
+/* SysStopSound: SYPHON.MAP name by position (between SysFlushXA and iSndCalcVolPan) with the same SF2 references (mSoundSystemInitFlag, mSndBankList, snd_RemoveBank, mSndMMD/mMMD, snd_UnregisterMIDI, mLoopSongUpdateList, mLoopSongUpdateCounter); SF3 also clears mXATrash (SF2 MAP name, gp 0x80122668). */
 
-/* mSoundSystemInitFlag, mSndBankList, mSndMMD, mMMD, mLoopSongUpdateList and mLoopSongUpdateCounter are SF2
- * prototype SYPHON.MAP counterpart names; sf3_loop_song_extra (gp word cleared only by SF3) is authored. */
+/* mSoundSystemInitFlag, mSndBankList, mSndMMD, mMMD, mLoopSongUpdateList, mLoopSongUpdateCounter and mXATrash are SF2
+ * prototype SYPHON.MAP counterpart names. */
 typedef struct SfLoopSongView {
     int32_t bank_00;
     int32_t sound_04;
@@ -18,7 +18,7 @@ extern SfAddress mSndMMD;
 extern SfAddress mMMD;
 extern SfLoopSongView mLoopSongUpdateList[];
 extern int32_t mLoopSongUpdateCounter;
-extern int32_t sf3_loop_song_extra;
+extern uint8_t *mXATrash;
 
 void snd_RemoveBank(uint8_t *bank);
 void snd_UnregisterMIDI(uint8_t *block);
@@ -44,7 +44,7 @@ void SysStopSound(void)
             mLoopSongUpdateList[i].word_18 = 0;
         }
         mLoopSongUpdateCounter = 0;
-        sf3_loop_song_extra = 0;
+        mXATrash = 0;
         mSoundSystemInitFlag = 0;
     }
 }
