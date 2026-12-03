@@ -32386,6 +32386,42 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_object_get_transformed_bounding_box.c (SF2 integrator agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "ObjectRadarAdd",
+      "address": "0x80045388",
+      "size": 56,
+      "source_path": "src/recovered/object_radar_add_remove.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gMultiPlayerFlag": "0x80122374",
+        "gPlayerInfo": "0x8012D79C",
+        "InterfaceRadarAddGobj": "0x8005A78C",
+        "InterfaceRadarRemoveGobj": "0x8005A81C"
+      },
+      "target_sha256": "5c44cb41274d8edb3b262ceda2c8eece21ae6986c9400893eb2e7cf024863caa",
+      "sf2_prototype_address": "0x8004305C",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; names from SF2 disc4 SYPHON.MAP (same shape as SF2 ObjectRadarAdd/Remove)."
+    },
+    {
+      "name": "ObjectRadarRemove",
+      "address": "0x800453C0",
+      "size": 56,
+      "source_path": "src/recovered/object_radar_add_remove.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gMultiPlayerFlag": "0x80122374",
+        "gPlayerInfo": "0x8012D79C",
+        "InterfaceRadarAddGobj": "0x8005A78C",
+        "InterfaceRadarRemoveGobj": "0x8005A81C"
+      },
+      "target_sha256": "098c0b8ccaa2d72e42470d4aa2d6d1d9296ec09c7fb57de3196d2a62724412ae",
+      "sf2_prototype_address": "0x80043094",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; names from SF2 disc4 SYPHON.MAP (same shape as SF2 ObjectRadarAdd/Remove)."
+    },
+    {
       "name": "ObjectClearBlinkingRadar",
       "address": "0x800454C8",
       "size": 120,
