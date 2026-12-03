@@ -52,6 +52,44 @@
   },
   "functions": [
     {
+      "name": "ssNearestChainObjectWithin",
+      "source_path": "src/recovered/ss_nearest_chain.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B5AA0",
+      "size": 80,
+      "target_sha256": "5b0f5f41f3547539af8379e5fd513dc9bf158a8fa93c91210d1eadafb32949d4",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "ssNearestChainValid": "0x8012205E",
+        "ssNearestChainDistance": "0x80122064",
+        "ssNearestChainObjectUpdate": "0x800B5924"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). Names are GUESSES (see file comment). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ssNearestChainNop",
+      "source_path": "src/recovered/ss_nearest_chain.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B5AF0",
+      "size": 8,
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "ssNearestChainValid": "0x8012205E",
+        "ssNearestChainDistance": "0x80122064",
+        "ssNearestChainObjectUpdate": "0x800B5924"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). Names are GUESSES (see file comment). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iCollisionTallyUpPositionAdjustments",
       "source_path": "src/recovered/collision_tally_position_adjustments.c",
       "source_project": "sf3_reconstruction",
