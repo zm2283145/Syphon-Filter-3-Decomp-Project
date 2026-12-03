@@ -159,6 +159,21 @@ def rdata_address(item):
     return int(value, 16)
 
 
+def rdata_matches(table, fingerprint):
+    """GNU as pads a MIPS section to a 16-byte multiple; the retail table may be
+    followed directly by the next unit's data. Accept the compiled .rdata when it
+    equals the fingerprint as is, or after dropping up to 12 trailing zero bytes
+    of that padding (word steps)."""
+    for cut in range(0, 13, 4):
+        if cut > len(table) - 4:
+            break
+        if cut and any(table[len(table) - cut:]):
+            break
+        if sha(table[:len(table) - cut]) == fingerprint:
+            return True
+    return False
+
+
 def compile_worker(manifest):
     grouped = defaultdict(list)
     for item in manifest["functions"]:
@@ -266,7 +281,7 @@ def compile_worker(manifest):
             if rdata is not None and item is items[0]:
                 # The jump tables must also come out byte-exact at their retail address.
                 tables = [s["data"] for s in linked["sections"] if s["name"] == ".rdata"]
-                exact = exact and len(tables) == 1 and sha(tables[0]) == item["rdata_sha256"]
+                exact = exact and len(tables) == 1 and rdata_matches(tables[0], item["rdata_sha256"])
             result = dict(name=name, address=item["address"], bytes=len(code),
                           compiled_sha256=sha(code), exact=exact)
             results.append(result)
