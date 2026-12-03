@@ -44822,6 +44822,66 @@
       "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP."
     },
     {
+      "name": "iegsDisplay_80021588",
+      "address": "0x80021588",
+      "size": 1432,
+      "source_path": "src/asm/iegs_display_80021588.s",
+      "linker_symbols": {},
+      "target_sha256": "0e7ee505d417137acd2add51226463e1f5f9213083c4e3aaf86d669785ad2973",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "non-ABI inputs (s3 packet pointer, a3 depth), prologue zeroes stack words and saves a0-a2/v1, trapping add/addi/sub, slt into $at; Counted in the source: 39 trapping add/addi/sub/neg (gcc 2.7.2 emits addu/addiu/subu for C int code), 26 explicit $at uses.",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name is a guess (no map symbol)."
+    },
+    {
+      "name": "EGSDeviceProtectedCall",
+      "address": "0x800111B0",
+      "size": 212,
+      "source_path": "src/asm/egs_device_protected_call.s",
+      "linker_symbols": {},
+      "target_sha256": "c4ef4df5443f1c455dc3e5e87da68e8f89a07535f18eecc904163288464ddf8b",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "saves all s-registers, fp and a0-a3, parks sp/ra in globals through $at for a longjmp-style return, calls through jalr t0; Part of one hand-written module (EGSDeviceProtectedCall, EGSDeviceProtectReturn, _patch1Array, _Patch1) in a single source file.",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name and size from the SF2 prototype SYPHON.MAP (same four symbols, same sizes)."
+    },
+    {
+      "name": "EGSDeviceProtectReturn",
+      "address": "0x80011284",
+      "size": 120,
+      "source_path": "src/asm/egs_device_protected_call.s",
+      "linker_symbols": {},
+      "target_sha256": "b98897c3fb173a3d0c023c37d762a2a960e66f37d3c49f33a67f90bd8b616ac7",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "reloads sp from a global (lui sp / lw sp) and restores the registers saved by EGSDeviceProtectedCall - a longjmp; stores through $at; Part of one hand-written module (EGSDeviceProtectedCall, EGSDeviceProtectReturn, _patch1Array, _Patch1) in a single source file.",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name and size from the SF2 prototype SYPHON.MAP (same four symbols, same sizes)."
+    },
+    {
+      "name": "_patch1Array",
+      "address": "0x800112FC",
+      "size": 48,
+      "source_path": "src/asm/egs_device_protected_call.s",
+      "linker_symbols": {},
+      "target_sha256": "17b0761f87b081d5cf10757ccc89f12be355c70e2e29df288b65b30710dcbcd1",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "48-byte zero-initialised buffer inside .text written by _Patch1 (map symbol _patch1Array; 12 zero words); Part of one hand-written module (EGSDeviceProtectedCall, EGSDeviceProtectReturn, _patch1Array, _Patch1) in a single source file.",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name and size from the SF2 prototype SYPHON.MAP (same four symbols, same sizes)."
+    },
+    {
+      "name": "_Patch1",
+      "address": "0x8001132C",
+      "size": 88,
+      "source_path": "src/asm/egs_device_protected_call.s",
+      "linker_symbols": {},
+      "target_sha256": "00df8fd80de7cecf195a8429c3adac4677099e4ccf92e812798fbd3f11dde465",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "non-ABI inputs t0/t5-t8, trapping add, li into $at, ends with jr t0; Part of one hand-written module (EGSDeviceProtectedCall, EGSDeviceProtectReturn, _patch1Array, _Patch1) in a single source file.",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name and size from the SF2 prototype SYPHON.MAP (same four symbols, same sizes)."
+    },
+    {
       "name": "EGSMathFIXMul",
       "address": "0x80010654",
       "size": 68,
