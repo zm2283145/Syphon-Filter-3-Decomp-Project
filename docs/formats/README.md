@@ -3,13 +3,13 @@
 SF3 (US retail SCUS-94640, single disc) keeps the SF2 formats. This page lists what is
 different; everything else links to the SF1 documents (https://github.com/zm2283145/Syphon-Filter-Decompilation/blob/main/docs/formats) and the SF2 difference
 documents (https://github.com/zm2283145/Syphon-Filter-2-Decomp-Project/blob/main/docs/formats). SF3 has no symbol map of its own; function names come from the SF2
-prototype `SYPHON.MAP`. Assets are not part of ByteMatch tracking. `tools/assets/` is
+prototype `SYPHON.MAP`. Assets are not part of ByteMatch tracking. `docs/formats/tools/` is
 the same stdlib-only tool set as in the SF1/SF2 repos.
 
 ```
-python tools/assets/psxdisc.py "Syphon Filter 3 (USA).bin" extract local/assets/sf3
-python tools/assets/fog.py local/assets/sf3/FOG/AFGHAN1.FOG -x local/assets/sf3/fogx
-python tools/assets/rff.py local/assets/sf3/fogx/AFGHAN1/DLF.RFF -x local/assets/sf3/rffx   # also splits OBJ_*.BNR
+python docs/formats/tools/psxdisc.py "Syphon Filter 3 (USA).bin" extract local/assets/sf3
+python docs/formats/tools/fog.py local/assets/sf3/FOG/AFGHAN1.FOG -x local/assets/sf3/fogx
+python docs/formats/tools/rff.py local/assets/sf3/fogx/AFGHAN1/DLF.RFF -x local/assets/sf3/rffx   # also splits OBJ_*.BNR
 ```
 
 ## Verified unchanged (parsed every block of the extracted levels)
