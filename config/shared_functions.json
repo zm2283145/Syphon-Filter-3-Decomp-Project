@@ -11558,6 +11558,48 @@
       "behavior_notes": "Forwardonefullnullableframeaddressunchanged throughgenuineJAL to iEGSFrameUpdateHierarchyAbove, returnFULLstatusword. No addedNULL/nodeguard/boolean-normalization or fieldaccesses in wrapper. ExistingSfFramepointertype reused. Whole316reference confirms onlyincomingA0 beforeotherargregisterdefs, frame+20/node-parent+20 accesses, earlyfullwordresults24/43 andstatuspropagation. NO hierarchy/matrix/SDKcallee C credit."
     },
     {
+      "name": "EGSFrameGetRotationMatrix",
+      "address": "0x80024C34",
+      "size": 500,
+      "source_path": "src/recovered/frame_get_rotation_matrix.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gEGSIdentityMatrix": "0x8010F0D0",
+        "TransposeMatrix": "0x800F9134",
+        "MulMatrix0": "0x800F9BC8",
+        "EGSMath_MatrixInvert": "0x80023BF4",
+        "CompMatrixLV": "0x800F96E8"
+      },
+      "target_sha256": "545ba1ecfa73747df0edf4921435d87c0b94cfbee2194250493be47a007e5467",
+      "sf2_prototype_address": "0x80023EC8",
+      "source_project": "sf1",
+      "source_provenance": "Ported from SF1 sdk_frame.c/frame_get_matrix.c; names from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "EGSFrameGetMatrix",
+      "address": "0x80024E28",
+      "size": 324,
+      "source_path": "src/recovered/frame_get_rotation_matrix.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gEGSIdentityMatrix": "0x8010F0D0",
+        "TransposeMatrix": "0x800F9134",
+        "MulMatrix0": "0x800F9BC8",
+        "EGSMath_MatrixInvert": "0x80023BF4",
+        "CompMatrixLV": "0x800F96E8"
+      },
+      "target_sha256": "20b39604f03e8201de421315637fbb042f991930598c6321cc89ddd9163b8e8c",
+      "sf2_prototype_address": "0x800240BC",
+      "source_project": "sf1",
+      "source_provenance": "Ported from SF1 sdk_frame.c/frame_get_matrix.c; names from SF2 disc4 SYPHON.MAP."
+    },
+    {
       "name": "FindFreeCallback",
       "address": "0x80021B20",
       "size": 136,
