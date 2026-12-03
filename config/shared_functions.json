@@ -52,6 +52,81 @@
   },
   "functions": [
     {
+      "name": "NPCCombatModeCallback",
+      "source_path": "src/recovered/npc_combat_mode_callback.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80089C54",
+      "size": 16,
+      "target_sha256": "7fce654e2b0a30476343cfca77d235d3121dbbc3ad52e8205782e93460b4bbf7",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "mNPCCombatModeCallback": "0x80121E98"
+      },
+      "sf2_retail_address": "0x800875C4",
+      "sf2_retail_size": 16,
+      "sf2_retail_sha256": "7b5e415043733ddc6a5f725897917b8f206876b227fda8af062bc94f04a2dd9c",
+      "sf2_retail_whole_source_c_verified": true,
+      "sf2_january_prototype_address": "0x80085FD4",
+      "sf2_january_prototype_size": 16,
+      "sf2_january_prototype_sha256": "7877b8876db73d028273fa6bb126b3c5998d09f6cd510017c63d4d5d16b757f3",
+      "sf2_january_prototype_whole_source_c_verified": true,
+      "sf3_august_address": "0x8008B118",
+      "sf3_august_sha256": "204a6a12cbeceb3ad3061df6be7540eca983c01ed58b5de40dd4ddb903b4e6c7",
+      "sf3_october_address": "0x80089D3C",
+      "sf3_october_sha256": "63bf2e291a4031365ade3724a267b12dd5166aabd3fcc16c5f971b2621e6f669",
+      "sf3_demo_ntsc_address": "0x8008A678",
+      "sf3_demo_ntsc_sha256": "d30af29c60ed20fbfdbcf2c2c49dd8d4d65b1977cf521fbc87ce6ff432236e01",
+      "sf3_demo_pal_s_address": "0x80089368",
+      "sf3_demo_pal_s_sha256": "767bdaa5f0511d7b3168c297d134df72a2f2752b725697fba76368b3a25f2664",
+      "regional_linker_symbols": {
+        "august": {
+          "_gp": "0x80123A80",
+          "mNPCCombatModeCallback": "0x8012402C"
+        },
+        "october": {
+          "_gp": "0x80121A58",
+          "mNPCCombatModeCallback": "0x80121FC0"
+        },
+        "demo_ntsc": {
+          "_gp": "0x801223F0",
+          "mNPCCombatModeCallback": "0x801229A8"
+        },
+        "demo_pal_s": {
+          "_gp": "0x801202A0",
+          "mNPCCombatModeCallback": "0x8012081C"
+        }
+      },
+      "sf2_linker_symbols": {
+        "sf2_retail": {
+          "_gp": "0x8011EC64",
+          "mNPCCombatModeCallback": "0x8011F170"
+        },
+        "sf2_january_prototype": {
+          "_gp": "0x8011CACC",
+          "mNPCCombatModeCallback": "0x8011D028"
+        }
+      },
+      "entry_evidence": {
+        "January_MAP_names_complete16_and_mNPCCombatModeCallback_word": true,
+        "all7_selected_complete16_closed_no_calls_no_outside_raw_interior_refs_including_COP": true,
+        "all1792_original_raw32_exchange_cases_with_load_delay_and_neighbor_canaries_passed": true,
+        "release_identity_from_prior_complete40_context_not_generic16_shape_or_hash": true,
+        "selected16_before_canonical_deactivate16_at_Crouch140_minus404": true,
+        "no_new_context_search_or_intervening372_or_caller_or_callee_body_expansion": true,
+        "all447_old_ENTIRE_ELFs_retained": true,
+        "other_January_deactivate16_stays_unqualified_uncompiled_unwaived": true,
+        "rawJ800D6A40_to_other_deactivate_interior80085FE8_remains_unresolved": true,
+        "disc4_unqualified_no_body_or_C_attempt_or_absence_claim": true
+      },
+      "native_relocation": "Only genuine same-cell GP lower16 fields at byte0 LW(op35/base28/destination2) and byte4 SW(op43/base28/value4) vary. Same signed displacement; preserve JR/NOP and all other bits.",
+      "behavior_notes": "Read the aligned min4 word into raw V0 before storing full raw A0 to the same GP cell, then return the previous word. Existing SfAddress32/min4/natural4 and extern-only binding are minimum views, not original target callback type/ABI, ownership, allocation, registration, invocation, safety or atomicity; zero source-data credit.",
+      "source_provenance": "OWN reconstruction using the existing raw32 exchange idiom, no peer or held C/flags/profile import. Separate whole16 qualification after fresh1752JSON/10observations/158sizes/5scalars/38pairs/6ELF headers individually role-resolved BEFORE new selected-body review; R55 store-only12 hits checked against actual unselected publication bindings, historical gap2524/current2348 classified as denominator bookkeeping, context40-address/selected16-size crossfields not actual extents, foreign canonical namespaces retained. All7 full inputs/realbootGP, original MAP/data and prior complete40 identity, full closed16/incoming guards and1792 native cases BEFORE FIRST ordinary existing G8/dont-force-G0 C. FIRST private and unchanged FIRST public all5SF3+actualSF2+January whole16 exact, no variants. Neighbor January deactivate16 remains unresolved/unqualified/uncompiled, not a held retry or guard waiver. No new types/arrays/qualifiers/barriers/profiles/tools/flags/data allocation; old C/APIs/holds/scopes retained. Only this newmain16 is credited; no adjacent/copy/data/callee credit."
+    },
+    {
       "name": "NPCSetDeactivateCallback",
       "source_path": "src/recovered/npc_deactivate_callback.c",
       "source_project": "sf3_reconstruction",

@@ -1,9 +1,21 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **336 exact C functions, 31,180 code bytes**:
-38 source adaptations from SF1, 186 from SF2, and 112 independently reconstructed
+The SF3 retail build now has **337 exact C functions, 31,196 code bytes**:
+38 source adaptations from SF1, 186 from SF2, and 113 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
+
+`NPCCombatModeCallback` adds the complete16 at retail `0x80089C54`,
+immediately before the separately confirmed deactivate exchange. It uses
+the preceding GP word, returning its previous raw value before storing
+the full raw argument. Fresh metadata and whole-function qualification
+precede unchanged first private/public matches in all five SF3 builds,
+actual SF2 and January. The mapped complete40 context identifies the
+release entries; generic16 shapes or identical hashes alone do not.
+Only this16 is new credit. Minimum raw32/aligned-word views imply no
+original callback-target ABI, invocation, registration, atomicity or
+data allocation. January's separate deactivate16 and its unresolved
+interior jump remain unqualified and uncompiled, without a guard waiver.
 
 `NPCSetDeactivateCallback` adds the complete16 at retail `0x80089C64`.
 It returns the previous raw word before storing its raw argument to the
