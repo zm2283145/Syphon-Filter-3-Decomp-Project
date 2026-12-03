@@ -24247,6 +24247,36 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_particle_tear_gas_launcher.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "ParticleUpdateGrenadeLauncher",
+      "address": "0x80073B74",
+      "size": 404,
+      "source_path": "src/recovered/particle_update_grenade_launcher.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "rsin": "0x800F9344",
+        "rand": "0x800F6F60",
+        "ParticleHitWall": "0x80073F78",
+        "mPointSrcLights": "0x80136970",
+        "gSysInfo": "0x8012E2C4",
+        "EGSDisplayPointSourceOn": "0x800179E0",
+        "EGSDisplayPointSourceParams": "0x800179D4",
+        "EGSFrameSetPosition": "0x800258D4",
+        "ParticleInitDirectionZero": "0x8006FA78",
+        "particleInitFlag": "0x80122528",
+        "ParticleInitLifeColorNoInfrared": "0x8006F944",
+        "ParticleInitEmitterPoint": "0x8006F6BC",
+        "ParticleInitEffectTexture": "0x80072360",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "7231d143add33be8c351188f248b89e9163c68bc8723f9406ab1223171356ece",
+      "sf2_prototype_address": "0x8006E680",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_particle_update_grenade_launcher.c (SF2 main-a agent source), adapted: SF3 adds a gSysInfo level-11 check before switching the point light on; name from SF2 disc4 SYPHON.MAP."
+    },
+    {
       "name": "ParticleHitWall",
       "address": "0x80073F78",
       "size": 228,
@@ -35607,6 +35637,24 @@
       "sf2_prototype_address": "0x800680C4",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_movement_execute_reset_function_by_xzlook_at_gobj.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "MovementGobjMoveCAS",
+      "address": "0x8006E1B0",
+      "size": 456,
+      "source_path": "src/recovered/movement_gobj_move_cas.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "iMovementWorldRelative": "0x8006DEB4",
+        "iMovementCharacterRelative": "0x8006D548",
+        "GetSp": "0x800FB5D4"
+      },
+      "target_sha256": "38011cafd3f5d383c64da2b5f99fd674d57360d6b8761c9872eb87eed8a0553e",
+      "sf2_prototype_address": "0x80068E14",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_movement_gobj_move_cas.c (SF2 main-a agent source), adapted: SF3 scratchpad call macros; name from SF2 disc4 SYPHON.MAP."
     },
     {
       "name": "MovementGobjGetSetPositionCAS",
