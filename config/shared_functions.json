@@ -52,6 +52,24 @@
   },
   "functions": [
     {
+      "name": "iFaceListNegateY",
+      "source_path": "src/recovered/face_list_negate_y.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800BC054",
+      "size": 320,
+      "target_sha256": "79308fd885b40ddb5bf158fc0fb126c4c9dc87cea1a1528a894c3faf6c04e67a",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "numNegated": "0x801220A4",
+        "negatedList": "0x801409A8"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iFaceListNegateY: SYPHON.MAP name (SF2 counterpart after CollisionGobjAddFakeFace, same size 320, same numNegated / negatedList globals). Restores (negate == 0) or negates the Y of every face of the list's nodes, tracking negated faces with flag 0x8000. Shared face/flags locals at function scope and a block-local count give retail's register allocation. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "SaveClearData",
       "source_path": "src/recovered/save_clear_data.c",
       "source_project": "sf3_reconstruction",
