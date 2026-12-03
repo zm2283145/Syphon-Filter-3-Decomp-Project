@@ -52,6 +52,81 @@
   },
   "functions": [
     {
+      "name": "PickupObjectIsNotMaxed",
+      "source_path": "src/recovered/pickup_object_is_not_maxed.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800AE9E0",
+      "size": 448,
+      "target_sha256": "4012777a085b98a68a4c18ad6541467da39358d4d49118a5df6c1f211c2dd90d",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "gameObjectsInfo": "0x80121BFC",
+        "mScriptedCamInUse": "0x80122330",
+        "gWeaponPickupAmmo": "0x80132B7C",
+        "PickupSetDataIDs": "0x800AE0F4",
+        "iPickupHandleMatchedWeaponID": "0x800AE8F0",
+        "WeaponHasMaxAmmo": "0x80065700",
+        "StringTakeObjectMsg": "0x800AC7A0",
+        "iPickupObjectTakenMsg": "0x800AE7A0",
+        "sf_pickup_complete_notify": "0x800AE458"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). PickupObjectIsNotMaxed: SYPHON.MAP name (SF2 counterpart between iPickupHandleMatchedWeaponID and iPickupUpdateData; same calls PickupSetDataIDs, iPickupHandleMatchedWeaponID, WeaponHasMaxAmmo, StringTakeObjectMsg, iPickupObjectTakenMsg). SF3 drops SF2's SysPostMessage, takes the 600-unit armour check message type 36 and finishes with sf_pickup_complete_notify. result is set after the first StringTakeObjectMsg call to keep retail's scheduling. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iPickupObjectTakenMsg",
+      "source_path": "src/recovered/pickup_object_taken_msg.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800AE7A0",
+      "size": 336,
+      "target_sha256": "4040501754c4790ffe397ed4f6163529927ebf07bb5c0daead46657f19775528",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gMultiPlayerFlag": "0x80122374",
+        "gPlayerInfo": "0x8012D79C",
+        "gPlayerCameraArray": "0x80129CD0",
+        "TextIsStringShowing": "0x800A9E44",
+        "TextComputeChecksum": "0x800AA56C",
+        "strlen": "0x800FB5B4",
+        "TextChangeStringDuration": "0x800AA4F4",
+        "TextRemoveString": "0x800A9D58",
+        "InterfaceMessage": "0x80063870"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iPickupObjectTakenMsg: SYPHON.MAP name (SF2 counterpart, same TextIsStringShowing/TextComputeChecksum/strlen/TextChangeStringDuration/TextRemoveString/InterfaceMessage sequence). Picks player 1, player 2 (multiplayer) or the shared record like PickupObjectSet; list of 41 message handles at record+1160 with checksums at +164. Index-first address (slot << 2) + list keeps retail's addu operand order. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "SwapExec",
+      "source_path": "src/recovered/swap_exec.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A6C8C",
+      "size": 528,
+      "target_sha256": "e3b7329ccf0d5644a7785b0139d17c484c7b6284089523b0276efe50a8492325",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gCurrentDisc"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "mSwapState": "0x801226F0",
+        "sf3_stream_cd_result": "0x801226F8",
+        "gCurrentDisc": "0x80122358",
+        "gInterface": "0x8011746C",
+        "gStringTable": "0x8013C328",
+        "CdGetDiskType": "0x80101CDC",
+        "SwapCancel": "0x800A6C34",
+        "TextAddString": "0x800A9768",
+        "iStopCD": "0x800A6BEC",
+        "TextAddWindow": "0x800A8700",
+        "TextSetWindowJustification": "0x800A8A40",
+        "CdSync": "0x800F8B18",
+        "CdControl": "0x800F8B80"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). SwapExec: SYPHON.MAP name by position (SwapCancel, SwapExec, SwapStart order as in SF2). Polls the CD shell during a disc swap: CdSync/CdControl status, 'open the lid' and 'insert disc' messages (gStringTable[32/34/35]), CdGetDiskType check, then iStopCD. The window/else copy reproduces retail's lw a0 + move s0,a0; the 32-byte parameter buffer matches the 64-byte frame; gCurrentDisc is lui-addressed (--absolute-externs). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "DamageGasCloud",
       "source_path": "src/recovered/damage_gas_cloud.c",
       "source_project": "sf3_reconstruction",
