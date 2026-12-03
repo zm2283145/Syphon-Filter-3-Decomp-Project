@@ -52,6 +52,96 @@
   },
   "functions": [
     {
+      "name": "iEdgeIsIntersectXZPointToFace",
+      "source_path": "src/recovered/edge_point_to_face.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800BE6D8",
+      "size": 168,
+      "target_sha256": "349aebe6c9c1029fedcf076b54c60aa948b5e0d6a04d933f3e48119a656d1ffa",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "source_provenance": "Decompiled for SF3 (SF2 counterpart unmatched; started from SF2 main-b WIP). Name from the SF2 SYPHON.MAP counterpart (iEdgeIsIntersectXZPointToFace, same size 168). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iEdgeIsIntersectXYPointToFace",
+      "source_path": "src/recovered/edge_point_to_face.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800BE780",
+      "size": 168,
+      "target_sha256": "46fa6bcf1b5f8b9c6e47dc87bd319c4405a6c67a05e61d175a70af7495f61a0e",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "source_provenance": "Decompiled for SF3 (SF2 counterpart unmatched; started from SF2 main-b WIP). Name from the SF2 SYPHON.MAP counterpart (iEdgeIsIntersectXYPointToFace, same size 168). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "FriendlyGobjUpdateAfterCollision",
+      "source_path": "src/recovered/friendly_gobj_update_after_collision.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800AC648",
+      "size": 76,
+      "target_sha256": "178c3ef5b9b0960c91955a5b3016946f17227bfdc46d2a4d8708d2bb9b99e0ec",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iCollisionGobj2HotBoxes": "0x800ABA28",
+        "CollisionClearFakeFaces": "0x800BBDF8"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). FriendlyGobjUpdateAfterCollision: name from the SF2 SYPHON.MAP counterpart (calls iCollisionGobj2HotBoxes then CollisionClearFakeFaces on the scratchpad stack; same size 76). Callee iCollisionGobj2HotBoxes named from the same MAP. Uses the shared SF_SCRATCHPAD_CALL macro pair (sf3/scratchpad.h). Compiled with gcc-2.7.2-psx. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iFaceListCollectGameObjectPolys",
+      "source_path": "src/recovered/face_list_prepare.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800BC658",
+      "size": 148,
+      "target_sha256": "a5e86a66d4e686c13df0ca619037a4b481974d3c5f38c43c9d4eb2375b8b8cac",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "GetSp": "0x800FB5D4",
+        "iFaceListNegateY": "0x800BC054",
+        "iFacelistTransformEmdGameObjectFaces": "0x800BC194",
+        "GobjCollideLoop": "0x8009E95C"
+      },
+      "source_provenance": "Decompiled for SF3 (SF2 counterpart unmatched). Name from the SF2 SYPHON.MAP counterpart iFaceListCollectGameObjectPolys (same order and size); callee names from the same MAP. Scratchpad stack switch via the shared sf3/scratchpad.h sequences (inline asm allowed for the stack switch, listed in agents/_claims/INLINE-ASM-FUNCTIONS.txt). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iFaceListPrepare",
+      "source_path": "src/recovered/face_list_prepare.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800BC6EC",
+      "size": 236,
+      "target_sha256": "826bdad6729334ac874a59ec88c73af62f71e4bdbbe82fce2289a0f01c3e06a5",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "GetSp": "0x800FB5D4",
+        "iFaceListNegateY": "0x800BC054",
+        "iFacelistTransformEmdGameObjectFaces": "0x800BC194",
+        "GobjCollideLoop": "0x8009E95C"
+      },
+      "source_provenance": "Decompiled for SF3 (SF2 counterpart unmatched). Name from the SF2 SYPHON.MAP counterpart iFaceListPrepare (same order and size); callee names from the same MAP. Scratchpad stack switch via the shared sf3/scratchpad.h sequences (inline asm allowed for the stack switch, listed in agents/_claims/INLINE-ASM-FUNCTIONS.txt). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iFaceListRevert",
+      "source_path": "src/recovered/face_list_prepare.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800BC7D8",
+      "size": 236,
+      "target_sha256": "6112562032c4d96821bb22022d39c1da8c8bd9dc24108a5207d147b04c3e0ac2",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "GetSp": "0x800FB5D4",
+        "iFaceListNegateY": "0x800BC054",
+        "iFacelistTransformEmdGameObjectFaces": "0x800BC194",
+        "GobjCollideLoop": "0x8009E95C"
+      },
+      "source_provenance": "Decompiled for SF3 (SF2 counterpart unmatched). Name from the SF2 SYPHON.MAP counterpart iFaceListRevert (same order and size); callee names from the same MAP. Scratchpad stack switch via the shared sf3/scratchpad.h sequences (inline asm allowed for the stack switch, listed in agents/_claims/INLINE-ASM-FUNCTIONS.txt). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "GobjGetViewZ",
       "source_path": "src/recovered/gobj_get_view_z.c",
       "source_project": "sf3_reconstruction",
