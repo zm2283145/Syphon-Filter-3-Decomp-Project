@@ -1,0 +1,32 @@
+#include "sf3/recovered.h"
+
+/* Ported from the SF2 repository source (src/recovered/bones_matrix_transforms.c, SF2 retail 0x800C0320); names from the SF2 SYPHON.MAP. */
+
+void RUARM_MATRIX_TRANSFORM_AFTER_GET(int16_t *m)
+{
+    int32_t v[3][4];
+    v[0][0] = m[0];
+    v[0][1] = m[3];
+    v[0][2] = m[6];
+    v[1][0] = m[1];
+    v[1][1] = m[4];
+    v[1][2] = m[7];
+    v[2][0] = m[2];
+    v[2][1] = m[5];
+    v[2][2] = m[8];
+    v[0][0] = -v[0][0];
+    v[0][1] = -v[0][1];
+    v[0][2] = -v[0][2];
+    v[1][0] = -v[1][0];
+    v[1][1] = -v[1][1];
+    v[1][2] = -v[1][2];
+    m[0] = v[2][0];
+    m[3] = v[2][1];
+    m[6] = v[2][2];
+    m[1] = v[0][0];
+    m[4] = v[0][1];
+    m[7] = v[0][2];
+    m[2] = v[1][0];
+    m[5] = v[1][1];
+    m[8] = v[1][2];
+}
