@@ -28466,6 +28466,22 @@
       }
     },
     {
+      "name": "EGSDisplayHMDCache",
+      "address": "0x800164EC",
+      "size": 372,
+      "source_path": "src/recovered/egs_display_hmd_cache.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "ValidateHMD": "0x8002D1F8",
+        "EGSFrameAddNode": "0x8002497C"
+      },
+      "target_sha256": "d192352998588adc27810d9319a45223051b844d6cc4324d04511ae28afd2b12",
+      "sf2_prototype_address": "0x8001602C",
+      "source_project": "sf2",
+      "source_provenance": "Decompiled from SF3 retail. Name from the SF2 disc4 SYPHON.MAP by position (EGSDisplayHMDCache follows EGSDisplayHAStop in both games; SF3 372 vs SF2 396 bytes). Cache record/entry layout names are guesses."
+    },
+    {
       "name": "EGSFaceListInit",
       "address": "0x80016DCC",
       "size": 88,
