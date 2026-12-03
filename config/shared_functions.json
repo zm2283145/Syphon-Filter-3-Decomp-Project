@@ -7639,6 +7639,23 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_camera_update_mode_independent_move_info.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "iCameraUpdateMoveInfoList",
+      "address": "0x800309CC",
+      "size": 408,
+      "source_path": "src/recovered/camera_update_move_info_list.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "updateBasicMoveInfo": "0x800304D8",
+        "iCameraSeekToTarget": "0x80030B64",
+        "EGSMiscMemcpy": "0x80010750"
+      },
+      "target_sha256": "82e7eb81a51c691a8b3b6a9bc1ef2a52730eaa9137b13aa821c326821171a9cd",
+      "sf2_prototype_address": "0x8002FC68",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled for SF3 from retail bytes; return value held in a uint8_t local (technique from SF2 main-a's iCameraUpdateMoveInfoList match). Name from the SF2 prototype SYPHON.MAP; field names are guesses. Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "CameraUpdate",
       "address": "0x800319F0",
       "size": 88,
@@ -15615,6 +15632,24 @@
       "sf2_prototype_address": "0x80023B28",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_egsframe_create_node.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "EGSFrameAddNode",
+      "address": "0x8002497C",
+      "size": 428,
+      "source_path": "src/recovered/egs_frame_add_node.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSFrameCreateNode": "0x80024894",
+        "EGSFrameUpdateNode": "0x80024C14",
+        "EGSFrameRemoveNode": "0x80024B28",
+        "EGSFrameSetMatrix": "0x800254EC"
+      },
+      "target_sha256": "1a0938f506956ec030ee3f51ca23b0224885c22d3720080140b74f8203ce4969",
+      "sf2_prototype_address": "0x80023C10",
+      "source_project": "sf3",
+      "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a) - same source, SF3 header. Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
       "name": "snd_GetTick",
@@ -37921,6 +37956,24 @@
       "sf3_demo_pal_s_address": "0x800162A0"
     },
     {
+      "name": "EGSDisplayHAStart3",
+      "address": "0x800162B4",
+      "size": 408,
+      "source_path": "src/recovered/egs_display_ha_start3.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayHAStop": "0x8001644C",
+        "FindFreeHAnimation": "0x80016198",
+        "EGSListAdd": "0x80026460",
+        "EGSDisplayHASetCurrentFrame": "0x80017660"
+      },
+      "target_sha256": "cb5f7d90bfff8f1d4f519fb2f6aabb54a7cdcf014abb87f21ab81ebdf67b8dbd",
+      "sf2_prototype_address": "0x80015DF4",
+      "source_project": "sf3",
+      "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a) - same source, SF3 header. Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "ReadVarLen",
       "source_path": "src/recovered/read_var_len.c",
       "source_project": "sf3_reconstruction_from_sf2_map",
@@ -38437,6 +38490,19 @@
       "source_provenance": "Adapted from SF1 natural C and its exact retail/prototype builds. Both SF2 prototype maps name and bound this complete wrapper, and its sole JAL targets mapped ApplyTransposeMatrixLV in SF2; SF2 retail has one fixed-shape aligned counterpart. All five SF3 bodies have the same complete shape with only that JAL relocated. The adapted C compiles exactly in both SF2 prototypes, SF2 retail, and all five SF3 builds under pinned CDK. The callee's own code receives no credit here."
     },
     {
+      "name": "EGSGeometry_GetBoundingBox",
+      "address": "0x80029118",
+      "size": 404,
+      "source_path": "src/recovered/egs_geometry_get_bounding_box.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "target_sha256": "534934b0d383a249d37c255a670b19510f1998074e240cc12c2979bfbd03d8cc",
+      "sf2_prototype_address": "0x80028468",
+      "source_project": "sf3",
+      "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a) - same source, SF3 header. Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "EGSQuatFromAngleAxis",
       "address": "0x800297F4",
       "size": 204,
@@ -38451,6 +38517,19 @@
       "sf2_prototype_address": "0x80028B44",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_egsquat_from_angle_axis.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "EGSQuatToMatrixRot",
+      "address": "0x800298C0",
+      "size": 392,
+      "source_path": "src/recovered/egs_quat_to_matrix_rot.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "target_sha256": "8adf964d0fe5f319347ccc1f7184f50ee13695f031bc5af8025101fef1374c3f",
+      "sf2_prototype_address": "0x80028C10",
+      "source_project": "sf3",
+      "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a) - same source, SF3 header. Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
       "name": "EGSMathINT_ValueGetScaleForMultiplication",
@@ -39256,6 +39335,22 @@
       "sf2_prototype_address": "0x800251A4",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_egstexture_load.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "EGSTextureCreateSprite",
+      "address": "0x80025FE4",
+      "size": 412,
+      "source_path": "src/recovered/egs_texture_create_sprite.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "GetTPage": "0x800F75D0",
+        "POSITION": "0x80142EA8"
+      },
+      "target_sha256": "d44a230631be25eff4adce5b6fc23779c32018385f3473b53f96fae2475d148f",
+      "sf2_prototype_address": "0x80025278",
+      "source_project": "sf3",
+      "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a) - same source, SF3 header. Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
       "name": "EGSTextureGetSpriteXY",
