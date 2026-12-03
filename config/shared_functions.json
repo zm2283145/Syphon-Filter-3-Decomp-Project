@@ -52,6 +52,33 @@
   },
   "functions": [
     {
+      "name": "ActivateSector",
+      "source_path": "src/recovered/activate_sector.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A5EBC",
+      "size": 640,
+      "target_sha256": "27218b97dcb8aab93bfb5f0054e4f8c056b0d41909d92a704b48847fc63c931b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gSectorMap,gStreamFromMemory"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gTerrSector": "0x801223D0",
+        "gSectorMap": "0x80122418",
+        "gSectorsPerBlock": "0x801226E8",
+        "gStreamFromMemory": "0x80121B9C",
+        "AllocateFromTerrainCache": "0x800A47E0",
+        "SectorActivated": "0x800A4B70",
+        "CdPosToInt": "0x800FB13C",
+        "StreamRequest": "0x800A66B0",
+        "TerrainPartCallback": "0x800A4D1C",
+        "TerrainStreamCallback": "0x800A4D2C"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). ActivateSector: name from the SF2 prototype SYPHON.MAP (same position and 640-byte size as SF2 0x8009E2E4; callees AllocateFromTerrainCache, CdPosToInt, StreamRequest, TerrainPartCallback, TerrainStreamCallback and globals gTerrSector, gSectorMap, gSectorsPerBlock from the same MAP refs). Allocates terrain cache blocks for a sector, merges contiguous blocks and queues stream requests; gStreamFromMemory (0x80121B9C) is a guessed name. The block-count array is filled through a struct copy of a 4-halfword initialiser (retail lwl/lwr copy). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "LOSGeometry_GetIntersectLine2AnimFacePlane",
       "source_path": "src/recovered/los_geometry_intersect_line2animfaceplane.c",
       "source_project": "sf3_reconstruction",
