@@ -52,6 +52,100 @@
   },
   "functions": [
     {
+      "name": "ssNpcRadarBlink",
+      "source_path": "src/recovered/script_npc_radar_blink.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B3B4C",
+      "size": 8,
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x800ABA7C",
+      "sf2_prototype_size": 8,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart at 0x800ABA7C (same position in the SF2 ss* sequence and same callee/behaviour; SF3 code differs). Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ssLevelFlagIsSet",
+      "source_path": "src/recovered/script_level_flag_is_set.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B3744",
+      "size": 28,
+      "target_sha256": "9f2a580a4c680fc4d4346315dc78e3d97bb60577b14044de7caa7af469f9fc3b",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "ssLevelFlags": "0x801223F4"
+      },
+      "source_provenance": "Own SF3 C reconstruction of an SF3-specific routine with no SF2/SF1 prototype MAP counterpart; the function name is a best guess in engine style. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ssGabeIsActionMode10",
+      "source_path": "src/recovered/script_gabe_is_mode10.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B3760",
+      "size": 40,
+      "target_sha256": "114e27e76451b0facef1c547c86c735053fa5d5486c992260914c3d9c090cd5a",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C"
+      },
+      "source_provenance": "Own SF3 C reconstruction of an SF3-specific routine with no SF2/SF1 prototype MAP counterpart; the function name is a best guess in engine style. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ssNpcMakeCopAlerted",
+      "source_path": "src/recovered/script_npc_make_cop_alt.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B3A10",
+      "size": 92,
+      "target_sha256": "d3c50b4f60b73520b161c6898da7bad62a5dc5f36b661fe079193e7ba9897c09",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00"
+      },
+      "source_provenance": "Own SF3 C reconstruction of an SF3-specific routine with no SF2/SF1 prototype MAP counterpart; the function name is a best guess in engine style. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ssGobjSetCollisionValue",
+      "source_path": "src/recovered/script_gobj_set_data2.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B49E0",
+      "size": 76,
+      "target_sha256": "3a76d514a553152e7ec635146cb8255600427dafc87e170c11bd64982c058025",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "gameObjectsInfo": "0x80121BFC"
+      },
+      "source_provenance": "Own SF3 C reconstruction of an SF3-specific routine with no SF2/SF1 prototype MAP counterpart; the function name is a best guess in engine style. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "StringReplaceContactMeiXingMsg",
+      "source_path": "src/recovered/string_replace_contact.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800ACAC8",
+      "size": 108,
+      "target_sha256": "54f7608fd108389e31cc2c5e0757eaa0eae1f168070b97bf2b3b70878958fe79",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gContactLianXingMsgH": "0x80122010",
+        "TextIsStringShowing": "0x800A9E44",
+        "TextRemoveString": "0x800A9D58",
+        "InterfaceMessage": "0x80063870",
+        "TextStringMakeNoise": "0x800A9F7C"
+      },
+      "sf2_prototype_address": "0x800A4C44",
+      "sf2_prototype_size": 108,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x800a4c44); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "TextShowStringNow",
       "source_path": "src/recovered/text_show_string_now.c",
       "source_project": "sf3_reconstruction",
