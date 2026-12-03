@@ -20,8 +20,8 @@ LEVEL_FUNCTIONS = ROOT / "config/level_overlay_functions.json"
 def level_modules():
     scope = json.loads(LEVEL_SCOPE.read_text(encoding="utf-8"))
     modules = scope["modules"]
-    if len(modules) != 4 or {row["name"] for row in modules} != {
-            "GENERIC.OVL", "AFRICA1.OVL", "AFRICA2.OVL", "JUNGLE3.OVL"}:
+    if len(modules) != 5 or {row["name"] for row in modules} != {
+            "GENERIC.OVL", "AFRICA1.OVL", "AFRICA2.OVL", "JUNGLE3.OVL", "ARENA1.OVL"}:
         raise ValueError("Unexpected retail level overlay scope")
     return modules
 
