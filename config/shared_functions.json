@@ -9004,6 +9004,23 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_npcdamaged.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "NPCSetHearSound",
+      "address": "0x8007AC34",
+      "size": 244,
+      "source_path": "src/recovered/npc_set_hear_sound.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "gSysInfo": "0x8012E2C4",
+        "gameObjectsInfo": "0x80121BFC"
+      },
+      "target_sha256": "8abd06529062c8aa18adb4c56fd13f0d214eef91eddbbd6c6c204db8524999d7",
+      "sf2_prototype_address": "0x80075140",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP (positional between NPCDamaged and NPCSound)."
+    },
+    {
       "name": "NPCSoundGobj",
       "address": "0x8007B00C",
       "size": 172,
@@ -35828,6 +35845,48 @@
       "source_provenance": "Reconstructed for SF3; names from SF2 disc4 SYPHON.MAP (callee is the preceding ObjectBeamSourceCanHaveLensFlare)."
     },
     {
+      "name": "ObjectBeamRemoveLensFlare",
+      "address": "0x8004820C",
+      "size": 64,
+      "source_path": "src/recovered/object_beam_check_and_destroy.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "ObjectBeamGetLensFlareSourceObject": "0x80048180",
+        "iObjectBeamSetLensFlare": "0x80042A90",
+        "gameObjectsInfo": "0x80121BFC",
+        "gGobjArray": "0x80121C00",
+        "gCameraArray": "0x80123660",
+        "EGSDisplayDeleteAnim": "0x80012E84",
+        "ObjectBeamLightHide": "0x80047F4C"
+      },
+      "target_sha256": "50a41c4fd44851b3eb84ac74a947d07920e15441223242eeae8b7e0600af5f7f",
+      "sf2_prototype_address": "0x80045FC8",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; names from SF2 disc4 SYPHON.MAP (positional after ObjectBeamGetLensFlareSourceObject); callee names at 0x80042A90 / 0x80047F4C are guesses."
+    },
+    {
+      "name": "ObjectBeamCheckAndDestroy",
+      "address": "0x8004824C",
+      "size": 224,
+      "source_path": "src/recovered/object_beam_check_and_destroy.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "ObjectBeamGetLensFlareSourceObject": "0x80048180",
+        "iObjectBeamSetLensFlare": "0x80042A90",
+        "gameObjectsInfo": "0x80121BFC",
+        "gGobjArray": "0x80121C00",
+        "gCameraArray": "0x80123660",
+        "EGSDisplayDeleteAnim": "0x80012E84",
+        "ObjectBeamLightHide": "0x80047F4C"
+      },
+      "target_sha256": "25a8c14bd3cb244aefd5546162a89ab92959dab0b36a8c6cfd24ba33c6a27aeb",
+      "sf2_prototype_address": "0x80046004",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; names from SF2 disc4 SYPHON.MAP (positional after ObjectBeamGetLensFlareSourceObject); callee names at 0x80042A90 / 0x80047F4C are guesses."
+    },
+    {
       "name": "iElectronicStopShockSnd",
       "address": "0x8004832C",
       "size": 36,
@@ -38562,6 +38621,25 @@
       "sf2_prototype_address": "0x80044EF8",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_i_object_explosion_fx.c (SF2 agent source) with the SF3 player camera offset (0xe0->0xf8); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "ObjectHugeExplosion",
+      "address": "0x80047360",
+      "size": 148,
+      "source_path": "src/recovered/object_huge_explosion.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gDeviceDetonated": "0x80122724",
+        "iObjectExplosionFX": "0x800472E8",
+        "ObjectBigFireSndStart": "0x8004857C",
+        "ParticleFireWaveDeath": "0x80073D08",
+        "DamageKillAllPeople": "0x8008E2D0"
+      },
+      "target_sha256": "7848de1f41620d8b65cdbfc5ca1cdc0b9f9478cfa8d90b39c2f1ebda125323fe",
+      "sf2_prototype_address": "0x80044F78",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP (positional between iObjectExplosionFX and ObjectExplosion, same size 148)."
     },
     {
       "name": "ObjectExplosion",
