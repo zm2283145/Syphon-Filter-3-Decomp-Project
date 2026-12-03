@@ -27497,6 +27497,27 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_sys_exe_tick_queue_init.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "SysExeTickQueueTimer",
+      "address": "0x8002D0A8",
+      "size": 212,
+      "source_path": "src/recovered/sys_exe_tick_queue_timer.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gExeTickTimerList": "0x80122290",
+        "EGSListRemove": "0x80026560",
+        "gExeTickTimerPool": "0x80129460",
+        "EGSListAdd": "0x80026460",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "42e9a147e59b5f31c9a65beb35d1999705a4b18992a8fa073a75d869f900e36b",
+      "sf2_prototype_address": "0x8002C298",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled for SF3 from retail bytes. Name from the SF2 prototype SYPHON.MAP; timer list/pool global names are GUESSES. Compiled with gcc-2.7.2-psx, maspsx --dont-force-G0. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "SysExeTickCheckTimerQueue",
       "address": "0x8002D17C",
       "size": 124,
@@ -27659,6 +27680,37 @@
       "sf2_prototype_address": "0x80056C70",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_i_interface_radar_activate.c (SF2 agent source) with SF3 offsets/constants (740->744, 2280->2284, 2316->2320, 2348->2352, 2564->2568, 2536->2540, 2380->2384); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "InterfaceRadarAddGobj",
+      "address": "0x8005A78C",
+      "size": 144,
+      "source_path": "src/recovered/interface_radar_add_gobj.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00"
+      },
+      "target_sha256": "3b2c0f31f3bc49ecc0bfbd11a00b7987db385067658311612eb85e4b88197302",
+      "sf2_prototype_address": "0x80056D28",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled for SF3 from retail bytes. Name from the SF2 prototype SYPHON.MAP; record layout is a guess. Compiled with gcc-2.7.2-cdk. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "InterfaceRadarRemoveGobj",
+      "address": "0x8005A81C",
+      "size": 204,
+      "source_path": "src/recovered/interface_radar_remove_gobj.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "gInterface": "0x8011746C"
+      },
+      "target_sha256": "51d60f5116fb6027feb1d34cffa0d03e95a88d9836682311f594eb1ac27f4182",
+      "sf2_prototype_address": "0x80056D84",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled for SF3 from retail bytes. Name from the SF2 prototype SYPHON.MAP; record layout is a guess. Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
       "name": "iModifyTargetAnimateFactor",
@@ -38969,6 +39021,23 @@
       "sf2_prototype_address": "0x80043094",
       "source_project": "sf3",
       "source_provenance": "Decompiled from SF3 retail; names from SF2 disc4 SYPHON.MAP (same shape as SF2 ObjectRadarAdd/Remove)."
+    },
+    {
+      "name": "ObjectSetBlinkingRadarOn",
+      "address": "0x800453F8",
+      "size": 208,
+      "source_path": "src/recovered/object_set_blinking_radar_on.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "gameObjectsInfo": "0x80121BFC",
+        "gameObjectsModelInfo": "0x801222EC",
+        "ObjectRadarAdd": "0x80045388"
+      },
+      "target_sha256": "85643fcb8704f21fa1d21dc6d8590922db174493ab344b103730a67aef0773f9",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled for SF3 from retail bytes. Name from the SF2 prototype SYPHON.MAP; field names are guesses; callee ObjectRadarAdd from the SF3 ledger. Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
       "name": "ObjectClearBlinkingRadar",
