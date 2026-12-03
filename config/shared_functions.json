@@ -4004,6 +4004,41 @@
       "source_provenance": "Independently reconstructed from both original prototype MAP-named complete 48-byte routines. Unique complete eligible native matches in all eight images vary only at the genuine LUI/LW generatorInfo word-address pair, bound to the existing canonical generator table in each build. First unchanged actual-source compilation is exact in all eight with the ordinary CDK/default-G0 recipe and no GP binding or new flags; each full emitted .text is exactly 48 bytes. Changes only bits 11-13 of the selected word using maximum & 7, with unsigned index-shift/address arithmetic and the observed 16-byte stride. Original formal types, full record layout, ownership and data allocation remain unclaimed."
     },
     {
+      "name": "NPCFindGobjIDForGenerator",
+      "address": "0x80082944",
+      "size": 148,
+      "source_path": "src/recovered/npc_find_gobj_id_for_generator.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "generatorSlotID": "0x80122610",
+        "gGobjArray": "0x80121C00",
+        "npcGenSlotInc": "0x801225F0",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "964eb0085fcd4d21de3e471c868705948b0916e2b14bd58ee0f1e657a528d713",
+      "sf2_prototype_address": "0x8007C704",
+      "source_project": "sf3",
+      "source_provenance": "Authored for SF3 from the retail bytes; names from the SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "NPCGetGeneratorSinglePointPath",
+      "address": "0x800829D8",
+      "size": 144,
+      "source_path": "src/recovered/npc_get_generator_single_point_path.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "generatorInfo": "0x80122308"
+      },
+      "target_sha256": "646fa872ed81dc16f3f93571c5fff570f2776e0438814582bb01d9d61ee21118",
+      "sf2_prototype_address": "0x8007C798",
+      "source_project": "sf3",
+      "source_provenance": "Authored for SF3 from the retail bytes; names from the SF2 disc4 SYPHON.MAP."
+    },
+    {
       "name": "npcInitGenerator",
       "address": "0x80083440",
       "size": 48,
@@ -27866,6 +27901,21 @@
       "sf2_prototype_address": "0x80016CEC",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_init_damage_polys.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "EGSDisplayRegisterFootprint",
+      "address": "0x8001758C",
+      "size": 144,
+      "source_path": "src/recovered/egs_display_register_footprint.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayRegisterDamage": "0x80017200"
+      },
+      "target_sha256": "c891e229538a7060befa2d977f34c808a39ddb1b3109ed28579bb0963e528e0c",
+      "sf2_prototype_address": "0x800170A0",
+      "source_project": "sf3",
+      "source_provenance": "Authored for SF3 from the retail bytes; names from the SF2 disc4 SYPHON.MAP."
     },
     {
       "name": "EGSDisplayRemoveDamage",
