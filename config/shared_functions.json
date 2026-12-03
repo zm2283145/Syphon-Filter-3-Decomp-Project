@@ -4039,6 +4039,30 @@
       "source_provenance": "Authored for SF3 from the retail bytes; names from the SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "NPCAbortGenerator",
+      "address": "0x80083018",
+      "size": 156,
+      "source_path": "src/recovered/npc_abort_generator.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [
+        "-G16"
+      ],
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "generatedID": "0x801225F8",
+        "NPCNumActive": "0x80122614",
+        "GSDeactivateGameObject": "0x800A5CEC",
+        "gameObjectsInfo": "0x80121BFC",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "e63f71a1695b8d6642bb57456aca285556a99c859fdad72c24472a9df49f689a",
+      "sf2_prototype_address": "0x8007CDD0",
+      "source_project": "sf3",
+      "source_provenance": "Authored for SF3 from the retail bytes; names from the SF2 disc4 SYPHON.MAP. cc1 -G16 with a 12-byte gameObjectsInfo view keeps lui addressing beside GP-relative module variables."
+    },
+    {
       "name": "npcInitGenerator",
       "address": "0x80083440",
       "size": 48,
@@ -32613,6 +32637,21 @@
       "sf2_prototype_address": "0x80054674",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_sprite_get.c (SF2 agent source) with SF3 offsets/constants (67->83); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "SpriteGetMulti",
+      "address": "0x80058190",
+      "size": 160,
+      "source_path": "src/recovered/sprite_get_multi.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SpriteGet": "0x800580E4"
+      },
+      "target_sha256": "6a695c62b37a97d9fbe624f2cef4f84cbe5a2e2151c3267fcfac92b5150a61dc",
+      "sf2_prototype_address": "0x80054720",
+      "source_project": "sf3",
+      "source_provenance": "Authored for SF3 from the retail bytes; names from the SF2 disc4 SYPHON.MAP."
     },
     {
       "name": "BulletTextureGet",
