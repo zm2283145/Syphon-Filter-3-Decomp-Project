@@ -52,6 +52,45 @@
   },
   "functions": [
     {
+      "name": "iEdgeGobjFindFloorEdgesAndPutUpFakePolys",
+      "source_path": "src/recovered/edge_gobj_find_floor_edges.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800BFBAC",
+      "size": 328,
+      "target_sha256": "f08d479a7abcfda691e436e25525589537501cb9e9a66810a12a1fb4daaf04b2",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iFriendlyGobjGetEdge0": "0x800BCB14",
+        "iFriendlyGobjPutUpFakeEdgePolys": "0x800BF968"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iEdgeGobjFindFloorEdgesAndPutUpFakePolys: SYPHON.MAP name by position (between iFriendlyGobjPutUpFakeEdgePolys and iFriendlyGobjHandleEdges0, same 328-byte size and callees as the SF2 prototype; 0x800BCB14 = iFriendlyGobjGetEdge0 by the same SF2 reference). Tagged bit test as the static inline used by iFriendlyGobjHandleEdges. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "TextUpdate",
+      "source_path": "src/recovered/text_update.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800AA6AC",
+      "size": 348,
+      "target_sha256": "7f1d4a6eb651576aa6e7895f9512d73ff0a4cebeec4a83919f87ee3054a041ac",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gSystemTick": "0x801223B8",
+        "mLastTextTick": "0x80122008",
+        "mNextUpdate": "0x8012271C",
+        "mWindowList": "0x8013BF78",
+        "iTextUpdateWindow": "0x800AA808",
+        "SysIsPaused": "0x8002C7BC",
+        "SysPostMessage": "0x8002B608",
+        "EGSDisplayQueueInterrupt": "0x800137C8"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). TextUpdate: SYPHON.MAP name by position (after iRunWindowBackground) with the SF2 references; re-arms itself through EGSDisplayQueueInterrupt (as iMaybeTextUpdate does). mLastTextTick is an authored name. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "NPCKillParachuter",
       "source_path": "src/recovered/npc_kill_parachuter.c",
       "source_project": "sf3_reconstruction",
