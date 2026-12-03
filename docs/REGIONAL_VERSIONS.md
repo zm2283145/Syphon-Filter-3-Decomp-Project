@@ -23,7 +23,20 @@ Hashes, load addresses, startup GP values and code-range hashes are pinned in
 `regional/versions.json`. Each code scope runs from `0x80010000` through the
 core `.text` routine `FlushCache`. Its 16 US bytes occur exactly once in
 every regional executable. This is the same convention as the US main-code
-scope. Overlays and data are not yet tracked for the regional versions.
+scope. Data is not tracked for the regional versions.
+
+Overlay code is tracked too, in categories `overlay_code`, `level_overlay_code` and one
+`overlay_<name>` category per file, using file offsets as in the US report. Each US overlay code range
+(six standalone `BIN/*.OVL` files and the four unique FOG level overlays) is mapped into the
+regional file by `regional/tools/overlay_scopes.py`. The first and last US code words must fall
+inside relocation-masked aligned runs. The mapped ranges and their hashes are in
+`regional/overlay_scopes.json`. `regional/tools/match_regional_overlays.py` rebuilds the published
+US overlay C from the eight standard overlay manifests and `config/level_overlay_functions.json`
+in each regional file. It decodes the regional overlay link base from local J/JAL sites, which
+must agree within a file, and the external symbols from relocation sites. Results are in
+`regional/overlays/<VERSION>.json`. The FOG level overlays are read from each build's FOG
+entry 10 into the ignored `analysis/<build>/extracted/LEVEL/`. The `OBJ_*.BNR` modules have no
+published US C yet; `regional/disc_inventory.json` records their hashes.
 
 ## Identical releases (aliases)
 
@@ -124,3 +137,12 @@ Region-specific C (`regional/sources.json`):
 
 Each listed US routine that is not reproduced differs in that build. Where a region-specific
 routine of the same name is verified, the region-specific C replaces it for that build.
+
+| Version | Verified overlay functions | Verified overlay bytes | of overlay code | US overlay groups not reproduced |
+| --- | ---: | ---: | ---: | --- |
+| `SCES_036.97_MAIN` | 239 | 27,012 | 226,456 | MENU.OVL 4, MENU2.OVL 10 |
+| `SCES_036.98_MAIN` | 239 | 27,012 | 226,456 | MENU.OVL 4, MENU2.OVL 10 |
+| `SCES_036.99_MAIN` | 239 | 27,012 | 226,456 | MENU.OVL 4, MENU2.OVL 10 |
+| `SCES_037.00_MAIN` | 239 | 27,012 | 226,456 | MENU.OVL 4, MENU2.OVL 10 |
+| `SCES_037.01_MAIN` | 239 | 27,012 | 226,456 | MENU.OVL 4, MENU2.OVL 10 |
+
