@@ -166,3 +166,28 @@ def category_definitions():
             {"id": "main_sdata", "name": "Main small data (.sdata)"},
             {"id": "sdk_library", "name": "Sony SDK library code (PsyQ, 989snd)"},
             {"id": "level_script", "name": "Level scripts (FOG .SS bytecode)"}]
+
+
+def main_unit_keys():
+    """objdiff unit key of every credited MAIN routine, keyed by (name, address).
+
+    Routine names come from the prototype maps, and SF3 has two kinds of clash:
+    one name at two addresses, and names that differ only by letter case (their
+    report files collide on case-insensitive file systems). A clashing name gets
+    its address appended (Name_8001ABCD); every other name is used as it is.
+    """
+    from collections import Counter
+    rows = [row for manifest in ("shared_functions.json", "sdk_functions.json")
+            for row in json.loads((ROOT / "config" / manifest).read_text(
+                encoding="utf-8"))["functions"]]
+    counts = Counter(row["name"].lower() for row in rows)
+    keys = {}
+    for row in rows:
+        address = int(row["address"], 16)
+        if (row["name"], address) in keys:
+            raise ValueError(f"Duplicate MAIN routine: {row['name']}")
+        keys[(row["name"], address)] = (row["name"] if counts[row["name"].lower()] == 1
+                                        else f"{row['name']}_{address:08X}")
+    if len({key.lower() for key in keys.values()}) != len(keys):
+        raise ValueError("Ambiguous MAIN routine unit names")
+    return keys

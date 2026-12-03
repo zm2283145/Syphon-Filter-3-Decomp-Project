@@ -13,7 +13,8 @@ import shutil
 import struct
 from pathlib import Path, PurePosixPath
 
-from data_progress import (MAIN_CODE_EXCLUSIONS, main_code_exclusions, main_code_total)
+from data_progress import (MAIN_CODE_EXCLUSIONS, main_code_exclusions, main_code_total,
+                           main_unit_keys)
 from data_progress import (MAIN_DATA_SCOPE, SDK_RANGES, extra_data_units,
                            main_code_categories, sdk_range, verify_main_data)
 from level_scripts import SCOPE as LEVEL_SCRIPT_SCOPE
@@ -92,10 +93,7 @@ def validate_report(report, expected_total):
     overlay_data = sum(unit["size"] for unit in overlay if unit["kind"] == "data")
     overlay_matched = sum(unit["size"] for unit in overlay if unit["recovered"])
     main_data = extra_data_units()
-    shared = json.loads((ROOT / "config/shared_functions.json").read_text())
-    sdk = json.loads((ROOT / "config/sdk_functions.json").read_text())
-    function_address = {row["name"]: int(row["address"], 16)
-                        for row in shared["functions"] + sdk["functions"]}
+    function_address = {key: address for (_, address), key in main_unit_keys().items()}
     main_data_by_name = {unit["name"]: unit for unit in main_data}
     main_data_total = sum(unit["size"] for unit in main_data)
     main_data_matched = sum(unit["size"] for unit in main_data if unit["recovered"])
