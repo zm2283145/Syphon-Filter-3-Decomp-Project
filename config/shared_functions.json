@@ -52,6 +52,45 @@
   },
   "functions": [
     {
+      "name": "CollisionGobjUpdate",
+      "source_path": "src/recovered/collision_gobj_update.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80096364",
+      "size": 404,
+      "target_sha256": "a9a30645a89a27e9bc62b73081a76cff2124af97a699131caacc7f6b73333a72",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iCollisionGobjUpdateModeGrab": "0x80092B2C",
+        "iCollisionGobjUpdateModeDetectorMotion": "0x80093A64",
+        "iCollisionGobjHandleLowCeiling": "0x800943E0",
+        "MovementGobjUpdatePosition": "0x80069C90",
+        "EGSFrameUpdateHierarchy": "0x80011084",
+        "iCollisionGobjUpdateFallState": "0x80093A84",
+        "iCollisionGobjUpdateInAir": "0x800ABF10",
+        "iCollisionGobjUpdateRotation": "0x80093E54"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). CollisionGobjUpdate: name and callee names from the SF2 prototype SYPHON.MAP (neighbour after CollisionGobjBasicUpdate_Floor, same 404-byte size and call sequence as SF2 0x8008EF68); per-frame collision update for grab/detector-motion modes. Compiler gcc-2.7.2-cdk. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "CollisionGobjSetModeEdgeGrab",
+      "source_path": "src/recovered/collision_gobj_set_mode_edge_grab.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80093768",
+      "size": 672,
+      "target_sha256": "67e78df76a5a967e61062c084c1efb363a108e03f7326b935ac1e665172a9e21",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EdgeGobjGetUpdatedGrabEdge": "0x800C1048",
+        "EGSMathFIXMul": "0x80010654",
+        "MovementGobjAttachToParent": "0x800695D8",
+        "CollisionGobjSetModeGrab": "0x80092A48",
+        "iCollisionGobjGrabEdgeInitCallback": "0x80093330"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). CollisionGobjSetModeEdgeGrab: name and callee names from the SF2 prototype SYPHON.MAP (same 672-byte size and call sequence as SF2 0x8008C388); copies the grab edge into the free slot of the grab mode, picks the edge-grab type from the two hand frames' distances to the edge, attaches to the edge parent and enters grab mode. Compiler gcc-2.7.2-cdk. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iCollisionRemoveFaceFromListAndDecrementIndex",
       "source_path": "src/recovered/collision_remove_face_from_list.c",
       "source_project": "sf3_reconstruction",
