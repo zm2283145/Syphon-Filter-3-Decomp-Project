@@ -44730,6 +44730,60 @@
       "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP (same address 0x80010444 in SF2)."
     },
     {
+      "name": "__reloc",
+      "address": "0x80010000",
+      "size": 16,
+      "source_path": "src/asm/reloc.s",
+      "linker_symbols": {
+        "__relocDispatch": "0x8002AA18"
+      },
+      "target_sha256": "75fd89cf1a463f6d0d796a800bf9464a86c3e94282a116e3cad7e84018ce088a",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "a bare trampoline (lui/addiu t0 + jr t0, no frame) at the first word of .text; gcc emits direct j/jal. Counted in the source: 0 trapping add/addi/sub/neg (gcc 2.7.2 emits addu/addiu/subu for C int code), 0 explicit $at uses, 0 GTE cop2 transfers/raw cop2 command words.",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP (__reloc at 0x80010000 in SF2 too)."
+    },
+    {
+      "name": "iEGSDisplayAnimateLight",
+      "address": "0x80010010",
+      "size": 652,
+      "source_path": "src/asm/i_egs_display_animate_light.s",
+      "linker_symbols": {},
+      "target_sha256": "044089445a09442549dac7e3bbec409b94dc8df0492f5bb25f13af656cf2896f",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "non-ABI inputs (t0 slot pointer, s2 vertex base, a2 mode), 8-byte frame saving only t0/t8, no ra save, break 0x80 trap; Counted in the source: 23 trapping add/addi/sub/neg (gcc 2.7.2 emits addu/addiu/subu for C int code), 17 explicit $at uses, 0 GTE cop2 transfers/raw cop2 command words.",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name is a GUESS (local label of the hand-written light module, no map symbol in SF1/SF2); module byte-identical in SF2 retail."
+    },
+    {
+      "name": "EGSDisplayRunAnimatedLights",
+      "address": "0x8001029C",
+      "size": 192,
+      "source_path": "src/asm/egs_display_run_animated_lights.s",
+      "linker_symbols": {
+        "iEGSDisplayAnimateLight": "0x80010010"
+      },
+      "target_sha256": "c416e8792ac471c7d3ef76b58c4c9112a2b9506428c172c6ab35878597a73275",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "saves all s-registers and fp without using them, slot pointer passed in t0 (non-ABI); Counted in the source: 2 trapping add/addi/sub/neg (gcc 2.7.2 emits addu/addiu/subu for C int code), 4 explicit $at uses, 0 GTE cop2 transfers/raw cop2 command words.",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP (same address, identical bytes in SF2 retail)."
+    },
+    {
+      "name": "EGSDisplayKillAnimatedLight",
+      "address": "0x8001035C",
+      "size": 188,
+      "source_path": "src/asm/egs_display_kill_animated_light.s",
+      "linker_symbols": {
+        "iEGSDisplayAnimateLight": "0x80010010"
+      },
+      "target_sha256": "fc3bd5e307e2bee15fad73328eaa4c5a3d82a7c6fdb322e7d0414bb85d872851",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "saves all s-registers and fp without using them, slot pointer passed in t0 (non-ABI); Counted in the source: 3 trapping add/addi/sub/neg (gcc 2.7.2 emits addu/addiu/subu for C int code), 2 explicit $at uses, 0 GTE cop2 transfers/raw cop2 command words.",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP (same address, identical bytes in SF2 retail)."
+    },
+    {
       "name": "EGSMathFIXMul",
       "address": "0x80010654",
       "size": 68,
