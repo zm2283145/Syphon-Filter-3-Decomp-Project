@@ -52,6 +52,62 @@
   },
   "functions": [
     {
+      "name": "DamageShowTerrainBulletHole",
+      "source_path": "src/recovered/damage_terrain_bullet_hole.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8008D9AC",
+      "size": 96,
+      "target_sha256": "12f6d28ebf505857148b27c153f663ad11025b1dd52f6eee8f75657ee4163543",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "BulletTextureGet": "0x80058230",
+        "EGSDisplayRegisterDamage": "0x80017200"
+      },
+      "sf2_prototype_address": "0x80086ED0",
+      "sf2_prototype_size": 96,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x80086ed0); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iCollisionINTVectorModulus",
+      "source_path": "src/recovered/collision_int_vector_modulus.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B74D0",
+      "size": 84,
+      "target_sha256": "348bd7ad094fa5a0027618b5fd73528c651892c02e64f3123c905b153c7ed0da",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SquareRoot0": "0x800F9174"
+      },
+      "sf2_prototype_address": "0x800AEEA4",
+      "sf2_prototype_size": 84,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x800aeea4); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "FriendlyRevertPlayerAndCameraFaceListsAfterUse",
+      "source_path": "src/recovered/friendly_revert_face_lists.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800BC960",
+      "size": 100,
+      "target_sha256": "80df4bbff0c7101734dcbff613eebd62ff4084fbc64dc8893a6922d08f60594c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gFaceListPreparedCount": "0x801220A0",
+        "gMultiPlayerFlagFar": "0x80122374",
+        "gPlayerInfoFar": "0x8012D79C",
+        "gPlayer2InfoFar": "0x8012DD30",
+        "iFaceListRevert": "0x800BC7D8"
+      },
+      "sf2_prototype_address": "0x800B3EDC",
+      "sf2_prototype_size": 100,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x800b3edc); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "EGSLensFlareUpdateCamera",
       "source_path": "src/recovered/lens_flare_update_camera.c",
       "source_project": "sf3_reconstruction",
