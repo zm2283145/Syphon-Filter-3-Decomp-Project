@@ -39665,6 +39665,38 @@
       "sf2_prototype_address": "0x800112D0",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_billboard_animate.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "AnimFaceCalculateUnitNormal",
+      "address": "0x80018458",
+      "size": 264,
+      "source_path": "src/recovered/anim_face_calculate_unit_normal.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "OuterProduct0": "0x800F3E18",
+        "LOSVectorNormal": "0x8009C56C"
+      },
+      "target_sha256": "e091eca4e7779e728d71155263a89a8575bfeb1a6e0f952c39f0588b91d1efb9",
+      "sf2_prototype_address": "0x8009605C",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/anim_face_normal.c (SF2 agent source) with the SF3 operand order of OuterProduct0; name from SF2 disc4 SYPHON.MAP. Same map name as the routine at 0x8009D798; its report unit carries the address."
+    },
+    {
+      "name": "cameraUpdate",
+      "address": "0x80030414",
+      "size": 196,
+      "source_path": "src/recovered/camera_update_passes.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iCameraUpdateFrameInfoList": "0x80030858",
+        "iCameraUpdateMoveInfoList": "0x800309CC",
+        "cameraUpdateModeIndependentMoveInfo": "0x800308C4"
+      },
+      "target_sha256": "d6c0503fb8e68ea8471cfa63015a97a78ee2439ceb649a66138b47727ad261a9",
+      "source_project": "sf3",
+      "source_provenance": "Authored for SF3 from the retail bytes (main-a draft); name from the SF2 disc4 SYPHON.MAP (differs from CameraUpdate only by case; its report unit carries the address)."
     }
   ]
 }
