@@ -52,6 +52,36 @@
   },
   "functions": [
     {
+      "name": "iEdgeCheckYRange",
+      "source_path": "src/recovered/edge_check_y_range.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800BF5A8",
+      "size": 396,
+      "target_sha256": "d5c42925b9b16036447f43d97b0745bf25c07b1c27bd05774408dbf6c9cd0575",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iEdgeINT_IsIntersectXZLine2Line": "0x800BD5E8"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iEdgeCheckYRange: name from the SF2 prototype SYPHON.MAP (same 396-byte size and single call to iEdgeINT_IsIntersectXZLine2Line as SF2 0x800B6B20); checks the edge height at the XZ intersection with the object's facing line against the range (optionally widened by the object height). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iFriendlyGobjHandleEdges0",
+      "source_path": "src/recovered/friendly_gobj_handle_edges0.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800BFCF4",
+      "size": 396,
+      "target_sha256": "d7ed7700fcc2a59092751b50c3fcb289182b4da72da7e758573bda1f6f478268",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "iFriendlyGobjHandleEdges": "0x800BF734"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iFriendlyGobjHandleEdges0: name from the SF2 prototype SYPHON.MAP (same 396-byte size and single call to iFriendlyGobjHandleEdges as SF2 0x800B726C); bit test written as the BIT_ARRAY_TEST statement-expression macro, removal through the inlined generic swap. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "CollisionGobjRegisterShake",
       "source_path": "src/recovered/collision_gobj_register_shake.c",
       "source_project": "sf3_reconstruction",
