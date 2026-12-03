@@ -93,6 +93,15 @@ The README badge uses `matched_code_percent`.
    matcher tool bytes. Every function is still linked and compared with its
    committed fingerprint. Both switches are forwarded into WSL; CI does not set them.
 
+   Routines that were hand-written assembly in the original (GTE code, non-ABI
+   register interfaces, trapping add/sub, no compiler frame) may be matched as
+   assembly sources under `src/asm/` (one routine per file). Their ledger rows carry
+   `hand_written_assembly: true` and the per-routine `hand_written_evidence`, take no
+   compiler settings, and are assembled with GNU as (`-march=r3000 -mabi=32 -EL
+   -no-pad-sections`) and linked/verified like C. They count in `main_code` and are
+   also shown on their own in the `main_asm` category, so the C-matched share is
+   `main_code` minus `main_asm`.
+
    For recovered FOG C, verify all 19 original containers and the actual
    main/INIT loading chain, then compile each unique module separately:
 
