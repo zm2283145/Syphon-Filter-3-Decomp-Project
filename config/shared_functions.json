@@ -9812,6 +9812,26 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_npcsurrender.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "NPCSetSurrenderFlag",
+      "address": "0x8007B928",
+      "size": 312,
+      "source_path": "src/recovered/npc_set_surrender_flag.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "NPCSurrender": "0x8007B83C",
+        "gameObjectsInfo": "0x80121BFC",
+        "gWeaponSpriteInfo": "0x80132B78",
+        "PlayerCASInit": "0x8003B178",
+        "CASRequestAction": "0x80043DC4"
+      },
+      "target_sha256": "23601ec9545ecd3b3ee3031c0caa38a3aafd457eb215d1fbf7f3bf29d36d2e33",
+      "sf2_prototype_address": "0x80075D64",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP (positional after NPCSurrender); struct field names are guesses."
+    },
+    {
       "name": "NPCPutFireOnNPCHide",
       "address": "0x8007BC64",
       "size": 168,
