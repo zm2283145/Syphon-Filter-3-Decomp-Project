@@ -23689,6 +23689,26 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_egsdisplay_set_flash_time.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "EGSDisplayInitTextureAnimation",
+      "address": "0x80016E68",
+      "size": 176,
+      "source_path": "src/recovered/egs_display_init_texture_animation.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "EGSMemMalloc": "0x80026274",
+        "gTextureAnimationList": "0x8012197C",
+        "EGSListAdd": "0x80026460",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "8445c4a83aac419f38960be7564add08ceb559871aac0d821eada37b5bac13fb",
+      "sf2_prototype_address": "0x80016998",
+      "source_project": "sf3",
+      "source_provenance": "Authored for SF3 from the retail bytes; names from the SF2 disc4 SYPHON.MAP."
+    },
+    {
       "name": "EGSDisplayGetSectorRotBoxList",
       "address": "0x80016F18",
       "size": 104,
@@ -31744,6 +31764,30 @@
       "sf3_october_address": "0x80017C98",
       "sf3_demo_ntsc_address": "0x80017BEC",
       "sf3_demo_pal_s_address": "0x80017A5C"
+    },
+    {
+      "name": "EGSDisplaySplitScreen",
+      "address": "0x80017C6C",
+      "size": 176,
+      "source_path": "src/recovered/egs_display_split_screen.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "gSplitVertical": "0x8012195D",
+        "vR1": "0x80121A3C",
+        "hR1": "0x80121A2C",
+        "EGSCameraSetReferenceAnim": "0x800160E8",
+        "vR2": "0x80121A44",
+        "hR2": "0x80121A34",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "06198e0130be062d981b53614bcc9729621464d0ff61eddc8935b97286db36f5",
+      "sf2_prototype_address": "0x800177B0",
+      "source_project": "sf3",
+      "source_provenance": "Authored for SF3 from the retail bytes; names from the SF2 disc4 SYPHON.MAP."
     },
     {
       "name": "EGSDisplayBuildPoly4FTrans",
