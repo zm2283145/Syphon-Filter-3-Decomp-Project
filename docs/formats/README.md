@@ -30,7 +30,7 @@ python docs/formats/tools/rff.py local/assets/sf3/fogx/AFGHAN1/DLF.RFF -x local/
 | `FOG2\ARENA01..20.FOG` | multiplayer arenas moved to their own directory; use `MENU2.OVL` instead of `MENU.OVL` |
 | `BIN\MENU2.OVL`, `BIN\TITLE2.OVL` | new code overlays (title/menu split for the extra modes) |
 | `MINIGAME\*.HOG` | mini-game characters, same layout as `MPLAYER\<NAME>1.HOG` (`AMODEL.TIM`, `MODEL.HMD`, `MODELX.HMD`; `MODELX` may be empty) |
-| `MPTITLE.HOG`, `MPTITLE2.HOG` | multiplayer menu TIMs at the disc root; `MPTITLE2` TIMs carry flags `0x80000009` (bit 31 set - not a Sony flag; meaning unknown) |
+| `MPTITLE.HOG`, `MPTITLE2.HOG` | multiplayer menu TIMs at the disc root; `MPTITLE2` TIMs carry flags `0x80000009` (arena pictures) or `0x84000009` (`MG*` character pictures): bits 31 / 26 are not Sony flags and the libgs/libgpu loaders only read bits 0-3; everything else is a standard 8-bit TIM (all 33 convert with `tim.py`). No code testing those bits was found in `TITLE2.OVL` (the only module naming `MPTITLE2`) or the EXE - most likely a converter-tool marker |
 | `MOVIE1.HOG` | single movie HOG (Form 2, sector offsets - [MISC.md](MISC.md)) |
 | `SCENES1.XA`, `TRASH.XA` | standard XA |
 | `DUMMY.DAT` | 27 MB disc filler: text "This is a DUMMY ..." then 0xCD bytes |
