@@ -51,6 +51,7 @@ OVERLAY_BUILDS = {"shared_functions": BUILD,
                   "overlay_menu2_peers": ROOT / "local/build/menu2_peers",
                   "overlay_ovla_menu2": ROOT / "local/build/ovla_menu2",
                   "overlay_ovla_title": ROOT / "local/build/ovla_title"}
+OVLB_BUILD = ROOT / "local/build/overlay_ovlb"
 
 
 def overlay_build_root(item):
@@ -68,6 +69,8 @@ def overlay_build_root(item):
                             "overlay_retail_round19", "overlay_retail_round20",
                             "overlay_retail_round21", "overlay_retail_round22"}:
         return ROOT / "local/build" / item["manifest"] / "retail" / item["function"]
+    if item["manifest"] == "overlay_ovlb":
+        return OVLB_BUILD / Path(item["file"]).stem.upper()
     return OVERLAY_BUILDS[item["manifest"]]
 
 

@@ -69,8 +69,12 @@ def validate_external_alignment(symbol, address, assembly):
     declaration = re.compile(
         rf"\.extern\s+{re.escape(symbol)}\s*(?:,\s*(0[xX][0-9a-fA-F]+|[0-9]+))?\s*")
     sizes = [match[1] for line in lines if (match := declaration.fullmatch(line))]
-    if not sizes or any(size is None or int(size, 16 if size.lower().startswith("0x") else 10) != 1
-                        for size in sizes):
+    def declared(size):
+        return int(size, 16 if size.lower().startswith("0x") else 10)
+    # One-byte objects, or two-byte objects on a halfword boundary, relax the
+    # legacy word alignment. Every direct access is still checked below.
+    if not sizes or any(size is None or declared(size) not in (1, 2)
+                        or address % declared(size) for size in sizes):
         raise ValueError(f"Invalid external PS1 address: {symbol}")
     # Only compiler-declared one-byte objects relax the legacy word alignment.
     # Check direct accesses too: a cast must not allow an unaligned wider load.

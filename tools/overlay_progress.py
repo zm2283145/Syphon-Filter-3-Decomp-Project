@@ -236,7 +236,8 @@ MANIFESTS = (ROOT / "config/shared_functions.json",
              ROOT / "config/overlay_title2_peers.json",
              ROOT / "config/overlay_menu2_peers.json",
              ROOT / "config/overlay_ovla_menu2.json",
-             ROOT / "config/overlay_ovla_title.json")
+             ROOT / "config/overlay_ovla_title.json",
+             ROOT / "config/overlay_ovlb.json")
 
 
 def sha256(data):
@@ -302,6 +303,8 @@ def expected_overlay_units():
                                  "overlay_retail_round13", "overlay_retail_round14",
                                  "overlay_retail_round15", "overlay_retail_round16"}:
                 rows = [manifest["function"]]
+            if manifest_name == "overlay_ovlb":
+                rows = [row for row in rows if row["target_file"] == filename]
             found = [row for row in rows if row["name"] == credit["name"]]
             if len(found) != 1 or found[0]["size"] != size:
                 raise ValueError(f"Invalid credited overlay function: {credit['name']}")
@@ -323,7 +326,7 @@ def expected_overlay_units():
             if manifest_name in {"overlay_functions", "overlay_menu_pending",
                                  "overlay_title_peers", "overlay_title2_peers",
                                  "overlay_menu2_peers", "overlay_ovla_menu2",
-                                 "overlay_ovla_title"} and (
+                                 "overlay_ovla_title", "overlay_ovlb"} and (
                     original.get("target_file") != filename
                     or int(original.get("target_file_offset", "-1"), 16) != offset
                     or original.get("target_file_sha256") != overlay["sha256"]):

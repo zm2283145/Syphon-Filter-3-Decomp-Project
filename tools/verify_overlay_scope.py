@@ -43,7 +43,7 @@ def verify(extracted: Path) -> None:
                  "overlay_retail_round18.json", "overlay_retail_round19.json",
                  "overlay_retail_round20.json", "overlay_retail_round21.json",
                  "overlay_retail_round22.json", "overlay_ovla_menu2.json",
-                 "overlay_ovla_title.json"):
+                 "overlay_ovla_title.json", "overlay_ovlb.json"):
         if (ROOT / "config" / name).is_file():
             manifests[name] = read_json(name)
     data_by_file = {row["file"]: row for row in data["overlays"]}
@@ -166,7 +166,8 @@ def verify(extracted: Path) -> None:
                 assert placements[0]["report_unit"] == credit["report_unit"]
             else:
                 function = next(f for f in source["functions"]
-                                if f["name"] == credit["name"])
+                                if f["name"] == credit["name"]
+                                and f.get("target_file", credit["file"]) == credit["file"])
                 assert function["target_sha256"] == credit["target_sha256"]
                 assert function["size"] == size
             if source_manifest == "overlay_retail_round2.json":
@@ -179,7 +180,8 @@ def verify(extracted: Path) -> None:
             elif source_manifest in ("overlay_functions.json", "overlay_init_functions.json",
                                      "overlay_menu_pending.json", "overlay_title_peers.json",
                                      "overlay_title2_peers.json", "overlay_menu2_peers.json",
-                                     "overlay_ovla_menu2.json", "overlay_ovla_title.json"):
+                                     "overlay_ovla_menu2.json", "overlay_ovla_title.json",
+                                     "overlay_ovlb.json"):
                 assert function.get("target_file", manifests[source_manifest].get("file")) == credit["file"]
                 assert number(function["target_file_offset"]) == start
                 assert function.get("target_file_sha256", row["sha256"]) == row["sha256"]
