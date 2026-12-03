@@ -52,6 +52,26 @@
   },
   "functions": [
     {
+      "name": "DamageDeathCAS",
+      "source_path": "src/recovered/damage_death_cas.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8008D5F8",
+      "size": 232,
+      "target_sha256": "6d154d2adf97d0877092f7c123d32bcef2a9dc6befe02a914cea451a8697833f",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "gPlayerInfo": "0x8012D79C",
+        "gPlayer2Info": "0x8012DD30",
+        "SniperSetMode": "0x80049FE4",
+        "EGSAnimShowDetailDef": "0x80018384"
+      },
+      "sf2_prototype_address": "0x80086B74",
+      "sf2_prototype_size": 232,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x80086b74); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iDamagePacketAlloc",
       "source_path": "src/recovered/damage_packet_alloc.c",
       "source_project": "sf3_reconstruction",
