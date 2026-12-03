@@ -26512,6 +26512,28 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_interface_weapon_change.c (SF2 agent source) with SF3 offsets/constants (2736->2740, 204->228, 2604->2608, 2600->2604, 2740->2744); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "iMakeWeaponMenuSprites",
+      "address": "0x8005E63C",
+      "size": 352,
+      "source_path": "src/recovered/i_make_weapon_menu_sprites.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "WeaponGetPreviousID": "0x80065B8C",
+        "gWeaponSpriteInfo": "0x80132B78",
+        "SpriteGetTemporary": "0x800582EC",
+        "SpriteGetMulti": "0x80058190",
+        "SpriteCreateMulti": "0x80057CD0",
+        "SpriteShowMulti": "0x80057E7C",
+        "SpriteSetMultiXY": "0x80057E04",
+        "WeaponGetNextID": "0x80065C34"
+      },
+      "target_sha256": "b3f62b44e744b5ce35833a4afbb1596805a111352268e92e38326ee8b0219975",
+      "sf2_prototype_address": "0x8005AA14",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP."
+    },
+    {
       "name": "iDestroyWeaponMenuSprites",
       "address": "0x8005E79C",
       "size": 132,
