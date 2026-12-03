@@ -29534,6 +29534,64 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_i_get_target_cursor_position.c (SF2 integrator agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "iInterfaceCountdownDisplay",
+      "address": "0x8005DDD0",
+      "size": 296,
+      "source_path": "src/recovered/i_interface_countdown_display.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "iInterfaceCountdownGenerateString": "0x8005E070",
+        "TextReplaceString": "0x800AAC9C",
+        "TextAddPersistentString": "0x800A9C24",
+        "TextSetStringJustification": "0x800AA01C",
+        "sf_interface_ir_color_80121e50": "0x80121E50",
+        "TextSetStringIntensity": "0x800AAC44",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "ba353ef868c2b9a9af2d05020e736b398b6f801c564505de3ece2dcf1f617b1e",
+      "sf2_prototype_address": "0x8005A244",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_i_interface_countdown_display.c (SF2 main-a agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "iInterfaceCountdownUpdate",
+      "address": "0x8005DF74",
+      "size": 252,
+      "source_path": "src/recovered/i_interface_countdown_update.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayQueueInterrupt": "0x800137C8",
+        "SysPostMessage": "0x8002B608",
+        "iInterfaceCountdownDisplay": "0x8005DDD0",
+        "iInterfaceCountdownPlace": "0x8005DEF8"
+      },
+      "target_sha256": "2c4e94c9183196bd1737795c7e4c5c205604c32c1b5cddc46ef7f0b23c8fcec5",
+      "sf2_prototype_address": "0x8005A3D8",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_i_interface_countdown_update.c (SF2 main-a agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "iInterfaceCountdownGenerateString",
+      "address": "0x8005E070",
+      "size": 268,
+      "source_path": "src/recovered/i_interface_countdown_generate_string.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "rand": "0x800F6F60",
+        "gStringTable": "0x8013C328",
+        "sprintf": "0x800F3170"
+      },
+      "target_sha256": "f607b9b1794ff6913d0d812be0a1d896006ed5823e009255b8a60c80befce1cc",
+      "sf2_prototype_address": "0x8005A4D0",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_i_interface_countdown_generate_string.c (SF2 main-a agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
       "name": "InterfaceStartCountdown",
       "address": "0x8005E1E4",
       "size": 184,
@@ -36514,6 +36572,18 @@
       "sf3_october_address": "0x8004C17C",
       "sf3_demo_ntsc_address": "0x8004CB14",
       "sf3_demo_pal_s_address": "0x8004B958"
+    },
+    {
+      "name": "SniperModeHasNoZoomScope",
+      "address": "0x8004C0F0",
+      "size": 32,
+      "source_path": "src/recovered/sniper_mode_has_no_zoom_scope.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "target_sha256": "5dbe827eb5c2b4f6e546479858a7dfa0d9ff52ed84616db5d162bde8ed422607",
+      "source_project": "sf3",
+      "source_provenance": "AUTHORED name (guess): SF3-only routine between SniperModeHasScope and iTargetProbDistance (no SF2 SYPHON.MAP symbol there); negation of SniperModeHasZoomScope."
     },
     {
       "name": "iTargetProbDistance",
