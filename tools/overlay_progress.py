@@ -234,7 +234,9 @@ MANIFESTS = (ROOT / "config/shared_functions.json",
              ROOT / "config/overlay_retail_round22.json",
              ROOT / "config/overlay_title_peers.json",
              ROOT / "config/overlay_title2_peers.json",
-             ROOT / "config/overlay_menu2_peers.json")
+             ROOT / "config/overlay_menu2_peers.json",
+             ROOT / "config/overlay_ovla_menu2.json",
+             ROOT / "config/overlay_ovla_title.json")
 
 
 def sha256(data):
@@ -320,7 +322,8 @@ def expected_overlay_units():
                 raise ValueError("Credited overlay source manifest differs")
             if manifest_name in {"overlay_functions", "overlay_menu_pending",
                                  "overlay_title_peers", "overlay_title2_peers",
-                                 "overlay_menu2_peers"} and (
+                                 "overlay_menu2_peers", "overlay_ovla_menu2",
+                                 "overlay_ovla_title"} and (
                     original.get("target_file") != filename
                     or int(original.get("target_file_offset", "-1"), 16) != offset
                     or original.get("target_file_sha256") != overlay["sha256"]):

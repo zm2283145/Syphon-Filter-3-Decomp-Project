@@ -1,0 +1,93 @@
+{
+  "version": "SCUS_946.40_MAIN",
+  "compiler": "gcc-2.7.2-psx",
+  "compiler_flags": [
+    "-quiet",
+    "-O2",
+    "-G8",
+    "-mips1",
+    "-mcpu=3000",
+    "-msoft-float"
+  ],
+  "assembler_version": "2.77",
+  "functions": [
+    {
+      "name": "iInitializeOption",
+      "scope": "menu2_overlay",
+      "address": "0x80148500",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 180,
+      "target_sha256": "c131e63346c7bde87ca2e3ad1eac8bcd73580d1684a43bda317590d4cbcfa334",
+      "target_file": "BIN/MENU2.OVL",
+      "target_file_offset": "0x6388",
+      "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "source_path": "src/recovered/menu2_initialize_option.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "MenuGlobal_8014AC44": "0x8014F1EC",
+        "MenuGlobal_80114920": "0x80117688",
+        "MenuCallee_8008CCB8": "0x8008F4F4",
+        "MenuCallee_801438E0": "0x801482DC",
+        "MenuCallee_8008CC64": "0x8008F4A0",
+        "MenuGlobal_8014ADA8": "0x8014F32C",
+        "MenuCallee_801437B4": "0x801481B0"
+      },
+      "source_provenance": "Adapted from MIT-licensed SF2 recovered overlay_menu_round105.c (SF2 MENU iInitializeOption); SF3 uses id start -0x3A and entry base +0x6C74.",
+      "name_source": "SF2 prototype SYPHON.MAP name of the byte-matching SF2 counterpart",
+      "report_unit": "MENU2_iInitializeOption_6388"
+    },
+    {
+      "name": "iMenuStart",
+      "scope": "menu2_overlay",
+      "address": "0x80149EAC",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 200,
+      "target_sha256": "d8949d9e6f108d299c48dab7c4fb9b11434efde4b76197c6e86262f4d46069ba",
+      "target_file": "BIN/MENU2.OVL",
+      "target_file_offset": "0x7D34",
+      "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "source_path": "src/recovered/menu2_menu_start.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "MenuGlobal_80120906": "0x80123666",
+        "MenuCallee_80022428": "0x80022BCC",
+        "MenuCallee_8008D7A0": "0x8008FFC4",
+        "MenuGlobal_8011F668": "0x801223B8",
+        "MenuGlobal_8014AC30": "0x8014F1D8",
+        "MenuGlobal_8014AC34": "0x8014F1DC",
+        "MenuGlobal_8014AC38": "0x8014F1E0",
+        "MenuGlobal_8014AC3C": "0x8014F1E4",
+        "MenuGlobal_8014B0D8": "0x8014F654",
+        "MenuGlobal_8014B0DC": "0x8014F658",
+        "MenuGlobal_8014B1B4": "0x8014F734",
+        "MenuGlobal_8014AEF4": "0x8014F478",
+        "MenuGlobal_8014AC40": "0x8014F1E8",
+        "MenuGlobal_8014AEF8": "0x8014F47C",
+        "MenuGlobal_8014AEE4": "0x8014F468"
+      },
+      "source_provenance": "Adapted from MIT-licensed SF2 recovered overlay_menu_round118.c (SF2 MENU iMenuStart); halfword flag global declared through a byte view for the 2-aligned address.",
+      "name_source": "SF2 prototype SYPHON.MAP name of the byte-matching SF2 counterpart",
+      "report_unit": "MENU2_iMenuStart_7D34"
+    },
+    {
+      "name": "iCreateMultiString",
+      "scope": "menu2_overlay",
+      "address": "0x8014A3B8",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 152,
+      "target_sha256": "52e62520664ce0a0d2ba6e5e2e6dd88976a420a4c21c5a1f3b7884f48c4ea657",
+      "target_file": "BIN/MENU2.OVL",
+      "target_file_offset": "0x8240",
+      "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "source_path": "src/recovered/menu_create_multi_string.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "MenuFormat_80142578": "0x80146D50",
+        "MenuCallee_800F045C": "0x800F3170"
+      },
+      "source_provenance": "Adapted unchanged from MIT-licensed SF2 recovered overlay_menu_round108.c (SF2 MENU iCreateMultiString). Same C also matches SF3 TITLE+0x5614.",
+      "name_source": "SF2 prototype SYPHON.MAP name of the byte-matching SF2 counterpart",
+      "report_unit": "MENU2_iCreateMultiString_8240"
+    }
+  ]
+}

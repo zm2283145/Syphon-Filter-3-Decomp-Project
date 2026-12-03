@@ -48,7 +48,9 @@ OVERLAY_BUILDS = {"shared_functions": BUILD,
                   "overlay_retail_round22": ROOT / "local/build/overlay_retail_round22/retail",
                   "overlay_title_peers": ROOT / "local/build/title_peers",
                   "overlay_title2_peers": ROOT / "local/build/title2_peers",
-                  "overlay_menu2_peers": ROOT / "local/build/menu2_peers"}
+                  "overlay_menu2_peers": ROOT / "local/build/menu2_peers",
+                  "overlay_ovla_menu2": ROOT / "local/build/ovla_menu2",
+                  "overlay_ovla_title": ROOT / "local/build/ovla_title"}
 
 
 def overlay_build_root(item):
