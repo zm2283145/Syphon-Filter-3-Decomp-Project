@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MAIN_DATA_SCOPE = ROOT / "config/main_data_scope.json"
 DATA_OBJECTS = ROOT / "config/data_objects.json"
 SDK_RANGES = ROOT / "config/sdk_ranges.json"
+MAIN_CODE_EXCLUSIONS = ROOT / "config/main_code_exclusions.json"
 SECTION_CATEGORY = {"rdata": "main_rdata", "data": "main_idata", "sdata": "main_sdata"}
 
 
@@ -122,6 +123,29 @@ def sdk_range():
             or any(a["end"] != b["start"] for a, b in zip(runs, runs[1:]))):
         raise ValueError("SDK runs must tile the SDK range")
     return start, end
+
+
+def main_code_exclusions():
+    """Sorted [(start, end, sha256)] of non-code ranges left out of the main_code denominator."""
+    data = json.loads(MAIN_CODE_EXCLUSIONS.read_text(encoding="utf-8"))
+    rows = sorted((int(r["start"], 16), int(r["end"], 16), r["sha256"]) for r in data["ranges"])
+    if data["schema_version"] != 1 or any(
+            s >= e or (s | e) & 3 or e - s != r["size"] for (s, e, _), r in zip(
+                rows, sorted(data["ranges"], key=lambda r: int(r["start"], 16)))):
+        raise ValueError("Invalid main-code exclusion ranges")
+    if any(a[1] > b[0] for a, b in zip(rows, rows[1:])):
+        raise ValueError("Overlapping main-code exclusion ranges")
+    return rows
+
+
+def main_code_total(start, end):
+    """Bytes of [start, end) counted as main code (excluded non-code ranges removed)."""
+    total = end - start
+    for low, high, _ in main_code_exclusions():
+        if not start <= low < high <= end:
+            raise ValueError("Main-code exclusion outside the code range")
+        total -= high - low
+    return total
 
 
 def main_code_categories(address):
