@@ -36927,6 +36927,32 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_weapon_start_throw_grenade.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "WeaponThrowGrenade",
+      "address": "0x80041A58",
+      "size": 424,
+      "source_path": "src/recovered/weapon_throw_grenade.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iWeaponGetGrenadeFromOwner": "0x800419D0",
+        "MovementGobjReset": "0x80068A64",
+        "movementExecuteResetFunction_ByRotation": "0x8006D250",
+        "gPlayerInfo": "0x8012D79C",
+        "sf_gPlayer2Info": "0x8012DD30",
+        "npcGetGrenadeDestination": "0x8007C4A8",
+        "MovementAddGobj": "0x80068FA8",
+        "gCameraArray": "0x80123660",
+        "EGSDisplayAddAnim": "0x80012DE8",
+        "iWeaponGrenadeCB": "0x80040E04",
+        "EGSDisplayQueueInterrupt": "0x800137C8",
+        "SysPostMessage": "0x8002B608"
+      },
+      "target_sha256": "2bfbfaaaf839e86c45ef8f691ccb04697daba61ea0b5247caa357574ee574ec9",
+      "sf2_prototype_address": "0x8003F8B4",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 (claude/sf2-main-a src/recovered/sf2_weapon_throw_grenade.c); SF3 has no level-8 exception, so the flight-mode choice is a three-way if. Name from SF2 SYPHON.MAP by position (SF3 424 vs SF2 444 bytes)."
+    },
+    {
       "name": "PlayerChangeSniperWpnCAS",
       "address": "0x80041C00",
       "size": 136,
