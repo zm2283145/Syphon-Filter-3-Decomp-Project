@@ -39491,6 +39491,37 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_npcget_grenade_link.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "NPCPointActionThrowGrenade",
+      "address": "0x8007F2B8",
+      "size": 612,
+      "source_path": "src/recovered/npcpoint_action_throw_grenade.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gPlayerInfo,gPlayer2Info"
+      ],
+      "linker_symbols": {
+        "npcFindGrenade": "0x8007EB8C",
+        "NPCGetGrenadeLink": "0x8007EF84",
+        "MovementGobjSetOrientationXZ": "0x800683B0",
+        "pcPos": "0x80137C38",
+        "gPlayerInfo": "0x8012D79C",
+        "npcSetGrenadeDestination": "0x8007C4EC",
+        "CASRequestAction": "0x80043DC4",
+        "gExeTick": "0x80122354",
+        "NPCSetLOSFirstSeen": "0x8007E12C",
+        "gPlayer2Info": "0x8012DD30",
+        "gameObjectsInfo": "0x80121BFC",
+        "WeaponGetPlayerFireRate": "0x800681A4",
+        "rand": "0x800F6F60",
+        "NPCChangeWeapon": "0x8007ED8C"
+      },
+      "target_sha256": "74e7b6a8543396c9a200267088c34933c902290f5d09d8d7b5eab7467470fe76",
+      "sf2_prototype_address": "0x800792DC",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail. Name from SF2 SYPHON.MAP by position (NPCThrowGrenade, NPCPointActionThrowGrenade; 612 bytes in both games). gPlayer2Info is a guessed name."
+    },
+    {
       "name": "NPCRollTowardPath",
       "address": "0x8007F51C",
       "size": 284,
@@ -42096,6 +42127,27 @@
       "sf2_prototype_address": "0x8004317C",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_object_special_light_start.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "iObjectSpecialLightCallback",
+      "address": "0x80045748",
+      "size": 512,
+      "source_path": "src/recovered/i_object_special_light_callback.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--absolute-externs=gGobjArray,gPlayerInfo"
+      ],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "gGobjArray": "0x80121C00",
+        "ObjectIDGetPosition": "0x80044FA4",
+        "EGSGeometry_GetFuzzyXZDistancePoint2Point": "0x80027D00",
+        "SysExeTickQueueTimer": "0x8002D0A8"
+      },
+      "target_sha256": "264cf54031029b0df97f67f1126ddcd963014fe60097cc046ecafa6561a64e8f",
+      "sf2_prototype_address": "0x8004334C",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail. Name from SF2 SYPHON.MAP by position (512 bytes in both games). The filter callback receives the current id in a1 (register evidence); group field names are guesses."
     },
     {
       "name": "iObjectFlashlightShow",
