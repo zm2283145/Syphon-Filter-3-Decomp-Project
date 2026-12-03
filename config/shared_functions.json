@@ -52,6 +52,137 @@
   },
   "functions": [
     {
+      "name": "CollisionGobjGetInfo",
+      "source_path": "src/recovered/collision_gobj_get_info.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80092088",
+      "size": 52,
+      "target_sha256": "6873a90532b213c94e5b34e41db75a5fb2635ee2c899bc817cf574f159ae08a7",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x8008AF4C",
+      "sf2_prototype_size": 52,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x8008af4c); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "AnimateInit",
+      "source_path": "src/recovered/animate_init.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A2F20",
+      "size": 36,
+      "target_sha256": "7c6c18150b7c708bb448eb47fce296eaa16c716d206a8ed3e34252a7feac5329",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mAnimateAimListInfo": "0x80139E00"
+      },
+      "sf2_prototype_address": "0x8009B4A0",
+      "sf2_prototype_size": 36,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x8009b4a0); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "DamageShowFlakJacketMsg",
+      "source_path": "src/recovered/damage_flak_jacket_msg.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8008B910",
+      "size": 80,
+      "target_sha256": "b305eb6a23ba7f4ea16f89db11e0e645e981cf5ff87aa57cb0e7dfef92eaf129",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gMultiPlayerFlag": "0x80122374",
+        "gGobjArray": "0x80121C00",
+        "gFlakJacketMarker": "0x8012D88C",
+        "gUseMsgs": "0x8013C0D8",
+        "InterfaceAddMarker": "0x80063900"
+      },
+      "sf2_prototype_address": "0x80085208",
+      "sf2_prototype_size": 80,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x80085208); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "CollisionGobjSetLowCeilingBox",
+      "source_path": "src/recovered/collision_low_ceiling_set.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80094370",
+      "size": 84,
+      "target_sha256": "f9a16f1816e1552ce8fd96d90ff3d2fd23b03f4f87c485832896fd9cf6edc786",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x8008CF90",
+      "sf2_prototype_size": 84,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x8008cf90); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "InitBxv",
+      "source_path": "src/recovered/init_bxv.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8009B464",
+      "size": 60,
+      "target_sha256": "4e8f7578ad38964671d103578349dc0ee6ccc59ed92337ec15f7b011452ede43",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "InitBxv2": "0x8009B074"
+      },
+      "sf2_prototype_address": "0x80093E68",
+      "sf2_prototype_size": 60,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x80093e68); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "AnimateGobj",
+      "source_path": "src/recovered/animate_gobj.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A34E8",
+      "size": 88,
+      "target_sha256": "1bb22d58969534f5a196ffdcc328873e2ea9c6a39352b1e099f699249b0c24d1",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mAnimateAimListInfo": "0x80139E00",
+        "iAnimateGobjAddToAimList": "0x800A2F44"
+      },
+      "sf2_prototype_address": "0x8009BA68",
+      "sf2_prototype_size": 88,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x8009ba68); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "SysStopGobjXA",
+      "source_path": "src/recovered/sound_stop_gobj_xa.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80090894",
+      "size": 80,
+      "target_sha256": "d204d7e8476207db3bd9c232413705f3d3499d41fd5742a18b0c9619a81902bc",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mSndCallbackInfo": "0x801388A0",
+        "SysSoundIsXAPlaying": "0x80090028",
+        "SysStopXA": "0x800907A4"
+      },
+      "sf2_prototype_address": "0x80089828",
+      "sf2_prototype_size": 80,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x80089828); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "EGSCollideGetUntransformedBox",
+      "source_path": "src/recovered/collide_untransformed_box.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80091490",
+      "size": 84,
+      "target_sha256": "5ab8bf8f67c1f5f47cc2dda482a1ea00850418a92afab3804dd3a4c188a665f8",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSAnimGetBox": "0x80018284"
+      },
+      "sf2_prototype_address": "0x8008A354",
+      "sf2_prototype_size": 84,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x8008a354); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "NPCListDelete",
       "source_path": "src/recovered/npc_list_delete.c",
       "source_project": "sf3_reconstruction",
