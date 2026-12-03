@@ -45504,6 +45504,20 @@
       "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP (same address, identical bytes in SF2 retail)."
     },
     {
+      "name": "EGSRotMatYXZ",
+      "address": "0x8001C8AC",
+      "size": 656,
+      "source_path": "src/asm/egs_rot_mat_yxz.s",
+      "linker_symbols": {
+        "rcossin_tbl": "0x8011AA6C"
+      },
+      "target_sha256": "d1e26ef363d3a631ed67b75b6cfb10c6c4a1636484c3d3679e4f7778456fcbae",
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "t7 is the first temporary (lh t7,0(a0)), t0-t9 throughout and v1 never written (1 of 1151 gcc leaf functions), return value set by addu v0,a1,zero at entry, table loads through $at; only caller is the hand-written iEGSDisplayAnimateFromStream. Counted in the source: 0 trapping add/addi/sub/neg (gcc 2.7.2 emits addu/addiu/subu for C int code), 18 explicit $at uses, 0 GTE cop2 transfers/raw cop2 command words.",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP (EGSRotMatYXZ; table rcossin_tbl from the same map)."
+    },
+    {
       "name": "EGSMathFIXMul",
       "address": "0x80010654",
       "size": 68,
