@@ -52,6 +52,24 @@
   },
   "functions": [
     {
+      "name": "iCollisionGobj2HotBoxes",
+      "source_path": "src/recovered/collision_gobj2_hot_boxes.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800ABA28",
+      "size": 352,
+      "target_sha256": "2c1b236f01833489d8394255f507f5759417315b5616fad7327a8f0b1e3b7e40",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "FriendlyGobjGetReferenceY": "0x800AC2C4",
+        "CobjHandleHotBoxXZ": "0x8009A050",
+        "CobjHandleHotBox": "0x8009A0D0",
+        "CobjLoop": "0x8009A4AC"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iCollisionGobj2HotBoxes: SYPHON.MAP name (SF2 counterpart after iTextGetButton, 360 B there; same CobjHandleHotBoxXZ / CobjHandleHotBox handler records and CobjLoop call). Builds the two-handler hotbox query (XZ range 9600, box range 2560) at the gobj position raised by FriendlyGobjGetReferenceY + 105 for player 0/1/-1. Callee names FriendlyGobjGetReferenceY (0x800AC2C4) and CobjLoop (0x8009A4AC) follow the SF2 MAP by position. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "CobjHandleHotBoxXZ",
       "source_path": "src/recovered/cobj_handle_hot_box_xz.c",
       "source_project": "sf3_reconstruction",
