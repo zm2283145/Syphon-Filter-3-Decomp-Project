@@ -15,6 +15,7 @@ CODE_SCOPE = ROOT / "config/overlay_code_scope.json"
 DATA_SCOPE = ROOT / "config/overlay_data_scope.json"
 LEVEL_SCOPE = ROOT / "config/level_overlay_scope.json"
 LEVEL_FUNCTIONS = ROOT / "config/level_overlay_functions.json"
+BNR_SCOPE = ROOT / "config/bnr_module_scope.json"
 
 
 def level_modules():
@@ -24,6 +25,41 @@ def level_modules():
             "GENERIC.OVL", "AFRICA1.OVL", "AFRICA2.OVL", "JUNGLE3.OVL", "ARENA1.OVL"}:
         raise ValueError("Unexpected retail level overlay scope")
     return modules
+
+
+def bnr_modules():
+    """Unique DLF.RFF object-behaviour modules (OBJ_*.BNR); code-only scope, no data credit."""
+    if not BNR_SCOPE.exists():
+        return []
+    scope = json.loads(BNR_SCOPE.read_text(encoding="utf-8"))
+    if scope.get("schema_version") != 1:
+        raise ValueError("Unsupported BNR module scope")
+    modules = scope["modules"]
+    if len({row["id"] for row in modules}) != len(modules):
+        raise ValueError("Duplicate BNR module")
+    for row in modules:
+        start, end = int(row["code"]["start"], 16), int(row["code"]["end"], 16)
+        if (row["file"] != f"BNR/{row['id']}.BNR" or row["name"] != f"{row['id']}.BNR"
+                or row["category_id"] != f"overlay_{row['id'].lower()}"
+                or not row["id"].startswith("OBJ_")
+                or start != 0 or end <= start or end > row["file_size"] or end & 3):
+            raise ValueError(f"Invalid BNR module scope: {row.get('name')}")
+    return modules
+
+
+def bnr_overlay_units():
+    """One target-only code unit per unique BNR module (nothing is credited yet)."""
+    units = []
+    for module in bnr_modules():
+        start, end = int(module["code"]["start"], 16), int(module["code"]["end"], 16)
+        units.append({
+            "name": f"overlay/{module['id']}/unrecovered_{start:05X}_{end:05X}",
+            "file": module["file"], "offset": start, "size": end - start,
+            "target_sha256": module["code"]["sha256"],
+            "kind": "code", "category": "overlay_code", "recovered": False,
+            "symbols": [(f"Unknown_{module['id']}_{start:05X}", 0, end - start)],
+        })
+    return units
 
 
 def level_functions():
@@ -192,6 +228,8 @@ def overlay_categories(item):
     if item["file"].startswith("FOG/"):
         categories.append("level_overlay_code" if item["kind"] == "code"
                           else "level_overlay_data")
+    if item["file"].startswith("BNR/"):
+        categories.append("bnr_module_code")
     categories.append("overlay_" + Path(item["file"]).stem.lower())
     return categories
 
@@ -206,12 +244,17 @@ def category_definitions():
         {"id": "level_overlay_code", "name": "FOG level overlay code"},
         {"id": "level_overlay_data", "name": "FOG level overlay data"},
     ]
+    if bnr_modules():
+        categories.append({"id": "bnr_module_code",
+                           "name": "DLF.RFF object modules (OBJ_*.BNR) code"})
     categories.extend({"id": "overlay_" + row["name"].lower(),
                        "name": row["name"] + ".OVL"}
                       for row in code["overlays"])
     categories.extend({"id": "overlay_" + Path(row["name"]).stem.lower(),
                        "name": row["name"] + " (FOG)"}
                       for row in level_modules())
+    categories.extend({"id": row["category_id"], "name": row["name"] + " (DLF.RFF)"}
+                      for row in bnr_modules())
     categories.extend(data_progress.category_definitions())
     return categories
 
@@ -461,7 +504,8 @@ def expected_overlay_units():
         raise ValueError("Duplicate overlay report unit")
     if len(credits) != sum(unit["recovered"] for unit in units):
         raise ValueError("Credited overlay function has no file")
-    return units + level_overlay_units() + level_overlay_data_units()
+    return (units + level_overlay_units() + level_overlay_data_units()
+            + bnr_overlay_units())
 
 
 def verify_overlay_inputs(executable):
@@ -485,6 +529,13 @@ def verify_overlay_inputs(executable):
                 or sha256(raw[module["code_start"]:module["code_end"]]) != module["code_sha256"]):
             raise ValueError(f"Retail level overlay fingerprint changed: {module['name']}")
         binaries["FOG/" + module["name"]] = raw
+    for module in bnr_modules():
+        raw = (ROOT / module["input"]).read_bytes()
+        start, end = int(module["code"]["start"], 16), int(module["code"]["end"], 16)
+        if (len(raw) != module["file_size"] or sha256(raw) != module["file_sha256"]
+                or sha256(raw[start:end]) != module["code"]["sha256"]):
+            raise ValueError(f"Retail BNR module fingerprint changed: {module['name']}")
+        binaries[module["file"]] = raw
     for unit in expected_overlay_units():
         payload = binaries[unit["file"]][unit["offset"]:unit["offset"] + unit["size"]]
         if len(payload) != unit["size"]:
