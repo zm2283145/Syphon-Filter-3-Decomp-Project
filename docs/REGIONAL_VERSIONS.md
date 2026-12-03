@@ -1,0 +1,105 @@
+# Regional retail builds
+
+The USA retail `SCUS_946.40_MAIN` stays the primary ByteMatch version (see
+[BYTEMATCH.md](BYTEMATCH.md)). Each other retail build with distinct code is a
+separate version under the same
+[ByteMatch project](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project),
+following the SF1 tracker's per-region layout. Releases that are byte-identical
+to a tracked build are recorded as aliases, not as extra versions.
+
+| Version | Release | Main executable | Main code scope |
+| --- | --- | --- | ---: |
+| `SCUS_946.40_MAIN` | USA retail (primary, unchanged) | `SCUS_946.40` | 1,029,392 |
+| `SCES_036.97_MAIN` | PAL English `SCES-03697` | `SCES_036.97` | 1,029,680 |
+| `SCES_036.98_MAIN` | PAL French `SCES-03698` | `SCES_036.98` | 1,029,116 |
+| `SCES_036.99_MAIN` | PAL German `SCES-03699` | `SCES_036.99` | 1,028,704 |
+| `SCES_037.00_MAIN` | PAL Italian `SCES-03700` | `SCES_037.00` | 1,029,116 |
+| `SCES_037.01_MAIN` | PAL Spanish *Sentencia Final* `SCES-03701` | `SCES_037.01` | 1,029,116 |
+
+A version has a ByteMatch artifact once its ledger and report are committed under
+`regional/functions/` and `regional/progress/` and it is listed in the CI matrix.
+
+Hashes, load addresses, startup GP values and code-range hashes are pinned in
+`regional/versions.json`. Each code scope runs from `0x80010000` through the
+core `.text` routine `FlushCache`. Its 16 US bytes occur exactly once in
+every regional executable. This is the same convention as the US main-code
+scope. Overlays and data are not yet tracked for the regional versions.
+
+## Identical releases (aliases)
+
+| Release | Alias of | Evidence |
+| --- | --- | --- |
+| Greatest Hits (NTSC-U) `SCUS-94640` | `SCUS_946.40_MAIN` | Whole disc image SHA256 identical to USA retail |
+| Platinum (PAL-E) `SCES-03697` | `SCES_036.97_MAIN` | Whole disc image identical to PAL-E retail |
+| PAL-E Promo `SCES-03697` | `SCES_036.97_MAIN` | Whole disc image identical to PAL-E retail |
+| Review Prototype Disc (October 2001, PAL-E) | `SCES_036.97_MAIN` | Main executable, all six `BIN/*.OVL` files and all 39 FOG containers are identical; only `DUMMY.DAT` differs |
+
+Older research data labelled `october` (for example `sf3_october_address` in
+`config/shared_functions.json`) therefore describes PAL-E retail code. The
+August 2001 prototype and the two playable demos stay research inputs only
+(see [DEMOS.md](DEMOS.md)).
+
+`regional/disc_inventory.json` records, per release, the SHA256 of the disc
+image, main executable, `SYSTEM.CNF`, the six `BIN/*.OVL` files, the FOG entry-10
+level overlays (`GENERIC`, `AFRICA1`, `AFRICA2`, `JUNGLE3`, `ARENA1`) and
+the `OBJ_*.BNR` code modules inside each FOG's `DLF.RFF`. `GENERIC.OVL` is
+identical in every retail build. All other standalone OVLs, the other four
+level overlays and 25 of the 26 `OBJ_*.BNR` modules differ from US, and they
+also differ between PAL languages.
+
+## What differs from US (main executable)
+
+These counts come from a relocation-masked comparison against the 2,087
+provisional US spans. The mask covers J/JAL targets, LUI hi16 of
+`0x80xx` addresses, the lo16 of instructions that use those registers, and
+gp-relative immediates. This comparison is research only and earns no credit.
+
+* **PAL-E**: about 2,060 spans are byte-identical or differ only by relocation.
+  Changes total about 400 bytes. They include a PAL display-height store added to
+  `EGSDisplayAddMovie` (240) and `EGSDisplayDeleteMovie` (254). They also include
+  single-constant timing/height edits, the boot path string, and a new 104-byte
+  wait loop at `0x8002300C` that polls `GetRCnt(RCntCNT1)` for 250·N
+  horizontal blanks (PAL frame pacing; name not established). That loop pulls
+  the SDK `GetRCnt` into the link, so the root-counter module moves.
+* **PAL-F/G/I/S**: the PAL-E changes, plus localisation changes in the HUD and
+  interface text layout (`0x80059000`-`0x80064FFF`) and in the text system
+  (`0x800A8000`-`0x800B6FFF`). The text-system changes include `TextSetWindowMini` and
+  `iTextGetWindowOffsets`. In total, about 70 spans and 3.0-3.5 KB changed.
+  French, Italian and Spanish share one code layout; German differs slightly.
+
+## Verification and credit
+
+`regional/tools/match_regional.py` takes every published US MAIN match in
+`config/shared_functions.json`, compiles the same tracked C with the same
+compiler, flags and assembler settings, and locates it in each regional
+executable. A location must be a unique relocation-masked occurrence, or the
+occurrence chosen by the anchored function alignment. The tool decodes the
+regional value of every external symbol from the regional relocation sites;
+all sites must agree. It then relinks the object at the regional address. A
+routine earns credit only if the linked bytes equal the regional executable
+and the routine boundaries agree with the US neighbours, or the routine
+structurally ends at `JR RA` after a preceding `JR RA`. Results per version
+are in `regional/functions/<VERSION>.json` (`functions` = verified,
+`not_verified` = reason). Matches shared by several versions are counted in
+each version. Do not add them up as unique reconstruction work.
+
+Region-specific C (routines whose regional code differs from US) lives under
+`regional/src/` and is listed in `regional/sources.json`. It follows the same
+rule. Nothing under `regional/` is part of the US report's source digest, so
+regional updates do not invalidate the US ByteMatch provenance.
+
+## Regenerate (local, needs the extracted executables)
+
+```powershell
+python regional\tools\match_regional.py --discover --analysis-root D:\Claude\SF3\analysis
+python regional\tools\match_regional.py --verify
+python regional\tools\report_regional.py --generate --analysis-root D:\Claude\SF3\analysis
+python regional\tools\report_regional.py --verify
+```
+
+Commit `regional/functions/*.json` and `regional/progress/<VERSION>/{report,build,provenance}.json`.
+CI (`regional` job in `.github/workflows/bytematch.yml`, ROM-free) rebuilds
+every recorded routine at its regional address with the recorded symbols. It
+checks the report totals and provenance, then uploads one
+`<VERSION>_report` artifact per version. The job is `continue-on-error` so it
+never blocks the US report.

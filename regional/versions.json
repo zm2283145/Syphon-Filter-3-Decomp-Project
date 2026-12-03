@@ -1,0 +1,115 @@
+{
+ "schema_version": 1,
+ "reference_version": "SCUS_946.40_MAIN",
+ "scope": "Main executable code only, 0x80010000 up to and including the core .text FlushCache routine. Overlays and data are not tracked for regional builds yet.",
+ "credit_rule": "Only published SF3 C that rebuilds byte-for-byte at the regional address earns credit; relocation-masked similarity earns none.",
+ "versions": [
+  {
+   "version": "SCES_036.97_MAIN",
+   "build": "pal-e",
+   "label": "PAL English retail (SCES-03697)",
+   "executable": "SCES_036.97",
+   "executable_sha256": "f12c48e76a63b6029bd486be2cce2ac4aea63f0c57b511ed4aace040d9cc60e6",
+   "disc_image_sha256": "62a3208c8d1ab3d73fa9372bd3d1e52621b11336c80387b9eeb716cba4cc1d66",
+   "volume_identifier": "SCES_03697",
+   "load_address": "0x80010000",
+   "entry": "0x800FB58C",
+   "runtime_gp": "0x80121A58",
+   "code_start": "0x80010000",
+   "code_end_exclusive": "0x8010B630",
+   "code_sha256": "152f2463b80691aa4bc66bde071394338a0b51151a76e038b7daf20c49b651c2",
+   "code_end_evidence": "Core .text ends with the 16-byte SDK FlushCache routine; its US bytes (0x8010B500) occur exactly once in this executable."
+  },
+  {
+   "version": "SCES_036.98_MAIN",
+   "build": "pal-f",
+   "label": "PAL French retail (SCES-03698)",
+   "executable": "SCES_036.98",
+   "executable_sha256": "bb5a8a4acf41c0c4f631d93a8aa547dd5fc99d3cdc46e56a66341d68a6cbf553",
+   "disc_image_sha256": "ee9ce021c1ab4ea275396b587c35d2d095fa43a3fe1bacc954d79ec70b188387",
+   "volume_identifier": "SCES_03698",
+   "load_address": "0x80010000",
+   "entry": "0x800FB358",
+   "runtime_gp": "0x801217D4",
+   "code_start": "0x80010000",
+   "code_end_exclusive": "0x8010B3FC",
+   "code_sha256": "15ec0767e880c4ac1514432f89ebccff27f52cf8322e6b0aaae55e909fc2a2d9",
+   "code_end_evidence": "Core .text ends with the 16-byte SDK FlushCache routine; its US bytes (0x8010B500) occur exactly once in this executable."
+  },
+  {
+   "version": "SCES_036.99_MAIN",
+   "build": "pal-g",
+   "label": "PAL German retail (SCES-03699)",
+   "executable": "SCES_036.99",
+   "executable_sha256": "3a995986a211d85fc71858e87e291f87a934c6e1eb91eabbc356d038d5b0b8e4",
+   "disc_image_sha256": "800d600dd50346ef5fa7c32e61a07da2c87cdd862d676a93919b1e1c1b5e7d71",
+   "volume_identifier": "SCES_03699",
+   "load_address": "0x80010000",
+   "entry": "0x800FB1BC",
+   "runtime_gp": "0x80121634",
+   "code_start": "0x80010000",
+   "code_end_exclusive": "0x8010B260",
+   "code_sha256": "47d68c46c995e6f332d8ef54df15c956e7aded1efdd336f7f4e747d1fd5d364f",
+   "code_end_evidence": "Core .text ends with the 16-byte SDK FlushCache routine; its US bytes (0x8010B500) occur exactly once in this executable."
+  },
+  {
+   "version": "SCES_037.00_MAIN",
+   "build": "pal-i",
+   "label": "PAL Italian retail (SCES-03700)",
+   "executable": "SCES_037.00",
+   "executable_sha256": "d6d71b57976a8a48483b5c23d5a887a8a6ae469bc52e3be627e9bff83458fa3c",
+   "disc_image_sha256": "782f54db626f41d59789437200d9262ebf2f3e5f1e0e78d47ea53ea6de39c896",
+   "volume_identifier": "SCES_03700",
+   "load_address": "0x80010000",
+   "entry": "0x800FB358",
+   "runtime_gp": "0x801217D4",
+   "code_start": "0x80010000",
+   "code_end_exclusive": "0x8010B3FC",
+   "code_sha256": "70c458914a49055f71b814edcdaa73c6542ed696de276602cf5ff3c18499de8c",
+   "code_end_evidence": "Core .text ends with the 16-byte SDK FlushCache routine; its US bytes (0x8010B500) occur exactly once in this executable."
+  },
+  {
+   "version": "SCES_037.01_MAIN",
+   "build": "pal-s",
+   "label": "PAL Spanish retail \"Sentencia Final\" (SCES-03701)",
+   "executable": "SCES_037.01",
+   "executable_sha256": "6c28535cea19ceefdd5cf573bdcb8e6d1650980f8b279777c0fd4b76ce461816",
+   "disc_image_sha256": "8f66e94bdb27bfde8118cd825362988b4c2ec1c22b316afc518bb98fb671f493",
+   "volume_identifier": "SF3",
+   "load_address": "0x80010000",
+   "entry": "0x800FB358",
+   "runtime_gp": "0x801217D4",
+   "code_start": "0x80010000",
+   "code_end_exclusive": "0x8010B3FC",
+   "code_sha256": "9eb5b632a064c55f8f68dd9dd1ac9b3c292db6f4e15803d132a782cf0db088ab",
+   "code_end_evidence": "Core .text ends with the 16-byte SDK FlushCache routine; its US bytes (0x8010B500) occur exactly once in this executable."
+  }
+ ],
+ "aliases": [
+  {
+   "alias": "Syphon Filter 3 Greatest Hits (NTSC-U) [SCUS-94640]",
+   "of": "SCUS_946.40_MAIN",
+   "evidence": "Whole disc image SHA256 identical to the USA retail image",
+   "disc_image_sha256": "2c36429649e50036fd5c9187bdc3ff23e04039499e7cdf1aba5cfd5a3badcb38"
+  },
+  {
+   "alias": "Syphon Filter 3 Platinum (PAL-E) [SCES-03697]",
+   "of": "SCES_036.97_MAIN",
+   "evidence": "Whole disc image SHA256 identical to PAL-E retail",
+   "disc_image_sha256": "62a3208c8d1ab3d73fa9372bd3d1e52621b11336c80387b9eeb716cba4cc1d66"
+  },
+  {
+   "alias": "Syphon Filter 3 (PAL-E) [SCES-03697] (Promo)",
+   "of": "SCES_036.97_MAIN",
+   "evidence": "Whole disc image SHA256 identical to PAL-E retail",
+   "disc_image_sha256": "62a3208c8d1ab3d73fa9372bd3d1e52621b11336c80387b9eeb716cba4cc1d66"
+  },
+  {
+   "alias": "Syphon Filter 3 Review Prototype Disc (October 2001) (PAL-E)",
+   "of": "SCES_036.97_MAIN",
+   "evidence": "Main executable, all six BIN/*.OVL and all FOG containers identical to PAL-E retail; only DUMMY.DAT differs",
+   "disc_image_sha256": "d25db16f1753fad749b8250279542a7392917bc96bd4c12cfd1ca6b0bfd49465",
+   "executable_sha256": "f12c48e76a63b6029bd486be2cce2ac4aea63f0c57b511ed4aace040d9cc60e6"
+  }
+ ]
+}
