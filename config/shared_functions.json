@@ -41194,6 +41194,23 @@
       "source_provenance": "Reconstructed for SF3; names from SF2 disc4 SYPHON.MAP. An unused one-word local reproduces the retail 8-byte frame."
     },
     {
+      "name": "LoopThroughBitField",
+      "address": "0x800180D8",
+      "size": 312,
+      "source_path": "src/recovered/loop_through_bit_field.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gTerrSector": "0x801223D0",
+        "gameObjectsInfo": "0x80121BFC",
+        "EGSListAdd": "0x80026460"
+      },
+      "target_sha256": "7b411c4b41868d28133186517a5074bf2a2478cc051f6d9ef40a00cfef37c8d4",
+      "sf2_prototype_address": "0x80017C6C",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled for SF3 from retail bytes. Name from the SF2 prototype SYPHON.MAP. The GTE leading-zero count uses the gte_lzc inline-asm macro (sf3/gte.h, listed in INLINE-ASM-FUNCTIONS.txt); one empty register barrier keeps the scheduling of retail (listed in ASM-BARRIER-FUNCTIONS.txt). Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "CreateMonitorAnimList",
       "address": "0x80018210",
       "size": 84,
