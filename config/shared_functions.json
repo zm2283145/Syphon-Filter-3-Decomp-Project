@@ -32897,6 +32897,21 @@
       "sf3_demo_pal_s_address": "0x80047058"
     },
     {
+      "name": "ObjectFlashlightSetParams",
+      "address": "0x80047984",
+      "size": 144,
+      "source_path": "src/recovered/object_flashlight_set_params.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gameObjectsInfo": "0x80121BFC",
+        "EGSDisplayFlashlightParams": "0x80017AE8"
+      },
+      "target_sha256": "065b340e864656b9743b49584e170f1b86c44062088003027df6f32ef77a31fa",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name is a guess (no SF1/SF2 counterpart)."
+    },
+    {
       "name": "ObjectBeamSourceCanHaveLensFlare",
       "address": "0x80048128",
       "size": 88,
@@ -33289,6 +33304,18 @@
       "sf2_prototype_address": "0x80031680",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_i_game_camera_reset_frame_info.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "iGameCameraGetTargetHeightOffset",
+      "address": "0x800324B0",
+      "size": 144,
+      "source_path": "src/recovered/i_game_camera_get_target_height_offset.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "target_sha256": "cae98c06edd17b9bff42f5eac737d50b37741865d6cf107cfd873472dbc0cd87",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name is a guess (no SF1/SF2 counterpart)."
     },
     {
       "name": "GameCameraGetDirectionToTarget",
