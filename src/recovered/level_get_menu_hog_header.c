@@ -1,7 +1,10 @@
-/* LevelGetMenuHogHeader: name by position from the SF2 prototype SYPHON.MAP (between LevelObjectiveAdd and
- * CameraActivate); SF3 returns a constant (704) - meaning is a guess. */
-int LevelGetMenuHogHeader(void)
-{
-    return 704;
-}
+#include <stdint.h>
 
+/* LevelGetMenuHogHeader: SF2 SYPHON.MAP name by position (LevelObjectiveAdd, LevelGetMenuHogHeader; 12 bytes in both
+ * games). Returns the loaded menu HOG header; gLevelMenuHogHeader is a guessed name. */
+extern void *gLevelMenuHogHeader; /* name is a guess */
+
+void *LevelGetMenuHogHeader(void)
+{
+    return gLevelMenuHogHeader;
+}
