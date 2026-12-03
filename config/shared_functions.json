@@ -52,6 +52,27 @@
   },
   "functions": [
     {
+      "name": "iDamagePacketAlloc",
+      "source_path": "src/recovered/damage_packet_alloc.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8008A0E8",
+      "size": 176,
+      "target_sha256": "d975e748fc784acf9d7837cd4d2777eda677fcc8f5f518b77b88dbd0e6266cc6",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "damagePacketList": "0x80138654",
+        "damagePacketListStart": "0x8012263D",
+        "damagePacketListAllocIndex": "0x8012263E"
+      },
+      "sf2_prototype_address": "0x800839A4",
+      "sf2_prototype_size": 176,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x800839a4); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "CollisionInit",
       "source_path": "src/recovered/collision_init.c",
       "source_project": "sf3_reconstruction",
