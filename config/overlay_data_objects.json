@@ -145,6 +145,228 @@
           "evidence": "<ovl>.data: from code_end in config/overlay_code_scope.json to the last nonzero word (config/overlay_data_scope.json); the zero tail stays unclassified (BSS or padding, no SF3 map to separate them)."
         }
       ]
+    },
+    "FOG/AFRICA1.OVL": {
+      "sha256": "770e9a61fee41f6de5c8d818b7da004d1fea539b9aa0ce49c98e084f5ccbbd87",
+      "load_address": "0x80150950",
+      "load_address_evidence": "runtime_load_address of config/level_overlay_functions.json",
+      "sections": [
+        {
+          "section": "data",
+          "start": "0x0",
+          "end": "0x4",
+          "evidence": "Overlay id word (SF2 prototype maps: <ovl>$SN_OVL_* 4 bytes before the 8-aligned <ovl>.rdata); bytes 4-7 are alignment padding."
+        },
+        {
+          "section": "rdata",
+          "start": "0x8",
+          "end": "0x28",
+          "evidence": "Pre-code bytes after the id word and its padding, up to code_start in config/level_overlay_scope.json."
+        },
+        {
+          "section": "data",
+          "start": "0x64",
+          "end": "0x68",
+          "evidence": "Post-code bytes up to meaningful_end (before the 0xCD sector padding) in config/level_overlay_scope.json."
+        }
+      ],
+      "input": "local/level_overlays/AFRICA1.OVL"
+    },
+    "FOG/AFRICA2.OVL": {
+      "sha256": "d472e1166102bcb5db9e58b8ed9b6281970aa3671de68f0c52dda04c729ffb63",
+      "load_address": "0x80150950",
+      "load_address_evidence": "runtime_load_address of config/level_overlay_functions.json",
+      "sections": [
+        {
+          "section": "data",
+          "start": "0x0",
+          "end": "0x4",
+          "evidence": "Overlay id word (SF2 prototype maps: <ovl>$SN_OVL_* 4 bytes before the 8-aligned <ovl>.rdata); bytes 4-7 are alignment padding."
+        },
+        {
+          "section": "rdata",
+          "start": "0x8",
+          "end": "0x28",
+          "evidence": "Pre-code bytes after the id word and its padding, up to code_start in config/level_overlay_scope.json."
+        },
+        {
+          "section": "data",
+          "start": "0x7E8",
+          "end": "0x868",
+          "evidence": "Post-code bytes up to meaningful_end (before the 0xCD sector padding) in config/level_overlay_scope.json."
+        }
+      ],
+      "input": "local/level_overlays/AFRICA2.OVL"
+    },
+    "FOG/ARENA1.OVL": {
+      "sha256": "806beea75ab8515bc37b2e216cf98462ec490ae092c71cac29a807bbc08bc505",
+      "load_address": "0x80150950",
+      "load_address_evidence": "runtime_load_address of config/level_overlay_functions.json",
+      "sections": [
+        {
+          "section": "data",
+          "start": "0x0",
+          "end": "0x4",
+          "evidence": "Overlay id word (SF2 prototype maps: <ovl>$SN_OVL_* 4 bytes before the 8-aligned <ovl>.rdata); bytes 4-7 are alignment padding."
+        },
+        {
+          "section": "rdata",
+          "start": "0x8",
+          "end": "0x30",
+          "evidence": "Pre-code bytes after the id word and its padding, up to code_start in config/level_overlay_scope.json."
+        },
+        {
+          "section": "data",
+          "start": "0x10AC",
+          "end": "0x1198",
+          "evidence": "Post-code bytes up to meaningful_end (before the 0xCD sector padding) in config/level_overlay_scope.json."
+        }
+      ],
+      "input": "local/level_overlays/ARENA1.OVL"
+    },
+    "FOG/GENERIC.OVL": {
+      "sha256": "824fa79cdc2c39d0015abfbc473d6c9f10d18421bfb246d3fe5e9f47a6c3b280",
+      "load_address": "0x80150950",
+      "load_address_evidence": "runtime_load_address of config/level_overlay_functions.json",
+      "sections": [
+        {
+          "section": "data",
+          "start": "0x0",
+          "end": "0x4",
+          "evidence": "Overlay id word (SF2 prototype maps: <ovl>$SN_OVL_* 4 bytes before the 8-aligned <ovl>.rdata); bytes 4-7 are alignment padding."
+        },
+        {
+          "section": "rdata",
+          "start": "0x8",
+          "end": "0x28",
+          "evidence": "Pre-code bytes after the id word and its padding, up to code_start in config/level_overlay_scope.json."
+        }
+      ],
+      "input": "local/level_overlays/GENERIC.OVL"
+    },
+    "FOG/JUNGLE3.OVL": {
+      "sha256": "15cc64d9eaee507ce9d7baf00f900c1c72d985bd2934ce2fdc55c6e6164692d2",
+      "load_address": "0x80150950",
+      "load_address_evidence": "runtime_load_address of config/level_overlay_functions.json",
+      "sections": [
+        {
+          "section": "data",
+          "start": "0x0",
+          "end": "0x4",
+          "evidence": "Overlay id word (SF2 prototype maps: <ovl>$SN_OVL_* 4 bytes before the 8-aligned <ovl>.rdata); bytes 4-7 are alignment padding."
+        },
+        {
+          "section": "rdata",
+          "start": "0x8",
+          "end": "0x40",
+          "evidence": "Pre-code bytes after the id word and its padding, up to code_start in config/level_overlay_scope.json."
+        },
+        {
+          "section": "data",
+          "start": "0xDD4",
+          "end": "0xE40",
+          "evidence": "Post-code bytes up to meaningful_end (before the 0xCD sector padding) in config/level_overlay_scope.json."
+        }
+      ],
+      "input": "local/level_overlays/JUNGLE3.OVL"
+    },
+    "BNR/OBJ_GEN.BNR": {
+      "sha256": "e0be74d77530cd2f669f49a5554f3e01c34f0d5d4dcf80d6443fd871e5eecada",
+      "load_address": "0x00000000",
+      "load_address_evidence": "nominal 0: DLF.RFF object modules are position independent (as in SF2)",
+      "sections": [
+        {
+          "section": "data",
+          "start": "0x714",
+          "end": "0x740",
+          "evidence": "Data after the reviewed code interval (config/bnr_module_scope.json) up to the last nonzero word; the trailing zero suffix (BSS or padding) is excluded."
+        }
+      ],
+      "input": "local/bnr/OBJ_GEN.BNR"
+    },
+    "BNR/OBJ_INTR.BNR": {
+      "sha256": "d2a0fde88cb4f5d90d96794495196bb27974079c1c5bf98623dad89c7ca1522f",
+      "load_address": "0x00000000",
+      "load_address_evidence": "nominal 0: DLF.RFF object modules are position independent (as in SF2)",
+      "sections": [
+        {
+          "section": "data",
+          "start": "0x148C",
+          "end": "0x14C8",
+          "evidence": "Data after the reviewed code interval (config/bnr_module_scope.json) up to the last nonzero word; the trailing zero suffix (BSS or padding) is excluded."
+        }
+      ],
+      "input": "local/bnr/OBJ_INTR.BNR"
+    },
+    "BNR/OBJ_PARA.BNR": {
+      "sha256": "35ddad4d214bafaa600c3cf4a7b173ecd461e4381712e38bcee5d7b3d5b47df6",
+      "load_address": "0x00000000",
+      "load_address_evidence": "nominal 0: DLF.RFF object modules are position independent (as in SF2)",
+      "sections": [
+        {
+          "section": "data",
+          "start": "0x2A78",
+          "end": "0x2AC0",
+          "evidence": "Data after the reviewed code interval (config/bnr_module_scope.json) up to the last nonzero word; the trailing zero suffix (BSS or padding) is excluded."
+        }
+      ],
+      "input": "local/bnr/OBJ_PARA.BNR"
+    },
+    "BNR/OBJ_SCEN.BNR": {
+      "sha256": "b203adc95b1566edba91e723c1e25aaec35f97fcfdeb5579918454ba7b56d53d",
+      "load_address": "0x00000000",
+      "load_address_evidence": "nominal 0: DLF.RFF object modules are position independent (as in SF2)",
+      "sections": [
+        {
+          "section": "data",
+          "start": "0xBD8",
+          "end": "0x1208",
+          "evidence": "Data after the reviewed code interval (config/bnr_module_scope.json) up to the last nonzero word; the trailing zero suffix (BSS or padding) is excluded."
+        }
+      ],
+      "input": "local/bnr/OBJ_SCEN.BNR"
+    },
+    "BNR/OBJ_SNKF.BNR": {
+      "sha256": "053d011968d48cd97b857cacf385b88bf1474e1f1adddcbdddb992d4efaef298",
+      "load_address": "0x00000000",
+      "load_address_evidence": "nominal 0: DLF.RFF object modules are position independent (as in SF2)",
+      "sections": [
+        {
+          "section": "data",
+          "start": "0x48C",
+          "end": "0x4DC",
+          "evidence": "Data after the reviewed code interval (config/bnr_module_scope.json) up to the last nonzero word; the trailing zero suffix (BSS or padding) is excluded."
+        }
+      ],
+      "input": "local/bnr/OBJ_SNKF.BNR"
+    },
+    "BNR/OBJ_SNOW.BNR": {
+      "sha256": "8181311eea48abc04ba9ab7ef25251c9ca03aa9ccc8d6bfcc30acba252d2a966",
+      "load_address": "0x00000000",
+      "load_address_evidence": "nominal 0: DLF.RFF object modules are position independent (as in SF2)",
+      "sections": [
+        {
+          "section": "data",
+          "start": "0xDDC",
+          "end": "0xE1C",
+          "evidence": "Data after the reviewed code interval (config/bnr_module_scope.json) up to the last nonzero word; the trailing zero suffix (BSS or padding) is excluded."
+        }
+      ],
+      "input": "local/bnr/OBJ_SNOW.BNR"
+    },
+    "BNR/OBJ_VEH.BNR": {
+      "sha256": "cb9c9fdab062bda59e9e64aa6d5753b4b93d9ff4340ceb52fb8bc7d8ca0292ab",
+      "load_address": "0x00000000",
+      "load_address_evidence": "nominal 0: DLF.RFF object modules are position independent (as in SF2)",
+      "sections": [
+        {
+          "section": "data",
+          "start": "0x2D28",
+          "end": "0x2DA8",
+          "evidence": "Data after the reviewed code interval (config/bnr_module_scope.json) up to the last nonzero word; the trailing zero suffix (BSS or padding) is excluded."
+        }
+      ],
+      "input": "local/bnr/OBJ_VEH.BNR"
     }
   },
   "objects": [
@@ -1768,6 +1990,383 @@
         "title2_0B6DC": "0x8015C02C",
         "title2_0B6E4": "0x8015C034"
       }
+    },
+    {
+      "name": "Africa1Data_00000",
+      "file": "FOG/AFRICA1.OVL",
+      "section": "data",
+      "file_offset": "0x0",
+      "address": "0x80150950",
+      "size": 4,
+      "target_sha256": "972b8373b897c65c4f631c6bdf2443d0d817a88f224b54d8e593fdcf32488d60",
+      "source_path": "src/data/overlay/africa1_data_00000.c",
+      "symbols": {
+        "africa1OverlayId": "0x80150950"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "Africa1Rdata_00008",
+      "file": "FOG/AFRICA1.OVL",
+      "section": "rdata",
+      "file_offset": "0x8",
+      "address": "0x80150958",
+      "size": 32,
+      "target_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "source_path": "src/data/overlay/africa1_rdata_00008.c",
+      "symbols": {
+        "D_80150958": "0x80150958"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "Africa1Data_00064",
+      "file": "FOG/AFRICA1.OVL",
+      "section": "data",
+      "file_offset": "0x64",
+      "address": "0x801509B4",
+      "size": 4,
+      "target_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "source_path": "src/data/overlay/africa1_data_00064.c",
+      "symbols": {
+        "D_801509B4": "0x801509B4"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "Africa2Data_00000",
+      "file": "FOG/AFRICA2.OVL",
+      "section": "data",
+      "file_offset": "0x0",
+      "address": "0x80150950",
+      "size": 4,
+      "target_sha256": "097328e8c957de2428283954f6a1ee8ff7ad7def12e100a600178407f5decf24",
+      "source_path": "src/data/overlay/africa2_data_00000.c",
+      "symbols": {
+        "africa2OverlayId": "0x80150950"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "Africa2Rdata_00008",
+      "file": "FOG/AFRICA2.OVL",
+      "section": "rdata",
+      "file_offset": "0x8",
+      "address": "0x80150958",
+      "size": 32,
+      "target_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "source_path": "src/data/overlay/africa2_rdata_00008.c",
+      "symbols": {
+        "D_80150958": "0x80150958"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "Africa2Data_007E8",
+      "file": "FOG/AFRICA2.OVL",
+      "section": "data",
+      "file_offset": "0x7E8",
+      "address": "0x80151138",
+      "size": 128,
+      "target_sha256": "64ea41803c6f48a5f6ee975d4eb2aebbd16daa620b0652337b70ae15b307fc03",
+      "source_path": "src/data/overlay/africa2_data_007E8.c",
+      "symbols": {
+        "D_80151138": "0x80151138",
+        "D_80151148": "0x80151148",
+        "D_80151158": "0x80151158",
+        "D_80151168": "0x80151168",
+        "D_801511AC": "0x801511AC",
+        "D_801511B0": "0x801511B0",
+        "D_801511B4": "0x801511B4"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "Arena1Data_00000",
+      "file": "FOG/ARENA1.OVL",
+      "section": "data",
+      "file_offset": "0x0",
+      "address": "0x80150950",
+      "size": 4,
+      "target_sha256": "01b4f6bd5d6a06a7b74a8565ceb4f845afe0ae96a0ac05cf5e86066bf7b538ec",
+      "source_path": "src/data/overlay/arena1_data_00000.c",
+      "symbols": {
+        "arena1OverlayId": "0x80150950"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "Arena1Rdata_00008",
+      "file": "FOG/ARENA1.OVL",
+      "section": "rdata",
+      "file_offset": "0x8",
+      "address": "0x80150958",
+      "size": 40,
+      "target_sha256": "b56093de43885da4ee7afcc9cfba34ee0384a392a148bbd5b47397768a54d565",
+      "source_path": "src/data/overlay/arena1_rdata_00008.c",
+      "symbols": {
+        "D_80150958": "0x80150958",
+        "D_80150978": "0x80150978"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "Arena1Data_010AC",
+      "file": "FOG/ARENA1.OVL",
+      "section": "data",
+      "file_offset": "0x10AC",
+      "address": "0x801519FC",
+      "size": 236,
+      "target_sha256": "3df2e89ab00ebff18f6ed6c4cc32b71300c8b74bf497c33de039c438681142e0",
+      "source_path": "src/data/overlay/arena1_data_010AC.c",
+      "symbols": {
+        "D_801519FC": "0x801519FC",
+        "D_80151AD8": "0x80151AD8",
+        "D_80151ADC": "0x80151ADC",
+        "D_80151AE0": "0x80151AE0"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "GenericData_00000",
+      "file": "FOG/GENERIC.OVL",
+      "section": "data",
+      "file_offset": "0x0",
+      "address": "0x80150950",
+      "size": 4,
+      "target_sha256": "43c66c260828c9839f26474151db105481ff92f5e01377f75389d4ce3d2dd574",
+      "source_path": "src/data/overlay/generic_data_00000.c",
+      "symbols": {
+        "genericOverlayId": "0x80150950"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "GenericRdata_00008",
+      "file": "FOG/GENERIC.OVL",
+      "section": "rdata",
+      "file_offset": "0x8",
+      "address": "0x80150958",
+      "size": 32,
+      "target_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "source_path": "src/data/overlay/generic_rdata_00008.c",
+      "symbols": {
+        "D_80150958": "0x80150958"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "Jungle3Data_00000",
+      "file": "FOG/JUNGLE3.OVL",
+      "section": "data",
+      "file_offset": "0x0",
+      "address": "0x80150950",
+      "size": 4,
+      "target_sha256": "84fc05949dc1e486652a4ed316afb6434e9437eb30b714594a1d0b4205776602",
+      "source_path": "src/data/overlay/jungle3_data_00000.c",
+      "symbols": {
+        "jungle3OverlayId": "0x80150950"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "Jungle3Rdata_00008",
+      "file": "FOG/JUNGLE3.OVL",
+      "section": "rdata",
+      "file_offset": "0x8",
+      "address": "0x80150958",
+      "size": 56,
+      "target_sha256": "f094fc4a6ee0d21b7206467b4ce7ee7119ea3186de5cef7615b5b5f69a5143b1",
+      "source_path": "src/data/overlay/jungle3_rdata_00008.c",
+      "symbols": {
+        "D_80150958": "0x80150958",
+        "D_80150978": "0x80150978",
+        "D_80150988": "0x80150988"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "Jungle3Data_00DD4",
+      "file": "FOG/JUNGLE3.OVL",
+      "section": "data",
+      "file_offset": "0xDD4",
+      "address": "0x80151724",
+      "size": 108,
+      "target_sha256": "2a7155e582cc9559571a1fcc62d22b292ba15fcf0346932894a4189c0dd16074",
+      "source_path": "src/data/overlay/jungle3_data_00DD4.c",
+      "symbols": {
+        "D_80151724": "0x80151724",
+        "D_80151728": "0x80151728",
+        "D_8015172A": "0x8015172A",
+        "D_8015172C": "0x8015172C",
+        "D_80151734": "0x80151734",
+        "D_80151736": "0x80151736",
+        "D_80151738": "0x80151738",
+        "D_80151740": "0x80151740",
+        "D_80151748": "0x80151748",
+        "D_80151750": "0x80151750",
+        "D_80151758": "0x80151758",
+        "D_80151760": "0x80151760",
+        "D_80151768": "0x80151768",
+        "D_80151770": "0x80151770",
+        "D_80151778": "0x80151778",
+        "D_80151780": "0x80151780"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "ObjGenData_00714",
+      "file": "BNR/OBJ_GEN.BNR",
+      "section": "data",
+      "file_offset": "0x714",
+      "address": "0x00000714",
+      "size": 44,
+      "target_sha256": "966ef500de11387122d16ed112b63eb8562f81fc0e67d6f8f4d190766cf1e6ae",
+      "source_path": "src/data/overlay/obj_gen_data_00714.c",
+      "symbols": {
+        "D_00000714": "0x00000714"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "ObjIntrData_0148C",
+      "file": "BNR/OBJ_INTR.BNR",
+      "section": "data",
+      "file_offset": "0x148C",
+      "address": "0x0000148C",
+      "size": 60,
+      "target_sha256": "d395dc4afc8c71c354066900417a9ba89749757e0f2a48e8d7075a16922f78fd",
+      "source_path": "src/data/overlay/obj_intr_data_0148C.c",
+      "symbols": {
+        "D_0000148C": "0x0000148C",
+        "D_000014B0": "0x000014B0"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "ObjParaData_02A78",
+      "file": "BNR/OBJ_PARA.BNR",
+      "section": "data",
+      "file_offset": "0x2A78",
+      "address": "0x00002A78",
+      "size": 72,
+      "target_sha256": "505f915b1d615eef3cb169c45a495dccd7abc74ecf8dd8a9010ea8a84b95ed8b",
+      "source_path": "src/data/overlay/obj_para_data_02A78.c",
+      "symbols": {
+        "D_00002A78": "0x00002A78"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "ObjScenData_00BD8",
+      "file": "BNR/OBJ_SCEN.BNR",
+      "section": "data",
+      "file_offset": "0xBD8",
+      "address": "0x00000BD8",
+      "size": 1584,
+      "target_sha256": "0729938fffbdb714b334616dc0a7875a5bb79214f5debfb93768f90cd74771c5",
+      "source_path": "src/data/overlay/obj_scen_data_00BD8.c",
+      "symbols": {
+        "D_00000BD8": "0x00000BD8",
+        "D_00000BDC": "0x00000BDC",
+        "D_00000BE4": "0x00000BE4",
+        "D_00000C04": "0x00000C04",
+        "D_00000C10": "0x00000C10",
+        "D_00000C1C": "0x00000C1C",
+        "D_00000C38": "0x00000C38",
+        "D_00000C54": "0x00000C54",
+        "D_00000C6C": "0x00000C6C",
+        "D_00000C98": "0x00000C98",
+        "D_00000CB0": "0x00000CB0",
+        "D_00000CC8": "0x00000CC8",
+        "D_00000CD4": "0x00000CD4",
+        "D_00000CF4": "0x00000CF4",
+        "D_00000D14": "0x00000D14",
+        "D_00000D24": "0x00000D24",
+        "D_00000D30": "0x00000D30",
+        "D_00000D3C": "0x00000D3C",
+        "D_00000D58": "0x00000D58",
+        "D_00000D7C": "0x00000D7C",
+        "D_00000D88": "0x00000D88",
+        "D_00000DA4": "0x00000DA4",
+        "D_00000DB0": "0x00000DB0",
+        "D_00000DD0": "0x00000DD0",
+        "D_00000DDC": "0x00000DDC",
+        "D_00000DF8": "0x00000DF8",
+        "D_00000E08": "0x00000E08",
+        "D_00000E3C": "0x00000E3C",
+        "D_00000E58": "0x00000E58",
+        "D_00000E8C": "0x00000E8C",
+        "D_00000EB0": "0x00000EB0",
+        "D_00000ED4": "0x00000ED4",
+        "D_00000EF8": "0x00000EF8",
+        "D_00000F14": "0x00000F14",
+        "D_00000F34": "0x00000F34",
+        "D_00000F58": "0x00000F58",
+        "D_00000F94": "0x00000F94",
+        "D_00000FF8": "0x00000FF8",
+        "D_00001014": "0x00001014",
+        "D_00001020": "0x00001020",
+        "D_00001038": "0x00001038",
+        "D_00001048": "0x00001048",
+        "D_00001058": "0x00001058",
+        "D_0000107C": "0x0000107C",
+        "D_00001088": "0x00001088",
+        "D_000010AC": "0x000010AC",
+        "D_000010E4": "0x000010E4",
+        "D_00001138": "0x00001138",
+        "D_00001148": "0x00001148",
+        "D_0000117C": "0x0000117C",
+        "D_0000118C": "0x0000118C",
+        "D_0000119C": "0x0000119C",
+        "D_000011A0": "0x000011A0",
+        "D_000011B8": "0x000011B8",
+        "D_000011CC": "0x000011CC"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "ObjSnkfData_0048C",
+      "file": "BNR/OBJ_SNKF.BNR",
+      "section": "data",
+      "file_offset": "0x48C",
+      "address": "0x0000048C",
+      "size": 80,
+      "target_sha256": "7bebc68d8695f6dcbf0e0e894f3ed3657d289b5cd652f868e0bf9445899e9a56",
+      "source_path": "src/data/overlay/obj_snkf_data_0048C.c",
+      "symbols": {
+        "D_0000048C": "0x0000048C",
+        "D_000004B0": "0x000004B0"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "ObjSnowData_00DDC",
+      "file": "BNR/OBJ_SNOW.BNR",
+      "section": "data",
+      "file_offset": "0xDDC",
+      "address": "0x00000DDC",
+      "size": 64,
+      "target_sha256": "928c27285ee2f79eed315c9de3310ae60e24698106ba3ea0720ef2c22a187c78",
+      "source_path": "src/data/overlay/obj_snow_data_00DDC.c",
+      "symbols": {
+        "D_00000DDC": "0x00000DDC"
+      },
+      "external_symbols": {}
+    },
+    {
+      "name": "ObjVehData_02D28",
+      "file": "BNR/OBJ_VEH.BNR",
+      "section": "data",
+      "file_offset": "0x2D28",
+      "address": "0x00002D28",
+      "size": 128,
+      "target_sha256": "55f948380fba24d5303b23a5f444ded34c8f46069d6ba65c852d8369cb27ff44",
+      "source_path": "src/data/overlay/obj_veh_data_02D28.c",
+      "symbols": {
+        "D_00002D28": "0x00002D28"
+      },
+      "external_symbols": {}
     }
   ]
 }
