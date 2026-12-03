@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "version": "SCUS_946.40_MAIN",
+  "target_executable_sha256": "b4b32cc92e6b8634762893b637bc9a471442edbeb7569afcfb18eafbe82b9460",
+  "scope": "File-backed initialized data of the retail MAIN executable between the end of core .text and the start of .sbss/.bss. Section boundaries are reconstructed (SF3 has no linker map); see docs/DATA.md for the evidence.",
+  "sections": [
+    {
+      "id": "rdata",
+      "name": ".rdata",
+      "start": "0x8010B510",
+      "end": "0x8010EF00",
+      "sha256": "f91a9c609d6761071fe15385212ee229926b6ed58c1f79ea20261bbacf5c586e",
+      "evidence": "Starts immediately after the last .text function (FlushCache ends at 0x8010B510). Ends after the last libgpu string ('wait (dmaf clear/W)') and its alignment padding; the next bytes equal the first bytes of SF2 prototype .data (SYPHON.MAP 0x801058F0)."
+    },
+    {
+      "id": "data",
+      "name": ".data",
+      "start": "0x8010EF00",
+      "end": "0x80121938",
+      "sha256": "cfe3553b625825f6e413735ecd7814f164965fa4bb8eaea5e462c757bce2bde3",
+      "evidence": "Begins with the same 48-byte signature as SF2 prototype .data; ends at _gp. In the SF2 prototype _gp equals the .sdata start (both 0x80117F74)."
+    },
+    {
+      "id": "sdata",
+      "name": ".sdata",
+      "start": "0x80121938",
+      "end": "0x801221D8",
+      "sha256": "da562833ce2554c4ee8cb2b702235b209f293aaea25b2e724900879341789e59",
+      "evidence": "Starts at _gp (the startup code at 0x800FB3E4 loads gp = 0x80121938). Ends where the startup BSS clear loop starts (0x801221D8)."
+    }
+  ],
+  "excluded": [
+    {
+      "start": "0x801221D8",
+      "end": "0x80146950",
+      "sha256": "0617e54273188b1efd9d345405246757af03acaad2e00b30190da36fcd73793c",
+      "reason": ".sbss/.bss: cleared by the startup code (0x800FB438 loop), all zero in the file; uninitialized storage, not data to reconstruct."
+    },
+    {
+      "start": "0x80146950",
+      "end": "0x80170728",
+      "sha256": "b24bbdba09f6f4edc570a27f3ba54c44c80442dd2124506bf583ad3a702f4980",
+      "reason": "Overlay load region (BIN/*.OVL and FOG modules load at 0x80146950/0x80150950); all zero in the file."
+    },
+    {
+      "start": "0x80170728",
+      "end": "0x801DC000",
+      "sha256": "ca6e94f205a5485bc9d254ddd8ed6b7e5d9c99aca9688f809e98860b85d11658",
+      "reason": "440,536-byte blob past .bss inside the runtime heap: 0x80015B34 uses 0x80170728 only as a computed buffer base. It is absent from the August/October SF3 and SF2 executables and is not compiler section output. Tracked as excluded pending identification (docs/DATA.md)."
+    }
+  ]
+}

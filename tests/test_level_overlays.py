@@ -24,7 +24,7 @@ class LevelOverlayTests(unittest.TestCase):
         self.assertEqual(sum(row["recovered"] for row in units), 5)
         self.assertEqual(sum(row["size"] for row in units if row["file"] == "FOG/GENERIC.OVL"), 8)
         self.assertEqual(progress.category_totals(units, 0, 0)["level_overlay_code"],
-                         [5528, 288, 0])
+                         [5528, 288, 0, 0])
         for module in progress.level_modules():
             ranges = [(row["offset"], row["offset"] + row["size"])
                       for row in units if row["file"] == "FOG/" + module["name"]]

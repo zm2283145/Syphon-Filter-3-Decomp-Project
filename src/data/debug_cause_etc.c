@@ -1,0 +1,27 @@
+/* Initialized MAIN data reproduced from the retail bytes (0x8011FD08-0x8011FE10).
+ * Object names from the SF2 prototype SYPHON.MAP; each object is byte-identical to its SF2
+ * prototype counterpart. Extents run to the next prototype symbol and may include unnamed
+ * static data. Element types are storage widths only; the original struct layouts are not
+ * reconstructed yet. */
+
+/* SF2 prototype 0x80116344 */
+unsigned int debug_cause[30] = {
+    0x00000000, 0x00000000, 0x1F801800, 0x1F801801, 0x1F801802, 0x1F801803, 0x1F801800, 0x1F801801,
+    0x1F801802, 0x1F801803, 0x1F801800, 0x1F801801, 0x1F801802, 0x1F801803, 0x1F801800, 0x1F801801,
+    0x1F801802, 0x1F801803, 0x1F801800, 0x1F801801, 0x1F801802, 0x1F801803, 0x1F801800, 0x1F801801,
+    0x1F801802, 0x1F801803, 0x1F801800, 0x1F801801, 0x1F801802, 0x1F801803,
+};
+
+/* SF2 prototype 0x801163BC */
+unsigned int gRevRamUse[18] = {
+    0x00000000, 0x000026C0, 0x00001F40, 0x00004840, 0x00007000, 0x0000AE00, 0x0000F6C0, 0x00018040,
+    0x00018040, 0x00003C00, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000,
+};
+
+/* SF2 prototype 0x80116404 */
+unsigned int Vcount[18] = {
+    0x00000000, 0x1F801114, 0x00000000, 0x00000000, 0x1F8010F4, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x1F801080, 0x00000000, 0x00000000,
+    0x000C7350, 0x00450000,
+};

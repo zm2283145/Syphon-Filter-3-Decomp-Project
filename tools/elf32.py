@@ -92,10 +92,10 @@ def write_text_elf(path, code, address, function=None, functions=None):
     Path(path).write_bytes(data)
 
 
-def write_data_elf(path, payload):
-    """Wrap a verified local byte range as target-only ELF .data."""
+def write_data_elf(path, payload, symbol='Data'):
+    """Wrap a verified local byte range as ELF .data with one object symbol."""
     names = b'\0.data\0.symtab\0.strtab\0.shstrtab\0'
-    strings = b'\0Data\0'
+    strings = b'\0' + symbol.encode('ascii') + b'\0'
     symbols = (bytes(16)
                + struct.pack('<IIIBBH', 0, 0, 0, 3, 0, 1)
                + struct.pack('<IIIBBH', 1, 0, len(payload), 0x11, 0, 1))

@@ -7,6 +7,8 @@ import hashlib
 import json
 from pathlib import Path
 
+import data_progress
+
 
 ROOT = Path(__file__).resolve().parents[1]
 CODE_SCOPE = ROOT / "config/overlay_code_scope.json"
@@ -167,11 +169,29 @@ def level_overlay_units():
     return units
 
 
+def level_overlay_data_units():
+    """File-backed non-code bytes of each unique FOG module (header and post-code
+    bytes before the 0xCD sector padding). Target-only; no data credit yet."""
+    units = []
+    for module in level_modules():
+        name = Path(module["name"]).stem
+        for left, right in ((0, module["code_start"]),
+                            (module["code_end"], module["meaningful_end"])):
+            if right > left:
+                units.append({
+                    "name": f"overlay/{name}/data_{left:05X}_{right:05X}",
+                    "file": "FOG/" + module["name"], "offset": left, "size": right - left,
+                    "kind": "data", "category": "overlay_data", "recovered": False,
+                    "symbols": []})
+    return units
+
+
 def overlay_categories(item):
     """Aggregate and file-specific ByteMatch categories for one overlay unit."""
     categories = [item["category"], "overlays"]
     if item["file"].startswith("FOG/"):
-        categories.append("level_overlay_code")
+        categories.append("level_overlay_code" if item["kind"] == "code"
+                          else "level_overlay_data")
     categories.append("overlay_" + Path(item["file"]).stem.lower())
     return categories
 
@@ -184,6 +204,7 @@ def category_definitions():
         {"id": "overlay_code", "name": "Overlay code"},
         {"id": "overlay_data", "name": "Overlay data"},
         {"id": "level_overlay_code", "name": "FOG level overlay code"},
+        {"id": "level_overlay_data", "name": "FOG level overlay data"},
     ]
     categories.extend({"id": "overlay_" + row["name"].lower(),
                        "name": row["name"] + ".OVL"}
@@ -191,14 +212,19 @@ def category_definitions():
     categories.extend({"id": "overlay_" + Path(row["name"]).stem.lower(),
                        "name": row["name"] + " (FOG)"}
                       for row in level_modules())
+    categories.extend(data_progress.category_definitions())
     return categories
 
 
-def category_totals(overlay, main_total, main_matched):
-    totals = {row["id"]: [0, 0, 0] for row in category_definitions()}
-    totals["main_code"] = [main_total, main_matched, 0]
-    for item in overlay:
-        for category in overlay_categories(item):
+def category_totals(overlay, main_total, main_matched, main_data=(), sdk=(0, 0)):
+    """Per category: [total code, matched code, total data, matched data]."""
+    totals = {row["id"]: [0, 0, 0, 0] for row in category_definitions()}
+    totals["main_code"] = [main_total, main_matched, 0, 0]
+    totals["sdk_library"] = [sdk[0], sdk[1], 0, 0]
+    rows = [(item, overlay_categories(item)) for item in overlay]
+    rows += [(item, item["categories"]) for item in main_data]
+    for item, categories in rows:
+        for category in categories:
             values = totals[category]
             if item["kind"] == "code":
                 values[0] += item["size"]
@@ -206,6 +232,8 @@ def category_totals(overlay, main_total, main_matched):
                     values[1] += item["size"]
             else:
                 values[2] += item["size"]
+                if item["recovered"]:
+                    values[3] += item["size"]
     return totals
 MANIFESTS = (ROOT / "config/shared_functions.json",
              ROOT / "config/overlay_functions.json",
@@ -433,7 +461,7 @@ def expected_overlay_units():
         raise ValueError("Duplicate overlay report unit")
     if len(credits) != sum(unit["recovered"] for unit in units):
         raise ValueError("Credited overlay function has no file")
-    return units + level_overlay_units()
+    return units + level_overlay_units() + level_overlay_data_units()
 
 
 def verify_overlay_inputs(executable):

@@ -1,0 +1,144 @@
+"""Partition the retail MAIN executable's initialized data for ByteMatch.
+
+The scope covers .rdata, .data and .sdata (config/main_data_scope.json).
+Every scoped byte is in exactly one report unit: either an exact
+source-reconstructed data object (config/data_objects.json) or a
+target-only gap. Only objects whose compiled bytes equal retail receive
+matched data credit; code totals are not affected.
+"""
+
+import hashlib
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+MAIN_DATA_SCOPE = ROOT / "config/main_data_scope.json"
+DATA_OBJECTS = ROOT / "config/data_objects.json"
+SDK_RANGES = ROOT / "config/sdk_ranges.json"
+SECTION_CATEGORY = {"rdata": "main_rdata", "data": "main_idata", "sdata": "main_sdata"}
+
+
+def sha256(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def main_data_scope():
+    scope = json.loads(MAIN_DATA_SCOPE.read_text(encoding="utf-8"))
+    if scope["schema_version"] != 1 or scope["version"] != "SCUS_946.40_MAIN":
+        raise ValueError("Unexpected main data scope")
+    sections = scope["sections"]
+    if [row["id"] for row in sections] != list(SECTION_CATEGORY):
+        raise ValueError("Main data scope needs rdata, data, sdata in order")
+    previous = None
+    for row in sections:
+        start, end = int(row["start"], 16), int(row["end"], 16)
+        if end <= start or (start | end) & 3 or (previous is not None and start != previous):
+            raise ValueError("Main data sections must be contiguous and word aligned")
+        previous = end
+    return scope
+
+
+def data_objects():
+    manifest = json.loads(DATA_OBJECTS.read_text(encoding="utf-8"))
+    if manifest["schema_version"] != 1 or manifest["version"] != "SCUS_946.40_MAIN":
+        raise ValueError("Unexpected data object manifest")
+    names = [row["name"] for row in manifest["objects"]]
+    if len(names) != len(set(names)):
+        raise ValueError("Duplicate data object name")
+    for row in manifest["objects"]:
+        source = Path(row["source_path"])
+        if (not row["source_path"].startswith("src/data/") or ".." in source.parts
+                or source.suffix not in (".c", ".s") or not (ROOT / source).is_file()):
+            raise ValueError(f"Invalid data source path: {row['name']}")
+        if (type(row["size"]) is not int or row["size"] <= 0
+                or len(row["target_sha256"]) != 64):
+            raise ValueError(f"Invalid data object: {row['name']}")
+    return manifest
+
+
+def main_data_units():
+    scope = main_data_scope()
+    objects = data_objects()["objects"]
+    units = []
+    for section in scope["sections"]:
+        start, end = int(section["start"], 16), int(section["end"], 16)
+        categories = ["main_data", SECTION_CATEGORY[section["id"]]]
+        rows = sorted((row for row in objects if row["section"] == section["id"]),
+                      key=lambda row: int(row["address"], 16))
+        cursor = start
+
+        def gap(stop):
+            nonlocal cursor
+            if stop > cursor:
+                units.append({"name": f"main_data/{section['id']}/unrecovered_{cursor:08X}",
+                              "section": section["id"], "address": cursor,
+                              "size": stop - cursor, "kind": "data",
+                              "categories": categories, "recovered": False,
+                              "source_path": "src/unrecovered/README.md",
+                              "symbol": f"D_{cursor:08X}"})
+                cursor = stop
+
+        for row in rows:
+            address = int(row["address"], 16)
+            if address < cursor or address + row["size"] > end:
+                raise ValueError(f"Overlapping or out-of-section data object: {row['name']}")
+            gap(address)
+            units.append({"name": f"main_data/{section['id']}/{row['name']}",
+                          "section": section["id"], "address": address,
+                          "size": row["size"], "kind": "data",
+                          "categories": categories, "recovered": True,
+                          "source_path": row["source_path"], "symbol": row["name"],
+                          "target_sha256": row["target_sha256"]})
+            cursor = address + row["size"]
+        gap(end)
+    return units
+
+
+def verify_main_data(raw):
+    """Check the scoped sections against the retail PS-X EXE bytes."""
+    load = int.from_bytes(raw[0x18:0x1C], "little")
+    size = int.from_bytes(raw[0x1C:0x20], "little")
+    scope = main_data_scope()
+    for row in scope["sections"] + scope["excluded"]:
+        start, end = int(row["start"], 16), int(row["end"], 16)
+        if start < load or end > load + size:
+            raise ValueError("Main data range outside the PS-X payload")
+        if sha256(raw[2048 + start - load:2048 + end - load]) != row["sha256"]:
+            raise ValueError(f"Main data fingerprint changed at {row['start']}")
+    for unit in main_data_units():
+        payload = raw[2048 + unit["address"] - load:2048 + unit["address"] + unit["size"] - load]
+        if unit["recovered"] and sha256(payload) != unit["target_sha256"]:
+            raise ValueError(f"Retail data fingerprint mismatch: {unit['name']}")
+    return load
+
+
+def sdk_range():
+    """[start, end) of the Sony SDK library code at the end of MAIN .text."""
+    data = json.loads(SDK_RANGES.read_text(encoding="utf-8"))
+    start, end = int(data["start"], 16), int(data["end_exclusive"], 16)
+    runs = data["runs"]
+    if (data["schema_version"] != 1 or not runs or int(runs[0]["start"], 16) != start
+            or int(runs[-1]["end"], 16) != end
+            or any(a["end"] != b["start"] for a, b in zip(runs, runs[1:]))):
+        raise ValueError("SDK runs must tile the SDK range")
+    return start, end
+
+
+def main_code_categories(address):
+    start, end = sdk_range()
+    return ["main_code", "sdk_library"] if start <= address < end else ["main_code"]
+
+
+def extra_data_units():
+    """Main executable data units followed by level script units."""
+    import level_scripts
+    return main_data_units() + level_scripts.script_units()
+
+
+def category_definitions():
+    return [{"id": "main_data", "name": "Main executable data"},
+            {"id": "main_rdata", "name": "Main read-only data (.rdata)"},
+            {"id": "main_idata", "name": "Main initialized data (.data)"},
+            {"id": "main_sdata", "name": "Main small data (.sdata)"},
+            {"id": "sdk_library", "name": "Sony SDK library code (PsyQ, 989snd)"},
+            {"id": "level_script", "name": "Level scripts (FOG .SS bytecode)"}]

@@ -1,0 +1,62 @@
+# MAIN executable data tracking
+
+SF3 has no linker map. The MAIN executable (`SCUS_946.40`, PS-X payload
+`0x80010000`-`0x801DC000`) is partitioned as follows; the boundaries are
+reconstructed from the startup code and the SF2 prototype `SYPHON.MAP`.
+
+| Range (exclusive end) | Bytes | Content | ByteMatch |
+| --- | ---: | --- | --- |
+| `0x80010000`-`0x8010B510` | 1,029,392 | core `.text` | `main_code` (unchanged) |
+| `0x8010B510`-`0x8010EF00` | 14,832 | `.rdata`: string literals, jump tables, const tables | `main_data`, `main_rdata` |
+| `0x8010EF00`-`0x80121938` | 76,344 | `.data`: initialized globals and tables | `main_data`, `main_idata` |
+| `0x80121938`-`0x801221D8` | 2,208 | `.sdata`: gp-relative small initialized globals | `main_data`, `main_sdata` |
+| `0x801221D8`-`0x80146950` | 149,368 | `.sbss`/`.bss` (zero in the file) | not data; excluded |
+| `0x80146950`-`0x80170728` | 171,480 | overlay load region (zero in the file) | excluded |
+| `0x80170728`-`0x801DC000` | 440,536 | unidentified blob in the runtime heap | excluded, open item |
+
+All 93,384 initialized-data bytes are target-only objdiff data units until a
+source file reproduces them. Code totals and percentages are unaffected:
+data units carry no code bytes and the `main_code` category is unchanged.
+
+## Boundary evidence
+
+* `.rdata` start: the last core function (`FlushCache`, 16 bytes) ends at
+  `0x8010B510`; the following bytes are padding and read-only data, exactly as
+  in the SF2 prototype (`.text` then `.rdata`).
+* `.rdata`/`.data`: the 48 bytes at SF2 `.data` start (`0x801058F0`,
+  `d0 ff ff ff 9c ff ff ff e0 ff ff ff ...`) occur in SF3 at `0x8010EF00`,
+  right after the last libgpu/libcd `.rdata` strings (`"wait (dmaf clear/W)"`)
+  and their alignment padding.
+* `.data`/`.sdata`: the startup code at `0x800FB3E4` sets `gp = 0x80121938`.
+  In the SF2 prototype `_gp` equals the `.sdata` start (both `0x80117F74`).
+* `.sdata` end: the startup BSS clear loop (`0x800FB438`) starts at
+  `0x801221D8` and stops at `0x80146950`.
+
+The excluded heap blob starts exactly at the buffer base `0x80170728` that
+`0x80015B34` stores into gp-relative globals; it is absent from the August and
+October SF3 executables and from SF2. It is not compiler section output. It
+is recorded (with its hash) in `config/main_data_scope.json` and excluded from
+the denominator until it is identified.
+
+## Overlay data
+
+The six `BIN/*.OVL` files keep their existing file-backed non-code ranges
+(20,664 bytes, `overlay_data`). The four unique FOG level modules add their
+pre-code header bytes and post-code bytes before the `0xCD` sector fill
+(424 bytes) to `overlay_data` and a new `level_overlay_data` category.
+
+## Reconstructing data
+
+`config/data_objects.json` lists reconstructed data objects (name, section,
+address, size, retail SHA-256, source file under `src/data/`). Run
+
+```sh
+python tools/match_data.py --verify [--target-exe .../SCUS_946.40]
+```
+
+Each source file is compiled with the project compiler (`gcc-2.7.2-cdk`,
+`-O2 -G8`) and maspsx, linked at its first object's address, and must emit
+exactly the listed bytes (all its `.rdata/.data/.sdata` in one output
+section). Only exact objects receive `matched_data` credit; `matching.py`
+writes matched base/target data ELFs for them and the remaining bytes stay
+target-only.

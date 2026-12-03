@@ -114,3 +114,19 @@ before publishing the metadata artifact.
 The raw scope and progress JSON files use enforced LF checkout bytes through
 `.gitattributes`; source digests normalize CRLF, but their raw provenance
 hashes do not. Do not edit stored hashes to conceal an EOL mismatch.
+
+## Data, SDK and level-script categories
+
+Besides code, the report tracks (see [DATA](DATA.md), [SDK](SDK.md) and
+[LEVEL_SCRIPTS](LEVEL_SCRIPTS.md)):
+
+| Category | Content |
+| --- | --- |
+| `main_data` | MAIN `.rdata` + `.data` + `.sdata`, 93,384 bytes (`main_rdata`, `main_idata`, `main_sdata` split it by section) |
+| `level_overlay_data` | non-code bytes of the four unique FOG level modules, 424 bytes |
+| `sdk_library` | Sony SDK library code at `0x800F2980`-`0x8010B510`, 101,264 bytes (subset of `main_code`) |
+| `level_script` | the 19 FOG `<LEVEL>.SS` script bytecode files, 145,916 bytes |
+
+Data credit comes only from `config/data_objects.json` objects rebuilt by
+`tools/match_data.py`; code totals and the `matched_code_percent` badge are
+unchanged by the data units.

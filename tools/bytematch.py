@@ -13,6 +13,9 @@ import shutil
 import struct
 from pathlib import Path, PurePosixPath
 
+from data_progress import (MAIN_DATA_SCOPE, SDK_RANGES, extra_data_units,
+                           main_code_categories, sdk_range, verify_main_data)
+from level_scripts import SCOPE as LEVEL_SCRIPT_SCOPE
 from overlay_progress import (CODE_SCOPE, DATA_SCOPE, category_definitions,
                               category_totals, expected_overlay_units,
                               overlay_categories, verify_overlay_inputs)
@@ -70,6 +73,7 @@ def verify_target(path, config):
     code = raw[2048 + start - load:2048 + end - load]
     if sha256(code) != expected_hash:
         raise ValueError("Configured main-code hash does not match retail target")
+    verify_main_data(raw)
     return end - start
 
 
@@ -83,9 +87,15 @@ def validate_report(report, expected_total):
     overlay_code = sum(unit["size"] for unit in overlay if unit["kind"] == "code")
     overlay_data = sum(unit["size"] for unit in overlay if unit["kind"] == "data")
     overlay_matched = sum(unit["size"] for unit in overlay if unit["recovered"])
+    main_data = extra_data_units()
+    shared = json.loads((ROOT / "config/shared_functions.json").read_text())
+    function_address = {row["name"]: int(row["address"], 16) for row in shared["functions"]}
+    main_data_by_name = {unit["name"]: unit for unit in main_data}
+    main_data_total = sum(unit["size"] for unit in main_data)
+    main_data_matched = sum(unit["size"] for unit in main_data if unit["recovered"])
     if (total != expected_total + overlay_code or not 0 <= matched <= total
-            or int(measures.get("total_data", 0)) != overlay_data
-            or int(measures.get("matched_data", 0)) != 0):
+            or int(measures.get("total_data", 0)) != overlay_data + main_data_total
+            or int(measures.get("matched_data", 0)) != main_data_matched):
         raise ValueError("Objdiff code totals do not match the configured retail scope")
     units = report.get("units")
     if not isinstance(units, list) or not units:
@@ -105,8 +115,12 @@ def validate_report(report, expected_total):
                 or not candidate.resolve().is_relative_to(ROOT.resolve())
                 or not candidate.exists()):
             raise ValueError("Unit source_path must exist inside this repository")
-        if unit["name"].startswith("core/"):
-            categories_for_unit = ["main_code"]
+        if unit["name"].startswith("core/unrecovered_"):
+            categories_for_unit = main_code_categories(int(unit["name"].rsplit("_", 1)[1], 16))
+        elif unit["name"].startswith("core/"):
+            categories_for_unit = main_code_categories(function_address[unit["name"][5:]])
+        elif unit["name"] in main_data_by_name:
+            categories_for_unit = main_data_by_name[unit["name"]]["categories"]
         elif unit["name"] in {item["name"] for item in overlay}:
             categories_for_unit = overlay_categories(next(
                 item for item in overlay if item["name"] == unit["name"]))
@@ -114,6 +128,13 @@ def validate_report(report, expected_total):
             raise ValueError(f"Unexpected report unit: {unit['name']}")
         if unit["metadata"].get("progress_categories") != categories_for_unit:
             raise ValueError(f"Incorrect report category: {unit['name']}")
+    for item in main_data:
+        unit = by_name.get(item["name"])
+        if (unit is None
+                or int(unit.get("measures", {}).get("total_data", -1)) != item["size"]
+                or int(unit["measures"].get("matched_data", 0)) !=
+                (item["size"] if item["recovered"] else 0)):
+            raise ValueError(f"Missing or incorrect main data unit: {item['name']}")
     for item in overlay:
         unit = by_name.get(item["name"])
         if unit is None:
@@ -128,14 +149,19 @@ def validate_report(report, expected_total):
     if [category.get("id") for category in categories] != [
             category["id"] for category in category_definitions()]:
         raise ValueError("Missing ByteMatch categories")
-    targets = category_totals(overlay, expected_total, matched - overlay_matched)
+    sdk_matched = sum(int(unit.get("measures", {}).get("matched_code", 0)) for unit in units
+                      if "sdk_library" in unit["metadata"]["progress_categories"])
+    sdk_start, sdk_end = sdk_range()
+    targets = category_totals(overlay, expected_total, matched - overlay_matched, main_data,
+                              (sdk_end - sdk_start, sdk_matched))
     for category in categories:
-        expected_code, expected_match, expected_data = targets[category["id"]]
+        expected_code, expected_match, expected_data, expected_data_match = \
+            targets[category["id"]]
         values = category.get("measures", {})
         if (int(values.get("total_code", 0)) != expected_code
                 or int(values.get("matched_code", 0)) != expected_match
                 or int(values.get("total_data", 0)) != expected_data
-                or int(values.get("matched_data", 0)) != 0):
+                or int(values.get("matched_data", 0)) != expected_data_match):
             raise ValueError(f"Incorrect ByteMatch category: {category['id']}")
 
     def metadata_only(value):
@@ -171,6 +197,9 @@ def prepare(config):
         "code_sha256": expected_code_hash,
         "overlay_code_scope_sha256": sha256(CODE_SCOPE.read_bytes()),
         "overlay_data_scope_sha256": sha256(DATA_SCOPE.read_bytes()),
+        "main_data_scope_sha256": sha256(MAIN_DATA_SCOPE.read_bytes()),
+        "sdk_ranges_sha256": sha256(SDK_RANGES.read_bytes()),
+        "level_script_scope_sha256": sha256(LEVEL_SCRIPT_SCOPE.read_bytes()),
     }:
         raise ValueError("Staged report provenance is stale or incomplete")
     validate_report(json.loads(raw), end - start)
@@ -209,6 +238,9 @@ def main():
             "code_sha256": expected_code_hash,
             "overlay_code_scope_sha256": sha256(CODE_SCOPE.read_bytes()),
             "overlay_data_scope_sha256": sha256(DATA_SCOPE.read_bytes()),
+            "main_data_scope_sha256": sha256(MAIN_DATA_SCOPE.read_bytes()),
+            "sdk_ranges_sha256": sha256(SDK_RANGES.read_bytes()),
+            "level_script_scope_sha256": sha256(LEVEL_SCRIPT_SCOPE.read_bytes()),
         }
         (folder / "provenance.json").write_bytes(
             (json.dumps(provenance, indent=2) + "\n").encode("utf-8"))
