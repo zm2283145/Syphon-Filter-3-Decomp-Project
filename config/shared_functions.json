@@ -13469,6 +13469,33 @@
       "source_provenance": "Decompiled from SF3 retail; name from existing SF3 linker symbols (no SF2 map entry); text global name is a GUESS."
     },
     {
+      "name": "LevelObjectiveFail",
+      "address": "0x8002E9F4",
+      "size": 464,
+      "source_path": "src/recovered/level_objective_fail.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "gMissionFailed": "0x80122390",
+        "StringObjectiveMsg": "0x800AC818",
+        "gObjectives": "0x801222C0",
+        "mLevelObjectives": "0x8012AE68",
+        "strlen": "0x800FB5B4",
+        "gExeTick": "0x80122354",
+        "SetNextTickAllowMsgLongText": "0x800ACC00",
+        "LevelMissionCenterMsg": "0x8002E198",
+        "LevelCheckpointMsg": "0x8002E9AC",
+        "SaveCreateContinue": "0x800AFFB8",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "8d75707d359982716de29738137fcfaaf99a64f43be7e0ada253c5cfca610b0e",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail. Name LevelObjectiveFail as already used by the script objective operation (SF2 prototype SYPHON.MAP); field names are guesses."
+    },
+    {
       "name": "LevelCheckParametersForDeath",
       "address": "0x8002EF54",
       "size": 380,
@@ -18649,6 +18676,33 @@
         "SDK_callee_table_or_padding_new_C_credited": false
       },
       "behavior_notes": "OneFULLsigned32input, existingwideproductmodel retains signedMULTLOW32 andinterpretsas signedword; divideby4096towardzero, NOTnaivearithmeticrightshift. Subtractfrom4096, callgenuineSquareRoot12,thenratan2(FULLsqrtreturn,UNCHANGEDinput), FULLratan2return.No inventedinputguard/clamp/normalization/domain/units/outputpointer/status; fullinputwrapbehavior preservedwithout signed-productUB.Whole80/JR72+NOP76, noalignmentcredit. SDK160/384 andanonymousindexedhalfwordtables referenceONLY/no type/extent/owner/contents/calleeC ordata/allocation claim."
+    },
+    {
+      "name": "main",
+      "address": "0x80029ED8",
+      "size": 224,
+      "source_path": "src/recovered/main.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "__main": "0x800FB410",
+        "gMpGameInfo": "0x8012D6AC",
+        "ssScriptFlag2": "0x80122278",
+        "sf_main_cheat_available_801223a4": "0x801223A4",
+        "EGSMiscMemset": "0x800266A8",
+        "sf_main_default_player_name_80121b60": "0x80121B60",
+        "ResetCallback": "0x800F7990",
+        "EGSDeviceSetVideoType": "0x80021C64",
+        "gLanguage": "0x80122358",
+        "MainLoop": "0x80029FB8",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "4062bd49a465c2948a45cd47fa379dc0bc13b1a2b38b4556ca05a397188ef17a",
+      "sf2_prototype_address": "0x800291CC",
+      "source_project": "sf3",
+      "source_provenance": "Adapted from the SF2 agent source sf2_main.c (SF3 adds ssScriptFlag2 = 1, 196-byte record block, option byte a = 0, gLanguage reset). Name from the SF2 prototype SYPHON.MAP; authored placeholder names marked in source."
     },
     {
       "name": "snd_GetVoiceStatusPtr",
@@ -28552,6 +28606,21 @@
         "complete_c_exact_named_originals": 2,
         "minimum_linked_storage_view_bytes": 4
       }
+    },
+    {
+      "name": "iInterfaceHUDColor",
+      "address": "0x80059504",
+      "size": 556,
+      "source_path": "src/recovered/interface_hud_color.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "TextSetStringIntensity": "0x800AAC44"
+      },
+      "target_sha256": "887fb1e061ceb4ee53afa08a7dbc7bd17c0d00055d9ebd0613cba1d9d6521607",
+      "sf2_prototype_address": "0x80055AB8",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail. Name from the SF2 prototype SYPHON.MAP (iInterfaceHUDColor, already the call target name used by the IR-view caller); field names are guesses."
     },
     {
       "name": "iInterfaceThreatRemove",
@@ -40704,6 +40773,24 @@
       "source_provenance": "Reconstructed for SF3; names from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "MovementGobjAttachToParent",
+      "address": "0x800695D8",
+      "size": 460,
+      "source_path": "src/recovered/movement_gobj_attach_to_parent.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "MovementGobjDetachFromParent": "0x800697A4",
+        "D_8010D4BC": "0x8010D4BC",
+        "EGSFrameUpdateNode": "0x80024C14",
+        "EGSFrameAddNode": "0x8002497C"
+      },
+      "target_sha256": "1126b135b743068f691ade119949aeb4aa33fc4d29551ff7ce4de76ccb0a62bd",
+      "sf2_prototype_address": "0x80064884",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail. Name MovementGobjAttachToParent as already used by matched callers (SF2 prototype SYPHON.MAP); D_8010D4BC is the data agent's placeholder for the 16-byte zero record; field names are guesses."
+    },
+    {
       "name": "MovementGobjDetachFromParent",
       "address": "0x800697A4",
       "size": 32,
@@ -40957,6 +41044,28 @@
       "sf2_prototype_address": "0x8006107C",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_weapon_set_previous_next_ids.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "WeaponSelect",
+      "address": "0x8006606C",
+      "size": 412,
+      "source_path": "src/recovered/weapon_select.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "WeaponGetPreviousID": "0x80065B8C",
+        "WeaponGetNextID": "0x80065C34",
+        "WeaponNumAvailable": "0x80065494",
+        "gWeaponPickupAmmo": "0x80132B7C",
+        "InterfaceWeaponChange": "0x8005E590",
+        "WeaponReload": "0x80066738",
+        "CASRequestAction": "0x80043DC4",
+        "gameObjectsInfo": "0x80121BFC"
+      },
+      "target_sha256": "e780613167f1b612a7272c9736e69eef0dff3a9ef3636fc8cab88005c881e855",
+      "sf2_prototype_address": "0x80061570",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail. Name from the SF2 prototype SYPHON.MAP (WeaponSelect sits between WeaponReplace and WeaponDrop in both games); field names are guesses."
     },
     {
       "name": "WeaponReload",
@@ -43486,6 +43595,24 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_npcactivation_ok.c (SF2 integrator source), adapted: SF3 adds the 0x80 flag refusal and drops the n == -2 case; name from SF2 disc4 SYPHON.MAP (positional)."
     },
     {
+      "name": "NPCIncapacitate",
+      "address": "0x80083BAC",
+      "size": 204,
+      "source_path": "src/recovered/npc_incapacitate.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "CASRequestAction": "0x80043DC4",
+        "NPCSetLOSFirstSeen": "0x8007E12C",
+        "CobjRemoveCollisionBoxGobj": "0x80099E14"
+      },
+      "target_sha256": "30ebfe57fa1e6f77638cc7622dc276ffa8c4f76d105ddd03e0d4f541a0d5b987",
+      "sf2_prototype_address": "0x8007D934",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_npcincapacitate.c (SF2 main-a agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
       "name": "NPCPickAimer",
       "address": "0x80085494",
       "size": 320,
@@ -43823,6 +43950,20 @@
       "sf2_prototype_address": "0x8009605C",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/anim_face_normal.c (SF2 agent source) with the SF3 operand order of OuterProduct0; name from SF2 disc4 SYPHON.MAP. Same map name as the routine at 0x8009D798; its report unit carries the address."
+    },
+    {
+      "name": "iEGSDisplayGMDFind",
+      "address": "0x80018560",
+      "size": 456,
+      "source_path": "src/recovered/egs_display_gmd_find.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "AnimFaceCalculateUnitNormal": "0x80018458"
+      },
+      "target_sha256": "ed1e55cbc1d6e4bb84776eb3e1bf107328bb4b22ee795165d4dd45c66dcb2023",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail. Name iEGSDisplayGMDFind as already used by its callers (SF2 prototype SYPHON.MAP); field names are guesses."
     },
     {
       "name": "cameraUpdate",
