@@ -52,6 +52,59 @@
   },
   "functions": [
     {
+      "name": "ssNpcIsActiveAndFlagged",
+      "source_path": "src/recovered/script_npc_is_active_flagged.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B3788",
+      "size": 116,
+      "target_sha256": "d010a7d14f934064bce5f4851cd801fffda572bae5e701b88b429cbd730e9291",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "ssNpcIsActive": "0x800B3474"
+      },
+      "source_provenance": "Own SF3 C reconstruction of an SF3-specific routine with no SF2/SF1 prototype MAP counterpart; the function name is a best guess in engine style. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ssVarSetRandom",
+      "source_path": "src/recovered/script_var_set_random.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B51D8",
+      "size": 128,
+      "target_sha256": "896cbe1baf6d8f1013457cdb93ecf8df702688c71703c65f6c1098d394f32741",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "ssLevelScript": "0x80122764",
+        "ssCurrentScript": "0x8012277C",
+        "rand": "0x800F6F60"
+      },
+      "sf2_prototype_address": "0x800AD0A4",
+      "sf2_prototype_size": 128,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x800ad0a4); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iFriendlySolveForYOn2dLine",
+      "source_path": "src/recovered/friendly_solve_y.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800BE9C8",
+      "size": 96,
+      "target_sha256": "b4bebb6a6ffc7346ea72fc214cacff08eaa5f4b2907ceb220218b7a83202f5f6",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {},
+      "sf2_prototype_address": "0x800B5F40",
+      "sf2_prototype_size": 96,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x800b5f40); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "ssGabeIsRunning",
       "source_path": "src/recovered/script_gabe_is_running.c",
       "source_project": "sf3_reconstruction",
