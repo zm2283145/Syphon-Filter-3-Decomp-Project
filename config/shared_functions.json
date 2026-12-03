@@ -52,6 +52,66 @@
   },
   "functions": [
     {
+      "name": "ScriptRestore",
+      "source_path": "src/recovered/script_restore.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B6E5C",
+      "size": 264,
+      "target_sha256": "b81a1ce98243659620ef51981645a915231ab68a563e4ea6918abea65bf0b4b9",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "ssScriptArray": "0x80140830",
+        "ssScriptList": "0x80122034",
+        "EGSListAdd": "0x80026460",
+        "ScriptFlush": "0x800B6CB4",
+        "iScriptEvent": "0x800B6894"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). ScriptRestore: name from the SF2 prototype SYPHON.MAP (neighbour after ScriptFlush, same 264-byte size and same references as SF2 0x800AE830); rebuilds the active script list and script variables from a saved -1 terminated record stream, then sends event 16 to every active script. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iCobjAdd",
+      "source_path": "src/recovered/cobj_add.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80099AE4",
+      "size": 204,
+      "target_sha256": "bb18c06d5d1c39f82e9648a6a59a14c8d7a8db5d7e97de39aaa63b4ad9930664",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "mCobjInfoUnusedList": "0x80121F00",
+        "iCobjInfoAdd": "0x80099A94"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iCobjAdd: name from the SF2 prototype SYPHON.MAP (neighbour after iCobjInfoAdd, same 204-byte size and references as SF2 0x800927DC); copies a collision object record into a node from mCobjInfoUnusedList unless its owner is already listed. Assembler -G8 reproduces the load-delay nop before the gp store. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "VramSwap",
+      "source_path": "src/recovered/vram_swap.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A44CC",
+      "size": 276,
+      "target_sha256": "03cb297b8a0490d8aa55136b238872b35f62302d41817b87ac2f2c1479f67cc4",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "mVramSwapRect": "0x80121F20",
+        "gTexturePageMap": "0x8013A6E0",
+        "gTextureCache": "0x801226E0",
+        "LoadImage": "0x800F42AC"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). VramSwap: name from the SF2 prototype SYPHON.MAP (neighbour after iAnimateFrameSaveOffLocalMatrix, same 276-byte size and references as SF2 0x8009CA30; gTexturePageMap/gTextureCache from the same MAP, mVramSwapRect guessed); updates the texture page map and reloads a swapped VRAM page with LoadImage. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "CollisionGobjSetModeGrab",
       "source_path": "src/recovered/collision_gobj_set_mode_grab.c",
       "source_project": "sf3_reconstruction",
