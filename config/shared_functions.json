@@ -52,6 +52,24 @@
   },
   "functions": [
     {
+      "name": "TerrainReplaceVram",
+      "source_path": "src/recovered/terrain_replace_vram.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A6574",
+      "size": 228,
+      "target_sha256": "de7501aaa492953482b34baf62c6ee161c7cefcb6a6ef17e743d08a80626df48",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gTexturePageMap": "0x8013A6E0",
+        "StreamVramPage": "0x800A4AC8",
+        "StreamSynchronous": "0x800A6998"
+      },
+      "sf2_prototype_address": "0x8009EA44",
+      "sf2_prototype_size": 228,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x8009ea44); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "PickupInitData",
       "source_path": "src/recovered/pickup_init_data.c",
       "source_project": "sf3_reconstruction",
