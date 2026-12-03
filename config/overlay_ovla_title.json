@@ -12,6 +12,50 @@
   "assembler_version": "2.77",
   "functions": [
     {
+      "name": "TitleFunction_00944",
+      "scope": "title_overlay",
+      "address": "0x80151294",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 64,
+      "target_sha256": "285f241a86f9857543e4644098960424b3a75c8aa803ba2703965f2705cc8cec",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x944",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_function_00944.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "titleMode_8015741C": "0x8015741C",
+        "TitleCallee_80150EB0": "0x80150EB0",
+        "TitleCallee_80151098": "0x80151098"
+      },
+      "source_provenance": "Authored for SF3 retail TITLE: Dispatches a byte to one of two handlers by title mode 9.",
+      "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
+      "report_unit": "TITLE_TitleFunction_00944_0944"
+    },
+    {
+      "name": "iTitlePushMode",
+      "scope": "title_overlay",
+      "address": "0x80151AF4",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 112,
+      "target_sha256": "78580edf1f7bfac0efdc40da660cee4d025c48ed3080cb3b463798d709a58dd5",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x11A4",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_push_mode.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "mTitleMode": "0x8015741C",
+        "mTitleModeDepth": "0x80157420",
+        "mTitleModeStack": "0x8015E590",
+        "mCurItem": "0x80157424",
+        "iTitleSetMode": "0x80151A08"
+      },
+      "source_provenance": "Authored for SF3 retail TITLE: Pushes the current title mode/item on the mode stack, then sets the new mode.",
+      "name_source": "SF2 SYPHON.MAP name of the clear SF2 counterpart (mode stack push, called by SF2-derived iSaveReallyComplete)",
+      "report_unit": "TITLE_iTitlePushMode_11A4"
+    },
+    {
       "name": "iSetupTextPointers",
       "scope": "title_overlay",
       "address": "0x80151CEC",
@@ -86,6 +130,30 @@
       "report_unit": "TITLE_iSaveReallyComplete_17F4"
     },
     {
+      "name": "iCardDoRetry",
+      "scope": "title_overlay",
+      "address": "0x801525B8",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 204,
+      "target_sha256": "30884dde90145dfaa07a196f8759cbe28f912266791d973a20b3238d4ccc05e5",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x1C68",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_card_do_retry.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "mData": "0x8015E5F0",
+        "TitleCallee_80101E50": "0x80101E50",
+        "TitleCallee_801522D0": "0x801522D0",
+        "TitleCallee_8015236C": "0x8015236C",
+        "mQueryData": "0x80156DE8",
+        "iQuery": "0x80152408"
+      },
+      "source_provenance": "Authored for SF3 retail TITLE: Memory-card operation retry with callback/error query.",
+      "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
+      "report_unit": "TITLE_iCardDoRetry_1C68"
+    },
+    {
       "name": "iTitleOpenWindowA",
       "scope": "title_overlay",
       "address": "0x80152684",
@@ -124,6 +192,61 @@
       "source_provenance": "Authored for SF3 retail TITLE: forwards the second stored window word with (1, 0, 0).",
       "name_source": "GUESS - descriptive name, no SF1/SF2 counterpart identified",
       "report_unit": "TITLE_iTitleOpenWindowB_1D64"
+    },
+    {
+      "name": "TitleFunction_01D94",
+      "scope": "title_overlay",
+      "address": "0x801526E4",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 72,
+      "target_sha256": "590ffc5e483605bbd919b612d1701400e811eda215f1840bfe840a5f2ef3a957",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x1D94",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_function_01d94.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "TitleCallee_80151AF4": "0x80151AF4",
+        "TitleCallee_801525B8": "0x801525B8",
+        "titleWindow_8015E8E8": "0x8015E8E8",
+        "titleData_80152144": "0x80152144",
+        "TitleCallee_80152408": "0x80152408"
+      },
+      "source_provenance": "Authored for SF3 retail TITLE: Pushes mode 5 and opens a query when file buffers verify.",
+      "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
+      "report_unit": "TITLE_TitleFunction_01D94_1D94"
+    },
+    {
+      "name": "iTitleLoadComplete",
+      "scope": "title_overlay",
+      "address": "0x80152D78",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 196,
+      "target_sha256": "1a296896aa22c8b1e615806fc04c117f87c2d48987290f149737e0e64057f870",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x2428",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_load_complete.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "mData": "0x8015E5F0",
+        "TitleCallee_800B0B88": "0x800B0B88",
+        "TitleCallee_800B0BE0": "0x800B0BE0",
+        "titleLevel_80158DD0": "0x80158DD0",
+        "mContinueToNextLevel": "0x80157418",
+        "titleFlagA_80121B78": "0x80121B78",
+        "titleFlagC_80121B7A": "0x80121B7A",
+        "titleFlagB_80121B79": "0x80121B79",
+        "iTitlePushMode": "0x80151AF4",
+        "TitleCallee_80058EE4": "0x80058EE4",
+        "iTitlePopMode": "0x80151B64",
+        "titleQueryWindow_8015E91C": "0x8015E91C",
+        "titleQueryCallback_8015236C": "0x8015236C",
+        "iQuery": "0x80152408"
+      },
+      "source_provenance": "Authored for SF3 retail TITLE: Loads the saved level and enters the matching title mode, or reports an error.",
+      "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
+      "report_unit": "TITLE_iTitleLoadComplete_2428"
     },
     {
       "name": "iCardFormat",
@@ -283,6 +406,28 @@
       "report_unit": "TITLE_iChangeTitle_425C"
     },
     {
+      "name": "iTitleSelectItem",
+      "scope": "title_overlay",
+      "address": "0x80155168",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 104,
+      "target_sha256": "67042ffad9c510163ec1b201905acdb08e8fe0822709a4502a983ef3e1da6919",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x4818",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_select_item.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "titleItemCount_80157574": "0x80157574",
+        "mNewMenu": "0x8015E580",
+        "SysPlaySong": "0x8008FA58",
+        "mCurItem": "0x80157424"
+      },
+      "source_provenance": "Authored for SF3 retail TITLE: Selects a menu item with the change sound.",
+      "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
+      "report_unit": "TITLE_iTitleSelectItem_4818"
+    },
+    {
       "name": "iInitializeIntro",
       "scope": "title_overlay",
       "address": "0x801557E4",
@@ -308,6 +453,51 @@
       "report_unit": "TITLE_iInitializeIntro_4E94"
     },
     {
+      "name": "iTitleSetupNameLetters",
+      "scope": "title_overlay",
+      "address": "0x80155878",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 196,
+      "target_sha256": "a4324d3d0c9605b1abed8e01c13ce7e8085aee55354a11592b44dc3b926ae83e",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x4F28",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_setup_name_letters.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "mData": "0x8015E5F0",
+        "titleLetters_80158DE0": "0x80158DE0",
+        "titleLetterSprites_801573A8": "0x801573A8",
+        "TitleCallee_800AAC9C": "0x800AAC9C"
+      },
+      "source_provenance": "Authored for SF3 retail TITLE: Builds the eight name letter sprites from the saved name.",
+      "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
+      "report_unit": "TITLE_iTitleSetupNameLetters_4F28"
+    },
+    {
+      "name": "iTitleCreateWindow",
+      "scope": "title_overlay",
+      "address": "0x8015593C",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 108,
+      "target_sha256": "eace409aaffc966f4db8fb71720f7de6792b40f2ff354a3967d26adc8825bd2a",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x4FEC",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_create_window.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "TitleCallee_800A8700": "0x800A8700",
+        "TitleCallee_800A8B48": "0x800A8B48",
+        "TitleCallee_800A8A40": "0x800A8A40",
+        "titleWindow_8011747C": "0x8011747C",
+        "TitleCallee_800A6E9C": "0x800A6E9C"
+      },
+      "source_provenance": "Authored for SF3 retail TITLE: Creates and stores the title text window.",
+      "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
+      "report_unit": "TITLE_iTitleCreateWindow_4FEC"
+    },
+    {
       "name": "iInitializeDemo",
       "scope": "title_overlay",
       "address": "0x801559A8",
@@ -327,6 +517,50 @@
       "source_provenance": "Adapted unchanged from MIT-licensed SF2 recovered title_overlay_round14.c (SF2 TITLE iInitializeDemo).",
       "name_source": "SF2 prototype SYPHON.MAP name of the byte-matching SF2 counterpart",
       "report_unit": "TITLE_iInitializeDemo_5058"
+    },
+    {
+      "name": "iTitleFinishSave",
+      "scope": "title_overlay",
+      "address": "0x80155E3C",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 120,
+      "target_sha256": "2c387c1f53434d387ad94734e4371e2ec8d040a7f13629e03e68587c268a91ef",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x54EC",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_finish_save.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "titleByte_80122358": "0x80122358",
+        "TitleCallee_801520AC": "0x801520AC",
+        "mContinueToNextLevel": "0x80157418",
+        "mTitleMode": "0x8015741C",
+        "TitleCallee_80062D10": "0x80062D10",
+        "TitleCallee_800A6C8C": "0x800A6C8C"
+      },
+      "source_provenance": "Authored for SF3 retail TITLE: Leaves the save screen to mode 19/17 or restarts.",
+      "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
+      "report_unit": "TITLE_iTitleFinishSave_54EC"
+    },
+    {
+      "name": "TitleFunction_05598",
+      "scope": "title_overlay",
+      "address": "0x80155EE8",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 80,
+      "target_sha256": "919e1be605ff83a0f79cf62754ede864885f3b8b9c0e5a2e3d65f4b1bfcdfe43",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x5598",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_function_05598.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "mData": "0x8015E5F0",
+        "TitleCallee_80151B64": "0x80151B64"
+      },
+      "source_provenance": "Authored for SF3 retail TITLE: Pops the title mode once the save counter reaches its limit.",
+      "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
+      "report_unit": "TITLE_TitleFunction_05598_5598"
     },
     {
       "name": "iCreateMultiString",
