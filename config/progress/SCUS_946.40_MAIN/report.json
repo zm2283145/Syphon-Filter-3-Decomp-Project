@@ -1,16 +1,16 @@
 {
   "measures": {
-    "fuzzy_match_percent": 22.105429,
+    "fuzzy_match_percent": 22.605627,
     "total_code": "1150740",
-    "matched_code": "254376",
-    "matched_code_percent": 22.105427,
+    "matched_code": "260132",
+    "matched_code_percent": 22.605627,
     "total_data": "260672",
     "matched_data": "238998",
     "matched_data_percent": 91.68533,
-    "total_functions": 2813,
-    "matched_functions": 1834,
-    "matched_functions_percent": 65.1973,
-    "total_units": 3806
+    "total_functions": 2817,
+    "matched_functions": 1870,
+    "matched_functions_percent": 66.382675,
+    "total_units": 3843
   },
   "units": [
     {
@@ -1134,11 +1134,16 @@
       }
     },
     {
-      "name": "core/unrecovered_80012F80",
+      "name": "core/EGSDisplayFindSectorWithLight",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "164",
+        "matched_code": "164",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -1146,20 +1151,22 @@
         {
           "name": ".text",
           "size": "164",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_80012F80",
+          "name": "EGSDisplayFindSectorWithLight",
           "size": "164",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/unrecovered/README.md",
+        "source_path": "src/recovered/egs_display_find_sector_with_light.c",
         "progress_categories": [
           "main_code"
         ]
@@ -1839,16 +1846,16 @@
     {
       "name": "core/unrecovered_80015B88",
       "measures": {
-        "total_code": "456",
+        "total_code": "312",
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "total_functions": 1,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "456",
+          "size": "312",
           "metadata": {}
         }
       ],
@@ -1858,17 +1865,50 @@
           "size": "312",
           "metadata": {},
           "address": "0"
-        },
-        {
-          "name": "sub_80015CC0",
-          "size": "144",
-          "metadata": {},
-          "address": "312"
         }
       ],
       "metadata": {
         "complete": false,
         "source_path": "src/unrecovered/README.md",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "core/EGSDisplayPacketAreaMalloc",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "144",
+        "matched_code": "144",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "144",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSDisplayPacketAreaMalloc",
+          "size": "144",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/egs_display_packet_area_malloc.c",
         "progress_categories": [
           "main_code"
         ]
@@ -9945,16 +9985,16 @@
     {
       "name": "core/unrecovered_80028844",
       "measures": {
-        "total_code": "1008",
+        "total_code": "656",
         "matched_data_percent": 100.0,
-        "total_functions": 3,
+        "total_functions": 2,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "1008",
+          "size": "656",
           "metadata": {}
         }
       ],
@@ -9970,17 +10010,50 @@
           "size": "288",
           "metadata": {},
           "address": "368"
-        },
-        {
-          "name": "sub_80028AD4",
-          "size": "352",
-          "metadata": {},
-          "address": "656"
         }
       ],
       "metadata": {
         "complete": false,
         "source_path": "src/unrecovered/README.md",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "core/iEGSGeometryFIX_PointProjectOnPlaneAlongY",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "352",
+        "matched_code": "352",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "352",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "iEGSGeometryFIX_PointProjectOnPlaneAlongY",
+          "size": "352",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/i_egsgeometry_fix_point_project_on_plane_along_y.c",
         "progress_categories": [
           "main_code"
         ]
@@ -11984,33 +12057,66 @@
       }
     },
     {
-      "name": "core/unrecovered_8002D364",
+      "name": "core/GameSysLevelStop",
       "measures": {
-        "total_code": "612",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "144",
+        "matched_code": "144",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "612",
+          "size": "144",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_8002D364",
+          "name": "GameSysLevelStop",
           "size": "144",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/game_sys_level_stop.c",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "core/unrecovered_8002D3F4",
+      "measures": {
+        "total_code": "468",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "468",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_8002D3F4",
           "size": "468",
           "metadata": {},
-          "address": "144"
+          "address": "0"
         }
       ],
       "metadata": {
@@ -17577,16 +17683,16 @@
     {
       "name": "core/unrecovered_8003EBAC",
       "measures": {
-        "total_code": "8528",
+        "total_code": "4300",
         "matched_data_percent": 100.0,
-        "total_functions": 8,
+        "total_functions": 5,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "8528",
+          "size": "4300",
           "metadata": {}
         }
       ],
@@ -17620,24 +17726,83 @@
           "size": "704",
           "metadata": {},
           "address": "3596"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "core/PlayerSniperShoot",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "136",
+        "matched_code": "136",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_8003FC78",
+          "name": ".text",
           "size": "136",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "PlayerSniperShoot",
+          "size": "136",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "4300"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/player_sniper_shoot.c",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "core/unrecovered_8003FD00",
+      "measures": {
+        "total_code": "4092",
+        "matched_data_percent": 100.0,
+        "total_functions": 2,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "4092",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_8003FD00",
           "size": "2948",
           "metadata": {},
-          "address": "4436"
+          "address": "0"
         },
         {
           "name": "sub_80040884",
           "size": "1144",
           "metadata": {},
-          "address": "7384"
+          "address": "2948"
         }
       ],
       "metadata": {
@@ -21194,38 +21359,195 @@
       }
     },
     {
-      "name": "core/unrecovered_800484D0",
+      "name": "core/ObjectSmallFireSndStop",
       "measures": {
-        "total_code": "328",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "56",
+        "matched_code": "56",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "328",
+          "size": "56",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_800484D0",
-          "size": "172",
+          "name": "ObjectSmallFireSndStop",
+          "size": "56",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
-        {
-          "name": "sub_8004857C",
-          "size": "156",
-          "metadata": {},
-          "address": "172"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/unrecovered/README.md",
+        "source_path": "src/recovered/object_fire_snd.c",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "core/ObjectMedFireSndStart",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "60",
+        "matched_code": "60",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "60",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "ObjectMedFireSndStart",
+          "size": "60",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/object_fire_snd.c",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "core/ObjectMedFireSndStop",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "56",
+        "matched_code": "56",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "56",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "ObjectMedFireSndStop",
+          "size": "56",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/object_fire_snd.c",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "core/ObjectBigFireSndStart",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "100",
+        "matched_code": "100",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "100",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "ObjectBigFireSndStart",
+          "size": "100",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/object_fire_snd.c",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "core/ObjectBigFireSndStop",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "56",
+        "matched_code": "56",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "56",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "ObjectBigFireSndStop",
+          "size": "56",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/object_fire_snd.c",
         "progress_categories": [
           "main_code"
         ]
@@ -21774,69 +22096,135 @@
       }
     },
     {
-      "name": "core/unrecovered_8004A0E8",
+      "name": "core/SniperGetTarget",
       "measures": {
-        "total_code": "8056",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "248",
+        "matched_code": "248",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 8,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "8056",
+          "size": "248",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_8004A0E8",
+          "name": "SniperGetTarget",
           "size": "248",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/sniper_get_target.c",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "core/SniperGetTargetHighVelocity",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "152",
+        "matched_code": "152",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_8004A1E0",
+          "name": ".text",
           "size": "152",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SniperGetTargetHighVelocity",
+          "size": "152",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "248"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/sniper_get_target_high_velocity.c",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "core/unrecovered_8004A278",
+      "measures": {
+        "total_code": "7656",
+        "matched_data_percent": 100.0,
+        "total_functions": 6,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "7656",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_8004A278",
           "size": "2168",
           "metadata": {},
-          "address": "400"
+          "address": "0"
         },
         {
           "name": "sub_8004AAF0",
           "size": "408",
           "metadata": {},
-          "address": "2568"
+          "address": "2168"
         },
         {
           "name": "sub_8004AC88",
           "size": "1968",
           "metadata": {},
-          "address": "2976"
+          "address": "2576"
         },
         {
           "name": "sub_8004B438",
           "size": "532",
           "metadata": {},
-          "address": "4944"
+          "address": "4544"
         },
         {
           "name": "sub_8004B64C",
           "size": "2484",
           "metadata": {},
-          "address": "5476"
+          "address": "5076"
         },
         {
           "name": "sub_8004C000",
           "size": "96",
           "metadata": {},
-          "address": "7960"
+          "address": "7560"
         }
       ],
       "metadata": {
@@ -26036,11 +26424,16 @@
       }
     },
     {
-      "name": "core/unrecovered_8005E340",
+      "name": "core/InterfaceCountdownReset",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "144",
+        "matched_code": "144",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -26048,20 +26441,22 @@
         {
           "name": ".text",
           "size": "144",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_8005E340",
+          "name": "InterfaceCountdownReset",
           "size": "144",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/unrecovered/README.md",
+        "source_path": "src/recovered/interface_countdown_reset.c",
         "progress_categories": [
           "main_code"
         ]
@@ -26184,45 +26579,144 @@
       }
     },
     {
-      "name": "core/unrecovered_8005E63C",
+      "name": "core/iMakeWeaponMenuSprites",
       "measures": {
-        "total_code": "1840",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "352",
+        "matched_code": "352",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 4,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "1840",
+          "size": "352",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_8005E63C",
+          "name": "iMakeWeaponMenuSprites",
           "size": "352",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/i_make_weapon_menu_sprites.c",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "core/iDestroyWeaponMenuSprites",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "132",
+        "matched_code": "132",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_8005E79C",
+          "name": ".text",
           "size": "132",
-          "metadata": {},
-          "address": "352"
-        },
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
-          "name": "sub_8005E820",
-          "size": "152",
+          "name": "iDestroyWeaponMenuSprites",
+          "size": "132",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "484"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/i_destroy_weapon_menu_sprites.c",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "core/iRotateWeaponMenu",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "152",
+        "matched_code": "152",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "152",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "iRotateWeaponMenu",
+          "size": "152",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/i_rotate_weapon_menu.c",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "core/unrecovered_8005E8B8",
+      "measures": {
+        "total_code": "1204",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "1204",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_8005E8B8",
           "size": "1204",
           "metadata": {},
-          "address": "636"
+          "address": "0"
         }
       ],
       "metadata": {
@@ -26811,11 +27305,16 @@
       }
     },
     {
-      "name": "core/unrecovered_80065670",
+      "name": "core/WeaponTransferAmmo",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "144",
+        "matched_code": "144",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -26823,20 +27322,22 @@
         {
           "name": ".text",
           "size": "144",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_80065670",
+          "name": "WeaponTransferAmmo",
           "size": "144",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/unrecovered/README.md",
+        "source_path": "src/recovered/weapon_transfer_ammo.c",
         "progress_categories": [
           "main_code"
         ]
@@ -27065,16 +27566,16 @@
     {
       "name": "core/unrecovered_80065B8C",
       "measures": {
-        "total_code": "3152",
+        "total_code": "2988",
         "matched_data_percent": 100.0,
-        "total_functions": 7,
+        "total_functions": 6,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "3152",
+          "size": "2988",
           "metadata": {}
         }
       ],
@@ -27114,17 +27615,50 @@
           "size": "1328",
           "metadata": {},
           "address": "1660"
-        },
-        {
-          "name": "sub_80066738",
-          "size": "164",
-          "metadata": {},
-          "address": "2988"
         }
       ],
       "metadata": {
         "complete": false,
         "source_path": "src/unrecovered/README.md",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "core/WeaponReload",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "164",
+        "matched_code": "164",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "164",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "WeaponReload",
+          "size": "164",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/weapon_reload.c",
         "progress_categories": [
           "main_code"
         ]
@@ -31425,11 +31959,16 @@
       }
     },
     {
-      "name": "core/unrecovered_800735EC",
+      "name": "core/ParticleNPCFireMove",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "352",
+        "matched_code": "352",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -31437,20 +31976,22 @@
         {
           "name": ".text",
           "size": "352",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_800735EC",
+          "name": "ParticleNPCFireMove",
           "size": "352",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/unrecovered/README.md",
+        "source_path": "src/recovered/particle_npcfire_move.c",
         "progress_categories": [
           "main_code"
         ]
@@ -33838,45 +34379,78 @@
       }
     },
     {
-      "name": "core/unrecovered_8007D680",
+      "name": "core/NPCGetVisibilityDistance",
       "measures": {
-        "total_code": "2176",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "152",
+        "matched_code": "152",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 4,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "2176",
+          "size": "152",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_8007D680",
+          "name": "NPCGetVisibilityDistance",
           "size": "152",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/npc_get_visibility_distance.c",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "core/unrecovered_8007D718",
+      "measures": {
+        "total_code": "2024",
+        "matched_data_percent": 100.0,
+        "total_functions": 3,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "2024",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_8007D718",
           "size": "1320",
           "metadata": {},
-          "address": "152"
+          "address": "0"
         },
         {
           "name": "sub_8007DC40",
           "size": "12",
           "metadata": {},
-          "address": "1472"
+          "address": "1320"
         },
         {
           "name": "sub_8007DC4C",
           "size": "692",
           "metadata": {},
-          "address": "1484"
+          "address": "1332"
         }
       ],
       "metadata": {
@@ -39649,16 +40223,16 @@
     {
       "name": "core/unrecovered_800943E0",
       "measures": {
-        "total_code": "8004",
+        "total_code": "6424",
         "matched_data_percent": 100.0,
-        "total_functions": 9,
+        "total_functions": 7,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "8004",
+          "size": "6424",
           "metadata": {}
         }
       ],
@@ -39704,18 +40278,77 @@
           "size": "328",
           "metadata": {},
           "address": "6096"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "core/GobjCollisionCheckAtPosition",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "124",
+        "matched_code": "124",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_80095CF8",
+          "name": ".text",
           "size": "124",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "GobjCollisionCheckAtPosition",
+          "size": "124",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "6424"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/gobj_collision_check_at_position.c",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "core/unrecovered_80095D74",
+      "measures": {
+        "total_code": "1456",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "1456",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_80095D74",
           "size": "1456",
           "metadata": {},
-          "address": "6548"
+          "address": "0"
         }
       ],
       "metadata": {
@@ -42549,45 +43182,78 @@
       }
     },
     {
-      "name": "core/unrecovered_800A6C34",
+      "name": "core/SwapCancel",
       "measures": {
-        "total_code": "2088",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "88",
+        "matched_code": "88",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 4,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "2088",
+          "size": "88",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_800A6C34",
+          "name": "SwapCancel",
           "size": "88",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/swap_cancel.c",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "core/unrecovered_800A6C8C",
+      "measures": {
+        "total_code": "2000",
+        "matched_data_percent": 100.0,
+        "total_functions": 3,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "2000",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_800A6C8C",
           "size": "528",
           "metadata": {},
-          "address": "88"
+          "address": "0"
         },
         {
           "name": "sub_800A6E9C",
           "size": "272",
           "metadata": {},
-          "address": "616"
+          "address": "528"
         },
         {
           "name": "sub_800A6FAC",
           "size": "1200",
           "metadata": {},
-          "address": "888"
+          "address": "800"
         }
       ],
       "metadata": {
@@ -44465,16 +45131,16 @@
     {
       "name": "core/unrecovered_800AB598",
       "measures": {
-        "total_code": "4348",
+        "total_code": "4272",
         "matched_data_percent": 100.0,
-        "total_functions": 8,
+        "total_functions": 7,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "4348",
+          "size": "4272",
           "metadata": {}
         }
       ],
@@ -44520,17 +45186,50 @@
           "size": "900",
           "metadata": {},
           "address": "3372"
-        },
-        {
-          "name": "sub_800AC648",
-          "size": "76",
-          "metadata": {},
-          "address": "4272"
         }
       ],
       "metadata": {
         "complete": false,
         "source_path": "src/unrecovered/README.md",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "core/FriendlyGobjUpdateAfterCollision",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "76",
+        "matched_code": "76",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "76",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "FriendlyGobjUpdateAfterCollision",
+          "size": "76",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/friendly_gobj_update_after_collision.c",
         "progress_categories": [
           "main_code"
         ]
@@ -44803,11 +45502,16 @@
       }
     },
     {
-      "name": "core/unrecovered_800ACA10",
+      "name": "core/StringContactMeiXingMsg",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "184",
+        "matched_code": "184",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -44815,20 +45519,22 @@
         {
           "name": ".text",
           "size": "184",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_800ACA10",
+          "name": "StringContactMeiXingMsg",
           "size": "184",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/unrecovered/README.md",
+        "source_path": "src/recovered/string_contact_mei_xing_msg.c",
         "progress_categories": [
           "main_code"
         ]
@@ -46436,16 +47142,16 @@
     {
       "name": "core/unrecovered_800AFB6C",
       "measures": {
-        "total_code": "840",
+        "total_code": "592",
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "total_functions": 1,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "840",
+          "size": "592",
           "metadata": {}
         }
       ],
@@ -46455,17 +47161,50 @@
           "size": "592",
           "metadata": {},
           "address": "0"
-        },
-        {
-          "name": "sub_800AFDBC",
-          "size": "248",
-          "metadata": {},
-          "address": "592"
         }
       ],
       "metadata": {
         "complete": false,
         "source_path": "src/unrecovered/README.md",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "core/SavePlayerPreserve",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "248",
+        "matched_code": "248",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "248",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SavePlayerPreserve",
+          "size": "248",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/save_player_preserve.c",
         "progress_categories": [
           "main_code"
         ]
@@ -46733,16 +47472,16 @@
     {
       "name": "core/unrecovered_800B0E64",
       "measures": {
-        "total_code": "5668",
+        "total_code": "536",
         "matched_data_percent": 100.0,
-        "total_functions": 13,
+        "total_functions": 2,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "5668",
+          "size": "536",
           "metadata": {}
         }
       ],
@@ -46758,72 +47497,249 @@
           "size": "432",
           "metadata": {},
           "address": "104"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "core/GobjDisplaySortDepth",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "152",
+        "matched_code": "152",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_800B107C",
+          "name": ".text",
           "size": "152",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "GobjDisplaySortDepth",
+          "size": "152",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "536"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/gobj_display_sort_depth.c",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "core/unrecovered_800B1114",
+      "measures": {
+        "total_code": "2716",
+        "matched_data_percent": 100.0,
+        "total_functions": 3,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "2716",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_800B1114",
           "size": "392",
           "metadata": {},
-          "address": "688"
+          "address": "0"
         },
         {
           "name": "sub_800B129C",
           "size": "1992",
           "metadata": {},
-          "address": "1080"
+          "address": "392"
         },
         {
           "name": "sub_800B1A64",
           "size": "332",
           "metadata": {},
-          "address": "3072"
-        },
+          "address": "2384"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "core/PolyOwnerDeletePolys",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "132",
+        "matched_code": "132",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_800B1BB0",
+          "name": ".text",
           "size": "132",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "PolyOwnerDeletePolys",
+          "size": "132",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "3404"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/poly_owner_delete_polys.c",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "core/unrecovered_800B1C34",
+      "measures": {
+        "total_code": "296",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "296",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_800B1C34",
           "size": "296",
           "metadata": {},
-          "address": "3536"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "core/GobjGetViewZ",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "116",
+        "matched_code": "116",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_800B1D5C",
+          "name": ".text",
           "size": "116",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "GobjGetViewZ",
+          "size": "116",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "3832"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/gobj_get_view_z.c",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "core/unrecovered_800B1DD0",
+      "measures": {
+        "total_code": "1720",
+        "matched_data_percent": 100.0,
+        "total_functions": 4,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "1720",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_800B1DD0",
           "size": "176",
           "metadata": {},
-          "address": "3948"
+          "address": "0"
         },
         {
           "name": "sub_800B1E80",
           "size": "276",
           "metadata": {},
-          "address": "4124"
+          "address": "176"
         },
         {
           "name": "sub_800B1F94",
           "size": "180",
           "metadata": {},
-          "address": "4400"
+          "address": "452"
         },
         {
           "name": "sub_800B2048",
           "size": "1088",
           "metadata": {},
-          "address": "4580"
+          "address": "632"
         }
       ],
       "metadata": {
@@ -53288,11 +54204,16 @@
       }
     },
     {
-      "name": "core/unrecovered_800B5838",
+      "name": "core/ssCmd41",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "144",
+        "matched_code": "144",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -53300,20 +54221,22 @@
         {
           "name": ".text",
           "size": "144",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_800B5838",
+          "name": "ssCmd41",
           "size": "144",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/unrecovered/README.md",
+        "source_path": "src/recovered/script_cmd_41.c",
         "progress_categories": [
           "main_code"
         ]
@@ -54636,16 +55559,16 @@
     {
       "name": "core/unrecovered_800BBE90",
       "measures": {
-        "total_code": "2612",
+        "total_code": "1992",
         "matched_data_percent": 100.0,
-        "total_functions": 6,
+        "total_functions": 3,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "2612",
+          "size": "1992",
           "metadata": {}
         }
       ],
@@ -54667,29 +55590,128 @@
           "size": "1220",
           "metadata": {},
           "address": "772"
-        },
-        {
-          "name": "sub_800BC658",
-          "size": "148",
-          "metadata": {},
-          "address": "1992"
-        },
-        {
-          "name": "sub_800BC6EC",
-          "size": "236",
-          "metadata": {},
-          "address": "2140"
-        },
-        {
-          "name": "sub_800BC7D8",
-          "size": "236",
-          "metadata": {},
-          "address": "2376"
         }
       ],
       "metadata": {
         "complete": false,
         "source_path": "src/unrecovered/README.md",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "core/iFaceListCollectGameObjectPolys",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "148",
+        "matched_code": "148",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "148",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "iFaceListCollectGameObjectPolys",
+          "size": "148",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/face_list_prepare.c",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "core/iFaceListPrepare",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "236",
+        "matched_code": "236",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "236",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "iFaceListPrepare",
+          "size": "236",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/face_list_prepare.c",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "core/iFaceListRevert",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "236",
+        "matched_code": "236",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "236",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "iFaceListRevert",
+          "size": "236",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/face_list_prepare.c",
         "progress_categories": [
           "main_code"
         ]
@@ -54776,16 +55798,16 @@
     {
       "name": "core/unrecovered_800BC9C4",
       "measures": {
-        "total_code": "8196",
+        "total_code": "7444",
         "matched_data_percent": 100.0,
-        "total_functions": 11,
+        "total_functions": 8,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "8196",
+          "size": "7444",
           "metadata": {}
         }
       ],
@@ -54837,24 +55859,116 @@
           "size": "3956",
           "metadata": {},
           "address": "3488"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "core/iEdgeIsIntersectXZPointToFace",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "168",
+        "matched_code": "168",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_800BE6D8",
+          "name": ".text",
           "size": "168",
-          "metadata": {},
-          "address": "7444"
-        },
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
-          "name": "sub_800BE780",
+          "name": "iEdgeIsIntersectXZPointToFace",
           "size": "168",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "7612"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/edge_point_to_face.c",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "core/iEdgeIsIntersectXYPointToFace",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "168",
+        "matched_code": "168",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "168",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "iEdgeIsIntersectXYPointToFace",
+          "size": "168",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/edge_point_to_face.c",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "core/unrecovered_800BE828",
+      "measures": {
+        "total_code": "416",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "416",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_800BE828",
           "size": "416",
           "metadata": {},
-          "address": "7780"
+          "address": "0"
         }
       ],
       "metadata": {
@@ -55363,16 +56477,16 @@
     {
       "name": "core/unrecovered_800C1184",
       "measures": {
-        "total_code": "3280",
+        "total_code": "672",
         "matched_data_percent": 100.0,
-        "total_functions": 5,
+        "total_functions": 2,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "3280",
+          "size": "672",
           "metadata": {}
         }
       ],
@@ -55388,24 +56502,83 @@
           "size": "288",
           "metadata": {},
           "address": "384"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "core/EGSLensFlareRemoveLightSourceFromCamera",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "152",
+        "matched_code": "152",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_800C1424",
+          "name": ".text",
           "size": "152",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSLensFlareRemoveLightSourceFromCamera",
+          "size": "152",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "672"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/lens_flare_remove_light_source.c",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "core/unrecovered_800C14BC",
+      "measures": {
+        "total_code": "2456",
+        "matched_data_percent": 100.0,
+        "total_functions": 2,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "2456",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_800C14BC",
           "size": "1436",
           "metadata": {},
-          "address": "824"
+          "address": "0"
         },
         {
           "name": "sub_800C1A58",
           "size": "1020",
           "metadata": {},
-          "address": "2260"
+          "address": "1436"
         }
       ],
       "metadata": {
@@ -55970,16 +57143,16 @@
     {
       "name": "core/unrecovered_800C356C",
       "measures": {
-        "total_code": "10008",
+        "total_code": "7436",
         "matched_data_percent": 100.0,
-        "total_functions": 9,
+        "total_functions": 6,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "10008",
+          "size": "7436",
           "metadata": {}
         }
       ],
@@ -56016,27 +57189,92 @@
         },
         {
           "name": "sub_800C5168",
-          "size": "396",
+          "size": "272",
           "metadata": {},
           "address": "7164"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "core/PlasmaInit",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "124",
+        "matched_code": "124",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "124",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "PlasmaInit",
+          "size": "124",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/plasma_init.c",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "core/unrecovered_800C52F4",
+      "measures": {
+        "total_code": "2448",
+        "matched_data_percent": 100.0,
+        "total_functions": 3,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "2448",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_800C52F4",
           "size": "504",
           "metadata": {},
-          "address": "7560"
+          "address": "0"
         },
         {
           "name": "sub_800C54EC",
           "size": "1536",
           "metadata": {},
-          "address": "8064"
+          "address": "504"
         },
         {
           "name": "sub_800C5AEC",
           "size": "408",
           "metadata": {},
-          "address": "9600"
+          "address": "2040"
         }
       ],
       "metadata": {
@@ -134509,16 +135747,16 @@
       "id": "main_code",
       "name": "Main executable code",
       "measures": {
-        "fuzzy_match_percent": 25.094204,
+        "fuzzy_match_percent": 25.773703,
         "total_code": "847096",
-        "matched_code": "212572",
-        "matched_code_percent": 25.094206,
+        "matched_code": "218328",
+        "matched_code_percent": 25.7737,
         "matched_data_percent": 100.0,
-        "total_functions": 2274,
-        "matched_functions": 1482,
-        "matched_functions_percent": 65.1715,
+        "total_functions": 2278,
+        "matched_functions": 1518,
+        "matched_functions_percent": 66.637405,
         "complete_data_percent": 100.0,
-        "total_units": 1818
+        "total_units": 1855
       }
     },
     {
