@@ -32183,6 +32183,25 @@
       "sf3_demo_pal_s_address": "0x8007E124"
     },
     {
+      "name": "NPCSwitch",
+      "address": "0x8007E98C",
+      "size": 208,
+      "source_path": "src/recovered/npc_switch.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gameObjectsInfo": "0x80121BFC",
+        "gGobjArray": "0x80121C00",
+        "MovementGobjSetOrientationXZ": "0x800683B0",
+        "CASRequestAction": "0x80043DC4",
+        "SysPostMessage": "0x8002B608"
+      },
+      "target_sha256": "dbdbca23845c693d93a739284f2455843bc4f6457e5a141f9cfcc3dae9d7103b",
+      "sf2_prototype_address": "0x80078A38",
+      "source_project": "sf3",
+      "source_provenance": "Authored for SF3 from the retail bytes; names from the SF2 disc4 SYPHON.MAP."
+    },
+    {
       "name": "NPCOpenDoor",
       "address": "0x8007EA5C",
       "size": 164,
@@ -33522,6 +33541,22 @@
       "sf3_demo_pal_s_address": "0x80045B38"
     },
     {
+      "name": "ObjectSndGenStart",
+      "address": "0x800460D4",
+      "size": 196,
+      "source_path": "src/recovered/object_snd_gen_start.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gameObjectsInfo": "0x80121BFC",
+        "ObjectPlaySong": "0x80045F1C"
+      },
+      "target_sha256": "e38323ac570e06d2259d998ff2b484057785e8e73b76485a292ba25c988512ca",
+      "sf2_prototype_address": "0x80043D1C",
+      "source_project": "sf3",
+      "source_provenance": "Authored for SF3 from the retail bytes; names from the SF2 disc4 SYPHON.MAP."
+    },
+    {
       "name": "ObjectSndGenStop",
       "address": "0x80046198",
       "size": 80,
@@ -33979,6 +34014,30 @@
       "sf2_prototype_address": "0x80042864",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_i_cascopy_request_list.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "CASProcess",
+      "address": "0x80044C54",
+      "size": 204,
+      "source_path": "src/recovered/cas_process.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "mCASGobjList": "0x80121DFC",
+        "gPlayerInfo": "0x8012D79C",
+        "EGSListRemove": "0x80026560",
+        "iCASProcessAnimDep": "0x80044610",
+        "iCASCopyRequestList": "0x80044B90",
+        "mCASRtBuf": "0x801169C4",
+        "iProcessActionReqList": "0x800447B4",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "eeefd42a988e81298b44d3d60dc2c4a2827b621c3a4e3f79cde98af4cf62affe",
+      "sf2_prototype_address": "0x80042928",
+      "source_project": "sf3",
+      "source_provenance": "Authored for SF3 from the retail bytes; names from the SF2 disc4 SYPHON.MAP."
     },
     {
       "name": "PostEventCAS",
