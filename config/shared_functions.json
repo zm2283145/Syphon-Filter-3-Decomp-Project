@@ -52,6 +52,35 @@
   },
   "functions": [
     {
+      "name": "HMDLOSLoop",
+      "source_path": "src/recovered/hmd_los_loop.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8009AC28",
+      "size": 516,
+      "target_sha256": "46f0db0111830b2325206d08a5ee4f7a56f59e8a46237673e22fd4705166b3a5",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gGobjArray,gameObjectsInfo"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "losMaxDistance": "0x801226BC",
+        "losBlocker": "0x80122680",
+        "losAnimFace": "0x80139C70",
+        "losLine": "0x80139CC0",
+        "gPlayerInfo": "0x8012D79C",
+        "gPlayer2Info": "0x8012DD30",
+        "gWeaponInfo": "0x80132B70",
+        "gGobjArray": "0x80121C00",
+        "gameObjectsInfo": "0x80121BFC",
+        "InitBxv2": "0x8009B074",
+        "LOSSetupGTE": "0x8009C750",
+        "LOSRotBoxV": "0x8009BF70"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). HMDLOSLoop: name from the SF2 prototype SYPHON.MAP (same position and size, 516 bytes). Tests the LOS line against every HMD box of a game object (InitBxv2/LOSSetupGTE/LOSRotBoxV); for the top box of the player/NPC it uses the weapon hit box from gWeaponInfo. Returns a bit mask of hit boxes and stores the hit point/normal in losBlocker. losAnimFace/losLine/losBlocker names as in the other LOS files; SfLosBox layout is a guess. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "LOSVerifyHits",
       "source_path": "src/recovered/los_verify_hits.c",
       "source_project": "sf3_reconstruction",
