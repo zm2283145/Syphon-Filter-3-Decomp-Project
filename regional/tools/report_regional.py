@@ -39,8 +39,11 @@ def sha(data):
 def digest(version):
     """Binds a report to the regional inputs that define it (not to unrelated US work)."""
     h = hashlib.sha256()
-    for path in (VERSIONS, REGIONAL / "functions" / f"{version}.json",
-                 REGIONAL / "tools/match_regional.py", REGIONAL / "tools/report_regional.py"):
+    paths = [VERSIONS, REGIONAL / "functions" / f"{version}.json",
+             REGIONAL / "tools/match_regional.py", REGIONAL / "tools/report_regional.py"]
+    if (REGIONAL / "sources.json").exists():
+        paths.append(REGIONAL / "sources.json")
+    for path in paths:
         h.update(path.relative_to(ROOT).as_posix().encode() + b"\0"
                  + bytes.fromhex(sha(path.read_bytes().replace(b"\r\n", b"\n"))))
     return h.hexdigest()

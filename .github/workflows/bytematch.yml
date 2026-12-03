@@ -102,7 +102,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: [SCES_036.97_MAIN]
+        version: [SCES_036.97_MAIN, SCES_036.98_MAIN, SCES_036.99_MAIN, SCES_037.00_MAIN, SCES_037.01_MAIN]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
