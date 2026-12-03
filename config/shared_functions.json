@@ -52,6 +52,32 @@
   },
   "functions": [
     {
+      "name": "DamagePacketUpdate",
+      "source_path": "src/recovered/damage_packet_update.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8008A1D0",
+      "size": 560,
+      "target_sha256": "c1ff0fc13136b8748f7e6c4d4f90b0224f40c72c848b7d8e902e5ab45f4847a0",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8",
+        "--absolute-externs=gGobjArray,gMultiPlayerFlag,gPlayerInfo"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "damagePacketList": "0x80138654",
+        "damagePacketListStart": "0x8012263D",
+        "gGobjArray": "0x80121C00",
+        "gMultiPlayerFlag": "0x80122374",
+        "gPlayerInfo": "0x8012D79C",
+        "iDamageShowParticle": "0x8008A7C0",
+        "DamageGobjCAS2": "0x8008BAE0",
+        "iDamagePacketFree": "0x8008A198"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). DamagePacketUpdate: SYPHON.MAP name (SF2 counterpart after iDamagePacketFree, same size 560, same call sequence iDamageShowParticle / DamageGobjCAS2 / iDamagePacketFree). Walks the 32-byte damage packet list (16 = end), fires each packet when its timer reaches zero (particle when no target, else DamageGobjCAS2 for live/player targets), repeats up to 15 times via a 4-bit counter at bit 17 of the word at +0x1C. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iFaceListNegateY",
       "source_path": "src/recovered/face_list_negate_y.c",
       "source_project": "sf3_reconstruction",
