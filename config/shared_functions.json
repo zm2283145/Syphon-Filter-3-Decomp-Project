@@ -7510,6 +7510,25 @@
       "behavior_notes": "Own native72: loaded fullword plus unchanged first input and same second word-address to one ENTRYONLY call; preserve full raw V0, iff nonzero store fullzero through original second input, return unchanged V0/no bool or guard. Original gPermHogFile MAP label only/min4 authored loadedword and output views, no original global-pointee-output/result types, validpointer/header/model format/bounds-owner-priorcontents/status/prototype/ABI claims. Full72 uniqueALL7/BOTHMAP72+SHAs/current283/private intervals/realGP beforeC; only real LUI20-LW24 pair and JAL32 vary/allotherwords fixed. FIRSTordinaryCDK/private-identicalpublic whole72ALL7 exact/defaultG8-G0/rootnoGP/no retry/variants/newtypes-flags-qualifiers-barriers-forcing-toolchange. All18 reachable/RA52S056SP60JR64NOP68; calleeentry/data/boot/alignment0extraC."
     },
     {
+      "name": "LevelSetupLights",
+      "address": "0x8002E0D8",
+      "size": 192,
+      "source_path": "src/recovered/level_setup_lights.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gLevData": "0x80122430",
+        "gPlayerInfo": "0x8012D79C",
+        "EGSDisplayFogOn": "0x80016110",
+        "gMultiPlayerFlag": "0x80122374",
+        "EGSDisplaySetFogColor": "0x80016120"
+      },
+      "target_sha256": "719c02c2c7c796654b5f16407844b86f08bd08f8d7f80f437e58aeca4ec52ba8",
+      "sf2_prototype_address": "0x8002D218",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_level_setup_lights.c (SF2 agent source) with the SF3 0x594-byte player record; name from SF2 disc4 SYPHON.MAP."
+    },
+    {
       "name": "LevelMissionCenterMsg",
       "address": "0x8002E198",
       "size": 180,
@@ -7938,6 +7957,31 @@
         "no_private_hold_body_read_import_or_retry": true
       },
       "behavior_notes": "Own native32: read minimum4 address word, store low8 fullA0 at+45, RELOAD same word, store low8 fullA1 at+18. Authored SfAddress/uint8/fullword arguments/void views, not original pointer/pointee/global types, bounds, allocation, nullability, owner, domain, initial contents, units, status or ABI. Full32 uniqueALL7/BOTHMAP32/EXE-MAPSHAs/current281/private intervals/realGP beforeC. First private+identical public whole32ALL7exact/defaultCDK-G8-G0/nativeLUI/noGP/no variants/types/flags/barriers/forcing/toolchange. Eight reachable/JR24SB-delay28; neighbor140/boot/data/alignment0 extra C."
+    },
+    {
+      "name": "LevelMissionStatusMsg",
+      "address": "0x8002E870",
+      "size": 124,
+      "source_path": "src/recovered/level_mission_status_msg.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [
+        "-G16"
+      ],
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gExeTick": "0x80122354",
+        "mNextTickAllowMsgIncompleteObjectives": "0x801222C4",
+        "strlen": "0x800FB5B4",
+        "SetNextTickAllowMsgLongText": "0x800ACC00",
+        "InterfaceMessage": "0x80063870",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "9c85d2fc155465ecb32ef4d99d54a146ef3e87d4ae6e5c8cf095082ca5d0a33b",
+      "sf2_prototype_address": "0x8002DAB0",
+      "source_project": "sf3",
+      "source_provenance": "Authored for SF3; names from the SF2 disc4 SYPHON.MAP. cc1 -G16 with a 12-byte gExeTick view reproduces retail lui-per-use addressing next to a GP-relative module variable."
     },
     {
       "name": "iLevelObjectivesAreComplete",
