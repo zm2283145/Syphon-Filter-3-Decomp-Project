@@ -52,6 +52,32 @@
   },
   "functions": [
     {
+      "name": "ssXARadio",
+      "source_path": "src/recovered/script_xa_radio.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B53B8",
+      "size": 56,
+      "target_sha256": "0a675afe1b23ca610d7500c8cc692af626d515e02baf78eafb61e82246b86438",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "ssThisXA": "0x8012204C",
+        "ssThisXATime": "0x80122050",
+        "ssExecuteTime": "0x80122054",
+        "ssRadioXA": "0x8012205A",
+        "ssRadioXAData": "0x8012205C",
+        "ssRadioScript": "0x80122760",
+        "ssCurrentScript": "0x8012277C",
+        "gRadioModeFar": "0x8012E2C4"
+      },
+      "sf2_prototype_address": "0x800AD260",
+      "sf2_prototype_size": 116,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart at 0x800AD260 (same position in the SF2 ss* sequence and same callee/behaviour; SF3 code differs). Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "TerrainReplaceVram",
       "source_path": "src/recovered/terrain_replace_vram.c",
       "source_project": "sf3_reconstruction",
