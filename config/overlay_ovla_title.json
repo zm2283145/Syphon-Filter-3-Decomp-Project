@@ -56,6 +56,30 @@
       "report_unit": "TITLE_iTitlePushMode_11A4"
     },
     {
+      "name": "iTitlePopMode",
+      "scope": "title_overlay",
+      "address": "0x80151B64",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 256,
+      "target_sha256": "597e5a33dcdb30c3bf50fefd19e55d2e4c08e045085f438db0e2f01475041251",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x1214",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_pop_mode.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "mTitleModeDepth": "0x80157420",
+        "mTitleMode": "0x8015741C",
+        "TitleCallee_801522D0": "0x801522D0",
+        "mTitleModeStack": "0x8015E590",
+        "iTitleSetMode": "0x80151A08",
+        "mCurItem": "0x80157424"
+      },
+      "source_provenance": "Authored for SF3 retail TITLE: Pops the title mode stack (skipping mode 5 entries) and restores the item.",
+      "name_source": "SF2 SYPHON.MAP name of the clear SF2 counterpart (mode stack pop; called by SF2-derived iExecuteQuery/iSaveReallyComplete at this address)",
+      "report_unit": "TITLE_iTitlePopMode_1214"
+    },
+    {
       "name": "iSetupTextPointers",
       "scope": "title_overlay",
       "address": "0x80151CEC",
@@ -340,6 +364,36 @@
       "report_unit": "TITLE_iSetTextRect_37AC"
     },
     {
+      "name": "iTitleExecuteSaveMenu",
+      "scope": "title_overlay",
+      "address": "0x801541D8",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 300,
+      "target_sha256": "24367f5d7c593538fbd68d40b97297d161d88355e8237eb304f03b8fceab370a",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x3888",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_execute_save_menu.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "mData": "0x8015E5F0",
+        "SysPlaySong": "0x8008FA58",
+        "mCurItem": "0x80157424",
+        "iTitlePushMode": "0x80151AF4",
+        "TitleCallee_80154060": "0x80154060",
+        "TitleCallee_800A86B4": "0x800A86B4",
+        "TitleCallee_800A8700": "0x800A8700",
+        "TitleCallee_800A8B48": "0x800A8B48",
+        "TitleCallee_800A8A40": "0x800A8A40",
+        "TitleCallee_801521EC": "0x801521EC",
+        "TitleCallee_80152E3C": "0x80152E3C",
+        "TitleCallee_80062D10": "0x80062D10"
+      },
+      "source_provenance": "Authored for SF3 retail TITLE: Executes the save/continue menu item.",
+      "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
+      "report_unit": "TITLE_iTitleExecuteSaveMenu_3888"
+    },
+    {
       "name": "iExecuteQuery",
       "scope": "title_overlay",
       "address": "0x80154304",
@@ -426,6 +480,33 @@
       "source_provenance": "Authored for SF3 retail TITLE: Selects a menu item with the change sound.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
       "report_unit": "TITLE_iTitleSelectItem_4818"
+    },
+    {
+      "name": "iTitleSetupYesNo",
+      "scope": "title_overlay",
+      "address": "0x80155678",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 320,
+      "target_sha256": "8d70b9ad2378dad93374678df3d1fc6471cd7e6b3fc64f1950ae296bfc2a954c",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x4D28",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_setup_yes_no.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "mTitleMode": "0x8015741C",
+        "mModes": "0x80157434",
+        "TitleCallee_80062D10": "0x80062D10",
+        "TitleCallee_800A8700": "0x800A8700",
+        "TitleCallee_800A8B48": "0x800A8B48",
+        "TitleCallee_800A8A40": "0x800A8A40",
+        "mData": "0x8015E5F0",
+        "TitleCallee_800AAC44": "0x800AAC44",
+        "mCurItem": "0x80157424"
+      },
+      "source_provenance": "Authored for SF3 retail TITLE: Creates the query window and highlights the current yes/no item.",
+      "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
+      "report_unit": "TITLE_iTitleSetupYesNo_4D28"
     },
     {
       "name": "iInitializeIntro",
