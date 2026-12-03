@@ -52,6 +52,84 @@
   },
   "functions": [
     {
+      "name": "iSoundPlayPeriodicSongCB",
+      "source_path": "src/recovered/sound_periodic_song.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800910BC",
+      "size": 280,
+      "target_sha256": "007b9d4999a8029713a1e50336f296193a63ec4107e717288fbc73123975fc1c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gSystemTick"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "rand": "0x800F6F60",
+        "mPeriodicSongFlag": "0x80122674",
+        "mPeriodicSndBankIndex": "0x80122660",
+        "mPeriodicSongIndex": "0x80122670",
+        "SysStopSong": "0x8008FCD8",
+        "mPeriodicGobj": "0x80121EEC",
+        "mPeriodicPos": "0x80121EE8",
+        "SysPlaySong": "0x8008FA58",
+        "gSystemTick": "0x801223B8",
+        "mPeriodicDelay": "0x80121EF4",
+        "mPeriodicTick": "0x80121EF0"
+      },
+      "source_provenance": "Ported to SF3 from the matched SF2 source (claude/sf2-main-b); symbols relocated to SF3 addresses. iSoundPlayPeriodicSongCB: SYPHON.MAP name (SF2 counterpart, ported from SF2 main-b). Periodic song callback. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "FindSectorInNewMap",
+      "source_path": "src/recovered/find_sector_in_new_map.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A4F20",
+      "size": 108,
+      "target_sha256": "08e950e03fd122cb4ce39e83032ccdc9b0b80f306c2d7636dd9fc122d578663d",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "source_provenance": "Ported to SF3 from the matched SF2 source (claude/sf2-main-b); symbols relocated to SF3 addresses. FindSectorInNewMap: SYPHON.MAP name (ported from SF2/SF1). Compiler gcc-2.7.2-cdk. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ScriptReset",
+      "source_path": "src/recovered/script_reset.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B6F64",
+      "size": 232,
+      "target_sha256": "674871352438073e9324f81a1a5ee009578c1a5f1bf502b83367bdb708661ae5",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "ScriptFlush": "0x800B6CB4",
+        "ssScriptCount": "0x80122774",
+        "ssScriptArray": "0x80140830",
+        "FindScriptByName": "0x800B6B50",
+        "ssLevelScript": "0x80122764",
+        "ScriptEnable": "0x800B6C14",
+        "ssLevelScriptName": "0x80122098"
+      },
+      "source_provenance": "Ported to SF3 from the matched SF2 source (claude/sf2-main-b); symbols relocated to SF3 addresses. ScriptReset: SYPHON.MAP name (ported from SF2 main-b). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "EGSLensFlareAddLightSourceToCamera",
+      "source_path": "src/recovered/lens_flare_add_light_source.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800C1304",
+      "size": 288,
+      "target_sha256": "a944866a48f195ff66542371cf4a66a2106ddc8ffeaa11437f6967509a631907",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SquareRoot0": "0x800F9174",
+        "EGSListAdd": "0x80026460"
+      },
+      "source_provenance": "Ported to SF3 from the matched SF2 source (claude/sf2-main-b); symbols relocated to SF3 addresses. EGSLensFlareAddLightSourceToCamera: SYPHON.MAP name (ported from SF2). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iFriendlyGobjPutUpFakeEdgePolys",
       "source_path": "src/recovered/i_friendly_gobj_put_up_fake_edge_polys.c",
       "source_project": "sf3_reconstruction",
@@ -1155,8 +1233,8 @@
       "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). SF3-only routine (no SF2 prototype counterpart). Name is a GUESS: RotTrans of the gobj position with Y negated, returns the transformed Z. Compiled with gcc-2.7.2-psx. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
-      "name": "GobjCollisionCheckAtPosition",
-      "source_path": "src/recovered/gobj_collision_check_at_position.c",
+      "name": "CollisionGobjBasicUpdate_Path",
+      "source_path": "src/recovered/collision_gobj_basic_update_path.c",
       "source_project": "sf3_reconstruction",
       "address": "0x80095CF8",
       "size": 124,
@@ -1164,10 +1242,10 @@
       "compiler": "gcc-2.7.2-psx",
       "assembler_flags": [],
       "linker_symbols": {
-        "D_8010D760": "0x8010D760",
-        "iGobjCollisionCheck": "0x80095820"
+        "iCollisionPathZeroVector": "0x8010D760",
+        "iCollisionGobjBasicUpdate_Path": "0x80095820"
       },
-      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). SF3-only routine after iCollisionGobjGetLowCeilingBox (no SF2 prototype counterpart). Names are GUESSES (this routine and its callee 0x80095820 iGobjCollisionCheck): copies the zero vector D_8010D760 and the gobj position, then calls the checker with flags 0. Compiled with gcc-2.7.2-psx. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+      "source_provenance": "Decompiled for SF3 from retail bytes; renamed from the guess GobjCollisionCheckAtPosition after it byte-matched SF2 CollisionGobjBasicUpdate_Path (SYPHON.MAP name). Callee iCollisionGobjBasicUpdate_Path (map name), zero vector iCollisionPathZeroVector (guessed name). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
       "name": "ssCmd41",
