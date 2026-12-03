@@ -26425,6 +26425,36 @@
       }
     },
     {
+      "name": "SysPlayMovieCB",
+      "address": "0x8002CB84",
+      "size": 204,
+      "source_path": "src/recovered/sys_play_movie_cb.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "EGSDeviceControllerVibrate": "0x80022BCC",
+        "gMovieInfo": "0x8012AB70",
+        "sf3_heap_origin": "0x8015E978",
+        "EGSDisplayMovieMalloc": "0x80015950",
+        "gSystemState": "0x80121B88",
+        "SysStatePush": "0x8002C6EC",
+        "SysSetMusicExciteLevel": "0x80090C8C",
+        "EGSDisplayFlush": "0x80014FE8",
+        "EGSDeviceGraphicsSetResolution": "0x80021F64",
+        "InterfaceForceOff": "0x80058EE4",
+        "gCameraArray": "0x80123660",
+        "EGSDisplayAddMovie": "0x800127F0",
+        "snd_PrepareMovieSound": "0x800FB54C",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "972207cf5018b4fdd505ab6ba9edb446f65f99112ca85695846140f623d2e00b",
+      "sf2_prototype_address": "0x8002BD04",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled for SF3 from retail bytes. Name from the SF2 prototype SYPHON.MAP; callee/global names from the SF3 ledger; gMovieInfo field names are guesses. Compiled with gcc-2.7.2-psx, maspsx --dont-force-G0. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iSysStartMovie",
       "address": "0x8002CC50",
       "size": 324,
