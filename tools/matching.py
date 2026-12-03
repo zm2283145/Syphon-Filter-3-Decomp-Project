@@ -14,6 +14,8 @@ from pathlib import Path
 from bootstrap_matching import ROOT, bootstrap
 from bytematch import CONFIG_PATH, prepare, scope, sha256, verify_target
 from data_progress import main_code_exclusions, main_code_total
+import match_sdk
+from match_sdk import MANIFEST as SDK_MANIFEST
 from data_progress import (extra_data_units, main_code_categories, sdk_range,
                            verify_main_data)
 from level_scripts import load_local as load_level_scripts
@@ -83,8 +85,10 @@ def overlay_build_root(item):
 def core_matches(config):
     start, end, _ = scope(config)
     manifest = json.loads(MANIFEST.read_text())
+    sdk = [dict(item, source_path="config/sdk_functions.json", sdk=True)
+           for item in json.loads(SDK_MANIFEST.read_text())["functions"]]
     matches = sorted(
-        (item for item in manifest["functions"]
+        (item for item in manifest["functions"] + sdk
          if start <= int(item["address"], 16) < end),
         key=lambda item: int(item["address"], 16),
     )
@@ -110,6 +114,8 @@ def summary(config, report):
     build = json.loads((BUILD / "build.json").read_text())
     compiled = {item["name"]: item for item in build["functions"]}
     for item in matches:
+        if item.get("sdk"):  # linked from the PsyQ objects and checked in generate()
+            continue
         result = compiled[item["name"]]
         if (not result["exact"] or result["bytes"] != item["size"]
                 or result["compiled_sha256"] != item["target_sha256"]):
@@ -247,6 +253,7 @@ def generate(config, target):
     load = struct.unpack_from("<I", raw, 0x18)[0]
     code = raw[2048 + start - load:2048 + end - load]
     matches = core_matches(config)
+    sdk_linked = match_sdk.link_all(target)
     call_targets = set()
     for offset in range(0, len(code), 4):
         word = struct.unpack_from("<I", code, offset)[0]
@@ -294,8 +301,11 @@ def generate(config, target):
         gap(address)
         size = item["size"]
         target_bytes = code[address - start:address + size - start]
-        compiled = function_bytes(BUILD / Path(item["source_path"]).stem / "module.elf",
-                                  item["name"])
+        if item.get("sdk"):
+            compiled = sdk_linked[item["name"]]
+        else:
+            compiled = function_bytes(BUILD / Path(item["source_path"]).stem / "module.elf",
+                                      item["name"])
         if (sha256(target_bytes) != item["target_sha256"]
                 or compiled != target_bytes):
             raise ValueError(f"Retail mismatch: {item['name']}")

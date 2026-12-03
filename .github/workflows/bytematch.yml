@@ -83,6 +83,8 @@ jobs:
         run: python tools/match_data.py --verify
       - name: Assemble and verify the decompiled level scripts
         run: python tools/level_script_asm.py --verify
+      - name: Check the SDK library routine manifest
+        run: python tools/match_sdk.py --verify
       - name: Validate ByteMatch report readiness
         id: bytematch
         run: python tools/bytematch.py --ci
