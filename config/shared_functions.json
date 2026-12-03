@@ -10326,6 +10326,22 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_level_objectives_incomplete.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "LevelCheckpointMsg",
+      "address": "0x8002E9AC",
+      "size": 72,
+      "source_path": "src/recovered/level_checkpoint_msg.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gLevelCheckpointText": "0x8013C330",
+        "strlen": "0x800FB5B4",
+        "LevelMissionCenterMsg": "0x8002E198"
+      },
+      "target_sha256": "df6eb8c309941698d4c36db3cf7365aab4bc697edac9d18ab3a0323a17683bf5",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from existing SF3 linker symbols (no SF2 map entry); text global name is a GUESS."
+    },
+    {
       "name": "iLevelAddingObjectiveMsgDelayed",
       "address": "0x8002F0D0",
       "size": 72,
@@ -34425,6 +34441,23 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_object_vehicle_anim_display_state.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "ObjectOrientHuman",
+      "address": "0x80048E20",
+      "size": 80,
+      "source_path": "src/recovered/object_orient_human.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "ObjectIDGetOrientation": "0x80045110",
+        "MovementGobjTeleport": "0x8006CFB0",
+        "movementExecuteResetFunction_ByDirection": "0x8006D2FC"
+      },
+      "target_sha256": "81df2c1c5d7cd5ead619acf9ebb95d42fe9c30ad68c8135131e2d53d97e15188",
+      "sf2_prototype_address": "0x80046AD8",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP."
+    },
+    {
       "name": "ObjectDoQuip",
       "address": "0x80049298",
       "size": 76,
@@ -36615,6 +36648,21 @@
       "sf2_prototype_address": "0x80017EBC",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_egsanim_init_box.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "EGSAnimShowDetailDef",
+      "address": "0x80018384",
+      "size": 52,
+      "source_path": "src/recovered/egs_anim_show_detail_def.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSAnimInitBox": "0x800182F4"
+      },
+      "target_sha256": "5de91be51b2693eac063acc37943e489415d410d13d33739b93f28ade5ffcf80",
+      "sf2_prototype_address": "0x80017F4C",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP."
     },
     {
       "name": "EGSAnimHideDetailDef",
