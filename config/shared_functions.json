@@ -52,6 +52,49 @@
   },
   "functions": [
     {
+      "name": "ssModelOpCallback",
+      "source_path": "src/recovered/script_model_op_callback.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B295C",
+      "size": 280,
+      "target_sha256": "dc53c41c783abd2d6933c6ed91fcde06729239ba9348b08d2e47d152958f4f64",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8",
+        "--absolute-externs=gGobjArray"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gGobjArray": "0x80121C00",
+        "gStreamingModelGobjID": "0x80122778",
+        "gStreamingModelSlot": "0x8012274C",
+        "gStreamingHog": "0x8012273C",
+        "gStreamingModel": "0x8012275C",
+        "gModelHeaders": "0x80140494",
+        "EGSHogGetBlock": "0x800276D4",
+        "EGSHogGetBlockCount": "0x800276B0",
+        "EGSDisplayRegisterHMD": "0x80016660",
+        "SysPostMessage": "0x8002B608"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). ssModelOpCallback: SYPHON.MAP name (SF2 counterpart between ssGobjForceSorting and ssGobjUseTerrainModel, same EGSHogGetBlock / EGSDisplayRegisterHMD / gModelHeaders / SysPostMessage sequence; SF3 adds the second HMD block when the streamed HOG has two blocks). Stream-complete callback for script model op 1/2: registers the streamed HMD on the waiting gobj's model record and posts message 1/2. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ssGobjUseTerrainModel",
+      "source_path": "src/recovered/script_gobj_use_terrain_model.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B2A74",
+      "size": 188,
+      "target_sha256": "93194b13f4d90b70af6ed79839674b884dccb5fc567f92a3e076f9ca8bbbb9d1",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "gTerrSector": "0x801223D0"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). ssGobjUseTerrainModel: SYPHON.MAP name by position (follows ssModelOpCallback, precedes ssSectorOp as in SF2; SF3 body is 188 B, SF2's 276 B has an extra EGSDebugAssert path). Points a gobj's model record at a terrain sector model: copies the 32-byte header, stores the kseg0 HMD pointer (id -1 at +2) and sets model flags 0x09000000 / clears 0x04000000. Index-first address keeps retail's addu order. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iCollisionGobj2HotBoxes",
       "source_path": "src/recovered/collision_gobj2_hot_boxes.c",
       "source_project": "sf3_reconstruction",
