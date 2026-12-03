@@ -1,9 +1,20 @@
 # First shared-engine C reconstructions
 
-The SF3 retail build now has **337 exact C functions, 31,196 code bytes**:
-38 source adaptations from SF1, 186 from SF2, and 113 independently reconstructed
+The SF3 retail build now has **338 exact C functions, 31,204 code bytes**:
+38 source adaptations from SF1, 186 from SF2, and 114 independently reconstructed
 routines guided by original maps or actual SF3 code. All were rebuilt with
 the pinned PlayStation toolchain at their SF3 addresses.
+
+`NPCDamagedByPC` adds the complete8 at retail `0x80089C4C`.
+Original MAP8 and the previously qualified complete40 context before
+canonical `NPCCombatModeCallback` identify this return-only stub.
+The generic JR/NOP shape and shared hash alone are not unique identity.
+Fresh metadata and whole8 qualification precede unchanged first private
+and public matches in all five SF3 builds, actual SF2 and January.
+It accesses no memory and writes no return register; the authored void
+view establishes neither original formal/return ABI nor damage handling,
+callback registration or runtime invocation. Only the symbol's8 bytes,
+not section padding or neighboring code/data, receive new credit.
 
 `NPCCombatModeCallback` adds the complete16 at retail `0x80089C54`,
 immediately before the separately confirmed deactivate exchange. It uses

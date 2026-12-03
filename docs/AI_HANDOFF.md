@@ -9,7 +9,21 @@ The original checkout at `D:\Claude\SF3` has separate unfinished user work.
 Do not overwrite or import it without reviewing its state.
 
 **Resumed at the user's request.** This source snapshot adds separately
-qualified `NPCCombatModeCallback`16 after fresh1752JSON/allroles,
+qualified `NPCDamagedByPC`8 after fresh1778JSON/allroles, complete
+MAP8/prior40 identity before canonical Combat16, full inputs/boots,
+incoming guards and1792 original JR-delay register/memory cases.
+First unchanged private/public C match all five SF3 builds, actual SF2
+and January with ordinary CDK/default-G0. Generic8 is NOT unique.
+Return-only/no memory/calls/V0write; the authored void view proves no
+original formal/return ABI, damage handling or runtime invocation.
+Only newmain8 is credited, not padding, adjacent32, copies or data.
+The prior `NPCCombatModeCallback`16 was published at
+`268235e6b83a55da37ad4192bcf827de9baf423c`; exact original push
+CI47009646829/job143923863540 succeeded with all40 directRESTsteps,
+immutable29matcher/23guard logs and real artifact15673219214/47588B.
+Its entire report equals published/local bytes SHA256
+`dfaf60f187c075e572da74c0a7c463a3ab8e88da68ea8794ccb308573db53a45`.
+It followed fresh1752JSON/allroles,
 whole-function/realGP/incoming guards and1792 original exchange cases.
 First unchanged private/public C match all five SF3 releases, actual
 SF2 and January, using the existing raw32 exchange idiom and GP recipe.
@@ -109,11 +123,11 @@ pickup note or private stash is not evidence of publication.
   Its SHA-256 is pinned in `config/bytematch.json`. Retail disc image:
   `D:\Claude\SF3\local\retail\Syphon Filter 3 (USA).bin`, pinned in
   `config/level_overlay_scope.json`. Neither binary is committed.
-- `config/shared_functions.json` has **337 exact C functions / 31,196 bytes**.
-  **336 / 31,144 bytes** lie in the main executable's ByteMatch code scope;
+- `config/shared_functions.json` has **338 exact C functions / 31,204 bytes**.
+  **337 / 31,152 bytes** lie in the main executable's ByteMatch code scope;
   one 52-byte shared function lies in an overlay.
 - The six standalone retail overlays have **164 exact C placements / 14,496
-  bytes**. Five FOG functions add288 bytes. The tracker has **505 exact physical placements / 45,928 bytes**
+  bytes**. Five FOG functions add288 bytes. The tracker has **506 exact physical placements / 45,936 bytes**
   overall. Its full code denominator is **1,255,808 bytes**; data scope is
   **20,664 target-only bytes**.
 - Six standalone overlay categories and four FOG level-overlay categories

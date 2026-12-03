@@ -885,6 +885,7 @@ void npcCrouchRelease(const uint8_t *input);
 void NPCFlashlightToggle(void);
 SfAddress NPCSetDeactivateCallback(SfAddress callback);
 SfAddress NPCCombatModeCallback(SfAddress callback);
+void NPCDamagedByPC(void);
 void iCollisionGobjGetLowCeilingBox(void *gobj, void **out);
 int32_t TextAddWindow(int32_t x, int32_t y, int32_t width, int32_t height);
 void iTranslateString(uint8_t *node, int32_t dx, int32_t dy);
