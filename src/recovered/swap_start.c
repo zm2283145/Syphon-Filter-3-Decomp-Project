@@ -5,7 +5,7 @@
 /* SwapStart: SYPHON.MAP name by position (between SwapExec and CheckStreamRequests; SysStatePush reference kept).
  * SF3 rewrote the body: instead of SF2's text window it asks the CD drive (CdSync / CdlNop status) whether the
  * shell was opened and compares the requested disc with the current one. mSwapState is the SF2 MAP name of the gp
- * flag byte; mSwapCurrentDisc (0x80122358) is a GUESSED name; sf3_stream_cd_result is the existing SF3 name. */
+ * flag byte; gCurrentDisc (0x80122358) is the SF2 MAP name (iSndRegisterXA references it too); sf3_stream_cd_result is the existing SF3 name. */
 typedef struct SfSwapState {
     uint8_t disc : 1;
     uint8_t busy : 1;
@@ -14,7 +14,7 @@ typedef struct SfSwapState {
 } SfSwapState;
 
 extern SfSwapState mSwapState;
-extern int8_t mSwapCurrentDisc;
+extern int8_t gCurrentDisc;
 
 int32_t SwapStart(int32_t disc, int32_t push)
 {
@@ -32,7 +32,7 @@ int32_t SwapStart(int32_t disc, int32_t push)
         changed = 1;
         opened = 1;
     }
-    if (mSwapCurrentDisc != disc) {
+    if (gCurrentDisc != disc) {
         changed = 1;
     }
     if (changed || push) {
@@ -40,7 +40,7 @@ int32_t SwapStart(int32_t disc, int32_t push)
         mSwapState.busy = 0;
         mSwapState.started = 1;
         if (opened) {
-            mSwapCurrentDisc = -1;
+            gCurrentDisc = -1;
             mSwapState.opened = 1;
         } else {
             mSwapState.opened = 0;

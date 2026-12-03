@@ -52,6 +52,81 @@
   },
   "functions": [
     {
+      "name": "SysSoundStartSystem",
+      "source_path": "src/recovered/sound_start_system.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8008F2E0",
+      "size": 88,
+      "target_sha256": "4d3c43f3d5490f2b89892ea311d9e5c7ab079b7f448d1152fabf9dd436940d77",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "mXAScenesCDLoc": "0x80122650",
+        "mXADisc": "0x80122648",
+        "mXAScenes": "0x80122644",
+        "mXATrash": "0x80122668",
+        "mStereoModeFlag": "0x8012265C",
+        "snd_StartSoundSystem": "0x800FCFDC",
+        "snd_MIDIFunctionsNeeded": "0x80100740",
+        "snd_AMEFunctionsNeeded": "0x800FDE54",
+        "snd_XAFunctionsNeeded": "0x800FB5E4",
+        "snd_SetXAStreamMode": "0x800FC2CC"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). SysSoundStartSystem: SYPHON.MAP name by position (before iSndRegisterXA) with the same SF2 references; SF3 also calls snd_SetXAStreamMode (0x800FC2CC) and clears mStereoModeFlag. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "snd_SetXAStreamMode",
+      "source_path": "src/recovered/snd_set_xa_stream_mode.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800FC2CC",
+      "size": 12,
+      "target_sha256": "8472bdb12b5e1b8565320f409d4ae52a238d8e10c1ed055d0703d50095391c24",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "sf_xa_word_8011F3BC": "0x80122104"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). snd_SetXAStreamMode: GUESSED name (SF3-only 989snd setter before snd_PlaySoundVolPan); 989snd compiler gcc-2.8.1-psx (2.7.2-psx gives the same bytes). Compiler gcc-2.8.1-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iSndRegisterXA",
+      "source_path": "src/recovered/sound_register_xa.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8008F338",
+      "size": 320,
+      "target_sha256": "ea7279342d3dd6a86e095e6c7697caeb5ee062f67df516a4d08b82138d1b5f4a",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gCurrentDisc,gMultiPlayerFlag"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gCurrentDisc": "0x80122358",
+        "gMultiPlayerFlag": "0x80122374",
+        "mXADisc": "0x80122648",
+        "mXAScenesCDLoc": "0x80122650",
+        "mXAScenes": "0x80122644",
+        "mXATrash": "0x80122668",
+        "gXAScenes1": "0x800F13C4",
+        "gXAScenes2": "0x800F14E8",
+        "gXATrash": "0x800F159C",
+        "sprintf": "0x800F3170",
+        "EGSFileSearchCD": "0x800267CC",
+        "snd_CDPosToLong": "0x800FBE04",
+        "snd_RegisterXABlockWithLoc": "0x800FCC30"
+      },
+      "rdata_address": "0x8010D724",
+      "rdata_sha256": "f7245a18efb6866dc9bd35c938b57c1ff7a32632276bc85248b68c1cc98e9315",
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iSndRegisterXA: SYPHON.MAP name by position (between SysSoundStartSystem and SysSoundSetStereoFlag) with the same SF2 references; .rdata at 0x8010D724 holds the SCENES format string and the TRASH.XA name (static const union copied into the name buffer, word-aligned). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iEdgeGobjFindFloorEdgesAndPutUpFakePolys",
       "source_path": "src/recovered/edge_gobj_find_floor_edges.c",
       "source_project": "sf3_reconstruction",
@@ -187,12 +262,12 @@
       "compiler": "gcc-2.7.2-psx",
       "assembler_flags": [
         "--dont-force-G0",
-        "--absolute-externs=mSwapCurrentDisc"
+        "--absolute-externs=gCurrentDisc"
       ],
       "linker_symbols": {
         "_gp": "0x80121938",
         "mSwapState": "0x801226F0",
-        "mSwapCurrentDisc": "0x80122358",
+        "gCurrentDisc": "0x80122358",
         "sf3_stream_cd_result": "0x801226F8",
         "CdSync": "0x800F8B18",
         "CdControl": "0x800F8B80",
@@ -393,11 +468,11 @@
         "mMMD": "0x80122640",
         "mLoopSongUpdateList": "0x801388D0",
         "mLoopSongUpdateCounter": "0x80121EE4",
-        "sf3_loop_song_extra": "0x80122668",
+        "mXATrash": "0x80122668",
         "snd_RemoveBank": "0x800FF0E4",
         "snd_UnregisterMIDI": "0x800FF5A8"
       },
-      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). SysStopSound: SYPHON.MAP name by position (between SysFlushXA and iSndCalcVolPan) with the same SF2 references (mSoundSystemInitFlag, mSndBankList, snd_RemoveBank, mSndMMD/mMMD, snd_UnregisterMIDI, mLoopSongUpdateList, mLoopSongUpdateCounter); SF3 also clears one more gp word (sf3_loop_song_extra, authored name). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). SysStopSound: SYPHON.MAP name by position (between SysFlushXA and iSndCalcVolPan) with the same SF2 references (mSoundSystemInitFlag, mSndBankList, snd_RemoveBank, mSndMMD/mMMD, snd_UnregisterMIDI, mLoopSongUpdateList, mLoopSongUpdateCounter); SF3 also clears one more gp word (mXATrash, SF2 MAP name). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
       "name": "TerrainZoomAndOrient",
