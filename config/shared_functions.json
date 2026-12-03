@@ -52,6 +52,30 @@
   },
   "functions": [
     {
+      "name": "SysPauseSound",
+      "source_path": "src/recovered/sound_pause.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8008FFC4",
+      "size": 100,
+      "target_sha256": "2f28ec1dfcd83430fcb7ace0fbb69093c6b0b65393686d17679a48b2c18c12aa",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "mPeriodicDelay": "0x80121EF4",
+        "mPeriodicSndBankIndex": "0x80122660",
+        "mPeriodicSongIndex": "0x80122670",
+        "SysStopSong": "0x8008FCD8",
+        "snd_PauseAllSound": "0x80100334",
+        "snd_UnpauseAllSound": "0x8010036C"
+      },
+      "sf2_prototype_address": "0x80089158",
+      "sf2_prototype_size": 100,
+      "source_provenance": "Own SF3 C reconstruction. Name from the SF2 prototype SYPHON.MAP counterpart (masked-relocation match at 0x80089158); global names from the same MAP where a counterpart exists, otherwise authored guesses. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "npcTeleportToPoint",
       "source_path": "src/recovered/npc_teleport_to_point.c",
       "source_project": "sf3_reconstruction",
