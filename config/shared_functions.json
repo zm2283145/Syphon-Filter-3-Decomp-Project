@@ -9835,6 +9835,24 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_npcrethink_next_point.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "NPCRecordPlayerSighting",
+      "address": "0x8007D2B0",
+      "size": 360,
+      "source_path": "src/recovered/npc_record_player_sighting.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "gMultiPlayerFlag": "0x80122374",
+        "pcPos": "0x80137C38",
+        "gGobjArray": "0x80121C00"
+      },
+      "target_sha256": "8a5f830fe8ebdf3786ed4909c0b44d5395349c5de7a8ec872c18260ab5bf95fa",
+      "sf2_prototype_address": "0x800775BC",
+      "source_project": "sf3",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_npcrecord_player_sighting.c (SF2 data agent source), adapted: SF3 0x594-byte player records, frame position as word offsets; name from SF2 disc4 SYPHON.MAP."
+    },
+    {
       "name": "npcSetLevelAlert",
       "address": "0x8007D5FC",
       "size": 132,
@@ -34310,6 +34328,29 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_i_create_lines.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "InterfaceForceOff",
+      "address": "0x80058EE4",
+      "size": 264,
+      "source_path": "src/recovered/interface_force_off.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "ssScriptSelectedItem": "0x80121E40",
+        "ssScriptSelectedItemShown": "0x80121E42",
+        "gInterfaceHighlightSlot": "0x80122060",
+        "gInterface": "0x8011746C",
+        "InterfaceSetMode": "0x80062D10",
+        "InterfaceAnimate": "0x800590D8",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "3d0520a595c1ef6cb62d7dabed863665f970f9b73fa8b77ee44d21bd235b56cf",
+      "sf2_prototype_address": "0x8005546C",
+      "source_project": "sf3",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_interface_force_off.c (SF2 main-a agent source), adapted: SF3 clears script selection state and two highlight slots, 13 timers, mode 12; name from SF2 disc4 SYPHON.MAP."
+    },
+    {
       "name": "InterfacePlaceQuad",
       "address": "0x80058FEC",
       "size": 236,
@@ -34581,6 +34622,24 @@
       "sf2_prototype_address": "0x800746F4",
       "source_project": "sf3",
       "source_provenance": "Reconstructed for SF3; names from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "npcAreYouAnEnemy",
+      "address": "0x8007A16C",
+      "size": 320,
+      "source_path": "src/recovered/npc_are_you_an_enemy.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "npcAreYouACop": "0x8007A114",
+        "gSysInfo": "0x8012E2C4",
+        "gameObjectsInfo": "0x80121BFC"
+      },
+      "target_sha256": "69adc7ffe0743f00dcebb6196dde19b69be9ea89625f99c5ae299d4d80e27fa2",
+      "sf2_prototype_address": "0x8007474C",
+      "source_project": "sf3",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_npc_are_you_an_enemy.c (SF2 main-a agent source), adapted: SF3 0x594-byte player records, cop flag 0x4000 and level-9 team compare; name from SF2 disc4 SYPHON.MAP."
     },
     {
       "name": "npcGetActive",
@@ -41547,6 +41606,22 @@
       "sf3_demo_pal_s_address": "0x8002EE90",
       "sf3_demo_pal_s_sha256": "963912b81cd68da8591f02276c289684beca50e27b9c01c3cb74219373c8fa45",
       "source_provenance": "Adapted from SF1 natural C and its pinned exact retail ledger. Both SF2 prototype map and complete native body identify this routine. One corresponding complete body occurs in each of the five SF3 main executables. The adapted C compiles exact at SF2 January, SF2 retail, and all five SF3 addresses with the pinned gcc-2.7.2-psx. The observed camera display pointer and halfword flag at offset 6 are partial structure views; the original full types are unknown."
+    },
+    {
+      "name": "CameraSetMode",
+      "address": "0x8002F450",
+      "size": 1640,
+      "source_path": "src/recovered/camera_set_mode.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMiscMemcpy": "0x80010750",
+        "CameraGetMoveValue": "0x8002FB54"
+      },
+      "target_sha256": "2424c53f0990f9b38e0949e8d7a1914e25608f222ba3015ec0f177f251608c15", "rdata_address": "0x8010C084", "rdata_sha256": "5dde3a3766e20dacdf11593c9b3e19970f9bb4b1ea6c7816d3e3fa72de2efa40",
+      "sf2_prototype_address": "0x8002E67C",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_camera_set_mode.c (SF2 main-a agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
       "name": "CameraResetFrameInfo",
