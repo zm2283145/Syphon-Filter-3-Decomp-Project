@@ -52,6 +52,128 @@
   },
   "functions": [
     {
+      "name": "NPCActivateImmediate",
+      "source_path": "src/recovered/npc_activate_immediate.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80089B88",
+      "size": 196,
+      "target_sha256": "4be49f2b7b0ff746bb5701ea5bffa2df488a6d6860b5f8bdd716342a0db7a52b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gGobjArray"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gGobjArray": "0x80121C00",
+        "gCameraArray": "0x80123660",
+        "NPCNumActive": "0x80122614",
+        "NPCActivate": "0x80089434",
+        "EGSDisplayAddAnim": "0x80012DE8"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). NPCActivateImmediate: SYPHON.MAP name by position (between NPCDeactivateImmediate and NPCDamagedByPC); same SF2 references (gGobjArray, gCameraArray, EGSDisplayAddAnim, NPCNumActive, NPCActivate at 0x80089434 by MAP order). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "DamageShowObjectBulletHole",
+      "source_path": "src/recovered/damage_show_object_bullet_hole.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8008DB44",
+      "size": 192,
+      "target_sha256": "e6631993a68ced5818f5a4d73e7704a992718f028f68240aaad6f4d84be3d507",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--absolute-externs=gGobjArray"
+      ],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "xDir": "0x80117D8C",
+        "BulletTextureGet": "0x80058230",
+        "EGSDisplayRegisterDamage": "0x80017200"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). DamageShowObjectBulletHole: SYPHON.MAP name by position (after DamageTerrainWithBulletHole) with the same SF2 references (gGobjArray, BulletTextureGet, xDir, EGSDisplayRegisterDamage). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "SysStopSound",
+      "source_path": "src/recovered/sound_stop_sound.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8008F530",
+      "size": 220,
+      "target_sha256": "a1841b0e7689915370282f65a6370ff46e707fac7c12278799e5a8568800e6d8",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "mSoundSystemInitFlag": "0x80121EDC",
+        "mSndBankList": "0x80138878",
+        "mSndMMD": "0x8012264C",
+        "mMMD": "0x80122640",
+        "mLoopSongUpdateList": "0x801388D0",
+        "mLoopSongUpdateCounter": "0x80121EE4",
+        "sf3_loop_song_extra": "0x80122668",
+        "snd_RemoveBank": "0x800FF0E4",
+        "snd_UnregisterMIDI": "0x800FF5A8"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). SysStopSound: SYPHON.MAP name by position (between SysFlushXA and iSndCalcVolPan) with the same SF2 references (mSoundSystemInitFlag, mSndBankList, snd_RemoveBank, mSndMMD/mMMD, snd_UnregisterMIDI, mLoopSongUpdateList, mLoopSongUpdateCounter); SF3 also clears one more gp word (sf3_loop_song_extra, authored name). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "TerrainZoomAndOrient",
+      "source_path": "src/recovered/terrain_zoom_and_orient.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A63D0",
+      "size": 188,
+      "target_sha256": "4771c8ab4fce9ff2e2c01ddb45324c4e14c80d0c65d3dace0058d90924abb70d",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D7B4",
+        "MovementGobjTeleport": "0x8006CFB0",
+        "MovementGobjRequestTeleport": "0x8006D0B8",
+        "movementExecuteResetFunction_ByDirection": "0x8006D2FC",
+        "iTerrainZoom": "0x800A6294"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). TerrainZoomAndOrient: SYPHON.MAP name by position (between TerrainZoom and TerrainFuckWithMyHead) with the same SF2 references (MovementGobjTeleport/MovementGobjRequestTeleport, movementExecuteResetFunction_ByDirection, iTerrainZoom - called twice in SF3). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iPickupObjectCrateOpened",
+      "source_path": "src/recovered/pickup_object_crate_opened.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800AE574",
+      "size": 248,
+      "target_sha256": "50b53309921b424d8c1e27a526660272ae95c12ceec5286213b89dcf796ad8a0",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--absolute-externs=gameObjectsInfo_far,gameObjectsModelInfo_far"
+      ],
+      "linker_symbols": {
+        "gameObjectsInfo_far": "0x80121BFC",
+        "gameObjectsModelInfo_far": "0x801222EC",
+        "ObjectPlaySong": "0x80045F1C",
+        "EGSDisplayRemoveDamage": "0x8001761C",
+        "EGSAnimShowDetailDef": "0x80018384"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iPickupObjectCrateOpened: GUESSED name (SF3-only routine between iPickupEquipSound and PickupObjectOpenCrate, no SYPHON.MAP counterpart): plays the object's song and, for a model with a detail definition whose anim has flag 8, removes the damage decals and shows the detail definition. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "LOSCopySortedHits",
+      "source_path": "src/recovered/los_copy_sorted_hits.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80099C44",
+      "size": 208,
+      "target_sha256": "b610c452828825fb9852445ad533f82584c95dd8f173f8aa10d52dd959cbc7b5",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "losSortedCount": "0x80122698",
+        "losHitsSorted": "0x80139380"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). LOSCopySortedHits: GUESSED name (SF3-only routine between iCobjRemove and CobjAddBulletCollisionBoxGobj, no SYPHON.MAP counterpart); globals losSortedCount/losHitsSorted as in los_process_hits.c. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "ClearTerrainCachePending",
       "source_path": "src/recovered/terrain_cache_pending.c",
       "source_project": "sf3_reconstruction",
