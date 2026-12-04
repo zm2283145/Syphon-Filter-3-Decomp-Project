@@ -47415,6 +47415,22 @@
       "source_provenance": "Adapted from SF1 natural C and its exact retail/prototype builds. Both SF2 prototype maps name the complete 100-byte body and its two EGSMathFIXMul calls plus SquareRoot12 call; SF2 retail and all five SF3 builds have unique aligned fixed-shape counterparts. Adapted C compiles exactly in both SF2 prototypes, SF2 retail, and all five SF3 builds under pinned CDK. Only this caller is credited, not its multiplication or root callees."
     },
     {
+      "name": "EGSMath_RotationMatrixOrthonormalizeYXZ",
+      "address": "0x80023AB0",
+      "size": 324,
+      "source_path": "src/recovered/egs_math_rotation_matrix_orthonormalize_yxz.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "GTEMath_VectorNormal": "0x80010B14",
+        "OuterProduct12": "0x800F3DC0"
+      },
+      "target_sha256": "07a29ec2db5406d6af55ff2b77f33f8b03402de09f071db5f08b9340988a25ed",
+      "sf2_prototype_address": "0x80022D44",
+      "source_project": "sf3",
+      "source_provenance": "Recovered from SF3 retail. SF2 disc4 SYPHON.MAP supplies the name and matching 324-byte size. An empty compiler barrier preserves the retail order of the final matrix store and return register clear."
+    },
+    {
       "name": "EGSGeometryFIX_VectorGetAngleFromXZPlane",
       "source_path": "src/recovered/geometry_angle_xz_plane.c",
       "source_project": "sf1",
