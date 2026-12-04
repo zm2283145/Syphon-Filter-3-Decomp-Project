@@ -1,12 +1,9 @@
-# LOSRotBoxV - SF3 retail SCUS_946.40 0x8009BF70, 1532 bytes (SF2 SYPHON.MAP name: same position after gLOSFace/gTestHit/gTestRay
-# and before LOSVectorNormal, same 1532-byte size as SF2 0x80094980).
-#
-# Judged hand-written assembly: 14 trapping add/addi/sub/neg (0 of 1151 C-matched SF3 functions contain any;
-# agents/_wip/main-a/asm/EVIDENCE.md), s0 saved above the other s-registers at 68(sp), arguments parked in the scratchpad
-# (0x1F80000C) and in the gTestHit/gTestRay words (0x80099F68/0x80099F6C), raw cop2 RTPT/RTPS. Projects the eight corners of a
-# rotated box with RTPT and runs gLOSFace on each of its 12 triangles.
-# Matched as an assembly source file (user decision 2026-12-03 10:44, second); converted with agents\_wip\main-a\asm\dis2s.py.
-# SYMS: gLOSFace=0x8009BDF0
+# LOSRotBoxV - SF3 retail 0x8009BF70, 1532 bytes. The SF2 prototype map
+# labels its counterpart LOSRotBoxV at 0x80094980. The routine projects eight
+# vertices with RTPT/RTPS and calls SfLosTestBoxFace on twelve triangles.
+# It parks inputs in scratchpad, stores a2/a3 in gTestHit/gTestRay and
+# writes each triangle index to gLOSFace. Trapping arithmetic and its
+# nonstandard register-save layout identify hand-written assembly.
 	.set	noreorder
 	.set	noat
 	.text
@@ -23,10 +20,10 @@ LOSRotBoxV:
 	sw	$s0, 68($sp)
 	lui	$at, 0x1f80
 	sw	$a1, 12($at)
-	lui	$at, 0x800a
-	sw	$a2, -16536($at)
-	lui	$at, 0x800a
-	sw	$a3, -16532($at)
+	lui	$at, %hi(gTestHit)
+	sw	$a2, %lo(gTestHit)($at)
+	lui	$at, %hi(gTestRay)
+	sw	$a3, %lo(gTestRay)($at)
 	addu	$s1, $zero, $zero
 	addu	$s2, $zero, $zero
 	lui	$s5, 0x1f80
@@ -260,146 +257,146 @@ LOSRotBoxV:
 	addu	$s4, $a0, $zero
 	addu	$s0, $a2, $zero
 	addiu	$t0, $zero, 0
-	lui	$at, 0x800a
-	sw	$t0, -16916($at)
+	lui	$at, %hi(gLOSFace)
+	sw	$t0, %lo(gLOSFace)($at)
 	lwc2	$12, 40($s5)
 	lwc2	$13, 8($s5)
 	lwc2	$14, 0($s5)
 	addiu	$s1, $zero, 5
 	addiu	$s2, $zero, 1
-	jal	gLOSFace
+	jal	SfLosTestBoxFace
 	addiu	$s3, $zero, 0
 	bne	$v0, $zero, .LLOSRotBoxV_C540
 	nop
 	addiu	$t0, $zero, 1
-	lui	$at, 0x800a
-	sw	$t0, -16916($at)
+	lui	$at, %hi(gLOSFace)
+	sw	$t0, %lo(gLOSFace)($at)
 	lwc2	$12, 56($s5)
 	lwc2	$13, 24($s5)
 	lwc2	$14, 8($s5)
 	addiu	$s1, $zero, 7
 	addiu	$s2, $zero, 3
-	jal	gLOSFace
+	jal	SfLosTestBoxFace
 	addiu	$s3, $zero, 1
 	bne	$v0, $zero, .LLOSRotBoxV_C540
 	nop
 	addiu	$t0, $zero, 2
-	lui	$at, 0x800a
-	sw	$t0, -16916($at)
+	lui	$at, %hi(gLOSFace)
+	sw	$t0, %lo(gLOSFace)($at)
 	lwc2	$12, 56($s5)
 	lwc2	$13, 40($s5)
 	lwc2	$14, 32($s5)
 	addiu	$s1, $zero, 7
 	addiu	$s2, $zero, 5
-	jal	gLOSFace
+	jal	SfLosTestBoxFace
 	addiu	$s3, $zero, 4
 	bne	$v0, $zero, .LLOSRotBoxV_C540
 	nop
 	addiu	$t0, $zero, 3
-	lui	$at, 0x800a
-	sw	$t0, -16916($at)
+	lui	$at, %hi(gLOSFace)
+	sw	$t0, %lo(gLOSFace)($at)
 	lwc2	$12, 32($s5)
 	lwc2	$13, 0($s5)
 	lwc2	$14, 16($s5)
 	addiu	$s1, $zero, 4
 	addiu	$s2, $zero, 0
-	jal	gLOSFace
+	jal	SfLosTestBoxFace
 	addiu	$s3, $zero, 2
 	bne	$v0, $zero, .LLOSRotBoxV_C540
 	nop
 	addiu	$t0, $zero, 4
-	lui	$at, 0x800a
-	sw	$t0, -16916($at)
+	lui	$at, %hi(gLOSFace)
+	sw	$t0, %lo(gLOSFace)($at)
 	lwc2	$12, 48($s5)
 	lwc2	$13, 16($s5)
 	lwc2	$14, 24($s5)
 	addiu	$s1, $zero, 6
 	addiu	$s2, $zero, 2
-	jal	gLOSFace
+	jal	SfLosTestBoxFace
 	addiu	$s3, $zero, 3
 	bne	$v0, $zero, .LLOSRotBoxV_C540
 	nop
 	addiu	$t0, $zero, 5
-	lui	$at, 0x800a
-	sw	$t0, -16916($at)
+	lui	$at, %hi(gLOSFace)
+	sw	$t0, %lo(gLOSFace)($at)
 	lwc2	$12, 24($s5)
 	lwc2	$13, 16($s5)
 	lwc2	$14, 0($s5)
 	addiu	$s1, $zero, 3
 	addiu	$s2, $zero, 2
-	jal	gLOSFace
+	jal	SfLosTestBoxFace
 	addiu	$s3, $zero, 0
 	bne	$v0, $zero, .LLOSRotBoxV_C540
 	nop
 	addiu	$t0, $zero, 6
-	lui	$at, 0x800a
-	sw	$t0, -16916($at)
+	lui	$at, %hi(gLOSFace)
+	sw	$t0, %lo(gLOSFace)($at)
 	lwc2	$12, 0($s5)
 	lwc2	$13, 32($s5)
 	lwc2	$14, 40($s5)
 	addiu	$s1, $zero, 0
 	addiu	$s2, $zero, 4
-	jal	gLOSFace
+	jal	SfLosTestBoxFace
 	addiu	$s3, $zero, 5
 	bne	$v0, $zero, .LLOSRotBoxV_C540
 	nop
 	addiu	$t0, $zero, 7
-	lui	$at, 0x800a
-	sw	$t0, -16916($at)
+	lui	$at, %hi(gLOSFace)
+	sw	$t0, %lo(gLOSFace)($at)
 	lwc2	$12, 8($s5)
 	lwc2	$13, 40($s5)
 	lwc2	$14, 56($s5)
 	addiu	$s1, $zero, 1
 	addiu	$s2, $zero, 5
-	jal	gLOSFace
+	jal	SfLosTestBoxFace
 	addiu	$s3, $zero, 7
 	bne	$v0, $zero, .LLOSRotBoxV_C540
 	nop
 	addiu	$t0, $zero, 8
-	lui	$at, 0x800a
-	sw	$t0, -16916($at)
+	lui	$at, %hi(gLOSFace)
+	sw	$t0, %lo(gLOSFace)($at)
 	lwc2	$12, 32($s5)
 	lwc2	$13, 48($s5)
 	lwc2	$14, 56($s5)
 	addiu	$s1, $zero, 4
 	addiu	$s2, $zero, 6
-	jal	gLOSFace
+	jal	SfLosTestBoxFace
 	addiu	$s3, $zero, 7
 	bne	$v0, $zero, .LLOSRotBoxV_C540
 	nop
 	addiu	$t0, $zero, 9
-	lui	$at, 0x800a
-	sw	$t0, -16916($at)
+	lui	$at, %hi(gLOSFace)
+	sw	$t0, %lo(gLOSFace)($at)
 	lwc2	$12, 16($s5)
 	lwc2	$13, 48($s5)
 	lwc2	$14, 32($s5)
 	addiu	$s1, $zero, 2
 	addiu	$s2, $zero, 6
-	jal	gLOSFace
+	jal	SfLosTestBoxFace
 	addiu	$s3, $zero, 4
 	bne	$v0, $zero, .LLOSRotBoxV_C540
 	nop
 	addiu	$t0, $zero, 10
-	lui	$at, 0x800a
-	sw	$t0, -16916($at)
+	lui	$at, %hi(gLOSFace)
+	sw	$t0, %lo(gLOSFace)($at)
 	lwc2	$12, 24($s5)
 	lwc2	$13, 56($s5)
 	lwc2	$14, 48($s5)
 	addiu	$s1, $zero, 3
 	addiu	$s2, $zero, 7
-	jal	gLOSFace
+	jal	SfLosTestBoxFace
 	addiu	$s3, $zero, 6
 	bne	$v0, $zero, .LLOSRotBoxV_C540
 	nop
 	addiu	$t0, $zero, 11
-	lui	$at, 0x800a
-	sw	$t0, -16916($at)
+	lui	$at, %hi(gLOSFace)
+	sw	$t0, %lo(gLOSFace)($at)
 	lwc2	$12, 0($s5)
 	lwc2	$13, 8($s5)
 	lwc2	$14, 24($s5)
 	addiu	$s1, $zero, 0
 	addiu	$s2, $zero, 1
-	jal	gLOSFace
+	jal	SfLosTestBoxFace
 	addiu	$s3, $zero, 3
 	bne	$v0, $zero, .LLOSRotBoxV_C540
 	nop
