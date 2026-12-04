@@ -2940,6 +2940,53 @@
       "sf2_source": "src/recovered/overlay_init_ovla_c.c",
       "sf2_manifest": "overlay_functions.json",
       "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "iMenuOptionVolumeChange",
+      "scope": "menu_overlay",
+      "address": "0x8014A7CC",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 208,
+      "target_sha256": "3abe3c1f03ef2d565f05fc6a41c71384d9e13102c5446a368f4905bfaf7ee729",
+      "target_file": "BIN/MENU.OVL",
+      "target_file_offset": "0x3E7C",
+      "target_file_sha256": "59c51285dd19a05aa4c69b41f9f7bceb6c90128726be2dac40437fdb2b4c8f97",
+      "source_path": "src/recovered/menu_i_menu_option_volume_change.c",
+      "linker_symbols": {
+        "mCurItem": "0x8014F6C0",
+        "gInterface": "0x8011746C",
+        "SysSoundGetMasterVolume": "0x8008F4F4",
+        "SysSoundSetMasterVolume": "0x8008F4AC",
+        "iMenuChangeSlider": "0x80148580",
+        "SysSoundIsXAPlaying": "0x80090028",
+        "iMenuVolumeXA": "0x8014A76C"
+      },
+      "sf2_name": "iMenuOptionVolumeChange",
+      "sf2_source": "src/recovered/overlay_menu_ovlb7.c",
+      "sf2_manifest": "overlay_functions.json",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "SetupMultiplayer",
+      "scope": "init_overlay",
+      "address": "0x80163034",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 224,
+      "target_sha256": "8bf867ab529c62e6162cc87e0d05d2a3b40fb02b0d70c3b9debd499de60132d0",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x46BC",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_setup_multiplayer.c",
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "gMultiPlayerFlag": "0x80122374",
+        "EGSDisplaySplitScreen": "0x80017C6C",
+        "InterfaceSetClientRegion": "0x800593D0"
+      },
+      "sf2_name": "SetupMultiplayer",
+      "sf2_source": "src/recovered/overlay_init_ovla_b.c",
+      "sf2_manifest": "overlay_functions.json",
+      "compiler": "gcc-2.7.2-psx"
     }
   ]
 }

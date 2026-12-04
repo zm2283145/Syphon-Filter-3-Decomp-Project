@@ -6,8 +6,30 @@
 `gTransfering`, `gMIDIListHead`, `gPauseMIDIPlayback` and `gSEventsPaused` remain
 naming-only changes, with zero new bytes. The previously published constructor
 `iGameCameraScriptedCamCreateSplineFromPath` at `0x80038F58` adds 528 bytes.
-This revision fixes pointer-width handling in the existing edge caller, with
-zero new matching credit. The two deferred routines below are not included.
+The edge-caller pointer-width fix added zero new matching credit. This
+revision adds two ovl-b overlay C functions / 432 code bytes. The two deferred
+routines below are not included.
+
+## SF2-derived ovl-b ports
+
+Two SF2 near-match leads now match the complete retail routine and the entire
+emitted `.text` allocation, with no other allocated sections and no profile
+or assembler changes (`gcc-2.7.2-psx`, the existing ovl-b recipe):
+
+| Function | File + offset | Link address | Bytes | Source |
+|---|---|---|---:|---|
+| `iMenuOptionVolumeChange` | `BIN/MENU.OVL+0x3E7C` | `0x8014A7CC` | 208 | [source](../src/recovered/menu_i_menu_option_volume_change.c) |
+| `SetupMultiplayer` | `BIN/INIT.OVL+0x46BC` | `0x80163034` | 224 | [source](../src/recovered/init_setup_multiplayer.c) |
+
+Names follow the SF2 sources; SF3 layout differences (slider table offset,
+1428-byte player record) come from the retail disassembly. This is C overlay
+credit only, with no data, ASM, SDK or regional credit.
+
+Held, not credited: four further SF2 ports (`iSetupMpOptions`,
+`SysInitMenuSoundBank`, `iLeaveTally` and `iMenuTextFinallyHere` in MENU and
+MENU2) are symbol-exact, but the standalone recipe pads their `.text` to a
+16-byte multiple that exceeds the retail lease (240/228, 304/296, 304/296 and
+400/396). They stay out until a whole-allocation-exact build exists.
 
 ## Edge-caller pointer width
 
