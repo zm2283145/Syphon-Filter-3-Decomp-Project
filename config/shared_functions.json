@@ -52,6 +52,34 @@
   },
   "functions": [
     {
+      "name": "WhichBoneIsHit",
+      "source_path": "src/recovered/which_bone_is_hit.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8008A47C",
+      "size": 732,
+      "target_sha256": "1f9af59981c441281c551f229589be248c27dcf3d53107235b2196460e867567",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "rightHitMinCos": "0x8012262C",
+        "leftHitMinCos": "0x80122630",
+        "frontHitMinCos": "0x80122634",
+        "backHitMinCos": "0x80122638",
+        "mWhichBoneIsHitInit": "0x80121ECC",
+        "mBoneHitTorso": "0x80117D7C",
+        "mBoneHitRight": "0x80117D80",
+        "mBoneHitLeft": "0x80117D84",
+        "mBoneHitFrontBack": "0x80117D88",
+        "rand": "0x800F6F60",
+        "rcos": "0x800F92A4",
+        "GTEMath_VectorNormal": "0x80010B14"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). WhichBoneIsHit (SYPHON.MAP name by position, SF2 prototype 0x80083D38 with the same size and references) Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "DamageExplosion",
       "source_path": "src/recovered/damage_explosion.c",
       "source_project": "sf3_reconstruction",
