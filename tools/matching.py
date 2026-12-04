@@ -93,11 +93,14 @@ def core_matches(config):
          if start <= int(item["address"], 16) < end),
         key=lambda item: int(item["address"], 16),
     )
+    exclusions = main_code_exclusions()
     previous = start
     for item in matches:
         address = int(item["address"], 16)
         if address < previous or address + item["size"] > end:
             raise ValueError("Overlapping or out-of-scope recovered function")
+        if any(address < high and low < address + item["size"] for low, high, _ in exclusions):
+            raise ValueError(f"Recovered function intersects a main-code exclusion: {item['name']}")
         previous = address + item["size"]
     return matches
 
