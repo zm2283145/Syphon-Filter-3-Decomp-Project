@@ -52,6 +52,26 @@
   },
   "functions": [
     {
+      "name": "UseAddUseString",
+      "source_path": "src/recovered/use_add_use_string.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800AD698",
+      "size": 336,
+      "target_sha256": "92e2e4d6a527e955d39b891bf6a78b6e91b75741e312763e17e8f052f4bbc2b4",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gPlayerInfo": "0x8012D79C",
+        "gMultiPlayerFlag_far": "0x80122374",
+        "sf_use_string_list_npc": "0x8012D5E0",
+        "mScriptedCamInUse_far": "0x80122330",
+        "iUseSetUseString": "0x800AD484",
+        "HotboxIDMatchToObjectID": "0x800A7E68"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). UseAddUseString: SYPHON.MAP name by position (SF2 0x800A8D44 between iUseSetUseString and UseRemoveUseString; SF3 body differs). Picks the player-1/player-2/NPC use-string list; during a scripted camera the object is parked in the pending slots (with its hotbox from HotboxIDMatchToObjectID), otherwise it is appended (max 8) and shown via iUseSetUseString(id, obj, string, index). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "HotboxInit",
       "source_path": "src/recovered/hotbox_init.c",
       "source_project": "sf3_reconstruction",
