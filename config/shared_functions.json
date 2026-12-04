@@ -52,6 +52,26 @@
   },
   "functions": [
     {
+      "name": "ShadowCalculateProjectionMatrix",
+      "source_path": "src/recovered/shadow_calculate_projection_matrix.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B2048",
+      "size": 1088,
+      "target_sha256": "0b16c38a8ba37e0757170d6bc0bf189989405987942dd271de384376a5aa672f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSGeometryINT_PointProjectOnPlaneAlongY": "0x80028DD4",
+        "EGSMathFIX_VectorScaleToLength": "0x800236F8",
+        "mShadowZeroPlane": "0x8010E010",
+        "mShadowAxisY": "0x8010E110",
+        "mShadowAxisX": "0x8010E120",
+        "mShadowAxisZ": "0x8010E130",
+        "mShadowZero": "0x8010E140"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). ShadowCalculateProjectionMatrix: SYPHON.MAP name (SF2 prototype 0x800AA240, same callees; rdata initial values referenced as guessed-name constants). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iCollisionGobjBasicUpdate_Path",
       "source_path": "src/recovered/collision_gobj_path_update.c",
       "source_project": "sf3_reconstruction",
