@@ -52,6 +52,20 @@
   },
   "functions": [
     {
+      "name": "iFriendlyGetFuzzyDistancePoint2Point",
+      "source_path": "src/recovered/friendly_get_fuzzy_distance_point2point.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800BCBBC",
+      "size": 612,
+      "target_sha256": "d7dcdf5ffd1bb28391d34ddb37c155c42e1105e328c451510550e24c05f386cc",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {},
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iFriendlyGetFuzzyDistancePoint2Point: SYPHON.MAP name by position (SF2 prototype 0x800B4134, same 612-byte size, after iFriendlyGobjGetEdge0). Approximate distance between two points: absolute axis deltas (abs), the largest moved first with a generic size/alignment-aware swap macro (inlined twice), result largest + (other two) / 4. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iFriendlyLinkUpEdges",
       "source_path": "src/recovered/friendly_link_up_edges.c",
       "source_project": "sf3_reconstruction",
