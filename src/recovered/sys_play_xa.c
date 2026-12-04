@@ -1,6 +1,6 @@
 #include "sf3/recovered.h"
 
-/* SysPlayXA: */
+/* SysPlayXA: SYPHON.MAP name by position (SF2 prototype 0x800894C4, between iSndQueueXACB and SysStopXA). Starts an XA line for a gobj: refuses while the player (or a dead NPC speaker) is down; when the stream can be taken (StreamLock, or priority 1 over a non-priority line) it stops the current XA, computes volume/pan, plays it from mXAScenes (mXATrash in multiplayer), fills mSndCallbackInfo[0], starts subtitles and pulls in a pending owner (-4) or drops a queued line (-2); otherwise it queues the line in mSndCallbackInfo[2] (or, in system state 7, stops XA and posts the end message). Re-arms iSndXACB. */
 
 typedef struct SfSndCBInfo {
     int32_t state;

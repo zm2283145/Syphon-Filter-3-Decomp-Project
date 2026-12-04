@@ -1,6 +1,6 @@
 #include "sf3/recovered.h"
 
-/* UseRemoveUseString: */
+/* UseRemoveUseString: SYPHON.MAP name by position (SF2 0x800A8EFC, same 448-byte size, between UseAddUseString and the pickup code). Finds the player-1/player-2 use-string list, removes the entry for the object (TextRemoveString on its text id, then iUseUpdateStringData), and when the object is a pickup (type 72) also drops it from the player use-item list via iPickupUpdateData. */
 
 extern void TextRemoveString(int32_t string);
 extern void iUseUpdateStringData(uint8_t *list, int32_t index);

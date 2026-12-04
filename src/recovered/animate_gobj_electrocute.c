@@ -1,6 +1,6 @@
 #include "sf3/recovered.h"
 
-/* AnimateGobjElectrocute: */
+/* AnimateGobjElectrocute: SYPHON.MAP name by position (SF2 prototype 0x8009BE38, between iAnimateFrameRestoreLocalMatrix and iAnimateGobjSimple). For a human/NPC gobj whose animation flags request it: restores the local matrices of frames 14/6/12, updates the hierarchy, keeps Y-mirrored copies of frames 6 and 12, jitters every other frame rotation by a random -128..127 per axis (EGSFrameSetRotationParentYXZ), puts frames 6/12 back, updates the hierarchy again and saves the three local matrices. */
 
 typedef struct SfLosMatrix { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfLosMatrix;
 typedef struct SfAgeRot { int16_t x, y, z, pad; } SfAgeRot;

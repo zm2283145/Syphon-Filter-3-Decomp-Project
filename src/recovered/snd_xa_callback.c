@@ -1,6 +1,6 @@
 #include "sf3/recovered.h"
 
-/* iSndXACB: */
+/* iSndXACB: SYPHON.MAP name by position (SF2 prototype 0x80089260, between SysXASetFrameCB and iSndQueueXACB; it re-queues itself via EGSDisplayQueueInterrupt). Display-interrupt XA monitor: while the current XA (mSndCallbackInfo[0]) plays it tracks the stream position, updates the XA volume/pan from the speaking gobj (iSndCalcVolPan, subtitle when quiet) and re-arms; when the stream ends or stalls for 61 ticks it stops it, posts the end messages and resets the record; resumes a paused stream (-6) and starts a queued one (mSndCallbackInfo[2], -2) via SysPlayXA. */
 
 typedef struct SfSndCBInfo {
     int32_t state;

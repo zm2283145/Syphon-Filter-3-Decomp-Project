@@ -63,7 +63,7 @@
       "linker_symbols": {
         "mAnimateAimListInfo": "0x80139E00"
       },
-      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iAnimateGobjAddToAimList: Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iAnimateGobjAddToAimList: SYPHON.MAP name (SF2 prototype 0x8009B4C4, same 400-byte size, mAnimateAimListInfo). Returns the aim-list slot of a gobj (syncing the aim state: a pending state 1 is cleared when the request is 0, otherwise the slot state is reported back), or claims the first free of the 7 slots, resets it and stores the requested state; -1 when the gobj is null or the list is full. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
       "name": "AnimateGobjElectrocute",
@@ -89,7 +89,7 @@
         "iAnimateFrameRestoreLocalMatrix": "0x800A3600",
         "iAnimateFrameSaveOffLocalMatrix": "0x800A3540"
       },
-      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). AnimateGobjElectrocute: Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). AnimateGobjElectrocute: SYPHON.MAP name by position (SF2 prototype 0x8009BE38, between iAnimateFrameRestoreLocalMatrix and iAnimateGobjSimple). For a human/NPC gobj whose animation flags request it: restores the local matrices of frames 14/6/12, updates the hierarchy, keeps Y-mirrored copies of frames 6 and 12, jitters every other frame rotation by a random -128..127 per axis (EGSFrameSetRotationParentYXZ), puts frames 6/12 back, updates the hierarchy again and saves the three local matrices. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
       "name": "SysPlayXA",
@@ -124,7 +124,7 @@
         "SysPostMessage": "0x8002B608",
         "EGSDisplayQueueInterrupt": "0x800137C8"
       },
-      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). SysPlayXA: Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). SysPlayXA: SYPHON.MAP name by position (SF2 prototype 0x800894C4, between iSndQueueXACB and SysStopXA). Starts an XA line for a gobj: refuses while the player (or a dead NPC speaker) is down; when the stream can be taken (StreamLock, or priority 1 over a non-priority line) it stops the current XA, computes volume/pan, plays it from mXAScenes (mXATrash in multiplayer), fills mSndCallbackInfo[0], starts subtitles and pulls in a pending owner (-4) or drops a queued line (-2); otherwise it queues the line in mSndCallbackInfo[2] (or, in system state 7, stops XA and posts the end message). Re-arms iSndXACB. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
       "name": "iSndXACB",
@@ -156,7 +156,7 @@
         "SysPostMessage": "0x8002B608",
         "EGSDisplayQueueInterrupt": "0x800137C8"
       },
-      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iSndXACB: Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iSndXACB: SYPHON.MAP name by position (SF2 prototype 0x80089260, between SysXASetFrameCB and iSndQueueXACB; it re-queues itself via EGSDisplayQueueInterrupt). Display-interrupt XA monitor: while the current XA (mSndCallbackInfo[0]) plays it tracks the stream position, updates the XA volume/pan from the speaking gobj (iSndCalcVolPan, subtitle when quiet) and re-arms; when the stream ends or stalls for 61 ticks it stops it, posts the end messages and resets the record; resumes a paused stream (-6) and starts a queued one (mSndCallbackInfo[2], -2) via SysPlayXA. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
       "name": "iSndQueueXACB",
@@ -177,7 +177,7 @@
         "mSndCallbackInfo1": "0x801388B0",
         "SysPostMessage": "0x8002B608"
       },
-      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iSndQueueXACB: Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iSndQueueXACB: SYPHON.MAP name by position (SF2 prototype 0x80089434, between iSndXACB and SysPlayXA). Drops the queued XA request: posts the end-of-stream message for its id (if any) and resets the queued record mSndCallbackInfo[1] (state/ids -1, volume byte 0xFF, 0x50). Built with -G16 (compiler_extra_flags) so the 16-byte record view keeps per-store lui addressing like retail. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
       "name": "SHReq",
@@ -196,7 +196,7 @@
         "gSHCount": "0x80121F18",
         "gSHArray": "0x8013A0CC"
       },
-      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). SHReq: Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). SHReq: SYPHON.MAP name by position (SF2 prototype 0x8009E014, between TerrainUpdateActivation and GSActivateGameObject); gSHArray/gSHCount are the SYPHON.MAP global names. Records a sector-hold request for a game object: unless the request is a release (hold 0) for a gobj whose flag byte +0x27 bit 0 is set, updates the hold byte of an existing gSHArray entry for the id or appends a new {id, hold} entry. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
       "name": "snd_SRAMFree",
@@ -213,7 +213,7 @@
         "snd_SRAMRemoveNode": "0x80108434",
         "snd_SRAMAddNode": "0x801084EC"
       },
-      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). snd_SRAMFree: Compiler gcc-2.8.1-psx. Whole function rebuilds byte-exact against SF3 retail."
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). snd_SRAMFree: 989snd, SYPHON.MAP name by position (between snd_SRAMMalloc and snd_SRAMMarkUsed). Rounds the size up to 64 bytes, merges the freed block with adjacent free nodes in gSRAMFreeNodeStorage (17 nodes; snd_SRAMRemoveNode), and re-adds the merged block in the lowest free slot via snd_SRAMAddNode. Compiler gcc-2.8.1-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
       "name": "UseRemoveUseString",
@@ -233,7 +233,7 @@
         "iUseUpdateStringData": "0x800AD068",
         "iPickupUpdateData": "0x800AEBA0"
       },
-      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). UseRemoveUseString: Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). UseRemoveUseString: SYPHON.MAP name by position (SF2 0x800A8EFC, same 448-byte size, between UseAddUseString and the pickup code). Finds the player-1/player-2 use-string list, removes the entry for the object (TextRemoveString on its text id, then iUseUpdateStringData), and when the object is a pickup (type 72) also drops it from the player use-item list via iPickupUpdateData. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
       "name": "UseAddUseString",

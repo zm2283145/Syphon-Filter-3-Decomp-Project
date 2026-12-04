@@ -1,6 +1,6 @@
 #include "sf3/recovered.h"
 
-/* iSndQueueXACB: */
+/* iSndQueueXACB: SYPHON.MAP name by position (SF2 prototype 0x80089434, between iSndXACB and SysPlayXA). Drops the queued XA request: posts the end-of-stream message for its id (if any) and resets the queued record mSndCallbackInfo[1] (state/ids -1, volume byte 0xFF, 0x50). Built with -G16 (compiler_extra_flags) so the 16-byte record view keeps per-store lui addressing like retail. */
 
 typedef struct SfSndCBInfo {
     int32_t state;

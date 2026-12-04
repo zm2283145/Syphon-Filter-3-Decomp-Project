@@ -1,6 +1,6 @@
 #include "sf3/recovered.h"
 
-/* iAnimateGobjAddToAimList: */
+/* iAnimateGobjAddToAimList: SYPHON.MAP name (SF2 prototype 0x8009B4C4, same 400-byte size, mAnimateAimListInfo). Returns the aim-list slot of a gobj (syncing the aim state: a pending state 1 is cleared when the request is 0, otherwise the slot state is reported back), or claims the first free of the 7 slots, resets it and stores the requested state; -1 when the gobj is null or the list is full. */
 
 /* Name from the SF2 prototype SYPHON.MAP (same 400-byte size and mAnimateAimListInfo references as SF2 0x8009B4C4). */
 typedef struct SfAimListInfo {
