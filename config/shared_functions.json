@@ -52,6 +52,25 @@
   },
   "functions": [
     {
+      "name": "SHReq",
+      "source_path": "src/recovered/sh_req.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A5C1C",
+      "size": 172,
+      "target_sha256": "5da496b297bf4128d8b5ab9ad29a6921e494267b0d10905ea2a99d84e4f936ce",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gGobjArray": "0x80121C00",
+        "gSHCount": "0x80121F18",
+        "gSHArray": "0x8013A0CC"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). SHReq: Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "snd_SRAMFree",
       "source_path": "src/recovered/snd_sram_free.c",
       "source_project": "sf3_reconstruction",
