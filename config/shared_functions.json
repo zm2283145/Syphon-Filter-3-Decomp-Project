@@ -45857,6 +45857,25 @@
       "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a) - same source, SF3 header. Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
+      "name": "EGSGeometry_GetBoxPoints",
+      "address": "0x800292AC",
+      "size": 808,
+      "source_path": "src/recovered/egs_geometry_get_box_points.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--absolute-externs=gEGSIdentityMatrix"
+      ],
+      "linker_symbols": {
+        "ApplyMatrixSV": "0x800FB1C8",
+        "ScaleMatrix": "0x800FB228",
+        "gEGSIdentityMatrix": "0x8010F0D0"
+      },
+      "target_sha256": "9d67a8068a3ddad20d0f2b005ba3378c6bc6deb52eca76935125f07c4488801c",
+      "sf2_prototype_address": "0x800285FC",
+      "source_project": "sf3",
+      "source_provenance": "Fresh decompilation; name from SF2 SYPHON.MAP (same 808-byte size in SF2)"
+    },
+    {
       "name": "EGSQuatFromYXZ",
       "address": "0x800295D4",
       "size": 544,
@@ -45900,6 +45919,22 @@
       "sf2_prototype_address": "0x80028C10",
       "source_project": "sf3",
       "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a) - same source, SF3 header. Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "EGSQuatSlerpInfoResetStartAndEnd",
+      "address": "0x80029A48",
+      "size": 572,
+      "source_path": "src/recovered/egs_quat_slerp_info_reset_start_and_end.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMathArccos": "0x80029E88",
+        "rsin": "0x800F9344"
+      },
+      "target_sha256": "785484cf3c1cf81318a5fab1ea632142c91186465da82a992f9f4a0fb729151b",
+      "sf2_prototype_address": "0x80028D98",
+      "source_project": "sf3",
+      "source_provenance": "Fresh decompilation; name from SF2 SYPHON.MAP order (SF2 480 bytes, SF3 adds the reference-quaternion test)"
     },
     {
       "name": "EGSQuatSlerp",
