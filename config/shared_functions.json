@@ -39744,6 +39744,29 @@
       "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a), SF3 header. gPlayerInfo records are 0x594 bytes in SF3 (0x55C in SF2). Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
+      "name": "iTargetProbLos",
+      "address": "0x8004C3BC",
+      "size": 844,
+      "source_path": "src/recovered/i_target_prob_los.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "gPlayer2Info": "0x8012DD30",
+        "gMultiPlayerFlag": "0x80122374",
+        "gGobjArray": "0x80121C00",
+        "gameObjectsInfo": "0x80121BFC",
+        "gExeTick": "0x80122354",
+        "gDifficultyHard": "0x80122388",
+        "gSuperAmmo": "0x801223E4",
+        "gLevData": "0x80122430"
+      },
+      "target_sha256": "2c89a664e2b9f3b5132cd7088fcc424df4c502beca6b3c35675a641fe19c1417",
+      "sf2_prototype_address": "0x80049590",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 SYPHON.MAP order (iTargetProbCrouch, iTargetProbLos, iTargetProbMotion). gSuperAmmo by the same use as SF2; gDifficultyHard is a guessed name."
+    },
+    {
       "name": "iTargetProbMotion",
       "address": "0x8004C708",
       "size": 976,
