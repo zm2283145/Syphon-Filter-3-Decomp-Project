@@ -31253,6 +31253,23 @@
       }
     },
     {
+      "name": "egsDisplaySetupDamage",
+      "address": "0x800198F4",
+      "size": 220,
+      "source_path": "src/recovered/egs_display_setup_damage.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gCameraID": "0x80121944",
+        "gCameraArray": "0x80123660"
+      },
+      "target_sha256": "35a4cd1aa649c7df69d67fa1c4db7fced554f9f77d67c7524efd41e39f9a7596",
+      "sf2_prototype_address": "0x80018F4C",
+      "source_commit": "7591f4adac7fa84eb73610e23718712f34a9e32a",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_egs_display_setup_damage.c. SF2 January SYPHON.MAP names the counterpart at 0x80019008. SF3 writes the polygon list at scratchpad offset zero; SF2 uses offset 0xC0."
+    },
+    {
       "name": "DoSortHMD",
       "address": "0x800199D0",
       "size": 412,
