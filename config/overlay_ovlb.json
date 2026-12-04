@@ -2739,6 +2739,207 @@
       "compiler": "gcc-2.7.2-psx",
       "source_provenance": "Rebound from SF3 BIN/TITLE.OVL+0x4D28, src/recovered/title_setup_yes_no.c.",
       "name_source": "GUESS - descriptive name from the SF3 counterpart"
+    },
+    {
+      "name": "iLevFileMovies",
+      "scope": "init_overlay",
+      "address": "0x80160A5C",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 180,
+      "target_sha256": "b21a28a56ca9476af67a40058f32c9f2017c36bb1950b8867b22a6564c0ec24c",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x20E4",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_i_lev_file_movies.c",
+      "linker_symbols": {
+        "iLevelDatGetShort": "0x8015F554",
+        "strlen": "0x800FB5B4"
+      },
+      "sf2_name": "iLevFileMovies",
+      "sf2_source": "src/recovered/overlay_init_ovla_d.c",
+      "sf2_manifest": "overlay_functions.json",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "iFinishDoorInit",
+      "scope": "init_overlay",
+      "address": "0x80165450",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 260,
+      "target_sha256": "a97bd95e27fade05eec3cf031f722ea3aaa079af89b572d1882c913f04e1a5d5",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x6AD8",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_i_finish_door_init.c",
+      "linker_symbols": {
+        "gameObjectsInfo": "0x80121BFC",
+        "gGobjArray": "0x80121C00"
+      },
+      "sf2_name": "iFinishDoorInit",
+      "sf2_source": "src/recovered/overlay_init_ovla_c.c",
+      "sf2_manifest": "overlay_functions.json",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "iFinishElevatorSwitchInit",
+      "scope": "init_overlay",
+      "address": "0x801679E0",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 224,
+      "target_sha256": "c8fa70978847cc997badff34a95ded7ed3a973ad8ff579931e6c88747278adaa",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x9068",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_i_finish_elevator_switch_init.c",
+      "linker_symbols": {
+        "gameObjectsInfo": "0x80121BFC",
+        "gGobjArray": "0x80121C00",
+        "gameObjectsModelInfo": "0x801222EC",
+        "GAMESYS_CREATE_FRAME_WITH_HIERARCHY_AND_COPY_MATRIX": "0x8002DA48"
+      },
+      "sf2_name": "iFinishElevatorSwitchInit",
+      "sf2_source": "src/recovered/overlay_init_ovla_b.c",
+      "sf2_manifest": "overlay_functions.json",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "iLevelSoundStartAmbients",
+      "scope": "init_overlay",
+      "address": "0x80163D78",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 172,
+      "target_sha256": "550c489e85b09ca6e5a90e3fadc7cc899fa2dea4a3ca7d7e3e11b0f28ccaa49f",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x5400",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_i_level_sound_start_ambients.c",
+      "linker_symbols": {
+        "mLevelInitSounds": "0x8016FEB8",
+        "SysPlaySong": "0x8008FA58",
+        "SysSoundPlayPeriodicSong": "0x800912FC"
+      },
+      "sf2_name": "iLevelSoundStartAmbients",
+      "sf2_source": "src/recovered/overlay_init_ovla.c",
+      "sf2_manifest": "overlay_functions.json",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "InterfaceHealthMeterTexture",
+      "scope": "init_overlay",
+      "address": "0x8016C0C4",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 160,
+      "target_sha256": "8a7948b47979091666ad67eadb89f6c32969b28785692e7d2539f6b33cef87ea",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0xD74C",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_interface_health_meter_texture.c",
+      "linker_symbols": {
+        "gInterface": "0x8011746C",
+        "memcpy": "0x80102F94"
+      },
+      "sf2_name": "InterfaceHealthMeterTexture",
+      "sf2_source": "src/recovered/overlay_init_ovla.c",
+      "sf2_manifest": "overlay_functions.json",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "CollisionDetectorCreate",
+      "scope": "init_overlay",
+      "address": "0x80169840",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 260,
+      "target_sha256": "41625a4c522369e9e4b95ad7e7df7a370d7ac7c2c7da23590ed03d6ea917d6ee",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0xAEC8",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_collision_detector_create.c",
+      "linker_symbols": {
+        "EGSMemMalloc": "0x80026274",
+        "CollisionDetectorInitParams": "0x801696A0"
+      },
+      "sf2_name": "CollisionDetectorCreate",
+      "sf2_source": "src/recovered/overlay_init_ovla_c.c",
+      "sf2_manifest": "overlay_functions.json",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "iFinishWeaponCrateInit",
+      "scope": "init_overlay",
+      "address": "0x80167174",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 296,
+      "target_sha256": "31153ee6a4c183f438007d34c3d8bcc5ad4e5ca53befdba8775eac25ebfcd235",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x87FC",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_i_finish_weapon_crate_init.c",
+      "linker_symbols": {
+        "UseObjectTeleportCameraSetup": "0x801648E8",
+        "PickupSetDataIDs": "0x800AE0F4",
+        "gameObjectsInfo": "0x80121BFC",
+        "gameObjectsModelInfo": "0x801222EC",
+        "EGSAnimShowDetailDef": "0x80018384"
+      },
+      "sf2_name": "iFinishWeaponCrateInit",
+      "sf2_source": "src/recovered/overlay_init_ovla_c.c",
+      "sf2_manifest": "overlay_functions.json",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "FixupTerrain",
+      "scope": "init_overlay",
+      "address": "0x80168910",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 312,
+      "target_sha256": "7ccf72fe0524ebc990c2e71ebdbd6e89edd355a91709bd6873f549edc999277a",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x9F98",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_fixup_terrain.c",
+      "linker_symbols": {
+        "gTerrSectorCount": "0x801223B0",
+        "gCameraArray": "0x80123660",
+        "gNumTerrainDataBlocks": "0x801226C8",
+        "gTerrainCache": "0x801226C4",
+        "SectorActivated": "0x800A4B70",
+        "gTerrSector": "0x801223D0",
+        "DeactivateCurrentTerrain": "0x800A5D24"
+      },
+      "sf2_name": "FixupTerrain",
+      "sf2_source": "src/recovered/overlay_init_ovla_c.c",
+      "sf2_manifest": "overlay_functions.json",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "iSndLoadToSoundRam",
+      "scope": "init_overlay",
+      "address": "0x8016E504",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 264,
+      "target_sha256": "508765a731080416a52fda20714800aa480b6551587c3c44d31e6ee2ee587988",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0xFB8C",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_i_snd_load_to_sound_ram.c",
+      "linker_symbols": {
+        "mSndBankList": "0x80138878",
+        "strcpy": "0x800FB028",
+        "strcat": "0x800FAFF8",
+        "EGSHogGetIdByName": "0x800278F8",
+        "EGSHogGetBlockSize": "0x80027744",
+        "EGSHogGetBlockByName": "0x800277AC",
+        "mSndHogFile": "0x80121ED4",
+        "snd_BankTransfer": "0x800FEED0",
+        "snd_IsCurrentTransferComplete": "0x800FEFFC",
+        "snd_EndBankTransfer": "0x800FF008",
+        "sndHeaderSuffix_8015EDE8": "0x8015EDE8",
+        "sndBodySuffix_8015EDEC": "0x8015EDEC"
+      },
+      "sf2_name": "iSndLoadToSoundRam",
+      "sf2_source": "src/recovered/overlay_init_ovla_c.c",
+      "sf2_manifest": "overlay_functions.json",
+      "compiler": "gcc-2.7.2-psx"
     }
   ]
 }
