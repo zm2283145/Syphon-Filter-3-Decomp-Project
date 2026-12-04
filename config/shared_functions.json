@@ -52,6 +52,23 @@
   },
   "functions": [
     {
+      "name": "snd_PitchBend",
+      "source_path": "src/recovered/snd_pitch_bend.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80101878",
+      "size": 476,
+      "target_sha256": "a2f07f2e894131ff794b1ec448949b215a4dfecc9545255ee40d5a59425de8ad",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "snd_LockVoiceAllocator": "0x800FFBBC",
+        "snd_GetVoiceStatusPtr": "0x80100318",
+        "SpuSetVoiceNote": "0x801085E0",
+        "snd_UnlockVoiceAllocator": "0x800FFBEC"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). snd_PitchBend (SYPHON.MAP name by position, SF2 prototype 0x800F7DF4 with the same size and calls; 989snd, gcc-2.8.1-psx) Compiler gcc-2.8.1-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "snd_IsSoundPlaying",
       "source_path": "src/recovered/snd_is_sound_playing.c",
       "source_project": "sf3_reconstruction",
