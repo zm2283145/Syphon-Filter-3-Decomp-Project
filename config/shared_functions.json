@@ -17707,6 +17707,23 @@
       "behavior_notes": "Own native32: read minimum4 address word, store low8 fullA0 at+45, RELOAD same word, store low8 fullA1 at+18. Authored SfAddress/uint8/fullword arguments/void views, not original pointer/pointee/global types, bounds, allocation, nullability, owner, domain, initial contents, units, status or ABI. Full32 uniqueALL7/BOTHMAP32/EXE-MAPSHAs/current281/private intervals/realGP beforeC. First private+identical public whole32ALL7exact/defaultCDK-G8-G0/nativeLUI/noGP/no variants/types/flags/barriers/forcing/toolchange. Eight reachable/JR24SB-delay28; neighbor140/boot/data/alignment0 extra C."
     },
     {
+      "name": "LevelTimerEndCallback",
+      "address": "0x8002E7E4",
+      "size": 140,
+      "source_path": "src/recovered/level_timer_end_callback.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "gLevData2": "0x80122414",
+        "LevelMissionFailed": "0x8002E528",
+        "DamageGOBJDestroy": "0x8008E258"
+      },
+      "target_sha256": "a2d347dced38576ccef20e9e60fb202cc0d2145f0082062b0488821b2a66faf1",
+      "sf2_prototype_address": "0x8002DA24",
+      "source_project": "sf3",
+      "source_provenance": "Recovered from SF3 retail. SF2 disc4 SYPHON.MAP places the timer callback after LevelTimerSetParameterAndDeath. The next SF3 entry LevelMissionStatusMsg fixes the end boundary."
+    },
+    {
       "name": "LevelMissionStatusMsg",
       "address": "0x8002E870",
       "size": 124,
@@ -27620,6 +27637,33 @@
       "target_sha256": "92562d49299b1bf729719ca28a806bef4e11f43fc3ba6ee16e58e5c1f001272d",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_egsdevice_controller_update_vibration.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "ServiceCallbacks",
+      "address": "0x80022D28",
+      "size": 284,
+      "source_path": "src/recovered/service_callbacks.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "sf_device_tick_80121AE0": "0x80121AE0",
+        "sf_protect_start_tick_80121AF0": "0x80121AF0",
+        "sf_protect_fired_80121B02": "0x80121B02",
+        "sf_protect_timeout_cb_80121AFC": "0x80121AFC",
+        "sf_protect_saved_ra_80121AF8": "0x80121AF8",
+        "EGSDeviceProtectReturn": "0x80011284",
+        "sf_counter_tick_enable_80121AB0": "0x80121AB0",
+        "gCounterCallbackList": "0x8012226C",
+        "gIsCounterCallbackCodeInProgress": "0x80122270",
+        "_gp": "0x80121938",
+        "sf3_clock_counter_word": "0x80122268"
+      },
+      "target_sha256": "4c2e78b8793c4b95e63bfd38975b06adc67ae35d3aa887444fa730555009df29",
+      "sf2_prototype_address": "0x80021CDC",
+      "source_project": "sf3",
+      "source_provenance": "Recovered from SF3 retail. SF2 disc4 SYPHON.MAP places ServiceCallbacks before EGSDeviceCounterInitSystemClock. Counter protection fields with address suffixes are authored names. An empty compiler barrier keeps both callback loads before the countdown is set."
     },
     {
       "name": "EGSDeviceGraphicsGetDrawingEnvironment",
@@ -38588,6 +38632,22 @@
       "sf3_october_address": "0x8002880C",
       "sf3_demo_ntsc_address": "0x80028BA8",
       "sf3_demo_pal_s_address": "0x80028170"
+    },
+    {
+      "name": "EGSGeometry_VectorAlignAlongPlane",
+      "address": "0x80028844",
+      "size": 368,
+      "source_path": "src/recovered/egs_geometry_vector_align_along_plane.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "EGSMathFIXMul": "0x80010654",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "EGSMath_VectorModulus": "0x800231BC"
+      },
+      "target_sha256": "3f9e4ce17320d83198ebeb898d914f77bf0709fa3f31f89f6a10b7e5326c590b",
+      "sf2_prototype_address": "0x80027B94",
+      "source_project": "sf3",
+      "source_provenance": "Recovered from SF3 retail. SF2 disc4 SYPHON.MAP identifies the 368-byte routine between the plane projection functions. The normalized projection is rescaled to the length of the input vector."
     },
     {
       "name": "iEGSGeometryINT_PointProjectOnPlaneAlongY",
