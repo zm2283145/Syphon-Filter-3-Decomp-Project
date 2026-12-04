@@ -52,6 +52,38 @@
   },
   "functions": [
     {
+      "name": "iSndXACB",
+      "source_path": "src/recovered/snd_xa_callback.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800900CC",
+      "size": 672,
+      "target_sha256": "647588e5be1318e7a33c5413e11a6951e5a437bf1344c99a1ef8c657560a299c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "mSndCallbackInfo": "0x801388A0",
+        "mXALastPos": "0x8012266C",
+        "mXAStallTicks": "0x80122664",
+        "sf3_terrain_stream_pause": "0x80121F40",
+        "gGobjArray": "0x80121C00",
+        "snd_GetXAPos": "0x800FBDF8",
+        "snd_PlayingXA": "0x800FBDC0",
+        "snd_StopXA": "0x800FBD80",
+        "snd_ContinueXA": "0x800FBBA0",
+        "snd_SetXAVolPan": "0x80100660",
+        "SysFlushXA": "0x8008F508",
+        "iSndCalcVolPan": "0x8008F60C",
+        "iScriptEventSubtitle": "0x800B6838",
+        "SysPlayXA": "0x80090408",
+        "SysPostMessage": "0x8002B608",
+        "EGSDisplayQueueInterrupt": "0x800137C8"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iSndXACB: Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iSndQueueXACB",
       "source_path": "src/recovered/snd_queue_xa_callback.c",
       "source_project": "sf3_reconstruction",
