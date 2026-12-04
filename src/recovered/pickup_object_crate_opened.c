@@ -1,6 +1,6 @@
 #include "sf3/recovered.h"
 
-/* iPickupObjectCrateOpened: GUESSED name (SF3-only routine between iPickupEquipSound and PickupObjectOpenCrate, no SYPHON.MAP counterpart): plays the object's song and, for a model with a detail definition whose anim has flag 8, removes the damage decals and shows the detail definition. */
+/* iPickupFromCrate: SYPHON.MAP name by position (SF2 prototype 0x800A9CB8, same 248-byte size, directly before PickupObjectOpenCrate; identified by SF2 main-b round 9): plays the object's song and, for a model with a detail definition whose anim has flag 8, removes the damage decals and shows the detail definition. */
 
 /* GUESSED name: SF3-only pickup helper between iPickupEquipSound and PickupObjectOpenCrate (no SYPHON.MAP counterpart).
  * gameObjectsInfo_far / gameObjectsModelInfo_far / ObjectPlaySong / EGSDisplayRemoveDamage / EGSAnimShowDetailDef are
@@ -26,7 +26,7 @@ extern void ObjectPlaySong(int32_t song, int32_t sound, int32_t a, int32_t b, in
 extern void EGSDisplayRemoveDamage(uint8_t *gobj);
 extern void EGSAnimShowDetailDef(uint8_t *anim);
 
-void iPickupObjectCrateOpened(uint8_t *gobj)
+void iPickupFromCrate(uint8_t *gobj)
 {
     ObjectPlaySong(gameObjectsInfo_far[*(int16_t *)(gobj + 2)].song_2a, gameObjectsInfo_far[*(int16_t *)(gobj + 2)].sound_4a, 0, 0, 0, gobj, 0);
     if (*gameObjectsModelInfo_far[gameObjectsInfo_far[*(int16_t *)(gobj + 2)].model_00].detail_04 != 0
