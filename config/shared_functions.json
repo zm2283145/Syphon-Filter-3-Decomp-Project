@@ -52,6 +52,160 @@
   },
   "functions": [
     {
+      "name": "EGSFrameSetRotationMatrix",
+      "address": "0x80025198",
+      "size": 792,
+      "source_path": "src/recovered/egs_frame_set_rotation_matrix.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "TransposeMatrix": "0x800F9134",
+        "MulMatrix0": "0x800F9BC8"
+      },
+      "target_sha256": "e8143a055fcff6035f8f0ae83bbf22af0010f7df126ec933634f05eb0bff62a1",
+      "sf2_prototype_address": "0x8002442C",
+      "source_project": "sf3",
+      "source_provenance": "Fresh decompilation; name from SF2 SYPHON.MAP order"
+    },
+    {
+      "name": "EGSFrameSetMatrix",
+      "address": "0x800254EC",
+      "size": 516,
+      "source_path": "src/recovered/egs_frame_set_matrix.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMath_MatrixInvert": "0x80023BF4",
+        "CompMatrixLV": "0x800F96E8"
+      },
+      "target_sha256": "d3ceef7d4fb28955ba098a612e92da490916eb0f1928420716734a43174212ea",
+      "sf2_prototype_address": "0x80024780",
+      "source_project": "sf3",
+      "source_provenance": "Fresh decompilation; name from SF2 SYPHON.MAP order (EGSFrameSetMatrixParent neighbour)"
+    },
+    {
+      "name": "InitPointSources",
+      "address": "0x80016954",
+      "size": 640,
+      "source_path": "src/recovered/init_point_sources.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=gGabeInCamera,gMultiPlayerFlag",
+        "-G8"
+      ],
+      "linker_symbols": {
+        "gPointSourceList": "0x80121978",
+        "gPointSourceCount": "0x801219C8",
+        "gMultiPlayerFlag": "0x80122374",
+        "gGabeInCamera": "0x80122250",
+        "gPointSourceArray": "0x80123338",
+        "gPointSourceHMD": "0x801221E8",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "42064f6c864070903574642b31bcddebf08838d51457b58caa145b48da40758f",
+      "sf2_prototype_address": "0x800164AC",
+      "source_project": "sf2",
+      "source_provenance": "SF2 integrator port, unchanged except local gPointSourceList declaration"
+    },
+    {
+      "name": "iDrawGrenadeArc",
+      "address": "0x8005D1B0",
+      "size": 788,
+      "source_path": "src/recovered/i_draw_grenade_arc.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gSystemTick": "0x801223B8",
+        "EGSDisplayTransformWorldToScreen": "0x800107B4"
+      },
+      "target_sha256": "fbafed8d03afa2326e024aaf8662a812826508b836128ebd9b8fd3adaabe4b08",
+      "sf2_prototype_address": "0x80059644",
+      "source_project": "sf2",
+      "source_provenance": "SF2 integrator port; SF3 interface arc primitives at +3276..+4140"
+    },
+    {
+      "name": "iInterfaceAnimateMP",
+      "address": "0x80064D2C",
+      "size": 1396,
+      "source_path": "src/recovered/i_interface_animate_mp.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gSplitVertical,gPlayerInfo,sf_mp_interface_801177dc"
+      ],
+      "linker_symbols": {
+        "gSplitVertical": "0x8012195D",
+        "sf_mp_interface_801177dc": "0x801177DC",
+        "sf_mp_frame_80117860": "0x80117860",
+        "sf_mp_boxes_801177e0": "0x801177E0",
+        "sf_mp_dividers_801178f0": "0x801178F0",
+        "sf_mp_ticks_80117910": "0x80117910",
+        "gPlayerInfo": "0x8012D79C",
+        "sf_str_percent_d_80121e78": "0x80121E78",
+        "sprintf": "0x800F3170",
+        "TextReplaceString": "0x800AAC9C",
+        "TextIsStringShowing": "0x800A9E44",
+        "sf_str_space_80121e70": "0x80121E70",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "0279b781e5318912839c08a7f4073ef3d65957dd7c2372213733a3830b497af0",
+      "sf2_prototype_address": "0x800601B8",
+      "source_project": "sf2",
+      "source_provenance": "SF2 integrator port; SF3 player stride 1428, score at +1380"
+    },
+    {
+      "name": "WeaponGetTip",
+      "address": "0x80065980",
+      "size": 492,
+      "source_path": "src/recovered/weapon_get_tip.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--absolute-externs=gPlayerInfo,sf_gPlayer2Info,gameObjectsInfo,gWeaponInfo,sf_weapon_tip_matrix_801325c8"
+      ],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "sf_gPlayer2Info": "0x8012DD30",
+        "gameObjectsInfo": "0x80121BFC",
+        "gWeaponInfo": "0x80132B70",
+        "sf_weapon_tip_matrix_801325c8": "0x801325C8",
+        "ApplyMatrixLV": "0x800F3C60"
+      },
+      "target_sha256": "4258ce712d53ec2af52260d1723f695686698edbaae0b5473887a7f3c367d1d6",
+      "sf2_prototype_address": "0x80060E90",
+      "source_project": "sf3",
+      "source_provenance": "Fresh decompilation; name from SF2 SYPHON.MAP order (WeaponGetTip)"
+    },
+    {
+      "name": "NPCAim",
+      "address": "0x800855D4",
+      "size": 1392,
+      "source_path": "src/recovered/npcaim.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gGobjArray,gPlayerInfo,sf_gPlayer2Info,gMultiPlayerFlag,gameObjectsInfo,mLosOverride"
+      ],
+      "linker_symbols": {
+        "pathInfo": "0x80122598",
+        "LevelGetPathInfo": "0x8002DF1C",
+        "gGobjArray": "0x80121C00",
+        "gPlayerInfo": "0x8012D79C",
+        "gMultiPlayerFlag": "0x80122374",
+        "sf_gPlayer2Info": "0x8012DD30",
+        "mLosOverride": "0x80138450",
+        "gameObjectsInfo": "0x80121BFC",
+        "aimID": "0x801225E0",
+        "AnimateGobjRequestAim": "0x800A30D4",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "6bb0defdea3e25d5fb9dfd830ce78b8e94b59321f23a0b9d930f8ea8ee92b73a",
+      "sf2_prototype_address": "0x8007F214",
+      "source_project": "sf2",
+      "source_provenance": "SF2 integrator port; SF3 adds a null check of the model bone list and tests gobj+12 before model flag; weapon at +228"
+    },
+    {
       "name": "iSndCalcVolPan",
       "source_path": "src/recovered/snd_calc_vol_pan.c",
       "source_project": "sf3_reconstruction",
