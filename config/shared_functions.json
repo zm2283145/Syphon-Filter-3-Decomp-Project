@@ -38491,6 +38491,22 @@
       "sf3_demo_pal_s_address": "0x80028170"
     },
     {
+      "name": "EGSGeometry_VectorAlignAlongPlane",
+      "address": "0x80028844",
+      "size": 368,
+      "source_path": "src/recovered/egs_geometry_vector_align_along_plane.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "EGSMathFIXMul": "0x80010654",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "EGSMath_VectorModulus": "0x800231BC"
+      },
+      "target_sha256": "3f9e4ce17320d83198ebeb898d914f77bf0709fa3f31f89f6a10b7e5326c590b",
+      "sf2_prototype_address": "0x80027B94",
+      "source_project": "sf3",
+      "source_provenance": "Recovered from SF3 retail. SF2 disc4 SYPHON.MAP identifies the 368-byte routine between the plane projection functions. The normalized projection is rescaled to the length of the input vector."
+    },
+    {
       "name": "iEGSGeometryINT_PointProjectOnPlaneAlongY",
       "address": "0x800289B4",
       "size": 288,
