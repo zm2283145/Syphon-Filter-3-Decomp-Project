@@ -1,11 +1,11 @@
 #include "sf3/recovered.h"
 
-/* SoundProcessThreat: SYPHON.MAP name by position (SF2 order SysUpdateMusicExciteLevel, SoundProcessThreat, iSndExciteShootCB; same callees npcGetActive, EGSGeometry_GetFuzzyDistancePoint2Point, SysUpdateMusicExciteLevel and table mExciteLevelModTable). Computes the music excite level from the active NPCs: the highest threat class picks a base from mExciteLevelModTable[5..9], each of up to five near NPCs (nearest first) adds weight[i] * max(0, ((3200 - distance) >> 5) / div) / div, plus mExciteConstant and the shoot bonus; clamped to 1..100. mExciteFrozen (0x80122374) is a guessed name; the threat variable is reused for the base level as in retail register allocation. */
+/* SoundProcessThreat: SYPHON.MAP name by position (SF2 order SysUpdateMusicExciteLevel, SoundProcessThreat, iSndExciteShootCB; same callees npcGetActive, EGSGeometry_GetFuzzyDistancePoint2Point, SysUpdateMusicExciteLevel and table mExciteLevelModTable). Computes the music excite level from the active NPCs: the highest threat class picks a base from mExciteLevelModTable[5..9], each of up to five near NPCs (nearest first) adds weight[i] * max(0, ((3200 - distance) >> 5) / div) / div, plus mExciteConstant and the shoot bonus; clamped to 1..100. gMultiPlayerFlag (0x80122374) is a guessed name; the threat variable is reused for the base level as in retail register allocation. */
 
 void SoundProcessThreat(uint8_t *gobj)
 {
     extern uint8_t **sGobjArray __asm__("gGobjArray");
-    extern uint8_t mExciteFrozen;
+    extern uint8_t gMultiPlayerFlag;
     extern int8_t mExciteLevelModTable[];
     extern int32_t mExciteConstant;
     extern uint8_t mExciteShootFlag;
@@ -25,7 +25,7 @@ void SoundProcessThreat(uint8_t *gobj)
     uint8_t *npc;
     int32_t *frame;
 
-    if (mExciteFrozen) {
+    if (gMultiPlayerFlag) {
         SysUpdateMusicExciteLevel(mExciteConstant);
     } else {
         frame = *(int32_t **)(*(uint8_t **)(gobj + 8) + 12);
