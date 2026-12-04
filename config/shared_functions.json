@@ -52,6 +52,25 @@
   },
   "functions": [
     {
+      "name": "ssEvaluateIf",
+      "source_path": "src/recovered/script_evaluate_if.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B5CF8",
+      "size": 612,
+      "target_sha256": "f0d33ed7dc03d93029a50edab6631a023001e36a14d806fb0b0d8a2243f83ad9",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "ssLevelScript": "0x80122764",
+        "ssCurrentScript": "0x8012277C",
+        "ssCondArray": "0x80117DD0"
+      },
+      "source_provenance": "Reconstructed from SF3 retail. The SF2 SYPHON.MAP name follows the script routine order (prototype entry 0x800AD870). The conditional handler table layout comes from retail accesses. Rebuild matches all 612 bytes."
+    },
+    {
       "name": "iFriendlyGetFuzzyDistancePoint2Point",
       "source_path": "src/recovered/friendly_get_fuzzy_distance_point2point.c",
       "source_project": "sf3_reconstruction",
