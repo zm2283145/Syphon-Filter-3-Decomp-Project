@@ -35486,6 +35486,35 @@
       }
     },
     {
+      "name": "checkStreamReadyCallback",
+      "address": "0x80026F3C",
+      "size": 288,
+      "source_path": "src/recovered/check_stream_ready_callback.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "CdSync": "0x800F8B18",
+        "gCheckStreamReadyCallbackID": "0x80121B48",
+        "EGSDeviceCounterUnsetPeriodicCallback": "0x80022F20",
+        "gStreamFilePointer": "0x80121B38",
+        "CdControl": "0x800F8B80",
+        "gPlaySoundOnlyFlag": "0x80121B3D",
+        "CdRead2": "0x800FA5D8",
+        "fileCallErrorCallback": "0x80026F14",
+        "EGSFileStreamPause": "0x80027178",
+        "gCheckEndOfStreamCallbackID": "0x80121B44",
+        "checkEndOfStreamCallback": "0x8002705C",
+        "EGSDeviceCounterSetPeriodicCallback": "0x80022E78",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "a944a62eed690856e631a54ec82a9b69b7169aa2414c716b607097dc08ff646a",
+      "sf2_prototype_address": "0x800262B4",
+      "source_project": "sf3",
+      "source_provenance": "Fresh decompilation; name from SF2 SYPHON.MAP order (before checkEndOfStreamCallback)"
+    },
+    {
       "name": "checkEndOfStreamCallback",
       "address": "0x8002705C",
       "size": 120,
@@ -36534,6 +36563,41 @@
       "sf3_october_address": "0x800231D8",
       "sf3_demo_ntsc_address": "0x800231A4",
       "sf3_demo_pal_s_address": "0x80022B3C"
+    },
+    {
+      "name": "EGSMath_VectorModulus",
+      "address": "0x800231BC",
+      "size": 440,
+      "source_path": "src/recovered/egs_math_vector_modulus.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027D88",
+        "EGSMathFIXMul": "0x80010654",
+        "SquareRoot12": "0x800F9204",
+        "SquareRoot0": "0x800F9174"
+      },
+      "target_sha256": "8017909dd7b5053bb58f13107f17e8c2d7d0a1120aedf4f97cd7c1bc88f8c5bf",
+      "sf2_prototype_address": "0x80022450",
+      "rdata_address": "0x8010B634",
+      "rdata_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "source_project": "sf3",
+      "source_provenance": "Fresh decompilation (abs() builtin; zero-vector initializers share one 16-byte rodata constant at 0x8010B634)"
+    },
+    {
+      "name": "EGSMath_VectorFuzzyModulus",
+      "address": "0x80023374",
+      "size": 588,
+      "source_path": "src/recovered/egs_math_vector_fuzzy_modulus.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {},
+      "target_sha256": "252ee2ee6f484bc3b85177b3f9e9a05ce6c4fad1ad51bd9920f0f1db4541f779",
+      "sf2_prototype_address": "0x80022608",
+      "source_project": "sf3",
+      "source_provenance": "Fresh decompilation (abs() builtin; generic alignment-aware swap macro inlined twice)"
     },
     {
       "name": "EGSMathINT_VectorScaleToLength",
