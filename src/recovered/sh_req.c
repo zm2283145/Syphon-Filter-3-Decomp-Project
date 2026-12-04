@@ -1,6 +1,6 @@
 #include "sf3/recovered.h"
 
-/* SHReq: */
+/* SHReq: SYPHON.MAP name by position (SF2 prototype 0x8009E014, between TerrainUpdateActivation and GSActivateGameObject); gSHArray/gSHCount are the SYPHON.MAP global names. Records a sector-hold request for a game object: unless the request is a release (hold 0) for a gobj whose flag byte +0x27 bit 0 is set, updates the hold byte of an existing gSHArray entry for the id or appends a new {id, hold} entry. */
 
 typedef struct SfSHEntry {
     int16_t id_00;

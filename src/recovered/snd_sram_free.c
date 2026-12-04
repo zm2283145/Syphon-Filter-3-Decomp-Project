@@ -1,6 +1,6 @@
 #include "sf3/recovered.h"
 
-/* snd_SRAMFree: */
+/* snd_SRAMFree: 989snd, SYPHON.MAP name by position (between snd_SRAMMalloc and snd_SRAMMarkUsed). Rounds the size up to 64 bytes, merges the freed block with adjacent free nodes in gSRAMFreeNodeStorage (17 nodes; snd_SRAMRemoveNode), and re-adds the merged block in the lowest free slot via snd_SRAMAddNode. */
 
 typedef struct SfSRAMNode {
     uint32_t addr_00;
