@@ -52,6 +52,40 @@
   },
   "functions": [
     {
+      "name": "iPickupHandleMatchedWeaponID",
+      "source_path": "src/recovered/pickup_handle_matched_weapon_id.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800AE8F0",
+      "size": 240,
+      "target_sha256": "7333ba5a00aad0d0a2a7c05f780ec936feb3aaf24923710819d55781d7afbac6",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gGobjArray": "0x80121C00",
+        "gWeaponInfo": "0x80132B70"
+      },
+      "source_provenance": "Reconstructed from SF3 retail. The SF2 SYPHON.MAP identifies the 240-byte iPickupHandleMatchedWeaponID at prototype address 0x800AA034. An empty register barrier preserves the original ID, raw flags and shifted weapon ID at the six-bit lookup. The whole function matches SF3 retail."
+    },
+    {
+      "name": "iShadowBuildSlot",
+      "source_path": "src/recovered/shadow_build_slot.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B1A64",
+      "size": 332,
+      "target_sha256": "bfd4025bca4edf2c2390576dacc52838a66c9c7fb07e631f9b8cb4f6f3da9e37",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iShadowCalculateVertices": "0x800B129C",
+        "iShadowGetColor": "0x800B0ECC",
+        "EGSDisplaySetupTransformLocalToScreen": "0x800139E4",
+        "EGSDisplayTransformWorldToScreen": "0x800107B4",
+        "iShadowBuildAndAddPolys": "0x800B1114"
+      },
+      "source_provenance": "Reconstructed from SF3 retail. iShadowBuildSlot is a guessed name shared by the SF2 and SF3 iShadowAddIfSlotAvailable callers. The SF2 retail candidate at 0x800AEEF8 has the same size and shadow transform calls. An empty register barrier preserves the order of the final call arguments. All 332 bytes match SF3 retail."
+    },
+    {
       "name": "HotboxIDMatchToObjectID",
       "source_path": "src/recovered/hotbox_id_match_to_object_id.c",
       "source_project": "sf3_reconstruction",
