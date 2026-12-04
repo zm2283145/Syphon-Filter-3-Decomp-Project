@@ -1,5 +1,5 @@
 #include <stddef.h>
-#include <stdint.h>
+#include "sf3/weapon_bit_test.h"
 
 extern uint8_t mWeaponPrev[];
 
@@ -7,20 +7,6 @@ extern uint8_t mWeaponPrev[];
  * until a weapon is available, the search wraps, or the current weapon is reached. */
 int WeaponGetPreviousID(uint8_t *gobj, int id)
 {
-#define BIT_ARRAY_TEST(ptr, idx, aligned, unit) ({ \
-        uint32_t *bits_ = (uint32_t *)(ptr); \
-        int32_t index_ = (idx); \
-        int32_t word_; \
-        uint32_t mask_; \
-        uint32_t tag_ = (uintptr_t)bits_ & 3; \
-        if (tag_) { \
-            index_ += tag_ << 3; \
-            bits_ = (uint32_t *)((uintptr_t)bits_ & (aligned)); \
-        } \
-        word_ = index_ >> 5; \
-        mask_ = (unit) << (index_ & 0x1f); \
-        (bits_[word_] & mask_) != 0; \
-    })
     uint8_t *info = *(uint8_t **)(gobj + 32);
     uint32_t *available = (uint32_t *)(info + 60);
     int start = id;
@@ -36,7 +22,7 @@ int WeaponGetPreviousID(uint8_t *gobj, int id)
             int stop = current;
 
             do {
-                if (BIT_ARRAY_TEST(bits, id, alignMask, lowBit))
+                if (SF3_WEAPON_BIT_TEST(bits, id, alignMask, lowBit))
                     break;
                 if (id == start)
                     break;
@@ -45,5 +31,4 @@ int WeaponGetPreviousID(uint8_t *gobj, int id)
         }
     }
     return id;
-#undef BIT_ARRAY_TEST
 }

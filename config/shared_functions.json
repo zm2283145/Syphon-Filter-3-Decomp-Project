@@ -46497,6 +46497,22 @@
       "source_provenance": "Reconstructed from SF3 retail using the shared tagged bit-array test. SF2 disc4 SYPHON.MAP names WeaponGetPreviousID between WeaponSetPreviousNextIDs and WeaponGetNextID. SF1 uses the same predecessor-table walk with global weapon state."
     },
     {
+      "name": "WeaponGetNextID",
+      "address": "0x80065C34",
+      "size": 232,
+      "source_path": "src/recovered/weapon_get_next_id.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mWeaponNext": "0x80132A28",
+        "WeaponNumAvailable": "0x80065494"
+      },
+      "target_sha256": "c142cbd10ad6a5d926f1f721050ee8aed043e3043ae0b7c8b78350609f0004c1",
+      "sf2_prototype_address": "0x8006113C",
+      "source_project": "sf3",
+      "source_provenance": "Recovered from SF3 retail alongside WeaponGetPreviousID. SF2 disc4 SYPHON.MAP names the counterpart at 0x8006113C. SF3 first checks how many weapons are available and walks mWeaponNext for this owner."
+    },
+    {
       "name": "iWeaponAllocateAnim",
       "address": "0x80065D1C",
       "size": 244,
