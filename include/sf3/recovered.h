@@ -17,6 +17,10 @@ typedef struct SfCameraDisplayPacketView {
     uint16_t flags;
 } SfCameraDisplayPacketView;
 
+typedef struct SfCameraPathPoint {
+    int16_t x, y, z, w;
+} SfCameraPathPoint;
+
 typedef struct SfHogHandleView4 SfHogHandleView4;
 typedef struct SfSpriteRecord44 { uint32_t word[11]; } SfSpriteRecord44;
 
@@ -205,6 +209,10 @@ void snd_MuteMIDIChannel(uint8_t *state, uint32_t channel);
 void snd_UnmuteMIDIChannel(uint8_t *state, uint32_t channel);
 void iGameCameraScriptedCamGetMidPoint(const int16_t *left,
                                        const int16_t *right, int16_t *output);
+void iGameCameraScriptedCamCreateSplineFromPath(const SfCameraPathPoint *points,
+                                               int32_t count,
+                                               SfCameraPathPoint *out,
+                                               int32_t *out_count);
 
 typedef struct SfOffset4 {
     uint32_t word[4];

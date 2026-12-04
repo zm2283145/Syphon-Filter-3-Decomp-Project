@@ -14,8 +14,6 @@ void iGameCameraScriptedCamSetupPath(uint8_t *cam, uint8_t flags, uint8_t fixup,
                                                               int32_t flags);
     extern void iGameCameraScriptedCamGetPathFromGobj(uint8_t *gobj, int32_t flags, int32_t *points, int32_t *count,
                                                       int32_t *time);
-    extern void iGameCameraScriptedCamCreateSplineFromPath(int32_t *points, int32_t count, uint8_t *spline,
-                                                           int32_t *spline_count);
     extern int32_t iGameCameraScriptedCamRecordTimeAtSplinePoints_l(uint8_t *spline, uint8_t *other, int32_t count,
                                                                     int32_t time)
         __asm__("iGameCameraScriptedCamRecordTimeAtSplinePoints");
@@ -25,7 +23,10 @@ void iGameCameraScriptedCamSetupPath(uint8_t *cam, uint8_t flags, uint8_t fixup,
     uint8_t *look_spline = cam + 6496;
     uint8_t *source = *(uint8_t **)(cam + 5504);
     uint8_t look = gameObjectsInfo[*(int16_t *)(target + 2) * 76 + 42] == 0x4D;
-    int32_t points[34];
+    union {
+        int32_t words[34];
+        SfCameraPathPoint records[17];
+    } points;
     int32_t count;
     int32_t time;
     int32_t pos_count;
@@ -37,11 +38,13 @@ void iGameCameraScriptedCamSetupPath(uint8_t *cam, uint8_t flags, uint8_t fixup,
         iGameCameraFixUpLastPathPointOfScriptedCamera(gPlayerInfo_gobj, source, target, flags);
         FriendlyRevertPlayerAndCameraFaceListsAfterUse();
     }
-    iGameCameraScriptedCamGetPathFromGobj(source, flags, points, &count, &time);
-    iGameCameraScriptedCamCreateSplineFromPath(points, count, pos_spline, &pos_count);
+    iGameCameraScriptedCamGetPathFromGobj(source, flags, points.words, &count, &time);
+    iGameCameraScriptedCamCreateSplineFromPath(points.records, count,
+                                              (SfCameraPathPoint *)pos_spline, &pos_count);
     if (look) {
-        iGameCameraScriptedCamGetPathFromGobj(target, flags, points, &count, &look_time);
-        iGameCameraScriptedCamCreateSplineFromPath(points, count, look_spline, &look_count);
+        iGameCameraScriptedCamGetPathFromGobj(target, flags, points.words, &count, &look_time);
+        iGameCameraScriptedCamCreateSplineFromPath(points.records, count,
+                                                  (SfCameraPathPoint *)look_spline, &look_count);
     }
     if (iGameCameraScriptedCamRecordTimeAtSplinePoints_l(pos_spline, look_spline, pos_count, time) < 48 && look) {
         iGameCameraScriptedCamCollapsePathToSinglePoint(pos_spline, pos_count);

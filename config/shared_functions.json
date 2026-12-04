@@ -42651,6 +42651,7 @@
       "source_path": "src/recovered/camera_midpoint.c",
       "source_project": "sf2",
       "source_commit": "82fb6c677f3a2670ec534d526ac7a836ae63216c",
+      "source_provenance": "Existing SF2-lineage reconstruction; target identity remains the pinned SF3 retail input. The original matching/MIPS branch is preserved. A native-host branch stages all three signed-halfword sums before writing, using signed division by two with truncation toward zero, including overlapping input/output storage.",
       "address": "0x80038D48",
       "size": 144,
       "target_sha256": "f0178730c0d7f5348c92aac9b207a9d129f8c93544d9998df15e30abeb0703b3",
@@ -42675,6 +42676,21 @@
       "sf2_prototype_address": "0x80037AC0",
       "source_project": "sf3",
       "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a) - same source, SF3 header. Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iGameCameraScriptedCamCreateSplineFromPath",
+      "address": "0x80038F58",
+      "size": 528,
+      "source_path": "src/recovered/game_camera_scripted_cam_create_spline_from_path.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iGameCameraScriptedCamGetMidPoint": "0x80038D48",
+        "iGameCameraScriptedCamSubdividePathCurve": "0x80038DD8"
+      },
+      "target_sha256": "7eef996d7cfc5f1506f610949ca2a4d85c9b9396ff39c8ac4fe39601848fd379",
+      "source_project": "sf3_reconstruction",
+      "source_provenance": "Own reconstruction from the authenticated USA retail executable. Name and entry independently bound to accepted iGameCameraScriptedCamSetupPath calls; no sibling C or compiler profile transfer. Uses eight-byte signed-halfword path points and the existing midpoint/subdivision providers. The complete 528-byte function and full linked .text match retail without normalization or extra allocated sections."
     },
     {
       "name": "iGameCameraScriptedCamRecordTimeAtSplinePoints",

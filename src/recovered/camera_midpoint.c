@@ -3,6 +3,7 @@
 void iGameCameraScriptedCamGetMidPoint(const int16_t *left,
                                        const int16_t *right, int16_t *output)
 {
+#if defined(SF_PS1_MATCHING) || defined(__mips__)
     int32_t middle[3];
     register int32_t x __asm__("$7") = right[0];
     register int32_t left_x __asm__("$2") = left[0];
@@ -27,4 +28,12 @@ void iGameCameraScriptedCamGetMidPoint(const int16_t *left,
         __asm__ volatile ("" : "+r" (z));
         output[2] = z;
     }
+#else
+    int32_t x = right[0] + left[0];
+    int32_t y = right[1] + left[1];
+    int32_t z = right[2] + left[2];
+    output[0] = x / 2;
+    output[1] = y / 2;
+    output[2] = z / 2;
+#endif
 }

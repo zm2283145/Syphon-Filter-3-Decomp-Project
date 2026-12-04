@@ -2,16 +2,41 @@
 
 **December 4, 2026.** Matching stopped at the owner's request. This is the pickup for the USA retail PlayStation executable `SCUS_946.40` and its retail overlays.
 
-**Resume update:** Matching has resumed. This revision integrates only the four
-existing sound-global aliases `gTransfering`, `gMIDIListHead`,
-`gPauseMIDIPlayback` and `gSEventsPaused`, with consistent MAIN and regional
-references. These are names for already recovered storage: code/data bytes,
-addresses, target fingerprints and matching profiles are unchanged. The two
-deferred routines below are not included.
+**Resume update:** Matching has resumed. The four sound-global aliases
+`gTransfering`, `gMIDIListHead`, `gPauseMIDIPlayback` and `gSEventsPaused` remain
+naming-only changes, with zero new bytes. This revision adds the 528-byte
+`iGameCameraScriptedCamCreateSplineFromPath` at `0x80038F58`. The two deferred
+routines below are not included.
+
+## Camera-path constructor
+
+The [new C source](../src/recovered/game_camera_scripted_cam_create_spline_from_path.c)
+matches the complete retail function and its entire 528-byte linked `.text`,
+without normalization, additional allocated sections or profile changes.
+The name follows the existing caller's positional SF2-derived label, not a
+recovered SF3 symbol table.
+The actual final caller remains exact at 480 bytes; its union preserves the
+original 136-byte, word-aligned temporary storage while exposing the observed
+eight-byte path records consistently.
+
+Qualification covers valid disjoint storage for 1 through 17 input records,
+including halfword-aligned records that are not word-aligned, signed extremes,
+negative odd midpoint sums, retained fourth-halfword values and complete
+buffer guards. The maximum output is 123 records / 984 bytes. The entire
+emitted guest executes the actual midpoint and subdivision providers.
+High-64-bit host checks compile all three actual C sources: midpoint now has a
+portable branch that stages the original sums and divides with truncation
+toward zero. Its matching/MIPS branch is unchanged and remains byte-exact.
+The earlier private midpoint model is not used as canonical-source host
+evidence. These bounded contracts do not certify unrelated camera providers.
+
+This adds one C function / 528 code bytes, not assembly or data credit.
+Publication and original push-CI status must be checked separately below;
+local exactness alone does not establish a successful upload.
 
 ## Start from the published checkpoint
 
-Use [the SF3 repository](https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project) on `origin/main`. The publication containing **this file** includes round 8, based on source checkpoint `9aec5c3667e99c19f831c5a42a89b2dec8c4841f`. Its [committed retail report](../config/progress/SCUS_946.40_MAIN/report.json) is authoritative for that revision. GitHub Actions and the public dashboard can lag the Git push.
+Use [the SF3 repository](https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project) on `origin/main`. This revision builds on round 8 and the naming/provenance repair at `d95a5cd4d2e8a416a07c845240388de289e7cdeb`. Its [committed retail report](../config/progress/SCUS_946.40_MAIN/report.json) is authoritative for that revision. GitHub Actions and the public dashboard can lag the Git push.
 
 ```powershell
 git fetch origin
@@ -20,7 +45,13 @@ git log -1 origin/main -- docs/COPILOT_HANDOFF.md
 gh run list --repo zm2283145/Syphon-Filter-3-Decomp-Project --workflow bytematch.yml --branch main --limit 6
 ```
 
-On the owner's PC, use `D:\Claude\SF3\agents\integrator` for integration. The original `D:\Claude\SF3` checkout has separate user edits to `config/shared_functions.json`, `include/sf3/recovered.h`, and `src/recovered/sprite_recenter_multi.c`. Preserve those edits. `AI-Continuation` and `AI-Handoff` are historical checkouts.
+Continue in the assigned, separately owned working checkout; do not synchronize
+source or Git into `D:\Claude\SF3` from it. That original checkout remains at
+`45735b72bb77fe709413f62209cf4e8c1e7d3d5f` with separate user edits to
+`config/shared_functions.json`, `include/sf3/recovered.h`, and
+`src/recovered/sprite_recenter_multi.c`. Preserve those edits. The D-drive
+integrator and `AI-Continuation` / `AI-Handoff` paths are historical seats,
+not the current published working-head identity.
 
 ## Round 8 contents
 
