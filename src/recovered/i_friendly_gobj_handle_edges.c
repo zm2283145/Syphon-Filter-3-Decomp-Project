@@ -41,19 +41,19 @@ extern void CollisionGobj2ConstrainingEdge(SfHeGobj *gobj, uint8_t *faces, int32
                                            uint8_t *free_b, int32_t *box);
 extern uint8_t iEdgeCheckYRange(SfHeEdge *edge, int32_t *box, uint8_t *friendly, SfHeEdges *edges);
 
-static inline uint8_t iBitArrayTest(uint32_t *bits, int32_t index)
+static inline uint8_t iBitArrayTest(uint8_t *bits, int32_t index)
 {
-    uint32_t tag = (uint32_t)bits & 3;
+    uint32_t tag = (uintptr_t)bits & 3;
     int32_t word;
     uint32_t mask;
 
     if (tag) {
         index += tag << 3;
-        bits = (uint32_t *)((uint32_t)bits & ~3u);
+        bits = (uint8_t *)((uintptr_t)bits & ~(uintptr_t)3);
     }
     word = index >> 5;
     mask = 1 << (index & 0x1f);
-    return (bits[word] & mask) != 0;
+    return (((uint32_t *)bits)[word] & mask) != 0;
 }
 void iFriendlyGobjHandleEdges(SfHeGobj *gobj, uint8_t *friendly, SfHeEdges *edges)
 {
@@ -69,7 +69,7 @@ void iFriendlyGobjHandleEdges(SfHeGobj *gobj, uint8_t *friendly, SfHeEdges *edge
         return;
     }
     ok = 1;
-    CollisionGobj2ConstrainingEdge(gobj, edges->faces, iBitArrayTest((uint32_t *)gobj->bits, 1) ? 24 : 12,
+    CollisionGobj2ConstrainingEdge(gobj, edges->faces, iBitArrayTest(gobj->bits, 1) ? 24 : 12,
                                    mEdgeConstrainInfo, edge, (uint8_t *)edge + 32, &free_a, &free_b, box);
     if (gobj->bits[12] != 8) {
         ok = iEdgeCheckYRange(edge, box, friendly, edges);

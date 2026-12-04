@@ -1,12 +1,28 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
-**December 4, 2026.** Matching stopped at the owner's request. This is the pickup for the USA retail PlayStation executable `SCUS_946.40` and its retail overlays.
+**December 4, 2026.** Matching has resumed from the historical stop. This is the pickup for the USA retail PlayStation executable `SCUS_946.40` and its retail overlays.
 
 **Resume update:** Matching has resumed. The four sound-global aliases
 `gTransfering`, `gMIDIListHead`, `gPauseMIDIPlayback` and `gSEventsPaused` remain
-naming-only changes, with zero new bytes. This revision adds the 528-byte
-`iGameCameraScriptedCamCreateSplineFromPath` at `0x80038F58`. The two deferred
-routines below are not included.
+naming-only changes, with zero new bytes. The previously published constructor
+`iGameCameraScriptedCamCreateSplineFromPath` at `0x80038F58` adds 528 bytes.
+This revision fixes pointer-width handling in the existing edge caller, with
+zero new matching credit. The two deferred routines below are not included.
+
+## Edge-caller pointer width
+
+The [existing caller](../src/recovered/i_friendly_gobj_handle_edges.c) now strips
+bit-array pointer tags through `uintptr_t`, retaining high host address bits.
+Its byte-pointer input is aligned before conversion to a word pointer.
+The actual final 564-byte retail function and its complete 576-byte emitted
+`.text` remain byte-identical under the unchanged target profile; no allocation
+is shortened or newly credited.
+
+Checks cover all four tags and both bit states at the caller's actual index 1,
+including high-64-bit host storage and complete buffer guards. Retail and emitted
+guest execution, and actual caller C under host UBSan, use explicit recording
+provider boundaries. These checks do not certify the providers, unresolved
+`iEdgeFind` stack-word roles, general host/guest layouts or unrelated edge modes.
 
 ## Camera-path constructor
 
@@ -36,7 +52,7 @@ local exactness alone does not establish a successful upload.
 
 ## Start from the published checkpoint
 
-Use [the SF3 repository](https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project) on `origin/main`. This revision builds on round 8 and the naming/provenance repair at `d95a5cd4d2e8a416a07c845240388de289e7cdeb`. Its [committed retail report](../config/progress/SCUS_946.40_MAIN/report.json) is authoritative for that revision. GitHub Actions and the public dashboard can lag the Git push.
+Use [the SF3 repository](https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project) on `origin/main`. This revision builds on the verified constructor publication `069e5ccbb2c449b07f2f1b72ab54495c4727e981`, following round 8 and the naming/provenance repair. Its [committed retail report](../config/progress/SCUS_946.40_MAIN/report.json) is authoritative for that revision. GitHub Actions and the public dashboard can lag the Git push.
 
 ```powershell
 git fetch origin
