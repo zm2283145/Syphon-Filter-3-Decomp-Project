@@ -1,16 +1,16 @@
 {
   "measures": {
-    "fuzzy_match_percent": 41.931873,
-    "total_code": "1150676",
-    "matched_code": "482500",
-    "matched_code_percent": 41.931873,
-    "total_data": "262664",
+    "fuzzy_match_percent": 42.8247,
+    "total_code": "1150196",
+    "matched_code": "492568",
+    "matched_code_percent": 42.8247,
+    "total_data": "263048",
     "matched_data": "262362",
-    "matched_data_percent": 99.885025,
-    "total_functions": 2904,
-    "matched_functions": 2401,
-    "matched_functions_percent": 82.67906,
-    "total_units": 4282
+    "matched_data_percent": 99.73921,
+    "total_functions": 2942,
+    "matched_functions": 2439,
+    "matched_functions_percent": 82.90279,
+    "total_units": 4321
   },
   "units": [
     {
@@ -8146,7 +8146,7 @@
     {
       "name": "core/unrecovered_80022BCC",
       "measures": {
-        "total_code": "632",
+        "total_code": "348",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -8155,14 +8155,14 @@
       "sections": [
         {
           "name": ".text",
-          "size": "632",
+          "size": "348",
           "metadata": {}
         }
       ],
       "functions": [
         {
           "name": "sub_80022BCC",
-          "size": "632",
+          "size": "348",
           "metadata": {},
           "address": "0"
         }
@@ -8170,6 +8170,45 @@
       "metadata": {
         "complete": false,
         "source_path": "src/unrecovered/README.md",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "core/ServiceCallbacks",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "284",
+        "matched_code": "284",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "284",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "ServiceCallbacks",
+          "size": "284",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/service_callbacks.c",
         "progress_categories": [
           "main_code"
         ]
@@ -12855,11 +12894,16 @@
       }
     },
     {
-      "name": "core/unrecovered_80028844",
+      "name": "core/EGSGeometry_VectorAlignAlongPlane",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "368",
+        "matched_code": "368",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -12867,20 +12911,22 @@
         {
           "name": ".text",
           "size": "368",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_80028844",
+          "name": "EGSGeometry_VectorAlignAlongPlane",
           "size": "368",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/unrecovered/README.md",
+        "source_path": "src/recovered/egs_geometry_vector_align_along_plane.c",
         "progress_categories": [
           "main_code"
         ]
@@ -16464,11 +16510,16 @@
       }
     },
     {
-      "name": "core/unrecovered_8002E7E4",
+      "name": "core/LevelTimerEndCallback",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "140",
+        "matched_code": "140",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -16476,20 +16527,22 @@
         {
           "name": ".text",
           "size": "140",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_8002E7E4",
+          "name": "LevelTimerEndCallback",
           "size": "140",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/unrecovered/README.md",
+        "source_path": "src/recovered/level_timer_end_callback.c",
         "progress_categories": [
           "main_code"
         ]
@@ -41369,9 +41422,9 @@
       }
     },
     {
-      "name": "core/unrecovered_800784F4",
+      "name": "core/unrecovered_80078554",
       "measures": {
-        "total_code": "1224",
+        "total_code": "1128",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -41380,14 +41433,14 @@
       "sections": [
         {
           "name": ".text",
-          "size": "1224",
+          "size": "1128",
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_800784F4",
-          "size": "1224",
+          "name": "sub_80078554",
+          "size": "1128",
           "metadata": {},
           "address": "0"
         }
@@ -56950,11 +57003,16 @@
       }
     },
     {
-      "name": "core/unrecovered_800A9E44",
+      "name": "core/TextIsStringShowing",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "120",
+        "matched_code": "120",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -56962,20 +57020,22 @@
         {
           "name": ".text",
           "size": "120",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_800A9E44",
+          "name": "TextIsStringShowing",
           "size": "120",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/unrecovered/README.md",
+        "source_path": "src/recovered/text_is_string_showing.c",
         "progress_categories": [
           "main_code"
         ]
@@ -57922,11 +57982,16 @@
       }
     },
     {
-      "name": "core/unrecovered_800ABB88",
+      "name": "core/iCollisionGobjGetFaceBelow",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "904",
+        "matched_code": "904",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -57934,20 +57999,22 @@
         {
           "name": ".text",
           "size": "904",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_800ABB88",
+          "name": "iCollisionGobjGetFaceBelow",
           "size": "904",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/unrecovered/README.md",
+        "source_path": "src/recovered/i_collision_gobj_get_face_below.c",
         "progress_categories": [
           "main_code"
         ]
@@ -70910,38 +70977,6 @@
       "metadata": {
         "complete": false,
         "source_path": "src/recovered/edge_gobj_get_updated_jump_up_grab_edge.c",
-        "progress_categories": [
-          "main_code"
-        ]
-      }
-    },
-    {
-      "name": "core/unrecovered_800C1184",
-      "measures": {
-        "total_code": "384",
-        "matched_data_percent": 100.0,
-        "total_functions": 1,
-        "complete_data_percent": 100.0,
-        "total_units": 1
-      },
-      "sections": [
-        {
-          "name": ".text",
-          "size": "384",
-          "metadata": {}
-        }
-      ],
-      "functions": [
-        {
-          "name": "sub_800C1184",
-          "size": "384",
-          "metadata": {},
-          "address": "0"
-        }
-      ],
-      "metadata": {
-        "complete": false,
-        "source_path": "src/unrecovered/README.md",
         "progress_categories": [
           "main_code"
         ]
@@ -129048,6 +129083,34 @@
       }
     },
     {
+      "name": "main_data/text/_nrm_dat",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "total_data": "384",
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "total_units": 1,
+        "matched_data": "0",
+        "matched_data_percent": 0.0
+      },
+      "sections": [
+        {
+          "name": ".data",
+          "size": "384",
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md",
+        "progress_categories": [
+          "main_data",
+          "main_text_data"
+        ]
+      }
+    },
+    {
       "name": "level_script/AFGHAN1.SS",
       "measures": {
         "fuzzy_match_percent": 100.0,
@@ -129853,9 +129916,50 @@
       }
     },
     {
-      "name": "overlay/INIT/unrecovered_020E4_02E3C",
+      "name": "overlay/INIT/iLevFileMovies",
       "measures": {
-        "total_code": "3416",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "180",
+        "matched_code": "180",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "180",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "iLevFileMovies",
+          "size": "180",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/init_i_lev_file_movies.c",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "overlay_init"
+        ]
+      }
+    },
+    {
+      "name": "overlay/INIT/unrecovered_02198_02E3C",
+      "measures": {
+        "total_code": "3236",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -129864,14 +129968,14 @@
       "sections": [
         {
           "name": ".text",
-          "size": "3416",
+          "size": "3236",
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "Unknown_INIT_020E4",
-          "size": "3416",
+          "name": "Unknown_INIT_02198",
+          "size": "3236",
           "metadata": {},
           "address": "0"
         }
@@ -130078,9 +130182,50 @@
       }
     },
     {
-      "name": "overlay/INIT/unrecovered_05400_05A38",
+      "name": "overlay/INIT/iLevelSoundStartAmbients",
       "measures": {
-        "total_code": "1592",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "172",
+        "matched_code": "172",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "172",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "iLevelSoundStartAmbients",
+          "size": "172",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/init_i_level_sound_start_ambients.c",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "overlay_init"
+        ]
+      }
+    },
+    {
+      "name": "overlay/INIT/unrecovered_054AC_05A38",
+      "measures": {
+        "total_code": "1420",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -130089,14 +130234,14 @@
       "sections": [
         {
           "name": ".text",
-          "size": "1592",
+          "size": "1420",
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "Unknown_INIT_05400",
-          "size": "1592",
+          "name": "Unknown_INIT_054AC",
+          "size": "1420",
           "metadata": {},
           "address": "0"
         }
@@ -130617,11 +130762,16 @@
       }
     },
     {
-      "name": "overlay/INIT/unrecovered_06AD8_06BDC",
+      "name": "overlay/INIT/iFinishDoorInit",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "260",
+        "matched_code": "260",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -130629,20 +130779,22 @@
         {
           "name": ".text",
           "size": "260",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "Unknown_INIT_06AD8",
+          "name": "iFinishDoorInit",
           "size": "260",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/unrecovered/README.md",
+        "source_path": "src/recovered/init_i_finish_door_init.c",
         "progress_categories": [
           "overlay_code",
           "overlays",
@@ -131470,9 +131622,9 @@
       }
     },
     {
-      "name": "overlay/INIT/unrecovered_08534_08BA4",
+      "name": "overlay/INIT/unrecovered_08534_087FC",
       "measures": {
-        "total_code": "1648",
+        "total_code": "712",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -131481,14 +131633,89 @@
       "sections": [
         {
           "name": ".text",
-          "size": "1648",
+          "size": "712",
           "metadata": {}
         }
       ],
       "functions": [
         {
           "name": "Unknown_INIT_08534",
-          "size": "1648",
+          "size": "712",
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "overlay_init"
+        ]
+      }
+    },
+    {
+      "name": "overlay/INIT/iFinishWeaponCrateInit",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "296",
+        "matched_code": "296",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "296",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "iFinishWeaponCrateInit",
+          "size": "296",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/init_i_finish_weapon_crate_init.c",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "overlay_init"
+        ]
+      }
+    },
+    {
+      "name": "overlay/INIT/unrecovered_08924_08BA4",
+      "measures": {
+        "total_code": "640",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "640",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "Unknown_INIT_08924",
+          "size": "640",
           "metadata": {},
           "address": "0"
         }
@@ -131620,9 +131847,9 @@
       }
     },
     {
-      "name": "overlay/INIT/unrecovered_08F18_094F0",
+      "name": "overlay/INIT/unrecovered_08F18_09068",
       "measures": {
-        "total_code": "1496",
+        "total_code": "336",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -131631,14 +131858,89 @@
       "sections": [
         {
           "name": ".text",
-          "size": "1496",
+          "size": "336",
           "metadata": {}
         }
       ],
       "functions": [
         {
           "name": "Unknown_INIT_08F18",
-          "size": "1496",
+          "size": "336",
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "overlay_init"
+        ]
+      }
+    },
+    {
+      "name": "overlay/INIT/iFinishElevatorSwitchInit",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "224",
+        "matched_code": "224",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "224",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "iFinishElevatorSwitchInit",
+          "size": "224",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/init_i_finish_elevator_switch_init.c",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "overlay_init"
+        ]
+      }
+    },
+    {
+      "name": "overlay/INIT/unrecovered_09148_094F0",
+      "measures": {
+        "total_code": "936",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "936",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "Unknown_INIT_09148",
+          "size": "936",
           "metadata": {},
           "address": "0"
         }
@@ -131886,9 +132188,9 @@
       }
     },
     {
-      "name": "overlay/INIT/unrecovered_09E38_0A9FC",
+      "name": "overlay/INIT/unrecovered_09E38_09F98",
       "measures": {
-        "total_code": "3012",
+        "total_code": "352",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -131897,14 +132199,89 @@
       "sections": [
         {
           "name": ".text",
-          "size": "3012",
+          "size": "352",
           "metadata": {}
         }
       ],
       "functions": [
         {
           "name": "Unknown_INIT_09E38",
-          "size": "3012",
+          "size": "352",
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "overlay_init"
+        ]
+      }
+    },
+    {
+      "name": "overlay/INIT/FixupTerrain",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "312",
+        "matched_code": "312",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "312",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "FixupTerrain",
+          "size": "312",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/init_fixup_terrain.c",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "overlay_init"
+        ]
+      }
+    },
+    {
+      "name": "overlay/INIT/unrecovered_0A0D0_0A9FC",
+      "measures": {
+        "total_code": "2348",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "2348",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "Unknown_INIT_0A0D0",
+          "size": "2348",
           "metadata": {},
           "address": "0"
         }
@@ -132125,9 +132502,9 @@
       }
     },
     {
-      "name": "overlay/INIT/unrecovered_0ABC8_0AFCC",
+      "name": "overlay/INIT/unrecovered_0ABC8_0AEC8",
       "measures": {
-        "total_code": "1028",
+        "total_code": "768",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -132136,14 +132513,14 @@
       "sections": [
         {
           "name": ".text",
-          "size": "1028",
+          "size": "768",
           "metadata": {}
         }
       ],
       "functions": [
         {
           "name": "Unknown_INIT_0ABC8",
-          "size": "1028",
+          "size": "768",
           "metadata": {},
           "address": "0"
         }
@@ -132151,6 +132528,47 @@
       "metadata": {
         "complete": false,
         "source_path": "src/unrecovered/README.md",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "overlay_init"
+        ]
+      }
+    },
+    {
+      "name": "overlay/INIT/CollisionDetectorCreate",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "260",
+        "matched_code": "260",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "260",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "CollisionDetectorCreate",
+          "size": "260",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/init_collision_detector_create.c",
         "progress_categories": [
           "overlay_code",
           "overlays",
@@ -132657,9 +133075,9 @@
       }
     },
     {
-      "name": "overlay/INIT/unrecovered_0CBEC_0D7EC",
+      "name": "overlay/INIT/unrecovered_0CBEC_0D74C",
       "measures": {
-        "total_code": "3072",
+        "total_code": "2912",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -132668,14 +133086,14 @@
       "sections": [
         {
           "name": ".text",
-          "size": "3072",
+          "size": "2912",
           "metadata": {}
         }
       ],
       "functions": [
         {
           "name": "Unknown_INIT_0CBEC",
-          "size": "3072",
+          "size": "2912",
           "metadata": {},
           "address": "0"
         }
@@ -132683,6 +133101,47 @@
       "metadata": {
         "complete": false,
         "source_path": "src/unrecovered/README.md",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "overlay_init"
+        ]
+      }
+    },
+    {
+      "name": "overlay/INIT/InterfaceHealthMeterTexture",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "160",
+        "matched_code": "160",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "160",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "InterfaceHealthMeterTexture",
+          "size": "160",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/init_interface_health_meter_texture.c",
         "progress_categories": [
           "overlay_code",
           "overlays",
@@ -133810,9 +134269,50 @@
       }
     },
     {
-      "name": "overlay/INIT/unrecovered_0FB8C_100F0",
+      "name": "overlay/INIT/iSndLoadToSoundRam",
       "measures": {
-        "total_code": "1380",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "264",
+        "matched_code": "264",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "264",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "iSndLoadToSoundRam",
+          "size": "264",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/init_i_snd_load_to_sound_ram.c",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "overlay_init"
+        ]
+      }
+    },
+    {
+      "name": "overlay/INIT/unrecovered_0FC94_100F0",
+      "measures": {
+        "total_code": "1116",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -133821,14 +134321,14 @@
       "sections": [
         {
           "name": ".text",
-          "size": "1380",
+          "size": "1116",
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "Unknown_INIT_0FB8C",
-          "size": "1380",
+          "name": "Unknown_INIT_0FC94",
+          "size": "1116",
           "metadata": {},
           "address": "0"
         }
@@ -134922,9 +135422,9 @@
       }
     },
     {
-      "name": "overlay/MENU/unrecovered_00E9C_01148",
+      "name": "overlay/MENU/unrecovered_00E9C_01058",
       "measures": {
-        "total_code": "684",
+        "total_code": "444",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -134933,14 +135433,14 @@
       "sections": [
         {
           "name": ".text",
-          "size": "684",
+          "size": "444",
           "metadata": {}
         }
       ],
       "functions": [
         {
           "name": "Unknown_MENU_00E9C",
-          "size": "684",
+          "size": "444",
           "metadata": {},
           "address": "0"
         }
@@ -134948,6 +135448,47 @@
       "metadata": {
         "complete": false,
         "source_path": "src/unrecovered/README.md",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "overlay_menu"
+        ]
+      }
+    },
+    {
+      "name": "overlay/MENU/iSetTargetRect",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "240",
+        "matched_code": "240",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "240",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "iSetTargetRect",
+          "size": "240",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/menu_i_set_target_rect.c",
         "progress_categories": [
           "overlay_code",
           "overlays",
@@ -135038,9 +135579,9 @@
       }
     },
     {
-      "name": "overlay/MENU/unrecovered_011E8_01674",
+      "name": "overlay/MENU/unrecovered_011E8_014D0",
       "measures": {
-        "total_code": "1164",
+        "total_code": "744",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -135049,14 +135590,89 @@
       "sections": [
         {
           "name": ".text",
-          "size": "1164",
+          "size": "744",
           "metadata": {}
         }
       ],
       "functions": [
         {
           "name": "Unknown_MENU_011E8",
-          "size": "1164",
+          "size": "744",
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "overlay_menu"
+        ]
+      }
+    },
+    {
+      "name": "overlay/MENU/iMenuPushMenu",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "260",
+        "matched_code": "260",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "260",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "iMenuPushMenu",
+          "size": "260",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/menu_i_menu_push_menu.c",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "overlay_menu"
+        ]
+      }
+    },
+    {
+      "name": "overlay/MENU/unrecovered_015D4_01674",
+      "measures": {
+        "total_code": "160",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "160",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "Unknown_MENU_015D4",
+          "size": "160",
           "metadata": {},
           "address": "0"
         }
@@ -135270,9 +135886,50 @@
       }
     },
     {
-      "name": "overlay/MENU/unrecovered_018C0_01B8C",
+      "name": "overlay/MENU/iMenuSetOnOffItem",
       "measures": {
-        "total_code": "716",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "300",
+        "matched_code": "300",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "300",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "iMenuSetOnOffItem",
+          "size": "300",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/menu_i_menu_set_on_off_item.c",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "overlay_menu"
+        ]
+      }
+    },
+    {
+      "name": "overlay/MENU/unrecovered_019EC_01B8C",
+      "measures": {
+        "total_code": "416",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -135281,14 +135938,14 @@
       "sections": [
         {
           "name": ".text",
-          "size": "716",
+          "size": "416",
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "Unknown_MENU_018C0",
-          "size": "716",
+          "name": "Unknown_MENU_019EC",
+          "size": "416",
           "metadata": {},
           "address": "0"
         }
@@ -135618,9 +136275,9 @@
       }
     },
     {
-      "name": "overlay/MENU/unrecovered_01F78_02168",
+      "name": "overlay/MENU/unrecovered_01F78_0204C",
       "measures": {
-        "total_code": "496",
+        "total_code": "212",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -135629,14 +136286,14 @@
       "sections": [
         {
           "name": ".text",
-          "size": "496",
+          "size": "212",
           "metadata": {}
         }
       ],
       "functions": [
         {
           "name": "Unknown_MENU_01F78",
-          "size": "496",
+          "size": "212",
           "metadata": {},
           "address": "0"
         }
@@ -135644,6 +136301,47 @@
       "metadata": {
         "complete": false,
         "source_path": "src/unrecovered/README.md",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "overlay_menu"
+        ]
+      }
+    },
+    {
+      "name": "overlay/MENU/iWeaponChangeAllowed",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "284",
+        "matched_code": "284",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "284",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "iWeaponChangeAllowed",
+          "size": "284",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/menu_i_weapon_change_allowed.c",
         "progress_categories": [
           "overlay_code",
           "overlays",
@@ -135857,9 +136555,9 @@
       }
     },
     {
-      "name": "overlay/MENU/unrecovered_02438_0346C",
+      "name": "overlay/MENU/unrecovered_02438_02964",
       "measures": {
-        "total_code": "4148",
+        "total_code": "1324",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -135868,14 +136566,130 @@
       "sections": [
         {
           "name": ".text",
-          "size": "4148",
+          "size": "1324",
           "metadata": {}
         }
       ],
       "functions": [
         {
           "name": "Unknown_MENU_02438",
-          "size": "4148",
+          "size": "1324",
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "overlay_menu"
+        ]
+      }
+    },
+    {
+      "name": "overlay/MENU/iChangeBriefing",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "360",
+        "matched_code": "360",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "360",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "iChangeBriefing",
+          "size": "360",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/menu_i_change_briefing.c",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "overlay_menu"
+        ]
+      }
+    },
+    {
+      "name": "overlay/MENU/iChangeQuery",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "260",
+        "matched_code": "260",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "260",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "iChangeQuery",
+          "size": "260",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/menu_i_change_query.c",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "overlay_menu"
+        ]
+      }
+    },
+    {
+      "name": "overlay/MENU/unrecovered_02BD0_0346C",
+      "measures": {
+        "total_code": "2204",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "2204",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "Unknown_MENU_02BD0",
+          "size": "2204",
           "metadata": {},
           "address": "0"
         }
@@ -136396,9 +137210,9 @@
       }
     },
     {
-      "name": "overlay/MENU/unrecovered_03E7C_04304",
+      "name": "overlay/MENU/unrecovered_03E7C_03F4C",
       "measures": {
-        "total_code": "1160",
+        "total_code": "208",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -136407,14 +137221,89 @@
       "sections": [
         {
           "name": ".text",
-          "size": "1160",
+          "size": "208",
           "metadata": {}
         }
       ],
       "functions": [
         {
           "name": "Unknown_MENU_03E7C",
-          "size": "1160",
+          "size": "208",
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "overlay_menu"
+        ]
+      }
+    },
+    {
+      "name": "overlay/MENU/iMenuOptionChange",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "260",
+        "matched_code": "260",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "260",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "iMenuOptionChange",
+          "size": "260",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/menu_i_menu_option_change.c",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "overlay_menu"
+        ]
+      }
+    },
+    {
+      "name": "overlay/MENU/unrecovered_04050_04304",
+      "measures": {
+        "total_code": "692",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "692",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "Unknown_MENU_04050",
+          "size": "692",
           "metadata": {},
           "address": "0"
         }
@@ -136703,9 +137592,50 @@
       }
     },
     {
-      "name": "overlay/MENU/unrecovered_05764_06618",
+      "name": "overlay/MENU/MenuSetupSpritePair",
       "measures": {
-        "total_code": "3764",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "280",
+        "matched_code": "280",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "280",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "MenuSetupSpritePair",
+          "size": "280",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/menu_setup_sprite_pair.c",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "overlay_menu"
+        ]
+      }
+    },
+    {
+      "name": "overlay/MENU/unrecovered_0587C_06618",
+      "measures": {
+        "total_code": "3484",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -136714,14 +137644,14 @@
       "sections": [
         {
           "name": ".text",
-          "size": "3764",
+          "size": "3484",
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "Unknown_MENU_05764",
-          "size": "3764",
+          "name": "Unknown_MENU_0587C",
+          "size": "3484",
           "metadata": {},
           "address": "0"
         }
@@ -138295,11 +139225,16 @@
       }
     },
     {
-      "name": "overlay/MENU2/unrecovered_00DF0_00E54",
+      "name": "MENU2_Menu2MapSection_0DF0_0DF0",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "100",
+        "matched_code": "100",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -138307,20 +139242,22 @@
         {
           "name": ".text",
           "size": "100",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "Unknown_MENU2_00DF0",
+          "name": "Menu2MapSection_0DF0",
           "size": "100",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/unrecovered/README.md",
+        "source_path": "src/recovered/menu2_map_section_0df0.c",
         "progress_categories": [
           "overlay_code",
           "overlays",
@@ -139237,11 +140174,16 @@
       }
     },
     {
-      "name": "overlay/MENU2/unrecovered_01FB4_020D0",
+      "name": "MENU2_iWeaponChangeAllowed_1FB4",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "284",
+        "matched_code": "284",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -139249,20 +140191,22 @@
         {
           "name": ".text",
           "size": "284",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "Unknown_MENU2_01FB4",
+          "name": "iWeaponChangeAllowed",
           "size": "284",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/unrecovered/README.md",
+        "source_path": "src/recovered/menu2_i_weapon_change_allowed.c",
         "progress_categories": [
           "overlay_code",
           "overlays",
@@ -139476,9 +140420,9 @@
       }
     },
     {
-      "name": "overlay/MENU2/unrecovered_023A0_02A34",
+      "name": "overlay/MENU2/unrecovered_023A0_028CC",
       "measures": {
-        "total_code": "1684",
+        "total_code": "1324",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -139487,14 +140431,14 @@
       "sections": [
         {
           "name": ".text",
-          "size": "1684",
+          "size": "1324",
           "metadata": {}
         }
       ],
       "functions": [
         {
           "name": "Unknown_MENU2_023A0",
-          "size": "1684",
+          "size": "1324",
           "metadata": {},
           "address": "0"
         }
@@ -139502,6 +140446,47 @@
       "metadata": {
         "complete": false,
         "source_path": "src/unrecovered/README.md",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "overlay_menu2"
+        ]
+      }
+    },
+    {
+      "name": "MENU2_iChangeBriefing_28CC",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "360",
+        "matched_code": "360",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "360",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "iChangeBriefing",
+          "size": "360",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/menu2_i_change_briefing.c",
         "progress_categories": [
           "overlay_code",
           "overlays",
@@ -141354,9 +142339,9 @@
       }
     },
     {
-      "name": "overlay/MOVIE/unrecovered_00400_00CDC",
+      "name": "overlay/MOVIE/unrecovered_00400_0087C",
       "measures": {
-        "total_code": "2268",
+        "total_code": "1148",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -141365,14 +142350,14 @@
       "sections": [
         {
           "name": ".text",
-          "size": "2268",
+          "size": "1148",
           "metadata": {}
         }
       ],
       "functions": [
         {
           "name": "Unknown_MOVIE_00400",
-          "size": "2268",
+          "size": "1148",
           "metadata": {},
           "address": "0"
         }
@@ -141380,6 +142365,204 @@
       "metadata": {
         "complete": false,
         "source_path": "src/unrecovered/README.md",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "overlay_movie"
+        ]
+      }
+    },
+    {
+      "name": "overlay/MOVIE/movieVLCDecodeFrame",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "124",
+        "matched_code": "124",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "124",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "movieVLCDecodeFrame",
+          "size": "124",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/movie_movie_vlcdecode_frame.c",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "overlay_movie"
+        ]
+      }
+    },
+    {
+      "name": "overlay/MOVIE/movieStartDCTDecompressAndDrawFrame",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "156",
+        "matched_code": "156",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "156",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "movieStartDCTDecompressAndDrawFrame",
+          "size": "156",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/movie_movie_start_dctdecompress_and_draw_frame.c",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "overlay_movie"
+        ]
+      }
+    },
+    {
+      "name": "overlay/MOVIE/unrecovered_00994_00AB0",
+      "measures": {
+        "total_code": "284",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "284",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "Unknown_MOVIE_00994",
+          "size": "284",
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "overlay_movie"
+        ]
+      }
+    },
+    {
+      "name": "overlay/MOVIE/movieStepA_GetFrame",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "312",
+        "matched_code": "312",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "312",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "movieStepA_GetFrame",
+          "size": "312",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/movie_movie_step_a_get_frame.c",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "overlay_movie"
+        ]
+      }
+    },
+    {
+      "name": "overlay/MOVIE/movieStepB_DrawFrame",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "244",
+        "matched_code": "244",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "244",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "movieStepB_DrawFrame",
+          "size": "244",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/movie_movie_step_b_draw_frame.c",
         "progress_categories": [
           "overlay_code",
           "overlays",
@@ -141586,9 +142769,50 @@
       }
     },
     {
-      "name": "overlay/MOVIE/unrecovered_01010_0131C",
+      "name": "overlay/MOVIE/MoviePlayNextFrame",
       "measures": {
-        "total_code": "780",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "652",
+        "matched_code": "652",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "652",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "MoviePlayNextFrame",
+          "size": "652",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/movie_movie_play_next_frame.c",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "overlay_movie"
+        ]
+      }
+    },
+    {
+      "name": "overlay/MOVIE/unrecovered_0129C_0131C",
+      "measures": {
+        "total_code": "128",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -141597,14 +142821,14 @@
       "sections": [
         {
           "name": ".text",
-          "size": "780",
+          "size": "128",
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "Unknown_MOVIE_01010",
-          "size": "780",
+          "name": "Unknown_MOVIE_0129C",
+          "size": "128",
           "metadata": {},
           "address": "0"
         }
@@ -142125,9 +143349,9 @@
       }
     },
     {
-      "name": "overlay/MOVIE/unrecovered_019A0_031A8",
+      "name": "overlay/MOVIE/unrecovered_019A0_02E7C",
       "measures": {
-        "total_code": "6152",
+        "total_code": "5340",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -142136,14 +143360,164 @@
       "sections": [
         {
           "name": ".text",
-          "size": "6152",
+          "size": "5340",
           "metadata": {}
         }
       ],
       "functions": [
         {
           "name": "Unknown_MOVIE_019A0",
-          "size": "6152",
+          "size": "5340",
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "overlay_movie"
+        ]
+      }
+    },
+    {
+      "name": "overlay/MOVIE/movieCardResultCode",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "84",
+        "matched_code": "84",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "84",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "movieCardResultCode",
+          "size": "84",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/movie_movie_card_result_code.c",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "overlay_movie"
+        ]
+      }
+    },
+    {
+      "name": "overlay/MOVIE/unrecovered_02ED0_02F7C",
+      "measures": {
+        "total_code": "172",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "172",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "Unknown_MOVIE_02ED0",
+          "size": "172",
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "overlay_movie"
+        ]
+      }
+    },
+    {
+      "name": "overlay/MOVIE/movieCardMakeDeviceName",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "92",
+        "matched_code": "92",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "92",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "movieCardMakeDeviceName",
+          "size": "92",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/movie_movie_card_make_device_name.c",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "overlay_movie"
+        ]
+      }
+    },
+    {
+      "name": "overlay/MOVIE/unrecovered_02FD8_031A8",
+      "measures": {
+        "total_code": "464",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "464",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "Unknown_MOVIE_02FD8",
+          "size": "464",
           "metadata": {},
           "address": "0"
         }
@@ -142877,9 +144251,50 @@
       }
     },
     {
-      "name": "overlay/TITLE/unrecovered_00984_01018",
+      "name": "TITLE_iSetSelection_0984",
       "measures": {
-        "total_code": "1684",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "220",
+        "matched_code": "220",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "220",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "iSetSelection",
+          "size": "220",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/title_i_set_selection.c",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "overlay_title"
+        ]
+      }
+    },
+    {
+      "name": "overlay/TITLE/unrecovered_00A60_01018",
+      "measures": {
+        "total_code": "1464",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -142888,14 +144303,14 @@
       "sections": [
         {
           "name": ".text",
-          "size": "1684",
+          "size": "1464",
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "Unknown_TITLE_00984",
-          "size": "1684",
+          "name": "Unknown_TITLE_00A60",
+          "size": "1464",
           "metadata": {},
           "address": "0"
         }
@@ -143669,9 +145084,9 @@
       }
     },
     {
-      "name": "overlay/TITLE/unrecovered_01DDC_02428",
+      "name": "overlay/TITLE/unrecovered_01DDC_02338",
       "measures": {
-        "total_code": "1612",
+        "total_code": "1372",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -143680,14 +145095,14 @@
       "sections": [
         {
           "name": ".text",
-          "size": "1612",
+          "size": "1372",
           "metadata": {}
         }
       ],
       "functions": [
         {
           "name": "Unknown_TITLE_01DDC",
-          "size": "1612",
+          "size": "1372",
           "metadata": {},
           "address": "0"
         }
@@ -143695,6 +145110,47 @@
       "metadata": {
         "complete": false,
         "source_path": "src/unrecovered/README.md",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "overlay_title"
+        ]
+      }
+    },
+    {
+      "name": "TITLE_iLoadSettings_2338",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "240",
+        "matched_code": "240",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "240",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "iLoadSettings",
+          "size": "240",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/title_i_load_settings.c",
         "progress_categories": [
           "overlay_code",
           "overlays",
@@ -143744,11 +145200,16 @@
       }
     },
     {
-      "name": "overlay/TITLE/unrecovered_024EC_025E0",
+      "name": "TITLE_iLoadGame_24EC",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "244",
+        "matched_code": "244",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -143756,20 +145217,22 @@
         {
           "name": ".text",
           "size": "244",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "Unknown_TITLE_024EC",
+          "name": "iLoadGame",
           "size": "244",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/unrecovered/README.md",
+        "source_path": "src/recovered/title_i_load_game.c",
         "progress_categories": [
           "overlay_code",
           "overlays",
@@ -143819,9 +145282,50 @@
       }
     },
     {
-      "name": "overlay/TITLE/unrecovered_02618_027F0",
+      "name": "TITLE_iSaveGame_2618",
       "measures": {
-        "total_code": "472",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "204",
+        "matched_code": "204",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "204",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "iSaveGame",
+          "size": "204",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/title_i_save_game.c",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "overlay_title"
+        ]
+      }
+    },
+    {
+      "name": "overlay/TITLE/unrecovered_026E4_027F0",
+      "measures": {
+        "total_code": "268",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -143830,14 +145334,14 @@
       "sections": [
         {
           "name": ".text",
-          "size": "472",
+          "size": "268",
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "Unknown_TITLE_02618",
-          "size": "472",
+          "name": "Unknown_TITLE_026E4",
+          "size": "268",
           "metadata": {},
           "address": "0"
         }
@@ -147744,9 +149248,9 @@
       }
     },
     {
-      "name": "overlay/TITLE2/unrecovered_04DF0_052EC",
+      "name": "overlay/TITLE2/unrecovered_04DF0_04FDC",
       "measures": {
-        "total_code": "1276",
+        "total_code": "492",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -147755,14 +149259,89 @@
       "sections": [
         {
           "name": ".text",
-          "size": "1276",
+          "size": "492",
           "metadata": {}
         }
       ],
       "functions": [
         {
           "name": "Unknown_TITLE2_04DF0",
-          "size": "1276",
+          "size": "492",
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "overlay_title2"
+        ]
+      }
+    },
+    {
+      "name": "overlay/TITLE2/iTitleWrapItem",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "244",
+        "matched_code": "244",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "244",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "iTitleWrapItem",
+          "size": "244",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/title2_wrap_item.c",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "overlay_title2"
+        ]
+      }
+    },
+    {
+      "name": "overlay/TITLE2/unrecovered_050D0_052EC",
+      "measures": {
+        "total_code": "540",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "540",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "Unknown_TITLE2_050D0",
+          "size": "540",
           "metadata": {},
           "address": "0"
         }
@@ -148194,11 +149773,16 @@
       }
     },
     {
-      "name": "overlay/TITLE2/unrecovered_07590_076D0",
+      "name": "overlay/TITLE2/iTitleSetupYesNo",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "320",
+        "matched_code": "320",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -148206,20 +149790,22 @@
         {
           "name": ".text",
           "size": "320",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "Unknown_TITLE2_07590",
+          "name": "iTitleSetupYesNo",
           "size": "320",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/unrecovered/README.md",
+        "source_path": "src/recovered/title2_setup_yes_no.c",
         "progress_categories": [
           "overlay_code",
           "overlays",
@@ -151570,14 +153156,14 @@
       "id": "main_code",
       "name": "Main executable code",
       "measures": {
-        "fuzzy_match_percent": 52.02826,
-        "total_code": "847032",
-        "matched_code": "440696",
-        "matched_code_percent": 52.028255,
+        "fuzzy_match_percent": 52.272278,
+        "total_code": "846552",
+        "matched_code": "442512",
+        "matched_code_percent": 52.272278,
         "matched_data_percent": 100.0,
         "total_functions": 2365,
-        "matched_functions": 2049,
-        "matched_functions_percent": 86.63848,
+        "matched_functions": 2054,
+        "matched_functions_percent": 86.84989,
         "complete_data_percent": 100.0,
         "total_units": 2277
       }
@@ -151586,33 +153172,33 @@
       "id": "overlays",
       "name": "Supported overlays",
       "measures": {
-        "fuzzy_match_percent": 13.767438,
+        "fuzzy_match_percent": 16.485094,
         "total_code": "303644",
-        "matched_code": "41804",
-        "matched_code_percent": 13.767438,
+        "matched_code": "50056",
+        "matched_code_percent": 16.485096,
         "total_data": "23364",
         "matched_data": "23364",
         "matched_data_percent": 100.0,
-        "total_functions": 539,
-        "matched_functions": 352,
-        "matched_functions_percent": 65.30612,
-        "total_units": 577
+        "total_functions": 577,
+        "matched_functions": 385,
+        "matched_functions_percent": 66.724434,
+        "total_units": 615
       }
     },
     {
       "id": "overlay_code",
       "name": "Overlay code",
       "measures": {
-        "fuzzy_match_percent": 13.767438,
+        "fuzzy_match_percent": 16.485094,
         "total_code": "303644",
-        "matched_code": "41804",
-        "matched_code_percent": 13.767438,
+        "matched_code": "50056",
+        "matched_code_percent": 16.485096,
         "matched_data_percent": 100.0,
-        "total_functions": 539,
-        "matched_functions": 352,
-        "matched_functions_percent": 65.30612,
+        "total_functions": 577,
+        "matched_functions": 385,
+        "matched_functions_percent": 66.724434,
         "complete_data_percent": 100.0,
-        "total_units": 539
+        "total_units": 577
       }
     },
     {
@@ -151674,102 +153260,102 @@
       "id": "overlay_init",
       "name": "INIT.OVL",
       "measures": {
-        "fuzzy_match_percent": 14.5601,
+        "fuzzy_match_percent": 17.856258,
         "total_code": "64560",
-        "matched_code": "9400",
-        "matched_code_percent": 14.560099,
+        "matched_code": "11528",
+        "matched_code_percent": 17.856258,
         "total_data": "2072",
         "matched_data": "2072",
         "matched_data_percent": 100.0,
-        "total_functions": 111,
-        "matched_functions": 70,
-        "matched_functions_percent": 63.06306,
-        "total_units": 113
+        "total_functions": 122,
+        "matched_functions": 79,
+        "matched_functions_percent": 64.7541,
+        "total_units": 124
       }
     },
     {
       "id": "overlay_menu",
       "name": "MENU.OVL",
       "measures": {
-        "fuzzy_match_percent": 19.42479,
+        "fuzzy_match_percent": 25.827436,
         "total_code": "35048",
-        "matched_code": "6808",
-        "matched_code_percent": 19.42479,
+        "matched_code": "9052",
+        "matched_code_percent": 25.827438,
         "total_data": "2420",
         "matched_data": "2420",
         "matched_data_percent": 100.0,
-        "total_functions": 85,
-        "matched_functions": 62,
-        "matched_functions_percent": 72.94118,
-        "total_units": 88
+        "total_functions": 96,
+        "matched_functions": 70,
+        "matched_functions_percent": 72.91667,
+        "total_units": 99
       }
     },
     {
       "id": "overlay_menu2",
       "name": "MENU2.OVL",
       "measures": {
-        "fuzzy_match_percent": 29.598583,
+        "fuzzy_match_percent": 31.794569,
         "total_code": "33880",
-        "matched_code": "10028",
-        "matched_code_percent": 29.598581,
+        "matched_code": "10772",
+        "matched_code_percent": 31.794569,
         "total_data": "2296",
         "matched_data": "2296",
         "matched_data_percent": 100.0,
-        "total_functions": 98,
-        "matched_functions": 76,
-        "matched_functions_percent": 77.55102,
-        "total_units": 101
+        "total_functions": 99,
+        "matched_functions": 79,
+        "matched_functions_percent": 79.79797,
+        "total_units": 102
       }
     },
     {
       "id": "overlay_movie",
       "name": "MOVIE.OVL",
       "measures": {
-        "fuzzy_match_percent": 7.5,
+        "fuzzy_match_percent": 17.311321,
         "total_code": "16960",
-        "matched_code": "1272",
-        "matched_code_percent": 7.5000005,
+        "matched_code": "2936",
+        "matched_code_percent": 17.311321,
         "total_data": "4988",
         "matched_data": "4988",
         "matched_data_percent": 100.0,
-        "total_functions": 37,
-        "matched_functions": 26,
-        "matched_functions_percent": 70.27027,
-        "total_units": 40
+        "total_functions": 47,
+        "matched_functions": 33,
+        "matched_functions_percent": 70.21276,
+        "total_units": 50
       }
     },
     {
       "id": "overlay_title",
       "name": "TITLE.OVL",
       "measures": {
-        "fuzzy_match_percent": 27.2235,
+        "fuzzy_match_percent": 30.948473,
         "total_code": "24376",
-        "matched_code": "6636",
-        "matched_code_percent": 27.223497,
+        "matched_code": "7544",
+        "matched_code_percent": 30.948475,
         "total_data": "3524",
         "matched_data": "3524",
         "matched_data_percent": 100.0,
-        "total_functions": 80,
-        "matched_functions": 53,
-        "matched_functions_percent": 66.25,
-        "total_units": 83
+        "total_functions": 83,
+        "matched_functions": 57,
+        "matched_functions_percent": 68.6747,
+        "total_units": 86
       }
     },
     {
       "id": "overlay_title2",
       "name": "TITLE2.OVL",
       "measures": {
-        "fuzzy_match_percent": 15.317819,
+        "fuzzy_match_percent": 16.542202,
         "total_code": "46064",
-        "matched_code": "7056",
-        "matched_code_percent": 15.317819,
+        "matched_code": "7620",
+        "matched_code_percent": 16.542202,
         "total_data": "5344",
         "matched_data": "5344",
         "matched_data_percent": 100.0,
-        "total_functions": 88,
-        "matched_functions": 57,
-        "matched_functions_percent": 64.77273,
-        "total_units": 91
+        "total_functions": 90,
+        "matched_functions": 59,
+        "matched_functions_percent": 65.55556,
+        "total_units": 93
       }
     },
     {
@@ -152156,12 +153742,26 @@
       "measures": {
         "fuzzy_match_percent": 100.0,
         "matched_code_percent": 100.0,
-        "total_data": "93384",
+        "total_data": "93768",
         "matched_data": "93082",
-        "matched_data_percent": 99.676605,
+        "matched_data_percent": 99.26841,
         "matched_functions_percent": 100.0,
         "complete_code_percent": 100.0,
-        "total_units": 1409
+        "total_units": 1410
+      }
+    },
+    {
+      "id": "main_text_data",
+      "name": "Initialized data embedded in MAIN text",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "total_data": "384",
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "total_units": 1,
+        "matched_data": "0",
+        "matched_data_percent": 0.0
       }
     },
     {

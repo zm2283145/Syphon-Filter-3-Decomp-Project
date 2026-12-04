@@ -1,0 +1,56 @@
+# Syphon Filter 3 — GitHub Copilot handoff
+
+**December 4, 2026.** Matching stopped at the owner's request. This is the pickup for the USA retail PlayStation executable `SCUS_946.40` and its retail overlays.
+
+## Start from the published checkpoint
+
+Use [the SF3 repository](https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project) on `origin/main`. The publication containing **this file** includes round 8, based on source checkpoint `9aec5c3667e99c19f831c5a42a89b2dec8c4841f`. Its [committed retail report](../config/progress/SCUS_946.40_MAIN/report.json) is authoritative for that revision. GitHub Actions and the public dashboard can lag the Git push.
+
+```powershell
+git fetch origin
+git ls-remote origin refs/heads/main
+git log -1 origin/main -- docs/COPILOT_HANDOFF.md
+gh run list --repo zm2283145/Syphon-Filter-3-Decomp-Project --workflow bytematch.yml --branch main --limit 6
+```
+
+On the owner's PC, use `D:\Claude\SF3\agents\integrator` for integration. The original `D:\Claude\SF3` checkout has separate user edits to `config/shared_functions.json`, `include/sf3/recovered.h`, and `src/recovered/sprite_recenter_multi.c`. Preserve those edits. `AI-Continuation` and `AI-Handoff` are historical checkouts.
+
+## Round 8 contents
+
+| Scope | What landed |
+| --- | --- |
+| Main executable | 5 C functions, 1,816 bytes: `TextIsStringShowing`, `ServiceCallbacks`, `EGSGeometry_VectorAlignAlongPlane`, `iCollisionGobjGetFaceBelow`, `LevelTimerEndCallback` |
+| Retail overlays | 33 C placements, 8,252 bytes across INIT, MENU, MENU2, MOVIE, TITLE and TITLE2. The two overlay branches contributed 7 placements / 1,652 bytes and 26 placements / 6,600 bytes. All are included in round 8. |
+| Scope corrections | The 384-byte initialized `_nrm_dat` table is tracked as unmatched data. The 96-byte particle code reservation is filled at runtime. Both were removed from the static code denominator. Its following 16-byte epilogue remains code. |
+
+The [previous publication](https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project/commit/bf51e85ade5c87846e52f9096defb00b54d9c3d3) corrected 12 bytes previously credited as assembly. The generator now rejects function ranges overlapping excluded data. [ByteMatch setup](BYTEMATCH.md) covers the five distinct retail FOG modules, regional reports and artifact layout.
+
+## First work when the owner resumes matching
+
+**Integrate the remaining verified worker commits before starting discovery.** At handoff these three commits are on GitHub outside the round 8 source checkpoint. Check ancestry against current `origin/main` before merging.
+
+| Worker branch | Commit | Contents |
+| --- | --- | --- |
+| `claude/sf3-main-a` | [41e880d](https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project/commit/41e880d8b5cc2a660aabc85a1b0489ae7a6d91cb) | `StallFadeCallback`, `0x8002C1D4`, 88 verified retail C bytes |
+| `claude/sf3-main-b` | [61ac9b3](https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project/commit/61ac9b36ea0a7dbebea496ff2077e2ab51d1a52f) | `ssVarSetInfo`, `0x800B26D4`, 268 verified retail C bytes |
+| `claude/sf3-main-b` | [fd601fe](https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project/commit/fd601fe8dc14051e4c24cabb88bfca147d8db7b3) | Four 989snd globals identified from the SF2 map. Naming only, zero new bytes. Recheck the affected regional reports on integration. |
+
+The pending source total is **356 bytes**. Merge the worker branches into a fresh integration branch from published main. Check each new address and extent against existing C, SDK, assembly and exclusion ranges. Rebuild against retail, regenerate reports, then publish. ByteMatch runs on main pushes, pull requests and manual dispatch. A ready marker can outlive its Git merge while CI waits for a runner; use Git ancestry and the committed report before counting it.
+
+After integration, check SF1 and SF2 again. Recent comparison points were SF1 `89d3395` / `9889c30` and SF2 `9104bea9` / `580d4b8a`. SF1's 696-byte animation matrix restore already has an exact SF3 counterpart at `0x800A3600`. Confirm new leads using whole-function builds, boundaries and symbol references. Keep descriptive names marked as inferred. Prototype maps are reference material; the overlay matching scope is retail.
+
+## Local evidence and reproduction
+
+| Path under `D:\Claude\SF3` | Contents |
+| --- | --- |
+| `agents\README-AGENTS.md`; `agents\ORCHESTRATOR-HANDOFF.md` | Seat rules, compiler profiles, branching and publication workflow |
+| `agents\_wip\integrator\COPILOT-PICKUP.md` | Final publication receipt, CI status at shutdown and deferred commits |
+| `agents\_wip\main-a\HANDOFF-round22.txt`; `agents\_wip\main-b\NOTES.md` | Lower/upper MAIN notes, near misses and local draft locations |
+| `agents\_wip\ovl-a\HANDOFF-20261204.txt`; `agents\_wip\ovl-b\NOTES-WIP.md` | Overlay source, offsets and physical placements |
+| `agents\_wip\orchestrator\retail-overlay-port-leads-20261204.json` | Sibling sources, hashes, offsets and differing instructions. Several initial leads landed in round 8; the follow-up lists eight additional near matches. |
+| `agents\_wip\orchestrator\shared-gp-symbol-leads-20261204.json` | Map and matched-function evidence for 24 candidate globals. The heap group awaits review; four sound aliases are in the pending worker commit. |
+| `agents\_ready\READY-LOG.txt`; `agents\_landed\PUSHED-LOG.txt` | Worker queue and confirmed publication history |
+
+The US retail executable is `D:\Claude\SF3\analysis\retail\extracted\SCUS_946.40`, SHA-256 `b4b32cc92e6b8634762893b637bc9a471442edbeb7569afcfb18eafbe82b9460`. Reference maps are `D:\Claude\SF2\analysis\disc4\extracted\SYPHON.MAP` and `D:\Claude\SF1\analysis\prototype-1998-11-11\extracted\SIPHON.MAP`. Keep retail binaries, SDK libraries, disc images and build products local.
+
+In the prepared integrator checkout, `local\gate2.ps1` runs the local retail publication checks; `local\regional.ps1` handles the regional reports. A fresh checkout has the [workflow](../.github/workflows/bytematch.yml) and [reproduction instructions](BYTEMATCH.md). GitHub Copilot can inspect committed source, worker branches and CI remotely. Regenerating retail evidence requires the local inputs.
