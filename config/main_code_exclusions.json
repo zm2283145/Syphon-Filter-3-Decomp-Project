@@ -42,6 +42,23 @@
       "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
       "content": "gSortInfo[0], a pointer slot assigned by EGSDisplayMalloc.",
       "evidence": "EGSDisplayMalloc stores an allocation pointer here at 0x80015BD8. Six retail lw instructions read this pointer (0x8001B2E0 through 0x8001B63C). The preceding routine ends with jr ra at 0x8001CD94 and its delay slot at 0x8001CD98. SF2 prototype maps place gSortInfo at the same relative offset, 608 bytes after the stream routine. SortDamage starts at 0x8001CDA0."
+    },
+    {
+      "start": "0x800C1184",
+      "end": "0x800C1304",
+      "size": 384,
+      "sha256": "98417c6f4c8ee55f2586ead71b0c67586f64ba0b3018fd8ee69e5861ac8c07ca",
+      "content": "Halfword lookup table for vector normalization, named _nrm_dat in the SF2 prototype.",
+      "evidence": "LOSVectorNormal indexes the table with lh at 0x800C0000 + 4484. The 384-byte retail fingerprint equals the table at 0x800BC288 in the SF2 January prototype. EdgeGobjGetUpdatedJumpUpGrabEdge ends at the table start and EGSLensFlareAddLightSourceToCamera begins at its end.",
+      "data_symbol": "_nrm_dat"
+    },
+    {
+      "start": "0x800784F4",
+      "end": "0x80078554",
+      "size": 96,
+      "sha256": "2ea9ab9198d1638007400cd2c3bef1cc745b864b76011a0e1bc52180ac6452d4",
+      "content": "Runtime code storage for ParticleTransformWorldToScreen. All 24 words are zero on disc.",
+      "evidence": "ParticleUpdateGlass copies 24 instruction words from EGSDisplayTransformWorldToScreen into this slot using EGSMiscMemcpy. Its jump to 0x80078554 enters a static 16-byte epilogue beyond the slot."
     }
   ]
 }

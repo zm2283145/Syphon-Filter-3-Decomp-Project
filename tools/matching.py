@@ -430,7 +430,7 @@ def generate(config, target):
                    check=True)
     print(f"Staged {result['matched_bytes']} / {result['code_bytes']} code bytes"
           f" across {result['matched_functions']} exact function placements;"
-          f" {result['overlay_data_bytes']} target-only overlay data bytes;"
+          f" {result['overlay_data_bytes']} scoped overlay data bytes;"
           f" {result['data_matched_bytes']} / {result['data_bytes']} main data + level script bytes")
 
 

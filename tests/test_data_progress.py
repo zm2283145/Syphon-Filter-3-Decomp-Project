@@ -31,14 +31,23 @@ class DataProgressTests(unittest.TestCase):
         self.assertEqual([(a, b) for a, b, _ in rows], [
             (0x800112FC, 0x8001132C),
             (0x8001CD9C, 0x8001CDA0),
+            (0x800784F4, 0x80078554),
             (0x8009BDEC, 0x8009BDF0),
             (0x8009BF68, 0x8009BF70),
+            (0x800C1184, 0x800C1304),
             (0x800C6168, 0x800F2980),
         ])
         self.assertEqual(data_progress.main_code_total(0x80010000, 0x8010B510),
-                         1029392 - 182296 - 48 - 16)
+                         1029392 - 182296 - 48 - 16 - 96 - 384)
         self.assertEqual(data_progress.main_code_categories(start),
                          ["main_code", "sdk_library"])
+
+    def test_initialized_table_and_runtime_code_slot_have_distinct_data_scope(self):
+        units = data_progress.extra_data_units()
+        embedded = [u for u in units if "main_text_data" in u["categories"]]
+        self.assertEqual([(u["address"], u["size"], u["symbol"], u["recovered"])
+                          for u in embedded], [(0x800C1184, 384, "_nrm_dat", False)])
+        self.assertFalse(any(u.get("address") == 0x800784F4 for u in units))
 
     def test_partial_main_code_exclusions_reject_recovered_rows(self):
         config = {"code_start": "0x8009BDF0", "code_end_exclusive": "0x8009BF68",

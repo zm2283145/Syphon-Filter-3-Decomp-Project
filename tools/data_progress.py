@@ -171,14 +171,26 @@ def main_code_categories(address):
     return categories
 
 
+def embedded_data_units():
+    """Target-only initialized tables in otherwise executable sections."""
+    scope = json.loads(MAIN_CODE_EXCLUSIONS.read_text(encoding="utf-8"))
+    return [{"name": f"main_data/text/{row['data_symbol']}",
+             "symbol": row["data_symbol"], "kind": "data", "recovered": False,
+             "address": int(row["start"], 16), "size": row["size"],
+             "source_path": "src/unrecovered/README.md",
+             "categories": ["main_data", "main_text_data"]}
+            for row in scope["ranges"] if "data_symbol" in row]
+
+
 def extra_data_units():
     """Main executable data units followed by level script units."""
     import level_scripts
-    return main_data_units() + level_scripts.script_units()
+    return main_data_units() + embedded_data_units() + level_scripts.script_units()
 
 
 def category_definitions():
     return [{"id": "main_data", "name": "Main executable data"},
+            {"id": "main_text_data", "name": "Initialized data embedded in MAIN text"},
             {"id": "main_rdata", "name": "Main read-only data (.rdata)"},
             {"id": "main_idata", "name": "Main initialized data (.data)"},
             {"id": "main_sdata", "name": "Main small data (.sdata)"},

@@ -172,6 +172,13 @@ on disc and receive their values at runtime. The exclusion manifest records
 their load/store evidence and retail hashes. Like the `_patch1Array` work
 buffer, these slots receive neither code nor initialized-data credit.
 
+The normalized-vector lookup table `_nrm_dat` occupies 384 retail bytes at
+`0x800C1184`. Its halfwords are initialized on disc, and `main_text_data`
+tracks them as target-only data. The 96-byte ParticleTransformWorldToScreen
+slot at `0x800784F4` starts empty and receives code at runtime from
+EGSDisplayTransformWorldToScreen. Its exclusion ends at `0x80078554`, where
+the static return epilogue begins.
+
 Effect on the percentages (user decision 2026-12-03): the `main_code`
 denominator falls from 1,029,392 to 847,096 bytes and the overall code
 denominator by the same 182,296 bytes; matched byte counts are unchanged, so
