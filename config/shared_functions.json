@@ -52,6 +52,127 @@
   },
   "functions": [
     {
+      "name": "iPickupHandleMatchedWeaponID",
+      "source_path": "src/recovered/pickup_handle_matched_weapon_id.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800AE8F0",
+      "size": 240,
+      "target_sha256": "7333ba5a00aad0d0a2a7c05f780ec936feb3aaf24923710819d55781d7afbac6",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gGobjArray": "0x80121C00",
+        "gWeaponInfo": "0x80132B70"
+      },
+      "source_provenance": "Reconstructed from SF3 retail. The SF2 SYPHON.MAP identifies the 240-byte iPickupHandleMatchedWeaponID at prototype address 0x800AA034. An empty register barrier preserves the original ID, raw flags and shifted weapon ID at the six-bit lookup. The whole function matches SF3 retail."
+    },
+    {
+      "name": "iShadowBuildSlot",
+      "source_path": "src/recovered/shadow_build_slot.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B1A64",
+      "size": 332,
+      "target_sha256": "bfd4025bca4edf2c2390576dacc52838a66c9c7fb07e631f9b8cb4f6f3da9e37",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iShadowCalculateVertices": "0x800B129C",
+        "iShadowGetColor": "0x800B0ECC",
+        "EGSDisplaySetupTransformLocalToScreen": "0x800139E4",
+        "EGSDisplayTransformWorldToScreen": "0x800107B4",
+        "iShadowBuildAndAddPolys": "0x800B1114"
+      },
+      "source_provenance": "Reconstructed from SF3 retail. iShadowBuildSlot is a guessed name shared by the SF2 and SF3 iShadowAddIfSlotAvailable callers. The SF2 retail candidate at 0x800AEEF8 has the same size and shadow transform calls. An empty register barrier preserves the order of the final call arguments. All 332 bytes match SF3 retail."
+    },
+    {
+      "name": "HotboxIDMatchToObjectID",
+      "source_path": "src/recovered/hotbox_id_match_to_object_id.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A7E68",
+      "size": 592,
+      "target_sha256": "0239c2958c8ef76dddcf6d850a4efb25f090818982ee107a6d4bc1e7dab4e7f3",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gLevData": "0x80122430",
+        "gMultiPlayerFlag": "0x80122374",
+        "gPlayerCameraF8": "0x8012D894",
+        "gTerrSector": "0x801223D0",
+        "gTerrSectorCount": "0x801223B0",
+        "EGSDisplayGetSectorRotBoxList": "0x80016F18",
+        "TerrainSectorIsCached": "0x800A4764"
+      },
+      "source_provenance": "Reconstructed from SF3 retail. SF2 SYPHON.MAP routine order and the shared camera-sector/rotated-box search identify HotboxIDMatchToObjectID. The register barrier in hotboxSectorData preserves v1 for the sector-record pointer. All 592 retail bytes match."
+    },
+    {
+      "name": "ssBlockExecute",
+      "source_path": "src/recovered/script_block_execute.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B6330",
+      "size": 1060,
+      "target_sha256": "63268b8c465e5f9a591c7baea7bc8161851bb4a5003c48919adf9146a8680fba",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "ssLevelScript": "0x80122764",
+        "ssCurrentScript": "0x8012277C",
+        "ssThis": "0x80122770",
+        "ssExecuteTime": "0x80122054",
+        "ssCmdArray": "0x80117F50",
+        "gLevelGameObjCount": "0x801222B4",
+        "gGobjArray": "0x80121C00",
+        "InterfaceMessage": "0x80063870",
+        "SubtitleRequest": "0x800B5FF0",
+        "ssEvaluateIf": "0x800B5CF8",
+        "ssDo": "0x800B5634",
+        "iScriptEvent": "0x800B6894",
+        "npcGetActive": "0x8007A2AC",
+        "NPCGetGeneratorIndex": "0x80082750"
+      },
+      "source_provenance": "Reconstructed from SF3 retail. SF2 SYPHON.MAP places ssBlockExecute at 0x800ADD74 between SubtitleXAStart and evgobjCheck. Retail uses the low half of the word-sized ssThis global for command dispatch. Whole 1,060-byte function matches retail."
+    },
+    {
+      "name": "CollisionGobjSetFaceDepthInfo",
+      "source_path": "src/recovered/collision_gobj_set_face_depth_info.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800922D0",
+      "size": 112,
+      "target_sha256": "cc4b660419d3aa5271097cb209e31e949b9d8bdcb21285ee345105a2765e930a",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [
+        "-fno-cse-follow-jumps"
+      ],
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMiscMemcpy": "0x80010750",
+        "iCollisionGobjFaceScreenDepth": "0x800921C0"
+      },
+      "source_provenance": "SF3 retail reconstruction. Function name is a guess based on the face copy, screen-depth calculation and callers. An empty register barrier preserves the incoming face pointer through the two loads. The complete 112-byte body matches retail."
+    },
+    {
+      "name": "ssEvaluateIf",
+      "source_path": "src/recovered/script_evaluate_if.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B5CF8",
+      "size": 612,
+      "target_sha256": "f0d33ed7dc03d93029a50edab6631a023001e36a14d806fb0b0d8a2243f83ad9",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "ssLevelScript": "0x80122764",
+        "ssCurrentScript": "0x8012277C",
+        "ssCondArray": "0x80117DD0"
+      },
+      "source_provenance": "Reconstructed from SF3 retail. The SF2 SYPHON.MAP name follows the script routine order (prototype entry 0x800AD870). The conditional handler table layout comes from retail accesses. Rebuild matches all 612 bytes."
+    },
+    {
       "name": "iFriendlyGetFuzzyDistancePoint2Point",
       "source_path": "src/recovered/friendly_get_fuzzy_distance_point2point.c",
       "source_project": "sf3_reconstruction",
@@ -4167,29 +4288,34 @@
       "size": 1532,
       "source_path": "src/asm/los_rot_box_v.s",
       "linker_symbols": {
-        "gLOSFace": "0x8009BDF0"
+        "SfLosTestBoxFace": "0x8009BDF0",
+        "gLOSFace": "0x8009BDEC",
+        "gTestHit": "0x8009BF68",
+        "gTestRay": "0x8009BF6C"
       },
       "target_sha256": "d518635990063e798a07fcab641803f0ddad99dfd09a4cdcf81b4325a3d4c556",
       "source_project": "sf3",
       "hand_written_assembly": true,
       "hand_written_evidence": "trapping add/addi/sub/neg x14; s0 saved at 68(sp) above the others; arguments parked in the scratchpad and in .text words; GTE RTPT/RTPS [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg; agents/_wip/main-a/asm/EVIDENCE.md]",
-      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-b); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP (same position after gLOSFace, same 1532-byte size as SF2 0x80094980). Machine-converted from the retail disassembly (main-a dis2s.py) with a descriptive header; per-instruction commentary pending.",
+      "source_provenance": "Hand-written SF3 retail assembly. SF2 SYPHON.MAP identifies LOSRotBoxV at 0x80094980. The SF3 routine sets the gLOSFace selector twelve times (0x8009C2FC through 0x8009C50C) before its calls to SfLosTestBoxFace.",
       "commentary_pending": true
     },
     {
-      "name": "gLOSFace",
+      "name": "SfLosTestBoxFace",
       "address": "0x8009BDF0",
-      "size": 384,
-      "source_path": "src/asm/los_face.s",
+      "size": 376,
+      "source_path": "src/asm/los_test_box_face.s",
       "linker_symbols": {
         "LosTransformFaceToWorld": "0x8009C904",
-        "LOSGeometry_GetIntersectLine2AnimFacePlane": "0x8009CFC8"
+        "LOSGeometry_GetIntersectLine2AnimFacePlane": "0x8009CFC8",
+        "gTestHit": "0x8009BF68",
+        "gTestRay": "0x8009BF6C"
       },
-      "target_sha256": "d653ed07e52714e82452a11771e28ccc4990fc6d4575ceaf5d802d9210c90d89",
+      "target_sha256": "04b8efad422826721f3f63c01e84e14e5e58ded8b8c4bcdbc555921ef5ae80ef",
       "source_project": "sf3",
       "hand_written_assembly": true,
       "hand_written_evidence": "28-byte frame (not 8-aligned); trapping sub/add x3; cop2 register shuffles; caller state read from s1 and the scratchpad [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg; agents/_wip/main-a/asm/EVIDENCE.md]",
-      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-b); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP (the MAP symbol gLOSFace at the same position before gTestHit/gTestRay/LOSRotBoxV). Machine-converted from the retail disassembly (main-a dis2s.py) with a descriptive header; per-instruction commentary pending.",
+      "source_provenance": "Hand-written SF3 retail assembly. The descriptive name follows the corresponding SF1 helper. SF2 SYPHON.MAP labels the writable words gLOSFace (0x800947FC), gTestHit (0x80094978) and gTestRay (0x8009497C). In SF3 the entry is 0x8009BDF0 and the return delay slot is 0x8009BF64. LOSRotBoxV writes the following hit and ray slots at 0x8009BF9C and 0x8009BFA4.",
       "commentary_pending": true
     },
     {
