@@ -50396,7 +50396,8 @@
       "size": 2184,
       "source_path": "src/asm/egs_display_sort_hmd.s",
       "linker_symbols": {
-        "EGSDisplaySetupGTE_SP": "0x8001AE50"
+        "EGSDisplaySetupGTE_SP": "0x8001AE50",
+        "gSortInfo": "0x8001CD9C"
       },
       "target_sha256": "38f2d40ae9cbf62880e138f362441fd941c05d33838a456adbd72fa62c1bd0ee",
       "source_project": "sf3",
@@ -50468,16 +50469,16 @@
     {
       "name": "iEGSDisplayAnimateFromStream",
       "address": "0x8001CB3C",
-      "size": 612,
+      "size": 608,
       "source_path": "src/asm/i_egs_display_animate_from_stream.s",
       "linker_symbols": {
         "EGSRotMatYXZ": "0x8001C8AC"
       },
-      "target_sha256": "7d39222f261acb11e4f27e0c8feb6b35588eab1feaf9afe84a5683e3810555e0",
+      "target_sha256": "90d10e2f553921715999d42cf525d5a6eeb5338dfa983b35a08f159a8ecb47a7",
       "source_project": "sf3",
       "hand_written_assembly": true,
       "hand_written_evidence": "trapping add/addi/sub/neg x20 at 0x8001CB3C,0x8001CB6C,0x8001CBA4...; addi on sp (trapping frame adjust) x2 at 0x8001CB3C,0x8001CD98; addi sp,sp,-44 / addi sp,sp,44 frame (0x8001CB3C, 0x8001CD98) and 19 trapping adds: cannot be gcc output. [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic, bgez-zero branches or addi on sp; agents/_wip/main-a/asm/EVIDENCE.md]",
-      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP. Machine-converted from the retail disassembly (dis2s.py) with labels/names; per-instruction commentary pending.",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP. Machine-converted from the retail disassembly (dis2s.py) with labels/names; per-instruction commentary pending. Ends after the stack restore in the return delay slot. The following word at 0x8001CD9C stores gSortInfo.",
       "commentary_pending": true
     },
     {
