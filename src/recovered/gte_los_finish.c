@@ -1,6 +1,6 @@
 #include "sf3/recovered.h"
 
-/* GTELOSFinish: name is a GUESS by position and role (SF2's GTELOSFinish at the same place is 672 bytes; SF3 split the face setup into iLOSSetupAnimFace). Intersects the LOS line with every candidate window face, records hits in losHitArray (max 20) and finishes with LOSProcessHits. Global names losWindowCount/losHitCount/losHitArray follow the SF2 MAP; losWindowList, losAnimFace, losGobjFace, losLine are guesses. */
+/* GTELOSFinish: name is a GUESS by position and role (SF2's GTELOSFinish at the same place is 672 bytes; SF3 split the face setup into iLOSSetupAnimFace). Intersects the LOS line with every candidate window face, records hits in losHitArray (max 20) and finishes with LOSVerifyHits. Global names losWindowCount/losHitCount/losHitArray follow the SF2 MAP; losWindowList, losAnimFace, losGobjFace, losLine are guesses. */
 
 typedef struct SfLosWindow {
     uint8_t *poly_00;
@@ -37,7 +37,7 @@ void GTELOSFinish(uint8_t *los)
     extern void iLOSSetupAnimFace(SfLosWindow *window, SfLosFaceBuf *face);
     extern void TransformGobjFaceToWorld(SfLosFaceBuf *src, void *matrix, SfLosFaceBuf *dst);
     extern int32_t LOSGeometry_GetIntersectLine2AnimFacePlane(uint8_t *line, SfLosFaceBuf *face, int32_t *point, int32_t *normal);
-    extern void LOSProcessHits(uint8_t *los);
+    extern void LOSVerifyHits(uint8_t *los);
     SfLosWindow *window;
     SfLosFaceBuf *face;
     SfLosHitRec *hit;
@@ -69,5 +69,5 @@ void GTELOSFinish(uint8_t *los)
                 losHitCount++;
         }
     }
-    LOSProcessHits(los);
+    LOSVerifyHits(los);
 }

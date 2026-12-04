@@ -1,6 +1,6 @@
 #include "sf3/recovered.h"
 
-/* LOSVerifyHits: name from the SF2 prototype SYPHON.MAP by position (after LOSSortHits, called from LOSProcessHits); the SF3 body differs from SF2's (material penetration test added). Walks the sorted LOS hits, marks blocking/penetrable hits and collects up to 7 type-2 hits within losMaxDistance+20. Global names losTestHit/losBlocker/losSortedCount/losHitsSorted follow the SF2 MAP by layout; losSourceGobj (the LOS source gobj, los->0xA0), losSourceWeapon (weapon index of the source), losMaterialLimit, losMaterialStrength, losResultCount, losResultHits, losResultGobjs are GUESSES. Material compare through int locals keeps the signed slt. */
+/* iLOSVerifyHits: name is a GUESS - SF3 split the back half of SYPHON.MAP LOSVerifyHits (SF2 0x8009AC94, 492 bytes) into this helper, called from LOSVerifyHits; the SF3 body adds a material penetration test. Walks the sorted LOS hits, marks blocking/penetrable hits and collects up to 7 type-2 hits within losMaxDistance+20. Global names losTestHit/losBlocker/losSortedCount/losHitsSorted follow the SF2 MAP by layout; losSourceGobj (the LOS source gobj, los->0xA0), losSourceWeapon (weapon index of the source), losMaterialLimit, losMaterialStrength, losResultCount, losResultHits, losResultGobjs are GUESSES. Material compare through int locals keeps the signed slt. */
 
 typedef struct SfLosVHit {
     uint32_t flags;
@@ -25,7 +25,7 @@ extern SfLosVHit *losResultHits[];
 extern SfAddress losResultGobjs[];
 
 
-void LOSVerifyHits(void)
+void iLOSVerifyHits(void)
 {
 
     uint32_t i;

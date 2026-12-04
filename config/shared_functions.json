@@ -52,6 +52,24 @@
   },
   "functions": [
     {
+      "name": "iHotboxAddToQueue",
+      "source_path": "src/recovered/hotbox_add_to_queue.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A80B8",
+      "size": 128,
+      "target_sha256": "ad5e57d457fabc3cb9e98fddedd7e7b4b75b31f7bd9eca61a4185f0093c6d027",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gHotboxQueueCount": "0x80121F84",
+        "gHotboxQueue": "0x8013ABA8"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iHotboxAddToQueue: name is a GUESS (SF3-only routine between HotboxIDMatchToObjectID and iHotboxFlushQueue; the SF2 prototype has no hotbox queue). Adds a hotbox event (hotbox, gobj id, gobj word 17, param) to gHotboxQueue unless the gobj id is already queued; the count saturates at 30 (the last slot is overwritten). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "EGSFrameSetRotationMatrix",
       "address": "0x80025198",
       "size": 792,
@@ -914,12 +932,12 @@
       "assembler_flags": [
         "--dont-force-G0",
         "--expand-div",
-        "--absolute-externs=gGobjArray,mExciteFrozen,mExciteLevelModTable"
+        "--absolute-externs=gGobjArray,gMultiPlayerFlag,mExciteLevelModTable"
       ],
       "linker_symbols": {
         "_gp": "0x80121938",
         "gGobjArray": "0x80121C00",
-        "mExciteFrozen": "0x80122374",
+        "gMultiPlayerFlag": "0x80122374",
         "mExciteLevelModTable": "0x80117D9C",
         "mExciteConstant": "0x80121EE0",
         "mExciteShootFlag": "0x80121EDB",
@@ -927,7 +945,7 @@
         "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027D88",
         "SysUpdateMusicExciteLevel": "0x80090CAC"
       },
-      "source_provenance": "Decompiled for SF3 from retail bytes (SF2 SoundProcessThreat 0x80089C38 792 is unmatched; SF3 adds the mExciteFrozen early-out). SoundProcessThreat: SYPHON.MAP name by position (SF2 order SysUpdateMusicExciteLevel, SoundProcessThreat, iSndExciteShootCB; same callees npcGetActive, EGSGeometry_GetFuzzyDistancePoint2Point, SysUpdateMusicExciteLevel and table mExciteLevelModTable). Computes the music excite level from the active NPCs: the highest threat class picks a base from mExciteLevelModTable[5..9], each of up to five near NPCs (nearest first) adds weight[i] * max(0, ((3200 - distance) >> 5) / div) / div, plus mExciteConstant and the shoot bonus; clamped to 1..100. mExciteFrozen (0x80122374) is a guessed name; the threat variable is reused for the base level as in retail register allocation. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+      "source_provenance": "Decompiled for SF3 from retail bytes (SF2 SoundProcessThreat 0x80089C38 792 is unmatched; SF3 adds the gMultiPlayerFlag early-out). SoundProcessThreat: SYPHON.MAP name by position (SF2 order SysUpdateMusicExciteLevel, SoundProcessThreat, iSndExciteShootCB; same callees npcGetActive, EGSGeometry_GetFuzzyDistancePoint2Point, SysUpdateMusicExciteLevel and table mExciteLevelModTable). Computes the music excite level from the active NPCs: the highest threat class picks a base from mExciteLevelModTable[5..9], each of up to five near NPCs (nearest first) adds weight[i] * max(0, ((3200 - distance) >> 5) / div) / div, plus mExciteConstant and the shoot bonus; clamped to 1..100. gMultiPlayerFlag (0x80122374) is a guessed name; the threat variable is reused for the base level as in retail register allocation. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
       "name": "NPCInitSlot",
@@ -3443,7 +3461,7 @@
       "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). HMDLOSLoop: name from the SF2 prototype SYPHON.MAP (same position and size, 516 bytes). Tests the LOS line against every HMD box of a game object (InitBxv2/LOSSetupGTE/LOSRotBoxV); for the top box of the player/NPC it uses the weapon hit box from gWeaponInfo. Returns a bit mask of hit boxes and stores the hit point/normal in losBlocker. losAnimFace/losLine/losBlocker names as in the other LOS files; SfLosBox layout is a guess. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
-      "name": "LOSVerifyHits",
+      "name": "iLOSVerifyHits",
       "source_path": "src/recovered/los_verify_hits.c",
       "source_project": "sf3_reconstruction",
       "address": "0x8009D47C",
@@ -3466,7 +3484,7 @@
         "losResultGobjs": "0x80139C44",
         "gGobjArray": "0x80121C00"
       },
-      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). LOSVerifyHits: name from the SF2 prototype SYPHON.MAP by position (after LOSSortHits, called from LOSProcessHits); the SF3 body differs from SF2's (material penetration test added). Walks the sorted LOS hits, marks blocking/penetrable hits and collects up to 7 type-2 hits within losMaxDistance+20. Global names losTestHit/losBlocker/losSortedCount/losHitsSorted follow the SF2 MAP by layout; losSourceGobj (the LOS source gobj, los->0xA0), losSourceWeapon (weapon index of the source), losMaterialLimit, losMaterialStrength, losResultCount, losResultHits, losResultGobjs are GUESSES. Material compare through int locals keeps the signed slt. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iLOSVerifyHits: name is a GUESS - SF3 split the back half of SYPHON.MAP LOSVerifyHits (SF2 0x8009AC94, 492 bytes) into this helper, called from LOSVerifyHits; the SF3 body adds a material penetration test. Walks the sorted LOS hits, marks blocking/penetrable hits and collects up to 7 type-2 hits within losMaxDistance+20. Global names losTestHit/losBlocker/losSortedCount/losHitsSorted follow the SF2 MAP by layout; losSourceGobj (the LOS source gobj, los->0xA0), losSourceWeapon (weapon index of the source), losMaterialLimit, losMaterialStrength, losResultCount, losResultHits, losResultGobjs are GUESSES. Material compare through int locals keeps the signed slt. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
       "name": "TransformGobjFaceToWorld",
@@ -3517,9 +3535,9 @@
         "iLOSSetupAnimFace": "0x8009B56C",
         "TransformGobjFaceToWorld": "0x8009B4A0",
         "LOSGeometry_GetIntersectLine2AnimFacePlane": "0x8009CFC8",
-        "LOSProcessHits": "0x8009D69C"
+        "LOSVerifyHits": "0x8009D69C"
       },
-      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). GTELOSFinish: name is a GUESS by position and role (SF2's GTELOSFinish at the same place is 672 bytes; SF3 split the face setup into iLOSSetupAnimFace). Intersects the LOS line with every candidate window face, records hits in losHitArray (max 20) and finishes with LOSProcessHits. Global names losWindowCount/losHitCount/losHitArray follow the SF2 MAP; losWindowList, losAnimFace, losGobjFace, losLine are guesses. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). GTELOSFinish: name is a GUESS by position and role (SF2's GTELOSFinish at the same place is 672 bytes; SF3 split the face setup into iLOSSetupAnimFace). Intersects the LOS line with every candidate window face, records hits in losHitArray (max 20) and finishes with LOSVerifyHits. Global names losWindowCount/losHitCount/losHitArray follow the SF2 MAP; losWindowList, losAnimFace, losGobjFace, losLine are guesses. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
       "name": "LOSRotBoxV",
@@ -3790,7 +3808,7 @@
       "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). StringInteractObjectsRemaining: SYPHON.MAP name (SF2 counterpart by position, size 264 and references sprintf, mStringSubObjectiveInfo, TextIsStringShowing, TextRemoveString, InterfaceMessage). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
-      "name": "LOSProcessHits",
+      "name": "LOSVerifyHits",
       "source_path": "src/recovered/los_process_hits.c",
       "source_project": "sf3_reconstruction",
       "address": "0x8009D69C",
@@ -3804,9 +3822,9 @@
         "losMaxDistance": "0x801226BC",
         "losHitsSorted": "0x80139380",
         "LOSSortHits": "0x8009D244",
-        "LOSVerifyHits": "0x8009D47C"
+        "iLOSVerifyHits": "0x8009D47C"
       },
-      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). LOSProcessHits: name is a GUESS (SF3-only routine between LOSVerifyHits and AnimFaceCalculateUnitNormal; no SF2 counterpart). Callees 0x8009D244 LOSSortHits and 0x8009D47C LOSVerifyHits are guessed by SF2 map order; globals losHitCount 0x8012268C and losMaxDistance 0x801226BC are guessed names. Copies the nearest sorted hit into the LOS request. The block-scope alias of losHitsSorted keeps gcc from reusing the pointer loaded for the test, as retail reloads it. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). LOSVerifyHits: SYPHON.MAP name by position and role (SF2 LOSVerifyHits 0x8009AC94 = this front half + iLOSVerifyHits; called from GTELOSFinish, followed by AnimFaceCalculateUnitNormal). Callee 0x8009D244 LOSSortHits by SF2 map order, 0x8009D47C iLOSVerifyHits is a guessed name; globals losHitCount 0x8012268C and losMaxDistance 0x801226BC are guessed names. Copies the nearest sorted hit into the LOS request. The block-scope alias of losHitsSorted keeps gcc from reusing the pointer loaded for the test, as retail reloads it. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
       "name": "iSoundPlayPeriodicSongCB",
