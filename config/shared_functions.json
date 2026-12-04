@@ -29231,6 +29231,32 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_particle_update_grenade_launcher.c (SF2 main-a agent source), adapted: SF3 adds a gSysInfo level-11 check before switching the point light on; name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "ParticleFireWaveDeath",
+      "address": "0x80073D08",
+      "size": 624,
+      "source_path": "src/recovered/particle_fire_wave_death.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "camera": "0x801224C0",
+        "particleFireWaveFlag": "0x80122534",
+        "particleFloorY": "0x80122520",
+        "ParticleInitEmitterPoint": "0x8006F6BC",
+        "ParticleInitDirection": "0x8006FAA0",
+        "ParticleInitLifeColorNoInfrared": "0x8006F944",
+        "particleInitFlag": "0x80122528",
+        "ParticleInitEffectTexture": "0x80072360",
+        "EGSDisplaySetFlashTime": "0x80016E50",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "7c6f677f7c068d0ea84ba70c0df4b3cd9e764be53caead834a883a6240b6a4e1",
+      "sf2_prototype_address": "0x8006E7D4",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name and global names (camera, particleFireWaveFlag, particleFloorY, particleInitFlag) from SF2 disc4 SYPHON.MAP by prototype walk (same size)."
+    },
+    {
       "name": "ParticleHitWall",
       "address": "0x80073F78",
       "size": 228,
