@@ -52,6 +52,118 @@
   },
   "functions": [
     {
+      "name": "SysStopXA",
+      "source_path": "src/recovered/sys_stop_xa.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800907A4",
+      "size": 240,
+      "target_sha256": "dd67a877c1bb5eb20e007967ef7c63a48cad4e3e5dbd8c06fd29eb4132f76e26",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "mSndCallbackInfo": "0x801388A0",
+        "SysPostMessage": "0x8002B608",
+        "snd_StopXA": "0x800FBD80",
+        "SysFlushXA": "0x8008F508"
+      },
+      "source_provenance": "Ported from the SF2 matched source (claude/sf2-main-b). SysStopXA: SYPHON.MAP name (SF2 counterpart, same size; xs.py masked match 1.00). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iShadowAddIfSlotAvailable",
+      "source_path": "src/recovered/shadow_add_if_slot_available.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B1E80",
+      "size": 276,
+      "target_sha256": "d9a3207c2159a39fd95bb155a702ef35fbb8e2b21f3cfa6501cea63fabb41d93",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "mShadowPool": "0x8014030C",
+        "mShadowRequestList": "0x8012272C",
+        "EGSDisplaySetupTransformWorldToScreen": "0x80013AF0",
+        "iShadowAdd": "0x800B1DD0",
+        "iShadowBuildSlot": "0x800B1A64"
+      },
+      "source_provenance": "Ported from the SF2 matched source (claude/sf2-main-b). iShadowAddIfSlotAvailable: SYPHON.MAP name by position (SF2 counterpart, same 276 bytes); callee 0x800B1A64 authored name iShadowBuildSlot. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "snd_ProcessEventList",
+      "source_path": "src/recovered/snd_process_event_list.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80107B84",
+      "size": 216,
+      "target_sha256": "9eb94311f875eff3468c2920c61eded0605a97256f395a0755677ccca6fecae6",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gEventListHead": "0x801221C4",
+        "gLockoutEventProcessing": "0x801221C8",
+        "gSEventsPaused": "0x801221CC",
+        "snd_RemoveEvent": "0x80107C5C"
+      },
+      "source_provenance": "Ported from the SF2 matched source (claude/sf2-main-b). snd_ProcessEventList: SYPHON.MAP name (989snd, SF2 counterpart, same 216 bytes). Compiler gcc-2.8.1-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iEdgeGobjExtractEdgesFromNearFaces",
+      "source_path": "src/recovered/edge_gobj_extract_edges_from_near_faces.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800C03FC",
+      "size": 1144,
+      "target_sha256": "92f5131e65694d633067861f8118297e9a82391ae96eaadd8a49e508d802427f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--absolute-externs=gGobjArray"
+      ],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "EGSFrameTransformPoint": "0x80025DC4"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (SF2 prototype iEdgeGobjExtractEdgesFromNearFaces 0x800B7990 1144, same size; unmatched in SF2). iEdgeGobjExtractEdgesFromNearFaces: SYPHON.MAP name by position (SF2 order EdgeGobjUpdateBeforeCollision, iEdgeGobjExtractEdgesFromNearFaces, iFriendlyGobjEdgeProcess; same size; callees GTEMath_VectorNormal, EGSFrameTransformPoint, global gGobjArray). Walks the gobj's near-face list and appends each flagged face edge (2 bits per edge in the face's edge mask) to the edge work block (up to 30 x 116-byte edges at +1880, count at +5360): end points ordered by the face normal, direction, horizontal perpendicular, climb flag from the face's flag byte, owning gobj (face info bits 4..13) and the end points in that gobj's frame; edges already present only get the climb flag. Field names are authored. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "TextAddStringMulti",
+      "source_path": "src/recovered/text_add_string_multi.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A98CC",
+      "size": 856,
+      "target_sha256": "8667ed0b0b6df965a94459c4f0cc0e1bc50f957f6a686df72fcdb032e3a2eade",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mWindowList": "0x8013BF78",
+        "iTextGetWindowOffsets": "0x800A96CC",
+        "iTextAddStringCommon": "0x800A8F18",
+        "iGetString": "0x800A82D0",
+        "iTextRemoveString": "0x800A9D90",
+        "EGSListAddToEnd": "0x800264C4",
+        "iPlaceString": "0x800A8310"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (SF2 prototype TextAddStringMulti 0x800A1A74 856, same size; unmatched in SF2). TextAddStringMulti: SYPHON.MAP name by position (SF2 order, same size, callees iTextGetWindowOffsets, iTextAddStringCommon, iGetString, iTextRemoveString, EGSListAddToEnd, iPlaceString). Adds 'count' strings to text window 'id' as one chained block (each string's start time follows the previous one's length), rolling back all of them if one fails; returns the first ticket and optionally fills tickets[]. Centred (flag 4) and right-justified (flag 8) windows shift every line by the last line's extent. Field names are authored. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "CollisionGobj2ConstrainingEdge",
+      "source_path": "src/recovered/collision_gobj_2_constraining_edge.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80092460",
+      "size": 1080,
+      "target_sha256": "be2f9b8c554a6192221c139e0f5aa60317563afdd16ecda5e5f7f3104cf25334",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "GTEMath_VectorNormal": "0x80010B14",
+        "EGSMathFIXMul": "0x80010654"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (SF2 CollisionGobj2ConstrainingEdge 0x8008B044 1080, same size, unmatched in SF2). CollisionGobj2ConstrainingEdge: SYPHON.MAP name by position (SF2 order CollisionGobjBasicInit, CollisionGobj2ConstrainingEdge, CollisionGobjSetGrabInfo; same size, callees GTEMath_VectorNormal and EGSMathFIXMul x12). Tests the gobj's reference point(s) (body position, or the two hand bones for object type 8, plus an offset) against an edge plane through 'point' along 'edge': sets the two hit flags and the push-out vector (halved when both sides hit). The dot product goes through an addressable local (EDGE_DOT macro) as retail reloads it after each push store. Parameter names are authored. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "SoundProcessThreat",
       "source_path": "src/recovered/sound_process_threat.c",
       "source_project": "sf3_reconstruction",
