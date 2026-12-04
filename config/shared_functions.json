@@ -52,6 +52,23 @@
   },
   "functions": [
     {
+      "name": "iCollisionSendMessages",
+      "source_path": "src/recovered/collision_send_messages.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800BAED4",
+      "size": 752,
+      "target_sha256": "26414b79c6b0f47fb39aa8b7a2448f5e33725cb1b5c4cfe92ad45bc0c8f30014",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "gameObjectsInfo": "0x80121BFC",
+        "EGSMathFIXMul": "0x80010654",
+        "SysPostMessage": "0x8002B608"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iCollisionSendMessages (SYPHON.MAP name by position, SF2 prototype 0x800B25E0 with the same references) Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "AllocateFromTerrainCache",
       "source_path": "src/recovered/allocate_from_terrain_cache.c",
       "source_project": "sf3_reconstruction",
