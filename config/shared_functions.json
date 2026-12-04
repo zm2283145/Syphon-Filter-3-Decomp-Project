@@ -52,6 +52,37 @@
   },
   "functions": [
     {
+      "name": "DamageExplosion",
+      "source_path": "src/recovered/damage_explosion.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8008EBFC",
+      "size": 968,
+      "target_sha256": "808822607ccdd76fb2e7656df3dd4e406da571cefd8cee5675b93aca9f86ee47",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [
+        "-fno-cse-skip-blocks"
+      ],
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "gWeaponInfo": "0x80132B70",
+        "gSysInfo": "0x8012E2C4",
+        "gMultiPlayerFlag": "0x80122374",
+        "npcGrenadeLandedCheck": "0x80122600",
+        "WeaponDoFiredCallback": "0x800668A8",
+        "SysPlaySong": "0x8008FA58",
+        "MultiPlayerDamageRadius": "0x80151680",
+        "DamageRadius": "0x8008E3E4",
+        "NPCSoundGobj": "0x8007B00C",
+        "ParticleExplosion": "0x80072914",
+        "ParticleFire": "0x80072BDC",
+        "GameCameraShakeStart": "0x800374F8"
+      },
+      "rdata_address": "0x8010D684",
+      "rdata_sha256": "aa22f88fe1ded71ee7f7b65b44d17c60188017b443a6758db199ecf8fc67a368",
+      "source_provenance": "SF3 version of the SF2 matched source (claude/sf2-main-b src/recovered/damage_explosion.c), extended for the SF3 differences. DamageExplosion (SYPHON.MAP name; SF3 adds the type-666 big explosion and level-10 radius/height cases; rdata 0x8010D684 = velocity + shake initialisers; built with -fno-cse-skip-blocks: with it the level-10 constant and the big flag are re-loaded per test as in retail, plain -O2 keeps them in s7/s4) Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iAnimateFrameRestoreLocalMatrix",
       "source_path": "src/recovered/animate_frame_restore_local_matrix.c",
       "source_project": "sf3_reconstruction",
