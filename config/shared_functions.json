@@ -52,6 +52,24 @@
   },
   "functions": [
     {
+      "name": "iHotboxAddToQueue",
+      "source_path": "src/recovered/hotbox_add_to_queue.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A80B8",
+      "size": 128,
+      "target_sha256": "ad5e57d457fabc3cb9e98fddedd7e7b4b75b31f7bd9eca61a4185f0093c6d027",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gHotboxQueueCount": "0x80121F84",
+        "gHotboxQueue": "0x8013ABA8"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iHotboxAddToQueue: name is a GUESS (SF3-only routine between HotboxIDMatchToObjectID and iHotboxFlushQueue; the SF2 prototype has no hotbox queue). Adds a hotbox event (hotbox, gobj id, gobj word 17, param) to gHotboxQueue unless the gobj id is already queued; the count saturates at 30 (the last slot is overwritten). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iSndCalcVolPan",
       "source_path": "src/recovered/snd_calc_vol_pan.c",
       "source_project": "sf3_reconstruction",
