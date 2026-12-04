@@ -52,6 +52,32 @@
   },
   "functions": [
     {
+      "name": "AnimateGobjElectrocute",
+      "source_path": "src/recovered/animate_gobj_electrocute.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A38B8",
+      "size": 1148,
+      "target_sha256": "f53e4c9d324c82187fe54e15c98e57f381b72f1de952e3c0fce6528fddf52962",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "mElectrocuteSaved14": "0x80139D40",
+        "mElectrocuteSaved6": "0x80139D60",
+        "mElectrocuteSaved12": "0x80139D80",
+        "mElectrocuteCurrent14": "0x80139DA0",
+        "mElectrocuteCurrent6": "0x80139DC0",
+        "mElectrocuteCurrent12": "0x80139DE0",
+        "rand": "0x800F6F60",
+        "EGSFrameUpdateHierarchy": "0x80011084",
+        "EGSFrameSetMatrix": "0x800254EC",
+        "EGSFrameSetRotationParentYXZ": "0x80025070",
+        "iAnimateFrameRestoreLocalMatrix": "0x800A3600",
+        "iAnimateFrameSaveOffLocalMatrix": "0x800A3540"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). AnimateGobjElectrocute: Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "SysPlayXA",
       "source_path": "src/recovered/sys_play_xa.c",
       "source_project": "sf3_reconstruction",
