@@ -2870,29 +2870,34 @@
       "size": 1532,
       "source_path": "src/asm/los_rot_box_v.s",
       "linker_symbols": {
-        "gLOSFace": "0x8009BDF0"
+        "SfLosTestBoxFace": "0x8009BDF0",
+        "gLOSFace": "0x8009BDEC",
+        "gTestHit": "0x8009BF68",
+        "gTestRay": "0x8009BF6C"
       },
       "target_sha256": "d518635990063e798a07fcab641803f0ddad99dfd09a4cdcf81b4325a3d4c556",
       "source_project": "sf3",
       "hand_written_assembly": true,
       "hand_written_evidence": "trapping add/addi/sub/neg x14; s0 saved at 68(sp) above the others; arguments parked in the scratchpad and in .text words; GTE RTPT/RTPS [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg; agents/_wip/main-a/asm/EVIDENCE.md]",
-      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-b); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP (same position after gLOSFace, same 1532-byte size as SF2 0x80094980). Machine-converted from the retail disassembly (main-a dis2s.py) with a descriptive header; per-instruction commentary pending.",
+      "source_provenance": "Hand-written SF3 retail assembly. SF2 SYPHON.MAP identifies LOSRotBoxV at 0x80094980. The SF3 routine sets the gLOSFace selector twelve times (0x8009C2FC through 0x8009C50C) before its calls to SfLosTestBoxFace.",
       "commentary_pending": true
     },
     {
-      "name": "gLOSFace",
+      "name": "SfLosTestBoxFace",
       "address": "0x8009BDF0",
-      "size": 384,
-      "source_path": "src/asm/los_face.s",
+      "size": 376,
+      "source_path": "src/asm/los_test_box_face.s",
       "linker_symbols": {
         "LosTransformFaceToWorld": "0x8009C904",
-        "LOSGeometry_GetIntersectLine2AnimFacePlane": "0x8009CFC8"
+        "LOSGeometry_GetIntersectLine2AnimFacePlane": "0x8009CFC8",
+        "gTestHit": "0x8009BF68",
+        "gTestRay": "0x8009BF6C"
       },
-      "target_sha256": "d653ed07e52714e82452a11771e28ccc4990fc6d4575ceaf5d802d9210c90d89",
+      "target_sha256": "04b8efad422826721f3f63c01e84e14e5e58ded8b8c4bcdbc555921ef5ae80ef",
       "source_project": "sf3",
       "hand_written_assembly": true,
       "hand_written_evidence": "28-byte frame (not 8-aligned); trapping sub/add x3; cop2 register shuffles; caller state read from s1 and the scratchpad [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg; agents/_wip/main-a/asm/EVIDENCE.md]",
-      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-b); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP (the MAP symbol gLOSFace at the same position before gTestHit/gTestRay/LOSRotBoxV). Machine-converted from the retail disassembly (main-a dis2s.py) with a descriptive header; per-instruction commentary pending.",
+      "source_provenance": "Hand-written SF3 retail assembly. The descriptive name follows the corresponding SF1 helper. SF2 SYPHON.MAP labels the writable words gLOSFace (0x800947FC), gTestHit (0x80094978) and gTestRay (0x8009497C). In SF3 the entry is 0x8009BDF0 and the return delay slot is 0x8009BF64. LOSRotBoxV writes the following hit and ray slots at 0x8009BF9C and 0x8009BFA4.",
       "commentary_pending": true
     },
     {
