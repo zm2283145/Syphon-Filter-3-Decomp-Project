@@ -9289,10 +9289,12 @@
     "sf3_sound_bank_head": "0x8012227C",
     "sf3_sound_midi_head": "0x80122280",
     "sf3_sound_transfer_callback": "0x80122278",
-    "sf3_sound_transferring": "0x80122274"
+    "sf3_sound_transferring": "0x80122274",
+    "gTransfering": "0x80122274",
+    "gMIDIListHead": "0x80122280"
    },
    "location_evidence": "anchored_function_alignment",
-   "source_sha256": "0794bab1ef08d427c82324b9f839e6d11d0fb51a0208f950b3194427009d3ec5"
+   "source_sha256": "9b4a6fde7fd6797bfe7f4198a5a6e007503236ae905a2f9315fbd88ebf733474"
   },
   {
    "name": "snd_IsCurrentTransferComplete",
@@ -9304,10 +9306,11 @@
    "bytes_identical_to_us": false,
    "group_linker_symbols": {
     "_gp": "0x80121A58",
-    "sf3_sound_transferring": "0x80122274"
+    "sf3_sound_transferring": "0x80122274",
+    "gTransfering": "0x80122274"
    },
    "location_evidence": "anchored_function_alignment",
-   "source_sha256": "df8247695aa9be3a95f45cfeeaa234f0a89fe86da9e6b38924a0c1aac3f9a480"
+   "source_sha256": "5de579381ab55bade144e615e7db47f189e6d254a1149d6bf9eb47a327f29232"
   },
   {
    "name": "snd_FindMIDIBlock",
@@ -9319,10 +9322,11 @@
    "bytes_identical_to_us": false,
    "group_linker_symbols": {
     "_gp": "0x80121A58",
-    "sf3_sound_midi_head": "0x80122280"
+    "sf3_sound_midi_head": "0x80122280",
+    "gMIDIListHead": "0x80122280"
    },
    "location_evidence": "unique_relocation_masked_occurrence",
-   "source_sha256": "80562e414826eab2debc2920d3e9ddcefb294663f58f67a7eb56b9a3bc0c9a2e"
+   "source_sha256": "ba2b3da91cdedac490bded1bcfe418b333e311b901fffe6c9c055f19eb394d34"
   },
   {
    "name": "snd_InitVoiceAllocator",
@@ -9392,10 +9396,11 @@
    "bytes_identical_to_us": false,
    "group_linker_symbols": {
     "_gp": "0x80121A58",
-    "sf3_midi_pause_word": "0x801222B8"
+    "sf3_midi_pause_word": "0x801222B8",
+    "gPauseMIDIPlayback": "0x801222B8"
    },
    "location_evidence": "anchored_function_alignment",
-   "source_sha256": "3ae82ba30edc0510a7d1059656f21d7bfa14d723abd74e071ce7c125c6791400"
+   "source_sha256": "55d49579c86feff9400707743e15cf957dc461191ec2f0517ea72faf58a7b9fe"
   },
   {
    "name": "snd_UnpauseAllMIDIStreams",
@@ -9468,10 +9473,11 @@
    "group_linker_symbols": {
     "_gp": "0x80121A58",
     "sf3_event_processing_lock_word": "0x801222F0",
-    "sf3_sound_event_pause_word": "0x801222F4"
+    "sf3_sound_event_pause_word": "0x801222F4",
+    "gSEventsPaused": "0x801222F4"
    },
    "location_evidence": "unique_relocation_masked_occurrence",
-   "source_sha256": "b076272dfc435e7734dd4d0eb4d02167fb300e56e76fe68e643d989f0dd33731"
+   "source_sha256": "93dbf774611a915f8bdcd69b89562e03fee1c9b41af770540271f01e229a4534"
   },
   {
    "name": "snd_PauseAllSoundEvents",

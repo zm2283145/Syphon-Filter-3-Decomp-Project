@@ -2,7 +2,7 @@
 
 SfAddress snd_FindMIDIBlock(uint32_t id)
 {
-    SfAddress block = sf3_sound_midi_head;
+    SfAddress block = gMIDIListHead;
     while (block != 0 && ((SfMidiNode *)(uintptr_t)block)->id != id)
         block = ((SfMidiNode *)(uintptr_t)block)->next;
     return block;
