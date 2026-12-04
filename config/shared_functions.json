@@ -43333,6 +43333,23 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_egsdisplay_add_anim.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "EGSDisplayDeleteAnim",
+      "address": "0x80012E84",
+      "size": 160,
+      "source_path": "src/recovered/egs_display_delete_anim.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayHAStop": "0x8001644C",
+        "EGSDisplayGetHA": "0x800161E0",
+        "EGSListRemove": "0x80026560"
+      },
+      "target_sha256": "920d5a88232d8a090cb0010b4b5686cc7676e32e286e29bc9616d677db8bfe04",
+      "sf2_prototype_address": "0x80012CF8",
+      "source_project": "sf3",
+      "source_provenance": "Recovered from SF3 retail. SF2 disc4 SYPHON.MAP names the counterpart between EGSDisplayAddAnim and EGSDisplayClear."
+    },
+    {
       "name": "EGSDisplayClear",
       "address": "0x80012F24",
       "size": 92,
