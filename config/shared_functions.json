@@ -52,6 +52,26 @@
   },
   "functions": [
     {
+      "name": "HotboxIDMatchToObjectID",
+      "source_path": "src/recovered/hotbox_id_match_to_object_id.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A7E68",
+      "size": 592,
+      "target_sha256": "0239c2958c8ef76dddcf6d850a4efb25f090818982ee107a6d4bc1e7dab4e7f3",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gLevData": "0x80122430",
+        "gMultiPlayerFlag": "0x80122374",
+        "gPlayerCameraF8": "0x8012D894",
+        "gTerrSector": "0x801223D0",
+        "gTerrSectorCount": "0x801223B0",
+        "EGSDisplayGetSectorRotBoxList": "0x80016F18",
+        "TerrainSectorIsCached": "0x800A4764"
+      },
+      "source_provenance": "Reconstructed from SF3 retail. SF2 SYPHON.MAP routine order and the shared camera-sector/rotated-box search identify HotboxIDMatchToObjectID. The register barrier in hotboxSectorData preserves v1 for the sector-record pointer. All 592 retail bytes match."
+    },
+    {
       "name": "ssBlockExecute",
       "source_path": "src/recovered/script_block_execute.c",
       "source_project": "sf3_reconstruction",
