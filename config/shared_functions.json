@@ -52,6 +52,21 @@
   },
   "functions": [
     {
+      "name": "snd_PanSweepEventProc",
+      "source_path": "src/recovered/snd_pan_sweep_event_proc.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800FD674",
+      "size": 448,
+      "target_sha256": "3edcea1811000392fe2edcb907ba47948509a2ececf0bcb5148cc389a66a9bda",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "snd_IsSoundPlaying": "0x800FC8D0",
+        "snd_SetSoundVolPan": "0x800FCC48"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). snd_PanSweepEventProc (GUESSED name, SF3-only 989snd event callback between snd_GetTickRate and snd_SetSoundNoteFine; gcc-2.8.1-psx) Compiler gcc-2.8.1-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "snd_PitchBend",
       "source_path": "src/recovered/snd_pitch_bend.c",
       "source_project": "sf3_reconstruction",
