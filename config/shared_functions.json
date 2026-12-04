@@ -23908,6 +23908,22 @@
       "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP (shape as SF1 egs_frame_b.c)."
     },
     {
+      "name": "EGSFrameSetRotationMatrix",
+      "address": "0x80025198",
+      "size": 792,
+      "source_path": "src/recovered/egs_frame_set_rotation_matrix.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "TransposeMatrix": "0x800F9134",
+        "MulMatrix0": "0x800F9BC8"
+      },
+      "target_sha256": "e8143a055fcff6035f8f0ae83bbf22af0010f7df126ec933634f05eb0bff62a1",
+      "sf2_prototype_address": "0x8002442C",
+      "source_project": "sf3",
+      "source_provenance": "Fresh decompilation; name from SF2 SYPHON.MAP order"
+    },
+    {
       "name": "EGSFrameSetMatrixParent",
       "address": "0x800254B0",
       "size": 60,
@@ -23921,6 +23937,22 @@
       "sf2_prototype_address": "0x80024744",
       "source_project": "sf2",
       "source_provenance": "Ported unchanged from SF2 (claude/sf2-main-a src/recovered/sf2_egsframe_set_matrix_parent.c). Name from SF2 SYPHON.MAP by position (EGSFrameSetMatrix, EGSFrameSetMatrixParent; 60 bytes in both)."
+    },
+    {
+      "name": "EGSFrameSetMatrix",
+      "address": "0x800254EC",
+      "size": 516,
+      "source_path": "src/recovered/egs_frame_set_matrix.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMath_MatrixInvert": "0x80023BF4",
+        "CompMatrixLV": "0x800F96E8"
+      },
+      "target_sha256": "d3ceef7d4fb28955ba098a612e92da490916eb0f1928420716734a43174212ea",
+      "sf2_prototype_address": "0x80024780",
+      "source_project": "sf3",
+      "source_provenance": "Fresh decompilation; name from SF2 SYPHON.MAP order (EGSFrameSetMatrixParent neighbour)"
     },
     {
       "name": "EGSFrameRotationMatrixOrthonormalize",
@@ -44675,6 +44707,28 @@
       "sf2_prototype_address": "0x80060E40",
       "source_project": "sf3",
       "source_provenance": "Reconstructed for SF3; names from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "WeaponGetTip",
+      "address": "0x80065980",
+      "size": 492,
+      "source_path": "src/recovered/weapon_get_tip.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--absolute-externs=gPlayerInfo,sf_gPlayer2Info,gameObjectsInfo,gWeaponInfo,sf_weapon_tip_matrix_801325c8"
+      ],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "sf_gPlayer2Info": "0x8012DD30",
+        "gameObjectsInfo": "0x80121BFC",
+        "gWeaponInfo": "0x80132B70",
+        "sf_weapon_tip_matrix_801325c8": "0x801325C8",
+        "ApplyMatrixLV": "0x800F3C60"
+      },
+      "target_sha256": "4258ce712d53ec2af52260d1723f695686698edbaae0b5473887a7f3c367d1d6",
+      "sf2_prototype_address": "0x80060E90",
+      "source_project": "sf3",
+      "source_provenance": "Fresh decompilation; name from SF2 SYPHON.MAP order (WeaponGetTip)"
     },
     {
       "name": "WeaponSetPreviousNextIDs",
