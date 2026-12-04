@@ -46236,6 +46236,59 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_weapon_set_previous_next_ids.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "iWeaponAllocateAnim",
+      "address": "0x80065D1C",
+      "size": 244,
+      "source_path": "src/recovered/i_weapon_allocate_anim.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "mCurWeaponAnimIdx": "0x80121E7C",
+        "mWeaponUsed": "0x80132AF8",
+        "mWeaponAnimPool": "0x80132A80",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "b80224244f5375da11273d1f67b1a6078570e10f7307818693cfe61edeebf83f",
+      "sf2_prototype_address": "0x80061210",
+      "source_project": "sf2",
+      "source_provenance": "Ported unchanged from SF2 src/recovered/sf2_i_weapon_allocate_anim.c (SF2 main-a source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "WeaponReplace",
+      "address": "0x80065E10",
+      "size": 604,
+      "source_path": "src/recovered/weapon_replace.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gPlayerInfo,sf_gPlayer2Info,gameObjectsInfo"
+      ],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "sf_gPlayer2Info": "0x8012DD30",
+        "gameObjectsInfo": "0x80121BFC",
+        "gWeaponInfo": "0x80132B70",
+        "mWeaponUsed": "0x80132AF8",
+        "mWeaponAnimPool": "0x80132A80",
+        "iWeaponAllocateAnim": "0x80065D1C",
+        "mCurWeaponAnimIdx": "0x80121E7C",
+        "gCameraArray": "0x80123660",
+        "EGSDisplayAddAnim": "0x80012DE8",
+        "gUseMsgs": "0x8013C078",
+        "sprintf": "0x800F3170",
+        "EGSDisplayDeleteAnim": "0x80012E84",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "1b817c9c1b23542cee66cf43d75e6cacde465989976424197fd2b5755b977899",
+      "rdata_address": "0x8010D45C",
+      "rdata_sha256": "8285b7e621f618466e7278b7645ba8798dc2d32f9d372ab618d2cfe9fbea9ab0",
+      "sf2_prototype_address": "0x80061304",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_weapon_replace.c (SF2 main-a source) with SF3 player weapon offset +228; debug string at retail .rdata 0x8010D45C; name from SF2 disc4 SYPHON.MAP."
+    },
+    {
       "name": "WeaponSelect",
       "address": "0x8006606C",
       "size": 412,
