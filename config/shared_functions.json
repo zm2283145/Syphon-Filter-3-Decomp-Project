@@ -52,6 +52,22 @@
   },
   "functions": [
     {
+      "name": "EdgeGobjUpdateBeforeCollision",
+      "source_path": "src/recovered/edge_gobj_update_before_collision.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800C022C",
+      "size": 464,
+      "target_sha256": "6f01fa689c4e530b1a4088fbd17422d604e1f9bfc091b122c720caa2ee806431",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "FriendlyGobjGetReferenceY": "0x800AC2C4",
+        "JoystickGobjGetIntendedClimbDir": "0x80051F50",
+        "iEdgeGobjFindFloorEdgesAndPutUpFakePolys": "0x800BFBAC"
+      },
+      "source_provenance": "Ported from SF2 claude/sf2-main-b edge_gobj_update_before_collision.c (SF2 0x800BD2C0 524; SF3 drops the level-3 grab-mode block and reads the player record at +288). EdgeGobjUpdateBeforeCollision: SYPHON.MAP name (SF2 counterpart, same callees FriendlyGobjGetReferenceY / JoystickGobjGetIntendedClimbDir / iEdgeGobjFindFloorEdgesAndPutUpFakePolys). Fills the edge work area (player record +12532): position, two hand bone positions (y negated), reference position with friendly reference height, intended climb direction, velocity / 4096, animation pointer; then finds floor edges. Work-area field names are authored. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "CollisionGobjSetGrabInfo",
       "source_path": "src/recovered/collision_gobj_set_grab_info.c",
       "source_project": "sf3_reconstruction",
