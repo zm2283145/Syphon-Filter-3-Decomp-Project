@@ -52,6 +52,30 @@
   },
   "functions": [
     {
+      "name": "AllocateFromTerrainCache",
+      "source_path": "src/recovered/allocate_from_terrain_cache.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A47E0",
+      "size": 744,
+      "target_sha256": "e08628a2d9143f671ffa92e4e8722d2977f710cb44b6580f58589c9e39b459ba",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gSectorsPerBlock": "0x801226E8",
+        "gNumTerrainDataBlocks": "0x801226C8",
+        "gTerrainCache": "0x801226C4",
+        "gTerrainCacheInactiveBlocks": "0x801226DC",
+        "gTerrainCacheFreeBlocks": "0x801226CC",
+        "FindBadCacheEntries": "0x800A466C",
+        "SysPostMessage": "0x8002B608"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). AllocateFromTerrainCache (SYPHON.MAP name by position, SF2 prototype 0x8009CCB4 with the same references; one inline-asm break 255 where the prototype called EGSDebugAssert, listed in INLINE-ASM-FUNCTIONS.txt) Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iFriendlyGobjGetEdge0",
       "source_path": "src/recovered/friendly_gobj_get_edge0.c",
       "source_project": "sf3_reconstruction",
