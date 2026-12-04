@@ -32485,6 +32485,48 @@
       }
     },
     {
+      "name": "SysStopMovie",
+      "address": "0x8002C930",
+      "size": 596,
+      "source_path": "src/recovered/sys_stop_movie.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gMovieInfo,gTexturePageMap"
+      ],
+      "linker_symbols": {
+        "SysSoundGetMasterVolume": "0x8008F4F4",
+        "SysSoundSetMasterVolume": "0x8008F4AC",
+        "gCameraArray": "0x80123660",
+        "EGSDisplayDeleteMovie": "0x8001281C",
+        "EGSDeviceGraphicsSetResolution": "0x80021F64",
+        "EGSDeviceGraphicsSetColorMode": "0x80021F24",
+        "EGSDisplayMovieMalloc": "0x80015950",
+        "UnpauseTerrainStream": "0x800A74BC",
+        "gSystemState": "0x80121B88",
+        "SysStatePop": "0x8002C728",
+        "gMovieInfo": "0x8012AB70",
+        "MovieClose": "0x80147CE0",
+        "EGSDisplayFlush": "0x80014FE8",
+        "gTexturePageMap": "0x8013A6E0",
+        "StreamVramPage": "0x800A4AC8",
+        "StreamSynchronous": "0x800A6998",
+        "InterfaceForceOff": "0x80058EE4",
+        "InterfaceSetMode": "0x80062D10",
+        "FadeCB": "0x8002C8A4",
+        "InterfaceSetDoneCallback": "0x800592A4",
+        "GameSysEOL": "0x8002D3F4",
+        "EGSDisplayQueueInterrupt": "0x800137C8",
+        "SysPostMessage": "0x8002B608",
+        "gSysMovieDoneCallback": "0x80121B90",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "6f81621904c655ea94781399fd9236727cd512dec2376f7463cfc7b7c5ac4823",
+      "sf2_prototype_address": "0x8002BAB0",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_sys_stop_movie.c (SF2 main-a source); SF3 InterfaceSetMode(0, 11); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
       "name": "SysPlayMovieCB",
       "address": "0x8002CB84",
       "size": 204,
