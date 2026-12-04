@@ -52,6 +52,40 @@
   },
   "functions": [
     {
+      "name": "iPickupHandleMatchedWeaponID",
+      "source_path": "src/recovered/pickup_handle_matched_weapon_id.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800AE8F0",
+      "size": 240,
+      "target_sha256": "7333ba5a00aad0d0a2a7c05f780ec936feb3aaf24923710819d55781d7afbac6",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gGobjArray": "0x80121C00",
+        "gWeaponInfo": "0x80132B70"
+      },
+      "source_provenance": "Reconstructed from SF3 retail. The SF2 SYPHON.MAP identifies the 240-byte iPickupHandleMatchedWeaponID at prototype address 0x800AA034. An empty register barrier preserves the original ID, raw flags and shifted weapon ID at the six-bit lookup. The whole function matches SF3 retail."
+    },
+    {
+      "name": "iShadowBuildSlot",
+      "source_path": "src/recovered/shadow_build_slot.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B1A64",
+      "size": 332,
+      "target_sha256": "bfd4025bca4edf2c2390576dacc52838a66c9c7fb07e631f9b8cb4f6f3da9e37",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iShadowCalculateVertices": "0x800B129C",
+        "iShadowGetColor": "0x800B0ECC",
+        "EGSDisplaySetupTransformLocalToScreen": "0x800139E4",
+        "EGSDisplayTransformWorldToScreen": "0x800107B4",
+        "iShadowBuildAndAddPolys": "0x800B1114"
+      },
+      "source_provenance": "Reconstructed from SF3 retail. iShadowBuildSlot is a guessed name shared by the SF2 and SF3 iShadowAddIfSlotAvailable callers. The SF2 retail candidate at 0x800AEEF8 has the same size and shadow transform calls. An empty register barrier preserves the order of the final call arguments. All 332 bytes match SF3 retail."
+    },
+    {
       "name": "HotboxIDMatchToObjectID",
       "source_path": "src/recovered/hotbox_id_match_to_object_id.c",
       "source_project": "sf3_reconstruction",
@@ -4254,29 +4288,34 @@
       "size": 1532,
       "source_path": "src/asm/los_rot_box_v.s",
       "linker_symbols": {
-        "gLOSFace": "0x8009BDF0"
+        "SfLosTestBoxFace": "0x8009BDF0",
+        "gLOSFace": "0x8009BDEC",
+        "gTestHit": "0x8009BF68",
+        "gTestRay": "0x8009BF6C"
       },
       "target_sha256": "d518635990063e798a07fcab641803f0ddad99dfd09a4cdcf81b4325a3d4c556",
       "source_project": "sf3",
       "hand_written_assembly": true,
       "hand_written_evidence": "trapping add/addi/sub/neg x14; s0 saved at 68(sp) above the others; arguments parked in the scratchpad and in .text words; GTE RTPT/RTPS [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg; agents/_wip/main-a/asm/EVIDENCE.md]",
-      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-b); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP (same position after gLOSFace, same 1532-byte size as SF2 0x80094980). Machine-converted from the retail disassembly (main-a dis2s.py) with a descriptive header; per-instruction commentary pending.",
+      "source_provenance": "Hand-written SF3 retail assembly. SF2 SYPHON.MAP identifies LOSRotBoxV at 0x80094980. The SF3 routine sets the gLOSFace selector twelve times (0x8009C2FC through 0x8009C50C) before its calls to SfLosTestBoxFace.",
       "commentary_pending": true
     },
     {
-      "name": "gLOSFace",
+      "name": "SfLosTestBoxFace",
       "address": "0x8009BDF0",
-      "size": 384,
-      "source_path": "src/asm/los_face.s",
+      "size": 376,
+      "source_path": "src/asm/los_test_box_face.s",
       "linker_symbols": {
         "LosTransformFaceToWorld": "0x8009C904",
-        "LOSGeometry_GetIntersectLine2AnimFacePlane": "0x8009CFC8"
+        "LOSGeometry_GetIntersectLine2AnimFacePlane": "0x8009CFC8",
+        "gTestHit": "0x8009BF68",
+        "gTestRay": "0x8009BF6C"
       },
-      "target_sha256": "d653ed07e52714e82452a11771e28ccc4990fc6d4575ceaf5d802d9210c90d89",
+      "target_sha256": "04b8efad422826721f3f63c01e84e14e5e58ded8b8c4bcdbc555921ef5ae80ef",
       "source_project": "sf3",
       "hand_written_assembly": true,
       "hand_written_evidence": "28-byte frame (not 8-aligned); trapping sub/add x3; cop2 register shuffles; caller state read from s1 and the scratchpad [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg; agents/_wip/main-a/asm/EVIDENCE.md]",
-      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-b); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP (the MAP symbol gLOSFace at the same position before gTestHit/gTestRay/LOSRotBoxV). Machine-converted from the retail disassembly (main-a dis2s.py) with a descriptive header; per-instruction commentary pending.",
+      "source_provenance": "Hand-written SF3 retail assembly. The descriptive name follows the corresponding SF1 helper. SF2 SYPHON.MAP labels the writable words gLOSFace (0x800947FC), gTestHit (0x80094978) and gTestRay (0x8009497C). In SF3 the entry is 0x8009BDF0 and the return delay slot is 0x8009BF64. LOSRotBoxV writes the following hit and ray slots at 0x8009BF9C and 0x8009BFA4.",
       "commentary_pending": true
     },
     {
@@ -31340,6 +31379,23 @@
       }
     },
     {
+      "name": "egsDisplaySetupDamage",
+      "address": "0x800198F4",
+      "size": 220,
+      "source_path": "src/recovered/egs_display_setup_damage.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gCameraID": "0x80121944",
+        "gCameraArray": "0x80123660"
+      },
+      "target_sha256": "35a4cd1aa649c7df69d67fa1c4db7fced554f9f77d67c7524efd41e39f9a7596",
+      "sf2_prototype_address": "0x80018F4C",
+      "source_commit": "7591f4adac7fa84eb73610e23718712f34a9e32a",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_egs_display_setup_damage.c. SF2 January SYPHON.MAP names the counterpart at 0x80019008. SF3 writes the polygon list at scratchpad offset zero; SF2 uses offset 0xC0."
+    },
+    {
       "name": "DoSortHMD",
       "address": "0x800199D0",
       "size": 412,
@@ -43169,6 +43225,38 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_npcget_grenade_link.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "NPCThrowGrenade",
+      "address": "0x8007F07C",
+      "size": 572,
+      "source_path": "src/recovered/npc_throw_grenade.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gPlayerInfo,gPlayer2Info"
+      ],
+      "linker_symbols": {
+        "gameObjectsInfo": "0x80121BFC",
+        "npcFindGrenade": "0x8007EB8C",
+        "NPCChangeWeapon": "0x8007ED8C",
+        "pathInfo": "0x80122598",
+        "NPCPathDeltaToAction": "0x8007E8B8",
+        "MovementGobjSetOrientationXZ": "0x800683B0",
+        "npcSetGrenadeDestination": "0x8007C4EC",
+        "CASRequestAction": "0x80043DC4",
+        "gExeTick": "0x80122354",
+        "NPCSetLOSFirstSeen": "0x8007E12C",
+        "gPlayerInfo": "0x8012D79C",
+        "gPlayer2Info": "0x8012DD30",
+        "WeaponGetPlayerFireRate": "0x800681A4",
+        "rand": "0x800F6F60",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "34f3781ef20ab49ea090b4fd207f5c491251d37906795d01606dee85008f2b3c",
+      "sf2_prototype_address": "0x800790A0",
+      "source_project": "sf3",
+      "source_provenance": "Recovered from SF3 retail. SF2 disc4 SYPHON.MAP identifies NPCThrowGrenade between NPCGetGrenadeLink and NPCPointActionThrowGrenade, with the same 572-byte size. The latter has its own separate SF3 entry."
+    },
+    {
       "name": "NPCPointActionThrowGrenade",
       "address": "0x8007F2B8",
       "size": 612,
@@ -44256,6 +44344,22 @@
       "sf2_prototype_address": "0x80053AF4",
       "source_project": "sf2",
       "source_provenance": "Adapted from SF2 src/recovered/sf2_joystick_gobj_prepare_teleport.c: SF3 gPlayerInfo stride 0x594 and player field +0xf4; name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "iJoystickSetCamtrollerMode",
+      "address": "0x800575C4",
+      "size": 160,
+      "source_path": "src/recovered/i_joystick_set_camtroller_mode.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SetOrClearState": "0x8002DD14",
+        "JoystickSetMode": "0x80051628"
+      },
+      "target_sha256": "6b81786be4faf49613172770285370a87db63e4b84395d5147555a776b35cef4",
+      "sf2_prototype_address": "0x80053B54",
+      "source_project": "sf3",
+      "source_provenance": "Recovered from SF3 retail. SF2 disc4 SYPHON.MAP names the helper. At 0x800576E0 JoystickSetCamtrollerMode calls this function and stores its result, confirming the mode returned in v0."
     },
     {
       "name": "JoystickSetCamtrollerMode",
@@ -46552,6 +46656,37 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_weapon_set_previous_next_ids.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "WeaponGetPreviousID",
+      "address": "0x80065B8C",
+      "size": 168,
+      "source_path": "src/recovered/weapon_get_previous_id.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mWeaponPrev": "0x80132A58"
+      },
+      "target_sha256": "a07776ca1ad9ca269014f2bcc5569d539016cebac93c79e0d95bf78840f58f18",
+      "sf2_prototype_address": "0x8006109C",
+      "source_project": "sf3",
+      "source_provenance": "Reconstructed from SF3 retail using the shared tagged bit-array test. SF2 disc4 SYPHON.MAP names WeaponGetPreviousID between WeaponSetPreviousNextIDs and WeaponGetNextID. SF1 uses the same predecessor-table walk with global weapon state."
+    },
+    {
+      "name": "WeaponGetNextID",
+      "address": "0x80065C34",
+      "size": 232,
+      "source_path": "src/recovered/weapon_get_next_id.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mWeaponNext": "0x80132A28",
+        "WeaponNumAvailable": "0x80065494"
+      },
+      "target_sha256": "c142cbd10ad6a5d926f1f721050ee8aed043e3043ae0b7c8b78350609f0004c1",
+      "sf2_prototype_address": "0x8006113C",
+      "source_project": "sf3",
+      "source_provenance": "Recovered from SF3 retail alongside WeaponGetPreviousID. SF2 disc4 SYPHON.MAP names the counterpart at 0x8006113C. SF3 first checks how many weapons are available and walks mWeaponNext for this owner."
+    },
+    {
       "name": "iWeaponAllocateAnim",
       "address": "0x80065D1C",
       "size": 244,
@@ -47406,6 +47541,22 @@
       "source_provenance": "Adapted from SF1 natural C and its exact retail/prototype builds. Both SF2 prototype maps name the complete 100-byte body and its two EGSMathFIXMul calls plus SquareRoot12 call; SF2 retail and all five SF3 builds have unique aligned fixed-shape counterparts. Adapted C compiles exactly in both SF2 prototypes, SF2 retail, and all five SF3 builds under pinned CDK. Only this caller is credited, not its multiplication or root callees."
     },
     {
+      "name": "EGSMath_RotationMatrixOrthonormalizeYXZ",
+      "address": "0x80023AB0",
+      "size": 324,
+      "source_path": "src/recovered/egs_math_rotation_matrix_orthonormalize_yxz.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "GTEMath_VectorNormal": "0x80010B14",
+        "OuterProduct12": "0x800F3DC0"
+      },
+      "target_sha256": "07a29ec2db5406d6af55ff2b77f33f8b03402de09f071db5f08b9340988a25ed",
+      "sf2_prototype_address": "0x80022D44",
+      "source_project": "sf3",
+      "source_provenance": "Recovered from SF3 retail. SF2 disc4 SYPHON.MAP supplies the name and matching 324-byte size. An empty compiler barrier preserves the retail order of the final matrix store and return register clear."
+    },
+    {
       "name": "EGSGeometryFIX_VectorGetAngleFromXZPlane",
       "source_path": "src/recovered/geometry_angle_xz_plane.c",
       "source_project": "sf1",
@@ -48056,6 +48207,22 @@
         }
       },
       "source_provenance": "SF2 January prototype map names this complete function. Its full native body has one aligned masked-shape hit in each of the five SF3 main executables. The only variable instruction is the genuine JAL to the version-specific EGSListAdd or EGSListRemove already identified in SF3. Adapted SF2 natural C compiled exact at SF2 January, SF2 retail, and all five SF3 addresses with pinned CDK. Display/list field offsets are minimum observed views, not complete original type declarations."
+    },
+    {
+      "name": "EGSDisplayAddPoly",
+      "address": "0x80012960",
+      "size": 104,
+      "source_path": "src/recovered/egs_display_add_poly.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSListIsValidMember": "0x800263E8",
+        "EGSListAdd": "0x80026460"
+      },
+      "target_sha256": "0f176d02ad1642a68b709c8ab7976d270cae61265e25d908acfbd1a8f38a0720",
+      "sf2_prototype_address": "0x8001282C",
+      "source_project": "sf3",
+      "source_provenance": "Recovered from SF3 retail. SF2 disc4 SYPHON.MAP names the counterpart immediately before EGSDisplayDeletePoly. SF3 checks whether the polygon is already linked."
     },
     {
       "name": "EGSDisplayDeletePoly",
@@ -50229,7 +50396,8 @@
       "size": 2184,
       "source_path": "src/asm/egs_display_sort_hmd.s",
       "linker_symbols": {
-        "EGSDisplaySetupGTE_SP": "0x8001AE50"
+        "EGSDisplaySetupGTE_SP": "0x8001AE50",
+        "gSortInfo": "0x8001CD9C"
       },
       "target_sha256": "38f2d40ae9cbf62880e138f362441fd941c05d33838a456adbd72fa62c1bd0ee",
       "source_project": "sf3",
@@ -50301,16 +50469,16 @@
     {
       "name": "iEGSDisplayAnimateFromStream",
       "address": "0x8001CB3C",
-      "size": 612,
+      "size": 608,
       "source_path": "src/asm/i_egs_display_animate_from_stream.s",
       "linker_symbols": {
         "EGSRotMatYXZ": "0x8001C8AC"
       },
-      "target_sha256": "7d39222f261acb11e4f27e0c8feb6b35588eab1feaf9afe84a5683e3810555e0",
+      "target_sha256": "90d10e2f553921715999d42cf525d5a6eeb5338dfa983b35a08f159a8ecb47a7",
       "source_project": "sf3",
       "hand_written_assembly": true,
       "hand_written_evidence": "trapping add/addi/sub/neg x20 at 0x8001CB3C,0x8001CB6C,0x8001CBA4...; addi on sp (trapping frame adjust) x2 at 0x8001CB3C,0x8001CD98; addi sp,sp,-44 / addi sp,sp,44 frame (0x8001CB3C, 0x8001CD98) and 19 trapping adds: cannot be gcc output. [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic, bgez-zero branches or addi on sp; agents/_wip/main-a/asm/EVIDENCE.md]",
-      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP. Machine-converted from the retail disassembly (dis2s.py) with labels/names; per-instruction commentary pending.",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP. Machine-converted from the retail disassembly (dis2s.py) with labels/names; per-instruction commentary pending. Ends after the stack restore in the return delay slot. The following word at 0x8001CD9C stores gSortInfo.",
       "commentary_pending": true
     },
     {

@@ -1,5 +1,10 @@
 # SF3 retail FOG level overlays
 
+The investigation below records the original single-player `FOG/` scope. The retail
+tracker also covers `ARENA1.OVL`, shared by all 20 multiplayer `FOG2/` arenas.
+See the [generated retail report](../config/progress/SCUS_946.40_MAIN/report.json) for current code and data totals
+across all five level modules.
+
 The NTSC-U retail disc has 19 `FOG/*.FOG` level containers. Each begins with a
 16-byte header (`0x80000001`, declared logical sector count, two zero words)
 and 18 records of 28 bytes at offset `0x10`. A record contains a 20-byte name,
@@ -151,7 +156,7 @@ hashes, selected code intervals, and terminal return instructions. Extraction
 writes one canonical full-sector payload per unique module to `local/`; no
 retail game bytes belong in Git. Existing output files are checked by hash.
 
-ByteMatch partitions the four unique code intervals into recovered and
+The original single-player report partitioned the four unique code intervals into recovered and
 target-only units in `level_overlay_code` and per-module categories. It counts
 five recovered functions / 288 bytes, never their data views. All 19 FOG placements remain
 provenance, with `GENERIC.OVL` counted once in the denominator. The source-only

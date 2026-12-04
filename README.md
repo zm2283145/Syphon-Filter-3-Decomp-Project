@@ -2,12 +2,9 @@
 
 [![ByteMatch](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project.svg?version=SCUS_946.40_MAIN&label=Retail%20code%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project)
 
-Early research toward a Syphon Filter 3 PlayStation decompilation. This
-repository records disc triage and uses the existing Syphon Filter 1 and 2
-research to identify Syphon Filter 3 code. The 471 reconstructed C
-routines account for **46,240 exact retail code bytes** across the executable
-and its overlays. This is
-an incremental matching build, not a bootable game or a completion percentage.
+This project reconstructs the retail Syphon Filter 3 PlayStation executable and
+overlays, using shared engine code and prototype symbols from Syphon Filter 1
+and 2. The [generated retail report](config/progress/SCUS_946.40_MAIN/report.json) records exact matches.
 
 ## Initial findings
 
@@ -24,14 +21,14 @@ an incremental matching build, not a bootable game or a completion percentage.
 See [the initial investigation](docs/INITIAL_FINDINGS.md) for input hashes,
 methods, counts, examples, and limits.
 The [demo investigation](docs/DEMOS.md) covers the two supplied playable demos.
-The [AI pickup handoff](docs/AI_HANDOFF.md) records the latest verified state
+The [AI pickup handoff](docs/AI_HANDOFF.md) records an earlier verified checkpoint
 and the next executable and overlay tasks.
 
 ## First matching C
 
 The [shared-code report](docs/SHARED_CODE.md) lists 347 reconstructed routines,
 and the [retail overlay reports](docs/OVERLAYS.md) record 119 more. The
-[FOG level overlay report](docs/FOG_LEVEL_OVERLAYS.md) adds five authored routines.
+[FOG level overlay report](docs/FOG_LEVEL_OVERLAYS.md) documents the initial single-player routines.
 The reports provide addresses,
 source provenance, and byte-match evidence across SF1, SF2, and SF3. The
 recovered C is under `src/recovered/`, with bounded structure views under
@@ -54,14 +51,12 @@ Toolchain downloads and build output stay under ignored `local/`.
 ## ByteMatch tracker
 
 The registered [ByteMatch project](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project)
-tracks the USA retail main executable, six standalone overlays, and four
-unique FOG level overlay modules as `SCUS_946.40_MAIN`.
-[The tracker setup](docs/BYTEMATCH.md) documents per-file overlay categories and CI.
-The main-code category counts 31,456 exact C bytes across 346 functions in
-1,029,392 bytes. Overlay code counts 14,784 exact C bytes in 226,416 scoped bytes;
-FOG level overlays contribute 288 matched bytes in their 5,528-byte partial scope. Overlay
-data tracks 20,664 file-backed non-code bytes with zero matched source bytes.
-Prototype byte similarities remain research leads.
+tracks the USA retail executable and overlays under `SCUS_946.40_MAIN`.
+The `level_overlay_code` and `level_overlay_data` categories cover five
+level modules. The single-player containers supply GENERIC, AFRICA1, AFRICA2 and
+JUNGLE3. The multiplayer arenas share ARENA1. Repeated copies count once.
+The [generated retail report](config/progress/SCUS_946.40_MAIN/report.json) gives the current byte totals for
+each category. See [tracker setup](docs/BYTEMATCH.md) for the verification commands.
 
 ## Reproduce the local research
 

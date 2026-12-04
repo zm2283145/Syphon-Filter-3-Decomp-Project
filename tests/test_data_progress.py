@@ -1,10 +1,12 @@
 import sys
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import data_progress
 import level_scripts
+import matching
 
 
 class DataProgressTests(unittest.TestCase):
@@ -26,11 +28,29 @@ class DataProgressTests(unittest.TestCase):
         self.assertEqual((start, end), (0x800F2980, 0x8010B510))
         self.assertEqual(data_progress.main_code_categories(start - 4), ["main_code"])
         rows = data_progress.main_code_exclusions()
-        self.assertEqual([(hex(a), hex(b)) for a, b, _ in rows], [("0x800112fc", "0x8001132c"), ("0x800c6168", "0x800f2980")])
+        self.assertEqual([(a, b) for a, b, _ in rows], [
+            (0x800112FC, 0x8001132C),
+            (0x8001CD9C, 0x8001CDA0),
+            (0x8009BDEC, 0x8009BDF0),
+            (0x8009BF68, 0x8009BF70),
+            (0x800C6168, 0x800F2980),
+        ])
         self.assertEqual(data_progress.main_code_total(0x80010000, 0x8010B510),
-                         1029392 - 182296 - 48)
+                         1029392 - 182296 - 48 - 16)
         self.assertEqual(data_progress.main_code_categories(start),
                          ["main_code", "sdk_library"])
+
+    def test_partial_main_code_exclusions_reject_recovered_rows(self):
+        config = {"code_start": "0x8009BDF0", "code_end_exclusive": "0x8009BF68",
+                  "code_sha256": "0" * 64}
+        # The recovered LOS helper covers [BDF0,BF68). Try clipping either end
+        # and putting a single excluded word entirely inside the helper.
+        for low, high in [(0x8009BDEC, 0x8009BDF4), (0x8009BF64, 0x8009BF6C),
+                          (0x8009BF00, 0x8009BF04)]:
+            with self.subTest(low=low), patch.object(
+                    matching, "main_code_exclusions", return_value=[(low, high, "")]):
+                with self.assertRaisesRegex(ValueError, "intersects a main-code exclusion"):
+                    matching.core_matches(config)
 
     def test_level_script_units(self):
         units = level_scripts.script_units()
