@@ -22769,6 +22769,26 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_egsframe_set_local_axes.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "EGSFrameSetOrientation",
+      "address": "0x80025B64",
+      "size": 444,
+      "source_path": "src/recovered/egs_frame_set_orientation.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "GTEMath_VectorNormal": "0x80010B14",
+        "OuterProduct12": "0x800F3DC0",
+        "memset": "0x800F6F00",
+        "RotMatrixYXZ": "0x800F9938",
+        "MulMatrix0": "0x800F9BC8",
+        "EGSFrameSetRotationMatrix": "0x80025198"
+      },
+      "target_sha256": "1b70f0d8105ac6051013de7cb6e34c9aedeb60ff02fc552b274873f5a538507a",
+      "sf2_prototype_address": "0x80024DF8",
+      "source_project": "sf1",
+      "source_provenance": "Adapted from SF1 integrator egs_frame_b.c EGSFrameSetOrientation; SF3 roll path builds the SVECTOR with a constructor expression inside an inline helper"
+    },
+    {
       "name": "EGSFrameLookAtPoint",
       "address": "0x80025D20",
       "size": 164,
@@ -24306,6 +24326,26 @@
       "sf2_prototype_address": "0x800240BC",
       "source_project": "sf1",
       "source_provenance": "Ported from SF1 sdk_frame.c/frame_get_matrix.c; names from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "EGSFrameRotateYXZ",
+      "address": "0x80024F6C",
+      "size": 224,
+      "source_path": "src/recovered/egs_frame_rotate_yxz.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSFrameGetRotationMatrix": "0x80024C34",
+        "memset": "0x800F6F00",
+        "RotMatrixYXZ": "0x800F9938",
+        "MulMatrix0": "0x800F9BC8",
+        "EGSFrameSetRotationMatrix": "0x80025198",
+        "EGSFrameRotationMatrixOrthonormalize": "0x800256F0"
+      },
+      "target_sha256": "932910c6341e949aeea9c7e3fd2d010d6d50843fd1b2eaf253f9b36aeda30afc",
+      "sf2_prototype_address": "0x80024200",
+      "source_project": "sf1",
+      "source_provenance": "Adapted from SF1 integrator egs_frame_b.c EGSFrameRotateYXZ; SF3 angle step is a plain RotMatrixYXZ through an inline SVECTOR helper"
     },
     {
       "name": "FindFreeCallback",
@@ -45655,6 +45695,28 @@
       "sf2_prototype_address": "0x80027728",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_egsgeometry_angle_to_vector_yx.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "EGSGeometry_UnitVectorToRotationMatrix",
+      "address": "0x800283F4",
+      "size": 600,
+      "source_path": "src/recovered/egs_geometry_unit_vector_to_rotation_matrix.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--absolute-externs=gEGSIdentityMatrix"
+      ],
+      "linker_symbols": {
+        "gEGSIdentityMatrix": "0x8010F0D0",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "OuterProduct12": "0x800F3DC0",
+        "memset": "0x800F6F00",
+        "RotMatrixYXZ": "0x800F9938",
+        "MulMatrix0": "0x800F9BC8"
+      },
+      "target_sha256": "621934ac716f9d022d6f6c88829c73bac678a5d16945ab44d9c1cc8bf35b6355",
+      "sf2_prototype_address": "0x800277D8",
+      "source_project": "sf1",
+      "source_provenance": "Adapted from SF1 integrator egs_frame_b.c; SF3 adds the identity fallback and the inline SVECTOR roll helper"
     },
     {
       "name": "EGSGeometry_VectorToRotationMatrix",
