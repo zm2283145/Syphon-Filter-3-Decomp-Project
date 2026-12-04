@@ -18,7 +18,7 @@ void JoystickInfoReset(int player)
     extern uint8_t mJoystickMap_DirInputMapType_To_RotationMode[];
     extern uint8_t mJoystickCamtrollerModeMaps[];
     extern void JoystickSetMode(uint8_t *info, int mode);
-    extern void iJoystickSetCamtrollerMode(uint8_t *info, int mode, int flag);
+    extern int iJoystickSetCamtrollerMode(uint8_t *info, int mode, int flag);
     uint8_t *info = gPlayerInfo_r[player].joy;
     int i;
 
