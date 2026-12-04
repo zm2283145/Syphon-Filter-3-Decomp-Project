@@ -12,7 +12,7 @@ routines below are not included.
 
 ## SF2-derived ovl-b ports
 
-Two SF2 near-match leads now match the complete retail routine and the entire
+Four routines now match the complete retail routine and the entire
 emitted `.text` allocation, with no other allocated sections and no profile
 or assembler changes (`gcc-2.7.2-psx`, the existing ovl-b recipe):
 
@@ -20,16 +20,23 @@ or assembler changes (`gcc-2.7.2-psx`, the existing ovl-b recipe):
 |---|---|---|---:|---|
 | `iMenuOptionVolumeChange` | `BIN/MENU.OVL+0x3E7C` | `0x8014A7CC` | 208 | [source](../src/recovered/menu_i_menu_option_volume_change.c) |
 | `SetupMultiplayer` | `BIN/INIT.OVL+0x46BC` | `0x80163034` | 224 | [source](../src/recovered/init_setup_multiplayer.c) |
+| `iMenuTextFinallyHere` | `BIN/MENU.OVL+0x7C94` | `0x8014E5E4` | 396 | [source](../src/recovered/menu_i_menu_text_finally_here.c) |
+| `MenuFunction_07E20` | `BIN/MENU.OVL+0x7E20` | `0x8014E770` | 948 | [source](../src/recovered/menu_i_menu_text_finally_here.c) |
 
 Names follow the SF2 sources; SF3 layout differences (slider table offset,
-1428-byte player record) come from the retail disassembly. This is C overlay
+1428-byte player record) come from the retail disassembly. The MENU
+`iMenuTextFinallyHere` port is paired in one source with its uncredited
+948-byte successor, written from the retail disassembly (no SF1/SF2 source
+exists for it), so the combined 1,344-byte `.text` is exactly the retail lease. This is C overlay
 credit only, with no data, ASM, SDK or regional credit.
 
-Held, not credited: four further SF2 ports (`iSetupMpOptions`,
-`SysInitMenuSoundBank`, `iLeaveTally` and `iMenuTextFinallyHere` in MENU and
-MENU2) are symbol-exact, but the standalone recipe pads their `.text` to a
-16-byte multiple that exceeds the retail lease (240/228, 304/296, 304/296 and
-400/396). They stay out until a whole-allocation-exact build exists.
+Held, not credited: four further SF2 port placements (`iSetupMpOptions`,
+`SysInitMenuSoundBank`, `iLeaveTally` and the MENU2 copy of
+`iMenuTextFinallyHere`) are symbol-exact, but the standalone recipe pads their
+`.text` to a 16-byte multiple that exceeds the retail lease (240/228, 304/296,
+304/296 and 400/396). No contiguous uncredited neighbour yields a 16-byte
+multiple without restructuring published sources (MENU2: 396 + 944; INIT:
+816 + 296), so they stay out until a whole-allocation-exact build exists.
 
 ## Edge-caller pointer width
 
