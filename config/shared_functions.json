@@ -43099,6 +43099,38 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_npcget_grenade_link.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "NPCThrowGrenade",
+      "address": "0x8007F07C",
+      "size": 572,
+      "source_path": "src/recovered/npc_throw_grenade.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gPlayerInfo,gPlayer2Info"
+      ],
+      "linker_symbols": {
+        "gameObjectsInfo": "0x80121BFC",
+        "npcFindGrenade": "0x8007EB8C",
+        "NPCChangeWeapon": "0x8007ED8C",
+        "pathInfo": "0x80122598",
+        "NPCPathDeltaToAction": "0x8007E8B8",
+        "MovementGobjSetOrientationXZ": "0x800683B0",
+        "npcSetGrenadeDestination": "0x8007C4EC",
+        "CASRequestAction": "0x80043DC4",
+        "gExeTick": "0x80122354",
+        "NPCSetLOSFirstSeen": "0x8007E12C",
+        "gPlayerInfo": "0x8012D79C",
+        "gPlayer2Info": "0x8012DD30",
+        "WeaponGetPlayerFireRate": "0x800681A4",
+        "rand": "0x800F6F60",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "34f3781ef20ab49ea090b4fd207f5c491251d37906795d01606dee85008f2b3c",
+      "sf2_prototype_address": "0x800790A0",
+      "source_project": "sf3",
+      "source_provenance": "Recovered from SF3 retail. SF2 disc4 SYPHON.MAP identifies NPCThrowGrenade between NPCGetGrenadeLink and NPCPointActionThrowGrenade, with the same 572-byte size. The latter has its own separate SF3 entry."
+    },
+    {
       "name": "NPCPointActionThrowGrenade",
       "address": "0x8007F2B8",
       "size": 612,
