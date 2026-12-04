@@ -1,9 +1,8 @@
 #include "sf3/script.h"
 
-/* iScriptEventRun (GUESSED name): this is the counterpart of the SF2 prototype SYPHON.MAP iScriptEvent (540 bytes:
- * PushScriptState, evgobjCheck, evgenCheck, ssBlockExecute, PopScriptState, recursive call). The repositories already
- * use the name iScriptEvent for the 92-byte subtitle helper split out of it in retail (0x800B6838 here), so this one
- * carries a guessed name. Runs a script's event handlers: sets ssData/ssThis from the event argument (packing differs
+/* iScriptEvent (SYPHON.MAP name; SF2 prototype iScriptEvent, 540 bytes: PushScriptState, evgobjCheck, evgenCheck,
+ * ssBlockExecute, PopScriptState, recursive call). Retail split the subtitle-stop code into the 92-byte helper at
+ * 0x800B6838 (iScriptEventSubtitle, guessed name). Runs a script's event handlers: sets ssData/ssThis from the event argument (packing differs
  * per event), ticks the script timers for event 0 (firing event 8 for each timer reaching zero), then walks the
  * handler list (type byte, condition word, block) and executes the first block whose type matches and whose
  * condition (optionally a script variable) equals the argument or passes evgobjCheck/evgenCheck. */
@@ -20,12 +19,12 @@ extern int32_t ssData;
 extern int32_t ssThis;
 extern void PushScriptState(void);
 extern void PopScriptState(void);
-extern void iScriptEvent(int32_t id);
+extern void iScriptEventSubtitle(int32_t id);
 extern uint8_t evgobjCheck(int32_t data, int32_t cond);
 extern uint8_t evgenCheck(int32_t data, int32_t cond);
 extern void ssBlockExecute(uint16_t *block);
 
-void iScriptEventRun(SfScriptRunView *script, uint32_t event_arg, int32_t data)
+void iScriptEvent(SfScriptRunView *script, uint32_t event_arg, int32_t data)
 {
     uint16_t *pc = script->handlers_08;
     int32_t event = event_arg & 0xFFFF;
@@ -37,7 +36,7 @@ void iScriptEventRun(SfScriptRunView *script, uint32_t event_arg, int32_t data)
 
     PushScriptState();
     if (event == 5 && script == (SfScriptRunView *)ssLevelScript) {
-        iScriptEvent(data);
+        iScriptEventSubtitle(data);
     } else if (event == 36) {
         ssData = data;
     } else if (event == 6) {
@@ -61,7 +60,7 @@ void iScriptEventRun(SfScriptRunView *script, uint32_t event_arg, int32_t data)
                 *timer = t;
             }
             if (t == 0) {
-                iScriptEventRun(script, 8, i);
+                iScriptEvent(script, 8, i);
             }
         }
     }
