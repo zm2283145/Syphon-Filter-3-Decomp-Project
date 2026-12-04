@@ -52,6 +52,93 @@
   },
   "functions": [
     {
+      "name": "HotboxIDMatchToObjectID",
+      "source_path": "src/recovered/hotbox_id_match_to_object_id.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A7E68",
+      "size": 592,
+      "target_sha256": "0239c2958c8ef76dddcf6d850a4efb25f090818982ee107a6d4bc1e7dab4e7f3",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gLevData": "0x80122430",
+        "gMultiPlayerFlag": "0x80122374",
+        "gPlayerCameraF8": "0x8012D894",
+        "gTerrSector": "0x801223D0",
+        "gTerrSectorCount": "0x801223B0",
+        "EGSDisplayGetSectorRotBoxList": "0x80016F18",
+        "TerrainSectorIsCached": "0x800A4764"
+      },
+      "source_provenance": "Reconstructed from SF3 retail. SF2 SYPHON.MAP routine order and the shared camera-sector/rotated-box search identify HotboxIDMatchToObjectID. The register barrier in hotboxSectorData preserves v1 for the sector-record pointer. All 592 retail bytes match."
+    },
+    {
+      "name": "ssBlockExecute",
+      "source_path": "src/recovered/script_block_execute.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B6330",
+      "size": 1060,
+      "target_sha256": "63268b8c465e5f9a591c7baea7bc8161851bb4a5003c48919adf9146a8680fba",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "ssLevelScript": "0x80122764",
+        "ssCurrentScript": "0x8012277C",
+        "ssThis": "0x80122770",
+        "ssExecuteTime": "0x80122054",
+        "ssCmdArray": "0x80117F50",
+        "gLevelGameObjCount": "0x801222B4",
+        "gGobjArray": "0x80121C00",
+        "InterfaceMessage": "0x80063870",
+        "SubtitleRequest": "0x800B5FF0",
+        "ssEvaluateIf": "0x800B5CF8",
+        "ssDo": "0x800B5634",
+        "iScriptEvent": "0x800B6894",
+        "npcGetActive": "0x8007A2AC",
+        "NPCGetGeneratorIndex": "0x80082750"
+      },
+      "source_provenance": "Reconstructed from SF3 retail. SF2 SYPHON.MAP places ssBlockExecute at 0x800ADD74 between SubtitleXAStart and evgobjCheck. Retail uses the low half of the word-sized ssThis global for command dispatch. Whole 1,060-byte function matches retail."
+    },
+    {
+      "name": "CollisionGobjSetFaceDepthInfo",
+      "source_path": "src/recovered/collision_gobj_set_face_depth_info.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800922D0",
+      "size": 112,
+      "target_sha256": "cc4b660419d3aa5271097cb209e31e949b9d8bdcb21285ee345105a2765e930a",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [
+        "-fno-cse-follow-jumps"
+      ],
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMiscMemcpy": "0x80010750",
+        "iCollisionGobjFaceScreenDepth": "0x800921C0"
+      },
+      "source_provenance": "SF3 retail reconstruction. Function name is a guess based on the face copy, screen-depth calculation and callers. An empty register barrier preserves the incoming face pointer through the two loads. The complete 112-byte body matches retail."
+    },
+    {
+      "name": "ssEvaluateIf",
+      "source_path": "src/recovered/script_evaluate_if.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B5CF8",
+      "size": 612,
+      "target_sha256": "f0d33ed7dc03d93029a50edab6631a023001e36a14d806fb0b0d8a2243f83ad9",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "ssLevelScript": "0x80122764",
+        "ssCurrentScript": "0x8012277C",
+        "ssCondArray": "0x80117DD0"
+      },
+      "source_provenance": "Reconstructed from SF3 retail. The SF2 SYPHON.MAP name follows the script routine order (prototype entry 0x800AD870). The conditional handler table layout comes from retail accesses. Rebuild matches all 612 bytes."
+    },
+    {
       "name": "iFriendlyGetFuzzyDistancePoint2Point",
       "source_path": "src/recovered/friendly_get_fuzzy_distance_point2point.c",
       "source_project": "sf3_reconstruction",
