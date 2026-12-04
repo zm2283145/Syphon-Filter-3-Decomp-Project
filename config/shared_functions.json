@@ -52,6 +52,32 @@
   },
   "functions": [
     {
+      "name": "SoundProcessThreat",
+      "source_path": "src/recovered/sound_process_threat.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80090D00",
+      "size": 880,
+      "target_sha256": "ff8f621352f7432e6a8e171fab38121a9142a6d9ca15b68afb7d33edfabf9072",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=gGobjArray,mExciteFrozen,mExciteLevelModTable"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gGobjArray": "0x80121C00",
+        "mExciteFrozen": "0x80122374",
+        "mExciteLevelModTable": "0x80117D9C",
+        "mExciteConstant": "0x80121EE0",
+        "mExciteShootFlag": "0x80121EDB",
+        "npcGetActive": "0x8007A2AC",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027D88",
+        "SysUpdateMusicExciteLevel": "0x80090CAC"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (SF2 SoundProcessThreat 0x80089C38 792 is unmatched; SF3 adds the mExciteFrozen early-out). SoundProcessThreat: SYPHON.MAP name by position (SF2 order SysUpdateMusicExciteLevel, SoundProcessThreat, iSndExciteShootCB; same callees npcGetActive, EGSGeometry_GetFuzzyDistancePoint2Point, SysUpdateMusicExciteLevel and table mExciteLevelModTable). Computes the music excite level from the active NPCs: the highest threat class picks a base from mExciteLevelModTable[5..9], each of up to five near NPCs (nearest first) adds weight[i] * max(0, ((3200 - distance) >> 5) / div) / div, plus mExciteConstant and the shoot bonus; clamped to 1..100. mExciteFrozen (0x80122374) is a guessed name; the threat variable is reused for the base level as in retail register allocation. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "NPCInitSlot",
       "source_path": "src/recovered/npc_init_slot.c",
       "source_project": "sf3_reconstruction",
