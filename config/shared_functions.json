@@ -40445,6 +40445,31 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_i_movement_gobj_update_rotation.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "iMovementGobjUpdateCollisionAndTranslation",
+      "address": "0x8006AB7C",
+      "size": 480,
+      "source_path": "src/recovered/i_movement_gobj_update_collision_and_translation.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iMovementGobjUpdateParentChildTranslation": "0x800697FC",
+        "imovementGobjIsFrozen": "0x8006AA10",
+        "CollisionGobjBasicUpdate_LOS": "0x800964F8",
+        "CollisionGobjBasicUpdate_PathHuman": "0x80095BB0",
+        "CollisionGobjBasicUpdate_Path": "0x80095CF8",
+        "CollisionGobjBasicUpdate_Floor": "0x80096324",
+        "CollisionGobjUpdate": "0x80096364",
+        "MovementGobjUpdateVelocity": "0x8006A654",
+        "MovementGobjUpdatePosition": "0x80069C90",
+        "MovementBasicInfoReset": "0x80068874",
+        "EGSFrameSetPosition": "0x800258D4"
+      },
+      "target_sha256": "d7ba26a0fc308aae944ad01851834250b3a6657a2123aaf011bc2f1ce914cf7a",
+      "sf2_prototype_address": "0x80065E80",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 SYPHON.MAP by position and size (480 bytes in both)."
+    },
+    {
       "name": "iMovementUpdateLoop0",
       "address": "0x8006AD5C",
       "size": 84,
