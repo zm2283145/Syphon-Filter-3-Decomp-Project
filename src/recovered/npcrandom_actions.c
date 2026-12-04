@@ -13,11 +13,7 @@ void NPCRandomActions(uint8_t *npc)
     uint8_t *state = *(uint8_t **)(npc + 28);
     uint8_t *ai = *(uint8_t **)(state + 8);
 
-<<<<<<< HEAD
     if (!EGSDisplayHMDInActiveSector(**(void ***)(gPlayerInfo + 248), *(void **)(npc + 8)))
-=======
-    if (!EGSDisplayHMDInActiveSector(**(void ***)(gPlayerInfo + 224), *(void **)(npc + 8)))
->>>>>>> origin/main
         return;
     if (!(**(uint32_t **)(npc + 20) & 0x80000))
         return;

@@ -1,11 +1,13 @@
-# EGSDeviceProtectedCall / EGSDeviceProtectReturn / _patch1Array / _Patch1 - SF3 retail SCUS_946.40 0x800111B0..0x80011383
-# (212 + 120 + 48 + 88 bytes; all four names and sizes from the SF2 prototype SYPHON.MAP, same order and sizes in SF2).
+# EGSDeviceProtectedCall / EGSDeviceProtectReturn - SF3 retail SCUS_946.40 0x800111B0..0x800112FB (212 + 120 bytes).
+# The module continues with _patch1Array (0x800112FC, 48 zero bytes, a data buffer inside .text that is left out of the
+# code count - config/main_code_exclusions.json) and _Patch1 (src/asm/patch1.s). All four names and sizes are from the
+# SF2 prototype SYPHON.MAP, same order and sizes in SF2.
 #
 # Judged hand-written assembly: EGSDeviceProtectedCall saves every s-register plus fp AND its argument registers a0-a3,
 # stores sp/ra into globals through $at so EGSDeviceProtectReturn can unwind from anywhere (it reloads sp from a global
 # and restores the saved registers - a setjmp/longjmp pair), calls through jalr t0; _Patch1 takes its inputs in
 # t0/t5-t8 (non-ABI), uses the trapping add and li into $at, and writes into the 48-byte _patch1Array buffer that lives
-# in .text (12 zero words, kept here as .word 0).
+# in .text (12 zero words; see patch1.s).
 # Globals are left as numeric addresses (no confirmed names): 0x80121AE0 (read), 0x80121AF0/AF4/AF8/AFC (saved
 # state, sp, ra, a2), bytes 0x80121B02/B03/B04.
 #
@@ -108,49 +110,3 @@ EGSDeviceProtectReturn:
 	jr	$ra
 	nop
 	.end	EGSDeviceProtectReturn
-
-	.globl	_patch1Array
-	.ent	_patch1Array
-_patch1Array:
-	.word	0
-	.word	0
-	.word	0
-	.word	0
-	.word	0
-	.word	0
-	.word	0
-	.word	0
-	.word	0
-	.word	0
-	.word	0
-	.word	0
-	.end	_patch1Array
-
-	.globl	_Patch1
-	.ent	_Patch1
-_Patch1:
-	lui	$t1, %hi(_patch1Array)
-	addiu	$t1, $t1, %lo(_patch1Array)
-	sll	$t6, $t6, 0x2
-	add	$t6, $t6, $t1
-	lw	$t1, 0($t5)
-	lw	$t3, 0($t7)
-	sw	$t5, 0($t6)
-	sw	$t1, 4($t6)
-	addiu	$at, $zero, 1
-	bne	$t8, $at, .Lother_half
-	lui	$t4, 0xffff
-	and	$t3, $t3, $t4
-	andi	$t4, $t1, 0xffff
-	or	$t3, $t3, $t4
-.Lstore:
-	sw	$zero, -8($t0)
-	jr	$t0
-	sw	$t3, 8($t6)
-.Lother_half:
-	beq	$t8, $zero, .Lstore
-	and	$t1, $t1, $t4
-	andi	$t4, $t3, 0xffff
-	j	.Lstore
-	or	$t3, $t1, $t4
-	.end	_Patch1

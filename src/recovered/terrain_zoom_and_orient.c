@@ -12,12 +12,12 @@ void TerrainZoomAndOrient(SfAddress gobj, uint32_t x, uint32_t z, int32_t zoom, 
     extern void movementExecuteResetFunction_ByDirection(void (*function)(void), SfAddress gobj, uint32_t x, uint32_t z, uint32_t e);
     extern void iTerrainZoom(SfAddress gobj, int32_t zoom);
 
-    if (*(int16_t *)(**(uint8_t ***)(gPlayerInfo + 0xE0) + 0x1A0) != zoom || force) {
+    if (*(int16_t *)(**(uint8_t ***)(gPlayerInfo + 0xF8) + 0x1A0) != zoom || force) {
         movementExecuteResetFunction_ByDirection(MovementGobjTeleport, gobj, x, z, 0);
     } else {
         movementExecuteResetFunction_ByDirection(MovementGobjRequestTeleport, gobj, x, z, 0);
     }
-    if (*(int16_t *)(**(uint8_t ***)(gPlayerInfo + 0xE0) + 0x1A0) != zoom) {
+    if (*(int16_t *)(**(uint8_t ***)(gPlayerInfo + 0xF8) + 0x1A0) != zoom) {
         iTerrainZoom(gobj, zoom);
         iTerrainZoom(gobj, zoom);
     }

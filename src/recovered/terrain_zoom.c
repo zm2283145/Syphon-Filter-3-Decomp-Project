@@ -10,7 +10,7 @@ void TerrainZoom(SfAddress gobj, uint32_t rotation, int32_t zoom, uint8_t force)
     extern void MovementGobjRequestTeleport(void);
     extern void movementExecuteResetFunction_ByRotation(void (*function)(void), SfAddress gobj, uint32_t rotation, uint32_t c);
     extern void iTerrainZoom(SfAddress gobj, int32_t zoom);
-    int32_t changed = *(int16_t *)(**(uint8_t ***)(gPlayerInfo + 0xE0) + 0x1A0) != zoom;
+    int32_t changed = *(int16_t *)(**(uint8_t ***)(gPlayerInfo + 0xF8) + 0x1A0) != zoom;
     if (changed) {
         SysStopXA();
     }
