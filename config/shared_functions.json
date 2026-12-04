@@ -52,6 +52,65 @@
   },
   "functions": [
     {
+      "name": "SysStopXA",
+      "source_path": "src/recovered/sys_stop_xa.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800907A4",
+      "size": 240,
+      "target_sha256": "dd67a877c1bb5eb20e007967ef7c63a48cad4e3e5dbd8c06fd29eb4132f76e26",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "mSndCallbackInfo": "0x801388A0",
+        "SysPostMessage": "0x8002B608",
+        "snd_StopXA": "0x800FBD80",
+        "SysFlushXA": "0x8008F508"
+      },
+      "source_provenance": "Ported from the SF2 matched source (claude/sf2-main-b). SysStopXA: SYPHON.MAP name (SF2 counterpart, same size; xs.py masked match 1.00). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iShadowAddIfSlotAvailable",
+      "source_path": "src/recovered/shadow_add_if_slot_available.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B1E80",
+      "size": 276,
+      "target_sha256": "d9a3207c2159a39fd95bb155a702ef35fbb8e2b21f3cfa6501cea63fabb41d93",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "mShadowPool": "0x8014030C",
+        "mShadowRequestList": "0x8012272C",
+        "EGSDisplaySetupTransformWorldToScreen": "0x80013AF0",
+        "iShadowAdd": "0x800B1DD0",
+        "iShadowBuildSlot": "0x800B1A64"
+      },
+      "source_provenance": "Ported from the SF2 matched source (claude/sf2-main-b). iShadowAddIfSlotAvailable: SYPHON.MAP name by position (SF2 counterpart, same 276 bytes); callee 0x800B1A64 authored name iShadowBuildSlot. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "snd_ProcessEventList",
+      "source_path": "src/recovered/snd_process_event_list.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80107B84",
+      "size": 216,
+      "target_sha256": "9eb94311f875eff3468c2920c61eded0605a97256f395a0755677ccca6fecae6",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gEventListHead": "0x801221C4",
+        "gLockoutEventProcessing": "0x801221C8",
+        "gSEventsPaused": "0x801221CC",
+        "snd_RemoveEvent": "0x80107C5C"
+      },
+      "source_provenance": "Ported from the SF2 matched source (claude/sf2-main-b). snd_ProcessEventList: SYPHON.MAP name (989snd, SF2 counterpart, same 216 bytes). Compiler gcc-2.8.1-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iEdgeGobjExtractEdgesFromNearFaces",
       "source_path": "src/recovered/edge_gobj_extract_edges_from_near_faces.c",
       "source_project": "sf3_reconstruction",
