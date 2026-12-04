@@ -30930,6 +30930,27 @@
       }
     },
     {
+      "name": "EGSDisplayTransformWorldPointToScreen",
+      "address": "0x80015FC8",
+      "size": 288,
+      "source_path": "src/recovered/egs_display_transform_world_point_to_screen.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "EGSDeviceGraphicsGetResolution": "0x80021F88",
+        "EGSFrameGetMatrix": "0x80024E28",
+        "EGSGeometry_ReverseTransformPoint": "0x800290D0",
+        "EGSMathFIXDiv": "0x80010698",
+        "EGSMathFIXMul": "0x80010654"
+      },
+      "target_sha256": "94b8bb307b20206c860f519adcf0037812be7712ddd491c04ffb21140fe6bf36",
+      "sf2_prototype_address": "0x80015B08",
+      "source_project": "sf2",
+      "source_provenance": "Ported unchanged from the SF2 main-a source (sf2_egsdisplay_transform_world_point_to_screen.c). Name from SF2 SYPHON.MAP."
+    },
+    {
       "address": "0x8002C6EC",
       "target_sha256": "eeba23b47a7c7c1e670e2706338f7c42dcf82c2e222308335a0ea4fa74e95e57",
       "linker_symbols": {
@@ -31301,6 +31322,24 @@
       "sf2_prototype_address": "0x8001602C",
       "source_project": "sf2",
       "source_provenance": "Decompiled from SF3 retail. Name from the SF2 disc4 SYPHON.MAP by position (EGSDisplayHMDCache follows EGSDisplayHAStop in both games; SF3 372 vs SF2 396 bytes). Cache record/entry layout names are guesses."
+    },
+    {
+      "name": "EGSDisplayRegisterHMD",
+      "address": "0x80016660",
+      "size": 164,
+      "source_path": "src/recovered/egs_display_register_hmd.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gHMDVertTriplets": "0x80122234",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "d21560a1a752c325b4fb39354f43c2696359469dcab5914712df0cfff0bf640e",
+      "sf2_prototype_address": "0x800161B8",
+      "source_project": "sf2",
+      "source_provenance": "Ported unchanged from the SF2 main-a source (sf2_egsdisplay_register_hmd.c). Name from SF2 SYPHON.MAP."
     },
     {
       "name": "InitPointSources",
@@ -36620,6 +36659,31 @@
       "sf2_prototype_address": "0x8002644C",
       "source_project": "sf3",
       "source_provenance": "Decompiled from SF3 retail; name and globals from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "EGSFileStreamPause",
+      "address": "0x80027178",
+      "size": 336,
+      "source_path": "src/recovered/egs_file_stream_pause.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "gStreamFilePointer": "0x80121B38",
+        "gIsStreamingFlag": "0x80121B3C",
+        "gEndOfStreamCallback": "0x80121B40",
+        "gCheckEndOfStreamCallbackID": "0x80121B44",
+        "gCheckStreamReadyCallbackID": "0x80121B48",
+        "EGSDeviceCounterUnsetPeriodicCallback": "0x80022F20",
+        "CdControl": "0x800F8B80",
+        "fileCallErrorCallback": "0x80026F14",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "3465cb8a474f4622486996b7e0d5f08cb74885162fb41d8c4445d4daedb9d9b5",
+      "sf2_prototype_address": "0x80026534",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 SYPHON.MAP (0x80026534, same 336-byte size)."
     },
     {
       "name": "EGSFileClose",
@@ -48292,6 +48356,24 @@
       "sf2_prototype_address": "0x80054F40",
       "source_project": "sf3",
       "source_provenance": "Authored for SF3 following the SF1 main-a source of _LOSPointAlongDirection; names from the SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "_LOSPointAlongAngleDirectionYXZ",
+      "address": "0x80058AA8",
+      "size": 248,
+      "source_path": "src/recovered/los_point_along_angle_direction_yxz.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "sf_los_unit_z_8010D138": "0x8010D138",
+        "EGSGeometry_VectorRotateYXZ": "0x80027ECC",
+        "EGSMathFIXMul": "0x80010654",
+        "_LOSPoint2Point": "0x80058608"
+      },
+      "target_sha256": "5d87fc554e7b405390e2e1eb43a817eca8d56cd733b78a52fed45341865624fd",
+      "sf2_prototype_address": "0x80055000",
+      "source_project": "sf2",
+      "source_provenance": "Ported unchanged from the SF2 main-a source (sf2__lospoint_along_angle_direction_yxz.c); rodata unit-Z vector at SF3 0x8010D138. Name from SF2 SYPHON.MAP."
     },
     {
       "name": "iFadeColor",
