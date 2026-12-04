@@ -52,6 +52,23 @@
   },
   "functions": [
     {
+      "name": "snd_SRAMFree",
+      "source_path": "src/recovered/snd_sram_free.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80108168",
+      "size": 284,
+      "target_sha256": "eb5329e21c0202fb41bf87c98324fdd0d0e7edae422d8a12b0df9c8853e0c0e5",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gSRAMFreeNodeStorage": "0x80146720",
+        "snd_SRAMRemoveNode": "0x80108434",
+        "snd_SRAMAddNode": "0x801084EC"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). snd_SRAMFree: Compiler gcc-2.8.1-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "UseRemoveUseString",
       "source_path": "src/recovered/use_remove_use_string.c",
       "source_project": "sf3_reconstruction",
