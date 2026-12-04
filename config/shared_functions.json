@@ -52,6 +52,21 @@
   },
   "functions": [
     {
+      "name": "CollisionGobj2ConstrainingEdge",
+      "source_path": "src/recovered/collision_gobj_2_constraining_edge.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80092460",
+      "size": 1080,
+      "target_sha256": "be2f9b8c554a6192221c139e0f5aa60317563afdd16ecda5e5f7f3104cf25334",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "GTEMath_VectorNormal": "0x80010B14",
+        "EGSMathFIXMul": "0x80010654"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (SF2 CollisionGobj2ConstrainingEdge 0x8008B044 1080, same size, unmatched in SF2). CollisionGobj2ConstrainingEdge: SYPHON.MAP name by position (SF2 order CollisionGobjBasicInit, CollisionGobj2ConstrainingEdge, CollisionGobjSetGrabInfo; same size, callees GTEMath_VectorNormal and EGSMathFIXMul x12). Tests the gobj's reference point(s) (body position, or the two hand bones for object type 8, plus an offset) against an edge plane through 'point' along 'edge': sets the two hit flags and the push-out vector (halved when both sides hit). The dot product goes through an addressable local (EDGE_DOT macro) as retail reloads it after each push store. Parameter names are authored. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "SoundProcessThreat",
       "source_path": "src/recovered/sound_process_threat.c",
       "source_project": "sf3_reconstruction",
