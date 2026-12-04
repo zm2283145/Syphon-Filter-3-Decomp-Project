@@ -52,6 +52,49 @@
   },
   "functions": [
     {
+      "name": "snd_SoundTickHandler",
+      "source_path": "src/recovered/snd_sound_tick_handler.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x801078A4",
+      "size": 496,
+      "target_sha256": "85a3f60983df0642fb87bbac941e3aa7bf95ada6b7f048d56b9b200f0fedff92",
+      "compiler": "gcc-2.8.1-psx",
+      "compiler_extra_flags": [
+        "-fno-schedule-insns2"
+      ],
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8",
+        "--absolute-externs=gVoiceAllocatorInUse,gTickAttentionNeeded,gAwaitingKeyOn,gKeyedOffVoices,gKeyedOnVoices"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gSoundTickBusy": "0x801221C0",
+        "gLockMasterTick": "0x801221BC",
+        "gVoiceAllocatorInUse": "0x80122170",
+        "gTickAttentionNeeded": "0x80122168",
+        "gSoundTickCount": "0x801221B0",
+        "gAwaitingKeyOn": "0x80122178",
+        "gKeyedOffVoices": "0x80122184",
+        "gKeyedOnVoices": "0x80122180",
+        "gEnvelopeStatus": "0x80146270",
+        "gAutoFreeState": "0x80146258",
+        "gChannelStatus": "0x80145AC0",
+        "g_sndproc_MIDITickProc": "0x801221B4",
+        "g_sndproc_XATickProc": "0x801221B8",
+        "MyGP": "0x80108034",
+        "TheirGP": "0x8010804C",
+        "snd_CheckStop": "0x80100120",
+        "SpuGetVoiceEnvelope": "0x8010AAA0",
+        "snd_VoiceIsDone": "0x801000A0",
+        "snd_KeyOffVoice": "0x801001C4",
+        "snd_ProcessEventList": "0x80107B84",
+        "snd_StopPendingVoices": "0x800FFFEC",
+        "snd_StartPendingVoices": "0x800FFF60"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (989snd, SF2 prototype counterpart unmatched). snd_SoundTickHandler: SYPHON.MAP name (989snd tick: MyGP/TheirGP bracket, gSoundTickBusy/gLockMasterTick guard, per-voice envelope auto-free, event list, MIDI/XA tick procs, pending voice stop/start). Built with -fno-schedule-insns2 (compiler_extra_flags): retail keeps 'move v0,zero' right after the TheirGP call, before the register restores; with sched2 it moves below them. Compiler gcc-2.8.1-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iHotboxAddToQueue",
       "source_path": "src/recovered/hotbox_add_to_queue.c",
       "source_project": "sf3_reconstruction",
