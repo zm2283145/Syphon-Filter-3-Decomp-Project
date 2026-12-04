@@ -39770,6 +39770,20 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_egsdisplay_remove_damage.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "EGSDisplayHASetCurrentFrame",
+      "address": "0x80017660",
+      "size": 300,
+      "source_path": "src/recovered/egs_display_ha_set_current_frame.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "EGSDisplayGetHA": "0x800161E0"
+      },
+      "target_sha256": "8021d87cdfe331bda2422690a97ae40af8b5f42ad7f309bab945e1038dd0cdb3",
+      "sf2_prototype_address": "0x80017174",
+      "source_project": "sf3",
+      "source_provenance": "Recovered from SF3 retail. SF2 disc4 SYPHON.MAP supplies the name by position between EGSDisplayRemoveDamage and EGSDisplaySetAlternateViewpoint."
+    },
+    {
       "name": "CdIntToPos",
       "source_path": "src/recovered/cd_position.c",
       "source_project": "sf2",
