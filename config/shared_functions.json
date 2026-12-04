@@ -48776,7 +48776,7 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_billboard_animate.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
-      "name": "AnimFaceCalculateUnitNormal",
+      "name": "EGSAnimFaceCalculateUnitNormal",
       "address": "0x80018458",
       "size": 264,
       "source_path": "src/recovered/anim_face_calculate_unit_normal.c",
@@ -48789,7 +48789,7 @@
       "target_sha256": "e091eca4e7779e728d71155263a89a8575bfeb1a6e0f952c39f0588b91d1efb9",
       "sf2_prototype_address": "0x8009605C",
       "source_project": "sf2",
-      "source_provenance": "Ported from SF2 src/recovered/anim_face_normal.c (SF2 agent source) with the SF3 operand order of OuterProduct0; name from SF2 disc4 SYPHON.MAP. Same map name as the routine at 0x8009D798; its report unit carries the address."
+      "source_provenance": "Ported from SF2 src/recovered/anim_face_normal.c (SF2 agent source) with the SF3 operand order of OuterProduct0; SF3-only duplicate of AnimFaceCalculateUnitNormal (the SYPHON.MAP name belongs to SF3 0x8009D798, after LOSVerifyHits); name EGSAnimFaceCalculateUnitNormal is a GUESS."
     },
     {
       "name": "iEGSDisplayGMDFind",
@@ -48799,7 +48799,7 @@
       "compiler": "gcc-2.7.2-psx",
       "assembler_flags": [],
       "linker_symbols": {
-        "AnimFaceCalculateUnitNormal": "0x80018458"
+        "EGSAnimFaceCalculateUnitNormal": "0x80018458"
       },
       "target_sha256": "ed1e55cbc1d6e4bb84776eb3e1bf107328bb4b22ee795165d4dd45c66dcb2023",
       "source_project": "sf3",
