@@ -52,6 +52,20 @@
   },
   "functions": [
     {
+      "name": "iCollisionGobjUpdateFallState",
+      "source_path": "src/recovered/collision_gobj_update_fall_state.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80093A84",
+      "size": 764,
+      "target_sha256": "bb37e8412f9dc54c714437e9d0ff8b6349a17dc2b03fff2aa36f763953f4f0fc",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "LevelGetDeathLandDistance": "0x8002F2F8"
+      },
+      "source_provenance": "Ported from SF2 matched source (claude/sf2-main-b collision_gobj_update_fall_state.c, via SF3 main-a masked search). iCollisionGobjUpdateFallState (SYPHON.MAP name, SF2 byte-match counterpart) Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iCollisionGobjGetRelativeVelocityAndRelativeForce",
       "source_path": "src/recovered/collision_gobj_get_relative_velocity_and_relative_force.c",
       "source_project": "sf3_reconstruction",
