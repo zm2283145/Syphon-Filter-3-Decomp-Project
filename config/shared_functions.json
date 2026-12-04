@@ -52,6 +52,21 @@
   },
   "functions": [
     {
+      "name": "iCollisionGobjBasicUpdate_PathCollision",
+      "source_path": "src/recovered/collision_gobj_path_collision.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80095364",
+      "size": 1212,
+      "target_sha256": "6b6c8b99a554b33d17a8c64c95958ec99bc1c78c01cbf7dc0e5643febc3506f8",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mCollisionDetectorOffset": "0x8010D760",
+        "EGSMathFIXMul": "0x80010654"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iCollisionGobjBasicUpdate_PathCollision: SYPHON.MAP name by position (SF2 prototype, same 1212-byte size, three EGSMathFIXMul calls). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iCollisionGobjBasicUpdate_PathMovement",
       "source_path": "src/recovered/collision_gobj_path_movement.c",
       "source_project": "sf3_reconstruction",
