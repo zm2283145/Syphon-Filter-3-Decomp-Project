@@ -1962,7 +1962,7 @@
       "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). TerrainZoomAndOrient: SYPHON.MAP name by position (between TerrainZoom and TerrainFuckWithMyHead) with the same SF2 references (MovementGobjTeleport/MovementGobjRequestTeleport, movementExecuteResetFunction_ByDirection, iTerrainZoom - called twice in SF3). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
-      "name": "iPickupObjectCrateOpened",
+      "name": "iPickupFromCrate",
       "source_path": "src/recovered/pickup_object_crate_opened.c",
       "source_project": "sf3_reconstruction",
       "address": "0x800AE574",
@@ -1979,7 +1979,7 @@
         "EGSDisplayRemoveDamage": "0x8001761C",
         "EGSAnimShowDetailDef": "0x80018384"
       },
-      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iPickupObjectCrateOpened: GUESSED name (SF3-only routine between iPickupEquipSound and PickupObjectOpenCrate, no SYPHON.MAP counterpart): plays the object's song and, for a model with a detail definition whose anim has flag 8, removes the damage decals and shows the detail definition. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iPickupFromCrate: SYPHON.MAP name by position (SF2 prototype 0x800A9CB8, same 248-byte size, directly before PickupObjectOpenCrate; identified by SF2 main-b round 9): plays the object's song and, for a model with a detail definition whose anim has flag 8, removes the damage decals and shows the detail definition. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
       "name": "LOSCopySortedHits",
