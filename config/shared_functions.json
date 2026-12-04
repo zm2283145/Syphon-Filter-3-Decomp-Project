@@ -201,7 +201,7 @@
       "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). RELOC_OBJ_SCEN: SYPHON.MAP name by position (SF2 0x800BCD04, same size and references). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
-      "name": "iScriptEventRun",
+      "name": "iScriptEvent",
       "source_path": "src/recovered/script_event_run.c",
       "source_project": "sf3_reconstruction",
       "address": "0x800B6894",
@@ -219,12 +219,12 @@
         "ssThis": "0x80122770",
         "PushScriptState": "0x800B5C5C",
         "PopScriptState": "0x800B5CB4",
-        "iScriptEvent": "0x800B6838",
+        "iScriptEventSubtitle": "0x800B6838",
         "evgobjCheck": "0x800B6754",
         "evgenCheck": "0x800B67B8",
         "ssBlockExecute": "0x800B6330"
       },
-      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iScriptEventRun: guessed name - counterpart of the SF2 prototype SYPHON.MAP iScriptEvent (540 bytes); the name iScriptEvent is already used in the repositories for the 92-byte helper at 0x800B6838. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iScriptEvent: SYPHON.MAP name (counterpart of the SF2 prototype iScriptEvent, 540 bytes; renamed from the earlier guess iScriptEventRun, no new bytes); the 92-byte helper at 0x800B6838 is iScriptEventSubtitle (guessed name). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
       "name": "ssNpcTrackElevator",
@@ -6363,8 +6363,8 @@
       "source_provenance": "Ported from the SF2 repository matched source (src/recovered/shadow_set_color.c, compiler gcc-2.7.2-cdk); SF3 struct offsets/constants adjusted where SF3 differs. Name from the SF2 SYPHON.MAP counterpart (masked-relocation match with SF2 retail 0x800AF980); global names from the same MAP. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
-      "name": "iScriptEvent",
-      "source_path": "src/recovered/i_script_event.c",
+      "name": "iScriptEventSubtitle",
+      "source_path": "src/recovered/script_event_subtitle.c",
       "source_project": "sf3_reconstruction",
       "address": "0x800B6838",
       "size": 92,
@@ -6381,7 +6381,7 @@
         "TextAddWindow": "0x800A8700",
         "TextRemoveWindowNow": "0x800A8984"
       },
-      "source_provenance": "Ported from the SF2 repository matched source (src/recovered/script_subtitle.c, compiler gcc-2.7.2-cdk); SF3 struct offsets/constants adjusted where SF3 differs. Name from the SF2 SYPHON.MAP counterpart (masked-relocation match with SF2 retail 0x800B3644); global names from the same MAP. Whole function rebuilds byte-exact against SF3 retail."
+      "source_provenance": "Ported from the SF2 repository matched source (src/recovered/script_subtitle.c, compiler gcc-2.7.2-cdk); SF3 struct offsets/constants adjusted where SF3 differs. iScriptEventSubtitle: GUESSED name (the SF2 repositories call this 92-byte helper iScriptEvent, but the prototype SYPHON.MAP iScriptEvent is the 540-byte runner at 0x800B6894; masked-relocation match with SF2 retail 0x800B3644); global names from the same MAP. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
       "name": "ScriptFlush",
