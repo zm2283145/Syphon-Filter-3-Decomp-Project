@@ -52,6 +52,45 @@
   },
   "functions": [
     {
+      "name": "NPCActivate",
+      "source_path": "src/recovered/npc_activate.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80089434",
+      "size": 900,
+      "target_sha256": "a4b2e02df36a08253b0dbcf242ebac319d29aadfb3879d2fc58bbdd662ff821c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gGobjArray,gameObjectsInfo,generatorInfo,gWeaponInfo,pcPos"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gGobjArray": "0x80121C00",
+        "gameObjectsInfo": "0x80121BFC",
+        "generatorInfo": "0x80122308",
+        "gWeaponInfo": "0x80132B70",
+        "pcPos": "0x80137C38",
+        "gNpcAllOnRadarFlag": "0x80121EA0",
+        "EGSDisplayHMDCache": "0x800164EC",
+        "NPCListAdd": "0x80089338",
+        "MovementAddGobj": "0x80068FA8",
+        "WeaponReplace": "0x80065E10",
+        "CobjAddBulletCollisionBoxGobj": "0x80099D14",
+        "CobjAddCollisionBoxGobj": "0x80099DC4",
+        "PlayerCASInit": "0x8003B178",
+        "NPCPutFireOnNPCShow": "0x8007BA60",
+        "NPCSetLOSFirstSeen": "0x8007E12C",
+        "NPCSetSurrenderFlag": "0x8007B928",
+        "CASRequestAction": "0x80043DC4",
+        "NPCRadarAdd": "0x8007DF34",
+        "NPCGetGeneratorIndex": "0x80082750",
+        "NPCGetMoveMode": "0x8007DC4C",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027D88",
+        "SysPostMessage": "0x8002B608"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). NPCActivate: SYPHON.MAP name by position (SF2 order NPCListDelete, NPCActivate, NPCDeactivate; same callee sequence EGSDisplayHMDCache, NPCListAdd, MovementAddGobj, WeaponReplace, CobjAddBulletCollisionBoxGobj, PlayerCASInit, NPCPutFireOnNPCShow, CobjAddCollisionBoxGobj, NPCSetLOSFirstSeen, NPCSetSurrenderFlag, CASRequestAction, NPCRadarAdd, NPCGetGeneratorIndex, SysPostMessage, NPCGetMoveMode). Activates an inactive NPC: display cache, lists, movement, weapon and CAS init from gWeaponInfo, collision boxes, LOS first-seen when within 2560 of pcPos, pending surrender/crouch actions, radar, generator count and spawn message, move mode. Returns 0 if already active, else 1. Field names are authored. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "NPCDeactivate",
       "source_path": "src/recovered/npc_deactivate.c",
       "source_project": "sf3_reconstruction",
