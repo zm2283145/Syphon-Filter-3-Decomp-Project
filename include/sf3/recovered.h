@@ -321,12 +321,12 @@ int32_t SysXAGetQuipID(void);
 extern int16_t sf3_xa_quip_id_halfword;
 void snd_PauseAllMIDIStreams(void);
 void snd_UnpauseAllMIDIStreams(void);
-extern uint32_t sf3_midi_pause_word;
+extern uint32_t gPauseMIDIPlayback;
 void snd_UnlockEventProcessing(void);
 void snd_PauseAllSoundEvents(void);
 void snd_UnpauseAllSoundEvents(void);
 extern uint32_t sf3_event_processing_lock_word;
-extern uint32_t sf3_sound_event_pause_word;
+extern uint32_t gSEventsPaused;
 void snd_SetXACallbackFunction(uint32_t callback, uint32_t argument, uint32_t context);
 void SysXASetFrameCB(uint32_t argument);
 extern uint32_t sf3_xa_callback_word;
@@ -349,10 +349,10 @@ void iSndExciteShootCB(void);
 void SysSoundSetExciteConstant(uint32_t value);
 extern uint8_t sf3_shooting_excite_byte;
 extern uint8_t sf3_shooting_excite_clear_entry[];
-extern uint32_t sf3_sound_transferring;
+extern uint32_t gTransfering;
 extern SfAddress sf3_sound_transfer_callback;
 extern SfAddress sf3_sound_bank_head;
-extern SfAddress sf3_sound_midi_head;
+extern SfAddress gMIDIListHead;
 
 typedef struct SfStreamRequestView {
     SfAddress destination;

@@ -17864,13 +17864,13 @@
       }
     },
     {
-      "name": "sf3_sound_transferring",
+      "name": "gTransfering",
       "section": "sdata",
       "address": "0x8012214C",
       "size": 4,
       "target_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
       "source_path": "src/data/sdata_80121EC0.c",
-      "provenance": "gp-relative small global: start from code references (gp offsets / lui-lo pairs) or matched-code symbols; extent to the next referenced address.",
+      "provenance": "gp-relative small global: start from code references (gp offsets / lui-lo pairs) or matched-code symbols; extent to the next referenced address. SF2 disc 4 SYPHON.MAP names this word gTransfering; snd_InitLoader and snd_IsCurrentTransferComplete access the corresponding GP slot in both retail executables.",
       "linker_symbols": {
         "D_8010D890": "0x8010D890",
         "D_8010D8A0": "0x8010D8A0",
@@ -17909,13 +17909,13 @@
       }
     },
     {
-      "name": "sf3_sound_midi_head",
+      "name": "gMIDIListHead",
       "section": "sdata",
       "address": "0x80122158",
       "size": 4,
       "target_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
       "source_path": "src/data/sdata_80121EC0.c",
-      "provenance": "gp-relative small global: start from code references (gp offsets / lui-lo pairs) or matched-code symbols; extent to the next referenced address.",
+      "provenance": "gp-relative small global: start from code references (gp offsets / lui-lo pairs) or matched-code symbols; extent to the next referenced address. SF2 disc 4 SYPHON.MAP names this word gMIDIListHead; snd_FindMIDIBlock and snd_InitLoader access the corresponding GP slot in both retail executables.",
       "linker_symbols": {
         "D_8010D890": "0x8010D890",
         "D_8010D8A0": "0x8010D8A0",
@@ -18119,13 +18119,13 @@
       }
     },
     {
-      "name": "sf3_midi_pause_word",
+      "name": "gPauseMIDIPlayback",
       "section": "sdata",
       "address": "0x80122190",
       "size": 4,
       "target_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
       "source_path": "src/data/sdata_80121EC0.c",
-      "provenance": "gp-relative small global: start from code references (gp offsets / lui-lo pairs) or matched-code symbols; extent to the next referenced address.",
+      "provenance": "gp-relative small global: start from code references (gp offsets / lui-lo pairs) or matched-code symbols; extent to the next referenced address. SF2 disc 4 SYPHON.MAP names this word gPauseMIDIPlayback; snd_PauseAllMIDIStreams and snd_UnpauseAllMIDIStreams access the corresponding GP slot in both retail executables.",
       "linker_symbols": {
         "D_8010D890": "0x8010D890",
         "D_8010D8A0": "0x8010D8A0",
@@ -18344,13 +18344,13 @@
       }
     },
     {
-      "name": "sf3_sound_event_pause_word",
+      "name": "gSEventsPaused",
       "section": "sdata",
       "address": "0x801221CC",
       "size": 4,
       "target_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
       "source_path": "src/data/sdata_80121EC0.c",
-      "provenance": "gp-relative small global: start from code references (gp offsets / lui-lo pairs) or matched-code symbols; extent to the next referenced address.",
+      "provenance": "gp-relative small global: start from code references (gp offsets / lui-lo pairs) or matched-code symbols; extent to the next referenced address. SF2 disc 4 SYPHON.MAP names this word gSEventsPaused; snd_PauseAllSoundEvents and snd_UnpauseAllSoundEvents access the corresponding GP slot in both retail executables.",
       "linker_symbols": {
         "D_8010D890": "0x8010D890",
         "D_8010D8A0": "0x8010D8A0",

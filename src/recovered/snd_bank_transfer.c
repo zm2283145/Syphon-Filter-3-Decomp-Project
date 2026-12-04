@@ -2,7 +2,6 @@
 
 /* 989 Studios sound driver (989snd): start a sound-bank upload to SPU RAM (allocate or mark SRAM, relocate the bank's table pointers once, SpuWritePartly with the transfer callback). Name and global names (gTransfering, gTransferDoneCallback) from the SF2 SYPHON.MAP; compiled with gcc-2.8.1-psx. */
 
-extern int32_t gTransfering;
 extern SfAddress gTransferDoneCallback;
 uint32_t snd_SRAMMalloc(uint32_t size);
 uint32_t snd_SRAMMarkUsed(uint32_t addr, uint32_t size);

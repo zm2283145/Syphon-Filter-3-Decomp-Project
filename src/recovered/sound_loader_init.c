@@ -2,8 +2,8 @@
 
 void snd_InitLoader(void)
 {
-    sf3_sound_transferring = 0;
+    gTransfering = 0;
     sf3_sound_transfer_callback = 0;
     sf3_sound_bank_head = 0;
-    sf3_sound_midi_head = 0;
+    gMIDIListHead = 0;
 }

@@ -1,7 +1,7 @@
 #include "sf3/recovered.h"
 
 extern uint32_t sf3_event_processing_lock_word;
-extern uint32_t sf3_sound_event_pause_word;
+extern uint32_t gSEventsPaused;
 
 void snd_UnlockEventProcessing(void)
 {
@@ -10,10 +10,10 @@ void snd_UnlockEventProcessing(void)
 
 void snd_PauseAllSoundEvents(void)
 {
-    sf3_sound_event_pause_word = 1;
+    gSEventsPaused = 1;
 }
 
 void snd_UnpauseAllSoundEvents(void)
 {
-    sf3_sound_event_pause_word = 0;
+    gSEventsPaused = 0;
 }
