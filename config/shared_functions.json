@@ -52,6 +52,23 @@
   },
   "functions": [
     {
+      "name": "iCollisionGobjUpdateInAir",
+      "source_path": "src/recovered/collision_gobj_update_in_air.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800ABF10",
+      "size": 948,
+      "target_sha256": "80020b8ab5ee55f2d3a43082f5dbb491cf42ca67615129860bceec6c013779c5",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iCollisionGobjGetFaceBelow": "0x800ABB88",
+        "CollisionGobjSetFaceDepthInfo": "0x800922D0",
+        "ShadowCalculateProjectionMatrix": "0x800B2048",
+        "ShadowCalculateProjectionMatrixTranslation": "0x800B2488"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iCollisionGobjUpdateInAir: SYPHON.MAP name by position (SF2 prototype 0x800A40A0, 940 bytes, same callees). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "SysStopXA",
       "source_path": "src/recovered/sys_stop_xa.c",
       "source_project": "sf3_reconstruction",
