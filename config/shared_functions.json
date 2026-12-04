@@ -52,6 +52,41 @@
   },
   "functions": [
     {
+      "name": "NPCInitSlot",
+      "source_path": "src/recovered/npc_init_slot.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80088F38",
+      "size": 988,
+      "target_sha256": "36826dcc2b060ffc223ad2cc518377ba70f546d6a2847b3c858cffd25784c161",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=target,moveInfo,moveCASInfo,gameObjectsInfo,gWeaponInfo,pcPos"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "target": "0x80136A18",
+        "moveInfo": "0x80137C6C",
+        "moveCASInfo": "0x80137418",
+        "gameObjectsInfo": "0x80121BFC",
+        "gWeaponInfo": "0x80132B70",
+        "pcPos": "0x80137C38",
+        "pathInfo": "0x80122598",
+        "TargetInitGobj": "0x8004E24C",
+        "MovementGobjInit": "0x80068D78",
+        "MovementGobjInitCAS": "0x8006BF30",
+        "PhysicsGobjBasicInit": "0x8003A5F4",
+        "CollisionGobjBasicInit": "0x800923E8",
+        "npcMovementGobjSetPathEndPoints": "0x80079B34",
+        "LevelGetPathInfo": "0x8002DF1C",
+        "npcFindPathPointLink": "0x8007C664",
+        "EGSFrameSetOrientation": "0x80025B64",
+        "EGSFrameGetOrientation": "0x80025758",
+        "SysPostMessage": "0x8002B608"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (SF2 NPCInitSlot 0x80082910 1032 is unmatched; SF3 differs). NPCInitSlot: SYPHON.MAP name by position (SF2 order NPCLosCheck, NPCInitSlot, NPCUninitSlot; same callee sequence TargetInitGobj, MovementGobjInit, MovementGobjInitCAS, PhysicsGobjBasicInit, CollisionGobjBasicInit, npcMovementGobjSetPathEndPoints, SysPostMessage, LevelGetPathInfo, npcFindPathPointLink, EGSFrameSetOrientation, EGSFrameGetOrientation). Binds an NPC gobj to slot 'slot': target, movement and movement-CAS blocks (target/moveInfo/moveCASInfo arrays, SYPHON.MAP names by reference order), physics/collision init, path end points, path-done message, initial facing towards the first path link, AI state defaults and the player position. Field names are authored. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "NPCActivate",
       "source_path": "src/recovered/npc_activate.c",
       "source_project": "sf3_reconstruction",
