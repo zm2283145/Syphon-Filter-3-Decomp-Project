@@ -52,6 +52,18 @@
   },
   "functions": [
     {
+      "name": "CollisionGobjSetGrabInfo",
+      "source_path": "src/recovered/collision_gobj_set_grab_info.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80092898",
+      "size": 432,
+      "target_sha256": "702b0ff1a19333d375e3fb7bdb02ac5db09e57b9f019273bc44baddc272d7bd0",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "source_provenance": "Ported from SF2 claude/sf2-main-b collision_gobj_set_grab_info.c (SF2 0x80090054, same 432 bytes). CollisionGobjSetGrabInfo: SYPHON.MAP name (byte-identical SF2 counterpart, masked match 108/108). Installs a new grab-info record in the gobj collision mode block (+0x118); type from previous record or flags, id from the current grab target; type >= 15 rejected. Field names are authored. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "snd_PanSweepEventProc",
       "source_path": "src/recovered/snd_pan_sweep_event_proc.c",
       "source_project": "sf3_reconstruction",
