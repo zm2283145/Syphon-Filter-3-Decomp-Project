@@ -3112,6 +3112,64 @@
         "EGSDisplayAddPoly": "0x80012960"
       },
       "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "iReinitMpInfo",
+      "scope": "title2_overlay",
+      "address": "0x801512C8",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 64,
+      "target_sha256": "adb1ede5a6d320ac1a7eafaec72ad3b8c6af11dfdfad5b18aa5d13dbe25082c6",
+      "target_file": "BIN/TITLE2.OVL",
+      "target_file_offset": "0x978",
+      "target_file_sha256": "e26d0786c2f67950faf0de9055738e155776e2f03697b958023974ac230d0efe",
+      "source_path": "src/recovered/title2_i_reinit_mp_info.c",
+      "linker_symbols": {
+        "gMpGameInfo": "0x8012D6AC"
+      },
+      "sf2_name": "iReinitMpInfo",
+      "sf2_source": "src/recovered/title_overlay_ovla.c",
+      "sf2_manifest": "overlay_functions.json",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "Title2Function_0195C",
+      "scope": "title2_overlay",
+      "address": "0x801522AC",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 592,
+      "target_sha256": "ed26fb4c5e16de34f6e1bc7854e05d79b5d72ef24bd59bf336ae764a20eb79e2",
+      "target_file": "BIN/TITLE2.OVL",
+      "target_file_offset": "0x195C",
+      "target_file_sha256": "e26d0786c2f67950faf0de9055738e155776e2f03697b958023974ac230d0efe",
+      "source_path": "src/recovered/title2_function_0195c.c",
+      "linker_symbols": {
+        "mTitleSelection": "0x8015E5C0",
+        "mTitleSelectionCorners": "0x8015E2D8",
+        "iSetSelection": "0x801521D0"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "source_provenance": "Authored from the SF3 retail TITLE2 disassembly; no SF1/SF2 source."
+    },
+    {
+      "name": "iKillCursor",
+      "scope": "title2_overlay",
+      "address": "0x801524FC",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 96,
+      "target_sha256": "b25cef72a1cd0268b97740a622e47f4ae9f1a5969f86bbf12432ef2fb34b755a",
+      "target_file": "BIN/TITLE2.OVL",
+      "target_file_offset": "0x1BAC",
+      "target_file_sha256": "e26d0786c2f67950faf0de9055738e155776e2f03697b958023974ac230d0efe",
+      "source_path": "src/recovered/title2_function_0195c.c",
+      "linker_symbols": {
+        "mTitleSelection": "0x8015E5C0",
+        "mTitleSelectionCorners": "0x8015E2D8",
+        "iSetSelection": "0x801521D0"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "source_provenance": "Authored from the SF3 retail TITLE2 disassembly; no SF1/SF2 source.",
+      "name_source": "Name the existing TITLE2 rows link at 0x801524FC (SF2 SYPHON.MAP iKillCursor)."
     }
   ]
 }

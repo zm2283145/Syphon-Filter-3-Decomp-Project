@@ -6,13 +6,13 @@
 `gTransfering`, `gMIDIListHead`, `gPauseMIDIPlayback` and `gSEventsPaused` remain
 naming-only changes, with zero new bytes. The previously published constructor
 `iGameCameraScriptedCamCreateSplineFromPath` at `0x80038F58` adds 528 bytes.
-The edge-caller pointer-width fix added zero new matching credit. This
-revision adds two ovl-b overlay C functions / 432 code bytes. The two deferred
-routines below are not included.
+The edge-caller pointer-width fix added zero new matching credit. Recent
+revisions add seven ovl-b overlay C functions / 2,528 code bytes (432 + 1,344
+MENU/INIT, then 752 TITLE2). The held ports below are not included.
 
 ## SF2-derived ovl-b ports
 
-Four routines now match the complete retail routine and the entire
+Seven routines now match the complete retail routine and the entire
 emitted `.text` allocation, with no other allocated sections and no profile
 or assembler changes (`gcc-2.7.2-psx`, the existing ovl-b recipe):
 
@@ -22,13 +22,18 @@ or assembler changes (`gcc-2.7.2-psx`, the existing ovl-b recipe):
 | `SetupMultiplayer` | `BIN/INIT.OVL+0x46BC` | `0x80163034` | 224 | [source](../src/recovered/init_setup_multiplayer.c) |
 | `iMenuTextFinallyHere` | `BIN/MENU.OVL+0x7C94` | `0x8014E5E4` | 396 | [source](../src/recovered/menu_i_menu_text_finally_here.c) |
 | `MenuFunction_07E20` | `BIN/MENU.OVL+0x7E20` | `0x8014E770` | 948 | [source](../src/recovered/menu_i_menu_text_finally_here.c) |
+| `iReinitMpInfo` | `BIN/TITLE2.OVL+0x978` | `0x801512C8` | 64 | [source](../src/recovered/title2_i_reinit_mp_info.c) |
+| `Title2Function_0195C` | `BIN/TITLE2.OVL+0x195C` | `0x801522AC` | 592 | [source](../src/recovered/title2_function_0195c.c) |
+| `iKillCursor` | `BIN/TITLE2.OVL+0x1BAC` | `0x801524FC` | 96 | [source](../src/recovered/title2_function_0195c.c) |
 
 Names follow the SF2 sources; SF3 layout differences (slider table offset,
 1428-byte player record) come from the retail disassembly. The MENU
 `iMenuTextFinallyHere` port is paired in one source with its uncredited
 948-byte successor, written from the retail disassembly (no SF1/SF2 source
-exists for it), so the combined 1,344-byte `.text` is exactly the retail lease. This is C overlay
-credit only, with no data, ASM, SDK or regional credit.
+exists for it), so the combined 1,344-byte `.text` is exactly the retail lease.
+The TITLE2 cursor stepper at `+0x195C` and `iKillCursor` have no SF1/SF2
+source; both are written from the retail disassembly and share one 688-byte
+`.text`. This is C overlay credit only, with no data, ASM, SDK or regional credit.
 
 Held, not credited: four further SF2 port placements (`iSetupMpOptions`,
 `SysInitMenuSoundBank`, `iLeaveTally` and the MENU2 copy of
