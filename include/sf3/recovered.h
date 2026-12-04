@@ -729,7 +729,7 @@ extern char gStallName[];
 extern const char sf3_stall_name_format;
 /* The selected address view aliases the streaming base in these builds. */
 extern uint8_t sf3_stall_selected_texture_cache[];
-void InterfaceSetMode(uint32_t first, uint32_t second);
+uint32_t InterfaceSetMode(uint32_t first, uint32_t second);
 void InterfaceSetDoneCallback(uint32_t first, SfAddress callback);
 void SysPauseXA(uint32_t value);
 int32_t sprintf(char *destination, const char *format, ...);
@@ -840,7 +840,7 @@ extern const char sf3_change_fog_format[], sf3_change_sound_format[];
 extern const char sf3_change_overlay_name[];
 void ClearImage(const SfRectangleView *rectangle, uint32_t red,
                 uint32_t green, uint32_t blue);
-void EGSFileOpenFog(const char *name);
+int EGSFileOpenFog(const char *name);
 void sf3_change_init_sound(const char *name, uint32_t second,
                            uint8_t *opaque, uint32_t fourth);
 void sf3_change_clear_heap(SfAddress heap);

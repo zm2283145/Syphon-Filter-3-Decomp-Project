@@ -1,4 +1,4 @@
-# iEGSDisplayAnimateFromStream - SF3 retail SCUS_946.40 0x8001CB3C, 612 bytes (SF2 SYPHON.MAP name)
+# iEGSDisplayAnimateFromStream - SF3 retail SCUS_946.40 0x8001CB3C, 608 bytes (SF2 SYPHON.MAP name)
 #
 # Judged hand-written assembly: trapping addi stack adjust, hand-ordered saves, non-gcc register discipline; gcc 2.7.2 cannot emit cop2 code and never lays frames out this way.
 # Matched as an assembly source file (user decision 2026-12-03 10:44, second).
@@ -175,5 +175,4 @@ iEGSDisplayAnimateFromStream:
 	lw	$s0, 24($sp)
 	jr	$ra
 	addi	$sp, $sp, 44
-	nop
 	.end	iEGSDisplayAnimateFromStream

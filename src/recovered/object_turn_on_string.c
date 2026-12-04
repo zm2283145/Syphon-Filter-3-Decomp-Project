@@ -13,7 +13,7 @@ void ObjectTurnOnString(int16_t *object)
         int16_t object_subtype[20];
         char *string[20];
     } gObjectStringTable;
-    extern struct { uint8_t unknown_00[0xd8]; int32_t interface; uint8_t unknown_dc[0x480]; } gPlayerInfo[];
+    extern struct { uint8_t unknown_00[0xf0]; int32_t interface; uint8_t unknown_f4[0x468]; } gPlayerInfo[];
     extern int32_t InterfaceAddMarker(int32_t interface, int16_t *object, char *string, int32_t color);
     int32_t count = mHStringObjectInfo.count;
     uint8_t *info;

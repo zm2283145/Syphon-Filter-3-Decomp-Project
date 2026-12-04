@@ -5,7 +5,7 @@
 # Converted from the retail disassembly with agents\_wip\main-a\asm\dis2s.py (labels, ABI register names, GTE command
 # names, named call targets); per-instruction commentary still to be added.
 
-# SYMS: EGSDisplaySetupGTE_SP=0x8001AE50
+# SYMS: EGSDisplaySetupGTE_SP=0x8001AE50 gSortInfo=0x8001CD9C
 	.set	noreorder
 	.set	noat
 	.text
@@ -130,8 +130,8 @@ EGSDisplaySortHMD:
 	slt	$at, $v1, $at
 	bne	$at, $zero, .LEGSDisplaySortHMD_B2F4
 	nop
-	lui	$t6, 0x8002
-	lw	$t6, -12900($t6)
+	lui	$t6, %hi(gSortInfo)
+	lw	$t6, %lo(gSortInfo)($t6)
 	lui	$at, 0x1f80
 	ori	$at, $at, 0xa0
 	sub	$v1, $v1, $at
@@ -145,8 +145,8 @@ EGSDisplaySortHMD:
 	slt	$at, $t9, $at
 	bne	$at, $zero, .LEGSDisplaySortHMD_B32C
 	nop
-	lui	$t6, 0x8002
-	lw	$t6, -12900($t6)
+	lui	$t6, %hi(gSortInfo)
+	lw	$t6, %lo(gSortInfo)($t6)
 	lui	$at, 0x1f80
 	ori	$at, $at, 0xa0
 	sub	$t9, $t9, $at
@@ -218,8 +218,8 @@ EGSDisplaySortHMD:
 	slt	$at, $t9, $at
 	bne	$at, $zero, .LEGSDisplaySortHMD_B34C
 	nop
-	lui	$t6, 0x8002
-	lw	$t6, -12900($t6)
+	lui	$t6, %hi(gSortInfo)
+	lw	$t6, %lo(gSortInfo)($t6)
 	lui	$at, 0x1f80
 	ori	$at, $at, 0xa0
 	sub	$t9, $t9, $at
@@ -242,8 +242,8 @@ EGSDisplaySortHMD:
 	slt	$at, $t9, $at
 	bne	$at, $zero, .LEGSDisplaySortHMD_B4AC
 	nop
-	lui	$t6, 0x8002
-	lw	$t6, -12900($t6)
+	lui	$t6, %hi(gSortInfo)
+	lw	$t6, %lo(gSortInfo)($t6)
 	lui	$at, 0x1f80
 	ori	$at, $at, 0xa0
 	sub	$t9, $t9, $at
@@ -327,8 +327,8 @@ EGSDisplaySortHMD:
 	slt	$at, $t9, $at
 	bne	$at, $zero, .LEGSDisplaySortHMD_B4C8
 	nop
-	lui	$t6, 0x8002
-	lw	$t6, -12900($t6)
+	lui	$t6, %hi(gSortInfo)
+	lw	$t6, %lo(gSortInfo)($t6)
 	lui	$at, 0x1f80
 	ori	$at, $at, 0xa0
 	sub	$t9, $t9, $at
@@ -356,8 +356,8 @@ EGSDisplaySortHMD:
 	nop
 	addiu	$s7, $s7, -1
 	addiu	$s0, $zero, -4
-	lui	$t9, 0x8002
-	lw	$t9, -12900($t9)
+	lui	$t9, %hi(gSortInfo)
+	lw	$t9, %lo(gSortInfo)($t9)
 	lw	$t1, 72($sp)
 	nop
 	mtlo	$t1
