@@ -52,6 +52,22 @@
   },
   "functions": [
     {
+      "name": "iFriendlyLinkUpEdges",
+      "source_path": "src/recovered/friendly_link_up_edges.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800BCE20",
+      "size": 1144,
+      "target_sha256": "8583ef1e65ad12adcfbc8fe136521ef9f46b031ebf1da1b8918bc30ee5c174d0",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iFriendlyGetFuzzyDistancePoint2Point": "0x800BCBBC",
+        "EGSGeometryINT_GetDistancePointToPoint": "0x80027C44",
+        "EGSMathFIXMul": "0x80010654"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iFriendlyLinkUpEdges: SYPHON.MAP name by position (SF2 prototype 0x800B4398, same 1144-byte size, between iFriendlyGetFuzzyDistancePoint2Point and iFriendlyGobjClassifyEdge). Groups the friendly edge list (count at +0x14F0, 116-byte edges at +0x758): every edge starts as its own group; two edges of different groups are linked when an endpoint pair is within 8 units, or when an endpoint of one lies on the other edge (fuzzy, then exact distance sums), and their normals agree (dot >= 3974); the second group is appended to the first and relabelled. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iAnimateGobjAddToAimList",
       "source_path": "src/recovered/animate_gobj_add_to_aim_list.c",
       "source_project": "sf3_reconstruction",
