@@ -44220,6 +44220,22 @@
       "source_provenance": "Adapted from SF2 src/recovered/sf2_joystick_gobj_prepare_teleport.c: SF3 gPlayerInfo stride 0x594 and player field +0xf4; name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "iJoystickSetCamtrollerMode",
+      "address": "0x800575C4",
+      "size": 160,
+      "source_path": "src/recovered/i_joystick_set_camtroller_mode.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "SetOrClearState": "0x8002DD14",
+        "JoystickSetMode": "0x80051628"
+      },
+      "target_sha256": "6b81786be4faf49613172770285370a87db63e4b84395d5147555a776b35cef4",
+      "sf2_prototype_address": "0x80053B54",
+      "source_project": "sf3",
+      "source_provenance": "Recovered from SF3 retail. SF2 disc4 SYPHON.MAP names the helper. At 0x800576E0 JoystickSetCamtrollerMode calls this function and stores its result, confirming the mode returned in v0."
+    },
+    {
       "name": "JoystickSetCamtrollerMode",
       "address": "0x80057664",
       "size": 228,
