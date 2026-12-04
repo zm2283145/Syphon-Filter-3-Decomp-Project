@@ -33116,6 +33116,20 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_i_interface_countdown_generate_string.c (SF2 main-a agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "iInterfaceCountdownSetup",
+      "address": "0x8005E17C",
+      "size": 104,
+      "source_path": "src/recovered/i_interface_countdown_setup.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iInterfaceCountdownUpdate": "0x8005DF74"
+      },
+      "target_sha256": "5e33413c0f02e127a2cb4beaa3bdaffb32ac22e40c269e7a52635eee75e962ee",
+      "source_project": "sf3",
+      "source_provenance": "Recovered from SF3 retail. Authored name based on the caller InterfaceStartCountdown and the callee iInterfaceCountdownUpdate."
+    },
+    {
       "name": "InterfaceStartCountdown",
       "address": "0x8005E1E4",
       "size": 184,
