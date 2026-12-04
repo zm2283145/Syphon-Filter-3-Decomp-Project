@@ -13,8 +13,10 @@ import data_progress
 ROOT = Path(__file__).resolve().parents[1]
 CODE_SCOPE = ROOT / "config/overlay_code_scope.json"
 DATA_SCOPE = ROOT / "config/overlay_data_scope.json"
+DATA_OBJECTS = ROOT / "config/overlay_data_objects.json"
 LEVEL_SCOPE = ROOT / "config/level_overlay_scope.json"
 LEVEL_FUNCTIONS = ROOT / "config/level_overlay_functions.json"
+BNR_SCOPE = ROOT / "config/bnr_module_scope.json"
 
 
 def level_modules():
@@ -24,6 +26,41 @@ def level_modules():
             "GENERIC.OVL", "AFRICA1.OVL", "AFRICA2.OVL", "JUNGLE3.OVL", "ARENA1.OVL"}:
         raise ValueError("Unexpected retail level overlay scope")
     return modules
+
+
+def bnr_modules():
+    """Unique DLF.RFF object-behaviour modules (OBJ_*.BNR); code-only scope, no data credit."""
+    if not BNR_SCOPE.exists():
+        return []
+    scope = json.loads(BNR_SCOPE.read_text(encoding="utf-8"))
+    if scope.get("schema_version") != 1:
+        raise ValueError("Unsupported BNR module scope")
+    modules = scope["modules"]
+    if len({row["id"] for row in modules}) != len(modules):
+        raise ValueError("Duplicate BNR module")
+    for row in modules:
+        start, end = int(row["code"]["start"], 16), int(row["code"]["end"], 16)
+        if (row["file"] != f"BNR/{row['id']}.BNR" or row["name"] != f"{row['id']}.BNR"
+                or row["category_id"] != f"overlay_{row['id'].lower()}"
+                or not row["id"].startswith("OBJ_")
+                or start != 0 or end <= start or end > row["file_size"] or end & 3):
+            raise ValueError(f"Invalid BNR module scope: {row.get('name')}")
+    return modules
+
+
+def bnr_overlay_units():
+    """One target-only code unit per unique BNR module (nothing is credited yet)."""
+    units = []
+    for module in bnr_modules():
+        start, end = int(module["code"]["start"], 16), int(module["code"]["end"], 16)
+        units.append({
+            "name": f"overlay/{module['id']}/unrecovered_{start:05X}_{end:05X}",
+            "file": module["file"], "offset": start, "size": end - start,
+            "target_sha256": module["code"]["sha256"],
+            "kind": "code", "category": "overlay_code", "recovered": False,
+            "symbols": [(f"Unknown_{module['id']}_{start:05X}", 0, end - start)],
+        })
+    return units
 
 
 def level_functions():
@@ -171,18 +208,36 @@ def level_overlay_units():
 
 def level_overlay_data_units():
     """File-backed non-code bytes of each unique FOG module (header and post-code
-    bytes before the 0xCD sector padding). Target-only; no data credit yet."""
+    bytes before the 0xCD sector padding), split into the source-built objects of
+    config/overlay_data_objects.json and gaps."""
     units = []
     for module in level_modules():
         name = Path(module["name"]).stem
+        allowed, fallback = [], []
         for left, right in ((0, module["code_start"]),
                             (module["code_end"], module["meaningful_end"])):
             if right > left:
-                units.append({
+                allowed.append((left, right))
+                fallback.append({
                     "name": f"overlay/{name}/data_{left:05X}_{right:05X}",
                     "file": "FOG/" + module["name"], "offset": left, "size": right - left,
                     "kind": "data", "category": "overlay_data", "recovered": False,
                     "symbols": []})
+        units.extend(partition_data("FOG/" + module["name"], name, module["sector_sha256"],
+                                    allowed, fallback))
+    return units
+
+
+def bnr_data_units():
+    """Initialized data after the code of the BNR modules with a nonzero tail, as listed
+    in config/overlay_data_objects.json (up to the last nonzero word)."""
+    units = []
+    for module in bnr_modules():
+        if module["file"] not in overlay_data_objects()["files"]:
+            continue
+        end = int(module["code"]["end"], 16)
+        units.extend(partition_data(module["file"], module["id"], module["file_sha256"],
+                                    [(end, module["file_size"])], []))
     return units
 
 
@@ -192,6 +247,8 @@ def overlay_categories(item):
     if item["file"].startswith("FOG/"):
         categories.append("level_overlay_code" if item["kind"] == "code"
                           else "level_overlay_data")
+    if item["file"].startswith("BNR/") and item["kind"] == "code":
+        categories.append("bnr_module_code")
     categories.append("overlay_" + Path(item["file"]).stem.lower())
     return categories
 
@@ -206,12 +263,17 @@ def category_definitions():
         {"id": "level_overlay_code", "name": "FOG level overlay code"},
         {"id": "level_overlay_data", "name": "FOG level overlay data"},
     ]
+    if bnr_modules():
+        categories.append({"id": "bnr_module_code",
+                           "name": "DLF.RFF object modules (OBJ_*.BNR) code"})
     categories.extend({"id": "overlay_" + row["name"].lower(),
                        "name": row["name"] + ".OVL"}
                       for row in code["overlays"])
     categories.extend({"id": "overlay_" + Path(row["name"]).stem.lower(),
                        "name": row["name"] + " (FOG)"}
                       for row in level_modules())
+    categories.extend({"id": row["category_id"], "name": row["name"] + " (DLF.RFF)"}
+                      for row in bnr_modules())
     categories.extend(data_progress.category_definitions())
     return categories
 
@@ -221,6 +283,10 @@ def category_totals(overlay, main_total, main_matched, main_data=(), sdk=(0, 0))
     totals = {row["id"]: [0, 0, 0, 0] for row in category_definitions()}
     totals["main_code"] = [main_total, main_matched, 0, 0]
     totals["sdk_library"] = [sdk[0], sdk[1], 0, 0]
+    if "main_asm" in totals:
+        # Every listed assembly routine is a verified exact MAIN placement.
+        asm_bytes = sum(data_progress.main_asm_routines().values())
+        totals["main_asm"] = [asm_bytes, asm_bytes, 0, 0]
     rows = [(item, overlay_categories(item)) for item in overlay]
     rows += [(item, item["categories"]) for item in main_data]
     for item, categories in rows:
@@ -450,18 +516,76 @@ def expected_overlay_units():
             left, right = int(part["start"], 16), int(part["end"], 16)
             if left < 0 or right <= left or right > overlay["size"]:
                 raise ValueError(f"Invalid {name} data interval")
-            units.append({"name": f"overlay/{name}/data_{left:05X}_{right:05X}",
-                          "file": filename, "offset": left, "size": right - left,
-                          "target_sha256": part["sha256"],
-                          "kind": "data", "category": "overlay_data",
-                          "recovered": False, "symbols": []})
+        units.extend(overlay_data_units(filename, name, overlay, prefix, suffix))
     if names != {"INIT", "MENU", "MENU2", "MOVIE", "TITLE", "TITLE2"}:
         raise ValueError("Expected six retail SF3 overlays")
     if len({unit["name"] for unit in units}) != len(units):
         raise ValueError("Duplicate overlay report unit")
-    if len(credits) != sum(unit["recovered"] for unit in units):
+    if len(credits) != sum(unit["recovered"] and unit["kind"] == "code" for unit in units):
         raise ValueError("Credited overlay function has no file")
-    return units + level_overlay_units() + level_overlay_data_units()
+    return (units + level_overlay_units() + level_overlay_data_units()
+            + bnr_overlay_units() + bnr_data_units())
+
+
+def overlay_data_objects():
+    return json.loads(DATA_OBJECTS.read_text(encoding="utf-8"))
+
+
+def overlay_data_units(filename, name, overlay, prefix, suffix):
+    """Partition one overlay's id word, .rdata and .data (config/overlay_data_objects.json)
+    into source-built objects (tools/match_overlay_data.py) and unrecovered gaps. Sections
+    must lie inside the reviewed non-code ranges of config/overlay_data_scope.json."""
+    allowed = [(int(part["start"], 16), int(part["end"], 16)) for part in (prefix, suffix)]
+    fallback = [{"name": f"overlay/{name}/data_{int(part['start'], 16):05X}_{int(part['end'], 16):05X}",
+                 "file": filename, "offset": int(part["start"], 16),
+                 "size": int(part["end"], 16) - int(part["start"], 16),
+                 "target_sha256": part["sha256"], "kind": "data", "category": "overlay_data",
+                 "recovered": False, "symbols": []} for part in (prefix, suffix)]
+    return partition_data(filename, name, overlay["sha256"], allowed, fallback)
+
+
+def partition_data(filename, name, file_sha256, allowed, fallback):
+    """Split the manifest sections of one file into source-built objects and gaps;
+    without a manifest entry the reviewed target-only units (fallback) stay."""
+    info = overlay_data_objects()["files"].get(filename)
+    if info is None:
+        return fallback
+    if info["sha256"] != file_sha256:
+        raise ValueError(f"Overlay data manifest targets another {filename}")
+    rows = sorted((row for row in overlay_data_objects()["objects"] if row["file"] == filename),
+                  key=lambda row: int(row["file_offset"], 16))
+    units, used = [], set()
+
+    def gap(left, right):
+        units.append({"name": f"overlay/{name}/data_{left:05X}_{right:05X}", "file": filename,
+                      "offset": left, "size": right - left, "kind": "data",
+                      "category": "overlay_data", "recovered": False, "symbols": []})
+    for section in info["sections"]:
+        start, end = int(section["start"], 16), int(section["end"], 16)
+        if end <= start or not any(low <= start and end <= high for low, high in allowed):
+            raise ValueError(f"{name} data section lies outside the reviewed non-code ranges")
+        cursor = start
+        for row in rows:
+            offset = int(row["file_offset"], 16)
+            if not start <= offset < end:
+                continue
+            if offset < cursor or offset + row["size"] > end:
+                raise ValueError(f"Overlapping or out-of-section overlay data: {row['name']}")
+            if offset > cursor:
+                gap(cursor, offset)
+            units.append({"name": f"overlay/{name}/{row['name']}", "file": filename,
+                          "offset": offset, "size": row["size"],
+                          "target_sha256": row["target_sha256"], "kind": "data",
+                          "category": "overlay_data", "recovered": True,
+                          "source_path": row["source_path"], "manifest": "overlay_data",
+                          "object": row["name"], "symbols": []})
+            used.add(row["name"])
+            cursor = offset + row["size"]
+        if cursor < end:
+            gap(cursor, end)
+    if used != {row["name"] for row in rows}:
+        raise ValueError(f"A source-built {name} data object lies outside its sections")
+    return units
 
 
 def verify_overlay_inputs(executable):
@@ -485,6 +609,13 @@ def verify_overlay_inputs(executable):
                 or sha256(raw[module["code_start"]:module["code_end"]]) != module["code_sha256"]):
             raise ValueError(f"Retail level overlay fingerprint changed: {module['name']}")
         binaries["FOG/" + module["name"]] = raw
+    for module in bnr_modules():
+        raw = (ROOT / module["input"]).read_bytes()
+        start, end = int(module["code"]["start"], 16), int(module["code"]["end"], 16)
+        if (len(raw) != module["file_size"] or sha256(raw) != module["file_sha256"]
+                or sha256(raw[start:end]) != module["code"]["sha256"]):
+            raise ValueError(f"Retail BNR module fingerprint changed: {module['name']}")
+        binaries[module["file"]] = raw
     for unit in expected_overlay_units():
         payload = binaries[unit["file"]][unit["offset"]:unit["offset"] + unit["size"]]
         if len(payload) != unit["size"]:

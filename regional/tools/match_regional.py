@@ -99,12 +99,15 @@ def us_groups():
 # ---------------------------------------------------------------- compile/link
 def compile_object(manifest, group):
     stem = stem_of(group["source_path"])
+    defines = group.get("defines", {})
+    if defines:
+        stem += "_" + sha(json.dumps(defines, sort_keys=True).encode())[:10]
     folder = BUILD / "obj" / stem
     folder.mkdir(parents=True, exist_ok=True)
     pp, asm, obj = (folder / f"module.{suffix}" for suffix in ("i", "s", "o"))
     stamp = folder / "stamp.txt"
     key = hashlib.sha256(json.dumps([group["source_path"], group["compiler"], group["assembler_flags"],
-                                     group["extra_flags"],
+                                     group["extra_flags"], sorted(defines.items()),
                                      manifest["compiler_flags"], manifest["assembler_version"],
                                      input_digest(group["source_path"])]).encode()).hexdigest()
     if stamp.exists() and obj.exists() and asm.exists() and stamp.read_text() == key:
@@ -113,6 +116,7 @@ def compile_object(manifest, group):
     def rel(path):
         return path.relative_to(ROOT).as_posix()
     run_checked(["cpp", "-P", "-DSF_PS1_MATCHING", "-nostdinc", "-Itools/ps1_compat",
+                 *[f"-D{k}={v}" for k, v in sorted(defines.items())],
                  "-Iinclude", group["source_path"], "-o", rel(pp)])
     run_checked([f"local/toolchain/{group['compiler']}/cc1", *manifest["compiler_flags"],
                  *group["extra_flags"], rel(pp), "-o", rel(asm)])
@@ -320,7 +324,11 @@ def boundary_ok(us_exe, exe, us_address, address, size):
 
 
 # ---------------------------------------------------------------- discover
-def discover(analysis, selected):
+def source_sha(source):
+    return sha((ROOT / source).read_bytes().replace(b"\r\n", b"\n"))
+
+
+def discover(analysis, selected, incremental=False):
     manifest, groups = us_groups()
     config = load_versions()
     us_exe = read_exe(analysis / "retail/extracted/SCUS_946.40")
@@ -343,9 +351,22 @@ def discover(analysis, selected):
         anchors = sorted((int(a, 16), int(b, 16)) for a, b in vhints.items())
         anchor_keys = [a for a, _ in anchors]
         rows, missing = [], []
+        previous_rows = defaultdict(list)
+        ledger_path = FUNCTIONS / f"{version['version']}.json"
+        if incremental and ledger_path.exists():
+            for row in json.loads(ledger_path.read_text())["functions"]:
+                previous_rows[row["source_path"]].append(row)
         for group in groups:
             source = group["source_path"]
             if "versions" in group and version["version"] not in group["versions"]:
+                continue
+            old = previous_rows.get(source)
+            if (old and [r["name"] for r in old] == [i["name"] for i in group["items"]]
+                    and [r["us_address"] for r in old] == [
+                        group.get("us_counterpart") or i["address"] for i in group["items"]][:len(old)]
+                    and old[0].get("source_sha256", source_sha(source)) == source_sha(source)):
+                old[0]["source_sha256"] = source_sha(source)
+                rows.extend(old)
                 continue
             ref_exe = us_exe
             if "reference_build" in group:
@@ -420,6 +441,7 @@ def discover(analysis, selected):
                             if "reference_build" in group:
                                 rows[first]["us_address"] = group["us_counterpart"]
                                 rows[first]["regional_variant"] = True
+                            rows[first]["source_sha256"] = source_sha(source)
                             rows[first]["group_linker_symbols"] = dict(sorted(symbols.items()))
                             rows[first]["location_evidence"] = how
                             continue
@@ -498,6 +520,8 @@ def main():
     parser.add_argument("--verify", action="store_true")
     parser.add_argument("--analysis-root", type=str)
     parser.add_argument("--version", action="append")
+    parser.add_argument("--incremental", action="store_true",
+                        help="keep ledger rows whose source and US group are unchanged")
     parser.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
     if args.discover == args.verify:
@@ -506,7 +530,7 @@ def main():
         bootstrap()
     if args.worker or os.name != "nt":
         if args.discover:
-            discover(Path(args.analysis_root), args.version)
+            discover(Path(args.analysis_root), args.version, args.incremental)
         else:
             verify(args.version)
         return
@@ -517,6 +541,8 @@ def main():
                     "/mnt/" + root[0].lower() + root[2:].replace("\\", "/")]
     else:
         forward += ["--verify"]
+    if args.incremental:
+        forward += ["--incremental"]
     for version in args.version or []:
         forward += ["--version", version]
     linux_run(forward)

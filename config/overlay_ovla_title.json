@@ -460,6 +460,53 @@
       "report_unit": "TITLE_iChangeTitle_425C"
     },
     {
+      "name": "iTitleHighlightItem",
+      "scope": "title_overlay",
+      "address": "0x80154C6C",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 236,
+      "target_sha256": "764289ae16c5c9157809ae733c1113c83a9ec0e19b21ca6fdc9cd7c273d8cb18",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x431C",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_highlight_item.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "mTitleMode": "0x8015741C",
+        "titleWord_80157374": "0x80157374",
+        "mModes": "0x80157434",
+        "mCurItem": "0x80157424",
+        "TitleCallee_800AAC44": "0x800AAC44",
+        "TitleCallee_801540FC": "0x801540FC"
+      },
+      "source_provenance": "Authored for SF3 retail TITLE: moves the item highlight colours to a new item. mCurItem is declared as an array so gcc keeps its address in a register, as the original does.",
+      "name_source": "GUESS - descriptive name, no SF1/SF2 map counterpart confirmed",
+      "report_unit": "TITLE_iTitleHighlightItem_431C"
+    },
+    {
+      "name": "iTitleWrapItem",
+      "scope": "title_overlay",
+      "address": "0x80154E58",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 244,
+      "target_sha256": "06e6df3a2595bc96db719cdf19d6e35d39e0092a3e6e9e3be128f9f2d1620b6d",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x4508",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_wrap_item.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "mTitleMode": "0x8015741C",
+        "mModes": "0x80157434",
+        "mCurItem": "0x80157424",
+        "TitleCallee_800AAC44": "0x800AAC44",
+        "TitleCallee_801540FC": "0x801540FC"
+      },
+      "source_provenance": "Authored for SF3 retail TITLE: wraps the item index within the mode's item count and moves the highlight. mCurItem declared as an array (address kept in a register).",
+      "name_source": "GUESS - descriptive name, no SF1/SF2 map counterpart confirmed",
+      "report_unit": "TITLE_iTitleWrapItem_4508"
+    },
+    {
       "name": "iTitleSelectItem",
       "scope": "title_overlay",
       "address": "0x80155168",

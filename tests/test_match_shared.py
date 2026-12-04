@@ -7,7 +7,48 @@ from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from match_shared import compile_worker, linker_script
+from match_shared import compile_worker, linker_script, rdata_address
+
+
+class JumpTableTests(unittest.TestCase):
+    def test_rdata_is_placed_at_its_retail_address_only_when_configured(self):
+        self.assertNotIn(".rdata", linker_script(0x8003713C, {"f"}, {}))
+        script = linker_script(0x8003713C, {"f"}, {}, rdata_address=0x8010C174)
+        self.assertIn(".rdata 0x8010C174 : SUBALIGN(4) { *(.rdata) *(.rodata) }", script)
+        for bad in (0x8010C176, 0x7FFFFFFC, 0x80200000):
+            with self.assertRaises(ValueError):
+                linker_script(0x8003713C, {"f"}, {}, rdata_address=bad)
+
+    def test_rdata_address_requires_a_table_fingerprint(self):
+        row = {"name": "f", "rdata_address": "0x8010C174"}
+        with self.assertRaises(ValueError):
+            rdata_address(row)
+        row["rdata_sha256"] = "0" * 64
+        self.assertEqual(rdata_address(row), 0x8010C174)
+        self.assertIsNone(rdata_address({"name": "g"}))
+
+
+class AbsoluteSymbolsTests(unittest.TestCase):
+    def test_declared_constant_is_defined_only_when_listed(self):
+        assembly = "la $5,stream_size\nlui $2,%hi(stream_size)\naddiu $2,$2,%lo(stream_size)\n"
+        script = linker_script(0x8002BC20, {"f"}, {}, assembly,
+                               absolute_symbols={"stream_size": "0x0000A000"})
+        self.assertIn("stream_size = 0x0000A000;", script)
+        self.assertNotIn("stream_size", linker_script(0x8002BC20, {"f"}, {}, assembly))
+
+    def test_rejects_addresses_bad_names_and_memory_use(self):
+        for value in ("0x80010000", "0xA000", 0xA000, "0x0000A000; x"):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                linker_script(0x8002BC20, {"f"}, {}, absolute_symbols={"size": value})
+        for symbol in ("f", "callee", "_gp", "bad name"):
+            with self.subTest(symbol=symbol), self.assertRaises(ValueError):
+                linker_script(0x8002BC20, {"f"}, {"callee": "0x80010B14"},
+                              absolute_symbols={symbol: "0x0000A000"})
+        with self.assertRaises(ValueError):
+            linker_script(0x8002BC20, {"f"}, {}, "lw $2,size\n",
+                          absolute_symbols={"size": "0x0000A000"})
+        with self.assertRaises(ValueError):
+            linker_script(0x8002BC20, {"f"}, {}, absolute_symbols=[])
 
 
 class LinkerSymbolsTests(unittest.TestCase):

@@ -2,6 +2,10 @@
 
 The pinned checkout is imported unchanged. This adds symbol metadata before
 its normal processing; no instruction text or target addresses are rewritten.
+The opt-in --absolute-externs=NAME[,NAME...] flag drops the .extern size of
+those symbols (989snd reaches other modules' small globals with lui).
+The opt-in --mfhi-load-hazard flag keeps ASPSX's nop between mflo/mfhi, a
+register-based load and the next mult/div (port of SF2 63ffd5f).
 """
 from pathlib import Path
 import re,runpy,sys
@@ -10,8 +14,40 @@ TOOL=ROOT/'local/toolchain/maspsx'
 sys.path.insert(0,str(TOOL))
 import maspsx
 
+ABSOLUTE_EXTERNS=()
+MFHI_LOAD_HAZARD=False
+
 class ExternAwareProcessor(maspsx.MaspsxProcessor):
+    def process_line(self, line):
+        res=super().process_line(line)
+        if not MFHI_LOAD_HAZARD:
+            return res
+        text=maspsx.strip_comments(line).strip()
+        op=text.split('\t')[0] if text else ''
+        if not op or op.startswith('.') or op.endswith(':'):
+            return res
+        previous=getattr(self,'_adapter_previous_op','')
+        self._adapter_previous_op=op
+        # ASPSX keeps two instructions between mflo/mfhi and the next mult/div
+        # even when the one instruction in between is a register-based load;
+        # pinned maspsx leaves that case to its load handling and emits no nop.
+        if (previous in ('mflo','mfhi') and op in maspsx.load_mnemonics
+                and re.search(r'\t\$\w+,-?\d*\(\$\w+\)$',text) and res
+                and any(maspsx.strip_comments(r).strip()==text for r in res)
+                and not any(maspsx.strip_comments(r).strip()=='nop' for r in res)):
+            after=self.get_next_instruction(skip=0,ignore_nop=True,ignore_set=True)
+            if any(after.startswith(x) for x in ('mult\t','multu\t','div\t','divu\t')):
+                res=res+['nop  # adapter: mflo/mfhi, load, mult/div hazard']
+        return res
+
     def preprocess_lines(self):
+        if ABSOLUTE_EXTERNS:
+            # Symbols that the original module reached with absolute (lui)
+            # addressing although the compiler saw a small extern: drop their
+            # size directive so neither GP selection nor GNU as treats them as small.
+            self.lines=[line for line in self.lines if not re.fullmatch(
+                r'\s*\.extern\s+('+'|'.join(map(re.escape,ABSOLUTE_EXTERNS))+r')\s*,.*',
+                line.split('#',1)[0].rstrip())]
         super().preprocess_lines()
         # The CLI otherwise appends a trailing-G0 for GNU as. Do not enable
         # extern GP selection when the effective backend threshold is zero.
@@ -59,6 +95,17 @@ class ExternAwareProcessor(maspsx.MaspsxProcessor):
                     raise ValueError('Unsupported small-extern operand form: '+operand)
 
 def main():
+    global ABSOLUTE_EXTERNS,MFHI_LOAD_HAZARD
+    if '--mfhi-load-hazard' in sys.argv:
+        sys.argv.remove('--mfhi-load-hazard')
+        MFHI_LOAD_HAZARD=True
+    for arg in list(sys.argv):
+        if arg.startswith('--absolute-externs='):
+            sys.argv.remove(arg)
+            names=tuple(arg.split('=',1)[1].split(','))
+            if not all(re.fullmatch(r'[A-Za-z_][A-Za-z_0-9]*',name) for name in names):
+                raise ValueError('Invalid --absolute-externs name list: '+arg)
+            ABSOLUTE_EXTERNS=names
     maspsx.MaspsxProcessor=ExternAwareProcessor
     runpy.run_path(str(TOOL/'maspsx.py'),run_name='__main__')
 

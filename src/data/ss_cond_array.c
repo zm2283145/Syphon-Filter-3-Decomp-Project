@@ -11,7 +11,7 @@ typedef struct ssCmd {
     short arg2Type;
 } ssCmd;
 
-extern void SysSoundGetStereoFlag();
+extern void ssScriptFlagIsSet();
 extern void ssBoxIsInUse();
 extern void ssCond25();
 extern void ssCond26();
@@ -95,7 +95,7 @@ ssCmd ssCondArray[48] = {
     { ssCond27, 0, 255 }, /* 27 new in SF3 (SF2 slot unused) */
     { ssCond28, 0, 254 }, /* 28 new in SF3 (SF2 slot unused) */
     { ssCond29, 255, 255 }, /* 29 new in SF3 (SF2 slot unused) */
-    { SysSoundGetStereoFlag, 255, 255 }, /* 2A repo */
+    { ssScriptFlagIsSet, 255, 255 }, /* 2A repo */
     { 0, 0, 0 }, /* 2B unused */
     { 0, 0, 0 }, /* 2C unused */
     { 0, 0, 0 }, /* 2D unused */

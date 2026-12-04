@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MAIN_DATA_SCOPE = ROOT / "config/main_data_scope.json"
 DATA_OBJECTS = ROOT / "config/data_objects.json"
 SDK_RANGES = ROOT / "config/sdk_ranges.json"
+MAIN_CODE_EXCLUSIONS = ROOT / "config/main_code_exclusions.json"
 SECTION_CATEGORY = {"rdata": "main_rdata", "data": "main_idata", "sdata": "main_sdata"}
 
 
@@ -124,9 +125,50 @@ def sdk_range():
     return start, end
 
 
+def main_code_exclusions():
+    """Sorted [(start, end, sha256)] of non-code ranges left out of the main_code denominator."""
+    data = json.loads(MAIN_CODE_EXCLUSIONS.read_text(encoding="utf-8"))
+    rows = sorted((int(r["start"], 16), int(r["end"], 16), r["sha256"]) for r in data["ranges"])
+    if data["schema_version"] != 1 or any(
+            s >= e or (s | e) & 3 or e - s != r["size"] for (s, e, _), r in zip(
+                rows, sorted(data["ranges"], key=lambda r: int(r["start"], 16)))):
+        raise ValueError("Invalid main-code exclusion ranges")
+    if any(a[1] > b[0] for a, b in zip(rows, rows[1:])):
+        raise ValueError("Overlapping main-code exclusion ranges")
+    return rows
+
+
+def main_code_total(start, end):
+    """Bytes of [start, end) counted as main code (excluded non-code ranges removed)."""
+    total = end - start
+    for low, high, _ in main_code_exclusions():
+        if not start <= low < high <= end:
+            raise ValueError("Main-code exclusion outside the code range")
+        total -= high - low
+    return total
+
+
+def main_asm_routines():
+    """Address -> size of every MAIN routine matched as hand-written assembly (src/asm/*.s)."""
+    global _MAIN_ASM
+    if _MAIN_ASM is None:
+        rows = json.loads((ROOT / "config/shared_functions.json").read_text(
+            encoding="utf-8"))["functions"]
+        _MAIN_ASM = {int(row["address"], 16): row["size"] for row in rows
+                     if row["source_path"].endswith(".s")}
+    return _MAIN_ASM
+
+
+_MAIN_ASM = None
+
+
 def main_code_categories(address):
     start, end = sdk_range()
-    return ["main_code", "sdk_library"] if start <= address < end else ["main_code"]
+    categories = ["main_code", "sdk_library"] if start <= address < end else ["main_code"]
+    # Hand-written assembly is also shown on its own, apart from C-matched code.
+    if address in main_asm_routines():
+        categories.append("main_asm")
+    return categories
 
 
 def extra_data_units():
@@ -141,4 +183,31 @@ def category_definitions():
             {"id": "main_idata", "name": "Main initialized data (.data)"},
             {"id": "main_sdata", "name": "Main small data (.sdata)"},
             {"id": "sdk_library", "name": "Sony SDK library code (PsyQ, 989snd)"},
-            {"id": "level_script", "name": "Level scripts (FOG .SS bytecode)"}]
+            {"id": "level_script", "name": "Level scripts (FOG .SS bytecode)"}] + (
+                [{"id": "main_asm", "name": "Main code matched as hand-written assembly"}]
+                if main_asm_routines() else [])
+
+
+def main_unit_keys():
+    """objdiff unit key of every credited MAIN routine, keyed by (name, address).
+
+    Routine names come from the prototype maps, and SF3 has two kinds of clash:
+    one name at two addresses, and names that differ only by letter case (their
+    report files collide on case-insensitive file systems). A clashing name gets
+    its address appended (Name_8001ABCD); every other name is used as it is.
+    """
+    from collections import Counter
+    rows = [row for manifest in ("shared_functions.json", "sdk_functions.json")
+            for row in json.loads((ROOT / "config" / manifest).read_text(
+                encoding="utf-8"))["functions"]]
+    counts = Counter(row["name"].lower() for row in rows)
+    keys = {}
+    for row in rows:
+        address = int(row["address"], 16)
+        if (row["name"], address) in keys:
+            raise ValueError(f"Duplicate MAIN routine: {row['name']}")
+        keys[(row["name"], address)] = (row["name"] if counts[row["name"].lower()] == 1
+                                        else f"{row['name']}_{address:08X}")
+    if len({key.lower() for key in keys.values()}) != len(keys):
+        raise ValueError("Ambiguous MAIN routine unit names")
+    return keys

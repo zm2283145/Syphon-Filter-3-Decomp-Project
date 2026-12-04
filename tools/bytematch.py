@@ -13,6 +13,8 @@ import shutil
 import struct
 from pathlib import Path, PurePosixPath
 
+from data_progress import (MAIN_CODE_EXCLUSIONS, main_code_exclusions, main_code_total,
+                           main_unit_keys)
 from data_progress import (MAIN_DATA_SCOPE, SDK_RANGES, extra_data_units,
                            main_code_categories, sdk_range, verify_main_data)
 from level_scripts import SCOPE as LEVEL_SCRIPT_SCOPE
@@ -73,8 +75,11 @@ def verify_target(path, config):
     code = raw[2048 + start - load:2048 + end - load]
     if sha256(code) != expected_hash:
         raise ValueError("Configured main-code hash does not match retail target")
+    for low, high, digest in main_code_exclusions():
+        if sha256(raw[2048 + low - load:2048 + high - load]) != digest:
+            raise ValueError(f"Main-code exclusion fingerprint changed at 0x{low:08X}")
     verify_main_data(raw)
-    return end - start
+    return main_code_total(start, end)
 
 
 def validate_report(report, expected_total):
@@ -86,16 +91,18 @@ def validate_report(report, expected_total):
     overlay = expected_overlay_units()
     overlay_code = sum(unit["size"] for unit in overlay if unit["kind"] == "code")
     overlay_data = sum(unit["size"] for unit in overlay if unit["kind"] == "data")
-    overlay_matched = sum(unit["size"] for unit in overlay if unit["recovered"])
+    overlay_matched = sum(unit["size"] for unit in overlay
+                          if unit["recovered"] and unit["kind"] == "code")
+    overlay_data_matched = sum(unit["size"] for unit in overlay
+                               if unit["recovered"] and unit["kind"] == "data")
     main_data = extra_data_units()
-    shared = json.loads((ROOT / "config/shared_functions.json").read_text())
-    function_address = {row["name"]: int(row["address"], 16) for row in shared["functions"]}
+    function_address = {key: address for (_, address), key in main_unit_keys().items()}
     main_data_by_name = {unit["name"]: unit for unit in main_data}
     main_data_total = sum(unit["size"] for unit in main_data)
     main_data_matched = sum(unit["size"] for unit in main_data if unit["recovered"])
     if (total != expected_total + overlay_code or not 0 <= matched <= total
             or int(measures.get("total_data", 0)) != overlay_data + main_data_total
-            or int(measures.get("matched_data", 0)) != main_data_matched):
+            or int(measures.get("matched_data", 0)) != main_data_matched + overlay_data_matched):
         raise ValueError("Objdiff code totals do not match the configured retail scope")
     units = report.get("units")
     if not isinstance(units, list) or not units:
@@ -200,9 +207,10 @@ def prepare(config):
         "main_data_scope_sha256": sha256(MAIN_DATA_SCOPE.read_bytes()),
         "sdk_ranges_sha256": sha256(SDK_RANGES.read_bytes()),
         "level_script_scope_sha256": sha256(LEVEL_SCRIPT_SCOPE.read_bytes()),
+        "main_code_exclusions_sha256": sha256(MAIN_CODE_EXCLUSIONS.read_bytes()),
     }:
         raise ValueError("Staged report provenance is stale or incomplete")
-    validate_report(json.loads(raw), end - start)
+    validate_report(json.loads(raw), main_code_total(start, end))
     output = ROOT / "local/build/bytematch" / version
     output.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(report_path, output / "report.json")
@@ -241,6 +249,7 @@ def main():
             "main_data_scope_sha256": sha256(MAIN_DATA_SCOPE.read_bytes()),
             "sdk_ranges_sha256": sha256(SDK_RANGES.read_bytes()),
             "level_script_scope_sha256": sha256(LEVEL_SCRIPT_SCOPE.read_bytes()),
+            "main_code_exclusions_sha256": sha256(MAIN_CODE_EXCLUSIONS.read_bytes()),
         }
         (folder / "provenance.json").write_bytes(
             (json.dumps(provenance, indent=2) + "\n").encode("utf-8"))

@@ -9,6 +9,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 from collections import defaultdict
@@ -18,6 +19,8 @@ from bootstrap_matching import ROOT, bootstrap, linux_run
 from elf32 import function_bytes, read_elf
 
 MANIFEST = ROOT / "config/shared_functions.json"
+# Hand-written assembly sources (src/asm/*.s): GNU as for the R3000, as in SF1.
+ASM_FLAGS = ["-march=r3000", "-mabi=32", "-EL", "-no-pad-sections"]
 BUILD = ROOT / "local/build/shared"
 
 
@@ -29,16 +32,39 @@ def load_manifest():
     manifest = json.loads(MANIFEST.read_text())
     if manifest["version"] != "SCUS_946.40_MAIN":
         raise ValueError("Unexpected matching version")
-    names = [item["name"] for item in manifest["functions"]]
-    if len(names) != len(set(names)) or not names:
+    # A prototype-map name may appear at two addresses; (name, address) is the key.
+    pairs = [(item["name"], int(item["address"], 16)) for item in manifest["functions"]]
+    if len(pairs) != len(set(pairs)) or not pairs:
         raise ValueError("Duplicate or empty function list")
+    stems = [Path(path).stem.lower()
+             for path in {item["source_path"] for item in manifest["functions"]}]
+    if len(stems) != len(set(stems)):
+        raise ValueError("Source file names must differ by more than letter case")
     for item in manifest["functions"]:
         address = int(item["address"], 16)
         if address % 4 or item["size"] <= 0 or item["size"] % 4:
             raise ValueError(f"Invalid code slot: {item['name']}")
         if not (ROOT / item["source_path"]).is_file():
             raise ValueError(f"Missing source: {item['source_path']}")
+        if item["source_path"].endswith(".s"):
+            validate_asm_item(item)
     return manifest
+
+
+def validate_asm_item(item):
+    """A hand-written assembly routine: one file under src/asm/, no compiler settings,
+    the routine defined globally, and the evidence that the original was assembly."""
+    path = item["source_path"]
+    if not re.fullmatch(r"src/asm/[a-z0-9_]+\.s", path):
+        raise ValueError(f"Assembly sources live directly under src/asm/: {path}")
+    if any(key in item for key in ("compiler", "compiler_extra_flags", "assembler_flags")):
+        raise ValueError(f"Assembly routines take no compiler settings: {item['name']}")
+    if item.get("hand_written_assembly") is not True or len(
+            str(item.get("hand_written_evidence", "")).strip()) < 40:
+        raise ValueError(f"Missing hand-written assembly evidence: {item['name']}")
+    text = (ROOT / path).read_text(encoding="utf-8")
+    if not re.search(r"^\s*\.globl\s+" + re.escape(item["name"]) + r"\s*$", text, re.M):
+        raise ValueError(f"Assembly source does not define {item['name']}")
 
 
 def verify_original(path, manifest):
@@ -54,6 +80,13 @@ def verify_original(path, manifest):
             raise ValueError(f"Code slot outside retail executable: {item['name']}")
         if sha(data[offset:offset + size]) != item["target_sha256"]:
             raise ValueError(f"Retail fingerprint mismatch: {item['name']}")
+        if rdata_address(item) is not None:
+            # The table length is not stored; accept the first word-multiple prefix
+            # (up to 4 KiB) of the retail .rdata whose hash equals the fingerprint.
+            table = 2048 + rdata_address(item) - load
+            if not any(sha(data[table:table + n]) == item["rdata_sha256"]
+                       for n in range(4, 4097, 4)):
+                raise ValueError(f"Retail .rdata fingerprint mismatch: {item['name']}")
 
 
 def run_checked(args, **kwargs):
@@ -100,7 +133,39 @@ def validate_external_alignment(symbol, address, assembly):
             raise ValueError(f"Unaligned or out-of-range external access: {symbol}: {line}")
 
 
-def linker_script(address, function_names, symbols, assembly=""):
+ABSOLUTE_SYMBOL_OPCODES = {"la", "li", "lui", "addiu", "ori"}
+
+
+def validate_absolute_symbols(absolute_symbols, symbols, function_names, assembly):
+    """Rows may declare link-time constants (e.g. a buffer size the original program
+    took from a linker-defined symbol, reached with lui/addiu). They are plain values,
+    never PS1 addresses: each must be explicitly listed per ledger row, lie below
+    0x80000000, and may only be used to materialise the value (no memory access)."""
+    if not isinstance(absolute_symbols, dict):
+        raise ValueError("Absolute symbols must map names to constant values")
+    lines = [line.split("#", 1)[0].strip() for line in assembly.splitlines()]
+    assignments = []
+    for symbol, value in absolute_symbols.items():
+        if (not isinstance(symbol, str)
+                or not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", symbol)
+                or symbol in function_names or symbol in symbols or symbol == "_gp"):
+            raise ValueError(f"Invalid absolute linker symbol: {symbol}")
+        if (not isinstance(value, str)
+                or not re.fullmatch(r"0x[0-9a-fA-F]{8}", value)
+                or int(value, 16) >= 0x80000000):
+            raise ValueError(f"Invalid absolute symbol value: {symbol}")
+        reference = re.compile(rf"(?<![A-Za-z_0-9.$]){re.escape(symbol)}(?![A-Za-z_0-9.$])")
+        for line in lines:
+            if not line or line.startswith(".") or not reference.search(line):
+                continue
+            if line.split(None, 1)[0] not in ABSOLUTE_SYMBOL_OPCODES:
+                raise ValueError(f"Absolute symbol used as memory: {symbol}: {line}")
+        assignments.append(f"{symbol} = {value};\n")
+    return "".join(assignments)
+
+
+def linker_script(address, function_names, symbols, assembly="", rdata_address=None,
+                  absolute_symbols=None):
     if (type(address) is not int or not 0x80010000 <= address < 0x80200000
             or address % 4):
         raise ValueError("Invalid PS1 code address")
@@ -118,10 +183,50 @@ def linker_script(address, function_names, symbols, assembly=""):
             raise ValueError(f"Invalid external PS1 address: {symbol}")
         validate_external_alignment(symbol, int(value, 16), assembly)
         assignments.append(f"{symbol} = {value};\n")
+    rdata = ""
+    if rdata_address is not None:
+        # Switch jump tables (the routine's own read-only data) are placed at their
+        # retail .rdata address so the lui/lw table references match exactly.
+        if (type(rdata_address) is not int or not 0x80010000 <= rdata_address < 0x80200000
+                or rdata_address % 4):
+            raise ValueError("Invalid PS1 .rdata address")
+        rdata = f".rdata 0x{rdata_address:08X} : SUBALIGN(4) {{ *(.rdata) *(.rodata) }} "
+    if absolute_symbols is not None:
+        assignments.append(validate_absolute_symbols(absolute_symbols, symbols,
+                                                     function_names, assembly))
     return ("".join(assignments)
-            + f"SECTIONS {{ .text 0x{address:08X} : SUBALIGN(4) {{ *(.text) }} "
-            "/DISCARD/ : { *(.reginfo) *(.MIPS.abiflags) *(.pdr) "
+            + f"SECTIONS {{ .text 0x{address:08X} : SUBALIGN(4) {{ *(.text) }} " + rdata
+            + "/DISCARD/ : { *(.reginfo) *(.MIPS.abiflags) *(.pdr) "
             "*(.comment) *(.gnu.attributes) } }\n")
+
+
+def rdata_address(item):
+    """Optional retail address of the routine's own .rdata (switch jump tables).
+    Rows that set it also carry rdata_sha256, the fingerprint of the retail table bytes
+    (table bytes stay credited to the data category, not to the routine)."""
+    value = item.get("rdata_address")
+    if value is None:
+        return None
+    if not isinstance(value, str) or not re.fullmatch(r"0x[0-9a-fA-F]{8}", value):
+        raise ValueError(f"Invalid rdata_address: {item['name']}")
+    if not re.fullmatch(r"[0-9a-f]{64}", item.get("rdata_sha256", "")):
+        raise ValueError(f"rdata_address needs rdata_sha256: {item['name']}")
+    return int(value, 16)
+
+
+def rdata_matches(table, fingerprint):
+    """GNU as pads a MIPS section to a 16-byte multiple; the retail table may be
+    followed directly by the next unit's data. Accept the compiled .rdata when it
+    equals the fingerprint as is, or after dropping up to 12 trailing zero bytes
+    of that padding (word steps)."""
+    for cut in range(0, 13, 4):
+        if cut > len(table) - 4:
+            break
+        if cut and any(table[len(table) - cut:]):
+            break
+        if sha(table[:len(table) - cut]) == fingerprint:
+            return True
+    return False
 
 
 def compile_worker(manifest):
@@ -129,8 +234,15 @@ def compile_worker(manifest):
     for item in manifest["functions"]:
         grouped[item["source_path"]].append(item)
     BUILD.mkdir(parents=True, exist_ok=True)
-    results = []
-    for source_path, items in grouped.items():
+    tool_fingerprint = None
+    if os.environ.get("SF_MATCH_CACHE"):
+        tools = Path(__file__).resolve().parent
+        tool_fingerprint = sha(b"".join(path.read_bytes() for path in (
+            tools / "match_shared.py", tools / "maspsx_adapter.py",
+            tools.parent / "config/matching_toolchain.json") if path.is_file()))
+
+    def build_one(source_path, items):
+        results = []
         items.sort(key=lambda item: int(item["address"], 16))
         base = int(items[0]["address"], 16)
         cursor = base
@@ -142,34 +254,83 @@ def compile_worker(manifest):
         compiler = items[0].get("compiler", manifest["compiler"])
         assembler_flags = items[0].get("assembler_flags", [])
         linker_symbols = items[0].get("linker_symbols", {})
+        absolute = items[0].get("absolute_symbols", {})
+        rdata = rdata_address(items[0])
+        if any(rdata_address(item) is not None for item in items[1:]):
+            raise ValueError(f"rdata_address only on the first function of {source_path}")
         extra_flags = items[0].get("compiler_extra_flags", [])
         if any(item.get("compiler", manifest["compiler"]) != compiler
                or item.get("compiler_extra_flags", []) != extra_flags
                or item.get("assembler_flags", []) != assembler_flags
-               or item.get("linker_symbols", {}) != linker_symbols for item in items):
+               or item.get("linker_symbols", {}) != linker_symbols
+               or item.get("absolute_symbols", {}) != absolute for item in items):
             raise ValueError(f"Mixed compiler/linker settings in {source_path}")
         folder = BUILD / stem
         folder.mkdir(parents=True, exist_ok=True)
         pp, asm, obj, elf, script = [folder / f"module.{suffix}"
                                      for suffix in ("i", "s", "o", "elf", "ld")]
-        run_checked(["cpp", "-P", "-DSF_PS1_MATCHING", "-nostdinc",
-                     "-Itools/ps1_compat", "-Iinclude", source_path,
-                     "-o", pp.relative_to(ROOT).as_posix()])
-        run_checked([f"local/toolchain/{compiler}/cc1",
-                     *manifest["compiler_flags"], *extra_flags, pp.relative_to(ROOT).as_posix(),
-                     "-o", asm.relative_to(ROOT).as_posix()])
-        script_content = linker_script(base, {item["name"] for item in items},
-                                       linker_symbols, asm.read_text())
-        with asm.open("rb") as input_file:
-            run_checked(["python3", "tools/maspsx_adapter.py",
-                         f"--aspsx-version={manifest['assembler_version']}",
-                         "--run-assembler", *assembler_flags,
-                         "-o", obj.relative_to(ROOT).as_posix()],
-                        stdin=input_file)
-        script.write_text(script_content, encoding="ascii")
-        run_checked(["mipsel-linux-gnu-ld", "-T", script.relative_to(ROOT).as_posix(),
-                     "-e", items[0]["name"], "-o", elf.relative_to(ROOT).as_posix(),
-                     obj.relative_to(ROOT).as_posix()])
+        if source_path.endswith(".s"):
+            # Hand-written assembly routine (user decision 2026-12-03): GNU as with the
+            # source's own .set noreorder, then the same link and checks as compiled C.
+            run_checked(["mipsel-linux-gnu-as", *ASM_FLAGS,
+                         "-o", obj.relative_to(ROOT).as_posix(), source_path])
+            script.write_text(linker_script(base, {item["name"] for item in items},
+                                            linker_symbols, (ROOT / source_path).read_text(),
+                                            absolute_symbols=absolute),
+                              encoding="ascii")
+            run_checked(["mipsel-linux-gnu-ld", "-T", script.relative_to(ROOT).as_posix(),
+                         "-e", items[0]["name"], "-o", elf.relative_to(ROOT).as_posix(),
+                         obj.relative_to(ROOT).as_posix()])
+        else:
+            run_checked(["cpp", "-P", "-DSF_PS1_MATCHING", "-nostdinc",
+                         "-Itools/ps1_compat", "-Iinclude", source_path,
+                         "-o", pp.relative_to(ROOT).as_posix()])
+            cache = None
+            if tool_fingerprint is not None and pp.is_file():
+                # Opt-in compile cache (SF_MATCH_CACHE=1): keyed by the preprocessed
+                # source, every compiler/assembler/linker input and the tool bytes.
+                # The linked code is still checked against the fingerprints below.
+                cache = ROOT / "local/build/compile_cache" / sha(json.dumps([
+                    pp.read_text(encoding="utf-8", errors="surrogateescape"), compiler,
+                    manifest["compiler_flags"], extra_flags, assembler_flags,
+                    manifest["assembler_version"], linker_symbols, absolute, base,
+                    sorted(item["name"] for item in items), tool_fingerprint]
+                    + ([items[0]["rdata_address"]] if rdata is not None else [])).encode(
+                        "utf-8", "surrogateescape"))
+            suffixes = ("s", "o", "elf")
+            if cache is not None and all((cache / f"module.{x}").is_file() for x in suffixes):
+                for x in suffixes:
+                    shutil.copyfile(cache / f"module.{x}", folder / f"module.{x}")
+                script.write_text(linker_script(base, {item["name"] for item in items},
+                                                linker_symbols, asm.read_text(), rdata,
+                                               absolute_symbols=absolute),
+                                  encoding="ascii")
+            else:
+                run_checked([f"local/toolchain/{compiler}/cc1",
+                             *manifest["compiler_flags"], *extra_flags, pp.relative_to(ROOT).as_posix(),
+                             "-o", asm.relative_to(ROOT).as_posix()])
+                script_content = linker_script(base, {item["name"] for item in items},
+                                               linker_symbols, asm.read_text(), rdata,
+                                               absolute_symbols=absolute)
+                with asm.open("rb") as input_file:
+                    run_checked(["python3", "tools/maspsx_adapter.py",
+                                 f"--aspsx-version={manifest['assembler_version']}",
+                                 "--run-assembler", *assembler_flags,
+                                 "-o", obj.relative_to(ROOT).as_posix()],
+                                stdin=input_file)
+                script.write_text(script_content, encoding="ascii")
+                run_checked(["mipsel-linux-gnu-ld", "-T", script.relative_to(ROOT).as_posix(),
+                             "-e", items[0]["name"], "-o", elf.relative_to(ROOT).as_posix(),
+                             obj.relative_to(ROOT).as_posix()])
+                if cache is not None:
+                    tmp = cache.with_name(cache.name + f".tmp{os.getpid()}_{id(items)}")
+                    tmp.mkdir(parents=True, exist_ok=True)
+                    for x in suffixes:
+                        shutil.copyfile(folder / f"module.{x}", tmp / f"module.{x}")
+                    try:
+                        tmp.rename(cache)
+                    except OSError:
+                        shutil.rmtree(tmp, ignore_errors=True)
         linked = read_elf(elf)
         code_sections = [section for section in linked["sections"]
                          if section["name"] == ".text"]
@@ -177,6 +338,7 @@ def compile_worker(manifest):
                 or any(code_sections[0]["data"][cursor - base:])):
             raise ValueError(f"Unexpected code extent: {source_path}")
         if any(s["size"] and s["flags"] & 2 and s["name"] != ".text"
+               and not (rdata is not None and s["name"] == ".rdata")
                for s in linked["sections"]):
             raise ValueError(f"Unexpected allocated data in {source_path}")
         actual_names = {s["name"] for s in linked["symbols"] if s["type"] == 2}
@@ -188,10 +350,26 @@ def compile_worker(manifest):
             code = function_bytes(elf, name)
             exact = (len(symbols) == 1 and symbols[0]["value"] == int(item["address"], 16)
                      and len(code) == item["size"] and sha(code) == item["target_sha256"])
+            if rdata is not None and item is items[0]:
+                # The jump tables must also come out byte-exact at their retail address.
+                tables = [s["data"] for s in linked["sections"] if s["name"] == ".rdata"]
+                exact = exact and len(tables) == 1 and rdata_matches(tables[0], item["rdata_sha256"])
             result = dict(name=name, address=item["address"], bytes=len(code),
                           compiled_sha256=sha(code), exact=exact)
             results.append(result)
             print(f"{name}: {len(code)} bytes, {'EXACT' if exact else 'NONMATCHING'}", flush=True)
+        return results
+
+    # Optional parallel rebuild (SF_MATCH_JOBS, default 1); result order is unchanged.
+    jobs = max(1, int(os.environ.get("SF_MATCH_JOBS", "1") or "1"))
+    groups = list(grouped.items())
+    if jobs > 1:
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=jobs) as pool:
+            chunks = list(pool.map(lambda group: build_one(*group), groups))
+    else:
+        chunks = [build_one(*group) for group in groups]
+    results = [result for chunk in chunks for result in chunk]
     report = dict(version=manifest["version"], matched_bytes=sum(r["bytes"] for r in results if r["exact"]),
                   functions=results)
     (BUILD / "build.json").write_text(json.dumps(report, indent=2) + "\n")

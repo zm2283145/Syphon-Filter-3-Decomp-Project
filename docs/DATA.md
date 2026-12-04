@@ -6,13 +6,15 @@ reconstructed from the startup code and the SF2 prototype `SYPHON.MAP`.
 
 | Range (exclusive end) | Bytes | Content | ByteMatch |
 | --- | ---: | --- | --- |
-| `0x80010000`-`0x8010B510` | 1,029,392 | core `.text` | `main_code` (unchanged) |
+| `0x80010000`-`0x8010B510` | 1,029,392 | core `.text` (incl. the 182,296-byte animation HOG at `0x800C6168`) | `main_code` (847,096 bytes after the HOG exclusion) |
 | `0x8010B510`-`0x8010EF00` | 14,832 | `.rdata`: string literals, jump tables, const tables | `main_data`, `main_rdata` |
 | `0x8010EF00`-`0x80121938` | 76,344 | `.data`: initialized globals and tables | `main_data`, `main_idata` |
 | `0x80121938`-`0x801221D8` | 2,208 | `.sdata`: gp-relative small initialized globals | `main_data`, `main_sdata` |
 | `0x801221D8`-`0x80146950` | 149,368 | `.sbss`/`.bss` (zero in the file) | not data; excluded |
 | `0x80146950`-`0x80170728` | 171,480 | overlay load region (zero in the file) | excluded |
-| `0x80170728`-`0x801DC000` | 440,536 | unidentified blob in the runtime heap | excluded, open item |
+| `0x80170728`-`0x8018B338` | 109,584 | embedded HUD TIM HOG + padding | excluded (archive) |
+| `0x8018B338`-`0x801AB4A0` | 131,432 | embedded effect TIM HOG + padding | excluded (archive) |
+| `0x801AB4A0`-`0x801DC000` | 199,520 | embedded XLOAD bundle HOG (nests the TITLE HOG and an INIT.OVL copy) + padding | excluded (archive) |
 
 All 93,384 initialized-data bytes are target-only objdiff data units until a
 source file reproduces them. Code totals and percentages are unaffected:
@@ -32,11 +34,32 @@ data units carry no code bytes and the `main_code` category is unchanged.
 * `.sdata` end: the startup BSS clear loop (`0x800FB438`) starts at
   `0x801221D8` and stops at `0x80146950`.
 
-The excluded heap blob starts exactly at the buffer base `0x80170728` that
-`0x80015B34` stores into gp-relative globals; it is absent from the August and
-October SF3 executables and from SF2. It is not compiler section output. It
-is recorded (with its hash) in `config/main_data_scope.json` and excluded from
-the denominator until it is identified.
+The region after the overlay load area holds three HOG archives (format:
+`docs/formats/tools/hog.py`), appended to the load image and used in place
+from the heap (`0x80015B34` stores the base `0x80170728`):
+
+| Address | Archive | Blocks | Last data byte |
+| --- | --- | ---: | --- |
+| `0x80170728` | HUD TIMs (`AMGA.TIM` ... `WEPTRIM.TIM`) | 97 | `0x8018B334` |
+| `0x8018B338` | effect TIMs (`90SIDE.TIM` ... `YELOSHOT.TIM`) | 118 | `0x801AB46A` |
+| `0x801AB4A0` | XLOAD bundle (`BEEPSX.VB/VH`, `GLOBAL.DAT`, `INIT.OVL`, ..., `ZZZZLOAD.TXT`); block `0x801C6250` is the TITLE HOG (`LOAD.TIM`, `MINIGAME.TIM`, ...) | 8 | `0x801DBF83` |
+
+The rest of the range is zero padding. These are assets (documented by the
+assets agent, not tracked by ByteMatch), so they are excluded from the data
+denominator; each archive's range, size, SHA-256 and header evidence is pinned
+as its own `excluded` row in `config/main_data_scope.json`.
+
+Embedded archives are excluded from both the code and the data denominators
+(user decision 2026-12-03); compiled data tables stay tracked as data. A scan of
+MAIN, the six `BIN/*.OVL` files and the four unique FOG level modules for HOG
+headers finds exactly these five HOGs (four top-level plus the nested TITLE
+HOG) and nothing in the overlays.
+
+A fourth embedded HOG, the player animations (166 blocks, `CLIMBA.HAN` ...
+`WKRHL2.UPR`), sits inside core `.text` at `0x800C6168`-`0x800F2964` (game
+code ends at `0x800C6168`, the SDK starts at `0x800F2980`). It is currently
+excluded from `main_code` by `config/main_code_exclusions.json` (user decision
+2026-12-03; old and new denominators in [BYTEMATCH](BYTEMATCH.md)).
 
 ## Overlay data
 
@@ -60,3 +83,26 @@ exactly the listed bytes (all its `.rdata/.data/.sdata` in one output
 section). Only exact objects receive `matched_data` credit; `matching.py`
 writes matched base/target data ELFs for them and the remaining bytes stay
 target-only.
+
+## What is reconstructed
+
+`src/data/` holds the reconstructed objects. Kinds, in order of certainty:
+
+* **Prototype-identical objects**: SF2 `SYPHON.MAP` data symbols whose bytes
+  occur exactly once in SF3 data (animation sequences `seq_*`, joystick maps,
+  edge-grab tables, LIBGTE `rsin_tbl`/`rcossin_tbl`/`ratan_tbl`/`SQRT`,
+  LIBSPU/LIBCD tables, ...). Name from the map; extent to the next map symbol.
+* **Prototype pointer tables**: same layout as the SF2 object with pointer
+  slots relocated (`gDispatchFunctions`, `gCASAnimSeqList`, `gGabeAnimFiles`,
+  `ssCmdArray`, `ssCondArray`, ...). Pointer targets are linker symbols named
+  after matched functions or by address.
+* **SF3 counterparts**: same size and relative position as an SF2 object with
+  at least 75% identical words (`mEdgeDetectionInfo`, `mGameCameraParams`,
+  several `seq_*`); contents are the SF3 values.
+* **String literals** (`strings_<address>.c`) and **code-address tables**
+  (`jtbl_<address>.c`, switch tables and function-pointer arrays) with
+  placeholder `D_`/`L_`/`jtbl_` names.
+
+Element types are storage widths (`unsigned int`/`short`/`char`) unless the
+layout is known; the original struct declarations are still to be written.
+Unidentified data is not dumped as anonymous byte arrays: it stays unmatched.

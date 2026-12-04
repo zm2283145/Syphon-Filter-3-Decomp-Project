@@ -1,6 +1,10 @@
 name: ByteMatch report
 
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -81,6 +85,12 @@ jobs:
         run: python tools/match_level_overlays.py
       - name: Rebuild and verify reconstructed MAIN data
         run: python tools/match_data.py --verify
+      - name: Rebuild and verify overlay data from C
+        run: python tools/match_overlay_data.py --verify
+      - name: Assemble and verify the decompiled level scripts
+        run: python tools/level_script_asm.py --verify
+      - name: Check the SDK library routine manifest
+        run: python tools/match_sdk.py --verify
       - name: Validate ByteMatch report readiness
         id: bytematch
         run: python tools/bytematch.py --ci
@@ -112,6 +122,8 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y cpp binutils-mipsel-linux-gnu
       - name: Rebuild published C at the regional addresses
         run: python regional/tools/match_regional.py --verify --version ${{ matrix.version }}
+      - name: Rebuild published overlay C in the regional BIN/*.OVL and level overlays
+        run: python regional/tools/match_regional_overlays.py --verify --version ${{ matrix.version }}
       - name: Verify the regional objdiff report
         id: bytematch
         run: python regional/tools/report_regional.py --verify --version ${{ matrix.version }}

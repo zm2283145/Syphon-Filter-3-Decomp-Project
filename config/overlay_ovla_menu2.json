@@ -248,6 +248,27 @@
       "report_unit": "MENU2_iMenuSelectCurrent_0E54"
     },
     {
+      "name": "iSetSelection",
+      "scope": "menu2_overlay",
+      "address": "0x80147988",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 240,
+      "target_sha256": "664f7ceb47b1215d1ad211a64351cde714baeffad5cd21c7da44118d98684f31",
+      "target_file": "BIN/MENU2.OVL",
+      "target_file_offset": "0x1038",
+      "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "source_path": "src/recovered/menu2_set_selection.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "mCursorTarget": "0x8014F738",
+        "mCursorCurrent": "0x8014F740",
+        "mCursorStep": "0x8014F748"
+      },
+      "source_provenance": "Authored for SF3 retail MENU2: single-cursor variant of the TITLE iSetSelection (packs the target rectangle and computes /4 steps).",
+      "name_source": "SF2 SYPHON.MAP name iSetSelection of the counterpart routine (same cursor-target/step shape as the TITLE iSetSelection)",
+      "report_unit": "MENU2_iSetSelection_1038"
+    },
+    {
       "name": "MenuFunction_014B0",
       "scope": "menu2_overlay",
       "address": "0x80147E00",

@@ -1,0 +1,94 @@
+{
+ "note": "Region-specific C. Each entry is compiled with the shared SF3 compiler settings, linked at reference_address in reference_build with reference_linker_symbols, then located/verified in every listed version exactly like the US matches.",
+ "functions": [
+  {
+   "name": "EGSDisplayAddMovie",
+   "source_path": "regional/src/pal/display_add_movie.c",
+   "versions": [
+    "SCES_036.97_MAIN",
+    "SCES_036.98_MAIN",
+    "SCES_036.99_MAIN",
+    "SCES_037.00_MAIN",
+    "SCES_037.01_MAIN"
+   ],
+   "reference_build": "pal-e",
+   "reference_address": "0x800127F0",
+   "size": 56,
+   "reference_linker_symbols": {
+    "sf3_GsDISPENV_screen_h": "0x80142FE2"
+   },
+   "us_counterpart_address": "0x800127F0"
+  },
+  {
+   "name": "EGSDisplayDeleteMovie",
+   "source_path": "regional/src/pal/delete_movie.c",
+   "versions": [
+    "SCES_036.97_MAIN",
+    "SCES_036.98_MAIN",
+    "SCES_036.99_MAIN",
+    "SCES_037.00_MAIN",
+    "SCES_037.01_MAIN"
+   ],
+   "reference_build": "pal-e",
+   "reference_address": "0x80012828",
+   "size": 36,
+   "reference_linker_symbols": {
+    "sf3_GsDISPENV_screen_h": "0x80142FE2"
+   },
+   "us_counterpart_address": "0x8001281C"
+  },
+  {
+   "name": "TextSetWindowMini",
+   "source_path": "regional/src/pal_lang/text_window_mini.c",
+   "versions": [
+    "SCES_036.98_MAIN",
+    "SCES_036.99_MAIN",
+    "SCES_037.00_MAIN",
+    "SCES_037.01_MAIN"
+   ],
+   "reference_build": "pal-f",
+   "compiler": "gcc-2.7.2-psx",
+   "reference_address": "0x800A8BD4",
+   "size": 72,
+   "reference_linker_symbols": {
+    "mWindowList": "0x8013BE00"
+   },
+   "us_counterpart_address": "0x800A8AEC"
+  },
+  {
+   "name": "iSubtitle",
+   "source_path": "regional/src/pal_lang/subtitle_internal.c",
+   "versions": [
+    "SCES_036.98_MAIN",
+    "SCES_036.99_MAIN",
+    "SCES_037.00_MAIN",
+    "SCES_037.01_MAIN"
+   ],
+   "reference_build": "pal-f",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "--dont-force-G0"
+   ],
+   "reference_address": "0x800B5F44",
+   "size": 568,
+   "reference_linker_symbols": {
+    "EGSDisplayBuildPoly4FTrans": "0x80012B38",
+    "EGSDisplayQueueInterrupt": "0x800137E0",
+    "Subtitle": "0x800B5E44",
+    "SubtitleContinue": "0x800B5E10",
+    "TextAddString": "0x800A9790",
+    "TextAddWindow": "0x800A87E8",
+    "TextIsStringShowing": "0x800A9E6C",
+    "TextRemoveWindowNow": "0x800A8A6C",
+    "TextSetStringIntensity": "0x800AABAC",
+    "TextSetWindowBackground": "0x800A8C60",
+    "TextSetWindowJustification": "0x800A8B28",
+    "TextShowStringNow": "0x800A9F20",
+    "_gp": "0x801217D4",
+    "ssSubtitlePacket": "0x8014056C",
+    "ssSubtitleString": "0x80121F14"
+   },
+   "us_counterpart_address": "0x800B6090"
+  }
+ ]
+}
