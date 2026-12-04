@@ -39744,6 +39744,54 @@
       "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a), SF3 header. gPlayerInfo records are 0x594 bytes in SF3 (0x55C in SF2). Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
+      "name": "iTargetProbMotion",
+      "address": "0x8004C708",
+      "size": 976,
+      "source_path": "src/recovered/i_target_prob_motion.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gPlayerInfo,gPlayer2Info,gExeTick,gMultiPlayerFlag,gLevData,gGobjArray"
+      ],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "gPlayer2Info": "0x8012DD30",
+        "gExeTick": "0x80122354",
+        "gMultiPlayerFlag": "0x80122374",
+        "gLevData": "0x80122430",
+        "gGobjArray": "0x80121C00",
+        "mTargetLastMoving": "0x80122468",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "3a5bcac3dc12244a6e4e812d1893d0ec676ffef6f6540672654c5277bfe197e7",
+      "sf2_prototype_address": "0x800498C0",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 SYPHON.MAP order (iTargetProbLos, iTargetProbMotion, iTargetProbAiming). mTargetLastMoving is a guessed name."
+    },
+    {
+      "name": "iTargetProbAiming",
+      "address": "0x8004CAD8",
+      "size": 1044,
+      "source_path": "src/recovered/i_target_prob_aiming.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "gPlayer2Info": "0x8012DD30",
+        "gMultiPlayerFlag": "0x80122374",
+        "gPlayerRadioFlag": "0x80122420",
+        "gGobjArray": "0x80121C00",
+        "gameObjectsInfo": "0x80121BFC",
+        "gWeaponInfo": "0x80132B70",
+        "ratan2": "0x800F2FC0",
+        "NPCPickAimer": "0x80085494"
+      },
+      "target_sha256": "9da7e9a8c2fca4b9d101fb0ddc1ce77dc6ad1dc281f661c6adeb6d39f0247925",
+      "sf2_prototype_address": "0x80049C14",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name from SF2 SYPHON.MAP order (iTargetProbMotion, iTargetProbAiming)."
+    },
+    {
       "name": "GameSysIsTime",
       "source_path": "src/recovered/game_time.c",
       "source_project": "sf2",
