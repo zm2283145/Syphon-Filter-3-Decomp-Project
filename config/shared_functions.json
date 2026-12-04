@@ -52,6 +52,23 @@
   },
   "functions": [
     {
+      "name": "snd_IsSoundPlaying",
+      "source_path": "src/recovered/snd_is_sound_playing.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800FC8D0",
+      "size": 288,
+      "target_sha256": "346cdf1f475b5b58979c46f49d6355fdb7a44d7bc6a8afa6b8d8e40e9002799e",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "g_sndproc_GetRealMIDIStream": "0x80122118"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). snd_IsSoundPlaying (SYPHON.MAP name by position, SF2 prototype 0x800F40F0 with the same size; 989snd, gcc-2.8.1-psx) Compiler gcc-2.8.1-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iCollisionGobjBasicUpdateInAir",
       "source_path": "src/recovered/collision_gobj_basic_update_in_air.c",
       "source_project": "sf3_reconstruction",
