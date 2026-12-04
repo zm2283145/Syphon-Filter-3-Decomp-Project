@@ -1,16 +1,16 @@
 {
   "measures": {
-    "fuzzy_match_percent": 38.675858,
+    "fuzzy_match_percent": 38.950127,
     "total_code": "1150692",
-    "matched_code": "445040",
-    "matched_code_percent": 38.675858,
+    "matched_code": "448196",
+    "matched_code_percent": 38.950127,
     "total_data": "262664",
     "matched_data": "262362",
     "matched_data_percent": 99.885025,
     "total_functions": 2903,
-    "matched_functions": 2331,
-    "matched_functions_percent": 80.29625,
-    "total_units": 4251
+    "matched_functions": 2334,
+    "matched_functions_percent": 80.39958,
+    "total_units": 4253
   },
   "units": [
     {
@@ -47406,33 +47406,66 @@
       }
     },
     {
-      "name": "core/unrecovered_8008F60C",
+      "name": "core/iSndCalcVolPan",
       "measures": {
-        "total_code": "1740",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "1100",
+        "matched_code": "1100",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "1740",
+          "size": "1100",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_8008F60C",
+          "name": "iSndCalcVolPan",
           "size": "1100",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/snd_calc_vol_pan.c",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "core/unrecovered_8008FA58",
+      "measures": {
+        "total_code": "640",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "640",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_8008FA58",
           "size": "640",
           "metadata": {},
-          "address": "1100"
+          "address": "0"
         }
       ],
       "metadata": {
@@ -59818,11 +59851,16 @@
       }
     },
     {
-      "name": "core/unrecovered_800B2048",
+      "name": "core/ShadowCalculateProjectionMatrix",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "1088",
+        "matched_code": "1088",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -59830,20 +59868,22 @@
         {
           "name": ".text",
           "size": "1088",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_800B2048",
+          "name": "ShadowCalculateProjectionMatrix",
           "size": "1088",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/unrecovered/README.md",
+        "source_path": "src/recovered/shadow_calculate_projection_matrix.c",
         "progress_categories": [
           "main_code"
         ]
@@ -67660,45 +67700,78 @@
       }
     },
     {
-      "name": "core/unrecovered_800B7524",
+      "name": "core/iCollisionIsIntersectPoint2CoplanarFace",
       "measures": {
-        "total_code": "6336",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "968",
+        "matched_code": "968",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 4,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "6336",
+          "size": "968",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_800B7524",
+          "name": "iCollisionIsIntersectPoint2CoplanarFace",
           "size": "968",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/collision_is_intersect_point_coplanar_face.c",
+        "progress_categories": [
+          "main_code"
+        ]
+      }
+    },
+    {
+      "name": "core/unrecovered_800B78EC",
+      "measures": {
+        "total_code": "5368",
+        "matched_data_percent": 100.0,
+        "total_functions": 3,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "5368",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_800B78EC",
           "size": "1320",
           "metadata": {},
-          "address": "968"
+          "address": "0"
         },
         {
           "name": "sub_800B7E14",
           "size": "2884",
           "metadata": {},
-          "address": "2288"
+          "address": "1320"
         },
         {
           "name": "sub_800B8958",
           "size": "1164",
           "metadata": {},
-          "address": "5172"
+          "address": "4204"
         }
       ],
       "metadata": {
@@ -150268,16 +150341,16 @@
       "id": "main_code",
       "name": "Main executable code",
       "measures": {
-        "fuzzy_match_percent": 47.60486,
+        "fuzzy_match_percent": 47.977448,
         "total_code": "847048",
-        "matched_code": "403236",
-        "matched_code_percent": 47.60486,
+        "matched_code": "406392",
+        "matched_code_percent": 47.977448,
         "matched_data_percent": 100.0,
         "total_functions": 2364,
-        "matched_functions": 1979,
-        "matched_functions_percent": 83.71404,
+        "matched_functions": 1982,
+        "matched_functions_percent": 83.84095,
         "complete_data_percent": 100.0,
-        "total_units": 2246
+        "total_units": 2248
       }
     },
     {
