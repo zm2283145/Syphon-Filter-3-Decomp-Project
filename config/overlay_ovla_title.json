@@ -260,6 +260,31 @@
       "report_unit": "TITLE_TitleFunction_01D94_1D94"
     },
     {
+      "name": "iLoadSettings",
+      "scope": "title_overlay",
+      "address": "0x80152C88",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 240,
+      "target_sha256": "25ec804d9a2c7e74df1ca4c5c3b9795699e44898e9afcfae9c730bd169f086ef",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x2338",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_i_load_settings.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "mData": "0x8015E5F0",
+        "titleCardFileTemplate": "0x80150BBC",
+        "iOperationPush": "0x801521EC",
+        "iLoadSettingsComplete": "0x80152A20",
+        "mCardSuccessCallback": "0x8015742C",
+        "iTitleQueryString106": "0x80152684",
+        "mCardFailedCallback": "0x80157430"
+      },
+      "source_provenance": "Ported from the byte-verified SF2 title_overlay_ovla_d.c routine. The SF3 card retry callback resolves to this function, and the TITLE overlay reproduces every code byte after linking.",
+      "name_source": "SF2 prototype SYPHON.MAP name of the byte-matching SF2 counterpart",
+      "report_unit": "TITLE_iLoadSettings_2338"
+    },
+    {
       "name": "iTitleLoadComplete",
       "scope": "title_overlay",
       "address": "0x80152D78",
@@ -290,6 +315,57 @@
       "source_provenance": "Authored for SF3 retail TITLE: Loads the saved level and enters the matching title mode, or reports an error.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
       "report_unit": "TITLE_iTitleLoadComplete_2428"
+    },
+    {
+      "name": "iLoadGame",
+      "scope": "title_overlay",
+      "address": "0x80152E3C",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 244,
+      "target_sha256": "11e1fd43f8d9a91139fc638d5bb2d9172b27b7d7fd7e7d2d23a9bd38337d9e1d",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x24EC",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_i_load_game.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "mData": "0x8015E5F0",
+        "titleCardFileTemplate": "0x80150BBC",
+        "gSaveBufferSize": "0x80122024",
+        "iOperationPush": "0x801521EC",
+        "iLoadGameComplete": "0x80152D78",
+        "mCardSuccessCallback": "0x8015742C",
+        "iTitleQueryString106": "0x80152684",
+        "mCardFailedCallback": "0x80157430"
+      },
+      "source_provenance": "Ported from the byte-verified SF2 title_overlay_ovla_d.c routine. The SF3 card retry callback resolves to this function, and the TITLE overlay reproduces every code byte after linking.",
+      "name_source": "SF2 prototype SYPHON.MAP name of the byte-matching SF2 counterpart",
+      "report_unit": "TITLE_iLoadGame_24EC"
+    },
+    {
+      "name": "iSaveGame",
+      "scope": "title_overlay",
+      "address": "0x80152F68",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 204,
+      "target_sha256": "761c8ad855ef3538ff06bdceb19b98418c18c14b70f755d0389e8a3924f98bec",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x2618",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_i_save_game.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "mData": "0x8015E5F0",
+        "titleCardGameFileTemplate": "0x80150BD4",
+        "gSaveBufferSize": "0x80122024",
+        "SavePrepareMemoryCardSave": "0x800B0940",
+        "iOperationPush": "0x801521EC",
+        "iSaveGameComplete": "0x80152F30",
+        "mCardSuccessCallback": "0x8015742C"
+      },
+      "source_provenance": "Ported from the byte-verified SF2 title_overlay_ovla_d.c routine. The SF3 card retry callback resolves to this function, and the TITLE overlay reproduces every code byte after linking.",
+      "name_source": "SF2 prototype SYPHON.MAP name of the byte-matching SF2 counterpart",
+      "report_unit": "TITLE_iSaveGame_2618"
     },
     {
       "name": "iCardFormat",

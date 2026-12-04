@@ -228,6 +228,26 @@
       "report_unit": "MENU2_MenuTransform_0D2C_0D2C"
     },
     {
+      "name": "Menu2MapSection_0DF0",
+      "scope": "menu2_overlay",
+      "address": "0x80147740",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 100,
+      "target_sha256": "f368f53e952f077bef7ff12afbc7e52f898b16077bc1ab0f067ffe8e1215ed03",
+      "target_file": "BIN/MENU2.OVL",
+      "target_file_offset": "0xDF0",
+      "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "source_path": "src/recovered/menu2_map_section_0df0.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "menuPlayerActor_8012D79C": "0x8012D79C",
+        "menu2CurrentMapSection": "0x80146DF0"
+      },
+      "source_provenance": "Ported from the SF3 retail MENU overlay counterpart MenuMapSection_0E38. Both test actor position Y against -400 before using the overlay-specific fallback.",
+      "name_source": "Descriptive SF3 label with file offset; no original symbol established.",
+      "report_unit": "MENU2_Menu2MapSection_0DF0_0DF0"
+    },
+    {
       "name": "iMenuSelectCurrent",
       "scope": "menu2_overlay",
       "address": "0x801477A4",
