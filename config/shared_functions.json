@@ -30873,6 +30873,31 @@
       "behavior_notes": "SetONLYobservedloadedBYTE1; genuineparentA1produceridentifiesentry; no setteralias/calleecredit."
     },
     {
+      "name": "StallFadeCallback",
+      "address": "0x8002C1D4",
+      "size": 88,
+      "source_path": "src/recovered/stall_fade_callback.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [
+        "-G16"
+      ],
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gCameraArray,sf3_first_camera_flags"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gStallFaded": "0x80122294",
+        "gCameraArray": "0x80123660",
+        "sf3_first_camera_flags": "0x80123666",
+        "EGSDisplayInfraredOff": "0x800198C0"
+      },
+      "target_sha256": "695148798a955b0a09396d56e9ec4f593a9bc5a568d04208af66a1316f19c199",
+      "sf2_prototype_address": "0x8002B398",
+      "source_project": "sf3",
+      "source_provenance": "SF3 SysStall registers this callback. SF2 disc4 SYPHON.MAP places StallFadeCallback between StallOverlayCallback and SysStall, with the same 88-byte extent. sf3_first_camera_flags is a descriptive alias for gCameraArray + 6."
+    },
+    {
       "name": "SysStall",
       "address": "0x8002C22C",
       "size": 224,
