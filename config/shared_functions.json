@@ -52,6 +52,24 @@
   },
   "functions": [
     {
+      "name": "iEdgeGobjExtractEdgesFromNearFaces",
+      "source_path": "src/recovered/edge_gobj_extract_edges_from_near_faces.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800C03FC",
+      "size": 1144,
+      "target_sha256": "92f5131e65694d633067861f8118297e9a82391ae96eaadd8a49e508d802427f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--absolute-externs=gGobjArray"
+      ],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "EGSFrameTransformPoint": "0x80025DC4"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (SF2 prototype iEdgeGobjExtractEdgesFromNearFaces 0x800B7990 1144, same size; unmatched in SF2). iEdgeGobjExtractEdgesFromNearFaces: SYPHON.MAP name by position (SF2 order EdgeGobjUpdateBeforeCollision, iEdgeGobjExtractEdgesFromNearFaces, iFriendlyGobjEdgeProcess; same size; callees GTEMath_VectorNormal, EGSFrameTransformPoint, global gGobjArray). Walks the gobj's near-face list and appends each flagged face edge (2 bits per edge in the face's edge mask) to the edge work block (up to 30 x 116-byte edges at +1880, count at +5360): end points ordered by the face normal, direction, horizontal perpendicular, climb flag from the face's flag byte, owning gobj (face info bits 4..13) and the end points in that gobj's frame; edges already present only get the climb flag. Field names are authored. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "TextAddStringMulti",
       "source_path": "src/recovered/text_add_string_multi.c",
       "source_project": "sf3_reconstruction",
