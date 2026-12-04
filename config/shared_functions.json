@@ -52,6 +52,27 @@
   },
   "functions": [
     {
+      "name": "iSndQueueXACB",
+      "source_path": "src/recovered/snd_queue_xa_callback.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8009036C",
+      "size": 156,
+      "target_sha256": "482d66fa267abebe04a7637137d7fa928eec84af1edad996502e2c277dd70de4",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [
+        "-G16"
+      ],
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "mSndCallbackInfo1": "0x801388B0",
+        "SysPostMessage": "0x8002B608"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iSndQueueXACB: Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "SHReq",
       "source_path": "src/recovered/sh_req.c",
       "source_project": "sf3_reconstruction",
