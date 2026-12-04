@@ -52,6 +52,24 @@
   },
   "functions": [
     {
+      "name": "CollisionGobjSetFaceDepthInfo",
+      "source_path": "src/recovered/collision_gobj_set_face_depth_info.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800922D0",
+      "size": 112,
+      "target_sha256": "cc4b660419d3aa5271097cb209e31e949b9d8bdcb21285ee345105a2765e930a",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [
+        "-fno-cse-follow-jumps"
+      ],
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMiscMemcpy": "0x80010750",
+        "iCollisionGobjFaceScreenDepth": "0x800921C0"
+      },
+      "source_provenance": "SF3 retail reconstruction. Function name is a guess based on the face copy, screen-depth calculation and callers. An empty register barrier preserves the incoming face pointer through the two loads. The complete 112-byte body matches retail."
+    },
+    {
       "name": "ssEvaluateIf",
       "source_path": "src/recovered/script_evaluate_if.c",
       "source_project": "sf3_reconstruction",
