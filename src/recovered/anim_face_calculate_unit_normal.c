@@ -1,7 +1,9 @@
 #include "sf2/recovered.h"
-/* Ported from SF2 src/recovered/anim_face_normal.c with the SF3 operand order of OuterProduct0; names from the SF2 SYPHON.MAP. */
+/* Ported from SF2 src/recovered/anim_face_normal.c with the SF3 operand order of OuterProduct0. EGSAnimFaceCalculateUnitNormal
+ * is a GUESSED name: SF3-only copy of AnimFaceCalculateUnitNormal in the EGSAnim block (the SYPHON.MAP name belongs to
+ * SF3 0x8009D798). */
 
-void AnimFaceCalculateUnitNormal(uint8_t *face)
+void EGSAnimFaceCalculateUnitNormal(uint8_t *face)
 {
     extern void OuterProduct0(int32_t *a, int32_t *b, int32_t *out);
     extern void LOSVectorNormal(int32_t *in, int32_t *out);

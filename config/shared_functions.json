@@ -52,6 +52,167 @@
   },
   "functions": [
     {
+      "name": "EGSFrameSetOrientation",
+      "address": "0x80025B64",
+      "size": 444,
+      "source_path": "src/recovered/egs_frame_set_orientation.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "GTEMath_VectorNormal": "0x80010B14",
+        "OuterProduct12": "0x800F3DC0",
+        "memset": "0x800F6F00",
+        "RotMatrixYXZ": "0x800F9938",
+        "MulMatrix0": "0x800F9BC8",
+        "EGSFrameSetRotationMatrix": "0x80025198"
+      },
+      "target_sha256": "1b70f0d8105ac6051013de7cb6e34c9aedeb60ff02fc552b274873f5a538507a",
+      "sf2_prototype_address": "0x80024DF8",
+      "source_project": "sf1",
+      "source_provenance": "Adapted from SF1 integrator egs_frame_b.c EGSFrameSetOrientation; SF3 roll path builds the SVECTOR with a constructor expression inside an inline helper"
+    },
+    {
+      "name": "EGSFrameRotateYXZ",
+      "address": "0x80024F6C",
+      "size": 224,
+      "source_path": "src/recovered/egs_frame_rotate_yxz.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSFrameGetRotationMatrix": "0x80024C34",
+        "memset": "0x800F6F00",
+        "RotMatrixYXZ": "0x800F9938",
+        "MulMatrix0": "0x800F9BC8",
+        "EGSFrameSetRotationMatrix": "0x80025198",
+        "EGSFrameRotationMatrixOrthonormalize": "0x800256F0"
+      },
+      "target_sha256": "932910c6341e949aeea9c7e3fd2d010d6d50843fd1b2eaf253f9b36aeda30afc",
+      "sf2_prototype_address": "0x80024200",
+      "source_project": "sf1",
+      "source_provenance": "Adapted from SF1 integrator egs_frame_b.c EGSFrameRotateYXZ; SF3 angle step is a plain RotMatrixYXZ through an inline SVECTOR helper"
+    },
+    {
+      "name": "checkStreamReadyCallback",
+      "address": "0x80026F3C",
+      "size": 288,
+      "source_path": "src/recovered/check_stream_ready_callback.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "CdSync": "0x800F8B18",
+        "gCheckStreamReadyCallbackID": "0x80121B48",
+        "EGSDeviceCounterUnsetPeriodicCallback": "0x80022F20",
+        "gStreamFilePointer": "0x80121B38",
+        "CdControl": "0x800F8B80",
+        "gPlaySoundOnlyFlag": "0x80121B3D",
+        "CdRead2": "0x800FA5D8",
+        "fileCallErrorCallback": "0x80026F14",
+        "EGSFileStreamPause": "0x80027178",
+        "gCheckEndOfStreamCallbackID": "0x80121B44",
+        "checkEndOfStreamCallback": "0x8002705C",
+        "EGSDeviceCounterSetPeriodicCallback": "0x80022E78",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "a944a62eed690856e631a54ec82a9b69b7169aa2414c716b607097dc08ff646a",
+      "sf2_prototype_address": "0x800262B4",
+      "source_project": "sf3",
+      "source_provenance": "Fresh decompilation; name from SF2 SYPHON.MAP order (before checkEndOfStreamCallback)"
+    },
+    {
+      "name": "EGSMath_VectorModulus",
+      "address": "0x800231BC",
+      "size": 440,
+      "source_path": "src/recovered/egs_math_vector_modulus.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027D88",
+        "EGSMathFIXMul": "0x80010654",
+        "SquareRoot12": "0x800F9204",
+        "SquareRoot0": "0x800F9174"
+      },
+      "target_sha256": "8017909dd7b5053bb58f13107f17e8c2d7d0a1120aedf4f97cd7c1bc88f8c5bf",
+      "sf2_prototype_address": "0x80022450",
+      "rdata_address": "0x8010B634",
+      "rdata_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "source_project": "sf3",
+      "source_provenance": "Fresh decompilation (abs() builtin; zero-vector initializers share one 16-byte rodata constant at 0x8010B634)"
+    },
+    {
+      "name": "EGSMath_VectorFuzzyModulus",
+      "address": "0x80023374",
+      "size": 588,
+      "source_path": "src/recovered/egs_math_vector_fuzzy_modulus.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {},
+      "target_sha256": "252ee2ee6f484bc3b85177b3f9e9a05ce6c4fad1ad51bd9920f0f1db4541f779",
+      "sf2_prototype_address": "0x80022608",
+      "source_project": "sf3",
+      "source_provenance": "Fresh decompilation (abs() builtin; generic alignment-aware swap macro inlined twice)"
+    },
+    {
+      "name": "EGSGeometry_UnitVectorToRotationMatrix",
+      "address": "0x800283F4",
+      "size": 600,
+      "source_path": "src/recovered/egs_geometry_unit_vector_to_rotation_matrix.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--absolute-externs=gEGSIdentityMatrix"
+      ],
+      "linker_symbols": {
+        "gEGSIdentityMatrix": "0x8010F0D0",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "OuterProduct12": "0x800F3DC0",
+        "memset": "0x800F6F00",
+        "RotMatrixYXZ": "0x800F9938",
+        "MulMatrix0": "0x800F9BC8"
+      },
+      "target_sha256": "621934ac716f9d022d6f6c88829c73bac678a5d16945ab44d9c1cc8bf35b6355",
+      "sf2_prototype_address": "0x800277D8",
+      "source_project": "sf1",
+      "source_provenance": "Adapted from SF1 integrator egs_frame_b.c; SF3 adds the identity fallback and the inline SVECTOR roll helper"
+    },
+    {
+      "name": "EGSGeometry_GetBoxPoints",
+      "address": "0x800292AC",
+      "size": 808,
+      "source_path": "src/recovered/egs_geometry_get_box_points.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--absolute-externs=gEGSIdentityMatrix"
+      ],
+      "linker_symbols": {
+        "ApplyMatrixSV": "0x800FB1C8",
+        "ScaleMatrix": "0x800FB228",
+        "gEGSIdentityMatrix": "0x8010F0D0"
+      },
+      "target_sha256": "9d67a8068a3ddad20d0f2b005ba3378c6bc6deb52eca76935125f07c4488801c",
+      "sf2_prototype_address": "0x800285FC",
+      "source_project": "sf3",
+      "source_provenance": "Fresh decompilation; name from SF2 SYPHON.MAP (same 808-byte size in SF2)"
+    },
+    {
+      "name": "EGSQuatSlerpInfoResetStartAndEnd",
+      "address": "0x80029A48",
+      "size": 572,
+      "source_path": "src/recovered/egs_quat_slerp_info_reset_start_and_end.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMathArccos": "0x80029E88",
+        "rsin": "0x800F9344"
+      },
+      "target_sha256": "785484cf3c1cf81318a5fab1ea632142c91186465da82a992f9f4a0fb729151b",
+      "sf2_prototype_address": "0x80028D98",
+      "source_project": "sf3",
+      "source_provenance": "Fresh decompilation; name from SF2 SYPHON.MAP order (SF2 480 bytes, SF3 adds the reference-quaternion test)"
+    },
+    {
       "name": "iHotboxAddToQueue",
       "source_path": "src/recovered/hotbox_add_to_queue.c",
       "source_project": "sf3_reconstruction",
@@ -48633,7 +48794,7 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_billboard_animate.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
-      "name": "AnimFaceCalculateUnitNormal",
+      "name": "EGSAnimFaceCalculateUnitNormal",
       "address": "0x80018458",
       "size": 264,
       "source_path": "src/recovered/anim_face_calculate_unit_normal.c",
@@ -48646,7 +48807,7 @@
       "target_sha256": "e091eca4e7779e728d71155263a89a8575bfeb1a6e0f952c39f0588b91d1efb9",
       "sf2_prototype_address": "0x8009605C",
       "source_project": "sf2",
-      "source_provenance": "Ported from SF2 src/recovered/anim_face_normal.c (SF2 agent source) with the SF3 operand order of OuterProduct0; name from SF2 disc4 SYPHON.MAP. Same map name as the routine at 0x8009D798; its report unit carries the address."
+      "source_provenance": "Ported from SF2 src/recovered/anim_face_normal.c (SF2 agent source) with the SF3 operand order of OuterProduct0; SF3-only duplicate of AnimFaceCalculateUnitNormal (the SYPHON.MAP name belongs to SF3 0x8009D798, after LOSVerifyHits); name EGSAnimFaceCalculateUnitNormal is a GUESS."
     },
     {
       "name": "iEGSDisplayGMDFind",
@@ -48656,7 +48817,7 @@
       "compiler": "gcc-2.7.2-psx",
       "assembler_flags": [],
       "linker_symbols": {
-        "AnimFaceCalculateUnitNormal": "0x80018458"
+        "EGSAnimFaceCalculateUnitNormal": "0x80018458"
       },
       "target_sha256": "ed1e55cbc1d6e4bb84776eb3e1bf107328bb4b22ee795165d4dd45c66dcb2023",
       "source_project": "sf3",

@@ -1,7 +1,7 @@
 #include <stdint.h>
 
 /* iEGSDisplayGMDFind: name as used by its callers (SF2 prototype SYPHON.MAP; SF3 0x80018560 follows
- * AnimFaceCalculateUnitNormal). Tests a GMD face against the camera: computes the face's unit
+ * EGSAnimFaceCalculateUnitNormal). Tests a GMD face against the camera: computes the face's unit
  * normal, checks which side of the face the camera position lies on (optionally flipping the
  * normal and reporting it through *flipped), then returns 1 when the angle between the normal and
  * the view direction is outside the 0x97B000 threshold. Field names are guesses. */
@@ -25,7 +25,7 @@ typedef struct {
     int16_t *v0;
 } GMDFace;
 
-extern void AnimFaceCalculateUnitNormal(GMDFace *face);
+extern void EGSAnimFaceCalculateUnitNormal(GMDFace *face);
 
 int iEGSDisplayGMDFind(GMDFace *face, GMDView **view, uint8_t twoSided, uint8_t *flipped)
 {
@@ -45,7 +45,7 @@ int iEGSDisplayGMDFind(GMDFace *face, GMDView **view, uint8_t twoSided, uint8_t 
     dir.vy = -dir.vy;
     pos.vy = -pos.vy;
     dir.vy = -dir.vy;
-    AnimFaceCalculateUnitNormal(face);
+    EGSAnimFaceCalculateUnitNormal(face);
     nrm.vx = face->nx;
     nrm.vy = face->ny;
     nrm.vz = face->nz;
