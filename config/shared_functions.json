@@ -52,6 +52,22 @@
   },
   "functions": [
     {
+      "name": "HotboxInit",
+      "source_path": "src/recovered/hotbox_init.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A75CC",
+      "size": 224,
+      "target_sha256": "d12220237f44f663d513e5bffd0eec5957531edbbcd4b741ee7b7230266c3680",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "EGSDisplayGetSectorRotBoxList": "0x80016F18",
+        "NPCInitHotBoxGenerator": "0x800834B8"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). HotboxInit: SYPHON.MAP name by position (SF2 0x800A2E64, same 224-byte size, between FlushStreamRequests and HotboxCallback). Walks the sector's rotated boxes: type-1 boxes with the high bit set start an NPC hotbox generator (NPCInitHotBoxGenerator), type-2 boxes have their relative data offset (+0x44) relocated to an absolute address. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "snd_SoundTickHandler",
       "source_path": "src/recovered/snd_sound_tick_handler.c",
       "source_project": "sf3_reconstruction",
