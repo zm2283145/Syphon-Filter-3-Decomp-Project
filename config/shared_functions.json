@@ -52,6 +52,31 @@
   },
   "functions": [
     {
+      "name": "ssVarSetInfo",
+      "source_path": "src/recovered/ss_var_set_info.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B26D4",
+      "size": 268,
+      "target_sha256": "86e9ad9c2f79a40457148c508508097ecd8380504c3b73936166b38fbe41b2a1",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gLevelSerial,gPlayerInfoE4,gLevelStageIndex,gLevelStage"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "ssLevelScript": "0x80122764",
+        "ssCurrentScript": "0x8012277C",
+        "gLevelSerial": "0x801236FC",
+        "gPlayerInfoE4": "0x8012D880",
+        "ssNearestChainDistance": "0x80122064",
+        "gInterfaceHighlightSlot": "0x80122060",
+        "gLevelStageIndex": "0x80121B70",
+        "gLevelStage": "0x80121B72"
+      },
+      "source_provenance": "SF2 SYPHON.MAP names the corresponding script instruction between ssNpcTrackElevator and ssLevelDisableNPCs. The SF3 retail routine also handles position and level-state inputs. An empty register barrier retains the two position-case delay slots."
+    },
+    {
       "name": "iCollisionGobjGetFaceBelow",
       "source_path": "src/recovered/i_collision_gobj_get_face_below.c",
       "source_project": "sf3_reconstruction",
