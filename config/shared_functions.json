@@ -10978,6 +10978,40 @@
       "source_provenance": "Decompiled from SF3 retail. Name from SF2 SYPHON.MAP by position (same size)."
     },
     {
+      "name": "seekToXZTarget",
+      "address": "0x800313D8",
+      "size": 684,
+      "source_path": "src/recovered/seek_to_xz_target.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "GTEMath_VectorNormal": "0x80010B14",
+        "EGSMathFIXMul": "0x80010654",
+        "seekToTarget": "0x8003126C"
+      },
+      "target_sha256": "1779eb8b9a380b55f1fb982f5cd928aea187e94f1934ddeb77df9b03560eb900",
+      "sf2_prototype_address": "0x80030674",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name by position from SF2 disc4 SYPHON.MAP. Same family as seekToTarget/seekToXYZTarget."
+    },
+    {
+      "name": "seekToXYZTarget",
+      "address": "0x80031684",
+      "size": 876,
+      "source_path": "src/recovered/seek_to_xyz_target.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "GTEMath_VectorNormal": "0x80010B14",
+        "EGSMathFIXMul": "0x80010654",
+        "seekToTarget": "0x8003126C"
+      },
+      "target_sha256": "5b975168124efeeddc0578441a713f71e83df88383162eca4e1bb2f43b8eff04",
+      "sf2_prototype_address": "0x80030920",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name by position from SF2 disc4 SYPHON.MAP. Same family as seekToTarget/seekToXZTarget."
+    },
+    {
       "name": "CameraUpdate",
       "address": "0x800319F0",
       "size": 88,
@@ -11635,6 +11669,28 @@
       "sf2_prototype_address": "0x80075140",
       "source_project": "sf3",
       "source_provenance": "Decompiled from SF3 retail; name from SF2 disc4 SYPHON.MAP (positional between NPCDamaged and NPCSound)."
+    },
+    {
+      "name": "NPCSound",
+      "address": "0x8007AD28",
+      "size": 740,
+      "source_path": "src/recovered/npc_sound.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "npcGetActive": "0x8007A2AC",
+        "gGobjArray": "0x80121C00",
+        "gPlayerInfo": "0x8012D79C",
+        "gMultiPlayerFlag": "0x80122374",
+        "sf_gPlayer2Info": "0x8012DD30",
+        "npcAreYouAnEnemy": "0x8007A16C",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027D88",
+        "NPCSetHearSound": "0x8007AC34"
+      },
+      "target_sha256": "cdaf7f0fa64b762a4395181daba2e5b5f7b53f49067356e856e8d4b025b20eaf",
+      "sf2_prototype_address": "0x800751E4",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; SYPHON.MAP name (SF2 0x800751E4; between NPCSetHearSound and NPCSoundGobj as in SF2). SF1's npcList version differs (SF3 iterates npcGetActive)."
     },
     {
       "name": "NPCSoundGobj",
@@ -12806,6 +12862,26 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_npcshort_scream.c (SF2 agent source) with the SF3 0x594-byte player record (pad 0x558->0x590); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "NPCScreamPlay",
+      "address": "0x80079EEC",
+      "size": 404,
+      "source_path": "src/recovered/npc_scream_play.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "gMultiPlayerFlag": "0x80122374",
+        "sf_gPlayer2Info": "0x8012DD30",
+        "rand": "0x800F6F60",
+        "gGobjArray": "0x80121C00",
+        "sf_npc_scream_xa_80121EAC": "0x80121EAC",
+        "SysPlayXA": "0x80090408"
+      },
+      "target_sha256": "977b352ba3792de17d950d16d3588407e829e9b8c6fb95b964ea92f98f36c1a3",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail. GUESS name: SF3-only routine after NPCShortScream (no SYPHON.MAP counterpart); SysPlayXA named by position from SYPHON.MAP."
+    },
+    {
       "name": "EGSDisplayGetHMDSector",
       "source_path": "src/recovered/display_get_hmd_sector.c",
       "source_project": "sf2",
@@ -13641,6 +13717,42 @@
       "sf2_prototype_address": "0x8002CAF4",
       "source_project": "sf3",
       "source_provenance": "Reconstructed for SF3; names from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "GAMESYS_CREATE_FRAME_WITH_HIERARCHY_AND_COPY_MATRIX",
+      "address": "0x8002DA48",
+      "size": 248,
+      "source_path": "src/recovered/gamesys_create_frame_copy_matrix.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSFrameCreateWithNode": "0x80024838",
+        "EGSFrameSetMatrix": "0x800254EC",
+        "EGSFrameUpdateHierarchy": "0x80011084",
+        "MovementGobjAttachToParentFrame": "0x80069580"
+      },
+      "target_sha256": "6e902f2091cdc80b762532e989b68bc235e126ad3464c675fb9435acc184d6e1",
+      "sf2_prototype_address": "0x8002CB5C",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; SYPHON.MAP names by position (SF2 0x8002CB5C/0x8002CC94; SF3 drops the EGSDebugAssert calls)."
+    },
+    {
+      "name": "GAMESYS_CREATE_FRAME_WITH_HIERARCHY_AND_COPY_MATRIX__FOR_GOBJ_WITH_MOVE_INFO",
+      "address": "0x8002DB40",
+      "size": 284,
+      "source_path": "src/recovered/gamesys_create_frame_copy_matrix.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSFrameCreateWithNode": "0x80024838",
+        "EGSFrameSetMatrix": "0x800254EC",
+        "EGSFrameUpdateHierarchy": "0x80011084",
+        "MovementGobjAttachToParentFrame": "0x80069580"
+      },
+      "target_sha256": "8c5a4d8e05758411af1c0c7515236818cc8d7eaabdc6e7cbd25a94b6f7e41eee",
+      "sf2_prototype_address": "0x8002CC94",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; SYPHON.MAP names by position (SF2 0x8002CB5C/0x8002CC94; SF3 drops the EGSDebugAssert calls)."
     },
     {
       "name": "EGSDisplayRegisterLevel",
@@ -25741,6 +25853,38 @@
       }
     },
     {
+      "name": "iSysDisplayWindows",
+      "address": "0x8002AAD8",
+      "size": 428,
+      "source_path": "src/recovered/i_sys_display_windows.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=sf_sys_demo_flag_801223D4,gSystemTick"
+      ],
+      "linker_symbols": {
+        "sf_sys_demo_flag_801223D4": "0x801223D4",
+        "sf_sys_demo_text_80121BA8": "0x80121BA8",
+        "mDemoWin": "0x80121BA0",
+        "TextAddWindow": "0x800A8700",
+        "sf_sys_demo_sprites_8012AB20": "0x8012AB20",
+        "TextSpriteInitialize": "0x800A86B4",
+        "TextAddString": "0x800A9768",
+        "sf_sys_demo_string_8012227C": "0x8012227C",
+        "gSystemTick": "0x801223B8",
+        "sf_sys_demo_blink_80122280": "0x80122280",
+        "sf_sys_empty_text_80121BB0": "0x80121BB0",
+        "TextReplaceString": "0x800AAC9C",
+        "rand": "0x800F6F60",
+        "TextSetStringIntensity": "0x800AAC44",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "f48294bf9e8466cf950819cb2957009bb08df811d503581b0dc23844d80db5c6",
+      "sf2_prototype_address": "0x80029B98",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; SYPHON.MAP name by position (SF2 0x80029B98 between __relocDispatch and iSysCloseWindows; SF3 keeps only the DEMO window). sf_sys_* global names are guesses; TextReplaceString named by position."
+    },
+    {
       "name": "EGSDisplayPointSourceOn",
       "address": "0x800179E0",
       "size": 88,
@@ -31004,6 +31148,39 @@
       "source_provenance": "Name from the SF2 disc4 SYPHON.MAP by position and size (after iGetTargetCursorPosition in both games, 384 bytes in both)."
     },
     {
+      "name": "iPlaceTargetCursor",
+      "address": "0x8005D7A0",
+      "size": 1216,
+      "source_path": "src/recovered/i_place_target_cursor.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gMultiPlayerFlag": "0x80122374",
+        "SniperModeHasCursor": "0x8004C060",
+        "iDeleteTargetCursor": "0x8005BE3C",
+        "iAddTargetCursor": "0x8005BB70",
+        "iModifyTargetAnimateFactor": "0x8005BF44",
+        "iGetTargetCursorPosition": "0x8005D4C4",
+        "SniperGetTarget": "0x8004A0E8",
+        "iConstrainTargetPos": "0x8005D620",
+        "EGSDisplayTransformWorldPointToScreen": "0x80015FC8",
+        "iDrawTargetCursor": "0x8005BFD0",
+        "gGobjArray": "0x80121C00",
+        "EGSDisplayHMDSortOffset": "0x80019B94",
+        "iDrawSniperCursor": "0x8005C508",
+        "iDrawCrossbowCursor": "0x8005CA30",
+        "iDrawGrenadeCursor": "0x8005CDA0",
+        "PlayerDetermineGrenadeInitialConditions": "0x80040884",
+        "iDrawGrenadeArc": "0x8005D1B0"
+      },
+      "target_sha256": "691fd6034f44dff57841eeda455b7d0fb1625e2211248eecaf906c351eaac343",
+      "sf2_prototype_address": "0x80059C34",
+      "rdata_address": "0x8010D318",
+      "rdata_sha256": "138e1176bf2071cf843677ba73dcb941b2ae71f84800990dc9ef353ffab7e245",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 (claude/sf2-main-a sf2_i_place_target_cursor.c) with SF3 structure offsets and weapon ids; jump table rdata 0x8010D318."
+    },
+    {
       "name": "InterfaceUpdate",
       "address": "0x8005DC60",
       "size": 368,
@@ -31272,20 +31449,38 @@
       "source_provenance": "Reconstructed for SF3; names from SF2 disc4 SYPHON.MAP."
     },
     {
-      "name": "iAnimateTitle",
+      "name": "iAnimateLoading",
       "address": "0x80062660",
       "size": 96,
-      "source_path": "src/recovered/animate_title.c",
+      "source_path": "src/recovered/i_animate_loading.c",
       "compiler": "gcc-2.7.2-psx",
       "assembler_flags": [],
       "linker_symbols": {
         "iModifyAnimateFactor": "0x8005ED6C",
-        "AnimateTitleMode": "0x801643B0"
+        "AnimateLoadingScreen": "0x801643B0"
       },
       "target_sha256": "9f77a9e30f8fb53885a2e48c9bf4523a8410c6496c6ae234320c3c757be24f0e",
+      "sf2_prototype_address": "0x8005DD48",
+      "source_project": "sf3",
+      "source_provenance": "Reconstructed for SF3; names from SF2 disc4 SYPHON.MAP. Renamed iAnimateTitle -> iAnimateLoading (main-a round 13): the callee 0x801643B0 lies outside the TITLE overlay like SF2's AnimateLoadingScreen, and the next routine 0x800626C0 is the one calling the TITLE overlay's AnimateTitleMode."
+    },
+    {
+      "name": "iAnimateTitle",
+      "address": "0x800626C0",
+      "size": 128,
+      "source_path": "src/recovered/i_animate_title.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iModifyAnimateFactor": "0x8005ED6C",
+        "sf_sys_alt_flag_80121B78": "0x80121B78",
+        "AnimateTitleMode": "0x80151294",
+        "AnimateAltTitleMode": "0x80152144"
+      },
+      "target_sha256": "cdc71670136c1d573d10435c5863c627d679d388893eee2ff08f82932218082a",
       "sf2_prototype_address": "0x8005DDA8",
       "source_project": "sf3",
-      "source_provenance": "Reconstructed for SF3; names from SF2 disc4 SYPHON.MAP (AnimateTitleMode is in the TITLE overlay)."
+      "source_provenance": "Decompiled from SF3 retail; SYPHON.MAP name by position (SF2 order iAnimateLoading, iAnimateTitle; calls into the TITLE overlay, org 0x80150950). AnimateAltTitleMode is a guess name for the alternate title overlay's entry."
     },
     {
       "name": "InterfaceSetMode",
@@ -36967,6 +37162,32 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_player_cleanup_before_nastiness.c (SF2 agent source) with SF3 offsets/constants (216->240); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "iPlayerRequestAction90",
+      "address": "0x8003B34C",
+      "size": 316,
+      "source_path": "src/recovered/i_player_request_action90.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gMultiPlayerFlag,sf_sys_alt_flag_80121B78,sf_player_flags_8012D6B4,sf_level_index_8012E2C4,gPlayerInfo"
+      ],
+      "linker_symbols": {
+        "gMultiPlayerFlag": "0x80122374",
+        "sf_str_BAGLAD_80121DDC": "0x80121DDC",
+        "strcmp": "0x800FB018",
+        "sf_sys_alt_flag_80121B78": "0x80121B78",
+        "sf_player_flags_8012D6B4": "0x8012D6B4",
+        "sf_level_bits_801223FC": "0x801223FC",
+        "sf_level_index_8012E2C4": "0x8012E2C4",
+        "gPlayerInfo": "0x8012D79C",
+        "CASRequestAction": "0x80043DC4",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "8d4c6e880e6802df14707eb39efa9bc5293d69a2f660698b5ef84e7fb3535b9d",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail. GUESS name: SF3-only helper with no SYPHON.MAP counterpart (sits between PlayerCleanupBeforeNastiness and the player dispatch, its only caller)."
+    },
+    {
       "name": "PlayerRightFootCASAnimCB",
       "address": "0x8003CB3C",
       "size": 40,
@@ -37118,6 +37339,40 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_player_open_door_casanim_cb.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "iPlayerUseCamera",
+      "address": "0x8003D594",
+      "size": 372,
+      "source_path": "src/recovered/i_player_use_camera.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "gameObjectsInfo": "0x80121BFC",
+        "ObjectIDGetPosition": "0x80044FA4",
+        "JoystickSetCamtrollerModeFixedPosition": "0x8005789C",
+        "MovementGobjRequestTeleport": "0x8006D0B8",
+        "movementExecuteResetFunction_ByXZLookAtPoint": "0x8006D3B0"
+      },
+      "target_sha256": "cd73b3fea284cb877932343356402010a36ad8d1b9c5b701cc8b193dc5a8d83a",
+      "sf2_prototype_address": "0x8003C008",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; SYPHON.MAP name (SF2 0x8003C008, same size and callees). iObjectHasNoFrame helper name is a guess."
+    },
+    {
+      "name": "iPlayerOpenWeaponMenuCheck",
+      "address": "0x8003DF80",
+      "size": 324,
+      "source_path": "src/recovered/i_player_open_weapon_menu_check.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "InterfaceWeaponSelect": "0x8005E8B8"
+      },
+      "target_sha256": "df61748ce3ceb0f2bca50b02e4f6f0fb2e3c4a1a0bf32188220db434988cce08",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail. GUESS name: SF3-only routine (no SYPHON.MAP counterpart, no direct caller); callee InterfaceWeaponSelect named by position from SYPHON.MAP."
+    },
+    {
       "name": "IRModeCB",
       "address": "0x8003EA88",
       "size": 144,
@@ -37170,6 +37425,46 @@
       "sf2_prototype_address": "0x8003D42C",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_player_goggles_cas.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "PlayerKnifeTaserCAS",
+      "address": "0x8003F010",
+      "size": 384,
+      "source_path": "src/recovered/player_knife_taser_cas.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "sf_taser_flash_80132FA4": "0x80132FA4",
+        "EGSAnimGunFlash2": "0x800170C0",
+        "SysPlaySong": "0x8008FA58",
+        "DamageGOBJ": "0x8008DC04",
+        "gMultiPlayerFlag": "0x80122374",
+        "gWeaponInfo": "0x80132B70",
+        "NPCSoundGobj": "0x8007B00C"
+      },
+      "target_sha256": "b49d5c85360a8a7be563a9f21026618fe6c20512dafb70bf0235e094deed5346",
+      "sf2_prototype_address": "0x8003D89C",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; SYPHON.MAP name by position (SF2 0x8003D89C; called from PlayerKnifeCASAnimCB as in SF2). sf_taser_flash_80132FA4 is a guess name."
+    },
+    {
+      "name": "PlayerKnifeCASAnimCB",
+      "address": "0x8003F5BC",
+      "size": 324,
+      "source_path": "src/recovered/player_knife_casanim_cb.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "MovementGobjRegisterCharacterFacing": "0x8006BB0C",
+        "SysPlaySong": "0x8008FA58",
+        "PlayerKnifeTaserCAS": "0x8003F010"
+      },
+      "target_sha256": "15ce8a86f22ad49482caa61c7e36118c4e7c122d414415c47e0a9782988e120a",
+      "sf2_prototype_address": "0x8003DA04",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; SYPHON.MAP name by position (SF2 0x8003DA04, same event 117 / song / PlayerKnifeTaserCAS shape)."
     },
     {
       "name": "iWeaponShootCB",
@@ -39743,7 +40038,7 @@
       "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a) - same source, SF3 header. Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
-      "name": "ObjectFlashlightSetParams",
+      "name": "ObjectBeamSetFlashlightParams",
       "address": "0x80047984",
       "size": 144,
       "source_path": "src/recovered/object_flashlight_set_params.c",
@@ -39754,8 +40049,9 @@
         "EGSDisplayFlashlightParams": "0x80017AE8"
       },
       "target_sha256": "065b340e864656b9743b49584e170f1b86c44062088003027df6f32ef77a31fa",
+      "sf2_prototype_address": "0x8004559C",
       "source_project": "sf3",
-      "source_provenance": "Decompiled from SF3 retail; name is a guess (no SF1/SF2 counterpart)."
+      "source_provenance": "Decompiled from SF3 retail; renamed (main-a round 13) from the guess ObjectFlashlightSetParams to the SYPHON.MAP name ObjectBeamSetFlashlightParams - SF2 0x8004559C compiles to the same bytes."
     },
     {
       "name": "ObjectBeamLightShow",
@@ -43712,6 +44008,23 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_object_special_light_start.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "ObjectSpecialLightStop",
+      "address": "0x800455CC",
+      "size": 380,
+      "source_path": "src/recovered/object_special_light_stop.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "iObjectSpecialLightCallback": "0x80045748",
+        "SysExeTickQueueTimer": "0x8002D0A8"
+      },
+      "target_sha256": "10863c62c8d3149fed3692ca8f63c34371e6e0d9e59fde37df8a7a7915e61e7f",
+      "sf2_prototype_address": "0x800431D0",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; SYPHON.MAP name (SF2 0x800431D0, 380 bytes in both games; follows ObjectSpecialLightStart). Struct field names are guesses."
+    },
+    {
       "name": "iObjectSpecialLightCallback",
       "address": "0x80045748",
       "size": 512,
@@ -44426,6 +44739,31 @@
       "sf2_prototype_address": "0x800630FC",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_weapon_get_save_info.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "WeaponRestoreSaveInfo",
+      "address": "0x80067E70",
+      "size": 520,
+      "source_path": "src/recovered/weapon_restore_save_info.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "mWeaponUsed": "0x80132AF8",
+        "mWeaponAnimPool": "0x80132A80",
+        "mWeaponFramePool": "0x801325E8",
+        "rand": "0x800F6F60",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "OuterProduct12": "0x800F3DC0",
+        "gWeaponInfo": "0x80132B70",
+        "mWeaponPickupDefaultData": "0x80122470",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "c9d1608db1e710308b9332547e97c1e104e7531d09b9a1639e2ce57b3c90b758",
+      "sf2_prototype_address": "0x80063238",
+      "source_project": "sf1",
+      "source_provenance": "Shape from SF1 main-a WeaponRestoreSaveInfo (main_a_retail.c) adapted to SF3: 36-byte gWeaponInfo entries, SF2 map names for the weapon pools; mWeaponPickupDefaultData is a guess name."
     },
     {
       "name": "WeaponGetPlayerFireRate",
@@ -45310,6 +45648,23 @@
       "sf2_prototype_address": "0x80028C10",
       "source_project": "sf3",
       "source_provenance": "Ported to SF3 from the SF2 main-a match (claude/sf2-main-a) - same source, SF3 header. Name from the SF2 prototype SYPHON.MAP. Compiled with gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "EGSQuatSlerp",
+      "address": "0x80029C84",
+      "size": 516,
+      "source_path": "src/recovered/egs_quat_slerp.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "rsin": "0x800F9344"
+      },
+      "target_sha256": "7ffa4b3ec013ca10ac53129c9afcee451e07bdb830a57a1f2efef8c57936804f",
+      "sf2_prototype_address": "0x80028F78",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; name by position from SF2 disc4 SYPHON.MAP (same size). Slerp record as a struct (q0/q1 arrays) gives retail's parameter-copy order."
     },
     {
       "name": "EGSMathINT_ValueGetScaleForMultiplication",
@@ -46688,6 +47043,46 @@
       "source_provenance": "Name from the SF2 disc4 SYPHON.MAP by position (SF2 SysJoystickInit sits right after iJoystickSetDeactivateDirInputMode; SF3 version loops over both players). gDemoJoyIndex is the SF2 MAP name of the gp word."
     },
     {
+      "name": "JoystickInfoReset",
+      "address": "0x80050998",
+      "size": 604,
+      "source_path": "src/recovered/joystick_info_reset.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gJoyMap": "0x80116E3C",
+        "gPlayerInfo": "0x8012D79C",
+        "mJoyBtnInfo": "0x8012FDD4",
+        "JoystickSetMode": "0x80051628",
+        "mJoystickDirInput": "0x80117130",
+        "mJoystickDirInputToVirtualStickMaps": "0x801171A0",
+        "mJoystickMap_DirInputMapType_To_RotationMode": "0x80117280",
+        "mJoystickCamtrollerModeMaps": "0x801172EC",
+        "iJoystickSetCamtrollerMode": "0x800575C4"
+      },
+      "target_sha256": "ff140e9aa1be79d485a5bab65dd694131efa104dee3b404f9bb664f66ee96406",
+      "sf2_prototype_address": "0x8004D5A0",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 (claude/sf2-main-a sf2_joystick_info_reset.c); SF3 player record stride 1428 with joystick info at +244 (SF2 +220)."
+    },
+    {
+      "name": "JoystickInit",
+      "address": "0x80050BF4",
+      "size": 180,
+      "source_path": "src/recovered/joystick_init.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "EGSMemMalloc": "0x80026274",
+        "JoystickInfoReset": "0x80050998"
+      },
+      "target_sha256": "b44bd8e752f31537755ba026dca9f30c7cad7190c7628ff28b17aceabb5d2713",
+      "sf2_prototype_address": "0x8004D7A8",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 (claude/sf2-main-a sf2_joystick_init.c); SF3 player record stride 1428 with joystick info at +244 (SF2 +220)."
+    },
+    {
       "name": "iJoystickGobjReset",
       "address": "0x80050CA8",
       "size": 120,
@@ -47097,6 +47492,27 @@
       "target_sha256": "9b912b760271e029a150a983086ec15e93b4756f6e5fcf0aa99ae585fbfec834",
       "source_project": "sf3",
       "source_provenance": "Decompiled from SF3 retail; name is a GUESS (no SF2 counterpart)."
+    },
+    {
+      "name": "NPCDropPickupStuff",
+      "address": "0x80085B90",
+      "size": 332,
+      "source_path": "src/recovered/npc_drop_pickup_stuff.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "gameObjectsInfo": "0x80121BFC",
+        "gPlayerInfo": "0x8012D79C",
+        "sf_gPlayer2Info": "0x8012DD30",
+        "npcFreeGrenade": "0x8007ED4C",
+        "WeaponReplace": "0x80065E10",
+        "WeaponDrop": "0x80066208"
+      },
+      "target_sha256": "cc10bf546e3121cd518f138f2988e5619a6a382989aae12f352d774442f36a50",
+      "sf2_prototype_address": "0x8007F7E0",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail; SYPHON.MAP name by position (SF2 0x8007F7E0, after LOSOverride; same npcFreeGrenade/WeaponReplace/WeaponDrop calls). iNPCMayDropStuff helper and field names are guesses."
     },
     {
       "name": "NPCProcessLos",
