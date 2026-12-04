@@ -52,6 +52,41 @@
   },
   "functions": [
     {
+      "name": "SysPlayXA",
+      "source_path": "src/recovered/sys_play_xa.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80090408",
+      "size": 924,
+      "target_sha256": "ec71d49b25fc65f6bfff0eef05faab269f85d0141d657bdc34b0610801cf9a37",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "mSndCallbackInfo": "0x801388A0",
+        "mXALastPos": "0x8012266C",
+        "mXAStallTicks": "0x80122664",
+        "mXAScenes": "0x80122644",
+        "mXATrash": "0x80122668",
+        "gSystemState": "0x80121B88",
+        "gMultiPlayerFlag_far": "0x80122374",
+        "gPlayerInfo": "0x8012D79C",
+        "StreamLock": "0x800A6934",
+        "CdReadyCallback": "0x800F8B6C",
+        "snd_PlayXAStream": "0x800FB7C8",
+        "SubtitleXAStart": "0x800B62C8",
+        "SysStopXA": "0x800907A4",
+        "iSndXACB": "0x800900CC",
+        "iSndCalcVolPan": "0x8008F60C",
+        "snd_GetXAPos": "0x800FBDF8",
+        "snd_PlayingXA": "0x800FBDC0",
+        "SysPostMessage": "0x8002B608",
+        "EGSDisplayQueueInterrupt": "0x800137C8"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). SysPlayXA: Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iSndXACB",
       "source_path": "src/recovered/snd_xa_callback.c",
       "source_project": "sf3_reconstruction",
