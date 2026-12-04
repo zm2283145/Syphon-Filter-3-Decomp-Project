@@ -52,6 +52,31 @@
   },
   "functions": [
     {
+      "name": "iCollisionGobjBasicUpdate_Path",
+      "source_path": "src/recovered/collision_gobj_path_update.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80095820",
+      "size": 912,
+      "target_sha256": "0191d907b4dbb09a08a360bfe0149d74138e0dde0f6bb2aa084244aea3d510b0",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "iCollisionGobjBasicUpdate_PathLegUpdate": "0x80094670",
+        "iCollisionGobjBasicUpdate_PathPhysics": "0x80094988",
+        "MovementGobjUpdateVelocity": "0x8006A654",
+        "iCollisionGobjBasicUpdate_PathMovement": "0x80094F54",
+        "iCollisionGobjBasicUpdate_PathCollision": "0x80095364",
+        "MovementGobjUpdatePosition": "0x80069C90",
+        "ShadowCalculateProjectionMatrixTranslation": "0x800B2488",
+        "iCollisionGobjUpdateFallState": "0x80093A84",
+        "iCollisionGobjBasicUpdateInAir": "0x80093D80",
+        "iCollisionGobjUpdateRotation": "0x80093E54"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iCollisionGobjBasicUpdate_Path: SYPHON.MAP name by position (SF2 prototype 0x8008E424, same 912-byte size). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iCollisionGobjBasicUpdate_PathCollision",
       "source_path": "src/recovered/collision_gobj_path_collision.c",
       "source_project": "sf3_reconstruction",
