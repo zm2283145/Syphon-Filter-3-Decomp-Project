@@ -1,6 +1,6 @@
 #include "sf3/recovered.h"
 
-/* LOSProcessHits: name is a GUESS (SF3-only routine between LOSVerifyHits and AnimFaceCalculateUnitNormal; no SF2 counterpart). Callees 0x8009D244 LOSSortHits and 0x8009D47C LOSVerifyHits are guessed by SF2 map order; globals losResultCount 0x8012268C and losMaxDistance 0x801226BC are guessed names. Copies the nearest sorted hit into the LOS request. The block-scope alias of losHitsSorted keeps gcc from reusing the pointer loaded for the test, as retail reloads it. */
+/* LOSVerifyHits: SYPHON.MAP name by position and role (SF2 LOSVerifyHits 0x8009AC94 = this front half + iLOSVerifyHits; called from GTELOSFinish, followed by AnimFaceCalculateUnitNormal). Callee 0x8009D244 LOSSortHits by SF2 map order, 0x8009D47C iLOSVerifyHits is a guessed name; globals losResultCount 0x8012268C and losMaxDistance 0x801226BC are guessed names. Copies the nearest sorted hit into the LOS request. The block-scope alias of losHitsSorted keeps gcc from reusing the pointer loaded for the test, as retail reloads it. */
 
 typedef struct SfLosVec { int32_t x, y, z, w; } SfLosVec;
 typedef struct SfLosFace { int32_t w[5]; } SfLosFace;
@@ -23,14 +23,14 @@ typedef struct SfLosRequest {
     SfLosFace face_110;
 } SfLosRequest;
 
-void LOSProcessHits(SfLosRequest *los)
+void LOSVerifyHits(SfLosRequest *los)
 {
     extern int32_t losResultCount;
     extern int32_t losSortedCount;
     extern int16_t losMaxDistance;
     extern SfLosHit *losHitsSorted;
     extern void LOSSortHits(SfLosRequest *los);
-    extern void LOSVerifyHits(void);
+    extern void iLOSVerifyHits(void);
 
     losResultCount = 0;
     LOSSortHits(los);
@@ -43,5 +43,5 @@ void LOSProcessHits(SfLosRequest *los)
         los->point_f0 = hit->point_20;
         los->normal_100 = hit->normal_10;
     }
-    LOSVerifyHits();
+    iLOSVerifyHits();
 }
