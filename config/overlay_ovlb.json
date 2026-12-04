@@ -2668,6 +2668,77 @@
       "sf2_source": "src/recovered/overlay_menu_ovlb7.c",
       "sf2_manifest": "overlay_functions.json",
       "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "MenuSetupSpritePair",
+      "scope": "menu_overlay",
+      "address": "0x8014C0B4",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 280,
+      "target_sha256": "5533b754942ce8623a19de169f9f184edb8b8acdc6268b34ab55dbb874916025",
+      "target_file": "BIN/MENU.OVL",
+      "target_file_offset": "0x5764",
+      "target_file_sha256": "59c51285dd19a05aa4c69b41f9f7bceb6c90128726be2dac40437fdb2b4c8f97",
+      "source_path": "src/recovered/menu_setup_sprite_pair.c",
+      "linker_symbols": {
+        "menuBase_80117688": "0x80117688",
+        "MenuCallee_800F4098": "0x800F4098",
+        "EGSTextureCreate": "0x80025EAC",
+        "EGSTextureCreateSprite": "0x80025FE4",
+        "EGSTextureLoad": "0x80025F10",
+        "MenuCallee_8014C01C": "0x8014C01C"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "source_provenance": "Rebound from SF3 BIN/MENU2.OVL+0x53B8, src/recovered/menu2_function_053b8.c.",
+      "name_source": "GUESS - descriptive name from the SF3 counterpart"
+    },
+    {
+      "name": "iTitleWrapItem",
+      "scope": "title2_overlay",
+      "address": "0x8015592C",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 244,
+      "target_sha256": "9c0fd268bcd1e9aeb6eaee179443b91d5d0f9f3ec6ba76a04db05ea86ea9cdad",
+      "target_file": "BIN/TITLE2.OVL",
+      "target_file_offset": "0x4FDC",
+      "target_file_sha256": "e26d0786c2f67950faf0de9055738e155776e2f03697b958023974ac230d0efe",
+      "source_path": "src/recovered/title2_wrap_item.c",
+      "linker_symbols": {
+        "mTitleMode": "0x8015CCCC",
+        "mModes": "0x8015CCE4",
+        "mCurItem": "0x8015CCD4",
+        "TextSetStringIntensity": "0x800AAC44",
+        "TitleCallee_80154E20": "0x80154E20"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "source_provenance": "Rebound from SF3 BIN/TITLE.OVL+0x4508, src/recovered/title_wrap_item.c.",
+      "name_source": "GUESS - descriptive name from the SF3 counterpart"
+    },
+    {
+      "name": "iTitleSetupYesNo",
+      "scope": "title2_overlay",
+      "address": "0x80157EE0",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 320,
+      "target_sha256": "f8b5d9c5ade7451975713f264fcc6e91c3d05b00f6cb819b442e487d7b63e8dc",
+      "target_file": "BIN/TITLE2.OVL",
+      "target_file_offset": "0x7590",
+      "target_file_sha256": "e26d0786c2f67950faf0de9055738e155776e2f03697b958023974ac230d0efe",
+      "source_path": "src/recovered/title2_setup_yes_no.c",
+      "linker_symbols": {
+        "mTitleMode": "0x8015CCCC",
+        "mModes": "0x8015CCE4",
+        "mData": "0x8015E5F0",
+        "mCurItem": "0x8015CCD4",
+        "InterfaceSetMode": "0x80062D10",
+        "TextAddWindow": "0x800A8700",
+        "TextSetWindowColor": "0x800A8B48",
+        "TextSetWindowJustification": "0x800A8A40",
+        "TextSetStringIntensity": "0x800AAC44"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "source_provenance": "Rebound from SF3 BIN/TITLE.OVL+0x4D28, src/recovered/title_setup_yes_no.c.",
+      "name_source": "GUESS - descriptive name from the SF3 counterpart"
     }
   ]
 }
