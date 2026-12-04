@@ -27496,6 +27496,33 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_egsdevice_controller_update_vibration.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "ServiceCallbacks",
+      "address": "0x80022D28",
+      "size": 284,
+      "source_path": "src/recovered/service_callbacks.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "sf_device_tick_80121AE0": "0x80121AE0",
+        "sf_protect_start_tick_80121AF0": "0x80121AF0",
+        "sf_protect_fired_80121B02": "0x80121B02",
+        "sf_protect_timeout_cb_80121AFC": "0x80121AFC",
+        "sf_protect_saved_ra_80121AF8": "0x80121AF8",
+        "EGSDeviceProtectReturn": "0x80011284",
+        "sf_counter_tick_enable_80121AB0": "0x80121AB0",
+        "gCounterCallbackList": "0x8012226C",
+        "gIsCounterCallbackCodeInProgress": "0x80122270",
+        "_gp": "0x80121938",
+        "sf3_clock_counter_word": "0x80122268"
+      },
+      "target_sha256": "4c2e78b8793c4b95e63bfd38975b06adc67ae35d3aa887444fa730555009df29",
+      "sf2_prototype_address": "0x80021CDC",
+      "source_project": "sf3",
+      "source_provenance": "Recovered from SF3 retail. SF2 disc4 SYPHON.MAP places ServiceCallbacks before EGSDeviceCounterInitSystemClock. Counter protection fields with address suffixes are authored names. An empty compiler barrier keeps both callback loads before the countdown is set."
+    },
+    {
       "name": "EGSDeviceGraphicsGetDrawingEnvironment",
       "address": "0x80022FB8",
       "size": 20,
