@@ -52,6 +52,37 @@
   },
   "functions": [
     {
+      "name": "iSndCalcVolPan",
+      "source_path": "src/recovered/snd_calc_vol_pan.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8008F60C",
+      "size": 1100,
+      "target_sha256": "199bfd8d3cd9372b81cca72e64c33116c71c583b2a1415c4ca98160b7cf6a6d4",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=gMultiPlayerFlag,gPlayerInfo,gPlayer2Info,mSndListenAtCamera,mSndFarSoundsEnabled,mScriptedCamInUse,mSndBankList,mSndCallbackInfo"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gMultiPlayerFlag": "0x80122374",
+        "gPlayerInfo": "0x8012D79C",
+        "gPlayer2Info": "0x8012DD30",
+        "mSndListenAtCamera": "0x801223A0",
+        "mSndFarSoundsEnabled": "0x80122428",
+        "mScriptedCamInUse": "0x80122330",
+        "mSndBankList": "0x80138878",
+        "mSndCallbackInfo": "0x801388A0",
+        "mMstrVol": "0x80121ED8",
+        "ObjectIDGetPosition": "0x80044FA4",
+        "EGSGeometryINT_GetDistancePointToPoint": "0x80027C44",
+        "snd_GetSoundVol": "0x800FCF60",
+        "ratan2": "0x800F2FC0"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iSndCalcVolPan: SYPHON.MAP name by position (SF2 prototype 0x800888E4 between SysStopSound and SysPlaySong; SF3 body larger). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iCollisionIsIntersectPoint2CoplanarFace",
       "source_path": "src/recovered/collision_is_intersect_point_coplanar_face.c",
       "source_project": "sf3_reconstruction",
