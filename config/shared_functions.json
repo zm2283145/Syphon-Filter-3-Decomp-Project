@@ -52,6 +52,61 @@
   },
   "functions": [
     {
+      "name": "iAnimateFrameRestoreLocalMatrix",
+      "source_path": "src/recovered/animate_frame_restore_local_matrix.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A3600",
+      "size": 696,
+      "target_sha256": "10185e297ef4a3e4b35a343166600dc08af8a11ae2def3327e2e1f2770f30ddb",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSFrameSetPositionParent": "0x800259A0",
+        "EGSFrameSetRotationMatrixParent": "0x8002515C"
+      },
+      "source_provenance": "Ported from SF2 matched source (claude/sf2-main-b src/recovered/animate_frame_restore_local_matrix.c). iAnimateFrameRestoreLocalMatrix (SYPHON.MAP name, SF2 byte-match counterpart; SfLosMatrix typedef local) Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iTextAnimateStringOn",
+      "source_path": "src/recovered/text_animate_string_on.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800AB0EC",
+      "size": 736,
+      "target_sha256": "2f0de78c8b0fe9e10a49d6a328937b93799d2999b1acd1adc68c85d5aab1bf75",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gSystemTick"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "SysPlaySong": "0x8008FA58",
+        "gSystemState": "0x80121B88",
+        "gSystemTick": "0x801223B8",
+        "mTextLastSoundTick": "0x8012200C"
+      },
+      "source_provenance": "Ported from SF2 matched source (claude/sf2-main-b src/recovered/text_animate_string_on.c). iTextAnimateStringOn (SYPHON.MAP name, SF2 byte-match counterpart; SF3 gSystemTick 0x801223B8, gSystemState 0x80121B88, mTextLastSoundTick 0x8012200C authored name) Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iCollisionPhysicsApplySquish",
+      "source_path": "src/recovered/collision_physics_apply_squish.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8009916C",
+      "size": 692,
+      "target_sha256": "19ee2fdad68a098e64b619b401b6d567ce2a57efb2f8545a45215b3bb62254d6",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "EGSMath_VectorModulus": "0x800231BC",
+        "EGSMathFIXMul": "0x80010654"
+      },
+      "rdata_address": "0x8010D7A0",
+      "rdata_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "source_provenance": "Ported from SF2 matched source (claude/sf2-main-b src/recovered/collision_physics_apply_squish.c). iCollisionPhysicsApplySquish (SYPHON.MAP name, SF2 byte-match counterpart; zero-vector initialiser in .rdata 0x8010D7A0) Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iCollisionGobjUpdateFallState",
       "source_path": "src/recovered/collision_gobj_update_fall_state.c",
       "source_project": "sf3_reconstruction",
