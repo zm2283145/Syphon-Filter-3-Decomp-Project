@@ -52,6 +52,26 @@
   },
   "functions": [
     {
+      "name": "TextAddStringMulti",
+      "source_path": "src/recovered/text_add_string_multi.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A98CC",
+      "size": 856,
+      "target_sha256": "8667ed0b0b6df965a94459c4f0cc0e1bc50f957f6a686df72fcdb032e3a2eade",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mWindowList": "0x8013BF78",
+        "iTextGetWindowOffsets": "0x800A96CC",
+        "iTextAddStringCommon": "0x800A8F18",
+        "iGetString": "0x800A82D0",
+        "iTextRemoveString": "0x800A9D90",
+        "EGSListAddToEnd": "0x800264C4",
+        "iPlaceString": "0x800A8310"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (SF2 prototype TextAddStringMulti 0x800A1A74 856, same size; unmatched in SF2). TextAddStringMulti: SYPHON.MAP name by position (SF2 order, same size, callees iTextGetWindowOffsets, iTextAddStringCommon, iGetString, iTextRemoveString, EGSListAddToEnd, iPlaceString). Adds 'count' strings to text window 'id' as one chained block (each string's start time follows the previous one's length), rolling back all of them if one fails; returns the first ticket and optionally fills tickets[]. Centred (flag 4) and right-justified (flag 8) windows shift every line by the last line's extent. Field names are authored. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "CollisionGobj2ConstrainingEdge",
       "source_path": "src/recovered/collision_gobj_2_constraining_edge.c",
       "source_project": "sf3_reconstruction",
