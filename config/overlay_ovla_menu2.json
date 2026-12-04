@@ -410,6 +410,25 @@
       "report_unit": "MENU2_MenuFunction_01F0C_1F0C"
     },
     {
+      "name": "iWeaponChangeAllowed",
+      "scope": "menu2_overlay",
+      "address": "0x80148904",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 284,
+      "target_sha256": "65b1a881cf4ce09f559e4ac3f03c6f647deba4181a79c6b3522835a65979f35a",
+      "target_file": "BIN/MENU2.OVL",
+      "target_file_offset": "0x1FB4",
+      "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "source_path": "src/recovered/menu2_i_weapon_change_allowed.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C"
+      },
+      "source_provenance": "Ported from the verified SF2 overlay_menu_ovlb6.c iWeaponChangeAllowed body and linked to SF3 retail symbols.",
+      "name_source": "SF2 prototype SYPHON.MAP name of the byte-matching SF2 counterpart",
+      "report_unit": "MENU2_iWeaponChangeAllowed_1FB4"
+    },
+    {
       "name": "MenuFunction_02130",
       "scope": "menu2_overlay",
       "address": "0x80148A80",
