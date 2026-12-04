@@ -52,6 +52,295 @@
   },
   "functions": [
     {
+      "name": "iAnimateFrameRestoreLocalMatrix",
+      "source_path": "src/recovered/animate_frame_restore_local_matrix.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A3600",
+      "size": 696,
+      "target_sha256": "10185e297ef4a3e4b35a343166600dc08af8a11ae2def3327e2e1f2770f30ddb",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSFrameSetPositionParent": "0x800259A0",
+        "EGSFrameSetRotationMatrixParent": "0x8002515C"
+      },
+      "source_provenance": "Ported from SF2 matched source (claude/sf2-main-b src/recovered/animate_frame_restore_local_matrix.c). iAnimateFrameRestoreLocalMatrix (SYPHON.MAP name, SF2 byte-match counterpart; SfLosMatrix typedef local) Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iTextAnimateStringOn",
+      "source_path": "src/recovered/text_animate_string_on.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800AB0EC",
+      "size": 736,
+      "target_sha256": "2f0de78c8b0fe9e10a49d6a328937b93799d2999b1acd1adc68c85d5aab1bf75",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gSystemTick"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "SysPlaySong": "0x8008FA58",
+        "gSystemState": "0x80121B88",
+        "gSystemTick": "0x801223B8",
+        "mTextLastSoundTick": "0x8012200C"
+      },
+      "source_provenance": "Ported from SF2 matched source (claude/sf2-main-b src/recovered/text_animate_string_on.c). iTextAnimateStringOn (SYPHON.MAP name, SF2 byte-match counterpart; SF3 gSystemTick 0x801223B8, gSystemState 0x80121B88, mTextLastSoundTick 0x8012200C authored name) Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iCollisionPhysicsApplySquish",
+      "source_path": "src/recovered/collision_physics_apply_squish.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8009916C",
+      "size": 692,
+      "target_sha256": "19ee2fdad68a098e64b619b401b6d567ce2a57efb2f8545a45215b3bb62254d6",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "EGSMath_VectorModulus": "0x800231BC",
+        "EGSMathFIXMul": "0x80010654"
+      },
+      "rdata_address": "0x8010D7A0",
+      "rdata_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "source_provenance": "Ported from SF2 matched source (claude/sf2-main-b src/recovered/collision_physics_apply_squish.c). iCollisionPhysicsApplySquish (SYPHON.MAP name, SF2 byte-match counterpart; zero-vector initialiser in .rdata 0x8010D7A0) Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iCollisionGobjUpdateFallState",
+      "source_path": "src/recovered/collision_gobj_update_fall_state.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80093A84",
+      "size": 764,
+      "target_sha256": "bb37e8412f9dc54c714437e9d0ff8b6349a17dc2b03fff2aa36f763953f4f0fc",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "LevelGetDeathLandDistance": "0x8002F2F8"
+      },
+      "source_provenance": "Ported from SF2 matched source (claude/sf2-main-b collision_gobj_update_fall_state.c, via SF3 main-a masked search). iCollisionGobjUpdateFallState (SYPHON.MAP name, SF2 byte-match counterpart) Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iCollisionGobjGetRelativeVelocityAndRelativeForce",
+      "source_path": "src/recovered/collision_gobj_get_relative_velocity_and_relative_force.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8009829C",
+      "size": 776,
+      "target_sha256": "b8993d904187e3fd57ea48328f38d534156133e1c68f709e483ec21f4bd706d4",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMathFIXMul": "0x80010654"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iCollisionGobjGetRelativeVelocityAndRelativeForce: SYPHON.MAP name by position (SF2 0x80090F8C, same size and callees). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iCollisionGobjUpdateDetectorsInfo",
+      "source_path": "src/recovered/collision_gobj_update_detectors_info.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80091A7C",
+      "size": 780,
+      "target_sha256": "4de9dd53f52324da0aecc5c52fe6fddff62dcd0c09aba155edb7d7b375919ccb",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mCollisionDetectorOffset": "0x8010D760",
+        "EGSFrameTransformPoint": "0x80025DC4",
+        "MovementBasicInfoUpdateCurrent": "0x800689DC",
+        "MovementBasicInfoUpdate": "0x80068910",
+        "EGSMath_VectorModulus": "0x800231BC",
+        "EGSMathINT_VectorScaleToLength": "0x800235C0"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iCollisionGobjUpdateDetectorsInfo: SYPHON.MAP name by position (SF2 0x8008A940, same size and callees). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iCollisionGobjUpdateStiffDetectorInfo",
+      "source_path": "src/recovered/collision_gobj_update_stiff_detector_info.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80091D88",
+      "size": 736,
+      "target_sha256": "a403b87b4c039db1a7f4ed2992a5873ecebffe4ac386294e5ef717395262fd0d",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "CASGetHipMotion": "0x80043B80",
+        "EGSFrameTransformVector": "0x80025E54",
+        "MovementBasicInfoUpdateCurrent": "0x800689DC",
+        "MovementBasicInfoUpdate": "0x80068910",
+        "JoystickGobjAlterHipMotion": "0x80051C4C"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iCollisionGobjUpdateStiffDetectorInfo: SYPHON.MAP name by position (SF2 0x8008AC4C, same size and callees). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "RELOC_OBJ_SCEN",
+      "source_path": "src/recovered/reloc_obj_scen.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800C583C",
+      "size": 688,
+      "target_sha256": "369fdd68937d1b3fa1529625dc1c7df955aabf300af5d1014f623f7c7627a362",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gGobjArray"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gGobjArray": "0x80121C00",
+        "gTrainSpeed": "0x801220BC",
+        "gTunnelMode": "0x801220CE",
+        "gTunnelCount": "0x801220CC",
+        "dummyMoveInfo": "0x801411E0",
+        "mSceneryZeroVector": "0x8010E37C",
+        "UpdateScenery": "0x800C5CD4",
+        "DamageGOBJDestroy": "0x8008E258",
+        "LevelCreateGOBJ": "0x80161B70",
+        "PathSetupEX": "0x80169448",
+        "RegisterScenery": "0x800C5AEC",
+        "memset": "0x800F6F00"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). RELOC_OBJ_SCEN: SYPHON.MAP name by position (SF2 0x800BCD04, same size and references). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iScriptEvent",
+      "source_path": "src/recovered/script_event_run.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B6894",
+      "size": 588,
+      "target_sha256": "4661807fe61b7aa15b66a89cff2ba50c15c145aba3e95d40ebaf881e8c1ed00b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "ssLevelScript": "0x80122764",
+        "ssCurrentScript": "0x8012277C",
+        "ssData": "0x8012276C",
+        "ssThis": "0x80122770",
+        "PushScriptState": "0x800B5C5C",
+        "PopScriptState": "0x800B5CB4",
+        "iScriptEventSubtitle": "0x800B6838",
+        "evgobjCheck": "0x800B6754",
+        "evgenCheck": "0x800B67B8",
+        "ssBlockExecute": "0x800B6330"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iScriptEvent: SYPHON.MAP name (counterpart of the SF2 prototype iScriptEvent, 540 bytes; renamed from the earlier guess iScriptEventRun, no new bytes); the 92-byte helper at 0x800B6838 is iScriptEventSubtitle (guessed name). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "ssNpcTrackElevator",
+      "source_path": "src/recovered/ss_npc_track_elevator.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B25B8",
+      "size": 284,
+      "target_sha256": "446ad8c166477a1a3296c0f325faaa5e56334a2437264d4caab52ee9873212c4",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). ssNpcTrackElevator: SYPHON.MAP name by position (SF2 order after ssDistGobjToGobj). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "SavePrepareMemoryCardSave",
+      "source_path": "src/recovered/save_prepare_memory_card_save.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B0940",
+      "size": 584,
+      "target_sha256": "e8e5c9f8c505fba2e37c5e597e8c4ff677c4abebd3b82b9169b5d2a52aee4451",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gGameOptionFlags,gAmbientLight,gScreenOffset,gDifficultyHard,gSaveContinueFlag,mLevelData"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "mSolData": "0x8013C5DC",
+        "mPlayerData": "0x8013E0AC",
+        "mLevelData": "0x8013E15C",
+        "gJoyMap": "0x80116E3C",
+        "gGameOptionFlags": "0x8012D6B4",
+        "gAmbientLight": "0x8001D7A4",
+        "gScreenOffset": "0x80121ACC",
+        "gDifficultyHard": "0x80122388",
+        "gSaveTimer": "0x80122020",
+        "gSaveContinueFlag": "0x8012236C",
+        "SysSoundGetMasterVolume": "0x8008F4F4",
+        "SysSoundGetStereoFlag": "0x8008F4A0",
+        "EGSMiscMemcpy": "0x80010750"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). SavePrepareMemoryCardSave: SYPHON.MAP name by position (SF2 order after SaveRestoreContinue, before SaveVerifyData). The image parameter is taken as a byte pointer and cast to the image struct in a local (retail copies the argument after the checksum initialisers). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "SaveEOL",
+      "source_path": "src/recovered/save_eol.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800AFB6C",
+      "size": 592,
+      "target_sha256": "b02db729db192b090d1c9cd5bfb1b16e6ea4d13e8f804d9bc8696f0bd11e679a",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=mSaveEOLLock"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gLevelIsGabe": "0x801223FC",
+        "gLevelIsCarryover": "0x80122404",
+        "gSysInfo": "0x8012E2C4",
+        "mLevelData": "0x8013E15C",
+        "mSolData": "0x8013C5DC",
+        "mPlayerData": "0x8013E0AC",
+        "mSaveEOLLock": "0x8012238C",
+        "SavePlayerPreserve": "0x800AFDBC",
+        "EGSMiscMemcpy": "0x80010750"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). SaveEOL 0x800AFB6C (592). Gabe test via a 0/1 inline helper, carry-over test via a raw-mask inline helper (retail tests the masked word directly). Compiler gcc-2.7.2-psx. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "RegisterScenery",
+      "source_path": "src/recovered/register_scenery.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800C5AEC",
+      "size": 408,
+      "target_sha256": "0ce82ea923f6e3ab0794bff6537d3805f503946cb9ed5b85a2cf062d9d564af7",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo_far,ssSceneryId"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gameObjectsInfo_far": "0x80121BFC",
+        "mLastSceneryId": "0x801220D4",
+        "gRestartFlag": "0x801220C4",
+        "gSceneryCount": "0x801220C8",
+        "gActiveSceneryCount": "0x801220CA",
+        "gTunnelMode": "0x801220CE",
+        "gSceneryMasterAnimCount": "0x801220C6",
+        "gTrackOffset": "0x801220C0",
+        "mSceneryResetByte": "0x801220D0",
+        "gSceneryMasterAnims": "0x801413A0",
+        "gSceneryAnims": "0x80141370",
+        "mSceneryKindModels": "0x80119D4C",
+        "ssSceneryId": "0x80122040",
+        "SysSceneryUpdate": "0x8002D22C",
+        "EGSDisplayQueueInterrupt": "0x800137C8"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). RegisterScenery: SYPHON.MAP name by position (between RELOC_OBJ_SCEN and InitScenery). Compiler gcc-2.7.2-psx. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iShadowGetColor",
+      "source_path": "src/recovered/shadow_get_color.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B0ECC",
+      "size": 432,
+      "target_sha256": "6a7d242c9bf075b80b0818c0cc4dfddc74b3e134fcba9c7f44b968c0fdf37d7b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iShadowGetColor: SYPHON.MAP name (SF2 shadow module order). Shadow colour from the model's bounding box size (clamped, *9/16 grey) and, above a height, the light record's tint (multiplied or replaced). The clamped level is reassigned to size (shares retail's register). Compiler gcc-2.7.2-psx. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iShrinkPlayerWhenCrawling",
       "source_path": "src/recovered/shrink_player_when_crawling.c",
       "source_project": "sf3_reconstruction",
@@ -6074,8 +6363,8 @@
       "source_provenance": "Ported from the SF2 repository matched source (src/recovered/shadow_set_color.c, compiler gcc-2.7.2-cdk); SF3 struct offsets/constants adjusted where SF3 differs. Name from the SF2 SYPHON.MAP counterpart (masked-relocation match with SF2 retail 0x800AF980); global names from the same MAP. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
-      "name": "iScriptEvent",
-      "source_path": "src/recovered/i_script_event.c",
+      "name": "iScriptEventSubtitle",
+      "source_path": "src/recovered/script_event_subtitle.c",
       "source_project": "sf3_reconstruction",
       "address": "0x800B6838",
       "size": 92,
@@ -6092,7 +6381,7 @@
         "TextAddWindow": "0x800A8700",
         "TextRemoveWindowNow": "0x800A8984"
       },
-      "source_provenance": "Ported from the SF2 repository matched source (src/recovered/script_subtitle.c, compiler gcc-2.7.2-cdk); SF3 struct offsets/constants adjusted where SF3 differs. Name from the SF2 SYPHON.MAP counterpart (masked-relocation match with SF2 retail 0x800B3644); global names from the same MAP. Whole function rebuilds byte-exact against SF3 retail."
+      "source_provenance": "Ported from the SF2 repository matched source (src/recovered/script_subtitle.c, compiler gcc-2.7.2-cdk); SF3 struct offsets/constants adjusted where SF3 differs. iScriptEventSubtitle: GUESSED name (the SF2 repositories call this 92-byte helper iScriptEvent, but the prototype SYPHON.MAP iScriptEvent is the 540-byte runner at 0x800B6894; masked-relocation match with SF2 retail 0x800B3644); global names from the same MAP. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
       "name": "ScriptFlush",
