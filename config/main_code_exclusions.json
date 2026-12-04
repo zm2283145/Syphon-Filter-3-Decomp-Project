@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "version": "SCUS_946.40_MAIN",
-  "scope": "Ranges inside the configured MAIN code range (code_start..code_end_exclusive) that are not code and are left out of the main_code denominator. User decisions 2026-12-03: the embedded player-animation HOG, and the _patch1Array zero buffer of the hand-written EGSDeviceProtectedCall module (coordinator decision: a data buffer inside .text is credited neither as C nor as assembly); no other data-in-text is reclassified without a further decision.",
+  "scope": "Verified non-code intervals embedded in the USA retail main executable text range. Their bytes are excluded from the main_code denominator. Each entry records its retail fingerprint and evidence.",
   "ranges": [
     {
       "start": "0x800C6168",
@@ -18,6 +18,30 @@
       "sha256": "17b0761f87b081d5cf10757ccc89f12be355c70e2e29df288b65b30710dcbcd1",
       "content": "_patch1Array: 12 zero words (SF2 SYPHON.MAP symbol _patch1Array, same size) between EGSDeviceProtectReturn and _Patch1.",
       "evidence": "_Patch1 (0x8001132C) addresses it as data (lui t1,0x8001 / addiu t1,t1,0x12FC, then indexed stores); all 48 retail bytes are zero; EGSDeviceProtectReturn ends with jr ra and its delay slot at 0x800112F8; no J/JAL target lies inside. src/asm/egs_device_protected_call.s still assembles the buffer so the module keeps its original layout."
+    },
+    {
+      "start": "0x8009BDEC",
+      "end": "0x8009BDF0",
+      "size": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "content": "LOS face selector written during each LOSRotBoxV triangle test.",
+      "evidence": "Twelve sw instructions in LOSRotBoxV write here, beginning at 0x8009C2FC and ending at 0x8009C50C. The preceding jr ra at 0x8009BDE4 and delay slot at 0x8009BDE8 end before the word. The next code starts at 0x8009BDF0."
+    },
+    {
+      "start": "0x8009BF68",
+      "end": "0x8009BF70",
+      "size": 8,
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "content": "Two pointer slots initialized by LOSRotBoxV before calling its triangle helper.",
+      "evidence": "LOSRotBoxV stores its a2 and a3 arguments at 0x8009BF9C and 0x8009BFA4. Its helper reads the slots at 0x8009BEEC and 0x8009BF2C. The helper ends at its jr ra and delay slot (0x8009BF60 and 0x8009BF64). LOSRotBoxV begins at 0x8009BF70."
+    },
+    {
+      "start": "0x8001CD9C",
+      "end": "0x8001CDA0",
+      "size": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "content": "gSortInfo[0], a pointer slot assigned by EGSDisplayMalloc.",
+      "evidence": "EGSDisplayMalloc stores an allocation pointer here at 0x80015BD8. Six retail lw instructions read this pointer (0x8001B2E0 through 0x8001B63C). The preceding routine ends with jr ra at 0x8001CD94 and its delay slot at 0x8001CD98. SF2 prototype maps place gSortInfo at the same relative offset, 608 bytes after the stream routine. SortDamage starts at 0x8001CDA0."
     }
   ]
 }

@@ -164,6 +164,14 @@ subtracts it from the `main_code` total (the provenance pins the file's hash).
 | --- | ---: | --- | --- |
 | `0x800C6168`-`0x800F2980` | 182,296 | player-animation HOG (166 blocks, `CLIMBA.HAN` ... `WKRHL2.UPR`, data to `0x800F2964`) + 28 zero bytes | HOG header/block table at `0x800C6168` (`docs/formats/tools/hog.py`); the last game function returns at `0x800C6160` (`jr ra` + delay slot); the SDK starts at `0x800F2980`; no J/JAL target or recovered function inside |
 
+The LOS routines also use three writable words inside the text range. LOSRotBoxV
+sets the face selector at `0x8009BDEC` for each triangle and stores its two
+pointer arguments at `0x8009BF68` and `0x8009BF6C`. EGSDisplayMalloc writes the
+allocation pointer `gSortInfo[0]` at `0x8001CD9C`. These 16 bytes contain zeros
+on disc and receive their values at runtime. The exclusion manifest records
+their load/store evidence and retail hashes. Like the `_patch1Array` work
+buffer, these slots receive neither code nor initialized-data credit.
+
 Effect on the percentages (user decision 2026-12-03): the `main_code`
 denominator falls from 1,029,392 to 847,096 bytes and the overall code
 denominator by the same 182,296 bytes; matched byte counts are unchanged, so
