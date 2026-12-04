@@ -52,6 +52,179 @@
   },
   "functions": [
     {
+      "name": "snd_PanSweepEventProc",
+      "source_path": "src/recovered/snd_pan_sweep_event_proc.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800FD674",
+      "size": 448,
+      "target_sha256": "3edcea1811000392fe2edcb907ba47948509a2ececf0bcb5148cc389a66a9bda",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "snd_IsSoundPlaying": "0x800FC8D0",
+        "snd_SetSoundVolPan": "0x800FCC48"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). snd_PanSweepEventProc (GUESSED name, SF3-only 989snd event callback between snd_GetTickRate and snd_SetSoundNoteFine; gcc-2.8.1-psx) Compiler gcc-2.8.1-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "snd_PitchBend",
+      "source_path": "src/recovered/snd_pitch_bend.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80101878",
+      "size": 476,
+      "target_sha256": "a2f07f2e894131ff794b1ec448949b215a4dfecc9545255ee40d5a59425de8ad",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "snd_LockVoiceAllocator": "0x800FFBBC",
+        "snd_GetVoiceStatusPtr": "0x80100318",
+        "SpuSetVoiceNote": "0x801085E0",
+        "snd_UnlockVoiceAllocator": "0x800FFBEC"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). snd_PitchBend (SYPHON.MAP name by position, SF2 prototype 0x800F7DF4 with the same size and calls; 989snd, gcc-2.8.1-psx) Compiler gcc-2.8.1-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "snd_IsSoundPlaying",
+      "source_path": "src/recovered/snd_is_sound_playing.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800FC8D0",
+      "size": 288,
+      "target_sha256": "346cdf1f475b5b58979c46f49d6355fdb7a44d7bc6a8afa6b8d8e40e9002799e",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "g_sndproc_GetRealMIDIStream": "0x80122118"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). snd_IsSoundPlaying (SYPHON.MAP name by position, SF2 prototype 0x800F40F0 with the same size; 989snd, gcc-2.8.1-psx) Compiler gcc-2.8.1-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iCollisionGobjBasicUpdateInAir",
+      "source_path": "src/recovered/collision_gobj_basic_update_in_air.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80093D80",
+      "size": 212,
+      "target_sha256": "7f1b27a59252986c0e4b6d7e8211ffaef02e038689f36d0620ebf5d61a91e1a3",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iCollisionGobjBasicUpdateInAir (SYPHON.MAP name by position, SF2 prototype 0x8008C9A0 with the same size) Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iCollisionSendMessages",
+      "source_path": "src/recovered/collision_send_messages.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800BAED4",
+      "size": 752,
+      "target_sha256": "26414b79c6b0f47fb39aa8b7a2448f5e33725cb1b5c4cfe92ad45bc0c8f30014",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "gameObjectsInfo": "0x80121BFC",
+        "EGSMathFIXMul": "0x80010654",
+        "SysPostMessage": "0x8002B608"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iCollisionSendMessages (SYPHON.MAP name by position, SF2 prototype 0x800B25E0 with the same references) Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "AllocateFromTerrainCache",
+      "source_path": "src/recovered/allocate_from_terrain_cache.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A47E0",
+      "size": 744,
+      "target_sha256": "e08628a2d9143f671ffa92e4e8722d2977f710cb44b6580f58589c9e39b459ba",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gSectorsPerBlock": "0x801226E8",
+        "gNumTerrainDataBlocks": "0x801226C8",
+        "gTerrainCache": "0x801226C4",
+        "gTerrainCacheInactiveBlocks": "0x801226DC",
+        "gTerrainCacheFreeBlocks": "0x801226CC",
+        "FindBadCacheEntries": "0x800A466C",
+        "SysPostMessage": "0x8002B608"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). AllocateFromTerrainCache (SYPHON.MAP name by position, SF2 prototype 0x8009CCB4 with the same references; one inline-asm break 255 where the prototype called EGSDebugAssert, listed in INLINE-ASM-FUNCTIONS.txt) Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "iFriendlyGobjGetEdge0",
+      "source_path": "src/recovered/friendly_gobj_get_edge0.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800BCB14",
+      "size": 168,
+      "target_sha256": "5796452eb036f8b64c5809a84b1c4e87829fbefc2483655584d2a485bbb1b226",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iFriendlyGobjGetEdge0 (SYPHON.MAP name by position, SF2 prototype 0x800B408C with the same size) Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "WhichBoneIsHit",
+      "source_path": "src/recovered/which_bone_is_hit.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8008A47C",
+      "size": 732,
+      "target_sha256": "1f9af59981c441281c551f229589be248c27dcf3d53107235b2196460e867567",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "rightHitMinCos": "0x8012262C",
+        "leftHitMinCos": "0x80122630",
+        "frontHitMinCos": "0x80122634",
+        "backHitMinCos": "0x80122638",
+        "mWhichBoneIsHitInit": "0x80121ECC",
+        "mBoneHitTorso": "0x80117D7C",
+        "mBoneHitRight": "0x80117D80",
+        "mBoneHitLeft": "0x80117D84",
+        "mBoneHitFrontBack": "0x80117D88",
+        "rand": "0x800F6F60",
+        "rcos": "0x800F92A4",
+        "GTEMath_VectorNormal": "0x80010B14"
+      },
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). WhichBoneIsHit (SYPHON.MAP name by position, SF2 prototype 0x80083D38 with the same size and references) Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
+      "name": "DamageExplosion",
+      "source_path": "src/recovered/damage_explosion.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8008EBFC",
+      "size": 968,
+      "target_sha256": "808822607ccdd76fb2e7656df3dd4e406da571cefd8cee5675b93aca9f86ee47",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [
+        "-fno-cse-skip-blocks"
+      ],
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "gWeaponInfo": "0x80132B70",
+        "gSysInfo": "0x8012E2C4",
+        "gMultiPlayerFlag": "0x80122374",
+        "npcGrenadeLandedCheck": "0x80122600",
+        "WeaponDoFiredCallback": "0x800668A8",
+        "SysPlaySong": "0x8008FA58",
+        "MultiPlayerDamageRadius": "0x80151680",
+        "DamageRadius": "0x8008E3E4",
+        "NPCSoundGobj": "0x8007B00C",
+        "ParticleExplosion": "0x80072914",
+        "ParticleFire": "0x80072BDC",
+        "GameCameraShakeStart": "0x800374F8"
+      },
+      "rdata_address": "0x8010D684",
+      "rdata_sha256": "aa22f88fe1ded71ee7f7b65b44d17c60188017b443a6758db199ecf8fc67a368",
+      "source_provenance": "SF3 version of the SF2 matched source (claude/sf2-main-b src/recovered/damage_explosion.c), extended for the SF3 differences. DamageExplosion (SYPHON.MAP name; SF3 adds the type-666 big explosion and level-10 radius/height cases; rdata 0x8010D684 = velocity + shake initialisers; built with -fno-cse-skip-blocks: with it the level-10 constant and the big flag are re-loaded per test as in retail, plain -O2 keeps them in s7/s4) Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
+    },
+    {
       "name": "iAnimateFrameRestoreLocalMatrix",
       "source_path": "src/recovered/animate_frame_restore_local_matrix.c",
       "source_project": "sf3_reconstruction",
