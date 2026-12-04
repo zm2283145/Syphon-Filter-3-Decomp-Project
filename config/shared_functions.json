@@ -33274,6 +33274,20 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_i_interface_countdown_generate_string.c (SF2 main-a agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "iInterfaceCountdownSetup",
+      "address": "0x8005E17C",
+      "size": 104,
+      "source_path": "src/recovered/i_interface_countdown_setup.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iInterfaceCountdownUpdate": "0x8005DF74"
+      },
+      "target_sha256": "5e33413c0f02e127a2cb4beaa3bdaffb32ac22e40c269e7a52635eee75e962ee",
+      "source_project": "sf3",
+      "source_provenance": "Recovered from SF3 retail. Authored name based on the caller InterfaceStartCountdown and the callee iInterfaceCountdownUpdate."
+    },
+    {
       "name": "InterfaceStartCountdown",
       "address": "0x8005E1E4",
       "size": 184,
@@ -39928,6 +39942,20 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_egsdisplay_remove_damage.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "EGSDisplayHASetCurrentFrame",
+      "address": "0x80017660",
+      "size": 300,
+      "source_path": "src/recovered/egs_display_ha_set_current_frame.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "EGSDisplayGetHA": "0x800161E0"
+      },
+      "target_sha256": "8021d87cdfe331bda2422690a97ae40af8b5f42ad7f309bab945e1038dd0cdb3",
+      "sf2_prototype_address": "0x80017174",
+      "source_project": "sf3",
+      "source_provenance": "Recovered from SF3 retail. SF2 disc4 SYPHON.MAP supplies the name by position between EGSDisplayRemoveDamage and EGSDisplaySetAlternateViewpoint."
+    },
+    {
       "name": "CdIntToPos",
       "source_path": "src/recovered/cd_position.c",
       "source_project": "sf2",
@@ -42480,16 +42508,16 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_i_game_camera_reset_frame_info.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
-      "name": "iGameCameraGetTargetHeightOffset",
+      "name": "iGameCameraGetAdditionalYOffsetDuringHang",
       "address": "0x800324B0",
       "size": 144,
-      "source_path": "src/recovered/i_game_camera_get_target_height_offset.c",
+      "source_path": "src/recovered/i_game_camera_get_additional_yoffset_during_hang.c",
       "compiler": "gcc-2.7.2-psx",
       "assembler_flags": [],
       "linker_symbols": {},
       "target_sha256": "cae98c06edd17b9bff42f5eac737d50b37741865d6cf107cfd873472dbc0cd87",
       "source_project": "sf3",
-      "source_provenance": "Decompiled from SF3 retail; name is a guess (no SF1/SF2 counterpart)."
+      "source_provenance": "Recovered from SF3 retail. SF2 January SYPHON.MAP names the counterpart at 0x80031CE8; compiling the SF2 C source with the SF3 profile also reproduces all 144 SF3 bytes."
     },
     {
       "name": "iGameCameraSetModeParams",
@@ -43461,6 +43489,23 @@
       "sf2_prototype_address": "0x80012C5C",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_egsdisplay_add_anim.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
+    },
+    {
+      "name": "EGSDisplayDeleteAnim",
+      "address": "0x80012E84",
+      "size": 160,
+      "source_path": "src/recovered/egs_display_delete_anim.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayHAStop": "0x8001644C",
+        "EGSDisplayGetHA": "0x800161E0",
+        "EGSListRemove": "0x80026560"
+      },
+      "target_sha256": "920d5a88232d8a090cb0010b4b5686cc7676e32e286e29bc9616d677db8bfe04",
+      "sf2_prototype_address": "0x80012CF8",
+      "source_project": "sf3",
+      "source_provenance": "Recovered from SF3 retail. SF2 disc4 SYPHON.MAP names the counterpart between EGSDisplayAddAnim and EGSDisplayClear."
     },
     {
       "name": "EGSDisplayClear",

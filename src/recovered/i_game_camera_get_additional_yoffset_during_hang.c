@@ -1,10 +1,9 @@
-/* iGameCameraGetTargetHeightOffset - NAME IS A GUESS (no SF2 prototype counterpart: the SF2 map has only iGameCameraSetMode
- * between iGameCameraResetFrameInfo and iGameCameraSetModeParams). For a target object of type 8 (byte +12) returns -32
- * when its bit 21 is set and the camera mode is 8..10 (mask 0x700), else 64 if 'want' is non-zero; 0 for other types.
- * The meaning of the returned offsets is a guess. */
+/* SF2 January SYPHON.MAP names this routine at 0x80031CE8. While the
+ * followed object is hanging, its bit 21 and the camera mode select a
+ * -32 offset. Otherwise the caller can request a +64 offset. */
 #include <stdint.h>
 
-int iGameCameraGetTargetHeightOffset(uint8_t *camera, uint8_t want)
+int iGameCameraGetAdditionalYOffsetDuringHang(uint8_t *camera, uint8_t want)
 {
 #define BIT_ARRAY_TEST(ptr, idx) ({ \
         uint32_t *bits_ = (uint32_t *)(ptr); \
