@@ -52,6 +52,19 @@
   },
   "functions": [
     {
+      "name": "iCollisionGobjGetFaceBelow",
+      "source_path": "src/recovered/i_collision_gobj_get_face_below.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800ABB88",
+      "size": 904,
+      "target_sha256": "c1cd0d4b466081845a534cb581878ffdd1b676ec753047e4562555adc4a07a4d",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "EGSGeometryINT_PointProjectOnFacePlaneAlongY": "0x80028C34"
+      },
+      "source_provenance": "Reconstructed from SF3 retail. The SF2 SYPHON.MAP counterpart has the same function size and plane projection call. An empty register barrier preserves the polygon test result across its byte mask."
+    },
+    {
       "name": "TextIsStringShowing",
       "source_path": "src/recovered/text_is_string_showing.c",
       "source_project": "sf3_reconstruction",
