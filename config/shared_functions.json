@@ -52,6 +52,24 @@
   },
   "functions": [
     {
+      "name": "TextIsStringShowing",
+      "source_path": "src/recovered/text_is_string_showing.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A9E44",
+      "size": 120,
+      "target_sha256": "8fee360ff8db4f08100ffd742d0301f02c9f95b5353c9857afbd64a4f06e5b76",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "mNextUpdate": "0x8012271C",
+        "mStringCache": "0x8013B878"
+      },
+      "source_provenance": "Reconstructed from SF3 retail. The SF2 TextIsStringShowing counterpart at retail 0x800A7258 has the same 120-byte cache generation and expiry check. An empty register barrier preserves the mask of the generation comparison. The full SF3 body matches retail."
+    },
+    {
       "name": "iPickupHandleMatchedWeaponID",
       "source_path": "src/recovered/pickup_handle_matched_weapon_id.c",
       "source_project": "sf3_reconstruction",
