@@ -3589,6 +3589,45 @@
       "compiler": "gcc-2.7.2-psx",
       "source_provenance": "Authored from the SF3 retail TITLE2 disassembly; no SF1/SF2 source.",
       "name_source": "SF2 title overlay manifest name (iSaveSettings at its iExecuteMpOptions call site)."
+    },
+    {
+      "name": "Title2Function_056D0",
+      "scope": "title2_overlay",
+      "address": "0x80156020",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 688,
+      "target_sha256": "9fdaa56ab13e40144f4037ae3811611a4e4e4e46db60aa1495edbb6d7730bdf3",
+      "target_file": "BIN/TITLE2.OVL",
+      "target_file_offset": "0x56D0",
+      "target_file_sha256": "e26d0786c2f67950faf0de9055738e155776e2f03697b958023974ac230d0efe",
+      "source_path": "src/recovered/title2_mp_screen_init_56d0.c",
+      "linker_symbols": {
+        "mData": "0x8015E5F0",
+        "D_8015D110": "0x8015D110",
+        "D_8015D114": "0x8015D114",
+        "D_8015D118": "0x8015D118",
+        "D_8015D12C": "0x8015D12C",
+        "D_8015D130": "0x8015D130",
+        "mCurItem": "0x8015CCD4",
+        "D_80151180": "0x80151180",
+        "D_80150AD8": "0x80150AD8",
+        "D_8015C79C": "0x8015C79C",
+        "D_8015C788": "0x8015C788",
+        "mMpArenasUnlocked": "0x8015C794",
+        "gCheatInfo": "0x801223F4",
+        "Title2Function_09818": "0x8015A168",
+        "InterfaceForceOff": "0x80058EE4",
+        "InterfaceSetMode": "0x80062D10",
+        "TextAddWindow": "0x800A8700",
+        "TextSetWindowColor": "0x800A8B48",
+        "TextSetWindowJustification": "0x800A8A40",
+        "EGSFileOpen": "0x80026A9C",
+        "EGSFileReadHogDirectory": "0x80027BE8",
+        "OpenHogForStreaming": "0x800A6A18"
+      },
+      "compiler": "gcc-2.7.2-psx",
+      "source_provenance": "Authored from the SF3 retail TITLE2 disassembly; no SF1/SF2 source.",
+      "name_source": "Placeholder offset name; no SF1/SF2 name is attested for this SF3 multiplayer-screen initializer."
     }
   ]
 }

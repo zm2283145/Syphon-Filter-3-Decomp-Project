@@ -7,12 +7,12 @@
 naming-only changes, with zero new bytes. The previously published constructor
 `iGameCameraScriptedCamCreateSplineFromPath` at `0x80038F58` adds 528 bytes.
 The edge-caller pointer-width fix added zero new matching credit. Recent
-revisions add eighteen ovl-b overlay C functions / 6,600 code bytes (432 + 1,344
-MENU/INIT, then 752 + 1,296 + 1,416 + 1,360 TITLE2). The held ports below are not included.
+revisions add nineteen ovl-b overlay C functions / 7,288 code bytes (432 + 1,344
+MENU/INIT, then 752 + 1,296 + 1,416 + 1,360 + 688 TITLE2). The held ports below are not included.
 
 ## SF2-derived ovl-b ports
 
-Eighteen routines now match the complete retail routine and the entire
+Nineteen routines now match the complete retail routine and the entire
 emitted `.text` allocation, with no other allocated sections and no profile
 or assembler changes (`gcc-2.7.2-psx`, the existing ovl-b recipe):
 
@@ -36,7 +36,7 @@ or assembler changes (`gcc-2.7.2-psx`, the existing ovl-b recipe):
 | `Title2Function_0B654` | `BIN/TITLE2.OVL+0xB654` | `0x8015BFA4` | 136 | [source](../src/recovered/title2_sprite_fade_b654.c) |
 | `iQuery` | `BIN/TITLE2.OVL+0x2A58` | `0x801533A8` | 432 | [source](../src/recovered/title2_query_2a58.c) |
 | `iSaveSettings` | `BIN/TITLE2.OVL+0x3178` | `0x80153AC8` | 928 | [source](../src/recovered/title2_save_settings_3178.c) |
-
+| `Title2Function_056D0` | `BIN/TITLE2.OVL+0x56D0` | `0x80156020` | 688 | [source](../src/recovered/title2_mp_screen_init_56d0.c) |
 Names follow the SF2 sources; SF3 layout differences (slider table offset,
 1428-byte player record) come from the retail disassembly. The MENU
 `iMenuTextFinallyHere` port is paired in one source with its uncredited
@@ -59,6 +59,13 @@ for the same reason. Two more TITLE2 routines carry SF2 names but have no
 SF1/SF2 source and are written from the retail disassembly: `iQuery`, the
 432-byte query-window setup at `+0x2A58`, and `iSaveSettings`, the 928-byte
 settings-save builder at `+0x3178`; each is its own `.text` allocation.
+The 688-byte multiplayer-screen initializer at `+0x56D0` (three text windows,
+the streaming hog open and the cheat-driven arena unlock bits) is also written
+from the retail disassembly as its own `.text`; it keeps an offset placeholder
+name because no SF1/SF2 name is attested. The fixed-menu cursor changer at
+`+0x4EDC` (256 bytes, shaped like SF2 `iChangeOther`) is not credited: its best
+draft differs only in an `s0`/`s1` swap between the `mCurItem` address and the
+saved row-table base.
 The mode-table enter
 callback at `+0x5354` (608 bytes) is not credited: its best draft still
 differs in one `and` operand order and the final count-store scheduling. This is C overlay credit only, with no data, ASM, SDK or regional credit.
