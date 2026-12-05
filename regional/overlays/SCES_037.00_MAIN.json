@@ -10,8 +10,8 @@
   "overlay_title2_peers",
   "overlay_title_peers"
  ],
- "verified_functions": 374,
- "verified_bytes": 56140,
+ "verified_functions": 376,
+ "verified_bytes": 56892,
  "functions": [
   {
    "file": "BIN/INIT.OVL",
@@ -815,6 +815,25 @@
   },
   {
    "file": "BIN/INIT.OVL",
+   "name": "SetupMultiTextures",
+   "source_path": "src/recovered/init_setup_multi_textures.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0xD9AC",
+   "file_offset": "0xD9AC",
+   "link_address": "0x8016C18C",
+   "size": 344,
+   "target_sha256": "2aac7fbd53d4e0dc35e81bc7d39efebab530bb2281a48abd8c32dd4813da3afa",
+   "group_linker_symbols": {
+    "EGSTextureLoad": "0x80025FCC",
+    "SpriteInitTextureRam": "0x8016BFCC",
+    "gBulletTextureFnames": "0x8016EBF8",
+    "gLensFlareTextureFnames": "0x8016EC18",
+    "gMultiTextures": "0x8011726C",
+    "gParticleTextureFnames": "0x8016EBE8"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
    "name": "iFaceListInitFakeFacePool",
    "source_path": "src/recovered/init_i_face_list_init_fake_face_pool.c",
    "manifest": "overlay_ovlb",
@@ -841,6 +860,25 @@
     "initObjectArray_80122204": "0x8012208C",
     "initObjectCount_801219E0": "0x8012187C",
     "initObjectIndex_801219E2": "0x8012187E"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "EGSAnimHMDCreate",
+   "source_path": "src/recovered/init_egs_anim_hmd_create.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0xE474",
+   "file_offset": "0xE474",
+   "link_address": "0x8016CC54",
+   "size": 408,
+   "target_sha256": "f8d25d6d963b9cd1fa3a87eb8d55ba360cf5529bb7d593cf16b175e5c595209d",
+   "group_linker_symbols": {
+    "EGSAnimHMDLink": "0x8016CBB0",
+    "EGSFrameCreateWithNode": "0x800248F4",
+    "EGSMemMalloc": "0x80026330",
+    "FindMasterAnim": "0x8016C74C",
+    "hmdMax": "0x8010EDAC",
+    "hmdMin": "0x8010ED9C"
    }
   },
   {
@@ -6407,6 +6445,13 @@
   {
    "file": "BIN/MENU.OVL",
    "names": [
+    "iMenuSetMenu"
+   ],
+   "reason": "changed_in_region"
+  },
+  {
+   "file": "BIN/MENU.OVL",
+   "names": [
     "iMenuTextFinallyHere",
     "MenuFunction_07E20"
    ],
@@ -6500,6 +6545,13 @@
    "file": "BIN/MENU2.OVL",
    "names": [
     "MenuFunction_05500"
+   ],
+   "reason": "changed_in_region"
+  },
+  {
+   "file": "BIN/MENU2.OVL",
+   "names": [
+    "iMenuSetMenu"
    ],
    "reason": "changed_in_region"
   },

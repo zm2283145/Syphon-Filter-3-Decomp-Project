@@ -52,6 +52,133 @@
   },
   "functions": [
     {
+      "name": "LevelCheckObjectives",
+      "address": "0x8002EBC4",
+      "size": 912,
+      "source_path": "src/recovered/level_check_objectives.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "D_80127BA0": "0x8012AD68",
+        "LevelCheckpointMsg": "0x8002E9AC",
+        "LevelObjectiveFail": "0x8002E9F4",
+        "SaveCreateContinue": "0x800AFFB8",
+        "StringInteractObjectsRemaining": "0x800AC884",
+        "StringObjectiveObjectsRemaining": "0x800AC98C",
+        "_gp": "0x80121938",
+        "gMissionFailed": "0x80122390",
+        "gObjectives": "0x801222C0",
+        "gPlayerInfo": "0x8012D79C",
+        "gameObjectsInfo": "0x80121BFC",
+        "mLevelObjectives": "0x8012AE68"
+      },
+      "target_sha256": "debdbee07129d6ab4121870a8660cb3654eb1cfa3f7a18d33d5126b96477b700",
+      "sf2_prototype_address": "0x8002E0D4",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_sweep_round10.c (LevelCheckObjectives, SF2 0x8002E0D4, main 666d24b) by normalized-shape twin search; SF3 layout/constant shifts read from the target (see the source header). Name from SF2 SYPHON.MAP."
+    },
+    {
+      "name": "GameCameraSetMode",
+      "address": "0x800331D4",
+      "size": 1044,
+      "source_path": "src/recovered/game_camera_set_mode.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSFrameSetMatrix": "0x800254EC",
+        "SetOrClearState": "0x8002DD14",
+        "iGameCameraFindFirstFixedCamWithMatchingCameraMode": "0x8003768C",
+        "iGameCameraHandleFixedCam": "0x80037770",
+        "iGameCameraSetModeParams": "0x80033040",
+        "sf_func_80031A78": "0x80032540"
+      },
+      "target_sha256": "608fc32b0469c4b1d05ba5a61b84b8dec42ef6713288bebc38d2ad8d7a190f60",
+      "sf2_prototype_address": "0x8003270C",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_sweep_round10.c (GameCameraSetMode, SF2 0x8003270C, main 666d24b) by normalized-shape twin search; body unchanged. Name from SF2 SYPHON.MAP."
+    },
+    {
+      "name": "InterfaceAddMarker",
+      "address": "0x80063900",
+      "size": 556,
+      "source_path": "src/recovered/interface_add_marker.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "D_8011F14C": "0x80121E74",
+        "EGSListAdd": "0x80026460",
+        "EGSListFind": "0x800263A8",
+        "TextAddMovableString": "0x800A9CC4",
+        "TextChangeStringDuration": "0x800AA4F4",
+        "TextIsStringShowing": "0x800A9E44",
+        "TextReplaceString": "0x800AAC9C",
+        "_gp": "0x80121938",
+        "gInterface": "0x8011746C",
+        "iCreateLines": "0x80058CE8",
+        "iInterfaceUpdateMarkers": "0x80064230"
+      },
+      "target_sha256": "a80727adf574fbe343918dc5915b7937456f20ee33b3657d176ac8a672ab3291",
+      "sf2_prototype_address": "0x80061464",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_sweep_round10.c (InterfaceAddMarker, SF2 0x80061464, main 666d24b) by normalized-shape twin search; SF3 layout/constant shifts read from the target (see the source header). Name from SF2 SYPHON.MAP."
+    },
+    {
+      "name": "NPCViewConeCheck",
+      "address": "0x8007D718",
+      "size": 1320,
+      "source_path": "src/recovered/npc_view_cone_check.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "GTEMath_VectorNormal": "0x80010B14",
+        "NPCGetVisibilityDistance": "0x8007D680",
+        "NPCRecordPlayerSighting": "0x8007D2B0",
+        "TargetViewConeCheck": "0x800501DC",
+        "_gp": "0x80121938",
+        "gGobjArray": "0x80121C00",
+        "gMultiPlayerFlag": "0x80122374",
+        "gPlayer2Info": "0x8012DD30",
+        "gPlayerInfo": "0x8012D79C",
+        "mLosOverride": "0x80138450",
+        "npcPos": "0x80137C48",
+        "npcVisibilityDistance": "0x801225BC",
+        "pcPos": "0x80137C38"
+      },
+      "target_sha256": "1269055321ea9f3911483ecf7c56d1bc4a199a4e0c1fbd7449b7c19bbaa33741",
+      "sf2_prototype_address": "0x8007B218",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_sweep_round10.c (NPCViewConeCheck, SF2 0x8007B218, main 666d24b) by normalized-shape twin search; body unchanged. Name from SF2 SYPHON.MAP."
+    },
+    {
+      "name": "LOSSortHits",
+      "address": "0x8009D244",
+      "size": 568,
+      "source_path": "src/recovered/los_sort_hits.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "D_8011F1C4": "0x80121EF8",
+        "LOSCalculateZ": "0x8009C69C",
+        "LOSSetupGTE": "0x8009C750",
+        "gEGSIdentityMatrix": "0x8010F0D0",
+        "gGobjArray": "0x80121C00",
+        "losHitArray": "0x801393D0",
+        "losHitCount": "0x80122678",
+        "losHitsSorted": "0x80139380",
+        "losSortedCount": "0x80122698"
+      },
+      "target_sha256": "e312ac81ae78bfbf2636dd3f6ef30e5b5ca489238cf417c6e35f30f4502fa5a9",
+      "sf2_prototype_address": "0x8009AA5C",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_sweep_round9.c (LOSSortHits, SF2 0x8009AA5C, main 666d24b) by normalized-shape twin search; body unchanged. Name from SF2 SYPHON.MAP."
+    },
+    {
       "name": "sf_func_80071C64",
       "address": "0x80071C64",
       "size": 996,

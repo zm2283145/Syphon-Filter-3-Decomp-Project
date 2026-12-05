@@ -2,9 +2,9 @@
  "version": "SCES_036.98_MAIN",
  "executable_sha256": "bb5a8a4acf41c0c4f631d93a8aa547dd5fc99d3cdc46e56a66341d68a6cbf553",
  "runtime_gp": "0x801217D4",
- "us_manifest_functions": 1823,
- "verified_functions": 1597,
- "verified_bytes": 322096,
+ "us_manifest_functions": 1828,
+ "verified_functions": 1601,
+ "verified_bytes": 325940,
  "functions": [
   {
    "name": "BillboardAnimate",
@@ -5082,6 +5082,31 @@
    "location_evidence": "unique_relocation_masked_occurrence"
   },
   {
+   "name": "LevelCheckObjectives",
+   "source_path": "src/recovered/level_check_objectives.c",
+   "us_address": "0x8002EBC4",
+   "address": "0x8002EC94",
+   "size": 912,
+   "target_sha256": "be717fa7294df4ef15d9e337b47dcf3bca20b234015f7be66737ef33dc639ddc",
+   "bytes_identical_to_us": false,
+   "source_sha256": "952a23997d746f3637eba2ffcd708840db353b5cba4eaa01e85a5b15580ed36d",
+   "group_linker_symbols": {
+    "D_80127BA0": "0x8012ABF0",
+    "LevelCheckpointMsg": "0x8002EA7C",
+    "LevelObjectiveFail": "0x8002EAC4",
+    "SaveCreateContinue": "0x800AFE6C",
+    "StringInteractObjectsRemaining": "0x800AC738",
+    "StringObjectiveObjectsRemaining": "0x800AC840",
+    "_gp": "0x801217D4",
+    "gMissionFailed": "0x80122218",
+    "gObjectives": "0x80122148",
+    "gPlayerInfo": "0x8012D624",
+    "gameObjectsInfo": "0x80121AA0",
+    "mLevelObjectives": "0x8012ACF0"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
    "name": "LevelCheckParametersForDeath",
    "source_path": "src/recovered/level_check_parameters_for_death.c",
    "us_address": "0x8002EF54",
@@ -5755,6 +5780,25 @@
    "bytes_identical_to_us": false,
    "source_sha256": "e0c06674981634a4e638c4a0abd0376340e8ef5a376f0e74054703a8fc81f82f",
    "group_linker_symbols": {},
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
+   "name": "GameCameraSetMode",
+   "source_path": "src/recovered/game_camera_set_mode.c",
+   "us_address": "0x800331D4",
+   "address": "0x800332A4",
+   "size": 1044,
+   "target_sha256": "67d26e1bbc6dfc0a85edab69baecf6e495cd9f6795813bd47902fc824f9b5898",
+   "bytes_identical_to_us": false,
+   "source_sha256": "1db81b8464159f650e53a8faea98b1f87dd4b7c1a6a046f02def64e71e40daf0",
+   "group_linker_symbols": {
+    "EGSFrameSetMatrix": "0x800255A8",
+    "SetOrClearState": "0x8002DDE4",
+    "iGameCameraFindFirstFixedCamWithMatchingCameraMode": "0x8003775C",
+    "iGameCameraHandleFixedCam": "0x80037840",
+    "iGameCameraSetModeParams": "0x80033110",
+    "sf_func_80031A78": "0x80032610"
+   },
    "location_evidence": "unique_relocation_masked_occurrence"
   },
   {
@@ -13812,6 +13856,32 @@
    "location_evidence": "unique_relocation_masked_occurrence"
   },
   {
+   "name": "NPCViewConeCheck",
+   "source_path": "src/recovered/npc_view_cone_check.c",
+   "us_address": "0x8007D718",
+   "address": "0x8007D800",
+   "size": 1320,
+   "target_sha256": "bbe5ac1ab54ddedd581f48812c89b4d387aca1f59e959472e25b91ae7191b343",
+   "bytes_identical_to_us": false,
+   "source_sha256": "556ffa59508a5a1a1150527c2f450c2f59c158b490620c22f38f7e42109f0fb3",
+   "group_linker_symbols": {
+    "GTEMath_VectorNormal": "0x80010B14",
+    "NPCGetVisibilityDistance": "0x8007D768",
+    "NPCRecordPlayerSighting": "0x8007D398",
+    "TargetViewConeCheck": "0x800502AC",
+    "_gp": "0x801217D4",
+    "gGobjArray": "0x80121AA4",
+    "gMultiPlayerFlag": "0x801221FC",
+    "gPlayer2Info": "0x8012DBB8",
+    "gPlayerInfo": "0x8012D624",
+    "mLosOverride": "0x801382D8",
+    "npcPos": "0x80137AD0",
+    "npcVisibilityDistance": "0x80122444",
+    "pcPos": "0x80137AC0"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
    "name": "NPCDoNoDamage",
    "source_path": "src/recovered/npc_do_no_damage.c",
    "us_address": "0x8007DF00",
@@ -17132,6 +17202,28 @@
     "inverseLosMatrix309": "0x80139B88",
     "losMatrix308": "0x80139B68",
     "losZeroVector": "0x8010D6DC"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
+   "name": "LOSSortHits",
+   "source_path": "src/recovered/los_sort_hits.c",
+   "us_address": "0x8009D244",
+   "address": "0x8009D32C",
+   "size": 568,
+   "target_sha256": "bdddecdfa6da76a7e80a188c052948c2ee45e19845d46fd73b6041619cc886bc",
+   "bytes_identical_to_us": false,
+   "source_sha256": "301b499effdd20c58f2ef3ebf05d3049b13883cc7adbdd5f48022c245a60ba9f",
+   "group_linker_symbols": {
+    "D_8011F1C4": "0x80121D9C",
+    "LOSCalculateZ": "0x8009C784",
+    "LOSSetupGTE": "0x8009C838",
+    "gEGSIdentityMatrix": "0x8010EF6C",
+    "gGobjArray": "0x80121AA4",
+    "losHitArray": "0x80139258",
+    "losHitCount": "0x80122500",
+    "losHitsSorted": "0x80139208",
+    "losSortedCount": "0x80122520"
    },
    "location_evidence": "unique_relocation_masked_occurrence"
   },
@@ -26339,6 +26431,13 @@
    "us_address": "0x80063870",
    "size": 144,
    "source_path": "src/recovered/interface_message.c",
+   "reason": "changed_in_region"
+  },
+  {
+   "name": "InterfaceAddMarker",
+   "us_address": "0x80063900",
+   "size": 556,
+   "source_path": "src/recovered/interface_add_marker.c",
    "reason": "changed_in_region"
   },
   {

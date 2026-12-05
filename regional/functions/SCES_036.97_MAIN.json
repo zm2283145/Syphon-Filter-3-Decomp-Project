@@ -2,9 +2,9 @@
  "version": "SCES_036.97_MAIN",
  "executable_sha256": "f12c48e76a63b6029bd486be2cce2ac4aea63f0c57b511ed4aace040d9cc60e6",
  "runtime_gp": "0x80121A58",
- "us_manifest_functions": 1823,
- "verified_functions": 1624,
- "verified_bytes": 329272,
+ "us_manifest_functions": 1828,
+ "verified_functions": 1629,
+ "verified_bytes": 333672,
  "functions": [
   {
    "name": "BillboardAnimate",
@@ -5109,6 +5109,31 @@
    "location_evidence": "unique_relocation_masked_occurrence"
   },
   {
+   "name": "LevelCheckObjectives",
+   "source_path": "src/recovered/level_check_objectives.c",
+   "us_address": "0x8002EBC4",
+   "address": "0x8002EC94",
+   "size": 912,
+   "target_sha256": "955ddc8371939f302436ee5dafc122d82dee714497062c9e5c52062dd56b8006",
+   "bytes_identical_to_us": false,
+   "source_sha256": "952a23997d746f3637eba2ffcd708840db353b5cba4eaa01e85a5b15580ed36d",
+   "group_linker_symbols": {
+    "D_80127BA0": "0x8012AE90",
+    "LevelCheckpointMsg": "0x8002EA7C",
+    "LevelObjectiveFail": "0x8002EAC4",
+    "SaveCreateContinue": "0x800B00A0",
+    "StringInteractObjectsRemaining": "0x800AC96C",
+    "StringObjectiveObjectsRemaining": "0x800ACA74",
+    "_gp": "0x80121A58",
+    "gMissionFailed": "0x801224B8",
+    "gObjectives": "0x801223E8",
+    "gPlayerInfo": "0x8012D8C4",
+    "gameObjectsInfo": "0x80121D24",
+    "mLevelObjectives": "0x8012AF90"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
    "name": "LevelCheckParametersForDeath",
    "source_path": "src/recovered/level_check_parameters_for_death.c",
    "us_address": "0x8002EF54",
@@ -5782,6 +5807,25 @@
    "bytes_identical_to_us": false,
    "source_sha256": "e0c06674981634a4e638c4a0abd0376340e8ef5a376f0e74054703a8fc81f82f",
    "group_linker_symbols": {},
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
+   "name": "GameCameraSetMode",
+   "source_path": "src/recovered/game_camera_set_mode.c",
+   "us_address": "0x800331D4",
+   "address": "0x800332A4",
+   "size": 1044,
+   "target_sha256": "67d26e1bbc6dfc0a85edab69baecf6e495cd9f6795813bd47902fc824f9b5898",
+   "bytes_identical_to_us": false,
+   "source_sha256": "1db81b8464159f650e53a8faea98b1f87dd4b7c1a6a046f02def64e71e40daf0",
+   "group_linker_symbols": {
+    "EGSFrameSetMatrix": "0x800255A8",
+    "SetOrClearState": "0x8002DDE4",
+    "iGameCameraFindFirstFixedCamWithMatchingCameraMode": "0x8003775C",
+    "iGameCameraHandleFixedCam": "0x80037840",
+    "iGameCameraSetModeParams": "0x80033110",
+    "sf_func_80031A78": "0x80032610"
+   },
    "location_evidence": "unique_relocation_masked_occurrence"
   },
   {
@@ -11045,6 +11089,30 @@
    "location_evidence": "unique_relocation_masked_occurrence"
   },
   {
+   "name": "InterfaceAddMarker",
+   "source_path": "src/recovered/interface_add_marker.c",
+   "us_address": "0x80063900",
+   "address": "0x800639E8",
+   "size": 556,
+   "target_sha256": "e0424c59e6ba3c532cb7b43eae8ffc19b46fc4342188be7a315abaf373643f31",
+   "bytes_identical_to_us": false,
+   "source_sha256": "8c968cab305aea7f0f382cb646647c0372cd9022191fe0e74b044d07f36e86c4",
+   "group_linker_symbols": {
+    "D_8011F14C": "0x80121F9C",
+    "EGSListAdd": "0x8002651C",
+    "EGSListFind": "0x80026464",
+    "TextAddMovableString": "0x800A9DAC",
+    "TextChangeStringDuration": "0x800AA5DC",
+    "TextIsStringShowing": "0x800A9F2C",
+    "TextReplaceString": "0x800AAD84",
+    "_gp": "0x80121A58",
+    "gInterface": "0x8011758C",
+    "iCreateLines": "0x80058DB8",
+    "iInterfaceUpdateMarkers": "0x80064318"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
    "name": "InterfaceIRView",
    "source_path": "src/recovered/interface_ir_view.c",
    "us_address": "0x800645CC",
@@ -14220,6 +14288,32 @@
     "gNPCVisibilityRange": "0x801226E4",
     "npcCluelessVisibilityOverride": "0x80122700",
     "npcCombatVisibilityOverride": "0x80122704"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
+   "name": "NPCViewConeCheck",
+   "source_path": "src/recovered/npc_view_cone_check.c",
+   "us_address": "0x8007D718",
+   "address": "0x8007D800",
+   "size": 1320,
+   "target_sha256": "6986dc97102821f0bc28843f4ca420209c35c00915676e84e9fe3b565ae31b70",
+   "bytes_identical_to_us": false,
+   "source_sha256": "556ffa59508a5a1a1150527c2f450c2f59c158b490620c22f38f7e42109f0fb3",
+   "group_linker_symbols": {
+    "GTEMath_VectorNormal": "0x80010B14",
+    "NPCGetVisibilityDistance": "0x8007D768",
+    "NPCRecordPlayerSighting": "0x8007D398",
+    "TargetViewConeCheck": "0x800502AC",
+    "_gp": "0x80121A58",
+    "gGobjArray": "0x80121D28",
+    "gMultiPlayerFlag": "0x8012249C",
+    "gPlayer2Info": "0x8012DE58",
+    "gPlayerInfo": "0x8012D8C4",
+    "mLosOverride": "0x80138578",
+    "npcPos": "0x80137D70",
+    "npcVisibilityDistance": "0x801226E4",
+    "pcPos": "0x80137D60"
    },
    "location_evidence": "unique_relocation_masked_occurrence"
   },
@@ -17544,6 +17638,28 @@
     "inverseLosMatrix309": "0x80139E28",
     "losMatrix308": "0x80139E08",
     "losZeroVector": "0x8010D910"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
+   "name": "LOSSortHits",
+   "source_path": "src/recovered/los_sort_hits.c",
+   "us_address": "0x8009D244",
+   "address": "0x8009D32C",
+   "size": 568,
+   "target_sha256": "39812b632e4fb1de9f8f06572a46df15b83b9275538b96c48bcb24b6adaacda5",
+   "bytes_identical_to_us": false,
+   "source_sha256": "301b499effdd20c58f2ef3ebf05d3049b13883cc7adbdd5f48022c245a60ba9f",
+   "group_linker_symbols": {
+    "D_8011F1C4": "0x80122020",
+    "LOSCalculateZ": "0x8009C784",
+    "LOSSetupGTE": "0x8009C838",
+    "gEGSIdentityMatrix": "0x8010F1F0",
+    "gGobjArray": "0x80121D28",
+    "losHitArray": "0x801394F8",
+    "losHitCount": "0x801227A0",
+    "losHitsSorted": "0x801394A8",
+    "losSortedCount": "0x801227C0"
    },
    "location_evidence": "unique_relocation_masked_occurrence"
   },

@@ -11,6 +11,7 @@ revisions add twenty-three ovl-b overlay C functions / 8,696 code bytes (432 + 1
 MENU/INIT, then 752 + 1,296 + 1,416 + 1,360 + 688 + 720 + 688 TITLE2). The held ports below are not included.
 Bulk sweep round 1 adds ten more C functions / 3,608 bytes (see below).
 SF2 port round 2 adds eight C functions / 3,288 bytes (see below).
+SF2 port round 3 adds nine C functions / 6,640 bytes (see below).
 
 ## SF2-derived ovl-b ports
 
@@ -192,6 +193,28 @@ rebuilt and checked against the complete retail routine and its emitted `.text`:
 Not credited: the 616 bytes after `iAssociateFireWithObject` (INIT `+0x637C`) have no SF2 source yet.
 MOVIE `+0x183C` (132 bytes) stays at 14 diffs under every C form and profile: its epilogue is not
 delay-slot scheduled, which points to a library or assembly origin.
+
+## SF2 port round 3
+
+A recheck against SF2 main `666d24b` (bulk sweep rounds 9-10) and SF1 main `f8446c8` found ten new
+normalized-shape twins. Four port unchanged; five more match after SF3 constant and layout shifts
+that are visible in the target. SF1 adds no new twins. This adds nine C functions / 6,640 code
+bytes, each rebuilt and checked against the complete retail routine and its emitted `.text`:
+
+| Function | Image + address | Bytes | Adaptation (name from SF2 SYPHON.MAP) |
+|---|---|---:|---|
+| `NPCViewConeCheck` | MAIN `0x8007D718` | 1,320 | unchanged |
+| `GameCameraSetMode` | MAIN `0x800331D4` | 1,044 | unchanged |
+| `LOSSortHits` | MAIN `0x8009D244` | 568 | unchanged |
+| `InterfaceAddMarker` | MAIN `0x80063900` | 556 | interface marker list / line width +4 (`0x2E0/0xC64`) |
+| `LevelCheckObjectives` | MAIN `0x8002EBC4` | 912 | 11-entry objective arrays and moved `mLevelObjectives` / `gObjectives` slots |
+| `SetupMultiTextures` | INIT `+0xD9AC` | 344 | unchanged |
+| `EGSAnimHMDCreate` | INIT `+0xE474` | 408 | initial intensity 143 (SF2 128) |
+| `iMenuSetMenu` | MENU `+0x11E8` | 744 | interface mode 8 (SF2 7); fade byte at `+0x1E6B0` (SF2 `+0x1D958`) |
+| `iMenuSetMenu` | MENU2 `+0x11C8` | 744 | same body as MENU; `iMenuPopMenu` already links it here |
+
+Not credited: TITLE2 `+0xAA90` (1,148 bytes) is not a real twin of SF2 `iModifyMpMain`
+(276 bytes, three cases).
 
 ## Edge-caller pointer width
 
