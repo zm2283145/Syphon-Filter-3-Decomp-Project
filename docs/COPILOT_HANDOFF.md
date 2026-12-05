@@ -101,7 +101,7 @@ a whole-allocation-exact build exists.
 
 A TOS-style automatic sweep (normalized-shape clone search within SF3 and against
 SF1/SF2 matched source, then per-function m2c drafts compiled across the known
-profiles, then refinement of the best-ranked near misses) adds twelve C functions / 3,688
+profiles, then refinement of the best-ranked near misses) adds sixteen C functions / 4,356
 code bytes. Every row was rebuilt and checked against the complete retail routine. Each
 overlay row was also checked against its entire emitted `.text`:
 
@@ -119,6 +119,10 @@ overlay row was also checked against its entire emitted `.text`:
 | `iMenuPopMenu` | MENU2 `+0x15B4` | 160 | same body as MENU `+0x15D4`; MENU2 `iChangeBriefing` already links it at `0x80147F04` |
 | `iGetShownObjectives` | MENU `+0x4C0` | 40 | near-miss refinement (shown bits masked by completed/failed, `gObjectives` absolute); name from SF2 MAP order after the 72-byte `iMenuVolumeMusicStop`, same 40-byte extent |
 | `iGetShownObjectives` | MENU2 `+0x478` | 40 | same body as MENU `+0x4C0` |
+| `iCASIsAnimValid` | MAIN `0x800433B0` | 172 | near-miss refinement (nested tests returning 0/1, list count indexing); name from SF2 MAP order after `CASGetAnimSequence`, same 0xAC extent |
+| `MovieWaitTillFinishDrawFrame` | MOVIE `+0x129C` | 128 | near-miss refinement (explicit bounded wait loop); name from the existing overlay label and SF2 MAP order before `MoviePause` |
+| `InitFunction_06D28` | INIT `+0x6D28` | 188 | near-miss refinement (if/else-if chain, signed byte count defaulting to 1) |
+| `MenuFunction_01E90` | MENU `+0x1E90` | 180 | near-miss refinement (switch with an empty `case 0`; the `+0x1E50` callee takes no argument, since its body never reads `$a0`) |
 
 `npcReserveGrenade` covers `0x8007EC74`, which some old receipts list as `npcFindGrenade`. That
 is the function's address in the October prototype. In retail it is `0x8007EB8C`, which is already credited.

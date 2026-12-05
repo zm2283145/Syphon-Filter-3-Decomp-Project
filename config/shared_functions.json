@@ -47133,6 +47133,21 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_casget_anim_sequence.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "iCASIsAnimValid",
+      "address": "0x800433B0",
+      "size": 172,
+      "source_path": "src/recovered/i_cas_is_anim_valid.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "CASGetAnimSequence": "0x8004331C"
+      },
+      "target_sha256": "34a7e4d9e16f01ed16b1f6812b662f17317706f596c62cf19562cbea360b7013",
+      "sf2_prototype_address": "0x80041040",
+      "source_project": "sf3_reconstruction",
+      "source_provenance": "Recovered for SF3 from an m2c draft (bulk sweep near-miss refinement). Name from the SF2 prototype SYPHON.MAP by position and size: iCASIsAnimValid (172 bytes) directly follows CASGetAnimSequence and precedes iCASIsActionValid there, as it does in SF3."
+    },
+    {
       "name": "iCASIsActionValid",
       "address": "0x8004345C",
       "size": 248,

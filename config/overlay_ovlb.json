@@ -49,6 +49,25 @@
       "name_source": "SF2 prototype SYPHON.MAP name iGetShownObjectives (40 bytes, follows the 72-byte iMenuVolumeMusicStop, the same pair as SF3 MENU +0x478/+0x4C0)"
     },
     {
+      "name": "MovieWaitTillFinishDrawFrame",
+      "scope": "movie_overlay",
+      "address": "0x80147BEC",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 128,
+      "target_sha256": "1411111f1d1888f18222c696f6c31a8aa228df7629abfedcfa9941a874ac2cab",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x129C",
+      "target_file_sha256": "6efbb6baaefadb8aec9553df10dc1f3189a79585c099f108ea3a5850cbd3161c",
+      "source_path": "src/recovered/movie_wait_till_finish_draw_frame.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "movieOpenFlag": "0x8014AF10",
+        "gEndOfFrameFlag": "0x8014AF1A"
+      },
+      "source_provenance": "Authored for SF3 retail MOVIE by the bulk-sweep near-miss stage: m2c draft refined to natural C (open-flag guard, bounded busy-wait on the end-of-frame flag with an explicit limit and loop flag, then force the flag).",
+      "name_source": "SF2 prototype SYPHON.MAP name MovieWaitTillFinishDrawFrame (128 bytes, directly before MoviePause; SF3 MOVIE +0x129C/+0x131C are the same pair); also the existing SF3 ovlb linker label for 0x80147BEC"
+    },
+    {
       "name": "PlayerClearNoFallFlag",
       "scope": "menu_overlay",
       "address": "0x8014A198",
@@ -91,6 +110,28 @@
         "EGSMemMalloc": "0x80026274",
         "InitCallee_8004E24C": "0x8004E24C"
       },
+      "sf2_name": "",
+      "sf2_source": "",
+      "sf2_manifest": "",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "InitFunction_06D28",
+      "scope": "init_overlay",
+      "address": "0x801656A0",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 188,
+      "target_sha256": "454c250fe61071f16e679c01f9b096861d84157841434feadaae8f8240184df0",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x6D28",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_function_06d28.c",
+      "linker_symbols": {
+        "gameObjectsInfo": "0x80121BFC",
+        "InitCallee_80161B70": "0x80161B70",
+        "InitCallee_80169448": "0x80169448"
+      },
+      "source_provenance": "Authored for SF3 retail INIT by the bulk-sweep near-miss stage: m2c switch draft refined to natural C (if/else-if on the action, int16 table half with an int8 default-1 count).",
       "sf2_name": "",
       "sf2_source": "",
       "sf2_manifest": "",
@@ -1221,6 +1262,32 @@
       "sf2_name": "iSetupMpMain",
       "sf2_source": "src/recovered/title_overlay_round50.c",
       "sf2_manifest": "overlay_functions.json",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "MenuFunction_01E90",
+      "scope": "menu_overlay",
+      "address": "0x801487E0",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 180,
+      "target_sha256": "01a5ec443613898b9c3f4287ccfef06bd24c80ef2ef45bc6476e1dbb93f75063",
+      "target_file": "BIN/MENU.OVL",
+      "target_file_offset": "0x1E90",
+      "target_file_sha256": "59c51285dd19a05aa4c69b41f9f7bceb6c90128726be2dac40437fdb2b4c8f97",
+      "source_path": "src/recovered/menu_function_01e90.c",
+      "linker_symbols": {
+        "MenuOptionFromIndex_3858": "0x8014A1A8",
+        "iMenuPushMenu": "0x80147E20",
+        "MenuCallee_1890": "0x801481E0",
+        "MenuCallee_1E50": "0x801487A0",
+        "title2Byte_80122388": "0x80122388",
+        "MenuGlobal_8014F6C0": "0x8014F6C0",
+        "MenuGlobal_8014F9C4": "0x8014F9C4"
+      },
+      "source_provenance": "Authored for SF3 retail MENU by the bulk-sweep near-miss stage: m2c switch draft refined to natural C (empty case 0 reproduces the retail decision tree; the +0x1E50 callee takes no argument, as its own body never reads $a0).",
+      "sf2_name": "",
+      "sf2_source": "",
+      "sf2_manifest": "",
       "compiler": "gcc-2.7.2-psx"
     },
     {

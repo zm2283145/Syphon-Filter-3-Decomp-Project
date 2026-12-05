@@ -2,9 +2,9 @@
  "version": "SCES_037.01_MAIN",
  "executable_sha256": "6c28535cea19ceefdd5cf573bdcb8e6d1650980f8b279777c0fd4b76ce461816",
  "runtime_gp": "0x801217D4",
- "us_manifest_functions": 1807,
- "verified_functions": 1582,
- "verified_bytes": 312036,
+ "us_manifest_functions": 1808,
+ "verified_functions": 1583,
+ "verified_bytes": 312208,
  "functions": [
   {
    "name": "BillboardAnimate",
@@ -7422,6 +7422,20 @@
    "source_sha256": "48f5838534659becb8cc8319eb5e9da9ef5439704009ec86abac19b28a20776a",
    "group_linker_symbols": {
     "gCASAnimSeqList": "0x80115BFC"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
+   "name": "iCASIsAnimValid",
+   "source_path": "src/recovered/i_cas_is_anim_valid.c",
+   "us_address": "0x800433B0",
+   "address": "0x80043480",
+   "size": 172,
+   "target_sha256": "110fe928812b1904eb8033be60998670b642bc8741b9fb1bfaa263e418709c70",
+   "bytes_identical_to_us": false,
+   "source_sha256": "d0c005be284379a3026bdc8dfe73d1d9b927762236e9f5db5d66dc0a56e76d9e",
+   "group_linker_symbols": {
+    "CASGetAnimSequence": "0x800433EC"
    },
    "location_evidence": "unique_relocation_masked_occurrence"
   },

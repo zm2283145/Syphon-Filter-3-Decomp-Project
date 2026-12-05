@@ -10,8 +10,8 @@
   "overlay_title2_peers",
   "overlay_title_peers"
  ],
- "verified_functions": 366,
- "verified_bytes": 53328,
+ "verified_functions": 369,
+ "verified_bytes": 53824,
  "functions": [
   {
    "file": "BIN/INIT.OVL",
@@ -242,6 +242,22 @@
    "target_sha256": "8a85d5cf6c60286ee4c4e2deedfb51a61746352ca1346d901a4931dff94560c3",
    "group_linker_symbols": {
     "gGobjArray": "0x80121D28",
+    "gameObjectsInfo": "0x80121D24"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "InitFunction_06D28",
+   "source_path": "src/recovered/init_function_06d28.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x6D28",
+   "file_offset": "0x6D28",
+   "link_address": "0x801657A8",
+   "size": 188,
+   "target_sha256": "3c1f4d69b6e1d70b967dd75f6bdd69d05b6c94f122552a408a2d75c24d07aa1b",
+   "group_linker_symbols": {
+    "InitCallee_80161B70": "0x80161C78",
+    "InitCallee_80169448": "0x80169550",
     "gameObjectsInfo": "0x80121D24"
    }
   },
@@ -1356,6 +1372,26 @@
     "MenuCallee_800137C8": "0x800137E0",
     "MenuCallee_8014EBEC": "0x8014ED50",
     "menuWord_8012238C": "0x801224B4"
+   }
+  },
+  {
+   "file": "BIN/MENU.OVL",
+   "name": "MenuFunction_01E90",
+   "source_path": "src/recovered/menu_function_01e90.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x1E90",
+   "file_offset": "0x1E90",
+   "link_address": "0x80148908",
+   "size": 180,
+   "target_sha256": "ec8ba8ce5d9c48b26a3d4a455060537676143885b8be7c1de10768ff6b59a397",
+   "group_linker_symbols": {
+    "MenuCallee_1890": "0x80148308",
+    "MenuCallee_1E50": "0x801488C8",
+    "MenuGlobal_8014F6C0": "0x8014F830",
+    "MenuGlobal_8014F9C4": "0x8014FB34",
+    "MenuOptionFromIndex_3858": "0x8014A2D0",
+    "iMenuPushMenu": "0x80147F48",
+    "title2Byte_80122388": "0x801224B0"
    }
   },
   {
@@ -3479,6 +3515,21 @@
     "movieStartStreaming": "0x80146E28",
     "movieStepA_GetFrame": "0x80147528",
     "movieStepB_DrawFrame": "0x80147660"
+   }
+  },
+  {
+   "file": "BIN/MOVIE.OVL",
+   "name": "MovieWaitTillFinishDrawFrame",
+   "source_path": "src/recovered/movie_wait_till_finish_draw_frame.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x129C",
+   "file_offset": "0x129C",
+   "link_address": "0x80147D14",
+   "size": 128,
+   "target_sha256": "dd31250e952247b0154068a34bdf902a134088e3cf59e9d9bc58a8b49241915b",
+   "group_linker_symbols": {
+    "gEndOfFrameFlag": "0x8014B042",
+    "movieOpenFlag": "0x8014B038"
    }
   },
   {
