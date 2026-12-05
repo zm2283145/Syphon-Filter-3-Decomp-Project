@@ -134,6 +134,40 @@ Sweep exacts that are not credited:
 - TITLE2 `+0x7E3C` (228) and `+0xB018` (228). No 16-byte grouping exists within one manifest.
 - TITLE2 `+0x4AE4` / TITLE `+0x3EC0` (296). It is exact only when `c` is passed to `func_80152B8C`, but that callee and its subcallee never read `$a0`. That argument would be forced, so the function is held. The best honest form is a pure `$a0`/`$v1` swap, with 9 diffs.
 
+## SF2 port round
+
+A recheck against SF2 main `f7dc62a` found SF3-uncredited functions whose normalized-shape
+SF2 twins now have matched source. Each SF2 body was extracted on its own and compiled with
+SF3's `sf2/recovered.h` under the SF2 row's compiler and assembler flags. This adds fifteen C
+functions / 9,968 code bytes, each rebuilt and checked against the complete retail routine.
+Rows carry `source_project: "sf2"` and the SF2 retail address.
+
+Six bodies needed SF3 adaptations, all visible in the target: the character-info fields move
++0x18 (`0xCC/0xD8/0xE0/0x204`) and +0x38 (`0x548-0x54C`), and the weapon ids are renumbered
+(`0x13→0x1D`, `0x14→0x1E`, `0x15→0x18`, `0x16→0x1F`, `0x17→0x20`, `0x1C→0x1B`). The
+`gObjectives` message tables move from words `0x26/0x38` to `0x29/0x3C`.
+
+| Function | Image + address | Bytes | Adaptation / name source |
+|---|---|---:|---|
+| `EGSDisplayRegisterHMDDamage` | MAIN `0x80016704` | 592 | unchanged; SF2 MAP position and size |
+| `iParachuteModifyPlayerCollisionRadius_Callback` | MAIN `0x800429F0` | 160 | unchanged; SF2 MAP position and size |
+| `CASGetHipMotion` | MAIN `0x80043B80` | 524 | unchanged |
+| `ObjectSoundBlockLoopStop` | MAIN `0x80046278` | 208 | unchanged |
+| `iObjectSoundBlockLoopCallback` | MAIN `0x800463F8` | 888 | unchanged |
+| `iMovementUpdateLoop1_0` | MAIN `0x8006B0A8` | 220 | unchanged |
+| `iMovementUpdateLoop3_01` | MAIN `0x8006B398` | 216 | unchanged; existing SF3 linker label |
+| `NPCDoShootingSchedule` | MAIN `0x800868E8` | 1,044 | unchanged |
+| `iFinishBeamInit` | INIT `+0x66E0` | 872 | unchanged (SF2 overlay row) |
+| `iAnimateBarBox` | MAIN `0x8005AD44` | 272 | unchanged; SF2 twin (same 0x110 extent) |
+| `LevelMissionFailed` | MAIN `0x8002E528` | 668 | `gObjectives` tables; SF2 MAP order and SF3 label |
+| `NPCChangeWeapon` | MAIN `0x8007ED8C` | 504 | weapon ids; SF2 MAP order and SF3 label |
+| `TargetCalcProb` | MAIN `0x8004CF0C` | 1,728 | fields and weapon ids; SF3 label |
+| `doShootingLogic` | MAIN `0x8007E228` | 1,432 | fields and weapon ids; SF3 label |
+| `TargetAcquireCAS` | MAIN `0x8004E4A4` | 640 | fields; SF2 MAP order between `iTargetModeRelCB` and `TargetAcquireNoneCAS`, as in SF3 |
+
+Partial-shape SF2 hits that are not credited: INIT `+0xABC8`, MENU `+0x34BC` and MENU2 `+0x3424`
+(SF2 bodies of 352/444 bytes against SF3 768/732; 80-104 diffs).
+
 ## Edge-caller pointer width
 
 The [existing caller](../src/recovered/i_friendly_gobj_handle_edges.c) now strips

@@ -116,6 +116,31 @@
       "compiler": "gcc-2.7.2-psx"
     },
     {
+      "name": "iFinishBeamInit",
+      "scope": "init_overlay",
+      "address": "0x80165058",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 872,
+      "target_sha256": "2e0081170948b3f7a0c43e30d64d0766d29e4da0b50be2cfa64f2ae23cfd7b82",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x66E0",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/i_finish_beam_init.c",
+      "linker_symbols": {
+        "GAMESYS_CREATE_FRAME_WITH_HIERARCHY_AND_COPY_MATRIX": "0x8002DA48",
+        "ObjectMatchToRefID": "0x80046AD8",
+        "ObjectMatchTwoToRefID": "0x80046DBC",
+        "gGobjArray": "0x80121C00",
+        "gameObjectsInfo": "0x80121BFC",
+        "iObjectBeamAttachFlashlightVehicle": "0x80164F5C"
+      },
+      "source_provenance": "Ported from SF2 src/recovered/overlay_init_sweep.c (iFinishBeamInit, SF2 INIT +0x66A4, main f7dc62a) by normalized-shape twin search; body unchanged.",
+      "sf2_name": "iFinishBeamInit",
+      "sf2_source": "src/recovered/overlay_init_sweep.c",
+      "sf2_manifest": "config/overlay_functions.json",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
       "name": "InitFunction_06D28",
       "scope": "init_overlay",
       "address": "0x801656A0",
