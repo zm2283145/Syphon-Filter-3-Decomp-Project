@@ -147,13 +147,22 @@ def discover(analysis, selected):
                 key = gkey(g)
                 if key not in compiled:
                     obj, asm = mr.compile_object(g["manifest_data"], g)
-                    relocs, obj_text = mr.relocations(obj)
                     try:
-                        _, us_code = mr.link(obj, asm, g, g["us_address"], g["linker_symbols"],
-                                             folder("us", "SCUS_946.40_MAIN", g))
-                    except (subprocess.CalledProcessError, ValueError):
-                        us_code = None
-                    compiled[key] = (obj, asm, relocs, obj_text, us_code)
+                        relocs, obj_text = mr.relocations(obj)
+                    except ValueError:
+                        # e.g. a switch jump table in .rodata; not relocatable by this tool
+                        compiled[key] = None
+                    else:
+                        try:
+                            _, us_code = mr.link(obj, asm, g, g["us_address"], g["linker_symbols"],
+                                                 folder("us", "SCUS_946.40_MAIN", g))
+                        except (subprocess.CalledProcessError, ValueError):
+                            us_code = None
+                        compiled[key] = (obj, asm, relocs, obj_text, us_code)
+                if compiled[key] is None:
+                    missing.append(dict(file=target_file, names=[i["name"] for i in g["items"]],
+                                        reason="non_text_relocations"))
+                    continue
                 obj, asm, relocs, obj_text, us_code = compiled[key]
                 if us_code is None or ("defines" not in g and us_code != us[g["us_offset"]:g["us_offset"] + g["size"]]):
                     missing.append(dict(file=target_file, names=[i["name"] for i in g["items"]],
@@ -182,6 +191,7 @@ def discover(analysis, selected):
                 print(f"{version['version']} {target_file}: inconsistent overlay base {sorted(map(hex, bases))}")
             base = bases.pop() if len(bases) == 1 else us_base
             base_evidence = "local J/JAL sites" if base != us_base or len(bases) == 0 and False else "local J/JAL sites or US base (no local absolute jumps)"
+            claimed = []
             for g, cands in located:
                 obj, asm, relocs, obj_text, us_code = compiled[gkey(g)]
                 names = [i["name"] for i in g["items"]]
@@ -212,6 +222,11 @@ def discover(analysis, selected):
                 if not mr.boundary_ok(pseudo(us, 0), pseudo(region, 0), g["us_offset"], off, g["size"]):
                     missing.append(dict(file=target_file, names=names, reason="boundary_differs_from_US"))
                     continue
+                if any(off < e and s < off + g["size"] for s, e in claimed):
+                    # another US manifest row already covers these bytes; never count them twice
+                    missing.append(dict(file=target_file, names=names, reason="duplicate_us_range"))
+                    continue
+                claimed.append((off, off + g["size"]))
                 o = 0
                 first = len(rows)
                 for item in g["items"]:

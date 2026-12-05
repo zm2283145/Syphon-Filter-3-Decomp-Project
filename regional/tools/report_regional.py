@@ -228,8 +228,10 @@ def target_units(out, units, code, base, start, end, matches, categories, prefix
         compiled = builder(row)
         if compiled != target or sha(target) != row["target_sha256"]:
             raise ValueError(f"Regional mismatch: {prefix}{row['name']}")
-        tname = f"target_{prefix}{row['name']}.elf".replace("/", "_").replace(":", "_")
-        bname = f"base_{prefix}{row['name']}.elf".replace("/", "_").replace(":", "_")
+        # address suffix: names differing only by case (CameraUpdate/cameraUpdate) must not share a file
+        stem = f"{prefix}{row['name']}_{address + base:08X}".replace("/", "_").replace(":", "_")
+        tname = f"target_{stem}.elf"
+        bname = f"base_{stem}.elf"
         write_text_elf(out / tname, target, address + base, function=row["name"])
         write_text_elf(out / bname, compiled, address + base, function=row["name"])
         units.append({"name": f"{prefix}{row['name']}", "target_path": tname, "base_path": bname,

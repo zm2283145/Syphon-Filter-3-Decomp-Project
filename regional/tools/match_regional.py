@@ -369,14 +369,29 @@ def discover(analysis, selected, incremental=False):
                 rows.extend(old)
                 continue
             ref_exe = us_exe
+            if not source.endswith(".c"):
+                for item in group["items"]:
+                    missing.append(dict(name=item["name"], us_address=item["address"], size=item["size"],
+                                        source_path=source, reason="authored_asm_not_rebuilt_by_regional_tool"))
+                continue
             if "reference_build" in group:
                 ref_version = next(v for v in config["versions"] if v["build"] == group["reference_build"])
                 ref_exe = read_exe(analysis / ref_version["build"] / "extracted" / ref_version["executable"])
             if (version["version"], source) not in objects:
                 obj, asm = compile_object(manifest, group)
-                relocs, obj_text = relocations(obj)
-                _, us_code = link(obj, asm, group, group["us_address"], group["linker_symbols"],
-                                  BUILD / "reference" / version["version"] / stem_of(source))
+                try:
+                    relocs, obj_text = relocations(obj)
+                except ValueError:
+                    # e.g. a switch jump table in .rodata; not relocatable by this tool
+                    for item in group["items"]:
+                        missing.append(dict(name=item["name"], us_address=item["address"], size=item["size"],
+                                            source_path=source, reason="non_text_relocations"))
+                    continue
+                try:
+                    _, us_code = link(obj, asm, group, group["us_address"], group["linker_symbols"],
+                                      BUILD / "reference" / version["version"] / stem_of(source))
+                except (subprocess.CalledProcessError, ValueError):
+                    us_code = None  # e.g. data sections this tool cannot place
                 us_target = ref_exe["payload"][group["us_address"] - ref_exe["load"]:
                                                group["us_address"] - ref_exe["load"] + group["size"]]
                 objects[(version["version"], source)] = (obj, asm, relocs, obj_text, us_code,
