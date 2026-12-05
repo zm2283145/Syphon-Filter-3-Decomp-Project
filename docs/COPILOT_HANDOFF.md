@@ -7,12 +7,12 @@
 naming-only changes, with zero new bytes. The previously published constructor
 `iGameCameraScriptedCamCreateSplineFromPath` at `0x80038F58` adds 528 bytes.
 The edge-caller pointer-width fix added zero new matching credit. Recent
-revisions add seventeen ovl-b overlay C functions / 5,240 code bytes (432 + 1,344
-MENU/INIT, then 752 + 1,296 + 1,416 TITLE2). The held ports below are not included.
+revisions add eighteen ovl-b overlay C functions / 6,600 code bytes (432 + 1,344
+MENU/INIT, then 752 + 1,296 + 1,416 + 1,360 TITLE2). The held ports below are not included.
 
 ## SF2-derived ovl-b ports
 
-Seventeen routines now match the complete retail routine and the entire
+Eighteen routines now match the complete retail routine and the entire
 emitted `.text` allocation, with no other allocated sections and no profile
 or assembler changes (`gcc-2.7.2-psx`, the existing ovl-b recipe):
 
@@ -34,6 +34,8 @@ or assembler changes (`gcc-2.7.2-psx`, the existing ovl-b recipe):
 | `iSetSelection` | `BIN/TITLE2.OVL+0x1880` | `0x801521D0` | 220 | [source](../src/recovered/title2_window_reveal_160c.c) |
 | `iTitleSetMode` | `BIN/TITLE2.OVL+0x201C` | `0x8015296C` | 432 | [source](../src/recovered/title2_i_title_set_mode.c) |
 | `Title2Function_0B654` | `BIN/TITLE2.OVL+0xB654` | `0x8015BFA4` | 136 | [source](../src/recovered/title2_sprite_fade_b654.c) |
+| `iQuery` | `BIN/TITLE2.OVL+0x2A58` | `0x801533A8` | 432 | [source](../src/recovered/title2_query_2a58.c) |
+| `iSaveSettings` | `BIN/TITLE2.OVL+0x3178` | `0x80153AC8` | 928 | [source](../src/recovered/title2_save_settings_3178.c) |
 
 Names follow the SF2 sources; SF3 layout differences (slider table offset,
 1428-byte player record) come from the retail disassembly. The MENU
@@ -53,7 +55,11 @@ at `+0x160C`; `iTitleSetMode` is a 432-byte `.text` at `+0x201C`; and the
 144-byte `.text`. That stub (`Title2Function_0B6DC`) is verified but not
 credited, because its `jr ra; nop` body recurs elsewhere in TITLE2 and so has no
 unique per-function identity; the empty pair at `+0x7850` is left uncredited
-for the same reason. The mode-table enter
+for the same reason. Two more TITLE2 routines carry SF2 names but have no
+SF1/SF2 source and are written from the retail disassembly: `iQuery`, the
+432-byte query-window setup at `+0x2A58`, and `iSaveSettings`, the 928-byte
+settings-save builder at `+0x3178`; each is its own `.text` allocation.
+The mode-table enter
 callback at `+0x5354` (608 bytes) is not credited: its best draft still
 differs in one `and` operand order and the final count-store scheduling. This is C overlay credit only, with no data, ASM, SDK or regional credit.
 
