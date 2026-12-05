@@ -2,9 +2,9 @@
  "version": "SCES_036.99_MAIN",
  "executable_sha256": "3a995986a211d85fc71858e87e291f87a934c6e1eb91eabbc356d038d5b0b8e4",
  "runtime_gp": "0x80121634",
- "us_manifest_functions": 1828,
- "verified_functions": 1601,
- "verified_bytes": 326072,
+ "us_manifest_functions": 1830,
+ "verified_functions": 1602,
+ "verified_bytes": 326128,
  "functions": [
   {
    "name": "BillboardAnimate",
@@ -1556,6 +1556,20 @@
    "source_sha256": "e2045a3015b4af08b7c631cbc8f61aa1a9aabe5ca72f1eb3e8f3b957a5035ccf",
    "group_linker_symbols": {
     "EGSDisplayGetPointSector": "0x80017140"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
+   "name": "EGSDisplayGetAnimSector",
+   "source_path": "src/recovered/display_get_anim_sector.c",
+   "us_address": "0x80019700",
+   "address": "0x80019738",
+   "size": 56,
+   "target_sha256": "47995ea789458a9a1e29b53511c729cf5eabc66b243c993a1587d2fba29fe1fe",
+   "bytes_identical_to_us": false,
+   "source_sha256": "0128a53df35153231aa8d3251e5f7aaaa6c8a02ed27913c807aa69d836b1c2e7",
+   "group_linker_symbols": {
+    "EGSDisplayGetHMDSector": "0x800196EC"
    },
    "location_evidence": "unique_relocation_masked_occurrence"
   },
@@ -26503,6 +26517,13 @@
    "size": 12,
    "source_path": "src/recovered/npc_debug_get_no_damage_flag.c",
    "reason": "ambiguous_2_occurrences"
+  },
+  {
+   "name": "NPCDoAction",
+   "us_address": "0x80084770",
+   "size": 728,
+   "source_path": "src/recovered/npc_do_action.c",
+   "reason": "changed_in_region"
   },
   {
    "name": "LOSGetOverrideValue",

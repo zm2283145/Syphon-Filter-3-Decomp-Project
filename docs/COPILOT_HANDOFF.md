@@ -216,6 +216,37 @@ bytes, each rebuilt and checked against the complete retail routine and its emit
 Not credited: TITLE2 `+0xAA90` (1,148 bytes) is not a real twin of SF2 `iModifyMpMain`
 (276 bytes, three cases).
 
+## Re-split sweep and twin round
+
+The bulk-sweep inventory often merges consecutive functions into one range. Cutting each
+uncredited range at `jr ra` + delay slot (where no earlier branch targets past the cut) turned
+77 merged ranges into 245 pieces / 213 m2c jobs. Re-running the SF2/SF1 normalized-shape twin
+search over the pieces found 25 SF2 twins; 16 compile exactly under SF3's include tree with SF3
+addresses. Every row is rebuilt and checked against the complete retail routine and its emitted
+`.text`. SF2-address labels in ported source are renamed to their SF3 owners or addresses.
+
+This round adds 29 C placements / 8,588 code bytes (US ByteMatch 534,632 bytes, 2,540 placements):
+
+| Stage | Functions | Bytes |
+|---|---:|---:|
+| Near-miss / hand-ported twins (`iTitleSetMode` TITLE, `EGSDisplayGetAnimSector` MAIN, `iExecuteNamer` TITLE+TITLE2, `iLeaveTally`, `iChangeMpMain` TITLE2, `CollisionGobjInit`, `CollisionDetectorInitParams` INIT) | 8 | 2,120 |
+| Re-split pieces, SF2 twins (`NPCDoAction` MAIN; INIT `iLevFileInitSounds`, `iLevFileSOLMSounds`, `SetupTextures`, `InitFunction_07F8C`, `InitFunction_08140`, `sf_func_80160F74`, `PICKUPObjInit`, `InitFunction_0A790`, `NPCInit`; MOVIE `UserFuncExecute`; TITLE `iRunSelection`, `iKillCursor`, `sf_func_8014F5EC`; TITLE2 `sf_func_8014F5EC`, `iChangeQuery`) | 16 | 5,932 |
+| Re-split pieces, hand-cleaned m2c (INIT `InitFunction_02FAC`, `InitFunction_0C478`; MOVIE `movieOutputBackend`, `InitCARD`, `_card_stop`, the last three exact only under `gcc-2.8.1-psx` like `DecDCTReset`) | 5 | 536 |
+
+Notes:
+* INIT `+0x1D70` and `+0x1E74` are both shape twins of SF2 `iLevFileInitSounds`; SF2 places the
+  260-byte `iLevFileSOLMSounds` (its own sound-list global) directly after it, and that source is
+  exact at `+0x1E74`.
+* MOVIE names come from the SF2 MAP by position (SF3 MOVIE = SF2 + `0x3E0` in this region) or
+  from the existing SF3 MOVIE linker labels.
+* `CollisionDetectorInitParams` also links its 16-byte zero `.rodata` initializer at `0x8015EC60`.
+* Not credited: six 8-byte empty routines (`jr ra; nop`: MENU/MENU2 `iChangeVertCentering`, TITLE
+  `iUpdateVideo`, TITLE2 `+0x7850`, `+0x7858`, `+0x7D54`) compile exactly, but the overlay scope's
+  unique-identity rule cannot place an 8-byte body that recurs throughout its file.
+* Split near misses kept for later: MOVIE `+0x15E0` (1 diff), TITLE `iUpdateNewGame` (1),
+  INIT `LevelLoadCallback` (2), MOVIE `StartCARD` (3), TITLE `AnimateMemCardScreen` (5),
+  `AnimateLevel` (6).
+
 ## Edge-caller pointer width
 
 The [existing caller](../src/recovered/i_friendly_gobj_handle_edges.c) now strips

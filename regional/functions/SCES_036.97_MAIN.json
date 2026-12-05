@@ -2,9 +2,9 @@
  "version": "SCES_036.97_MAIN",
  "executable_sha256": "f12c48e76a63b6029bd486be2cce2ac4aea63f0c57b511ed4aace040d9cc60e6",
  "runtime_gp": "0x80121A58",
- "us_manifest_functions": 1828,
- "verified_functions": 1629,
- "verified_bytes": 333672,
+ "us_manifest_functions": 1830,
+ "verified_functions": 1631,
+ "verified_bytes": 334456,
  "functions": [
   {
    "name": "BillboardAnimate",
@@ -1556,6 +1556,20 @@
    "source_sha256": "e2045a3015b4af08b7c631cbc8f61aa1a9aabe5ca72f1eb3e8f3b957a5035ccf",
    "group_linker_symbols": {
     "EGSDisplayGetPointSector": "0x80017140"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
+   "name": "EGSDisplayGetAnimSector",
+   "source_path": "src/recovered/display_get_anim_sector.c",
+   "us_address": "0x80019700",
+   "address": "0x80019738",
+   "size": 56,
+   "target_sha256": "47995ea789458a9a1e29b53511c729cf5eabc66b243c993a1587d2fba29fe1fe",
+   "bytes_identical_to_us": false,
+   "source_sha256": "0128a53df35153231aa8d3251e5f7aaaa6c8a02ed27913c807aa69d836b1c2e7",
+   "group_linker_symbols": {
+    "EGSDisplayGetHMDSector": "0x800196EC"
    },
    "location_evidence": "unique_relocation_masked_occurrence"
   },
@@ -15244,6 +15258,31 @@
     "msggameDamageSenderID": "0x801226F0",
     "npcPos": "0x80137D70",
     "rand": "0x800F7048"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
+   "name": "NPCDoAction",
+   "source_path": "src/recovered/npc_do_action.c",
+   "us_address": "0x80084770",
+   "address": "0x80084858",
+   "size": 728,
+   "target_sha256": "bf1e206a56d449d8b25921a7bcb9ea2f0e53162aee7a741995df70eabb29956d",
+   "bytes_identical_to_us": false,
+   "source_sha256": "3039d8645018e5f2909ecba27366371740e2cc5fd373e052345f2df69adf8736",
+   "group_linker_symbols": {
+    "D_80117D74": "0x80117E94",
+    "LevelGetPathInfo": "0x8002DFEC",
+    "NPCAim": "0x800856BC",
+    "NPCProcessShortScream": "0x80079FD4",
+    "NPCPutFireOnNPCMove": "0x8007BDF4",
+    "_gp": "0x80121A58",
+    "func_8008132C": "0x80081414",
+    "gTaserGobjID": "0x80122594",
+    "npcPos": "0x80137D70",
+    "pathInfo": "0x801226C0",
+    "rcos": "0x800F94C8",
+    "sf_shadow_set_color": "0x800B25D4"
    },
    "location_evidence": "unique_relocation_masked_occurrence"
   },

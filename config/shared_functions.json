@@ -15553,6 +15553,21 @@
       "source_provenance": "Before reading pinned public SF2 C, independently verified all original EXE/MAP hashes, boot contexts, unique complete76 roots and fresh unique whole canonical PointSector208 in all five SF3 inputs plus disc4/January/SF2 retail. Five historical following-HMD metadata records were native references only, not prior C or retries. Include-only unchanged first private and public C each matches all eight whole76 bodies with existing CDK/default-G0/noGP and the already compatible SF3 point API. No source/type/qualifier/barrier/flag/profile/tool changes, local extern reconciliation, held predicate/Fuzzy body reads or retries. Existing canonical208 C/source/credit, data and overlay scopes unchanged; new76 root bytes only. Generic SF2 prototype fields mean disc4, not January."
     },
     {
+      "name": "EGSDisplayGetAnimSector",
+      "address": "0x80019700",
+      "size": 56,
+      "source_path": "src/recovered/display_get_anim_sector.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayGetHMDSector": "0x800196B4"
+      },
+      "target_sha256": "0b533aa0cddd3a7a37c7905ae1999e246d698a88b73e14b30de3fd86ca5b01aa",
+      "sf2_prototype_address": "0x80018D84",
+      "source_project": "sf3",
+      "source_provenance": "Decompiled from SF3 retail (bulk-sweep near miss, solved with the callee's real two-argument prototype). Name EGSDisplayGetAnimSector by position from the SF2 prototype SYPHON.MAP (between EGSDisplayGetHMDSector and HMDInitOT, as in SF3); the SF3 body returns only whether the sector exists with a nonzero first word."
+    },
+    {
       "name": "HMDInitOT",
       "address": "0x80019738",
       "size": 208,
@@ -51342,6 +51357,34 @@
       "sf2_prototype_address": "0x80081EBC",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_npc_do_damage.c (origin/HEAD 8e2e050) by normalized-shape twin search; the player-info movement word moves from +0x20C to +0x224 in SF3. Name from the SF2 twin."
+    },
+    {
+      "name": "NPCDoAction",
+      "address": "0x80084770",
+      "size": 728,
+      "source_path": "src/recovered/npc_do_action.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "D_80117D74": "0x80117D74",
+        "LevelGetPathInfo": "0x8002DF1C",
+        "NPCAim": "0x800855D4",
+        "NPCProcessShortScream": "0x80079EEC",
+        "NPCPutFireOnNPCMove": "0x8007BD0C",
+        "func_8008132C": "0x8008132C",
+        "gTaserGobjID": "0x8012246C",
+        "npcPos": "0x80137C48",
+        "pathInfo": "0x80122598",
+        "rcos": "0x800F92A4",
+        "sf_shadow_set_color": "0x800B24EC",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "3cabfdd0ce9113f19c357cd6f28f41ecfcc549efc6a9f38b778614cff22763e3",
+      "sf2_prototype_address": "0x80082174",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_sweep_round7.c (NPCDoAction, SF2 666d24b) by normalized-shape twin search over re-split sweep pieces; the complete SF3 retail body compiles exactly with SF3 call and data addresses. SF2-address labels renamed to their SF3 owners/addresses. Its scratchpad call uses the shared SF_SCRATCHPAD_CALL1 inline-asm sequence from include/sf3/scratchpad.h (listed in agents/_claims/INLINE-ASM-FUNCTIONS.txt)."
     },
     {
       "name": "npcReserveGrenade",
