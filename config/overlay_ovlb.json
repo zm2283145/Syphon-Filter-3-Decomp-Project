@@ -3713,6 +3713,60 @@
       "compiler": "gcc-2.7.2-psx",
       "source_provenance": "Authored from the SF3 retail TITLE2 disassembly; iExecuteMpOptions follows the SF2 control flow with SF3 settings-file checks.",
       "name_source": "SF3 mMpModes[2] and [3] execute slots (0x8015AE24); SF2 title_mp_modes.c names those slots iExecuteMpPlayer."
+    },
+    {
+      "name": "iModifyMpMain",
+      "scope": "title2_overlay",
+      "address": "0x8015B3E0",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 276,
+      "target_sha256": "76163296d24226feec6b9e97ddab268d0c73629f9566302324c939a1ef087148",
+      "target_file": "BIN/TITLE2.OVL",
+      "target_file_offset": "0xAA90",
+      "target_file_sha256": "e26d0786c2f67950faf0de9055738e155776e2f03697b958023974ac230d0efe",
+      "source_path": "src/recovered/title2_i_modify_mp.c",
+      "linker_symbols": {
+        "SysSoundSetStereoFlag": "0x8008F478",
+        "SysSoundSetMasterVolume": "0x8008F4AC",
+        "gSplitVertical": "0x8012195D",
+        "gMpGameInfo": "0x8012D6AC",
+        "iChangeMpGeneric": "0x8015AFB0",
+        "iChangeMpOptions": "0x8015B10C",
+        "Title2InitializeMpMain_B144": "0x8015BA94",
+        "iInitializeMpOptions": "0x8015BC30",
+        "mCurItem": "0x8015CCD4"
+      },
+      "rdata_address": "0x801512B0",
+      "rdata_sha256": "0357a3faaf5173efbaaf6abc7cdbaa70de21672cf2c62ba275a2b2787e69a0a5",
+      "source_provenance": "Authored from the SF3 retail TITLE2 disassembly; no SF1/SF2 source exists. It shares one 688-byte .text allocation with iModifyMpOptions; that routine's switch jump table (rdata_address) is verified byte-exact at its retail .rdata address and is not credited as code.",
+      "name_source": "SF3 mMpModes[0] modify slot (0x8015B3E0); SF2 title_mp_modes.c names that slot iModifyMpMain.",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "iModifyMpOptions",
+      "scope": "title2_overlay",
+      "address": "0x8015B4F4",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 412,
+      "target_sha256": "676d804617e002d2d2ff2004fad4c0c6f037f89393d4220f4b851fffc7e10212",
+      "target_file": "BIN/TITLE2.OVL",
+      "target_file_offset": "0xABA4",
+      "target_file_sha256": "e26d0786c2f67950faf0de9055738e155776e2f03697b958023974ac230d0efe",
+      "source_path": "src/recovered/title2_i_modify_mp.c",
+      "linker_symbols": {
+        "SysSoundSetStereoFlag": "0x8008F478",
+        "SysSoundSetMasterVolume": "0x8008F4AC",
+        "gSplitVertical": "0x8012195D",
+        "gMpGameInfo": "0x8012D6AC",
+        "iChangeMpGeneric": "0x8015AFB0",
+        "iChangeMpOptions": "0x8015B10C",
+        "Title2InitializeMpMain_B144": "0x8015BA94",
+        "iInitializeMpOptions": "0x8015BC30",
+        "mCurItem": "0x8015CCD4"
+      },
+      "source_provenance": "Authored from the SF3 retail TITLE2 disassembly; no SF1/SF2 source exists. Its switch jump table is verified byte-exact at the retail .rdata address (recorded on iModifyMpMain, the first routine of the shared allocation) and is not credited as code.",
+      "name_source": "SF3 mMpModes[1] modify slot (0x8015B4F4); SF2 title_mp_modes.c names that slot iModifyMpOptions.",
+      "compiler": "gcc-2.7.2-psx"
     }
   ]
 }

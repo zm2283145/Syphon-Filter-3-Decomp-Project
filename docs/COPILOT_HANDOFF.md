@@ -7,12 +7,12 @@
 naming-only changes, with zero new bytes. The previously published constructor
 `iGameCameraScriptedCamCreateSplineFromPath` at `0x80038F58` adds 528 bytes.
 The edge-caller pointer-width fix added zero new matching credit. Recent
-revisions add twenty-one ovl-b overlay C functions / 8,008 code bytes (432 + 1,344
-MENU/INIT, then 752 + 1,296 + 1,416 + 1,360 + 688 + 720 TITLE2). The held ports below are not included.
+revisions add twenty-three ovl-b overlay C functions / 8,696 code bytes (432 + 1,344
+MENU/INIT, then 752 + 1,296 + 1,416 + 1,360 + 688 + 720 + 688 TITLE2). The held ports below are not included.
 
 ## SF2-derived ovl-b ports
 
-Twenty-one routines now match the complete retail routine and the entire
+Twenty-three routines now match the complete retail routine and the entire
 emitted `.text` allocation, with no other allocated sections and no profile
 or assembler changes (`gcc-2.7.2-psx`, the existing ovl-b recipe):
 
@@ -39,6 +39,8 @@ or assembler changes (`gcc-2.7.2-psx`, the existing ovl-b recipe):
 | `Title2Function_056D0` | `BIN/TITLE2.OVL+0x56D0` | `0x80156020` | 688 | [source](../src/recovered/title2_mp_screen_init_56d0.c) |
 | `iExecuteMpOptions` | `BIN/TITLE2.OVL+0xA388` | `0x8015ACD8` | 332 | [source](../src/recovered/title2_mp_execute_a388.c) |
 | `iExecuteMpPlayer` | `BIN/TITLE2.OVL+0xA4D4` | `0x8015AE24` | 388 | [source](../src/recovered/title2_mp_execute_a388.c) |
+| `iModifyMpMain` | `BIN/TITLE2.OVL+0xAA90` | `0x8015B3E0` | 276 | [source](../src/recovered/title2_i_modify_mp.c) |
+| `iModifyMpOptions` | `BIN/TITLE2.OVL+0xABA4` | `0x8015B4F4` | 412 | [source](../src/recovered/title2_i_modify_mp.c) |
 Names follow the SF2 sources; SF3 layout differences (slider table offset,
 1428-byte player record) come from the retail disassembly. The MENU
 `iMenuTextFinallyHere` port is paired in one source with its uncredited
@@ -68,7 +70,16 @@ name because no SF1/SF2 name is attested. `iExecuteMpOptions` and
 `iExecuteMpPlayer` share one 720-byte `.text` at `+0xA388`; their names come
 from the execute slots of SF3's `mMpModes` table, which has the same layout as
 SF2's. Both are written from the retail disassembly, and the options handler
-follows SF2's flow plus SF3's extra settings-file checks. The fixed-menu cursor changer at
+follows SF2's flow plus SF3's extra settings-file checks. `iModifyMpMain`
+(`+0xAA90`, 276 bytes) and `iModifyMpOptions` (`+0xABA4`, 412 bytes) share
+one 688-byte `.text` and are written from the retail disassembly (no SF1/SF2
+bodies); SF2's `title_mp_modes.c` names the matching `mMpModes` modify slots.
+The options
+handler's 24-byte switch jump table is verified byte-exact at its retail
+`.rdata` address (`0x801512B0`) but is not credited as code. Its sibling
+`iModifyMpPlayer` (`+0xAD40`, 460 bytes) is not credited: its best draft
+differs only in one zero-extension (`andi` vs `move`) and one `and` operand
+order inside the character-unlock loop. The fixed-menu cursor changer at
 `+0x4EDC` (256 bytes, shaped like SF2 `iChangeOther`) is not credited: its best
 draft differs only in an `s0`/`s1` swap between the `mCurItem` address and the
 saved row-table base.
@@ -76,13 +87,14 @@ The mode-table enter
 callback at `+0x5354` (608 bytes) is not credited: its best draft still
 differs in one `and` operand order and the final count-store scheduling. This is C overlay credit only, with no data, ASM, SDK or regional credit.
 
-Held, not credited: four further SF2 port placements (`iSetupMpOptions`,
+Held, not credited: five further SF2 port placements (`iSetupMpOptions`, `iChangeMpMain`,
 `SysInitMenuSoundBank`, `iLeaveTally` and the MENU2 copy of
 `iMenuTextFinallyHere`) are symbol-exact, but the standalone recipe pads their
-`.text` to a 16-byte multiple that exceeds the retail lease (240/228, 304/296,
-304/296 and 400/396). No contiguous uncredited neighbour yields a 16-byte
-multiple without restructuring published sources (MENU2: 396 + 944; INIT:
-816 + 296), so they stay out until a whole-allocation-exact build exists.
+`.text` to a 16-byte multiple that exceeds the retail lease (240/228, 176/172,
+304/296, 304/296 and 400/396). No contiguous uncredited neighbour yields a
+16-byte multiple without restructuring published sources (TITLE2: 196 + 228
+and 176 + 172 + 176; MENU2: 396 + 944; INIT: 816 + 296), so they stay out until
+a whole-allocation-exact build exists.
 
 ## Edge-caller pointer width
 
