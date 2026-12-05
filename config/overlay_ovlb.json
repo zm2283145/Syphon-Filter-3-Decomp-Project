@@ -31,6 +31,24 @@
       "sf2_manifest": "overlay_functions.json"
     },
     {
+      "name": "iGetShownObjectives",
+      "scope": "menu_overlay",
+      "address": "0x80146E10",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 40,
+      "target_sha256": "d896c5af0b8fc9f0221b8a6ebdd127c905bb4eff6473ada5324a8b4dafd7f763",
+      "target_file": "BIN/MENU.OVL",
+      "target_file_offset": "0x4C0",
+      "target_file_sha256": "59c51285dd19a05aa4c69b41f9f7bceb6c90128726be2dac40437fdb2b4c8f97",
+      "source_path": "src/recovered/menu_i_get_shown_objectives.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "gObjectives": "0x801222C0"
+      },
+      "source_provenance": "Authored for SF3 retail MENU by the bulk-sweep near-miss stage: m2c draft refined to natural C (load, then mask out completed/failed bits); identical body to MENU2 +0x478.",
+      "name_source": "SF2 prototype SYPHON.MAP name iGetShownObjectives (40 bytes, follows the 72-byte iMenuVolumeMusicStop, the same pair as SF3 MENU +0x478/+0x4C0)"
+    },
+    {
       "name": "PlayerClearNoFallFlag",
       "scope": "menu_overlay",
       "address": "0x8014A198",

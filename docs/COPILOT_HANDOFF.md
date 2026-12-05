@@ -101,7 +101,7 @@ a whole-allocation-exact build exists.
 
 A TOS-style automatic sweep (normalized-shape clone search within SF3 and against
 SF1/SF2 matched source, then per-function m2c drafts compiled across the known
-profiles, then refinement of the best-ranked near misses) adds ten C functions / 3,608
+profiles, then refinement of the best-ranked near misses) adds twelve C functions / 3,688
 code bytes. Every row was rebuilt and checked against the complete retail routine. Each
 overlay row was also checked against its entire emitted `.text`:
 
@@ -117,6 +117,9 @@ overlay row was also checked against its entire emitted `.text`:
 | `GLASSObjInit` | INIT `+0x7418` | 616 | near-miss refinement (one ternary for `+0x26`); name from SF2 MAP order. Standalone it emits 8 zero pad bytes, as `HELICOPTERObjInit`/`IMAGEObjInit` already do. Compiled with the three following helicopter sources, the whole `0x7418-0x7868` allocation (1,104 bytes) is exact |
 | `iMenuPopMenu` | MENU `+0x15D4` | 160 | near-miss refinement (decrement, then index the saved mode/item pair table); name from SF2 MAP order after `iMenuPushMenu` (same 160-byte extent) |
 | `iMenuPopMenu` | MENU2 `+0x15B4` | 160 | same body as MENU `+0x15D4`; MENU2 `iChangeBriefing` already links it at `0x80147F04` |
+| `iGetShownObjectives` | MENU `+0x4C0` | 40 | near-miss refinement (shown bits masked by completed/failed, `gObjectives` absolute); name from SF2 MAP order after the 72-byte `iMenuVolumeMusicStop`, same 40-byte extent |
+| `iGetShownObjectives` | MENU2 `+0x478` | 40 | same body as MENU `+0x4C0` |
+
 `npcReserveGrenade` covers `0x8007EC74`, which some old receipts list as `npcFindGrenade`. That
 is the function's address in the October prototype. In retail it is `0x8007EB8C`, which is already credited.
 

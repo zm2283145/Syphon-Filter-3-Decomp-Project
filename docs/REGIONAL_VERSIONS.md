@@ -160,11 +160,11 @@ routine of the same name is verified, the region-specific C replaces it for that
 
 | Version | Verified overlay functions | Verified overlay bytes | of overlay code | US overlay groups not reproduced |
 | --- | ---: | ---: | ---: | --- |
-| `SCES_036.97_MAIN` | 361 | 52,932 | 226,456 | MENU.OVL 10, MENU2.OVL 10 |
-| `SCES_036.98_MAIN` | 358 | 52,084 | 226,456 | MENU.OVL 10, MENU2.OVL 10, TITLE2.OVL 1 |
-| `SCES_036.99_MAIN` | 358 | 52,084 | 226,456 | MENU.OVL 10, MENU2.OVL 10, TITLE2.OVL 1 |
-| `SCES_037.00_MAIN` | 358 | 52,084 | 226,456 | MENU.OVL 10, MENU2.OVL 10, TITLE2.OVL 1 |
-| `SCES_037.01_MAIN` | 358 | 52,084 | 226,456 | MENU.OVL 10, MENU2.OVL 10, TITLE2.OVL 1 |
+| `SCES_036.97_MAIN` | 366 | 53,328 | 226,456 | MENU.OVL 10, MENU2.OVL 10 |
+| `SCES_036.98_MAIN` | 363 | 52,480 | 226,456 | MENU.OVL 10, MENU2.OVL 10, TITLE2.OVL 1 |
+| `SCES_036.99_MAIN` | 363 | 52,480 | 226,456 | MENU.OVL 10, MENU2.OVL 10, TITLE2.OVL 1 |
+| `SCES_037.00_MAIN` | 363 | 52,480 | 226,456 | MENU.OVL 10, MENU2.OVL 10, TITLE2.OVL 1 |
+| `SCES_037.01_MAIN` | 363 | 52,480 | 226,456 | MENU.OVL 10, MENU2.OVL 10, TITLE2.OVL 1 |
 
 The TITLE2 `iModifyMP` group (a `.rodata` jump table) is recorded as `non_text_relocations`.
 MENU 0x478 appears in two US manifests: as `MenuFunction_00458` (`overlay_menu_pending`, credited)

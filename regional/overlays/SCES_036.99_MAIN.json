@@ -10,8 +10,8 @@
   "overlay_title2_peers",
   "overlay_title_peers"
  ],
- "verified_functions": 361,
- "verified_bytes": 52400,
+ "verified_functions": 363,
+ "verified_bytes": 52480,
  "functions": [
   {
    "file": "BIN/INIT.OVL",
@@ -823,6 +823,20 @@
     "MenuCallee_8008FFC4": "0x8008FF54",
     "MenuCallee_80090028": "0x8008FFB8",
     "MenuCallee_800907A4": "0x80090734"
+   }
+  },
+  {
+   "file": "BIN/MENU.OVL",
+   "name": "iGetShownObjectives",
+   "source_path": "src/recovered/menu_i_get_shown_objectives.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x4C0",
+   "file_offset": "0x4C0",
+   "link_address": "0x80146AF8",
+   "size": 40,
+   "target_sha256": "8513360f849a6716e6d218cac200dbcacbc2faf847de64a0b50a0c6d91e9d50d",
+   "group_linker_symbols": {
+    "gObjectives": "0x80121FA8"
    }
   },
   {
@@ -1887,6 +1901,20 @@
     "MenuCallee_8008FFC4": "0x8008FF54",
     "MenuCallee_80090028": "0x8008FFB8",
     "MenuCallee_800907A4": "0x80090734"
+   }
+  },
+  {
+   "file": "BIN/MENU2.OVL",
+   "name": "iGetShownObjectives",
+   "source_path": "src/recovered/menu2_i_get_shown_objectives.c",
+   "manifest": "overlay_ovla_menu2",
+   "us_file_offset": "0x478",
+   "file_offset": "0x478",
+   "link_address": "0x80146AB0",
+   "size": 40,
+   "target_sha256": "8513360f849a6716e6d218cac200dbcacbc2faf847de64a0b50a0c6d91e9d50d",
+   "group_linker_symbols": {
+    "gObjectives": "0x80121FA8"
    }
   },
   {

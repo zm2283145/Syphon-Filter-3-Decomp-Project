@@ -12,6 +12,25 @@
   "assembler_version": "2.77",
   "functions": [
     {
+      "name": "iGetShownObjectives",
+      "scope": "menu2_overlay",
+      "address": "0x80146DC8",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 40,
+      "target_sha256": "d896c5af0b8fc9f0221b8a6ebdd127c905bb4eff6473ada5324a8b4dafd7f763",
+      "target_file": "BIN/MENU2.OVL",
+      "target_file_offset": "0x478",
+      "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "source_path": "src/recovered/menu2_i_get_shown_objectives.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "gObjectives": "0x801222C0"
+      },
+      "source_provenance": "Authored for SF3 retail MENU2 by the bulk-sweep near-miss stage: m2c draft refined to natural C (load, then mask out completed/failed bits); identical body to MENU +0x4C0.",
+      "name_source": "SF2 prototype SYPHON.MAP name iGetShownObjectives (40 bytes, follows the 72-byte iMenuVolumeMusicStop, the same pair as SF3 MENU2 +0x430/+0x478)",
+      "report_unit": "MENU2_iGetShownObjectives_0478"
+    },
+    {
       "name": "MenuFunction_00504",
       "scope": "menu2_overlay",
       "address": "0x80146E54",
