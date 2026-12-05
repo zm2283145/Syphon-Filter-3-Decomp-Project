@@ -7,12 +7,12 @@
 naming-only changes, with zero new bytes. The previously published constructor
 `iGameCameraScriptedCamCreateSplineFromPath` at `0x80038F58` adds 528 bytes.
 The edge-caller pointer-width fix added zero new matching credit. Recent
-revisions add nineteen ovl-b overlay C functions / 7,288 code bytes (432 + 1,344
-MENU/INIT, then 752 + 1,296 + 1,416 + 1,360 + 688 TITLE2). The held ports below are not included.
+revisions add twenty-one ovl-b overlay C functions / 8,008 code bytes (432 + 1,344
+MENU/INIT, then 752 + 1,296 + 1,416 + 1,360 + 688 + 720 TITLE2). The held ports below are not included.
 
 ## SF2-derived ovl-b ports
 
-Nineteen routines now match the complete retail routine and the entire
+Twenty-one routines now match the complete retail routine and the entire
 emitted `.text` allocation, with no other allocated sections and no profile
 or assembler changes (`gcc-2.7.2-psx`, the existing ovl-b recipe):
 
@@ -37,6 +37,8 @@ or assembler changes (`gcc-2.7.2-psx`, the existing ovl-b recipe):
 | `iQuery` | `BIN/TITLE2.OVL+0x2A58` | `0x801533A8` | 432 | [source](../src/recovered/title2_query_2a58.c) |
 | `iSaveSettings` | `BIN/TITLE2.OVL+0x3178` | `0x80153AC8` | 928 | [source](../src/recovered/title2_save_settings_3178.c) |
 | `Title2Function_056D0` | `BIN/TITLE2.OVL+0x56D0` | `0x80156020` | 688 | [source](../src/recovered/title2_mp_screen_init_56d0.c) |
+| `iExecuteMpOptions` | `BIN/TITLE2.OVL+0xA388` | `0x8015ACD8` | 332 | [source](../src/recovered/title2_mp_execute_a388.c) |
+| `iExecuteMpPlayer` | `BIN/TITLE2.OVL+0xA4D4` | `0x8015AE24` | 388 | [source](../src/recovered/title2_mp_execute_a388.c) |
 Names follow the SF2 sources; SF3 layout differences (slider table offset,
 1428-byte player record) come from the retail disassembly. The MENU
 `iMenuTextFinallyHere` port is paired in one source with its uncredited
@@ -62,7 +64,11 @@ settings-save builder at `+0x3178`; each is its own `.text` allocation.
 The 688-byte multiplayer-screen initializer at `+0x56D0` (three text windows,
 the streaming hog open and the cheat-driven arena unlock bits) is also written
 from the retail disassembly as its own `.text`; it keeps an offset placeholder
-name because no SF1/SF2 name is attested. The fixed-menu cursor changer at
+name because no SF1/SF2 name is attested. `iExecuteMpOptions` and
+`iExecuteMpPlayer` share one 720-byte `.text` at `+0xA388`; their names come
+from the execute slots of SF3's `mMpModes` table, which has the same layout as
+SF2's. Both are written from the retail disassembly, and the options handler
+follows SF2's flow plus SF3's extra settings-file checks. The fixed-menu cursor changer at
 `+0x4EDC` (256 bytes, shaped like SF2 `iChangeOther`) is not credited: its best
 draft differs only in an `s0`/`s1` swap between the `mCurItem` address and the
 saved row-table base.
