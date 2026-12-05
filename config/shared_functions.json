@@ -52,6 +52,37 @@
   },
   "functions": [
     {
+      "name": "sf_func_80071C64",
+      "address": "0x80071C64",
+      "size": 996,
+      "source_path": "src/recovered/sf_func_80071c64.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "EGSDisplayHMDSortOffset": "0x80019B94",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "ParticleInitAngle": "0x8006F930",
+        "ParticleInitDirection": "0x8006FAA0",
+        "ParticleInitEmitterPoint": "0x8006F6BC",
+        "ParticleInitLifeColorFade": "0x8006F9B4",
+        "ParticleStart": "0x8006FB44",
+        "_gp": "0x80121938",
+        "gCameraArray": "0x80123660",
+        "gGobjArray": "0x80121C00",
+        "gMultiPlayerFlag": "0x80122374",
+        "gPlayerInfo": "0x8012D79C",
+        "particleInitFlag": "0x80122528",
+        "particleInitRadius": "0x8012251C",
+        "sf_gPlayer2Info": "0x8012DD30"
+      },
+      "target_sha256": "ee68e764a36fd303f708281ad09ab8bef3b270e2707fc12545fd1fbf4dff4c20",
+      "sf2_prototype_address": "0x8006F870",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_sweep_round7.c (sf_func_8006F870, main 7e9def8) by normalized-shape twin search; SF3 moves the character-info fields +0x18 (0xE0/0x204 -> 0xF8/0x21C). Not in the January SYPHON.MAP, so it keeps an address name as in SF2."
+    },
+    {
       "name": "iCollisionGobjGetFaceBelow",
       "source_path": "src/recovered/i_collision_gobj_get_face_below.c",
       "source_project": "sf3_reconstruction",

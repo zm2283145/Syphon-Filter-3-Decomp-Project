@@ -10,6 +10,7 @@ The edge-caller pointer-width fix added zero new matching credit. Recent
 revisions add twenty-three ovl-b overlay C functions / 8,696 code bytes (432 + 1,344
 MENU/INIT, then 752 + 1,296 + 1,416 + 1,360 + 688 + 720 + 688 TITLE2). The held ports below are not included.
 Bulk sweep round 1 adds ten more C functions / 3,608 bytes (see below).
+SF2 port round 2 adds eight C functions / 3,288 bytes (see below).
 
 ## SF2-derived ovl-b ports
 
@@ -167,6 +168,30 @@ Six bodies needed SF3 adaptations, all visible in the target: the character-info
 
 Partial-shape SF2 hits that are not credited: INIT `+0xABC8`, MENU `+0x34BC` and MENU2 `+0x3424`
 (SF2 bodies of 352/444 bytes against SF3 768/732; 80-104 diffs).
+
+## SF2 port round 2
+
+A recheck against SF2 main `7e9def8` (bulk sweep rounds 7-8) and SF1 main `6c08bda` found five
+more SF3-uncredited spans whose SF2 twins now have matched source. Three SF3 spans hold two SF2
+routines each; the trailing routines (`ELEVATORObjInit`, `TGTObjInit`) are ported too and share one
+source and `.text` with their predecessors, whose standalone builds would pad into them. SF1 adds
+no new twins. A MOVIE near miss also resolves. This adds eight C functions / 3,288 code bytes, each
+rebuilt and checked against the complete retail routine and its emitted `.text`:
+
+| Function | Image + address | Bytes | Adaptation / name source |
+|---|---|---:|---|
+| `sf_func_80071C64` | MAIN `0x80071C64` | 996 | fields +0x18 (`0xE0/0x204`); SF2 `sf_func_8006F870`, not in the January MAP, so an address name |
+| `iObjectInitCleanupAssociatedFireData` | INIT `+0x6014` | 368 | unchanged; SF2 INIT twin |
+| `iAssociateFireWithObject` | INIT `+0x621C` | 352 | unchanged; SF2 INIT twin |
+| `iFinishElevatorDoorsInit` | INIT `+0x6EB0` | 216 | unchanged; shares `init_elevator_obj_init.c` |
+| `ELEVATORObjInit` | INIT `+0x6F88` | 368 | unchanged; whole `0x6EB0-0x70F8` allocation exact |
+| `SWITCHObjInit` | INIT `+0x9148` | 448 | unchanged; shares `init_switch_tgt_obj_init.c` |
+| `TGTObjInit` | INIT `+0x9308` | 488 | unchanged; whole `0x9148-0x94F0` allocation exact |
+| `DecDCTReset` | MOVIE `+0x13F0` | 52 | sweep near miss rebased past `MovieClose`'s alignment word; natural C, exact only under `gcc-2.8.1-psx` (2.7.2 leaves the `jr` slot unfilled); SF2 MAP `DecDCTReset` directly before `DecDCTBufSize`, as here, and the existing ovl-b label |
+
+Not credited: the 616 bytes after `iAssociateFireWithObject` (INIT `+0x637C`) have no SF2 source yet.
+MOVIE `+0x183C` (132 bytes) stays at 14 diffs under every C form and profile: its epilogue is not
+delay-slot scheduled, which points to a library or assembly origin.
 
 ## Edge-caller pointer width
 
