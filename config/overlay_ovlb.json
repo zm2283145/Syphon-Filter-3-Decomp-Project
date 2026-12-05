@@ -50,6 +50,35 @@
       "compiler": "gcc-2.7.2-psx"
     },
     {
+      "name": "InitFunction_08CB8",
+      "scope": "init_overlay",
+      "address": "0x80167630",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 432,
+      "target_sha256": "9fc4dc5d7ad93f3d886179c45665bc718aac89816f9ab898e2436deec9c8c2e8",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x8CB8",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_function_08cb8.c",
+      "linker_symbols": {
+        "InitGlobal_8012FB0C": "0x8012FB0C",
+        "gameObjectsInfo": "0x80121BFC",
+        "InitCallee_80161B70": "0x80161B70",
+        "InitCallee_80169448": "0x80169448",
+        "InitCallee_8003AB20": "0x8003AB20",
+        "InitCallee_8002DA48": "0x8002DA48",
+        "InitCallee_80017A80": "0x80017A80",
+        "InitCallee_80017AD4": "0x80017AD4",
+        "InitCallee_80017AE8": "0x80017AE8",
+        "EGSMemMalloc": "0x80026274",
+        "InitCallee_8004E24C": "0x8004E24C"
+      },
+      "sf2_name": "",
+      "sf2_source": "",
+      "sf2_manifest": "",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
       "name": "AckVram",
       "scope": "init_overlay",
       "address": "0x8016879C",
@@ -86,6 +115,36 @@
       "sf2_manifest": "overlay_functions.json"
     },
     {
+      "name": "InitFunction_082C4",
+      "scope": "init_overlay",
+      "address": "0x80166C3C",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 436,
+      "target_sha256": "50502ec6d1d2524ad9327dd2f717b8e6764d3bc2d418f96653e53135600e63d2",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x82C4",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_nightvisionobj_init.c",
+      "linker_symbols": {
+        "InitGlobal_8012FB0C": "0x8012FB0C",
+        "gameObjectsInfo": "0x80121BFC",
+        "InitCallee_80161B70": "0x80161B70",
+        "InitCallee_8004E24C": "0x8004E24C",
+        "InitCallee_8002DA48": "0x8002DA48",
+        "InitCallee_80068D78": "0x80068D78",
+        "InitCallee_8003A5F4": "0x8003A5F4",
+        "InitCallee_800923E8": "0x800923E8",
+        "EGSMemMalloc": "0x80026274",
+        "InitCallee_80166BEC": "0x80166BEC",
+        "InitCallee_80017AD4": "0x80017AD4",
+        "gNightVisionGobjID": "0x80122398"
+      },
+      "sf2_name": "",
+      "sf2_source": "",
+      "sf2_manifest": "",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
       "name": "NIGHTVISIONObjInit",
       "scope": "init_overlay",
       "address": "0x80166DF0",
@@ -97,11 +156,23 @@
       "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
       "source_path": "src/recovered/init_nightvisionobj_init.c",
       "linker_symbols": {
+        "InitGlobal_8012FB0C": "0x8012FB0C",
+        "gameObjectsInfo": "0x80121BFC",
+        "InitCallee_80161B70": "0x80161B70",
+        "InitCallee_8004E24C": "0x8004E24C",
+        "InitCallee_8002DA48": "0x8002DA48",
+        "InitCallee_80068D78": "0x80068D78",
+        "InitCallee_8003A5F4": "0x8003A5F4",
+        "InitCallee_800923E8": "0x800923E8",
+        "EGSMemMalloc": "0x80026274",
+        "InitCallee_80166BEC": "0x80166BEC",
+        "InitCallee_80017AD4": "0x80017AD4",
         "gNightVisionGobjID": "0x80122398"
       },
       "sf2_name": "NIGHTVISIONObjInit",
       "sf2_source": "src/recovered/overlay_init.c",
-      "sf2_manifest": "overlay_functions.json"
+      "sf2_manifest": "overlay_functions.json",
+      "compiler": "gcc-2.7.2-psx"
     },
     {
       "name": "InitFunction_02EDC",
@@ -617,6 +688,30 @@
       "sf2_name": "ROTATINGObjInit",
       "sf2_source": "src/recovered/overlay_init_round128.c",
       "sf2_manifest": "overlay_functions.json",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "GLASSObjInit",
+      "scope": "init_overlay",
+      "address": "0x80165D90",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 616,
+      "target_sha256": "2b9622e5869f203519d19940245201e0798773cd4e765be622324734d71186e6",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x7418",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_glassobj_init.c",
+      "linker_symbols": {
+        "InitCallee_80161B70": "0x80161B70",
+        "InitCallee_8009B464": "0x8009B464",
+        "InitCallee_8016946C": "0x8016946C",
+        "InitCallee_8004E24C": "0x8004E24C",
+        "InitCallee_801644AC": "0x801644AC",
+        "InitGlobal_8012FB0C": "0x8012FB0C"
+      },
+      "sf2_name": "",
+      "sf2_source": "",
+      "sf2_manifest": "",
       "compiler": "gcc-2.7.2-psx"
     },
     {
@@ -1970,7 +2065,40 @@
       "target_file_sha256": "59c51285dd19a05aa4c69b41f9f7bceb6c90128726be2dac40437fdb2b4c8f97",
       "source_path": "src/recovered/menu_menu_option_from_index_3858.c",
       "linker_symbols": {
-        "menuOptionFlags_801223F4": "0x801223F4"
+        "menuOptionFlags_801223F4": "0x801223F4",
+        "menuCount_8014F9A4": "0x8014F9A4",
+        "menuCurrent_8014F6C0": "0x8014F6C0",
+        "menuEntries_8014FC88": "0x8014FC88",
+        "menuActivated_801223E4": "0x801223E4",
+        "MenuCallee_80148210": "0x80148210",
+        "MenuCallee_80148E54": "0x80148E54",
+        "iDrawInstructions": "0x801477EC"
+      },
+      "sf2_name": "",
+      "sf2_source": "",
+      "sf2_manifest": "",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "MenuFunction_038D4",
+      "scope": "menu_overlay",
+      "address": "0x8014A224",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 228,
+      "target_sha256": "ba8dfbdf42ebc224b6273d132e3fdf7a6b857909f216b9880fdeafa5d4010fad",
+      "target_file": "BIN/MENU.OVL",
+      "target_file_offset": "0x38D4",
+      "target_file_sha256": "59c51285dd19a05aa4c69b41f9f7bceb6c90128726be2dac40437fdb2b4c8f97",
+      "source_path": "src/recovered/menu_menu_option_from_index_3858.c",
+      "linker_symbols": {
+        "menuOptionFlags_801223F4": "0x801223F4",
+        "menuCount_8014F9A4": "0x8014F9A4",
+        "menuCurrent_8014F6C0": "0x8014F6C0",
+        "menuEntries_8014FC88": "0x8014FC88",
+        "menuActivated_801223E4": "0x801223E4",
+        "MenuCallee_80148210": "0x80148210",
+        "MenuCallee_80148E54": "0x80148E54",
+        "iDrawInstructions": "0x801477EC"
       },
       "sf2_name": "",
       "sf2_source": "",
@@ -2612,6 +2740,31 @@
       "sf2_name": "iMenuPushMenu",
       "sf2_source": "src/recovered/overlay_menu_ovlb4.c",
       "sf2_manifest": "overlay_functions.json",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "iMenuPopMenu",
+      "scope": "menu_overlay",
+      "address": "0x80147F24",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 160,
+      "target_sha256": "a7495413fd8d3810f78fb3d7d8c451f945a50ff701a2742f95e1b59fce05d6b2",
+      "target_file": "BIN/MENU.OVL",
+      "target_file_offset": "0x15D4",
+      "target_file_sha256": "59c51285dd19a05aa4c69b41f9f7bceb6c90128726be2dac40437fdb2b4c8f97",
+      "source_path": "src/recovered/menu_i_menu_pop_menu.c",
+      "linker_symbols": {
+        "MenuResumeAudio_0478": "0x80146DC8",
+        "mPrevMenuDepth": "0x8014F980",
+        "mPrevMenuModes": "0x8014FE08",
+        "iMenuSetMenu": "0x80147B38",
+        "mCurItem": "0x8014F6C0",
+        "mMenuMode": "0x8014F97C",
+        "mMenuModes": "0x8014F984"
+      },
+      "sf2_name": "iMenuPopMenu",
+      "sf2_source": "",
+      "sf2_manifest": "",
       "compiler": "gcc-2.7.2-psx"
     },
     {

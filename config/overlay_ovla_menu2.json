@@ -312,6 +312,31 @@
       "report_unit": "MENU2_MenuFunction_014B0_14B0"
     },
     {
+      "name": "iMenuPopMenu",
+      "scope": "menu2_overlay",
+      "address": "0x80147F04",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 160,
+      "target_sha256": "48cc5c6dcc73a95ba8c929165c4f6fe8a0874e55104517912a00f1763210bf16",
+      "target_file": "BIN/MENU2.OVL",
+      "target_file_offset": "0x15B4",
+      "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "source_path": "src/recovered/menu2_i_menu_pop_menu.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "MenuCallee_80146D80": "0x80146D80",
+        "mPrevMenuDepth": "0x8014F47C",
+        "mPrevMenuModes": "0x8014F8F8",
+        "iMenuSetMenu": "0x80147B18",
+        "mCurItem": "0x8014F1E8",
+        "mMenuMode": "0x8014F478",
+        "mMenuModes": "0x8014F480"
+      },
+      "source_provenance": "Authored for SF3 retail MENU2 by the bulk-sweep near-miss stage: m2c draft refined to natural C (decrement-then-index of the saved mode/item pair table); identical body to MENU +0x15D4.",
+      "name_source": "SF2 prototype SYPHON.MAP name iMenuPopMenu (follows iMenuPushMenu with the same 160-byte extent); MENU2 iChangeBriefing already links iMenuPopMenu at 0x80147F04",
+      "report_unit": "MENU2_iMenuPopMenu_15B4"
+    },
+    {
       "name": "MenuFunction_01418",
       "scope": "menu2_overlay",
       "address": "0x80147FA4",

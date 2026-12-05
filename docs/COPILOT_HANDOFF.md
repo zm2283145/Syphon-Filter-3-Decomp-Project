@@ -9,6 +9,7 @@ naming-only changes, with zero new bytes. The previously published constructor
 The edge-caller pointer-width fix added zero new matching credit. Recent
 revisions add twenty-three ovl-b overlay C functions / 8,696 code bytes (432 + 1,344
 MENU/INIT, then 752 + 1,296 + 1,416 + 1,360 + 688 + 720 + 688 TITLE2). The held ports below are not included.
+Bulk sweep round 1 adds ten more C functions / 3,608 bytes (see below).
 
 ## SF2-derived ovl-b ports
 
@@ -95,6 +96,36 @@ Held, not credited: five further SF2 port placements (`iSetupMpOptions`, `iChang
 16-byte multiple without restructuring published sources (TITLE2: 196 + 228
 and 176 + 172 + 176; MENU2: 396 + 944; INIT: 816 + 296), so they stay out until
 a whole-allocation-exact build exists.
+
+## Bulk sweep, round 1
+
+A TOS-style automatic sweep (normalized-shape clone search within SF3 and against
+SF1/SF2 matched source, then per-function m2c drafts compiled across the known
+profiles, then refinement of the best-ranked near misses) adds ten C functions / 3,608
+code bytes. Every row was rebuilt and checked against the complete retail routine. Each
+overlay row was also checked against its entire emitted `.text`:
+
+| Function | Image + address | Bytes | Stage / source |
+|---|---|---:|---|
+| `NPCDoDamage` | MAIN `0x800844B8` | 696 | clone (SF2 twin), `npc_do_damage.c` |
+| `npcReserveGrenade` | MAIN `0x8007EBEC` | 352 | clone (SF2 twin), `npc_reserve_grenade.c` |
+| `iQuery` | TITLE `+0x1AB8` | 432 | clone (TITLE2 `iQuery`), shared `title2_query_2a58.c` |
+| `MenuFunction_038D4` | MENU `+0x38D4` | 228 | clone (MENU2 `+0x3814`), grouped with `MenuOptionFromIndex_3858` (352-byte `.text`) |
+| `InitFunction_082C4` | INIT `+0x82C4` | 436 | m2c draft, grouped with `NIGHTVISIONObjInit` (464-byte `.text`; both rows now `gcc-2.7.2-psx`) |
+| `ParachuteCAS` | MAIN `0x8004247C` | 96 | near-miss refinement (two separate `SysPostMessage` calls); name from SF2 MAP order before `PlayerClearNoFallFlag` |
+| `InitFunction_08CB8` | INIT `+0x8CB8` | 432 | near-miss refinement (statement order in the mode `0x72` branch); 432-byte `.text` |
+| `GLASSObjInit` | INIT `+0x7418` | 616 | near-miss refinement (one ternary for `+0x26`); name from SF2 MAP order. Standalone it emits 8 zero pad bytes, as `HELICOPTERObjInit`/`IMAGEObjInit` already do. Compiled with the three following helicopter sources, the whole `0x7418-0x7868` allocation (1,104 bytes) is exact |
+| `iMenuPopMenu` | MENU `+0x15D4` | 160 | near-miss refinement (decrement, then index the saved mode/item pair table); name from SF2 MAP order after `iMenuPushMenu` (same 160-byte extent) |
+| `iMenuPopMenu` | MENU2 `+0x15B4` | 160 | same body as MENU `+0x15D4`; MENU2 `iChangeBriefing` already links it at `0x80147F04` |
+`npcReserveGrenade` covers `0x8007EC74`, which some old receipts list as `npcFindGrenade`. That
+is the function's address in the October prototype. In retail it is `0x8007EB8C`, which is already credited.
+
+Sweep exacts that are not credited:
+- `jr ra; nop` stubs at TITLE `+0x4F20/+0x5590/+0x55E8` and TITLE2 `+0x7DAC/+0xA658`. Generic empty bodies have no unique identity.
+- `EdgeGobjUpdateAfterDisplay` (MAIN `0x800BFF20`, 780). It is symbol-exact, but it lies inside the retained edge region, and the edge780/full784 closure stands.
+- TITLE2 `+0x4DF0` `iTitleHighlightItem` (236). The lease needs the unsolved `+0x4EDC` (256) plus `wrap_item`.
+- TITLE2 `+0x7E3C` (228) and `+0xB018` (228). No 16-byte grouping exists within one manifest.
+- TITLE2 `+0x4AE4` / TITLE `+0x3EC0` (296). It is exact only when `c` is passed to `func_80152B8C`, but that callee and its subcallee never read `$a0`. That argument would be forced, so the function is held. The best honest form is a pure `$a0`/`$v1` swap, with 9 diffs.
 
 ## Edge-caller pointer width
 

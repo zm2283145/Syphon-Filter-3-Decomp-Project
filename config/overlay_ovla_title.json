@@ -837,6 +837,40 @@
       "source_provenance": "Authored for SF3 retail TITLE: removes the six text sprites and starts the level/mode selected by the title mode (17/19/20/21).",
       "name_source": "GUESS - descriptive name, no SF1/SF2 map counterpart confirmed",
       "report_unit": "TITLE_iTitleLeave_6050"
+    },
+    {
+      "name": "iQuery",
+      "scope": "title_overlay",
+      "address": "0x80152408",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 432,
+      "target_sha256": "f9eedcd73c588a066066ee0f63f368fcaaac57619255ab4b56d175c51c59e302",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x1AB8",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title2_query_2a58.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "mTitleMode": "0x8015741C",
+        "mNewMenu": "0x8015E580",
+        "mData": "0x8015E5F0",
+        "D_8015CC08": "0x80157358",
+        "D_8015CC18": "0x80157368",
+        "D_8015CC1C": "0x8015736C",
+        "mQueryType": "0x80157374",
+        "mQueryCallback": "0x80157378",
+        "D_80150E38": "0x80150B50",
+        "D_8015E72C": "0x8015E72C",
+        "iTitlePushMode": "0x80151AF4",
+        "iRemoveWindows": "0x80151968",
+        "InterfaceSetMode": "0x80062D10",
+        "TextAddWindow": "0x800A8700",
+        "TextSetWindowColor": "0x800A8B48",
+        "TextSetWindowJustification": "0x800A8A40"
+      },
+      "source_provenance": "Same source as the matched TITLE2 iQuery (0x2A58); found by normalized-shape clone search with TITLE symbols mapped from the aligned references.",
+      "name_source": "TITLE iCardDoRetry already links iQuery at 0x80152408; SF2 title overlay manifest name iQuery.",
+      "report_unit": "TITLE_iQuery_1AB8"
     }
   ]
 }

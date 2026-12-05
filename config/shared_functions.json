@@ -50812,6 +50812,80 @@
       "hand_written_evidence": "trapping add/addi/sub/neg x3 at 0x80021418,0x80021450,0x8002153C...; GTE ops: 10 [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic, bgez-zero branches or addi on sp; agents/_wip/main-a/asm/EVIDENCE.md]",
       "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name is a guess. Machine-converted from the retail disassembly (dis2s.py) with labels/names; per-instruction commentary pending.",
       "commentary_pending": true
+    },
+    {
+      "name": "NPCDoDamage",
+      "address": "0x800844B8",
+      "size": 696,
+      "source_path": "src/recovered/npc_do_damage.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8",
+        "--expand-div",
+        "--absolute-externs=gLevelGameObjCount"
+      ],
+      "linker_symbols": {
+        "msggameDamageSenderID": "0x801225C8",
+        "gLevelGameObjCount": "0x801222B4",
+        "npcPos": "0x80137C48",
+        "gPlayerInfo": "0x8012D79C",
+        "NPCSoundGobj": "0x8007B00C",
+        "NPCDamaged": "0x8007AB7C",
+        "NPCRecordPlayerSighting": "0x8007D2B0",
+        "NPCSetAwarenessLevel": "0x8007D418",
+        "CASRequestAction": "0x80043DC4",
+        "SysPlaySong": "0x8008FA58",
+        "SysPostMessage": "0x8002B608",
+        "rand": "0x800F6F60",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "4a5540cb794949e49c5240282a712ccd15397e9ff3c06649ff91e6cb6b9c0bcc",
+      "sf2_prototype_address": "0x80081EBC",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_npc_do_damage.c (origin/HEAD 8e2e050) by normalized-shape twin search; the player-info movement word moves from +0x20C to +0x224 in SF3. Name from the SF2 twin."
+    },
+    {
+      "name": "npcReserveGrenade",
+      "address": "0x8007EBEC",
+      "size": 352,
+      "source_path": "src/recovered/npc_reserve_grenade.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8"
+      ],
+      "linker_symbols": {
+        "npcFindGrenade": "0x8007EB8C",
+        "npcGrenadeThrowerID": "0x80122618",
+        "npcGrenadeThrowerID_far": "0x80122618",
+        "gNPCGrenadeGobj": "0x8012E2D0",
+        "gGobjArray_far": "0x80121C00",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "e2d6c7f10593def5ed6cb809bba015a8d958a22b3206bd22280b4a8a7aea4ade",
+      "sf2_prototype_address": "0x8007C640",
+      "source_project": "sf2",
+      "source_provenance": "Ported unchanged from SF2 src/recovered/sf2_npc_reserve_grenade.c (origin/HEAD 8e2e050) by normalized-shape twin search; follows the matched SF3 npcFindGrenade (0x8007EB8C). Name from the SF2 twin."
+    },
+    {
+      "name": "ParachuteCAS",
+      "address": "0x8004247C",
+      "size": 96,
+      "source_path": "src/recovered/parachute_cas.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gParachuteSystemGobjID"
+      ],
+      "linker_symbols": {
+        "SysPostMessage": "0x8002B608",
+        "gParachuteSystemGobjID": "0x8012243C",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "e1a08f6a5a35066662655db3e52b052b57e711875aff258287c9fa9cc410457b",
+      "source_project": "sf3_reconstruction",
+      "source_provenance": "Recovered for SF3 from an m2c draft (bulk sweep near-miss refinement). Name from the SF2 prototype SYPHON.MAP, where ParachuteCAS (96 bytes) directly precedes PlayerClearNoFallFlag as it does in SF3."
     }
   ]
 }
