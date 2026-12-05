@@ -1,5 +1,12 @@
 # Retail MOVIE overlay: first exact C and data partition
 
+> **Library code removed from authored-C credit.** A relocation-masked comparison
+> against the pinned PsyQ 4.4 LIB objects shows 24 credited MOVIE routines (1,412 bytes)
+> are Sony library code, not game C. Their rows and sources are removed; overlays have no
+> separate SDK view yet, so these bytes are currently unmatched. The routines below that
+> are marked SDK remain documented as history only. See
+> [COPILOT_HANDOFF.md](COPILOT_HANDOFF.md#movie-psyq-library-routines-removed-from-authored-c-credit).
+
 The USA retail disc contains `BIN/MOVIE.OVL` (23,024 bytes; SHA-256
 `6efbb6baaefadb8aec9553df10dc1f3189a79585c099f108ea3a5850cbd3161c`).
 Its identity for matching is the filename and file offset. A nominal RAM

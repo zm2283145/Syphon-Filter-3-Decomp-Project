@@ -12,6 +12,8 @@ every instruction byte. These are separate physical ByteMatch units:
 | `iMenuDeleteSlider` | `MENU2.OVL` + `0x1C54` | 144 | `356d1eb3b2492d8f8602d9a7166b0ebb9cf7a59758f1563f333b6a3b464ff75a` |
 | `MemCardStop` | `MOVIE.OVL` + `0x1960` | 64 | `37be561bfeb004a9bd4be3f2bf88ea9aaa9f0dbf83dc97093472c4dca081c53a` |
 
+`MemCardStop` is PsyQ `LIBMCRD` library code (relocation-masked equal to the 4.4
+object) and is no longer credited as C; its reference-shape notes below are history.
 The slider selection bodies differ from SF2 only at two internal J26 fields.
 These pin inferred link addresses `0x801484DC` and `0x8014847C` for MENU and
 MENU2. The deletion bodies are byte-identical across the two retail files;

@@ -242,25 +242,6 @@
       "name_source": "SF2 prototype SYPHON.MAP name iGetShownObjectives (40 bytes, follows the 72-byte iMenuVolumeMusicStop, the same pair as SF3 MENU +0x478/+0x4C0)"
     },
     {
-      "name": "DecDCTReset",
-      "scope": "movie_overlay",
-      "address": "0x80147D40",
-      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
-      "size": 52,
-      "target_sha256": "e8a8c153cd7d8b519db60b6be7a32a86dd41a8f2be7a04d15dc91a556214beeb",
-      "target_file": "BIN/MOVIE.OVL",
-      "target_file_offset": "0x13F0",
-      "target_file_sha256": "6efbb6baaefadb8aec9553df10dc1f3189a79585c099f108ea3a5850cbd3161c",
-      "source_path": "src/recovered/dec_dct_reset.c",
-      "compiler": "gcc-2.8.1-psx",
-      "linker_symbols": {
-        "ResetCallback": "0x800F7990",
-        "MovieCallee_014F0": "0x80147E40"
-      },
-      "source_provenance": "Authored for SF3 retail MOVIE by the bulk-sweep near-miss stage: the m2c draft was scored at +0x13EC, but that word is MovieClose's NOP alignment (see the MovieClose row); rebased to +0x13F0 the natural C is exact under gcc-2.8.1-psx (2.7.2 psx/cdk leave the jr delay slot unfilled, 3 diffs).",
-      "name_source": "SF2 prototype SYPHON.MAP DecDCTReset (0x34 bytes, directly before DecDCTBufSize; SF3 MOVIE +0x13F0/+0x1424 are the same pair); also the existing SF3 ovlb linker label for 0x80147D40"
-    },
-    {
       "name": "MovieWaitTillFinishDrawFrame",
       "scope": "movie_overlay",
       "address": "0x80147BEC",
@@ -2831,24 +2812,6 @@
       "compiler": "gcc-2.7.2-psx"
     },
     {
-      "name": "movieCardMakeDeviceName",
-      "scope": "movie_overlay",
-      "address": "0x801498CC",
-      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
-      "size": 92,
-      "target_sha256": "4f5f2258f51d2d5bb60295218330b0952fa999c4efa94c47ddac579151285a8f",
-      "target_file": "BIN/MOVIE.OVL",
-      "target_file_offset": "0x2F7C",
-      "target_file_sha256": "6efbb6baaefadb8aec9553df10dc1f3189a79585c099f108ea3a5850cbd3161c",
-      "source_path": "src/recovered/movie_movie_card_make_device_name.c",
-      "linker_symbols": {
-        "movieCardDeviceNameTemplate": "0x80146C54"
-      },
-      "sf2_name": "movieCardMakeDeviceName",
-      "sf2_source": "src/recovered/movie_overlay_ovlb4.c",
-      "sf2_manifest": "overlay_functions.json"
-    },
-    {
       "name": "iWeaponChangeAllowed",
       "scope": "menu_overlay",
       "address": "0x8014899C",
@@ -2866,22 +2829,6 @@
       "sf2_source": "src/recovered/overlay_menu_ovlb6.c",
       "sf2_manifest": "overlay_functions.json",
       "compiler": "gcc-2.7.2-psx"
-    },
-    {
-      "name": "movieCardResultCode",
-      "scope": "movie_overlay",
-      "address": "0x801497CC",
-      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
-      "size": 84,
-      "target_sha256": "bbeab4029be302ff3498189ad5188751ed3f5f7a8dc3e58030a9d76878a0119a",
-      "target_file": "BIN/MOVIE.OVL",
-      "target_file_offset": "0x2E7C",
-      "target_file_sha256": "6efbb6baaefadb8aec9553df10dc1f3189a79585c099f108ea3a5850cbd3161c",
-      "source_path": "src/recovered/movie_movie_card_result_code.c",
-      "linker_symbols": {},
-      "sf2_name": "movieCardResultCode",
-      "sf2_source": "src/recovered/movie_overlay_ovlb4.c",
-      "sf2_manifest": "overlay_functions.json"
     },
     {
       "name": "movieStartDCTDecompressAndDrawFrame",
@@ -4670,29 +4617,6 @@
       "compiler": "gcc-2.7.2-psx"
     },
     {
-      "name": "UserFuncExecute",
-      "scope": "movie_overlay",
-      "address": "0x80149A8C",
-      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
-      "size": 108,
-      "target_sha256": "6b83677b1c71430113ac076e6526814582e4c5d13638a44b4f2a88c9d7f5725c",
-      "target_file": "BIN/MOVIE.OVL",
-      "target_file_offset": "0x313C",
-      "target_file_sha256": "6efbb6baaefadb8aec9553df10dc1f3189a79585c099f108ea3a5850cbd3161c",
-      "source_path": "src/recovered/movie_user_func_execute.c",
-      "linker_symbols": {
-        "D_8014BFD0": "0x8014BFD0",
-        "D_8014C010": "0x8014C010",
-        "movieUserFuncStatus": "0x8014BF00"
-      },
-      "sf2_name": "sf_movie_user_func_step_8014528C",
-      "sf2_source": "src/recovered/movie_overlay_sweep.c",
-      "sf2_manifest": "overlay_functions.json",
-      "source_provenance": "Ported from SF2 src/recovered/movie_overlay_sweep.c (sf_movie_user_func_step_8014528C, SF2 666d24b) by normalized-shape twin search over re-split sweep pieces; the complete SF3 retail body compiles exactly with SF3 call and data addresses. SF2-address labels renamed to their SF3 owners/addresses.",
-      "name_source": "SF2 prototype SYPHON.MAP UserFuncExecute (108 bytes, between UserFuncOpen and UserFuncComplete; SF3 MOVIE = SF2 + 0x3E0 here, and SF3 UserFuncComplete follows)",
-      "compiler": "gcc-2.7.2-psx"
-    },
-    {
       "name": "sf_func_8014F5EC",
       "scope": "title2_overlay",
       "address": "0x8015488C",
@@ -4783,83 +4707,6 @@
       "source_provenance": "Authored for SF3 retail by the bulk-sweep re-split stage: the merged inventory range was cut at its jr ra boundaries and this piece's m2c draft, hand-cleaned to natural C, compiles exactly under gcc-2.7.2-psx.",
       "name_source": "Placeholder offset name; no SF1/SF2 name is attested for this INIT vector clear.",
       "compiler": "gcc-2.7.2-psx"
-    },
-    {
-      "name": "movieOutputBackend",
-      "scope": "movie_overlay",
-      "address": "0x80147FC0",
-      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
-      "size": 140,
-      "target_sha256": "7d6d09a7f0144b86853f1e450f61a785be3bba8cee79b422e5fda10d235892fd",
-      "target_file": "BIN/MOVIE.OVL",
-      "target_file_offset": "0x1670",
-      "target_file_sha256": "6efbb6baaefadb8aec9553df10dc1f3189a79585c099f108ea3a5850cbd3161c",
-      "source_path": "src/recovered/movie_output_backend.c",
-      "linker_symbols": {
-        "D_8014B04C": "0x8014B04C",
-        "D_8014B050": "0x8014B050",
-        "D_8014B054": "0x8014B054",
-        "D_8014B078": "0x8014B078",
-        "MovieCallee_01790": "0x801480E0"
-      },
-      "source_provenance": "Authored for SF3 retail by the bulk-sweep re-split stage: the merged inventory range was cut at its jr ra boundaries and this piece's m2c draft, hand-cleaned to natural C, compiles exactly under gcc-2.8.1-psx.",
-      "name_source": "Name the existing MOVIE rows (DecDCTout, DecDCToutCallback) link at 0x80147FC0",
-      "compiler": "gcc-2.8.1-psx"
-    },
-    {
-      "name": "InitCARD",
-      "scope": "movie_overlay",
-      "address": "0x80149928",
-      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
-      "size": 144,
-      "target_sha256": "f303f7737b40fe111d015687c72021d58e82973f40eb91222e34b66c117f6379",
-      "target_file": "BIN/MOVIE.OVL",
-      "target_file_offset": "0x2FD8",
-      "target_file_sha256": "6efbb6baaefadb8aec9553df10dc1f3189a79585c099f108ea3a5850cbd3161c",
-      "source_path": "src/recovered/movie_init_card.c",
-      "linker_symbols": {
-        "ChangeClearPAD": "0x80103CCC",
-        "VSync": "0x800F7660",
-        "EnterCriticalSection": "0x80103FEC",
-        "ReadInitPadFlag": "0x80109F38",
-        "ExitCriticalSection": "0x80103FCC",
-        "MovieCallee_04330": "0x8014AC80",
-        "MovieCallee_04340": "0x8014AC90",
-        "MovieCallee_0441C": "0x8014AD6C",
-        "MovieCallee_044B0": "0x8014AE00",
-        "MovieCallee_04520": "0x8014AE70"
-      },
-      "source_provenance": "Authored for SF3 retail by the bulk-sweep re-split stage: the merged inventory range was cut at its jr ra boundaries and this piece's m2c draft, hand-cleaned to natural C, compiles exactly under gcc-2.8.1-psx.",
-      "name_source": "SF2 prototype SYPHON.MAP InitCARD (144 bytes; SF3 MOVIE = SF2 + 0x3E0 here); also the existing SF3 MOVIE linker label for 0x80149928",
-      "compiler": "gcc-2.8.1-psx"
-    },
-    {
-      "name": "_card_stop",
-      "scope": "movie_overlay",
-      "address": "0x80149D8C",
-      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
-      "size": 180,
-      "target_sha256": "180db7147ea58de29dd81ba70bd45f6272430f6312f1943c746295aa9d0ea64a",
-      "target_file": "BIN/MOVIE.OVL",
-      "target_file_offset": "0x343C",
-      "target_file_sha256": "6efbb6baaefadb8aec9553df10dc1f3189a79585c099f108ea3a5850cbd3161c",
-      "source_path": "src/recovered/movie_card_stop.c",
-      "linker_symbols": {
-        "D_8014C020": "0x8014C020",
-        "D_8014C024": "0x8014C024",
-        "D_8014C028": "0x8014C028",
-        "D_8014C02C": "0x8014C02C",
-        "D_8014C030": "0x8014C030",
-        "D_8014C034": "0x8014C034",
-        "D_8014C038": "0x8014C038",
-        "D_8014C03C": "0x8014C03C",
-        "EnterCriticalSection": "0x80103FEC",
-        "CloseEvent": "0x801085D0",
-        "ExitCriticalSection": "0x80103FCC"
-      },
-      "source_provenance": "Authored for SF3 retail by the bulk-sweep re-split stage: the merged inventory range was cut at its jr ra boundaries and this piece's m2c draft, hand-cleaned to natural C, compiles exactly under gcc-2.8.1-psx.",
-      "name_source": "SF2 prototype SYPHON.MAP _card_stop (180 bytes to the next symbol; SF3 MOVIE = SF2 + 0x3E0 here); existing SF3 MOVIE rows link 0x80149D8C as movieCardStopCore",
-      "compiler": "gcc-2.8.1-psx"
     }
   ]
 }

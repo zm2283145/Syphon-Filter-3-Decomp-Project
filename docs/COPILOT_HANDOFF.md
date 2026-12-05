@@ -191,6 +191,7 @@ rebuilt and checked against the complete retail routine and its emitted `.text`:
 | `DecDCTReset` | MOVIE `+0x13F0` | 52 | sweep near miss rebased past `MovieClose`'s alignment word; natural C, exact only under `gcc-2.8.1-psx` (2.7.2 leaves the `jr` slot unfilled); SF2 MAP `DecDCTReset` directly before `DecDCTBufSize`, as here, and the existing ovl-b label |
 
 Not credited: the 616 bytes after `iAssociateFireWithObject` (INIT `+0x637C`) have no SF2 source yet.
+`DecDCTReset` was later identified as PsyQ `LIBPRESS` code and is no longer credited.
 MOVIE `+0x183C` (132 bytes) stays at 14 diffs under every C form and profile: its epilogue is not
 delay-slot scheduled, which points to a library or assembly origin.
 
@@ -233,6 +234,9 @@ This round adds 29 C placements / 8,588 code bytes (US ByteMatch 534,632 bytes, 
 | Re-split pieces, SF2 twins (`NPCDoAction` MAIN; INIT `iLevFileInitSounds`, `iLevFileSOLMSounds`, `SetupTextures`, `InitFunction_07F8C`, `InitFunction_08140`, `sf_func_80160F74`, `PICKUPObjInit`, `InitFunction_0A790`, `NPCInit`; MOVIE `UserFuncExecute`; TITLE `iRunSelection`, `iKillCursor`, `sf_func_8014F5EC`; TITLE2 `sf_func_8014F5EC`, `iChangeQuery`) | 16 | 5,932 |
 | Re-split pieces, hand-cleaned m2c (INIT `InitFunction_02FAC`, `InitFunction_0C478`; MOVIE `movieOutputBackend`, `InitCARD`, `_card_stop`, the last three exact only under `gcc-2.8.1-psx` like `DecDCTReset`) | 5 | 536 |
 
+The MOVIE `UserFuncExecute`, `movieOutputBackend`, `InitCARD` and `_card_stop` rows were later
+identified as PsyQ library code and removed (next section), leaving 25 game-C placements / 8,016 bytes.
+
 Notes:
 * INIT `+0x1D70` and `+0x1E74` are both shape twins of SF2 `iLevFileInitSounds`; SF2 places the
   260-byte `iLevFileSOLMSounds` (its own sound-list global) directly after it, and that source is
@@ -246,6 +250,35 @@ Notes:
 * Split near misses kept for later: MOVIE `+0x15E0` (1 diff), TITLE `iUpdateNewGame` (1),
   INIT `LevelLoadCallback` (2), MOVIE `StartCARD` (3), TITLE `AnimateMemCardScreen` (5),
   `AnimateLevel` (6).
+
+## MOVIE PsyQ library routines removed from authored-C credit
+
+A relocation-masked comparison of every credited overlay and MAIN row against the pinned
+PsyQ 4.4 LIB objects (`tools/psyq_lib.py`; `jal`, `lui`/low-16 fields masked) shows that 24
+credited `MOVIE.OVL` routines, 1,412 bytes, are Sony library code, not game C. This covers four
+routines from the previous round (`UserFuncExecute`, `movieOutputBackend`, `InitCARD`, `_card_stop`).
+Their rows, scope credits and sources are removed. Overlays have no SDK view yet, so these
+bytes are currently unmatched. SF2 made the same correction for its MOVIE `LIBPRESS` routines.
+
+| Library | Routines (MOVIE offset) | Bytes | Evidence |
+|---|---|---:|---|
+| `LIBPRESS` | `DecDCTReset` `0x13F0`, `DecDCTBufSize` `0x1424`, `DecDCTin` `0x1430`, `DecDCTout` `0x14AC`, `DecDCToutCallback` `0x14CC`, `movieOutputBackend` `0x1670` | 396 | equal to the named 4.4 functions; `0x1670` equals the unexported `.text` at `DecDCToutCallback+0x1A4`, in library order. SF3's LIBPRESS omits `DecDCTGetEnv`/`PutEnv`, so it is a different release |
+| `LIBMCRD` | `MemCardInit` `0x18C0`, `MemCardStop` `0x1960`, `movieCardResultCode` `0x2E7C`, `movieCardMakeDeviceName` `0x2F7C`, `UserFuncExecute` `0x313C`, `UserFuncComplete` `0x31A8`, eight `funcEvSp*` `0x31C0-0x3260`, `_card_stop` `0x343C`, `MemCardEventStatusPrimary`/`Secondary` `0x37A8`/`0x37E4` (`_chk_card_event`/`_x`) | 872 | equal to the named functions; the whole `USERFUNC` module is placed at `0x30B0`; the two `movieCard*` bodies equal unexported `LIBMCRD` `.text` |
+| libcard | `InitCARD` `0x2FD8` | 144 | SF2 MAP library name; it differs from the 4.4 `LIBCARD` object (108 bytes), so it is another release |
+
+Whole-module placements also put `LIBCARD` `CARD` (`_card_clear`) at `0x3830` and `PATCH` at
+`0x4384` (464 bytes). The near misses `StartCARD`, `UserFuncInit` and `_card_start` are library
+code too and are no longer candidates.
+
+Kept: `MovieResync` (`0xF58`, 32 bytes) is a generic wrapper shape that equals several unrelated
+library stubs (`_card_close`, `MemCardEnd`, `DecDCTout`). It sits among game `Movie*` routines,
+so that equality is not identity evidence. Short MAIN game routines with masked library shapes
+are kept for the same reason. MAIN library routines rebuilt from C (`SetDrawMove`, `CdIntToPos`, ...)
+follow the documented `docs/SDK.md` rule: they lie inside the `sdk_library` range and are
+categorized there.
+
+US ByteMatch is now 533,220 code bytes over 2,516 placements. Regional overlays are 378
+functions / 62,868 bytes (`SCES_036.97`: 381 / 63,716).
 
 ## Edge-caller pointer width
 

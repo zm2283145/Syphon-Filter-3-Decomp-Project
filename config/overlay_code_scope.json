@@ -167,14 +167,6 @@
       "source_manifest": "shared_functions.json"
     },
     {
-      "name": "DecDCTBufSize",
-      "file": "BIN/MOVIE.OVL",
-      "file_offset": "0x1424",
-      "size": 12,
-      "target_sha256": "6e858a1dcb7a2a22e0fb2bc4f8208f80ac219e47cce678ed91fbfb091f09a528",
-      "source_manifest": "overlay_functions.json"
-    },
-    {
       "name": "MovieSetStreamBufferNumSectors",
       "file": "BIN/MOVIE.OVL",
       "file_offset": "0xD00",
@@ -188,22 +180,6 @@
       "file_offset": "0xF58",
       "size": 32,
       "target_sha256": "5de5d461d8ddf97f9787cfb027925e0bfc401b85947f33e6d8dafe8e524a00ae",
-      "source_manifest": "overlay_functions.json"
-    },
-    {
-      "name": "DecDCTout",
-      "file": "BIN/MOVIE.OVL",
-      "file_offset": "0x14AC",
-      "size": 32,
-      "target_sha256": "8f896fe422c601584dd018f0cc382d10655635933d4a4592d775954481a9b524",
-      "source_manifest": "overlay_functions.json"
-    },
-    {
-      "name": "DecDCToutCallback",
-      "file": "BIN/MOVIE.OVL",
-      "file_offset": "0x14CC",
-      "size": 36,
-      "target_sha256": "de9897a1405f88661a5c7a83003e1adb5303eb9a83b55e92470a3781dec4a096",
       "source_manifest": "overlay_functions.json"
     },
     {
@@ -302,99 +278,11 @@
       "report_unit": "TITLE.OVL:iTitleMovieDone"
     },
     {
-      "name": "DecDCTin",
-      "file": "BIN/MOVIE.OVL",
-      "file_offset": "0x1430",
-      "size": 124,
-      "target_sha256": "fb4e784ae8ca88ff1a1fb4cdd864aef7cbc798b490bd7927836082f094921d7b",
-      "source_manifest": "overlay_functions.json"
-    },
-    {
       "name": "MovieRewind",
       "file": "BIN/MOVIE.OVL",
       "file_offset": "0xF78",
       "size": 152,
       "target_sha256": "4b7937c2247ffea01c471965888ed6701bf00bb3d54ef7b9679b6ddd6a98dc36",
-      "source_manifest": "overlay_functions.json"
-    },
-    {
-      "name": "funcEvSpIOE",
-      "file": "BIN/MOVIE.OVL",
-      "file_offset": "0x31C0",
-      "size": 20,
-      "target_sha256": "8c6335e5415b9f6f32dcb34a73b20b6a5ce49072881783469171d382f4f4f0ac",
-      "source_manifest": "overlay_functions.json"
-    },
-    {
-      "name": "funcEvSpError",
-      "file": "BIN/MOVIE.OVL",
-      "file_offset": "0x31D4",
-      "size": 20,
-      "target_sha256": "d4417e0ff32f5d17c4cef9262d2d7991fff55472fe9f6c534b29af70a6740e44",
-      "source_manifest": "overlay_functions.json"
-    },
-    {
-      "name": "funcEvSpTimeout",
-      "file": "BIN/MOVIE.OVL",
-      "file_offset": "0x31E8",
-      "size": 20,
-      "target_sha256": "b70935b826cf0f686acad28edd0272b65dd6d0e28829c8ff226abd7f8397663c",
-      "source_manifest": "overlay_functions.json"
-    },
-    {
-      "name": "funcEvSpNewcard",
-      "file": "BIN/MOVIE.OVL",
-      "file_offset": "0x31FC",
-      "size": 20,
-      "target_sha256": "9e4374d35d861c494f163a3b34124f81c9b16919209d48f29367ae81b8a98abb",
-      "source_manifest": "overlay_functions.json"
-    },
-    {
-      "name": "funcEvSpIOEx",
-      "file": "BIN/MOVIE.OVL",
-      "file_offset": "0x3210",
-      "size": 20,
-      "target_sha256": "b4073165821bdab1a243436d3a210083db65c8804f5ae0f77a2a35d5dae357f3",
-      "source_manifest": "overlay_functions.json"
-    },
-    {
-      "name": "funcEvSpErrorx",
-      "file": "BIN/MOVIE.OVL",
-      "file_offset": "0x3224",
-      "size": 20,
-      "target_sha256": "ab7fa513ad373d14864d1f322d409501c1e410fba90de6dfac3f482a440798c6",
-      "source_manifest": "overlay_functions.json"
-    },
-    {
-      "name": "funcEvSpTimeoutx",
-      "file": "BIN/MOVIE.OVL",
-      "file_offset": "0x3238",
-      "size": 20,
-      "target_sha256": "b4cda4021fc3871630263b4c10ae6ca86774a84543a7255e1280987ace8308c4",
-      "source_manifest": "overlay_functions.json"
-    },
-    {
-      "name": "funcEvSpNewcardx",
-      "file": "BIN/MOVIE.OVL",
-      "file_offset": "0x324C",
-      "size": 20,
-      "target_sha256": "1fa66dcfad9a87ed5d647fb8560a5b035a8a69feeaf88064195af50dca601a97",
-      "source_manifest": "overlay_functions.json"
-    },
-    {
-      "name": "UserFuncComplete",
-      "file": "BIN/MOVIE.OVL",
-      "file_offset": "0x31A8",
-      "size": 16,
-      "target_sha256": "2d3c245611edbabaa95f5bb187572f116f62cb79c6e0c097ce21117619e21bba",
-      "source_manifest": "overlay_functions.json"
-    },
-    {
-      "name": "MemCardInit",
-      "file": "BIN/MOVIE.OVL",
-      "file_offset": "0x18C0",
-      "size": 48,
-      "target_sha256": "69db4e32a7e89956983cf70cda541f40a9897a63554c19dacf932805d79526de",
       "source_manifest": "overlay_functions.json"
     },
     {
@@ -793,24 +681,6 @@
       "target_sha256": "62e13f6231b1322e91f50d96c284231b86563b51b86680aefafd262b28046884",
       "source_manifest": "overlay_retail_round13.json",
       "report_unit": "INIT.OVL:EFFECTS2ObjInit"
-    },
-    {
-      "name": "MemCardEventStatusPrimary",
-      "file": "BIN/MOVIE.OVL",
-      "file_offset": "0x37A8",
-      "size": 60,
-      "target_sha256": "4baca9986084ef2cbfd63cde0d56f9bd1410879f5d6e4d0803b31da08d0f896c",
-      "source_manifest": "overlay_functions.json",
-      "report_unit": "MOVIE_MemCardEventStatusPrimary_37A8"
-    },
-    {
-      "name": "MemCardEventStatusSecondary",
-      "file": "BIN/MOVIE.OVL",
-      "file_offset": "0x37E4",
-      "size": 60,
-      "target_sha256": "efd19e7f081fab83e29372ffc0ce5181982d3b38285fd542f0c2ff9e1083ec25",
-      "source_manifest": "overlay_functions.json",
-      "report_unit": "MOVIE_MemCardEventStatusSecondary_37E4"
     },
     {
       "name": "MovieSetDoubleDecodeBuffers",
@@ -1279,15 +1149,6 @@
       "target_sha256": "738c6ae1907d5cedcba4e61f6d39b7cb98b9ef9130bc1a539b00ec1658dc3bc4",
       "source_manifest": "overlay_retail_round19.json",
       "report_unit": "INIT.OVL:iPathSetupEX"
-    },
-    {
-      "name": "MemCardStop",
-      "file": "BIN/MOVIE.OVL",
-      "file_offset": "0x1960",
-      "size": 64,
-      "target_sha256": "37be561bfeb004a9bd4be3f2bf88ea9aaa9f0dbf83dc97093472c4dca081c53a",
-      "source_manifest": "overlay_functions.json",
-      "report_unit": "MOVIE_MemCardStop_1960"
     },
     {
       "name": "iMenuSelectSlider",
@@ -3175,27 +3036,11 @@
       "report_unit": "MENU2_Menu2MapSection_0DF0_0DF0"
     },
     {
-      "name": "movieCardMakeDeviceName",
-      "file": "BIN/MOVIE.OVL",
-      "file_offset": "0x2F7C",
-      "size": 92,
-      "target_sha256": "4f5f2258f51d2d5bb60295218330b0952fa999c4efa94c47ddac579151285a8f",
-      "source_manifest": "overlay_ovlb.json"
-    },
-    {
       "name": "iWeaponChangeAllowed",
       "file": "BIN/MENU.OVL",
       "file_offset": "0x204C",
       "size": 284,
       "target_sha256": "66d2a7a16f821031c414618c5bd98dd4779f2eb0a2d1855729a5310f4fd82115",
-      "source_manifest": "overlay_ovlb.json"
-    },
-    {
-      "name": "movieCardResultCode",
-      "file": "BIN/MOVIE.OVL",
-      "file_offset": "0x2E7C",
-      "size": 84,
-      "target_sha256": "bbeab4029be302ff3498189ad5188751ed3f5f7a8dc3e58030a9d76878a0119a",
       "source_manifest": "overlay_ovlb.json"
     },
     {
@@ -3642,14 +3487,6 @@
       "report_unit": "MENU2_iGetShownObjectives_0478"
     },
     {
-      "name": "DecDCTReset",
-      "file": "BIN/MOVIE.OVL",
-      "file_offset": "0x13F0",
-      "size": 52,
-      "target_sha256": "e8a8c153cd7d8b519db60b6be7a32a86dd41a8f2be7a04d15dc91a556214beeb",
-      "source_manifest": "overlay_ovlb.json"
-    },
-    {
       "name": "MovieWaitTillFinishDrawFrame",
       "file": "BIN/MOVIE.OVL",
       "file_offset": "0x129C",
@@ -3794,14 +3631,6 @@
       "source_manifest": "overlay_ovlb.json"
     },
     {
-      "name": "UserFuncExecute",
-      "file": "BIN/MOVIE.OVL",
-      "file_offset": "0x313C",
-      "size": 108,
-      "target_sha256": "6b83677b1c71430113ac076e6526814582e4c5d13638a44b4f2a88c9d7f5725c",
-      "source_manifest": "overlay_ovlb.json"
-    },
-    {
       "name": "iRunSelection",
       "file": "BIN/TITLE.OVL",
       "file_offset": "0xA60",
@@ -3858,30 +3687,6 @@
       "file_offset": "0xC478",
       "size": 64,
       "target_sha256": "cb7911b403398ef15b3c46743d2749d0495e59e2e62b406f4a9b3ac093a37606",
-      "source_manifest": "overlay_ovlb.json"
-    },
-    {
-      "name": "movieOutputBackend",
-      "file": "BIN/MOVIE.OVL",
-      "file_offset": "0x1670",
-      "size": 140,
-      "target_sha256": "7d6d09a7f0144b86853f1e450f61a785be3bba8cee79b422e5fda10d235892fd",
-      "source_manifest": "overlay_ovlb.json"
-    },
-    {
-      "name": "InitCARD",
-      "file": "BIN/MOVIE.OVL",
-      "file_offset": "0x2FD8",
-      "size": 144,
-      "target_sha256": "f303f7737b40fe111d015687c72021d58e82973f40eb91222e34b66c117f6379",
-      "source_manifest": "overlay_ovlb.json"
-    },
-    {
-      "name": "_card_stop",
-      "file": "BIN/MOVIE.OVL",
-      "file_offset": "0x343C",
-      "size": 180,
-      "target_sha256": "180db7147ea58de29dd81ba70bd45f6272430f6312f1943c746295aa9d0ea64a",
       "source_manifest": "overlay_ovlb.json"
     }
   ]

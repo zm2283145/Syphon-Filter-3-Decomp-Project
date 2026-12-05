@@ -56,7 +56,9 @@ manifest. `MovieSetStreamBufferNumSectors` adds 16 bytes at `0xD00`, and
 `MovieResync` adds 32 bytes at `0xF58`; `DecDCTout` and
 `DecDCToutCallback` add 68 bytes at `0x14AC` and `0x14CC`;
 `MovieClose` adds 92 bytes at `0x1390`. All credited functions are inside
-the file-offset code scopes above.
+the file-offset code scopes above. `DecDCTBufSize`, `DecDCTout` and
+`DecDCToutCallback` were later identified as PsyQ `LIBPRESS` code and are no
+longer credited (see `COPILOT_HANDOFF.md`).
 
 Two contiguous `INIT.OVL` functions, `iLevelDatGetShort` at `0xBDC` and
 `iLevelDatGetLong` at `0xC18`, now add 120 exact C bytes. The December 1999
