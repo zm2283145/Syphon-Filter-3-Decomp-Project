@@ -52298,6 +52298,85 @@
       "source_project": "sf3_reconstruction",
       "source_provenance": "Own SF3 C reconstruction following the SF1 decomp's _LOSPoint2Point (src/recovered/counterpart_matches.c, SF1 0x8003A3C8) with SF3's sector choice, halving and reduced window pass. Name from the SF2 prototype SYPHON.MAP (disc4): _LOSPoint2Point at 0x80054B90, unique best opcode-shape twin (ratio 0.942). Whole function rebuilds byte-exact against SF3 retail.",
       "target_sha256": "dbbd791c18797ae36c9fba24df6a8afaecff4b8f26ec4e2c3123288039247d4d"
+    },
+    {
+      "address": "0x800830B4",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "NPCAbortGenerator": "0x80083018",
+        "NPCGenerate": "0x80082CF0",
+        "NPCPopAddID": "0x801225E4",
+        "NPCPopRemoveID": "0x801225A8",
+        "_gp": "0x80121938",
+        "direction": "0x801225F4",
+        "gExeTick": "0x80122354",
+        "gGobjArray": "0x80121C00",
+        "gLevData": "0x80122430",
+        "gPlayerCameraF8": "0x8012D894",
+        "gTerrSector": "0x801223D0",
+        "gTerrSectorCount": "0x801223B0",
+        "generatedID": "0x801225F8",
+        "generatedIDTick": "0x801225E8",
+        "generatorActivationList": "0x801222DC",
+        "generatorInfo": "0x80122308"
+      },
+      "name": "NPCCheckGenerators",
+      "sf2_prototype_address": "0x8007CE6C",
+      "size": 792,
+      "source_path": "src/recovered/npc_check_generators.c",
+      "source_project": "sf3_reconstruction",
+      "source_provenance": "Own SF3 C reconstruction following the SF1 decomp's NPCCheckGenerators (src/recovered/counterpart_matches.c, SF1 0x8005F834) with SF3's abort/pending checks, 64-byte sectors and simplified generator test. Name from the SF2 prototype SYPHON.MAP (disc4): NPCCheckGenerators at 0x8007CE6C, opcode-shape ratio 1.000 with the prototype body (unique best). Whole function rebuilds byte-exact against SF3 retail.",
+      "target_sha256": "33dcb59817c95769870692dba943d7045645ba8539973173ca4cdfe0e4bffd2f"
+    },
+    {
+      "address": "0x8007061C",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "D_80136974": "0x80136974",
+        "EGSDisplayPointSourceOn": "0x800179E0",
+        "EGSDisplayPointSourceParams": "0x800179D4",
+        "EGSFrameSetPosition": "0x800258D4",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027D88",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "ParticleInitDirection": "0x8006FAA0",
+        "ParticleInitEmitterPoint": "0x8006F6BC",
+        "ParticleInitLifeColor": "0x8006F95C",
+        "ParticleStart": "0x8006FB44",
+        "SfTaserDirection": "0x80133270",
+        "SfTaserGroup": "0x801224E4",
+        "SfTaserLength": "0x801224EC",
+        "SfTaserLengthStart": "0x801224EE",
+        "SfTaserPlayerAnim": "0x801224F3",
+        "SfTaserSegments": "0x801224F0",
+        "SfTaserTip": "0x80133250",
+        "SfTaserTipStart": "0x80133260",
+        "WeaponGetTip": "0x80065980",
+        "_gp": "0x80121938",
+        "gGobjArray": "0x80121C00",
+        "gTaserGobjID": "0x8012246C",
+        "mPointSrcLights": "0x80136970",
+        "particleInitFlag": "0x80122528",
+        "particleTaserState": "0x80122514",
+        "taserScopeMode": "0x801224F4",
+        "taserShooterGobj": "0x801224E8",
+        "taserTargetBone": "0x801224F2",
+        "taserTargetOffset": "0x80133280"
+      },
+      "name": "ParticleTaser",
+      "sf2_prototype_address": "0x8006B1C0",
+      "size": 796,
+      "source_path": "src/recovered/particle_taser.c",
+      "source_project": "sf3_reconstruction",
+      "source_provenance": "Own SF3 C reconstruction following the SF1 decomp's ParticleTaser (src/recovered/counterpart_matches.c, SF1 0x8004D278) with SF3's parameters, target offset, particle start and light handling. Name from the SF2 prototype SYPHON.MAP (disc4): ParticleTaser at 0x8006B1C0, unique best opcode-shape twin (ratio 0.894). Whole function rebuilds byte-exact against SF3 retail.",
+      "target_sha256": "9b1b954c292608ab029896321e03b42fcbed5ecaa1b92d08b729a08e5ecb2d98"
     }
   ]
 }
