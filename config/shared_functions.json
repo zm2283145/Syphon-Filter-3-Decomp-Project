@@ -53553,6 +53553,100 @@
         "bytes": 12
       },
       "target_sha256": "acbe2b8ae84d851b70f449df7f54db6f9f30e3bde69954c32c40e3d4eca12dac"
+    },
+    {
+      "name": "iMovementCharacterRelative",
+      "source_path": "src/recovered/i_movement_character_relative.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8006D548",
+      "size": 828,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "CASRequestAction": "0x80043DC4",
+        "FriendlyGobjEdgeProcess": "0x800C0C88",
+        "_gp": "0x80121938",
+        "gGobjArray": "0x80121C00",
+        "gPlayerInfo": "0x8012D79C",
+        "sf_gPlayer2Info": "0x8012DD30"
+      },
+      "source_provenance": "SF2 claude/sf2-match-main d406acf twin (opcode shape identical), ported to SF3 (claude match-main round 9). Whole function rebuilds byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "3937c2859d3bfa3cba599e181399226ecebd7088a1649ce00962a147e354a7f0"
+    },
+    {
+      "name": "iTargetGobjGetRandomNearbyPoint",
+      "source_path": "src/recovered/i_target_gobj_get_random_nearby_point.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8004FE38",
+      "size": 932,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "EGSMathFIXMul": "0x80010654",
+        "_gp": "0x80121938",
+        "rand": "0x800F6F60"
+      },
+      "source_provenance": "SF2 claude/sf2-match-main d406acf twin (opcode shape identical), ported to SF3 (claude match-main round 9). Whole function rebuilds byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "0b2d3423f5e668ba9e96a7de2d0e90b4c63c015027d041dc7602b96d9b5e577a"
+    },
+    {
+      "name": "iJoystickHandleLongJump",
+      "source_path": "src/recovered/i_joystick_handle_long_jump.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800564AC",
+      "size": 936,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "CASRequestAction": "0x80043DC4",
+        "EGSMathFIXMul": "0x80010654",
+        "EdgeGobjGetUpdatedGrabEdge": "0x800C1048",
+        "FriendlyGobjEdgeProcess": "0x800C0C88",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "JoystickGobjIsStrafeKeyPressedAndInPureStrafe": "0x8005182C",
+        "_gp": "0x80121938",
+        "particleTaserState": "0x80122514",
+        "sf3_pause_object_mode": "0x80066E58"
+      },
+      "source_provenance": "SF2 claude/sf2-match-main d406acf twin (opcode shape identical), ported to SF3 (claude match-main round 9). Whole function rebuilds byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "f3d75d792c492c8e36161588bc799459cb0946c59d9292e387ad313a94757aee"
+    },
+    {
+      "name": "MovementLongJumpCASAnimCB",
+      "source_path": "src/recovered/movement_long_jump_cas_anim_cb.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8006E6E4",
+      "size": 884,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "D_8010D4BC": "0x8010D4BC",
+        "D_8010D4CC": "0x8010D4CC",
+        "EGSMathFIXMul": "0x80010654",
+        "MovementBasicInfoReset": "0x80068874",
+        "_gp": "0x80121938",
+        "gGobjArray": "0x80121C00",
+        "gPlayerInfo": "0x8012D79C",
+        "iMovementGobjGetIntendedXZMoveDir": "0x8006821C",
+        "sf_func_80041190": "0x80041190",
+        "sf_gPlayer2Info": "0x8012DD30"
+      },
+      "source_provenance": "SF2 claude/sf2-match-main d406acf twin (opcode shape identical), ported to SF3 (claude match-main round 9). Whole function rebuilds byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "16b859f0a57a8f54a61534420e6cfc93eded8b33ff222e90f5aa3c6da748a82b"
     }
   ]
 }
