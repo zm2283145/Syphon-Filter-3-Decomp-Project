@@ -334,6 +334,124 @@ US ByteMatch is now 543,680 code bytes over 2,538 placements; shared MAIN C is 1
 401,024 bytes. Regional MAIN grew by the 7 MAIN functions in every version (`SCES_036.97`: 1,642 /
 341,932); regional overlays 385 functions / 65,028 bytes (`SCES_036.97`: 388 / 65,876).
 
+## Claude round 2 (match-main `ea13045`..`9fbf7bd`, match-ovl `d9ebf24`..`b9f5bb9`)
+
+95 exact placements, 59,464 bytes: 35 MAIN routines (24,232 bytes; 33 C and 2 hand-written
+assembly) and 60 overlay C placements (35,232 bytes). Every body was checked for PsyQ 4.4
+containment (none). `DecDCTvlcBuild3`/`DecDCTvlc3` are credited as game assembly: no 4.4
+full-body or 32-byte-window hit, LIBPRESS 4.4 has no `3` routines, and both SF2's map and SF3
+place them inside game code far below the library block (evidence on the rows). Several sources
+were regrouped by match-ovl so the whole emitted `.text` equals the retail allocation (for
+example `iSetSelection` moved into `title_function_00944.c`; MENU `iMenuStart` into
+`menu_i_menu_text_finally_here.c`). "pad N" marks rows accepted under the new
+unowned-alignment-pad rule (see [BYTEMATCH.md](BYTEMATCH.md)); credit is the routine's own size.
+
+The same round introduces that rule: `tools/verify_alignment_pad.py` and a `match_shared.py`
+check, and flags 1,540 sources that were already credited with such a pad (no credit change).
+
+| SF3 site | Name | Bytes | Kind / pad |
+|---|---|---:|---|
+| MAIN `0x8002203C` | `ReadController` | 2,204 | C; pad 4 |
+| MAIN `0x80085CDC` | `NPCLosUpdateOtherStuff` | 1,708 | C; pad 4 |
+| MAIN `0x800C4A08` | `DecDCTvlc3` | 1,288 | hand-written asm |
+| MAIN `0x800668F0` | `WeaponSubRound` | 1,200 | C |
+| MAIN `0x800424EC` | `GameCamDeathViewCASAnimCB` | 1,144 | C; pad 8 |
+| MAIN `0x80034638` | `iGameCameraUpdateTargetCircleAngle` | 1,096 | C; pad 8 |
+| MAIN `0x80058608` | `_LOSPoint2Point` | 992 | C |
+| MAIN `0x80033700` | `GameCameraUpdateLeadAndWatchOffsets` | 988 | C; pad 4 |
+| MAIN `0x8003C7C0` | `PlayerFootCB` | 892 | C; pad 4 |
+| MAIN `0x8008355C` | `NPCTryToDeactivate` | 796 | C; pad 4 |
+| MAIN `0x8007061C` | `ParticleTaser` | 796 | C; pad 4 |
+| MAIN `0x80072048` | `ParticleHitFlakJacket` | 792 | C; pad 8 |
+| MAIN `0x800830B4` | `NPCCheckGenerators` | 792 | C; pad 8 |
+| MAIN `0x80033ADC` | `iGameCameraUpdateTargetOffsetAngle` | 748 | C; pad 4 |
+| MAIN `0x8002AEAC` | `SysInit` | 652 | C; pad 4 |
+| MAIN `0x8002BE6C` | `SysLoadOverlay` | 616 | C; pad 8 |
+| MAIN `0x8003C590` | `PlayerLandCASAnimCB` | 560 | C |
+| MAIN `0x8001778C` | `EGSDisplaySetAlternateViewpoint` | 556 | C; pad 4 |
+| MAIN `0x8002D608` | `GameSysMoveOther` | 544 | C |
+| MAIN `0x800B0BE0` | `SaveMemoryCardLoaded` | 516 | C; pad 12 |
+| MAIN `0x80031CC0` | `iGameCameraVector_CameraRelativeToWorldRelative` | 508 | C; pad 4 |
+| MAIN `0x80069398` | `iMovementGobjUpdateExtendedBodyInfo` | 488 | C; pad 8 |
+| MAIN `0x80074394` | `ParticleSparkShower` | 476 | C; pad 4 |
+| MAIN `0x80052ABC` | `iJoystickUpdateStrafeState` | 476 | C; pad 4 |
+| MAIN `0x8002BA50` | `SysLoadData` | 464 | C |
+| MAIN `0x800AA10C` | `iTextStringRect` | 424 | C; pad 8 |
+| MAIN `0x8004AAF0` | `sf_func_8004AAF0` | 408 | C; pad 8 |
+| MAIN `0x800228D8` | `EGSDeviceControllerPoll` | 392 | C; pad 8 |
+| MAIN `0x80038BD4` | `iGameCameraScriptedCamGetPathFromGobj` | 372 | C; pad 12 |
+| MAIN `0x80022BCC` | `EGSDeviceControllerVibrate` | 348 | C; pad 4 |
+| MAIN `0x8005A33C` | `iInterfaceThreatAdd` | 312 | C; pad 8 |
+| MAIN `0x800529A0` | `iJoystickModifyVirtualStickTurn` | 284 | C; pad 4 |
+| MAIN `0x8003570C` | `iGameCameraUpdateShake` | 200 | C; pad 8 |
+| MAIN `0x8005DEF8` | `iInterfaceCountdownPlace` | 124 | C; pad 4 |
+| MAIN `0x800C49BC` | `DecDCTvlcBuild3` | 76 | hand-written asm |
+| INIT `+0x146C` | `iLevFileParameters` | 380 | C |
+| INIT `+0x15E8` | `iLevFileUseStrings` | 324 | C |
+| INIT `+0x172C` | `iLevFileLockStrings` | 260 | C; pad 12 |
+| INIT `+0x1830` | `iLevFileObjectStrings` | 260 | C; pad 12 |
+| INIT `+0x1934` | `iLevFileNpcStrings` | 288 | C |
+| INIT `+0x1A54` | `iLevFileUseObjectSounds` | 308 | C |
+| INIT `+0x1B88` | `iLevFileAmbientObjectSounds` | 284 | C |
+| INIT `+0x1F78` | `iLevFileEOLMSounds` | 220 | C |
+| INIT `+0x3FCC` | `LevelLoadCallback` | 356 | C |
+| INIT `+0x4130` | `iProgressSetValue` | 104 | C |
+| INIT `+0xCF7C` | `InterfaceCreate` | 2,000 | C |
+| INIT `+0xEF14` | `CameraInit` | 288 | C |
+| INIT `+0xFFC4` | `SysInitMenuSoundBank` | 296 | C; pad 8 |
+| MENU `+0x178C` | `iMenuQueryDirect` | 260 | C; pad 12 |
+| MENU `+0x1D44` | `iExecuteMain` | 228 | C; pad 12 |
+| MENU `+0x1F78` | `iExecuteOption` | 212 | C |
+| MENU `+0x26B8` | `iChangeMain` | 684 | C; pad 4 |
+| MENU `+0x32A4` | `iChangeWeapon` | 456 | C; pad 8 |
+| MENU `+0x3678` | `iLeaveCentering` | 288 | C |
+| MENU `+0x4050` | `iMenuSetController` | 692 | C; pad 12 |
+| MENU `+0x5264` | `iWeaponLoader` | 492 | C |
+| MENU `+0x5450` | `iSetupWeapon` | 636 | C |
+| MENU `+0x5EDC` | `iSetupObjectives` | 744 | C |
+| MENU `+0x61C4` | `iSetupParameters` | 508 | C |
+| MENU `+0x644C` | `iSetupCentering` | 460 | C |
+| MENU `+0x68AC` | `iInitializeController` | 388 | C; pad 12 |
+| MENU `+0x6DA0` | `MenuFunction_06DA0` | 92 | C |
+| MENU `+0x6DFC` | `iMenuMoveCursor` | 772 | C |
+| MENU `+0x712C` | `iMenuJoystickHandle` | 2,920 | C |
+| MENU `+0x829C` | `iMenuStop` | 1,092 | C; pad 12 |
+| MENU `+0x8778` | `iMenuGenericStart` | 1,108 | C; pad 12 |
+| MENU `+0x8BCC` | `MenuExecute` | 400 | C |
+| MENU2 `+0xE7C` | `iDrawInstructions` | 444 | C; pad 4 |
+| MENU2 `+0x172C` | `iMenuQueryDirect` | 260 | C; pad 12 |
+| MENU2 `+0x2620` | `iChangeMain` | 684 | C; pad 4 |
+| MENU2 `+0x320C` | `iChangeWeapon` | 456 | C; pad 8 |
+| MENU2 `+0x35E0` | `iLeaveCentering` | 288 | C |
+| MENU2 `+0x3F90` | `iMenuSetController` | 692 | C; pad 12 |
+| MENU2 `+0x4EC8` | `iWeaponLoader` | 484 | C |
+| MENU2 `+0x50AC` | `iSetupWeapon` | 628 | C |
+| MENU2 `+0x5B2C` | `iSetupObjectives` | 744 | C |
+| MENU2 `+0x5E14` | `iSetupParameters` | 508 | C |
+| MENU2 `+0x609C` | `iSetupCentering` | 460 | C |
+| MENU2 `+0x649C` | `iInitializeController` | 388 | C; pad 12 |
+| MENU2 `+0x69EC` | `iMenuMoveCursor` | 772 | C |
+| MENU2 `+0x6D1C` | `iMenuJoystickHandle` | 2,780 | C |
+| MENU2 `+0x77F8` | `iMenuTextFinallyHere` | 396 | C |
+| MENU2 `+0x7984` | `iMenuAllocate` | 944 | C |
+| MENU2 `+0x7DFC` | `iMenuStop` | 1,092 | C; pad 12 |
+| MENU2 `+0x82D8` | `iMenuGenericStart` | 1,108 | C |
+| TITLE `+0x560` | `AnimateMemCardScreen` | 488 | C |
+| TITLE `+0x748` | `AnimateLevel` | 508 | C |
+| TITLE `+0xD10` | `TitleFunction_00D10` | 776 | C; pad 8 |
+| TITLE `+0x4BFC` | `iInitializeTitle` | 300 | C |
+| TITLE `+0x5350` | `iUpdateNewGame` | 412 | C; pad 4 |
+| TITLE `+0x61D4` | `TitleFunction_061D4` | 596 | C; pad 12 |
+| TITLE2 `+0x1410` | `AnimateLevel` | 508 | C; pad 4 |
+| TITLE2 `+0x9358` | `Title2Function_09358` | 320 | C |
+| TITLE2 `+0xB018` | `iSetupMpOptions` | 228 | C; pad 12 |
+| TITLE2 `+0xB6E4` | `Title2Function_0B6E4` | 168 | C; pad 8 |
+
+US ByteMatch is now 603,144 code bytes over 2,633 placements (MAIN code 491,340, of which
+37,368 hand-written assembly; overlay code 111,804). `config/shared_functions.json` holds
+1,873 rows / 425,256 bytes (C and assembly).
+Regional MAIN: `SCES_036.97` 1,673 functions / 363,800 bytes, the other versions 1,639-1,640; regional overlays `SCES_036.97` 376 / 64,020, others 368 / 61,384.
+
 ## Edge-caller pointer width
 
 The [existing caller](../src/recovered/i_friendly_gobj_handle_edges.c) now strips

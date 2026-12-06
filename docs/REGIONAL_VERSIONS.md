@@ -131,11 +131,11 @@ Generated from `regional/functions/*.json`. Counts are per version and overlap h
 
 | Version | Verified functions | Verified bytes | of main code | Region-specific C | US routines changed in region |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `SCES_036.97_MAIN` | 1,642 | 341,932 | 1,029,680 | 2 | 7 |
-| `SCES_036.98_MAIN` | 1,611 | 331,384 | 1,029,116 | 4 | 36 |
-| `SCES_036.99_MAIN` | 1,610 | 330,788 | 1,028,704 | 4 | 36 |
-| `SCES_037.00_MAIN` | 1,611 | 331,384 | 1,029,116 | 4 | 36 |
-| `SCES_037.01_MAIN` | 1,612 | 331,588 | 1,029,116 | 4 | 35 |
+| `SCES_036.97_MAIN` | 1,673 | 363,800 | 1,029,680 | 2 | 7 |
+| `SCES_036.98_MAIN` | 1,639 | 352,392 | 1,029,116 | 4 | 36 |
+| `SCES_036.99_MAIN` | 1,638 | 351,796 | 1,028,704 | 4 | 36 |
+| `SCES_037.00_MAIN` | 1,639 | 352,392 | 1,029,116 | 4 | 36 |
+| `SCES_037.01_MAIN` | 1,640 | 352,596 | 1,029,116 | 4 | 35 |
 
 In PAL-E the changed US routines are `EGSDeviceGraphicsInit`, `EGSDisplayAddMovie`,
 `EGSDisplayDeleteMovie`, `EGSDisplaySortScreenOverlay`, `InterfaceSetClientRegion`, `SysStopMovie`
@@ -160,11 +160,11 @@ routine of the same name is verified, the region-specific C replaces it for that
 
 | Version | Verified overlay functions | Verified overlay bytes | of overlay code | US overlay groups not reproduced |
 | --- | ---: | ---: | ---: | --- |
-| `SCES_036.97_MAIN` | 388 | 65,876 | 226,456 | MENU.OVL 11, MENU2.OVL 11 |
-| `SCES_036.98_MAIN` | 385 | 65,028 | 226,456 | MENU.OVL 11, MENU2.OVL 11, TITLE2.OVL 1 |
-| `SCES_036.99_MAIN` | 385 | 65,028 | 226,456 | MENU.OVL 11, MENU2.OVL 11, TITLE2.OVL 1 |
-| `SCES_037.00_MAIN` | 385 | 65,028 | 226,456 | MENU.OVL 11, MENU2.OVL 11, TITLE2.OVL 1 |
-| `SCES_037.01_MAIN` | 385 | 65,028 | 226,456 | MENU.OVL 11, MENU2.OVL 11, TITLE2.OVL 1 |
+| `SCES_036.97_MAIN` | 376 | 64,020 | 226,456 | MENU.OVL 11, MENU2.OVL 11 |
+| `SCES_036.98_MAIN` | 368 | 61,384 | 226,456 | MENU.OVL 11, MENU2.OVL 11, TITLE2.OVL 1 |
+| `SCES_036.99_MAIN` | 368 | 61,384 | 226,456 | MENU.OVL 11, MENU2.OVL 11, TITLE2.OVL 1 |
+| `SCES_037.00_MAIN` | 368 | 61,384 | 226,456 | MENU.OVL 11, MENU2.OVL 11, TITLE2.OVL 1 |
+| `SCES_037.01_MAIN` | 368 | 61,384 | 226,456 | MENU.OVL 11, MENU2.OVL 11, TITLE2.OVL 1 |
 
 The TITLE2 `iModifyMP` group (a `.rodata` jump table) is recorded as `non_text_relocations`.
 MENU 0x478 appears in two US manifests: as `MenuFunction_00458` (`overlay_menu_pending`, credited)

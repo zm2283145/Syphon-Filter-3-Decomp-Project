@@ -90,7 +90,10 @@
         "movieRewindComplete": "0x80147CE0"
       },
       "source_provenance": "SF2 Dec 1999 SYPHON.MAP names MovieRewind after 32-byte MovieResync. SF3 retail full bounded 152B independently decoded, including internal J26s to common epilogue that corroborate inferred MOVIE base 0x80146950. All data and call addresses independently decoded; authored names/types are minimum C views. Natural C with positive-result first return compiles exact under existing pinned PSX profile; prior CDK and alternate CFG C had reversed branch layout but no credit.",
-      "compiler": "gcc-2.7.2-psx"
+      "compiler": "gcc-2.7.2-psx",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     },
     {
       "name": "MovieSetDoubleDecodeBuffers",
@@ -108,7 +111,10 @@
       },
       "compiler": "gcc-2.7.2-psx",
       "source_provenance": "Independent complete 36-byte SF3 retail MOVIE body unique at +0xCDC. Native masks requested to 8 bits, selects one or two decode buffers, stores to decoded 0x8014AEEC, returns 1. Natural C shared with SF2 working decomp compiles exact under pinned PSX profile; CDK reordered the first instructions and is not credited. Name follows SF2 and is provisional for SF3.",
-      "report_unit": "MOVIE_MovieSetDoubleDecodeBuffers_0CDC"
+      "report_unit": "MOVIE_MovieSetDoubleDecodeBuffers_0CDC",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     },
     {
       "name": "MoviePause",
@@ -131,7 +137,10 @@
       },
       "compiler": "gcc-2.7.2-psx",
       "source_provenance": "Complete unique SF3 retail MOVIE 116-byte body at +0x131C independently compared to SF2 working natural C. Decoded flag/data and three call addresses pinned. Internal J26 at +0x14 targets file +0x1380, corroborating inferred runtime base 0x80146950 and function link address 0x80147C6C; loader base remains untraced. Pinned PSX C must reproduce complete body; no callee credit.",
-      "report_unit": "MOVIE_MoviePause_131C"
+      "report_unit": "MOVIE_MoviePause_131C",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     }
   ],
   "retail_movie_data": {

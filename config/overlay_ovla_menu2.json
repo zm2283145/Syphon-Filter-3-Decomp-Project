@@ -48,7 +48,10 @@
       },
       "source_provenance": "Ported from SF2 src/recovered/overlay_sweep_round10.c (iMenuSetMenu, SF2 0x801430DC, main 666d24b) by normalized-shape twin search; SF3 layout/constant shifts read from the target (see the source header). Name from SF2 SYPHON.MAP.",
       "name_source": "SF2 prototype SYPHON.MAP name iMenuSetMenu; MENU2 iMenuPopMenu already links iMenuSetMenu at 0x80147B18",
-      "report_unit": "MENU2_iMenuSetMenu_11C8"
+      "report_unit": "MENU2_iMenuSetMenu_11C8",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     },
     {
       "name": "iGetShownObjectives",
@@ -67,7 +70,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2 by the bulk-sweep near-miss stage: m2c draft refined to natural C (load, then mask out completed/failed bits); identical body to MENU +0x4C0.",
       "name_source": "SF2 prototype SYPHON.MAP name iGetShownObjectives (40 bytes, follows the 72-byte iMenuVolumeMusicStop, the same pair as SF3 MENU2 +0x430/+0x478)",
-      "report_unit": "MENU2_iGetShownObjectives_0478"
+      "report_unit": "MENU2_iGetShownObjectives_0478",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     },
     {
       "name": "MenuFunction_00504",
@@ -84,7 +90,10 @@
       "linker_symbols": {},
       "source_provenance": "Authored for SF3 retail MENU2 after SF2 MENU MenuFunction_009E0 (MIT-licensed SF2 overlay_menu_round12.c): coordinate packing (/37-24, /-37-104).",
       "name_source": "GUESS - provisional label by MENU2 file offset (SF2-style MenuFunction_<offset>)",
-      "report_unit": "MENU2_MenuFunction_00504_0504"
+      "report_unit": "MENU2_MenuFunction_00504_0504",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     },
     {
       "name": "MenuFunction_00568",
@@ -103,7 +112,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2: Three-way region test on the current map position.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "MENU2_MenuFunction_00568_0568"
+      "report_unit": "MENU2_MenuFunction_00568_0568",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     },
     {
       "name": "MenuFunction_0070C",
@@ -122,7 +134,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2 after the SF2 MENU MenuFunction_00B0C pattern (MIT-licensed SF2 overlay_menu_round37.c): region test on the current position.",
       "name_source": "GUESS - provisional label by MENU2 file offset (SF2-style MenuFunction_<offset>)",
-      "report_unit": "MENU2_MenuFunction_0070C_070C"
+      "report_unit": "MENU2_MenuFunction_0070C_070C",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
     },
     {
       "name": "MenuFunction_007DC",
@@ -141,7 +156,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2: Region test on the current map position (SF2 MenuFunction_00B0C pattern).",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "MENU2_MenuFunction_007DC_07DC"
+      "report_unit": "MENU2_MenuFunction_007DC_07DC",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     },
     {
       "name": "MenuTransform_0834",
@@ -158,7 +176,10 @@
       "linker_symbols": {},
       "source_provenance": "Authored for SF3 retail MENU2 in the existing MenuTransform_* style: world-to-map coordinate packing (/54-51, /56+21).",
       "name_source": "GUESS - provisional label by MENU2 file offset",
-      "report_unit": "MENU2_MenuTransform_0834_0834"
+      "report_unit": "MENU2_MenuTransform_0834_0834",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     },
     {
       "name": "MenuFunction_00898",
@@ -177,7 +198,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2: Four-band region test on the current map position.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "MENU2_MenuFunction_00898_0898"
+      "report_unit": "MENU2_MenuFunction_00898_0898",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     },
     {
       "name": "MenuTransform_0A2C",
@@ -211,7 +235,10 @@
       "linker_symbols": {},
       "source_provenance": "Authored for SF3 retail MENU2 in the existing MenuTransform_* style: world-to-map coordinate packing (/94-163, /94-4).",
       "name_source": "GUESS - provisional label by MENU2 file offset",
-      "report_unit": "MENU2_MenuTransform_0A8C_0A8C"
+      "report_unit": "MENU2_MenuTransform_0A8C_0A8C",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     },
     {
       "name": "MenuTransform_0AF0",
@@ -228,7 +255,10 @@
       "linker_symbols": {},
       "source_provenance": "Authored for SF3 retail MENU2: Two-region world-to-map coordinate packing.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "MENU2_MenuTransform_0AF0_0AF0"
+      "report_unit": "MENU2_MenuTransform_0AF0_0AF0",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     },
     {
       "name": "MenuFunction_00BA4",
@@ -247,7 +277,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2: Region test on the current map position.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "MENU2_MenuFunction_00BA4_0BA4"
+      "report_unit": "MENU2_MenuFunction_00BA4_0BA4",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     },
     {
       "name": "MenuFunction_00CC0",
@@ -266,7 +299,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2 after the SF2 MENU MenuFunction_00B0C pattern: region test on the current position.",
       "name_source": "GUESS - provisional label by MENU2 file offset (SF2-style MenuFunction_<offset>)",
-      "report_unit": "MENU2_MenuFunction_00CC0_0CC0"
+      "report_unit": "MENU2_MenuFunction_00CC0_0CC0",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
     },
     {
       "name": "MenuTransform_0D2C",
@@ -283,7 +319,10 @@
       "linker_symbols": {},
       "source_provenance": "Authored for SF3 retail MENU2: Two-region world-to-map coordinate packing.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "MENU2_MenuTransform_0D2C_0D2C"
+      "report_unit": "MENU2_MenuTransform_0D2C_0D2C",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     },
     {
       "name": "Menu2MapSection_0DF0",
@@ -303,7 +342,10 @@
       },
       "source_provenance": "Ported from the SF3 retail MENU overlay counterpart MenuMapSection_0E38. Both test actor position Y against -400 before using the overlay-specific fallback.",
       "name_source": "Descriptive SF3 label with file offset; no original symbol established.",
-      "report_unit": "MENU2_Menu2MapSection_0DF0_0DF0"
+      "report_unit": "MENU2_Menu2MapSection_0DF0_0DF0",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     },
     {
       "name": "iMenuSelectCurrent",
@@ -323,7 +365,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2: passes the current menu selection to a MENU2 routine.",
       "name_source": "GUESS - descriptive name, no SF1/SF2 counterpart identified",
-      "report_unit": "MENU2_iMenuSelectCurrent_0E54"
+      "report_unit": "MENU2_iMenuSelectCurrent_0E54",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     },
     {
       "name": "iSetSelection",
@@ -367,7 +412,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2: Pushes the current menu/selection onto the 10-entry history.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "MENU2_MenuFunction_014B0_14B0"
+      "report_unit": "MENU2_MenuFunction_014B0_14B0",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     },
     {
       "name": "iMenuPopMenu",
@@ -416,7 +464,10 @@
       },
       "source_provenance": "Adapted from MIT-licensed SF2 recovered overlay_menu_round101.c (SF2 MENU+0x1418); SF3 issues the option-5 call first.",
       "name_source": "SF2 project provisional label of the counterpart (no SYPHON.MAP name established)",
-      "report_unit": "MENU2_MenuFunction_01418_1654"
+      "report_unit": "MENU2_MenuFunction_01418_1654",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
     },
     {
       "name": "MenuFunction_01860",
@@ -437,7 +488,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2: Colours the yes/no query sprites.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "MENU2_MenuFunction_01860_1860"
+      "report_unit": "MENU2_MenuFunction_01860_1860",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
     },
     {
       "name": "MenuFunction_01CE4",
@@ -464,7 +518,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2: Activates the current main-menu selection.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "MENU2_MenuFunction_01CE4_1CE4"
+      "report_unit": "MENU2_MenuFunction_01CE4_1CE4",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
     },
     {
       "name": "MenuFunction_01E68",
@@ -510,7 +567,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2: Dispatches the current selection to queries or mode changes.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "MENU2_MenuFunction_01F0C_1F0C"
+      "report_unit": "MENU2_MenuFunction_01F0C_1F0C",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     },
     {
       "name": "iWeaponChangeAllowed",
@@ -529,7 +589,10 @@
       },
       "source_provenance": "Ported from the verified SF2 overlay_menu_ovlb6.c iWeaponChangeAllowed body and linked to SF3 retail symbols.",
       "name_source": "SF2 prototype SYPHON.MAP name of the byte-matching SF2 counterpart",
-      "report_unit": "MENU2_iWeaponChangeAllowed_1FB4"
+      "report_unit": "MENU2_iWeaponChangeAllowed_1FB4",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
     },
     {
       "name": "MenuFunction_02130",
@@ -584,7 +647,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2: Validates the 40-entry list and opens the selected query.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "MENU2_MenuFunction_02210_2210"
+      "report_unit": "MENU2_MenuFunction_02210_2210",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     },
     {
       "name": "iChangeBriefing",
@@ -612,7 +678,10 @@
       },
       "source_provenance": "Ported from SF2 overlay_menu_ovlb7.c. SF3 retains the three instruction prompts and links the briefing, menu, and sound symbols at SF3 retail addresses.",
       "name_source": "SF2 prototype SYPHON.MAP name of the byte-matching SF2 counterpart",
-      "report_unit": "MENU2_iChangeBriefing_28CC"
+      "report_unit": "MENU2_iChangeBriefing_28CC",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     },
     {
       "name": "MenuFunction_02A34",
@@ -638,7 +707,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2: Two-item cursor change with highlight colours.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "MENU2_MenuFunction_02A34_2A34"
+      "report_unit": "MENU2_MenuFunction_02A34_2A34",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     },
     {
       "name": "iLeaveWeapon",
@@ -661,7 +733,10 @@
       },
       "source_provenance": "Adapted from MIT-licensed SF2 recovered overlay_menu_round102.c (SF2 MENU iLeaveWeapon); SF3 entry table at base+0x1DCCC.",
       "name_source": "SF2 prototype SYPHON.MAP name of the byte-matching SF2 counterpart",
-      "report_unit": "MENU2_iLeaveWeapon_3700"
+      "report_unit": "MENU2_iLeaveWeapon_3700",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
     },
     {
       "name": "MenuFunction_0379C",
@@ -680,7 +755,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2: Resets a signed byte flag from -1 to 0.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "MENU2_MenuFunction_0379C_379C"
+      "report_unit": "MENU2_MenuFunction_0379C_379C",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     },
     {
       "name": "MenuFunction_037C0",
@@ -699,7 +777,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2: Maps a selection index to an option id from the option flags.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "MENU2_MenuFunction_037C0_37C0"
+      "report_unit": "MENU2_MenuFunction_037C0_37C0",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     },
     {
       "name": "MenuFunction_03814",
@@ -725,7 +806,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2: Changes the current option and refreshes its item state.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "MENU2_MenuFunction_03814_3814"
+      "report_unit": "MENU2_MenuFunction_03814_3814",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     },
     {
       "name": "MenuFunction_03648",
@@ -749,7 +833,10 @@
       },
       "source_provenance": "Adapted from MIT-licensed SF2 recovered overlay_menu_round73.c (SF2 MENU+0x3648); SF3 sets the flag when the callee returns zero.",
       "name_source": "SF2 project provisional label of the counterpart (no SYPHON.MAP name established)",
-      "report_unit": "MENU2_MenuFunction_03648_38F8"
+      "report_unit": "MENU2_MenuFunction_03648_38F8",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     },
     {
       "name": "MenuFunction_036E4",
@@ -773,7 +860,10 @@
       },
       "source_provenance": "Adapted from MIT-licensed SF2 recovered overlay_menu_round74.c (SF2 MENU+0x36E4); SF3 clears the flag when the callee returns zero.",
       "name_source": "SF2 project provisional label of the counterpart (no SYPHON.MAP name established)",
-      "report_unit": "MENU2_MenuFunction_036E4_3990"
+      "report_unit": "MENU2_MenuFunction_036E4_3990",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     },
     {
       "name": "MenuFunction_03C40",
@@ -799,7 +889,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2: Timed positional sound cue.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "MENU2_MenuFunction_03C40_3C40"
+      "report_unit": "MENU2_MenuFunction_03C40_3C40",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     },
     {
       "name": "MenuFunction_03D5C",
@@ -874,7 +967,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2: Option slider/toggle dispatch for selections 2-5.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "MENU2_MenuFunction_03E8C_3E8C"
+      "report_unit": "MENU2_MenuFunction_03E8C_3E8C",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     },
     {
       "name": "MenuFunction_04D58",
@@ -898,7 +994,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2: Builds the option item list from the option flags.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "MENU2_MenuFunction_04D58_4D58"
+      "report_unit": "MENU2_MenuFunction_04D58_4D58",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     },
     {
       "name": "MenuFunction_04E00",
@@ -918,12 +1017,15 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2: Sets the menu mode to 8 when either option flag bit is set.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "MENU2_MenuFunction_04E00_4E00"
+      "report_unit": "MENU2_MenuFunction_04E00_4E00",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     },
     {
       "name": "MenuFunction_05500",
       "scope": "menu2_overlay",
-      "address": "0x80147498",
+      "address": "0x8014BC70",
       "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
       "size": 152,
       "target_sha256": "6360791c29ad4f0672c5fcac85a36aaa603893a5976647f8b850a57cb5d986b5",
@@ -937,11 +1039,138 @@
         "menuBase_80114920": "0x80117688",
         "MenuCallee_80025C3C": "0x80026460",
         "menuFlags_8014AC44": "0x8014F1EC",
-        "MenuCallee_80144AFC": "0x80149488"
+        "MenuCallee_80144AFC": "0x80149488",
+        "D_80142EAA": "0x80142EAA",
+        "D_80146CC0": "0x80146CC0",
+        "D_80146CCC": "0x80146CCC",
+        "DrawSync": "0x800F4098",
+        "EGSMiscMemcpy": "0x80010750",
+        "EGSTextureCreate": "0x80025EAC",
+        "EGSTextureCreateSprite": "0x80025FE4",
+        "EGSTextureLoad": "0x80025F10",
+        "iMenuSetupTextPointers": "0x80147AB8",
+        "MenuFunction_01F44": "0x80148A20",
+        "MenuFunction_05004": "0x8014B784",
+        "MenuGlobal_80117688": "0x80117688",
+        "MenuGlobal_8014F1EC": "0x8014F1EC",
+        "POSITION": "0x80142EA8",
+        "StreamHogBlock": "0x800A6A70",
+        "WeaponGetNextID": "0x80065C34",
+        "gWeaponInfo": "0x80132B70",
+        "D_8014F1F0": "0x8014F1F0",
+        "D_8014F540": "0x8014F540",
+        "D_8014FA60": "0x8014FA60",
+        "MenuSource_8014F6A8": "0x8014F6A8",
+        "WeaponNumAvailable": "0x80065494",
+        "gPlayerInfo": "0x8012D79C",
+        "gUseMsgs": "0x8013C078",
+        "mGenericMenuEntries": "0x8014F1F4"
       },
       "source_provenance": "Adapted from MIT-licensed SF2 recovered overlay_menu_round75.c (SF2 MENU+0x5500, provisional SF2 label kept); SF3 table offsets +0xCD8.",
       "name_source": "SF2 project provisional label of the counterpart (no SYPHON.MAP name established)",
       "report_unit": "MENU2_MenuFunction_05500_5320"
+    },
+    {
+      "name": "iWeaponLoader",
+      "scope": "menu2_overlay",
+      "address": "0x8014B818",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 484,
+      "target_sha256": "569c8d78c79e3d0f72c8de83a3d261e0343d758c456be8d5293c684fa7743a86",
+      "target_file": "BIN/MENU2.OVL",
+      "target_file_offset": "0x4EC8",
+      "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "source_path": "src/recovered/menu2_function_05500.c",
+      "linker_symbols": {
+        "menuPool_8011F9C4": "0x80122720",
+        "menuBase_80114920": "0x80117688",
+        "MenuCallee_80025C3C": "0x80026460",
+        "menuFlags_8014AC44": "0x8014F1EC",
+        "MenuCallee_80144AFC": "0x80149488",
+        "D_80142EAA": "0x80142EAA",
+        "D_80146CC0": "0x80146CC0",
+        "D_80146CCC": "0x80146CCC",
+        "DrawSync": "0x800F4098",
+        "EGSMiscMemcpy": "0x80010750",
+        "EGSTextureCreate": "0x80025EAC",
+        "EGSTextureCreateSprite": "0x80025FE4",
+        "EGSTextureLoad": "0x80025F10",
+        "iMenuSetupTextPointers": "0x80147AB8",
+        "MenuFunction_01F44": "0x80148A20",
+        "MenuFunction_05004": "0x8014B784",
+        "MenuGlobal_80117688": "0x80117688",
+        "MenuGlobal_8014F1EC": "0x8014F1EC",
+        "POSITION": "0x80142EA8",
+        "StreamHogBlock": "0x800A6A70",
+        "WeaponGetNextID": "0x80065C34",
+        "gWeaponInfo": "0x80132B70",
+        "D_8014F1F0": "0x8014F1F0",
+        "D_8014F540": "0x8014F540",
+        "D_8014FA60": "0x8014FA60",
+        "MenuSource_8014F6A8": "0x8014F6A8",
+        "WeaponNumAvailable": "0x80065494",
+        "gPlayerInfo": "0x8012D79C",
+        "gUseMsgs": "0x8013C078",
+        "mGenericMenuEntries": "0x8014F1F4"
+      },
+      "sf2_name": "",
+      "sf2_source": "",
+      "sf2_manifest": "",
+      "source_provenance": "Ported from the SF3 MENU placement iWeaponLoader (src/recovered/menu_menu_function_05500.c, itself from SF2 src/recovered/overlay_sweep_round14.c menu_05098) by normalized-shape search with aligned symbol relink; the complete SF3 retail body compiles exactly with MENU2 call and data addresses. MENU2 streams 0xC000 bytes per weapon picture block (MENU 0x17000).",
+      "name_source": "SF2 SYPHON.MAP iWeaponLoader (same name as the MENU placement; MAP order iWeaponLoader, iSetupWeapon)",
+      "compiler": "gcc-2.7.2-psx",
+      "report_unit": "MENU2_iWeaponLoader_4EC8"
+    },
+    {
+      "name": "iSetupWeapon",
+      "scope": "menu2_overlay",
+      "address": "0x8014B9FC",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 628,
+      "target_sha256": "82e61649b7f587a596c3fce78dcc157258b70fcfe782bc1bf737c8ecb572e003",
+      "target_file": "BIN/MENU2.OVL",
+      "target_file_offset": "0x50AC",
+      "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "source_path": "src/recovered/menu2_function_05500.c",
+      "linker_symbols": {
+        "menuPool_8011F9C4": "0x80122720",
+        "menuBase_80114920": "0x80117688",
+        "MenuCallee_80025C3C": "0x80026460",
+        "menuFlags_8014AC44": "0x8014F1EC",
+        "MenuCallee_80144AFC": "0x80149488",
+        "D_80142EAA": "0x80142EAA",
+        "D_80146CC0": "0x80146CC0",
+        "D_80146CCC": "0x80146CCC",
+        "DrawSync": "0x800F4098",
+        "EGSMiscMemcpy": "0x80010750",
+        "EGSTextureCreate": "0x80025EAC",
+        "EGSTextureCreateSprite": "0x80025FE4",
+        "EGSTextureLoad": "0x80025F10",
+        "iMenuSetupTextPointers": "0x80147AB8",
+        "MenuFunction_01F44": "0x80148A20",
+        "MenuFunction_05004": "0x8014B784",
+        "MenuGlobal_80117688": "0x80117688",
+        "MenuGlobal_8014F1EC": "0x8014F1EC",
+        "POSITION": "0x80142EA8",
+        "StreamHogBlock": "0x800A6A70",
+        "WeaponGetNextID": "0x80065C34",
+        "gWeaponInfo": "0x80132B70",
+        "D_8014F1F0": "0x8014F1F0",
+        "D_8014F540": "0x8014F540",
+        "D_8014FA60": "0x8014FA60",
+        "MenuSource_8014F6A8": "0x8014F6A8",
+        "WeaponNumAvailable": "0x80065494",
+        "gPlayerInfo": "0x8012D79C",
+        "gUseMsgs": "0x8013C078",
+        "mGenericMenuEntries": "0x8014F1F4"
+      },
+      "sf2_name": "",
+      "sf2_source": "",
+      "sf2_manifest": "",
+      "source_provenance": "Ported from the SF3 MENU placement iSetupWeapon (src/recovered/menu_menu_function_05500.c, itself from SF2 src/recovered/overlay_sweep_round14.c menu_05284) by normalized-shape search with aligned symbol relink; the complete SF3 retail body compiles exactly with MENU2 call and data addresses. MENU2 streams 0xC000 bytes per weapon picture block (MENU 0x17000).",
+      "name_source": "SF2 SYPHON.MAP iSetupWeapon (same name as the MENU placement)",
+      "compiler": "gcc-2.7.2-psx",
+      "report_unit": "MENU2_iSetupWeapon_50AC"
     },
     {
       "name": "MenuFunction_053B8",
@@ -965,7 +1194,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2: Duplicates and offsets a 44-byte sprite descriptor.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "MENU2_MenuFunction_053B8_53B8"
+      "report_unit": "MENU2_MenuFunction_053B8_53B8",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     },
     {
       "name": "MenuFunction_06268",
@@ -984,11 +1216,69 @@
         "menuChecks_80146AF8": "0x80146AF8",
         "menuYes_8014FBA0": "0x8014FBA0",
         "menuNo_8014FBA4": "0x8014FBA4",
-        "menuText_8014F388": "0x8014F388"
+        "menuText_8014F388": "0x8014F388",
+        "D_8014F758": "0x8014F758",
+        "D_8014FBB4": "0x8014FBB4",
+        "EGSDisplayAddPoly": "0x80012960",
+        "EGSDisplayBuildPoly4F": "0x80012AE0",
+        "InterfaceSetMode": "0x80062D10",
+        "MenuGlobal_80117688": "0x80117688",
+        "MenuGlobal_80123666": "0x80123666",
+        "MenuGlobal_8014F734": "0x8014F734",
+        "TextAddPersistentString": "0x800A9C24",
+        "TextSetStringIntensity": "0x800AAC44",
+        "TextSetStringJustification": "0x800AA01C",
+        "TextStringRect": "0x800AA2B4",
+        "gScreenOffset": "0x80121ACC",
+        "gTextCamera": "0x80122720",
+        "iDrawInstructions": "0x801477CC",
+        "mCurItem": "0x8014F1E8"
       },
       "source_provenance": "Authored for SF3 retail MENU2: Chooses the yes/no text pointer from the indexed check table.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
       "report_unit": "MENU2_MenuFunction_06268_6268"
+    },
+    {
+      "name": "iSetupCentering",
+      "scope": "menu2_overlay",
+      "address": "0x8014C9EC",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 460,
+      "target_sha256": "a1ff244f6488ad1bac4519ab2946f62f820cc0bc22ac231118871e6aeb327c23",
+      "target_file": "BIN/MENU2.OVL",
+      "target_file_offset": "0x609C",
+      "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "source_path": "src/recovered/menu2_function_06268.c",
+      "linker_symbols": {
+        "menuIndex_8012E2C4": "0x8012E2C4",
+        "menuChecks_80146AF8": "0x80146AF8",
+        "menuYes_8014FBA0": "0x8014FBA0",
+        "menuNo_8014FBA4": "0x8014FBA4",
+        "menuText_8014F388": "0x8014F388",
+        "D_8014F758": "0x8014F758",
+        "D_8014FBB4": "0x8014FBB4",
+        "EGSDisplayAddPoly": "0x80012960",
+        "EGSDisplayBuildPoly4F": "0x80012AE0",
+        "InterfaceSetMode": "0x80062D10",
+        "MenuGlobal_80117688": "0x80117688",
+        "MenuGlobal_80123666": "0x80123666",
+        "MenuGlobal_8014F734": "0x8014F734",
+        "TextAddPersistentString": "0x800A9C24",
+        "TextSetStringIntensity": "0x800AAC44",
+        "TextSetStringJustification": "0x800AA01C",
+        "TextStringRect": "0x800AA2B4",
+        "gScreenOffset": "0x80121ACC",
+        "gTextCamera": "0x80122720",
+        "iDrawInstructions": "0x801477CC",
+        "mCurItem": "0x8014F1E8"
+      },
+      "sf2_name": "menu_06204",
+      "sf2_source": "src/recovered/overlay_sweep_round14.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported from SF2 src/recovered/overlay_sweep_round14.c (menu_06204, SF2 637040a) by normalized-shape twin search; the complete SF3 retail body compiles exactly with SF3 call and data addresses. SF3 menu poly/fade area at MenuGlobal+0x1E290 (SF2 +0x1D538; the known +0xD58 shift). Menu font at MenuGlobal+16000 (SF2 +13672). MENU2 has five centering strings. SF2-address labels renamed to their SF3 addresses.",
+      "name_source": "SF2 SYPHON.MAP iSetupCentering (MAP order iSetupBriefing 140, iSetupCentering 460; SF2 twin is the unnamed menu_06204)",
+      "compiler": "gcc-2.7.2-psx",
+      "report_unit": "MENU2_iSetupCentering_609C"
     },
     {
       "name": "MenuFunction_062FC",
@@ -1012,7 +1302,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2: Counts enabled option entries and opens the item when needed.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "MENU2_MenuFunction_062FC_62FC"
+      "report_unit": "MENU2_MenuFunction_062FC_62FC",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
     },
     {
       "name": "iInitializeOption",
@@ -1037,7 +1330,10 @@
       },
       "source_provenance": "Adapted from MIT-licensed SF2 recovered overlay_menu_round105.c (SF2 MENU iInitializeOption); SF3 uses id start -0x3A and entry base +0x6C74.",
       "name_source": "SF2 prototype SYPHON.MAP name of the byte-matching SF2 counterpart",
-      "report_unit": "MENU2_iInitializeOption_6388"
+      "report_unit": "MENU2_iInitializeOption_6388",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     },
     {
       "name": "iInitializeLevel",
@@ -1079,23 +1375,57 @@
         "menuTable_8014F8F8": "0x8014F8F8",
         "MenuCallee_8014E74C": "0x8014E74C",
         "MenuCallee_8002D364": "0x8002D364",
-        "MenuCallee_8002ACBC": "0x8002ACBC"
+        "MenuCallee_8002ACBC": "0x8002ACBC",
+        "D_8014F740": "0x8014F740",
+        "D_8014F748": "0x8014F748",
+        "MenuGlobal_80117688": "0x80117688",
+        "mSelectionRect": "0x8014F738"
       },
       "source_provenance": "Authored for SF3 retail MENU2: Starts the selected menu entry from the two-byte history table.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
       "report_unit": "MENU2_MenuFunction_06990_6990"
     },
     {
+      "name": "iMenuMoveCursor",
+      "scope": "menu2_overlay",
+      "address": "0x8014D33C",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 772,
+      "target_sha256": "cb8d693a8e93ab70f64eb7cf1f967979fcde8591ed50797d891ffd5c18763321",
+      "target_file": "BIN/MENU2.OVL",
+      "target_file_offset": "0x69EC",
+      "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "source_path": "src/recovered/menu2_function_06990.c",
+      "linker_symbols": {
+        "menuIndex_8014F47C": "0x8014F47C",
+        "menuTable_8014F8F8": "0x8014F8F8",
+        "MenuCallee_8014E74C": "0x8014E74C",
+        "MenuCallee_8002D364": "0x8002D364",
+        "MenuCallee_8002ACBC": "0x8002ACBC",
+        "D_8014F740": "0x8014F740",
+        "D_8014F748": "0x8014F748",
+        "MenuGlobal_80117688": "0x80117688",
+        "mSelectionRect": "0x8014F738"
+      },
+      "sf2_name": "iMenuMoveCursor",
+      "sf2_source": "src/recovered/overlay_sweep_round14.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported from SF2 src/recovered/overlay_sweep_round14.c (iMenuMoveCursor, SF2 637040a) by normalized-shape twin search; the complete SF3 retail body compiles exactly with SF3 call and data addresses. The cursor POLY_G4 xy words are at MenuGlobal+0x6C20.. (SF2 +0x5F48..; +0xCD8). SF2-address labels renamed to their SF3 addresses.",
+      "name_source": "SF2 twin iMenuMoveCursor (SF2 SYPHON.MAP)",
+      "compiler": "gcc-2.7.2-psx",
+      "report_unit": "MENU2_iMenuMoveCursor_69EC"
+    },
+    {
       "name": "iMenuStart",
       "scope": "menu2_overlay",
-      "address": "0x80149EAC",
+      "address": "0x8014E684",
       "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
       "size": 200,
       "target_sha256": "d8949d9e6f108d299c48dab7c4fb9b11434efde4b76197c6e86262f4d46069ba",
       "target_file": "BIN/MENU2.OVL",
       "target_file_offset": "0x7D34",
       "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
-      "source_path": "src/recovered/menu2_menu_start.c",
+      "source_path": "src/recovered/menu2_i_menu_text_finally_here.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "MenuGlobal_80120906": "0x80123666",
@@ -1112,7 +1442,80 @@
         "MenuGlobal_8014AEF4": "0x8014F478",
         "MenuGlobal_8014AC40": "0x8014F1E8",
         "MenuGlobal_8014AEF8": "0x8014F47C",
-        "MenuGlobal_8014AEE4": "0x8014F468"
+        "MenuGlobal_8014AEE4": "0x8014F468",
+        "gInterface": "0x8011746C",
+        "mMenuStringTable": "0x8014FA50",
+        "mMainMenuWindow": "0x8014F1DC",
+        "mMainMenuEntries": "0x8014F2B4",
+        "gMultiPlayerFlag": "0x80122374",
+        "mMenuMode": "0x8014F478",
+        "mMenuChangeTime": "0x8014F46C",
+        "mSelectionRect": "0x8014F738",
+        "gSystemTick": "0x801223B8",
+        "EGSMiscMemcpy": "0x80010750",
+        "iMenuSetupTextPointers": "0x80147AB8",
+        "TextAddString": "0x800A9768",
+        "TextSetStringSpeed": "0x800A9EBC",
+        "TextStringLength": "0x800AA0A0",
+        "iMenuStop": "0x8014E74C",
+        "iMenuQuery": "0x80148180",
+        "iMenuAbortGame": "0x80147FA4",
+        "iChangeMain": "0x80148F70",
+        "D_8014F640": "0x8014F640",
+        "D_8014F648": "0x8014F648",
+        "D_8014F690": "0x8014F690",
+        "D_8014F694": "0x8014F694",
+        "D_8014F698": "0x8014F698",
+        "D_8014F69A": "0x8014F69A",
+        "D_8014F69C": "0x8014F69C",
+        "D_8014F69E": "0x8014F69E",
+        "D_8014F6A0": "0x8014F6A0",
+        "EGSDeviceControllerRead": "0x80022A60",
+        "iMenuPopMenu": "0x80147F04",
+        "MenuFunction_03648": "0x8014A248",
+        "MenuFunction_036E4": "0x8014A2E0",
+        "MenuFunction_06F4C": "0x8014D640",
+        "MenuGlobal_8014F47C": "0x8014F47C",
+        "POSITION": "0x80142EA8",
+        "SysPlaySong": "0x8008FA58",
+        "func_8014AC3C": "0x8014AC3C",
+        "gCheatInfo": "0x801223F4",
+        "gScreenOffset": "0x80121ACC",
+        "iChangeBriefing": "0x8014921C",
+        "MenuFunction_02A34": "0x80149384",
+        "MenuFunction_01CE4": "0x80148634",
+        "MenuFunction_03E8C": "0x8014A7DC",
+        "iMenuSetMenu": "0x80147B18",
+        "mCurItem": "0x8014F1E8",
+        "mMenuModes": "0x8014F480",
+        "gLevelNames": "0x8010F594",
+        "MenuShort_8012E2C4": "0x8012E2C4",
+        "MenuGlobal_80122720": "0x80122720",
+        "mMenuWindowB0": "0x8014F1D8",
+        "mMenuWindowB8": "0x8014F1E0",
+        "mMenuWindowBC": "0x8014F1E4",
+        "D_80146D34": "0x80146D34",
+        "D_80146D44": "0x80146D44",
+        "D_80146988": "0x80146988",
+        "D_80146978": "0x80146978",
+        "EGSDisplayPacketAreaMalloc": "0x80015CC0",
+        "TextActivateAllWindows": "0x800A8C34",
+        "StoreImage": "0x800F430C",
+        "PlasmaInitPalette": "0x800C4F10",
+        "PlasmaInit": "0x800C5278",
+        "MenuPlasmaCallee_800C5168": "0x800C5168",
+        "sprintf": "0x800F3170",
+        "LevelGetMenuHogHeader": "0x8002F2EC",
+        "OpenHogForStreaming": "0x800A6A18",
+        "StreamHogBlock": "0x800A6A70",
+        "TextSpriteInitialize": "0x800A86B4",
+        "TextAddWindow": "0x800A8700",
+        "TextSetWindowColor": "0x800A8B48",
+        "TextSetWindowJustification": "0x800A8A40",
+        "TextSetWindowMini": "0x800A8AEC",
+        "DrawSync": "0x800F4098",
+        "EGSDisplayBuildLineF": "0x80012D8C",
+        "EGSDisplayAddPoly": "0x80012960"
       },
       "source_provenance": "Adapted from MIT-licensed SF2 recovered overlay_menu_round118.c (SF2 MENU iMenuStart); halfword flag global declared through a byte view for the 2-aligned address.",
       "name_source": "SF2 prototype SYPHON.MAP name of the byte-matching SF2 counterpart",
@@ -1136,7 +1539,10 @@
       },
       "source_provenance": "Adapted unchanged from MIT-licensed SF2 recovered overlay_menu_round108.c (SF2 MENU iCreateMultiString). Same C also matches SF3 TITLE+0x5614.",
       "name_source": "SF2 prototype SYPHON.MAP name of the byte-matching SF2 counterpart",
-      "report_unit": "MENU2_iCreateMultiString_8240"
+      "report_unit": "MENU2_iCreateMultiString_8240",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     },
     {
       "name": "MenuUpdate",
@@ -1167,11 +1573,89 @@
         "MenuCallee_800C54EC": "0x800C54EC",
         "MenuCallee_8014D66C": "0x8014D66C",
         "MenuCallee_800AA6AC": "0x800AA6AC",
-        "MenuCallee_8005DC60": "0x8005DC60"
+        "MenuCallee_8005DC60": "0x8005DC60",
+        "D_80146D58": "0x80146D58",
+        "D_8014F470": "0x8014F470",
+        "D_8014FA50": "0x8014FA50",
+        "D_8014FAF4": "0x8014FAF4",
+        "D_8014FAFC": "0x8014FAFC",
+        "D_8014FB24": "0x8014FB24",
+        "D_8014FB40": "0x8014FB40",
+        "MenuGlobal_80117688": "0x80117688",
+        "MenuGlobal_8014F1D8": "0x8014F1D8",
+        "MenuSource_8014F6A8": "0x8014F6A8",
+        "TextAddString": "0x800A9768",
+        "TextAddStringMulti": "0x800A98CC",
+        "TextStringLength": "0x800AA0A0",
+        "TextStringMakeNoise": "0x800A9F7C",
+        "iCreateMultiString": "0x8014EB90",
+        "mCurItem": "0x8014F1E8",
+        "mGenericMenuEntries": "0x8014F1F4",
+        "mMenuMode": "0x8014F478",
+        "mMenuModes": "0x8014F480"
       },
       "source_provenance": "Authored for SF3 retail MENU2: Per-frame MENU2 update (timers, callbacks, fade).",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
       "report_unit": "MENU2_MenuUpdate_872C"
+    },
+    {
+      "name": "iMenuGenericStart",
+      "scope": "menu2_overlay",
+      "address": "0x8014EC28",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 1108,
+      "target_sha256": "ebdc6fb9a93932e0df65ba965a9c659a6c37369c0774f82ac6ec7b515b6d7255",
+      "target_file": "BIN/MENU2.OVL",
+      "target_file_offset": "0x82D8",
+      "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "source_path": "src/recovered/menu2_update.c",
+      "linker_symbols": {
+        "menuTime_801223B8": "0x801223B8",
+        "menuNextUpdate_8014F468": "0x8014F468",
+        "MenuCallee_8014E684": "0x8014E684",
+        "menuFlag_801219AC": "0x801219AC",
+        "MenuCallee_80062D10": "0x80062D10",
+        "MenuCallee_8014E2D4": "0x8014E2D4",
+        "menuEndTime_8014F46C": "0x8014F46C",
+        "MenuCallee_8014EC28": "0x8014EC28",
+        "menuWord_8014F478": "0x8014F478",
+        "menuTables_8014F484": "0x8014F484",
+        "menuBase_80117688": "0x80117688",
+        "mCursorStep": "0x8014F748",
+        "MenuCallee_8014D33C": "0x8014D33C",
+        "MenuCallee_800C54EC": "0x800C54EC",
+        "MenuCallee_8014D66C": "0x8014D66C",
+        "MenuCallee_800AA6AC": "0x800AA6AC",
+        "MenuCallee_8005DC60": "0x8005DC60",
+        "D_80146D58": "0x80146D58",
+        "D_8014F470": "0x8014F470",
+        "D_8014FA50": "0x8014FA50",
+        "D_8014FAF4": "0x8014FAF4",
+        "D_8014FAFC": "0x8014FAFC",
+        "D_8014FB24": "0x8014FB24",
+        "D_8014FB40": "0x8014FB40",
+        "MenuGlobal_80117688": "0x80117688",
+        "MenuGlobal_8014F1D8": "0x8014F1D8",
+        "MenuSource_8014F6A8": "0x8014F6A8",
+        "TextAddString": "0x800A9768",
+        "TextAddStringMulti": "0x800A98CC",
+        "TextStringLength": "0x800AA0A0",
+        "TextStringMakeNoise": "0x800A9F7C",
+        "iCreateMultiString": "0x8014EB90",
+        "mCurItem": "0x8014F1E8",
+        "mGenericMenuEntries": "0x8014F1F4",
+        "mMenuMode": "0x8014F478",
+        "mMenuModes": "0x8014F480"
+      },
+      "sf2_name": "menu_0852C",
+      "sf2_source": "src/recovered/overlay_sweep_round14.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported from SF2 src/recovered/overlay_sweep_round14.c (menu_0852C, SF2 637040a) by normalized-shape twin search; the complete SF3 retail body compiles exactly with SF3 call and data addresses. Menu font at MenuGlobal+16000 (SF2 +13672); its 8-entry jump table is checked at its retail .rdata address. SF2-address labels renamed to their SF3 addresses.",
+      "name_source": "SF2 SYPHON.MAP iMenuGenericStart (MAP order iCreateMultiString 152, iMenuGenericStart 1108, MenuExecute 348; SF2 twin is the unnamed menu_0852C)",
+      "compiler": "gcc-2.7.2-psx",
+      "rdata_address": "0x80146D60",
+      "rdata_sha256": "3580e00b65298d1b9fd5d5a83ffd27c44e807805e793163c0cc0316ffad3b76b",
+      "report_unit": "MENU2_iMenuGenericStart_82D8"
     },
     {
       "name": "MenuFunction_023A0",
@@ -1255,13 +1739,22 @@
       "target_file": "BIN/MENU2.OVL",
       "target_file_offset": "0x6010",
       "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
-      "source_path": "src/recovered/menu2_function_06010.c",
+      "source_path": "src/recovered/menu2_i_setup_objectives.c",
       "linker_symbols": {
         "D_8014F5C0": "0x8014F5C0",
         "MenuGlobal_80117688": "0x80117688",
         "MenuSource_8014F6A8": "0x8014F6A8",
         "gBriefings": "0x80122318",
-        "mGenericMenuEntries": "0x8014F1F4"
+        "mGenericMenuEntries": "0x8014F1F4",
+        "D_8014F580": "0x8014F580",
+        "D_8014FA60": "0x8014FA60",
+        "D_8014FB8C": "0x8014FB8C",
+        "D_8014FB90": "0x8014FB90",
+        "D_8014FB94": "0x8014FB94",
+        "gObjectives": "0x801222C0",
+        "D_8014F5A0": "0x8014F5A0",
+        "D_8014FB98": "0x8014FB98",
+        "D_8014FB9C": "0x8014FB9C"
       },
       "sf2_name": "menu_06178",
       "sf2_source": "src/recovered/overlay_sweep_round11.c",
@@ -1270,6 +1763,726 @@
       "name_source": "Placeholder offset name; SF2 twin is the unnamed menu_06178.",
       "compiler": "gcc-2.7.2-psx",
       "report_unit": "MENU2_MenuFunction_06010_6010"
+    },
+    {
+      "name": "iLeaveCentering",
+      "scope": "menu2_overlay",
+      "address": "0x80149F30",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 288,
+      "target_sha256": "609fb6ee79a77a4e2314172c9bf7b9745104503df508562bbe1d26edf2112619",
+      "target_file": "BIN/MENU2.OVL",
+      "target_file_offset": "0x35E0",
+      "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "source_path": "src/recovered/menu2_i_leave_centering.c",
+      "linker_symbols": {
+        "D_8014F758": "0x8014F758",
+        "EGSDisplayDeletePoly": "0x800129C8",
+        "MenuGlobal_80117688": "0x80117688",
+        "MenuGlobal_80123666": "0x80123666",
+        "POSITION": "0x80142EA8",
+        "TextSetStringIntensity": "0x800AAC44",
+        "gScreenOffset": "0x80121ACC",
+        "gTextCamera": "0x80122720",
+        "mCurItem": "0x8014F1E8"
+      },
+      "sf2_name": "iLeaveCentering",
+      "sf2_source": "src/recovered/overlay_sweep_round14.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported from SF2 src/recovered/overlay_sweep_round14.c (iLeaveCentering, SF2 637040a) by normalized-shape twin search; the complete SF3 retail body compiles exactly with SF3 call and data addresses. SF3 menu poly/fade area at MenuGlobal+0x1E290 (SF2 +0x1D538; the known +0xD58 shift). MENU2 has five centering strings (SF2 and SF3 MENU: six). SF2-address labels renamed to their SF3 addresses.",
+      "name_source": "SF2 twin iLeaveCentering (SF2 SYPHON.MAP)",
+      "compiler": "gcc-2.7.2-psx",
+      "report_unit": "MENU2_iLeaveCentering_35E0"
+    },
+    {
+      "name": "iMenuQueryDirect",
+      "scope": "menu2_overlay",
+      "address": "0x8014807C",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 260,
+      "target_sha256": "f81f0b5a25089da9b12343a987cd49655f1ee5dcff41b88bcf665533e49c36be",
+      "target_file": "BIN/MENU2.OVL",
+      "target_file_offset": "0x172C",
+      "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "source_path": "src/recovered/menu2_i_menu_query_direct.c",
+      "linker_symbols": {
+        "D_8014F444": "0x8014F444",
+        "D_8014F454": "0x8014F454",
+        "D_8014F458": "0x8014F458",
+        "D_8014F520": "0x8014F520",
+        "MenuGlobal_8014F460": "0x8014F460",
+        "MenuGlobal_8014F464": "0x8014F464",
+        "iDrawInstructions": "0x801477CC",
+        "iMenuPushMenu": "0x80147E00",
+        "iMenuSetMenu": "0x80147B18",
+        "mCurItem": "0x8014F1E8",
+        "mMenuMode": "0x8014F478"
+      },
+      "sf2_name": "iMenuQueryDirect",
+      "sf2_source": "src/recovered/overlay_sweep_round14.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported from SF2 src/recovered/overlay_sweep_round14.c (iMenuQueryDirect, SF2 637040a) by normalized-shape twin search; the complete SF3 retail body compiles exactly with SF3 call and data addresses. SF2-address labels renamed to their SF3 addresses. Standalone .text pads 12 alignment zero bytes past the retail lease (user-approved padded row, flagged unowned_alignment_pad; credit is the routine's own size).",
+      "name_source": "SF2 twin iMenuQueryDirect (SF2 SYPHON.MAP)",
+      "compiler": "gcc-2.7.2-psx",
+      "report_unit": "MENU2_iMenuQueryDirect_172C",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
+    },
+    {
+      "name": "iMenuSetController",
+      "scope": "menu2_overlay",
+      "address": "0x8014A8E0",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 692,
+      "target_sha256": "7c5c23cabeeb7a9180b705e3cfebf198d80a9e9b1aad4d5c3051178268afab1f",
+      "target_file": "BIN/MENU2.OVL",
+      "target_file_offset": "0x3F90",
+      "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "source_path": "src/recovered/menu2_i_menu_set_controller.c",
+      "linker_symbols": {
+        "D_8012DB4D": "0x8012DB4D",
+        "D_8014F390": "0x8014F390",
+        "EGSDeviceControllerVibrate": "0x80022BCC",
+        "MenuFunction_04014": "0x8014ABF8",
+        "TextSetStringIntensity": "0x800AAC44",
+        "gPlayerInfo": "0x8012D79C",
+        "iChangeGeneric": "0x80148DBC",
+        "iDrawInstructions": "0x801477CC",
+        "iMenuSetOnOffItem": "0x801481B0",
+        "mCurItem": "0x8014F1E8"
+      },
+      "sf2_name": "iMenuSetController",
+      "sf2_source": "src/recovered/overlay_sweep_round14.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported from SF2 src/recovered/overlay_sweep_round14.c (iMenuSetController, SF2 637040a) by normalized-shape twin search; the complete SF3 retail body compiles exactly with SF3 call and data addresses. SF3 reads the gobj joystick field at +0xF4 (SF2 +0xDC); its 15-entry jump table is checked at 0x80146C40. SF2-address labels renamed to their SF3 addresses. Standalone .text pads 12 alignment zero bytes past the retail lease (user-approved padded row, flagged unowned_alignment_pad; credit is the routine's own size).",
+      "name_source": "SF2 twin iMenuSetController (SF2 SYPHON.MAP)",
+      "compiler": "gcc-2.7.2-psx",
+      "rdata_address": "0x80146C40",
+      "rdata_sha256": "322a0fb296debe2691d6aef0fd763ba88794b833881e0c5654c9b28f0fb1b304",
+      "report_unit": "MENU2_iMenuSetController_3F90",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
+    },
+    {
+      "name": "iInitializeController",
+      "scope": "menu2_overlay",
+      "address": "0x8014CDEC",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 388,
+      "target_sha256": "621d691cbe5afdc5cfc583a84ff54226a74046e54977b488deb3cda8ad6f160a",
+      "target_file": "BIN/MENU2.OVL",
+      "target_file_offset": "0x649C",
+      "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "source_path": "src/recovered/menu2_i_initialize_controller.c",
+      "linker_symbols": {
+        "D_8012DB4D": "0x8012DB4D",
+        "D_8014F390": "0x8014F390",
+        "D_8014F65C": "0x8014F65C",
+        "D_8014FBB8": "0x8014FBB8",
+        "EGSDeviceControllerVibrate": "0x80022BCC",
+        "MenuFunction_03FB0": "0x8014AB94",
+        "TextReplaceString": "0x800AAC9C",
+        "TextSetStringJustification": "0x800AA01C",
+        "gButtonStrings": "0x80116E84",
+        "gJoyMap": "0x80116E3C",
+        "gPlayerInfo": "0x8012D79C",
+        "iMenuSetOnOffItem": "0x801481B0"
+      },
+      "sf2_name": "iInitializeController",
+      "sf2_source": "src/recovered/overlay_sweep_round14.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported from SF2 src/recovered/overlay_sweep_round14.c (iInitializeController, SF2 637040a) by normalized-shape twin search; the complete SF3 retail body compiles exactly with SF3 call and data addresses. SF3 reads the gobj joystick field at +0xF4 (SF2 +0xDC). SF2-address labels renamed to their SF3 addresses. Standalone .text pads 12 alignment zero bytes past the retail lease (user-approved padded row, flagged unowned_alignment_pad; credit is the routine's own size).",
+      "name_source": "SF2 twin iInitializeController (SF2 SYPHON.MAP)",
+      "compiler": "gcc-2.7.2-psx",
+      "report_unit": "MENU2_iInitializeController_649C",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
+    },
+    {
+      "name": "iSetupObjectives",
+      "scope": "menu2_overlay",
+      "address": "0x8014C47C",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 744,
+      "target_sha256": "2c99cef98a46cf6fc59ae2f436d63bfdcd51e53bafd056281ed44b1c1b0d6688",
+      "target_file": "BIN/MENU2.OVL",
+      "target_file_offset": "0x5B2C",
+      "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "source_path": "src/recovered/menu2_i_setup_objectives.c",
+      "linker_symbols": {
+        "D_8014F5C0": "0x8014F5C0",
+        "MenuGlobal_80117688": "0x80117688",
+        "MenuSource_8014F6A8": "0x8014F6A8",
+        "gBriefings": "0x80122318",
+        "mGenericMenuEntries": "0x8014F1F4",
+        "D_8014F580": "0x8014F580",
+        "D_8014FA60": "0x8014FA60",
+        "D_8014FB8C": "0x8014FB8C",
+        "D_8014FB90": "0x8014FB90",
+        "D_8014FB94": "0x8014FB94",
+        "gObjectives": "0x801222C0",
+        "D_8014F5A0": "0x8014F5A0",
+        "D_8014FB98": "0x8014FB98",
+        "D_8014FB9C": "0x8014FB9C"
+      },
+      "sf2_name": "menu_05C94",
+      "sf2_source": "src/recovered/overlay_sweep_round14.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported from SF2 src/recovered/overlay_sweep_round14.c (menu_05C94, SF2 637040a) by normalized-shape twin search; the complete SF3 retail body compiles exactly with SF3 call and data addresses. SF3 objective arrays have 11 entries, so the name words start at gObjectives+0xA4 (SF2 +0x98). SF2-address labels renamed to their SF3 addresses. Standalone .text pads 8 alignment zero bytes past the retail lease (user-approved padded row, flagged unowned_alignment_pad; credit is the routine's own size).",
+      "name_source": "SF2 SYPHON.MAP iSetupObjectives (SF2 twin is the unnamed menu_05C94)",
+      "compiler": "gcc-2.7.2-psx",
+      "report_unit": "MENU2_iSetupObjectives_5B2C"
+    },
+    {
+      "name": "iSetupParameters",
+      "scope": "menu2_overlay",
+      "address": "0x8014C764",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 508,
+      "target_sha256": "5b0c1bc80e1e6d144740acd0b30ccef2f84a8b29075330ff40ab32872b364571",
+      "target_file": "BIN/MENU2.OVL",
+      "target_file_offset": "0x5E14",
+      "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "source_path": "src/recovered/menu2_i_setup_objectives.c",
+      "linker_symbols": {
+        "D_8014F5C0": "0x8014F5C0",
+        "MenuGlobal_80117688": "0x80117688",
+        "MenuSource_8014F6A8": "0x8014F6A8",
+        "gBriefings": "0x80122318",
+        "mGenericMenuEntries": "0x8014F1F4",
+        "D_8014F580": "0x8014F580",
+        "D_8014FA60": "0x8014FA60",
+        "D_8014FB8C": "0x8014FB8C",
+        "D_8014FB90": "0x8014FB90",
+        "D_8014FB94": "0x8014FB94",
+        "gObjectives": "0x801222C0",
+        "D_8014F5A0": "0x8014F5A0",
+        "D_8014FB98": "0x8014FB98",
+        "D_8014FB9C": "0x8014FB9C"
+      },
+      "sf2_name": "iSetupParameters",
+      "sf2_source": "src/recovered/overlay_claude_co2.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported from SF2 src/recovered/overlay_claude_co2.c (iSetupParameters, SF2 branch claude/sf2-match-ovl 87b658e) by normalized-shape twin search; the complete SF3 retail body compiles exactly with SF3 call and data addresses. SF3 objective message tables start at gObjectives+0xF0 (SF2 +0xE0; the known 0x38->0x3C word shift). SF2-address labels renamed to their SF3 addresses.",
+      "name_source": "SF2 iSetupParameters (twin, same 508-byte extent)",
+      "compiler": "gcc-2.7.2-psx",
+      "report_unit": "MENU2_iSetupParameters_5E14"
+    },
+    {
+      "name": "iDrawInstructions",
+      "scope": "menu2_overlay",
+      "address": "0x801477CC",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 444,
+      "target_sha256": "2e699061abb48f76454ad6abe7f8746061aa1aac822783543beb6b73d5de11b5",
+      "target_file": "BIN/MENU2.OVL",
+      "target_file_offset": "0xE7C",
+      "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "source_path": "src/recovered/menu2_i_draw_instructions.c",
+      "linker_symbols": {
+        "TextRemoveWindow": "0x800A8920",
+        "TextRemoveWindowNow": "0x800A8984",
+        "TextSetWindowJustification": "0x800A8A40",
+        "TextSetWindowColor": "0x800A8B48",
+        "TextAddString": "0x800A9768",
+        "TextStringMakeNoise": "0x800A9F7C",
+        "TextStringLength": "0x800AA0A0",
+        "TextStringRect": "0x800AA2B4",
+        "TextMoveString": "0x800A9FD4",
+        "sprintf": "0x800F3170",
+        "strcpy": "0x800FB028",
+        "MenuGlobal_80117688": "0x80117688",
+        "MenuInstructionFormat_80146C28": "0x80146C28",
+        "MenuGlobal_8014F654": "0x8014F654",
+        "MenuGlobal_8014F658": "0x8014F658",
+        "MenuInstructionText_8014FB48": "0x8014FB48",
+        "MenuGlobal_8014F1E0": "0x8014F1E0"
+      },
+      "sf2_name": "",
+      "sf2_source": "",
+      "sf2_manifest": "",
+      "source_provenance": "Own reconstruction (Claude match-ovl round 1), the MENU2 copy of MENU iDrawInstructions; the constant 10 of the window-removal test is held in $v1 by a documented local register hint, as in MENU. Standalone .text pads 4 alignment zero bytes past the retail lease (user-approved padded row, flagged unowned_alignment_pad; credit is the routine's own size).",
+      "name_source": "SF2 SYPHON.MAP iDrawInstructions (same body as MENU +0xE9C)",
+      "compiler": "gcc-2.7.2-psx",
+      "report_unit": "MENU2_iDrawInstructions_0E7C",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
+    },
+    {
+      "name": "iMenuTextFinallyHere",
+      "scope": "menu2_overlay",
+      "address": "0x8014E148",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 396,
+      "target_sha256": "f50a9ec23d4aa70ce48425aa8e7488ae747e505ae35998e384b6f32296126ef7",
+      "target_file": "BIN/MENU2.OVL",
+      "target_file_offset": "0x77F8",
+      "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "source_path": "src/recovered/menu2_i_menu_text_finally_here.c",
+      "linker_symbols": {
+        "MenuGlobal_80120906": "0x80123666",
+        "MenuCallee_80022428": "0x80022BCC",
+        "MenuCallee_8008D7A0": "0x8008FFC4",
+        "MenuGlobal_8011F668": "0x801223B8",
+        "MenuGlobal_8014AC30": "0x8014F1D8",
+        "MenuGlobal_8014AC34": "0x8014F1DC",
+        "MenuGlobal_8014AC38": "0x8014F1E0",
+        "MenuGlobal_8014AC3C": "0x8014F1E4",
+        "MenuGlobal_8014B0D8": "0x8014F654",
+        "MenuGlobal_8014B0DC": "0x8014F658",
+        "MenuGlobal_8014B1B4": "0x8014F734",
+        "MenuGlobal_8014AEF4": "0x8014F478",
+        "MenuGlobal_8014AC40": "0x8014F1E8",
+        "MenuGlobal_8014AEF8": "0x8014F47C",
+        "MenuGlobal_8014AEE4": "0x8014F468",
+        "gInterface": "0x8011746C",
+        "mMenuStringTable": "0x8014FA50",
+        "mMainMenuWindow": "0x8014F1DC",
+        "mMainMenuEntries": "0x8014F2B4",
+        "gMultiPlayerFlag": "0x80122374",
+        "mMenuMode": "0x8014F478",
+        "mMenuChangeTime": "0x8014F46C",
+        "mSelectionRect": "0x8014F738",
+        "gSystemTick": "0x801223B8",
+        "EGSMiscMemcpy": "0x80010750",
+        "iMenuSetupTextPointers": "0x80147AB8",
+        "TextAddString": "0x800A9768",
+        "TextSetStringSpeed": "0x800A9EBC",
+        "TextStringLength": "0x800AA0A0",
+        "iMenuStop": "0x8014E74C",
+        "iMenuQuery": "0x80148180",
+        "iMenuAbortGame": "0x80147FA4",
+        "iChangeMain": "0x80148F70",
+        "D_8014F640": "0x8014F640",
+        "D_8014F648": "0x8014F648",
+        "D_8014F690": "0x8014F690",
+        "D_8014F694": "0x8014F694",
+        "D_8014F698": "0x8014F698",
+        "D_8014F69A": "0x8014F69A",
+        "D_8014F69C": "0x8014F69C",
+        "D_8014F69E": "0x8014F69E",
+        "D_8014F6A0": "0x8014F6A0",
+        "EGSDeviceControllerRead": "0x80022A60",
+        "iMenuPopMenu": "0x80147F04",
+        "MenuFunction_03648": "0x8014A248",
+        "MenuFunction_036E4": "0x8014A2E0",
+        "MenuFunction_06F4C": "0x8014D640",
+        "MenuGlobal_8014F47C": "0x8014F47C",
+        "POSITION": "0x80142EA8",
+        "SysPlaySong": "0x8008FA58",
+        "func_8014AC3C": "0x8014AC3C",
+        "gCheatInfo": "0x801223F4",
+        "gScreenOffset": "0x80121ACC",
+        "iChangeBriefing": "0x8014921C",
+        "MenuFunction_02A34": "0x80149384",
+        "MenuFunction_01CE4": "0x80148634",
+        "MenuFunction_03E8C": "0x8014A7DC",
+        "iMenuSetMenu": "0x80147B18",
+        "mCurItem": "0x8014F1E8",
+        "mMenuModes": "0x8014F480",
+        "gLevelNames": "0x8010F594",
+        "MenuShort_8012E2C4": "0x8012E2C4",
+        "MenuGlobal_80122720": "0x80122720",
+        "mMenuWindowB0": "0x8014F1D8",
+        "mMenuWindowB8": "0x8014F1E0",
+        "mMenuWindowBC": "0x8014F1E4",
+        "D_80146D34": "0x80146D34",
+        "D_80146D44": "0x80146D44",
+        "D_80146988": "0x80146988",
+        "D_80146978": "0x80146978",
+        "EGSDisplayPacketAreaMalloc": "0x80015CC0",
+        "TextActivateAllWindows": "0x800A8C34",
+        "StoreImage": "0x800F430C",
+        "PlasmaInitPalette": "0x800C4F10",
+        "PlasmaInit": "0x800C5278",
+        "MenuPlasmaCallee_800C5168": "0x800C5168",
+        "sprintf": "0x800F3170",
+        "LevelGetMenuHogHeader": "0x8002F2EC",
+        "OpenHogForStreaming": "0x800A6A18",
+        "StreamHogBlock": "0x800A6A70",
+        "TextSpriteInitialize": "0x800A86B4",
+        "TextAddWindow": "0x800A8700",
+        "TextSetWindowColor": "0x800A8B48",
+        "TextSetWindowJustification": "0x800A8A40",
+        "TextSetWindowMini": "0x800A8AEC",
+        "DrawSync": "0x800F4098",
+        "EGSDisplayBuildLineF": "0x80012D8C",
+        "EGSDisplayAddPoly": "0x80012960"
+      },
+      "sf2_name": "iMenuTextFinallyHere",
+      "sf2_source": "src/recovered/overlay_menu_ovlb7.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported from the SF2 reconstruction in src/recovered/overlay_menu_ovlb7.c (MIT); shares the SF3 MENU iMenuTextFinallyHere body with five main-menu items. Standalone .text pads 4 alignment zero bytes past the retail lease (user-approved padded row, flagged unowned_alignment_pad; credit is the routine's own size).",
+      "name_source": "SF2 SYPHON.MAP name iMenuTextFinallyHere of the counterpart routine (same body as the SF3 MENU placement apart from the item count)",
+      "compiler": "gcc-2.7.2-psx",
+      "report_unit": "MENU2_iMenuTextFinallyHere_77F8"
+    },
+    {
+      "name": "iMenuJoystickHandle",
+      "scope": "menu2_overlay",
+      "address": "0x8014D66C",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 2780,
+      "target_sha256": "b1e0a07630f6495aea47f004b7b093469ba7cd2c24cb97b2ecd87f0630a43713",
+      "target_file": "BIN/MENU2.OVL",
+      "target_file_offset": "0x6D1C",
+      "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "source_path": "src/recovered/menu2_i_menu_text_finally_here.c",
+      "linker_symbols": {
+        "MenuGlobal_80120906": "0x80123666",
+        "MenuCallee_80022428": "0x80022BCC",
+        "MenuCallee_8008D7A0": "0x8008FFC4",
+        "MenuGlobal_8011F668": "0x801223B8",
+        "MenuGlobal_8014AC30": "0x8014F1D8",
+        "MenuGlobal_8014AC34": "0x8014F1DC",
+        "MenuGlobal_8014AC38": "0x8014F1E0",
+        "MenuGlobal_8014AC3C": "0x8014F1E4",
+        "MenuGlobal_8014B0D8": "0x8014F654",
+        "MenuGlobal_8014B0DC": "0x8014F658",
+        "MenuGlobal_8014B1B4": "0x8014F734",
+        "MenuGlobal_8014AEF4": "0x8014F478",
+        "MenuGlobal_8014AC40": "0x8014F1E8",
+        "MenuGlobal_8014AEF8": "0x8014F47C",
+        "MenuGlobal_8014AEE4": "0x8014F468",
+        "gInterface": "0x8011746C",
+        "mMenuStringTable": "0x8014FA50",
+        "mMainMenuWindow": "0x8014F1DC",
+        "mMainMenuEntries": "0x8014F2B4",
+        "gMultiPlayerFlag": "0x80122374",
+        "mMenuMode": "0x8014F478",
+        "mMenuChangeTime": "0x8014F46C",
+        "mSelectionRect": "0x8014F738",
+        "gSystemTick": "0x801223B8",
+        "EGSMiscMemcpy": "0x80010750",
+        "iMenuSetupTextPointers": "0x80147AB8",
+        "TextAddString": "0x800A9768",
+        "TextSetStringSpeed": "0x800A9EBC",
+        "TextStringLength": "0x800AA0A0",
+        "iMenuStop": "0x8014E74C",
+        "iMenuQuery": "0x80148180",
+        "iMenuAbortGame": "0x80147FA4",
+        "iChangeMain": "0x80148F70",
+        "D_8014F640": "0x8014F640",
+        "D_8014F648": "0x8014F648",
+        "D_8014F690": "0x8014F690",
+        "D_8014F694": "0x8014F694",
+        "D_8014F698": "0x8014F698",
+        "D_8014F69A": "0x8014F69A",
+        "D_8014F69C": "0x8014F69C",
+        "D_8014F69E": "0x8014F69E",
+        "D_8014F6A0": "0x8014F6A0",
+        "EGSDeviceControllerRead": "0x80022A60",
+        "iMenuPopMenu": "0x80147F04",
+        "MenuFunction_03648": "0x8014A248",
+        "MenuFunction_036E4": "0x8014A2E0",
+        "MenuFunction_06F4C": "0x8014D640",
+        "MenuGlobal_8014F47C": "0x8014F47C",
+        "POSITION": "0x80142EA8",
+        "SysPlaySong": "0x8008FA58",
+        "func_8014AC3C": "0x8014AC3C",
+        "gCheatInfo": "0x801223F4",
+        "gScreenOffset": "0x80121ACC",
+        "iChangeBriefing": "0x8014921C",
+        "MenuFunction_02A34": "0x80149384",
+        "MenuFunction_01CE4": "0x80148634",
+        "MenuFunction_03E8C": "0x8014A7DC",
+        "iMenuSetMenu": "0x80147B18",
+        "mCurItem": "0x8014F1E8",
+        "mMenuModes": "0x8014F480",
+        "gLevelNames": "0x8010F594",
+        "MenuShort_8012E2C4": "0x8012E2C4",
+        "MenuGlobal_80122720": "0x80122720",
+        "mMenuWindowB0": "0x8014F1D8",
+        "mMenuWindowB8": "0x8014F1E0",
+        "mMenuWindowBC": "0x8014F1E4",
+        "D_80146D34": "0x80146D34",
+        "D_80146D44": "0x80146D44",
+        "D_80146988": "0x80146988",
+        "D_80146978": "0x80146978",
+        "EGSDisplayPacketAreaMalloc": "0x80015CC0",
+        "TextActivateAllWindows": "0x800A8C34",
+        "StoreImage": "0x800F430C",
+        "PlasmaInitPalette": "0x800C4F10",
+        "PlasmaInit": "0x800C5278",
+        "MenuPlasmaCallee_800C5168": "0x800C5168",
+        "sprintf": "0x800F3170",
+        "LevelGetMenuHogHeader": "0x8002F2EC",
+        "OpenHogForStreaming": "0x800A6A18",
+        "StreamHogBlock": "0x800A6A70",
+        "TextSpriteInitialize": "0x800A86B4",
+        "TextAddWindow": "0x800A8700",
+        "TextSetWindowColor": "0x800A8B48",
+        "TextSetWindowJustification": "0x800A8A40",
+        "TextSetWindowMini": "0x800A8AEC",
+        "DrawSync": "0x800F4098",
+        "EGSDisplayBuildLineF": "0x80012D8C",
+        "EGSDisplayAddPoly": "0x80012960"
+      },
+      "sf2_name": "iMenuJoystickHandle",
+      "sf2_source": "src/recovered/overlay_claude_co1.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported from SF2 src/recovered/overlay_claude_co1.c (iMenuJoystickHandle, SF2 branch claude/sf2-match-ovl a9e5897) by normalized-shape twin search; the complete SF3 retail body compiles exactly with SF3 call and data addresses. MENU2 checks two cheat sequences (SF2 three) and its scroll-repeat window is items 2-4 of menu 3 (SF2 4-6); the two switch tables are checked at their retail .rdata address. SF2-address labels renamed to their SF3 addresses.",
+      "name_source": "SF2 iMenuJoystickHandle (twin, same 2,780-byte extent; SF2 SYPHON.MAP order iMenuMoveCursor, iMenuJoystickHandle, iMenuTextFinallyHere matches the SF3 layout)",
+      "compiler": "gcc-2.7.2-psx",
+      "rdata_address": "0x80146CE8",
+      "rdata_sha256": "d8c66339d808f7d3bf0c334b41f27f5eb33ea93e4530bb363d3711e50fbca46b",
+      "report_unit": "MENU2_iMenuJoystickHandle_6D1C"
+    },
+    {
+      "name": "iMenuAllocate",
+      "scope": "menu2_overlay",
+      "address": "0x8014E2D4",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 944,
+      "target_sha256": "67ec42d629b510fa04e77e19138e98a718c3e230afa87d790926ee1c7782c29c",
+      "target_file": "BIN/MENU2.OVL",
+      "target_file_offset": "0x7984",
+      "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "source_path": "src/recovered/menu2_i_menu_text_finally_here.c",
+      "linker_symbols": {
+        "MenuGlobal_80120906": "0x80123666",
+        "MenuCallee_80022428": "0x80022BCC",
+        "MenuCallee_8008D7A0": "0x8008FFC4",
+        "MenuGlobal_8011F668": "0x801223B8",
+        "MenuGlobal_8014AC30": "0x8014F1D8",
+        "MenuGlobal_8014AC34": "0x8014F1DC",
+        "MenuGlobal_8014AC38": "0x8014F1E0",
+        "MenuGlobal_8014AC3C": "0x8014F1E4",
+        "MenuGlobal_8014B0D8": "0x8014F654",
+        "MenuGlobal_8014B0DC": "0x8014F658",
+        "MenuGlobal_8014B1B4": "0x8014F734",
+        "MenuGlobal_8014AEF4": "0x8014F478",
+        "MenuGlobal_8014AC40": "0x8014F1E8",
+        "MenuGlobal_8014AEF8": "0x8014F47C",
+        "MenuGlobal_8014AEE4": "0x8014F468",
+        "gInterface": "0x8011746C",
+        "mMenuStringTable": "0x8014FA50",
+        "mMainMenuWindow": "0x8014F1DC",
+        "mMainMenuEntries": "0x8014F2B4",
+        "gMultiPlayerFlag": "0x80122374",
+        "mMenuMode": "0x8014F478",
+        "mMenuChangeTime": "0x8014F46C",
+        "mSelectionRect": "0x8014F738",
+        "gSystemTick": "0x801223B8",
+        "EGSMiscMemcpy": "0x80010750",
+        "iMenuSetupTextPointers": "0x80147AB8",
+        "TextAddString": "0x800A9768",
+        "TextSetStringSpeed": "0x800A9EBC",
+        "TextStringLength": "0x800AA0A0",
+        "iMenuStop": "0x8014E74C",
+        "iMenuQuery": "0x80148180",
+        "iMenuAbortGame": "0x80147FA4",
+        "iChangeMain": "0x80148F70",
+        "D_8014F640": "0x8014F640",
+        "D_8014F648": "0x8014F648",
+        "D_8014F690": "0x8014F690",
+        "D_8014F694": "0x8014F694",
+        "D_8014F698": "0x8014F698",
+        "D_8014F69A": "0x8014F69A",
+        "D_8014F69C": "0x8014F69C",
+        "D_8014F69E": "0x8014F69E",
+        "D_8014F6A0": "0x8014F6A0",
+        "EGSDeviceControllerRead": "0x80022A60",
+        "iMenuPopMenu": "0x80147F04",
+        "MenuFunction_03648": "0x8014A248",
+        "MenuFunction_036E4": "0x8014A2E0",
+        "MenuFunction_06F4C": "0x8014D640",
+        "MenuGlobal_8014F47C": "0x8014F47C",
+        "POSITION": "0x80142EA8",
+        "SysPlaySong": "0x8008FA58",
+        "func_8014AC3C": "0x8014AC3C",
+        "gCheatInfo": "0x801223F4",
+        "gScreenOffset": "0x80121ACC",
+        "iChangeBriefing": "0x8014921C",
+        "MenuFunction_02A34": "0x80149384",
+        "MenuFunction_01CE4": "0x80148634",
+        "MenuFunction_03E8C": "0x8014A7DC",
+        "iMenuSetMenu": "0x80147B18",
+        "mCurItem": "0x8014F1E8",
+        "mMenuModes": "0x8014F480",
+        "gLevelNames": "0x8010F594",
+        "MenuShort_8012E2C4": "0x8012E2C4",
+        "MenuGlobal_80122720": "0x80122720",
+        "mMenuWindowB0": "0x8014F1D8",
+        "mMenuWindowB8": "0x8014F1E0",
+        "mMenuWindowBC": "0x8014F1E4",
+        "D_80146D34": "0x80146D34",
+        "D_80146D44": "0x80146D44",
+        "D_80146988": "0x80146988",
+        "D_80146978": "0x80146978",
+        "EGSDisplayPacketAreaMalloc": "0x80015CC0",
+        "TextActivateAllWindows": "0x800A8C34",
+        "StoreImage": "0x800F430C",
+        "PlasmaInitPalette": "0x800C4F10",
+        "PlasmaInit": "0x800C5278",
+        "MenuPlasmaCallee_800C5168": "0x800C5168",
+        "sprintf": "0x800F3170",
+        "LevelGetMenuHogHeader": "0x8002F2EC",
+        "OpenHogForStreaming": "0x800A6A18",
+        "StreamHogBlock": "0x800A6A70",
+        "TextSpriteInitialize": "0x800A86B4",
+        "TextAddWindow": "0x800A8700",
+        "TextSetWindowColor": "0x800A8B48",
+        "TextSetWindowJustification": "0x800A8A40",
+        "TextSetWindowMini": "0x800A8AEC",
+        "DrawSync": "0x800F4098",
+        "EGSDisplayBuildLineF": "0x80012D8C",
+        "EGSDisplayAddPoly": "0x80012960"
+      },
+      "sf2_name": "",
+      "sf2_source": "",
+      "sf2_manifest": "",
+      "source_provenance": "Ported from the SF3 MENU placement MenuFunction_07E20 (src/recovered/menu_i_menu_text_finally_here.c, itself from SF2 src/recovered/overlay_menu_ovlb7.c) by normalized-shape search with aligned symbol relink; the complete SF3 retail body compiles exactly with MENU2 call and data addresses. MENU2 streams 0xC000 bytes of the menu HOG block (MENU 0x17000) and builds five frame-line rows (MENU six).",
+      "name_source": "SF2 SYPHON.MAP iMenuAllocate by map order (iMenuJoystickHandle, iMenuTextFinallyHere, iMenuAllocate, iMenuStart; the MAP build places it between iMenuTextFinallyHere and iMenuStart, matching this slot and its role of allocating the menu work area). Map-order name, not a body twin.",
+      "compiler": "gcc-2.7.2-psx",
+      "report_unit": "MENU2_iMenuAllocate_7984"
+    },
+    {
+      "name": "iChangeWeapon",
+      "scope": "menu2_overlay",
+      "address": "0x80149B5C",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 456,
+      "target_sha256": "92b556f52b03a2215aeeebe6f2bc740bb95d8ed4281457ae6cfbb467779d1dd2",
+      "target_file": "BIN/MENU2.OVL",
+      "target_file_offset": "0x320C",
+      "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "source_path": "src/recovered/menu2_i_change_weapon.c",
+      "linker_symbols": {
+        "D_80146C34": "0x80146C34",
+        "D_8014FBC4": "0x8014FBC4",
+        "EGSDisplayAddSprite": "0x800128E4",
+        "EGSDisplayDeleteSprite": "0x80012918",
+        "MenuFunction_01F44": "0x80148A20",
+        "MenuGlobal_80117688": "0x80117688",
+        "MenuGlobal_8014F734": "0x8014F734",
+        "TextAddPersistentString": "0x800A9C24",
+        "TextRemoveString": "0x800A9D58",
+        "TextReplaceString": "0x800AAC9C",
+        "TextSetStringIntensity": "0x800AAC44",
+        "WeaponMakeRoundsString": "0x80068078",
+        "gPlayerInfo": "0x8012D79C",
+        "gTextCamera": "0x80122720",
+        "gWeaponInfo": "0x80132B70",
+        "iChangeGeneric": "0x80148DBC",
+        "iDrawInstructions": "0x801477CC",
+        "mCurItem": "0x8014F1E8",
+        "strcpy": "0x800FB028"
+      },
+      "sf2_name": "iChangeWeapon",
+      "sf2_source": "src/recovered/overlay_sweep_round14.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported from SF2 src/recovered/overlay_sweep_round14.c (iChangeWeapon, SF2 637040a) by normalized-shape twin search; the complete SF3 retail body compiles exactly with SF3 call and data addresses. SF3 sprite records at MenuGlobal+0x1DCCC (SF2 +0x1CFF4), rounds-string font at +0x5760 (SF2 +0x4A58) and a 32-byte text buffer (SF2 24). SF2-address labels renamed to their SF3 addresses. Standalone .text pads 8 alignment zero bytes past the retail lease (user-approved padded row, flagged unowned_alignment_pad; credit is the routine's own size).",
+      "name_source": "SF2 twin iChangeWeapon (SF2 SYPHON.MAP)",
+      "compiler": "gcc-2.7.2-psx",
+      "report_unit": "MENU2_iChangeWeapon_320C",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
+    },
+    {
+      "name": "iChangeMain",
+      "scope": "menu2_overlay",
+      "address": "0x80148F70",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 684,
+      "target_sha256": "2ebdc89d2896379957e4cdae119210980936fad2df08c2c1ed87dc197f5fa0fe",
+      "target_file": "BIN/MENU2.OVL",
+      "target_file_offset": "0x2620",
+      "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "source_path": "src/recovered/menu2_i_change_main.c",
+      "linker_symbols": {
+        "D_8014F470": "0x8014F470",
+        "MenuGlobal_80117688": "0x80117688",
+        "MenuGlobal_8014F1D8": "0x8014F1D8",
+        "MenuGlobal_8014F1E4": "0x8014F1E4",
+        "SysPlaySong": "0x8008FA58",
+        "TextRemoveWindow": "0x800A8920",
+        "TextSetStringIntensity": "0x800AAC44",
+        "TextSetWindowJustification": "0x800A8A40",
+        "WeaponNumAvailable": "0x80065494",
+        "gBriefings": "0x80122318",
+        "gPlayerInfo": "0x8012D79C",
+        "gSystemTick": "0x801223B8",
+        "iDrawInstructions": "0x801477CC",
+        "iSetSelection": "0x80147988",
+        "mCurItem": "0x8014F1E8",
+        "mMainMenuEntries": "0x8014F2B4",
+        "mMenuChangeTime": "0x8014F46C",
+        "mMenuModes": "0x8014F480"
+      },
+      "sf2_name": "iChangeMain",
+      "sf2_source": "src/recovered/overlay_claude_co2.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported from SF2 src/recovered/overlay_claude_co2.c (iChangeMain, SF2 branch claude/sf2-match-ovl 87b658e) by normalized-shape twin search; the complete SF3 retail body compiles exactly with SF3 call and data addresses. MENU2 has five main-menu items (0-4): items 0-2 and item 3 without a second briefing page show the short help, the weapons-unavailable test compares against item 666 (never true in MENU2); polygons at MenuGlobal+0x69D0 (SF2 +0x5CF8). Exact at its own bytes; the standalone .text pads 4 alignment zero bytes past the retail lease (unowned_alignment_pad). SF2-address labels renamed to their SF3 addresses.",
+      "name_source": "SF2 iChangeMain (twin, same 684-byte extent)",
+      "compiler": "gcc-2.7.2-psx",
+      "report_unit": "MENU2_iChangeMain_2620",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
+    },
+    {
+      "name": "iMenuStop",
+      "scope": "menu2_overlay",
+      "address": "0x8014E74C",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 1092,
+      "target_sha256": "c674f5c74198de5dd6376d78fba776f0aa40bfbe5ca337482940e0ebba66df8c",
+      "target_file": "BIN/MENU2.OVL",
+      "target_file_offset": "0x7DFC",
+      "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "source_path": "src/recovered/menu2_i_menu_stop.c",
+      "linker_symbols": {
+        "D_80121F14": "0x80121F14",
+        "D_8013A6E0": "0x8013A6E0",
+        "D_80146988": "0x80146988",
+        "D_80146C34": "0x80146C34",
+        "D_8014F1F0": "0x8014F1F0",
+        "D_8014F470": "0x8014F470",
+        "DrawSync": "0x800F4098",
+        "EGSDisplayDeletePoly": "0x800129C8",
+        "EGSDisplayPacketAreaFree": "0x80015D50",
+        "InterfaceForceOff": "0x80058EE4",
+        "InterfaceSetMode": "0x80062D10",
+        "LoadImage": "0x800F42AC",
+        "iMenuPopMenu": "0x80147F04",
+        "MenuGlobal_80117688": "0x80117688",
+        "MenuGlobal_80123666": "0x80123666",
+        "MenuGlobal_8014F1D8": "0x8014F1D8",
+        "MenuGlobal_8014F1DC": "0x8014F1DC",
+        "MenuGlobal_8014F1E0": "0x8014F1E0",
+        "MenuGlobal_8014F1E4": "0x8014F1E4",
+        "MenuGlobal_8014F468": "0x8014F468",
+        "MenuGlobal_8014F734": "0x8014F734",
+        "StreamVramPage": "0x800A4AC8",
+        "SysPlaySong": "0x8008FA58",
+        "SysStatePop": "0x8002C728",
+        "TextActivateAllWindows": "0x800A8C34",
+        "TextRemoveString": "0x800A9D58",
+        "TextRemoveWindowNow": "0x800A8984",
+        "TextReplaceString": "0x800AAC9C",
+        "gSystemTick": "0x801223B8",
+        "gTextCamera": "0x80122720",
+        "mCurItem": "0x8014F1E8",
+        "mMenuChangeTime": "0x8014F46C",
+        "mMenuMode": "0x8014F478",
+        "mMenuModes": "0x8014F480"
+      },
+      "sf2_name": "menu_0805C",
+      "sf2_source": "src/recovered/overlay_sweep_round14.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported from SF2 src/recovered/overlay_sweep_round14.c (menu_0805C, SF2 main 0dbdc76) by normalized-shape twin search with aligned symbol relink; the complete SF3 retail body compiles exactly with SF3 call and data addresses. SF3 menu-area poly ranges move +0xCD8 (0x4CD8..0x5F38 -> 0x59B0..0x6C10) and the fade/plasma block +0xD58 (0x1D538/0x1D558 -> 0x1E290/0x1E2B0); SF3 also restores VRAM page 0x1D. SF2-address labels renamed to their SF3 addresses. MENU2 has five main-menu items, so the item poly range ends at +0x6BB0 (MENU +0x6C10). Exact at its own bytes; the standalone .text pads 12 alignment zero bytes past the retail lease (unowned_alignment_pad).",
+      "name_source": "SF2 SYPHON.MAP iMenuStop by map order (iMenuStart, iMenuStop, iCreateMultiString; the SF2 twin is the unnamed menu_0805C) and the existing SF3 linker symbol iMenuStop at this address",
+      "compiler": "gcc-2.7.2-psx",
+      "report_unit": "MENU2_iMenuStop_7DFC",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     }
   ]
 }
