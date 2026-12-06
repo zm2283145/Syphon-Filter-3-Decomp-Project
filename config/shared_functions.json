@@ -52646,6 +52646,78 @@
       "source_project": "sf3_reconstruction",
       "source_provenance": "Own SF3 reconstruction from the retail code (group record as a struct, particle pool record with a 2-bit camera bitfield). Name from the SF2 prototype SYPHON.MAP (disc4): ParticleFree at 0x80069B2C, unique best opcode-shape twin (ratio 1.000). Whole function rebuilds byte-exact against SF3 retail.",
       "target_sha256": "d0cf1e2ee6113ff05b3b66c5dbcc84e784fbf38a096ed499bea15b6df62cd9b9"
+    },
+    {
+      "address": "0x80078B94",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gMultiPlayerFlag"
+      ],
+      "linker_symbols": {
+        "D_801224B8": "0x801224B8",
+        "D_8012252C": "0x8012252C",
+        "EGSDisplayTransformWorldToScreen": "0x800107B4",
+        "ParticleFree": "0x8006EFBC",
+        "_gp": "0x80121938",
+        "camera2Particle": "0x80122544",
+        "cosTable": "0x80136930",
+        "gMultiPlayerFlag": "0x80122374",
+        "particleUpdatePolyCamera2": "0x8007759C",
+        "player2UpdateFlag": "0x80122548"
+      },
+      "name": "ParticleUpdateShell",
+      "size": 768,
+      "source_path": "src/recovered/particle_update_shell.c",
+      "source_project": "sf3_reconstruction",
+      "source_provenance": "Own SF3 reconstruction from the retail code (group and particle records as structs; update order x, vy, y, z). Name from the SF2 prototype SYPHON.MAP (disc4): ParticleUpdateShell at 0x80073450, unique best opcode-shape twin (ratio 1.000). Whole function rebuilds byte-exact against SF3 retail.",
+      "target_sha256": "ad4bc2f47850d05fe459b601d1d8b35c27b76e029072efd11eee1833f6cb40a2"
+    },
+    {
+      "address": "0x8003879C",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "ApplyMatrixLV": "0x800F3C60",
+        "D_8010C1A8": "0x8010C1A8",
+        "EGSFrameTransformVector": "0x80025E54",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "GameCameraGobjGetDefaultFrameOffset": "0x80032300",
+        "LevelGetPathInfo": "0x8002DF1C",
+        "RotMatrixYXZ": "0x800F9938",
+        "_gp": "0x80121938",
+        "func_800B7E14": "0x800B7E14",
+        "gameObjectsInfo": "0x80121BFC",
+        "memset": "0x800F6F00"
+      },
+      "name": "iGameCameraFixUpLastPathPointOfScriptedCamera",
+      "size": 1080,
+      "source_path": "src/recovered/i_game_camera_fix_up_last_path_point_of_scripted_camera.c",
+      "source_project": "sf3_reconstruction",
+      "source_provenance": "Port of SF2 claude/sf2-match-main 96394ab iGameCameraFixUpLastPathPointOfScriptedCamera (src/recovered/sf2_claude_main_r16.c, SF2 0x80037954, 1080 bytes, all opcodes equal); SF3 layout shift only (gobj sub-object camera pointer +0xF8, SF2 +0xE0; SF3 address names D_8010C1A8 and func_800B7E14). Name from the SF2 prototype SYPHON.MAP (PSRM0135.10, 0x80037AF0). Whole function rebuilds byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "8363a8546d314a364357450d16aedd7e98b1174bd6528f4ed95d8dc7a424c9b0"
+    },
+    {
+      "address": "0x800519A8",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "JoystickGobjIsInFastWalkBack": "0x80051914",
+        "_gp": "0x80121938",
+        "gPlayerInfo": "0x8012D79C",
+        "sf_gPlayer2Info": "0x8012DD30"
+      },
+      "name": "JoystickGobjShouldCollideWithEdges",
+      "size": 676,
+      "source_path": "src/recovered/joystick_gobj_should_collide_with_edges.c",
+      "source_project": "sf3_reconstruction",
+      "source_provenance": "Port of SF2 claude/sf2-match-main 96394ab JoystickGobjShouldCollideWithEdges (src/recovered/sf2_claude_main_r15.c, SF2 0x80050448, 676 bytes, all opcodes equal); SF3 layout shift only (gobj sub-object joystick pointer +0xF4, SF2 +0xDC). Name from the SF2 prototype SYPHON.MAP (PSRM0135.10, 0x8004FC90). Whole function rebuilds byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "ed5029eec0c89a84e33afa26af8782ee036baaba1ee8f5cd79023c1f2db75d12"
     }
   ]
 }
