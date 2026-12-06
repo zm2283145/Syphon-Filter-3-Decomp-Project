@@ -8356,6 +8356,138 @@
       "source_provenance": "Written from the SF3 retail disassembly with SF2 src/recovered/overlay_claude_co11.c (INTERACTObjInit, SF2 INIT +0x7A08, 608 bytes; claude/sf2-match-ovl edb8dc8 co11) as the guide (xsim3 shape ratio 0.70). SF3 differences pinned by the retail body: two arguments (no flags), type 11 sets f9=0x40, state 0x21 and records the first such object id in 0x80121D5C before TargetInitGobj and the +0x27 bit 1 mark; a new first type-0x6B branch (f9=0x40, flags 0xFF, state 0x24, first id in 0x80121D68 plus SysPostMessage(27, 3, id, id, 0, 0, 0, 0)) shares that tail; the later type-0x6B test is unreachable but present in the retail body (dead compare kept); state ids 0x24/0x22/0x19 (SF2 0x1B/0x19/0x1F); no level-7 type-0x31 call. The complete SF3 retail body compiles exactly.",
       "name_source": "SF2 twin INTERACTObjInit~ (claude/sf2-match-ovl co11; SYPHON.MAP init.text order and only caller OBJ_INTR.BNR there); same position before iFinishBeaconLightInit/LIGHTObjInit in both games, size differs (SF3 640, SF2 608).",
       "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "Title2Function_03928",
+      "scope": "title2_overlay",
+      "address": "0x80154278",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 388,
+      "target_sha256": "def629f4739c71ec7dbe4e5538b870df414c56285d6b1a3e5c711de209dc041b",
+      "target_file": "BIN/TITLE2.OVL",
+      "target_file_offset": "0x3928",
+      "target_file_sha256": "e26d0786c2f67950faf0de9055738e155776e2f03697b958023974ac230d0efe",
+      "source_path": "src/recovered/title2_function_03928.c",
+      "linker_symbols": {
+        "D_8015106C": "0x8015106C",
+        "D_8015C7E8": "0x8015C7E8",
+        "D_8015C9E8": "0x8015C9E8",
+        "D_8015E8E0": "0x8015E8E0",
+        "D_8015E974": "0x8015E974",
+        "func_80148FC4": "0x80148FC4",
+        "func_801495A8": "0x801495A8",
+        "Title2Function_036B8": "0x80154008",
+        "iCardCheckError": "0x801543FC",
+        "iCardWaitForCompletion": "0x80154114",
+        "iOperationFlush": "0x80153270",
+        "iOperationPush": "0x8015318C",
+        "iQuery": "0x801533A8",
+        "Title2ShowQuery_2D04": "0x80153654",
+        "mCardFailedCallback": "0x8015CCE0",
+        "mData": "0x8015E5F0",
+        "sprintf": "0x800F3170",
+        "strcmp": "0x800FB018",
+        "strcpy": "0x800FB028",
+        "titleCardFileTemplate": "0x80150ED4"
+      },
+      "sf2_name": "title_0369C",
+      "sf2_source": "src/recovered/overlay_claude_co12.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported from SF2 src/recovered/overlay_claude_co12.c (title_0369C, SF2 TITLE +0x369C, 388 bytes; claude/sf2-match-ovl 71e5ca4 (co12)) found by difflib shape similarity against every matched SF1/SF2 body (xsim3, shape ratio 1.0) with aligned symbol relink, compiled with gcc-2.7.2-psx against the SF3 include tree. Identical shape; only relinked addresses differ. The complete SF3 retail body compiles exactly.",
+      "name_source": "Offset placeholder: the SF2 twin title_0369C (claude/sf2-match-ovl co12) is itself named by its SF2 TITLE.OVL offset (no SYPHON.MAP name); identical instruction shape and size in SF3.",
+      "compiler": "gcc-2.7.2-psx",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
+    },
+    {
+      "name": "Title2Function_07894",
+      "scope": "title2_overlay",
+      "address": "0x801581E4",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 388,
+      "target_sha256": "8d74134926c21280e92886cd233c60a4aa3d1e017e4190d04683d17dc849892a",
+      "target_file": "BIN/TITLE2.OVL",
+      "target_file_offset": "0x7894",
+      "target_file_sha256": "e26d0786c2f67950faf0de9055738e155776e2f03697b958023974ac230d0efe",
+      "source_path": "src/recovered/title2_function_07894.c",
+      "linker_symbols": {
+        "EGSDisplayAddSprite": "0x800128E4",
+        "EGSDisplayDeleteSprite": "0x80012918",
+        "EGSTextureSetSpriteTransparency": "0x800261C0",
+        "gTextCamera": "0x80122720"
+      },
+      "sf2_name": "title_06BB0",
+      "sf2_source": "src/recovered/overlay_claude_co12.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported from SF2 src/recovered/overlay_claude_co12.c (title_06BB0, SF2 TITLE +0x6BB0, 388 bytes; claude/sf2-match-ovl 71e5ca4 (co12)) found by difflib shape similarity against every matched SF1/SF2 body (xsim3, shape ratio 1.0) with aligned symbol relink, compiled with gcc-2.7.2-psx against the SF3 include tree. Identical shape; only relinked addresses differ. The complete SF3 retail body compiles exactly.",
+      "name_source": "Offset placeholder: the SF2 twin title_06BB0 (claude/sf2-match-ovl co12) is itself named by its SF2 TITLE.OVL offset (no SYPHON.MAP name); identical instruction shape and size in SF3.",
+      "compiler": "gcc-2.7.2-psx",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
+    },
+    {
+      "name": "Title2Function_04954",
+      "scope": "title2_overlay",
+      "address": "0x801552A4",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 368,
+      "target_sha256": "caeed3e28a0ceab509ed6dd891f05ac0834d3d51dc6eda5129ce7223af23559e",
+      "target_file": "BIN/TITLE2.OVL",
+      "target_file_offset": "0x4954",
+      "target_file_sha256": "e26d0786c2f67950faf0de9055738e155776e2f03697b958023974ac230d0efe",
+      "source_path": "src/recovered/title2_function_04954.c",
+      "linker_symbols": {
+        "D_80151144": "0x80151144",
+        "mCurItem": "0x8015CCD4",
+        "D_8015CD64": "0x8015CD64",
+        "D_8015E96C": "0x8015E96C",
+        "D_8015E970": "0x8015E970",
+        "SysPlaySong": "0x8008FA58",
+        "iQuery": "0x801533A8",
+        "iTitlePushMode": "0x80152B1C",
+        "Title2PushModeIfSet_4930": "0x80155280",
+        "iTitleRestart": "0x8015330C",
+        "mData": "0x8015E5F0",
+        "mNumSyphonFiles": "0x8015E318",
+        "mSettingsExist": "0x8015E5B8",
+        "sprintf": "0x800F3170",
+        "titleCardGameFileTemplate": "0x80150EEC",
+        "title2SaveEntries_8015CC5C": "0x8015CC5C"
+      },
+      "sf2_name": "title_04A18",
+      "sf2_source": "src/recovered/overlay_claude_co12.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported from SF2 src/recovered/overlay_claude_co12.c (title_04A18, SF2 TITLE +0x4A18, 368 bytes; claude/sf2-match-ovl 71e5ca4 (co12)) found by difflib shape similarity against every matched SF1/SF2 body (xsim3, shape ratio 1.0) with aligned symbol relink, compiled with gcc-2.7.2-psx against the SF3 include tree. Identical shape; only relinked addresses differ. The entry table D_80156B6C maps to 0x8015CC5C (0x78 below mCurItem, as in SF2). The complete SF3 retail body compiles exactly.",
+      "name_source": "Offset placeholder: the SF2 twin title_04A18 (claude/sf2-match-ovl co12) is itself named by its SF2 TITLE.OVL offset (no SYPHON.MAP name); identical instruction shape and size in SF3.",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "Title2Function_036B8",
+      "scope": "title2_overlay",
+      "address": "0x80154008",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 268,
+      "target_sha256": "4e1cf0f513d8421bd2802d3103947d4f84b1ff98b3b9da2fd67c1be28eb367bb",
+      "target_file": "BIN/TITLE2.OVL",
+      "target_file_offset": "0x36B8",
+      "target_file_sha256": "e26d0786c2f67950faf0de9055738e155776e2f03697b958023974ac230d0efe",
+      "source_path": "src/recovered/title2_function_036b8.c",
+      "linker_symbols": {
+        "strlen": "0x800FB5B4"
+      },
+      "sf2_name": "title_0342C",
+      "sf2_source": "src/recovered/overlay_claude_co12.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported from SF2 src/recovered/overlay_claude_co12.c (title_0342C, SF2 TITLE +0x342C, 268 bytes; claude/sf2-match-ovl 71e5ca4 (co12)) found by difflib shape similarity against every matched SF1/SF2 body (xsim3, shape ratio 1.0) with aligned symbol relink, compiled with gcc-2.7.2-psx against the SF3 include tree. Identical shape; only relinked addresses differ. The 91-entry switch jump table is checked at its retail .rdata address 0x80150F00. The complete SF3 retail body compiles exactly.",
+      "name_source": "Offset placeholder: the SF2 twin title_0342C (claude/sf2-match-ovl co12) is itself named by its SF2 TITLE.OVL offset (no SYPHON.MAP name); identical instruction shape and size in SF3.",
+      "compiler": "gcc-2.7.2-psx",
+      "rdata_address": "0x80150F00",
+      "rdata_sha256": "5be9a8efb2c20476080883b49cf75309796f6a213445dbd506e4cf8fa6152265",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
     }
   ]
 }
