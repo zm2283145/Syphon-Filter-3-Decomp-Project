@@ -9149,6 +9149,67 @@
       "unowned_alignment_pad": {
         "bytes": 8
       }
+    },
+    {
+      "name": "iRemoveMaps",
+      "scope": "menu_overlay",
+      "address": "0x80149E0C",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 444,
+      "target_sha256": "9f3399aa7824921e28621e2340811c0ee3ebb71284626e2e8932f0f41f8c962b",
+      "target_file": "BIN/MENU.OVL",
+      "target_file_offset": "0x34BC",
+      "target_file_sha256": "59c51285dd19a05aa4c69b41f9f7bceb6c90128726be2dac40437fdb2b4c8f97",
+      "source_path": "src/recovered/menu_i_remove_maps.c",
+      "linker_symbols": {
+        "D_80146978": "0x80146978",
+        "D_8014FC68": "0x8014FC68",
+        "EGSDisplayDeletePoly": "0x800129C8",
+        "EGSDisplayDeleteSprite": "0x80012918",
+        "MenuGlobal_80117688": "0x80117688",
+        "MenuGlobal_8014F6C4": "0x8014F6C4",
+        "PlasmaInitPalette": "0x800C4F10",
+        "StreamSynchronous": "0x800A6998",
+        "TextSetStringIntensity": "0x800AAC44",
+        "gTextCamera": "0x80122720",
+        "iSetTargetRect": "0x801479A8"
+      },
+      "sf2_name": "sf_func_80145268",
+      "sf2_source": "src/recovered/overlay_sweep_round6.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported from SF2 src/recovered/overlay_sweep_round6.c (sf_func_80145268, SF2 MENU +0x3118, shape 1.0) with the SF3 work-area shift (+0xCD8) and 11 map markers. Round-7 near miss solved without byte-offset arithmetic: the map markers are an array of 64-byte records in the menu work-area struct; testing (base->pq + i)->active and deleting &base->pq[i] gives retail's two address forms. No register hints, no flags, no forcing. The complete retail body compiles exactly; the standalone .text pads 4 alignment zero bytes past the retail lease (flagged unowned_alignment_pad).",
+      "name_source": "SF2 SYPHON.MAP order and size: iChangeWeapon, iLeaveOptions (80 bytes), iRemoveMaps (444 bytes, 0x801495C4..0x80149780), iLeaveCentering; SF2's credited sf_func_80145268 (MENU +0x3118, 444 bytes) sits exactly there, and SF3 MENU +0x34BC (444 bytes) follows MenuFunction_030C8 (80 bytes) and precedes iLeaveCentering. The routine deletes the map sprites and marker quads.",
+      "compiler": "gcc-2.7.2-psx",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
+    },
+    {
+      "name": "iFlashMapMarkers",
+      "scope": "menu_overlay",
+      "address": "0x8014D3C0",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 816,
+      "target_sha256": "61fa5a4c785f72cae377ea375a34191d0547a50069e653349a0207acaea242fe",
+      "target_file": "BIN/MENU.OVL",
+      "target_file_offset": "0x6A70",
+      "target_file_sha256": "59c51285dd19a05aa4c69b41f9f7bceb6c90128726be2dac40437fdb2b4c8f97",
+      "source_path": "src/recovered/menu_i_flash_map_markers.c",
+      "linker_symbols": {
+        "MenuGlobal_80117688": "0x80117688",
+        "mCurItem": "0x8014F6C0",
+        "gSysInfo": "0x8012E2C4",
+        "menuLevelInfo_80146AF8": "0x80146AF8",
+        "InterfacePlaceQuad": "0x80058FEC",
+        "rcos": "0x800F92A4",
+        "gSystemTick": "0x801223B8"
+      },
+      "sf2_name": "",
+      "sf2_source": "",
+      "sf2_manifest": "",
+      "source_provenance": "Written for SF3 from the retail disassembly (no SF1/SF2 source; SF2 MENU +0x68C0 is the uncredited SF2 counterpart, shape 0.805). The current marker is &base->pq[mCurItem] in the marker array (base + (i*64 + 0x1DFCC), as retail). No register hints, no flags, no forcing. The complete retail body compiles exactly and its .text is exactly the retail allocation.",
+      "name_source": "SF2 SYPHON.MAP order and size: iInitializeController, iStartSwap (84), iFlashMapMarkers (744 bytes), iCheckForSwappedCD, iMenuMoveCursor; SF2 MENU has an uncredited 744-byte routine exactly between MenuFunction_06848 and iCheckForSwappedCD, and SF3 MENU +0x6A70 sits between MenuStoreAndBeginMode and MenuFunction_06DA0 before iMenuMoveCursor; the routine flashes the map markers.",
+      "compiler": "gcc-2.7.2-psx"
     }
   ]
 }
