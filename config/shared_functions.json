@@ -51796,6 +51796,32 @@
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_sweep_round6.c (sf_func_8003B85C, SF2 637040a) by normalized-shape twin search; the complete SF3 retail body compiles exactly with SF3 call and data addresses. SF3 has no AirbasexLeafActive branch, plays footstep songs 0x16/0x17 (SF2 0x2B/0x2A) when save bit 0x24 is set, and drops SF2's level-8 deep-footprint test. SF2-address labels renamed to their SF3 owners/addresses. Name from the SF2 prototype SYPHON.MAP (disc4 PSRM0135.10): PlayerFootCB at 0x8003B270, the unique best opcode-shape twin of the SF3 body (ratio 0.850); it directly follows PlayerLandCASAnimCB in both images.",
       "target_sha256": "d282afc903bc2442816c981ef1dc8c673e53d8c389bb78769cefac6af3ec7e09"
+    },
+    {
+      "address": "0x800668F0",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "CASRequestAction": "0x80043DC4",
+        "InterfaceWeaponDisplayUpdate": "0x8005E538",
+        "NPCSoundGobj": "0x8007B00C",
+        "SysPlaySong": "0x8008FA58",
+        "SysPlayWpnSnd": "0x80090BB4",
+        "WeaponDoFiredCallback": "0x800668A8",
+        "WeaponPlayReloadSndCASAnimCB": "0x800667DC",
+        "WeaponReload": "0x80066738",
+        "_gp": "0x80121938",
+        "gPlayerInfo": "0x8012D79C",
+        "gWeaponInfo": "0x80132B70",
+        "gameObjectsInfo": "0x80121BFC",
+        "sf_gPlayer2Info": "0x8012DD30"
+      },
+      "name": "WeaponSubRound",
+      "sf2_prototype_address": "0x800644AC",
+      "size": 1200,
+      "source_path": "src/recovered/weapon_sub_round.c",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_sweep_round7.c (sf_func_800644AC, SF2 637040a) by normalized-shape twin search; the complete SF3 retail body compiles exactly with SF3 call and data addresses. SF3 has no multiplayer song lookup (SF2 calls an overlay routine when gMultiPlayerFlag is set), the weapon ids are renumbered 8->0x10, 9->0x11, 0x15->0x18, 0x16/0x17->0x1F/0x20, 0x1C->0x1B, and the player ammo array has 40 entries (weapon/display fields at +0xE4/+0xF0; SF2 34 entries, +0xCC/+0xD8). Name from the SF2 prototype SYPHON.MAP (disc4 PSRM0135.10): WeaponSubRound at 0x80061DDC, the unique best opcode-shape twin of the SF3 body (ratio 0.965).",
+      "target_sha256": "40717d5c1537904675eeca55ad2ec5eb7ac64d302482022860eb0cdf499e386f"
     }
   ]
 }
