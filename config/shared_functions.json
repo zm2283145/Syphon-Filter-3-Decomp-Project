@@ -53879,6 +53879,33 @@
         "bytes": 4
       },
       "target_sha256": "e6b527aade31f21bc0953ba58cb035c90ff51b4a279fc2ae6d0b53c3b88f99fb"
+    },
+    {
+      "address": "0x8006EFBC",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gMultiPlayerFlag"
+      ],
+      "linker_symbols": {
+        "D_80122510": "0x80122510",
+        "D_80122550": "0x80122550",
+        "D_801332C0": "0x801332C0",
+        "_gp": "0x80121938",
+        "fireLightGroup": "0x80122568",
+        "gMultiPlayerFlag": "0x80122374",
+        "numActiveParticles": "0x80122558",
+        "particleDeletePoly": "0x8006ED58",
+        "particleGroupDelete": "0x8006ECD4",
+        "particleGroupPool": "0x8012255C"
+      },
+      "name": "ParticleFree",
+      "size": 720,
+      "source_path": "src/recovered/particle_free.c",
+      "source_project": "sf3_reconstruction",
+      "source_provenance": "Own SF3 reconstruction from the retail code (group record as a struct, particle pool record with a 2-bit camera bitfield). Name from the SF2 prototype SYPHON.MAP (disc4): ParticleFree at 0x80069B2C, unique best opcode-shape twin (ratio 1.000). Whole function rebuilds byte-exact against SF3 retail.",
+      "target_sha256": "d0cf1e2ee6113ff05b3b66c5dbcc84e784fbf38a096ed499bea15b6df62cd9b9"
     }
   ]
 }
