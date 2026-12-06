@@ -54063,6 +54063,53 @@
         "bytes": 12
       },
       "target_sha256": "b110979369f992a5b061c96992e587ef1a18a1dc9e1e9e0d762fcfbbc9869315"
+    },
+    {
+      "name": "snd_StartVoiceAllocation",
+      "source_path": "src/recovered/snd_start_voice_allocation.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800FFC3C",
+      "size": 376,
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gChannelStatus": "0x80145AC0",
+        "snd_GetTick": "0x80107A94"
+      },
+      "source_provenance": "Port of SF2 snd_StartVoiceAllocation (SF2 project branch claude/sf2-match-main 10ddc48, src/recovered/sf2_claude_main_r16.c, SF2 0x800FCEA8, 376 bytes, opcode-identical); unchanged C, SF3 symbol addresses only. 989snd sound driver routine (studio code, gcc-2.8.1-psx; classed as game code by the user). Name from the SF2 prototype SYPHON.MAP. Whole function rebuilds byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "986c49f63cdeef4303f8faa8dccc871e0201cdf0f960f82851954bcde3d6c62f"
+    },
+    {
+      "name": "snd_MIDINoteOn",
+      "source_path": "src/recovered/snd_midi_note_on.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8010128C",
+      "size": 1004,
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--mfhi-load-hazard"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "snd_CollectTones": "0x800FCA90",
+        "snd_FinishVoiceAllocation": "0x800FFDB4",
+        "snd_LockVoiceAllocator": "0x800FFBBC",
+        "snd_MakeVolumes": "0x800FE9C4",
+        "snd_StartVoiceAllocation": "0x800FFC3C",
+        "snd_UnlockVoiceAllocator": "0x800FFBEC"
+      },
+      "source_provenance": "Port of SF2 snd_MIDINoteOn (SF2 project branch claude/sf2-match-main 10ddc48, src/recovered/sf2_claude_main_r17.c, SF2 0x800FE4F8, 1004 bytes, opcode-identical); unchanged C, SF3 symbol addresses only. 989snd sound driver routine (studio code, gcc-2.8.1-psx; classed as game code by the user). Name from the SF2 prototype SYPHON.MAP. Whole function rebuilds byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "172bac5fcf79bdc918e4d14cf0a938e1875d5fe8d20c5b9fc05abd0d8524b72f"
     }
   ]
 }
