@@ -7634,6 +7634,31 @@
       "unowned_alignment_pad": {
         "bytes": 8
       }
+    },
+    {
+      "name": "InitFunction_09648",
+      "scope": "init_overlay",
+      "address": "0x80167FC0",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 116,
+      "target_sha256": "e0101714c24e9d18e389b5bb537f98dd396aea37c3f37596eded19ad745b025d",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x9648",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_function_09648.c",
+      "linker_symbols": {
+        "InitFunction_031F8": "0x80161B70",
+        "TargetInitGobj": "0x8004E24C"
+      },
+      "sf2_name": "",
+      "sf2_source": "",
+      "sf2_manifest": "",
+      "source_provenance": "Written for SF3 from the retail disassembly (no SF1/SF2 source): object setup that registers the object with InitFunction_031F8 (INIT +0x31F8), sets the alert byte to 170, runs TargetInitGobj on its target with mode 3, clears the word at +0x10, masks the flag bytes (+0 &= 0x95, +0x24 |= 0x80) and clears state bits 8-11. The statement order (flags, then state, then the +0x24 byte) is pinned by where the -3841 mask constant is scheduled. The complete SF3 retail body compiles exactly.",
+      "name_source": "Offset placeholder (INIT +0x9648); no SF1/SF2 source. Shares its opening sequence with the uncredited INIT +0x96BC.",
+      "compiler": "gcc-2.7.2-psx",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     }
   ]
 }
