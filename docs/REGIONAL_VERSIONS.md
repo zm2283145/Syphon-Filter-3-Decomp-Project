@@ -131,11 +131,11 @@ Generated from `regional/functions/*.json`. Counts are per version and overlap h
 
 | Version | Verified functions | Verified bytes | of main code | Region-specific C | US routines changed in region |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `SCES_036.97_MAIN` | 1,673 | 363,800 | 1,029,680 | 2 | 7 |
-| `SCES_036.98_MAIN` | 1,639 | 352,392 | 1,029,116 | 4 | 36 |
-| `SCES_036.99_MAIN` | 1,638 | 351,796 | 1,028,704 | 4 | 36 |
-| `SCES_037.00_MAIN` | 1,639 | 352,392 | 1,029,116 | 4 | 36 |
-| `SCES_037.01_MAIN` | 1,640 | 352,596 | 1,029,116 | 4 | 35 |
+| `SCES_036.97_MAIN` | 1,692 | 383,524 | 1,029,680 | 2 | 7 |
+| `SCES_036.98_MAIN` | 1,654 | 369,508 | 1,029,116 | 4 | 36 |
+| `SCES_036.99_MAIN` | 1,653 | 368,912 | 1,028,704 | 4 | 36 |
+| `SCES_037.00_MAIN` | 1,654 | 369,508 | 1,029,116 | 4 | 36 |
+| `SCES_037.01_MAIN` | 1,655 | 369,712 | 1,029,116 | 4 | 35 |
 
 In PAL-E the changed US routines are `EGSDeviceGraphicsInit`, `EGSDisplayAddMovie`,
 `EGSDisplayDeleteMovie`, `EGSDisplaySortScreenOverlay`, `InterfaceSetClientRegion`, `SysStopMovie`
@@ -144,8 +144,8 @@ and `main`. The other PAL builds add the localised HUD/interface and text routin
 `iSubtitle`, and in some builds `SysPlayMovieCB` or `sf_shadow_set_color`). The ledgers list each one under
 `not_verified` with its reason. Other reasons are:
 * `ambiguous_N_occurrences`: no unique placement.
-* `non_text_relocations`: a `.rodata` jump table this tool does not relocate.
-* `us_rebuild_differs_in_regional_tool`: data sections this tool cannot place.
+* `regional_rdata_differs`: the routine's switch jump table (placed at the regional `.rdata` address decoded from its own HI16/LO16 sites) does not equal the regional table. Jump tables stay data and are never credited.
+* `non_text_relocations` / `us_rebuild_differs_in_regional_tool`: relocations or sections the tool cannot place. Since Claude round 3, rows with `rdata_address` or `absolute_symbols` are rebuilt, so these reasons no longer occur for them.
 * `authored_asm_not_rebuilt_by_regional_tool`: the 62 `main_asm` routines, which are authored assembly, not C.
 
 Region-specific C (`regional/sources.json`):
@@ -160,11 +160,11 @@ routine of the same name is verified, the region-specific C replaces it for that
 
 | Version | Verified overlay functions | Verified overlay bytes | of overlay code | US overlay groups not reproduced |
 | --- | ---: | ---: | ---: | --- |
-| `SCES_036.97_MAIN` | 376 | 64,020 | 226,456 | MENU.OVL 11, MENU2.OVL 11 |
-| `SCES_036.98_MAIN` | 368 | 61,384 | 226,456 | MENU.OVL 11, MENU2.OVL 11, TITLE2.OVL 1 |
-| `SCES_036.99_MAIN` | 368 | 61,384 | 226,456 | MENU.OVL 11, MENU2.OVL 11, TITLE2.OVL 1 |
-| `SCES_037.00_MAIN` | 368 | 61,384 | 226,456 | MENU.OVL 11, MENU2.OVL 11, TITLE2.OVL 1 |
-| `SCES_037.01_MAIN` | 368 | 61,384 | 226,456 | MENU.OVL 11, MENU2.OVL 11, TITLE2.OVL 1 |
+| `SCES_036.97_MAIN` | 399 | 73,680 | 226,456 | MENU.OVL 11, MENU2.OVL 11 |
+| `SCES_036.98_MAIN` | 395 | 71,688 | 226,456 | MENU.OVL 11, MENU2.OVL 11, TITLE2.OVL 1 |
+| `SCES_036.99_MAIN` | 395 | 71,688 | 226,456 | MENU.OVL 11, MENU2.OVL 11, TITLE2.OVL 1 |
+| `SCES_037.00_MAIN` | 395 | 71,688 | 226,456 | MENU.OVL 11, MENU2.OVL 11, TITLE2.OVL 1 |
+| `SCES_037.01_MAIN` | 395 | 71,688 | 226,456 | MENU.OVL 11, MENU2.OVL 11, TITLE2.OVL 1 |
 
 The TITLE2 `iModifyMP` group (a `.rodata` jump table) is recorded as `non_text_relocations`.
 MENU 0x478 appears in two US manifests: as `MenuFunction_00458` (`overlay_menu_pending`, credited)

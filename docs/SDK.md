@@ -56,8 +56,8 @@ PsyQ 4.3-era LIBGPU). The exact release number is not proven by these strings.
 ## Credit from the original library objects
 
 The release is PsyQ **Runtime Library 4.4** (the SF2 data agent showed 4.3 is a strict
-subset and lacks several modules present here). `config/sdk_functions.json` lists 255
-library routines (66,136 bytes) with library, module, symbol, retail address, size and
+subset and lacks several modules present here). `config/sdk_functions.json` lists 262
+library routines (66,824 bytes) with library, module, symbol, retail address, size and
 retail SHA-256. `tools/match_sdk.py` (shared design with SF2, `tools/psyq_lib.py` parses
 the LIB/OBJ format) reads each routine's `.text` from the LIB files supplied outside the
 repository (`SF_PSYQ_LIB`, default `../../sdk/4.4/lib`, i.e. `D:\Claude\SF3\sdk\4.4\lib`
@@ -71,8 +71,12 @@ image, as a linker would. Nothing from the SDK is committed.
   `config/sdk_functions.json`) in `main_code` and `sdk_library`.
 * CI (`python tools/match_sdk.py --verify`) has no SDK files and checks the manifest and
   its placement (inside an SDK run, ascending, no overlap, not already credited from C).
-* Not listed: the 11 library routines already rebuilt from C (`config/shared_functions.json`
-  wins), `CdGetDiskType` (its 4.4 object does not reproduce the retail bytes) and the
+* Library routines are never credited as game C: `tools/audit_main_library.py` (CI test
+  `tests/test_audit_main_library.py`) fails any MAIN row with a PsyQ name, address or run. In Claude
+  round 3 seven routines moved here from C (`GsInitCoordinate2`, `SetDrawMove`, `CheckCallback`,
+  `CdLastPos`, `TransposeMatrix`, `CdIntToPos`, `CdPosToInt`); `AddPrim`, `GetTPage`, `TransMatrix` and
+  `GetVideoMode` were de-credited (SF3's release differs from 4.4: the 4.4 `.text` is longer).
+* Not listed: `AddPrim`, `GetTPage`, `TransMatrix`, `GetVideoMode` (above), `CdGetDiskType` (its 4.4 object does not reproduce the retail bytes) and the
   989snd sound driver (29,420 bytes; not part of PsyQ and decompiled as game code by the
   main agents, user decision 2026-12-03).
 
