@@ -1695,6 +1695,88 @@
       "unowned_alignment_pad": {
         "bytes": 4
       }
+    },
+    {
+      "name": "iCardCheckError",
+      "scope": "title_overlay",
+      "address": "0x80153458",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 656,
+      "target_sha256": "af4385a0506576b28e2fefe19b09ef21e0bc82fee52acb9199482799f7e44c85",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x2B08",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_i_card_check_error.c",
+      "linker_symbols": {
+        "mData": "0x8015E5F0",
+        "mCardSuccessCallback": "0x8015742C",
+        "mCardFailedCallback": "0x80157430",
+        "mSettingsExist": "0x80158DC4",
+        "D_80158DC0": "0x80158DC0",
+        "mQueryData": "0x80156DE8",
+        "iOperationFlush": "0x801522D0",
+        "iOperationPush": "0x801521EC",
+        "iTitleRestart": "0x8015236C",
+        "iQuery": "0x80152408",
+        "iCardWriteFile": "0x80153248",
+        "TitleFunction_02954": "0x801532A4",
+        "iCardFormat": "0x80153188"
+      },
+      "sf2_name": "",
+      "sf2_source": "",
+      "sf2_manifest": "",
+      "source_provenance": "Written for SF3 retail BIN/TITLE.OVL +0x2B08 from its disassembly (no SF1/SF2 source exists; SF2's iCardCheckError is unmatched). Two switches on the card error (jump tables at retail .rdata 0x80150D70, 60 bytes incl. the 8-byte alignment fill between the 7-entry tables): the first records the title card state in mData+0x9A7C and clears the settings/file flags for errors 1, 2 and 4; after a pending failure callback (run once and cleared) the second queues the retry/format/write queries. Error 0 runs the success callback when the operation count is complete. The complete retail body compiles exactly; no hints, no flags.",
+      "name_source": "SF2 SYPHON.MAP name iCardCheckError (SF2 TITLE 0x80152490; not matched in SF2). Identity by call graph: the SF2-matched callers ported to SF3 (title_04714/title_0369C -> TitleFunction_03A30/Title2Function_03928, SF2 iSaveCheats -> iSaveCheats) call iCardCheckError at the same instruction positions, and the relinked targets are this routine (TITLE 0x80153458 / TITLE2 0x801543FC); the body is the card-error dispatcher those callers expect (error 0 runs the success callback).",
+      "compiler": "gcc-2.7.2-psx",
+      "rdata_address": "0x80150D70",
+      "rdata_sha256": "c7dcc1576ccbdfba47eb5cdda49c23f497fa291fa3602844d5ec9b6e525b31ca",
+      "report_unit": "TITLE_iCardCheckError_2B08"
+    },
+    {
+      "name": "TitleFunction_02954",
+      "scope": "title_overlay",
+      "address": "0x801532A4",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 436,
+      "target_sha256": "d696fc03475fb88ce2d8a7852df92aa9ad2cefeb4956dcc370f01cac8b3c69fa",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x2954",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_function_02954.c",
+      "linker_symbols": {
+        "D_80150D54": "0x80150D54",
+        "D_80156F38": "0x80156F38",
+        "D_80157138": "0x80157138",
+        "D_8015E8E0": "0x8015E8E0",
+        "D_8015E974": "0x8015E974",
+        "func_80148FC4": "0x80148FC4",
+        "func_801495A8": "0x801495A8",
+        "TitleFunction_026E4": "0x80153034",
+        "iCardCheckError": "0x80153458",
+        "iCardWaitForCompletion": "0x80153140",
+        "iOperationFlush": "0x801522D0",
+        "iOperationPush": "0x801521EC",
+        "iQuery": "0x80152408",
+        "iTitleOpenWindowB": "0x801526B4",
+        "mCardFailedCallback": "0x80157430",
+        "mData": "0x8015E5F0",
+        "sprintf": "0x800F3170",
+        "strcmp": "0x800FB018",
+        "strcpy": "0x800FB028",
+        "titleCardFileTemplate": "0x80150BBC",
+        "strlen": "0x800FB5B4",
+        "iTitleRestart": "0x8015236C"
+      },
+      "sf2_name": "title_0369C",
+      "sf2_source": "src/recovered/overlay_claude_co12.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported from SF2 src/recovered/overlay_claude_co12.c (title_0369C, SF2 TITLE +0x369C, 388 bytes; claude/sf2-match-ovl 71e5ca4 (co12); xsim3 shape ratio 0.883) with aligned symbol relink, compiled with gcc-2.7.2-psx against the SF3 include tree. One SF3 addition pinned by the retail body: for a game file whose name at mData+0x9A44 is empty the routine calls iTitleRestart() and returns before formatting the card title (TITLE2's copy Title2Function_03928 has no such check). The complete SF3 retail body compiles exactly.",
+      "name_source": "Offset placeholder: the SF2 twin title_0369C (claude/sf2-match-ovl co12) is itself offset-named (no SYPHON.MAP name).",
+      "compiler": "gcc-2.7.2-psx",
+      "report_unit": "TITLE_TitleFunction_02954_2954",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     }
   ]
 }
