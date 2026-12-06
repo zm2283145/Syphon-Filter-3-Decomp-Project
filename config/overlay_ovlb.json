@@ -6276,6 +6276,183 @@
       "unowned_alignment_pad": {
         "bytes": 8
       }
+    },
+    {
+      "name": "iLevFileParameters",
+      "scope": "init_overlay",
+      "address": "0x8015FDE4",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 380,
+      "target_sha256": "102c08da9fee2cee555b29c658987d317dc99bd3a91d7c6d3543a6995ac987d3",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x146C",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_i_lev_file_parameters.c",
+      "linker_symbols": {
+        "gLevelParameters": "0x8012AE80",
+        "gObjectives": "0x801222C0",
+        "iLevelDatGetShort": "0x8015F554",
+        "strlen": "0x800FB5B4",
+        "gLevelUseStrings": "0x8013C478"
+      },
+      "sf2_name": "",
+      "sf2_source": "",
+      "sf2_manifest": "",
+      "source_provenance": "Written for SF3 from the retail disassembly, following the credited iLevFileSOLMSounds reader shape (SF2 src/recovered/overlay_sweep_round9.c); the complete SF3 retail body compiles exactly. Each entry is an objective index and a flag byte (kept in a two-byte stack record, as in retail), the flag sets the objective bit in gObjectives+0x20, then two shorts, one byte and a string pointer are stored at that index; the cursor field is read through a volatile pointer as in InitFunction_01CA4, which reproduces the retail reloads. The level-entry count n carries the documented local register hint register int32_t n __asm__(\"$20\") (s4, as in retail; without it gcc swaps n and the info pointer between s4 and s5).",
+      "name_source": "iLevFileParameters: SF2 SYPHON.MAP order iLevFileParameters, iLevFileUseStrings, iLevFileLockStrings, iLevFileObjectStrings, iLevFileNpcStrings, iLevFileUseObjectSounds, iLevFileAmbientObjectSounds, iLevFileFootSounds, iLevFileInitSounds, iLevFileSOLMSounds; SF3 INIT +0x146C..+0x1CA4 has the same run of level-file readers (380, 324, 260, 260, 288, 308, 284, 204 bytes, identical to SF2 retail INIT +0x150C..+0x1D44) ending at the credited iLevFileInitSounds/iLevFileSOLMSounds. Map-order name (the MAP build's sizes differ), not a body twin.",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "iLevFileUseStrings",
+      "scope": "init_overlay",
+      "address": "0x8015FF60",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 324,
+      "target_sha256": "636def6f3168778abad2ab414f5ac906dff45f6770b798e78a7cefaf836ea40e",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x15E8",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_i_lev_file_parameters.c",
+      "linker_symbols": {
+        "gLevelParameters": "0x8012AE80",
+        "gObjectives": "0x801222C0",
+        "iLevelDatGetShort": "0x8015F554",
+        "strlen": "0x800FB5B4",
+        "gLevelUseStrings": "0x8013C478"
+      },
+      "sf2_name": "",
+      "sf2_source": "",
+      "sf2_manifest": "",
+      "source_provenance": "Written for SF3 from the retail disassembly, following the credited iLevFileSOLMSounds reader shape (SF2 src/recovered/overlay_sweep_round9.c); the complete SF3 retail body compiles exactly. Per entry three shorts and two strings (two string pointer tables).",
+      "name_source": "iLevFileUseStrings: SF2 SYPHON.MAP order iLevFileParameters, iLevFileUseStrings, iLevFileLockStrings, iLevFileObjectStrings, iLevFileNpcStrings, iLevFileUseObjectSounds, iLevFileAmbientObjectSounds, iLevFileFootSounds, iLevFileInitSounds, iLevFileSOLMSounds; SF3 INIT +0x146C..+0x1CA4 has the same run of level-file readers (380, 324, 260, 260, 288, 308, 284, 204 bytes, identical to SF2 retail INIT +0x150C..+0x1D44) ending at the credited iLevFileInitSounds/iLevFileSOLMSounds. Map-order name (the MAP build's sizes differ), not a body twin.",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "iLevFileLockStrings",
+      "scope": "init_overlay",
+      "address": "0x801600A4",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 260,
+      "target_sha256": "ccf84551dc8a79395ec2a39096406b34b5f56828f1ea7042441befafad2ca910",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x172C",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_i_lev_file_lock_strings.c",
+      "linker_symbols": {
+        "gLevelLockStrings": "0x8013C454",
+        "iLevelDatGetShort": "0x8015F554",
+        "strlen": "0x800FB5B4"
+      },
+      "sf2_name": "",
+      "sf2_source": "",
+      "sf2_manifest": "",
+      "source_provenance": "Written for SF3 from the retail disassembly, following the credited iLevFileSOLMSounds reader shape (SF2 src/recovered/overlay_sweep_round9.c); the complete SF3 retail body compiles exactly. Per entry two shorts and one string. The standalone .text pads 12 alignment zero bytes past the retail lease (unowned_alignment_pad).",
+      "name_source": "iLevFileLockStrings: SF2 SYPHON.MAP order iLevFileParameters, iLevFileUseStrings, iLevFileLockStrings, iLevFileObjectStrings, iLevFileNpcStrings, iLevFileUseObjectSounds, iLevFileAmbientObjectSounds, iLevFileFootSounds, iLevFileInitSounds, iLevFileSOLMSounds; SF3 INIT +0x146C..+0x1CA4 has the same run of level-file readers (380, 324, 260, 260, 288, 308, 284, 204 bytes, identical to SF2 retail INIT +0x150C..+0x1D44) ending at the credited iLevFileInitSounds/iLevFileSOLMSounds. Map-order name (the MAP build's sizes differ), not a body twin.",
+      "compiler": "gcc-2.7.2-psx",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
+    },
+    {
+      "name": "iLevFileObjectStrings",
+      "scope": "init_overlay",
+      "address": "0x801601A8",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 260,
+      "target_sha256": "029b08a85573854fbd0d0029d7b160731222519cfdf1aef5f2d7e2ec59259f6b",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x1830",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_i_lev_file_object_strings.c",
+      "linker_symbols": {
+        "gLevelObjectStrings": "0x8012F9EC",
+        "iLevelDatGetShort": "0x8015F554",
+        "strlen": "0x800FB5B4"
+      },
+      "sf2_name": "",
+      "sf2_source": "",
+      "sf2_manifest": "",
+      "source_provenance": "Written for SF3 from the retail disassembly, following the credited iLevFileSOLMSounds reader shape (SF2 src/recovered/overlay_sweep_round9.c); the complete SF3 retail body compiles exactly. Per entry two shorts and one string (20-entry tables). The standalone .text pads 12 alignment zero bytes past the retail lease (unowned_alignment_pad).",
+      "name_source": "iLevFileObjectStrings: SF2 SYPHON.MAP order iLevFileParameters, iLevFileUseStrings, iLevFileLockStrings, iLevFileObjectStrings, iLevFileNpcStrings, iLevFileUseObjectSounds, iLevFileAmbientObjectSounds, iLevFileFootSounds, iLevFileInitSounds, iLevFileSOLMSounds; SF3 INIT +0x146C..+0x1CA4 has the same run of level-file readers (380, 324, 260, 260, 288, 308, 284, 204 bytes, identical to SF2 retail INIT +0x150C..+0x1D44) ending at the credited iLevFileInitSounds/iLevFileSOLMSounds. Map-order name (the MAP build's sizes differ), not a body twin.",
+      "compiler": "gcc-2.7.2-psx",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
+    },
+    {
+      "name": "iLevFileNpcStrings",
+      "scope": "init_overlay",
+      "address": "0x801602AC",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 288,
+      "target_sha256": "6c7ff7d11d891204ccf35fbf5f624e9aafa81cc46fa2bfcc5f0ab93cd5a9cd95",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x1934",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_i_lev_file_npc_strings.c",
+      "linker_symbols": {
+        "gLevelNpcStrings": "0x8013848C",
+        "iLevelDatGetShort": "0x8015F554",
+        "strlen": "0x800FB5B4",
+        "gLevelUseObjectSounds": "0x8012FA90",
+        "gLevelAmbientObjectSounds": "0x801706F0"
+      },
+      "sf2_name": "",
+      "sf2_source": "",
+      "sf2_manifest": "",
+      "source_provenance": "Written for SF3 from the retail disassembly, following the credited iLevFileSOLMSounds reader shape (SF2 src/recovered/overlay_sweep_round9.c); the complete SF3 retail body compiles exactly. Per entry two shorts, one byte and one string. The level-entry count n carries the documented local register hint register int32_t n __asm__(\"$20\") (s4, as in retail; without it gcc swaps n and the info pointer between s4 and s5).",
+      "name_source": "iLevFileNpcStrings: SF2 SYPHON.MAP order iLevFileParameters, iLevFileUseStrings, iLevFileLockStrings, iLevFileObjectStrings, iLevFileNpcStrings, iLevFileUseObjectSounds, iLevFileAmbientObjectSounds, iLevFileFootSounds, iLevFileInitSounds, iLevFileSOLMSounds; SF3 INIT +0x146C..+0x1CA4 has the same run of level-file readers (380, 324, 260, 260, 288, 308, 284, 204 bytes, identical to SF2 retail INIT +0x150C..+0x1D44) ending at the credited iLevFileInitSounds/iLevFileSOLMSounds. Map-order name (the MAP build's sizes differ), not a body twin.",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "iLevFileUseObjectSounds",
+      "scope": "init_overlay",
+      "address": "0x801603CC",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 308,
+      "target_sha256": "0cd60b733a493bb1c338076b4698bcd8ab87017f765a2e32abeb8ba6805cee7d",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x1A54",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_i_lev_file_npc_strings.c",
+      "linker_symbols": {
+        "gLevelNpcStrings": "0x8013848C",
+        "iLevelDatGetShort": "0x8015F554",
+        "strlen": "0x800FB5B4",
+        "gLevelUseObjectSounds": "0x8012FA90",
+        "gLevelAmbientObjectSounds": "0x801706F0"
+      },
+      "sf2_name": "",
+      "sf2_source": "",
+      "sf2_manifest": "",
+      "source_provenance": "Written for SF3 from the retail disassembly, following the credited iLevFileSOLMSounds reader shape (SF2 src/recovered/overlay_sweep_round9.c); the complete SF3 retail body compiles exactly. Per entry three shorts, a byte and a byte widened into a word table; the cursor field is read through a volatile pointer for the first advance (as in InitFunction_01CA4) and the last byte is also kept in a stack byte (the retail dead store at sp+16).",
+      "name_source": "iLevFileUseObjectSounds: SF2 SYPHON.MAP order iLevFileParameters, iLevFileUseStrings, iLevFileLockStrings, iLevFileObjectStrings, iLevFileNpcStrings, iLevFileUseObjectSounds, iLevFileAmbientObjectSounds, iLevFileFootSounds, iLevFileInitSounds, iLevFileSOLMSounds; SF3 INIT +0x146C..+0x1CA4 has the same run of level-file readers (380, 324, 260, 260, 288, 308, 284, 204 bytes, identical to SF2 retail INIT +0x150C..+0x1D44) ending at the credited iLevFileInitSounds/iLevFileSOLMSounds. Map-order name (the MAP build's sizes differ), not a body twin.",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "iLevFileAmbientObjectSounds",
+      "scope": "init_overlay",
+      "address": "0x80160500",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 284,
+      "target_sha256": "54e841a05ab17d84f8148e6d07ffa386eaaf9de1538e5b03f05a90db2d933373",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x1B88",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_i_lev_file_npc_strings.c",
+      "linker_symbols": {
+        "gLevelNpcStrings": "0x8013848C",
+        "iLevelDatGetShort": "0x8015F554",
+        "strlen": "0x800FB5B4",
+        "gLevelUseObjectSounds": "0x8012FA90",
+        "gLevelAmbientObjectSounds": "0x801706F0"
+      },
+      "sf2_name": "",
+      "sf2_source": "",
+      "sf2_manifest": "",
+      "source_provenance": "Written for SF3 from the retail disassembly, following the credited iLevFileSOLMSounds reader shape (SF2 src/recovered/overlay_sweep_round9.c); the complete SF3 retail body compiles exactly. Per entry two shorts and two bytes. The level-entry count n carries the documented local register hint register int32_t n __asm__(\"$20\") (s4, as in retail; without it gcc swaps n and the info pointer between s4 and s5).",
+      "name_source": "iLevFileAmbientObjectSounds: SF2 SYPHON.MAP order iLevFileParameters, iLevFileUseStrings, iLevFileLockStrings, iLevFileObjectStrings, iLevFileNpcStrings, iLevFileUseObjectSounds, iLevFileAmbientObjectSounds, iLevFileFootSounds, iLevFileInitSounds, iLevFileSOLMSounds; SF3 INIT +0x146C..+0x1CA4 has the same run of level-file readers (380, 324, 260, 260, 288, 308, 284, 204 bytes, identical to SF2 retail INIT +0x150C..+0x1D44) ending at the credited iLevFileInitSounds/iLevFileSOLMSounds. Map-order name (the MAP build's sizes differ), not a body twin.",
+      "compiler": "gcc-2.7.2-psx"
     }
   ]
 }
