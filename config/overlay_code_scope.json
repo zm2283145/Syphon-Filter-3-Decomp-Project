@@ -2477,15 +2477,6 @@
       "report_unit": "MENU2_MenuFunction_01860_1860"
     },
     {
-      "name": "MenuUpdate",
-      "file": "BIN/MENU2.OVL",
-      "file_offset": "0x872C",
-      "size": 348,
-      "target_sha256": "310accdf6842179e384678e11a6553b0a1c27a6b9400f3f451fb577ebfb4e242",
-      "source_manifest": "overlay_ovla_menu2.json",
-      "report_unit": "MENU2_MenuUpdate_872C"
-    },
-    {
       "name": "iTitlePopMode",
       "file": "BIN/TITLE.OVL",
       "file_offset": "0x1214",
@@ -3252,14 +3243,6 @@
       "source_manifest": "overlay_ovlb.json"
     },
     {
-      "name": "MenuFunction_07E20",
-      "file": "BIN/MENU.OVL",
-      "file_offset": "0x7E20",
-      "size": 948,
-      "target_sha256": "a8d22d5984ffcc617b768da2ac734be263f47dca984347afeabc9b50e941d54d",
-      "source_manifest": "overlay_ovlb.json"
-    },
-    {
       "name": "iReinitMpInfo",
       "file": "BIN/TITLE2.OVL",
       "file_offset": "0x978",
@@ -3706,23 +3689,6 @@
       "source_manifest": "overlay_ovlb.json"
     },
     {
-      "name": "MenuFunction_02438",
-      "file": "BIN/MENU.OVL",
-      "file_offset": "0x2438",
-      "size": 204,
-      "target_sha256": "b44ef7740eff53f61b1b78f7a4ba378bfa88cce134c49bbf66dc4cac887f8cd6",
-      "source_manifest": "overlay_ovlb.json"
-    },
-    {
-      "name": "MenuFunction_023A0",
-      "file": "BIN/MENU2.OVL",
-      "file_offset": "0x23A0",
-      "size": 204,
-      "target_sha256": "cf242086cb4e73ae03aa62724291272304a5522eb1972ecc2bec53e30f57f947",
-      "source_manifest": "overlay_ovla_menu2.json",
-      "report_unit": "MENU2_MenuFunction_023A0_23A0"
-    },
-    {
       "name": "MenuFunction_063C0",
       "file": "BIN/MENU.OVL",
       "file_offset": "0x63C0",
@@ -4159,14 +4125,6 @@
       "file_offset": "0x1F78",
       "size": 220,
       "target_sha256": "73f29f7dc428502ae4834cb052b2e50d06734c49725a757263ca9fce5697791d",
-      "source_manifest": "overlay_ovlb.json"
-    },
-    {
-      "name": "Title2Function_09358",
-      "file": "BIN/TITLE2.OVL",
-      "file_offset": "0x9358",
-      "size": 320,
-      "target_sha256": "a79af1701e72e5b5223afb004ec3a129a928866e506d1f93ec7becbbeda3490a",
       "source_manifest": "overlay_ovlb.json"
     },
     {
@@ -4751,6 +4709,48 @@
       "target_sha256": "150ae7a6167840048c489fa927b29db2e12e37620beb1925f6e35a1f58abd516",
       "source_manifest": "overlay_ovla_title.json",
       "report_unit": "TITLE_TitleFunction_059D8_59D8"
+    },
+    {
+      "name": "MenuExecute",
+      "file": "BIN/MENU2.OVL",
+      "file_offset": "0x872C",
+      "size": 348,
+      "target_sha256": "310accdf6842179e384678e11a6553b0a1c27a6b9400f3f451fb577ebfb4e242",
+      "source_manifest": "overlay_ovla_menu2.json",
+      "report_unit": "MENU2_MenuExecute_872C"
+    },
+    {
+      "name": "iMenuAllocate",
+      "file": "BIN/MENU.OVL",
+      "file_offset": "0x7E20",
+      "size": 948,
+      "target_sha256": "a8d22d5984ffcc617b768da2ac734be263f47dca984347afeabc9b50e941d54d",
+      "source_manifest": "overlay_ovlb.json"
+    },
+    {
+      "name": "iHandleOffScreen",
+      "file": "BIN/MENU.OVL",
+      "file_offset": "0x2438",
+      "size": 204,
+      "target_sha256": "b44ef7740eff53f61b1b78f7a4ba378bfa88cce134c49bbf66dc4cac887f8cd6",
+      "source_manifest": "overlay_ovlb.json"
+    },
+    {
+      "name": "iHandleOffScreen",
+      "file": "BIN/MENU2.OVL",
+      "file_offset": "0x23A0",
+      "size": 204,
+      "target_sha256": "cf242086cb4e73ae03aa62724291272304a5522eb1972ecc2bec53e30f57f947",
+      "source_manifest": "overlay_ovla_menu2.json",
+      "report_unit": "MENU2_iHandleOffScreen_23A0"
+    },
+    {
+      "name": "iTitleLeave",
+      "file": "BIN/TITLE2.OVL",
+      "file_offset": "0x9358",
+      "size": 320,
+      "target_sha256": "a79af1701e72e5b5223afb004ec3a129a928866e506d1f93ec7becbbeda3490a",
+      "source_manifest": "overlay_ovlb.json"
     }
   ]
 }

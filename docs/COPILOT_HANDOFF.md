@@ -452,6 +452,79 @@ US ByteMatch is now 603,144 code bytes over 2,633 placements (MAIN code 491,340,
 1,873 rows / 425,256 bytes (C and assembly).
 Regional MAIN: `SCES_036.97` 1,673 functions / 363,800 bytes, the other versions 1,639-1,640; regional overlays `SCES_036.97` 376 / 64,020, others 368 / 61,384.
 
+## Claude round 3 (match-main `893a562`..`cabb738`, match-ovl `86a67eb`..`79e64ee`) and two audits
+
+26 new exact placements, 19,584 bytes: 7 MAIN C routines (5,912 bytes) and 19 overlay C placements
+(13,672 bytes). Every body passed the PsyQ 4.4 containment check (none). "pad N" marks rows accepted
+under the unowned-alignment-pad rule; credit is the routine's own size. `InitFunction_05894` joins
+`AnimateLoadingScreen` in one 672-byte whole allocation, so `AnimateLoadingScreen` lost its pad flag.
+
+| SF3 site | Name | Bytes | Kind / pad |
+|---|---|---:|---|
+| MAIN `0x8003879C` | `iGameCameraFixUpLastPathPointOfScriptedCamera` | 1,080 | C; pad 8 |
+| MAIN `0x8007793C` | `ParticleDisplayPolyFlat` | 968 | C; pad 8 |
+| MAIN `0x800775E4` | `ParticleDisplayLine` | 856 | C; pad 8 |
+| MAIN `0x80077250` | `ParticleUpdateMovement` | 844 | C; pad 4 |
+| MAIN `0x80078B94` | `ParticleUpdateShell` | 768 | C |
+| MAIN `0x8006EFBC` | `ParticleFree` | 720 | C |
+| MAIN `0x800519A8` | `JoystickGobjShouldCollideWithEdges` | 676 | C; pad 12 |
+| INIT `+0x2E7C` | `iLevelLoadStringDatFile` | 304 | C |
+| INIT `+0x3000` | `iLevelLoadDatFile` | 252 | C |
+| INIT `+0x30FC` | `iLoadCommonDatFile` | 252 | C; pad 8 |
+| INIT `+0x36F8` | `InitFunction_036F8` | 1,568 | C |
+| INIT `+0x3D18` | `AllocateGOBJ` | 416 | C |
+| INIT `+0x5738` | `FinishSettingUpGameObjects` | 348 | C; pad 4 |
+| INIT `+0x5894` | `InitFunction_05894` | 420 | C |
+| INIT `+0xB078` | `iPlayerCollisionInit` | 740 | C; pad 12 |
+| TITLE `+0x1DDC` | `iSaveCheats` | 756 | C; pad 12 |
+| TITLE `+0x20D0` | `iLoadSettingsComplete` | 616 | C; pad 8 |
+| TITLE `+0x4028` | `iExecuteNewGame` | 564 | C; pad 12 |
+| TITLE `+0x56AC` | `TitleFunction_056AC` | 812 | C; pad 4 |
+| TITLE2 `+0x1C0C` | `Title2Function_01C0C` | 880 | C |
+| TITLE2 `+0x8104` | `Title2Function_08104` | 920 | C |
+| TITLE2 `+0x849C` | `Title2Function_0849C` | 760 | C |
+| TITLE2 `+0x8794` | `Title2Function_08794` | 1,668 | C; pad 12 |
+| TITLE2 `+0x9498` | `Title2Function_09498` | 488 | C |
+| TITLE2 `+0x9680` | `Title2Function_09680` | 408 | C |
+| TITLE2 `+0xB78C` | `iProgramMpController` | 1,500 | C; pad 4 |
+
+**Renames (no bytes):** MENU `MenuFunction_07E20` -> `iMenuAllocate`; MENU `MenuFunction_02438` and
+MENU2 `MenuFunction_023A0` -> `iHandleOffScreen`; MENU2 `MenuUpdate` -> `MenuExecute`; INIT
+`InitFunction_01CA4` -> `iLevFileFootSounds`; TITLE2 `Title2Function_09358` -> `iTitleLeave`
+(evidence in each row's `name_source`). Not applied: TITLE `TitleFunction_01D94` -> `iSaveComplete`,
+because that name already labels TITLE `0x801526B4`.
+
+**Audit: 8-byte MAIN routines.** Nine rows (72 bytes) are de-credited by the unique-identity rule: seven bare
+`jr ra; nop` stubs (`ssNearestChainNop`, `ssDo`, `ssNpcRadarBlink`, `NPCDamagedByPC`,
+`NPCFlashlightToggle`, `GameSysFrameInit`, `PlayerFailMission`), plus `ssXAIsDone` (`return 0`, 42
+occurrences) and `iGameCameraModeInit` (`return 1`, 13 occurrences). Nine MAIN rows and INIT
+`InitFunction_02FAC` stay. Each has real content, and every occurrence of its body is credited.
+
+**Audit: library code credited as game C.** Eleven MAIN rows (816 bytes) were PsyQ routines. Seven of them
+(688 bytes) are now credited in SDK scope (`config/sdk_functions.json`, linked from the 4.4 LIB objects):
+`GsInitCoordinate2`, `SetDrawMove`, `CheckCallback`, `CdLastPos`, `TransposeMatrix`, `CdIntToPos`,
+`CdPosToInt`. The other four (128 bytes) are de-credited: `AddPrim`, `GetTPage`, `TransMatrix` and
+`GetVideoMode` equal the start of the 4.4 routine of the same name, but the 4.4 `.text` is longer, so SF3's
+library release cannot be linked from 4.4.
+
+`tools/audit_main_library.py` (in CI through `tests/test_audit_main_library.py`) now fails any MAIN row that:
+* overlaps an SDK-scope routine;
+* has the name or address of a PsyQ routine in the SF2 map; or
+* sits in a PsyQ run without recorded evidence.
+
+Locally (`--lib`) it also byte-scans every MAIN row and overlay credit. Two rows are kept as 989snd game code,
+each with its evidence recorded: `snd_CDPosToLong` and `snd_GetDopplerPitchMod`.
+
+**Regional tools.**
+* `match_regional_overlays.py` credits the unchanged members of a grouped source when another member
+  changed in the region (rows `group_member`/`group_offset`). This undoes round 2's shrink of the PAL
+  overlay ledgers.
+* `match_regional.py` now rebuilds routines that have a switch jump table (the regional `.rdata` address
+  is decoded from the routine's own HI16/LO16 sites, and the linked table must equal the regional bytes) or
+  link-time constants. It no longer reports these as `us_rebuild_differs` / `non_text_relocations`.
+US ByteMatch is now 622,484 / 1,150,196 code bytes (54.12%) over 2,646 placements; `config/shared_functions.json` holds 1,860 rows / 430,236 bytes, overlay C credits 517 / 124,872 bytes, SDK scope 262 routines / 66,824 bytes.
+Regional MAIN: `SCES_036.97` 1,692 functions / 383,524 bytes, the other versions 1,654-1,655; regional overlays `SCES_036.97` 399 / 73,680, others 395 / 71,688.
+
 ## Edge-caller pointer width
 
 The [existing caller](../src/recovered/i_friendly_gobj_handle_edges.c) now strips

@@ -110,6 +110,87 @@ def folder(kind, version, group):
     return BUILD / kind / version / Path(group["target_file"]).stem / name
 
 
+def member_relocs(relocs, start, size):
+    """Relocation sites inside one member [start, start + size) of a grouped object."""
+    return [r for r in relocs if start <= r["offset"] < start + size]
+
+
+def member_mask(relocs, start, size):
+    """Relocation mask of one member, indexed from the member's first word."""
+    shifted = [dict(r, offset=r["offset"] - start) for r in member_relocs(relocs, start, size)]
+    return mr.mask_for(shifted, size)
+
+
+def member_offsets(group):
+    """(item, offset inside the group's .text) for every member of a group."""
+    out, o = [], 0
+    for item in group["items"]:
+        out.append((item, o))
+        o += item["size"]
+    return out
+
+
+def member_folder(kind, version, group, name):
+    return folder(kind, version, group) / ("member_" + name)
+
+
+def credit_members(g, compiled_entry, us, region, base, version, claimed, rows, missing, target_file, why):
+    """A grouped source whose group as a whole does not match in a region (one member changed
+    there): link the whole group so that each member lands at its own regional address, decode
+    that member's external symbols from its own relocation sites, and credit the member only if
+    its own bytes equal the regional bytes. Nothing of a changed member is credited."""
+    obj, asm, relocs, obj_text, us_code = compiled_entry
+    for item, rel in member_offsets(g):
+        name, size = item["name"], item["size"]
+        piece_us = us_code[rel:rel + size]
+        cands = mr.find_candidates(pseudo(region, 0), piece_us, member_mask(relocs, rel, size), 0, len(region))
+        if len(cands) != 1:
+            missing.append(dict(file=target_file, names=[name], group_member=True,
+                                reason=f"member_{why}; " + ("member_changed_in_region" if not cands
+                                                            else f"member_ambiguous_{len(cands)}")))
+            continue
+        off = cands[0]
+        group_address = base + off - rel
+        symbols, reason = mr.decode_symbols(member_relocs(relocs, rel, size), obj_text,
+                                            lambda a: struct.unpack_from("<I", region, a - base)[0],
+                                            group_address, None)
+        if symbols is None:
+            missing.append(dict(file=target_file, names=[name], group_member=True, reason=f"member_{reason}"))
+            continue
+        # externals referenced only by the other members keep their US values; they do not
+        # reach this member's bytes, which alone are compared and credited
+        full = {k: v for k, v in g["linker_symbols"].items() if k != "_gp"}
+        full.update(symbols)
+        if "_gp" in g["linker_symbols"]:
+            full["_gp"] = version["runtime_gp"]
+        try:
+            elf, code = mr.link(obj, asm, g, group_address, full, member_folder("rg", version["version"], g, name))
+        except (subprocess.CalledProcessError, ValueError) as error:
+            missing.append(dict(file=target_file, names=[name], group_member=True, reason=f"member_link_failed: {error}"))
+            continue
+        piece = code[rel:rel + size]
+        if piece != region[off:off + size] or function_bytes(elf, name) != piece:
+            missing.append(dict(file=target_file, names=[name], group_member=True,
+                                reason="member_nonmatching_after_regional_link"))
+            continue
+        if not mr.boundary_ok(pseudo(us, 0), pseudo(region, 0), g["us_offset"] + rel, off, size):
+            missing.append(dict(file=target_file, names=[name], group_member=True,
+                                reason="member_boundary_differs_from_US"))
+            continue
+        if any(off < e and s < off + size for s, e in claimed):
+            missing.append(dict(file=target_file, names=[name], group_member=True, reason="duplicate_us_range"))
+            continue
+        claimed.append((off, off + size))
+        row = dict(file=target_file, name=name, source_path=g["source_path"], manifest=g["manifest"],
+                   us_file_offset=f"0x{g['us_offset'] + rel:X}", file_offset=f"0x{off:X}",
+                   link_address=f"0x{base + off:08X}", size=size, target_sha256=mr.sha(piece),
+                   group_member=True, group_offset=rel, group_linker_symbols=dict(sorted(full.items())))
+        if g.get("defines"):
+            row["defines"] = g["defines"]
+            row["regional_variant"] = True
+        rows.append(row)
+
+
 def pseudo(data, load):
     return dict(payload=data, load=load)
 
@@ -192,10 +273,14 @@ def discover(analysis, selected):
             base = bases.pop() if len(bases) == 1 else us_base
             base_evidence = "local J/JAL sites" if base != us_base or len(bases) == 0 and False else "local J/JAL sites or US base (no local absolute jumps)"
             claimed = []
+            split = []
             for g, cands in located:
                 obj, asm, relocs, obj_text, us_code = compiled[gkey(g)]
                 names = [i["name"] for i in g["items"]]
                 if len(cands) != 1:
+                    if not cands and len(g["items"]) > 1:
+                        split.append((g, "changed_in_region"))
+                        continue
                     missing.append(dict(file=target_file, names=names,
                                         reason="changed_in_region" if not cands else f"ambiguous_{len(cands)}"))
                     continue
@@ -217,9 +302,15 @@ def discover(analysis, selected):
                     missing.append(dict(file=target_file, names=names, reason=f"link_failed: {error}"))
                     continue
                 if code != region[off:off + g["size"]]:
+                    if len(g["items"]) > 1:
+                        split.append((g, "nonmatching_after_regional_link"))
+                        continue
                     missing.append(dict(file=target_file, names=names, reason="nonmatching_after_regional_link"))
                     continue
                 if not mr.boundary_ok(pseudo(us, 0), pseudo(region, 0), g["us_offset"], off, g["size"]):
+                    if len(g["items"]) > 1:
+                        split.append((g, "boundary_differs_from_US"))
+                        continue
                     missing.append(dict(file=target_file, names=names, reason="boundary_differs_from_US"))
                     continue
                 if any(off < e and s < off + g["size"] for s, e in claimed):
@@ -240,6 +331,10 @@ def discover(analysis, selected):
                 if g.get("defines"):
                     rows[first]["defines"] = g["defines"]
                     rows[first]["regional_variant"] = True
+            # groups that fail as a whole: credit the members that are unchanged in the region
+            for g, why in split:
+                credit_members(g, compiled[gkey(g)], us, region, base, version, claimed, rows, missing,
+                               target_file, why)
         rows.sort(key=lambda r: (r["file"], int(r["file_offset"], 16)))
         out = dict(version=version["version"], manifests=MANIFESTS,
                    verified_functions=len(rows), verified_bytes=sum(r["size"] for r in rows),
@@ -262,8 +357,9 @@ def verify(selected):
             continue
         ledger = json.loads(path.read_text())
         grouped = defaultdict(list)
+        members = []
         for row in ledger["functions"]:
-            grouped[None].append(row)
+            (members if row.get("group_member") else grouped[None]).append(row)
         regrouped = defaultdict(list)
         current = None
         for row in grouped.pop(None, []):
@@ -293,6 +389,24 @@ def verify(selected):
                                     bytes=r["size"], compiled_sha256=mr.sha(piece),
                                     elf=elf.relative_to(ROOT).as_posix()))
                 o += r["size"]
+        for r in members:
+            key = (r["manifest"], r["file"], r["source_path"], json.dumps(r.get("defines", {}), sort_keys=True))
+            g = index.get(key)
+            offsets = dict((i["name"], o) for i, o in member_offsets(g)) if g else {}
+            if g is None or offsets.get(r["name"]) != r["group_offset"]:
+                raise ValueError(f"Overlay member row differs from the US manifest group: {key} {r['name']}")
+            if key not in compiled:
+                compiled[key] = mr.compile_object(g["manifest_data"], g)
+            obj, asm = compiled[key]
+            rel = r["group_offset"]
+            elf, code = mr.link(obj, asm, g, int(r["link_address"], 16) - rel, r["group_linker_symbols"],
+                                member_folder("rg", version["version"], g, r["name"]))
+            piece = code[rel:rel + r["size"]]
+            if mr.sha(piece) != r["target_sha256"] or function_bytes(elf, r["name"]) != piece:
+                raise ValueError(f"{version['version']}: {r['file']} {r['name']} does not rebuild exactly")
+            results.append(dict(file=r["file"], name=r["name"], file_offset=r["file_offset"],
+                                bytes=r["size"], compiled_sha256=mr.sha(piece),
+                                elf=elf.relative_to(ROOT).as_posix(), group_member=True))
         if sum(r["bytes"] for r in results) != ledger["verified_bytes"]:
             raise ValueError("Overlay ledger totals differ")
         out = mr.BUILD / version["version"]

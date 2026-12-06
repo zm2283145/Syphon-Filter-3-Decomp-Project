@@ -41,7 +41,7 @@ extern void MenuCallee_8014D66C(void);
 extern void MenuCallee_800AA6AC(void);
 extern void MenuCallee_8005DC60(void);
 
-void MenuUpdate(void)
+void MenuExecute(void)
 {
     uint8_t *fade;
 

@@ -1,7 +1,7 @@
-/* SF3 retail BIN/TITLE2.OVL +0x9358..+0x9818: Title2Function_09358 (320 bytes), Title2Function_09498 (488) and Title2Function_09680 (408), linked as one 1,216-byte .text that is exactly the retail allocation. */
+/* SF3 retail BIN/TITLE2.OVL +0x9358..+0x9818: iTitleLeave (320 bytes), Title2Function_09498 (488) and Title2Function_09680 (408), linked as one 1,216-byte .text that is exactly the retail allocation. */
 #include "sf2/recovered.h"
 
-/* Title2Function_09358 (offset placeholder; TITLE2 counterpart of TITLE iTitleLeave): deletes the six row sprites, flushes the text camera list and leaves the current title mode (save/load or new-game setup). Renamed labels: titleLevel_80158DD0->titleLevel_8015E0B0. */
+/* iTitleLeave (offset placeholder; TITLE2 counterpart of TITLE iTitleLeave): deletes the six row sprites, flushes the text camera list and leaves the current title mode (save/load or new-game setup). Renamed labels: titleLevel_80158DD0->titleLevel_8015E0B0. */
 typedef struct TitleSprite44 { uint8_t unknown0[40]; uint8_t sprite[4]; } TitleSprite44;
 extern uint8_t *mData;
 extern void TitleCallee_8002C728(void);
@@ -19,7 +19,7 @@ extern void EGSListFlush(SfAddress *list);
 extern void TitleCallee_8002ACBC(int32_t level, int32_t a, int32_t b);
 extern void TitleCallee_8002C888(int32_t a);
 
-void Title2Function_09358(void)
+void iTitleLeave(void)
 {
     int32_t i;
     int32_t offset;
@@ -52,7 +52,7 @@ void Title2Function_09358(void)
     }
 }
 
-/* Title2Function_09498 (offset placeholder): TITLE2 per-frame title update (counterpart of TITLE TitleFunction_061D4). Renamed labels: D_80150B58->D_80150E40, D_8015744C->D_8015CCFC, iRunSelection->Title2Function_0195C, func_80153ABC->func_80154A74, func_80156328->func_80158DEC, func_80156548->func_80159768, iTitleLeave->Title2Function_09358. */
+/* Title2Function_09498 (offset placeholder): TITLE2 per-frame title update (counterpart of TITLE TitleFunction_061D4). Renamed labels: D_80150B58->D_80150E40, D_8015744C->D_8015CCFC, iRunSelection->Title2Function_0195C, func_80153ABC->func_80154A74, func_80156328->func_80158DEC, func_80156548->func_80159768, iTitleLeave->iTitleLeave. */
 
 void Title2Function_09498(void) {
     extern int32_t D_8015E5E0;
@@ -66,7 +66,7 @@ void Title2Function_09498(void) {
     extern void InterfaceAnimate(int32_t);
     extern void TextUpdate(void);
     extern void Title2Function_0195C(int32_t);
-    extern void Title2Function_09358(void);
+    extern void iTitleLeave(void);
     extern void iTitleStart(void);
     extern void iTitlePushMode(int32_t);
     extern void func_80158DEC(int32_t);
@@ -102,7 +102,7 @@ void Title2Function_09498(void) {
         Title2Function_0195C(1);
     }
     if (mode >= 0x11) {
-        Title2Function_09358();
+        iTitleLeave();
         return;
     }
     if (mode == 0x10) {
