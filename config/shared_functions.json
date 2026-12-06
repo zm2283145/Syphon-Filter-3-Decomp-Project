@@ -53790,6 +53790,95 @@
       "source_provenance": "Port of SF2 GameCameraUpdateLeadAndWatchOffsets (SF2 project branch claude/sf2-match-main fc8ad8e, src/recovered/sf2_claude_main_r11.c, SF2 0x80032C38, 900 bytes, opcode-shape ratio 0.945) plus one SF3 statement: after the ledge/rider adjustments the offset y is lowered by 64 when the object's tagged bit 36 is set (if (BIT_TEST(st->+16, 36)) off.y -= 64;). sf2_prototype_address holds the SF2 retail address (as for the other SF2 ports). Name: SF2 prototype SYPHON.MAP name (0x80032894, unique best opcode-shape twin, ratio 0.945). Whole function rebuilds byte-exact against SF3 retail.",
       "target_sha256": "886c7fd17d10f43ff512ca14f1ed5c63fd2203b7948665ed27382cf6770218a3",
       "unowned_alignment_pad": {"bytes": 4}
+    },
+    {
+      "address": "0x8007793C",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gSystemTick,gMultiPlayerFlag,D_80123666"
+      ],
+      "linker_symbols": {
+        "D_8012249C": "0x8012249C",
+        "D_80123666": "0x80123666",
+        "Lzc": "0x800F3E70",
+        "ParticleFree": "0x8006EFBC",
+        "ParticleTransformWorldToScreen": "0x800784F4",
+        "ParticleUpdateMovement": "0x80077250",
+        "_gp": "0x80121938",
+        "camera2Particle": "0x80122544",
+        "cosTable": "0x80136930",
+        "gMultiPlayerFlag": "0x80122374",
+        "gSystemTick": "0x801223B8",
+        "particleUpdatePolyCamera2": "0x8007759C",
+        "player2UpdateFlag": "0x80122548"
+      },
+      "name": "ParticleDisplayPolyFlat",
+      "size": 968,
+      "source_path": "src/recovered/particle_display_poly_flat.c",
+      "source_project": "sf3_reconstruction",
+      "source_provenance": "Own SF3 reconstruction following the SF1 decomp's ParticleDisplayPolyFlat (SF1 project branch claude/sf1-match-main, src/recovered/counterpart_matches.c, SF1 0x8005554C, 884 bytes) with SF3's pointer-linked particle list, flag bits, cosTable corners and second-player poly copy. Name from the SF2 prototype SYPHON.MAP (disc4): ParticleDisplayPolyFlat at 0x80072218, unique best opcode-shape twin (ratio 0.988). Whole function rebuilds byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "0fbe9560c322c4f985973893c9f52e19442d14eedd1f3b54bdbc86a9d32fb086"
+    },
+    {
+      "address": "0x800775E4",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gMultiPlayerFlag"
+      ],
+      "linker_symbols": {
+        "ParticleFree": "0x8006EFBC",
+        "ParticleTransformWorldToScreen": "0x800784F4",
+        "ParticleUpdateMovement": "0x80077250",
+        "_gp": "0x80121938",
+        "camera2Particle": "0x80122544",
+        "gMultiPlayerFlag": "0x80122374",
+        "gSystemTick": "0x801223B8",
+        "particleUpdatePolyCamera2": "0x8007759C",
+        "player2UpdateFlag": "0x80122548"
+      },
+      "name": "ParticleDisplayLine",
+      "size": 856,
+      "source_path": "src/recovered/particle_display_line.c",
+      "source_project": "sf3_reconstruction",
+      "source_provenance": "Own SF3 reconstruction from the retail code in the form of the SF3 ParticleDisplayPolyFlat. Name from the SF2 prototype SYPHON.MAP (disc4): ParticleDisplayLine at 0x80071EC0, unique best opcode-shape twin (ratio 0.981). Whole function rebuilds byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "f28fc4beabcf8704ff86b1286e2c7ad7de1905dea1f0fb85253cd2d8402054fa"
+    },
+    {
+      "address": "0x80077250",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gGobjArray,D_80136920,D_80136928"
+      ],
+      "linker_symbols": {
+        "D_80136920": "0x80136920",
+        "D_80136928": "0x80136928",
+        "ParticleShatter": "0x80077088",
+        "_gp": "0x80121938",
+        "gGobjArray": "0x80121C00",
+        "player2UpdateFlag": "0x80122548",
+        "rand": "0x800F6F60"
+      },
+      "name": "ParticleUpdateMovement",
+      "size": 844,
+      "source_path": "src/recovered/particle_update_movement.c",
+      "source_project": "sf3_reconstruction",
+      "source_provenance": "Own SF3 reconstruction from the retail code. Name from the SF2 prototype SYPHON.MAP (disc4): ParticleUpdateMovement at 0x80071B2C, unique best opcode-shape twin (ratio 1.000). Whole function rebuilds byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "e6b527aade31f21bc0953ba58cb035c90ff51b4a279fc2ae6d0b53c3b88f99fb"
     }
   ]
 }
