@@ -53843,6 +53843,46 @@
         "bytes": 4
       },
       "target_sha256": "f74b19b0257368b7c679433df6734c410758cff0ff8c133f221e26d2ea7c3c43"
+    },
+    {
+      "name": "iCollisionAddFaceToList",
+      "source_path": "src/recovered/i_collision_add_face_to_list.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800BAA48",
+      "size": 1164,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gGobjArray": "0x80121C00",
+        "gameObjectsInfo": "0x80121BFC",
+        "iCollisionCopy_tEGSAnimFace_To_tEGSFace": "0x800BA8D4"
+      },
+      "source_provenance": "SF2 claude/sf2-match-main 8531ddb twin (opcode shape identical), ported by claude match-main round 10, unchanged",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "729581cdf930bda0a7bbbaa66c24bcc66dfbb608ee18ef477f85a9802538a235"
+    },
+    {
+      "name": "iDrawTargetCursor",
+      "source_path": "src/recovered/i_draw_target_cursor.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8005BFD0",
+      "size": 1336,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "rand": "0x800F6F60"
+      },
+      "source_provenance": "SF2 claude/sf2-match-main 8531ddb twin (opcode shape identical), ported by claude match-main round 10; SF3 offsets +3276 / +88 / +0xF8",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "95bbf39781f8772a999861bdf27837bee3798862a22c5dbead7dddee72945094"
     }
   ]
 }
