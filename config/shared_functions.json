@@ -52999,6 +52999,58 @@
         "bytes": 12
       },
       "target_sha256": "ed5029eec0c89a84e33afa26af8782ee036baaba1ee8f5cd79023c1f2db75d12"
+    },
+    {
+      "address": "0x80048E70",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gMultiPlayerFlag,gPlayerCameraF8"
+      ],
+      "linker_symbols": {
+        "EGSFrameTransformPoint": "0x80025DC4",
+        "MovementGobjGetPivotPointHeightAboveLowestPoint": "0x80068470",
+        "ObjectIDGetOrientation": "0x80045110",
+        "ObjectIDGetPosition": "0x80044FA4",
+        "ObjectMatchToRefIDByCatID": "0x80046BCC",
+        "TerrainZoom": "0x800A631C",
+        "TerrainZoomAndOrient": "0x800A63D0",
+        "_gp": "0x80121938",
+        "gMultiPlayerFlag": "0x80122374",
+        "gPlayerCameraF8": "0x8012D894",
+        "gSavedPointDir": "0x8012FAEC",
+        "gSavedPointPos": "0x8012FAFC",
+        "gSavedPointSector": "0x80121E04",
+        "gSysInfo": "0x8012E2C4",
+        "objIDGetInitOrientation": "0x800450C4",
+        "objIDGetInitPosition": "0x80044F58"
+      },
+      "name": "ObjectTeleportPlayer",
+      "size": 908,
+      "source_path": "src/recovered/object_teleport_player.c",
+      "source_project": "sf3_reconstruction",
+      "source_provenance": "Own SF3 reconstruction following the SF1 decomp's ObjectTeleportPlayer (SF1 0x8002CFAC, claude/sf1-match-main counterpart_matches.c) with the SF3 saved-point, multiplayer and zoom-flag additions. Name from the SF2 prototype SYPHON.MAP (disc4): ObjectTeleportPlayer at 0x80046B84 (shape ratio 0.835, best candidate). Whole function rebuilds byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "8c461e37d401c2e36cad88fa92a9dc60867b4c969b7259152e2381c0b1052006"
+    },
+    {
+      "address": "0x800AC2C4",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "_gp": "0x80121938"
+      },
+      "name": "FriendlyGobjGetReferenceY",
+      "size": 900,
+      "source_path": "src/recovered/friendly_gobj_get_reference_y.c",
+      "source_project": "sf3_reconstruction",
+      "source_provenance": "Own SF3 reconstruction from the retail code (bit-array test as the BIT_TEST statement-expression macro). Name from the SF2 prototype SYPHON.MAP (disc4): FriendlyGobjGetReferenceY at 0x800A444C, unique best opcode-shape twin (ratio 0.989). Whole function rebuilds byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "e6b3384df15cfb700e7791ee2cf57eb99dc7595b2841cd74996953a1e32410f7"
     }
   ]
 }
