@@ -29135,6 +29135,9 @@
       "absolute_symbols": {
         "sf3_texture_cache_stream_size": "0x0000A000"
       },
+      "absolute_symbols_evidence": {
+        "sf3_texture_cache_stream_size": "Retail SysStreamTextureCacheOverlay materialises 0xA000 as lui 0x0001 / addiu -0x6000 (0x8002BCA0), a %hi/%lo relocation split that gcc never emits for a C literal (it uses ori for 0xA000), so the value is a linker-defined symbol; it is the byte count SysStreamTextureCacheOverlay passes to StreamOverlay (the texture-cache stream size)."
+      },
       "target_sha256": "423eb4718d7ea031eac51fb65afd50c8a60de83b278c6259e32525733a87eefc",
       "sf2_prototype_address": "0x8002AF38",
       "source_project": "sf3",
