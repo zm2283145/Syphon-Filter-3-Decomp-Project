@@ -2,9 +2,9 @@
  "version": "SCES_037.01_MAIN",
  "executable_sha256": "6c28535cea19ceefdd5cf573bdcb8e6d1650980f8b279777c0fd4b76ce461816",
  "runtime_gp": "0x801217D4",
- "us_manifest_functions": 1863,
- "verified_functions": 1655,
- "verified_bytes": 369712,
+ "us_manifest_functions": 1870,
+ "verified_functions": 1662,
+ "verified_bytes": 375380,
  "functions": [
   {
    "name": "BillboardAnimate",
@@ -9565,6 +9565,35 @@
    "location_evidence": "unique_relocation_masked_occurrence"
   },
   {
+   "name": "ObjectTeleportPlayer",
+   "source_path": "src/recovered/object_teleport_player.c",
+   "us_address": "0x80048E70",
+   "address": "0x80048F40",
+   "size": 908,
+   "target_sha256": "e02b8806f75ac328c13b3a5c472cd87f66ee3bfee8bec46e83e70e3c1acebb97",
+   "bytes_identical_to_us": false,
+   "source_sha256": "b9604ed7f7a653daa1b0a03400705335e0e26faecfcdb7464f917a9a3e44d295",
+   "group_linker_symbols": {
+    "EGSFrameTransformPoint": "0x80025E80",
+    "MovementGobjGetPivotPointHeightAboveLowestPoint": "0x80068558",
+    "ObjectIDGetOrientation": "0x800451E0",
+    "ObjectIDGetPosition": "0x80045074",
+    "ObjectMatchToRefIDByCatID": "0x80046C9C",
+    "TerrainZoom": "0x800A6404",
+    "TerrainZoomAndOrient": "0x800A64B8",
+    "_gp": "0x801217D4",
+    "gMultiPlayerFlag": "0x801221FC",
+    "gPlayerCameraF8": "0x8012D71C",
+    "gSavedPointDir": "0x8012F974",
+    "gSavedPointPos": "0x8012F984",
+    "gSavedPointSector": "0x80121CA8",
+    "gSysInfo": "0x8012E14C",
+    "objIDGetInitOrientation": "0x80045194",
+    "objIDGetInitPosition": "0x80045028"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
    "name": "sf3_player_return_to_saved_point",
    "source_path": "src/recovered/sf3_player_return_to_saved_point.c",
    "us_address": "0x800491FC",
@@ -13506,6 +13535,56 @@
     "particleInitFlag": "0x801223B0",
     "particleInitRadius": "0x801223A4",
     "sf_gPlayer2Info": "0x8012DBB8"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
+   "name": "ParticleInitEffectTexture",
+   "source_path": "src/recovered/particle_init_effect_texture.c",
+   "us_address": "0x80072360",
+   "address": "0x80072448",
+   "size": 800,
+   "target_sha256": "bd1490dfb88ade59b8d939b2430d2a9f0dd54afb8f6e1d1b7db160621535e21d",
+   "bytes_identical_to_us": false,
+   "source_sha256": "1da218a5d17a16ee575ad8df99033929c1ac7f1251353a90cea4d78a08e44014",
+   "group_linker_symbols": {
+    "D_801224B4": "0x8012233C",
+    "EGSMathFIX_VectorClipToLength": "0x80023870",
+    "ParticleStart": "0x8006FC2C",
+    "_gp": "0x801217D4",
+    "emitterPos1": "0x80133128",
+    "particleEffectTexture": "0x8011789C",
+    "particleInitFlag": "0x801223B0",
+    "particleInitVel": "0x801330C8",
+    "particleWind": "0x801367A8",
+    "rand": "0x800F6E14",
+    "sf_func_80076778": "0x80076860"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
+   "name": "ParticleExplosion",
+   "source_path": "src/recovered/particle_explosion.c",
+   "us_address": "0x80072914",
+   "address": "0x800729FC",
+   "size": 660,
+   "target_sha256": "108ce99453b01c0cb93f5ee820d17b7ba357bbff55839b1ddd47b92c3b397638",
+   "bytes_identical_to_us": false,
+   "source_sha256": "b7ba6bf8bb997f81f479e2c67f3db25d8175b18d50cdc1a7cb11a9ede331971b",
+   "group_linker_symbols": {
+    "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027E44",
+    "ParticleInitDirection": "0x8006FB88",
+    "ParticleInitEffectTexture": "0x80072448",
+    "ParticleInitEmitterPoint": "0x8006F7A4",
+    "ParticleInitLifeColorNoInfrared": "0x8006FA2C",
+    "SysPlaySong": "0x8008FB40",
+    "_gp": "0x801217D4",
+    "camera": "0x80122348",
+    "numActiveParticles": "0x801223E0",
+    "particleInitFlag": "0x801223B0",
+    "particleMakeMask": "0x800752D0",
+    "rand": "0x800F6E14",
+    "sf_splash_direction_8010a810": "0x8010D3FC"
    },
    "location_evidence": "unique_relocation_masked_occurrence"
   },
@@ -20425,6 +20504,20 @@
    "location_evidence": "unique_relocation_masked_occurrence"
   },
   {
+   "name": "FriendlyGobjGetReferenceY",
+   "source_path": "src/recovered/friendly_gobj_get_reference_y.c",
+   "us_address": "0x800AC2C4",
+   "address": "0x800AC178",
+   "size": 900,
+   "target_sha256": "cb23e1c87bd80ca7e3e9e2bfa2ce82f8c752503c080176a5e3283aa5ecd34bf2",
+   "bytes_identical_to_us": false,
+   "source_sha256": "77c834abf78af764b1d830e42454dccac602535ff32eca139f5b267a51d7e7f2",
+   "group_linker_symbols": {
+    "_gp": "0x801217D4"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
    "name": "FriendlyGobjUpdateAfterCollision",
    "source_path": "src/recovered/friendly_gobj_update_after_collision.c",
    "us_address": "0x800AC648",
@@ -25640,6 +25733,28 @@
    "location_evidence": "unique_relocation_masked_occurrence"
   },
   {
+   "name": "sf_func_800FD278",
+   "source_path": "src/recovered/snd_pan_sweep_start_800fd278.c",
+   "us_address": "0x800FD278",
+   "address": "0x800FD268",
+   "size": 1020,
+   "target_sha256": "c486df2ec6367025d0dd9cbdc8a1f01293d71ee1c76ec5289f8f7fcfc9da6e05",
+   "bytes_identical_to_us": false,
+   "source_sha256": "7a73a73cf03a833bc5e0512e7fd658083c0662ed1d78ed1de0d9c0f532b59fd6",
+   "group_linker_symbols": {
+    "_gp": "0x801217D4",
+    "snd_FindMatchingEvent": "0x80107D6C",
+    "snd_GetFreeEvent": "0x80107CBC",
+    "snd_IsSoundPlaying": "0x800FC8C0",
+    "snd_PanSweepEventProc": "0x800FD664",
+    "snd_RemoveEvent": "0x80107C4C",
+    "snd_SetSoundVolPan": "0x800FCC38",
+    "snd_StartEvent": "0x80107D08",
+    "snd_UnlockEventProcessing": "0x80107E58"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
    "name": "snd_PanSweepEventProc",
    "source_path": "src/recovered/snd_pan_sweep_event_proc.c",
    "us_address": "0x800FD674",
@@ -26147,6 +26262,22 @@
    "location_evidence": "unique_relocation_masked_occurrence"
   },
   {
+   "name": "snd_StartVoiceAllocation",
+   "source_path": "src/recovered/snd_start_voice_allocation.c",
+   "us_address": "0x800FFC3C",
+   "address": "0x800FFC2C",
+   "size": 376,
+   "target_sha256": "6c4e14f57adc61611f2417306933f4cac64ec2afd5492da14a929b5f78f979f6",
+   "bytes_identical_to_us": false,
+   "source_sha256": "51d8065c2b8e168979dafab894b997ac105db852011c60d2f57cf26a1619fa22",
+   "group_linker_symbols": {
+    "_gp": "0x801217D4",
+    "gChannelStatus": "0x80145948",
+    "snd_GetTick": "0x80107A84"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
    "name": "snd_FinishVoiceAllocation",
    "source_path": "src/recovered/snd_finish_voice_allocation.c",
    "us_address": "0x800FFDB4",
@@ -26539,6 +26670,26 @@
    "bytes_identical_to_us": true,
    "source_sha256": "063cd405b42a62392c180ec6a76d34317adad3f5df812dc7921cb01fdf8319fb",
    "group_linker_symbols": {},
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
+   "name": "snd_MIDINoteOn",
+   "source_path": "src/recovered/snd_midi_note_on.c",
+   "us_address": "0x8010128C",
+   "address": "0x8010127C",
+   "size": 1004,
+   "target_sha256": "a9a5c9f04546c232589669801726bc8d5ed2d2c8b3834e2aba9a608f8af221ab",
+   "bytes_identical_to_us": false,
+   "source_sha256": "5575c2c13fc2a65903d72b8f39c77b7dc270b35eaf971d30ee1e3f9367adeb4c",
+   "group_linker_symbols": {
+    "_gp": "0x801217D4",
+    "snd_CollectTones": "0x800FCA80",
+    "snd_FinishVoiceAllocation": "0x800FFDA4",
+    "snd_LockVoiceAllocator": "0x800FFBAC",
+    "snd_MakeVolumes": "0x800FE9B4",
+    "snd_StartVoiceAllocation": "0x800FFC2C",
+    "snd_UnlockVoiceAllocator": "0x800FFBDC"
+   },
    "location_evidence": "unique_relocation_masked_occurrence"
   },
   {

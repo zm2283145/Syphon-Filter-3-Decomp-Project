@@ -29135,6 +29135,9 @@
       "absolute_symbols": {
         "sf3_texture_cache_stream_size": "0x0000A000"
       },
+      "absolute_symbols_evidence": {
+        "sf3_texture_cache_stream_size": "Retail SysStreamTextureCacheOverlay materialises 0xA000 as lui 0x0001 / addiu -0x6000 (0x8002BCA0), a %hi/%lo relocation split that gcc never emits for a C literal (it uses ori for 0xA000), so the value is a linker-defined symbol; it is the byte count SysStreamTextureCacheOverlay passes to StreamOverlay (the texture-cache stream size)."
+      },
       "target_sha256": "423eb4718d7ea031eac51fb65afd50c8a60de83b278c6259e32525733a87eefc",
       "sf2_prototype_address": "0x8002AF38",
       "source_project": "sf3",
@@ -52999,6 +53002,194 @@
         "bytes": 12
       },
       "target_sha256": "ed5029eec0c89a84e33afa26af8782ee036baaba1ee8f5cd79023c1f2db75d12"
+    },
+    {
+      "address": "0x80048E70",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gMultiPlayerFlag,gPlayerCameraF8"
+      ],
+      "linker_symbols": {
+        "EGSFrameTransformPoint": "0x80025DC4",
+        "MovementGobjGetPivotPointHeightAboveLowestPoint": "0x80068470",
+        "ObjectIDGetOrientation": "0x80045110",
+        "ObjectIDGetPosition": "0x80044FA4",
+        "ObjectMatchToRefIDByCatID": "0x80046BCC",
+        "TerrainZoom": "0x800A631C",
+        "TerrainZoomAndOrient": "0x800A63D0",
+        "_gp": "0x80121938",
+        "gMultiPlayerFlag": "0x80122374",
+        "gPlayerCameraF8": "0x8012D894",
+        "gSavedPointDir": "0x8012FAEC",
+        "gSavedPointPos": "0x8012FAFC",
+        "gSavedPointSector": "0x80121E04",
+        "gSysInfo": "0x8012E2C4",
+        "objIDGetInitOrientation": "0x800450C4",
+        "objIDGetInitPosition": "0x80044F58"
+      },
+      "name": "ObjectTeleportPlayer",
+      "size": 908,
+      "source_path": "src/recovered/object_teleport_player.c",
+      "source_project": "sf3_reconstruction",
+      "source_provenance": "Own SF3 reconstruction following the SF1 decomp's ObjectTeleportPlayer (SF1 0x8002CFAC, claude/sf1-match-main counterpart_matches.c) with the SF3 saved-point, multiplayer and zoom-flag additions. Name from the SF2 prototype SYPHON.MAP (disc4): ObjectTeleportPlayer at 0x80046B84 (shape ratio 0.835, best candidate). Whole function rebuilds byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "8c461e37d401c2e36cad88fa92a9dc60867b4c969b7259152e2381c0b1052006"
+    },
+    {
+      "address": "0x800AC2C4",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "_gp": "0x80121938"
+      },
+      "name": "FriendlyGobjGetReferenceY",
+      "size": 900,
+      "source_path": "src/recovered/friendly_gobj_get_reference_y.c",
+      "source_project": "sf3_reconstruction",
+      "source_provenance": "Own SF3 reconstruction from the retail code (bit-array test as the BIT_TEST statement-expression macro). Name from the SF2 prototype SYPHON.MAP (disc4): FriendlyGobjGetReferenceY at 0x800A444C, unique best opcode-shape twin (ratio 0.989). Whole function rebuilds byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "e6b3384df15cfb700e7791ee2cf57eb99dc7595b2841cd74996953a1e32410f7"
+    },
+    {
+      "address": "0x80072914",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027D88",
+        "ParticleInitDirection": "0x8006FAA0",
+        "ParticleInitEffectTexture": "0x80072360",
+        "ParticleInitEmitterPoint": "0x8006F6BC",
+        "ParticleInitLifeColorNoInfrared": "0x8006F944",
+        "SysPlaySong": "0x8008FA58",
+        "_gp": "0x80121938",
+        "camera": "0x801224C0",
+        "numActiveParticles": "0x80122558",
+        "particleInitFlag": "0x80122528",
+        "particleMakeMask": "0x800751E8",
+        "rand": "0x800F6F60",
+        "sf_splash_direction_8010a810": "0x8010D510"
+      },
+      "name": "ParticleExplosion",
+      "size": 660,
+      "source_path": "src/recovered/particle_explosion.c",
+      "source_project": "sf3_reconstruction",
+      "source_provenance": "Own SF3 reconstruction from the retail code. Name from the SF2 prototype SYPHON.MAP (disc4): ParticleExplosion at 0x8006D488 (best opcode-shape candidate, ratio 0.961; SF1 ParticleExplosion has the same signature). Whole function rebuilds byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "b110979369f992a5b061c96992e587ef1a18a1dc9e1e9e0d762fcfbbc9869315"
+    },
+    {
+      "name": "snd_StartVoiceAllocation",
+      "source_path": "src/recovered/snd_start_voice_allocation.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800FFC3C",
+      "size": 376,
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gChannelStatus": "0x80145AC0",
+        "snd_GetTick": "0x80107A94"
+      },
+      "source_provenance": "Port of SF2 snd_StartVoiceAllocation (SF2 project branch claude/sf2-match-main 10ddc48, src/recovered/sf2_claude_main_r16.c, SF2 0x800FCEA8, 376 bytes, opcode-identical); unchanged C, SF3 symbol addresses only. 989snd sound driver routine (studio code, gcc-2.8.1-psx; classed as game code by the user). Name from the SF2 prototype SYPHON.MAP. Whole function rebuilds byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "986c49f63cdeef4303f8faa8dccc871e0201cdf0f960f82851954bcde3d6c62f"
+    },
+    {
+      "name": "snd_MIDINoteOn",
+      "source_path": "src/recovered/snd_midi_note_on.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8010128C",
+      "size": 1004,
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--mfhi-load-hazard"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "snd_CollectTones": "0x800FCA90",
+        "snd_FinishVoiceAllocation": "0x800FFDB4",
+        "snd_LockVoiceAllocator": "0x800FFBBC",
+        "snd_MakeVolumes": "0x800FE9C4",
+        "snd_StartVoiceAllocation": "0x800FFC3C",
+        "snd_UnlockVoiceAllocator": "0x800FFBEC"
+      },
+      "source_provenance": "Port of SF2 snd_MIDINoteOn (SF2 project branch claude/sf2-match-main 10ddc48, src/recovered/sf2_claude_main_r17.c, SF2 0x800FE4F8, 1004 bytes, opcode-identical); unchanged C, SF3 symbol addresses only. 989snd sound driver routine (studio code, gcc-2.8.1-psx; classed as game code by the user). Name from the SF2 prototype SYPHON.MAP. Whole function rebuilds byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "172bac5fcf79bdc918e4d14cf0a938e1875d5fe8d20c5b9fc05abd0d8524b72f"
+    },
+    {
+      "name": "sf_func_800FD278",
+      "source_path": "src/recovered/snd_pan_sweep_start_800fd278.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800FD278",
+      "size": 1020,
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "snd_FindMatchingEvent": "0x80107D7C",
+        "snd_GetFreeEvent": "0x80107CCC",
+        "snd_IsSoundPlaying": "0x800FC8D0",
+        "snd_PanSweepEventProc": "0x800FD674",
+        "snd_RemoveEvent": "0x80107C5C",
+        "snd_SetSoundVolPan": "0x800FCC48",
+        "snd_StartEvent": "0x80107D18",
+        "snd_UnlockEventProcessing": "0x80107E68"
+      },
+      "source_provenance": "Own C written from the SF3 retail code (989snd sound driver routine, studio code, gcc-2.8.1-psx; classed as game code by the user). No SYPHON.MAP name: the SF2 prototype lacks the routine; SF2 retail holds the same unmatched 1020-byte routine at 0x800FAF08 between snd_GetTickRate and snd_PanSweepEventProc. Name is the SF3 address placeholder; behaviour (pan sweep start/retarget) and field names are authored guesses. Whole function rebuilds byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "fa69c01e9ddf84634ba3e5bfeed574c726802fef4e568fa808df70dd078e8292"
+    },
+    {
+      "name": "ParticleInitEffectTexture",
+      "source_path": "src/recovered/particle_init_effect_texture.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80072360",
+      "size": 800,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "D_801224B4": "0x801224B4",
+        "EGSMathFIX_VectorClipToLength": "0x800237B4",
+        "ParticleStart": "0x8006FB44",
+        "_gp": "0x80121938",
+        "emitterPos1": "0x801332A0",
+        "particleEffectTexture": "0x80117A00",
+        "particleInitFlag": "0x80122528",
+        "particleInitVel": "0x80133240",
+        "particleWind": "0x80136920",
+        "rand": "0x800F6F60",
+        "sf_func_80076778": "0x80076778"
+      },
+      "source_provenance": "Port of SF2 ParticleInitEffectTexture (SF2 project branch claude/sf2-match-main 10ddc48, src/recovered/sf2_claude_main_r17.c, SF2 0x8006FF6C, 800 bytes, all opcodes equal); SF3 layout shift only: particle next pointer at +0x1C (SF2 +0xC). SF3 symbol names particleEffectTexture (SF2 D_80114C98), D_801224B4, sf_func_80076778. Name from the SF2 prototype SYPHON.MAP. Whole function rebuilds byte-exact against SF3 retail.",
+      "target_sha256": "b1c1dda93c9c12b1667148a43ff030b966ca1ccd64c3850b8ab6952cc57e16f9"
     }
   ]
 }

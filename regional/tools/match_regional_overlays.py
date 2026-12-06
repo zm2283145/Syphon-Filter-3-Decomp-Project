@@ -55,6 +55,7 @@ def groups():
                                assembler_flags=rows[0].get("assembler_flags", []),
                                extra_flags=rows[0].get("compiler_extra_flags", []),
                                linker_symbols=rows[0].get("linker_symbols", {}),
+                               absolute_symbols=rows[0].get("absolute_symbols"),
                                us_address=int(rows[0]["address"], 16), us_offset=start,
                                size=cursor - start))
     # FOG entry-10 level overlays (compiled with the shared MAIN settings, like match_level_overlays.py).
@@ -93,6 +94,7 @@ def groups():
                                assembler_flags=row.get("assembler_flags", []),
                                extra_flags=row.get("compiler_extra_flags", []),
                                linker_symbols=row.get("linker_symbols", {}),
+                               absolute_symbols=row.get("absolute_symbols"),
                                us_address=int(row["address"], 16),
                                us_offset=int(row["target_file_offset"], 16), size=row["size"]))
     return result
@@ -108,6 +110,19 @@ def folder(kind, version, group):
     if group.get("defines"):
         name += "_" + mr.sha(json.dumps(group["defines"], sort_keys=True).encode())[:10]
     return BUILD / kind / version / Path(group["target_file"]).stem / name
+
+
+def constants_of(group):
+    """Names of the group's link-time constants (absolute_symbols of its first row)."""
+    return set(group.get("absolute_symbols") or {})
+
+
+def split_constants(group, symbols):
+    """Move decoded link-time constants out of the address symbols; None if the group has none."""
+    names = constants_of(group)
+    if not names:
+        return None
+    return {k: symbols.pop(k, group["absolute_symbols"][k]) for k in sorted(names)}
 
 
 def member_relocs(relocs, start, size):
@@ -153,18 +168,21 @@ def credit_members(g, compiled_entry, us, region, base, version, claimed, rows, 
         group_address = base + off - rel
         symbols, reason = mr.decode_symbols(member_relocs(relocs, rel, size), obj_text,
                                             lambda a: struct.unpack_from("<I", region, a - base)[0],
-                                            group_address, None)
+                                            group_address, None, constants_of(g))
         if symbols is None:
             missing.append(dict(file=target_file, names=[name], group_member=True, reason=f"member_{reason}"))
             continue
         # externals referenced only by the other members keep their US values; they do not
         # reach this member's bytes, which alone are compared and credited
+        absolute = dict(g.get("absolute_symbols") or {})
+        absolute.update(split_constants(g, symbols) or {})
         full = {k: v for k, v in g["linker_symbols"].items() if k != "_gp"}
         full.update(symbols)
         if "_gp" in g["linker_symbols"]:
             full["_gp"] = version["runtime_gp"]
         try:
-            elf, code = mr.link(obj, asm, g, group_address, full, member_folder("rg", version["version"], g, name))
+            elf, code = mr.link(obj, asm, g, group_address, full, member_folder("rg", version["version"], g, name),
+                                None, absolute or None)
         except (subprocess.CalledProcessError, ValueError) as error:
             missing.append(dict(file=target_file, names=[name], group_member=True, reason=f"member_link_failed: {error}"))
             continue
@@ -185,6 +203,8 @@ def credit_members(g, compiled_entry, us, region, base, version, claimed, rows, 
                    us_file_offset=f"0x{g['us_offset'] + rel:X}", file_offset=f"0x{off:X}",
                    link_address=f"0x{base + off:08X}", size=size, target_sha256=mr.sha(piece),
                    group_member=True, group_offset=rel, group_linker_symbols=dict(sorted(full.items())))
+        if absolute:
+            row["absolute_symbols"] = absolute
         if g.get("defines"):
             row["defines"] = g["defines"]
             row["regional_variant"] = True
@@ -236,7 +256,8 @@ def discover(analysis, selected):
                     else:
                         try:
                             _, us_code = mr.link(obj, asm, g, g["us_address"], g["linker_symbols"],
-                                                 folder("us", "SCUS_946.40_MAIN", g))
+                                                 folder("us", "SCUS_946.40_MAIN", g), None,
+                                                 g.get("absolute_symbols"))
                         except (subprocess.CalledProcessError, ValueError):
                             us_code = None
                         compiled[key] = (obj, asm, relocs, obj_text, us_code)
@@ -289,15 +310,17 @@ def discover(analysis, selected):
                 exe = pseudo(region, base)
                 symbols, reason = mr.decode_symbols(relocs, obj_text,
                                                     lambda a: struct.unpack_from("<I", region, a - base)[0],
-                                                    address, None)
+                                                    address, None, constants_of(g))
                 if symbols is None:
                     missing.append(dict(file=target_file, names=names, reason=reason))
                     continue
+                absolute = split_constants(g, symbols)
                 for k, v in g["linker_symbols"].items():
                     if k == "_gp":
                         symbols["_gp"] = version["runtime_gp"]
                 try:
-                    _, code = mr.link(obj, asm, g, address, symbols, folder("rg", version["version"], g))
+                    _, code = mr.link(obj, asm, g, address, symbols, folder("rg", version["version"], g),
+                                      None, absolute)
                 except (subprocess.CalledProcessError, ValueError) as error:
                     missing.append(dict(file=target_file, names=names, reason=f"link_failed: {error}"))
                     continue
@@ -328,6 +351,8 @@ def discover(analysis, selected):
                                      size=item["size"], target_sha256=mr.sha(piece)))
                     o += item["size"]
                 rows[first]["group_linker_symbols"] = dict(sorted(symbols.items()))
+                if absolute:
+                    rows[first]["absolute_symbols"] = absolute
                 if g.get("defines"):
                     rows[first]["defines"] = g["defines"]
                     rows[first]["regional_variant"] = True
@@ -379,7 +404,7 @@ def verify(selected):
             obj, asm = compiled[ck]
             address = int(rows[0]["link_address"], 16)
             elf, code = mr.link(obj, asm, g, address, rows[0]["group_linker_symbols"],
-                                folder("rg", version["version"], g))
+                                folder("rg", version["version"], g), None, rows[0].get("absolute_symbols"))
             o = 0
             for r in rows:
                 piece = code[o:o + r["size"]]
@@ -400,7 +425,8 @@ def verify(selected):
             obj, asm = compiled[key]
             rel = r["group_offset"]
             elf, code = mr.link(obj, asm, g, int(r["link_address"], 16) - rel, r["group_linker_symbols"],
-                                member_folder("rg", version["version"], g, r["name"]))
+                                member_folder("rg", version["version"], g, r["name"]), None,
+                                r.get("absolute_symbols"))
             piece = code[rel:rel + r["size"]]
             if mr.sha(piece) != r["target_sha256"] or function_bytes(elf, r["name"]) != piece:
                 raise ValueError(f"{version['version']}: {r['file']} {r['name']} does not rebuild exactly")
