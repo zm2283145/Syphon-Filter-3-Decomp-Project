@@ -56,6 +56,7 @@ def groups():
                                extra_flags=rows[0].get("compiler_extra_flags", []),
                                linker_symbols=rows[0].get("linker_symbols", {}),
                                absolute_symbols=rows[0].get("absolute_symbols"),
+                               rdata_address=rows[0].get("rdata_address"),
                                us_address=int(rows[0]["address"], 16), us_offset=start,
                                size=cursor - start))
     # FOG entry-10 level overlays (compiled with the shared MAIN settings, like match_level_overlays.py).
@@ -95,6 +96,7 @@ def groups():
                                extra_flags=row.get("compiler_extra_flags", []),
                                linker_symbols=row.get("linker_symbols", {}),
                                absolute_symbols=row.get("absolute_symbols"),
+                               rdata_address=row.get("rdata_address"),
                                us_address=int(row["address"], 16),
                                us_offset=int(row["target_file_offset"], 16), size=row["size"]))
     return result
@@ -123,6 +125,27 @@ def split_constants(group, symbols):
     if not names:
         return None
     return {k: symbols.pop(k, group["absolute_symbols"][k]) for k in sorted(names)}
+
+
+def us_rdata(group):
+    """US address of the group's own .rdata (switch jump tables), or None."""
+    return int(group["rdata_address"], 16) if group.get("rdata_address") else None
+
+
+def regional_rdata(group, relocs, obj_text, region, base, address):
+    """(rdata address, reason): the regional address of the routine's own .rdata decoded from its
+    local HI16/LO16 sites (same rule as match_regional.py); (None, None) without a jump table."""
+    if us_rdata(group) is None:
+        return None, None
+    return mr.decode_rdata(relocs, obj_text, lambda a: struct.unpack_from("<I", region, a - base)[0], address)
+
+
+def rdata_matches(elf, region, base, rdata):
+    """The linked jump table is data (never credited) but must equal the regional bytes."""
+    table = next((s["data"] for s in mr.read_elf(elf)["sections"]
+                  if s["name"] in (".rdata", ".rodata") and s["size"]), None)
+    off = rdata - base
+    return table is not None and 0 <= off and region[off:off + len(table)] == table
 
 
 def member_relocs(relocs, start, size):
@@ -176,13 +199,27 @@ def credit_members(g, compiled_entry, us, region, base, version, claimed, rows, 
         # reach this member's bytes, which alone are compared and credited
         absolute = dict(g.get("absolute_symbols") or {})
         absolute.update(split_constants(g, symbols) or {})
+        rdata = None
+        if us_rdata(g) is not None:
+            mine = member_relocs(relocs, rel, size)
+            if any(r["symbol"] is None and r.get("section") in (".rdata", ".rodata") for r in mine):
+                rdata, why_rdata = mr.decode_rdata(mine, obj_text,
+                                                   lambda a: struct.unpack_from("<I", region, a - base)[0],
+                                                   group_address)
+                if rdata is None:
+                    missing.append(dict(file=target_file, names=[name], group_member=True,
+                                        reason=f"member_{why_rdata}"))
+                    continue
+            else:
+                # the table belongs to another member; it never reaches this member's bytes
+                rdata = us_rdata(g)
         full = {k: v for k, v in g["linker_symbols"].items() if k != "_gp"}
         full.update(symbols)
         if "_gp" in g["linker_symbols"]:
             full["_gp"] = version["runtime_gp"]
         try:
             elf, code = mr.link(obj, asm, g, group_address, full, member_folder("rg", version["version"], g, name),
-                                None, absolute or None)
+                                rdata, absolute or None)
         except (subprocess.CalledProcessError, ValueError) as error:
             missing.append(dict(file=target_file, names=[name], group_member=True, reason=f"member_link_failed: {error}"))
             continue
@@ -190,6 +227,10 @@ def credit_members(g, compiled_entry, us, region, base, version, claimed, rows, 
         if piece != region[off:off + size] or function_bytes(elf, name) != piece:
             missing.append(dict(file=target_file, names=[name], group_member=True,
                                 reason="member_nonmatching_after_regional_link"))
+            continue
+        if rdata is not None and rdata != us_rdata(g) and not rdata_matches(elf, region, base, rdata):
+            missing.append(dict(file=target_file, names=[name], group_member=True,
+                                reason="member_regional_rdata_differs"))
             continue
         if not mr.boundary_ok(pseudo(us, 0), pseudo(region, 0), g["us_offset"] + rel, off, size):
             missing.append(dict(file=target_file, names=[name], group_member=True,
@@ -205,6 +246,8 @@ def credit_members(g, compiled_entry, us, region, base, version, claimed, rows, 
                    group_member=True, group_offset=rel, group_linker_symbols=dict(sorted(full.items())))
         if absolute:
             row["absolute_symbols"] = absolute
+        if rdata is not None:
+            row["rdata_address"] = f"0x{rdata:08X}"
         if g.get("defines"):
             row["defines"] = g["defines"]
             row["regional_variant"] = True
@@ -249,14 +292,14 @@ def discover(analysis, selected):
                 if key not in compiled:
                     obj, asm = mr.compile_object(g["manifest_data"], g)
                     try:
-                        relocs, obj_text = mr.relocations(obj)
+                        relocs, obj_text = mr.relocations(obj, allow_rdata=us_rdata(g) is not None)
                     except ValueError:
                         # e.g. a switch jump table in .rodata; not relocatable by this tool
                         compiled[key] = None
                     else:
                         try:
                             _, us_code = mr.link(obj, asm, g, g["us_address"], g["linker_symbols"],
-                                                 folder("us", "SCUS_946.40_MAIN", g), None,
+                                                 folder("us", "SCUS_946.40_MAIN", g), us_rdata(g),
                                                  g.get("absolute_symbols"))
                         except (subprocess.CalledProcessError, ValueError):
                             us_code = None
@@ -315,14 +358,22 @@ def discover(analysis, selected):
                     missing.append(dict(file=target_file, names=names, reason=reason))
                     continue
                 absolute = split_constants(g, symbols)
+                rdata, reason = regional_rdata(g, relocs, obj_text, region, base, address)
+                if us_rdata(g) is not None and rdata is None:
+                    missing.append(dict(file=target_file, names=names, reason=reason))
+                    continue
                 for k, v in g["linker_symbols"].items():
                     if k == "_gp":
                         symbols["_gp"] = version["runtime_gp"]
                 try:
-                    _, code = mr.link(obj, asm, g, address, symbols, folder("rg", version["version"], g),
-                                      None, absolute)
+                    elf, code = mr.link(obj, asm, g, address, symbols, folder("rg", version["version"], g),
+                                        rdata, absolute)
                 except (subprocess.CalledProcessError, ValueError) as error:
                     missing.append(dict(file=target_file, names=names, reason=f"link_failed: {error}"))
+                    continue
+                if code == region[off:off + g["size"]] and rdata is not None \
+                        and not rdata_matches(elf, region, base, rdata):
+                    missing.append(dict(file=target_file, names=names, reason="regional_rdata_differs"))
                     continue
                 if code != region[off:off + g["size"]]:
                     if len(g["items"]) > 1:
@@ -353,6 +404,8 @@ def discover(analysis, selected):
                 rows[first]["group_linker_symbols"] = dict(sorted(symbols.items()))
                 if absolute:
                     rows[first]["absolute_symbols"] = absolute
+                if rdata is not None:
+                    rows[first]["rdata_address"] = f"0x{rdata:08X}"
                 if g.get("defines"):
                     rows[first]["defines"] = g["defines"]
                     rows[first]["regional_variant"] = True
@@ -404,7 +457,9 @@ def verify(selected):
             obj, asm = compiled[ck]
             address = int(rows[0]["link_address"], 16)
             elf, code = mr.link(obj, asm, g, address, rows[0]["group_linker_symbols"],
-                                folder("rg", version["version"], g), None, rows[0].get("absolute_symbols"))
+                                folder("rg", version["version"], g),
+                                int(rows[0]["rdata_address"], 16) if rows[0].get("rdata_address") else None,
+                                rows[0].get("absolute_symbols"))
             o = 0
             for r in rows:
                 piece = code[o:o + r["size"]]
@@ -425,7 +480,8 @@ def verify(selected):
             obj, asm = compiled[key]
             rel = r["group_offset"]
             elf, code = mr.link(obj, asm, g, int(r["link_address"], 16) - rel, r["group_linker_symbols"],
-                                member_folder("rg", version["version"], g, r["name"]), None,
+                                member_folder("rg", version["version"], g, r["name"]),
+                                int(r["rdata_address"], 16) if r.get("rdata_address") else None,
                                 r.get("absolute_symbols"))
             piece = code[rel:rel + r["size"]]
             if mr.sha(piece) != r["target_sha256"] or function_bytes(elf, r["name"]) != piece:
