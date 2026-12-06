@@ -26,7 +26,10 @@
         "titleModeWord": "0x8015CCD4",
         "titleContinueSaveInitialization": "0x80157EE0"
       },
-      "source_provenance": "SF3 retail TITLE2 complete native body independently matched against the SF3 retail TITLE routine and SF2 mapped counterpart; only genuine data-address/JAL fields differ. Same adapted natural C rebuilt separately at this exact TITLE2 file/offset; no TITLE credit duplication or runtime load address claim."
+      "source_provenance": "SF3 retail TITLE2 complete native body independently matched against the SF3 retail TITLE routine and SF2 mapped counterpart; only genuine data-address/JAL fields differ. Same adapted natural C rebuilt separately at this exact TITLE2 file/offset; no TITLE credit duplication or runtime load address claim.",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
     },
     {
       "name": "iExecuteLevel",
@@ -63,7 +66,10 @@
         "MemCardSync": "0x8014948C",
         "iCardCheckError": "0x801543FC"
       },
-      "source_provenance": "SF3 retail TITLE2 complete native body independently matched against the SF3 retail TITLE routine and SF2 mapped counterpart; only genuine data-address/JAL fields differ. Same adapted natural C rebuilt separately at this exact TITLE2 file/offset; no TITLE credit duplication or runtime load address claim."
+      "source_provenance": "SF3 retail TITLE2 complete native body independently matched against the SF3 retail TITLE routine and SF2 mapped counterpart; only genuine data-address/JAL fields differ. Same adapted natural C rebuilt separately at this exact TITLE2 file/offset; no TITLE credit duplication or runtime load address claim.",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     },
     {
       "name": "iSetupMpPlayer",
@@ -82,7 +88,10 @@
         "titleMpPlayerCopy": "0x800F3170"
       },
       "source_provenance": "Adapted the published SF2 iSetupMpPlayer natural C to SF3 retail TITLE2: independently located complete unique 72B body at 0xB0FC shows a 50-byte entry stride and 100-byte copy length, with pinned external source/destination/callee addresses. SF2 routine uses a 20-byte stride. C name and types are minimum views, not original SF3 declarations.",
-      "report_unit": "TITLE2_iSetupMpPlayer_B0FC"
+      "report_unit": "TITLE2_iSetupMpPlayer_B0FC",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     },
     {
       "name": "Title2PopModeWrapper_4AC4",
@@ -215,7 +224,10 @@
       },
       "compiler": "gcc-2.7.2-psx",
       "source_provenance": "Adapted SF2 published iModifyMpController natural C to the unique complete SF3 retail TITLE2 body at +0xAF0C. All control-flow words are identical to SF2; three changed words resolve only the current-item global and controller-programming callee. Both external addresses are decoded from the SF3 instructions. Same complete shape occurs in four nonretail SF3 TITLE2 reference builds, with relocation fields changed. Original SF3 symbol name and declarations remain provisional.",
-      "report_unit": "TITLE2_iModifyMpController_AF0C"
+      "report_unit": "TITLE2_iModifyMpController_AF0C",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     },
     {
       "name": "iTitleRestart",
@@ -238,7 +250,10 @@
       },
       "compiler": "gcc-2.7.2-psx",
       "source_provenance": "Adapted committed SF2 natural C iTitleRestart to the complete unique SF3 retail TITLE2 body immediately after iOperationNext. All nonrelocation instructions match the separate SF3 retail TITLE body. Internal J26 fixes the link address and external symbols are decoded from SF3 instructions. Original SF3 name/types provisional.",
-      "report_unit": "TITLE2_iTitleRestart_29BC"
+      "report_unit": "TITLE2_iTitleRestart_29BC",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
     },
     {
       "name": "iSetupNamer",
@@ -258,7 +273,10 @@
       },
       "compiler": "gcc-2.7.2-psx",
       "source_provenance": "Separate complete SF3 retail TITLE2 iSetupNamer body at +0x55B4 compiled from SF2 published natural C with independently decoded data addresses. Same fixed shape in August/October; demo TITLE2 lacks strict body. Only retail credited; name/types provisional.",
-      "report_unit": "TITLE2_iSetupNamer_55B4"
+      "report_unit": "TITLE2_iSetupNamer_55B4",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     },
     {
       "name": "iCardWriteFile",
@@ -281,7 +299,10 @@
       },
       "compiler": "gcc-2.7.2-psx",
       "source_provenance": "Separate complete SF3 retail TITLE2 iCardWriteFile body at +0x38CC compiled from SF2 published natural C with independently decoded calls and callback address. Internal J26 confirms link address. Same fixed shape in August/October; demos lack strict body. Only retail credited.",
-      "report_unit": "TITLE2_iCardWriteFile_38CC"
+      "report_unit": "TITLE2_iCardWriteFile_38CC",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
     },
     {
       "name": "iTitleInit",
@@ -299,7 +320,10 @@
       },
       "compiler": "gcc-2.7.2-psx",
       "source_provenance": "Published SF2 natural C adapted to SF3 retail title data clear size 0x1D524 (SF2 uses 0x1F1D4). Complete TITLE and TITLE2 bodies are byte-identical at separate physical offsets; only retail credited.",
-      "report_unit": "TITLE2_iTitleInit_233C"
+      "report_unit": "TITLE2_iTitleInit_233C",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     },
     {
       "name": "iRemoveWindows",

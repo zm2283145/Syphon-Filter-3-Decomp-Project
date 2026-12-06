@@ -36,7 +36,10 @@
       },
       "source_provenance": "Ported unchanged from SF2 src/recovered/title_overlay_execnamer.c (SF2 TITLE.OVL +0x4BA8, iExecuteNamer) by normalized-shape twin search (SF2 hit with zero immediate differences); only the overlay addresses of the linked names differ.",
       "name_source": "SF2 twin iExecuteNamer (SF2 SYPHON.MAP order)",
-      "report_unit": "TITLE_iExecuteNamer_3EC0"
+      "report_unit": "TITLE_iExecuteNamer_3EC0",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     },
     {
       "name": "iTitleSetMode",
@@ -62,7 +65,10 @@
       },
       "source_provenance": "Authored for SF3 retail TITLE by the bulk-sweep near-miss stage: natural C in the form of the matched TITLE2 iTitleSetMode (chained clear of the selection pairs), without the TITLE2 multiplayer branch.",
       "name_source": "Name the existing TITLE rows (iTitlePushMode, iTitlePopMode) link at 0x80151A08; TITLE2 counterpart iTitleSetMode",
-      "report_unit": "TITLE_iTitleSetMode_10B8"
+      "report_unit": "TITLE_iTitleSetMode_10B8",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
     },
     {
       "name": "TitleFunction_00944",
@@ -280,7 +286,10 @@
       "linker_symbols": {},
       "source_provenance": "Adapted unchanged from MIT-licensed SF2 recovered title_overlay_round39.c (SF2 TITLE iSetupTextPointers).",
       "name_source": "SF2 prototype SYPHON.MAP name of the byte-matching SF2 counterpart",
-      "report_unit": "TITLE_iSetupTextPointers_139C"
+      "report_unit": "TITLE_iSetupTextPointers_139C",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     },
     {
       "name": "iTitleStop",
@@ -309,7 +318,10 @@
       },
       "source_provenance": "Adapted from MIT-licensed SF2 recovered title_overlay_round40.c (SF2 TITLE iTitleStop); SF3 file handle at mData+0x18CEC and an extra byte-flag clear (flag name is a guess).",
       "name_source": "SF2 prototype SYPHON.MAP name of the byte-matching SF2 counterpart",
-      "report_unit": "TITLE_iTitleStop_175C"
+      "report_unit": "TITLE_iTitleStop_175C",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     },
     {
       "name": "iSaveReallyComplete",
@@ -337,7 +349,10 @@
       },
       "source_provenance": "Adapted from MIT-licensed SF2 recovered title_overlay_round41.c (SF2 TITLE iSaveReallyComplete); level index table named titleLevelIndex.",
       "name_source": "SF2 prototype SYPHON.MAP name of the byte-matching SF2 counterpart",
-      "report_unit": "TITLE_iSaveReallyComplete_17F4"
+      "report_unit": "TITLE_iSaveReallyComplete_17F4",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     },
     {
       "name": "iCardDoRetry",
@@ -361,7 +376,10 @@
       },
       "source_provenance": "Authored for SF3 retail TITLE: Memory-card operation retry with callback/error query.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "TITLE_iCardDoRetry_1C68"
+      "report_unit": "TITLE_iCardDoRetry_1C68",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
     },
     {
       "name": "iTitleOpenWindowA",
@@ -424,7 +442,10 @@
       },
       "source_provenance": "Authored for SF3 retail TITLE: Pushes mode 5 and opens a query when file buffers verify.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "TITLE_TitleFunction_01D94_1D94"
+      "report_unit": "TITLE_TitleFunction_01D94_1D94",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     },
     {
       "name": "iLoadSettings",
@@ -481,7 +502,10 @@
       },
       "source_provenance": "Authored for SF3 retail TITLE: Loads the saved level and enters the matching title mode, or reports an error.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "TITLE_iTitleLoadComplete_2428"
+      "report_unit": "TITLE_iTitleLoadComplete_2428",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     },
     {
       "name": "iLoadGame",
@@ -507,7 +531,10 @@
       },
       "source_provenance": "Ported from the byte-verified SF2 title_overlay_ovla_d.c routine. The SF3 card retry callback resolves to this function, and the TITLE overlay reproduces every code byte after linking.",
       "name_source": "SF2 prototype SYPHON.MAP name of the byte-matching SF2 counterpart",
-      "report_unit": "TITLE_iLoadGame_24EC"
+      "report_unit": "TITLE_iLoadGame_24EC",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     },
     {
       "name": "iSaveGame",
@@ -532,7 +559,10 @@
       },
       "source_provenance": "Ported from the byte-verified SF2 title_overlay_ovla_d.c routine. The SF3 card retry callback resolves to this function, and the TITLE overlay reproduces every code byte after linking.",
       "name_source": "SF2 prototype SYPHON.MAP name of the byte-matching SF2 counterpart",
-      "report_unit": "TITLE_iSaveGame_2618"
+      "report_unit": "TITLE_iSaveGame_2618",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
     },
     {
       "name": "iCardFormat",
@@ -579,7 +609,10 @@
       },
       "source_provenance": "Adapted unchanged from MIT-licensed SF2 recovered title_overlay_round23.c (SF2 TITLE iCardFileExist).",
       "name_source": "SF2 prototype SYPHON.MAP name of the byte-matching SF2 counterpart",
-      "report_unit": "TITLE_iCardFileExist_2F18"
+      "report_unit": "TITLE_iCardFileExist_2F18",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
     },
     {
       "name": "TitleScreenDone",
@@ -601,7 +634,10 @@
       },
       "source_provenance": "Adapted from MIT-licensed SF2 recovered title_overlay_round19.c (SF2 TITLE TitleScreenDone); SF3 clears 6 sprite rows instead of 5.",
       "name_source": "SF2 prototype SYPHON.MAP name of the byte-matching SF2 counterpart",
-      "report_unit": "TITLE_TitleScreenDone_3710"
+      "report_unit": "TITLE_TitleScreenDone_3710",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     },
     {
       "name": "iSetTextRect",
@@ -653,7 +689,10 @@
       },
       "source_provenance": "Authored for SF3 retail TITLE: Executes the save/continue menu item.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "TITLE_iTitleExecuteSaveMenu_3888"
+      "report_unit": "TITLE_iTitleExecuteSaveMenu_3888",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
     },
     {
       "name": "iExecuteQuery",
@@ -676,7 +715,10 @@
       },
       "source_provenance": "Adapted unchanged from MIT-licensed SF2 recovered title_overlay_round24.c (SF2 TITLE iExecuteQuery).",
       "name_source": "SF2 prototype SYPHON.MAP name of the byte-matching SF2 counterpart",
-      "report_unit": "TITLE_iExecuteQuery_39B4"
+      "report_unit": "TITLE_iExecuteQuery_39B4",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
     },
     {
       "name": "iTitleSetModeIfTrue",
@@ -695,7 +737,10 @@
       },
       "source_provenance": "Authored for SF3 retail TITLE: calls a TITLE routine with 7 when its argument is nonzero.",
       "name_source": "GUESS - descriptive name, no SF1/SF2 counterpart identified",
-      "report_unit": "TITLE_iTitleSetModeIfTrue_3D0C"
+      "report_unit": "TITLE_iTitleSetModeIfTrue_3D0C",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     },
     {
       "name": "iChangeTitle",
@@ -743,7 +788,10 @@
       },
       "source_provenance": "Authored for SF3 retail TITLE: moves the item highlight colours to a new item. mCurItem is declared as an array so gcc keeps its address in a register, as the original does.",
       "name_source": "GUESS - descriptive name, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "TITLE_iTitleHighlightItem_431C"
+      "report_unit": "TITLE_iTitleHighlightItem_431C",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
     },
     {
       "name": "iTitleWrapItem",
@@ -766,7 +814,10 @@
       },
       "source_provenance": "Authored for SF3 retail TITLE: wraps the item index within the mode's item count and moves the highlight. mCurItem declared as an array (address kept in a register).",
       "name_source": "GUESS - descriptive name, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "TITLE_iTitleWrapItem_4508"
+      "report_unit": "TITLE_iTitleWrapItem_4508",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     },
     {
       "name": "iTitleSelectItem",
@@ -788,7 +839,10 @@
       },
       "source_provenance": "Authored for SF3 retail TITLE: Selects a menu item with the change sound.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "TITLE_iTitleSelectItem_4818"
+      "report_unit": "TITLE_iTitleSelectItem_4818",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     },
     {
       "name": "iTitleSetupYesNo",
@@ -840,7 +894,10 @@
       },
       "source_provenance": "Adapted unchanged from MIT-licensed SF2 recovered title_overlay_round16.c (SF2 TITLE iInitializeIntro).",
       "name_source": "SF2 prototype SYPHON.MAP name of the byte-matching SF2 counterpart",
-      "report_unit": "TITLE_iInitializeIntro_4E94"
+      "report_unit": "TITLE_iInitializeIntro_4E94",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     },
     {
       "name": "iTitleSetupNameLetters",
@@ -862,7 +919,10 @@
       },
       "source_provenance": "Authored for SF3 retail TITLE: Builds the eight name letter sprites from the saved name.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "TITLE_iTitleSetupNameLetters_4F28"
+      "report_unit": "TITLE_iTitleSetupNameLetters_4F28",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     },
     {
       "name": "iTitleCreateWindow",
@@ -885,7 +945,10 @@
       },
       "source_provenance": "Authored for SF3 retail TITLE: Creates and stores the title text window.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "TITLE_iTitleCreateWindow_4FEC"
+      "report_unit": "TITLE_iTitleCreateWindow_4FEC",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
     },
     {
       "name": "iInitializeDemo",
@@ -906,7 +969,10 @@
       },
       "source_provenance": "Adapted unchanged from MIT-licensed SF2 recovered title_overlay_round14.c (SF2 TITLE iInitializeDemo).",
       "name_source": "SF2 prototype SYPHON.MAP name of the byte-matching SF2 counterpart",
-      "report_unit": "TITLE_iInitializeDemo_5058"
+      "report_unit": "TITLE_iInitializeDemo_5058",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     },
     {
       "name": "iTitleFinishSave",
@@ -930,7 +996,10 @@
       },
       "source_provenance": "Authored for SF3 retail TITLE: Leaves the save screen to mode 19/17 or restarts.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "TITLE_iTitleFinishSave_54EC"
+      "report_unit": "TITLE_iTitleFinishSave_54EC",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     },
     {
       "name": "TitleFunction_05598",
@@ -970,7 +1039,10 @@
       },
       "source_provenance": "Adapted unchanged from MIT-licensed SF2 recovered overlay_menu_round108.c (SF2 MENU iCreateMultiString); same C as the SF3 MENU2+0x8240 placement.",
       "name_source": "SF2 prototype SYPHON.MAP name of the byte-matching SF2 counterpart",
-      "report_unit": "TITLE_iCreateMultiString_5614"
+      "report_unit": "TITLE_iCreateMultiString_5614",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     },
     {
       "name": "iTitleLeave",
@@ -1003,7 +1075,10 @@
       },
       "source_provenance": "Authored for SF3 retail TITLE: removes the six text sprites and starts the level/mode selected by the title mode (17/19/20/21).",
       "name_source": "GUESS - descriptive name, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "TITLE_iTitleLeave_6050"
+      "report_unit": "TITLE_iTitleLeave_6050",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     },
     {
       "name": "iQuery",
@@ -1121,7 +1196,10 @@
       "source_provenance": "Ported from SF2 src/recovered/overlay_sweep_round6.c (sf_func_8014F5EC, SF2 666d24b) by normalized-shape twin search over re-split sweep pieces; the complete SF3 retail body compiles exactly with SF3 call and data addresses. SF2-address labels renamed to their SF3 owners/addresses.",
       "name_source": "SF2 twin sf_func_8014F5EC (SF2 SYPHON.MAP)",
       "compiler": "gcc-2.7.2-psx",
-      "report_unit": "TITLE_sf_func_8014F5EC_2F84"
+      "report_unit": "TITLE_sf_func_8014F5EC_2F84",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     },
     {
       "name": "iSetupLevel",

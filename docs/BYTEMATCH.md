@@ -201,3 +201,29 @@ Besides code, the report tracks (see [DATA](DATA.md), [SDK](SDK.md) and
 Data credit comes only from `config/data_objects.json` objects rebuilt by
 `tools/match_data.py`; code totals and the `matched_code_percent` badge are
 unchanged by the data units.
+
+## Unowned alignment pad (user rule, 2026-12-06)
+
+The assembler pads every compiled `.text` section with zero bytes to a 16-byte multiple
+(`-no-pad-sections` is used only for hand-written `.s` sources). SF3's retail routines are
+packed at 4-byte alignment, so when a source's functions do not end on a 16-byte boundary
+the linked `.text` runs `(-size) % 16` bytes into the start of the next retail routine.
+Such a routine is accepted when:
+
+1. its own bytes are exact against retail at its address;
+2. the overrun is zero alignment fill only (`tools/match_shared.py` rejects any non-zero byte);
+3. credit covers only the routine's own `size`; the pad bytes stay owned by whatever follows;
+4. the last row of the source carries `"unowned_alignment_pad": {"bytes": N}`, where `N` is the
+   exact overrun (`grep -r unowned_alignment_pad config` lists the set);
+5. when the neighbours match later and a whole-allocation-exact grouping exists, the grouping
+   replaces the standalone source and the flag is dropped.
+
+`tools/match_shared.py` (used by every C rebuild tool) checks that a declared pad equals the
+linked overrun. `tools/verify_alignment_pad.py`, also run by `tools/verify_overlay_scope.py`,
+checks every credited US placement (MAIN `config/shared_functions.json` and the overlay
+`credited_exact_c` rows) against the retail images: a pad that lands on non-zero retail bytes
+must be declared, and a declared pad must really leave the retail lease. A pad that lands on
+retail zero fill is inside the retail allocation and needs no flag (6 sources). When the rule
+was introduced, 1,541 credited sources (1,253 MAIN, 288 overlay) carried such a pad; all are
+flagged. The rule does not relax unique identity, the library-code rule, the no-forcing rule,
+closures, or the 8-byte stub rule.

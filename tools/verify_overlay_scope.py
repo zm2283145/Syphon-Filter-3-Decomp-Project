@@ -208,6 +208,11 @@ def main() -> None:
                         default=Path(r"D:\Claude\SF3\analysis\retail\extracted"))
     args = parser.parse_args()
     verify(args.extracted)
+    # Compiler alignment padding past a retail lease must be declared on the row
+    # ("unowned_alignment_pad", user rule 2026-12-06).
+    import verify_alignment_pad
+    if verify_alignment_pad.run(args.extracted):
+        raise SystemExit("undeclared or stale unowned_alignment_pad rows")
 
 
 if __name__ == "__main__":
