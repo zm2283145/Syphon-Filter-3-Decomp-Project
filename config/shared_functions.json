@@ -53190,6 +53190,105 @@
       },
       "source_provenance": "Port of SF2 ParticleInitEffectTexture (SF2 project branch claude/sf2-match-main 10ddc48, src/recovered/sf2_claude_main_r17.c, SF2 0x8006FF6C, 800 bytes, all opcodes equal); SF3 layout shift only: particle next pointer at +0x1C (SF2 +0xC). SF3 symbol names particleEffectTexture (SF2 D_80114C98), D_801224B4, sf_func_80076778. Name from the SF2 prototype SYPHON.MAP. Whole function rebuilds byte-exact against SF3 retail.",
       "target_sha256": "b1c1dda93c9c12b1667148a43ff030b966ca1ccd64c3850b8ab6952cc57e16f9"
+    },
+    {
+      "name": "EGSDisplayBuildPoly4FT",
+      "source_path": "src/recovered/egs_display_build_poly4ft.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80012B88",
+      "size": 372,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "GetTPage": "0x800F75D0",
+        "_gp": "0x80121938"
+      },
+      "source_provenance": "Built from the SF1 Claude match-main round-4 form of EGSDisplayBuildPoly4FT (SF1 claude-match-main worktree src/recovered/claude_main_r4.c, 2026-12-06; SF1 retail 0x800C7D8C, opcode shape 0.843) with the SF3 additions (packet header halfwords, semi-transparency bit unless blend mode 4); packet as a typed struct parameter. Name from the SF2 prototype SYPHON.MAP (opcode shape 1.000, same size). Whole function rebuilds byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "6245034176c9751df85b6ffae4eac182a9daa8c65a9f5cf11f3335a39799fad2"
+    },
+    {
+      "name": "ObjectSetSectorLighting",
+      "source_path": "src/recovered/object_set_sector_lighting.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800489D8",
+      "size": 428,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayGetSectorLightArray": "0x80010418",
+        "EGSDisplayKillAnimatedLight": "0x8001035C",
+        "EGSDisplaySectorLight": "0x80010444",
+        "_gp": "0x80121938",
+        "gGobjArray": "0x80121C00",
+        "gLevelGameObjCount": "0x801222B4",
+        "gTerrSector": "0x801223D0",
+        "gTerrSectorCount": "0x801223B0",
+        "gameObjectsInfo": "0x80121BFC"
+      },
+      "source_provenance": "Own SF3 reconstruction in the form of the SF1 Claude match-main round-4 ObjectSetSectorLighting (SF1 claude-match-main worktree src/recovered/claude_main_r4.c, 2026-12-06; SF1 retail 0x8002BDC0, opcode shape 0.778); SF3 walks gGobjArray with the flag 0x12 / +0x27 test, clears bit 1, skips light reference -1 and kills animated light types 52..54. Name from the SF2 prototype SYPHON.MAP (opcode shape 1.000, same size). Whole function rebuilds byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "63c5db41c8190c2fabe056a5ae3ad540c23fc717dd2d00ceb0ab616c0dc31871"
+    },
+    {
+      "name": "particleGlassTexture",
+      "source_path": "src/recovered/particle_glass_texture.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80074C74",
+      "size": 680,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "D_80122502": "0x80122502",
+        "D_80122504": "0x80122504",
+        "D_80122506": "0x80122506",
+        "D_80122508": "0x80122508",
+        "_gp": "0x80121938",
+        "gtCLUT": "0x801224F8",
+        "gtVRamH": "0x80122500",
+        "gtVRamTP": "0x801224F6",
+        "gtVRamW": "0x801224FE",
+        "gtVRamX": "0x801224FA",
+        "gtVRamY": "0x801224FC"
+      },
+      "source_provenance": "Port of the SF1 Claude match-main round-4 particleGlassTexture (SF1 claude-match-main worktree src/recovered/claude_main_r4.c, 2026-12-06; SF1 retail 0x80051E08, 680 bytes, opcode shape 1.000); SF3 adaptation: the ten glass-texture halfwords are packed with stride 2 (gtVRamTP..D_80122508). Name from the SF2 prototype SYPHON.MAP (opcode shape 1.000, same size). Whole function rebuilds byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "2fd9d6a0d0bdf022d5b5b84a5b1ae519930c6d4219b2ef82331c1570d5d04299"
+    },
+    {
+      "name": "EGSDisplayRegisterDamage",
+      "source_path": "src/recovered/egs_display_register_damage.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80017200",
+      "size": 908,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "D_80121A28": "0x80121A28",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "InitDamagePolys": "0x800171D8",
+        "OuterProduct12": "0x800F3DC0",
+        "_gp": "0x80121938",
+        "gDamagePolyPtr": "0x801219D8",
+        "gDamagePolys": "0x80124CA0"
+      },
+      "source_provenance": "Port of the SF1 Claude match-main round-4 EGSDisplayRegisterDamage (SF1 claude-match-main worktree src/recovered/claude_main_r4.c, 2026-12-06; SF1 retail 0x800CCDD0, 908 bytes, opcode shape 1.000); SF3 addresses only (gDamagePolyPtr, gDamagePolys, D_80121A28, InitDamagePolys, OuterProduct12, GTEMath_VectorNormal with the SF3 pointer prototype). Name from the SF2 prototype SYPHON.MAP. Whole function rebuilds byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "05e6ddf591e43c670a2f40a579ebc7a721a4b1222e1cbee4271e3142f0373367"
     }
   ]
 }
