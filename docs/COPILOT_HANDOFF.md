@@ -280,6 +280,34 @@ categorized there.
 US ByteMatch is now 533,220 code bytes over 2,516 placements. Regional overlays are 378
 functions / 62,868 bytes (`SCES_036.97`: 381 / 63,716).
 
+## Twin round 6 (SF1 `3efe2ed`, SF2 `6a9c0dd`)
+
+The shape hits for the original and re-split inventories were re-joined against the refreshed
+SF1/SF2 manifests. Only SF2 contributed new sourced twins. 12 SF3 bodies (4,296 bytes) compile
+exactly from the SF2 sources under SF3's include tree. None is contained in a PsyQ 4.4 library
+`.text` section.
+
+| SF3 site | Name | Bytes | SF2 twin |
+|---|---|---:|---|
+| MAIN `0x8005E8B8` | `InterfaceWeaponSelect` | 1,204 | `InterfaceWeaponSelect` (adapted) |
+| MAIN `0x8009AE2C` | `LOSGetSortOrder` | 584 | `LOSGetSortOrder` |
+| MAIN `0x80016BD4` | `sf_func_80016BD4` | 504 | `sf_func_80016778` |
+| MAIN `0x80076778` | `sf_func_80076778` | 336 | `sf_func_80074288` |
+| INIT `+0x9E38` | `InitFunction_09E38` | 352 | `init_09CB0` |
+| INIT `+0x1CA4` | `InitFunction_01CA4` | 204 | `init_01D44` |
+| MENU `+0x2438`, MENU2 `+0x23A0` | `MenuFunction_02438`, `MenuFunction_023A0` | 2 x 204 | `menu_02214` |
+| MENU `+0x63C0`, MENU2 `+0x6010` | `MenuFunction_063C0`, `MenuFunction_06010` | 2 x 140 | `menu_06178` (adapted) |
+| TITLE `+0x4B28`, TITLE2 `+0x55FC` | `iSetupLevel` | 2 x 212 | `iSetupLevel` (adapted) |
+
+"Adapted" sources change only constants that the retail diff pins down. SF3's `iSetupLevel` builds
+19 entries and selects interface mode 10 (SF2: 21 and 9). `menu_06178` tests the menu-global flag
+at `+16000` (SF2 `+13672`). In `InterfaceWeaponSelect`, interface fields from `+0x64` sit 4 bytes
+later, the gobj sub-object fields are at `+0xE4`/`+0xF4` (SF2 `+0xCC`/`+0xDC`), and the
+weapon-select codes are 41/42 (SF2 35/36).
+
+US ByteMatch is now 537,516 code bytes over 2,528 placements; shared MAIN C is 1,831 functions /
+396,176 bytes. Regional overlays are 384 functions / 64,256 bytes (`SCES_036.97`: 387 / 65,104).
+
 ## Edge-caller pointer width
 
 The [existing caller](../src/recovered/i_friendly_gobj_handle_edges.c) now strips

@@ -2,9 +2,9 @@
  "version": "SCES_037.01_MAIN",
  "executable_sha256": "6c28535cea19ceefdd5cf573bdcb8e6d1650980f8b279777c0fd4b76ce461816",
  "runtime_gp": "0x801217D4",
- "us_manifest_functions": 1830,
- "verified_functions": 1604,
- "verified_bytes": 326928,
+ "us_manifest_functions": 1834,
+ "verified_functions": 1607,
+ "verified_bytes": 328352,
  "functions": [
   {
    "name": "BillboardAnimate",
@@ -905,6 +905,24 @@
     "gPointSourceCount": "0x80121864",
     "gPointSourceHMD": "0x80122070",
     "gPointSourceList": "0x80121814"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
+   "name": "sf_func_80016BD4",
+   "source_path": "src/recovered/sf_func_80016bd4.c",
+   "us_address": "0x80016BD4",
+   "address": "0x80016C0C",
+   "size": 504,
+   "target_sha256": "076a22190a57247e848895e71f584e52bbb96da49b4f2489480cc8f603d649e2",
+   "bytes_identical_to_us": false,
+   "source_sha256": "778c8cfd04c120134ff2abdb456143b3ffa56d26c0c77d6c8f2690077a7fcb05",
+   "group_linker_symbols": {
+    "EGSFastInitFaceList": "0x80016E5C",
+    "_gp": "0x801217D4",
+    "gCollideXZ": "0x80121854",
+    "gPointSourceArray": "0x801231C0",
+    "gPointSourceCount": "0x80121864"
    },
    "location_evidence": "unique_relocation_masked_occurrence"
   },
@@ -13065,6 +13083,24 @@
    "location_evidence": "unique_relocation_masked_occurrence"
   },
   {
+   "name": "sf_func_80076778",
+   "source_path": "src/recovered/sf_func_80076778.c",
+   "us_address": "0x80076778",
+   "address": "0x80076860",
+   "size": 336,
+   "target_sha256": "9a5a6a2c5b9094cd21cf8bee142dc4100bef2cd5b05d9eeb1d6c26fecfc4cd1c",
+   "bytes_identical_to_us": false,
+   "source_sha256": "a028bce5ba4c644a4e0ccf05786a150fbfa1f3741de6a46222eb2f05f4901e67",
+   "group_linker_symbols": {
+    "D_80117A00": "0x8011789C",
+    "EGSTextureSetSpriteTransparency": "0x8002627C",
+    "GetTPage": "0x800F7484",
+    "_gp": "0x801217D4",
+    "gHwayTexture_801173E4": "0x80117280"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
    "name": "ParticleShatter",
    "source_path": "src/recovered/particle_shatter.c",
    "us_address": "0x80077088",
@@ -17146,6 +17182,24 @@
     "losBlocker": "0x80122508",
     "losLine": "0x80139B48",
     "losMaxDistance": "0x80122544"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
+   "name": "LOSGetSortOrder",
+   "source_path": "src/recovered/los_get_sort_order.c",
+   "us_address": "0x8009AE2C",
+   "address": "0x8009AF14",
+   "size": 584,
+   "target_sha256": "8f3c1a8c414daf696fb972d7c2d983b4832bd6353006e4578f53505eba0d7ea5",
+   "bytes_identical_to_us": false,
+   "source_sha256": "2848a40b7eb048f99c57b6147ee06bb4e7a55bfb68cef9eef7b48521584f6ffd",
+   "group_linker_symbols": {
+    "_gp": "0x801217D4",
+    "gGobjArray": "0x80121AA4",
+    "losEndPointZ": "0x80122544",
+    "losHitsSorted": "0x80139208",
+    "losSortedCount": "0x80122520"
    },
    "location_evidence": "unique_relocation_masked_occurrence"
   },
@@ -26469,6 +26523,13 @@
    "us_address": "0x8005E820",
    "size": 152,
    "source_path": "src/recovered/i_rotate_weapon_menu.c",
+   "reason": "changed_in_region"
+  },
+  {
+   "name": "InterfaceWeaponSelect",
+   "us_address": "0x8005E8B8",
+   "size": 1204,
+   "source_path": "src/recovered/interface_weapon_select.c",
    "reason": "changed_in_region"
   },
   {

@@ -10,8 +10,8 @@
   "overlay_title2_peers",
   "overlay_title_peers"
  ],
- "verified_functions": 378,
- "verified_bytes": 62868,
+ "verified_functions": 384,
+ "verified_bytes": 64256,
  "functions": [
   {
    "file": "BIN/INIT.OVL",
@@ -28,6 +28,21 @@
     "InitArray_8013C3B4": "0x8013C23C",
     "InitArray_8013C450": "0x8013C2D8",
     "InitBytes_8012E358": "0x8012E1E0"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "InitFunction_01CA4",
+   "source_path": "src/recovered/init_function_01ca4.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x1CA4",
+   "file_offset": "0x1CA4",
+   "link_address": "0x80160484",
+   "size": 204,
+   "target_sha256": "e580bf33fd6a843ae3588a19f54bfbedbaeeb1b062e77b8a23969dc4dbb36cb1",
+   "group_linker_symbols": {
+    "D_8012E32C": "0x8012E1B4",
+    "iLevelDatGetShort": "0x8015F3BC"
    }
   },
   {
@@ -826,6 +841,33 @@
    "target_sha256": "a8352ac86df35033095118b60feda7cc2e01d05ab33004b401e02274d092f973",
    "group_linker_symbols": {
     "vramLoaded": "0x80121DC0"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "InitFunction_09E38",
+   "source_path": "src/recovered/init_function_09e38.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x9E38",
+   "file_offset": "0x9E38",
+   "link_address": "0x80168618",
+   "size": 352,
+   "target_sha256": "aca815c692dd42f4bbdb2e5ac00776f23abb503c6d18c2882a1282d4a9a48352",
+   "group_linker_symbols": {
+    "CdIntToPos": "0x800FB028",
+    "CdPosToInt": "0x800FB12C",
+    "D_80121F14": "0x80121DB8",
+    "D_8013A748": "0x8013A5D0",
+    "D_8015EC24": "0x8015EA8C",
+    "D_8015EC38": "0x8015EAA0",
+    "D_8015EC3C": "0x8015EAA4",
+    "EGSFileSearchCD": "0x80026888",
+    "InitStreamRequests": "0x800A6740",
+    "gLevelNames": "0x8010F430",
+    "gSysInfo": "0x8012E14C",
+    "gTexturePageMap": "0x8013A568",
+    "gVRAMMap": "0x8013A148",
+    "sprintf": "0x800F3024"
    }
   },
   {
@@ -1866,6 +1908,25 @@
     "MenuCallee_80147F24": "0x80147DAC",
     "menuDestinationPair_8014F6C0": "0x8014F590",
     "menuSourcePair_80121ACC": "0x80121968"
+   }
+  },
+  {
+   "file": "BIN/MENU.OVL",
+   "name": "MenuFunction_02438",
+   "source_path": "src/recovered/menu_function_02438.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x2438",
+   "file_offset": "0x2438",
+   "link_address": "0x80148C10",
+   "size": 204,
+   "target_sha256": "dbdf153e2ceaafe4286e71089209299a596a30d43ce904a0206d4ffe1ac6c6d0",
+   "group_linker_symbols": {
+    "D_8014F988": "0x8014F858",
+    "MenuGlobal_8014F6B0": "0x8014F580",
+    "MenuGlobal_8014F6BC": "0x8014F58C",
+    "TextRemoveWindowNow": "0x800A8A6C",
+    "func_8014F0C8": "0x8014EF8C",
+    "mMenuMode": "0x8014F84C"
    }
   },
   {
@@ -3059,6 +3120,25 @@
     "MenuCallee_80147F24": "0x80147D8C",
     "menuDestinationPair_8014F6C0": "0x8014F070",
     "menuSourcePair_80121ACC": "0x80121968"
+   }
+  },
+  {
+   "file": "BIN/MENU2.OVL",
+   "name": "MenuFunction_023A0",
+   "source_path": "src/recovered/menu2_function_023a0.c",
+   "manifest": "overlay_ovla_menu2",
+   "us_file_offset": "0x23A0",
+   "file_offset": "0x23A0",
+   "link_address": "0x80148B78",
+   "size": 204,
+   "target_sha256": "86349ba351d496d5d983707a9f389f8e95487dbface5a5231b946d30afc4e4e0",
+   "group_linker_symbols": {
+    "D_8014F484": "0x8014F30C",
+    "MenuGlobal_8014F1D8": "0x8014F060",
+    "MenuGlobal_8014F1E4": "0x8014F06C",
+    "TextRemoveWindowNow": "0x800A8A6C",
+    "func_8014EC28": "0x8014EAB0",
+    "mMenuMode": "0x8014F300"
    }
   },
   {
@@ -4808,6 +4888,27 @@
   },
   {
    "file": "BIN/TITLE.OVL",
+   "name": "iSetupLevel",
+   "source_path": "src/recovered/title_i_setup_level.c",
+   "manifest": "overlay_ovla_title",
+   "us_file_offset": "0x4B28",
+   "file_offset": "0x4B28",
+   "link_address": "0x80155300",
+   "size": 212,
+   "target_sha256": "e9352dfa6c224b693c67e7410b7253426adb5390ebcff71d9b7a4d060a1eeaae",
+   "group_linker_symbols": {
+    "D_80158E00": "0x80158C88",
+    "InterfaceForceOff": "0x80058FB4",
+    "InterfaceSetMode": "0x80062DF8",
+    "MenuSource_8013C3B8": "0x8013C240",
+    "TextAddWindow": "0x800A87E8",
+    "TextSetWindowColor": "0x800A8C1C",
+    "TextSetWindowJustification": "0x800A8B28",
+    "mData": "0x8015E458"
+   }
+  },
+  {
+   "file": "BIN/TITLE.OVL",
    "name": "iTitleSetupYesNo",
    "source_path": "src/recovered/title_setup_yes_no.c",
    "manifest": "overlay_ovla_title",
@@ -5891,6 +5992,27 @@
   },
   {
    "file": "BIN/TITLE2.OVL",
+   "name": "iSetupLevel",
+   "source_path": "src/recovered/title2_i_setup_level.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x55FC",
+   "file_offset": "0x55FC",
+   "link_address": "0x80155DD4",
+   "size": 212,
+   "target_sha256": "66887ca848bf9ecfc8594167e4feaed0ece41f8fcf660c2d8be00689d4eca686",
+   "group_linker_symbols": {
+    "D_8015E0D8": "0x8015DF40",
+    "InterfaceForceOff": "0x80058FB4",
+    "InterfaceSetMode": "0x80062DF8",
+    "MenuSource_8013C3B8": "0x8013C240",
+    "TextAddWindow": "0x800A87E8",
+    "TextSetWindowColor": "0x800A8C1C",
+    "TextSetWindowJustification": "0x800A8B28",
+    "mData": "0x8015E458"
+   }
+  },
+  {
+   "file": "BIN/TITLE2.OVL",
    "name": "Title2Function_056D0",
    "source_path": "src/recovered/title2_mp_screen_init_56d0.c",
    "manifest": "overlay_ovlb",
@@ -6610,6 +6732,13 @@
   {
    "file": "BIN/MENU.OVL",
    "names": [
+    "MenuFunction_063C0"
+   ],
+   "reason": "changed_in_region"
+  },
+  {
+   "file": "BIN/MENU.OVL",
+   "names": [
     "iInitializeOption"
    ],
    "reason": "changed_in_region"
@@ -6731,6 +6860,13 @@
    "file": "BIN/MENU2.OVL",
    "names": [
     "MenuFunction_05500"
+   ],
+   "reason": "changed_in_region"
+  },
+  {
+   "file": "BIN/MENU2.OVL",
+   "names": [
+    "MenuFunction_06010"
    ],
    "reason": "changed_in_region"
   },

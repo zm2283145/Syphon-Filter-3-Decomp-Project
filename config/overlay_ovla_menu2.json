@@ -1172,6 +1172,59 @@
       "source_provenance": "Authored for SF3 retail MENU2: Per-frame MENU2 update (timers, callbacks, fade).",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
       "report_unit": "MENU2_MenuUpdate_872C"
+    },
+    {
+      "name": "MenuFunction_023A0",
+      "scope": "menu2_overlay",
+      "address": "0x80148CF0",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 204,
+      "target_sha256": "cf242086cb4e73ae03aa62724291272304a5522eb1972ecc2bec53e30f57f947",
+      "target_file": "BIN/MENU2.OVL",
+      "target_file_offset": "0x23A0",
+      "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "source_path": "src/recovered/menu2_function_023a0.c",
+      "linker_symbols": {
+        "D_8014F484": "0x8014F484",
+        "MenuGlobal_8014F1D8": "0x8014F1D8",
+        "MenuGlobal_8014F1E4": "0x8014F1E4",
+        "TextRemoveWindowNow": "0x800A8984",
+        "func_8014EC28": "0x8014EC28",
+        "mMenuMode": "0x8014F478"
+      },
+      "sf2_name": "menu_02214",
+      "sf2_source": "src/recovered/overlay_sweep_round11.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported from SF2 src/recovered/overlay_sweep_round11.c (menu_02214, SF2 6a9c0dd) by normalized-shape twin search; the complete SF3 retail body compiles exactly with SF3 call and data addresses. SF2-address labels renamed to their SF3 owners/addresses.",
+      "name_source": "Placeholder offset name; SF2 twin is the unnamed menu_02214.",
+      "compiler": "gcc-2.7.2-psx",
+      "report_unit": "MENU2_MenuFunction_023A0_23A0"
+    },
+    {
+      "name": "MenuFunction_06010",
+      "scope": "menu2_overlay",
+      "address": "0x8014C960",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 140,
+      "target_sha256": "1c4ec18c6d0370182566b37565a730392a8be2a8a360b0586ebc2226edcd27c5",
+      "target_file": "BIN/MENU2.OVL",
+      "target_file_offset": "0x6010",
+      "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "source_path": "src/recovered/menu2_function_06010.c",
+      "linker_symbols": {
+        "D_8014F5C0": "0x8014F5C0",
+        "MenuGlobal_80117688": "0x80117688",
+        "MenuSource_8014F6A8": "0x8014F6A8",
+        "gBriefings": "0x80122318",
+        "mGenericMenuEntries": "0x8014F1F4"
+      },
+      "sf2_name": "menu_06178",
+      "sf2_source": "src/recovered/overlay_sweep_round11.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported from SF2 src/recovered/overlay_sweep_round11.c (menu_06178, SF2 6a9c0dd) by normalized-shape twin search; the complete SF3 retail body compiles exactly with SF3 call and data addresses. SF3 tests the menu-global flag at +16000 (SF2: +13672). SF2-address labels renamed to their SF3 owners/addresses.",
+      "name_source": "Placeholder offset name; SF2 twin is the unnamed menu_06178.",
+      "compiler": "gcc-2.7.2-psx",
+      "report_unit": "MENU2_MenuFunction_06010_6010"
     }
   ]
 }
