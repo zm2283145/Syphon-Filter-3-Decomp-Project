@@ -52056,6 +52056,21 @@
       "source_project": "sf3_reconstruction",
       "source_provenance": "Own SF3 C reconstruction (main-a draft, s1/s2 swap; closed with one documented local register hint for the stick vector). Name from the SF2 prototype SYPHON.MAP (disc4): iJoystickModifyVirtualStickTurn at 0x8004F12C, 284 B, opcode-shape ratio 1.000 (next 0.517). Whole function rebuilds byte-exact against SF3 retail.",
       "target_sha256": "297c9eeb44d250c9527e8470c77ce660f394b51b80c1205a0340da468940fe50"
+    },
+    {
+      "address": "0x8003570C",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "EGSFrameSetPosition": "0x800258D4",
+        "_gp": "0x80121938"
+      },
+      "name": "iGameCameraUpdateShake",
+      "sf2_prototype_address": "0x800347F8",
+      "size": 200,
+      "source_path": "src/recovered/game_camera_update_shake.c",
+      "source_project": "sf3_reconstruction",
+      "source_provenance": "Own SF3 C reconstruction (main-a draft, 5 words off; closed by passing the position through a pointer local, no register hints). Name from the SF2 prototype SYPHON.MAP (disc4): iGameCameraUpdateShake at 0x800347F8, 200 B, opcode-shape ratio 1.000 (next 0.592). Whole function rebuilds byte-exact against SF3 retail.",
+      "target_sha256": "7ca11d3b675b5cbd5b41776cb746cd9653797bcf969b44c397c0fa9fc58ef275"
     }
   ]
 }
