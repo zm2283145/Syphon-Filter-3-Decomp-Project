@@ -53418,6 +53418,101 @@
       "rdata_address": "0x8010EAD4",
       "rdata_sha256": "af727ecc2c3c12cf2f86d6a4a3f17e9d5d5a6b7348e0b4c1ebb958a3345cd8b9",
       "target_sha256": "c6a5ab985e2bc0a2d2a5ff11577f2b0d7093f00cae3e4184596fa82427420fd8"
+    },
+    {
+      "name": "iMovementGobjTurn",
+      "source_path": "src/recovered/i_movement_gobj_turn.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8006DB90",
+      "size": 804,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "JoystickGobjTurn": "0x80056C88",
+        "_gp": "0x80121938",
+        "gPlayerInfo": "0x8012D79C",
+        "memset": "0x800F6F00",
+        "ratan2": "0x800F2FC0",
+        "sf_gPlayer2Info": "0x8012DD30"
+      },
+      "source_provenance": "SF2 claude/sf2-match-main 93716d3 twin (SF2 iMovementGobjTurn 0x8006B720, opcode shape identical), ported unchanged (claude match-main round 8). Whole function rebuilds byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "95e81f1805482439d5ca5847868e9b1f0015b819db99356ea3aaa3c1338ac0b8"
+    },
+    {
+      "name": "sf_func_80018728",
+      "source_path": "src/recovered/sf_func_80018728.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80018728",
+      "size": 580,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayTransformWorldToScreen": "0x800107B4",
+        "OuterProduct0": "0x800F3E18",
+        "_gp": "0x80121938"
+      },
+      "source_provenance": "SF2 claude/sf2-match-main 6418a5a twin (SF2 sf_func_800182E0, opcode shape identical), ported unchanged (claude match-main round 8); no attested name (callers in other SF3 rows use the guess iEGSDisplayGMDApply). Whole function rebuilds byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "28d86c10d62897876ed21ecb1b649f84328d4424811ac7f09399df4a07d25313"
+    },
+    {
+      "name": "sf_func_8007DC4C",
+      "source_path": "src/recovered/sf_func_8007dc4c.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8007DC4C",
+      "size": 692,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gPlayerInfo"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gPlayerInfo": "0x8012D79C",
+        "npcGrenadeLandedCheck": "0x80122600",
+        "npcIsPosInThisDirection": "0x8007A080",
+        "npcPos": "0x80137C48",
+        "npcRequestKneelRelease": "0x8007C408",
+        "pathInfo": "0x80122598",
+        "pcPos": "0x80137C38"
+      },
+      "source_provenance": "SF2 claude/sf2-match-main 6418a5a twin (SF2 sf_func_8007B74C, opcode shape identical), ported unchanged (claude match-main round 8); no attested name (callers in other SF3 rows use the guess NPCGetMoveMode). Whole function rebuilds byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "fabf89763c36997fb43d81bb079673c5771846a46b12401932dddfbb1ad9e3ec"
+    },
+    {
+      "name": "iSniperClearMode",
+      "source_path": "src/recovered/i_sniper_clear_mode.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80049CB0",
+      "size": 820,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "InterfaceSetMode": "0x80062D10",
+        "JoystickSetCamtrollerModeAim": "0x800579A0",
+        "JoystickSetCamtrollerModeGrenade": "0x80057A40",
+        "JoystickSetCamtrollerModeLook": "0x80057950",
+        "JoystickSetCamtrollerModeSniper": "0x800579F0",
+        "PlayerRecordGrenadeTargetPointUponManualAimRelease": "0x8003FC78",
+        "_gp": "0x80121938",
+        "iSniperGetHighestSetMode": "0x800496CC",
+        "iSniperUpdateMode": "0x8004970C"
+      },
+      "source_provenance": "SF2 claude/sf2-match-main 6418a5a twin (SF2 iSniperClearMode 0x80048B20, opcode shape identical) with the SF3 layout shifts (gobj sub-object +0x18, interface +4, modes 11/12) (claude match-main round 8). Whole function and its 9-entry jump table rebuild byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "rdata_address": "0x8010D044",
+      "rdata_sha256": "d29c320b9d55001b371dc4478cdc5ac617c2173f2169f42842b3c42a982ba51f",
+      "target_sha256": "e554e19007fa5db8550abaac62547973c1d0463f19d6976d25ee4b87a6716c91"
     }
   ]
 }
