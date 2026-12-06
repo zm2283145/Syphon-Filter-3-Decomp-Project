@@ -52086,6 +52086,94 @@
       "source_project": "sf3_reconstruction",
       "source_provenance": "Own SF3 C reconstruction (main-a draft, 12 words off; closed with a restated slide computation and one documented local register hint). Name from the SF2 prototype SYPHON.MAP (disc4): iInterfaceCountdownPlace at 0x8005A360, unique best opcode-shape twin (ratio 0.918, next 0.533), between iInterfaceCountdownDisplay and iInterfaceCountdownUpdate in both images. Whole function rebuilds byte-exact against SF3 retail.",
       "target_sha256": "bd0dd7869cc0bf66cff849e98d650e873e57a74fc17b205cf4d42dadf7a33041"
+    },
+    {
+      "address": "0x800424EC",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "EGSMathFIXMul": "0x80010654",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "GameCameraSetCollision": "0x80036378",
+        "InterfaceSetMode": "0x80062D10",
+        "JoystickSetCamtrollerModeDeathCircle": "0x80057C80",
+        "JoystickSetCamtrollerModeDeathFixedPosition": "0x80057C30",
+        "JoystickSetCamtrollerModeDeathFreeze": "0x80057BE8",
+        "PlayerLandCASAnimCB": "0x8003C590",
+        "SysSoundIsXAPlaying": "0x80090028",
+        "SysStopXA": "0x800907A4",
+        "_gp": "0x80121938",
+        "gGobjArray": "0x80121C00",
+        "gMultiPlayerFlag": "0x80122374",
+        "gPlayerInfo": "0x8012D79C",
+        "rand": "0x800F6F60",
+        "sf_gPlayer2Info": "0x8012DD30"
+      },
+      "name": "GameCamDeathViewCASAnimCB",
+      "sf2_prototype_address": "0x8004141C",
+      "size": 1144,
+      "source_path": "src/recovered/game_cam_death_view_cas_anim_cb.c",
+      "source_project": "sf2",
+      "source_provenance": "Port of SF2 GameCamDeathViewCASAnimCB (SF2 project branch claude/sf2-match-main a425eb4, src/recovered/sf2_claude_main_r9.c, SF2 0x8004141C, 1144 bytes, opcode-identical) with the SF3 player-info field shift (+0x18) and death interface mode 11. sf2_prototype_address holds the SF2 retail address (as for the other SF2 ports). Name from the SF2 prototype SYPHON.MAP (disc4): GameCamDeathViewCASAnimCB at 0x800401C4, unique best opcode-shape twin (ratio 0.974). Whole function rebuilds byte-exact against SF3 retail.",
+      "target_sha256": "ff40b3aa33e20fce58dd82a440b8851d8ad17c01a334e6f42e5a2e52a99defe9"
+    },
+    {
+      "address": "0x8002D608",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "EGSFrameSetPosition": "0x800258D4",
+        "EGSFrameUpdateHierarchy": "0x80011084",
+        "_gp": "0x80121938"
+      },
+      "name": "GameSysMoveOther",
+      "sf2_prototype_address": "0x8002CAB8",
+      "size": 544,
+      "source_path": "src/recovered/game_sys_move_other.c",
+      "source_project": "sf2",
+      "source_provenance": "Port of SF2 GameSysMoveOther (SF2 project branch claude/sf2-match-main a425eb4, src/recovered/sf2_claude_main_r9.c, SF2 0x8002CAB8, 508 bytes) plus SF3's extra early return on the gobj flag/kind bytes (+0x27 bit 0x80, +0x26 != 2). sf2_prototype_address holds the SF2 retail address (as for the other SF2 ports). Name from the SF2 prototype SYPHON.MAP (disc4): GameSysMoveOther at 0x8002C740, unique best opcode-shape twin (ratio 0.966). Whole function rebuilds byte-exact against SF3 retail.",
+      "target_sha256": "cb9bca096d4a5128f629021b72aee152a6e932d80ff5dbca880eb335d09a1a13"
+    },
+    {
+      "address": "0x800228D8",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "ReadController": "0x8002203C",
+        "_gp": "0x80121938",
+        "gControllerBufSlot": "0x8012622C",
+        "gControllerStates": "0x8012604C"
+      },
+      "name": "EGSDeviceControllerPoll",
+      "sf2_prototype_address": "0x80021770",
+      "size": 392,
+      "source_path": "src/recovered/egs_device_controller_poll.c",
+      "source_project": "sf3_reconstruction",
+      "source_provenance": "Own SF3 C reconstruction following the SF1 decomp's EGSDeviceControllerPoll (src/recovered/counterpart_matches.c, SF1 0x800D837C): flat device index port*4+k, SF3 port argument (port != 0) << 4 | slot. Name from the SF2 prototype SYPHON.MAP (disc4): EGSDeviceControllerPoll at 0x80021770, same slot directly after ReadController in both images (shape ratio 0.939). Whole function rebuilds byte-exact against SF3 retail.",
+      "target_sha256": "67d8af3bf1f0c4a17c16d27dc52046714e029d3228bd6e8b98a7a17007a234c4"
+    },
+    {
+      "name": "DecDCTvlcBuild3",
+      "address": "0x800C49BC",
+      "size": 76,
+      "source_path": "src/asm/dec_dct_vlc_build3.s",
+      "linker_symbols": {},
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "trapping neg/addi x4 at 0x800C49D8 (neg),0x800C49F0,0x800C49F4,0x800C49FC (addi); no prologue; t-registers only, v0/v1 never used; called from MOVIE.OVL +0xE6C [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic, bgez-zero branches or addi on sp; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (claude match-main); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP (disc4): DecDCTvlcBuild3 at 0x800BBE84 (76 bytes), DecDCTvlcBuild3 then DecDCTvlc3 then PlasmaInitPalette in the same order and sizes as SF3. No PsyQ 4.4 library match (masked containment check). Machine-converted from the retail disassembly (main-a dis2s.py) with labels; per-instruction commentary pending.",
+      "commentary_pending": true,
+      "target_sha256": "57d39fdb8fe76125584d2436288d66421bb9f4b4df2d3652e61f8dbf7cfcae49"
+    },
+    {
+      "name": "DecDCTvlc3",
+      "address": "0x800C4A08",
+      "size": 1288,
+      "source_path": "src/asm/dec_dct_vlc3.s",
+      "linker_symbols": {},
+      "source_project": "sf3",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "addi on sp (trapping frame adjust) at 0x800C4A08,0x800C4E94,0x800C4EC8 with ra saved at 0(sp); trapping add/addi/sub/neg x62 at 0x800C4A08,0x800C4A64,0x800C4A78...; computes into $at x26 at 0x800C4AD4,0x800C4ADC,0x800C4AF8...; bgez $zero unconditional branches x19 at 0x800C4A70,0x800C4B0C,0x800C4B9C...; local subroutines 0x800C4B48/0x800C4CC4 entered by jal with register-passed state; called from MOVIE.OVL +0x8C0 [calibration: 0 of 1151 C-matched SF3 functions show trapping add/addi/sub/neg, $at arithmetic, bgez-zero branches or addi on sp; agents/_wip/main-a/asm/EVIDENCE.md]",
+      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (claude match-main); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from the SF2 prototype SYPHON.MAP (disc4): DecDCTvlc3 at 0x800BBED0 (1288 bytes), DecDCTvlcBuild3 then DecDCTvlc3 then PlasmaInitPalette in the same order and sizes as SF3. No PsyQ 4.4 library match (masked containment check). Machine-converted from the retail disassembly (main-a dis2s.py) with labels; per-instruction commentary pending.",
+      "commentary_pending": true,
+      "target_sha256": "4dfdbaf7c9587d7befbf78efabaeec0eb532fcc295efd81d6c1c2fbd7796ea0e"
     }
   ]
 }
