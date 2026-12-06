@@ -53651,6 +53651,112 @@
         "bytes": 12
       },
       "target_sha256": "16b859f0a57a8f54a61534420e6cfc93eded8b33ff222e90f5aa3c6da748a82b"
+    },
+    {
+      "name": "iFriendlyGobjClassifyEdge",
+      "source_path": "src/recovered/i_friendly_gobj_classify_edge.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800BD298",
+      "size": 848,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938"
+      },
+      "source_provenance": "SF2 claude/sf2-match-main 7458bee twin (opcode shape identical), ported by claude match-main round 10, unchanged",
+      "target_sha256": "16bcac3f56df5b4e943d48be7c59f94eebb771a81abe34aac9c6984794bebdec"
+    },
+    {
+      "name": "GobjLOSLoop",
+      "source_path": "src/recovered/gobj_los_loop.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8009CB28",
+      "size": 816,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "D_80121EFC": "0x80121EFC",
+        "D_801226A4": "0x801226A4",
+        "D_801226B8": "0x801226B8",
+        "D_80139C2C": "0x80139C2C",
+        "EGSDisplayLOSSectorPolys": "0x800210B0",
+        "InitBxv": "0x8009B464",
+        "LOSOnScreen": "0x8009C6D8",
+        "LOSRotBoxV": "0x8009BF70",
+        "LOSSetupGTE": "0x8009C750",
+        "LOSVectorNormal": "0x8009C56C",
+        "_gp": "0x80121938",
+        "losAnimFace": "0x80139C70",
+        "losEndPointZ": "0x801226BC",
+        "losHitArray": "0x801393D0",
+        "losHitCount": "0x80122678",
+        "losLine": "0x80139CC0",
+        "losWindowCount": "0x8012267C",
+        "losWindowList": "0x80139A10"
+      },
+      "source_provenance": "SF2 claude/sf2-match-main 7458bee twin (opcode shape identical), ported by claude match-main round 10, SF3 symbol names; one documented register hint (list node in $18)",
+      "target_sha256": "fa47dcd16f6229ba7f9ec63fbf68f5d7599001f1602a43ba75e915816c0a7464"
+    },
+    {
+      "name": "InitBxv2",
+      "source_path": "src/recovered/init_bxv2.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8009B074",
+      "size": 1008,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938"
+      },
+      "source_provenance": "SF2 claude/sf2-match-main 7458bee twin (opcode shape identical), ported by claude match-main round 10, unchanged",
+      "target_sha256": "02e8868d985c61fcff2c5f62d513585499d08262e7cc363e53d1769ddb2bb329"
+    },
+    {
+      "name": "iDrawGrenadeCursor",
+      "source_path": "src/recovered/i_draw_grenade_cursor.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8005CDA0",
+      "size": 1040,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "D_8010D2B0": "0x8010D2B0",
+        "D_8010D2C0": "0x8010D2C0",
+        "EGSDisplaySetupTransformWorldToScreen": "0x80013AF0",
+        "EGSDisplayTransformWorldToScreen": "0x800107B4",
+        "EGSMathFIXMul": "0x80010654",
+        "OuterProduct12": "0x800F3DC0",
+        "_gp": "0x80121938",
+        "gSystemTick": "0x801223B8",
+        "rand": "0x800F6F60",
+        "rcos": "0x800F92A4",
+        "rsin": "0x800F9344"
+      },
+      "source_provenance": "SF2 claude/sf2-match-main 7458bee twin (opcode shape identical), ported by claude match-main round 10; SF3 offsets +0xF8 / +4972 and symbol names",
+      "target_sha256": "92ce5b0bb6e2927e30ab06037419440d3b2359819923d13f0dff3d4f9694a8fa"
+    },
+    {
+      "name": "CameraPrepareForDisplay",
+      "source_path": "src/recovered/camera_prepare_for_display.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80031A48",
+      "size": 208,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gCameraOriginalProjections"
+      ],
+      "linker_symbols": {
+        "EGSFrameGetMatrix": "0x80024E28",
+        "_gp": "0x80121938",
+        "gCameraList": "0x80122320",
+        "gCameraOriginalMatrices": "0x8012D120",
+        "gCameraOriginalProjections": "0x8012B58C",
+        "iCameraScale": "0x80031BBC"
+      },
+      "source_provenance": "own C in the SF1 counterpart form (sub_8001AF64, claude/sf1-match-main d8fe596), claude match-main round 10",
+      "target_sha256": "5fe9034c87edb9954487d8767c81316f2843c574f7a3e6a10ee2648dab8bfd54"
     }
   ]
 }
