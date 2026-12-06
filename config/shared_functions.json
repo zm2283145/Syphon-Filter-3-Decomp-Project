@@ -53663,6 +53663,126 @@
       "source_provenance": "Own SF3 C reconstruction (main-b draft closed by match-main with the retail tail order and gp-relative gSaveTimer). Name from the SF2 prototype SYPHON.MAP (disc4): SaveMemoryCardLoaded at 0x800A8FD8, after SaveVerifyData in both images (opcode-shape ratio 0.858). Whole function rebuilds byte-exact against SF3 retail.",
       "target_sha256": "2fe119e3780f0c752dfb8d867e1390585a5196184f304438e3553f3d865adb6b",
       "unowned_alignment_pad": {"bytes": 12}
+    },
+    {
+      "address": "0x8005A33C",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "EGSDisplayAddPoly": "0x80012960",
+        "_gp": "0x80121938"
+      },
+      "name": "iInterfaceThreatAdd",
+      "sf2_prototype_address": "0x80058DD0",
+      "size": 312,
+      "source_path": "src/recovered/i_interface_threat_add.c",
+      "source_project": "sf2",
+      "source_provenance": "Port of SF2 iInterfaceThreatAdd (SF2 project branch claude/sf2-match-main cced30b, src/recovered/sf2_claude_main_r10.c, SF2 0x80058DD0, 312 bytes, opcode-identical) with the SF3 layout shift only: the threat records start at interface +748 (SF2 +744). sf2_prototype_address holds the SF2 retail address (as for the other SF2 ports). Name: SF2 prototype SYPHON.MAP name (0x800568D8, unique best opcode-shape twin, ratio 1.000). Whole function rebuilds byte-exact against SF3 retail.",
+      "target_sha256": "5399d3e952d2b518e73798226ce3c6e8fad760a0010f6c2b54d91d51ed3b4d94"
+    },
+    {
+      "address": "0x80052ABC",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "_gp": "0x80121938"
+      },
+      "name": "iJoystickUpdateStrafeState",
+      "sf2_prototype_address": "0x8005155C",
+      "size": 476,
+      "source_path": "src/recovered/i_joystick_update_strafe_state.c",
+      "source_project": "sf2",
+      "source_provenance": "Port of SF2 iJoystickUpdateStrafeState (SF2 project branch claude/sf2-match-main cced30b, src/recovered/sf2_claude_main_r10.c, SF2 0x8005155C, 476 bytes, opcode-identical) with the SF3 layout shift only: the strafe state block is player-info +0xF4 (SF2 +0xDC). One documented register hint (st in $9), as in SF2. sf2_prototype_address holds the SF2 retail address (as for the other SF2 ports). Name: SF2 prototype SYPHON.MAP name (0x8004F248, unique best opcode-shape twin, ratio 1.000). Whole function rebuilds byte-exact against SF3 retail.",
+      "target_sha256": "bf92dbda2622dede9c1c36a03d347d603a6f5e8f715d94b4a8b3399897714679"
+    },
+    {
+      "address": "0x8004AAF0",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "EGSGeometry_PointProjectOnPlane": "0x80028698",
+        "GameCameraGetTargetPosition": "0x80031F78",
+        "LOSGetGobjLOSTestPoint": "0x80058524",
+        "_gp": "0x80121938"
+      },
+      "name": "sf_func_8004AAF0",
+      "sf2_prototype_address": "0x800497A8",
+      "size": 408,
+      "source_path": "src/recovered/sf_func_8004aaf0.c",
+      "source_project": "sf2",
+      "source_provenance": "Port of SF2 iSniperGetLOSPoint_800497A8 (SF2 project branch claude/sf2-match-main fc8ad8e, src/recovered/sf2_claude_main_r11.c, SF2 0x800497A8, 408 bytes, opcode-identical) unchanged. sf2_prototype_address holds the SF2 retail address (as for the other SF2 ports). Name: no attested name (static helper; the SF2 project calls its twin iSniperGetLOSPoint_800497A8, an authored name - GUESS iSniperGetLOSPoint; it sits between SniperCheckHits and SniperCheckLOS in both images). Whole function rebuilds byte-exact against SF3 retail.",
+      "target_sha256": "c5822eeaf7970ff7829d32a95db80af50676156f416b9820aa7ef0c4ab26b534"
+    },
+    {
+      "address": "0x80031CC0",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "EGSGeometry_AngleToVectorYX": "0x80028344",
+        "EGSMathFIXMul": "0x80010654",
+        "_gp": "0x80121938"
+      },
+      "name": "iGameCameraVector_CameraRelativeToWorldRelative",
+      "sf2_prototype_address": "0x800311F8",
+      "size": 508,
+      "source_path": "src/recovered/i_game_camera_vector_camera_relative_to_world_relative.c",
+      "source_project": "sf2",
+      "source_provenance": "Port of SF2 iGameCameraVector_CameraRelativeToWorldRelative (SF2 project branch claude/sf2-match-main fc8ad8e, src/recovered/sf2_claude_main_r11.c, SF2 0x800311F8, 508 bytes, opcode-identical) unchanged. sf2_prototype_address holds the SF2 retail address (as for the other SF2 ports). Name: SF2 prototype SYPHON.MAP name (0x80030F5C, unique best opcode-shape twin, ratio 1.000). Whole function rebuilds byte-exact against SF3 retail.",
+      "target_sha256": "5549c1354d630107878c5e12823d1da77b205011d30e7cf57497659829aeac9c"
+    },
+    {
+      "address": "0x80033ADC",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "CameraSetTarget": "0x8002FCD0",
+        "D_8010C114": "0x8010C114",
+        "EGSGeometryINT_VectorGetAngleFromXZPlane": "0x800280DC",
+        "EGSGeometry_VectorAlignAlongPlane": "0x80028844",
+        "GameCameraCurrentModeGetDefaultPitchAngle": "0x80036AD8",
+        "GameCameraGetTargetOrientation": "0x800320D8",
+        "_gp": "0x80121938"
+      },
+      "name": "iGameCameraUpdateTargetOffsetAngle",
+      "sf2_prototype_address": "0x80032FBC",
+      "size": 748,
+      "source_path": "src/recovered/i_game_camera_update_target_offset_angle.c",
+      "source_project": "sf2",
+      "source_provenance": "Port of SF2 iGameCameraUpdateTargetOffsetAngle (SF2 project branch claude/sf2-match-main fc8ad8e, src/recovered/sf2_claude_main_r11.c, SF2 0x80032FBC, 748 bytes, opcode-identical) unchanged apart from the default-vector data symbol (SF3 D_8010C114). sf2_prototype_address holds the SF2 retail address (as for the other SF2 ports). Name: SF2 prototype SYPHON.MAP name (0x80032C18, unique best opcode-shape twin, ratio 1.000). Whole function rebuilds byte-exact against SF3 retail.",
+      "target_sha256": "1f029cf0609128f1f5171c866db0de66ca721d1066a8cdd877cbcfd5f69ee56c"
+    },
+    {
+      "address": "0x80034638",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "CameraSetTarget": "0x8002FCD0",
+        "D_8010C114": "0x8010C114",
+        "EGSGeometryINT_VectorGetAngleFromXZPlane": "0x800280DC",
+        "EGSGeometry_RotationMatrixToAngleYXZ": "0x800281E4",
+        "GameCameraGetDirectionToTarget": "0x80033DC8",
+        "_gp": "0x80121938",
+        "ratan2": "0x800F2FC0",
+        "sf_func_80033F30": "0x80033F30"
+      },
+      "name": "iGameCameraUpdateTargetCircleAngle",
+      "sf2_prototype_address": "0x80033B18",
+      "size": 1096,
+      "source_path": "src/recovered/i_game_camera_update_target_circle_angle.c",
+      "source_project": "sf2",
+      "source_provenance": "Port of SF2 iGameCameraUpdateTargetCircleAngle (SF2 project branch claude/sf2-match-main 590e70b, src/recovered/sf2_claude_main_r12.c, SF2 0x80033B18, 1096 bytes, opcode-identical) unchanged apart from symbol names (default vector D_8010C114; helper sf_func_80033F30 = SF2 func_80033410). sf2_prototype_address holds the SF2 retail address (as for the other SF2 ports). Name: SF2 prototype SYPHON.MAP name (0x80033724, unique best opcode-shape twin, ratio 1.000). Whole function rebuilds byte-exact against SF3 retail.",
+      "target_sha256": "c2b50ce1abb926adf9be057cf5720f3b28fd55de2bbe2628a2bff60e9f4d04e1"
+    },
+    {
+      "address": "0x80033700",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "FriendlyGobjGetReferenceY": "0x800AC2C4",
+        "GameCameraModeGetDefaultLeadOffset": "0x80036A0C",
+        "GameCameraModeGetDefaultWatchOffset": "0x80036A54",
+        "_gp": "0x80121938"
+      },
+      "name": "GameCameraUpdateLeadAndWatchOffsets",
+      "sf2_prototype_address": "0x80032C38",
+      "size": 988,
+      "source_path": "src/recovered/game_camera_update_lead_and_watch_offsets.c",
+      "source_project": "sf2",
+      "source_provenance": "Port of SF2 GameCameraUpdateLeadAndWatchOffsets (SF2 project branch claude/sf2-match-main fc8ad8e, src/recovered/sf2_claude_main_r11.c, SF2 0x80032C38, 900 bytes, opcode-shape ratio 0.945) plus one SF3 statement: after the ledge/rider adjustments the offset y is lowered by 64 when the object's tagged bit 36 is set (if (BIT_TEST(st->+16, 36)) off.y -= 64;). sf2_prototype_address holds the SF2 retail address (as for the other SF2 ports). Name: SF2 prototype SYPHON.MAP name (0x80032894, unique best opcode-shape twin, ratio 0.945). Whole function rebuilds byte-exact against SF3 retail.",
+      "target_sha256": "886c7fd17d10f43ff512ca14f1ed5c63fd2203b7948665ed27382cf6770218a3"
     }
   ]
 }
