@@ -6148,6 +6148,49 @@
       "unowned_alignment_pad": {
         "bytes": 4
       }
+    },
+    {
+      "name": "MenuExecute",
+      "scope": "menu_overlay",
+      "address": "0x8014F51C",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 400,
+      "target_sha256": "f2f2c61215b12fee065ece025ff1ffb0d0c4a039e7897698bcfdc53e9740431d",
+      "target_file": "BIN/MENU.OVL",
+      "target_file_offset": "0x8BCC",
+      "target_file_sha256": "59c51285dd19a05aa4c69b41f9f7bceb6c90128726be2dac40437fdb2b4c8f97",
+      "source_path": "src/recovered/menu_menu_execute.c",
+      "linker_symbols": {
+        "menuTime_801223B8": "0x801223B8",
+        "menuNextUpdate_8014F96C": "0x8014F96C",
+        "iMenuStart": "0x8014EB24",
+        "menuFlag_801219AC": "0x801219AC",
+        "MenuCallee_80062D10": "0x80062D10",
+        "MenuFunction_07E20": "0x8014E770",
+        "menuEndTime_8014F970": "0x8014F970",
+        "iMenuGenericStart": "0x8014F0C8",
+        "menuWord_8014F97C": "0x8014F97C",
+        "menuBase_80117688": "0x80117688",
+        "mCursorStep": "0x8014FC58",
+        "iMenuMoveCursor": "0x8014D74C",
+        "MenuCallee_800C54EC": "0x800C54EC",
+        "iMenuJoystickHandle": "0x8014DA7C",
+        "MenuCallee_800AA6AC": "0x800AA6AC",
+        "MenuCallee_8005DC60": "0x8005DC60",
+        "MenuGlobal_80117688": "0x80117688",
+        "menuTables_8014F988": "0x8014F988",
+        "SysSoundGetMasterVolume": "0x8008F4F4",
+        "SysSoundGetStereoFlag": "0x8008F4A0",
+        "D_8014F6CC": "0x8014F6CC",
+        "D_8014F6CE": "0x8014F6CE",
+        "D_8014F6D0": "0x8014F6D0"
+      },
+      "sf2_name": "",
+      "sf2_source": "",
+      "sf2_manifest": "",
+      "source_provenance": "Ported from the SF3 MENU2 placement MenuUpdate (src/recovered/menu2_update.c) by normalized-shape search with aligned symbol relink; the complete SF3 retail body compiles exactly with MENU call and data addresses. MENU additionally saves the sound settings (SysSoundGetMasterVolume(0), (1) and the stereo flag) right after iMenuStart; iMenuJoystickHandle restores them after a cheat entry.",
+      "name_source": "SF2 SYPHON.MAP MenuExecute by map order (iMenuGenericStart, MenuExecute, _menu_text_orgend: the last MENU routine, matching this slot after iMenuGenericStart). Map-order name; the MENU2 placement is labelled MenuUpdate (guess).",
+      "compiler": "gcc-2.7.2-psx"
     }
   ]
 }
