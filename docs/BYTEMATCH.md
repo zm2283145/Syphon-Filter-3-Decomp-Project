@@ -224,6 +224,6 @@ checks every credited US placement (MAIN `config/shared_functions.json` and the 
 `credited_exact_c` rows) against the retail images: a pad that lands on non-zero retail bytes
 must be declared, and a declared pad must really leave the retail lease. A pad that lands on
 retail zero fill is inside the retail allocation and needs no flag (6 sources). When the rule
-was introduced, 1,541 credited sources (1,253 MAIN, 288 overlay) carried such a pad; all are
+was introduced, 1,540 credited sources (1,253 MAIN, 287 overlay) carried such a pad; all are
 flagged. The rule does not relax unique identity, the library-code rule, the no-forcing rule,
 closures, or the 8-byte stub rule.
