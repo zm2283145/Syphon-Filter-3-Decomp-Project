@@ -51523,6 +51523,157 @@
       "sf2_prototype_address": "0x8005D244",
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_sweep_round12.c (InterfaceWeaponSelect, SF2 6a9c0dd) by normalized-shape twin search; the complete SF3 retail body compiles exactly with SF3 call and data addresses. SF3 layout: interface fields from +0x64 sit 4 bytes later, the gobj sub-object weapon/joystick fields are at +0xE4/+0xF4 (SF2 +0xCC/+0xDC) and the select-next/previous codes are 41/42 (SF2 35/36). SF2-address labels renamed to their SF3 owners/addresses. Name from the SF2 twin."
+    },
+    {
+      "address": "0x800AA808",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "EGSDisplayDeletePoly": "0x800129C8",
+        "EGSListRemove": "0x80026560",
+        "_gp": "0x80121938",
+        "func_800AB3CC": "0x800AB3CC",
+        "gSystemTick": "0x801223B8",
+        "gTextCamera": "0x80122720",
+        "iRunWindowBackground": "0x800AA59C",
+        "iTextAnimateStringOff": "0x800AB078",
+        "iTextAnimateStringOn": "0x800AB0EC",
+        "iTextDeleteString": "0x800AB504",
+        "iTextRemoveWindow": "0x800A88A0",
+        "mPersistentText": "0x80121F90"
+      },
+      "name": "iTextUpdateWindow",
+      "sf2_prototype_address": "0x800A7BD4",
+      "size": 1084,
+      "source_path": "src/recovered/text_update_window.c",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_sweep_round14.c (sf_func_800A7BD4, SF2 637040a) by normalized-shape twin search; the complete SF3 retail body compiles exactly with SF3 call and data addresses. SF2-address labels renamed to their SF3 owners/addresses. Name from the SF2 prototype SYPHON.MAP (disc4 PSRM0135.10): iTextUpdateWindow at 0x800A2980, the unique best opcode-shape twin of the SF3 body (ratio 0.994).",
+      "target_sha256": "44e60e38e8dee72309e2de05cdc48b196cb9767d40b6d613177c8eb32fee49d1"
+    },
+    {
+      "address": "0x80052424",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "EGSMathFIXDiv": "0x80010698",
+        "EGSMathFIXMul": "0x80010654",
+        "EGSMath_VectorModulus": "0x800231BC",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "_gp": "0x80121938"
+      },
+      "name": "iJoystickRescaleDirectionalInput",
+      "sf2_prototype_address": "0x80050EC4",
+      "size": 488,
+      "source_path": "src/recovered/joystick_rescale_directional_input.c",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_sweep_round13.c (sf_func_80050EC4, SF2 637040a) by normalized-shape twin search; the complete SF3 retail body compiles exactly with SF3 call and data addresses. Name from the SF2 prototype SYPHON.MAP (disc4 PSRM0135.10): iJoystickRescaleDirectionalInput at 0x8004EAB0, the unique best opcode-shape twin of the SF3 body (ratio 1.000).",
+      "target_sha256": "68c6a7a3d6314c2ba0ba4a9cd804555c3a6236797d4a2883ce05dce78e242fe2"
+    },
+    {
+      "address": "0x8001AC10",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "EGSDisplayHAStop": "0x8001644C",
+        "_gp": "0x80121938",
+        "iEGSDisplayAnimateFromStream": "0x8001CB3C"
+      },
+      "name": "EGSDisplayHAnimate",
+      "sf2_prototype_address": "0x8001A8A8",
+      "size": 436,
+      "source_path": "src/recovered/egs_display_h_animate.c",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_sweep_round13.c (EGSDisplayHAnimate, SF2 637040a) by normalized-shape twin search; the complete SF3 retail body compiles exactly with SF3 call and data addresses. Name from the SF2 prototype SYPHON.MAP (disc4 PSRM0135.10): EGSDisplayHAnimate at 0x8001A228, the unique best opcode-shape twin of the SF3 body (ratio 1.000).",
+      "target_sha256": "a039848c8826819c0b61512c248b0166edfdce37f96febaead24e27f2b1538cd"
+    },
+    {
+      "address": "0x8003E0C4",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "CASRequestAction": "0x80043DC4",
+        "D_80132B7C": "0x80132B7C",
+        "EGSDisplayQueueInterrupt": "0x800137C8",
+        "PlayerCleanupBeforeNastiness": "0x8003B320",
+        "SniperSetMode": "0x80049FE4",
+        "WeaponReplace": "0x80065E10",
+        "_gp": "0x80121938",
+        "gGobjArray": "0x80121C00",
+        "gPlayerInfo": "0x8012D79C",
+        "gameObjectsInfo": "0x80121BFC",
+        "iPlayerOpenWeaponMenuCheck": "0x8003DF80",
+        "particleTaserState": "0x80122514",
+        "sf2_pause_object_mode": "0x80066E58",
+        "sf_gPlayer2Info": "0x8012DD30"
+      },
+      "name": "PlayerChangeWpnCAS",
+      "sf2_prototype_address": "0x8003D1CC",
+      "size": 968,
+      "source_path": "src/recovered/player_change_wpn_cas.c",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_sweep_round14.c (sf_func_8003D1CC, SF2 637040a) by normalized-shape twin search; the complete SF3 retail body compiles exactly with SF3 call and data addresses. SF3 layout: the gobj sub-object weapon field is at +0xE4 (SF2 +0xCC); weapon ids renumbered 0x12->0x17, 0x13/0x14->0x1D/0x1E, 0x16/0x17->0x1F/0x20. SF2-address labels renamed to their SF3 owners/addresses. Name from the SF2 prototype SYPHON.MAP (disc4 PSRM0135.10): PlayerChangeWpnCAS at 0x8003C9EC, the unique best opcode-shape twin of the SF3 body (ratio 0.981).",
+      "target_sha256": "76bce38b382aa019965d83e8e7f6517a298efa8e16f58fa53ea6b8f757657ab8"
+    },
+    {
+      "address": "0x80041DA0",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "InterfaceWeaponChange": "0x8005E590",
+        "PlayerCASInit": "0x8003B178",
+        "SavePlayerPreserve": "0x800AFDBC",
+        "WeaponAdd": "0x800654E4",
+        "WeaponReplace": "0x80065E10",
+        "WeaponSelect": "0x8006606C",
+        "_gp": "0x80121938",
+        "gLevData2": "0x80122414",
+        "gLevelIsGabe": "0x801223FC",
+        "gMultiPlayerFlag": "0x80122374",
+        "gSysInfo": "0x8012E2C4",
+        "gWeaponPickupAmmo": "0x80132B7C"
+      },
+      "name": "PlayerReinit",
+      "sf2_prototype_address": "0x80040CBC",
+      "size": 580,
+      "source_path": "src/recovered/player_reinit.c",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_sweep_round13.c (sf_func_80040CBC, SF2 637040a) by normalized-shape twin search; the complete SF3 retail body compiles exactly with SF3 call and data addresses. SF3 layout: the gobj sub-object weapon fields are at +0xE4/+0xEC/+0xF0 (SF2 +0xCC/+0xD4/+0xD8). SF2's header-only SfWeaponPickupView view and iSaveBitArrayTest inline are restated in the source (SF3's include tree lacks them). Name from the SF2 prototype SYPHON.MAP (disc4 PSRM0135.10): PlayerReinit at 0x8003FBFC, the unique best opcode-shape twin of the SF3 body (ratio 0.972).",
+      "target_sha256": "d0290aeeba7ec5efeaf34ffc3251a401ec333b80c7ed9dadff720aaceac63395"
+    },
+    {
+      "address": "0x80062B00",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "EGSDisplayAddPoly": "0x80012960",
+        "EGSDisplayDeletePoly": "0x800129C8",
+        "_gp": "0x80121938",
+        "iModifyAnimateFactor": "0x8005ED6C"
+      },
+      "name": "iAnimateFade",
+      "sf2_prototype_address": "0x80060798",
+      "size": 528,
+      "source_path": "src/recovered/interface_animate_fade.c",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_sweep_round13.c (sf_func_80060798, SF2 637040a) by normalized-shape twin search; the complete SF3 retail body compiles exactly with SF3 call and data addresses. SF3 layout: the object fields at +0x50/+0x60 and the poly block at +0xC5C sit 4 bytes later (+0x54/+0x64/+0xC60) and the busy test is mode 12 (SF2 11). Name from the SF2 prototype SYPHON.MAP (disc4 PSRM0135.10): iAnimateFade at 0x8005E1C8, the unique best opcode-shape twin of the SF3 body (ratio 0.981).",
+      "target_sha256": "3d5d953a5b23edd3ec24999984022dea1b9b8f0480b34809cecc1c3870ffb947"
+    },
+    {
+      "address": "0x8006DEB4",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "CASRequestAction": "0x80043DC4",
+        "JoystickGobjIsInRetreat": "0x80051864",
+        "_gp": "0x80121938",
+        "gGobjArray": "0x80121C00",
+        "gPlayerInfo": "0x8012D79C",
+        "sf_gPlayer2Info": "0x8012DD30"
+      },
+      "name": "iMovementWorldRelative",
+      "sf2_prototype_address": "0x8006BA44",
+      "size": 764,
+      "source_path": "src/recovered/movement_world_relative.c",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_sweep_round6.c (sf_func_8006BA44, SF2 637040a) by normalized-shape twin search; the complete SF3 retail body compiles exactly with SF3 call and data addresses. Name from the SF2 prototype SYPHON.MAP (disc4 PSRM0135.10): iMovementWorldRelative at 0x80068AE4, the unique best opcode-shape twin of the SF3 body (ratio 0.962).",
+      "target_sha256": "a67228fd52bab8f14ca32e7e2749536590e7debf57b28740f25bc7a4d3bb2d01"
     }
   ]
 }
