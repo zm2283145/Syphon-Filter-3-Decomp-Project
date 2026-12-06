@@ -53841,6 +53841,117 @@
         "bytes": 8
       },
       "target_sha256": "95bbf39781f8772a999861bdf27837bee3798862a22c5dbead7dddee72945094"
+    },
+    {
+      "name": "iJoystickUpdateRetreatState",
+      "source_path": "src/recovered/i_joystick_update_retreat_state.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800559C4",
+      "size": 448,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "source_provenance": "SF2 SYPHON.MAP name by position (iJoystickGobjPrepareGetBehind -> iJoystickUpdateRetreatState); fresh C from the SF3 disassembly, copilot sweep round 8",
+      "target_sha256": "deec1f0cf0ee38ed1db8d66a8ca3a31d7e13b8a5fdb2ceccff7065034cb23739"
+    },
+    {
+      "name": "ParticleBuildGlass",
+      "source_path": "src/recovered/particle_build_glass.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80074F1C",
+      "size": 716,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "rand": "0x800F6F60",
+        "ratan2": "0x800F2FC0",
+        "SquareRoot0": "0x800F9174",
+        "particleGlassTexture": "0x80074C74"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name; fresh C from the SF3 disassembly, copilot sweep round 8",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "9e78d620f7aed1c4c979ac729d57d34427afa86d12732f3129a6f4f21d53e8d1"
+    },
+    {
+      "name": "VIRTUALObjDispatch",
+      "source_path": "src/recovered/virtual_obj_dispatch.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800493B4",
+      "size": 792,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gameObjectsInfo": "0x80121BFC",
+        "gGobjArray": "0x80121C00",
+        "gExeTick": "0x80122354",
+        "gPlayerInfo": "0x8012D79C",
+        "ObjectIDGetPosition": "0x80044FA4",
+        "JoystickSetCamtrollerModeFixedPosition": "0x8005789C",
+        "JoystickCameraRequestGetBehind": "0x80057418",
+        "ObjectTeleportPlayer": "0x80048E70",
+        "func_8002E24C": "0x8002E24C",
+        "func_80168288": "0x80168288"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name; fresh C from the SF3 disassembly, copilot sweep round 8",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "e9e3fbfbbe51b7b2b613b42ccfadf01412f14bc2a0a53681369dc0cef0165ece"
+    },
+    {
+      "name": "WeaponDetermineGrenadeInitialVelocity",
+      "source_path": "src/recovered/weapon_determine_grenade_initial_velocity.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80041688",
+      "size": 840,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "ratan2": "0x800F2FC0",
+        "memset": "0x800F6F00",
+        "RotMatrixYXZ": "0x800F9938",
+        "EGSMathFIXMul": "0x80010654",
+        "func_80041610": "0x80041610",
+        "rand": "0x800F6F60",
+        "sf_func_80041190": "0x80041190"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name; fresh C from the SF3 disassembly, copilot sweep round 8",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "ed1ca393ec71ed9f309bc5126a0be04e38a1e3ce101537245925bc2f270a4a81"
+    },
+    {
+      "name": "iMovementGobjUpdateCASBeforeDisplay",
+      "source_path": "src/recovered/i_movement_gobj_update_cas_before_display.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8006CC54",
+      "size": 860,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gMultiPlayerFlag": "0x80122374",
+        "gPlayerInfo": "0x8012D79C",
+        "gPlayer2Info": "0x8012DD30",
+        "EdgeGobjGetUpdatedGrabEdge": "0x800C1048",
+        "iMovementGobjTurn": "0x8006DB90",
+        "sf_func_8006D884": "0x8006D884",
+        "sf_func_800B2534": "0x800B2534"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name; fresh C from the SF3 disassembly, copilot sweep round 8",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "4f942c5955400dde4ecc11c125c5fbcada7d90fad7fb0220e7c1790b33a10d35"
     }
   ]
 }

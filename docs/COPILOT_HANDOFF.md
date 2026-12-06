@@ -717,6 +717,25 @@ Regional MAIN: `SCES_036.97` 1,726 functions / 410,820 bytes, the other versions
 `iDrawGrenadeCursor` differ in the PAL language builds); regional overlays `SCES_036.97` 453 / 99,544, others 449 / 97,552
 (`iLoadTitleSprites` recorded as `link_failed` regionally).
 
+## Copilot round 8
+
+5 new exact MAIN C placements, 3,656 bytes, fresh C from the SF3 disassembly (SF1 shapes used as guides where
+they exist). No hand-written asm, SDK or data. Screened for forcing: no `volatile`, no empty `__asm__` barriers, no
+invented flags. Existing authenticated settings only: `--expand-div` on `WeaponDetermineGrenadeInitialVelocity`
+(retail divide trap checks). Two documented local register hints in `iJoystickUpdateRetreatState` (`$6`, `$4`).
+`iMovementGobjUpdateCASBeforeDisplay` keeps a documented 72-byte local array that retail reserves in its frame but
+never reads.
+
+| SF3 site | Name | Bytes | Kind / pad |
+|---|---|---:|---|
+| MAIN `0x8006CC54` | `iMovementGobjUpdateCASBeforeDisplay` | 860 | C; pad 4 |
+| MAIN `0x80041688` | `WeaponDetermineGrenadeInitialVelocity` | 840 | C; pad 8 |
+| MAIN `0x800493B4` | `VIRTUALObjDispatch` | 792 | C; pad 8 |
+| MAIN `0x80074F1C` | `ParticleBuildGlass` | 716 | C; pad 4 |
+| MAIN `0x800559C4` | `iJoystickUpdateRetreatState` | 448 | C |
+US totals after this round: 687,704 / 1,150,196 exact code bytes (59.79%), 2,750 placements; shared_functions 1,900 rows / 463,660 B.
+Regional MAIN: `SCES_036.97` 1,731 functions / 414,476 bytes, the other versions 1,687-1,689; regional overlays unchanged.
+
 ## Edge-caller pointer width
 
 The [existing caller](../src/recovered/i_friendly_gobj_handle_edges.c) now strips

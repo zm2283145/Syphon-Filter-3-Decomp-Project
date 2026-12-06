@@ -2,9 +2,9 @@
  "version": "SCES_036.98_MAIN",
  "executable_sha256": "bb5a8a4acf41c0c4f631d93a8aa547dd5fc99d3cdc46e56a66341d68a6cbf553",
  "runtime_gp": "0x801217D4",
- "us_manifest_functions": 1898,
- "verified_functions": 1683,
- "verified_bytes": 392384,
+ "us_manifest_functions": 1903,
+ "verified_functions": 1688,
+ "verified_bytes": 396040,
  "functions": [
   {
    "name": "BillboardAnimate",
@@ -7763,6 +7763,28 @@
    "location_evidence": "unique_relocation_masked_occurrence"
   },
   {
+   "name": "WeaponDetermineGrenadeInitialVelocity",
+   "source_path": "src/recovered/weapon_determine_grenade_initial_velocity.c",
+   "us_address": "0x80041688",
+   "address": "0x80041758",
+   "size": 840,
+   "target_sha256": "a89ef8ad07e0bb19fc877c70385a5f1660a15435be8e69ebe7004a579148aa94",
+   "bytes_identical_to_us": false,
+   "source_sha256": "9672bb3271c768ad61c56b342f05a2ac9e6b965828b9de52dd530b03a2b763c4",
+   "group_linker_symbols": {
+    "EGSMathFIXMul": "0x80010654",
+    "GTEMath_VectorNormal": "0x80010B14",
+    "RotMatrixYXZ": "0x800F9928",
+    "_gp": "0x801217D4",
+    "func_80041610": "0x800416E0",
+    "memset": "0x800F6DB4",
+    "rand": "0x800F6E14",
+    "ratan2": "0x800F2E74",
+    "sf_func_80041190": "0x80041260"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
    "name": "iWeaponGetGrenadeFromOwner",
    "source_path": "src/recovered/i_weapon_get_grenade_from_owner.c",
    "us_address": "0x800419D0",
@@ -9726,6 +9748,30 @@
    "location_evidence": "unique_relocation_masked_occurrence"
   },
   {
+   "name": "VIRTUALObjDispatch",
+   "source_path": "src/recovered/virtual_obj_dispatch.c",
+   "us_address": "0x800493B4",
+   "address": "0x80049484",
+   "size": 792,
+   "target_sha256": "9265e269f63750556007591d1b9bc67d06f27209a1eb4c4241debf1711b6d98c",
+   "bytes_identical_to_us": false,
+   "source_sha256": "ca588f20eb1c7e4542e9a110730aebd465a04e8e8045fcceec37fc16a8ccd2d6",
+   "group_linker_symbols": {
+    "JoystickCameraRequestGetBehind": "0x800574E8",
+    "JoystickSetCamtrollerModeFixedPosition": "0x8005796C",
+    "ObjectIDGetPosition": "0x80045074",
+    "ObjectTeleportPlayer": "0x80048F40",
+    "_gp": "0x801217D4",
+    "func_8002E24C": "0x8002E31C",
+    "func_80168288": "0x801680F0",
+    "gExeTick": "0x801221DC",
+    "gGobjArray": "0x80121AA4",
+    "gPlayerInfo": "0x8012D624",
+    "gameObjectsInfo": "0x80121AA0"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
    "name": "iSniperGetHighestSetMode",
    "source_path": "src/recovered/sniper_highest_mode.c",
    "us_address": "0x800496CC",
@@ -10766,6 +10812,18 @@
     "gPlayerInfo": "0x8012D624",
     "iJoystickResetRotationInfo": "0x8005591C"
    },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
+   "name": "iJoystickUpdateRetreatState",
+   "source_path": "src/recovered/i_joystick_update_retreat_state.c",
+   "us_address": "0x800559C4",
+   "address": "0x80055A94",
+   "size": 448,
+   "target_sha256": "479f7a34d025ee6c52bebd6951401eeda6d20d83c3c77bc48ce63c70691c39c6",
+   "bytes_identical_to_us": false,
+   "source_sha256": "3de9bb3b23cae6c1d3e312443a7182abd5ebb7913fc09adc670ee343605afcf7",
+   "group_linker_symbols": {},
    "location_evidence": "unique_relocation_masked_occurrence"
   },
   {
@@ -13040,6 +13098,27 @@
    "location_evidence": "unique_relocation_masked_occurrence"
   },
   {
+   "name": "iMovementGobjUpdateCASBeforeDisplay",
+   "source_path": "src/recovered/i_movement_gobj_update_cas_before_display.c",
+   "us_address": "0x8006CC54",
+   "address": "0x8006CD3C",
+   "size": 860,
+   "target_sha256": "3fcbd8a83e66d33ff7acab6f3c181f56751242f29df855d89bde423cea1fadab",
+   "bytes_identical_to_us": false,
+   "source_sha256": "68accb2535299a8c479688f86382ea9f224238d196266595bd98047dc8dc8155",
+   "group_linker_symbols": {
+    "EdgeGobjGetUpdatedGrabEdge": "0x800C0EFC",
+    "_gp": "0x801217D4",
+    "gMultiPlayerFlag": "0x801221FC",
+    "gPlayer2Info": "0x8012DBB8",
+    "gPlayerInfo": "0x8012D624",
+    "iMovementGobjTurn": "0x8006DC78",
+    "sf_func_8006D884": "0x8006D96C",
+    "sf_func_800B2534": "0x800B23E8"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
    "name": "MovementGobjTeleport",
    "source_path": "src/recovered/movement_gobj_teleport.c",
    "us_address": "0x8006CFB0",
@@ -14369,6 +14448,24 @@
     "gtVRamW": "0x80122386",
     "gtVRamX": "0x80122382",
     "gtVRamY": "0x80122384"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
+   "name": "ParticleBuildGlass",
+   "source_path": "src/recovered/particle_build_glass.c",
+   "us_address": "0x80074F1C",
+   "address": "0x80075004",
+   "size": 716,
+   "target_sha256": "e678b0374566c9c2a189e4c063613436fcba1e54bc9da99b496db43b736903e6",
+   "bytes_identical_to_us": false,
+   "source_sha256": "300511ad7a0c962f64582c67132414c3f033414f293cc2a0ad19aca429825566",
+   "group_linker_symbols": {
+    "SquareRoot0": "0x800F9164",
+    "_gp": "0x801217D4",
+    "particleGlassTexture": "0x80074D5C",
+    "rand": "0x800F6E14",
+    "ratan2": "0x800F2E74"
    },
    "location_evidence": "unique_relocation_masked_occurrence"
   },
