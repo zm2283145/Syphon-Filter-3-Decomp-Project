@@ -54265,6 +54265,70 @@
         "bytes": 4
       },
       "target_sha256": "05e6ddf591e43c670a2f40a579ebc7a721a4b1222e1cbee4271e3142f0373367"
+    },
+    {
+      "name": "iInterfaceThreatBlink",
+      "source_path": "src/recovered/i_interface_threat_blink.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80059AF0",
+      "size": 776,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gSystemTick"
+      ],
+      "linker_symbols": {
+        "EGSDisplayAddPoly": "0x80012960",
+        "EGSDisplayDeletePoly": "0x800129C8",
+        "_gp": "0x80121938",
+        "gSystemTick": "0x801223B8",
+        "iFadeColor": "0x80058BA0",
+        "iInterpColor": "0x80058C10"
+      },
+      "source_provenance": "Port of SF2 iInterfaceThreatBlink (SF2 project branch claude/sf2-match-main 548ca03, src/recovered/sf2_claude_main_r18.c, SF2 0x8005859C, 776 bytes, all opcodes equal); SF3 layout shifts only: threat records at interface +0x2EC (SF2 +0x2E8), camera blink byte +0x580 (SF2 +0x548). Name from the SF2 prototype SYPHON.MAP. Whole function rebuilds byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "b40bebbb0485b8d4575f27e902ea1a16c1a16bd5d781eb2e8d2eb18c1d64b6e0"
+    },
+    {
+      "name": "iInterfaceThreatMaxFlash",
+      "source_path": "src/recovered/i_interface_threat_max_flash.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80059730",
+      "size": 960,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "EGSDisplayAddPoly": "0x80012960",
+        "_gp": "0x80121938",
+        "ratan2": "0x800F2FC0",
+        "rcos": "0x800F92A4",
+        "rsin": "0x800F9344"
+      },
+      "source_provenance": "Port of SF2 iInterfaceThreatMaxFlash (SF2 project branch claude/sf2-match-main 548ca03, src/recovered/sf2_claude_main_r18.c, SF2 0x800581DC, 960 bytes, all opcodes equal); SF3 layout shifts only: threat records at interface +0x2EC and anchor +0x2E8 (SF2 +0x2E8/+0x2E4). Name from the SF2 prototype SYPHON.MAP. Whole function rebuilds byte-exact against SF3 retail.",
+      "target_sha256": "6e835736783a3a1604c88c0637bf81440ef8521a0287879710ff5207045b7a34"
+    },
+    {
+      "name": "EGSMathINT_SolveLinear2VectorEquationForParameters",
+      "source_path": "src/recovered/egs_math_solve_linear2_vector_params.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80024494",
+      "size": 324,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMathINT_Solve2LinearEquationsIn2Unknowns": "0x80023CAC",
+        "OuterProduct0": "0x800F3E18",
+        "_gp": "0x80121938"
+      },
+      "source_provenance": "Port of SF2 EGSMathINT_SolveLinear2VectorEquationForParameters (SF2 project branch claude/sf2-match-main 88f2c84, src/recovered/sf2_claude_main_r20.c, SF2 0x80023CF0, 324 bytes, all opcodes equal), unchanged apart from SF3 callee addresses. Name from the SF2 prototype SYPHON.MAP. Whole function rebuilds byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "4e3f7df02448bb44a47d393780ee29e8cdfb52cb9cffd331ee075b479bd4e475"
     }
   ]
 }
