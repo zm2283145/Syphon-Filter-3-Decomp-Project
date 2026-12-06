@@ -51914,6 +51914,52 @@
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_claude_main_r6.c (iTextStringRect, SF2 43b3cf2) by normalized-shape twin search; the complete SF3 retail body compiles exactly with SF3 call and data addresses. SF2-address labels renamed to their SF3 owners/addresses. Name from the SF2 prototype SYPHON.MAP (disc4): iTextStringRect at 0x800A229C; the SF2 retail row of the same name is the shape-exact twin (all immediates equal) of the SF3 body (SF2 branch claude/sf2-match-main 43b3cf2).",
       "target_sha256": "2b92c9d52546cf50c0586860a81497e139d5baf9fc86fd6ef413d91d3249a66f"
+    },
+    {
+      "address": "0x80085CDC",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "D_80122384": "0x80122384",
+        "D_801225D0": "0x801225D0",
+        "D_801225EC": "0x801225EC",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027D88",
+        "LevelGetPathInfo": "0x8002DF1C",
+        "NPCDeadContactTheLiving": "0x8007C108",
+        "NPCDropPickupStuff": "0x80085B90",
+        "NPCViewConeCheck": "0x8007D718",
+        "SysPostMessage": "0x8002B608",
+        "SysStopGobjXA": "0x80090894",
+        "TargetAcquire": "0x8004ED90",
+        "TargetCalcProb": "0x8004CF0C",
+        "TargetSetThreatLevel": "0x8004D5CC",
+        "_gp": "0x80121938",
+        "func_800809B8": "0x800809B8",
+        "func_800830B4": "0x800830B4",
+        "gGobjArray": "0x80121C00",
+        "gLevData2": "0x80122414",
+        "gMultiPlayerFlag": "0x80122374",
+        "gPlayerInfo": "0x8012D79C",
+        "gSysInfo": "0x8012E2C4",
+        "gameObjectsInfo": "0x80121BFC",
+        "npcDeathfallScreamFlag": "0x801225B8",
+        "npcPCInvisibleFlag": "0x80121EA8",
+        "npcPos": "0x80137C48",
+        "npcVisibilityDistance": "0x801225BC",
+        "pathInfo": "0x80122598",
+        "pcPos": "0x80137C38",
+        "sf_gPlayer2Info": "0x8012DD30"
+      },
+      "name": "NPCLosUpdateOtherStuff",
+      "sf2_prototype_address": "0x800836D8",
+      "size": 1708,
+      "source_path": "src/recovered/npc_los_update_other_stuff.c",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_sweep_round14.c (sf_func_800836D8, SF2 637040a) by normalized-shape twin search; the complete SF3 retail body compiles exactly with SF3 call and data addresses. SF3 drops SF2's gSysInfo 5/6 test and nests the 0x400000 flag clear; two documented register hints (clear mask v0, constant 1 v1) in that block. SF2-address labels renamed to their SF3 owners/addresses. Name from the SF2 prototype SYPHON.MAP (disc4 PSRM0135.10): NPCLosUpdateOtherStuff at 0x8007F950, the unique best opcode-shape twin of the SF3 body (ratio 0.876; next 0.360).",
+      "target_sha256": "d8b42d34e8d8ebc298d2a9ebc2c0bf7aac75c461f254345ad111a79947212c4d"
     }
   ]
 }
