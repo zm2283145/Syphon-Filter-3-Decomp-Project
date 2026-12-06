@@ -867,7 +867,7 @@
         "iDrawInstructions": "0x801477CC",
         "iMenuSelectSlider": "0x8014847C",
         "MenuFunction_01860": "0x801481B0",
-        "MenuFunction_03C40": "0x8014A590",
+        "iMenuVolumeSfx": "0x8014A590",
         "mCurItem": "0x8014F1E8",
         "mOptionMenuEntries": "0x8014F2F0",
         "snd_GetGlobalExcite": "0x800FE86C"
@@ -904,7 +904,7 @@
         "iDrawInstructions": "0x801477CC",
         "iMenuSelectSlider": "0x8014847C",
         "MenuFunction_01860": "0x801481B0",
-        "MenuFunction_03C40": "0x8014A590",
+        "iMenuVolumeSfx": "0x8014A590",
         "mCurItem": "0x8014F1E8",
         "mOptionMenuEntries": "0x8014F2F0",
         "snd_GetGlobalExcite": "0x800FE86C"
@@ -918,7 +918,7 @@
       "report_unit": "MENU2_iMenuSetOption_3A28"
     },
     {
-      "name": "MenuFunction_03C40",
+      "name": "iMenuVolumeSfx",
       "scope": "menu2_overlay",
       "address": "0x8014A590",
       "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
@@ -940,8 +940,8 @@
         "MenuCallee_800907A4": "0x800907A4"
       },
       "source_provenance": "Authored for SF3 retail MENU2: Timed positional sound cue.",
-      "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "MENU2_MenuFunction_03C40_3C40",
+      "name_source": "SF2 SYPHON.MAP (co13): iMenuVolumeSfx is the 212-byte routine right after iMenuSetOption; this routine is 212 bytes directly after the credited iMenuSetOption (MENU +0x3AE8+536 = +0x3D00, MENU2 +0x3A28+536 = +0x3C40), and the credited iMenuOptionChange already links MENU 0x8014A650 as iMenuVolumeSfx. Renamed by the publisher (rename only, no bytes; match-ovl round-7 proposal).",
+      "report_unit": "MENU2_iMenuVolumeSfx_3C40",
       "unowned_alignment_pad": {
         "bytes": 12
       }

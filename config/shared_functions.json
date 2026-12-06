@@ -53552,6 +53552,7 @@
         "sf_gPlayer2Info": "0x8012DD30"
       },
       "source_provenance": "SF3 retail SCUS_946.40 disassembly; fresh C (claude match-main round 9)",
+      "original_stack_overrun_evidence": "SF3 retail 0x8004B438 (publisher-verified from SCUS_946.40): frame 40 bytes (addiu sp,sp,-40); outgoing args sp+0..15, local x at sp+16, local y at sp+20, saved s0 sp+24, s1 sp+28, s2 sp+32, ra sp+36. When aim+1948 != 0 retail loads aim+1956..1968 and stores them to sp+16,20,24,28 (overwriting y and the s0/s1 save slots), and loads aim+2004..2016 into sp+20,24,28,32 (overwriting the s0/s1/s2 save slots); the epilogue then restores s0-s2 from the overwritten slots. The frame has only 8 bytes of locals, so the 16-byte record copy into a 4-byte int local is the original code's overrun, not an undersized declaration.",
       "unowned_alignment_pad": {
         "bytes": 12
       },

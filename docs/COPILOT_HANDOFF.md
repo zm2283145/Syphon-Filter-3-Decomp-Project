@@ -624,6 +624,60 @@ Regional MAIN: `SCES_036.97` 1,699 functions / 389,192 bytes, the other versions
 US ByteMatch is now 656,684 / 1,150,196 code bytes (57.09%).
 Regional MAIN: `SCES_036.97` 1,711 functions / 398,352 bytes, the other versions 1,671-1,672; regional overlays `SCES_036.97` 421 / 82,384, others 417 / 80,392.
 
+
+## Claude round 6 (match-main `183880b`, `a3bbc20`; match-ovl `cbf4033`, `e1e6ecd`, `00be5a6`, `3b1537c`)
+
+22 new exact placements, 12,836 bytes: 6 MAIN C routines (4,420 bytes; all game C, no 989snd) and 16 INIT/MENU/MENU2/TITLE/TITLE2
+overlay C placements (8,416 bytes). No hand-written asm, SDK or data in this round. Every body passed the PsyQ 4.4
+containment check (none). Screened for forcing: no new `volatile`, no empty `__asm__` barriers, no compiler extra flags;
+one documented register hint (`Title2Function_07A18`, kept from its SF2 twin). The duplicate INIT `ClearHeapBelow` row
+in `e1e6ecd` was dropped (credited since round 4).
+
+**Evidence checks (publisher, from the retail disassembly):**
+* `sf_func_8004B438` (MAIN `0x8004B438`): retail has a 40-byte frame with `x` at `sp+16`, `y` at `sp+20` and
+  s0/s1/s2/ra saved at `sp+24..36`. When the aim record's mode word is set it stores the 16-byte record at
+  `sp+16..28` and `sp+20..32`, i.e. over `y` and the s0/s1/s2 save slots. The frame has only 8 bytes of locals, so
+  the 16-byte copy into a 4-byte local is the original code's overrun; the row carries `original_stack_overrun_evidence`.
+* INIT `SysInitSound` (`retained_unused_local_evidence`): SF3 retail `0x8016E60C` has a 64-byte frame, the hog
+  handle at `sp+0x30` and `sp+0x10..0x2F` never accessed; the SF1 prototype `SysInitSound` (`SCUS_942.40`
+  `0x8006A100`) does `strcpy`/`strlen` into a buffer at `sp+0x10` and stores `'H'` at `sp+0x0F+len` with the hog
+  at `sp+0x30`. The unreferenced `vhName[32]` is the original buffer, so the row is credited.
+
+**Renames (no bytes):** MENU `MenuTimedAmbientSound_3D00` and MENU2 `MenuFunction_03C40` -> `iMenuVolumeSfx`
+(SF2 map: the 212-byte routine right after `iMenuSetOption`; the credited `iMenuOptionChange` already links MENU
+`0x8014A650` as `iMenuVolumeSfx`).
+
+**Tools:** `match_regional_overlays.py` now rebuilds overlay routines with switch jump tables the way
+`match_regional.py` does for MAIN (`.rdata` address decoded from the local HI16/LO16 sites, linked table compared with
+the regional bytes, `rdata_address` recorded in the ledger row and used by `--verify`).
+
+| SF3 site | Name | Bytes | Kind / pad |
+|---|---|---:|---|
+| MAIN `0x800564AC` | `iJoystickHandleLongJump` | 936 | C; pad 8 |
+| MAIN `0x8004FE38` | `iTargetGobjGetRandomNearbyPoint` | 932 | C; pad 12 |
+| MAIN `0x8006E6E4` | `MovementLongJumpCASAnimCB` | 884 | C; pad 12 |
+| MAIN `0x8006D548` | `iMovementCharacterRelative` | 828 | C; pad 4 |
+| MAIN `0x8004B438` | `sf_func_8004B438` | 532 | C; pad 12 |
+| MAIN `0x80063224` | `sf_func_80063224` | 308 | C; pad 12 |
+| INIT `+0xC9D0` | `ScriptInit` | 476 | C; pad 4 |
+| INIT `+0xFC94` | `SysInitSound` | 816 | C |
+| MENU `+0x3AE8` | `iMenuSetOption` | 536 | C |
+| MENU `+0x66AC` | `MenuFunction_066AC` | 236 | C |
+| MENU2 `+0x3A28` | `iMenuSetOption` | 536 | C |
+| TITLE `+0x316C` | `TitleFunction_0316C` | 788 | C; pad 12 |
+| TITLE `+0x3BBC` | `TitleFunction_03BBC` | 336 | C |
+| TITLE `+0x4408` | `iChangeChooser` | 256 | C |
+| TITLE `+0x45FC` | `iChangeNamer` | 540 | C |
+| TITLE `+0x4880` | `iSetupChooser` | 608 | C |
+| TITLE2 `+0x4124` | `Title2Function_04124` | 940 | C; pad 4 |
+| TITLE2 `+0x4EDC` | `iChangeChooser` | 256 | C |
+| TITLE2 `+0x50D0` | `iChangeNamer` | 540 | C |
+| TITLE2 `+0x5354` | `iSetupChooser` | 608 | C |
+| TITLE2 `+0x7A18` | `Title2Function_07A18` | 484 | C; pad 12 |
+| TITLE2 `+0xAD40` | `iModifyMpPlayer` | 460 | C; pad 4 |
+US totals after this round: 669,520 / 1,150,196 exact code bytes (58.21%), 2,727 placements; shared_functions 1,886 rows / 451,956 B; overlay C 572 / 150,188 B; SDK 262 / 66,824 B.
+Regional MAIN: `SCES_036.97` 1,717 functions / 402,772 bytes, the other versions 1,676-1,677; regional overlays `SCES_036.97` 449 / 96,240, others 445 / 94,248.
+
 ## Edge-caller pointer width
 
 The [existing caller](../src/recovered/i_friendly_gobj_handle_edges.c) now strips

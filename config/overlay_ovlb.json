@@ -2817,7 +2817,7 @@
         "iDrawInstructions": "0x801477EC",
         "iMenuSelectSlider": "0x801484DC",
         "iMenuSetOnOffItem": "0x80148210",
-        "MenuTimedAmbientSound_3D00": "0x8014A650",
+        "iMenuVolumeSfx": "0x8014A650",
         "mCurItem": "0x8014F6C0",
         "mOptionMenuEntries": "0x8014F7DC",
         "snd_GetGlobalExcite": "0x800FE86C"
@@ -2855,7 +2855,7 @@
         "iDrawInstructions": "0x801477EC",
         "iMenuSelectSlider": "0x801484DC",
         "iMenuSetOnOffItem": "0x80148210",
-        "MenuTimedAmbientSound_3D00": "0x8014A650",
+        "iMenuVolumeSfx": "0x8014A650",
         "mCurItem": "0x8014F6C0",
         "mOptionMenuEntries": "0x8014F7DC",
         "snd_GetGlobalExcite": "0x800FE86C"
@@ -3242,7 +3242,7 @@
       }
     },
     {
-      "name": "MenuTimedAmbientSound_3D00",
+      "name": "iMenuVolumeSfx",
       "scope": "menu_overlay",
       "address": "0x8014A650",
       "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
@@ -3262,7 +3262,8 @@
         "MenuCallee_80090028": "0x80090028",
         "MenuNative_800907A4": "0x800907A4"
       },
-      "sf2_name": "",
+      "sf2_name": "iMenuVolumeSfx",
+      "name_source": "SF2 SYPHON.MAP (co13): iMenuVolumeSfx is the 212-byte routine right after iMenuSetOption; this routine is 212 bytes directly after the credited iMenuSetOption (MENU +0x3AE8+536 = +0x3D00, MENU2 +0x3A28+536 = +0x3C40), and the credited iMenuOptionChange already links MENU 0x8014A650 as iMenuVolumeSfx. Renamed by the publisher (rename only, no bytes; match-ovl round-7 proposal).",
       "sf2_source": "",
       "sf2_manifest": "",
       "compiler": "gcc-2.7.2-psx",

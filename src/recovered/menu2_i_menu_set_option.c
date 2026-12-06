@@ -25,7 +25,7 @@ int32_t MenuFunction_036E4(void)
     return 0;
 }
 
-/* iMenuSetOption (MENU2 copy; SF2 twin iMenuSetOption): sound options item handler. Renamed labels: MenuFunction_03AB4->MenuFunction_03D5C, MenuGlobal_80114920->MenuGlobal_80117688, iMenuSetOnOffItem->MenuFunction_01860, iMenuVolumeSfx->MenuFunction_03C40. */
+/* iMenuSetOption (MENU2 copy; SF2 twin iMenuSetOption): sound options item handler. Renamed labels: MenuFunction_03AB4->MenuFunction_03D5C, MenuGlobal_80114920->MenuGlobal_80117688, iMenuSetOnOffItem->MenuFunction_01860. */
 /* iMenuSetOption: Sound options item handler: deselects the current volume slider (restoring the music excite level) or redraws the stereo on/off item, runs the generic item change, shows the matching instruction line, then selects the new slider and plays its preview (sfx, music or XA) or redraws the stereo item. */
 void iMenuSetOption(int32_t button)
 {
@@ -38,7 +38,7 @@ void iMenuSetOption(int32_t button)
     extern void MenuFunction_00458(void);
     extern void iChangeGeneric(int32_t item);
     extern void iDrawInstructions(int32_t which, int32_t count);
-    extern void MenuFunction_03C40(void);
+    extern void iMenuVolumeSfx(void);
     extern void MenuFunction_03A6C(void);
     extern void MenuFunction_03D5C(void);
     auto inline uint8_t *MenuSliders(void);
@@ -76,7 +76,7 @@ void iMenuSetOption(int32_t button)
         iMenuSelectSlider(&MenuSliders()[(mCurItem - 2) * 112], 1);
         switch (mCurItem) {
         case 2:
-            MenuFunction_03C40();
+            iMenuVolumeSfx();
             break;
         case 3:
             MenuFunction_03A6C();
