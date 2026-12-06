@@ -525,6 +525,66 @@ each with its evidence recorded: `snd_CDPosToLong` and `snd_GetDopplerPitchMod`.
 US ByteMatch is now 622,484 / 1,150,196 code bytes (54.12%) over 2,646 placements; `config/shared_functions.json` holds 1,860 rows / 430,236 bytes, overlay C credits 517 / 124,872 bytes, SDK scope 262 routines / 66,824 bytes.
 Regional MAIN: `SCES_036.97` 1,692 functions / 383,524 bytes, the other versions 1,654-1,655; regional overlays `SCES_036.97` 399 / 73,680, others 395 / 71,688.
 
+## Claude round 4 (match-main `b172e1a`..`fb15a71`, match-ovl `5f114ca`..`2de774c`)
+
+37 new exact placements, 18,388 bytes: 7 MAIN C routines (5,668 bytes; three are 989snd driver routines, which
+are decompiled as game code) and 30 overlay C placements (12,720 bytes). Every body passed the PsyQ 4.4
+containment check (none). match-ovl regrouped the INIT level-file readers into whole allocations
+(`init_i_lev_file_subobjectives.c`, 2,688 bytes; `iLevFileFootSounds` + `iLevFileInitSounds`, 464 bytes), so the
+LockStrings/ObjectStrings/InitSounds pad flags are dropped. No bytes changed.
+
+**Evidenced link-time constants.** `match_shared` now accepts an `absolute_symbols` entry only when it meets all
+of these:
+* the value is non-zero, word-aligned and below `0x00200000`;
+* the value is used only to materialise it;
+* the row records its identity in `absolute_symbols_evidence`.
+
+`tests/test_absolute_symbols.py` covers these rules, and the regional overlay tool decodes the constants per region.
+INIT `ClearHeapBelow` uses one: `0x00011DB0` is exactly the size of `BIN/INIT.OVL`. Retail loads it with a
+`lui`/`addiu` %hi/%lo split, which a C literal never produces, and it does so here and at `0x801B3120`.
+
+| SF3 site | Name | Bytes | Kind / pad |
+|---|---|---:|---|
+| MAIN `0x800FD278` | `sf_func_800FD278` | 1,020 | C; pad 4 |
+| MAIN `0x8010128C` | `snd_MIDINoteOn` | 1,004 | C; pad 4 |
+| MAIN `0x80048E70` | `ObjectTeleportPlayer` | 908 | C; pad 4 |
+| MAIN `0x800AC2C4` | `FriendlyGobjGetReferenceY` | 900 | C; pad 12 |
+| MAIN `0x80072360` | `ParticleInitEffectTexture` | 800 | C |
+| MAIN `0x80072914` | `ParticleExplosion` | 660 | C; pad 12 |
+| MAIN `0x800FFC3C` | `snd_StartVoiceAllocation` | 376 | C; pad 8 |
+| INIT `+0x524` | `LevelLoadWorldBin` | 868 | C |
+| INIT `+0x888` | `iLevelLoadDatFileInit` | 684 | C |
+| INIT `+0xC54` | `iLevFileTextures` | 664 | C |
+| INIT `+0xEEC` | `iLevFileBriefing` | 372 | C |
+| INIT `+0x1060` | `iLevFileObjectives` | 452 | C |
+| INIT `+0x1224` | `iLevFileSubobjectives` | 584 | C |
+| INIT `+0x2198` | `iLevFileMovieData` | 212 | C |
+| INIT `+0x226C` | `iCmnFileStringTable` | 688 | C |
+| INIT `+0x251C` | `iCmnFileItemStringTable` | 404 | C; pad 8 |
+| INIT `+0x4654` | `ClearHeapBelow` | 104 | C; pad 8 |
+| INIT `+0x637C` | `iFinishAssociatedFireInit` | 264 | C; pad 8 |
+| INIT `+0x6484` | `iObjectAssociatedFireObjectModelCheck` | 352 | C |
+| INIT `+0x7930` | `INTERACTObjInit` | 640 | C |
+| INIT `+0x7CE0` | `LIGHTObjInit` | 500 | C; pad 12 |
+| INIT `+0x8924` | `InitFunction_08924` | 160 | C |
+| INIT `+0x8F18` | `SOUNDObjInit` | 336 | C |
+| INIT `+0x9648` | `InitFunction_09648` | 116 | C; pad 12 |
+| INIT `+0xA754` | `WeaponInit` | 452 | C; pad 12 |
+| INIT `+0xC13C` | `ParticleInit` | 756 | C; pad 12 |
+| INIT `+0xDF6C` | `FindMasterAnim` | 396 | C |
+| INIT `+0xE12C` | `EGSAnimCreateHMDCache` | 676 | C; pad 12 |
+| INIT `+0xF034` | `InitFunction_0F034` | 212 | C; pad 12 |
+| TITLE `+0x26E4` | `TitleFunction_026E4` | 268 | C; pad 4 |
+| TITLE `+0x2D98` | `TitleFunction_02D98` | 384 | C |
+| TITLE `+0x3A30` | `TitleFunction_03A30` | 396 | C; pad 4 |
+| TITLE `+0x3D30` | `TitleFunction_03D30` | 368 | C |
+| TITLE2 `+0x36B8` | `Title2Function_036B8` | 268 | C; pad 4 |
+| TITLE2 `+0x3928` | `Title2Function_03928` | 388 | C; pad 12 |
+| TITLE2 `+0x4954` | `Title2Function_04954` | 368 | C |
+| TITLE2 `+0x7894` | `Title2Function_07894` | 388 | C; pad 12 |
+US ByteMatch is now 640,872 / 1,150,196 code bytes (55.72%).
+Regional MAIN: `SCES_036.97` 1,699 functions / 389,192 bytes, the other versions 1,661-1,662; regional overlays `SCES_036.97` 416 / 80,412, others 412 / 78,420.
+
 ## Edge-caller pointer width
 
 The [existing caller](../src/recovered/i_friendly_gobj_handle_edges.c) now strips
