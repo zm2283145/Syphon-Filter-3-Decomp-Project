@@ -3,7 +3,7 @@
   "target_executable_sha256": "b4b32cc92e6b8634762893b637bc9a471442edbeb7569afcfb18eafbe82b9460",
   "release": "Sony PsyQ Runtime Library 4.4",
   "library_dir": "../../sdk/4.4/lib (override with SF_PSYQ_LIB); never committed",
-  "method": "Each routine is the .text of the named library function, taken from the original LIB object and placed at its retail address. Non-relocated bytes must equal retail; relocated fields keep their instruction bits and must resolve consistently (calls to other listed routines must hit their retail addresses). Routines already rebuilt from C (config/shared_functions.json) and the 989snd sound driver (decompiled as game code) are not listed. See tools/match_sdk.py and docs/SDK.md.",
+  "method": "Each routine is the .text of the named library function, taken from the original LIB object and placed at its retail address. Non-relocated bytes must equal retail; relocated fields keep their instruction bits and must resolve consistently (calls to other listed routines must hit their retail addresses). PsyQ library routines are never credited as game C (tools/audit_main_library.py); the 989snd sound driver is decompiled as game code and is not listed. See tools/match_sdk.py and docs/SDK.md.",
   "functions": [
     {
       "name": "Gssub_make_matrix",
@@ -348,6 +348,15 @@
       "target_sha256": "43a94f6533ca7f2f00cb0fb5056d5c72de41f8e8fc2fe8c787470dcdbf5e8a41"
     },
     {
+      "name": "GsInitCoordinate2",
+      "library": "LIBGS.LIB",
+      "module": "MATRIX",
+      "symbol": "GsInitCoordinate2",
+      "address": "0x800F6D60",
+      "size": 112,
+      "target_sha256": "6047dccf14c8922c9df1012f5e39a06b9fa182ec8d0dc2c2c9a12a444b0ff553"
+    },
+    {
       "name": "GsMulCoord2",
       "library": "LIBGS.LIB",
       "module": "MATRIX",
@@ -447,6 +456,15 @@
       "target_sha256": "c533ecc7ef1faa5d8b7a9aaa1b94ad7c85fa527f42f63876b5e0e09a90e5a052"
     },
     {
+      "name": "SetDrawMove",
+      "library": "LIBGPU.LIB",
+      "module": "P34",
+      "symbol": "SetDrawMove",
+      "address": "0x800F7930",
+      "size": 96,
+      "target_sha256": "3474a66b73ddc15d17f0710385bdf88f4cc816b55faf685d836ec49030dc1c22"
+    },
+    {
       "name": "ResetCallback",
       "library": "LIBETC.LIB",
       "module": "INTR",
@@ -490,6 +508,15 @@
       "address": "0x800F7A54",
       "size": 48,
       "target_sha256": "b3c79864a418636a6a7ebce9e17f2cce699073411d16fedf7cced57b2c217239"
+    },
+    {
+      "name": "CheckCallback",
+      "library": "LIBETC.LIB",
+      "module": "INTR",
+      "symbol": "CheckCallback",
+      "address": "0x800F7A84",
+      "size": 16,
+      "target_sha256": "3edc6bf75da9266a52a17119e24dcfeea707e0c772e17e5e7ab114d57a781bb4"
     },
     {
       "name": "SetIntrMask",
@@ -589,6 +616,15 @@
       "address": "0x800F8ADC",
       "size": 16,
       "target_sha256": "61996cb7f2eabe58dca64f82f5ad7ccde610d3a9f0c5bcf65f275be34957adea"
+    },
+    {
+      "name": "CdLastPos",
+      "library": "LIBCD.LIB",
+      "module": "SYS",
+      "symbol": "CdLastPos",
+      "address": "0x800F8AEC",
+      "size": 12,
+      "target_sha256": "c574cc73209669cdd870741fcf23223e0642d23c09bbf09c16cb06f64142c503"
     },
     {
       "name": "CdFlush",
@@ -733,6 +769,15 @@
       "address": "0x800F9094",
       "size": 160,
       "target_sha256": "b9ec9b30ad580f9c1b1ed1e57768641c0357d3d8886ab1637e2b87822aa462eb"
+    },
+    {
+      "name": "TransposeMatrix",
+      "library": "LIBGTE.LIB",
+      "module": "FGO_00",
+      "symbol": "TransposeMatrix",
+      "address": "0x800F9134",
+      "size": 64,
+      "target_sha256": "9fc271c9be12d61166eb7b2f679904083cb1caa92cb3e64d437e44d2598bf93e"
     },
     {
       "name": "SquareRoot0",
@@ -913,6 +958,24 @@
       "address": "0x800FB028",
       "size": 16,
       "target_sha256": "70d48746abe62164837d810809349ded4538dd20c5436e9f821ea38869798f88"
+    },
+    {
+      "name": "CdIntToPos",
+      "library": "LIBCD.LIB",
+      "module": "SYS",
+      "symbol": "CdIntToPos",
+      "address": "0x800FB038",
+      "size": 260,
+      "target_sha256": "0a1c7f9f7ebeb18dbab609cb4fd849c837d080e6c69147c0b0ae91235a9d8c9b"
+    },
+    {
+      "name": "CdPosToInt",
+      "library": "LIBCD.LIB",
+      "module": "SYS",
+      "symbol": "CdPosToInt",
+      "address": "0x800FB13C",
+      "size": 128,
+      "target_sha256": "91ea1fb723b4ee635699703080fc31c086af6ade091e87f0fb3c93316bdfecf2"
     },
     {
       "name": "ApplyMatrixSV",
