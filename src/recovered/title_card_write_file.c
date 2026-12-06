@@ -3,7 +3,7 @@
 extern int32_t iCardWaitForCompletion(void);
 extern void iTitlePushMode(int);
 extern void iOperationPush(int);
-extern void iSaveComplete(void);
+extern void iTitleOpenWindowB(void);
 extern void (*mCardFailedCallback)(void);
 extern void iTitleRestart(void);
 
@@ -14,7 +14,7 @@ void iCardWriteFile(int ready)
         iTitlePushMode(5);
         iOperationPush(3);
         iOperationPush(7);
-        mCardFailedCallback = iSaveComplete;
+        mCardFailedCallback = iTitleOpenWindowB;
     } else {
         iTitleRestart();
     }

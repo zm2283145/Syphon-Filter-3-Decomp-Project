@@ -11,7 +11,7 @@ extern void TitleCallee_80152408(SfAddress window, int32_t a, int32_t b, void *c
 extern SfAddress titleWindow_8015E8E8;
 extern uint8_t titleData_80152144[];
 
-void TitleFunction_01D94(void)
+void iSaveComplete(void)
 {
     TitleCallee_80151AF4(5);
     if (TitleCallee_801525B8())

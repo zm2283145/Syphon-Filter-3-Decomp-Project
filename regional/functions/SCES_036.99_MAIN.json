@@ -2,9 +2,9 @@
  "version": "SCES_036.99_MAIN",
  "executable_sha256": "3a995986a211d85fc71858e87e291f87a934c6e1eb91eabbc356d038d5b0b8e4",
  "runtime_gp": "0x80121634",
- "us_manifest_functions": 1870,
- "verified_functions": 1660,
- "verified_bytes": 374580,
+ "us_manifest_functions": 1883,
+ "verified_functions": 1670,
+ "verified_bytes": 382004,
  "functions": [
   {
    "name": "BillboardAnimate",
@@ -227,6 +227,21 @@
    "bytes_identical_to_us": false,
    "source_sha256": "d3925abb3297dc4f4c0beaa005364d540ad8b1567e05df0142f90dd75a77b2e1",
    "group_linker_symbols": {},
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
+   "name": "EGSDisplayBuildPoly4FT",
+   "source_path": "src/recovered/egs_display_build_poly4ft.c",
+   "us_address": "0x80012B88",
+   "address": "0x80012BA0",
+   "size": 372,
+   "target_sha256": "766a39fd777359545ce336d9c83531155640057176b7a0927c9e0a80a8c562ba",
+   "bytes_identical_to_us": false,
+   "source_sha256": "dde8bcb2276b700d92c0f8f2495af2e2ba3f471b2b65c959cbe76cd8bc5c88f3",
+   "group_linker_symbols": {
+    "GetTPage": "0x800F72E8",
+    "_gp": "0x80121634"
+   },
    "location_evidence": "unique_relocation_masked_occurrence"
   },
   {
@@ -1070,6 +1085,26 @@
    "location_evidence": "unique_relocation_masked_occurrence"
   },
   {
+   "name": "EGSDisplayRegisterDamage",
+   "source_path": "src/recovered/egs_display_register_damage.c",
+   "us_address": "0x80017200",
+   "address": "0x80017238",
+   "size": 908,
+   "target_sha256": "fdd3ff79778bdf24dfa14ea43751570126af637bd43e56d036733370eff68452",
+   "bytes_identical_to_us": false,
+   "source_sha256": "a7a4bbc0fb3c160f15bd5432acbb9e6b704ace93303052d3c4211a6ec0325ccc",
+   "group_linker_symbols": {
+    "D_80121A28": "0x80121724",
+    "GTEMath_VectorNormal": "0x80010B14",
+    "InitDamagePolys": "0x80017210",
+    "OuterProduct12": "0x800F3AD8",
+    "_gp": "0x80121634",
+    "gDamagePolyPtr": "0x801216D4",
+    "gDamagePolys": "0x80124988"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
    "name": "EGSDisplayRegisterFootprint",
    "source_path": "src/recovered/egs_display_register_footprint.c",
    "us_address": "0x8001758C",
@@ -1567,6 +1602,22 @@
    "source_sha256": "ec14f890f520e82765b53ba23110b0bdd8aa9d4a432dbc6b1dcfb34aff5629ea",
    "group_linker_symbols": {
     "EGSAnimFaceCalculateUnitNormal": "0x80018490"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
+   "name": "sf_func_80018728",
+   "source_path": "src/recovered/sf_func_80018728.c",
+   "us_address": "0x80018728",
+   "address": "0x80018760",
+   "size": 580,
+   "target_sha256": "f8e79f87c8162bb2075dc9189e5297445cef873542acf1c3656c29b120c8ff4b",
+   "bytes_identical_to_us": false,
+   "source_sha256": "683d7907e4929748bcae3b95776ff801c74c68f2fb5ef78abe0d48b1951c2ad7",
+   "group_linker_symbols": {
+    "EGSDisplayTransformWorldToScreen": "0x800107B4",
+    "OuterProduct0": "0x800F3B30",
+    "_gp": "0x80121634"
    },
    "location_evidence": "unique_relocation_masked_occurrence"
   },
@@ -2412,6 +2463,22 @@
    "bytes_identical_to_us": false,
    "source_sha256": "a41ec514d7d404f9e991819ec82c9b6dc20a89068b288c713d0fe39d8a92b55e",
    "group_linker_symbols": {},
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
+   "name": "EGSMathINT_SolveLinear2VectorEquationForParameters",
+   "source_path": "src/recovered/egs_math_solve_linear2_vector_params.c",
+   "us_address": "0x80024494",
+   "address": "0x80024550",
+   "size": 324,
+   "target_sha256": "9b979d5a8908426d0d322466c905988b8587bb6a3664d7012f8eab77a238611c",
+   "bytes_identical_to_us": false,
+   "source_sha256": "c58e127d46f4605ec7e1ca70e2cdc969706399629ca57fcba32b4e8484b31e84",
+   "group_linker_symbols": {
+    "EGSMathINT_Solve2LinearEquationsIn2Unknowns": "0x80023D68",
+    "OuterProduct0": "0x800F3B30",
+    "_gp": "0x80121634"
+   },
    "location_evidence": "unique_relocation_masked_occurrence"
   },
   {
@@ -9474,6 +9541,28 @@
    "location_evidence": "unique_relocation_masked_occurrence"
   },
   {
+   "name": "ObjectSetSectorLighting",
+   "source_path": "src/recovered/object_set_sector_lighting.c",
+   "us_address": "0x800489D8",
+   "address": "0x80048AA8",
+   "size": 428,
+   "target_sha256": "5667c909674219c4fd064af8d914ad0af689887b2a5d3cb2c5d4b6ce99286a48",
+   "bytes_identical_to_us": false,
+   "source_sha256": "e9452815ccd2925c7f71a22db879d3402a437f4ef4a87e1b084f88988ba58e5d",
+   "group_linker_symbols": {
+    "EGSDisplayGetSectorLightArray": "0x80010418",
+    "EGSDisplayKillAnimatedLight": "0x8001035C",
+    "EGSDisplaySectorLight": "0x80010444",
+    "_gp": "0x80121634",
+    "gGobjArray": "0x80121904",
+    "gLevelGameObjCount": "0x80121F9C",
+    "gTerrSector": "0x801220B8",
+    "gTerrSectorCount": "0x80122098",
+    "gameObjectsInfo": "0x80121900"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
    "name": "ObjectBlinkingLightUpdateForShow",
    "source_path": "src/recovered/object_blinking_light_update_for_show.c",
    "us_address": "0x80048B84",
@@ -9654,6 +9743,29 @@
    "bytes_identical_to_us": true,
    "source_sha256": "4fca788535333a1adf380cf59ede0a250196b25d446c531edc4f2ec3456a3ff0",
    "group_linker_symbols": {},
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
+   "name": "iSniperClearMode",
+   "source_path": "src/recovered/i_sniper_clear_mode.c",
+   "us_address": "0x80049CB0",
+   "address": "0x80049D80",
+   "size": 820,
+   "target_sha256": "e8ecfff1e0eae1bb5591ae9d78f3d2dc652622ba55b0f75386fc542e11d323f2",
+   "bytes_identical_to_us": false,
+   "source_sha256": "11a3ca1d0a43ccfeb293acb2d18a159791ab37ea52ff1b7487ee84c4580a1c06",
+   "group_linker_symbols": {
+    "InterfaceSetMode": "0x80062DF8",
+    "JoystickSetCamtrollerModeAim": "0x80057A70",
+    "JoystickSetCamtrollerModeGrenade": "0x80057B10",
+    "JoystickSetCamtrollerModeLook": "0x80057A20",
+    "JoystickSetCamtrollerModeSniper": "0x80057AC0",
+    "PlayerRecordGrenadeTargetPointUponManualAimRelease": "0x8003FD48",
+    "_gp": "0x80121634",
+    "iSniperGetHighestSetMode": "0x8004979C",
+    "iSniperUpdateMode": "0x800497DC"
+   },
+   "rdata_address": "0x8010CD94",
    "location_evidence": "unique_relocation_masked_occurrence"
   },
   {
@@ -12991,6 +13103,25 @@
    "location_evidence": "unique_relocation_masked_occurrence"
   },
   {
+   "name": "iMovementGobjTurn",
+   "source_path": "src/recovered/i_movement_gobj_turn.c",
+   "us_address": "0x8006DB90",
+   "address": "0x8006DC78",
+   "size": 804,
+   "target_sha256": "94e5667bdd45eb57b5bb66724eff321ee0d154b828c84e9a0f4b3ac572f59393",
+   "bytes_identical_to_us": false,
+   "source_sha256": "f3463a26afa71e6847524082045b01225248496a8e5664f70ca3fb75e3ad2e6b",
+   "group_linker_symbols": {
+    "JoystickGobjTurn": "0x80056D58",
+    "_gp": "0x80121634",
+    "gPlayerInfo": "0x8012D484",
+    "memset": "0x800F6C18",
+    "ratan2": "0x800F2CD8",
+    "sf_gPlayer2Info": "0x8012DA18"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
    "name": "iMovementWorldRelative",
    "source_path": "src/recovered/movement_world_relative.c",
    "us_address": "0x8006DEB4",
@@ -14126,6 +14257,30 @@
    "location_evidence": "unique_relocation_masked_occurrence"
   },
   {
+   "name": "particleGlassTexture",
+   "source_path": "src/recovered/particle_glass_texture.c",
+   "us_address": "0x80074C74",
+   "address": "0x80074D5C",
+   "size": 680,
+   "target_sha256": "7b55dfea4baedd40713936713826344c485add935e13678a0cebe3c88518d2d9",
+   "bytes_identical_to_us": false,
+   "source_sha256": "83306d6641e814fdda6b289e36bcd180599708e6623577f980294d152666bf74",
+   "group_linker_symbols": {
+    "D_80122502": "0x801221EA",
+    "D_80122504": "0x801221EC",
+    "D_80122506": "0x801221EE",
+    "D_80122508": "0x801221F0",
+    "_gp": "0x80121634",
+    "gtCLUT": "0x801221E0",
+    "gtVRamH": "0x801221E8",
+    "gtVRamTP": "0x801221DE",
+    "gtVRamW": "0x801221E6",
+    "gtVRamX": "0x801221E2",
+    "gtVRamY": "0x801221E4"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
    "name": "particleMakeMask",
    "source_path": "src/recovered/particle_make_mask.c",
    "us_address": "0x800751E8",
@@ -15102,6 +15257,27 @@
     "mLosOverride": "0x80138138",
     "npcPos": "0x80137930",
     "npcVisibilityDistance": "0x801222A4",
+    "pcPos": "0x80137920"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
+   "name": "sf_func_8007DC4C",
+   "source_path": "src/recovered/sf_func_8007dc4c.c",
+   "us_address": "0x8007DC4C",
+   "address": "0x8007DD34",
+   "size": 692,
+   "target_sha256": "1f2e87a694990716fe84216302815b14384d28e27007e199d9b776dcac525b79",
+   "bytes_identical_to_us": false,
+   "source_sha256": "bad6d64cb29f3785d5c4d5a0c4ec4fcee3e0ec6fa9a28c3ce2d843dc6bb23963",
+   "group_linker_symbols": {
+    "_gp": "0x80121634",
+    "gPlayerInfo": "0x8012D484",
+    "npcGrenadeLandedCheck": "0x801222E8",
+    "npcIsPosInThisDirection": "0x8007A168",
+    "npcPos": "0x80137930",
+    "npcRequestKneelRelease": "0x8007C4F0",
+    "pathInfo": "0x80122280",
     "pcPos": "0x80137920"
    },
    "location_evidence": "unique_relocation_masked_occurrence"
@@ -26624,6 +26800,35 @@
    "location_evidence": "unique_relocation_masked_occurrence"
   },
   {
+   "name": "snd_ProcessMIDITick",
+   "source_path": "src/recovered/snd_process_midi_tick.c",
+   "us_address": "0x80100B2C",
+   "address": "0x80100980",
+   "size": 1816,
+   "target_sha256": "44bb7da8af495dd5d03e60a97e7f283b972c6af93dc06eb6bcee2e4d3972694a",
+   "bytes_identical_to_us": false,
+   "source_sha256": "dfd0f6ec5c9ddb45c3240e750dfac0d128a3ee4d596fe6d3240e4e86580d61f8",
+   "group_linker_symbols": {
+    "D_8012219C": "0x80121E84",
+    "ReadVarLen": "0x80101098",
+    "_gp": "0x80121634",
+    "gMIDIPlayList": "0x80121E74",
+    "gMIDITickSuspended": "0x80121E7C",
+    "gMicsPerTick": "0x80121E18",
+    "gPauseMIDIPlayback": "0x80121E78",
+    "g_sndproc_AMEFunction": "0x80121E80",
+    "snd_FindBankByNum": "0x800FF2D0",
+    "snd_MIDINoteOff": "0x801014CC",
+    "snd_MIDINoteOn": "0x801010E0",
+    "snd_MIDITo360Pan": "0x800FEC90",
+    "snd_PitchBend": "0x801016CC",
+    "snd_PlayMIDISound": "0x80100634",
+    "snd_ReleaseDamper": "0x801015B8",
+    "snd_StopMIDI": "0x8010083C"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
    "name": "ReadVarLen",
    "source_path": "src/recovered/read_var_len.c",
    "us_address": "0x80101244",
@@ -27684,6 +27889,20 @@
    "reason": "changed_in_region"
   },
   {
+   "name": "iInterfaceThreatMaxFlash",
+   "us_address": "0x80059730",
+   "size": 960,
+   "source_path": "src/recovered/i_interface_threat_max_flash.c",
+   "reason": "changed_in_region"
+  },
+  {
+   "name": "iInterfaceThreatBlink",
+   "us_address": "0x80059AF0",
+   "size": 776,
+   "source_path": "src/recovered/i_interface_threat_blink.c",
+   "reason": "changed_in_region"
+  },
+  {
    "name": "iInterfaceThreatAdd",
    "us_address": "0x8005A33C",
    "size": 312,
@@ -28507,6 +28726,13 @@
    "us_address": "0x800FC2D8",
    "size": 1180,
    "source_path": "src/recovered/snd_play_sound_vol_pan.c",
+   "reason": "regional_rdata_differs"
+  },
+  {
+   "name": "snd_AMEFunction",
+   "us_address": "0x800FDE9C",
+   "size": 2472,
+   "source_path": "src/recovered/snd_ame_function.c",
    "reason": "regional_rdata_differs"
   },
   {

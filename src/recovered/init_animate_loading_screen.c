@@ -1,8 +1,8 @@
-/* SF3 retail BIN/INIT.OVL +0x5894..+0x5B34: InitFunction_05894 (420 bytes) and AnimateLoadingScreen (252), linked as one 672-byte .text that is exactly the retail allocation. Both rows assemble with --dont-force-G0 and the union of their absolute externs (AnimateLoadingScreen's data labels are listed so its lui/addiu addressing is unchanged). */
+/* SF3 retail BIN/INIT.OVL +0x5894..+0x5B34: LevelSpecificInit (420 bytes) and AnimateLoadingScreen (252), linked as one 672-byte .text that is exactly the retail allocation. Both rows assemble with --dont-force-G0 and the union of their absolute externs (AnimateLoadingScreen's data labels are listed so its lui/addiu addressing is unchanged). */
 #include "sf2/recovered.h"
 
-/* InitFunction_05894 (offset placeholder): interface mode-change callback. Renamed labels: func_80163D78->iLevelSoundStartAmbients, func_8016498C->iObjectInitCleanupAssociatedFireData. */
-/* InitFunction_05894: interface mode-change callback (mode 8 resets the level-start state and, when the
+/* LevelSpecificInit (offset placeholder): interface mode-change callback. Renamed labels: func_80163D78->iLevelSoundStartAmbients, func_8016498C->iObjectInitCleanupAssociatedFireData. */
+/* LevelSpecificInit: interface mode-change callback (mode 8 resets the level-start state and, when the
  * player record has a start sound, queues it; other modes run the mode's leave work and dispatch the
  * level-type mode table). The player-state pointer is read through a struct type: with gcc 2.7.2's
  * struct/scalar alias rule the short argument load may then be scheduled before the store of the
@@ -14,7 +14,7 @@ typedef struct {
     uint8_t leaveFlag;
 } InitPlayerState2414;
 
-void InitFunction_05894(int32_t mode)
+void LevelSpecificInit(int32_t mode)
 {
     extern int32_t func_8008B8D4(int32_t);
     extern int32_t func_8008B8E4(int32_t);
