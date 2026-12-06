@@ -1,8 +1,8 @@
 /* SF3 retail BIN/TITLE.OVL +0x1DDC..+0x20D0: iSaveCheats (756 bytes); the assembler pads its .text to 768 (12 unowned alignment bytes, flagged on the row). */
 #include "sf2/recovered.h"
 
-/* iSaveCheats (SF2 twin name): memory-card cheat save. Renamed labels: D_80157370->D_80158DC0, D_8015880C->D_8015E910, iSaveComplete->TitleFunction_01D94, iTitleQueryString107->iTitleOpenWindowB. */
-/* iSaveCheats: Memory card cheat save: when confirmed, either queues a cheat-only update of the existing settings file or (with space left) creates the settings file with default controller/option settings, copies the cheat bits into both save slots and queues the write; installs its own address as the retry callback and TitleFunction_01D94 as the success callback. */
+/* iSaveCheats (SF2 twin name): memory-card cheat save. Renamed labels: D_80157370->D_80158DC0, D_8015880C->D_8015E910, iSaveComplete->iSaveComplete, iTitleQueryString107->iTitleOpenWindowB. */
+/* iSaveCheats: Memory card cheat save: when confirmed, either queues a cheat-only update of the existing settings file or (with space left) creates the settings file with default controller/option settings, copies the cheat bits into both save slots and queues the write; installs its own address as the retry callback and iSaveComplete as the success callback. */
 void iSaveCheats(int32_t confirm)
 {
     struct Settings {
@@ -23,7 +23,7 @@ void iSaveCheats(int32_t confirm)
     extern void *memcpy(void *destination, const void *source, uint32_t size);
     extern uint8_t gCheatInfo[];
     extern void iTitleOpenWindowB(void);
-    extern void TitleFunction_01D94(void);
+    extern void iSaveComplete(void);
     extern void (*mCardFailedCallback)(void);
     extern void (*mCardSuccessCallback)(void);
     extern uint8_t D_80158DC0;
@@ -83,5 +83,5 @@ void iSaveCheats(int32_t confirm)
         }
         iOperationPush(4);
     }
-    mCardSuccessCallback = TitleFunction_01D94;
+    mCardSuccessCallback = iSaveComplete;
 }

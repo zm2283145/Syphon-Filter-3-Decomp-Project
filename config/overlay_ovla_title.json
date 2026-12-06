@@ -422,7 +422,7 @@
       "report_unit": "TITLE_iTitleOpenWindowB_1D64"
     },
     {
-      "name": "TitleFunction_01D94",
+      "name": "iSaveComplete",
       "scope": "title_overlay",
       "address": "0x801526E4",
       "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
@@ -441,8 +441,8 @@
         "TitleCallee_80152408": "0x80152408"
       },
       "source_provenance": "Authored for SF3 retail TITLE: Pushes mode 5 and opens a query when file buffers verify.",
-      "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "TITLE_TitleFunction_01D94_1D94",
+      "name_source": "SF2 SYPHON.MAP: iSaveComplete is the 72-byte routine right before iSaveCheats, and iSaveCheats installs this routine as mCardSuccessCallback (the SF2 iSaveComplete pushes mode 5, verifies the file buffers and queries mStrings[93]). The label iSaveComplete formerly used for TITLE 0x801526B4 was wrong (that routine is the credited iTitleOpenWindowB). Renamed from the offset placeholder by the publisher (rename only, no bytes).",
+      "report_unit": "TITLE_iSaveComplete_1D94",
       "unowned_alignment_pad": {
         "bytes": 8
       }
@@ -1417,7 +1417,7 @@
         "gCheatInfo": "0x801223F4",
         "iOperationPush": "0x801521EC",
         "iQuery": "0x80152408",
-        "TitleFunction_01D94": "0x801526E4",
+        "iSaveComplete": "0x801526E4",
         "iTitleOpenWindowB": "0x801526B4",
         "mCardFailedCallback": "0x80157430",
         "mCardSuccessCallback": "0x8015742C",

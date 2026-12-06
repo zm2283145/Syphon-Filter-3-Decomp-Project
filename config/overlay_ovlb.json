@@ -1108,7 +1108,7 @@
       ]
     },
     {
-      "name": "InitFunction_05894",
+      "name": "LevelSpecificInit",
       "scope": "init_overlay",
       "address": "0x8016420C",
       "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
@@ -1163,7 +1163,7 @@
       "sf2_source": "",
       "sf2_manifest": "",
       "source_provenance": "Written for SF3 from the retail disassembly (m2c draft of the re-split piece INIT_054AC_p3E8, cleaned). The player-state pointer at 0x80122414 is typed as a struct pointer: under gcc 2.7.2's struct/scalar alias rule the short argument load is scheduled before the store of the fixed-address variable 0x801222AC, as in retail (the scalar cast form left 3 diffs). Assembled with --dont-force-G0 and absolute externs for its gp-range data labels. The complete SF3 retail body compiles exactly.",
-      "name_source": "Offset placeholder (INIT +0x5894); interface mode-change callback (dispatches the level-type mode table D_8015E9C0); no SF1/SF2 counterpart found.",
+      "name_source": "SF2 twin LevelSpecificInit (claude/sf2-match-ovl co9): shape-identical body of the same size at the same position in the INIT map order. Renamed from the offset placeholder by the publisher (rename only, no bytes).",
       "compiler": "gcc-2.7.2-psx",
       "assembler_flags": [
         "--dont-force-G0",
