@@ -51960,6 +51960,36 @@
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_sweep_round14.c (sf_func_800836D8, SF2 637040a) by normalized-shape twin search; the complete SF3 retail body compiles exactly with SF3 call and data addresses. SF3 drops SF2's gSysInfo 5/6 test and nests the 0x400000 flag clear; two documented register hints (clear mask v0, constant 1 v1) in that block. SF2-address labels renamed to their SF3 owners/addresses. Name from the SF2 prototype SYPHON.MAP (disc4 PSRM0135.10): NPCLosUpdateOtherStuff at 0x8007F950, the unique best opcode-shape twin of the SF3 body (ratio 0.876; next 0.360).",
       "target_sha256": "d8b42d34e8d8ebc298d2a9ebc2c0bf7aac75c461f254345ad111a79947212c4d"
+    },
+    {
+      "address": "0x80072048",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "EGSDisplayHMDSortOffset": "0x80019B94",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "ParticleInitAngle": "0x8006F930",
+        "ParticleInitDirection": "0x8006FAA0",
+        "ParticleInitEmitterPoint": "0x8006F6BC",
+        "ParticleInitLifeColorFade": "0x8006F9B4",
+        "ParticleStart": "0x8006FB44",
+        "_gp": "0x80121938",
+        "gCameraArray": "0x80123660",
+        "gGobjArray": "0x80121C00",
+        "gPlayerInfo": "0x8012D79C",
+        "particleInitFlag": "0x80122528",
+        "particleInitRadius": "0x8012251C",
+        "sf_gPlayer2Info": "0x8012DD30"
+      },
+      "name": "ParticleHitFlakJacket",
+      "sf2_prototype_address": "0x8006F870",
+      "size": 792,
+      "source_path": "src/recovered/particle_hit_flak_jacket.c",
+      "source_project": "sf2",
+      "source_provenance": "Hand-ported from SF2 src/recovered/sf2_sweep_round7.c (sf_func_8006F870, SF2 637040a; partial shape ratio 0.78) and refined against SF3 retail; the complete SF3 retail body compiles exactly with SF3 call and data addresses. Hand port: SF3's body is the flak-jacket variant (prototype ParticleHitFlakJacket), not the SF2 retail routine itself (shape ratio 0.78): sort starts at 0 and is taken only for a gobj, the player test runs for any gidx, no multiplayer/NPC blood branch, colours 8/0x406080 and 5/0x808080, flags 0x820/0x420 families, direction mode 2, count 8, particle fields +0x2C=3/+0x24=0x40, the player matrix pointer at +0xF8 (SF2 +0xE0) and the armour word at +0x21C (SF2 +0x204). One documented register hint keeps the hit gobj in s0. Name from the SF2 prototype SYPHON.MAP (disc4 PSRM0135.10): ParticleHitFlakJacket at 0x8006CBBC, 792 B, opcode-shape ratio 1.000 (next ParticleHitGobj 0.787).",
+      "target_sha256": "b8ded10c633b272499bcb72cd36eb6abc359f2380feebd20745a0873744f6b58"
     }
   ]
 }
