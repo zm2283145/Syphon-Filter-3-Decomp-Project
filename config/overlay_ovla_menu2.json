@@ -48,7 +48,10 @@
       },
       "source_provenance": "Ported from SF2 src/recovered/overlay_sweep_round10.c (iMenuSetMenu, SF2 0x801430DC, main 666d24b) by normalized-shape twin search; SF3 layout/constant shifts read from the target (see the source header). Name from SF2 SYPHON.MAP.",
       "name_source": "SF2 prototype SYPHON.MAP name iMenuSetMenu; MENU2 iMenuPopMenu already links iMenuSetMenu at 0x80147B18",
-      "report_unit": "MENU2_iMenuSetMenu_11C8"
+      "report_unit": "MENU2_iMenuSetMenu_11C8",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     },
     {
       "name": "iGetShownObjectives",
@@ -67,7 +70,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2 by the bulk-sweep near-miss stage: m2c draft refined to natural C (load, then mask out completed/failed bits); identical body to MENU +0x4C0.",
       "name_source": "SF2 prototype SYPHON.MAP name iGetShownObjectives (40 bytes, follows the 72-byte iMenuVolumeMusicStop, the same pair as SF3 MENU2 +0x430/+0x478)",
-      "report_unit": "MENU2_iGetShownObjectives_0478"
+      "report_unit": "MENU2_iGetShownObjectives_0478",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     },
     {
       "name": "MenuFunction_00504",
@@ -84,7 +90,10 @@
       "linker_symbols": {},
       "source_provenance": "Authored for SF3 retail MENU2 after SF2 MENU MenuFunction_009E0 (MIT-licensed SF2 overlay_menu_round12.c): coordinate packing (/37-24, /-37-104).",
       "name_source": "GUESS - provisional label by MENU2 file offset (SF2-style MenuFunction_<offset>)",
-      "report_unit": "MENU2_MenuFunction_00504_0504"
+      "report_unit": "MENU2_MenuFunction_00504_0504",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     },
     {
       "name": "MenuFunction_00568",
@@ -103,7 +112,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2: Three-way region test on the current map position.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "MENU2_MenuFunction_00568_0568"
+      "report_unit": "MENU2_MenuFunction_00568_0568",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     },
     {
       "name": "MenuFunction_0070C",
@@ -122,7 +134,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2 after the SF2 MENU MenuFunction_00B0C pattern (MIT-licensed SF2 overlay_menu_round37.c): region test on the current position.",
       "name_source": "GUESS - provisional label by MENU2 file offset (SF2-style MenuFunction_<offset>)",
-      "report_unit": "MENU2_MenuFunction_0070C_070C"
+      "report_unit": "MENU2_MenuFunction_0070C_070C",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
     },
     {
       "name": "MenuFunction_007DC",
@@ -141,7 +156,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2: Region test on the current map position (SF2 MenuFunction_00B0C pattern).",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "MENU2_MenuFunction_007DC_07DC"
+      "report_unit": "MENU2_MenuFunction_007DC_07DC",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     },
     {
       "name": "MenuTransform_0834",
@@ -158,7 +176,10 @@
       "linker_symbols": {},
       "source_provenance": "Authored for SF3 retail MENU2 in the existing MenuTransform_* style: world-to-map coordinate packing (/54-51, /56+21).",
       "name_source": "GUESS - provisional label by MENU2 file offset",
-      "report_unit": "MENU2_MenuTransform_0834_0834"
+      "report_unit": "MENU2_MenuTransform_0834_0834",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     },
     {
       "name": "MenuFunction_00898",
@@ -177,7 +198,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2: Four-band region test on the current map position.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "MENU2_MenuFunction_00898_0898"
+      "report_unit": "MENU2_MenuFunction_00898_0898",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     },
     {
       "name": "MenuTransform_0A2C",
@@ -211,7 +235,10 @@
       "linker_symbols": {},
       "source_provenance": "Authored for SF3 retail MENU2 in the existing MenuTransform_* style: world-to-map coordinate packing (/94-163, /94-4).",
       "name_source": "GUESS - provisional label by MENU2 file offset",
-      "report_unit": "MENU2_MenuTransform_0A8C_0A8C"
+      "report_unit": "MENU2_MenuTransform_0A8C_0A8C",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     },
     {
       "name": "MenuTransform_0AF0",
@@ -228,7 +255,10 @@
       "linker_symbols": {},
       "source_provenance": "Authored for SF3 retail MENU2: Two-region world-to-map coordinate packing.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "MENU2_MenuTransform_0AF0_0AF0"
+      "report_unit": "MENU2_MenuTransform_0AF0_0AF0",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     },
     {
       "name": "MenuFunction_00BA4",
@@ -247,7 +277,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2: Region test on the current map position.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "MENU2_MenuFunction_00BA4_0BA4"
+      "report_unit": "MENU2_MenuFunction_00BA4_0BA4",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     },
     {
       "name": "MenuFunction_00CC0",
@@ -266,7 +299,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2 after the SF2 MENU MenuFunction_00B0C pattern: region test on the current position.",
       "name_source": "GUESS - provisional label by MENU2 file offset (SF2-style MenuFunction_<offset>)",
-      "report_unit": "MENU2_MenuFunction_00CC0_0CC0"
+      "report_unit": "MENU2_MenuFunction_00CC0_0CC0",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
     },
     {
       "name": "MenuTransform_0D2C",
@@ -283,7 +319,10 @@
       "linker_symbols": {},
       "source_provenance": "Authored for SF3 retail MENU2: Two-region world-to-map coordinate packing.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "MENU2_MenuTransform_0D2C_0D2C"
+      "report_unit": "MENU2_MenuTransform_0D2C_0D2C",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     },
     {
       "name": "Menu2MapSection_0DF0",
@@ -303,7 +342,10 @@
       },
       "source_provenance": "Ported from the SF3 retail MENU overlay counterpart MenuMapSection_0E38. Both test actor position Y against -400 before using the overlay-specific fallback.",
       "name_source": "Descriptive SF3 label with file offset; no original symbol established.",
-      "report_unit": "MENU2_Menu2MapSection_0DF0_0DF0"
+      "report_unit": "MENU2_Menu2MapSection_0DF0_0DF0",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     },
     {
       "name": "iMenuSelectCurrent",
@@ -323,7 +365,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2: passes the current menu selection to a MENU2 routine.",
       "name_source": "GUESS - descriptive name, no SF1/SF2 counterpart identified",
-      "report_unit": "MENU2_iMenuSelectCurrent_0E54"
+      "report_unit": "MENU2_iMenuSelectCurrent_0E54",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     },
     {
       "name": "iSetSelection",
@@ -367,7 +412,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2: Pushes the current menu/selection onto the 10-entry history.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "MENU2_MenuFunction_014B0_14B0"
+      "report_unit": "MENU2_MenuFunction_014B0_14B0",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     },
     {
       "name": "iMenuPopMenu",
@@ -416,7 +464,10 @@
       },
       "source_provenance": "Adapted from MIT-licensed SF2 recovered overlay_menu_round101.c (SF2 MENU+0x1418); SF3 issues the option-5 call first.",
       "name_source": "SF2 project provisional label of the counterpart (no SYPHON.MAP name established)",
-      "report_unit": "MENU2_MenuFunction_01418_1654"
+      "report_unit": "MENU2_MenuFunction_01418_1654",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
     },
     {
       "name": "MenuFunction_01860",
@@ -437,7 +488,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2: Colours the yes/no query sprites.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "MENU2_MenuFunction_01860_1860"
+      "report_unit": "MENU2_MenuFunction_01860_1860",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
     },
     {
       "name": "MenuFunction_01CE4",
@@ -464,7 +518,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2: Activates the current main-menu selection.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "MENU2_MenuFunction_01CE4_1CE4"
+      "report_unit": "MENU2_MenuFunction_01CE4_1CE4",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
     },
     {
       "name": "MenuFunction_01E68",
@@ -510,7 +567,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2: Dispatches the current selection to queries or mode changes.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "MENU2_MenuFunction_01F0C_1F0C"
+      "report_unit": "MENU2_MenuFunction_01F0C_1F0C",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     },
     {
       "name": "iWeaponChangeAllowed",
@@ -529,7 +589,10 @@
       },
       "source_provenance": "Ported from the verified SF2 overlay_menu_ovlb6.c iWeaponChangeAllowed body and linked to SF3 retail symbols.",
       "name_source": "SF2 prototype SYPHON.MAP name of the byte-matching SF2 counterpart",
-      "report_unit": "MENU2_iWeaponChangeAllowed_1FB4"
+      "report_unit": "MENU2_iWeaponChangeAllowed_1FB4",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
     },
     {
       "name": "MenuFunction_02130",
@@ -584,7 +647,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2: Validates the 40-entry list and opens the selected query.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "MENU2_MenuFunction_02210_2210"
+      "report_unit": "MENU2_MenuFunction_02210_2210",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     },
     {
       "name": "iChangeBriefing",
@@ -612,7 +678,10 @@
       },
       "source_provenance": "Ported from SF2 overlay_menu_ovlb7.c. SF3 retains the three instruction prompts and links the briefing, menu, and sound symbols at SF3 retail addresses.",
       "name_source": "SF2 prototype SYPHON.MAP name of the byte-matching SF2 counterpart",
-      "report_unit": "MENU2_iChangeBriefing_28CC"
+      "report_unit": "MENU2_iChangeBriefing_28CC",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     },
     {
       "name": "MenuFunction_02A34",
@@ -638,7 +707,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2: Two-item cursor change with highlight colours.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "MENU2_MenuFunction_02A34_2A34"
+      "report_unit": "MENU2_MenuFunction_02A34_2A34",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     },
     {
       "name": "iLeaveWeapon",
@@ -661,7 +733,10 @@
       },
       "source_provenance": "Adapted from MIT-licensed SF2 recovered overlay_menu_round102.c (SF2 MENU iLeaveWeapon); SF3 entry table at base+0x1DCCC.",
       "name_source": "SF2 prototype SYPHON.MAP name of the byte-matching SF2 counterpart",
-      "report_unit": "MENU2_iLeaveWeapon_3700"
+      "report_unit": "MENU2_iLeaveWeapon_3700",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
     },
     {
       "name": "MenuFunction_0379C",
@@ -680,7 +755,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2: Resets a signed byte flag from -1 to 0.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "MENU2_MenuFunction_0379C_379C"
+      "report_unit": "MENU2_MenuFunction_0379C_379C",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     },
     {
       "name": "MenuFunction_037C0",
@@ -699,7 +777,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2: Maps a selection index to an option id from the option flags.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "MENU2_MenuFunction_037C0_37C0"
+      "report_unit": "MENU2_MenuFunction_037C0_37C0",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     },
     {
       "name": "MenuFunction_03814",
@@ -725,7 +806,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2: Changes the current option and refreshes its item state.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "MENU2_MenuFunction_03814_3814"
+      "report_unit": "MENU2_MenuFunction_03814_3814",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     },
     {
       "name": "MenuFunction_03648",
@@ -749,7 +833,10 @@
       },
       "source_provenance": "Adapted from MIT-licensed SF2 recovered overlay_menu_round73.c (SF2 MENU+0x3648); SF3 sets the flag when the callee returns zero.",
       "name_source": "SF2 project provisional label of the counterpart (no SYPHON.MAP name established)",
-      "report_unit": "MENU2_MenuFunction_03648_38F8"
+      "report_unit": "MENU2_MenuFunction_03648_38F8",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     },
     {
       "name": "MenuFunction_036E4",
@@ -773,7 +860,10 @@
       },
       "source_provenance": "Adapted from MIT-licensed SF2 recovered overlay_menu_round74.c (SF2 MENU+0x36E4); SF3 clears the flag when the callee returns zero.",
       "name_source": "SF2 project provisional label of the counterpart (no SYPHON.MAP name established)",
-      "report_unit": "MENU2_MenuFunction_036E4_3990"
+      "report_unit": "MENU2_MenuFunction_036E4_3990",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     },
     {
       "name": "MenuFunction_03C40",
@@ -799,7 +889,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2: Timed positional sound cue.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "MENU2_MenuFunction_03C40_3C40"
+      "report_unit": "MENU2_MenuFunction_03C40_3C40",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     },
     {
       "name": "MenuFunction_03D5C",
@@ -874,7 +967,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2: Option slider/toggle dispatch for selections 2-5.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "MENU2_MenuFunction_03E8C_3E8C"
+      "report_unit": "MENU2_MenuFunction_03E8C_3E8C",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     },
     {
       "name": "MenuFunction_04D58",
@@ -898,7 +994,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2: Builds the option item list from the option flags.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "MENU2_MenuFunction_04D58_4D58"
+      "report_unit": "MENU2_MenuFunction_04D58_4D58",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     },
     {
       "name": "MenuFunction_04E00",
@@ -918,7 +1017,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2: Sets the menu mode to 8 when either option flag bit is set.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "MENU2_MenuFunction_04E00_4E00"
+      "report_unit": "MENU2_MenuFunction_04E00_4E00",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     },
     {
       "name": "MenuFunction_05500",
@@ -1092,7 +1194,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2: Duplicates and offsets a 44-byte sprite descriptor.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "MENU2_MenuFunction_053B8_53B8"
+      "report_unit": "MENU2_MenuFunction_053B8_53B8",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     },
     {
       "name": "MenuFunction_06268",
@@ -1197,7 +1302,10 @@
       },
       "source_provenance": "Authored for SF3 retail MENU2: Counts enabled option entries and opens the item when needed.",
       "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "MENU2_MenuFunction_062FC_62FC"
+      "report_unit": "MENU2_MenuFunction_062FC_62FC",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
     },
     {
       "name": "iInitializeOption",
@@ -1222,7 +1330,10 @@
       },
       "source_provenance": "Adapted from MIT-licensed SF2 recovered overlay_menu_round105.c (SF2 MENU iInitializeOption); SF3 uses id start -0x3A and entry base +0x6C74.",
       "name_source": "SF2 prototype SYPHON.MAP name of the byte-matching SF2 counterpart",
-      "report_unit": "MENU2_iInitializeOption_6388"
+      "report_unit": "MENU2_iInitializeOption_6388",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     },
     {
       "name": "iInitializeLevel",
@@ -1428,7 +1539,10 @@
       },
       "source_provenance": "Adapted unchanged from MIT-licensed SF2 recovered overlay_menu_round108.c (SF2 MENU iCreateMultiString). Same C also matches SF3 TITLE+0x5614.",
       "name_source": "SF2 prototype SYPHON.MAP name of the byte-matching SF2 counterpart",
-      "report_unit": "MENU2_iCreateMultiString_8240"
+      "report_unit": "MENU2_iCreateMultiString_8240",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     },
     {
       "name": "MenuUpdate",

@@ -337,6 +337,16 @@ def compile_worker(manifest):
         if (len(code_sections) != 1 or len(code_sections[0]["data"]) < cursor - base
                 or any(code_sections[0]["data"][cursor - base:])):
             raise ValueError(f"Unexpected code extent: {source_path}")
+        # Zero alignment fill past the last function (the assembler pads .text to 16
+        # bytes). When it runs past the retail lease the source's last row must declare
+        # it as "unowned_alignment_pad" (user rule 2026-12-06; the lease itself is checked
+        # against the retail images by tools/verify_alignment_pad.py). A declared pad
+        # must equal the linked overrun exactly; credit stays the routine's own size.
+        overrun = len(code_sections[0]["data"]) - (cursor - base)
+        pad_flag = items[-1].get("unowned_alignment_pad")
+        if (any("unowned_alignment_pad" in item for item in items[:-1])
+                or (pad_flag is not None and (pad_flag != {"bytes": overrun} or overrun <= 0))):
+            raise ValueError(f"unowned_alignment_pad does not match the linked .text: {source_path}")
         if any(s["size"] and s["flags"] & 2 and s["name"] != ".text"
                and not (rdata is not None and s["name"] == ".rdata")
                for s in linked["sections"]):
