@@ -51822,6 +51822,98 @@
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_sweep_round7.c (sf_func_800644AC, SF2 637040a) by normalized-shape twin search; the complete SF3 retail body compiles exactly with SF3 call and data addresses. SF3 has no multiplayer song lookup (SF2 calls an overlay routine when gMultiPlayerFlag is set), the weapon ids are renumbered 8->0x10, 9->0x11, 0x15->0x18, 0x16/0x17->0x1F/0x20, 0x1C->0x1B, and the player ammo array has 40 entries (weapon/display fields at +0xE4/+0xF0; SF2 34 entries, +0xCC/+0xD8). Name from the SF2 prototype SYPHON.MAP (disc4 PSRM0135.10): WeaponSubRound at 0x80061DDC, the unique best opcode-shape twin of the SF3 body (ratio 0.965).",
       "target_sha256": "40717d5c1537904675eeca55ad2ec5eb7ac64d302482022860eb0cdf499e386f"
+    },
+    {
+      "address": "0x8002203C",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "D_80121AA4": "0x80121AA4",
+        "D_80122258": "0x80122258",
+        "PadGetState": "0x800F8658",
+        "PadInfoMode": "0x800F8724",
+        "PadSetAct": "0x800F8928",
+        "PadSetActAlign": "0x800F88F0",
+        "_gp": "0x80121938",
+        "gControllerSendBuf": "0x80122254"
+      },
+      "name": "ReadController",
+      "sf2_prototype_address": "0x80021898",
+      "size": 2204,
+      "source_path": "src/recovered/read_controller.c",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_claude_main_r5.c (ReadController, SF2 43b3cf2) by normalized-shape twin search; the complete SF3 retail body compiles exactly with SF3 call and data addresses. SF2-address labels renamed to their SF3 owners/addresses. Name from the SF2 prototype SYPHON.MAP (disc4): ReadController at 0x80020EDC; the SF2 retail row of the same name is the shape-exact twin (all immediates equal) of the SF3 body (SF2 branch claude/sf2-match-main 43b3cf2).",
+      "target_sha256": "48679981155b33bdb419a6d8fa3c7975437654c87ec3d645059ff27e73a07a64"
+    },
+    {
+      "address": "0x80069398",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "EGSAnimGetBox": "0x80018284",
+        "EGSGeometry_GetBoxPoints": "0x800292AC",
+        "_gp": "0x80121938",
+        "iMovementGobjUpdateCollisionLowestFrame": "0x80069128"
+      },
+      "name": "iMovementGobjUpdateExtendedBodyInfo",
+      "sf2_prototype_address": "0x80066F38",
+      "size": 488,
+      "source_path": "src/recovered/movement_gobj_update_extended_body_info.c",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_claude_main_r7.c (iMovementGobjUpdateExtendedBodyInfo, SF2 43b3cf2) by normalized-shape twin search; the complete SF3 retail body compiles exactly with SF3 call and data addresses. Name from the SF2 prototype SYPHON.MAP (disc4): iMovementGobjUpdateExtendedBodyInfo at 0x80064644; the SF2 retail row of the same name is the shape-exact twin (all immediates equal) of the SF3 body (SF2 branch claude/sf2-match-main 43b3cf2).",
+      "target_sha256": "0006b5a36b86307c60847698282edb4bfc7a54e9bb99eb7705560adeb4e2d763"
+    },
+    {
+      "address": "0x8002BA50",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "D_8010BD6C": "0x8010BD6C",
+        "D_8010BD7C": "0x8010BD7C",
+        "EGSFileClose": "0x80026E94",
+        "EGSFileGetBufferSize": "0x80026C2C",
+        "EGSFileOpen": "0x80026A9C",
+        "EGSFileRead": "0x80026C7C",
+        "EGSMemMalloc": "0x80026274",
+        "SysIsPaused": "0x8002C7BC",
+        "SysLoadFromLoadHog": "0x8002BD80",
+        "_gp": "0x80121938",
+        "gLevelNames": "0x8010F594",
+        "gLoadHogFile": "0x80121BC0",
+        "gSysInfo": "0x8012E2C4",
+        "sprintf": "0x800F3170",
+        "strcpy": "0x800FB028"
+      },
+      "name": "SysLoadData",
+      "sf2_prototype_address": "0x8002B0D0",
+      "size": 464,
+      "source_path": "src/recovered/sys_load_data.c",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_claude_main_r6.c (SysLoadData, SF2 43b3cf2) by normalized-shape twin search; the complete SF3 retail body compiles exactly with SF3 call and data addresses. SF2-address labels renamed to their SF3 owners/addresses. Name from the SF2 prototype SYPHON.MAP (disc4): SysLoadData at 0x8002AD68; the SF2 retail row of the same name is the shape-exact twin (all immediates equal) of the SF3 body (SF2 branch claude/sf2-match-main 43b3cf2).",
+      "target_sha256": "d8e38d964e7db8604b29745c6b52ebd9e4f36460349df9e87c756f8db329487c"
+    },
+    {
+      "address": "0x800AA10C",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "D_8012270C": "0x8012270C",
+        "_gp": "0x80121938"
+      },
+      "name": "iTextStringRect",
+      "sf2_prototype_address": "0x800A7520",
+      "size": 424,
+      "source_path": "src/recovered/itext_string_rect.c",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_claude_main_r6.c (iTextStringRect, SF2 43b3cf2) by normalized-shape twin search; the complete SF3 retail body compiles exactly with SF3 call and data addresses. SF2-address labels renamed to their SF3 owners/addresses. Name from the SF2 prototype SYPHON.MAP (disc4): iTextStringRect at 0x800A229C; the SF2 retail row of the same name is the shape-exact twin (all immediates equal) of the SF3 body (SF2 branch claude/sf2-match-main 43b3cf2).",
+      "target_sha256": "2b92c9d52546cf50c0586860a81497e139d5baf9fc86fd6ef413d91d3249a66f"
     }
   ]
 }
