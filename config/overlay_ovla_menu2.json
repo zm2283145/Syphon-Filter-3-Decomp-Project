@@ -2535,6 +2535,69 @@
       "unowned_alignment_pad": {
         "bytes": 12
       }
+    },
+    {
+      "name": "iRemoveMaps",
+      "scope": "menu2_overlay",
+      "address": "0x80149D74",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 444,
+      "target_sha256": "778c04f170dc5012b6612a9025c4c34cf918bff962f7b0a2593eba779e94777e",
+      "target_file": "BIN/MENU2.OVL",
+      "target_file_offset": "0x3424",
+      "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "source_path": "src/recovered/menu2_i_remove_maps.c",
+      "linker_symbols": {
+        "D_80146978": "0x80146978",
+        "D_8014F758": "0x8014F758",
+        "EGSDisplayDeletePoly": "0x800129C8",
+        "EGSDisplayDeleteSprite": "0x80012918",
+        "MenuGlobal_80117688": "0x80117688",
+        "MenuGlobal_8014F1EC": "0x8014F1EC",
+        "PlasmaInitPalette": "0x800C4F10",
+        "StreamSynchronous": "0x800A6998",
+        "TextSetStringIntensity": "0x800AAC44",
+        "gTextCamera": "0x80122720",
+        "iSetSelection": "0x80147988"
+      },
+      "sf2_name": "sf_func_80145268",
+      "sf2_source": "src/recovered/overlay_sweep_round6.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "MENU2 twin of MENU iRemoveMaps (same C; MENU2 resets five main-menu strings and uses its own flag word, string table and iSetSelection). No register hints, no flags, no forcing. The complete retail body compiles exactly; the standalone .text pads 4 alignment zero bytes past the retail lease (flagged unowned_alignment_pad).",
+      "name_source": "MENU2 counterpart of MENU iRemoveMaps (identical body apart from three data/call addresses and the string count).",
+      "compiler": "gcc-2.7.2-psx",
+      "report_unit": "MENU2_iRemoveMaps_3424",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
+    },
+    {
+      "name": "iFlashMapMarkers",
+      "scope": "menu2_overlay",
+      "address": "0x8014CFB0",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 816,
+      "target_sha256": "3a152a309b85b76504dcda98406b795efea6fac84ecf870ac53fd5fc390493f5",
+      "target_file": "BIN/MENU2.OVL",
+      "target_file_offset": "0x6660",
+      "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "source_path": "src/recovered/menu2_i_flash_map_markers.c",
+      "linker_symbols": {
+        "MenuGlobal_80117688": "0x80117688",
+        "mCurItem": "0x8014F1E8",
+        "gSysInfo": "0x8012E2C4",
+        "menuLevelInfo_80146AF8": "0x80146AF8",
+        "InterfacePlaceQuad": "0x80058FEC",
+        "rcos": "0x800F92A4",
+        "gSystemTick": "0x801223B8"
+      },
+      "sf2_name": "",
+      "sf2_source": "",
+      "sf2_manifest": "",
+      "source_provenance": "MENU2 twin of MENU iFlashMapMarkers (same C; only mCurItem's address differs). No register hints, no flags, no forcing. The complete retail body compiles exactly and its .text is exactly the retail allocation.",
+      "name_source": "MENU2 counterpart of MENU iFlashMapMarkers (identical body apart from the mCurItem address).",
+      "compiler": "gcc-2.7.2-psx",
+      "report_unit": "MENU2_iFlashMapMarkers_6660"
     }
   ]
 }
