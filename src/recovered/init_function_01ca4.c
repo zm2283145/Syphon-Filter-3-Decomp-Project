@@ -2,8 +2,8 @@
  * Renamed SF2-address labels: D_8012B094->D_8012E32C. */
 #include "sf2/recovered.h"
 
-/* InitFunction_01CA4: Reads a count of level-data entries, skipping 254 padding bytes, and stores each short value into a byte-indexed table. */
-void InitFunction_01CA4(uint8_t *s)
+/* iLevFileFootSounds: Reads a count of level-data entries, skipping 254 padding bytes, and stores each short value into a byte-indexed table. */
+void iLevFileFootSounds(uint8_t *s)
 {
     typedef struct { uint16_t a; uint8_t b; } Ent;
     extern void iLevelDatGetShort(uint8_t *, Ent *);

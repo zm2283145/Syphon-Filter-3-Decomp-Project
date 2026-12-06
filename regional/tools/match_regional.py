@@ -75,6 +75,8 @@ def us_groups():
                            assembler_flags=items[0].get("assembler_flags", []),
                            extra_flags=items[0].get("compiler_extra_flags", []),
                            linker_symbols=items[0].get("linker_symbols", {}),
+                           rdata_address=items[0].get("rdata_address"),
+                           absolute_symbols=items[0].get("absolute_symbols"),
                            us_address=int(items[0]["address"], 16),
                            size=int(items[-1]["address"], 16) + items[-1]["size"]
                            - int(items[0]["address"], 16)))
@@ -144,17 +146,21 @@ def input_digest(source):
     return sha((ROOT / source).read_bytes()) + _INCLUDE_DIGEST
 
 
-def link(obj, asm, group, address, symbols, folder):
+def link(obj, asm, group, address, symbols, folder, rdata_address=None, absolute_symbols=None):
+    """Link at a PS1 address; a routine's own .rdata (switch jump tables) is placed at
+    rdata_address when given, and absolute_symbols are the row's link-time constants."""
     folder.mkdir(parents=True, exist_ok=True)
     script, elf = folder / "module.ld", folder / "module.elf"
     names = {item["name"] for item in group["items"]}
-    script.write_text(linker_script(address, names, symbols, asm), encoding="ascii")
+    script.write_text(linker_script(address, names, symbols, asm, rdata_address=rdata_address,
+                                    absolute_symbols=absolute_symbols), encoding="ascii")
     run_checked(["mipsel-linux-gnu-ld", "-T", script.relative_to(ROOT).as_posix(),
                  "-e", group["items"][0]["name"], "-o", elf.relative_to(ROOT).as_posix(),
                  obj.relative_to(ROOT).as_posix()], stderr=subprocess.DEVNULL)
     linked = read_elf(elf)
     text = [s for s in linked["sections"] if s["name"] == ".text"]
-    if (len(text) != 1 or any(s["size"] and s["flags"] & 2 and s["name"] != ".text"
+    allowed = {".text", ".rdata", ".rodata"} if rdata_address is not None else {".text"}
+    if (len(text) != 1 or any(s["size"] and s["flags"] & 2 and s["name"] not in allowed
                               for s in linked["sections"])):
         raise ValueError(f"Unexpected sections: {group['source_path']}")
     code = text[0]["data"]
@@ -163,8 +169,11 @@ def link(obj, asm, group, address, symbols, folder):
     return elf, code[:group["size"]]
 
 
-def relocations(obj):
-    """Relocation sites of the single .text section of an object (symbol None = local)."""
+def relocations(obj, allow_rdata=False):
+    """Relocation sites of the single .text section of an object (symbol None = local;
+    section names the local target section). With allow_rdata the relocations of the
+    routine's own .rdata/.rodata (switch jump tables) are accepted: the linker resolves
+    them and the regional tool compares the linked table with the regional bytes."""
     data = Path(obj).read_bytes()
     elf = read_elf(obj)
     sections = elf["sections"]
@@ -181,6 +190,8 @@ def relocations(obj):
         info = struct.unpack_from("<10I", data, shoff + i * shsize)[7]
         if info != text_index:
             if section["size"] and sections[info]["flags"] & 2:
+                if allow_rdata and sections[info]["name"] in (".rdata", ".rodata"):
+                    continue
                 raise ValueError("Relocations in allocated non-text section")
             continue
         symtab = sections[section["link"]]
@@ -191,7 +202,8 @@ def relocations(obj):
                 "<IIIBBH", symtab["data"], (r_info >> 8) * 16)
             name = strings[name_off:strings.find(b"\0", name_off)].decode()
             out.append(dict(offset=r_offset, type=r_info & 0xFF,
-                            symbol=name if shndx == 0 else None))
+                            symbol=name if shndx == 0 else None,
+                            section=sections[shndx]["name"] if 0 < shndx < len(sections) else None))
     return out, sections[text_index]["data"]
 
 
@@ -203,7 +215,31 @@ def mask_for(relocs, size):
     return mask
 
 
-def decode_symbols(relocs, obj_text, region_word, address, gp):
+def decode_rdata(relocs, obj_text, region_word, address):
+    """Regional address of the routine's own .rdata from its local HI16/LO16 sites; None if absent,
+    (None, reason) style errors are reported as the string reason."""
+    values, last_hi = set(), None
+    for r in relocs:
+        if r["symbol"] is not None or r.get("section") not in (".rdata", ".rodata"):
+            continue
+        ow = struct.unpack_from("<I", obj_text, r["offset"])[0]
+        rw = region_word(address + r["offset"])
+        if r["type"] == R_HI16:
+            last_hi = (ow, rw)
+        elif r["type"] == R_LO16:
+            if last_hi is None:
+                return None, "rdata LO16 without HI16"
+            addend = ((last_hi[0] & 0xFFFF) << 16) + sext16(ow)
+            values.add((((last_hi[1] & 0xFFFF) << 16) + sext16(rw) - addend) & 0xFFFFFFFF)
+    if len(values) != 1:
+        return None, "no consistent regional .rdata address"
+    value = values.pop()
+    if not 0x80010000 <= value < 0x80200000 or value % 4:
+        return None, "out-of-range regional .rdata address"
+    return value, None
+
+
+def decode_symbols(relocs, obj_text, region_word, address, gp, constants=()):
     """Regional external symbol values from relocation sites; (None, reason) if inconsistent."""
     values = defaultdict(set)
     last_hi = {}
@@ -237,7 +273,10 @@ def decode_symbols(relocs, obj_text, region_word, address, gp):
         if len(vals) != 1:
             return None, f"inconsistent regional value for {sym}"
         value = vals.pop()
-        if not 0x80010000 <= value < 0x80200000:
+        if sym in constants:
+            if value >= 0x80000000:
+                return None, f"out-of-range regional constant for {sym}"
+        elif not 0x80010000 <= value < 0x80200000:
             return None, f"out-of-range regional value for {sym}"
         result[sym] = f"0x{value:08X}"
     return result, None
@@ -380,7 +419,7 @@ def discover(analysis, selected, incremental=False):
             if (version["version"], source) not in objects:
                 obj, asm = compile_object(manifest, group)
                 try:
-                    relocs, obj_text = relocations(obj)
+                    relocs, obj_text = relocations(obj, allow_rdata=group.get("rdata_address") is not None)
                 except ValueError:
                     # e.g. a switch jump table in .rodata; not relocatable by this tool
                     for item in group["items"]:
@@ -389,7 +428,9 @@ def discover(analysis, selected, incremental=False):
                     continue
                 try:
                     _, us_code = link(obj, asm, group, group["us_address"], group["linker_symbols"],
-                                      BUILD / "reference" / version["version"] / stem_of(source))
+                                      BUILD / "reference" / version["version"] / stem_of(source),
+                                      int(group["rdata_address"], 16) if group.get("rdata_address") else None,
+                                      group.get("absolute_symbols"))
                 except (subprocess.CalledProcessError, ValueError):
                     us_code = None  # e.g. data sections this tool cannot place
                 us_target = ref_exe["payload"][group["us_address"] - ref_exe["load"]:
@@ -426,15 +467,30 @@ def discover(analysis, selected, incremental=False):
                 reason = f"ambiguous_{len(cands)}_occurrences"
             else:
                 address = cands[0]
-                symbols, reason = decode_symbols(relocs, obj_text, word, address, exe["gp"])
+                constants = set(group.get("absolute_symbols") or {})
+                symbols, reason = decode_symbols(relocs, obj_text, word, address, exe["gp"], constants)
+                rdata, absolute = None, None
+                if symbols is not None and group.get("rdata_address"):
+                    rdata, reason = decode_rdata(relocs, obj_text, word, address)
+                    if rdata is None:
+                        symbols = None
+                if symbols is not None and constants:
+                    absolute = {k: symbols.pop(k, group["absolute_symbols"][k]) for k in sorted(constants)}
                 if symbols is not None:
                     if "_gp" in group["linker_symbols"]:
                         symbols["_gp"] = f"0x{exe['gp']:08X}"
                     folder = BUILD / version["version"] / stem_of(source)
                     try:
-                        _, code = link(obj, asm, group, address, symbols, folder)
+                        elf, code = link(obj, asm, group, address, symbols, folder, rdata, absolute)
                     except (subprocess.CalledProcessError, ValueError) as error:
                         code, reason = None, f"link_failed: {error}"
+                    if code is not None and rdata is not None:
+                        # the jump table itself is data (not credited); it must still equal the
+                        # regional bytes so the rebuilt routine is the regional one
+                        table = next(s["data"] for s in read_elf(elf)["sections"]
+                                     if s["name"] in (".rdata", ".rodata") and s["size"])
+                        if table != exe["payload"][rdata - exe["load"]:rdata - exe["load"] + len(table)]:
+                            code, reason = None, "regional_rdata_differs"
                     if code is not None:
                         target = exe["payload"][address - exe["load"]:
                                                 address - exe["load"] + len(code)]
@@ -458,6 +514,10 @@ def discover(analysis, selected, incremental=False):
                                 rows[first]["regional_variant"] = True
                             rows[first]["source_sha256"] = source_sha(source)
                             rows[first]["group_linker_symbols"] = dict(sorted(symbols.items()))
+                            if rdata is not None:
+                                rows[first]["rdata_address"] = f"0x{rdata:08X}"
+                            if absolute:
+                                rows[first]["absolute_symbols"] = absolute
                             rows[first]["location_evidence"] = how
                             continue
             for item in group["items"]:
@@ -507,7 +567,9 @@ def verify(selected):
             obj, asm = objects[source]
             address = int(items[0]["address"], 16)
             elf, code = link(obj, asm, group, address, items[0]["group_linker_symbols"],
-                             BUILD / version["version"] / stem_of(source))
+                             BUILD / version["version"] / stem_of(source),
+                             int(items[0]["rdata_address"], 16) if items[0].get("rdata_address") else None,
+                             items[0].get("absolute_symbols"))
             offset = 0
             for row in items:
                 piece = code[offset:offset + row["size"]]
