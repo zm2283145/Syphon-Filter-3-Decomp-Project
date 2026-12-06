@@ -7037,6 +7037,39 @@
       "unowned_alignment_pad": {
         "bytes": 4
       }
+    },
+    {
+      "name": "Title2Function_01C0C",
+      "scope": "title2_overlay",
+      "address": "0x8015255C",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 880,
+      "target_sha256": "7c6e55f67e8fd1622e5e8d81b9843885093d61a43b293ab7ca701705e354e1cc",
+      "target_file": "BIN/TITLE2.OVL",
+      "target_file_offset": "0x1C0C",
+      "target_file_sha256": "e26d0786c2f67950faf0de9055738e155776e2f03697b958023974ac230d0efe",
+      "source_path": "src/recovered/title2_function_01c0c.c",
+      "linker_symbols": {
+        "D_80150E48": "0x80150E48",
+        "D_8015E724": "0x8015E724",
+        "D_8015E728": "0x8015E728",
+        "D_8015E730": "0x8015E730",
+        "TextAddString": "0x800A9768",
+        "TextAddWindow": "0x800A8700",
+        "TextRemoveWindowNow": "0x800A8984",
+        "TextSetWindowColor": "0x800A8B48",
+        "TextSetWindowJustification": "0x800A8A40",
+        "mData": "0x8015E5F0",
+        "mTitleMode": "0x8015CCCC"
+      },
+      "sf2_name": "title_01718",
+      "sf2_source": "src/recovered/overlay_claude_co2.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported from the credited SF3 TITLE TitleFunction_00D10 (src/recovered/title_function_00d10.c, itself from SF2 src/recovered/overlay_claude_co2.c title_01718) by difflib shape similarity and aligned symbol relink. The TITLE2 copy adds title mode 15 (a window at (-178,-103,68,50) with the first prompt, then the shared right-justified second window at (100,77,84,20)); with the extra case gcc emits a 12-entry jump table, checked at its retail .rdata address 0x80150E88. The rectangle table is the TITLE2 copy at 0x80150E48. The complete SF3 retail body compiles exactly.",
+      "name_source": "Offset placeholder (TITLE2 +0x1C0C); TITLE2 copy of TITLE TitleFunction_00D10 (SF2 title_01718, unnamed in the SF2 SYPHON.MAP build).",
+      "compiler": "gcc-2.7.2-psx",
+      "rdata_address": "0x80150E88",
+      "rdata_sha256": "09245b244168d10e8bd6443d5f865ccfbfceaafd179046e14d161da9286223c5"
     }
   ]
 }
