@@ -52025,6 +52025,37 @@
       "source_project": "sf2",
       "source_provenance": "Hand-ported from SF2 src/recovered/sf2_sweep_round6.c (sf_func_8002B4C4, 468 B, SF2 637040a) and extended against SF3 retail (TITLE/TITLE2 overlay selector; per-arm clamp and end-register calls). The complete SF3 retail body compiles exactly with SF3 call and data addresses. Name from the SF2 prototype SYPHON.MAP (disc4): SysLoadOverlay at 0x8002B15C, directly after SysLoadFromLoadHog in both images. sf_sys_alt_flag_80121B78, sf_sys_alt_title_org_80150950 and sf_sys_title_overlay_end_80159188 are authored guess names.",
       "target_sha256": "9b8f1693e632a0a361338b8f4fff0fe2abbe140cdde1050198a91aa7c2c3ef93"
+    },
+    {
+      "address": "0x80038BD4",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "LevelGetPathInfo": "0x8002DF1C",
+        "_gp": "0x80121938"
+      },
+      "name": "iGameCameraScriptedCamGetPathFromGobj",
+      "sf2_prototype_address": "0x800378BC",
+      "size": 372,
+      "source_path": "src/recovered/game_camera_scripted_cam_get_path_from_gobj.c",
+      "source_project": "sf3_reconstruction",
+      "source_provenance": "Own SF3 C reconstruction (main-a draft, 6 words off; closed with one documented local register hint for the linked-walk index). Name from the SF2 prototype SYPHON.MAP (disc4): iGameCameraScriptedCamGetPathFromGobj at 0x800378BC, 372 B, opcode-shape ratio 1.000 (next 0.451). Whole function rebuilds byte-exact against SF3 retail.",
+      "target_sha256": "de04cb6d2dfca072b74f97f3841fda180c52935549fee467aca7141978679eb9"
+    },
+    {
+      "address": "0x800529A0",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "GTEMath_VectorNormal": "0x80010B14",
+        "_gp": "0x80121938",
+        "ratan2": "0x800F2FC0"
+      },
+      "name": "iJoystickModifyVirtualStickTurn",
+      "sf2_prototype_address": "0x8004F12C",
+      "size": 284,
+      "source_path": "src/recovered/joystick_modify_virtual_stick_turn.c",
+      "source_project": "sf3_reconstruction",
+      "source_provenance": "Own SF3 C reconstruction (main-a draft, s1/s2 swap; closed with one documented local register hint for the stick vector). Name from the SF2 prototype SYPHON.MAP (disc4): iJoystickModifyVirtualStickTurn at 0x8004F12C, 284 B, opcode-shape ratio 1.000 (next 0.517). Whole function rebuilds byte-exact against SF3 retail.",
+      "target_sha256": "297c9eeb44d250c9527e8470c77ce660f394b51b80c1205a0340da468940fe50"
     }
   ]
 }
