@@ -90,6 +90,16 @@ def groups():
         row = candidates[0]
         by_key[(name, credit["file"], row["source_path"])].append((offset, credit["size"], row))
     for (name, image, source), items in by_key.items():
+        # Uncredited rows that share the source (for example an 8-byte stub) are part
+        # of the same linked .text, so they count toward its extent.
+        have = {offset for offset, _, _ in items}
+        for row in manifests[name]:
+            if (row["source_path"] == source and "target_file_offset" in row
+                    and row.get("target_file", image) == image):
+                offset = int(str(row["target_file_offset"]), 16)
+                if offset not in have:
+                    items.append((offset, row["size"], row))
+                    have.add(offset)
         yield name, image, items, source
 
 
