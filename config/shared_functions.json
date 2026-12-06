@@ -53757,6 +53757,50 @@
       },
       "source_provenance": "own C in the SF1 counterpart form (sub_8001AF64, claude/sf1-match-main d8fe596), claude match-main round 10",
       "target_sha256": "5fe9034c87edb9954487d8767c81316f2843c574f7a3e6a10ee2648dab8bfd54"
+    },
+    {
+      "name": "CobjHandleHotBox",
+      "source_path": "src/recovered/cobj_handle_hot_box.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8009A0D0",
+      "size": 988,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "ApplyMatrixLV": "0x800F3C60",
+        "SysPostMessage": "0x8002B608",
+        "_gp": "0x80121938"
+      },
+      "source_provenance": "fresh C by claude match-main round 10 (SF1 CobjHandleHotBox counterpart form, claude/sf1-match-main d8fe596)",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "7a8d27eee017d385bfe0f184811cb05915ca9c20421456cf48b7ec11a601cdc1"
+    },
+    {
+      "name": "SysPlaySong",
+      "source_path": "src/recovered/sys_play_song.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8008FA58",
+      "size": 640,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "D_801389B0": "0x801389B0",
+        "_gp": "0x80121938",
+        "gSystemTick": "0x801223B8",
+        "iSndCalcVolPan": "0x8008F60C",
+        "mLoopSongUpdateCounter": "0x80121EE4",
+        "mLoopSongUpdateList": "0x801388D0",
+        "mSndBankList": "0x80138878",
+        "snd_IsSoundALooper": "0x800FC9F0",
+        "snd_PlaySoundVolPan": "0x800FC2D8"
+      },
+      "source_provenance": "fresh C by claude match-main round 10",
+      "target_sha256": "c7f1b1548819bb203eafe5420e21c56d725a8a01b0ccce86dd7d27088a23e68a"
     }
   ]
 }
