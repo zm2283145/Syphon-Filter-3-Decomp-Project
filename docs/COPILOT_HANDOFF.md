@@ -585,6 +585,45 @@ INIT `ClearHeapBelow` uses one: `0x00011DB0` is exactly the size of `BIN/INIT.OV
 US ByteMatch is now 640,872 / 1,150,196 code bytes (55.72%).
 Regional MAIN: `SCES_036.97` 1,699 functions / 389,192 bytes, the other versions 1,661-1,662; regional overlays `SCES_036.97` 416 / 80,412, others 412 / 78,420.
 
+## Claude round 5 (match-main `5627b44`..`2a4f21f`, match-ovl `976d226`..`c4c054d`)
+
+22 new exact placements, 15,812 bytes: 13 MAIN C routines (11,632 bytes; `snd_ProcessMIDITick` and
+`snd_AMEFunction` are 989snd driver routines, decompiled as game code) and 9 TITLE/TITLE2 overlay C placements
+(4,180 bytes). Every body passed the PsyQ 4.4 containment check (none). The batch was screened for forcing: no new
+`volatile`, no empty `__asm__` barriers, no compiler extra flags.
+
+**Renames (no bytes):**
+* TITLE `TitleFunction_01D94` -> `iSaveComplete`. The wrong `iSaveComplete` label on TITLE `0x801526B4` /
+  TITLE2 `0x80153654` in `title_card_write_file.c` and the peer rows is now `iTitleOpenWindowB`.
+* INIT `InitFunction_05894` -> `LevelSpecificInit` (shape-identical SF2 twin).
+
+| SF3 site | Name | Bytes | Kind / pad |
+|---|---|---:|---|
+| MAIN `0x800FDE9C` | `snd_AMEFunction` | 2,472 | C; pad 8 |
+| MAIN `0x80100B2C` | `snd_ProcessMIDITick` | 1,816 | C; pad 8 |
+| MAIN `0x80059730` | `iInterfaceThreatMaxFlash` | 960 | C |
+| MAIN `0x80017200` | `EGSDisplayRegisterDamage` | 908 | C; pad 4 |
+| MAIN `0x80049CB0` | `iSniperClearMode` | 820 | C; pad 12 |
+| MAIN `0x8006DB90` | `iMovementGobjTurn` | 804 | C; pad 12 |
+| MAIN `0x80059AF0` | `iInterfaceThreatBlink` | 776 | C; pad 8 |
+| MAIN `0x8007DC4C` | `sf_func_8007DC4C` | 692 | C; pad 12 |
+| MAIN `0x80074C74` | `particleGlassTexture` | 680 | C; pad 8 |
+| MAIN `0x80018728` | `sf_func_80018728` | 580 | C; pad 12 |
+| MAIN `0x800489D8` | `ObjectSetSectorLighting` | 428 | C; pad 4 |
+| MAIN `0x80012B88` | `EGSDisplayBuildPoly4FT` | 372 | C; pad 12 |
+| MAIN `0x80024494` | `EGSMathINT_SolveLinear2VectorEquationForParameters` | 324 | C; pad 12 |
+| TITLE `+0x2954` | `TitleFunction_02954` | 436 | C; pad 12 |
+| TITLE `+0x2B08` | `iCardCheckError` | 656 | C |
+| TITLE `+0x59D8` | `TitleFunction_059D8` | 396 | C; pad 4 |
+| TITLE2 `+0x3AAC` | `iCardCheckError` | 656 | C |
+| TITLE2 `+0x3D3C` | `Title2Function_03D3C` | 404 | C; pad 12 |
+| TITLE2 `+0x4730` | `Title2Function_04730` | 512 | C |
+| TITLE2 `+0x59F4` | `Title2Function_059F4` | 164 | C |
+| TITLE2 `+0x5A98` | `Title2Function_05A98` | 492 | C |
+| TITLE2 `+0x6704` | `Title2Function_06704` | 464 | C |
+US ByteMatch is now 656,684 / 1,150,196 code bytes (57.09%).
+Regional MAIN: `SCES_036.97` 1,711 functions / 398,352 bytes, the other versions 1,671-1,672; regional overlays `SCES_036.97` 421 / 82,384, others 417 / 80,392.
+
 ## Edge-caller pointer width
 
 The [existing caller](../src/recovered/i_friendly_gobj_handle_edges.c) now strips
