@@ -53134,6 +53134,62 @@
         "bytes": 4
       },
       "target_sha256": "172bac5fcf79bdc918e4d14cf0a938e1875d5fe8d20c5b9fc05abd0d8524b72f"
+    },
+    {
+      "name": "sf_func_800FD278",
+      "source_path": "src/recovered/snd_pan_sweep_start_800fd278.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800FD278",
+      "size": 1020,
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "snd_FindMatchingEvent": "0x80107D7C",
+        "snd_GetFreeEvent": "0x80107CCC",
+        "snd_IsSoundPlaying": "0x800FC8D0",
+        "snd_PanSweepEventProc": "0x800FD674",
+        "snd_RemoveEvent": "0x80107C5C",
+        "snd_SetSoundVolPan": "0x800FCC48",
+        "snd_StartEvent": "0x80107D18",
+        "snd_UnlockEventProcessing": "0x80107E68"
+      },
+      "source_provenance": "Own C written from the SF3 retail code (989snd sound driver routine, studio code, gcc-2.8.1-psx; classed as game code by the user). No SYPHON.MAP name: the SF2 prototype lacks the routine; SF2 retail holds the same unmatched 1020-byte routine at 0x800FAF08 between snd_GetTickRate and snd_PanSweepEventProc. Name is the SF3 address placeholder; behaviour (pan sweep start/retarget) and field names are authored guesses. Whole function rebuilds byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "fa69c01e9ddf84634ba3e5bfeed574c726802fef4e568fa808df70dd078e8292"
+    },
+    {
+      "name": "ParticleInitEffectTexture",
+      "source_path": "src/recovered/particle_init_effect_texture.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80072360",
+      "size": 800,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "D_801224B4": "0x801224B4",
+        "EGSMathFIX_VectorClipToLength": "0x800237B4",
+        "ParticleStart": "0x8006FB44",
+        "_gp": "0x80121938",
+        "emitterPos1": "0x801332A0",
+        "particleEffectTexture": "0x80117A00",
+        "particleInitFlag": "0x80122528",
+        "particleInitVel": "0x80133240",
+        "particleWind": "0x80136920",
+        "rand": "0x800F6F60",
+        "sf_func_80076778": "0x80076778"
+      },
+      "source_provenance": "Port of SF2 ParticleInitEffectTexture (SF2 project branch claude/sf2-match-main 10ddc48, src/recovered/sf2_claude_main_r17.c, SF2 0x8006FF6C, 800 bytes, all opcodes equal); SF3 layout shift only: particle next pointer at +0x1C (SF2 +0xC). SF3 symbol names particleEffectTexture (SF2 D_80114C98), D_801224B4, sf_func_80076778. Name from the SF2 prototype SYPHON.MAP. Whole function rebuilds byte-exact against SF3 retail.",
+      "target_sha256": "b1c1dda93c9c12b1667148a43ff030b966ca1ccd64c3850b8ab6952cc57e16f9"
     }
   ]
 }
