@@ -164,6 +164,24 @@ def validate_absolute_symbols(absolute_symbols, symbols, function_names, assembl
     return "".join(assignments)
 
 
+def validate_absolute_evidence(item):
+    """Link-time constants are narrow and evidenced: each absolute symbol of a row must be a
+    non-zero, word-aligned value below 0x00200000 (a size or limit, never RAM or code) and carry
+    a recorded identity argument in absolute_symbols_evidence (for example the retail lui/addiu
+    %hi/%lo split, which a C literal never produces, plus what the value measures)."""
+    absolute = item.get("absolute_symbols") or {}
+    evidence = item.get("absolute_symbols_evidence") or {}
+    if set(evidence) - set(absolute):
+        raise ValueError(f"Evidence for an undeclared absolute symbol: {item['name']}")
+    for symbol, value in absolute.items():
+        number = int(value, 16) if isinstance(value, str) and re.fullmatch(r"0x[0-9a-fA-F]{8}", value) else -1
+        if not 0 < number < 0x00200000 or number % 4:
+            raise ValueError(f"Absolute symbol outside the link-constant range: {item['name']} {symbol}")
+        text = evidence.get(symbol)
+        if not isinstance(text, str) or len(text.strip()) < 40:
+            raise ValueError(f"Absolute symbol without identity evidence: {item['name']} {symbol}")
+
+
 def linker_script(address, function_names, symbols, assembly="", rdata_address=None,
                   absolute_symbols=None):
     if (type(address) is not int or not 0x80010000 <= address < 0x80200000
@@ -255,6 +273,8 @@ def compile_worker(manifest):
         assembler_flags = items[0].get("assembler_flags", [])
         linker_symbols = items[0].get("linker_symbols", {})
         absolute = items[0].get("absolute_symbols", {})
+        for item in items:
+            validate_absolute_evidence(item)
         rdata = rdata_address(items[0])
         if any(rdata_address(item) is not None for item in items[1:]):
             raise ValueError(f"rdata_address only on the first function of {source_path}")
