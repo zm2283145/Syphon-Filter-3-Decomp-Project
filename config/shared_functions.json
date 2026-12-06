@@ -51674,6 +51674,128 @@
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_sweep_round6.c (sf_func_8006BA44, SF2 637040a) by normalized-shape twin search; the complete SF3 retail body compiles exactly with SF3 call and data addresses. Name from the SF2 prototype SYPHON.MAP (disc4 PSRM0135.10): iMovementWorldRelative at 0x80068AE4, the unique best opcode-shape twin of the SF3 body (ratio 0.962).",
       "target_sha256": "a67228fd52bab8f14ca32e7e2749536590e7debf57b28740f25bc7a4d3bb2d01"
+    },
+    {
+      "address": "0x80074394",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "D_8010D550": "0x8010D550",
+        "D_80136974": "0x80136974",
+        "D_80136998": "0x80136998",
+        "EGSDisplayPointSourceOn": "0x800179E0",
+        "EGSDisplayPointSourceParams": "0x800179D4",
+        "EGSFrameSetPosition": "0x800258D4",
+        "ParticleFindFloor": "0x8007432C",
+        "ParticleInitDirection": "0x8006FAA0",
+        "ParticleInitEmitterMask": "0x8006F6F4",
+        "ParticleInitEmitterPoint": "0x8006F6BC",
+        "ParticleInitLifeColorFade": "0x8006F9B4",
+        "ParticleStart": "0x8006FB44",
+        "_gp": "0x80121938",
+        "gSysInfo": "0x8012E2C4",
+        "gTaserGobjID": "0x8012246C",
+        "mPointSrcLights": "0x80136970",
+        "particleInitFlag": "0x80122528",
+        "rand": "0x800F6F60"
+      },
+      "name": "ParticleSparkShower",
+      "sf2_prototype_address": "0x80071F0C",
+      "size": 476,
+      "source_path": "src/recovered/particle_spark_shower.c",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_sweep_round10.c (ParticleSparkShower, SF2 637040a) by normalized-shape twin search; the complete SF3 retail body compiles exactly with SF3 call and data addresses. SF3 raises the burst origin on level 4 only (SF2: levels 15-17); the point-source light record is relinked to 0x80136974. SF2-address labels renamed to their SF3 owners/addresses. Name from the SF2 prototype SYPHON.MAP (disc4 PSRM0135.10): ParticleSparkShower at 0x8006EE74, the unique best opcode-shape twin of the SF3 body (ratio 0.952).",
+      "target_sha256": "8e560ce79f49a7b7cd57785c2a1a8d53d30bfb49ad8a8c3aa92e5b3ff1d97ea2"
+    },
+    {
+      "address": "0x8008355C",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "D_801225E8": "0x801225E8",
+        "EGSDisplayHMDInActiveSector": "0x80019700",
+        "NPCDeactivateImmediate": "0x80089B30",
+        "NPCIsSpecial": "0x80079C90",
+        "NPCPopAddID": "0x801225E4",
+        "NPCPopRemoveID": "0x801225A8",
+        "_gp": "0x80121938",
+        "deactivatedIDTick": "0x8012259C",
+        "gExeTick": "0x80122354",
+        "gGobjArray": "0x80121C00",
+        "gPlayerCameraF8": "0x8012D894",
+        "gPlayerInfo": "0x8012D79C",
+        "generatedID": "0x801225F8",
+        "npcGetActive": "0x8007A2AC"
+      },
+      "name": "NPCTryToDeactivate",
+      "sf2_prototype_address": "0x80080F6C",
+      "size": 796,
+      "source_path": "src/recovered/npc_try_to_deactivate.c",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_sweep_round11.c (NPCTryToDeactivate, SF2 637040a) by normalized-shape twin search; the complete SF3 retail body compiles exactly with SF3 call and data addresses. SF3 tests the path-node field as negative / non-negative (SF2: == -1 / != -1). SF2-address labels renamed to their SF3 owners/addresses. Name from the SF2 prototype SYPHON.MAP (disc4 PSRM0135.10): NPCTryToDeactivate at 0x8007D2DC, the unique best opcode-shape twin of the SF3 body (ratio 0.978).",
+      "target_sha256": "9863813996877d070810facc844b9b69ea4b850e0131b4b29951f081b0ee0484"
+    },
+    {
+      "address": "0x8003C590",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "CollisionAnimFaceGetTextureClass": "0x80092340",
+        "CollisionGobjGetFaceBelow": "0x80092104",
+        "D_80122400": "0x80122400",
+        "D_80122578": "0x80122578",
+        "EGSDeviceControllerVibrate": "0x80022BCC",
+        "EGSDisplayRegisterFootprint": "0x8001758C",
+        "SpriteFootFxTextureGet": "0x80058288",
+        "SysPlaySong": "0x8008FA58",
+        "SysPostMessage": "0x8002B608",
+        "_gp": "0x80121938",
+        "gGobjArray": "0x80121C00",
+        "gLevData2": "0x80122414",
+        "gPlayerInfo": "0x8012D79C",
+        "gSysInfo": "0x8012E2C4",
+        "sf_gPlayer2Info": "0x8012DD30"
+      },
+      "name": "PlayerLandCASAnimCB",
+      "sf2_prototype_address": "0x8003B5FC",
+      "size": 560,
+      "source_path": "src/recovered/player_land_cas_anim_cb.c",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_sweep_round5.c (sf_func_8003B5FC, SF2 637040a) by normalized-shape twin search; the complete SF3 retail body compiles exactly with SF3 call and data addresses. SF3 drops SF2's level-8 deep-footprint test (texture classes 3/0x13); the footprint flag stays 0. SF2-address labels renamed to their SF3 owners/addresses. Name from the SF2 prototype SYPHON.MAP (disc4 PSRM0135.10): PlayerLandCASAnimCB at 0x8003B02C, the unique best opcode-shape twin of the SF3 body (ratio 0.765); it is directly followed by PlayerFootCB in both images.",
+      "target_sha256": "6f74b2cc78b1b08f9fb6a6da152142e4cf6d3384bc91634f0184756cf2355508"
+    },
+    {
+      "address": "0x8003C7C0",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "CollisionAnimFaceGetTextureClass": "0x80092340",
+        "CollisionGobjGetFaceBelow": "0x80092104",
+        "D_80122400": "0x80122400",
+        "D_80122578": "0x80122578",
+        "D_8012E32C": "0x8012E32C",
+        "EGSDisplayRegisterFootprint": "0x8001758C",
+        "SpriteFootFxTextureGet": "0x80058288",
+        "SysPlaySong": "0x8008FA58",
+        "SysPostMessage": "0x8002B608",
+        "SysSoundGetSongVolPan": "0x8008FF58",
+        "SysSoundPlaySongVolPan": "0x8008FF84",
+        "_gp": "0x80121938",
+        "gGobjArray": "0x80121C00",
+        "gLevData2": "0x80122414",
+        "gPlayerInfo": "0x8012D79C",
+        "gSysInfo": "0x8012E2C4",
+        "sf_gPlayer2Info": "0x8012DD30"
+      },
+      "name": "PlayerFootCB",
+      "sf2_prototype_address": "0x8003B85C",
+      "size": 892,
+      "source_path": "src/recovered/player_foot_cb.c",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_sweep_round6.c (sf_func_8003B85C, SF2 637040a) by normalized-shape twin search; the complete SF3 retail body compiles exactly with SF3 call and data addresses. SF3 has no AirbasexLeafActive branch, plays footstep songs 0x16/0x17 (SF2 0x2B/0x2A) when save bit 0x24 is set, and drops SF2's level-8 deep-footprint test. SF2-address labels renamed to their SF3 owners/addresses. Name from the SF2 prototype SYPHON.MAP (disc4 PSRM0135.10): PlayerFootCB at 0x8003B270, the unique best opcode-shape twin of the SF3 body (ratio 0.850); it directly follows PlayerLandCASAnimCB in both images.",
+      "target_sha256": "d282afc903bc2442816c981ef1dc8c673e53d8c389bb78769cefac6af3ec7e09"
     }
   ]
 }
