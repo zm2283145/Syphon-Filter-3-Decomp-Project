@@ -808,15 +808,16 @@
         "initObjectCount_801219E0": "0x801219E0",
         "initObjectArray_80122204": "0x80122204",
         "initObjectArray2_80122220": "0x80122220",
-        "initObjectIndex_801219E2": "0x801219E2"
+        "initObjectIndex_801219E2": "0x801219E2",
+        "EGSDisplayRegisterHMD": "0x80016660",
+        "masterAnimTMDs": "0x80122204",
+        "masterAnims": "0x80122220",
+        "maxMasterAnims": "0x801219E0"
       },
       "sf2_name": "InitMasters",
       "sf2_source": "src/recovered/overlay_init_round69.c",
       "sf2_manifest": "overlay_functions.json",
-      "compiler": "gcc-2.7.2-cdk",
-      "unowned_alignment_pad": {
-        "bytes": 12
-      }
+      "compiler": "gcc-2.7.2-psx"
     },
     {
       "name": "iSetupTextPointers",
@@ -8016,6 +8017,317 @@
       "unowned_alignment_pad": {
         "bytes": 8
       }
+    },
+    {
+      "name": "FindMasterAnim",
+      "scope": "init_overlay",
+      "address": "0x8016C8E4",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 396,
+      "target_sha256": "bbcbe67a8e5148167cd8dffb12a2f39a1e3b7d7a1973a266fa89eda3ac65309d",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0xDF6C",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_init_masters.c",
+      "linker_symbols": {
+        "EGSMemMalloc": "0x80026274",
+        "initObjectCount_801219E0": "0x801219E0",
+        "initObjectArray_80122204": "0x80122204",
+        "initObjectArray2_80122220": "0x80122220",
+        "initObjectIndex_801219E2": "0x801219E2",
+        "EGSDisplayRegisterHMD": "0x80016660",
+        "masterAnimTMDs": "0x80122204",
+        "masterAnims": "0x80122220",
+        "maxMasterAnims": "0x801219E0"
+      },
+      "sf2_name": "FindMasterAnim",
+      "sf2_source": "src/recovered/overlay_claude_co10.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported from SF2 src/recovered/overlay_claude_co10.c (FindMasterAnim, SF2 INIT +0xDCF0, 396 bytes; claude/sf2-match-ovl 1011c9e (co10)) by difflib shape similarity against every matched SF1/SF2 body (xsim3, shape ratio 1.0) and aligned symbol relink, compiled with gcc-2.7.2-psx against the SF3 include tree. Identical shape; only relinked addresses differ. Grouped after InitMasters (same allocation order as retail); the pair compiles whole-allocation exact with gcc-2.7.2-psx. The complete SF3 retail body compiles exactly.",
+      "name_source": "SF2 twin FindMasterAnim (claude/sf2-match-ovl; named there by January 2000 SYPHON.MAP init.text order); identical instruction shape and size in SF3 INIT. SF3 code already links FindMasterAnim at 0x8016C8E4 (overlay_ovlb.json linker_symbols).",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "ParticleInit",
+      "scope": "init_overlay",
+      "address": "0x8016AAB4",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 756,
+      "target_sha256": "d13b54dea430712ddc9c85eefc4ef168496940ec7885c6f128ebf4ee84b110c4",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0xC13C",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_particle_init.c",
+      "linker_symbols": {
+        "D_80122510": "0x80122510",
+        "D_80122520": "0x80122520",
+        "D_80122524": "0x80122524",
+        "D_80122530": "0x80122530",
+        "D_80122534": "0x80122534",
+        "D_80122550": "0x80122550",
+        "D_80122554": "0x80122554",
+        "D_80122578": "0x80122578",
+        "D_8012257C": "0x8012257C",
+        "D_8012258C": "0x8012258C",
+        "D_801332E0": "0x801332E0",
+        "D_80136924": "0x80136924",
+        "D_80136928": "0x80136928",
+        "D_80136974": "0x80136974",
+        "EGSDisplayPointSourceFrame": "0x800179CC",
+        "EGSDisplayPointSourceInit": "0x800179B8",
+        "EGSDisplayPointSourceParams": "0x800179D4",
+        "EGSFrameCreate": "0x800247A4",
+        "EGSMemMalloc": "0x80026274",
+        "ParticleUpdateGlass": "0x800784A4",
+        "SysPostMessage": "0x8002B608",
+        "camera2Particle": "0x80122544",
+        "cosTable": "0x80136930",
+        "externalWindFlag": "0x80122538",
+        "fireLightGroup": "0x80122568",
+        "gMultiPlayerFlag": "0x80122374",
+        "groupUpdateList": "0x80122540",
+        "groupUpdateListIndex": "0x80122584",
+        "numActiveGroups": "0x8012253C",
+        "numActiveParticles": "0x80122558",
+        "numGroups": "0x80122570",
+        "particleGroupPool": "0x8012255C",
+        "particleHotboxFlag": "0x80122580",
+        "particleTaserState": "0x80122514",
+        "particleWind": "0x80136920",
+        "prevFireLightGroup": "0x80122564",
+        "rcos": "0x800F92A4",
+        "sf_particle_find_floor_override_80122518": "0x80122518",
+        "shellGroup": "0x8012252C",
+        "tracerGroup": "0x8012250C"
+      },
+      "sf2_name": "ParticleInit",
+      "sf2_source": "src/recovered/overlay_claude_co10.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported from SF2 src/recovered/overlay_claude_co10.c (ParticleInit, SF2 INIT +0xBF18, 756 bytes; claude/sf2-match-ovl 1011c9e (co10)) by difflib shape similarity against every matched SF1/SF2 body (xsim3, shape ratio 1.0) and aligned symbol relink, compiled with gcc-2.7.2-psx against the SF3 include tree. Identical shape; only relinked addresses differ. The complete SF3 retail body compiles exactly.",
+      "name_source": "SF2 twin ParticleInit (claude/sf2-match-ovl; named there by January 2000 SYPHON.MAP init.text order); identical instruction shape and size in SF3 INIT.",
+      "compiler": "gcc-2.7.2-psx",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
+    },
+    {
+      "name": "EGSAnimCreateHMDCache",
+      "scope": "init_overlay",
+      "address": "0x8016CAA4",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 676,
+      "target_sha256": "7cb9728929153f7a31cf8b68275134ec8cdb9884f07a0c0b9027d4fc256f4c2b",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0xE12C",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_egs_anim_create_hmd_cache.c",
+      "linker_symbols": {
+        "EGSFrameCreateWithNode": "0x80024838",
+        "EGSFrameSetMatrixParent": "0x800254B0",
+        "EGSMemMalloc": "0x80026274",
+        "EGSFrameLinkParent": "0x8016CA70",
+        "gPlayerInfo": "0x8012D79C"
+      },
+      "sf2_name": "EGSAnimCreateHMDCache",
+      "sf2_source": "src/recovered/overlay_claude_co11.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported from SF2 src/recovered/overlay_claude_co11.c (EGSAnimCreateHMDCache, SF2 INIT +0xDEB0, 676 bytes; claude/sf2-match-ovl edb8dc8 (co11)) by difflib shape similarity against every matched SF1/SF2 body (xsim3, shape ratio 1.0) and aligned symbol relink, compiled with gcc-2.7.2-psx against the SF3 include tree. Identical shape; only relinked addresses differ. SfSpMatrix (SF2 include/sf/recovered.h, not in the SF3 include tree) is declared at file scope with the SF2 layout. The complete SF3 retail body compiles exactly.",
+      "name_source": "SF2 twin EGSAnimCreateHMDCache (claude/sf2-match-ovl; named there by January 2000 SYPHON.MAP init.text order); identical instruction shape and size in SF3 INIT.",
+      "compiler": "gcc-2.7.2-psx",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
+    },
+    {
+      "name": "LIGHTObjInit",
+      "scope": "init_overlay",
+      "address": "0x80166658",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 500,
+      "target_sha256": "8c8a90aa0535d49b596449366f47c7490bd73f27af22f211aa26bd3ab4bb0220",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x7CE0",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_light_obj_init.c",
+      "linker_symbols": {
+        "D_8012FB0C": "0x8012FB0C",
+        "InitFunction_07D24": "0x801665E4",
+        "ObjectMakeMaximumBox": "0x80164568",
+        "ObjectMakeMinimumBox": "0x801644AC",
+        "PathSetupEX": "0x80169448",
+        "TargetInitGobj": "0x8004E24C",
+        "func_80161B70": "0x80161B70"
+      },
+      "sf2_name": "LIGHTObjInit",
+      "sf2_source": "src/recovered/overlay_claude_co11.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported from SF2 src/recovered/overlay_claude_co11.c (LIGHTObjInit, SF2 INIT +0x7D98, 500 bytes; claude/sf2-match-ovl edb8dc8 (co11)) by difflib shape similarity against every matched SF1/SF2 body (xsim3, shape ratio 1.0) and aligned symbol relink, compiled with gcc-2.7.2-psx against the SF3 include tree. Identical shape; only relinked addresses differ. The complete SF3 retail body compiles exactly.",
+      "name_source": "SF2 twin LIGHTObjInit (claude/sf2-match-ovl; named there by January 2000 SYPHON.MAP init.text order); identical instruction shape and size in SF3 INIT.",
+      "compiler": "gcc-2.7.2-psx",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
+    },
+    {
+      "name": "iObjectAssociatedFireObjectModelCheck",
+      "scope": "init_overlay",
+      "address": "0x80164DFC",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 352,
+      "target_sha256": "a582256b8390ee01a8cc34f18548facc1f7027b4ba6c23e335e2ef8895e97743",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x6484",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_i_object_associated_fire_object_model_check.c",
+      "linker_symbols": {
+        "D_8016EDC8": "0x8016EDC8",
+        "EGSListAdd": "0x80026460"
+      },
+      "sf2_name": "iObjectAssociatedFireObjectModelCheck",
+      "sf2_source": "src/recovered/overlay_claude_co10.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported from SF2 src/recovered/overlay_claude_co10.c (iObjectAssociatedFireObjectModelCheck, SF2 INIT +0x6448, 352 bytes; claude/sf2-match-ovl 1011c9e (co10)) by difflib shape similarity against every matched SF1/SF2 body (xsim3, shape ratio 1.0) and aligned symbol relink, compiled with gcc-2.7.2-psx against the SF3 include tree. Identical shape; only relinked addresses differ. The complete SF3 retail body compiles exactly.",
+      "name_source": "SF2 twin iObjectAssociatedFireObjectModelCheck (claude/sf2-match-ovl; named there by January 2000 SYPHON.MAP init.text order); identical instruction shape and size in SF3 INIT.",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "SOUNDObjInit",
+      "scope": "init_overlay",
+      "address": "0x80167890",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 336,
+      "target_sha256": "0d1e4313e5b33adb1d1600c017ddaec2134bce4ebfa1e690c1db7ae900074b50",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x8F18",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_sound_obj_init.c",
+      "linker_symbols": {
+        "D_801706F0": "0x801706F0",
+        "SysPostMessage": "0x8002B608",
+        "gameObjectsInfo": "0x80121BFC"
+      },
+      "sf2_name": "SOUNDObjInit",
+      "sf2_source": "src/recovered/overlay_claude_co10.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported from SF2 src/recovered/overlay_claude_co10.c (SOUNDObjInit, SF2 INIT +0x8FD8, 336 bytes; claude/sf2-match-ovl 1011c9e (co10)) by difflib shape similarity against every matched SF1/SF2 body (xsim3, shape ratio 1.0) and aligned symbol relink, compiled with gcc-2.7.2-psx against the SF3 include tree. One adaptation pinned by the retail immediate: the default sound id for type-20 objects is 0x23 in SF3 (SF2 0x29). The complete SF3 retail body compiles exactly.",
+      "name_source": "SF2 twin SOUNDObjInit (claude/sf2-match-ovl; named there by January 2000 SYPHON.MAP init.text order); identical instruction shape and size in SF3 INIT.",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "iFinishAssociatedFireInit",
+      "scope": "init_overlay",
+      "address": "0x80164CF4",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 264,
+      "target_sha256": "d94a4300b8f74f741c10239fa4b6c13899a25c78d4b154ca8d8c101268944a42",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x637C",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_i_finish_associated_fire_init.c",
+      "linker_symbols": {
+        "iAssociateFireWithObject": "0x80164B94",
+        "gGobjArray": "0x80121C00",
+        "gameObjectsInfo": "0x80121BFC"
+      },
+      "sf2_name": "iFinishAssociatedFireInit",
+      "sf2_source": "src/recovered/overlay_claude_co10.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported from SF2 src/recovered/overlay_claude_co10.c (iFinishAssociatedFireInit, SF2 INIT +0x6340, 264 bytes; claude/sf2-match-ovl 1011c9e (co10)) by difflib shape similarity against every matched SF1/SF2 body (xsim3, shape ratio 1.0) and aligned symbol relink, compiled with gcc-2.7.2-psx against the SF3 include tree. Identical shape; only relinked addresses differ. The complete SF3 retail body compiles exactly.",
+      "name_source": "SF2 twin iFinishAssociatedFireInit (claude/sf2-match-ovl; named there by January 2000 SYPHON.MAP init.text order); identical instruction shape and size in SF3 INIT.",
+      "compiler": "gcc-2.7.2-psx",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
+    },
+    {
+      "name": "WeaponInit",
+      "scope": "init_overlay",
+      "address": "0x801690CC",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 452,
+      "target_sha256": "d9b0256961ef8f5a8b792e641416e59570fa19c5d8dd9b2a97527a83d9660eef",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0xA754",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_weapon_init.c",
+      "linker_symbols": {
+        "D_80122474": "0x80122474",
+        "D_80132B70": "0x80132B70",
+        "D_8015EC18": "0x8015EC18",
+        "D_8015EC54": "0x8015EC54",
+        "EGSAnimCreateMasterAnim": "0x8016D090",
+        "EGSAnimSimpleCreate": "0x8016CF84",
+        "EGSHogGetBlockByName": "0x800277AC",
+        "LevelGetModel": "0x8002E028",
+        "gTaserGobjID": "0x8012246C",
+        "mVestMasterAnim": "0x80122470",
+        "mWeaponAnimPool": "0x80132A80",
+        "mWeaponUsed": "0x80132AF8",
+        "sf_level_permanent_hog_word": "0x8012235C",
+        "strcpy": "0x800FB028"
+      },
+      "sf2_name": "WeaponInit",
+      "sf2_source": "src/recovered/overlay_claude_co10.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported from SF2 src/recovered/overlay_claude_co10.c (WeaponInit, SF2 INIT +0xA5CC, 452 bytes; claude/sf2-match-ovl 1011c9e (co10)) by difflib shape similarity against every matched SF1/SF2 body (xsim3, shape ratio 1.0) and aligned symbol relink, compiled with gcc-2.7.2-psx against the SF3 include tree. One adaptation pinned by the retail immediate (loop end pointer): the weapon model table has 40 entries in SF3 (SF2 34), the documented SF3 weapon-table growth. The complete SF3 retail body compiles exactly.",
+      "name_source": "SF2 twin WeaponInit (claude/sf2-match-ovl; named there by January 2000 SYPHON.MAP init.text order); identical instruction shape and size in SF3 INIT.",
+      "compiler": "gcc-2.7.2-psx",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
+    },
+    {
+      "name": "InitFunction_0F034",
+      "scope": "init_overlay",
+      "address": "0x8016D9AC",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 212,
+      "target_sha256": "c0c5c60c9efbfb0c168b01adaa58acfd5cd7cb365c94568e27bd30de8f2cd616",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0xF034",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_function_0f034.c",
+      "linker_symbols": {
+        "D_80121D44": "0x80121D44",
+        "D_8015EC60": "0x8015EC60",
+        "CameraInit": "0x8016D88C",
+        "rcos": "0x800F92A4",
+        "rsin": "0x800F9344"
+      },
+      "sf2_name": "InitFunction_0EDC0",
+      "sf2_source": "src/recovered/overlay_claude_co10.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported from SF2 src/recovered/overlay_claude_co10.c (InitFunction_0EDC0, SF2 INIT +0xEDC0, 212 bytes; claude/sf2-match-ovl 1011c9e (co10)) by difflib shape similarity against every matched SF1/SF2 body (xsim3, shape ratio 1.0) and aligned symbol relink, compiled with gcc-2.7.2-psx against the SF3 include tree. Identical shape; only relinked addresses differ. Assembled with --expand-div as in SF2: the retail body carries the divide-by-zero and overflow break sequences after the div. The complete SF3 retail body compiles exactly.",
+      "name_source": "Offset placeholder (INIT +0xF034); SF2 twin InitFunction_0EDC0 (retail-only routine with no SYPHON.MAP name; follows CameraInit in both games).",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
+    },
+    {
+      "name": "InitFunction_08924",
+      "scope": "init_overlay",
+      "address": "0x8016729C",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 160,
+      "target_sha256": "4a0b16ff5a17a646365c19fbf106c1583a0763b7211e10ef0958fc0b30ffdcd4",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x8924",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_function_08924.c",
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "gameObjectsInfo": "0x80121BFC"
+      },
+      "sf2_name": "InitFunction_089DC",
+      "sf2_source": "src/recovered/overlay_claude_co10.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported from SF2 src/recovered/overlay_claude_co10.c (InitFunction_089DC, SF2 INIT +0x89DC, 160 bytes; claude/sf2-match-ovl 1011c9e (co10)) by difflib shape similarity against every matched SF1/SF2 body (xsim3, shape ratio 1.0) and aligned symbol relink, compiled with gcc-2.7.2-psx against the SF3 include tree. Identical shape; only relinked addresses differ. Keeps SF2's one documented register hint (the continue flag in $6). The complete SF3 retail body compiles exactly.",
+      "name_source": "Offset placeholder (INIT +0x8924); SF2 twin InitFunction_089DC (retail-only routine; follows iFinishWeaponCrateInit in both games).",
+      "compiler": "gcc-2.7.2-psx"
     }
   ]
 }
