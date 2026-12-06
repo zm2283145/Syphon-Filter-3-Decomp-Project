@@ -52278,6 +52278,26 @@
       "source_project": "sf3_reconstruction",
       "source_provenance": "Own SF3 C reconstruction from the retail bytes. Name from the SF2 prototype SYPHON.MAP (disc4): EGSDisplaySetAlternateViewpoint at 0x800172A0, opcode-shape ratio 1.000 with the prototype body (unique best). Whole function rebuilds byte-exact against SF3 retail.",
       "target_sha256": "fdd4b6281152aa3c77afa9b30c8cf9a3d868a6155bb0c89140c940ad1748eafa"
+    },
+    {
+      "address": "0x80058608",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "EGSMath_VectorModulus": "0x800231BC",
+        "GTELOSLoop": "0x8009B7A4",
+        "_gp": "0x80121938",
+        "dummyCobjInfo": "0x801325B4",
+        "gPlayerCameraF8": "0x8012D894",
+        "losResultCount": "0x8012268C",
+        "losResultGobjs": "0x80139C44"
+      },
+      "name": "_LOSPoint2Point",
+      "sf2_prototype_address": "0x80054B90",
+      "size": 992,
+      "source_path": "src/recovered/los_point2point.c",
+      "source_project": "sf3_reconstruction",
+      "source_provenance": "Own SF3 C reconstruction following the SF1 decomp's _LOSPoint2Point (src/recovered/counterpart_matches.c, SF1 0x8003A3C8) with SF3's sector choice, halving and reduced window pass. Name from the SF2 prototype SYPHON.MAP (disc4): _LOSPoint2Point at 0x80054B90, unique best opcode-shape twin (ratio 0.942). Whole function rebuilds byte-exact against SF3 retail.",
+      "target_sha256": "dbbd791c18797ae36c9fba24df6a8afaecff4b8f26ec4e2c3123288039247d4d"
     }
   ]
 }
