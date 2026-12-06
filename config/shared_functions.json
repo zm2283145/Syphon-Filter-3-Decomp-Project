@@ -53190,6 +53190,332 @@
       },
       "source_provenance": "Port of SF2 ParticleInitEffectTexture (SF2 project branch claude/sf2-match-main 10ddc48, src/recovered/sf2_claude_main_r17.c, SF2 0x8006FF6C, 800 bytes, all opcodes equal); SF3 layout shift only: particle next pointer at +0x1C (SF2 +0xC). SF3 symbol names particleEffectTexture (SF2 D_80114C98), D_801224B4, sf_func_80076778. Name from the SF2 prototype SYPHON.MAP. Whole function rebuilds byte-exact against SF3 retail.",
       "target_sha256": "b1c1dda93c9c12b1667148a43ff030b966ca1ccd64c3850b8ab6952cc57e16f9"
+    },
+    {
+      "name": "EGSDisplayBuildPoly4FT",
+      "source_path": "src/recovered/egs_display_build_poly4ft.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80012B88",
+      "size": 372,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "GetTPage": "0x800F75D0",
+        "_gp": "0x80121938"
+      },
+      "source_provenance": "Built from the SF1 Claude match-main round-4 form of EGSDisplayBuildPoly4FT (SF1 claude-match-main worktree src/recovered/claude_main_r4.c, 2026-12-06; SF1 retail 0x800C7D8C, opcode shape 0.843) with the SF3 additions (packet header halfwords, semi-transparency bit unless blend mode 4); packet as a typed struct parameter. Name from the SF2 prototype SYPHON.MAP (opcode shape 1.000, same size). Whole function rebuilds byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "6245034176c9751df85b6ffae4eac182a9daa8c65a9f5cf11f3335a39799fad2"
+    },
+    {
+      "name": "ObjectSetSectorLighting",
+      "source_path": "src/recovered/object_set_sector_lighting.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800489D8",
+      "size": 428,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayGetSectorLightArray": "0x80010418",
+        "EGSDisplayKillAnimatedLight": "0x8001035C",
+        "EGSDisplaySectorLight": "0x80010444",
+        "_gp": "0x80121938",
+        "gGobjArray": "0x80121C00",
+        "gLevelGameObjCount": "0x801222B4",
+        "gTerrSector": "0x801223D0",
+        "gTerrSectorCount": "0x801223B0",
+        "gameObjectsInfo": "0x80121BFC"
+      },
+      "source_provenance": "Own SF3 reconstruction in the form of the SF1 Claude match-main round-4 ObjectSetSectorLighting (SF1 claude-match-main worktree src/recovered/claude_main_r4.c, 2026-12-06; SF1 retail 0x8002BDC0, opcode shape 0.778); SF3 walks gGobjArray with the flag 0x12 / +0x27 test, clears bit 1, skips light reference -1 and kills animated light types 52..54. Name from the SF2 prototype SYPHON.MAP (opcode shape 1.000, same size). Whole function rebuilds byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "63c5db41c8190c2fabe056a5ae3ad540c23fc717dd2d00ceb0ab616c0dc31871"
+    },
+    {
+      "name": "particleGlassTexture",
+      "source_path": "src/recovered/particle_glass_texture.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80074C74",
+      "size": 680,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "D_80122502": "0x80122502",
+        "D_80122504": "0x80122504",
+        "D_80122506": "0x80122506",
+        "D_80122508": "0x80122508",
+        "_gp": "0x80121938",
+        "gtCLUT": "0x801224F8",
+        "gtVRamH": "0x80122500",
+        "gtVRamTP": "0x801224F6",
+        "gtVRamW": "0x801224FE",
+        "gtVRamX": "0x801224FA",
+        "gtVRamY": "0x801224FC"
+      },
+      "source_provenance": "Port of the SF1 Claude match-main round-4 particleGlassTexture (SF1 claude-match-main worktree src/recovered/claude_main_r4.c, 2026-12-06; SF1 retail 0x80051E08, 680 bytes, opcode shape 1.000); SF3 adaptation: the ten glass-texture halfwords are packed with stride 2 (gtVRamTP..D_80122508). Name from the SF2 prototype SYPHON.MAP (opcode shape 1.000, same size). Whole function rebuilds byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "2fd9d6a0d0bdf022d5b5b84a5b1ae519930c6d4219b2ef82331c1570d5d04299"
+    },
+    {
+      "name": "EGSDisplayRegisterDamage",
+      "source_path": "src/recovered/egs_display_register_damage.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80017200",
+      "size": 908,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "D_80121A28": "0x80121A28",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "InitDamagePolys": "0x800171D8",
+        "OuterProduct12": "0x800F3DC0",
+        "_gp": "0x80121938",
+        "gDamagePolyPtr": "0x801219D8",
+        "gDamagePolys": "0x80124CA0"
+      },
+      "source_provenance": "Port of the SF1 Claude match-main round-4 EGSDisplayRegisterDamage (SF1 claude-match-main worktree src/recovered/claude_main_r4.c, 2026-12-06; SF1 retail 0x800CCDD0, 908 bytes, opcode shape 1.000); SF3 addresses only (gDamagePolyPtr, gDamagePolys, D_80121A28, InitDamagePolys, OuterProduct12, GTEMath_VectorNormal with the SF3 pointer prototype). Name from the SF2 prototype SYPHON.MAP. Whole function rebuilds byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "05e6ddf591e43c670a2f40a579ebc7a721a4b1222e1cbee4271e3142f0373367"
+    },
+    {
+      "name": "iInterfaceThreatBlink",
+      "source_path": "src/recovered/i_interface_threat_blink.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80059AF0",
+      "size": 776,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gSystemTick"
+      ],
+      "linker_symbols": {
+        "EGSDisplayAddPoly": "0x80012960",
+        "EGSDisplayDeletePoly": "0x800129C8",
+        "_gp": "0x80121938",
+        "gSystemTick": "0x801223B8",
+        "iFadeColor": "0x80058BA0",
+        "iInterpColor": "0x80058C10"
+      },
+      "source_provenance": "Port of SF2 iInterfaceThreatBlink (SF2 project branch claude/sf2-match-main 548ca03, src/recovered/sf2_claude_main_r18.c, SF2 0x8005859C, 776 bytes, all opcodes equal); SF3 layout shifts only: threat records at interface +0x2EC (SF2 +0x2E8), camera blink byte +0x580 (SF2 +0x548). Name from the SF2 prototype SYPHON.MAP. Whole function rebuilds byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "b40bebbb0485b8d4575f27e902ea1a16c1a16bd5d781eb2e8d2eb18c1d64b6e0"
+    },
+    {
+      "name": "iInterfaceThreatMaxFlash",
+      "source_path": "src/recovered/i_interface_threat_max_flash.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80059730",
+      "size": 960,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "EGSDisplayAddPoly": "0x80012960",
+        "_gp": "0x80121938",
+        "ratan2": "0x800F2FC0",
+        "rcos": "0x800F92A4",
+        "rsin": "0x800F9344"
+      },
+      "source_provenance": "Port of SF2 iInterfaceThreatMaxFlash (SF2 project branch claude/sf2-match-main 548ca03, src/recovered/sf2_claude_main_r18.c, SF2 0x800581DC, 960 bytes, all opcodes equal); SF3 layout shifts only: threat records at interface +0x2EC and anchor +0x2E8 (SF2 +0x2E8/+0x2E4). Name from the SF2 prototype SYPHON.MAP. Whole function rebuilds byte-exact against SF3 retail.",
+      "target_sha256": "6e835736783a3a1604c88c0637bf81440ef8521a0287879710ff5207045b7a34"
+    },
+    {
+      "name": "EGSMathINT_SolveLinear2VectorEquationForParameters",
+      "source_path": "src/recovered/egs_math_solve_linear2_vector_params.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80024494",
+      "size": 324,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMathINT_Solve2LinearEquationsIn2Unknowns": "0x80023CAC",
+        "OuterProduct0": "0x800F3E18",
+        "_gp": "0x80121938"
+      },
+      "source_provenance": "Port of SF2 EGSMathINT_SolveLinear2VectorEquationForParameters (SF2 project branch claude/sf2-match-main 88f2c84, src/recovered/sf2_claude_main_r20.c, SF2 0x80023CF0, 324 bytes, all opcodes equal), unchanged apart from SF3 callee addresses. Name from the SF2 prototype SYPHON.MAP. Whole function rebuilds byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "4e3f7df02448bb44a47d393780ee29e8cdfb52cb9cffd331ee075b479bd4e475"
+    },
+    {
+      "name": "snd_ProcessMIDITick",
+      "source_path": "src/recovered/snd_process_midi_tick.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80100B2C",
+      "size": 1816,
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=gMicsPerTick"
+      ],
+      "linker_symbols": {
+        "D_8012219C": "0x8012219C",
+        "ReadVarLen": "0x80101244",
+        "_gp": "0x80121938",
+        "gMIDIPlayList": "0x8012218C",
+        "gMIDITickSuspended": "0x80122194",
+        "gMicsPerTick": "0x80122130",
+        "gPauseMIDIPlayback": "0x80122190",
+        "g_sndproc_AMEFunction": "0x80122198",
+        "snd_FindBankByNum": "0x800FF47C",
+        "snd_MIDINoteOff": "0x80101678",
+        "snd_MIDINoteOn": "0x8010128C",
+        "snd_MIDITo360Pan": "0x800FEE3C",
+        "snd_PitchBend": "0x80101878",
+        "snd_PlayMIDISound": "0x801007E0",
+        "snd_ReleaseDamper": "0x80101764",
+        "snd_StopMIDI": "0x801009E8"
+      },
+      "source_provenance": "Fresh 989snd C from the SF3 disassembly (claude match-main round 8); name from the SF2 prototype SYPHON.MAP (snd_ProcessMIDITick 0x800F70D4)",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "cfeae594f4fcfccac6657bbe944f86d1befc69fe53ab89caf5efd9f00b2b77d8"
+    },
+    {
+      "name": "snd_AMEFunction",
+      "source_path": "src/recovered/snd_ame_function.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800FDE9C",
+      "size": 2472,
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gAMEGroups": "0x80145730",
+        "gAMEMacros": "0x80145A80",
+        "gAMERegisters": "0x80145A70",
+        "gGlobalExcite": "0x80122138",
+        "snd_InsertMIDI": "0x80100998",
+        "snd_MuteMIDIChannel": "0x80100964",
+        "snd_ResetControllers": "0x80101838",
+        "snd_StopMIDI": "0x801009E8",
+        "snd_UnmuteMIDIChannel": "0x8010097C"
+      },
+      "source_provenance": "Fresh 989snd C from the SF3 disassembly (claude match-main round 8); name from the SF2 prototype SYPHON.MAP (snd_AMEFunction 0x800F23FC). Whole function and its 23-entry jump table rebuild byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "rdata_address": "0x8010EAD4",
+      "rdata_sha256": "af727ecc2c3c12cf2f86d6a4a3f17e9d5d5a6b7348e0b4c1ebb958a3345cd8b9",
+      "target_sha256": "c6a5ab985e2bc0a2d2a5ff11577f2b0d7093f00cae3e4184596fa82427420fd8"
+    },
+    {
+      "name": "iMovementGobjTurn",
+      "source_path": "src/recovered/i_movement_gobj_turn.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8006DB90",
+      "size": 804,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "JoystickGobjTurn": "0x80056C88",
+        "_gp": "0x80121938",
+        "gPlayerInfo": "0x8012D79C",
+        "memset": "0x800F6F00",
+        "ratan2": "0x800F2FC0",
+        "sf_gPlayer2Info": "0x8012DD30"
+      },
+      "source_provenance": "SF2 claude/sf2-match-main 93716d3 twin (SF2 iMovementGobjTurn 0x8006B720, opcode shape identical), ported unchanged (claude match-main round 8). Whole function rebuilds byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "95e81f1805482439d5ca5847868e9b1f0015b819db99356ea3aaa3c1338ac0b8"
+    },
+    {
+      "name": "sf_func_80018728",
+      "source_path": "src/recovered/sf_func_80018728.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80018728",
+      "size": 580,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayTransformWorldToScreen": "0x800107B4",
+        "OuterProduct0": "0x800F3E18",
+        "_gp": "0x80121938"
+      },
+      "source_provenance": "SF2 claude/sf2-match-main 6418a5a twin (SF2 sf_func_800182E0, opcode shape identical), ported unchanged (claude match-main round 8); no attested name (callers in other SF3 rows use the guess iEGSDisplayGMDApply). Whole function rebuilds byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "28d86c10d62897876ed21ecb1b649f84328d4424811ac7f09399df4a07d25313"
+    },
+    {
+      "name": "sf_func_8007DC4C",
+      "source_path": "src/recovered/sf_func_8007dc4c.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8007DC4C",
+      "size": 692,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gPlayerInfo"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gPlayerInfo": "0x8012D79C",
+        "npcGrenadeLandedCheck": "0x80122600",
+        "npcIsPosInThisDirection": "0x8007A080",
+        "npcPos": "0x80137C48",
+        "npcRequestKneelRelease": "0x8007C408",
+        "pathInfo": "0x80122598",
+        "pcPos": "0x80137C38"
+      },
+      "source_provenance": "SF2 claude/sf2-match-main 6418a5a twin (SF2 sf_func_8007B74C, opcode shape identical), ported unchanged (claude match-main round 8); no attested name (callers in other SF3 rows use the guess NPCGetMoveMode). Whole function rebuilds byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "fabf89763c36997fb43d81bb079673c5771846a46b12401932dddfbb1ad9e3ec"
+    },
+    {
+      "name": "iSniperClearMode",
+      "source_path": "src/recovered/i_sniper_clear_mode.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80049CB0",
+      "size": 820,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "InterfaceSetMode": "0x80062D10",
+        "JoystickSetCamtrollerModeAim": "0x800579A0",
+        "JoystickSetCamtrollerModeGrenade": "0x80057A40",
+        "JoystickSetCamtrollerModeLook": "0x80057950",
+        "JoystickSetCamtrollerModeSniper": "0x800579F0",
+        "PlayerRecordGrenadeTargetPointUponManualAimRelease": "0x8003FC78",
+        "_gp": "0x80121938",
+        "iSniperGetHighestSetMode": "0x800496CC",
+        "iSniperUpdateMode": "0x8004970C"
+      },
+      "source_provenance": "SF2 claude/sf2-match-main 6418a5a twin (SF2 iSniperClearMode 0x80048B20, opcode shape identical) with the SF3 layout shifts (gobj sub-object +0x18, interface +4, modes 11/12) (claude match-main round 8). Whole function and its 9-entry jump table rebuild byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "rdata_address": "0x8010D044",
+      "rdata_sha256": "d29c320b9d55001b371dc4478cdc5ac617c2173f2169f42842b3c42a982ba51f",
+      "target_sha256": "e554e19007fa5db8550abaac62547973c1d0463f19d6976d25ee4b87a6716c91"
     }
   ]
 }

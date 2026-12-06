@@ -422,32 +422,6 @@
       "report_unit": "TITLE_iTitleOpenWindowB_1D64"
     },
     {
-      "name": "TitleFunction_01D94",
-      "scope": "title_overlay",
-      "address": "0x801526E4",
-      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
-      "size": 72,
-      "target_sha256": "590ffc5e483605bbd919b612d1701400e811eda215f1840bfe840a5f2ef3a957",
-      "target_file": "BIN/TITLE.OVL",
-      "target_file_offset": "0x1D94",
-      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
-      "source_path": "src/recovered/title_function_01d94.c",
-      "compiler": "gcc-2.7.2-psx",
-      "linker_symbols": {
-        "TitleCallee_80151AF4": "0x80151AF4",
-        "TitleCallee_801525B8": "0x801525B8",
-        "titleWindow_8015E8E8": "0x8015E8E8",
-        "titleData_80152144": "0x80152144",
-        "TitleCallee_80152408": "0x80152408"
-      },
-      "source_provenance": "Authored for SF3 retail TITLE: Pushes mode 5 and opens a query when file buffers verify.",
-      "name_source": "GUESS - descriptive/offset label, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "TITLE_TitleFunction_01D94_1D94",
-      "unowned_alignment_pad": {
-        "bytes": 8
-      }
-    },
-    {
       "name": "iLoadSettings",
       "scope": "title_overlay",
       "address": "0x80152C88",
@@ -1452,7 +1426,7 @@
         "gCheatInfo": "0x801223F4",
         "iOperationPush": "0x801521EC",
         "iQuery": "0x80152408",
-        "TitleFunction_01D94": "0x801526E4",
+        "iSaveComplete": "0x801526E4",
         "iTitleOpenWindowB": "0x801526B4",
         "mCardFailedCallback": "0x80157430",
         "mCardSuccessCallback": "0x8015742C",
@@ -1974,6 +1948,32 @@
       "name_source": "SF2 config/title_modes_data.json (claude/sf2-match-ovl) names the SF2 address 0x80150A34 iChangeChooser (title mode table: mChooserEntries, iExecuteChooser, iChangeChooser, iSetupChooser); the SF2 body at TITLE +0x50E4 has the identical normalized instruction shape and size (256 bytes) as SF3 TITLE +0x4408 and TITLE2 +0x4EDC. SF3 iSetupChooser (this round) is the same table's next entry.",
       "compiler": "gcc-2.7.2-psx",
       "report_unit": "TITLE_iChangeChooser_4408"
+    },
+    {
+      "name": "iSaveComplete",
+      "scope": "title_overlay",
+      "address": "0x801526E4",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 72,
+      "target_sha256": "590ffc5e483605bbd919b612d1701400e811eda215f1840bfe840a5f2ef3a957",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x1D94",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_function_01d94.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "TitleCallee_80151AF4": "0x80151AF4",
+        "TitleCallee_801525B8": "0x801525B8",
+        "titleWindow_8015E8E8": "0x8015E8E8",
+        "titleData_80152144": "0x80152144",
+        "TitleCallee_80152408": "0x80152408"
+      },
+      "source_provenance": "Authored for SF3 retail TITLE: Pushes mode 5 and opens a query when file buffers verify.",
+      "name_source": "SF2 SYPHON.MAP: iSaveComplete is the 72-byte routine right before iSaveCheats, and iSaveCheats installs this routine as mCardSuccessCallback (the SF2 iSaveComplete pushes mode 5, verifies the file buffers and queries mStrings[93]). The label iSaveComplete formerly used for TITLE 0x801526B4 was wrong (that routine is the credited iTitleOpenWindowB). Renamed from the offset placeholder by the publisher (rename only, no bytes).",
+      "report_unit": "TITLE_iSaveComplete_1D94",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     }
   ]
 }
