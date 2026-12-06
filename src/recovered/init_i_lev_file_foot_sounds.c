@@ -1,5 +1,24 @@
-/* SF3 INIT +0x1D70: ported from SF2 src/recovered/overlay_sweep_round9.c (iLevFileInitSounds) by normalized-shape twin search over the re-split sweep pieces; SF3 call and data addresses relinked. */
+/* SF3 retail BIN/INIT.OVL +0x1CA4..+0x1E74: iLevFileFootSounds (204 bytes) and iLevFileInitSounds (260), linked as one 464-byte .text that is exactly the retail allocation. */
 #include "sf2/recovered.h"
+
+/* iLevFileFootSounds (SF2 SYPHON.MAP order name; formerly InitFunction_01CA4): Reads a count of level-data entries, skipping 254 padding bytes, and stores each short value into a byte-indexed table. */
+void iLevFileFootSounds(uint8_t *s)
+{
+    typedef struct { uint16_t a; uint8_t b; } Ent;
+    extern void iLevelDatGetShortEnt(uint8_t *, Ent *) __asm__("iLevelDatGetShort");
+    extern uint8_t D_8012E32C[];
+    int32_t i;
+    int32_t n = *(int16_t *)s;
+    Ent e;
+
+    for (i = 0; i < n; i++) {
+        while (**(uint8_t **)(s + 4) == 254)
+            (*(uint8_t **)(s + 4))++;
+        iLevelDatGetShortEnt(s, &e);
+        { uint8_t c = **(uint8_t * volatile *)(s + 4); (*(uint8_t **)(s + 4))++; e.b = c; }
+        D_8012E32C[e.b] = e.a;
+    }
+}
 
 /* iLevFileInitSounds: January SYPHON.MAP name. Reads the level file initial-sound list (count, ids and two byte fields per entry), skipping 0xFE padding. */
 void iLevFileInitSounds(uint8_t *file) {
