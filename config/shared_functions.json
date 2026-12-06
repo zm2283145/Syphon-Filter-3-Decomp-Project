@@ -51990,6 +51990,41 @@
       "source_project": "sf2",
       "source_provenance": "Hand-ported from SF2 src/recovered/sf2_sweep_round7.c (sf_func_8006F870, SF2 637040a; partial shape ratio 0.78) and refined against SF3 retail; the complete SF3 retail body compiles exactly with SF3 call and data addresses. Hand port: SF3's body is the flak-jacket variant (prototype ParticleHitFlakJacket), not the SF2 retail routine itself (shape ratio 0.78): sort starts at 0 and is taken only for a gobj, the player test runs for any gidx, no multiplayer/NPC blood branch, colours 8/0x406080 and 5/0x808080, flags 0x820/0x420 families, direction mode 2, count 8, particle fields +0x2C=3/+0x24=0x40, the player matrix pointer at +0xF8 (SF2 +0xE0) and the armour word at +0x21C (SF2 +0x204). One documented register hint keeps the hit gobj in s0. Name from the SF2 prototype SYPHON.MAP (disc4 PSRM0135.10): ParticleHitFlakJacket at 0x8006CBBC, 792 B, opcode-shape ratio 1.000 (next ParticleHitGobj 0.787).",
       "target_sha256": "b8ded10c633b272499bcb72cd36eb6abc359f2380feebd20745a0873744f6b58"
+    },
+    {
+      "address": "0x8002BE6C",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "DrawSync": "0x800F4098",
+        "EGSFileClose": "0x80026E94",
+        "EGSFileGetBufferSize": "0x80026C2C",
+        "EGSFileOpen": "0x80026A9C",
+        "EGSFileRead": "0x80026C7C",
+        "EGSMemRegisterVariableOverlayEnd": "0x80026258",
+        "EGSMiscMemcpy": "0x80010750",
+        "SysLoadFromLoadHog": "0x8002BD80",
+        "_SN_OVL_title_org": "0x80150950",
+        "_gp": "0x80121938",
+        "gLoadHogFile": "0x80121BC0",
+        "sf3_bin_overlay_path_format": "0x8010BDA8",
+        "sf3_heap_origin": "0x8015E978",
+        "sf3_stream_texture_cache_base": "0x80146950",
+        "sf_sys_alt_flag_80121B78": "0x80121B78",
+        "sf_sys_alt_title_org_80150950": "0x80150950",
+        "sf_sys_title_overlay_end_80159188": "0x80159188",
+        "sprintf": "0x800F3170",
+        "tcOverlay": "0x8010F32C"
+      },
+      "name": "SysLoadOverlay",
+      "sf2_prototype_address": "0x8002B15C",
+      "size": 616,
+      "source_path": "src/recovered/sys_load_overlay.c",
+      "source_project": "sf2",
+      "source_provenance": "Hand-ported from SF2 src/recovered/sf2_sweep_round6.c (sf_func_8002B4C4, 468 B, SF2 637040a) and extended against SF3 retail (TITLE/TITLE2 overlay selector; per-arm clamp and end-register calls). The complete SF3 retail body compiles exactly with SF3 call and data addresses. Name from the SF2 prototype SYPHON.MAP (disc4): SysLoadOverlay at 0x8002B15C, directly after SysLoadFromLoadHog in both images. sf_sys_alt_flag_80121B78, sf_sys_alt_title_org_80150950 and sf_sys_title_overlay_end_80159188 are authored guess names.",
+      "target_sha256": "9b8f1693e632a0a361338b8f4fff0fe2abbe140cdde1050198a91aa7c2c3ef93"
     }
   ]
 }
