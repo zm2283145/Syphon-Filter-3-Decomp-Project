@@ -1579,7 +1579,7 @@
       "target_file": "BIN/MENU.OVL",
       "target_file_offset": "0x6798",
       "target_file_sha256": "59c51285dd19a05aa4c69b41f9f7bceb6c90128726be2dac40437fdb2b4c8f97",
-      "source_path": "src/recovered/menu_i_initialize_option.c",
+      "source_path": "src/recovered/menu_function_066ac.c",
       "linker_symbols": {
         "MenuGlobal_8014F6C4": "0x8014F6C4",
         "MenuGlobal_80117688": "0x80117688",
@@ -1587,15 +1587,55 @@
         "MenuCallee_8014833C": "0x8014833C",
         "MenuCallee_8008F4A0": "0x8008F4A0",
         "MenuGlobal_8014F830": "0x8014F830",
-        "MenuCallee_80148210": "0x80148210"
+        "MenuCallee_80148210": "0x80148210",
+        "gCheatInfo": "0x801223F4",
+        "gSuperAmmo": "0x801223E4",
+        "gDifficultyHard": "0x80122388",
+        "menuEntries_8014FC88": "0x8014FC88",
+        "menuCount_8014F9A4": "0x8014F9A4",
+        "iMenuSetOnOffItem": "0x80148210",
+        "TextSetStringIntensity": "0x800AAC44",
+        "iSetTargetRect": "0x801479A8"
       },
       "sf2_name": "iInitializeOption",
       "sf2_source": "src/recovered/overlay_menu_round105.c",
       "sf2_manifest": "overlay_functions.json",
-      "compiler": "gcc-2.7.2-psx",
-      "unowned_alignment_pad": {
-        "bytes": 12
-      }
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "MenuFunction_066AC",
+      "scope": "menu_overlay",
+      "address": "0x8014CFFC",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 236,
+      "target_sha256": "f59ecf8e0b0ea2bf058c3c2cd7a96191954080f115b676a143ba2766d396472a",
+      "target_file": "BIN/MENU.OVL",
+      "target_file_offset": "0x66AC",
+      "target_file_sha256": "59c51285dd19a05aa4c69b41f9f7bceb6c90128726be2dac40437fdb2b4c8f97",
+      "source_path": "src/recovered/menu_function_066ac.c",
+      "linker_symbols": {
+        "MenuGlobal_8014F6C4": "0x8014F6C4",
+        "MenuGlobal_80117688": "0x80117688",
+        "MenuCallee_8008F4F4": "0x8008F4F4",
+        "MenuCallee_8014833C": "0x8014833C",
+        "MenuCallee_8008F4A0": "0x8008F4A0",
+        "MenuGlobal_8014F830": "0x8014F830",
+        "MenuCallee_80148210": "0x80148210",
+        "gCheatInfo": "0x801223F4",
+        "gSuperAmmo": "0x801223E4",
+        "gDifficultyHard": "0x80122388",
+        "menuEntries_8014FC88": "0x8014FC88",
+        "menuCount_8014F9A4": "0x8014F9A4",
+        "iMenuSetOnOffItem": "0x80148210",
+        "TextSetStringIntensity": "0x800AAC44",
+        "iSetTargetRect": "0x801479A8"
+      },
+      "sf2_name": "",
+      "sf2_source": "",
+      "sf2_manifest": "",
+      "source_provenance": "Written for SF3 from the retail disassembly (no SF1/SF2 source found by shape search). Cheat menu setup: counts the enabled cheat items (gCheatInfo bits 0-2; item 0 shows the super-ammo on/off state), dims the last item when the hard difficulty is set, stores the item count and clears the target rectangle when there are none. The last-item address is written &table[count - 1] off the table itself: gcc then forms it as count*12 + (table - 12) with the table address held in s1, as in retail (the e += count - 1 pointer form leaves 7 diffs, round-6 near miss). No register hints, no flags. Grouped before the credited iInitializeOption so the pair is one whole allocation. The complete retail body compiles exactly.",
+      "name_source": "Offset placeholder (no SF1/SF2 counterpart identified).",
+      "compiler": "gcc-2.7.2-psx"
     },
     {
       "name": "NPCInitData",
@@ -8962,6 +9002,43 @@
       "source_provenance": "Written for SF3 from the retail disassembly in the SF2 near-miss form (SF2 agents/_wip/claude-match-ovl/r5/0a34_g_nearmiss.c, SF2 TITLE 0x80150A34, shape-identical 256 bytes), with each item address written as &table[index] off the table itself (not off a copied base pointer). gcc then keeps the table address in s2, copies it to s0 when the first &table[...] reuses it, and holds &mCurItem (extern int32_t mCurItem[], accessed as mCurItem[0]) in s1 - the retail register picture; the base-pointer form leaves 7 diffs (s0/s1 swap, &mCurItem after li a1,110). No register hints, no flags. The complete retail body compiles exactly. TITLE2 copy of TITLE iChangeChooser (round-2..6 near miss, 3 diffs, solved).",
       "name_source": "SF2 config/title_modes_data.json (claude/sf2-match-ovl) names the SF2 address 0x80150A34 iChangeChooser (title mode table: mChooserEntries, iExecuteChooser, iChangeChooser, iSetupChooser); the SF2 body at TITLE +0x50E4 has the identical normalized instruction shape and size (256 bytes) as SF3 TITLE +0x4408 and TITLE2 +0x4EDC. SF3 iSetupChooser (this round) is the same table's next entry. TITLE2 carries a shape-identical copy.",
       "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "Title2Function_04124",
+      "scope": "title2_overlay",
+      "address": "0x80154A74",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 940,
+      "target_sha256": "dbba1545f8938ff73f9ef89edcd41bd77e81d0ed2adf196874899af6e5f50921",
+      "target_file": "BIN/TITLE2.OVL",
+      "target_file_offset": "0x4124",
+      "target_file_sha256": "e26d0786c2f67950faf0de9055738e155776e2f03697b958023974ac230d0efe",
+      "source_path": "src/recovered/title2_function_04124.c",
+      "linker_symbols": {
+        "mData": "0x8015E5F0",
+        "mTitleMode": "0x8015CCCC",
+        "mQueryType": "0x8015CC24",
+        "mSettingsExist": "0x8015E5B8",
+        "mCardFailedCallback": "0x8015CCE0",
+        "MemCardSync": "0x8014948C",
+        "iOperationPop": "0x801531F8",
+        "Title2Function_03D3C": "0x8015468C",
+        "iTitleRestart": "0x8015330C",
+        "iCardCheckError": "0x801543FC",
+        "iTitlePopMode": "0x80152B8C",
+        "sf_func_8014F5EC": "0x8015488C",
+        "Title2StartCardOperation_3088": "0x801539D8",
+        "iOperationFlush": "0x80153270"
+      },
+      "sf2_name": "",
+      "sf2_source": "",
+      "sf2_manifest": "",
+      "source_provenance": "Written for SF3 from the retail disassembly, using the credited TITLE counterpart TitleFunction_0316C (SF2 title_03E84, claude/sf2-match-ovl co15; xsim3 0.847) as the guide. TITLE2 differences pinned by retail: on a card error outside the pop path, title mode 5 increments the retry word mData+0x9A80 before the dispatcher call; after a directory-read error in state 0 it pops the title mode in mode 5 when the operation stack is exhausted; the file-read completion reloads the settings in title modes 0 and 15 and has no TITLE-only follow-up call. No register hints, no flags. The complete retail body compiles exactly.",
+      "name_source": "Offset placeholder: TITLE2 counterpart of TITLE TitleFunction_0316C (SF2 twin title_03E84, itself offset-named).",
+      "compiler": "gcc-2.7.2-psx",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
     }
   ]
 }
