@@ -53353,6 +53353,74 @@
         "bytes": 12
       },
       "target_sha256": "4e3f7df02448bb44a47d393780ee29e8cdfb52cb9cffd331ee075b479bd4e475"
+    },
+    {
+      "name": "snd_ProcessMIDITick",
+      "source_path": "src/recovered/snd_process_midi_tick.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80100B2C",
+      "size": 1816,
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=gMicsPerTick"
+      ],
+      "linker_symbols": {
+        "D_8012219C": "0x8012219C",
+        "ReadVarLen": "0x80101244",
+        "_gp": "0x80121938",
+        "gMIDIPlayList": "0x8012218C",
+        "gMIDITickSuspended": "0x80122194",
+        "gMicsPerTick": "0x80122130",
+        "gPauseMIDIPlayback": "0x80122190",
+        "g_sndproc_AMEFunction": "0x80122198",
+        "snd_FindBankByNum": "0x800FF47C",
+        "snd_MIDINoteOff": "0x80101678",
+        "snd_MIDINoteOn": "0x8010128C",
+        "snd_MIDITo360Pan": "0x800FEE3C",
+        "snd_PitchBend": "0x80101878",
+        "snd_PlayMIDISound": "0x801007E0",
+        "snd_ReleaseDamper": "0x80101764",
+        "snd_StopMIDI": "0x801009E8"
+      },
+      "source_provenance": "Fresh 989snd C from the SF3 disassembly (claude match-main round 8); name from the SF2 prototype SYPHON.MAP (snd_ProcessMIDITick 0x800F70D4)",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "cfeae594f4fcfccac6657bbe944f86d1befc69fe53ab89caf5efd9f00b2b77d8"
+    },
+    {
+      "name": "snd_AMEFunction",
+      "source_path": "src/recovered/snd_ame_function.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800FDE9C",
+      "size": 2472,
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gAMEGroups": "0x80145730",
+        "gAMEMacros": "0x80145A80",
+        "gAMERegisters": "0x80145A70",
+        "gGlobalExcite": "0x80122138",
+        "snd_InsertMIDI": "0x80100998",
+        "snd_MuteMIDIChannel": "0x80100964",
+        "snd_ResetControllers": "0x80101838",
+        "snd_StopMIDI": "0x801009E8",
+        "snd_UnmuteMIDIChannel": "0x8010097C"
+      },
+      "source_provenance": "Fresh 989snd C from the SF3 disassembly (claude match-main round 8); name from the SF2 prototype SYPHON.MAP (snd_AMEFunction 0x800F23FC). Whole function and its 23-entry jump table rebuild byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "rdata_address": "0x8010EAD4",
+      "rdata_sha256": "af727ecc2c3c12cf2f86d6a4a3f17e9d5d5a6b7348e0b4c1ebb958a3345cd8b9",
+      "target_sha256": "c6a5ab985e2bc0a2d2a5ff11577f2b0d7093f00cae3e4184596fa82427420fd8"
     }
   ]
 }
