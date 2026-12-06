@@ -500,10 +500,10 @@ because that name already labels TITLE `0x801526B4`.
 occurrences) and `iGameCameraModeInit` (`return 1`, 13 occurrences). Nine MAIN rows and INIT
 `InitFunction_02FAC` stay. Each has real content, and every occurrence of its body is credited.
 
-**Audit: library code credited as game C.** Eleven MAIN rows (816 bytes) were PsyQ routines. Seven of them
+**Audit: library code credited as game C.** Eleven MAIN rows (860 bytes) were PsyQ routines. Seven of them
 (688 bytes) are now credited in SDK scope (`config/sdk_functions.json`, linked from the 4.4 LIB objects):
 `GsInitCoordinate2`, `SetDrawMove`, `CheckCallback`, `CdLastPos`, `TransposeMatrix`, `CdIntToPos`,
-`CdPosToInt`. The other four (128 bytes) are de-credited: `AddPrim`, `GetTPage`, `TransMatrix` and
+`CdPosToInt`. The other four (172 bytes) are de-credited: `AddPrim`, `GetTPage`, `TransMatrix` and
 `GetVideoMode` equal the start of the 4.4 routine of the same name, but the 4.4 `.text` is longer, so SF3's
 library release cannot be linked from 4.4.
 
