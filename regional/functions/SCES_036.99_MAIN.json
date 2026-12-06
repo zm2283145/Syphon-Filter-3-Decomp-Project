@@ -2,9 +2,9 @@
  "version": "SCES_036.99_MAIN",
  "executable_sha256": "3a995986a211d85fc71858e87e291f87a934c6e1eb91eabbc356d038d5b0b8e4",
  "runtime_gp": "0x80121634",
- "us_manifest_functions": 1834,
- "verified_functions": 1605,
- "verified_bytes": 327552,
+ "us_manifest_functions": 1841,
+ "verified_functions": 1610,
+ "verified_bytes": 330788,
  "functions": [
   {
    "name": "BillboardAnimate",
@@ -1740,6 +1740,22 @@
     "EGSDisplayHAnimate": "0x8001AC48",
     "_gp": "0x80121634",
     "gHADoneCallback": "0x80121774"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
+   "name": "EGSDisplayHAnimate",
+   "source_path": "src/recovered/egs_display_h_animate.c",
+   "us_address": "0x8001AC10",
+   "address": "0x8001AC48",
+   "size": 436,
+   "target_sha256": "b1cd713b202bf6f34f38eaa70f9cc6213779ad70aac068830f75091d89d5bfdc",
+   "bytes_identical_to_us": false,
+   "source_sha256": "9d08319409fc74153309950bce133c146078c20ce86d5e554f34797cff4a8a66",
+   "group_linker_symbols": {
+    "EGSDisplayHAStop": "0x80016484",
+    "_gp": "0x80121634",
+    "iEGSDisplayAnimateFromStream": "0x8001CB74"
    },
    "location_evidence": "unique_relocation_masked_occurrence"
   },
@@ -6897,6 +6913,33 @@
    "location_evidence": "unique_relocation_masked_occurrence"
   },
   {
+   "name": "PlayerChangeWpnCAS",
+   "source_path": "src/recovered/player_change_wpn_cas.c",
+   "us_address": "0x8003E0C4",
+   "address": "0x8003E194",
+   "size": 968,
+   "target_sha256": "12b39b9128cb81d0ed0b31943d0224f134f1b311bd8e7ef3f9faceda7f5b3536",
+   "bytes_identical_to_us": false,
+   "source_sha256": "531d3eee7412d469e9b3c5ac42dfb166eb4374fd702ef678a64177558ffe1111",
+   "group_linker_symbols": {
+    "CASRequestAction": "0x80043E94",
+    "D_80132B7C": "0x80132864",
+    "EGSDisplayQueueInterrupt": "0x800137E0",
+    "PlayerCleanupBeforeNastiness": "0x8003B3F0",
+    "SniperSetMode": "0x8004A0B4",
+    "WeaponReplace": "0x80065EF8",
+    "_gp": "0x80121634",
+    "gGobjArray": "0x80121904",
+    "gPlayerInfo": "0x8012D484",
+    "gameObjectsInfo": "0x80121900",
+    "iPlayerOpenWeaponMenuCheck": "0x8003E050",
+    "particleTaserState": "0x801221FC",
+    "sf2_pause_object_mode": "0x80066F40",
+    "sf_gPlayer2Info": "0x8012DA18"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
    "name": "IRModeCB",
    "source_path": "src/recovered/ir_mode_cb.c",
    "us_address": "0x8003EA88",
@@ -7236,6 +7279,31 @@
     "WeaponPlayReloadSndCASAnimCB": "0x800668C4",
     "WeaponReload": "0x80066820",
     "gGobjArray": "0x80121904"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
+   "name": "PlayerReinit",
+   "source_path": "src/recovered/player_reinit.c",
+   "us_address": "0x80041DA0",
+   "address": "0x80041E70",
+   "size": 580,
+   "target_sha256": "a2db446e8a7e5905c63aab41c8dd2cf447356d09c4d55742d4c6d7c494fa50fd",
+   "bytes_identical_to_us": false,
+   "source_sha256": "025ddc271f0af1fd3e8ba2539694c2cf38d09965f91e43f1aa0ef56327d3d263",
+   "group_linker_symbols": {
+    "InterfaceWeaponChange": "0x8005E660",
+    "PlayerCASInit": "0x8003B248",
+    "SavePlayerPreserve": "0x800AFB18",
+    "WeaponAdd": "0x800655CC",
+    "WeaponReplace": "0x80065EF8",
+    "WeaponSelect": "0x80066154",
+    "_gp": "0x80121634",
+    "gLevData2": "0x801220FC",
+    "gLevelIsGabe": "0x801220E4",
+    "gMultiPlayerFlag": "0x8012205C",
+    "gSysInfo": "0x8012DFAC",
+    "gWeaponPickupAmmo": "0x80132864"
    },
    "location_evidence": "unique_relocation_masked_occurrence"
   },
@@ -9774,6 +9842,24 @@
    "location_evidence": "unique_relocation_masked_occurrence"
   },
   {
+   "name": "iJoystickRescaleDirectionalInput",
+   "source_path": "src/recovered/joystick_rescale_directional_input.c",
+   "us_address": "0x80052424",
+   "address": "0x800524F4",
+   "size": 488,
+   "target_sha256": "807b3ddaf7005c2c4272fc7fa18323505c9c7f058382583b8ea0c11c2afb09aa",
+   "bytes_identical_to_us": false,
+   "source_sha256": "b75ec8da2dc8c2c6ed9f5546e4f93ae6ac0f067e3a407df0b4a66b1deaeb09d9",
+   "group_linker_symbols": {
+    "EGSMathFIXDiv": "0x80010698",
+    "EGSMathFIXMul": "0x80010654",
+    "EGSMath_VectorModulus": "0x80023278",
+    "GTEMath_VectorNormal": "0x80010B14",
+    "_gp": "0x80121634"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
    "name": "iJoystickHandleDirectionalInputDeactivation",
    "source_path": "src/recovered/i_joystick_handle_directional_input_deactivation.c",
    "us_address": "0x8005260C",
@@ -12152,6 +12238,25 @@
    "bytes_identical_to_us": true,
    "source_sha256": "5a3dfda9292b3d467912ba7f9c8a4563785cbfc881c59d946693c56e734be7f3",
    "group_linker_symbols": {},
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
+   "name": "iMovementWorldRelative",
+   "source_path": "src/recovered/movement_world_relative.c",
+   "us_address": "0x8006DEB4",
+   "address": "0x8006DF9C",
+   "size": 764,
+   "target_sha256": "0dc608443aee87075807156eaab66bb1dbf7913bea744bf4f7f303b54ebc138f",
+   "bytes_identical_to_us": false,
+   "source_sha256": "cfee8ca7c72ff906b416f538d555dd0d61acced6a11631dd8ed05dabea23640e",
+   "group_linker_symbols": {
+    "CASRequestAction": "0x80043E94",
+    "JoystickGobjIsInRetreat": "0x80051934",
+    "_gp": "0x80121634",
+    "gGobjArray": "0x80121904",
+    "gPlayerInfo": "0x8012D484",
+    "sf_gPlayer2Info": "0x8012DA18"
+   },
    "location_evidence": "unique_relocation_masked_occurrence"
   },
   {
@@ -26496,6 +26601,13 @@
    "reason": "changed_in_region"
   },
   {
+   "name": "iAnimateFade",
+   "us_address": "0x80062B00",
+   "size": 528,
+   "source_path": "src/recovered/interface_animate_fade.c",
+   "reason": "changed_in_region"
+  },
+  {
    "name": "InterfaceSetMode",
    "us_address": "0x80062D10",
    "size": 260,
@@ -26822,6 +26934,13 @@
    "us_address": "0x800A96CC",
    "size": 156,
    "source_path": "src/recovered/text_window_offsets.c",
+   "reason": "changed_in_region"
+  },
+  {
+   "name": "iTextUpdateWindow",
+   "us_address": "0x800AA808",
+   "size": 1084,
+   "source_path": "src/recovered/text_update_window.c",
    "reason": "changed_in_region"
   },
   {

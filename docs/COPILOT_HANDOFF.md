@@ -308,6 +308,32 @@ weapon-select codes are 41/42 (SF2 35/36).
 US ByteMatch is now 537,516 code bytes over 2,528 placements; shared MAIN C is 1,831 functions /
 396,176 bytes. Regional overlays are 384 functions / 64,256 bytes (`SCES_036.97`: 387 / 65,104).
 
+## Claude round 1 (SF2 `637040a`)
+
+First Claude-era round: two matcher branches (`claude/sf3-match-main`, `claude/sf3-match-ovl`)
+gated and published together. 10 exact C placements, 6,164 bytes. Every body was checked for
+PsyQ 4.4 containment (none).
+
+| SF3 site | Name | Bytes | Basis |
+|---|---|---:|---|
+| MAIN `0x800AA808` | `iTextUpdateWindow` | 1,084 | SF2 twin `sf_func_800A7BD4` (round 14); `--expand-div` |
+| MAIN `0x8003E0C4` | `PlayerChangeWpnCAS` | 968 | SF2 twin `sf_func_8003D1CC` (adapted) |
+| MAIN `0x8006DEB4` | `iMovementWorldRelative` | 764 | SF2 twin `sf_func_8006BA44`; re-split piece of `sub_8006DB90` |
+| MAIN `0x80041DA0` | `PlayerReinit` | 580 | SF2 twin `sf_func_80040CBC` (adapted) |
+| MAIN `0x80062B00` | `iAnimateFade` | 528 | SF2 twin `sf_func_80060798` (adapted); re-split piece of `sub_80062740` |
+| MAIN `0x80052424` | `iJoystickRescaleDirectionalInput` | 488 | SF2 twin `sf_func_80050EC4` |
+| MAIN `0x8001AC10` | `EGSDisplayHAnimate` | 436 | SF2 twin `EGSDisplayHAnimate` |
+| MENU `+0xE9C` | `iDrawInstructions` | 444 | Own reconstruction (the parked `ne9c` near miss), grouped with `MenuMapSection_0E38` so the 544-byte `.text` is the retail allocation; one documented local register hint (`$3`) |
+| MENU `+0x2504`, MENU2 `+0x246C` | `iChangeGeneric` | 2 x 436 | SF2 MAP order; grouped with `MenuFunction_02438` / `MenuFunction_023A0` (640-byte `.text` each) |
+
+MAIN names come from the SF2 prototype SYPHON.MAP (disc4 PSRM0135.10) through the unique best
+opcode-shape twin of each SF3 body. `MenuFunction_02438`/`MenuFunction_023A0` are SF2
+`iHandleOffScreen` by map order (rename not done yet).
+
+US ByteMatch is now 543,680 code bytes over 2,538 placements; shared MAIN C is 1,838 functions /
+401,024 bytes. Regional MAIN grew by the 7 MAIN functions in every version (`SCES_036.97`: 1,642 /
+341,932); regional overlays 385 functions / 65,028 bytes (`SCES_036.97`: 388 / 65,876).
+
 ## Edge-caller pointer width
 
 The [existing caller](../src/recovered/i_friendly_gobj_handle_edges.c) now strips
