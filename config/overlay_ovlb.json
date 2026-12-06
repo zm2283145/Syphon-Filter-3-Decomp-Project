@@ -7986,6 +7986,36 @@
       "unowned_alignment_pad": {
         "bytes": 12
       }
+    },
+    {
+      "name": "ClearHeapBelow",
+      "scope": "init_overlay",
+      "address": "0x80162FCC",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 104,
+      "target_sha256": "bb86f9d53b3da5bcf70cde89021b856573bd353a67fd78fb29cfebc97e33e2e2",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x4654",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_clear_heap_below.c",
+      "linker_symbols": {
+        "EGSMemAvail": "0x80026264"
+      },
+      "absolute_symbols": {
+        "sf3_init_overlay_size": "0x00011DB0"
+      },
+      "absolute_symbols_evidence": {
+        "sf3_init_overlay_size": "0x11DB0 is exactly the size of retail BIN/INIT.OVL (72,112 bytes). ClearHeapBelow materialises it as lui 0x0001 / addiu 0x1DB0 (INIT +0x4670), a %hi/%lo relocation split that gcc never emits for a C literal (lui/ori), and the same lui/addiu pair loads it in the main image at 0x801B3120: a linker-defined size symbol, not RAM or code."
+      },
+      "sf2_name": "ClearHeapBelow",
+      "sf2_source": "",
+      "sf2_manifest": "",
+      "source_provenance": "Written for SF3 from the retail disassembly by match-ovl (round 4, local r4/h2.c): EGSMemAvail()/4 - 2 words, minus the INIT overlay size in words (linker constant), minus 120000, zero-filled downward from top. The complete SF3 retail body compiles exactly.",
+      "name_source": "SF2 SYPHON.MAP order: ClearHeapBelow at this slot with the same 104-byte size.",
+      "compiler": "gcc-2.7.2-psx",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     }
   ]
 }
