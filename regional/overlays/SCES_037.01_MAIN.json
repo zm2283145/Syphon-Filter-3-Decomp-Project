@@ -10,8 +10,8 @@
   "overlay_title2_peers",
   "overlay_title_peers"
  ],
- "verified_functions": 384,
- "verified_bytes": 64256,
+ "verified_functions": 385,
+ "verified_bytes": 65028,
  "functions": [
   {
    "file": "BIN/INIT.OVL",
@@ -1574,21 +1574,6 @@
   },
   {
    "file": "BIN/MENU.OVL",
-   "name": "MenuMapSection_0E38",
-   "source_path": "src/recovered/menu_menu_map_section_0e38.c",
-   "manifest": "overlay_ovlb",
-   "us_file_offset": "0xE38",
-   "file_offset": "0xE38",
-   "link_address": "0x80147610",
-   "size": 100,
-   "target_sha256": "95ef3cc244ea1372fff668f5a01a03906a77afacb30ebc2ce0569bf7ce6ccd87",
-   "group_linker_symbols": {
-    "MenuMapSection_04E8": "0x80146CC0",
-    "menuPlayerActor_8012D79C": "0x8012D624"
-   }
-  },
-  {
-   "file": "BIN/MENU.OVL",
    "name": "iSetTargetRect",
    "source_path": "src/recovered/menu_i_set_target_rect.c",
    "manifest": "overlay_ovlb",
@@ -1924,10 +1909,30 @@
     "D_8014F988": "0x8014F858",
     "MenuGlobal_8014F6B0": "0x8014F580",
     "MenuGlobal_8014F6BC": "0x8014F58C",
+    "SysPlaySong": "0x8008FB40",
     "TextRemoveWindowNow": "0x800A8A6C",
+    "TextSetStringIntensity": "0x800AABAC",
+    "TextStringRect": "0x800AA2C8",
     "func_8014F0C8": "0x8014EF8C",
-    "mMenuMode": "0x8014F84C"
+    "gSystemTick": "0x80122240",
+    "iDrawInstructions": "0x80147674",
+    "iSetStandardTargetRect": "0x80147920",
+    "mCurItem": "0x8014F590",
+    "mMenuChangeTime": "0x8014F840",
+    "mMenuMode": "0x8014F84C",
+    "mMenuModes": "0x8014F854"
    }
+  },
+  {
+   "file": "BIN/MENU.OVL",
+   "name": "iChangeGeneric",
+   "source_path": "src/recovered/menu_function_02438.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x2504",
+   "file_offset": "0x2504",
+   "link_address": "0x80148CDC",
+   "size": 436,
+   "target_sha256": "0be0e02e4ed2d885599995deb6ac0ddf93b066674a994b9c589a730e9c96544a"
   },
   {
    "file": "BIN/MENU.OVL",
@@ -3136,10 +3141,30 @@
     "D_8014F484": "0x8014F30C",
     "MenuGlobal_8014F1D8": "0x8014F060",
     "MenuGlobal_8014F1E4": "0x8014F06C",
+    "SysPlaySong": "0x8008FB40",
     "TextRemoveWindowNow": "0x800A8A6C",
+    "TextSetStringIntensity": "0x800AABAC",
+    "TextStringRect": "0x800AA2C8",
     "func_8014EC28": "0x8014EAB0",
-    "mMenuMode": "0x8014F300"
+    "gSystemTick": "0x80122240",
+    "iDrawInstructions": "0x80147654",
+    "iSetStandardTargetRect": "0x80147900",
+    "mCurItem": "0x8014F070",
+    "mMenuChangeTime": "0x8014F2F4",
+    "mMenuMode": "0x8014F300",
+    "mMenuModes": "0x8014F308"
    }
+  },
+  {
+   "file": "BIN/MENU2.OVL",
+   "name": "iChangeGeneric",
+   "source_path": "src/recovered/menu2_function_023a0.c",
+   "manifest": "overlay_ovla_menu2",
+   "us_file_offset": "0x246C",
+   "file_offset": "0x246C",
+   "link_address": "0x80148C44",
+   "size": 436,
+   "target_sha256": "ccf428af357081f4cffcfb1fde73ccb16ba632ff3b917332af15da41dec467f1"
   },
   {
    "file": "BIN/MENU2.OVL",
@@ -6783,6 +6808,14 @@
    "file": "BIN/MENU.OVL",
    "names": [
     "MenuFunction_05500"
+   ],
+   "reason": "changed_in_region"
+  },
+  {
+   "file": "BIN/MENU.OVL",
+   "names": [
+    "MenuMapSection_0E38",
+    "iDrawInstructions"
    ],
    "reason": "changed_in_region"
   },
