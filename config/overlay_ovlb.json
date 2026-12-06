@@ -6510,6 +6510,35 @@
       "unowned_alignment_pad": {
         "bytes": 12
       }
+    },
+    {
+      "name": "CameraInit",
+      "scope": "init_overlay",
+      "address": "0x8016D88C",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 288,
+      "target_sha256": "19558f7cc6431821e4907b0c1cca2ede535b574a06043299843a88e1b9124004",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0xEF14",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_camera_init.c",
+      "linker_symbols": {
+        "CameraGlobal0": "0x8016EDC0",
+        "EGSCameraCreate": "0x80015DBC",
+        "EGSDisplayProjectionAngleToDistance": "0x8001587C",
+        "EGSFrameSetRotationYXZ": "0x800250AC",
+        "gCameraID": "0x80121944",
+        "gLevelNames": "0x8010F594",
+        "strncmp": "0x80102E10",
+        "cameraArenaLevel_8015EDC0": "0x8015EDC0",
+        "gSysInfo": "0x8012E2C4"
+      },
+      "sf2_name": "CameraInit",
+      "sf2_source": "src/recovered/overlay_init_sweep.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported from SF2 src/recovered/overlay_init_sweep.c (CameraInit, SF2 main 0dbdc76) by normalized-shape twin search with aligned symbol relink; the complete SF3 retail body compiles exactly with SF3 call and data addresses. SF3 drops the SF2 level-14 test: the camera mode is 0xB only for fewer than two cameras or when the level name matches the 5-character arena prefix.",
+      "name_source": "SF2 CameraInit (twin; SF2 SYPHON.MAP name)",
+      "compiler": "gcc-2.7.2-psx"
     }
   ]
 }
