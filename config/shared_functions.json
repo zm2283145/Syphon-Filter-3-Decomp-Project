@@ -52377,6 +52377,39 @@
       "source_project": "sf3_reconstruction",
       "source_provenance": "Own SF3 C reconstruction following the SF1 decomp's ParticleTaser (src/recovered/counterpart_matches.c, SF1 0x8004D278) with SF3's parameters, target offset, particle start and light handling. Name from the SF2 prototype SYPHON.MAP (disc4): ParticleTaser at 0x8006B1C0, unique best opcode-shape twin (ratio 0.894). Whole function rebuilds byte-exact against SF3 retail.",
       "target_sha256": "9b1b954c292608ab029896321e03b42fcbed5ecaa1b92d08b729a08e5ecb2d98"
+    },
+    {
+      "address": "0x800B0BE0",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gDifficultyHard,gSaveContinueFlag,gAmbientLight,gScreenOffset,gGameOptionFlags"
+      ],
+      "linker_symbols": {
+        "EGSMiscMemcpy": "0x80010750",
+        "SaveVerifyData": "0x800B0B88",
+        "SysSoundSetMasterVolume": "0x8008F4AC",
+        "SysSoundSetStereoFlag": "0x8008F478",
+        "_gp": "0x80121938",
+        "gAmbientLight": "0x8001D7A4",
+        "gDifficultyHard": "0x80122388",
+        "gGameOptionFlags": "0x8012D6B4",
+        "gJoyMap": "0x80116E3C",
+        "gSaveContinueFlag": "0x8012236C",
+        "gSaveTimer": "0x80122020",
+        "gScreenOffset": "0x80121ACC",
+        "mLevelData": "0x8013E15C",
+        "mPlayerData": "0x8013E0AC",
+        "mSolData": "0x8013C5DC"
+      },
+      "name": "SaveMemoryCardLoaded",
+      "sf2_prototype_address": "0x800A8FD8",
+      "size": 516,
+      "source_path": "src/recovered/save_memory_card_loaded.c",
+      "source_project": "sf3_reconstruction",
+      "source_provenance": "Own SF3 C reconstruction (main-b draft closed by match-main with the retail tail order and gp-relative gSaveTimer). Name from the SF2 prototype SYPHON.MAP (disc4): SaveMemoryCardLoaded at 0x800A8FD8, after SaveVerifyData in both images (opcode-shape ratio 0.858). Whole function rebuilds byte-exact against SF3 retail.",
+      "target_sha256": "2fe119e3780f0c752dfb8d867e1390585a5196184f304438e3553f3d865adb6b"
     }
   ]
 }
