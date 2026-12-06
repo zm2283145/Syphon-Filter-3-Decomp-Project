@@ -3902,20 +3902,23 @@
       "target_file": "BIN/TITLE2.OVL",
       "target_file_offset": "0x4FDC",
       "target_file_sha256": "e26d0786c2f67950faf0de9055738e155776e2f03697b958023974ac230d0efe",
-      "source_path": "src/recovered/title2_wrap_item.c",
+      "source_path": "src/recovered/title2_i_change_namer.c",
       "linker_symbols": {
         "mTitleMode": "0x8015CCCC",
         "mModes": "0x8015CCE4",
         "mCurItem": "0x8015CCD4",
         "TextSetStringIntensity": "0x800AAC44",
-        "TitleCallee_80154E20": "0x80154E20"
+        "TitleCallee_80154E20": "0x80154E20",
+        "mNamerLetters": "0x80151154",
+        "mNamerSprites": "0x8015CC58",
+        "EGSDeviceControllerRead": "0x80022A60",
+        "TextReplaceString": "0x800AAC9C",
+        "iSetTextRect": "0x80154E20",
+        "mFilenameLetters": "0x8015E0B8"
       },
       "compiler": "gcc-2.7.2-psx",
       "source_provenance": "Rebound from SF3 BIN/TITLE.OVL+0x4508, src/recovered/title_wrap_item.c.",
-      "name_source": "GUESS - descriptive name from the SF3 counterpart",
-      "unowned_alignment_pad": {
-        "bytes": 12
-      }
+      "name_source": "GUESS - descriptive name from the SF3 counterpart"
     },
     {
       "name": "iTitleSetupYesNo",
@@ -8706,6 +8709,135 @@
       "source_provenance": "Written for SF3 retail BIN/TITLE2.OVL +0x6704 from its disassembly (no SF1/SF2 source found by shape search). Cheat-change refresh: rebuilds the unlocked-arena mask 0x8015C794 from 0x8015C78C plus cheat bits 0x20-0x200, redraws the four multiplayer setup lines through Title2Function_05A98 (contexts 1, 2, 3, 0), restores the window selection and records the cheat word in 0x8015C7A0 (the value the MP iLoadSettingsComplete compares before calling this routine). The complete retail body compiles exactly with gcc-2.7.2-psx; no register hints, no flags.",
       "name_source": "Offset placeholder (no SF1/SF2 counterpart identified).",
       "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "iChangeNamer",
+      "scope": "title2_overlay",
+      "address": "0x80155A20",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 540,
+      "target_sha256": "fb6536f5ca7584c054ee4ece35e4c1399a43f0e86ac8bb2da015a31cbcc3f560",
+      "target_file": "BIN/TITLE2.OVL",
+      "target_file_offset": "0x50D0",
+      "target_file_sha256": "e26d0786c2f67950faf0de9055738e155776e2f03697b958023974ac230d0efe",
+      "source_path": "src/recovered/title2_i_change_namer.c",
+      "linker_symbols": {
+        "mTitleMode": "0x8015CCCC",
+        "mModes": "0x8015CCE4",
+        "mCurItem": "0x8015CCD4",
+        "TextSetStringIntensity": "0x800AAC44",
+        "TitleCallee_80154E20": "0x80154E20",
+        "mNamerLetters": "0x80151154",
+        "mNamerSprites": "0x8015CC58",
+        "EGSDeviceControllerRead": "0x80022A60",
+        "TextReplaceString": "0x800AAC9C",
+        "iSetTextRect": "0x80154E20",
+        "mFilenameLetters": "0x8015E0B8"
+      },
+      "sf2_name": "title_052D8",
+      "sf2_source": "src/recovered/overlay_claude_co15.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported from SF2 src/recovered/overlay_claude_co15.c (title_052D8, SF2 TITLE +0x52D8, 540 bytes; claude/sf2-match-ovl 4f8c4e5 (co15)) found by difflib shape similarity against every matched SF1/SF2 body (xsim3, shape ratio 1.0) with aligned symbol relink, compiled with gcc-2.7.2-psx against the SF3 include tree. Identical shape; only relinked addresses differ. TITLE2 copy of TITLE iChangeNamer (shape-identical). Grouped after the credited TITLE2 iTitleWrapItem (its source lines, without the stdint include and local SfAddress typedef that sf2/recovered.h provides). The complete SF3 retail body compiles exactly.",
+      "name_source": "SF2 config/title_modes_data.json (claude/sf2-match-ovl) names the SF2 twin's address 0x80150C28 iChangeNamer (title mode table entry); verified twin: identical instruction shape and size, exact port. TITLE2 carries a shape-identical copy (as with iTitleWrapItem / iCardCheckError, which are credited under the same name in both overlays).",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "iSetupChooser",
+      "scope": "title2_overlay",
+      "address": "0x80155CA4",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 608,
+      "target_sha256": "af64df84781d168bc06dd8381d3f6b8bceeba2250e4ea7c3fc0849aeaa24ee7d",
+      "target_file": "BIN/TITLE2.OVL",
+      "target_file_offset": "0x5354",
+      "target_file_sha256": "e26d0786c2f67950faf0de9055738e155776e2f03697b958023974ac230d0efe",
+      "source_path": "src/recovered/title2_i_setup_chooser.c",
+      "linker_symbols": {
+        "D_8015C7AC": "0x8015C7AC",
+        "titleSaveEntries_8015CC5C": "0x8015CC5C",
+        "D_8015E5F8": "0x8015E5F8",
+        "D_8015E588": "0x8015E588",
+        "D_8015E320": "0x8015E320",
+        "D_8015E71C": "0x8015E71C",
+        "D_8015E8F0": "0x8015E8F0",
+        "D_8015E8F4": "0x8015E8F4",
+        "D_8015E8F8": "0x8015E8F8",
+        "sf_func_8014F5EC": "0x8015488C",
+        "iOperationNext": "0x801532AC",
+        "iTitlePopMode": "0x80152B8C",
+        "mData": "0x8015E5F0",
+        "mSettingsExist": "0x8015E5B8"
+      },
+      "sf2_name": "title_0555C",
+      "sf2_source": "src/recovered/overlay_claude_co15.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported from SF2 src/recovered/overlay_claude_co15.c (title_0555C, SF2 TITLE +0x555C, 608 bytes; claude/sf2-match-ovl 4f8c4e5 (co15)) found by difflib shape similarity against every matched SF1/SF2 body (xsim3, shape ratio 1.0) with aligned symbol relink, compiled with gcc-2.7.2-psx against the SF3 include tree. Identical shape; only relinked addresses differ. TITLE2 copy of TITLE iSetupChooser. The complete SF3 retail body compiles exactly.",
+      "name_source": "SF2 config/title_modes_data.json (claude/sf2-match-ovl) names the SF2 twin's address 0x80150EAC iSetupChooser (title mode table entry); verified twin: identical instruction shape and size, exact port. TITLE2 carries a shape-identical copy.",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "Title2Function_07A18",
+      "scope": "title2_overlay",
+      "address": "0x80158368",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 484,
+      "target_sha256": "c81340553b93f27cae5faf474b2b03579b7216883ed3d5d075a70c89e72fd26e",
+      "target_file": "BIN/TITLE2.OVL",
+      "target_file_offset": "0x7A18",
+      "target_file_sha256": "e26d0786c2f67950faf0de9055738e155776e2f03697b958023974ac230d0efe",
+      "source_path": "src/recovered/title2_function_07a18.c",
+      "linker_symbols": {
+        "CheckStreamRequests": "0x800A6FAC",
+        "D_8012D6F8": "0x8012D6F8",
+        "Title2Function_07894": "0x801581E4",
+        "gGameOptionFlags": "0x8012D6B4",
+        "mData": "0x8015E5F0",
+        "mMpArenasLoaded": "0x8015C790",
+        "mMpArenasUnlocked": "0x8015C794",
+        "mMpPlayersLoaded": "0x8015C798",
+        "mTitleMode": "0x8015CCCC",
+        "mTitleMpMode": "0x8015D110",
+        "sf_elevator_door_info_npc": "0x8012D734"
+      },
+      "sf2_name": "title_06D34",
+      "sf2_source": "src/recovered/overlay_claude_co13.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported from SF2 src/recovered/overlay_claude_co13.c (title_06D34, SF2 TITLE +0x6D34, 484 bytes; claude/sf2-match-ovl c1599c3 (co13)) found by difflib shape similarity against every matched SF1/SF2 body (xsim3, shape ratio 1.0) with aligned symbol relink, compiled with gcc-2.7.2-psx against the SF3 include tree. SF3 differences pinned by retail immediates: the preview image offsets in mData (0x1C4F0 / 0x1C6A8 / 0x1CB78; SF2 0x1E4C4 / 0x1E834 / 0x1ED04) and counts (10 arenas, 27 characters; SF2 20 / 28). Keeps SF2's one documented register hint (register int32_t mode __asm__(\"$3\"), emits no instruction; without it 111 diffs). The complete SF3 retail body compiles exactly.",
+      "name_source": "Offset placeholder: the SF2 twin title_06D34 (claude/sf2-match-ovl co13) is offset-named (no SYPHON.MAP name).",
+      "compiler": "gcc-2.7.2-psx",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
+    },
+    {
+      "name": "iModifyMpPlayer",
+      "scope": "title2_overlay",
+      "address": "0x8015B690",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 460,
+      "target_sha256": "0e909b04245d4e9f9b9f46fe4c2faf6e2a7148442d9316d8af3c4d3184f82988",
+      "target_file": "BIN/TITLE2.OVL",
+      "target_file_offset": "0xAD40",
+      "target_file_sha256": "e26d0786c2f67950faf0de9055738e155776e2f03697b958023974ac230d0efe",
+      "source_path": "src/recovered/title2_i_modify_mp_player.c",
+      "linker_symbols": {
+        "D_8015C6BC": "0x8015C6BC",
+        "D_8015C79C": "0x8015C79C",
+        "mCurItem": "0x8015CCD4",
+        "gMpGameInfo": "0x8012D6AC",
+        "iChangeMpPlayer": "0x8015B1BC",
+        "iInitializeMpPlayer": "0x8015BD58",
+        "strcpy": "0x800FB028"
+      },
+      "sf2_name": "iModifyMpPlayer",
+      "sf2_source": "src/recovered/overlay_claude_co13.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported from SF2 src/recovered/overlay_claude_co13.c (iModifyMpPlayer, SF2 TITLE +0x9C18, 460 bytes; claude/sf2-match-ovl c1599c3 (co13)) found by difflib shape similarity against every matched SF1/SF2 body (xsim3, shape ratio 1.0) with aligned symbol relink, compiled with gcc-2.7.2-psx against the SF3 include tree. One SF3 difference pinned by retail: 27 multiplayer character models (wrap at 27; SF2 28). The complete SF3 retail body compiles exactly.",
+      "name_source": "SF2 twin iModifyMpPlayer (claude/sf2-match-ovl co13, SYPHON.MAP name); identical instruction shape and size, exact port.",
+      "compiler": "gcc-2.7.2-psx",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
     }
   ]
 }
