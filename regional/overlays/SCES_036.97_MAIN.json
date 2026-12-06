@@ -10,8 +10,8 @@
   "overlay_title2_peers",
   "overlay_title_peers"
  ],
- "verified_functions": 449,
- "verified_bytes": 96240,
+ "verified_functions": 453,
+ "verified_bytes": 99544,
  "functions": [
   {
    "file": "BIN/INIT.OVL",
@@ -5055,14 +5055,58 @@
   {
    "file": "BIN/TITLE.OVL",
    "name": "iSetupTextPointers",
-   "source_path": "src/recovered/title_setup_text_pointers.c",
+   "source_path": "src/recovered/title_i_title_start.c",
    "manifest": "overlay_ovla_title",
    "us_file_offset": "0x139C",
    "file_offset": "0x139C",
    "link_address": "0x80151E14",
    "size": 148,
    "target_sha256": "5de36a5380fb802a4cc399a2388bc161fd30245089317ae602345a0cfd66897e",
-   "group_linker_symbols": {}
+   "group_linker_symbols": {
+    "D_80150A48": "0x80150B70",
+    "D_80150B40": "0x80150C68",
+    "D_80150BA0": "0x80150CC8",
+    "D_80150BB0": "0x80150CD8",
+    "D_80156E5C": "0x80156F84",
+    "D_80157650": "0x80157778",
+    "D_80157FB0": "0x801580D8",
+    "D_80158910": "0x80158A38",
+    "D_8015E708": "0x8015E810",
+    "EGSDisplayAddPoly": "0x80012978",
+    "EGSDisplayBuildPoly4F": "0x80012AF8",
+    "EGSDisplayPacketAreaMalloc": "0x80015CF8",
+    "EGSFileOpen": "0x80026B58",
+    "EGSHogGetBlockByName": "0x80027868",
+    "EGSHogOpen_Common": "0x80027384",
+    "EGSMiscMemset": "0x80026764",
+    "InitStreamRequests": "0x800A6740",
+    "InterfaceForceOff": "0x80058FB4",
+    "PlasmaInit": "0x800C5360",
+    "PlasmaInitPalette": "0x800C4FF8",
+    "TextAddWindow": "0x800A87E8",
+    "TextSetWindowColor": "0x800A8C30",
+    "TextSetWindowJustification": "0x800A8B28",
+    "TextSpriteInitialize": "0x800A879C",
+    "TitleCallee_80148240": "0x80148368",
+    "gTextCamera": "0x80122848",
+    "iTitleInit": "0x80151D8C",
+    "mData": "0x8015E6F8",
+    "mTitleModeDepth": "0x80157548",
+    "mTitleSelection": "0x8015E6C8",
+    "mTitleSelectionCorners": "0x80159018",
+    "titleByte_80122358": "0x80122480"
+   }
+  },
+  {
+   "file": "BIN/TITLE.OVL",
+   "name": "iTitleStart",
+   "source_path": "src/recovered/title_i_title_start.c",
+   "manifest": "overlay_ovla_title",
+   "us_file_offset": "0x1430",
+   "file_offset": "0x1430",
+   "link_address": "0x80151EA8",
+   "size": 812,
+   "target_sha256": "88fa3d0fa2062b32743254c27b7dc54d2244816810a2bef8f6c9d2b76681b9c3"
   },
   {
    "file": "BIN/TITLE.OVL",
@@ -6242,6 +6286,25 @@
   },
   {
    "file": "BIN/TITLE.OVL",
+   "name": "iUpdateTitle",
+   "source_path": "src/recovered/title_i_update_title.c",
+   "manifest": "overlay_ovla_title",
+   "us_file_offset": "0x50C0",
+   "file_offset": "0x50C0",
+   "link_address": "0x80155B38",
+   "size": 604,
+   "target_sha256": "eca44a4968a715e9e1823a2c264284bac55b4a2d65bc64c520c1c3ba618aa05f",
+   "group_linker_symbols": {
+    "gMovieFrameNumber": "0x8014B03C",
+    "gMovieOpenFlag": "0x8014B038",
+    "iTitleMovieDone": "0x801541FC",
+    "mCurItem": "0x8015754C",
+    "mData": "0x8015E6F8",
+    "mNumSyphonFiles": "0x80158EE9"
+   }
+  },
+  {
+   "file": "BIN/TITLE.OVL",
    "name": "iUpdateIntro",
    "source_path": "src/recovered/title_update_intro.c",
    "manifest": "overlay_title_peers",
@@ -6403,6 +6466,29 @@
     "gDifficultyHard": "0x801224B0",
     "iPrepareCheat": "0x80154188",
     "iTitleSetMode": "0x80151C1C"
+   }
+  },
+  {
+   "file": "BIN/TITLE.OVL",
+   "name": "iTitleJoystick",
+   "source_path": "src/recovered/title_i_title_joystick.c",
+   "manifest": "overlay_ovla_title",
+   "us_file_offset": "0x5BF8",
+   "file_offset": "0x5BF8",
+   "link_address": "0x80156670",
+   "size": 1112,
+   "target_sha256": "11249a4c9341952a664deb62bfcbc582bbb7be2fa02c4301133847b8e6e5a965",
+   "group_linker_symbols": {
+    "D_80150B54": "0x80150C7C",
+    "D_80157634": "0x8015775C",
+    "D_80157640": "0x80157768",
+    "D_80157648": "0x80157770",
+    "EGSDeviceControllerRead": "0x80022AB4",
+    "SysPlaySong": "0x8008FB40",
+    "iTitleCheat": "0x801565DC",
+    "iTitlePopMode": "0x80151C8C",
+    "mCurItem": "0x8015754C",
+    "mModes": "0x8015755C"
    }
   },
   {
@@ -6740,6 +6826,51 @@
    "size": 148,
    "target_sha256": "2b0ce86c0c8cb5ebcdf63c2247a2210cca9815fb8cb60c14360d36e5862be7cc",
    "group_linker_symbols": {}
+  },
+  {
+   "file": "BIN/TITLE2.OVL",
+   "name": "iTitleStart",
+   "source_path": "src/recovered/title2_i_title_start.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x2458",
+   "file_offset": "0x2458",
+   "link_address": "0x80152ED0",
+   "size": 776,
+   "target_sha256": "fbb06e7f3f9bfe20ef24f9f60d14053baf1f530b4bc49a52435f27ae46b51d4b",
+   "group_linker_symbols": {
+    "D_80150E28": "0x80150F50",
+    "D_80150EB8": "0x80150FE0",
+    "D_80150EC8": "0x80150FF0",
+    "D_8015D1F4": "0x8015D2FC",
+    "D_8015D228": "0x8015D330",
+    "D_8015D738": "0x8015D840",
+    "D_8015DC48": "0x8015DD50",
+    "D_8015E708": "0x8015E810",
+    "EGSDisplayAddPoly": "0x80012978",
+    "EGSDisplayBuildPoly4F": "0x80012AF8",
+    "EGSDisplayPacketAreaMalloc": "0x80015CF8",
+    "EGSFileOpen": "0x80026B58",
+    "EGSHogGetBlockByName": "0x80027868",
+    "EGSHogOpen_Common": "0x80027384",
+    "EGSMiscMemset": "0x80026764",
+    "InitStreamRequests": "0x800A6740",
+    "InterfaceForceOff": "0x80058FB4",
+    "PlasmaInit": "0x800C5360",
+    "PlasmaInitPalette": "0x800C4FF8",
+    "TextAddWindow": "0x800A87E8",
+    "TextSetWindowColor": "0x800A8C30",
+    "TextSetWindowJustification": "0x800A8B28",
+    "TextSpriteInitialize": "0x800A879C",
+    "TitleCallee_80148240": "0x80148368",
+    "gGameOptionFlags": "0x8012D7DC",
+    "gTextCamera": "0x80122848",
+    "iSetupTextPointers": "0x80152E3C",
+    "iTitleInit": "0x80152DB4",
+    "mData": "0x8015E6F8",
+    "mTitleModeStackDepth": "0x8015CDD8",
+    "mTitleSelection": "0x8015E6C8",
+    "mTitleSelectionCorners": "0x8015E3E0"
+   }
   },
   {
    "file": "BIN/TITLE2.OVL",
@@ -9014,6 +9145,13 @@
   {
    "file": "BIN/MENU.OVL",
    "names": [
+    "iFlashMapMarkers"
+   ],
+   "reason": "changed_in_region"
+  },
+  {
+   "file": "BIN/MENU.OVL",
+   "names": [
     "iLeaveCentering"
    ],
    "reason": "changed_in_region"
@@ -9050,6 +9188,13 @@
    "file": "BIN/MENU.OVL",
    "names": [
     "iMenuStop"
+   ],
+   "reason": "changed_in_region"
+  },
+  {
+   "file": "BIN/MENU.OVL",
+   "names": [
+    "iRemoveMaps"
    ],
    "reason": "changed_in_region"
   },
@@ -9264,6 +9409,13 @@
   {
    "file": "BIN/MENU2.OVL",
    "names": [
+    "iFlashMapMarkers"
+   ],
+   "reason": "changed_in_region"
+  },
+  {
+   "file": "BIN/MENU2.OVL",
+   "names": [
     "iLeaveCentering"
    ],
    "reason": "changed_in_region"
@@ -9279,6 +9431,13 @@
    "file": "BIN/MENU2.OVL",
    "names": [
     "iMenuStop"
+   ],
+   "reason": "changed_in_region"
+  },
+  {
+   "file": "BIN/MENU2.OVL",
+   "names": [
+    "iRemoveMaps"
    ],
    "reason": "changed_in_region"
   },
@@ -9398,6 +9557,13 @@
     "TitleFunction_026E4"
    ],
    "reason": "regional_rdata_differs"
+  },
+  {
+   "file": "BIN/TITLE.OVL",
+   "names": [
+    "iLoadTitleSprites"
+   ],
+   "reason": "link_failed: Command '['mipsel-linux-gnu-ld', '-T', 'local/build/regional/ovl/rg/SCES_036.97_MAIN/TITLE/overlay_ovla_title_title_i_load_title_sprites/module.ld', '-e', 'iLoadTitleSprites', '-o', 'local/build/regional/ovl/rg/SCES_036.97_MAIN/TITLE/overlay_ovla_title_title_i_load_title_sprites/module.elf', 'local/build/regional/obj/title_i_load_title_sprites/module.o']' returned non-zero exit status 1."
   },
   {
    "file": "BIN/TITLE2.OVL",

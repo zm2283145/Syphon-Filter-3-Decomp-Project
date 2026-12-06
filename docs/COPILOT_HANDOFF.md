@@ -678,6 +678,45 @@ the regional bytes, `rdata_address` recorded in the ledger row and used by `--ve
 US totals after this round: 669,520 / 1,150,196 exact code bytes (58.21%), 2,727 placements; shared_functions 1,886 rows / 451,956 B; overlay C 572 / 150,188 B; SDK 262 / 66,824 B.
 Regional MAIN: `SCES_036.97` 1,717 functions / 402,772 bytes, the other versions 1,676-1,677; regional overlays `SCES_036.97` 449 / 96,240, others 445 / 94,248.
 
+## Claude round 7 (match-main `6fd21b5`, `d3e7db8`, `316c6a9`; match-ovl `ce56d39`, `743cce0`)
+
+18 new exact placements, 14,528 bytes: 9 MAIN C routines (8,048 bytes) and 9 MENU/MENU2/TITLE/TITLE2 overlay C
+placements (6,480 bytes), integrated by the main session from Claude's unpushed integrator commits (fetched read-only,
+rebuilt exact, full gate passed). No hand-written asm, SDK or data. Screened for forcing: no `volatile`, no empty
+`__asm__` barriers, no invented flags. Existing authenticated settings only: `--expand-div` on `iDrawTargetCursor`
+(retail divide trap checks), `-G8 --dont-force-G0` on `CameraPrepareForDisplay` (plus `--absolute-externs`) and
+`SysPlaySong`. One documented register hint (`GobjLOSLoop`, the sector node in `$18`); the `__asm__` names in
+`iDrawGrenadeCursor` are symbol aliases only.
+
+**Held:** `iMovementGobjLean` (claude/sf3-match-main `99fe6fc`, 780 bytes) is not integrated. Its exact rebuild
+depends on `else r.lim = r.lim;`, a self-assignment whose only effect is to make gcc emit retail's second store; no
+reading of the routine needs it, so it is treated as a compiler-steering construct, not a reconstruction.
+
+| SF3 site | Name | Bytes | Kind / pad |
+|---|---|---:|---|
+| MAIN `0x8005BFD0` | `iDrawTargetCursor` | 1,336 | C; pad 8 |
+| MAIN `0x800BAA48` | `iCollisionAddFaceToList` | 1,164 | C; pad 4 |
+| MAIN `0x8005CDA0` | `iDrawGrenadeCursor` | 1,040 | C |
+| MAIN `0x8009B074` | `InitBxv2` | 1,008 | C |
+| MAIN `0x8009A0D0` | `CobjHandleHotBox` | 988 | C; pad 4 |
+| MAIN `0x800BD298` | `iFriendlyGobjClassifyEdge` | 848 | C |
+| MAIN `0x8009CB28` | `GobjLOSLoop` | 816 | C |
+| MAIN `0x8008FA58` | `SysPlaySong` | 640 | C |
+| MAIN `0x80031A48` | `CameraPrepareForDisplay` | 208 | C |
+| TITLE `0x80156548` | `iTitleJoystick` | 1,112 | C; pad 8 |
+| TITLE `0x80151D80` | `iTitleStart` | 812 | C |
+| TITLE `0x80153DD0` | `iLoadTitleSprites` | 656 | C |
+| TITLE `0x80155A10` | `iUpdateTitle` | 604 | C; pad 4 |
+| TITLE2 `0x80152DA8` | `iTitleStart` | 776 | C; pad 8 |
+| MENU `0x8014D3C0` | `iFlashMapMarkers` | 816 | C |
+| MENU `0x80149E0C` | `iRemoveMaps` | 444 | C; pad 4 |
+| MENU2 `0x8014CFB0` | `iFlashMapMarkers` | 816 | C |
+| MENU2 `0x80149D74` | `iRemoveMaps` | 444 | C; pad 4 |
+US totals after this round: 684,048 / 1,150,196 exact code bytes (59.47%), 2,745 placements; shared_functions 1,895 rows / 460,004 B.
+Regional MAIN: `SCES_036.97` 1,726 functions / 410,820 bytes, the other versions 1,682-1,684 (`iDrawTargetCursor` and
+`iDrawGrenadeCursor` differ in the PAL language builds); regional overlays `SCES_036.97` 453 / 99,544, others 449 / 97,552
+(`iLoadTitleSprites` recorded as `link_failed` regionally).
+
 ## Edge-caller pointer width
 
 The [existing caller](../src/recovered/i_friendly_gobj_handle_edges.c) now strips
