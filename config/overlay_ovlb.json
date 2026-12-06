@@ -4325,7 +4325,7 @@
       "compiler": "gcc-2.7.2-psx"
     },
     {
-      "name": "MenuFunction_07E20",
+      "name": "iMenuAllocate",
       "scope": "menu_overlay",
       "address": "0x8014E770",
       "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
@@ -5872,7 +5872,7 @@
       "compiler": "gcc-2.7.2-psx"
     },
     {
-      "name": "InitFunction_01CA4",
+      "name": "iLevFileFootSounds",
       "scope": "init_overlay",
       "address": "0x8016061C",
       "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
@@ -5890,14 +5890,14 @@
       "sf2_source": "src/recovered/overlay_sweep_round11.c",
       "sf2_manifest": "overlay_functions.json",
       "source_provenance": "Ported from SF2 src/recovered/overlay_sweep_round11.c (init_01D44, SF2 6a9c0dd) by normalized-shape twin search; the complete SF3 retail body compiles exactly with SF3 call and data addresses. SF2-address labels renamed to their SF3 owners/addresses.",
-      "name_source": "Placeholder offset name; SF2 twin is the unnamed init_01D44.",
+      "name_source": "SF2 SYPHON.MAP order iLevFileAmbientObjectSounds, iLevFileFootSounds (204 bytes), iLevFileInitSounds, iLevFileSOLMSounds; SF3 +0x1CA4 is the 204 bytes between the credited iLevFileAmbientObjectSounds and iLevFileInitSounds. Renamed from the offset placeholder InitFunction_01CA4 by the publisher (rename only).",
       "compiler": "gcc-2.7.2-psx",
       "unowned_alignment_pad": {
         "bytes": 4
       }
     },
     {
-      "name": "MenuFunction_02438",
+      "name": "iHandleOffScreen",
       "scope": "menu_overlay",
       "address": "0x80148D88",
       "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
@@ -5928,7 +5928,7 @@
       "sf2_source": "src/recovered/overlay_sweep_round11.c",
       "sf2_manifest": "overlay_functions.json",
       "source_provenance": "Ported from SF2 src/recovered/overlay_sweep_round11.c (menu_02214, SF2 6a9c0dd) by normalized-shape twin search; the complete SF3 retail body compiles exactly with SF3 call and data addresses. SF2-address labels renamed to their SF3 owners/addresses.",
-      "name_source": "Placeholder offset name; SF2 twin is the unnamed menu_02214.",
+      "name_source": "SF2 SYPHON.MAP order iExecuteCentering, iHandleOffScreen (204 bytes), iChangeGeneric (436), iChangeMain; the SF3 extents are identical (204 bytes, then the credited iChangeGeneric). Renamed from the offset placeholder MenuFunction_02438 by the publisher (rename only).",
       "compiler": "gcc-2.7.2-psx"
     },
     {
@@ -6618,7 +6618,7 @@
         "iMenuStart": "0x8014EB24",
         "menuFlag_801219AC": "0x801219AC",
         "MenuCallee_80062D10": "0x80062D10",
-        "MenuFunction_07E20": "0x8014E770",
+        "iMenuAllocate": "0x8014E770",
         "menuEndTime_8014F970": "0x8014F970",
         "iMenuGenericStart": "0x8014F0C8",
         "menuWord_8014F97C": "0x8014F97C",
@@ -6640,12 +6640,12 @@
       "sf2_name": "",
       "sf2_source": "",
       "sf2_manifest": "",
-      "source_provenance": "Ported from the SF3 MENU2 placement MenuUpdate (src/recovered/menu2_update.c) by normalized-shape search with aligned symbol relink; the complete SF3 retail body compiles exactly with MENU call and data addresses. MENU additionally saves the sound settings (SysSoundGetMasterVolume(0), (1) and the stereo flag) right after iMenuStart; iMenuJoystickHandle restores them after a cheat entry.",
-      "name_source": "SF2 SYPHON.MAP MenuExecute by map order (iMenuGenericStart, MenuExecute, _menu_text_orgend: the last MENU routine, matching this slot after iMenuGenericStart). Map-order name; the MENU2 placement is labelled MenuUpdate (guess).",
+      "source_provenance": "Ported from the SF3 MENU2 placement MenuExecute (src/recovered/menu2_update.c) by normalized-shape search with aligned symbol relink; the complete SF3 retail body compiles exactly with MENU call and data addresses. MENU additionally saves the sound settings (SysSoundGetMasterVolume(0), (1) and the stereo flag) right after iMenuStart; iMenuJoystickHandle restores them after a cheat entry.",
+      "name_source": "SF2 SYPHON.MAP MenuExecute by map order (iMenuGenericStart, MenuExecute, _menu_text_orgend: the last MENU routine, matching this slot after iMenuGenericStart). Map-order name; the MENU2 placement is labelled MenuExecute (guess).",
       "compiler": "gcc-2.7.2-psx"
     },
     {
-      "name": "Title2Function_09358",
+      "name": "iTitleLeave",
       "scope": "title2_overlay",
       "address": "0x80159CA8",
       "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
@@ -6704,7 +6704,7 @@
       "sf2_source": "",
       "sf2_manifest": "",
       "source_provenance": "Ported from the SF3 TITLE placement iTitleLeave (+0x6050) by normalized-shape search with aligned symbol relink, then adapted to the TITLE2 retail body: TITLE2 also flushes the text camera list (EGSListFlush(gTextCamera+148)) and clears the byte 0x80121B7B before the leave callback, case 17 only clears 0x80122020, cases 18 and 19 share the save/load call (separate labels, cross-jumped), and case 20 clears 0x80121B78, 0x80122374 and the byte 0x80121B76 (no case 21). The complete SF3 retail body compiles exactly.",
-      "name_source": "Offset placeholder (TITLE2 +0x9358); the body is the TITLE2 variant of TITLE iTitleLeave (shape similarity 0.77) - likely the same SF2-era name, not confirmed.",
+      "name_source": "TITLE2 counterpart of TITLE iTitleLeave: the TITLE2 title update (+0x9498) calls it exactly where the TITLE update TitleFunction_061D4 calls iTitleLeave (title modes 17 and up). Renamed from the offset placeholder Title2Function_09358 by the publisher (rename only).",
       "compiler": "gcc-2.7.2-psx"
     },
     {
@@ -6766,7 +6766,7 @@
       "sf2_name": "sf_func_80153E24",
       "sf2_source": "src/recovered/overlay_sweep_round6.c",
       "sf2_manifest": "overlay_functions.json",
-      "source_provenance": "Ported from the SF3 TITLE placement TitleFunction_061D4 (src/recovered/title_function_061d4.c, itself from SF2 src/recovered/overlay_sweep_round6.c sf_func_80153E24) by normalized-shape search with aligned symbol relink; the complete SF3 retail body compiles exactly with TITLE2 call and data addresses. TITLE2's mode-16 branch only starts the title and pushes mode 3 (early) or 0 (no save screen or multiplayer pushes), and modes 17+ call Title2Function_09358.",
+      "source_provenance": "Ported from the SF3 TITLE placement TitleFunction_061D4 (src/recovered/title_function_061d4.c, itself from SF2 src/recovered/overlay_sweep_round6.c sf_func_80153E24) by normalized-shape search with aligned symbol relink; the complete SF3 retail body compiles exactly with TITLE2 call and data addresses. TITLE2's mode-16 branch only starts the title and pushes mode 3 (early) or 0 (no save screen or multiplayer pushes), and modes 17+ call iTitleLeave.",
       "name_source": "Offset placeholder (TITLE2 +0x9498); TITLE2 counterpart of TITLE TitleFunction_061D4 (per-frame title update).",
       "compiler": "gcc-2.7.2-psx"
     },
@@ -6880,7 +6880,7 @@
       "sf2_name": "",
       "sf2_source": "",
       "sf2_manifest": "",
-      "source_provenance": "Written for SF3 from the retail disassembly, following the credited iLevFileSOLMSounds reader shape (SF2 src/recovered/overlay_sweep_round9.c); the complete SF3 retail body compiles exactly. Each entry is an objective index and a flag byte (kept in a two-byte stack record, as in retail), the flag sets the objective bit in gObjectives+0x20, then two shorts, one byte and a string pointer are stored at that index; the cursor field is read through a volatile pointer as in InitFunction_01CA4, which reproduces the retail reloads. The level-entry count n carries the documented local register hint register int32_t n __asm__(\"$20\") (s4, as in retail; without it gcc swaps n and the info pointer between s4 and s5).",
+      "source_provenance": "Written for SF3 from the retail disassembly, following the credited iLevFileSOLMSounds reader shape (SF2 src/recovered/overlay_sweep_round9.c); the complete SF3 retail body compiles exactly. Each entry is an objective index and a flag byte (kept in a two-byte stack record, as in retail), the flag sets the objective bit in gObjectives+0x20, then two shorts, one byte and a string pointer are stored at that index; the cursor field is read through a volatile pointer as in iLevFileFootSounds, which reproduces the retail reloads. The level-entry count n carries the documented local register hint register int32_t n __asm__(\"$20\") (s4, as in retail; without it gcc swaps n and the info pointer between s4 and s5).",
       "name_source": "iLevFileParameters: SF2 SYPHON.MAP order iLevFileParameters, iLevFileUseStrings, iLevFileLockStrings, iLevFileObjectStrings, iLevFileNpcStrings, iLevFileUseObjectSounds, iLevFileAmbientObjectSounds, iLevFileFootSounds, iLevFileInitSounds, iLevFileSOLMSounds; SF3 INIT +0x146C..+0x1CA4 has the same run of level-file readers (380, 324, 260, 260, 288, 308, 284, 204 bytes, identical to SF2 retail INIT +0x150C..+0x1D44) ending at the credited iLevFileInitSounds/iLevFileSOLMSounds. Map-order name (the MAP build's sizes differ), not a body twin.",
       "compiler": "gcc-2.7.2-psx"
     },
@@ -7007,7 +7007,7 @@
       "sf2_name": "",
       "sf2_source": "",
       "sf2_manifest": "",
-      "source_provenance": "Written for SF3 from the retail disassembly, following the credited iLevFileSOLMSounds reader shape (SF2 src/recovered/overlay_sweep_round9.c); the complete SF3 retail body compiles exactly. Per entry three shorts, a byte and a byte widened into a word table; the cursor field is read through a volatile pointer for the first advance (as in InitFunction_01CA4) and the last byte is also kept in a stack byte (the retail dead store at sp+16).",
+      "source_provenance": "Written for SF3 from the retail disassembly, following the credited iLevFileSOLMSounds reader shape (SF2 src/recovered/overlay_sweep_round9.c); the complete SF3 retail body compiles exactly. Per entry three shorts, a byte and a byte widened into a word table; the cursor field is read through a volatile pointer for the first advance (as in iLevFileFootSounds) and the last byte is also kept in a stack byte (the retail dead store at sp+16).",
       "name_source": "iLevFileUseObjectSounds: SF2 SYPHON.MAP order iLevFileParameters, iLevFileUseStrings, iLevFileLockStrings, iLevFileObjectStrings, iLevFileNpcStrings, iLevFileUseObjectSounds, iLevFileAmbientObjectSounds, iLevFileFootSounds, iLevFileInitSounds, iLevFileSOLMSounds; SF3 INIT +0x146C..+0x1CA4 has the same run of level-file readers (380, 324, 260, 260, 288, 308, 284, 204 bytes, identical to SF2 retail INIT +0x150C..+0x1D44) ending at the credited iLevFileInitSounds/iLevFileSOLMSounds. Map-order name (the MAP build's sizes differ), not a body twin.",
       "compiler": "gcc-2.7.2-psx"
     },

@@ -328,7 +328,7 @@ void iMenuTextFinallyHere(void)
     mMenuChangeTime = gSystemTick[0] + 1;
 }
 
-/* iMenuAllocate (name by SF2 SYPHON.MAP order; the MENU placement is MenuFunction_07E20): allocates the menu work area, streams the menu HOG block with iMenuTextFinallyHere as the completion callback, and builds the text windows, frame lines and plasma. MENU2 streams 0xC000 bytes (MENU 0x17000) and draws five frame-line rows (MENU six). Renamed labels: D_80146D7C->D_80146D34, D_80146D8C->D_80146D44. */
+/* iMenuAllocate (name by SF2 SYPHON.MAP order; the MENU placement is iMenuAllocate): allocates the menu work area, streams the menu HOG block with iMenuTextFinallyHere as the completion callback, and builds the text windows, frame lines and plasma. MENU2 streams 0xC000 bytes (MENU 0x17000) and draws five frame-line rows (MENU six). Renamed labels: D_80146D7C->D_80146D34, D_80146D8C->D_80146D44. */
 typedef struct SfMenuIfaceView {
     uint8_t pad[0x21c];
     SfAddress menu;

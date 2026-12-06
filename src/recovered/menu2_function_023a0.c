@@ -2,8 +2,8 @@
  * Renamed SF2-address labels: D_8014AF00->D_8014F484, MenuGlobal_8014AC30->MenuGlobal_8014F1D8, MenuGlobal_8014AC3C->MenuGlobal_8014F1E4, func_8014A67C->func_8014EC28. */
 #include "sf2/recovered.h"
 
-/* MenuFunction_023A0: Clears the menu item values from the given index down, removes the two menu text windows and redraws with the remaining count. */
-void MenuFunction_023A0(int32_t n)
+/* iHandleOffScreen: Clears the menu item values from the given index down, removes the two menu text windows and redraws with the remaining count. */
+void iHandleOffScreen(int32_t n)
 {
     struct MenuItem { int32_t a; int32_t b; int32_t *c; };
     struct MenuMode { struct MenuItem *items; int32_t pad[7]; };
@@ -29,11 +29,11 @@ void MenuFunction_023A0(int32_t n)
 
 /* iChangeGeneric: SF3 retail BIN/MENU2.OVL +0x246C (436 bytes). Name from the SF2 SYPHON.MAP order
  * (iExecuteCentering, iHandleOffScreen, iChangeGeneric, iChangeMain): the SF2 MAP gives
- * iHandleOffScreen 204 and iChangeGeneric 436 bytes, the same extents as MenuFunction_023A0 (+0x23A0) and this
+ * iHandleOffScreen 204 and iChangeGeneric 436 bytes, the same extents as iHandleOffScreen (+0x23A0) and this
  * routine. Own reconstruction of the re-split tail of the old merged range; grouped in this source
  * so the emitted .text (204 + 436 = 640 bytes) is exactly the retail allocation.
  * Generic menu item change: dims the current item, wraps the new index, plays the move sound and
- * highlights the new item (or hands an off-screen item to MenuFunction_023A0 (+0x23A0)). */
+ * highlights the new item (or hands an off-screen item to iHandleOffScreen (+0x23A0)). */
 typedef struct {
     int32_t value;
     SfAddress text;
@@ -59,7 +59,7 @@ void iChangeGeneric(int32_t item)
     extern void TextSetStringIntensity(SfAddress string, int32_t r, int32_t g, int32_t b);
     extern SfAddress TextStringRect(SfAddress string, int32_t flags);
     extern void iSetStandardTargetRect(SfAddress rect);
-    extern void MenuFunction_023A0(int32_t item);
+    extern void iHandleOffScreen(int32_t item);
     MenuMode32 *mode = &mMenuModes[mMenuMode];
     MenuEntry12 *entry;
 
@@ -90,7 +90,7 @@ void iChangeGeneric(int32_t item)
             iSetStandardTargetRect(TextStringRect(entry->strings[0], 0));
             TextSetStringIntensity(entry->strings[0], 180, 180, 240);
         } else {
-            MenuFunction_023A0(item);
+            iHandleOffScreen(item);
         }
     }
 }
