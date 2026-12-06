@@ -4971,13 +4971,37 @@
       "source_path": "src/recovered/init_i_lev_file_solm_sounds.c",
       "linker_symbols": {
         "iLevelDatGetShort": "0x8015F554",
-        "gLevelSOLMSounds": "0x80138A08"
+        "gLevelSOLMSounds": "0x80138A08",
+        "gLevelEOLMSounds": "0x801389EC"
       },
       "sf2_name": "iLevFileSOLMSounds",
       "sf2_source": "src/recovered/overlay_sweep_round9.c",
       "sf2_manifest": "overlay_functions.json",
       "source_provenance": "Ported from SF2 src/recovered/overlay_sweep_round9.c (iLevFileSOLMSounds, SF2 666d24b) by normalized-shape twin search over re-split sweep pieces; the complete SF3 retail body compiles exactly with SF3 call and data addresses.",
       "name_source": "SF2 twin iLevFileSOLMSounds (SF2 SYPHON.MAP), directly after iLevFileInitSounds as in SF2 INIT",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "iLevFileEOLMSounds",
+      "scope": "init_overlay",
+      "address": "0x801608F0",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 220,
+      "target_sha256": "73f29f7dc428502ae4834cb052b2e50d06734c49725a757263ca9fce5697791d",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x1F78",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_i_lev_file_solm_sounds.c",
+      "linker_symbols": {
+        "iLevelDatGetShort": "0x8015F554",
+        "gLevelSOLMSounds": "0x80138A08",
+        "gLevelEOLMSounds": "0x801389EC"
+      },
+      "sf2_name": "",
+      "sf2_source": "",
+      "sf2_manifest": "",
+      "source_provenance": "Written for SF3 from the retail disassembly, following the iLevFileSOLMSounds reader in this source (ported from SF2 src/recovered/overlay_sweep_round9.c); the end-of-level music list has only the id and one byte per entry (no second byte array). The complete SF3 retail body compiles exactly; gLevelEOLMSounds = 0x801389EC (28 bytes before gLevelSOLMSounds).",
+      "name_source": "SF2 SYPHON.MAP iLevFileEOLMSounds by map order and size (iLevFileInitSounds, iLevFileSOLMSounds, iLevFileEOLMSounds 220 bytes, iLevFileIRModel; the SF3 slot +0x1F78 lies between iLevFileSOLMSounds and iLevFileIRModel and is 220 bytes). Map-order name.",
       "compiler": "gcc-2.7.2-psx"
     },
     {
@@ -6191,6 +6215,67 @@
       "source_provenance": "Ported from the SF3 MENU2 placement MenuUpdate (src/recovered/menu2_update.c) by normalized-shape search with aligned symbol relink; the complete SF3 retail body compiles exactly with MENU call and data addresses. MENU additionally saves the sound settings (SysSoundGetMasterVolume(0), (1) and the stereo flag) right after iMenuStart; iMenuJoystickHandle restores them after a cheat entry.",
       "name_source": "SF2 SYPHON.MAP MenuExecute by map order (iMenuGenericStart, MenuExecute, _menu_text_orgend: the last MENU routine, matching this slot after iMenuGenericStart). Map-order name; the MENU2 placement is labelled MenuUpdate (guess).",
       "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "Title2Function_09358",
+      "scope": "title2_overlay",
+      "address": "0x80159CA8",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 320,
+      "target_sha256": "a79af1701e72e5b5223afb004ec3a129a928866e506d1f93ec7becbbeda3490a",
+      "target_file": "BIN/TITLE2.OVL",
+      "target_file_offset": "0x9358",
+      "target_file_sha256": "e26d0786c2f67950faf0de9055738e155776e2f03697b958023974ac230d0efe",
+      "source_path": "src/recovered/title2_function_09358.c",
+      "linker_symbols": {
+        "mData": "0x8015E5F0",
+        "gTextCamera": "0x80122720",
+        "EGSDisplayDeleteSprite": "0x80012918",
+        "TitleCallee_8002C728": "0x8002C728",
+        "mTitleMode": "0x8015CCCC",
+        "titleLevel_8015E0B0": "0x8015E0B0",
+        "titleByte_80122374": "0x80122374",
+        "titleFlagA_80121B78": "0x80121B78",
+        "titleWord_80122020": "0x80122020",
+        "TitleCallee_8002ACBC": "0x8002ACBC",
+        "titleWord_8012236C": "0x8012236C",
+        "titleHalf_80121B76": "0x80121B76",
+        "TitleCallee_8002C888": "0x8002C888",
+        "titleByte_80121B7B": "0x80121B7B",
+        "EGSListFlush": "0x80026650"
+      },
+      "sf2_name": "",
+      "sf2_source": "",
+      "sf2_manifest": "",
+      "source_provenance": "Ported from the SF3 TITLE placement iTitleLeave (+0x6050) by normalized-shape search with aligned symbol relink, then adapted to the TITLE2 retail body: TITLE2 also flushes the text camera list (EGSListFlush(gTextCamera+148)) and clears the byte 0x80121B7B before the leave callback, case 17 only clears 0x80122020, cases 18 and 19 share the save/load call (separate labels, cross-jumped), and case 20 clears 0x80121B78, 0x80122374 and the byte 0x80121B76 (no case 21). The complete SF3 retail body compiles exactly.",
+      "name_source": "Offset placeholder (TITLE2 +0x9358); the body is the TITLE2 variant of TITLE iTitleLeave (shape similarity 0.77) - likely the same SF2-era name, not confirmed.",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "Title2Function_0B6E4",
+      "scope": "title2_overlay",
+      "address": "0x8015C034",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 168,
+      "target_sha256": "b44957a2e021ba8af1315b6d03d440cd88bbb853c9091002a920dbbc4fde9dae",
+      "target_file": "BIN/TITLE2.OVL",
+      "target_file_offset": "0xB6E4",
+      "target_file_sha256": "e26d0786c2f67950faf0de9055738e155776e2f03697b958023974ac230d0efe",
+      "source_path": "src/recovered/title2_function_0b6e4.c",
+      "linker_symbols": {
+        "gTextCamera": "0x80122720",
+        "EGSDisplayDeleteSprite": "0x80012918",
+        "mData": "0x8015E5F0"
+      },
+      "sf2_name": "",
+      "sf2_source": "",
+      "sf2_manifest": "",
+      "source_provenance": "Ported from the SF3 TITLE2 placement Title2Function_0B654 (src/recovered/title2_sprite_fade_b654.c) by normalized-shape search, adapted to the retail body: the per-player tally sprite block starts at mData+0x1C6A8 and each player owns 28 44-byte sprites (player * 1232). The complete SF3 retail body compiles exactly; the standalone .text pads 8 alignment zero bytes past the retail lease (unowned_alignment_pad).",
+      "name_source": "Offset placeholder (TITLE2 +0xB6E4); sibling of Title2Function_0B654 (tally sprite clear).",
+      "compiler": "gcc-2.7.2-psx",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     }
   ]
 }
