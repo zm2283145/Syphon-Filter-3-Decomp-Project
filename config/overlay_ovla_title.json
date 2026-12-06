@@ -1444,6 +1444,41 @@
       "unowned_alignment_pad": {
         "bytes": 12
       }
+    },
+    {
+      "name": "iLoadSettingsComplete",
+      "scope": "title_overlay",
+      "address": "0x80152A20",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 616,
+      "target_sha256": "6a0c712bb7002a21b0131bc991e68d432eb219b66577920092261d4eeda1675f",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x20D0",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_i_load_settings_complete.c",
+      "linker_symbols": {
+        "D_8012D6F8": "0x8012D6F8",
+        "EGSMiscMemcpy": "0x80010750",
+        "SysSoundSetMasterVolume": "0x8008F4AC",
+        "SysSoundSetStereoFlag": "0x8008F478",
+        "bcmp": "0x80101E50",
+        "gCheatInfo": "0x801223F4",
+        "gGameOptionFlags": "0x8012D6B4",
+        "gSplitVertical": "0x8012195D",
+        "mData": "0x8015E5F0",
+        "mpOptionIndex_8012D738": "0x8012D738",
+        "gControllerSettings": "0x8012D734"
+      },
+      "sf2_name": "iLoadSettingsComplete",
+      "sf2_source": "src/recovered/overlay_sweep_round12.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported from SF2 src/recovered/overlay_sweep_round12.c (iLoadSettingsComplete, SF2 TITLE +0x2B6C, 528 bytes; main). SF3 adaptations pinned by the retail body: the settings record compares 60 bytes from +4 against the copy (SF2 12) and SF3 adds a 10x5 copy of the loaded controller settings into gControllerSettings+8, written as two row pointers stepped by 5 (source row +10, destination row +8) with the loop counter initialised first. The complete SF3 retail body compiles exactly.",
+      "name_source": "SF2 twin iLoadSettingsComplete (SF2 main, SYPHON.MAP name); follows iSaveCheats and precedes iLoadSettings as in SF2.",
+      "compiler": "gcc-2.7.2-psx",
+      "report_unit": "TITLE_iLoadSettingsComplete_20D0",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     }
   ]
 }
