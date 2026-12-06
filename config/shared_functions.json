@@ -52770,6 +52770,39 @@
         "bytes": 12
       },
       "target_sha256": "e6b3384df15cfb700e7791ee2cf57eb99dc7595b2841cd74996953a1e32410f7"
+    },
+    {
+      "address": "0x80072914",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027D88",
+        "ParticleInitDirection": "0x8006FAA0",
+        "ParticleInitEffectTexture": "0x80072360",
+        "ParticleInitEmitterPoint": "0x8006F6BC",
+        "ParticleInitLifeColorNoInfrared": "0x8006F944",
+        "SysPlaySong": "0x8008FA58",
+        "_gp": "0x80121938",
+        "camera": "0x801224C0",
+        "numActiveParticles": "0x80122558",
+        "particleInitFlag": "0x80122528",
+        "particleMakeMask": "0x800751E8",
+        "rand": "0x800F6F60",
+        "sf_splash_direction_8010a810": "0x8010D510"
+      },
+      "name": "ParticleExplosion",
+      "size": 660,
+      "source_path": "src/recovered/particle_explosion.c",
+      "source_project": "sf3_reconstruction",
+      "source_provenance": "Own SF3 reconstruction from the retail code. Name from the SF2 prototype SYPHON.MAP (disc4): ParticleExplosion at 0x8006D488 (best opcode-shape candidate, ratio 0.961; SF1 ParticleExplosion has the same signature). Whole function rebuilds byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "b110979369f992a5b061c96992e587ef1a18a1dc9e1e9e0d762fcfbbc9869315"
     }
   ]
 }
