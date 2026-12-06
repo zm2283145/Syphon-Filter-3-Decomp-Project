@@ -8328,6 +8328,34 @@
       "source_provenance": "Ported from SF2 src/recovered/overlay_claude_co10.c (InitFunction_089DC, SF2 INIT +0x89DC, 160 bytes; claude/sf2-match-ovl 1011c9e (co10)) by difflib shape similarity against every matched SF1/SF2 body (xsim3, shape ratio 1.0) and aligned symbol relink, compiled with gcc-2.7.2-psx against the SF3 include tree. Identical shape; only relinked addresses differ. Keeps SF2's one documented register hint (the continue flag in $6). The complete SF3 retail body compiles exactly.",
       "name_source": "Offset placeholder (INIT +0x8924); SF2 twin InitFunction_089DC (retail-only routine; follows iFinishWeaponCrateInit in both games).",
       "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "INTERACTObjInit",
+      "scope": "init_overlay",
+      "address": "0x801662A8",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 640,
+      "target_sha256": "5bf43310b28aa0ba3f0df8ce53aac83c001181dc02b167aed7b89b3cabec1728",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x7930",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_interact_obj_init.c",
+      "linker_symbols": {
+        "D_8012FB0C": "0x8012FB0C",
+        "func_80161B70": "0x80161B70",
+        "gameObjectsInfo": "0x80121BFC",
+        "gameObjectsModelInfo": "0x801222EC",
+        "D_80121D5C": "0x80121D5C",
+        "D_80121D68": "0x80121D68",
+        "TargetInitGobj": "0x8004E24C",
+        "SysPostMessage": "0x8002B608"
+      },
+      "sf2_name": "INTERACTObjInit",
+      "sf2_source": "src/recovered/overlay_claude_co11.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Written from the SF3 retail disassembly with SF2 src/recovered/overlay_claude_co11.c (INTERACTObjInit, SF2 INIT +0x7A08, 608 bytes; claude/sf2-match-ovl edb8dc8 co11) as the guide (xsim3 shape ratio 0.70). SF3 differences pinned by the retail body: two arguments (no flags), type 11 sets f9=0x40, state 0x21 and records the first such object id in 0x80121D5C before TargetInitGobj and the +0x27 bit 1 mark; a new first type-0x6B branch (f9=0x40, flags 0xFF, state 0x24, first id in 0x80121D68 plus SysPostMessage(27, 3, id, id, 0, 0, 0, 0)) shares that tail; the later type-0x6B test is unreachable but present in the retail body (dead compare kept); state ids 0x24/0x22/0x19 (SF2 0x1B/0x19/0x1F); no level-7 type-0x31 call. The complete SF3 retail body compiles exactly.",
+      "name_source": "SF2 twin INTERACTObjInit~ (claude/sf2-match-ovl co11; SYPHON.MAP init.text order and only caller OBJ_INTR.BNR there); same position before iFinishBeaconLightInit/LIGHTObjInit in both games, size differs (SF3 640, SF2 608).",
+      "compiler": "gcc-2.7.2-psx"
     }
   ]
 }
