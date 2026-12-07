@@ -760,6 +760,21 @@ Existing authenticated settings only: `--expand-div` on `iDrawCrossbowCursor` (r
 US totals after this round: 696,096 / 1,150,196 exact code bytes (60.52%), 2,760 placements; shared_functions 1,910 rows / 472,052 B.
 Regional MAIN: `SCES_036.97` 1,741 functions / 422,868 bytes, the other versions 1,695-1,697; regional overlays unchanged.
 
+## Copilot round 10
+
+4 new exact MAIN C placements, 4,140 bytes, fresh C from the SF3 disassembly. No hand-written asm, SDK or data.
+Screened for forcing: no `volatile`, no empty `__asm__` barriers, no invented flags. `sf3_player_target_los_update`
+and `SaveRestoreContinue` use the existing `-G8 --dont-force-G0` setting with `_gp` `0x80121938`.
+
+| SF3 site | Name | Bytes | Kind / pad |
+|---|---|---:|---|
+| MAIN `0x80037B98` | `sf3_rotation_ease_update` | 1020 | C; pad 4 |
+| MAIN `0x80055240` | `iJoystickAdjustCameraLag` | 1044 | C; pad 12 |
+| MAIN `0x8003F190` | `sf3_player_target_los_update` | 1068 | C; pad 4; -G8 --dont-force-G0 |
+| MAIN `0x800B0550` | `SaveRestoreContinue` | 1008 | C; -G8 --dont-force-G0 |
+US totals after this round: 700,236 / 1,150,196 exact code bytes (60.88%), 2,764 placements; shared_functions 1,914 rows / 476,192 B.
+Regional MAIN: `SCES_036.97` 1,745 functions / 427,008 bytes, the other versions 1,699-1,701; regional overlays unchanged.
+
 ## Edge-caller pointer width
 
 The [existing caller](../src/recovered/i_friendly_gobj_handle_edges.c) now strips

@@ -54196,6 +54196,129 @@
         "bytes": 4
       },
       "target_sha256": "817b53bd6c2db454e4d4426e8bde5fb7c427dbadc46d9cd273f64d89adea5241"
+    },
+    {
+      "name": "sf3_rotation_ease_update",
+      "source_path": "src/recovered/sf3_rotation_ease_update.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80037B98",
+      "size": 1020,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMathFIXMul": "0x80010654",
+        "EGSMathFIXDiv": "0x80010698",
+        "memset": "0x800F6F00",
+        "RotMatrixYXZ": "0x800F9938",
+        "EGSFrameSetRotationMatrix": "0x80025198"
+      },
+      "source_provenance": "SF3-local name (no SF1/SF2 counterpart name); fresh C from the SF3 disassembly, copilot sweep round 10",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "9cbada5db069104219e0bfde9d98df545c7ee0662b8ea549f395561d21e6a48a"
+    },
+    {
+      "name": "iJoystickAdjustCameraLag",
+      "source_path": "src/recovered/i_joystick_adjust_camera_lag.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80055240",
+      "size": 1044,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iJoystickIsThereAnyDirectionalInput": "0x800521E8",
+        "CameraSetMoveValue": "0x8002FBC0",
+        "gameCameraSetFollowMaxAcceleration": "0x80036DA4",
+        "gameCameraSetFollowSpringiness": "0x80036B14",
+        "sf_joystick_climb_dir_default_8010a3d0": "0x8010D0A8"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name; fresh C from the SF3 disassembly, copilot sweep round 10",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "0adf26d28c953cf92d56af571afd7ecda214fec40502845d9a15609428243509"
+    },
+    {
+      "name": "sf3_player_target_los_update",
+      "source_path": "src/recovered/sf3_player_target_los_update.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8003F190",
+      "size": 1068,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gGobjArray,gMultiPlayerFlag,gSystemTick,gPlayerRadioFlag,losSortedCount,losMaxDistance,losHitsSorted,gPlayerInfo"
+      ],
+      "linker_symbols": {
+        "_LOSPoint2Point": "0x80058608",
+        "npcForceAwarenessLevel": "0x80089D54",
+        "gGobjArray": "0x80121C00",
+        "D_80121DF0": "0x80121DF0",
+        "gMultiPlayerFlag": "0x80122374",
+        "gSystemTick": "0x801223B8",
+        "gPlayerRadioFlag": "0x80122420",
+        "losSortedCount": "0x80122698",
+        "losMaxDistance": "0x801226BC",
+        "gPlayerInfo": "0x8012D79C",
+        "losHitsSorted": "0x80139380",
+        "_gp": "0x80121938",
+        "gGobjArrayFar": "0x80121C00",
+        "gMultiPlayerFlag_far": "0x80122374",
+        "gSystemTick_far": "0x801223B8"
+      },
+      "source_provenance": "SF3-local name (no SF1/SF2 counterpart name); fresh C from the SF3 disassembly, copilot sweep round 10",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "2f48b8a666ccb98336a97b0d526d03fcee1d9fe05b14559396c0d51cc2b363e0"
+    },
+    {
+      "name": "SaveRestoreContinue",
+      "source_path": "src/recovered/save_restore_continue.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B0550",
+      "size": 1008,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gSaveContinueFlag,gObjectives,gPlayerCameraF8,gLevData,gLevData2,gFlakJacketMarker,gExeTick,gbfHotboxOn,gbfHotboxLength,gLevelGameObjCount,gGobjArray,gNPCGeneratorCount,generatorInfo,gTerrainFog"
+      ],
+      "linker_symbols": {
+        "mLevelData": "0x8013E15C",
+        "gSaveContinueFlag": "0x8012236C",
+        "gObjectives": "0x801222C0",
+        "gPlayerCameraF8": "0x8012D894",
+        "gLevData": "0x80122430",
+        "gLevData2": "0x80122414",
+        "gPlayerInfo": "0x8012D79C",
+        "gFlakJacketMarker": "0x8012D88C",
+        "gExeTick": "0x80122354",
+        "gbfHotboxOn": "0x80121F80",
+        "gbfHotboxLength": "0x80121F78",
+        "gLevelGameObjCount": "0x801222B4",
+        "gGobjArray": "0x80121C00",
+        "gNPCGeneratorCount": "0x801223B4",
+        "generatorInfo": "0x80122308",
+        "gTerrainFog": "0x80121958",
+        "sf3_save_word_2728": "0x80122728",
+        "D_80117DBC": "0x80117DBC",
+        "D_80122028": "0x80122028",
+        "WeaponRestoreSaveInfo": "0x80067E70",
+        "SavePlayerRestore": "0x800AFEB4",
+        "TerrainFuckWithMyHead": "0x800A648C",
+        "JoystickCameraRequestCutToBehind": "0x80057524",
+        "InterfaceCountdownReset": "0x8005E340",
+        "EGSMiscBitCopy": "0x800266EC",
+        "SysPostMessage": "0x8002B608",
+        "ScriptRestore": "0x800B6E5C",
+        "TerrainReplaceVram": "0x800A6574",
+        "_gp": "0x80121938"
+      },
+      "source_provenance": "SF2 SYPHON.MAP name by position (directly before SavePrepareMemoryCardSave); fresh C from the SF3 disassembly, copilot sweep round 10",
+      "target_sha256": "b4d3bb5fb24777a7c6e03c4d3c8f58f62cd838f41f7dfeed0fa01a791872ba75"
     }
   ]
 }
