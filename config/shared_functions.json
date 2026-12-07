@@ -54741,6 +54741,148 @@
       "target_sha256": "1bf625c42a942580d9305e3b5ccbff910eec419de26b8e12e95a654109c4c1e1",
       "rdata_address": "0x8010D580",
       "rdata_sha256": "f3cbd5a6d436b0ffee5af7ba232b33768ab23af77274cfc49a60cd6416773cf4"
+    },
+    {
+      "name": "CobjLoop",
+      "source_path": "src/recovered/cobj_loop.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8009A4AC",
+      "size": 1112,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "D_80122430": "0x80122430",
+        "D_801223D0": "0x801223D0",
+        "D_801223B0": "0x801223B0",
+        "D_80121F7C": "0x80121F7C",
+        "HotboxCallback": "0x800A76AC",
+        "EGSDisplayGetSectorRotBoxList": "0x80016F18",
+        "EGSMiscMemset": "0x800266A8",
+        "iCobjForceExitFromHotboxesInActiveSectors": "0x8009A904",
+        "gCobjDummySector_RotBox": "0x80139B6C",
+        "gCobjDummySector_Gobj": "0x80139C04"
+      },
+      "source_provenance": "SYPHON.MAP name; fresh C from the SF3 disassembly; file-local scratchpad-call inline-asm macro in the style of sf3/scratchpad.h (allowed by user decision); copilot sweep round 14",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "ab8a9412108d99d195de9ae9894c315216bce54e93c04d2975cbf90c016b4494"
+    },
+    {
+      "name": "sf_func_80094670",
+      "source_path": "src/recovered/sf3_segment_plane_update.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80094670",
+      "size": 792,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "D_8010D770": "0x8010D770",
+        "func_800F3E18": "0x800F3E18",
+        "func_80010B14": "0x80010B14",
+        "func_80027D88": "0x80027D88",
+        "func_800231BC": "0x800231BC",
+        "func_80010698": "0x80010698",
+        "func_800B2048": "0x800B2048"
+      },
+      "source_provenance": "Fresh C from the SF3 disassembly (segment update against the owner surface plane); copilot sweep round 14",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "54706e874de0b8b5751b6079def475323744d8ed75f7ffe07e7c87c52228babe"
+    },
+    {
+      "name": "ParticleDisplayPolyWorld",
+      "source_path": "src/recovered/particle_display_poly_world.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80078564",
+      "size": 1112,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gSystemTick,D_80123666"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "ParticleFree": "0x8006EFBC",
+        "ParticleUpdateMovement": "0x80077250",
+        "EGSDisplayTransformWorldToScreen": "0x800107B4",
+        "cosTable": "0x80136930",
+        "gSystemTick": "0x801223B8",
+        "D_80123666": "0x80123666"
+      },
+      "source_provenance": "Own SF3 reconstruction following the sibling ParticleDisplayPolyFlat (src/recovered/particle_display_poly_flat.c). Name from the SF2 prototype SYPHON.MAP (disc4): ParticleDisplayPolyWorld at 0x80072E24, 1112 bytes (same size). The inventory candidate 0x80078554 was mis-bounded: its first 16 bytes are the epilogue tail of ParticleTransformWorldToScreen (0x800784F4). Whole function rebuilds byte-exact against SF3 retail; copilot sweep round 14",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "a375c2c394ddd6ebab29d3a194e6a4157fb6340ca58f683db87986171a4735f1"
+    },
+    {
+      "name": "ParticleUpdate",
+      "source_path": "src/recovered/particle_update.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800791AC",
+      "size": 1648,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=D_8012D79C,D_8012DD30,D_80122374,D_80122354,D_80133250,D_80133254,D_80133258,D_80133260,D_80136970,D_80136974,D_80136998,D_801369A0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "D_80122354": "0x80122354",
+        "D_80122374": "0x80122374",
+        "D_801224B8": "0x801224B8",
+        "D_801224BC": "0x801224BC",
+        "D_801224C0": "0x801224C0",
+        "D_801224C4": "0x801224C4",
+        "D_80122514": "0x80122514",
+        "D_80122520": "0x80122520",
+        "D_80122524": "0x80122524",
+        "D_80122530": "0x80122530",
+        "D_80122538": "0x80122538",
+        "D_8012253C": "0x8012253C",
+        "D_80122540": "0x80122540",
+        "D_80122548": "0x80122548",
+        "D_80122554": "0x80122554",
+        "D_8012255C": "0x8012255C",
+        "D_80122588": "0x80122588",
+        "D_8012258C": "0x8012258C",
+        "D_8012D79C": "0x8012D79C",
+        "D_8012DD30": "0x8012DD30",
+        "D_80133250": "0x80133250",
+        "D_80133254": "0x80133254",
+        "D_80133258": "0x80133258",
+        "D_80133260": "0x80133260",
+        "D_80136970": "0x80136970",
+        "D_80136974": "0x80136974",
+        "D_80136998": "0x80136998",
+        "D_801369A0": "0x801369A0",
+        "func_80013AF0": "0x80013AF0",
+        "func_800179D4": "0x800179D4",
+        "func_80017A38": "0x80017A38",
+        "func_800258D4": "0x800258D4",
+        "func_8002B608": "0x8002B608",
+        "func_80065980": "0x80065980",
+        "func_8006EFBC": "0x8006EFBC",
+        "func_8006F28C": "0x8006F28C",
+        "func_80072680": "0x80072680",
+        "func_80073250": "0x80073250",
+        "func_80073B74": "0x80073B74",
+        "func_80077D7C": "0x80077D7C",
+        "func_80078E94": "0x80078E94",
+        "func_80078FD0": "0x80078FD0",
+        "func_8008A1D0": "0x8008A1D0",
+        "func_8008EBFC": "0x8008EBFC",
+        "func_8008F114": "0x8008F114",
+        "func_8008FA58": "0x8008FA58"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name (ParticleUpdate at 0x80073A68); no SF1/SF2 source exists. Fresh C from the SF3 disassembly with two GNU nested inline helpers; uses the established sf3/scratchpad.h SF_SCRATCHPAD_CALL macro (inline asm, allowed by user decision); copilot sweep round 14",
+      "target_sha256": "ed9bd3645505cb6b92f6e0988d4e58aeacf90765458f47cb73e95ad7ed656cf1"
     }
   ]
 }

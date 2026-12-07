@@ -840,6 +840,22 @@ register-asm hints, no invented flags. `sf_func_8002B138` uses the established `
 
 US totals after this round: 715,956 / 1,150,196 code bytes (62.25%) across 2,779 exact placements.
 
+## Copilot round 14
+
+4 new exact MAIN C placements, 4,664 bytes. Screened for forcing: no `volatile`, no empty `__asm__` barriers, no
+register-asm hints, no invented flags. `CobjLoop` uses a file-local scratchpad-call macro in the style of
+`sf3/scratchpad.h`, and `ParticleUpdate` uses the established `SF_SCRATCHPAD_CALL` macro (inline asm, allowed by
+user decision). `ParticleUpdate` writes two small helpers as GNU nested `auto inline` functions (SF1 technique) to
+reproduce retail inlining.
+
+| SF3 site | Name | Bytes | Kind / pad |
+|---|---|---:|---|
+| MAIN `0x8009A4AC` | `CobjLoop` | 1112 | C; pad 8; SYPHON.MAP name |
+| MAIN `0x80094670` | `sf_func_80094670` | 792 | C; pad 8; segment-plane update |
+| MAIN `0x80078564` | `ParticleDisplayPolyWorld` | 1112 | C; pad 8; `-G8 --dont-force-G0`, absolute-extern aliases; inventory start `0x80078554` was mis-bounded (16-byte epilogue tail of `ParticleTransformWorldToScreen`) |
+| MAIN `0x800791AC` | `ParticleUpdate` | 1648 | C; `-G8 --dont-force-G0`, absolute-extern aliases; nested inline helpers |
+
+US totals after this round: 720,620 / 1,150,196 code bytes (62.65%) across 2,783 exact placements.
 ## Edge-caller pointer width
 
 The [existing caller](../src/recovered/i_friendly_gobj_handle_edges.c) now strips
