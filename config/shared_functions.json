@@ -53952,6 +53952,250 @@
         "bytes": 4
       },
       "target_sha256": "4f942c5955400dde4ecc11c125c5fbcada7d90fad7fb0220e7c1790b33a10d35"
+    },
+    {
+      "name": "iDrawCrossbowCursor",
+      "source_path": "src/recovered/i_draw_crossbow_cursor.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8005CA30",
+      "size": 880,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "initWord_80121A80": "0x80121A80",
+        "rand": "0x800F6F60",
+        "rcos": "0x800F92A4",
+        "rsin": "0x800F9344"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name; fresh C from the SF3 disassembly, copilot sweep round 9",
+      "target_sha256": "f6d30df171c3278022fdec017074de9f53ce3799210eff29f07d834fd0f126b3"
+    },
+    {
+      "name": "iGameCameraUpdateTargetBasePosition",
+      "source_path": "src/recovered/i_game_camera_update_target_base_position.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80034ABC",
+      "size": 916,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "D_8010C114": "0x8010C114",
+        "EGSMathFIXMul": "0x80010654",
+        "EGSMath_VectorModulus": "0x800231BC",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "CameraSetTarget": "0x8002FCD0",
+        "RotMatrixYXZ": "0x800F9938",
+        "memset": "0x800F6F00"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name; fresh C from the SF3 disassembly, copilot sweep round 9",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "894362b3ca036229d35840c42303854fbfa1a714ad0889b624d297ccb2fcce7a"
+    },
+    {
+      "name": "iAnimateLetterbox",
+      "source_path": "src/recovered/i_animate_letterbox.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80062740",
+      "size": 960,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "iModifyAnimateFactor": "0x8005ED6C",
+        "EGSDisplayAddPoly": "0x80012960",
+        "EGSDisplayDeletePoly": "0x800129C8"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name; fresh C from the SF3 disassembly, copilot sweep round 9",
+      "target_sha256": "19a9dec938580250ebcec09b1ee5296edbe429e0ab711df7b8bac81031a21140"
+    },
+    {
+      "name": "ParticlePoolAllocate",
+      "source_path": "src/recovered/particle_pool_allocate.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8006F2F4",
+      "size": 968,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "D_801224B4": "0x801224B4",
+        "numActiveGroups": "0x8012253C",
+        "numGroups": "0x80122570",
+        "D_80122510": "0x80122510",
+        "particleGroupPool": "0x8012255C",
+        "particleInitFlag": "0x80122528",
+        "numActiveParticles": "0x80122558",
+        "particleInitLife": "0x801224A4",
+        "D_80122550": "0x80122550",
+        "D_801332C0": "0x801332C0",
+        "particleGroupAdd": "0x8006EC94"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name; fresh C from the SF3 disassembly, copilot sweep round 9",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "02bd61770f6dc1649bb659fce72d94c691175d829cad56d1c985e0ca219e1306"
+    },
+    {
+      "name": "TextReplaceString",
+      "source_path": "src/recovered/text_replace_string.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800AAC9C",
+      "size": 988,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "iGetString": "0x800A82D0",
+        "Textstrlen": "0x800A8E00",
+        "iTextAllocateSpriteBlock": "0x800A8E58",
+        "EGSDisplayDeleteChar": "0x8001289C",
+        "EGSDisplayAddChar": "0x80012834",
+        "strlen": "0x800FB5B4",
+        "iTextGetButton": "0x800AB858",
+        "func_800AB6CC": "0x800AB6CC",
+        "iPlaceString": "0x800A8310",
+        "gSystemTick": "0x801223B8",
+        "gTextCamera": "0x80122720"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name; fresh C from the SF3 disassembly, copilot sweep round 9",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "d21f50dff8698b3490d690264ae8bb854c7de6da8de474909a01d8d2f295a9ce"
+    },
+    {
+      "name": "iCobjForceExitFromHotboxesInActiveSectors",
+      "source_path": "src/recovered/i_cobj_force_exit_from_hotboxes_in_active_sectors.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8009A904",
+      "size": 772,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gPlayerInfo": "0x8012D79C",
+        "gLevData": "0x80122430",
+        "gTerrSectorCount": "0x801223B0",
+        "gTerrSector": "0x801223D0",
+        "gCobjDummySector_RotBox": "0x80139B6C",
+        "gCobjDummySector_Gobj": "0x80139C04",
+        "HotboxCallback": "0x800A76AC",
+        "EGSDisplayGetSectorRotBoxList": "0x80016F18",
+        "iHotboxAddToQueue": "0x800A80B8"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name; fresh C from the SF3 disassembly, copilot sweep round 9",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "b75f236124585fae878f4729bb5c0b559ef96afd7e406668feb56e0dd3d83bf5"
+    },
+    {
+      "name": "ParticleFloorObjDispatch",
+      "source_path": "src/recovered/particle_floor_obj_dispatch.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800799A8",
+      "size": 324,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gameObjectsInfo": "0x80121BFC",
+        "gParticleFloorY": "0x80122518",
+        "func_80168288": "0x80168288"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name; fresh C from the SF3 disassembly, copilot sweep round 9",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "7950bcd88a31a5cd7689be676ff995f3db420962f79b2d77a593e54dfdb4f275"
+    },
+    {
+      "name": "iJoystickModifyVirtualStickDestination",
+      "source_path": "src/recovered/i_joystick_modify_virtual_stick_destination.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800526F0",
+      "size": 688,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name; fresh C from the SF3 disassembly, copilot sweep round 9",
+      "target_sha256": "29ae570ce1a5240592c5251b9e5515e77ea56f021f3e03f90eb8782e71405f7e"
+    },
+    {
+      "name": "ObjectBeamLightConsider",
+      "source_path": "src/recovered/object_beam_light_consider.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80047A14",
+      "size": 972,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gameObjectsInfo": "0x80121BFC",
+        "gGobjArray": "0x80121C00",
+        "gExploDir": "0x80116D40",
+        "ObjectBeamSetFlashlightParams": "0x80047984",
+        "EGSMathFIXMul": "0x80010654",
+        "EGSFrameRemoveNode": "0x80024B28",
+        "EGSFrameSetPosition": "0x800258D4",
+        "EGSFrameSetOrientation": "0x80025B64",
+        "EGSFrameAddNode": "0x8002497C"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name; fresh C from the SF3 disassembly, copilot sweep round 9",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "a2760cef25d3a1e7513a354c79aec736e1b0714b111bda04c4444bd155611e47"
+    },
+    {
+      "name": "ParticleFireShow",
+      "source_path": "src/recovered/particle_fire_show.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80072DF4",
+      "size": 924,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {"_gp": "0x80121938", 
+        "gameObjectsInfo": "0x80121BFC",
+        "gGobjArray": "0x80121C00",
+        "gLevelGameObjCount": "0x801222B4",
+        "gTaserGobjID": "0x8012246C",
+        "particleInitFlag": "0x80122528",
+        "sf_particle_fire_direction_8010a820": "0x8010D520",
+        "rand": "0x800F6F60",
+        "ParticleInitLifeColorNoInfrared": "0x8006F944",
+        "ParticleInitEmitterPoint": "0x8006F6BC",
+        "sf3_level_get_path_info_role": "0x8002DF1C",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "particleMakeMask": "0x800751E8",
+        "ParticleInitDirection": "0x8006FAA0",
+        "ParticleInitEffectTexture": "0x80072360"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name; fresh C from the SF3 disassembly, copilot sweep round 9",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "817b53bd6c2db454e4d4426e8bde5fb7c427dbadc46d9cd273f64d89adea5241"
     }
   ]
 }

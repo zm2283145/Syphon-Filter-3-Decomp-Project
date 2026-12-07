@@ -736,6 +736,30 @@ never reads.
 US totals after this round: 687,704 / 1,150,196 exact code bytes (59.79%), 2,750 placements; shared_functions 1,900 rows / 463,660 B.
 Regional MAIN: `SCES_036.97` 1,731 functions / 414,476 bytes, the other versions 1,687-1,689; regional overlays unchanged.
 
+## Copilot round 9
+
+10 new exact MAIN C placements, 8,392 bytes, fresh C from the SF3 disassembly (SF2 prototype map names). No
+hand-written asm, SDK or data. Screened for forcing: no `volatile`, no empty `__asm__` barriers, no invented flags.
+Existing authenticated settings only: `--expand-div` on `iDrawCrossbowCursor` (retail divide trap checks) and
+`-G8 --dont-force-G0` with `_gp` `0x80121938` on the four routines that use gp-relative globals.
+`ParticleFireShow` also gained its missing `_gp` symbol. In the PAL builds `iDrawCrossbowCursor` and
+`iAnimateLetterbox` differ from US and are listed as `changed_in_region`.
+
+| SF3 site | Name | Bytes | Kind / pad |
+|---|---|---:|---|
+| MAIN `0x8005CA30` | `iDrawCrossbowCursor` | 880 | C |
+| MAIN `0x80034ABC` | `iGameCameraUpdateTargetBasePosition` | 916 | C; pad 12 |
+| MAIN `0x80062740` | `iAnimateLetterbox` | 960 | C |
+| MAIN `0x8006F2F4` | `ParticlePoolAllocate` | 968 | C; pad 8 |
+| MAIN `0x800AAC9C` | `TextReplaceString` | 988 | C; pad 4 |
+| MAIN `0x8009A904` | `iCobjForceExitFromHotboxesInActiveSectors` | 772 | C; pad 12 |
+| MAIN `0x800799A8` | `ParticleFloorObjDispatch` | 324 | C; pad 12 |
+| MAIN `0x800526F0` | `iJoystickModifyVirtualStickDestination` | 688 | C |
+| MAIN `0x80047A14` | `ObjectBeamLightConsider` | 972 | C; pad 4 |
+| MAIN `0x80072DF4` | `ParticleFireShow` | 924 | C; pad 4 |
+US totals after this round: 696,096 / 1,150,196 exact code bytes (60.52%), 2,760 placements; shared_functions 1,910 rows / 472,052 B.
+Regional MAIN: `SCES_036.97` 1,741 functions / 422,868 bytes, the other versions 1,695-1,697; regional overlays unchanged.
+
 ## Edge-caller pointer width
 
 The [existing caller](../src/recovered/i_friendly_gobj_handle_edges.c) now strips
