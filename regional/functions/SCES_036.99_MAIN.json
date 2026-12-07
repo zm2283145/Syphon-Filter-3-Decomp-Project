@@ -2,9 +2,9 @@
  "version": "SCES_036.99_MAIN",
  "executable_sha256": "3a995986a211d85fc71858e87e291f87a934c6e1eb91eabbc356d038d5b0b8e4",
  "runtime_gp": "0x80121634",
- "us_manifest_functions": 1941,
- "verified_functions": 1723,
- "verified_bytes": 433956,
+ "us_manifest_functions": 1950,
+ "verified_functions": 1732,
+ "verified_bytes": 446152,
  "functions": [
   {
    "name": "BillboardAnimate",
@@ -6485,6 +6485,26 @@
    "location_evidence": "unique_relocation_masked_occurrence"
   },
   {
+   "name": "iGameCameraCut",
+   "source_path": "src/recovered/i_game_camera_cut.c",
+   "us_address": "0x80034FCC",
+   "address": "0x8003509C",
+   "size": 1324,
+   "target_sha256": "821517d2ca9e6dfc4f121398c7989a17d34e4f60c8cdb0bb1c6f131999ee40be",
+   "bytes_identical_to_us": false,
+   "source_sha256": "c4bd42b7803eedacb2519a088ba970ae3ee84b4f540acb18b012734930100071",
+   "group_linker_symbols": {
+    "CameraSetMoveValue": "0x8002FC90",
+    "iGameCameraCalculateWorldRelativeOffset": "0x80031F8C",
+    "iGameCameraUpdateTargetBasePosition": "0x80034B8C",
+    "iGameCameraUpdateTargetCircleAngle": "0x80034708",
+    "iGameCameraUpdateTargetLookAtPoint": "0x80034F20",
+    "iGameCameraUpdateTargetOffset": "0x80034B50",
+    "iGameCameraUpdateTargetOffsetAngle": "0x80033BAC"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
    "name": "iGameCameraNoCut",
    "source_path": "src/recovered/i_game_camera_no_cut.c",
    "us_address": "0x800354F8",
@@ -7943,6 +7963,27 @@
     "gPlayerInfo": "0x8012D484",
     "npcGrenadeThrowerID": "0x80122300",
     "sf_gPlayer2Info": "0x8012DA18"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
+   "name": "PhysicsCalculateInitialVelocityForTrajectory",
+   "source_path": "src/recovered/physics_calculate_initial_velocity_for_trajectory.c",
+   "us_address": "0x80041190",
+   "address": "0x80041260",
+   "size": 1152,
+   "target_sha256": "aa8f943cbb66458d9bb86e70ef3f27d75669cecd9700a7e1d2d2f8ea8e338e9d",
+   "bytes_identical_to_us": false,
+   "source_sha256": "bf5c625890491bd99b4ab0b5adf1dacc10d42805a2e56325abcf97da4a60a56d",
+   "group_linker_symbols": {
+    "EGSGeometryINT_VectorGetAngleFromXZPlane": "0x80028198",
+    "EGSMathFIXDiv": "0x80010698",
+    "EGSMathFIXMul": "0x80010654",
+    "EGSMath_VectorModulus": "0x80023278",
+    "GTEMath_VectorNormal": "0x80010B14",
+    "SquareRoot12": "0x800F9058",
+    "rcos": "0x800F90F8",
+    "rsin": "0x800F9198"
    },
    "location_evidence": "unique_relocation_masked_occurrence"
   },
@@ -11202,6 +11243,23 @@
     "_gp": "0x80121634",
     "particleTaserState": "0x801221FC",
     "sf3_pause_object_mode": "0x80066F40"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
+   "name": "JoystickGobjTurn",
+   "source_path": "src/recovered/joystick_gobj_turn.c",
+   "us_address": "0x80056C88",
+   "address": "0x80056D58",
+   "size": 1316,
+   "target_sha256": "cac8de1d003b0820aac4401af49b8a3ba14a61b476dfc615a2a337b8020cad4e",
+   "bytes_identical_to_us": false,
+   "source_sha256": "1e6e562bce23c343bbd799c68e04e48e775689ec1b05efa05bb79dabb4a42234",
+   "group_linker_symbols": {
+    "D_8010D0A8": "0x8010CDF8",
+    "RotMatrixYXZ": "0x800F978C",
+    "memset": "0x800F6C18",
+    "ratan2": "0x800F2CD8"
    },
    "location_evidence": "unique_relocation_masked_occurrence"
   },
@@ -19155,6 +19213,24 @@
    "location_evidence": "unique_relocation_masked_occurrence"
   },
   {
+   "name": "iCollisionGobjUpdateRotation",
+   "source_path": "src/recovered/i_collision_gobj_update_rotation.c",
+   "us_address": "0x80093E54",
+   "address": "0x80093DE4",
+   "size": 1308,
+   "target_sha256": "9ac29b185315f8a08354204fe08b8a865e99e261764cb875312e5d1e1376905d",
+   "bytes_identical_to_us": false,
+   "source_sha256": "e8bc81bd91cb456b7e286aeae7c116f733decc52311b22bf60f3af3313a484ff",
+   "group_linker_symbols": {
+    "EGSMathFIXMul": "0x80010654",
+    "GTEMath_VectorNormal": "0x80010B14",
+    "PhysicsGobjDampenRotation": "0x8003AA98",
+    "PhysicsGobjTriggerRotation": "0x8003A8C8",
+    "mCollisionDetectorOffset": "0x8010D4B0"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
    "name": "CollisionGobjSetLowCeilingBox",
    "source_path": "src/recovered/collision_low_ceiling_set.c",
    "us_address": "0x80094370",
@@ -19310,6 +19386,26 @@
    "group_linker_symbols": {
     "iCollisionGobjBasicUpdate_Path": "0x800957B0",
     "iCollisionPathZeroVector": "0x8010D4B0"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
+   "name": "iCollisionGobjBasicUpdate_Floor",
+   "source_path": "src/recovered/i_collision_gobj_basic_update_floor.c",
+   "us_address": "0x80095D74",
+   "address": "0x80095D04",
+   "size": 1456,
+   "target_sha256": "62a31ba589222a705721556b2a426ef623862af6dfedc1f6f728dec5319c1b2f",
+   "bytes_identical_to_us": false,
+   "source_sha256": "3457a884014fe6c29da1fafb8cea359fcf7452bccafb8c0dd329dd9e96544533",
+   "group_linker_symbols": {
+    "CollisionGobjRegisterShake": "0x800972FC",
+    "EGSMathFIXMul": "0x80010654",
+    "MovementGobjUpdatePosition": "0x80069D78",
+    "MovementGobjUpdateVelocity": "0x8006A73C",
+    "iCollisionGobjUpdateRotation": "0x80093DE4",
+    "mCollisionDetectorOffset": "0x8010D4B0",
+    "memset": "0x800F6C18"
    },
    "location_evidence": "unique_relocation_masked_occurrence"
   },
@@ -25597,6 +25693,33 @@
    "location_evidence": "unique_relocation_masked_occurrence"
   },
   {
+   "name": "iFaceCollisionFirstPass_Camera",
+   "source_path": "src/recovered/i_face_collision_first_pass_camera.c",
+   "us_address": "0x800B78EC",
+   "address": "0x800B7600",
+   "size": 1320,
+   "target_sha256": "01ab15a1cd225de0bf7bafa38c691fb98c8f270574077fe1c6ccaf0cc57b002b",
+   "bytes_identical_to_us": false,
+   "source_sha256": "b08cea610b15bd4bd9ba0944a2f27ad2feb46d58907d619af8aad5d21da146d0",
+   "group_linker_symbols": {},
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
+   "name": "iCollisionGetIntersectSphere2FacePlane",
+   "source_path": "src/recovered/i_collision_get_intersect_sphere2_face_plane.c",
+   "us_address": "0x800B8958",
+   "address": "0x800B866C",
+   "size": 1164,
+   "target_sha256": "203024bf984e78285fe504a3ef76a67036bb486242984fd66a9d88565718ec5d",
+   "bytes_identical_to_us": false,
+   "source_sha256": "e037fc9e02af263c1e2e758b03cf5d5f466af77f970f98b8d2a17a248648b1af",
+   "group_linker_symbols": {
+    "EGSMathFIXDiv": "0x80010698",
+    "EGSMathFIXMul": "0x80010654"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
    "name": "iCollisionGetIntersectSphere2Face",
    "source_path": "src/recovered/collision_intersect_sphere_face.c",
    "us_address": "0x800B8DE4",
@@ -25626,6 +25749,21 @@
     "D_80140958": "0x80140640",
     "D_80140988": "0x80140670",
     "_gp": "0x80121634"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
+   "name": "iFaceCollisionFirstPass_Human",
+   "source_path": "src/recovered/i_face_collision_first_pass_human.c",
+   "us_address": "0x800BA114",
+   "address": "0x800B9E28",
+   "size": 1984,
+   "target_sha256": "c5556a720645a0cae561103afbbd2e156a86af66b1fc0115479bf51c333b1978",
+   "bytes_identical_to_us": false,
+   "source_sha256": "533dc4b4b2069c3dad950b1759d5bf611e4ab543a3b69c715bcd18f19fb1c01a",
+   "group_linker_symbols": {
+    "gGobjArray": "0x80121904",
+    "iCollisionAugmentBox": "0x800B6EA4"
    },
    "location_evidence": "unique_relocation_masked_occurrence"
   },
@@ -26554,6 +26692,49 @@
     "_gp": "0x80121634",
     "gTunnelCount": "0x80121DB4",
     "gTunnelMode": "0x80121DB6"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
+   "name": "UpdateScenery",
+   "source_path": "src/recovered/update_scenery.c",
+   "us_address": "0x800C5CD4",
+   "address": "0x800C59E8",
+   "size": 1172,
+   "target_sha256": "3dfb87e306444e093ee9cd4e97f990af931c07848f50c5fbdcb13d1fb44e692f",
+   "bytes_identical_to_us": false,
+   "source_sha256": "380b1913a784432811ed15b677483d8cf1c74d61e9f202e6d18d99b83741a5ae",
+   "group_linker_symbols": {
+    "CobjAddBulletCollisionBoxGobj": "0x80099CA4",
+    "CobjRemoveBulletCollisionBoxGobj": "0x80099DC4",
+    "D_8010E38C": "0x8010E08C",
+    "D_8010E398": "0x8010E098",
+    "D_80119D58": "0x80119A54",
+    "EGSDisplayAddAnim": "0x80012E00",
+    "EGSDisplayDeleteAnim": "0x80012E9C",
+    "InitScenery": "0x800C5998",
+    "InterfaceMessage": "0x80063958",
+    "SysPostMessage": "0x8002B6D8",
+    "_gp": "0x80121634",
+    "gCameraArray": "0x80123348",
+    "gGobjArray": "0x80121904",
+    "gPlayerInfo": "0x8012D484",
+    "gSceneryAnims": "0x80141058",
+    "gSceneryCount": "0x80121DB0",
+    "gSceneryMasterAnimCount": "0x80121DAE",
+    "gSceneryMasterAnims": "0x80141088",
+    "gTrackBase": "0x8012246C",
+    "gTrackOffset": "0x80121DA8",
+    "gTrainSpeed": "0x80121DA4",
+    "gTunnelCount": "0x80121DB4",
+    "gTunnelMode": "0x80121DB6",
+    "mPersistentText": "0x80121DA0",
+    "mSceneryKindModels": "0x80119A48",
+    "mSceneryLastActive": "0x80121DC0",
+    "mSceneryNeedsInit": "0x80121DC4",
+    "mSceneryResetByte": "0x80121DB8",
+    "mScenerySlotModels": "0x801410B8",
+    "rand": "0x800F6C78"
    },
    "location_evidence": "unique_relocation_masked_occurrence"
   },

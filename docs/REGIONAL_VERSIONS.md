@@ -131,11 +131,11 @@ Generated from `regional/functions/*.json`. Counts are per version and overlap h
 
 | Version | Verified functions | Verified bytes | of main code | Region-specific C | US routines changed in region |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `SCES_036.97_MAIN` | 1,769 | 454,828 | 1,029,680 | 2 | 7 |
-| `SCES_036.98_MAIN` | 1,724 | 434,552 | 1,029,116 | 4 | 40 |
-| `SCES_036.99_MAIN` | 1,723 | 433,956 | 1,028,704 | 4 | 40 |
-| `SCES_037.00_MAIN` | 1,724 | 434,552 | 1,029,116 | 4 | 40 |
-| `SCES_037.01_MAIN` | 1,725 | 434,756 | 1,029,116 | 4 | 39 |
+| `SCES_036.97_MAIN` | 1,778 | 467,024 | 1,029,680 | 2 | 7 |
+| `SCES_036.98_MAIN` | 1,733 | 446,748 | 1,029,116 | 4 | 40 |
+| `SCES_036.99_MAIN` | 1,732 | 446,152 | 1,028,704 | 4 | 40 |
+| `SCES_037.00_MAIN` | 1,733 | 446,748 | 1,029,116 | 4 | 40 |
+| `SCES_037.01_MAIN` | 1,734 | 446,952 | 1,029,116 | 4 | 39 |
 
 In PAL-E the changed US routines are `EGSDeviceGraphicsInit`, `EGSDisplayAddMovie`,
 `EGSDisplayDeleteMovie`, `EGSDisplaySortScreenOverlay`, `InterfaceSetClientRegion`, `SysStopMovie`

@@ -873,6 +873,62 @@ position/size; none has SF1/SF2 source, so all are fresh C from the SF3 disassem
 | MAIN `0x8007587C` | `ParticleGlassPaneWall` | 2196 | C; `-G8 --dont-force-G0 --expand-div`, absolute-extern aliases; register hint (see above) |
 
 US totals after this round: 728,056 / 1,150,196 code bytes (63.30%) across 2,788 exact placements.
+## Copilot round 16
+
+9 new exact MAIN C placements, 12,196 bytes. All names come from the SF2 prototype SYPHON.MAP (same sizes); none has
+SF1/SF2 source, so all are fresh C from the SF3 disassembly. Forcing screen: no `volatile` and no empty `__asm__`
+barriers. Constructs to review:
+
+- `PhysicsCalculateInitialVelocityForTrajectory` carries one documented local register-variable hint (`t` in `$3`,
+  emits no instructions), the SF1 last-resort technique.
+- `iCollisionGobjUpdateRotation` routes two clamps through a nested `iPositive(v, isNine)` helper
+  (`v > lo ? v : 0`) whose second operand is the real flag, which reproduces the retail register choice. It is a
+  reconstruction choice, flagged here for review.
+- `JoystickGobjTurn` declares `int32_t unused[6]` for retail's empty sp+0x10..0x27 frame slots (established repo
+  idiom, as in `collision_gobj_update_in_air.c`), and reuses the angle-wrap nested `auto inline` helper from
+  `i_joystick_update_target_angle.c`.
+- `iFaceCollisionFirstPass_Camera` / `_Human` write the tri/quad bounds tests as GNU nested `auto inline` helpers
+  (SF1 technique). `_Human` keeps the shift vector and vertex array as sibling-block locals so they share retail's
+  sp+0x50 slot. Its face index uses the repo's `(uint32_t)(x << 18) >> 22` idiom.
+
+| SF3 site | Name | Bytes | Flags |
+|---|---|---:|---|
+| MAIN `0x800C5CD4` | `UpdateScenery` | 1172 | `-G8 --dont-force-G0 --expand-div`, absolute-extern aliases |
+| MAIN `0x80041190` | `PhysicsCalculateInitialVelocityForTrajectory` | 1152 | `-G8 --expand-div`; register hint |
+| MAIN `0x800B8958` | `iCollisionGetIntersectSphere2FacePlane` | 1164 | `-G8 --expand-div` |
+| MAIN `0x80034FCC` | `iGameCameraCut` | 1324 | `-G8` |
+| MAIN `0x80093E54` | `iCollisionGobjUpdateRotation` | 1308 | `-G8` |
+| MAIN `0x800B78EC` | `iFaceCollisionFirstPass_Camera` | 1320 | `-G8` |
+| MAIN `0x80056C88` | `JoystickGobjTurn` | 1316 | `-G8` |
+| MAIN `0x80095D74` | `iCollisionGobjBasicUpdate_Floor` | 1456 | `-G8` |
+| MAIN `0x800BA114` | `iFaceCollisionFirstPass_Human` | 1984 | `-G8` |
+
+US totals after this round: 740,252 / 1,150,196 code bytes (64.36%), 2,797 placements. Regional verified MAIN totals: 036.97 1,778 / 467,024 B; 036.98 1,733 / 446,748; 036.99 1,732 / 446,152; 037.00 1,733 / 446,748; 037.01 1,734 / 446,952.
+
+### Unpublished near misses at the stop (2026-12-07)
+
+These are private, gitignored drafts in the Copilot worktree's `local/work`, not committed. Resume from the noted
+blocker. None of them is published or credited.
+
+| SF3 site | Name (SF2 MAP) | Bytes | Best diff | Blocker |
+|---|---|---:|---:|---|
+| MAIN `0x80023DA8` | `EGSMathINT_Solve3LinearEquationsIn3Unknowns` | 1772 | 796 (first draft) | Logic fully decoded (pivot search, three scaled elimination stages via `EGSMathINT_ValueGetScaleForMultiplication`, back-substitution); only one compile tried, `-G8 --expand-div` |
+| MAIN `0x8007BD0C` | `NPCPutFireOnNPCMove` | 1020 | 9 | anim/bone-index register order in the NULL-npc loop |
+| MAIN `0x8008DC04` | `DamageGOBJ` (SF2 port) | 1432 | 21 | global-alloc swap weapon/amount; one register hint reaches 2 diffs |
+| MAIN `0x80048684` | ObjectSetLightState-like | 852 | 23 | player-list loop scheduling/regalloc |
+| MAIN `0x80064858` | grid-lines helper | 276 | 24 | x0/top register swap |
+| MAIN `0x80016F80` | EGSDisplayStopLevel-like | 156 | 18 | two masked stores scheduling |
+| MAIN `0x80063358` | `iInterfaceDoScope` | 1156 | 28 blocks | sched1/regalloc around rsin/rcos |
+| MAIN `0x8005C508` | `iDrawSniperCursor` | 1320 | 132 | w/h register allocation |
+| MAIN `0x80066208` | `WeaponDrop` | 1328 | 217 | loop store order, drop-flag join copy, tail scheduling |
+| MAIN `0x80075228` | `ParticleGlassPaneWallShatter` | 1620 | 156 | s5 constant held across compares; dx/dy priority |
+| MAIN `0x80013154` | `iEGSDisplaySort` | 1652 | 334 | global-alloc of `&gOtbl` vs `saved` |
+
+Untried named candidates (SF2 MAP name, same size): `0x80037F94` iGameCameraScrimUpdate (1912),
+`0x80043E98` iCASProcessAnim (1912), `0x8006FB44` ParticleStart (1836; SF1 has C but SF3's body diverges and SF1 needs
+an `"=m"` barrier), `0x80030B64` iCameraSeekToTarget (1800), `0x800C356C` iBonesModRotateLeg (1760), `0x800C14BC`
+iEGSLensFlareGetCandidateLightSourcesAndCalculateBrightnesses (1436).
+
 ## Edge-caller pointer width
 
 The [existing caller](../src/recovered/i_friendly_gobj_handle_edges.c) now strips

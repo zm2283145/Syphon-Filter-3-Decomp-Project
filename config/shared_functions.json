@@ -55062,6 +55062,228 @@
       "unowned_alignment_pad": {
         "bytes": 12
       }
+    },
+    {
+      "name": "UpdateScenery",
+      "source_path": "src/recovered/update_scenery.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800C5CD4",
+      "size": 1172,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=gPlayerInfo,gCameraArray,gGobjArray,D_80119D58,mSceneryKindModels,gSceneryMasterAnims,mScenerySlotModels,gSceneryAnims"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "InitScenery": "0x800C5C84",
+        "rand": "0x800F6F60",
+        "EGSDisplayAddAnim": "0x80012DE8",
+        "EGSDisplayDeleteAnim": "0x80012E84",
+        "CobjAddBulletCollisionBoxGobj": "0x80099D14",
+        "CobjRemoveBulletCollisionBoxGobj": "0x80099E34",
+        "SysPostMessage": "0x8002B608",
+        "InterfaceMessage": "0x80063870",
+        "gPlayerInfo": "0x8012D79C",
+        "gCameraArray": "0x80123660",
+        "gGobjArray": "0x80121C00",
+        "gTrackOffset": "0x801220C0",
+        "gTrackBase": "0x80122784",
+        "mPersistentText": "0x801220B8",
+        "gSceneryCount": "0x801220C8",
+        "gSceneryMasterAnimCount": "0x801220C6",
+        "gTunnelMode": "0x801220CE",
+        "gTunnelCount": "0x801220CC",
+        "mSceneryResetByte": "0x801220D0",
+        "mSceneryLastActive": "0x801220D8",
+        "mSceneryNeedsInit": "0x801220DC",
+        "gTrainSpeed": "0x801220BC",
+        "mSceneryKindModels": "0x80119D4C",
+        "gSceneryMasterAnims": "0x801413A0",
+        "mScenerySlotModels": "0x801413D0",
+        "gSceneryAnims": "0x80141370",
+        "D_80119D58": "0x80119D58",
+        "D_8010E38C": "0x8010E38C",
+        "D_8010E398": "0x8010E398"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name (same size, at SF2 0x800BD198); no SF1/SF2 source; fresh C from the SF3 disassembly. Whole function rebuilds byte-exact against SF3 retail; copilot sweep round 16",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "c75f25866c900ab35b4abf98d6430e321bcc18826a09b0d0b76fa234f929f82c"
+    },
+    {
+      "name": "PhysicsCalculateInitialVelocityForTrajectory",
+      "source_path": "src/recovered/physics_calculate_initial_velocity_for_trajectory.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80041190",
+      "size": 1152,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "EGSMath_VectorModulus": "0x800231BC",
+        "EGSGeometryINT_VectorGetAngleFromXZPlane": "0x800280DC",
+        "SquareRoot12": "0x800F9204",
+        "rsin": "0x800F9344",
+        "rcos": "0x800F92A4",
+        "EGSMathFIXDiv": "0x80010698",
+        "EGSMathFIXMul": "0x80010654",
+        "GTEMath_VectorNormal": "0x80010B14"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name (same size, at SF2 0x8003F00C); no SF1/SF2 source; fresh C from the SF3 disassembly. Whole function rebuilds byte-exact against SF3 retail; copilot sweep round 16",
+      "target_sha256": "e21daed468910fbff6dc2ea922239bc4794ea799ad214a12e85c503c3381dae6"
+    },
+    {
+      "name": "iCollisionGetIntersectSphere2FacePlane",
+      "source_path": "src/recovered/i_collision_get_intersect_sphere2_face_plane.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B8958",
+      "size": 1164,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "EGSMathFIXDiv": "0x80010698",
+        "EGSMathFIXMul": "0x80010654"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name (same size, at SF2 0x800B0324); no SF1/SF2 source; fresh C from the SF3 disassembly. Whole function rebuilds byte-exact against SF3 retail; copilot sweep round 16",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "3238c26c449f7fdf8d4cb37651f86ca680b15dc6db72b251aeb9d21d5117ee56"
+    },
+    {
+      "name": "iGameCameraCut",
+      "source_path": "src/recovered/i_game_camera_cut.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80034FCC",
+      "size": 1324,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8"
+      ],
+      "linker_symbols": {
+        "CameraSetMoveValue": "0x8002FBC0",
+        "iGameCameraUpdateTargetOffsetAngle": "0x80033ADC",
+        "iGameCameraUpdateTargetCircleAngle": "0x80034638",
+        "iGameCameraUpdateTargetOffset": "0x80034A80",
+        "iGameCameraCalculateWorldRelativeOffset": "0x80031EBC",
+        "iGameCameraUpdateTargetBasePosition": "0x80034ABC",
+        "iGameCameraUpdateTargetLookAtPoint": "0x80034E50"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name (same size, at SF2 0x800340B8); no SF1/SF2 source; fresh C from the SF3 disassembly. Whole function rebuilds byte-exact against SF3 retail; copilot sweep round 16",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "f946bfaa2b0c0cb8635068cfa8e3b9422680d28349313ed19107b791235cc99e"
+    },
+    {
+      "name": "iCollisionGobjUpdateRotation",
+      "source_path": "src/recovered/i_collision_gobj_update_rotation.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80093E54",
+      "size": 1308,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8"
+      ],
+      "linker_symbols": {
+        "EGSMathFIXMul": "0x80010654",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "PhysicsGobjTriggerRotation": "0x8003A7F8",
+        "PhysicsGobjDampenRotation": "0x8003A9C8",
+        "mCollisionDetectorOffset": "0x8010D760"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name (same size, at SF2 0x8008CA74); no SF1/SF2 source; fresh C from the SF3 disassembly; a small iPositive(v, isNine) helper keeps the retail register choice (documented in source). Whole function rebuilds byte-exact against SF3 retail; copilot sweep round 16",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "43ba48520f66442d697e10b2b4eb334b02fe0ab7ed561361d20897cf405b03a2"
+    },
+    {
+      "name": "iFaceCollisionFirstPass_Camera",
+      "source_path": "src/recovered/i_face_collision_first_pass_camera.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B78EC",
+      "size": 1320,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8"
+      ],
+      "linker_symbols": {},
+      "source_provenance": "SF2 prototype SYPHON.MAP name (same size, at SF2 0x800AF2C0); no SF1/SF2 source; fresh C from the SF3 disassembly; tri/quad bounds tests are GNU nested auto inline helpers (SF1 technique). Whole function rebuilds byte-exact against SF3 retail; copilot sweep round 16",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "0d54dd7a17eb96114373936c7a198eae3b58af08727e85a69ff023881a90ce16"
+    },
+    {
+      "name": "JoystickGobjTurn",
+      "source_path": "src/recovered/joystick_gobj_turn.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80056C88",
+      "size": 1316,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8"
+      ],
+      "linker_symbols": {
+        "ratan2": "0x800F2FC0",
+        "memset": "0x800F6F00",
+        "RotMatrixYXZ": "0x800F9938",
+        "D_8010D0A8": "0x8010D0A8"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name (same size, at SF2 0x80053268); no SF1/SF2 source; fresh C from the SF3 disassembly; unused frame array reproduces retail's empty stack slots (repo idiom), angle wrap is the nested auto inline helper from i_joystick_update_target_angle.c. Whole function rebuilds byte-exact against SF3 retail; copilot sweep round 16",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "b3bc77877c34183e004fb1778a800fb4ae078b391debe97e7623b1853db6286d"
+    },
+    {
+      "name": "iCollisionGobjBasicUpdate_Floor",
+      "source_path": "src/recovered/i_collision_gobj_basic_update_floor.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80095D74",
+      "size": 1456,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8"
+      ],
+      "linker_symbols": {
+        "mCollisionDetectorOffset": "0x8010D760",
+        "memset": "0x800F6F00",
+        "EGSMathFIXMul": "0x80010654",
+        "CollisionGobjRegisterShake": "0x8009736C",
+        "MovementGobjUpdatePosition": "0x80069C90",
+        "MovementGobjUpdateVelocity": "0x8006A654",
+        "iCollisionGobjUpdateRotation": "0x80093E54"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name (same size, at SF2 0x8008E978); no SF1/SF2 source; fresh C from the SF3 disassembly. Whole function rebuilds byte-exact against SF3 retail; copilot sweep round 16",
+      "target_sha256": "3b798b7e6013dd72130052b5510a0509cfb5f4b0f977e914ec20d4356846c9de"
+    },
+    {
+      "name": "iFaceCollisionFirstPass_Human",
+      "source_path": "src/recovered/i_face_collision_first_pass_human.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800BA114",
+      "size": 1984,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8"
+      ],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "iCollisionAugmentBox": "0x800B7190"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name (same size, at SF2 0x800B1890); no SF1/SF2 source; fresh C from the SF3 disassembly, sibling of iFaceCollisionFirstPass_Camera (same nested auto inline tests). Whole function rebuilds byte-exact against SF3 retail; copilot sweep round 16",
+      "target_sha256": "c1260af6aa7010557b939c1454aa1cd8f3a06c7d4dbdcf9a7ded461fc44b6dfd"
     }
   ]
 }
