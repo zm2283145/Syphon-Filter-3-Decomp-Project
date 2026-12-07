@@ -2,9 +2,9 @@
  "version": "SCES_036.97_MAIN",
  "executable_sha256": "f12c48e76a63b6029bd486be2cce2ac4aea63f0c57b511ed4aace040d9cc60e6",
  "runtime_gp": "0x80121A58",
- "us_manifest_functions": 1921,
- "verified_functions": 1749,
- "verified_bytes": 431304,
+ "us_manifest_functions": 1928,
+ "verified_functions": 1756,
+ "verified_bytes": 437260,
  "functions": [
   {
    "name": "BillboardAnimate",
@@ -488,6 +488,31 @@
     "EGSDisplaySortScreenOverlay": "0x80013B98",
     "_gp": "0x80121A58",
     "sf_ir_light_color_8011ed20": "0x80121B14"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
+   "name": "sf_func_80014054",
+   "source_path": "src/recovered/sf3_draw_object_table.c",
+   "us_address": "0x80014054",
+   "address": "0x8001406C",
+   "size": 516,
+   "target_sha256": "734c4958572c1adb8a1ac90d7d6733d35d4b2f448eac94dc014208075fe4db7a",
+   "bytes_identical_to_us": false,
+   "source_sha256": "ae33f33e6d47d4b635a8274912dd9c11a86029d3c1812a84d630da2b0db1207a",
+   "group_linker_symbols": {
+    "D_8012199C": "0x80121ABC",
+    "D_80122224": "0x8012234C",
+    "D_80122374": "0x8012249C",
+    "D_801240A0": "0x801241C8",
+    "GsOUT_PACKET_P": "0x80143004",
+    "_gp": "0x80121A58",
+    "func_80013AF0": "0x80013B08",
+    "func_8001896C": "0x800189A4",
+    "func_8001FD38": "0x8001FD70",
+    "func_8009B56C": "0x8009B654",
+    "func_800F3B10": "0x800F3BF8",
+    "func_800F3BB4": "0x800F3C9C"
    },
    "location_evidence": "unique_relocation_masked_occurrence"
   },
@@ -10247,6 +10272,30 @@
    "location_evidence": "unique_relocation_masked_occurrence"
   },
   {
+   "name": "ValidateTarget",
+   "source_path": "src/recovered/validate_target.c",
+   "us_address": "0x8004D8A4",
+   "address": "0x8004D974",
+   "size": 1232,
+   "target_sha256": "e35d7a424e1b4841230852535811def6cf5bf6d3e0e0fd395a5a7605d4b59af7",
+   "bytes_identical_to_us": false,
+   "source_sha256": "1d344ea59df40e4f80b31b2d7702bcd3349ac392297fa4c1255c9981a1ee309a",
+   "group_linker_symbols": {
+    "EGSDisplayGetFuzzyFoggedOutDistance": "0x80017D80",
+    "EGSFrameGetOrientation": "0x80025814",
+    "EGSGeometry_GetFuzzyXZDistancePoint2Point": "0x80027DBC",
+    "EGSGeometry_VectorGetXZAngleFromZAxis": "0x80028260",
+    "GTEMath_VectorNormal": "0x80010B14",
+    "TargetViewConeCheck": "0x800502AC",
+    "_gp": "0x80121A58",
+    "gGobjArray": "0x80121D28",
+    "gMultiPlayerFlag": "0x8012249C",
+    "gPlayerInfo": "0x8012D8C4",
+    "sf_gPlayer2Info": "0x8012DE58"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
    "name": "TargetInitGobj",
    "source_path": "src/recovered/target_init_gobj.c",
    "us_address": "0x8004E24C",
@@ -10354,6 +10403,34 @@
     "gMultiPlayerFlag": "0x8012249C",
     "gPlayerInfo": "0x8012D8C4",
     "mTargetTimerList": "0x8012FEBC"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
+   "name": "TargetAcquire",
+   "source_path": "src/recovered/target_acquire.c",
+   "us_address": "0x8004ED90",
+   "address": "0x8004EE60",
+   "size": 1384,
+   "target_sha256": "e97f0f1e6226eb0e3f9488ef0c2c15b26ed97f4edfdaa1e0b64d6906081b02a6",
+   "bytes_identical_to_us": false,
+   "source_sha256": "b42903307d473ddaf2b9f27891236c7b51ae46a99a0603e2a4d56b73146efbf1",
+   "group_linker_symbols": {
+    "CASRequestAction": "0x80043E94",
+    "FindTarget": "0x8004DE44",
+    "NPCChangingTarget": "0x8007A510",
+    "ResetProbTimers": "0x8004CFBC",
+    "TargetAcquireNext": "0x8004E4CC",
+    "ValidateTarget": "0x8004D974",
+    "_gp": "0x80121A58",
+    "func_8004CF0C": "0x8004CFDC",
+    "gGobjArray": "0x80121D28",
+    "gMultiPlayerFlag": "0x8012249C",
+    "gPlayerInfo": "0x8012D8C4",
+    "gWeaponInfo": "0x80132C98",
+    "gameObjectsInfo": "0x80121D24",
+    "iTargetCameraUpdate": "0x8004D898",
+    "sf_gPlayer2Info": "0x8012DE58"
    },
    "location_evidence": "unique_relocation_masked_occurrence"
   },
@@ -14116,6 +14193,22 @@
     "gGobjArray": "0x80121D28",
     "gPlayerInfo": "0x8012D8C4",
     "sf_gPlayer2Info": "0x8012DE58"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
+   "name": "iMovementGobjLean",
+   "source_path": "src/recovered/i_movement_gobj_lean.c",
+   "us_address": "0x8006D884",
+   "address": "0x8006D96C",
+   "size": 780,
+   "target_sha256": "cae6dcd68d8a53d5e120fc8eafe80c7caf7d35ff31397f63ab9a7308bc1c12b7",
+   "bytes_identical_to_us": false,
+   "source_sha256": "a1c9457dfed2b1143bad491fd1fb18850dcdf9cba3e3bc08ffa1997bc6854863",
+   "group_linker_symbols": {
+    "D_8010D4BC": "0x8010D5DC",
+    "_gp": "0x80121A58",
+    "func_800231BC": "0x80023278"
    },
    "location_evidence": "unique_relocation_masked_occurrence"
   },
@@ -21938,6 +22031,18 @@
    "location_evidence": "unique_relocation_masked_occurrence"
   },
   {
+   "name": "sf_func_800AB3CC",
+   "source_path": "src/recovered/sf3_fade_step_colors.c",
+   "us_address": "0x800AB3CC",
+   "address": "0x800AB4B4",
+   "size": 312,
+   "target_sha256": "7ac2b10eab0770ee381ec699e1b439e5a1bf3e3abf34098c5fd17630635b6117",
+   "bytes_identical_to_us": false,
+   "source_sha256": "5324fe22d2bff8be61fba3dad180a88b2fc8870018b66699b21cc387c179636d",
+   "group_linker_symbols": {},
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
    "name": "iTextDeleteString",
    "source_path": "src/recovered/text_delete_string.c",
    "us_address": "0x800AB504",
@@ -22407,6 +22512,31 @@
    "source_sha256": "c4e77311c3022898a6a485ebfc82442ec1090d30a456b9303d02b69c2a0a2d91",
    "group_linker_symbols": {
     "gUseStringTable": "0x8013C5A0"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
+   "name": "iUseSetUseString",
+   "source_path": "src/recovered/i_use_set_use_string.c",
+   "us_address": "0x800AD484",
+   "address": "0x800AD56C",
+   "size": 532,
+   "target_sha256": "c384f2d73dc9676bba6014f0076bde46ec568f76f0acc8412182c81676b395a8",
+   "bytes_identical_to_us": false,
+   "source_sha256": "107007141ff8d32fd03faf68011eb9290d3c1cdbbf606a128f63850fbeeb51bd",
+   "group_linker_symbols": {
+    "D_80121BFC": "0x80121D24",
+    "D_8012201C": "0x80122144",
+    "D_80122374": "0x8012249C",
+    "D_8012D79C": "0x8012D8C4",
+    "D_8012D88C": "0x8012D9B4",
+    "D_8012DD30": "0x8012DE58",
+    "_gp": "0x80121A58",
+    "func_80063900": "0x800639E8",
+    "func_800AC694": "0x800AC77C",
+    "func_800AD1C8": "0x800AD2B0",
+    "func_800AD3D4": "0x800AD4BC",
+    "func_800FB5B4": "0x800FB7D8"
    },
    "location_evidence": "unique_relocation_masked_occurrence"
   },
@@ -25862,6 +25992,23 @@
     "iCollisionCalculateRelocation": "0x800B734C",
     "iCollisionGetIntersectSphere2FacePlane": "0x800B8A40",
     "iCollisionIsIntersectPoint2CoplanarFace": "0x800B760C"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
+   "name": "sf_func_800B9C64",
+   "source_path": "src/recovered/sf3_object_floor_quad.c",
+   "us_address": "0x800B9C64",
+   "address": "0x800B9D4C",
+   "size": 1200,
+   "target_sha256": "f5349a9b80d84285700e7e9d22c1a2aca8ba7d774fd3ef1cd581e062fa52d253",
+   "bytes_identical_to_us": false,
+   "source_sha256": "7d9c2bce0dae125000d2f246a6e93803ebdd179ce87e016e102fb5b702273777",
+   "group_linker_symbols": {
+    "D_80122780": "0x801228A8",
+    "D_80140958": "0x80140A80",
+    "D_80140988": "0x80140AB0",
+    "_gp": "0x80121A58"
    },
    "location_evidence": "unique_relocation_masked_occurrence"
   },

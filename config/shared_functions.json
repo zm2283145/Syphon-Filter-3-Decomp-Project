@@ -54399,6 +54399,177 @@
       },
       "source_provenance": "SF2 round 27 exact C sf_func_8009FD28 (Syphon-Filter-2-Decomp-Project 6c20bdf8) ported by same-shape cross match with SF3 field/kind/global relocations; copilot sweep round 11",
       "target_sha256": "ce59be391aa828aa4708a943bca3713bfda5ec7948cdd5391b8aa16a37186a8b"
+    },
+    {
+      "name": "sf_func_800AB3CC",
+      "source_path": "src/recovered/sf3_fade_step_colors.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800AB3CC",
+      "size": 312,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "source_provenance": "Fresh C from the SF3 disassembly (no SF1/SF2 matched source); copilot sweep round 12",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "d84b13b2ce90c77fd6ab89b22ff56acc5d7c89458fb4db81b8361d9206a40911"
+    },
+    {
+      "name": "sf_func_80014054",
+      "source_path": "src/recovered/sf3_draw_object_table.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80014054",
+      "size": 516,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=GsOUT_PACKET_P,D_80122374"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "GsOUT_PACKET_P": "0x80142EDC",
+        "D_80122224": "0x80122224",
+        "D_8012199C": "0x8012199C",
+        "D_80122374": "0x80122374",
+        "D_801240A0": "0x801240A0",
+        "func_800F3B10": "0x800F3B10",
+        "func_800F3BB4": "0x800F3BB4",
+        "func_80013AF0": "0x80013AF0",
+        "func_8009B56C": "0x8009B56C",
+        "func_8001896C": "0x8001896C",
+        "func_8001FD38": "0x8001FD38"
+      },
+      "source_provenance": "Fresh C from the SF3 disassembly (no SF1/SF2 matched source); copilot sweep round 12",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "8af817a5a0357b2b270eeebaa45659de9bed24d63f5dce59b9630eb01745437e"
+    },
+    {
+      "name": "iUseSetUseString",
+      "source_path": "src/recovered/i_use_set_use_string.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800AD484",
+      "size": 532,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=D_80121BFC,D_80122374,D_8012D79C,D_8012DD30"
+      ],
+      "linker_symbols": {
+        "D_80121BFC": "0x80121BFC",
+        "D_8012201C": "0x8012201C",
+        "D_80122374": "0x80122374",
+        "D_8012D79C": "0x8012D79C",
+        "D_8012DD30": "0x8012DD30",
+        "D_8012DB74": "0x8012DB74",
+        "D_8012D88C": "0x8012D88C",
+        "func_800AC694": "0x800AC694",
+        "func_800AD1C8": "0x800AD1C8",
+        "func_800AD3D4": "0x800AD3D4",
+        "func_800FB5B4": "0x800FB5B4",
+        "func_80063900": "0x80063900",
+        "_gp": "0x80121938"
+      },
+      "source_provenance": "SYPHON.MAP name iUseSetUseString (already bound at this address by UseAddUseString); fresh C from the SF3 disassembly, copilot sweep round 12",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "2219038f6015fed66810bbf8597f624fadf6bd8bfde79ed5e20951c9f3677074"
+    },
+    {
+      "name": "iMovementGobjLean",
+      "source_path": "src/recovered/i_movement_gobj_lean.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8006D884",
+      "size": 780,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "D_8010D4BC": "0x8010D4BC",
+        "func_800231BC": "0x800231BC"
+      },
+      "source_provenance": "SYPHON.MAP name (claude/sf3-match-main 99fe6fc identification); C independently re-derived from the SF3 disassembly. The in-range else arm repeats the real assignment because retail stores the value twice; accepted by user decision (only for stores retail actually duplicates). copilot sweep round 12",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "f74b19b0257368b7c679433df6734c410758cff0ff8c133f221e26d2ea7c3c43"
+    },
+    {
+      "name": "sf_func_800B9C64",
+      "source_path": "src/recovered/sf3_object_floor_quad.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B9C64",
+      "size": 1200,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "D_80140958": "0x80140958",
+        "D_80140988": "0x80140988",
+        "D_80122780": "0x80122780",
+        "_gp": "0x80121938"
+      },
+      "source_provenance": "Fresh C from the SF3 disassembly (no SF1/SF2 matched source); copilot sweep round 12",
+      "target_sha256": "99023849e3d97a4719cf2c58ff2edc3d3c6b02f978ed8c2ddf6090b99260e8ee"
+    },
+    {
+      "name": "ValidateTarget",
+      "source_path": "src/recovered/validate_target.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8004D8A4",
+      "size": 1232,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayGetFuzzyFoggedOutDistance": "0x80017D48",
+        "EGSFrameGetOrientation": "0x80025758",
+        "EGSGeometry_GetFuzzyXZDistancePoint2Point": "0x80027D00",
+        "EGSGeometry_VectorGetXZAngleFromZAxis": "0x800281A4",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "TargetViewConeCheck": "0x800501DC",
+        "gGobjArray": "0x80121C00",
+        "gMultiPlayerFlag": "0x80122374",
+        "gPlayerInfo": "0x8012D79C",
+        "sf_gPlayer2Info": "0x8012DD30",
+        "_gp": "0x80121938"
+      },
+      "source_provenance": "SF2 round 29 exact C ValidateTarget (Syphon-Filter-2-Decomp-Project 0bc67b4f, SF2 0x8004C394) ported by same-shape cross match with SF3 field relocations; copilot sweep round 12",
+      "target_sha256": "512642e56e02660e5f8c27a269663bb343a733a33b07859661f66f87ae884310"
+    },
+    {
+      "name": "TargetAcquire",
+      "source_path": "src/recovered/target_acquire.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8004ED90",
+      "size": 1384,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "CASRequestAction": "0x80043DC4",
+        "FindTarget": "0x8004DD74",
+        "NPCChangingTarget": "0x8007A428",
+        "ResetProbTimers": "0x8004CEEC",
+        "TargetAcquireNext": "0x8004E3FC",
+        "gGobjArray": "0x80121C00",
+        "gMultiPlayerFlag": "0x80122374",
+        "gPlayerInfo": "0x8012D79C",
+        "gWeaponInfo": "0x80132B70",
+        "gameObjectsInfo": "0x80121BFC",
+        "iTargetCameraUpdate": "0x8004D7C8",
+        "sf_gPlayer2Info": "0x8012DD30",
+        "_gp": "0x80121938",
+        "ValidateTarget": "0x8004D8A4",
+        "func_8004CF0C": "0x8004CF0C"
+      },
+      "source_provenance": "SF2 round 29 exact C TargetAcquire (Syphon-Filter-2-Decomp-Project 0bc67b4f, SF2 0x8004D878) ported by same-shape cross match with SF3 field and weapon-id relocations; copilot sweep round 12",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "38743f954fb835d3a037dc894911974c2f323e914b5245cefd0eb3f9fd18594a"
     }
   ]
 }

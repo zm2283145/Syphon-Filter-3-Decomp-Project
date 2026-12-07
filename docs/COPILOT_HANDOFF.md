@@ -691,6 +691,10 @@ rebuilt exact, full gate passed). No hand-written asm, SDK or data. Screened for
 **Held:** `iMovementGobjLean` (claude/sf3-match-main `99fe6fc`, 780 bytes) is not integrated. Its exact rebuild
 depends on `else r.lim = r.lim;`, a self-assignment whose only effect is to make gcc emit retail's second store; no
 reading of the routine needs it, so it is treated as a compiler-steering construct, not a reconstruction.
+**Update (Copilot round 12):** accepted by user decision. Retail really stores the unclamped value twice (in the
+branch delay slot and again in the in-range else arm), so the integrated source repeats the real assignment
+(`else lim.a = -vel.vy * 4;`) instead of the `r.lim = r.lim` self-assignment. The exception covers only stores
+that retail actually duplicates; the general rule against steering self-assignments still applies.
 
 | SF3 site | Name | Bytes | Kind / pad |
 |---|---|---:|---|
@@ -793,6 +797,33 @@ Regional MAIN: `SCES_036.97` 1,749 functions / 431,304 bytes, the other versions
 
 `iMovementGobjLean` (`0x8006D884`) was independently re-derived and stays held: it is exact only with a redundant
 else-arm store (`else r.lim = r.lim;` or an equivalent re-store of the same value), which the retail code does show.
+(Superseded in round 12: accepted by user decision; see the update in the held note above.)
+
+## Copilot round 12
+
+7 new exact MAIN C placements, 6,488 bytes. Screened for forcing: no `volatile`, no empty `__asm__` barriers, no
+register-asm hints, no invented flags; assembler options are limited to the authenticated `--dont-force-G0` /
+`--absolute-externs` alias settings already used elsewhere in MAIN.
+
+| SF3 site | Name | Bytes | Kind / pad |
+|---|---|---:|---|
+| MAIN `0x800AB3CC` | `sf_func_800AB3CC` | 312 | C; pad 8 |
+| MAIN `0x80014054` | `sf_func_80014054` | 516 | C; pad 12; `--dont-force-G0`, absolute `GsOUT_PACKET_P`/`D_80122374` |
+| MAIN `0x800AD484` | `iUseSetUseString` | 532 | C; pad 12 |
+| MAIN `0x8006D884` | `iMovementGobjLean` | 780 | C; pad 4; accepted by user decision (retail duplicate store) |
+| MAIN `0x800B9C64` | `sf_func_800B9C64` | 1200 | C; `--dont-force-G0` |
+| MAIN `0x8004D8A4` | `ValidateTarget` | 1232 | C; SF2 port (Syphon-Filter-2-Decomp-Project `0bc67b4f`) |
+| MAIN `0x8004ED90` | `TargetAcquire` | 1384 | C; pad 8; SF2 port (`0bc67b4f`) |
+
+US totals after this round: 710,488 / 1,150,196 code bytes (61.77%) across 2,775 exact placements.
+
+SF1/SF2 cross-check: SF2 has no commits after `0bc67b4f`; the 27 functions SF1 added since the previous snapshot
+have no SF3 twin within a 10% masked-instruction distance, so nothing further was ported.
+
+Near miss: MAIN `0x8004E78C` (1144 B) is the SF3 twin of SF2 `TargetAimCAS` (`0x8004D274`, 0 masked diffs, SF2
+MAP name). Fresh C reaches 2 diffs; the remaining difference is a `uint8_t` flag that retail keeps live in `$t0`
+(`addu t0,zero,zero` early, `andi v1,t0,0xFF` at the test) while gcc folds the single-set constant.
+
 ## Edge-caller pointer width
 
 The [existing caller](../src/recovered/i_friendly_gobj_handle_edges.c) now strips
