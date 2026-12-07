@@ -54319,6 +54319,86 @@
       },
       "source_provenance": "SF2 SYPHON.MAP name by position (directly before SavePrepareMemoryCardSave); fresh C from the SF3 disassembly, copilot sweep round 10",
       "target_sha256": "b4d3bb5fb24777a7c6e03c4d3c8f58f62cd838f41f7dfeed0fa01a791872ba75"
+    },
+    {
+      "name": "JoystickGobjAlterHipMotion",
+      "source_path": "src/recovered/joystick_gobj_alter_hip_motion.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80051C4C",
+      "size": 772,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "sf_gPlayer2Info": "0x8012DD30",
+        "JoystickGobjIsInFastWalkBack": "0x80051914",
+        "EGSMathFIXMul": "0x80010654"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name by position (just after JoystickGobjShouldCollideWithEdges); fresh C from the SF3 disassembly, copilot sweep round 11",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "07bff74d3df136a3f7f1c4258bfef5b809c980815808acd261709b7c529e6642"
+    },
+    {
+      "name": "PlayerDetermineGrenadeInitialConditions",
+      "source_path": "src/recovered/player_determine_grenade_initial_conditions.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80040884",
+      "size": 888,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "sf_gPlayer2Info": "0x8012DD30",
+        "gGobjArray": "0x80121C00",
+        "gExeTick": "0x80122354",
+        "SniperGetTarget": "0x8004A0E8",
+        "npcFindGrenade": "0x8007EB8C",
+        "npcGetGrenadeDestination": "0x8007C4A8",
+        "WeaponDetermineGrenadeInitialVelocity": "0x80041688"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name (just before its callee WeaponDetermineGrenadeInitialVelocity); fresh C from the SF3 disassembly, copilot sweep round 11",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "93ca2babb17a9562bd28977d48c9c426de2db09ccb4694ab588dbc6e40a4eaa1"
+    },
+    {
+      "name": "iCollisionGobjBasicUpdate_PathPhysics",
+      "source_path": "src/recovered/i_collision_gobj_basic_update_path_physics.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80094988",
+      "size": 1484,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMathFIXMul": "0x80010654",
+        "EGSGeometry_VectorAlignAlongPlane": "0x80028844",
+        "sf_pathPhysicsBias_8010D760": "0x8010D760"
+      },
+      "source_provenance": "SF2 round 27 exact C (Syphon-Filter-2-Decomp-Project 6c20bdf8, SF2 0x80092144) ported by same-shape cross match; copilot sweep round 11",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "452dd9db9965fc71ab36000cf75e42bf7101c749833cbd901200963cb7613ddb"
+    },
+    {
+      "name": "sf_func_800A2684",
+      "source_path": "src/recovered/sf3_aim_stance_classify.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A2684",
+      "size": 1152,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "sf_gPlayer2Info": "0x8012DD30",
+        "gameObjectsInfo": "0x80121BFC",
+        "sf_weaponAimTable_80132B7C": "0x80132B7C"
+      },
+      "source_provenance": "SF2 round 27 exact C sf_func_8009FD28 (Syphon-Filter-2-Decomp-Project 6c20bdf8) ported by same-shape cross match with SF3 field/kind/global relocations; copilot sweep round 11",
+      "target_sha256": "ce59be391aa828aa4708a943bca3713bfda5ec7948cdd5391b8aa16a37186a8b"
     }
   ]
 }

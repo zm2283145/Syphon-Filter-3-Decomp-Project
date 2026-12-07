@@ -2,9 +2,9 @@
  "version": "SCES_036.98_MAIN",
  "executable_sha256": "bb5a8a4acf41c0c4f631d93a8aa547dd5fc99d3cdc46e56a66341d68a6cbf553",
  "runtime_gp": "0x801217D4",
- "us_manifest_functions": 1917,
- "verified_functions": 1700,
- "verified_bytes": 406732,
+ "us_manifest_functions": 1921,
+ "verified_functions": 1704,
+ "verified_bytes": 411028,
  "functions": [
   {
    "name": "BillboardAnimate",
@@ -7720,6 +7720,26 @@
    "location_evidence": "unique_relocation_masked_occurrence"
   },
   {
+   "name": "PlayerDetermineGrenadeInitialConditions",
+   "source_path": "src/recovered/player_determine_grenade_initial_conditions.c",
+   "us_address": "0x80040884",
+   "address": "0x80040954",
+   "size": 888,
+   "target_sha256": "5ccde7a2c853f4507c713a374e05293f4e7a6c7823d1c55454f8d4263273bb7d",
+   "bytes_identical_to_us": false,
+   "source_sha256": "66f1439a2740bdf4b83c9b525869aab06b805b21f628b950b9af87aa2b5f1071",
+   "group_linker_symbols": {
+    "SniperGetTarget": "0x8004A1B8",
+    "WeaponDetermineGrenadeInitialVelocity": "0x80041758",
+    "gExeTick": "0x801221DC",
+    "gGobjArray": "0x80121AA4",
+    "gPlayerInfo": "0x8012D624",
+    "npcFindGrenade": "0x8007EC74",
+    "npcGetGrenadeDestination": "0x8007C590"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
    "name": "iPlayerCheckGrenadeThrowInterruptionCallback",
    "source_path": "src/recovered/i_player_check_grenade_throw_interruption_callback.c",
    "us_address": "0x80040BFC",
@@ -10670,6 +10690,23 @@
    "group_linker_symbols": {
     "JoystickGobjIsInFastWalkBack": "0x800519E4",
     "_gp": "0x801217D4",
+    "gPlayerInfo": "0x8012D624",
+    "sf_gPlayer2Info": "0x8012DBB8"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
+   "name": "JoystickGobjAlterHipMotion",
+   "source_path": "src/recovered/joystick_gobj_alter_hip_motion.c",
+   "us_address": "0x80051C4C",
+   "address": "0x80051D1C",
+   "size": 772,
+   "target_sha256": "15f46604b42bdbe1f14ac84fcc9a704a6078198d3a774a100a7f2b120eb6a457",
+   "bytes_identical_to_us": false,
+   "source_sha256": "b0945ec3ebdf1bf3e5d833510eadc4e7635f51e9ca6edb8c7e49457486ac8217",
+   "group_linker_symbols": {
+    "EGSMathFIXMul": "0x80010654",
+    "JoystickGobjIsInFastWalkBack": "0x800519E4",
     "gPlayerInfo": "0x8012D624",
     "sf_gPlayer2Info": "0x8012DBB8"
    },
@@ -18716,6 +18753,22 @@
    "location_evidence": "unique_relocation_masked_occurrence"
   },
   {
+   "name": "iCollisionGobjBasicUpdate_PathPhysics",
+   "source_path": "src/recovered/i_collision_gobj_basic_update_path_physics.c",
+   "us_address": "0x80094988",
+   "address": "0x80094A70",
+   "size": 1484,
+   "target_sha256": "3fcf68ec44baf8db2351a1b4d2f71be68e9e3144a2726836d71cbc730a303179",
+   "bytes_identical_to_us": false,
+   "source_sha256": "e4f6a10cec64b701901a4a4878132706cfe3e50f40416ea22ca16a04f049e56c",
+   "group_linker_symbols": {
+    "EGSGeometry_VectorAlignAlongPlane": "0x80028900",
+    "EGSMathFIXMul": "0x80010654",
+    "sf_pathPhysicsBias_8010D760": "0x8010D64C"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
    "name": "iCollisionGobjBasicUpdate_PathMovement",
    "source_path": "src/recovered/collision_gobj_path_movement.c",
    "us_address": "0x80094F54",
@@ -19484,6 +19537,23 @@
     "CollisionGetBox": "0x8009F208",
     "CollisionGetHumanSphereCenter": "0x8009F1D0",
     "EGSFrameTransformPoint": "0x80025E80"
+   },
+   "location_evidence": "unique_relocation_masked_occurrence"
+  },
+  {
+   "name": "sf_func_800A2684",
+   "source_path": "src/recovered/sf3_aim_stance_classify.c",
+   "us_address": "0x800A2684",
+   "address": "0x800A276C",
+   "size": 1152,
+   "target_sha256": "8ed630587ecb9e4efe862c4e49792db20f5e011b0a17fbb596448eadeb8a9772",
+   "bytes_identical_to_us": false,
+   "source_sha256": "0f49ccd1761df3fe59cbf7dcbec1889a0c529eb5be1b0ba4a6f5bde8a46b1bc1",
+   "group_linker_symbols": {
+    "gPlayerInfo": "0x8012D624",
+    "gameObjectsInfo": "0x80121AA0",
+    "sf_gPlayer2Info": "0x8012DBB8",
+    "sf_weaponAimTable_80132B7C": "0x80132A04"
    },
    "location_evidence": "unique_relocation_masked_occurrence"
   },

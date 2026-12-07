@@ -775,6 +775,24 @@ and `SaveRestoreContinue` use the existing `-G8 --dont-force-G0` setting with `_
 US totals after this round: 700,236 / 1,150,196 exact code bytes (60.88%), 2,764 placements; shared_functions 1,914 rows / 476,192 B.
 Regional MAIN: `SCES_036.97` 1,745 functions / 427,008 bytes, the other versions 1,699-1,701; regional overlays unchanged.
 
+## Copilot round 11
+
+4 new exact MAIN C placements, 4,296 bytes. Two are fresh C from the SF3 disassembly; two are ports of SF2 round 27
+exact C (Syphon-Filter-2-Decomp-Project `6c20bdf8`), independently re-verified against the SF3 executable.
+Screened for forcing: no `volatile`, no empty `__asm__` barriers, no register-asm hints, no invented flags.
+
+| SF3 site | Name | Bytes | Kind / pad |
+|---|---|---:|---|
+| MAIN `0x80051C4C` | `JoystickGobjAlterHipMotion` | 772 | C; pad 12 |
+| MAIN `0x80040884` | `PlayerDetermineGrenadeInitialConditions` | 888 | C; pad 8 |
+| MAIN `0x80094988` | `iCollisionGobjBasicUpdate_PathPhysics` | 1484 | C; pad 4; SF2 port (SF2 `0x80092144`) |
+| MAIN `0x800A2684` | `sf_func_800A2684` | 1152 | C; SF2 port of `sf_func_8009FD28` with SF3 field/global relocations |
+
+US totals after this round: 704,532 / 1,150,196 exact code bytes (61.25%), 2,768 placements; shared_functions 1,918 rows / 480,488 B.
+Regional MAIN: `SCES_036.97` 1,749 functions / 431,304 bytes, the other versions 1,703-1,705; regional overlays unchanged.
+
+`iMovementGobjLean` (`0x8006D884`) was independently re-derived and stays held: it is exact only with a redundant
+else-arm store (`else r.lim = r.lim;` or an equivalent re-store of the same value), which the retail code does show.
 ## Edge-caller pointer width
 
 The [existing caller](../src/recovered/i_friendly_gobj_handle_edges.c) now strips
