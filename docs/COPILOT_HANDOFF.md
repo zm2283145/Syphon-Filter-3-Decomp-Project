@@ -824,6 +824,22 @@ Near miss: MAIN `0x8004E78C` (1144 B) is the SF3 twin of SF2 `TargetAimCAS` (`0x
 MAP name). Fresh C reaches 2 diffs; the remaining difference is a `uint8_t` flag that retail keeps live in `$t0`
 (`addu t0,zero,zero` early, `andi v1,t0,0xFF` at the test) while gcc folds the single-set constant.
 
+## Copilot round 13
+
+4 new exact MAIN C placements, 5,468 bytes. Screened for forcing: no `volatile`, no empty `__asm__` barriers, no
+register-asm hints, no invented flags. `sf_func_8002B138` uses the established `sf3/scratchpad.h`
+`SF_SCRATCHPAD_*` macros (inline asm, allowed by user decision); it is not yet listed in the Claude-owned
+`_claims/INLINE-ASM-FUNCTIONS.txt`, which this session does not edit.
+
+| SF3 site | Name | Bytes | Kind / pad |
+|---|---|---:|---|
+| MAIN `0x8002B138` | `sf_func_8002B138` | 1232 | C; `--dont-force-G0`, absolute-extern aliases; scratchpad macros |
+| MAIN `0x80054BC4` | `iJoystickUpdateTargetAngle` | 1348 | C; pad 12; SYPHON.MAP name (SF2 twin `0x80053664`) |
+| MAIN `0x800AF538` | `PICKUPObjDispatch` | 1428 | C; pad 12; SYPHON.MAP name |
+| MAIN `0x8008022C` | `sf_func_8008022C` | 1460 | C; pad 12; `-G8 --dont-force-G0`, absolute-extern aliases; jump table `0x8010D580` |
+
+US totals after this round: 715,956 / 1,150,196 code bytes (62.25%) across 2,779 exact placements.
+
 ## Edge-caller pointer width
 
 The [existing caller](../src/recovered/i_friendly_gobj_handle_edges.c) now strips
