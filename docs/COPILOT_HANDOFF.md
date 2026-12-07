@@ -856,6 +856,23 @@ reproduce retail inlining.
 | MAIN `0x800791AC` | `ParticleUpdate` | 1648 | C; `-G8 --dont-force-G0`, absolute-extern aliases; nested inline helpers |
 
 US totals after this round: 720,620 / 1,150,196 code bytes (62.65%) across 2,783 exact placements.
+
+## Copilot round 15
+
+5 new exact MAIN C placements, 7,436 bytes. Screened for forcing: no `volatile`, no empty `__asm__` barriers, no
+invented flags. `ParticleGlassPaneWall` carries one documented SF1-style local register-variable hint (`g` in `$19`,
+emits no instructions); every other function is plain C. All names come from the SF2 prototype SYPHON.MAP by
+position/size; none has SF1/SF2 source, so all are fresh C from the SF3 disassembly.
+
+| SF3 site | Name | Bytes | Kind / flags |
+|---|---|---:|---|
+| MAIN `0x8007A4FC` | `NPCPickNPCTarget` | 1664 | C; `-G8 --dont-force-G0`, absolute-extern aliases |
+| MAIN `0x80082CF0` | `NPCGenerate` | 808 | C; `-G8 --dont-force-G0 --expand-div`, absolute-extern aliases; callee `NPCCreateGenerator` still unmatched |
+| MAIN `0x80042EB4` | `iCASAnimCallbackFcn` | 1128 | C; default profile |
+| MAIN `0x80076110` | `ParticleGlassPaneCeiling` | 1640 | C; `-G8 --dont-force-G0 --expand-div`, absolute-extern alias |
+| MAIN `0x8007587C` | `ParticleGlassPaneWall` | 2196 | C; `-G8 --dont-force-G0 --expand-div`, absolute-extern aliases; register hint (see above) |
+
+US totals after this round: 728,056 / 1,150,196 code bytes (63.30%) across 2,788 exact placements.
 ## Edge-caller pointer width
 
 The [existing caller](../src/recovered/i_friendly_gobj_handle_edges.c) now strips

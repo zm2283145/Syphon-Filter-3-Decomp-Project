@@ -54883,6 +54883,185 @@
       },
       "source_provenance": "SF2 prototype SYPHON.MAP name (ParticleUpdate at 0x80073A68); no SF1/SF2 source exists. Fresh C from the SF3 disassembly with two GNU nested inline helpers; uses the established sf3/scratchpad.h SF_SCRATCHPAD_CALL macro (inline asm, allowed by user decision); copilot sweep round 14",
       "target_sha256": "ed9bd3645505cb6b92f6e0988d4e58aeacf90765458f47cb73e95ad7ed656cf1"
+    },
+    {
+      "name": "NPCPickNPCTarget",
+      "source_path": "src/recovered/npc_pick_npc_target.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8007A4FC",
+      "size": 1664,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gGobjArray,gMultiPlayerFlag,gPlayerInfo,gPlayer2Info"
+      ],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "gMultiPlayerFlag": "0x80122374",
+        "gPlayerInfo": "0x8012D79C",
+        "gPlayer2Info": "0x8012DD30",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027D88",
+        "npcGetActive": "0x8007A2AC",
+        "npcReturnNextEnemyNPCID": "0x8007A324",
+        "npcReturnFirstEnemyNPCID": "0x8007A404",
+        "_gp": "0x80121938"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name by position (the neighbours npcGetActive, npcReturnNextEnemyNPCID, npcReturnFirstEnemyNPCID and NPCChangingTarget already match in order); no SF1/SF2 source exists. Fresh C from the SF3 disassembly; whole function rebuilds byte-exact against SF3 retail; copilot sweep round 15",
+      "target_sha256": "6665e196c3e5f3700447de5d2047544d638c792be86bb2be520ef1565b67faf9"
+    },
+    {
+      "name": "NPCGenerate",
+      "source_path": "src/recovered/npc_generate.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80082CF0",
+      "size": 808,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=gGobjArray,generatorInfo,gExeTick,gLevData,gPlayerInfo"
+      ],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "generatorInfo": "0x80122308",
+        "gExeTick": "0x80122354",
+        "gLevData": "0x80122430",
+        "generatedIDTick": "0x801225E8",
+        "generatedID": "0x801225F8",
+        "generatorSlotID": "0x80122610",
+        "NPCNumActive": "0x80122614",
+        "gPlayerInfo": "0x8012D79C",
+        "pcPos": "0x80137C38",
+        "genData": "0x8013843C",
+        "EGSDisplayTransformWorldPointToScreen": "0x80015FC8",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027D88",
+        "NPCFindGobjIDForGenerator": "0x80082944",
+        "NPCGetGeneratorSinglePointPath": "0x800829D8",
+        "NPCFindGeneratorPath": "0x80082A68",
+        "NPCRemoveDead": "0x80083878",
+        "rand": "0x800F6F60",
+        "D_801369F8": "0x801369F8",
+        "D_80136A08": "0x80136A08",
+        "func_80082BAC": "0x80082BAC",
+        "_gp": "0x80121938"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name (NPCGenerate at 0x8007CAAC, between NPCCreateGenerator and NPCAbortGenerator, same as the SF3 layout). Fresh C from the SF3 disassembly (the SF2 tree only references it); callee NPCCreateGenerator (0x80082BAC) stays unmatched and is bound by address. Whole function rebuilds byte-exact against SF3 retail; copilot sweep round 15",
+      "target_sha256": "e09a9d1572f87f78c702d40f1cecb7c9d3bdbab296ce4186d94a35a77adb7233",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
+    },
+    {
+      "name": "iCASAnimCallbackFcn",
+      "source_path": "src/recovered/i_cas_anim_callback_fcn.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80042EB4",
+      "size": 1128,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "gCASAnimDataList": "0x8012F6D4",
+        "gCASAnimCallbackList": "0x80115F40",
+        "EGSDisplayGetHA": "0x800161E0",
+        "CASGetAnimSequence": "0x8004331C",
+        "iCASUpdateAnimData": "0x800437CC",
+        "CASRequestAction": "0x80043DC4"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name (iCASAnimCallbackFcn at 0x80040B44, same 1128-byte size, between BFCompNZ and CASGetAnimSequence as in the SF3 layout); no SF1/SF2 source exists. Fresh C from the SF3 disassembly; callees CASGetAnimSequence, iCASUpdateAnimData, CASRequestAction and EGSDisplayGetHA bound by address. Whole function rebuilds byte-exact against SF3 retail; copilot sweep round 15",
+      "target_sha256": "d9339176a6fee74587132c2e215f60a1eeb61489a621e5f0c67f428502b1adb9",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
+    },
+    {
+      "name": "ParticleGlassPaneCeiling",
+      "source_path": "src/recovered/particle_glass_pane_ceiling.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80076110",
+      "size": 1640,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=sf3_level_index"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "LevelGetPathInfo": "0x8002DF1C",
+        "ParticleFindFloor": "0x8007432C",
+        "particleMakeMask": "0x800751E8",
+        "rand": "0x800F6F60",
+        "ParticleInitEmitterMask": "0x8006F6F4",
+        "ParticleInitAngle": "0x8006F930",
+        "ParticleInitLifeColor": "0x8006F95C",
+        "ParticleInitDirection": "0x8006FAA0",
+        "ParticleStart": "0x8006FB44",
+        "ParticleBuildGlass": "0x80074F1C",
+        "sf3_level_index": "0x8012E2C4",
+        "D_80117AD8": "0x80117AD8",
+        "particleInitFlag": "0x80122528",
+        "particleInitRadius": "0x8012251C",
+        "numActiveParticles": "0x80122558"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name (ParticleGlassPaneCeiling at 0x80070A18, after particleMakeMask/ParticleGlassPaneWallShatter/ParticleGlassPaneWall as in the SF3 layout); SF1/SF2 have no matched source for it. Fresh C from the SF3 disassembly shaped after SF1's matched ParticleGlassPaneWall; callees (LevelGetPathInfo, ParticleFindFloor, particleMakeMask, ParticleInit*, ParticleStart, ParticleBuildGlass, rand) bound by address. Whole function rebuilds byte-exact against SF3 retail; copilot sweep round 15",
+      "target_sha256": "caf49ee5565f2873b25476856115481b8295274e1fbe7ff7224480d891707ebb",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
+    },
+    {
+      "name": "ParticleGlassPaneWall",
+      "source_path": "src/recovered/particle_glass_pane_wall.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8007587C",
+      "size": 2196,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=sf3_level_index,sf_splash_direction_8010a810,gGobjArray,gPlayerInfo,gPlayer2Info,gMultiPlayerFlag"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "LevelGetPathInfo": "0x8002DF1C",
+        "ParticleFindFloor": "0x8007432C",
+        "particleMakeMask": "0x800751E8",
+        "rand": "0x800F6F60",
+        "ParticleInitEmitterMask": "0x8006F6F4",
+        "ParticleInitEmitterXZPlane": "0x8006F77C",
+        "ParticleInitAngle": "0x8006F930",
+        "ParticleInitLifeColor": "0x8006F95C",
+        "ParticleInitDirection": "0x8006FAA0",
+        "ParticleStart": "0x8006FB44",
+        "ParticleBuildGlass": "0x80074F1C",
+        "particleGlassVRamSetup": "0x80074C00",
+        "EGSDisplayGetGMDTextureInfo": "0x800192D8",
+        "ParticleGlassPaneWallShatter": "0x80075228",
+        "sf3_level_index": "0x8012E2C4",
+        "sf_splash_direction_8010a810": "0x8010D510",
+        "gGobjArray": "0x80121C00",
+        "gPlayerInfo": "0x8012D79C",
+        "gPlayer2Info": "0x8012DD30",
+        "gMultiPlayerFlag": "0x80122374",
+        "particleFloorY": "0x80122520",
+        "particleInitFlag": "0x80122528",
+        "particleInitRadius": "0x8012251C",
+        "numActiveParticles": "0x80122558",
+        "D_80122502": "0x80122502",
+        "D_80122504": "0x80122504",
+        "D_80122506": "0x80122506",
+        "D_80122508": "0x80122508"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name (ParticleGlassPaneWall precedes ParticleGlassPaneCeiling as in the SF3 layout). Fresh C from the SF3 disassembly shaped after SF1's matched ParticleGlassPaneWall (EGS texture path, Shatter fallback on level 0x1C); one documented SF1-style local register-variable hint for g ($s3, no instructions). Whole function rebuilds byte-exact against SF3 retail; copilot sweep round 15",
+      "target_sha256": "4ccfe66a369b8487d4942d703a4105f641ed940e18ecd765b6c9e67669a33499",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     }
   ]
 }
