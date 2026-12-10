@@ -1085,6 +1085,33 @@ Keys for `iGameCameraScrimUpdate`:
 - `disp = *camera` is read inside the `x1328 != 0` test.
 - The poly loops use their own counter.
 
+## Copilot round 22
+
+2 new exact INIT C placements, 4,912 bytes, checked against the retail overlay bytes. Forcing screen: no
+`volatile`, no empty `__asm__` barriers, no register hints.
+
+| SF3 site | Name | Bytes | Source | Flags |
+|---|---|---:|---|---|
+| INIT `+0x26B0` (`0x80161028`) | `iCmnFileWeaponTable` | 1932 | fresh C | `--expand-div` |
+| INIT `+0x479C` (`0x80163114`) | `InitFunction_0479C` | 2980 | SF2 `InitFunction_04854` (`overlay_claude_co4.c`) | `--expand-div` |
+
+- `iCmnFileWeaponTable` takes its name from the SF1 SYPHON.MAP `init.text` order (`iCmnFileStringTable`,
+  `iCmnFileItemStringTable`, `iCmnFileWeaponTable`). SF3 places it directly after `iCmnFileItemStringTable`.
+- `InitFunction_0479C` is the master level init. SF3 adds three things to the SF2 body:
+  - the VRAM page-mask flag, read before `data` is set;
+  - the single-player `\MINIGAME` hog path;
+  - loading both `AMODEL.TIM` and `MODEL.HMD`.
+- In `InitFunction_0479C`, retail reloads the `info->flags` low byte in each arm of the multiplayer test, before
+  each `||` chain of type checks. A `switch` frees `$fp` and does not match.
+
+US totals after this round: 765,084 / 1,150,196 code bytes (66.52%), 2,823 placements.
+
+
+CI fix-forward: the 3706ee2 CI run (48536975856) failed ByteMatch readiness because
+`config/overlay_code_scope.json` was edited after that round's report provenance was
+generated. This round regenerates the report and provenance from the final config (gate OK,
+`tools/bytematch.py --ci` passes locally). Always run the gate after the last config edit.
+
 ## Edge-caller pointer width
 
 The [existing caller](../src/recovered/i_friendly_gobj_handle_edges.c) now strips
