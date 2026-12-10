@@ -55514,6 +55514,29 @@
       "unowned_alignment_pad": {
         "bytes": 8
       }
+    },
+    {
+      "name": "iCollisionGobjGrabEdgeInitCallback",
+      "source_path": "src/recovered/collision_gobj_grab_edge_init_callback.c",
+      "source_project": "sf2",
+      "source_commit": "930bed25a48efd802c0dd5407433d78d5fe00071",
+      "sf2_retail_address": "0x80090AEC",
+      "address": "0x80093330",
+      "size": 1080,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "GTEMath_VectorNormal": "0x80010B14",
+        "EGSMathFIXMul": "0x80010654",
+        "EGSMathFIXDiv": "0x80010698",
+        "EGSFrameTransformPoint": "0x80025DC4",
+        "EdgeGobjGetUpdatedGrabEdge": "0x800C1048"
+      },
+      "target_sha256": "0d199e4a9f43fbce6662703d9e69fd203546e074f4030dfb944a6f83d8a3ce0f",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "source_provenance": "Ported from SF2 src/recovered/sf2_sweep_round39.c at commit 930bed25a48efd802c0dd5407433d78d5fe00071. Name follows the SF2 SYPHON.MAP and the existing SF3 CollisionGobjSetModeEdgeGrab callback linkage. The existing SF3 edge_intersect_xz_line2line.c inline definitions replace the SF2 header definitions. No body adaptation, compiler flags, register hints or inline assembly. Complete 1080-byte function matches actual SF3 retail, ending with jr ra/nop immediately before owned CollisionGobjSetModeEdgeGrab at 0x80093768. Emitted .text is 1088 bytes with 8 declared unowned zero alignment bytes, excluded from credit."
     }
   ]
 }
