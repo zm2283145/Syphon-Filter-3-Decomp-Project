@@ -55435,6 +55435,85 @@
       "unowned_alignment_pad": {
         "bytes": 4
       }
+    },
+    {
+      "name": "ParticleStart",
+      "source_path": "src/recovered/particle_start.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8006FB44",
+      "size": 1836,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8",
+        "--expand-div",
+        "--absolute-externs=gMultiPlayerFlag,gHwayTexture_8011468C"
+      ],
+      "linker_symbols": {
+        "D_8011F784": "0x801224D4",
+        "D_8011F786": "0x801224D6",
+        "D_8011F788": "0x801224D8",
+        "D_8011F7FC": "0x8012254C",
+        "EGSDisplayBuildLineF": "0x80012D8C",
+        "EGSDisplayBuildLineG": "0x80012D54",
+        "EGSDisplayBuildPoly3F": "0x80012A10",
+        "EGSDisplayBuildPoly3FT": "0x80012A48",
+        "EGSTextureCreateSprite": "0x80025FE4",
+        "ParticleGroupFree": "0x8006F28C",
+        "ParticlePoolAllocate": "0x8006F2F4",
+        "emitterLineSlope": "0x801224CC",
+        "emitterMask": "0x80133230",
+        "emitterPos1": "0x801332A0",
+        "emitterPos2": "0x801332B0",
+        "emitterType": "0x801224D0",
+        "gHwayTexture_8011468C": "0x801173E4",
+        "gMultiPlayerFlag": "0x80122374",
+        "numGroups": "0x80122570",
+        "particleAddPoly": "0x8006EE44",
+        "particleFloorY": "0x80122520",
+        "particleGroupPool": "0x8012255C",
+        "particleInitColor": "0x801224A8",
+        "particleInitColorDelta": "0x801224B0",
+        "particleInitColorMask": "0x801224AC",
+        "particleInitFlag": "0x80122528",
+        "particleInitLife": "0x801224A4",
+        "particleInitRadius": "0x8012251C",
+        "particleInitVel": "0x80133240",
+        "particleInitVelMask": "0x801224DC",
+        "particleInitVelShift": "0x801224E0",
+        "rand": "0x800F6F60",
+        "_gp": "0x80121938"
+      },
+      "source_provenance": "SF2 SYPHON.MAP name; ported from SF2 src/recovered/sf2_sweep_round37.c (SF2 0x8006D758) with the SF3 particle layout shift (list link at +0x1C instead of +0xC). Whole function rebuilds byte-exact against SF3 retail; copilot round 21",
+      "target_sha256": "be24139590ed6c0d373c1845eba232bb8dc8ada2bb14ccdfabdaee3d6b426f2a",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
+    },
+    {
+      "name": "iCameraSeekToTarget",
+      "source_path": "src/recovered/camera_seek_to_target.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80030B64",
+      "size": 1800,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "seekToXZTarget": "0x800313D8",
+        "seekToXYZTarget": "0x80031684",
+        "seekToTarget": "0x8003126C",
+        "gCamSeekScalar_8012B4F0": "0x8012B4F0",
+        "gCamSeekVector_8012B520": "0x8012B520",
+        "_gp": "0x80121938"
+      },
+      "source_provenance": "Name from the SF3 caller linkage (iCameraUpdateMoveInfoList); ported from SF1 src/recovered/demo_map_matches.c sub_8001A0A4 with SF3 callee and global names. Whole function rebuilds byte-exact against SF3 retail; copilot round 21",
+      "target_sha256": "27285d8f177fbc9faf1173ced76bbc0dc2a54669d27fbcdad06819ebaaff7366",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     }
   ]
 }

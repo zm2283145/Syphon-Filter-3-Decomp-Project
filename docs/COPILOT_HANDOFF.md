@@ -925,9 +925,8 @@ blocker. None of them is published or credited.
 | MAIN `0x80013154` | `iEGSDisplaySort` | 1652 | 334 | global-alloc of `&gOtbl` vs `saved` |
 
 Untried named candidates (SF2 MAP name, same size): `0x80037F94` iGameCameraScrimUpdate (1912),
-`0x80043E98` iCASProcessAnim (1912), `0x8006FB44` ParticleStart (1836; SF1 has C but SF3's body diverges and SF1 needs
-an `"=m"` barrier), `0x80030B64` iCameraSeekToTarget (1800), `0x800C356C` iBonesModRotateLeg (1760). (`0x800C14BC` was matched in
-round 17.)
+`0x80043E98` iCASProcessAnim (1912), `0x800C356C` iBonesModRotateLeg (1760). (`0x800C14BC` was matched in
+round 17; `0x8006FB44` ParticleStart and `0x80030B64` iCameraSeekToTarget were ported in round 21.)
 
 ## Copilot round 17
 
@@ -1004,6 +1003,87 @@ no `volatile`, no empty `__asm__` barriers, no register hints.
   association.
 
 US totals after this round: 753,688 / 1,150,196 code bytes (65.53%), 2,816 placements.
+
+## Copilot round 20
+
+3 new exact INIT C placements, 2,848 bytes, all fresh C checked against the retail overlay bytes. Forcing screen:
+no `volatile`, no empty `__asm__` barriers, no register hints.
+
+| SF3 site | Name | Bytes | Flags |
+|---|---|---:|---|
+| INIT `+0xF468` (`0x8016DDE0`) | `InitFunction_0F468` | 1272 | `--expand-div` |
+| INIT `+0x9924` (`0x8016829C`) | `iFinishGobjInit` | 924 | |
+| INIT `+0x54AC` (`0x80163E24`) | `InitFunction_054AC` | 652 | |
+
+- `InitFunction_0F468` is the game camera setup (camera block clear, full setup through `InitFunction_0F108`,
+  default mode/target/channel tables, then move channel 0 seeding).
+- `iFinishGobjInit` is the per-type second-stage gobj init dispatcher (SF2 name). SF3 adds kind `0x84` and `0x60`
+  cases.
+- `InitFunction_054AC` counts already-completed interact objective targets. Retail's branch layout needs the
+  combined kill test `(!destroyed && (flags & 0x20)) || (destroyed && health <= 0)`, the count check written as
+  an early `<= 0` return before `n` is loaded, and the second loop reusing the same `obj` local.
+
+US totals after this round: 756,536 / 1,150,196 code bytes (65.77%), 2,819 placements.
+
+### Parked INIT near misses (not published)
+
+| Site | Bytes | Best | Blocker |
+|---|---:|---|---|
+| INIT `+0xA0D0` (terrain-sector init) | 1668 | 136 diffs, size exact | `i` vs end/offsets register swap (s1/s2); retail's cache-init loop copies the entry pointer (`s1 = a1`) that no pointer form reproduces without growing 4–8 bytes. Needs `--expand-div`. |
+| INIT `+0x96BC` | — | 26 diffs | Register allocation and scheduling not resolved. |
+| INIT `+0xF9B4` | — | 10 diffs | abs/max register allocation. |
+| INIT `+0x31F8`, `+0x9CC0` | — | near | Parked during rounds 19–20, no exact form found. |
+
+Unclaimed single-function INIT gaps still open: `+0x26B0` (1932 B), `+0x479C` (2980 B), `+0xB6E4` (2004 B, player
+init: InterfaceCreate, controller, camera, collision and movement setup; no SF1/SF2 twin) and `+0x100EC` (7364 B).
+
+## Copilot round 21
+
+2 new exact MAIN C placements, 3,636 bytes, both ports from the post-round-20 SF1/SF2 check (SF1 main `e499bac`,
+SF2 main `0044031`), each re-confirmed against the SF3 retail bytes. Forcing screen: no `volatile`, no empty
+`__asm__` barriers, no register hints.
+
+| SF3 site | Name | Bytes | Source | Flags |
+|---|---|---:|---|---|
+| `0x8006FB44` | `ParticleStart` | 1836 | SF2 round 37 (`sf2_sweep_round37.c`) | `--dont-force-G0 -G8 --expand-div --absolute-externs=gMultiPlayerFlag,gHwayTexture_8011468C` |
+| `0x80030B64` | `iCameraSeekToTarget` | 1800 | SF1 `sub_8001A0A4` (`demo_map_matches.c`) | `-G8 --dont-force-G0` |
+
+- `ParticleStart`: the SF2 body is unchanged except for the SF3 particle layout, where the list link sits at `+0x1C`
+  (SF2 `+0xC`). The unshifted SF2 struct compiles to 1 diff.
+- `iCameraSeekToTarget`: the SF1 body only needed SF3 names for its callees (`seekToTarget`, `seekToXYZTarget`,
+  `seekToXZTarget`) and the two spring scratch records (`0x8012B4F0`, `0x8012B520`).
+
+US totals after this round: 760,172 / 1,150,196 code bytes (66.09%), 2,821 placements.
+
+Parked after round 21 (private drafts in the Copilot worktree's `local/work`, not committed or credited):
+
+| SF3 site | Name (SF2 MAP) | Bytes | Best diff | Blocker |
+|---|---|---:|---:|---|
+| MAIN `0x80037F94` | `iGameCameraScrimUpdate` | 1912 | 15 (`gcs/v36`, exact size) | (1) retail computes the `slt/negu/and` positive-part clamp of `0x1000 - fade` separately before each of the two `EGSMathFIXMul` calls, while every C spelling either folds to a `bgez` branch or is merged once by CSE; (2) retail keeps the scrim index `i` alive and tests it with `beqz`, while `i != 0` lets loop.c eliminate `i`. `i == 1` keeps `i` but tests with `bne` against 1 |
+| MAIN `0x800C356C` | `iBonesModRotateLeg` | 1760 | 220 (`bml/v14`) | retail holds `&aa` in `s0` and `&quat` in `s3` before the division `bgez`, while combine folds them; one `mult` sits in a delay slot |
+| MAIN `0x80043E98` | `iCASProcessAnim` | 1912 | 31 lines (`cas/t3`, 2 instructions short) | at both `st->req[slot]` sites retail reloads the spilled `slot` as `lhu t0,0x30(sp)` and then copies it (`addu v0,t0,zero`) before the `*20` multiply; every C form (casts, `int`/`uint16_t` temps, an inlined `SfCasReq` helper, other slot types) loads straight into the multiply register |
+| INIT `+0xB6E4` (`0x8016A05C`) | `InitFunction_0B6E4` (player init, no SF1/SF2 ancestor) | 2004 | 6 lines (`ib6e4/e3`, exact size) | (1) retail recomputes `sll a1,s3,2` for the `EGSDeviceControllerVibrate` port while the later `gPlayers[second]` stride reuses `s1 = second*4`; the ternary form reuses `s1` at both sites, an if/else crossjump form reverses which site recomputes, and the `(info != &gPlayers[0]) * 4` idiom rebuilds the compare; (2) the tail order `sw f18; li 1; sb b26; sb D_8012241C` comes out with `b26` after the first clear, or with `b26` and the `gameObjectsInfo` load hoisted above the `*0x4C` chain. A sweep of all 24 clear orders × struct/raw `b26` stayed at 13 or more lines |
+
+Keys for `InitFunction_0B6E4`:
+- The locals are `mat`, `void *hmd[2]`, then `pos` (a 16-byte `SfPiVec`, copied field by field), which places hmd at `0x40/0x44`. Each arm of the multiplayer test makes its own `func_8001B94C` call.
+- `f564` is set with one store of a nested ternary over `&gMpInfo[1/2/0]`. The camera global is `0x801173F0` and `b16` is signed.
+- The tail `gobj->f18` store must be the raw-offset form `*(uint8_t **)((uint8_t *)gobj + 0x18)`, the repo's `obj[0x26]` convention, so that the scalar global clears stay after it. Placing `b26 = 1` after `D_8012241C = 0` keeps the `gameObjectsInfo` load late.
+
+Keys for `iCASProcessAnim`:
+- Declaring the locals `slot, alt8000, data, keep, started` in that order gives retail's spill slots `0x30, 0x38, 0x40, 0x48, 0x50`.
+- The queue path uses a count temp, `n = st->count; st->queue[n].gobj = ...`, stored in the order gobj, b8, b9, c, seq.
+- The req path stores in the order anim, gobj, b8, b9, c, seq.
+- `started = 1;` comes after `EGSDisplayHAStart3(...)`, and the callback bits are `flags |= 0x04000000 | *gCASAnimCallbackList[data->seq];`.
+- Bit 31 only matches as a block-local temp: `uint32_t b = 0; if (data->flags) b = ((data->flags & 4) != 0) << 31; flags |= b;`. Ternaries and `&&` forms branch differently.
+
+Keys for `iGameCameraScrimUpdate`:
+- The wave terms only match as a `static inline` helper `SfGsWave(period, amp, phase)` that returns
+  `rsin((D_80122354[0] % period) * 4096 / period + phase) * amp / 4096`. Because the parameters were expanded before
+  constant propagation, retail keeps real `div` and `mult` against register constants (`0xA14` and `0x140` held in
+  `s0` and `s1`).
+- The scrim slots use the sibling's `((uint8_t **)(camera + 4896))[i]` index form.
+- `disp = *camera` is read inside the `x1328 != 0` test.
+- The poly loops use their own counter.
 
 ## Edge-caller pointer width
 

@@ -9623,6 +9623,112 @@
       "unowned_alignment_pad": {
         "bytes": 8
       }
+    },
+    {
+      "name": "InitFunction_0F468",
+      "scope": "init_overlay",
+      "address": "0x8016DDE0",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 1272,
+      "target_sha256": "e807b8c9f4f6523cbd4b5c388d469b243d9087029bca20248cadbcd00af06c63",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0xF468",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_function_0f468.c",
+      "linker_symbols": {
+        "D_8015EDC8": "0x8015EDC8",
+        "D_8015EDD8": "0x8015EDD8",
+        "D_8010F0D0": "0x8010F0D0",
+        "D_8010F630": "0x8010F630",
+        "D_80110350": "0x80110350",
+        "D_80121D44": "0x80121D44",
+        "D_80121D4C": "0x80121D4C",
+        "D_80110884": "0x80110884",
+        "D_80122374": "0x80122374",
+        "memset": "0x800F6F00",
+        "rcos": "0x800F92A4",
+        "rsin": "0x800F9344",
+        "InitFunction_0F108": "0x8016DA80",
+        "func_800372A0": "0x800372A0",
+        "CameraSetMoveValue": "0x8002FBC0"
+      },
+      "source_provenance": "Authored for SF3 retail INIT from the disassembly (fresh C). Assembled with --expand-div for its divide-trap checks.",
+      "name_source": "Placeholder offset name; no SF1/SF2 name is attested.",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
+    },
+    {
+      "name": "iFinishGobjInit",
+      "scope": "init_overlay",
+      "address": "0x8016829C",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 924,
+      "target_sha256": "086df9c942716d736566a5e46b4565af4a0e4ef9202dc07da21bcc8079708c45",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x9924",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_function_09924.c",
+      "linker_symbols": {
+        "gameObjectsInfo": "0x80121BFC",
+        "gGobjArray": "0x80121C00",
+        "D_8012E2C4": "0x8012E2C4",
+        "D_80122042": "0x80122042",
+        "D_80122044": "0x80122044",
+        "func_8002DA48": "0x8002DA48",
+        "func_80099D14": "0x80099D14",
+        "func_80099DC4": "0x80099DC4",
+        "InitFunction_08924": "0x8016729C",
+        "UseObjectTeleportCameraSetup": "0x801648E8",
+        "iFinishWeaponCrateInit": "0x80167174",
+        "iFinishDoorInit": "0x80165450",
+        "iFinishVehicleSubPartInit": "0x80167E68",
+        "iFinishAssociatedFireInit": "0x80164CF4",
+        "iFinishBeamInit": "0x80165058",
+        "iFinishVehicleInit": "0x80167F38",
+        "InitFunction_08140": "0x80166A00",
+        "iFinishElevatorSwitchInit": "0x801679E0",
+        "iObjMultiStateInit": "0x8016486C",
+        "iFinishBeaconLightInit": "0x80166528",
+        "iFinishElevatorDoorsInit": "0x80165828",
+        "iFinishHelicopterInit": "0x80166088"
+      },
+      "source_provenance": "Authored for SF3 retail INIT from the disassembly (fresh C); structure follows the SF2 counterpart dispatcher, with SF3-only kind 0x84 and 0x60 cases.",
+      "name_source": "SF2 name from the January SYPHON.MAP for the counterpart dispatcher; not SF3-attested.",
+      "compiler": "gcc-2.7.2-psx",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
+    },
+    {
+      "name": "InitFunction_054AC",
+      "scope": "init_overlay",
+      "address": "0x80163E24",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 652,
+      "target_sha256": "e82df8b5b9e547d931f4cacaef36633aa939851d73b6c9a25b2718b01cea4305",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x54AC",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_function_054ac.c",
+      "linker_symbols": {
+        "mLevelObjectives": "0x8012AE8C",
+        "gObjectives": "0x801222C0",
+        "gLevelGameObjCount": "0x801222B4",
+        "gameObjectsInfo": "0x80121BFC",
+        "gGobjArray": "0x80121C00",
+        "StringObjectiveObjectsRemaining": "0x800AC98C"
+      },
+      "source_provenance": "Authored for SF3 retail INIT from the disassembly (fresh C).",
+      "name_source": "Placeholder offset name; no SF1/SF2 name is attested.",
+      "compiler": "gcc-2.7.2-psx",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
     }
   ]
 }
