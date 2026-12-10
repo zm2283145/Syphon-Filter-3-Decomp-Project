@@ -1,5 +1,47 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 27
+
+The verified US report is now **788,248 / 1,150,196 code bytes (68.53%)**
+across 2,843 placements. This round adds 2,544 net matching bytes.
+
+`iInterfaceUpdatePointers` matches all 1,336 retail bytes at MAIN `0x8005B638`.
+The SF2-derived source uses SF3 interface offsets and its eight-entry level
+direction switch. The standard `gcc-2.7.2-psx` profile reproduces it without
+register constraints or added options. Its 32-byte switch table also verifies.
+The eight-byte emitted alignment tail receives zero credit. The complete local
+MAIN ledger verifies 1,961 functions and 532,876 source code bytes, with prior
+source and recipe identities checked against published checkpoint `6653d57`.
+
+SF2's MOVIE findings led to an original PsyQ 4.4 `LIBPRESS.LIB` member match
+in the retail MOVIE overlay. Five export spans cover 1,232 bytes, including
+`DecDCTReset`, `DecDCTBufSize`, `DecDCTin`, `DecDCTout`, and the retained
+`DecDCToutCallback` span with its private helpers. All 90 retained relocation
+operands, nonrelocated bits and original object bytes verify against retail.
+The existing 24-byte `movieGetPointedWordGuess` lies inside this SDK object.
+Its source remains available for callers and regional verification, while its
+separate game-C credit was removed. This makes the SDK increase 1,208 net bytes.
+
+The new `tools/match_overlay_sdk.py` reconstructs code from the pinned original
+object and explicit relocations. Its ROM-free `--verify` checks authored metadata
+in CI. Run without that flag and supply `--analysis-root D:/Claude/SF3/analysis`
+for the original SDK and retail proof. The verified 80-byte read-only section
+receives no new data credit. The 336-byte writable section supplies addresses
+only because two original words differ. Global SDK tracking now includes both
+MAIN and MOVIE exactly once, totaling 96,656 / 102,496 matched SDK bytes.
+
+All 75 Linux tests passed without skips. Scope, alignment and original-library
+audits passed, including zero errors across 2,569 scanned game-source rows.
+Report generation, ByteMatch readiness and rebuilt report verification passed.
+
+The overlay worker's `iPreinitializeMap` draft remains held. MENU2 `+0x54D0`
+has a 1,628-byte native extent, while the draft emits 1,632 bytes. Its first
+848 bytes match, but the arrow-quad loop still differs. It receives zero credit.
+Worker notes and source remain in the ignored
+`D:/Claude/SF3/agents/codex-sf1-20261210/local/ROUND27-HOLD.md` and
+`local/menu2_preinitialize_map.c`. The previously held terrain-lighting draft
+also receives zero credit. MAIN caller `0x8005AC70` is another bounded lead.
+
 ## December 10 matching round 26
 
 Four new retail C placements add 8,876 code bytes.

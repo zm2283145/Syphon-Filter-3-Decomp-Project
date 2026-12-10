@@ -19,6 +19,19 @@ class MainLibraryAuditTests(unittest.TestCase):
         errors = audit.ci_errors(audit.load("shared_functions.json")["functions"],
                                  audit.load("sdk_functions.json")["functions"], audit.load("sdk_ranges.json"))
         self.assertEqual(errors, [])
+        self.assertEqual(audit.overlay_sdk_errors(
+            audit.load("overlay_code_scope.json")["credited_exact_c"],
+            audit.overlay_sdk_manifest()["functions"]), [])
+
+    def test_short_overlay_helper_cannot_overlap_registered_sdk_span(self):
+        sdk = [dict(name="SDK_EXPORT", target_file="BIN/MOVIE.OVL",
+                    target_file_offset="0x14CC", size=1012)]
+        credit = dict(name="guessed_helper", file="BIN/MOVIE.OVL",
+                      file_offset="0x1824", size=24)
+        self.assertTrue(audit.overlay_sdk_errors([credit], sdk))
+        self.assertTrue(audit.overlay_sdk_errors([dict(credit, file_offset="0x14C8", size=8)], sdk))
+        self.assertEqual(audit.overlay_sdk_errors([dict(credit, file="BIN/MENU.OVL")], sdk), [])
+        self.assertEqual(audit.overlay_sdk_errors([dict(credit, file_offset="0x18C0")], sdk), [])
 
     def test_psyq_name_or_address_fails(self):
         self.assertTrue(audit.ci_errors([dict(name="AddPrim", address="0x800F6F20", size=60)], [], self.ranges))

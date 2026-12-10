@@ -1,9 +1,49 @@
-# Sony SDK library code in MAIN
+# SDK and sound-library code
+
+## Retained LIBPRESS code in MOVIE
+
+`config/overlay_sdk_functions.json` records the PsyQ 4.4 `LIBPRESS.LIB/LIBPRESS`
+member retained in USA retail `MOVIE.OVL`. Its five export spans occupy
+`+0x13F0..+0x18C0`, covering 1,232 bytes.
+
+| Export | MOVIE offset | Bytes |
+|---|---|---:|
+| `DecDCTReset` | `0x13F0` | 52 |
+| `DecDCTBufSize` | `0x1424` | 12 |
+| `DecDCTin` | `0x1430` | 124 |
+| `DecDCTout` | `0x14AC` | 32 |
+| `DecDCToutCallback` export span | `0x14CC` | 1,012 |
+
+The final export span contains seven unnamed internal helpers and eight bytes
+of original section alignment. The 24-byte C view at `+0x1824`,
+`movieGetPointedWordGuess`, describes one of those SDK helpers. Its progress
+ownership is the SDK export span. This migration adds 1,208 net matched bytes.
+
+`tools/match_overlay_sdk.py` pins the archive and original object hashes,
+resolves all 90 retained relocations through the piecewise text placement,
+and verifies every resulting instruction against retail. It also verifies
+the original 80-byte read-only section. Two initialized data words differ
+from the SDK object. The writable section supplies relocation address bindings.
+Data progress follows the reconstructed retail data objects.
+
+The retained code belongs to `overlay_code`, `overlay_movie`, `overlays` and
+`sdk_library`. The SDK category combines the MAIN library region and these
+MOVIE spans. The ownership audit rejects overlapping game-C credit, including
+short helpers whose instruction shapes also occur in other code.
+
+```sh
+python tools/match_overlay_sdk.py --analysis-root D:/Claude/SF3/analysis
+python tools/match_overlay_sdk.py --verify
+```
+
+The first command verifies local retail files against the original SDK archive.
+CI uses the second command to validate the authored manifest and placements.
+
+## Library region in MAIN
 
 The last 101,264 bytes of MAIN core `.text`, `0x800F2980`-`0x8010B510`, are
 Sony library code linked from the PsyQ SDK and SCEA's 989 Sound driver. They
-are tracked as the ByteMatch category `sdk_library` (a subset of
-`main_code`; the `main_code` totals are unchanged). `config/sdk_ranges.json`
+contribute to both `main_code` and `sdk_library`. `config/sdk_ranges.json`
 holds the library runs and the 393 identified functions; the agent-facing
 copy is `agents/_claims/SDK-RANGES.txt` on the build host.
 

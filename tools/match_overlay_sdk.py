@@ -204,6 +204,7 @@ def resolve_expression(expression, module, obj):
 
 def verify_object(module, obj, image):
     text = next(section for section in obj.sections.values() if section.name == ".text")
+    linked_text = bytearray(text.data)
     patch_offsets = set()
     for offset, kind, expression in text.patches:
         if offset % 4 or offset in patch_offsets or kind not in (0x4A, 0x52, 0x54):
@@ -235,6 +236,8 @@ def verify_object(module, obj, image):
                 expected = value & 0xFFFF
             if actual & (~KEEP[kind] & 0xFFFFFFFF) != expected:
                 raise ValueError(f"SDK relocation operand differs at {offset:#x}")
+            original = struct.unpack_from("<I", text.data, offset)[0]
+            struct.pack_into("<I", linked_text, offset, (original & KEEP[kind]) | expected)
             checked += 1
     if checked != module["expected_relocations"]:
         raise ValueError("Retained SDK relocation count differs")
@@ -247,6 +250,7 @@ def verify_object(module, obj, image):
             actual = image[offset:offset + binding["size"]]
             if actual != bytes(section.data) or sha(actual) != binding["target_sha256"]:
                 raise ValueError("SDK read-only section differs")
+    return bytes(linked_text)
 
 
 def original_object(module, lib_dir):
@@ -274,7 +278,7 @@ def link_all(extracted_root):
         if sha(image) != module["target_file_sha256"]:
             raise ValueError("Original retail overlay fingerprint differs")
         obj = original_object(module, lib_dir)
-        verify_object(module, obj, image)
+        linked_text = verify_object(module, obj, image)
         for row in manifest["functions"]:
             if row["module_id"] != module["id"]:
                 continue
@@ -290,8 +294,7 @@ def link_all(extracted_root):
             if (section.name != ".text" or offset != number(row["object_text_offset"])
                     or end - offset != row["size"]):
                 raise ValueError("SDK export span differs from original object")
-            target = number(row["target_file_offset"])
-            data = image[target:target + row["size"]]
+            data = linked_text[offset:offset + row["size"]]
             if sha(data) != row["target_sha256"]:
                 raise ValueError(f"SDK retail span differs: {row['name']}")
             result[row["name"]] = data

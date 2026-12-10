@@ -7,6 +7,7 @@ import struct
 import sys
 from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import match_overlay_sdk as sdk
@@ -95,7 +96,12 @@ class OverlaySdkOperandTests(unittest.TestCase):
         self.image = bytearray(struct.pack("<2I", call, 0x03E00008) + b"abcd" + b"DIFF")
 
     def test_internal_call_uses_piecewise_mapping(self):
-        sdk.verify_object(self.module, self.obj, self.image)
+        original = bytes(self.obj.sections[1].data)
+        linked = sdk.verify_object(self.module, self.obj, self.image)
+        self.assertEqual(linked[:4], self.image[:4])
+        self.assertEqual(linked[8:12], self.image[4:8])
+        self.assertEqual(linked[4:8], original[4:8])
+        self.assertEqual(bytes(self.obj.sections[1].data), original)
         expression = (("op", 0x2C), ("const", 8), ("secbase", 1))
         self.assertEqual(sdk.resolve_expression(expression, self.module, self.obj), 0x80146954)
         with self.assertRaises(ValueError):
@@ -155,6 +161,63 @@ class OverlaySdkOperandTests(unittest.TestCase):
         self.module["section_bindings"][".data"]["target_file_offset"] = "0x14"
         with self.assertRaisesRegex(ValueError, "relocation operand differs"):
             sdk.verify_object(self.module, self.obj, image)
+
+
+class OverlaySdkTrackingTests(unittest.TestCase):
+    def test_sdk_spans_occupy_one_code_partition(self):
+        import overlay_progress as progress
+
+        units = progress.expected_overlay_units()
+        sdk_units = [row for row in units if row.get("sdk")]
+        names = {row["name"] for row in sdk.load_manifest()["functions"]}
+        self.assertEqual({row["function"] for row in sdk_units}, names)
+        self.assertTrue(all("sdk_library" in progress.overlay_categories(row) for row in sdk_units))
+        self.assertFalse(any(row.get("function") == "movieGetPointedWordGuess" for row in units))
+        movie = next(row for row in progress.scopes()[0]["overlays"] if row["name"] == "MOVIE")
+        cursor = int(movie["code_start"], 16)
+        for row in sorted((row for row in units if row["file"] == movie["file"]
+                           and row["kind"] == "code"), key=lambda row: row["offset"]):
+            self.assertEqual(row["offset"], cursor)
+            cursor += row["size"]
+        self.assertEqual(cursor, int(movie["code_end"], 16))
+
+    def test_report_validator_counts_overlay_sdk_bytes_once(self):
+        import bytematch
+        import overlay_progress as progress
+
+        definitions = [dict(id=name) for name in (
+            "main_code", "overlays", "overlay_code", "sdk_library", "overlay_movie")]
+        overlay = dict(name="overlay/MOVIE/sdk_fixture", file="BIN/MOVIE.OVL",
+                       kind="code", category="overlay_code", sdk=True, recovered=True, size=4)
+        units = [
+            dict(name="core/SDK_MAIN", metadata=dict(source_path="src/unrecovered/README.md",
+                 progress_categories=["main_code", "sdk_library"]),
+                 measures=dict(total_code="100", matched_code="100")),
+            dict(name=overlay["name"], metadata=dict(source_path="config/overlay_sdk_functions.json",
+                 progress_categories=progress.overlay_categories(overlay)),
+                 measures=dict(total_code="4", matched_code="4")),
+        ]
+        with (
+            patch.object(bytematch, "expected_overlay_units", return_value=[overlay]),
+            patch.object(bytematch, "extra_data_units", return_value=[]),
+            patch.object(bytematch, "main_unit_keys", return_value={
+                ("SDK_MAIN", 0x80010000): "SDK_MAIN"}),
+            patch.object(bytematch, "main_code_categories", return_value=["main_code", "sdk_library"]),
+            patch.object(bytematch, "sdk_range", return_value=(0, 100)),
+            patch.object(bytematch, "category_definitions", return_value=definitions),
+            patch.object(progress, "category_definitions", return_value=definitions),
+        ):
+            totals = progress.category_totals([overlay], 100, 100, sdk=(100, 100))
+            categories = []
+            for definition in definitions:
+                code, matched, data, data_matched = totals[definition["id"]]
+                categories.append(dict(id=definition["id"], measures=dict(
+                    total_code=str(code), matched_code=str(matched),
+                    total_data=str(data), matched_data=str(data_matched))))
+            report = dict(version=1, measures=dict(total_code="104", matched_code="104"),
+                          units=units, categories=categories)
+            bytematch.validate_report(report, 100)
+            self.assertEqual(totals["sdk_library"], [104, 104, 0, 0])
 
 
 if __name__ == "__main__":

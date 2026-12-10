@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 
 import data_progress
+from match_overlay_sdk import load_manifest as overlay_sdk_manifest
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -250,6 +251,8 @@ def overlay_categories(item):
     if item["file"].startswith("BNR/") and item["kind"] == "code":
         categories.append("bnr_module_code")
     categories.append("overlay_" + Path(item["file"]).stem.lower())
+    if item.get("sdk"):
+        categories.append("sdk_library")
     return categories
 
 
@@ -349,7 +352,9 @@ def expected_overlay_units():
     for manifest in MANIFESTS:
         content = json.loads(manifest.read_text(encoding="utf-8"))
         manifests[manifest.stem] = content
-    credits = code["credited_exact_c"]
+    credits = code["credited_exact_c"] + [
+        dict(row, file=row["target_file"], file_offset=row["target_file_offset"], sdk=True)
+        for row in overlay_sdk_manifest()["functions"]]
     if len({(row["file"], row["name"]) for row in credits}) != len(credits):
         raise ValueError("Duplicate credited overlay file/function pair")
     data_files = {row["file"]: row for row in data["overlays"]}
@@ -388,6 +393,17 @@ def expected_overlay_units():
             if offset < cursor or offset + size > end or size <= 0 or size & 3:
                 raise ValueError(f"Credited function exceeds {name} code range")
             gap(offset)
+            if credit.get("sdk"):
+                units.append({
+                    "name": f"overlay/{name}/sdk_{credit['name']}",
+                    "file": filename, "offset": offset, "size": size,
+                    "target_sha256": credit["target_sha256"],
+                    "source_path": "config/overlay_sdk_functions.json",
+                    "manifest": "overlay_sdk_functions", "function": credit["name"],
+                    "kind": "code", "category": "overlay_code", "recovered": True,
+                    "sdk": True, "symbols": [(credit["name"], 0, size)]})
+                cursor = offset + size
+                continue
             manifest_name = credit.get("source_manifest", "").removesuffix(".json")
             manifest = manifests.get(manifest_name)
             rows = manifest.get("functions", []) if manifest else []

@@ -26,6 +26,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
+from match_overlay_sdk import load_manifest as overlay_sdk_manifest  # noqa: E402
+
 GAME_LIBRARIES = {"989SND"}
 MIN_OTHER_NAME = 64
 ALLOWED = {
@@ -66,6 +68,19 @@ def ci_errors(rows, sdk_rows, ranges):
                 if a < t and s < e:
                     errors.append(f"{name} {row['address']}: inside the {lib} run "
                                   f"0x{s:08X}-0x{t:08X} without recorded evidence")
+    return errors
+
+
+def overlay_sdk_errors(credits, sdk_rows):
+    errors = []
+    for credit in credits:
+        start = int(credit["file_offset"], 16)
+        end = start + credit["size"]
+        for sdk in sdk_rows:
+            sdk_start = int(sdk["target_file_offset"], 16)
+            if (credit["file"] == sdk["target_file"]
+                    and start < sdk_start + sdk["size"] and sdk_start < end):
+                errors.append(f"{credit['file']} {credit['name']}: overlaps SDK-scope {sdk['name']}")
     return errors
 
 
@@ -150,6 +165,8 @@ def main():
     args = parser.parse_args()
     errors = ci_errors(load("shared_functions.json")["functions"], load("sdk_functions.json")["functions"],
                        load("sdk_ranges.json"))
+    errors += overlay_sdk_errors(load("overlay_code_scope.json")["credited_exact_c"],
+                                 overlay_sdk_manifest()["functions"])
     scanned = 0
     if args.lib and Path(args.lib).is_dir() and (Path(args.analysis_root) / "retail/extracted").is_dir():
         more, scanned = local_errors(args.lib, args.analysis_root)

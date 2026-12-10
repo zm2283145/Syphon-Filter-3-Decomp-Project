@@ -15,6 +15,7 @@ from bootstrap_matching import ROOT, bootstrap
 from bytematch import CONFIG_PATH, prepare, scope, sha256, verify_target
 from data_progress import main_code_exclusions, main_code_total, main_unit_keys
 import match_sdk
+import match_overlay_sdk
 from match_sdk import MANIFEST as SDK_MANIFEST
 from data_progress import (extra_data_units, main_code_categories, sdk_range,
                            verify_main_data)
@@ -133,6 +134,8 @@ def summary(config, report):
     overlay_data_build = None
     for item in overlay:
         if not item["recovered"] or item["manifest"] == "shared_functions":
+            continue
+        if item.get("sdk"):
             continue
         if item["manifest"] == "overlay_data":
             if overlay_data_build is None:
@@ -259,7 +262,8 @@ def summary(config, report):
             "overlay_data_bytes": overlay_data,
             "overlay_data_matched_bytes": overlay_data_matched,
             "data_bytes": main_data_total, "data_matched_bytes": main_data_matched,
-            "sdk_code_bytes": sdk_end - sdk_start, "sdk_matched_bytes": sdk_matched,
+            "sdk_code_bytes": targets["sdk_library"][0],
+            "sdk_matched_bytes": targets["sdk_library"][1],
             "matched_functions": len(matches) + sum(item["recovered"] and item["kind"] == "code"
                                                     for item in overlay),
             "provisional_functions": measures["total_functions"],
@@ -275,6 +279,7 @@ def generate(config, target):
     code = raw[2048 + start - load:2048 + end - load]
     matches = core_matches(config)
     sdk_linked = match_sdk.link_all(target)
+    overlay_sdk_linked = match_overlay_sdk.link_all(target.parent)
     call_targets = set()
     for offset in range(0, len(code), 4):
         word = struct.unpack_from("<I", code, offset)[0]
@@ -391,9 +396,12 @@ def generate(config, target):
             write_data_elf(OUTPUT / base_name, compiled)
             row["base_path"] = base_name
         elif item["recovered"]:
-            build_root = overlay_build_root(item)
-            compiled = function_bytes(build_root / Path(item["source_path"]).stem / "module.elf",
-                                      item["function"])
+            if item.get("sdk"):
+                compiled = overlay_sdk_linked[item["function"]]
+            else:
+                build_root = overlay_build_root(item)
+                compiled = function_bytes(build_root / Path(item["source_path"]).stem / "module.elf",
+                                          item["function"])
             if (compiled != payload or sha256(payload) != item["target_sha256"]):
                 raise ValueError(f"Retail overlay mismatch: {item['name']}")
             write_text_elf(OUTPUT / base_name, compiled, item["offset"],

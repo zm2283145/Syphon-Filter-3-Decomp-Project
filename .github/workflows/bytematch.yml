@@ -91,6 +91,8 @@ jobs:
         run: python tools/level_script_asm.py --verify
       - name: Check the SDK library routine manifest
         run: python tools/match_sdk.py --verify
+      - name: Check the overlay SDK library manifest
+        run: python tools/match_overlay_sdk.py --verify
       - name: Validate ByteMatch report readiness
         id: bytematch
         run: python tools/bytematch.py --ci
