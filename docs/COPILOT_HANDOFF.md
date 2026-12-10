@@ -1,5 +1,38 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 26
+
+Four new retail C placements add 8,876 code bytes.
+
+| Function | Retail location | Bytes | Source evidence |
+|---|---|---:|---|
+| `NPCPointIQ` | MAIN `0x8007C7CC` | 2,096 | SF2 round 37 with SF3 follow-goal and grenade-alert behavior |
+| `iSniperUpdateMode` | MAIN `0x8004970C` | 1,444 | Fresh SF3 reconstruction after reviewing SF1 aiming-mode entry |
+| `iMenuDoController` | MENU2 `+0x42EC` | 2,668 | Fresh retail reconstruction with SF2 MAP name and instruction twin |
+| `iMenuDoController` | MENU `+0x43AC` | 2,668 | Shared controller-editor source with the MENU runtime bindings |
+
+The two MAIN sources use the existing PS1 compiler profiles. The controller
+placements share one authored source. The native switch tables verify at
+36 bytes for aiming and 60 bytes for each controller placement. Credited code
+sizes follow the native function extents. The aiming allocation includes
+twelve declared alignment bytes and each controller allocation includes four.
+
+The local MAIN check validates all 1,960 function fingerprints. It rebuilds
+the added sources through the standard compiler routine and checks existing
+source and recipe identities against the published `212d532` checkpoint.
+The broad cache warm-up was stopped when this batch's MAIN sources were ready.
+An interrupted old sound artifact was rebuilt and verified against retail.
+
+The verified combined US report is 785,704 / 1,150,196 code bytes (68.31%)
+across 2,838 placements. Both affected overlay rebuilds passed. Scope and
+alignment checks passed, and the PsyQ 4.4 byte audit found zero errors across
+2,569 rows. All 57 Linux tests passed. Report generation, the ByteMatch CI
+readiness check, and rebuilt report verification passed.
+
+The terrain-lighting draft remains held with three differing store operands.
+Its current source and detailed follow-up notes are in ignored `local/terrain/`
+and `local/NEXT-MAIN-LEADS-20261210.md`.
+
 ## December 10 pickup
 
 Codex resumed from published Copilot round 23 (`310ed32`) and recovered the

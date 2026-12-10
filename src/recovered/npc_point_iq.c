@@ -206,4 +206,3 @@ int32_t NPCPointIQ(uint8_t *obj, uint8_t *path)
     return next;
 }
 #undef SF_NPQ_PATH
-
