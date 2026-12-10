@@ -55592,6 +55592,35 @@
       "source_commit": "a8838ade3702c92cb0c780df59c63927d90d023e",
       "sf2_retail_address": "0x80079780",
       "source_provenance": "Ported from SF2 src/recovered/sf2_sweep_round37.c as published at a8838ade3702c92cb0c780df59c63927d90d023e (SF2 retail 0x80079780). Name from SF2 SYPHON.MAP and existing SF3 calls. SF3 retail changes weapon-kind offset +0xCC to +0xE4, kind id 0x12 to 0x17 and the health sentinel checks to signed less-than-zero / nonnegative. Plain gcc-2.7.2-psx with no flags, register hints or inline instructions. Entire 1020-byte routine matches retail. Preceding owned NPCPutFireOnNPCHide ends at entry 0x8007BD0C and following owned NPCDeadContactTheLiving starts at 0x8007C108. Five external direct calls or jumps target the entry, with no outside direct branches into its interior. Emitted .text1024 has four declared unowned zero alignment bytes excluded from credit."
+    },
+    {
+      "name": "NPCPointIQ",
+      "source_path": "src/recovered/npc_point_iq.c",
+      "address": "0x8007C7CC",
+      "size": 2096,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8",
+        "--absolute-externs=D_8012D7B4,gNPCGrenadeGobj"
+      ],
+      "linker_symbols": {
+        "GTEMath_VectorNormal": "0x80010B14",
+        "npcPos": "0x80137C48",
+        "pcPos": "0x80137C38",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027D88",
+        "NPCPickRandomPoint": "0x8007C6E0",
+        "npcGrenadeLandedCheck": "0x80122600",
+        "npcIsPosInThisDirection": "0x8007A080",
+        "gNPCGrenadeGobj": "0x8012E2D0",
+        "D_8012D7B4": "0x8012D7B4",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "6bec0d274a9e7961b55668cd8b9c48a01379c42b15b7de5ff79dfb698227daf0",
+      "source_project": "sf2",
+      "source_commit": "a8838ade3702c92cb0c780df59c63927d90d023e",
+      "sf2_retail_address": "0x8007A240",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_sweep_round37.c as published at a8838ade3702c92cb0c780df59c63927d90d023e (SF2 retail 0x8007A240, 2112 bytes). Name follows SF2 SYPHON.MAP and existing SF3 callers. Target-evidenced SF3 differences: follow flag 0x20000000 defaults to pcPos instead of an extrapolated player position and uses range256; the no-grenade-alert case sets path-repick bit0x1000 in the fallback tail. Existing gcc-2.7.2-psx -G8/--dont-force-G0 profile; npcGrenadeLandedCheck is GP-relative and the two grenade pointers use absolute addresses as in retail. No register hints or inline assembly instructions. Entire 2096-byte routine and sole emitted .text2096 match actual retail, with no padding credit. Previous owned NPCPickRandomPoint ends at0x8007C7CC and next owned NPCPickNextPoint starts at0x8007CFFC. Two outside direct calls target the entry, with no outside direct branches into its interior."
     }
   ]
 }
