@@ -2718,6 +2718,54 @@
       "source_provenance": "Authored from SF3 retail disassembly. MENU and MENU2 have complete normalized opcode-shape twins, also found at SF2 retail MENU +0x4058. The nested bit-array helpers and options-word fields reproduce observed accesses under the existing compiler profile. Complete function and switch-table bytes are verified against retail; no new compiler or assembler flags.",
       "name_source": "SF2 prototype SYPHON.MAP iMenuDoController at 0x8014A544, after iMenuSetController (692 bytes), iGetControllerConfig (100) and iControllerChanged (68); SF3 MENU has the identical predecessor order and lengths.",
       "report_unit": "MENU2_iMenuDoController_42EC"
+    },
+    {
+      "name": "MenuFunction_0329C",
+      "scope": "menu2_overlay",
+      "address": "0x80149B54",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 8,
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "target_file": "BIN/MENU2.OVL",
+      "target_file_offset": "0x3204",
+      "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "source_path": "src/recovered/menu_empty_mode_callback.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {},
+      "source_provenance": "Complete independent retail eight-byte menu empty enter callback. All eight original bytes and entire allocated source section checked. Table identities and native boundaries distinguish this function from identical return bytes elsewhere; no uniqueness claim and no alignment bytes credited.",
+      "name_source": "Neutral offset label; original SF3 name unknown.",
+      "native_entry_evidence": {
+        "role": "menu empty enter callback",
+        "table_pointer_file_offsets": [
+          "0x8CA8"
+        ],
+        "preceding_jr_ra": "0x31FC",
+        "preceding_delay_slot": "0x3200",
+        "own_jr_ra": "0x3204",
+        "own_delay_slot": "0x3208",
+        "code_scan_no_branches_or_jumps_into_body": true,
+        "direct_calls": [],
+        "return_value": "ignored by void callback dispatcher",
+        "nominal_overlay_base": "0x80146950",
+        "code_scan_no_calls_to_delay_slot": true,
+        "table_pointer_nominal_addresses": [
+          "0x8014F5F8"
+        ],
+        "dispatch": {
+          "table_base": "0x8014F480",
+          "field": "0x18",
+          "calls": [
+            "0x1368",
+            "0x13C4"
+          ],
+          "arguments": 1
+        },
+        "game_callback_identity": "Private game mode-table callback, with original SF2 role references; no SDK object/export claim. Raw bytes alone are not identity evidence."
+      },
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "report_unit": "MENU2_MenuFunction_0329C_3204"
     }
   ]
 }
