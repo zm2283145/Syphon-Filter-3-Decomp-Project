@@ -461,23 +461,24 @@
     {
       "name": "iInitializeChooser",
       "scope": "title2_overlay",
-      "address": "0x80158068",
+      "address": "0x8015804C",
       "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
-      "size": 20,
-      "target_sha256": "8314029f5eacfbf2a54b45a244d720b1db24cdc2e76bbdfa6da85f2c4803489a",
+      "size": 48,
+      "target_sha256": "a4a09a54deeef2da0c3e04add9baf090a38bcad515663060e69ec1846c4c31a3",
       "target_file": "BIN/TITLE2.OVL",
-      "target_file_offset": "0x7718",
+      "target_file_offset": "0x76FC",
       "target_file_sha256": "e26d0786c2f67950faf0de9055738e155776e2f03697b958023974ac230d0efe",
       "source_path": "src/recovered/title2_i_initialize_chooser.c",
       "linker_symbols": {
-        "titleModeWord": "0x8015CCD4"
+        "titleModeWord": "0x8015CCD4",
+        "mData": "0x8015E5F0"
       },
       "sf2_name": "iInitializeChooser",
       "sf2_source": "src/recovered/title_overlay_round11.c",
       "sf2_manifest": "overlay_functions.json",
-      "unowned_alignment_pad": {
-        "bytes": 12
-      }
+      "source_provenance": "SF3 retail complete guarded chooser initializer at +0x76FC, referenced by the initialize slot of the TITLE2 mode record at data +0xC414. Extends the previously matched 20-byte SF2-style store suffix at +0x7718 to the actual 48-byte routine. The store suffix begins in the guard branch delay slot and has no separate direct static entry reference in the supplied retail files. Complete native bytes and emitted allocation are verified.",
+      "name_source": "SF2 iInitializeChooser name and common initializer store, corroborated by the SF3 TITLE2 mode table initialize callback role. SF3 adds the mData+0x9A7C guard.",
+      "compiler": "gcc-2.7.2-psx"
     },
     {
       "name": "InitFunction_082C4",
