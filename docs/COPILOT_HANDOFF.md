@@ -926,8 +926,33 @@ blocker. None of them is published or credited.
 
 Untried named candidates (SF2 MAP name, same size): `0x80037F94` iGameCameraScrimUpdate (1912),
 `0x80043E98` iCASProcessAnim (1912), `0x8006FB44` ParticleStart (1836; SF1 has C but SF3's body diverges and SF1 needs
-an `"=m"` barrier), `0x80030B64` iCameraSeekToTarget (1800), `0x800C356C` iBonesModRotateLeg (1760), `0x800C14BC`
-iEGSLensFlareGetCandidateLightSourcesAndCalculateBrightnesses (1436).
+an `"=m"` barrier), `0x80030B64` iCameraSeekToTarget (1800), `0x800C356C` iBonesModRotateLeg (1760). (`0x800C14BC` was matched in
+round 17.)
+
+## Copilot round 17
+
+7 new exact C placements, 5,808 bytes. Five are SF2 twins found by normalized-shape search and re-confirmed against
+the SF3 retail bytes; two are fresh C. Forcing screen: no `volatile`, no empty `__asm__` barriers, no register hints.
+
+- SF2 ports and field shifts: `ParticleDisplayPolyFlat4` uses the SF3 particle list link at +0x1C (SF2 +0xC, as in
+  SF3 `ParticleUpdateShell`). `sf_func_80039534` (SF2 `sf_func_800386EC`) moves the scripted-camera keyframe block
+  to object +0x1580 (SF2 +0x1534). `ModelStreamInit`, `SpriteRecenterMulti` and
+  `iMovementGobjGetIntendedXZMoveDir` port unchanged apart from SF3 addresses.
+- LensFlare pair (fresh C): the candidate scan builds the 2-D light index as `i << 2` and uses a nested `auto inline`
+  12-bit dot-product helper (SF1 technique). It needs `--expand-div` for retail's div-trap checks. Both carry a 4-byte
+  unowned alignment pad.
+
+| SF3 site | Name | Bytes | Flags |
+|---|---|---:|---|
+| MAIN `0x80077ED0` | `ParticleDisplayPolyFlat4` | 1492 | SF2 port |
+| MAIN `0x80039534` | `sf_func_80039534` | 1032 | SF2 port |
+| INIT `+0xE858` (`0x8016D1D0`) | `ModelStreamInit` | 404 | SF2 port |
+| MAIN `0x80057F84` | `SpriteRecenterMulti` | 212 | SF2 port |
+| MAIN `0x8006821C` | `iMovementGobjGetIntendedXZMoveDir` | 212 | SF2 port |
+| MAIN `0x800C14BC` | `iEGSLensFlareGetCandidateLightSourcesAndCalculateBrightnesses` | 1436 | `--expand-div`, pad 4 |
+| MAIN `0x800C1A58` | `iEGSLensFlareCalculatePositionsAndRegisterInDisplay` | 1020 | pad 4 |
+
+US totals after this round: 746,060 / 1,150,196 code bytes (64.86%), 2,804 placements.
 
 ## Edge-caller pointer width
 

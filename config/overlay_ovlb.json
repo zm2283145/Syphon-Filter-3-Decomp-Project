@@ -9210,6 +9210,51 @@
       "source_provenance": "Written for SF3 from the retail disassembly (no SF1/SF2 source; SF2 MENU +0x68C0 is the uncredited SF2 counterpart, shape 0.805). The current marker is &base->pq[mCurItem] in the marker array (base + (i*64 + 0x1DFCC), as retail). No register hints, no flags, no forcing. The complete retail body compiles exactly and its .text is exactly the retail allocation.",
       "name_source": "SF2 SYPHON.MAP order and size: iInitializeController, iStartSwap (84), iFlashMapMarkers (744 bytes), iCheckForSwappedCD, iMenuMoveCursor; SF2 MENU has an uncredited 744-byte routine exactly between MenuFunction_06848 and iCheckForSwappedCD, and SF3 MENU +0x6A70 sits between MenuStoreAndBeginMode and MenuFunction_06DA0 before iMenuMoveCursor; the routine flashes the map markers.",
       "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "ModelStreamInit",
+      "scope": "init_overlay",
+      "address": "0x8016D1D0",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 404,
+      "target_sha256": "7d2bdb779aae0a3b456762828c143d87620f68b236a462caf7d9f46e3297eefa",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0xE858",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_model_stream_init.c",
+      "linker_symbols": {
+        "D_80122070": "0x80122070",
+        "gLevelNames": "0x8010F594",
+        "EGSFileClose": "0x80026E94",
+        "EGSFileOpen": "0x80026A9C",
+        "gModelHogs": "0x80122754",
+        "EGSAnimCreateHMDCache": "0x8016CAA4",
+        "D_80122744": "0x80122744",
+        "gHMDVertTriplets": "0x80122234",
+        "sprintf": "0x800F3170",
+        "EGSMemFree": "0x800262E0",
+        "gModelStreamHeader": "0x80122074",
+        "D_80140710": "0x80140710",
+        "gModelHeaders": "0x80140494",
+        "EGSMemMalloc": "0x80026274",
+        "EGSHogGetBlockName": "0x800279E4",
+        "EGSHogGetBlockCount": "0x800276B0",
+        "D_80140704": "0x80140704",
+        "EGSFileReadHogDirectory": "0x80027BE8",
+        "EGSMiscMemcpy": "0x80010750",
+        "gSysInfo": "0x8012E2C4",
+        "OpenHogForStreaming": "0x800A6A18",
+        "D_8015EDB0": "0x8015EDB0"
+      },
+      "sf2_name": "ModelStreamInit",
+      "sf2_source": "src/recovered/overlay_sweep_round32.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported from SF2 src/recovered/overlay_sweep_round32.c (ModelStreamInit, SF2 e1a8bef) by normalized-shape twin search; the complete SF3 retail body compiles exactly with SF3 call and data addresses. SF2-address labels renamed to their SF3 owners/addresses.",
+      "name_source": "Placeholder offset name; SF2 twin is the unnamed ModelStreamInit.",
+      "compiler": "gcc-2.7.2-psx",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     }
   ]
 }
