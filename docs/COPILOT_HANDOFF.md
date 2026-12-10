@@ -58,6 +58,24 @@ routine. The combined compiler results were checked against every manifest
 row and every compiled function before report generation resumed.
 The US report generation, ByteMatch CI gate and rebuilt report verification
 passed. The unit suite ran 57 tests with three skips and passed.
+The Linux rerun passed all 57 tests with zero skips.
+
+After the round, SF1 advanced to
+`49524d293fd358ee23e59b5823f6f734c9420e27`. Its new
+`PickupObjectIsNotMaxed` corresponds to the existing SF3 routine at
+`0x800AE9E0`. SF1 `MovementWorldRelative` fills the same movement callback
+role as SF3 `iMovementWorldRelative` at `0x8006DEB4`. SF3 also has separate
+turning code in `iMovementGobjTurn`. These additions supply no new SF3 credit.
+SF2 remained at `a8838ade3702c92cb0c780df59c63927d90d023e` after its port round.
+
+The first publication's US GitHub CI job passed and uploaded the ByteMatch
+artifact. The live badge reports 67.54%. Its five regional jobs exposed stale
+`Title2Function_09818` linker keys for the renamed `iMpSpriteLoader` call.
+Each regional initializer was relinked with the recovered name at its existing
+regional binding and checked against all 688 original retail bytes and its
+recorded hash. All five passed. The regional ledger keys and report provenance
+were refreshed, with zero additional matching credit. Broad regional discovery
+was stopped in favor of this verified repair to the five existing records.
 
 **December 4, 2026.** Matching has resumed from the historical stop. This is the pickup for the USA retail PlayStation executable `SCUS_946.40` and its retail overlays.
 
