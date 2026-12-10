@@ -985,6 +985,26 @@ MOVIE `+0x13EC` was skipped as probable libpress SDK code.
 
 US totals after this round: 751,348 / 1,150,196 code bytes (65.32%), 2,814 placements.
 
+## Copilot round 19
+
+2 new exact INIT C placements, 2,340 bytes, both fresh C checked against the retail overlay bytes. Forcing screen:
+no `volatile`, no empty `__asm__` barriers, no register hints.
+
+| SF3 site | Name | Bytes | Flags |
+|---|---|---:|---|
+| INIT `+0x4198` (`0x80162B10`) | `InitFunction_04198` | 1212 | `--expand-div` |
+| INIT `+0xC4B8` (`0x8016AE30`) | `InitFunction_0C4B8` | 1128 | |
+
+- `InitFunction_04198` is the mission-briefing screen setup. Its opening follows SF1's authored `LevelShowBriefing`;
+  the plasma, border and line setup is SF3-only. Retail register allocation needs one `int` counter shared by every
+  count loop. The 21- and 42-entry poly loops bound it with `sizeof` (which gives `sltiu`), and the 44-entry loop uses
+  a literal bound (`slti`). The constant blue term (`100 << 16`) is assigned after the line pointer, before the loop.
+- `InitFunction_0C4B8` builds the thirteen scrim `DR_MOVE` primitives. Retail's separate pointer induction comes from
+  taking `m = &mPMI[i]` after the `SetDrawMove` call. The `x = tex.vx - 7` local keeps retail's `(tex.vx - 7) + i`
+  association.
+
+US totals after this round: 753,688 / 1,150,196 code bytes (65.53%), 2,816 placements.
+
 ## Edge-caller pointer width
 
 The [existing caller](../src/recovered/i_friendly_gobj_handle_edges.c) now strips

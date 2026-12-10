@@ -9541,6 +9541,88 @@
       "source_provenance": "Authored for SF3 retail INIT from the disassembly (fresh C). The string handles are struct fields of the multiplayer interface block; each build loop scopes its own primitive pointer.",
       "name_source": "Placeholder offset name; no SF1/SF2 name is attested.",
       "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "InitFunction_04198",
+      "scope": "init_overlay",
+      "address": "0x80162B10",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 1212,
+      "target_sha256": "bf2a1afa7ea136945b2d8b513cd2a0ca80f0481968980ea9a19fd7517050d055",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x4198",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_function_04198.c",
+      "linker_symbols": {
+        "InitGlobal_80117478": "0x80117478",
+        "menuValues_80122318": "0x80122318",
+        "gInitHeap": "0x801219B0",
+        "menuDisplay": "0x80122720",
+        "D_8015EBA8": "0x8015EBA8",
+        "D_8015EA5C": "0x8015EA5C",
+        "D_8016EB64": "0x8016EB64",
+        "D_8016EE08": "0x8016EE08",
+        "D_8016F1F8": "0x8016F1F8",
+        "D_8016F5E8": "0x8016F5E8",
+        "D_8016FA08": "0x8016FA08",
+        "D_8016FA38": "0x8016FA38",
+        "D_8016FEE0": "0x8016FEE0",
+        "MenuCallee_80062D10": "0x80062D10",
+        "TextAddWindow": "0x800A8700",
+        "TextSetWindowColor": "0x800A8B48",
+        "sprintf": "0x800F3170",
+        "TextAddString": "0x800A9768",
+        "strlen": "0x800FB5B4",
+        "TextSpriteInitialize": "0x800A86B4",
+        "TextStringLength": "0x800AA0A0",
+        "PlasmaInitPalette": "0x800C4F10",
+        "PlasmaInit": "0x800C5278",
+        "MenuPlasmaCallee_800C5168": "0x800C5168",
+        "EGSDisplayAddPoly": "0x80012960",
+        "EGSDisplayBuildLineF": "0x80012D8C",
+        "TitleCallee_80064664": "0x80064664",
+        "TitleCallee_80064858": "0x80064858"
+      },
+      "source_provenance": "Authored for SF3 retail INIT from the disassembly (fresh C). The briefing-window opening follows SF1's authored LevelShowBriefing (SF1 INIT 0x8014D5A0); the plasma, border and line setup is SF3-only. Assembled with --expand-div for its divide-trap checks.",
+      "name_source": "Placeholder offset name; no SF3/SF2 name is attested (the SF1 counterpart name LevelShowBriefing is SF1-authored, not retail-attested).",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
+    },
+    {
+      "name": "InitFunction_0C4B8",
+      "scope": "init_overlay",
+      "address": "0x8016AE30",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 1128,
+      "target_sha256": "217fd687696cacea70300551520b4dbff9cf03703035b2c1c29492f977959265",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0xC4B8",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_function_0c4b8.c",
+      "linker_symbols": {
+        "LevelGetModel": "0x8002E028",
+        "GameCameraCreateScrimAnim": "0x8003870C",
+        "GameCameraSetScrimFlag": "0x80038788",
+        "GameCameraSetScrimFR": "0x80038790",
+        "SetDrawMove": "0x800F7930",
+        "InitFunction_0C478": "0x8016ADF0",
+        "gLevData": "0x80122430",
+        "mPMI": "0x8012D1C0",
+        "D_8012D360": "0x8012D360",
+        "D_8015ECA0": "0x8015ECA0",
+        "D_8015ECAC": "0x8015ECAC"
+      },
+      "source_provenance": "Authored for SF3 retail INIT from the disassembly (fresh C).",
+      "name_source": "Placeholder offset name; no SF1/SF2 name is attested.",
+      "compiler": "gcc-2.7.2-psx",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     }
   ]
 }
