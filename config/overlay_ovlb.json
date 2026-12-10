@@ -10207,6 +10207,32 @@
       },
       "source_provenance": "Authored from SF3 retail disassembly. MENU and MENU2 have complete normalized opcode-shape twins, also found at SF2 retail MENU +0x4058. The nested bit-array helpers and options-word fields reproduce observed accesses under the existing compiler profile. Complete function and switch-table bytes are verified against retail; no new compiler or assembler flags.",
       "name_source": "SF2 prototype SYPHON.MAP iMenuDoController at 0x8014A544, after iMenuSetController (692 bytes), iGetControllerConfig (100) and iControllerChanged (68); SF3 MENU has the identical predecessor order and lengths."
+    },
+    {
+      "name": "ShadowCreateTexture",
+      "scope": "init_overlay",
+      "address": "0x8016E32C",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 360,
+      "target_sha256": "48885fd4c3ad1aa43fd341ebc98e9a24d39721941f03370bc031557e40be1c1f",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0xF9B4",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_shadow_create_texture.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "EGSMath_VectorModulus": "0x800231BC",
+        "shadowTexture_8016FAB8": "0x8016FAB8"
+      },
+      "sf2_name": "ShadowCreateTexture",
+      "sf2_source": "src/recovered/overlay_sweep_round41.c",
+      "sf2_source_commit": "5fdc733690f8313f9074ecef44da1ebea4451866",
+      "sf2_source_blob": "59b340327e4dd3e586e7831ecf419478fe69a1e6",
+      "source_provenance": "Ported unchanged from the committed SF2 ShadowCreateTexture body in overlay_sweep_round41.c (commit 5fdc733690f8313f9074ecef44da1ebea4451866, blob 59b340327e4dd3e586e7831ecf419478fe69a1e6, reachable from SF2 origin/main b7ba83744bea0e8352aeb6139b658647ef232852). Only the texture label is renamed to its established SF3 alias; call and texture bindings are relinked to SF3. The complete 360-byte SF3 retail routine is verified with the existing plain compiler profile. Eight emitted zero alignment bytes beyond the retail routine remain unowned and uncredited.",
+      "name_source": "SF2 prototype SYPHON.MAP ShadowCreateTexture at 0x8016A024, with the same 360-byte span between ShadowInit and ShadowLoadTexture; the committed SF2 retail source at INIT +0xF740 has the complete normalized opcode-shape twin.",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
     }
   ]
 }
