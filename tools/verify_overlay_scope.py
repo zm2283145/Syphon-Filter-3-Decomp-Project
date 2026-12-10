@@ -7,6 +7,7 @@ where an overlay executes after the loader copies it into RAM.
 import argparse
 import hashlib
 import json
+import struct
 from pathlib import Path
 
 
@@ -23,6 +24,57 @@ def digest(data: bytes) -> str:
 
 def number(value: str) -> int:
     return int(value, 0)
+
+
+def verify_empty_callback(contents: bytes, scope: dict, function: dict) -> None:
+    """Prove a repeated return is an independent table entry, not an epilogue.
+
+    Biases describe absolute pointers stored in these original files; they do
+    not assert where a loader later executes the overlay. Ordinary repeated
+    bodies still require the existing exhaustive placement check. This proves
+    entry identity only. The C signature and dispatcher return-use contract
+    require separate native source review; metadata strings cannot prove ABI.
+    """
+    biases = {"BIN/TITLE.OVL": 0x80150950, "BIN/TITLE2.OVL": 0x80150950,
+              "BIN/MENU.OVL": 0x80146950, "BIN/MENU2.OVL": 0x80146950}
+    evidence = function.get("native_entry_evidence", {})
+    start = number(function["target_file_offset"])
+    low, high = number(scope["code_start"]), number(scope["code_end"])
+    bias = biases.get(scope["file"])
+    if (bias is None or function["target_file"] != scope["file"]
+            or function["size"] != 8 or start % 4 or not low + 8 <= start <= high - 8
+            or contents[start - 8:start + 8] != struct.pack("<4I", 0x03E00008, 0, 0x03E00008, 0)):
+        raise ValueError("Empty callback lacks complete independent return boundaries")
+    for key, expected in (("preceding_jr_ra", start - 8), ("preceding_delay_slot", start - 4),
+                          ("own_jr_ra", start), ("own_delay_slot", start + 4)):
+        if number(evidence.get(key, "-1")) != expected:
+            raise ValueError("Empty callback boundary certificate differs")
+    pointers = [number(value) for value in evidence.get("table_pointer_file_offsets", [])]
+    if not pointers or len(set(pointers)) != len(pointers):
+        raise ValueError("Empty callback lacks distinct table references")
+    for offset in pointers:
+        if (offset % 4 or not high <= offset <= len(contents) - 4
+                or struct.unpack_from("<I", contents, offset)[0] != bias + start):
+            raise ValueError("Empty callback table pointer differs")
+    calls = []
+    for offset in range(low, high, 4):
+        word = struct.unpack_from("<I", contents, offset)[0]
+        opcode = word >> 26
+        if opcode in (2, 3):
+            target = (((bias + offset + 4) & 0xF0000000) | ((word & 0x03FFFFFF) << 2)) - bias
+            if start <= target < start + 8:
+                if opcode != 3 or target != start:
+                    raise ValueError("Empty callback shares a jump target or has an interior call")
+                calls.append(offset)
+        elif (opcode in (1, 4, 5, 6, 7, 20, 21, 22, 23)
+              or opcode in (16, 17, 18, 19) and (word >> 21) & 31 == 8):
+            displacement = (word & 0xFFFF) - (0x10000 if word & 0x8000 else 0)
+            target = offset + 4 + displacement * 4
+            if start <= target < start + 8:
+                raise ValueError("Empty callback shares a branch target")
+    if (evidence.get("code_scan_no_branches_or_jumps_into_body") is not True
+            or sorted(number(value) for value in evidence.get("direct_calls", [])) != calls):
+        raise ValueError("Empty callback control-flow certificate differs")
 
 
 def verify(extracted: Path) -> None:
@@ -83,6 +135,7 @@ def verify(extracted: Path) -> None:
 
     assert not data_by_file, sorted(data_by_file)
     for credit in code["credited_exact_c"]:
+        function = None
         row = next(row for row in code["overlays"] if row["file"] == credit["file"])
         contents = (extracted / credit["file"]).read_bytes()
         start = number(credit["file_offset"])
@@ -198,7 +251,10 @@ def verify(extracted: Path) -> None:
                           if item["file"] == credit["file"]
                           and item["size"] == size
                           and item["target_sha256"] == credit["target_sha256"])
-        assert actual == expected, (credit["file"], credit["name"], actual, expected)
+        if function is not None and function.get("native_entry_evidence"):
+            verify_empty_callback(contents, row, function)
+        else:
+            assert actual == expected, (credit["file"], credit["name"], actual, expected)
         print(f"{credit['name']}: {size} exact bytes at {credit['file']}+{start:#x}")
 
 

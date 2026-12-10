@@ -195,7 +195,7 @@ Besides code, the report tracks (see [DATA](DATA.md), [SDK](SDK.md) and
 | --- | --- |
 | `main_data` | MAIN `.rdata` + `.data` + `.sdata`, 93,384 bytes (`main_rdata`, `main_idata`, `main_sdata` split it by section) |
 | `level_overlay_data` | scoped data in the five unique retail FOG level modules |
-| `sdk_library` | MAIN library region, 101,264 bytes, plus the 3,776 verified MOVIE SDK bytes |
+| `sdk_library` | MAIN library region, 101,264 bytes, plus the 4,080 verified MOVIE SDK bytes |
 | `level_script` | the 19 FOG `<LEVEL>.SS` script bytecode files, 145,916 bytes |
 
 Data credit comes only from `config/data_objects.json` objects rebuilt by

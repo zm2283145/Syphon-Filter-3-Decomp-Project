@@ -1,5 +1,75 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 30
+
+The verified US report is **793,840 / 1,150,196 code bytes (69.02%)** across
+2,891 placements, a gain of 1,252 bytes from published `ee4d7b76`.
+
+`ObjectSetLightState` now matches the complete 852-byte MAIN body at
+`0x80048684..0x800489D8`. Its source adapts SF1's committed ordinary C
+counterpart (`b1815287`), with SF3's terrain-sector cache traversal, mask `0x12`,
+light subtypes and single-player render-list animation refresh. SF2 MAP evidence
+and the native SF3 blinking-light caller corroborate the role. The existing
+compiler recipe reproduces the body without register forcing, assembly,
+barriers or added flags. Its sole allocated section is 864-byte `.text`; the
+12 unowned zero alignment bytes receive no credit. Independent native extent,
+caller, internal-edge and predecessor/successor checks passed. The complete
+MAIN source ledger verifies 1,963 functions and 535,116 bytes.
+
+The original `LIBMCRD.LIB/LIBMCRD` exports `MemCardCallback` (20 bytes) and
+`MemCardSync` (284 bytes) add 304 MOVIE SDK bytes at `+0x2B28..+0x2C58`.
+All 16 retained operands resolve inside retained text or its 144-byte BSS
+binding. Original `.rdata` (656 bytes) and `.data` (32 bytes) are source-only
+unreferenced sections. The verifier checks their original identities and full
+extents, forbids retail addresses or credit metadata on omissions, and walks
+every retained relocation expression recursively. Referencing an omitted
+section, or encountering an unknown expression, fails validation. Larger
+exports requiring changed read-only data remain held. MOVIE SDK coverage is
+4,080 bytes across 38 spans, with 403 verified relocation operands. Global SDK
+tracking is 99,504 / 105,344 bytes; there is no new data credit or global scope
+expansion. Independent SDK source-closure review passed.
+
+Twelve independently identified empty retail callbacks add 96 code bytes across
+TITLE, TITLE2, MENU and MENU2. Each follows a complete native return and has its
+own original callback-table reference; none is a shared epilogue or padding.
+The new scope alternative verifies original table pointers, both boundaries
+and every scoped direct branch/jump/call into the entry or delay slot. It
+establishes entry identity only; C signature/return-use contracts were reviewed
+separately from original dispatchers. The ordinary repeated-body check remains.
+See [the callback evidence](OVERLAY_EMPTY_CALLBACKS.md). TITLE2 `+0xB6DC`
+reuses its existing source/export and gains an unused player formal. That
+source rebuilds unchanged in all five regional versions; existing regional
+reports and ledger fingerprints remain unchanged. New US entries have not
+been added to regional discovery ledgers.
+
+All 99 Linux unit tests pass, including 35 SDK tests and six new callback-entry
+rejection tests. The parent rebuilt every changed US source, rechecked all
+retained MAIN and affected overlay body fingerprints, and verified the complete
+merged build ledgers. Scope and padding checks pass (1,675 explicitly unowned
+pads and two pads inside native leases). The full original-library byte audit
+reports zero errors across 2,584 game-source placements. The changed shared
+TITLE2 source was independently checked against all five original regional
+files, with both function fingerprints unchanged.
+
+Post-round committed peer checks reviewed SF1
+`7231af6c6b258123523d6d12030e9f354e37f51f` and SF2
+`1c2b4e609c795426cd0abd59a20953d6a1be6db2`. Their frame dispatcher, save
+callback, CAS initialization and targeting additions correspond to already
+owned SF3 functions. SF1 screen clipping (732 bytes) remains an investigation
+lead; no concrete retained SF3 counterpart was established and no credit was
+added from similarity alone. Read committed peer objects rather than their
+uncommitted worktree files. Independent MAIN, SDK and callback-entry reviews
+passed, including native callback return-use contexts reviewed separately
+from the entry-identity checker.
+
+The parent camera constructor draft (`EGSCameraCreate`, native 524 bytes at
+`0x80015DBC`) remains 512 nonmatching bytes and earns no credit. Its current
+header declares a void result while native returns status; any future admission
+must reconcile the canonical declaration and rebuild affected callers.
+Private source/evidence: `local/camera-create/ROUND30-HOLD.md`. Worker-held
+TITLE2 settings (780 bytes), INIT bounding-box pool (648 bytes), vehicle, radar,
+threat, map, CAS and terrain-lighting drafts also remain uncredited.
+
 ## December 10 matching round 29
 
 The verified US report is **792,588 / 1,150,196 code bytes (68.91%)** across
