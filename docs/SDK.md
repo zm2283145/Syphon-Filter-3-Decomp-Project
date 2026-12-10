@@ -41,13 +41,16 @@ CI uses the second command to validate the authored manifest and placements.
 
 ## Memory-card SDK objects in MOVIE
 
-Two complete PsyQ 4.4 objects and retained BIOS exports add 2,368 verified code bytes.
+The memory-card objects and retained BIOS exports add 2,544 verified code bytes
+beyond the LIBPRESS spans.
 
 | Archive member | MOVIE text interval | Bytes | Resolved relocations |
 |---|---|---:|---:|
 | `LIBMCRD.LIB/USERFUNC` | `+0x30B0..+0x31C0` | 272 | 26 |
 | `LIBCARD.LIB/PATCH` | `+0x4384..+0x4554` | 464 | 24 |
 | `LIBMCRD.LIB/BIOS` retained exports | `+0x31C0..+0x3820` | 1,632 | 245 |
+| `LIBCARD.LIB/CARD` | `+0x3830..+0x3870` | 64 | 2 |
+| Seven `LIBCARD.LIB` BIOS API objects | offsets below | 112 | 0 |
 
 `USERFUNC` contains four exports. `PATCH` contains three exports and a
 152-byte private text prefix, recorded as an original object text span.
@@ -60,7 +63,19 @@ are absent and receive no credit. Piecewise placement binds its remaining
 internal references, with six external calls bound to known MAIN SDK entries.
 Its 64-byte BSS section supplies relocation addresses only.
 
-The manifest now covers 28 SDK spans, 3,600 code bytes and 385 resolved
+The seven 16-byte API objects export `_card_info` at `+0x3820`, `_card_load`
+at `+0x3870`, `_new_card` at `+0x4310`, `_card_write` at `+0x4320`,
+`InitCARD2` at `+0x4330`, `StartCARD2` at `+0x4560`, and `_card_read` at
+`+0x4570`. Each complete original object has zero relocations and verifies
+byte-for-byte. Zero relocation counts are checked explicitly.
+
+`CARD` calls `_new_card` and `_card_write` through named exports in the same
+retail overlay. The verifier resolves these through registered object and
+symbol identities, then checks the targets' pinned original exports and full
+extents before returning any linked results. Arbitrary addresses, private text
+prefixes and exports in another overlay cannot supply these bindings.
+
+The manifest now covers 36 SDK spans, 3,776 code bytes and 387 resolved
 relocations in MOVIE. Each archive and original object is fingerprinted.
 `USERFUNC` also has a verified 32-byte read-only section. Its 16-byte data
 and 80-byte BSS sections supply relocation addresses only. `PATCH` has a

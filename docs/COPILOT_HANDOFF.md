@@ -1,5 +1,79 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 29
+
+The verified US report is **792,588 / 1,150,196 code bytes (68.91%)** across
+2,876 placements, a net gain of 1,584 bytes from published `c1b660d8`.
+
+`iSaveCreateContinue` now matches all 1,388 MAIN bytes at `0x800AFFE4`.
+The owned `SaveCreateContinue` wrapper registers this exact callback with
+`EGSDisplayQueueInterrupt`; the SF2 prototype MAP corroborates its name.
+The snapshot saves player/script state, seven objective words, countdown and
+tick values, object/NPC/generator records, hotbox bits, weapons, VRAM and fog.
+The existing inverse `SaveRestoreContinue` and SF1 timer work supplied field
+and lifecycle context. The source follows SF3's own accesses and record limits.
+The standard existing compiler recipe reproduces it without register forcing,
+assembly, barriers or added options. Its sole allocated section is 1,392-byte
+`.text`, comprising the complete native body and four declared unowned zero
+alignment bytes. The following function retains ownership at `0x800B0550`.
+The complete MAIN source ledger verifies 1,962 functions and 534,264 bytes.
+
+The MENU initializer at `+0x3834` is now credited as the complete 36-byte
+`MenuFunction_03834`. The old 16-byte `PlayerClearNoFallFlag` overlay row
+began inside its conditional store tail at `+0x3848`. The actual mode-table
+pointer targets `+0x3834`; its signed-byte sentinel check is preserved.
+Replacing the suffix adds 20 net bytes. The separate MAIN function with that
+old name remains unchanged. MENU2's full 36-byte counterpart was already
+correct. All five regional MENU records were migrated, rebuilt against actual
+retail bytes and included in regenerated reports. The obsolete store-only
+source was removed after checking that no source manifest or regional ledger
+still referenced it. The complete MENU ledger verifies 77 functions / 30,552 bytes.
+
+Eight complete original `LIBCARD.LIB` objects add 176 MOVIE SDK bytes.
+`CARD` resolves two calls through named exports in the same overlay; seven
+16-byte BIOS API objects have explicitly checked zero relocation counts.
+The verifier checks the targets' pinned original exports before returning
+linked code. MOVIE SDK coverage is now 3,776 bytes across 36 spans, with
+387 resolved relocation operands. Global SDK tracking is 99,200 / 105,040
+bytes. These changes add no data credit or denominator expansion.
+
+All 88 Linux tests passed, including 30 SDK tests. The 30 SDK tests were also
+rerun successfully in the integrated checkout. Scope and alignment checks pass,
+and the original-library audit reports zero errors across 2,571 game-source
+placements. Independent reviews passed for the MAIN callback and SDK binding
+changes. The other 13 tiny overlay credits start after complete native returns;
+the bounded review found no further guarded suffix. Missing incoming references
+alone were not treated as evidence of invalid ownership.
+
+US report generation, ByteMatch readiness and rebuilt verification passed.
+All five regional reports were regenerated and verified in the active checkout.
+Their unchanged MAIN ledgers were rechecked from the previously verified source
+artifacts, with every retained body fingerprint and original retail comparison
+validated. Overlay sources were rebuilt. The restored Linux build workspace is
+`/home/zachminton/sf3-codex-round29-build`; the earlier temporary directory was
+gone. Export/import checked 2,111 matching source and recipe inputs. Mirror use
+requires synchronizing current source, manifests and deletions first.
+
+The post-round peer checks reviewed SF1
+`b1815287fcb8aeef9b51da62c2b6f74c030e9364` and SF2
+`d83b44b5b1024946b5977fba9a09fabf958e2376`. Their new bodies correspond to
+existing SF3 shadow initialization, weapon tables, scrim setup, joystick turning
+and glass-ceiling particles. No new complete source twin was established.
+SF2 MAP evidence supports naming existing INIT `InitFunction_0F6EC` as
+`ShadowInit`; this remains a naming and source-fidelity follow-up.
+
+`VEHICLEObjInit` at INIT `+0x96BC` remains held at the correct 596-byte size
+with 26 differing instruction words. The parent HUD threat-position draft also
+remains uncredited, with differing constant allocation and frame layout.
+Earlier radar, threat-level, terrain-lighting, map and CAS initializer holds remain.
+
+The next bounded MAIN lead is `ObjectSetLightState` at `0x80048684`, 852 bytes,
+between owned `ObjectGlassForceShatter` and `ObjectSetSectorLighting`.
+`ObjectBlinkingLightUpdateForShow` calls its entry at `0x80048BD8`.
+SF1's committed ordinary C counterpart is 692 bytes. SF3 adds cached terrain
+sector handling, animated light subtypes and render-list refresh behavior.
+Native evidence and reuse notes are preserved in the MAIN worker's ignored files.
+
 ## December 10 matching round 28
 
 The verified US report is **791,004 / 1,150,196 code bytes (68.77%)** across
