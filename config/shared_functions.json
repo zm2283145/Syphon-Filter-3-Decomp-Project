@@ -55692,6 +55692,55 @@
       "sf2_retail_address": "0x80059FD4",
       "name_source": "SF2 SYPHON.MAP iInterfaceUpdatePointers before iAddTargetCursor, corroborated by matching retail layout and purpose.",
       "source_provenance": "Ported from SF2 src/recovered/sf2_sweep_round40.c as published at a8838ade3702c92cb0c780df59c63927d90d023e. The SF2 explicit register-$4 hint is removed. SF3 shifts interface pointer fields +4 and replaces the SF2 camera-matrix-level branch with a level-direction switch: levels 6/10/12/13 use negative X, level 11 negative Z, all others positive Z. All changes follow actual SF3 retail instructions. Ordinary gcc-2.7.2-psx with the existing expand-div assembler profile preserves the native dynamic divide traps. No compiler extras, register hints or inline assembly. Complete 1336-byte function and its 32-byte eight-entry switch table match retail. Emitted .text1344 has eight declared unowned zero alignment bytes excluded from credit. The preceding routine ends jr ra/nop and the following owned iAddTargetCursor starts at 0x8005BB70. No outside direct branches enter the interior. Record views and local fields describe observed accesses without claiming original declarations or allocation."
+    },
+    {
+      "name": "iSaveCreateContinue",
+      "source_path": "src/recovered/i_save_create_continue.c",
+      "address": "0x800AFFE4",
+      "size": 1388,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gMissionFailed,gPlayerCameraF8,gObjectives,gFlakJacketMarker,gExeTick,gLevelGameObjCount,gGobjArray,gNPCGeneratorCount,generatorInfo,gbfHotboxOn,gbfHotboxLength,gLevData2,gTerrainFog,gSaveContinueFlag"
+      ],
+      "linker_symbols": {
+        "mLevelData": "0x8013E15C",
+        "gSaveContinueFlag": "0x8012236C",
+        "gObjectives": "0x801222C0",
+        "gPlayerCameraF8": "0x8012D894",
+        "gLevData2": "0x80122414",
+        "gPlayerInfo": "0x8012D79C",
+        "gFlakJacketMarker": "0x8012D88C",
+        "gExeTick": "0x80122354",
+        "gbfHotboxOn": "0x80121F80",
+        "gbfHotboxLength": "0x80121F78",
+        "gLevelGameObjCount": "0x801222B4",
+        "gGobjArray": "0x80121C00",
+        "gNPCGeneratorCount": "0x801223B4",
+        "generatorInfo": "0x80122308",
+        "gTerrainFog": "0x80121958",
+        "sf3_save_word_2728": "0x80122728",
+        "EGSMiscBitCopy": "0x800266EC",
+        "SysPostMessage": "0x8002B608",
+        "_gp": "0x80121938",
+        "gMissionFailed": "0x80122390",
+        "SaveCreateContinue": "0x800AFFB8",
+        "SavePlayerPreserve": "0x800AFDBC",
+        "ScriptSave": "0x800B6D00",
+        "FriendlyGobjGetReferenceY": "0x800AC2C4",
+        "InterfaceCountdownGet": "0x8005E3D0",
+        "WeaponGetSaveInfo": "0x80067D34",
+        "EGSMiscMemcpy": "0x80010750",
+        "D_8013A6E0": "0x8013A6E0"
+      },
+      "target_sha256": "6b31ca8663d0f1493b18dd6f96a79b297efa35550b493cc04b76778349a1207f",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "source_project": "sf3_reconstruction",
+      "name_source": "SF2 disc8_1 SYPHON.MAP iSaveCreateContinue at 0x800AB904, corroborated by the callback registered by the owned SaveCreateContinue wrapper and the complementary SaveRestoreContinue role.",
+      "source_provenance": "Fresh ordinary C reconstruction from the complete SF3 retail callback. Existing SaveRestoreContinue provides the inverse field views. Committed SF1 SaveObjectivesNTimersReinit and SaveInternalTimer at 9f24eecf464001d276925478c081dde6042f8f4e supply semantic context, with SF3 objective/countdown/tick layout established independently from retail. The whole 1388-byte body matches. Emitted .text is 1392 bytes including four declared unowned zero alignment bytes; the owned successor at 0x800B0550 retains those bytes and no padding receives credit. Field names describe observed accesses and do not establish complete original record allocations."
     }
   ]
 }
