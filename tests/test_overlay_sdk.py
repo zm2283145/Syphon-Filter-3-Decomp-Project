@@ -19,7 +19,7 @@ class OverlaySdkManifestTests(unittest.TestCase):
         self.manifest = sdk.load_manifest()
 
     def test_published_spans_cover_all_retained_bytes(self):
-        self.assertEqual(sum(row["size"] for row in self.manifest["functions"]), 3776)
+        self.assertEqual(sum(row["size"] for row in self.manifest["functions"]), 4080)
         self.assertEqual(self.manifest["modules"][0]["expected_relocations"], 90)
 
     def test_rejects_malformed_placements(self):
@@ -113,6 +113,25 @@ class OverlaySdkManifestTests(unittest.TestCase):
         target["address"] = "0x8014AC64"
         with self.assertRaisesRegex(ValueError, "address differs"):
             sdk.validate_manifest(manifest)
+
+    def test_unreferenced_views_are_source_only_and_disjoint(self):
+        for change in ("address", "id", "duplicate", "name", "size"):
+            manifest = copy.deepcopy(self.manifest)
+            module = next(m for m in manifest["modules"] if m["id"] == "MOVIE_LIBMCRD_EVENTS")
+            view = module["unreferenced_sections"][".rdata"]
+            if change == "address":
+                view["target_file_offset"] = "0x80"
+            elif change == "id":
+                view["object_section"] = 61446
+            elif change == "duplicate":
+                module["section_bindings"][".rdata"] = dict(
+                    view, target_file_offset="0x80", verification="exact", target_sha256="0" * 64)
+            elif change == "name":
+                module["unreferenced_sections"][".text"] = module["unreferenced_sections"].pop(".rdata")
+            else:
+                view["size"] = -1
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                sdk.validate_manifest(manifest)
 
 
 class OverlaySdkOperandTests(unittest.TestCase):
@@ -229,6 +248,54 @@ class OverlaySdkOperandTests(unittest.TestCase):
         self.assertEqual(bytes(self.obj.sections[1].data), data)
         self.assertEqual(self.obj.sections[1].patches, patches)
         self.assertEqual(linked[:4], self.image[:4])
+
+    def mark_rdata_unreferenced(self):
+        self.module["section_bindings"].pop(".rdata")
+        self.module["unreferenced_sections"] = {".rdata": {"object_section": 2, "size": 4}}
+
+    def test_unreferenced_section_is_not_a_native_data_claim(self):
+        self.mark_rdata_unreferenced()
+        self.image[8:12] = b"DIFF"
+        sdk.verify_object(self.module, self.obj, self.image)
+
+    def test_unreferenced_section_original_id_name_and_full_size(self):
+        for change in ("id", "name", "size", "zero"):
+            with self.subTest(change=change):
+                self.setUp()
+                self.mark_rdata_unreferenced()
+                view = self.module["unreferenced_sections"][".rdata"]
+                if change == "id":
+                    view["object_section"] = 99
+                elif change == "name":
+                    view["object_section"] = 3
+                else:
+                    view["size"] = 0 if change == "zero" else 8
+                with self.assertRaises(ValueError):
+                    sdk.verify_object(self.module, self.obj, self.image)
+
+    def test_direct_nested_and_xdef_references_cannot_omit_section(self):
+        self.mark_rdata_unreferenced()
+        self.obj.xdefs[11] = ("ReadOnlyWord", 2, 0)
+        for expression in (
+                ("secbase", 2),
+                (("op", 0x2C), ("const", 0), ("secbase", 2)),
+                (("op", 0x2C), ("const", 0),
+                 (("op", 0x2C), ("const", 0), ("secbase", 2))),
+                ("sym", 11)):
+            self.obj.sections[1].patches = [(0, 0x4A, expression)]
+            with self.subTest(expression=expression), self.assertRaisesRegex(ValueError, "unreferenced section"):
+                sdk.verify_object(self.module, self.obj, self.image)
+
+    def test_unknown_or_hidden_expression_terms_fail_closed(self):
+        self.mark_rdata_unreferenced()
+        for expression in (
+                ("bank", 2),
+                (("op", 0x22), ("const", 0), ("secbase", 2)),
+                ("const", 0, ("secbase", 2)),
+                (("op", 0x2C), ("const", 1), ("unknown", 2))):
+            self.obj.sections[1].patches = [(0, 0x4A, expression)]
+            with self.subTest(expression=expression), self.assertRaises(ValueError):
+                sdk.verify_object(self.module, self.obj, self.image)
 
     def test_nonempty_bss_requires_binding_and_checks_original_extent(self):
         self.obj.sections[4] = SimpleNamespace(name=".bss", data=b"", bss=16, patches=[])

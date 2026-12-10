@@ -347,6 +347,44 @@
           "symbol": "_card_write"
         }
       }
+    },
+    {
+      "id": "MOVIE_LIBMCRD_EVENTS",
+      "library": "LIBMCRD.LIB",
+      "module": "LIBMCRD",
+      "archive_sha256": "082350b5c2ddd47d4ef0d24436305014fe814d563348cce6e7acfdc560470857",
+      "object_sha256": "97ad3aed9943e0f63606b10b53e8aace86cea53ef0e5dc08979c615340eb6ffa",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_sha256": "6efbb6baaefadb8aec9553df10dc1f3189a79585c099f108ea3a5850cbd3161c",
+      "base_address": "0x80146950",
+      "text_placements": [
+        {
+          "object_start": "0x13EC",
+          "object_end": "0x151C",
+          "target_file_offset": "0x2B28"
+        }
+      ],
+      "expected_relocations": 16,
+      "section_bindings": {
+        ".bss": {
+          "object_section": 61446,
+          "target_file_offset": "0x55F0",
+          "size": 144,
+          "verification": "binding_only"
+        }
+      },
+      "unreferenced_sections": {
+        ".rdata": {
+          "object_section": 61441,
+          "size": 656
+        },
+        ".data": {
+          "object_section": 61443,
+          "size": 32
+        }
+      },
+      "external_bindings": {},
+      "evidence": "Two complete unchanged original-object exports, MemCardCallback and MemCardSync. Every retained relocation resolves only through the 144-byte BSS binding or text labels inside these same two exports. The original 656-byte rdata and 32-byte data sections are source-only unreferenced sections, with no native address or data credit. All retained relocation expression terms are checked against those omissions; other original exports and their 97 rdata relocations receive no credit."
     }
   ],
   "functions": [
@@ -818,6 +856,32 @@
       "module": "CARD",
       "symbol": "_card_clear",
       "object_text_offset": "0x0"
+    },
+    {
+      "name": "MOVIE_LIBMCRD_EVENTS_MemCardCallback",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x2b28",
+      "address": "0x80149478",
+      "size": 20,
+      "target_sha256": "88fea81a736800867fe5026818b3a692132346c6cb60070d9bb608b144c69d07",
+      "module_id": "MOVIE_LIBMCRD_EVENTS",
+      "library": "LIBMCRD.LIB",
+      "module": "LIBMCRD",
+      "symbol": "MemCardCallback",
+      "object_text_offset": "0x13ec"
+    },
+    {
+      "name": "MOVIE_LIBMCRD_EVENTS_MemCardSync",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x2b3c",
+      "address": "0x8014948c",
+      "size": 284,
+      "target_sha256": "348c6636d7143deb36dcbffd2d4567f1b39f4e5b79cdf5f02ee2790ccb49c1cb",
+      "module_id": "MOVIE_LIBMCRD_EVENTS",
+      "library": "LIBMCRD.LIB",
+      "module": "LIBMCRD",
+      "symbol": "MemCardSync",
+      "object_text_offset": "0x1400"
     }
   ]
 }

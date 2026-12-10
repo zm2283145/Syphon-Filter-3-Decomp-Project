@@ -100,7 +100,7 @@ def validate_manifest(manifest):
             if name not in SECTION_STATES:
                 raise ValueError("Unsupported SDK section binding")
             section_id = binding["object_section"]
-            if type(section_id) is not int or section_id in section_ids:
+            if type(section_id) is not int or not 0 <= section_id <= 0xFFFF or section_id in section_ids:
                 raise ValueError("Duplicate or invalid bound section id")
             section_ids.add(section_id)
             offset = number(binding["target_file_offset"])
@@ -117,6 +117,15 @@ def validate_manifest(manifest):
                 raise ValueError("SDK data binding grants unsupported data credit")
             if name == ".rdata":
                 fingerprint(binding["target_sha256"])
+        for name, view in module.get("unreferenced_sections", {}).items():
+            if (name not in SECTION_STATES or name in module["section_bindings"]
+                    or set(view) != {"object_section", "size"}):
+                raise ValueError("Invalid source-only unreferenced SDK section")
+            section_id, size = view["object_section"], view["size"]
+            if (type(section_id) is not int or not 0 <= section_id <= 0xFFFF or section_id in section_ids
+                    or type(size) is not int or size < 0 or size % 4):
+                raise ValueError("Invalid or duplicate unreferenced SDK section extent")
+            section_ids.add(section_id)
         nonoverlapping(section_intervals)
         for name, address in module["external_bindings"].items():
             if name not in externals or number(address) != externals[name]:
@@ -209,12 +218,45 @@ def target_offset(module, offset, size=1):
 
 def section_address(module, obj, section_id, offset):
     section = obj.sections[section_id]
+    if section.name in module.get("unreferenced_sections", {}):
+        raise ValueError("Retained SDK relocation references an unreferenced section")
     if section.name == ".text":
         return number(module["base_address"]) + target_offset(module, offset)
     binding = module["section_bindings"][section.name]
     if binding["object_section"] != section_id or not 0 <= offset < binding["size"]:
         raise ValueError("SDK relocation exceeds its bound section")
     return number(module["base_address"]) + number(binding["target_file_offset"]) + offset
+
+
+def verify_expression_sections(expression, module, obj):
+    if not isinstance(expression, tuple) or len(expression) < 2:
+        raise ValueError("Malformed SDK relocation expression")
+    kind = expression[0]
+    if kind == ("op", 0x2C):
+        if len(expression) != 3:
+            raise ValueError("Malformed SDK addition expression")
+        verify_expression_sections(expression[1], module, obj)
+        verify_expression_sections(expression[2], module, obj)
+        return
+    if len(expression) != 2 or type(expression[1]) is not int:
+        raise ValueError("Malformed SDK relocation term")
+    if kind == "const":
+        return
+    if kind == "sym":
+        symbol = expression[1]
+        if symbol in obj.xrefs:
+            return
+        if symbol not in obj.xdefs:
+            raise ValueError("Unknown SDK relocation symbol")
+        section_id = obj.xdefs[symbol][1]
+    elif kind == "secbase":
+        section_id = expression[1]
+    else:
+        raise ValueError(f"Unsupported SDK relocation expression: {expression!r}")
+    if section_id not in obj.sections:
+        raise ValueError("Unknown SDK relocation section")
+    if obj.sections[section_id].name in module.get("unreferenced_sections", {}):
+        raise ValueError("Retained SDK relocation references an unreferenced section")
 
 
 def resolve_expression(expression, module, obj, overlay_exports=None):
@@ -268,6 +310,7 @@ def verify_object(module, obj, image, overlay_exports=None):
         for offset, kind, expression in text.patches:
             if not low <= offset < high:
                 continue
+            verify_expression_sections(expression, module, obj)
             actual = struct.unpack_from("<I", image, target_offset(module, offset, 4))[0]
             value = resolve_expression(expression, module, obj, overlay_exports)
             if kind == 0x4A:
@@ -286,10 +329,16 @@ def verify_object(module, obj, image, overlay_exports=None):
     if checked != module["expected_relocations"]:
         raise ValueError("Retained SDK relocation count differs")
     bindings = module["section_bindings"]
+    unreferenced = module.get("unreferenced_sections", {})
     for section in obj.sections.values():
         if (section.name != ".text" and len(section.data) + getattr(section, "bss", 0)
-                and section.name not in bindings):
+                and section.name not in bindings and section.name not in unreferenced):
             raise ValueError("Original SDK section lacks an explicit binding")
+    for name, view in unreferenced.items():
+        section = obj.sections.get(view["object_section"])
+        if (section is None or section.name != name
+                or len(section.data) + getattr(section, "bss", 0) != view["size"]):
+            raise ValueError("Unreferenced SDK section differs from original object")
     for name, binding in bindings.items():
         section = obj.sections[binding["object_section"]]
         size = len(section.data) + getattr(section, "bss", 0)
