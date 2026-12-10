@@ -55621,6 +55621,48 @@
       "source_commit": "a8838ade3702c92cb0c780df59c63927d90d023e",
       "sf2_retail_address": "0x8007A240",
       "source_provenance": "Ported from SF2 src/recovered/sf2_sweep_round37.c as published at a8838ade3702c92cb0c780df59c63927d90d023e (SF2 retail 0x8007A240, 2112 bytes). Name follows SF2 SYPHON.MAP and existing SF3 callers. Target-evidenced SF3 differences: follow flag 0x20000000 defaults to pcPos instead of an extrapolated player position and uses range256; the no-grenade-alert case sets path-repick bit0x1000 in the fallback tail. Existing gcc-2.7.2-psx -G8/--dont-force-G0 profile; npcGrenadeLandedCheck is GP-relative and the two grenade pointers use absolute addresses as in retail. No register hints or inline assembly instructions. Entire 2096-byte routine and sole emitted .text2096 match actual retail, with no padding credit. Previous owned NPCPickRandomPoint ends at0x8007C7CC and next owned NPCPickNextPoint starts at0x8007CFFC. Two outside direct calls target the entry, with no outside direct branches into its interior."
+    },
+    {
+      "name": "iSniperUpdateMode",
+      "source_path": "src/recovered/i_sniper_update_mode.c",
+      "address": "0x8004970C",
+      "size": 1444,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "iSniperGetHighestSetMode": "0x800496CC",
+        "JoystickSetCamtrollerModeSniper": "0x800579F0",
+        "JoystickSetCamtrollerModeGrenade": "0x80057A40",
+        "JoystickSetCamtrollerModeAim": "0x800579A0",
+        "JoystickSetCamtrollerModeLook": "0x80057950",
+        "CameraSetTarget": "0x8002FCD0",
+        "CameraSetMoveValue": "0x8002FBC0",
+        "CameraShiftTarget": "0x8002FD4C",
+        "InterfaceSetMode": "0x80062D10",
+        "gMissionFailed": "0x80122390",
+        "gMultiPlayerFlag": "0x80122374",
+        "gDifficultyHard": "0x80122388",
+        "sf3SniperScopeSound": "0x80121E08",
+        "D_8010CFCC": "0x8010CFCC",
+        "D_8010CFDC": "0x8010CFDC",
+        "D_8010CFEC": "0x8010CFEC",
+        "D_8010CFFC": "0x8010CFFC",
+        "D_8010D00C": "0x8010D00C",
+        "memset": "0x800F6F00",
+        "rand": "0x800F6F60",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "876d78216818dbc5b9370479fb82d7e6178b0ed8cd4059f89fa5178280622e5e",
+      "rdata_address": "0x8010D01C",
+      "rdata_sha256": "67be68263bfa9a15cfa7096fe68494f1b6a56e73f3053c632b2eabae481ffc2d",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "source_project": "sf3_reconstruction",
+      "name_source": "SF2 SYPHON.MAP iSniperUpdateMode, corroborated by the existing SF3 SniperSetMode and iSniperClearMode call bindings.",
+      "source_provenance": "Authored from complete SF3 retail instructions after comparison with SF1 sub_8002F5D8 at commit f0a895bade3744625d2b3efb9afd499799323f7d. SF3 expands that aiming-entry role to nine camtroller/animation modes and multiplayer/hard camera shake, so this is an SF3 reconstruction. Canonical SF3 camera/camtroller/UI names and bindings are reused. The ordinary gcc-2.7.2-psx/G8/dont-force-G0 profile preserves the actual GP-relative scope-sound LH. No additional compiler flags, register hints or inline assembly. The full 1444-byte routine and its 36-byte switch table match actual retail. The entire emitted .rdata40 also matches retail and carries no new data credit. Emitted .text1456 has 12 declared unowned zero alignment bytes excluded from credit. Preceded by owned iSniperGetHighestSetMode ending jr ra/move v0,v1 and followed by owned iSniperClearMode at 0x80049CB0. The two outside direct callers target the entry and no outside direct branches target the interior. Views describe accessed fields without claiming original record layouts or data ownership."
     }
   ]
 }
