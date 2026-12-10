@@ -1,4 +1,9 @@
 import sys
+import json
+import math
+import re
+import struct
+import tempfile
 import unittest
 from unittest.mock import patch
 from pathlib import Path
@@ -46,8 +51,50 @@ class DataProgressTests(unittest.TestCase):
         units = data_progress.extra_data_units()
         embedded = [u for u in units if "main_text_data" in u["categories"]]
         self.assertEqual([(u["address"], u["size"], u["symbol"], u["recovered"])
-                          for u in embedded], [(0x800C1184, 384, "_nrm_dat", False)])
+                          for u in embedded], [(0x800C1184, 384, "_nrm_dat", True)])
         self.assertFalse(any(u.get("address") == 0x800784F4 for u in units))
+
+    def test_normalization_table_obeys_exact_reciprocal_square_root_formula(self):
+        root = Path(__file__).resolve().parents[1]
+        source = (root / "src/data/nrm_dat.c").read_text()
+        values = [int(value) for value in re.findall(r"\d+", source.split("{", 1)[1])]
+        expected = [math.isqrt((1 << 30) // n) for n in range(64, 256)]
+        self.assertEqual(values, expected)
+        exclusion = next(row for row in json.loads(
+            data_progress.MAIN_CODE_EXCLUSIONS.read_text())["ranges"]
+            if row.get("data_symbol") == "_nrm_dat")
+        self.assertEqual(data_progress.sha256(struct.pack("<192H", *values)), exclusion["sha256"])
+
+    def test_embedded_data_requires_complete_named_exclusion_identity(self):
+        row = next(row for row in data_progress.data_objects()["objects"] if row["name"] == "_nrm_dat")
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "objects.json"
+            for key, value in ((None, None), ("name", "unknown"), ("address", "0x800C1188"),
+                               ("size", 380), ("target_sha256", "0" * 64), ("section", "unknown")):
+                changed = dict(row)
+                if key:
+                    changed[key] = value
+                path.write_text(json.dumps(dict(schema_version=1, version="SCUS_946.40_MAIN", objects=[changed])))
+                with self.subTest(key=key), patch.object(data_progress, "DATA_OBJECTS", path):
+                    if key is None:
+                        self.assertEqual(data_progress.data_objects()["objects"], [row])
+                    else:
+                        with self.assertRaises(ValueError):
+                            data_progress.data_objects()
+            scope = json.loads(data_progress.MAIN_CODE_EXCLUSIONS.read_text())
+            scope["ranges"].append(next(r for r in scope["ranges"] if r.get("data_symbol") == "_nrm_dat"))
+            exclusions = Path(directory) / "exclusions.json"
+            exclusions.write_text(json.dumps(scope))
+            with patch.object(data_progress, "MAIN_CODE_EXCLUSIONS", exclusions):
+                with self.assertRaisesRegex(ValueError, "Duplicate named"):
+                    data_progress.data_objects()
+
+    def test_embedded_exclusion_alone_grants_no_data_credit(self):
+        with patch.object(data_progress, "data_objects", return_value={"objects": []}):
+            units = data_progress.embedded_data_units()
+        self.assertEqual(len(units), 1)
+        self.assertFalse(units[0]["recovered"])
+        self.assertNotIn("target_sha256", units[0])
 
     def test_partial_main_code_exclusions_reject_recovered_rows(self):
         config = {"code_start": "0x8009BDF0", "code_end_exclusive": "0x8009BF68",

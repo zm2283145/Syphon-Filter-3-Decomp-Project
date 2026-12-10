@@ -18387,6 +18387,16 @@
         "D_80122654": "0x80122654",
         "D_80139BAC": "0x80139BAC"
       }
+    },
+    {
+      "name": "_nrm_dat",
+      "section": "text",
+      "address": "0x800C1184",
+      "size": 384,
+      "target_sha256": "98417c6f4c8ee55f2586ead71b0c67586f64ba0b3018fd8ee69e5861ac8c07ca",
+      "source_path": "src/data/nrm_dat.c",
+      "linker_symbols": {},
+      "provenance": "Complete reciprocal square-root table: entry n-64 equals floor(32768/sqrt(n)) for n64..255, regenerated using exact integer square roots independently of retail data. LOSVectorNormal indexes signed halfwords after squared-length normalization and subtracting64. SF2 prototype MAP names _nrm_dat and its complete table matches retail; existing pinned named main-code exclusion owns exactly384data bytes. No code, alignment or runtime reservation credit."
     }
   ]
 }
