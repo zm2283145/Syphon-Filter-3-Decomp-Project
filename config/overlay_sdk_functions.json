@@ -50,6 +50,80 @@
         "printf": "0x800F6F10"
       },
       "evidence": "Retained original-object export spans, including private helpers and eight terminal text alignment bytes in the final export span. All 90 retained relocation operands resolve from the piecewise text, section and canonical external bindings. The original data section differs in two words and supplies address bindings only, with zero data credit."
+    },
+    {
+      "id": "MOVIE_LIBCARD_PATCH",
+      "library": "LIBCARD.LIB",
+      "module": "PATCH",
+      "archive_sha256": "f50f77ccb5faab58032bf2b15715df86965eeaffeb0291cbbe0bbde7e12918ec",
+      "object_sha256": "fe680c51b56f15dfd2ca35dd6661f40cd51bfae82f6c460800f5e67113704ed4",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_sha256": "6efbb6baaefadb8aec9553df10dc1f3189a79585c099f108ea3a5850cbd3161c",
+      "base_address": "0x80146950",
+      "text_placements": [
+        {
+          "object_start": "0x0",
+          "object_end": "0x1d0",
+          "target_file_offset": "0x4384"
+        }
+      ],
+      "expected_relocations": 24,
+      "section_bindings": {
+        ".bss": {
+          "object_section": 61446,
+          "target_file_offset": "0x59d0",
+          "size": 16,
+          "verification": "binding_only"
+        }
+      },
+      "external_bindings": {
+        "EnterCriticalSection": "0x80103FEC",
+        "FlushCache": "0x8010B500"
+      },
+      "evidence": "Complete original-object text placement. All retained relocation operands resolve from explicit section and canonical external bindings. BSS and data supply address bindings only, with zero data credit. The private text prefix is identified by the pinned original object and its section bounds."
+    },
+    {
+      "id": "MOVIE_LIBMCRD_USERFUNC",
+      "library": "LIBMCRD.LIB",
+      "module": "USERFUNC",
+      "archive_sha256": "082350b5c2ddd47d4ef0d24436305014fe814d563348cce6e7acfdc560470857",
+      "object_sha256": "b6e084f759e6a4be17c4e1c5a6813ade258b1432f5f03d643723dbbc4580f123",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_sha256": "6efbb6baaefadb8aec9553df10dc1f3189a79585c099f108ea3a5850cbd3161c",
+      "base_address": "0x80146950",
+      "text_placements": [
+        {
+          "object_start": "0x0",
+          "object_end": "0x110",
+          "target_file_offset": "0x30b0"
+        }
+      ],
+      "expected_relocations": 26,
+      "section_bindings": {
+        ".rdata": {
+          "object_section": 61441,
+          "target_file_offset": "0x310",
+          "size": 32,
+          "verification": "exact",
+          "target_sha256": "12c9d8b85ed8f1a0efb567e2ded22fc606fe31829a760a0a1a37daf7d261701a"
+        },
+        ".data": {
+          "object_section": 61443,
+          "target_file_offset": "0x55b0",
+          "size": 16,
+          "verification": "binding_only"
+        },
+        ".bss": {
+          "object_section": 61446,
+          "target_file_offset": "0x5680",
+          "size": 80,
+          "verification": "binding_only"
+        }
+      },
+      "external_bindings": {
+        "printf": "0x800F6F10"
+      },
+      "evidence": "Complete original-object text placement. All retained relocation operands resolve from explicit section and canonical external bindings. BSS and data supply address bindings only, with zero data credit. The private text prefix is identified by the pinned original object and its section bounds."
     }
   ],
   "functions": [
@@ -117,6 +191,111 @@
       "module": "LIBPRESS",
       "symbol": "DecDCToutCallback",
       "object_text_offset": "0x29c"
+    },
+    {
+      "name": "MOVIE_LIBCARD_PATCH_private_text_prefix",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x4384",
+      "address": "0x8014acd4",
+      "size": 152,
+      "target_sha256": "378cab2a25e1ce1c3fcc4eafbd20372718449ea25dc9f817fababb0365301325",
+      "module_id": "MOVIE_LIBCARD_PATCH",
+      "library": "LIBCARD.LIB",
+      "module": "PATCH",
+      "symbol": ".text",
+      "object_text_offset": "0x0",
+      "span_kind": "object_text_span"
+    },
+    {
+      "name": "MOVIE_LIBCARD_PATCH__patch_card",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x441c",
+      "address": "0x8014ad6c",
+      "size": 148,
+      "target_sha256": "187a9d90f15bd652670f3de33d72eeb1bdc504beb8efd2051218f41407e487fe",
+      "module_id": "MOVIE_LIBCARD_PATCH",
+      "library": "LIBCARD.LIB",
+      "module": "PATCH",
+      "symbol": "_patch_card",
+      "object_text_offset": "0x98"
+    },
+    {
+      "name": "MOVIE_LIBCARD_PATCH__patch_card2",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x44b0",
+      "address": "0x8014ae00",
+      "size": 112,
+      "target_sha256": "e7775076c1c78842544836b30f05cf80067f01364afd43a44e18211b0a8e7065",
+      "module_id": "MOVIE_LIBCARD_PATCH",
+      "library": "LIBCARD.LIB",
+      "module": "PATCH",
+      "symbol": "_patch_card2",
+      "object_text_offset": "0x12c"
+    },
+    {
+      "name": "MOVIE_LIBCARD_PATCH__copy_memcard_patch",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x4520",
+      "address": "0x8014ae70",
+      "size": 52,
+      "target_sha256": "cd24b7e4d8138942e5abd5c256aa4b7c0a15a83c967f0f4bdfba1984730e54f8",
+      "module_id": "MOVIE_LIBCARD_PATCH",
+      "library": "LIBCARD.LIB",
+      "module": "PATCH",
+      "symbol": "_copy_memcard_patch",
+      "object_text_offset": "0x19c"
+    },
+    {
+      "name": "MOVIE_LIBMCRD_USERFUNC_UserFuncInit",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x30b0",
+      "address": "0x80149a00",
+      "size": 16,
+      "target_sha256": "3ede3949ffb50398e77ddc411ebeae47d951f026bc522b52fef629511f246f72",
+      "module_id": "MOVIE_LIBMCRD_USERFUNC",
+      "library": "LIBMCRD.LIB",
+      "module": "USERFUNC",
+      "symbol": "UserFuncInit",
+      "object_text_offset": "0x0"
+    },
+    {
+      "name": "MOVIE_LIBMCRD_USERFUNC_UserFuncOpen",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x30c0",
+      "address": "0x80149a10",
+      "size": 124,
+      "target_sha256": "f9195b772a7cbd25cdba5bcd41f6d0d04935a9ecc61f6a7877b7564e54a46f0f",
+      "module_id": "MOVIE_LIBMCRD_USERFUNC",
+      "library": "LIBMCRD.LIB",
+      "module": "USERFUNC",
+      "symbol": "UserFuncOpen",
+      "object_text_offset": "0x10"
+    },
+    {
+      "name": "MOVIE_LIBMCRD_USERFUNC_UserFuncExecute",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x313c",
+      "address": "0x80149a8c",
+      "size": 108,
+      "target_sha256": "6b83677b1c71430113ac076e6526814582e4c5d13638a44b4f2a88c9d7f5725c",
+      "module_id": "MOVIE_LIBMCRD_USERFUNC",
+      "library": "LIBMCRD.LIB",
+      "module": "USERFUNC",
+      "symbol": "UserFuncExecute",
+      "object_text_offset": "0x8c"
+    },
+    {
+      "name": "MOVIE_LIBMCRD_USERFUNC_UserFuncComplete_export_span",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x31a8",
+      "address": "0x80149af8",
+      "size": 24,
+      "target_sha256": "5f8a256cc62d4c9c949a05c9d3404ef49b3835c576e02c9876e11ec3f6ce0af9",
+      "module_id": "MOVIE_LIBMCRD_USERFUNC",
+      "library": "LIBMCRD.LIB",
+      "module": "USERFUNC",
+      "symbol": "UserFuncComplete",
+      "object_text_offset": "0xf8"
     }
   ]
 }
