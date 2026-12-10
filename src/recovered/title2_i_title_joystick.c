@@ -41,7 +41,7 @@ extern uint32_t D_8015D200[];
 extern int32_t D_8015D208[];
 extern int32_t mCurItem[];
 extern uint8_t D_80150E3C[];
-extern void EGSDeviceControllerRead(SfTitlePad **, int32_t);
+extern int32_t EGSDeviceControllerRead(SfTitlePad **, uint32_t);
 extern void SysPlaySong(int32_t, int32_t, int32_t, int32_t);
 extern void Title2Function_05CC4(uint32_t pressed);
 extern void Title2Function_08794(int32_t player, uint32_t pressed);
