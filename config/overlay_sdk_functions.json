@@ -359,12 +359,17 @@
       "base_address": "0x80146950",
       "text_placements": [
         {
+          "object_start": "0x70",
+          "object_end": "0xB0",
+          "target_file_offset": "0x1960"
+        },
+        {
           "object_start": "0x13EC",
           "object_end": "0x151C",
           "target_file_offset": "0x2B28"
         }
       ],
-      "expected_relocations": 16,
+      "expected_relocations": 20,
       "section_bindings": {
         ".bss": {
           "object_section": 61446,
@@ -383,8 +388,16 @@
           "size": 32
         }
       },
-      "external_bindings": {},
-      "evidence": "Two complete unchanged original-object exports, MemCardCallback and MemCardSync. Every retained relocation resolves only through the 144-byte BSS binding or text labels inside these same two exports. The original 656-byte rdata and 32-byte data sections are source-only unreferenced sections, with no native address or data credit. All retained relocation expression terms are checked against those omissions; other original exports and their 97 rdata relocations receive no credit."
+      "external_bindings": {
+        "VSyncCallbacks": "0x800F7A54"
+      },
+      "evidence": "Three complete unchanged original-object exports: MemCardStop, MemCardCallback and MemCardSync. Every retained relocation resolves through the 144-byte BSS binding, text labels inside the retained callback/sync pair, canonical MAIN VSyncCallbacks or the registered original-object BIOS _card_stop export in this same overlay. The original 656-byte rdata and 32-byte data sections are source-only unreferenced sections, with no native address or data credit. All retained relocation expression terms are checked against those omissions; other original exports and their rdata relocations receive no credit.",
+      "overlay_external_bindings": {
+        "_card_stop": {
+          "module_id": "MOVIE_LIBMCRD_BIOS",
+          "symbol": "_card_stop"
+        }
+      }
     }
   ],
   "functions": [
@@ -882,6 +895,19 @@
       "module": "LIBMCRD",
       "symbol": "MemCardSync",
       "object_text_offset": "0x1400"
+    },
+    {
+      "name": "MOVIE_LIBMCRD_EVENTS_MemCardStop",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x1960",
+      "address": "0x801482B0",
+      "size": 64,
+      "target_sha256": "37be561bfeb004a9bd4be3f2bf88ea9aaa9f0dbf83dc97093472c4dca081c53a",
+      "module_id": "MOVIE_LIBMCRD_EVENTS",
+      "library": "LIBMCRD.LIB",
+      "module": "LIBMCRD",
+      "symbol": "MemCardStop",
+      "object_text_offset": "0x70"
     }
   ]
 }
