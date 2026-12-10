@@ -41,12 +41,12 @@ CI uses the second command to validate the authored manifest and placements.
 
 ## Memory-card SDK objects in MOVIE
 
-The memory-card objects and retained BIOS exports add 2,848 verified code bytes
+The memory-card objects and retained BIOS exports add 2,912 verified code bytes
 beyond the LIBPRESS spans.
 
 | Archive member | MOVIE text interval | Bytes | Resolved relocations |
 |---|---|---:|---:|
-| `LIBMCRD.LIB/LIBMCRD` retained exports | `+0x2B28..+0x2C58` | 304 | 16 |
+| `LIBMCRD.LIB/LIBMCRD` retained exports | `+0x1960..+0x19A0`, `+0x2B28..+0x2C58` | 368 | 20 |
 | `LIBMCRD.LIB/USERFUNC` | `+0x30B0..+0x31C0` | 272 | 26 |
 | `LIBCARD.LIB/PATCH` | `+0x4384..+0x4554` | 464 | 24 |
 | `LIBMCRD.LIB/BIOS` retained exports | `+0x31C0..+0x3820` | 1,632 | 245 |
@@ -76,16 +76,19 @@ symbol identities, then checks the targets' pinned original exports and full
 extents before returning any linked results. Arbitrary addresses, private text
 prefixes and exports in another overlay cannot supply these bindings.
 
-The manifest now covers 38 SDK spans, 4,080 code bytes and 403 resolved
+The manifest now covers 39 SDK spans, 4,144 code bytes and 407 resolved
 relocations in MOVIE. Each archive and original object is fingerprinted.
 `USERFUNC` also has a verified 32-byte read-only section. Its 16-byte data
 and 80-byte BSS sections supply relocation addresses only. `PATCH` has a
 16-byte BSS binding. These bindings add no data credit. Absent or empty
 sections are supported without inventing retail data objects.
 
-The `LIBMCRD` member contributes the complete `MemCardCallback` (20 bytes)
-and `MemCardSync` (284 bytes) exports. All 16 retained relocation operands
-resolve within retained text or the original 144-byte BSS binding. Its original
+The `LIBMCRD` member contributes the complete `MemCardStop` (64 bytes),
+`MemCardCallback` (20 bytes) and `MemCardSync` (284 bytes) exports.
+`MemCardStop` references BSS, MAIN `VSyncCallbacks` and the registered original
+BIOS `_card_stop` export in MOVIE. Its four operands verify independently.
+All 20 retained relocation operands resolve through retained text, the original
+144-byte BSS binding or those pinned external exports. Its original
 656-byte `.rdata` and 32-byte `.data` sections are explicitly recorded as
 unreferenced source sections, with no retail addresses or data credit. Every
 retained relocation expression is walked recursively; any reference to an

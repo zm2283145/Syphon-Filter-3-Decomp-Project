@@ -106,3 +106,24 @@ target-only.
 Element types are storage widths (`unsigned int`/`short`/`char`) unless the
 layout is known; the original struct declarations are still to be written.
 Unidentified data is not dumped as anonymous byte arrays: it stays unmatched.
+
+## Normalization table embedded in text
+
+The complete `_nrm_dat` table at `0x800C1184..0x800C1304` is reconstructed
+as 192 constant unsigned halfwords in `src/data/nrm_dat.c`. Entry `n-64` is
+`floor(32768 / sqrt(n))`, for `n=64..255`. Exact integer arithmetic
+`isqrt((1 << 30) // n)` independently regenerates every value. The compiled
+384-byte object matches retail and the entire table at mapped SF2 prototype
+address `0x800BC288`.
+
+For positive squared lengths, `LOSVectorNormal` normalizes into the mantissa
+range 64..255, subtracts 64 and reads a signed halfword at twice the resulting index.
+All factors are positive and fit that load. The preceding function returns at
+`0x800C117C` with its delay slot at `0x800C1180`; the next function starts at
+`0x800C1304`. The canonical data build emits only a 384-byte read-only section.
+
+The source object must match the full symbol, address, extent and fingerprint
+of its existing named initialized-data exclusion. Duplicate exclusion symbols
+are rejected. No code or data denominator changes. Runtime work buffers and
+the particle code reservation have no initialized-data symbol and remain
+ineligible for this data credit.

@@ -1,5 +1,87 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 31
+
+The verified US report is **795,248 / 1,150,196 code bytes (69.14%)** across
+2,893 placements, a gain of 1,408 code bytes from `512b52e8`. Reconstructed
+data also gains 384 bytes: MAIN plus scripts now match 239,382 / 239,684 bytes,
+or 262,746 / 263,048 including overlay data. All denominators remain fixed.
+
+TITLE2 `iTitleJoystick` now matches all 1,344 retail bytes at
+`+0x8E18..+0x9358`. The existing TITLE handler supplied shared controller
+repeat and unaligned bit-array idioms; SF2 MAP order confirms the name.
+SF3's mode-15 controls, two unlock chords and multiplayer routing follow its
+own native body. Buttons are loaded as 16 bits and retained for 32-bit
+comparisons/history. The sole allocated `.text` is exactly 1,344 bytes, with
+no padding, data or extra exports. The actual frame dispatcher calls its
+entry at `+0x95E0`; no outside branch, jump or interior call enters the body.
+The preceding routine ends at `+0x8E18`, and the next owned routine begins
+at `+0x9358`. Callee contracts were reviewed separately. The controller-read
+declaration now agrees with the recovered MAIN return and port types; this
+cleanup leaves the emitted bytes unchanged. Parent canonical compilation and
+the complete TITLE2 ledger verify 106 functions / 36,464 bytes.
+
+The complete original `LIBMCRD::MemCardStop` export adds 64 MOVIE SDK bytes
+at `+0x1960..+0x19A0`. Its four new relocation operands bind the original BSS,
+MAIN `VSyncCallbacks` and the registered original MOVIE `_card_stop` export.
+It needs no omitted read-only or initialized-data section. All 39 SDK spans,
+4,144 bytes and 407 retained operands verify against pinned original objects.
+Global SDK tracking is 99,568 / 105,408 bytes. No SDK data credit or global
+denominator expansion was added. Larger memory-card exports remain held when
+their referenced read-only data or private callback closure is unproven.
+
+The 384-byte `_nrm_dat` table at MAIN `0x800C1184..0x800C1304` now has a
+complete C definition. All 192 halfwords independently satisfy
+`floor(32768 / sqrt(n))`, for `n=64..255`, and match the actual SF2 prototype
+table. Native `LOSVectorNormal` indexing and both neighboring boundaries
+confirm its role and full extent. The canonical ELF contains only the exact
+384-byte read-only object. The data loader admits text data only when its
+symbol, address, size and fingerprint cover a complete existing named
+initialized-data exclusion; duplicate named exclusions reject. The source is
+tracked under `main_text_data`, with code and data denominators unchanged.
+Runtime reservations and unowned alignment gaps receive no new credit.
+The complete source-data ledger verifies 1,380 objects / 93,466 bytes.
+See [data reconstruction details](DATA.md#normalization-table-embedded-in-text).
+
+All 102 Linux unit tests passed. Independent SDK, TITLE2 and normalization-table
+reviews passed; the parent verified the actual original SDK bytes and every
+retained affected overlay/data artifact. Scope and padding checks pass, as do
+all five unchanged regional reports. New US source rows are not added to the
+regional discovery ledgers by this round. The full original-library audit
+reports zero errors across 2,585 game-source placements. US report generation,
+ByteMatch readiness and rebuilt report verification passed. The final eight
+data tests were rerun on Linux after duplicate-exclusion hardening.
+
+Post-round peer review reached SF1
+`c03011f71089b8a88b38231a2f4cc5df55e053b4` and SF2
+`1f7645cfdc502608123348f1f62f96b3a0637fed`. New SF1 electronic destruction
+and aiming-mode classification already correspond to owned SF3
+`ObjectElectronicDestruction` and `sf_func_800A2684`; SF2's NPC selector and
+object lighting also have existing SF3 coverage. The SF1 breakable-explosion
+helper has no established standalone SF3 counterpart. No similarity-only
+credit was added. The final SF1 advance contains regional verification of the
+same aiming selector, with no additional recovered source body.
+
+The nearest-chain update at `0x800B5924..0x800B5AA0` remains held: its best
+ordinary C draft has the correct 380-byte size but three instructions differ
+in index normalization/multiplication scheduling. A full-width chain-word
+alternative worsened the result and was rejected. The descriptive
+`ssNearestChainObjectUpdate` name is an authored guess, absent from both maps.
+MAIN worker `D:/Claude/SF3/agents/codex-aim-round26` preserves the evidence in
+`local/ROUND31-NEAREST-CHAIN-HOLD.md`. The camera constructor
+remains held at PSX 512 bytes or CDK 528 bytes versus native 524; its header
+return-type follow-up remains open. Earlier overlay and MAIN holds remain.
+
+The fresh MAIN `ssVarSetInfo` lead at `0x800B26D4..0x800B27E0` is also held.
+Both SF2 MAPs and the existing script function table corroborate its name.
+SF2 has an ordinary 136-byte counterpart; SF3 expands the selector handling.
+The bounded SF3 draft remains 244 bytes versus native 268 because the compiler
+shares two magnitude blocks and orders selectors differently. Standard absolute
+value spelling did not resolve it. No source or byte credit was admitted.
+Its command-table pointer at `0x80118348` lies inside the owned `ssCmdArray`.
+The same MAIN worker preserves `local/ROUND31-VAR-INFO-HOLD.md` and
+`local/round31-var-info-hold-proof.json` for the next attempt.
+
 ## December 10 matching round 30
 
 The verified US report is **793,840 / 1,150,196 code bytes (69.02%)** across

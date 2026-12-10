@@ -174,7 +174,9 @@ buffer, these slots receive neither code nor initialized-data credit.
 
 The normalized-vector lookup table `_nrm_dat` occupies 384 retail bytes at
 `0x800C1184`. Its halfwords are initialized on disc, and `main_text_data`
-tracks them as target-only data. The 96-byte ParticleTransformWorldToScreen
+tracks the complete C reconstruction in `src/data/nrm_dat.c` as matched data.
+Each of its 192 entries is `floor(32768 / sqrt(n))`, for `n=64..255`.
+Its existing data extent and code exclusion are unchanged. The 96-byte ParticleTransformWorldToScreen
 slot at `0x800784F4` starts empty and receives code at runtime from
 EGSDisplayTransformWorldToScreen. Its exclusion ends at `0x80078554`, where
 the static return epilogue begins.
@@ -195,7 +197,7 @@ Besides code, the report tracks (see [DATA](DATA.md), [SDK](SDK.md) and
 | --- | --- |
 | `main_data` | MAIN `.rdata` + `.data` + `.sdata`, 93,384 bytes (`main_rdata`, `main_idata`, `main_sdata` split it by section) |
 | `level_overlay_data` | scoped data in the five unique retail FOG level modules |
-| `sdk_library` | MAIN library region, 101,264 bytes, plus the 4,080 verified MOVIE SDK bytes |
+| `sdk_library` | MAIN library region, 101,264 bytes, plus the 4,144 verified MOVIE SDK bytes |
 | `level_script` | the 19 FOG `<LEVEL>.SS` script bytecode files, 145,916 bytes |
 
 Data credit comes only from `config/data_objects.json` objects rebuilt by
