@@ -276,23 +276,27 @@
       "name_source": "SF2 prototype SYPHON.MAP name MovieWaitTillFinishDrawFrame (128 bytes, directly before MoviePause; SF3 MOVIE +0x129C/+0x131C are the same pair); also the existing SF3 ovlb linker label for 0x80147BEC"
     },
     {
-      "name": "PlayerClearNoFallFlag",
+      "name": "MenuFunction_03834",
       "scope": "menu_overlay",
-      "address": "0x8014A198",
+      "address": "0x8014A184",
       "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
-      "size": 16,
-      "target_sha256": "7e728a78d5682577a615c8576c5072308d5aafd07f46ca662e0ca83b7796d738",
+      "size": 36,
+      "target_sha256": "757b61c2aa8dfeb31e281bc91d0a120cfbb281c489e2b3c56d32557bc2002bb1",
       "target_file": "BIN/MENU.OVL",
-      "target_file_offset": "0x3848",
+      "target_file_offset": "0x3834",
       "target_file_sha256": "59c51285dd19a05aa4c69b41f9f7bceb6c90128726be2dac40437fdb2b4c8f97",
-      "source_path": "src/recovered/menu_player_clear_no_fall_flag.c",
+      "source_path": "src/recovered/menu_function_03834.c",
       "linker_symbols": {
         "sf3_player_no_fall_flag": "0x80122358"
       },
-      "sf2_name": "PlayerClearNoFallFlag",
-      "sf2_source": "src/recovered/player_no_fall_clear.c",
-      "sf2_manifest": "shared_functions.json",
-      "compiler": "gcc-2.7.2-psx"
+      "sf2_name": "",
+      "sf2_source": "",
+      "sf2_manifest": "",
+      "compiler": "gcc-2.7.2-psx",
+      "source_provenance": "Reconstructed complete native 36-byte routine from actual USA retail MENU +0x3834..+0x3858. MENU +0x91E8 points to entry +0x3834; static MAIN/all-retail-overlay scan finds no reference to former +0x3848 suffix. Replaces erroneous 16-byte suffix credit inherited from SF2 MAIN PlayerClearNoFallFlag; original overlay function name unknown. Native signed-byte sentinel check retained.",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     },
     {
       "name": "InitFunction_08CB8",
