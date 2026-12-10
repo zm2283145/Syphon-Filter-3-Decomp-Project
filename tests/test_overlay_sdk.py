@@ -5,8 +5,10 @@ import hashlib
 from pathlib import Path
 import struct
 import sys
+import tempfile
 from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
@@ -18,7 +20,7 @@ class OverlaySdkManifestTests(unittest.TestCase):
         self.manifest = sdk.load_manifest()
 
     def test_published_spans_cover_all_retained_bytes(self):
-        self.assertEqual(sum(row["size"] for row in self.manifest["functions"]), 3600)
+        self.assertEqual(sum(row["size"] for row in self.manifest["functions"]), 3776)
         self.assertEqual(self.manifest["modules"][0]["expected_relocations"], 90)
 
     def test_rejects_malformed_placements(self):
@@ -77,6 +79,40 @@ class OverlaySdkManifestTests(unittest.TestCase):
         module = next(row for row in manifest["modules"] if row["id"] == "MOVIE_LIBCARD_PATCH")
         module["section_bindings"][".bss"]["verification"] = "exact"
         with self.assertRaises(ValueError):
+            sdk.validate_manifest(manifest)
+
+    def test_zero_relocation_count_is_explicit_and_nonnegative(self):
+        sdk.validate_manifest(self.manifest)
+        for count in (True, -1):
+            manifest = copy.deepcopy(self.manifest)
+            manifest["modules"][-1]["expected_relocations"] = count
+            with self.subTest(count=count), self.assertRaises(ValueError):
+                sdk.validate_manifest(manifest)
+
+    def test_overlay_binding_requires_named_export_in_same_file(self):
+        for change in ("module", "symbol", "address", "file", "private"):
+            manifest = copy.deepcopy(self.manifest)
+            caller = next(m for m in manifest["modules"] if m["id"] == "MOVIE_LIBCARD_CARD")
+            binding = caller["overlay_external_bindings"]["_new_card"]
+            target = next(r for r in manifest["functions"] if r["module_id"] == binding["module_id"])
+            if change == "module":
+                binding["module_id"] = "MissingModule"
+            elif change == "symbol":
+                binding["symbol"] = "_card_write"
+            elif change == "address":
+                binding["address"] = "0x8014AC64"
+            elif change == "file":
+                target["target_file"] = "BIN/MENU.OVL"
+            else:
+                target["span_kind"] = "object_text_span"
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                sdk.overlay_export_addresses(manifest)
+
+    def test_overlay_export_address_is_checked_against_placement(self):
+        manifest = copy.deepcopy(self.manifest)
+        target = next(r for r in manifest["functions"] if r["module_id"] == "MOVIE_LIBCARD_A80")
+        target["address"] = "0x8014AC64"
+        with self.assertRaisesRegex(ValueError, "address differs"):
             sdk.validate_manifest(manifest)
 
 
@@ -160,6 +196,41 @@ class OverlaySdkOperandTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "relocation count differs"):
             sdk.verify_object(self.module, self.obj, self.image)
 
+    def test_actual_zero_relocations_and_nonzero_mismatch(self):
+        self.module["expected_relocations"] = 0
+        with self.assertRaisesRegex(ValueError, "relocation count differs"):
+            sdk.verify_object(self.module, self.obj, self.image)
+        self.obj.sections[1].patches = []
+        struct.pack_into("<I", self.image, 0, 0x0C000000)
+        sdk.verify_object(self.module, self.obj, self.image)
+        self.module["expected_relocations"] = 1
+        with self.assertRaisesRegex(ValueError, "relocation count differs"):
+            sdk.verify_object(self.module, self.obj, self.image)
+
+    def test_overlay_call_uses_registered_export_address_and_original_xref(self):
+        self.obj.xrefs[7] = "_new_card"
+        self.obj.sections[1].patches = [(0, 0x4A, ("sym", 7))]
+        self.module["overlay_external_bindings"] = {
+            "_new_card": {"module_id": "CARD_API", "symbol": "_new_card"}
+        }
+        exports = {("CARD_API", "_new_card"): 0x8014AC60}
+        struct.pack_into("<I", self.image, 0, 0x0C000000 | ((0x8014AC60 >> 2) & 0x03FFFFFF))
+        sdk.verify_object(self.module, self.obj, self.image, exports)
+        exports[("CARD_API", "_new_card")] += 4
+        with self.assertRaisesRegex(ValueError, "relocation operand differs"):
+            sdk.verify_object(self.module, self.obj, self.image, exports)
+        self.obj.xrefs[7] = "DifferentOriginalXref"
+        with self.assertRaisesRegex(ValueError, "original object external symbol"):
+            sdk.verify_object(self.module, self.obj, self.image, exports)
+
+    def test_linking_preserves_original_object_words_and_relocations(self):
+        data = bytes(self.obj.sections[1].data)
+        patches = copy.deepcopy(self.obj.sections[1].patches)
+        linked = sdk.verify_object(self.module, self.obj, self.image)
+        self.assertEqual(bytes(self.obj.sections[1].data), data)
+        self.assertEqual(self.obj.sections[1].patches, patches)
+        self.assertEqual(linked[:4], self.image[:4])
+
     def test_nonempty_bss_requires_binding_and_checks_original_extent(self):
         self.obj.sections[4] = SimpleNamespace(name=".bss", data=b"", bss=16, patches=[])
         with self.assertRaisesRegex(ValueError, "explicit binding"):
@@ -207,6 +278,75 @@ class OverlaySdkOperandTests(unittest.TestCase):
         self.module["section_bindings"][".data"]["target_file_offset"] = "0x14"
         with self.assertRaisesRegex(ValueError, "relocation operand differs"):
             sdk.verify_object(self.module, self.obj, image)
+
+
+class OverlaySdkOriginalObjectTests(unittest.TestCase):
+    def test_archive_and_member_fingerprints_are_independent(self):
+        def archive(raw):
+            header = b"MEMBER  " + bytes(4) + struct.pack("<II", 20, 20 + len(raw))
+            return b"LIB\x01" + header + raw
+
+        raw = b"original test object"
+        source = archive(raw)
+        obj = SimpleNamespace()
+        module = {"library": "TEST.LIB", "module": "MEMBER",
+                  "archive_sha256": sdk.sha(source), "object_sha256": sdk.sha(raw)}
+        parsed = [SimpleNamespace(name="MEMBER", obj=obj)]
+        with tempfile.TemporaryDirectory() as directory, patch.object(sdk, "parse_lib", return_value=parsed):
+            path = Path(directory) / "TEST.LIB"
+            path.write_bytes(source)
+            self.assertIs(sdk.original_object(module, Path(directory)), obj)
+            changed = archive(b"modified test object")
+            path.write_bytes(changed)
+            with self.assertRaisesRegex(ValueError, "archive fingerprint"):
+                sdk.original_object(module, Path(directory))
+            module["archive_sha256"] = sdk.sha(changed)
+            with self.assertRaisesRegex(ValueError, "original SDK member"):
+                sdk.original_object(module, Path(directory))
+
+    def test_link_all_requires_target_original_export_before_success(self):
+        base = 0x80146950
+        call = 0x0C000000 | (((base + 4) >> 2) & 0x03FFFFFF)
+        image = struct.pack("<2I", call, 0x03E00008)
+        modules = []
+        functions = []
+        for module_id, symbol, offset, relocations in (
+                ("CALLER", "Caller", 0, 1), ("TARGET", "TargetPublic", 4, 0)):
+            modules.append({
+                "id": module_id, "target_file": "BIN/MOVIE.OVL", "target_file_sha256": sdk.sha(image),
+                "base_address": hex(base), "text_placements": [
+                    {"object_start": "0x0", "object_end": "0x4", "target_file_offset": hex(offset)}],
+                "expected_relocations": relocations, "external_bindings": {}, "section_bindings": {},
+            })
+            functions.append({
+                "name": symbol, "module_id": module_id, "symbol": symbol,
+                "target_file": "BIN/MOVIE.OVL", "object_text_offset": "0x0", "size": 4,
+                "target_file_offset": hex(offset), "address": hex(base + offset),
+                "target_sha256": sdk.sha(image[offset:offset + 4]),
+            })
+        modules[0]["overlay_external_bindings"] = {
+            "TargetPublic": {"module_id": "TARGET", "symbol": "TargetPublic"}
+        }
+        caller = SimpleNamespace(
+            sections={1: SimpleNamespace(name=".text", data=struct.pack("<I", 0x0C000000),
+                                         patches=[(0, 0x4A, ("sym", 7))])},
+            xrefs={7: "TargetPublic"}, xdefs={1: ("Caller", 1, 0)})
+        target = SimpleNamespace(
+            sections={1: SimpleNamespace(name=".text", data=image[4:], patches=[])},
+            xrefs={}, xdefs={1: ("DifferentOriginalExport", 1, 0)})
+        manifest = {"modules": modules, "functions": functions}
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)
+            (folder / "BIN").mkdir()
+            (folder / "BIN/MOVIE.OVL").write_bytes(image)
+            with (patch.object(sdk, "load_manifest", return_value=manifest),
+                  patch.object(sdk, "original_object", side_effect=[caller, target])):
+                with self.assertRaisesRegex(ValueError, "export was not found uniquely"):
+                    sdk.link_all(folder)
+            target.xdefs[1] = ("TargetPublic", 1, 0)
+            with (patch.object(sdk, "load_manifest", return_value=manifest),
+                  patch.object(sdk, "original_object", side_effect=[caller, target])):
+                self.assertEqual(sdk.link_all(folder), {"Caller": image[:4], "TargetPublic": image[4:]})
 
 
 class OverlaySdkTrackingTests(unittest.TestCase):

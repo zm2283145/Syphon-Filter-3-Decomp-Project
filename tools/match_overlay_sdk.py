@@ -93,7 +93,7 @@ def validate_manifest(manifest):
         nonoverlapping(target_intervals)
         placements.setdefault(module["target_file"], []).extend(target_intervals)
         if (type(module["expected_relocations"]) is not int
-                or module["expected_relocations"] <= 0):
+                or module["expected_relocations"] < 0):
             raise ValueError("Invalid retained relocation count")
         section_ids, section_intervals = set(), []
         for name, binding in module["section_bindings"].items():
@@ -163,7 +163,33 @@ def validate_manifest(manifest):
                     cursor = end
             if cursor != high:
                 raise ValueError("SDK placement is not covered by export spans")
+    overlay_export_addresses(manifest)
     return manifest
+
+
+def overlay_export_addresses(manifest):
+    modules = {module["id"]: module for module in manifest["modules"]}
+    exports = {}
+    for row in manifest["functions"]:
+        if row.get("span_kind", "export") == "export":
+            key = (row["module_id"], row["symbol"])
+            if key in exports:
+                raise ValueError("Overlay SDK export is not unique")
+            exports[key] = row
+    for module in manifest["modules"]:
+        for name, binding in module.get("overlay_external_bindings", {}).items():
+            if (set(binding) != {"module_id", "symbol"} or binding["symbol"] != name
+                    or name in module["external_bindings"]):
+                raise ValueError("Invalid cross-overlay SDK export binding")
+            key = (binding["module_id"], binding["symbol"])
+            target = exports.get(key)
+            target_module = modules.get(binding["module_id"])
+            if target is None or target_module is None:
+                raise ValueError("Cross-overlay SDK binding lacks a registered export")
+            if (target_module["target_file"] != module["target_file"]
+                    or target["target_file"] != module["target_file"]):
+                raise ValueError("SDK export binding crosses overlay files")
+    return {key: number(row["address"]) for key, row in exports.items()}
 
 
 def load_manifest(path=None):
@@ -191,14 +217,20 @@ def section_address(module, obj, section_id, offset):
     return number(module["base_address"]) + number(binding["target_file_offset"]) + offset
 
 
-def resolve_expression(expression, module, obj):
+def resolve_expression(expression, module, obj, overlay_exports=None):
     kind = expression[0]
     if kind == "const":
         return expression[1]
     if kind == "sym":
         symbol_id = expression[1]
         if symbol_id in obj.xrefs:
-            return number(module["external_bindings"][obj.xrefs[symbol_id]])
+            name = obj.xrefs[symbol_id]
+            binding = module.get("overlay_external_bindings", {}).get(name)
+            if binding is not None:
+                if overlay_exports is None:
+                    raise ValueError("Missing registered overlay SDK export context")
+                return overlay_exports[(binding["module_id"], binding["symbol"])]
+            return number(module["external_bindings"][name])
         name, section, offset = obj.xdefs[symbol_id]
         return section_address(module, obj, section, offset)
     if kind == "secbase":
@@ -207,11 +239,14 @@ def resolve_expression(expression, module, obj):
         left, right = expression[1:]
         if left[0] == "const" and right[0] == "secbase":
             return section_address(module, obj, right[1], left[1])
-        return resolve_expression(left, module, obj) + resolve_expression(right, module, obj)
+        return (resolve_expression(left, module, obj, overlay_exports)
+                + resolve_expression(right, module, obj, overlay_exports))
     raise ValueError(f"Unsupported SDK relocation expression: {expression!r}")
 
 
-def verify_object(module, obj, image):
+def verify_object(module, obj, image, overlay_exports=None):
+    if any(name not in obj.xrefs.values() for name in module.get("overlay_external_bindings", {})):
+        raise ValueError("Overlay SDK binding lacks an original object external symbol")
     text = next(section for section in obj.sections.values() if section.name == ".text")
     linked_text = bytearray(text.data)
     patch_offsets = set()
@@ -234,7 +269,7 @@ def verify_object(module, obj, image):
             if not low <= offset < high:
                 continue
             actual = struct.unpack_from("<I", image, target_offset(module, offset, 4))[0]
-            value = resolve_expression(expression, module, obj)
+            value = resolve_expression(expression, module, obj, overlay_exports)
             if kind == 0x4A:
                 if value % 4 or not 0x80010000 <= value < 0x80200000:
                     raise ValueError("SDK jump target is outside PS1 code")
@@ -286,6 +321,7 @@ def original_object(module, lib_dir):
 
 def link_all(extracted_root):
     manifest = load_manifest()
+    overlay_exports = overlay_export_addresses(manifest)
     lib_dir = Path(os.environ.get("SF_PSYQ_LIB", ROOT / "../../sdk/4.4/lib"))
     result = {}
     for module in manifest["modules"]:
@@ -293,7 +329,7 @@ def link_all(extracted_root):
         if sha(image) != module["target_file_sha256"]:
             raise ValueError("Original retail overlay fingerprint differs")
         obj = original_object(module, lib_dir)
-        linked_text = verify_object(module, obj, image)
+        linked_text = verify_object(module, obj, image, overlay_exports)
         for row in manifest["functions"]:
             if row["module_id"] != module["id"]:
                 continue
