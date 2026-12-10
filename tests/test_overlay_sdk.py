@@ -18,7 +18,7 @@ class OverlaySdkManifestTests(unittest.TestCase):
         self.manifest = sdk.load_manifest()
 
     def test_published_spans_cover_all_retained_bytes(self):
-        self.assertEqual(sum(row["size"] for row in self.manifest["functions"]), 1968)
+        self.assertEqual(sum(row["size"] for row in self.manifest["functions"]), 3600)
         self.assertEqual(self.manifest["modules"][0]["expected_relocations"], 90)
 
     def test_rejects_malformed_placements(self):

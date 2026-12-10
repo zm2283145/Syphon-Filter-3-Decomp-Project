@@ -1,5 +1,65 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 28
+
+The verified US report is **791,004 / 1,150,196 code bytes (68.77%)** across
+2,867 placements, a net gain of 2,756 bytes from published `08eda61`.
+
+| Change | Retail location | Verified bytes |
+|---|---|---:|
+| `ShadowCreateTexture` C port | INIT `+0xF9B4` | 360 |
+| Complete `iInitializeChooser` C routine | TITLE2 `+0x76FC` | 48, replacing the former 20-byte suffix |
+| Original `LIBCARD/PATCH` SDK object | MOVIE `+0x4384` | 464 |
+| Original `LIBMCRD/USERFUNC` SDK object | MOVIE `+0x30B0` | 272 |
+| Retained `LIBMCRD/BIOS` SDK exports | MOVIE `+0x31C0` | 1,632 |
+
+The shadow source is unchanged from published SF2 commit
+`5fdc733690f8313f9074ecef44da1ebea4451866`, blob
+`59b340327e4dd3e586e7831ecf419478fe69a1e6`, except for its SF3 texture alias
+and two linker bindings. All 360 native bytes verify. Its eight emitted
+alignment bytes receive zero credit. The complete INIT ledger verifies
+130 functions and 52,524 source bytes, with unchanged prior sources, headers
+and compiler recipes checked against `08eda61`.
+
+The former TITLE2 chooser entry at `+0x7718` began in a branch delay slot.
+Its actual mode-table initialize callback starts at `+0x76FC` and guards the
+mode-word store with a state check. The full 48-byte routine and its entire
+allocation now match. TITLE's separate 20-byte initializer is a genuine entry
+and remains unchanged. All five regional TITLE2 records were corrected to
+their complete 48-byte routines and verified against the original retail files.
+Complete regional MAIN and overlay source ledgers were rebuilt, and all five
+reports were regenerated and verified again in the active checkout.
+
+The SDK additions use the existing original-object verifier. MOVIE now has
+28 registered SDK spans, 3,600 code bytes and 385 fully resolved retained
+relocations. The BIOS placement omits the original `_card_open` and
+`_card_close` exports that are absent from retail. The PATCH private prefix
+is explicitly an original object text span. Writable and BSS bindings add
+no data credit. Global SDK tracking is 99,024 / 104,864 bytes. See `docs/SDK.md`.
+
+All 80 Linux tests passed. The 22 SDK tests were rerun successfully on Windows
+and Linux after adding the BIOS metadata. Scope and alignment checks passed,
+and the original-library audit found zero errors across 2,570 game-source rows.
+The full TITLE2 and MENU ovl-b rebuilds passed. MAIN gains no new credit this
+round and retains its previously verified 1,961-function source ledger.
+US report generation, ByteMatch readiness and rebuilt report verification passed.
+
+The post-round peer refresh checked SF1
+`9f24eecf464001d276925478c081dde6042f8f4e` and SF2
+`f71fe961adbef68184854a353bcdad902eea1e16`. SF2's new floor quad, MOVIE
+strip callback and INIT briefing already have SF3 implementations. SF1's
+objective and timer work supplies context for the unowned
+`iSaveCreateContinue` at `0x800AFFE4`; no new complete twin was established.
+
+MAIN drafts remain held and uncredited. `iInterfaceUpdateRadar` at
+`0x8005A8E8` has a 1,116-byte native extent and a 1,088-byte semantic draft.
+The related SF1 source explicitly documents scheduler-forcing self-copies,
+which were excluded. `iInterfaceThreatSetLevel` at `0x80059DF8` reaches
+480 / 484 bytes, with one unresolved native pointer reload. The neighboring
+`iInterfaceThreatSetPosition` at `0x80059FDC` has an 864-byte native extent.
+Worker evidence is in ignored `agents/codex-aim-round26/local/ROUND28-MAIN-HOLDS.md`.
+The INIT `CASInitOnceOnly` and MENU2 map initializer also remain uncredited.
+
 ## December 10 matching round 27
 
 The verified US report is now **788,248 / 1,150,196 code bytes (68.53%)**

@@ -39,6 +39,34 @@ python tools/match_overlay_sdk.py --verify
 The first command verifies local retail files against the original SDK archive.
 CI uses the second command to validate the authored manifest and placements.
 
+## Memory-card SDK objects in MOVIE
+
+Two complete PsyQ 4.4 objects and retained BIOS exports add 2,368 verified code bytes.
+
+| Archive member | MOVIE text interval | Bytes | Resolved relocations |
+|---|---|---:|---:|
+| `LIBMCRD.LIB/USERFUNC` | `+0x30B0..+0x31C0` | 272 | 26 |
+| `LIBCARD.LIB/PATCH` | `+0x4384..+0x4554` | 464 | 24 |
+| `LIBMCRD.LIB/BIOS` retained exports | `+0x31C0..+0x3820` | 1,632 | 245 |
+
+`USERFUNC` contains four exports. `PATCH` contains three exports and a
+152-byte private text prefix, recorded as an original object text span.
+The original object verifies that prefix's full extent and relationship to
+the exports. It is not assigned an invented SDK function symbol.
+
+The BIOS member retains 15 complete export spans across three original text
+intervals. Its original 48-byte `_card_open` and 32-byte `_card_close` exports
+are absent and receive no credit. Piecewise placement binds its remaining
+internal references, with six external calls bound to known MAIN SDK entries.
+Its 64-byte BSS section supplies relocation addresses only.
+
+The manifest now covers 28 SDK spans, 3,600 code bytes and 385 resolved
+relocations in MOVIE. Each archive and original object is fingerprinted.
+`USERFUNC` also has a verified 32-byte read-only section. Its 16-byte data
+and 80-byte BSS sections supply relocation addresses only. `PATCH` has a
+16-byte BSS binding. These bindings add no data credit. Absent or empty
+sections are supported without inventing retail data objects.
+
 ## Library region in MAIN
 
 The last 101,264 bytes of MAIN core `.text`, `0x800F2980`-`0x8010B510`, are
