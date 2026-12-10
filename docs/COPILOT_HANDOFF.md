@@ -954,6 +954,37 @@ the SF3 retail bytes; two are fresh C. Forcing screen: no `volatile`, no empty `
 
 US totals after this round: 746,060 / 1,150,196 code bytes (64.86%), 2,804 placements.
 
+## Copilot round 18
+
+10 new exact overlay C placements, 5,288 bytes, all fresh C checked against the retail overlay bytes. Forcing screen:
+no `volatile`, no empty `__asm__` barriers, no register hints. `movieGetFrameFromStream` needs `--expand-div` for
+retail's div-trap checks. Rows with a compiled alignment pad past the retail lease record it as
+`unowned_alignment_pad`.
+
+| SF3 site | Name | Bytes | Flags |
+|---|---|---:|---|
+| MOVIE `+0x066C` (`0x80146FBC`) | `movieGetFrameFromStream` | 528 | `--expand-div` |
+| MOVIE `+0x0D10` (`0x80147660`) | `MovieOpen` | 584 | pad 8 |
+| MOVIE `+0x0994` (`0x801472E4`) | `movieDrawDecodedStripOfMovieFrame` | 284 | pad 4 |
+| INIT `+0x8534` (`0x80166EAC`) | `InitFunction_08534` | 272 | |
+| INIT `+0x5CAC` (`0x80164624`) | `InitFunction_05CAC` | 512 | |
+| TITLE2 `+0x7BFC` (`0x8015854C`) | `Title2Function_07BFC` | 344 | pad 8 |
+| TITLE2 `+0x7E3C` (`0x8015878C`) | `Title2Function_07E3C` | 228 | pad 12 |
+| INIT `+0xF108` (`0x8016DA80`) | `InitFunction_0F108` | 808 | pad 8 |
+| INIT `+0xB35C` (`0x80169CD4`) | `InitFunction_0B35C` | 816 | |
+| INIT `+0xCBEC` (`0x8016B564`) | `InitFunction_0CBEC` | 912 | |
+
+Parked this round (private drafts in `local/work`, not committed):
+- INIT `+0x96BC`, `+0xDB5C` and `+0x54AC`: register allocation and scheduling.
+- TITLE2 `+0x2D7C`: scheduling.
+- `snd_MakeVolumes`: matches only with `-fno-thread-jumps`, which is not an authenticated setting for this build.
+- INIT `+0xEA60` (`EGSLensFlareCreate`, 1088 B): the size matches but 143 instructions differ. gcc's loop pass
+  eliminates the inner counter `k` into pointer compares; retail keeps `k` in `s1`.
+
+MOVIE `+0x13EC` was skipped as probable libpress SDK code.
+
+US totals after this round: 751,348 / 1,150,196 code bytes (65.32%), 2,814 placements.
+
 ## Edge-caller pointer width
 
 The [existing caller](../src/recovered/i_friendly_gobj_handle_edges.c) now strips

@@ -10,8 +10,8 @@
   "overlay_title2_peers",
   "overlay_title_peers"
  ],
- "verified_functions": 454,
- "verified_bytes": 99948,
+ "verified_functions": 460,
+ "verified_bytes": 102732,
  "functions": [
   {
    "file": "BIN/INIT.OVL",
@@ -987,6 +987,21 @@
     "EdgeGobjInit": "0x800BCAAC",
     "FaceListGobjInit": "0x8016C910",
     "InitFunction_0AFCC": "0x80169A4C"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "InitFunction_0B35C",
+   "source_path": "src/recovered/init_function_0b35c.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0xB35C",
+   "file_offset": "0xB35C",
+   "link_address": "0x80169CD4",
+   "size": 816,
+   "target_sha256": "4b6a4967c8dbc424ff4b13bc257fbb699df15838ea0153125c6ed47b54d76786",
+   "group_linker_symbols": {
+    "gPlayerInfo": "0x8012D8C4",
+    "memset": "0x800F6FE8"
    }
   },
   {
@@ -4624,6 +4639,27 @@
   },
   {
    "file": "BIN/MOVIE.OVL",
+   "name": "movieGetFrameFromStream",
+   "source_path": "src/recovered/movie_movie_get_frame_from_stream.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x66C",
+   "file_offset": "0x66C",
+   "link_address": "0x801470E4",
+   "size": 528,
+   "target_sha256": "c9c6642dc2364db55de6b885439636ee8d35508e970b0f0769baab32fa9fba22",
+   "group_linker_symbols": {
+    "D_8014AF24": "0x8014B04C",
+    "D_8014AF28": "0x8014B050",
+    "StGetNext": "0x80102D84",
+    "gEndFrameNumber": "0x8014B004",
+    "gEndOfMovieFlag": "0x8014B043",
+    "gMovieFile": "0x8014AFF8",
+    "gMovieFrameNumber": "0x8014B03C",
+    "gMovieJustOpenedFlag": "0x8014B040"
+   }
+  },
+  {
+   "file": "BIN/MOVIE.OVL",
    "name": "movieVLCDecodeFrame",
    "source_path": "src/recovered/movie_movie_vlcdecode_frame.c",
    "manifest": "overlay_ovlb",
@@ -4653,6 +4689,31 @@
     "DecDCTReset": "0x80147E68",
     "DecDCTin": "0x80147EA8",
     "DecDCTout": "0x80147F24"
+   }
+  },
+  {
+   "file": "BIN/MOVIE.OVL",
+   "name": "movieDrawDecodedStripOfMovieFrame",
+   "source_path": "src/recovered/movie_movie_draw_decoded_strip_of_movie_frame.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x994",
+   "file_offset": "0x994",
+   "link_address": "0x8014740C",
+   "size": 284,
+   "target_sha256": "ca17ea7a2803ff055cdce49a3c732291571615bb8e817b5501ce1b62540d1d9a",
+   "group_linker_symbols": {
+    "D_8014619C": "0x801462C4",
+    "DecDCTout": "0x80147F24",
+    "DrawSync": "0x800F4180",
+    "LoadImage": "0x800F4394",
+    "StCdInterrupt": "0x801020D4",
+    "gDecodedDataBuffer": "0x8014B024",
+    "gDecodedDataBufferIndex": "0x8014B034",
+    "gDecodedDataSize_LongWords": "0x8014C050",
+    "gEndOfFrameFlag": "0x8014B042",
+    "gMovieColorMode": "0x8014B048",
+    "gMovieDrawArea": "0x8014C058",
+    "gStripOfMovieDrawArea": "0x8014C060"
    }
   },
   {
@@ -4740,6 +4801,48 @@
    "target_sha256": "92245d252e5119903f8a3808abdf4dc6a697f30a24dd2969d24b3f11377e2cf4",
    "group_linker_symbols": {
     "movieStreamBufferSectorCount": "0x8014B02C"
+   }
+  },
+  {
+   "file": "BIN/MOVIE.OVL",
+   "name": "MovieOpen",
+   "source_path": "src/recovered/movie_open.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0xD10",
+   "file_offset": "0xD10",
+   "link_address": "0x80147788",
+   "size": 584,
+   "target_sha256": "108f2f7d38738efadc6ee02c10cdc526d5ca2d867165f4db10461559a1078f29",
+   "group_linker_symbols": {
+    "CdIntToPos": "0x800FB25C",
+    "DecDCTReset": "0x80147E68",
+    "DecDCToutCallback": "0x80147F44",
+    "DecDCTvlcBuild3": "0x800C4AA4",
+    "EGSDeviceGraphicsGetColorMode": "0x80021FA4",
+    "MovieClose": "0x80147E08",
+    "StClearRing": "0x80102BC4",
+    "StSetRing": "0x80102D54",
+    "StSetStream": "0x80102CA4",
+    "gEndFrameNumber": "0x8014B004",
+    "gEndOfFrameFlag": "0x8014B042",
+    "gEndOfMovieCallbackFunction": "0x8014B008",
+    "gEndOfMovieFlag": "0x8014B043",
+    "gMovieColorMode": "0x8014B048",
+    "gMovieFile": "0x8014AFF8",
+    "gMovieFileFake": "0x8014C038",
+    "gMovieJustOpenedFlag": "0x8014B040",
+    "gMovieMinXOnScreen": "0x8014AFFC",
+    "gMovieMinYOnScreen": "0x8014B000",
+    "gMovieOpenFlag": "0x8014B038",
+    "gMustStartStreamingFlag": "0x8014B046",
+    "gPartlyDecodedDataBufferIndex": "0x8014B030",
+    "gPauseFlag": "0x8014B044",
+    "gRingBuffer": "0x8014B018",
+    "gRingBufferNumSectors": "0x8014B02C",
+    "gStartOfMovieFlag": "0x8014B041",
+    "gUserSpecifiedBufferRemaining": "0x8014B00C",
+    "gUserSpecifiedBufferSizeRemaining": "0x8014B010",
+    "movieDrawDecodedStripOfMovieFrame": "0x8014740C"
    }
   },
   {
@@ -8138,6 +8241,27 @@
   },
   {
    "file": "BIN/TITLE2.OVL",
+   "name": "Title2Function_07BFC",
+   "source_path": "src/recovered/title2_function_07bfc.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x7BFC",
+   "file_offset": "0x7BDC",
+   "link_address": "0x80158654",
+   "size": 344,
+   "target_sha256": "9b06cf6af1c3ea2bab0832752bb53a1b99a973d768a67a68774a7255cb288f95",
+   "group_linker_symbols": {
+    "D_8015C76C": "0x8015C874",
+    "D_8015C780": "0x8015C888",
+    "D_8015C794": "0x8015C89C",
+    "Title2CallWithContext_5C84": "0x801566DC",
+    "Title2Function_07894": "0x801582EC",
+    "gGameOptionFlags": "0x8012D7DC",
+    "gSettings_8012D6F8": "0x8012D820",
+    "mData": "0x8015E6F8"
+   }
+  },
+  {
+   "file": "BIN/TITLE2.OVL",
    "name": "Title2PopWhenCountReached_7D5C",
    "source_path": "src/recovered/title2_title2pop_when_count_reached_7d5c.c",
    "manifest": "overlay_ovlb",
@@ -8170,6 +8294,29 @@
     "mData": "0x8015E6F8",
     "title2Word_8015C790": "0x8015C898",
     "title2Word_8015C798": "0x8015C8A0"
+   }
+  },
+  {
+   "file": "BIN/TITLE2.OVL",
+   "name": "Title2Function_07E3C",
+   "source_path": "src/recovered/title2_function_07e3c.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x7E3C",
+   "file_offset": "0x7E1C",
+   "link_address": "0x80158894",
+   "size": 228,
+   "target_sha256": "f3d0326484a521e1e489c4eca3a574561cd3a14f6da2892267386e59fb7a0365",
+   "group_linker_symbols": {
+    "EGSDisplayDeleteSprite": "0x80012930",
+    "EGSFileClose": "0x80026F50",
+    "FlushAllStreamRequests": "0x800A6C88",
+    "InterfaceForceOff": "0x80058FB4",
+    "Title2Function_0B654": "0x8015C0AC",
+    "Title2Function_0B6E4": "0x8015C13C",
+    "gTextCamera": "0x80122848",
+    "mData": "0x8015E6F8",
+    "mMpArenasLoaded": "0x8015C898",
+    "mMpPlayersLoaded": "0x8015C8A0"
    }
   },
   {
@@ -8897,6 +9044,13 @@
   {
    "file": "BIN/INIT.OVL",
    "names": [
+    "InitFunction_05CAC"
+   ],
+   "reason": "nonmatching_after_regional_link"
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "names": [
     "InitFunction_06D28"
    ],
    "reason": "nonmatching_after_regional_link"
@@ -8905,6 +9059,13 @@
    "file": "BIN/INIT.OVL",
    "names": [
     "InitFunction_08140"
+   ],
+   "reason": "nonmatching_after_regional_link"
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "names": [
+    "InitFunction_08534"
    ],
    "reason": "nonmatching_after_regional_link"
   },
@@ -8926,6 +9087,20 @@
    "file": "BIN/INIT.OVL",
    "names": [
     "InitFunction_0A790"
+   ],
+   "reason": "nonmatching_after_regional_link"
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "names": [
+    "InitFunction_0CBEC"
+   ],
+   "reason": "nonmatching_after_regional_link"
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "names": [
+    "InitFunction_0F108"
    ],
    "reason": "nonmatching_after_regional_link"
   },
