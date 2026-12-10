@@ -2598,6 +2598,78 @@
       "name_source": "MENU2 counterpart of MENU iFlashMapMarkers (identical body apart from the mCurItem address).",
       "compiler": "gcc-2.7.2-psx",
       "report_unit": "MENU2_iFlashMapMarkers_6660"
+    },
+    {
+      "name": "MenuFunction_0198C",
+      "scope": "menu2_overlay",
+      "address": "0x801482DC",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 416,
+      "target_sha256": "fe2b78cd9cc851924d1d9ec266cd475dc24b5b01f31cf8af7f697aea7cb523bb",
+      "target_file": "BIN/MENU2.OVL",
+      "target_file_offset": "0x198C",
+      "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "source_path": "src/recovered/menu2_function_0198c.c",
+      "linker_symbols": {
+        "EGSDisplayAddPoly": "0x80012960",
+        "EGSDisplayBuildLineF": "0x80012D8C",
+        "EGSDisplayBuildPoly4F": "0x80012AE0",
+        "InterfacePlaceQuad": "0x80058FEC",
+        "gTextCamera": "0x80122720"
+      },
+      "source_provenance": "Authored for SF3 retail MENU2 from the disassembly, guided by the SF1 counterpart MenuBuildSliderBox (SF1 src/recovered/overlay_menu_counterparts.c, 404 bytes). SF3 places the bar at y (SF1 used y-5) with line z 2 and quad z i (SF1: 5 and i+3). Loop invariants are assigned to locals at the start of each loop body, which gives retail's hoisted constants. No register hints, no forcing. Same C as MENU MenuFunction_019EC.",
+      "name_source": "Placeholder offset name; the SF1 counterpart is MenuBuildSliderBox (authored SF1 name), but SF3 changes the constants, so the SF1 name is not carried over.",
+      "compiler": "gcc-2.7.2-psx",
+      "report_unit": "MENU2_MenuFunction_0198C_198C"
+    },
+    {
+      "name": "iChangeMap",
+      "scope": "menu2_overlay",
+      "address": "0x80149488",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 1740,
+      "target_sha256": "1b847e0f48150c92815dfc657b0c1ddd017862c1591590fddd41f5981805b4fc",
+      "target_file": "BIN/MENU2.OVL",
+      "target_file_offset": "0x2B38",
+      "target_file_sha256": "c3415698e5ff16808f728dd360cf342e1a1ea4b6f5776cbc226ec627ccc76292",
+      "source_path": "src/recovered/menu2_i_change_map.c",
+      "linker_symbols": {
+        "D_80146C38": "0x80146C38",
+        "D_8014F380": "0x8014F380",
+        "D_8014FBA8": "0x8014FBA8",
+        "D_8014FBAC": "0x8014FBAC",
+        "D_8014FBB0": "0x8014FBB0",
+        "InterfacePlaceQuad": "0x80058FEC",
+        "MenuGlobal_80117688": "0x80117688",
+        "MenuGlobal_8014F1D8": "0x8014F1D8",
+        "MenuGlobal_8014F1EC": "0x8014F1EC",
+        "MenuSource_8014F6A8": "0x8014F6A8",
+        "StreamSynchronous": "0x800A6998",
+        "SysPlaySong": "0x8008FA58",
+        "TextAddString": "0x800A9768",
+        "TextMoveString": "0x800A9FD4",
+        "TextRemoveWindowNow": "0x800A8984",
+        "TextSetStringJustification": "0x800AA01C",
+        "TextStringRect": "0x800AA2B4",
+        "gObjectives": "0x801222C0",
+        "gSysInfo": "0x8012E2C4",
+        "iGetShownObjectives": "0x80146DC8",
+        "iSetStandardTargetRect": "0x80147A78",
+        "mCurItem": "0x8014F1E8",
+        "menuLevelInfo_80146AF8": "0x80146AF8",
+        "sprintf": "0x800F3170",
+        "strlen": "0x800FB5B4"
+      },
+      "sf2_name": "iChangeMap",
+      "sf2_source": "src/recovered/overlay_claude_co1.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported to SF3 retail MENU2 from SF2 iChangeMap (src/recovered/overlay_claude_co1.c, 1356 bytes) and adapted to the SF3 disassembly: SF3 widens the packed marker word (x at bits 8-17, y at bits 18-25, flags at bits 26-27; marker mask 0x3FFFF00), adds the marker availability check through the level map-list callback, truncation-safe caption formatting with two prefixes, a centred caption for the special marker and clamping of the caption to +/-158. The constant map list is const, as in SF2. No register hints, no flags, no forcing. Same C as MENU iChangeMap with the MENU2 data and callee addresses. The standalone .text pads 4 alignment bytes past the retail lease (flagged unowned_alignment_pad).",
+      "name_source": "MENU2 counterpart of MENU iChangeMap (identical body apart from data and call addresses).",
+      "compiler": "gcc-2.7.2-psx",
+      "report_unit": "MENU2_iChangeMap_2B38",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
     }
   ]
 }

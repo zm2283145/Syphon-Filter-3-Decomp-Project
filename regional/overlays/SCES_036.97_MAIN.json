@@ -10,8 +10,8 @@
   "overlay_title2_peers",
   "overlay_title_peers"
  ],
- "verified_functions": 460,
- "verified_bytes": 102732,
+ "verified_functions": 462,
+ "verified_bytes": 103564,
  "functions": [
   {
    "file": "BIN/INIT.OVL",
@@ -2015,6 +2015,24 @@
   },
   {
    "file": "BIN/MENU.OVL",
+   "name": "MenuFunction_019EC",
+   "source_path": "src/recovered/menu_function_019ec.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x19EC",
+   "file_offset": "0x19EC",
+   "link_address": "0x80148464",
+   "size": 416,
+   "target_sha256": "bdf796b9d07699aa6f1aa9f9c822d0d17154f9d1f2ebaf260f68f5b2a85f3f66",
+   "group_linker_symbols": {
+    "EGSDisplayAddPoly": "0x80012978",
+    "EGSDisplayBuildLineF": "0x80012DA4",
+    "EGSDisplayBuildPoly4F": "0x80012AF8",
+    "InterfacePlaceQuad": "0x800590BC",
+    "gTextCamera": "0x80122848"
+   }
+  },
+  {
+   "file": "BIN/MENU.OVL",
    "name": "iMenuSelectSlider",
    "source_path": "src/recovered/menu_slider_select.c",
    "manifest": "overlay_menu_pending",
@@ -3469,6 +3487,24 @@
     "MenuCallee_800AA2B4": "0x800AA39C",
     "MenuCallee_80147A78": "0x80147BA0",
     "TitleCallee_800AAC44": "0x800AAD2C"
+   }
+  },
+  {
+   "file": "BIN/MENU2.OVL",
+   "name": "MenuFunction_0198C",
+   "source_path": "src/recovered/menu2_function_0198c.c",
+   "manifest": "overlay_ovla_menu2",
+   "us_file_offset": "0x198C",
+   "file_offset": "0x198C",
+   "link_address": "0x80148404",
+   "size": 416,
+   "target_sha256": "bdf796b9d07699aa6f1aa9f9c822d0d17154f9d1f2ebaf260f68f5b2a85f3f66",
+   "group_linker_symbols": {
+    "EGSDisplayAddPoly": "0x80012978",
+    "EGSDisplayBuildLineF": "0x80012DA4",
+    "EGSDisplayBuildPoly4F": "0x80012AF8",
+    "InterfacePlaceQuad": "0x800590BC",
+    "gTextCamera": "0x80122848"
    }
   },
   {
@@ -9397,6 +9433,13 @@
   {
    "file": "BIN/MENU.OVL",
    "names": [
+    "iChangeMap"
+   ],
+   "reason": "changed_in_region"
+  },
+  {
+   "file": "BIN/MENU.OVL",
+   "names": [
     "iChangeWeapon"
    ],
    "reason": "changed_in_region"
@@ -9648,6 +9691,13 @@
    "file": "BIN/MENU2.OVL",
    "names": [
     "iChangeMain"
+   ],
+   "reason": "changed_in_region"
+  },
+  {
+   "file": "BIN/MENU2.OVL",
+   "names": [
+    "iChangeMap"
    ],
    "reason": "changed_in_region"
   },

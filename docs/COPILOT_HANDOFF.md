@@ -1112,6 +1112,40 @@ CI fix-forward: the 3706ee2 CI run (48536975856) failed ByteMatch readiness beca
 generated. This round regenerates the report and provenance from the final config (gate OK,
 `tools/bytematch.py --ci` passes locally). Always run the gate after the last config edit.
 
+## Copilot round 23
+
+4 new exact MENU/MENU2 C placements, 4,312 bytes, checked against the retail overlay bytes. Forcing screen: no
+`volatile`, no empty `__asm__` barriers, no register hints, no flags.
+
+| SF3 site | Name | Bytes | Source |
+|---|---|---:|---|
+| MENU `+0x19EC` (`0x8014833C`) | `MenuFunction_019EC` | 416 | fresh C, SF1 counterpart `MenuBuildSliderBox` |
+| MENU2 `+0x198C` (nominal `0x801482DC`) | `MenuFunction_0198C` | 416 | same C as MENU `+0x19EC` |
+| MENU `+0x2BD0` (`0x80149520`) | `iChangeMap` | 1740 | SF2 `iChangeMap` (`overlay_claude_co1.c`) |
+| MENU2 `+0x2B38` (nominal `0x80149488`) | `iChangeMap` | 1740 | same C as MENU, MENU2 addresses |
+
+- The slider-box builder keeps a placeholder name. SF1's `MenuBuildSliderBox` is the counterpart, but SF3 changes
+  the bar y (`y`, SF1 `y-5`) and the z values (lines 2, quads `i`; SF1 5 and `i+3`).
+- gcc 2.7.2 `loop.c` only hoists an invariant when its lifetime is long enough. A short-lived invariant (an `sll`
+  feeding an `or` straight away) stays in the loop. Assigning invariants to locals at the start of the loop body
+  hoists them, and the assignment order sets the hoist and register order.
+- `iChangeMap` in SF3 widens the packed marker word (x at bits 8-17, y at 18-25, flags at 26-27; mask `0x3FFFF00`).
+  It adds:
+  - a marker availability check through the level map-list callback (`unk8`/`unkC`);
+  - two caption prefixes;
+  - a centred caption for the special marker;
+  - clamping of the caption to +/-158.
+- Keys to the exact `iChangeMap` build:
+  - The map list must be `const`, as in SF2. CSE then reuses `count` and the loop bound becomes retail's `a3` copy.
+  - Retail spills `y` and keeps `x` in `$s4`. Writing the clamped x positions back through `x` gives that priority.
+  - Use a separate rect local for the centred-caption path, and a fresh temp for the `*entry` reload before the
+    `+0x2C` store.
+- The 8-byte `jr ra; nop` stubs after `iChangeMap` (MENU `+0x329C`, MENU2 `+0x3204`) are SF2's empty
+  `iChangeVertCentering`. They compile exactly but are not credited: the empty body recurs at other offsets, as
+  with `Title2Function_0B6DC`.
+
+US totals after this round: 769,396 / 1,150,196 code bytes (66.89%), 2,827 placements.
+
 ## Edge-caller pointer width
 
 The [existing caller](../src/recovered/i_friendly_gobj_handle_edges.c) now strips
