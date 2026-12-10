@@ -1,0 +1,316 @@
+"""Verify pinned PsyQ object spans placed in retail overlays.
+
+--verify validates authored metadata without game or SDK inputs. Local verification
+resolves every retained relocation from pinned original objects. Data bindings
+describe addresses only, except explicitly verified read-only sections.
+"""
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import struct
+
+from bootstrap_matching import ROOT
+from match_sdk import KEEP
+from psyq_lib import parse_lib
+
+
+MANIFEST = ROOT / "config/overlay_sdk_functions.json"
+BASES = {"BIN/MOVIE.OVL": 0x80146950}
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def number(value):
+    if not isinstance(value, str) or not re.fullmatch(r"0x[0-9A-Fa-f]+", value):
+        raise ValueError(f"Invalid hexadecimal value: {value!r}")
+    return int(value, 16)
+
+
+def fingerprint(value):
+    if not isinstance(value, str) or not re.fullmatch(r"[0-9a-f]{64}", value):
+        raise ValueError("Invalid SHA-256 fingerprint")
+
+
+def positive(value):
+    if type(value) is not int or value <= 0 or value % 4:
+        raise ValueError("SDK extents must be positive word multiples")
+    return value
+
+
+def nonoverlapping(intervals):
+    previous = 0
+    for start, end in sorted(intervals):
+        if start < previous or end <= start or (start | end) & 3:
+            raise ValueError("Invalid or overlapping SDK placement")
+        previous = end
+
+
+def validate_manifest(manifest):
+    config = json.loads((ROOT / "config/bytematch.json").read_text())
+    scope = json.loads((ROOT / "config/overlay_code_scope.json").read_text())
+    sdk = json.loads((ROOT / "config/sdk_functions.json").read_text())
+    files = {row["file"]: row for row in scope["overlays"]}
+    externals = {row["symbol"]: number(row["address"]) for row in sdk["functions"]}
+    if type(manifest["schema_version"]) is not int or manifest["schema_version"] != 1:
+        raise ValueError("Unsupported overlay SDK manifest schema")
+    if manifest["version"] != config["version"]:
+        raise ValueError("Overlay SDK version differs from retail configuration")
+    modules = {}
+    placements = {}
+    for module in manifest["modules"]:
+        module_id = module["id"]
+        if module_id in modules or not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", module_id):
+            raise ValueError("Duplicate or invalid SDK module id")
+        modules[module_id] = module
+        if (not re.fullmatch(r"[A-Za-z_0-9]+\.LIB", module["library"])
+                or not re.fullmatch(r"[A-Za-z_0-9]+", module["module"])):
+            raise ValueError("Invalid SDK archive or member name")
+        for key in ("archive_sha256", "object_sha256", "target_file_sha256"):
+            fingerprint(module[key])
+        target = files[module["target_file"]]
+        if (module["target_file_sha256"] != target["sha256"]
+                or number(module["base_address"]) != BASES[module["target_file"]]):
+            raise ValueError("SDK module binding differs from retail overlay")
+        source_intervals, target_intervals = [], []
+        if not module["text_placements"]:
+            raise ValueError("Missing SDK text placements")
+        for placement in module["text_placements"]:
+            low, high = number(placement["object_start"]), number(placement["object_end"])
+            offset = number(placement["target_file_offset"])
+            if not number(target["code_start"]) <= offset < offset + high - low <= number(target["code_end"]):
+                raise ValueError("SDK text lies outside scoped overlay code")
+            source_intervals.append((low, high))
+            target_intervals.append((offset, offset + high - low))
+        nonoverlapping(source_intervals)
+        nonoverlapping(target_intervals)
+        placements.setdefault(module["target_file"], []).extend(target_intervals)
+        if (type(module["expected_relocations"]) is not int
+                or module["expected_relocations"] <= 0):
+            raise ValueError("Invalid retained relocation count")
+        if set(module["section_bindings"]) != {".rdata", ".data"}:
+            raise ValueError("SDK module requires explicit rdata and data bindings")
+        section_ids, section_intervals = set(), []
+        for name, binding in module["section_bindings"].items():
+            section_id = binding["object_section"]
+            if type(section_id) is not int or section_id in section_ids:
+                raise ValueError("Duplicate or invalid bound section id")
+            section_ids.add(section_id)
+            offset = number(binding["target_file_offset"])
+            size = positive(binding["size"])
+            if offset % 4 or offset + size > target["size"]:
+                raise ValueError("SDK section binding exceeds overlay file")
+            section_intervals.append((offset, offset + size))
+            if any(offset < end and start < offset + size for start, end in target_intervals):
+                raise ValueError("SDK data binding overlaps retained text")
+            expected = "exact" if name == ".rdata" else "binding_only"
+            if binding["verification"] != expected:
+                raise ValueError("SDK data binding grants unsupported data credit")
+            if name == ".rdata":
+                fingerprint(binding["target_sha256"])
+        nonoverlapping(section_intervals)
+        for name, address in module["external_bindings"].items():
+            if name not in externals or number(address) != externals[name]:
+                raise ValueError(f"External SDK binding differs: {name}")
+    if not modules:
+        raise ValueError("Missing SDK modules")
+    for intervals in placements.values():
+        nonoverlapping(intervals)
+    names, row_intervals, covered = set(), {}, {key: [] for key in modules}
+    for row in manifest["functions"]:
+        if row["name"] in names or not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", row["name"]):
+            raise ValueError("Duplicate or invalid SDK unit name")
+        names.add(row["name"])
+        module = modules[row["module_id"]]
+        if any(row[key] != module[key] for key in ("library", "module", "target_file")):
+            raise ValueError("SDK unit differs from its module")
+        if not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", row["symbol"]):
+            raise ValueError("Invalid SDK symbol")
+        size = positive(row["size"])
+        start, offset = number(row["object_text_offset"]), number(row["target_file_offset"])
+        if (start | offset) & 3 or number(row["address"]) != number(module["base_address"]) + offset:
+            raise ValueError("SDK unit address differs from placement")
+        if target_offset(module, start, size) != offset:
+            raise ValueError("SDK unit is outside a complete retained placement")
+        fingerprint(row["target_sha256"])
+        row_intervals.setdefault(row["target_file"], []).append((offset, offset + size))
+        covered[row["module_id"]].append((start, start + size))
+    for intervals in row_intervals.values():
+        nonoverlapping(intervals)
+    for module_id, intervals in covered.items():
+        module = modules[module_id]
+        for placement in module["text_placements"]:
+            low, high = number(placement["object_start"]), number(placement["object_end"])
+            cursor = low
+            for start, end in sorted(intervals):
+                if low <= start < high:
+                    if start != cursor:
+                        raise ValueError("SDK export spans leave an unverified gap")
+                    cursor = end
+            if cursor != high:
+                raise ValueError("SDK placement is not covered by export spans")
+    return manifest
+
+
+def load_manifest(path=None):
+    try:
+        return validate_manifest(json.loads(Path(path or MANIFEST).read_text(encoding="utf-8")))
+    except (KeyError, TypeError) as error:
+        raise ValueError(f"Malformed overlay SDK manifest: {error}") from error
+
+
+def target_offset(module, offset, size=1):
+    for placement in module["text_placements"]:
+        low, high = number(placement["object_start"]), number(placement["object_end"])
+        if low <= offset and offset + size <= high:
+            return number(placement["target_file_offset"]) + offset - low
+    raise ValueError(f"Unretained SDK text offset: {offset:#x}")
+
+
+def section_address(module, obj, section_id, offset):
+    section = obj.sections[section_id]
+    if section.name == ".text":
+        return number(module["base_address"]) + target_offset(module, offset)
+    binding = module["section_bindings"][section.name]
+    if binding["object_section"] != section_id or not 0 <= offset < binding["size"]:
+        raise ValueError("SDK relocation exceeds its bound section")
+    return number(module["base_address"]) + number(binding["target_file_offset"]) + offset
+
+
+def resolve_expression(expression, module, obj):
+    kind = expression[0]
+    if kind == "const":
+        return expression[1]
+    if kind == "sym":
+        symbol_id = expression[1]
+        if symbol_id in obj.xrefs:
+            return number(module["external_bindings"][obj.xrefs[symbol_id]])
+        name, section, offset = obj.xdefs[symbol_id]
+        return section_address(module, obj, section, offset)
+    if kind == "secbase":
+        return section_address(module, obj, expression[1], 0)
+    if kind == ("op", 0x2C):
+        left, right = expression[1:]
+        if left[0] == "const" and right[0] == "secbase":
+            return section_address(module, obj, right[1], left[1])
+        return resolve_expression(left, module, obj) + resolve_expression(right, module, obj)
+    raise ValueError(f"Unsupported SDK relocation expression: {expression!r}")
+
+
+def verify_object(module, obj, image):
+    text = next(section for section in obj.sections.values() if section.name == ".text")
+    patch_offsets = set()
+    for offset, kind, expression in text.patches:
+        if offset % 4 or offset in patch_offsets or kind not in (0x4A, 0x52, 0x54):
+            raise ValueError("Unsupported or duplicate SDK relocation")
+        patch_offsets.add(offset)
+    checked = 0
+    for placement in module["text_placements"]:
+        low, high = number(placement["object_start"]), number(placement["object_end"])
+        if high > len(text.data):
+            raise ValueError("SDK text placement exceeds original object")
+        masks = {offset: KEEP[kind] for offset, kind, _ in text.patches if low <= offset < high}
+        for offset in range(low, high, 4):
+            original = struct.unpack_from("<I", text.data, offset)[0]
+            actual = struct.unpack_from("<I", image, target_offset(module, offset, 4))[0]
+            if (original ^ actual) & masks.get(offset, 0xFFFFFFFF):
+                raise ValueError(f"SDK non-relocated bits differ at {offset:#x}")
+        for offset, kind, expression in text.patches:
+            if not low <= offset < high:
+                continue
+            actual = struct.unpack_from("<I", image, target_offset(module, offset, 4))[0]
+            value = resolve_expression(expression, module, obj)
+            if kind == 0x4A:
+                if value % 4 or not 0x80010000 <= value < 0x80200000:
+                    raise ValueError("SDK jump target is outside PS1 code")
+                expected = (value >> 2) & 0x03FFFFFF
+            elif kind == 0x52:
+                expected = ((value + 0x8000) >> 16) & 0xFFFF
+            else:
+                expected = value & 0xFFFF
+            if actual & (~KEEP[kind] & 0xFFFFFFFF) != expected:
+                raise ValueError(f"SDK relocation operand differs at {offset:#x}")
+            checked += 1
+    if checked != module["expected_relocations"]:
+        raise ValueError("Retained SDK relocation count differs")
+    for name, binding in module["section_bindings"].items():
+        section = obj.sections[binding["object_section"]]
+        if section.name != name or len(section.data) != binding["size"]:
+            raise ValueError("SDK bound section differs from original object")
+        if binding["verification"] == "exact":
+            offset = number(binding["target_file_offset"])
+            actual = image[offset:offset + binding["size"]]
+            if actual != bytes(section.data) or sha(actual) != binding["target_sha256"]:
+                raise ValueError("SDK read-only section differs")
+
+
+def original_object(module, lib_dir):
+    archive = (lib_dir / module["library"]).read_bytes()
+    if sha(archive) != module["archive_sha256"]:
+        raise ValueError("SDK archive fingerprint differs")
+    position, matches = 4, []
+    for parsed in parse_lib(archive):
+        header, size = struct.unpack_from("<II", archive, position + 12)
+        raw = archive[position + header:position + size]
+        if parsed.name == module["module"] and sha(raw) == module["object_sha256"]:
+            matches.append(parsed.obj)
+        position += size
+    if len(matches) != 1:
+        raise ValueError("Pinned original SDK member was not found uniquely")
+    return matches[0]
+
+
+def link_all(extracted_root):
+    manifest = load_manifest()
+    lib_dir = Path(os.environ.get("SF_PSYQ_LIB", ROOT / "../../sdk/4.4/lib"))
+    result = {}
+    for module in manifest["modules"]:
+        image = (Path(extracted_root) / module["target_file"]).read_bytes()
+        if sha(image) != module["target_file_sha256"]:
+            raise ValueError("Original retail overlay fingerprint differs")
+        obj = original_object(module, lib_dir)
+        verify_object(module, obj, image)
+        for row in manifest["functions"]:
+            if row["module_id"] != module["id"]:
+                continue
+            exports = [(name, section, offset) for name, section, offset in obj.xdefs.values()
+                       if name == row["symbol"]]
+            if len(exports) != 1:
+                raise ValueError("SDK export was not found uniquely")
+            name, section_id, offset = exports[0]
+            section = obj.sections[section_id]
+            starts = [value for _, sec, value in obj.xdefs.values()
+                      if sec == section_id and value is not None and value > offset]
+            end = min(starts, default=len(section.data))
+            if (section.name != ".text" or offset != number(row["object_text_offset"])
+                    or end - offset != row["size"]):
+                raise ValueError("SDK export span differs from original object")
+            target = number(row["target_file_offset"])
+            data = image[target:target + row["size"]]
+            if sha(data) != row["target_sha256"]:
+                raise ValueError(f"SDK retail span differs: {row['name']}")
+            result[row["name"]] = data
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--verify", action="store_true")
+    group.add_argument("--analysis-root", type=Path, default=ROOT / "../../analysis")
+    args = parser.parse_args()
+    manifest = load_manifest()
+    if args.verify:
+        print(f"Validated {len(manifest['functions'])} overlay SDK spans without local inputs.")
+    else:
+        linked = link_all(args.analysis_root / "retail/extracted")
+        print(f"Verified {len(linked)} original-object SDK spans, {sum(map(len, linked.values()))} bytes.")
+
+
+if __name__ == "__main__":
+    main()

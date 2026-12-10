@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "version": "SCUS_946.40_MAIN",
+  "modules": [
+    {
+      "id": "MOVIE_LIBPRESS",
+      "library": "LIBPRESS.LIB",
+      "module": "LIBPRESS",
+      "archive_sha256": "c9fb79f31328c1d5760c1ce1ade8a48356e9287da7fe57d74192e9c7f9f06f1b",
+      "object_sha256": "a7a364514cb9e6f6c3c6eee0dec0848e39e6a08801098e852f572cd2f33cb19c",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_sha256": "6efbb6baaefadb8aec9553df10dc1f3189a79585c099f108ea3a5850cbd3161c",
+      "base_address": "0x80146950",
+      "text_placements": [
+        {
+          "object_start": "0x0",
+          "object_end": "0x34",
+          "target_file_offset": "0x13F0"
+        },
+        {
+          "object_start": "0x158",
+          "object_end": "0x200",
+          "target_file_offset": "0x1424"
+        },
+        {
+          "object_start": "0x29C",
+          "object_end": "0x690",
+          "target_file_offset": "0x14CC"
+        }
+      ],
+      "expected_relocations": 90,
+      "section_bindings": {
+        ".rdata": {
+          "object_section": 61441,
+          "target_file_offset": "0x30",
+          "size": 80,
+          "verification": "exact",
+          "target_sha256": "1194cdb11156c41e44a8a2ec88dae43271f091faf251ee4f7a7914a71b4fd613"
+        },
+        ".data": {
+          "object_section": 61443,
+          "target_file_offset": "0x45E0",
+          "size": 336,
+          "verification": "binding_only"
+        }
+      },
+      "external_bindings": {
+        "ResetCallback": "0x800F7990",
+        "DMACallback": "0x800F79F0",
+        "printf": "0x800F6F10"
+      },
+      "evidence": "Retained original-object export spans, including private helpers and eight terminal text alignment bytes in the final export span. All 90 retained relocation operands resolve from the piecewise text, section and canonical external bindings. The original data section differs in two words and supplies address bindings only, with zero data credit."
+    }
+  ],
+  "functions": [
+    {
+      "name": "MOVIE_LIBPRESS_DecDCTReset",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x13f0",
+      "address": "0x80147d40",
+      "size": 52,
+      "target_sha256": "e8a8c153cd7d8b519db60b6be7a32a86dd41a8f2be7a04d15dc91a556214beeb",
+      "module_id": "MOVIE_LIBPRESS",
+      "library": "LIBPRESS.LIB",
+      "module": "LIBPRESS",
+      "symbol": "DecDCTReset",
+      "object_text_offset": "0x0"
+    },
+    {
+      "name": "MOVIE_LIBPRESS_DecDCTBufSize",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x1424",
+      "address": "0x80147d74",
+      "size": 12,
+      "target_sha256": "6e858a1dcb7a2a22e0fb2bc4f8208f80ac219e47cce678ed91fbfb091f09a528",
+      "module_id": "MOVIE_LIBPRESS",
+      "library": "LIBPRESS.LIB",
+      "module": "LIBPRESS",
+      "symbol": "DecDCTBufSize",
+      "object_text_offset": "0x158"
+    },
+    {
+      "name": "MOVIE_LIBPRESS_DecDCTin",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x1430",
+      "address": "0x80147d80",
+      "size": 124,
+      "target_sha256": "fb4e784ae8ca88ff1a1fb4cdd864aef7cbc798b490bd7927836082f094921d7b",
+      "module_id": "MOVIE_LIBPRESS",
+      "library": "LIBPRESS.LIB",
+      "module": "LIBPRESS",
+      "symbol": "DecDCTin",
+      "object_text_offset": "0x164"
+    },
+    {
+      "name": "MOVIE_LIBPRESS_DecDCTout",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x14ac",
+      "address": "0x80147dfc",
+      "size": 32,
+      "target_sha256": "8f896fe422c601584dd018f0cc382d10655635933d4a4592d775954481a9b524",
+      "module_id": "MOVIE_LIBPRESS",
+      "library": "LIBPRESS.LIB",
+      "module": "LIBPRESS",
+      "symbol": "DecDCTout",
+      "object_text_offset": "0x1e0"
+    },
+    {
+      "name": "MOVIE_LIBPRESS_DecDCToutCallback_export_span",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x14cc",
+      "address": "0x80147e1c",
+      "size": 1012,
+      "target_sha256": "70d43b3d82be450a6b44927cfbfee94379eae457d245bbc61ddbc3ae5650beec",
+      "module_id": "MOVIE_LIBPRESS",
+      "library": "LIBPRESS.LIB",
+      "module": "LIBPRESS",
+      "symbol": "DecDCToutCallback",
+      "object_text_offset": "0x29c"
+    }
+  ]
+}
