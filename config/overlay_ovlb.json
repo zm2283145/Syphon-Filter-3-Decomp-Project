@@ -10155,6 +10155,53 @@
       "unowned_alignment_pad": {
         "bytes": 4
       }
+    },
+    {
+      "name": "iMenuDoController",
+      "scope": "menu_overlay",
+      "address": "0x8014ACFC",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 2668,
+      "target_sha256": "45f0a45ffa3877baca86ecb9838433803b2c3caee5aa5734d4019fcaa9658e47",
+      "target_file": "BIN/MENU.OVL",
+      "target_file_offset": "0x43AC",
+      "target_file_sha256": "59c51285dd19a05aa4c69b41f9f7bceb6c90128726be2dac40437fdb2b4c8f97",
+      "source_path": "src/recovered/menu_i_menu_do_controller.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "mCurItem": "0x8014F6C0",
+        "mControllerItems": "0x8014F894",
+        "mButtonMap": "0x8014FB68",
+        "mDefaultButtonMaps": "0x8014FB74",
+        "gJoyMap": "0x80116E3C",
+        "mButtonNames": "0x80116E84",
+        "mConfigNames": "0x801500C8",
+        "mEmpty": "0x80146C34",
+        "mChoice": "0x8014FB88",
+        "gPlayerFlags": "0x8012D6B4",
+        "gPlayerInfo": "0x8012D79C",
+        "D_8012DB4D": "0x8012DB4D",
+        "iMenuPopMenu": "0x80147F24",
+        "iMenuSetOnOffItem": "0x80148210",
+        "EGSDeviceControllerVibrate": "0x80022BCC",
+        "JoystickSetFlightControls": "0x80055654",
+        "SysPlaySong": "0x8008FA58",
+        "TextReplaceString": "0x800AAC9C",
+        "iGetControllerConfig": "0x8014AC54",
+        "iMenuSetController": "0x8014A9A0",
+        "iInitializeController": "0x8014D1FC",
+        "SysJoystickInit": "0x800508CC",
+        "TextSetStringIntensity": "0x800AAC44",
+        "TextStringRect": "0x800AA2B4",
+        "iSetStandardTargetRect": "0x80147A98"
+      },
+      "rdata_address": "0x80146CC8",
+      "rdata_sha256": "9afc123c6ae465378ded3951095c4ff7991223811435032631965f5bdd310929",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "source_provenance": "Authored from SF3 retail disassembly. MENU and MENU2 have complete normalized opcode-shape twins, also found at SF2 retail MENU +0x4058. The nested bit-array helpers and options-word fields reproduce observed accesses under the existing compiler profile. Complete function and switch-table bytes are verified against retail; no new compiler or assembler flags.",
+      "name_source": "SF2 prototype SYPHON.MAP iMenuDoController at 0x8014A544, after iMenuSetController (692 bytes), iGetControllerConfig (100) and iControllerChanged (68); SF3 MENU has the identical predecessor order and lengths."
     }
   ]
 }
