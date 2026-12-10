@@ -55560,6 +55560,38 @@
         "bytes": 4
       },
       "source_provenance": "Ported from SF2 src/recovered/sf2_sweep_round42.c at a8838ade3702c92cb0c780df59c63927d90d023e (SF2 retail 0x8005DEA4). Name from SF2 January SYPHON.MAP and matching shared instruction shape. SF3 changes only the interface primitive base +0xC5C to +0xC60 and hide-state field +0x60 to +0x64, as read from actual SF3 retail instructions. Plain gcc-2.7.2-psx, no flags, register hints or inline assembly. Complete 652-byte routine matches retail; preceding routine ends jr ra/nop at 0x8005F510, next begins at 0x8005F7A4. The entry is referenced by the retail function-pointer word at 0x8010D180, with no outside direct branches into the routine interior. Emitted .text656 with 4 declared unowned zero alignment bytes excluded from credit."
+    },
+    {
+      "name": "NPCPutFireOnNPCMove",
+      "source_path": "src/recovered/npc_put_fire_on_npc_move.c",
+      "address": "0x8007BD0C",
+      "size": 1020,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "gGobjArray": "0x80121C00",
+        "gMultiPlayerFlag": "0x80122374",
+        "sf_gPlayer2Info": "0x8012DD30",
+        "SysPostMessage": "0x8002B608",
+        "DamageGOBJ": "0x8008DC04",
+        "NPCPutFireOnNPCShow": "0x8007BA60",
+        "bone": "0x80121EB8",
+        "gTaserGobjID": "0x8012246C",
+        "ParticleFireSetTime": "0x80073284",
+        "ParticleIsNPCOnFire": "0x80073364",
+        "ParticleNPCFireFade": "0x800734DC",
+        "ParticleNPCFireMove": "0x800735EC",
+        "D_801223DC": "0x801223DC"
+      },
+      "target_sha256": "1f52a2acbded2b9a20ab4539f59766b43d25421c8fce9918db1c22097967a66c",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "source_project": "sf2",
+      "source_commit": "a8838ade3702c92cb0c780df59c63927d90d023e",
+      "sf2_retail_address": "0x80079780",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_sweep_round37.c as published at a8838ade3702c92cb0c780df59c63927d90d023e (SF2 retail 0x80079780). Name from SF2 SYPHON.MAP and existing SF3 calls. SF3 retail changes weapon-kind offset +0xCC to +0xE4, kind id 0x12 to 0x17 and the health sentinel checks to signed less-than-zero / nonnegative. Plain gcc-2.7.2-psx with no flags, register hints or inline instructions. Entire 1020-byte routine matches retail. Preceding owned NPCPutFireOnNPCHide ends at entry 0x8007BD0C and following owned NPCDeadContactTheLiving starts at 0x8007C108. Five external direct calls or jumps target the entry, with no outside direct branches into its interior. Emitted .text1024 has four declared unowned zero alignment bytes excluded from credit."
     }
   ]
 }
