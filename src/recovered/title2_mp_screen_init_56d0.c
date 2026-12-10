@@ -15,7 +15,7 @@ extern int32_t D_8015C79C;
 extern uint32_t D_8015C788;
 extern uint32_t mMpArenasUnlocked;
 extern int gCheatInfo;
-extern void Title2Function_09818(int32_t value);
+extern void iMpSpriteLoader(uint32_t index);
 
 void Title2Function_056D0(void)
 {
@@ -52,7 +52,7 @@ void Title2Function_056D0(void)
     EGSFileReadHogDirectory((SfFileSlot *)*(SfAddress *)(mData + 0x18CEC),
                             (SfHogSectorHeaderView *)(mData + 0x184EC));
     OpenHogForStreaming(D_80151180, (SfHogSectorHeaderView *)(mData + 0x184EC));
-    Title2Function_09818(-1);
+    iMpSpriteLoader(-1);
     data = mData;
     fallback = D_80150AD8;
     unlocked = D_8015C788;

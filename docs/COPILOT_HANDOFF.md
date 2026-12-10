@@ -1,5 +1,64 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 pickup
+
+Codex resumed from published Copilot round 23 (`310ed32`) and recovered the
+unfinished round 24 from the Copilot worktree. Work continues in
+`D:\Claude\SF3\agents\codex-resume-20261210` on `codex/sf3-resume-20261210`.
+The four round 24 routines were rebuilt against the local retail overlays.
+The interrupted build failed because the two sprite-loader rows listed their own
+defined functions as external linker symbols. Those two redundant assignments
+have been removed. The existing multiplayer initializer retains its external
+binding to `iMpSpriteLoader` and remains byte-exact after the rename.
+
+The peer review checked SF1 main `b21f83ff1dd9648ffd829e218dc65e6126a3eb7d`
+and SF2 main `930bed25a48efd802c0dd5407433d78d5fe00071` from December 10.
+SF2's newly recovered `iCameraSeekToTarget` already has an SF3 implementation.
+The review selected SF2's `iCollisionGobjGrabEdgeInitCallback`, whose SF3
+callback binding is `0x80093330`. `iInterfaceUpdatePointers` is another lead
+that requires review of the SF2 source's register constraint before reuse.
+
+The callback port now matches all 1,080 retail bytes at `0x80093330` using
+the existing `gcc-2.7.2-psx` profile and SF3 edge-intersection helpers.
+The source records SF2 commit and retail address provenance. Its emitted
+`.text` is 1,088 bytes. The declared eight-byte alignment tail receives zero
+credit. The worker's full PsyQ 4.4 audit passed with zero errors across 2,559
+scanned rows, and its alignment audit passed.
+
+The second SF1 review included round 66 at
+`7e31c432c7e83f32806136ab39ed3c9423e2138d`. None of the 22 new MAIN rows
+from rounds 63 through 66 yielded a new complete normalized instruction twin.
+Several already have SF3 implementations. SF1's 104-byte kill helper
+`sub_8006A330` corresponds by call role to the already credited 120-byte SF3
+`DamageGOBJDestroy`, which includes null-attacker handling.
+`NPCPickHostageTarget`, `GameSysJoystickInit`, and
+`UseMsgUpdate4FlashlightChange` remain leads requiring SF3-specific work.
+This comparison adds zero matching credit.
+
+SF2 advanced during the review to round 42 at
+`a8838ade3702c92cb0c780df59c63927d90d023e`. Its new `iAnimateScopeNoZoom`
+ports to SF3 `0x8005F518`, matching all 652 bytes after two retail-evidenced
+interface offsets change from `0xC5C` to `0xC60` and `0x60` to `0x64`.
+The ordinary compiler profile reproduces the routine with no extra flags.
+The four-byte emitted alignment tail receives zero credit. Its retail
+fingerprint, entry reference, boundaries, allocation and PsyQ audit passed.
+
+The newer SF2 source also resolves the previously held
+`NPCPutFireOnNPCMove` at SF3 `0x8007BD0C`, matching all 1,020 bytes.
+The port follows the retail weapon offset, weapon ID and signed health
+checks. Its four emitted alignment bytes receive zero credit.
+
+Together, the four recovered Copilot overlay routines and three new SF2 MAIN
+ports add 7,432 code bytes across seven placements. The verified US report
+total is 776,828 / 1,150,196 code bytes (67.54%) across 2,834 placements.
+The complete local MAIN build verifies 1,958 functions and 528,000 bytes.
+The full build finished before the two final source integrations were loaded,
+so the two missing sources were then compiled with the same verification
+routine. The combined compiler results were checked against every manifest
+row and every compiled function before report generation resumed.
+The US report generation, ByteMatch CI gate and rebuilt report verification
+passed. The unit suite ran 57 tests with three skips and passed.
+
 **December 4, 2026.** Matching has resumed from the historical stop. This is the pickup for the USA retail PlayStation executable `SCUS_946.40` and its retail overlays.
 
 **Resume update:** Matching has resumed. The four sound-global aliases
@@ -1145,6 +1204,35 @@ generated. This round regenerates the report and provenance from the final confi
   with `Title2Function_0B6DC`.
 
 US totals after this round: 769,396 / 1,150,196 code bytes (66.89%), 2,827 placements.
+
+## Copilot round 24
+
+4 new exact MENU/TITLE2 C placements, 4,680 bytes, checked against the retail overlay bytes. Forcing screen: no
+`volatile`, no empty `__asm__` barriers, no register hints, no flags.
+
+| SF3 site | Name | Bytes | Source |
+|---|---|---:|---|
+| MENU `+0x4E18` (`0x8014B768`) | `MenuFunction_04E18` | 916 | fresh C (cheat/extras list builder) |
+| TITLE2 `+0x9818` (`0x8015A168`) | `iMpSpriteLoader` | 1448 | fresh C, SF2 MAP name |
+| TITLE2 `+0x9DC0` (`0x8015A710`) | `iTallySpriteLoader` | 1376 | fresh C, SF2 MAP name |
+| TITLE2 `+0x1064` (`0x801519B4`) | `Title2Function_01064` | 940 | fresh C (title mode 13 window animator) |
+
+- `Title2Function_09818` is renamed to its SF2 MAP name `iMpSpriteLoader`, including the call in
+  `Title2Function_056D0`.
+- The two sprite loaders inline SF2's bit-array test/set helpers. Writing them as GNU nested `auto inline` functions
+  inside the body reproduces the retail inlining (the SF1 technique).
+- `Title2Function_01064` starts at `+0x1064`, not at the stack adjust at `+0x106C`: the `gInterface` load is
+  scheduled ahead of the prologue. SF2 TITLE has the same routine at `+0xE64`, with no MAP name.
+- Keys to the exact `Title2Function_01064` build:
+  - Advance the frame and line pointers by `0x210` between the two style calls. A pointer that is set only once is
+    folded into a constant and loaded late; a reassigned one is set first, as in retail.
+  - Use an `int16_t` x. That blocks strength reduction of `y << 16` in the line loops.
+  - Reuse `line` for the style, grid and highlight pointers. Use a separate iterator for the highlight loops.
+  - Compute `step*10/12` first in the tail. That gives retail's `sll`/`sra` order.
+- Parked: `iPreinitializeMap` (MENU `+0x587C`) at 235 differing instructions. Blocker: the counterless poly loop
+  and the register allocation of the angle maths.
+
+US totals after this round: 774,076 / 1,150,196 code bytes (67.30%), 2,831 placements.
 
 ## Edge-caller pointer width
 
