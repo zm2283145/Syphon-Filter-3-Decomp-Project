@@ -55537,6 +55537,29 @@
         "bytes": 8
       },
       "source_provenance": "Ported from SF2 src/recovered/sf2_sweep_round39.c at commit 930bed25a48efd802c0dd5407433d78d5fe00071. Name follows the SF2 SYPHON.MAP and the existing SF3 CollisionGobjSetModeEdgeGrab callback linkage. The existing SF3 edge_intersect_xz_line2line.c inline definitions replace the SF2 header definitions. No body adaptation, compiler flags, register hints or inline assembly. Complete 1080-byte function matches actual SF3 retail, ending with jr ra/nop immediately before owned CollisionGobjSetModeEdgeGrab at 0x80093768. Emitted .text is 1088 bytes with 8 declared unowned zero alignment bytes, excluded from credit."
+    },
+    {
+      "name": "iAnimateScopeNoZoom",
+      "source_path": "src/recovered/interface_animate_scope_no_zoom.c",
+      "source_project": "sf2",
+      "source_commit": "a8838ade3702c92cb0c780df59c63927d90d023e",
+      "sf2_retail_address": "0x8005DEA4",
+      "address": "0x8005F518",
+      "size": 652,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iModifyAnimateFactor": "0x8005ED6C",
+        "EGSDisplayAddPoly": "0x80012960",
+        "EGSDisplayBuildLineG": "0x80012D54",
+        "iDeleteDoodads": "0x80058DEC",
+        "iInterpColor": "0x80058C10"
+      },
+      "target_sha256": "63b60280adb62b54dde6554b9e8b24e2f056a71fa3682fb7ede188241bb82643",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "source_provenance": "Ported from SF2 src/recovered/sf2_sweep_round42.c at a8838ade3702c92cb0c780df59c63927d90d023e (SF2 retail 0x8005DEA4). Name from SF2 January SYPHON.MAP and matching shared instruction shape. SF3 changes only the interface primitive base +0xC5C to +0xC60 and hide-state field +0x60 to +0x64, as read from actual SF3 retail instructions. Plain gcc-2.7.2-psx, no flags, register hints or inline assembly. Complete 652-byte routine matches retail; preceding routine ends jr ra/nop at 0x8005F510, next begins at 0x8005F7A4. The entry is referenced by the retail function-pointer word at 0x8010D180, with no outside direct branches into the routine interior. Emitted .text656 with 4 declared unowned zero alignment bytes excluded from credit."
     }
   ]
 }
