@@ -20,6 +20,8 @@ from psyq_lib import parse_lib
 
 MANIFEST = ROOT / "config/overlay_sdk_functions.json"
 BASES = {"BIN/MOVIE.OVL": 0x80146950}
+SECTION_STATES = {".rdata": "exact", ".data": "binding_only", ".sdata": "binding_only",
+                  ".sbss": "binding_only", ".bss": "binding_only"}
 
 
 def sha(data):
@@ -93,23 +95,25 @@ def validate_manifest(manifest):
         if (type(module["expected_relocations"]) is not int
                 or module["expected_relocations"] <= 0):
             raise ValueError("Invalid retained relocation count")
-        if set(module["section_bindings"]) != {".rdata", ".data"}:
-            raise ValueError("SDK module requires explicit rdata and data bindings")
         section_ids, section_intervals = set(), []
         for name, binding in module["section_bindings"].items():
+            if name not in SECTION_STATES:
+                raise ValueError("Unsupported SDK section binding")
             section_id = binding["object_section"]
             if type(section_id) is not int or section_id in section_ids:
                 raise ValueError("Duplicate or invalid bound section id")
             section_ids.add(section_id)
             offset = number(binding["target_file_offset"])
-            size = positive(binding["size"])
+            size = binding["size"]
+            if type(size) is not int or size < 0 or size % 4:
+                raise ValueError("SDK bound sections require nonnegative word extents")
             if offset % 4 or offset + size > target["size"]:
                 raise ValueError("SDK section binding exceeds overlay file")
-            section_intervals.append((offset, offset + size))
+            if size:
+                section_intervals.append((offset, offset + size))
             if any(offset < end and start < offset + size for start, end in target_intervals):
                 raise ValueError("SDK data binding overlaps retained text")
-            expected = "exact" if name == ".rdata" else "binding_only"
-            if binding["verification"] != expected:
+            if binding["verification"] != SECTION_STATES[name]:
                 raise ValueError("SDK data binding grants unsupported data credit")
             if name == ".rdata":
                 fingerprint(binding["target_sha256"])
@@ -129,7 +133,12 @@ def validate_manifest(manifest):
         module = modules[row["module_id"]]
         if any(row[key] != module[key] for key in ("library", "module", "target_file")):
             raise ValueError("SDK unit differs from its module")
-        if not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", row["symbol"]):
+        span_kind = row.get("span_kind", "export")
+        if span_kind not in ("export", "object_text_span"):
+            raise ValueError("Unsupported SDK span kind")
+        valid_symbol = (row["symbol"] == ".text" if span_kind == "object_text_span"
+                        else re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", row["symbol"]))
+        if not valid_symbol:
             raise ValueError("Invalid SDK symbol")
         size = positive(row["size"])
         start, offset = number(row["object_text_offset"]), number(row["target_file_offset"])
@@ -241,9 +250,15 @@ def verify_object(module, obj, image):
             checked += 1
     if checked != module["expected_relocations"]:
         raise ValueError("Retained SDK relocation count differs")
-    for name, binding in module["section_bindings"].items():
+    bindings = module["section_bindings"]
+    for section in obj.sections.values():
+        if (section.name != ".text" and len(section.data) + getattr(section, "bss", 0)
+                and section.name not in bindings):
+            raise ValueError("Original SDK section lacks an explicit binding")
+    for name, binding in bindings.items():
         section = obj.sections[binding["object_section"]]
-        if section.name != name or len(section.data) != binding["size"]:
+        size = len(section.data) + getattr(section, "bss", 0)
+        if section.name != name or size != binding["size"]:
             raise ValueError("SDK bound section differs from original object")
         if binding["verification"] == "exact":
             offset = number(binding["target_file_offset"])
@@ -282,23 +297,37 @@ def link_all(extracted_root):
         for row in manifest["functions"]:
             if row["module_id"] != module["id"]:
                 continue
-            exports = [(name, section, offset) for name, section, offset in obj.xdefs.values()
-                       if name == row["symbol"]]
-            if len(exports) != 1:
-                raise ValueError("SDK export was not found uniquely")
-            name, section_id, offset = exports[0]
-            section = obj.sections[section_id]
-            starts = [value for _, sec, value in obj.xdefs.values()
-                      if sec == section_id and value is not None and value > offset]
-            end = min(starts, default=len(section.data))
-            if (section.name != ".text" or offset != number(row["object_text_offset"])
-                    or end - offset != row["size"]):
-                raise ValueError("SDK export span differs from original object")
+            offset = verify_source_span(row, obj)
             data = linked_text[offset:offset + row["size"]]
             if sha(data) != row["target_sha256"]:
                 raise ValueError(f"SDK retail span differs: {row['name']}")
             result[row["name"]] = data
     return result
+
+
+def verify_source_span(row, obj):
+    offset = number(row["object_text_offset"])
+    if row.get("span_kind") == "object_text_span":
+        section_id, section = next((sid, sec) for sid, sec in obj.sections.items()
+                                   if sec.name == ".text")
+        starts = [value for _, sid, value in obj.xdefs.values()
+                  if sid == section_id and value is not None]
+        prefix_end = min(starts, default=len(section.data))
+        if row["symbol"] != ".text" or offset != 0 or row["size"] not in (prefix_end, len(section.data)):
+            raise ValueError("SDK text span is not a complete section or private prefix")
+        return offset
+    exports = [(name, section, value) for name, section, value in obj.xdefs.values()
+               if name == row["symbol"]]
+    if len(exports) != 1:
+        raise ValueError("SDK export was not found uniquely")
+    name, section_id, start = exports[0]
+    section = obj.sections[section_id]
+    starts = [value for _, sid, value in obj.xdefs.values()
+              if sid == section_id and value is not None and value > start]
+    end = min(starts, default=len(section.data))
+    if section.name != ".text" or start != offset or end - start != row["size"]:
+        raise ValueError("SDK export span differs from original object")
+    return offset
 
 
 def main():

@@ -18,7 +18,7 @@ class OverlaySdkManifestTests(unittest.TestCase):
         self.manifest = sdk.load_manifest()
 
     def test_published_spans_cover_all_retained_bytes(self):
-        self.assertEqual(sum(row["size"] for row in self.manifest["functions"]), 1232)
+        self.assertEqual(sum(row["size"] for row in self.manifest["functions"]), 1968)
         self.assertEqual(self.manifest["modules"][0]["expected_relocations"], 90)
 
     def test_rejects_malformed_placements(self):
@@ -58,6 +58,24 @@ class OverlaySdkManifestTests(unittest.TestCase):
     def test_data_binding_does_not_grant_data_credit(self):
         manifest = copy.deepcopy(self.manifest)
         manifest["modules"][0]["section_bindings"][".data"]["verification"] = "exact"
+        with self.assertRaises(ValueError):
+            sdk.validate_manifest(manifest)
+
+    def test_empty_sections_can_be_absent_or_explicitly_zero(self):
+        manifest = copy.deepcopy(self.manifest)
+        module = next(row for row in manifest["modules"] if row["id"] == "MOVIE_LIBCARD_PATCH")
+        self.assertEqual(set(module["section_bindings"]), {".bss"})
+        sdk.validate_manifest(manifest)
+        module["section_bindings"][".rdata"] = {
+            "object_section": 61441, "target_file_offset": "0x0", "size": 0,
+            "verification": "exact", "target_sha256": hashlib.sha256(b"").hexdigest(),
+        }
+        sdk.validate_manifest(manifest)
+
+    def test_bss_cannot_grant_data_credit(self):
+        manifest = copy.deepcopy(self.manifest)
+        module = next(row for row in manifest["modules"] if row["id"] == "MOVIE_LIBCARD_PATCH")
+        module["section_bindings"][".bss"]["verification"] = "exact"
         with self.assertRaises(ValueError):
             sdk.validate_manifest(manifest)
 
@@ -141,6 +159,34 @@ class OverlaySdkOperandTests(unittest.TestCase):
         self.module["expected_relocations"] = 2
         with self.assertRaisesRegex(ValueError, "relocation count differs"):
             sdk.verify_object(self.module, self.obj, self.image)
+
+    def test_nonempty_bss_requires_binding_and_checks_original_extent(self):
+        self.obj.sections[4] = SimpleNamespace(name=".bss", data=b"", bss=16, patches=[])
+        with self.assertRaisesRegex(ValueError, "explicit binding"):
+            sdk.verify_object(self.module, self.obj, self.image)
+        self.module["section_bindings"][".bss"] = {
+            "object_section": 4, "target_file_offset": "0x10", "size": 16,
+            "verification": "binding_only",
+        }
+        self.image.extend(b"arbitrary bytes!")
+        sdk.verify_object(self.module, self.obj, self.image)
+        self.assertEqual(sdk.section_address(self.module, self.obj, 4, 12), 0x8014696C)
+        self.module["section_bindings"][".bss"]["size"] = 12
+        with self.assertRaisesRegex(ValueError, "bound section differs"):
+            sdk.verify_object(self.module, self.obj, self.image)
+
+    def test_zero_original_sections_require_no_binding(self):
+        self.obj.sections[4] = SimpleNamespace(name=".bss", data=b"", bss=0, patches=[])
+        sdk.verify_object(self.module, self.obj, self.image)
+
+    def test_private_prefix_is_complete_and_named_by_section(self):
+        self.obj.xdefs[1] = ("ExportAfterPrefix", 1, 8)
+        row = {"symbol": ".text", "span_kind": "object_text_span",
+               "object_text_offset": "0x0", "size": 8}
+        self.assertEqual(sdk.verify_source_span(row, self.obj), 0)
+        row["size"] = 4
+        with self.assertRaisesRegex(ValueError, "complete section or private prefix"):
+            sdk.verify_source_span(row, self.obj)
 
     def test_hi16_carry_and_lo16_operands(self):
         self.module["base_address"] = "0x80148000"
