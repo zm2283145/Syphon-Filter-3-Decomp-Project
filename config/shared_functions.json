@@ -55741,6 +55741,42 @@
       "source_project": "sf3_reconstruction",
       "name_source": "SF2 disc8_1 SYPHON.MAP iSaveCreateContinue at 0x800AB904, corroborated by the callback registered by the owned SaveCreateContinue wrapper and the complementary SaveRestoreContinue role.",
       "source_provenance": "Fresh ordinary C reconstruction from the complete SF3 retail callback. Existing SaveRestoreContinue provides the inverse field views. Committed SF1 SaveObjectivesNTimersReinit and SaveInternalTimer at 9f24eecf464001d276925478c081dde6042f8f4e supply semantic context, with SF3 objective/countdown/tick layout established independently from retail. The whole 1388-byte body matches. Emitted .text is 1392 bytes including four declared unowned zero alignment bytes; the owned successor at 0x800B0550 retains those bytes and no padding receives credit. Field names describe observed accesses and do not establish complete original record allocations."
+    },
+    {
+      "name": "ObjectSetLightState",
+      "source_path": "src/recovered/object_set_light_state.c",
+      "address": "0x80048684",
+      "size": 852,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gTerrSectorCount,gTerrSector,gMultiPlayerFlag,gGobjArray"
+      ],
+      "linker_symbols": {
+        "gameObjectsInfo": "0x80121BFC",
+        "gTerrSectorCount": "0x801223B0",
+        "gTerrSector": "0x801223D0",
+        "gMultiPlayerFlag": "0x80122374",
+        "gPlayerInfo": "0x8012D79C",
+        "gGobjArray": "0x80121C00",
+        "EGSAnimHideDetailDef": "0x800183B8",
+        "EGSAnimShowDetailDef": "0x80018384",
+        "TerrainSectorIsCached": "0x800A4764",
+        "EGSDisplayFindSectorWithLight": "0x80012F80",
+        "EGSDisplaySectorLight": "0x80010444",
+        "EGSDisplayKillAnimatedLight": "0x8001035C",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "a8db2d9d24d73f98a4b35d105b4744b6fb2b0e2ae62fce5808faf68ac2c24d84",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "source_project": "sf1",
+      "source_commit": "b1815287fcb8aeef9b51da62c2b6f74c030e9364",
+      "sf1_retail_address": "0x8002BA08",
+      "name_source": "SF2 disc8_1 SYPHON.MAP ObjectSetLightState at 0x800472A4, corroborated by the owned ObjectBlinkingLightUpdateForShow caller and neighboring ObjectSetSectorLighting. Cross-game canonical name, not an original SF3 name attestation.",
+      "source_provenance": "Adapted the committed SF1 ordinary C ObjectSetLightState from src/recovered/counterpart_matches.c at b1815287fcb8aeef9b51da62c2b6f74c030e9364 (SF1 692 bytes), without its matching symbol aliases. SF3 uses flag mask 0x12, all cached 64-byte terrain sectors, direct byte subtypes 52..54 in 76-byte info records, and a single-player render-list animation refresh with kind/subtype exclusions. These changes and every field follow actual SF3 retail and the owned ObjectSetSectorLighting context. Halfword subtype views follow the SF1 source convention and are explicitly promoted for integer comparisons; original SF3 local declarations and complete object allocations are unknown. All 852 function bytes match. The only allocated output is 864-byte .text including 12 declared unowned zero alignment bytes; the owned successor at 0x800489D8 retains ownership and no padding receives credit."
     }
   ]
 }
