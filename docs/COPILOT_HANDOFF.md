@@ -1,5 +1,14 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 81
+
+The OBJ_LIT flare helper matches `[+0xA94, +0xAFC)`, adding 104
+overlay bytes for **804,968 / 1,150,196 (69.99%)** across 2,954
+matched placements. The verified dispatcher call at `+0x234` reaches
+the helper, which selects the flare size from the object flag and light
+kind. Eight compiler fill bytes are excluded. No new data, regional,
+or SDK credit.
+
 ## December 10 matching round 80
 
 The OBJ_GLSS damage model selector matches `[+0x7AC, +0x844)`, adding

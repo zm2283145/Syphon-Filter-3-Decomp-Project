@@ -1395,6 +1395,20 @@
           "incoming_sha256": "f87d7df1739d93177384f6bb47063dfb2d13587e65e4a6c156653d2805384851",
           "unowned_alignment_pad": {"bytes": 8},
           "source_provenance": "Independently reconstructed from verified US OBJ_LIT.BNR. Rejects modes 53, 59, and 60. Also called at +0x334 and +0x420."
+        },
+        {
+          "name": "SF3ObjLitUpdateFlare",
+          "file_offset": 2708,
+          "size": 104,
+          "source_path": "src/recovered/obj_lit_flare.c",
+          "target_sha256": "9791b9f6514dea19b88e9e9c118afae6ca3978848977e11f6be4a583603ecbcf",
+          "assembler_flags": ["--pic-local-jumps"],
+          "linker_symbols": {"MultiPlayerLensFlare": "0x80042A90"},
+          "call_sites": {"MultiPlayerLensFlare": [80]},
+          "relative_entry_chain": [[564, 2708]],
+          "incoming_sha256": "9141d569c1041153d8cb007e7c16b4aabc7d39687e18d4c149bd682652d2db40",
+          "unowned_alignment_pad": {"bytes": 8},
+          "source_provenance": "Independently reconstructed from verified US OBJ_LIT.BNR. Chooses the flare size from the object flag and light kind; also called at +0x2BC, +0x3E4, and +0x960."
         }
       ],
       "tail_nonzero": false,
