@@ -2033,6 +2033,34 @@
           "source_provenance": "Independently reconstructed from verified US OBJ_PARA.BNR. Writes the low seven mode bits while retaining bit seven, and reads an indexed MAIN .data word to set the leading byte. The table base and first word are bound; the table extent and contents are not claimed."
         },
         {
+          "name": "SF3ObjParaAdvanceOpening",
+          "file_offset": 724,
+          "size": 380,
+          "source_path": "src/recovered/obj_para_advance_opening.c",
+          "source_project": "sf2",
+          "target_sha256": "6f89e7443f78589b154cd460c28ac5c1c5a843b2356b6002ed3802e09bf6cdf6",
+          "assembler_flags": ["--pic-local-jumps"],
+          "unowned_alignment_pad": {"bytes": 4},
+          "linker_symbols": {
+            "sf3ObjParaMainWord8012243C": "0x8012243C", "gameObjectsInfo": "0x80121BFC",
+            "gameObjectsModelInfo": "0x801222EC", "gGobjArray": "0x80121C00",
+            "EGSAnimShowDetailDef": "0x80018384", "SysPostMessage": "0x8002B608"
+          },
+          "call_sites": {"EGSAnimShowDetailDef": [264], "SysPostMessage": [328]},
+          "local_call_sites": {"SF3ObjParaUpdateMode": [168], "SF3ObjParaStop": [344]},
+          "main_word_loads": {
+            "gameObjectsInfo": {"sites": [44, 48], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"},
+            "gGobjArray": {"sites": [148, 152], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"}
+          },
+          "main_bss_direct_accesses": {
+            "sf3ObjParaMainWord8012243C": [["load_word", 0, 4]],
+            "gameObjectsModelInfo": [["load_word", 76, 80]]
+          },
+          "relative_entry_chain": [[188, 724]],
+          "incoming_sha256": "ffc5f2777d275ad7da176177251a35cc1e726439e47201d11f797950b418e92f",
+          "source_provenance": "MIT-licensed SF2 OBJ_PARA_02D4 from src/recovered/bnr_obj_para.c (blob 83c877847c7e8606a870a9e3abe33cc0234c1ddd), independently matched to SF3 opening progression. Both same-module call destinations are matched."
+        },
+        {
           "name": "SF3ObjParaCheckVisibility",
           "file_offset": 1464,
           "size": 776,
@@ -2066,6 +2094,29 @@
           "incoming_sha256": "b69d01ea52716816be350274ddaf56f83774403d65c7994b20078fba3dd916d5",
           "unowned_alignment_pad": {"bytes": 8},
           "source_provenance": "MIT-licensed SF2 OBJ_PARA_05B8 from src/recovered/bnr_obj_para_visibility.c (blob 9e68e04d8fc9f99abc6af9c9e646ab557ffdf349), independently matched to the SF3 player visibility helper. The three GTE calls are to already-owned PsyQ exports."
+        },
+        {
+          "name": "SF3ObjParaStop",
+          "file_offset": 8108,
+          "size": 156,
+          "source_path": "src/recovered/obj_para_stop.c",
+          "source_project": "sf2",
+          "target_sha256": "06b9940d8e8f993d66c7447dc14a0d7eb4b87e26921c59c8d64fdaef4ee11acc",
+          "assembler_flags": ["--pic-local-jumps"],
+          "unowned_alignment_pad": {"bytes": 4},
+          "linker_symbols": {
+            "sf3ObjParaMainWord801223CC": "0x801223CC", "gCounterCallbackList": "0x80122394",
+            "EGSListFind": "0x800263A8", "EGSListRemove": "0x80026560", "EGSListAdd": "0x80026460",
+            "MovementRemoveGobj": "0x80069034", "SysPostMessage": "0x8002B608"
+          },
+          "call_sites": {
+            "EGSListFind": [36], "EGSListRemove": [52], "EGSListAdd": [68],
+            "MovementRemoveGobj": [76], "SysPostMessage": [124]
+          },
+          "main_bss_word_addresses": {"sf3ObjParaMainWord801223CC": [16, 20], "gCounterCallbackList": [60, 64]},
+          "relative_entry_chain": [[188, 724], [1068, 8108]],
+          "incoming_sha256": "5d9597f2f60ee56006658d74ebd308adae60f6930d25f0282c74a39af3924052",
+          "source_provenance": "MIT-licensed SF2 OBJ_PARA_1F8C from src/recovered/bnr_obj_para.c (blob 83c877847c7e8606a870a9e3abe33cc0234c1ddd), independently matched to SF3's list transition when stopping a parachute. The two list references are MAIN BSS addresses."
         },
         {
           "name": "SF3ObjParaDetach",
@@ -2131,6 +2182,21 @@
           "incoming_sha256": "4e0713435dbf6c5932bd8c96c7cb730a9ad756ec15d5d39047d49e36bd3e2855",
           "unowned_alignment_pad": {"bytes": 4},
           "source_provenance": "Independently reconstructed from verified US OBJ_PARA.BNR. Advances a sequential route or returns the signed successor stored in a linked route point."
+        },
+        {
+          "name": "SF3ObjParaCheckRouteCondition",
+          "file_offset": 9356,
+          "size": 184,
+          "source_path": "src/recovered/obj_para_route_condition.c",
+          "source_project": "sf2",
+          "target_sha256": "915f38495bb08294828c53e96b755ed0290d9bd71904349a66dcd8ff714711aa",
+          "assembler_flags": ["--pic-local-jumps"],
+          "unowned_alignment_pad": {"bytes": 8},
+          "linker_symbols": {"LevelGetPathInfo": "0x8002DF1C"},
+          "call_sites": {"LevelGetPathInfo": [40]},
+          "relative_entry_chain": [[120, 1104], [1308, 2240], [2396, 6560], [6680, 9356]],
+          "incoming_sha256": "baab1380791eb8c74b854d06c9ac3451b7d650602058b85569ac362e707b12e3",
+          "source_provenance": "MIT-licensed SF2 OBJ_PARA_246C from src/recovered/bnr_obj_para.c (blob 83c877847c7e8606a870a9e3abe33cc0234c1ddd), independently matched to the SF3 route condition. Additional native entry at +0x29C0."
         },
         {
           "name": "SF3ObjParaCopyLinkVector",

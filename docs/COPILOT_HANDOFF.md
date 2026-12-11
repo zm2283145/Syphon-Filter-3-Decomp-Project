@@ -1,5 +1,15 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 11 matching round 97
+
+The OBJ_PARA opening progression (380 bytes), stop/list transition (156),
+and route condition (184) add **720 exact US overlay bytes**, reaching
+**819,192 / 1,150,196 (71.22%)** across 2,991 matched placements. The SF2
+ports retain their MIT notices. Both opening progression calls within the
+module are verified against matched bodies. The remaining OBJ_PARA gaps
+and 16 bytes of compiler fill remain uncredited. No new data, regional,
+or SDK credit.
+
 ## December 11 matching round 96
 
 The OBJ_PARA player visibility helper adds **776 exact US overlay bytes**
