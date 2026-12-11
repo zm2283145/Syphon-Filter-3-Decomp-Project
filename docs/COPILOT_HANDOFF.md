@@ -1,5 +1,13 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 11 matching round 107
+
+`iGameCameraScrimUpdate` adds **1,912 unique US MAIN bytes**, reaching
+**831,688 / 1,150,196 (72.31%)** across 3,011 matched placements. The
+independently authored draft now matches the complete retail body;
+its two native callers and all direct outgoing calls were verified.
+The existing rotation, SDK, and data owners retain their credit.
+
 ## December 11 matching round 106
 
 The joystick camera-basis conversion (840 B) and `PlasmaRun` (848 B)

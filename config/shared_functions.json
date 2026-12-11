@@ -54481,6 +54481,34 @@
       "target_sha256": "817b53bd6c2db454e4d4426e8bde5fb7c427dbadc46d9cd273f64d89adea5241"
     },
     {
+      "name": "iGameCameraScrimUpdate",
+      "source_path": "src/recovered/i_game_camera_scrim_update.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80037F94",
+      "size": 1912,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": ["--expand-div"],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "D_80122354": "0x80122354",
+        "D_8012E2C4": "0x8012E2C4",
+        "D_8012D1C0": "0x8012D1C0",
+        "EGSMathFIXMul": "0x80010654",
+        "EGSFrameSetPosition": "0x800258D4",
+        "EGSFrameSetRotationMatrix": "0x80025198",
+        "EGSDisplayAddPoly": "0x80012960",
+        "EGSDisplayDeletePoly": "0x800129C8",
+        "memset": "0x800F6F00",
+        "rsin": "0x800F9344",
+        "RotMatrixYXZ": "0x800F9938",
+        "MulMatrix0": "0x800F9BC8",
+        "sf3_rotation_ease_update": "0x80037B98"
+      },
+      "unowned_alignment_pad": {"bytes": 8},
+      "target_sha256": "eac31cccef3556d82036d2e63150c3851472ab5e2932390ee5ecd4415fbfa50d",
+      "source_provenance": "Independently authored SF3 reconstruction resumed from preserved Copilot round 21 draft gcs/v36.c. Name from the SF2 prototype MAP; no SF2 C or original proprietary source used. Exact against SF3 USA MAIN."
+    },
+    {
       "name": "sf3_rotation_ease_update",
       "source_path": "src/recovered/sf3_rotation_ease_update.c",
       "source_project": "sf3_reconstruction",
