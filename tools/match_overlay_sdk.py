@@ -143,12 +143,14 @@ def validate_manifest(manifest):
         if any(row[key] != module[key] for key in ("library", "module", "target_file")):
             raise ValueError("SDK unit differs from its module")
         span_kind = row.get("span_kind", "export")
-        if span_kind not in ("export", "object_text_span"):
+        if span_kind not in ("export", "object_text_span", "referenced_private_function"):
             raise ValueError("Unsupported SDK span kind")
-        valid_symbol = (row["symbol"] == ".text" if span_kind == "object_text_span"
+        valid_symbol = (row["symbol"] == ".text" if span_kind != "export"
                         else re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", row["symbol"]))
         if not valid_symbol:
             raise ValueError("Invalid SDK symbol")
+        if span_kind == "referenced_private_function":
+            private_function_evidence(row)
         size = positive(row["size"])
         start, offset = number(row["object_text_offset"]), number(row["target_file_offset"])
         if (start | offset) & 3 or number(row["address"]) != number(module["base_address"]) + offset:
@@ -172,6 +174,26 @@ def validate_manifest(manifest):
                     cursor = end
             if cursor != high:
                 raise ValueError("SDK placement is not covered by export spans")
+    for row in manifest["functions"]:
+        if row.get("span_kind") != "referenced_private_function":
+            continue
+        evidence = private_function_evidence(row)
+        callers = [candidate for candidate in manifest["functions"]
+                   if candidate["module_id"] == row["module_id"]
+                   and candidate.get("span_kind", "export") == "export"
+                   and candidate["symbol"] == evidence["caller_symbol"]]
+        hi, lo, call = (number(evidence[key]) for key in (
+            "entry_hi_relocation", "entry_lo_relocation", "registration_relocation"))
+        start = number(row["object_text_offset"])
+        if (len(callers) != 1 or row["size"] < 24
+                or lo != hi + 4 or call != lo + 4
+                or number(evidence["previous_return"]) != start - 8
+                or number(evidence["own_return"]) != start + row["size"] - 8
+                or number(evidence["next_entry"]) != start + row["size"]
+                or not number(callers[0]["object_text_offset"]) <= hi < call + 8
+                <= number(callers[0]["object_text_offset"]) + callers[0]["size"]
+                or evidence["callback_api"] not in modules[row["module_id"]]["external_bindings"]):
+            raise ValueError("Private SDK callback lacks a complete retained registration context")
     overlay_export_addresses(manifest)
     return manifest
 
@@ -382,7 +404,7 @@ def link_all(extracted_root):
         for row in manifest["functions"]:
             if row["module_id"] != module["id"]:
                 continue
-            offset = verify_source_span(row, obj)
+            offset = verify_source_span(row, obj, module, image, manifest)
             data = linked_text[offset:offset + row["size"]]
             if sha(data) != row["target_sha256"]:
                 raise ValueError(f"SDK retail span differs: {row['name']}")
@@ -390,8 +412,233 @@ def link_all(extracted_root):
     return result
 
 
-def verify_source_span(row, obj):
+def private_function_evidence(row):
+    evidence = row.get("private_function_evidence", {})
+    names = {"caller_symbol", "callback_api", "next_entry_caller_symbol"}
+    offsets = {"entry_hi_relocation", "entry_lo_relocation", "registration_relocation",
+               "previous_return", "own_return", "next_entry", "next_entry_relocation"}
+    if (set(evidence) != names | offsets | {"callback_slot"}
+            or any(not isinstance(evidence[name], str) or not re.fullmatch(
+                r"[A-Za-z_][A-Za-z_0-9]*", evidence[name]) for name in names)
+            or evidence["callback_api"] != "VSyncCallbacks"
+            or type(evidence["callback_slot"]) is not int or evidence["callback_slot"] != 7):
+        raise ValueError("Invalid private SDK callback evidence")
+    for key in offsets:
+        if number(evidence[key]) % 4:
+            raise ValueError("Unaligned private SDK callback evidence")
+    return evidence
+
+
+def original_export(obj, name):
+    found = [(sid, off) for symbol, sid, off in obj.xdefs.values() if symbol == name]
+    if len(found) != 1:
+        raise ValueError("Private callback witness lacks an original named export")
+    sid, start = found[0]
+    if start is None or obj.sections[sid].name != ".text":
+        raise ValueError("Private callback witness is not original text")
+    end = min((off for _, section, off in obj.xdefs.values()
+               if section == sid and off is not None and off > start),
+              default=len(obj.sections[sid].data))
+    return sid, start, end
+
+
+def native_code_bounds(target_file):
+    scope = json.loads((ROOT / "config/overlay_code_scope.json").read_text())
+    row = next(row for row in scope["overlays"] if row["file"] == target_file)
+    return number(row["code_start"]), number(row["code_end"])
+
+
+def source_direct_target(obj, section, offset, word):
+    """Resolve original section-relative direct targets without borrowing ROM operands."""
+    patches = [(kind, expr) for off, kind, expr in section.patches if off == offset]
+    if not patches:
+        return (word & 0x03FFFFFF) << 2
+    if len(patches) != 1 or patches[0][0] != 0x4A:
+        raise ValueError("Ambiguous original SDK direct relocation")
+
+    def term(expr):
+        if not isinstance(expr, tuple) or len(expr) < 2:
+            raise ValueError("Malformed original SDK target expression")
+        if expr[0] == ("op", 0x2C) and len(expr) == 3:
+            left, right = term(expr[1]), term(expr[2])
+            return None if left is None or right is None else left + right
+        if len(expr) != 2 or type(expr[1]) is not int:
+            raise ValueError("Malformed original SDK target term")
+        if expr[0] == "const":
+            return expr[1]
+        if expr[0] == "secbase":
+            if expr[1] not in obj.sections:
+                raise ValueError("Unknown original SDK target section")
+            return 0 if obj.sections[expr[1]] is section else None
+        if expr[0] == "sym":
+            if expr[1] in obj.xrefs:
+                return None
+            if expr[1] in obj.xdefs:
+                _, sid, value = obj.xdefs[expr[1]]
+                return value if obj.sections[sid] is section else None
+        raise ValueError("Unsupported original SDK target expression")
+    return term(patches[0][1])
+
+
+def direct_control(word, offset, jump_target):
+    opcode = word >> 26
+    if opcode in (2, 3):
+        return ("jump" if opcode == 2 else "call"), jump_target(offset, word)
+    if opcode in (1, 4, 5, 6, 7, 20, 21, 22, 23) or (
+            opcode in (16, 17, 18, 19) and (word >> 21) & 31 == 8):
+        displacement = (word & 0xFFFF) - (0x10000 if word & 0x8000 else 0)
+        return "branch", offset + 4 + displacement * 4
+    return None, None
+
+
+def verify_private_cfg(data, start, end, jump_target):
+    """Accept complete ordinary leaf/calling CFGs, including every real delay slot."""
+    def word(offset):
+        return struct.unpack_from("<I", data, offset)[0]
+
+    def simple(value):
+        opcode, function = value >> 26, value & 63
+        return (opcode in (8, 9, 10, 11, 12, 13, 14, 15, 32, 33, 34, 35, 36, 37,
+                           38, 40, 41, 42, 43, 46)
+                or opcode == 0 and function in (0, 2, 3, 4, 6, 7, 16, 18, 24, 25,
+                                                26, 27, 32, 33, 34, 35, 36, 37, 38,
+                                                39, 42, 43))
+
+    controls, delays = {}, set()
+    for offset in range(start, end, 4):
+        value = word(offset)
+        kind, target = direct_control(value, offset, jump_target)
+        if kind == "branch" and value >> 26 not in (4, 5):
+            raise ValueError("Unsupported private SDK conditional control")
+        if value >> 26 == 0 and value & 63 in (8, 9):
+            if value == 0x03E00008 and offset == end - 8:
+                kind = "return"
+            elif value & 63 == 9 and (value >> 11) & 31 == 31 and not value & 0x7C0:
+                kind = "call"
+            else:
+                raise ValueError("Unsupported private SDK indirect control")
+        if kind:
+            if offset + 4 >= end or not simple(word(offset + 4)):
+                raise ValueError("Private SDK control has an invalid delay slot")
+            controls[offset] = kind, target
+            delays.add(offset + 4)
+        elif not simple(value):
+            raise ValueError("Unsupported private SDK instruction")
+    for offset, (kind, target) in controls.items():
+        if kind in ("branch", "jump") and (target is None or not start <= target < end
+                                            or target in delays):
+            raise ValueError("Private SDK routine escapes its complete extent")
+        if kind == "call" and target is not None and start <= target < end:
+            raise ValueError("Private SDK routine contains an interior direct call")
+    pending, reached = [start], set()
+    while pending:
+        offset = pending.pop()
+        if offset in reached:
+            continue
+        if not start <= offset < end or offset in delays:
+            raise ValueError("Private SDK CFG leaves its complete extent")
+        reached.add(offset)
+        if offset not in controls:
+            pending.append(offset + 4)
+            continue
+        kind, target = controls[offset]
+        reached.add(offset + 4)
+        if kind == "return":
+            continue
+        same_registers = ((word(offset) >> 21) & 31) == ((word(offset) >> 16) & 31)
+        always = kind == "branch" and same_registers and word(offset) >> 26 == 4
+        never = kind == "branch" and same_registers and word(offset) >> 26 == 5
+        if kind in ("branch", "jump") and not never:
+            pending.append(target)
+        if kind != "jump" and not always:
+            pending.append(offset + 8)
+    if len(reached) * 4 != end - start:
+        raise ValueError("Private SDK span contains unreachable instructions or padding")
+
+
+def verify_referenced_private_function(row, obj, module, image, manifest):
+    evidence = private_function_evidence(row)
+    start, end = number(row["object_text_offset"]), number(row["object_text_offset"]) + row["size"]
+    sid, caller_start, caller_end = original_export(obj, evidence["caller_symbol"])
+    text = obj.sections[sid]
+    callers = [r for r in manifest["functions"] if r["module_id"] == module["id"]
+               and r.get("span_kind", "export") == "export" and r["symbol"] == evidence["caller_symbol"]]
+    if len(callers) != 1 or verify_source_span(callers[0], obj) != caller_start:
+        raise ValueError("Private callback lacks a retained complete original caller")
+    if (start < 8 or end + 4 > len(text.data) or row["symbol"] != ".text"
+            or any(section == sid and offset is not None and start <= offset < end
+                   for _, section, offset in obj.xdefs.values())
+            or number(evidence["previous_return"]) != start - 8
+            or number(evidence["own_return"]) != end - 8
+            or number(evidence["next_entry"]) != end):
+        raise ValueError("Private SDK extent or boundary evidence differs")
+
+    def word(offset):
+        return struct.unpack_from("<I", text.data, offset)[0]
+
+    def patch_at(offset, kind, expression):
+        if [(k, expr) for off, k, expr in text.patches if off == offset] != [(kind, expression)]:
+            raise ValueError("Original private SDK relocation witness differs")
+
+    hi, lo, call = (number(evidence[key]) for key in (
+        "entry_hi_relocation", "entry_lo_relocation", "registration_relocation"))
+    entry_expression = (("op", 0x2C), ("const", start), ("secbase", sid))
+    if (not caller_start <= hi < call + 8 <= caller_end or lo != hi + 4 or call != lo + 4
+            or word(hi) & 0xFFFF0000 != 0x3C050000
+            or word(lo) & 0xFFFF0000 != 0x24A50000 or word(call) >> 26 != 3
+            or word(call + 4) != 0x24040007
+            or any(off == call + 4 for off, _, _ in text.patches)):
+        raise ValueError("Private SDK callback registration context differs")
+    patch_at(hi, 0x52, entry_expression)
+    patch_at(lo, 0x54, entry_expression)
+    api = [key for key, name in obj.xrefs.items() if name == evidence["callback_api"]]
+    if len(api) != 1 or evidence["callback_api"] not in module["external_bindings"]:
+        raise ValueError("Private SDK callback API lacks a canonical binding")
+    patch_at(call, 0x4A, ("sym", api[0]))
+    next_sid, next_caller_start, next_caller_end = original_export(obj, evidence["next_entry_caller_symbol"])
+    witness = number(evidence["next_entry_relocation"])
+    if next_sid != sid or not next_caller_start <= witness < next_caller_end or word(witness) >> 26 != 3:
+        raise ValueError("Private SDK next entry lacks an original call witness")
+    patch_at(witness, 0x4A, (("op", 0x2C), ("const", end), ("secbase", sid)))
+    frame = -(word(start) & 0xFFFF) + 0x10000
+    if (word(start) & 0xFFFF0000 != 0x27BD0000 or not 16 <= frame <= 0x7FFF or frame % 8
+            or word(start + 4) != 0xAFBF0000 | (frame - 8)
+            or word(end - 16) != 0x8FBF0000 | (frame - 8)
+            or word(end - 12) != 0x27BD0000 | frame
+            or word(start - 8) != 0x03E00008
+            or word(end - 8) != 0x03E00008 or word(end - 4) != 0):
+        raise ValueError("Private SDK routine lacks complete native-style boundaries")
+    offset = number(row["target_file_offset"])
+    low, high = native_code_bounds(module["target_file"])
+    if not low + 8 <= offset < offset + row["size"] + 4 <= high:
+        raise ValueError("Private SDK boundary lies outside native code")
+    if (any(start - 8 <= off < start for off, _, _ in text.patches)
+            or image[offset - 8:offset] != bytes(text.data[start - 8:start])
+            or image[offset + row["size"]:offset + row["size"] + 4] != bytes(text.data[end:end + 4])):
+        raise ValueError("Private SDK neighboring native boundaries differ")
+    source_target = lambda pc, value: source_direct_target(obj, text, pc, value)
+    base = number(module["base_address"])
+    native_target = lambda pc, value: (((base + pc + 4) & 0xF0000000) | ((value & 0x03FFFFFF) << 2)) - base
+    verify_private_cfg(text.data, start, end, source_target)
+    verify_private_cfg(image, offset, offset + row["size"], native_target)
+    for data, scan_start, scan_end, left, right, target in (
+            (text.data, 0, len(text.data), start, end, source_target),
+            (image, low, high, offset, offset + row["size"], native_target)):
+        for pc in range(scan_start, scan_end, 4):
+            if left <= pc < right:
+                continue
+            kind, address = direct_control(struct.unpack_from("<I", data, pc)[0], pc, target)
+            if address is not None and left <= address < right and (kind != "call" or address != left):
+                raise ValueError("Outside SDK control enters a private routine interior")
+    return start
+
+
+def verify_source_span(row, obj, module=None, image=None, manifest=None):
     offset = number(row["object_text_offset"])
+    if row.get("span_kind") == "referenced_private_function":
+        if module is None or image is None or manifest is None:
+            raise ValueError("Private SDK proof requires original-object and native context")
+        return verify_referenced_private_function(row, obj, module, image, manifest)
     if row.get("span_kind") == "object_text_span":
         section_id, section = next((sid, sec) for sid, sec in obj.sections.items()
                                    if sec.name == ".text")
