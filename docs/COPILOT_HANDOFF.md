@@ -1,5 +1,21 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 40
+
+The US report adds one 148-byte MAIN function, reaching
+**798,684 / 1,150,196 code bytes (69.44%)** across 2,904 matched placements.
+`iInterfaceAddMessageWindow` matches `[0x800637DC, 0x80063870)` under PSX.
+Native `InterfaceMessage` calls the complete entry at `0x800638AC`. The
+helper centers a 210-by-60 window, adjusts its height offset when its left
+edge would fall outside the interface, binds the existing background packet
+and records the window handle. The 12 compiler pad bytes and the existing
+caller, callees, data and SDK ledgers receive no new credit.
+
+The ARENA1 hint cleanup, ARENA1 spawn selector and MAIN `PushScriptState`
+drafts remain uncredited. The latest SF1 weapon-strip step has no qualifying
+SF3 twin: the native next/previous pair is already owned by `WeaponSelect`
+and lacks the SF1 strip geometry.
+
 ## December 10 matching round 39
 
 The US report adds one 380-byte MAIN function, reaching

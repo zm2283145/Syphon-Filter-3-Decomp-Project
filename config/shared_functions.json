@@ -34092,6 +34092,23 @@
       "unowned_alignment_pad": {"bytes": 12}
     },
     {
+      "name": "iInterfaceAddMessageWindow",
+      "source_path": "src/recovered/interface_add_message_window.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800637DC",
+      "size": 148,
+      "target_sha256": "660f5f7f315b718930f6c31a197601a7b8efbbd1f1ffc7ff4109d4cf2b9c9912",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "TextAddWindow": "0x800A8700",
+        "TextSetWindowBackground": "0x800A8B8C"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "source_provenance": "Independently authored for SF3 from the USA retail executable. The existing InterfaceMessage caller binds the entry with its native JAL at 0x800638AC and supplies the existing name. Both text calls bind already matched MAIN entries."
+    },
+    {
       "name": "InterfaceMessage",
       "address": "0x80063870",
       "size": 144,
