@@ -1,5 +1,22 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 11 matching round 129
+
+Three routines add **2,172 unique US code bytes**, reaching
+**866,620 / 1,150,196 (75.35%)** across 3,050 matched placements.
+
+| Routine | MAIN bytes | INIT bytes |
+|---|---:|---:|
+| `ParticleWind` | 660 | 0 |
+| `iInterfaceDoScope` | 1,156 | 0 |
+| `InitCasRetailTables` | 0 | 356 |
+
+Packed MAIN verifies the two pinned MIT SF2 adaptations, their native
+callers, owned providers, and data references. Packed INIT verifies the
+initializer's call from `InitFunction_0479C` and adjacent bounds; packed MAIN
+confirms its CAS action, animation, and sequence tables. No SDK, data, or
+regional credit is added.
+
 ## December 11 matching round 128
 
 `PlayerCameraModeCAS` adds **1,532 unique US MAIN bytes**, reaching

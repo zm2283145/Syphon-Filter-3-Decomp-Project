@@ -458,6 +458,33 @@
       }
     },
     {
+      "name": "InitCasRetailTables",
+      "scope": "init_overlay",
+      "address": "0x80168638",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 356,
+      "target_sha256": "9b95426486d6d4a36446b33af3cea287aaace3a6b25dc05a63d12a3d7a166eab",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x9CC0",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_cas_retail_tables.c",
+      "linker_symbols": {
+        "casRetailActions": "0x800EF7D4",
+        "casRetailAnimations": "0x800F1640",
+        "gCASActionData": "0x8012244C",
+        "gCASAnimData": "0x80122450",
+        "gCASActionList": "0x8012F480",
+        "gCASAnimDataList": "0x8012F6D4",
+        "gCASAnimSeqList": "0x80115D60"
+      },
+      "sf2_name": "",
+      "sf2_source": "",
+      "sf2_manifest": "",
+      "source_provenance": "Independently authored C from the SF3 retail INIT body and MAIN CAS layouts. Packed INIT verifies the native call from InitFunction_0479C and both adjacent routine bounds; the packed MAIN supplies the action, animation, and sequence tables without additional data credit.",
+      "compiler": "gcc-2.7.2-psx",
+      "unowned_alignment_pad": {"bytes": 12}
+    },
+    {
       "name": "AckVram",
       "scope": "init_overlay",
       "address": "0x8016879C",
