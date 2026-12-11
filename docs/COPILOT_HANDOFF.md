@@ -1,5 +1,15 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 11 matching round 99
+
+The MOVIE buffer initializer (620 bytes), card result adapter (84), and
+device-name builder (92) add **796 exact US overlay bytes**, reaching
+**821,220 / 1,150,196 (71.40%)** across 2,998 matched placements. The SF2
+ports retain their MIT notices. Packed MOVIE bytes and native callers
+were checked independently; the initializer uses two already-matched
+callees. The six-byte device template, 20 compiler fill bytes, and
+unmatched callers receive no credit. No new regional or SDK credit.
+
 ## December 11 matching round 98
 
 Four OBJ_PARA route helpers (velocity 412 bytes, initialization 336,
