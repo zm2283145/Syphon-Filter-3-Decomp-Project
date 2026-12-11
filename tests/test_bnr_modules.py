@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 import overlay_progress as progress  # noqa: E402
-from match_bnr_modules import verify_body, verify_parts_callback, verify_timer_entry  # noqa: E402
+from match_bnr_modules import local_call_targets, verify_body, verify_parts_callback, verify_timer_entry  # noqa: E402
 
 
 class BnrModuleScopeTests(unittest.TestCase):
@@ -32,7 +32,8 @@ class BnrModuleScopeTests(unittest.TestCase):
                           ((0x1BC, 24), (0x2A8, 44), (0x2048, 204), (0x2114, 172), (0x2394, 156),
                            (0x2430, 92), (0x2A14, 48),
                            (0x2A44, 20), (0x2A58, 32))] +
-                         [("BNR/OBJ_SNOW.BNR", 0x5C0, 180), ("BNR/OBJ_SNOW.BNR", 0x74C, 64)] +
+                         [("BNR/OBJ_SNOW.BNR", 0x5C0, 180), ("BNR/OBJ_SNOW.BNR", 0x674, 216),
+                          ("BNR/OBJ_SNOW.BNR", 0x74C, 64)] +
                          [("BNR/OBJ_TGT.BNR", 0x5E4, 108), ("BNR/OBJ_TGT.BNR", 0xCF0, 112),
                           ("BNR/OBJ_TGT.BNR", 0xD60, 84)] +
                          [("BNR/OBJ_VEH.BNR", start, size) for start, size in
@@ -84,6 +85,24 @@ class BnrModuleScopeTests(unittest.TestCase):
                           if u["file"] == "BNR/OBJ_SNOW.BNR"],
                          [(0, 0x5C0), (0x5C0, 0x674), (0x674, 0x74C), (0x74C, 0x78C), (0x78C, 0xDDC)])
         self.assertTrue(all(unit["kind"] == "code" for unit in units))
+
+    def test_local_call_requires_a_known_in_scope_callee_and_exact_bal(self):
+        callee = {"file_offset": 0, "size": 16, "target_sha256": "verified"}
+        caller = {"name": "caller", "file_offset": 32, "size": 16,
+                  "call_sites": {}, "linker_symbols": {}, "local_call_sites": {"callee": [0]}}
+        targets = local_call_targets(caller, {"callee": callee}, 64)
+        for rows, limit in (({}, 64), ({"callee": callee}, 12)):
+            with self.assertRaises(ValueError):
+                local_call_targets(caller, rows, limit)
+        for instruction, valid in ((0x0411FFF7, True), (0x0411FFF8, False), (0x0401FFF7, False)):
+            with self.subTest(instruction=instruction):
+                body = struct.pack("<4I", instruction, 0, 0x03E00008, 0)
+                row = dict(caller, target_sha256=hashlib.sha256(body).hexdigest())
+                if valid:
+                    verify_body(row, body, targets)
+                else:
+                    with self.assertRaises(ValueError):
+                        verify_body(row, body, targets)
 
     def test_part_callback_requires_the_bound_register_body_and_consumer(self):
         body = struct.pack("<8I", 0x02E03821, 0x24E70018, 0x0C011A21, 0, 0, 0, 0, 0)

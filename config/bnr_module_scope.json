@@ -2106,6 +2106,27 @@
           "source_provenance": "Independently reconstructed from verified US OBJ_SNOW.BNR. Copies the 16-byte direction vector at S7 + 0xE00 (SHA-256 374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb), initializes the emitter, and starts the particle group. No new data credit."
         },
         {
+          "name": "SF3ObjSnowSpawnGroup",
+          "file_offset": 1652,
+          "size": 216,
+          "source_path": "src/recovered/obj_snow_spawn_group.c",
+          "target_sha256": "b1dae910a11b11f26a2789ae6c567d50e8cef67a01fa53f93895ce950d62e8af",
+          "compiler_extra_flags": ["-fno-schedule-insns"],
+          "linker_symbols": {"gPlayerInfo": "0x8012D79C", "sf3SnowParticleGroup": "0x80122554", "sf3SnowActive": "0x80122578", "particleInitFlag": "0x80122528", "ObjectIDGetPosition": "0x80044FA4", "ParticleInitEmitterMask": "0x8006F6F4"},
+          "call_sites": {"ObjectIDGetPosition": [100], "ParticleInitEmitterMask": [164]},
+          "local_call_sites": {"SF3ObjSnowStartParticles": [172]},
+          "main_bss_direct_accesses": {
+            "gPlayerInfo": [["load_word", 84, 88]],
+            "sf3SnowParticleGroup": [["load_word", 4, 8], ["store_word", 188, 192]],
+            "sf3SnowActive": [["store_byte", 24, 28]],
+            "particleInitFlag": [["store_word", 128, 132]]
+          },
+          "relative_entry_chain": [[580, 1652]],
+          "incoming_sha256": "f6772d1f66a36ddd1b75807da2d26866fc6f76d967031f01cf167ada627a79df",
+          "unowned_alignment_pad": {"bytes": 8},
+          "source_provenance": "Independently reconstructed from verified US OBJ_SNOW.BNR. Copies the S7-relative emitter mask, scales the player position, and starts the snow particle group with a verified same-module relative call."
+        },
+        {
           "name": "SF3ObjSnowReleaseGroup",
           "file_offset": 1868,
           "size": 64,

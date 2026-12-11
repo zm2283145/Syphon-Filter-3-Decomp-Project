@@ -84,8 +84,22 @@ def verify_bss_direct_access(body, sites, address, bss, kind):
     check(((upper & 0xFFFF) << 16) + low, address, "BNR MAIN BSS access address")
 
 
-def verify_body(row, body):
-    """Verify relative branches and explicitly bound MAIN calls and data accesses."""
+def local_call_targets(row, by_name, code_end):
+    targets = {}
+    for symbol in row.get("local_call_sites", {}):
+        callee = by_name.get(symbol)
+        if (callee is None or callee is row or symbol in row["linker_symbols"]
+                or not callee.get("target_sha256")):
+            raise ValueError(f"Invalid BNR same-module callee: {symbol}")
+        start = callee["file_offset"]
+        if start & 3 or not 0 <= start < start + callee["size"] <= code_end:
+            raise ValueError(f"BNR local callee outside module code: {symbol}")
+        targets[symbol] = start
+    return targets
+
+
+def verify_body(row, body, local_targets=None):
+    """Verify branches and explicitly bound code and data references."""
     check(len(body), row["size"], "BNR body length")
     check(sha256(body), row["target_sha256"], "BNR body SHA256")
     stores = row.get("main_bss_word_stores", {})
@@ -135,18 +149,35 @@ def verify_body(row, body):
             if site in calls:
                 raise ValueError(f"Duplicate BNR call site: {site:#x}")
             calls[site] = address
+    local_sites = row.get("local_call_sites", {})
+    local_targets = local_targets or {}
+    check(set(local_sites), set(local_targets), "BNR named local call bindings")
+    local_calls = {}
+    for symbol, sites in local_sites.items():
+        if not sites:
+            raise ValueError(f"Missing BNR local call sites: {symbol}")
+        for site in sites:
+            word(body, site + 4)
+            if site in calls or site in local_calls:
+                raise ValueError(f"Duplicate BNR call site: {site:#x}")
+            local_calls[site] = local_targets[symbol]
     for offset in range(0, len(body), 4):
         instruction = word(body, offset)
         opcode = instruction >> 26
         if offset in calls:
             check(instruction, 0x0C000000 | ((calls.pop(offset) & 0x0FFFFFFF) >> 2),
                   "BNR direct engine call")
+        elif offset in local_calls:
+            check(instruction >> 16, 0x0411, "BNR local call opcode")
+            check(branch_target(instruction, row["file_offset"] + offset),
+                  local_calls.pop(offset), "BNR local call target")
         elif opcode in (2, 3) or (opcode == 0 and instruction & 63 in (8, 9)
                                   and instruction != 0x03E00008):
             raise ValueError(f"Unsupported BNR code transfer at {offset:#x}")
         elif opcode in (1, 4, 5, 6, 7) and not 0 <= branch_target(instruction, offset) < len(body):
             raise ValueError(f"BNR branch crosses function boundary at {offset:#x}")
     check(calls, {}, "unverified BNR call sites")
+    check(local_calls, {}, "unverified BNR local call sites")
 
 
 def verify_relative_entry(row, payload, code_end):
@@ -271,7 +302,8 @@ def verify_originals(modules, image, executable):
             code_end = int(module["code"]["end"], 16)
             for row in rows:
                 start = row["file_offset"]
-                verify_body(row, payload[start:start + row["size"]])
+                verify_body(row, payload[start:start + row["size"]],
+                            local_call_targets(row, by_name, code_end))
                 if "timer_registrar" in row:
                     verify_timer_entry(row, by_name.get(row["timer_registrar"]), payload, code_end)
                 elif "parts_callback" in row:
@@ -299,16 +331,30 @@ def build_worker(modules):
         rows = module.get("functions", [])
         if not rows:
             continue
+        by_name = {row["name"]: row for row in rows}
+        code_end = int(module["code"]["end"], 16)
+        targets = {row["name"]: local_call_targets(row, by_name, code_end) for row in rows}
         primary = BUILD / module["id"]
         for index, base in reversed(list(enumerate(LINK_BASES))):
             match_shared.BUILD = primary if index == 0 else primary / "relocated"
-            functions = [dict(row, address=f"0x{base + row['file_offset']:08X}", compiler="gcc-2.7.2-psx")
-                         for row in rows]
+            functions = []
+            for row in rows:
+                function = dict(row, address=f"0x{base + row['file_offset']:08X}",
+                                compiler="gcc-2.7.2-psx")
+                local = targets[row["name"]]
+                if local:
+                    function["linker_symbols"] = dict(row["linker_symbols"], **{
+                        symbol: f"0x{base + offset:08X}" for symbol, offset in local.items()
+                    })
+                    function["assembler_flags"] = [
+                        *row.get("assembler_flags", []), "--pic-local-calls=" + ",".join(sorted(local))
+                    ]
+                functions.append(function)
             match_shared.compile_worker(dict(manifest, functions=functions))
             for row in rows:
                 stem = Path(row["source_path"]).stem
                 body = function_bytes(match_shared.BUILD / stem / "module.elf", row["name"])
-                verify_body(row, body)
+                verify_body(row, body, targets[row["name"]])
 
 
 def main():

@@ -1,5 +1,16 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 79
+
+The OBJ_SNOW group creator matches `[+0x674, +0x74C)`, adding 216
+overlay bytes for **804,712 / 1,150,196 (69.96%)** across 2,952
+matched placements. The verified dispatcher call at `+0x244` reaches
+the helper. It prepares the emitter at the player's position and
+starts the group through a checked `bal` to the already-matched snow
+initializer. The assembler binds that named call to the same module
+at both synthetic load bases. Eight compiler fill bytes are excluded.
+No new data, regional, or SDK credit.
+
 ## December 10 matching round 78
 
 The OBJ_GLSS detail helper matches `[+0x4B4, +0x534)`, adding 128
