@@ -1,5 +1,14 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 75
+
+The OBJ_PARA route successor matches `[+0x2430, +0x248C)`, adding
+92 overlay bytes for **804,120 / 1,150,196 (69.91%)** across 2,948
+matched placements. The verified native route reaches the final call
+at `+0x273C`. The helper advances a sequential route or reads a signed
+successor from the alternate route layout. Four compiler fill bytes
+are excluded. No new data, regional, or SDK credit.
+
 ## December 10 matching round 74
 
 The OBJ_TGT display restore `[+0x5E4, +0x650)` and OBJ_VEH fire

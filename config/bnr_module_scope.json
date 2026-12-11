@@ -1744,6 +1744,20 @@
           "source_provenance": "Independently reconstructed from verified US OBJ_PARA.BNR. MAIN dispatcher 0x8002AAA0 places the module base in S7; this routine copies the native 16-byte template at module offset +0x2AA8 (SHA-256 374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb). The template retains its existing data classification."
         },
         {
+          "name": "SF3ObjParaNextRoutePoint",
+          "file_offset": 9264,
+          "size": 92,
+          "source_path": "src/recovered/obj_para_next_route.c",
+          "target_sha256": "7f02db6e64a53ded29f9810152390d1a62f2e1b26dcc492c5ce737076612820e",
+          "assembler_flags": ["--pic-local-jumps"],
+          "linker_symbols": {},
+          "call_sites": {},
+          "relative_entry_chain": [[6680, 9356], [9572, 9952], [10044, 9264]],
+          "incoming_sha256": "4e0713435dbf6c5932bd8c96c7cb730a9ad756ec15d5d39047d49e36bd3e2855",
+          "unowned_alignment_pad": {"bytes": 4},
+          "source_provenance": "Independently reconstructed from verified US OBJ_PARA.BNR. Advances a sequential route or returns the signed successor stored in a linked route point."
+        },
+        {
           "name": "SF3ObjParaCopyLinkVector",
           "file_offset": 10772,
           "size": 48,
