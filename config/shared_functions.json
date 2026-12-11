@@ -659,6 +659,29 @@
       "unowned_alignment_pad": {"bytes": 4}
     },
     {
+      "name": "EGSCameraCreateRetail",
+      "address": "0x80015DBC",
+      "size": 524,
+      "source_path": "src/recovered/egs_camera_create_retail.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": ["--dont-force-G0"],
+      "unowned_alignment_pad": {"bytes": 4},
+      "target_sha256": "ef84b8f4630719bd258c4ba4806f5814d26bd9b8231a00200a152654ff77f609",
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gCameraID": "0x80121944",
+        "gCameraArray": "0x80123660",
+        "cameraDefaultParameters": "0x80141430",
+        "EGSFrameCreate": "0x800247A4",
+        "GsInitCoordinate2": "0x800F6D60",
+        "EGSFrameGetPosition": "0x800257A8",
+        "EGSFrameSetPosition": "0x800258D4",
+        "EGSMemMalloc": "0x80026274"
+      },
+      "source_project": "sf2",
+      "source_provenance": "MIT-licensed SF2 src/recovered/sf2_egs_camera_create.c (blob bafa26fee5c9be8db53f279b83ae3a98699d04ea), independently matched to SF3 retail MAIN. Native calls at 0x80018024 in EGSDisplayMonitorInit and 0x800A85D8 in TextInitialize reach this complete body. SF3 loads and stores the halfword gCameraID at GP+0xC. Camera storage and defaults are runtime BSS, and GsInitCoordinate2 is an already-owned PsyQ export; none adds separate credit."
+    },
+    {
       "name": "EGSDisplayTransformWorldPointToScreen",
       "address": "0x80015FC8",
       "size": 288,

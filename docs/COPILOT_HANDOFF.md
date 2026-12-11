@@ -1,5 +1,14 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 11 matching round 100
+
+The camera constructor adds **524 exact US MAIN bytes**, reaching
+**821,744 / 1,150,196 (71.44%)** across 2,999 matched placements. The SF2
+port retains its MIT notice and uses SF3's GP-relative halfword camera
+counter. Both native callers and the existing MAIN and PsyQ callees
+were verified. Camera storage and defaults are BSS. Four compiler fill
+bytes remain uncredited. No new data, regional, or SDK credit.
+
 ## December 11 matching round 99
 
 The MOVIE buffer initializer (620 bytes), card result adapter (84), and
