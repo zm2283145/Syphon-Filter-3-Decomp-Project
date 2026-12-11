@@ -1,5 +1,13 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 53
+
+Two adjacent OBJ_ELEV helpers match `[+0x748, +0x7F8)`, adding 176
+overlay bytes for **801,100 / 1,150,196 (69.65%)** across 2,922 matched
+placements. They post messages 36 and 35 and clear or set flag mask
+`0x2`, respectively. The module occurs in three identical packed
+placements and the code counts once. No new data, regional, or SDK credit.
+
 ## December 10 matching round 52
 
 Two OBJ_VEH helpers add 164 overlay bytes for

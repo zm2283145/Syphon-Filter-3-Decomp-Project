@@ -371,6 +371,7 @@
       "id": "OBJ_ELEV",
       "category_id": "overlay_obj_elev",
       "name": "OBJ_ELEV.BNR",
+      "class_name_address": "0x8010BBF0",
       "file": "BNR/OBJ_ELEV.BNR",
       "input": "local/bnr/OBJ_ELEV.BNR",
       "file_size": 2608,
@@ -380,6 +381,32 @@
         "end": "0xA0C",
         "sha256": "3a10405fa1c603e29e4e50d75d9bbb44218454ee5664fdfdd2856ce15638c345"
       },
+      "functions": [
+        {
+          "name": "SF3ObjElevClearFlagTwo",
+          "file_offset": 1864,
+          "size": 88,
+          "source_path": "src/recovered/obj_elev_post.c",
+          "target_sha256": "5e138bf5daf326c325b0cce33eec16230f6c64b3904ca9e3dcc0379298cf7402",
+          "linker_symbols": {"SysPostMessage": "0x8002B608"},
+          "call_sites": {"SysPostMessage": [44]},
+          "relative_entry_chain": [[196, 1480], [1680, 1864]],
+          "incoming_sha256": "76faa1b1b42b35af351a97c90b85e342916bf49fed24106a5688030873721b35",
+          "source_provenance": "Independently reconstructed from verified US OBJ_ELEV.BNR. Posts native message 36 and clears flag mask 0x2. Also called at +0x6C4."
+        },
+        {
+          "name": "SF3ObjElevSetFlagTwo",
+          "file_offset": 1952,
+          "size": 88,
+          "source_path": "src/recovered/obj_elev_post.c",
+          "target_sha256": "d918d5c99dce62f2125e965c19dac8cfb9efb2f125b64a9b21274e47ec5e350b",
+          "linker_symbols": {"SysPostMessage": "0x8002B608"},
+          "call_sites": {"SysPostMessage": [44]},
+          "relative_entry_chain": [[196, 1480], [1716, 1952]],
+          "incoming_sha256": "6b25086323839f93e72dee8ff22d43032194e1c509a7fa96614d4d0582ecdf72",
+          "source_provenance": "Independently reconstructed from verified US OBJ_ELEV.BNR. Posts native message 35 and sets flag mask 0x2. Also called at +0x820."
+        }
+      ],
       "tail_nonzero": false,
       "placements": [
         {
