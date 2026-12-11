@@ -2453,6 +2453,24 @@
           "source_provenance": "Independently reconstructed from verified US OBJ_VEH.BNR at its eight identical packed placements. The label describes reading a flag nibble, optionally clamped to 1 after the signed link-field check. A second native relative call at +0x2504 has SHA-256 7aa40f04d3385a12bf99e637dd961a7eb051c5b0c45f06fa741a4920a641a483."
         },
         {
+          "name": "SF3ObjVehDestroyContact",
+          "file_offset": 10532,
+          "size": 128,
+          "source_path": "src/recovered/obj_veh_destroy_contact.c",
+          "target_sha256": "9faa72f6eb67904d0bc23daa21b171654a89fb05bdbbab5ab74e5faa92f29ad2",
+          "linker_symbols": {"gNotKilledByMovingObject": "0x80122464", "D_801223DC": "0x801223DC", "gPlayerInfo": "0x8012D79C", "gPlayer2Info": "0x8012DD30", "DamageGOBJDestroy": "0x8008E258"},
+          "call_sites": {"DamageGOBJDestroy": [104]},
+          "main_bss_direct_accesses": {
+            "gNotKilledByMovingObject": [["load_byte", 8, 12], ["store_byte", 76, 80]],
+            "D_801223DC": [["load_byte", 68, 72], ["store_byte", 92, 96]],
+            "gPlayerInfo": [["load_word", 28, 32]],
+            "gPlayer2Info": [["load_word", 48, 52]]
+          },
+          "relative_entry_chain": [[1620, 10532]],
+          "incoming_sha256": "335f947a990a4cb8249633d86509564e41edaed845d31ca4df0586092bad7eb5",
+          "source_provenance": "Independently reconstructed from verified US OBJ_VEH.BNR. Checks the moving-object kill gate and updates the player flags before destroying the contacted object."
+        },
+        {
           "name": "SF3ObjVehPostNearby",
           "file_offset": 10660,
           "size": 200,

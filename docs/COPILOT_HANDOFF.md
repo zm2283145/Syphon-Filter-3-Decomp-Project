@@ -1,5 +1,14 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 72
+
+The OBJ_VEH contact gate matches `[+0x2924, +0x29A4)`, adding
+128 overlay bytes for **803,692 / 1,150,196 (69.87%)** across 2,942
+matched placements. The native call from `+0x654` reaches the helper,
+which checks the moving-object kill gate and updates the player flags
+before destroying the contacted object. Eight identical packed copies
+count once. No new data, regional, or SDK credit.
+
 ## December 10 matching round 71
 
 The OBJ_VEH proximity-message check matches `[+0x29A4, +0x2A6C)`,
