@@ -105,6 +105,44 @@ def verify_body(row, body):
     check(calls, {}, "unverified BNR call sites")
 
 
+def verify_relative_entry(row, payload, code_end):
+    chain = row.get("relative_entry_chain")
+    if not chain or chain[-1][1] != row["file_offset"]:
+        raise ValueError(f"Missing BNR relative incoming call: {row['name']}")
+    for site, dest in chain:
+        instruction = word(payload[:code_end], site)
+        if not (instruction >> 26 in (1, 4, 5, 6, 7) and 0 <= dest < code_end):
+            raise ValueError("Invalid BNR relative route")
+        check(branch_target(instruction, site), dest, "BNR route branch")
+    incoming = chain[-1][0]
+    check(sha256(payload[incoming:incoming + 8]), row["incoming_sha256"],
+          "BNR relative incoming call SHA256")
+
+
+def verify_timer_entry(row, registrar, payload, code_end):
+    start = row["file_offset"]
+    if ("relative_entry_chain" in row or registrar is None or "timer_registrar" in registrar
+            or not 0 <= start < min(code_end, 0x8000) or start & 3):
+        raise ValueError(f"Invalid BNR timer registrar: {row['name']}")
+    verify_relative_entry(registrar, payload, code_end)
+    sites = registrar["call_sites"].get("SysExeTickQueueTimer")
+    if not sites or len(sites) != 1:
+        raise ValueError(f"Missing unique BNR timer call: {registrar['name']}")
+    offset = registrar["file_offset"]
+    body = payload[offset:offset + registrar["size"]]
+    call = sites[0]
+    preceding = tuple(word(body, call + delta) for delta in (-12, -8, -4))
+    timer = int(registrar["linker_symbols"]["SysExeTickQueueTimer"], 16)
+    # The observed registration keeps A0 live from the S7 setup through the call's delay slot.
+    if (preceding[:2] != (0x02E02021, 0x24840000 | start)
+            or preceding[2] >> 16 != 0x2405
+            or word(body, call) != (0x0C000000 | ((timer & 0x0FFFFFFF) >> 2))
+            or word(body, call + 4) != 0x02003021):
+        raise ValueError(f"Invalid BNR S7-relative timer callback: {row['name']}")
+    check(sha256(body[call - 12:call + 8]), row["incoming_sha256"],
+          "BNR timer incoming call SHA256")
+
+
 def verify_originals(modules, image, executable):
     config = json.loads(CONFIG_PATH.read_text())
     verify_target(executable, config)
@@ -134,6 +172,7 @@ def verify_originals(modules, image, executable):
         rows = module.get("functions", [])
         if not rows:
             continue
+        by_name = {row["name"]: row for row in rows}
         check(native(int(module["class_name_address"], 16), len(module["id"]) + 1),
               module["id"].encode("ascii") + b"\0", "BNR module class name")
         if not module["placements"]:
@@ -162,17 +201,10 @@ def verify_originals(modules, image, executable):
             for row in rows:
                 start = row["file_offset"]
                 verify_body(row, payload[start:start + row["size"]])
-                chain = row["relative_entry_chain"]
-                if not chain or chain[-1][1] != start:
-                    raise ValueError(f"Missing BNR relative incoming call: {row['name']}")
-                for site, dest in chain:
-                    instruction = word(payload[:code_end], site)
-                    if not (instruction >> 26 in (1, 4, 5, 6, 7) and 0 <= dest < code_end):
-                        raise ValueError("Invalid BNR relative route")
-                    check(branch_target(instruction, site), dest, "BNR route branch")
-                incoming = chain[-1][0]
-                check(sha256(payload[incoming:incoming + 8]), row["incoming_sha256"],
-                      "BNR relative incoming call SHA256")
+                if "timer_registrar" in row:
+                    verify_timer_entry(row, by_name.get(row["timer_registrar"]), payload, code_end)
+                else:
+                    verify_relative_entry(row, payload, code_end)
                 for symbol in row["call_sites"]:
                     address = row["linker_symbols"][symbol]
                     reference = shared[symbol]

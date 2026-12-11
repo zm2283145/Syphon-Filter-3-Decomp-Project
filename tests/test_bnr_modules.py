@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 import overlay_progress as progress  # noqa: E402
-from match_bnr_modules import verify_body  # noqa: E402
+from match_bnr_modules import verify_body, verify_timer_entry  # noqa: E402
 
 
 class BnrModuleScopeTests(unittest.TestCase):
@@ -16,7 +16,7 @@ class BnrModuleScopeTests(unittest.TestCase):
         modules = progress.bnr_modules()
         self.assertEqual(len(modules), 26)
         units = progress.bnr_overlay_units()
-        self.assertEqual(len(units), 52)
+        self.assertEqual(len(units), 53)
         self.assertEqual(sum(unit["size"] for unit in units), 73008)
         recovered = [unit for unit in units if unit["recovered"]]
         self.assertEqual([(u["file"], u["offset"], u["size"]) for u in recovered],
@@ -28,7 +28,7 @@ class BnrModuleScopeTests(unittest.TestCase):
                            (0x2A44, 20), (0x2A58, 32))] +
                          [("BNR/OBJ_TGT.BNR", 0xCF0, 112)] +
                          [("BNR/OBJ_VEH.BNR", start, size) for start, size in
-                          ((0xC84, 84), (0x1410, 108), (0x16A8, 80), (0x221C, 68))])
+                          ((0xC84, 84), (0x13C8, 72), (0x1410, 108), (0x16A8, 80), (0x221C, 68))])
         self.assertEqual([(u["offset"], u["offset"] + u["size"]) for u in units
                           if u["file"] == "BNR/OBJ_PARA.BNR"],
                          [(0, 0x1BC), (0x1BC, 0x1D4), (0x1D4, 0x2A8), (0x2A8, 0x2D4), (0x2D4, 0x2048),
@@ -37,7 +37,7 @@ class BnrModuleScopeTests(unittest.TestCase):
                           (0x2A58, 0x2A78)])
         self.assertEqual([(u["offset"], u["offset"] + u["size"]) for u in units
                           if u["file"] == "BNR/OBJ_VEH.BNR"],
-                         [(0, 0xC84), (0xC84, 0xCD8), (0xCD8, 0x1410),
+                         [(0, 0xC84), (0xC84, 0xCD8), (0xCD8, 0x13C8), (0x13C8, 0x1410),
                           (0x1410, 0x147C), (0x147C, 0x16A8),
                           (0x16A8, 0x16F8), (0x16F8, 0x221C),
                           (0x221C, 0x2260), (0x2260, 0x2D28)])
@@ -102,6 +102,28 @@ class BnrModuleScopeTests(unittest.TestCase):
                 else:
                     with self.assertRaises(ValueError):
                         verify_body(row, body)
+
+    def test_timer_entry_requires_reachable_registration_and_live_callback_argument(self):
+        words = [0x04110003, 0, 0, 0, 0x02E02021, 0x24840030, 0x24050004,
+                 0x0C00B42A, 0x02003021, 0, 0, 0, 0x03E00008, 0]
+        payload = struct.pack("<14I", *words)
+        registrar = dict(name="registrar", file_offset=16, size=20,
+                         relative_entry_chain=[[0, 16]],
+                         incoming_sha256=hashlib.sha256(payload[:8]).hexdigest(),
+                         call_sites={"SysExeTickQueueTimer": [12]},
+                         linker_symbols={"SysExeTickQueueTimer": "0x8002D0A8"})
+        callback = dict(name="callback", file_offset=48, timer_registrar="registrar",
+                        incoming_sha256=hashlib.sha256(payload[16:36]).hexdigest())
+        verify_timer_entry(callback, registrar, payload, len(payload))
+        for index, replacement in ((0, 0x04110004), (4, 0x02C02021), (5, 0x24840034),
+                                   (6, 0x24050005), (7, 0x0C00B42B), (8, 0x02002021)):
+            with self.subTest(index=index):
+                bad = words.copy()
+                bad[index] = replacement
+                with self.assertRaises(ValueError):
+                    verify_timer_entry(callback, registrar, struct.pack("<14I", *bad), len(payload))
+        with self.assertRaises(ValueError):
+            verify_timer_entry(callback, None, payload, len(payload))
 
     def test_units_are_reported_in_their_categories(self):
         ids = [row["id"] for row in progress.category_definitions()]

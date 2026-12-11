@@ -2218,6 +2218,19 @@
           "source_provenance": "Independently reconstructed from verified US OBJ_VEH.BNR. Replaces one flag nibble and makes the native animation-detail show call when the required flag is set."
         },
         {
+          "name": "SF3ObjVehHideCallback",
+          "file_offset": 5064,
+          "size": 72,
+          "source_path": "src/recovered/obj_veh_hide_callback.c",
+          "target_sha256": "878fd1f83d9325a8013bcf967d30fbef050332f6a7d2709f690aa3ae9ca47abb",
+          "linker_symbols": {"SysPostMessage": "0x8002B608"},
+          "call_sites": {"SysPostMessage": [48]},
+          "timer_registrar": "SF3ObjVehHideAndQueue",
+          "incoming_sha256": "4c85c6852e995e6a4b884ffdb5a4e75cb4a945eec7e99bac67dd372d1fb39706",
+          "unowned_alignment_pad": {"bytes": 8},
+          "source_provenance": "Independently reconstructed from verified US OBJ_VEH.BNR. Clears flag mask 0x20 and posts native message 16 when the registered timer fires."
+        },
+        {
           "name": "SF3ObjVehHideAndQueue",
           "file_offset": 5136,
           "size": 108,
@@ -2228,7 +2241,7 @@
           "relative_entry_chain": [[2488, 5136]],
           "incoming_sha256": "c9649cee9894ba68b2cd3a3f3e31750df4236644d5f6e2f4c4ae741af5613c6c",
           "unowned_alignment_pad": {"bytes": 4},
-          "source_provenance": "Independently reconstructed from verified US OBJ_VEH.BNR. Hides the vehicle, posts message 23 and registers the native S7-relative callback at +0x13C8 (72-byte SHA-256 878fd1f83d9325a8013bcf967d30fbef050332f6a7d2709f690aa3ae9ca47abb). Also called at +0x15B8. The callback stays unmatched."
+          "source_provenance": "Independently reconstructed from verified US OBJ_VEH.BNR. Hides the vehicle, posts message 23 and registers the native S7-relative callback at +0x13C8. Also called at +0x15B8."
         },
         {
           "name": "SF3ObjVehStartSoundCheck",

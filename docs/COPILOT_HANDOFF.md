@@ -1,5 +1,15 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 59
+
+`SF3ObjVehHideCallback` matches OBJ_VEH `[+0x13C8, +0x1410)`, adding
+72 overlay bytes for **801,776 / 1,150,196 (69.71%)** across 2,928 matched
+placements. The matcher verifies that the reachable native registrar
+passes `S7 + 0x13C8` to `SysExeTickQueueTimer`. The callback clears
+flag mask `0x20` and posts message 16. Eight identical packed copies
+count once; eight compiler fill bytes and all data and SDK credit are
+excluded from this change. Regional reports remain unchanged.
+
 ## December 10 matching round 58
 
 `SF3ObjVehHideAndQueue` matches OBJ_VEH `[+0x1410, +0x147C)`, adding
