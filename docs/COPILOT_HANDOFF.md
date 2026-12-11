@@ -1,5 +1,14 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 78
+
+The OBJ_GLSS detail helper matches `[+0x4B4, +0x534)`, adding 128
+overlay bytes for **804,496 / 1,150,196 (69.94%)** across 2,951
+matched placements. The verified dispatcher call at `+0x404` reaches
+the helper. It updates the glass state for message 41 or chooses
+between setting the object's detail flag and showing the model's
+detail definition. No new data, regional, or SDK credit.
+
 ## December 10 matching round 77
 
 The OBJ_VEH fire cleanup matches `[+0x28C8, +0x2924)`, adding

@@ -906,6 +906,19 @@
       },
       "functions": [
         {
+          "name": "SF3ObjGlssShowDetail",
+          "file_offset": 1204,
+          "size": 128,
+          "source_path": "src/recovered/obj_glss_show_detail.c",
+          "target_sha256": "4cb2e49eba05e667dbaee0bbe853f91d28b59daa58424197015bd446a2017323",
+          "assembler_flags": ["--pic-local-jumps"],
+          "linker_symbols": {"EGSAnimShowDetailDef": "0x80018384"},
+          "call_sites": {"EGSAnimShowDetailDef": [64]},
+          "relative_entry_chain": [[1028, 1204]],
+          "incoming_sha256": "4f2b3e48224f368253d7f2c84d336cea5654f5b7ad19467ef5ff4816609167d4",
+          "source_provenance": "Independently reconstructed from verified US OBJ_GLSS.BNR. Handles the glass detail flag and message 41 state update."
+        },
+        {
           "name": "SF3ObjGlssDestroyLinked",
           "file_offset": 2116,
           "size": 140,
