@@ -1728,6 +1728,28 @@
       "unowned_alignment_pad": {"bytes": 12}
     },
     {
+      "name": "playerWeaponActionUpdate",
+      "source_path": "src/recovered/player_weapon_action_update.c",
+      "address": "0x8003EBAC",
+      "size": 1124,
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "gMultiPlayerFlag": "0x80122374",
+        "sf3_joystick_actor_0": "0x8012D79C",
+        "sf3_joystick_actor_1": "0x8012DD30",
+        "gGobjArray": "0x80121C00",
+        "gameObjectsInfo": "0x80121BFC",
+        "npcGetActive": "0x8007A2AC",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027D88",
+        "TargetViewConeCheck": "0x800501DC",
+        "ratan2": "0x800F2FC0",
+        "CASRequestAction": "0x80043DC4"
+      },
+      "unowned_alignment_pad": {"bytes": 12},
+      "target_sha256": "3cba2ca9bdcf191bc2fdaa5b16833590a6c3174f782645544a26d660613198eb",
+      "source_provenance": "MIT-licensed SF2 matched C, sf2_player_weapon_action_update.c at 67eca5b3ef3f81f974f5f954f6c8be3c6e65728f (blob 30bd43f627c4a31ca3587d41a14844c2523901d1); adapted to SF3 retail action IDs and weapon field offsets. Independently exact against SF3 USA MAIN."
+    },
+    {
       "name": "PlayerKnifeTaserCAS",
       "address": "0x8003F010",
       "size": 384,

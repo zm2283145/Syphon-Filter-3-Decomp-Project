@@ -1,5 +1,14 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 11 matching round 108
+
+`playerWeaponActionUpdate` adds **1,124 unique US MAIN bytes**, reaching
+**832,812 / 1,150,196 (72.41%)** across 3,012 matched placements. The
+pinned MIT SF2 adaptation uses SF3 action IDs 29 and 30 and two updated
+weapon-state offsets. Its retail caller and outgoing bindings were
+verified; the caller itself remains uncredited. No SDK, data, or
+regional credit changes.
+
 ## December 11 matching round 107
 
 `iGameCameraScrimUpdate` adds **1,912 unique US MAIN bytes**, reaching
