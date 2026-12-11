@@ -1,5 +1,15 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 11 matching round 94
+
+The OBJ_BEAM (316 bytes), OBJ_PART (364), and OBJ_LIR (408) dispatchers
+add **1,088 exact US overlay bytes** for **816,328 / 1,150,196 (70.97%)**
+across 2,984 matched placements. The SF2 ports retain their MIT notices.
+Packed INIT verification resolves all callees through the existing retail
+code partition, and LIR's two exclusive INIT branches are verified.
+Sixteen compiler fill bytes are excluded. No new INIT, data, regional,
+or SDK credit.
+
 ## December 11 matching round 93
 
 The OBJ_DOOR rotation (504 bytes), side test (264), and song selection

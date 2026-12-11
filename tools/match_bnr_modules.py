@@ -13,7 +13,10 @@ from bootstrap_matching import ROOT, bootstrap, linux_run
 from bytematch import CONFIG_PATH, sha256, verify_target
 from data_progress import main_data_scope
 from elf32 import function_bytes
-from overlay_progress import BNR_SCOPE, LEVEL_FUNCTIONS, LEVEL_SCOPE, bnr_modules, bnr_overlay_units
+from overlay_progress import (
+    BNR_SCOPE, LEVEL_FUNCTIONS, LEVEL_SCOPE, bnr_modules, bnr_overlay_units,
+    expected_overlay_units, scopes,
+)
 from verify_level_overlays import Disc, check, file_sha256, records_from_fog
 
 
@@ -110,6 +113,14 @@ def direct_call(address):
     return 0x0C000000 | ((address & 0x0FFFFFFF) >> 2)
 
 
+def init_calls(row):
+    primary = row.get("init_call")
+    if not primary:
+        return ()
+    alternate = primary.get("alternate")
+    return (primary, alternate) if alternate else (primary,)
+
+
 def verify_init_guard(row, body):
     init_call = row["init_call"]
     site, guard, message = (init_call[key] for key in ("site", "guard", "message"))
@@ -127,7 +138,7 @@ def verify_init_guard(row, body):
         raise ValueError("Duplicate BNR INIT guard setup")
     entries = set()
     for setup in messages:
-        if not 0 < setup < guard or word(body, setup) != load:
+        if not 0 <= setup < guard or word(body, setup) != load:
             raise ValueError("Invalid BNR INIT guard setup")
         if setup == guard - 4:
             continue
@@ -146,6 +157,19 @@ def verify_init_guard(row, body):
         or guard - 4 in branches.values()
     ):
         raise ValueError("Unverified fallthrough into BNR INIT guard")
+    if "alternate" in init_call:
+        alternate = init_call["alternate"]["site"]
+        end = alternate + 8
+        selector, bypass = guard + 8, site + 8
+        if (site != selector + 8 or alternate != bypass + 8
+                or branches[guard] != end or not end < len(body)
+                or word(body, selector) >> 26 != 5
+                or ((word(body, selector) >> 21) ^ (word(body, selector) >> 16)) & 31 == 0
+                or word(body, bypass) >> 16 not in (0x0401, 0x1000)
+                or branches.get(bypass) != end
+                or {offset: target for offset, target in branches.items() if guard < target < end}
+                != {selector: alternate}):
+            raise ValueError("Unverified alternate BNR INIT call")
     word(body, site + 4)
     return site
 
@@ -162,9 +186,9 @@ def verify_body(row, body, local_targets=None):
     bss_direct = row.get("main_bss_direct_accesses", {})
     bss_addresses = row.get("main_bss_word_addresses", {})
     code_addresses = row.get("main_code_addresses", {})
-    init_call = row.get("init_call")
+    guarded_calls = init_calls(row)
     references = (row["call_sites"], stores, indexed, addresses, loads, bss_indexed, bss_direct,
-                  bss_addresses, code_addresses, {init_call["symbol"]} if init_call else set())
+                  bss_addresses, code_addresses, {call["symbol"] for call in guarded_calls})
     bindings = set().union(*references)
     check(bindings, set(row["linker_symbols"]), "BNR named symbol bindings")
     if len(bindings) != sum(map(len, references)):
@@ -215,9 +239,11 @@ def verify_body(row, body, local_targets=None):
             if site in calls:
                 raise ValueError(f"Duplicate BNR call site: {site:#x}")
             calls[site] = address
-    if init_call:
-        site = verify_init_guard(row, body)
-        address = int(row["linker_symbols"][init_call["symbol"]], 16)
+    if guarded_calls:
+        verify_init_guard(row, body)
+    for call in guarded_calls:
+        site = call["site"]
+        address = int(row["linker_symbols"][call["symbol"]], 16)
         if site in calls or address & 3 or not 0x8015E978 <= address < 0x80200000:
             raise ValueError("Invalid BNR INIT call binding")
         calls[site] = address
@@ -320,8 +346,11 @@ def verify_init_runtime(disc, inventory, native, shared, dispatcher):
     file = inventory["BIN/INIT.OVL"]
     init = disc.read(file["lba"], file["size"])
     check(sha256(init), runtime["init_file_sha256"], "BNR packed INIT SHA256")
-    overlay = json.loads((ROOT / "config/overlay_ovlb.json").read_text())
-    owners = {row["name"]: row for row in overlay["functions"] if row["target_file"] == "BIN/INIT.OVL"}
+    code_scope, _ = scopes()
+    scoped_init = next(row for row in code_scope["overlays"] if row["file"] == "BIN/INIT.OVL")
+    check(scoped_init["sha256"], runtime["init_file_sha256"], "BNR INIT owner file SHA256")
+    owners = [row for row in expected_overlay_units()
+              if row["file"] == "BIN/INIT.OVL" and row["recovered"] and row["kind"] == "code"]
 
     def init_native(address, size):
         offset = address - init_base
@@ -330,11 +359,11 @@ def verify_init_runtime(disc, inventory, native, shared, dispatcher):
         return init[offset:offset + size]
 
     def init_owner(name):
-        row = owners[name]
-        check(row["target_file_sha256"], runtime["init_file_sha256"], "BNR INIT owner file SHA256")
-        address, body = owned_body(init_native, row)
-        check(address, init_base + int(row["target_file_offset"], 16), "BNR INIT owner placement")
-        return address, body
+        matches = [row for row in owners if row["function"] == name]
+        if len(matches) != 1:
+            raise ValueError(f"No unique exact BNR INIT owner: {name}")
+        row = matches[0]
+        return owned_body(init_native, dict(row, address=hex(init_base + row["offset"])))
 
     change_owner = shared[runtime["canonical_caller"]]
     symbols = change_owner["linker_symbols"]
@@ -382,9 +411,10 @@ def verify_dispatch_entry(module, row, native, init_owner):
           (0x3C088001, 0x35080000, 0x01002809, 0), "BNR class relocation stub")
     check(sha256(native(stub, 16 + 8 + len(module["id"]) + 1)), row["incoming_sha256"],
           "BNR class descriptor and stub SHA256")
-    symbol = row["init_call"]["symbol"]
-    address, _ = init_owner(symbol)
-    check(address, int(row["linker_symbols"][symbol], 16), "BNR INIT callee entry")
+    for call in init_calls(row):
+        symbol = call["symbol"]
+        address, _ = init_owner(symbol)
+        check(address, int(row["linker_symbols"][symbol], 16), "BNR INIT callee entry")
 
 
 def verify_originals(modules, image, executable):

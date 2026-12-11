@@ -14,6 +14,7 @@
   "modules": [
     {
       "id": "OBJ_BEAM",
+      "dispatch_kinds": [9],
       "category_id": "overlay_obj_beam",
       "name": "OBJ_BEAM.BNR",
       "class_name_address": "0x8010BCC4",
@@ -27,6 +28,26 @@
         "sha256": "c4d1a5dd67b23ec83ac30d8083d05ca0312b86a04d5a516ea0c7106ad0bb1c82"
       },
       "functions": [
+        {
+          "name": "SF3ObjBeamDispatch",
+          "file_offset": 0,
+          "size": 316,
+          "source_path": "src/recovered/obj_beam_dispatch.c",
+          "target_sha256": "4984a382c63b63163d755105c46f21f40a202fa1ff008611008695a4c05060b8",
+          "assembler_flags": ["--pic-local-jumps"],
+          "linker_symbols": {
+            "ObjectBeamLightShow": "0x80047DE0", "ObjectBeamLightHide": "0x80047F4C",
+            "ObjectBeamRemoveLensFlare": "0x8004820C", "BEAMObjInit": "0x801653C0",
+            "gGobjArray": "0x80121C00"
+          },
+          "call_sites": {"ObjectBeamLightShow": [112], "ObjectBeamLightHide": [204], "ObjectBeamRemoveLensFlare": [212]},
+          "local_call_sites": {"SF3ObjBeamShowFlare": [120]},
+          "main_word_loads": {"gGobjArray": {"sites": [16, 20], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"}},
+          "init_call": {"symbol": "BEAMObjInit", "site": 288, "guard": 280, "message": 232},
+          "incoming_sha256": "deeb59c7682a2750dd3af83e2008c5c1fdb2bdf09409d32b30872a0709419f6a",
+          "unowned_alignment_pad": {"bytes": 4},
+          "source_provenance": "MIT-licensed SF2 OBJ_BEAM_Dispatch from src/recovered/bnr_obj_beam.c (blob c62902f661845bb92c5be9cc0dbacebaea17b8aa), independently matched to SF3's own local flare and already-credited BEAMObjInit."
+        },
         {
           "name": "SF3ObjBeamShowFlare",
           "file_offset": 316,
@@ -1466,6 +1487,7 @@
     {
       "id": "OBJ_LIR",
       "class_name_address": "0x8010BA70",
+      "dispatch_kinds": [62, 121],
       "category_id": "overlay_obj_lir",
       "name": "OBJ_LIR.BNR",
       "file": "BNR/OBJ_LIR.BNR",
@@ -1478,6 +1500,30 @@
         "sha256": "e2446db4cb6d40199c268f4beaf9a4ebe2e4d40af45e0c09e844f87308823263"
       },
       "functions": [
+        {
+          "name": "SF3ObjLirDispatch",
+          "file_offset": 0,
+          "size": 408,
+          "source_path": "src/recovered/obj_lir_dispatch.c",
+          "target_sha256": "2638e90e8c84fc091a229d739d01ef3ffe38334d003388eb7d78eb3d0632529e",
+          "assembler_flags": ["--pic-local-jumps"],
+          "linker_symbols": {
+            "LIGHTObjInit": "0x80166658", "InitFunction_07F8C": "0x8016684C",
+            "gGobjArray": "0x80121C00", "gameObjectsInfo": "0x80121BFC", "gameObjectsModelInfo": "0x801222EC"
+          },
+          "call_sites": {},
+          "local_call_sites": {"SF3ObjLirSwitch": [336]},
+          "main_word_loads": {
+            "gGobjArray": {"sites": [12, 16], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"},
+            "gameObjectsInfo": {"sites": [60, 64], "additional_sites": [[264, 268]], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"}
+          },
+          "main_bss_direct_accesses": {"gameObjectsModelInfo": [["load_word", 296, 300]]},
+          "init_call": {"symbol": "LIGHTObjInit", "site": 368, "guard": 352, "message": 200,
+                        "alternate": {"symbol": "InitFunction_07F8C", "site": 384}},
+          "incoming_sha256": "5a402359c8055bd4b7235203154c010a621867e592fa085cde79031b7324e113",
+          "unowned_alignment_pad": {"bytes": 8},
+          "source_provenance": "MIT-licensed SF2 OBJ_LIR_0000 from src/recovered/bnr_obj_lir.c (blob f8477820f8152594900a16d37c9536a458838baf), independently matched to both already-credited SF3 INIT branches and the matched local light-switch helper."
+        },
         {
           "name": "SF3ObjLirSwitch",
           "file_offset": 408,
@@ -2102,6 +2148,8 @@
     },
     {
       "id": "OBJ_PART",
+      "class_name_address": "0x8010BCE8",
+      "dispatch_kinds": [7],
       "category_id": "overlay_obj_part",
       "name": "OBJ_PART.BNR",
       "file": "BNR/OBJ_PART.BNR",
@@ -2113,6 +2161,27 @@
         "end": "0x16C",
         "sha256": "0ca5bf19dee8813589c5dfc6e74c262c5af49b31b32d9fdfcc94c03824d81ec5"
       },
+      "functions": [
+        {
+          "name": "SF3ObjPartDispatch",
+          "file_offset": 0,
+          "size": 364,
+          "source_path": "src/recovered/obj_part_dispatch.c",
+          "target_sha256": "0ca5bf19dee8813589c5dfc6e74c262c5af49b31b32d9fdfcc94c03824d81ec5",
+          "assembler_flags": ["--pic-local-jumps"],
+          "linker_symbols": {
+            "ParticleHotbox": "0x8007981C", "SysPostMessage": "0x8002B608", "VIRTUALObjInit": "0x80168288",
+            "gameObjectsInfo": "0x80121BFC", "D_80122578": "0x80122578", "D_80122400": "0x80122400"
+          },
+          "call_sites": {"ParticleHotbox": [136, 240], "SysPostMessage": [228]},
+          "main_word_loads": {"gameObjectsInfo": {"sites": [44, 48], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"}},
+          "main_bss_direct_accesses": {"D_80122578": [["store_byte", 128, 132]], "D_80122400": [["load_halfword", 188, 192]]},
+          "init_call": {"symbol": "VIRTUALObjInit", "site": 336, "guard": 328, "message": 284},
+          "incoming_sha256": "f78a39e915ad5553d00263fe589290ad436bda1ce1079fe992fac02e14d1cd04",
+          "unowned_alignment_pad": {"bytes": 4},
+          "source_provenance": "MIT-licensed SF2 OBJ_PART_0000 from src/recovered/bnr_obj_part.c (blob 00bc2501de1f3c7acab0c0d8fea1f12c90405e06), independently matched to SF3's existing VIRTUALObjInit at the shared init entry."
+        }
+      ],
       "tail_nonzero": false,
       "placements": [
         {

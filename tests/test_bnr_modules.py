@@ -22,7 +22,7 @@ class BnrModuleScopeTests(unittest.TestCase):
         self.assertEqual(sum(unit["size"] for unit in units), 73008)
         recovered = [unit for unit in units if unit["recovered"]]
         self.assertEqual([(u["file"], u["offset"], u["size"]) for u in recovered],
-                         [("BNR/OBJ_BEAM.BNR", 0x13C, 136),
+                         [("BNR/OBJ_BEAM.BNR", 0, 316), ("BNR/OBJ_BEAM.BNR", 0x13C, 136),
                           ("BNR/OBJ_DOOR.BNR", 0x79C, 504), ("BNR/OBJ_DOOR.BNR", 0x994, 264),
                           ("BNR/OBJ_DOOR.BNR", 0xA9C, 172), ("BNR/OBJ_DOOR.BNR", 0xB48, 176),
                           ("BNR/OBJ_DORP.BNR", 0xC38, 176),
@@ -32,7 +32,7 @@ class BnrModuleScopeTests(unittest.TestCase):
                          [("BNR/OBJ_FIRE.BNR", 0, 576),
                           ("BNR/OBJ_GLSS.BNR", 0x4B4, 128), ("BNR/OBJ_GLSS.BNR", 0x7AC, 152),
                           ("BNR/OBJ_GLSS.BNR", 0x844, 140), ("BNR/OBJ_INTR.BNR", 0x140C, 128),
-                          ("BNR/OBJ_LIR.BNR", 0x198, 152)] +
+                          ("BNR/OBJ_LIR.BNR", 0, 408), ("BNR/OBJ_LIR.BNR", 0x198, 152)] +
                          [("BNR/OBJ_LIT.BNR", 0x7D0, 40), ("BNR/OBJ_LIT.BNR", 0x7F8, 32),
                           ("BNR/OBJ_LIT.BNR", 0x818, 396), ("BNR/OBJ_LIT.BNR", 0x9A4, 240),
                           ("BNR/OBJ_LIT.BNR", 0xA94, 104),
@@ -42,7 +42,7 @@ class BnrModuleScopeTests(unittest.TestCase):
                            (0x2114, 172), (0x2394, 156),
                            (0x2430, 92), (0x2A14, 48),
                            (0x2A44, 20), (0x2A58, 32))] +
-                         [("BNR/OBJ_SND.BNR", 0, 548),
+                         [("BNR/OBJ_PART.BNR", 0, 364), ("BNR/OBJ_SND.BNR", 0, 548),
                           ("BNR/OBJ_SNOW.BNR", 0x5C0, 180), ("BNR/OBJ_SNOW.BNR", 0x674, 216),
                           ("BNR/OBJ_SNOW.BNR", 0x74C, 64)] +
                          [("BNR/OBJ_SWIT.BNR", 0, 2504)] +
@@ -325,6 +325,18 @@ class BnrModuleScopeTests(unittest.TestCase):
         del row["init_call"]["additional_messages"]
         with self.assertRaisesRegex(ValueError, "Unverified branch"):
             verify_init_guard(row, struct.pack("<12I", *words))
+
+    def test_alternate_init_guard_requires_exclusive_arms_and_no_external_entry(self):
+        words = [0x24020002, 0x14820009, 0x2402003E, 0x14A20005, 0,
+                 0x0C059996, 0, 0x04010003, 0, 0x0C059A13, 0, 0x03E00008, 0]
+        row = {"file_offset": 0, "init_call": {"site": 20, "guard": 4, "message": 0,
+                                             "alternate": {"site": 36}}}
+        self.assertEqual(verify_init_guard(row, struct.pack("<13I", *words)), 20)
+        for index, value in ((1, 0x14820007), (3, 0x14A20004), (7, 0),
+                             (12, 0x0401FFFC)):
+            with self.subTest(index=index, value=value), self.assertRaises(ValueError):
+                variant = [*words[:index], value, *words[index + 1:]]
+                verify_init_guard(row, struct.pack("<13I", *variant))
 
     def test_bss_indexed_load_excludes_initialized_and_overlay_regions(self):
         for upper, load, address, valid in (
