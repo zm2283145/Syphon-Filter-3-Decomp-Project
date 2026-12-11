@@ -1,5 +1,14 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 11 matching round 117
+
+`FindTarget` adds **1,240 unique US MAIN bytes**, reaching
+**843,332 / 1,150,196 (73.32%)** across 3,023 matched placements.
+The pinned MIT SF2 adaptation uses SF3's cop check and updated
+player layouts, with no instruction-emitting inline assembly.
+All three native direct ingress sites and five direct providers
+were verified. No SDK, overlay, data, or regional credit changes.
+
 ## December 11 matching round 116
 
 `NPCResetToPathStart` adds **1,436 unique US MAIN bytes**, reaching

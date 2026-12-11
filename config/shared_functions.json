@@ -225,6 +225,37 @@
       "source_provenance": "MIT-licensed SF2 matched source sf_func_80078D5C at bee3eff3347b7b42659f8f158daa4c2a111b881d (blob 509d4e98544455d85e43f9c5a67bd92f1862aa9c); descriptive SF3 name. SF3 changes the path-type remapping and initializes an extra mode flag for object type 3. Native incoming MAIN call at 0x80082C98 and all five direct providers verified."
     },
     {
+      "name": "FindTarget",
+      "source_path": "src/recovered/find_target.c",
+      "address": "0x8004DD74",
+      "size": 1240,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=targetMultiplayer,targetDistanceLimit,targetTaserSelection,targetFilter,targetObjects,targetObjectInfo,targetPlayer,targetOtherPlayer"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "targetMultiplayer": "0x80122374",
+        "targetDistanceLimit": "0x80122384",
+        "targetTaserSelection": "0x8012246C",
+        "targetFilter": "0x80122364",
+        "targetPlayer": "0x8012D79C",
+        "targetOtherPlayer": "0x8012DD30",
+        "targetObjects": "0x80121C00",
+        "targetObjectInfo": "0x80121BFC",
+        "targetStatuses": "0x80132B7C",
+        "ValidateTarget": "0x8004D8A4",
+        "NPCPickNPCTarget": "0x8007A4FC",
+        "npcAreYouACop": "0x8007A114",
+        "npcGetActive": "0x8007A2AC",
+        "EGSGeometry_GetFuzzyXZDistancePoint2Point": "0x80027D00"
+      },
+      "unowned_alignment_pad": {"bytes": 8},
+      "target_sha256": "9ae61c78733a91808120b61cb88210436f64a16dce898528bf2e8e5f09ff8068",
+      "source_provenance": "MIT-licensed SF2 matched source at 0f6148c12740fd336c964e3ae74161d8dcfb9276 (blob 25a7b6acf7e74924ad884e5d6c55d0f8af47125e). Adapted SF3 candidate eligibility and data offsets; replaced all instruction-emitting assembly with C and empty scheduling constraints. All three native direct ingress sites and five direct providers are owned and verified."
+    },
+    {
       "name": "PushScriptState",
       "source_path": "src/recovered/script_push_state.c",
       "source_project": "sf3_reconstruction",
