@@ -1,5 +1,16 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 44
+
+`iInterfaceThreatSetLevel` matches `[0x80059DF8, 0x80059FDC)`, adding
+484 MAIN bytes for **799,612 / 1,150,196 (69.52%)** across 2,908 matched
+placements. Native `iInterfaceUpdateRadar` calls the entry at `0x8005ACA8`.
+The helper classifies targets for either player, clamps their threat level,
+and fades the radar color. The volatile pointer read preserves the native
+reload at `0x80059ED8` instead of reusing the pointer from the target ID
+checks. Twelve compiler fill bytes are excluded; the 864-byte successor
+`iInterfaceThreatSetPosition` remains unmatched. No regional or SDK credit changes.
+
 ## December 10 matching round 43
 
 `PushScriptState` matches `[0x800B5C5C, 0x800B5CB4)`, adding 88 MAIN bytes

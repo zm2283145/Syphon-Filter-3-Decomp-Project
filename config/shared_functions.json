@@ -52,6 +52,26 @@
   },
   "functions": [
     {
+      "name": "iInterfaceThreatSetLevel",
+      "source_path": "src/recovered/interface_threat_set_level.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80059DF8",
+      "size": 484,
+      "target_sha256": "52079c69064474794c171f3477c11732197e3c4a6949137704411a47c5d9e8b8",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gameObjectsInfo": "0x80121BFC",
+        "gInterfaceHighlightSlot": "0x80122060",
+        "gPlayerInfo": "0x8012D79C",
+        "gPlayer2Info": "0x8012DD30",
+        "gMultiPlayerFlag": "0x80122374",
+        "iFadeColor": "0x80058BA0"
+      },
+      "unowned_alignment_pad": {"bytes": 12},
+      "source_provenance": "Reconstructed from SF3 retail, extending the archived round 28 draft. The SF2 disc4 and disc8 SYPHON.MAP order corroborates the name; native iInterfaceUpdateRadar calls this entry at 0x8005ACA8. A volatile pointer read preserves the observed reload at 0x80059ED8. No compiler fill or successor bytes are credited."
+    },
+    {
       "name": "PushScriptState",
       "source_path": "src/recovered/script_push_state.c",
       "source_project": "sf3_reconstruction",
