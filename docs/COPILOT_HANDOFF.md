@@ -1,5 +1,16 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 11 matching round 118
+
+Three routines add **1,808 unique US MAIN bytes**, reaching
+**845,140 / 1,150,196 (73.48%)** across 3,026 matched placements.
+`NPCCreateGenerator` adds 324 bytes and calls the previously matched
+`NPCResetToPathStart`. `EGSDisplayStopLevel` adds 156 bytes.
+`WeaponDrop` adds 1,328 bytes from a pinned MIT SF2 adaptation with
+no instruction-emitting inline assembly. Packed retail ingress and
+all direct providers were verified, with SDK ownership counted
+separately. No SDK, overlay, data, or regional credit changes.
+
 ## December 11 matching round 117
 
 `FindTarget` adds **1,240 unique US MAIN bytes**, reaching

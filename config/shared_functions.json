@@ -256,6 +256,90 @@
       "source_provenance": "MIT-licensed SF2 matched source at 0f6148c12740fd336c964e3ae74161d8dcfb9276 (blob 25a7b6acf7e74924ad884e5d6c55d0f8af47125e). Adapted SF3 candidate eligibility and data offsets; replaced all instruction-emitting assembly with C and empty scheduling constraints. All three native direct ingress sites and five direct providers are owned and verified."
     },
     {
+      "name": "NPCCreateGenerator",
+      "source_path": "src/recovered/npc_create_generator.c",
+      "address": "0x80082BAC",
+      "size": 324,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gGobjArray,gameObjectsInfo,gameObjectsModelInfo,generatorModelsReload,generatorInfosReload"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gGobjArray": "0x80121C00",
+        "gameObjectsInfo": "0x80121BFC",
+        "gameObjectsModelInfo": "0x801222EC",
+        "generatorModelsReload": "0x801222EC",
+        "generatorInfosReload": "0x80121BFC",
+        "EGSAnimHMDLinkModel": "0x800183EC",
+        "NPCResetToPathStart": "0x8007B2A0",
+        "GSActivateGameObject": "0x800A5CC8"
+      },
+      "unowned_alignment_pad": {"bytes": 12},
+      "target_sha256": "5c926e96a58fe9e38e9d914b77d1acf7064ec2b514755bf5a72f640391de3af3",
+      "source_provenance": "Fresh SF3 C from the USA retail interval immediately before NPCGenerate, with the established SF2 prototype name. Packed MAIN proof checks both native direct ingress sites and all three direct providers, including the newly owned NPCResetToPathStart. The apparent jump word at 0x800DAB5C is embedded HOG animation data, not code."
+    },
+    {
+      "name": "EGSDisplayStopLevel",
+      "source_path": "src/recovered/egs_display_stop_level.c",
+      "address": "0x80016F80",
+      "size": 156,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8",
+        "--absolute-externs=displayFlags,displayDrawMode,displayOrderingTable"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "displayFlags": "0x80123666",
+        "monitorCount": "0x80121944",
+        "displayDirty": "0x8012196E",
+        "displayTarget": "0x8012197C",
+        "displayBuffer": "0x80121964",
+        "displayCamera": "0x80121978",
+        "displayQueue": "0x80121970",
+        "displayDrawMode": "0x80123C06",
+        "displayOrderingTable": "0x80123CA0",
+        "displayMonitors": "0x80123660",
+        "EGSDisplayFlushCamera": "0x80017D88"
+      },
+      "target_sha256": "2678b7353497119ec6e19ca127c78c7edae90f9a384835b932a4455d2fb85851",
+      "source_provenance": "Fresh SF3 C with the existing EGSDisplayStopLevel binding name (also bound as EGSDisplayStopMonitors). Packed MAIN proof checks calls from iSysStartState and GameSysLevelStop and the owned EGSDisplayFlushCamera provider."
+    },
+    {
+      "name": "WeaponDrop",
+      "source_path": "src/recovered/weapon_drop.c",
+      "address": "0x80066208",
+      "size": 1328,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=dropObjectInfo,dropPlayer,dropOtherPlayer,dropDefaultCamera,dropMultiplayer"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "mWeaponUsed": "0x80132AF8",
+        "mWeaponAnimPool": "0x80132A80",
+        "mWeaponFramePool": "0x801325E8",
+        "dropObjectInfo": "0x80121BFC",
+        "dropPlayer": "0x8012D79C",
+        "dropOtherPlayer": "0x8012DD30",
+        "dropDefaultCamera": "0x8012D894",
+        "dropMultiplayer": "0x80122374",
+        "dropCallback": "0x80122470",
+        "gCameraArray": "0x80123660",
+        "EGSDisplayDeleteAnim": "0x80012E84",
+        "EGSDisplayAddAnim": "0x80012DE8",
+        "MatrixNormal_0": "0x800F95CC",
+        "EGSDisplayGetPointSector": "0x80017108",
+        "iWeaponAllocateAnim": "0x80065D1C"
+      },
+      "target_sha256": "0d20861ca10f2ce6e60d8d9a4cc713f528f639ee9bedaed636676be89bac9b56",
+      "source_provenance": "MIT-licensed SF2 matched source at 7a09276fe2cce9596cc1006471e2d0c7ed279640 (blob d71d4cdd8e9f00edb07afc2f01cf789398f799c0). Updated SF3 camera and player-state offsets, and replaced all instruction-emitting assembly with C and empty scheduling constraints. All five native ingress sites and five direct providers, including the independently owned MatrixNormal_0 SDK routine, were verified."
+    },
+    {
       "name": "PushScriptState",
       "source_path": "src/recovered/script_push_state.c",
       "source_project": "sf3_reconstruction",
