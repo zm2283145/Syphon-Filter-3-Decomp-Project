@@ -2033,6 +2033,41 @@
           "source_provenance": "Independently reconstructed from verified US OBJ_PARA.BNR. Writes the low seven mode bits while retaining bit seven, and reads an indexed MAIN .data word to set the leading byte. The table base and first word are bound; the table extent and contents are not claimed."
         },
         {
+          "name": "SF3ObjParaCheckVisibility",
+          "file_offset": 1464,
+          "size": 776,
+          "source_path": "src/recovered/obj_para_check_visibility.c",
+          "source_project": "sf2",
+          "target_sha256": "2b0d75288b4835574600c7b63b4cbc4195cde5f924ed951131d744260c696b0a",
+          "assembler_flags": ["--pic-local-jumps"],
+          "linker_symbols": {
+            "ParaPrimaryActor": "0x8012D79C",
+            "ParaSecondActor": "0x8012DD30",
+            "EGSMath_MatrixInvert": "0x80023BF4",
+            "SetRotMatrix": "0x80101CAC",
+            "SetTransMatrix": "0x80101C5C",
+            "FriendlyPreparePlayerAndCameraFaceListsBeforeUse": "0x800BC8C4",
+            "RotTrans": "0x80101C2C",
+            "FriendlyRevertPlayerAndCameraFaceListsAfterUse": "0x800BC960"
+          },
+          "call_sites": {
+            "EGSMath_MatrixInvert": [324],
+            "SetRotMatrix": [332],
+            "SetTransMatrix": [340],
+            "FriendlyPreparePlayerAndCameraFaceListsBeforeUse": [372],
+            "RotTrans": [580],
+            "FriendlyRevertPlayerAndCameraFaceListsAfterUse": [720]
+          },
+          "main_bss_direct_accesses": {
+            "ParaPrimaryActor": [["load_word", 48, 52]],
+            "ParaSecondActor": [["load_word", 68, 72]]
+          },
+          "relative_entry_chain": [[120, 1104], [1148, 1464]],
+          "incoming_sha256": "b69d01ea52716816be350274ddaf56f83774403d65c7994b20078fba3dd916d5",
+          "unowned_alignment_pad": {"bytes": 8},
+          "source_provenance": "MIT-licensed SF2 OBJ_PARA_05B8 from src/recovered/bnr_obj_para_visibility.c (blob 9e68e04d8fc9f99abc6af9c9e646ab557ffdf349), independently matched to the SF3 player visibility helper. The three GTE calls are to already-owned PsyQ exports."
+        },
+        {
           "name": "SF3ObjParaDetach",
           "file_offset": 8264,
           "size": 204,

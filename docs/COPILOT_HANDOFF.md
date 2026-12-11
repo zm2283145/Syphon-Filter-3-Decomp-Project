@@ -1,5 +1,13 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 11 matching round 96
+
+The OBJ_PARA player visibility helper adds **776 exact US overlay bytes**
+for **818,472 / 1,150,196 (71.16%)** across 2,988 matched placements. The
+SF2 port retains its MIT notice. The two MAIN player slots and three
+already-owned PsyQ exports are verified separately. Eight compiler fill
+bytes and the caller remain uncredited. No new data, regional, or SDK credit.
+
 ## December 11 matching round 95
 
 The interface border setup (500 bytes) and packet builder (272) add
