@@ -1,5 +1,14 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 80
+
+The OBJ_GLSS damage model selector matches `[+0x7AC, +0x844)`, adding
+152 overlay bytes for **804,864 / 1,150,196 (69.98%)** across 2,953
+matched placements. The verified dispatcher call at `+0x474` reaches
+the helper. It uses one-third and two-thirds damage thresholds and
+changes the model only when the selected state differs. Eight compiler
+fill bytes are excluded. No new data, regional, or SDK credit.
+
 ## December 10 matching round 79
 
 The OBJ_SNOW group creator matches `[+0x674, +0x74C)`, adding 216

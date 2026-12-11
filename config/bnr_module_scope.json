@@ -919,6 +919,20 @@
           "source_provenance": "Independently reconstructed from verified US OBJ_GLSS.BNR. Handles the glass detail flag and message 41 state update."
         },
         {
+          "name": "SF3ObjGlssUpdateModel",
+          "file_offset": 1964,
+          "size": 152,
+          "source_path": "src/recovered/obj_glss_update_model.c",
+          "target_sha256": "8c7a01b23aa29c29c0fb5bcd093fec463faa43004cde2e08fab4b5574a819252",
+          "assembler_flags": ["--pic-local-jumps"],
+          "linker_symbols": {"ObjectMultiStateSetModel": "0x8004780C"},
+          "call_sites": {"ObjectMultiStateSetModel": [128]},
+          "relative_entry_chain": [[1140, 1964]],
+          "incoming_sha256": "7ebe5740089f458e01ec4a4e7f0ea00e42a8f1c69758791c0266852220773ef6",
+          "unowned_alignment_pad": {"bytes": 8},
+          "source_provenance": "Independently reconstructed from verified US OBJ_GLSS.BNR. Selects the damage model using one-third and two-thirds thresholds, calling the setter only when the model state changes."
+        },
+        {
           "name": "SF3ObjGlssDestroyLinked",
           "file_offset": 2116,
           "size": 140,
