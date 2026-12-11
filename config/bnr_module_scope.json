@@ -2199,6 +2199,87 @@
           "source_provenance": "MIT-licensed SF2 OBJ_PARA_246C from src/recovered/bnr_obj_para.c (blob 83c877847c7e8606a870a9e3abe33cc0234c1ddd), independently matched to the SF3 route condition. Additional native entry at +0x29C0."
         },
         {
+          "name": "SF3ObjParaSetRouteVelocity",
+          "file_offset": 9540,
+          "size": 412,
+          "source_path": "src/recovered/obj_para_set_route_velocity.c",
+          "source_project": "sf2",
+          "target_sha256": "f52dd288837c6982d7be9ecd6879725c2fcbac95640ebdc88e15bd0b3b597e08",
+          "assembler_flags": ["--pic-local-jumps"],
+          "unowned_alignment_pad": {"bytes": 4},
+          "linker_symbols": {
+            "GTEMath_VectorNormal": "0x80010B14", "EGSMathFIXMul": "0x80010654",
+            "gameObjectsInfo": "0x80121BFC"
+          },
+          "call_sites": {"GTEMath_VectorNormal": [176], "EGSMathFIXMul": [228, 280, 336]},
+          "local_call_sites": {
+            "SF3ObjParaInitializeRoute": [32], "SF3ObjParaAdvanceRoute": [64], "SF3ObjParaCopyLinkVector": [116]
+          },
+          "main_word_loads": {
+            "gameObjectsInfo": {
+              "sites": [208, 212], "additional_sites": [[260, 264], [316, 320]],
+              "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+            }
+          },
+          "relative_entry_chain": [[76, 416], [416, 8640], [8736, 7060], [8064, 9540]],
+          "incoming_sha256": "a332a0fa2d853204df4023a0e51a342593f8e80f21c5f4b6d08b9126e6622afc",
+          "source_provenance": "MIT-licensed SF2 OBJ_PARA_2524 from src/recovered/bnr_obj_para.c (blob 83c877847c7e8606a870a9e3abe33cc0234c1ddd), independently matched to the SF3 route-velocity helper."
+        },
+        {
+          "name": "SF3ObjParaInitializeRoute",
+          "file_offset": 9952,
+          "size": 336,
+          "source_path": "src/recovered/obj_para_initialize_route.c",
+          "source_project": "sf2",
+          "target_sha256": "54606718eef90e1df55e2e94959efffe4b595bde1adcbb79825a72493e0c0674",
+          "assembler_flags": ["--pic-local-jumps"],
+          "linker_symbols": {"LevelGetPathInfo": "0x8002DF1C", "EGSMath_VectorModulus": "0x800231BC"},
+          "call_sites": {"LevelGetPathInfo": [56], "EGSMath_VectorModulus": [208]},
+          "local_call_sites": {"SF3ObjParaNextRoutePoint": [92], "SF3ObjParaReadRoutePoint": [128, 148]},
+          "relative_entry_chain": [[76, 416], [416, 8640], [8736, 7060], [8064, 9540], [9572, 9952]],
+          "incoming_sha256": "a118229adf90bd872e7e360f9307c909a72e7860ac4ff4e732018cf262a6c3eb",
+          "source_provenance": "MIT-licensed SF2 OBJ_PARA_26C0 from src/recovered/bnr_obj_para.c (blob 83c877847c7e8606a870a9e3abe33cc0234c1ddd), independently matched to the SF3 route initializer."
+        },
+        {
+          "name": "SF3ObjParaInterpolateRoute",
+          "file_offset": 10288,
+          "size": 284,
+          "source_path": "src/recovered/obj_para_interpolate_route.c",
+          "source_project": "sf2",
+          "target_sha256": "46dffce61982e52f47add467d5ac7524d63ca0c9d614e968328c780f2c899bb5",
+          "assembler_flags": ["--pic-local-jumps"],
+          "unowned_alignment_pad": {"bytes": 4},
+          "linker_symbols": {
+            "LevelGetPathInfo": "0x8002DF1C", "EGSMathFIXDiv": "0x80010698", "EGSMathFIXMul": "0x80010654"
+          },
+          "call_sites": {"LevelGetPathInfo": [36], "EGSMathFIXDiv": [96], "EGSMathFIXMul": [112, 128, 144]},
+          "local_call_sites": {"SF3ObjParaReadRoutePoint": [168]},
+          "relative_entry_chain": [[120, 1104], [1308, 2240], [2396, 6560], [6640, 10572], [10732, 10288]],
+          "incoming_sha256": "b1356204f9e5010c3e3ef15ce6b3036f1cce2db1fca184a4bfa2e398c49dc55e",
+          "source_provenance": "MIT-licensed SF2 OBJ_PARA_2810 from src/recovered/bnr_obj_para.c (blob 83c877847c7e8606a870a9e3abe33cc0234c1ddd), independently matched to the SF3 route-interpolation helper."
+        },
+        {
+          "name": "SF3ObjParaAdvanceRoute",
+          "file_offset": 10572,
+          "size": 200,
+          "source_path": "src/recovered/obj_para_advance_route.c",
+          "source_project": "sf2",
+          "target_sha256": "cf9838a70b7e38b525507461f846b92fb49d19029563dbd258d6cac9b9c077b9",
+          "assembler_flags": ["--pic-local-jumps"],
+          "unowned_alignment_pad": {"bytes": 8},
+          "linker_symbols": {"gameObjectsInfo": "0x80121BFC"},
+          "call_sites": {},
+          "local_call_sites": {
+            "SF3ObjParaCheckRouteCondition": [116], "SF3ObjParaInitializeRoute": [140], "SF3ObjParaInterpolateRoute": [160]
+          },
+          "main_word_loads": {
+            "gameObjectsInfo": {"sites": [56, 60], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"}
+          },
+          "relative_entry_chain": [[120, 1104], [1308, 2240], [2396, 6560], [6640, 10572]],
+          "incoming_sha256": "c519d950ceba0edc4c5dc84672e34088767ef7c6c3b35a4bb1f373754aa8008a",
+          "source_provenance": "MIT-licensed SF2 OBJ_PARA_292C from src/recovered/bnr_obj_para.c (blob 83c877847c7e8606a870a9e3abe33cc0234c1ddd), independently matched to SF3 route advancement. Its third incoming argument is forwarded unchanged to the route condition."
+        },
+        {
           "name": "SF3ObjParaCopyLinkVector",
           "file_offset": 10772,
           "size": 48,

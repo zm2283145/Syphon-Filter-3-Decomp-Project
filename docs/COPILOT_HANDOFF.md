@@ -1,5 +1,15 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 11 matching round 98
+
+Four OBJ_PARA route helpers (velocity 412 bytes, initialization 336,
+interpolation 284, advancement 200) add **1,232 exact US overlay bytes**,
+reaching **820,424 / 1,150,196 (71.33%)** across 2,995 matched placements.
+The SF2 ports retain their MIT notices. Route advancement forwards the
+native third argument to the already-matched route condition. Unmatched
+callers and 16 bytes of compiler fill remain uncredited. No new data,
+regional, or SDK credit.
+
 ## December 11 matching round 97
 
 The OBJ_PARA opening progression (380 bytes), stop/list transition (156),
