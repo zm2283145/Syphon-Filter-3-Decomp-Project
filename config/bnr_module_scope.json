@@ -304,6 +304,42 @@
       },
       "functions": [
         {
+          "name": "SF3ObjDorpLinkedState",
+          "file_offset": 2244,
+          "size": 884,
+          "source_path": "src/recovered/obj_dorp_linked_state.c",
+          "source_project": "sf2",
+          "target_sha256": "0baec6b4d69467ee86cbe077eeac8b8ee81e5437459f293452ce4522ccb24cc3",
+          "compiler_extra_flags": ["-ffixed-23"],
+          "assembler_flags": ["--pic-local-jumps"],
+          "unowned_alignment_pad": {"bytes": 12},
+          "linker_symbols": {
+            "PathHandleEx": "0x8003AD70", "SysPostMessage": "0x8002B608",
+            "EGSDisplayRemoveDamage": "0x8001761C", "ElevatorDoorStopCheck": "0x800AF31C",
+            "gameObjectsInfo": "0x80121BFC", "gGobjArray": "0x80121C00",
+            "sf_level_index_8012E2C4": "0x8012E2C4", "DoorPrimaryActor": "0x8012D79C",
+            "gMultiPlayerFlag": "0x80122374", "DoorSecondActor": "0x8012DD30"
+          },
+          "call_sites": {
+            "PathHandleEx": [96, 216], "SysPostMessage": [428],
+            "EGSDisplayRemoveDamage": [652], "ElevatorDoorStopCheck": [772]
+          },
+          "local_call_sites": {"SF3ObjDorpChangeSong": [684]},
+          "main_word_loads": {
+            "gameObjectsInfo": {"sites": [140, 144], "additional_sites": [[804, 808]], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"},
+            "gGobjArray": {"sites": [180, 184], "additional_sites": [[488, 492]], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"}
+          },
+          "main_bss_direct_accesses": {
+            "sf_level_index_8012E2C4": [["load_halfword", 632, 636]],
+            "DoorPrimaryActor": [["load_word", 692, 696]],
+            "gMultiPlayerFlag": [["load_byte", 720, 724]],
+            "DoorSecondActor": [["load_word", 740, 744]]
+          },
+          "relative_entry_chain": [[156, 2244]],
+          "incoming_sha256": "b449922e9a5252bf02354d1fa6d97d3b570b62dd93194ed08b7041c524b85571",
+          "source_provenance": "MIT-licensed SF2 linked state (blob 131f2fa209c16e2cca5fc25d6bf676c946e61cfd), independently adapted and verified against packed SF3 OBJ_DORP. The SF3 level-specific display-damage call and linked song helper are already owned. Also called at +0x5F0."
+        },
+        {
           "name": "SF3ObjDorpStartSongs",
           "file_offset": 3128,
           "size": 176,
@@ -561,6 +597,30 @@
         "sha256": "3a10405fa1c603e29e4e50d75d9bbb44218454ee5664fdfdd2856ce15638c345"
       },
       "functions": [
+        {
+          "name": "SF3ObjElevUpdatePath",
+          "file_offset": 1480,
+          "size": 384,
+          "source_path": "src/recovered/obj_elev_update_path.c",
+          "target_sha256": "ba2be96e8adf5f39b1d0a16d4579825c1e9356be8ac00db2f68634e79413eafd",
+          "assembler_flags": ["--pic-local-jumps"],
+          "linker_symbols": {
+            "PathHandleEx": "0x8003AD70", "SysPostMessage": "0x8002B608",
+            "pathContext": "0x80116D20", "gExeTick": "0x80122354"
+          },
+          "call_sites": {"PathHandleEx": [88], "SysPostMessage": [140, 328]},
+          "local_call_sites": {
+            "SF3ObjElevClearFlagTwo": [200, 252], "SF3ObjElevSetFlagTwo": [236],
+            "SF3ObjElevChangeSong": [344]
+          },
+          "main_word_addresses": {
+            "pathContext": {"sites": [56, 60], "first_word_sha256": "2385b2772b668a99005ca6136ff00311e78c8c8a97b302c9548fe08fe808dd3d"}
+          },
+          "main_bss_direct_accesses": {"gExeTick": [["load_word", 152, 156]]},
+          "relative_entry_chain": [[196, 1480]],
+          "incoming_sha256": "3fbd1016ef06b9d4ada92981d01ad2c700b7b86a29d05953690895d6ba56c015",
+          "source_provenance": "Independently authored against SF3 US OBJ_ELEV after screening SF1's distinct implementation. Calls three already-owned same-module providers. Also called at +0x8E4."
+        },
         {
           "name": "SF3ObjElevClearFlagTwo",
           "file_offset": 1864,
@@ -2957,6 +3017,27 @@
           "incoming_sha256": "67b079841dadfa387d25299af974d2da06c017f5fe8782226876a857edfa6997",
           "unowned_alignment_pad": {"bytes": 12},
           "source_provenance": "Adapted from the MIT-licensed SF2 OBJ_TGT_0854 at b33ccf7970b4af413c9ed385bbb01de331a139ca; independently verified against SF3 US packed OBJ_TGT.BNR at +0x850. MAIN rand remains SDK-owned."
+        },
+        {
+          "name": "SF3ObjTgtAdvancePath",
+          "file_offset": 3092,
+          "size": 220,
+          "source_path": "src/recovered/obj_tgt_advance_path.c",
+          "target_sha256": "20defddfa27cabc77a8ccc37405e193db6059e83f04e3564be2802cb6c9086df",
+          "unowned_alignment_pad": {"bytes": 4},
+          "linker_symbols": {
+            "ParticleExplosion": "0x80072914", "PathHandleEx": "0x8003AD70",
+            "gExeTick": "0x80122354", "gExploDir": "0x80116D40", "pathContext": "0x80116D20"
+          },
+          "call_sites": {"ParticleExplosion": [108], "PathHandleEx": [148]},
+          "main_bss_direct_accesses": {"gExeTick": [["load_word", 0, 4]]},
+          "main_word_addresses": {
+            "gExploDir": {"sites": [68, 72], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"},
+            "pathContext": {"sites": [120, 124], "first_word_sha256": "2385b2772b668a99005ca6136ff00311e78c8c8a97b302c9548fe08fe808dd3d"}
+          },
+          "relative_entry_chain": [[188, 3092]],
+          "incoming_sha256": "51dcf60af387d4b9c4d8645d0fd67cacbbe42204e17873691dd238685ba9ddbb",
+          "source_provenance": "Independently authored against SF3 US OBJ_TGT using the existing SF3 fall routine's particle setup. Advances the path and updates the object flags on arrival."
         },
         {
           "name": "SF3ObjTgtShowFire",

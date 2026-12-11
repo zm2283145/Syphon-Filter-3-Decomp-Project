@@ -1,5 +1,16 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 11 matching round 102
+
+The elevator path update (384 B), linked-door state (884 B), and
+target path advance (220 B) add **1,488 unique US overlay bytes**,
+reaching **824,264 / 1,150,196 (71.66%)** across 3,003 matched
+placements. Each uses the now-owned `PathHandleEx`; packed ingress,
+MAIN and local callees, and compiler output at both link bases were
+verified. The SF2 linked-door port retains its MIT notice. Repeated
+FOG copies, unowned callers, referenced data, and alignment fill add
+no credit.
+
 ## December 11 matching round 101
 
 `PathHandleEx` adds **1,032 exact US MAIN bytes**, reaching
