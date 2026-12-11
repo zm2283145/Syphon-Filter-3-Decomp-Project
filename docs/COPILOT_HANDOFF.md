@@ -2,20 +2,18 @@
 
 ## December 11 matching round 129
 
-Three routines add **2,172 unique US code bytes**, reaching
-**866,620 / 1,150,196 (75.35%)** across 3,050 matched placements.
+`InitCasRetailTables` adds **356 unique US INIT code bytes**, reaching
+**864,804 / 1,150,196 (75.19%)** across 3,048 matched placements.
 
-| Routine | MAIN bytes | INIT bytes |
-|---|---:|---:|
-| `ParticleWind` | 660 | 0 |
-| `iInterfaceDoScope` | 1,156 | 0 |
-| `InitCasRetailTables` | 0 | 356 |
+Packed INIT verifies the initializer's call from `InitFunction_0479C` and
+adjacent bounds; packed MAIN confirms its CAS action, animation, and sequence
+tables. No MAIN, SDK, data, or regional credit is added.
 
-Packed MAIN verifies the two pinned MIT SF2 adaptations, their native
-callers, owned providers, and data references. Packed INIT verifies the
-initializer's call from `InitFunction_0479C` and adjacent bounds; packed MAIN
-confirms its CAS action, animation, and sequence tables. No SDK, data, or
-regional credit is added.
+This forward correction withdraws `ParticleWind` (660 bytes) and
+`iInterfaceDoScope` (1,156 bytes). Both rebuilt byte-for-byte, but their
+instruction-emitting inline assembly is outside the approved exceptions and
+does not qualify for recovered C credit. Their original publication remains
+in history at `26568836`.
 
 ## December 11 matching round 128
 

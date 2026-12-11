@@ -34699,32 +34699,6 @@
       "unowned_alignment_pad": {"bytes": 12}
     },
     {
-      "name": "iInterfaceDoScope",
-      "address": "0x80063358",
-      "size": 1156,
-      "source_path": "src/recovered/i_interface_do_scope.c",
-      "compiler": "gcc-2.7.2-psx",
-      "assembler_flags": ["--expand-div"],
-      "linker_symbols": {
-        "gGobjArray": "0x80121C00",
-        "gMultiPlayerFlag": "0x80122374",
-        "scopeMessages": "0x8013C36C",
-        "scopeWindows": "0x80117478",
-        "sprintf": "0x800F3170",
-        "TextIsStringShowing": "0x800A9E44",
-        "TextReplaceString": "0x800AAC9C",
-        "TextAddString": "0x800A9768",
-        "TextChangeStringDuration": "0x800AA4F4",
-        "iModifyTargetAnimateFactor": "0x8005BF44",
-        "rsin": "0x800F9344",
-        "rcos": "0x800F92A4"
-      },
-      "target_sha256": "c5f9e2912c7e72c316f5fdcdea0d87ef7ef320539b7960ac609704d04b36c31f",
-      "unowned_alignment_pad": {"bytes": 12},
-      "source_project": "sf2",
-      "source_provenance": "MIT-licensed SF2 matched C, sf2_interface_do_scope.c at 119ca3add5b5609c696b846aa1ec154b4925527e (blob 0fbc2ad2fd4adfad50b882f60a26ea5b749e7ef0), adapted to SF3 HUD and player offsets and the larger stack label. Packed MAIN verifies the InterfaceUpdate call at 0x8005DD64, eight owned callees and the four data bindings."
-    },
-    {
       "name": "iInterfaceAddMessageWindow",
       "source_path": "src/recovered/interface_add_message_window.c",
       "source_project": "sf3_reconstruction",
@@ -53868,33 +53842,6 @@
         "bytes": 12
       },
       "target_sha256": "e6b3384df15cfb700e7791ee2cf57eb99dc7595b2841cd74996953a1e32410f7"
-    },
-    {
-      "name": "ParticleWind",
-      "address": "0x80072680",
-      "size": 660,
-      "source_path": "src/recovered/particle_wind.c",
-      "compiler": "gcc-2.7.2-psx",
-      "assembler_flags": ["--dont-force-G0", "--absolute-externs=cosTable,particleWind"],
-      "linker_symbols": {
-        "_gp": "0x80121938",
-        "phaseY0": "0x80122488",
-        "phaseY1": "0x8012248A",
-        "phase0": "0x8012248C",
-        "phase1": "0x8012248E",
-        "phase2": "0x80122490",
-        "phase3": "0x80122492",
-        "phase4": "0x80122494",
-        "phase5": "0x80122496",
-        "phase6": "0x80122498",
-        "phase7": "0x8012249A",
-        "cosTable": "0x80136930",
-        "particleWind": "0x80136920"
-      },
-      "target_sha256": "482445cc04ca39c3791923a662c18d4f43ad2c2c5bb03c6184b3845c5ce27050",
-      "unowned_alignment_pad": {"bytes": 12},
-      "source_project": "sf2",
-      "source_provenance": "MIT-licensed SF2 matched C, sf2_particle_wind.c at 119ca3add5b5609c696b846aa1ec154b4925527e (blob 6fbbd3cf95006d67f236ef997aded3dc63f70909), rebound to SF3 phase and wind globals. Packed MAIN verifies the ParticleUpdate call at 0x80079314, both adjacent routines, and the phase, cosine table and wind output references."
     },
     {
       "address": "0x80072914",
