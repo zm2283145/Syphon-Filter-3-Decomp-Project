@@ -31,19 +31,19 @@ def branch_target(instruction, offset):
     return offset + 4 + 4 * displacement
 
 
-def initialized_word(address, sections):
+def word_in_sections(address, sections):
     return not address & 3 and any(int(section["start"], 16) <= address <= int(section["end"], 16) - 4
                                    for section in sections)
 
 
-def verify_word_address(body, sites, address, sections):
+def verify_direct_word_reference(body, sites, address, sections, opcode):
     upper_site, lower_site = sites
     upper, lower = (word(body, site) for site in sites)
     register = (upper >> 16) & 31
     if (lower_site != upper_site + 4 or upper >> 26 != 15 or (upper >> 21) & 31
-            or not register or lower >> 26 != 9 or ((lower >> 21) & 31) != register
-            or ((lower >> 16) & 31) != register or not initialized_word(address, sections)):
-        raise ValueError("Invalid BNR MAIN word address")
+            or not register or lower >> 26 != opcode or ((lower >> 21) & 31) != register
+            or ((lower >> 16) & 31) != register or not word_in_sections(address, sections)):
+        raise ValueError("Invalid BNR MAIN direct word reference")
     low = (lower & 0x7FFF) - (lower & 0x8000)
     check(((upper & 0xFFFF) << 16) + low, address, "BNR MAIN word address")
 
@@ -59,7 +59,7 @@ def verify_indexed_word_load(body, sites, address, sections):
             or add >> 26 or (add & 0x7FF) != 0x21 or ((add >> 11) & 31) != base
             or {(add >> 21) & 31, (add >> 16) & 31} != {base, index}
             or load >> 26 != 0x23 or ((load >> 21) & 31) != base
-            or not initialized_word(address, sections)):
+            or not word_in_sections(address, sections)):
         raise ValueError("Invalid BNR MAIN indexed word load")
     low = (load & 0x7FFF) - (load & 0x8000)
     check(((upper & 0xFFFF) << 16) + low, address, "BNR MAIN indexed word load address")
@@ -70,17 +70,21 @@ def verify_body(row, body):
     check(len(body), row["size"], "BNR body length")
     check(sha256(body), row["target_sha256"], "BNR body SHA256")
     stores = row.get("main_bss_word_stores", {})
-    loads = row.get("main_indexed_word_loads", {})
+    indexed = row.get("main_indexed_word_loads", {})
     addresses = row.get("main_word_addresses", {})
-    bindings = set(row["call_sites"]) | set(stores) | set(loads) | set(addresses)
+    loads = row.get("main_word_loads", {})
+    bss_indexed = row.get("main_bss_indexed_word_loads", {})
+    references = (row["call_sites"], stores, indexed, addresses, loads, bss_indexed)
+    bindings = set().union(*references)
     check(bindings, set(row["linker_symbols"]), "BNR named symbol bindings")
-    if len(bindings) != len(row["call_sites"]) + len(stores) + len(loads) + len(addresses):
+    if len(bindings) != sum(map(len, references)):
         raise ValueError("BNR symbol cannot bind more than one reference type")
-    if stores or loads or addresses:
+    if stores or indexed or addresses or loads or bss_indexed:
         scope = main_data_scope()
-    if stores:
+    if stores or bss_indexed:
         start = scope["sections"][-1]["end"]
-        end = next(row["end"] for row in scope["excluded"] if row["start"] == start)
+        bss = next(section for section in scope["excluded"] if section["start"] == start)
+    if stores:
         store_sites = set()
         for symbol, sites in stores.items():
             upper_site, store_site = sites
@@ -89,19 +93,22 @@ def verify_body(row, body):
             address = int(row["linker_symbols"][symbol], 16)
             base = (upper >> 16) & 31
             if (store_site != upper_site + 4 or store_site in store_sites
-                    or address & 3 or not int(start, 16) <= address <= int(end, 16) - 4
+                    or not word_in_sections(address, (bss,))
                     or upper >> 26 != 15 or (upper >> 21) & 31 or not base or store >> 26 != 0x2B
                     or ((store >> 21) & 31) != base):
                 raise ValueError(f"Invalid BNR MAIN BSS store: {symbol}")
             low = (store & 0x7FFF) - (store & 0x8000)
             check(((upper & 0xFFFF) << 16) + low, address, "BNR MAIN BSS store address")
             store_sites.add(store_site)
-    for symbol, evidence in loads.items():
+    for symbol, evidence in indexed.items():
         verify_indexed_word_load(body, evidence["sites"], int(row["linker_symbols"][symbol], 16),
                                  scope["sections"])
-    for symbol, evidence in addresses.items():
-        verify_word_address(body, evidence["sites"], int(row["linker_symbols"][symbol], 16),
-                            scope["sections"])
+    for symbol, sites in bss_indexed.items():
+        verify_indexed_word_load(body, sites, int(row["linker_symbols"][symbol], 16), (bss,))
+    for entries, opcode in ((addresses, 0x09), (loads, 0x23)):
+        for symbol, evidence in entries.items():
+            verify_direct_word_reference(body, evidence["sites"], int(row["linker_symbols"][symbol], 16),
+                                         scope["sections"], opcode)
     calls = {}
     for symbol, sites in row["call_sites"].items():
         address = int(row["linker_symbols"][symbol], 16)
@@ -231,7 +238,7 @@ def verify_originals(modules, image, executable):
                     check(int(reference["address"], 16), int(address, 16), "BNR MAIN reference entry")
                     check(sha256(native(int(address, 16), reference["size"])),
                           reference["target_sha256"], "BNR MAIN reference SHA256")
-                for field in ("main_indexed_word_loads", "main_word_addresses"):
+                for field in ("main_indexed_word_loads", "main_word_addresses", "main_word_loads"):
                     for symbol, evidence in row.get(field, {}).items():
                         address = int(row["linker_symbols"][symbol], 16)
                         check(sha256(native(address, 4)), evidence["first_word_sha256"],

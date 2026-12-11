@@ -2258,6 +2258,21 @@
           "source_provenance": "Independently reconstructed from verified US OBJ_VEH.BNR. Hides the vehicle, posts message 23 and registers the native S7-relative callback at +0x13C8. Also called at +0x15B8."
         },
         {
+          "name": "SF3ObjVehStopLoop",
+          "file_offset": 5616,
+          "size": 184,
+          "source_path": "src/recovered/obj_veh_stop_loop.c",
+          "target_sha256": "f6a4ab561e3c6a72f8dc0086613930ed2806bcbb0d5eb409e837b7734d568797",
+          "linker_symbols": {"ObjectGetSong": "0x80045E48", "snd_IsSoundALooper": "0x800FC9F0", "SysStopSong": "0x8008FCD8", "gameObjectsInfo": "0x80121BFC", "mSndBankList": "0x80138878"},
+          "call_sites": {"ObjectGetSong": [80], "snd_IsSoundALooper": [132], "SysStopSong": [156]},
+          "main_word_loads": {"gameObjectsInfo": {"sites": [52, 56], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"}},
+          "main_bss_indexed_word_loads": {"mSndBankList": [116, 120, 124, 128]},
+          "timer_registrar": "SF3ObjVehStartSoundCheck",
+          "incoming_sha256": "d2eeb586359afed8ca8de0c68f07fa16a3ed19319608470253269a77b8e62c78",
+          "unowned_alignment_pad": {"bytes": 8},
+          "source_provenance": "Independently reconstructed from verified US OBJ_VEH.BNR. Looks up the vehicle song and stops it if its sound-bank entry loops. No new MAIN data credit."
+        },
+        {
           "name": "SF3ObjVehStartSoundCheck",
           "file_offset": 5800,
           "size": 80,
@@ -2270,7 +2285,7 @@
           "call_sites": {"ObjectStartAmbientSoundCheck": [32], "SysExeTickQueueTimer": [52]},
           "relative_entry_chain": [[224, 5244], [5528, 5880], [6816, 5800]],
           "incoming_sha256": "00155ff8a4736d38f52c194625954060c6f322c10546da196a65a3297653fef8",
-          "source_provenance": "Independently reconstructed from verified US OBJ_VEH.BNR. MAIN dispatcher supplies the module base in S7. The helper registers the native callback at S7 + 0x15F0 (184-byte SHA-256 f6a4ab561e3c6a72f8dc0086613930ed2806bcbb0d5eb409e837b7734d568797); that callback stays unmatched."
+          "source_provenance": "Independently reconstructed from verified US OBJ_VEH.BNR. MAIN dispatcher supplies the module base in S7. The helper registers the native callback at S7 + 0x15F0."
         },
         {
           "name": "SF3ObjVehReadMode",

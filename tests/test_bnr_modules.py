@@ -16,7 +16,7 @@ class BnrModuleScopeTests(unittest.TestCase):
         modules = progress.bnr_modules()
         self.assertEqual(len(modules), 26)
         units = progress.bnr_overlay_units()
-        self.assertEqual(len(units), 53)
+        self.assertEqual(len(units), 54)
         self.assertEqual(sum(unit["size"] for unit in units), 73008)
         recovered = [unit for unit in units if unit["recovered"]]
         self.assertEqual([(u["file"], u["offset"], u["size"]) for u in recovered],
@@ -28,7 +28,8 @@ class BnrModuleScopeTests(unittest.TestCase):
                            (0x2A44, 20), (0x2A58, 32))] +
                          [("BNR/OBJ_TGT.BNR", 0xCF0, 112), ("BNR/OBJ_TGT.BNR", 0xD60, 84)] +
                          [("BNR/OBJ_VEH.BNR", start, size) for start, size in
-                          ((0xC84, 84), (0x13C8, 72), (0x1410, 108), (0x16A8, 80), (0x221C, 68))])
+                          ((0xC84, 84), (0x13C8, 72), (0x1410, 108), (0x15F0, 184), (0x16A8, 80),
+                           (0x221C, 68))])
         self.assertEqual([(u["offset"], u["offset"] + u["size"]) for u in units
                           if u["file"] == "BNR/OBJ_PARA.BNR"],
                          [(0, 0x1BC), (0x1BC, 0x1D4), (0x1D4, 0x2A8), (0x2A8, 0x2D4), (0x2D4, 0x2048),
@@ -38,7 +39,7 @@ class BnrModuleScopeTests(unittest.TestCase):
         self.assertEqual([(u["offset"], u["offset"] + u["size"]) for u in units
                           if u["file"] == "BNR/OBJ_VEH.BNR"],
                          [(0, 0xC84), (0xC84, 0xCD8), (0xCD8, 0x13C8), (0x13C8, 0x1410),
-                          (0x1410, 0x147C), (0x147C, 0x16A8),
+                          (0x1410, 0x147C), (0x147C, 0x15F0), (0x15F0, 0x16A8),
                           (0x16A8, 0x16F8), (0x16F8, 0x221C),
                           (0x221C, 0x2260), (0x2260, 0x2D28)])
         self.assertEqual([(u["offset"], u["offset"] + u["size"]) for u in units
@@ -116,6 +117,41 @@ class BnrModuleScopeTests(unittest.TestCase):
                 row = dict(size=len(body), target_sha256=hashlib.sha256(body).hexdigest(),
                            call_sites={}, linker_symbols={"data": address},
                            main_word_addresses={"data": {"sites": [0, 4]}})
+                if valid:
+                    verify_body(row, body)
+                else:
+                    with self.assertRaises(ValueError):
+                        verify_body(row, body)
+
+    def test_initialized_word_load_requires_native_load_register_and_data_scope(self):
+        for lower, address, valid in (
+            (0x8C631BFC, "0x80121BFC", True),
+            (0x24631BFC, "0x80121BFC", False),
+            (0x8C831BFC, "0x80121BFC", False),
+            (0x8C632354, "0x80122354", False),
+        ):
+            with self.subTest(address=address, lower=lower):
+                body = struct.pack("<4I", 0x3C038012, lower, 0x03E00008, 0)
+                row = dict(size=len(body), target_sha256=hashlib.sha256(body).hexdigest(),
+                           call_sites={}, linker_symbols={"pointer": address},
+                           main_word_loads={"pointer": {"sites": [0, 4]}})
+                if valid:
+                    verify_body(row, body)
+                else:
+                    with self.assertRaises(ValueError):
+                        verify_body(row, body)
+
+    def test_bss_indexed_load_excludes_initialized_and_overlay_regions(self):
+        for upper, load, address, valid in (
+            (0x3C018014, 0x8C248878, "0x80138878", True),
+            (0x3C018011, 0x8C246CD0, "0x80116CD0", False),
+            (0x3C018015, 0x8C246950, "0x80156950", False),
+        ):
+            with self.subTest(address=address):
+                body = struct.pack("<6I", 0x00021080, upper, 0x00220821, load, 0x03E00008, 0)
+                row = dict(size=len(body), target_sha256=hashlib.sha256(body).hexdigest(),
+                           call_sites={}, linker_symbols={"banks": address},
+                           main_bss_indexed_word_loads={"banks": [0, 4, 8, 12]})
                 if valid:
                     verify_body(row, body)
                 else:

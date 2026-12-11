@@ -1,5 +1,15 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 61
+
+`SF3ObjVehStopLoop` matches OBJ_VEH `[+0x15F0, +0x16A8)`, adding
+184 overlay bytes for **802,044 / 1,150,196 (69.73%)** across 2,930
+matched placements. The verified timer registrar passes `S7 + 0x15F0`.
+The callback looks up the vehicle song and stops it only if it loops.
+The matcher verifies the initialized `gameObjectsInfo` pointer load
+and the indexed `mSndBankList` load from MAIN BSS. Eight identical packed
+copies count once; no MAIN data, regional, SDK, or compiler fill credit.
+
 ## December 10 matching round 60
 
 `SF3ObjTgtHideFire` matches OBJ_TGT `[+0xD60, +0xDB4)`, adding 84
