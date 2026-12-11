@@ -1,5 +1,16 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 52
+
+Two OBJ_VEH helpers add 164 overlay bytes for
+**800,924 / 1,150,196 (69.63%)** across 2,920 matched placements.
+`SF3ObjVehSetDisplayMode` `[+0xC84, +0xCD8)` updates a flag nibble and
+conditionally shows animation detail. `SF3ObjVehStartSoundCheck`
+`[+0x16A8, +0x16F8)` registers a timer with the module-relative callback
+at `S7 + 0x15F0`. The callback and twelve compiler fill bytes are excluded.
+Both bodies count once across eight packed placements; no new data,
+regional, or SDK credit.
+
 ## December 10 matching round 51
 
 `SF3ObjVehReadMode` matches OBJ_VEH `[+0x221C, +0x2260)`, adding 68

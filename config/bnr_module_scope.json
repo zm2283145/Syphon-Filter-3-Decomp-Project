@@ -2122,6 +2122,34 @@
       },
       "functions": [
         {
+          "name": "SF3ObjVehSetDisplayMode",
+          "file_offset": 3204,
+          "size": 84,
+          "source_path": "src/recovered/obj_veh_display_mode.c",
+          "target_sha256": "f26c2c919ccd44ea72cf70e235f89c062194b2be1dd8c3d5e15ab62ceaeddfa6",
+          "unowned_alignment_pad": {"bytes": 12},
+          "linker_symbols": {"EGSAnimShowDetailDef": "0x80018384"},
+          "call_sites": {"EGSAnimShowDetailDef": [60]},
+          "relative_entry_chain": [[2236, 3964], [4056, 3204]],
+          "incoming_sha256": "c85c19114d943779ae9215e541a2d2eebd3d8fff6d172850da1c4bea590082c6",
+          "source_provenance": "Independently reconstructed from verified US OBJ_VEH.BNR. Replaces one flag nibble and makes the native animation-detail show call when the required flag is set."
+        },
+        {
+          "name": "SF3ObjVehStartSoundCheck",
+          "file_offset": 5800,
+          "size": 80,
+          "source_path": "src/recovered/obj_veh_start_sound.c",
+          "target_sha256": "7ef256309927ff5dfbb5806098e217aabcf75ae3398e47275354bcbf656e0f2b",
+          "linker_symbols": {
+            "ObjectStartAmbientSoundCheck": "0x80046050",
+            "SysExeTickQueueTimer": "0x8002D0A8"
+          },
+          "call_sites": {"ObjectStartAmbientSoundCheck": [32], "SysExeTickQueueTimer": [52]},
+          "relative_entry_chain": [[224, 5244], [5528, 5880], [6816, 5800]],
+          "incoming_sha256": "00155ff8a4736d38f52c194625954060c6f322c10546da196a65a3297653fef8",
+          "source_provenance": "Independently reconstructed from verified US OBJ_VEH.BNR. MAIN dispatcher supplies the module base in S7. The helper registers the native callback at S7 + 0x15F0 (184-byte SHA-256 f6a4ab561e3c6a72f8dc0086613930ed2806bcbb0d5eb409e837b7734d568797); that callback stays unmatched."
+        },
+        {
           "name": "SF3ObjVehReadMode",
           "file_offset": 8732,
           "size": 68,
