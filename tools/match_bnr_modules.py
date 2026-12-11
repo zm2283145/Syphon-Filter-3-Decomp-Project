@@ -108,14 +108,16 @@ def verify_body(row, body, local_targets=None):
     loads = row.get("main_word_loads", {})
     bss_indexed = row.get("main_bss_indexed_word_loads", {})
     bss_direct = row.get("main_bss_direct_accesses", {})
-    references = (row["call_sites"], stores, indexed, addresses, loads, bss_indexed, bss_direct)
+    bss_addresses = row.get("main_bss_word_addresses", {})
+    references = (row["call_sites"], stores, indexed, addresses, loads, bss_indexed, bss_direct,
+                  bss_addresses)
     bindings = set().union(*references)
     check(bindings, set(row["linker_symbols"]), "BNR named symbol bindings")
     if len(bindings) != sum(map(len, references)):
         raise ValueError("BNR symbol cannot bind more than one reference type")
-    if stores or indexed or addresses or loads or bss_indexed or bss_direct:
+    if stores or indexed or addresses or loads or bss_indexed or bss_direct or bss_addresses:
         scope = main_data_scope()
-    if stores or bss_indexed or bss_direct:
+    if stores or bss_indexed or bss_direct or bss_addresses:
         start = scope["sections"][-1]["end"]
         bss = next(section for section in scope["excluded"] if section["start"] == start)
     if stores or bss_direct:
@@ -136,6 +138,9 @@ def verify_body(row, body, local_targets=None):
                                  scope["sections"])
     for symbol, sites in bss_indexed.items():
         verify_indexed_word_load(body, sites, int(row["linker_symbols"][symbol], 16), (bss,))
+    for symbol, sites in bss_addresses.items():
+        verify_direct_word_reference(body, sites, int(row["linker_symbols"][symbol], 16),
+                                     (bss,), 0x09)
     for entries, opcode in ((addresses, 0x09), (loads, 0x23)):
         for symbol, evidence in entries.items():
             sites = (evidence["sites"], *evidence.get("additional_sites", []))

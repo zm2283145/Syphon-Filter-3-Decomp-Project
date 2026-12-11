@@ -1748,6 +1748,21 @@
           "source_provenance": "Independently reconstructed from verified US OBJ_PARA.BNR. The two absolute LUI/SW pairs clear words in MAIN BSS; the labels describe addresses without assigning gameplay ownership. No BSS credit."
         },
         {
+          "name": "SF3ObjParaResetMotion",
+          "file_offset": 468,
+          "size": 136,
+          "source_path": "src/recovered/obj_para_reset_motion.c",
+          "target_sha256": "af17b1675078133ee1fd7404a625ba8f081665d1813fddaea86f23f2ca4bbf42",
+          "linker_symbols": {"MovementGobjInit": "0x80068D78", "PhysicsGobjBasicInit": "0x8003A5F4", "EGSListAdd": "0x80026460", "gCounterCallbackList": "0x80122394"},
+          "call_sites": {"MovementGobjInit": [68], "PhysicsGobjBasicInit": [84], "EGSListAdd": [108]},
+          "local_call_sites": {"SF3ObjParaUpdateMode": [28]},
+          "main_bss_word_addresses": {"gCounterCallbackList": [92, 96]},
+          "relative_entry_chain": [[400, 468]],
+          "incoming_sha256": "599688c1d33c8549a4e5a79a348179300fdf01e746085851753b3349496f55ad",
+          "unowned_alignment_pad": {"bytes": 8},
+          "source_provenance": "Independently reconstructed from verified US OBJ_PARA.BNR. Resets mode, reinitializes movement and physics, and registers the object in the MAIN counter-callback list."
+        },
+        {
           "name": "SF3ObjParaResetDetail",
           "file_offset": 604,
           "size": 76,
@@ -2656,6 +2671,21 @@
           "incoming_sha256": "2ae6074f73505476708bea1faae362ce52b222ed964d14a70f73791bf6bf035e",
           "unowned_alignment_pad": {"bytes": 12},
           "source_provenance": "Independently reconstructed from verified US OBJ_VEH.BNR. Clears the enabled flag, reads the mode through an owned same-module call, and hides one or more fire effects."
+        },
+        {
+          "name": "SF3ObjVehStopFireSound",
+          "file_offset": 9716,
+          "size": 104,
+          "source_path": "src/recovered/obj_veh_stop_fire_sound.c",
+          "target_sha256": "b0fd1db0e9f82cc54bb62b0c0afaf5bfc9aa5eb7109c792c3c9b4bca5c22ddfe",
+          "assembler_flags": ["--pic-local-jumps"],
+          "linker_symbols": {"ObjectSmallFireSndStop": "0x800484D0", "ObjectMedFireSndStop": "0x80048544"},
+          "call_sites": {"ObjectSmallFireSndStop": [60], "ObjectMedFireSndStop": [76]},
+          "local_call_sites": {"SF3ObjVehDisableFire": [16]},
+          "relative_entry_chain": [[824, 11228], [11424, 9716]],
+          "incoming_sha256": "98b9bae2dd7d6047d7355482220f2250332d15cfdac45b335c269e4981582429",
+          "unowned_alignment_pad": {"bytes": 8},
+          "source_provenance": "Independently reconstructed from verified US OBJ_VEH.BNR. Turns off the fire and stops its small or medium sound when appropriate. Also called at +0x2764."
         },
         {
           "name": "SF3ObjVehHideParticleFire",

@@ -1,5 +1,14 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 84
+
+The OBJ_PARA motion reset `[+0x1D4, +0x25C)` and OBJ_VEH fire sound
+teardown `[+0x25F4, +0x265C)` add 240 exact overlay bytes for
+**805,704 / 1,150,196 (70.05%)** across 2,959 matched placements.
+Both local calls are checked; the motion reset also verifies the
+address of the existing MAIN BSS counter-callback list. Sixteen
+compiler fill bytes are excluded. No new data, regional, or SDK credit.
+
 ## December 10 matching round 83
 
 The OBJ_PARA detail reset `[+0x25C, +0x2A8)` and OBJ_VEH fire disable
