@@ -16,7 +16,7 @@ class BnrModuleScopeTests(unittest.TestCase):
         modules = progress.bnr_modules()
         self.assertEqual(len(modules), 26)
         units = progress.bnr_overlay_units()
-        self.assertEqual(len(units), 94)
+        self.assertEqual(len(units), 95)
         self.assertEqual(sum(unit["size"] for unit in units), 73008)
         recovered = [unit for unit in units if unit["recovered"]]
         self.assertEqual([(u["file"], u["offset"], u["size"]) for u in recovered],
@@ -36,7 +36,8 @@ class BnrModuleScopeTests(unittest.TestCase):
                            (0x2A44, 20), (0x2A58, 32))] +
                          [("BNR/OBJ_SNOW.BNR", 0x5C0, 180), ("BNR/OBJ_SNOW.BNR", 0x674, 216),
                           ("BNR/OBJ_SNOW.BNR", 0x74C, 64)] +
-                         [("BNR/OBJ_TGT.BNR", 0x5E4, 108), ("BNR/OBJ_TGT.BNR", 0x850, 964),
+                         [("BNR/OBJ_TGT.BNR", 0x5E4, 108), ("BNR/OBJ_TGT.BNR", 0x720, 304),
+                          ("BNR/OBJ_TGT.BNR", 0x850, 964),
                           ("BNR/OBJ_TGT.BNR", 0xCF0, 112),
                           ("BNR/OBJ_TGT.BNR", 0xD60, 84)] +
                          [("BNR/OBJ_VEH.BNR", start, size) for start, size in
@@ -88,7 +89,7 @@ class BnrModuleScopeTests(unittest.TestCase):
                          [(0, 0xB48), (0xB48, 0xBF8)])
         self.assertEqual([(u["offset"], u["offset"] + u["size"]) for u in units
                           if u["file"] == "BNR/OBJ_TGT.BNR"],
-                         [(0, 0x5E4), (0x5E4, 0x650), (0x650, 0x850), (0x850, 0xC14),
+                         [(0, 0x5E4), (0x5E4, 0x650), (0x650, 0x720), (0x720, 0x850), (0x850, 0xC14),
                           (0xC14, 0xCF0), (0xCF0, 0xD60), (0xD60, 0xDB4)])
         self.assertEqual([(u["offset"], u["offset"] + u["size"]) for u in units
                           if u["file"] == "BNR/OBJ_SNOW.BNR"],

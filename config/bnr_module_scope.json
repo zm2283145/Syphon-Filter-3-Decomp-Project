@@ -2367,6 +2367,22 @@
           "source_provenance": "Independently reconstructed from verified US OBJ_TGT.BNR. Restores detail display and removes damage marks according to the object's detail flag."
         },
         {
+          "name": "SF3ObjTgtCheckFall",
+          "file_offset": 1824,
+          "size": 304,
+          "source_path": "src/recovered/obj_tgt_check_fall.c",
+          "target_sha256": "0f3326a4b5484e84bde81f6d7c707a43f44c2053ed790a459890c1c0cee2b72d",
+          "linker_symbols": {"ParticleExplosion": "0x80072914", "MovementRemoveGobj": "0x80069034", "gExeTick": "0x80122354", "gExploDir": "0x80116D40"},
+          "call_sites": {"ParticleExplosion": [108, 232], "MovementRemoveGobj": [240]},
+          "main_bss_direct_accesses": {"gExeTick": [["load_word", 0, 4]]},
+          "main_word_addresses": {
+            "gExploDir": {"sites": [68, 72], "additional_sites": [[192, 196]], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"}
+          },
+          "relative_entry_chain": [[160, 1824]],
+          "incoming_sha256": "552cf04eb915ec3279d46b50d150276eb977f4c94024c282e4fd58c539fa443f",
+          "source_provenance": "Independently reconstructed from verified US OBJ_TGT.BNR. Emits periodic effects for a falling target and clears movement when it reaches the floor."
+        },
+        {
           "name": "SF3ObjTgtApplyDamage",
           "file_offset": 2128,
           "size": 964,

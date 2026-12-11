@@ -1,5 +1,12 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 86
+
+The OBJ_TGT fall helper `[+0x720, +0x850)` adds 304 exact US overlay
+bytes for **806,972 / 1,150,196 (70.16%)** across 2,961 matched placements.
+Both references to the existing MAIN effect vector and the MAIN BSS tick
+load are verified. No alignment, data, regional, or SDK credit was added.
+
 ## December 10 matching round 85
 
 The OBJ_TGT destruction handler `[+0x850, +0xC14)` adds 964 exact US
