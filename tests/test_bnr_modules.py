@@ -16,19 +16,22 @@ class BnrModuleScopeTests(unittest.TestCase):
         modules = progress.bnr_modules()
         self.assertEqual(len(modules), 26)
         units = progress.bnr_overlay_units()
-        self.assertEqual(len(units), 36)
+        self.assertEqual(len(units), 38)
         self.assertEqual(sum(unit["size"] for unit in units), 73008)
         recovered = [unit for unit in units if unit["recovered"]]
         self.assertEqual([(u["file"], u["offset"], u["size"]) for u in recovered],
                          [("BNR/OBJ_PARA.BNR", start, size) for start, size in
                           ((0x1BC, 24), (0x2A8, 44), (0x2048, 204), (0x2114, 172), (0x2A14, 48),
-                           (0x2A44, 20), (0x2A58, 32))])
+                           (0x2A44, 20), (0x2A58, 32))] + [("BNR/OBJ_VEH.BNR", 0x221C, 68)])
         self.assertEqual([(u["offset"], u["offset"] + u["size"]) for u in units
                           if u["file"] == "BNR/OBJ_PARA.BNR"],
                          [(0, 0x1BC), (0x1BC, 0x1D4), (0x1D4, 0x2A8), (0x2A8, 0x2D4), (0x2D4, 0x2048),
                           (0x2048, 0x2114), (0x2114, 0x21C0),
                           (0x21C0, 0x2A14), (0x2A14, 0x2A44), (0x2A44, 0x2A58),
                           (0x2A58, 0x2A78)])
+        self.assertEqual([(u["offset"], u["offset"] + u["size"]) for u in units
+                          if u["file"] == "BNR/OBJ_VEH.BNR"],
+                         [(0, 0x221C), (0x221C, 0x2260), (0x2260, 0x2D28)])
         self.assertTrue(all(unit["kind"] == "code" for unit in units))
 
     def test_relative_body_rejects_nonlocal_or_unbound_transfers(self):

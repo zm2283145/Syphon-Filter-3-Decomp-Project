@@ -2110,6 +2110,7 @@
       "id": "OBJ_VEH",
       "category_id": "overlay_obj_veh",
       "name": "OBJ_VEH.BNR",
+      "class_name_address": "0x8010B8C8",
       "file": "BNR/OBJ_VEH.BNR",
       "input": "local/bnr/OBJ_VEH.BNR",
       "file_size": 11688,
@@ -2119,6 +2120,21 @@
         "end": "0x2D28",
         "sha256": "fca00a9f8c77bd20e3cabffed626af1631e0bc4bc2619aa212cd9a30a8ee431f"
       },
+      "functions": [
+        {
+          "name": "SF3ObjVehReadMode",
+          "file_offset": 8732,
+          "size": 68,
+          "source_path": "src/recovered/obj_veh_read_mode.c",
+          "target_sha256": "d09c9c99d858f595bd58697f2f0af465195a0a130207510976c938a6c3f9bb73",
+          "unowned_alignment_pad": {"bytes": 12},
+          "linker_symbols": {},
+          "call_sites": {},
+          "relative_entry_chain": [[824, 11228], [11264, 10860], [10988, 8868], [8956, 8732]],
+          "incoming_sha256": "7e0af38c2205b120e99b7498dda0553b5f024e5c240b3a009522e467b6f25214",
+          "source_provenance": "Independently reconstructed from verified US OBJ_VEH.BNR at its eight identical packed placements. The label describes reading a flag nibble, optionally clamped to 1 after the signed link-field check. A second native relative call at +0x2504 has SHA-256 7aa40f04d3385a12bf99e637dd961a7eb051c5b0c45f06fa741a4920a641a483."
+        }
+      ],
       "tail_nonzero": true,
       "placements": [
         {

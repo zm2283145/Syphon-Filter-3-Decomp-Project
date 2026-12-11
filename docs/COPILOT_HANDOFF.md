@@ -1,5 +1,14 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 51
+
+`SF3ObjVehReadMode` matches OBJ_VEH `[+0x221C, +0x2260)`, adding 68
+overlay bytes for **800,760 / 1,150,196 (69.62%)** across 2,918 matched
+placements. Native `bal` calls at `+0x22FC` and `+0x2504` bind this
+flag-nibble reader. The body counts once across all eight identical
+FOG/FOG2 placements. Neither the twelve compiler fill bytes nor any data,
+regional, or SDK bytes receive new credit.
+
 ## December 10 matching round 50
 
 `SF3ObjParaUpdateMode` matches `[+0x2A8, +0x2D4)` in OBJ_PARA, adding
