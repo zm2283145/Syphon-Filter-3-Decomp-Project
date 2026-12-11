@@ -1,5 +1,23 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 11 matching round 123
+
+Four routines add **2,620 unique US overlay bytes**, reaching
+**855,820 / 1,150,196 (74.41%)** across 3,036 matched placements.
+
+| Routine | Bytes | Packed copies |
+|---|---:|---:|
+| `SF3ObjLdetDispatch` | 500 | 1 |
+| `SF3ObjLdetTrigger` | 268 | 1 |
+| `SF3ObjPathDispatch` | 1,156 | 10 |
+| `SF3ObjSnowUpdateParticles` | 696 | 1 |
+
+The MIT SF2 adaptations match at both bases. Packed verification authenticates
+the LDET and PATH class entries, their already-matched INIT providers, and
+the SNOW helper's native entry. The SNOW dispatcher remains unclaimed;
+its helper's call to SDK `rand` earns no new SDK credit. No MAIN, data,
+or regional credit changes.
+
 ## December 11 matching round 122
 
 Three object dispatchers add **6,192 unique US overlay bytes**, reaching

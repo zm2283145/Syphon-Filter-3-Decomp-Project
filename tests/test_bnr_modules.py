@@ -18,7 +18,7 @@ class BnrModuleScopeTests(unittest.TestCase):
         modules = progress.bnr_modules()
         self.assertEqual(len(modules), 26)
         units = progress.bnr_overlay_units()
-        self.assertEqual(len(units), 114)
+        self.assertEqual(len(units), 116)
         self.assertEqual(sum(unit["size"] for unit in units), 73008)
         recovered = [unit for unit in units if unit["recovered"]]
         self.assertEqual([(u["file"], u["offset"], u["size"]) for u in recovered],
@@ -36,6 +36,7 @@ class BnrModuleScopeTests(unittest.TestCase):
                          [("BNR/OBJ_FIRE.BNR", 0, 576),
                           ("BNR/OBJ_GLSS.BNR", 0x4B4, 128), ("BNR/OBJ_GLSS.BNR", 0x7AC, 152),
                           ("BNR/OBJ_GLSS.BNR", 0x844, 140), ("BNR/OBJ_INTR.BNR", 0x140C, 128),
+                          ("BNR/OBJ_LDET.BNR", 0, 500), ("BNR/OBJ_LDET.BNR", 0x1F4, 268),
                           ("BNR/OBJ_LIR.BNR", 0, 408), ("BNR/OBJ_LIR.BNR", 0x198, 152)] +
                          [("BNR/OBJ_LIT.BNR", 0, 2000), ("BNR/OBJ_LIT.BNR", 0x7D0, 40), ("BNR/OBJ_LIT.BNR", 0x7F8, 32),
                           ("BNR/OBJ_LIT.BNR", 0x818, 396), ("BNR/OBJ_LIT.BNR", 0x9A4, 240),
@@ -48,8 +49,8 @@ class BnrModuleScopeTests(unittest.TestCase):
                            (0x2430, 92), (0x248C, 184), (0x2544, 412), (0x26E0, 336),
                            (0x2830, 284), (0x294C, 200), (0x2A14, 48),
                            (0x2A44, 20), (0x2A58, 32))] +
-                         [("BNR/OBJ_PART.BNR", 0, 364), ("BNR/OBJ_SND.BNR", 0, 548),
-                          ("BNR/OBJ_SNOW.BNR", 0x5C0, 180), ("BNR/OBJ_SNOW.BNR", 0x674, 216),
+                         [("BNR/OBJ_PART.BNR", 0, 364), ("BNR/OBJ_PATH.BNR", 0, 1156), ("BNR/OBJ_SND.BNR", 0, 548),
+                          ("BNR/OBJ_SNOW.BNR", 0x308, 696), ("BNR/OBJ_SNOW.BNR", 0x5C0, 180), ("BNR/OBJ_SNOW.BNR", 0x674, 216),
                           ("BNR/OBJ_SNOW.BNR", 0x74C, 64)] +
                          [("BNR/OBJ_SWIT.BNR", 0, 2504)] +
                          [("BNR/OBJ_TGT.BNR", 0x5E4, 108), ("BNR/OBJ_TGT.BNR", 0x720, 304),
@@ -116,7 +117,8 @@ class BnrModuleScopeTests(unittest.TestCase):
                           (0xC14, 0xCF0), (0xCF0, 0xD60), (0xD60, 0xDB4)])
         self.assertEqual([(u["offset"], u["offset"] + u["size"]) for u in units
                           if u["file"] == "BNR/OBJ_SNOW.BNR"],
-                         [(0, 0x5C0), (0x5C0, 0x674), (0x674, 0x74C), (0x74C, 0x78C), (0x78C, 0xDDC)])
+                         [(0, 0x308), (0x308, 0x5C0), (0x5C0, 0x674), (0x674, 0x74C),
+                          (0x74C, 0x78C), (0x78C, 0xDDC)])
         self.assertTrue(all(unit["kind"] == "code" for unit in units))
 
     def test_local_call_requires_a_known_in_scope_callee_and_exact_bal(self):

@@ -1671,6 +1671,8 @@
     },
     {
       "id": "OBJ_LDET",
+      "class_name_address": "0x8010BA90",
+      "dispatch_kinds": [61],
       "category_id": "overlay_obj_ldet",
       "name": "OBJ_LDET.BNR",
       "file": "BNR/OBJ_LDET.BNR",
@@ -1682,6 +1684,57 @@
         "end": "0x300",
         "sha256": "1bfe78fcfbd651713c8c60c4041be9201d71ba7022a240418e4fd09b547b919a"
       },
+      "functions": [
+        {
+          "name": "SF3ObjLdetDispatch",
+          "file_offset": 0,
+          "size": 500,
+          "source_path": "src/recovered/obj_ldet_dispatch.c",
+          "target_sha256": "e2aef36e4cd9c148fb4f5ae941a41f978c658e66daa3fec1e4c2409e86b084b1",
+          "assembler_flags": ["--pic-local-jumps"],
+          "linker_symbols": {
+            "SysPostMessage": "0x8002B608", "gameObjectsInfo": "0x80121BFC",
+            "ldetThreshold": "0x801223BC", "ldetArmed": "0x801223F8",
+            "ldetObjectID": "0x801223C8", "VIRTUALObjInit": "0x80168288"
+          },
+          "call_sites": {"SysPostMessage": [360]},
+          "local_call_sites": {"SF3ObjLdetTrigger": [128]},
+          "main_word_loads": {"gameObjectsInfo": {"sites": [20, 24], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"}},
+          "main_bss_direct_accesses": {
+            "ldetArmed": [["store_byte", 212, 216]], "ldetObjectID": [["store_halfword", 436, 440]],
+            "ldetThreshold": [["store_word", 452, 456], ["store_word", 468, 472]]
+          },
+          "init_call": {"symbol": "VIRTUALObjInit", "site": 420, "guard": 376, "message": 292},
+          "incoming_sha256": "f3cbf60389c37212886f2daf70db563eb8f324e5c14c1ca7f0e4c5811ea760f3",
+          "unowned_alignment_pad": {"bytes": 12},
+          "source_project": "sf2",
+          "source_provenance": "MIT-licensed SF2 src/recovered/bnr_obj_ldet.c (blob d3011508fcfd8b58a707c53bec909a4b07d75111), independently verified with the already-owned SF3 providers."
+        },
+        {
+          "name": "SF3ObjLdetTrigger",
+          "file_offset": 500,
+          "size": 268,
+          "source_path": "src/recovered/obj_ldet_trigger.c",
+          "target_sha256": "3414ffb7c894f44665ca8c196b926f0a8c267f51dbe9577e3e1c82615c05b1fd",
+          "assembler_flags": ["--pic-local-jumps"],
+          "linker_symbols": {
+            "SysPostMessage": "0x8002B608", "gPlayerInfo": "0x8012D79C",
+            "ldetThreshold": "0x801223BC", "ldetArmed": "0x801223F8",
+            "ldetObjectID": "0x801223C8", "gSneakFailObjID": "0x8012237C"
+          },
+          "call_sites": {"SysPostMessage": [128, 180]},
+          "main_bss_direct_accesses": {
+            "gPlayerInfo": [["load_word", 0, 4]], "ldetThreshold": [["load_word", 56, 60]],
+            "ldetArmed": [["load_byte", 80, 84], ["store_byte", 220, 224], ["store_byte", 236, 240]],
+            "gSneakFailObjID": [["load_halfword", 136, 140]], "ldetObjectID": [["load_halfword", 156, 160]]
+          },
+          "relative_entry_chain": [[128, 500]],
+          "incoming_sha256": "71aea13147e5ad6711b4fc07b7e868877f92bcb008a3e26e9994fcc7784e0e22",
+          "unowned_alignment_pad": {"bytes": 4},
+          "source_project": "sf2",
+          "source_provenance": "MIT-licensed SF2 src/recovered/bnr_obj_ldet.c (blob d3011508fcfd8b58a707c53bec909a4b07d75111), independently verified with the already-owned SF3 providers."
+        }
+      ],
       "tail_nonzero": false,
       "placements": [
         {
@@ -2665,6 +2718,8 @@
     },
     {
       "id": "OBJ_PATH",
+      "class_name_address": "0x8010B9E0",
+      "dispatch_kinds": [70],
       "category_id": "overlay_obj_path",
       "name": "OBJ_PATH.BNR",
       "file": "BNR/OBJ_PATH.BNR",
@@ -2676,6 +2731,46 @@
         "end": "0x484",
         "sha256": "d98f013cadb05130bd495d3b4464e35b779f603a204ec4522ba24c1bbe611bc2"
       },
+      "functions": [
+        {
+          "name": "SF3ObjPathDispatch",
+          "file_offset": 0,
+          "size": 1156,
+          "source_path": "src/recovered/obj_path_dispatch.c",
+          "target_sha256": "d98f013cadb05130bd495d3b4464e35b779f603a204ec4522ba24c1bbe611bc2",
+          "assembler_flags": ["--pic-local-jumps"],
+          "linker_symbols": {
+            "PathHandleEx": "0x8003AD70", "CobjAddBulletCollisionBoxGobj": "0x80099D14",
+            "CobjAddCollisionBoxGobj": "0x80099DC4", "CobjRemoveBulletCollisionBoxGobj": "0x80099E34",
+            "CobjRemoveCollisionBoxGobj": "0x80099E14", "ObjectSavePosition": "0x80047508",
+            "ObjectRemoveAndIgnoreBulletHoles": "0x80046770", "ObjectGlassForceShatter": "0x80048618",
+            "ObjectRestorePositionNPathInfo": "0x80047640", "PathGetNumPoints": "0x8003AAE8",
+            "PathSetPositionToPoint": "0x8003ABB4", "SysPostMessage": "0x8002B608",
+            "gameObjectsInfo": "0x80121BFC", "gGobjArray": "0x80121C00",
+            "gPathData_80116D20": "0x80116D20", "PATHObjInit": "0x80166E1C"
+          },
+          "call_sites": {
+            "PathHandleEx": [260], "CobjAddBulletCollisionBoxGobj": [368],
+            "CobjAddCollisionBoxGobj": [392], "CobjRemoveBulletCollisionBoxGobj": [452],
+            "CobjRemoveCollisionBoxGobj": [460], "ObjectSavePosition": [556],
+            "ObjectRemoveAndIgnoreBulletHoles": [676], "ObjectGlassForceShatter": [700],
+            "ObjectRestorePositionNPathInfo": [824], "PathGetNumPoints": [884],
+            "PathSetPositionToPoint": [896], "SysPostMessage": [1120]
+          },
+          "main_word_loads": {
+            "gGobjArray": {"sites": [28, 32], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"},
+            "gameObjectsInfo": {"sites": [76, 80], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"}
+          },
+          "main_word_addresses": {
+            "gPathData_80116D20": {"sites": [192, 196], "additional_sites": [[232, 236]], "first_word_sha256": "2385b2772b668a99005ca6136ff00311e78c8c8a97b302c9548fe08fe808dd3d"}
+          },
+          "init_call": {"symbol": "PATHObjInit", "site": 1052, "guard": 1032, "message": 980},
+          "incoming_sha256": "e9c538823904599c21b0c33fa0bea7fb951880dfc4acd5b1f70a3dc4a3fec03b",
+          "unowned_alignment_pad": {"bytes": 12},
+          "source_project": "sf2",
+          "source_provenance": "MIT-licensed SF2 src/recovered/bnr_obj_path.c (blob d6a8df7a3846807ec9fba587d3b170d3f08dc3d6), adapted for SF3 variant 10, shatter dispatch, and its owned PATHObjInit."
+        }
+      ],
       "tail_nonzero": false,
       "placements": [
         {
@@ -2925,6 +3020,37 @@
         "sha256": "c77b793f73ab4c28a1954c0a8abfae912af58ac384029ce2565ba8afbc6563b6"
       },
       "functions": [
+        {
+          "name": "SF3ObjSnowUpdateParticles",
+          "file_offset": 776,
+          "size": 696,
+          "source_path": "src/recovered/obj_snow_update_particles.c",
+          "target_sha256": "7bd37790a5853347f71c3808eb1eb57c9e431b31f730b1c37c8dde272b973284",
+          "assembler_flags": ["--pic-local-jumps"],
+          "linker_symbols": {
+            "ParticleInitLifeColorNoInfrared": "0x8006F944", "ParticleInitEmitterPoint": "0x8006F6BC",
+            "ParticleInitNegativeDirection": "0x8006FAEC", "ParticleInitEffectTexture": "0x80072360",
+            "rand": "0x800F6F60", "EGSDisplayHMDSortOffset": "0x80019B94", "gGobjArray": "0x80121C00",
+            "gPlayerInfo": "0x8012D79C", "gPlayer2Info": "0x8012DD30", "particleInitFlag": "0x80122528",
+            "gCameraArray": "0x80123660"
+          },
+          "call_sites": {
+            "ParticleInitLifeColorNoInfrared": [236], "ParticleInitEmitterPoint": [244],
+            "ParticleInitNegativeDirection": [260], "ParticleInitEffectTexture": [284],
+            "rand": [596], "EGSDisplayHMDSortOffset": [648]
+          },
+          "main_word_loads": {"gGobjArray": {"sites": [4, 8], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"}},
+          "main_bss_direct_accesses": {
+            "gPlayerInfo": [["load_word", 44, 48]], "gPlayer2Info": [["load_word", 64, 68]],
+            "particleInitFlag": [["store_word", 276, 280]]
+          },
+          "main_bss_word_addresses": {"gCameraArray": [640, 644]},
+          "relative_entry_chain": [[224, 776]],
+          "incoming_sha256": "6037da0dcf0887f91d1dda3d9c538aac6875de8f9bb2ff9c898f16366dd4a678",
+          "unowned_alignment_pad": {"bytes": 8},
+          "source_project": "sf2",
+          "source_provenance": "MIT-licensed SF2 src/recovered/bnr_obj_snow.c (blob 608345f721df434efe17efcd4001f1f2d3d7f810), adapted for the SF3 player flag and particle link layout."
+        },
         {
           "name": "SF3ObjSnowStartParticles",
           "file_offset": 1472,
