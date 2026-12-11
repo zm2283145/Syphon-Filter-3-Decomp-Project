@@ -1,5 +1,15 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 11 matching round 104
+
+The ELEV (1,480 B) and LSPT (1,284 B) dispatchers add **2,764 unique US
+overlay bytes**, reaching **827,304 / 1,150,196 (71.93%)** across 3,007
+matched placements. The SF2 adaptations match at both link bases.
+Native class dispatch and message-2 guards bind the already-owned INIT
+entries `ELEVATORObjInit` and `InitFunction_08CB8` across four packed
+placements. Repeated copies, compiler fill, and the INIT bodies add no
+new credit.
+
 ## December 11 matching round 103
 
 The elevator activation and path-start helpers add **276 unique US
