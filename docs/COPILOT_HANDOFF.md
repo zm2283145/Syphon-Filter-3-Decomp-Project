@@ -1,5 +1,13 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 11 matching round 110
+
+`iMovementGobjShouldExitCrawl` adds **736 unique US MAIN bytes**, reaching
+**834,696 / 1,150,196 (72.57%)** across 3,015 matched placements. The
+pinned MIT SF2 source matches the full SF3 body. Its native caller and
+geometry callee were verified; the following 2,352-byte routine at
+`0x8006C324` remains uncredited. No SDK, data, or regional credit changes.
+
 ## December 11 matching round 109
 
 `iPlayerHandleWeapons` (624 B) and `EGSDisplayCalculateHMDTerrainLighting`
