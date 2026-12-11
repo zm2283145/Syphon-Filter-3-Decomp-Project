@@ -1,5 +1,14 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 69
+
+The OBJ_SNOW particle initializer matches `[+0x5C0, +0x674)`, adding
+180 overlay bytes for **803,228 / 1,150,196 (69.83%)** across 2,939
+matched placements. The native call from `+0x720` reaches the helper.
+It copies the packed S7-relative direction vector and sets the MAIN BSS
+radius with a halfword store. Twelve compiler fill bytes are excluded.
+No new data, regional, or SDK credit.
+
 ## December 10 matching round 68
 
 The OBJ_GLSS linked-object helper matches `[+0x844, +0x8D0)`, adding

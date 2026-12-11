@@ -16,7 +16,7 @@ class BnrModuleScopeTests(unittest.TestCase):
         modules = progress.bnr_modules()
         self.assertEqual(len(modules), 26)
         units = progress.bnr_overlay_units()
-        self.assertEqual(len(units), 65)
+        self.assertEqual(len(units), 67)
         self.assertEqual(sum(unit["size"] for unit in units), 73008)
         recovered = [unit for unit in units if unit["recovered"]]
         self.assertEqual([(u["file"], u["offset"], u["size"]) for u in recovered],
@@ -29,7 +29,7 @@ class BnrModuleScopeTests(unittest.TestCase):
                          [("BNR/OBJ_PARA.BNR", start, size) for start, size in
                           ((0x1BC, 24), (0x2A8, 44), (0x2048, 204), (0x2114, 172), (0x2A14, 48),
                            (0x2A44, 20), (0x2A58, 32))] +
-                         [("BNR/OBJ_SNOW.BNR", 0x74C, 64)] +
+                         [("BNR/OBJ_SNOW.BNR", 0x5C0, 180), ("BNR/OBJ_SNOW.BNR", 0x74C, 64)] +
                          [("BNR/OBJ_TGT.BNR", 0xCF0, 112), ("BNR/OBJ_TGT.BNR", 0xD60, 84)] +
                          [("BNR/OBJ_VEH.BNR", start, size) for start, size in
                           ((0xC84, 84), (0xEDC, 160), (0x13C8, 72), (0x1410, 108), (0x15F0, 184), (0x16A8, 80),
@@ -71,7 +71,7 @@ class BnrModuleScopeTests(unittest.TestCase):
                          [(0, 0xCF0), (0xCF0, 0xD60), (0xD60, 0xDB4)])
         self.assertEqual([(u["offset"], u["offset"] + u["size"]) for u in units
                           if u["file"] == "BNR/OBJ_SNOW.BNR"],
-                         [(0, 0x74C), (0x74C, 0x78C), (0x78C, 0xDDC)])
+                         [(0, 0x5C0), (0x5C0, 0x674), (0x674, 0x74C), (0x74C, 0x78C), (0x78C, 0xDDC)])
         self.assertTrue(all(unit["kind"] == "code" for unit in units))
 
     def test_relative_body_rejects_nonlocal_or_unbound_transfers(self):
@@ -128,6 +128,8 @@ class BnrModuleScopeTests(unittest.TestCase):
         group = [["load_word", 0, 4], ["store_word", 16, 20]]
         for kind, store, active, duplicate, valid in (
             ("store_byte", 0xA0202579, "0x80122579", False, True),
+            ("store_halfword", 0xA4202578, "0x80122578", False, True),
+            ("store_halfword", 0xA4202579, "0x80122579", False, False),
             ("store_word", 0xA0202578, "0x80122578", False, False),
             ("store_byte", 0xA0202579, "0x80122578", False, False),
             ("store_byte", 0xA0201F00, "0x80121F00", False, False),

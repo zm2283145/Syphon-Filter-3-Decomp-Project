@@ -2033,6 +2033,20 @@
       },
       "functions": [
         {
+          "name": "SF3ObjSnowStartParticles",
+          "file_offset": 1472,
+          "size": 180,
+          "source_path": "src/recovered/obj_snow_start_particles.c",
+          "target_sha256": "b0b7888bb12a6f24f9afd6d2de91e6c80fae6cea8d2957bf134ea1d7962005c6",
+          "linker_symbols": {"ParticleInitAngle": "0x8006F930", "ParticleInitLifeColor": "0x8006F95C", "ParticleInitDirection": "0x8006FAA0", "ParticleStart": "0x8006FB44", "particleInitRadius": "0x8012251C"},
+          "call_sites": {"ParticleInitAngle": [68], "ParticleInitLifeColor": [80], "ParticleInitDirection": [96], "ParticleStart": [124]},
+          "main_bss_direct_accesses": {"particleInitRadius": [["store_halfword", 116, 120]]},
+          "relative_entry_chain": [[1824, 1472]],
+          "incoming_sha256": "dd0235ba302000f841c4bed9f00999d28110d3f79793191a1d7df9d50f91f1f8",
+          "unowned_alignment_pad": {"bytes": 12},
+          "source_provenance": "Independently reconstructed from verified US OBJ_SNOW.BNR. Copies the 16-byte direction vector at S7 + 0xE00 (SHA-256 374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb), initializes the emitter, and starts the particle group. No new data credit."
+        },
+        {
           "name": "SF3ObjSnowReleaseGroup",
           "file_offset": 1868,
           "size": 64,
