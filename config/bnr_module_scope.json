@@ -139,6 +139,62 @@
       },
       "functions": [
         {
+          "name": "SF3ObjDoorRotate",
+          "file_offset": 1948,
+          "size": 504,
+          "source_path": "src/recovered/obj_door_rotate.c",
+          "target_sha256": "f7a8c2c3211bd0d7751540914d0d2b7c55042b610b6560cc67b9ef45badd7fa6",
+          "assembler_flags": ["--pic-local-jumps"],
+          "linker_symbols": {
+            "memset": "0x800F6F00", "IsWideDoor": "0x800AF20C", "EGSFrameRotateLocalYXZ": "0x8002504C",
+            "SysPostMessage": "0x8002B608", "ElevatorDoorStopCheck": "0x800AF31C",
+            "gPlayerInfo": "0x8012D79C", "sf_gPlayer2Info": "0x8012DD30", "gMultiPlayerFlag": "0x80122374"
+          },
+          "call_sites": {
+            "memset": [52], "IsWideDoor": [128], "EGSFrameRotateLocalYXZ": [192],
+            "SysPostMessage": [268], "ElevatorDoorStopCheck": [460]
+          },
+          "local_call_sites": {"SF3ObjDoorChangeSong": [372]},
+          "main_bss_direct_accesses": {
+            "gPlayerInfo": [["load_word", 380, 384]],
+            "sf_gPlayer2Info": [["load_word", 428, 432]],
+            "gMultiPlayerFlag": [["load_byte", 408, 412]]
+          },
+          "relative_entry_chain": [[1132, 1948]],
+          "incoming_sha256": "f877a14550c98e1bb3a91b7c5e9ef2f8d4d7dcca7dd38277af6378bbf4b3bf69",
+          "unowned_alignment_pad": {"bytes": 8},
+          "source_provenance": "MIT-licensed SF2 OBJ_DOOR_0758 from src/recovered/bnr_obj_door.c (blob a4a83e881ff2b25b86b40e9ad5e7208bf54d0ad3), independently matched to SF3 rotation, countdown, and song transition."
+        },
+        {
+          "name": "SF3ObjDoorSetSide",
+          "file_offset": 2452,
+          "size": 264,
+          "source_path": "src/recovered/obj_door_set_side.c",
+          "target_sha256": "b294ac38579483478b86fa1aa5f604cc2768db8753b39312893b139c31f75e18",
+          "assembler_flags": ["--pic-local-jumps"],
+          "linker_symbols": {"gGobjArray": "0x80121C00"},
+          "call_sites": {},
+          "main_word_loads": {"gGobjArray": {"sites": [96, 100], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"}},
+          "relative_entry_chain": [[936, 2452]],
+          "incoming_sha256": "4ae8dbdfc670a3d9725698efda3a5e324eeaa05b5e8ae10da68c6e3e6d496b8b",
+          "unowned_alignment_pad": {"bytes": 8},
+          "source_provenance": "MIT-licensed SF2 OBJ_DOOR_0950 from src/recovered/bnr_obj_door.c (blob a4a83e881ff2b25b86b40e9ad5e7208bf54d0ad3), independently matched to SF3's door-frame side test."
+        },
+        {
+          "name": "SF3ObjDoorStartSongs",
+          "file_offset": 2716,
+          "size": 172,
+          "source_path": "src/recovered/obj_door_start_songs.c",
+          "target_sha256": "bda442d3e03b772f568dcf80140433a3153d718bed27ee85a3b2bbc4861934df",
+          "assembler_flags": ["--pic-local-jumps"],
+          "linker_symbols": {"ObjectPlaySong": "0x80045F1C"},
+          "call_sites": {"ObjectPlaySong": [100, 136]},
+          "relative_entry_chain": [[680, 2716]],
+          "incoming_sha256": "4123d3815b1c4e75ff0fa966ad0ebf4f57dc3720dfbc093e24b0c6784a04dfc8",
+          "unowned_alignment_pad": {"bytes": 4},
+          "source_provenance": "MIT-licensed SF2 OBJ_DOOR_0A58 from src/recovered/bnr_obj_door.c (blob a4a83e881ff2b25b86b40e9ad5e7208bf54d0ad3), independently matched to SF3's door-state song selection."
+        },
+        {
           "name": "SF3ObjDoorChangeSong",
           "file_offset": 2888,
           "size": 176,

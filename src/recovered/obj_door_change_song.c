@@ -1,6 +1,6 @@
 #include <stdint.h>
 
-typedef struct {
+typedef struct DoorSongObject {
     uint8_t reserved[2];
     uint16_t id;
 } DoorObject;

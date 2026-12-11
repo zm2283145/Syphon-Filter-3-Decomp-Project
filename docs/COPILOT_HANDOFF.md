@@ -1,5 +1,14 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 11 matching round 93
+
+The OBJ_DOOR rotation (504 bytes), side test (264), and song selection
+(172) add **940 exact US overlay bytes** for **815,240 / 1,150,196
+(70.88%)** across 2,981 matched placements. The SF2 ports retain their
+MIT notices. The eight packed copies and local calls are verified
+against SF3; the enclosing dispatcher remains uncredited. Twenty bytes
+of compiler fill are excluded. No new data, regional, or SDK credit.
+
 ## December 11 matching round 92
 
 The OBJ_FIRE dispatcher (576 bytes), OBJ_SND dispatcher (548), OBJ_LIR
