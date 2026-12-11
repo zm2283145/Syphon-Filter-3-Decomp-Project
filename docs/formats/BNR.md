@@ -37,5 +37,7 @@ reported by module-relative file offset, not a retail virtual address. The BNR m
 rebuilds each recovered function at two synthetic addresses in the same MIPS jump region
 and verifies that both yield the original bytes. To check the native packed placement,
 dispatcher and call bindings as well, run `python tools/match_bnr_modules.py --image IMAGE --target-exe EXE`.
+Declared MAIN BSS word stores must also match their native LUI/SW pair and fall within
+the retail BSS range; the store targets do not receive data credit.
 Extract with `docs/formats/tools/rff.py DLF.RFF -x OUT` or use
 `docs/formats/tools/hog.py` on the region at header +0x6C.

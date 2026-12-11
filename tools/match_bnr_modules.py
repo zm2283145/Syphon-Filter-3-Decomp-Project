@@ -10,6 +10,7 @@ from pathlib import Path
 import match_shared
 from bootstrap_matching import ROOT, bootstrap, linux_run
 from bytematch import CONFIG_PATH, sha256, verify_target
+from data_progress import main_data_scope
 from elf32 import function_bytes
 from overlay_progress import BNR_SCOPE, LEVEL_SCOPE, bnr_modules, bnr_overlay_units
 from verify_level_overlays import Disc, check, file_sha256, records_from_fog
@@ -31,10 +32,33 @@ def branch_target(instruction, offset):
 
 
 def verify_body(row, body):
-    """Only intra-body relative branches and evidenced absolute engine calls are allowed."""
+    """Verify relative branches and explicitly bound MAIN calls and BSS stores."""
     check(len(body), row["size"], "BNR body length")
     check(sha256(body), row["target_sha256"], "BNR body SHA256")
-    check(set(row["call_sites"]), set(row["linker_symbols"]), "BNR named call bindings")
+    stores = row.get("main_bss_word_stores", {})
+    check(set(row["call_sites"]) | set(stores), set(row["linker_symbols"]),
+          "BNR named symbol bindings")
+    if set(row["call_sites"]) & set(stores):
+        raise ValueError("BNR symbol cannot bind both a call and a store")
+    if stores:
+        scope = main_data_scope()
+        start = scope["sections"][-1]["end"]
+        end = next(row["end"] for row in scope["excluded"] if row["start"] == start)
+        store_sites = set()
+        for symbol, sites in stores.items():
+            upper_site, store_site = sites
+            upper = word(body, upper_site)
+            store = word(body, store_site)
+            address = int(row["linker_symbols"][symbol], 16)
+            base = (upper >> 16) & 31
+            if (store_site != upper_site + 4 or store_site in store_sites
+                    or address & 3 or not int(start, 16) <= address <= int(end, 16) - 4
+                    or upper >> 26 != 15 or (upper >> 21) & 31 or not base or store >> 26 != 0x2B
+                    or ((store >> 21) & 31) != base):
+                raise ValueError(f"Invalid BNR MAIN BSS store: {symbol}")
+            low = (store & 0x7FFF) - (store & 0x8000)
+            check(((upper & 0xFFFF) << 16) + low, address, "BNR MAIN BSS store address")
+            store_sites.add(store_site)
     calls = {}
     for symbol, sites in row["call_sites"].items():
         address = int(row["linker_symbols"][symbol], 16)
@@ -126,7 +150,8 @@ def verify_originals(modules, image, executable):
                 incoming = chain[-1][0]
                 check(sha256(payload[incoming:incoming + 8]), row["incoming_sha256"],
                       "BNR relative incoming call SHA256")
-                for symbol, address in row["linker_symbols"].items():
+                for symbol in row["call_sites"]:
+                    address = row["linker_symbols"][symbol]
                     reference = shared[symbol]
                     check(int(reference["address"], 16), int(address, 16), "BNR MAIN reference entry")
                     check(sha256(native(int(address, 16), reference["size"])),

@@ -1,5 +1,13 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 49
+
+`SF3ObjParaClearMainWords` matches `[+0x1BC, +0x1D4)` in OBJ_PARA,
+adding 24 overlay bytes for **800,648 / 1,150,196 (69.61%)** across
+2,916 matched placements. The native `bal` at `+0x2378` binds the helper.
+The two absolute stores clear words in MAIN BSS, not BNR data. Both
+words and eight compiler fill bytes remain outside the credit.
+
 ## December 10 matching round 48
 
 Four OBJ_PARA helpers add 272 overlay bytes for

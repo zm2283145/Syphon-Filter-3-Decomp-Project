@@ -1494,6 +1494,26 @@
       },
       "functions": [
         {
+          "name": "SF3ObjParaClearMainWords",
+          "file_offset": 444,
+          "size": 24,
+          "source_path": "src/recovered/obj_para_clear.c",
+          "target_sha256": "b588a5e957ba59c4e31d82c8af785c01f1b75aa8099ea1037983fd41999439b9",
+          "unowned_alignment_pad": {"bytes": 8},
+          "linker_symbols": {
+            "sf3ObjParaMainWord801223CC": "0x801223CC",
+            "sf3ObjParaMainWord80122394": "0x80122394"
+          },
+          "call_sites": {},
+          "main_bss_word_stores": {
+            "sf3ObjParaMainWord801223CC": [0, 4],
+            "sf3ObjParaMainWord80122394": [8, 12]
+          },
+          "relative_entry_chain": [[76, 416], [416, 8640], [8660, 8812], [8812, 8916], [9080, 444]],
+          "incoming_sha256": "ae0198e9fd67b6ae33fa98eb6ac283705d106b05f92f9948a63f386e440a9b25",
+          "source_provenance": "Independently reconstructed from verified US OBJ_PARA.BNR. The two absolute LUI/SW pairs clear words in MAIN BSS; the labels describe addresses without assigning gameplay ownership. No BSS credit."
+        },
+        {
           "name": "SF3ObjParaDetach",
           "file_offset": 8264,
           "size": 204,
