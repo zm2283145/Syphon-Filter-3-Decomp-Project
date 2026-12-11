@@ -1,5 +1,15 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 11 matching round 91
+
+The OBJ_VEH linked-fire start (176 bytes), stop (128), and spawn (316),
+hazard update (368), and movement finish (332) add **1,320 exact US
+overlay bytes** for **812,848 / 1,150,196 (70.67%)** across 2,974 matched
+placements. Four SF2 ports retain their MIT notices; the SF3-specific
+spawn code was independently reconstructed. The level test uses the
+existing signed halfword in MAIN BSS. Eight compiler fill bytes are
+excluded. No new data, regional, or SDK credit.
+
 ## December 11 matching round 90
 
 The OBJ_VEH fire-update (500 bytes), enable (64), and sound-start (104)

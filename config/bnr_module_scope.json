@@ -2960,6 +2960,57 @@
           "source_provenance": "Independently reconstructed from verified US OBJ_VEH.BNR. Turns off the fire and stops its small or medium sound when appropriate. Also called at +0x2764."
         },
         {
+          "name": "SF3ObjVehStartLinkedFire",
+          "file_offset": 9820,
+          "size": 176,
+          "source_path": "src/recovered/obj_veh_start_linked_fire.c",
+          "target_sha256": "9eb3980808dd952109f5e93c81e6853c1f0564188bd768f836b3c9c1bd1aecd7",
+          "assembler_flags": ["--pic-local-jumps"],
+          "linker_symbols": {"ObjectSmallFireSndStart": "0x80048494", "gameObjectsInfo": "0x80121BFC", "gGobjArray": "0x80121C00"},
+          "call_sites": {"ObjectSmallFireSndStart": [120]},
+          "local_call_sites": {"SF3ObjVehStartFireSound": [136], "SF3ObjVehSpawnLinkedFire": [152]},
+          "main_word_loads": {
+            "gameObjectsInfo": {"sites": [40, 44], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"},
+            "gGobjArray": {"sites": [72, 76], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"}
+          },
+          "relative_entry_chain": [[1032, 9820]],
+          "incoming_sha256": "95a01155c025f1974cd57af69a1131446568d55c3528fb90a239ab6357999ac2",
+          "source_provenance": "MIT-licensed SF2 OBJ_VEH_22E4 from src/recovered/bnr_obj_veh.c (blob 51771aa16e8ea3b80e1f5b318285bc255066dc46), independently matched to SF3. Both vehicle fire branches have owned callees."
+        },
+        {
+          "name": "SF3ObjVehStopLinkedFire",
+          "file_offset": 9996,
+          "size": 128,
+          "source_path": "src/recovered/obj_veh_stop_linked_fire.c",
+          "target_sha256": "4dd589b19b6ee4fae65c7a215c34c22aaf7b5d73ae78befc1d9535e0f4601951",
+          "assembler_flags": ["--pic-local-jumps"],
+          "linker_symbols": {"ObjectSmallFireSndStop": "0x800484D0", "gameObjectsInfo": "0x80121BFC"},
+          "call_sites": {"ObjectSmallFireSndStop": [72]},
+          "local_call_sites": {"SF3ObjVehStopFireSound": [88], "SF3ObjVehHideParticleFire": [104]},
+          "main_word_loads": {"gameObjectsInfo": {"sites": [40, 44], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"}},
+          "relative_entry_chain": [[1432, 9996]],
+          "incoming_sha256": "330cd23db8a7e1d04dd20c79ae7916222948a087da17b957428b48222c52853e",
+          "source_provenance": "MIT-licensed SF2 OBJ_VEH_2394 from src/recovered/bnr_obj_veh.c (blob 51771aa16e8ea3b80e1f5b318285bc255066dc46), independently matched to SF3's stop-sound and hide-particle routes."
+        },
+        {
+          "name": "SF3ObjVehSpawnLinkedFire",
+          "file_offset": 10124,
+          "size": 316,
+          "source_path": "src/recovered/obj_veh_spawn_linked_fire.c",
+          "target_sha256": "cdd1a6ad64d085f407ee4982adea1780d8810f70c9d3eb75568a477d06ebef25",
+          "linker_symbols": {"ParticleFireShow": "0x80072DF4", "gameObjectsInfo": "0x80121BFC", "gGobjArray": "0x80121C00", "sf_level_index_8012E2C4": "0x8012E2C4"},
+          "call_sites": {"ParticleFireShow": [292]},
+          "main_word_loads": {
+            "gameObjectsInfo": {"sites": [36, 40], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"},
+            "gGobjArray": {"sites": [68, 72], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"}
+          },
+          "main_bss_direct_accesses": {"sf_level_index_8012E2C4": [["load_halfword", 140, 144]]},
+          "relative_entry_chain": [[512, 10124]],
+          "incoming_sha256": "5dd3046883099fc133bba09b1c23c2ded96487139f33e7e4cae12f49d86429c6",
+          "unowned_alignment_pad": {"bytes": 4},
+          "source_provenance": "Independently reconstructed from verified US OBJ_VEH.BNR. Uses the linked model position, with a special fixed-point offset and size override for the native level and object kind."
+        },
+        {
           "name": "SF3ObjVehHideParticleFire",
           "file_offset": 10440,
           "size": 92,
@@ -3003,6 +3054,53 @@
           "incoming_sha256": "fd0e16ee68693e901b08604b53c4348c3886a4531c8a14d90d9f3594a59d03f1",
           "unowned_alignment_pad": {"bytes": 8},
           "source_provenance": "Independently reconstructed from verified US OBJ_VEH.BNR. Posts message 12 for a nearby living player when the player fire flag is clear. The second player call is at +0x2B34."
+        },
+        {
+          "name": "SF3ObjVehUpdateHazard",
+          "file_offset": 10860,
+          "size": 368,
+          "source_path": "src/recovered/obj_veh_update_hazard.c",
+          "target_sha256": "06c7e4c1fa682314420b78d9ed425b4379885825e51363bc147da680ad740c89",
+          "assembler_flags": ["--pic-local-jumps"],
+          "linker_symbols": {
+            "ParticleFireMove": "0x80073190", "ParticleFireFade": "0x8007330C",
+            "SysSoundGetSongVolPan": "0x8008FF58", "SysSoundPlaySongVolPan": "0x8008FF84",
+            "gNotKilledByMovingObject": "0x80122464", "gMultiPlayerFlag": "0x80122374",
+            "gPlayerInfo": "0x8012D79C", "gPlayer2Info": "0x8012DD30"
+          },
+          "call_sites": {"ParticleFireMove": [96], "ParticleFireFade": [260], "SysSoundGetSongVolPan": [288], "SysSoundPlaySongVolPan": [336]},
+          "local_call_sites": {"SF3ObjVehUpdateFire": [128], "SF3ObjVehPostNearby": [164, 200]},
+          "main_bss_direct_accesses": {
+            "gNotKilledByMovingObject": [["load_byte", 136, 140]],
+            "gPlayerInfo": [["load_word", 156, 160]],
+            "gMultiPlayerFlag": [["load_byte", 172, 176]],
+            "gPlayer2Info": [["load_word", 192, 196]]
+          },
+          "relative_entry_chain": [[824, 11228], [11264, 10860]],
+          "incoming_sha256": "fa03f957f7179badc268ec3c2bc605bdacf5b7084e2f3c1f55217ea9901ebbb5",
+          "source_provenance": "MIT-licensed SF2 OBJ_VEH_2668 from src/recovered/bnr_obj_veh.c (blob 51771aa16e8ea3b80e1f5b318285bc255066dc46), independently matched using SF3's song 20 and native fire and player links."
+        },
+        {
+          "name": "SF3ObjVehFinishMovement",
+          "file_offset": 11228,
+          "size": 332,
+          "source_path": "src/recovered/obj_veh_finish_movement.c",
+          "target_sha256": "297d23359924c19467c3d8b7e20351073f31e49baad1c06d3a943bfeecfbfdbf",
+          "assembler_flags": ["--pic-local-jumps"],
+          "linker_symbols": {
+            "movementGobjIsStopMovingAndRotating": "0x80068754", "ObjectMedFireSndStop": "0x80048544",
+            "MovementRemoveGobj": "0x80069034", "gameObjectsInfo": "0x80121BFC", "gGobjArray": "0x80121C00"
+          },
+          "call_sites": {"movementGobjIsStopMovingAndRotating": [44], "ObjectMedFireSndStop": [172], "MovementRemoveGobj": [264]},
+          "local_call_sites": {"SF3ObjVehUpdateHazard": [36], "SF3ObjVehStopFireSound": [196], "SF3ObjVehStartFireSound": [240], "SF3ObjVehStartLinkedFire": [256]},
+          "main_word_loads": {
+            "gameObjectsInfo": {"sites": [104, 108], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"},
+            "gGobjArray": {"sites": [136, 140], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"}
+          },
+          "relative_entry_chain": [[824, 11228]],
+          "incoming_sha256": "08dde56d93101b9bba38d5bc8e641dd3a9cd79372be3405a8c317d053c507497",
+          "unowned_alignment_pad": {"bytes": 4},
+          "source_provenance": "MIT-licensed SF2 OBJ_VEH_27D8 from src/recovered/bnr_obj_veh.c (blob 51771aa16e8ea3b80e1f5b318285bc255066dc46), independently matched to SF3's fire handoff and movement teardown."
         }
       ],
       "tail_nonzero": true,
