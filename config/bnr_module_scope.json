@@ -2625,6 +2625,24 @@
           "source_provenance": "Independently reconstructed from verified US OBJ_VEH.BNR. Clears and disables bullet-hole damage for a selected part."
         },
         {
+          "name": "SF3ObjVehDestroy",
+          "file_offset": 3624,
+          "size": 180,
+          "source_path": "src/recovered/obj_veh_destroy.c",
+          "target_sha256": "f2d55e29017b274329bf4ca065edd34eebe8bf2786ac892717371651eb57b472",
+          "linker_symbols": {"ObjectForceAnimDisplayState": "0x800467A4", "DamageGOBJDestroy": "0x8008E258", "gameObjectsInfo": "0x80121BFC", "gGobjArray": "0x80121C00"},
+          "call_sites": {"ObjectForceAnimDisplayState": [92], "DamageGOBJDestroy": [148]},
+          "main_word_loads": {
+            "gameObjectsInfo": {"sites": [44, 48], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"},
+            "gGobjArray": {"sites": [112, 116], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"}
+          },
+          "assembler_flags": ["--pic-local-jumps"],
+          "parts_callback": {"register": 7, "setup": 4396, "call": 4404},
+          "incoming_sha256": "5988a7612a3648682e7e308d6c21c7dc87846ea95b2d20dc9f966dd8cb307bd3",
+          "unowned_alignment_pad": {"bytes": 12},
+          "source_provenance": "Independently reconstructed from verified US OBJ_VEH.BNR. Hierarchical destruction callback resets selected animation states before applying damage with the optional attacker."
+        },
+        {
           "name": "SF3ObjVehDestroyNearby",
           "file_offset": 3804,
           "size": 160,

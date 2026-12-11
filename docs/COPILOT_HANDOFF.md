@@ -1,5 +1,13 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 88
+
+The OBJ_VEH part destruction callback `[+0xE28, +0xEDC)` adds 180 exact
+US overlay bytes for **807,548 / 1,150,196 (70.21%)** across 2,963 matched
+placements. Registration passes the S7-relative callback in A3 to the
+existing hierarchical part consumer. Twelve compiler fill bytes are
+excluded. No new data, regional, or SDK credit.
+
 ## December 10 matching round 87
 
 The OBJ_LIT light cycle `[+0x818, +0x9A4)` adds 396 exact US overlay

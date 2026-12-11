@@ -42,7 +42,7 @@ class BnrModuleScopeTests(unittest.TestCase):
                           ("BNR/OBJ_TGT.BNR", 0xCF0, 112),
                           ("BNR/OBJ_TGT.BNR", 0xD60, 84)] +
                          [("BNR/OBJ_VEH.BNR", start, size) for start, size in
-                          ((0xC84, 84), (0xD88, 108), (0xDF4, 20), (0xE08, 32), (0xEDC, 160),
+                          ((0xC84, 84), (0xD88, 108), (0xDF4, 20), (0xE08, 32), (0xE28, 180), (0xEDC, 160),
                            (0x13C8, 72), (0x1410, 108), (0x15F0, 184), (0x16A8, 80),
                            (0x221C, 68), (0x2260, 68), (0x24D8, 180), (0x25F4, 104), (0x28C8, 92),
                            (0x2924, 128), (0x29A4, 200))])
