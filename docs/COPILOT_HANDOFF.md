@@ -1,5 +1,13 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 56
+
+`SF3ObjElevStartSongs` matches OBJ_ELEV `[+0x90C, +0x990)`, adding
+132 overlay bytes for **801,468 / 1,150,196 (69.68%)** across 2,925
+matched placements. The verified relative call chain reaches the helper
+via `+0x344`, `+0x844`, and `+0x8C4`. Twelve compiler fill bytes are
+excluded. No new data, regional, or SDK credit.
+
 ## December 10 matching round 55
 
 `SF3ObjTgtShowFire` matches OBJ_TGT `[+0xCF0, +0xD60)`, adding 112

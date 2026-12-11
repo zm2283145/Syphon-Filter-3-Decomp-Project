@@ -407,6 +407,19 @@
           "source_provenance": "Independently reconstructed from verified US OBJ_ELEV.BNR. Posts native message 35 and sets flag mask 0x2. Also called at +0x820."
         },
         {
+          "name": "SF3ObjElevStartSongs",
+          "file_offset": 2316,
+          "size": 132,
+          "source_path": "src/recovered/obj_elev_start_songs.c",
+          "target_sha256": "bd797aa0aee65cfdb94e8c8a5a91db5eac5a35ee1d595f23c8aa02ab834eb488",
+          "linker_symbols": {"ObjectPlaySong": "0x80045F1C"},
+          "call_sites": {"ObjectPlaySong": [60, 96]},
+          "relative_entry_chain": [[836, 2040], [2116, 2156], [2244, 2316]],
+          "incoming_sha256": "09522dd39b4156029bc664b1584dcc2d13699d20a6edd4719217bfb05b8ce682",
+          "unowned_alignment_pad": {"bytes": 12},
+          "source_provenance": "Independently reconstructed from verified US OBJ_ELEV.BNR. Plays the native selectors 0 and 1 using the supplied source."
+        },
+        {
           "name": "SF3ObjElevChangeSong",
           "file_offset": 2448,
           "size": 124,
