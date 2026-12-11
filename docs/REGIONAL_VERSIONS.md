@@ -35,8 +35,10 @@ US overlay C from the eight standard overlay manifests and `config/level_overlay
 in each regional file. It decodes the regional overlay link base from local J/JAL sites, which
 must agree within a file, and the external symbols from relocation sites. Results are in
 `regional/overlays/<VERSION>.json`. The FOG level overlays are read from each build's FOG
-entry 10 into the ignored `analysis/<build>/extracted/LEVEL/`. The `OBJ_*.BNR` modules have no
-published US C yet; `regional/disc_inventory.json` records their hashes.
+entry 10 into the ignored `analysis/<build>/extracted/LEVEL/`. The PAL reports also
+track `OBJ_*.BNR` code, but this matcher does not rebuild those routines for PAL.
+The US manifest, `config/bnr_module_scope.json`,
+contains 104 published routines (36,964 unique code bytes) across 23 BNR modules.
 
 Region-specific overlay C is listed in `regional/overlay_sources.json`. Fourteen MENU/MENU2
 routines read fields of the large menu state block, and PAL moved those fields. Fields from
@@ -63,10 +65,38 @@ August 2001 prototype and the two playable demos stay research inputs only
 `regional/disc_inventory.json` records, per release, the SHA256 of the disc
 image, main executable, `SYSTEM.CNF`, the six `BIN/*.OVL` files, the FOG entry-10
 level overlays (`GENERIC`, `AFRICA1`, `AFRICA2`, `JUNGLE3`, `ARENA1`) and
-the `OBJ_*.BNR` code modules inside each FOG's `DLF.RFF`. `GENERIC.OVL` is
-identical in every retail build. All other standalone OVLs, the other four
-level overlays and 25 of the 26 `OBJ_*.BNR` modules differ from US, and they
-also differ between PAL languages.
+the `OBJ_*.BNR` modules packed in the `DLF.RFF` archives under `FOG/` and `FOG2/`.
+`GENERIC.OVL` is identical in every retail build. All six standalone OVLs and
+the other four FOG level overlays differ from US in each PAL build.
+
+## Regional BNR differences
+
+[`regional/bnr_inventory.json`](../regional/bnr_inventory.json) records BNR payload
+hashes, packed placement counts, and separate hashes for the code scope and
+the trailing bytes. It deduplicates whole payloads across the six retail builds:
+1,380 packed placements resolve to 101 distinct payloads across 26 module names.
+`OBJ_SCEN.BNR` is identical in all six builds. Each of the other 25 modules has
+four variants: US, PAL English, PAL German, and one shared by PAL French,
+Italian, and Spanish. , the PAL changes fall within the
+code scope; the suffix (including any data or padding) is unchanged from US.
+
+The inventory uses the US convention of offset zero through the last `JR RA`
+and its delay slot. A PAL scope is recorded only when the return and delay slot
+end at the established US boundary; otherwise it is `unknown`. These are raw
+byte differences, which may include address relocations, not a count of changed
+instructions or proof of different behavior. The canonical PAL ByteMatch reports
+include 73,008 BNR code bytes per build as unmatched, under `bnr_code` and in
+`overlay_code`. The suffix and unknown scopes are excluded from the denominator;
+unknown scopes are listed in each regional `build.json` (none in these builds).
+No PAL BNR credit is claimed without independent runtime binding and exact
+rebuilds of individual routines.
+
+Replay locally against the pinned raw disc images (`retail/` and the five
+`pal-*/` build directories):
+
+```powershell
+python regional\tools\bnr_inventory.py D:\Claude\SF3\local
+```
 
 ## What differs from US (main executable)
 
@@ -114,7 +144,8 @@ regional updates do not invalidate the US ByteMatch provenance.
 ```powershell
 python regional\tools\match_regional.py --discover --analysis-root D:\Claude\SF3\analysis
 python regional\tools\match_regional.py --verify
-python regional\tools\report_regional.py --generate --analysis-root D:\Claude\SF3\analysis
+python regional\tools\match_regional_overlays.py --verify
+python regional\tools\report_regional.py --generate --analysis-root D:\Claude\SF3\analysis --disc-root D:\Claude\SF3\local
 python regional\tools\report_regional.py --verify
 ```
 
@@ -160,11 +191,11 @@ routine of the same name is verified, the region-specific C replaces it for that
 
 | Version | Verified overlay functions | Verified overlay bytes | of overlay code | US overlay groups not reproduced |
 | --- | ---: | ---: | ---: | --- |
-| `SCES_036.97_MAIN` | 453 | 99,544 | 226,456 | MENU.OVL 11, MENU2.OVL 11 |
-| `SCES_036.98_MAIN` | 449 | 97,552 | 226,456 | MENU.OVL 11, MENU2.OVL 11, TITLE2.OVL 1 |
-| `SCES_036.99_MAIN` | 449 | 97,552 | 226,456 | MENU.OVL 11, MENU2.OVL 11, TITLE2.OVL 1 |
-| `SCES_037.00_MAIN` | 449 | 97,552 | 226,456 | MENU.OVL 11, MENU2.OVL 11, TITLE2.OVL 1 |
-| `SCES_037.01_MAIN` | 449 | 97,552 | 226,456 | MENU.OVL 11, MENU2.OVL 11, TITLE2.OVL 1 |
+| `SCES_036.97_MAIN` | 459 | 103,296 | 299,464 | MENU.OVL 11, MENU2.OVL 11 |
+| `SCES_036.98_MAIN` | 455 | 101,304 | 299,464 | MENU.OVL 11, MENU2.OVL 11, TITLE2.OVL 1 |
+| `SCES_036.99_MAIN` | 455 | 101,304 | 299,464 | MENU.OVL 11, MENU2.OVL 11, TITLE2.OVL 1 |
+| `SCES_037.00_MAIN` | 455 | 101,304 | 299,464 | MENU.OVL 11, MENU2.OVL 11, TITLE2.OVL 1 |
+| `SCES_037.01_MAIN` | 455 | 101,304 | 299,464 | MENU.OVL 11, MENU2.OVL 11, TITLE2.OVL 1 |
 
 The TITLE `iLoadTitleSprites` row (Claude round 7) does not link at the regional TITLE addresses in any PAL
 build and is recorded as `link_failed`; its US credit is unaffected.

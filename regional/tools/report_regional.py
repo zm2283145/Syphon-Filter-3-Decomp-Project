@@ -1,13 +1,13 @@
 """Generate / verify per-build ByteMatch reports for the SF3 regional retail builds.
 
-  --generate --analysis-root D:/.../analysis [--version V]   local, needs the game files and
+  --generate --analysis-root DIR --disc-root DIR [--version V]   local, needs game files and
       compiled ELFs under local/build/regional (match_regional*.py)
   --verify [--version V]                                    CI, ROM-free
 
 Categories per version: main_code (whole main-executable code range, see
 regional/versions.json), overlay_code (standalone BIN/*.OVL and unique FOG level
-overlay code ranges mapped from the US scopes, regional/overlay_scopes.json),
-level_overlay_code, and one overlay_<name> category per file. Unrecovered code
+overlay code ranges mapped from the US scopes, plus authenticated object modules),
+level_overlay_code, bnr_code, and one overlay_<name> category per file. Unrecovered code
 stays in the denominator as target-only units; only routines in
 regional/functions/<V>.json and regional/overlays/<V>.json (rebuilt from tracked
 C) count as matched. Overlay coordinates are file offsets, as in the US report.
@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from bootstrap_matching import bootstrap  # noqa: E402
 from elf32 import function_bytes, write_text_elf  # noqa: E402
+from bnr_inventory import OUTPUT as BNR_INVENTORY, report_payloads  # noqa: E402
 
 REGIONAL = ROOT / "regional"
 VERSIONS = REGIONAL / "versions.json"
@@ -44,7 +45,8 @@ def digest(version):
     """Binds a report to the regional inputs that define it (not to unrelated US work)."""
     h = hashlib.sha256()
     paths = [VERSIONS, REGIONAL / "functions" / f"{version}.json",
-             REGIONAL / "tools/match_regional.py", REGIONAL / "tools/report_regional.py"]
+             REGIONAL / "tools/match_regional.py", REGIONAL / "tools/report_regional.py",
+             BNR_INVENTORY, REGIONAL / "disc_inventory.json", REGIONAL / "tools/bnr_inventory.py"]
     for extra in (REGIONAL / "sources.json", SCOPES, REGIONAL / "overlays" / f"{version}.json",
                   REGIONAL / "tools/match_regional_overlays.py", REGIONAL / "tools/overlay_scopes.py"):
         if extra.exists():
@@ -75,10 +77,39 @@ def overlay_scope(version):
     return json.loads(SCOPES.read_text())["versions"].get(version["version"], [])
 
 
+def bnr_scopes(version, inventory):
+    scopes, unknown, seen = [], [], set()
+    for name, variants in sorted(inventory["modules"].items()):
+        selected = [(digest, row) for digest, row in sorted(variants.items())
+                    if version["build"] in row["placements"]]
+        for digest, row in selected:
+            if digest in seen:
+                continue
+            seen.add(digest)
+            suffix = f"_{digest}" if len(selected) > 1 else ""
+            if row["scope"] == "unknown":
+                unknown.append({"file": name, "file_sha256": digest, "size": row["size"]})
+                continue
+            end = row["code_end"]
+            if row["scope"] != "last_jr_ra_plus_delay" or not (8 <= end <= row["size"]) or end % 4:
+                raise ValueError(f"{name}: invalid BNR code scope")
+            scopes.append({"file": f"BNR/{name}{suffix}", "module": name, "file_sha256": digest,
+                           "code_start": "0x0", "code_end": hex(end), "code_sha256": row["code_sha256"],
+                           "category": f"overlay_{Path(name).stem.lower()}{suffix}"})
+    return scopes, unknown
+
+
+def report_scopes(version):
+    scopes, unknown = bnr_scopes(version, json.loads(BNR_INVENTORY.read_bytes()))
+    return overlay_scope(version) + scopes, unknown
+
+
 def file_categories(row):
     cats = ["overlay_code"]
     if row["file"].startswith("LEVEL/"):
         cats.append("level_overlay_code")
+    if "module" in row:
+        cats.append("bnr_code")
     return cats + [row["category"]]
 
 
@@ -88,6 +119,8 @@ def category_definitions(scopes):
         cats.append({"id": "overlay_code", "name": "Overlay code"})
         if any(s["file"].startswith("LEVEL/") for s in scopes):
             cats.append({"id": "level_overlay_code", "name": "FOG level overlay code"})
+        if any("module" in s for s in scopes):
+            cats.append({"id": "bnr_code", "name": "FOG object module code"})
         cats += [{"id": s["category"], "name": Path(s["file"]).name} for s in scopes]
     return cats
 
@@ -111,9 +144,10 @@ def unit_name(file, name):
 def summary(version, report, ledger):
     start = int(version["code_start"], 16)
     end = int(version["code_end_exclusive"], 16)
-    scopes = overlay_scope(version)
+    scopes, bnr_unknown = report_scopes(version)
     orows = overlay_rows_in_scope(version)
     ovl_total = sum(int(s["code_end"], 16) - int(s["code_start"], 16) for s in scopes)
+    bnr_total = sum(int(s["code_end"], 16) for s in scopes if "module" in s)
     ovl_matched = sum(r["size"] for r in orows)
     matched = {f"core/{row['name']}": row for row in ledger["functions"]}
     omatched = {unit_name(r["file"], r["name"]): r for r in orows}
@@ -172,8 +206,13 @@ def summary(version, report, ledger):
         credited = sum(r["size"] for r in orows if r["file"] == file)
         if ounknown[file] + credited != int(s["code_end"], 16) - int(s["code_start"], 16):
             raise ValueError(f"{version['version']}: units do not cover {file} exactly")
-    if [c.get("id") for c in report.get("categories", [])] != [c["id"] for c in category_definitions(scopes)]:
+    categories = report.get("categories", [])
+    if [c.get("id") for c in categories] != [c["id"] for c in category_definitions(scopes)]:
         raise ValueError("Unexpected categories")
+    if bnr_total:
+        bnr = next(c["measures"] for c in categories if c["id"] == "bnr_code")
+        if int(bnr["total_code"]) != bnr_total or int(bnr.get("matched_code", 0)) != 0:
+            raise ValueError(f"{version['version']}: BNR scope must be wholly unmatched")
 
     def metadata_only(value):
         if isinstance(value, dict):
@@ -192,6 +231,7 @@ def summary(version, report, ledger):
     if scopes:
         result.update(overlay_code_bytes=ovl_total, overlay_matched_bytes=ovl_matched,
                       overlay_matched_functions=len(orows))
+    result.update(bnr_code_bytes=bnr_total, bnr_unknown_scope=bnr_unknown)
     return result
 
 
@@ -241,7 +281,7 @@ def target_units(out, units, code, base, start, end, matches, categories, prefix
     gap(end)
 
 
-def generate(version, analysis):
+def generate(version, analysis, disc_root):
     ledger = ledger_for(version)
     raw = (analysis / version["build"] / "extracted" / version["executable"]).read_bytes()
     if sha(raw) != version["executable_sha256"]:
@@ -261,13 +301,17 @@ def generate(version, analysis):
     target_units(out, units, code, 0, start, end,
                  [(int(r["address"], 16), r) for r in ledger["functions"]], ["main_code"], "core/",
                  lambda r: function_bytes(ROOT / built[r["name"]]["elf"], r["name"]))
-    scopes = overlay_scope(version)
+    scopes, _ = report_scopes(version)
     if scopes:
         obuilt = {(r["file"], r["name"]): r for r in json.loads(
             (BUILD / version["version"] / "overlay_build.json").read_text())}
         orows = overlay_rows_in_scope(version)
+        payloads = report_payloads(disc_root, version["build"])
         for s in scopes:
-            data = (analysis / version["build"] / "extracted" / s["file"]).read_bytes()
+            if "module" in s:
+                data = payloads[s["module"], s["file_sha256"]]
+            else:
+                data = (analysis / version["build"] / "extracted" / s["file"]).read_bytes()
             if sha(data) != s["file_sha256"]:
                 raise ValueError(f"Overlay hash mismatch: {s['file']}")
             a, b = int(s["code_start"], 16), int(s["code_end"], 16)
@@ -341,13 +385,16 @@ def main():
     parser.add_argument("--generate", action="store_true")
     parser.add_argument("--verify", action="store_true")
     parser.add_argument("--analysis-root", type=Path)
+    parser.add_argument("--disc-root", type=Path)
     parser.add_argument("--version", action="append")
     args = parser.parse_args()
     if args.generate == args.verify:
         parser.error("choose exactly one of --generate or --verify")
+    if args.generate and not (args.analysis_root and args.disc_root):
+        parser.error("--generate requires --analysis-root and --disc-root")
     for version in select(args.version):
         if args.generate:
-            generate(version, args.analysis_root)
+            generate(version, args.analysis_root, args.disc_root)
         else:
             verify(version)
     if args.verify and os.environ.get("GITHUB_OUTPUT"):
