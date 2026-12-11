@@ -1,5 +1,14 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 11 matching round 105
+
+`EGSDisplaySortFogScrim` adds **784 unique US MAIN bytes**, reaching
+**828,088 / 1,150,196 (72.00% rounded)** across 3,008 matched placements.
+The pinned MIT SF2 adaptation matches the complete SF3 body at
+`[0x80013D44, 0x80014054)`. The retail `GetTPage` call uses the known
+PsyQ entry; that SDK body remains uncredited because the available 4.4
+object does not match SF3's extent. No SDK, data, or regional credit changes.
+
 ## December 11 matching round 104
 
 The ELEV (1,480 B) and LSPT (1,284 B) dispatchers add **2,764 unique US
