@@ -1,5 +1,26 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 33
+
+The US report adds 968 code bytes: **797,240 / 1,150,196 (69.31%)** across
+2,897 placements. Code and data denominators and regional ledgers are unchanged.
+
+TITLE2 `Title2Function_00C9C` matches the entire separate mode-8 window reveal
+at `+0xC9C..+0x1064`. The dispatcher calls it at `+0x180C`; no other direct
+edge enters the routine. It builds 27 border pieces, updates their packet
+positions, and builds the grid and initial interface lines. The existing
+PSX recipe emits 976 bytes of `.text`, including eight unowned zero padding
+bytes. The retail target came from the round-32 target ELFs, whose TITLE2
+placements reconstruct the full file to its pinned retail SHA-256. The
+objdiff report reuses unchanged units from the verified round-32 baseline.
+
+The peer check reached SF1 `f37d5f2fdcdaed46deca7e14ac7c7d88810fdf8d` and SF2
+`9644fc6e4a6be952ee201645ed2ca7f2d48e69fa`. SF1's `SysPostMessage` already
+has authored SF3 coverage at `0x8002B608`. SF2's new MOVIE reset sequence
+corresponds to SF3 `+0x183C..+0x18B8` inside the verified original LIBPRESS span,
+so no C credit is added. GARAGE is not in the SF3 module scope; no shared
+routine ownership was established from the new SF2 GARAGE matches.
+
 ## December 10 matching round 32
 
 The verified US report is **796,272 / 1,150,196 code bytes (69.23%)** across
