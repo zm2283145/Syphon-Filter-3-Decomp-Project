@@ -1,5 +1,14 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 11 matching round 103
+
+The elevator activation and path-start helpers add **276 unique US
+OBJ_ELEV bytes**, reaching **824,540 / 1,150,196 (71.69%)** across
+3,005 matched placements. Both native dispatcher entries and the
+same-module call chain were verified at both link bases. The caller
+dispatcher and repeated FOG copies remain uncredited, as does compiler
+alignment fill.
+
 ## December 11 matching round 102
 
 The elevator path update (384 B), linked-door state (884 B), and

@@ -646,6 +646,33 @@
           "source_provenance": "Independently reconstructed from verified US OBJ_ELEV.BNR. Posts native message 35 and sets flag mask 0x2. Also called at +0x820."
         },
         {
+          "name": "SF3ObjElevActivatePath",
+          "file_offset": 2040,
+          "size": 116,
+          "source_path": "src/recovered/obj_elev_activate_path.c",
+          "target_sha256": "ab20496255ff0e9f4fabcf54a8a4872fc50c8d136740afadedaa332d63a1f304",
+          "unowned_alignment_pad": {"bytes": 12},
+          "linker_symbols": {},
+          "call_sites": {},
+          "local_call_sites": {"SF3ObjElevSetFlagTwo": [40], "SF3ObjElevBeginPath": [76]},
+          "relative_entry_chain": [[836, 2040]],
+          "incoming_sha256": "4a25a8ae17b6788b4b8dbaa7cc35221561686c84860c46a41ba20177e90e0ef5",
+          "source_provenance": "Independently authored against SF3 US OBJ_ELEV. Posts the existing set-flag transition, sets the animation activation bit and calls the same-batch begin-path helper."
+        },
+        {
+          "name": "SF3ObjElevBeginPath",
+          "file_offset": 2156,
+          "size": 160,
+          "source_path": "src/recovered/obj_elev_begin_path.c",
+          "target_sha256": "1e387c0a157b3918281c60b246ec94307d3b44a4c476db585506e645239f5cf9",
+          "linker_symbols": {},
+          "call_sites": {},
+          "local_call_sites": {"SF3ObjElevStartSongs": [88], "SF3ObjElevUpdatePath": [120]},
+          "relative_entry_chain": [[976, 2156]],
+          "incoming_sha256": "f3b6fa64892b8d0780161ce79426c30d861cf4d452795f28196a33b7d8573a9f",
+          "source_provenance": "Independently authored against SF3 US OBJ_ELEV. Starts the existing sound pair, enables path processing and forwards all original arguments to the already-owned update. Also called by SF3ObjElevActivatePath at +0x844."
+        },
+        {
           "name": "SF3ObjElevStartSongs",
           "file_offset": 2316,
           "size": 132,

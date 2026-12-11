@@ -1,16 +1,16 @@
 {
   "measures": {
-    "fuzzy_match_percent": 71.66292,
+    "fuzzy_match_percent": 71.68691,
     "total_code": "1150196",
-    "matched_code": "824264",
-    "matched_code_percent": 71.66292,
+    "matched_code": "824540",
+    "matched_code_percent": 71.68691,
     "total_data": "263048",
     "matched_data": "262746",
     "matched_data_percent": 99.88519,
-    "total_functions": 3197,
-    "matched_functions": 3003,
-    "matched_functions_percent": 93.93181,
-    "total_units": 4648
+    "total_functions": 3198,
+    "matched_functions": 3005,
+    "matched_functions_percent": 93.96497,
+    "total_units": 4649
   },
   "units": [
     {
@@ -163648,32 +163648,81 @@
       }
     },
     {
-      "name": "overlay/OBJ_ELEV/unrecovered_007F8_0090C",
+      "name": "overlay/OBJ_ELEV/SF3ObjElevActivatePath",
       "measures": {
-        "total_code": "276",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "116",
+        "matched_code": "116",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "276",
+          "size": "116",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "Unknown_OBJ_ELEV_007F8",
-          "size": "276",
+          "name": "SF3ObjElevActivatePath",
+          "size": "116",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/unrecovered/README.md",
+        "source_path": "src/recovered/obj_elev_activate_path.c",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "bnr_module_code",
+          "overlay_obj_elev"
+        ]
+      }
+    },
+    {
+      "name": "overlay/OBJ_ELEV/SF3ObjElevBeginPath",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "160",
+        "matched_code": "160",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "160",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SF3ObjElevBeginPath",
+          "size": "160",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/obj_elev_begin_path.c",
         "progress_categories": [
           "overlay_code",
           "overlays",
@@ -167779,33 +167828,33 @@
       "id": "overlays",
       "name": "Supported overlays",
       "measures": {
-        "fuzzy_match_percent": 71.85915,
+        "fuzzy_match_percent": 71.95005,
         "total_code": "303644",
-        "matched_code": "218196",
-        "matched_code_percent": 71.85915,
+        "matched_code": "218472",
+        "matched_code_percent": 71.95005,
         "total_data": "23364",
         "matched_data": "23364",
         "matched_data_percent": 100.0,
-        "total_functions": 824,
-        "matched_functions": 768,
-        "matched_functions_percent": 93.20389,
-        "total_units": 862
+        "total_functions": 825,
+        "matched_functions": 770,
+        "matched_functions_percent": 93.333336,
+        "total_units": 863
       }
     },
     {
       "id": "overlay_code",
       "name": "Overlay code",
       "measures": {
-        "fuzzy_match_percent": 71.85915,
+        "fuzzy_match_percent": 71.95005,
         "total_code": "303644",
-        "matched_code": "218196",
-        "matched_code_percent": 71.85915,
+        "matched_code": "218472",
+        "matched_code_percent": 71.95005,
         "matched_data_percent": 100.0,
-        "total_functions": 824,
-        "matched_functions": 768,
-        "matched_functions_percent": 93.20389,
+        "total_functions": 825,
+        "matched_functions": 770,
+        "matched_functions_percent": 93.333336,
         "complete_data_percent": 100.0,
-        "total_units": 824
+        "total_units": 825
       }
     },
     {
@@ -167856,16 +167905,16 @@
       "id": "bnr_module_code",
       "name": "DLF.RFF object modules (OBJ_*.BNR) code",
       "measures": {
-        "fuzzy_match_percent": 27.936665,
+        "fuzzy_match_percent": 28.314705,
         "total_code": "73008",
-        "matched_code": "20396",
-        "matched_code_percent": 27.936665,
+        "matched_code": "20672",
+        "matched_code_percent": 28.314707,
         "matched_data_percent": 100.0,
-        "total_functions": 113,
-        "matched_functions": 85,
-        "matched_functions_percent": 75.22124,
+        "total_functions": 114,
+        "matched_functions": 87,
+        "matched_functions_percent": 76.31579,
         "complete_data_percent": 100.0,
-        "total_units": 113
+        "total_units": 114
       }
     },
     {
@@ -168123,16 +168172,16 @@
       "id": "overlay_obj_elev",
       "name": "OBJ_ELEV.BNR (DLF.RFF)",
       "measures": {
-        "fuzzy_match_percent": 31.726282,
+        "fuzzy_match_percent": 42.457233,
         "total_code": "2572",
-        "matched_code": "816",
-        "matched_code_percent": 31.726282,
+        "matched_code": "1092",
+        "matched_code_percent": 42.457233,
         "matched_data_percent": 100.0,
-        "total_functions": 7,
-        "matched_functions": 5,
-        "matched_functions_percent": 71.42857,
+        "total_functions": 8,
+        "matched_functions": 7,
+        "matched_functions_percent": 87.5,
         "complete_data_percent": 100.0,
-        "total_units": 7
+        "total_units": 8
       }
     },
     {
