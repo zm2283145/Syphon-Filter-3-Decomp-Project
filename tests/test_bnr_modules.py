@@ -16,7 +16,7 @@ class BnrModuleScopeTests(unittest.TestCase):
         modules = progress.bnr_modules()
         self.assertEqual(len(modules), 26)
         units = progress.bnr_overlay_units()
-        self.assertEqual(len(units), 68)
+        self.assertEqual(len(units), 70)
         self.assertEqual(sum(unit["size"] for unit in units), 73008)
         recovered = [unit for unit in units if unit["recovered"]]
         self.assertEqual([(u["file"], u["offset"], u["size"]) for u in recovered],
@@ -34,7 +34,7 @@ class BnrModuleScopeTests(unittest.TestCase):
                          [("BNR/OBJ_TGT.BNR", 0xCF0, 112), ("BNR/OBJ_TGT.BNR", 0xD60, 84)] +
                          [("BNR/OBJ_VEH.BNR", start, size) for start, size in
                           ((0xC84, 84), (0xEDC, 160), (0x13C8, 72), (0x1410, 108), (0x15F0, 184), (0x16A8, 80),
-                           (0x221C, 68))])
+                           (0x221C, 68), (0x29A4, 200))])
         self.assertEqual([(u["offset"], u["offset"] + u["size"]) for u in units
                           if u["file"] == "BNR/OBJ_PARA.BNR"],
                          [(0, 0x1BC), (0x1BC, 0x1D4), (0x1D4, 0x2A8), (0x2A8, 0x2D4), (0x2D4, 0x2048),
@@ -47,7 +47,7 @@ class BnrModuleScopeTests(unittest.TestCase):
                           (0xF7C, 0x13C8), (0x13C8, 0x1410),
                           (0x1410, 0x147C), (0x147C, 0x15F0), (0x15F0, 0x16A8),
                           (0x16A8, 0x16F8), (0x16F8, 0x221C),
-                          (0x221C, 0x2260), (0x2260, 0x2D28)])
+                          (0x221C, 0x2260), (0x2260, 0x29A4), (0x29A4, 0x2A6C), (0x2A6C, 0x2D28)])
         self.assertEqual([(u["offset"], u["offset"] + u["size"]) for u in units
                           if u["file"] == "BNR/OBJ_ELEV.BNR"],
                          [(0, 0x748), (0x748, 0x7A0), (0x7A0, 0x7F8), (0x7F8, 0x90C),
@@ -131,6 +131,8 @@ class BnrModuleScopeTests(unittest.TestCase):
     def test_bss_direct_accesses_check_opcode_width_scope_and_distinct_sites(self):
         group = [["load_word", 0, 4], ["store_word", 16, 20]]
         for kind, store, active, duplicate, valid in (
+            ("load_byte", 0x90202579, "0x80122579", False, True),
+            ("load_byte", 0x80202579, "0x80122579", False, False),
             ("store_byte", 0xA0202579, "0x80122579", False, True),
             ("store_halfword", 0xA4202578, "0x80122578", False, True),
             ("store_halfword", 0xA4202579, "0x80122579", False, False),

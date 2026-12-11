@@ -2451,6 +2451,20 @@
           "relative_entry_chain": [[824, 11228], [11264, 10860], [10988, 8868], [8956, 8732]],
           "incoming_sha256": "7e0af38c2205b120e99b7498dda0553b5f024e5c240b3a009522e467b6f25214",
           "source_provenance": "Independently reconstructed from verified US OBJ_VEH.BNR at its eight identical packed placements. The label describes reading a flag nibble, optionally clamped to 1 after the signed link-field check. A second native relative call at +0x2504 has SHA-256 7aa40f04d3385a12bf99e637dd961a7eb051c5b0c45f06fa741a4920a641a483."
+        },
+        {
+          "name": "SF3ObjVehPostNearby",
+          "file_offset": 10660,
+          "size": 200,
+          "source_path": "src/recovered/obj_veh_post_nearby.c",
+          "target_sha256": "9496d15c96d57ffe5d458101cf148b2e6e7c16d9bf038b39cd4a552bd8a625a1",
+          "linker_symbols": {"EGSGeometry_GetFuzzyXZDistancePoint2Point": "0x80027D00", "SysPostMessage": "0x8002B608", "D_801223DC": "0x801223DC"},
+          "call_sites": {"EGSGeometry_GetFuzzyXZDistancePoint2Point": [72], "SysPostMessage": [168]},
+          "main_bss_direct_accesses": {"D_801223DC": [["load_byte", 124, 128]]},
+          "relative_entry_chain": [[824, 11228], [11264, 10860], [11024, 10660]],
+          "incoming_sha256": "fd0e16ee68693e901b08604b53c4348c3886a4531c8a14d90d9f3594a59d03f1",
+          "unowned_alignment_pad": {"bytes": 8},
+          "source_provenance": "Independently reconstructed from verified US OBJ_VEH.BNR. Posts message 12 for a nearby living player when the player fire flag is clear. The second player call is at +0x2B34."
         }
       ],
       "tail_nonzero": true,

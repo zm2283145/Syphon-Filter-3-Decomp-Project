@@ -66,7 +66,7 @@ def verify_indexed_word_load(body, sites, address, sections):
 
 
 def verify_bss_direct_access(body, sites, address, bss, kind):
-    shapes = {"load_word": (0x23, 4), "store_byte": (0x28, 1),
+    shapes = {"load_byte": (0x24, 1), "load_word": (0x23, 4), "store_byte": (0x28, 1),
               "store_halfword": (0x29, 2), "store_word": (0x2B, 4)}
     if kind not in shapes:
         raise ValueError(f"Unknown BNR MAIN BSS access: {kind!r}")

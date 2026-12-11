@@ -1,5 +1,15 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 71
+
+The OBJ_VEH proximity-message check matches `[+0x29A4, +0x2A6C)`,
+adding 200 overlay bytes for **803,564 / 1,150,196 (69.86%)** across
+2,941 matched placements. The native route reaches the helper at
+`+0x2B10`, with a second player call at `+0x2B34`. It posts message 12
+when the player is alive, within range, and the MAIN BSS fire flag is
+clear. Eight identical packed copies count once; eight compiler fill
+bytes are excluded. No new data, regional, or SDK credit.
+
 ## December 10 matching round 70
 
 The OBJ_BEAM flare helper matches `[+0x13C, +0x1C4)`, adding
