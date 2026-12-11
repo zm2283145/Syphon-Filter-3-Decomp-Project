@@ -1,5 +1,14 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 64
+
+The OBJ_DOOR song transition matches `[+0xB48, +0xBF8)`, adding
+176 overlay bytes for **802,468 / 1,150,196 (69.77%)** across 2,934
+matched placements. The native call from `+0x910` reaches the helper,
+which posts the transition, stops song 1, and starts song 2.
+Eight identical packed copies count once. No new data, regional,
+or SDK credit.
+
 ## December 10 matching round 63
 
 The OBJ_DORP song initializer matches `[+0xC38, +0xCE8)`, adding

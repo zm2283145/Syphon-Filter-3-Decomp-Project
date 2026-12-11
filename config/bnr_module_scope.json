@@ -110,6 +110,7 @@
       "id": "OBJ_DOOR",
       "category_id": "overlay_obj_door",
       "name": "OBJ_DOOR.BNR",
+      "class_name_address": "0x8010BC7C",
       "file": "BNR/OBJ_DOOR.BNR",
       "input": "local/bnr/OBJ_DOOR.BNR",
       "file_size": 3096,
@@ -119,6 +120,20 @@
         "end": "0xBF8",
         "sha256": "27b3b8dec037bd90b8fe96de8e9694386ce4a393702aa6509b14b45e3c4781b2"
       },
+      "functions": [
+        {
+          "name": "SF3ObjDoorChangeSong",
+          "file_offset": 2888,
+          "size": 176,
+          "source_path": "src/recovered/obj_door_change_song.c",
+          "target_sha256": "63a65d427981ed14f2a0b170f3db293fc4b5609e183075da65941749afdd650e",
+          "linker_symbols": {"SysPostMessage": "0x8002B608", "ObjectStopSong": "0x80045FD8", "ObjectPlaySong": "0x80045F1C"},
+          "call_sites": {"SysPostMessage": [76], "ObjectStopSong": [104], "ObjectPlaySong": [136]},
+          "relative_entry_chain": [[2320, 2888]],
+          "incoming_sha256": "b73bb0ea3af6b4a3041ddeed4d84aacecc8371f9036c9c35971a14909f444bce",
+          "source_provenance": "Independently reconstructed from verified US OBJ_DOOR.BNR. Posts the door transition, stops song 1, and starts song 2."
+        }
+      ],
       "tail_nonzero": false,
       "placements": [
         {

@@ -1,16 +1,16 @@
 {
   "measures": {
-    "fuzzy_match_percent": 69.75263,
+    "fuzzy_match_percent": 69.76794,
     "total_code": "1150196",
-    "matched_code": "802292",
-    "matched_code_percent": 69.75263,
+    "matched_code": "802468",
+    "matched_code_percent": 69.76794,
     "total_data": "263048",
     "matched_data": "262746",
     "matched_data_percent": 99.88519,
-    "total_functions": 3141,
-    "matched_functions": 2933,
-    "matched_functions_percent": 93.37791,
-    "total_units": 4591
+    "total_functions": 3142,
+    "matched_functions": 2934,
+    "matched_functions_percent": 93.38001,
+    "total_units": 4592
   },
   "units": [
     {
@@ -162882,9 +162882,9 @@
       }
     },
     {
-      "name": "overlay/OBJ_DOOR/unrecovered_00000_00BF8",
+      "name": "overlay/OBJ_DOOR/unrecovered_00000_00B48",
       "measures": {
-        "total_code": "3064",
+        "total_code": "2888",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -162893,14 +162893,14 @@
       "sections": [
         {
           "name": ".text",
-          "size": "3064",
+          "size": "2888",
           "metadata": {}
         }
       ],
       "functions": [
         {
           "name": "Unknown_OBJ_DOOR_00000",
-          "size": "3064",
+          "size": "2888",
           "metadata": {},
           "address": "0"
         }
@@ -162908,6 +162908,48 @@
       "metadata": {
         "complete": false,
         "source_path": "src/unrecovered/README.md",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "bnr_module_code",
+          "overlay_obj_door"
+        ]
+      }
+    },
+    {
+      "name": "overlay/OBJ_DOOR/SF3ObjDoorChangeSong",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "176",
+        "matched_code": "176",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "176",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SF3ObjDoorChangeSong",
+          "size": "176",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/obj_door_change_song.c",
         "progress_categories": [
           "overlay_code",
           "overlays",
@@ -165305,33 +165347,33 @@
       "id": "overlays",
       "name": "Supported overlays",
       "measures": {
-        "fuzzy_match_percent": 65.38973,
+        "fuzzy_match_percent": 65.44769,
         "total_code": "303644",
-        "matched_code": "198552",
-        "matched_code_percent": 65.38973,
+        "matched_code": "198728",
+        "matched_code_percent": 65.44769,
         "total_data": "23364",
         "matched_data": "23364",
         "matched_data_percent": 100.0,
-        "total_functions": 768,
-        "matched_functions": 702,
-        "matched_functions_percent": 91.40625,
-        "total_units": 806
+        "total_functions": 769,
+        "matched_functions": 703,
+        "matched_functions_percent": 91.41743,
+        "total_units": 807
       }
     },
     {
       "id": "overlay_code",
       "name": "Overlay code",
       "measures": {
-        "fuzzy_match_percent": 65.38973,
+        "fuzzy_match_percent": 65.44769,
         "total_code": "303644",
-        "matched_code": "198552",
-        "matched_code_percent": 65.38973,
+        "matched_code": "198728",
+        "matched_code_percent": 65.44769,
         "matched_data_percent": 100.0,
-        "total_functions": 768,
-        "matched_functions": 702,
-        "matched_functions_percent": 91.40625,
+        "total_functions": 769,
+        "matched_functions": 703,
+        "matched_functions_percent": 91.41743,
         "complete_data_percent": 100.0,
-        "total_units": 768
+        "total_units": 769
       }
     },
     {
@@ -165382,16 +165424,16 @@
       "id": "bnr_module_code",
       "name": "DLF.RFF object modules (OBJ_*.BNR) code",
       "measures": {
-        "fuzzy_match_percent": 2.9366646,
+        "fuzzy_match_percent": 3.177734,
         "total_code": "73008",
-        "matched_code": "2144",
-        "matched_code_percent": 2.9366643,
+        "matched_code": "2320",
+        "matched_code_percent": 3.1777341,
         "matched_data_percent": 100.0,
-        "total_functions": 59,
-        "matched_functions": 23,
-        "matched_functions_percent": 38.98305,
+        "total_functions": 60,
+        "matched_functions": 24,
+        "matched_functions_percent": 40.0,
         "complete_data_percent": 100.0,
-        "total_units": 59
+        "total_units": 60
       }
     },
     {
@@ -165596,11 +165638,16 @@
       "id": "overlay_obj_door",
       "name": "OBJ_DOOR.BNR (DLF.RFF)",
       "measures": {
+        "fuzzy_match_percent": 5.7441254,
         "total_code": "3064",
+        "matched_code": "176",
+        "matched_code_percent": 5.7441254,
         "matched_data_percent": 100.0,
-        "total_functions": 1,
+        "total_functions": 2,
+        "matched_functions": 1,
+        "matched_functions_percent": 50.0,
         "complete_data_percent": 100.0,
-        "total_units": 1
+        "total_units": 2
       }
     },
     {
