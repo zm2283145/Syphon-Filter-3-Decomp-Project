@@ -87,6 +87,47 @@
       "source_provenance": "MIT-licensed SF2 matched C, sf2_interface_threat_position.c at 98c4533439d2f91bf072a39b3463d5db66c0108a (blob 330c102c8634a3e676e4a813999f1a0c91dd0649). SF3 uses ObjectIDGetPosition and a four-byte shift in the projection anchor and slot offsets. Empty compiler constraints preserve the retail projection loads. Native iInterfaceUpdateRadar calls the entry at 0x8005AC8C; the three game callees and ApplyMatrixLV SDK binding are already verified."
     },
     {
+      "name": "iInterfaceUpdateRadar",
+      "source_path": "src/recovered/i_interface_update_radar.c",
+      "address": "0x8005A8E8",
+      "size": 1116,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=RadarHorizontalScale,gInterfaceHighlightSlot,radarHighlightLimit,gMultiPlayerFlag"
+      ],
+      "linker_symbols": {
+        "RadarHorizontalScale": "0x80117474",
+        "RadarVerticalAxis": "0x80121E60",
+        "RadarBasisOrigin": "0x8010D2A4",
+        "radarBlinkPeriod": "0x80121E40",
+        "radarBlinkState": "0x80121E42",
+        "radarBlinkCountdown": "0x80121E44",
+        "gInterfaceHighlightSlot": "0x80122060",
+        "radarHighlightLimit": "0x80122064",
+        "gMultiPlayerFlag": "0x80122374",
+        "InterfaceSetRadarWorldRadius": "0x8005934C",
+        "InterfaceRadarAddGobj": "0x8005A78C",
+        "SysPlaySong": "0x8008FA58",
+        "iInterfaceRadarDeactivate": "0x8005A5A4",
+        "iInterfaceRadarActivate": "0x8005A6D4",
+        "MatrixNormal_0": "0x800F95CC",
+        "TransposeMatrix": "0x800F9134",
+        "MulMatrix0": "0x800F9BC8",
+        "iInterfaceUpdatePointers": "0x8005B638",
+        "iInterfaceThreatSetPosition": "0x80059FDC",
+        "iInterfaceThreatSetLevel": "0x80059DF8",
+        "EGSMathFIXMul": "0x80010654",
+        "iInterfaceThreatAdd": "0x8005A33C",
+        "iInterfaceThreatRemove": "0x8005A474",
+        "iInterfaceThreatBlink": "0x80059AF0",
+        "_gp": "0x80121938"
+      },
+      "unowned_alignment_pad": {"bytes": 4},
+      "target_sha256": "8ef23e6b592c28c4e544c446d526e6780c2f1896dcccc454d047f5bfb50bbe48",
+      "source_provenance": "MIT-licensed SF2 matched C, sf2_interface_update_radar.c at 98c4533439d2f91bf072a39b3463d5db66c0108a (blob b29bb2698cd324f45269b4a20db33a1579fde3ad). The SF3 body adds radar highlight blink, radius, and audio behavior and uses its native camera and threat fields. Both MAIN call sites (0x8005DCC0, 0x80062004) and all 15 direct game/SDK bindings verified against SF3 USA MAIN."
+    },
+    {
       "name": "PushScriptState",
       "source_path": "src/recovered/script_push_state.c",
       "source_project": "sf3_reconstruction",

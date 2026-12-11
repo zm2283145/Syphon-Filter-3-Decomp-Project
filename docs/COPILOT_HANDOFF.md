@@ -1,5 +1,15 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 11 matching round 113
+
+`iInterfaceUpdateRadar` adds **1,116 unique US MAIN bytes**, reaching
+**837,664 / 1,150,196 (72.83%)** across 3,018 matched placements.
+The pinned MIT SF2 adaptation matches the complete SF3 retail body
+including the SF3 highlight blink and sound behavior. Both native
+callers and all 15 direct bindings were verified, including the
+threat-position helper from round 112. No SDK, data, or regional
+credit changes; four compiler fill bytes remain uncredited.
+
 ## December 11 matching round 112
 
 `iInterfaceThreatSetPosition` adds **864 unique US MAIN bytes**, reaching
