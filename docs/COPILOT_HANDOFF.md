@@ -1,5 +1,18 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 42
+
+The US report restores `ssVarSetInfo` at `[0x800B26D4, 0x800B27E0)`,
+adding 268 MAIN bytes for **799,040 / 1,150,196 (69.47%)** across 2,906
+matched placements. Native `ssCmdArray` slot 254 (`0x80118348`) points to
+the entry. The instruction writes player, position, or level state into
+the selected script's variable slot. The project-authored C from `61ac9b3`
+rebuilds exactly under PSX GCC 2.7.2. Its empty matching-only register
+barrier keeps GCC from filling two native NOP delay slots with the next
+selector constants. The four trailing compiler fill bytes are excluded:
+`ssLevelDisableNPCs` begins at `0x800B27E0` and retains its own lease.
+No regional or SDK credit changes.
+
 ## December 10 matching round 41
 
 The US report restores `StallFadeCallback` at `[0x8002C1D4, 0x8002C22C)`,

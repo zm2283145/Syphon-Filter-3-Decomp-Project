@@ -52,6 +52,34 @@
   },
   "functions": [
     {
+      "name": "ssVarSetInfo",
+      "source_path": "src/recovered/ss_var_set_info.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B26D4",
+      "size": 268,
+      "target_sha256": "86e9ad9c2f79a40457148c508508097ecd8380504c3b73936166b38fbe41b2a1",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gLevelSerial,gPlayerInfoE4,gLevelStageIndex,gLevelStage"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "ssLevelScript": "0x80122764",
+        "ssCurrentScript": "0x8012277C",
+        "gLevelSerial": "0x801236FC",
+        "gPlayerInfoE4": "0x8012D880",
+        "ssNearestChainDistance": "0x80122064",
+        "gInterfaceHighlightSlot": "0x80122060",
+        "gLevelStageIndex": "0x80121B70",
+        "gLevelStage": "0x80121B72"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "source_provenance": "Restored project-authored SF3 reconstruction from 61ac9b3. SF2 SYPHON.MAP names the corresponding script instruction; US retail ssCmdArray slot 254 at 0x80118348 holds this entry. The matching-only empty register barrier retains two position-case delay slots. The four compiler fill bytes overlapping the next retail lease are excluded."
+    },
+    {
       "name": "LevelCheckObjectives",
       "address": "0x8002EBC4",
       "size": 912,
