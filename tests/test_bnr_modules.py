@@ -16,7 +16,7 @@ class BnrModuleScopeTests(unittest.TestCase):
         modules = progress.bnr_modules()
         self.assertEqual(len(modules), 26)
         units = progress.bnr_overlay_units()
-        self.assertEqual(len(units), 86)
+        self.assertEqual(len(units), 87)
         self.assertEqual(sum(unit["size"] for unit in units), 73008)
         recovered = [unit for unit in units if unit["recovered"]]
         self.assertEqual([(u["file"], u["offset"], u["size"]) for u in recovered],
@@ -28,7 +28,7 @@ class BnrModuleScopeTests(unittest.TestCase):
                          [("BNR/OBJ_GLSS.BNR", 0x4B4, 128), ("BNR/OBJ_GLSS.BNR", 0x7AC, 152),
                           ("BNR/OBJ_GLSS.BNR", 0x844, 140), ("BNR/OBJ_INTR.BNR", 0x140C, 128)] +
                          [("BNR/OBJ_LIT.BNR", 0x7D0, 40), ("BNR/OBJ_LIT.BNR", 0x7F8, 32),
-                          ("BNR/OBJ_LIT.BNR", 0xA94, 104)] +
+                          ("BNR/OBJ_LIT.BNR", 0x9A4, 240), ("BNR/OBJ_LIT.BNR", 0xA94, 104)] +
                          [("BNR/OBJ_PARA.BNR", start, size) for start, size in
                           ((0x1BC, 24), (0x2A8, 44), (0x2048, 204), (0x2114, 172), (0x2394, 156),
                            (0x2430, 92), (0x2A14, 48),
@@ -72,7 +72,8 @@ class BnrModuleScopeTests(unittest.TestCase):
                          [(0, 0x13C), (0x13C, 0x1C4)])
         self.assertEqual([(u["offset"], u["offset"] + u["size"]) for u in units
                           if u["file"] == "BNR/OBJ_LIT.BNR"],
-                         [(0, 0x7D0), (0x7D0, 0x7F8), (0x7F8, 0x818), (0x818, 0xA94), (0xA94, 0xAFC)])
+                         [(0, 0x7D0), (0x7D0, 0x7F8), (0x7F8, 0x818), (0x818, 0x9A4),
+                          (0x9A4, 0xA94), (0xA94, 0xAFC)])
         self.assertEqual([(u["offset"], u["offset"] + u["size"]) for u in units
                           if u["file"] == "BNR/OBJ_DORP.BNR"],
                          [(0, 0xC38), (0xC38, 0xCE8), (0xCE8, 0xDC0)])
@@ -226,6 +227,19 @@ class BnrModuleScopeTests(unittest.TestCase):
                 row = dict(size=len(body), target_sha256=hashlib.sha256(body).hexdigest(),
                            call_sites={}, linker_symbols={"pointer": address},
                            main_word_loads={"pointer": {"sites": [0, 4]}})
+                if valid:
+                    verify_body(row, body)
+                else:
+                    with self.assertRaises(ValueError):
+                        verify_body(row, body)
+
+    def test_repeated_initialized_word_load_checks_each_site(self):
+        body = struct.pack("<6I", 0x3C038012, 0x8C631BFC, 0x3C028012, 0x8C421BFC, 0x03E00008, 0)
+        row = dict(size=len(body), target_sha256=hashlib.sha256(body).hexdigest(),
+                   call_sites={}, linker_symbols={"pointer": "0x80121BFC"})
+        for sites, valid in (([[8, 12]], True), ([[0, 4]], False), ([[8, 4]], False)):
+            with self.subTest(sites=sites):
+                row["main_word_loads"] = {"pointer": {"sites": [0, 4], "additional_sites": sites}}
                 if valid:
                     verify_body(row, body)
                 else:

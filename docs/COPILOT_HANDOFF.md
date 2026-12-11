@@ -1,5 +1,15 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 82
+
+The OBJ_LIT linked-light loop matches `[+0x9A4, +0xA94)`, adding
+240 overlay bytes for **805,208 / 1,150,196 (70.01%)** across 2,955
+matched placements. The verified dispatcher call at `+0x264` reaches
+the helper. It walks the linked object IDs and updates each admitted
+model's state, clearing the timer when enabled. Both native loads of
+`gameObjectsInfo` and the load of `gGobjArray` are checked. No new
+data, regional, or SDK credit.
+
 ## December 10 matching round 81
 
 The OBJ_LIT flare helper matches `[+0xA94, +0xAFC)`, adding 104

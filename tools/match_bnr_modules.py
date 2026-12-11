@@ -138,8 +138,12 @@ def verify_body(row, body, local_targets=None):
         verify_indexed_word_load(body, sites, int(row["linker_symbols"][symbol], 16), (bss,))
     for entries, opcode in ((addresses, 0x09), (loads, 0x23)):
         for symbol, evidence in entries.items():
-            verify_direct_word_reference(body, evidence["sites"], int(row["linker_symbols"][symbol], 16),
-                                         scope["sections"], opcode)
+            sites = (evidence["sites"], *evidence.get("additional_sites", []))
+            if len(set(map(tuple, sites))) != len(sites):
+                raise ValueError(f"Duplicate BNR MAIN word reference sites: {symbol}")
+            for site in sites:
+                verify_direct_word_reference(body, site, int(row["linker_symbols"][symbol], 16),
+                                             scope["sections"], opcode)
     calls = {}
     for symbol, sites in row["call_sites"].items():
         address = int(row["linker_symbols"][symbol], 16)
