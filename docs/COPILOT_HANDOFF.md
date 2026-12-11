@@ -1,5 +1,13 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 87
+
+The OBJ_LIT light cycle `[+0x818, +0x9A4)` adds 396 exact US overlay
+bytes for **807,368 / 1,150,196 (70.19%)** across 2,962 matched placements.
+The flare call uses the existing PS1 scratchpad stack helper; it and the
+linked-light call bind to already matched functions in the same module.
+Four compiler fill bytes are excluded. No new data, regional, or SDK credit.
+
 ## December 10 matching round 86
 
 The OBJ_TGT fall helper `[+0x720, +0x850)` adds 304 exact US overlay

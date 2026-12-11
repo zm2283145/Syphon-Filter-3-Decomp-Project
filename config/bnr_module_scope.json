@@ -1397,6 +1397,22 @@
           "source_provenance": "Independently reconstructed from verified US OBJ_LIT.BNR. Rejects modes 53, 59, and 60. Also called at +0x334 and +0x420."
         },
         {
+          "name": "SF3ObjLitCycle",
+          "file_offset": 2072,
+          "size": 396,
+          "source_path": "src/recovered/obj_lit_cycle.c",
+          "target_sha256": "84c00d427be24f36b48ff89b5c18148c1f7eaae9eb81b07f7e057d051f833ec9",
+          "assembler_flags": ["--pic-local-jumps"],
+          "linker_symbols": {"ObjectSetLightState": "0x80048684", "EGSAnimShowDetailDef": "0x80018384", "EGSAnimHideDetailDef": "0x800183B8", "gameObjectsInfo": "0x80121BFC"},
+          "call_sites": {"ObjectSetLightState": [144], "EGSAnimShowDetailDef": [268], "EGSAnimHideDetailDef": [284]},
+          "local_call_sites": {"SF3ObjLitUpdateFlare": [328], "SF3ObjLitUpdateLinked": [360]},
+          "main_word_loads": {"gameObjectsInfo": {"sites": [188, 192], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"}},
+          "relative_entry_chain": [[156, 2072]],
+          "incoming_sha256": "11088445576cd321b3c5432ef8aec8476f76e233e7e726e3dfbe9aa820afc232",
+          "unowned_alignment_pad": {"bytes": 4},
+          "source_provenance": "Independently reconstructed from verified US OBJ_LIT.BNR. Advances the light countdown, refreshes the model, calls the flare helper on the PS1 scratchpad stack, and updates linked lights."
+        },
+        {
           "name": "SF3ObjLitUpdateLinked",
           "file_offset": 2468,
           "size": 240,
