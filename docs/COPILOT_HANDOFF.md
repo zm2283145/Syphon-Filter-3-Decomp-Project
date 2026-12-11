@@ -1,5 +1,21 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 11 matching round 122
+
+Three object dispatchers add **6,192 unique US overlay bytes**, reaching
+**853,200 / 1,150,196 (74.18%)** across 3,032 matched placements.
+
+| Dispatcher | Bytes | Packed copies | SF3-specific behavior |
+|---|---:|---:|---|
+| `SF3ObjDoorDispatch` | 1,948 | 8 | Prompt 40 and a sound-field check before changing door side |
+| `SF3ObjDorpDispatch` | 2,244 | 8 | Prompt 40 and damage cleanup on collision removal |
+| `SF3ObjLitDispatch` | 2,000 | 33 | Type-specific animation flag and a live object-ID load |
+
+The pinned MIT SF2 adaptations match at both load bases. Packed verification
+checks the object-class entries, all MAIN and local providers, and each
+message-2 call to the already-matched `DOORObjInit` or `LIGHTObjInit`.
+No MAIN, SDK, data, or regional credit changes; compiler fill is not credited.
+
 ## December 11 matching round 121
 
 `__relocDispatch` adds **192 unique US MAIN bytes**, reaching

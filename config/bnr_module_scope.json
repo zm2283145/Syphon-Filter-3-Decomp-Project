@@ -146,6 +146,7 @@
     },
     {
       "id": "OBJ_DOOR",
+      "dispatch_kinds": [14, 18, 101],
       "category_id": "overlay_obj_door",
       "name": "OBJ_DOOR.BNR",
       "class_name_address": "0x8010BC7C",
@@ -159,6 +160,50 @@
         "sha256": "27b3b8dec037bd90b8fe96de8e9694386ce4a393702aa6509b14b45e3c4781b2"
       },
       "functions": [
+        {
+          "name": "SF3ObjDoorDispatch",
+          "file_offset": 0,
+          "size": 1948,
+          "source_path": "src/recovered/obj_door_dispatch.c",
+          "source_project": "sf2",
+          "target_sha256": "14c7afef2a30c09a7882937938ebbb4fa7ee6228401d871c34b3531b5b7a2193",
+          "compiler_extra_flags": ["-ffixed-23"],
+          "assembler_flags": ["--pic-local-jumps"],
+          "unowned_alignment_pad": {"bytes": 4},
+          "linker_symbols": {
+            "DOORObjInit": "0x80165554",
+            "CobjAddBulletCollisionBoxGobj": "0x80099D14", "CobjAddCollisionBoxGobj": "0x80099DC4",
+            "CobjRemoveBulletCollisionBoxGobj": "0x80099E34", "CobjRemoveCollisionBoxGobj": "0x80099E14",
+            "SysPostMessage": "0x8002B608", "UseAddUseString": "0x800AD698", "UseRemoveUseString": "0x800AD7E8",
+            "ObjectRemoveAndIgnoreBulletHoles": "0x80046770", "UseItemAlreadyInList": "0x800ACC20",
+            "memset": "0x800F6F00", "EGSFrameRotateLocalYXZ": "0x8002504C",
+            "gGobjArray": "0x80121C00", "gameObjectsInfo": "0x80121BFC",
+            "gLevelGameObjCount": "0x801222B4", "gPlayerInfo": "0x8012D79C",
+            "sf_gPlayer2Info": "0x8012DD30", "gMultiPlayerFlag": "0x80122374"
+          },
+          "call_sites": {
+            "CobjAddBulletCollisionBoxGobj": [200], "CobjAddCollisionBoxGobj": [228],
+            "CobjRemoveBulletCollisionBoxGobj": [272], "CobjRemoveCollisionBoxGobj": [280],
+            "SysPostMessage": [344, 524, 1312], "UseAddUseString": [432], "UseRemoveUseString": [548],
+            "ObjectRemoveAndIgnoreBulletHoles": [716, 1084, 1468], "UseItemAlreadyInList": [1268],
+            "memset": [1768], "EGSFrameRotateLocalYXZ": [1856]
+          },
+          "local_call_sites": {
+            "SF3ObjDoorStartSongs": [680, 1484], "SF3ObjDoorSetSide": [936, 1056], "SF3ObjDoorRotate": [1132, 1504]
+          },
+          "main_word_loads": {
+            "gGobjArray": {"sites": [48, 52], "additional_sites": [[796, 800], [992, 996]], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"},
+            "gameObjectsInfo": {"sites": [68, 72], "additional_sites": [[764, 768], [900, 904], [964, 968], [1108, 1112], [1156, 1160]], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"}
+          },
+          "main_bss_direct_accesses": {
+            "gLevelGameObjCount": [["load_word", 596, 600], ["load_word", 736, 740], ["load_word", 844, 848], ["load_word", 1364, 1368]],
+            "gPlayerInfo": [["load_word", 656, 660], ["load_word", 1188, 1192], ["load_word", 1424, 1428]],
+            "sf_gPlayer2Info": [["load_word", 1236, 1240]], "gMultiPlayerFlag": [["load_byte", 1216, 1220]]
+          },
+          "init_call": {"symbol": "DOORObjInit", "site": 1892, "guard": 1884, "message": 1680},
+          "incoming_sha256": "0332608e15abbd54aa714e2cd2423129f73f44900af6d4da063f7ebb32cc56d3",
+          "source_provenance": "MIT-licensed SF2 OBJ_DOOR_0000 from src/recovered/bnr_obj_door_dispatch.c (blob 5c67a406fbf7e6cf04f88333907e133849f021c4). Adapted to SF3 prompt 40 and the sound-field check before changing door side."
+        },
         {
           "name": "SF3ObjDoorRotate",
           "file_offset": 1948,
@@ -290,6 +335,7 @@
     },
     {
       "id": "OBJ_DORP",
+      "dispatch_kinds": [15, 16, 17],
       "category_id": "overlay_obj_dorp",
       "name": "OBJ_DORP.BNR",
       "class_name_address": "0x8010BC58",
@@ -303,6 +349,47 @@
         "sha256": "4528af448e1a63e34adf5358be468d59c4e4d6f5459876407bb0f8400df531cf"
       },
       "functions": [
+        {
+          "name": "SF3ObjDorpDispatch",
+          "file_offset": 0,
+          "size": 2244,
+          "source_path": "src/recovered/obj_dorp_dispatch.c",
+          "source_project": "sf2",
+          "target_sha256": "b2216e2b2bbcdfb73dbd49f17357476f31db07a27478ceada8745117439f6470",
+          "compiler_extra_flags": ["-ffixed-23"],
+          "assembler_flags": ["--pic-local-jumps"],
+          "unowned_alignment_pad": {"bytes": 12},
+          "linker_symbols": {
+            "CobjAddBulletCollisionBoxGobj": "0x80099D14", "CobjAddCollisionBoxGobj": "0x80099DC4",
+            "CobjRemoveBulletCollisionBoxGobj": "0x80099E34", "CobjRemoveCollisionBoxGobj": "0x80099E14",
+            "EGSDisplayRemoveDamage": "0x8001761C", "SysPostMessage": "0x8002B608",
+            "PathGetPoint": "0x8003AB20", "UseAddUseString": "0x800AD698",
+            "UseRemoveUseString": "0x800AD7E8", "ObjectRemoveAndIgnoreBulletHoles": "0x80046770",
+            "PathSetPositionToPoint": "0x8003ABB4", "DOORObjInit": "0x80165554",
+            "gGobjArray": "0x80121C00", "gameObjectsInfo": "0x80121BFC",
+            "gLevelGameObjCount": "0x801222B4", "gPlayerInfo": "0x8012D79C"
+          },
+          "call_sites": {
+            "CobjAddBulletCollisionBoxGobj": [212], "CobjAddCollisionBoxGobj": [240],
+            "CobjRemoveBulletCollisionBoxGobj": [284], "CobjRemoveCollisionBoxGobj": [292],
+            "EGSDisplayRemoveDamage": [324], "SysPostMessage": [388, 904, 1720],
+            "PathGetPoint": [464, 480], "UseAddUseString": [812],
+            "UseRemoveUseString": [928], "ObjectRemoveAndIgnoreBulletHoles": [1432],
+            "PathSetPositionToPoint": [2164]
+          },
+          "local_call_sites": {"SF3ObjDorpLinkedState": [156, 1520], "SF3ObjDorpStartSongs": [1448]},
+          "main_word_loads": {
+            "gGobjArray": {"sites": [48, 52], "additional_sites": [[420, 424], [1144, 1148], [1332, 1336]], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"},
+            "gameObjectsInfo": {"sites": [68, 72], "additional_sites": [[1264, 1268], [1496, 1500], [1544, 1548]], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"}
+          },
+          "main_bss_direct_accesses": {
+            "gLevelGameObjCount": [["load_word", 956, 960], ["load_word", 1620, 1624]],
+            "gPlayerInfo": [["load_word", 1016, 1020], ["load_word", 1680, 1684]]
+          },
+          "init_call": {"symbol": "DOORObjInit", "site": 2188, "guard": 2180, "message": 1896},
+          "incoming_sha256": "f09ace35466bd37f3aa95494ca1745533de47fcb60044a33c08fd4f1049301a5",
+          "source_provenance": "MIT-licensed SF2 OBJ_DORP_0000 from src/recovered/bnr_obj_dorp_dispatch.c (commit 0efab50386465dfb0635b98bbf3d1fed8b0dc4e3, blob 21c9b7782e0b49b6f4bde30b657a4b61f771bf0b). The SF3 retail adapter restores the damage cleanup on collision removal, uses prompt 40 instead of 34, and binds SF3's already-owned INIT and local providers."
+        },
         {
           "name": "SF3ObjDorpLinkedState",
           "file_offset": 2244,
@@ -1675,6 +1762,7 @@
     },
     {
       "id": "OBJ_LIT",
+      "dispatch_kinds": [50, 52, 53, 54, 55, 56, 57, 58, 59, 60, 63, 98, 99, 128],
       "category_id": "overlay_obj_lit",
       "name": "OBJ_LIT.BNR",
       "class_name_address": "0x8010BAD8",
@@ -1688,6 +1776,45 @@
         "sha256": "c1504163c2e448ff2ca009eaeef02d504147c3c4192e53663e0971c728490519"
       },
       "functions": [
+        {
+          "name": "SF3ObjLitDispatch",
+          "file_offset": 0,
+          "size": 2000,
+          "source_path": "src/recovered/obj_lit_dispatch.c",
+          "source_project": "sf2",
+          "target_sha256": "80cd868ad8b53239283cad281ccc0967d32c148c925e465f0ee742f9b9298a1d",
+          "assembler_flags": ["--pic-local-jumps"],
+          "linker_symbols": {
+            "LIGHTObjInit": "0x80166658", "CobjAddWindowGobj": "0x80099D6C", "CobjAddBulletCollisionBoxGobj": "0x80099D14",
+            "ObjectBlinkingLightUpdateForShow": "0x80048B84", "ObjectSetLightState": "0x80048684",
+            "ObjectStartAmbientSoundCheck": "0x80046050", "DamageDestroyImmediately": "0x8008E19C",
+            "ObjectStopAmbientSoundCheck": "0x80046084", "CobjRemoveWindowGobj": "0x80099E5C",
+            "CobjRemoveBulletCollisionBoxGobj": "0x80099E34", "ObjectBeamCheckAndDestroy": "0x8004824C",
+            "ObjectElectronicDestruction": "0x80048394", "ObjectGlassForceShatter": "0x80048618",
+            "EGSAnimShowDetailDef": "0x80018384", "EGSDisplayRemoveDamage": "0x8001761C",
+            "gGobjArray": "0x80121C00", "gameObjectsInfo": "0x80121BFC", "gPlayerInfo": "0x8012D79C"
+          },
+          "call_sites": {
+            "CobjAddWindowGobj": [388], "CobjAddBulletCollisionBoxGobj": [412], "ObjectBlinkingLightUpdateForShow": [440],
+            "ObjectSetLightState": [528, 940, 1608], "ObjectStartAmbientSoundCheck": [588], "DamageDestroyImmediately": [632, 1500],
+            "ObjectStopAmbientSoundCheck": [716, 1012], "CobjRemoveWindowGobj": [840], "CobjRemoveBulletCollisionBoxGobj": [856],
+            "ObjectBeamCheckAndDestroy": [904], "ObjectElectronicDestruction": [1048], "ObjectGlassForceShatter": [1268],
+            "EGSAnimShowDetailDef": [1304, 1864], "EGSDisplayRemoveDamage": [1332]
+          },
+          "local_call_sites": {
+            "SF3ObjLitCycle": [156], "SF3ObjLitAllowsPrimaryMode": [340, 800, 1412, 1516],
+            "SF3ObjLitAllowsSecondaryMode": [360, 820, 1056], "SF3ObjLitUpdateFlare": [564, 700, 996],
+            "SF3ObjLitUpdateLinked": [612, 960, 1928]
+          },
+          "main_word_loads": {
+            "gGobjArray": {"sites": [40, 44], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"},
+            "gameObjectsInfo": {"sites": [88, 92], "additional_sites": [[252, 256]], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"}
+          },
+          "main_bss_direct_accesses": {"gPlayerInfo": [["load_word", 1484, 1488]]},
+          "init_call": {"symbol": "LIGHTObjInit", "site": 1952, "guard": 1944, "message": 1716},
+          "incoming_sha256": "7c6a2934d7ac062581c1d5656e1e4244612780612ca8d8014d9ca847bb9e6045",
+          "source_provenance": "MIT-licensed SF2 OBJ_LIT_0000 from src/recovered/bnr_obj_lit_dispatch.c (blob 036f3525b9cf1f5f1f846c8f91fdfdf16936b640). Adapted to SF3's type-specific animation flag and live object-ID load."
+        },
         {
           "name": "SF3ObjLitAllowsPrimaryMode",
           "file_offset": 2000,

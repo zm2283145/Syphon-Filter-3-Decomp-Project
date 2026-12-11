@@ -23,8 +23,10 @@ class BnrModuleScopeTests(unittest.TestCase):
         recovered = [unit for unit in units if unit["recovered"]]
         self.assertEqual([(u["file"], u["offset"], u["size"]) for u in recovered],
                          [("BNR/OBJ_BEAM.BNR", 0, 316), ("BNR/OBJ_BEAM.BNR", 0x13C, 136),
+                          ("BNR/OBJ_DOOR.BNR", 0, 1948),
                           ("BNR/OBJ_DOOR.BNR", 0x79C, 504), ("BNR/OBJ_DOOR.BNR", 0x994, 264),
                           ("BNR/OBJ_DOOR.BNR", 0xA9C, 172), ("BNR/OBJ_DOOR.BNR", 0xB48, 176),
+                          ("BNR/OBJ_DORP.BNR", 0, 2244),
                           ("BNR/OBJ_DORP.BNR", 0x8C4, 884), ("BNR/OBJ_DORP.BNR", 0xC38, 176),
                           ("BNR/OBJ_DORP.BNR", 0xCE8, 216), ("BNR/OBJ_EFX.BNR", 0, 488)] +
                          [("BNR/OBJ_ELEV.BNR", 0, 1480), ("BNR/OBJ_ELEV.BNR", 0x5C8, 384),
@@ -35,7 +37,7 @@ class BnrModuleScopeTests(unittest.TestCase):
                           ("BNR/OBJ_GLSS.BNR", 0x4B4, 128), ("BNR/OBJ_GLSS.BNR", 0x7AC, 152),
                           ("BNR/OBJ_GLSS.BNR", 0x844, 140), ("BNR/OBJ_INTR.BNR", 0x140C, 128),
                           ("BNR/OBJ_LIR.BNR", 0, 408), ("BNR/OBJ_LIR.BNR", 0x198, 152)] +
-                         [("BNR/OBJ_LIT.BNR", 0x7D0, 40), ("BNR/OBJ_LIT.BNR", 0x7F8, 32),
+                         [("BNR/OBJ_LIT.BNR", 0, 2000), ("BNR/OBJ_LIT.BNR", 0x7D0, 40), ("BNR/OBJ_LIT.BNR", 0x7F8, 32),
                           ("BNR/OBJ_LIT.BNR", 0x818, 396), ("BNR/OBJ_LIT.BNR", 0x9A4, 240),
                           ("BNR/OBJ_LIT.BNR", 0xA94, 104), ("BNR/OBJ_LSPT.BNR", 0, 1284),
                           ("BNR/OBJ_NVIS.BNR", 0, 320)] +
