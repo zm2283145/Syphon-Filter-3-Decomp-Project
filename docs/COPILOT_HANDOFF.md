@@ -1,5 +1,13 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 57
+
+`SF3ObjIntrPostUse` matches OBJ_INTR `[+0x140C, +0x148C)`, adding
+128 overlay bytes for **801,596 / 1,150,196 (69.69%)** across 2,926
+matched placements. Native callers at `+0x10E0` and `+0x1104` bind this
+use-string and flag check before message 17. Twenty-nine identical
+packed copies count once; no new data, regional, or SDK credit.
+
 ## December 10 matching round 56
 
 `SF3ObjElevStartSongs` matches OBJ_ELEV `[+0x90C, +0x990)`, adding

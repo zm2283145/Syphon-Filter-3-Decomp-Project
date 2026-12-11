@@ -971,6 +971,7 @@
       "id": "OBJ_INTR",
       "category_id": "overlay_obj_intr",
       "name": "OBJ_INTR.BNR",
+      "class_name_address": "0x8010BCA0",
       "file": "BNR/OBJ_INTR.BNR",
       "input": "local/bnr/OBJ_INTR.BNR",
       "file_size": 5424,
@@ -980,6 +981,20 @@
         "end": "0x148C",
         "sha256": "3d6db417757916c639f0b9d551dd2e7daaf5c58dc3a5bb663e102207f3644fca"
       },
+      "functions": [
+        {
+          "name": "SF3ObjIntrPostUse",
+          "file_offset": 5132,
+          "size": 128,
+          "source_path": "src/recovered/obj_intr_post_use.c",
+          "target_sha256": "a6dd41814f9da3257bb4b08ede3078916d2a4865fa7387cf6d96cc804603cac1",
+          "linker_symbols": {"UseStringAlreadyInList": "0x800AD104", "SysPostMessage": "0x8002B608"},
+          "call_sites": {"UseStringAlreadyInList": [32], "SysPostMessage": [96]},
+          "relative_entry_chain": [[4320, 5132]],
+          "incoming_sha256": "3b2c5307cdb448360a18a1b0aa90028e90715a6057e0a18e6eb5e5e66252fd54",
+          "source_provenance": "Independently reconstructed from verified US OBJ_INTR.BNR. Checks the use-string list and target flag mask 0x20 before posting message 17. Also called at +0x1104."
+        }
+      ],
       "tail_nonzero": true,
       "placements": [
         {
