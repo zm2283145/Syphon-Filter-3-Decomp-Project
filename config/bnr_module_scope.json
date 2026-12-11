@@ -2437,6 +2437,57 @@
           "source_provenance": "MIT-licensed SF2 OBJ_PARA_05B8 from src/recovered/bnr_obj_para_visibility.c (blob 9e68e04d8fc9f99abc6af9c9e646ab557ffdf349), independently matched to the SF3 player visibility helper. The three GTE calls are to already-owned PsyQ exports."
         },
         {
+          "name": "SF3ObjParaCheckAnchorProximity", "file_offset": 6560, "size": 500,
+          "source_path": "src/recovered/obj_para_check_anchor_proximity.c",
+          "assembler_flags": ["--pic-local-jumps"], "compiler_extra_flags": ["-ffixed-23"],
+          "target_sha256": "967148acbae613d89de125815ad74bc8015c14047965453239648c38c548a073",
+          "relative_entry_chain": [[120, 1104], [1308, 2240], [2396, 6560]],
+          "incoming_sha256": "91d1c80d7a3a551aee3d0b57862819d4976c393fa87b67bedf07d8f6fa066a44",
+          "call_sites": {"SysPostMessage": [292]},
+          "local_call_sites": {
+            "SF3ObjParaAdvanceRoute": [80], "SF3ObjParaCopyLinkVector": [92, 304], "SF3ObjParaCheckRouteCondition": [120],
+            "SF3ObjParaMeetsLinkThreshold": [140], "SF3ObjParaGetLinkField124": [256]
+          },
+          "linker_symbols": {"SysPostMessage": "0x8002B608"},
+          "unowned_alignment_pad": {"bytes": 12},
+          "source_project": "sf2",
+          "source_provenance": "MIT-licensed SF2 src/recovered/bnr_obj_para.c (blob 83c877847c7e8606a870a9e3abe33cc0234c1ddd), independently matched to SF3."
+        },
+        {
+          "name": "SF3ObjParaAttachActor", "file_offset": 7060, "size": 1048,
+          "source_path": "src/recovered/obj_para_attach_actor.c",
+          "assembler_flags": ["--pic-local-jumps"], "compiler_extra_flags": ["-ffixed-23"],
+          "target_sha256": "30f3883aec0acf5671d27aa719971705475253a306fa2d4ceecc89070265ca61",
+          "relative_entry_chain": [[416, 8640], [8736, 7060]],
+          "incoming_sha256": "04b7146d0dd2a6c5bd70251f41c5bada8d30982deb52f83ede568f80c52ee82c",
+          "call_sites": {
+            "EGSListRemove": [240], "EGSListAdd": [256], "movementExecuteResetFunction_ByRotation": [340, 440, 468, 576, 636],
+            "EGSFrameTransformPoint": [380, 616], "JoystickCameraRequestCutToBehind": [684], "MovementGobjAttachToParent": [696],
+            "EGSFrameUpdateHierarchy": [716], "MovementAddGobj": [772], "SysPostMessage": [832, 868]
+          },
+          "local_call_sites": {"SF3ObjParaSetRouteVelocity": [1004]},
+          "linker_symbols": {
+            "EGSFrameUpdateHierarchy": "0x80011084", "EGSFrameTransformPoint": "0x80025DC4", "EGSListAdd": "0x80026460",
+            "EGSListRemove": "0x80026560", "JoystickCameraRequestCutToBehind": "0x80057524", "MovementAddGobj": "0x80068FA8",
+            "MovementGobjAttachToParent": "0x800695D8", "SysPostMessage": "0x8002B608", "movementExecuteResetFunction_ByRotation": "0x8006D250",
+            "MovementGobjTeleport": "0x8006CFB0", "D_8011F644": "0x80122394", "D_8011F67C": "0x801223CC", "gPlayerInfo": "0x8012D79C",
+            "sf_gPlayer2Info": "0x8012DD30", "gGobjArray": "0x80121C00", "gameObjectsInfo": "0x80121BFC"
+          },
+          "main_code_addresses": {"MovementGobjTeleport": [[320, 324], [456, 460], [552, 556]]},
+          "main_bss_word_addresses": {"D_8011F644": [228, 232], "D_8011F67C": [248, 252]},
+          "main_bss_direct_accesses": {
+            "D_8011F644": [["load_word", 52, 56]], "gPlayerInfo": [["load_word", 480, 484], ["load_word", 644, 648]],
+            "sf_gPlayer2Info": [["load_word", 528, 532], ["load_word", 664, 668]]
+          },
+          "main_word_loads": {
+            "gGobjArray": {"sites": [84, 88], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"},
+            "gameObjectsInfo": {"sites": [76, 80], "additional_sites": [[288, 292], [904, 908]], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"}
+          },
+          "unowned_alignment_pad": {"bytes": 8},
+          "source_project": "sf2",
+          "source_provenance": "MIT-licensed SF2 src/recovered/bnr_obj_para_attach.c (blob 949ba75db89c821fc271b638f4d87b841402d1a6), adapted for SF3's rider X rotation."
+        },
+        {
           "name": "SF3ObjParaStop",
           "file_offset": 8108,
           "size": 156,
@@ -2849,6 +2900,8 @@
       "id": "OBJ_ROT",
       "category_id": "overlay_obj_rot",
       "name": "OBJ_ROT.BNR",
+      "class_name_address": "0x8010BBAC",
+      "dispatch_kinds": [25, 46],
       "file": "BNR/OBJ_ROT.BNR",
       "input": "local/bnr/OBJ_ROT.BNR",
       "file_size": 2056,
@@ -2901,6 +2954,50 @@
           "dlf_record_sector": 434,
           "dlf_chunk_offset": 66420,
           "offset_in_dlf": 80476
+        }
+      ],
+      "functions": [
+        {
+          "name": "SF3ObjRotDispatch", "file_offset": 0, "size": 2004,
+          "source_path": "src/recovered/obj_rot_dispatch.c",
+          "target_sha256": "00e513f8491b4f5babd1d304b3cf5ba8bfaa0e09f5dfd05653912bd8f1899d68",
+          "linker_symbols": {
+            "ObjectSoundBlockLoopStop": "0x80046278", "SysStopSong": "0x8008FCD8", "snd_SetSoundPitchBend": "0x800FDC38",
+            "MovementCalculateApproachSpeed": "0x8006848C", "GameVelocityToMilesPerHour": "0x8002DC5C", "snd_GetDopplerPitchMod": "0x800FB514",
+            "snd_GetSoundPitch": "0x800FDB94", "snd_SetSoundPitch": "0x800FDAA0", "CobjAddBulletCollisionBoxGobj": "0x80099D14",
+            "CobjAddCollisionBoxGobj": "0x80099DC4", "MovementAddGobj": "0x80068FA8", "ObjectSoundBlockLoopStart": "0x800461E8",
+            "SysPlaySong": "0x8008FA58", "CobjRemoveBulletCollisionBoxGobj": "0x80099E34", "CobjRemoveCollisionBoxGobj": "0x80099E14",
+            "MovementRemoveGobj": "0x80069034", "DamageGOBJDestroy": "0x8008E258", "gGobjArray": "0x80121C00",
+            "gameObjectsInfo": "0x80121BFC", "gPlayerInfo": "0x8012D79C", "mSndBankList": "0x80138878", "gRotationPitch": "0x80122460",
+            "rotatingLevelIndex": "0x8012E2C4", "mVehicleSndData": "0x80116C90", "gRotLoopSound": "0x80116B10", "ROTATINGObjInit": "0x8016751C"
+          },
+          "call_sites": {
+            "ObjectSoundBlockLoopStop": [316, 1328, 1352, 1768, 1812], "SysStopSong": [404, 416, 1364, 1376, 1824, 1836],
+            "snd_SetSoundPitchBend": [548, 564, 580], "MovementCalculateApproachSpeed": [596], "GameVelocityToMilesPerHour": [604],
+            "snd_GetDopplerPitchMod": [612], "snd_GetSoundPitch": [632, 664, 696], "snd_SetSoundPitch": [648, 680, 712],
+            "CobjAddBulletCollisionBoxGobj": [808], "CobjAddCollisionBoxGobj": [852], "MovementAddGobj": [860],
+            "ObjectSoundBlockLoopStart": [968, 1048], "SysPlaySong": [1068, 1088], "CobjRemoveBulletCollisionBoxGobj": [1200],
+            "CobjRemoveCollisionBoxGobj": [1228], "MovementRemoveGobj": [1236], "DamageGOBJDestroy": [1476, 1720]
+          },
+          "assembler_flags": ["--pic-local-jumps"], "compiler_extra_flags": ["-ffixed-23"],
+          "main_word_loads": {
+            "gGobjArray": {"sites": [36, 40], "additional_sites": [[484, 488], [1652, 1656]], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"},
+            "gameObjectsInfo": {"sites": [84, 88], "additional_sites": [[924, 928], [1280, 1284], [1620, 1624]], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"}
+          },
+          "main_word_addresses": {
+            "mVehicleSndData": {"sites": [308, 312], "additional_sites": [[956, 960], [1020, 1024], [1304, 1308], [1344, 1348], [1760, 1764], [1804, 1808]], "first_word_sha256": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450"},
+            "gRotLoopSound": {"sites": [1320, 1324], "first_word_sha256": "9d9f290527a6be626a8f5985b26e19b237b44872b03631811df4416fc1713178"}
+          },
+          "main_bss_direct_accesses": {
+            "gPlayerInfo": [["load_word", 184, 188]], "mSndBankList": [["load_word", 240, 244]],
+            "gRotationPitch": [["load_word", 284, 288], ["load_word", 328, 332], ["load_word", 504, 508], ["store_word", 364, 368], ["store_word", 1580, 1584]],
+            "rotatingLevelIndex": [["load_halfword", 136, 140], ["load_halfword", 232, 236], ["load_halfword", 1560, 1564], ["load_halfword", 1912, 1916]]
+          },
+          "init_call": {"symbol": "ROTATINGObjInit", "site": 1960, "guard": 1952, "message": 1868},
+          "incoming_sha256": "01ab084fa777cf08ac6c335f69f245510920f92ebb23d2732ae838bd4bb0b172",
+          "unowned_alignment_pad": {"bytes": 12},
+          "source_project": "sf2",
+          "source_provenance": "MIT-licensed SF2 src/recovered/bnr_obj_rot.c (blob 94fb53d73c6509ceaee89b3475828e9d2cbf4d94), adapted for SF3 rotation, sound, and destruction paths."
         }
       ]
     },

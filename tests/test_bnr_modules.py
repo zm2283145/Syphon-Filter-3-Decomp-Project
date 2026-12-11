@@ -18,7 +18,7 @@ class BnrModuleScopeTests(unittest.TestCase):
         modules = progress.bnr_modules()
         self.assertEqual(len(modules), 26)
         units = progress.bnr_overlay_units()
-        self.assertEqual(len(units), 120)
+        self.assertEqual(len(units), 122)
         self.assertEqual(sum(unit["size"] for unit in units), 73008)
         recovered = [unit for unit in units if unit["recovered"]]
         self.assertEqual([(u["file"], u["offset"], u["size"]) for u in recovered],
@@ -44,12 +44,13 @@ class BnrModuleScopeTests(unittest.TestCase):
                           ("BNR/OBJ_NVIS.BNR", 0, 320)] +
                          [("BNR/OBJ_PARA.BNR", start, size) for start, size in
                           ((0x1BC, 24), (0x1D4, 136), (0x25C, 76), (0x2A8, 44), (0x2D4, 380),
-                           (0x5B8, 776), (0x1FAC, 156), (0x2048, 204),
+                           (0x5B8, 776), (0x19A0, 500), (0x1B94, 1048), (0x1FAC, 156), (0x2048, 204),
                            (0x2114, 172), (0x2394, 156),
                            (0x2430, 92), (0x248C, 184), (0x2544, 412), (0x26E0, 336),
                            (0x2830, 284), (0x294C, 200), (0x2A14, 48),
                            (0x2A44, 20), (0x2A58, 32))] +
-                         [("BNR/OBJ_PART.BNR", 0, 364), ("BNR/OBJ_PATH.BNR", 0, 1156), ("BNR/OBJ_SND.BNR", 0, 548),
+                         [("BNR/OBJ_PART.BNR", 0, 364), ("BNR/OBJ_PATH.BNR", 0, 1156),
+                          ("BNR/OBJ_ROT.BNR", 0, 2004), ("BNR/OBJ_SND.BNR", 0, 548),
                           ("BNR/OBJ_SNKF.BNR", 0, 452), ("BNR/OBJ_SNKF.BNR", 0x1C4, 44),
                           ("BNR/OBJ_SNKF.BNR", 0x1F0, 192), ("BNR/OBJ_SNKF.BNR", 0x2B0, 316),
                           ("BNR/OBJ_SNKF.BNR", 0x3EC, 160),
@@ -71,7 +72,7 @@ class BnrModuleScopeTests(unittest.TestCase):
                           if u["file"] == "BNR/OBJ_PARA.BNR"],
                          [(0, 0x1BC), (0x1BC, 0x1D4), (0x1D4, 0x25C), (0x25C, 0x2A8),
                           (0x2A8, 0x2D4), (0x2D4, 0x450), (0x450, 0x5B8),
-                          (0x5B8, 0x8C0), (0x8C0, 0x1FAC), (0x1FAC, 0x2048),
+                          (0x5B8, 0x8C0), (0x8C0, 0x19A0), (0x19A0, 0x1B94), (0x1B94, 0x1FAC), (0x1FAC, 0x2048),
                           (0x2048, 0x2114), (0x2114, 0x21C0),
                           (0x21C0, 0x2394), (0x2394, 0x2430), (0x2430, 0x248C),
                           (0x248C, 0x2544), (0x2544, 0x26E0), (0x26E0, 0x2830),
@@ -355,6 +356,27 @@ class BnrModuleScopeTests(unittest.TestCase):
                 else:
                     with self.assertRaises(ValueError):
                         verify_body(row, body)
+
+    def test_bss_symbol_can_bind_a_value_load_and_its_address(self):
+        body = struct.pack("<6I", 0x3C048012, 0x8C842394, 0x3C048012, 0x24842394, 0x03E00008, 0)
+        row = dict(size=len(body), target_sha256=hashlib.sha256(body).hexdigest(),
+                   call_sites={}, linker_symbols={"head": "0x80122394"},
+                   main_bss_direct_accesses={"head": [["load_word", 0, 4]]},
+                   main_bss_word_addresses={"head": [8, 12]})
+        verify_body(row, body)
+        with self.assertRaises(ValueError):
+            verify_body(dict(row, main_bss_word_addresses={"head": [0, 4]}), body)
+        with self.assertRaisesRegex(ValueError, "more than one reference type"):
+            verify_body(dict(row, main_code_addresses={"head": [8, 12]}), body)
+
+    def test_repeated_code_addresses_require_distinct_matching_sites(self):
+        body = struct.pack("<6I", 0x3C048007, 0x2484CFB0, 0x3C118007, 0x2631CFB0, 0x03E00008, 0)
+        row = dict(size=len(body), target_sha256=hashlib.sha256(body).hexdigest(),
+                   call_sites={}, linker_symbols={"callback": "0x8006CFB0"})
+        verify_body(dict(row, main_code_addresses={"callback": [[0, 4], [8, 12]]}), body)
+        for sites in ([], [[0, 4], [0, 4]], [[0, 4], [8, 16]]):
+            with self.subTest(sites=sites), self.assertRaises(ValueError):
+                verify_body(dict(row, main_code_addresses={"callback": sites}), body)
 
     def test_init_guard_requires_each_taken_entry_to_set_message_two(self):
         words = [0x14830005, 0x24020002, 0x1C800003, 0x24020002, 0x04010005, 0,

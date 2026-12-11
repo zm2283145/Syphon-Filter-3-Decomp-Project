@@ -1,5 +1,21 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 11 matching round 125
+
+Three routines add **3,552 unique US overlay bytes**, reaching
+**860,536 / 1,150,196 (74.82%)** across 3,044 matched placements.
+
+| Routine | Bytes | Packed copies |
+|---|---:|---:|
+| `SF3ObjRotDispatch` | 2,004 | 6 |
+| `SF3ObjParaCheckAnchorProximity` | 500 | 1 |
+| `SF3ObjParaAttachActor` | 1,048 | 1 |
+
+Both load bases reproduce the pinned MIT SF2 adaptations. The packed proof
+binds both ROT class kinds to the already-matched INIT provider and verifies
+the PARA ingress routes, local calls, and all three `MovementGobjTeleport`
+address sites. No additional MAIN, SDK, data, or regional credit is claimed.
+
 ## December 11 matching round 124
 
 Five `OBJ_SNKF` routines add **1,164 unique US overlay bytes**, reaching

@@ -191,7 +191,8 @@ def verify_body(row, body, local_targets=None):
                   bss_addresses, code_addresses, {call["symbol"] for call in guarded_calls})
     bindings = set().union(*references)
     check(bindings, set(row["linker_symbols"]), "BNR named symbol bindings")
-    if len(bindings) != sum(map(len, references)):
+    bss_value_and_address = set(bss_direct) & set(bss_addresses)
+    if len(bindings) + len(bss_value_and_address) != sum(map(len, references)):
         raise ValueError("BNR symbol cannot bind more than one reference type")
     if stores or indexed or addresses or loads or bss_indexed or bss_direct or bss_addresses:
         scope = main_data_scope()
@@ -227,9 +228,15 @@ def verify_body(row, body, local_targets=None):
             for site in sites:
                 verify_direct_word_reference(body, site, int(row["linker_symbols"][symbol], 16),
                                              scope["sections"], opcode)
-    for symbol, sites in code_addresses.items():
-        verify_direct_word_reference(body, sites, int(row["linker_symbols"][symbol], 16),
-                                     (MAIN_CODE,), 0x09)
+    for symbol, evidence in code_addresses.items():
+        if not evidence:
+            raise ValueError(f"Missing BNR MAIN code address sites: {symbol}")
+        sites = evidence if isinstance(evidence[0], list) else [evidence]
+        if len(set(map(tuple, sites))) != len(sites):
+            raise ValueError(f"Duplicate BNR MAIN code address sites: {symbol}")
+        for site in sites:
+            verify_direct_word_reference(body, site, int(row["linker_symbols"][symbol], 16),
+                                         (MAIN_CODE,), 0x09)
     calls = {}
     for symbol, sites in row["call_sites"].items():
         address = int(row["linker_symbols"][symbol], 16)
