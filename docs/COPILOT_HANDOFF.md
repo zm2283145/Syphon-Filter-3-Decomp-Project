@@ -1,5 +1,13 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 55
+
+`SF3ObjTgtShowFire` matches OBJ_TGT `[+0xCF0, +0xD60)`, adding 112
+overlay bytes for **801,336 / 1,150,196 (69.67%)** across 2,924
+matched placements. Native callers at `+0x174` and `+0x4C4` bind this
+flag-gated fire effect. Fourteen identical packed copies count once;
+no new data, regional, or SDK credit.
+
 ## December 10 matching round 54
 
 `SF3ObjElevChangeSong` matches OBJ_ELEV `[+0x990, +0xA0C)`, adding

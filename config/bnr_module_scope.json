@@ -2035,6 +2035,7 @@
       "id": "OBJ_TGT",
       "category_id": "overlay_obj_tgt",
       "name": "OBJ_TGT.BNR",
+      "class_name_address": "0x8010BC14",
       "file": "BNR/OBJ_TGT.BNR",
       "input": "local/bnr/OBJ_TGT.BNR",
       "file_size": 3544,
@@ -2044,6 +2045,20 @@
         "end": "0xDB4",
         "sha256": "997bb1948f06d8c04b0bfae315ba11d55ad5da71f3c6a961fc7b09256e99089e"
       },
+      "functions": [
+        {
+          "name": "SF3ObjTgtShowFire",
+          "file_offset": 3312,
+          "size": 112,
+          "source_path": "src/recovered/obj_tgt_fire.c",
+          "target_sha256": "ad8482819b6a88138e7e7db2052d613976f8f60c08c376ea64f5843dea190f5c",
+          "linker_symbols": {"ParticleFireShow": "0x80072DF4"},
+          "call_sites": {"ParticleFireShow": [88]},
+          "relative_entry_chain": [[372, 3312]],
+          "incoming_sha256": "720f96c3cee5e36a9e2b6c423d57d25a798dbcb6a7fee218dc064356f75027a3",
+          "source_provenance": "Independently reconstructed from verified US OBJ_TGT.BNR. Sets flag mask 0x2 and shows fire at the transformed position. Also called at +0x4C4."
+        }
+      ],
       "tail_nonzero": false,
       "placements": [
         {
