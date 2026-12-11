@@ -2985,6 +2985,8 @@
       "id": "OBJ_SNKF",
       "category_id": "overlay_obj_snkf",
       "name": "OBJ_SNKF.BNR",
+      "class_name_address": "0x8010B954",
+      "dispatch_kinds": [80],
       "file": "BNR/OBJ_SNKF.BNR",
       "input": "local/bnr/OBJ_SNKF.BNR",
       "file_size": 1248,
@@ -3002,6 +3004,98 @@
           "dlf_record_sector": 509,
           "dlf_chunk_offset": 98540,
           "offset_in_dlf": 115252
+        }
+      ],
+      "functions": [
+        {
+          "name": "SF3ObjSnkfDispatch", "file_offset": 0, "size": 452,
+          "source_path": "src/recovered/obj_snkf_dispatch.c",
+          "assembler_flags": ["--pic-local-jumps"], "compiler_extra_flags": ["-ffixed-23"],
+          "target_sha256": "605858d0f68965c3e822315d8010c598ff333eae22c5837f6b12469608919fdd",
+          "call_sites": {"SysPostMessage": [404]},
+          "local_call_sites": {"SF3ObjSnkfFailSlot": [172], "SF3ObjSnkfHitObject": [224], "SF3ObjSnkfRaiseAlert": [288]},
+          "main_word_loads": {"gameObjectsInfo": {"sites": [36, 40], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"}},
+          "main_bss_direct_accesses": {"gLevelAlerted": [["load_byte", 248, 252]], "gSneakFailObjID": [["load_halfword", 376, 380]]},
+          "unowned_alignment_pad": {"bytes": 12},
+          "init_call": {"symbol": "SNEAKFAILObjInit", "site": 428, "guard": 420, "message": 332},
+          "incoming_sha256": "fa85e1908c080a4ebd524668043d9604436027742b15bf9caae4f630f80d00bf",
+          "linker_symbols": {"SNEAKFAILObjInit": "0x801677E0", "SysPostMessage": "0x8002B608", "gLevelAlerted": "0x8012230C", "gSneakFailObjID": "0x8012237C", "gameObjectsInfo": "0x80121BFC"},
+          "source_project": "sf2",
+          "source_provenance": "MIT-licensed SF2 src/recovered/bnr_obj_snkf.c (blob 0a4896329d96ccdb526fe87fdaf3ca92be5fbfe4), independently matched to SF3."
+        },
+        {
+          "name": "SF3ObjSnkfFailMission", "file_offset": 452, "size": 44,
+          "source_path": "src/recovered/obj_snkf_fail_mission.c",
+          "assembler_flags": ["--pic-local-jumps"], "compiler_extra_flags": ["-ffixed-23"],
+          "target_sha256": "6b98f83728ff38a2f6e082ed9c2dd97eae3d654a1aa493d9dc9734118d8d20d5",
+          "call_sites": {"LevelMissionFailed": [20]},
+          "main_bss_direct_accesses": {"InitGlobal_8011F5A0": [["load_sbyte", 8, 12]]},
+          "unowned_alignment_pad": {"bytes": 4},
+          "timer_registrar": "SF3ObjSnkfRaiseAlert", "timer_data": "null",
+          "incoming_sha256": "9c0884b96b80ef9a6a0baa26949026e38b928f21dc7b3d70ba1c204072b7a215",
+          "linker_symbols": {"InitGlobal_8011F5A0": "0x801222F0", "LevelMissionFailed": "0x8002E528"},
+          "source_project": "sf2",
+          "source_provenance": "MIT-licensed SF2 src/recovered/bnr_obj_snkf.c (blob 0a4896329d96ccdb526fe87fdaf3ca92be5fbfe4), independently matched to SF3."
+        },
+        {
+          "name": "SF3ObjSnkfRaiseAlert", "file_offset": 496, "size": 192,
+          "source_path": "src/recovered/obj_snkf_raise_alert.c",
+          "assembler_flags": ["--pic-local-jumps"], "compiler_extra_flags": ["-ffixed-23"],
+          "target_sha256": "3c049eb189993f98af9d44217891359c2712b035a2ee3c2eb15fa2c4f5b37ea1",
+          "call_sites": {"ObjectStartAmbientSoundCheck": [84], "sf3_level_restart_fourth_call_view": [92], "npcSetLevelAlert": [100], "LevelMissionFailed": [140], "SysExeTickQueueTimer": [164]},
+          "main_word_loads": {"gameObjectsInfo": {"sites": [52, 56], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"}},
+          "main_bss_direct_accesses": {
+            "gSneakFailObjID": [["load_halfword", 20, 24]], "gLevelAlerted": [["store_byte", 76, 80]], "InitGlobal_8011F5A0": [["load_sbyte", 108, 112]]
+          },
+          "relative_entry_chain": [[288, 496]],
+          "incoming_sha256": "62a5217d2a7054e34970b2a6e0c176046ed8c01cd05721192117cac3e71b6647",
+          "linker_symbols": {
+            "InitGlobal_8011F5A0": "0x801222F0", "LevelMissionFailed": "0x8002E528", "ObjectStartAmbientSoundCheck": "0x80046050",
+            "SysExeTickQueueTimer": "0x8002D0A8", "gLevelAlerted": "0x8012230C", "gSneakFailObjID": "0x8012237C",
+            "gameObjectsInfo": "0x80121BFC", "npcSetLevelAlert": "0x8007D5FC", "sf3_level_restart_fourth_call_view": "0x8002E3A8"
+          },
+          "source_project": "sf2",
+          "source_provenance": "MIT-licensed SF2 src/recovered/bnr_obj_snkf.c (blob 0a4896329d96ccdb526fe87fdaf3ca92be5fbfe4), independently matched to SF3."
+        },
+        {
+          "name": "SF3ObjSnkfHitObject", "file_offset": 688, "size": 316,
+          "source_path": "src/recovered/obj_snkf_hit_object.c",
+          "assembler_flags": ["--pic-local-jumps"], "compiler_extra_flags": ["-ffixed-23"],
+          "target_sha256": "8f0ccc5a9aeb3c5ef186e4cd5d9107059f2b7301eca3b61c3d79d9bd0a53158d",
+          "call_sites": {"InterfaceMessage": [232], "SysPostMessage": [288]},
+          "local_call_sites": {"SF3ObjSnkfRaiseAlert": [240]},
+          "main_word_loads": {
+            "gGobjArray": {"sites": [28, 32], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"},
+            "gameObjectsInfo": {"sites": [36, 40], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"}
+          },
+          "main_bss_direct_accesses": {
+            "gPlayerInfo": [["load_word", 76, 80]], "sf_gPlayer2Info": [["load_word", 124, 128]], "gMultiPlayerFlag": [["load_byte", 104, 108]],
+            "gLevelAlerted": [["load_byte", 196, 200]], "D_8012A64C": [["load_word", 216, 220]]
+          },
+          "relative_entry_chain": [[224, 688]],
+          "incoming_sha256": "6605a74b1444c821371460ffd0e93a2ba100367bd83cfd1179b6add575573e61",
+          "unowned_alignment_pad": {"bytes": 4},
+          "linker_symbols": {
+            "D_8012A64C": "0x8012D88C", "InterfaceMessage": "0x80063870", "SysPostMessage": "0x8002B608", "gGobjArray": "0x80121C00",
+            "gLevelAlerted": "0x8012230C", "gMultiPlayerFlag": "0x80122374", "gPlayerInfo": "0x8012D79C", "gameObjectsInfo": "0x80121BFC", "sf_gPlayer2Info": "0x8012DD30"
+          },
+          "source_project": "sf2",
+          "source_provenance": "MIT-licensed SF2 src/recovered/bnr_obj_snkf.c (blob 0a4896329d96ccdb526fe87fdaf3ca92be5fbfe4), independently matched to SF3."
+        },
+        {
+          "name": "SF3ObjSnkfFailSlot", "file_offset": 1004, "size": 160,
+          "source_path": "src/recovered/obj_snkf_fail_slot.c",
+          "assembler_flags": ["--pic-local-jumps"], "compiler_extra_flags": ["-ffixed-23"],
+          "target_sha256": "f42063d6b8578929ca0b241a16b898615b502639d70057872207b3aa36a5a972",
+          "call_sites": {"SysPostMessage": [132]},
+          "local_call_sites": {"SF3ObjSnkfRaiseAlert": [84]},
+          "main_bss_direct_accesses": {"gLevelAlerted": [["load_byte", 64, 68]]},
+          "relative_entry_chain": [[172, 1004]],
+          "incoming_sha256": "b6d74bc8698ce0d1636c3ba5168a7a10a08c9dbae6854e60d29b9970874fc7fd",
+          "main_bss_indexed_word_loads": {"D_8012F634": [20, 32, 36, 40]},
+          "linker_symbols": {"D_8012F634": "0x80132B80", "SysPostMessage": "0x8002B608", "gLevelAlerted": "0x8012230C"},
+          "source_project": "sf2",
+          "source_provenance": "MIT-licensed SF2 src/recovered/bnr_obj_snkf.c (blob 0a4896329d96ccdb526fe87fdaf3ca92be5fbfe4), independently matched to SF3."
         }
       ]
     },

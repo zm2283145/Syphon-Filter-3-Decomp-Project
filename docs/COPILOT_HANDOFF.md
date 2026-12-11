@@ -1,5 +1,24 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 11 matching round 124
+
+Five `OBJ_SNKF` routines add **1,164 unique US overlay bytes**, reaching
+**856,984 / 1,150,196 (74.51%)** across 3,041 matched placements.
+
+| Routine | Bytes |
+|---|---:|
+| `SF3ObjSnkfDispatch` | 452 |
+| `SF3ObjSnkfFailMission` | 44 |
+| `SF3ObjSnkfRaiseAlert` | 192 |
+| `SF3ObjSnkfHitObject` | 316 |
+| `SF3ObjSnkfFailSlot` | 160 |
+
+The pinned MIT SF2 adaptation matches at both load bases. The packed
+`RIDGE.FOG` copy authenticates the native dispatcher, its already-matched
+INIT and MAIN providers, and the three-tick mission-failure callback with
+null timer data. The module tail remains outside code credit; MAIN, SDK,
+data, and regional credit are unchanged.
+
 ## December 11 matching round 123
 
 Four routines add **2,620 unique US overlay bytes**, reaching

@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import overlay_progress as progress  # noqa: E402
 from match_bnr_modules import (  # noqa: E402
-    local_call_targets, verify_body, verify_init_guard, verify_parts_callback, verify_timer_entry,
+    local_call_targets, verify_body, verify_bss_direct_access, verify_init_guard, verify_parts_callback, verify_timer_entry,
 )
 
 
@@ -18,7 +18,7 @@ class BnrModuleScopeTests(unittest.TestCase):
         modules = progress.bnr_modules()
         self.assertEqual(len(modules), 26)
         units = progress.bnr_overlay_units()
-        self.assertEqual(len(units), 116)
+        self.assertEqual(len(units), 120)
         self.assertEqual(sum(unit["size"] for unit in units), 73008)
         recovered = [unit for unit in units if unit["recovered"]]
         self.assertEqual([(u["file"], u["offset"], u["size"]) for u in recovered],
@@ -50,6 +50,9 @@ class BnrModuleScopeTests(unittest.TestCase):
                            (0x2830, 284), (0x294C, 200), (0x2A14, 48),
                            (0x2A44, 20), (0x2A58, 32))] +
                          [("BNR/OBJ_PART.BNR", 0, 364), ("BNR/OBJ_PATH.BNR", 0, 1156), ("BNR/OBJ_SND.BNR", 0, 548),
+                          ("BNR/OBJ_SNKF.BNR", 0, 452), ("BNR/OBJ_SNKF.BNR", 0x1C4, 44),
+                          ("BNR/OBJ_SNKF.BNR", 0x1F0, 192), ("BNR/OBJ_SNKF.BNR", 0x2B0, 316),
+                          ("BNR/OBJ_SNKF.BNR", 0x3EC, 160),
                           ("BNR/OBJ_SNOW.BNR", 0x308, 696), ("BNR/OBJ_SNOW.BNR", 0x5C0, 180), ("BNR/OBJ_SNOW.BNR", 0x674, 216),
                           ("BNR/OBJ_SNOW.BNR", 0x74C, 64)] +
                          [("BNR/OBJ_SWIT.BNR", 0, 2504)] +
@@ -120,6 +123,36 @@ class BnrModuleScopeTests(unittest.TestCase):
                          [(0, 0x308), (0x308, 0x5C0), (0x5C0, 0x674), (0x674, 0x74C),
                           (0x74C, 0x78C), (0x78C, 0xDDC)])
         self.assertTrue(all(unit["kind"] == "code" for unit in units))
+
+    def test_timer_null_data_with_ticks_in_branch_delay_slot(self):
+        body = [0x14400006, 0x24050003, 0, 0, 0, 0, 0, 0x02E02021,
+                0x24840040, 0x0C00B42A, 0x00003021]
+        words = [0x04110003, 0, 0, 0, *body, 0, 0x03E00008, 0]
+        payload = struct.pack(f"<{len(words)}I", *words)
+        registrar = dict(name="registrar", file_offset=16, size=44, relative_entry_chain=[[0, 16]],
+                         incoming_sha256=hashlib.sha256(payload[:8]).hexdigest(),
+                         call_sites={"SysExeTickQueueTimer": [36]},
+                         linker_symbols={"SysExeTickQueueTimer": "0x8002D0A8"})
+        callback = dict(name="callback", file_offset=64, timer_registrar="registrar",
+                        timer_data="null", incoming_sha256=hashlib.sha256(payload[16:60]).hexdigest())
+        verify_timer_entry(callback, registrar, payload, len(payload))
+        for index, replacement in ((4, 0x14400007), (5, 0x24050004), (12, 0x24840044),
+                                   (14, 0x02003021)):
+            with self.subTest(index=index):
+                bad = words.copy()
+                bad[index] = replacement
+                modified = struct.pack(f"<{len(bad)}I", *bad)
+                metadata = dict(callback, incoming_sha256=hashlib.sha256(modified[16:60]).hexdigest())
+                with self.assertRaises(ValueError):
+                    verify_timer_entry(metadata, registrar, modified, len(modified))
+
+    def test_signed_bss_byte_rejects_an_unsigned_load(self):
+        bounds = {"start": "0x801221D8", "end": "0x80146950"}
+        verify_bss_direct_access(struct.pack("<II", 0x3C048012, 0x808422F0),
+                                 (0, 4), 0x801222F0, bounds, "load_sbyte")
+        with self.assertRaises(ValueError):
+            verify_bss_direct_access(struct.pack("<II", 0x3C048012, 0x908422F0),
+                                     (0, 4), 0x801222F0, bounds, "load_sbyte")
 
     def test_local_call_requires_a_known_in_scope_callee_and_exact_bal(self):
         callee = {"file_offset": 0, "size": 16, "target_sha256": "verified"}

@@ -77,7 +77,7 @@ def verify_indexed_word_load(body, sites, address, sections):
 
 
 def verify_bss_direct_access(body, sites, address, bss, kind):
-    shapes = {"load_byte": (0x24, 1), "load_halfword": (0x21, 2), "load_word": (0x23, 4),
+    shapes = {"load_sbyte": (0x20, 1), "load_byte": (0x24, 1), "load_halfword": (0x21, 2), "load_word": (0x23, 4),
               "store_byte": (0x28, 1), "store_halfword": (0x29, 2), "store_word": (0x2B, 4)}
     if kind not in shapes:
         raise ValueError(f"Unknown BNR MAIN BSS access: {kind!r}")
@@ -303,15 +303,26 @@ def verify_timer_entry(row, registrar, payload, code_end):
     offset = registrar["file_offset"]
     body = payload[offset:offset + registrar["size"]]
     call = sites[0]
-    preceding = tuple(word(body, call + delta) for delta in (-12, -8, -4))
     timer = int(registrar["linker_symbols"]["SysExeTickQueueTimer"], 16)
-    # The observed registration keeps A0 live from the S7 setup through the call's delay slot.
-    if (preceding[:2] != (0x02E02021, 0x24840000 | start)
-            or preceding[2] >> 16 != 0x2405
-            or word(body, call) != (0x0C000000 | ((timer & 0x0FFFFFFF) >> 2))
-            or word(body, call + 4) != 0x02003021):
+    if row.get("timer_data") == "null":
+        entry = call - 36
+        branch, ticks = word(body, entry), word(body, entry + 4)
+        setup = call - 8
+        delay = 0x00003021
+        if (branch >> 16 != 0x1440 or branch_target(branch, entry) != setup
+                or ticks != 0x24050003):
+            raise ValueError(f"Invalid BNR delayed timer setup: {row['name']}")
+    elif "timer_data" not in row:
+        entry = setup = call - 12
+        delay = 0x02003021
+        if word(body, call - 4) >> 16 != 0x2405:
+            raise ValueError(f"Invalid BNR timer tick setup: {row['name']}")
+    else:
+        raise ValueError(f"Unsupported BNR timer data: {row['name']}")
+    if (word(body, setup) != 0x02E02021 or word(body, setup + 4) != (0x24840000 | start)
+            or word(body, call) != direct_call(timer) or word(body, call + 4) != delay):
         raise ValueError(f"Invalid BNR S7-relative timer callback: {row['name']}")
-    check(sha256(body[call - 12:call + 8]), row["incoming_sha256"],
+    check(sha256(body[entry:call + 8]), row["incoming_sha256"],
           "BNR timer incoming call SHA256")
 
 
