@@ -1,7 +1,8 @@
 """Generic maspsx adapter: declared extern sizes inform GP decisions.
 
-The pinned checkout is imported unchanged. This adds symbol metadata before
-its normal processing; no instruction text or target addresses are rewritten.
+The pinned checkout is imported unchanged. The opt-in --pic-local-jumps flag
+assembles compiler-generated jumps to local labels as PC-relative branches
+for position-independent BNR code.
 The opt-in --absolute-externs=NAME[,NAME...] flag drops the .extern size of
 those symbols (989snd reaches other modules' small globals with lui).
 The opt-in --mfhi-load-hazard flag keeps ASPSX's nop between mflo/mfhi, a
@@ -16,6 +17,7 @@ import maspsx
 
 ABSOLUTE_EXTERNS=()
 MFHI_LOAD_HAZARD=False
+PIC_LOCAL_JUMPS=False
 
 class ExternAwareProcessor(maspsx.MaspsxProcessor):
     def process_line(self, line):
@@ -41,6 +43,13 @@ class ExternAwareProcessor(maspsx.MaspsxProcessor):
         return res
 
     def preprocess_lines(self):
+        if PIC_LOCAL_JUMPS:
+            labels = {match[1] for line in self.lines
+                      if (match := re.fullmatch(r"\s*(\$L[0-9]+):\s*", line))}
+            for i, line in enumerate(self.lines):
+                match = re.fullmatch(r"(\s*)j\s+(\$L[0-9]+)\s*", line)
+                if match and match[2] in labels:
+                    self.lines[i] = f"{match[1]}bgez\t$0,{match[2]}"
         if ABSOLUTE_EXTERNS:
             # Symbols that the original module reached with absolute (lui)
             # addressing although the compiler saw a small extern: drop their
@@ -95,7 +104,10 @@ class ExternAwareProcessor(maspsx.MaspsxProcessor):
                     raise ValueError('Unsupported small-extern operand form: '+operand)
 
 def main():
-    global ABSOLUTE_EXTERNS,MFHI_LOAD_HAZARD
+    global ABSOLUTE_EXTERNS,MFHI_LOAD_HAZARD,PIC_LOCAL_JUMPS
+    if '--pic-local-jumps' in sys.argv:
+        sys.argv.remove('--pic-local-jumps')
+        PIC_LOCAL_JUMPS=True
     if '--mfhi-load-hazard' in sys.argv:
         sys.argv.remove('--mfhi-load-hazard')
         MFHI_LOAD_HAZARD=True

@@ -1,5 +1,15 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 74
+
+The OBJ_TGT display restore `[+0x5E4, +0x650)` and OBJ_VEH fire
+position helper `[+0x2260, +0x22A4)` add 176 exact overlay bytes for
+**804,028 / 1,150,196 (69.90%)** across 2,947 matched placements.
+Both use opt-in PC-relative handling of compiler-local jumps, following
+the SF2 BNR assembler approach. Fourteen target and eight vehicle copies
+count once per body; sixteen compiler fill bytes are excluded. No new
+data, regional, or SDK credit.
+
 ## December 10 matching round 73
 
 Three OBJ_VEH part callbacks match `[+0xD88, +0xE28)`, adding

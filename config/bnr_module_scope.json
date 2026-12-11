@@ -2215,6 +2215,20 @@
       },
       "functions": [
         {
+          "name": "SF3ObjTgtRestoreDisplay",
+          "file_offset": 1508,
+          "size": 108,
+          "source_path": "src/recovered/obj_tgt_restore_display.c",
+          "target_sha256": "2fb93759125d54b8c71f21be3925b2944388d1a87eda07f81206c83932645739",
+          "assembler_flags": ["--pic-local-jumps"],
+          "linker_symbols": {"ObjectRemoveAndIgnoreBulletHoles": "0x80046770", "EGSAnimShowDetailDef": "0x80018384", "EGSDisplayRemoveDamage": "0x8001761C"},
+          "call_sites": {"ObjectRemoveAndIgnoreBulletHoles": [56], "EGSAnimShowDetailDef": [72], "EGSDisplayRemoveDamage": [80]},
+          "relative_entry_chain": [[1332, 1508]],
+          "incoming_sha256": "d3d6d5f6f3e5c555a7f5aa3acb6d4132f5b32e33ed90aba8a62a5d10d7238ff0",
+          "unowned_alignment_pad": {"bytes": 4},
+          "source_provenance": "Independently reconstructed from verified US OBJ_TGT.BNR. Restores detail display and removes damage marks according to the object's detail flag."
+        },
+        {
           "name": "SF3ObjTgtShowFire",
           "file_offset": 3312,
           "size": 112,
@@ -2490,6 +2504,20 @@
           "relative_entry_chain": [[824, 11228], [11264, 10860], [10988, 8868], [8956, 8732]],
           "incoming_sha256": "7e0af38c2205b120e99b7498dda0553b5f024e5c240b3a009522e467b6f25214",
           "source_provenance": "Independently reconstructed from verified US OBJ_VEH.BNR at its eight identical packed placements. The label describes reading a flag nibble, optionally clamped to 1 after the signed link-field check. A second native relative call at +0x2504 has SHA-256 7aa40f04d3385a12bf99e637dd961a7eb051c5b0c45f06fa741a4920a641a483."
+        },
+        {
+          "name": "SF3ObjVehPlaceFire",
+          "file_offset": 8800,
+          "size": 68,
+          "source_path": "src/recovered/obj_veh_place_fire.c",
+          "target_sha256": "6bc05c4ca12e76cf2fa531f678e739f82fd97e53f11a53f1f7b22ed9dd3d9778",
+          "assembler_flags": ["--pic-local-jumps"],
+          "linker_symbols": {"ParticleFireMove": "0x80073190", "ParticleFireShow": "0x80072DF4"},
+          "call_sites": {"ParticleFireMove": [24], "ParticleFireShow": [44]},
+          "relative_entry_chain": [[824, 11228], [11264, 10860], [10988, 8868], [9184, 8800]],
+          "incoming_sha256": "b15d6e055f1fab9b3156c0e91684a71817f67d9dd134c194d0f5bbbe733a1153",
+          "unowned_alignment_pad": {"bytes": 12},
+          "source_provenance": "Independently reconstructed from verified US OBJ_VEH.BNR. Moves an active fire effect or starts a new one. There is a second caller at +0x2460."
         },
         {
           "name": "SF3ObjVehDestroyContact",
