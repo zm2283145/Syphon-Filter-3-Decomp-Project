@@ -1,5 +1,20 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 36
+
+The US report adds one 280-byte JUNGLE3 function, reaching
+**797,812 / 1,150,196 code bytes (69.36%)** across 2,900 matched placements.
+`SF3FOG_Jungle3Destroyed` matches the entire callback at `+0xB04..+0xC1C`.
+The installer passes this exact entry to `DamageSetDestroyedCallback`.
+The existing CDK compiler reproduces the local coordinate copies and keeps
+the first point's address live across the native distance call. Whole callee
+references, MAIN data, sector scope and alignment padding receive no credit.
+
+SF1 `399a09366b311650cad5ddd627dc6fdd6f7e745c` adds an interface step and
+a guarded child flag clear. The SF3 step-shaped hits in MAIN, MENU and MENU2
+are already owned; the child-flag signature produced no qualifying hit.
+SF2 remained at `9644fc6e4a6be952ee201645ed2ca7f2d48e69fa`.
+
 ## December 10 matching round 35
 
 The US report adds one 56-byte JUNGLE3 function, reaching

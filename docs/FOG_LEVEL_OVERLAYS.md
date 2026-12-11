@@ -33,8 +33,8 @@ its final `jr ra` and delay-slot `nop`. `JUNGLE3.OVL` has 24 bytes between its
 disassembly-based scope. A section map or stronger native usage and ownership
 evidence is still needed to settle whether the short pre-code and post-code ranges are data,
 alignment, or initialized BSS. They have hashes in the manifest but are **not
-credited as data**. The seven whole functions below match C; the remaining
-4,944 code bytes and all uncertain non-code ranges remain uncredited.
+credited as data**. The eight whole functions below match C; the remaining
+4,664 code bytes and all uncertain non-code ranges remain uncredited.
 
 ## First matched C and actual runtime binding
 
@@ -44,6 +44,7 @@ credited as data**. The seven whole functions below match C; the remaining
 | `SF3FOG_Africa1GatedCall` | `AFRICA1.OVL` | `[0x28, 0x64)` | `0x80150978` | 60 |
 | `SF3FOG_Africa2ClearState` | `AFRICA2.OVL` | `[0x28, 0x48)` | `0x80150978` | 32 |
 | `SF3FOG_Jungle3SetFlagIfZero` | `JUNGLE3.OVL` | `[0x3B8, 0x3E0)` | `0x80150D08` | 40 |
+| `SF3FOG_Jungle3Destroyed` | `JUNGLE3.OVL` | `[0xB04, 0xC1C)` | `0x80151454` | 280 |
 | `SF3FOG_Jungle3GatedVectorCall` | `JUNGLE3.OVL` | `[0xC1C, 0xCB0)` | `0x8015156C` | 148 |
 | `SF3FOG_Jungle3ObjectEvent` | `JUNGLE3.OVL` | `[0xCB0, 0xD9C)` | `0x80151600` | 236 |
 | `SF3FOG_Jungle3Install` | `JUNGLE3.OVL` | `[0xD9C, 0xDD4)` | `0x801516EC` | 56 |
@@ -140,9 +141,17 @@ index, scales it by four, and dispatches through the table at INIT `+0x48`
 installer ignores the supplied mode. It stores `0x80151600` in the
 startup-cleared MAIN BSS slot `0x801222A8` and passes `0x80151454` to
 `DamageSetDestroyedCallback`. The existing PSX profile matches the whole
-installer. Its eight compiler pad bytes, the destroyed callback, and the
-BSS slot receive no new credit. Native verification checks the INIT pointer
+installer. Its eight compiler pad bytes and the BSS slot receive no credit.
+Native verification checks the INIT pointer
 and both callback bodies independently of the MAIN call.
+
+The separately registered destroyed callback now matches all 280 bytes with
+the existing CDK profile. As in retail, it checks kind 95, compares the
+tracked and destroyed objects' positions with vertical components negated,
+and calls the local vector routine in mode zero when the fuzzy distance is
+less than 1,280. The MAIN distance helper reads three words per point; the
+local routine reads only the first and third words of its point argument.
+Neither callee nor the eight compiler pad bytes receive new credit here.
 
 Each FOG also carries copied standalone `BIN/MOVIE.OVL`, `MENU.OVL`,
 `TITLE.OVL`, `INIT.OVL`, and `TITLE2.OVL` payloads. Their prefixes match the
