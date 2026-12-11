@@ -1,5 +1,15 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 11 matching round 128
+
+`PlayerCameraModeCAS` adds **1,532 unique US MAIN bytes**, reaching
+**864,448 / 1,150,196 (75.16%)** across 3,047 matched placements.
+The pinned MIT SF2 source matches after adapting three SF3 event paths and
+rebinding actor state and call targets. Packed MAIN confirms slot 7 of the
+owned `iCASProcessAnimDep` callback table, all sixteen direct providers, the
+teleport function pointer, and the 105 existing switch entries. No overlay,
+SDK, data, or regional credit is added.
+
 ## December 11 matching round 127
 
 `EdgeGobjUpdateAfterDisplay` adds **780 unique US MAIN bytes**, reaching
