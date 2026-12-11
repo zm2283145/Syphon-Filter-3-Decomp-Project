@@ -1,5 +1,17 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 41
+
+The US report restores `StallFadeCallback` at `[0x8002C1D4, 0x8002C22C)`,
+adding 88 MAIN bytes for **798,772 / 1,150,196 (69.45%)** across 2,905 matched
+placements. The project-authored C from `41e880d` rebuilds exactly with CDK
+and `-G16`. Native `SysStall` materializes the callback in `A1` at
+`0x8002C28C/0x8002C290` and registers it at `0x8002C294`. The callback marks
+the stall faded and clears infrared mode when the camera flag requests it.
+The eight zero bytes at the end of the compiler section are unowned
+alignment padding; the next retail function, `SysStall`, remains unchanged.
+No regional or SDK credit changes.
+
 ## December 10 matching round 40
 
 The US report adds one 148-byte MAIN function, reaching
