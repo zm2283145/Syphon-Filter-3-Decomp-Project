@@ -315,6 +315,8 @@
       "id": "OBJ_EFX",
       "category_id": "overlay_obj_efx",
       "name": "OBJ_EFX.BNR",
+      "class_name_address": "0x8010B978",
+      "dispatch_kinds": [78, 79, 94],
       "file": "BNR/OBJ_EFX.BNR",
       "input": "local/bnr/OBJ_EFX.BNR",
       "file_size": 520,
@@ -324,6 +326,47 @@
         "end": "0x1E8",
         "sha256": "147ea98e7b636eb24dfe8c61b24758c38e5d1b03096aa2b386969b083f07fb9a"
       },
+      "functions": [
+        {
+          "name": "SF3ObjEfxDispatch",
+          "file_offset": 0,
+          "size": 488,
+          "source_path": "src/recovered/obj_efx_dispatch.c",
+          "target_sha256": "147ea98e7b636eb24dfe8c61b24758c38e5d1b03096aa2b386969b083f07fb9a",
+          "linker_symbols": {
+            "gGobjArray": "0x80121C00",
+            "gameObjectsInfo": "0x80121BFC",
+            "gPlayerCameraF8": "0x8012D894",
+            "sf3_packet_area_word0": "0x8012245C",
+            "ParticleFireShow": "0x80072DF4",
+            "ParticleFireHide": "0x80073250",
+            "GameCameraSetScrimScrollRate": "0x80037B44",
+            "InitFunction_06D28": "0x801656A0"
+          },
+          "call_sites": {
+            "ParticleFireShow": [204, 240],
+            "ParticleFireHide": [360],
+            "GameCameraSetScrimScrollRate": [280, 408]
+          },
+          "main_word_loads": {
+            "gGobjArray": {"sites": [12, 16], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"},
+            "gameObjectsInfo": {"sites": [64, 68], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"}
+          },
+          "main_bss_direct_accesses": {
+            "gPlayerCameraF8": [["load_word", 32, 36]],
+            "sf3_packet_area_word0": [
+              ["load_word", 256, 260], ["load_word", 288, 292], ["store_word", 304, 308],
+              ["load_word", 376, 380], ["store_word", 392, 396], ["store_word", 416, 420],
+              ["store_word", 456, 460]
+            ]
+          },
+          "init_call": {"symbol": "InitFunction_06D28", "site": 464, "guard": 440, "message": 436},
+          "incoming_sha256": "6054c1abdda15d185f706869af34dbd2c9ca812c589d8ab87c18bd94794a38fa",
+          "assembler_flags": ["--pic-local-jumps"],
+          "unowned_alignment_pad": {"bytes": 8},
+          "source_provenance": "Independently reconstructed from verified US OBJ_EFX.BNR. Dispatches particle fire and camera scrim effects and guards the packed INIT call on message 2."
+        }
+      ],
       "tail_nonzero": false,
       "placements": [
         {
@@ -1708,6 +1751,8 @@
       "id": "OBJ_NVIS",
       "category_id": "overlay_obj_nvis",
       "name": "OBJ_NVIS.BNR",
+      "class_name_address": "0x8010BA28",
+      "dispatch_kinds": [68],
       "file": "BNR/OBJ_NVIS.BNR",
       "input": "local/bnr/OBJ_NVIS.BNR",
       "file_size": 352,
@@ -1717,6 +1762,30 @@
         "end": "0x140",
         "sha256": "4d8ad720a8e7da4ac6f5e87c5dad67273ca0ee2dbfd0eb7179bd5e122656a680"
       },
+      "functions": [
+        {
+          "name": "SF3ObjNvisDispatch",
+          "file_offset": 0,
+          "size": 320,
+          "source_path": "src/recovered/obj_nvis_dispatch.c",
+          "target_sha256": "4d8ad720a8e7da4ac6f5e87c5dad67273ca0ee2dbfd0eb7179bd5e122656a680",
+          "linker_symbols": {
+            "gameObjectsInfo": "0x80121BFC",
+            "gLevelGameObjCount": "0x801222B4",
+            "SysPostMessage": "0x8002B608",
+            "NIGHTVISIONObjInit": "0x80166DF0"
+          },
+          "call_sites": {"SysPostMessage": [228]},
+          "main_word_loads": {
+            "gameObjectsInfo": {"sites": [56, 60], "additional_sites": [[152, 156]], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"}
+          },
+          "main_bss_direct_accesses": {"gLevelGameObjCount": [["load_word", 128, 132], ["load_word", 236, 240]]},
+          "init_call": {"symbol": "NIGHTVISIONObjInit", "site": 280, "guard": 272, "message": 268},
+          "incoming_sha256": "30d5f9b142083d177d390a1385c3d3bf54631b4975177065aaed00945d53a362",
+          "assembler_flags": ["--pic-local-jumps"],
+          "source_provenance": "Independently reconstructed from verified US OBJ_NVIS.BNR. Toggles the object record and synchronously forwards the matching night-vision message to eligible object kinds."
+        }
+      ],
       "tail_nonzero": false,
       "placements": [
         {
@@ -2249,6 +2318,8 @@
       "id": "OBJ_SWIT",
       "category_id": "overlay_obj_swit",
       "name": "OBJ_SWIT.BNR",
+      "class_name_address": "0x8010B8E8",
+      "dispatch_kinds": [84, 85, 86, 87, 88, 89, 90],
       "file": "BNR/OBJ_SWIT.BNR",
       "input": "local/bnr/OBJ_SWIT.BNR",
       "file_size": 2536,
@@ -2258,6 +2329,79 @@
         "end": "0x9C8",
         "sha256": "1a75b3873a0a6d26503f8b12b074fbb020c2e3d652672c7b0dff56f4d6d09c0d"
       },
+      "functions": [
+        {
+          "name": "SF3ObjSwitDispatch",
+          "file_offset": 0,
+          "size": 2504,
+          "source_path": "src/recovered/obj_swit_dispatch.c",
+          "target_sha256": "1a75b3873a0a6d26503f8b12b074fbb020c2e3d652672c7b0dff56f4d6d09c0d",
+          "linker_symbols": {
+            "gGobjArray": "0x80121C00",
+            "gameObjectsInfo": "0x80121BFC",
+            "CobjAddBulletCollisionBoxGobj": "0x80099D14",
+            "CobjAddCollisionBoxGobj": "0x80099DC4",
+            "CobjRemoveBulletCollisionBoxGobj": "0x80099E34",
+            "CobjRemoveCollisionBoxGobj": "0x80099E14",
+            "SysPostMessage": "0x8002B608",
+            "UseAddUseString": "0x800AD698",
+            "UseItemAlreadyInList": "0x800ACC20",
+            "UseStringAlreadyInList": "0x800AD104",
+            "UseRemoveUseString": "0x800AD7E8",
+            "EGSAnimShowDetailDef": "0x80018384",
+            "gPlayerInfo": "0x8012D79C",
+            "gMultiPlayerFlag": "0x80122374",
+            "sf_gPlayer2Info": "0x8012DD30",
+            "ObjectRefMultiSYSPOSTMSG4Ex": "0x80046EE8",
+            "ObjectIDGetPosition": "0x80044FA4",
+            "ObjectPlaySong": "0x80045F1C",
+            "UseActionStringMsg": "0x800ADA80",
+            "UseObjReactivate": "0x800ADFA0",
+            "SysExeTickQueueTimer": "0x8002D0A8",
+            "ObjectBeaconUpdate": "0x80048C20",
+            "UseObject": "0x800ADDE8",
+            "LevelCheckObjectives": "0x8002EBC4",
+            "UseLockedStringMsg": "0x800AD258",
+            "SWITCHObjInit": "0x80167AC0"
+          },
+          "call_sites": {
+            "CobjAddBulletCollisionBoxGobj": [152],
+            "CobjAddCollisionBoxGobj": [176],
+            "CobjRemoveBulletCollisionBoxGobj": [200],
+            "CobjRemoveCollisionBoxGobj": [208],
+            "SysPostMessage": [284, 400, 660, 732, 912, 1104, 1508, 1896],
+            "UseAddUseString": [300],
+            "UseItemAlreadyInList": [356],
+            "UseStringAlreadyInList": [416, 1616, 1792],
+            "UseRemoveUseString": [444],
+            "EGSAnimShowDetailDef": [624, 788, 2188, 2416],
+            "ObjectRefMultiSYSPOSTMSG4Ex": [1140, 1416],
+            "ObjectIDGetPosition": [1240],
+            "ObjectPlaySong": [1280],
+            "UseActionStringMsg": [1372],
+            "SysExeTickQueueTimer": [1656],
+            "ObjectBeaconUpdate": [1704, 2216],
+            "UseObject": [1816],
+            "LevelCheckObjectives": [1912],
+            "UseLockedStringMsg": [1932]
+          },
+          "main_word_loads": {
+            "gGobjArray": {"sites": [32, 36], "additional_sites": [[532, 536], [2332, 2336]], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"},
+            "gameObjectsInfo": {"sites": [60, 64], "additional_sites": [[500, 504], [1456, 1460], [2300, 2304]], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"}
+          },
+          "main_bss_direct_accesses": {
+            "gPlayerInfo": [["load_word", 804, 808], ["load_word", 980, 984], ["load_word", 1156, 1160], ["load_word", 1288, 1292], ["load_word", 1536, 1540], ["load_word", 1712, 1716]],
+            "gMultiPlayerFlag": [["load_byte", 832, 836], ["load_byte", 1008, 1012], ["load_byte", 1184, 1188], ["load_byte", 1316, 1320], ["load_byte", 1564, 1568], ["load_byte", 1740, 1744]],
+            "sf_gPlayer2Info": [["load_word", 852, 856], ["load_word", 1028, 1032], ["load_word", 1204, 1208], ["load_word", 1336, 1340], ["load_word", 1584, 1588], ["load_word", 1760, 1764]]
+          },
+          "main_code_addresses": {"UseObjReactivate": [1636, 1640]},
+          "init_call": {"symbol": "SWITCHObjInit", "site": 2464, "guard": 2456, "message": 2124},
+          "incoming_sha256": "90b08c137d8405c202c9174910c279296dd9fd202574a0fbfb795ae37363090d",
+          "assembler_flags": ["--pic-local-jumps"],
+          "unowned_alignment_pad": {"bytes": 8},
+          "source_provenance": "MIT-licensed SF2 source src/recovered/bnr_obj_swit_dispatch.c at a733778571f95d608814a898ad604f01de3541d5 (blob cc8d04611ad04e1f7081efbd0b28facc3f479dd8), adapted for the three SF3 retail use/action and song immediates and independently rebuilt against the complete packed SF3 body."
+        }
+      ],
       "tail_nonzero": false,
       "placements": [
         {

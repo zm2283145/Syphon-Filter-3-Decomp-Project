@@ -1,5 +1,18 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 11 matching round 89
+
+The switch, night-vision, and effect dispatchers add **3,312 exact US
+overlay bytes**: OBJ_SWIT (2,504), OBJ_NVIS (320), and OBJ_EFX (488).
+The result is **810,860 / 1,150,196 (70.50%)** across 2,966 matched
+placements. Each module is counted once across packed copies.
+
+The verifier ties the guarded message-2 calls to owned functions in the
+disc's packed INIT.OVL, passing through the native object-kind table,
+class stub, and S7-relative dispatcher. The switch timer callback is a
+verified MAIN code address, not data. Sixteen compiler fill bytes are
+excluded. No new data, regional, or SDK credit.
+
 ## December 10 matching round 88
 
 The OBJ_VEH part destruction callback `[+0xE28, +0xEDC)` adds 180 exact

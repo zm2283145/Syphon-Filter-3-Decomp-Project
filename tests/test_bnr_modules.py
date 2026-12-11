@@ -22,14 +22,15 @@ class BnrModuleScopeTests(unittest.TestCase):
         self.assertEqual([(u["file"], u["offset"], u["size"]) for u in recovered],
                          [("BNR/OBJ_BEAM.BNR", 0x13C, 136),
                           ("BNR/OBJ_DOOR.BNR", 0xB48, 176), ("BNR/OBJ_DORP.BNR", 0xC38, 176),
-                          ("BNR/OBJ_DORP.BNR", 0xCE8, 216)] +
+                          ("BNR/OBJ_DORP.BNR", 0xCE8, 216), ("BNR/OBJ_EFX.BNR", 0, 488)] +
                          [("BNR/OBJ_ELEV.BNR", 0x748, 88), ("BNR/OBJ_ELEV.BNR", 0x7A0, 88),
                           ("BNR/OBJ_ELEV.BNR", 0x90C, 132), ("BNR/OBJ_ELEV.BNR", 0x990, 124)] +
                          [("BNR/OBJ_GLSS.BNR", 0x4B4, 128), ("BNR/OBJ_GLSS.BNR", 0x7AC, 152),
                           ("BNR/OBJ_GLSS.BNR", 0x844, 140), ("BNR/OBJ_INTR.BNR", 0x140C, 128)] +
                          [("BNR/OBJ_LIT.BNR", 0x7D0, 40), ("BNR/OBJ_LIT.BNR", 0x7F8, 32),
                           ("BNR/OBJ_LIT.BNR", 0x818, 396), ("BNR/OBJ_LIT.BNR", 0x9A4, 240),
-                          ("BNR/OBJ_LIT.BNR", 0xA94, 104)] +
+                          ("BNR/OBJ_LIT.BNR", 0xA94, 104),
+                          ("BNR/OBJ_NVIS.BNR", 0, 320)] +
                          [("BNR/OBJ_PARA.BNR", start, size) for start, size in
                           ((0x1BC, 24), (0x1D4, 136), (0x25C, 76), (0x2A8, 44), (0x2048, 204),
                            (0x2114, 172), (0x2394, 156),
@@ -37,6 +38,7 @@ class BnrModuleScopeTests(unittest.TestCase):
                            (0x2A44, 20), (0x2A58, 32))] +
                          [("BNR/OBJ_SNOW.BNR", 0x5C0, 180), ("BNR/OBJ_SNOW.BNR", 0x674, 216),
                           ("BNR/OBJ_SNOW.BNR", 0x74C, 64)] +
+                         [("BNR/OBJ_SWIT.BNR", 0, 2504)] +
                          [("BNR/OBJ_TGT.BNR", 0x5E4, 108), ("BNR/OBJ_TGT.BNR", 0x720, 304),
                           ("BNR/OBJ_TGT.BNR", 0x850, 964),
                           ("BNR/OBJ_TGT.BNR", 0xCF0, 112),
@@ -264,6 +266,32 @@ class BnrModuleScopeTests(unittest.TestCase):
                 row = dict(size=len(body), target_sha256=hashlib.sha256(body).hexdigest(),
                            call_sites={}, linker_symbols={"pointer": hex(address)},
                            main_bss_word_addresses={"pointer": [0, 4]})
+                if valid:
+                    verify_body(row, body)
+                else:
+                    with self.assertRaises(ValueError):
+                        verify_body(row, body)
+
+    def test_init_dispatch_requires_message_guard_and_owned_code_address_shape(self):
+        words = [0x3C04800B, 0x2484DFA0, 0x14830002, 0x24020002, 0,
+                 0x14820003, 0, 0x0C059EB0, 0, 0x03E00008, 0]
+        for index, replacement, valid in (
+            (None, None, True),
+            (1, 0x8C84DFA0, False),
+            (2, 0x14830001, False),
+            (3, 0x24020005, False),
+            (5, 0x14820002, False),
+            (7, 0x0C059EB1, False),
+        ):
+            with self.subTest(index=index):
+                variant = words.copy()
+                if index is not None:
+                    variant[index] = replacement
+                body = struct.pack("<11I", *variant)
+                row = dict(size=len(body), file_offset=0, target_sha256=hashlib.sha256(body).hexdigest(),
+                           call_sites={}, linker_symbols={"callback": "0x800ADFA0", "init": "0x80167AC0"},
+                           main_code_addresses={"callback": [0, 4]},
+                           init_call={"symbol": "init", "site": 28, "guard": 20, "message": 12})
                 if valid:
                     verify_body(row, body)
                 else:
