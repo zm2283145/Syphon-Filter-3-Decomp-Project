@@ -1,5 +1,14 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 66
+
+The OBJ_VEH proximity helper matches `[+0xEDC, +0xF7C)`, adding
+160 overlay bytes for **802,844 / 1,150,196 (69.80%)** across 2,936
+matched placements. Two native calls reach the helper, which destroys
+a still-live vehicle when its fuzzy distance is at most 640.
+Eight identical packed copies count once. No new data, regional,
+or SDK credit.
+
 ## December 10 matching round 65
 
 The OBJ_DORP song transition matches `[+0xCE8, +0xDC0)`, adding

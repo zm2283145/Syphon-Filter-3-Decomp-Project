@@ -2302,6 +2302,18 @@
           "source_provenance": "Independently reconstructed from verified US OBJ_VEH.BNR. Replaces one flag nibble and makes the native animation-detail show call when the required flag is set."
         },
         {
+          "name": "SF3ObjVehDestroyNearby",
+          "file_offset": 3804,
+          "size": 160,
+          "source_path": "src/recovered/obj_veh_destroy_nearby.c",
+          "target_sha256": "6099a586a5c6a1211f7a8e3295bf7484491323ec80677a77b04710710ad39fb4",
+          "linker_symbols": {"EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027D88", "DamageGOBJDestroy": "0x8008E258"},
+          "call_sites": {"EGSGeometry_GetFuzzyDistancePoint2Point": [72], "DamageGOBJDestroy": [128]},
+          "relative_entry_chain": [[2236, 3964], [4200, 3804]],
+          "incoming_sha256": "15c5462f4bded490f5518cad6100509f4a9490ae63d58a4a691a12ddf735f7a7",
+          "source_provenance": "Independently reconstructed from verified US OBJ_VEH.BNR. Destroys the vehicle when it is alive and its fuzzy distance is at most 640. Another native caller is at +0x108C."
+        },
+        {
           "name": "SF3ObjVehHideCallback",
           "file_offset": 5064,
           "size": 72,
