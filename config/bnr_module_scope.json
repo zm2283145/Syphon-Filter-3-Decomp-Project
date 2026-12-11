@@ -183,6 +183,7 @@
       "id": "OBJ_DORP",
       "category_id": "overlay_obj_dorp",
       "name": "OBJ_DORP.BNR",
+      "class_name_address": "0x8010BC58",
       "file": "BNR/OBJ_DORP.BNR",
       "input": "local/bnr/OBJ_DORP.BNR",
       "file_size": 3552,
@@ -192,6 +193,20 @@
         "end": "0xDC0",
         "sha256": "4528af448e1a63e34adf5358be468d59c4e4d6f5459876407bb0f8400df531cf"
       },
+      "functions": [
+        {
+          "name": "SF3ObjDorpStartSongs",
+          "file_offset": 3128,
+          "size": 176,
+          "source_path": "src/recovered/obj_dorp_start_songs.c",
+          "target_sha256": "8525b2b8dcb2dcf412fabb844eb859961249624fd781ca84f4ee8d9826bc9f46",
+          "linker_symbols": {"ObjectPlaySong": "0x80045F1C"},
+          "call_sites": {"ObjectPlaySong": [104, 136]},
+          "relative_entry_chain": [[1448, 3128]],
+          "incoming_sha256": "ab0b2940b14d2295b6c7ea55ebd0e17576b215e3531d17468562fdfbcdd6905f",
+          "source_provenance": "Independently reconstructed from verified US OBJ_DORP.BNR. Sets the detail flag when the door is enabled and starts its first two songs."
+        }
+      ],
       "tail_nonzero": false,
       "placements": [
         {

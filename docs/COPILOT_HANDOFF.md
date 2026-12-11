@@ -1,5 +1,14 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 63
+
+The OBJ_DORP song initializer matches `[+0xC38, +0xCE8)`, adding
+176 overlay bytes for **802,292 / 1,150,196 (69.75%)** across 2,933
+matched placements. The native call from `+0x5A8` reaches the helper,
+which sets a conditional detail flag and starts the first two songs.
+Eight identical packed copies count once. No new data, regional,
+or SDK credit.
+
 ## December 10 matching round 62
 
 Two adjacent OBJ_LIT mode filters match `[+0x7D0, +0x818)`, adding
