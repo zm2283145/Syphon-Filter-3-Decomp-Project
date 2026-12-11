@@ -1,5 +1,14 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 70
+
+The OBJ_BEAM flare helper matches `[+0x13C, +0x1C4)`, adding
+136 overlay bytes for **803,364 / 1,150,196 (69.85%)** across 2,940
+matched placements. The native call from `+0x78` reaches the helper,
+which chooses flare size and occlusion from the linked source type.
+Eleven identical packed copies count once; eight compiler fill bytes
+are excluded. No new data, regional, or SDK credit.
+
 ## December 10 matching round 69
 
 The OBJ_SNOW particle initializer matches `[+0x5C0, +0x674)`, adding

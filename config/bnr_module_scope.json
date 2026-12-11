@@ -16,6 +16,7 @@
       "id": "OBJ_BEAM",
       "category_id": "overlay_obj_beam",
       "name": "OBJ_BEAM.BNR",
+      "class_name_address": "0x8010BCC4",
       "file": "BNR/OBJ_BEAM.BNR",
       "input": "local/bnr/OBJ_BEAM.BNR",
       "file_size": 488,
@@ -25,6 +26,22 @@
         "end": "0x1C4",
         "sha256": "c4d1a5dd67b23ec83ac30d8083d05ca0312b86a04d5a516ea0c7106ad0bb1c82"
       },
+      "functions": [
+        {
+          "name": "SF3ObjBeamShowFlare",
+          "file_offset": 316,
+          "size": 136,
+          "source_path": "src/recovered/obj_beam_show_flare.c",
+          "target_sha256": "8ed496c08349412b5d791368d9915921607a36c74bbf0386afaa39cd1ae726e5",
+          "linker_symbols": {"ObjectBeamGetLensFlareSourceObject": "0x80048180", "MultiPlayerLensFlare": "0x80042A90", "gameObjectsInfo": "0x80121BFC"},
+          "call_sites": {"ObjectBeamGetLensFlareSourceObject": [8], "MultiPlayerLensFlare": [112]},
+          "main_word_loads": {"gameObjectsInfo": {"sites": [52, 56], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"}},
+          "relative_entry_chain": [[120, 316]],
+          "incoming_sha256": "8998a1702fa8ae0d2da46ef31dec184b48aa04343158ca6412a737b38c887773",
+          "unowned_alignment_pad": {"bytes": 8},
+          "source_provenance": "Independently reconstructed from verified US OBJ_BEAM.BNR. Displays the linked source flare with type-specific size and occlusion."
+        }
+      ],
       "tail_nonzero": false,
       "placements": [
         {
