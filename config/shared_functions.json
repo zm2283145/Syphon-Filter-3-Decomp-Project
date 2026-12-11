@@ -2602,6 +2602,22 @@
       "unowned_alignment_pad": {"bytes": 8}
     },
     {
+      "name": "EdgeGobjUpdateAfterDisplay",
+      "address": "0x800BFF20",
+      "size": 780,
+      "source_path": "src/recovered/edge_gobj_update_after_display.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "iEdgeGobjExtractEdgesFromNearFaces": "0x800C03FC"
+      },
+      "target_sha256": "97ed9eb8347e6d691fc1933fd6d01328a2139a9a332f649615fd2e3bf953735d",
+      "unowned_alignment_pad": {"bytes": 4},
+      "sf2_source_commit": "ca44d29d1d38c6335ea2fc5a68fc87664fc74193",
+      "source_project": "sf2",
+      "source_provenance": "Adapted from the MIT-licensed SF2 source blob ad2c5a51003c5daa0b8331cd977dcf4feb96bee1 with the SF3 actor work pointer at offset 0x120. The packed MAIN call at 0x8006ADDC and the existing iEdgeGobjExtractEdgesFromNearFaces binding verify the full extent through 0x800C022C."
+    },
+    {
       "name": "EdgeGobjUpdateBeforeCollision",
       "source_path": "src/recovered/edge_gobj_update_before_collision.c",
       "source_project": "sf3_reconstruction",

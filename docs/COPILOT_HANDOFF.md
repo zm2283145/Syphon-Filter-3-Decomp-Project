@@ -1,5 +1,14 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 11 matching round 127
+
+`EdgeGobjUpdateAfterDisplay` adds **780 unique US MAIN bytes**, reaching
+**862,916 / 1,150,196 (75.02%)** across 3,046 matched placements.
+The pinned MIT SF2 source matches after adapting the actor work-pointer
+offset. Packed MAIN independently verifies the call from
+`iMovementUpdateLoop0_0` and the existing `iEdgeGobjExtractEdgesFromNearFaces`
+target. No overlay, SDK, data, or regional credit is added.
+
 ## December 11 matching round 126
 
 `iPlayerRegisterPushForce` adds **1,600 unique US MAIN bytes**, reaching
