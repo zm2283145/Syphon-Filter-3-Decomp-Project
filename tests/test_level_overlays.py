@@ -20,11 +20,11 @@ class LevelOverlayTests(unittest.TestCase):
     def test_partitions_unique_modules_without_data_or_copy_credit(self):
         units = progress.level_overlay_units()
         self.assertEqual(sum(row["size"] for row in units), 9748)
-        self.assertEqual(sum(row["size"] for row in units if row["recovered"]), 1176)
-        self.assertEqual(sum(row["recovered"] for row in units), 11)
+        self.assertEqual(sum(row["size"] for row in units if row["recovered"]), 1292)
+        self.assertEqual(sum(row["recovered"] for row in units), 12)
         self.assertEqual(sum(row["size"] for row in units if row["file"] == "FOG/GENERIC.OVL"), 8)
         self.assertEqual(progress.category_totals(units, 0, 0)["level_overlay_code"],
-                         [9748, 1176, 0, 0])
+                         [9748, 1292, 0, 0])
         for module in progress.level_modules():
             ranges = [(row["offset"], row["offset"] + row["size"])
                       for row in units if row["file"] == "FOG/" + module["name"]]
@@ -39,9 +39,9 @@ class LevelOverlayTests(unittest.TestCase):
             matcher.build_worker(manifest)
         compiled = [call.args[0]["functions"] for call in compile_worker.call_args_list]
         self.assertEqual(len(compiled), 5)
-        self.assertEqual([len(rows) for rows in compiled], [1, 1, 1, 5, 3])
+        self.assertEqual([len(rows) for rows in compiled], [1, 1, 2, 5, 3])
         self.assertEqual([[row["address"] for row in rows] for rows in compiled],
-                         [["0x80150978"], ["0x80150978"], ["0x80150978"],
+                         [["0x80150978"], ["0x80150978"], ["0x80150978", "0x801510C4"],
                           ["0x80150D08", "0x80151454", "0x8015156C", "0x80151600", "0x801516EC"],
                           ["0x80150980", "0x80150E68", "0x80150EDC"]])
         self.assertNotEqual(compiled[0][0]["module"], compiled[1][0]["module"])
@@ -122,6 +122,27 @@ class LevelOverlayTests(unittest.TestCase):
         for bad in (data[:-1], data[:4] + struct.pack("<I", base + row["file_offset"] + 4)):
             with self.assertRaises(ValueError):
                 matcher.verify_init_entry(row, bad, base)
+
+    def test_data_address_view_cannot_claim_code_bss_or_padding(self):
+        symbol = "sf3_fog_africa2_smoke_direction"
+        for address in ("0x80037684", "0x801222A8", "0x801510C4", "0x801511B8"):
+            manifest = progress.level_functions()
+            row = next(r for r in manifest["functions"] if r["name"] == "SF3FOG_Africa2Smoke")
+            row["linker_symbols"][symbol] = address
+            with self.subTest(address=address), patch("overlay_progress.LEVEL_FUNCTIONS") as path:
+                path.read_text.return_value = json.dumps(manifest)
+                with self.assertRaises(ValueError):
+                    progress.level_functions()
+
+    def test_native_data_address_requires_address_materialization_not_store(self):
+        row = {"size": 8, "symbol_sites": {"state": [0, 4]}, "data_address_views": {"state": 4},
+               "linker_symbols": {"state": "0x80151168"}}
+        body = struct.pack("<II", 0x3C048015, 0x24841168)
+        matcher.verify_function_bindings(dict(row, target_sha256=hashlib.sha256(body).hexdigest()), body)
+        changed = struct.pack("<II", 0x3C048015, 0xAC841168)
+        with self.assertRaises(ValueError):
+            matcher.verify_function_bindings(
+                dict(row, target_sha256=hashlib.sha256(changed).hexdigest()), changed)
 
     def test_original_validation_requires_paired_inputs_before_building(self):
         for argument in ("--image", "--target-exe"):

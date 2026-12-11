@@ -68,6 +68,51 @@
       "source_provenance": "Own authored clear-state label, no recovered original name or initialization/ABI promise. Unique complete straight-line32 at existing code-start40, JR24/NOP28, next distinct prologue at file72. Actual full image/module/name/load-base and each LUI/store binding qualified before C; first ordinary private CDK/default-G0/noGP exact2.017901629s, no variants/qualifiers/barriers/flags/tool forcing. Exactly zero word/word/byte writes to minimum4/4/1 views inside the unclassified post-code tail; extern declarations allocate no data. No original types, complete object sizes, prior contents, ownership or source data credit."
     },
     {
+      "name": "SF3FOG_Africa2Smoke",
+      "module": "AFRICA2.OVL",
+      "source_path": "src/recovered/fog_africa2_smoke.c",
+      "source_project": "sf3_reconstruction_from_actual_retail_level_overlay",
+      "file_offset": 1908,
+      "size": 116,
+      "sector_sha256": "d472e1166102bcb5db9e58b8ed9b6281970aa3671de68f0c52dda04c729ffb63",
+      "target_sha256": "f794ddc654f74ddccad3ee0613269e9872ad16bdc07271961962af70f9864d2d",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "sf3_fog_africa2_smoke_direction": "0x80116D40",
+        "sf3_fog_africa2_word_b": "0x801511B0",
+        "ParticleSmoke": "0x80072BA8",
+        "sf3_fog_africa2_shake": "0x80151168",
+        "GameCameraShakeStop": "0x80037684"
+      },
+      "symbol_sites": {
+        "sf3_fog_africa2_smoke_direction": [28, 32],
+        "sf3_fog_africa2_word_b": [48, 52],
+        "ParticleSmoke": [76],
+        "sf3_fog_africa2_shake": [84, 88],
+        "GameCameraShakeStop": [92]
+      },
+      "minimum_write_bytes": {"sf3_fog_africa2_word_b": 4},
+      "data_address_views": {
+        "sf3_fog_africa2_smoke_direction": 4,
+        "sf3_fog_africa2_shake": 8
+      },
+      "function_references": {
+        "ParticleSmoke": {
+          "address": "0x80072BA8",
+          "size": 52,
+          "sha256": "4f320c2fb6efee5f5f82b6ffdcafce6fdc69d0d224d9ea0382b8d8524846fc9c"
+        },
+        "GameCameraShakeStop": {
+          "address": "0x80037684",
+          "size": 8,
+          "sha256": "00a401d7322de8bde409413190a478e8ae8e5dd9cd0a091b841da38b685b7b27"
+        }
+      },
+      "unowned_alignment_pad": {"bytes": 12},
+      "source_provenance": "Authored from the complete AFRICA2 body at +0x774..+0x7E8, with genuine same-module JALs at +0x1F0 and +0x244 and no incoming interior edge. It clears the already-referenced tail word, calls ParticleSmoke with a point whose vertical component is negated and the address of the existing MAIN direction object, then passes the separate eight-byte tail view to GameCameraShakeStop. Native verification distinguishes both materialized data addresses from the direct store and two MAIN calls. CDK matches all 116 bytes with twelve unowned alignment bytes. No new callee or data credit."
+    },
+    {
       "name": "SF3FOG_Africa1GatedCall",
       "module": "AFRICA1.OVL",
       "source_path": "src/recovered/fog_africa1_gated_call.c",

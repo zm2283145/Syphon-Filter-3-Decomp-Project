@@ -32,12 +32,12 @@ def verify_function_bindings(row, body):
         low = store & 0xFFFF
         low = low - 0x10000 if low & 0x8000 else low
         address = ((upper & 0xFFFF) << 16) + low
-        if reference is not None:
+        if reference is not None or name in row.get("data_address_views", {}):
             register = (upper >> 16) & 31
             if (upper >> 26 != 15 or (upper >> 21) & 31 or not register or store >> 26 != 9
                     or (store >> 21) & 31 != register or (store >> 16) & 31 != register
                     or address != int(row["linker_symbols"][name], 16)):
-                raise ValueError("Native level function-address binding changed")
+                raise ValueError("Native level address binding changed")
             continue
         writes = row.get("minimum_write_bytes", {})
         reads = row.get("minimum_read_bytes", {})

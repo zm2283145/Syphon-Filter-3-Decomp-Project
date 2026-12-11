@@ -117,6 +117,7 @@ def level_functions():
             raise ValueError("Whole level C fingerprint differs from its scope")
         writes = row.get("minimum_write_bytes", {})
         reads = row.get("minimum_read_bytes", {})
+        data_addresses = row.get("data_address_views", {})
         bss_writes = row.get("main_bss_writes", [])
         if (not isinstance(bss_writes, list) or not all(isinstance(name, str) for name in bss_writes)
                 or not set(bss_writes) <= writes.keys()):
@@ -126,8 +127,9 @@ def level_functions():
             if type(site) is not int or site < 0 or site & 3 or site + 4 > init_code_start:
                 raise ValueError("Invalid level entry pointer location in INIT data")
         references = row.get("function_references", {})
-        if (writes.keys() & reads.keys() or (writes.keys() | reads.keys()) & references.keys()
-                or row["linker_symbols"].keys() != writes.keys() | reads.keys() | references.keys()
+        binding_names = writes.keys() | reads.keys() | references.keys() | data_addresses.keys()
+        if (len(binding_names) != len(writes) + len(reads) + len(references) + len(data_addresses)
+                or row["linker_symbols"].keys() != binding_names
                 or row["symbol_sites"].keys() != row["linker_symbols"].keys()):
             raise ValueError("Level symbol binding evidence is incomplete")
         for name, address in row["linker_symbols"].items():
@@ -160,6 +162,21 @@ def level_functions():
                         or any(type(i) is not int or i < 0 or i & 3 or i + 4 > row["size"] for i in sites)
                         or (binding == "address" and sites[1] != sites[0] + 4)):
                     raise ValueError("Invalid native level function reference")
+                continue
+            if name in data_addresses:
+                width = data_addresses[name]
+                if type(width) is not int or width not in (4, 8):
+                    raise ValueError("Invalid level data-address view width")
+                in_module_tail = (base + module["code_end"] <= absolute
+                                  and absolute + width <= base + module["meaningful_end"])
+                in_main_initialized = any(int(section["start"], 16) <= absolute
+                                          and absolute + width <= int(section["end"], 16)
+                                          for section in main_data["sections"])
+                if (absolute & 3 or not (in_module_tail or in_main_initialized)
+                        or len(sites) != 2 or any(type(i) is not int or i < 0
+                                                  or i & 3 or i + 4 > row["size"] for i in sites)
+                        or sites[1] != sites[0] + 4):
+                    raise ValueError("Invalid level data-address binding")
                 continue
             width = (writes if name in writes else reads)[name]
             if type(width) is not int or width not in (1, 2, 4):

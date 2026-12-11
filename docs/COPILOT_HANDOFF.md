@@ -1,5 +1,20 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 37
+
+The US report adds one 116-byte AFRICA2 function, reaching
+**797,928 / 1,150,196 code bytes (69.37%)** across 2,901 matched placements.
+`SF3FOG_Africa2Smoke` matches `+0x774..+0x7E8` with the existing CDK profile.
+Two native calls reach its entry. The verifier distinguishes the MAIN
+direction and local shake address materializations from the existing tail
+word store and two MAIN calls. Scope, data credit, SDK credit and regional
+source digests are unchanged.
+
+SF2 `dfb1600be1b3f1768e3a67c7651a8daf422a3e94` withdrew game-C credit for
+MOVIE `_clr_card_event`. The SF3 body independently verifies at
+`+0x34F0..+0x35F8` with eight `TestEvent` calls and is already owned by
+`LIBMCRD.LIB:BIOS`; no SF3 ownership change was needed.
+
 ## December 10 matching round 36
 
 The US report adds one 280-byte JUNGLE3 function, reaching

@@ -33,8 +33,8 @@ its final `jr ra` and delay-slot `nop`. `JUNGLE3.OVL` has 24 bytes between its
 disassembly-based scope. A section map or stronger native usage and ownership
 evidence is still needed to settle whether the short pre-code and post-code ranges are data,
 alignment, or initialized BSS. They have hashes in the manifest but are **not
-credited as data**. The eight whole functions below match C; the remaining
-4,664 code bytes and all uncertain non-code ranges remain uncredited.
+credited as data**. The nine whole functions below match C; the remaining
+4,548 code bytes and all uncertain non-code ranges remain uncredited.
 
 ## First matched C and actual runtime binding
 
@@ -43,6 +43,7 @@ credited as data**. The eight whole functions below match C; the remaining
 | `SF3FOG_GenericNoOp` | `GENERIC.OVL` | `[0x28, 0x30)` | `0x80150978` | 8 |
 | `SF3FOG_Africa1GatedCall` | `AFRICA1.OVL` | `[0x28, 0x64)` | `0x80150978` | 60 |
 | `SF3FOG_Africa2ClearState` | `AFRICA2.OVL` | `[0x28, 0x48)` | `0x80150978` | 32 |
+| `SF3FOG_Africa2Smoke` | `AFRICA2.OVL` | `[0x774, 0x7E8)` | `0x801510C4` | 116 |
 | `SF3FOG_Jungle3SetFlagIfZero` | `JUNGLE3.OVL` | `[0x3B8, 0x3E0)` | `0x80150D08` | 40 |
 | `SF3FOG_Jungle3Destroyed` | `JUNGLE3.OVL` | `[0xB04, 0xC1C)` | `0x80151454` | 280 |
 | `SF3FOG_Jungle3GatedVectorCall` | `JUNGLE3.OVL` | `[0xC1C, 0xCB0)` | `0x8015156C` | 148 |
@@ -78,6 +79,14 @@ Its only effects are zero writes to minimum 4/4/1-byte views at
 `0x801511AC`, `0x801511B0`, `0x801511B4`, in the existing unclassified
 post-code tail. The extern declarations allocate no source data and imply no
 original object sizes, types, ownership, prior contents or complete layout.
+
+The separate 116-byte smoke function has direct native callers at `+0x1F0`
+and `+0x244` and ends at the module's code boundary. It clears the same tail
+word at `0x801511B0`, passes a local position and the existing MAIN direction
+object to `ParticleSmoke`, and stops the shake instance at `0x80151168`.
+The verifier checks both consecutive data-address loads separately from the
+store and the two MAIN calls. The existing CDK profile matches the whole
+body; no data, callee, or twelve-byte compiler padding credit is added.
 
 Full image/module identities, native boundaries and bindings were qualified
 before C. The first ordinary private and unchanged public forms both matched
