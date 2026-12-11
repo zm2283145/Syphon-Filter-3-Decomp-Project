@@ -1,5 +1,14 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 11 matching round 90
+
+The OBJ_VEH fire-update (500 bytes), enable (64), and sound-start (104)
+routines add **668 exact US overlay bytes** for **811,528 / 1,150,196
+(70.56%)** across 2,969 matched placements. The update and enable ports
+retain their SF2 MIT notices. SF3's eight packed copies, relative call
+chain, existing MAIN bindings, and both build bases verify independently.
+Twenty compiler fill bytes are excluded. No new data, regional, or SDK credit.
+
 ## December 11 matching round 89
 
 The switch, night-vision, and effect dispatchers add **3,312 exact US

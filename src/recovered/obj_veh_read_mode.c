@@ -5,7 +5,7 @@ typedef struct {
     int16_t field08;
 } VehicleLink;
 
-typedef struct {
+typedef struct VehicleReadModeObject {
     uint8_t pad00[4];
     uint32_t flags;
     uint8_t pad08[16];

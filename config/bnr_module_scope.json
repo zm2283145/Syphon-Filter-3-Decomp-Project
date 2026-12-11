@@ -2882,6 +2882,39 @@
           "source_provenance": "Independently reconstructed from verified US OBJ_VEH.BNR. Moves an active fire effect or starts a new one. There is a second caller at +0x2460."
         },
         {
+          "name": "SF3ObjVehUpdateFire",
+          "file_offset": 8868,
+          "size": 500,
+          "source_path": "src/recovered/obj_veh_update_fire.c",
+          "target_sha256": "06c3ad5973fe104a2647edd89244cb074f940ea346b45457007fddd76c41507b",
+          "compiler_extra_flags": ["-ffixed-$23"],
+          "assembler_flags": ["--pic-local-jumps"],
+          "linker_symbols": {"EGSFrameTransformPoint": "0x80025DC4", "gameObjectsInfo": "0x80121BFC", "gGobjArray": "0x80121C00"},
+          "call_sites": {"EGSFrameTransformPoint": [288]},
+          "local_call_sites": {"SF3ObjVehReadMode": [88], "SF3ObjVehPlaceFire": [316, 444]},
+          "main_word_loads": {
+            "gameObjectsInfo": {"sites": [132, 136], "additional_sites": [[220, 224], [336, 340]], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"},
+            "gGobjArray": {"sites": [172, 176], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"}
+          },
+          "relative_entry_chain": [[824, 11228], [11468, 9612], [9628, 9368], [9404, 8868]],
+          "incoming_sha256": "98c2d5cdb9594ee8a890c010ebf4a74e5391fbb5a2fbd6da1ac3442f8c734cd2",
+          "unowned_alignment_pad": {"bytes": 12},
+          "source_provenance": "Adapted from MIT-licensed SF2 src/recovered/bnr_obj_veh_link_particles.c at aa9b0a06f311a34c3617231b9c03aa0446b95337 (blob 281f21090f2e9b92b23f56a558afcb9523338e7f). Verified independently at SF3's +0x22A4 with its own local branches, MAIN references, and packed placements."
+        },
+        {
+          "name": "SF3ObjVehEnableFire",
+          "file_offset": 9368,
+          "size": 64,
+          "source_path": "src/recovered/obj_veh_enable_fire.c",
+          "target_sha256": "7d473e3928ef2eb318eeed39785fb507f82cdec86bcf83902887b938c03208f9",
+          "linker_symbols": {},
+          "call_sites": {},
+          "local_call_sites": {"SF3ObjVehUpdateFire": [36]},
+          "relative_entry_chain": [[824, 11228], [11468, 9612], [9628, 9368]],
+          "incoming_sha256": "2ff8a587065ab88be1331faf4e5ef3bec5bffa473af7662f40b1a0cfd9b02626",
+          "source_provenance": "Adapted from MIT-licensed SF2 OBJ_VEH_2120 in src/recovered/bnr_obj_veh.c at aa9b0a06f311a34c3617231b9c03aa0446b95337 (blob 51771aa16e8ea3b80e1f5b318285bc255066dc46). Verified SF3's byte-return ABI and relative call to its matched effect updater."
+        },
+        {
           "name": "SF3ObjVehDisableFire",
           "file_offset": 9432,
           "size": 180,
@@ -2895,6 +2928,21 @@
           "incoming_sha256": "2ae6074f73505476708bea1faae362ce52b222ed964d14a70f73791bf6bf035e",
           "unowned_alignment_pad": {"bytes": 12},
           "source_provenance": "Independently reconstructed from verified US OBJ_VEH.BNR. Clears the enabled flag, reads the mode through an owned same-module call, and hides one or more fire effects."
+        },
+        {
+          "name": "SF3ObjVehStartFireSound",
+          "file_offset": 9612,
+          "size": 104,
+          "source_path": "src/recovered/obj_veh_start_fire_sound.c",
+          "target_sha256": "3cbe3483a371f5b750d32ccf294e7bc2203b1246f06b0c4cc2d01baf37f55182",
+          "assembler_flags": ["--pic-local-jumps"],
+          "linker_symbols": {"ObjectSmallFireSndStart": "0x80048494", "ObjectMedFireSndStart": "0x80048508"},
+          "call_sites": {"ObjectSmallFireSndStart": [60], "ObjectMedFireSndStart": [76]},
+          "local_call_sites": {"SF3ObjVehEnableFire": [16]},
+          "relative_entry_chain": [[824, 11228], [11468, 9612]],
+          "incoming_sha256": "8c56677b25f58eeaff18d1ccc800fbfe78c9b740138910b470044bd3183bcfb7",
+          "unowned_alignment_pad": {"bytes": 8},
+          "source_provenance": "Independently reconstructed from verified US OBJ_VEH.BNR. Starts the appropriate fire sound only after the local enable helper changes the object state. Also called at +0x26E4."
         },
         {
           "name": "SF3ObjVehStopFireSound",
