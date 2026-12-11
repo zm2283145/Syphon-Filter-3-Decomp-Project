@@ -1748,6 +1748,20 @@
           "source_provenance": "Independently reconstructed from verified US OBJ_PARA.BNR. The two absolute LUI/SW pairs clear words in MAIN BSS; the labels describe addresses without assigning gameplay ownership. No BSS credit."
         },
         {
+          "name": "SF3ObjParaResetDetail",
+          "file_offset": 604,
+          "size": 76,
+          "source_path": "src/recovered/obj_para_reset_detail.c",
+          "target_sha256": "537a1afcea7a0ff0adc37594ef2191073080b0900f5e82a34e9d1796fef5a009",
+          "linker_symbols": {"EGSAnimHideDetailDef": "0x800183B8"},
+          "call_sites": {"EGSAnimHideDetailDef": [36]},
+          "local_call_sites": {"SF3ObjParaUpdateMode": [48]},
+          "relative_entry_chain": [[244, 604]],
+          "incoming_sha256": "0295537e816c9dcfeee9e8db669e5b6e865bd69bb28e85e04cb7520497b0578d",
+          "unowned_alignment_pad": {"bytes": 4},
+          "source_provenance": "Independently reconstructed from verified US OBJ_PARA.BNR. Copies the object flags to the model, hides the detail definition, and resets the mode through an owned same-module call."
+        },
+        {
           "name": "SF3ObjParaUpdateMode",
           "file_offset": 680,
           "size": 44,
@@ -2627,6 +2641,21 @@
           "incoming_sha256": "b15d6e055f1fab9b3156c0e91684a71817f67d9dd134c194d0f5bbbe733a1153",
           "unowned_alignment_pad": {"bytes": 12},
           "source_provenance": "Independently reconstructed from verified US OBJ_VEH.BNR. Moves an active fire effect or starts a new one. There is a second caller at +0x2460."
+        },
+        {
+          "name": "SF3ObjVehDisableFire",
+          "file_offset": 9432,
+          "size": 180,
+          "source_path": "src/recovered/obj_veh_disable_fire.c",
+          "target_sha256": "3fb3c70621e34e20f121bdd0cc901de061834cda3c5274883c0664bbe9af53ac",
+          "assembler_flags": ["--pic-local-jumps"],
+          "linker_symbols": {"ParticleFireHide": "0x80073250"},
+          "call_sites": {"ParticleFireHide": [100, 132]},
+          "local_call_sites": {"SF3ObjVehReadMode": [44]},
+          "relative_entry_chain": [[824, 11228], [11468, 9612], [9732, 9432]],
+          "incoming_sha256": "2ae6074f73505476708bea1faae362ce52b222ed964d14a70f73791bf6bf035e",
+          "unowned_alignment_pad": {"bytes": 12},
+          "source_provenance": "Independently reconstructed from verified US OBJ_VEH.BNR. Clears the enabled flag, reads the mode through an owned same-module call, and hides one or more fire effects."
         },
         {
           "name": "SF3ObjVehHideParticleFire",

@@ -1,5 +1,14 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 83
+
+The OBJ_PARA detail reset `[+0x25C, +0x2A8)` and OBJ_VEH fire disable
+helper `[+0x24D8, +0x258C)` add 256 exact overlay bytes for
+**805,464 / 1,150,196 (70.03%)** across 2,957 matched placements.
+Both use checked relative calls to already-matched functions in their
+own modules. Sixteen compiler fill bytes are excluded. No new data,
+regional, or SDK credit.
+
 ## December 10 matching round 82
 
 The OBJ_LIT linked-light loop matches `[+0x9A4, +0xA94)`, adding
