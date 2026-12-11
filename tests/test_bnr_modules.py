@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 import overlay_progress as progress  # noqa: E402
-from match_bnr_modules import verify_body, verify_timer_entry  # noqa: E402
+from match_bnr_modules import verify_body, verify_parts_callback, verify_timer_entry  # noqa: E402
 
 
 class BnrModuleScopeTests(unittest.TestCase):
@@ -16,7 +16,7 @@ class BnrModuleScopeTests(unittest.TestCase):
         modules = progress.bnr_modules()
         self.assertEqual(len(modules), 26)
         units = progress.bnr_overlay_units()
-        self.assertEqual(len(units), 71)
+        self.assertEqual(len(units), 75)
         self.assertEqual(sum(unit["size"] for unit in units), 73008)
         recovered = [unit for unit in units if unit["recovered"]]
         self.assertEqual([(u["file"], u["offset"], u["size"]) for u in recovered],
@@ -33,7 +33,8 @@ class BnrModuleScopeTests(unittest.TestCase):
                          [("BNR/OBJ_SNOW.BNR", 0x5C0, 180), ("BNR/OBJ_SNOW.BNR", 0x74C, 64)] +
                          [("BNR/OBJ_TGT.BNR", 0xCF0, 112), ("BNR/OBJ_TGT.BNR", 0xD60, 84)] +
                          [("BNR/OBJ_VEH.BNR", start, size) for start, size in
-                          ((0xC84, 84), (0xEDC, 160), (0x13C8, 72), (0x1410, 108), (0x15F0, 184), (0x16A8, 80),
+                          ((0xC84, 84), (0xD88, 108), (0xDF4, 20), (0xE08, 32), (0xEDC, 160),
+                           (0x13C8, 72), (0x1410, 108), (0x15F0, 184), (0x16A8, 80),
                            (0x221C, 68), (0x2924, 128), (0x29A4, 200))])
         self.assertEqual([(u["offset"], u["offset"] + u["size"]) for u in units
                           if u["file"] == "BNR/OBJ_PARA.BNR"],
@@ -43,7 +44,8 @@ class BnrModuleScopeTests(unittest.TestCase):
                           (0x2A58, 0x2A78)])
         self.assertEqual([(u["offset"], u["offset"] + u["size"]) for u in units
                           if u["file"] == "BNR/OBJ_VEH.BNR"],
-                         [(0, 0xC84), (0xC84, 0xCD8), (0xCD8, 0xEDC), (0xEDC, 0xF7C),
+                         [(0, 0xC84), (0xC84, 0xCD8), (0xCD8, 0xD88), (0xD88, 0xDF4),
+                          (0xDF4, 0xE08), (0xE08, 0xE28), (0xE28, 0xEDC), (0xEDC, 0xF7C),
                           (0xF7C, 0x13C8), (0x13C8, 0x1410),
                           (0x1410, 0x147C), (0x147C, 0x15F0), (0x15F0, 0x16A8),
                           (0x16A8, 0x16F8), (0x16F8, 0x221C),
@@ -78,6 +80,19 @@ class BnrModuleScopeTests(unittest.TestCase):
                           if u["file"] == "BNR/OBJ_SNOW.BNR"],
                          [(0, 0x5C0), (0x5C0, 0x674), (0x674, 0x74C), (0x74C, 0x78C), (0x78C, 0xDDC)])
         self.assertTrue(all(unit["kind"] == "code" for unit in units))
+
+    def test_part_callback_requires_the_bound_register_body_and_consumer(self):
+        body = struct.pack("<8I", 0x02E03821, 0x24E70018, 0x0C011A21, 0, 0, 0, 0, 0)
+        row = {"name": "callback", "file_offset": 24,
+               "parts_callback": {"register": 7, "setup": 0, "call": 8},
+               "incoming_sha256": hashlib.sha256(body[:16]).hexdigest()}
+        verify_parts_callback(row, body, len(body), 0x80046884)
+        for index, replacement in ((0, 0x02E03021), (1, 0x24E70014), (2, 0x0C011A22), (3, 1)):
+            with self.subTest(index=index):
+                changed = bytearray(body)
+                struct.pack_into("<I", changed, 4 * index, replacement)
+                with self.assertRaises(ValueError):
+                    verify_parts_callback(row, changed, len(body), 0x80046884)
 
     def test_relative_body_rejects_nonlocal_or_unbound_transfers(self):
         target = 0x8002B608

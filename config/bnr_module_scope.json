@@ -2372,6 +2372,45 @@
           "source_provenance": "Independently reconstructed from verified US OBJ_VEH.BNR. Replaces one flag nibble and makes the native animation-detail show call when the required flag is set."
         },
         {
+          "name": "SF3ObjVehModeAllowed",
+          "file_offset": 3464,
+          "size": 108,
+          "source_path": "src/recovered/obj_veh_mode_allowed.c",
+          "target_sha256": "c7056f72e91ef8b3d29b2400a5dec3a35d000afe944bb9517a20ee9867ccae6f",
+          "linker_symbols": {"gameObjectsInfo": "0x80121BFC"},
+          "call_sites": {},
+          "unowned_alignment_pad": {"bytes": 4},
+          "main_word_loads": {"gameObjectsInfo": {"sites": [64, 68], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"}},
+          "parts_callback": {"register": 6, "setup": 1908, "call": 1924},
+          "incoming_sha256": "d6701be3d078f396273a17d3ef69cecd2047a488fc5f17ec02739e3ae4895d48",
+          "source_provenance": "Independently reconstructed from verified US OBJ_VEH.BNR. Filters hierarchical parts by mode and object-info link."
+        },
+        {
+          "name": "SF3ObjVehMarkPart",
+          "file_offset": 3572,
+          "size": 20,
+          "source_path": "src/recovered/obj_veh_mark_part.c",
+          "target_sha256": "0b5ff5372bbc092651e00e7007681bd4c5224778c672290b56c1f72fd9e3dd9a",
+          "linker_symbols": {},
+          "call_sites": {},
+          "unowned_alignment_pad": {"bytes": 12},
+          "parts_callback": {"register": 7, "setup": 2076, "call": 2088},
+          "incoming_sha256": "9a7d3a53644c5e8b7dcf1bfcfd19a5d56bc01f91a14dbde192ac3b84916ba5c6",
+          "source_provenance": "Independently reconstructed from verified US OBJ_VEH.BNR. Sets the selected part's flag mask 0x80."
+        },
+        {
+          "name": "SF3ObjVehClearPartDamage",
+          "file_offset": 3592,
+          "size": 32,
+          "source_path": "src/recovered/obj_veh_clear_part_damage.c",
+          "target_sha256": "7ca74350a9616371b52df81610510be0294059dd445b44d3a7ddec47b9cd448e",
+          "linker_symbols": {"ObjectRemoveAndIgnoreBulletHoles": "0x80046770"},
+          "call_sites": {"ObjectRemoveAndIgnoreBulletHoles": [8]},
+          "parts_callback": {"register": 7, "setup": 1916, "call": 1924},
+          "incoming_sha256": "a0a60f570c2c3a5f6f0932ece1fd752e419daaafe7c6c4ae37cf0f97fa81d481",
+          "source_provenance": "Independently reconstructed from verified US OBJ_VEH.BNR. Clears and disables bullet-hole damage for a selected part."
+        },
+        {
           "name": "SF3ObjVehDestroyNearby",
           "file_offset": 3804,
           "size": 160,

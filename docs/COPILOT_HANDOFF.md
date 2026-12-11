@@ -1,5 +1,15 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 73
+
+Three OBJ_VEH part callbacks match `[+0xD88, +0xE28)`, adding
+160 overlay bytes for **803,852 / 1,150,196 (69.89%)** across 2,945
+matched placements. Two S7-relative registration sites pass the mode
+predicate and part actions to `ObjectHierarchialPartsProcessing`, whose
+native indirect calls are verified. Eight identical packed copies count
+once; sixteen compiler fill bytes are excluded. No new data, regional,
+or SDK credit.
+
 ## December 10 matching round 72
 
 The OBJ_VEH contact gate matches `[+0x2924, +0x29A4)`, adding

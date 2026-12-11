@@ -187,6 +187,24 @@ def verify_timer_entry(row, registrar, payload, code_end):
           "BNR timer incoming call SHA256")
 
 
+def verify_parts_callback(row, payload, code_end, consumer):
+    start = row["file_offset"]
+    evidence = row["parts_callback"]
+    register, setup, call = (evidence[key] for key in ("register", "setup", "call"))
+    if ("relative_entry_chain" in row or "timer_registrar" in row
+            or not 0 <= start < min(code_end, 0x8000) or not 0 <= setup < call <= code_end - 8
+            or (start | setup | call) & 3
+            or (register, call - setup) not in ((6, 16), (7, 8), (7, 12))):
+        raise ValueError(f"Invalid BNR part callback route: {row['name']}")
+    check(word(payload, setup), 0x02E00021 | (register << 11), "BNR part callback S7 base")
+    check(word(payload, setup + 4), 0x24000000 | (register << 21) | (register << 16) | start,
+          "BNR part callback offset")
+    check(word(payload, call), 0x0C000000 | ((consumer & 0x0FFFFFFF) >> 2),
+          "BNR part callback consumer call")
+    check(sha256(payload[setup:call + 8]), row["incoming_sha256"],
+          "BNR part callback setup and call SHA256")
+
+
 def verify_originals(modules, image, executable):
     config = json.loads(CONFIG_PATH.read_text())
     verify_target(executable, config)
@@ -209,6 +227,15 @@ def verify_originals(modules, image, executable):
     disc = Disc(image)
     inventory = {row["path"]: row for row in disc.inventory()}
     shared = {row["name"]: row for row in match_shared.load_manifest()["functions"]}
+    if any("parts_callback" in row for module in modules for row in module.get("functions", [])):
+        consumer = shared["ObjectHierarchialPartsProcessing"]
+        parts_address = int(consumer["address"], 16)
+        body = native(parts_address, consumer["size"])
+        check(sha256(body), consumer["target_sha256"], "BNR MAIN part callback consumer SHA256")
+        # A2 is carried in S8 and A3 in S5 to the indirect calls.
+        check(tuple(word(body, site) for site in (32, 40, 220, 240, 316)),
+              (0x00C0F021, 0x00E0A821, 0x03C0F809, 0x02A0F809, 0x02A0F809),
+              "BNR MAIN part callback calls")
     sys.path.insert(0, str(ROOT / "docs/formats/tools"))
     from hog import parse
 
@@ -247,6 +274,8 @@ def verify_originals(modules, image, executable):
                 verify_body(row, payload[start:start + row["size"]])
                 if "timer_registrar" in row:
                     verify_timer_entry(row, by_name.get(row["timer_registrar"]), payload, code_end)
+                elif "parts_callback" in row:
+                    verify_parts_callback(row, payload, code_end, parts_address)
                 else:
                     verify_relative_entry(row, payload, code_end)
                 for symbol in row["call_sites"]:
