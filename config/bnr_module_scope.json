@@ -2001,6 +2001,7 @@
       "id": "OBJ_SNOW",
       "category_id": "overlay_obj_snow",
       "name": "OBJ_SNOW.BNR",
+      "class_name_address": "0x8010B930",
       "file": "BNR/OBJ_SNOW.BNR",
       "input": "local/bnr/OBJ_SNOW.BNR",
       "file_size": 3632,
@@ -2010,6 +2011,24 @@
         "end": "0xDDC",
         "sha256": "c77b793f73ab4c28a1954c0a8abfae912af58ac384029ce2565ba8afbc6563b6"
       },
+      "functions": [
+        {
+          "name": "SF3ObjSnowReleaseGroup",
+          "file_offset": 1868,
+          "size": 64,
+          "source_path": "src/recovered/obj_snow_release_group.c",
+          "target_sha256": "082720b9daca269f455b36a4f6d04058dd7b8dd1acb9a147fe73e27cd5ac055e",
+          "linker_symbols": {"ParticleGroupFree": "0x8006F28C", "sf3SnowParticleGroup": "0x80122554", "sf3SnowActive": "0x80122578"},
+          "call_sites": {"ParticleGroupFree": [32]},
+          "main_bss_direct_accesses": {
+            "sf3SnowParticleGroup": [["load_word", 0, 4], ["store_word", 40, 44]],
+            "sf3SnowActive": [["store_byte", 16, 20]]
+          },
+          "relative_entry_chain": [[248, 1868]],
+          "incoming_sha256": "83d977a6a3bafca288e695988e292b588a94d07c5b0ee951193ba82475ce72a8",
+          "source_provenance": "Independently reconstructed from verified US OBJ_SNOW.BNR. Clears the active byte and frees and clears the particle group if present. No new MAIN data credit."
+        }
+      ],
       "tail_nonzero": true,
       "placements": [
         {

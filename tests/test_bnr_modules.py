@@ -16,7 +16,7 @@ class BnrModuleScopeTests(unittest.TestCase):
         modules = progress.bnr_modules()
         self.assertEqual(len(modules), 26)
         units = progress.bnr_overlay_units()
-        self.assertEqual(len(units), 62)
+        self.assertEqual(len(units), 64)
         self.assertEqual(sum(unit["size"] for unit in units), 73008)
         recovered = [unit for unit in units if unit["recovered"]]
         self.assertEqual([(u["file"], u["offset"], u["size"]) for u in recovered],
@@ -29,6 +29,7 @@ class BnrModuleScopeTests(unittest.TestCase):
                          [("BNR/OBJ_PARA.BNR", start, size) for start, size in
                           ((0x1BC, 24), (0x2A8, 44), (0x2048, 204), (0x2114, 172), (0x2A14, 48),
                            (0x2A44, 20), (0x2A58, 32))] +
+                         [("BNR/OBJ_SNOW.BNR", 0x74C, 64)] +
                          [("BNR/OBJ_TGT.BNR", 0xCF0, 112), ("BNR/OBJ_TGT.BNR", 0xD60, 84)] +
                          [("BNR/OBJ_VEH.BNR", start, size) for start, size in
                           ((0xC84, 84), (0xEDC, 160), (0x13C8, 72), (0x1410, 108), (0x15F0, 184), (0x16A8, 80),
@@ -65,6 +66,9 @@ class BnrModuleScopeTests(unittest.TestCase):
         self.assertEqual([(u["offset"], u["offset"] + u["size"]) for u in units
                           if u["file"] == "BNR/OBJ_TGT.BNR"],
                          [(0, 0xCF0), (0xCF0, 0xD60), (0xD60, 0xDB4)])
+        self.assertEqual([(u["offset"], u["offset"] + u["size"]) for u in units
+                          if u["file"] == "BNR/OBJ_SNOW.BNR"],
+                         [(0, 0x74C), (0x74C, 0x78C), (0x78C, 0xDDC)])
         self.assertTrue(all(unit["kind"] == "code" for unit in units))
 
     def test_relative_body_rejects_nonlocal_or_unbound_transfers(self):
@@ -111,6 +115,29 @@ class BnrModuleScopeTests(unittest.TestCase):
                 row = dict(size=len(body), target_sha256=hashlib.sha256(body).hexdigest(),
                            call_sites={}, linker_symbols={"table": address},
                            main_indexed_word_loads={"table": {"sites": [0, 4, 8, 12]}})
+                if valid:
+                    verify_body(row, body)
+                else:
+                    with self.assertRaises(ValueError):
+                        verify_body(row, body)
+
+    def test_bss_direct_accesses_check_opcode_width_scope_and_distinct_sites(self):
+        group = [["load_word", 0, 4], ["store_word", 16, 20]]
+        for kind, store, active, duplicate, valid in (
+            ("store_byte", 0xA0202579, "0x80122579", False, True),
+            ("store_word", 0xA0202578, "0x80122578", False, False),
+            ("store_byte", 0xA0202579, "0x80122578", False, False),
+            ("store_byte", 0xA0201F00, "0x80121F00", False, False),
+            ("store_byte", 0xA0202579, "0x80122579", True, False),
+        ):
+            with self.subTest(kind=kind, store=store, active=active, duplicate=duplicate):
+                body = struct.pack("<8I", 0x3C048012, 0x8C842554, 0x3C018012, store,
+                                   0x3C018012, 0xAC202554, 0x03E00008, 0)
+                accesses = {"group": group + [group[0]] if duplicate else group,
+                            "active": [[kind, 8, 12]]}
+                row = dict(size=len(body), target_sha256=hashlib.sha256(body).hexdigest(),
+                           call_sites={}, linker_symbols={"group": "0x80122554", "active": active},
+                           main_bss_direct_accesses=accesses)
                 if valid:
                     verify_body(row, body)
                 else:

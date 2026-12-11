@@ -1,5 +1,14 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 67
+
+The OBJ_SNOW particle cleanup matches `[+0x74C, +0x78C)`, adding
+64 overlay bytes for **802,908 / 1,150,196 (69.81%)** across 2,937
+matched placements. The native call from `+0xF8` reaches the helper.
+The verifier checks the MAIN BSS word load, word store, and byte store
+by opcode and address, without awarding any BSS credit. No new data,
+regional, or SDK credit.
+
 ## December 10 matching round 66
 
 The OBJ_VEH proximity helper matches `[+0xEDC, +0xF7C)`, adding

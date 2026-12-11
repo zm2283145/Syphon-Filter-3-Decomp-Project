@@ -65,6 +65,24 @@ def verify_indexed_word_load(body, sites, address, sections):
     check(((upper & 0xFFFF) << 16) + low, address, "BNR MAIN indexed word load address")
 
 
+def verify_bss_direct_access(body, sites, address, bss, kind):
+    shapes = {"load_word": (0x23, 4), "store_byte": (0x28, 1), "store_word": (0x2B, 4)}
+    if kind not in shapes:
+        raise ValueError(f"Unknown BNR MAIN BSS access: {kind!r}")
+    opcode, width = shapes[kind]
+    upper_site, access_site = sites
+    upper, access = (word(body, site) for site in sites)
+    base = (upper >> 16) & 31
+    if (access_site != upper_site + 4 or address & (width - 1)
+            or not int(bss["start"], 16) <= address <= int(bss["end"], 16) - width
+            or upper >> 26 != 15 or (upper >> 21) & 31 or not base
+            or access >> 26 != opcode or ((access >> 21) & 31) != base
+            or (kind == "load_word" and ((access >> 16) & 31) != base)):
+        raise ValueError(f"Invalid BNR MAIN BSS {kind}")
+    low = (access & 0x7FFF) - (access & 0x8000)
+    check(((upper & 0xFFFF) << 16) + low, address, "BNR MAIN BSS access address")
+
+
 def verify_body(row, body):
     """Verify relative branches and explicitly bound MAIN calls and data accesses."""
     check(len(body), row["size"], "BNR body length")
@@ -74,32 +92,30 @@ def verify_body(row, body):
     addresses = row.get("main_word_addresses", {})
     loads = row.get("main_word_loads", {})
     bss_indexed = row.get("main_bss_indexed_word_loads", {})
-    references = (row["call_sites"], stores, indexed, addresses, loads, bss_indexed)
+    bss_direct = row.get("main_bss_direct_accesses", {})
+    references = (row["call_sites"], stores, indexed, addresses, loads, bss_indexed, bss_direct)
     bindings = set().union(*references)
     check(bindings, set(row["linker_symbols"]), "BNR named symbol bindings")
     if len(bindings) != sum(map(len, references)):
         raise ValueError("BNR symbol cannot bind more than one reference type")
-    if stores or indexed or addresses or loads or bss_indexed:
+    if stores or indexed or addresses or loads or bss_indexed or bss_direct:
         scope = main_data_scope()
-    if stores or bss_indexed:
+    if stores or bss_indexed or bss_direct:
         start = scope["sections"][-1]["end"]
         bss = next(section for section in scope["excluded"] if section["start"] == start)
-    if stores:
-        store_sites = set()
-        for symbol, sites in stores.items():
-            upper_site, store_site = sites
-            upper = word(body, upper_site)
-            store = word(body, store_site)
+    if stores or bss_direct:
+        accesses = {symbol: [["store_word", *sites]] for symbol, sites in stores.items()}
+        accesses.update(bss_direct)
+        used_sites = set()
+        for symbol, entries in accesses.items():
+            if not entries:
+                raise ValueError(f"Missing BNR MAIN BSS access sites: {symbol}")
             address = int(row["linker_symbols"][symbol], 16)
-            base = (upper >> 16) & 31
-            if (store_site != upper_site + 4 or store_site in store_sites
-                    or not word_in_sections(address, (bss,))
-                    or upper >> 26 != 15 or (upper >> 21) & 31 or not base or store >> 26 != 0x2B
-                    or ((store >> 21) & 31) != base):
-                raise ValueError(f"Invalid BNR MAIN BSS store: {symbol}")
-            low = (store & 0x7FFF) - (store & 0x8000)
-            check(((upper & 0xFFFF) << 16) + low, address, "BNR MAIN BSS store address")
-            store_sites.add(store_site)
+            for kind, upper_site, access_site in entries:
+                if access_site in used_sites:
+                    raise ValueError(f"Duplicate BNR MAIN BSS access site: {access_site:#x}")
+                verify_bss_direct_access(body, (upper_site, access_site), address, bss, kind)
+                used_sites.add(access_site)
     for symbol, evidence in indexed.items():
         verify_indexed_word_load(body, evidence["sites"], int(row["linker_symbols"][symbol], 16),
                                  scope["sections"])
