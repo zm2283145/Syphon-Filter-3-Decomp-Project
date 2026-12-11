@@ -2,7 +2,15 @@
   "schema_version": 1,
   "target": "SF3 NTSC-U retail",
   "image_sha256": "2c36429649e50036fd5c9187bdc3ff23e04039499e7cdf1aba5cfd5a3badcb38",
-  "scope": "SF3 NTSC-U retail DLF.RFF object-behaviour modules (OBJ_*.BNR), each unique module counted once as overlay code. Code interval = offset 0 to the final JR RA plus delay slot; trailing bytes (zero padding, and in some modules small constant tables) are not counted and get no data credit. Position-independent MIPS loaded into a heap buffer by INIT; placements list every FOG record-2 (DLF.RFF) copy.",
+  "scope": "SF3 NTSC-U retail DLF.RFF object-behaviour modules (OBJ_*.BNR), each unique module counted once as overlay code. Code interval = offset 0 to the final JR RA plus delay slot; trailing bytes are outside code scope. MAIN dispatch resolves position-independent MIPS in the DLF buffer without a fixed module load address. Placements list every FOG record-2 (DLF.RFF) copy.",
+  "runtime_evidence": {
+    "filename_format": "0x80121B7C",
+    "main_dispatch": {
+      "address": "0x8002AA18",
+      "size": 192,
+      "sha256": "42326ca0d1388309089d7b76c86d0ef1f85967befffe56cb1c9dc4f088213427"
+    }
+  },
   "modules": [
     {
       "id": "OBJ_BEAM",
@@ -1474,6 +1482,7 @@
       "id": "OBJ_PARA",
       "category_id": "overlay_obj_para",
       "name": "OBJ_PARA.BNR",
+      "class_name_address": "0x8010B8A4",
       "file": "BNR/OBJ_PARA.BNR",
       "input": "local/bnr/OBJ_PARA.BNR",
       "file_size": 10968,
@@ -1483,6 +1492,31 @@
         "end": "0x2A78",
         "sha256": "028c591a43f0e651d710bc22e79aa0cd843f86042bd3ca5b4998ca63852a47c8"
       },
+      "functions": [
+        {
+          "name": "SF3ObjParaDetach",
+          "file_offset": 8264,
+          "size": 204,
+          "source_path": "src/recovered/obj_para_detach.c",
+          "target_sha256": "4dd7ae95533615f25b941c227dabef52e1905bd446f625fbcecc56f9f184c134",
+          "unowned_alignment_pad": {"bytes": 4},
+          "linker_symbols": {
+            "SysPostMessage": "0x8002B608",
+            "MovementGobjDetachFromParent": "0x800697A4",
+            "CASRequestAction": "0x80043DC4",
+            "SysPlaySong": "0x8008FA58"
+          },
+          "call_sites": {
+            "SysPostMessage": [64, 136],
+            "MovementGobjDetachFromParent": [72],
+            "CASRequestAction": [148],
+            "SysPlaySong": [176]
+          },
+          "relative_entry_chain": [[76, 416], [416, 8640], [8660, 8812], [8844, 8264]],
+          "incoming_sha256": "efc3ec3d348805eff44dc13e9e06444292337320684b4461a5cb3b92674e7f6a",
+          "source_provenance": "Independently reconstructed from verified US OBJ_PARA.BNR after screening the published SF2 counterpart 3af4c3f5. SF3 uses sound ID 68 under the native stack guard. Match addresses are module-relative; synthetic linker VMAs are not retail runtime addresses."
+        }
+      ],
       "tail_nonzero": true,
       "placements": [
         {

@@ -1,3 +1,5 @@
+import hashlib
+import struct
 import sys
 import unittest
 from pathlib import Path
@@ -6,17 +8,38 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 import overlay_progress as progress  # noqa: E402
+from match_bnr_modules import verify_body  # noqa: E402
 
 
 class BnrModuleScopeTests(unittest.TestCase):
-    def test_scope_is_code_only_and_uncredited(self):
+    def test_scope_is_code_only_and_exactly_partitioned(self):
         modules = progress.bnr_modules()
         self.assertEqual(len(modules), 26)
         units = progress.bnr_overlay_units()
-        self.assertEqual(len(units), 26)
+        self.assertEqual(len(units), 28)
         self.assertEqual(sum(unit["size"] for unit in units), 73008)
-        self.assertFalse(any(unit["recovered"] for unit in units))
+        recovered = [unit for unit in units if unit["recovered"]]
+        self.assertEqual([(u["file"], u["offset"], u["size"]) for u in recovered],
+                         [("BNR/OBJ_PARA.BNR", 0x2048, 204)])
+        self.assertEqual([(u["offset"], u["offset"] + u["size"]) for u in units
+                          if u["file"] == "BNR/OBJ_PARA.BNR"],
+                         [(0, 0x2048), (0x2048, 0x2114), (0x2114, 0x2A78)])
         self.assertTrue(all(unit["kind"] == "code" for unit in units))
+
+    def test_relative_body_rejects_nonlocal_or_unbound_transfers(self):
+        target = 0x8002B608
+        jal = 0x0C000000 | ((target & 0x0FFFFFFF) >> 2)
+        for instruction, sites, rejected in ((jal, [0], False), (jal, [4], True),
+                                             (0x08000800, [0], True), (0x10000003, [4], True)):
+            body = struct.pack("<IIII", instruction, 0, 0x03E00008, 0)
+            row = dict(size=len(body), target_sha256=hashlib.sha256(body).hexdigest(),
+                       call_sites={"call": sites}, linker_symbols={"call": hex(target)})
+            with self.subTest(instruction=instruction, sites=sites):
+                if rejected:
+                    with self.assertRaises(ValueError):
+                        verify_body(row, body)
+                else:
+                    verify_body(row, body)
 
     def test_units_are_reported_in_their_categories(self):
         ids = [row["id"] for row in progress.category_definitions()]

@@ -1,5 +1,15 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 47
+
+`SF3ObjParaDetach` matches OBJ_PARA `[+0x2048, +0x2114)`, adding 204
+overlay bytes for **800,352 / 1,150,196 (69.58%)** across 2,911 matched
+placements. The packed module comes from AFRICA1's DLF.RFF and its
+relative call at `+0x228C` binds the helper. The SF3 sound ID is 68.
+Both synthetic linker bases reproduce the same bytes; neither is a
+retail load address. The surrounding code and four compiler fill bytes
+remain uncredited. No new data, regional, or SDK credit.
+
 ## December 10 matching round 46
 
 `iTextConvertCharToSprite` matches `[0x800AB6CC, 0x800AB858)`, adding

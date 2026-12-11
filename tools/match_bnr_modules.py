@@ -1,0 +1,178 @@
+"""Rebuild position-independent BNR C and optionally verify the packed US originals."""
+
+import argparse
+import json
+import os
+import struct
+import sys
+from pathlib import Path
+
+import match_shared
+from bootstrap_matching import ROOT, bootstrap, linux_run
+from bytematch import CONFIG_PATH, sha256, verify_target
+from elf32 import function_bytes
+from overlay_progress import BNR_SCOPE, LEVEL_SCOPE, bnr_modules, bnr_overlay_units
+from verify_level_overlays import Disc, check, file_sha256, records_from_fog
+
+
+BUILD = ROOT / "local/build/bnr_modules"
+LINK_BASES = (0x80150000, 0x80170000)
+
+
+def word(data, offset):
+    if type(offset) is not int or offset < 0 or offset & 3 or offset + 4 > len(data):
+        raise ValueError(f"Invalid BNR instruction offset: {offset!r}")
+    return struct.unpack_from("<I", data, offset)[0]
+
+
+def branch_target(instruction, offset):
+    displacement = (instruction & 0x7FFF) - (instruction & 0x8000)
+    return offset + 4 + 4 * displacement
+
+
+def verify_body(row, body):
+    """Only intra-body relative branches and evidenced absolute engine calls are allowed."""
+    check(len(body), row["size"], "BNR body length")
+    check(sha256(body), row["target_sha256"], "BNR body SHA256")
+    check(set(row["call_sites"]), set(row["linker_symbols"]), "BNR named call bindings")
+    calls = {}
+    for symbol, sites in row["call_sites"].items():
+        address = int(row["linker_symbols"][symbol], 16)
+        if not sites or not 0x80010000 <= address < 0x8010B510 or address & 3:
+            raise ValueError(f"Invalid BNR engine reference: {symbol}")
+        for site in sites:
+            if site in calls:
+                raise ValueError(f"Duplicate BNR call site: {site:#x}")
+            calls[site] = address
+    for offset in range(0, len(body), 4):
+        instruction = word(body, offset)
+        opcode = instruction >> 26
+        if offset in calls:
+            check(instruction, 0x0C000000 | ((calls.pop(offset) & 0x0FFFFFFF) >> 2),
+                  "BNR direct engine call")
+        elif opcode in (2, 3) or (opcode == 0 and instruction & 63 in (8, 9)
+                                  and instruction != 0x03E00008):
+            raise ValueError(f"Unsupported BNR code transfer at {offset:#x}")
+        elif opcode in (1, 4, 5, 6, 7) and not 0 <= branch_target(instruction, offset) < len(body):
+            raise ValueError(f"BNR branch crosses function boundary at {offset:#x}")
+    check(calls, {}, "unverified BNR call sites")
+
+
+def verify_originals(modules, image, executable):
+    config = json.loads(CONFIG_PATH.read_text())
+    verify_target(executable, config)
+    exe = executable.read_bytes()
+    load = struct.unpack_from("<I", exe, 0x18)[0]
+
+    def native(address, size):
+        offset = 2048 + address - load
+        return exe[offset:offset + size]
+
+    bnr = json.loads(BNR_SCOPE.read_text())
+    evidence = bnr["runtime_evidence"]
+    loader = evidence["main_dispatch"]
+    check(sha256(native(int(loader["address"], 16), loader["size"])), loader["sha256"],
+          "BNR MAIN dispatcher")
+    check(native(int(evidence["filename_format"], 16), 7), b"%s.BNR\0", "BNR filename format")
+    check(file_sha256(image), bnr["image_sha256"], "BNR retail image SHA256")
+    fog_scope = json.loads(LEVEL_SCOPE.read_text())
+    check(bnr["image_sha256"], fog_scope["image_sha256"], "BNR FOG image fingerprint")
+    disc = Disc(image)
+    inventory = {row["path"]: row for row in disc.inventory()}
+    shared = {row["name"]: row for row in match_shared.load_manifest()["functions"]}
+    sys.path.insert(0, str(ROOT / "docs/formats/tools"))
+    from hog import parse
+
+    for module in modules:
+        rows = module.get("functions", [])
+        if not rows:
+            continue
+        check(native(int(module["class_name_address"], 16), len(module["id"]) + 1),
+              module["id"].encode("ascii") + b"\0", "BNR module class name")
+        if not module["placements"]:
+            raise ValueError(f"No native BNR container placement: {module['name']}")
+        for placement in module["placements"]:
+            file = inventory[placement["fog_path"]]
+            check(file["lba"], placement["fog_lba"], "BNR FOG LBA")
+            fog = disc.read(file["lba"], file["size"])
+            _, entries = records_from_fog(fog, fog_scope)
+            name, start, count = entries[2]
+            check((name, start), ("DLF.RFF", placement["dlf_record_sector"]), "BNR DLF entry")
+            dlf = fog[start * 2048:(start + count) * 2048]
+            start, size = struct.unpack_from("<II", dlf, 0x6C)
+            check(start, placement["dlf_chunk_offset"], "DLF BNR HOG offset")
+            if start + size > len(dlf):
+                raise ValueError("BNR HOG exceeds DLF extent")
+            _, blocks = parse(dlf[start:start + size])
+            matches = [block for block in blocks if block[0] == module["name"]]
+            check(len(matches), 1, "BNR named HOG block count")
+            _, offset, size = matches[0]
+            check((start + offset, size),
+                  (placement["offset_in_dlf"], module["file_size"]), "BNR HOG block extent")
+            payload = dlf[start + offset:start + offset + size]
+            check(sha256(payload), module["file_sha256"], "BNR packed module SHA256")
+            code_end = int(module["code"]["end"], 16)
+            for row in rows:
+                start = row["file_offset"]
+                verify_body(row, payload[start:start + row["size"]])
+                chain = row["relative_entry_chain"]
+                if not chain or chain[-1][1] != start:
+                    raise ValueError(f"Missing BNR relative incoming call: {row['name']}")
+                for site, dest in chain:
+                    instruction = word(payload[:code_end], site)
+                    if not (instruction >> 26 in (1, 4, 5, 6, 7) and 0 <= dest < code_end):
+                        raise ValueError("Invalid BNR relative route")
+                    check(branch_target(instruction, site), dest, "BNR route branch")
+                incoming = chain[-1][0]
+                check(sha256(payload[incoming:incoming + 8]), row["incoming_sha256"],
+                      "BNR relative incoming call SHA256")
+                for symbol, address in row["linker_symbols"].items():
+                    reference = shared[symbol]
+                    check(int(reference["address"], 16), int(address, 16), "BNR MAIN reference entry")
+                    check(sha256(native(int(address, 16), reference["size"])),
+                          reference["target_sha256"], "BNR MAIN reference SHA256")
+    print("Verified packed BNR module placements, MAIN dispatch, and native function references.")
+
+
+def build_worker(modules):
+    bnr_overlay_units()
+    manifest = match_shared.load_manifest()
+    for module in modules:
+        rows = module.get("functions", [])
+        if not rows:
+            continue
+        primary = BUILD / module["id"]
+        for index, base in reversed(list(enumerate(LINK_BASES))):
+            match_shared.BUILD = primary if index == 0 else primary / "relocated"
+            functions = [dict(row, address=f"0x{base + row['file_offset']:08X}", compiler="gcc-2.7.2-psx")
+                         for row in rows]
+            match_shared.compile_worker(dict(manifest, functions=functions))
+            for row in rows:
+                stem = Path(row["source_path"]).stem
+                body = function_bytes(match_shared.BUILD / stem / "module.elf", row["name"])
+                verify_body(row, body)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--image", type=Path)
+    parser.add_argument("--target-exe", type=Path)
+    parser.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
+    args = parser.parse_args()
+    if bool(args.image) != bool(args.target_exe):
+        parser.error("--image and --target-exe must be supplied together")
+    modules = bnr_modules()
+    if args.image:
+        verify_originals(modules, args.image, args.target_exe)
+    if args.worker:
+        build_worker(modules)
+    else:
+        bootstrap()
+        if os.name == "nt":
+            linux_run(["python3", "tools/match_bnr_modules.py", "--worker"])
+        else:
+            build_worker(modules)
+
+
+if __name__ == "__main__":
+    main()

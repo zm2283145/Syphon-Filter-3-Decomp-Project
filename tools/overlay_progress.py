@@ -50,17 +50,47 @@ def bnr_modules():
 
 
 def bnr_overlay_units():
-    """One target-only code unit per unique BNR module (nothing is credited yet)."""
+    """Partition BNR code at recovered function boundaries using only file offsets."""
     units = []
     for module in bnr_modules():
         start, end = int(module["code"]["start"], 16), int(module["code"]["end"], 16)
-        units.append({
-            "name": f"overlay/{module['id']}/unrecovered_{start:05X}_{end:05X}",
-            "file": module["file"], "offset": start, "size": end - start,
-            "target_sha256": module["code"]["sha256"],
-            "kind": "code", "category": "overlay_code", "recovered": False,
-            "symbols": [(f"Unknown_{module['id']}_{start:05X}", 0, end - start)],
-        })
+        common = dict(file=module["file"], kind="code", category="overlay_code")
+        functions = module.get("functions", [])
+        cursor = start
+
+        def gap(stop):
+            if cursor < stop:
+                unit = dict(common, name=f"overlay/{module['id']}/unrecovered_{cursor:05X}_{stop:05X}",
+                            offset=cursor, size=stop - cursor, recovered=False,
+                            symbols=[(f"Unknown_{module['id']}_{cursor:05X}", 0, stop - cursor)])
+                if cursor == start and stop == end:
+                    unit["target_sha256"] = module["code"]["sha256"]
+                units.append(unit)
+
+        names = set()
+        for row in functions:
+            offset, size, name = row["file_offset"], row["size"], row["name"]
+            if (type(offset) is not int or type(size) is not int or offset < cursor
+                    or size <= 0 or (offset | size) & 3 or offset + size > end
+                    or not name.isidentifier() or name in names):
+                raise ValueError(f"Invalid BNR function extent or name: {module['name']}:{name}")
+            source = ROOT / row["source_path"]
+            if (not row["source_path"].startswith("src/recovered/") or ".." in source.parts
+                    or source.suffix != ".c" or not source.is_file()
+                    or not source.resolve().is_relative_to((ROOT / "src/recovered").resolve())):
+                raise ValueError(f"Invalid BNR C source: {name}")
+            for key in ("target_sha256", "incoming_sha256"):
+                digest = row[key]
+                if len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
+                    raise ValueError(f"Invalid BNR {key}: {name}")
+            gap(offset)
+            units.append(dict(common, name=f"overlay/{module['id']}/{name}",
+                              offset=offset, size=size, recovered=True,
+                              manifest="bnr_module_scope", function=name, source_path=row["source_path"],
+                              target_sha256=row["target_sha256"], symbols=[(name, 0, size)]))
+            cursor = offset + size
+            names.add(name)
+        gap(end)
     return units
 
 

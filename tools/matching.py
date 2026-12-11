@@ -67,6 +67,8 @@ OVERLAY_DATA_BUILD = ROOT / "local/build/overlay_data"
 def overlay_build_root(item):
     if item["manifest"] == "level_overlay_functions":
         return ROOT / "local/build/level_overlays" / Path(item["file"]).stem
+    if item["manifest"] == "bnr_module_scope":
+        return ROOT / "local/build/bnr_modules" / Path(item["file"]).stem
     if (item["manifest"] == "overlay_retail_round2"
             and item["file"] == "BIN/MENU2.OVL"
             and item["function"] == "iMenuSetupTextPointers"):
