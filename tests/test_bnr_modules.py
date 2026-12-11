@@ -26,7 +26,7 @@ class BnrModuleScopeTests(unittest.TestCase):
                          [("BNR/OBJ_PARA.BNR", start, size) for start, size in
                           ((0x1BC, 24), (0x2A8, 44), (0x2048, 204), (0x2114, 172), (0x2A14, 48),
                            (0x2A44, 20), (0x2A58, 32))] +
-                         [("BNR/OBJ_TGT.BNR", 0xCF0, 112)] +
+                         [("BNR/OBJ_TGT.BNR", 0xCF0, 112), ("BNR/OBJ_TGT.BNR", 0xD60, 84)] +
                          [("BNR/OBJ_VEH.BNR", start, size) for start, size in
                           ((0xC84, 84), (0x13C8, 72), (0x1410, 108), (0x16A8, 80), (0x221C, 68))])
         self.assertEqual([(u["offset"], u["offset"] + u["size"]) for u in units
@@ -97,6 +97,25 @@ class BnrModuleScopeTests(unittest.TestCase):
                 row = dict(size=len(body), target_sha256=hashlib.sha256(body).hexdigest(),
                            call_sites={}, linker_symbols={"table": address},
                            main_indexed_word_loads={"table": {"sites": [0, 4, 8, 12]}})
+                if valid:
+                    verify_body(row, body)
+                else:
+                    with self.assertRaises(ValueError):
+                        verify_body(row, body)
+
+    def test_initialized_word_address_requires_matching_register_and_signed_immediate(self):
+        for upper, lower, address, valid in (
+            (0x3C048011, 0x24846CD0, "0x80116CD0", True),
+            (0x3C048011, 0x2484EE00, "0x8010EE00", True),
+            (0x3C048011, 0x24856CD0, "0x80116CD0", False),
+            (0x3C048011, 0x3484EE00, "0x8010EE00", False),
+            (0x3C048012, 0x248423CC, "0x801223CC", False),
+        ):
+            with self.subTest(address=address, lower=lower):
+                body = struct.pack("<4I", upper, lower, 0x03E00008, 0)
+                row = dict(size=len(body), target_sha256=hashlib.sha256(body).hexdigest(),
+                           call_sites={}, linker_symbols={"data": address},
+                           main_word_addresses={"data": {"sites": [0, 4]}})
                 if valid:
                     verify_body(row, body)
                 else:

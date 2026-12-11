@@ -1,5 +1,15 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 60
+
+`SF3ObjTgtHideFire` matches OBJ_TGT `[+0xD60, +0xDB4)`, adding 84
+overlay bytes for **801,860 / 1,150,196 (69.72%)** across 2,929 matched
+placements. The native caller is at `+0x294`. The helper clears the fire
+flag, hides the particle effect, and stops its looping sound; the matcher
+verifies the initialized MAIN sound-block address `0x80116CD0` and its
+first native word. Fourteen identical packed copies count once. Twelve
+compiler fill bytes are excluded; no new data, regional, or SDK credit.
+
 ## December 10 matching round 59
 
 `SF3ObjVehHideCallback` matches OBJ_VEH `[+0x13C8, +0x1410)`, adding
