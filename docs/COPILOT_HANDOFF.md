@@ -1,5 +1,14 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 11 matching round 126
+
+`iPlayerRegisterPushForce` adds **1,600 unique US MAIN bytes**, reaching
+**862,136 / 1,150,196 (74.96%)** across 3,045 matched placements.
+The pinned MIT SF2 source matches after binding the SF3 data and calls.
+The packed MAIN proves the entry from `PlayerJumpCASAnimCB` and the
+existing MAIN and SDK call targets. No overlay, SDK, data, or regional
+credit is added.
+
 ## December 11 matching round 125
 
 Three routines add **3,552 unique US overlay bytes**, reaching

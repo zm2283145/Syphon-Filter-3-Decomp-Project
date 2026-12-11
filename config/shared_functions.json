@@ -40466,6 +40466,30 @@
       "unowned_alignment_pad": {"bytes": 8}
     },
     {
+      "name": "iPlayerRegisterPushForce",
+      "address": "0x8003CBE4",
+      "size": 1600,
+      "source_path": "src/recovered/i_player_register_push_force.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": ["--dont-force-G0"],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "D_8010CB50": "0x8010CB50",
+        "D_80121DEC": "0x80121DEC",
+        "EdgeGobjGetUpdatedJumpUpGrabEdge": "0x800C110C",
+        "CollisionGobj2ConstrainingEdge": "0x80092460",
+        "SysPlaySong": "0x8008FA58",
+        "EGSMathFIXMul": "0x80010654",
+        "EGSMathFIXDiv": "0x80010698",
+        "SquareRoot12": "0x800F9204"
+      },
+      "target_sha256": "081ad743b7f2fc61775527490105f032ec3c518c7d63d00b2813f78fe8a738b8",
+      "sf2_prototype_address": "0x8003BDA0",
+      "sf2_source_commit": "5b03e6aa82464ba6670b36cd001265565063f34f",
+      "source_project": "sf2",
+      "source_provenance": "Adapted from the MIT-licensed SF2 source blob 70b6462dba656310deaa5bd5d3e19641a501e06c. The SF3 PlayerJumpCASAnimCB call at 0x8003D2EC binds the entry, and the next owned function starts at 0x8003D224. The SF3 data and call bindings reproduce all 1600 retail bytes."
+    },
+    {
       "name": "PlayerJumpUpPrepareCASAnimCB",
       "address": "0x8003D224",
       "size": 124,
