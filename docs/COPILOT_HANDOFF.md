@@ -1,5 +1,16 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 11 matching round 114
+
+Two complete routines add **1,792 unique US retail code bytes**, reaching
+**839,456 / 1,150,196 (72.98%)** across 3,020 matched placements.
+`TargetAimCAS` adds 1,144 MAIN bytes, with its native callback slot
+and outgoing bindings verified. `iFaceListInitBoundingBoxPool` adds
+648 packed INIT bytes, with the `FaceListGobjInit` call and adjacent
+fake-face helper checked. Both MIT SF2 adaptations compile without
+instruction-emitting inline assembly. No SDK, data, or regional
+credit changes; compiler alignment fill remains uncredited.
+
 ## December 11 matching round 113
 
 `iInterfaceUpdateRadar` adds **1,116 unique US MAIN bytes**, reaching

@@ -128,6 +128,27 @@
       "source_provenance": "MIT-licensed SF2 matched C, sf2_interface_update_radar.c at 98c4533439d2f91bf072a39b3463d5db66c0108a (blob b29bb2698cd324f45269b4a20db33a1579fde3ad). The SF3 body adds radar highlight blink, radius, and audio behavior and uses its native camera and threat fields. Both MAIN call sites (0x8005DCC0, 0x80062004) and all 15 direct game/SDK bindings verified against SF3 USA MAIN."
     },
     {
+      "name": "TargetAimCAS",
+      "source_path": "src/recovered/target_aim_cas.c",
+      "address": "0x8004E78C",
+      "size": 1144,
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "gameObjectsInfo": "0x80121BFC",
+        "playerWeaponActionReady": "0x80132B7C",
+        "gMultiPlayerFlag": "0x80122374",
+        "gPlayerInfo": "0x8012D79C",
+        "gPlayer2Info": "0x8012DD30",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "EGSMathFIXMul": "0x80010654",
+        "AnimateGobjRequestAim": "0x800A30D4"
+      },
+      "unowned_alignment_pad": {"bytes": 8},
+      "target_sha256": "d6658147d43bbf934352f9635b0a890d946713465dcb6815afbb9494cc140139",
+      "source_provenance": "MIT-licensed SF2 matched source at d205bb42de9680328a4c6a62111a109df7344267 (blob 97d39c8da8f6a45f9b7a45dd7df16232638ff8e8). SF3 uses different weapon IDs, actor fields, and stack layout. Instruction-emitting inline assembly was replaced with C; only empty compiler constraints remain. Native callback slot 0x80115F24 and all outgoing calls independently verified."
+    },
+    {
       "name": "PushScriptState",
       "source_path": "src/recovered/script_push_state.c",
       "source_project": "sf3_reconstruction",

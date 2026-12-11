@@ -41,6 +41,22 @@
       }
     },
     {
+      "name": "iFaceListInitBoundingBoxPool",
+      "scope": "init_overlay",
+      "address": "0x8016C4D4",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 648,
+      "target_sha256": "c32fca0c9bba61f091263a41d84a4770fcbbcc4142e78bedcfc58f0c492e9f43",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0xDB5C",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_face_list_bounding_box_pool.c",
+      "linker_symbols": {},
+      "source_provenance": "MIT-licensed SF2 matched C at a36c3ef4da71353254863e631311769f9cd56fc7 (blob 3f5bc5e02da7f37dad267da6edbec16243705fe5). SF3 uses level storage offset 0x120. Native FaceListGobjInit calls this leaf immediately before iFaceListInitFakeFacePool.",
+      "compiler": "gcc-2.7.2-psx",
+      "unowned_alignment_pad": {"bytes": 8}
+    },
+    {
       "name": "EGSAnimHMDCreate",
       "scope": "init_overlay",
       "address": "0x8016CDEC",
