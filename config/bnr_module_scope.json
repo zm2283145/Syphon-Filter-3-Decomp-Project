@@ -1254,6 +1254,7 @@
       "id": "OBJ_LIT",
       "category_id": "overlay_obj_lit",
       "name": "OBJ_LIT.BNR",
+      "class_name_address": "0x8010BAD8",
       "file": "BNR/OBJ_LIT.BNR",
       "input": "local/bnr/OBJ_LIT.BNR",
       "file_size": 2848,
@@ -1263,6 +1264,33 @@
         "end": "0xAFC",
         "sha256": "c1504163c2e448ff2ca009eaeef02d504147c3c4192e53663e0971c728490519"
       },
+      "functions": [
+        {
+          "name": "SF3ObjLitAllowsPrimaryMode",
+          "file_offset": 2000,
+          "size": 40,
+          "source_path": "src/recovered/obj_lit_mode.c",
+          "target_sha256": "ec0b7c52d54886d57aa00f1e5e35603a0932f7b5d19d68db5a008890b38189a3",
+          "linker_symbols": {},
+          "call_sites": {},
+          "relative_entry_chain": [[340, 2000]],
+          "incoming_sha256": "938ca1c1c509c536b86cc0129ae4379397e04d0cd79ff20a2b323d819929011a",
+          "source_provenance": "Independently reconstructed from verified US OBJ_LIT.BNR. Rejects modes 99, 57, and 62. Also called at +0x320, +0x584, and +0x5EC."
+        },
+        {
+          "name": "SF3ObjLitAllowsSecondaryMode",
+          "file_offset": 2040,
+          "size": 32,
+          "source_path": "src/recovered/obj_lit_mode.c",
+          "target_sha256": "481441f3185f9aaebbd175a5b13fc2d824854ebacbcb70964911e97de4237857",
+          "linker_symbols": {},
+          "call_sites": {},
+          "relative_entry_chain": [[360, 2040]],
+          "incoming_sha256": "f87d7df1739d93177384f6bb47063dfb2d13587e65e4a6c156653d2805384851",
+          "unowned_alignment_pad": {"bytes": 8},
+          "source_provenance": "Independently reconstructed from verified US OBJ_LIT.BNR. Rejects modes 53, 59, and 60. Also called at +0x334 and +0x420."
+        }
+      ],
       "tail_nonzero": false,
       "placements": [
         {

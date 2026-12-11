@@ -1,5 +1,14 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 62
+
+Two adjacent OBJ_LIT mode filters match `[+0x7D0, +0x818)`, adding
+72 overlay bytes for **802,116 / 1,150,196 (69.74%)** across 2,932
+matched placements. The primary predicate excludes 99, 57, and 62;
+the secondary excludes 53, 59, and 60. Seven native calls bind the
+two leaves. Thirty-three identical packed copies count once; eight
+compiler fill bytes are excluded. No new data, regional, or SDK credit.
+
 ## December 10 matching round 61
 
 `SF3ObjVehStopLoop` matches OBJ_VEH `[+0x15F0, +0x16A8)`, adding
