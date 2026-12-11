@@ -1,5 +1,17 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 35
+
+The US report adds one 56-byte JUNGLE3 function, reaching
+**797,532 / 1,150,196 code bytes (69.34%)** across 2,899 matched placements.
+Pinned INIT slot 2 points at the full installer at `+0xD9C..+0xDD4` in
+JUNGLE3. `LevelSpecificInit` calls it through the indexed table. The installer
+sets the object-event callback in the existing MAIN BSS slot and registers a
+separate destroyed callback; the PSX profile matches all 56 bytes. No credit
+is added for the destroyed callback, the BSS slot, or compiler padding.
+The next JUNGLE3 candidate is the referenced 280-byte destroyed callback at
+`+0xB04..+0xC1C`. SF1 and SF2 did not advance from the round 34 review.
+
 ## December 10 matching round 34
 
 The US report adds 236 game-code bytes: **797,476 / 1,150,196 (69.33%)**

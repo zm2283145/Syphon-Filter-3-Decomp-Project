@@ -80,6 +80,10 @@ def level_functions():
     base = int(manifest["runtime_load_address"], 16)
     if base != 0x80150950:
         raise ValueError("Invalid level runtime base")
+    main_data = data_progress.main_data_scope()
+    bss_start = main_data["sections"][-1]["end"]
+    bss = next(row for row in main_data["excluded"] if row["start"] == bss_start)
+    init_code_start = int(init["code_start"], 16)
     identities = set()
     intervals = {name: [] for name in modules}
     for row in manifest["functions"]:
@@ -113,6 +117,14 @@ def level_functions():
             raise ValueError("Whole level C fingerprint differs from its scope")
         writes = row.get("minimum_write_bytes", {})
         reads = row.get("minimum_read_bytes", {})
+        bss_writes = row.get("main_bss_writes", [])
+        if (not isinstance(bss_writes, list) or not all(isinstance(name, str) for name in bss_writes)
+                or not set(bss_writes) <= writes.keys()):
+            raise ValueError("MAIN BSS bindings must be declared native writes")
+        if "init_entry_word_offset" in row:
+            site = row["init_entry_word_offset"]
+            if type(site) is not int or site < 0 or site & 3 or site + 4 > init_code_start:
+                raise ValueError("Invalid level entry pointer location in INIT data")
         references = row.get("function_references", {})
         if (writes.keys() & reads.keys() or (writes.keys() | reads.keys()) & references.keys()
                 or row["linker_symbols"].keys() != writes.keys() | reads.keys() | references.keys()
@@ -159,9 +171,13 @@ def level_functions():
             in_main_noncode = (name in reads
                                and int(config["code_end_exclusive"], 16) <= absolute
                                and absolute + width <= base)
+            if name in bss_writes:
+                valid_region = int(bss["start"], 16) <= absolute and absolute + width <= int(bss["end"], 16)
+            else:
+                valid_region = in_module_data or in_main_noncode
             if (len(sites) != 2 or any(type(i) is not int or i < 0
                                               or i & 3 or i + 4 > row["size"] for i in sites)
-                    or absolute % width or not (in_module_data or in_main_noncode)):
+                    or absolute % width or not valid_region):
                 raise ValueError("Invalid level data binding or minimum write view")
     for ranges in intervals.values():
         ranges.sort()

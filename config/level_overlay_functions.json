@@ -230,6 +230,58 @@
       "source_provenance": "Authored from the pinned retail JUNGLE3 sector. Entry at +0xCB0 follows a complete return and is materialized by the separate installer at +0xDA0/+0xDA4. The callback ends at +0xD9C before that installer's prologue. Existing PSX compiler emits all 236 native bytes with a four-byte unowned zero pad. The neutral name, minimum field views and address-only hook references claim no original types, new data, referenced-hook or installer credit."
     },
     {
+      "name": "SF3FOG_Jungle3Install",
+      "module": "JUNGLE3.OVL",
+      "source_path": "src/recovered/fog_jungle3_install.c",
+      "source_project": "sf3_reconstruction_from_actual_retail_level_overlay",
+      "file_offset": 3484,
+      "size": 56,
+      "sector_sha256": "15cc64d9eaee507ce9d7baf00f900c1c72d985bd2934ce2fdc55c6e6164692d2",
+      "target_sha256": "5b32e856c0f293962abd48d8fb7c29a604ace2cd77c4df5f3c472edc2f109d76",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "init_entry_word_offset": 80,
+      "linker_symbols": {
+        "sf3_fog_object_event_hook": "0x801222A8",
+        "SF3FOG_Jungle3ObjectEvent": "0x80151600",
+        "sf3_fog_jungle3_destroyed_hook": "0x80151454",
+        "DamageSetDestroyedCallback": "0x8008B8E4"
+      },
+      "symbol_sites": {
+        "sf3_fog_object_event_hook": [24, 28],
+        "SF3FOG_Jungle3ObjectEvent": [4, 8],
+        "sf3_fog_jungle3_destroyed_hook": [12, 16],
+        "DamageSetDestroyedCallback": [32]
+      },
+      "minimum_write_bytes": {"sf3_fog_object_event_hook": 4},
+      "main_bss_writes": ["sf3_fog_object_event_hook"],
+      "function_references": {
+        "SF3FOG_Jungle3ObjectEvent": {
+          "binding": "address",
+          "module": "JUNGLE3.OVL",
+          "file_offset": 3248,
+          "address": "0x80151600",
+          "size": 236,
+          "sha256": "1075a3970c703ecef5adf194320391b2fa0e63da5b62d0bc5af6d0fb58445e74"
+        },
+        "sf3_fog_jungle3_destroyed_hook": {
+          "binding": "address",
+          "module": "JUNGLE3.OVL",
+          "file_offset": 2820,
+          "address": "0x80151454",
+          "size": 280,
+          "sha256": "5418eaa56d5d836f94c2b98cf47f496560ab676f920a8cab96d8c1ae3f1ac57a"
+        },
+        "DamageSetDestroyedCallback": {
+          "address": "0x8008B8E4",
+          "size": 16,
+          "sha256": "beffd4bad506695850cb0596695b25a3a20402d20277073791a51bd5d101931e"
+        }
+      },
+      "unowned_alignment_pad": {"bytes": 8},
+      "source_provenance": "Authored from the complete JUNGLE3 retail installer at +0xD9C..+0xDD4. INIT LevelSpecificInit dispatches it through slot 2 of the table at INIT +0x48 (entry word at +0x50); mode is unused and the caller ignores the result. The installer stores the earlier event entry in the existing MAIN BSS callback slot and passes a separate same-module address to the canonical DamageSetDestroyedCallback call. PSX emits the entire 56-byte body; eight zero pad bytes, the other callback body, and all data are excluded from new credit."
+    },
+    {
       "name": "SF3FOG_Arena1ResetState",
       "module": "ARENA1.OVL",
       "source_path": "src/recovered/fog_arena1_reset_state.c",

@@ -63,6 +63,13 @@ def verify_function_references(row, module_payload, native):
             raise ValueError("Whole native level callee reference changed")
 
 
+def verify_init_entry(row, init, base):
+    offset = row.get("init_entry_word_offset")
+    if offset is not None and (offset + 4 > len(init)
+                               or struct.unpack_from("<I", init, offset)[0] != base + row["file_offset"]):
+        raise ValueError("INIT level entry pointer changed")
+
+
 def verify_originals(manifest, image, target):
     verify_level_inputs(image, ROOT / "local/level_overlays")
     evidence = manifest["runtime_evidence"]
@@ -116,6 +123,7 @@ def verify_originals(manifest, image, target):
             raise ValueError("Level name no longer selects the verified FOG module")
     for row in manifest["functions"]:
         data = (ROOT / "local/level_overlays" / row["module"]).read_bytes()
+        verify_init_entry(row, init, base)
         verify_function_references(row, data, native)
         body = data[row["file_offset"]:row["file_offset"] + row["size"]]
         verify_function_bindings(row, body)

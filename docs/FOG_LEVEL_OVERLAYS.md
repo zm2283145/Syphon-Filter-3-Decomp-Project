@@ -33,8 +33,8 @@ its final `jr ra` and delay-slot `nop`. `JUNGLE3.OVL` has 24 bytes between its
 disassembly-based scope. A section map or stronger native usage and ownership
 evidence is still needed to settle whether the short pre-code and post-code ranges are data,
 alignment, or initialized BSS. They have hashes in the manifest but are **not
-credited as data**. The five whole functions below match C; the remaining
-5,240 code bytes and all uncertain non-code ranges remain uncredited.
+credited as data**. The seven whole functions below match C; the remaining
+4,944 code bytes and all uncertain non-code ranges remain uncredited.
 
 ## First matched C and actual runtime binding
 
@@ -46,6 +46,7 @@ credited as data**. The five whole functions below match C; the remaining
 | `SF3FOG_Jungle3SetFlagIfZero` | `JUNGLE3.OVL` | `[0x3B8, 0x3E0)` | `0x80150D08` | 40 |
 | `SF3FOG_Jungle3GatedVectorCall` | `JUNGLE3.OVL` | `[0xC1C, 0xCB0)` | `0x8015156C` | 148 |
 | `SF3FOG_Jungle3ObjectEvent` | `JUNGLE3.OVL` | `[0xCB0, 0xD9C)` | `0x80151600` | 236 |
+| `SF3FOG_Jungle3Install` | `JUNGLE3.OVL` | `[0xD9C, 0xDD4)` | `0x801516EC` | 56 |
 
 The identical virtual entry belongs to three mutually exclusive module images;
 the matcher compiles them separately. These are authored labels, not recovered
@@ -60,7 +61,7 @@ and level-name table at `0x100F0` bind all 19 retail level names to the
 original container's record-10 module. Native cached-HOG and CD-sector/raw
 word-copy paths place the full module at that base, without a PS-X-header
 subtraction. This is native loading evidence, not emulated runtime success or
-a guarantee that either function is invoked as an initializer.
+a guarantee that an initializer ran.
 
 The actual FOG reader copies 576 header bytes and its lookup scans 20 records;
 the structural format still defines 18. The extra two slots are `0xCD` fill
@@ -129,8 +130,19 @@ and `0xD04/0xD08` are genuine A3 materializations, not runtime invocation proof.
 The first ordinary private and unchanged public148 forms match the existing
 compiler profile. The general binder now validates local callee module identity,
 file/code bounds, derived runtime address, whole native hash and genuine JAL;
-main-executable references remain separate. The1828-byte callee and236-byte
-reference remain native-only and receive no C, data or copy credit.
+main-executable references remain separate. The 1,828-byte callee remains
+native-only; the separate 236-byte object-event callback now matches C.
+
+The 56-byte installer follows the object-event callback's complete return and
+ends at the module's code boundary. INIT's `LevelSpecificInit` loads a level
+index, scales it by four, and dispatches through the table at INIT `+0x48`
+(`jalr` at `+0x5A0C`). Native slot 2 (`+0x50`) holds `0x801516EC`; the
+installer ignores the supplied mode. It stores `0x80151600` in the
+startup-cleared MAIN BSS slot `0x801222A8` and passes `0x80151454` to
+`DamageSetDestroyedCallback`. The existing PSX profile matches the whole
+installer. Its eight compiler pad bytes, the destroyed callback, and the
+BSS slot receive no new credit. Native verification checks the INIT pointer
+and both callback bodies independently of the MAIN call.
 
 Each FOG also carries copied standalone `BIN/MOVIE.OVL`, `MENU.OVL`,
 `TITLE.OVL`, `INIT.OVL`, and `TITLE2.OVL` payloads. Their prefixes match the

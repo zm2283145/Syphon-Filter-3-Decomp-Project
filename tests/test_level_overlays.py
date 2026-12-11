@@ -20,11 +20,11 @@ class LevelOverlayTests(unittest.TestCase):
     def test_partitions_unique_modules_without_data_or_copy_credit(self):
         units = progress.level_overlay_units()
         self.assertEqual(sum(row["size"] for row in units), 9748)
-        self.assertEqual(sum(row["size"] for row in units if row["recovered"]), 840)
-        self.assertEqual(sum(row["recovered"] for row in units), 9)
+        self.assertEqual(sum(row["size"] for row in units if row["recovered"]), 896)
+        self.assertEqual(sum(row["recovered"] for row in units), 10)
         self.assertEqual(sum(row["size"] for row in units if row["file"] == "FOG/GENERIC.OVL"), 8)
         self.assertEqual(progress.category_totals(units, 0, 0)["level_overlay_code"],
-                         [9748, 840, 0, 0])
+                         [9748, 896, 0, 0])
         for module in progress.level_modules():
             ranges = [(row["offset"], row["offset"] + row["size"])
                       for row in units if row["file"] == "FOG/" + module["name"]]
@@ -39,10 +39,10 @@ class LevelOverlayTests(unittest.TestCase):
             matcher.build_worker(manifest)
         compiled = [call.args[0]["functions"] for call in compile_worker.call_args_list]
         self.assertEqual(len(compiled), 5)
-        self.assertEqual([len(rows) for rows in compiled], [1, 1, 1, 3, 3])
+        self.assertEqual([len(rows) for rows in compiled], [1, 1, 1, 4, 3])
         self.assertEqual([[row["address"] for row in rows] for rows in compiled],
                          [["0x80150978"], ["0x80150978"], ["0x80150978"],
-                          ["0x80150D08", "0x8015156C", "0x80151600"],
+                          ["0x80150D08", "0x8015156C", "0x80151600", "0x801516EC"],
                           ["0x80150980", "0x80150E68", "0x80150EDC"]])
         self.assertNotEqual(compiled[0][0]["module"], compiled[1][0]["module"])
 
@@ -100,6 +100,28 @@ class LevelOverlayTests(unittest.TestCase):
             changed_row = dict(row, target_sha256=hashlib.sha256(changed).hexdigest())
             with self.assertRaises(ValueError):
                 matcher.verify_function_bindings(changed_row, changed)
+
+    def test_main_bss_write_requires_opt_in_and_stays_out_of_other_regions(self):
+        symbol = "sf3_fog_object_event_hook"
+        for address, bss_writes in (("0x801222A8", []), ("0x8008B8E4", [symbol]),
+                                    ("0x801221D4", [symbol]), ("0x80146950", [symbol])):
+            manifest = progress.level_functions()
+            row = next(r for r in manifest["functions"] if r["name"] == "SF3FOG_Jungle3Install")
+            row["linker_symbols"][symbol] = address
+            row["main_bss_writes"] = bss_writes
+            with self.subTest(address=address), patch("overlay_progress.LEVEL_FUNCTIONS") as path:
+                path.read_text.return_value = json.dumps(manifest)
+                with self.assertRaises(ValueError):
+                    progress.level_functions()
+
+    def test_init_entry_must_point_to_function_start(self):
+        row = {"file_offset": 0xD9C, "init_entry_word_offset": 4}
+        base = 0x80150950
+        data = bytes(4) + struct.pack("<I", base + row["file_offset"])
+        matcher.verify_init_entry(row, data, base)
+        for bad in (data[:-1], data[:4] + struct.pack("<I", base + row["file_offset"] + 4)):
+            with self.assertRaises(ValueError):
+                matcher.verify_init_entry(row, bad, base)
 
     def test_original_validation_requires_paired_inputs_before_building(self):
         for argument in ("--image", "--target-exe"):
