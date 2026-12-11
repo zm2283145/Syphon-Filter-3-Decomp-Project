@@ -7,6 +7,7 @@ import struct
 import sys
 from pathlib import Path
 
+import match_sdk
 import match_shared
 from bootstrap_matching import ROOT, bootstrap, linux_run
 from bytematch import CONFIG_PATH, sha256, verify_target
@@ -267,6 +268,8 @@ def verify_originals(modules, image, executable):
     disc = Disc(image)
     inventory = {row["path"]: row for row in disc.inventory()}
     shared = {row["name"]: row for row in match_shared.load_manifest()["functions"]}
+    sdk = {(row["symbol"], int(row["address"], 16)): row
+           for row in match_sdk.load_manifest()["functions"]}
     if any("parts_callback" in row for module in modules for row in module.get("functions", [])):
         consumer = shared["ObjectHierarchialPartsProcessing"]
         parts_address = int(consumer["address"], 16)
@@ -320,10 +323,12 @@ def verify_originals(modules, image, executable):
                 else:
                     verify_relative_entry(row, payload, code_end)
                 for symbol in row["call_sites"]:
-                    address = row["linker_symbols"][symbol]
-                    reference = shared[symbol]
-                    check(int(reference["address"], 16), int(address, 16), "BNR MAIN reference entry")
-                    check(sha256(native(int(address, 16), reference["size"])),
+                    address = int(row["linker_symbols"][symbol], 16)
+                    reference = shared.get(symbol)
+                    if reference is None:
+                        reference = sdk[(symbol, address)]
+                    check(int(reference["address"], 16), address, "BNR MAIN reference entry")
+                    check(sha256(native(address, reference["size"])),
                           reference["target_sha256"], "BNR MAIN reference SHA256")
                 for field in ("main_indexed_word_loads", "main_word_addresses", "main_word_loads"):
                     for symbol, evidence in row.get(field, {}).items():

@@ -2367,6 +2367,36 @@
           "source_provenance": "Independently reconstructed from verified US OBJ_TGT.BNR. Restores detail display and removes damage marks according to the object's detail flag."
         },
         {
+          "name": "SF3ObjTgtApplyDamage",
+          "file_offset": 2128,
+          "size": 964,
+          "source_path": "src/recovered/obj_tgt_apply_damage.c",
+          "source_project": "sf2",
+          "target_sha256": "d2bef3d10ff24888db53f4eadd3fc6a7923109afa8cf09019247b8aef7e3069d",
+          "assembler_flags": ["--pic-local-jumps"],
+          "linker_symbols": {
+            "DamageExplosion": "0x8008EBFC", "ObjectRemoveAndIgnoreBulletHoles": "0x80046770",
+            "EGSAnimShowDetailDef": "0x80018384", "EGSDisplayRemoveDamage": "0x8001761C",
+            "MovementAddGobj": "0x80068FA8", "rand": "0x800F6F60",
+            "DamageGOBJDestroy": "0x8008E258", "ObjectHugeExplosion": "0x80047360",
+            "gameObjectsInfo": "0x80121BFC", "gGobjArray": "0x80121C00"
+          },
+          "call_sites": {
+            "DamageExplosion": [84], "ObjectRemoveAndIgnoreBulletHoles": [156, 620, 744],
+            "EGSAnimShowDetailDef": [172, 760], "EGSDisplayRemoveDamage": [180, 768],
+            "MovementAddGobj": [216], "rand": [228, 384, 472], "DamageGOBJDestroy": [896],
+            "ObjectHugeExplosion": [924]
+          },
+          "main_word_loads": {
+            "gameObjectsInfo": {"sites": [672, 676], "additional_sites": [[800, 804]], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"},
+            "gGobjArray": {"sites": [832, 836], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"}
+          },
+          "relative_entry_chain": [[1092, 2128]],
+          "incoming_sha256": "67b079841dadfa387d25299af974d2da06c017f5fe8782226876a857edfa6997",
+          "unowned_alignment_pad": {"bytes": 12},
+          "source_provenance": "Adapted from the MIT-licensed SF2 OBJ_TGT_0854 at b33ccf7970b4af413c9ed385bbb01de331a139ca; independently verified against SF3 US packed OBJ_TGT.BNR at +0x850. MAIN rand remains SDK-owned."
+        },
+        {
           "name": "SF3ObjTgtShowFire",
           "file_offset": 3312,
           "size": 112,

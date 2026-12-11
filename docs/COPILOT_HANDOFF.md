@@ -1,5 +1,14 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 85
+
+The OBJ_TGT destruction handler `[+0x850, +0xC14)` adds 964 exact US
+overlay bytes for **806,668 / 1,150,196 (70.13%)** across 2,960 matched
+placements. The [MIT-licensed SF2 source](https://github.com/zm2283145/Syphon-Filter-2-Decomp-Project/blob/b33ccf7970b4af413c9ed385bbb01de331a139ca/src/recovered/bnr_obj_tgt_damage.c)
+was rebuilt against SF3's own packed bytes, ingress, and MAIN references.
+Twelve compiler fill bytes are excluded. The call to `rand` does not add
+SDK credit, and the separate dispatcher remains uncredited.
+
 ## December 10 matching round 84
 
 The OBJ_PARA motion reset `[+0x1D4, +0x25C)` and OBJ_VEH fire sound
