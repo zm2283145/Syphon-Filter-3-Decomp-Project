@@ -52,6 +52,33 @@
   },
   "functions": [
     {
+      "name": "sf_func_800B5AF8",
+      "source_path": "src/recovered/script_dispatch_radio.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B5AF8",
+      "size": 356,
+      "target_sha256": "34c1dd7e32511decb6229a56145cfc0c467ad22af71bd2fdf95362951327b623",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gPlayerInfo"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gPlayerInfo": "0x8012D79C",
+        "ssThisXA": "0x8012204C",
+        "ssExecuteTime": "0x80122054",
+        "ssRadioXA": "0x8012205A",
+        "ssRadioXAData": "0x8012205C",
+        "ssXAVolume": "0x80122058",
+        "ssRadioWait": "0x80122088",
+        "ssRadioScript": "0x80122760",
+        "PlayerRequestRadio": "0x80042138"
+      },
+      "source_provenance": "Fresh SF3 C reconstruction of queued radio dispatch; native ingress at 0x8002B524 and owned PlayerRequestRadio at 0x80042138. Only empty compiler constraints; an explicit GP-relative timestamp store preserves the PSX load delay. The separate eight-byte prefix at 0x800B5AF0 remains uncredited.",
+      "unowned_alignment_pad": {"bytes": 12}
+    },
+    {
       "name": "iInterfaceThreatSetLevel",
       "source_path": "src/recovered/interface_threat_set_level.c",
       "source_project": "sf3_reconstruction",

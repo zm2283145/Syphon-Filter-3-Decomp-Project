@@ -1,5 +1,14 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 11 matching round 119
+
+The queued radio dispatch routine at `0x800B5AF8` adds **356 unique
+US MAIN bytes**, reaching **845,496 / 1,150,196 (73.51%)** across
+3,027 matched placements. Its retail caller and the sole direct
+provider, `PlayerRequestRadio`, were verified from native and packed
+retail. The preceding eight-byte gap stays uncredited. No SDK,
+overlay, data, or regional credit changes.
+
 ## December 11 matching round 118
 
 Three routines add **1,808 unique US MAIN bytes**, reaching
