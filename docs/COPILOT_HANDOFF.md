@@ -1,5 +1,14 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 11 matching round 112
+
+`iInterfaceThreatSetPosition` adds **864 unique US MAIN bytes**, reaching
+**836,548 / 1,150,196 (72.73%)** across 3,017 matched placements.
+The pinned MIT SF2 adaptation matches the complete SF3 retail body
+with SF3's position helper and shifted radar fields. The native radar
+caller and all outgoing bindings were verified; the radar caller itself
+remains uncredited. No SDK, data, or regional credit changes.
+
 ## December 11 matching round 111
 
 `ParticleGrenadeLauncher` adds **988 unique US MAIN bytes**, reaching

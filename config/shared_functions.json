@@ -72,6 +72,21 @@
       "source_provenance": "Reconstructed from SF3 retail, extending the archived round 28 draft. The SF2 disc4 and disc8 SYPHON.MAP order corroborates the name; native iInterfaceUpdateRadar calls this entry at 0x8005ACA8. A volatile pointer read preserves the observed reload at 0x80059ED8. No compiler fill or successor bytes are credited."
     },
     {
+      "name": "iInterfaceThreatSetPosition",
+      "source_path": "src/recovered/i_interface_threat_set_position.c",
+      "address": "0x80059FDC",
+      "size": 864,
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "ObjectIDGetPosition": "0x80044FA4",
+        "ApplyMatrixLV": "0x800F3C60",
+        "iInterfaceThreatMaxFlash": "0x80059730",
+        "EGSDisplayDeletePoly": "0x800129C8"
+      },
+      "target_sha256": "02ab27cdcae7659d30d2cffbd46a16d486cf068989069d5338fd53ce25e59d1a",
+      "source_provenance": "MIT-licensed SF2 matched C, sf2_interface_threat_position.c at 98c4533439d2f91bf072a39b3463d5db66c0108a (blob 330c102c8634a3e676e4a813999f1a0c91dd0649). SF3 uses ObjectIDGetPosition and a four-byte shift in the projection anchor and slot offsets. Empty compiler constraints preserve the retail projection loads. Native iInterfaceUpdateRadar calls the entry at 0x8005AC8C; the three game callees and ApplyMatrixLV SDK binding are already verified."
+    },
+    {
       "name": "PushScriptState",
       "source_path": "src/recovered/script_push_state.c",
       "source_project": "sf3_reconstruction",
