@@ -55954,6 +55954,37 @@
       "sf1_retail_address": "0x8002BA08",
       "name_source": "SF2 disc8_1 SYPHON.MAP ObjectSetLightState at 0x800472A4, corroborated by the owned ObjectBlinkingLightUpdateForShow caller and neighboring ObjectSetSectorLighting. Cross-game canonical name, not an original SF3 name attestation.",
       "source_provenance": "Adapted the committed SF1 ordinary C ObjectSetLightState from src/recovered/counterpart_matches.c at b1815287fcb8aeef9b51da62c2b6f74c030e9364 (SF1 692 bytes), without its matching symbol aliases. SF3 uses flag mask 0x12, all cached 64-byte terrain sectors, direct byte subtypes 52..54 in 76-byte info records, and a single-player render-list animation refresh with kind/subtype exclusions. These changes and every field follow actual SF3 retail and the owned ObjectSetSectorLighting context. Halfword subtype views follow the SF1 source convention and are explicitly promoted for integer comparisons; original SF3 local declarations and complete object allocations are unknown. All 852 function bytes match. The only allocated output is 864-byte .text including 12 declared unowned zero alignment bytes; the owned successor at 0x800489D8 retains ownership and no padding receives credit."
+    },
+    {
+      "name": "InterfaceSetupBorder",
+      "source_path": "src/recovered/interface_setup_border.c",
+      "address": "0x80064664",
+      "size": 500,
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "EGSDisplayBuildLineF": "0x80012D8C",
+        "InterfaceBuildBorderPackets": "0x800C5168"
+      },
+      "target_sha256": "08930cb0e280f217e9a5c2b86fae7606a5b31af05da0f34a8e671cdb4bb42b36",
+      "unowned_alignment_pad": {"bytes": 12},
+      "source_project": "sf2",
+      "source_commit": "017f926afd333bda870afa8dc512705cb54c1d21",
+      "source_provenance": "MIT-licensed SF2 InterfaceSetupBorder, bound to the SF3 packet helper and flat-line builder and independently matched to SF3 retail."
+    },
+    {
+      "name": "InterfaceBuildBorderPackets",
+      "source_path": "src/recovered/interface_build_border_packets.c",
+      "address": "0x800C5168",
+      "size": 272,
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "EGSDisplayBuildPoly4FT": "0x80012B88"
+      },
+      "target_sha256": "1ddfedd8ad060b693c52cb622d25e23104ccbaf226b66afb82a7c753aaf41947",
+      "source_project": "sf2",
+      "source_commit": "017f926afd333bda870afa8dc512705cb54c1d21",
+      "name_source": "Descriptive SF3 name for SF2 MainFunction_800C2350, confirmed by the exact SF3 InterfaceSetupBorder caller.",
+      "source_provenance": "MIT-licensed SF2 packet construction helper, linked against the SF3 textured quad packet builder and independently matched to SF3 retail."
     }
   ]
 }

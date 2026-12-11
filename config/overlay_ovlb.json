@@ -8117,11 +8117,40 @@
       "sf2_source": "",
       "sf2_manifest": "",
       "source_provenance": "Written for SF3 from the retail disassembly (no SF1/SF2 source): object setup that registers the object with InitFunction_031F8 (INIT +0x31F8), sets the alert byte to 170, runs TargetInitGobj on its target with mode 3, clears the word at +0x10, masks the flag bytes (+0 &= 0x95, +0x24 |= 0x80) and clears state bits 8-11. The statement order (flags, then state, then the +0x24 byte) is pinned by where the -3841 mask constant is scheduled. The complete SF3 retail body compiles exactly.",
-      "name_source": "Offset placeholder (INIT +0x9648); no SF1/SF2 source. Shares its opening sequence with the uncredited INIT +0x96BC.",
+      "name_source": "Offset placeholder (INIT +0x9648); no SF1/SF2 source. Shares its opening sequence with VEHICLEObjInit.",
       "compiler": "gcc-2.7.2-psx",
       "unowned_alignment_pad": {
         "bytes": 12
       }
+    },
+    {
+      "name": "VEHICLEObjInit",
+      "scope": "init_overlay",
+      "address": "0x80168034",
+      "address_role": "runtime address (packed INIT base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 596,
+      "target_sha256": "b02f0a65f971472fc5c4ad588aa846a452d3f59a6f1bdeed44bc752c9cbf5952",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x96BC",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_vehicle_object.c",
+      "linker_symbols": {
+        "InitCallee_8015BB50": "0x80161B70",
+        "TargetInitGobj": "0x8004E24C",
+        "PathSetupEX": "0x80169448",
+        "MovementGobjInit": "0x80068D78",
+        "PhysicsGobjBasicInit": "0x8003A5F4",
+        "CollisionGobjBasicInit": "0x800923E8",
+        "GAMESYS_CREATE_FRAME_WITH_HIERARCHY_AND_COPY_MATRIX": "0x8002DA48",
+        "gameObjectsInfo": "0x80121BFC",
+        "sf_level_index_8012E2C4": "0x8012E2C4"
+      },
+      "sf2_name": "VEHICLEObjInit",
+      "sf2_source": "src/recovered/overlay_vehicle_init.c",
+      "source_commit": "95abb7a0ce48da5b6607c5983d7672685c207dc3",
+      "source_provenance": "MIT-licensed SF2 vehicle initializer with SF3's level-11 exception to clearing the object info field. PathSetupEX is already credited, while the INIT callee at +0x31F8 remains uncredited.",
+      "compiler": "gcc-2.7.2-psx",
+      "unowned_alignment_pad": {"bytes": 12}
     },
     {
       "name": "ClearHeapBelow",

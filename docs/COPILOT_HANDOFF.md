@@ -1,5 +1,16 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 11 matching round 95
+
+The interface border setup (500 bytes) and packet builder (272) add
+**772 exact US MAIN bytes**, and `VEHICLEObjInit` adds **596 exact US
+INIT bytes**, for **817,696 / 1,150,196 (71.09%)** across 2,987 matched
+placements. The SF2 ports retain their MIT notices. The initializer
+keeps SF3's level-11 exception. `PathSetupEX` was already credited, and
+the INIT callee at +0x31F8 remains uncredited. The 276-byte MAIN suffix
+and 24 compiler fill bytes remain uncredited. No new data, regional,
+or SDK credit.
+
 ## December 11 matching round 94
 
 The OBJ_BEAM (316 bytes), OBJ_PART (364), and OBJ_LIR (408) dispatchers
