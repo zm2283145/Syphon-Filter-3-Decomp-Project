@@ -19,7 +19,7 @@ class OverlaySdkManifestTests(unittest.TestCase):
         self.manifest = sdk.load_manifest()
 
     def test_published_spans_cover_all_retained_bytes(self):
-        self.assertEqual(sum(row["size"] for row in self.manifest["functions"]), 4144)
+        self.assertEqual(sum(row["size"] for row in self.manifest["functions"]), 4428)
         self.assertEqual(self.manifest["modules"][0]["expected_relocations"], 90)
 
     def test_rejects_malformed_placements(self):
@@ -132,6 +132,164 @@ class OverlaySdkManifestTests(unittest.TestCase):
                 view["size"] = -1
             with self.subTest(change=change), self.assertRaises(ValueError):
                 sdk.validate_manifest(manifest)
+
+    def test_private_callback_manifest_requires_retained_registration_context(self):
+        for change in ("missing_caller", "caller_fragment", "hi", "end", "slot", "api"):
+            manifest = copy.deepcopy(self.manifest)
+            private = next(row for row in manifest["functions"]
+                           if row.get("span_kind") == "referenced_private_function")
+            evidence = private["private_function_evidence"]
+            caller = next(row for row in manifest["functions"]
+                          if row["module_id"] == private["module_id"]
+                          and row["symbol"] == evidence["caller_symbol"])
+            if change == "missing_caller":
+                evidence["caller_symbol"] = "MissingCaller"
+            elif change == "caller_fragment":
+                caller["symbol"], caller["span_kind"] = ".text", "object_text_span"
+            elif change == "hi":
+                evidence["entry_hi_relocation"] = "0x60"
+            elif change == "end":
+                evidence["next_entry"] = "0x1B40"
+            elif change == "slot":
+                evidence["callback_slot"] = 6
+            else:
+                evidence["callback_api"] = "UnknownCallbackApi"
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                sdk.validate_manifest(manifest)
+
+
+class ReferencedPrivateSdkTests(unittest.TestCase):
+    def setUp(self):
+        self.text = SimpleNamespace(name=".text", data=bytearray(0x70), patches=[])
+        self.obj = SimpleNamespace(sections={1: self.text}, xrefs={7: "VSyncCallbacks"},
+                                   xdefs={1: ("Start", 1, 0), 2: ("NextCaller", 1, 0x20)})
+        words = {0: 0x3C050000, 4: 0x24A50040, 8: 0x0C000000, 12: 0x24040007,
+                 16: 0x03E00008, 0x20: 0x0C000000, 0x28: 0x03E00008,
+                 0x38: 0x03E00008, 0x3C: 0x00601021,
+                 0x40: 0x27BDFFE8, 0x44: 0xAFBF0010, 0x48: 0x10400003,
+                 0x50: 0x24030001, 0x58: 0x8FBF0010, 0x5C: 0x27BD0018,
+                 0x60: 0x03E00008, 0x68: 0x03E00008}
+        for offset, value in words.items():
+            struct.pack_into("<I", self.text.data, offset, value)
+        expression = (("op", 0x2C), ("const", 0x40), ("secbase", 1))
+        self.text.patches = [(0, 0x52, expression), (4, 0x54, expression),
+                             (8, 0x4A, ("sym", 7)),
+                             (0x20, 0x4A, (("op", 0x2C), ("const", 0x68), ("secbase", 1)))]
+        self.module = dict(id="TEST", target_file="BIN/MOVIE.OVL", base_address="0x80146950",
+                           text_placements=[dict(object_start="0x0", object_end="0x20", target_file_offset="0x10"),
+                                            dict(object_start="0x40", object_end="0x68", target_file_offset="0x50")],
+                           expected_relocations=3, section_bindings={},
+                           external_bindings={"VSyncCallbacks": "0x800F7A54"})
+        caller = dict(module_id="TEST", symbol="Start", object_text_offset="0x0", size=32)
+        self.row = dict(module_id="TEST", symbol=".text", span_kind="referenced_private_function",
+                        object_text_offset="0x40", target_file_offset="0x50", size=40,
+                        private_function_evidence=dict(
+                            caller_symbol="Start", callback_api="VSyncCallbacks", callback_slot=7,
+                            entry_hi_relocation="0x0", entry_lo_relocation="0x4", registration_relocation="0x8",
+                            previous_return="0x38", own_return="0x60", next_entry="0x68",
+                            next_entry_caller_symbol="NextCaller", next_entry_relocation="0x20"))
+        self.manifest = dict(functions=[caller, self.row])
+        self.image = bytearray(0x90)
+        self.image[0x10:0x80] = self.text.data
+        struct.pack_into("<I", self.image, 0x10, 0x3C058014)
+        struct.pack_into("<I", self.image, 0x14, 0x24A569A0)
+        struct.pack_into("<I", self.image, 0x18, 0x0C000000 | ((0x800F7A54 >> 2) & 0x03FFFFFF))
+        struct.pack_into("<I", self.image, 0x30, 0x0C000000 | ((0x801469C8 >> 2) & 0x03FFFFFF))
+
+    def verify(self):
+        sdk.verify_object(self.module, self.obj, self.image)
+        with patch.object(sdk, "native_code_bounds", return_value=(0x10, 0x80)):
+            return sdk.verify_source_span(self.row, self.obj, self.module, self.image, self.manifest)
+
+    def replace_instruction(self, offset, value):
+        struct.pack_into("<I", self.text.data, offset, value)
+        struct.pack_into("<I", self.image, offset + 0x10, value)
+
+    def test_complete_registered_private_callback_and_original_immutable(self):
+        original = bytes(self.text.data)
+        self.assertEqual(self.verify(), 0x40)
+        self.assertEqual(bytes(self.text.data), original)
+        with self.assertRaisesRegex(ValueError, "requires original-object"):
+            sdk.verify_source_span(self.row, self.obj)
+
+    def test_requires_original_hi_lo_kind_expression_symbol_and_complete_caller(self):
+        for change in ("hi", "lo", "kind", "expression", "unknown", "symbol", "caller", "missing", "clippedcaller"):
+            with self.subTest(change=change):
+                self.setUp()
+                if change in ("hi", "lo"):
+                    self.row["private_function_evidence"]["entry_" + change + "_relocation"] = "0x10"
+                elif change in ("kind", "expression", "unknown"):
+                    off, kind, expr = self.text.patches[0]
+                    if change == "kind": kind = 0x54
+                    elif change == "unknown": expr = (("op", 0x2E), expr[1], expr[2])
+                    else: expr = (("op", 0x2C), ("const", 0x44), ("secbase", 1))
+                    self.text.patches[0] = off, kind, expr
+                elif change == "symbol":
+                    self.obj.xrefs[7] = "UnrelatedApi"
+                elif change == "caller":
+                    self.row["private_function_evidence"]["caller_symbol"] = "NextCaller"
+                elif change == "missing":
+                    self.manifest["functions"].pop(0)
+                else:
+                    self.manifest["functions"][0]["size"] = 28
+                with self.assertRaises((ValueError, KeyError)):
+                    self.verify()
+
+    def test_api_slot_and_native_registration_operand_are_proven(self):
+        for change in ("api", "slot", "native_slot", "native_entry"):
+            with self.subTest(change=change):
+                self.setUp()
+                if change in ("api", "slot"):
+                    self.row["private_function_evidence"]["callback_" + change] = "Wrong" if change == "api" else 6
+                elif change == "native_slot":
+                    self.replace_instruction(12, 0x24040006)
+                else:
+                    struct.pack_into("<I", self.image, 0x14, 0x24A569A4)
+                with self.assertRaises(ValueError): self.verify()
+
+    def test_rejects_clipped_extended_or_interior_private_spans(self):
+        for start, size in ((0x40, 36), (0x40, 44), (0x44, 36)):
+            with self.subTest(start=start, size=size):
+                self.setUp()
+                self.row["object_text_offset"], self.row["size"] = hex(start), size
+                with self.assertRaises(ValueError): self.verify()
+
+    def test_requires_previous_and_next_original_native_boundaries(self):
+        for change in ("previous", "native_previous_delay", "next_expression", "next_kind", "next_caller", "native_next"):
+            with self.subTest(change=change):
+                self.setUp()
+                if change == "previous": self.replace_instruction(0x38, 0)
+                elif change == "native_previous_delay": struct.pack_into("<I", self.image, 0x4C, 0)
+                elif change == "native_next": struct.pack_into("<I", self.image, 0x78, 0)
+                elif change == "next_caller": self.row["private_function_evidence"]["next_entry_caller_symbol"] = "Start"
+                else:
+                    off, kind, expr = self.text.patches[-1]
+                    self.text.patches[-1] = off, 0x52 if change == "next_kind" else kind, (
+                        (("op", 0x2C), ("const", 0x6C), ("secbase", 1)) if change == "next_expression" else expr)
+                with self.assertRaises(ValueError): self.verify()
+
+    def test_rejects_unreachable_escaping_and_unsupported_control(self):
+        for word in (0x10000003, 0x10400020, 0x08000000, 0x42000010, 0x00400008):
+            with self.subTest(word=word):
+                self.setUp()
+                self.replace_instruction(0x48, word)
+                with self.assertRaises(ValueError): self.verify()
+
+    def test_original_and_native_outside_interior_targets_reject(self):
+        for side in ("original", "native"):
+            for kind in ("branch", "jump", "call"):
+                with self.subTest(side=side, kind=kind):
+                    self.setUp()
+                    if side == "original":
+                        if kind == "branch": self.replace_instruction(0x30, 0x10000005)
+                        else:
+                            struct.pack_into("<I", self.text.data, 0x30, 0x08000000 if kind == "jump" else 0x0C000000)
+                            self.text.patches.append((0x30, 0x4A, (("op", 0x2C), ("const", 0x48), ("secbase", 1))))
+                    else:
+                        value = (0x10000005 if kind == "branch" else
+                                 (0x08000000 if kind == "jump" else 0x0C000000) | ((0x801469A8 >> 2) & 0x03FFFFFF))
+                        struct.pack_into("<I", self.image, 0x40, value)
+                    with self.assertRaises(ValueError): self.verify()
 
 
 class OverlaySdkOperandTests(unittest.TestCase):

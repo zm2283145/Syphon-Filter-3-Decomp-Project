@@ -359,6 +359,11 @@
       "base_address": "0x80146950",
       "text_placements": [
         {
+          "object_start": "0x0",
+          "object_end": "0x70",
+          "target_file_offset": "0x18F0"
+        },
+        {
           "object_start": "0x70",
           "object_end": "0xB0",
           "target_file_offset": "0x1960"
@@ -367,9 +372,14 @@
           "object_start": "0x13EC",
           "object_end": "0x151C",
           "target_file_offset": "0x2B28"
+        },
+        {
+          "object_start": "0x1A90",
+          "object_end": "0x1B3C",
+          "target_file_offset": "0x2ED0"
         }
       ],
-      "expected_relocations": 20,
+      "expected_relocations": 36,
       "section_bindings": {
         ".bss": {
           "object_section": 61446,
@@ -391,11 +401,27 @@
       "external_bindings": {
         "VSyncCallbacks": "0x800F7A54"
       },
-      "evidence": "Three complete unchanged original-object exports: MemCardStop, MemCardCallback and MemCardSync. Every retained relocation resolves through the 144-byte BSS binding, text labels inside the retained callback/sync pair, canonical MAIN VSyncCallbacks or the registered original-object BIOS _card_stop export in this same overlay. The original 656-byte rdata and 32-byte data sections are source-only unreferenced sections, with no native address or data credit. All retained relocation expression terms are checked against those omissions; other original exports and their rdata relocations receive no credit.",
+      "evidence": "Complete unchanged original exports MemCardStart, MemCardStop, MemCardCallback and MemCardSync, plus the complete original private VSync callback registered by MemCardStart. The pinned 7072-byte original text section supplies the callback entry HI/LO expressions, canonical VSyncCallbacks registration/slot7, previous return, complete 172-byte reachable CFG and a named-export JAL witness to the following private leaf. All retained operands resolve through BSS, retained text, canonical MAIN VSyncCallbacks or pinned same-overlay USERFUNC/BIOS exports. The original 656-byte rdata and 32-byte data sections remain source-only unreferenced sections; every retained expression term is checked against them. Other exports, the next private leaf and all padding receive no credit.",
       "overlay_external_bindings": {
         "_card_stop": {
           "module_id": "MOVIE_LIBMCRD_BIOS",
           "symbol": "_card_stop"
+        },
+        "UserFuncInit": {
+          "module_id": "MOVIE_LIBMCRD_USERFUNC",
+          "symbol": "UserFuncInit"
+        },
+        "UserFuncExecute": {
+          "module_id": "MOVIE_LIBMCRD_USERFUNC",
+          "symbol": "UserFuncExecute"
+        },
+        "UserFuncComplete": {
+          "module_id": "MOVIE_LIBMCRD_USERFUNC",
+          "symbol": "UserFuncComplete"
+        },
+        "_card_start": {
+          "module_id": "MOVIE_LIBMCRD_BIOS",
+          "symbol": "_card_start"
         }
       }
     }
@@ -908,6 +934,46 @@
       "module": "LIBMCRD",
       "symbol": "MemCardStop",
       "object_text_offset": "0x70"
+    },
+    {
+      "name": "MOVIE_LIBMCRD_EVENTS_MemCardStart",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x18f0",
+      "address": "0x80148240",
+      "size": 112,
+      "target_sha256": "e49da543790ba8a4431093fc173b047e8f850cea0c54edb2ad1621828c19fec5",
+      "module_id": "MOVIE_LIBMCRD_EVENTS",
+      "library": "LIBMCRD.LIB",
+      "module": "LIBMCRD",
+      "symbol": "MemCardStart",
+      "object_text_offset": "0x0"
+    },
+    {
+      "name": "MOVIE_LIBMCRD_EVENTS_PrivateVSyncCallback",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x2ed0",
+      "address": "0x80149820",
+      "size": 172,
+      "target_sha256": "385ba5286dc06335946fd5d1805fec1f62027bcb1ff2e15fee75c9ad7df32666",
+      "module_id": "MOVIE_LIBMCRD_EVENTS",
+      "library": "LIBMCRD.LIB",
+      "module": "LIBMCRD",
+      "symbol": ".text",
+      "object_text_offset": "0x1a90",
+      "span_kind": "referenced_private_function",
+      "private_function_evidence": {
+        "caller_symbol": "MemCardStart",
+        "entry_hi_relocation": "0x50",
+        "entry_lo_relocation": "0x54",
+        "registration_relocation": "0x58",
+        "callback_api": "VSyncCallbacks",
+        "callback_slot": 7,
+        "previous_return": "0x1A88",
+        "own_return": "0x1B34",
+        "next_entry": "0x1B3C",
+        "next_entry_caller_symbol": "MemCardOpen",
+        "next_entry_relocation": "0x788"
+      }
     }
   ]
 }
