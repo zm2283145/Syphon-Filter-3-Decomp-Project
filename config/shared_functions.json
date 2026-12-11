@@ -4747,6 +4747,36 @@
       "commentary_pending": true
     },
     {
+      "name": "ssNearestChainObjectUpdate",
+      "source_path": "src/recovered/ss_nearest_chain_update.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B5924",
+      "size": 380,
+      "target_sha256": "4caff635d7ecf34ad190c7128260c926a9bc691ee98fbd49129f714251dccc84",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,ssScriptSelectedItem"
+      ],
+      "linker_symbols": {
+        "gameObjectsInfo": "0x80121BFC",
+        "gPlayerInfo": "0x8012D79C",
+        "ssScriptSelectedItem": "0x80121E40",
+        "ssNearestChainId": "0x80122060",
+        "ssNearestChainPrevId": "0x80122062",
+        "ssNearestChainValid": "0x8012205E",
+        "ssNearestChainDistance": "0x80122064",
+        "ObjectIDGetFuzzyXZDistance": "0x800B58C8",
+        "ObjectRadarRemove": "0x800453C0",
+        "_gp": "0x80121938"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "source_provenance": "Independently authored for SF3 from the USA retail executable. The authored name is not MAP-attested. The owned wrapper JAL at 0x800B5AB0 and the native script command table bind the complete body."
+    },
+    {
       "name": "ssNearestChainObjectWithin",
       "source_path": "src/recovered/ss_nearest_chain.c",
       "source_project": "sf3_reconstruction",

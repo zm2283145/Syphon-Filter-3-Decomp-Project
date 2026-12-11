@@ -1,5 +1,17 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 39
+
+The US report adds one 380-byte MAIN function, reaching
+**798,536 / 1,150,196 code bytes (69.43%)** across 2,903 matched placements.
+`ssNearestChainObjectUpdate` matches `[0x800B5924, 0x800B5AA0)` under PSX.
+The owned wrapper calls it at `0x800B5AB0`, and the retail command table
+contains the entry pointer at `0x80118038`. Its descriptive name is
+authored, not MAP-attested. Starting the 76-byte record stride before
+the distance comparison reproduces the remaining branch delay slot
+without assembly. The adjacent matches and data and SDK ledgers are
+unchanged; four compiler padding bytes receive no credit.
+
 ## December 10 matching round 38
 
 The US report adds one 228-byte ARENA1 callback, reaching
@@ -231,7 +243,7 @@ helper has no established standalone SF3 counterpart. No similarity-only
 credit was added. The final SF1 advance contains regional verification of the
 same aiming selector, with no additional recovered source body.
 
-The nearest-chain update at `0x800B5924..0x800B5AA0` remains held: its best
+The nearest-chain update at `0x800B5924..0x800B5AA0` was held this round: its best
 ordinary C draft has the correct 380-byte size but three instructions differ
 in index normalization/multiplication scheduling. A full-width chain-word
 alternative worsened the result and was rejected. The descriptive
