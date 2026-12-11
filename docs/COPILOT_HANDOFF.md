@@ -1,5 +1,15 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 45
+
+`SF3FOG_Arena1ClaimResult` matches ARENA1 `[+0xCA4, +0xD30)`, adding
+140 bytes for **799,752 / 1,150,196 (69.53%)** across 2,909 matched
+placements. Native MAIN `0x8003BCB4` calls the entry and consumes its byte
+result. The first object claims the result screen, sets mode 12, and
+registers the native `+0x7D8` callback; later calls check the same owner.
+The label is descriptive. Four compiler fill bytes and both surrounding
+ARENA1 gaps remain uncredited. No regional or SDK credit changes.
+
 ## December 10 matching round 44
 
 `iInterfaceThreatSetLevel` matches `[0x80059DF8, 0x80059FDC)`, adding

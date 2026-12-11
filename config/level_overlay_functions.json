@@ -18,7 +18,8 @@
       {"address": "0x800268F4", "size": 132, "sha256": "e7baadf68b930767252a7dcd9027a0be2cee58938d35ad8593f3d5950e3e0d6b"},
       {"address": "0x800267CC", "size": 248, "sha256": "4022eb467ddef05f315fef9d828d6351b6ab8a842475f78d5316cf8362bfacf5"},
       {"address": "0x80010750", "size": 100, "sha256": "56355dc16bf36eab106acab6b98865bd20e2c9ca50ff07575e639acba66f91ff"},
-      {"address": "0x80026C7C", "size": 404, "sha256": "b69f2be9fb6b7a4b02497f230c97694937494e4690fc12b1f6211f7b90ca28b6"}
+      {"address": "0x80026C7C", "size": 404, "sha256": "b69f2be9fb6b7a4b02497f230c97694937494e4690fc12b1f6211f7b90ca28b6"},
+      {"address": "0x8003BCB4", "size": 8, "sha256": "be007645e01d71bc2a438c22c04b318e9e2fc1f5d8bab79525a31ddd9b81d058"}
     ],
     "scope": "Actual canonical caller binds INIT at 8015E978. Two genuine INIT calls format the 19 level names as %s.OVL and pass A1=80150950/A2=1. Native CD-sector read and raw word-copy routes place the original module at that base; no executable-header subtraction or relocation assumed. FOG lookup uses slot10 before its 20-slot scan reaches the two CD-fill slots beyond the 18 structural records. Reference routines and BIOS A0 string contracts receive no new C credit; no emulated runtime success or original ABI guarantee."
   },
@@ -556,6 +557,53 @@
         }
       },
       "source_provenance": "Authored label (guess). For a non-null object, calls native 0x800920DC(object, 1) when its +12 view has a nonzero word at +0x160, and when the object is either canonical actor slot (0x8012D79C / 0x8012DD30) sets three words at +0x568..0x570 of its +0x20 record to -1. No original name or ABI claimed."
+    },
+    {
+      "name": "SF3FOG_Arena1ClaimResult",
+      "module": "ARENA1.OVL",
+      "source_path": "src/recovered/fog_arena1_claim_result.c",
+      "source_project": "sf3_reconstruction_from_actual_retail_level_overlay",
+      "file_offset": 3236,
+      "size": 140,
+      "sector_sha256": "806beea75ab8515bc37b2e216cf98462ec490ae092c71cac29a807bbc08bc505",
+      "target_sha256": "289e3bcf599f29147e04972c1f262b83cece54b4f4c44fefb106a9e299b8d64d",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "arena_result_owner": "0x80151ADC",
+        "InterfaceSetMode": "0x80062D10",
+        "arena_result_done": "0x80151128",
+        "InterfaceSetDoneCallback": "0x800592A4"
+      },
+      "symbol_sites": {
+        "arena_result_owner": [96, 100],
+        "InterfaceSetMode": [60],
+        "arena_result_done": [80, 84],
+        "InterfaceSetDoneCallback": [88]
+      },
+      "minimum_write_bytes": {"arena_result_owner": 4},
+      "function_references": {
+        "InterfaceSetMode": {
+          "address": "0x80062D10",
+          "size": 260,
+          "sha256": "c6d1f2335b89be7302cb7dc22370d2deb2fd9b4645d404d13eaa97abc59778e5"
+        },
+        "arena_result_done": {
+          "binding": "address",
+          "module": "ARENA1.OVL",
+          "file_offset": 2008,
+          "address": "0x80151128",
+          "size": 1228,
+          "sha256": "b906c10c9736bcaf016f42bc4c4993be7eee46aa238adf8d0bfecf59d3291e45"
+        },
+        "InterfaceSetDoneCallback": {
+          "address": "0x800592A4",
+          "size": 168,
+          "sha256": "a6660013dd25cc9754d51454c4c9b89e4fbec3390ece85e65149740c227a37da"
+        }
+      },
+      "unowned_alignment_pad": {"bytes": 4},
+      "source_provenance": "Authored label from ARENA1 +0xCA4..+0xD30. A direct native MAIN call at 0x8003BCB4 passes the object in A0 and consumes the low byte of the return. The first object sets the result-state byte, selects interface mode 12, registers the native +0x7D8 callback and records itself in the word cleared by SF3FOG_Arena1ResetState; later calls report whether the object is that owner. The entire routine matches under PSX. Fill, the MAIN caller and the registered callback receive no new credit."
     }
   ]
 }
