@@ -220,6 +220,18 @@
           "relative_entry_chain": [[1448, 3128]],
           "incoming_sha256": "ab0b2940b14d2295b6c7ea55ebd0e17576b215e3531d17468562fdfbcdd6905f",
           "source_provenance": "Independently reconstructed from verified US OBJ_DORP.BNR. Sets the detail flag when the door is enabled and starts its first two songs."
+        },
+        {
+          "name": "SF3ObjDorpChangeSong",
+          "file_offset": 3304,
+          "size": 216,
+          "source_path": "src/recovered/obj_dorp_change_song.c",
+          "target_sha256": "a04f1b12e3c9dc64a5835bc94b3005571666d8ec82f64dd0f86ea310af5aa4e1",
+          "linker_symbols": {"SysPostMessage": "0x8002B608", "ObjectStopSong": "0x80045FD8", "ObjectPlaySong": "0x80045F1C"},
+          "call_sites": {"SysPostMessage": [76], "ObjectStopSong": [144], "ObjectPlaySong": [176]},
+          "relative_entry_chain": [[2928, 3304]],
+          "incoming_sha256": "ac0dedde306823e8026062aa7a7dafa63a0af619089bcb3d559ea62fffbb09c4",
+          "source_provenance": "Independently reconstructed from verified US OBJ_DORP.BNR. Posts the transition, conditionally clears the detail flag, stops song 1, and starts song 2."
         }
       ],
       "tail_nonzero": false,
