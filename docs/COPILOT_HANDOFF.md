@@ -1,5 +1,14 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 11 matching round 121
+
+`__relocDispatch` adds **192 unique US MAIN bytes**, reaching
+**847,008 / 1,150,196 (73.64%)** across 3,029 matched placements.
+Packed retail verifies its register-indirect entry from the owned
+`__reloc` trampoline and both direct providers, `EGSHogGetBlockByName`
+and SDK `sprintf`. Dynamic callback bodies are not credited. No SDK,
+overlay, data, or regional credit changes.
+
 ## December 11 matching round 120
 
 `iDrawSniperCursor` adds **1,320 unique US MAIN bytes**, reaching

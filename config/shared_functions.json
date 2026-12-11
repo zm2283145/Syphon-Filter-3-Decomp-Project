@@ -52,6 +52,26 @@
   },
   "functions": [
     {
+      "name": "__relocDispatch",
+      "source_path": "src/recovered/reloc_dispatch.c",
+      "source_project": "sf3",
+      "address": "0x8002AA18",
+      "size": 192,
+      "target_sha256": "42326ca0d1388309089d7b76c86d0ef1f85967befffe56cb1c9dc4f088213427",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=relocHog"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "relocHog": "0x801222E8",
+        "sprintf": "0x800F3170",
+        "EGSHogGetBlockByName": "0x800277AC"
+      },
+      "source_provenance": "Independently authored from SF3 retail with nonemitting register constraints. Packed retail verifies the owned __reloc trampoline and the two direct providers, SDK sprintf and EGSHogGetBlockByName. Dynamic callback bodies are not included."
+    },
+    {
       "name": "iDrawSniperCursor",
       "source_path": "src/recovered/i_draw_sniper_cursor.c",
       "source_project": "sf2",
