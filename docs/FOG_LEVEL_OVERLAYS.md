@@ -45,6 +45,7 @@ credited as data**. The five whole functions below match C; the remaining
 | `SF3FOG_Africa2ClearState` | `AFRICA2.OVL` | `[0x28, 0x48)` | `0x80150978` | 32 |
 | `SF3FOG_Jungle3SetFlagIfZero` | `JUNGLE3.OVL` | `[0x3B8, 0x3E0)` | `0x80150D08` | 40 |
 | `SF3FOG_Jungle3GatedVectorCall` | `JUNGLE3.OVL` | `[0xC1C, 0xCB0)` | `0x8015156C` | 148 |
+| `SF3FOG_Jungle3ObjectEvent` | `JUNGLE3.OVL` | `[0xCB0, 0xD9C)` | `0x80151600` | 236 |
 
 The identical virtual entry belongs to three mutually exclusive module images;
 the matcher compiles them separately. These are authored labels, not recovered

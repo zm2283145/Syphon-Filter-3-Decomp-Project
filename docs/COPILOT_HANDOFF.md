@@ -1,5 +1,24 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 34
+
+The US report adds 236 game-code bytes: **797,476 / 1,150,196 (69.33%)**
+across 2,898 placements. Data, SDK credit and regional ledgers are unchanged.
+
+`SF3FOG_Jungle3ObjectEvent` matches the entire retail JUNGLE3 callback at
+`+0xCB0..+0xD9C` using the existing PSX compiler profile. The native installer
+materializes the callback entry at `+0xDA0/+0xDA4`; no direct edge enters its
+interior. Unlike the earlier CDK draft, the PSX build reproduces both hook
+address loads and the native setup-call delay slot. Its four zero alignment
+bytes are not credited. The verifier checks address-only same-module code
+references separately from direct calls. The installer remains uncredited.
+
+SF1 `cb284f3027c619626331eb4db2db258522e430e9` adds a 12-byte particle
+setter. Its GP-relative byte-store and return sequence occurs in SF3 as the
+tail of the already-owned 32-byte `ParticleTaserSetTarget`, which also handles
+negative targets. No new standalone SF3 match was admitted. SF2 remained at
+`9644fc6e4a6be952ee201645ed2ca7f2d48e69fa`.
+
 ## December 10 matching round 33
 
 The US report adds 968 code bytes: **797,240 / 1,150,196 (69.31%)** across

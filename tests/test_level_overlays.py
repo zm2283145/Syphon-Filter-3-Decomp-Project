@@ -20,11 +20,11 @@ class LevelOverlayTests(unittest.TestCase):
     def test_partitions_unique_modules_without_data_or_copy_credit(self):
         units = progress.level_overlay_units()
         self.assertEqual(sum(row["size"] for row in units), 9748)
-        self.assertEqual(sum(row["size"] for row in units if row["recovered"]), 604)
-        self.assertEqual(sum(row["recovered"] for row in units), 8)
+        self.assertEqual(sum(row["size"] for row in units if row["recovered"]), 840)
+        self.assertEqual(sum(row["recovered"] for row in units), 9)
         self.assertEqual(sum(row["size"] for row in units if row["file"] == "FOG/GENERIC.OVL"), 8)
         self.assertEqual(progress.category_totals(units, 0, 0)["level_overlay_code"],
-                         [9748, 604, 0, 0])
+                         [9748, 840, 0, 0])
         for module in progress.level_modules():
             ranges = [(row["offset"], row["offset"] + row["size"])
                       for row in units if row["file"] == "FOG/" + module["name"]]
@@ -39,10 +39,10 @@ class LevelOverlayTests(unittest.TestCase):
             matcher.build_worker(manifest)
         compiled = [call.args[0]["functions"] for call in compile_worker.call_args_list]
         self.assertEqual(len(compiled), 5)
-        self.assertEqual([len(rows) for rows in compiled], [1, 1, 1, 2, 3])
+        self.assertEqual([len(rows) for rows in compiled], [1, 1, 1, 3, 3])
         self.assertEqual([[row["address"] for row in rows] for rows in compiled],
                          [["0x80150978"], ["0x80150978"], ["0x80150978"],
-                          ["0x80150D08", "0x8015156C"],
+                          ["0x80150D08", "0x8015156C", "0x80151600"],
                           ["0x80150980", "0x80150E68", "0x80150EDC"]])
         self.assertNotEqual(compiled[0][0]["module"], compiled[1][0]["module"])
 
@@ -155,6 +155,34 @@ class LevelOverlayTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             matcher.verify_function_references(cross_module, bytes(4) + code, native)
         native.assert_not_called()
+
+    def test_function_address_requires_a_consecutive_same_module_binding(self):
+        name = "sf3_fog_jungle3_first_hook"
+        for field, value in (("binding", "call"), ("module", "AFRICA2.OVL"),
+                             ("file_offset", 68), ("sites", [76, 84])):
+            manifest = progress.level_functions()
+            row = next(r for r in manifest["functions"] if r["name"] == "SF3FOG_Jungle3ObjectEvent")
+            if field == "sites":
+                row["symbol_sites"][name] = value
+            else:
+                row["function_references"][name][field] = value
+            with self.subTest(field=field), patch("overlay_progress.LEVEL_FUNCTIONS") as path:
+                path.read_text.return_value = json.dumps(manifest)
+                with self.assertRaises(ValueError):
+                    progress.level_functions()
+
+    def test_native_function_address_checks_signed_pair_and_destination_register(self):
+        binding = {"binding": "address"}
+        row = {"size": 8, "symbol_sites": {"hook": [0, 4]},
+               "function_references": {"hook": binding},
+               "linker_symbols": {"hook": "0x80158990"}}
+        body = struct.pack("<II", 0x3C058016, 0x24A58990)
+        matcher.verify_function_bindings(dict(row, target_sha256=hashlib.sha256(body).hexdigest()), body)
+        for low_word in (0x24A78990, 0x34A58990, 0x24A58994):
+            body = struct.pack("<II", 0x3C058016, low_word)
+            with self.subTest(low_word=low_word), self.assertRaises(ValueError):
+                matcher.verify_function_bindings(
+                    dict(row, target_sha256=hashlib.sha256(body).hexdigest()), body)
 
     def test_raw_provenance_bytes_survive_autocrlf_checkout(self):
         with tempfile.TemporaryDirectory() as directory:

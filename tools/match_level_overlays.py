@@ -21,7 +21,8 @@ def verify_function_bindings(row, body):
     if len(body) != row["size"] or digest(body) != row["target_sha256"]:
         raise ValueError("Original complete level function fingerprint changed")
     for name, sites in row["symbol_sites"].items():
-        if name in row.get("function_references", {}):
+        reference = row.get("function_references", {}).get(name)
+        if reference is not None and reference.get("binding", "call") == "call":
             instruction = int.from_bytes(body[sites[0]:sites[0] + 4], "little")
             target = int(row["linker_symbols"][name], 16)
             if instruction != 0x0C000000 | ((target & 0x0FFFFFFF) >> 2):
@@ -31,6 +32,13 @@ def verify_function_bindings(row, body):
         low = store & 0xFFFF
         low = low - 0x10000 if low & 0x8000 else low
         address = ((upper & 0xFFFF) << 16) + low
+        if reference is not None:
+            register = (upper >> 16) & 31
+            if (upper >> 26 != 15 or (upper >> 21) & 31 or not register or store >> 26 != 9
+                    or (store >> 21) & 31 != register or (store >> 16) & 31 != register
+                    or address != int(row["linker_symbols"][name], 16)):
+                raise ValueError("Native level function-address binding changed")
+            continue
         writes = row.get("minimum_write_bytes", {})
         reads = row.get("minimum_read_bytes", {})
         widths = {40: 1, 41: 2, 43: 4} if name in writes else {32: 1, 36: 1, 33: 2, 37: 2, 35: 4}

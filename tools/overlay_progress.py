@@ -103,7 +103,7 @@ def level_functions():
                 or not (ROOT / source).resolve().is_relative_to(ROOT.resolve())
                 or not (ROOT / source).is_file()):
             raise ValueError("Invalid level C source path")
-        if row["compiler"] != "gcc-2.7.2-cdk" or row["assembler_flags"] != []:
+        if row["compiler"] not in {"gcc-2.7.2-cdk", "gcc-2.7.2-psx"} or row["assembler_flags"] != []:
             raise ValueError("Level C must preserve its qualified compiler profile")
         if (len(row["target_sha256"]) != 64
                 or any(c not in "0123456789abcdef" for c in row["target_sha256"])):
@@ -124,6 +124,9 @@ def level_functions():
             if name in references:
                 reference = references[name]
                 size = reference["size"]
+                binding = reference.get("binding", "call")
+                if binding not in ("call", "address") or (binding == "address" and "module" not in reference):
+                    raise ValueError("Invalid native level function binding")
                 if "module" in reference:
                     start = reference.get("file_offset")
                     if (reference["module"] != row["module"] or type(start) is not int
@@ -141,9 +144,10 @@ def level_functions():
                         or absolute < code_start or absolute + size > code_end
                         or len(reference["sha256"]) != 64
                         or any(c not in "0123456789abcdef" for c in reference["sha256"])
-                        or len(sites) != 1 or type(sites[0]) is not int
-                        or sites[0] < 0 or sites[0] & 3 or sites[0] + 4 > row["size"]):
-                    raise ValueError("Invalid native level callee reference")
+                        or len(sites) != (2 if binding == "address" else 1)
+                        or any(type(i) is not int or i < 0 or i & 3 or i + 4 > row["size"] for i in sites)
+                        or (binding == "address" and sites[1] != sites[0] + 4)):
+                    raise ValueError("Invalid native level function reference")
                 continue
             width = (writes if name in writes else reads)[name]
             if type(width) is not int or width not in (1, 2, 4):

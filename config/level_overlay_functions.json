@@ -162,6 +162,74 @@
       "source_provenance": "Own authored bounded label, not original name/type/layout/prototype/return/ABI/runtime guarantee. BEFORE C actualimage/all19FOG/mainINITbase/module/code pins; root148, localcallee1828 and pointer-reference236 wholeunique/closedCFG/allinstructionsreachable; genuine A3 entry materializations568/56C andD04/D08 before same80079AEC JAL;1526recursiveJSON zero priorC/nonmatch conflicts. SignedLH inputguestaddress24+14 must equal18; unsigned modulo32 gateword8012D880 minus16 must be<2, so only16/17. Onlythen canonicalactorword8012D79C ->guestaddress12 -> fourword16-byte localcopy using existing SfOffset4 view; genuine JAL124/delay128 to same-module1828 with originalA0/local16/A2=1. Minimuminput28natural4/state16natural2/actor16natural4/copied16natural4 views, no new nullguards/owner/capacity/type guarantee. No rootglobalwrites/data allocation, no localcallee1828/neighbor236/copy/tail/header/data credit. FIRSTordinaryprivate CDK/default-G0/noGP whole148 exact0.934974946s; unchangedpublic/no variants/newtypes/qualifiers/barriers/newflags/compilerforcing. General binder now explicitly validates same-module code identity/fileoffset/runtimeaddress/wholehash and true JAL separately from main-native callees; no profile/alignment change or held-installer retry."
     },
     {
+      "name": "SF3FOG_Jungle3ObjectEvent",
+      "module": "JUNGLE3.OVL",
+      "source_path": "src/recovered/fog_jungle3_object_event.c",
+      "source_project": "sf3_reconstruction_from_actual_retail_level_overlay",
+      "file_offset": 3248,
+      "size": 236,
+      "sector_sha256": "15cc64d9eaee507ce9d7baf00f900c1c72d985bd2934ce2fdc55c6e6164692d2",
+      "target_sha256": "1075a3970c703ecef5adf194320391b2fa0e63da5b62d0bc5af6d0fb58445e74",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "InitGlobal_80121BFC": "0x80121BFC",
+        "sf3_fog_jungle3_first_object": "0x80151740",
+        "sf3_fog_jungle3_second_object": "0x80151770",
+        "sf3_fog_jungle3_event_flag": "0x80151778",
+        "sf3_fog_jungle3_first_hook": "0x80150990",
+        "SF3FOG_Jungle3GatedVectorCall": "0x8015156C",
+        "npcSetupHooks": "0x80079AEC",
+        "npcCrouchRelease": "0x80089DE8"
+      },
+      "symbol_sites": {
+        "InitGlobal_80121BFC": [28, 32],
+        "sf3_fog_jungle3_first_object": [92, 96],
+        "sf3_fog_jungle3_second_object": [208, 212],
+        "sf3_fog_jungle3_event_flag": [120, 124],
+        "sf3_fog_jungle3_first_hook": [76, 80],
+        "SF3FOG_Jungle3GatedVectorCall": [84, 88],
+        "npcSetupHooks": [100],
+        "npcCrouchRelease": [128]
+      },
+      "minimum_read_bytes": {"InitGlobal_80121BFC": 4},
+      "minimum_write_bytes": {
+        "sf3_fog_jungle3_first_object": 4,
+        "sf3_fog_jungle3_second_object": 4,
+        "sf3_fog_jungle3_event_flag": 1
+      },
+      "function_references": {
+        "sf3_fog_jungle3_first_hook": {
+          "binding": "address",
+          "module": "JUNGLE3.OVL",
+          "file_offset": 64,
+          "address": "0x80150990",
+          "size": 888,
+          "sha256": "05fec8817a858b46d8558cec2c9e4a6fa98b55a81f19eb38c28f4ded16580d97"
+        },
+        "SF3FOG_Jungle3GatedVectorCall": {
+          "binding": "address",
+          "module": "JUNGLE3.OVL",
+          "file_offset": 3100,
+          "address": "0x8015156C",
+          "size": 148,
+          "sha256": "ec19a9fb55012805a35864d0f50860620fded6a8cd9c5d93c116bc598cf45333"
+        },
+        "npcSetupHooks": {
+          "address": "0x80079AEC",
+          "size": 72,
+          "sha256": "e53865226afbc8f7d1618e045b6e191708af648414c5d084ab36f603338635ea"
+        },
+        "npcCrouchRelease": {
+          "address": "0x80089DE8",
+          "size": 140,
+          "sha256": "66306d53235f6e93af17696204d45ccb40ee620a4fb2475515fc7b634117fbf2"
+        }
+      },
+      "unowned_alignment_pad": {"bytes": 4},
+      "source_provenance": "Authored from the pinned retail JUNGLE3 sector. Entry at +0xCB0 follows a complete return and is materialized by the separate installer at +0xDA0/+0xDA4. The callback ends at +0xD9C before that installer's prologue. Existing PSX compiler emits all 236 native bytes with a four-byte unowned zero pad. The neutral name, minimum field views and address-only hook references claim no original types, new data, referenced-hook or installer credit."
+    },
+    {
       "name": "SF3FOG_Arena1ResetState",
       "module": "ARENA1.OVL",
       "source_path": "src/recovered/fog_arena1_reset_state.c",
