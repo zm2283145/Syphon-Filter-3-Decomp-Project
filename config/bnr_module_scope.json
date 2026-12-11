@@ -2549,6 +2549,19 @@
           "source_provenance": "Independently reconstructed from verified US OBJ_VEH.BNR. Moves an active fire effect or starts a new one. There is a second caller at +0x2460."
         },
         {
+          "name": "SF3ObjVehHideParticleFire",
+          "file_offset": 10440,
+          "size": 92,
+          "source_path": "src/recovered/obj_veh_hide_particle_fire.c",
+          "target_sha256": "f9aea928a93d57db35139e13561707ca7560041ce1b253461fd4e96d231b8f20",
+          "linker_symbols": {"gameObjectsInfo": "0x80121BFC", "ParticleFireHide": "0x80073250"},
+          "call_sites": {"ParticleFireHide": [68]},
+          "main_word_loads": {"gameObjectsInfo": {"sites": [36, 40], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"}},
+          "relative_entry_chain": [[1372, 10440]],
+          "incoming_sha256": "723adddce4fa87668b3d9037c814c9015e65c0c7d0d46779a72b902352320c17",
+          "source_provenance": "Independently reconstructed from verified US OBJ_VEH.BNR. Hides a registered particle fire using the object's low 12-bit ID. Further native callers are at +0xFF4 and +0x2774."
+        },
+        {
           "name": "SF3ObjVehDestroyContact",
           "file_offset": 10532,
           "size": 128,

@@ -1,5 +1,14 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 77
+
+The OBJ_VEH fire cleanup matches `[+0x28C8, +0x2924)`, adding
+92 overlay bytes for **804,368 / 1,150,196 (69.93%)** across 2,950
+matched placements. The verified dispatcher call at `+0x55C` reaches
+the helper. It checks the signed fire field in the `gameObjectsInfo`
+record and calls `ParticleFireHide` with the low 12 bits of the object
+ID. No new data, regional, or SDK credit.
+
 ## December 10 matching round 76
 
 The OBJ_PARA route reader matches `[+0x2394, +0x2430)`, adding
