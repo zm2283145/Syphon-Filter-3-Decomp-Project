@@ -8,7 +8,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 import overlay_progress as progress  # noqa: E402
-from match_bnr_modules import local_call_targets, verify_body, verify_parts_callback, verify_timer_entry  # noqa: E402
+from match_bnr_modules import (  # noqa: E402
+    local_call_targets, verify_body, verify_init_guard, verify_parts_callback, verify_timer_entry,
+)
 
 
 class BnrModuleScopeTests(unittest.TestCase):
@@ -16,7 +18,7 @@ class BnrModuleScopeTests(unittest.TestCase):
         modules = progress.bnr_modules()
         self.assertEqual(len(modules), 26)
         units = progress.bnr_overlay_units()
-        self.assertEqual(len(units), 99)
+        self.assertEqual(len(units), 100)
         self.assertEqual(sum(unit["size"] for unit in units), 73008)
         recovered = [unit for unit in units if unit["recovered"]]
         self.assertEqual([(u["file"], u["offset"], u["size"]) for u in recovered],
@@ -25,8 +27,10 @@ class BnrModuleScopeTests(unittest.TestCase):
                           ("BNR/OBJ_DORP.BNR", 0xCE8, 216), ("BNR/OBJ_EFX.BNR", 0, 488)] +
                          [("BNR/OBJ_ELEV.BNR", 0x748, 88), ("BNR/OBJ_ELEV.BNR", 0x7A0, 88),
                           ("BNR/OBJ_ELEV.BNR", 0x90C, 132), ("BNR/OBJ_ELEV.BNR", 0x990, 124)] +
-                         [("BNR/OBJ_GLSS.BNR", 0x4B4, 128), ("BNR/OBJ_GLSS.BNR", 0x7AC, 152),
-                          ("BNR/OBJ_GLSS.BNR", 0x844, 140), ("BNR/OBJ_INTR.BNR", 0x140C, 128)] +
+                         [("BNR/OBJ_FIRE.BNR", 0, 576),
+                          ("BNR/OBJ_GLSS.BNR", 0x4B4, 128), ("BNR/OBJ_GLSS.BNR", 0x7AC, 152),
+                          ("BNR/OBJ_GLSS.BNR", 0x844, 140), ("BNR/OBJ_INTR.BNR", 0x140C, 128),
+                          ("BNR/OBJ_LIR.BNR", 0x198, 152)] +
                          [("BNR/OBJ_LIT.BNR", 0x7D0, 40), ("BNR/OBJ_LIT.BNR", 0x7F8, 32),
                           ("BNR/OBJ_LIT.BNR", 0x818, 396), ("BNR/OBJ_LIT.BNR", 0x9A4, 240),
                           ("BNR/OBJ_LIT.BNR", 0xA94, 104),
@@ -36,7 +40,8 @@ class BnrModuleScopeTests(unittest.TestCase):
                            (0x2114, 172), (0x2394, 156),
                            (0x2430, 92), (0x2A14, 48),
                            (0x2A44, 20), (0x2A58, 32))] +
-                         [("BNR/OBJ_SNOW.BNR", 0x5C0, 180), ("BNR/OBJ_SNOW.BNR", 0x674, 216),
+                         [("BNR/OBJ_SND.BNR", 0, 548),
+                          ("BNR/OBJ_SNOW.BNR", 0x5C0, 180), ("BNR/OBJ_SNOW.BNR", 0x674, 216),
                           ("BNR/OBJ_SNOW.BNR", 0x74C, 64)] +
                          [("BNR/OBJ_SWIT.BNR", 0, 2504)] +
                          [("BNR/OBJ_TGT.BNR", 0x5E4, 108), ("BNR/OBJ_TGT.BNR", 0x720, 304),
@@ -44,7 +49,7 @@ class BnrModuleScopeTests(unittest.TestCase):
                           ("BNR/OBJ_TGT.BNR", 0xCF0, 112),
                           ("BNR/OBJ_TGT.BNR", 0xD60, 84)] +
                          [("BNR/OBJ_VEH.BNR", start, size) for start, size in
-                          ((0xC84, 84), (0xD88, 108), (0xDF4, 20), (0xE08, 32), (0xE28, 180), (0xEDC, 160),
+                          ((0xC84, 84), (0xCD8, 176), (0xD88, 108), (0xDF4, 20), (0xE08, 32), (0xE28, 180), (0xEDC, 160),
                            (0x13C8, 72), (0x1410, 108), (0x15F0, 184), (0x16A8, 80),
                            (0x221C, 68), (0x2260, 68), (0x22A4, 500), (0x2498, 64),
                            (0x24D8, 180), (0x258C, 104), (0x25F4, 104),
@@ -280,30 +285,44 @@ class BnrModuleScopeTests(unittest.TestCase):
                         verify_body(row, body)
 
     def test_init_dispatch_requires_message_guard_and_owned_code_address_shape(self):
-        words = [0x3C04800B, 0x2484DFA0, 0x14830002, 0x24020002, 0,
+        words = [0x3C04800B, 0x2484DFA0, 0x14830003, 0x24020002, 0x04010005, 0,
                  0x14820003, 0, 0x0C059EB0, 0, 0x03E00008, 0]
         for index, replacement, valid in (
             (None, None, True),
             (1, 0x8C84DFA0, False),
             (2, 0x14830001, False),
             (3, 0x24020005, False),
-            (5, 0x14820002, False),
-            (7, 0x0C059EB1, False),
+            (6, 0x14820002, False),
+            (8, 0x0C059EB1, False),
         ):
             with self.subTest(index=index):
                 variant = words.copy()
                 if index is not None:
                     variant[index] = replacement
-                body = struct.pack("<11I", *variant)
+                body = struct.pack("<12I", *variant)
                 row = dict(size=len(body), file_offset=0, target_sha256=hashlib.sha256(body).hexdigest(),
                            call_sites={}, linker_symbols={"callback": "0x800ADFA0", "init": "0x80167AC0"},
                            main_code_addresses={"callback": [0, 4]},
-                           init_call={"symbol": "init", "site": 28, "guard": 20, "message": 12})
+                           init_call={"symbol": "init", "site": 32, "guard": 24, "message": 12})
                 if valid:
                     verify_body(row, body)
                 else:
                     with self.assertRaises(ValueError):
                         verify_body(row, body)
+
+    def test_init_guard_requires_each_taken_entry_to_set_message_two(self):
+        words = [0x14830005, 0x24020002, 0x1C800003, 0x24020002, 0x04010005, 0,
+                 0x14820003, 0, 0x0C059EB0, 0, 0x03E00008, 0]
+        row = {"file_offset": 0, "init_call": {"site": 32, "guard": 24, "message": 4,
+                                             "additional_messages": [12]}}
+        self.assertEqual(verify_init_guard(row, struct.pack("<12I", *words)), 32)
+        for index, value in ((3, 0x24020005), (4, 0), (4, 0x04010001)):
+            with self.subTest(index=index, value=value), self.assertRaises(ValueError):
+                variant = [*words[:index], value, *words[index + 1:]]
+                verify_init_guard(row, struct.pack("<12I", *variant))
+        del row["init_call"]["additional_messages"]
+        with self.assertRaisesRegex(ValueError, "Unverified branch"):
+            verify_init_guard(row, struct.pack("<12I", *words))
 
     def test_bss_indexed_load_excludes_initialized_and_overlay_regions(self):
         for upper, load, address, valid in (

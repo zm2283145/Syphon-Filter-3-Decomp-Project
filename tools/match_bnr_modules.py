@@ -122,10 +122,30 @@ def verify_init_guard(row, body):
             or branch >> 26 != 5 or len(inputs) != 2 or 0 in inputs or test_register not in inputs
             or branch_target(branch, guard) <= site + 4):
         raise ValueError("Invalid BNR message-2 INIT guard")
-    if message != guard - 4:
-        entry = word(body, message - 4)
-        if entry >> 26 not in (4, 5) or branch_target(entry, message - 4) != guard:
+    messages = (message, *init_call.get("additional_messages", []))
+    if len(set(messages)) != len(messages):
+        raise ValueError("Duplicate BNR INIT guard setup")
+    entries = set()
+    for setup in messages:
+        if not 0 < setup < guard or word(body, setup) != load:
+            raise ValueError("Invalid BNR INIT guard setup")
+        if setup == guard - 4:
+            continue
+        entry = word(body, setup - 4)
+        if entry >> 26 not in (4, 5, 6, 7) or branch_target(entry, setup - 4) != guard:
             raise ValueError("Invalid BNR INIT guard entry")
+        entries.add(setup - 4)
+    branches = {offset: branch_target(word(body, offset), offset)
+                for offset in range(0, len(body), 4)
+                if word(body, offset) >> 26 in (1, 4, 5, 6, 7)}
+    if entries != {offset for offset, target in branches.items() if target == guard}:
+        raise ValueError("Unverified branch into BNR INIT guard")
+    if guard - 4 not in messages and (
+        word(body, guard - 8) >> 16 not in (0x0401, 0x1000)
+        or branches[guard - 8] <= site + 4
+        or guard - 4 in branches.values()
+    ):
+        raise ValueError("Unverified fallthrough into BNR INIT guard")
     word(body, site + 4)
     return site
 

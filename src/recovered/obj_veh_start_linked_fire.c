@@ -30,7 +30,8 @@ extern uint8_t *gameObjectsInfo;
 extern uint8_t **gGobjArray;
 extern void ObjectSmallFireSndStart(uint8_t *object);
 extern void SF3ObjVehStartFireSound(uint8_t *object);
-extern void SF3ObjVehSpawnLinkedFire(uint8_t *object);
+struct VehicleSpawnObject;
+extern void SF3ObjVehSpawnLinkedFire(const struct VehicleSpawnObject *object);
 
 void SF3ObjVehStartLinkedFire(uint8_t *object, int32_t flags)
 {
@@ -45,6 +46,6 @@ void SF3ObjVehStartLinkedFire(uint8_t *object, int32_t flags)
             SF3ObjVehStartFireSound(object);
         }
     } else {
-        SF3ObjVehSpawnLinkedFire(object);
+        SF3ObjVehSpawnLinkedFire((const struct VehicleSpawnObject *)object);
     }
 }

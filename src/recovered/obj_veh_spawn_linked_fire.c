@@ -10,7 +10,7 @@ typedef struct {
     VehicleTransform *transform;
 } VehicleModel;
 
-typedef struct {
+typedef struct VehicleSpawnObject {
     uint8_t flags[2];
     int16_t id;
     uint8_t reserved[4];

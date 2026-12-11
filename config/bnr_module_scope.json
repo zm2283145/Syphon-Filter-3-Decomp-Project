@@ -562,6 +562,8 @@
     },
     {
       "id": "OBJ_FIRE",
+      "class_name_address": "0x8010BB88",
+      "dispatch_kinds": [26, 27, 28, 29],
       "category_id": "overlay_obj_fire",
       "name": "OBJ_FIRE.BNR",
       "file": "BNR/OBJ_FIRE.BNR",
@@ -573,6 +575,36 @@
         "end": "0x240",
         "sha256": "4f6ddabd201a7ad698bb71db5e50f54b69ef286a0145df48bd35729de3f6efab"
       },
+      "functions": [
+        {
+          "name": "SF3ObjFireDispatch",
+          "file_offset": 0,
+          "size": 576,
+          "source_path": "src/recovered/obj_fire_dispatch.c",
+          "target_sha256": "4f6ddabd201a7ad698bb71db5e50f54b69ef286a0145df48bd35729de3f6efab",
+          "assembler_flags": ["--pic-local-jumps"],
+          "linker_symbols": {
+            "CobjAddCollisionBoxGobj": "0x80099DC4", "CobjRemoveCollisionBoxGobj": "0x80099E14",
+            "ParticleFireShow": "0x80072DF4", "ParticleFireHide": "0x80073250",
+            "ObjectSmallFireSndStart": "0x80048494", "ObjectSmallFireSndStop": "0x800484D0",
+            "SysPostMessage": "0x8002B608", "FIREObjInit": "0x80165A70",
+            "gameObjectsInfo": "0x80121BFC", "gGobjArray": "0x80121C00", "D_801223DC": "0x801223DC"
+          },
+          "call_sites": {
+            "CobjAddCollisionBoxGobj": [244], "CobjRemoveCollisionBoxGobj": [308],
+            "ParticleFireShow": [264], "ParticleFireHide": [320],
+            "ObjectSmallFireSndStart": [272], "ObjectSmallFireSndStop": [328], "SysPostMessage": [444]
+          },
+          "main_word_loads": {
+            "gameObjectsInfo": {"sites": [72, 76], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"},
+            "gGobjArray": {"sites": [24, 28], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"}
+          },
+          "main_bss_direct_accesses": {"D_801223DC": [["load_byte", 400, 404]]},
+          "init_call": {"symbol": "FIREObjInit", "site": 540, "guard": 532, "message": 476, "additional_messages": [500]},
+          "incoming_sha256": "3de5ff81973fea7f61664cd616157c492e685c3b199caf4009815c710fff5103",
+          "source_provenance": "MIT-licensed SF2 source src/recovered/bnr_obj_fire.c (blob 720c5f807ff6b6b3949bc6928ca860cbc98cd21c), independently matched to the SF3 packed fire dispatcher and its two message-2 guard setup paths."
+        }
+      ],
       "tail_nonzero": false,
       "placements": [
         {
@@ -1377,6 +1409,7 @@
     },
     {
       "id": "OBJ_LIR",
+      "class_name_address": "0x8010BA70",
       "category_id": "overlay_obj_lir",
       "name": "OBJ_LIR.BNR",
       "file": "BNR/OBJ_LIR.BNR",
@@ -1388,6 +1421,23 @@
         "end": "0x230",
         "sha256": "e2446db4cb6d40199c268f4beaf9a4ebe2e4d40af45e0c09e844f87308823263"
       },
+      "functions": [
+        {
+          "name": "SF3ObjLirSwitch",
+          "file_offset": 408,
+          "size": 152,
+          "source_path": "src/recovered/obj_lir_switch.c",
+          "target_sha256": "526a47cf3221793d7585636561a716cfda5306e10ab5e80812365f80be8ecb2a",
+          "assembler_flags": ["--pic-local-jumps"],
+          "linker_symbols": {"ObjectSetLightState": "0x80048684", "MultiPlayerIRLensFlare": "0x80042BC0", "gameObjectsInfo": "0x80121BFC"},
+          "call_sites": {"ObjectSetLightState": [60], "MultiPlayerIRLensFlare": [128]},
+          "main_word_loads": {"gameObjectsInfo": {"sites": [112, 116], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"}},
+          "relative_entry_chain": [[336, 408]],
+          "incoming_sha256": "3518bb88b57cd946c1d21c5cb40b33053f62a5c85a6e18b06cfb05633e5ec398",
+          "unowned_alignment_pad": {"bytes": 8},
+          "source_provenance": "MIT-licensed SF2 OBJ_LIR_0198 in src/recovered/bnr_obj_lir.c (blob f8477820f8152594900a16d37c9536a458838baf), independently matched to SF3 using its own IR flare and light-state callees. Does not claim the enclosing dispatcher."
+        }
+      ],
       "tail_nonzero": false,
       "placements": [
         {
@@ -2190,6 +2240,8 @@
     },
     {
       "id": "OBJ_SND",
+      "class_name_address": "0x8010BD0C",
+      "dispatch_kinds": [6, 20, 127, 130, 131],
       "category_id": "overlay_obj_snd",
       "name": "OBJ_SND.BNR",
       "file": "BNR/OBJ_SND.BNR",
@@ -2201,6 +2253,33 @@
         "end": "0x224",
         "sha256": "5e29f9c402977d9eafd9c339513e3ac6fe328af17ae0d04f740e8211fe1384c5"
       },
+      "functions": [
+        {
+          "name": "SF3ObjSndDispatch",
+          "file_offset": 0,
+          "size": 548,
+          "source_path": "src/recovered/obj_snd_dispatch.c",
+          "target_sha256": "5e29f9c402977d9eafd9c339513e3ac6fe328af17ae0d04f740e8211fe1384c5",
+          "assembler_flags": ["--pic-local-jumps"],
+          "linker_symbols": {
+            "ObjectIDGetPosition": "0x80044FA4", "ObjectBigFireSndStart": "0x8004857C",
+            "ObjectBigFireSndStop": "0x800485E0", "SysPlaySong": "0x8008FA58",
+            "SysSoundPlayPeriodicSong": "0x800912FC", "SysStopSong": "0x8008FCD8",
+            "SysSoundStopPeriodicSong": "0x8009132C", "SysPostMessage": "0x8002B608",
+            "SOUNDObjInit": "0x80167890", "gameObjectsInfo": "0x80121BFC"
+          },
+          "call_sites": {
+            "ObjectIDGetPosition": [128], "ObjectBigFireSndStart": [228], "ObjectBigFireSndStop": [356],
+            "SysPlaySong": [188], "SysSoundPlayPeriodicSong": [212], "SysStopSong": [316],
+            "SysSoundStopPeriodicSong": [340], "SysPostMessage": [488]
+          },
+          "main_word_loads": {"gameObjectsInfo": {"sites": [24, 28], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"}},
+          "init_call": {"symbol": "SOUNDObjInit", "site": 516, "guard": 504, "message": 412},
+          "incoming_sha256": "6795d76b850e66d7b1671d4ea560604d0e808160ec5364d7a248c40ac2530ac7",
+          "unowned_alignment_pad": {"bytes": 12},
+          "source_provenance": "MIT-licensed SF2 source src/recovered/bnr_obj_snd.c (blob b073641c740c91c5d9be7e7efbb4d9e45f20a652), independently matched to the SF3 packed sound dispatcher and guarded INIT call."
+        }
+      ],
       "tail_nonzero": false,
       "placements": [
         {
@@ -2728,6 +2807,20 @@
           "relative_entry_chain": [[2236, 3964], [4056, 3204]],
           "incoming_sha256": "c85c19114d943779ae9215e541a2d2eebd3d8fff6d172850da1c4bea590082c6",
           "source_provenance": "Independently reconstructed from verified US OBJ_VEH.BNR. Replaces one flag nibble and makes the native animation-detail show call when the required flag is set."
+        },
+        {
+          "name": "SF3ObjVehUpdateHealthTier",
+          "file_offset": 3288,
+          "size": 176,
+          "source_path": "src/recovered/obj_veh_update_health_tier.c",
+          "target_sha256": "a899c6740c546c5a0fd965dc8b1b61f0c162fcb039d481d27ece6e66f12d5e49",
+          "assembler_flags": ["--pic-local-jumps"],
+          "linker_symbols": {},
+          "call_sites": {},
+          "local_call_sites": {"SF3ObjVehSpawnLinkedFire": [152]},
+          "relative_entry_chain": [[2176, 3288]],
+          "incoming_sha256": "a1b317ce0c83d62f25155db3fd919017e32e64d879567e584d569e8f821926bd",
+          "source_provenance": "Independently reconstructed from verified US OBJ_VEH.BNR. Updates the health tier and uses the matched linked-fire spawn when entering tier 1."
         },
         {
           "name": "SF3ObjVehModeAllowed",

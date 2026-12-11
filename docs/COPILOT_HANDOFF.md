@@ -1,5 +1,15 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 11 matching round 92
+
+The OBJ_FIRE dispatcher (576 bytes), OBJ_SND dispatcher (548), OBJ_LIR
+light switch (152), and OBJ_VEH health tier (176) add **1,452 exact US
+overlay bytes** for **814,300 / 1,150,196 (70.80%)** across 2,978 matched
+placements. FIRE and SND use already-owned INIT routines; both native FIRE
+branch entries into the message-2 guard are verified. The three SF2 ports
+retain their MIT notices. Twenty compiler fill bytes are excluded. No new
+data, regional, or SDK credit.
+
 ## December 11 matching round 91
 
 The OBJ_VEH linked-fire start (176 bytes), stop (128), and spawn (316),
