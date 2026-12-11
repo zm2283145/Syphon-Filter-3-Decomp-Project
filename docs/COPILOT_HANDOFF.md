@@ -1,5 +1,15 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 11 matching round 109
+
+`iPlayerHandleWeapons` (624 B) and `EGSDisplayCalculateHMDTerrainLighting`
+(524 B) add **1,148 unique US MAIN bytes**, reaching **833,960 /
+1,150,196 (72.51%)** across 3,014 matched placements. Both pinned MIT
+SF2 adaptations match their full SF3 retail bodies and bind to verified
+providers. The exact 736-byte `iCollisionGobj2Faces` remains uncredited
+pending its native providers at `0x80099420` and `0x800B8E60`. No SDK,
+data, or regional credit changes.
+
 ## December 11 matching round 108
 
 `playerWeaponActionUpdate` adds **1,124 unique US MAIN bytes**, reaching

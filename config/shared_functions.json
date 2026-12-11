@@ -1728,6 +1728,42 @@
       "unowned_alignment_pad": {"bytes": 12}
     },
     {
+      "name": "EGSDisplayCalculateHMDTerrainLighting",
+      "source_path": "src/recovered/egs_display_calculate_hmd_terrain_lighting.c",
+      "address": "0x800194A8",
+      "size": 524,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": ["--expand-div"],
+      "linker_symbols": {
+        "EGSFrameGetPosition": "0x800257A8",
+        "EGSDisplayPointColor": "0x8001C1EC"
+      },
+      "unowned_alignment_pad": {"bytes": 4},
+      "target_sha256": "f840534354cbd1be878ed46ca0b5abe1714be0d40a88fbefda7d22a3699ec1df",
+      "source_provenance": "MIT-licensed SF2 matched C, sf2_sweep_round33.c at 67eca5b3ef3f81f974f5f954f6c8be3c6e65728f (blob 344fbbf0479d5e86cb539557f9585b13b73e084f); independently exact against SF3 USA MAIN with verified SF3 callees."
+    },
+    {
+      "name": "iPlayerHandleWeapons",
+      "source_path": "src/recovered/i_player_handle_weapons.c",
+      "address": "0x8003F9B8",
+      "size": 624,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": ["--dont-force-G0"],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gExeTick": "0x80122354",
+        "playerWeaponActionPending": "0x80122348",
+        "playerWeaponActionReady": "0x80132B7C",
+        "gPlayerActionRecordA": "0x80121D5C",
+        "gPlayerActionRecordB": "0x80121D68",
+        "LOSGetOverrideValue": "0x80085B80",
+        "SysPostMessage": "0x8002B608",
+        "playerWeaponActionUpdate": "0x8003EBAC"
+      },
+      "target_sha256": "f9ff6bf24d23e92444b36a5979394c738d9ff44a1b51c8a3f943b11e18aeeea7",
+      "source_provenance": "MIT-licensed SF2 matched C, sf2_player_handle_weapons.c at 67eca5b3ef3f81f974f5f954f6c8be3c6e65728f (blob bb93e6d9c0b1bb05d917d2f4e33893a3dc75d90a); adapted action IDs and message cases to SF3 retail. Independently exact against SF3 USA MAIN."
+    },
+    {
       "name": "playerWeaponActionUpdate",
       "source_path": "src/recovered/player_weapon_action_update.c",
       "address": "0x8003EBAC",
