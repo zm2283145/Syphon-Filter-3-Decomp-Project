@@ -1,5 +1,14 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 50
+
+`SF3ObjParaUpdateMode` matches `[+0x2A8, +0x2D4)` in OBJ_PARA, adding
+44 overlay bytes for **800,692 / 1,150,196 (69.61%)** across 2,917 matched
+placements. The relative call at `+0x28C` binds the helper. It preserves
+the high flag bit while updating mode and looks up a word in MAIN at
+`0x80116D10`. The native instructions and first table word bind the
+address, not the table length. No new data, regional, or SDK credit.
+
 ## December 10 matching round 49
 
 `SF3ObjParaClearMainWords` matches `[+0x1BC, +0x1D4)` in OBJ_PARA,

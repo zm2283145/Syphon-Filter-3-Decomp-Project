@@ -39,5 +39,8 @@ and verifies that both yield the original bytes. To check the native packed plac
 dispatcher and call bindings as well, run `python tools/match_bnr_modules.py --image IMAGE --target-exe EXE`.
 Declared MAIN BSS word stores must also match their native LUI/SW pair and fall within
 the retail BSS range; the store targets do not receive data credit.
+Declared indexed word loads verify the scaling and address instructions against the
+initialized MAIN range. A native first-word fingerprint binds the table base without
+claiming its extent or giving it data credit.
 Extract with `docs/formats/tools/rff.py DLF.RFF -x OUT` or use
 `docs/formats/tools/hog.py` on the region at header +0x6C.

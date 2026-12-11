@@ -31,17 +31,37 @@ def branch_target(instruction, offset):
     return offset + 4 + 4 * displacement
 
 
+def verify_indexed_word_load(body, sites, address, sections):
+    shift_site, upper_site, add_site, load_site = sites
+    shift, upper, add, load = (word(body, site) for site in sites)
+    index = (shift >> 11) & 31
+    base = (upper >> 16) & 31
+    if (shift_site >= upper_site or add_site != upper_site + 4 or load_site != add_site + 4
+            or shift >> 21 or (shift & 0x7FF) != 0x80 or not index
+            or upper >> 26 != 15 or (upper >> 21) & 31 or not base or base == index
+            or add >> 26 or (add & 0x7FF) != 0x21 or ((add >> 11) & 31) != base
+            or {(add >> 21) & 31, (add >> 16) & 31} != {base, index}
+            or load >> 26 != 0x23 or ((load >> 21) & 31) != base
+            or address & 3 or not any(int(s["start"], 16) <= address <= int(s["end"], 16) - 4
+                                      for s in sections)):
+        raise ValueError("Invalid BNR MAIN indexed word load")
+    low = (load & 0x7FFF) - (load & 0x8000)
+    check(((upper & 0xFFFF) << 16) + low, address, "BNR MAIN indexed word load address")
+
+
 def verify_body(row, body):
-    """Verify relative branches and explicitly bound MAIN calls and BSS stores."""
+    """Verify relative branches and explicitly bound MAIN calls and data accesses."""
     check(len(body), row["size"], "BNR body length")
     check(sha256(body), row["target_sha256"], "BNR body SHA256")
     stores = row.get("main_bss_word_stores", {})
-    check(set(row["call_sites"]) | set(stores), set(row["linker_symbols"]),
-          "BNR named symbol bindings")
-    if set(row["call_sites"]) & set(stores):
-        raise ValueError("BNR symbol cannot bind both a call and a store")
-    if stores:
+    loads = row.get("main_indexed_word_loads", {})
+    bindings = set(row["call_sites"]) | set(stores) | set(loads)
+    check(bindings, set(row["linker_symbols"]), "BNR named symbol bindings")
+    if len(bindings) != len(row["call_sites"]) + len(stores) + len(loads):
+        raise ValueError("BNR symbol cannot bind more than one reference type")
+    if stores or loads:
         scope = main_data_scope()
+    if stores:
         start = scope["sections"][-1]["end"]
         end = next(row["end"] for row in scope["excluded"] if row["start"] == start)
         store_sites = set()
@@ -59,6 +79,9 @@ def verify_body(row, body):
             low = (store & 0x7FFF) - (store & 0x8000)
             check(((upper & 0xFFFF) << 16) + low, address, "BNR MAIN BSS store address")
             store_sites.add(store_site)
+    for symbol, evidence in loads.items():
+        verify_indexed_word_load(body, evidence["sites"], int(row["linker_symbols"][symbol], 16),
+                                 scope["sections"])
     calls = {}
     for symbol, sites in row["call_sites"].items():
         address = int(row["linker_symbols"][symbol], 16)
@@ -156,6 +179,10 @@ def verify_originals(modules, image, executable):
                     check(int(reference["address"], 16), int(address, 16), "BNR MAIN reference entry")
                     check(sha256(native(int(address, 16), reference["size"])),
                           reference["target_sha256"], "BNR MAIN reference SHA256")
+                for symbol, evidence in row.get("main_indexed_word_loads", {}).items():
+                    address = int(row["linker_symbols"][symbol], 16)
+                    check(sha256(native(address, 4)), evidence["first_word_sha256"],
+                          "BNR MAIN indexed table first word SHA256")
     print("Verified packed BNR module placements, MAIN dispatch, and native function references.")
 
 

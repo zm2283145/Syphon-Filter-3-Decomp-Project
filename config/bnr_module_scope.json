@@ -1514,6 +1514,25 @@
           "source_provenance": "Independently reconstructed from verified US OBJ_PARA.BNR. The two absolute LUI/SW pairs clear words in MAIN BSS; the labels describe addresses without assigning gameplay ownership. No BSS credit."
         },
         {
+          "name": "SF3ObjParaUpdateMode",
+          "file_offset": 680,
+          "size": 44,
+          "source_path": "src/recovered/obj_para_update_mode.c",
+          "target_sha256": "69492d767f99fc2b01141d5c144a8d9c352bee91b37b95b43fa1512ca8c9ba6a",
+          "unowned_alignment_pad": {"bytes": 4},
+          "linker_symbols": {"sf3ObjParaModeTable": "0x80116D10"},
+          "call_sites": {},
+          "main_indexed_word_loads": {
+            "sf3ObjParaModeTable": {
+              "sites": [8, 24, 28, 32],
+              "first_word_sha256": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450"
+            }
+          },
+          "relative_entry_chain": [[244, 604], [652, 680]],
+          "incoming_sha256": "707bc8cb2c1bc4b9c067902020f47d84ca19f73d8d1c65fd9d6ee06491cdfdd5",
+          "source_provenance": "Independently reconstructed from verified US OBJ_PARA.BNR. Writes the low seven mode bits while retaining bit seven, and reads an indexed MAIN .data word to set the leading byte. The table base and first word are bound; the table extent and contents are not claimed."
+        },
+        {
           "name": "SF3ObjParaDetach",
           "file_offset": 8264,
           "size": 204,
