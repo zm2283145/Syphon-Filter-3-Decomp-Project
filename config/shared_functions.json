@@ -1728,6 +1728,27 @@
       "unowned_alignment_pad": {"bytes": 12}
     },
     {
+      "name": "ParticleGrenadeLauncher",
+      "source_path": "src/recovered/particle_grenade_launcher.c",
+      "address": "0x80073798",
+      "size": 988,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": ["--expand-div"],
+      "linker_symbols": {
+        "gameObjectsInfo": "0x80121BFC",
+        "gGobjArray": "0x80121C00",
+        "menuId_14D4": "0x8012E2C4",
+        "ssLinkedGobjB": "0x80122044",
+        "WeaponGetTip": "0x80065980",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027D88",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "ParticlePoolAllocate": "0x8006F2F4"
+      },
+      "unowned_alignment_pad": {"bytes": 4},
+      "target_sha256": "6613f92a91d89a67b51b7a52bc86d2cf9aa0999bf4e0147ff9954940b0ca76c1",
+      "source_provenance": "Independently authored SF3 reconstruction refined from a preserved retail draft. The complete USA MAIN routine matches, with four native callers and four owned direct callees."
+    },
+    {
       "name": "iMovementGobjShouldExitCrawl",
       "source_path": "src/recovered/i_movement_gobj_should_exit_crawl.c",
       "address": "0x8006C044",

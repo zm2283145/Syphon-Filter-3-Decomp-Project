@@ -1,5 +1,14 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 11 matching round 111
+
+`ParticleGrenadeLauncher` adds **988 unique US MAIN bytes**, reaching
+**835,684 / 1,150,196 (72.66%)** across 3,016 matched placements. The
+independently authored SF3 routine matches the full retail body and
+binds to four owned callees. `DamageGOBJ` now has this provider but
+still awaits `DamageGobjCAS` at `0x8008CCC0`. No SDK, data, or regional
+credit changes.
+
 ## December 11 matching round 110
 
 `iMovementGobjShouldExitCrawl` adds **736 unique US MAIN bytes**, reaching
