@@ -1,5 +1,14 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 76
+
+The OBJ_PARA route reader matches `[+0x2394, +0x2430)`, adding
+156 overlay bytes for **804,276 / 1,150,196 (69.93%)** across 2,949
+matched placements. The verified native route reaches the call from
+`+0x2760`; calls at `+0x2774` and `+0x28D8` also reach the reader. It
+copies three signed coordinates from either route layout. Four compiler
+fill bytes are excluded. No new data, regional, or SDK credit.
+
 ## December 10 matching round 75
 
 The OBJ_PARA route successor matches `[+0x2430, +0x248C)`, adding
