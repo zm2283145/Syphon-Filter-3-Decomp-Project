@@ -1,5 +1,14 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 11 matching round 115
+
+`CheckStreamRequests` adds **1,200 unique US MAIN bytes**, reaching
+**840,656 / 1,150,196 (73.09%)** across 3,021 matched placements.
+The pinned MIT SF2 adaptation uses C loads and stores in place of
+instruction-emitting assembly. Seven native ingress sites and all
+14 direct game/SDK callees were verified. No SDK, overlay, data,
+or regional credit changes.
+
 ## December 11 matching round 114
 
 Two complete routines add **1,792 unique US retail code bytes**, reaching
