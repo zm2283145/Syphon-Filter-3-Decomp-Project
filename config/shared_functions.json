@@ -5530,6 +5530,20 @@
       "unowned_alignment_pad": {"bytes": 8}
     },
     {
+      "name": "PlasmaRun",
+      "address": "0x800C54EC",
+      "size": 848,
+      "source_path": "src/recovered/plasma_run.c",
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "e703f89c24efd085ae4c8a76330ae7d0e9f4bc4b484a4346deac992c0a53c733",
+      "linker_symbols": {
+        "iPlasmaHotspot": "0x800C52F4",
+        "DrawSync": "0x800F4098",
+        "LoadImage": "0x800F42AC"
+      },
+      "source_provenance": "MIT-licensed SF2 matched C, sf2_plasma_run.c at a6539fc9af38e2d6dc1ac03269dcb7118602c4b2 (blob 403cb42401beb35de53cb818a73c6cb3b5cf733d); adapted to the SF3 recovered header and existing native plasma layout. Independently exact against SF3 USA MAIN."
+    },
+    {
       "name": "iEdgeCheckYRange",
       "source_path": "src/recovered/edge_check_y_range.c",
       "source_project": "sf3_reconstruction",
@@ -41722,6 +41736,20 @@
       "sf3_demo_ntsc_address": "0x800536D4",
       "sf3_demo_pal_s_address": "0x80052518",
       "unowned_alignment_pad": {"bytes": 12}
+    },
+    {
+      "name": "iJoystickConvertBetweenXZCameraRelativeVectorAndXZWorldVector",
+      "address": "0x80052CAC",
+      "size": 840,
+      "source_path": "src/recovered/i_joystick_convert_xz_camera_relative_vector.c",
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "16f13f9af3d6e6929f84ea5d932a752442c82e5bdf332f6d854a7470b18cd36c",
+      "linker_symbols": {
+        "GTEMath_VectorNormal": "0x80010B14",
+        "EGSMathFIXMul": "0x80010654"
+      },
+      "unowned_alignment_pad": {"bytes": 8},
+      "source_provenance": "MIT-licensed SF2 matched C, sf2_joystick_camera_basis.c at a6539fc9af38e2d6dc1ac03269dcb7118602c4b2 (blob 0585eca8da68454aabf04aaf1f101f623c42d498); adapted to the SF3 recovered header. Independently exact against SF3 USA MAIN."
     },
     {
       "name": "MovementGobjGetPivotPointHeightAboveLowestPoint",

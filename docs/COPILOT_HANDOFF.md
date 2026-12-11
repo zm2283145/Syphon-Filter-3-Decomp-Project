@@ -1,5 +1,14 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 11 matching round 106
+
+The joystick camera-basis conversion (840 B) and `PlasmaRun` (848 B)
+add **1,688 unique US MAIN bytes**, reaching **829,776 / 1,150,196
+(72.14%)** across 3,010 matched placements. Both pinned MIT SF2
+adaptations match the complete SF3 retail bodies. Native MAIN callers
+and outgoing bindings were verified; PsyQ upload calls, alignment
+padding, data, and regional builds add no credit.
+
 ## December 11 matching round 105
 
 `EGSDisplaySortFogScrim` adds **784 unique US MAIN bytes**, reaching
