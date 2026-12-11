@@ -1,5 +1,16 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 48
+
+Four OBJ_PARA helpers add 272 overlay bytes for
+**800,624 / 1,150,196 (69.61%)** across 2,915 matched placements.
+The transform at `[+0x2114, +0x21C0)` reads its 16-byte template at
+`S7 + 0x2AA8`; the native MAIN dispatcher sets `S7` to the BNR base.
+The three contiguous leaves at `[+0x2A14, +0x2A78)` copy a link vector,
+read link field `+0x124`, and compare two signed link fields. Their
+names are descriptive. The template and compiler fill are not credited,
+and data, regional and SDK totals are unchanged.
+
 ## December 10 matching round 47
 
 `SF3ObjParaDetach` matches OBJ_PARA `[+0x2048, +0x2114)`, adding 204

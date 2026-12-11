@@ -1515,6 +1515,56 @@
           "relative_entry_chain": [[76, 416], [416, 8640], [8660, 8812], [8844, 8264]],
           "incoming_sha256": "efc3ec3d348805eff44dc13e9e06444292337320684b4461a5cb3b92674e7f6a",
           "source_provenance": "Independently reconstructed from verified US OBJ_PARA.BNR after screening the published SF2 counterpart 3af4c3f5. SF3 uses sound ID 68 under the native stack guard. Match addresses are module-relative; synthetic linker VMAs are not retail runtime addresses."
+        },
+        {
+          "name": "SF3ObjParaTransform",
+          "file_offset": 8468,
+          "size": 172,
+          "source_path": "src/recovered/obj_para_transform.c",
+          "target_sha256": "5e408033f23f5a8e0e384970bd715ba9738044690cce17ad819fa17c55fe01ac",
+          "unowned_alignment_pad": {"bytes": 4},
+          "linker_symbols": {"EGSFrameTransformVector": "0x80025E54"},
+          "call_sites": {"EGSFrameTransformVector": [108]},
+          "relative_entry_chain": [[76, 416], [416, 8640], [8796, 8468]],
+          "incoming_sha256": "cdbdb4d204e731796a415468c9db4b9140fa0a52028f856fa292f67c879466fd",
+          "source_provenance": "Independently reconstructed from verified US OBJ_PARA.BNR. MAIN dispatcher 0x8002AAA0 places the module base in S7; this routine copies the native 16-byte template at module offset +0x2AA8 (SHA-256 374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb). The template retains its existing data classification."
+        },
+        {
+          "name": "SF3ObjParaCopyLinkVector",
+          "file_offset": 10772,
+          "size": 48,
+          "source_path": "src/recovered/obj_para_leaves.c",
+          "target_sha256": "52d0bf50214c9e8091149527c50b98cfb5588545c49346acff2bafb10cc7902a",
+          "linker_symbols": {},
+          "call_sites": {},
+          "relative_entry_chain": [[120, 1104], [1308, 2240], [2396, 6560], [6652, 10772]],
+          "incoming_sha256": "e69b0b540ef5830282938a9fcda3d52fb5a4d05b97fc7dd44eff6ba95cdc872c",
+          "source_provenance": "Independently reconstructed from verified US OBJ_PARA.BNR; descriptive name for a four-word copy from link offset +0x130."
+        },
+        {
+          "name": "SF3ObjParaGetLinkField124",
+          "file_offset": 10820,
+          "size": 20,
+          "source_path": "src/recovered/obj_para_leaves.c",
+          "target_sha256": "6d175dae2daacc6e0df9237f72d628fa5ac7f843f6b69dcb6b6dd105d7f022dd",
+          "linker_symbols": {},
+          "call_sites": {},
+          "relative_entry_chain": [[120, 1104], [1308, 2240], [2396, 6560], [6816, 10820]],
+          "incoming_sha256": "0e2130ef26ad57b145e26c9573e1c92c552cc435eca1d980c7910c2671a92e27",
+          "source_provenance": "Independently reconstructed from verified US OBJ_PARA.BNR; the native leaf returns link field +0x124."
+        },
+        {
+          "name": "SF3ObjParaMeetsLinkThreshold",
+          "file_offset": 10840,
+          "size": 32,
+          "source_path": "src/recovered/obj_para_leaves.c",
+          "target_sha256": "4c48da605104c68a46126cf9addf5e75b8a309f003cfd03a52d846e8e546e45f",
+          "unowned_alignment_pad": {"bytes": 12},
+          "linker_symbols": {},
+          "call_sites": {},
+          "relative_entry_chain": [[120, 1104], [1308, 2240], [2396, 6560], [6700, 10840]],
+          "incoming_sha256": "39e21e032d91c5ea6e18e578273af6912869825ac6246e401cff897fbc601001",
+          "source_provenance": "Independently reconstructed from verified US OBJ_PARA.BNR; the native leaf compares signed link fields +0x128 and +0x140."
         }
       ],
       "tail_nonzero": true,
