@@ -1,5 +1,78 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 32
+
+The verified US report is **796,272 / 1,150,196 code bytes (69.23%)** across
+2,896 placements, a gain of 1,024 bytes from `bfd9d1b2`. Data totals and all
+global denominators remain unchanged.
+
+TITLE2 `Title2Function_009B8` now matches the complete 740-byte window-reveal
+routine at `+0x9B8..+0xC9C`. The older 1,708-byte target-only interval contains
+two independent functions: a separate dispatcher call targets the following
+968-byte routine at `+0xC9C`, which remains uncredited. This admission follows
+the first routine's complete return boundary. The dispatcher establishes its
+`uint8_t (uint8_t start, int32_t step)` contract. The source builds border/grid
+packets and invokes existing interface animation APIs, preserving the mutable
+line cursor across setup phases. The existing PSX recipe emits only 752-byte
+`.text`: 740 exact function bytes and 12 explicitly unowned zero padding bytes.
+The parent rebuilt it and verified the complete TITLE2 ledger: 107 functions /
+37,204 bytes. No original SF3 name or independent data credit is claimed.
+
+Original SDK `MemCardStart` adds 112 MOVIE bytes at `+0x18F0`; its complete
+private VSync callback adds 172 bytes at `+0x2ED0`. Both match pinned original
+LIBMCRD source sections and all 16 new relocation operands. The new private
+span rule requires a complete retained original caller, consecutive original
+HI/LO callback references, canonical VSync registration and literal slot 7.
+It also checks original and retail frame/return boundaries, complete structural
+reachability and outside direct interior references. Original jumps are resolved
+from original relocation expressions. A named original export's JAL establishes
+the next private leaf's entry; that leaf earns no credit. Unknown or escaping
+control flow, clipped/interior spans and unsupported expressions reject.
+Existing complete-prefix/whole-section rules remain unchanged. See [SDK proof
+details](SDK.md#memory-card-sdk-objects-in-movie).
+
+MOVIE SDK coverage is now 4,428 bytes across 41 spans, with 423 verified
+relocation operands. Global SDK tracking is 99,852 / 105,692 bytes. There is
+no new data credit or global denominator expansion. All 110 Linux unit tests,
+including 43 SDK tests, pass. Independent reviews passed for the SDK closure
+and TITLE2 source, including original/native boundaries, API contracts,
+allocated sections and library classification. The full original-library audit
+reports zero errors across 2,586 game-source placements. Scope/padding and
+all five unchanged regional reports pass. Existing MAIN source rows, headers
+and compiler recipes are unchanged from the preceding verified checkpoint.
+
+The substantial MAIN `ParticleUpdateTaser` reconstruction remains uncredited.
+Its best complete draft has the correct 2,712-byte body size and 208-byte frame,
+but 18 instruction words differ in endpoint interpolation/amplitude setup.
+Depth, color, particle-loop and final-hit phases align. The sole allocated
+section is 2,720-byte `.text`, including eight unowned zero alignment bytes.
+The full 678-instruction native CFG, callback-table entry and neighboring
+boundaries were rechecked. Main worker evidence is preserved under
+`D:/Claude/SF3/agents/codex-aim-round26/local/ROUND32-PARTICLE-UPDATE-TASER-HOLD.md`
+and `local/particle-update-taser-hold-proof.json`; no tracked source was admitted.
+The parent also held natural control-flow and existing-CDK retries of
+`ssVarSetInfo`; code size alone did not establish a match. Private notes:
+`local/var-info-round32/HOLD.md`. No register forcing, assembly, barriers,
+added compiler options or dummy operations were used in these attempts.
+
+The larger TITLE2 match-setup input handler at `+0x5CC4..+0x6688` remains
+nonmatching. Its 740-byte window setup sibling is the only new C admission.
+Overlay worker `local/ROUND32-HOLDS.md` records the 2,500-byte input draft and
+the separate 968-byte window routine. Earlier MAIN/overlay holds remain open.
+
+Post-round committed peer checks reached SF1
+`4fdf0ee921508db1aa86eb96795f751aede296e9` and SF2
+`fa847368daf8e289cca72ee84f857a74c19a00b2`. SF1's new fire constructor role
+is already covered by `ParticleFireShow` at `0x80072DF4` (924 bytes), with SF3
+path, scale and tint differences. The new SF2 map-availability role is already
+covered in MENU `+0x6618` and MENU2 `+0x6268`; SF3 adds the level-limit guard.
+SF2's new movie event poll is already covered as the original SDK
+`LIBMCRD/BIOS::_clr_card_event`, 264 bytes at MOVIE `+0x34F0`; its volatile
+C draft is not imported or credited again. The mission callback additions
+require native ownership review before any import. No prototype-only or
+similarity-only source was admitted. Continued peer triage is recorded in the
+private lead notes.
+
 ## December 10 matching round 31
 
 The verified US report is **795,248 / 1,150,196 code bytes (69.14%)** across

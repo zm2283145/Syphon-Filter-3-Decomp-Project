@@ -41,12 +41,12 @@ CI uses the second command to validate the authored manifest and placements.
 
 ## Memory-card SDK objects in MOVIE
 
-The memory-card objects and retained BIOS exports add 2,912 verified code bytes
+The memory-card objects and retained BIOS exports add 3,196 verified code bytes
 beyond the LIBPRESS spans.
 
 | Archive member | MOVIE text interval | Bytes | Resolved relocations |
 |---|---|---:|---:|
-| `LIBMCRD.LIB/LIBMCRD` retained exports | `+0x1960..+0x19A0`, `+0x2B28..+0x2C58` | 368 | 20 |
+| `LIBMCRD.LIB/LIBMCRD` retained exports and callback | `+0x18F0..+0x19A0`, `+0x2B28..+0x2C58`, `+0x2ED0..+0x2F7C` | 652 | 36 |
 | `LIBMCRD.LIB/USERFUNC` | `+0x30B0..+0x31C0` | 272 | 26 |
 | `LIBCARD.LIB/PATCH` | `+0x4384..+0x4554` | 464 | 24 |
 | `LIBMCRD.LIB/BIOS` retained exports | `+0x31C0..+0x3820` | 1,632 | 245 |
@@ -76,18 +76,18 @@ symbol identities, then checks the targets' pinned original exports and full
 extents before returning any linked results. Arbitrary addresses, private text
 prefixes and exports in another overlay cannot supply these bindings.
 
-The manifest now covers 39 SDK spans, 4,144 code bytes and 407 resolved
+The manifest now covers 41 SDK spans, 4,428 code bytes and 423 resolved
 relocations in MOVIE. Each archive and original object is fingerprinted.
 `USERFUNC` also has a verified 32-byte read-only section. Its 16-byte data
 and 80-byte BSS sections supply relocation addresses only. `PATCH` has a
 16-byte BSS binding. These bindings add no data credit. Absent or empty
 sections are supported without inventing retail data objects.
 
-The `LIBMCRD` member contributes the complete `MemCardStop` (64 bytes),
+The `LIBMCRD` member contributes the complete `MemCardStart` (112 bytes), `MemCardStop` (64 bytes),
 `MemCardCallback` (20 bytes) and `MemCardSync` (284 bytes) exports.
 `MemCardStop` references BSS, MAIN `VSyncCallbacks` and the registered original
 BIOS `_card_stop` export in MOVIE. Its four operands verify independently.
-All 20 retained relocation operands resolve through retained text, the original
+All 36 retained relocation operands resolve through retained text, the original
 144-byte BSS binding or those pinned external exports. Its original
 656-byte `.rdata` and 32-byte `.data` sections are explicitly recorded as
 unreferenced source sections, with no retail addresses or data credit. Every
@@ -95,6 +95,25 @@ retained relocation expression is walked recursively; any reference to an
 omitted section, or an unsupported expression term, rejects the match. The
 original section identities and full sizes must also verify. Other exports
 that require changed read-only data remain uncredited.
+
+`MemCardStart` registers a private 172-byte VSync callback at MOVIE
+`+0x2ED0..+0x2F7C`. The pinned original object's consecutive HI/LO expressions
+at `+0x50/+0x54` must resolve to that exact private entry. The following original
+JAL must call canonical `VSyncCallbacks`, with slot 7 supplied in its delay slot.
+The complete original caller export must be retained and verified. The private
+routine has a checked 24-byte frame, complete neighboring returns and a common
+return/NOP, with every instruction structurally reachable. Both original and
+retail code are checked for escaping control flow and outside direct references
+to its interior. Original J/JAL targets are resolved from original relocation
+expressions, independently of retail operands.
+
+An original `MemCardOpen` JAL also establishes the following private leaf's
+entry at source `+0x1B3C`. That leaf receives no credit. The new
+`referenced_private_function` span kind requires this closed evidence schema;
+it does not permit arbitrary private slices. Existing complete private-prefix
+and whole-section rules remain unchanged. The start/callback pair adds 284
+bytes and 16 strictly resolved operands through BSS, retained text and the
+registered original USERFUNC/BIOS exports. No data or padding credit is added.
 
 ## Library region in MAIN
 
