@@ -173,6 +173,18 @@ SF2 uses the same 28-byte FOG record arrangement and contains named level
 overlays (for example `AIRBASE.OVL`). This is a structural comparison, not a
 claim that SF2's level-overlay code or runtime addresses match SF3.
 
+## Shared ARENA1 callback
+
+The existing PSX profile reproduces `SF3FOG_Arena1Done` at `[0x434, 0x518)`
+in full (228 bytes). Native code at `+0xA5C/+0xA60` passes its entry to
+`InterfaceSetDoneCallback`, and the callback can register itself. It switches
+each of the two MAIN interface slots to mode 12 if needed. If neither needs
+a change, it clears a byte in each player's pointed state and calls
+`GameSysEOL` with the observed zero in A0. The independent MAIN call at
+`0x8002A368` also supplies zero; no use of that argument by the callee is
+claimed. The 20 arena placements still share one code allocation, and the
+referenced data, callees, and 12 compiler pad bytes receive no credit here.
+
 ## Reproduce and extract locally
 
 ```powershell

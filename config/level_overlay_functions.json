@@ -423,6 +423,68 @@
       "source_provenance": "Authored label (guess) for the first ARENA1.OVL routine (FOG2 multiplayer arena module, 20 identical placements). Clears two module words, sets a third to -1 and calls existing SysSoundSetExciteConstant(100). No original name/ABI claimed."
     },
     {
+      "name": "SF3FOG_Arena1Done",
+      "module": "ARENA1.OVL",
+      "source_path": "src/recovered/fog_arena1_done.c",
+      "source_project": "sf3_reconstruction_from_actual_retail_level_overlay",
+      "file_offset": 1076,
+      "size": 228,
+      "sector_sha256": "806beea75ab8515bc37b2e216cf98462ec490ae092c71cac29a807bbc08bc505",
+      "target_sha256": "d4b4c521fbbf90891cd09dbf675fcdeff988491a52957ed3e49587961ebad243",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "sf3_fog_arena1_interfaces": "0x8011746C",
+        "InterfaceSetMode": "0x80062D10",
+        "sf3_fog_arena1_done_entry": "0x80150D84",
+        "InterfaceSetDoneCallback": "0x800592A4",
+        "sf3_fog_arena1_actor_0": "0x8012D79C",
+        "sf3_fog_arena1_actor_1": "0x8012DD30",
+        "GameSysEOL": "0x8002D3F4"
+      },
+      "symbol_sites": {
+        "sf3_fog_arena1_interfaces": [32, 36],
+        "InterfaceSetMode": [80],
+        "sf3_fog_arena1_done_entry": [88, 92],
+        "InterfaceSetDoneCallback": [96],
+        "sf3_fog_arena1_actor_0": [128, 132],
+        "sf3_fog_arena1_actor_1": [160, 164],
+        "GameSysEOL": [184]
+      },
+      "minimum_read_bytes": {
+        "sf3_fog_arena1_actor_0": 4,
+        "sf3_fog_arena1_actor_1": 4
+      },
+      "data_address_views": {"sf3_fog_arena1_interfaces": 8},
+      "function_references": {
+        "sf3_fog_arena1_done_entry": {
+          "binding": "address",
+          "module": "ARENA1.OVL",
+          "file_offset": 1076,
+          "address": "0x80150D84",
+          "size": 228,
+          "sha256": "d4b4c521fbbf90891cd09dbf675fcdeff988491a52957ed3e49587961ebad243"
+        },
+        "InterfaceSetMode": {
+          "address": "0x80062D10",
+          "size": 260,
+          "sha256": "c6d1f2335b89be7302cb7dc22370d2deb2fd9b4645d404d13eaa97abc59778e5"
+        },
+        "InterfaceSetDoneCallback": {
+          "address": "0x800592A4",
+          "size": 168,
+          "sha256": "a6660013dd25cc9754d51454c4c9b89e4fbec3390ece85e65149740c227a37da"
+        },
+        "GameSysEOL": {
+          "address": "0x8002D3F4",
+          "size": 468,
+          "sha256": "bb82994bece574519d1514ebcdc65df6b8f09e88d4795adc1e0c84a73daed68c"
+        }
+      },
+      "unowned_alignment_pad": {"bytes": 12},
+      "source_provenance": "Authored from the whole ARENA1 callback at +0x434..+0x518. A preceding native return and the following claimed routine bound the interval; the distinct caller at +0xA5C/+0xA60 registers the exact entry using InterfaceSetDoneCallback. The callback loops over two words at the owned MAIN interface table, switching non-mode-12 entries and registering itself. When neither requires a change, it clears one byte in each player's pointed state and calls GameSysEOL. The observed zero in A0 is corroborated by the independent native call at MAIN 0x8002A368; the local declaration does not claim the callee uses the value or change the canonical recovered function. The existing PSX profile matches the whole callback. Twelve compiler pad bytes, existing MAIN data and all referenced functions receive no new credit."
+    },
+    {
       "module": "ARENA1.OVL",
       "source_project": "sf3_reconstruction_from_actual_retail_level_overlay",
       "sector_sha256": "806beea75ab8515bc37b2e216cf98462ec490ae092c71cac29a807bbc08bc505",

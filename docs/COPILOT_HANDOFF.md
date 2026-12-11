@@ -1,5 +1,19 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 38
+
+The US report adds one 228-byte ARENA1 callback, reaching
+**798,156 / 1,150,196 code bytes (69.39%)** across 2,902 matched placements.
+`SF3FOG_Arena1Done` matches `+0x434..+0x518` under the existing PSX profile.
+Both native callback-address loads bind the same complete body. The
+`GameSysEOL` call's zero argument is corroborated by a separate MAIN caller;
+the recovered MAIN function and all data and SDK ledgers are unchanged.
+
+The adjacent AFRICA2 chain callback at `+0x604..+0x774` remains uncredited:
+ordinary C is 356 bytes under CDK or 360 under PSX versus 368 native. The
+current mismatch is in the index's saved register and conditional tick
+update, not its pointer entry or whole-body boundaries.
+
 ## December 10 matching round 37
 
 The US report adds one 116-byte AFRICA2 function, reaching
