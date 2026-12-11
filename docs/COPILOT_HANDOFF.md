@@ -1,5 +1,14 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 11 matching round 116
+
+`NPCResetToPathStart` adds **1,436 unique US MAIN bytes**, reaching
+**842,092 / 1,150,196 (73.21%)** across 3,022 matched placements.
+The pinned MIT SF2 adaptation matches SF3's expanded movement-mode
+initialization and path-type remapping. The native caller and all
+five direct providers were verified. No SDK, overlay, data, or
+regional credit changes; four compiler fill bytes remain uncredited.
+
 ## December 11 matching round 115
 
 `CheckStreamRequests` adds **1,200 unique US MAIN bytes**, reaching

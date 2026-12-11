@@ -198,6 +198,33 @@
       "source_provenance": "MIT-licensed SF2 matched source at a36c3ef4da71353254863e631311769f9cd56fc7 (blob 8d9be8dfc5be85ae0bc4acd20b7a51c0260f8de8). Replaced instruction-emitting inline assembly with C and empty scheduling constraints. Seven native direct ingress sites and fourteen owned game/SDK direct callees verified against packed SF3 USA MAIN."
     },
     {
+      "name": "NPCResetToPathStart",
+      "source_path": "src/recovered/npc_reset_to_path_start.c",
+      "address": "0x8007B2A0",
+      "size": 1436,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gPlayerInfo,sf_gPlayer2Info"
+      ],
+      "linker_symbols": {
+        "D_8012F630": "0x80132B7C",
+        "gameObjectsInfo": "0x80121BFC",
+        "NPCUninitSlot": "0x80089314",
+        "sf_gPlayer2Info": "0x8012DD30",
+        "gPlayerInfo": "0x8012D79C",
+        "pathInfo": "0x80122598",
+        "EGSFrameUpdateHierarchy": "0x80011084",
+        "LevelGetPathInfo": "0x8002DF1C",
+        "PlayerCASInit": "0x8003B178",
+        "EGSFrameSetPosition": "0x800258D4",
+        "_gp": "0x80121938"
+      },
+      "unowned_alignment_pad": {"bytes": 4},
+      "target_sha256": "021b128451d4e464f238051899efdc21a81a864d433897500b90fc0f66b1654f",
+      "source_provenance": "MIT-licensed SF2 matched source sf_func_80078D5C at bee3eff3347b7b42659f8f158daa4c2a111b881d (blob 509d4e98544455d85e43f9c5a67bd92f1862aa9c); descriptive SF3 name. SF3 changes the path-type remapping and initializes an extra mode flag for object type 3. Native incoming MAIN call at 0x80082C98 and all five direct providers verified."
+    },
+    {
       "name": "PushScriptState",
       "source_path": "src/recovered/script_push_state.c",
       "source_project": "sf3_reconstruction",
