@@ -405,6 +405,19 @@
           "relative_entry_chain": [[196, 1480], [1716, 1952]],
           "incoming_sha256": "6b25086323839f93e72dee8ff22d43032194e1c509a7fa96614d4d0582ecdf72",
           "source_provenance": "Independently reconstructed from verified US OBJ_ELEV.BNR. Posts native message 35 and sets flag mask 0x2. Also called at +0x820."
+        },
+        {
+          "name": "SF3ObjElevChangeSong",
+          "file_offset": 2448,
+          "size": 124,
+          "source_path": "src/recovered/obj_elev_song.c",
+          "target_sha256": "cb4f2f651d1a47e28d24700d5dfb7958d4692a1ecbd095093b5c0b736f0275c0",
+          "linker_symbols": {"ObjectStopSong": "0x80045FD8", "ObjectPlaySong": "0x80045F1C"},
+          "call_sites": {"ObjectStopSong": [52], "ObjectPlaySong": [88]},
+          "relative_entry_chain": [[196, 1480], [1824, 2448]],
+          "incoming_sha256": "f3c5446a36925793cc9a140eaa25450879df0ce649961b9e479567ea5c81c22c",
+          "unowned_alignment_pad": {"bytes": 4},
+          "source_provenance": "Independently reconstructed from verified US OBJ_ELEV.BNR. Stops native song 41 and plays 42 with the supplied source."
         }
       ],
       "tail_nonzero": false,
