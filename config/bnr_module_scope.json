@@ -877,6 +877,7 @@
       "id": "OBJ_GLSS",
       "category_id": "overlay_obj_glss",
       "name": "OBJ_GLSS.BNR",
+      "class_name_address": "0x8010BB40",
       "file": "BNR/OBJ_GLSS.BNR",
       "input": "local/bnr/OBJ_GLSS.BNR",
       "file_size": 2288,
@@ -886,6 +887,25 @@
         "end": "0x8D0",
         "sha256": "a3e7987c8fe9bf26c6524cb3103e2a79a69f37043ade47df3be2f8f13bc47e3e"
       },
+      "functions": [
+        {
+          "name": "SF3ObjGlssDestroyLinked",
+          "file_offset": 2116,
+          "size": 140,
+          "source_path": "src/recovered/obj_glss_destroy_linked.c",
+          "target_sha256": "2cfb55d5a2aaf18fef454d9951e2b00c55d8043605a889fdb14bd7d938f8626e",
+          "linker_symbols": {"DamageGOBJDestroy": "0x8008E258", "gameObjectsInfo": "0x80121BFC", "gGobjArray": "0x80121C00"},
+          "call_sites": {"DamageGOBJDestroy": [116]},
+          "main_word_loads": {
+            "gameObjectsInfo": {"sites": [12, 16], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"},
+            "gGobjArray": {"sites": [96, 100], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"}
+          },
+          "relative_entry_chain": [[1044, 2116]],
+          "incoming_sha256": "42a5b96f084a4fe7bca07e3ab39c07cd85c70d3cd1aebf1cd88e121c998c71b8",
+          "unowned_alignment_pad": {"bytes": 4},
+          "source_provenance": "Independently reconstructed from verified US OBJ_GLSS.BNR. Destroys the linked object only if a link is present and the linked type is 64."
+        }
+      ],
       "tail_nonzero": false,
       "placements": [
         {

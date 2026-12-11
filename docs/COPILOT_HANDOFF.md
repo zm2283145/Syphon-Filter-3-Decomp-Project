@@ -1,5 +1,14 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 68
+
+The OBJ_GLSS linked-object helper matches `[+0x844, +0x8D0)`, adding
+140 overlay bytes for **803,048 / 1,150,196 (69.82%)** across 2,938
+matched placements. The native call from `+0x414` reaches the helper,
+which destroys a linked object only when its type is 64. Seventeen
+identical packed copies count once; four compiler fill bytes are excluded.
+No new data, regional, or SDK credit.
+
 ## December 10 matching round 67
 
 The OBJ_SNOW particle cleanup matches `[+0x74C, +0x78C)`, adding
