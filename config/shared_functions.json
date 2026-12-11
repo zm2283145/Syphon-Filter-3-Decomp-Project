@@ -5421,6 +5421,39 @@
       "unowned_alignment_pad": {"bytes": 8}
     },
     {
+      "name": "iTextConvertCharToSprite",
+      "source_path": "src/recovered/text_convert_char_to_sprite.c",
+      "source_project": "sf2",
+      "sf2_source_commit": "867cb724d3b3c6ec0850dc1b72f5a98e366a0b6f",
+      "address": "0x800AB6CC",
+      "size": 396,
+      "target_sha256": "6161c9f969c29bd6b3ba82fcbcb51839175b828b68e32f4e2f5b9a6459e37c00",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "iTextGetCharUVCoords": "0x800AB598",
+        "mMiniLetterCoords": "0x8010D9F0",
+        "mMiniNumberCoords": "0x8010DA40",
+        "mMiniColonCoords": "0x80121FD0",
+        "mMiniPeriodCoords": "0x80121FD4",
+        "mMiniQuestionCoords": "0x80121FD8",
+        "mMiniExclamationCoords": "0x80121FDC",
+        "mMiniSingleQuoteCoords": "0x80121FE0",
+        "mMiniQuoteCoords": "0x80121FE4",
+        "mMiniCommaCoords": "0x80121FE8",
+        "mMiniDashCoords": "0x80121FEC",
+        "mMiniUnderscoreCoords": "0x80121FF0"
+      },
+      "rdata_address": "0x8010DCD8",
+      "rdata_sha256": "d11db6f6f99b678a335cdc40b34cc05297b79d6650f78c47a5f7c169e25459cb",
+      "source_provenance": "Ported from the published SF2 project source at 867cb724. Native SF3 callers at 0x800A9310 and 0x800AAF00 bind the complete helper. The PSX build independently matches the 396-byte US function and its 360-byte jump table within already-owned jtbl_8010DA98. Empty register constraints preserve the scaled table indices and native UV/spacing schedule. No new data, SDK or regional credit.",
+      "unowned_alignment_pad": {"bytes": 4}
+    },
+    {
       "name": "iTextGetCharUVCoords",
       "source_path": "src/recovered/text_get_char_uv_coords.c",
       "source_project": "sf3_reconstruction",

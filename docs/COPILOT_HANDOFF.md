@@ -1,5 +1,15 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 46
+
+`iTextConvertCharToSprite` matches `[0x800AB6CC, 0x800AB858)`, adding
+396 MAIN bytes for **800,148 / 1,150,196 (69.57%)** across 2,910 matched
+placements. Native callers at `0x800A9310` and `0x800AAF00` bind the entry.
+The published SF2 implementation at `867cb724` also rebuilds the distinct
+US jump table at `0x8010DCD8` after binding SF3's own table and font data.
+The 360-byte jump table is already owned within `jtbl_8010DA98`, and four
+compiler fill bytes are excluded. No new data, regional, or SDK credit.
+
 ## December 10 matching round 45
 
 `SF3FOG_Arena1ClaimResult` matches ARENA1 `[+0xCA4, +0xD30)`, adding
