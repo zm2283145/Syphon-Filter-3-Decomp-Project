@@ -1,5 +1,17 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 10 matching round 43
+
+`PushScriptState` matches `[0x800B5C5C, 0x800B5CB4)`, adding 88 MAIN bytes
+for **799,128 / 1,150,196 (69.48%)** across 2,907 matched placements.
+`iScriptEvent` calls the entry at `0x800B68C0`; its updated typed call also
+rebuilds exactly. The callee stacks the previous script and event and
+preserves the current event when the incoming low halfword is 11.
+Ordinary C swapped the registers holding the two array offsets; a
+matching-only empty constraint preserves the native assignment. Eight
+compiler fill bytes at `PopScriptState` are excluded, and the preceding
+364-byte gap remains unmatched. No regional or SDK credit changes.
+
 ## December 10 matching round 42
 
 The US report restores `ssVarSetInfo` at `[0x800B26D4, 0x800B27E0)`,
@@ -1917,12 +1929,10 @@ worker verification or ready markers do not establish integration acceptance.
 | `claude/sf3-main-b` | [61ac9b3](https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project/commit/61ac9b36ea0a7dbebea496ff2077e2ab51d1a52f) | Deferred `ssVarSetInfo`, `0x800B26D4`: 268-byte symbol, but retained 272-byte `.text` overlaps accepted `ssLevelDisableNPCs` by 4 bytes. |
 | `claude/sf3-main-b` | [fd601fe](https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project/commit/fd601fe8dc14051e4c24cabb88bfca147d8db7b3) | Four 989snd global names integrated in this revision. Naming only, zero new bytes; affected regional provenance is regenerated. |
 
-The two deferred symbols total **356 bytes**, not accepted matching credit.
-Their independent loader-window reservation, historical allocations and missing
-source/header/artifact and host/guest evidence remain unresolved. Do not merge
-their bodies, shrink their complete allocations or infer acceptance from the
-sound naming integration. New admissions require actual source, whole-allocation
-and retail validation, followed by regenerated reports and the required gates.
+Those **356 bytes** were not credited at the original handoff. Rounds 41
+and 42 subsequently verified and admitted the two bodies under the unowned
+alignment rule. Their trailing compiler fill is still not credited, and the
+sound naming integration was not an admission of either function.
 ByteMatch runs on main pushes, pull requests and manual dispatch; inspect the
 actual original push run rather than assuming a push implies successful CI.
 

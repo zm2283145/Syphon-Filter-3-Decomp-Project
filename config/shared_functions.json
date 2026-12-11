@@ -52,6 +52,28 @@
   },
   "functions": [
     {
+      "name": "PushScriptState",
+      "source_path": "src/recovered/script_push_state.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B5C5C",
+      "size": 88,
+      "target_sha256": "b79523c07164a89cb82ef4526dc4491436650af4341d7e8c91b2a37946d25d16",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "ssCurrentScript": "0x8012277C",
+        "ssScriptStackDepth": "0x80122068",
+        "ssCurrentEvent": "0x80122738",
+        "ssEventStack": "0x80140480",
+        "ssScriptStack": "0x80140930"
+      },
+      "unowned_alignment_pad": {"bytes": 8},
+      "source_provenance": "Reconstructed from SF3 retail. Owned iScriptEvent calls this entry at 0x800B68C0 with the script and event; PopScriptState starts immediately after this lease. Matching-only empty asm preserves the native register assignment of the two array offsets; compiler fill is excluded."
+    },
+    {
       "name": "ssVarSetInfo",
       "source_path": "src/recovered/ss_var_set_info.c",
       "source_project": "sf3_reconstruction",

@@ -13,6 +13,7 @@ typedef struct SfScriptView {
 
 extern SfScriptView *ssLevelScript;
 extern SfScriptView *ssCurrentScript;
+void PushScriptState(SfScriptView *script, uint32_t event);
 
 static inline uint16_t ssVarGet(uint16_t var)
 {
