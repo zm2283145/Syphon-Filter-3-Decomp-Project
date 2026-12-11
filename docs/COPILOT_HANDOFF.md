@@ -1,5 +1,13 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 11 matching round 101
+
+`PathHandleEx` adds **1,032 exact US MAIN bytes**, reaching
+**822,776 / 1,150,196 (71.53%)** across 3,000 matched placements.
+The independently authored C matches the entire retail interval and
+all nine direct callees are already owned. Eight compiler fill bytes
+remain uncredited. No overlay, data, regional, or SDK credit.
+
 ## December 11 matching round 100
 
 The camera constructor adds **524 exact US MAIN bytes**, reaching

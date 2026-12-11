@@ -39887,6 +39887,27 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_path_object_is_at_closest_point.c (SF2 main-a agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "PathHandleEx",
+      "address": "0x8003AD70",
+      "size": 1032,
+      "source_path": "src/recovered/path_handle_ex.c",
+      "compiler": "gcc-2.7.2-psx",
+      "unowned_alignment_pad": {"bytes": 8},
+      "target_sha256": "6026fbfb08e66c485185d7c61b3fec698f09f222d0283a5a682b70a897c04501",
+      "linker_symbols": {
+        "LevelGetPathInfo": "0x8002DF1C",
+        "EGSAnimGetFrame": "0x800182D4",
+        "EGSFrameGetPosition": "0x800257A8",
+        "EGSGeometryINT_GetDistancePointToPoint": "0x80027C44",
+        "PathSetPositionToPoint": "0x8003ABB4",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "EGSMathFIXMul": "0x80010654",
+        "EGSFrameSetOrientation": "0x80025B64",
+        "GameSysRequestMove": "0x8002D5D0"
+      },
+      "source_provenance": "Independently authored against SF3 US retail MAIN. Native direct calls resolve to nine previously owned MAIN implementations. The eight fill bytes following the linked body are not credited."
+    },
+    {
       "name": "PlayerCASInit",
       "address": "0x8003B178",
       "size": 268,
