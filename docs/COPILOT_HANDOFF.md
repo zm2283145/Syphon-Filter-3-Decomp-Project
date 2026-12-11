@@ -1,5 +1,15 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## December 11 matching round 120
+
+`iDrawSniperCursor` adds **1,320 unique US MAIN bytes**, reaching
+**846,816 / 1,150,196 (73.62%)** across 3,028 matched placements.
+The pinned MIT SF2 adaptation uses SF3 interface offsets and
+preserves the native division using C arithmetic and empty HI/HI:LO
+constraints. Packed retail verifies the `iPlaceTargetCursor` call
+and the sole direct provider, SDK `rand`. No SDK, overlay, data,
+or regional credit changes.
+
 ## December 11 matching round 119
 
 The queued radio dispatch routine at `0x800B5AF8` adds **356 unique

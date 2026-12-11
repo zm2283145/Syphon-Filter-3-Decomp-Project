@@ -52,6 +52,24 @@
   },
   "functions": [
     {
+      "name": "iDrawSniperCursor",
+      "source_path": "src/recovered/i_draw_sniper_cursor.c",
+      "source_project": "sf2",
+      "address": "0x8005C508",
+      "size": 1320,
+      "target_sha256": "c13d75ce07625929ebb98ce2e576cd01c280e68dc957ff30986a882d4edbc51d",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "rand": "0x800F6F60"
+      },
+      "source_provenance": "Adapted from MIT SF2 commit 7a09276fe2cce9596cc1006471e2d0c7ed279640 src/recovered/sf2_i_draw_sniper_cursor.c (blob 57a75c3c2ced7242b3aa191129d4d9c53cc92be1) for SF3 interface offsets and C arithmetic with nonemitting constraints. Independently checked against packed SF3 native ingress from iPlaceTargetCursor and the owned SDK rand provider.",
+      "unowned_alignment_pad": {"bytes": 8}
+    },
+    {
       "name": "sf_func_800B5AF8",
       "source_path": "src/recovered/script_dispatch_radio.c",
       "source_project": "sf3_reconstruction",
