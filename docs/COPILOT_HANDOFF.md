@@ -1,5 +1,22 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## Animation, HUD markers and the MENU2 map
+
+The US retail build gains **3,604 bytes** and reaches **876,916 / 1,150,196
+code bytes (76.24%)**.
+
+| Retail entry | Routine | Exact bytes |
+| --- | --- | ---: |
+| MAIN `0x800A2B04` | `AnimateProcess` | 1,052 |
+| MAIN `0x80064230` | `iInterfaceUpdateMarkers` | 924 |
+| MENU2 `+0x54D0` | `iPreinitializeMap` | 1,628 |
+
+The MAIN ports adapt SF2 source. Both animation modes call the recovered
+entry, and two calls use the existing PS1 scratchpad stack macro. The
+marker routine calls the native movement helper at `0x80063B2C`. The MENU2
+mode table at `+0x8C1C` selects the map initializer. Each routine excludes
+four bytes of trailing compiler fill.
+
 ## AFRICA2 boulder dispatcher
 
 The 1,468-byte SF3 boulder dispatcher completes the **1,984 scoped code bytes

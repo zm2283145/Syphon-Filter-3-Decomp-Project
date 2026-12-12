@@ -52,6 +52,27 @@
   },
   "functions": [
     {
+      "name": "AnimateProcess",
+      "source_path": "src/recovered/animate_process.c",
+      "address": "0x800A2B04",
+      "size": 1052,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mAnimateAimListInfo": "0x80139E00",
+        "sf_func_800A2684": "0x800A2684",
+        "LOSGetGobjLOSTestPoint": "0x80058524",
+        "PlayerEdgeGrabWithLeftHand": "0x8003D310",
+        "iAnimateGobjAim": "0x8009F988",
+        "iAnimateGobjSimple": "0x800A3D34"
+      },
+      "target_sha256": "1cf2f93b77023f2e5e5d8cd16eb2e5d051d86b6aa352a093bcd59c99b62c92fe",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "source_provenance": "MIT SF2 AnimateProcess at a18605ca89055e81fd2c170ff4a42253bd65e8ae (blob 2322a2cb20245b60e737de4aee515c21cfd88737). SF3 checks the geometry pointer before the animation flags and requires an additional animation pointer at +24. Packed retail MovementUpdateBeforeDisplay calls at 0x8006B810 and 0x8006B908 select modes 1 and 0. All five direct providers verified; the two unowned animation helpers are identified by SF2 map position and whole SF3 native boundaries. Two calls use the existing SF_SCRATCHPAD_CALL1 sequence. The next owned entry, AnimateInit, starts at 0x800A2F20."
+    },
+    {
       "name": "DamageGOBJ",
       "source_path": "src/recovered/damage_gobj.c",
       "address": "0x8008DC04",
@@ -56704,6 +56725,32 @@
       "source_commit": "ec5efa570417c2dc6f6c2ab439a1e446b90cb58b",
       "name_source": "SF2 SYPHON.MAP name, corroborated by the matched SF3 detector-motion caller and immediately following CollisionGobjSetPushDetector.",
       "source_provenance": "MIT SF2 sf2_collision_two_faces.c (blob 8c5a3381e3fc6a7dc88dce83354a74ce7a6f3741). The SF3 retail caller at 0x80093A6C selects the entry between EGSCollideGetTransformedBox and CollisionGobjSetPushDetector. SF2 January PSRM0135.10 and its SYPHON.MAP bind calls at +0x7C/+0xA4 to CollisionPhysicsGobj_DetectorMotion and +0x23C to CollisionGobjStiffDetector2Faces. SF3 calls select [0x80099420,0x80099A94) and [0x800B8E60,0x800B9C64), respectively, each with independent entry and return, adjacent owned neighbors and no external interior transfer in MAIN game text. The first receives the object, zero, detector, face list and count; the second receives the object, detector, INT32_MAX, face list and count pointer. These references confer no provider credit. On PS1 only, gcc needs a $5 detector variable, an empty constraint on the fallback detector and an empty constraint on the disabled branch value. The linked caller owns exactly 736 bytes, with no alignment fill or allocated data."
+    },
+    {
+      "name": "iInterfaceUpdateMarkers",
+      "source_path": "src/recovered/interface_update_markers.c",
+      "address": "0x80064230",
+      "size": 924,
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "EGSDisplaySetupTransformWorldToScreen": "0x80013AF0",
+        "TextIsStringShowing": "0x800A9E44",
+        "TextSetStringIntensity": "0x800AAC44",
+        "EGSDisplayDeletePoly": "0x800129C8",
+        "iInterfaceHUDColor": "0x80059504",
+        "EGSListRemove": "0x80026560",
+        "iInterfaceMoveMarker": "0x80063B2C",
+        "gSystemTick": "0x801223B8",
+        "rcos": "0x800F92A4"
+      },
+      "target_sha256": "d667655bd91373426a43b8f90e5a10ed53c1134fb87444353c7399df1fe95c52",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "source_project": "sf2",
+      "source_commit": "1361f005fce54fe868cbe3eb085af67365460f77",
+      "name_source": "SF2 January SYPHON.MAP at 0x8006159C. Owned SF3 callers InterfaceUpdate (0x8005DD10) and InterfaceAddMarker (0x80063A88) select the entry.",
+      "source_provenance": "MIT SF2 sf2_interface_update_markers.c (blob 2daed971b285b64e17552b6936f1940da18e54c5). The SF3 player camera and hidden flag move by 24 bytes, the interface marker list and palette by four. Both native callers supply the interface pointer; no external transfer enters the body interior. The 13 direct calls cover six owned game functions, SDK rcos, and the uncredited iInterfaceMoveMarker. The +0x350 call selects it in the mapped SF2 January prototype, SF2 retail and SF3 retail. SF3 [0x80063B2C,0x80064230) starts after InterfaceAddMarker, saves the interface and marker arguments and returns immediately before this function. No provider or data bytes are credited. The compiler uses eleven PS1-only register bindings and four empty constraint sites; none emits an instruction. The 928-byte linked .text has four unowned alignment bytes overlapping the start of InterfaceIRView."
     }
   ]
 }

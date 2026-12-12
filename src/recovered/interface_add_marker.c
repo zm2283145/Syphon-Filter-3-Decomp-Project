@@ -13,7 +13,7 @@ int32_t InterfaceAddMarker(uint8_t *iface, int32_t type, int32_t str, int32_t du
     extern void TextChangeStringDuration();
     extern int32_t TextAddMovableString();
     extern void iCreateLines();
-    extern void iInterfaceUpdateMarkers();
+    extern void iInterfaceUpdateMarkers(uint8_t *hud);
 #define MK ((Mk *)(gInterface + 0x220))
 #define IF ((uint8_t **)gInterface)
     Mk *m;
