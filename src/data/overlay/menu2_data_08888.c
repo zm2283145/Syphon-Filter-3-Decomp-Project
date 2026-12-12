@@ -247,4 +247,4 @@ unsigned short D_8014F698 = 0x0840;
 unsigned short D_8014F69A = 0x0000;
 unsigned short D_8014F69C = 0x0000;
 unsigned short D_8014F69E = 0x0004;
-unsigned int D_8014F6A0 = 0x00000001;
+unsigned short D_8014F6A0 = 0x0001;

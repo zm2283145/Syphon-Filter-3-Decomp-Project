@@ -57028,6 +57028,38 @@
       "source_commit": "1208c6684c1b66a040730e3da02b0a807957e489",
       "name_source": "SF2 January SYPHON.MAP at 0x80066FB8, corroborated by six direct SF3 retail callers and the adjacent owned parent-child rotation and movement velocity routines.",
       "source_provenance": "Adapted from MIT SF2 movement_gobj_update_position.c (blob 9e663d356614c6b811aaf392cdbd86ab0a73b542), based on SF1 demo_map_matches.c at 7bfebaad99881e7767b113cc74148c4b4d9a3ef3. Of 625 native instructions, 604 match SF2 verbatim. The 21 differences are 13 calls, seven internal jumps and the low immediate for a 16-byte zero vector at 0x8010D4BC. All call targets bind to eight owned game functions and four audited SDK routines. MAIN calls the entry at 0x8006AB20, 0x8006ACFC, 0x80095928, 0x800962E4, 0x800964B0 and 0x800972EC. Each supplies an object pointer followed by translation and rotation flags, consumed as low bytes. Five callers are owned; the sixth is only a native call site. No external direct transfer enters the interior. One PS1-only register binding and one empty label constraint reproduce the quaternion temporary allocation and basic block. Neither emits an instruction. The linked .text has 12 unowned alignment bytes overlapping MovementGobjUpdateVelocity. The vector receives no data credit."
+    },
+    {
+      "name": "iInterfaceUpdateBars",
+      "address": "0x8005AE54",
+      "size": 2020,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/interface_update_bars.c",
+      "linker_symbols": {
+        "iAnimateBarBox": "0x8005AD44",
+        "TextAddPersistentString": "0x800A9C24",
+        "TextRemoveString": "0x800A9D58",
+        "TextSetStringIntensity": "0x800AAC44",
+        "TextReplaceString": "0x800AAC9C",
+        "rcos": "0x800F92A4",
+        "gMultiPlayerFlag": "0x80122374",
+        "gSystemTick": "0x801223B8",
+        "D_8010D16C": "0x8010D16C",
+        "D_8010D170": "0x8010D170",
+        "D_8010D174": "0x8010D174",
+        "D_8013C34C": "0x8013C34C",
+        "D_8013C350": "0x8013C350",
+        "D_8013C354": "0x8013C354",
+        "D_8013C358": "0x8013C358"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "ba7e392255e50bca08c1c7f64c7339e30682295c378ac56ab68217c22c5433be",
+      "source_project": "sf2",
+      "source_commit": "379ddc6a49278f9e6f99b09c07dbfa32b31098e6",
+      "name_source": "SF2 January SYPHON.MAP at 0x80059098. SF3 iAnimateBarBox ends at the entry and iInterfaceUpdatePointers follows at 0x8005B638.",
+      "source_provenance": "Adapted from MIT SF2 interface_update_bars.c (blob 7fa41cd9b7854ae0934acdd944f4275dacc5b72c). The only direct MAIN callers, InterfaceAnimate at 0x80059274 and InterfaceUpdate at 0x8005DD9C, pass the interface pointer in a0. No external direct transfer enters the interior. All 15 direct calls select five owned game providers and SDK rcos. SF3 moves the HUD group, mode, charge and color fields four bytes, reads the player status at +0x580, and uses visibility mask 0x1F81. Native references bind the palette at 0x8010D16C..0x8010D178 and label pointer slots at 0x8013C34C..0x8013C35C; they receive no data credit. PS1-only register bindings and empty constraints do not emit instructions. Twelve trailing zero bytes in linked .text overlap iInterfaceUpdatePointers and are excluded."
     }
   ]
 }

@@ -104,7 +104,7 @@ void InitFunction_0479C(int32_t mode)
     extern void ParticleInit();
     extern void NPCInit();
     extern void func_8016ADA8();
-    extern void func_80168A48();
+    extern void SetupTerrain(int32_t sectorsPerBlock, uint8_t preload);
     extern void InitFunction_0C4B8();
     extern void DamageInit();
     extern void FixupTerrain();
@@ -316,7 +316,7 @@ void InitFunction_0479C(int32_t mode)
         ParticleInit();
         NPCInit();
         func_8016ADA8();
-        func_80168A48(gLevData->unkB, flag);
+        SetupTerrain(gLevData->unkB, flag);
         InitFunction_0C4B8(D_80121D54);
         InitFunction_0C4B8(D_80121D58);
         DamageInit();

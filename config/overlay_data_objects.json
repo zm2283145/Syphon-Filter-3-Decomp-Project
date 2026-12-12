@@ -41,8 +41,8 @@
         {
           "section": "data",
           "start": "0x8D60",
-          "end": "0x9260",
-          "evidence": "<ovl>.data: from code_end in config/overlay_code_scope.json to the last nonzero word (config/overlay_data_scope.json); the zero tail stays unclassified (BSS or padding, no SF3 map to separate them)."
+          "end": "0x925E",
+          "evidence": "The final menu repeat step is a halfword at 8014FBAC (LHU, LHU, SH, SH at +0x7628, +0x7648, +0x7A68, +0x7A9C). Exclude the two following zero bytes."
         }
       ]
     },
@@ -66,8 +66,8 @@
         {
           "section": "data",
           "start": "0x8888",
-          "end": "0x8D54",
-          "evidence": "<ovl>.data: from code_end in config/overlay_code_scope.json to the last nonzero word (config/overlay_data_scope.json); the zero tail stays unclassified (BSS or padding, no SF3 map to separate them)."
+          "end": "0x8D52",
+          "evidence": "The final menu repeat step is a halfword at 8014F6A0 (LHU, LHU, SH, SH at +0x7228, +0x7248, +0x7668, +0x769C). Exclude the two following zero bytes."
         }
       ]
     },
@@ -671,8 +671,8 @@
       "section": "data",
       "file_offset": "0x8D60",
       "address": "0x8014F6B0",
-      "size": 1280,
-      "target_sha256": "cbe0319fcb0de628c7600b26dbbce2506b2a1244162575d576ae250bd7fa3c32",
+      "size": 1278,
+      "target_sha256": "38a00273e072b844425b14267dd7c9e47c76e555dbe2b43554021f0ace03997c",
       "source_path": "src/data/overlay/menu_data_08D60.c",
       "symbols": {
         "D_8014F6B0": "0x8014F6B0",
@@ -945,8 +945,8 @@
       "section": "data",
       "file_offset": "0x8888",
       "address": "0x8014F1D8",
-      "size": 1228,
-      "target_sha256": "ccf65190a7925cffc65ca17d9de119c697705070a29487064847c325e861e339",
+      "size": 1226,
+      "target_sha256": "b430001ecfdd9ce3160a4fcb516f9e77c05e8355255cf44696ea55408c70dbe2",
       "source_path": "src/data/overlay/menu2_data_08888.c",
       "symbols": {
         "D_8014F1D8": "0x8014F1D8",

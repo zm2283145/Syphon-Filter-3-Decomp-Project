@@ -169,11 +169,29 @@ Inc." The SF2 prototype, SF2 retail and SF3 August builds carry the same ids,
 so all three games link the same early-1998 PsyQ runtime (libgpu 1.140 is the
 PsyQ 4.3-era LIBGPU). The exact release number is not proven by these strings.
 
+## Private CD and controller functions in MAIN
+
+The four routines at `0x800F9DD8..0x800FA338` come from the beginning of
+`LIBCD.LIB/CDREAD`. The original `CdRead` and `CdReadSync` exports call the
+private read routine, which registers its callbacks. That first range occurs
+inside the coarse `strrchr` interval inferred from the SF2 prototype map.
+
+The five callback entries at `0x80109908..0x80109F2C` come from
+`LIBPAD.LIB/PADIF`. The SDK object and the packed game both install those
+addresses in the existing `padIntFunc` table. The final 12 bytes of archive
+alignment and the table's data are excluded from these code totals.
+
+Each name containing `_text_` identifies a private function by its original
+member offset. The verifier pins each archive and member, resolves all 250
+relocations in the retained text, and follows control flow through every
+instruction and delay slot. It counts 1,376 private CD bytes and 1,572
+private controller bytes.
+
 ## Credit from the original library objects
 
 The release is PsyQ **Runtime Library 4.4** (the SF2 data agent showed 4.3 is a strict
-subset and lacks several modules present here). `config/sdk_functions.json` lists 266
-library routines (66,996 bytes) with library, module, symbol, retail address, size and
+subset and lacks several modules present here). `config/sdk_functions.json` lists 275
+library routines (69,944 bytes) with library, module, symbol, retail address, size and
 retail SHA-256. `tools/match_sdk.py` (shared design with SF2, `tools/psyq_lib.py` parses
 the LIB/OBJ format) reads each routine's `.text` from the LIB files supplied outside the
 repository (`SF_PSYQ_LIB`, default `../../sdk/4.4/lib`, i.e. `D:\Claude\SF3\sdk\4.4\lib`

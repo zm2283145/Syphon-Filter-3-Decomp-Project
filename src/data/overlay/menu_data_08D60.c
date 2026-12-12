@@ -261,4 +261,4 @@ unsigned short D_8014FBA4 = 0x0840;
 unsigned short D_8014FBA6 = 0x0000;
 unsigned short D_8014FBA8 = 0x0000;
 unsigned short D_8014FBAA = 0x0004;
-unsigned int D_8014FBAC = 0x00000001;
+unsigned short D_8014FBAC = 0x0001;

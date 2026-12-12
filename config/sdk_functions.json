@@ -924,6 +924,46 @@
       "target_sha256": "0164d297d907a08c301c118c43b6ac5872163f6821751e97fdc6b2d7de3183aa"
     },
     {
+      "name": "CDREAD_text_0000",
+      "library": "LIBCD.LIB",
+      "module": "CDREAD",
+      "address": "0x800F9DD8",
+      "size": 52,
+      "target_sha256": "40c2154a9d0eaa0e4e592fcab5cfd547824a457560b53918843c38f1f0bc0b16",
+      "object_text_offset": "0x0",
+      "symbol": "CDREAD.text+0x0"
+    },
+    {
+      "name": "CDREAD_text_0034",
+      "library": "LIBCD.LIB",
+      "module": "CDREAD",
+      "address": "0x800F9E0C",
+      "size": 628,
+      "target_sha256": "7ea522e612e06bb1ab800daeb331c60e364a133a1f751617c56a84f57705e1ce",
+      "object_text_offset": "0x34",
+      "symbol": "CDREAD.text+0x34"
+    },
+    {
+      "name": "CDREAD_text_02A8",
+      "library": "LIBCD.LIB",
+      "module": "CDREAD",
+      "address": "0x800FA080",
+      "size": 208,
+      "target_sha256": "b2a64544300f1bdd1d15c12c53e76a06e6e52a6bc57eb453cc09f72f03cfce16",
+      "object_text_offset": "0x2a8",
+      "symbol": "CDREAD.text+0x2a8"
+    },
+    {
+      "name": "CDREAD_text_0378",
+      "library": "LIBCD.LIB",
+      "module": "CDREAD",
+      "address": "0x800FA150",
+      "size": 488,
+      "target_sha256": "0a51a102fbab95f7fbce465a1569cd88b9804701b92b938adc20693e48976562",
+      "object_text_offset": "0x378",
+      "symbol": "CDREAD.text+0x378"
+    },
+    {
       "name": "CdRead",
       "library": "LIBCD.LIB",
       "module": "CDREAD",
@@ -2205,6 +2245,59 @@
       "target_sha256": "c7ef085f2ec5894ab9b0fd1ff7e922dc50d84d255050b2a2db7b190218c4bd04"
     },
     {
+      "name": "PADIF_text_0000",
+      "library": "LIBPAD.LIB",
+      "module": "PADIF",
+      "address": "0x80109908",
+      "size": 72,
+      "target_sha256": "490f396a3d5aa0fa4b758aef5640cf87685d667d702f979f61b335214ef3ae27",
+      "object_text_offset": "0x0",
+      "symbol": "PADIF.text+0x0"
+    },
+    {
+      "name": "PADIF_text_0048",
+      "library": "LIBPAD.LIB",
+      "module": "PADIF",
+      "address": "0x80109950",
+      "size": 216,
+      "target_sha256": "15360c556550583e2ad080bd47f0e5c06910998f2c5bcb5413efc791d8fd40d3",
+      "object_text_offset": "0x48",
+      "symbol": "PADIF.text+0x48"
+    },
+    {
+      "name": "PADIF_text_0120",
+      "library": "LIBPAD.LIB",
+      "module": "PADIF",
+      "address": "0x80109A28",
+      "size": 172,
+      "target_sha256": "240974d66f26381367974c7f128b6631f2d6b53462c3f4a70a85845439dc290f",
+      "object_text_offset": "0x120",
+      "symbol": "PADIF.text+0x120"
+    },
+    {
+      "name": "PADIF_text_01CC",
+      "library": "LIBPAD.LIB",
+      "module": "PADIF",
+      "address": "0x80109AD4",
+      "size": 196,
+      "target_sha256": "89767a6385cafa7580d573f1a52c98b5c4948f6f979af36033fcb683bf55c767",
+      "object_text_offset": "0x1cc",
+      "symbol": "PADIF.text+0x1cc"
+    },
+    {
+      "name": "PADIF_text_0290",
+      "library": "LIBPAD.LIB",
+      "module": "PADIF",
+      "address": "0x80109B98",
+      "size": 916,
+      "target_sha256": "1937550a2d8873e3a7214e7592dae08fadc53c259d75311df2db73a2058e69d8",
+      "object_text_offset": "0x290",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "symbol": "PADIF.text+0x290"
+    },
+    {
       "name": "ReadInitPadFlag",
       "library": "LIBAPI.LIB",
       "module": "PAD",
@@ -2410,6 +2503,77 @@
       "address": "0x8010B500",
       "size": 16,
       "target_sha256": "bf6f4999a7f56522dbf2626c937da16585d7aa48c33a939b8d8bbfa4c04ed213"
+    }
+  ],
+  "private_modules": [
+    {
+      "library": "LIBCD.LIB",
+      "module": "CDREAD",
+      "archive_sha256": "762ba6f3b955ce2c8b34224575169c570afbeb935d433f8e076c1495d3b8f313",
+      "object_sha256": "467dba03c7084df443510ff15c0a827d8b751e0519f0742fecde348b9e20c1d8",
+      "base_address": "0x80010000",
+      "text_placements": [
+        {
+          "object_start": "0x0",
+          "object_end": "0x560",
+          "target_file_offset": "0xe9dd8"
+        },
+        {
+          "object_start": "0x700",
+          "object_end": "0x9a0",
+          "target_file_offset": "0xea338"
+        }
+      ],
+      "section_bindings": {
+        ".data": {
+          "object_section": 61443,
+          "target_file_offset": "0x10fc1c",
+          "size": 64,
+          "verification": "exact",
+          "target_sha256": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b"
+        },
+        ".rdata": {
+          "object_section": 61441,
+          "target_file_offset": "0xfe858",
+          "size": 80,
+          "verification": "exact",
+          "target_sha256": "ffa59f9a87096f0465f71ca52de01b09b80f047228c7ac9f759804d47fa10a4d"
+        }
+      },
+      "expected_relocations": 135,
+      "entry_callers": [
+        "CdRead",
+        "CdReadSync"
+      ],
+      "data_aliases": {
+        "CD_cbread": "D_8011FB7C"
+      }
+    },
+    {
+      "library": "LIBPAD.LIB",
+      "module": "PADIF",
+      "archive_sha256": "926f7ceabef9e9be0a285747761a1335531ff034204ac5652ccf3bc74cbf199e",
+      "object_sha256": "76ecd5c21bfda4c03a3ed4bf1cd355b965454e4574bc0ea8c2b9b141311ef691",
+      "base_address": "0x80010000",
+      "text_placements": [
+        {
+          "object_start": "0x0",
+          "object_end": "0x630",
+          "target_file_offset": "0xf9908"
+        }
+      ],
+      "section_bindings": {
+        ".data": {
+          "object_section": 61443,
+          "target_file_offset": "0x111008",
+          "size": 48,
+          "verification": "binding_only"
+        }
+      },
+      "expected_relocations": 115,
+      "entry_tables": [
+        "padIntFunc"
+      ]
     }
   ]
 }

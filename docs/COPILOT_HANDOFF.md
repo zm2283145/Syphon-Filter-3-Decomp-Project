@@ -1,5 +1,27 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## Terrain, HUD bars and private SDK routines
+
+US code reaches **922,980 / 1,150,180 bytes (80.25%)** across 3,103
+placements. This round adds 6,636 exact US code bytes. Each of the five
+PAL overlays gains 1,668 bytes from the same terrain source.
+
+- INIT `SetupTerrain` at +0xA0D0 ends at +0xA754. The caller at +0x4E3C
+  passes the sector block size and preload flag. SF2 `a285b07e` supplied
+  the control flow. The SF3 port expresses the operations in C with empty
+  scheduling constraints and uses `EGSHogOpenDirectoryOnly`. All six
+  builds reproduce their respective retail bytes.
+- MAIN `iInterfaceUpdateBars` at `0x8005AE54` adds 2,020 bytes. SF2
+  `379ddc6a` provided the starting point. SF3 uses a different visibility
+  mask and different HUD and player offsets. Both callers still match.
+- The original CDREAD and PADIF members prove nine private routines
+  totaling 2,948 bytes. Their offset names are authored. See [SDK](SDK.md)
+  for the caller and callback evidence. The two C functions and PADIF
+  each exclude 12 trailing bytes of assembler alignment.
+- Following the SF2 menu audit, LHU and SH accesses confirm a halfword
+  repeat step at MENU +0x925C and MENU2 +0x8D50. Excluding the next two
+  bytes in each overlay reduces the verified overlay data total to 23,360.
+
 ## OBJ_SNOW complete at both load addresses
 
 US code is **916,344 / 1,150,180 bytes (79.67%)** across 3,092

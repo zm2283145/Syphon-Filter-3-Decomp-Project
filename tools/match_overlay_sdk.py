@@ -491,7 +491,7 @@ def direct_control(word, offset, jump_target):
     return None, None
 
 
-def verify_private_cfg(data, start, end, jump_target):
+def verify_private_cfg(data, start, end, jump_target, *, signed_branches=False):
     """Accept complete ordinary leaf/calling CFGs, including every real delay slot."""
     def word(offset):
         return struct.unpack_from("<I", data, offset)[0]
@@ -508,7 +508,11 @@ def verify_private_cfg(data, start, end, jump_target):
     for offset in range(start, end, 4):
         value = word(offset)
         kind, target = direct_control(value, offset, jump_target)
-        if kind == "branch" and value >> 26 not in (4, 5):
+        opcode = value >> 26
+        rt = (value >> 16) & 31
+        signed = ((value >> 21) & 31) != 0 and (
+            (opcode == 1 and rt in (0, 1)) or (opcode in (6, 7) and rt == 0))
+        if kind == "branch" and opcode not in (4, 5) and not (signed_branches and signed):
             raise ValueError("Unsupported private SDK conditional control")
         if value >> 26 == 0 and value & 63 in (8, 9):
             if value == 0x03E00008 and offset == end - 8:

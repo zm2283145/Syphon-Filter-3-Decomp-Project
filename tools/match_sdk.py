@@ -20,6 +20,7 @@ import struct
 from bootstrap_matching import ROOT
 from elf32 import write_text_elf
 import psyq_lib
+from main_sdk_private import link_private_modules, validate_private_modules
 
 MANIFEST = ROOT / "config/sdk_functions.json"
 BUILD = ROOT / "local/build/sdk_functions"
@@ -48,6 +49,7 @@ def load_manifest():
             raise ValueError(f"Invalid SDK routine entry: {row['name']}")
         names.add(row["name"])
         cursor = address + size
+    validate_private_modules(manifest)
     return manifest
 
 def library_routines(lib_dir):
@@ -128,10 +130,15 @@ def link_all(exe):
     image = Path(exe).read_bytes()
     table = library_routines(lib_dir)
     addresses = {row["symbol"]: int(row["address"], 16) for row in manifest["functions"]}
+    data_rows = json.loads((ROOT / "config/data_objects.json").read_text(encoding="utf-8"))["objects"]
+    private = link_private_modules(manifest, lib_dir, image, data_rows, LOAD)
     failures, result = [], {}
     for row in manifest["functions"]:
         try:
-            linked = link(row, table[(row["library"], row["module"], row["symbol"])], image, addresses)
+            if "object_text_offset" in row:
+                linked = private[row["name"]]
+            else:
+                linked = link(row, table[(row["library"], row["module"], row["symbol"])], image, addresses)
             if hashlib.sha256(linked).hexdigest() != row["target_sha256"]:
                 raise ValueError("linked bytes differ from retail")
         except (KeyError, ValueError) as error:

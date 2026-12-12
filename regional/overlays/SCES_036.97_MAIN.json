@@ -10,8 +10,8 @@
   "overlay_title2_peers",
   "overlay_title_peers"
  ],
- "verified_functions": 462,
- "verified_bytes": 103612,
+ "verified_functions": 463,
+ "verified_bytes": 105280,
  "functions": [
   {
    "file": "BIN/INIT.OVL",
@@ -951,6 +951,50 @@
     "gTerrSector": "0x801224F8",
     "gTerrSectorCount": "0x801224D8",
     "gTerrainCache": "0x801227EC"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "SetupTerrain",
+   "source_path": "src/recovered/init_setup_terrain.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0xA0D0",
+   "file_offset": "0xA0D0",
+   "link_address": "0x80168B50",
+   "size": 1668,
+   "target_sha256": "dfee0b3ef445803728c30d80ee4c0ef8957301306d3821b42930425a72dca4c7",
+   "group_linker_symbols": {
+    "CdIntToPos": "0x800FB25C",
+    "CdPosToInt": "0x800FB360",
+    "DeactivateSector": "0x800A6224",
+    "EGSAnimSimpleCreate": "0x8016D08C",
+    "EGSFileSearchCD": "0x80026888",
+    "EGSHogOpenDirectoryOnly": "0x800274EC",
+    "EGSMemMalloc": "0x80026330",
+    "SysLoadTextureCacheOverlay": "0x8002BDB8",
+    "TerrainStreamCallback": "0x800A4E14",
+    "gCameraArray": "0x80123788",
+    "gEGSIdentityMatrix": "0x8010F1F0",
+    "gLevData": "0x80122558",
+    "gLevelLoadHeader": "0x80122410",
+    "gLevelNames": "0x8010F6B4",
+    "gNumTerrainDataBlocks": "0x801227F0",
+    "gSectorMap": "0x80122540",
+    "gSectorsPerBlock": "0x80122810",
+    "gTerrSector": "0x801224F8",
+    "gTerrSectorCount": "0x801224D8",
+    "gTerrainCache": "0x801227EC",
+    "gTerrainCacheFreeBlocks": "0x801227F4",
+    "gTerrainCacheInactiveBlocks": "0x80122804",
+    "sf_level_index_8012E2C4": "0x8012E3EC",
+    "sprintf": "0x800F3258",
+    "strchr": "0x800FB22C",
+    "strlen": "0x800FB7D8",
+    "terrainCacheBase": "0x80122800",
+    "terrainHeader": "0x801227FC",
+    "terrainHogFormat": "0x8015ED48",
+    "terrainHogPath": "0x8013A848",
+    "terrainLoadMode": "0x801224AC"
    }
   },
   {
