@@ -40,30 +40,40 @@ compiled bytes.
 * Load addresses: INIT `0x8015E978`; MENU, MENU2, MOVIE `0x80146950`; TITLE,
   TITLE2 `0x80150950` (every in-overlay `jal` target lands on a function
   prologue at that base).
-* Sections: the overlay id word `[0,4)` (bytes 4-7 are alignment padding before
-  the 8-aligned `.rdata`, as in the SF2 prototype maps, and are not counted),
-  `.rdata` `[8, code_start)` (INIT has no id word: `[0, code_start)`), `.data`
-  `[code_end, last nonzero word)`. The zero tail stays unclassified: without an
-  SF3 map, BSS and trailing zero data cannot be separated.
+* The id word occupies `[0,4)`. Read-only data starts at byte 8, or at
+  byte 0 for INIT, which has no id word. Initialized writable data follows
+  code. The manifest records section boundaries and excludes known alignment
+  and unclassified trailing zeros.
 * Objects are split at code references, pointer targets and string literals.
   Names come from the SF2 overlay data (SF2 SYPHON.MAP / SF2 `overlay_data_objects.json`)
   where the SF2 object aligns uniquely with SF3 bytes (pointers compared through
   their targets): `mMapPlayerPointerOffsets`, `mMainLinks`, `controllerAssignments`,
   `mPresetControllerConfiguration`, `mFileHeader`, `LoadLevFileBlock`,
   `mBorderPaletteColors`, `gParticleTextureFnames`, `gBulletTextureFnames`; the
-  rest are `D_<address>` placeholders.
+  TITLE switch table has the authored name `titleModeTargets`. Other
+  unidentified objects use `D_<address>` placeholders.
 
 | Overlay | id word | .rdata | .data | Total |
 | --- | ---: | ---: | ---: | ---: |
 | INIT | - | 1,216 | 856 | 2,072 |
-| MENU | 4 | 1,136 | 1,280 | 2,420 |
-| MENU2 | 4 | 1,064 | 1,228 | 2,296 |
+| MENU | 4 | 1,136 | 1,278 | 2,418 |
+| MENU2 | 4 | 1,064 | 1,226 | 2,294 |
 | MOVIE | 4 | 824 | 4,160 | 4,988 |
-| TITLE | 4 | 1,368 | 2,152 | 3,524 |
+| TITLE | 4 | 1,358 | 2,152 | 3,514 |
 | TITLE2 | 4 | 2,416 | 2,924 | 5,344 |
 
-All 20,644 bytes match (the old 20,664-byte denominator included the 5 x 4
-padding bytes after the id words).
+All 20,630 standalone overlay data bytes match. The five id words each
+have four bytes of excluded alignment. Two more boundaries follow the
+retail references and the compiler output.
+
+* MENU and MENU2 each end their initialized data with a 16-bit repeat
+  step. The two loads and two stores in each joystick handler use that
+  width. The following two zero bytes per overlay are excluded.
+* TITLE uses the format at `+0x52C` through its terminator at `+0x531`.
+  The next reference is the nine-entry jump table at `+0x538` in
+  `TitleFunction_056AC`. Its 36 bytes have the same SHA-256 as the table
+  linked with the function. The six bytes before the table and four
+  bytes after it are excluded.
 
 The same manifest covers the FOG level modules and the DLF.RFF object modules:
 
@@ -78,7 +88,7 @@ The same manifest covers the FOG level modules and the DLF.RFF object modules:
   module's own `overlay_obj_*` category (`overlay_data` aggregate). The trailing
   zero suffix stays excluded.
 
-Overlay data in all: 23,364 bytes in 38 objects, all rebuilt from C.
+The 39 overlay objects reproduce all 23,350 scoped data bytes.
 
 ## CI behavior
 

@@ -1,4 +1,4 @@
-/* TITLE.OVL .rdata file offset 0x00008-0x00560 (runtime 0x80150958, 1368 bytes), 75 object(s).
+/* TITLE.OVL .rdata file offset 0x00008-0x00532 (runtime 0x80150958, 1322 bytes), 74 object(s).
  * Split at the addresses the overlay code references, at pointer targets and at string literals.
  * Names are SF2 SYPHON.MAP / SF2 overlay-data names where the SF2 object aligns uniquely with these
  * bytes, otherwise D_<address> placeholders (authored); <ovl>_<offset> labels code inside the overlay.
@@ -32,14 +32,6 @@ extern char title_02E58[];
 extern char title_02EA0[];
 extern char title_02EB0[];
 extern char title_02EEC[];
-extern char title_05778[];
-extern char title_05790[];
-extern char title_057D0[];
-extern char title_05820[];
-extern char title_05838[];
-extern char title_05844[];
-extern char title_0586C[];
-extern char title_05880[];
 
 extern const char D_80150DD8[];
 extern const char D_80150DE0[];
@@ -182,9 +174,4 @@ const char D_80150E38[16] = "BASCUS-94640%s";
 const char D_80150E48[40] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_";
 const char D_80150E70[4] = " _ ";
 const char D_80150E74[8] = "  %s";
-const char D_80150E7C[8] = "   %s";
-const unsigned int D_80150E84[11] = {
-    0x00000000, (unsigned int)title_05778, (unsigned int)title_05790, (unsigned int)title_057D0,
-    (unsigned int)title_05844, (unsigned int)title_05880, (unsigned int)title_05838, (unsigned int)title_0586C,
-    (unsigned int)title_05778, (unsigned int)title_05820, 0x00000000
-};
+const char D_80150E7C[] = "   %s";

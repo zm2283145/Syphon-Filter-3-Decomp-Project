@@ -1,5 +1,21 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## OBJ_GEN complete and TITLE data boundaries
+
+US code is **924,792 / 1,150,180 bytes (80.40%)** across 3,104
+placements. OBJ_GEN adds 1,812 bytes. Its full dispatcher matches at both
+load addresses and in all 28 packed placements. The nine object kinds
+share this entry. The checker verifies the initialized MAIN byte and
+halfword references against their own data objects. No provider bytes,
+data or 12-byte trailing alignment are added to code.
+
+The BNR total is 57,840 / 73,008 bytes, with 23 of 26 modules complete.
+The remaining gaps are OBJ_FNPC, OBJ_INTR and OBJ_SCEN.
+
+TITLE's final format string and nine-entry switch table now have independent
+boundaries. Ten bytes of alignment are excluded. The overlay data build
+reproduces all 23,350 scoped bytes across 39 objects.
+
 ## Terrain, HUD bars and private SDK routines
 
 US code reaches **922,980 / 1,150,180 bytes (80.25%)** across 3,103

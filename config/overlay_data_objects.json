@@ -110,8 +110,14 @@
         {
           "section": "rdata",
           "start": "0x8",
-          "end": "0x560",
-          "evidence": "<ovl>.rdata: from the overlay start (after the id word and padding) to code_start in config/overlay_code_scope.json."
+          "end": "0x532",
+          "evidence": "The final sprintf format at +0x52C is five characters plus the NUL terminator. Exclude the next six bytes before the eight-aligned switch table."
+        },
+        {
+          "section": "rdata",
+          "start": "0x538",
+          "end": "0x55C",
+          "evidence": "TitleFunction_056AC loads nine destinations at +0x538. The compiler emits exactly 36 table bytes matching the existing rdata fingerprint. Four bytes before code are alignment."
         },
         {
           "section": "data",
@@ -1238,8 +1244,8 @@
       "section": "rdata",
       "file_offset": "0x8",
       "address": "0x80150958",
-      "size": 1368,
-      "target_sha256": "0af29c65a9465d7a86dc001250c057df2ceadd2008084a197ee5ac5f21b0b87c",
+      "size": 1322,
+      "target_sha256": "f0db424dc9bbb13a39233df8d3d931ca545ba03283cc8beb8910789dda1ef449",
       "source_path": "src/data/overlay/title_rdata_00008.c",
       "symbols": {
         "D_80150958": "0x80150958",
@@ -1315,8 +1321,7 @@
         "D_80150E48": "0x80150E48",
         "D_80150E70": "0x80150E70",
         "D_80150E74": "0x80150E74",
-        "D_80150E7C": "0x80150E7C",
-        "D_80150E84": "0x80150E84"
+        "D_80150E7C": "0x80150E7C"
       },
       "external_symbols": {
         "title_02754": "0x801530A4",
@@ -1346,7 +1351,22 @@
         "title_02E58": "0x801537A8",
         "title_02EA0": "0x801537F0",
         "title_02EB0": "0x80153800",
-        "title_02EEC": "0x8015383C",
+        "title_02EEC": "0x8015383C"
+      }
+    },
+    {
+      "name": "TitleRdata_00538",
+      "file": "BIN/TITLE.OVL",
+      "section": "rdata",
+      "file_offset": "0x538",
+      "address": "0x80150E88",
+      "size": 36,
+      "target_sha256": "e956036c88efd261965d5cd4bed0203d33880d77b221f2500a03f68ae4ec64e4",
+      "source_path": "src/data/overlay/title_rdata_00538.c",
+      "symbols": {
+        "titleModeTargets": "0x80150E88"
+      },
+      "external_symbols": {
         "title_05778": "0x801560C8",
         "title_05790": "0x801560E0",
         "title_057D0": "0x80156120",

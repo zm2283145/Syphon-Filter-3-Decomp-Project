@@ -23,6 +23,15 @@
     }
   },
   "main_references": {
+    "func_80083DA8": {
+      "address": "0x80086388",
+      "size": 1376,
+      "target_sha256": "9109991b78fc43d90cfffdbbe3a979e74248d31a17dbe7b259c1879f3351143e",
+      "preceding": "NPCLosUpdateOtherStuff",
+      "following": "NPCDoShootingSchedule",
+      "caller": "NPCDoShootingSchedule",
+      "call_offset": 792
+    },
     "ParticleGlassPaneWallShatter": {
       "address": "0x80075228",
       "size": 1620,
@@ -1074,6 +1083,254 @@
         "sha256": "bb42dd5f1ed404e557d93ecc561fc83aa97de0a4afa18d5400ed5e1021704ea2"
       },
       "tail_nonzero": true,
+      "class_name_address": "0x8010BD2C",
+      "dispatch_kinds": [
+        4,
+        10,
+        13,
+        35,
+        42,
+        66,
+        67,
+        120,
+        122
+      ],
+      "functions": [
+        {
+          "name": "SF3ObjGenDispatch",
+          "file_offset": 0,
+          "size": 1812,
+          "source_path": "src/recovered/obj_gen_dispatch.c",
+          "assembler_flags": [
+            "--pic-local-jumps"
+          ],
+          "target_sha256": "bb42dd5f1ed404e557d93ecc561fc83aa97de0a4afa18d5400ed5e1021704ea2",
+          "incoming_sha256": "0757b6efbdfe2470170ddbed00fbb68eb1af7de5d3c20f6107ba59a2682434ff",
+          "init_call": {
+            "symbol": "GENObjInit",
+            "site": 1776,
+            "guard": 1768,
+            "message": 1696
+          },
+          "call_sites": {
+            "ObjectSoundBlockLoopStart": [
+              144
+            ],
+            "CobjAddBulletCollisionBoxGobj": [
+              200
+            ],
+            "CobjAddCollisionBoxGobj": [
+              248
+            ],
+            "ObjectSoundBlockLoopStop": [
+              304
+            ],
+            "CobjRemoveBulletCollisionBoxGobj": [
+              332,
+              632
+            ],
+            "CobjRemoveCollisionBoxGobj": [
+              360
+            ],
+            "EGSDisplayAddAnim": [
+              396
+            ],
+            "SysPostMessage": [
+              668,
+              1752
+            ],
+            "movementExecuteResetFunction_ByRotation": [
+              1024
+            ],
+            "EGSGeometry_GetFuzzyDistancePoint2Point": [
+              1080
+            ],
+            "GTEMath_VectorNormal": [
+              1148,
+              1264
+            ],
+            "EGSFrameSetOrientation": [
+              1428
+            ],
+            "EGSFrameUpdateHierarchy": [
+              1448
+            ],
+            "func_80083DA8": [
+              1672
+            ]
+          },
+          "module_word_references": {
+            "linkedObject": {
+              "offset": 1848,
+              "size": 4,
+              "sites": {
+                "load": [
+                  156,
+                  616,
+                  740,
+                  1016,
+                  1036,
+                  1476,
+                  1580
+                ],
+                "store": [
+                  716
+                ]
+              }
+            },
+            "linkIndex": {
+              "offset": 1852,
+              "size": 4,
+              "sites": {
+                "load": [
+                  460,
+                  680
+                ],
+                "store": [
+                  592
+                ]
+              }
+            },
+            "steadyTicks": {
+              "offset": 1864,
+              "size": 4,
+              "sites": {
+                "store": [
+                  1284,
+                  1340
+                ],
+                "load": [
+                  1324,
+                  1380
+                ]
+              }
+            }
+          },
+          "main_word_loads": {
+            "gGobjArray": {
+              "sites": [
+                32,
+                36
+              ],
+              "additional_sites": [
+                [
+                  684,
+                  688
+                ],
+                [
+                  780,
+                  784
+                ]
+              ],
+              "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+            },
+            "gameObjectsInfo": {
+              "sites": [
+                52,
+                56
+              ],
+              "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+            }
+          },
+          "main_word_addresses": {
+            "mGenSndData": {
+              "sites": [
+                124,
+                128
+              ],
+              "additional_sites": [
+                [
+                  292,
+                  296
+                ]
+              ],
+              "first_word_sha256": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450"
+            }
+          },
+          "main_bss_word_addresses": {
+            "gCameraArray": [
+              [
+                388,
+                392
+              ]
+            ]
+          },
+          "main_initialized_accesses": {
+            "ssLinkedGobjActive": [
+              [
+                "load_byte",
+                432,
+                436
+              ]
+            ],
+            "ssScriptFlag": [
+              [
+                "store_byte",
+                440,
+                444
+              ],
+              [
+                "store_byte",
+                1404,
+                1408
+              ]
+            ],
+            "D_80122046": [
+              [
+                "store_halfword",
+                596,
+                600
+              ]
+            ]
+          },
+          "main_code_addresses": {
+            "MovementGobjRequestTeleport": [
+              928,
+              932
+            ]
+          },
+          "linker_symbols": {
+            "ssLinkedGobjActive": "0x80122048",
+            "ssScriptFlag": "0x80122049",
+            "D_80122046": "0x80122046",
+            "gCameraArray": "0x80123660",
+            "mGenSndData": "0x80116B50",
+            "gGobjArray": "0x80121C00",
+            "gameObjectsInfo": "0x80121BFC",
+            "gLevelGameObjCount": "0x801222B4",
+            "MovementGobjRequestTeleport": "0x8006D0B8",
+            "ObjectSoundBlockLoopStart": "0x800461E8",
+            "CobjAddBulletCollisionBoxGobj": "0x80099D14",
+            "CobjAddCollisionBoxGobj": "0x80099DC4",
+            "ObjectSoundBlockLoopStop": "0x80046278",
+            "CobjRemoveBulletCollisionBoxGobj": "0x80099E34",
+            "CobjRemoveCollisionBoxGobj": "0x80099E14",
+            "EGSDisplayAddAnim": "0x80012DE8",
+            "SysPostMessage": "0x8002B608",
+            "movementExecuteResetFunction_ByRotation": "0x8006D250",
+            "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027D88",
+            "GTEMath_VectorNormal": "0x80010B14",
+            "EGSFrameSetOrientation": "0x80025B64",
+            "EGSFrameUpdateHierarchy": "0x80011084",
+            "func_80083DA8": "0x80086388",
+            "GENObjInit": "0x80165BC0"
+          },
+          "unowned_alignment_pad": {
+            "bytes": 12
+          },
+          "source_project": "sf2",
+          "source_provenance": "Adapted from MIT SF2 bnr_obj_gen.c at 9c9efb98, with independent reconstruction of the SF3 linked-actor search, frame update and shooting logic. The class relocation table selects the entry. Its message-2 path calls the owned INIT GENObjInit. Its terminal JR RA and delay slot at +0x70C/+0x710 bound the complete 1812-byte text. The first 12 allocation bytes past the return are unowned. The three S7 words and MAIN operands carry no new data credit.",
+          "main_bss_direct_accesses": {
+            "gLevelGameObjCount": [
+              [
+                "load_word",
+                476,
+                480
+              ]
+            ]
+          }
+        }
+      ],
       "placements": [
         {
           "fog_path": "FOG/AFGHAN1.FOG",

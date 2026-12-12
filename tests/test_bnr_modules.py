@@ -9,13 +9,22 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import overlay_progress as progress  # noqa: E402
 from match_bnr_modules import (  # noqa: E402
-    local_call_targets, module_byte_offsets, module_data_offsets, verify_body, verify_bss_direct_access,
+    local_call_targets, module_byte_offsets, module_data_offsets, verify_body, verify_main_direct_access,
     verify_dispatch_route, verify_init_guard, verify_init_reference, verify_main_reference, verify_module_byte_accesses, verify_module_word_references,
     verify_parts_callback, verify_timer_entry,
 )
 
 
 class BnrModuleScopeTests(unittest.TestCase):
+    def test_initialized_main_access_checks_width_and_load_direction(self):
+        section = {"start": "0x80122046", "end": "0x8012204A"}
+        operands = struct.pack("<II", 0x3C028012, 0x90422048)
+        verify_main_direct_access(operands, [0, 4], 0x80122048, section, "load_byte")
+        for address, kind in ((0x80122049, "load_byte"), (0x80122048, "store_byte"),
+                              (0x80122047, "store_halfword"), (0x8012204A, "load_byte")):
+            with self.subTest(address=address, kind=kind), self.assertRaises(ValueError):
+                verify_main_direct_access(operands, [0, 4], address, section, kind)
+
     def test_scope_is_code_only_and_exactly_partitioned(self):
         modules = progress.bnr_modules()
         self.assertEqual(len(modules), 26)
@@ -36,6 +45,7 @@ class BnrModuleScopeTests(unittest.TestCase):
                           ("BNR/OBJ_ELEV.BNR", 0x7F8, 116), ("BNR/OBJ_ELEV.BNR", 0x86C, 160),
                           ("BNR/OBJ_ELEV.BNR", 0x90C, 132), ("BNR/OBJ_ELEV.BNR", 0x990, 124)] +
                          [("BNR/OBJ_FIRE.BNR", 0, 576),
+                          ("BNR/OBJ_GEN.BNR", 0, 1812),
                           ("BNR/OBJ_GLSS.BNR", 0, 1204), ("BNR/OBJ_GLSS.BNR", 0x4B4, 128),
                           ("BNR/OBJ_GLSS.BNR", 0x534, 392),
                           ("BNR/OBJ_GLSS.BNR", 0x6BC, 240), ("BNR/OBJ_GLSS.BNR", 0x7AC, 152),
@@ -278,10 +288,10 @@ class BnrModuleScopeTests(unittest.TestCase):
 
     def test_signed_bss_byte_rejects_an_unsigned_load(self):
         bounds = {"start": "0x801221D8", "end": "0x80146950"}
-        verify_bss_direct_access(struct.pack("<II", 0x3C048012, 0x808422F0),
+        verify_main_direct_access(struct.pack("<II", 0x3C048012, 0x808422F0),
                                  (0, 4), 0x801222F0, bounds, "load_sbyte")
         with self.assertRaises(ValueError):
-            verify_bss_direct_access(struct.pack("<II", 0x3C048012, 0x908422F0),
+            verify_main_direct_access(struct.pack("<II", 0x3C048012, 0x908422F0),
                                      (0, 4), 0x801222F0, bounds, "load_sbyte")
 
     def test_local_call_requires_a_known_in_scope_callee_and_exact_bal(self):

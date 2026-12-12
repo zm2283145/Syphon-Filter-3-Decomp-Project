@@ -11,7 +11,7 @@ import match_sdk
 import match_shared
 from bootstrap_matching import ROOT, bootstrap, linux_run
 from bytematch import CONFIG_PATH, sha256, verify_target
-from data_progress import main_data_scope
+from data_progress import data_objects, main_data_scope
 from elf32 import function_bytes
 from overlay_progress import (
     BNR_SCOPE, LEVEL_FUNCTIONS, LEVEL_SCOPE, bnr_modules, bnr_overlay_units,
@@ -76,24 +76,24 @@ def verify_indexed_word_load(body, sites, address, sections):
     check(((upper & 0xFFFF) << 16) + low, address, "BNR MAIN indexed word load address")
 
 
-def verify_bss_direct_access(body, sites, address, bss, kind):
+def verify_main_direct_access(body, sites, address, section, kind):
     shapes = {"load_sbyte": (0x20, 1), "load_byte": (0x24, 1), "load_halfword": (0x21, 2),
               "load_uhalfword": (0x25, 2), "load_word": (0x23, 4),
               "store_byte": (0x28, 1), "store_halfword": (0x29, 2), "store_word": (0x2B, 4)}
     if kind not in shapes:
-        raise ValueError(f"Unknown BNR MAIN BSS access: {kind!r}")
+        raise ValueError(f"Unknown BNR MAIN access: {kind!r}")
     opcode, width = shapes[kind]
     upper_site, access_site = sites
     upper, access = (word(body, site) for site in sites)
     base = (upper >> 16) & 31
     if (access_site != upper_site + 4 or address & (width - 1)
-            or not int(bss["start"], 16) <= address <= int(bss["end"], 16) - width
+            or not int(section["start"], 16) <= address <= int(section["end"], 16) - width
             or upper >> 26 != 15 or (upper >> 21) & 31 or not base
             or access >> 26 != opcode or ((access >> 21) & 31) != base
             or (kind == "load_word" and ((access >> 16) & 31) != base)):
-        raise ValueError(f"Invalid BNR MAIN BSS {kind}")
+        raise ValueError(f"Invalid BNR MAIN {kind}")
     low = (access & 0x7FFF) - (access & 0x8000)
-    check(((upper & 0xFFFF) << 16) + low, address, "BNR MAIN BSS access address")
+    check(((upper & 0xFFFF) << 16) + low, address, "BNR MAIN access address")
 
 
 def local_call_targets(row, by_name, code_end):
@@ -289,30 +289,39 @@ def verify_body(row, body, local_targets=None):
     bss_addresses = row.get("main_bss_word_addresses", {})
     code_addresses = row.get("main_code_addresses", {})
     guarded_calls = init_calls(row)
-    references = (row["call_sites"], stores, indexed, addresses, loads, bss_indexed, bss_direct,
+    initialized = row.get("main_initialized_accesses", {})
+    references = (row["call_sites"], initialized, stores, indexed, addresses, loads, bss_indexed, bss_direct,
                   bss_addresses, code_addresses, {call["symbol"] for call in guarded_calls})
     bindings = set().union(*references)
     check(bindings, set(row["linker_symbols"]), "BNR named symbol bindings")
     bss_value_and_address = set(bss_direct) & set(bss_addresses)
     if len(bindings) + len(bss_value_and_address) != sum(map(len, references)):
         raise ValueError("BNR symbol cannot bind more than one reference type")
-    if stores or indexed or addresses or loads or bss_indexed or bss_direct or bss_addresses:
+    if initialized or stores or indexed or addresses or loads or bss_indexed or bss_direct or bss_addresses:
         scope = main_data_scope()
     if stores or bss_indexed or bss_direct or bss_addresses:
         start = scope["sections"][-1]["end"]
         bss = next(section for section in scope["excluded"] if section["start"] == start)
-    if stores or bss_direct:
+    if stores or bss_direct or initialized:
         accesses = {symbol: [["store_word", *sites]] for symbol, sites in stores.items()}
         accesses.update(bss_direct)
+        accesses.update(initialized)
         used_sites = set()
         for symbol, entries in accesses.items():
             if not entries:
-                raise ValueError(f"Missing BNR MAIN BSS access sites: {symbol}")
+                raise ValueError(f"Missing BNR MAIN access sites: {symbol}")
             address = int(row["linker_symbols"][symbol], 16)
+            if symbol in initialized:
+                # The native owner and every referenced byte are checked against the MAIN object ledger.
+                section = next((s for s in scope["sections"] if s["id"] == "sdata"), None)
+                if section is None:
+                    raise ValueError("Missing MAIN sdata section")
+            else:
+                section = bss
             for kind, upper_site, access_site in entries:
                 if access_site in used_sites:
-                    raise ValueError(f"Duplicate BNR MAIN BSS access site: {access_site:#x}")
-                verify_bss_direct_access(body, (upper_site, access_site), address, bss, kind)
+                    raise ValueError(f"Duplicate BNR MAIN access site: {access_site:#x}")
+                verify_main_direct_access(body, (upper_site, access_site), address, section, kind)
                 used_sites.add(access_site)
     for symbol, evidence in indexed.items():
         verify_indexed_word_load(body, evidence["sites"], int(row["linker_symbols"][symbol], 16),
@@ -657,6 +666,7 @@ def verify_originals(modules, image, executable):
     shared = {row["name"]: row for row in match_shared.load_manifest()["functions"]}
     sdk = {(row["symbol"], int(row["address"], 16)): row
            for row in match_sdk.load_manifest()["functions"]}
+    initialized = {row["name"]: row for row in data_objects()["objects"]}
     references = bnr.get("main_references", {})
     for symbol, proof in references.items():
         verify_main_reference(symbol, proof, shared, native)
@@ -730,6 +740,16 @@ def verify_originals(modules, image, executable):
                 for symbol in row.get("main_code_addresses", {}):
                     address, _ = owned_body(native, shared[symbol])
                     check(address, int(row["linker_symbols"][symbol], 16), "BNR MAIN code address")
+                for symbol, sites in row.get("main_initialized_accesses", {}).items():
+                    owner = initialized[symbol]
+                    address = int(row["linker_symbols"][symbol], 16)
+                    for kind, _, _ in sites:
+                        width = {"load_byte": 1, "store_byte": 1, "store_halfword": 2}.get(kind)
+                        if (width is None or owner["section"] != "sdata"
+                                or int(owner["address"], 16) != address or owner["size"] != width):
+                            raise ValueError(f"Invalid BNR initialized MAIN owner: {symbol}")
+                    check(sha256(native(address, owner["size"])), owner["target_sha256"],
+                          "BNR initialized MAIN object SHA256")
                 for field in ("main_indexed_word_loads", "main_word_addresses", "main_word_loads"):
                     for symbol, evidence in row.get(field, {}).items():
                         address = int(row["linker_symbols"][symbol], 16)

@@ -1,4 +1,4 @@
-/* MENU2.OVL .data file offset 0x08888-0x08D54 (runtime 0x8014F1D8, 1228 bytes), 59 object(s).
+/* MENU2.OVL .data file offset 0x08888-0x08D52 (runtime 0x8014F1D8, 1226 bytes), 59 object(s).
  * Split at the addresses the overlay code references, at pointer targets and at string literals.
  * Names are SF2 SYPHON.MAP / SF2 overlay-data names where the SF2 object aligns uniquely with these
  * bytes, otherwise D_<address> placeholders (authored); <ovl>_<offset> labels code inside the overlay.
