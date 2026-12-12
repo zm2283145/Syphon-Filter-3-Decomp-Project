@@ -1,4 +1,26 @@
-# Syphon Filter 3 — GitHub Copilot handoff
+# Syphon Filter 3 â€” GitHub Copilot handoff
+
+## OBJ_GLSS and OBJ_TGT code complete
+
+The two dispatchers add **2,712 US retail bytes**, bringing the total to
+**884,980 / 1,150,196 (76.94%)** across 3,068 function placements.
+
+| Module | New dispatcher | Total matched code | Packed copies checked |
+| --- | ---: | ---: | ---: |
+| OBJ_GLSS | 1,204 | 2,256 / 2,256 | 17 |
+| OBJ_TGT | 1,508 | 3,508 / 3,508 | 14 |
+
+Both SF2 ports use the SF3 class tables, guarded INIT calls and native sound
+indices. OBJ_TGT also handles the level-specific loop and damage cues. The
+verifier checks all local calls and reproduces both modules at two load
+addresses. Each dispatcher excludes 12 trailing alignment bytes. Each uses
+one empty PS1 register constraint to schedule the message load.
+
+SF1 `3def13d` covers briefing selection, already matched as `iChangeBriefing`
+in both SF3 menu overlays. The dispatcher sources came from SF2 `2defb29a`.
+SF2 `e52fc41c` adds NPC generator creation. SF3 already owns the entire
+324-byte `NPCCreateGenerator` at `0x80082BAC`, despite the older note on
+its caller `NPCGenerate`.
 
 ## Directional input, grid, lens flares, spawn selection and glass
 
@@ -1792,7 +1814,7 @@ Rows carry `source_project: "sf2"` and the SF2 retail address.
 
 Six bodies needed SF3 adaptations, all visible in the target: the character-info fields move
 +0x18 (`0xCC/0xD8/0xE0/0x204`) and +0x38 (`0x548-0x54C`), and the weapon ids are renumbered
-(`0x13→0x1D`, `0x14→0x1E`, `0x15→0x18`, `0x16→0x1F`, `0x17→0x20`, `0x1C→0x1B`). The
+(`0x13â†’0x1D`, `0x14â†’0x1E`, `0x15â†’0x18`, `0x16â†’0x1F`, `0x17â†’0x20`, `0x1Câ†’0x1B`). The
 `gObjectives` message tables move from words `0x26/0x38` to `0x29/0x3C`.
 
 | Function | Image + address | Bytes | Adaptation / name source |
@@ -2675,10 +2697,10 @@ US totals after this round: 756,536 / 1,150,196 code bytes (65.77%), 2,819 place
 
 | Site | Bytes | Best | Blocker |
 |---|---:|---|---|
-| INIT `+0xA0D0` (terrain-sector init) | 1668 | 136 diffs, size exact | `i` vs end/offsets register swap (s1/s2); retail's cache-init loop copies the entry pointer (`s1 = a1`) that no pointer form reproduces without growing 4–8 bytes. Needs `--expand-div`. |
-| INIT `+0x96BC` | — | 26 diffs | Register allocation and scheduling not resolved. |
-| INIT `+0xF9B4` | — | 10 diffs | abs/max register allocation. |
-| INIT `+0x31F8`, `+0x9CC0` | — | near | Parked during rounds 19–20, no exact form found. |
+| INIT `+0xA0D0` (terrain-sector init) | 1668 | 136 diffs, size exact | `i` vs end/offsets register swap (s1/s2); retail's cache-init loop copies the entry pointer (`s1 = a1`) that no pointer form reproduces without growing 4â€“8 bytes. Needs `--expand-div`. |
+| INIT `+0x96BC` | â€” | 26 diffs | Register allocation and scheduling not resolved. |
+| INIT `+0xF9B4` | â€” | 10 diffs | abs/max register allocation. |
+| INIT `+0x31F8`, `+0x9CC0` | â€” | near | Parked during rounds 19â€“20, no exact form found. |
 
 Unclaimed single-function INIT gaps still open: `+0x26B0` (1932 B), `+0x479C` (2980 B), `+0xB6E4` (2004 B, player
 init: InterfaceCreate, controller, camera, collision and movement setup; no SF1/SF2 twin) and `+0x100EC` (7364 B).
@@ -2708,7 +2730,7 @@ Parked after round 21 (private drafts in the Copilot worktree's `local/work`, no
 | MAIN `0x80037F94` | `iGameCameraScrimUpdate` | 1912 | 15 (`gcs/v36`, exact size) | (1) retail computes the `slt/negu/and` positive-part clamp of `0x1000 - fade` separately before each of the two `EGSMathFIXMul` calls, while every C spelling either folds to a `bgez` branch or is merged once by CSE; (2) retail keeps the scrim index `i` alive and tests it with `beqz`, while `i != 0` lets loop.c eliminate `i`. `i == 1` keeps `i` but tests with `bne` against 1 |
 | MAIN `0x800C356C` | `iBonesModRotateLeg` | 1760 | 220 (`bml/v14`) | retail holds `&aa` in `s0` and `&quat` in `s3` before the division `bgez`, while combine folds them; one `mult` sits in a delay slot |
 | MAIN `0x80043E98` | `iCASProcessAnim` | 1912 | 31 lines (`cas/t3`, 2 instructions short) | at both `st->req[slot]` sites retail reloads the spilled `slot` as `lhu t0,0x30(sp)` and then copies it (`addu v0,t0,zero`) before the `*20` multiply; every C form (casts, `int`/`uint16_t` temps, an inlined `SfCasReq` helper, other slot types) loads straight into the multiply register |
-| INIT `+0xB6E4` (`0x8016A05C`) | `InitFunction_0B6E4` (player init, no SF1/SF2 ancestor) | 2004 | 6 lines (`ib6e4/e3`, exact size) | (1) retail recomputes `sll a1,s3,2` for the `EGSDeviceControllerVibrate` port while the later `gPlayers[second]` stride reuses `s1 = second*4`; the ternary form reuses `s1` at both sites, an if/else crossjump form reverses which site recomputes, and the `(info != &gPlayers[0]) * 4` idiom rebuilds the compare; (2) the tail order `sw f18; li 1; sb b26; sb D_8012241C` comes out with `b26` after the first clear, or with `b26` and the `gameObjectsInfo` load hoisted above the `*0x4C` chain. A sweep of all 24 clear orders × struct/raw `b26` stayed at 13 or more lines |
+| INIT `+0xB6E4` (`0x8016A05C`) | `InitFunction_0B6E4` (player init, no SF1/SF2 ancestor) | 2004 | 6 lines (`ib6e4/e3`, exact size) | (1) retail recomputes `sll a1,s3,2` for the `EGSDeviceControllerVibrate` port while the later `gPlayers[second]` stride reuses `s1 = second*4`; the ternary form reuses `s1` at both sites, an if/else crossjump form reverses which site recomputes, and the `(info != &gPlayers[0]) * 4` idiom rebuilds the compare; (2) the tail order `sw f18; li 1; sb b26; sb D_8012241C` comes out with `b26` after the first clear, or with `b26` and the `gameObjectsInfo` load hoisted above the `*0x4C` chain. A sweep of all 24 clear orders Ã— struct/raw `b26` stayed at 13 or more lines |
 
 Keys for `InitFunction_0B6E4`:
 - The locals are `mat`, `void *hmd[2]`, then `pos` (a 16-byte `SfPiVec`, copied field by field), which places hmd at `0x40/0x44`. Each arm of the multiplayer test makes its own `func_8001B94C` call.

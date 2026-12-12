@@ -1276,7 +1276,66 @@
         "end": "0x8D0",
         "sha256": "a3e7987c8fe9bf26c6524cb3103e2a79a69f37043ade47df3be2f8f13bc47e3e"
       },
+      "dispatch_kinds": [36, 37, 38, 39, 40, 41, 43, 44, 97],
       "functions": [
+        {
+          "name": "SF3ObjGlssDispatch",
+          "file_offset": 0,
+          "size": 1204,
+          "source_path": "src/recovered/obj_glss_dispatch.c",
+          "target_sha256": "f8fd2b2473c0e00e62d95736c168c1301854858970f7dd2d6f36307bf6116052",
+          "assembler_flags": ["--pic-local-jumps"],
+          "linker_symbols": {
+            "CobjAddWindowGobj": "0x80099D6C",
+            "CobjAddBulletCollisionBoxGobj": "0x80099D14",
+            "CobjAddCollisionBoxGobj": "0x80099DC4",
+            "CobjRemoveWindowGobj": "0x80099E5C",
+            "CobjRemoveBulletCollisionBoxGobj": "0x80099E34",
+            "CobjRemoveCollisionBoxGobj": "0x80099E14",
+            "SysPostMessage": "0x8002B608",
+            "SysPlaySong": "0x8008FA58",
+            "DamageExplosion": "0x8008EBFC",
+            "DamageGasCloud": "0x8008F114",
+            "ObjectRemoveAndIgnoreBulletHoles": "0x80046770",
+            "ObjectGlassForceShatter": "0x80048618",
+            "ObjectBeamCheckAndDestroy": "0x8004824C",
+            "EGSAnimShowDetailDef": "0x80018384",
+            "GLASSObjInit": "0x80165D90",
+            "gGobjArray": "0x80121C00",
+            "gameObjectsInfo": "0x80121BFC"
+          },
+          "call_sites": {
+            "CobjAddWindowGobj": [232],
+            "CobjAddBulletCollisionBoxGobj": [256],
+            "CobjAddCollisionBoxGobj": [300],
+            "CobjRemoveWindowGobj": [432],
+            "CobjRemoveBulletCollisionBoxGobj": [448],
+            "CobjRemoveCollisionBoxGobj": [476],
+            "SysPostMessage": [584],
+            "SysPlaySong": [772],
+            "DamageExplosion": [788],
+            "DamageGasCloud": [828],
+            "ObjectRemoveAndIgnoreBulletHoles": [852],
+            "ObjectGlassForceShatter": [876],
+            "ObjectBeamCheckAndDestroy": [1036],
+            "EGSAnimShowDetailDef": [1116]
+          },
+          "local_call_sites": {
+            "SF3ObjGlssImpact": [612],
+            "SF3ObjGlssShatter": [896],
+            "SF3ObjGlssShowDetail": [1028],
+            "SF3ObjGlssDestroyLinked": [1044],
+            "SF3ObjGlssUpdateModel": [1140]
+          },
+          "init_call": {"symbol": "GLASSObjInit", "site": 1164, "guard": 1156, "message": 944},
+          "main_word_loads": {
+            "gGobjArray": {"sites": [32, 36], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"},
+            "gameObjectsInfo": {"sites": [80, 84], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"}
+          },
+          "incoming_sha256": "25f117676818ca6b2f1746eb5c2a163b6be23e8257efaf8ba3f983ea10742a1e",
+          "unowned_alignment_pad": {"bytes": 12},
+          "source_provenance": "Port of SF2 OBJ_GLSS_0000 with the retail SF3 sound index, MAIN and INIT bindings and all five local calls. The native class table and relocation stub route glass objects to the entry. Message 2 selects GLASSObjInit."
+        },
         {
           "name": "SF3ObjGlssShowDetail",
           "file_offset": 1204,
@@ -3565,7 +3624,66 @@
         "end": "0xDB4",
         "sha256": "997bb1948f06d8c04b0bfae315ba11d55ad5da71f3c6a961fc7b09256e99089e"
       },
+      "dispatch_kinds": [21, 31, 32, 33, 92, 93, 123, 124, 125],
       "functions": [
+        {
+          "name": "SF3ObjTgtDispatch",
+          "file_offset": 0,
+          "size": 1508,
+          "source_path": "src/recovered/obj_tgt_dispatch.c",
+          "target_sha256": "8bcd21467745a4c734b848ada1ca499cb99ba6613a568ca9146cc576f403085a",
+          "assembler_flags": ["--pic-local-jumps"],
+          "linker_symbols": {
+            "ObjectSoundBlockLoopStart": "0x800461E8",
+            "CobjAddBulletCollisionBoxGobj": "0x80099D14",
+            "CobjAddCollisionBoxGobj": "0x80099DC4",
+            "ObjectSoundBlockLoopStop": "0x80046278",
+            "CobjRemoveBulletCollisionBoxGobj": "0x80099E34",
+            "CobjRemoveCollisionBoxGobj": "0x80099E14",
+            "SysPostMessage": "0x8002B608",
+            "SysPlaySong": "0x8008FA58",
+            "ObjectElectronicDestruction": "0x80048394",
+            "ObjectRemoveAndIgnoreBulletHoles": "0x80046770",
+            "EGSAnimShowDetailDef": "0x80018384",
+            "TGTObjInit": "0x80167C80",
+            "gGobjArray": "0x80121C00",
+            "gameObjectsInfo": "0x80121BFC",
+            "sf_level_index_8012E2C4": "0x8012E2C4",
+            "mTgtSpecialSndData": "0x80116C50"
+          },
+          "call_sites": {
+            "ObjectSoundBlockLoopStart": [308, 892],
+            "CobjAddBulletCollisionBoxGobj": [436],
+            "CobjAddCollisionBoxGobj": [532],
+            "ObjectSoundBlockLoopStop": [596, 928, 1128, 1280],
+            "CobjRemoveBulletCollisionBoxGobj": [712],
+            "CobjRemoveCollisionBoxGobj": [792],
+            "SysPostMessage": [980],
+            "SysPlaySong": [1148],
+            "ObjectElectronicDestruction": [1184],
+            "ObjectRemoveAndIgnoreBulletHoles": [1428],
+            "EGSAnimShowDetailDef": [1444]
+          },
+          "local_call_sites": {
+            "SF3ObjTgtCheckFall": [160],
+            "SF3ObjTgtAdvancePath": [188],
+            "SF3ObjTgtShowFire": [372, 1220],
+            "SF3ObjTgtHideFire": [660],
+            "SF3ObjTgtApplyDamage": [1092],
+            "SF3ObjTgtShatter": [1248],
+            "SF3ObjTgtRestoreDisplay": [1332]
+          },
+          "init_call": {"symbol": "TGTObjInit", "site": 1468, "guard": 1460, "message": 1352},
+          "main_word_loads": {
+            "gGobjArray": {"sites": [32, 36], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"},
+            "gameObjectsInfo": {"sites": [80, 84], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119", "additional_sites": [[484, 488], [760, 764]]}
+          },
+          "incoming_sha256": "f17ab2cff7ce0f015e56be440308685c5ccd12e9c5bdf8924994bc57bd1498ae",
+          "unowned_alignment_pad": {"bytes": 12},
+          "source_provenance": "SF2 OBJ_TGT_0000 adapted to the SF3 level-specific sound loop and destruction paths. Native class routes and the message-2 INIT call confirm entry. All seven relative calls select owned SF3 module helpers.",
+          "main_bss_direct_accesses": {"sf_level_index_8012E2C4": [["load_halfword", 240, 244], ["load_halfword", 556, 560], ["load_halfword", 1100, 1104]]},
+          "main_word_addresses": {"mTgtSpecialSndData": {"sites": [292, 296], "additional_sites": [[588, 592], [864, 868], [908, 912], [1120, 1124], [1272, 1276]], "first_word_sha256": "fb5e512425fc9449316ec95969ebe71e2d576dbab833d61e2a5b9330fd70ee02"}}
+        },
         {
           "name": "SF3ObjTgtRestoreDisplay",
           "file_offset": 1508,

@@ -34,7 +34,8 @@ class BnrModuleScopeTests(unittest.TestCase):
                           ("BNR/OBJ_ELEV.BNR", 0x7F8, 116), ("BNR/OBJ_ELEV.BNR", 0x86C, 160),
                           ("BNR/OBJ_ELEV.BNR", 0x90C, 132), ("BNR/OBJ_ELEV.BNR", 0x990, 124)] +
                          [("BNR/OBJ_FIRE.BNR", 0, 576),
-                          ("BNR/OBJ_GLSS.BNR", 0x4B4, 128), ("BNR/OBJ_GLSS.BNR", 0x534, 392),
+                          ("BNR/OBJ_GLSS.BNR", 0, 1204), ("BNR/OBJ_GLSS.BNR", 0x4B4, 128),
+                          ("BNR/OBJ_GLSS.BNR", 0x534, 392),
                           ("BNR/OBJ_GLSS.BNR", 0x6BC, 240), ("BNR/OBJ_GLSS.BNR", 0x7AC, 152),
                           ("BNR/OBJ_GLSS.BNR", 0x844, 140), ("BNR/OBJ_INTR.BNR", 0x140C, 128),
                           ("BNR/OBJ_LDET.BNR", 0, 500), ("BNR/OBJ_LDET.BNR", 0x1F4, 268),
@@ -58,7 +59,8 @@ class BnrModuleScopeTests(unittest.TestCase):
                           ("BNR/OBJ_SNOW.BNR", 0x308, 696), ("BNR/OBJ_SNOW.BNR", 0x5C0, 180), ("BNR/OBJ_SNOW.BNR", 0x674, 216),
                           ("BNR/OBJ_SNOW.BNR", 0x74C, 64)] +
                          [("BNR/OBJ_SWIT.BNR", 0, 2504)] +
-                         [("BNR/OBJ_TGT.BNR", 0x5E4, 108), ("BNR/OBJ_TGT.BNR", 0x650, 208),
+                         [("BNR/OBJ_TGT.BNR", 0, 1508), ("BNR/OBJ_TGT.BNR", 0x5E4, 108),
+                          ("BNR/OBJ_TGT.BNR", 0x650, 208),
                           ("BNR/OBJ_TGT.BNR", 0x720, 304),
                           ("BNR/OBJ_TGT.BNR", 0x850, 964), ("BNR/OBJ_TGT.BNR", 0xC14, 220),
                           ("BNR/OBJ_TGT.BNR", 0xCF0, 112),
