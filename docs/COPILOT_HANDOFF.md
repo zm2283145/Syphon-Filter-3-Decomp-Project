@@ -1,5 +1,13 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## JUNGLE3 threat reaction
+
+`SF3FOG_Jungle3ReactToThreat` adds **1,828 unique US FOG code bytes**, reaching
+**868,336 / 1,150,196 (75.49%)**. Two packed JUNGLE3 callers select the
+exact C body at `+0x3E0`; all three registered JUNGLE3 callbacks and eleven
+direct MAIN callees are already owned. The verified native address bindings
+add no data credit, and MAIN, SDK, and PAL counts are unchanged.
+
 ## AFRICA2 trigger chain
 
 `SF3FOG_Africa2TriggerChain` adds **368 unique US FOG code bytes**, reaching
