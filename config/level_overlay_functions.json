@@ -959,6 +959,347 @@
         }
       },
       "source_provenance": "The retail ARENA1 JAL at +0xC30 selects +0x6C immediately after the matched reset routine. The return at +0x274 and delay slot at +0x278 precede the separate +0x27C stack frame. The two rand calls and SysPlayXA select established MAIN/SDK entries. The signed remainder at +0x150 carries the divide-by-zero and signed-overflow traps. The player selection byte uses a 68-byte stride and the cue group an 8-byte stride. Based on the local Copilot cue reconstruction and confirmed against the complete native function; the name describes the observed behavior."
+    },
+    {
+      "name": "SF3FOG_Africa2BoulderDispatch",
+      "source_path": "src/recovered/fog_africa2_boulder_dispatch.c",
+      "size": 1468,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "gExeTick": "0x80122354",
+        "PathGetPoint": "0x8003AB20",
+        "MovementAddGobj": "0x80068FA8",
+        "movementGobjIsStopMoving": "0x800686C4",
+        "MovementRemoveGobj": "0x80069034",
+        "PathSetPositionToPoint": "0x8003ABB4",
+        "africaSmokeActive": "0x801511B0",
+        "SysPlaySong": "0x8008FA58",
+        "sf3_fog_africa2_smoke_direction": "0x80116D40",
+        "ParticleSmoke": "0x80072BA8",
+        "africaTriggerCount": "0x801511AC",
+        "SF3FOG_Africa2Smoke": "0x801510C4",
+        "SysPostMessage": "0x8002B608",
+        "CobjAddBulletCollisionBoxGobj": "0x80099D14",
+        "CobjAddCollisionBoxGobj": "0x80099DC4",
+        "CobjRemoveBulletCollisionBoxGobj": "0x80099E34",
+        "CobjRemoveCollisionBoxGobj": "0x80099E14",
+        "DamageGOBJDestroy": "0x8008E258",
+        "primaryPlayer": "0x8012D79C",
+        "fixedShakeOrigin": "0x801511B4",
+        "shakeOrigin": "0x80151158",
+        "sf3_fog_africa2_shake": "0x80151168",
+        "shakeParameters": "0x80151148",
+        "firstCamera": "0x8012D894",
+        "GameCameraShakeStart": "0x800374F8",
+        "isMultiplayer": "0x80122374",
+        "secondCamera": "0x8012DE28",
+        "PathGetVelocity": "0x8003AAB8",
+        "SF3FOG_Africa2TriggerChain": "0x80150F54",
+        "SysExeTickQueueTimer": "0x8002D0A8",
+        "PathGetNumPoints": "0x8003AAE8",
+        "EGSFrameSetPosition": "0x800258D4",
+        "LevelCreateGOBJ": "0x80161B70",
+        "PathSetupEX": "0x80169448",
+        "MovementGobjInit": "0x80068D78",
+        "PhysicsGobjBasicInit": "0x8003A5F4",
+        "CollisionGobjBasicInit": "0x800923E8"
+      },
+      "target_sha256": "62fca3a61f22107cfd5b823f11e20c0a2dd27cf63e110864dd0560d3999acfcb",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "module": "AFRICA2.OVL",
+      "file_offset": 72,
+      "sector_sha256": "d472e1166102bcb5db9e58b8ed9b6281970aa3671de68f0c52dda04c729ffb63",
+      "main_dispatch_class": 112,
+      "symbol_sites": {
+        "gGobjArray": [
+          32,
+          36
+        ],
+        "gExeTick": [
+          80,
+          84
+        ],
+        "PathGetPoint": [
+          144
+        ],
+        "MovementAddGobj": [
+          152
+        ],
+        "movementGobjIsStopMoving": [
+          188
+        ],
+        "MovementRemoveGobj": [
+          224
+        ],
+        "PathSetPositionToPoint": [
+          236
+        ],
+        "africaSmokeActive": [
+          492,
+          496
+        ],
+        "SysPlaySong": [
+          292
+        ],
+        "sf3_fog_africa2_smoke_direction": [
+          348,
+          352
+        ],
+        "ParticleSmoke": [
+          388
+        ],
+        "africaTriggerCount": [
+          500,
+          504
+        ],
+        "SF3FOG_Africa2Smoke": [
+          424
+        ],
+        "SysPostMessage": [
+          468
+        ],
+        "CobjAddBulletCollisionBoxGobj": [
+          544
+        ],
+        "CobjAddCollisionBoxGobj": [
+          572
+        ],
+        "CobjRemoveBulletCollisionBoxGobj": [
+          596
+        ],
+        "CobjRemoveCollisionBoxGobj": [
+          604
+        ],
+        "DamageGOBJDestroy": [
+          700
+        ],
+        "primaryPlayer": [
+          708,
+          712
+        ],
+        "fixedShakeOrigin": [
+          816,
+          820
+        ],
+        "shakeOrigin": [
+          852,
+          856
+        ],
+        "sf3_fog_africa2_shake": [
+          896,
+          900
+        ],
+        "shakeParameters": [
+          916,
+          920
+        ],
+        "firstCamera": [
+          924,
+          928
+        ],
+        "GameCameraShakeStart": [
+          948
+        ],
+        "isMultiplayer": [
+          956,
+          960
+        ],
+        "secondCamera": [
+          980,
+          984
+        ],
+        "PathGetVelocity": [
+          1028
+        ],
+        "SF3FOG_Africa2TriggerChain": [
+          1036,
+          1040
+        ],
+        "SysExeTickQueueTimer": [
+          1048
+        ],
+        "PathGetNumPoints": [
+          1140
+        ],
+        "EGSFrameSetPosition": [
+          1176
+        ],
+        "LevelCreateGOBJ": [
+          1224
+        ],
+        "PathSetupEX": [
+          1236
+        ],
+        "MovementGobjInit": [
+          1368
+        ],
+        "PhysicsGobjBasicInit": [
+          1388
+        ],
+        "CollisionGobjBasicInit": [
+          1428
+        ]
+      },
+      "function_references": {
+        "PathGetPoint": {
+          "address": "0x8003AB20",
+          "size": 148,
+          "sha256": "f1e0789175c95f8da8bcc23a334c563ff1ad13273b615d5878797ad05d585dd9"
+        },
+        "MovementAddGobj": {
+          "address": "0x80068FA8",
+          "size": 140,
+          "sha256": "ce6ed5fd96bc88f8113a0b751cb9f4b47de92ca9875c07712e64aa419be18feb"
+        },
+        "movementGobjIsStopMoving": {
+          "address": "0x800686C4",
+          "size": 144,
+          "sha256": "4a82e0cf80c05c4f5da8acfcd8fe502801ba152e60853dd98454ad7e8258f520"
+        },
+        "MovementRemoveGobj": {
+          "address": "0x80069034",
+          "size": 176,
+          "sha256": "f28ed16f5bfe93425c49d60dea0a7758731392dc697328446cae9080d9cadded"
+        },
+        "PathSetPositionToPoint": {
+          "address": "0x8003ABB4",
+          "size": 76,
+          "sha256": "9956bc290e9bb3ca7b29b2b9c2745d0e1ea189320224d501507d6e77c170fd8e"
+        },
+        "SysPlaySong": {
+          "address": "0x8008FA58",
+          "size": 640,
+          "sha256": "c7f1b1548819bb203eafe5420e21c56d725a8a01b0ccce86dd7d27088a23e68a"
+        },
+        "ParticleSmoke": {
+          "address": "0x80072BA8",
+          "size": 52,
+          "sha256": "4f320c2fb6efee5f5f82b6ffdcafce6fdc69d0d224d9ea0382b8d8524846fc9c"
+        },
+        "SF3FOG_Africa2Smoke": {
+          "address": "0x801510C4",
+          "module": "AFRICA2.OVL",
+          "file_offset": 1908,
+          "size": 116,
+          "sha256": "f794ddc654f74ddccad3ee0613269e9872ad16bdc07271961962af70f9864d2d"
+        },
+        "SysPostMessage": {
+          "address": "0x8002B608",
+          "size": 796,
+          "sha256": "bdb0e9daca60041398fa33fdc761f4c2fe4c2e21c520205e120c82a499ca356e"
+        },
+        "CobjAddBulletCollisionBoxGobj": {
+          "address": "0x80099D14",
+          "size": 88,
+          "sha256": "85593cbf1f475a59701c8c22519382bd3186a79604c6a67db30712067c52081e"
+        },
+        "CobjAddCollisionBoxGobj": {
+          "address": "0x80099DC4",
+          "size": 80,
+          "sha256": "38bca0f4721cadf780c6f4d179f4bcb5422fd5b83076528240e8eeeb0e9251ce"
+        },
+        "CobjRemoveBulletCollisionBoxGobj": {
+          "address": "0x80099E34",
+          "size": 40,
+          "sha256": "d85c9972e4d8d8b8ddadb9b52d2cb653897c58a59e7adf6ed0b8b3076212e3cc"
+        },
+        "CobjRemoveCollisionBoxGobj": {
+          "address": "0x80099E14",
+          "size": 32,
+          "sha256": "949c4943a7b5b3ca885e7544aee65a5c7dbf763e33d47bd2b1ff94a993f1f3b7"
+        },
+        "DamageGOBJDestroy": {
+          "address": "0x8008E258",
+          "size": 120,
+          "sha256": "d5bacb5b7ecbf4faa85aaf96ad818fc6427a158aeba4a26737a0c868a5530669"
+        },
+        "GameCameraShakeStart": {
+          "address": "0x800374F8",
+          "size": 396,
+          "sha256": "8d1495587772f8f0ae9991217bcddc54fb0a390dcb6a6d8e27063191198f6171"
+        },
+        "PathGetVelocity": {
+          "address": "0x8003AAB8",
+          "size": 48,
+          "sha256": "1ac2a255d6e80ee4376c8f78596081c853f161061dbaef574e30f03414603bf9"
+        },
+        "SF3FOG_Africa2TriggerChain": {
+          "address": "0x80150F54",
+          "module": "AFRICA2.OVL",
+          "file_offset": 1540,
+          "size": 368,
+          "sha256": "2167533fb17b512e8b716a0ec8cd8668ce3da90ec1f08c8091e49956cb767ee3",
+          "binding": "address"
+        },
+        "SysExeTickQueueTimer": {
+          "address": "0x8002D0A8",
+          "size": 212,
+          "sha256": "42e9a147e59b5f31c9a65beb35d1999705a4b18992a8fa073a75d869f900e36b"
+        },
+        "PathGetNumPoints": {
+          "address": "0x8003AAE8",
+          "size": 56,
+          "sha256": "66669ae44e09b2ac4a06a5714d88c2d9819b84a540eda939a437ea58d98aaf87"
+        },
+        "EGSFrameSetPosition": {
+          "address": "0x800258D4",
+          "size": 204,
+          "sha256": "d13e7b39b9a513dcd446f8a75f5d52a730523eeea6772ba3370be34359575e2c"
+        },
+        "LevelCreateGOBJ": {
+          "address": "0x80161B70",
+          "module": "INIT.OVL",
+          "file_offset": 12792,
+          "size": 1280,
+          "sha256": "9d78aa29715dd35af1010708ffd224f22321e51645365b425152ca728f8bb610"
+        },
+        "PathSetupEX": {
+          "address": "0x80169448",
+          "module": "INIT.OVL",
+          "file_offset": 43728,
+          "size": 36,
+          "sha256": "927d443e66fae682991c513065366743905af5fd3e59f053733e54c31ca9d014"
+        },
+        "MovementGobjInit": {
+          "address": "0x80068D78",
+          "size": 456,
+          "sha256": "64f666ec99230fa9ba34a1c131e1b2b0d328d0f1e232ef4eeef66d26869af433"
+        },
+        "PhysicsGobjBasicInit": {
+          "address": "0x8003A5F4",
+          "size": 80,
+          "sha256": "4ac786a00d619fb3a87c6cbe92047bff4d23545ad0bd4e5eacf0f66eeee31e72"
+        },
+        "CollisionGobjBasicInit": {
+          "address": "0x800923E8",
+          "size": 120,
+          "sha256": "5ba35d499c5a4a53852344092d1a8da7fff21276fd27d63a67db20bd21f93251"
+        }
+      },
+      "minimum_write_bytes": {
+        "africaSmokeActive": 4,
+        "africaTriggerCount": 4
+      },
+      "minimum_read_bytes": {
+        "gGobjArray": 4,
+        "gExeTick": 4,
+        "primaryPlayer": 4,
+        "fixedShakeOrigin": 1,
+        "firstCamera": 4,
+        "isMultiplayer": 1,
+        "secondCamera": 4
+      },
+      "data_address_views": {
+        "sf3_fog_africa2_smoke_direction": 4,
+        "shakeOrigin": 16,
+        "sf3_fog_africa2_shake": 4,
+        "shakeParameters": 4
+      },
+      "source_provenance": "MIT SF2 COLO dispatcher at 1361f005 (blob b043933f2a5bbbfa51e39d74cd150fcc3377561b). Packed AFRICA2.BIN assigns BOULD.TMD, BOULDB.TMD and BOULDC.TMD to class 112; MAIN gDispatchFunctions[112] points to +0x48. SF3 drops the pending-movement volume update, uses sound cues 19/20, and resets two counters and calls the smoke helper for message 17. Its callback address selects the owned AFRICA2 trigger at +0x604. INIT LevelCreateGOBJ (+0x31F8, 1280 bytes) is a native reference only. No data credit."
     }
   ]
 }

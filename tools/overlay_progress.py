@@ -182,11 +182,18 @@ def level_functions():
                     raise ValueError("Invalid native level function binding")
                 if "module" in reference:
                     start = reference.get("file_offset")
-                    if (reference["module"] != row["module"] or type(start) is not int
-                            or start & 3 or absolute != base + start):
-                        raise ValueError("Invalid same-module level callee reference")
-                    code_start = base + module["code_start"]
-                    code_end = base + module["code_end"]
+                    if reference["module"] == "INIT.OVL" and binding == "call":
+                        target_base = int(evidence["init_load_address"], 16)
+                        code_start = target_base + init_code_start
+                        code_end = target_base + int(init["code_end"], 16)
+                    elif reference["module"] == row["module"]:
+                        target_base = base
+                        code_start = base + module["code_start"]
+                        code_end = base + module["code_end"]
+                    else:
+                        raise ValueError("Invalid level callee module")
+                    if type(start) is not int or start & 3 or absolute != target_base + start:
+                        raise ValueError("Invalid level callee file offset")
                 else:
                     if "file_offset" in reference:
                         raise ValueError("Level callee file offset requires a module identity")

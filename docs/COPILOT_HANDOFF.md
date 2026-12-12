@@ -1,5 +1,19 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## AFRICA2 boulder dispatcher
+
+The 1,468-byte SF3 boulder dispatcher completes the **1,984 scoped code bytes
+in AFRICA2.OVL**. The US retail report now covers **873,312 / 1,150,196
+code bytes (75.93%)**.
+
+The source adapts the COLO dispatcher published in SF2 commit `1361f005`.
+Three packed AFRICA2 boulder models use class 112, whose MAIN dispatch-table
+entry selects `AFRICA2.OVL +0x48`. The SF3 routine resets its smoke counters
+on message 17 and uses sound cues 19 and 20. The packed reference check covers
+24 direct callees and one callback address across MAIN, INIT and AFRICA2.
+The function ends immediately before the owned trigger routine at `+0x604`.
+Four bytes of compiler fill are excluded.
+
 ## DamageGOBJ
 
 The SF2 port of `DamageGOBJ` adds **1,432 US MAIN code bytes** at

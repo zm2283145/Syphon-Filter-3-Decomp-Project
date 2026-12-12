@@ -7,6 +7,7 @@ import os
 import struct
 from pathlib import Path
 
+import data_progress
 import match_shared
 from bootstrap_matching import ROOT, bootstrap, linux_run
 from overlay_progress import level_functions, level_modules
@@ -66,13 +67,17 @@ def verify_function_bindings(row, body):
             raise ValueError("Native level data-store binding changed")
 
 
-def verify_function_references(row, module_payload, native):
+def verify_function_references(row, module_payload, native, init=b""):
     for reference in row.get("function_references", {}).values():
         if "module" in reference:
-            if reference["module"] != row["module"]:
+            if reference["module"] == "INIT.OVL":
+                payload = init
+            elif reference["module"] == row["module"]:
+                payload = module_payload
+            else:
                 raise ValueError("Level callee belongs to a different module image")
             start = reference["file_offset"]
-            code = module_payload[start:start + reference["size"]]
+            code = payload[start:start + reference["size"]]
         else:
             code = native(int(reference["address"], 16), reference["size"])
         if len(code) != reference["size"] or digest(code) != reference["sha256"]:
@@ -137,10 +142,20 @@ def verify_originals(manifest, image, target):
         name = string(exe, level_pointer - int.from_bytes(exe[0x18:0x1C], "little") + 2048)
         if placements["FOG/" + name + ".FOG"]["name"] != module:
             raise ValueError("Level name no longer selects the verified FOG module")
+    dispatch = next(obj for obj in data_progress.data_objects()["objects"]
+                    if obj["name"] == "gDispatchFunctions")
+    dispatch_words = native(int(dispatch["address"], 16), dispatch["size"])
+    if digest(dispatch_words) != dispatch["target_sha256"]:
+        raise ValueError("Native MAIN object dispatch table changed")
     for row in manifest["functions"]:
         data = (ROOT / "local/level_overlays" / row["module"]).read_bytes()
         verify_init_entry(row, init, base)
-        verify_function_references(row, data, native)
+        if "main_dispatch_class" in row:
+            index = row["main_dispatch_class"]
+            if (type(index) is not int or not 0 <= index < len(dispatch_words) // 4
+                    or struct.unpack_from("<I", dispatch_words, index * 4)[0] != base + row["file_offset"]):
+                raise ValueError("MAIN object class dispatch entry changed")
+        verify_function_references(row, data, native, init)
         body = data[row["file_offset"]:row["file_offset"] + row["size"]]
         verify_function_bindings(row, body)
     print("Actual image, 19 FOG placements, runtime load chain and complete C bodies verified.")

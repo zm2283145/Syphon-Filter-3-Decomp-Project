@@ -20,11 +20,11 @@ class LevelOverlayTests(unittest.TestCase):
     def test_partitions_unique_modules_without_data_or_copy_credit(self):
         units = progress.level_overlay_units()
         self.assertEqual(sum(row["size"] for row in units), 9748)
-        self.assertEqual(sum(row["size"] for row in units if row["recovered"]), 5720)
-        self.assertEqual(sum(row["recovered"] for row in units), 19)
+        self.assertEqual(sum(row["size"] for row in units if row["recovered"]), 7188)
+        self.assertEqual(sum(row["recovered"] for row in units), 20)
         self.assertEqual(sum(row["size"] for row in units if row["file"] == "FOG/GENERIC.OVL"), 8)
         self.assertEqual(progress.category_totals(units, 0, 0)["level_overlay_code"],
-                         [9748, 5720, 0, 0])
+                         [9748, 7188, 0, 0])
         for module in progress.level_modules():
             ranges = [(row["offset"], row["offset"] + row["size"])
                       for row in units if row["file"] == "FOG/" + module["name"]]
@@ -39,12 +39,24 @@ class LevelOverlayTests(unittest.TestCase):
             matcher.build_worker(manifest)
         compiled = [call.args[0]["functions"] for call in compile_worker.call_args_list]
         self.assertEqual(len(compiled), 5)
-        self.assertEqual([len(rows) for rows in compiled], [1, 1, 3, 7, 7])
+        self.assertEqual([len(rows) for rows in compiled], [1, 1, 4, 7, 7])
         self.assertEqual([[row["address"] for row in rows] for rows in compiled],
-                         [["0x80150978"], ["0x80150978"], ["0x80150978", "0x801510C4", "0x80150F54"],
+                         [["0x80150978"], ["0x80150978"], ["0x80150978", "0x801510C4", "0x80150F54", "0x80150998"],
                           ["0x80150D08", "0x80151454", "0x8015156C", "0x80151600", "0x801516EC", "0x80150990", "0x80150D30"],
                           ["0x80150980", "0x80150D84", "0x80150E68", "0x80150EDC", "0x801515F4", "0x80150F68", "0x801509BC"]])
         self.assertNotEqual(compiled[0][0]["module"], compiled[1][0]["module"])
+
+    def test_level_call_can_select_authenticated_init_code(self):
+        row = next(row for row in progress.level_functions()["functions"]
+                   if row["name"] == "SF3FOG_Africa2BoulderDispatch")
+        reference = row["function_references"]["PathSetupEX"]
+        self.assertEqual((reference["module"], reference["file_offset"]), ("INIT.OVL", 0xAAD0))
+        code = bytes(36)
+        sample = dict(row, function_references={"PathSetupEX": dict(reference,
+                            file_offset=4, sha256=matcher.digest(code))})
+        matcher.verify_function_references(sample, b"", None, bytes(4) + code)
+        with self.assertRaises(ValueError):
+            matcher.verify_function_references(sample, bytes(4) + code, None, b"")
 
     def test_rejects_wrong_module_extent_fingerprint_and_source(self):
         original = progress.level_functions()
