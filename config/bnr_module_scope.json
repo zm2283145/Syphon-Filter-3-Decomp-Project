@@ -3414,6 +3414,34 @@
           "relative_entry_chain": [[248, 1868]],
           "incoming_sha256": "83d977a6a3bafca288e695988e292b588a94d07c5b0ee951193ba82475ce72a8",
           "source_provenance": "Independently reconstructed from verified US OBJ_SNOW.BNR. Clears the active byte and frees and clears the particle group if present. No new MAIN data credit."
+        },
+        {
+          "name": "SF3ObjSnowUpdateGroup",
+          "module_byte_loads": {"snowWindEnabled": {"offset": 3624, "sites": [776]}},
+          "file_offset": 1932,
+          "size": 1616,
+          "source_path": "src/recovered/obj_snow_update_group.c",
+          "target_sha256": "2bb1384bbdc56ebd71dcee31b59dc4100fc0069a23b64d07f4086e361eef8fd2",
+          "assembler_flags": ["--pic-local-jumps"],
+          "linker_symbols": {
+            "particleWeatherZOffset": "0x80079890",
+            "EGSDisplayTransformWorldToScreen": "0x800107B4",
+            "gPlayerInfo": "0x8012D79C",
+            "targetDistanceLimit": "0x80122384",
+            "particleInHotboxCounter": "0x80122574",
+            "particleWind": "0x80136920",
+            "cosTable": "0x80136930"
+          },
+          "call_sites": {"particleWeatherZOffset": [308], "EGSDisplayTransformWorldToScreen": [1036]},
+          "main_bss_direct_accesses": {
+            "gPlayerInfo": [["load_word", 0, 4]],
+            "targetDistanceLimit": [["load_word", 320, 324]],
+            "particleInHotboxCounter": [["load_word", 368, 372]]
+          },
+          "main_bss_word_addresses": {"particleWind": [416, 420], "cosTable": [424, 428]},
+          "relative_entry_chain": [[88, 1932]],
+          "incoming_sha256": "0b65a958ef989a77a8bfaba07627d2b443f943bb306d23663875972d9fdc6aee",
+          "source_provenance": "Adapted SF2 OBJ_SNOW_07B4 (143c3614) to the SF3 camera field at +248, particle link at +28 and wind flag at module +0xE28. The dispatcher calls +0x78C at +0x58. The return delay slot ends at the code boundary +0xDDC. No module data bytes credited."
         }
       ],
       "tail_nonzero": true,

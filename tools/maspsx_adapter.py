@@ -5,6 +5,9 @@ assembles compiler-generated jumps to local labels as PC-relative branches
 for position-independent BNR code.
 The opt-in --pic-local-calls=NAME[,NAME...] flag assembles named local calls
 as PC-relative branches with link. The BNR matcher supplies their bindings.
+The opt-in --module-byte-loads=NAME[,NAME...] flag relocates direct unsigned
+byte loads into the BNR module. The native loader uses S7 for the base and
+leaves the original HI16 slot empty (also used by SF2's module-base mode).
 The opt-in --absolute-externs=NAME[,NAME...] flag drops the .extern size of
 those symbols (989snd reaches other modules' small globals with lui).
 The opt-in --mfhi-load-hazard flag keeps ASPSX's nop between mflo/mfhi, a
@@ -21,10 +24,28 @@ ABSOLUTE_EXTERNS=()
 MFHI_LOAD_HAZARD=False
 PIC_LOCAL_JUMPS=False
 PIC_LOCAL_CALLS=()
+MODULE_BYTE_LOADS=()
+
+
+def relocate_module_byte(line, result):
+    """Retain the two-word absolute load footprint and any scheduled delays."""
+    text = maspsx.strip_comments(line).strip()
+    match = re.fullmatch(r'lbu\s+(\$[0-9]+),([A-Za-z_]\w*)', text)
+    if not match or match[2] not in MODULE_BYTE_LOADS:
+        return result
+    instructions = [maspsx.strip_comments(item).strip() for item in result]
+    if instructions.count(text) != 1 or match[1] == '$23':
+        raise ValueError('Unsupported BNR byte load: ' + text)
+    index = instructions.index(text)
+    return [*result[:index], 'nop', f'lbu\t{match[1]},%gp_rel({match[2]})($23)',
+            *result[index+1:]]
+
 
 class ExternAwareProcessor(maspsx.MaspsxProcessor):
     def process_line(self, line):
         res=super().process_line(line)
+        if MODULE_BYTE_LOADS:
+            res=relocate_module_byte(line,res)
         if not MFHI_LOAD_HAZARD:
             return res
         text=maspsx.strip_comments(line).strip()
@@ -116,7 +137,7 @@ class ExternAwareProcessor(maspsx.MaspsxProcessor):
                     raise ValueError('Unsupported small-extern operand form: '+operand)
 
 def main():
-    global ABSOLUTE_EXTERNS,MFHI_LOAD_HAZARD,PIC_LOCAL_JUMPS,PIC_LOCAL_CALLS
+    global ABSOLUTE_EXTERNS,MFHI_LOAD_HAZARD,PIC_LOCAL_JUMPS,PIC_LOCAL_CALLS,MODULE_BYTE_LOADS
     if '--pic-local-jumps' in sys.argv:
         sys.argv.remove('--pic-local-jumps')
         PIC_LOCAL_JUMPS=True
@@ -124,6 +145,13 @@ def main():
         sys.argv.remove('--mfhi-load-hazard')
         MFHI_LOAD_HAZARD=True
     for arg in list(sys.argv):
+        if arg.startswith('--module-byte-loads='):
+            sys.argv.remove(arg)
+            names=tuple(arg.split('=',1)[1].split(','))
+            if MODULE_BYTE_LOADS or len(set(names)) != len(names) or not all(
+                    re.fullmatch(r'[A-Za-z_][A-Za-z_0-9]*',name) for name in names):
+                raise ValueError('Invalid --module-byte-loads name list: '+arg)
+            MODULE_BYTE_LOADS=names
         if arg.startswith('--pic-local-calls='):
             sys.argv.remove(arg)
             names=tuple(arg.split('=',1)[1].split(','))

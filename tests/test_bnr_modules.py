@@ -9,7 +9,9 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import overlay_progress as progress  # noqa: E402
 from match_bnr_modules import (  # noqa: E402
-    verify_main_reference, local_call_targets, verify_body, verify_bss_direct_access, verify_init_guard, verify_parts_callback, verify_timer_entry,
+    local_call_targets, module_byte_offsets, verify_body, verify_bss_direct_access,
+    verify_init_guard, verify_main_reference, verify_module_byte_loads,
+    verify_parts_callback, verify_timer_entry,
 )
 
 
@@ -57,7 +59,7 @@ class BnrModuleScopeTests(unittest.TestCase):
                           ("BNR/OBJ_SNKF.BNR", 0x1F0, 192), ("BNR/OBJ_SNKF.BNR", 0x2B0, 316),
                           ("BNR/OBJ_SNKF.BNR", 0x3EC, 160),
                           ("BNR/OBJ_SNOW.BNR", 0x308, 696), ("BNR/OBJ_SNOW.BNR", 0x5C0, 180), ("BNR/OBJ_SNOW.BNR", 0x674, 216),
-                          ("BNR/OBJ_SNOW.BNR", 0x74C, 64)] +
+                          ("BNR/OBJ_SNOW.BNR", 0x74C, 64), ("BNR/OBJ_SNOW.BNR", 0x78C, 1616)] +
                          [("BNR/OBJ_SWIT.BNR", 0, 2504)] +
                          [("BNR/OBJ_TGT.BNR", 0, 1508), ("BNR/OBJ_TGT.BNR", 0x5E4, 108),
                           ("BNR/OBJ_TGT.BNR", 0x650, 208),
@@ -128,6 +130,32 @@ class BnrModuleScopeTests(unittest.TestCase):
                          [(0, 0x308), (0x308, 0x5C0), (0x5C0, 0x674), (0x674, 0x74C),
                           (0x74C, 0x78C), (0x78C, 0xDDC)])
         self.assertTrue(all(unit["kind"] == "code" for unit in units))
+
+    def test_module_byte_offsets_require_local_data(self):
+        row = dict(linker_symbols={}, module_byte_loads={"wind": {"offset": 36, "sites": [4]}})
+        self.assertEqual(module_byte_offsets(row, 32, 40), {"wind": 36})
+        for offset in (31, 40, 0x8000):
+            row["module_byte_loads"]["wind"]["offset"] = offset
+            with self.assertRaises(ValueError):
+                module_byte_offsets(row, 32, 40 if offset < 0x8000 else 0x9000)
+        row["module_byte_loads"]["wind"]["offset"] = 36
+        for name in ("wind", "_gp"):
+            row["linker_symbols"] = {name: "0x80010100"}
+            with self.assertRaises(ValueError):
+                module_byte_offsets(row, 32, 40)
+
+    def test_module_byte_load_requires_s7_and_relocation_slot(self):
+        row = dict(module_byte_loads={"wind": {"offset": 36, "sites": [4]}})
+        load = (0x24 << 26) | (23 << 21) | (2 << 16) | 36
+        body = struct.pack("<II", 0, load)
+        verify_module_byte_loads(row, body)
+        for words in ((1, load), (0, load + 1), (0, load ^ (1 << 21)),
+                      (0, load ^ (1 << 26)), (0, load, 0, load)):
+            with self.assertRaises(ValueError):
+                verify_module_byte_loads(row, struct.pack("<" + "I" * len(words), *words))
+        row["module_byte_loads"]["wind"]["sites"] = [4, 4]
+        with self.assertRaises(ValueError):
+            verify_module_byte_loads(row, body)
 
     def test_main_reference_requires_an_independent_call_and_both_bounds(self):
         callee = bytes(16)

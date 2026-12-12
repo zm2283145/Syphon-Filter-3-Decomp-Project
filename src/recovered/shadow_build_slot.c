@@ -9,7 +9,7 @@ typedef struct SfShadowVertex {
     int32_t pad;
 } SfShadowVertex;
 
-extern uint8_t iShadowCalculateVertices(uint8_t *gobj, SfShadowVertex *center, SfShadowVertex *verts);
+extern uint8_t iShadowCalculateVertices(void *gobj, void *center, void *verts, int32_t count);
 extern uint8_t iShadowGetColor(uint8_t *gobj, uint8_t *color);
 extern void EGSDisplaySetupTransformLocalToScreen(uint8_t *camera, uint8_t *matrix);
 extern void EGSDisplayTransformWorldToScreen(SfShadowVertex *in, SfShadowVertex *out);
@@ -26,7 +26,7 @@ uint8_t iShadowBuildSlot(uint8_t *camera, uint8_t *gobj, uint8_t *poly, int32_t 
     int32_t i;
 
     if (gobj != NULL && *(uint8_t **)(gobj + 12) != NULL && *(uint8_t **)(*(uint8_t **)(gobj + 12) + 344) != NULL
-        && iShadowCalculateVertices(gobj, &center, verts) && iShadowGetColor(gobj, color)) {
+        && iShadowCalculateVertices(gobj, &center, verts, count) && iShadowGetColor(gobj, color)) {
         view.x = 0;
         view.y = 0;
         view.z = *(int32_t *)(poly + 56);

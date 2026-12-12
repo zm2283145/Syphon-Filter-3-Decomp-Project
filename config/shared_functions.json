@@ -106,6 +106,35 @@
       "source_provenance": "MIT SF2 sf2_sweep_round31.c (blob d47e7f7bcf39d697a455a244d91763c2192e01c2), adapted to SF3 weapon IDs, player weapon offset 228 and native bindings. All 25 direct MAIN game-text calls enter at 0x8008DC04, with no external transfer into the interior. The call at +0x57C supplies the target ID and action 15 to DamageGobjCAS; the same final call selects the named prototype provider, and the owned DamageGOBJDestroy independently calls its SF3 entry. Native [0x8008CCC0,0x8008D5F8) starts after a return/delay slot, indexes gGobjArray by the signed ID, and returns before DamageDeathCAS; no provider bytes are credited here. Five other callees already have ownership. The two particle calls supply both a source ID and a position pointer. Three PS1-only register bindings reproduce native weapon extraction with no instruction-emitting assembly or empty barriers. Sole 1,440-byte .text contains the 1,432-byte function plus eight unowned zero alignment bytes at the start of DamageDestroyImmediately."
     },
     {
+      "name": "iCASProcessAnim",
+      "source_path": "src/recovered/cas_process_anim.c",
+      "address": "0x80043E98",
+      "size": 1912,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "CASGetAnimSequence": "0x8004331C",
+        "CASRequestAction": "0x80043DC4",
+        "iCASIsAnimValid": "0x800433B0",
+        "gPlayerInfo": "0x8012D79C",
+        "sf_gPlayer2Info": "0x8012DD30",
+        "gCASAnimDataList": "0x8012F6D4",
+        "EGSDisplayGetHAWithType": "0x80016224",
+        "EGSDisplayHAStop": "0x8001644C",
+        "EGSDisplayHAStart3": "0x800162B4",
+        "iCASUpdateAnimData": "0x800437CC",
+        "iCASAnimCallbackFcn": "0x80042EB4",
+        "EGSDisplayAnimateHMD": "0x8001AB24",
+        "EGSFrameUpdateHierarchy": "0x80011084",
+        "casAnimEventList": "0x80115F40"
+      },
+      "target_sha256": "f4f8b7441c88570575218e55d5a113064330cef6e310d18e4d47ff7188670769",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "source_provenance": "MIT SF2 iCASApplyAction_80042DC8 at af7c3b0c (blob e6df901e6fe8b632bc30ad5633a0689197b8d4ec), based on SF1 sub_80029048 at 3def13d5. SF2 prototype SYPHON.MAP names iCASProcessAnim. Packed US SCUS_946.40 verifies caller iProcessActionReqList at 0x80044940, all nine direct providers and the stored iCASAnimCallbackFcn address. CASRequestAction ends at this entry; iCASProcessAnimDep begins at 0x80044610. Eight linker alignment bytes remain unowned."
+    },
+    {
       "name": "iProcessActionReqList",
       "source_path": "src/recovered/cas_process_action_requests.c",
       "address": "0x800447B4",
@@ -746,6 +775,36 @@
         "gWeaponInfo": "0x80132B70"
       },
       "source_provenance": "Reconstructed from SF3 retail. The SF2 SYPHON.MAP identifies the 240-byte iPickupHandleMatchedWeaponID at prototype address 0x800AA034. An empty register barrier preserves the original ID, raw flags and shifted weapon ID at the six-bit lookup. The whole function matches SF3 retail."
+    },
+    {
+      "name": "iShadowCalculateVertices",
+      "source_path": "src/recovered/shadow_calculate_vertices.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B129C",
+      "size": 1992,
+      "target_sha256": "22282e9a25fde44e57d16d4c856f8f9a35ed247edea7ee5aa831af28ccfa034b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "initialBounds": "0x8010E030",
+        "shadowZero": "0x8010E050",
+        "shadowJoints": "0x8012202C",
+        "negativeReach": "0x8010E070",
+        "positiveReach": "0x8010E0C0",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "TransposeMatrix": "0x800F9134",
+        "SetRotMatrix": "0x80101CAC",
+        "ApplyRotMatrixLV": "0x80102CD0",
+        "mShadowAxisY": "0x8010E110"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "source_provenance": "MIT SF2 iShadowCalculateVertices at 59d08563 (blob 5992da11c2952375ac3f57b0890d8c9f1e6e0f81), based on SF1 sub_80093AC0 at 3def13d5. SF3 checks the object position and bone matrix list before projecting the five joints. The packed US caller iShadowBuildSlot passes the vertex count in a3 at 0x800B1AC4. All four call targets and the 1992-byte function match retail. Eight trailing assembler alignment bytes belong outside the function."
     },
     {
       "name": "iShadowBuildSlot",

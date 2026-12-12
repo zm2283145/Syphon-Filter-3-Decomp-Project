@@ -174,10 +174,45 @@ def verify_init_guard(row, body):
     return site
 
 
+def module_byte_offsets(row, code_end, file_size):
+    offsets = {}
+    if row.get("module_byte_loads") and ("_gp" in row["linker_symbols"]
+            or "_gp" in row.get("local_call_sites", {})):
+        raise ValueError("BNR module byte loads require the module base as _gp")
+    for symbol, entry in row.get("module_byte_loads", {}).items():
+        offset = entry["offset"]
+        if (not code_end <= offset < min(file_size, 0x8000)
+                or symbol == "_gp" or symbol in row["linker_symbols"]
+                or symbol in row.get("local_call_sites", {})):
+            raise ValueError(f"Invalid BNR module byte: {symbol}")
+        offsets[symbol] = offset
+    return offsets
+
+
+def verify_module_byte_loads(row, body):
+    loads = row.get("module_byte_loads", {})
+    if not loads:
+        return
+    expected = {}
+    for symbol, entry in loads.items():
+        if not entry["sites"]:
+            raise ValueError(f"Missing BNR module byte site: {symbol}")
+        for site in entry["sites"]:
+            if (type(site) is not int or site in expected or site < 4 or site & 3
+                    or word(body, site - 4) != 0):
+                raise ValueError(f"Invalid BNR module byte relocation: {symbol}")
+            expected[site] = entry["offset"]
+    # LBU with S7 as base. The destination is checked by the whole-body hash.
+    actual = {i: word(body, i) & 0xFFFF for i in range(0, len(body), 4)
+              if word(body, i) >> 21 == ((0x24 << 5) | 23)}
+    check(actual, expected, "BNR module byte loads")
+
+
 def verify_body(row, body, local_targets=None):
     """Verify branches and explicitly bound code and data references."""
     check(len(body), row["size"], "BNR body length")
     check(sha256(body), row["target_sha256"], "BNR body SHA256")
+    verify_module_byte_loads(row, body)
     stores = row.get("main_bss_word_stores", {})
     indexed = row.get("main_indexed_word_loads", {})
     addresses = row.get("main_word_addresses", {})
@@ -523,6 +558,7 @@ def verify_originals(modules, image, executable):
             code_end = int(module["code"]["end"], 16)
             for row in rows:
                 start = row["file_offset"]
+                module_byte_offsets(row, code_end, len(payload))
                 verify_body(row, payload[start:start + row["size"]],
                             local_call_targets(row, by_name, code_end))
                 if "timer_registrar" in row:
@@ -576,6 +612,14 @@ def build_worker(modules):
                     })
                     function["assembler_flags"] = [
                         *row.get("assembler_flags", []), "--pic-local-calls=" + ",".join(sorted(local))
+                    ]
+                offsets = module_byte_offsets(row, code_end, module["file_size"])
+                if offsets:
+                    function["linker_symbols"] = dict(function["linker_symbols"], _gp=f"0x{base:08X}",
+                        **{symbol: f"0x{base + offset:08X}" for symbol, offset in offsets.items()})
+                    function["compiler_extra_flags"] = [*row.get("compiler_extra_flags", []), "-ffixed-$23"]
+                    function["assembler_flags"] = [
+                        *function.get("assembler_flags", []), "--module-byte-loads=" + ",".join(sorted(offsets))
                     ]
                 functions.append(function)
             match_shared.compile_worker(dict(manifest, functions=functions))

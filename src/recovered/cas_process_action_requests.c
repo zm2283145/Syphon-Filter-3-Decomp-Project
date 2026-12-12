@@ -71,7 +71,7 @@ void iProcessActionReqList(uint8_t *gobj, uint8_t *requests)
     extern Sequence *CASGetAnimSequence(Action *, uint8_t, int32_t);
     extern int32_t iCASGetAnimSeqState(uint8_t *, Action *, uint8_t *);
     extern uint8_t iCASIsActionValid(uint8_t *, Action *, uint8_t *);
-    extern void iCASProcessAnim(uint8_t *, Action *, uint8_t *, int32_t);
+    extern void iCASProcessAnim(uint8_t *, void *, uint8_t *, int32_t);
     extern void iCASUpdateActionData(uint8_t *, Action *, uint8_t *, int32_t);
     typedef void (*Callback)(int32_t, int32_t);
     struct {
