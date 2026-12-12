@@ -20,11 +20,11 @@ class LevelOverlayTests(unittest.TestCase):
     def test_partitions_unique_modules_without_data_or_copy_credit(self):
         units = progress.level_overlay_units()
         self.assertEqual(sum(row["size"] for row in units), 9748)
-        self.assertEqual(sum(row["size"] for row in units if row["recovered"]), 2108)
-        self.assertEqual(sum(row["recovered"] for row in units), 15)
+        self.assertEqual(sum(row["size"] for row in units if row["recovered"]), 2996)
+        self.assertEqual(sum(row["recovered"] for row in units), 16)
         self.assertEqual(sum(row["size"] for row in units if row["file"] == "FOG/GENERIC.OVL"), 8)
         self.assertEqual(progress.category_totals(units, 0, 0)["level_overlay_code"],
-                         [9748, 2108, 0, 0])
+                         [9748, 2996, 0, 0])
         for module in progress.level_modules():
             ranges = [(row["offset"], row["offset"] + row["size"])
                       for row in units if row["file"] == "FOG/" + module["name"]]
@@ -39,10 +39,10 @@ class LevelOverlayTests(unittest.TestCase):
             matcher.build_worker(manifest)
         compiled = [call.args[0]["functions"] for call in compile_worker.call_args_list]
         self.assertEqual(len(compiled), 5)
-        self.assertEqual([len(rows) for rows in compiled], [1, 1, 2, 5, 6])
+        self.assertEqual([len(rows) for rows in compiled], [1, 1, 2, 6, 6])
         self.assertEqual([[row["address"] for row in rows] for rows in compiled],
                          [["0x80150978"], ["0x80150978"], ["0x80150978", "0x801510C4"],
-                          ["0x80150D08", "0x80151454", "0x8015156C", "0x80151600", "0x801516EC"],
+                          ["0x80150D08", "0x80151454", "0x8015156C", "0x80151600", "0x801516EC", "0x80150990"],
                           ["0x80150980", "0x80150D84", "0x80150E68", "0x80150EDC", "0x801515F4", "0x80150F68"]])
         self.assertNotEqual(compiled[0][0]["module"], compiled[1][0]["module"])
 
@@ -143,6 +143,17 @@ class LevelOverlayTests(unittest.TestCase):
             row["linker_symbols"][symbol] = address
             row["main_bss_address_views"] = views
             with self.subTest(address=address, views=views), patch("overlay_progress.LEVEL_FUNCTIONS") as path:
+                path.read_text.return_value = json.dumps(manifest)
+                with self.assertRaises(ValueError):
+                    progress.level_functions()
+
+    def test_prefix_address_views_exclude_the_header_and_code(self):
+        symbol = "jungleInitialRecord"
+        for address in ("0x80150974", "0x80150984", "0x80150990"):
+            manifest = progress.level_functions()
+            row = next(r for r in manifest["functions"] if r["name"] == "SF3FOG_Jungle3FirstHook")
+            row["linker_symbols"][symbol] = address
+            with self.subTest(address=address), patch("overlay_progress.LEVEL_FUNCTIONS") as path:
                 path.read_text.return_value = json.dumps(manifest)
                 with self.assertRaises(ValueError):
                     progress.level_functions()

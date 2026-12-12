@@ -199,8 +199,10 @@ def level_functions():
                 continue
             if name in data_addresses:
                 width = data_addresses[name]
-                if type(width) is not int or width not in (4, 8):
+                if type(width) is not int or width not in (4, 8, 16):
                     raise ValueError("Invalid level data-address view width")
+                in_module_prefix = (base + module["header_end"] <= absolute
+                                    and absolute + width <= base + module["code_start"])
                 in_module_tail = (base + module["code_end"] <= absolute
                                   and absolute + width <= base + module["meaningful_end"])
                 in_main_initialized = any(int(section["start"], 16) <= absolute
@@ -208,7 +210,7 @@ def level_functions():
                                           for section in main_data["sections"])
                 valid_region = (int(bss["start"], 16) <= absolute
                                 and absolute + width <= int(bss["end"], 16)) if name in bss_addresses else (
-                                    in_module_tail or in_main_initialized)
+                                    in_module_prefix or in_module_tail or in_main_initialized)
                 if (absolute & 3 or not valid_region
                         or len(sites) != 2 or any(type(i) is not int or i < 0
                                                   or i & 3 or i + 4 > row["size"] for i in sites)

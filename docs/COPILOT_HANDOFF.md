@@ -1,5 +1,14 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## Matching round 149
+
+`SF3FOG_Jungle3FirstHook` adds **888 unique US FOG code bytes**, reaching
+**866,140 / 1,150,196 (75.30%)**. The owned object event registers the
+exact entry, and the five MAIN callees already have ownership. The native
+address bindings cover two authenticated pre-code data views without
+claiming the header, code, padding, or any data credit. MAIN, SDK, and PAL
+counts are unchanged.
+
 ## Matching round 148
 
 `SF3FOG_Arena1ClearInteraction` adds **448 unique US FOG code bytes**,

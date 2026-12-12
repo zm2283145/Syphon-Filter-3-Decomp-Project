@@ -660,6 +660,69 @@
         }
       },
       "source_provenance": "Independently authored from packed ARENA1 +0x618..+0x7D8. Native JAL at +0xA94 selects the entry after the preceding return/delay at +0x610/+0x614. The entire routine matches under PSX. The four MAIN providers are independently owned, and the MAIN BSS address views carry no byte credit."
+    },
+    {
+      "name": "SF3FOG_Jungle3FirstHook",
+      "module": "JUNGLE3.OVL",
+      "source_path": "src/recovered/fog_jungle3_first_hook.c",
+      "source_project": "sf3_reconstruction_from_actual_retail_level_overlay",
+      "file_offset": 64,
+      "size": 888,
+      "sector_sha256": "15cc64d9eaee507ce9d7baf00f900c1c72d985bd2934ce2fdc55c6e6164692d2",
+      "target_sha256": "05fec8817a858b46d8558cec2c9e4a6fa98b55a81f19eb38c28f4ded16580d97",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "jungleInitialRecord": "0x80150978", "jungleInitialBytes": "0x80150988",
+        "jungleSavedMovement": "0x80151780", "jungleObjectInfo": "0x80121BFC",
+        "junglePhaseTimer": "0x80151778", "jungleRestorePath": "0x80151768",
+        "jungleSavedPoint": "0x80151750", "jungleSavedMode": "0x80151748",
+        "jungleSavedFlag": "0x80151760", "jungleSavedPath": "0x80151758",
+        "jungleTemporaryPath": "0x80151728", "SysPostMessage": "0x8002B608",
+        "ResetProbTimers": "0x8004CEEC", "LevelGetPathInfo": "0x8002DF1C",
+        "npcChangePathData": "0x8007C638", "npcMovementGobjSetPathEndPoints": "0x80079B34"
+      },
+      "symbol_sites": {
+        "jungleInitialRecord": [16, 20], "jungleInitialBytes": [60, 64],
+        "jungleSavedMovement": [712, 716], "jungleObjectInfo": [284, 288],
+        "junglePhaseTimer": [112, 116], "jungleRestorePath": [596, 600],
+        "jungleSavedPoint": [620, 624], "jungleSavedMode": [648, 652],
+        "jungleSavedFlag": [664, 668], "jungleSavedPath": [760, 764],
+        "jungleTemporaryPath": [580, 584], "SysPostMessage": [416],
+        "ResetProbTimers": [528], "LevelGetPathInfo": [568],
+        "npcChangePathData": [768], "npcMovementGobjSetPathEndPoints": [796]
+      },
+      "data_address_views": {
+        "jungleInitialRecord": 16, "jungleInitialBytes": 4,
+        "jungleSavedMovement": 16, "jungleTemporaryPath": 4
+      },
+      "minimum_read_bytes": {
+        "jungleObjectInfo": 4, "junglePhaseTimer": 1, "jungleRestorePath": 1,
+        "jungleSavedPoint": 1, "jungleSavedMode": 1, "jungleSavedFlag": 1, "jungleSavedPath": 4
+      },
+      "function_references": {
+        "SysPostMessage": {
+          "address": "0x8002B608", "size": 796,
+          "sha256": "bdb0e9daca60041398fa33fdc761f4c2fe4c2e21c520205e120c82a499ca356e"
+        },
+        "ResetProbTimers": {
+          "address": "0x8004CEEC", "size": 32,
+          "sha256": "0440b0ec6c2bd856a36f94ff865695d897617d6966d8e433e6eeee60fa59cc5b"
+        },
+        "LevelGetPathInfo": {
+          "address": "0x8002DF1C", "size": 104,
+          "sha256": "53a498292624210e534e6edf040061d2e11928f761a03e991ca4c6980b31d5a7"
+        },
+        "npcChangePathData": {
+          "address": "0x8007C638", "size": 44,
+          "sha256": "321a8ce2f09f6d6e341386016264878fce30dde70faeb320348def057a12aa36"
+        },
+        "npcMovementGobjSetPathEndPoints": {
+          "address": "0x80079B34", "size": 348,
+          "sha256": "dccb23300d6062024e46b9662dd5bd857b101e608581fead953446a51d1e336e"
+        }
+      },
+      "source_provenance": "Independently authored from packed JUNGLE3 +0x40..+0x3B8. The owned SF3FOG_Jungle3ObjectEvent registers this entry through npcSetupHooks. The entire routine matches under PSX, including the original prefix-record copies. Neither those data bindings nor the five already-owned MAIN callees receive new byte credit."
     }
   ]
 }
