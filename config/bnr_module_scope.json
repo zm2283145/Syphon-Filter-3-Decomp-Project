@@ -1291,6 +1291,58 @@
           "source_provenance": "Independently reconstructed from verified US OBJ_GLSS.BNR. Handles the glass detail flag and message 41 state update."
         },
         {
+          "name": "SF3ObjGlssImpact",
+          "file_offset": 1332,
+          "size": 392,
+          "source_path": "src/recovered/obj_glss_impact.c",
+          "target_sha256": "d7b03e9606b032bc9187e27439317be83f8b7a426b1cd07ddf993fa1a5502add",
+          "assembler_flags": ["--pic-local-jumps"],
+          "linker_symbols": {"DamageGOBJ": "0x8008DC04", "gGobjArray": "0x80121C00"},
+          "call_sites": {"DamageGOBJ": [368]},
+          "main_word_loads": {
+            "gGobjArray": {"sites": [12, 16], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"}
+          },
+          "relative_entry_chain": [[612, 1332]],
+          "incoming_sha256": "638a9616b2777ce622d022755f78a76acae3f762616e736b381021e89ac988e9",
+          "unowned_alignment_pad": {"bytes": 8},
+          "source_provenance": "Adapted SF2 OBJ_GLSS_0534 (a3138425) to SF3 MAIN bindings and the shared bit-array helper. The native call at +0x264 selects the complete body between +0x534 and +0x6BC."
+        },
+        {
+          "name": "SF3ObjGlssShatter",
+          "file_offset": 1724,
+          "size": 240,
+          "source_path": "src/recovered/obj_glss_shatter.c",
+          "target_sha256": "036b7b1618b2b6ee52e3304a7d3403cb229fc63a925b829f6f1600c50930322c",
+          "assembler_flags": ["--pic-local-jumps"],
+          "linker_symbols": {
+            "ObjectGetTransformedBoundingBox": "0x80045230",
+            "ParticleGlassPaneWallShatter": "0x80075228",
+            "SysPlaySong": "0x8008FA58",
+            "CobjRemoveWindowGobj": "0x80099E5C",
+            "CobjRemoveCollisionBoxGobj": "0x80099E14",
+            "gCameraArray": "0x80123660",
+            "EGSDisplayDeleteAnim": "0x80012E84",
+            "EGSDisplayRemoveDamage": "0x8001761C",
+            "EGSAnimShowDetailDef": "0x80018384",
+            "gExploDir": "0x80116D40"
+          },
+          "call_sites": {
+            "ObjectGetTransformedBoundingBox": [40],
+            "ParticleGlassPaneWallShatter": [72],
+            "SysPlaySong": [92],
+            "CobjRemoveWindowGobj": [100],
+            "CobjRemoveCollisionBoxGobj": [108],
+            "EGSDisplayDeleteAnim": [164],
+            "EGSDisplayRemoveDamage": [180],
+            "EGSAnimShowDetailDef": [192]
+          },
+          "main_word_addresses": {"gExploDir": {"sites": [48, 52], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"}},
+          "main_bss_word_addresses": {"gCameraArray": [144, 148]},
+          "relative_entry_chain": [[896, 1724]],
+          "incoming_sha256": "cbf6617dbcfa3e20a80d2a26b1024f2381ca47680ba537a339e3fe8f8db6d567",
+          "source_provenance": "Adapted SF2 OBJ_GLSS_06BC to the SF3 sound number, window removal and MAIN bindings. The call at +0x380 selects the body ending at the model updater. The shared MAIN particle helper has no separate credit."
+        },
+        {
           "name": "SF3ObjGlssUpdateModel",
           "file_offset": 1964,
           "size": 152,

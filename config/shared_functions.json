@@ -2960,6 +2960,22 @@
       "unowned_alignment_pad": {"bytes": 12}
     },
     {
+      "name": "InterfaceSetupGrid",
+      "source_path": "src/recovered/interface_setup_grid.c",
+      "address": "0x80064858",
+      "size": 276,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayBuildLineF": "0x80012D8C"
+      },
+      "target_sha256": "86620f619eb65b4534e0d2903adb94fa5ba667c338cb4a7bd50443a01d151d2d",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "source_provenance": "MIT SF2 InterfaceSetupGrid at a3138425 (source blob dc88e0f2f494f3d8a1d32894217e1ad8d6d44d8c). Packed retail MAIN callers 0x80061F20 and 0x80061F5C pass nine arguments; the loops issue two calls to owned EGSDisplayBuildLineF at 0x80012D8C. The next owned entry InterfaceAnimateBorder begins at 0x8006496C; 12 bytes of linked section fill carry no credit."
+    },
+    {
       "name": "InterfaceAnimateBorder",
       "address": "0x8006496C",
       "size": 480,
@@ -56751,6 +56767,41 @@
       "source_commit": "1361f005fce54fe868cbe3eb085af67365460f77",
       "name_source": "SF2 January SYPHON.MAP at 0x8006159C. Owned SF3 callers InterfaceUpdate (0x8005DD10) and InterfaceAddMarker (0x80063A88) select the entry.",
       "source_provenance": "MIT SF2 sf2_interface_update_markers.c (blob 2daed971b285b64e17552b6936f1940da18e54c5). The SF3 player camera and hidden flag move by 24 bytes, the interface marker list and palette by four. Both native callers supply the interface pointer; no external transfer enters the body interior. The 13 direct calls cover six owned game functions, SDK rcos, and the uncredited iInterfaceMoveMarker. The +0x350 call selects it in the mapped SF2 January prototype, SF2 retail and SF3 retail. SF3 [0x80063B2C,0x80064230) starts after InterfaceAddMarker, saves the interface and marker arguments and returns immediately before this function. No provider or data bytes are credited. The compiler uses eleven PS1-only register bindings and four empty constraint sites; none emits an instruction. The 928-byte linked .text has four unowned alignment bytes overlapping the start of InterfaceIRView."
+    },
+    {
+      "name": "iJoystickHandleDirectionalInput",
+      "address": "0x80056854",
+      "size": 1076,
+      "target_sha256": "5eb0afbdae39f03f521ea7e1a6df26ac816655528bae9997a121ddd8a7e326ea",
+      "source_path": "src/recovered/joystick_handle_directional_input.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "iJoystickUpdateStrafeDir": "0x800522A8",
+        "iJoystickRescaleDirectionalInput": "0x80052424",
+        "iJoystickHandleDirectionalInputDeactivation": "0x8005260C",
+        "JoystickSetCamtrollerModeStrafe": "0x80057748",
+        "iJoystickModifyVirtualStickDestination": "0x800526F0",
+        "EGSMath_VectorModulus": "0x800231BC",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "iJoystickModifyVirtualStickTurn": "0x800529A0",
+        "iJoystickUpdateStrafeState": "0x80052ABC",
+        "iJoystickUpdateLookState": "0x80052C98",
+        "iJoystickUpdateRetreatState": "0x800559C4",
+        "iJoystickUpdateMovement": "0x80053064",
+        "iJoystickUpdateCamera": "0x80053954",
+        "iJoystickUpdateMovementDirection": "0x80055B84",
+        "iJoystickUpdateFlightControls": "0x800556E8",
+        "iJoystickHandleLongJump": "0x800564AC",
+        "PlayerCollisionWithWall": "0x800BBAC8",
+        "MovementGobjMoveCAS": "0x8006E1B0"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "source_project": "sf2",
+      "source_commit": "2defb29a4f6d17b98d13c897f6ffcb91f5973728",
+      "name_source": "SF2 January SYPHON.MAP at 0x80054BBC. JoystickProcess calls the mapped entry at 0x8004F4E4; matching SF2 and SF3 retail call sites pass the game object and controller-input pointer.",
+      "source_provenance": "MIT SF2 sf2_i_joystick_handle_directional_input.c (blob 8177c4bdff214da3a0b92a2dca27bacab8c36b24), adapted to SF3 movement offsets 244 and 248. The only external direct transfer in MAIN game text is the call at 0x8005116C. iJoystickHandleLongJump ends at the entry; the return and delay slot precede JoystickGobjTurn. The 20 native calls select 18 functions; 15 already have ownership. The consecutive stages iJoystickUpdateMovement [0x80053064,0x80053954), iJoystickUpdateCamera [0x80053954,0x80054AF8), and iJoystickUpdateMovementDirection [0x80055B84,0x800564AC) take the game object and are bounded by independent entries and returns. Their SF2 prototype names follow from the same ordered call sequence; these references confer no callee credit. All loads, moves, arithmetic and zero stores are expressed in C. PS1-only register bindings and empty tied-register constraints preserve native allocation and scheduling. The linked .text has 1,076 owned bytes and 12 unowned zero alignment bytes at the beginning of JoystickGobjTurn."
     }
   ]
 }

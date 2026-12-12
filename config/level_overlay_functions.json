@@ -1300,6 +1300,77 @@
         "shakeParameters": 4
       },
       "source_provenance": "MIT SF2 COLO dispatcher at 1361f005 (blob b043933f2a5bbbfa51e39d74cd150fcc3377561b). Packed AFRICA2.BIN assigns BOULD.TMD, BOULDB.TMD and BOULDC.TMD to class 112; MAIN gDispatchFunctions[112] points to +0x48. SF3 drops the pending-movement volume update, uses sound cues 19/20, and resets two counters and calls the smoke helper for message 17. Its callback address selects the owned AFRICA2 trigger at +0x604. INIT LevelCreateGOBJ (+0x31F8, 1280 bytes) is a native reference only. No data credit."
+    },
+    {
+      "name": "SF3FOG_Arena1ChooseSpawn",
+      "module": "ARENA1.OVL",
+      "source_path": "src/recovered/fog_arena1_choose_spawn.c",
+      "source_project": "sf3_reconstruction_from_actual_retail_level_overlay",
+      "file_offset": 636,
+      "size": 440,
+      "sector_sha256": "806beea75ab8515bc37b2e216cf98462ec490ae092c71cac29a807bbc08bc505",
+      "target_sha256": "c8982205c0cfd325b9f6251ddde7d81cc07b1bb29c52278f6f3dfcd89ddd1a4a",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gLevelGameObjCount": "0x801222B4",
+        "gameObjectsInfo": "0x80121BFC",
+        "sf3_fog_arena1_word_1190": "0x80151AE0",
+        "ObjectIDGetPosition": "0x80044FA4",
+        "EGSGeometry_GetFuzzyXZDistancePoint2Point": "0x80027D00",
+        "ObjectTeleportPlayer": "0x80048E70"
+      },
+      "symbol_sites": {
+        "gLevelGameObjCount": [
+          48,
+          52
+        ],
+        "gameObjectsInfo": [
+          108,
+          112
+        ],
+        "sf3_fog_arena1_word_1190": [
+          388,
+          392
+        ],
+        "ObjectIDGetPosition": [
+          216
+        ],
+        "EGSGeometry_GetFuzzyXZDistancePoint2Point": [
+          232
+        ],
+        "ObjectTeleportPlayer": [
+          380
+        ]
+      },
+      "minimum_read_bytes": {
+        "gLevelGameObjCount": 4,
+        "gameObjectsInfo": 4
+      },
+      "minimum_write_bytes": {
+        "sf3_fog_arena1_word_1190": 4
+      },
+      "function_references": {
+        "ObjectIDGetPosition": {
+          "address": "0x80044FA4",
+          "size": 288,
+          "sha256": "cf8c406b9f86de71995dad2147a484ada9ffe529018277ae9a57f11b413bee8c"
+        },
+        "EGSGeometry_GetFuzzyXZDistancePoint2Point": {
+          "address": "0x80027D00",
+          "size": 136,
+          "sha256": "b04cd87496053cfc88d3c48122a7f52f1703c5ae93ce0b71ba63095eada1592e"
+        },
+        "ObjectTeleportPlayer": {
+          "address": "0x80048E70",
+          "size": 908,
+          "sha256": "8c461e37d401c2e36cad88fa92a9dc60867b4c969b7259152e2381c0b1052006"
+        }
+      },
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "source_provenance": "The packed ARENA1 call at +0xC24 selects +0x27C. The preceding cue selector returns at +0x274, and this routine returns at +0x42C with its delay slot at +0x430 before the owned +0x434 routine. It ranks eligible 76-byte object records by fuzzy XZ distance. The observed threshold computation is discarded; the prior spawn loses its 100-times distance bonus. Complete native callees have independent MAIN ownership. Based on the local SF3 Copilot spawn draft and the verified SF3 instruction flow. Matching-only register constraints emit no instructions; eight trailing zero alignment bytes remain unowned."
     }
   ]
 }

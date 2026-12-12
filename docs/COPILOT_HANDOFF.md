@@ -1,5 +1,23 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## Directional input, grid, lens flares, spawn selection and glass
+
+Six placements add **3,512 US retail bytes** for a total of
+**882,268 / 1,150,196 (76.71%)**.
+
+* MAIN gains 1,076 bytes for directional joystick input and 276 for the
+  interface grid. Both use C with register constraints on PS1. The three
+  movement and camera helpers called by the joystick routine remain uncredited.
+* INIT gains 1,088 bytes for camera lens flare setup at `+0xEA60`.
+* ARENA1 gains 440 bytes for spawn selection at `+0x27C`. The native code
+  computes an excess distance but uses the full distance for scoring.
+* OBJ_GLSS gains 392 bytes at `+0x534` and 240 at `+0x6BC` for impact and
+  shattering. Both match at both link bases with SF3 sound and camera bindings.
+
+The report excludes 40 bytes of compiler alignment. SF1 `6c317625` and SF2
+`2defb29a` were checked. The SF2 grid and glass impact routines in `a3138425`
+and the INIT camera routine in `cd1b9a0d` supplied new matches.
+
 ## MENU map and OBJ_TGT glass effect
 
 The US retail report reaches **878,756 / 1,150,196 code bytes (76.40%)**.

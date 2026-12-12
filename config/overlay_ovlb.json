@@ -10835,6 +10835,32 @@
       },
       "source_provenance": "Shared SF3 map initializer verified in packed US MENU at LBA 2313. The mode-table word at +0x9120 selects +0x587C. The preceding MenuSetupSpritePair ends at +0x587C and iSetupObjectives begins at +0x5EDC. MENU uses six text handles and a 0x17000-byte stream capacity. Direct calls and data relocations were rebound to the MENU image. Its 1632-byte linked allocation fits the native body exactly.",
       "name_source": "SF2 prototype MAP and SF2 retail MENU counterpart."
+    },
+    {
+      "name": "EGSLensFlareInitCamera",
+      "scope": "init_overlay",
+      "address": "0x8016D3D8",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 1088,
+      "target_sha256": "8146ac6448358a4e7536564f421f8af5efe89c6b78a8ca08a1b6243dba09539e",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0xEA60",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/lens_flare_init_camera.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "EGSMemMalloc": "0x80026274",
+        "mTextureListIndexes": "0x801198A4",
+        "mEGSLensFlareParams": "0x801198C4",
+        "mSizeFractions": "0x80119894",
+        "lensFlareLimitX": "0x801411C0",
+        "lensFlareLimitY": "0x801411D0",
+        "EGSDisplayBuildPoly4FT": "0x80012B88"
+      },
+      "source_provenance": "MIT SF2 cd1b9a0d, src/recovered/sf2_lens_flare_init_camera.c blob 0252184ccb66abee01039d0ccf30d80dcc70d2d0. Packed US INIT caller +0xBA90 passes camera, four textures and the texture list pointer. The complete +0xEA60..+0xEEA0 body lies between EGSLensFlareInitSystem and SYSCameraInit. Both MAIN providers and the five table bindings were checked against US retail. The linker emits exactly 1088 bytes and no alignment overrun."
     }
   ]
 }

@@ -18,7 +18,7 @@ class BnrModuleScopeTests(unittest.TestCase):
         modules = progress.bnr_modules()
         self.assertEqual(len(modules), 26)
         units = progress.bnr_overlay_units()
-        self.assertEqual(len(units), 122)
+        self.assertEqual(len(units), 123)
         self.assertEqual(sum(unit["size"] for unit in units), 73008)
         recovered = [unit for unit in units if unit["recovered"]]
         self.assertEqual([(u["file"], u["offset"], u["size"]) for u in recovered],
@@ -34,7 +34,8 @@ class BnrModuleScopeTests(unittest.TestCase):
                           ("BNR/OBJ_ELEV.BNR", 0x7F8, 116), ("BNR/OBJ_ELEV.BNR", 0x86C, 160),
                           ("BNR/OBJ_ELEV.BNR", 0x90C, 132), ("BNR/OBJ_ELEV.BNR", 0x990, 124)] +
                          [("BNR/OBJ_FIRE.BNR", 0, 576),
-                          ("BNR/OBJ_GLSS.BNR", 0x4B4, 128), ("BNR/OBJ_GLSS.BNR", 0x7AC, 152),
+                          ("BNR/OBJ_GLSS.BNR", 0x4B4, 128), ("BNR/OBJ_GLSS.BNR", 0x534, 392),
+                          ("BNR/OBJ_GLSS.BNR", 0x6BC, 240), ("BNR/OBJ_GLSS.BNR", 0x7AC, 152),
                           ("BNR/OBJ_GLSS.BNR", 0x844, 140), ("BNR/OBJ_INTR.BNR", 0x140C, 128),
                           ("BNR/OBJ_LDET.BNR", 0, 500), ("BNR/OBJ_LDET.BNR", 0x1F4, 268),
                           ("BNR/OBJ_LIR.BNR", 0, 408), ("BNR/OBJ_LIR.BNR", 0x198, 152)] +
@@ -102,7 +103,7 @@ class BnrModuleScopeTests(unittest.TestCase):
                          [(0, 0x140C), (0x140C, 0x148C)])
         self.assertEqual([(u["offset"], u["offset"] + u["size"]) for u in units
                           if u["file"] == "BNR/OBJ_GLSS.BNR"],
-                         [(0, 0x4B4), (0x4B4, 0x534), (0x534, 0x7AC), (0x7AC, 0x844), (0x844, 0x8D0)])
+                         [(0, 0x4B4), (0x4B4, 0x534), (0x534, 0x6BC), (0x6BC, 0x7AC), (0x7AC, 0x844), (0x844, 0x8D0)])
         self.assertEqual([(u["offset"], u["offset"] + u["size"]) for u in units
                           if u["file"] == "BNR/OBJ_BEAM.BNR"],
                          [(0, 0x13C), (0x13C, 0x1C4)])
