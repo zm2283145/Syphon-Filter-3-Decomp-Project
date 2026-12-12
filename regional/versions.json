@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "reference_version": "SCUS_946.40_MAIN",
- "scope": "Main executable code only, 0x80010000 up to and including the core .text FlushCache routine. Overlays and data are not tracked for regional builds yet.",
+ "scope": "Main executable code from 0x80010000 through the core .text FlushCache routine, plus authenticated standalone, level, and BNR overlay code. Regional data is not tracked.",
  "credit_rule": "Only published SF3 C that rebuilds byte-for-byte at the regional address earns credit; relocation-masked similarity earns none.",
  "versions": [
   {

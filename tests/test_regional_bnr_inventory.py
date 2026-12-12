@@ -5,7 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "regional/tools"))
 from bnr_inventory import JR_RA, bounds, describe
-from report_regional import bnr_scopes, file_categories
+from report_regional import bnr_match_rows, bnr_scopes, file_categories
 
 
 class RegionalBnrInventoryTests(unittest.TestCase):
@@ -40,6 +40,20 @@ class RegionalBnrInventoryTests(unittest.TestCase):
         self.assertEqual(file_categories(scopes[0]), ["overlay_code", "bnr_code", "overlay_obj_a"])
         self.assertEqual([row["file"] for row in unmapped], ["OBJ_C.BNR"])
         self.assertEqual(bnr_scopes({"build": "pal-g"}, inventory), ([], []))
+
+    def test_only_allowlisted_address_independent_bnr_bodies_receive_credit(self):
+        scope = {"module": "OBJ_A.BNR", "file": "BNR/OBJ_A.BNR",
+                 "file_sha256": "verified", "code_end": "0x18"}
+        proof = {"OBJ_A.BNR": {"payloads": ["verified"], "functions": ["Leaf"]}}
+        leaf = {"name": "Leaf", "file_offset": 8, "size": 8, "relative_entry_chain": [[0, 8]]}
+        module = {"id": "OBJ_A", "name": "OBJ_A.BNR", "functions": [leaf]}
+        self.assertEqual(bnr_match_rows([dict(scope, file_sha256="changed")], proof, [module]), [])
+        self.assertEqual(bnr_match_rows([scope], proof, [module]),
+                         [dict(leaf, file="BNR/OBJ_A.BNR", module_id="OBJ_A")])
+        for mutation in ({"size": 20}, {"linker_symbols": {"Global": "0x80120000"}},
+                         {"relative_entry_chain": []}):
+            with self.subTest(mutation=mutation), self.assertRaisesRegex(ValueError, "regional BNR proof"):
+                bnr_match_rows([scope], proof, [dict(module, functions=[dict(leaf, **mutation)])])
 
 
 if __name__ == "__main__":

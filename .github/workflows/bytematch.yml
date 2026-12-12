@@ -128,6 +128,8 @@ jobs:
         run: python regional/tools/match_regional.py --verify --version ${{ matrix.version }}
       - name: Rebuild published overlay C in the regional BIN/*.OVL and level overlays
         run: python regional/tools/match_regional_overlays.py --verify --version ${{ matrix.version }}
+      - name: Rebuild exact regional BNR C at both proof bases
+        run: python tools/match_bnr_modules.py
       - name: Verify the regional objdiff report
         id: bytematch
         run: python regional/tools/report_regional.py --verify --version ${{ matrix.version }}

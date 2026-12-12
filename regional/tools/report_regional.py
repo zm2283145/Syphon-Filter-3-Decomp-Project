@@ -1,7 +1,7 @@
 """Generate / verify per-build ByteMatch reports for the SF3 regional retail builds.
 
   --generate --analysis-root DIR --disc-root DIR [--version V]   local, needs game files and
-      compiled ELFs under local/build/regional (match_regional*.py)
+      compiled ELFs under local/build/regional and local/build/bnr_modules
   --verify [--version V]                                    CI, ROM-free
 
 Categories per version: main_code (whole main-executable code range, see
@@ -9,8 +9,9 @@ regional/versions.json), overlay_code (standalone BIN/*.OVL and unique FOG level
 overlay code ranges mapped from the US scopes, plus authenticated object modules),
 level_overlay_code, bnr_code, and one overlay_<name> category per file. Unrecovered code
 stays in the denominator as target-only units; only routines in
-regional/functions/<V>.json and regional/overlays/<V>.json (rebuilt from tracked
-C) count as matched. Overlay coordinates are file offsets, as in the US report.
+regional/functions/<V>.json, regional/overlays/<V>.json, and the payload-bound
+regional/bnr_matches.json (rebuilt from tracked C) count as matched. Overlay
+coordinates are file offsets, as in the US report.
 """
 import argparse
 import hashlib
@@ -28,11 +29,14 @@ sys.path.insert(0, str(ROOT / "tools"))
 from bootstrap_matching import bootstrap  # noqa: E402
 from elf32 import function_bytes, write_text_elf  # noqa: E402
 from bnr_inventory import OUTPUT as BNR_INVENTORY, report_payloads  # noqa: E402
+from match_bnr_modules import (BUILD as BNR_BUILD, bnr_modules, verify_body,
+                               verify_relative_entry)  # noqa: E402
 
 REGIONAL = ROOT / "regional"
 VERSIONS = REGIONAL / "versions.json"
 PROGRESS = REGIONAL / "progress"
 SCOPES = REGIONAL / "overlay_scopes.json"
+BNR_MATCHES = REGIONAL / "bnr_matches.json"
 BUILD = ROOT / "local/build/regional"
 UNRECOVERED = "src/unrecovered/README.md"
 
@@ -51,6 +55,12 @@ def digest(version):
                   REGIONAL / "tools/match_regional_overlays.py", REGIONAL / "tools/overlay_scopes.py"):
         if extra.exists():
             paths.append(extra)
+    info, = select([version])
+    rows = regional_bnr_rows(report_scopes(info)[0])
+    if rows:
+        paths.extend([BNR_MATCHES, ROOT / "tools/match_bnr_modules.py"])
+        paths.extend(sorted({ROOT / row["source_path"] for row in rows}))
+        h.update(json.dumps(rows, sort_keys=True).encode())
     for path in paths:
         h.update(path.relative_to(ROOT).as_posix().encode() + b"\0"
                  + bytes.fromhex(sha(path.read_bytes().replace(b"\r\n", b"\n"))))
@@ -104,6 +114,51 @@ def report_scopes(version):
     return overlay_scope(version) + scopes, unknown
 
 
+def bnr_match_rows(scopes, allowlist, modules):
+    """Only carry over address-independent US bodies on explicitly proven payloads."""
+    by_name = {m["name"]: m for m in modules}
+    rows = []
+    for scope in scopes:
+        module = scope.get("module")
+        proof = allowlist.get(module)
+        if not proof or scope["file_sha256"] not in proof["payloads"]:
+            continue
+        native = by_name[module]
+        functions = {row["name"]: row for row in native["functions"]}
+        end = 0
+        for row in sorted((functions[name] for name in proof["functions"]),
+                          key=lambda r: r["file_offset"]):
+            start = row["file_offset"]
+            stop = start + row["size"]
+            if (start < end or start % 4 or row["size"] <= 0 or row["size"] % 4
+                    or stop > int(scope["code_end"], 16)
+                    or not row.get("relative_entry_chain")
+                    or any(row.get(k) for k in ("linker_symbols", "call_sites", "local_call_sites",
+                                                 "main_word_loads", "main_word_addresses",
+                                                 "main_indexed_word_loads", "main_code_addresses",
+                                                 "timer_registrar", "parts_callback", "init_call"))):
+                raise ValueError(f"Unsupported regional BNR proof: {module} {row['name']}")
+            rows.append(dict(row, file=scope["file"], module_id=native["id"]))
+            end = stop
+    return rows
+
+
+def regional_bnr_rows(scopes):
+    return bnr_match_rows(scopes, json.loads(BNR_MATCHES.read_bytes()), bnr_modules())
+
+
+def rebuilt_bnr(row):
+    root = BNR_BUILD / row["module_id"]
+    stem = Path(row["source_path"]).stem
+    path = Path(stem) / "module.elf"
+    native = function_bytes(root / path, row["name"])
+    relocated = function_bytes(root / "relocated" / path, row["name"])
+    if native != relocated:
+        raise ValueError(f"Regional BNR changes with link base: {row['name']}")
+    verify_body(row, native, {})
+    return native
+
+
 def file_categories(row):
     cats = ["overlay_code"]
     if row["file"].startswith("LEVEL/"):
@@ -145,7 +200,8 @@ def summary(version, report, ledger):
     start = int(version["code_start"], 16)
     end = int(version["code_end_exclusive"], 16)
     scopes, bnr_unknown = report_scopes(version)
-    orows = overlay_rows_in_scope(version)
+    brows = regional_bnr_rows(scopes)
+    orows = [*overlay_rows_in_scope(version), *brows]
     ovl_total = sum(int(s["code_end"], 16) - int(s["code_start"], 16) for s in scopes)
     bnr_total = sum(int(s["code_end"], 16) for s in scopes if "module" in s)
     ovl_matched = sum(r["size"] for r in orows)
@@ -188,7 +244,8 @@ def summary(version, report, ledger):
             row = omatched[name]
             if (name in oseen or int(unit["measures"]["total_code"]) != row["size"]
                     or int(unit["measures"].get("matched_code", 0)) != row["size"]
-                    or meta.get("source_path") != row["source_path"]):
+                    or meta.get("source_path") != row["source_path"]
+                    or [f["name"] for f in unit["functions"]] != [row["name"]]):
                 raise ValueError(f"Invalid matched overlay unit: {name}")
             oseen.add(name)
         elif ":unrecovered_" in name:
@@ -211,8 +268,9 @@ def summary(version, report, ledger):
         raise ValueError("Unexpected categories")
     if bnr_total:
         bnr = next(c["measures"] for c in categories if c["id"] == "bnr_code")
-        if int(bnr["total_code"]) != bnr_total or int(bnr.get("matched_code", 0)) != 0:
-            raise ValueError(f"{version['version']}: BNR scope must be wholly unmatched")
+        if (int(bnr["total_code"]) != bnr_total
+                or int(bnr.get("matched_code", 0)) != sum(r["size"] for r in brows)):
+            raise ValueError(f"{version['version']}: BNR scope or matched bytes differ from proof")
 
     def metadata_only(value):
         if isinstance(value, dict):
@@ -231,7 +289,8 @@ def summary(version, report, ledger):
     if scopes:
         result.update(overlay_code_bytes=ovl_total, overlay_matched_bytes=ovl_matched,
                       overlay_matched_functions=len(orows))
-    result.update(bnr_code_bytes=bnr_total, bnr_unknown_scope=bnr_unknown)
+    result.update(bnr_code_bytes=bnr_total, bnr_matched_bytes=sum(r["size"] for r in brows),
+                  bnr_unknown_scope=bnr_unknown)
     return result
 
 
@@ -306,6 +365,7 @@ def generate(version, analysis, disc_root):
         obuilt = {(r["file"], r["name"]): r for r in json.loads(
             (BUILD / version["version"] / "overlay_build.json").read_text())}
         orows = overlay_rows_in_scope(version)
+        brows = regional_bnr_rows(scopes)
         payloads = report_payloads(disc_root, version["build"])
         for s in scopes:
             if "module" in s:
@@ -317,10 +377,17 @@ def generate(version, analysis, disc_root):
             a, b = int(s["code_start"], 16), int(s["code_end"], 16)
             if sha(data[a:b]) != s["code_sha256"]:
                 raise ValueError(f"Overlay code hash mismatch: {s['file']}")
-            rows = sorted((int(r["file_offset"], 16), r) for r in orows if r["file"] == s["file"])
+            if "module" in s:
+                rows = [(r["file_offset"], r) for r in brows if r["file"] == s["file"]]
+                for start, row in rows:
+                    verify_body(row, data[start:start + row["size"]], {})
+                    verify_relative_entry(row, data, b)
+                builder = rebuilt_bnr
+            else:
+                rows = sorted((int(r["file_offset"], 16), r) for r in orows if r["file"] == s["file"])
+                builder = lambda r: function_bytes(ROOT / obuilt[(r["file"], r["name"])]["elf"], r["name"])
             target_units(out, units, data[a:b], 0, a, b, rows, file_categories(s),
-                         Path(s["file"]).name + ":",
-                         lambda r: function_bytes(ROOT / obuilt[(r["file"], r["name"])]["elf"], r["name"]))
+                         Path(s["file"]).name + ":", builder)
     (out / "objdiff.json").write_text(json.dumps({"build_target": False, "build_base": False,
                                                   "progress_categories": category_definitions(scopes),
                                                   "units": units}, indent=2) + "\n")
@@ -360,7 +427,7 @@ def verify(version):
     result = summary(version, json.loads(raw), ledger)
     if result != json.loads((folder / "build.json").read_text()):
         raise ValueError(f"{version['version']}: build summary differs")
-    # The code must have been rebuilt from source by match_regional*.py --verify in this run.
+    # The regional and BNR matchers must rebuild the code from source in this run.
     built = json.loads((BUILD / version["version"] / "build.json").read_text())
     if sorted((r["name"], r["compiled_sha256"]) for r in built) != sorted(
             (r["name"], r["target_sha256"]) for r in ledger["functions"]):
@@ -371,6 +438,8 @@ def verify(version):
         if sorted((r["file"], r["name"], r["compiled_sha256"]) for r in obuilt) != sorted(
                 (r["file"], r["name"], r["target_sha256"]) for r in orows):
             raise ValueError(f"{version['version']}: rebuilt overlay code differs from the ledger")
+    for row in regional_bnr_rows(report_scopes(version)[0]):
+        rebuilt_bnr(row)
     output = ROOT / "local/build/bytematch" / version["version"]
     output.mkdir(parents=True, exist_ok=True)
     (output / "report.json").write_bytes(raw)

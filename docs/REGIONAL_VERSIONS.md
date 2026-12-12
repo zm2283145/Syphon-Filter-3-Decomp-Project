@@ -35,8 +35,8 @@ US overlay C from the eight standard overlay manifests and `config/level_overlay
 in each regional file. It decodes the regional overlay link base from local J/JAL sites, which
 must agree within a file, and the external symbols from relocation sites. Results are in
 `regional/overlays/<VERSION>.json`. The FOG level overlays are read from each build's FOG
-entry 10 into the ignored `analysis/<build>/extracted/LEVEL/`. The PAL reports also
-track `OBJ_*.BNR` code, but this matcher does not rebuild those routines for PAL.
+entry 10 into the ignored `analysis/<build>/extracted/LEVEL/`. The BNR matcher
+separately rebuilds the exact `OBJ_*.BNR` routines used by the PAL reports.
 The US manifest, `config/bnr_module_scope.json`,
 contains 104 published routines (36,964 unique code bytes) across 23 BNR modules.
 
@@ -77,7 +77,7 @@ the trailing bytes. It deduplicates whole payloads across the six retail builds:
 1,380 packed placements resolve to 101 distinct payloads across 26 module names.
 `OBJ_SCEN.BNR` is identical in all six builds. Each of the other 25 modules has
 four variants: US, PAL English, PAL German, and one shared by PAL French,
-Italian, and Spanish. , the PAL changes fall within the
+Italian, and Spanish. The PAL changes fall within the
 code scope; the suffix (including any data or padding) is unchanged from US.
 
 The inventory uses the US convention of offset zero through the last `JR RA`
@@ -85,11 +85,14 @@ and its delay slot. A PAL scope is recorded only when the return and delay slot
 end at the established US boundary; otherwise it is `unknown`. These are raw
 byte differences, which may include address relocations, not a count of changed
 instructions or proof of different behavior. The canonical PAL ByteMatch reports
-include 73,008 BNR code bytes per build as unmatched, under `bnr_code` and in
+include 73,008 BNR code bytes per build under `bnr_code` and in
 `overlay_code`. The suffix and unknown scopes are excluded from the denominator;
 unknown scopes are listed in each regional `build.json` (none in these builds).
-No PAL BNR credit is claimed without independent runtime binding and exact
-rebuilds of individual routines.
+Eight routines in `OBJ_LIT`, `OBJ_PARA`, and `OBJ_VEH` account for 488 matched
+bytes per PAL build. [`regional/bnr_matches.json`](../regional/bnr_matches.json)
+allows only the packed payloads that independently verified the full body and
+relative entry chain. The routines have no address bindings, and their tracked C
+must rebuild exactly at both BNR proof bases. The other 72,520 bytes remain unmatched.
 
 Replay locally against the pinned raw disc images (`retail/` and the five
 `pal-*/` build directories):
@@ -145,6 +148,7 @@ regional updates do not invalidate the US ByteMatch provenance.
 python regional\tools\match_regional.py --discover --analysis-root D:\Claude\SF3\analysis
 python regional\tools\match_regional.py --verify
 python regional\tools\match_regional_overlays.py --verify
+python tools\match_bnr_modules.py
 python regional\tools\report_regional.py --generate --analysis-root D:\Claude\SF3\analysis --disc-root D:\Claude\SF3\local
 python regional\tools\report_regional.py --verify
 ```
