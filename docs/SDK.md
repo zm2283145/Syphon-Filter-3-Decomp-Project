@@ -190,10 +190,10 @@ private controller bytes.
 ## Credit from the original library objects
 
 The release is PsyQ **Runtime Library 4.4** (the SF2 data agent showed 4.3 is a strict
-subset and lacks several modules present here). `config/sdk_functions.json` lists 275
-library routines (69,944 bytes) with library, module, symbol, retail address, size and
+subset and lacks several modules present here). `config/sdk_functions.json` lists 276
+library routines (70,304 bytes) with library, module, symbol, retail address, size and
 retail SHA-256. `tools/match_sdk.py` (shared design with SF2, `tools/psyq_lib.py` parses
-the LIB/OBJ format) reads each routine's `.text` from the LIB files supplied outside the
+the LIB/OBJ format) reads the 275 archive-backed routines from LIB files supplied outside the
 repository (`SF_PSYQ_LIB`, default `../../sdk/4.4/lib`, i.e. `D:\Claude\SF3\sdk\4.4\lib`
 next to the worktrees) and places it at its address: non-relocated bytes must equal
 retail, relocated words keep their instruction bits, calls between listed routines must
@@ -203,15 +203,19 @@ image, as a linker would. Nothing from the SDK is committed.
 * `tools/matching.py` links the routines while generating the report (the LIB files must
   be present locally) and credits each as a recovered `core/<name>` unit (source path
   `config/sdk_functions.json`) in `main_code` and `sdk_library`.
-* CI (`python tools/match_sdk.py --verify`) has no SDK files and checks the manifest and
-  its placement (inside an SDK run, ascending, no overlap, not already credited from C).
+* CI (`python tools/match_sdk.py --verify`) validates SDK placement and rebuilds SDK-scoped C against the committed hashes. This requires the pinned compiler and assembler only.
 * Library routines are never credited as game C: `tools/audit_main_library.py` (CI test
   `tests/test_audit_main_library.py`) fails any MAIN row with a PsyQ name, address or run.
 * The complete PsyQ 4.4 export spans for `AddPrim`, `GetTPage`, `TransMatrix`
   and `GetVideoMode` match the packed US executable. Each SDK row credits
   instructions through the return delay slot. The verifier checks the original
   archive and retail zero fill after that boundary and excludes those bytes.
-* The 4.4 `CdGetDiskType` object differs from retail. The 989snd sound driver
+* The 360-byte retail `CdGetDiskType` differs from PsyQ 4.4's `LIBCD/TYPE`.
+  Its SDK manifest row points to C adapted from SF2. The build compiles those
+  source rows with the pinned project toolchain, checks their whole symbols in
+  CI, and compares them directly to the packed executable during local builds.
+  Twelve native padding bytes before `memcmp` receive no credit.
+* The 989snd sound driver
   (29,420 bytes) follows the game-code reconstruction policy from 2026-12-03.
 
 SDK library data (for example `rsin_tbl`, `SQRT`, `GEnv`, `_spu_*`) lives in

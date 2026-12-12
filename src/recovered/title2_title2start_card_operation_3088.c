@@ -8,7 +8,7 @@ extern int32_t title2SaveName_80150ED4[];
 extern void *title2OperationDone_8015CCDC;
 extern void *title2OperationFail_8015CCE0;
 extern void iOperationPush(int32_t operation);
-extern void Title2Callee_2D7C(void);
+extern void Title2LoadSettingsComplete(void);
 extern void Title2ShowQuery_2CD4(void);
 extern void *memcpy(void *destination, const void *source, uint32_t size);
 
@@ -21,7 +21,7 @@ void Title2StartCardOperation_3088(int32_t start)
         *(int32_t *)(mData + 0x9A88) = 512;
         *(void (**)(int32_t))(mData + 0x9A8C) = Title2StartCardOperation_3088;
         iOperationPush(2);
-        title2OperationDone_8015CCDC = Title2Callee_2D7C;
+        title2OperationDone_8015CCDC = Title2LoadSettingsComplete;
         title2OperationFail_8015CCE0 = Title2ShowQuery_2CD4;
     }
 }

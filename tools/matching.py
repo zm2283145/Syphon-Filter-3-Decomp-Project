@@ -89,7 +89,7 @@ def overlay_build_root(item):
 def core_matches(config):
     start, end, _ = scope(config)
     manifest = json.loads(MANIFEST.read_text())
-    sdk = [dict(item, source_path="config/sdk_functions.json", sdk=True)
+    sdk = [dict(item, source_path=item.get("source_path", "config/sdk_functions.json"), sdk=True)
            for item in json.loads(SDK_MANIFEST.read_text())["functions"]]
     matches = sorted(
         (item for item in manifest["functions"] + sdk

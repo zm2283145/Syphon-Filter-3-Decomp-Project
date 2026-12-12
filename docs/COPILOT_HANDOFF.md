@@ -1,5 +1,27 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## TITLE2 settings, tally and SDK disc type
+
+US code reaches **927,352 / 1,150,180 bytes (80.63%)** across 3,107
+placements. Both TITLE2 functions also rebuild exactly in all five PAL
+versions, adding 2,200 bytes per version.
+
+- The memory card callback at TITLE2 +0x2D7C, `Title2LoadSettingsComplete`,
+  matches 780 bytes. It restores the control mappings and refreshes the
+  settings. The caller at +0x3088 now names the callback. The PS1 build
+  reserves two unused stack words to reproduce the retail save offsets.
+- `iSetupTally` matches 1,420 bytes at +0x6F40 in the US and +0x6F20
+  in PAL. The mode table points to the entry in each build. The SF2
+  implementation from `b1fae538` needed SF3 layout and line break changes.
+- `CdGetDiskType` matches 360 bytes at 0x80101CDC using the SF2 source
+  from `84ff2d4d` with SF3 bindings. It stays in the SDK total. The SDK
+  verifier now compiles the C source in CI and can additionally compare
+  the 275 archive routines locally with the private PsyQ libraries.
+
+The three matches exclude all trailing alignment. SF1 `80e81190` prompted
+a check of ParticleUpdate and PlayerReinit. Their SF3 entries already
+include the initial loads.
+
 ## OBJ_GEN complete and TITLE data boundaries
 
 US code is **924,792 / 1,150,180 bytes (80.40%)** across 3,104

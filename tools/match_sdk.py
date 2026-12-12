@@ -6,19 +6,21 @@ outside the repository (SF_PSYQ_LIB, default ../../sdk/4.4/lib), every routine's
 .text is read from its LIB object with tools/psyq_lib.py and placed at its address:
 non-relocated bytes must equal retail, relocated words must keep their instruction
 bits, and calls to other listed routines must reach their retail addresses. Linked
-bytes come from the retail image only at relocation fields. CI (--verify, no SDK
-files) checks the manifest and its placement only. Nothing from the SDK is committed.
+bytes come from the retail image only at relocation fields. SDK-scoped C reconstructions use the shared compiler and linker. CI (--verify)
+validates the manifest and rebuilds these sources against their pinned hashes. Nothing from the SDK is committed.
 """
 
 import argparse
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import struct
 
-from bootstrap_matching import ROOT
-from elf32 import write_text_elf
+from bootstrap_matching import ROOT, bootstrap, linux_run
+from elf32 import function_bytes, write_text_elf
+from match_shared import compile_worker
 import psyq_lib
 from main_sdk_private import link_private_modules, validate_private_modules
 
@@ -34,10 +36,14 @@ def load_manifest():
     if (manifest["version"] != config["version"]
             or manifest["target_executable_sha256"] != config["target_executable_sha256"]):
         raise ValueError("SDK manifest does not target the configured retail executable")
-    ranges = [(int(row["start"], 16), int(row["end"], 16)) for row in
-              json.loads((ROOT / "config/sdk_ranges.json").read_text(encoding="utf-8"))["runs"]]
+    from audit_main_library import GAME_LIBRARIES
+
+    sdk_map = json.loads((ROOT / "config/sdk_ranges.json").read_text(encoding="utf-8"))
+    ranges = [(int(row["start"], 16), int(row["end"], 16)) for row in sdk_map["runs"]]
+    mapped = {(v["name"], int(v["address"], 16)): v["library"] for v in sdk_map["functions"]}
     credited = {row["address"] for row in json.loads(
         (ROOT / "config/shared_functions.json").read_text(encoding="utf-8"))["functions"]}
+    source_paths = {}
     names, cursor = set(), 0
     for row in manifest["functions"]:
         address, size = int(row["address"], 16), row["size"]
@@ -47,6 +53,17 @@ def load_manifest():
                 or not any(low <= address and address + size <= high for low, high in ranges)
                 or len(row["target_sha256"]) != 64 or row["address"] in credited):
             raise ValueError(f"Invalid SDK routine entry: {row['name']}")
+        if "source_path" in row:
+            source = row["source_path"]
+            library = mapped.get((row["name"], address))
+            if (not re.fullmatch(r"src/sdk/[A-Za-z0-9_]+\.c", source)
+                    or not (ROOT / source).is_file() or source_paths.get(source.lower(), source) != source
+                    or "object_text_offset" in row or "module" in row
+                    or row["symbol"] != row["name"]
+                    or not library or library in GAME_LIBRARIES or row["library"] != library + ".LIB"
+                    or not row.get("source_provenance")):
+                raise ValueError(f"Invalid SDK C source or ownership: {row['name']}")
+            source_paths[source.lower()] = source
         names.add(row["name"])
         cursor = address + size
     validate_private_modules(manifest)
@@ -106,21 +123,46 @@ def link(row, routine, image, addresses):
     return bytes(out)
 
 
+def compile_sources(manifest):
+    settings = json.loads((ROOT / "config/shared_functions.json").read_text(encoding="utf-8"))
+    settings["functions"] = [r for r in manifest["functions"] if "source_path" in r]
+    compile_worker(settings, BUILD / "source")
+
+
+def rebuild_sources(manifest):
+    rows = [r for r in manifest["functions"] if "source_path" in r]
+    if not rows:
+        return {}
+    bootstrap()
+    if os.name == "nt":
+        linux_run(["python3", "tools/match_sdk.py", "--source-worker"])
+    else:
+        compile_sources(manifest)
+    return {r["name"]: function_bytes(BUILD / "source" / Path(r["source_path"]).stem / "module.elf",
+                                      r["name"]) for r in rows}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--verify", action="store_true", help="manifest checks only (CI)")
+    parser.add_argument("--verify", action="store_true", help="validate ownership and rebuild SDK C without a retail disc or private SDK")
+    parser.add_argument("--source-worker", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--exe", type=Path,
                         default=ROOT / "../../analysis/retail/extracted/SCUS_946.40")
     args = parser.parse_args()
     manifest = load_manifest()
+    if args.source_worker:
+        compile_sources(manifest)
+        return
     if args.verify:
+        sources = rebuild_sources(manifest)
         print(json.dumps({"sdk_routines": len(manifest["functions"]),
                           "bytes": sum(row["size"] for row in manifest["functions"]),
-                          "verification_mode": "manifest_only"}))
+                          "rebuilt_sdk_c_bytes": sum(map(len, sources.values())),
+                          "verification_mode": "sdk_manifest_and_source"}))
         return
     linked = link_all(ROOT / args.exe)
     print(json.dumps({"sdk_routines": len(linked), "bytes": sum(map(len, linked.values())),
-                      "verification_mode": "library_objects"}))
+                      "verification_mode": "library_objects_and_source"}))
 
 
 def link_all(exe):
@@ -132,10 +174,16 @@ def link_all(exe):
     addresses = {row["symbol"]: int(row["address"], 16) for row in manifest["functions"]}
     data_rows = json.loads((ROOT / "config/data_objects.json").read_text(encoding="utf-8"))["objects"]
     private = link_private_modules(manifest, lib_dir, image, data_rows, LOAD)
+    sources = rebuild_sources(manifest)
     failures, result = [], {}
     for row in manifest["functions"]:
         try:
-            if "object_text_offset" in row:
+            if "source_path" in row:
+                linked = sources[row["name"]]
+                offset = 0x800 + int(row["address"], 16) - LOAD
+                if image[offset:offset + row["size"]] != linked:
+                    raise ValueError("rebuilt SDK C differs from retail")
+            elif "object_text_offset" in row:
                 linked = private[row["name"]]
             else:
                 linked = link(row, table[(row["library"], row["module"], row["symbol"])], image, addresses)

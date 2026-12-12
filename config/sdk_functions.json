@@ -1162,6 +1162,32 @@
       "target_sha256": "095799477a23b46afa40d99dc027e7ef467cd14b8e135234d7e5b5c9ebc07883"
     },
     {
+      "name": "CdGetDiskType",
+      "library": "LIBCD.LIB",
+      "symbol": "CdGetDiskType",
+      "source_path": "src/sdk/cd_get_disk_type.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "printf": "0x800F6F10",
+        "VSync": "0x800F7660",
+        "CdReady": "0x800F8B38",
+        "CdControl": "0x800F8B80",
+        "CdGetSector": "0x800F8F5C",
+        "CdIntToPos": "0x800FB038",
+        "strncmp": "0x80102E10",
+        "D_8010EB30": "0x8010EB30",
+        "D_8010EB40": "0x8010EB40"
+      },
+      "address": "0x80101CDC",
+      "size": 360,
+      "target_sha256": "edff065f81a457664627bb83ed8e8e1aef8775d9554f1660c19df56f00e66749",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "source_provenance": "MIT SF2 src/sdk/CdGetDiskType.c at 84ff2d4d (blob 4f447d2f71729824b29349a3cf547732dc0b6530). The SF3 SDK map and SwapExec call identify the LIBCD routine. The seven call targets and two named string bindings resolve in packed US retail. The original PsyQ 4.4 TYPE member differs. The 360-byte body ends after its return delay slot at 0x80101E44. Eight compiler alignment bytes and 12 native padding bytes are excluded."
+    },
+    {
       "name": "memcmp",
       "library": "LIBC.LIB",
       "module": "MEMCMP",

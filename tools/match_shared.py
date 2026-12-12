@@ -247,11 +247,13 @@ def rdata_matches(table, fingerprint):
     return False
 
 
-def compile_worker(manifest):
+def compile_worker(manifest, build_dir=None):
+    if build_dir is None:
+        build_dir = BUILD
     grouped = defaultdict(list)
     for item in manifest["functions"]:
         grouped[item["source_path"]].append(item)
-    BUILD.mkdir(parents=True, exist_ok=True)
+    build_dir.mkdir(parents=True, exist_ok=True)
     tool_fingerprint = None
     if os.environ.get("SF_MATCH_CACHE"):
         tools = Path(__file__).resolve().parent
@@ -285,7 +287,7 @@ def compile_worker(manifest):
                or item.get("linker_symbols", {}) != linker_symbols
                or item.get("absolute_symbols", {}) != absolute for item in items):
             raise ValueError(f"Mixed compiler/linker settings in {source_path}")
-        folder = BUILD / stem
+        folder = build_dir / stem
         folder.mkdir(parents=True, exist_ok=True)
         pp, asm, obj, elf, script = [folder / f"module.{suffix}"
                                      for suffix in ("i", "s", "o", "elf", "ld")]
@@ -402,7 +404,7 @@ def compile_worker(manifest):
     results = [result for chunk in chunks for result in chunk]
     report = dict(version=manifest["version"], matched_bytes=sum(r["bytes"] for r in results if r["exact"]),
                   functions=results)
-    (BUILD / "build.json").write_text(json.dumps(report, indent=2) + "\n")
+    (build_dir / "build.json").write_text(json.dumps(report, indent=2) + "\n")
     if not all(r["exact"] for r in results):
         raise ValueError("One or more SF3 functions did not match retail code")
     print(f"Verified {len(results)} functions, {report['matched_bytes']} exact bytes.", flush=True)

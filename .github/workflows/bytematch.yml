@@ -91,7 +91,7 @@ jobs:
         run: python tools/match_overlay_data.py --verify
       - name: Assemble and verify the decompiled level scripts
         run: python tools/level_script_asm.py --verify
-      - name: Check the SDK library routine manifest
+      - name: Verify SDK library ownership and rebuild SDK C
         run: python tools/match_sdk.py --verify
       - name: Check the overlay SDK library manifest
         run: python tools/match_overlay_sdk.py --verify
