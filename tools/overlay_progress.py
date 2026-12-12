@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 import data_progress
-from match_overlay_sdk import load_manifest as overlay_sdk_manifest
+from match_overlay_sdk import all_function_rows, load_manifest as overlay_sdk_manifest
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -446,7 +446,7 @@ def expected_overlay_units():
         manifests[manifest.stem] = content
     credits = code["credited_exact_c"] + [
         dict(row, file=row["target_file"], file_offset=row["target_file_offset"], sdk=True)
-        for row in overlay_sdk_manifest()["functions"]]
+        for row in all_function_rows(overlay_sdk_manifest())]
     if len({(row["file"], row["name"]) for row in credits}) != len(credits):
         raise ValueError("Duplicate credited overlay file/function pair")
     data_files = {row["file"]: row for row in data["overlays"]}
@@ -490,7 +490,7 @@ def expected_overlay_units():
                     "name": f"overlay/{name}/sdk_{credit['name']}",
                     "file": filename, "offset": offset, "size": size,
                     "target_sha256": credit["target_sha256"],
-                    "source_path": "config/overlay_sdk_functions.json",
+                    "source_path": credit.get("source_path", "config/overlay_sdk_functions.json"),
                     "manifest": "overlay_sdk_functions", "function": credit["name"],
                     "kind": "code", "category": "overlay_code", "recovered": True,
                     "sdk": True, "symbols": [(credit["name"], 0, size)]})

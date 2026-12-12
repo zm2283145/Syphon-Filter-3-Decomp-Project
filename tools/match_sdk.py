@@ -123,22 +123,24 @@ def link(row, routine, image, addresses):
     return bytes(out)
 
 
-def compile_sources(manifest):
+def compile_sources(manifest, build_dir=None):
     settings = json.loads((ROOT / "config/shared_functions.json").read_text(encoding="utf-8"))
     settings["functions"] = [r for r in manifest["functions"] if "source_path" in r]
-    compile_worker(settings, BUILD / "source")
+    compile_worker(settings, BUILD / "source" if build_dir is None else build_dir)
 
 
-def rebuild_sources(manifest):
+def rebuild_sources(manifest, build_dir=None, worker_script="tools/match_sdk.py"):
+    if build_dir is None:
+        build_dir = BUILD / "source"
     rows = [r for r in manifest["functions"] if "source_path" in r]
     if not rows:
         return {}
     bootstrap()
     if os.name == "nt":
-        linux_run(["python3", "tools/match_sdk.py", "--source-worker"])
+        linux_run(["python3", worker_script, "--source-worker"])
     else:
-        compile_sources(manifest)
-    return {r["name"]: function_bytes(BUILD / "source" / Path(r["source_path"]).stem / "module.elf",
+        compile_sources(manifest, build_dir)
+    return {r["name"]: function_bytes(build_dir / Path(r["source_path"]).stem / "module.elf",
                                       r["name"]) for r in rows}
 
 

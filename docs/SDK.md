@@ -76,8 +76,8 @@ symbol identities, then checks the targets' pinned original exports and full
 extents before returning any linked results. Arbitrary addresses, private text
 prefixes and exports in another overlay cannot supply these bindings.
 
-The manifest now covers 41 SDK spans, 4,428 code bytes and 423 resolved
-relocations in MOVIE. Each archive and original object is fingerprinted.
+The manifest covers 44 original SDK spans and two SDK C routines in MOVIE,
+totaling 4,900 code bytes. The original-object spans have 444 verified relocations. Each archive and original object is fingerprinted.
 `USERFUNC` also has a verified 32-byte read-only section. Its 16-byte data
 and 80-byte BSS sections supply relocation addresses only. `PATCH` has a
 16-byte BSS binding. These bindings add no data credit. Absent or empty
@@ -87,14 +87,20 @@ The `LIBMCRD` member contributes the complete `MemCardStart` (112 bytes), `MemCa
 `MemCardCallback` (20 bytes) and `MemCardSync` (284 bytes) exports.
 `MemCardStop` references BSS, MAIN `VSyncCallbacks` and the registered original
 BIOS `_card_stop` export in MOVIE. Its four operands verify independently.
-All 36 retained relocation operands resolve through retained text, the original
-144-byte BSS binding or those pinned external exports. Its original
-656-byte `.rdata` and 32-byte `.data` sections are explicitly recorded as
-unreferenced source sections, with no retail addresses or data credit. Every
-retained relocation expression is walked recursively; any reference to an
-omitted section, or an unsupported expression term, rejects the match. The
-original section identities and full sizes must also verify. Other exports
-that require changed read-only data remain uncredited.
+The 104-byte `MemCardExist` and `MemCardAccept` wrappers each have nine
+relocations. Both pass their immediate successor as the callback to
+`UserFuncOpen`. Original and native control flow, return delay slots and
+registration operands establish each boundary. The two callbacks remain
+uncredited. The retained code references the first 40 literal bytes of the
+656-byte read-only section. Only that prefix supplies relocation targets.
+The 32-byte data section remains an unreferenced source section.
+
+The 48-byte `INIT` export `MemCardInit` calls MOVIE's `InitCARD` and `StartCARD`
+and MAIN's `_bu_init`. The first two routines rebuild from the SF2 SDK C port
+at commit `b449fb44`, contributing 144 and 72 bytes through their return delay
+slots. The eight alignment bytes after the compiled `StartCARD` are excluded.
+The native `_patch_card_info` callee supplies a fingerprinted binding only.
+The public overlay SDK check rebuilds both C routines without private inputs.
 
 `MemCardStart` registers a private 172-byte VSync callback at MOVIE
 `+0x2ED0..+0x2F7C`. The pinned original object's consecutive HI/LO expressions

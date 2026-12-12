@@ -369,6 +369,16 @@
           "target_file_offset": "0x1960"
         },
         {
+          "object_start": "0xb0",
+          "object_end": "0x118",
+          "target_file_offset": "0x19a0"
+        },
+        {
+          "object_start": "0x418",
+          "object_end": "0x480",
+          "target_file_offset": "0x1d24"
+        },
+        {
           "object_start": "0x13EC",
           "object_end": "0x151C",
           "target_file_offset": "0x2B28"
@@ -379,27 +389,32 @@
           "target_file_offset": "0x2ED0"
         }
       ],
-      "expected_relocations": 36,
+      "expected_relocations": 54,
       "section_bindings": {
         ".bss": {
           "object_section": 61446,
           "target_file_offset": "0x55F0",
           "size": 144,
           "verification": "binding_only"
+        },
+        ".rdata": {
+          "object_section": 61441,
+          "target_file_offset": "0x80",
+          "size": 656,
+          "verified_size": 40,
+          "verification": "exact_prefix",
+          "target_sha256": "6cadc2e6db6a5f6d5c7b5914c9e7659f936cbd4e75c0ed0f2ac6f956eb9d4071"
         }
       },
       "unreferenced_sections": {
-        ".rdata": {
-          "object_section": 61441,
-          "size": 656
-        },
         ".data": {
           "object_section": 61443,
           "size": 32
         }
       },
       "external_bindings": {
-        "VSyncCallbacks": "0x800F7A54"
+        "VSyncCallbacks": "0x800F7A54",
+        "printf": "0x800F6F10"
       },
       "evidence": "Complete unchanged original exports MemCardStart, MemCardStop, MemCardCallback and MemCardSync, plus the complete original private VSync callback registered by MemCardStart. The pinned 7072-byte original text section supplies the callback entry HI/LO expressions, canonical VSyncCallbacks registration/slot7, previous return, complete 172-byte reachable CFG and a named-export JAL witness to the following private leaf. All retained operands resolve through BSS, retained text, canonical MAIN VSyncCallbacks or pinned same-overlay USERFUNC/BIOS exports. The original 656-byte rdata and 32-byte data sections remain source-only unreferenced sections; every retained expression term is checked against them. Other exports, the next private leaf and all padding receive no credit.",
       "overlay_external_bindings": {
@@ -422,8 +437,51 @@
         "_card_start": {
           "module_id": "MOVIE_LIBMCRD_BIOS",
           "symbol": "_card_start"
+        },
+        "UserFuncOpen": {
+          "module_id": "MOVIE_LIBMCRD_USERFUNC",
+          "symbol": "UserFuncOpen"
         }
       }
+    },
+    {
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_sha256": "6efbb6baaefadb8aec9553df10dc1f3189a79585c099f108ea3a5850cbd3161c",
+      "base_address": "0x80146950",
+      "library": "LIBMCRD.LIB",
+      "archive_sha256": "082350b5c2ddd47d4ef0d24436305014fe814d563348cce6e7acfdc560470857",
+      "id": "MOVIE_LIBMCRD_INIT",
+      "module": "INIT",
+      "object_sha256": "6065dfd6ab22ae97ecc0ef9192ca32ce5438b9b1cd77b11205d6ca63605c95f9",
+      "text_placements": [
+        {
+          "object_start": "0x0",
+          "object_end": "0x30",
+          "target_file_offset": "0x18C0"
+        }
+      ],
+      "expected_relocations": 3,
+      "section_bindings": {},
+      "unreferenced_sections": {
+        ".data": {
+          "object_section": 61443,
+          "size": 16
+        }
+      },
+      "external_bindings": {
+        "_bu_init": "0x80105BE0"
+      },
+      "overlay_external_bindings": {
+        "InitCARD": {
+          "module_id": "MOVIE_LIBCARD_SOURCE",
+          "symbol": "InitCARD"
+        },
+        "StartCARD": {
+          "module_id": "MOVIE_LIBCARD_SOURCE",
+          "symbol": "StartCARD"
+        }
+      },
+      "evidence": "The first export calls the separately rebuilt MOVIE InitCARD and StartCARD and MAIN _bu_init. The following original MemCardEnd export is absent from this placement."
     }
   ],
   "functions": [
@@ -974,6 +1032,122 @@
         "next_entry_caller_symbol": "MemCardOpen",
         "next_entry_relocation": "0x788"
       }
+    },
+    {
+      "name": "MOVIE_LIBMCRD_EVENTS_MemCardExist",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x19a0",
+      "address": "0x801482f0",
+      "size": 104,
+      "target_sha256": "e34022718d71d6bb06076e089ac2010b2d4fbb35151ce20dfad57d4904084d6f",
+      "module_id": "MOVIE_LIBMCRD_EVENTS",
+      "library": "LIBMCRD.LIB",
+      "module": "LIBMCRD",
+      "symbol": "MemCardExist",
+      "object_text_offset": "0xb0",
+      "span_kind": "export_with_successor_callback",
+      "callback_registration": {
+        "api": "UserFuncOpen",
+        "hi": "0xd0",
+        "lo": "0xd4",
+        "call": "0xe8"
+      }
+    },
+    {
+      "name": "MOVIE_LIBMCRD_EVENTS_MemCardAccept",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x1d24",
+      "address": "0x80148674",
+      "size": 104,
+      "target_sha256": "e171b934f9b2f0a919cc2818d9c13161c7aa6991f2e1563b8509d47fa176b69c",
+      "module_id": "MOVIE_LIBMCRD_EVENTS",
+      "library": "LIBMCRD.LIB",
+      "module": "LIBMCRD",
+      "symbol": "MemCardAccept",
+      "object_text_offset": "0x418",
+      "span_kind": "export_with_successor_callback",
+      "callback_registration": {
+        "api": "UserFuncOpen",
+        "hi": "0x438",
+        "lo": "0x43c",
+        "call": "0x450"
+      }
+    },
+    {
+      "name": "MOVIE_LIBMCRD_INIT_MemCardInit",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x18C0",
+      "address": "0x80148210",
+      "size": 48,
+      "target_sha256": "69db4e32a7e89956983cf70cda541f40a9897a63554c19dacf932805d79526de",
+      "module_id": "MOVIE_LIBMCRD_INIT",
+      "library": "LIBMCRD.LIB",
+      "module": "INIT",
+      "symbol": "MemCardInit",
+      "object_text_offset": "0x0"
+    }
+  ],
+  "source_functions": [
+    {
+      "name": "InitCARD",
+      "symbol": "InitCARD",
+      "library": "LIBCARD.LIB",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x2fd8",
+      "address": "0x80149928",
+      "size": 144,
+      "target_sha256": "f303f7737b40fe111d015687c72021d58e82973f40eb91222e34b66c117f6379",
+      "source_path": "src/sdk/movie_init_card.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "ChangeClearPAD": "0x80103CCC",
+        "VSync": "0x800F7660",
+        "EnterCriticalSection": "0x80103FEC",
+        "ReadInitPadFlag": "0x80109F38",
+        "InitCARD2": "0x8014AC80",
+        "_copy_memcard_patch": "0x8014AE70",
+        "_patch_card": "0x8014AD6C",
+        "_patch_card2": "0x8014AE00",
+        "_patch_card_info": "0x8014AC90",
+        "ExitCriticalSection": "0x80103FCC"
+      },
+      "source_provenance": "MIT SF2 src/sdk/movie_card_init.c at b449fb44 (blob a034caa18ef68a5060280cd0aaeed30c74f2acf0). The original MemCardInit export calls this MOVIE entry. SF3 native call destinations and the return delay slot are verified.",
+      "reference_only": {
+        "_patch_card_info": {
+          "target_file_offset": "0x4340",
+          "size": 68,
+          "target_sha256": "7d2bf2d6bbb3ca0b1fdc9b86452b2eab317371adeea55dd0b8dc1ec6bb0528c3"
+        }
+      },
+      "module_id": "MOVIE_LIBCARD_SOURCE"
+    },
+    {
+      "name": "StartCARD",
+      "symbol": "StartCARD",
+      "library": "LIBCARD.LIB",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x3068",
+      "address": "0x801499b8",
+      "size": 72,
+      "target_sha256": "acbc8668a23a0c000e09fb2913d6ca530a1a04bb37df4bf901cbc1c996c10f49",
+      "source_path": "src/sdk/movie_start_card.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [],
+      "compiler_extra_flags": [
+        "-fno-schedule-insns2"
+      ],
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "linker_symbols": {
+        "EnterCriticalSection": "0x80103FEC",
+        "StartCARD2": "0x8014AEB0",
+        "ChangeClearPAD": "0x80103CCC",
+        "ExitCriticalSection": "0x80103FCC"
+      },
+      "source_provenance": "MIT SF2 src/sdk/movie_card_init.c at b449fb44 (blob a034caa18ef68a5060280cd0aaeed30c74f2acf0). The original MemCardInit export calls this MOVIE entry. SF3 native call destinations and the return delay slot are verified.",
+      "module_id": "MOVIE_LIBCARD_SOURCE"
     }
   ]
 }

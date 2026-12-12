@@ -26,7 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
-from match_overlay_sdk import load_manifest as overlay_sdk_manifest  # noqa: E402
+from match_overlay_sdk import all_function_rows, load_manifest as overlay_sdk_manifest  # noqa: E402
 
 GAME_LIBRARIES = {"989SND"}
 MIN_OTHER_NAME = 64
@@ -166,7 +166,7 @@ def main():
     errors = ci_errors(load("shared_functions.json")["functions"], load("sdk_functions.json")["functions"],
                        load("sdk_ranges.json"))
     errors += overlay_sdk_errors(load("overlay_code_scope.json")["credited_exact_c"],
-                                 overlay_sdk_manifest()["functions"])
+                                 all_function_rows(overlay_sdk_manifest()))
     scanned = 0
     if args.lib and Path(args.lib).is_dir() and (Path(args.analysis_root) / "retail/extracted").is_dir():
         more, scanned = local_errors(args.lib, args.analysis_root)

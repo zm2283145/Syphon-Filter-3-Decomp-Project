@@ -1,6 +1,6 @@
 """Verify pinned PsyQ object spans placed in retail overlays.
 
---verify validates authored metadata without game or SDK inputs. Local verification
+--verify validates metadata and rebuilds SDK C without game or SDK inputs. Local verification
 resolves every retained relocation from pinned original objects. Data bindings
 describe addresses only, except explicitly verified read-only sections.
 """
@@ -14,7 +14,7 @@ import re
 import struct
 
 from bootstrap_matching import ROOT
-from match_sdk import KEEP
+from match_sdk import KEEP, compile_sources, rebuild_sources
 from psyq_lib import parse_lib
 
 
@@ -107,13 +107,22 @@ def validate_manifest(manifest):
             size = binding["size"]
             if type(size) is not int or size < 0 or size % 4:
                 raise ValueError("SDK bound sections require nonnegative word extents")
-            if offset % 4 or offset + size > target["size"]:
+            if binding["verification"] == "exact_prefix":
+                extent = positive(binding["verified_size"])
+                if name != ".rdata" or extent >= size:
+                    raise ValueError("Invalid verified prefix for SDK section")
+            else:
+                if "verified_size" in binding:
+                    raise ValueError("Only an exact prefix may narrow an SDK section")
+                extent = size
+            if offset % 4 or offset + extent > target["size"]:
                 raise ValueError("SDK section binding exceeds overlay file")
-            if size:
-                section_intervals.append((offset, offset + size))
-            if any(offset < end and start < offset + size for start, end in target_intervals):
+            if extent:
+                section_intervals.append((offset, offset + extent))
+            if any(offset < end and start < offset + extent for start, end in target_intervals):
                 raise ValueError("SDK data binding overlaps retained text")
-            if binding["verification"] != SECTION_STATES[name]:
+            if (binding["verification"] != SECTION_STATES[name] and
+                    not (name == ".rdata" and binding["verification"] == "exact_prefix")):
                 raise ValueError("SDK data binding grants unsupported data credit")
             if name == ".rdata":
                 fingerprint(binding["target_sha256"])
@@ -143,12 +152,22 @@ def validate_manifest(manifest):
         if any(row[key] != module[key] for key in ("library", "module", "target_file")):
             raise ValueError("SDK unit differs from its module")
         span_kind = row.get("span_kind", "export")
-        if span_kind not in ("export", "object_text_span", "referenced_private_function"):
+        if span_kind not in ("export", "object_text_span", "referenced_private_function",
+                             "export_with_successor_callback"):
             raise ValueError("Unsupported SDK span kind")
-        valid_symbol = (row["symbol"] == ".text" if span_kind != "export"
+        valid_symbol = (row["symbol"] == ".text" if span_kind in ("object_text_span", "referenced_private_function")
                         else re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", row["symbol"]))
         if not valid_symbol:
             raise ValueError("Invalid SDK symbol")
+        if span_kind == "export_with_successor_callback":
+            ev = row["callback_registration"]
+            start = number(row["object_text_offset"])
+            hi, lo, call = (number(ev[k]) for k in ("hi", "lo", "call"))
+            if (set(ev) != {"api", "hi", "lo", "call"} or ev["api"] != "UserFuncOpen"
+                    or ev["api"] not in module.get("overlay_external_bindings", {})
+                    or (hi | lo | call) & 3 or lo != hi + 4
+                    or not start <= hi < lo < call < start + row["size"] - 8):
+                raise ValueError("Invalid SDK callback registration evidence")
         if span_kind == "referenced_private_function":
             private_function_evidence(row)
         size = positive(row["size"])
@@ -160,6 +179,37 @@ def validate_manifest(manifest):
         fingerprint(row["target_sha256"])
         row_intervals.setdefault(row["target_file"], []).append((offset, offset + size))
         covered[row["module_id"]].append((start, start + size))
+    exports = overlay_export_addresses(manifest)
+    file_by_id = {ident: value["target_file"] for ident, value in modules.items()}
+    file_by_id.update({r["module_id"]: r["target_file"] for r in manifest.get("source_functions", [])})
+    for row in manifest.get("source_functions", []):
+        name, path = row["name"], row["source_path"]
+        file, offset, size = row["target_file"], number(row["target_file_offset"]), positive(row["size"])
+        target = files[file]
+        pad = row.get("unowned_alignment_pad", {}).get("bytes", 0)
+        if (type(pad) is not int or pad not in (0, 4, 8, 12)
+                or name in names or not re.fullmatch(r"[A-Za-z_]\w*", name) or row["symbol"] != name
+                or not re.fullmatch(r"src/sdk/[A-Za-z_0-9]+\.c", path) or not (ROOT / path).is_file()
+                or not re.fullmatch(r"LIB[A-Z0-9_]+\.LIB", row["library"]) or not row["source_provenance"]
+                or offset % 4 or number(row["address"]) != BASES[file] + offset
+                or not number(target["code_start"]) <= offset < offset + size <= number(target["code_end"])):
+            raise ValueError("Invalid SDK C overlay ownership or extent")
+        fingerprint(row["target_sha256"])
+        names.add(name)
+        row_intervals.setdefault(file, []).append((offset, offset + size))
+        providers = dict(externals)
+        providers.update({symbol: addr for (ident, symbol), addr in exports.items()
+                          if file_by_id[ident] == file})
+        for binding, reference in row.get("reference_only", {}).items():
+            start = number(reference["target_file_offset"])
+            length = positive(reference["size"])
+            if (binding in providers or binding not in row["linker_symbols"] or start % 4 or length < 8
+                    or not number(target["code_start"]) <= start < start + length <= number(target["code_end"])):
+                raise ValueError("Invalid reference-only SDK call target")
+            fingerprint(reference["target_sha256"])
+            providers[binding] = BASES[file] + start
+        if any(providers.get(k) != number(v) for k, v in row["linker_symbols"].items()):
+            raise ValueError("SDK C linker symbol differs from its provider")
     for intervals in row_intervals.values():
         nonoverlapping(intervals)
     for module_id, intervals in covered.items():
@@ -194,7 +244,6 @@ def validate_manifest(manifest):
                 <= number(callers[0]["object_text_offset"]) + callers[0]["size"]
                 or evidence["callback_api"] not in modules[row["module_id"]]["external_bindings"]):
             raise ValueError("Private SDK callback lacks a complete retained registration context")
-    overlay_export_addresses(manifest)
     return manifest
 
 
@@ -202,11 +251,19 @@ def overlay_export_addresses(manifest):
     modules = {module["id"]: module for module in manifest["modules"]}
     exports = {}
     for row in manifest["functions"]:
-        if row.get("span_kind", "export") == "export":
+        if row.get("span_kind", "export") in ("export", "export_with_successor_callback"):
             key = (row["module_id"], row["symbol"])
             if key in exports:
                 raise ValueError("Overlay SDK export is not unique")
             exports[key] = row
+    for row in manifest.get("source_functions", []):
+        ident = row["module_id"]
+        key = ident, row["symbol"]
+        if (not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", ident) or ident in modules or key in exports
+                or any(other_id == ident and other["target_file"] != row["target_file"]
+                       for (other_id, _), other in exports.items())):
+            raise ValueError("Invalid or overlapping SDK source export")
+        exports[key] = row
     for module in manifest["modules"]:
         for name, binding in module.get("overlay_external_bindings", {}).items():
             if (set(binding) != {"module_id", "symbol"} or binding["symbol"] != name
@@ -215,9 +272,9 @@ def overlay_export_addresses(manifest):
             key = (binding["module_id"], binding["symbol"])
             target = exports.get(key)
             target_module = modules.get(binding["module_id"])
-            if target is None or target_module is None:
+            if target is None or (target_module is None and "source_path" not in target):
                 raise ValueError("Cross-overlay SDK binding lacks a registered export")
-            if (target_module["target_file"] != module["target_file"]
+            if ((target_module is not None and target_module["target_file"] != module["target_file"])
                     or target["target_file"] != module["target_file"]):
                 raise ValueError("SDK export binding crosses overlay files")
     return {key: number(row["address"]) for key, row in exports.items()}
@@ -238,14 +295,16 @@ def target_offset(module, offset, size=1):
     raise ValueError(f"Unretained SDK text offset: {offset:#x}")
 
 
-def section_address(module, obj, section_id, offset):
+def section_address(module, obj, section_id, offset, callback_entries=None):
     section = obj.sections[section_id]
     if section.name in module.get("unreferenced_sections", {}):
         raise ValueError("Retained SDK relocation references an unreferenced section")
     if section.name == ".text":
+        if callback_entries and offset in callback_entries:
+            return callback_entries[offset]
         return number(module["base_address"]) + target_offset(module, offset)
     binding = module["section_bindings"][section.name]
-    if binding["object_section"] != section_id or not 0 <= offset < binding["size"]:
+    if binding["object_section"] != section_id or not 0 <= offset < binding.get("verified_size", binding["size"]):
         raise ValueError("SDK relocation exceeds its bound section")
     return number(module["base_address"]) + number(binding["target_file_offset"]) + offset
 
@@ -281,7 +340,7 @@ def verify_expression_sections(expression, module, obj):
         raise ValueError("Retained SDK relocation references an unreferenced section")
 
 
-def resolve_expression(expression, module, obj, overlay_exports=None):
+def resolve_expression(expression, module, obj, overlay_exports=None, callback_entries=None):
     kind = expression[0]
     if kind == "const":
         return expression[1]
@@ -296,19 +355,19 @@ def resolve_expression(expression, module, obj, overlay_exports=None):
                 return overlay_exports[(binding["module_id"], binding["symbol"])]
             return number(module["external_bindings"][name])
         name, section, offset = obj.xdefs[symbol_id]
-        return section_address(module, obj, section, offset)
+        return section_address(module, obj, section, offset, callback_entries)
     if kind == "secbase":
-        return section_address(module, obj, expression[1], 0)
+        return section_address(module, obj, expression[1], 0, callback_entries)
     if kind == ("op", 0x2C):
         left, right = expression[1:]
         if left[0] == "const" and right[0] == "secbase":
-            return section_address(module, obj, right[1], left[1])
-        return (resolve_expression(left, module, obj, overlay_exports)
-                + resolve_expression(right, module, obj, overlay_exports))
+            return section_address(module, obj, right[1], left[1], callback_entries)
+        return (resolve_expression(left, module, obj, overlay_exports, callback_entries)
+                + resolve_expression(right, module, obj, overlay_exports, callback_entries))
     raise ValueError(f"Unsupported SDK relocation expression: {expression!r}")
 
 
-def verify_object(module, obj, image, overlay_exports=None):
+def verify_object(module, obj, image, overlay_exports=None, callback_entries=None):
     if any(name not in obj.xrefs.values() for name in module.get("overlay_external_bindings", {})):
         raise ValueError("Overlay SDK binding lacks an original object external symbol")
     text = next(section for section in obj.sections.values() if section.name == ".text")
@@ -334,7 +393,7 @@ def verify_object(module, obj, image, overlay_exports=None):
                 continue
             verify_expression_sections(expression, module, obj)
             actual = struct.unpack_from("<I", image, target_offset(module, offset, 4))[0]
-            value = resolve_expression(expression, module, obj, overlay_exports)
+            value = resolve_expression(expression, module, obj, overlay_exports, callback_entries)
             if kind == 0x4A:
                 if value % 4 or not 0x80010000 <= value < 0x80200000:
                     raise ValueError("SDK jump target is outside PS1 code")
@@ -366,10 +425,13 @@ def verify_object(module, obj, image, overlay_exports=None):
         size = len(section.data) + getattr(section, "bss", 0)
         if section.name != name or size != binding["size"]:
             raise ValueError("SDK bound section differs from original object")
-        if binding["verification"] == "exact":
+        if binding["verification"] in ("exact", "exact_prefix"):
+            extent = binding.get("verified_size", binding["size"])
+            if any(off < extent for off, _, _ in section.patches):
+                raise ValueError("Literal SDK section proof contains a relocation")
             offset = number(binding["target_file_offset"])
-            actual = image[offset:offset + binding["size"]]
-            if actual != bytes(section.data) or sha(actual) != binding["target_sha256"]:
+            actual = image[offset:offset + extent]
+            if actual != bytes(section.data[:extent]) or sha(actual) != binding["target_sha256"]:
                 raise ValueError("SDK read-only section differs")
     return bytes(linked_text)
 
@@ -390,6 +452,19 @@ def original_object(module, lib_dir):
     return matches[0]
 
 
+def all_function_rows(manifest):
+    return manifest["functions"] + manifest.get("source_functions", [])
+
+
+def source_manifest(manifest):
+    return {"functions": manifest.get("source_functions", [])}
+
+
+def rebuild_overlay_sources(manifest):
+    return rebuild_sources(source_manifest(manifest), ROOT / "local/build/overlay_sdk_source",
+                           "tools/match_overlay_sdk.py")
+
+
 def link_all(extracted_root):
     manifest = load_manifest()
     overlay_exports = overlay_export_addresses(manifest)
@@ -400,7 +475,12 @@ def link_all(extracted_root):
         if sha(image) != module["target_file_sha256"]:
             raise ValueError("Original retail overlay fingerprint differs")
         obj = original_object(module, lib_dir)
-        linked_text = verify_object(module, obj, image, overlay_exports)
+        callbacks = {}
+        for row in manifest["functions"]:
+            if row["module_id"] == module["id"] and row.get("span_kind") == "export_with_successor_callback":
+                start = verify_export_callback(row, obj, module, image, overlay_exports)
+                callbacks[start + row["size"]] = number(row["address"]) + row["size"]
+        linked_text = verify_object(module, obj, image, overlay_exports, callbacks)
         for row in manifest["functions"]:
             if row["module_id"] != module["id"]:
                 continue
@@ -409,6 +489,23 @@ def link_all(extracted_root):
             if sha(data) != row["target_sha256"]:
                 raise ValueError(f"SDK retail span differs: {row['name']}")
             result[row["name"]] = data
+    compiled = rebuild_overlay_sources(manifest)
+    for row in manifest.get("source_functions", []):
+        filename = row["target_file"]
+        module = next(m for m in manifest["modules"] if m["target_file"] == filename)
+        image = (Path(extracted_root) / filename).read_bytes()
+        if sha(image) != module["target_file_sha256"]:
+            raise ValueError("Retail SDK C overlay fingerprint differs")
+        offset = number(row["target_file_offset"])
+        if compiled[row["name"]] != image[offset:offset + row["size"]]:
+            raise ValueError("Compiled SDK C differs from its retail overlay")
+        for target in row.get("reference_only", {}).values():
+            pc = number(target["target_file_offset"])
+            size = target["size"]
+            if (sha(image[pc:pc + size]) != target["target_sha256"]
+                    or struct.unpack_from("<I", image, pc + size - 8)[0] != 0x03E00008):
+                raise ValueError("Reference-only SDK callee differs from retail")
+        result[row["name"]] = compiled[row["name"]]
     return result
 
 
@@ -637,8 +734,63 @@ def verify_referenced_private_function(row, obj, module, image, manifest):
     return start
 
 
+def verify_export_callback(row, obj, module, image, exports):
+    """Prove a named export ends at the following uncredited callback."""
+    sid, start, export_end = original_export(obj, row["symbol"])
+    size, base = row["size"], number(module["base_address"])
+    end, pc = start + size, number(row["target_file_offset"])
+    text = obj.sections[sid]
+    ev = row["callback_registration"]
+    hi, lo, call = (number(ev[k]) for k in ("hi", "lo", "call"))
+    if (start != number(row["object_text_offset"]) or not (lo == hi + 4 and start <= hi < lo < call < end - 4)
+            or end + 4 > export_end or pc + size + 4 > len(image)):
+        raise ValueError("Invalid SDK registration or export bounds")
+    relocs = {off: (kind, expr) for off, kind, expr in text.patches}
+    expr = (("op", 0x2C), ("const", end), ("secbase", sid))
+    if relocs.get(hi) != (0x52, expr) or relocs.get(lo) != (0x54, expr):
+        raise ValueError("SDK export does not materialize its successor callback")
+    kind, dest = relocs.get(call, (None, ()))
+    binding = module["overlay_external_bindings"].get(ev["api"])
+    if (kind != 0x4A or dest[:1] != ("sym",) or obj.xrefs.get(dest[1]) != ev["api"]
+            or binding is None or (binding["module_id"], ev["api"]) not in exports):
+        raise ValueError("SDK export does not call its registered callback API")
+
+    def word(data, off):
+        return struct.unpack_from("<I", data, off)[0]
+
+    target = base + pc + size
+    for data, at, slide in ((text.data, start, 0), (image, pc, pc - start)):
+        if (word(data, hi + slide) >> 16 != 0x3C04 or word(data, lo + slide) >> 16 != 0x2484
+                or word(data, call + slide) >> 26 != 3
+                or word(data, at + size - 8) != 0x03E00008
+                or word(data, at + size) >> 16 != 0x27BD or not word(data, at + size) & 0x8000):
+            raise ValueError("Invalid SDK registration or following callback entry")
+        # Only stores or immediate writes to other registers may intervene
+        # between materializing a0 and passing it to the registration API.
+        for off in range(lo + 4, call + 8, 4):
+            if off == call:
+                continue
+            ins = word(data, off + slide)
+            op, rt = ins >> 26, (ins >> 16) & 31
+            if op not in (40, 41, 43) and not (op == 9 and rt != 4):
+                raise ValueError("SDK registration does not preserve the callback argument")
+    if ((word(image, hi + pc - start) & 0xFFFF) != (target + 0x8000) >> 16
+            or (word(image, lo + pc - start) & 0xFFFF) != target & 0xFFFF
+            or (word(image, call + pc - start) & 0x03FFFFFF) << 2
+            != exports[(binding["module_id"], ev["api"])] & 0x0FFFFFFF):
+        raise ValueError("Retail SDK registration binds a different callback or API")
+    verify_private_cfg(text.data, start, end, lambda off, w: source_direct_target(obj, text, off, w),
+                       signed_branches=True)
+    verify_private_cfg(image, pc, pc + size,
+                       lambda off, w: (((base + off + 4) & 0xF0000000) | ((w & 0x03FFFFFF) << 2)) - base,
+                       signed_branches=True)
+    return start
+
+
 def verify_source_span(row, obj, module=None, image=None, manifest=None):
     offset = number(row["object_text_offset"])
+    if row.get("span_kind") == "export_with_successor_callback":
+        return verify_export_callback(row, obj, module, image, overlay_export_addresses(manifest))
     if row.get("span_kind") == "referenced_private_function":
         if module is None or image is None or manifest is None:
             raise ValueError("Private SDK proof requires original-object and native context")
@@ -670,14 +822,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--verify", action="store_true")
+    group.add_argument("--source-worker", action="store_true", help=argparse.SUPPRESS)
     group.add_argument("--analysis-root", type=Path, default=ROOT / "../../analysis")
     args = parser.parse_args()
     manifest = load_manifest()
+    if args.source_worker:
+        compile_sources(source_manifest(manifest), ROOT / "local/build/overlay_sdk_source")
+        return
     if args.verify:
-        print(f"Validated {len(manifest['functions'])} overlay SDK spans without local inputs.")
+        rebuild_overlay_sources(manifest)
+        print(f"Validated {len(manifest['functions'])} original-object spans and rebuilt "
+              f"{len(manifest.get('source_functions', []))} overlay SDK C routines.")
     else:
         linked = link_all(args.analysis_root / "retail/extracted")
-        print(f"Verified {len(linked)} original-object SDK spans, {sum(map(len, linked.values()))} bytes.")
+        print(f"Verified {len(linked)} overlay SDK routines, {sum(map(len, linked.values()))} bytes.")
 
 
 if __name__ == "__main__":

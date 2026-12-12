@@ -19,8 +19,50 @@ class OverlaySdkManifestTests(unittest.TestCase):
         self.manifest = sdk.load_manifest()
 
     def test_published_spans_cover_all_retained_bytes(self):
-        self.assertEqual(sum(row["size"] for row in self.manifest["functions"]), 4428)
+        self.assertEqual(sum(row["size"] for row in self.manifest["functions"]), 4684)
+        self.assertEqual(sum(row["size"] for row in sdk.all_function_rows(self.manifest)), 4900)
         self.assertEqual(self.manifest["modules"][0]["expected_relocations"], 90)
+
+    def test_rebuilt_sdk_exports_bind_by_name_and_file(self):
+        for change in ("missing", "address", "private", "module", "overlap", "pad"):
+            manifest = copy.deepcopy(self.manifest)
+            start = next(row for row in manifest["source_functions"] if row["symbol"] == "StartCARD")
+            if change == "missing":
+                manifest["source_functions"].remove(start)
+            elif change == "address":
+                start["linker_symbols"]["StartCARD2"] = "0x8014AEB4"
+            elif change == "private":
+                init = next(row for row in manifest["source_functions"] if row["symbol"] == "InitCARD")
+                init["reference_only"]["_patch_card_info"]["target_file_offset"] = "0x4344"
+            elif change == "module":
+                start["module_id"] = manifest["modules"][0]["id"]
+            elif change == "overlap":
+                start.update(address="0x80148210", target_file_offset="0x18C0")
+            else:
+                start["unowned_alignment_pad"]["bytes"] = 16
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                sdk.validate_manifest(manifest)
+
+    def test_verified_literal_prefix_bounds_relocation_targets(self):
+        module = next(m for m in self.manifest["modules"] if m["module"] == "LIBMCRD")
+        binding = module["section_bindings"][".rdata"]
+        sid = binding["object_section"]
+        obj = SimpleNamespace(sections={sid: SimpleNamespace(name=".rdata")})
+        self.assertEqual(sdk.section_address(module, obj, sid, 39), 0x80146950 + 0x80 + 39)
+        with self.assertRaises(ValueError):
+            sdk.section_address(module, obj, sid, 40)
+        for size in (0, 39, binding["size"]):
+            binding["verified_size"] = size
+            with self.subTest(size=size), self.assertRaises(ValueError):
+                sdk.validate_manifest(self.manifest)
+
+    def test_successor_callback_registration_requires_retained_named_api(self):
+        for key, value in (("hi", "0x0"), ("lo", "0x24"), ("call", "0x234"), ("api", "printf")):
+            manifest = copy.deepcopy(self.manifest)
+            row = next(r for r in manifest["functions"] if r["symbol"] == "MemCardExist")
+            row["callback_registration"][key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                sdk.validate_manifest(manifest)
 
     def test_rejects_malformed_placements(self):
         for key, value in (("object_start", "0x2"), ("object_end", "0x0"),
@@ -118,16 +160,16 @@ class OverlaySdkManifestTests(unittest.TestCase):
         for change in ("address", "id", "duplicate", "name", "size"):
             manifest = copy.deepcopy(self.manifest)
             module = next(m for m in manifest["modules"] if m["id"] == "MOVIE_LIBMCRD_EVENTS")
-            view = module["unreferenced_sections"][".rdata"]
+            view = module["unreferenced_sections"][".data"]
             if change == "address":
                 view["target_file_offset"] = "0x80"
             elif change == "id":
                 view["object_section"] = 61446
             elif change == "duplicate":
-                module["section_bindings"][".rdata"] = dict(
+                module["section_bindings"][".data"] = dict(
                     view, target_file_offset="0x80", verification="exact", target_sha256="0" * 64)
             elif change == "name":
-                module["unreferenced_sections"][".text"] = module["unreferenced_sections"].pop(".rdata")
+                module["unreferenced_sections"][".text"] = module["unreferenced_sections"].pop(".data")
             else:
                 view["size"] = -1
             with self.subTest(change=change), self.assertRaises(ValueError):
@@ -579,7 +621,11 @@ class OverlaySdkTrackingTests(unittest.TestCase):
 
         units = progress.expected_overlay_units()
         sdk_units = [row for row in units if row.get("sdk")]
-        names = {row["name"] for row in sdk.load_manifest()["functions"]}
+        manifest = sdk.load_manifest()
+        names = {row["name"] for row in sdk.all_function_rows(manifest)}
+        sources = {row["name"]: row["source_path"] for row in manifest["source_functions"]}
+        self.assertEqual({row["function"]: row["source_path"] for row in sdk_units
+                          if row["function"] in sources}, sources)
         self.assertEqual({row["function"] for row in sdk_units}, names)
         self.assertTrue(all("sdk_library" in progress.overlay_categories(row) for row in sdk_units))
         self.assertFalse(any(row.get("function") == "movieGetPointedWordGuess" for row in units))

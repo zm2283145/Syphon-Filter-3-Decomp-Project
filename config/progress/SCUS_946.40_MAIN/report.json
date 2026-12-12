@@ -1,16 +1,16 @@
 {
   "measures": {
-    "fuzzy_match_percent": 80.626686,
+    "fuzzy_match_percent": 80.667725,
     "total_code": "1150180",
-    "matched_code": "927352",
-    "matched_code_percent": 80.626686,
+    "matched_code": "927824",
+    "matched_code_percent": 80.667725,
     "total_data": "263042",
     "matched_data": "262740",
     "matched_data_percent": 99.88519,
-    "total_functions": 3220,
-    "matched_functions": 3107,
-    "matched_functions_percent": 96.490685,
-    "total_units": 4680
+    "total_functions": 3225,
+    "matched_functions": 3112,
+    "matched_functions_percent": 96.496124,
+    "total_units": 4685
   },
   "units": [
     {
@@ -151467,11 +151467,16 @@
       }
     },
     {
-      "name": "overlay/MOVIE/unrecovered_018C0_018F0",
+      "name": "overlay/MOVIE/sdk_MOVIE_LIBMCRD_INIT_MemCardInit",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "48",
+        "matched_code": "48",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -151479,24 +151484,27 @@
         {
           "name": ".text",
           "size": "48",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "Unknown_MOVIE_018C0",
+          "name": "MOVIE_LIBMCRD_INIT_MemCardInit",
           "size": "48",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/unrecovered/README.md",
+        "source_path": "config/overlay_sdk_functions.json",
         "progress_categories": [
           "overlay_code",
           "overlays",
-          "overlay_movie"
+          "overlay_movie",
+          "sdk_library"
         ]
       }
     },
@@ -151585,9 +151593,51 @@
       }
     },
     {
-      "name": "overlay/MOVIE/unrecovered_019A0_02B28",
+      "name": "overlay/MOVIE/sdk_MOVIE_LIBMCRD_EVENTS_MemCardExist",
       "measures": {
-        "total_code": "4488",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "104",
+        "matched_code": "104",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "104",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "MOVIE_LIBMCRD_EVENTS_MemCardExist",
+          "size": "104",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "config/overlay_sdk_functions.json",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "overlay_movie",
+          "sdk_library"
+        ]
+      }
+    },
+    {
+      "name": "overlay/MOVIE/unrecovered_01A08_01D24",
+      "measures": {
+        "total_code": "796",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -151596,14 +151646,90 @@
       "sections": [
         {
           "name": ".text",
-          "size": "4488",
+          "size": "796",
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "Unknown_MOVIE_019A0",
-          "size": "4488",
+          "name": "Unknown_MOVIE_01A08",
+          "size": "796",
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/unrecovered/README.md",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "overlay_movie"
+        ]
+      }
+    },
+    {
+      "name": "overlay/MOVIE/sdk_MOVIE_LIBMCRD_EVENTS_MemCardAccept",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "104",
+        "matched_code": "104",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "104",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "MOVIE_LIBMCRD_EVENTS_MemCardAccept",
+          "size": "104",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "config/overlay_sdk_functions.json",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "overlay_movie",
+          "sdk_library"
+        ]
+      }
+    },
+    {
+      "name": "overlay/MOVIE/unrecovered_01D8C_02B28",
+      "measures": {
+        "total_code": "3484",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "3484",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "Unknown_MOVIE_01D8C",
+          "size": "3484",
           "metadata": {},
           "address": "0"
         }
@@ -151779,9 +151905,9 @@
       }
     },
     {
-      "name": "overlay/MOVIE/unrecovered_02F7C_030B0",
+      "name": "overlay/MOVIE/unrecovered_02F7C_02FD8",
       "measures": {
-        "total_code": "308",
+        "total_code": "92",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -151790,14 +151916,14 @@
       "sections": [
         {
           "name": ".text",
-          "size": "308",
+          "size": "92",
           "metadata": {}
         }
       ],
       "functions": [
         {
           "name": "Unknown_MOVIE_02F7C",
-          "size": "308",
+          "size": "92",
           "metadata": {},
           "address": "0"
         }
@@ -151809,6 +151935,90 @@
           "overlay_code",
           "overlays",
           "overlay_movie"
+        ]
+      }
+    },
+    {
+      "name": "overlay/MOVIE/sdk_InitCARD",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "144",
+        "matched_code": "144",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "144",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "InitCARD",
+          "size": "144",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/sdk/movie_init_card.c",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "overlay_movie",
+          "sdk_library"
+        ]
+      }
+    },
+    {
+      "name": "overlay/MOVIE/sdk_StartCARD",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "72",
+        "matched_code": "72",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "72",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "StartCARD",
+          "size": "72",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/sdk/movie_start_card.c",
+        "progress_categories": [
+          "overlay_code",
+          "overlays",
+          "overlay_movie",
+          "sdk_library"
         ]
       }
     },
@@ -169540,33 +169750,33 @@
       "id": "overlays",
       "name": "Supported overlays",
       "measures": {
-        "fuzzy_match_percent": 89.83283,
+        "fuzzy_match_percent": 89.98827,
         "total_code": "303644",
-        "matched_code": "272772",
-        "matched_code_percent": 89.83283,
+        "matched_code": "273244",
+        "matched_code_percent": 89.98827,
         "total_data": "23350",
         "matched_data": "23350",
         "matched_data_percent": 100.0,
-        "total_functions": 837,
-        "matched_functions": 819,
-        "matched_functions_percent": 97.849464,
-        "total_units": 876
+        "total_functions": 842,
+        "matched_functions": 824,
+        "matched_functions_percent": 97.86223,
+        "total_units": 881
       }
     },
     {
       "id": "overlay_code",
       "name": "Overlay code",
       "measures": {
-        "fuzzy_match_percent": 89.83283,
+        "fuzzy_match_percent": 89.98827,
         "total_code": "303644",
-        "matched_code": "272772",
-        "matched_code_percent": 89.83283,
+        "matched_code": "273244",
+        "matched_code_percent": 89.98827,
         "matched_data_percent": 100.0,
-        "total_functions": 837,
-        "matched_functions": 819,
-        "matched_functions_percent": 97.849464,
+        "total_functions": 842,
+        "matched_functions": 824,
+        "matched_functions_percent": 97.86223,
         "complete_data_percent": 100.0,
-        "total_units": 837
+        "total_units": 842
       }
     },
     {
@@ -169684,17 +169894,17 @@
       "id": "overlay_movie",
       "name": "MOVIE.OVL",
       "measures": {
-        "fuzzy_match_percent": 51.273586,
+        "fuzzy_match_percent": 54.056602,
         "total_code": "16960",
-        "matched_code": "8696",
-        "matched_code_percent": 51.273582,
+        "matched_code": "9168",
+        "matched_code_percent": 54.056602,
         "total_data": "4988",
         "matched_data": "4988",
         "matched_data_percent": 100.0,
-        "total_functions": 67,
-        "matched_functions": 59,
-        "matched_functions_percent": 88.0597,
-        "total_units": 70
+        "total_functions": 72,
+        "matched_functions": 64,
+        "matched_functions_percent": 88.88889,
+        "total_units": 75
       }
     },
     {
@@ -170303,16 +170513,16 @@
       "id": "sdk_library",
       "name": "Sony SDK library code (PsyQ, 989snd)",
       "measures": {
-        "fuzzy_match_percent": 97.7671,
-        "total_code": "105692",
-        "matched_code": "103332",
-        "matched_code_percent": 97.7671,
+        "fuzzy_match_percent": 97.77702,
+        "total_code": "106164",
+        "matched_code": "103804",
+        "matched_code_percent": 97.77702,
         "matched_data_percent": 100.0,
-        "total_functions": 458,
-        "matched_functions": 441,
-        "matched_functions_percent": 96.28821,
+        "total_functions": 463,
+        "matched_functions": 446,
+        "matched_functions_percent": 96.32829,
         "complete_data_percent": 100.0,
-        "total_units": 456
+        "total_units": 461
       }
     },
     {

@@ -1,5 +1,30 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## MOVIE memory card routines
+
+US code reaches **927,824 / 1,150,180 bytes (80.67%)** across 3,112
+placements. All 472 new bytes belong to the US MOVIE SDK. SF2 `b449fb44`
+provided the two C routines and identified the two card checks. The SF3
+build resolves their references to the retail US addresses.
+
+| Routine | MOVIE offset | Bytes | Verification |
+|---|---|---:|---|
+| `MemCardInit` | +0x18C0 | 48 | PsyQ INIT object with three calls |
+| `MemCardExist` | +0x19A0 | 104 | LIBMCRD object through the return delay slot |
+| `MemCardAccept` | +0x1D24 | 104 | LIBMCRD object through the return delay slot |
+| `InitCARD` | +0x2FD8 | 144 | C with ten resolved calls |
+| `StartCARD` | +0x3068 | 72 | C with four resolved calls |
+
+The two card checks register callbacks at +0x1A08 and +0x1D8C. The
+callbacks and the +0x4340 patch helper receive no credit. `StartCARD`
+ends where `UserFuncInit` begins. Eight compiler alignment bytes are
+excluded. The MOVIE SDK total is 4,900 bytes.
+
+SF1 `b670e210` added three MAIN functions and a MENU handler. SF3 has
+already recovered `InterfaceUpdate` at 0x8005DC60. The other two MAIN
+functions had no whole match. The four remaining bytes in MENU cannot
+hold the 448-byte handler.
+
 ## TITLE2 settings, tally and SDK disc type
 
 US code reaches **927,352 / 1,150,180 bytes (80.63%)** across 3,107
