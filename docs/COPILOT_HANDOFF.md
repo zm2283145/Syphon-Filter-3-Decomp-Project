@@ -1,5 +1,16 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## DamageGOBJ
+
+The SF2 port of `DamageGOBJ` adds **1,432 US MAIN code bytes** at
+`0x8008DC04`, bringing the report to **871,844 / 1,150,196 (75.80%)**.
+All 25 direct calls in MAIN enter at the start of the routine. The native
+calls to the particle launchers pass both a source ID and a position pointer.
+The final call binds to `DamageGobjCAS` at `0x8008CCC0`, independently
+identified by its prototype counterpart and the owned `DamageGOBJDestroy`
+caller. Eight bytes of compiler fill after the return belong to the following
+retail routine and are excluded.
+
 ## ARENA1 player cues and two SF2 MAIN ports
 
 The US retail report reaches **870,412 / 1,150,196 code bytes (75.68%)**.

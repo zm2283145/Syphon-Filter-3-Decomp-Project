@@ -52,6 +52,39 @@
   },
   "functions": [
     {
+      "name": "DamageGOBJ",
+      "source_path": "src/recovered/damage_gobj.c",
+      "address": "0x8008DC04",
+      "size": 1432,
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "gameObjectsInfo": "0x80121BFC",
+        "gPlayerInfo": "0x8012D79C",
+        "sf_gPlayer2Info": "0x8012DD30",
+        "D_8012D79C": "0x8012D79C",
+        "gGameOptionFlags": "0x8012D6B4",
+        "gMultiPlayerFlag": "0x80122374",
+        "gSuperAmmo": "0x801223E4",
+        "mLosOverride": "0x80138450",
+        "ParticleGrenadeLauncher": "0x80073798",
+        "ParticleTearGasLauncher": "0x8007374C",
+        "CASRequestAction": "0x80043DC4",
+        "DamageGobjCAS": "0x8008CCC0",
+        "NPCKillParachuter": "0x80089E7C",
+        "SysPostMessage": "0x8002B608",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "4267ae6d58631af0646b39598b048e69891e421e5add41cdc4b244aedc901f27",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "source_project": "sf2",
+      "source_commit": "1361f005fce54fe868cbe3eb085af67365460f77",
+      "name_source": "SF2 January SYPHON.MAP DamageGOBJ at 0x80089D04, corroborated by the six direct calls in order in the mapped prototype, SF2 retail and SF3 retail.",
+      "source_provenance": "MIT SF2 sf2_sweep_round31.c (blob d47e7f7bcf39d697a455a244d91763c2192e01c2), adapted to SF3 weapon IDs, player weapon offset 228 and native bindings. All 25 direct MAIN game-text calls enter at 0x8008DC04, with no external transfer into the interior. The call at +0x57C supplies the target ID and action 15 to DamageGobjCAS; the same final call selects the named prototype provider, and the owned DamageGOBJDestroy independently calls its SF3 entry. Native [0x8008CCC0,0x8008D5F8) starts after a return/delay slot, indexes gGobjArray by the signed ID, and returns before DamageDeathCAS; no provider bytes are credited here. Five other callees already have ownership. The two particle calls supply both a source ID and a position pointer. Three PS1-only register bindings reproduce native weapon extraction with no instruction-emitting assembly or empty barriers. Sole 1,440-byte .text contains the 1,432-byte function plus eight unowned zero alignment bytes at the start of DamageDestroyImmediately."
+    },
+    {
       "name": "iProcessActionReqList",
       "source_path": "src/recovered/cas_process_action_requests.c",
       "address": "0x800447B4",

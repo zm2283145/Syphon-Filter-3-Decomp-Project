@@ -66,7 +66,7 @@ void NPCPutFireOnNPCMove(int32_t id)
     extern int32_t sfPf_ParticleNPCFireMove(int16_t id, SfPfPos *pos, int32_t size) __asm__("ParticleNPCFireMove");
     extern void sfPf_ParticleNPCFireFade(int16_t id) __asm__("ParticleNPCFireFade");
     extern void sfPf_ParticleFireSetTime(int16_t id, int32_t a, int32_t b, int32_t c) __asm__("ParticleFireSetTime");
-    extern void sfPf_DamageGOBJ(int32_t a, int32_t b, int16_t id, int32_t amount, int32_t type) __asm__("DamageGOBJ");
+    extern void sfPf_DamageGOBJ(int16_t a, int16_t b, int16_t id, int16_t amount, int16_t type) __asm__("DamageGOBJ");
     SfPfGobj *gobj = sfPf_gGobjArray[id];
     SfPfFrame *frame;
     SfPfPos pos;
