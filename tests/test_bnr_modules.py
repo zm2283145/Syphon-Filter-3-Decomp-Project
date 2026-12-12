@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import overlay_progress as progress  # noqa: E402
 from match_bnr_modules import (  # noqa: E402
     local_call_targets, module_byte_offsets, module_data_offsets, verify_body, verify_bss_direct_access,
-    verify_dispatch_route, verify_init_guard, verify_init_reference, verify_main_reference, verify_module_byte_loads, verify_module_word_references,
+    verify_dispatch_route, verify_init_guard, verify_init_reference, verify_main_reference, verify_module_byte_accesses, verify_module_word_references,
     verify_parts_callback, verify_timer_entry,
 )
 
@@ -58,7 +58,7 @@ class BnrModuleScopeTests(unittest.TestCase):
                           ("BNR/OBJ_SNKF.BNR", 0, 452), ("BNR/OBJ_SNKF.BNR", 0x1C4, 44),
                           ("BNR/OBJ_SNKF.BNR", 0x1F0, 192), ("BNR/OBJ_SNKF.BNR", 0x2B0, 316),
                           ("BNR/OBJ_SNKF.BNR", 0x3EC, 160),
-                          ("BNR/OBJ_SNOW.BNR", 0x308, 696), ("BNR/OBJ_SNOW.BNR", 0x5C0, 180), ("BNR/OBJ_SNOW.BNR", 0x674, 216),
+                          ("BNR/OBJ_SNOW.BNR", 0, 776), ("BNR/OBJ_SNOW.BNR", 0x308, 696), ("BNR/OBJ_SNOW.BNR", 0x5C0, 180), ("BNR/OBJ_SNOW.BNR", 0x674, 216),
                           ("BNR/OBJ_SNOW.BNR", 0x74C, 64), ("BNR/OBJ_SNOW.BNR", 0x78C, 1616)] +
                          [("BNR/OBJ_SWIT.BNR", 0, 2504)] +
                          [("BNR/OBJ_TGT.BNR", 0, 1508), ("BNR/OBJ_TGT.BNR", 0x5E4, 108),
@@ -132,6 +132,17 @@ class BnrModuleScopeTests(unittest.TestCase):
                           (0x74C, 0x78C), (0x78C, 0xDDC)])
         self.assertTrue(all(unit["kind"] == "code" for unit in units))
 
+    def test_module_store_requires_sb_and_the_declared_offset(self):
+        row = dict(linker_symbols={}, module_byte_stores={"wind": {"offset": 36, "sites": [4]}})
+        self.assertEqual(module_byte_offsets(row, 32, 40), {"wind": 36})
+        verify_module_byte_accesses(row, struct.pack("<2I", 0, 0xA2E20024))
+        for upper, access in ((0, 0x92E20024), (0, 0xA2E20025), (1, 0xA2E20024), (0, 0xA2C20024)):
+            with self.subTest(upper=upper, access=access), self.assertRaises(ValueError):
+                verify_module_byte_accesses(row, struct.pack("<2I", upper, access))
+        row["module_byte_loads"] = {"wind": {"offset": 37, "sites": [12]}}
+        with self.assertRaises(ValueError):
+            module_byte_offsets(row, 32, 40)
+
     def test_module_byte_offsets_require_local_data(self):
         row = dict(linker_symbols={}, module_byte_loads={"wind": {"offset": 36, "sites": [4]}})
         self.assertEqual(module_byte_offsets(row, 32, 40), {"wind": 36})
@@ -149,14 +160,14 @@ class BnrModuleScopeTests(unittest.TestCase):
         row = dict(module_byte_loads={"wind": {"offset": 36, "sites": [4]}})
         load = (0x24 << 26) | (23 << 21) | (2 << 16) | 36
         body = struct.pack("<II", 0, load)
-        verify_module_byte_loads(row, body)
+        verify_module_byte_accesses(row, body)
         for words in ((1, load), (0, load + 1), (0, load ^ (1 << 21)),
                       (0, load ^ (1 << 26)), (0, load, 0, load)):
             with self.assertRaises(ValueError):
-                verify_module_byte_loads(row, struct.pack("<" + "I" * len(words), *words))
+                verify_module_byte_accesses(row, struct.pack("<" + "I" * len(words), *words))
         row["module_byte_loads"]["wind"]["sites"] = [4, 4]
         with self.assertRaises(ValueError):
-            verify_module_byte_loads(row, body)
+            verify_module_byte_accesses(row, body)
 
     def test_module_word_views_require_native_shape_extent_and_all_sites(self):
         entries = {"vector": {"offset": 64, "size": 16, "sites": {"address": [0]}},

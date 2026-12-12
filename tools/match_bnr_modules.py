@@ -77,7 +77,8 @@ def verify_indexed_word_load(body, sites, address, sections):
 
 
 def verify_bss_direct_access(body, sites, address, bss, kind):
-    shapes = {"load_sbyte": (0x20, 1), "load_byte": (0x24, 1), "load_halfword": (0x21, 2), "load_word": (0x23, 4),
+    shapes = {"load_sbyte": (0x20, 1), "load_byte": (0x24, 1), "load_halfword": (0x21, 2),
+              "load_uhalfword": (0x25, 2), "load_word": (0x23, 4),
               "store_byte": (0x28, 1), "store_halfword": (0x29, 2), "store_word": (0x2B, 4)}
     if kind not in shapes:
         raise ValueError(f"Unknown BNR MAIN BSS access: {kind!r}")
@@ -177,14 +178,14 @@ def verify_init_guard(row, body):
 
 def module_byte_offsets(row, code_end, file_size):
     offsets = {}
-    if row.get("module_byte_loads") and ("_gp" in row["linker_symbols"]
-            or "_gp" in row.get("local_call_sites", {})):
-        raise ValueError("BNR module byte loads require the module base as _gp")
-    for symbol, entry in row.get("module_byte_loads", {}).items():
+    entries = [*row.get("module_byte_loads", {}).items(), *row.get("module_byte_stores", {}).items()]
+    if entries and ("_gp" in row["linker_symbols"] or "_gp" in row.get("local_call_sites", {})):
+        raise ValueError("BNR module bytes require the module base as _gp")
+    for symbol, entry in entries:
         offset = entry["offset"]
-        if (not code_end <= offset < min(file_size, 0x8000)
+        if (type(offset) is not int or not code_end <= offset < min(file_size, 0x8000)
                 or symbol == "_gp" or symbol in row["linker_symbols"]
-                or symbol in row.get("local_call_sites", {})):
+                or symbol in row.get("local_call_sites", {}) or offsets.get(symbol, offset) != offset):
             raise ValueError(f"Invalid BNR module byte: {symbol}")
         offsets[symbol] = offset
     return offsets
@@ -255,30 +256,29 @@ def verify_module_word_references(row, body):
     check(actual, expected, "BNR module word references")
 
 
-def verify_module_byte_loads(row, body):
-    loads = row.get("module_byte_loads", {})
-    if not loads:
-        return
+def verify_module_byte_accesses(row, body):
+    """Check S7-relative byte loads and stores, including the reserved upper slot."""
     expected = {}
-    for symbol, entry in loads.items():
-        if not entry["sites"]:
-            raise ValueError(f"Missing BNR module byte site: {symbol}")
-        for site in entry["sites"]:
-            if (type(site) is not int or site in expected or site < 4 or site & 3
-                    or word(body, site - 4) != 0):
-                raise ValueError(f"Invalid BNR module byte relocation: {symbol}")
-            expected[site] = entry["offset"]
-    # LBU with S7 as base. The destination is checked by the whole-body hash.
-    actual = {i: word(body, i) & 0xFFFF for i in range(0, len(body), 4)
-              if word(body, i) >> 21 == ((0x24 << 5) | 23)}
-    check(actual, expected, "BNR module byte loads")
+    for field, opcode in (("module_byte_loads", 0x24), ("module_byte_stores", 0x28)):
+        for symbol, entry in row.get(field, {}).items():
+            if not entry["sites"]:
+                raise ValueError(f"Missing BNR module byte site: {symbol}")
+            for site in entry["sites"]:
+                if (type(site) is not int or site in expected or site < 4 or site & 3
+                        or word(body, site - 4) != 0):
+                    raise ValueError(f"Invalid BNR module byte relocation: {symbol}")
+                expected[site] = (opcode, entry["offset"])
+    if expected:
+        actual = {i: (word(body, i) >> 26, word(body, i) & 0xFFFF) for i in range(0, len(body), 4)
+                  if word(body, i) >> 21 in ((0x24 << 5) | 23, (0x28 << 5) | 23)}
+        check(actual, expected, "BNR module byte accesses")
 
 
 def verify_body(row, body, local_targets=None):
     """Verify branches and explicitly bound code and data references."""
     check(len(body), row["size"], "BNR body length")
     check(sha256(body), row["target_sha256"], "BNR body SHA256")
-    verify_module_byte_loads(row, body)
+    verify_module_byte_accesses(row, body)
     verify_module_word_references(row, body)
     stores = row.get("main_bss_word_stores", {})
     indexed = row.get("main_indexed_word_loads", {})
@@ -660,6 +660,7 @@ def verify_originals(modules, image, executable):
     references = bnr.get("main_references", {})
     for symbol, proof in references.items():
         verify_main_reference(symbol, proof, shared, native)
+    init_owner = None
     if any("init_call" in row for module in modules for row in module.get("functions", [])):
         init_owner = verify_init_runtime(disc, inventory, native, shared, dispatcher,
                                          bnr.get("init_references", {}))
@@ -714,7 +715,7 @@ def verify_originals(modules, image, executable):
                     verify_timer_entry(row, by_name.get(row["timer_registrar"]), payload, code_end)
                 elif "parts_callback" in row:
                     verify_parts_callback(row, payload, code_end, parts_address)
-                elif "init_call" in row:
+                elif "init_call" in row or row["file_offset"] == 0:
                     verify_dispatch_entry(module, row, native, init_owner, payload)
                 else:
                     verify_relative_entry(row, payload, code_end)
@@ -770,6 +771,8 @@ def build_worker(modules):
                     flags = list(function.get("assembler_flags", []))
                     if row.get("module_byte_loads"):
                         flags.append("--module-byte-loads=" + ",".join(sorted(row["module_byte_loads"])))
+                    if row.get("module_byte_stores"):
+                        flags.append("--module-byte-stores=" + ",".join(sorted(row["module_byte_stores"])))
                     references = set(row.get("module_word_references", {})) | set(row.get("module_callback_addresses", {}))
                     if references:
                         flags.append("--module-word-references=" + ",".join(sorted(references)))

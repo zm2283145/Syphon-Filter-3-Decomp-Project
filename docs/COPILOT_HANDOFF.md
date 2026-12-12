@@ -1,5 +1,25 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## OBJ_SNOW complete at both load addresses
+
+US code is **916,344 / 1,150,180 bytes (79.67%)** across 3,092
+placements. The 776-byte dispatcher completes all six OBJ_SNOW routines.
+The linked bodies reproduce the first 3,548 bytes of the packed module
+at both addresses. The following eight fill bytes remain excluded.
+
+SF2's snow dispatcher supplied the control flow. SF3 drops two level-17
+checks and moves the module state. The verifier checks the entry stub,
+MAIN references and S7-relative byte loads and stores against retail.
+The BNR total is 56,028 / 73,008 code bytes. Only OBJ_FNPC, OBJ_GEN,
+OBJ_INTR and OBJ_SCEN still have gaps.
+
+Treat the SENATE2 OBJ_SCEN payload as a possible SF2 remnant. All
+5,160 file bytes match SF2 at `4b76b63c`, including 3,032 code bytes.
+The US executable has no `OBJ_SCEN` name for the normal class lookup.
+Eight distinct JAL targets and the callback at `0x8002D9A4` land inside
+owned SF3 routines. For example, `0x800265F4` is EGSListRemove +0x94.
+Keep the payload in scope and uncredited pending SF3 binding evidence.
+
 ## Display defaults in the MAIN text range
 
 US code is **915,568 / 1,150,180 bytes (79.60%)** across 3,091

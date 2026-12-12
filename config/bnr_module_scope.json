@@ -3817,6 +3817,7 @@
       "category_id": "overlay_obj_snow",
       "name": "OBJ_SNOW.BNR",
       "class_name_address": "0x8010B930",
+      "dispatch_kinds": [81],
       "file": "BNR/OBJ_SNOW.BNR",
       "input": "local/bnr/OBJ_SNOW.BNR",
       "file_size": 3632,
@@ -3827,6 +3828,61 @@
         "sha256": "c77b793f73ab4c28a1954c0a8abfae912af58ac384029ce2565ba8afbc6563b6"
       },
       "functions": [
+        {
+          "name": "SF3ObjSnowDispatch",
+          "file_offset": 0,
+          "size": 776,
+          "source_path": "src/recovered/obj_snow_dispatch.c",
+          "target_sha256": "e95e9b907c70a321aff8a01b854e94dffb563327a020e2161031e80603f9c9b7",
+          "assembler_flags": ["--pic-local-jumps"],
+          "linker_symbols": {
+            "gGobjArray": "0x80121C00",
+            "gameObjectsInfo": "0x80121BFC",
+            "SysPostMessage": "0x8002B608",
+            "sf3SnowParticleGroup": "0x80122554",
+            "sf3SnowEnabled": "0x8012258C",
+            "snowObjectID": "0x80122400",
+            "sf3SnowPrimary": "0x8012257C",
+            "sf3SnowActive": "0x80122578",
+            "externalWindFlag": "0x80122538",
+            "particleWindX": "0x80136920",
+            "particleWindY": "0x80136924",
+            "particleWindZ": "0x80136928",
+            "gExeTick": "0x80122354"
+          },
+          "call_sites": {"SysPostMessage": [364]},
+          "local_call_sites": {
+            "SF3ObjSnowUpdateGroup": [88],
+            "SF3ObjSnowUpdateParticles": [224],
+            "SF3ObjSnowReleaseGroup": [248],
+            "SF3ObjSnowSpawnGroup": [580]
+          },
+          "main_word_loads": {
+            "gameObjectsInfo": {
+              "sites": [32, 36],
+              "additional_sites": [[640, 644]],
+              "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+            },
+            "gGobjArray": {"sites": [116, 120], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"}
+          },
+          "main_bss_direct_accesses": {
+            "sf3SnowParticleGroup": [["load_word", 80, 84], ["load_word", 588, 592]],
+            "sf3SnowEnabled": [["load_halfword", 176, 180], ["store_halfword", 256, 260], ["store_halfword", 572, 576]],
+            "snowObjectID": [["store_halfword", 540, 544], ["load_uhalfword", 608, 612]],
+            "gExeTick": [["load_word", 196, 200]],
+            "externalWindFlag": [["store_byte", 500, 504]],
+            "particleWindX": [["store_word", 508, 512]],
+            "particleWindY": [["store_word", 516, 520]],
+            "particleWindZ": [["store_word", 524, 528]],
+            "sf3SnowPrimary": [["store_byte", 732, 736]],
+            "sf3SnowActive": [["store_byte", 740, 744]]
+          },
+          "module_byte_stores": {"snowWindEnabled": {"offset": 3624, "sites": [428]}},
+          "module_word_references": {"snowInitialWind": {"offset": 3584, "size": 16, "sites": {"address": [440]}}},
+          "incoming_sha256": "9b65fce4e4c4b472c8b8fbe00f1eebefd26ab13c16c532df5293889b90f7f0c8",
+          "unowned_alignment_pad": {"bytes": 8},
+          "source_provenance": "MIT SF2 OBJ_SNOW_0000 from bnr_obj_snow_dispatch.c (blob f38e0e224817d0561bbd0958339bffc13becdbfe). SF3 drops both level-17 checks. Native class kind 81 enters this module directly. Message 2 stores the wind selector at module +0xE28, read by the owned update at +0x78C. The default wind vector at +0xE00 is outside code. Four local calls and SysPostMessage are bound. The return delay slot precedes SF3ObjSnowUpdateParticles."
+        },
         {
           "name": "SF3ObjSnowUpdateParticles",
           "file_offset": 776,
