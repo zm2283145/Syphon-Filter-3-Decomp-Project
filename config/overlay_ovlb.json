@@ -10793,6 +10793,48 @@
          }
        ]
       }
+    },
+    {
+      "name": "iPreinitializeMap",
+      "scope": "menu_overlay",
+      "address": "0x8014C1CC",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 1632,
+      "target_sha256": "6207ffe0ec5b366b52934dcafacd417dbce8db31675ed0c3c225bb6aa9810142",
+      "target_file": "BIN/MENU.OVL",
+      "target_file_offset": "0x587C",
+      "target_file_sha256": "59c51285dd19a05aa4c69b41f9f7bceb6c90128726be2dac40437fdb2b4c8f97",
+      "source_path": "src/recovered/menu_preinitialize_map.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "gTextCamera": "0x80122720",
+        "mapTextHandles": "0x8014FC68",
+        "TextSetStringIntensity": "0x800AAC44",
+        "InterfaceSetMode": "0x80062D10",
+        "gSysInfo": "0x8012E2C4",
+        "menuLevelInfo_80146AF8": "0x80146AF8",
+        "mapFlags": "0x8014F6C4",
+        "menuPacketBase": "0x80117688",
+        "FlushAllStreamRequests": "0x800A6BA0",
+        "mapFilenameFormat": "0x80146D24",
+        "sprintf": "0x800F3170",
+        "mapSpriteCallback": "0x8014C0B4",
+        "StreamHogBlock": "0x800A6A70",
+        "mapStreamingFlags": "0x8014F6C8",
+        "mapLoadingDone": "0x8014C01C",
+        "gPlayerInfo": "0x8012D79C",
+        "mapMarkers": "0x8014F884",
+        "ratan2": "0x800F2FC0",
+        "mMapPlayerPointerOffsets": "0x8014F854",
+        "EGSDisplayBuildPoly4F": "0x80012AE0",
+        "EGSDisplayAddPoly": "0x80012960",
+        "EGSDisplayBuildLineF": "0x80012D8C",
+        "iGetShownObjectives": "0x80146E10",
+        "InterfacePlaceQuad": "0x80058FEC",
+        "iDrawInstructions": "0x801477EC"
+      },
+      "source_provenance": "Shared SF3 map initializer verified in packed US MENU at LBA 2313. The mode-table word at +0x9120 selects +0x587C. The preceding MenuSetupSpritePair ends at +0x587C and iSetupObjectives begins at +0x5EDC. MENU uses six text handles and a 0x17000-byte stream capacity. Direct calls and data relocations were rebound to the MENU image. Its 1632-byte linked allocation fits the native body exactly.",
+      "name_source": "SF2 prototype MAP and SF2 retail MENU counterpart."
     }
   ]
 }

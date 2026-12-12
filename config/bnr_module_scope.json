@@ -11,6 +11,17 @@
       "sha256": "42326ca0d1388309089d7b76c86d0ef1f85967befffe56cb1c9dc4f088213427"
     }
   },
+  "main_references": {
+    "ParticleGlassPaneWallShatter": {
+      "address": "0x80075228",
+      "size": 1620,
+      "target_sha256": "d4db2aa29b7808b95477cdfad207fc5f2da93980b0fa212a518fd2d00e0b0506",
+      "preceding": "particleMakeMask",
+      "following": "ParticleGlassPaneWall",
+      "caller": "ParticleGlassPaneWall",
+      "call_offset": 268
+    }
+  },
   "modules": [
     {
       "id": "OBJ_BEAM",
@@ -3516,6 +3527,37 @@
           "incoming_sha256": "d3d6d5f6f3e5c555a7f5aa3acb6d4132f5b32e33ed90aba8a62a5d10d7238ff0",
           "unowned_alignment_pad": {"bytes": 4},
           "source_provenance": "Independently reconstructed from verified US OBJ_TGT.BNR. Restores detail display and removes damage marks according to the object's detail flag."
+        },
+        {
+          "name": "SF3ObjTgtShatter",
+          "file_offset": 1616,
+          "size": 208,
+          "source_path": "src/recovered/obj_tgt_shatter.c",
+          "target_sha256": "dd6def3f50b9dcfa28ce8167e13883102cffe270dcb2d13ec720591560d76d13",
+          "assembler_flags": ["--pic-local-jumps"],
+          "linker_symbols": {
+            "ObjectGetTransformedBoundingBox": "0x80045230",
+            "ParticleGlassPaneWallShatter": "0x80075228",
+            "SysPlaySong": "0x8008FA58",
+            "CobjRemoveBulletCollisionBoxGobj": "0x80099E34",
+            "CobjRemoveCollisionBoxGobj": "0x80099E14",
+            "EGSDisplayRemoveDamage": "0x8001761C",
+            "EGSAnimShowDetailDef": "0x80018384",
+            "gExploDir": "0x80116D40"
+          },
+          "call_sites": {
+            "ObjectGetTransformedBoundingBox": [40],
+            "ParticleGlassPaneWallShatter": [72],
+            "SysPlaySong": [92],
+            "CobjRemoveBulletCollisionBoxGobj": [100],
+            "CobjRemoveCollisionBoxGobj": [108],
+            "EGSDisplayRemoveDamage": [164],
+            "EGSAnimShowDetailDef": [176]
+          },
+          "main_word_addresses": {"gExploDir": {"sites": [48, 52], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"}},
+          "relative_entry_chain": [[1248, 1616]],
+          "incoming_sha256": "76ae4bc798f70ef78a83c5a92ae47ab0e3ab257f2711d2e003437add9cae9ed6",
+          "source_provenance": "MIT SF2 OBJ_TGT_0654 (blob 258bca899d2c2d33e7716c7fdb29dfae823c4110) adapted to SF3 song 45, one eight-word box and shooter ID. Inferred name. The BAL at +0x4E0 reaches the exact body between the display and fall helpers. ParticleGlassPaneWallShatter is a reference only, bounded by two owned MAIN routines and called from the latter at 0x80075988."
         },
         {
           "name": "SF3ObjTgtCheckFall",

@@ -1,5 +1,20 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## MENU map and OBJ_TGT glass effect
+
+The US retail report reaches **878,756 / 1,150,196 code bytes (76.40%)**.
+
+The MENU initializer at `+0x587C` adds 1,632 bytes. It shares the MENU2
+source, with six text handles and a 0x17000-byte stream buffer. The packed
+MENU mode table at `+0x9120` selects the function.
+
+The SF2 target helper adapted for OBJ_TGT adds 208 bytes at `+0x650`.
+Both link bases reproduce the native body. The verifier checks the full
+1,620-byte MAIN glass-particle callee against its neighbours and a separate
+call from `ParticleGlassPaneWall`. Only the overlay helper receives credit.
+The five PAL reports retain their existing totals and refresh the digest of
+the BNR verifier.
+
 ## Animation, HUD markers and the MENU2 map
 
 The US retail build gains **3,604 bytes** and reaches **876,916 / 1,150,196

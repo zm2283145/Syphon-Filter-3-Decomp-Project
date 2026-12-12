@@ -435,6 +435,21 @@ def verify_dispatch_entry(module, row, native, init_owner):
         check(address, int(row["linker_symbols"][symbol], 16), "BNR INIT callee entry")
 
 
+def verify_main_reference(symbol, proof, shared, native):
+    """Authenticate an uncredited MAIN callee using an owned caller and both neighbours."""
+    address = int(proof["address"], 16)
+    size = proof["size"]
+    before = shared[proof["preceding"]]
+    after = shared[proof["following"]]
+    check(int(before["address"], 16) + before["size"], address, "BNR MAIN callee start")
+    check(address + size, int(after["address"], 16), "BNR MAIN callee end")
+    caller = shared[proof["caller"]]
+    check(caller["linker_symbols"][symbol], proof["address"], "BNR MAIN caller binding")
+    _, body = owned_body(native, caller)
+    check(word(body, proof["call_offset"]), direct_call(address), "BNR MAIN caller JAL")
+    check(sha256(native(address, size)), proof["target_sha256"], "BNR MAIN callee SHA256")
+
+
 def verify_originals(modules, image, executable):
     config = json.loads(CONFIG_PATH.read_text())
     verify_target(executable, config)
@@ -459,6 +474,9 @@ def verify_originals(modules, image, executable):
     shared = {row["name"]: row for row in match_shared.load_manifest()["functions"]}
     sdk = {(row["symbol"], int(row["address"], 16)): row
            for row in match_sdk.load_manifest()["functions"]}
+    references = bnr.get("main_references", {})
+    for symbol, proof in references.items():
+        verify_main_reference(symbol, proof, shared, native)
     if any("init_call" in row for module in modules for row in module.get("functions", [])):
         init_owner = verify_init_runtime(disc, inventory, native, shared, dispatcher)
     if any("parts_callback" in row for module in modules for row in module.get("functions", [])):
@@ -517,7 +535,7 @@ def verify_originals(modules, image, executable):
                     verify_relative_entry(row, payload, code_end)
                 for symbol in row["call_sites"]:
                     address = int(row["linker_symbols"][symbol], 16)
-                    reference = shared.get(symbol)
+                    reference = shared.get(symbol) or references.get(symbol)
                     if reference is None:
                         reference = sdk[(symbol, address)]
                     check(int(reference["address"], 16), address, "BNR MAIN reference entry")

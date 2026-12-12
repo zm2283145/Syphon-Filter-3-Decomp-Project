@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import overlay_progress as progress  # noqa: E402
 from match_bnr_modules import (  # noqa: E402
-    local_call_targets, verify_body, verify_bss_direct_access, verify_init_guard, verify_parts_callback, verify_timer_entry,
+    verify_main_reference, local_call_targets, verify_body, verify_bss_direct_access, verify_init_guard, verify_parts_callback, verify_timer_entry,
 )
 
 
@@ -57,7 +57,8 @@ class BnrModuleScopeTests(unittest.TestCase):
                           ("BNR/OBJ_SNOW.BNR", 0x308, 696), ("BNR/OBJ_SNOW.BNR", 0x5C0, 180), ("BNR/OBJ_SNOW.BNR", 0x674, 216),
                           ("BNR/OBJ_SNOW.BNR", 0x74C, 64)] +
                          [("BNR/OBJ_SWIT.BNR", 0, 2504)] +
-                         [("BNR/OBJ_TGT.BNR", 0x5E4, 108), ("BNR/OBJ_TGT.BNR", 0x720, 304),
+                         [("BNR/OBJ_TGT.BNR", 0x5E4, 108), ("BNR/OBJ_TGT.BNR", 0x650, 208),
+                          ("BNR/OBJ_TGT.BNR", 0x720, 304),
                           ("BNR/OBJ_TGT.BNR", 0x850, 964), ("BNR/OBJ_TGT.BNR", 0xC14, 220),
                           ("BNR/OBJ_TGT.BNR", 0xCF0, 112),
                           ("BNR/OBJ_TGT.BNR", 0xD60, 84)] +
@@ -124,6 +125,28 @@ class BnrModuleScopeTests(unittest.TestCase):
                          [(0, 0x308), (0x308, 0x5C0), (0x5C0, 0x674), (0x674, 0x74C),
                           (0x74C, 0x78C), (0x78C, 0xDDC)])
         self.assertTrue(all(unit["kind"] == "code" for unit in units))
+
+    def test_main_reference_requires_an_independent_call_and_both_bounds(self):
+        callee = bytes(16)
+        caller = struct.pack("<II", 0x0C004001, 0)
+        proof = dict(address="0x80010004", size=len(callee), preceding="before",
+                     following="after", caller="after", call_offset=0,
+                     target_sha256=hashlib.sha256(callee).hexdigest())
+        shared = {
+            "before": dict(address="0x80010000", size=4),
+            "after": dict(name="after", address="0x80010014", size=len(caller),
+                          linker_symbols={"helper": proof["address"]},
+                          target_sha256=hashlib.sha256(caller).hexdigest()),
+        }
+
+        def native(address, size):
+            return {0x80010004: callee, 0x80010014: caller}[address][:size]
+
+        verify_main_reference("helper", proof, shared, native)
+        for change in (dict(address="0x80010000"), dict(size=12), dict(call_offset=4),
+                       dict(target_sha256="0" * 64)):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                verify_main_reference("helper", dict(proof, **change), shared, native)
 
     def test_timer_null_data_with_ticks_in_branch_delay_slot(self):
         body = [0x14400006, 0x24050003, 0, 0, 0, 0, 0, 0x02E02021,
