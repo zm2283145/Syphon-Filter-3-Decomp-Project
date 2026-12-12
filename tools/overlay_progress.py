@@ -149,9 +149,13 @@ def level_functions():
         reads = row.get("minimum_read_bytes", {})
         data_addresses = row.get("data_address_views", {})
         bss_writes = row.get("main_bss_writes", [])
+        bss_addresses = row.get("main_bss_address_views", [])
         if (not isinstance(bss_writes, list) or not all(isinstance(name, str) for name in bss_writes)
                 or not set(bss_writes) <= writes.keys()):
             raise ValueError("MAIN BSS bindings must be declared native writes")
+        if (not isinstance(bss_addresses, list) or not all(isinstance(name, str) for name in bss_addresses)
+                or not set(bss_addresses) <= data_addresses.keys()):
+            raise ValueError("MAIN BSS address bindings must be declared native address views")
         if "init_entry_word_offset" in row:
             site = row["init_entry_word_offset"]
             if type(site) is not int or site < 0 or site & 3 or site + 4 > init_code_start:
@@ -202,7 +206,10 @@ def level_functions():
                 in_main_initialized = any(int(section["start"], 16) <= absolute
                                           and absolute + width <= int(section["end"], 16)
                                           for section in main_data["sections"])
-                if (absolute & 3 or not (in_module_tail or in_main_initialized)
+                valid_region = (int(bss["start"], 16) <= absolute
+                                and absolute + width <= int(bss["end"], 16)) if name in bss_addresses else (
+                                    in_module_tail or in_main_initialized)
+                if (absolute & 3 or not valid_region
                         or len(sites) != 2 or any(type(i) is not int or i < 0
                                                   or i & 3 or i + 4 > row["size"] for i in sites)
                         or sites[1] != sites[0] + 4):

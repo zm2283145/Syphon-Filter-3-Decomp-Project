@@ -604,6 +604,62 @@
       },
       "unowned_alignment_pad": {"bytes": 4},
       "source_provenance": "Authored label from ARENA1 +0xCA4..+0xD30. A direct native MAIN call at 0x8003BCB4 passes the object in A0 and consumes the low byte of the return. The first object sets the result-state byte, selects interface mode 12, registers the native +0x7D8 callback and records itself in the word cleared by SF3FOG_Arena1ResetState; later calls report whether the object is that owner. The entire routine matches under PSX. Fill, the MAIN caller and the registered callback receive no new credit."
+    },
+    {
+      "name": "SF3FOG_Arena1ClearInteraction",
+      "module": "ARENA1.OVL",
+      "source_path": "src/recovered/fog_arena1_clear_interaction.c",
+      "source_project": "sf3_reconstruction_from_actual_retail_level_overlay",
+      "file_offset": 1560,
+      "size": 448,
+      "sector_sha256": "806beea75ab8515bc37b2e216cf98462ec490ae092c71cac29a807bbc08bc505",
+      "target_sha256": "b1ac262d32c859c4d25c7b9d85d0c14347e7b8d8f5b092c7c75000138188c08e",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "arenaPlayer": "0x8012D79C",
+        "arenaPlayer2": "0x8012DD30",
+        "arenaMultiplayer": "0x80122374",
+        "arenaPlayerHotboxes": "0x8012DB74",
+        "arenaOtherHotboxes": "0x8012D5E0",
+        "arenaPlayerText": "0x8012DC24",
+        "arenaOtherText": "0x8012D690",
+        "HotboxIDMatchToObjectID": "0x800A7E68",
+        "SysPostMessage": "0x8002B608",
+        "TextIsStringShowing": "0x800A9E44",
+        "TextRemoveString": "0x800A9D58"
+      },
+      "symbol_sites": {
+        "arenaPlayer": [0, 4], "arenaPlayer2": [76, 80], "arenaMultiplayer": [56, 60],
+        "arenaPlayerHotboxes": [132, 136], "arenaOtherHotboxes": [92, 96],
+        "arenaPlayerText": [344, 348], "arenaOtherText": [304, 308],
+        "HotboxIDMatchToObjectID": [176], "SysPostMessage": [216],
+        "TextIsStringShowing": [364], "TextRemoveString": [384]
+      },
+      "minimum_read_bytes": {"arenaPlayer": 4, "arenaPlayer2": 4, "arenaMultiplayer": 1},
+      "data_address_views": {
+        "arenaPlayerHotboxes": 4, "arenaOtherHotboxes": 4, "arenaPlayerText": 4, "arenaOtherText": 4
+      },
+      "main_bss_address_views": ["arenaPlayerHotboxes", "arenaOtherHotboxes", "arenaPlayerText", "arenaOtherText"],
+      "function_references": {
+        "HotboxIDMatchToObjectID": {
+          "address": "0x800A7E68", "size": 592,
+          "sha256": "0239c2958c8ef76dddcf6d850a4efb25f090818982ee107a6d4bc1e7dab4e7f3"
+        },
+        "SysPostMessage": {
+          "address": "0x8002B608", "size": 796,
+          "sha256": "bdb0e9daca60041398fa33fdc761f4c2fe4c2e21c520205e120c82a499ca356e"
+        },
+        "TextIsStringShowing": {
+          "address": "0x800A9E44", "size": 120,
+          "sha256": "8fee360ff8db4f08100ffd742d0301f02c9f95b5353c9857afbd64a4f06e5b76"
+        },
+        "TextRemoveString": {
+          "address": "0x800A9D58", "size": 56,
+          "sha256": "c99940da9e6fefc0d54910f435afcd54ed5e59384ae27f59ef25ec59d534fa47"
+        }
+      },
+      "source_provenance": "Independently authored from packed ARENA1 +0x618..+0x7D8. Native JAL at +0xA94 selects the entry after the preceding return/delay at +0x610/+0x614. The entire routine matches under PSX. The four MAIN providers are independently owned, and the MAIN BSS address views carry no byte credit."
     }
   ]
 }

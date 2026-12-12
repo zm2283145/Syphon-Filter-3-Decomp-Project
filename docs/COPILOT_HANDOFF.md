@@ -1,5 +1,15 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## Matching round 148
+
+`SF3FOG_Arena1ClearInteraction` adds **448 unique US FOG code bytes**,
+reaching **865,252 / 1,150,196 (75.23%)**.
+The packed ARENA1 call at `+0xA94` selects the exact plain-C body at
+`+0x618`; all four direct MAIN callees retain their existing ownership.
+The code is counted once across the 20 identical ARENA1 placements.
+MAIN BSS address bindings verify existing runtime storage without adding
+data, SDK, or regional credit.
+
 ## December 11 matching round 129
 
 `InitCasRetailTables` adds **356 unique US INIT code bytes**, reaching
