@@ -40,7 +40,9 @@ def load_manifest():
     names, cursor = set(), 0
     for row in manifest["functions"]:
         address, size = int(row["address"], 16), row["size"]
-        if (row["name"] in names or address < cursor or size <= 0 or (address | size) & 3
+        pad = row.get("unowned_alignment_pad", {}).get("bytes", 0)
+        if (type(pad) is not int or pad not in (0, 4, 8, 12)
+                or row["name"] in names or address < cursor or size <= 0 or (address | size) & 3
                 or not any(low <= address and address + size <= high for low, high in ranges)
                 or len(row["target_sha256"]) != 64 or row["address"] in credited):
             raise ValueError(f"Invalid SDK routine entry: {row['name']}")
@@ -72,8 +74,16 @@ def link(row, routine, image, addresses):
     data, patches, xrefs, xdefs = routine
     address, size = int(row["address"], 16), row["size"]
     retail = image[0x800 + address - LOAD:0x800 + address - LOAD + size]
-    if len(data) != size:
+    pad = row.get("unowned_alignment_pad", {}).get("bytes", 0)
+    if len(data) != size + pad:
         raise ValueError("library routine size differs")
+    if pad:
+        end = 0x800 + address - LOAD + size
+        if (size < 8 or struct.unpack_from("<I", data, size - 8)[0] != 0x03E00008
+                or data[size:] != bytes(pad) or image[end:end + pad] != bytes(pad)
+                or any(offset < 0 or offset + 4 > size for offset, _, _ in patches)):
+            raise ValueError("SDK alignment must follow the return and contain only unrelocated zero fill")
+        data = data[:size]
     out, patched = bytearray(data), set()
     for offset, kind, expr in patches:
         keep = KEEP.get(kind)

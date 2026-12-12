@@ -16,9 +16,9 @@ typedef struct {
 struct VehicleSpawnObject;
 extern void SF3ObjVehSpawnLinkedFire(const struct VehicleSpawnObject *);
 
-void SF3ObjVehUpdateHealthTier(VehicleObject *vehicle)
+void SF3ObjVehUpdateHealthTier(uint8_t *vehicle, int32_t unusedKind)
 {
-    register VehicleObject *object __asm__("$7") = vehicle;
+    register VehicleObject *object __asm__("$7") = (VehicleObject *)vehicle;
     register const VehicleHealth *health __asm__("$5");
     register uint32_t maxBits __asm__("$3");
     register int32_t maximum __asm__("$2");

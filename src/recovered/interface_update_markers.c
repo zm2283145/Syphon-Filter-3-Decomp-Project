@@ -23,6 +23,7 @@
  * SOFTWARE.
  */
 #include "sf3/recovered.h"
+#include "sf3/interface_markers.h"
 
 #ifdef SF_PS1_MATCHING
 #define MARKER_REGISTER(reg) __asm__(reg)
@@ -73,7 +74,6 @@ void iInterfaceUpdateMarkers(uint8_t *hud)
     extern uint32_t TextIsStringShowing(uint32_t);
     extern void TextSetStringIntensity(uint32_t, uint8_t, uint8_t, uint8_t);
     extern void iInterfaceHUDColor(uint8_t *, uint32_t, uint32_t, uint32_t);
-    extern void iInterfaceMoveMarker(Interface *, Marker *);
     Interface *interface = (Interface *)hud;
     Link *link;
     Link *next;

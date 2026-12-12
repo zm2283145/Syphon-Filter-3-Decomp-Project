@@ -8,6 +8,8 @@ as PC-relative branches with link. The BNR matcher supplies their bindings.
 The opt-in --module-byte-loads=NAME[,NAME...] flag relocates direct unsigned
 byte loads into the BNR module. The native loader uses S7 for the base and
 leaves the original HI16 slot empty (also used by SF2's module-base mode).
+The opt-in --module-word-references=NAME[,NAME...] flag relocates direct
+word loads and stores, or addresses formed with la, to the same module base.
 The opt-in --absolute-externs=NAME[,NAME...] flag drops the .extern size of
 those symbols (989snd reaches other modules' small globals with lui).
 The opt-in --mfhi-load-hazard flag keeps ASPSX's nop between mflo/mfhi, a
@@ -25,27 +27,35 @@ MFHI_LOAD_HAZARD=False
 PIC_LOCAL_JUMPS=False
 PIC_LOCAL_CALLS=()
 MODULE_BYTE_LOADS=()
+MODULE_WORD_REFERENCES=()
 
 
-def relocate_module_byte(line, result):
-    """Retain the two-word absolute load footprint and any scheduled delays."""
+def relocate_module_reference(line, result):
+    """Keep the two instruction slots and any scheduled load delays."""
     text = maspsx.strip_comments(line).strip()
-    match = re.fullmatch(r'lbu\s+(\$[0-9]+),([A-Za-z_]\w*)', text)
-    if not match or match[2] not in MODULE_BYTE_LOADS:
+    match = re.fullmatch(r'(lbu|lw|sw|la)\s+(\$[0-9]+),([A-Za-z_]\w*)', text)
+    if not match:
+        return result
+    op, register, symbol = match.groups()
+    allowed = MODULE_BYTE_LOADS if op == 'lbu' else MODULE_WORD_REFERENCES
+    if symbol not in allowed:
         return result
     instructions = [maspsx.strip_comments(item).strip() for item in result]
-    if instructions.count(text) != 1 or match[1] == '$23':
-        raise ValueError('Unsupported BNR byte load: ' + text)
+    if instructions.count(text) != 1 or register == '$23':
+        raise ValueError('Unsupported BNR module reference: ' + text)
     index = instructions.index(text)
-    return [*result[:index], 'nop', f'lbu\t{match[1]},%gp_rel({match[2]})($23)',
-            *result[index+1:]]
+    if op == 'la':
+        replacement = [f'addu\t{register},$23,$0', f'addiu\t{register},{register},%gp_rel({symbol})']
+    else:
+        replacement = ['nop', f'{op}\t{register},%gp_rel({symbol})($23)']
+    return [*result[:index], *replacement, *result[index+1:]]
 
 
 class ExternAwareProcessor(maspsx.MaspsxProcessor):
     def process_line(self, line):
         res=super().process_line(line)
-        if MODULE_BYTE_LOADS:
-            res=relocate_module_byte(line,res)
+        if MODULE_BYTE_LOADS or MODULE_WORD_REFERENCES:
+            res=relocate_module_reference(line,res)
         if not MFHI_LOAD_HAZARD:
             return res
         text=maspsx.strip_comments(line).strip()
@@ -137,7 +147,7 @@ class ExternAwareProcessor(maspsx.MaspsxProcessor):
                     raise ValueError('Unsupported small-extern operand form: '+operand)
 
 def main():
-    global ABSOLUTE_EXTERNS,MFHI_LOAD_HAZARD,PIC_LOCAL_JUMPS,PIC_LOCAL_CALLS,MODULE_BYTE_LOADS
+    global ABSOLUTE_EXTERNS,MFHI_LOAD_HAZARD,PIC_LOCAL_JUMPS,PIC_LOCAL_CALLS,MODULE_BYTE_LOADS,MODULE_WORD_REFERENCES
     if '--pic-local-jumps' in sys.argv:
         sys.argv.remove('--pic-local-jumps')
         PIC_LOCAL_JUMPS=True
@@ -145,13 +155,18 @@ def main():
         sys.argv.remove('--mfhi-load-hazard')
         MFHI_LOAD_HAZARD=True
     for arg in list(sys.argv):
-        if arg.startswith('--module-byte-loads='):
+        if arg.startswith(('--module-byte-loads=', '--module-word-references=')):
             sys.argv.remove(arg)
             names=tuple(arg.split('=',1)[1].split(','))
-            if MODULE_BYTE_LOADS or len(set(names)) != len(names) or not all(
+            byte_loads = arg.startswith('--module-byte-loads=')
+            existing = MODULE_BYTE_LOADS if byte_loads else MODULE_WORD_REFERENCES
+            if existing or len(set(names)) != len(names) or not all(
                     re.fullmatch(r'[A-Za-z_][A-Za-z_0-9]*',name) for name in names):
-                raise ValueError('Invalid --module-byte-loads name list: '+arg)
-            MODULE_BYTE_LOADS=names
+                raise ValueError('Invalid BNR module symbol list: '+arg)
+            if byte_loads:
+                MODULE_BYTE_LOADS=names
+            else:
+                MODULE_WORD_REFERENCES=names
         if arg.startswith('--pic-local-calls='):
             sys.argv.remove(arg)
             names=tuple(arg.split('=',1)[1].split(','))

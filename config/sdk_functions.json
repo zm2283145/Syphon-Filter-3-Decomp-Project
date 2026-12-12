@@ -402,6 +402,18 @@
       "target_sha256": "22eb45873c0afc0334246bec9ebfb51d1113d8671cdac70190837d66f5899228"
     },
     {
+      "name": "AddPrim",
+      "library": "LIBGPU.LIB",
+      "module": "P06",
+      "symbol": "AddPrim",
+      "address": "0x800F6F20",
+      "size": 60,
+      "target_sha256": "1c2e33c9e0ddfcd56385916112089fab3d7d343336e2514633a70260ef7d4064",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
+    },
+    {
       "name": "rand",
       "library": "LIBC.LIB",
       "module": "C47",
@@ -427,6 +439,18 @@
       "address": "0x800F70D0",
       "size": 1280,
       "target_sha256": "16fdc576c077e2bcc3c1db664566ef5b6b60f92acedff1620a91221b78528bde"
+    },
+    {
+      "name": "GetTPage",
+      "library": "LIBGPU.LIB",
+      "module": "P00",
+      "symbol": "GetTPage",
+      "address": "0x800F75D0",
+      "size": 60,
+      "target_sha256": "ca97bb54edac0e68e757a06d6a25eb10c8fea745f5234450b15d0997d759bf42",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
     },
     {
       "name": "GsSetFogParam",
@@ -751,6 +775,18 @@
       "address": "0x800F8FE4",
       "size": 20,
       "target_sha256": "c242ca4202631ff740597374f2e61287b1ccbce86d5588381ad14e632578cfc5"
+    },
+    {
+      "name": "GetVideoMode",
+      "library": "LIBETC.LIB",
+      "module": "VMODE",
+      "symbol": "GetVideoMode",
+      "address": "0x800F8FF8",
+      "size": 16,
+      "target_sha256": "6755262f0148d3aa8892eb86da771cca4b152276d0b3799d2b2d5e697825654e",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     },
     {
       "name": "GsInit3D",
@@ -1336,6 +1372,18 @@
       "address": "0x80103A94",
       "size": 16,
       "target_sha256": "b3356f0421db089d59eebe1202c02ccafca4bd5b4725444814c37178a2e3d866"
+    },
+    {
+      "name": "TransMatrix",
+      "library": "LIBGTE.LIB",
+      "module": "MTX_07",
+      "symbol": "TransMatrix",
+      "address": "0x80103AA4",
+      "size": 36,
+      "target_sha256": "e7c83d5bccd6bc52a2f15133283c464864c5087e31234fa07c436e2946e8eac4",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
     },
     {
       "name": "RotTransPers4",

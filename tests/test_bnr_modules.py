@@ -9,8 +9,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import overlay_progress as progress  # noqa: E402
 from match_bnr_modules import (  # noqa: E402
-    local_call_targets, module_byte_offsets, verify_body, verify_bss_direct_access,
-    verify_init_guard, verify_main_reference, verify_module_byte_loads,
+    local_call_targets, module_byte_offsets, module_data_offsets, verify_body, verify_bss_direct_access,
+    verify_dispatch_route, verify_init_guard, verify_init_reference, verify_main_reference, verify_module_byte_loads, verify_module_word_references,
     verify_parts_callback, verify_timer_entry,
 )
 
@@ -20,7 +20,7 @@ class BnrModuleScopeTests(unittest.TestCase):
         modules = progress.bnr_modules()
         self.assertEqual(len(modules), 26)
         units = progress.bnr_overlay_units()
-        self.assertEqual(len(units), 123)
+        self.assertEqual(len(units), 124)
         self.assertEqual(sum(unit["size"] for unit in units), 73008)
         recovered = [unit for unit in units if unit["recovered"]]
         self.assertEqual([(u["file"], u["offset"], u["size"]) for u in recovered],
@@ -47,9 +47,9 @@ class BnrModuleScopeTests(unittest.TestCase):
                           ("BNR/OBJ_LIT.BNR", 0xA94, 104), ("BNR/OBJ_LSPT.BNR", 0, 1284),
                           ("BNR/OBJ_NVIS.BNR", 0, 320)] +
                          [("BNR/OBJ_PARA.BNR", start, size) for start, size in
-                          ((0x1BC, 24), (0x1D4, 136), (0x25C, 76), (0x2A8, 44), (0x2D4, 380),
-                           (0x5B8, 776), (0x19A0, 500), (0x1B94, 1048), (0x1FAC, 156), (0x2048, 204),
-                           (0x2114, 172), (0x2394, 156),
+                          ((0, 444), (0x1BC, 24), (0x1D4, 136), (0x25C, 76), (0x2A8, 44), (0x2D4, 380),
+                           (0x450, 360), (0x5B8, 776), (0x8C0, 4320), (0x19A0, 500), (0x1B94, 1048), (0x1FAC, 156), (0x2048, 204),
+                           (0x2114, 172), (0x21C0, 468), (0x2394, 156),
                            (0x2430, 92), (0x248C, 184), (0x2544, 412), (0x26E0, 336),
                            (0x2830, 284), (0x294C, 200), (0x2A14, 48),
                            (0x2A44, 20), (0x2A58, 32))] +
@@ -68,7 +68,7 @@ class BnrModuleScopeTests(unittest.TestCase):
                           ("BNR/OBJ_TGT.BNR", 0xCF0, 112),
                           ("BNR/OBJ_TGT.BNR", 0xD60, 84)] +
                          [("BNR/OBJ_VEH.BNR", start, size) for start, size in
-                          ((0xC84, 84), (0xCD8, 176), (0xD88, 108), (0xDF4, 20), (0xE08, 32), (0xE28, 180), (0xEDC, 160),
+                          ((0, 2728), (0xAA8, 476), (0xC84, 84), (0xCD8, 176), (0xD88, 108), (0xDF4, 20), (0xE08, 32), (0xE28, 180), (0xEDC, 160),
                            (0xF7C, 1100), (0x13C8, 72), (0x1410, 108), (0x147C, 372), (0x15F0, 184),
                            (0x16A8, 80), (0x16F8, 2852),
                            (0x221C, 68), (0x2260, 68), (0x22A4, 500), (0x2498, 64),
@@ -88,7 +88,7 @@ class BnrModuleScopeTests(unittest.TestCase):
                           (0x2A58, 0x2A78)])
         self.assertEqual([(u["offset"], u["offset"] + u["size"]) for u in units
                           if u["file"] == "BNR/OBJ_VEH.BNR"],
-                         [(0, 0xC84), (0xC84, 0xCD8), (0xCD8, 0xD88), (0xD88, 0xDF4),
+                         [(0, 0xAA8), (0xAA8, 0xC84), (0xC84, 0xCD8), (0xCD8, 0xD88), (0xD88, 0xDF4),
                           (0xDF4, 0xE08), (0xE08, 0xE28), (0xE28, 0xEDC), (0xEDC, 0xF7C),
                           (0xF7C, 0x13C8), (0x13C8, 0x1410),
                           (0x1410, 0x147C), (0x147C, 0x15F0), (0x15F0, 0x16A8),
@@ -157,6 +157,69 @@ class BnrModuleScopeTests(unittest.TestCase):
         row["module_byte_loads"]["wind"]["sites"] = [4, 4]
         with self.assertRaises(ValueError):
             verify_module_byte_loads(row, body)
+
+    def test_module_word_views_require_native_shape_extent_and_all_sites(self):
+        entries = {"vector": {"offset": 64, "size": 16, "sites": {"address": [0]}},
+                   "turn": {"offset": 80, "size": 4, "sites": {"load": [12], "store": [20]}}}
+        row = dict(linker_symbols={}, module_word_references=entries)
+        words = (0x02E02021, 0x24840040, 0, 0x8EE20050, 0, 0xAEE20050)
+        def verify(values):
+            verify_module_word_references(row, struct.pack(f"<{len(values)}I", *values))
+        verify(words)
+        self.assertEqual(module_data_offsets(row, 64, 84), {"vector": 64, "turn": 80})
+        for index, value in ((0, 0x02C02021), (1, 0x24850040), (1, 0x24840044),
+                             (2, 1), (3, 0x8EC20050), (4, 1), (5, 0x8EE20050)):
+            with self.subTest(index=index, value=value), self.assertRaises(ValueError):
+                verify(words[:index] + (value,) + words[index+1:])
+        with self.assertRaises(ValueError):
+            verify(words + (0, 0x8EE20050))
+        for offset in (60, 66, 72):
+            entries["vector"]["offset"] = offset
+            with self.assertRaises(ValueError):
+                module_data_offsets(row, 64, 84)
+        entries["vector"]["offset"] = 64
+        row["linker_symbols"] = {"_gp": "0x80150000"}
+        with self.assertRaises(ValueError):
+            module_data_offsets(row, 64, 84)
+
+    def test_native_init_reference_requires_main_call_full_body_and_both_owned_bounds(self):
+        target = 0x80160004
+        callee = bytes(16)
+        call = struct.pack("<II", 0x0C000000 | (target & 0x0FFFFFFF) >> 2, 0)
+        proof = dict(address=hex(target), size=16, preceding="before", following="after",
+                     caller="main", call_offset=0, target_sha256=hashlib.sha256(callee).hexdigest())
+        shared = {"main": dict(name="main", address="0x80010100", size=8,
+                               linker_symbols={"create": hex(target)}, target_sha256=hashlib.sha256(call).hexdigest())}
+        def init_owner(name):
+            return {"before": (target - 4, bytes(4)), "after": (target + 16, bytes(4))}[name]
+        def verify(info, init=callee, caller=call):
+            return verify_init_reference("create", info, lambda address, size: init[:size], init_owner,
+                                         shared, lambda address, size: caller[:size])
+        self.assertEqual(verify(proof), (target, callee))
+        for change in (dict(preceding="after"), dict(following="before"), dict(call_offset=4), dict(size=12)):
+            with self.assertRaises(ValueError):
+                verify(dict(proof, **change))
+        with self.assertRaises(ValueError):
+            verify(proof, init=bytes([1]) + bytes(15))
+        with self.assertRaises(ValueError):
+            verify(proof, caller=bytes(8))
+
+    def test_matching_kind_tail_call_requires_preserved_message_and_unique_entry(self):
+        words = [0, 0x00802821, 0x8CA20008, 0x9042002A, 0x2403006C, 0x10430006,
+                 0x24020009, 0, 0, 0, 0x04010005, 0, 0x04110005, 0x00A02021, 0, 0,
+                 0x03E00008, 0, 0x03E00008, 0]
+        row = dict(file_offset=72, size=8, dispatch_route=dict(kind=108, site=48, kind_branch=20))
+        def verify(value, kinds):
+            verify_dispatch_route(row, struct.pack("<20I", *value), 80, kinds)
+        verify(words, [100, 108])
+        with self.assertRaises(ValueError):
+            verify(words, [100])
+        for index, other in ((1, 0), (2, 0x8CA50008), (3, 0x90420029), (4, 0x24030064),
+                             (5, 0x14430006), (7, 0x04010004), (10, 0), (12, 0x04110004), (13, 0)):
+            broken = words.copy()
+            broken[index] = other
+            with self.subTest(index=index), self.assertRaises(ValueError):
+                verify(broken, [100, 108])
 
     def test_main_reference_requires_an_independent_call_and_both_bounds(self):
         callee = bytes(16)
@@ -423,6 +486,42 @@ class BnrModuleScopeTests(unittest.TestCase):
             verify_body(dict(row, main_bss_word_addresses={"head": [0, 4]}), body)
         with self.assertRaisesRegex(ValueError, "more than one reference type"):
             verify_body(dict(row, main_code_addresses={"head": [8, 12]}), body)
+
+    def test_callback_addresses_must_resolve_to_owned_local_entries(self):
+        row = dict(linker_symbols={}, module_callback_addresses={"cb": {"offset": 32, "sites": [0]}})
+        cb = dict(file_offset=32, size=12, target_sha256="a" * 64)
+        self.assertEqual(module_data_offsets(row, 64, 80, {"cb": cb}), {"cb": 32})
+        for candidate in ({}, {"cb": dict(cb, file_offset=36)}, {"cb": dict(cb, size=36)},
+                          {"cb": dict(cb, target_sha256=None)}):
+            with self.assertRaisesRegex(ValueError, "callback address"):
+                module_data_offsets(row, 64, 80, candidate)
+        verify_module_word_references(row, struct.pack("<2I", 0x02E03021, 0x24C60020))
+        with self.assertRaises(ValueError):
+            verify_module_word_references(row, struct.pack("<2I", 0x02E03021, 0x24C60024))
+
+    def test_delegated_dispatch_requires_the_kind_message_and_call(self):
+        words = [0, 0, 0x00808821, 0x24030084, 0x9053002A, 0x8452004A, 0x16630005,
+                 0x24020009, 0x04110003, 0x02202021, 0, 0, 0x03E00008, 0]
+        row = dict(file_offset=48, size=8, dispatch_route={"kind": 132, "site": 32})
+
+        def verify(values, kinds):
+            verify_dispatch_route(row, struct.pack("<14I", *values), 56, kinds)
+
+        verify(words, [132])
+        with self.assertRaises(ValueError):
+            verify(words, [95])
+        for index in range(2, 10):
+            with self.subTest(index=index), self.assertRaises(ValueError):
+                verify([*words[:index], words[index] ^ 1, *words[index + 1:]], [132])
+
+    def test_repeated_bss_addresses_must_be_distinct_and_bound(self):
+        body = struct.pack("<6I", 0x3C048012, 0x24843660, 0x3C048012, 0x24843660, 0x03E00008, 0)
+        row = dict(size=len(body), target_sha256=hashlib.sha256(body).hexdigest(),
+                   call_sites={}, linker_symbols={"camera": "0x80123660"})
+        verify_body(dict(row, main_bss_word_addresses={"camera": [[0, 4], [8, 12]]}), body)
+        for sites in ([], [[0, 4], [0, 4]], [[0, 4], [8, 16]]):
+            with self.subTest(sites=sites), self.assertRaises(ValueError):
+                verify_body(dict(row, main_bss_word_addresses={"camera": sites}), body)
 
     def test_repeated_code_addresses_require_distinct_matching_sites(self):
         body = struct.pack("<6I", 0x3C048007, 0x2484CFB0, 0x3C118007, 0x2631CFB0, 0x03E00008, 0)

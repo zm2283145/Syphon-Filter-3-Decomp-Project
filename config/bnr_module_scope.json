@@ -11,6 +11,17 @@
       "sha256": "42326ca0d1388309089d7b76c86d0ef1f85967befffe56cb1c9dc4f088213427"
     }
   },
+  "init_references": {
+    "LevelCreateGOBJ": {
+      "address": "0x80161B70",
+      "size": 1280,
+      "target_sha256": "9d78aa29715dd35af1010708ffd224f22321e51645365b425152ca728f8bb610",
+      "preceding": "iLoadCommonDatFile",
+      "following": "InitFunction_036F8",
+      "caller": "RELOC_OBJ_SCEN",
+      "call_offset": 232
+    }
+  },
   "main_references": {
     "ParticleGlassPaneWallShatter": {
       "address": "0x80075228",
@@ -2414,6 +2425,7 @@
     },
     {
       "id": "OBJ_PARA",
+      "dispatch_kinds": [100, 108],
       "category_id": "overlay_obj_para",
       "name": "OBJ_PARA.BNR",
       "class_name_address": "0x8010B8A4",
@@ -2427,6 +2439,97 @@
         "sha256": "028c591a43f0e651d710bc22e79aa0cd843f86042bd3ca5b4998ca63852a47c8"
       },
       "functions": [
+        {
+          "name": "SF3ObjParaDispatch",
+          "file_offset": 0,
+          "size": 444,
+          "source_path": "src/recovered/obj_para_dispatch.c",
+          "assembler_flags": [
+            "--pic-local-jumps"
+          ],
+          "target_sha256": "6405f91d229d1d63caa9d0b7020a47dd72d74537443c8ddbf02901d286d6bb4f",
+          "incoming_sha256": "e6d6a5cf47b607a532a328159f3ea41300471533ad90ec02d862ce4457edba7b",
+          "init_call": {
+            "symbol": "LevelCreateGOBJ",
+            "site": 372,
+            "guard": 360,
+            "message": 312
+          },
+          "call_sites": {
+            "CASRequestAction": [
+              344
+            ],
+            "EGSDisplayAddAnim": [
+              236
+            ],
+            "EGSDisplayDeleteAnim": [
+              292
+            ],
+            "SysPostMessage": [
+              164
+            ]
+          },
+          "local_call_sites": {
+            "SF3ObjParaResetMotion": [
+              400
+            ],
+            "SF3ObjParaResetDetail": [
+              244
+            ],
+            "SF3ObjParaAdvanceOpening": [
+              188
+            ],
+            "SF3ObjParaUpdate": [
+              120
+            ],
+            "SF3ObjParaHandleActorMessage": [
+              416
+            ]
+          },
+          "main_word_loads": {
+            "gGobjArray": {
+              "sites": [
+                20,
+                24
+              ],
+              "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+            },
+            "gameObjectsInfo": {
+              "sites": [
+                52,
+                56
+              ],
+              "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+            }
+          },
+          "main_bss_word_addresses": {
+            "gCameraArray": [
+              [
+                212,
+                216
+              ],
+              [
+                268,
+                272
+              ]
+            ]
+          },
+          "linker_symbols": {
+            "gGobjArray": "0x80121C00",
+            "gameObjectsInfo": "0x80121BFC",
+            "gCameraArray": "0x80123660",
+            "LevelCreateGOBJ": "0x80161B70",
+            "CASRequestAction": "0x80043DC4",
+            "EGSDisplayAddAnim": "0x80012DE8",
+            "EGSDisplayDeleteAnim": "0x80012E84",
+            "SysPostMessage": "0x8002B608"
+          },
+          "unowned_alignment_pad": {
+            "bytes": 4
+          },
+          "source_project": "sf2",
+          "source_provenance": "MIT SF2 bnr_obj_para.c at 513b3d42 (blob 83c877847c7e8606a870a9e3abe33cc0234c1ddd). The MAIN class table selects this runtime stub for kinds 100 and 108. It forwards kind 108 to the actor-message handler. The message-9 update uses the existing shared PS1 hardware primitive SF_SCRATCHPAD_CALL1. Its BAL and stack restoration match the complete native sequence. The message-2 target in INIT is a native reference only. Four trailing allocation bytes are unowned."
+        },
         {
           "name": "SF3ObjParaClearMainWords",
           "file_offset": 444,
@@ -2524,6 +2627,87 @@
           "source_provenance": "MIT-licensed SF2 OBJ_PARA_02D4 from src/recovered/bnr_obj_para.c (blob 83c877847c7e8606a870a9e3abe33cc0234c1ddd), independently matched to SF3 opening progression. Both same-module call destinations are matched."
         },
         {
+          "name": "SF3ObjParaUpdate",
+          "file_offset": 1104,
+          "size": 360,
+          "source_path": "src/recovered/obj_para_update.c",
+          "assembler_flags": [
+            "--pic-local-jumps"
+          ],
+          "target_sha256": "cd0de2c84f504983e5111b60f663ca0d74cf72e856961eab4706737a509851b4",
+          "relative_entry_chain": [
+            [
+              120,
+              1104
+            ]
+          ],
+          "incoming_sha256": "6de20abebbfbaf03aef1f7f392e9ba51917b4ef1da486bdcc57e1060a1ee1da3",
+          "module_word_references": {
+            "paraDrift": {
+              "offset": 10904,
+              "size": 16,
+              "sites": {
+                "address": [
+                  84
+                ]
+              }
+            }
+          },
+          "call_sites": {
+            "CASRequestAction": [
+              68
+            ],
+            "MovementAddGobj": [
+              328
+            ]
+          },
+          "local_call_sites": {
+            "SF3ObjParaCheckVisibility": [
+              44
+            ],
+            "SF3ObjParaUpdatePhysics": [
+              204
+            ]
+          },
+          "main_word_loads": {
+            "gameObjectsInfo": {
+              "sites": [
+                244,
+                248
+              ],
+              "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+            }
+          },
+          "main_bss_direct_accesses": {
+            "gPlayerInfo": [
+              [
+                "load_word",
+                284,
+                288
+              ]
+            ],
+            "sf_gPlayer2Info": [
+              [
+                "load_word",
+                304,
+                308
+              ]
+            ]
+          },
+          "linker_symbols": {
+            "gameObjectsInfo": "0x80121BFC",
+            "sf_gPlayer2Info": "0x8012DD30",
+            "gPlayerInfo": "0x8012D79C",
+            "CASRequestAction": "0x80043DC4",
+            "MovementAddGobj": "0x80068FA8"
+          },
+          "unowned_alignment_pad": {
+            "bytes": 8
+          },
+          "source_project": "sf2",
+          "source_provenance": "MIT SF2 bnr_obj_para.c at 513b3d42 (blob 83c877847c7e8606a870a9e3abe33cc0234c1ddd). The dispatcher invokes the update at +0x78 on the scratchpad stack. It uses the module drift vector at +0x2A98 and the exact visibility and physics routines. Four trailing alignment bytes are unowned."
+        },
+        {
           "name": "SF3ObjParaCheckVisibility",
           "file_offset": 1464,
           "size": 776,
@@ -2557,6 +2741,181 @@
           "incoming_sha256": "b69d01ea52716816be350274ddaf56f83774403d65c7994b20078fba3dd916d5",
           "unowned_alignment_pad": {"bytes": 8},
           "source_provenance": "MIT-licensed SF2 OBJ_PARA_05B8 from src/recovered/bnr_obj_para_visibility.c (blob 9e68e04d8fc9f99abc6af9c9e646ab557ffdf349), independently matched to the SF3 player visibility helper. The three GTE calls are to already-owned PsyQ exports."
+        },
+        {
+          "name": "SF3ObjParaUpdatePhysics",
+          "file_offset": 2240,
+          "size": 4320,
+          "source_path": "src/recovered/obj_para_update_physics.c",
+          "assembler_flags": [
+            "--pic-local-jumps",
+            "--expand-div"
+          ],
+          "target_sha256": "a8de844f391cad8dd3ed9537560291975baf993a81e1ee5ec468539ba32ee9da",
+          "relative_entry_chain": [
+            [
+              120,
+              1104
+            ],
+            [
+              1308,
+              2240
+            ]
+          ],
+          "incoming_sha256": "e6a747392550c06e102e679f7633bfac44fb135c90ccd28ab23688133e7340e4",
+          "call_sites": {
+            "EGSMathFIXMul": [
+              460,
+              476,
+              492,
+              836,
+              852,
+              868,
+              908,
+              924,
+              940,
+              1000,
+              1016,
+              1032,
+              1080,
+              1096,
+              1112,
+              1192,
+              1208,
+              1224,
+              1312,
+              1328,
+              1344,
+              2180,
+              2196,
+              2212,
+              2504,
+              2520,
+              2536,
+              2560,
+              2576,
+              2592,
+              3604,
+              3620,
+              3636,
+              3836,
+              3852,
+              3868,
+              4152,
+              4168,
+              4184
+            ],
+            "EGSMathFIX_VectorScaleToLength": [
+              2052
+            ],
+            "EGSMathFIX_VectorClipToLength": [
+              2116
+            ],
+            "GTEMath_VectorNormal": [
+              2488,
+              2872,
+              3804
+            ],
+            "EGSFrameTransformVector": [
+              2624
+            ],
+            "ratan2": [
+              2640,
+              3768
+            ],
+            "memset": [
+              2708
+            ],
+            "RotMatrixYXZ": [
+              2776
+            ],
+            "CASRequestAction": [
+              3236,
+              3300,
+              3316
+            ],
+            "EGSMath_VectorGetModulusAndNormalize": [
+              3436
+            ],
+            "EGSQuatFromAngleAxis": [
+              3496
+            ],
+            "EGSQuatToMatrixRot": [
+              3508
+            ],
+            "ApplyMatrixLV": [
+              3528
+            ],
+            "EGSGeometry_VectorRotateYXZ": [
+              3588
+            ],
+            "SquareRoot12": [
+              3756
+            ],
+            "OuterProduct12": [
+              3792
+            ]
+          },
+          "local_call_sites": {
+            "SF3ObjParaCheckAnchorProximity": [
+              156
+            ]
+          },
+          "module_word_references": {
+            "paraZero": {
+              "offset": 10920,
+              "size": 16,
+              "sites": {
+                "address": [
+                  68,
+                  2304,
+                  3952
+                ]
+              }
+            },
+            "paraUp": {
+              "offset": 10936,
+              "size": 16,
+              "sites": {
+                "address": [
+                  2316
+                ]
+              }
+            },
+            "previousSteering": {
+              "offset": 10952,
+              "size": 4,
+              "sites": {
+                "load": [
+                  3180,
+                  3212
+                ],
+                "store": [
+                  3364
+                ]
+              }
+            }
+          },
+          "linker_symbols": {
+            "EGSMathFIXMul": "0x80010654",
+            "EGSMathFIX_VectorScaleToLength": "0x800236F8",
+            "EGSMathFIX_VectorClipToLength": "0x800237B4",
+            "GTEMath_VectorNormal": "0x80010B14",
+            "EGSFrameTransformVector": "0x80025E54",
+            "ratan2": "0x800F2FC0",
+            "memset": "0x800F6F00",
+            "RotMatrixYXZ": "0x800F9938",
+            "CASRequestAction": "0x80043DC4",
+            "EGSMath_VectorGetModulusAndNormalize": "0x8002311C",
+            "EGSQuatFromAngleAxis": "0x800297F4",
+            "EGSQuatToMatrixRot": "0x800298C0",
+            "ApplyMatrixLV": "0x800F3C60",
+            "EGSGeometry_VectorRotateYXZ": "0x80027ECC",
+            "SquareRoot12": "0x800F9204",
+            "OuterProduct12": "0x800F3DC0"
+          },
+          "source_project": "sf2",
+          "source_provenance": "Ported from the MIT SF2 bnr_obj_para_physics.c at 513b3d42 (blob 0013aeefd6494a9ab42e1a9ab90c4a6a684b0c84). Packed SF3 branches from +0x78 to the update at +0x450, whose BAL at +0x51C selects +0x8C0. The preceding visibility routine ends at +0x8C0. The native return and delay at +0x1998/+0x199C precede the owned proximity helper at +0x19A0. SF3 changes drag, upright steering, CAS responses to a turn reversal and asymmetric torque. The loader-provided S7 supplies both vectors and the previous steering word. All seven module-relative operations and every direct or local call are authenticated. The sole 4320-byte text allocation ends at the native function boundary."
         },
         {
           "name": "SF3ObjParaCheckAnchorProximity", "file_offset": 6560, "size": 500,
@@ -2667,6 +3026,141 @@
           "relative_entry_chain": [[76, 416], [416, 8640], [8796, 8468]],
           "incoming_sha256": "cdbdb4d204e731796a415468c9db4b9140fa0a52028f856fa292f67c879466fd",
           "source_provenance": "Independently reconstructed from verified US OBJ_PARA.BNR. MAIN dispatcher 0x8002AAA0 places the module base in S7; this routine copies the native 16-byte template at module offset +0x2AA8 (SHA-256 374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb). The template retains its existing data classification."
+        },
+        {
+          "name": "SF3ObjParaHandleActorMessage",
+          "file_offset": 8640,
+          "size": 468,
+          "source_path": "src/recovered/obj_para_handle_actor_message.c",
+          "assembler_flags": [
+            "--pic-local-jumps"
+          ],
+          "target_sha256": "053d41c84f157e3b725830d4d9412d1ee7aa9aae33f7e41fcefdc7dafc168927",
+          "incoming_sha256": "e6d6a5cf47b607a532a328159f3ea41300471533ad90ec02d862ce4457edba7b",
+          "dispatch_route": {
+            "kind": 108,
+            "kind_branch": 76,
+            "site": 416
+          },
+          "init_call": {
+            "symbol": "LevelCreateGOBJ",
+            "site": 412,
+            "guard": 276,
+            "message": 176
+          },
+          "call_sites": {
+            "EGSDisplayQueueInterrupt": [
+              132
+            ],
+            "JoystickSetCamtrollerModeParachute": [
+              112,
+              260
+            ]
+          },
+          "local_call_sites": {
+            "SF3ObjParaClearMainWords": [
+              440
+            ],
+            "SF3ObjParaAttachActor": [
+              96,
+              148
+            ],
+            "SF3ObjParaDetach": [
+              204
+            ],
+            "SF3ObjParaTransform": [
+              156
+            ]
+          },
+          "main_word_loads": {
+            "gGobjArray": {
+              "sites": [
+                32,
+                36
+              ],
+              "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+              "additional_sites": [
+                [
+                  184,
+                  188
+                ],
+                [
+                  380,
+                  384
+                ]
+              ]
+            },
+            "gameObjectsInfo": {
+              "sites": [
+                288,
+                292
+              ],
+              "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+            }
+          },
+          "main_bss_direct_accesses": {
+            "gPlayerInfo": [
+              [
+                "load_word",
+                52,
+                56
+              ],
+              [
+                "load_word",
+                212,
+                216
+              ]
+            ],
+            "sf_gPlayer2Info": [
+              [
+                "load_word",
+                72,
+                76
+              ],
+              [
+                "load_word",
+                232,
+                236
+              ]
+            ],
+            "gameObjectsModelInfo": [
+              [
+                "load_word",
+                336,
+                340
+              ]
+            ],
+            "sf3ObjParaMainWord8012243C": [
+              [
+                "store_word",
+                356,
+                360
+              ]
+            ]
+          },
+          "main_code_addresses": {
+            "iParachuteModifyPlayerCollisionRadius_Callback": [
+              120,
+              124
+            ]
+          },
+          "linker_symbols": {
+            "gGobjArray": "0x80121C00",
+            "gameObjectsInfo": "0x80121BFC",
+            "LevelCreateGOBJ": "0x80161B70",
+            "sf_gPlayer2Info": "0x8012DD30",
+            "gPlayerInfo": "0x8012D79C",
+            "gameObjectsModelInfo": "0x801222EC",
+            "sf3ObjParaMainWord8012243C": "0x8012243C",
+            "iParachuteModifyPlayerCollisionRadius_Callback": "0x800429F0",
+            "EGSDisplayQueueInterrupt": "0x800137C8",
+            "JoystickSetCamtrollerModeParachute": "0x80057A90"
+          },
+          "unowned_alignment_pad": {
+            "bytes": 12
+          },
+          "source_project": "sf2",
+          "source_provenance": "MIT SF2 bnr_obj_para.c at 513b3d42 (blob 83c877847c7e8606a870a9e3abe33cc0234c1ddd). The dispatcher selects class 108 at +0x4C and passes the original message through its BAL at +0x1A0. Both joystick transitions, the camera interrupt callback and the INIT creation target are authenticated. The separate four-byte allocation alignment is unowned."
         },
         {
           "name": "SF3ObjParaReadRoutePoint",
@@ -3958,6 +4452,7 @@
       "category_id": "overlay_obj_veh",
       "name": "OBJ_VEH.BNR",
       "class_name_address": "0x8010B8C8",
+      "dispatch_kinds": [95, 96, 132],
       "file": "BNR/OBJ_VEH.BNR",
       "input": "local/bnr/OBJ_VEH.BNR",
       "file_size": 11688,
@@ -3968,6 +4463,148 @@
         "sha256": "fca00a9f8c77bd20e3cabffed626af1631e0bc4bc2619aa212cd9a30a8ee431f"
       },
       "functions": [
+        {
+          "name": "SF3ObjVehDispatch",
+          "file_offset": 0,
+          "size": 2728,
+          "target_sha256": "4304be48da9af65915b4d766794e6216306f008d398cf61cbc47ea6b346814b4",
+          "source_path": "src/recovered/obj_veh_dispatch.c",
+          "assembler_flags": ["--pic-local-jumps"],
+          "linker_symbols": {
+            "gameObjectsInfo": "0x80121BFC",
+            "gGobjArray": "0x80121C00",
+            "mVehicleSndData": "0x80116C90",
+            "ObjectVehiclePartsCheck": "0x80048D38",
+            "ObjectForceAnimDisplayState": "0x800467A4",
+            "SysPostMessage": "0x8002B608",
+            "ObjectSoundBlockLoopStart": "0x800461E8",
+            "ObjectRadarAdd": "0x80045388",
+            "ObjectHierarchialPartsProcessing": "0x80046884",
+            "CobjAddBulletCollisionBoxGobj": "0x80099D14",
+            "CobjAddCollisionBoxGobj": "0x80099DC4",
+            "ObjectSoundBlockLoopStop": "0x80046278",
+            "ObjectRadarRemove": "0x800453C0",
+            "CobjRemoveBulletCollisionBoxGobj": "0x80099E34",
+            "CobjRemoveCollisionBoxGobj": "0x80099E14",
+            "ObjectVehicleAnimDisplayState": "0x80048DA8",
+            "ObjectStartAmbientSoundCheck": "0x80046050",
+            "ObjectRemoveAndIgnoreBulletHoles": "0x80046770",
+            "ObjectSavePosition": "0x80047508",
+            "ObjectRestorePositionNPathInfo": "0x80047640",
+            "PathGetNumPoints": "0x8003AAE8",
+            "PathSetPositionToPoint": "0x8003ABB4",
+            "EGSAnimShowDetailDef": "0x80018384",
+            "VEHICLEObjInit": "0x80168034",
+            "ParticleFindGroup": "0x80072D0C",
+            "ParticleFireMove": "0x80073190",
+            "EGSDisplayAddAnim": "0x80012DE8",
+            "EGSDisplayDeleteAnim": "0x80012E84",
+            "gCameraArray": "0x80123660",
+            "sf_level_index_8012E2C4": "0x8012E2C4"
+          },
+          "unowned_alignment_pad": {"bytes": 8},
+          "call_sites": {
+            "SysPostMessage": [320, 356, 420, 1960, 2220, 2584],
+            "ParticleFindGroup": [460],
+            "ParticleFireMove": [680],
+            "ObjectSoundBlockLoopStart": [928, 1888],
+            "ObjectRadarAdd": [1008, 1864],
+            "ObjectHierarchialPartsProcessing": [1060, 1460, 1924, 2088],
+            "CobjAddBulletCollisionBoxGobj": [1080],
+            "CobjAddCollisionBoxGobj": [1204, 1236],
+            "EGSDisplayDeleteAnim": [1272],
+            "ObjectSoundBlockLoopStop": [1344, 2028],
+            "ObjectRadarRemove": [1404, 2128],
+            "CobjRemoveBulletCollisionBoxGobj": [1468],
+            "CobjRemoveCollisionBoxGobj": [1556],
+            "EGSDisplayAddAnim": [1676],
+            "ObjectVehicleAnimDisplayState": [1780, 2412],
+            "ObjectStartAmbientSoundCheck": [1812],
+            "ObjectRemoveAndIgnoreBulletHoles": [1896],
+            "ObjectSavePosition": [2300],
+            "ObjectRestorePositionNPathInfo": [2364],
+            "PathGetNumPoints": [2448],
+            "PathSetPositionToPoint": [2460],
+            "EGSAnimShowDetailDef": [2628]
+          },
+          "local_call_sites": {
+            "SF3ObjVehDispatch132": [116],
+            "SF3ObjVehUpdatePath": [224, 788],
+            "SF3ObjVehSpawnLinkedFire": [512, 956],
+            "SF3ObjVehFinishMovement": [824],
+            "SF3ObjVehStartLinkedFire": [1032],
+            "SF3ObjVehHideParticleFire": [1372],
+            "SF3ObjVehStopLinkedFire": [1432],
+            "SF3ObjVehDestroyContact": [1620],
+            "SF3ObjVehStopLoop": [2048],
+            "SF3ObjVehUpdateHealthTier": [2176, 2520],
+            "SF3ObjVehCrash": [2236],
+            "SF3ObjVehHideAndQueue": [2488]
+          },
+          "module_callback_addresses": {
+            "SF3ObjVehModeAllowed": {"offset": 3464, "sites": [1908]},
+            "SF3ObjVehClearPartDamage": {"offset": 3592, "sites": [1916]},
+            "SF3ObjVehMarkPart": {"offset": 3572, "sites": [2076]}
+          },
+          "main_word_loads": {
+            "gGobjArray": {
+              "sites": [32, 36],
+              "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+            },
+            "gameObjectsInfo": {
+              "sites": [80, 84],
+              "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+              "additional_sites": [[1132, 1136], [1520, 1524]]
+            }
+          },
+          "main_word_addresses": {
+            "mVehicleSndData": {
+              "sites": [916, 920],
+              "additional_sites": [[1336, 1340], [1872, 1876], [2020, 2024]],
+              "first_word_sha256": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450"
+            }
+          },
+          "main_bss_word_addresses": {"gCameraArray": [[1264, 1268], [1668, 1672]]},
+          "main_bss_direct_accesses": {"sf_level_index_8012E2C4": [["load_halfword", 428, 432], ["load_halfword", 1168, 1172]]},
+          "main_code_addresses": {
+            "ObjectVehiclePartsCheck": [[1044, 1048], [1444, 1448], [2064, 2068]],
+            "ObjectForceAnimDisplayState": [[1052, 1056], [1452, 1456]]
+          },
+          "init_call": {"symbol": "VEHICLEObjInit", "site": 2656, "guard": 2644, "message": 2320},
+          "incoming_sha256": "c8892be940d310e9d843a47e82f7b3a1d495a6a8a5ccec2b3cb9e85911ac5f87",
+          "source_provenance": "MIT SF2 bnr_obj_veh_dispatch.c (blob 1a48749d9b51d1dbb3a6aa99bc2d82d4da30704b). US dispatch kinds 95, 96 and 132. The third delegates to +0xAA8. Level 10 adds a moving fire group for kind 96, and level 17 changes collision setup. The two placement bases verify all 15 local calls and three callback addresses. Message 2 selects the owned VEHICLEObjInit. The final return delay slot ends at +0xAA8."
+        },
+        {
+          "name": "SF3ObjVehDispatch132",
+          "file_offset": 2728,
+          "size": 476,
+          "source_path": "src/recovered/obj_veh_dispatch_132.c",
+          "target_sha256": "6e3c17320037d84dfacbb170a4179c92d0fca265916e63664b14c069b4857e66",
+          "assembler_flags": ["--pic-local-jumps"],
+          "compiler_extra_flags": ["-ffixed-$23", "-fno-force-mem"],
+          "linker_symbols": {
+            "EGSDisplayAddAnim": "0x80012DE8", "EGSDisplayDeleteAnim": "0x80012E84",
+            "EGSFrameRotateYXZ": "0x80024F6C", "SysPostMessage": "0x8002B608",
+            "InitFunction_09648": "0x80167FC0", "gGobjArray": "0x80121C00",
+            "gameObjectsInfo": "0x80121BFC", "gCameraArray": "0x80123660",
+            "sf_level_index_8012E2C4": "0x8012E2C4"
+          },
+          "call_sites": {
+            "EGSDisplayAddAnim": [204], "EGSDisplayDeleteAnim": [244, 300],
+            "EGSFrameRotateYXZ": [344], "SysPostMessage": [448]
+          },
+          "main_word_loads": {
+            "gGobjArray": {"sites": [108, 112], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"},
+            "gameObjectsInfo": {"sites": [156, 160], "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"}
+          },
+          "main_bss_word_addresses": {"gCameraArray": [[196, 200], [236, 240], [280, 284]]},
+          "main_bss_direct_accesses": {"sf_level_index_8012E2C4": [["load_halfword", 316, 320]]},
+          "init_call": {"symbol": "InitFunction_09648", "site": 408, "guard": 400, "message": 264},
+          "dispatch_route": {"kind": 132, "site": 116},
+          "incoming_sha256": "c8892be940d310e9d843a47e82f7b3a1d495a6a8a5ccec2b3cb9e85911ac5f87",
+          "unowned_alignment_pad": {"bytes": 4},
+          "source_provenance": "US OBJ_VEH type 132. The module entry checks the object kind and forwards the original message at +0x74. The two rotation records at +0x2D48 and +0x2D58 follow the code interval and carry no credit. Message 2 calls the verified INIT +0x9648 object setup. The return delay slot is immediately before SF3ObjVehSetDisplayMode."
+        },
         {
           "name": "SF3ObjVehSetDisplayMode",
           "file_offset": 3204,

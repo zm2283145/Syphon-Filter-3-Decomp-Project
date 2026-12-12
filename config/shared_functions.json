@@ -56847,7 +56847,7 @@
       "source_project": "sf2",
       "source_commit": "1361f005fce54fe868cbe3eb085af67365460f77",
       "name_source": "SF2 January SYPHON.MAP at 0x8006159C. Owned SF3 callers InterfaceUpdate (0x8005DD10) and InterfaceAddMarker (0x80063A88) select the entry.",
-      "source_provenance": "MIT SF2 sf2_interface_update_markers.c (blob 2daed971b285b64e17552b6936f1940da18e54c5). The SF3 player camera and hidden flag move by 24 bytes, the interface marker list and palette by four. Both native callers supply the interface pointer; no external transfer enters the body interior. The 13 direct calls cover six owned game functions, SDK rcos, and the uncredited iInterfaceMoveMarker. The +0x350 call selects it in the mapped SF2 January prototype, SF2 retail and SF3 retail. SF3 [0x80063B2C,0x80064230) starts after InterfaceAddMarker, saves the interface and marker arguments and returns immediately before this function. No provider or data bytes are credited. The compiler uses eleven PS1-only register bindings and four empty constraint sites; none emits an instruction. The 928-byte linked .text has four unowned alignment bytes overlapping the start of InterfaceIRView."
+      "source_provenance": "MIT SF2 sf2_interface_update_markers.c (blob 2daed971b285b64e17552b6936f1940da18e54c5). The SF3 player camera and hidden flag move by 24 bytes, the interface marker list and palette by four. Both native callers supply the interface pointer; no external transfer enters the body interior. The 13 direct calls cover seven owned game functions and SDK rcos. The +0x350 call selects it in the mapped SF2 January prototype, SF2 retail and SF3 retail. SF3 [0x80063B2C,0x80064230) starts after InterfaceAddMarker, saves the interface and marker arguments and returns immediately before this function. This caller row credits only the caller body. The compiler uses eleven PS1-only register bindings and four empty constraint sites; none emits an instruction. The 928-byte linked .text has four unowned alignment bytes overlapping the start of InterfaceIRView."
     },
     {
       "name": "iJoystickHandleDirectionalInput",
@@ -56963,6 +56963,71 @@
       "source_commit": "4ea7526c2b5ad4ef5a19dc6486f4471fb966a5b0",
       "name_source": "SF2 January SYPHON.MAP at 0x8003C9BC. In SF3, callback slot 8 at 0x80115F04 holds the entry between the owned iPlayerUseCamera and iPlayerOpenWeaponMenuCheck.",
       "source_provenance": "Adapted from MIT SF2 player_use_cas.c (blob fc51fca9e12a4f85d00feb408e4876de2040feae), based on SF1 demo_map_matches.c at a4c59f9433e697312af1c3299a1bf527d348f20c. Native iCASProcessAnimDep loads the signed object ID and action argument into a0 and a1 at 0x800446DC/0x800446E0, then calls through 0x80115EE4 at 0x800446F4. All 34 direct calls select 18 owned providers. SF3 shifts inventory/player fields, checks mission failure, changes the flamethrower ID and interface mode, and changes the message dispatch and taser-dependent completion. The jump at 0x8003D9D0 uses all 17 entries of the already credited jtbl_8010CD60. No external direct transfer enters this body in MAIN game text. The matching C emits no assembly or register constraints. Eight linker alignment bytes at the following routine are excluded."
+    },
+    {
+      "name": "iInterfaceMoveMarker",
+      "address": "0x80063B2C",
+      "size": 1796,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/interface_move_marker.c",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "EGSDisplayTransformWorldToScreen": "0x800107B4",
+        "EGSDisplayAddPoly": "0x80012960",
+        "EGSDisplayDeletePoly": "0x800129C8",
+        "EGSDisplaySetupTransformWorldToScreen": "0x80013AF0",
+        "EGSFrameTransformVector": "0x80025E54",
+        "ObjectIDGetPosition": "0x80044FA4",
+        "TextMoveString": "0x800A9FD4",
+        "TextSetStringJustification": "0x800AA01C",
+        "TextStringRect": "0x800AA2B4",
+        "TextChangeStringDuration": "0x800AA4F4",
+        "TextSetStringIntensity": "0x800AAC44",
+        "gameObjectsInfo": "0x80121BFC",
+        "gameObjectsModelInfo": "0x801222EC",
+        "gPlayerInfo": "0x8012D79C",
+        "sf_gPlayer2Info": "0x8012DD30"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "1231a1356a643b538ee709f28fdb0bdbf811127c05b0274bc48ea4f7cac82a56",
+      "source_project": "sf2",
+      "source_commit": "8d07936abc7c5fc3fd6be858aec30aeef7a9c53a",
+      "name_source": "SF2 January SYPHON.MAP at 0x80060E9C and the mapped iInterfaceUpdateMarkers caller. The same call selects SF3 0x80063B2C at 0x80064580.",
+      "source_provenance": "Adapted from MIT SF2 interface_move_marker.c (blob ceea4ad494bab8c0245bf5a903c21a1470bdc3f9). Retail iInterfaceUpdateMarkers passes the HUD and marker in a0/a1. No other direct transfer from MAIN game text enters the interval. All 17 calls select 11 owned providers. SF3 moves the HUD colors four bytes and the player camera pointer 24 bytes, and clamps the text y coordinate eight pixels above the HUD bottom. The offscreen path passes the pre-existing stack word at sp+0x40 to TextMoveString. Two PS1-only register bindings, one empty register constraint and one empty memory constraint emit no instructions. The host fallback uses a zero offscreen x offset. Twelve linker alignment bytes overlap iInterfaceUpdateMarkers and are excluded."
+    },
+    {
+      "name": "MovementGobjUpdatePosition",
+      "address": "0x80069C90",
+      "size": 2500,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/movement_gobj_update_position.c",
+      "linker_symbols": {
+        "EGSMath_VectorGetModulusAndNormalize": "0x8002311C",
+        "EGSFrameUpdateNode": "0x80024C14",
+        "EGSFrameSetRotationYXZ": "0x800250AC",
+        "EGSFrameSetRotationMatrix": "0x80025198",
+        "EGSFrameSetPosition": "0x800258D4",
+        "EGSGeometry_RotationMatrixToAngleYXZ": "0x800281E4",
+        "EGSQuatFromAngleAxis": "0x800297F4",
+        "EGSQuatToMatrixRot": "0x800298C0",
+        "memset": "0x800F6F00",
+        "MatrixNormal_0": "0x800F95CC",
+        "RotMatrixYXZ": "0x800F9938",
+        "MulMatrix0": "0x800F9BC8",
+        "movementPositionZero": "0x8010D4BC"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "5ad1d7affbb5515a4365d85561d8e57e8383e0fc2a8d0e8583c475da1b000140",
+      "source_project": "sf2",
+      "source_commit": "1208c6684c1b66a040730e3da02b0a807957e489",
+      "name_source": "SF2 January SYPHON.MAP at 0x80066FB8, corroborated by six direct SF3 retail callers and the adjacent owned parent-child rotation and movement velocity routines.",
+      "source_provenance": "Adapted from MIT SF2 movement_gobj_update_position.c (blob 9e663d356614c6b811aaf392cdbd86ab0a73b542), based on SF1 demo_map_matches.c at 7bfebaad99881e7767b113cc74148c4b4d9a3ef3. Of 625 native instructions, 604 match SF2 verbatim. The 21 differences are 13 calls, seven internal jumps and the low immediate for a 16-byte zero vector at 0x8010D4BC. All call targets bind to eight owned game functions and four audited SDK routines. MAIN calls the entry at 0x8006AB20, 0x8006ACFC, 0x80095928, 0x800962E4, 0x800964B0 and 0x800972EC. Each supplies an object pointer followed by translation and rotation flags, consumed as low bytes. Five callers are owned; the sixth is only a native call site. No external direct transfer enters the interior. One PS1-only register binding and one empty label constraint reproduce the quaternion temporary allocation and basic block. Neither emits an instruction. The linked .text has 12 unowned alignment bytes overlapping MovementGobjUpdateVelocity. The vector receives no data credit."
     }
   ]
 }

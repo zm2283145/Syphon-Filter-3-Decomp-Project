@@ -1,5 +1,33 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## Complete US vehicle and parachute modules, movement and HUD markers
+
+US code now matches **915,568 / 1,150,196 bytes (79.60%)** across 3,091
+placements. This round adds 13,264 bytes, including 172 from PsyQ.
+
+- All 31 OBJ_VEH functions (11,560 bytes) and 25 OBJ_PARA functions
+  (10,872 bytes) reproduce the packed US modules at both test addresses.
+  Their code intervals end at +0x2D28 and +0x2A78 respectively. Data
+  following those boundaries is excluded. The vehicle dispatcher adds
+  SF3's type-132 handler and moving fire effect to the SF2 control flow.
+- The BNR verifier now checks module-relative address formation, word
+  accesses and callback targets. The two nested dispatch paths preserve
+  the original message. The parachute handler's LevelCreateGOBJ reference
+  is bounded by two owned INIT neighbors and confirmed from RELOC_OBJ_SCEN.
+  It earns no new INIT credit. The dispatcher uses the existing scratchpad
+  stack switch.
+- SF2 `8d07936a` and `1208c668` supplied the starting points for
+  `iInterfaceMoveMarker` (1,796 bytes) and `MovementGobjUpdatePosition`
+  (2,500 bytes). The retail marker routine reads an existing stack word
+  when positioning an offscreen caption. The host fallback uses zero.
+- The original PsyQ 4.4 objects verify AddPrim, GetTPage, GetVideoMode
+  and TransMatrix through their return delay slots. The SDK verifier
+  checks and excludes 32 bytes of trailing alignment across these four.
+
+Peer checks through SF1 `c3ad730a` and SF2 `19eb0444` found no further
+whole US transfers from the latest data and regional updates.
+
+
 ## Player actions, text layout, face transforms and retail vehicles and multiplayer
 
 US code now matches **902,304 / 1,150,196 bytes (78.45%)** across 3,079

@@ -12,8 +12,9 @@ typedef struct {
 
 extern const ObjectRecord *gameObjectsInfo;
 
-uint8_t SF3ObjVehModeAllowed(const VehicleObject *object, int mode)
+uint8_t SF3ObjVehModeAllowed(uint8_t *raw, int mode)
 {
+    const VehicleObject *object = (const VehicleObject *)raw;
     int allowed = 0;
 
     if (mode == 37 || mode == 44 ||

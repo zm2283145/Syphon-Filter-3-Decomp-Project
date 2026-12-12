@@ -127,7 +127,8 @@ def verify_init_guard(row, body):
     branch, load = word(body, guard), word(body, message)
     test_register = (load >> 16) & 31
     inputs = {(branch >> 21) & 31, (branch >> 16) & 31}
-    if (row["file_offset"] != 0 or not message < guard < site
+    if ((row["file_offset"] != 0) != ("dispatch_route" in row)
+            or not message < guard < site
             or any(key in row for key in ("timer_registrar", "parts_callback", "relative_entry_chain"))
             or load != (0x24000002 | (test_register << 16)) or not test_register
             or branch >> 26 != 5 or len(inputs) != 2 or 0 in inputs or test_register not in inputs
@@ -189,6 +190,71 @@ def module_byte_offsets(row, code_end, file_size):
     return offsets
 
 
+def module_data_offsets(row, code_end, file_size, by_name=None):
+    offsets = module_byte_offsets(row, code_end, file_size)
+    words = row.get("module_word_references", {})
+    callbacks = row.get("module_callback_addresses", {})
+    if not words and not callbacks:
+        return offsets
+    reserved = {"_gp", *offsets, *row["linker_symbols"], *row.get("local_call_sites", {})}
+    if "_gp" in row["linker_symbols"] or "_gp" in row.get("local_call_sites", {}):
+        raise ValueError("BNR module word references require the module base as _gp")
+    for symbol, entry in words.items():
+        offset, width, sites = entry["offset"], entry["size"], entry["sites"]
+        if (symbol in reserved or type(offset) is not int or offset & 3
+                or type(width) is not int or width not in (4, 16)
+                or not code_end <= offset < 0x8000 or offset + width > file_size
+                or not sites or not set(sites) <= ({"address"} if width == 16 else {"load", "store"})
+                or not all(isinstance(values, list) and values for values in sites.values())):
+            raise ValueError(f"Invalid BNR module word reference: {symbol}")
+        offsets[symbol] = offset
+    for symbol, entry in callbacks.items():
+        offset = entry["offset"]
+        owner = (by_name or {}).get(symbol)
+        if (symbol in reserved or symbol in words or type(offset) is not int or offset & 3
+                or owner is None or owner is row or not owner.get("target_sha256")
+                or owner["file_offset"] != offset or not 0 <= offset < 0x8000
+                or not offset < offset + owner["size"] <= code_end
+                or not isinstance(entry["sites"], list) or not entry["sites"]):
+            raise ValueError(f"Invalid BNR callback address: {symbol}")
+        offsets[symbol] = offset
+    return offsets
+
+
+def verify_module_word_references(row, body):
+    words = row.get("module_word_references", {})
+    callbacks = row.get("module_callback_addresses", {})
+    if not words and not callbacks:
+        return
+    expected = {}
+    entries = list(words.values())
+    entries.extend({"offset": entry["offset"], "sites": {"address": entry["sites"]}}
+                   for entry in callbacks.values())
+    for entry in entries:
+        for kind, sites in entry["sites"].items():
+            for site in sites:
+                if type(site) is not int or site & 3 or not 0 <= site < len(body) or site in expected:
+                    raise ValueError("Invalid BNR module word reference site")
+                expected[site] = (kind, entry["offset"])
+    actual = {}
+    for site in range(0, len(body), 4):
+        instruction = word(body, site)
+        if (instruction >> 21) & 31 != 23:
+            continue
+        opcode = instruction >> 26
+        if opcode in (0x23, 0x2B):
+            if site < 4 or word(body, site - 4) != 0:
+                raise ValueError("BNR S7-relative word access lacks its relocation slot")
+            actual[site] = ("load" if opcode == 0x23 else "store", instruction & 0xFFFF)
+        elif instruction & ~0xF800 == 0x02E00021:
+            register = (instruction >> 11) & 31
+            add = word(body, site + 4)
+            if register in (0, 23) or add >> 16 != (0x2400 | register << 5 | register):
+                raise ValueError("Invalid BNR S7-relative address construction")
+            actual[site] = ("address", add & 0xFFFF)
+    check(actual, expected, "BNR module word references")
+
+
 def verify_module_byte_loads(row, body):
     loads = row.get("module_byte_loads", {})
     if not loads:
@@ -213,6 +279,7 @@ def verify_body(row, body, local_targets=None):
     check(len(body), row["size"], "BNR body length")
     check(sha256(body), row["target_sha256"], "BNR body SHA256")
     verify_module_byte_loads(row, body)
+    verify_module_word_references(row, body)
     stores = row.get("main_bss_word_stores", {})
     indexed = row.get("main_indexed_word_loads", {})
     addresses = row.get("main_word_addresses", {})
@@ -252,9 +319,15 @@ def verify_body(row, body, local_targets=None):
                                  scope["sections"])
     for symbol, sites in bss_indexed.items():
         verify_indexed_word_load(body, sites, int(row["linker_symbols"][symbol], 16), (bss,))
-    for symbol, sites in bss_addresses.items():
-        verify_direct_word_reference(body, sites, int(row["linker_symbols"][symbol], 16),
-                                     (bss,), 0x09)
+    for symbol, evidence in bss_addresses.items():
+        if not evidence:
+            raise ValueError(f"Missing BNR MAIN BSS address sites: {symbol}")
+        sites = evidence if isinstance(evidence[0], list) else [evidence]
+        if len(set(map(tuple, sites))) != len(sites):
+            raise ValueError(f"Duplicate BNR MAIN BSS address sites: {symbol}")
+        for site in sites:
+            verify_direct_word_reference(body, site, int(row["linker_symbols"][symbol], 16),
+                                         (bss,), 0x09)
     for entries, opcode in ((addresses, 0x09), (loads, 0x23)):
         for symbol, evidence in entries.items():
             sites = (evidence["sites"], *evidence.get("additional_sites", []))
@@ -393,7 +466,22 @@ def owned_body(native, row):
     return address, body
 
 
-def verify_init_runtime(disc, inventory, native, shared, dispatcher):
+def verify_init_reference(name, proof, init_native, init_owner, shared, native):
+    """Authenticate a native-only INIT target between two whole owned neighbours."""
+    address, size = int(proof["address"], 16), proof["size"]
+    before, previous = init_owner(proof["preceding"])
+    after, _ = init_owner(proof["following"])
+    check((before + len(previous), after), (address, address + size), "BNR native INIT callee extent")
+    caller = shared[proof["caller"]]
+    check(caller["linker_symbols"][name], proof["address"], "BNR MAIN caller names INIT target")
+    _, caller_body = owned_body(native, caller)
+    check(word(caller_body, proof["call_offset"]), direct_call(address), "BNR native INIT reference JAL")
+    body = init_native(address, size)
+    check(sha256(body), proof["target_sha256"], "BNR native INIT reference SHA256")
+    return address, body
+
+
+def verify_init_runtime(disc, inventory, native, shared, dispatcher, references):
     runtime = json.loads(LEVEL_FUNCTIONS.read_text())["runtime_evidence"]
     init_base = int(runtime["init_load_address"], 16)
     file = inventory["BIN/INIT.OVL"]
@@ -450,10 +538,68 @@ def verify_init_runtime(disc, inventory, native, shared, dispatcher):
           (0x26E60008, 0x8EE20000, 0x0040B821, 0x0040F809), "BNR relocation class and S7 entry")
     check(struct.unpack("<4I", native(0x80010000, 16)),
           (0x3C088003, 0x2508AA18, 0x01000008, 0), "BNR MAIN relocation trampoline")
-    return init_owner
+    def init_target(name):
+        if name in references:
+            return verify_init_reference(name, references[name], init_native, init_owner, shared, native)
+        return init_owner(name)
+
+    return init_target
 
 
-def verify_dispatch_entry(module, row, native, init_owner):
+def verify_dispatch_route(row, payload, code_end, kinds):
+    """Prove the entry dispatcher selects this kind and passes its message to a local handler."""
+    route = row["dispatch_route"]
+    site, kind = route["site"], route["kind"]
+    target = row["file_offset"]
+    if (kind not in kinds or site & 3 or not 20 <= site < site + 8 < target < code_end
+            or target & 3 or row["size"] + target > code_end):
+        raise ValueError("Invalid BNR delegated dispatch route")
+    if "kind_branch" in route:
+        guard = route["kind_branch"]
+        if not 12 <= guard < site - 8 or guard & 3:
+            raise ValueError("Invalid BNR delegated kind branch")
+        # PARA saves the message in a1 and branches directly to the tail BAL
+        # for a matching kind. The preceding path bypasses the call.
+        check(word(payload, 4), 0x00802821, "BNR dispatcher saves message in a1")
+        for offset in range(8, guard, 4):
+            instruction = word(payload, offset)
+            opcode = instruction >> 26
+            if opcode == 0 and instruction & 63 in (0, 0x21, 0x23):
+                destination = (instruction >> 11) & 31
+            elif opcode in (9, 15, 0x23, 0x24):
+                destination = (instruction >> 16) & 31
+            elif opcode == 0x2B:
+                continue
+            else:
+                raise ValueError("Unexpected instruction on BNR delegated message path")
+            if destination == 5:
+                raise ValueError("BNR delegated message pointer overwritten")
+        for offset in range(0, code_end, 4):
+            instruction = word(payload, offset)
+            if offset == guard or instruction >> 26 not in (1, 4, 5, 6, 7):
+                continue
+            destination = branch_target(instruction, offset)
+            if 4 <= destination <= guard + 4 or destination in (site, site + 4):
+                raise ValueError("Alternate entry into BNR matching-kind call path")
+        branch, bypass = word(payload, guard), word(payload, site - 8)
+        check(tuple(word(payload, guard + delta) for delta in (-8, -4, 4)),
+              (0x9042002A, 0x24030000 | kind, 0x24020009), "BNR dispatcher reads and compares kind")
+        if (branch >> 16 != 0x1043 or branch_target(branch, guard) != site
+                or bypass >> 16 != 0x0401 or not site + 4 < branch_target(bypass, site - 8) < target
+                or word(payload, site - 4) != 0 or word(payload, site + 4) != 0x00A02021):
+            raise ValueError("Invalid BNR matching-kind call path")
+    else:
+        # VEH saves a0 in s1. Nonmatching objects branch past the BAL.
+        check(word(payload, 8), 0x00808821, "BNR dispatcher message save")
+        check(tuple(word(payload, site + delta) for delta in (-20, -16, -12, -8, -4, 4)),
+              (0x24030000 | kind, 0x9053002A, 0x8452004A, 0x16630005, 0x24020009, 0x02202021),
+              "BNR dispatcher kind and argument")
+    call = word(payload, site)
+    if call >> 16 != 0x0411 or branch_target(call, site) != target:
+        raise ValueError("Invalid BNR delegated dispatch call")
+
+
+def verify_dispatch_entry(module, row, native, init_owner, payload):
     stub = int(module["class_name_address"], 16) - 24
     table = native(0x8010F0F0, 256 * 4)
     kinds = [i for i in range(256) if word(table, i * 4) == stub]
@@ -464,6 +610,8 @@ def verify_dispatch_entry(module, row, native, init_owner):
           (0x3C088001, 0x35080000, 0x01002809, 0), "BNR class relocation stub")
     check(sha256(native(stub, 16 + 8 + len(module["id"]) + 1)), row["incoming_sha256"],
           "BNR class descriptor and stub SHA256")
+    if row["file_offset"]:
+        verify_dispatch_route(row, payload, int(module["code"]["end"], 16), kinds)
     for call in init_calls(row):
         symbol = call["symbol"]
         address, _ = init_owner(symbol)
@@ -513,7 +661,8 @@ def verify_originals(modules, image, executable):
     for symbol, proof in references.items():
         verify_main_reference(symbol, proof, shared, native)
     if any("init_call" in row for module in modules for row in module.get("functions", [])):
-        init_owner = verify_init_runtime(disc, inventory, native, shared, dispatcher)
+        init_owner = verify_init_runtime(disc, inventory, native, shared, dispatcher,
+                                         bnr.get("init_references", {}))
     if any("parts_callback" in row for module in modules for row in module.get("functions", [])):
         consumer = shared["ObjectHierarchialPartsProcessing"]
         parts_address = int(consumer["address"], 16)
@@ -558,7 +707,7 @@ def verify_originals(modules, image, executable):
             code_end = int(module["code"]["end"], 16)
             for row in rows:
                 start = row["file_offset"]
-                module_byte_offsets(row, code_end, len(payload))
+                module_data_offsets(row, code_end, len(payload), by_name)
                 verify_body(row, payload[start:start + row["size"]],
                             local_call_targets(row, by_name, code_end))
                 if "timer_registrar" in row:
@@ -566,7 +715,7 @@ def verify_originals(modules, image, executable):
                 elif "parts_callback" in row:
                     verify_parts_callback(row, payload, code_end, parts_address)
                 elif "init_call" in row:
-                    verify_dispatch_entry(module, row, native, init_owner)
+                    verify_dispatch_entry(module, row, native, init_owner, payload)
                 else:
                     verify_relative_entry(row, payload, code_end)
                 for symbol in row["call_sites"]:
@@ -613,14 +762,18 @@ def build_worker(modules):
                     function["assembler_flags"] = [
                         *row.get("assembler_flags", []), "--pic-local-calls=" + ",".join(sorted(local))
                     ]
-                offsets = module_byte_offsets(row, code_end, module["file_size"])
+                offsets = module_data_offsets(row, code_end, module["file_size"], by_name)
                 if offsets:
                     function["linker_symbols"] = dict(function["linker_symbols"], _gp=f"0x{base:08X}",
                         **{symbol: f"0x{base + offset:08X}" for symbol, offset in offsets.items()})
                     function["compiler_extra_flags"] = [*row.get("compiler_extra_flags", []), "-ffixed-$23"]
-                    function["assembler_flags"] = [
-                        *function.get("assembler_flags", []), "--module-byte-loads=" + ",".join(sorted(offsets))
-                    ]
+                    flags = list(function.get("assembler_flags", []))
+                    if row.get("module_byte_loads"):
+                        flags.append("--module-byte-loads=" + ",".join(sorted(row["module_byte_loads"])))
+                    references = set(row.get("module_word_references", {})) | set(row.get("module_callback_addresses", {}))
+                    if references:
+                        flags.append("--module-word-references=" + ",".join(sorted(references)))
+                    function["assembler_flags"] = flags
                 functions.append(function)
             match_shared.compile_worker(dict(manifest, functions=functions))
             for row in rows:
