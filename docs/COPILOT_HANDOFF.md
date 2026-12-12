@@ -1,5 +1,15 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## Display defaults in the MAIN text range
+
+US code is **915,568 / 1,150,180 bytes (79.60%)** across 3,091
+placements. The matched instruction count is unchanged. Following
+SF1 `c3ad730a` and SF2 `c98527cc`, the display words between the return
+at `0x8001D798` and the next entry at `0x8001D7B0` are excluded from
+code. The flash and ambient initializers add eight verified data bytes.
+Two runtime slots receive no credit. See [the SF3 references](DATA.md#display-defaults-embedded-in-text).
+
+
 ## Complete US vehicle and parachute modules, movement and HUD markers
 
 US code now matches **915,568 / 1,150,196 bytes (79.60%)** across 3,091

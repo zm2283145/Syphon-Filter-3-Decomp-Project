@@ -36,6 +36,9 @@ class DataProgressTests(unittest.TestCase):
         self.assertEqual([(a, b) for a, b, _ in rows], [
             (0x800112FC, 0x8001132C),
             (0x8001CD9C, 0x8001CDA0),
+            (0x8001D7A0, 0x8001D7A4),
+            (0x8001D7A4, 0x8001D7A8),
+            (0x8001D7A8, 0x8001D7B0),
             (0x800784F4, 0x80078554),
             (0x8009BDEC, 0x8009BDF0),
             (0x8009BF68, 0x8009BF70),
@@ -43,7 +46,7 @@ class DataProgressTests(unittest.TestCase):
             (0x800C6168, 0x800F2980),
         ])
         self.assertEqual(data_progress.main_code_total(0x80010000, 0x8010B510),
-                         1029392 - 182296 - 48 - 16 - 96 - 384)
+                         1029392 - 182296 - 48 - 16 - 96 - 384 - 16)
         self.assertEqual(data_progress.main_code_categories(start),
                          ["main_code", "sdk_library"])
 
@@ -51,8 +54,24 @@ class DataProgressTests(unittest.TestCase):
         units = data_progress.extra_data_units()
         embedded = [u for u in units if "main_text_data" in u["categories"]]
         self.assertEqual([(u["address"], u["size"], u["symbol"], u["recovered"])
-                          for u in embedded], [(0x800C1184, 384, "_nrm_dat", True)])
+                          for u in embedded], [
+            (0x800C1184, 384, "_nrm_dat", True),
+            (0x8001D7A0, 4, "gFlashIntensity", True),
+            (0x8001D7A4, 4, "gAmbientLight", True),
+        ])
+        self.assertFalse(any(0x8001D7A8 <= u.get("address", 0) < 0x8001D7B0 for u in units))
         self.assertFalse(any(u.get("address") == 0x800784F4 for u in units))
+
+    def test_embedded_display_words_match_their_recovered_users(self):
+        root = Path(__file__).resolve().parents[1]
+        rows = json.loads((root / "config/shared_functions.json").read_text(encoding="utf-8"))["functions"]
+        data = {u["symbol"]: u for u in data_progress.embedded_data_units()}
+        for name, value in (("gFlashIntensity", 110), ("gAmbientLight", 0x0F0F0F)):
+            with self.subTest(symbol=name):
+                addresses = {int(r["linker_symbols"][name], 16) for r in rows
+                             if name in r.get("linker_symbols", {})}
+                self.assertEqual(addresses, {data[name]["address"]})
+                self.assertEqual(data[name]["target_sha256"], data_progress.sha256(struct.pack("<I", value)))
 
     def test_normalization_table_obeys_exact_reciprocal_square_root_formula(self):
         root = Path(__file__).resolve().parents[1]
@@ -92,9 +111,10 @@ class DataProgressTests(unittest.TestCase):
     def test_embedded_exclusion_alone_grants_no_data_credit(self):
         with patch.object(data_progress, "data_objects", return_value={"objects": []}):
             units = data_progress.embedded_data_units()
-        self.assertEqual(len(units), 1)
-        self.assertFalse(units[0]["recovered"])
-        self.assertNotIn("target_sha256", units[0])
+        self.assertEqual([u["symbol"] for u in units], ["_nrm_dat", "gFlashIntensity", "gAmbientLight"])
+        for unit in units:
+            self.assertFalse(unit["recovered"])
+            self.assertNotIn("target_sha256", unit)
 
     def test_partial_main_code_exclusions_reject_recovered_rows(self):
         config = {"code_start": "0x8009BDF0", "code_end_exclusive": "0x8009BF68",

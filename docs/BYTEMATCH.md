@@ -156,7 +156,7 @@ hashes do not. Do not edit stored hashes to conceal an EOL mismatch.
 ## Main-code exclusions
 
 `config/main_code_exclusions.json` lists ranges inside the core code range that
-are not code; `tools/matching.py` emits no objdiff unit for them and
+are excluded from code. Only named data ranges have separate data units.
 `bytematch.py` verifies each range's SHA-256 against the retail EXE and
 subtracts it from the `main_code` total (the provenance pins the file's hash).
 
@@ -171,6 +171,13 @@ allocation pointer `gSortInfo[0]` at `0x8001CD9C`. These 16 bytes contain zeros
 on disc and receive their values at runtime. The exclusion manifest records
 their load/store evidence and retail hashes. Like the `_patch1Array` work
 buffer, these slots receive neither code nor initialized-data credit.
+
+Four display words at `0x8001D7A0` through `0x8001D7AF` are excluded
+from code. The first two hold the flash intensity and ambient light
+defaults, adding eight initialized bytes to `main_text_data`. The other
+two are cleared at runtime and remain uncredited. The [display
+references](DATA.md#display-defaults-embedded-in-text) establish the
+boundary independently of the SF2 comparison.
 
 The normalized-vector lookup table `_nrm_dat` occupies 384 retail bytes at
 `0x800C1184`. Its halfwords are initialized on disc, and `main_text_data`
@@ -195,7 +202,7 @@ Besides code, the report tracks (see [DATA](DATA.md), [SDK](SDK.md) and
 
 | Category | Content |
 | --- | --- |
-| `main_data` | MAIN `.rdata` + `.data` + `.sdata`, 93,384 bytes (`main_rdata`, `main_idata`, `main_sdata` split it by section) |
+| `main_data` | 93,776 bytes across `.rdata`, `.data`, `.sdata` and 392 initialized bytes embedded in text (`main_text_data`) |
 | `level_overlay_data` | scoped data in the five unique retail FOG level modules |
 | `sdk_library` | MAIN library region, 101,264 bytes, plus the 4,428 verified MOVIE SDK bytes |
 | `level_script` | the 19 FOG `<LEVEL>.SS` script bytecode files, 145,916 bytes |

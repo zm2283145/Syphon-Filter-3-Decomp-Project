@@ -6,7 +6,7 @@ reconstructed from the startup code and the SF2 prototype `SYPHON.MAP`.
 
 | Range (exclusive end) | Bytes | Content | ByteMatch |
 | --- | ---: | --- | --- |
-| `0x80010000`-`0x8010B510` | 1,029,392 | core `.text` (incl. the 182,296-byte animation HOG at `0x800C6168`) | `main_code` (847,096 bytes after the HOG exclusion) |
+| `0x80010000`-`0x8010B510` | 1,029,392 | core `.text` (incl. the 182,296-byte animation HOG at `0x800C6168`) | `main_code` (846,536 bytes after all code exclusions) |
 | `0x8010B510`-`0x8010EF00` | 14,832 | `.rdata`: string literals, jump tables, const tables | `main_data`, `main_rdata` |
 | `0x8010EF00`-`0x80121938` | 76,344 | `.data`: initialized globals and tables | `main_data`, `main_idata` |
 | `0x80121938`-`0x801221D8` | 2,208 | `.sdata`: gp-relative small initialized globals | `main_data`, `main_sdata` |
@@ -16,9 +16,10 @@ reconstructed from the startup code and the SF2 prototype `SYPHON.MAP`.
 | `0x8018B338`-`0x801AB4A0` | 131,432 | embedded effect TIM HOG + padding | excluded (archive) |
 | `0x801AB4A0`-`0x801DC000` | 199,520 | embedded XLOAD bundle HOG (nests the TITLE HOG and an INIT.OVL copy) + padding | excluded (archive) |
 
-All 93,384 initialized-data bytes are target-only objdiff data units until a
-source file reproduces them. Code totals and percentages are unaffected:
-data units carry no code bytes and the `main_code` category is unchanged.
+The three contiguous initialized sections contain 93,384 bytes. Adding
+392 initialized bytes embedded in text brings the MAIN data scope to
+93,776 bytes. Each object earns credit when its source reproduces its
+entire retail allocation.
 
 ## Boundary evidence
 
@@ -106,6 +107,23 @@ target-only.
 Element types are storage widths (`unsigned int`/`short`/`char`) unless the
 layout is known; the original struct declarations are still to be written.
 Unidentified data is not dumped as anonymous byte arrays: it stays unmatched.
+
+## Display defaults embedded in text
+
+SF2 `c98527cc` identifies three display words after a return and its
+delay slot. SF3 matches those first 12 bytes and has an additional
+writable word before the next owned routine at `0x8001D7B0`. No direct
+branch, jump or call enters the 16-byte interval in the US executable.
+
+| US address | Initial value | Evidence |
+| --- | --- | --- |
+| `0x8001D7A0` | 110 | `EGSDisplaySetFlashTime` writes `gFlashIntensity[0]` at `0x80016E5C`. The sector sorter reads it at `0x8001EA0C`. |
+| `0x8001D7A4` | `0x000F0F0F` | The save and load routines read and write `gAmbientLight` at `0x800B0A6C` and `0x800B0D38`. |
+| `0x8001D7A8`, `0x8001D7AC` | Zero | The display code clears each word at `0x800134C0` and `0x800134C8`. |
+
+`src/data/display_globals.c` reproduces the two initialized defaults.
+The two zeroed slots follow the same accounting as the runtime pointer
+at `0x8001CD9C`. They receive no code or initialized-data credit.
 
 ## Normalization table embedded in text
 

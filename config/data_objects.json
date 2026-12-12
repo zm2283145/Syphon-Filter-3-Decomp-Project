@@ -18397,6 +18397,26 @@
       "source_path": "src/data/nrm_dat.c",
       "linker_symbols": {},
       "provenance": "Complete reciprocal square-root table: entry n-64 equals floor(32768/sqrt(n)) for n64..255, regenerated using exact integer square roots independently of retail data. LOSVectorNormal indexes signed halfwords after squared-length normalization and subtracting64. SF2 prototype MAP names _nrm_dat and its complete table matches retail; existing pinned named main-code exclusion owns exactly384data bytes. No code, alignment or runtime reservation credit."
+    },
+    {
+      "name": "gFlashIntensity",
+      "section": "text",
+      "address": "0x8001D7A0",
+      "size": 4,
+      "target_sha256": "3f56473d402a3176f3cb8bbe1a85ae9805d876cb1a8398188774c6afc929cb8b",
+      "source_path": "src/data/display_globals.c",
+      "linker_symbols": {},
+      "provenance": "Initial flash intensity. EGSDisplaySetFlashTime stores at 0x80016E5C and EGSDisplaySortSector loads at 0x8001EA0C. The preceding return and delay slot at 0x8001D798/9C end before the word. The SF2 display globals from c98527cc and the recovered SF3 symbol bindings agree."
+    },
+    {
+      "name": "gAmbientLight",
+      "section": "text",
+      "address": "0x8001D7A4",
+      "size": 4,
+      "target_sha256": "f62a189bbc9901b9bfe27e2299e8edb014560cdd50c0b2095f9b2608414736b5",
+      "source_path": "src/data/display_globals.c",
+      "linker_symbols": {},
+      "provenance": "Packed ambient light with three channels set to 15. SavePrepareMemoryCardSave reads the word at 0x800B0A6C. SaveMemoryCardLoaded writes the replicated channel value at 0x800B0D38. The SF2 display globals from c98527cc and the recovered SF3 symbol bindings agree."
     }
   ]
 }
