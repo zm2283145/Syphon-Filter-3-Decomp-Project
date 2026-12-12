@@ -52,6 +52,32 @@
   },
   "functions": [
     {
+      "name": "iProcessActionReqList",
+      "source_path": "src/recovered/cas_process_action_requests.c",
+      "address": "0x800447B4",
+      "size": 988,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "CASGetAnimSequence": "0x8004331C",
+        "iCASGetAnimSeqState": "0x8004388C",
+        "iCASIsActionValid": "0x8004345C",
+        "iCASProcessAnim": "0x80043E98",
+        "iCASUpdateActionData": "0x80043554",
+        "SysPostMessage": "0x8002B608",
+        "gCASActionDataList": "0x8012F480",
+        "casPendingFlags": "0x8012F3E8",
+        "gCASFuncList": "0x80115EE4"
+      },
+      "target_sha256": "cb892494d61a631afccd45fc608c2bff25aa37e22d6305c9ffec840bc7a15ecb",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "source_provenance": "MIT SF2 iProcessActionReqList at 0a3d980de2ef43bdd3bfe74490d1d7f02a1991cb (blob c5a3810769f11d6b9a5cb90f6c7b0bfcea872117). SF2 prototype map names the loop. Packed US retail CASProcess calls the entry at 0x80044CF0. All six direct providers and three address bindings verified. Its call at 0x80044940 passes the object, action, animation pair and state to the independently bounded iCASProcessAnim at 0x80043E98, which receives reference-only credit. The next owned routine starts at 0x80044B90."
+    },
+    {
       "name": "__relocDispatch",
       "source_path": "src/recovered/reloc_dispatch.c",
       "source_project": "sf3",
@@ -370,6 +396,7 @@
         "displayMonitors": "0x80123660",
         "EGSDisplayFlushCamera": "0x80017D88"
       },
+      "unowned_alignment_pad": {"bytes": 4},
       "target_sha256": "2678b7353497119ec6e19ca127c78c7edae90f9a384835b932a4455d2fb85851",
       "source_provenance": "Fresh SF3 C with the existing EGSDisplayStopLevel binding name (also bound as EGSDisplayStopMonitors). Packed MAIN proof checks calls from iSysStartState and GameSysLevelStop and the owned EGSDisplayFlushCamera provider."
     },
@@ -56624,6 +56651,26 @@
       "source_commit": "017f926afd333bda870afa8dc512705cb54c1d21",
       "name_source": "Descriptive SF3 name for SF2 MainFunction_800C2350, confirmed by the exact SF3 InterfaceSetupBorder caller.",
       "source_provenance": "MIT-licensed SF2 packet construction helper, linked against the SF3 textured quad packet builder and independently matched to SF3 retail."
+    },
+    {
+      "name": "iCollisionGobj2Faces",
+      "source_path": "src/recovered/collision_gobj_two_faces.c",
+      "address": "0x800916DC",
+      "size": 736,
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "iCollisionGobjUpdateDetectorsInfo": "0x80091A7C",
+        "iCollisionGobjUpdateStiffDetectorInfo": "0x80091D88",
+        "CollisionGobjSetPushDetector": "0x800919BC",
+        "MovementGobjUpdateVelocity": "0x8006A654",
+        "CollisionPhysicsGobj_DetectorMotion": "0x80099420",
+        "CollisionGobjStiffDetector2Faces": "0x800B8E60"
+      },
+      "target_sha256": "576c539fb4e593bf039e8e303483ee6d62f1c5f376842a54b5f423ac2e16d8f2",
+      "source_project": "sf2",
+      "source_commit": "ec5efa570417c2dc6f6c2ab439a1e446b90cb58b",
+      "name_source": "SF2 SYPHON.MAP name, corroborated by the matched SF3 detector-motion caller and immediately following CollisionGobjSetPushDetector.",
+      "source_provenance": "MIT SF2 sf2_collision_two_faces.c (blob 8c5a3381e3fc6a7dc88dce83354a74ce7a6f3741). The SF3 retail caller at 0x80093A6C selects the entry between EGSCollideGetTransformedBox and CollisionGobjSetPushDetector. SF2 January PSRM0135.10 and its SYPHON.MAP bind calls at +0x7C/+0xA4 to CollisionPhysicsGobj_DetectorMotion and +0x23C to CollisionGobjStiffDetector2Faces. SF3 calls select [0x80099420,0x80099A94) and [0x800B8E60,0x800B9C64), respectively, each with independent entry and return, adjacent owned neighbors and no external interior transfer in MAIN game text. The first receives the object, zero, detector, face list and count; the second receives the object, detector, INT32_MAX, face list and count pointer. These references confer no provider credit. On PS1 only, gcc needs a $5 detector variable, an empty constraint on the fallback detector and an empty constraint on the disabled branch value. The linked caller owns exactly 736 bytes, with no alignment fill or allocated data."
     }
   ]
 }

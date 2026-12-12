@@ -50,7 +50,7 @@ def load_manifest():
 
 def library_routines(lib_dir):
     table = {}
-    for path in sorted(Path(lib_dir).glob("*.LIB")):
+    for path in sorted(Path(lib_dir).glob("*.[Ll][Ii][Bb]")):
         for module in psyq_lib.parse_lib(path.read_bytes()):
             for sid, section in module.obj.sections.items():
                 if section.name != ".text":

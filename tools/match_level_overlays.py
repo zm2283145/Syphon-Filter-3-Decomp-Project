@@ -20,6 +20,15 @@ def digest(data):
 def verify_function_bindings(row, body):
     if len(body) != row["size"] or digest(body) != row["target_sha256"]:
         raise ValueError("Original complete level function fingerprint changed")
+    if row.get("expanded_div_offset") is not None:
+        words = struct.unpack_from("<11I", body, row["expanded_div_offset"])
+        dividend, divisor = (words[0] >> 21) & 31, (words[0] >> 16) & 31
+        # ASPSX signed remainder includes both zero and INT_MIN / -1 checks.
+        guards = (0x14000002 | divisor << 21, 0, 0x0007000D, 0x2401FFFF,
+                  0x14010004 | divisor << 21, 0x3C018000,
+                  0x14010002 | dividend << 21, 0, 0x0006000D)
+        if words[0] & 0xFC00FFFF != 0x1A or words[1:10] != guards or words[10] & ~0xF800 != 0x10:
+            raise ValueError("Native signed remainder expansion changed")
     for name, sites in row["symbol_sites"].items():
         reference = row.get("function_references", {}).get(name)
         if reference is not None and reference.get("binding", "call") == "call":
@@ -28,7 +37,14 @@ def verify_function_bindings(row, body):
             if instruction != 0x0C000000 | ((target & 0x0FFFFFFF) >> 2):
                 raise ValueError("Native level direct-call binding changed")
             continue
-        upper, store = (int.from_bytes(body[i:i + 4], "little") for i in sites)
+        upper = int.from_bytes(body[sites[0]:sites[0] + 4], "little")
+        store = int.from_bytes(body[sites[-1]:sites[-1] + 4], "little")
+        if len(sites) == 3:
+            add = int.from_bytes(body[sites[1]:sites[1] + 4], "little")
+            base, index = (upper >> 16) & 31, (add >> 16) & 31
+            if (not base or not index or index == base
+                    or add != (base << 21 | index << 16 | base << 11 | 0x21)):
+                raise ValueError("Native indexed read requires addu base, base, index")
         low = store & 0xFFFF
         low = low - 0x10000 if low & 0x8000 else low
         address = ((upper & 0xFFFF) << 16) + low

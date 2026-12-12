@@ -137,7 +137,12 @@ def level_functions():
                 or not (ROOT / source).resolve().is_relative_to(ROOT.resolve())
                 or not (ROOT / source).is_file()):
             raise ValueError("Invalid level C source path")
-        if row["compiler"] not in {"gcc-2.7.2-cdk", "gcc-2.7.2-psx"} or row["assembler_flags"] != []:
+        div_site = row.get("expanded_div_offset")
+        if div_site is not None and (type(div_site) is not int or div_site < 0 or div_site & 3
+                                     or div_site + 44 > size):
+            raise ValueError("Invalid native signed divide sequence offset")
+        flags = ["--expand-div"] if div_site is not None else []
+        if row["compiler"] not in {"gcc-2.7.2-cdk", "gcc-2.7.2-psx"} or row["assembler_flags"] != flags:
             raise ValueError("Level C must preserve its qualified compiler profile")
         if (len(row["target_sha256"]) != 64
                 or any(c not in "0123456789abcdef" for c in row["target_sha256"])):
@@ -231,8 +236,10 @@ def level_functions():
                 valid_region = int(bss["start"], 16) <= absolute and absolute + width <= int(bss["end"], 16)
             else:
                 valid_region = in_module_data or in_main_noncode
-            if (len(sites) != 2 or any(type(i) is not int or i < 0
-                                              or i & 3 or i + 4 > row["size"] for i in sites)
+            indexed_read = name in reads and len(sites) == 3
+            if ((len(sites) != 2 and not indexed_read)
+                    or any(type(i) is not int or i < 0 or i & 3 or i + 4 > row["size"] for i in sites)
+                    or (indexed_read and sites != [sites[0], sites[0] + 4, sites[0] + 8])
                     or absolute % width or not valid_region):
                 raise ValueError("Invalid level data binding or minimum write view")
     for ranges in intervals.values():

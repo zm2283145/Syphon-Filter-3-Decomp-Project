@@ -20,11 +20,11 @@ class LevelOverlayTests(unittest.TestCase):
     def test_partitions_unique_modules_without_data_or_copy_credit(self):
         units = progress.level_overlay_units()
         self.assertEqual(sum(row["size"] for row in units), 9748)
-        self.assertEqual(sum(row["size"] for row in units if row["recovered"]), 5192)
-        self.assertEqual(sum(row["recovered"] for row in units), 18)
+        self.assertEqual(sum(row["size"] for row in units if row["recovered"]), 5720)
+        self.assertEqual(sum(row["recovered"] for row in units), 19)
         self.assertEqual(sum(row["size"] for row in units if row["file"] == "FOG/GENERIC.OVL"), 8)
         self.assertEqual(progress.category_totals(units, 0, 0)["level_overlay_code"],
-                         [9748, 5192, 0, 0])
+                         [9748, 5720, 0, 0])
         for module in progress.level_modules():
             ranges = [(row["offset"], row["offset"] + row["size"])
                       for row in units if row["file"] == "FOG/" + module["name"]]
@@ -39,11 +39,11 @@ class LevelOverlayTests(unittest.TestCase):
             matcher.build_worker(manifest)
         compiled = [call.args[0]["functions"] for call in compile_worker.call_args_list]
         self.assertEqual(len(compiled), 5)
-        self.assertEqual([len(rows) for rows in compiled], [1, 1, 3, 7, 6])
+        self.assertEqual([len(rows) for rows in compiled], [1, 1, 3, 7, 7])
         self.assertEqual([[row["address"] for row in rows] for rows in compiled],
                          [["0x80150978"], ["0x80150978"], ["0x80150978", "0x801510C4", "0x80150F54"],
                           ["0x80150D08", "0x80151454", "0x8015156C", "0x80151600", "0x801516EC", "0x80150990", "0x80150D30"],
-                          ["0x80150980", "0x80150D84", "0x80150E68", "0x80150EDC", "0x801515F4", "0x80150F68"]])
+                          ["0x80150980", "0x80150D84", "0x80150E68", "0x80150EDC", "0x801515F4", "0x80150F68", "0x801509BC"]])
         self.assertNotEqual(compiled[0][0]["module"], compiled[1][0]["module"])
 
     def test_rejects_wrong_module_extent_fingerprint_and_source(self):
@@ -100,6 +100,34 @@ class LevelOverlayTests(unittest.TestCase):
             changed_row = dict(row, target_sha256=hashlib.sha256(changed).hexdigest())
             with self.assertRaises(ValueError):
                 matcher.verify_function_bindings(changed_row, changed)
+
+    def test_native_indexed_read_needs_the_same_base_and_width(self):
+        row = {"size": 12, "symbol_sites": {"table": [0, 4, 8]},
+               "minimum_read_bytes": {"table": 4}, "linker_symbols": {"table": "0x80109234"}}
+        # lui t0,0x8011 / addu t0,t0,t1 / lw a0,-0x6DCC(t0)
+        words = [0x3C088011, 0x01094021, 0x8D049234]
+        def verify(instructions):
+            body = struct.pack("<3I", *instructions)
+            matcher.verify_function_bindings(dict(row, target_sha256=matcher.digest(body)), body)
+        verify(words)
+        for index, other in ((1, 0x01094023), (1, 0x01294021), (1, 0x01094821),
+                             (2, 0x8D249234), (2, 0x91049234)):
+            with self.subTest(index=index, word=other), self.assertRaises(ValueError):
+                verify(words[:index] + [other] + words[index + 1:])
+
+    def test_expanded_remainder_needs_both_native_guards(self):
+        row = {"size": 44, "expanded_div_offset": 0, "symbol_sites": {}}
+        # Synthetic signed remainder of a0 by a1, returning the result in t0.
+        words = [0x0085001A, 0x14A00002, 0, 0x0007000D, 0x2401FFFF, 0x14A10004,
+                 0x3C018000, 0x14810002, 0, 0x0006000D, 0x00004010]
+        def verify(instructions):
+            body = struct.pack("<11I", *instructions)
+            matcher.verify_function_bindings(dict(row, target_sha256=matcher.digest(body)), body)
+        verify(words)
+        for index, other in ((0, 0x0085001B), (1, 0x14800002), (3, 0),
+                             (7, 0x14A10002), (9, 0), (10, 0x00004012)):
+            with self.subTest(index=index, word=other), self.assertRaises(ValueError):
+                verify(words[:index] + [other] + words[index + 1:])
 
     def test_main_bss_write_requires_opt_in_and_stays_out_of_other_regions(self):
         symbol = "sf3_fog_object_event_hook"

@@ -1,5 +1,28 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## ARENA1 player cues and two SF2 MAIN ports
+
+The US retail report reaches **870,412 / 1,150,196 code bytes (75.68%)**.
+The three recovered routines add 2,252 bytes.
+
+| Retail location | Routine | Exact bytes |
+| --- | --- | ---: |
+| MAIN `0x800447B4` | `iProcessActionReqList` | 988 |
+| MAIN `0x800916DC` | `iCollisionGobj2Faces` | 736 |
+| ARENA1 `+0x6C` | `SF3FOG_Arena1PlayPlayerCue` | 528 |
+
+The two MAIN routines use MIT-licensed SF2 source. Their manifests record the
+native calls and each external binding. Four bytes of compiler fill following
+the action request loop are excluded. The packed ARENA1 caller at `+0xC30`
+selects the cue routine, which calls the retail random-number and XA playback
+routines. Its complete linked body matches the packed module.
+
+The private PsyQ 4.4 audit identified the 84-byte `movieCardResultCode` and
+92-byte `movieCardMakeDeviceName` as internal LIBMCRD code. Withdrawing those
+two US MOVIE game-C credits brings the net gain to **2,076 bytes**.
+The alignment ledger now records the four unowned fill bytes after
+`EGSDisplayStopLevel` at `0x8001701C`, where `EndFlash` begins.
+
 ## JUNGLE3 threat reaction
 
 `SF3FOG_Jungle3ReactToThreat` adds **1,828 unique US FOG code bytes**, reaching

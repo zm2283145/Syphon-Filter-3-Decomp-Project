@@ -883,6 +883,82 @@
         }
       },
       "source_provenance": "Independently authored from the complete JUNGLE3 +0x3E0..+0xB04 routine. Both already-owned native callers fingerprint this entry and whole extent. The pinned PSX build matches all 1828 bytes without assembly; volatile access is limited to the four observed reads of the existing NPC state link. All eleven MAIN callees and three registered JUNGLE3 callbacks are independently owned; address bindings add no data credit."
+    },
+    {
+      "name": "SF3FOG_Arena1PlayPlayerCue",
+      "module": "ARENA1.OVL",
+      "source_path": "src/recovered/fog_arena1_play_cue.c",
+      "source_project": "sf3_reconstruction_from_actual_retail_level_overlay",
+      "file_offset": 108,
+      "size": 528,
+      "sector_sha256": "806beea75ab8515bc37b2e216cf98462ec490ae092c71cac29a807bbc08bc505",
+      "target_sha256": "e19e0022c7b05ef2a2b2ea9e049c1e6a5ea5432bb7ab60bf5442a458fa62ce1b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "expanded_div_offset": 228,
+      "linker_symbols": {
+        "arenaPlayer": "0x8012D79C",
+        "arenaPlayer2": "0x8012DD30",
+        "arenaSelection": "0x8012D6B4",
+        "arenaCueGroups": "0x80151A00",
+        "arenaCuesPlayed": "0x80151AD8",
+        "rand": "0x800F6F60",
+        "SysPlayXA": "0x80090408"
+      },
+      "symbol_sites": {
+        "arenaPlayer": [
+          0,
+          4
+        ],
+        "arenaPlayer2": [
+          36,
+          40
+        ],
+        "arenaSelection": [
+          80,
+          84,
+          88
+        ],
+        "arenaCueGroups": [
+          112,
+          116,
+          120
+        ],
+        "arenaCuesPlayed": [
+          480,
+          484
+        ],
+        "rand": [
+          148
+        ],
+        "SysPlayXA": [
+          488
+        ]
+      },
+      "minimum_read_bytes": {
+        "arenaPlayer": 4,
+        "arenaPlayer2": 4,
+        "arenaSelection": 1,
+        "arenaCueGroups": 4
+      },
+      "minimum_write_bytes": {
+        "arenaCuesPlayed": 4
+      },
+      "function_references": {
+        "rand": {
+          "address": "0x800F6F60",
+          "size": 16,
+          "sha256": "018c824df1097cceaaa4001d02b61faaafe1e13c197a60f3e5428fe7befa50de"
+        },
+        "SysPlayXA": {
+          "address": "0x80090408",
+          "size": 924,
+          "sha256": "ec71d49b25fc65f6bfff0eef05faab269f85d0141d657bdc34b0610801cf9a37"
+        }
+      },
+      "source_provenance": "The retail ARENA1 JAL at +0xC30 selects +0x6C immediately after the matched reset routine. The return at +0x274 and delay slot at +0x278 precede the separate +0x27C stack frame. The two rand calls and SysPlayXA select established MAIN/SDK entries. The signed remainder at +0x150 carries the divide-by-zero and signed-overflow traps. The player selection byte uses a 68-byte stride and the cue group an 8-byte stride. Based on the local Copilot cue reconstruction and confirmed against the complete native function; the name describes the observed behavior."
     }
   ]
 }
