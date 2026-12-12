@@ -723,6 +723,51 @@
         }
       },
       "source_provenance": "Independently authored from packed JUNGLE3 +0x40..+0x3B8. The owned SF3FOG_Jungle3ObjectEvent registers this entry through npcSetupHooks. The entire routine matches under PSX, including the original prefix-record copies. Neither those data bindings nor the five already-owned MAIN callees receive new byte credit."
+    },
+    {
+      "name": "SF3FOG_Africa2TriggerChain",
+      "module": "AFRICA2.OVL",
+      "source_path": "src/recovered/fog_africa2_trigger_chain.c",
+      "source_project": "sf3_reconstruction_from_actual_retail_level_overlay",
+      "file_offset": 1540,
+      "size": 368,
+      "sector_sha256": "d472e1166102bcb5db9e58b8ed9b6281970aa3671de68f0c52dda04c729ffb63",
+      "target_sha256": "2167533fb17b512e8b716a0ec8cd8668ce3da90ec1f08c8091e49956cb767ee3",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "africaTriggerCount": "0x801511AC",
+        "africaSmokeActive": "0x801511B0",
+        "gExeTick": "0x80122354",
+        "africaObjectInfo": "0x80121BFC",
+        "africaObjects": "0x80121C00",
+        "PathGetVelocity": "0x8003AAB8",
+        "SysPostMessage": "0x8002B608"
+      },
+      "symbol_sites": {
+        "africaTriggerCount": [100, 104],
+        "africaSmokeActive": [0, 4],
+        "gExeTick": [56, 60],
+        "africaObjectInfo": [124, 128],
+        "africaObjects": [156, 160],
+        "PathGetVelocity": [200],
+        "SysPostMessage": [84]
+      },
+      "minimum_write_bytes": {"africaTriggerCount": 4},
+      "minimum_read_bytes": {
+        "africaSmokeActive": 4, "gExeTick": 4, "africaObjectInfo": 4, "africaObjects": 4
+      },
+      "function_references": {
+        "PathGetVelocity": {
+          "address": "0x8003AAB8", "size": 48,
+          "sha256": "1ac2a255d6e80ee4376c8f78596081c853f161061dbaef574e30f03414603bf9"
+        },
+        "SysPostMessage": {
+          "address": "0x8002B608", "size": 796,
+          "sha256": "bdb0e9daca60041398fa33fdc761f4c2fe4c2e21c520205e120c82a499ca356e"
+        }
+      },
+      "source_provenance": "Independently authored from packed AFRICA2 +0x604..+0x774. The native LUI/ADDIU at +0x454/+0x458 passes this entry to the MAIN scheduler called at +0x460. Both complete C builds match under the pinned CDK and PSX profiles. Only this routine is credited: the registering caller, data views and already-owned MAIN callees are unchanged."
     }
   ]
 }

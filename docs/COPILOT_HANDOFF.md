@@ -1,5 +1,13 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## AFRICA2 trigger chain
+
+`SF3FOG_Africa2TriggerChain` adds **368 unique US FOG code bytes**, reaching
+**866,508 / 1,150,196 (75.34%)**. The packed AFRICA2 scheduler call
+receives the callback at `+0x604`; the complete plain-C body matches under
+both pinned 2.7.2 compilers. Both direct MAIN callees already have ownership.
+No MAIN, SDK, data, or PAL credit is added.
+
 ## Matching round 149
 
 `SF3FOG_Jungle3FirstHook` adds **888 unique US FOG code bytes**, reaching
