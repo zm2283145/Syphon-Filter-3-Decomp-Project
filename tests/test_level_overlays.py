@@ -20,11 +20,11 @@ class LevelOverlayTests(unittest.TestCase):
     def test_partitions_unique_modules_without_data_or_copy_credit(self):
         units = progress.level_overlay_units()
         self.assertEqual(sum(row["size"] for row in units), 9748)
-        self.assertEqual(sum(row["size"] for row in units if row["recovered"]), 7628)
-        self.assertEqual(sum(row["recovered"] for row in units), 21)
+        self.assertEqual(sum(row["size"] for row in units if row["recovered"]), 9748)
+        self.assertEqual(sum(row["recovered"] for row in units), 23)
         self.assertEqual(sum(row["size"] for row in units if row["file"] == "FOG/GENERIC.OVL"), 8)
         self.assertEqual(progress.category_totals(units, 0, 0)["level_overlay_code"],
-                         [9748, 7628, 0, 0])
+                         [9748, 9748, 0, 0])
         for module in progress.level_modules():
             ranges = [(row["offset"], row["offset"] + row["size"])
                       for row in units if row["file"] == "FOG/" + module["name"]]
@@ -39,11 +39,11 @@ class LevelOverlayTests(unittest.TestCase):
             matcher.build_worker(manifest)
         compiled = [call.args[0]["functions"] for call in compile_worker.call_args_list]
         self.assertEqual(len(compiled), 5)
-        self.assertEqual([len(rows) for rows in compiled], [1, 1, 4, 7, 8])
+        self.assertEqual([len(rows) for rows in compiled], [1, 1, 4, 7, 10])
         self.assertEqual([[row["address"] for row in rows] for rows in compiled],
                          [["0x80150978"], ["0x80150978"], ["0x80150978", "0x801510C4", "0x80150F54", "0x80150998"],
                           ["0x80150D08", "0x80151454", "0x8015156C", "0x80151600", "0x801516EC", "0x80150990", "0x80150D30"],
-                          ["0x80150980", "0x80150D84", "0x80150E68", "0x80150EDC", "0x801515F4", "0x80150F68", "0x801509BC", "0x80150BCC"]])
+                          ["0x80150980", "0x80150D84", "0x80150E68", "0x80150EDC", "0x801515F4", "0x80150F68", "0x801509BC", "0x80150BCC", "0x80151680", "0x80151128"]])
         self.assertNotEqual(compiled[0][0]["module"], compiled[1][0]["module"])
 
     def test_level_call_can_select_authenticated_init_code(self):
@@ -127,7 +127,7 @@ class LevelOverlayTests(unittest.TestCase):
             with self.subTest(index=index, word=other), self.assertRaises(ValueError):
                 verify(words[:index] + [other] + words[index + 1:])
 
-    def test_expanded_remainder_needs_both_native_guards(self):
+    def test_expanded_division_checks_guards_and_result_register(self):
         row = {"size": 44, "expanded_div_offset": 0, "symbol_sites": {}}
         # Synthetic signed remainder of a0 by a1, returning the result in t0.
         words = [0x0085001A, 0x14A00002, 0, 0x0007000D, 0x2401FFFF, 0x14A10004,
@@ -140,6 +140,11 @@ class LevelOverlayTests(unittest.TestCase):
                              (7, 0x14A10002), (9, 0), (10, 0x00004012)):
             with self.subTest(index=index, word=other), self.assertRaises(ValueError):
                 verify(words[:index] + [other] + words[index + 1:])
+
+        row["expanded_div_result"] = "quotient"
+        verify(words[:-1] + [0x00004012])
+        with self.assertRaises(ValueError):
+            verify(words)
 
     def test_main_bss_write_requires_opt_in_and_stays_out_of_other_regions(self):
         symbol = "sf3_fog_object_event_hook"

@@ -6875,6 +6875,28 @@
       "unowned_alignment_pad": {"bytes": 4}
     },
     {
+      "name": "iFacelistTransformEmdGameObjectFaces",
+      "source_path": "src/recovered/face_list_transform_emd.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800BC194",
+      "size": 1220,
+      "target_sha256": "1daf172f1b9923300dafb282b05ad06d52fb8a5440a41438ba288f6c618abcca",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "PushMatrix": "0x800F3B10",
+        "SetRotMatrix": "0x80101CAC",
+        "SetTransMatrix": "0x80101C5C",
+        "RotTransSV": "0x80102FA4",
+        "ApplyRotMatrix": "0x80101C7C",
+        "PopMatrix": "0x800F3BB4"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "source_provenance": "MIT SF2 iFacelistTransformEmdGameObjectFaces at f7c7a638 (blob 43b54f7f2ee9e4e1f0a3e537b73b16d7748602fc). SF3 uses object-data offsets 0x120 and 0xF8. The packed US body lies between iFaceListNegateY and iFaceListCollectGameObjectPolys. All six SDK call targets, the native return and its delay slot are verified. Twelve trailing assembler alignment bytes are excluded."
+    },
+    {
       "name": "iFaceListCollectGameObjectPolys",
       "source_path": "src/recovered/face_list_prepare.c",
       "source_project": "sf3_reconstruction",
@@ -56861,6 +56883,86 @@
       "source_commit": "2defb29a4f6d17b98d13c897f6ffcb91f5973728",
       "name_source": "SF2 January SYPHON.MAP at 0x80054BBC. JoystickProcess calls the mapped entry at 0x8004F4E4; matching SF2 and SF3 retail call sites pass the game object and controller-input pointer.",
       "source_provenance": "MIT SF2 sf2_i_joystick_handle_directional_input.c (blob 8177c4bdff214da3a0b92a2dca27bacab8c36b24), adapted to SF3 movement offsets 244 and 248. The only external direct transfer in MAIN game text is the call at 0x8005116C. iJoystickHandleLongJump ends at the entry; the return and delay slot precede JoystickGobjTurn. The 20 native calls select 18 functions; 15 already have ownership. The consecutive stages iJoystickUpdateMovement [0x80053064,0x80053954), iJoystickUpdateCamera [0x80053954,0x80054AF8), and iJoystickUpdateMovementDirection [0x80055B84,0x800564AC) take the game object and are bounded by independent entries and returns. Their SF2 prototype names follow from the same ordered call sequence; these references confer no callee credit. All loads, moves, arithmetic and zero stores are expressed in C. PS1-only register bindings and empty tied-register constraints preserve native allocation and scheduling. The linked .text has 1,076 owned bytes and 12 unowned zero alignment bytes at the beginning of JoystickGobjTurn."
+    },
+    {
+      "name": "iTextAddStringCommon",
+      "address": "0x800A8F18",
+      "size": 1972,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/text_add_string_common.c",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gSystemTick,mStringCache"
+      ],
+      "linker_symbols": {
+        "mCurStringIndex": "0x80121F8C",
+        "mStringCache": "0x8013B878",
+        "mDashCoords": "0x80121FB4",
+        "mNextUpdate": "0x8012271C",
+        "gSystemTick": "0x801223B8",
+        "gTextCamera": "0x80122720",
+        "Textstrlen": "0x800A8E00",
+        "iTextAllocateSpriteBlock": "0x800A8E58",
+        "EGSDisplayAddChar": "0x80012834",
+        "iTextGetButton": "0x800AB858",
+        "iTextDeleteString": "0x800AB504",
+        "iMaybeTextUpdate": "0x800A8224",
+        "_gp": "0x80121938",
+        "iTextConvertCharToSprite": "0x800AB6CC"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "001901cdc4c7cc55f7b67afc5caec24cc11035d88c80163176d3538d687da2a5",
+      "source_project": "sf2",
+      "source_commit": "24b5236b6e22fd0cd9f38ee29419bd8f70992bee",
+      "name_source": "SF2 January SYPHON.MAP iTextAddStringCommon (0x800A4634), corroborated by four owned native SF3 callers and its position between iTextAllocateSpriteBlock and iTextGetWindowOffsets.",
+      "source_provenance": "MIT SF2 text_add_string_common.c, blob 9b5a289a76ebacd5c4b3b5c93fc8939a1857c09d, adapted from SF1 demo_map_matches.c at 60f93aad56c0ffe46636bd53f0e0023ce030e382. SF3 retains the drawable-character count: if it is nonpositive the anchor is the window x, otherwise it is the first glyph x. TextAddString, TextAddStringMulti, TextAddPersistentString and TextAddMovableString select the entry at 0x800A97F0, 0x800A9988, 0x800A9C68 and 0x800A9CFC respectively. Window, input text, tick duration and optional sprite buffer arrive in a0-a3; x/y cursor pointers occupy the fifth and sixth argument slots. No external direct transfer enters the interior in MAIN game text. All eight calls select seven independently owned functions. The plain C module matches all 1,972 bytes, with no inline assembly or fixed registers; 12 trailing zero bytes in its linked .text overlap the owned iTextGetWindowOffsets entry and are excluded."
+    },
+    {
+      "name": "PlayerUseCAS",
+      "address": "0x8003D708",
+      "size": 2168,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/player_use_cas.c",
+      "linker_symbols": {
+        "SysPostMessage": "0x8002B608",
+        "LevelRemoveContactMeiXingMsgForRadio": "0x8002F160",
+        "iPlayerUseCamera": "0x8003D594",
+        "WeaponFlameThrower": "0x800421BC",
+        "CASRequestAction": "0x80043DC4",
+        "ObjectTeleportPlayer": "0x80048E70",
+        "SniperModeHasNoZoomScope": "0x8004C0F0",
+        "JoystickDirInputDeactivate": "0x800516E0",
+        "JoystickCameraRequestGetBehind": "0x80057418",
+        "JoystickSetCamtrollerModeFixedPosition": "0x8005789C",
+        "InterfaceSetMode": "0x80062D10",
+        "WeaponSelect": "0x8006606C",
+        "SysSoundClearQueuedInterrupt": "0x80090A44",
+        "SysSoundIsXAQueued": "0x80090B64",
+        "UseGetFirstObjIDMsgID": "0x800ACFA8",
+        "PickupObjectOpenCrate": "0x800AE66C",
+        "PickupObjectIsNotMaxed": "0x800AE9E0",
+        "FriendlyGobjEdgeProcess": "0x800C0C88",
+        "gGobjArray": "0x80121C00",
+        "gameObjectsInfo": "0x80121BFC",
+        "gPlayerInfo": "0x8012D79C",
+        "sf_gPlayer2Info": "0x8012DD30",
+        "gSysInfo": "0x8012E2C4",
+        "particleTaserState": "0x80122514",
+        "gMissionFailed": "0x80122390"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "2f4bc0b382cc7ca81531bd2cc66d6cd2069e977f4bb7cccf5b4935e75634ed13",
+      "source_project": "sf2",
+      "rdata_address": "0x8010CD60",
+      "rdata_sha256": "b8a8b62f2d6c4bd4408d8bb7b3dbf1e179fd34f603cc0ec6183e3d09f768ec2c",
+      "source_commit": "4ea7526c2b5ad4ef5a19dc6486f4471fb966a5b0",
+      "name_source": "SF2 January SYPHON.MAP at 0x8003C9BC. In SF3, callback slot 8 at 0x80115F04 holds the entry between the owned iPlayerUseCamera and iPlayerOpenWeaponMenuCheck.",
+      "source_provenance": "Adapted from MIT SF2 player_use_cas.c (blob fc51fca9e12a4f85d00feb408e4876de2040feae), based on SF1 demo_map_matches.c at a4c59f9433e697312af1c3299a1bf527d348f20c. Native iCASProcessAnimDep loads the signed object ID and action argument into a0 and a1 at 0x800446DC/0x800446E0, then calls through 0x80115EE4 at 0x800446F4. All 34 direct calls select 18 owned providers. SF3 shifts inventory/player fields, checks mission failure, changes the flamethrower ID and interface mode, and changes the message dispatch and taser-dependent completion. The jump at 0x8003D9D0 uses all 17 entries of the already credited jtbl_8010CD60. No external direct transfer enters this body in MAIN game text. The matching C emits no assembly or register constraints. Eight linker alignment bytes at the following routine are excluded."
     }
   ]
 }

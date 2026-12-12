@@ -1,5 +1,27 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## Player actions, text layout, face transforms and retail vehicles and multiplayer
+
+US code now matches **902,304 / 1,150,196 bytes (78.45%)** across 3,079
+placements. These eight functions add 11,804 bytes.
+
+- MAIN gains `PlayerUseCAS` at `0x8003D708`, `iTextAddStringCommon` at
+  `0x800A8F18` and `iFacelistTransformEmdGameObjectFaces` at `0x800BC194`.
+  The 17-entry jump table for player actions was checked separately and
+  receives no additional credit. All four text callers share the recovered
+  six-argument declaration.
+- Retail OBJ_VEH gains crash handling at `+0xF7C`, path updates at
+  `+0x147C` and driving at `+0x16F8`. SF2 provided the starting points.
+  SF3 uses its own sound cue, table offsets and path tracking. The drive
+  routine retains the native conditional after the constant mode selection.
+- ARENA1 gains `MultiPlayerDoDeath` at `+0x7D8` and `MultiPlayerDamageRadius`
+  at `+0xD30`. All 9,748 currently scoped FOG code bytes match. The level
+  verifier distinguishes signed quotient and remainder sequences.
+
+The comparison used SF1 `a4c59f94` and SF2 `4ea7526c`. All eight ranges
+exclude linker fill. The overlays were checked against the packed US disc.
+
+
 ## CAS animation, shadow vertices and snow particles
 
 US code now matches **890,500 / 1,150,196 bytes (77.42%)** across 3,071

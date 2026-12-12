@@ -26,8 +26,9 @@ extern void ObjectTeleportPlayer(uint8_t *actor, int32_t id, int32_t sector, uin
 #define KEEP_ARENA_VALUE(value) ((void)(value))
 #endif
 
-void SF3FOG_Arena1ChooseSpawn(uint8_t *player, const ArenaActorPosition *opponent)
+void SF3FOG_Arena1ChooseSpawn(uint8_t *player, const void *otherPlayer, int32_t unusedFirstPlayer)
 {
+    const ArenaActorPosition *opponent = otherPlayer;
     int32_t candidates[20];
     ArenaPoint origin, position;
     /* The distance output begins at sp+0x80. Saved registers begin at sp+0x98. */

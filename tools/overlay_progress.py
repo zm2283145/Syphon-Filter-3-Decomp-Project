@@ -141,6 +141,8 @@ def level_functions():
         if div_site is not None and (type(div_site) is not int or div_site < 0 or div_site & 3
                                      or div_site + 44 > size):
             raise ValueError("Invalid native signed divide sequence offset")
+        if "expanded_div_result" in row and (div_site is None or row["expanded_div_result"] not in ("quotient", "remainder")):
+            raise ValueError("Invalid native signed divide result")
         flags = ["--expand-div"] if div_site is not None else []
         if row["compiler"] not in {"gcc-2.7.2-cdk", "gcc-2.7.2-psx"} or row["assembler_flags"] != flags:
             raise ValueError("Level C must preserve its qualified compiler profile")

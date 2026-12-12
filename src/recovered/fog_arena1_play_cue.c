@@ -11,7 +11,7 @@ extern uint32_t arenaCuesPlayed;
 extern int32_t rand(void);
 extern void SysPlayXA(int32_t id, uint8_t *actor, int32_t priority, int32_t unused, int32_t volume);
 
-void SF3FOG_Arena1PlayPlayerCue(void *player)
+void SF3FOG_Arena1PlayPlayerCue(void *player, int32_t unusedCue)
 {
     int32_t side, cue, i, probes;
     int32_t first, limit, bank;

@@ -24,12 +24,13 @@ def verify_function_bindings(row, body):
     if row.get("expanded_div_offset") is not None:
         words = struct.unpack_from("<11I", body, row["expanded_div_offset"])
         dividend, divisor = (words[0] >> 21) & 31, (words[0] >> 16) & 31
-        # ASPSX signed remainder includes both zero and INT_MIN / -1 checks.
+        # ASPSX signed division includes both zero and INT_MIN / -1 checks.
         guards = (0x14000002 | divisor << 21, 0, 0x0007000D, 0x2401FFFF,
                   0x14010004 | divisor << 21, 0x3C018000,
                   0x14010002 | dividend << 21, 0, 0x0006000D)
-        if words[0] & 0xFC00FFFF != 0x1A or words[1:10] != guards or words[10] & ~0xF800 != 0x10:
-            raise ValueError("Native signed remainder expansion changed")
+        result_op = 0x12 if row.get("expanded_div_result") == "quotient" else 0x10
+        if words[0] & 0xFC00FFFF != 0x1A or words[1:10] != guards or words[10] & ~0xF800 != result_op:
+            raise ValueError("Native signed divide expansion changed")
     for name, sites in row["symbol_sites"].items():
         reference = row.get("function_references", {}).get(name)
         if reference is not None and reference.get("binding", "call") == "call":

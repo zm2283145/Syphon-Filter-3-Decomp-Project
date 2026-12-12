@@ -1371,6 +1371,430 @@
         "bytes": 8
       },
       "source_provenance": "The packed ARENA1 call at +0xC24 selects +0x27C. The preceding cue selector returns at +0x274, and this routine returns at +0x42C with its delay slot at +0x430 before the owned +0x434 routine. It ranks eligible 76-byte object records by fuzzy XZ distance. The observed threshold computation is discarded; the prior spawn loses its 100-times distance bonus. Complete native callees have independent MAIN ownership. Based on the local SF3 Copilot spawn draft and the verified SF3 instruction flow. Matching-only register constraints emit no instructions; eight trailing zero alignment bytes remain unowned."
+    },
+    {
+      "name": "MultiPlayerDamageRadius",
+      "module": "ARENA1.OVL",
+      "source_path": "src/recovered/fog_arena1_damage_radius.c",
+      "source_project": "sf3_reconstruction_from_actual_retail_level_overlay",
+      "file_offset": 3376,
+      "size": 892,
+      "sector_sha256": "806beea75ab8515bc37b2e216cf98462ec490ae092c71cac29a807bbc08bc505",
+      "target_sha256": "7e3926e42a8be8673f889910630edabe1dd390aac6879523d5d6032bbc4bfd5b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "expanded_div_offset": 720,
+      "expanded_div_result": "quotient",
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "arenaDamageOrigin": "0x801227AC",
+        "gPlayerInfo": "0x8012D79C",
+        "losHitsSorted": "0x80139380",
+        "losSortedCount": "0x80122698",
+        "losMaxDistance": "0x801226BC",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027D88",
+        "_LOSPoint2Point": "0x80058608",
+        "DamageGOBJ": "0x8008DC04"
+      },
+      "symbol_sites": {
+        "gGobjArray": [
+          28,
+          32
+        ],
+        "arenaDamageOrigin": [
+          208,
+          212
+        ],
+        "gPlayerInfo": [
+          232,
+          236,
+          240
+        ],
+        "losHitsSorted": [
+          464,
+          468
+        ],
+        "losSortedCount": [
+          436,
+          440
+        ],
+        "losMaxDistance": [
+          472,
+          476
+        ],
+        "EGSGeometry_GetFuzzyDistancePoint2Point": [
+          324
+        ],
+        "_LOSPoint2Point": [
+          428
+        ],
+        "DamageGOBJ": [
+          816
+        ]
+      },
+      "minimum_read_bytes": {
+        "gGobjArray": 4,
+        "gPlayerInfo": 4,
+        "losSortedCount": 4,
+        "losMaxDistance": 2
+      },
+      "minimum_write_bytes": {
+        "arenaDamageOrigin": 4
+      },
+      "main_bss_writes": [
+        "arenaDamageOrigin"
+      ],
+      "data_address_views": {
+        "losHitsSorted": 4
+      },
+      "main_bss_address_views": [
+        "losHitsSorted"
+      ],
+      "function_references": {
+        "EGSGeometry_GetFuzzyDistancePoint2Point": {
+          "address": "0x80027D88",
+          "size": 148,
+          "sha256": "19d2325db192c73a62a944ca19b5a2c4d077c48f4f808e3599fe0f69255596b2"
+        },
+        "_LOSPoint2Point": {
+          "address": "0x80058608",
+          "size": 992,
+          "sha256": "dbbd791c18797ae36c9fba24df6a8afaecff4b8f26ec4e2c3123288039247d4d"
+        },
+        "DamageGOBJ": {
+          "address": "0x8008DC04",
+          "size": 1432,
+          "sha256": "4267ae6d58631af0646b39598b048e69891e421e5add41cdc4b244aedc901f27"
+        }
+      },
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "source_provenance": "The owned MAIN DamageExplosion issues the retail JAL to this entry at 0x8008ED90. The preceding ARENA1 function returns at +0xD28 with its delay slot at +0xD2C. This routine returns at +0x10A4 with delay slot +0x10A8, ending at the packed code/data boundary +0x10AC. It checks both players against an explosion radius and the sorted LOS hits, scales damage beyond the inner radius, and calls DamageGOBJ. All three MAIN callees have independent exact ownership. The signed division uses native zero and overflow guards and reads LO. The matching-only constraint on collision flags emits no instructions. The four trailing allocation bytes are unowned."
+    },
+    {
+      "name": "MultiPlayerDoDeath",
+      "module": "ARENA1.OVL",
+      "source_path": "src/recovered/fog_arena1_player_death.c",
+      "source_project": "sf2_reconstruction_adapted_to_sf3_retail_level_overlay",
+      "file_offset": 2008,
+      "size": 1228,
+      "sector_sha256": "806beea75ab8515bc37b2e216cf98462ec490ae092c71cac29a807bbc08bc505",
+      "target_sha256": "b906c10c9736bcaf016f42bc4c4993be7eee46aa238adf8d0bfecf59d3291e45",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "arena_result_owner": "0x80151ADC",
+        "gPlayerInfo": "0x8012D79C",
+        "sf_gPlayer2Info": "0x8012DD30",
+        "sf_mp_interface_801177dc": "0x801177DC",
+        "gLevData2": "0x80122414",
+        "gWeaponPickupAmmo": "0x80132B7C",
+        "gGameOptionFlags": "0x8012D6B4",
+        "arenaWinLimit": "0x8012D735",
+        "arenaScoreFormat": "0x80150978",
+        "gSystemTick": "0x801223B8",
+        "sprintf": "0x800F3170",
+        "TextReplaceString": "0x800AAC9C",
+        "CASReset": "0x80043AE4",
+        "EGSDisplayQueueInterrupt": "0x800137C8",
+        "EGSCameraSetReferenceAnim": "0x800160E8",
+        "GameCameraResetModeToDefault": "0x800335E8",
+        "InterfaceSetMode": "0x80062D10",
+        "InterfaceSetDoneCallback": "0x800592A4",
+        "JoystickInfoReset": "0x80050998",
+        "CobjForceExitFromHotboxesInActiveSectors": "0x8009AC08",
+        "SF3FOG_Arena1ClearInteraction": "0x80150F68",
+        "WeaponDrop": "0x80066208",
+        "WeaponSetAmmo": "0x800658FC",
+        "WeaponAdd": "0x800654E4",
+        "PlayerCASInit": "0x8003B178",
+        "WeaponSelect": "0x8006606C",
+        "WeaponReplace": "0x80065E10",
+        "InterfaceWeaponChange": "0x8005E590",
+        "SF3FOG_Arena1ChooseSpawn": "0x80150BCC",
+        "SF3FOG_Arena1PlayPlayerCue": "0x801509BC",
+        "iPlayerRequestAction90": "0x8003B34C",
+        "SF3FOG_Arena1ResetObject_58C": "0x80150EDC",
+        "SF3FOG_Arena1Done": "0x80150D84",
+        "SF3FOG_Arena1SetupObject_518": "0x80150E68"
+      },
+      "symbol_sites": {
+        "arena_result_owner": [
+          660,
+          664
+        ],
+        "gPlayerInfo": [
+          48,
+          52
+        ],
+        "sf_gPlayer2Info": [
+          80,
+          84
+        ],
+        "sf_mp_interface_801177dc": [
+          96,
+          100
+        ],
+        "gLevData2": [
+          808,
+          812
+        ],
+        "gWeaponPickupAmmo": [
+          900,
+          904,
+          908
+        ],
+        "gGameOptionFlags": [
+          148,
+          152,
+          156
+        ],
+        "arenaWinLimit": [
+          336,
+          340
+        ],
+        "arenaScoreFormat": [
+          304,
+          308
+        ],
+        "gSystemTick": [
+          120,
+          124
+        ],
+        "sprintf": [
+          312
+        ],
+        "TextReplaceString": [
+          324
+        ],
+        "CASReset": [
+          388
+        ],
+        "EGSDisplayQueueInterrupt": [
+          408
+        ],
+        "EGSCameraSetReferenceAnim": [
+          436
+        ],
+        "GameCameraResetModeToDefault": [
+          496
+        ],
+        "InterfaceSetMode": [
+          624
+        ],
+        "InterfaceSetDoneCallback": [
+          652
+        ],
+        "JoystickInfoReset": [
+          680
+        ],
+        "CobjForceExitFromHotboxesInActiveSectors": [
+          688
+        ],
+        "SF3FOG_Arena1ClearInteraction": [
+          700
+        ],
+        "WeaponDrop": [
+          756
+        ],
+        "WeaponSetAmmo": [
+          784
+        ],
+        "WeaponAdd": [
+          948
+        ],
+        "PlayerCASInit": [
+          1040
+        ],
+        "WeaponSelect": [
+          1056
+        ],
+        "WeaponReplace": [
+          1064
+        ],
+        "InterfaceWeaponChange": [
+          1084
+        ],
+        "SF3FOG_Arena1ChooseSpawn": [
+          1100
+        ],
+        "SF3FOG_Arena1PlayPlayerCue": [
+          1112
+        ],
+        "iPlayerRequestAction90": [
+          1168
+        ],
+        "SF3FOG_Arena1ResetObject_58C": [
+          1176
+        ],
+        "SF3FOG_Arena1Done": [
+          644,
+          648
+        ],
+        "SF3FOG_Arena1SetupObject_518": [
+          396,
+          400
+        ]
+      },
+      "minimum_read_bytes": {
+        "gPlayerInfo": 4,
+        "sf_gPlayer2Info": 4,
+        "sf_mp_interface_801177dc": 4,
+        "gLevData2": 4,
+        "gWeaponPickupAmmo": 1,
+        "gGameOptionFlags": 4,
+        "arenaWinLimit": 1,
+        "gSystemTick": 4
+      },
+      "minimum_write_bytes": {
+        "arena_result_owner": 4
+      },
+      "data_address_views": {
+        "arenaScoreFormat": 4
+      },
+      "function_references": {
+        "sprintf": {
+          "address": "0x800F3170",
+          "size": 2192,
+          "sha256": "81726e729bc33ed497d38cfacdd1225c1dbc0584e80180c9458eaa6cf52abde6"
+        },
+        "TextReplaceString": {
+          "address": "0x800AAC9C",
+          "size": 988,
+          "sha256": "d21f50dff8698b3490d690264ae8bb854c7de6da8de474909a01d8d2f295a9ce"
+        },
+        "CASReset": {
+          "address": "0x80043AE4",
+          "size": 156,
+          "sha256": "f6486acf67ae8754cfd259bec5a42c91990f5f40e8dcf1933f09f4ad47d0c133"
+        },
+        "EGSDisplayQueueInterrupt": {
+          "address": "0x800137C8",
+          "size": 260,
+          "sha256": "77ada4b9a48659086104f21a8e2edef45e06a81c90e62842df076ceb1adc701e"
+        },
+        "EGSCameraSetReferenceAnim": {
+          "address": "0x800160E8",
+          "size": 40,
+          "sha256": "dc770441fdf75adc079dc43144254317bd7a1fbbe6ed6670dc685ebdd9f9d9bd"
+        },
+        "GameCameraResetModeToDefault": {
+          "address": "0x800335E8",
+          "size": 272,
+          "sha256": "58cb8e4dc40f839e46d3ad726e1a7e81cbc11ef931f687f9896d8d5de3a9e387"
+        },
+        "InterfaceSetMode": {
+          "address": "0x80062D10",
+          "size": 260,
+          "sha256": "c6d1f2335b89be7302cb7dc22370d2deb2fd9b4645d404d13eaa97abc59778e5"
+        },
+        "InterfaceSetDoneCallback": {
+          "address": "0x800592A4",
+          "size": 168,
+          "sha256": "a6660013dd25cc9754d51454c4c9b89e4fbec3390ece85e65149740c227a37da"
+        },
+        "JoystickInfoReset": {
+          "address": "0x80050998",
+          "size": 604,
+          "sha256": "ff140e9aa1be79d485a5bab65dd694131efa104dee3b404f9bb664f66ee96406"
+        },
+        "CobjForceExitFromHotboxesInActiveSectors": {
+          "address": "0x8009AC08",
+          "size": 32,
+          "sha256": "0371d1c53fe948a27a2a8a38dc071549da93ed20328c0168f989776913d8dac8"
+        },
+        "SF3FOG_Arena1ClearInteraction": {
+          "module": "ARENA1.OVL",
+          "file_offset": 1560,
+          "address": "0x80150F68",
+          "size": 448,
+          "sha256": "b1ac262d32c859c4d25c7b9d85d0c14347e7b8d8f5b092c7c75000138188c08e"
+        },
+        "WeaponDrop": {
+          "address": "0x80066208",
+          "size": 1328,
+          "sha256": "0d20861ca10f2ce6e60d8d9a4cc713f528f639ee9bedaed636676be89bac9b56"
+        },
+        "WeaponSetAmmo": {
+          "address": "0x800658FC",
+          "size": 52,
+          "sha256": "0b5a079dc72a0d264d626ba3abef3c43f61d2761047ec34150538992f54df50c"
+        },
+        "WeaponAdd": {
+          "address": "0x800654E4",
+          "size": 196,
+          "sha256": "1a3928a1f4c226d0a99fce8ca66a80428b3105f0916cb124aeb7bbe6b0e2c039"
+        },
+        "PlayerCASInit": {
+          "address": "0x8003B178",
+          "size": 268,
+          "sha256": "7006f66c15be91a5a443249d5e5eacdc262829995a98dd1b610179217443e201"
+        },
+        "WeaponSelect": {
+          "address": "0x8006606C",
+          "size": 412,
+          "sha256": "e780613167f1b612a7272c9736e69eef0dff3a9ef3636fc8cab88005c881e855"
+        },
+        "WeaponReplace": {
+          "address": "0x80065E10",
+          "size": 604,
+          "sha256": "1b817c9c1b23542cee66cf43d75e6cacde465989976424197fd2b5755b977899"
+        },
+        "InterfaceWeaponChange": {
+          "address": "0x8005E590",
+          "size": 172,
+          "sha256": "e275a81ecdd5f32d404a3779550aa1751f84846c97da5e68337da40564b2b4b4"
+        },
+        "SF3FOG_Arena1ChooseSpawn": {
+          "module": "ARENA1.OVL",
+          "file_offset": 636,
+          "address": "0x80150BCC",
+          "size": 440,
+          "sha256": "c8982205c0cfd325b9f6251ddde7d81cc07b1bb29c52278f6f3dfcd89ddd1a4a"
+        },
+        "SF3FOG_Arena1PlayPlayerCue": {
+          "module": "ARENA1.OVL",
+          "file_offset": 108,
+          "address": "0x801509BC",
+          "size": 528,
+          "sha256": "e19e0022c7b05ef2a2b2ea9e049c1e6a5ea5432bb7ab60bf5442a458fa62ce1b"
+        },
+        "iPlayerRequestAction90": {
+          "address": "0x8003B34C",
+          "size": 316,
+          "sha256": "8d4c6e880e6802df14707eb39efa9bc5293d69a2f660698b5ef84e7fb3535b9d"
+        },
+        "SF3FOG_Arena1ResetObject_58C": {
+          "module": "ARENA1.OVL",
+          "file_offset": 1420,
+          "address": "0x80150EDC",
+          "size": 140,
+          "sha256": "bedf0afc70a5a47fdc72d83ba0cd1f1c602cb642d0e67a9157bb11cd5b4d2718"
+        },
+        "SF3FOG_Arena1Done": {
+          "module": "ARENA1.OVL",
+          "file_offset": 1076,
+          "binding": "address",
+          "address": "0x80150D84",
+          "size": 228,
+          "sha256": "d4b4c521fbbf90891cd09dbf675fcdeff988491a52957ed3e49587961ebad243"
+        },
+        "SF3FOG_Arena1SetupObject_518": {
+          "module": "ARENA1.OVL",
+          "file_offset": 1304,
+          "binding": "address",
+          "address": "0x80150E68",
+          "size": 116,
+          "sha256": "1f9f1498772716fc7eaea495e3165ac83c79ce3a8f96db21b752a0ca655cf9df"
+        }
+      },
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "source_provenance": "Port of the MIT SF2 MultiPlayerDoDeath in mission_arena1_death.c at 4ea7526c (blob a738222a64511d93cb11f8dac30ee88fc8ad2370). The owned ARENA1 claim-result callback installation at +0xCF4/+0xCF8 selects +0x7D8. The preceding cleanup ends at +0x7D8 and the return/delay at +0xC9C/+0xCA0 precedes the claim-result body at +0xCA4. SF3 changes the player-record offsets, game-over mode, camera interrupt delay, two hotbox cleanup calls, weapon exception and ammunition count. The packed calls and registered callbacks match complete MAIN, SDK or same-overlay targets. The sprintf library body is a call reference only. Matching-only register constraints emit no instructions. The four trailing compiler alignment bytes are unowned."
     }
   ]
 }
