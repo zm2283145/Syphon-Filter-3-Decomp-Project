@@ -24,24 +24,21 @@ extern int32_t PathHandleEx(TargetObject *, int32_t, int32_t, int32_t, int32_t, 
 void SF3ObjTgtAdvancePath(TargetObject *target, uint8_t *settled)
 {
     volatile int32_t position[4];
-    register TargetAnim *anim __asm__("$2");
-    register int32_t *frame __asm__("$3");
-    register int32_t *effectPosition __asm__("$5");
-    register int32_t owner __asm__("$4");
-    register int32_t *direction __asm__("$6");
-    register int32_t height __asm__("$2");
+    TargetAnim *anim;
+    int32_t *frame;
+    int32_t *effectPosition;
+    int32_t owner;
+    int32_t *direction;
+    int32_t height;
     int32_t depth;
-    register uint32_t tick __asm__("$3") = gExeTick;
+    uint32_t tick = gExeTick;
     uint32_t id = target->id;
 
     if ((tick & 3) == (id & 3)) {
         anim = target->anim;
-        __asm__ ("" : "=r"(anim) : "0"(anim));
         owner = -1;
         frame = anim->frame;
-        __asm__ ("" : "=r"(owner), "=r"(frame) : "0"(owner), "1"(frame));
         effectPosition = (int32_t *)position;
-        __asm__ ("" : "=r"(effectPosition) : "0"(effectPosition));
         direction = gExploDir;
         position[0] = frame[5];
         height = frame[6];

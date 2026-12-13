@@ -67,6 +67,13 @@ PEER_BSS = {
                      {"0x801223CC": "address", "0x80122394": "address"}),
 }
 FIXED_HELPERS = ("EGSMathFIXMul", "EGSMathFIXDiv")
+PATH_DATA = ("mChuteStateFrames", "gObjPathScaleVector", "gExploShakeVector")
+PATH_CALLS = {80: "LevelGetPathInfo", 100: "EGSAnimGetFrame", 124: "EGSFrameGetPosition",
+              224: "EGSGeometryINT_GetDistancePointToPoint", 500: "PathSetPositionToPoint",
+              560: "PathSetPositionToPoint", 584: "EGSFrameGetPosition",
+              608: "EGSGeometryINT_GetDistancePointToPoint", 760: "GTEMath_VectorNormal",
+              800: "EGSMathFIXMul", 844: "EGSMathFIXMul", 888: "EGSMathFIXMul",
+              968: "EGSFrameSetOrientation", 976: "GameSysRequestMove"}
 COLLISION_PAIR = ("CobjRemoveBulletCollisionBoxGobj", "CobjRemoveWindowGobj")
 SHATTER = "ParticleGlassPaneWallShatter"
 BOUNDED_HELPERS = {
@@ -161,8 +168,11 @@ def bnr_reference_rows():
     names.update(proof["caller"] for proof in BOUNDED_HELPERS.values())
     names.update(BSS_OWNERS.values())
     names.update((*COLLISION_PAIR, "NPCDeactivate", "CobjInit", "iCobjRemove"))
+    names.update(("PathHandleEx", "EGSDisplayRegisterDamage"))
     names.add("iSysDisplayWindows")
     shared = {r["name"]: r for r in load_manifest()["functions"] if r["name"] in names}
+    objects = json.loads((ROOT / "config/data_objects.json").read_bytes())["objects"]
+    shared.update({x["name"]: x for x in objects if x["name"] in PATH_DATA})
     shared[SHATTER] = json.loads(BNR_SCOPE.read_bytes())["main_references"][SHATTER]
     init = json.loads((ROOT / "config/overlay_ovlb.json").read_bytes())
     shared["SNEAKFAILObjInit"], = [x for x in init["functions"] if x["name"] == "SNEAKFAILObjInit"]
@@ -179,6 +189,7 @@ def regional_bindings(providers, shared, init=()):
     owners["rand"] = "iSysDisplayWindows"
     owners[COLLISION_PAIR[0]] = "NPCDeactivate"
     owners["gCobjDummySector_Gobj"] = "CobjInit"
+    owners["GTEMath_VectorNormal"] = "EGSDisplayRegisterDamage"
     for symbol, owner in {**WORD_OWNERS, **BSS_OWNERS, **owners}.items():
         us, pal = shared[owner], by_name[owner]
         label = BSS_ALIASES.get(symbol, symbol)
@@ -203,6 +214,22 @@ def regional_bindings(providers, shared, init=()):
             or by_name["iCobjRemove"]["us_address"] != shared["iCobjRemove"]["address"]):
         raise ValueError("Inconsistent regional collision wrapper boundaries")
     bindings[window, shared[window]["address"]] = f"0x{second:08X}"
+    before = by_name["PathObjectIsAtClosestPoint"]
+    start = int(before["address"], 16) + before["size"]
+    if start + shared["PathHandleEx"]["size"] != int(by_name["PlayerCASInit"]["address"], 16):
+        raise ValueError("Invalid regional PathHandleEx boundaries")
+    bindings["PathHandleEx", shared["PathHandleEx"]["address"]] = f"0x{start:08X}"
+    anchor = shared["ObjectExplosion"]["linker_symbols"]["gExploDir"]
+    address = int(bindings["gExploDir", anchor], 16)
+    for name in reversed(PATH_DATA):
+        item = shared[name]
+        address -= item["size"]
+        if int(item["address"], 16) + item["size"] != int(anchor, 16):
+            raise ValueError("Noncontiguous path data evidence")
+        anchor = item["address"]
+        bindings[name, anchor] = f"0x{address:08X}"
+    vector = shared["gObjPathScaleVector"]["address"]
+    bindings["pathContext", vector] = bindings["gObjPathScaleVector", vector]
     if init:
         owner = shared["SNEAKFAILObjInit"]
         pal, = [x for x in init if x["name"] == owner["name"] and x["file"] == owner["target_file"]
@@ -286,7 +313,7 @@ def bnr_match_rows(scopes, allowlist, modules, providers=(), bindings=None, init
                     or sum((parts, timer, bool(dispatch), bool(row.get("relative_entry_chain")))) != 1
                     or dispatch and (start != 0 or not native.get("dispatch_kinds"))
                     or parts != (row["name"] in incoming) or timer != (row["name"] in timers)
-                    or not words.issubset(WORD_OWNERS)
+                    or not words.issubset({*WORD_OWNERS, "pathContext"})
                     or not (bss - storage.keys()).issubset({*BSS_OWNERS, "InitGlobal_8011F5A0"})
                     or "timer_data" in row and (not timer or row["timer_data"] != "null")
                     or (words | bss) & calls or set(row.get("linker_symbols", {})) != calls | words | bss | dispatch
@@ -324,7 +351,7 @@ def bnr_match_rows(scopes, allowlist, modules, providers=(), bindings=None, init
                             raise ValueError(f"Unverified regional INIT provider: {symbol} at {us_address}")
                         symbols[symbol] = init_targets[symbol, us_address]
                         continue
-                    external = (symbol in words or symbol in bss or symbol == "rand"
+                    external = (symbol in words or symbol in bss or symbol in ("rand", "PathHandleEx")
                                 or symbol in FIXED_HELPERS or symbol in BOUNDED_HELPERS or symbol in COLLISION_PAIR)
                     table = (bindings or {}) if external else main
                     if (symbol, us_address) not in table:
@@ -332,7 +359,7 @@ def bnr_match_rows(scopes, allowlist, modules, providers=(), bindings=None, init
                     symbols[symbol] = table[symbol, us_address]
                 targets = local_call_targets(row, functions, int(scope["code_end"], 16))
                 bounded = {}
-                for symbol in calls.intersection(set(BOUNDED_HELPERS) | set(COLLISION_PAIR)):
+                for symbol in calls.intersection({*BOUNDED_HELPERS, *COLLISION_PAIR, "PathHandleEx"}):
                     if symbol not in references:
                         raise ValueError(f"Missing regional BNR provider fingerprint: {symbol}")
                     bounded[symbol] = references[symbol]
@@ -355,7 +382,7 @@ def regional_bnr_rows(version, scopes):
 
 def word_sections(rows):
     addresses = {address for row in rows for symbol, address in row["linker_symbols"].items()
-                 if symbol in WORD_OWNERS}
+                 if symbol in WORD_OWNERS or symbol == "pathContext"}
     return [{"start": a, "end": hex(int(a, 16) + 4)} for a in sorted(addresses)]
 
 
@@ -427,6 +454,31 @@ def verify_dispatch_runtime(version, native, providers, init, rows, payloads):
                               native, init_owner, payload, table)
 
 
+def verify_path_reference(native, shared, providers, bindings, rows):
+    callers = [row for row in rows if "PathHandleEx" in row["call_sites"]]
+    if {row["module_id"] for row in callers} != {"OBJ_ELEV", "OBJ_TGT"}:
+        raise ValueError("PathHandleEx requires both independent module callers")
+    for name in PATH_DATA:
+        item = shared[name]
+        owned_body(native, dict(item, address=bindings[name, item["address"]]))
+    helper = shared["PathHandleEx"]
+    address = bindings["PathHandleEx", helper["address"]]
+    fingerprint, = {row["bounded_helpers"]["PathHandleEx"] for row in callers}
+    _, body = owned_body(native, dict(helper, address=address, target_sha256=fingerprint))
+    calls = {}
+    for site, symbol in PATH_CALLS.items():
+        old = helper["linker_symbols"][symbol]
+        if symbol in ("EGSMathFIXMul", "GTEMath_VectorNormal"):
+            target = bindings[symbol, old]
+        else:
+            if providers[symbol]["us_address"] != old:
+                raise ValueError(f"Wrong PathHandleEx provider: {symbol}")
+            target = providers[symbol]["address"]
+        calls[site] = direct_call(int(target, 16))
+    if calls != {i: word(body, i) for i in range(0, len(body), 4) if word(body, i) >> 26 == 3}:
+        raise ValueError("Regional PathHandleEx calls differ")
+
+
 def verify_bnr_references(version, ledger, raw, rows, init, payloads):
     load = int(version["load_address"], 16)
     end = int(version["code_end_exclusive"], 16)
@@ -445,6 +497,7 @@ def verify_bnr_references(version, ledger, raw, rows, init, payloads):
         owned_body(native, shared[name])
     providers = {p["name"]: dict(p, linker_symbols=p.get("group_linker_symbols", {}))
                  for p in ledger["functions"]}
+    verify_path_reference(native, shared, providers, regional_bindings(ledger["functions"], shared), rows)
     if any(init_calls(row) or "InitGlobal_8011F5A0" in row["linker_symbols"] for row in rows):
         scope, = [s for s in overlay_scope(version) if s["file"] == "BIN/INIT.OVL"]
         if init is None or sha(init) != scope["file_sha256"]:
@@ -458,6 +511,8 @@ def verify_bnr_references(version, ledger, raw, rows, init, payloads):
         if "rand" in row["call_sites"]:
             owned_body(native, dict(shared["rand"], address=row["linker_symbols"]["rand"]))
         for symbol, fingerprint in row.get("bounded_helpers", {}).items():
+            if symbol == "PathHandleEx":
+                continue
             if symbol in COLLISION_PAIR:
                 owned_body(native, dict(shared[symbol], address=row["linker_symbols"][symbol],
                                         target_sha256=fingerprint))

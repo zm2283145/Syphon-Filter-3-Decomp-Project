@@ -28,7 +28,6 @@ void SF3ObjElevUpdatePath(Elevator *lift, int32_t event, int32_t argument, int32
         int32_t ready;
         SysPostMessage(9, 4, actor, lift->state.id, 0, 0, 0, 0);
         ready = lift->state.tick >= gExeTick;
-        __asm__ ("" : "=r"(ready) : "0"(ready));
         if (!ready) {
             if (lift->state.flags & 2)
                 SF3ObjElevClearFlagTwo(lift, actor);

@@ -69,6 +69,13 @@ class RegionalBnrInventoryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "collision wrapper boundaries"):
             regional_bindings(shifted, bnr_reference_rows())
 
+    def test_path_vector_requires_contiguous_anchored_data(self):
+        providers = ledger_for(select([])[0])["functions"]
+        shared = bnr_reference_rows()
+        shared["gExploShakeVector"]["size"] -= 4
+        with self.assertRaisesRegex(ValueError, "Noncontiguous path data"):
+            regional_bindings(providers, shared)
+
     def test_unlinked_proofs_only_accept_address_independent_bodies(self):
         scope = {"module": "OBJ_A.BNR", "file": "BNR/OBJ_A.BNR",
                  "file_sha256": "verified", "code_end": "0x18"}
