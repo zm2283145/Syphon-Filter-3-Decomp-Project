@@ -78,6 +78,7 @@ void sf_func_800150A0(void)
             SetDrawArea(&area0, &rect);
             SetDrawArea(&area1, &rect);
             DrawSync(0);
+            /* FORCED (publisher r10): buf->ot + 400 re-derived while ot holds it; AddPrim(ot, ..) / DrawOTag(ot) is not exact. */
             AddPrim(buf->ot + 400, (uint32_t *)&area0);
             DrawOTag(buf->ot + 400);
             DrawSync(0);

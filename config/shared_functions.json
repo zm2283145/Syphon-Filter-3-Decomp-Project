@@ -59034,7 +59034,8 @@
         "empty asm barrier (2: __asm__(\"\" : \"=r\"(x) : \"0\"(x)) after x = w, and __asm__(\"\" : \"=r\"(h) : \"0\"(h)) after y = h - stop cse from reusing the doubled copies for w * 2 / h * 2; the h barrier also lifts h over y in global-alloc priority)",
         "variable reused for unrelated values (1: x holds the copy of y the 40-clamp is taken on - retail move v1,a2)",
         "copy made only to be overwritten (1: x = w then x <<= 1)",
-        "register hint (1: register int32_t x asm(\"$3\"))"
+        "register hint (1: register int32_t x asm(\"$3\"))",
+        "re-read while a local holds the value (publisher r10: AddPrim/DrawOTag re-derive buf->ot + 400 while ot holds it; ot is not exact)"
       ]
     }
   ]
