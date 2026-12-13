@@ -16,11 +16,10 @@ extern void SF3ObjParaUpdateMode(uint8_t *, uint32_t);
 
 void SF3ObjParaResetDetail(ParaObject *object)
 {
-    register ParaObject *para __asm__("$16") = object;
+    ParaObject *para = object;
     ParaModel *model;
     uint32_t flags;
 
-    __asm__ ("" : "=r"(para) : "0"(para));
     model = para->model;
     flags = para->flags;
     model->flags = flags;

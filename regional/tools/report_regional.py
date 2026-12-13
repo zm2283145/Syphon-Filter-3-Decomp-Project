@@ -48,6 +48,7 @@ PARTS_CONSUMER = "ObjectHierarchialPartsProcessing"
 WORD_OWNERS = {"gGobjArray": "SysPostMessage", "gameObjectsInfo": "SysPostMessage",
                "mWaterSndData": "ObjectInitData", "gExploDir": "ObjectExplosion"}
 BSS_OWNERS = {"gExeTick": "GameSysIsTime", "gPlayerInfo": "EGSDisplaySplitScreen",
+              "sf3ObjParaMainWord8012243C": "NPCDeactivate",
               "gNotKilledByMovingObject": "ObjectInitData", "gLevelAlerted": "LevelCheckParametersForDeath",
               "gSneakFailObjID": "LevelCheckParametersForDeath",
               "gameObjectsModelInfo": "ObjectIDGetPosition", "D_80122400": "PlayerLandCASAnimCB",
@@ -56,7 +57,8 @@ BSS_OWNERS = {"gExeTick": "GameSysIsTime", "gPlayerInfo": "EGSDisplaySplitScreen
               "gPlayer2Info": "iTargetProbLos", "particleInitFlag": "ParticlePoolAllocate",
               "gCameraArray": "EGSDisplayFogSort", "sf3SnowParticleGroup": "ParticleUpdate",
               "sf3SnowActive": "PlayerLandCASAnimCB"}
-BSS_ALIASES = {"sf3SnowParticleGroup": "D_80122554", "sf3SnowActive": "D_80122578"}
+BSS_ALIASES = {"sf3SnowParticleGroup": "D_80122554", "sf3SnowActive": "D_80122578",
+               "sf3ObjParaMainWord8012243C": "gParachuteSystemGobjID"}
 # Keys identify storage, not gameplay names. In particular PARA's list is
 # not the MAIN counter list despite a shared spelling in one US source.
 PEER_BSS = {
@@ -230,6 +232,8 @@ def regional_bindings(providers, shared, init=()):
         bindings[name, anchor] = f"0x{address:08X}"
     vector = shared["gObjPathScaleVector"]["address"]
     bindings["pathContext", vector] = bindings["gObjPathScaleVector", vector]
+    frames = shared["mChuteStateFrames"]["address"]
+    bindings["sf3ObjParaModeTable", frames] = bindings["mChuteStateFrames", frames]
     if init:
         owner = shared["SNEAKFAILObjInit"]
         pal, = [x for x in init if x["name"] == owner["name"] and x["file"] == owner["target_file"]
@@ -262,6 +266,12 @@ def peer_bss_bindings(module, functions, addresses):
                 raise ValueError(f"Missing BNR storage witness: {name} {symbol}")
             symbols[symbol] = addresses[original]
         result[name] = symbols
+    if module == "OBJ_PARA.BNR" and "SF3ObjParaResetMotion" in functions:
+        row = functions["SF3ObjParaResetMotion"]
+        label = "gCounterCallbackList"
+        if row["linker_symbols"][label] != "0x80122394" or label not in row["main_bss_word_addresses"]:
+            raise ValueError("Invalid PARA reset list")
+        result[row["name"]] = {label: addresses["0x80122394"]}
     return result
 
 
@@ -304,7 +314,8 @@ def bnr_match_rows(scopes, allowlist, modules, providers=(), bindings=None, init
             timer = bool(row.get("timer_registrar"))
             dispatch = {c["symbol"] for c in init_calls(row)}
             storage = peers.get(row["name"], {})
-            words = set(row.get("main_word_loads", {})) | set(row.get("main_word_addresses", {}))
+            words = (set(row.get("main_word_loads", {})) | set(row.get("main_word_addresses", {}))
+                     | set(row.get("main_indexed_word_loads", {})))
             bss = (set(row.get("main_bss_direct_accesses", {})) | set(row.get("main_bss_word_addresses", {}))
                    | set(row.get("main_bss_indexed_word_loads", {})) | set(row.get("main_bss_word_stores", {})))
             calls = set(row.get("call_sites", {}))
@@ -313,14 +324,14 @@ def bnr_match_rows(scopes, allowlist, modules, providers=(), bindings=None, init
                     or sum((parts, timer, bool(dispatch), bool(row.get("relative_entry_chain")))) != 1
                     or dispatch and (start != 0 or not native.get("dispatch_kinds"))
                     or parts != (row["name"] in incoming) or timer != (row["name"] in timers)
-                    or not words.issubset({*WORD_OWNERS, "pathContext"})
+                    or not words.issubset({*WORD_OWNERS, "pathContext", "sf3ObjParaModeTable"})
                     or not (bss - storage.keys()).issubset({*BSS_OWNERS, "InitGlobal_8011F5A0"})
                     or "timer_data" in row and (not timer or row["timer_data"] != "null")
                     or (words | bss) & calls or set(row.get("linker_symbols", {})) != calls | words | bss | dispatch
                     or bool(parts or timer or dispatch or words or bss or calls or row.get("local_call_sites")) != (row["name"] in linked)
                     or any(value for key, value in row.items()
                            if key.startswith(("main_", "module_", "init_call", "timer_"))
-                           and key not in ("main_word_loads", "main_word_addresses",
+                           and key not in ("main_word_loads", "main_word_addresses", "main_indexed_word_loads",
                                            "main_bss_direct_accesses", "main_bss_word_addresses",
                                            "main_bss_indexed_word_loads", "main_bss_word_stores",
                                            "timer_registrar", "timer_data", "init_call"))):
@@ -382,7 +393,7 @@ def regional_bnr_rows(version, scopes):
 
 def word_sections(rows):
     addresses = {address for row in rows for symbol, address in row["linker_symbols"].items()
-                 if symbol in WORD_OWNERS or symbol == "pathContext"}
+                 if symbol in WORD_OWNERS or symbol in ("pathContext", "sf3ObjParaModeTable")}
     return [{"start": a, "end": hex(int(a, 16) + 4)} for a in sorted(addresses)]
 
 
@@ -520,7 +531,7 @@ def verify_bnr_references(version, ledger, raw, rows, init, payloads):
             proof = dict(BOUNDED_HELPERS[symbol], address=row["linker_symbols"][symbol],
                          size=shared[symbol]["size"], target_sha256=fingerprint)
             verify_main_reference(symbol, proof, providers, native)
-        for field in ("main_word_loads", "main_word_addresses"):
+        for field in ("main_word_loads", "main_word_addresses", "main_indexed_word_loads"):
             for symbol, evidence in row.get(field, {}).items():
                 address = int(row["linker_symbols"][symbol], 16)
                 if (not end <= address <= int(version["startup_bss"]["start"], 16) - 4

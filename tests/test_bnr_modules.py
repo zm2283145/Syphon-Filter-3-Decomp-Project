@@ -371,6 +371,8 @@ class BnrModuleScopeTests(unittest.TestCase):
                            main_indexed_word_loads={"table": {"sites": [0, 4, 8, 12]}})
                 if valid:
                     verify_body(row, body)
+                    with self.assertRaisesRegex(ValueError, "indexed word load"):
+                        verify_body(row, body, word_sections=[{"start": "0x80116D20", "end": "0x80116D24"}])
                 else:
                     with self.assertRaises(ValueError):
                         verify_body(row, body)

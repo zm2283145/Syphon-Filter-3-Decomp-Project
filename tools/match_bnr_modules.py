@@ -325,7 +325,7 @@ def verify_body(row, body, local_targets=None, word_sections=None, bss=None):
                 used_sites.add(access_site)
     for symbol, evidence in indexed.items():
         verify_indexed_word_load(body, evidence["sites"], int(row["linker_symbols"][symbol], 16),
-                                 scope["sections"])
+                                 scope["sections"] if word_sections is None else word_sections)
     for symbol, sites in bss_indexed.items():
         verify_indexed_word_load(body, sites, int(row["linker_symbols"][symbol], 16), (bss,))
     for symbol, evidence in bss_addresses.items():

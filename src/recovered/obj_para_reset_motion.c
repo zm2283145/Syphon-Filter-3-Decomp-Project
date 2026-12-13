@@ -22,10 +22,9 @@ extern uint32_t gCounterCallbackList;
 
 void SF3ObjParaResetMotion(ParaObject *object)
 {
-    register ParaObject *para __asm__("$16") = object;
+    ParaObject *para = object;
     uint32_t flags;
 
-    __asm__ ("" : "=r"(para) : "0"(para));
     para->controls &= 0x7F;
     SF3ObjParaUpdateMode((uint8_t *)object, 0);
     flags = para->model->flags;
