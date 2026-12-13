@@ -291,3 +291,14 @@ a `"main_bss_word_addresses"` site may carry a third element `N` for an element 
 `0 <= N < 0x8000`, and the access width, alignment and BSS bounds are checked as for direct accesses. An `"init_call"`
 may list `"additional_sites"`: further calls of the same INIT routine inside the guarded message-2 body (between the
 guard and its branch target). `tools/audit_forced.py` also totals `forced_match` rows of `config/bnr_module_scope.json`.
+
+Initialized MAIN record fields: `"main_initialized_field_accesses": {"SYM": {"size": S, "accesses": [[kind, upper,
+access, N], ...]}}` proves `lui r,%hi(SYM+N); op x,%lo(SYM+N)(r)` for a field at byte `N` of an initialized MAIN record
+of `S` bytes (OBJ_INTR reads and updates the count, cursor and word fields of `gPlayerActionRecordA`/`B`, two 12-byte
+sdata records at `0x80121D5C`/`0x80121D68`). `kind` is one of the direct access kinds (`load_halfword`,
+`load_uhalfword`, `store_halfword`, `load_word`, `store_word`, ...); `0 <= N < S`, and width, alignment and the record
+bounds are checked against the module bytes as for direct accesses. The record must lie inside one initialized MAIN
+section (not `rdata` when any access is a store). As with `"module_word_references"`, the code bytes do not prove the
+extent; the packed-image check (`--image`) requires `[SYM, SYM+S)` to be covered exactly by contiguous `data`/`sdata`
+owners of `config/data_objects.json` whose retail bytes match. `main_initialized_accesses` stays for whole one- or
+two-byte owners. No data credit; without the field, output is unchanged.
