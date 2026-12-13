@@ -58701,6 +58701,52 @@
         "constant locals: w = 7 and h = 6 so the four endpoint scalings mult by an li-loaded register as retail does; literal 7 / 6 are shift-synthesised and the routine does not match",
         "reused temporaries: the coordinate temporary y holds the divisor 4 and the multiplier 10, and w2/h2 copy x/y, to reproduce retail's div/mult by register and its t0/a3 allocation; literals or separate variables do not match"
       ]
+    },
+    {
+      "name": "iJoystickUpdateCamera",
+      "address": "0x80053954",
+      "size": 4516,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/i_joystick_update_camera.c",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gMultiPlayerFlag"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "D_8010D0A8": "0x8010D0A8",
+        "gMultiPlayerFlag": "0x80122374",
+        "SniperModeHasZoomScope": "0x8004C090",
+        "SniperModeHasScope": "0x8004C0AC",
+        "EGSDeviceControllerRead": "0x80022A60",
+        "CameraShiftTarget": "0x8002FD4C",
+        "CameraSetTarget": "0x8002FCD0",
+        "LOSGetGobjLOSTestPoint": "0x80058524",
+        "LOSOverride": "0x80085B44",
+        "CASRequestAction": "0x80043DC4",
+        "iJoystickHandleTransitionToCameraBehindTheBack": "0x80054AF8",
+        "ratan2": "0x800F2FC0",
+        "EGSMathFIXMul": "0x80010654",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "iJoystickUpdateTargetAngle": "0x80054BC4",
+        "iJoystickAdjustCameraPitchAndDistance": "0x80055108",
+        "iJoystickAdjustCameraLag": "0x80055240"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "049784df66f3046bfa8de93bf80fed5d8c65aff0cb1ebb07443269b5bdfc04a2",
+      "source_project": "sf3",
+      "name_source": "SF2 iJoystickUpdateCamera (SF2 SYPHON.MAP name; SF2 twin 0x800523F4, same 4,516 B, matched by SF2 matcher B 1a4f2e43; REMAINING-US twin SF2 proto 0x80050068 probable 0.78). The SF3 iJoystickHandleDirectionalInput row already links iJoystickUpdateCamera at 0x80053954 (stage range [0x80053954,0x80054AF8)).",
+      "source_provenance": "Fresh SF3 C (claude match-main round 23), structure cross-checked with the SF2 matcher-B twin source. Honest struct views for the joystick/camera/channel records used for every access. FORCED (8 constructs, FORCED comments in the source); no asm statements, volatile or extra flags (the SF2 twin needed an empty asm barrier for the dead STATE[12] load; here an identical-arm speed selection reproduces it). Best natural form (no forced constructs, scalar rate/along/across): 4476 bytes (r23 jc4), not matching; with all but the register hint: 4516 B, 16 words (s6/s7 swap).",
+      "forced_match": [
+        "unused frame-padding local (1: int32_t spare; (void)&spare; reserves the retail slot sp+104 before rate)",
+        "address-taking for stack-slot shaping (2: inline JcScale(&rate, a) keeps rate in the frame at sp+108; inline JcDot(.., &along/&across) keeps along/across at sp+160/164)",
+        "identical-arm conditional that only steers (1: if (AIMING && STATE[12] in {1,2,9}) speed = JC_AIM_SPEED; else speed = JC_RUN_SPEED; both 0x4C000 - leaves the dead lbu of STATE[12] and blocks CSE folding speed * 3 / 2)",
+        "single-use temporaries that only reorder (3: sx = stick->x before the facing test; active = chan->active between the limits.y/limits.z stores; fov = limits.x so limits.x loads first)",
+        "register hint (1: register int32_t anim __asm__(\"$22\"); global-alloc priority tie otherwise gives scope s6/anim s7)"
+      ]
     }
   ]
 }
