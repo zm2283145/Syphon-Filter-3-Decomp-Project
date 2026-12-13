@@ -11147,6 +11147,65 @@
       "name_source": "Neutral offset label. Twin of SF2 PlayerInit by normalized shape (0.904) and role (player gobj setup: HMD/anim creation, camera, joystick, collision boxes, carried objects); SF3 name not proven, so the SF2 name is recorded only in sf2_name.",
       "sf2_name": "PlayerInit",
       "source_provenance": "Written for SF3 from the retail disassembly with SF2 main c7c38891 src/recovered/sf2_player_init.c (PlayerInit, normalized shape 0.904) as a structural guide only (the SF2 body is register/asm forced and was not copied). gcc-2.7.2-psx. FORCED (owner rule 2026-12-13): one empty asm statement keeps the gobj->b26 = 1 store after the gobj->info store; the best natural form (r9/r10, ~30 variants) differs in 5 words because gcc 2.7.2 sched1 sees no dependence between the two same-base stores. No register hints, volatile, dummy locals, raw offsets or flags. The rebuilt .text is 2,016 bytes: 12 trailing alignment bytes before NPCInit (+0xBEB8) are unowned."
+    },
+    {
+      "name": "Title2Function_05CC4",
+      "scope": "title2_overlay",
+      "address": "0x80156614",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 2500,
+      "target_sha256": "055bfe59770552f8c19ab358ea846b482b2e8ce91cf76f946c7943493995852a",
+      "target_file": "BIN/TITLE2.OVL",
+      "target_file_offset": "0x5CC4",
+      "target_file_sha256": "e26d0786c2f67950faf0de9055738e155776e2f03697b958023974ac230d0efe",
+      "source_path": "src/recovered/title2_function_05cc4.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "D_8015C77C": "0x8015C77C",
+        "Title2Function_05A98": "0x801563E8",
+        "mMpArenasUnlocked": "0x8015C794",
+        "mTitleMode": "0x8015CCCC",
+        "EGSDisplayDeleteSprite": "0x80012918",
+        "D_8015C780": "0x8015C780",
+        "titleFlagB_80121B79": "0x80121B79",
+        "gTextCamera": "0x80122720",
+        "iStartFirstLevel": "0x80154ED0",
+        "Title2Shutdown_2760": "0x801530B0",
+        "Title2Function_01C0C": "0x8015255C",
+        "D_80121BC0": "0x80121BC0",
+        "iKillCursor": "0x801524FC",
+        "D_8015D1FC": "0x8015D1FC",
+        "gCheatInfo": "0x801223F4",
+        "D_8015C784": "0x8015C784",
+        "EGSDeviceGraphicsClearScreen": "0x80021E6C",
+        "gMpGameInfo": "0x8012D6AC",
+        "Title2SelectWindow_5980": "0x801562D0",
+        "D_8015C774": "0x8015C774",
+        "D_8015C758": "0x8015C758",
+        "mData": "0x8015E5F0",
+        "D_8015C728": "0x8015C728",
+        "D_80121B74": "0x80121B74",
+        "Title2Function_059F4": "0x80156344",
+        "D_8015C76C": "0x8015C76C",
+        "D_80121B72": "0x80121B72",
+        "SysPlaySong": "0x8008FA58",
+        "D_80121B70": "0x80121B70",
+        "titleSelectedLevel": "0x8015E0B0",
+        "D_801223B8": "0x801223B8",
+        "strcpy": "0x800FB028",
+        "InterfaceForceOff": "0x80058EE4"
+      },
+      "sf2_name": "",
+      "sf2_source": "",
+      "sf2_manifest": "",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "forced_match": [
+        "integer address arithmetic: the three right-press stores (firstPlayer, model, arena) go through MP_INFO_FROM_CHOICES(choices), the gMpGameInfo record recovered from the held &gMpGameInfo.choices pointer by subtracting 0x90 (retail sb -0x88/-0x44/-0x8 off that register); plain gMpGameInfo.field stores assemble absolute. Best natural form: 48 aligned diff lines, 2,492/2,500 bytes (r10 t3.c)."
+      ],
+      "source_provenance": "Written for SF3 from the retail disassembly (no SF1/SF2 twin found). gcc-2.7.2-psx. Confirm/reject paths are inline SysPlaySong(5, 2|0, 0, 0); return; (cross-jumped), firstPlayer unsigned (multu by the %12 reciprocal), switch cases call Title2Function_05A98(table[x]) [+ Title2Function_059F4(arena, model)]; the bit tests are an inline BitArrayTest (tagged-pointer form, as title2_function_059f4.c). FORCED: one construct (MP_INFO_FROM_CHOICES, used three times) - see forced_match; the choices pointer local itself is an ordinary typed temporary also used for limit. No register variables, asm, volatile, dummy locals or flags. The rebuilt .text is 2,512 bytes: its 12 trailing alignment bytes overlap the next routine at +0x6688 and are unowned.",
+      "name_source": "Neutral offset label (multiplayer match-setup joystick handler: called with the pressed mask; SF3 name not proven)."
     }
   ]
 }
