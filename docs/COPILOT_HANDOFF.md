@@ -3199,6 +3199,23 @@ match-ovl seats. No forced constructs. `iAnimateScope` keeps one documented regi
 
 US totals after this round: 959,220 / 1,150,180 code bytes (83.40%).
 
+## Claude round 10 - forced matches (2026-12-13)
+
+6 placements, 10,316 bytes, credited under the owner's 2026-12-13 last-resort rule (see BYTEMATCH.md, Forced matches): 5 MAIN C
+(8,312) and 1 INIT overlay C (2,004). Each row carries `forced_match` and each source a `FORCED:` comment;
+`tools/audit_forced.py` totals them. None emits instructions from inline asm.
+
+| SF3 site | Name | Bytes | Constructs |
+|---|---|---:|---|
+| MAIN `0x80092B2C` | `iCollisionGobjUpdateModeGrab` | 2,052 | register bindings, empty asm, volatile accesses |
+| INIT `+0xB6E4` | `InitFunction_0B6E4` | 2,004 | one empty asm scheduling barrier |
+| MAIN `0x8009E95C` | `GobjCollideLoop` | 1,932 | register bindings, empty asm |
+| MAIN `0x800BB2AC` | `iCollisionWall_SeparatedOutToFitOnStack` | 1,872 | register bindings, one empty asm |
+| MAIN `0x80061780` | `iAnimateBinoculars` | 1,476 | constant-holding assignments |
+| MAIN `0x8006089C` | `sf_func_8006089C` | 980 | one register binding, one empty asm keep-live |
+
+US totals after this round: 969,536 / 1,150,180 code bytes (84.29%); of today's Claude credit, 28,472 bytes are clean C and 10,316 forced C.
+
 ## Edge-caller pointer width
 
 The [existing caller](../src/recovered/i_friendly_gobj_handle_edges.c) now strips
