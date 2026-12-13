@@ -657,6 +657,71 @@ def verify_indexed_s7(module, payload):
     check(actual, expected, "BNR indexed S7 sites")
 
 
+def verify_index_sources(module, payload, native, providers, init_owner):
+    """Check the allocation path and record owners, not arbitrary later index values."""
+    if module["id"] == "OBJ_FNPC":
+        owners = [providers[name] for name in ("NPCListAdd", "NPCListDelete", "npcGetActive")]
+        for owner in owners:
+            owned_body(native, owner)
+        base, = {int(owner["linker_symbols"]["npcList"], 16) for owner in owners}
+        _, init = init_owner("NPCInit")
+        verify_direct_reference(init, (0x10, 0x14), base + 10 * 4, 9)
+        verify_direct_reference(payload, (0x12D4, 0x12D8), base + 5 * 4, 9)
+        check((word(init, 4), word(init, 12), word(init, 0x10) >> 16, word(payload, 0x12D4) >> 16),
+              (0x2403FFFF, 0x2411000A, 0x3C02, 0x3C05), "FNPC list reset and scan bases")
+        check(struct.unpack_from("<4I", init, 0x24),
+              (0xAC430000, 0x2631FFFF, 0x0621FFFD, 0x2442FFFC), "FNPC list reset loop")
+        # The first free slot exits to +1270. Exhaustion leaves the sentinel intact.
+        check(struct.unpack_from("<9I", payload, 0x12DC),
+              (0x8CA20000, 0, 0x0440FFE2, 0, 0x24840001, 0x28820006, 0x1440FFF9,
+               0x24A50004, 0x0660020B), "FNPC six-slot scan")
+        check(tuple(word(payload, i) for i in (0x12CC, 0x12D0, 0x1274, 0x12B4, 0x12B8)),
+              (0x2413FFFF, 0x2021, 0x809821, 0x04010011, 0xACA20000), "FNPC slot selection")
+        check(struct.unpack_from("<6I", payload, 0x1298),
+              (0x8C430028, 0x2404FFF0, 0x00641824, 0x3264000F, 0x00641825, 0xAC430028),
+              "FNPC selected slot low nibble")
+        check(tuple(word(payload, i) for i in (0x131C, 0x1324, 0x15E0, 0x167C)),
+              (0x00131240, 0x24A51B80, 0x00131100, 0x00131040), "FNPC slot strides")
+        return
+
+    check(module["id"], "OBJ_INTR", "BNR indexed module")
+    reset = providers["PlayerResetActionRecords"]
+    owned_body(native, reset)
+    address, init = init_owner("INTERACTObjInit")
+    check(word(payload, 0x13B4), direct_call(address), "INTR INIT registration")
+    first = int(reset["linker_symbols"]["gPlayerActionRecordA"], 16)
+    check(int(reset["linker_symbols"]["gPlayerActionRecordB"], 16), first + 12, "INTR record spacing")
+    records = dict(start=hex(first), end=hex(first + 24))
+    for offset, read, write, count, cursor in ((0, 0xB0, 0xC8, 0x1334, 0xD94),
+                                               (12, 0xFC, 0x130, 0x1384, 0xDF4)):
+        record = first + offset
+        for body, site, field, kind in ((init, read, 0, "load_halfword"), (init, write, 0, "store_halfword"),
+                                        (payload, count, 2, "load_uhalfword"),
+                                        (payload, count + 20, 2, "store_halfword"),
+                                        (payload, cursor, 4, "load_halfword")):
+            verify_main_direct_access(body, (site, site + 4), record + field, records, kind)
+        check(tuple(word(payload, count + i) for i in (12, 16, 32)),
+              (0x24430001, 0x00021400, 0x000213C3), "INTR old count as signed halfword index")
+
+    pickup = providers["PickupInitData"]
+    _, body = owned_body(native, pickup)
+    setter = int(pickup["linker_symbols"]["UseSetLevSpecObjCallback"], 16)
+    check(struct.unpack_from("<2I", body, 0xB4), (direct_call(setter), 0x2021), "INTR callback reset")
+    routine = native(setter, 16)
+    displacement = word(routine, 0) & 0xFFFF
+    check(struct.unpack("<4I", routine),
+          (0x8F820000 | displacement, 0xAF840000 | displacement, 0x03E00008, 0), "INTR callback setter")
+    slot = int(pickup["linker_symbols"]["_gp"], 16) + struct.unpack_from("<h", routine)[0]
+    check(native(slot, 4), bytes(4), "INTR initial callback")
+    for call, skip in ((0x580, 0x69C), (0xA58, 0xA64)):
+        verify_main_direct_access(payload, (call - 24, call - 20), slot,
+                                  dict(start=hex(slot), end=hex(slot + 4)), "load_word")
+        check((word(payload, call - 20) >> 16, word(payload, call - 12),
+               word(payload, call - 4), word(payload, call)),
+              (0x8C42, 0x10400000 | ((skip - call + 8) // 4), 0x86840002, 0x0040F809),
+              "INTR guarded callback")
+
+
 def verify_class_descriptor(module, fingerprint, native, table_address):
     stub = int(module["class_name_address"], 16) - 24
     table = native(table_address, 256 * 4)
@@ -767,6 +832,7 @@ def verify_originals(modules, image, executable):
             code_end = int(module["code"]["end"], 16)
             if "indexed_s7" in module:
                 verify_indexed_s7(module, payload)
+                verify_index_sources(module, payload, native, shared, init_owner)
             for row in rows:
                 start = row["file_offset"]
                 module_data_offsets(row, code_end, len(payload), by_name)

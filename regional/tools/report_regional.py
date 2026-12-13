@@ -32,7 +32,7 @@ from elf32 import function_bytes, write_text_elf  # noqa: E402
 from bnr_inventory import OUTPUT as BNR_INVENTORY, report_payloads  # noqa: E402
 from match_bnr_modules import (BNR_SCOPE, bnr_modules, build_worker, direct_call, init_calls, local_call_targets,
                                module_data_offsets, owned_body, verify_body, verify_class_descriptor,
-                               verify_dispatch_entry, verify_indexed_s7, verify_init_chain, word,
+                               verify_dispatch_entry, verify_index_sources, verify_indexed_s7, verify_init_chain, word,
                                verify_module_byte_accesses, verify_module_word_references,
                                verify_main_direct_access, verify_main_reference, verify_parts_callback,
                                verify_parts_consumer, verify_relative_entry, verify_timer_entry)  # noqa: E402
@@ -71,6 +71,21 @@ PEER_BSS = {
                      {"0x801223CC": "address", "0x80122394": "address"}),
 }
 FIXED_HELPERS = ("EGSMathFIXMul", "EGSMathFIXDiv")
+PHYSICS_CALLERS = {
+    "GTEMath_VectorNormal": "EGSDisplayRegisterDamage",
+    "ratan2": "EGSGeometryINT_VectorGetAngleFromXZPlane",
+    "memset": "iEGSDisplaySortScreenWashOut",
+    "RotMatrixYXZ": "EGSFrameRotateYXZ",
+    "ApplyMatrixLV": "EGSDisplayRegisterHMDDamage",
+    "SquareRoot12": "EGSMath_VectorModulus",
+    "OuterProduct12": "EGSDisplayRegisterDamage",
+}
+PHYSICS_TABLES = {
+    "GTEMath_VectorNormal": ("_nrm_dat", (228,)),
+    "ratan2": ("ratan_tbl", (188, 324)),
+    "SquareRoot12": ("SQRT", (100,)),
+    "RotMatrixYXZ": ("rcossin_tbl", (40, 80, 144, 184, 280, 332)),
+}
 PATH_DATA = ("mChuteStateFrames", "gObjPathScaleVector", "gExploShakeVector")
 PATH_CALLS = {80: "LevelGetPathInfo", 100: "EGSAnimGetFrame", 124: "EGSFrameGetPosition",
               224: "EGSGeometryINT_GetDistancePointToPoint", 500: "PathSetPositionToPoint",
@@ -172,15 +187,22 @@ def bnr_reference_rows():
     names.update(proof["caller"] for proof in BOUNDED_HELPERS.values())
     names.update(BSS_OWNERS.values())
     names.update((*COLLISION_PAIR, "NPCDeactivate", "CobjInit", "iCobjRemove"))
-    names.update(("PathHandleEx", "EGSDisplayRegisterDamage"))
+    names.update(("PathHandleEx", "GTEMath_VectorNormal"))
     names.add("iSysDisplayWindows")
+    names.update(PHYSICS_CALLERS.values())
     shared = {r["name"]: r for r in load_manifest()["functions"] if r["name"] in names}
     objects = json.loads((ROOT / "config/data_objects.json").read_bytes())["objects"]
     shared.update({x["name"]: x for x in objects if x["name"] in PATH_DATA})
+    tables = {name for name, _ in PHYSICS_TABLES.values()}
+    shared.update({x["name"]: x for x in objects if x["name"] in tables})
     shared[SHATTER] = json.loads(BNR_SCOPE.read_bytes())["main_references"][SHATTER]
     init = json.loads((ROOT / "config/overlay_ovlb.json").read_bytes())
     shared["SNEAKFAILObjInit"], = [x for x in init["functions"] if x["name"] == "SNEAKFAILObjInit"]
-    shared["rand"], = [r for r in sdk_manifest()["functions"] if r["symbol"] == "rand"]
+    sdk = sdk_manifest()["functions"]
+    for symbol in ("rand", *PHYSICS_CALLERS):
+        if symbol == "GTEMath_VectorNormal":
+            continue
+        shared[symbol], = [r for r in sdk if r["symbol"] == symbol]
     return shared
 
 
@@ -191,9 +213,9 @@ def regional_bindings(providers, shared, init=()):
     owners = dict.fromkeys(FIXED_HELPERS, "EGSMathFIX_VectorScaleToLength")
     owners.update({symbol: proof["caller"] for symbol, proof in BOUNDED_HELPERS.items()})
     owners["rand"] = "iSysDisplayWindows"
+    owners.update(PHYSICS_CALLERS)
     owners[COLLISION_PAIR[0]] = "NPCDeactivate"
     owners["gCobjDummySector_Gobj"] = "CobjInit"
-    owners["GTEMath_VectorNormal"] = "EGSDisplayRegisterDamage"
     for symbol, owner in {**WORD_OWNERS, **BSS_OWNERS, **owners}.items():
         us, pal = shared[owner], by_name[owner]
         label = BSS_ALIASES.get(symbol, symbol)
@@ -204,7 +226,8 @@ def regional_bindings(providers, shared, init=()):
         if (pal["us_address"] != us["address"] or pal["source_path"] != us["source_path"]
                 or evidence != {address}
                 or symbol in FIXED_HELPERS and not old == address == shared[symbol]["address"]
-                or (symbol in BOUNDED_HELPERS or symbol == "rand") and old != shared[symbol]["address"]):
+                or (symbol in BOUNDED_HELPERS or symbol in PHYSICS_CALLERS or symbol == "rand")
+                and old != shared[symbol]["address"]):
             raise ValueError(f"Inconsistent BNR reference: {symbol}")
         bindings[symbol, old] = address
     # Both wrappers have the same relocation-masked shape. Require the owned
@@ -411,7 +434,37 @@ def verify_startup_bss(version, native):
         raise ValueError("Regional startup BSS clear loop differs")
 
 
-def verify_module_layouts(version, native, table, payloads, modules):
+def verify_physics_calls(version, native, providers, row, body, shared, bindings):
+    """Verify native callees without counting the unmatched PARA caller."""
+    for symbol, sites in row["call_sites"].items():
+        old = row["linker_symbols"][symbol]
+        if symbol in PHYSICS_CALLERS:
+            address = bindings[symbol, old]
+            owner = dict(shared[symbol], address=address)
+            if symbol in PHYSICS_TABLES:
+                owner["target_sha256"] = version["physics_provider_sha256"][symbol]
+            target, routine = owned_body(native, owner)
+            _, caller = owned_body(native, providers[PHYSICS_CALLERS[symbol]])
+            if not any(word(caller, i) == direct_call(target) for i in range(0, len(caller), 4)):
+                raise ValueError(f"Missing independent physics call: {symbol}")
+            if symbol in PHYSICS_TABLES:
+                name, loads = PHYSICS_TABLES[symbol]
+                addresses = {((word(routine, i - 8) & 0xFFFF) << 16) + struct.unpack_from("<h", routine, i)[0]
+                             for i in loads}
+                if len(addresses) != 1:
+                    raise ValueError(f"Inconsistent SDK table addresses: {name}")
+                owned_body(native, dict(shared[name], address=hex(addresses.pop())))
+        elif symbol == "EGSMathFIXMul":
+            target = int(bindings[symbol, old], 16)
+        else:
+            if providers[symbol]["us_address"] != old:
+                raise ValueError(f"Wrong PARA provider: {symbol}")
+            target, _ = owned_body(native, providers[symbol])
+        if any(word(body, site) != direct_call(target) for site in sites):
+            raise ValueError(f"Wrong PARA call: {symbol}")
+
+
+def verify_module_layouts(version, native, table, payloads, modules, providers, init_owner):
     """Check native S7 evidence without admitting any new source rows."""
     for scope in report_scopes(version)[0]:
         if "module" not in scope:
@@ -424,6 +477,7 @@ def verify_module_layouts(version, native, table, payloads, modules):
             verify_class_descriptor(dict(module, class_name_address=hex(stub + 24)),
                                     module["descriptor_sha256"], native, table)
             verify_indexed_s7(dict(module, code=dict(end=scope["code_end"])), payload)
+            verify_index_sources(module, payload, native, providers, init_owner)
         functions = {x["name"]: x for x in module.get("functions", [])}
         for row in functions.values():
             if not module_data_offsets(row, end, len(payload), functions):
@@ -480,7 +534,7 @@ def verify_dispatch_runtime(version, native, providers, init, rows, payloads):
             flag = int(row["linker_symbols"]["InitGlobal_8011F5A0"], 16)
             verify_main_direct_access(body, (96, 100), flag, version["startup_bss"], "store_byte")
     modules = {m["id"]: m for m in bnr_modules()}
-    verify_module_layouts(version, native, table, payloads, modules)
+    verify_module_layouts(version, native, table, payloads, modules, providers, init_owner)
     for row in rows:
         if not init_calls(row):
             continue
@@ -538,7 +592,13 @@ def verify_bnr_references(version, ledger, raw, rows, init, payloads):
         owned_body(native, shared[name])
     providers = {p["name"]: dict(p, linker_symbols=p.get("group_linker_symbols", {}))
                  for p in ledger["functions"]}
-    verify_path_reference(native, shared, providers, regional_bindings(ledger["functions"], shared), rows)
+    bindings = regional_bindings(ledger["functions"], shared)
+    verify_path_reference(native, shared, providers, bindings, rows)
+    para, = [m for m in bnr_modules() if m["id"] == "OBJ_PARA"]
+    physics, = [x for x in para["functions"] if x["name"] == "SF3ObjParaUpdatePhysics"]
+    payload, = [data for (name, digest), data in payloads.items() if name == para["name"]]
+    start = physics["file_offset"]
+    verify_physics_calls(version, native, providers, physics, payload[start:start + physics["size"]], shared, bindings)
     if any(init_calls(row) or "InitGlobal_8011F5A0" in row["linker_symbols"] for row in rows):
         scope, = [s for s in overlay_scope(version) if s["file"] == "BIN/INIT.OVL"]
         if init is None or sha(init) != scope["file_sha256"]:

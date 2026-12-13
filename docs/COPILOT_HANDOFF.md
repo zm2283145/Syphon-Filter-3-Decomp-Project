@@ -67,6 +67,25 @@ halfword references (`+0x14C8`, `+0x1508`). These are displacements, not
 proof of array lengths or runtime index bounds. The direct module adapter
 does not cover indexed accesses. No additional US bytes are credited.
 
+`NPCInit` resets all 11 words of `npcList` (`0x80138460` US) to -1.
+`NPCListAdd` scans the first five. FNPC's allocation path at `+0x12CC`
+starts at `npcList + 5` and tests the remaining six words. A free slot
+branches to `+0x1270` and records its zero-based index within that suffix
+in the low nibble of `gameObjectsInfo[id] + 0x28`. On that path the
+index is 0..5: six 512-byte strides from `+0x1B80` reach `+0x2780`, and
+six 16-byte strides reach each of `+0x27E0` and `+0x2840`. The later
+signed nibble extractions alone allow -8..7. Proving every reader uses a
+live allocated slot still requires tracking other writers and resets.
+
+INTR registration at `+0x13B4` calls exact `INTERACTObjInit`. Its first-ID
+fields for kinds 11 and 107 agree with `PlayerResetActionRecords` at
+`0x80121D5C` and `0x80121D68`. The stores use the old count at record +2;
+the cursor loads use +4. The gaps from `+0x14C8` to `+0x1508` and then
+`+0x1528` would fit 32 and 16 halfwords, respectively, but neither the
+reset nor these increments proves such caps. In each PAL MAIN the only
+direct JAL found to the callback setter is also `PickupInitData` passing
+null. The two guarded calls are evidence of slot use, not a target.
+
 **Zero runs**: INIT `+0x100EC`, MENU `+0x8D5C`, MOVIE `+0x13EC` and
 TITLE `+0x6494` each follow a verified function by four zero bytes.
 The respective rebuilt `.text` excesses are 8, 0, 4 and 4 bytes, not

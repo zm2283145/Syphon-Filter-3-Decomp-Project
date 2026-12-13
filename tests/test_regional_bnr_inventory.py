@@ -1,3 +1,4 @@
+import hashlib
 import struct
 import sys
 import unittest
@@ -6,7 +7,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "regional/tools"))
 from bnr_inventory import JR_RA, bounds, describe
 from report_regional import (bnr_match_rows, bnr_reference_rows, bnr_scopes, file_categories,
-                             ledger_for, peer_bss_bindings, regional_bindings, select, verify_startup_bss)
+                             ledger_for, peer_bss_bindings, regional_bindings, select, verify_physics_calls,
+                             verify_startup_bss)
 
 
 class RegionalBnrInventoryTests(unittest.TestCase):
@@ -57,10 +59,32 @@ class RegionalBnrInventoryTests(unittest.TestCase):
     def test_conflicting_main_word_and_unmoved_helper_evidence_is_rejected(self):
         providers = ledger_for(select([])[0])["functions"]
         shared = bnr_reference_rows()
-        for symbol in ("gGobjArray", "EGSMathFIXMul", "gCobjDummySector_Gobj", "CobjRemoveBulletCollisionBoxGobj"):
+        for symbol in ("gGobjArray", "EGSMathFIXMul", "gCobjDummySector_Gobj", "CobjRemoveBulletCollisionBoxGobj",
+                       "RotMatrixYXZ"):
             conflict = {"group_linker_symbols": {symbol: "0x80000000"}, "name": "Other"}
             with self.subTest(symbol=symbol), self.assertRaisesRegex(ValueError, "Inconsistent BNR reference"):
                 regional_bindings([*providers, conflict], shared)
+
+    def test_physics_requires_independent_caller_and_all_packed_sites(self):
+        call = struct.pack("<I", 0x0C004000)
+        wrong = struct.pack("<I", 0x0C004001)
+        routine = bytes(16)
+        owner = "iEGSDisplaySortScreenWashOut"
+        shared = {"memset": dict(name="memset", size=16, target_sha256=hashlib.sha256(routine).hexdigest())}
+        row = dict(call_sites={"memset": [0, 4]}, linker_symbols={"memset": "0x800F6F00"})
+        bindings = {("memset", "0x800F6F00"): "0x80010000"}
+
+        def verify(caller, packed):
+            providers = {owner: dict(name=owner, address="0x80020000", size=4,
+                                     target_sha256=hashlib.sha256(caller).hexdigest())}
+            memory = {0x80010000: routine, 0x80020000: caller}
+            verify_physics_calls({}, lambda a, size: memory[a][:size], providers, row, packed, shared, bindings)
+
+        verify(call, call + call)
+        with self.assertRaisesRegex(ValueError, "independent physics call"):
+            verify(wrong, call + call)
+        with self.assertRaisesRegex(ValueError, "Wrong PARA call"):
+            verify(call, call + wrong)
 
     def test_collision_pair_requires_exact_second_boundary(self):
         providers = ledger_for(select([])[0])["functions"]

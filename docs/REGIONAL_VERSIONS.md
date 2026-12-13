@@ -197,6 +197,17 @@ the six module-relative US rows in GEN, PARA, SNOW and VEH, and the indexed
 FNPC/INTR accesses. These checks do not credit the enclosing dispatchers,
 unmatched local callees or any module data.
 
+The physical replay also checks every declared MAIN call in the uncredited
+PARA physics routine. Independent matched MAIN callers identify `ratan2`,
+`memset`, `RotMatrixYXZ`, `ApplyMatrixLV`, `SquareRoot12`, `OuterProduct12`
+and `GTEMath_VectorNormal`. Three SDK bodies match US unchanged. The four
+relocated bodies have regional fingerprints checked against the US owners
+with local jump offsets preserved and only lookup addresses relocated.
+Replay verifies the complete referenced `ratan_tbl`, `rcossin_tbl`, `SQRT`
+and `_nrm_dat` objects, not just their leading words. The table used by
+vector normalization is selected by its actual reference, not by searching
+for a unique copy. These proofs confer no MAIN, data or caller credit.
+
 Replay locally against the pinned raw disc images (`retail/` and the five
 `pal-*/` build directories):
 
