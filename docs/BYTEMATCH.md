@@ -246,3 +246,40 @@ retail zero fill is inside the retail allocation and needs no flag (6 sources). 
 was introduced, 1,540 credited sources (1,253 MAIN, 287 overlay) carried such a pad; all are
 flagged. The rule does not relax unique identity, the library-code rule, the no-forcing rule,
 closures, or the 8-byte stub rule.
+
+### Forced matches (owner decision, 2026-12-13)
+
+The no-forcing rule above is unchanged for ordinary credit. As a last resort, the owner allows a routine to be credited
+when it reproduces retail only with a compiler-steering construct: an extra register binding, an empty `__asm__`
+barrier or keep-live, a shaping or dummy local, `volatile`, a duplicate extern or alias, hand-computed offset arithmetic,
+or a dummy call argument. Such a row carries `"forced_match": [...]`, with one description per construct, and its source
+carries a `FORCED:` comment. Inline asm that emits real instructions, `.word` blobs, and anything that breaks
+whole-allocation exactness, library containment or the padding rule stay rejected. `tools/audit_forced.py` (also run by
+`tests/test_audit_forced.py`) checks both markers and prints the forced MAIN and overlay totals. Forced bytes still count
+in the report, and progress notes give them separately from clean C. Rows without the field are not relabelled.
+
+### C with original inline asm (orchestrator ruling under the owner's rule, 2026-12-13)
+
+Inline asm is allowed only where the original used it. C cannot move `$sp`, so the switch to the scratchpad stack
+(`lui $at,0x1F80; sw $sp,n($at); lui $sp,0x1F80; ori $sp,$sp,n ... lw $sp,n($sp)`) must have been asm in the original
+too. A row whose asm is exactly those switch instructions carries `"original_inline_asm": "scratchpad_stack_switch"`
+and `"original_inline_asm_ranges"` (half-open retail ranges in the row's address space); the rest of the routine is
+plain C and the row is totalled as its own category, separate from clean C, forced C and hand-written asm. Putting the
+argument moves, the `jal` and the restore inside the asm as well (`"original_inline_asm": "scratch_call"`) is not
+evidenced as original: such a row is forced C, must name the construct `scratch_call_asm` in `forced_match`, and is
+totalled as forced. `tools/audit_forced.py` checks the fields and, when the extracted retail image is present locally,
+decodes every word in the ranges against the declared form. A lone `break` (`"original_inline_asm": "debug_break"`, one
+word per range) is treated like the stack switch on the same ground: gcc 2.7.2 C cannot emit it, and the SF2 prototype
+build calls `EGSDebugAssert` where SF3 retail has `break 255` in AllocateFromTerrainCache.
+
+### BNR module-base references (indexed form)
+
+The BNR loader keeps the module base in `$s7`. `tools/match_bnr_modules.py` passes declared module data to the
+opt-in `maspsx_adapter.py` flags. A row's `"module_indexed_references": {"NAME": offset}` selects
+`--module-indexed-references`, which assembles `op r,NAME(idx)` as the native `addu $at,$s7,idx; op r,off($at); nop`
+(port of SF2's indexed module-base form). Each offset must be the base of one of the module's `indexed_s7` groups,
+whose sites are checked against the retail module. Width rule for `"module_word_references"`: `"size"` is the object
+extent in bytes, a multiple of 4. Size 4 allows only `load`/`store` sites; larger objects allow only `address` sites
+(`la`, the base of an array or struct, such as OBJ_FNPC's 3,072-byte slot array at `+0x1B80`). The code bytes do not
+prove the extent. It must stay inside the module data below `0x8000` and must not overlap any other module datum the
+row declares or any `indexed_s7` group (entries with the same name excepted). Without the field, output is unchanged.

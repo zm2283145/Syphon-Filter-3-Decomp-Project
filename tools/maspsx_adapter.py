@@ -12,10 +12,17 @@ The opt-in --module-byte-stores=NAME[,NAME...] flag applies the matching
 store relocation to a declared byte within the same BNR data interval.
 The opt-in --module-word-references=NAME[,NAME...] flag relocates direct
 word loads and stores, or addresses formed with la, to the same module base.
+The opt-in --module-indexed-references=NAME[,NAME...] flag relocates indexed
+loads and stores (op r,NAME(b) or op r,NAME+N(b)) to the module base the way the
+native code does: addu $at,$23,b; op r,%gp_rel(NAME)($at); nop (the HI16 slot moves
+after the access, as in SF2's --module-base-symbols indexed form).
 The opt-in --absolute-externs=NAME[,NAME...] flag drops the .extern size of
 those symbols (989snd reaches other modules' small globals with lui).
 The opt-in --mfhi-load-hazard flag keeps ASPSX's nop between mflo/mfhi, a
 register-based load and the next mult/div (port of SF2 63ffd5f).
+The opt-in --gp-store-load-hazard flag keeps ASPSX's load-delay nop between a
+load and a store of the loaded register to a small (GP) extern: GNU as makes
+that store GP-relative, so pinned maspsx sees an $at macro and emits no nop.
 """
 from pathlib import Path
 import re,runpy,sys
@@ -26,11 +33,13 @@ import maspsx
 
 ABSOLUTE_EXTERNS=()
 MFHI_LOAD_HAZARD=False
+GP_STORE_LOAD_HAZARD=False
 PIC_LOCAL_JUMPS=False
 PIC_LOCAL_CALLS=()
 MODULE_BYTE_LOADS=()
 MODULE_BYTE_STORES=()
 MODULE_WORD_REFERENCES=()
+MODULE_INDEXED_REFERENCES=()
 
 
 def relocate_module_reference(line, result):
@@ -54,11 +63,64 @@ def relocate_module_reference(line, result):
     return [*result[:index], *replacement, *result[index+1:]]
 
 
+def relocate_module_indexed(line, result):
+    """Port of the indexed branch of SF2's module-base rewrite (keeps the word count)."""
+    text = maspsx.strip_comments(line).strip()
+    match = re.fullmatch(r'(lw|sw|lh|lhu|sh|lb|lbu|sb)\s+(\$[0-9]+),([A-Za-z_]\w*)(\+[0-9]+)?\((\$[0-9]+)\)', text)
+    if not match or match[3] not in MODULE_INDEXED_REFERENCES:
+        return result
+    op, dest, name, addend, index = match.groups()
+    symbol = name + (addend or '')
+    base = '$23'
+    if dest == base or index == base:
+        raise ValueError('Unsupported BNR indexed module reference: ' + text)
+    stripped = [maspsx.strip_comments(item).strip() for item in result]
+    if op in maspsx.store_mnemonics and stripped.count(text) == 1:
+        out = []
+        for item, t in zip(result, stripped):
+            if t == text:
+                out += ['.set\tnoat', f'addu\t$at,{base},{index}', f'{op}\t{dest},%gp_rel({symbol})($at)',
+                        'nop', '.set\tat']
+            else:
+                out.append(item)
+        return out
+    lui = f'lui\t$at,%hi({symbol})'; addu = f'addu\t$at,$at,{index}'
+    access = f'{op}\t{dest},%lo({symbol})($at)'
+    if stripped.count(lui) != 1 or stripped.count(addu) != 1 or stripped.count(access) != 1:
+        raise ValueError('Unexpected maspsx expansion for: ' + text)
+    out = []
+    for item, t in zip(result, stripped):
+        if t == lui:
+            continue
+        if t == addu:
+            out.append(f'addu\t$at,{base},{index}')
+        elif t == access:
+            out.append(f'{op}\t{dest},%gp_rel({symbol})($at)')
+            following = [x for x in stripped[stripped.index(access) + 1:] if x and x != '.set\tat']
+            if op not in maspsx.load_mnemonics or following != ['nop']:
+                out.append('nop')
+        else:
+            out.append(item)
+    return out
+
+
 class ExternAwareProcessor(maspsx.MaspsxProcessor):
     def process_line(self, line):
         res=super().process_line(line)
         if MODULE_BYTE_LOADS or MODULE_BYTE_STORES or MODULE_WORD_REFERENCES:
             res=relocate_module_reference(line,res)
+        if MODULE_INDEXED_REFERENCES:
+            res=relocate_module_indexed(line,res)
+        if GP_STORE_LOAD_HAZARD:
+            text=maspsx.strip_comments(line).strip()
+            match=re.fullmatch(r'(\w+)\s+(\$\w+),.*',text)
+            if match and match[1] in maspsx.load_mnemonics and res and not any(
+                    maspsx.strip_comments(r).strip()=='nop' for r in res):
+                after=maspsx.strip_comments(self.get_next_instruction(skip=0,ignore_nop=True,ignore_set=True)).strip()
+                store=re.fullmatch(r'(\w+)\s+(\$\w+),([A-Za-z_.$][A-Za-z_0-9.$]*)',after)
+                if (store and store[1] in maspsx.store_mnemonics and store[2]==match[2]
+                        and store[3] in getattr(self,'_adapter_small',())):
+                    res=res+['nop  # adapter: load, small-extern store hazard']
         if not MFHI_LOAD_HAZARD:
             return res
         text=maspsx.strip_comments(line).strip()
@@ -103,6 +165,10 @@ class ExternAwareProcessor(maspsx.MaspsxProcessor):
             self.lines=[line for line in self.lines if not re.fullmatch(
                 r'\s*\.extern\s+('+'|'.join(map(re.escape,ABSOLUTE_EXTERNS))+r')\s*,.*',
                 line.split('#',1)[0].rstrip())]
+        if GP_STORE_LOAD_HAZARD:
+            # GNU as (default -G 8) makes these stores GP-relative.
+            self._adapter_small={m[1] for line in self.lines if (m:=re.fullmatch(
+                r'\.extern\s+([A-Za-z_.$][A-Za-z_0-9.$]*)\s*,\s*([1-8])\s*',line.split('#',1)[0].strip()))}
         super().preprocess_lines()
         # The CLI otherwise appends a trailing-G0 for GNU as. Do not enable
         # extern GP selection when the effective backend threshold is zero.
@@ -150,13 +216,16 @@ class ExternAwareProcessor(maspsx.MaspsxProcessor):
                     raise ValueError('Unsupported small-extern operand form: '+operand)
 
 def main():
-    global ABSOLUTE_EXTERNS,MFHI_LOAD_HAZARD,PIC_LOCAL_JUMPS,PIC_LOCAL_CALLS,MODULE_BYTE_LOADS,MODULE_BYTE_STORES,MODULE_WORD_REFERENCES
+    global ABSOLUTE_EXTERNS,MFHI_LOAD_HAZARD,GP_STORE_LOAD_HAZARD,PIC_LOCAL_JUMPS,PIC_LOCAL_CALLS,MODULE_BYTE_LOADS,MODULE_BYTE_STORES,MODULE_WORD_REFERENCES,MODULE_INDEXED_REFERENCES
     if '--pic-local-jumps' in sys.argv:
         sys.argv.remove('--pic-local-jumps')
         PIC_LOCAL_JUMPS=True
     if '--mfhi-load-hazard' in sys.argv:
         sys.argv.remove('--mfhi-load-hazard')
         MFHI_LOAD_HAZARD=True
+    if '--gp-store-load-hazard' in sys.argv:
+        sys.argv.remove('--gp-store-load-hazard')
+        GP_STORE_LOAD_HAZARD=True
     for arg in list(sys.argv):
         if arg.startswith(('--module-byte-loads=', '--module-byte-stores=', '--module-word-references=')):
             sys.argv.remove(arg)
@@ -174,6 +243,13 @@ def main():
                 MODULE_BYTE_STORES=names
             else:
                 MODULE_WORD_REFERENCES=names
+        if arg.startswith('--module-indexed-references='):
+            sys.argv.remove(arg)
+            names=tuple(arg.split('=',1)[1].split(','))
+            if MODULE_INDEXED_REFERENCES or len(set(names)) != len(names) or not all(
+                    re.fullmatch(r'[A-Za-z_][A-Za-z_0-9]*',name) for name in names):
+                raise ValueError('Invalid BNR module symbol list: '+arg)
+            MODULE_INDEXED_REFERENCES=names
         if arg.startswith('--pic-local-calls='):
             sys.argv.remove(arg)
             names=tuple(arg.split('=',1)[1].split(','))
