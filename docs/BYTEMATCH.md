@@ -246,3 +246,15 @@ retail zero fill is inside the retail allocation and needs no flag (6 sources). 
 was introduced, 1,540 credited sources (1,253 MAIN, 287 overlay) carried such a pad; all are
 flagged. The rule does not relax unique identity, the library-code rule, the no-forcing rule,
 closures, or the 8-byte stub rule.
+
+### Forced matches (owner decision, 2026-12-13)
+
+The no-forcing rule above is unchanged for ordinary credit. As a last resort, the owner allows a routine to be credited
+when it reproduces retail only with a compiler-steering construct: an extra register binding, an empty `__asm__`
+barrier or keep-live, a shaping or dummy local, `volatile`, a duplicate extern or alias, hand-computed offset arithmetic,
+or a dummy call argument. Such a row carries `"forced_match": [...]`, with one description per construct, and its source
+carries a `FORCED:` comment. Inline asm that emits real instructions, `.word` blobs, and anything that breaks
+whole-allocation exactness, library containment or the padding rule stay rejected. `tools/audit_forced.py` (also run by
+`tests/test_audit_forced.py`) checks both markers and prints the forced MAIN and overlay totals. Forced bytes still count
+in the report, and progress notes give them separately from clean C. Rows without the field are not relabelled.
+closures, or the 8-byte stub rule.

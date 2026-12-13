@@ -57306,36 +57306,6 @@
       "source_provenance": "Adapted from MIT SF2 sf2_joystick_update_movement_direction.c (blob 94f90f3d932cb79c37333c80a3e528f3b44b7242): joystick record +244, camera +248, SF3 data names. claude match-main round 12. SF2's register asm variable + inline la replaced by a static inline rotate helper; SF2's empty-asm keep-live of the dot product replaced by the plain store (borderline: write-only local dotResult, retail store at 0x80056060). No register hints, asm statements, volatile or extra flags."
     },
     {
-      "name": "iAnimateBinoculars",
-      "address": "0x80061780",
-      "size": 1476,
-      "compiler": "gcc-2.7.2-psx",
-      "source_path": "src/recovered/i_animate_binoculars.c",
-      "assembler_flags": [],
-      "linker_symbols": {
-        "iModifyAnimateFactor": "0x8005ED6C",
-        "iInterfaceHUDColor": "0x80059504",
-        "iInterpColor": "0x80058C10",
-        "SysPlaySong": "0x8008FA58",
-        "rcos": "0x800F92A4",
-        "EGSDisplayAddPoly": "0x80012960",
-        "TextMoveString": "0x800A9FD4",
-        "iDeleteDoodads": "0x80058DEC",
-        "rsin": "0x800F9344"
-      },
-      "unowned_alignment_pad": {
-        "bytes": 12
-      },
-      "target_sha256": "7f890c9e0e98763666549b704cb75defd854a91e42e0140f4ebf8e19a5895fde",
-      "source_project": "sf2",
-      "source_commit": "c7c38891482ffb56fd05b90e87aa1bce8f8a2489",
-      "name_source": "SF2 verified twin (SF2 0x8005F4A4 iAnimateBinoculars, SYPHON.MAP name; identical 1476-byte opcode sequence, only four interface offsets differ by +4); split from inventory unit 0x80061780 (iAnimateBinoculars + iAnimateMenu at 0x80061D44).",
-      "source_provenance": "Adapted from MIT SF2 sf2_i_animate_binoculars.c: interface offsets +4. claude match-main round 12. FORCED: constant-holding assignments of rx/ry/angle before use (SF2 form). No asm, register hints or volatile.",
-      "forced_match": [
-        "constant-holding assignments (rx = 150; ry = 165; angle = -2048; angle = 553) one statement before the arithmetic that uses them"
-      ]
-    },
-    {
       "name": "GameCameraUpdateShakeBeforeDisplay",
       "address": "0x800357D4",
       "size": 2400,
@@ -57394,6 +57364,177 @@
       "source_commit": "c7c38891482ffb56fd05b90e87aa1bce8f8a2489",
       "name_source": "SF2 counterpart (SF2 0x8005FA68 iAnimateMenu, SYPHON.MAP name) with the same call sequence and jump tables; SF3 adds the 5/6 line-count selection. Split from inventory unit 0x80061780 after iAnimateBinoculars.",
       "source_provenance": "Adapted from MIT SF2 sf2_i_animate_menu.c (blob f7d022283fbcb00522b034f20faed4a58561b894): SF3 line-count flag, interface +4, menu block +3288, two switch tables at 0x8010D370 (204 bytes). claude match-main round 12. No register hints, asm statements, volatile or extra flags."
+    },
+    {
+      "name": "iCollisionGetNormalAndTangentForces",
+      "address": "0x800975C4",
+      "size": 3288,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/i_collision_get_normal_and_tangent_forces.c",
+      "linker_symbols": {
+        "EGSMathFIXDiv": "0x80010698",
+        "EGSMathFIXMul": "0x80010654",
+        "EGSMathINT_SolveLinear2VectorEquationForParameters": "0x80024494",
+        "EGSMathINT_SolveLinear3VectorEquationForParameters": "0x800245D8",
+        "EGSMath_VectorModulus": "0x800231BC",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "OuterProduct12": "0x800F3DC0",
+        "forceBasis": "0x80138A2C",
+        "forceWeights": "0x80138A6C"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "96605b10c24623dce144022f05ae9a3c68b6d3c946fa585a382017d760b4277c",
+      "source_project": "sf2",
+      "source_commit": "c7c3889",
+      "name_source": "SF2 SYPHON.MAP name; SF2 retail disc1 0x80094E7C has the same 3,288-byte normalized shape (1.0).",
+      "source_provenance": "Ported from MIT SF2 main c7c3889 iCollisionGetNormalAndTangentForces. SF2 keeps two register bindings and an empty asm keep-live; in SF3 the plain C form (all three removed) and the typed Contact normal rebuild exactly, so the routine is clean C: no register variables, asm, volatile, dummy locals or byte-offset arithmetic. Restricted match_shared build EXACT; 8 trailing zero bytes of the linked .text are unowned alignment."
+    },
+    {
+      "name": "iAnimateBinoculars",
+      "address": "0x80061780",
+      "size": 1476,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/i_animate_binoculars.c",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iModifyAnimateFactor": "0x8005ED6C",
+        "iInterfaceHUDColor": "0x80059504",
+        "iInterpColor": "0x80058C10",
+        "SysPlaySong": "0x8008FA58",
+        "rcos": "0x800F92A4",
+        "EGSDisplayAddPoly": "0x80012960",
+        "TextMoveString": "0x800A9FD4",
+        "iDeleteDoodads": "0x80058DEC",
+        "rsin": "0x800F9344"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "7f890c9e0e98763666549b704cb75defd854a91e42e0140f4ebf8e19a5895fde",
+      "source_project": "sf2",
+      "source_commit": "c7c38891482ffb56fd05b90e87aa1bce8f8a2489",
+      "name_source": "SF2 verified twin (SF2 0x8005F4A4 iAnimateBinoculars, SYPHON.MAP name; identical 1476-byte opcode sequence, only four interface offsets differ by +4); split from inventory unit 0x80061780 (iAnimateBinoculars + iAnimateMenu at 0x80061D44).",
+      "source_provenance": "Adapted from MIT SF2 sf2_i_animate_binoculars.c: interface offsets +4. claude match-main round 12. FORCED: constant-holding assignments of rx/ry/angle before use (SF2 form). No asm, register hints or volatile.",
+      "forced_match": [
+        "constant-holding assignments (rx = 150; ry = 165; angle = -2048; angle = 553) one statement before the arithmetic that uses them"
+      ]
+    },
+    {
+      "name": "iCollisionWall_SeparatedOutToFitOnStack",
+      "address": "0x800BB2AC",
+      "size": 1872,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/i_collision_wall_separated_out_to_fit_on_stack.c",
+      "linker_symbols": {
+        "D_8012A574": "0x8012D79C",
+        "D_8012AAD0": "0x8012DD30",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "OuterProduct0": "0x800F3E18",
+        "iCollisionZeroVector": "0x8010E1BC"
+      },
+      "target_sha256": "2ba75f1e3149e16b52cf7a7d3f75ca88db3582fd8f79ec5330ae85b1a508f2ae",
+      "source_project": "sf2",
+      "source_commit": "c7c3889",
+      "name_source": "SF2 SYPHON.MAP name; SF2 retail disc1 0x800B80F4 has the same 1,872-byte normalized shape (1.0); the routine is unchanged apart from the player-record offset.",
+      "source_provenance": "Ported from MIT SF2 main c7c3889 src iCollisionWall_SeparatedOutToFitOnStack (heavily forced SF2 form). Only change: player record read at +244 (SF2 +220), as in the other SF3 player-info ports. FORCED per owner rule 2026-12-13 (last resort): natural rewrites without the barrier differ in 401 words, without the dot-product bindings in 4 words. Restricted match_shared build EXACT.",
+      "forced_match": [
+        "register variable bindings (5: dot-product temporaries $2/$3/$4, alignment tag $2)",
+        "empty asm statement with memory clobber (alignment tag computed before the mode load)",
+        "hand-computed byte-offset accessor macros (PTR/W/H)"
+      ]
+    },
+    {
+      "name": "iCollisionGobjUpdateModeGrab",
+      "address": "0x80092B2C",
+      "size": 2052,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/i_collision_gobj_update_mode_grab.c",
+      "linker_symbols": {
+        "CollisionGobj2ConstrainingEdge": "0x80092460",
+        "CollisionGobjSetModeGrab": "0x80092A48",
+        "CollisionGobjSetPushDetector": "0x800919BC",
+        "EGSFrameTransformPoint": "0x80025DC4",
+        "EGSMathINT_VectorClipToLength": "0x800238BC",
+        "EdgeGobjGetUpdatedGrabEdge": "0x800C1048",
+        "MovementGobjUpdateVelocity": "0x8006A654",
+        "iCollisionGobjUpdateDetectorsInfo": "0x80091A7C",
+        "iCollisionGobjUpdateStiffDetectorInfo": "0x80091D88",
+        "ratan2": "0x800F2FC0",
+        "sf_grab_mode_zero": "0x8010D760"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "786eb770d3c4bf7f2a6c4106d9f7c2118e620c79f7a12f3a8790c9d80f30fbeb",
+      "source_project": "sf2",
+      "source_commit": "c7c3889",
+      "name_source": "SF2 SYPHON.MAP name; SF2 retail disc1 0x800902E8 has the same 2,052-byte normalized shape (1.0).",
+      "source_provenance": "Ported from MIT SF2 main c7c3889 iCollisionGobjUpdateModeGrab (heavily forced SF2 form). The one SF2 asm statement that emitted instructions (lw/lw/sw) is replaced by ordinary C statements; everything else is SF2 unchanged. FORCED per owner rule 2026-12-13; no inline asm instructions remain. Restricted match_shared build EXACT.",
+      "forced_match": [
+        "register variable bindings (30)",
+        "empty asm statements (35)",
+        "volatile accesses (PHYS() pointer reads, scratch.angle and others; 33 uses)",
+        "hand-computed byte-offset accessor macros (WORD/POINTER/VECTOR/FRAME)"
+      ]
+    },
+    {
+      "name": "GobjCollideLoop",
+      "address": "0x8009E95C",
+      "size": 1932,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/gobj_collide_loop.c",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=contactList,specialModel,specialContact,contactMode,contactScratch,contactModeBase,contactRayX,contactRayY,contactRayZ,contactDirX,contactDirY,contactDirZ,gGobjArray,contactObjectInfo,sf_level_index_8012E2C4,D_80122046"
+      ],
+      "linker_symbols": {
+        "CollisionHumanSphere2Box": "0x8009F3A8",
+        "CollisionHumanSphere2Cylinder": "0x8009F264",
+        "D_8011F1DC": "0x80121F10",
+        "D_80122046": "0x80122046",
+        "EGSDisplaySetAlternateViewpoint": "0x8001778C",
+        "GetFuzzyDistancePoint2Point": "0x8009E8D0",
+        "GsSetProjection": "0x800F3140",
+        "InitBxv": "0x8009B464",
+        "ParticleFireGetRadius": "0x80072D78",
+        "SysPostMessage": "0x8002B608",
+        "UpdateContact": "0x8009DA98",
+        "_gp": "0x80121938",
+        "contactClassParams": "0x80132B74",
+        "contactDirX": "0x80139CD0",
+        "contactDirY": "0x80139CD4",
+        "contactDirZ": "0x80139CD8",
+        "contactFrame": "0x80139BC0",
+        "contactList": "0x801236EC",
+        "contactMode": "0x80139C84",
+        "contactModeBase": "0x80139C78",
+        "contactObjectInfo": "0x80121BFC",
+        "contactRayX": "0x80139CC0",
+        "contactRayY": "0x80139CC4",
+        "contactRayZ": "0x80139CC8",
+        "contactReplacementBounds": "0x8010D800",
+        "contactScratch": "0x801226A0",
+        "contactScratchBase": "0x80139D20",
+        "gGobjArray": "0x80121C00",
+        "sf_level_index_8012E2C4": "0x8012E2C4",
+        "specialContact": "0x80123802",
+        "specialModel": "0x801236FC"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "c33019260bba5fc92e7567bef778323e0806e9d4cd75f610d8c125a7dbf0d2c4",
+      "source_project": "sf2",
+      "source_commit": "c7c3889",
+      "name_source": "SF2 SYPHON.MAP name; SF3 body is the SF2 GobjCollideLoop (SF2 0x8009C044, 1,864 bytes) plus the SF3 level-11 skip, normalized shape 0.90; same callers/callees (UpdateContact, CollisionHumanSphere2Box/Cylinder, ParticleFireGetRadius).",
+      "source_provenance": "Adapted from MIT SF2 main c7c3889 src/recovered/gobj_collide_loop.c (heavily forced SF2 form). SF3 retail adds a level-11 (sf_level_index_8012E2C4) skip of the gobj whose id equals D_80122046, re-derives gameObjectsInfo[other->id] in the replace path and reads the player record at +288. FORCED per owner rule 2026-12-13: natural C (all bindings/barriers removed) is 1,912 bytes and 415 words off. No inline asm instructions. Restricted match_shared build EXACT.",
+      "forced_match": [
+        "register variable bindings (12, two renumbered for SF3)",
+        "empty asm statements (9 from SF2 + 1 memory barrier added for SF3)",
+        "hand-computed byte-offset accessor macros (I16/U16/I32/U32/PTR)"
+      ]
     },
     {
       "name": "sf_func_8006089C",

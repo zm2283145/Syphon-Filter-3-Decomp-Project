@@ -3164,6 +3164,58 @@ US totals after this round: 769,396 / 1,150,196 code bytes (66.89%), 2,827 place
 
 US totals after this round: 774,076 / 1,150,196 code bytes (67.30%), 2,831 placements.
 
+## Claude round 8 (2026-12-13)
+
+4 new exact MAIN C placements, 9,140 bytes, from the Claude match-main seat (SF2 `c7c3889` ports). Each row was rebuilt exact; whole-allocation
+checks, `verify_alignment_pad` and the PsyQ 4.4 library audit pass. Forcing screen: no `volatile`, no empty `__asm__`, no register
+hints, no dummy locals or arguments. `HotboxCallback` uses one `__asm__` symbol alias only. Flags are existing settings only.
+
+| SF3 site | Name | Bytes | Kind / pad |
+|---|---|---:|---|
+| MAIN `0x800BEA28` | `iEdgeFind` | 2,944 | C; `--expand-div` |
+| MAIN `0x80050D48` | `JoystickProcess` | 2,272 | C; `--dont-force-G0 --absolute-externs` |
+| MAIN `0x800A76AC` | `HotboxCallback` | 1,980 | C; pad 4; `--dont-force-G0` |
+| MAIN `0x800A3D34` | `iAnimateGobjSimple` | 1,944 | C; pad 8 |
+
+US totals after this round: 939,888 / 1,150,180 code bytes (81.72%).
+
+## Claude round 9 (2026-12-13)
+
+8 new exact placements, 19,332 bytes: 7 MAIN C (17,688) and 1 TITLE2 overlay C (1,644), from the Claude match-main and
+match-ovl seats. No forced constructs. `iAnimateScope` keeps one documented register hint (poly priority in `$23`, from SF2).
+`iJoystickUpdateMovementDirection` keeps a write-only local whose single store retail performs (`sw s0,112(sp)` at
+`0x80056060`, never reloaded), the same evidence class as `retained_unused_local_evidence`.
+
+| SF3 site | Name | Bytes | Kind / pad |
+|---|---|---:|---|
+| MAIN `0x800975C4` | `iCollisionGetNormalAndTangentForces` | 3,288 | C; pad 8 |
+| MAIN `0x80060C70` | `iAnimateScope` | 2,832 | C; `--expand-div`; one register hint |
+| MAIN `0x800357D4` | `GameCameraUpdateShakeBeforeDisplay` | 2,400 | C; `--expand-div` |
+| MAIN `0x8006C324` | `iMovementGobjUpdateCASAfterDisplay` | 2,352 | C |
+| MAIN `0x80055B84` | `iJoystickUpdateMovementDirection` | 2,344 | C; pad 8 |
+| MAIN `0x80061D44` | `iAnimateMenu` | 2,332 | C; pad 4 |
+| MAIN `0x8005F7A4` | `iAnimateIR` | 2,140 | C; pad 4 |
+| TITLE2 `+0x68D4` | `Title2Function_068D4` | 1,644 | C; pad 4 |
+
+US totals after this round: 959,220 / 1,150,180 code bytes (83.40%).
+
+## Claude round 10 - forced matches (2026-12-13)
+
+6 placements, 10,316 bytes, credited under the owner's 2026-12-13 last-resort rule (see BYTEMATCH.md, Forced matches): 5 MAIN C
+(8,312) and 1 INIT overlay C (2,004). Each row carries `forced_match` and each source a `FORCED:` comment;
+`tools/audit_forced.py` totals them. None emits instructions from inline asm.
+
+| SF3 site | Name | Bytes | Constructs |
+|---|---|---:|---|
+| MAIN `0x80092B2C` | `iCollisionGobjUpdateModeGrab` | 2,052 | register bindings, empty asm, volatile accesses |
+| INIT `+0xB6E4` | `InitFunction_0B6E4` | 2,004 | one empty asm scheduling barrier |
+| MAIN `0x8009E95C` | `GobjCollideLoop` | 1,932 | register bindings, empty asm |
+| MAIN `0x800BB2AC` | `iCollisionWall_SeparatedOutToFitOnStack` | 1,872 | register bindings, one empty asm |
+| MAIN `0x80061780` | `iAnimateBinoculars` | 1,476 | constant-holding assignments |
+| MAIN `0x8006089C` | `sf_func_8006089C` | 980 | one register binding, one empty asm keep-live |
+
+US totals after this round: 969,536 / 1,150,180 code bytes (84.29%); of today's Claude credit, 28,472 bytes are clean C and 10,316 forced C.
+
 ## Edge-caller pointer width
 
 The [existing caller](../src/recovered/i_friendly_gobj_handle_edges.c) now strips

@@ -1,3 +1,5 @@
+# Regional jobs manual-only since 2026-12-13 by owner decision; re-enable by restoring the push trigger
+# (remove the `if:` line on the regional job).
 name: ByteMatch report
 
 on:
@@ -111,6 +113,8 @@ jobs:
 
   regional:
     # Supplemental regional builds (regional/versions.json); must not block the US report.
+    # Manual-only since 2026-12-13 (owner decision): runs on workflow_dispatch, skipped on push and pull_request.
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     continue-on-error: true
     strategy:
