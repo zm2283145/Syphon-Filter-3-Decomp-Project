@@ -30,8 +30,9 @@ sys.path.insert(0, str(ROOT / "tools"))
 from bootstrap_matching import bootstrap, linux_run  # noqa: E402
 from elf32 import function_bytes, write_text_elf  # noqa: E402
 from bnr_inventory import OUTPUT as BNR_INVENTORY, report_payloads  # noqa: E402
-from match_bnr_modules import (BNR_SCOPE, bnr_modules, build_worker, direct_call, local_call_targets, word,
-                               owned_body, verify_body, verify_main_reference, verify_parts_callback,
+from match_bnr_modules import (BNR_SCOPE, bnr_modules, build_worker, direct_call, init_calls, local_call_targets,
+                               owned_body, verify_body, verify_dispatch_entry, verify_init_chain, word,
+                               verify_main_reference, verify_parts_callback,
                                verify_parts_consumer, verify_relative_entry, verify_timer_entry)  # noqa: E402
 from match_shared import load_manifest  # noqa: E402
 from match_sdk import load_manifest as sdk_manifest  # noqa: E402
@@ -47,6 +48,8 @@ PARTS_CONSUMER = "ObjectHierarchialPartsProcessing"
 WORD_OWNERS = {"gGobjArray": "SysPostMessage", "gameObjectsInfo": "SysPostMessage",
                "mWaterSndData": "ObjectInitData", "gExploDir": "ObjectExplosion"}
 BSS_OWNERS = {"gExeTick": "GameSysIsTime", "gPlayerInfo": "EGSDisplaySplitScreen",
+              "gameObjectsModelInfo": "ObjectIDGetPosition", "D_80122400": "PlayerLandCASAnimCB",
+              "D_80122578": "PlayerLandCASAnimCB",
               "mSndBankList": "SysStopSound",
               "gPlayer2Info": "iTargetProbLos", "particleInitFlag": "ParticlePoolAllocate",
               "gCameraArray": "EGSDisplayFogSort", "sf3SnowParticleGroup": "ParticleUpdate",
@@ -190,7 +193,7 @@ def regional_bindings(providers, shared):
     return bindings
 
 
-def bnr_match_rows(scopes, allowlist, modules, providers=(), bindings=None):
+def bnr_match_rows(scopes, allowlist, modules, providers=(), bindings=None, init=()):
     """Require independent MAIN bindings and credited local peers for every call."""
     main = {}
     for provider in providers:
@@ -199,6 +202,13 @@ def bnr_match_rows(scopes, allowlist, modules, providers=(), bindings=None):
             raise ValueError(f"Ambiguous regional MAIN provider: {key}")
         main[key] = provider["address"]
     by_name = {m["name"]: m for m in modules}
+    init_targets = {}
+    for item in init:
+        if item["file"] == "BIN/INIT.OVL":
+            key = item["name"], f"0x{0x8015E978 + int(item['us_file_offset'], 16):08X}"
+            if key in init_targets:
+                raise ValueError(f"Ambiguous regional INIT target: {key}")
+            init_targets[key] = item["link_address"]
     rows = []
     for scope in scopes:
         module = scope.get("module")
@@ -219,22 +229,24 @@ def bnr_match_rows(scopes, allowlist, modules, providers=(), bindings=None):
             stop = start + row["size"]
             parts = bool(row.get("parts_callback"))
             timer = bool(row.get("timer_registrar"))
+            dispatch = {c["symbol"] for c in init_calls(row)}
             words = set(row.get("main_word_loads", {})) | set(row.get("main_word_addresses", {}))
             bss = (set(row.get("main_bss_direct_accesses", {})) | set(row.get("main_bss_word_addresses", {}))
                    | set(row.get("main_bss_indexed_word_loads", {})))
             calls = set(row.get("call_sites", {}))
             if (start < end or start % 4 or row["size"] <= 0 or row["size"] % 4
                     or stop > int(scope["code_end"], 16)
-                    or sum((parts, timer, bool(row.get("relative_entry_chain")))) != 1
+                    or sum((parts, timer, bool(dispatch), bool(row.get("relative_entry_chain")))) != 1
+                    or dispatch and (start != 0 or not native.get("dispatch_kinds"))
                     or parts != (row["name"] in incoming) or timer != (row["name"] in timers)
                     or not words.issubset(WORD_OWNERS) or not bss.issubset(BSS_OWNERS)
-                    or (words | bss) & calls or set(row.get("linker_symbols", {})) != calls | words | bss
-                    or bool(parts or timer or words or bss or calls or row.get("local_call_sites")) != (row["name"] in linked)
+                    or (words | bss) & calls or set(row.get("linker_symbols", {})) != calls | words | bss | dispatch
+                    or bool(parts or timer or dispatch or words or bss or calls or row.get("local_call_sites")) != (row["name"] in linked)
                     or any(value for key, value in row.items()
                            if key.startswith(("main_", "module_", "init_call", "timer_"))
                            and key not in ("main_word_loads", "main_word_addresses",
                                            "main_bss_direct_accesses", "main_bss_word_addresses",
-                                           "main_bss_indexed_word_loads", "timer_registrar"))):
+                                           "main_bss_indexed_word_loads", "timer_registrar", "init_call"))):
                 raise ValueError(f"Unsupported regional BNR proof: {module} {row['name']}")
             if row["name"] in linked:
                 if parts:
@@ -252,6 +264,11 @@ def bnr_match_rows(scopes, allowlist, modules, providers=(), bindings=None):
                     row = dict(row, incoming_sha256=route["incoming_sha256"], registrar=evidence)
                 symbols = {}
                 for symbol, us_address in row["linker_symbols"].items():
+                    if symbol in dispatch:
+                        if (symbol, us_address) not in init_targets:
+                            raise ValueError(f"Unverified regional INIT provider: {symbol} at {us_address}")
+                        symbols[symbol] = init_targets[symbol, us_address]
+                        continue
                     external = (symbol in words or symbol in bss or symbol == "rand"
                                 or symbol in FIXED_HELPERS or symbol in BOUNDED_HELPERS or symbol in COLLISION_PAIR)
                     table = (bindings or {}) if external else main
@@ -276,7 +293,7 @@ def regional_bnr_rows(version, scopes):
     shared = bnr_reference_rows()
     bindings = regional_bindings(providers, shared)
     rows = bnr_match_rows(scopes, json.loads(BNR_MATCHES.read_bytes()), bnr_modules(),
-                          providers, bindings)
+                          providers, bindings, overlay_rows_in_scope(version))
     return [dict(row, version=version["version"]) for row in rows]
 
 
@@ -298,7 +315,58 @@ def verify_startup_bss(version, native):
         raise ValueError("Regional startup BSS clear loop differs")
 
 
-def verify_bnr_references(version, ledger, raw, rows):
+def verify_dispatch_runtime(version, native, providers, init, rows, payloads):
+    """Bound the two uncredited runtime links between exact regional owners."""
+    def bounded(name, before, after, size):
+        start, body = owned_body(native, providers[before])
+        end, _ = owned_body(native, providers[after])
+        address = start + len(body)
+        if end - address != size:
+            raise ValueError(f"Invalid regional {name} extent")
+        return dict(name=name, address=hex(address), size=size, target_sha256=version["bnr_runtime"][name])
+
+    state = bounded("SysInit", "SysScriptEvent", "sf_func_8002B138", 652)
+    if word(native(0x8002A1F0, 4), 0) != direct_call(int(state["address"], 16)):
+        raise ValueError("Regional SysInit incoming call differs")
+    relocation = bounded("dispatcher", "SYSRelocInit", "iSysDisplayWindows", 192)
+    address, dispatcher = owned_body(native, relocation)
+    if word(dispatcher, 68) != 0x2785024C or native(int(version["runtime_gp"], 16) + 0x24C, 7) != b"%s.BNR\0":
+        raise ValueError("Regional BNR filename argument differs")
+    change = providers["SysChangeLevel"]
+    loader, _ = owned_body(native, providers["SysLoadOverlay"])
+    if loader != int(change["linker_symbols"]["SysLoadOverlay"], 16):
+        raise ValueError("Regional INIT loader differs")
+    base = int(change["linker_symbols"]["sf3_heap_origin"], 16)
+    table = int(providers["SysPostMessage"]["linker_symbols"]["gDispatchFunctions"], 16)
+    sections = [{"start": version["code_end_exclusive"], "end": version["startup_bss"]["start"]}]
+    owners = [x for x in overlay_rows_in_scope(version) if x["file"] == "BIN/INIT.OVL"]
+
+    def init_owner(name):
+        owner, = [x for x in owners if x["name"] == name]
+        offset = int(owner["file_offset"], 16)
+        body = init[offset:offset + owner["size"]]
+        if base + offset != int(owner["link_address"], 16) or sha(body) != owner["target_sha256"]:
+            raise ValueError(f"Regional INIT owner differs: {name}")
+        return base + offset, body
+
+    verify_init_chain(native, dict(providers, SysInit=state), dispatcher, base, init_owner,
+                      change, sections, table, address)
+    modules = {m["id"]: m for m in bnr_modules()}
+    for row in rows:
+        if not init_calls(row):
+            continue
+        module = modules[row["module_id"]]
+        kind = module["dispatch_kinds"][0]
+        stub = word(native(table, 1024), kind * 4)
+        label = module["id"].encode("ascii") + b"\0"
+        if native(stub + 24, len(label)) != label:
+            raise ValueError("Regional BNR class name differs")
+        payload, = [data for (name, digest), data in payloads.items() if name == module["name"]]
+        verify_dispatch_entry(dict(module, class_name_address=hex(stub + 24)), row,
+                              native, init_owner, payload, table)
+
+
+def verify_bnr_references(version, ledger, raw, rows, init, payloads):
     load = int(version["load_address"], 16)
     end = int(version["code_end_exclusive"], 16)
 
@@ -316,6 +384,11 @@ def verify_bnr_references(version, ledger, raw, rows):
         owned_body(native, shared[name])
     providers = {p["name"]: dict(p, linker_symbols=p.get("group_linker_symbols", {}))
                  for p in ledger["functions"]}
+    if any(init_calls(row) for row in rows):
+        scope, = [s for s in overlay_scope(version) if s["file"] == "BIN/INIT.OVL"]
+        if init is None or sha(init) != scope["file_sha256"]:
+            raise ValueError("Missing authenticated regional INIT")
+        verify_dispatch_runtime(version, native, providers, init, rows, payloads)
     _, caller = owned_body(native, providers["NPCDeactivate"])
     bullet = providers["NPCDeactivate"]["linker_symbols"][COLLISION_PAIR[0]]
     if word(caller, 500) != direct_call(int(bullet, 16)):
@@ -596,8 +669,9 @@ def generate(version, analysis, disc_root):
             (BUILD / version["version"] / "overlay_build.json").read_text())}
         orows = overlay_rows_in_scope(version)
         brows = regional_bnr_rows(version, scopes)
-        consumer = verify_bnr_references(version, ledger, raw, brows)
+        init = (analysis / version["build"] / "extracted/BIN/INIT.OVL").read_bytes()
         payloads = report_payloads(disc_root, version["build"])
+        consumer = verify_bnr_references(version, ledger, raw, brows, init, payloads)
         for s in scopes:
             if "module" in s:
                 data = payloads[s["module"], s["file_sha256"]]
@@ -620,7 +694,7 @@ def generate(version, analysis, disc_root):
                         offset = registrar["file_offset"]
                         verify_body(registrar, data[offset:offset + registrar["size"]])
                         verify_timer_entry(row, registrar, data, b)
-                    else:
+                    elif not init_calls(row):
                         verify_relative_entry(row, data, b)
                 builder = lambda r: rebuilt_bnr(r, version["startup_bss"])
             else:

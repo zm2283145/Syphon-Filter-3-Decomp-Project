@@ -126,6 +126,26 @@ class RegionalBnrInventoryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "provider fingerprint"):
             bnr_match_rows([scope], {scope["module"]: entry}, [module], bindings=bindings)
 
+    def test_dispatch_requires_the_named_init_owner_at_its_original_offset(self):
+        scope = dict(module="OBJ_A.BNR", file="BNR/OBJ_A.BNR", file_sha256="packed", code_end="0x80")
+        entry = dict(payloads=["packed"], functions=[], linked_sha256={"packed": {"Dispatch": "pal"}})
+        row = dict(name="Dispatch", file_offset=0, size=112, init_call=dict(symbol="Create"),
+                   linker_symbols={"Create": "0x8015ED78"}, call_sites={})
+        module = dict(id="OBJ_A", name=scope["module"], dispatch_kinds=[1], functions=[row])
+        owner = dict(file="BIN/INIT.OVL", name="Create", us_file_offset="0x404", link_address="0x8015EE80")
+
+        def bind():
+            return bnr_match_rows([scope], {scope["module"]: entry}, [module], init=[owner])
+
+        with self.assertRaisesRegex(ValueError, "INIT provider"):
+            bind()
+        owner["us_file_offset"] = "0x400"
+        linked, = bind()
+        self.assertEqual(linked["linker_symbols"]["Create"], owner["link_address"])
+        module["dispatch_kinds"] = []
+        with self.assertRaisesRegex(ValueError, "regional BNR proof"):
+            bind()
+
     def test_timer_registrar_must_be_owned_but_does_not_earn_credit(self):
         scope = dict(module="OBJ_A.BNR", file="BNR/OBJ_A.BNR", file_sha256="packed", code_end="0x80")
         registrar = dict(name="Queue", file_offset=8, size=64, relative_entry_chain=[[0, 8]],

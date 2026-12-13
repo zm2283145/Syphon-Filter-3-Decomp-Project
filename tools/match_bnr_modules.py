@@ -525,18 +525,32 @@ def verify_init_runtime(disc, inventory, native, shared, dispatcher, references)
         return owned_body(init_native, dict(row, address=hex(init_base + row["offset"])))
 
     change_owner = shared[runtime["canonical_caller"]]
+    loader = int(change_owner["linker_symbols"]["SysLoadOverlay"], 16)
+    entry = next(row for row in runtime["native_references"] if int(row["address"], 16) == loader)
+    check(sha256(native(loader, entry["size"])), entry["sha256"], "BNR MAIN INIT loader SHA256")
+    verify_init_chain(native, shared, dispatcher, init_base, init_owner, change_owner,
+                      main_data_scope()["sections"], 0x8010F0F0, 0x8002AA18)
+
+    def init_target(name):
+        if name in references:
+            return verify_init_reference(name, references[name], init_native, init_owner, shared, native)
+        return init_owner(name)
+
+    return init_target
+
+
+def verify_init_chain(native, shared, dispatcher, init_base, init_owner, change_owner,
+                      sections, table, dispatch_address):
     symbols = change_owner["linker_symbols"]
     _, change = owned_body(native, change_owner)
     init_name = int(symbols["sf3_change_overlay_name"], 16)
     loader = int(symbols["SysLoadOverlay"], 16)
     check(int(symbols["sf3_heap_origin"], 16), init_base, "BNR INIT load base")
-    verify_direct_word_reference(change, (0xF4, 0xF8), init_name, main_data_scope()["sections"], 0x09)
+    verify_direct_word_reference(change, (0xF4, 0xF8), init_name, sections, 0x09)
     verify_direct_reference(change, (0xFC, 0x100), init_base, 0x09)
     check((word(change, 0x104), word(change, 0x108)), (direct_call(loader), 0x00003021),
           "BNR MAIN INIT load call")
     check(native(init_name, 9), b"INIT.OVL\0", "BNR MAIN INIT filename")
-    entry = next(row for row in runtime["native_references"] if int(row["address"], 16) == loader)
-    check(sha256(native(loader, entry["size"])), entry["sha256"], "BNR MAIN INIT loader SHA256")
 
     _, state = owned_body(native, shared["SysInit"])
     root_address, root = init_owner("InitFunction_0479C")
@@ -550,18 +564,14 @@ def verify_init_runtime(disc, inventory, native, shared, dispatcher, references)
                0xAFA00014, 0xAFA00018, direct_call(post_address), 0xAFA0001C),
               "BNR INIT synchronous object-create message")
     check(tuple(word(post, off) for off in (0x12C, 0x1C8, 0x1D0, 0x1D8, 0x1E0, 0x214)),
-          (0x24020005, 0x9047002A, 0x00071080, 0x3C018011, 0x8C23F0F0, 0x0060F809),
+          (0x24020005, 0x9047002A, 0x00071080, 0x3C010000 | ((table + 0x8000) >> 16),
+           0x8C230000 | (table & 0xFFFF), 0x0060F809),
           "BNR MAIN priority-5 object dispatch")
     check(tuple(word(dispatcher, off) for off in (0x50, 0x80, 0x88, 0x98)),
           (0x26E60008, 0x8EE20000, 0x0040B821, 0x0040F809), "BNR relocation class and S7 entry")
     check(struct.unpack("<4I", native(0x80010000, 16)),
-          (0x3C088003, 0x2508AA18, 0x01000008, 0), "BNR MAIN relocation trampoline")
-    def init_target(name):
-        if name in references:
-            return verify_init_reference(name, references[name], init_native, init_owner, shared, native)
-        return init_owner(name)
-
-    return init_target
+          (0x3C080000 | ((dispatch_address + 0x8000) >> 16),
+           0x25080000 | (dispatch_address & 0xFFFF), 0x01000008, 0), "BNR MAIN relocation trampoline")
 
 
 def verify_dispatch_route(row, payload, code_end, kinds):
@@ -617,9 +627,9 @@ def verify_dispatch_route(row, payload, code_end, kinds):
         raise ValueError("Invalid BNR delegated dispatch call")
 
 
-def verify_dispatch_entry(module, row, native, init_owner, payload):
+def verify_dispatch_entry(module, row, native, init_owner, payload, table_address=0x8010F0F0):
     stub = int(module["class_name_address"], 16) - 24
-    table = native(0x8010F0F0, 256 * 4)
+    table = native(table_address, 256 * 4)
     kinds = [i for i in range(256) if word(table, i * 4) == stub]
     check(kinds, module["dispatch_kinds"], "BNR native object kinds")
     if not kinds:
