@@ -58454,9 +58454,12 @@
       "target_sha256": "1f96d947e1ba8104ec92141a311b536cab9522e8a3dac95c86ebd43dc65539f1",
       "source_project": "sf3",
       "name_source": "SF2 EGSDisplaySort (SF2 prototype SYPHON.MAP name; SF2 retail 0x8001413C 3,332 B credited in SF2 claude-match-main sf2_egs_display_sort.c; REMAINING-US twin SF2 proto 0x80013F5C probable 0.70); SF3 name map already lists EGSDisplaySort 0x800142F4. Same call sequence and data layout (camera stride 480, flashlight entries, image records).",
-      "source_provenance": "SF3 C written from the SF2 EGSDisplaySort logic (SF2's empty asm barrier not used). claude match-main round 20. FORCED (1 construct). Original inline asm: scratchpad stack switch only (SF_SCRATCHPAD_CALL; the EGSDisplayFogSort call is C).",
+      "source_provenance": "SF3 C written from the SF2 EGSDisplaySort logic (SF2's empty asm barrier not used). claude match-main round 20. FORCED (4 constructs: 1 by the matcher, 3 added by the publisher in round 8 after removal tests). Original inline asm: scratchpad stack switch only (SF_SCRATCHPAD_CALL; the EGSDisplayFogSort call is C).",
       "forced_match": [
-        "duplicate-alias local: 'lv' second name for the IR image record pointer (retail s7 copy used by the in-loop mark reload; natural form 3,264 B, movie not spilled)"
+        "duplicate-alias local: 'lv' second name for the IR image record pointer (retail s7 copy used by the in-loop mark reload; natural form 3,264 B, movie not spilled)",
+        "duplicate-alias local (publisher r8): block-scoped 'EsMat *mt' in the first flashlight loop shadows the outer mt with the same value &fl->frame->matrix; using the outer mt: NONMATCHING",
+        "duplicate expression (publisher r8): temporary 'a = angle & 0xFFFF' with the else arm recomputing 'angle & 0xFFFF'; using a in both arms changes the code extent",
+        "duplicate access form (publisher r8): the flashlight angle is stored through D_80124050[n] while e already points at that entry; e->angle changes the code extent"
       ],
       "original_inline_asm": "scratchpad_stack_switch",
       "original_inline_asm_ranges": [

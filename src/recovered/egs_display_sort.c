@@ -10,7 +10,7 @@
  * Written from the SF2 logic for SF3; the SF2 empty asm barrier is not used.
  * ORIGINAL INLINE ASM: the scratchpad stack switch around the EGSDisplayFogSort call (ENTER/LEAVE asm strings from sf3/scratchpad.h; the call
  * itself is C), words 0x80014CB4-0x80014CC4 and 0x80014CCC-0x80014CD4.
- * FORCED: 1 construct (row forced_match): duplicate-alias local 'lv' for the IR image record (retail keeps a second copy of the
+ * FORCED: 4 constructs (row forced_match; 3 added by the publisher in round 8 after removal tests, marked FORCED (publisher r8)): duplicate-alias local 'lv' for the IR image record (retail keeps a second copy of the
  * record pointer in s7 for the in-loop mark reload; without it 'movie' is not spilled and the routine is 3,264 B (local/r20/esn0.c); re-reading the record through
  * gImages[j] instead gives 3,324 B). */
 typedef struct EsMat { int16_t m[3][3]; int16_t pad; int32_t t[3]; } EsMat;
@@ -168,7 +168,7 @@ int32_t EGSDisplaySort(uint8_t run, int32_t tick)
 
             fl = node->data;
             {
-                EsMat *mt = &fl->frame->matrix;
+                EsMat *mt = &fl->frame->matrix; /* FORCED (publisher r8): duplicate-alias local - shadows the outer mt with the same value; using the outer mt does not match */
 
                 fd.x = mt->m[0][2];
                 fd.y = mt->m[1][2];
@@ -192,8 +192,9 @@ int32_t EGSDisplaySort(uint8_t run, int32_t tick)
             e->z = mt->t[2];
             e->y = -e->y;
             {
-                int32_t a = angle & 0xFFFF;
+                int32_t a = angle & 0xFFFF; /* FORCED (publisher r8): temporary + recomputed 'angle & 0xFFFF' in the else arm; using a there changes the size */
 
+                /* FORCED (publisher r8): duplicate access form - stores through D_80124050[n] although e points at the same entry; e->angle changes the size */
                 D_80124050[n].angle = (fl->color == 0xFF) ? a | 0x80000000 : angle & 0xFFFF;
             }
         }
