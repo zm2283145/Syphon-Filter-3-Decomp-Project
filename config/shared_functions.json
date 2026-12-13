@@ -57243,6 +57243,34 @@
       "source_commit": "c7c38891482ffb56fd05b90e87aa1bce8f8a2489",
       "name_source": "SF2 verified twin (SF2 0x8005E994 iAnimateScope, SYPHON.MAP name); same opcode shape, callees bind to owned SF3 routines of the same names.",
       "source_provenance": "Adapted from MIT SF2 i_animate_scope.c (blob 39c08fe34014d5404b6af4f3ba3725e9b4ee1fed): interface offsets +4, SF3 data names. claude match-main round 11. One documented register hint (priority $23, SF2's); no asm statements, volatile or invented flags (--expand-div is the SF2 row's)."
+    },
+    {
+      "name": "iMovementGobjUpdateCASAfterDisplay",
+      "address": "0x8006C324",
+      "size": 2352,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/i_movement_gobj_update_cas_after_display.c",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "PlayerResetWeaponMode": "0x80042D30",
+        "EGSDisplayQueueInterrupt": "0x800137C8",
+        "FriendlyGobjEdgeProcess": "0x800C0C88",
+        "D_801223A8": "0x801223A8",
+        "particleTaserState": "0x80122514",
+        "ParticleFire": "0x80072BDC",
+        "gPlayerInfo": "0x8012D79C",
+        "iMovementGobjShouldExitCrawl": "0x8006C044",
+        "PlayerCleanupBeforeNastiness": "0x8003B320",
+        "LevelGameOverMsg": "0x8002E44C",
+        "CASRequestAction": "0x80043DC4",
+        "gOtherPlayerInfo": "0x8012DD30",
+        "imovementGobjIsFrozen": "0x8006AA10"
+      },
+      "target_sha256": "54893b3f098536449ced8b47221cbadc22e920243e158b026c9df0f284699339",
+      "source_project": "sf2",
+      "source_commit": "c7c38891482ffb56fd05b90e87aa1bce8f8a2489",
+      "name_source": "SF2 verified twin (SF2 0x80069EB4 iMovementGobjUpdateCASAfterDisplay, same 2352-byte opcode shape); callees bind to owned SF3 routines of the same names.",
+      "source_provenance": "Adapted from MIT SF2 sf2_movement_update_cas_after_display.c (blob 77d7d160169238cbb97a940dd5fe236496515638): weapon record +244 (SF2 +220), SF3 data names. claude match-main round 12. SF2's empty asm keep-live replaced by a second static inline bit-test helper that adjusts its index parameter in place. No register hints, asm statements, volatile or extra flags."
     }
   ]
 }
