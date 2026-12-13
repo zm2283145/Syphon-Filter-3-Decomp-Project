@@ -1566,6 +1566,42 @@
      }
     }
    ]
+  },
+  {
+   "manifest": "overlay_ovlb",
+   "file": "BIN/MENU.OVL",
+   "name": "MenuFunction_063C0",
+   "source_path": "regional/src/menu/menu_briefing_entries.c",
+   "us_source_path": "src/recovered/menu_i_setup_objectives.c",
+   "variants": [
+    {
+     "versions": [
+      "SCES_036.97_MAIN",
+      "SCES_037.00_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C"
+     }
+    }
+   ]
+  },
+  {
+   "manifest": "overlay_ovla_menu2",
+   "file": "BIN/MENU2.OVL",
+   "name": "MenuFunction_06010",
+   "source_path": "regional/src/menu/menu2_briefing_entries.c",
+   "us_source_path": "src/recovered/menu2_i_setup_objectives.c",
+   "variants": [
+    {
+     "versions": [
+      "SCES_036.97_MAIN",
+      "SCES_037.00_MAIN"
+     ],
+     "defines": {
+      "SF3_PAL_MENU_DELTA_A": "0x28C"
+     }
+    }
+   ]
   }
  ]
 }

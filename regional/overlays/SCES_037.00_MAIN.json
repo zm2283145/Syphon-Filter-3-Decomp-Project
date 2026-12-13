@@ -34,8 +34,8 @@
   "overlay_retail_round21",
   "overlay_retail_round22"
  ],
- "verified_functions": 624,
- "verified_bytes": 180504,
+ "verified_functions": 626,
+ "verified_bytes": 180784,
  "functions": [
   {
    "file": "BIN/INIT.OVL",
@@ -4791,6 +4791,28 @@
   },
   {
    "file": "BIN/MENU.OVL",
+   "name": "MenuFunction_063C0",
+   "source_path": "regional/src/menu/menu_briefing_entries.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x63C0",
+   "file_offset": "0x63C0",
+   "link_address": "0x8014CB98",
+   "size": 140,
+   "target_sha256": "9495f5c8253dc4947a49406b515775d502dea7334c4544e34d2d04c23c8da51a",
+   "group_linker_symbols": {
+    "D_8014FAC4": "0x8014F994",
+    "MenuGlobal_80117688": "0x80117524",
+    "MenuSource_8014FBB8": "0x8014FA88",
+    "gBriefings": "0x801221A0",
+    "mGenericMenuEntries": "0x8014F5A4"
+   },
+   "defines": {
+    "SF3_PAL_MENU_DELTA_A": "0x28C"
+   },
+   "regional_variant": true
+  },
+  {
+   "file": "BIN/MENU.OVL",
    "name": "iSetupCentering",
    "source_path": "regional/src/menu/menu_i_setup_centering.c",
    "manifest": "overlay_ovlb",
@@ -6726,6 +6748,28 @@
     "gObjectives": "0x80122148",
     "mGenericMenuEntries": "0x8014F07C"
    }
+  },
+  {
+   "file": "BIN/MENU2.OVL",
+   "name": "MenuFunction_06010",
+   "source_path": "regional/src/menu/menu2_briefing_entries.c",
+   "manifest": "overlay_ovla_menu2",
+   "us_file_offset": "0x6010",
+   "file_offset": "0x6010",
+   "link_address": "0x8014C7E8",
+   "size": 140,
+   "target_sha256": "45f012a1280edee5c0b2923831e24409f8b11533f0dfa96e9db451b1583cc170",
+   "group_linker_symbols": {
+    "D_8014F5C0": "0x8014F448",
+    "MenuGlobal_80117688": "0x80117524",
+    "MenuSource_8014F6A8": "0x8014F530",
+    "gBriefings": "0x801221A0",
+    "mGenericMenuEntries": "0x8014F07C"
+   },
+   "defines": {
+    "SF3_PAL_MENU_DELTA_A": "0x28C"
+   },
+   "regional_variant": true
   },
   {
    "file": "BIN/MENU2.OVL",

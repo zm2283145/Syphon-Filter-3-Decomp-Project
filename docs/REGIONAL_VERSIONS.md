@@ -43,14 +43,14 @@ separately rebuilds the exact `OBJ_*.BNR` routines used by the PAL reports.
 The US manifest, `config/bnr_module_scope.json`,
 contains 121 published routines (57,840 unique code bytes) across 24 BNR modules.
 
-Region-specific overlay C is listed in `regional/overlay_sources.json`. Forty-four MENU/MENU2
+Region-specific overlay C is listed in `regional/overlay_sources.json`. Forty-six MENU/MENU2
 routines read fields of the large menu state block, and PAL moved those fields. Fields from
 0x3B00 on move by 0x28C in every PAL build. Fields from 0x6C74 on move by a language-dependent
 amount: 0x28C (E), 0x2FC (F, I), 0x45C (G) or 0x42C (S). MENU `iInitializeOption` also starts
 at option id -0x22 instead of -0x2A outside PAL-E. The copies under `regional/src/menu/` write
 these values as base + `SF3_PAL_MENU_DELTA_*` macros. The tool compiles one object per value set
 and verifies it exactly like the US overlay matches.
-Only builds where a variant relinks exactly are listed for the 30 additional placements.
+Only builds where a variant relinks exactly are listed for the 32 additional variants.
 `iFlashMapMarkers` and `iMenuSetMenu` each share one C source across MENU and MENU2;
 each physical copy is verified separately. The US `iDrawInstructions` register hint
 was not carried into PAL: the unforced source failed the exact comparison.
@@ -61,6 +61,10 @@ same overlay; the PAL link uses the actual relocation sites. `iSetupWeapon` poin
 `iWeaponLoader` at MENU `+0x5264` and MENU2 `+0x4EC8` in each PAL build. PAL-E's
 `iMenuAllocate` points to `iMenuTextFinallyHere` at `+0x7CD0` and `+0x77F8`, respectively.
 These are caller matches only. Neither callback receives credit from these references.
+
+The briefing entry helpers `MenuFunction_063C0` and `MenuFunction_06010` use the
+same menu flag at US offset 16000 (`0x3E80`). Applying `SF3_PAL_MENU_DELTA_A`
+matches both 140-byte helpers in PAL-E and PAL-I only.
 
 ## Identical releases (aliases)
 
@@ -209,10 +213,10 @@ routine of the same name is verified, the region-specific C replaces it for that
 
 | Version | Verified overlay functions | Verified overlay bytes | Overlay code | Matched |
 | --- | ---: | ---: | ---: | ---: |
-| `SCES_036.97_MAIN` | 653 | 198,808 | 303,684 | 65.47% |
+| `SCES_036.97_MAIN` | 655 | 199,088 | 303,684 | 65.56% |
 | `SCES_036.98_MAIN` | 628 | 177,856 | 303,684 | 58.57% |
 | `SCES_036.99_MAIN` | 628 | 177,856 | 303,684 | 58.57% |
-| `SCES_037.00_MAIN` | 632 | 180,992 | 303,684 | 59.60% |
+| `SCES_037.00_MAIN` | 634 | 181,272 | 303,684 | 59.69% |
 | `SCES_037.01_MAIN` | 628 | 177,856 | 303,684 | 58.57% |
 
 Each total includes eight BNR routines (488 bytes) and all 9,748 bytes of level code.
