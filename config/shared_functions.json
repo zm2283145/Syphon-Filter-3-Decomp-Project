@@ -58086,6 +58086,74 @@
       "source_project": "sf3",
       "name_source": "SF2 counterpart name (SF2 0x8006B4A8 ParticleUpdateTaser, REMAINING-US twin score 0.71; SF2 has no matched source)",
       "source_provenance": "Fresh SF3 decompilation finished from the Copilot draft codex-aim-round26/local/particle_update_taser_draft-v14.c (2704 B): wave magnitude stored then read back into waveX; unnecessary temporaries removed (radius, depthGroup, tip/end partials). Natural C, no forcing. claude match-ovl round 14."
+    },
+    {
+      "name": "GTELOSLoop",
+      "address": "0x8009B7A4",
+      "size": 1608,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/gte_los_loop.c",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gPlayerInfo,sf_gPlayer2Info,gameObjectsInfo,terrainLoadMode,gLevData,gTerrSectorCount,gTerrSector,contactMode"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "D_800210A4": "0x800210A4",
+        "losWindowCount": "0x8012267C",
+        "D_80121EF8": "0x80121EF8",
+        "D_80139A18": "0x80139A18",
+        "losSourceGobj": "0x80122684",
+        "losSourceWeapon": "0x801226A8",
+        "gPlayerInfo": "0x8012D79C",
+        "sf_gPlayer2Info": "0x8012DD30",
+        "gameObjectsInfo": "0x80121BFC",
+        "contactFrame": "0x80139BC0",
+        "losEndPointZ": "0x801226BC",
+        "D_80139C60": "0x80139C60",
+        "contactScratch": "0x801226A0",
+        "sf_ws_matrix_80123600": "0x80123600",
+        "terrainLoadMode": "0x80122384",
+        "D_801226B8": "0x801226B8",
+        "losHitCount": "0x80122678",
+        "D_801226A4": "0x801226A4",
+        "losLine": "0x80139CC0",
+        "losBlocker": "0x80122680",
+        "gLevData": "0x80122430",
+        "gTerrSectorCount": "0x801223B0",
+        "gTerrSector": "0x801223D0",
+        "D_80139BAC": "0x80139BAC",
+        "contactMode": "0x80139C84",
+        "losHitArray": "0x801393D0",
+        "LOSVectorNormal": "0x8009C56C",
+        "GsSetProjection": "0x800F3140",
+        "EGSFrameSetPosition": "0x800258D4",
+        "EGSFrameSetOrientation": "0x80025B64",
+        "EGSDisplaySetAlternateViewpoint": "0x8001778C",
+        "LOSRotBoxV": "0x8009BF70",
+        "EGSDisplayLOSSectorPolys": "0x800210B0",
+        "GTELOSFinish": "0x8009B638",
+        "GobjLOSLoop": "0x8009CB28"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "3fa7f984619720eab0a923ff7d589d4c0656fa0be07db18853c1e70912e34a98",
+      "source_project": "sf2",
+      "name_source": "SF2 verified twin GTELOSLoop (SF2 0x80099018, SYPHON.MAP name; same callees LOSVectorNormal/GsSetProjection/EGSFrame*/LOSRotBoxV/EGSDisplayLOSSectorPolys/GobjLOSLoop/GTELOSFinish)",
+      "source_provenance": "Adapted from MIT SF2 src/recovered/sf2_sweep_round37.c GTELOSLoop (SF2 claude-main): SF3 additions written as C (0x800210A4 words, LOS source object/weapon, contactScratch, model flag-8 skip; level-5 skip removed). claude match-ovl round 14. FORCED (owner rule 2026-12-13): scratch_call_asm + load-delay nop + frame padding local.",
+      "forced_match": [
+        "scratch_call_asm: GTELOSFinish called inside SF_GL_FINISH (scratchpad stack switch + 3 argument moves + jal + restore), retail 0x8009BD88-0x8009BDB4",
+        "inline asm load-delay nop SF_LOAD_DELAY_NOP after the restore (retail 0x8009BDB4, branch target of the losEndPointZ == 0 path)",
+        "unused 24-byte local array (int32_t unused[6]) for the retail 136-byte frame (spill slots 56..88)"
+      ],
+      "original_inline_asm": "scratch_call",
+      "original_inline_asm_ranges": [
+        [
+          "0x8009BD88",
+          "0x8009BDB8"
+        ]
+      ]
     }
   ]
 }
