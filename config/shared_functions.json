@@ -57185,6 +57185,64 @@
       "source_commit": "c7c38891482ffb56fd05b90e87aa1bce8f8a2489",
       "name_source": "SF2 twin (SF2 0x800A13BC iAnimateGobjSimple, SYPHON.MAP name, shape ratio 0.994: SF3 adds one guard); existing SF3 rows already reference iAnimateGobjSimple at 0x800A3D34.",
       "source_provenance": "Adapted from MIT SF2 sf2_i_animate_gobj_simple.c (blob 0cccc1e6a97f8b850af96906f8085d66f95b7dff): early-out reordered and extended with the model +24 test, SF3 zero vector D_8010D840. claude match-main round 11. No register hints, asm statements, volatile or extra flags."
+    },
+    {
+      "name": "iAnimateIR",
+      "address": "0x8005F7A4",
+      "size": 2140,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/i_animate_ir.c",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayAddPoly": "0x80012960",
+        "InterfaceIRView": "0x800645CC",
+        "gInfraredMode": "0x80121A80",
+        "iDeleteDoodads": "0x80058DEC",
+        "iModifyAnimateFactor": "0x8005ED6C",
+        "rcos": "0x800F92A4",
+        "rsin": "0x800F9344"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "9782c3b72aef5d2011f0be325368d16571fe5d40a6fbda163a1680ab64cb5b09",
+      "source_project": "sf2",
+      "source_commit": "c7c38891482ffb56fd05b90e87aa1bce8f8a2489",
+      "name_source": "SF2 verified twin (SF2 0x8005E130 iAnimateIR, SYPHON.MAP name); same opcode shape, callees bind to owned SF3 routines of the same names.",
+      "source_provenance": "Adapted from MIT SF2 sf2_i_animate_ir.c (blob 641f9ca6ed52fa3455daf0bef2349948a22950c9): interface offsets +4. claude match-main round 11. No register hints, asm statements, volatile or extra flags."
+    },
+    {
+      "name": "iAnimateScope",
+      "address": "0x80060C70",
+      "size": 2832,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/i_animate_scope.c",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "EGSDisplayAddPoly": "0x80012960",
+        "SysPlaySong": "0x8008FA58",
+        "TextAddString": "0x800A9768",
+        "TextAddWindow": "0x800A8700",
+        "TextRemoveWindowNow": "0x800A8984",
+        "TextSetWindowColor": "0x800A8B48",
+        "TextSetWindowMini": "0x800A8AEC",
+        "iCreateLines": "0x80058CE8",
+        "iDeleteDoodads": "0x80058DEC",
+        "iInterfaceHUDColor": "0x80059504",
+        "iInterpColor": "0x80058C10",
+        "iModifyAnimateFactor": "0x8005ED6C",
+        "rcos": "0x800F92A4",
+        "rsin": "0x800F9344",
+        "D_8013C36C": "0x8013C36C",
+        "D_80117478": "0x80117478"
+      },
+      "target_sha256": "d11cf33d4c2d74bb99dfc2de289dc28c211ea9c38f07c5a0eaeda61e45cf8e38",
+      "source_project": "sf2",
+      "source_commit": "c7c38891482ffb56fd05b90e87aa1bce8f8a2489",
+      "name_source": "SF2 verified twin (SF2 0x8005E994 iAnimateScope, SYPHON.MAP name); same opcode shape, callees bind to owned SF3 routines of the same names.",
+      "source_provenance": "Adapted from MIT SF2 i_animate_scope.c (blob 39c08fe34014d5404b6af4f3ba3725e9b4ee1fed): interface offsets +4, SF3 data names. claude match-main round 11. One documented register hint (priority $23, SF2's); no asm statements, volatile or invented flags (--expand-div is the SF2 row's)."
     }
   ]
 }
