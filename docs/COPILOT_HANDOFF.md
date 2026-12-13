@@ -3164,6 +3164,21 @@ US totals after this round: 769,396 / 1,150,196 code bytes (66.89%), 2,827 place
 
 US totals after this round: 774,076 / 1,150,196 code bytes (67.30%), 2,831 placements.
 
+## Claude round 8 (2026-12-13)
+
+4 new exact MAIN C placements, 9,140 bytes, from the Claude match-main seat (SF2 `c7c3889` ports). Each row was rebuilt exact; whole-allocation
+checks, `verify_alignment_pad` and the PsyQ 4.4 library audit pass. Forcing screen: no `volatile`, no empty `__asm__`, no register
+hints, no dummy locals or arguments. `HotboxCallback` uses one `__asm__` symbol alias only. Flags are existing settings only.
+
+| SF3 site | Name | Bytes | Kind / pad |
+|---|---|---:|---|
+| MAIN `0x800BEA28` | `iEdgeFind` | 2,944 | C; `--expand-div` |
+| MAIN `0x80050D48` | `JoystickProcess` | 2,272 | C; `--dont-force-G0 --absolute-externs` |
+| MAIN `0x800A76AC` | `HotboxCallback` | 1,980 | C; pad 4; `--dont-force-G0` |
+| MAIN `0x800A3D34` | `iAnimateGobjSimple` | 1,944 | C; pad 8 |
+
+US totals after this round: 939,888 / 1,150,180 code bytes (81.72%).
+
 ## Edge-caller pointer width
 
 The [existing caller](../src/recovered/i_friendly_gobj_handle_edges.c) now strips
