@@ -6,7 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "regional/tools"))
 from bnr_inventory import JR_RA, bounds, describe
 from report_regional import (bnr_match_rows, bnr_reference_rows, bnr_scopes, file_categories,
-                             ledger_for, regional_bindings, select, verify_startup_bss)
+                             ledger_for, peer_bss_bindings, regional_bindings, select, verify_startup_bss)
 
 
 class RegionalBnrInventoryTests(unittest.TestCase):
@@ -125,6 +125,21 @@ class RegionalBnrInventoryTests(unittest.TestCase):
         bindings = {("DamageGOBJ", "0x8008DC04"): "0x8008DCEC"}
         with self.assertRaisesRegex(ValueError, "provider fingerprint"):
             bnr_match_rows([scope], {scope["module"]: entry}, [module], bindings=bindings)
+
+    def test_storage_requires_distinct_addresses_and_complementary_sites(self):
+        words = {"0x801223CC": "0x801224F4", "0x80122394": "0x801224BC"}
+        writer = dict(linker_symbols={"a": "0x801223CC", "b": "0x80122394"},
+                      main_bss_word_stores={"a": [0, 4], "b": [8, 12]})
+        reader = dict(linker_symbols={"a": "0x801223CC", "alias": "0x80122394"},
+                      main_bss_word_addresses={"a": [16, 20], "alias": [60, 64]})
+        pair = {"SF3ObjParaClearMainWords": writer, "SF3ObjParaStop": reader}
+        bound = peer_bss_bindings("OBJ_PARA.BNR", pair, words)
+        self.assertEqual(bound["SF3ObjParaStop"]["alias"], bound["SF3ObjParaClearMainWords"]["b"])
+        with self.assertRaisesRegex(ValueError, "Incomplete BNR storage"):
+            peer_bss_bindings("OBJ_PARA.BNR", pair, dict.fromkeys(words, "0x801224F4"))
+        del reader["main_bss_word_addresses"]["alias"]
+        with self.assertRaisesRegex(ValueError, "storage witness"):
+            peer_bss_bindings("OBJ_PARA.BNR", pair, words)
 
     def test_dispatch_requires_the_named_init_owner_at_its_original_offset(self):
         scope = dict(module="OBJ_A.BNR", file="BNR/OBJ_A.BNR", file_sha256="packed", code_end="0x80")

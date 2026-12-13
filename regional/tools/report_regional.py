@@ -48,6 +48,7 @@ PARTS_CONSUMER = "ObjectHierarchialPartsProcessing"
 WORD_OWNERS = {"gGobjArray": "SysPostMessage", "gameObjectsInfo": "SysPostMessage",
                "mWaterSndData": "ObjectInitData", "gExploDir": "ObjectExplosion"}
 BSS_OWNERS = {"gExeTick": "GameSysIsTime", "gPlayerInfo": "EGSDisplaySplitScreen",
+              "gSneakFailObjID": "LevelCheckParametersForDeath",
               "gameObjectsModelInfo": "ObjectIDGetPosition", "D_80122400": "PlayerLandCASAnimCB",
               "D_80122578": "PlayerLandCASAnimCB",
               "mSndBankList": "SysStopSound",
@@ -55,6 +56,14 @@ BSS_OWNERS = {"gExeTick": "GameSysIsTime", "gPlayerInfo": "EGSDisplaySplitScreen
               "gCameraArray": "EGSDisplayFogSort", "sf3SnowParticleGroup": "ParticleUpdate",
               "sf3SnowActive": "PlayerLandCASAnimCB"}
 BSS_ALIASES = {"sf3SnowParticleGroup": "D_80122554", "sf3SnowActive": "D_80122578"}
+# Keys identify storage, not gameplay names. In particular PARA's list is
+# not the MAIN counter list despite a shared spelling in one US source.
+PEER_BSS = {
+    "OBJ_LDET.BNR": ("SF3ObjLdetDispatch", "SF3ObjLdetTrigger",
+                     {"0x801223BC": "word", "0x801223C8": "halfword", "0x801223F8": "byte"}),
+    "OBJ_PARA.BNR": ("SF3ObjParaClearMainWords", "SF3ObjParaStop",
+                     {"0x801223CC": "address", "0x80122394": "address"}),
+}
 FIXED_HELPERS = ("EGSMathFIXMul", "EGSMathFIXDiv")
 COLLISION_PAIR = ("CobjRemoveBulletCollisionBoxGobj", "CobjRemoveWindowGobj")
 SHATTER = "ParticleGlassPaneWallShatter"
@@ -193,6 +202,32 @@ def regional_bindings(providers, shared):
     return bindings
 
 
+def peer_bss_bindings(module, functions, addresses):
+    if not addresses:
+        return {}
+    writer, reader, expected = PEER_BSS[module]
+    if (set(addresses) != set(expected) or len({int(a, 16) for a in addresses.values()}) != len(expected)
+            or writer not in functions or reader not in functions):
+        raise ValueError(f"Incomplete BNR storage pair: {module}")
+    result = {}
+    for name in (writer, reader):
+        row = functions[name]
+        symbols = {}
+        for original, kind in expected.items():
+            symbol, = [s for s, a in row["linker_symbols"].items() if a == original]
+            if kind == "address":
+                field = "main_bss_word_stores" if name == writer else "main_bss_word_addresses"
+                valid = bool(row.get(field, {}).get(symbol))
+            else:
+                access = ("store_" if name == writer else "load_") + kind
+                valid = any(op == access for op, _, _ in row["main_bss_direct_accesses"].get(symbol, []))
+            if not valid:
+                raise ValueError(f"Missing BNR storage witness: {name} {symbol}")
+            symbols[symbol] = addresses[original]
+        result[name] = symbols
+    return result
+
+
 def bnr_match_rows(scopes, allowlist, modules, providers=(), bindings=None, init=()):
     """Require independent MAIN bindings and credited local peers for every call."""
     main = {}
@@ -222,6 +257,7 @@ def bnr_match_rows(scopes, allowlist, modules, providers=(), bindings=None, init
         references = proof.get("main_reference_sha256", {}).get(scope["file_sha256"], {})
         names = [*proof["functions"], *linked]
         functions = {r["name"]: r for r in native["functions"] if r["name"] in names}
+        peers = peer_bss_bindings(module, functions, proof.get("peer_bss", {}).get(scope["file_sha256"]))
         end = 0
         for row in sorted((functions[name] for name in names),
                           key=lambda r: r["file_offset"]):
@@ -230,23 +266,25 @@ def bnr_match_rows(scopes, allowlist, modules, providers=(), bindings=None, init
             parts = bool(row.get("parts_callback"))
             timer = bool(row.get("timer_registrar"))
             dispatch = {c["symbol"] for c in init_calls(row)}
+            storage = peers.get(row["name"], {})
             words = set(row.get("main_word_loads", {})) | set(row.get("main_word_addresses", {}))
             bss = (set(row.get("main_bss_direct_accesses", {})) | set(row.get("main_bss_word_addresses", {}))
-                   | set(row.get("main_bss_indexed_word_loads", {})))
+                   | set(row.get("main_bss_indexed_word_loads", {})) | set(row.get("main_bss_word_stores", {})))
             calls = set(row.get("call_sites", {}))
             if (start < end or start % 4 or row["size"] <= 0 or row["size"] % 4
                     or stop > int(scope["code_end"], 16)
                     or sum((parts, timer, bool(dispatch), bool(row.get("relative_entry_chain")))) != 1
                     or dispatch and (start != 0 or not native.get("dispatch_kinds"))
                     or parts != (row["name"] in incoming) or timer != (row["name"] in timers)
-                    or not words.issubset(WORD_OWNERS) or not bss.issubset(BSS_OWNERS)
+                    or not words.issubset(WORD_OWNERS) or not (bss - storage.keys()).issubset(BSS_OWNERS)
                     or (words | bss) & calls or set(row.get("linker_symbols", {})) != calls | words | bss | dispatch
                     or bool(parts or timer or dispatch or words or bss or calls or row.get("local_call_sites")) != (row["name"] in linked)
                     or any(value for key, value in row.items()
                            if key.startswith(("main_", "module_", "init_call", "timer_"))
                            and key not in ("main_word_loads", "main_word_addresses",
                                            "main_bss_direct_accesses", "main_bss_word_addresses",
-                                           "main_bss_indexed_word_loads", "timer_registrar", "init_call"))):
+                                           "main_bss_indexed_word_loads", "main_bss_word_stores",
+                                           "timer_registrar", "init_call"))):
                 raise ValueError(f"Unsupported regional BNR proof: {module} {row['name']}")
             if row["name"] in linked:
                 if parts:
@@ -264,6 +302,9 @@ def bnr_match_rows(scopes, allowlist, modules, providers=(), bindings=None, init
                     row = dict(row, incoming_sha256=route["incoming_sha256"], registrar=evidence)
                 symbols = {}
                 for symbol, us_address in row["linker_symbols"].items():
+                    if symbol in storage:
+                        symbols[symbol] = storage[symbol]
+                        continue
                     if symbol in dispatch:
                         if (symbol, us_address) not in init_targets:
                             raise ValueError(f"Unverified regional INIT provider: {symbol} at {us_address}")
