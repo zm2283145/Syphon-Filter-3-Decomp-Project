@@ -55611,8 +55611,8 @@
         "func_800AD698": "0x800AD698",
         "func_80046EE8": "0x80046EE8",
         "func_800AD7E8": "0x800AD7E8",
-        "func_800AEC48": "0x800AEC48",
-        "func_800AE6C0": "0x800AE6C0",
+        "PickupObjectTake": "0x800AEC48",
+        "PickupItemFromCrateComplete": "0x800AE6C0",
         "func_80018384": "0x80018384",
         "func_8016733C": "0x8016733C",
         "D_80121BFC": "0x80121BFC",
@@ -58744,7 +58744,106 @@
         "address-taking for stack-slot shaping (2: inline JcScale(&rate, a) keeps rate in the frame at sp+108; inline JcDot(.., &along/&across) keeps along/across at sp+160/164)",
         "identical-arm conditional that only steers (1: if (AIMING && STATE[12] in {1,2,9}) speed = JC_AIM_SPEED; else speed = JC_RUN_SPEED; both 0x4C000 - leaves the dead lbu of STATE[12] and blocks CSE folding speed * 3 / 2)",
         "single-use temporaries that only reorder (3: sx = stick->x before the facing test; active = chan->active between the limits.y/limits.z stores; fov = limits.x so limits.x loads first)",
-        "register hint (1: register int32_t anim __asm__(\"$22\"); global-alloc priority tie otherwise gives scope s6/anim s7)"
+        "register hint (1: register int32_t anim __asm__(\"$22\"); global-alloc priority tie otherwise gives scope s6/anim s7)",
+        "re-reads while a local holds the value (publisher r10, consistent with NPCObjDispatch: ch re-derived raw from P(P(obj, 32), 248) while cam holds it, W(P(obj, 32), 540) re-read while anim holds it, in the LOS block; ch from the held cam or anim == 9: not exact)"
+      ]
+    },
+    {
+      "name": "NPCObjDispatch",
+      "address": "0x80084A48",
+      "size": 2636,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/npc_obj_dispatch.c",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--gp-store-load-hazard",
+        "--absolute-externs=gGobjArray,gameObjectsInfo,gPlayerInfo,gPlayer2Info,gMultiPlayerFlag,generatorInfo,sf3_npc_hook_first,sf3_npc_hook_third"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gGobjArray": "0x80121C00",
+        "gameObjectsInfo": "0x80121BFC",
+        "gPlayerInfo": "0x8012D79C",
+        "gPlayer2Info": "0x8012DD30",
+        "gMultiPlayerFlag": "0x80122374",
+        "npcDeathfallScreamFlag": "0x801225B8",
+        "NPCNumActive": "0x80122614",
+        "msggameDamageSenderID": "0x801225C8",
+        "generatorSlotID": "0x80122610",
+        "genData": "0x8013843C",
+        "generatorInfo": "0x80122308",
+        "pathInfo": "0x80122598",
+        "sf3_npc_hook_first": "0x80138640",
+        "sf3_npc_hook_third": "0x8013863C",
+        "NPCDoAction": "0x80084770",
+        "NPCDoDamage": "0x800844B8",
+        "NPCDispatchInit": "0x8016AA20",
+        "NPCSetHearSound": "0x8007AC34",
+        "NPCDeactivate": "0x800897B8",
+        "NPCActivate": "0x80089434",
+        "npcCrouchRelease": "0x80089DE8",
+        "CASRequestAction": "0x80043DC4",
+        "SysPlaySong": "0x8008FA58",
+        "SysStopGobjXA": "0x80090894",
+        "NPCCreateGenerator": "0x80082BAC",
+        "LevelGetPathInfo": "0x8002DF1C",
+        "EGSFrameSetPosition": "0x800258D4",
+        "EGSFrameUpdateHierarchy": "0x80011084"
+      },
+      "rdata_address": "0x8010D5A8",
+      "rdata_sha256": "eef6c514b50ce6da11b71d34a6151d3aca7ae6ac738b0087ec8aedbc426b1d40",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "e099389d548ba17939544089185681d9447b2460a850112947cfde9fd83ffa9d",
+      "source_project": "sf3",
+      "name_source": "SF2 name (SF2 twin NPCObjDispatch, sf2_npc_obj_dispatch.c: same 39-entry message switch 2/4/5/9/12/24/30/39/40, same callees NPCDispatchInit/NPCDeactivate/NPCActivate/NPCDoAction/NPCDoDamage/NPCSetHearSound/NPCCreateGenerator/LevelGetPathInfo)",
+      "source_provenance": "Written for SF3 from the retail disassembly (claude match-ovl round 18); logic guided by the SF2 twin sf2_npc_obj_dispatch.c (register/asm forced, not copied). Typed views for the gobj, NPC AI record (bitfield state word), save record and message. Jump table .rdata 0x8010D5A8 (156 B). FORCED: 10 constructs, see forced_match and the source header; best natural form size-exact with 69 aligned diff lines (frame offsets, slot/save scheduling).",
+      "forced_match": [
+        "frame record struct for the address-taken locals (stack-slot order mode 16, path 20, pos 24, fallPos 40, pathMode 56; gcc 2.7 reuses block-scope slots and allocates aggregates first)",
+        "unused 12-byte tail of the frame record (retail frame 104 bytes)",
+        "scratch_call_asm: NPCDeactivate called inside the scratchpad stack switch (move a0; jal; nop), retail 0x80084E9C-0x80084EBC",
+        "single-use temporary cleared = newFlags & ~0x20 (save-record branch scheduling)",
+        "empty asm scheduling barrier in the save-record branch",
+        "single-use temporary slot = id - generatorSlotID (keeps the generatorSlotID load ahead of the record stores)",
+        "save record written through a uint32_t view in the generator branch (typed NpcSave elsewhere)",
+        "npc->ai re-read while the ai local holds it (5 sites; retail reloads lw 28(gobj))",
+        "npc->id re-read while the id local holds it (SysStopGobjXA argument)",
+        "msg->data1 re-read while the save local holds it (restore generator branch)"
+      ],
+      "original_inline_asm": "scratch_call",
+      "original_inline_asm_ranges": [
+        [
+          "0x80084E9C",
+          "0x80084EC0"
+        ]
+      ]
+    },
+    {
+      "name": "iFaceListAddCollisionBox",
+      "address": "0x8009DA98",
+      "size": 3640,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/face_list_add_collision_box.c",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "EGSMathFIXMul": "0x80010654",
+        "AnimFaceCalculateUnitNormal": "0x8009D798",
+        "AddFaceToFaceList": "0x8009D8A0",
+        "iFaceListCalculateHumanBox": "0x8009D8E0"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "c9f1d0ac86438ff897e4d979bc3fa14d8cc834ab4085de2cc030ee34fc5c859e",
+      "source_project": "sf2",
+      "name_source": "SF2 verified twin iFaceListAddCollisionBox (SF2 0x8009B180, SYPHON.MAP name; same 3640-byte body and callees iFaceListCalculateHumanBox/EGSMathFIXMul/AnimFaceCalculateUnitNormal/AddFaceToFaceList)",
+      "source_provenance": "Ported from MIT SF2 claude-main src/recovered/sf2_face_list_add_collision_box.c (SF2 publisher fresh C, 1 forced construct). SF3 change: face-list table at object->[32]->[288] (SF2 +264). claude match-ovl round 18. --expand-div for the inlined iCollisionSwap division. FORCED 1: single-use pointer local p in the simple-branch pad loop (plain form 3632 B; reusing v: 4 words).",
+      "forced_match": [
+        "single-use pointer local p in the simple-branch pad loop (plain table->verts[..][x][y][z].pad = 0 strength-reduces the z index: 3632 B; reusing the v pointer: 4 register words)",
+        "pointer array axes[3] = &ax[0..2] used only to index the face-normal loop (publisher r10; ax[i].x directly: not exact)"
       ]
     }
   ]
