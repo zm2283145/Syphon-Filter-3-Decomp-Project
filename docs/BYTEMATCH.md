@@ -302,3 +302,8 @@ section (not `rdata` when any access is a store). As with `"module_word_referenc
 extent; the packed-image check (`--image`) requires `[SYM, SYM+S)` to be covered exactly by contiguous `data`/`sdata`
 owners of `config/data_objects.json` whose retail bytes match. `main_initialized_accesses` stays for whole one- or
 two-byte owners. No data credit; without the field, output is unchanged.
+
+Indirect calls through a loaded MAIN word: a "main_word_loads" entry may carry "indirect_calls": [[load, call], ...]
+(OBJ_INTR calls the level hook `gObjectInteractionCallback` this way). Each `load` must be the `lw r,%lo(SYM)(r)` site of
+one of the entry's own site pairs, `call` must be `jalr r` within 64 bytes after it, no instruction in between may write `r`,
+jump or call, and no branch from outside the sequence may enter it. Any other `jalr`/`jr` in a BNR body stays rejected.

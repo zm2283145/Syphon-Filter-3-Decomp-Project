@@ -59,6 +59,38 @@ def verify_direct_word_reference(body, sites, address, sections, opcode):
     verify_direct_reference(body, sites, address, opcode)
 
 
+def written_register(instruction):
+    """General register an instruction may write (conservative; 0 when none)."""
+    opcode = instruction >> 26
+    if opcode == 0:
+        return (instruction >> 11) & 31
+    if opcode in (1, 3):
+        return 31 if opcode == 3 or (instruction >> 20) & 1 else 0
+    if opcode in (2, 4, 5, 6, 7) or 0x28 <= opcode <= 0x2E or opcode in (0x32, 0x3A):
+        return 0
+    return (instruction >> 16) & 31
+
+
+def verify_indirect_word_call(body, load_site, call_site, load_sites):
+    """jalr through the register a declared main_word_loads site just loaded (lw r,%lo(SYM)(r) ... jalr r)."""
+    if load_site not in load_sites or call_site & 3 or not load_site < call_site <= load_site + 64:
+        raise ValueError("Invalid BNR indirect call site")
+    register = (word(body, load_site) >> 16) & 31
+    check(word(body, call_site), 0x0000F809 | (register << 21), "BNR indirect call through loaded word")
+    for offset in range(load_site + 4, call_site, 4):
+        instruction = word(body, offset)
+        if (instruction >> 26 in (2, 3) or (instruction >> 26 == 0 and instruction & 63 in (8, 9))
+                or written_register(instruction) == register):
+            raise ValueError("BNR indirect call register redefined")
+    for offset in range(0, len(body), 4):
+        instruction = word(body, offset)
+        if (instruction >> 26 in (1, 4, 5, 6, 7) and not load_site <= offset < call_site
+                and load_site < branch_target(instruction, offset) <= call_site):
+            raise ValueError("Branch into BNR indirect call sequence")
+    word(body, call_site + 4)
+    return call_site
+
+
 def verify_indexed_word_load(body, sites, address, sections):
     shift_site, upper_site, add_site, load_site = sites
     shift, upper, add, load = (word(body, site) for site in sites)
@@ -483,6 +515,7 @@ def verify_body(row, body, local_targets=None, word_sections=None, bss=None):
             verify_main_indexed_access(body, (upper_site, add_site, access_site),
                                        int(row["linker_symbols"][symbol], 16) + main_addend(addend), bss, kind)
             used_indexed.add(access_site)
+    indirect_calls = set()
     for entries, opcode in ((addresses, 0x09), (loads, 0x23)):
         for symbol, evidence in entries.items():
             sites = (evidence["sites"], *evidence.get("additional_sites", []))
@@ -491,6 +524,16 @@ def verify_body(row, body, local_targets=None, word_sections=None, bss=None):
             for site in sites:
                 verify_direct_word_reference(body, site, int(row["linker_symbols"][symbol], 16),
                                              scope["sections"] if word_sections is None else word_sections, opcode)
+            if opcode == 0x23:
+                # "indirect_calls": [[load, call], ...] - jalr through the word just loaded (OBJ_INTR calls the
+                # gObjectInteractionCallback hook this way).
+                for load_site, call_site in evidence.get("indirect_calls", []):
+                    if call_site in indirect_calls:
+                        raise ValueError(f"Duplicate BNR indirect call site: {call_site:#x}")
+                    indirect_calls.add(verify_indirect_word_call(body, load_site, call_site,
+                                                                 {site[1] for site in sites}))
+            elif "indirect_calls" in evidence:
+                raise ValueError("BNR indirect calls need a word load")
     for symbol, evidence in code_addresses.items():
         if not evidence:
             raise ValueError(f"Missing BNR MAIN code address sites: {symbol}")
@@ -538,6 +581,8 @@ def verify_body(row, body, local_targets=None, word_sections=None, bss=None):
             check(instruction >> 16, 0x0411, "BNR local call opcode")
             check(branch_target(instruction, row["file_offset"] + offset),
                   local_calls.pop(offset), "BNR local call target")
+        elif offset in indirect_calls:
+            pass
         elif opcode in (2, 3) or (opcode == 0 and instruction & 63 in (8, 9)
                                   and instruction != 0x03E00008):
             raise ValueError(f"Unsupported BNR code transfer at {offset:#x}")
