@@ -268,4 +268,6 @@ plain C and the row is totalled as its own category, separate from clean C, forc
 argument moves, the `jal` and the restore inside the asm as well (`"original_inline_asm": "scratch_call"`) is not
 evidenced as original: such a row is forced C, must name the construct `scratch_call_asm` in `forced_match`, and is
 totalled as forced. `tools/audit_forced.py` checks the fields and, when the extracted retail image is present locally,
-decodes every word in the ranges against the declared form.
+decodes every word in the ranges against the declared form. A lone `break` (`"original_inline_asm": "debug_break"`, one
+word per range) is treated like the stack switch on the same ground: gcc 2.7.2 C cannot emit it, and the SF2 prototype
+build calls `EGSDebugAssert` where SF3 retail has `break 255` in AllocateFromTerrainCache.
