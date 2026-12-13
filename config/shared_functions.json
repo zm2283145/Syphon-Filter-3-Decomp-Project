@@ -57913,6 +57913,38 @@
       "forced_match": [
         "volatile empty asm memory barrier between the ordering-table length load and the camera rect load (scheduling)"
       ]
+    },
+    {
+      "name": "SniperCheckLOS",
+      "address": "0x8004AC88",
+      "size": 1968,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/sniper_check_los.c",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "SniperModeHasScope": "0x8004C0AC",
+        "gMultiPlayerFlag": "0x80122374",
+        "losBlocker": "0x80122680",
+        "losTestHit": "0x80122694",
+        "losResultCount": "0x8012268C",
+        "losResultGobjs": "0x80139C44",
+        "losResultHits": "0x80139B50",
+        "LOSGetGobjLOSTestPoint": "0x80058524",
+        "sf_func_8004AAF0": "0x8004AAF0",
+        "_LOSPointAlongAngleDirectionYXZ": "0x80058AA8",
+        "_LOSPointAlongDirection": "0x800589E8",
+        "AnimateGobjRequestAim": "0x800A30D4",
+        "SniperCheckHits": "0x8004A278",
+        "LOSCopySortedHits": "0x80099C44",
+        "TextIsStringShowing": "0x800A9E44",
+        "TextRemoveString": "0x800A9D58"
+      },
+      "target_sha256": "a91274ca9ca03a113331dfedd87b0ab5e877cb1fc1391f2fd1a085cf2c07d6b1",
+      "source_project": "sf2",
+      "source_commit": "5fb4a4e8c59163f0a06d3a76aae39993e46b4a8c",
+      "name_source": "SF2 counterpart SniperCheckLOS (SF2 0x80049940, SYPHON.MAP/SF1 name, credited in SF2 claude round 29) with the same call sequence; SF3 adds LOSCopySortedHits and the losTestHit point.",
+      "source_provenance": "Adapted from SF2 sf2_claude_main_r29.c SniperCheckLOS (SF2 claude-main claude/sf2-publish-r3 5fb4a4e8): SF3 player offsets +24, aim direction kept at aim +252, LOSCopySortedHits + losTestHit test point after SniperCheckHits. claude match-main round 16. No register hints, asm statements, volatile or extra flags."
     }
   ]
 }
