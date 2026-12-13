@@ -58037,6 +58037,201 @@
       ]
     },
     {
+      "name": "ParticleUpdateTaser",
+      "address": "0x80070938",
+      "size": 2712,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/particle_update_taser.c",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=gTaserGobjID,gGobjArray,gSystemTick,gPlayerInfo"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "particleTaserState": "0x80122514",
+        "taserShooterGobj": "0x801224E8",
+        "SfTaserGroup": "0x801224E4",
+        "SfTaserLength": "0x801224EC",
+        "SfTaserLengthStart": "0x801224EE",
+        "SfTaserSegments": "0x801224F0",
+        "SfTaserWaveMagnitude": "0x8012247C",
+        "SfTaserWaveDrift": "0x80122480",
+        "SfTaserWavePhase": "0x80122484",
+        "SfTaserPlayerAnim": "0x801224F3",
+        "numActiveParticles": "0x80122558",
+        "gTaserGobjID": "0x8012246C",
+        "gGobjArray": "0x80121C00",
+        "gSystemTick": "0x801223B8",
+        "gPlayerInfo": "0x8012D79C",
+        "SfTaserTip": "0x80133250",
+        "SfTaserTipStart": "0x80133260",
+        "SfTaserDirection": "0x80133270",
+        "D_80136974": "0x80136974",
+        "ParticleTaserGetDestination": "0x800704BC",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "rand": "0x800F6F60",
+        "EGSDisplayPointSourceParams": "0x800179D4",
+        "NPCSoundGobj": "0x8007B00C",
+        "rsin": "0x800F9344",
+        "rcos": "0x800F92A4",
+        "ParticleFree": "0x8006EFBC",
+        "EGSDisplayTransformWorldToScreen": "0x800107B4",
+        "ParticleHitWall": "0x80073F78"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "d1dd8fb7167461ae76076f219ad9d20026d116d7fdd847952d9c2c899332313b",
+      "source_project": "sf3",
+      "name_source": "SF2 counterpart name (SF2 0x8006B4A8 ParticleUpdateTaser, REMAINING-US twin score 0.71; SF2 has no matched source)",
+      "source_provenance": "Fresh SF3 decompilation finished from the Copilot draft codex-aim-round26/local/particle_update_taser_draft-v14.c (2704 B): wave magnitude stored then read back into waveX; unnecessary temporaries removed (radius, depthGroup, tip/end partials). Natural C, no forcing. claude match-ovl round 14."
+    },
+    {
+      "name": "GTELOSLoop",
+      "address": "0x8009B7A4",
+      "size": 1608,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/gte_los_loop.c",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gPlayerInfo,sf_gPlayer2Info,gameObjectsInfo,terrainLoadMode,gLevData,gTerrSectorCount,gTerrSector,contactMode"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "D_800210A4": "0x800210A4",
+        "losWindowCount": "0x8012267C",
+        "D_80121EF8": "0x80121EF8",
+        "D_80139A18": "0x80139A18",
+        "losSourceGobj": "0x80122684",
+        "losSourceWeapon": "0x801226A8",
+        "gPlayerInfo": "0x8012D79C",
+        "sf_gPlayer2Info": "0x8012DD30",
+        "gameObjectsInfo": "0x80121BFC",
+        "contactFrame": "0x80139BC0",
+        "losEndPointZ": "0x801226BC",
+        "D_80139C60": "0x80139C60",
+        "contactScratch": "0x801226A0",
+        "sf_ws_matrix_80123600": "0x80123600",
+        "terrainLoadMode": "0x80122384",
+        "D_801226B8": "0x801226B8",
+        "losHitCount": "0x80122678",
+        "D_801226A4": "0x801226A4",
+        "losLine": "0x80139CC0",
+        "losBlocker": "0x80122680",
+        "gLevData": "0x80122430",
+        "gTerrSectorCount": "0x801223B0",
+        "gTerrSector": "0x801223D0",
+        "D_80139BAC": "0x80139BAC",
+        "contactMode": "0x80139C84",
+        "losHitArray": "0x801393D0",
+        "LOSVectorNormal": "0x8009C56C",
+        "GsSetProjection": "0x800F3140",
+        "EGSFrameSetPosition": "0x800258D4",
+        "EGSFrameSetOrientation": "0x80025B64",
+        "EGSDisplaySetAlternateViewpoint": "0x8001778C",
+        "LOSRotBoxV": "0x8009BF70",
+        "EGSDisplayLOSSectorPolys": "0x800210B0",
+        "GTELOSFinish": "0x8009B638",
+        "GobjLOSLoop": "0x8009CB28"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "3fa7f984619720eab0a923ff7d589d4c0656fa0be07db18853c1e70912e34a98",
+      "source_project": "sf2",
+      "name_source": "SF2 verified twin GTELOSLoop (SF2 0x80099018, SYPHON.MAP name; same callees LOSVectorNormal/GsSetProjection/EGSFrame*/LOSRotBoxV/EGSDisplayLOSSectorPolys/GobjLOSLoop/GTELOSFinish)",
+      "source_provenance": "Adapted from MIT SF2 src/recovered/sf2_sweep_round37.c GTELOSLoop (SF2 claude-main): SF3 additions written as C (0x800210A4 words, LOS source object/weapon, contactScratch, model flag-8 skip; level-5 skip removed). claude match-ovl round 14. FORCED (owner rule 2026-12-13): scratch_call_asm + load-delay nop + frame padding local.",
+      "forced_match": [
+        "scratch_call_asm: GTELOSFinish called inside SF_GL_FINISH (scratchpad stack switch + 3 argument moves + jal + restore), retail 0x8009BD88-0x8009BDB4",
+        "inline asm load-delay nop SF_LOAD_DELAY_NOP after the restore (retail 0x8009BDB4, branch target of the losEndPointZ == 0 path)",
+        "unused 24-byte local array (int32_t unused[6]) for the retail 136-byte frame (spill slots 56..88)"
+      ],
+      "original_inline_asm": "scratch_call",
+      "original_inline_asm_ranges": [
+        [
+          "0x8009BD88",
+          "0x8009BDB8"
+        ]
+      ]
+    },
+    {
+      "name": "DamageRadius",
+      "address": "0x8008E3E4",
+      "size": 2072,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/damage_radius.c",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=gGobjArray,gameObjectsInfo,gPlayerInfo,sf_gPlayer2Info,D_8013845C,gMultiPlayerFlag,losEndPointZ,losSortedCount,D_801223DC"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gGobjArray": "0x80121C00",
+        "gameObjectsInfo": "0x80121BFC",
+        "gPlayerInfo": "0x8012D79C",
+        "sf_gPlayer2Info": "0x8012DD30",
+        "gMultiPlayerFlag": "0x80122374",
+        "arenaDamageOrigin": "0x801227AC",
+        "D_8013845C": "0x8013845C",
+        "mLosOverride": "0x80138450",
+        "D_801223DC": "0x801223DC",
+        "losEndPointZ": "0x801226BC",
+        "losSortedCount": "0x80122698",
+        "losHitsSorted": "0x80139380",
+        "_LOSPoint2Point": "0x80058608",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027D88",
+        "DamageGOBJ": "0x8008DC04",
+        "CASRequestAction": "0x80043DC4",
+        "NPCPutFireOnNPCMove": "0x8007BD0C"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "36e137ed12467811e0d9facd07eb31c3c0e10e67472aee150d3b0bc098a3a725",
+      "source_project": "sf2",
+      "name_source": "SF2 twin DamageRadius (SF2 0x8008BC60, 2072 B, SYPHON.MAP name on both prototype discs; same callee set _LOSPoint2Point/EGSGeometry_GetFuzzyDistancePoint2Point/DamageGOBJ/CASRequestAction/NPCPutFireOnNPCMove)",
+      "source_provenance": "Ported from MIT SF2 src/recovered/sf2_claude_main_b_forced_r2.c DamageRadius (SF2 claude-main): SF3 offsets (bucket lists weapon +0xF8) and globals (arenaDamageOrigin, D_8013845C, D_801223DC); unused ppt alias removed. claude match-ovl round 14. FORCED (owner rule 2026-12-13): SF2's own two constructs.",
+      "forced_match": [
+        "register variable binding (1: block-local off = id * 4 in $2 before the gGobjArray load)",
+        "empty asm statement (1: volatile keep-live use of off, keeps stop = 0 ahead of the gGobjArray load as in retail)"
+      ]
+    },
+    {
+      "name": "CollisionPhysicsGobj_DetectorMotion",
+      "address": "0x80099420",
+      "size": 1652,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/collision_physics_gobj_detector_motion.c",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "iCollisionGobjGetRelativeVelocityAndRelativeForce": "0x8009829C",
+        "iCollisionPhysicsGobjGetPush": "0x800985A4",
+        "iCollisionGetNormalAndTangentForces": "0x800975C4",
+        "iCollisionPhysicsVectorProjectOnFaces": "0x80098E18",
+        "EGSMathFIXMul": "0x80010654",
+        "iCollisionPhysicsFaceGetFrictionForceValue": "0x80099024",
+        "iCollisionPhysicsGetKineticFrictionForce": "0x80099078",
+        "iCollisionPhysicsApplySquish": "0x8009916C",
+        "PhysicsGobjRegisterForce": "0x8003A6E0"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "134e57fb60407b3dcc5d318d189d2156274b1766028dd4e86c6bb2c48624f731",
+      "source_project": "sf3",
+      "name_source": "SF2 twin CollisionPhysicsGobj_DetectorMotion (SF2 claude-main 0x80096CD8, 1652 B, same 11 callees) and SF1 CollisionPhysicsGobj_DetectorMotion",
+      "source_provenance": "Fresh SF3 decompilation with the SF2/SF1 logic as a guide (SF2 source is register-asm throughout, not used). claude match-ovl round 14. FORCED (owner rule 2026-12-13): one parameter-copy local and one frame-shaping 2-word array (flagged by the publisher).",
+      "forced_match": [
+        "duplicate alias local (1: faces = contacts parameter copy, moves the a3 copy out of the entry block as in retail)",
+        "frame-shaping local (1: int32_t normalMagnitude[2] - the callee iCollisionGetNormalAndTangentForces writes one word; the second word only places the slot at 152..159; a scalar does not match; added by the publisher)"
+      ]
+    },
+    {
       "name": "iJoystickUpdateMovement",
       "address": "0x80053064",
       "size": 2288,

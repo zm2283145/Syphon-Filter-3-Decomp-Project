@@ -283,3 +283,22 @@ extent in bytes, a multiple of 4. Size 4 allows only `load`/`store` sites; large
 (`la`, the base of an array or struct, such as OBJ_FNPC's 3,072-byte slot array at `+0x1B80`). The code bytes do not
 prove the extent. It must stay inside the module data below `0x8000` and must not overlap any other module datum the
 row declares or any `indexed_s7` group (entries with the same name excepted). Without the field, output is unchanged.
+
+Further BNR MAIN reference evidence (all checked against the module bytes, no data credit):
+`"main_bss_indexed_accesses": {"SYM": [[kind, upper, add, access, N], ...]}` proves `lui b,%hi(SYM+N); addu b,b,idx;
+op r,%lo(SYM+N)(b)`, a field at byte `N` of an indexed BSS array (OBJ_FNPC reads five `gWeaponInfo` fields this way);
+a `"main_bss_word_addresses"` site may carry a third element `N` for an element address `SYM+N` (`&npcList[5]`);
+`0 <= N < 0x8000`, and the access width, alignment and BSS bounds are checked as for direct accesses. An `"init_call"`
+may list `"additional_sites"`: further calls of the same INIT routine inside the guarded message-2 body (between the
+guard and its branch target). `tools/audit_forced.py` also totals `forced_match` rows of `config/bnr_module_scope.json`.
+
+Initialized MAIN record fields: `"main_initialized_field_accesses": {"SYM": {"size": S, "accesses": [[kind, upper,
+access, N], ...]}}` proves `lui r,%hi(SYM+N); op x,%lo(SYM+N)(r)` for a field at byte `N` of an initialized MAIN record
+of `S` bytes (OBJ_INTR reads and updates the count, cursor and word fields of `gPlayerActionRecordA`/`B`, two 12-byte
+sdata records at `0x80121D5C`/`0x80121D68`). `kind` is one of the direct access kinds (`load_halfword`,
+`load_uhalfword`, `store_halfword`, `load_word`, `store_word`, ...); `0 <= N < S`, and width, alignment and the record
+bounds are checked against the module bytes as for direct accesses. The record must lie inside one initialized MAIN
+section (not `rdata` when any access is a store). As with `"module_word_references"`, the code bytes do not prove the
+extent; the packed-image check (`--image`) requires `[SYM, SYM+S)` to be covered exactly by contiguous `data`/`sdata`
+owners of `config/data_objects.json` whose retail bytes match. `main_initialized_accesses` stays for whole one- or
+two-byte owners. No data credit; without the field, output is unchanged.

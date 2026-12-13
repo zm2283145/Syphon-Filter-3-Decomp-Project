@@ -1034,6 +1034,560 @@
         {"base": "0x27E0", "words": 4, "loads": ["0x5FC"], "stores": ["0x790"]},
         {"base": "0x2840", "halfwords": 1, "loads": ["0xF58"], "stores": ["0x2F0", "0x1680"]}
       ],
+      "functions": [
+        {
+          "name": "SF3ObjFnpcDispatch",
+          "file_offset": 0,
+          "size": 7004,
+          "source_path": "src/recovered/obj_fnpc_dispatch.c",
+          "source_project": "sf2",
+          "target_sha256": "48dfc87eec7ff51804d56dbe0cb18a83d48b2234afd5407f35b244249e0346d7",
+          "assembler_flags": [
+            "--pic-local-jumps"
+          ],
+          "linker_symbols": {
+            "GTEMath_VectorNormal": "0x80010B14",
+            "EGSFrameUpdateHierarchy": "0x80011084",
+            "EGSDisplayPointSourceInit": "0x800179B8",
+            "EGSDisplayPointSourceFrame": "0x800179CC",
+            "EGSDisplayPointSourceParams": "0x800179D4",
+            "EGSDisplayPointSourceOn": "0x800179E0",
+            "EGSDisplayPointSourceOff": "0x80017A38",
+            "EGSFrameSetOrientation": "0x80025B64",
+            "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027D88",
+            "SysPostMessage": "0x8002B608",
+            "GAMESYS_CREATE_FRAME_WITH_HIERARCHY_AND_COPY_MATRIX": "0x8002DA48",
+            "ObjectRadarAdd": "0x80045388",
+            "ObjectRadarRemove": "0x800453C0",
+            "ObjectNightVisionGetState": "0x80047468",
+            "TargetSetThreatLevel": "0x8004D5CC",
+            "TargetInitGobj": "0x8004E24C",
+            "TargetAcquire": "0x8004ED90",
+            "WeaponGetPlayerFireRate": "0x800681A4",
+            "npcAreYouACop": "0x8007A114",
+            "npcGetActive": "0x8007A2AC",
+            "NPCGetVisibilityDistance": "0x8007D680",
+            "DamageTerrain": "0x8008D86C",
+            "DamageGOBJ": "0x8008DC04",
+            "SysPlaySong": "0x8008FA58",
+            "CobjAddBulletCollisionBoxGobj": "0x80099D14",
+            "CobjRemoveBulletCollisionBoxGobj": "0x80099E34",
+            "rand": "0x800F6F60",
+            "gameObjectsInfo": "0x80121BFC",
+            "gGobjArray": "0x80121C00",
+            "gExeTick": "0x80122354",
+            "gMultiPlayerFlag": "0x80122374",
+            "gLevData2": "0x80122414",
+            "gLevData": "0x80122430",
+            "gPlayerInfo": "0x8012D79C",
+            "gPlayer2Info": "0x8012DD30",
+            "gWeaponInfo": "0x80132B80",
+            "npcList": "0x80138460",
+            "LevelCreateGOBJ": "0x80161B70"
+          },
+          "call_sites": {
+            "EGSDisplayPointSourceOff": [
+              368,
+              5900,
+              6364
+            ],
+            "EGSGeometry_GetFuzzyDistancePoint2Point": [
+              888,
+              1056
+            ],
+            "ObjectNightVisionGetState": [
+              896
+            ],
+            "NPCGetVisibilityDistance": [
+              912
+            ],
+            "GTEMath_VectorNormal": [
+              1332,
+              1688,
+              5568
+            ],
+            "EGSFrameSetOrientation": [
+              1808,
+              1864,
+              1888,
+              5592
+            ],
+            "EGSFrameUpdateHierarchy": [
+              1908
+            ],
+            "SysPostMessage": [
+              2464,
+              3420,
+              4704,
+              5200,
+              6500
+            ],
+            "npcGetActive": [
+              2580,
+              2592,
+              2616,
+              2960,
+              2984
+            ],
+            "npcAreYouACop": [
+              2872
+            ],
+            "TargetSetThreatLevel": [
+              3080,
+              6452
+            ],
+            "WeaponGetPlayerFireRate": [
+              3256,
+              3440,
+              4252
+            ],
+            "SysPlaySong": [
+              3316
+            ],
+            "EGSDisplayPointSourceFrame": [
+              3512
+            ],
+            "EGSDisplayPointSourceParams": [
+              3552
+            ],
+            "EGSDisplayPointSourceOn": [
+              3560
+            ],
+            "DamageGOBJ": [
+              3780
+            ],
+            "rand": [
+              3940,
+              3964,
+              4032,
+              4088,
+              4344,
+              4480
+            ],
+            "DamageTerrain": [
+              4192
+            ],
+            "TargetInitGobj": [
+              4908
+            ],
+            "CobjAddBulletCollisionBoxGobj": [
+              5008
+            ],
+            "ObjectRadarAdd": [
+              5068
+            ],
+            "CobjRemoveBulletCollisionBoxGobj": [
+              5908
+            ],
+            "ObjectRadarRemove": [
+              5972,
+              6428
+            ],
+            "TargetAcquire": [
+              6196
+            ],
+            "GAMESYS_CREATE_FRAME_WITH_HIERARCHY_AND_COPY_MATRIX": [
+              6748,
+              6804
+            ],
+            "EGSDisplayPointSourceInit": [
+              6864,
+              6872
+            ]
+          },
+          "init_call": {
+            "symbol": "LevelCreateGOBJ",
+            "site": 6632,
+            "guard": 6516,
+            "message": 6216,
+            "additional_sites": [
+              6760
+            ]
+          },
+          "main_word_loads": {
+            "gGobjArray": {
+              "sites": [
+                44,
+                48
+              ],
+              "additional_sites": [
+                [
+                  460,
+                  464
+                ],
+                [
+                  588,
+                  592
+                ],
+                [
+                  1512,
+                  1516
+                ],
+                [
+                  2640,
+                  2644
+                ],
+                [
+                  3992,
+                  3996
+                ],
+                [
+                  6728,
+                  6732
+                ]
+              ],
+              "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+            },
+            "gameObjectsInfo": {
+              "sites": [
+                92,
+                96
+              ],
+              "additional_sites": [
+                [
+                  400,
+                  404
+                ],
+                [
+                  784,
+                  788
+                ],
+                [
+                  964,
+                  968
+                ],
+                [
+                  1008,
+                  1012
+                ],
+                [
+                  1064,
+                  1068
+                ],
+                [
+                  1172,
+                  1176
+                ],
+                [
+                  1464,
+                  1468
+                ],
+                [
+                  2280,
+                  2284
+                ],
+                [
+                  2376,
+                  2380
+                ],
+                [
+                  2496,
+                  2500
+                ],
+                [
+                  2696,
+                  2700
+                ],
+                [
+                  2908,
+                  2912
+                ],
+                [
+                  3028,
+                  3032
+                ],
+                [
+                  3156,
+                  3160
+                ],
+                [
+                  3612,
+                  3616
+                ],
+                [
+                  3896,
+                  3900
+                ],
+                [
+                  4296,
+                  4300
+                ],
+                [
+                  4552,
+                  4556
+                ],
+                [
+                  4744,
+                  4748
+                ],
+                [
+                  5080,
+                  5084
+                ],
+                [
+                  5268,
+                  5272
+                ],
+                [
+                  5920,
+                  5924
+                ],
+                [
+                  6048,
+                  6052
+                ],
+                [
+                  6120,
+                  6124
+                ],
+                [
+                  6376,
+                  6380
+                ],
+                [
+                  6556,
+                  6560
+                ],
+                [
+                  6608,
+                  6612
+                ],
+                [
+                  6688,
+                  6692
+                ],
+                [
+                  6848,
+                  6852
+                ],
+                [
+                  6904,
+                  6908
+                ]
+              ],
+              "first_word_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+            }
+          },
+          "main_bss_direct_accesses": {
+            "gExeTick": [
+              [
+                "load_word",
+                300,
+                304
+              ],
+              [
+                "load_word",
+                420,
+                424
+              ],
+              [
+                "load_word",
+                2156,
+                2160
+              ],
+              [
+                "load_word",
+                2180,
+                2184
+              ],
+              [
+                "load_word",
+                3088,
+                3092
+              ],
+              [
+                "load_word",
+                3272,
+                3276
+              ],
+              [
+                "load_word",
+                3428,
+                3432
+              ],
+              [
+                "load_word",
+                4260,
+                4264
+              ],
+              [
+                "load_word",
+                4940,
+                4944
+              ]
+            ],
+            "gLevData": [
+              [
+                "load_word",
+                2220,
+                2224
+              ]
+            ],
+            "gPlayerInfo": [
+              [
+                "load_word",
+                2624,
+                2628
+              ],
+              [
+                "load_word",
+                2788,
+                2792
+              ],
+              [
+                "load_word",
+                3796,
+                3800
+              ],
+              [
+                "load_word",
+                6152,
+                6156
+              ],
+              [
+                "load_word",
+                6188,
+                6192
+              ]
+            ],
+            "gMultiPlayerFlag": [
+              [
+                "load_byte",
+                2816,
+                2820
+              ],
+              [
+                "load_byte",
+                3824,
+                3828
+              ]
+            ],
+            "gPlayer2Info": [
+              [
+                "load_word",
+                2836,
+                2840
+              ],
+              [
+                "load_word",
+                3844,
+                3848
+              ]
+            ],
+            "gLevData2": [
+              [
+                "load_word",
+                4172,
+                4176
+              ],
+              [
+                "load_word",
+                4356,
+                4360
+              ]
+            ]
+          },
+          "main_bss_word_addresses": {
+            "npcList": [
+              [
+                4820,
+                4824,
+                20
+              ],
+              [
+                5984,
+                5988
+              ]
+            ]
+          },
+          "main_bss_indexed_accesses": {
+            "gWeaponInfo": [
+              [
+                "load_sbyte",
+                3304,
+                3308,
+                3312,
+                2
+              ],
+              [
+                "load_word",
+                3540,
+                3544,
+                3548,
+                16
+              ],
+              [
+                "load_word",
+                3692,
+                3696,
+                3700,
+                8
+              ],
+              [
+                "load_halfword",
+                3764,
+                3768,
+                3772,
+                6
+              ],
+              [
+                "load_word",
+                4448,
+                4452,
+                4456,
+                0
+              ]
+            ]
+          },
+          "module_word_references": {
+            "OBJ_FNPC_D_1B80": {
+              "offset": 7040,
+              "size": 3072,
+              "sites": {
+                "address": [
+                  4896
+                ]
+              }
+            },
+            "OBJ_FNPC_D_27E0": {
+              "offset": 10208,
+              "size": 96,
+              "sites": {
+                "address": [
+                  5508
+                ]
+              }
+            },
+            "OBJ_FNPC_D_2850": {
+              "offset": 10320,
+              "size": 88,
+              "sites": {
+                "address": [
+                  324,
+                  3216,
+                  3500,
+                  5856,
+                  6356,
+                  6812
+                ]
+              }
+            }
+          },
+          "module_indexed_references": {
+            "OBJ_FNPC_D_2780": 10112,
+            "OBJ_FNPC_D_27E0": 10208,
+            "OBJ_FNPC_D_2840": 10304
+          },
+          "incoming_sha256": "48c470702f3ea77c6917706595f154f8e763845cee431469352ef273c8625d92",
+          "forced_match": [
+            "shaping local: eight-byte record {value, pad} for the EGSGeometry_GetFuzzyDistancePoint2Point distance (declaration-time frame slot +80; inherited from SF2)",
+            "offset arithmetic: one gameObjectsInfo record address written as integer arithmetic (type-5 reference record; keeps retail's addu operand order)",
+            "shaping local: single-use temporary `result` for the 10-bit damage select before DamageGOBJ (passing the select as the argument evaluates ID/current first: 6,988 bytes)",
+            "empty asm memory barrier before TargetAcquire (retail reloads gPlayerInfo for the call)"
+          ],
+          "source_provenance": "Adapted from MIT SF2 OBJ_FNPC_0000 (src/recovered/bnr_obj_fnpc_dispatch.c, SF2 commit 24b5236b) with the SF2 register bindings and barriers removed and the SF3 changes reconstructed from verified US OBJ_FNPC.BNR: no level-index tests, target position from the model frame only when the target has an animation (else its level record), range clamp 1000, weapon sound always ITEM.sound, special weapon 26 flag tail, damage only when the weapon is not 24 with the 10-bit damage field (1022 -> -2), 512-byte slots, remove on type 4 or 17. FORCED (owner rule 2026-12-13): four constructs, see forced_match; best natural score: without the barrier and the integer record address 6,996 bytes with 3 instructions off (gPlayerInfo reused, one addu operand order) plus shifted branches; a plain int distance moves the frame slots (92 words off). Round 13 (publisher r6 rejection): the type-9 duplicate alias initialData is gone (natural order current = H(DATA, 0); changing = 0; data = DATA; POS), the npcList alias local is gone (one store with a conditional index), the slot copy of FLAGS is gone (slot = BITS.index at its declaration) and the single-use flags copy before the 0x1000 message is gone; each removal tested alone. Kept as ordinary locals (each tested: removing changes code): source (ID read once, used twice) and the &OBJ_FNPC_D_27E0[slot] element pointer used by DIR (three stores). The three module arrays use --module-indexed-references; slot array, secondary facing and lights are module address references. Second LevelCreateGOBJ call (linked object) is an additional site of the guarded message-2 INIT call. No MAIN or module data credit."
+        }
+      ],
       "category_id": "overlay_obj_fnpc",
       "name": "OBJ_FNPC.BNR",
       "file": "BNR/OBJ_FNPC.BNR",

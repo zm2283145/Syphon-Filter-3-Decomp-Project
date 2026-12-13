@@ -57,7 +57,7 @@ class BnrModuleScopeTests(unittest.TestCase):
                           ("BNR/OBJ_ELEV.BNR", 0x748, 88), ("BNR/OBJ_ELEV.BNR", 0x7A0, 88),
                           ("BNR/OBJ_ELEV.BNR", 0x7F8, 116), ("BNR/OBJ_ELEV.BNR", 0x86C, 160),
                           ("BNR/OBJ_ELEV.BNR", 0x90C, 132), ("BNR/OBJ_ELEV.BNR", 0x990, 124)] +
-                         [("BNR/OBJ_FIRE.BNR", 0, 576),
+                         [("BNR/OBJ_FIRE.BNR", 0, 576), ("BNR/OBJ_FNPC.BNR", 0, 7004),
                           ("BNR/OBJ_GEN.BNR", 0, 1812),
                           ("BNR/OBJ_GLSS.BNR", 0, 1204), ("BNR/OBJ_GLSS.BNR", 0x4B4, 128),
                           ("BNR/OBJ_GLSS.BNR", 0x534, 392),
