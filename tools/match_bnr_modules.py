@@ -274,7 +274,7 @@ def verify_module_byte_accesses(row, body):
         check(actual, expected, "BNR module byte accesses")
 
 
-def verify_body(row, body, local_targets=None):
+def verify_body(row, body, local_targets=None, word_sections=None):
     """Verify branches and explicitly bound code and data references."""
     check(len(body), row["size"], "BNR body length")
     check(sha256(body), row["target_sha256"], "BNR body SHA256")
@@ -344,7 +344,7 @@ def verify_body(row, body, local_targets=None):
                 raise ValueError(f"Duplicate BNR MAIN word reference sites: {symbol}")
             for site in sites:
                 verify_direct_word_reference(body, site, int(row["linker_symbols"][symbol], 16),
-                                             scope["sections"], opcode)
+                                             scope["sections"] if word_sections is None else word_sections, opcode)
     for symbol, evidence in code_addresses.items():
         if not evidence:
             raise ValueError(f"Missing BNR MAIN code address sites: {symbol}")
@@ -473,6 +473,15 @@ def owned_body(native, row):
     body = native(address, row["size"])
     check(sha256(body), row["target_sha256"], f"BNR owned reference {row['name']} SHA256")
     return address, body
+
+
+def verify_parts_consumer(native, consumer):
+    address, body = owned_body(native, consumer)
+    # A2 is carried in S8 and A3 in S5 to the indirect calls.
+    check(tuple(word(body, site) for site in (32, 40, 220, 240, 316)),
+          (0x00C0F021, 0x00E0A821, 0x03C0F809, 0x02A0F809, 0x02A0F809),
+          "BNR MAIN part callback calls")
+    return address
 
 
 def verify_init_reference(name, proof, init_native, init_owner, shared, native):
@@ -675,14 +684,7 @@ def verify_originals(modules, image, executable):
         init_owner = verify_init_runtime(disc, inventory, native, shared, dispatcher,
                                          bnr.get("init_references", {}))
     if any("parts_callback" in row for module in modules for row in module.get("functions", [])):
-        consumer = shared["ObjectHierarchialPartsProcessing"]
-        parts_address = int(consumer["address"], 16)
-        body = native(parts_address, consumer["size"])
-        check(sha256(body), consumer["target_sha256"], "BNR MAIN part callback consumer SHA256")
-        # A2 is carried in S8 and A3 in S5 to the indirect calls.
-        check(tuple(word(body, site) for site in (32, 40, 220, 240, 316)),
-              (0x00C0F021, 0x00E0A821, 0x03C0F809, 0x02A0F809, 0x02A0F809),
-              "BNR MAIN part callback calls")
+        parts_address = verify_parts_consumer(native, shared["ObjectHierarchialPartsProcessing"])
     sys.path.insert(0, str(ROOT / "docs/formats/tools"))
     from hog import parse
 
@@ -758,7 +760,7 @@ def verify_originals(modules, image, executable):
     print("Verified packed BNR module placements, MAIN dispatch, and native function references.")
 
 
-def build_worker(modules, build_root=BUILD):
+def build_worker(modules, build_root=BUILD, word_sections=None):
     bnr_overlay_units()
     manifest = match_shared.load_manifest()
     for module in modules:
@@ -802,7 +804,7 @@ def build_worker(modules, build_root=BUILD):
             for row in rows:
                 stem = Path(row["source_path"]).stem
                 body = function_bytes(output / stem / "module.elf", row["name"])
-                verify_body(row, body, targets[row["name"]])
+                verify_body(row, body, targets[row["name"]], word_sections)
 
 
 def main():

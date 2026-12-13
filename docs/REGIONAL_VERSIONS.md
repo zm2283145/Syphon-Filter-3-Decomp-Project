@@ -106,16 +106,26 @@ instructions or proof of different behavior. The canonical PAL ByteMatch reports
 include 73,008 BNR code bytes per build under `bnr_code` and in
 `overlay_code`. The suffix and unknown scopes are excluded from the denominator;
 unknown scopes are listed in each regional `build.json` (none in these builds).
-Each PAL build has 25 verified routines (2,968 bytes), leaving 70,040 unmatched.
+Each PAL build has 31 verified routines (3,852 bytes), leaving 69,156 unmatched.
 [`regional/bnr_matches.json`](../regional/bnr_matches.json) binds the eight
-address-independent routines to specific payloads. For 17 more routines it
-records a linked body hash per payload. Each direct call requires the named
-regional MAIN function with the same US entry address. A module-local call
+address-independent routines to specific payloads. For 23 more routines it
+records a linked body hash per payload. Direct calls use the named regional
+MAIN function with the same US entry address, except for the two fixed-point
+helpers described below. A module-local call
 requires a separately matched callee in that payload. The native relative
 entry chains, incoming hashes and call sites are checked against packed data.
 The C must produce the same exact body at both link bases in the version's
 own build directory. Seven additional callers with fixed registers in their
 US sources are not included.
+
+The two vehicle parts callbacks use the original S7 registration checks,
+regional setup hashes and verified `ObjectHierarchialPartsProcessing` consumer
+instead of relative entry chains. The door, target and parachute routines
+use `SysPostMessage` and `ObjectInitData` to establish three relocated MAIN
+words, checking all other named references for agreement and the native first
+word against its US fingerprint. `EGSMathFIX_VectorScaleToLength` independently
+binds `EGSMathFIXMul` and `EGSMathFIXDiv`; both complete helper bodies match
+their US fingerprints at the same addresses. These proofs add no MAIN credit.
 
 Replay locally against the pinned raw disc images (`retail/` and the five
 `pal-*/` build directories):
@@ -218,13 +228,13 @@ routine of the same name is verified, the region-specific C replaces it for that
 
 | Version | Verified overlay functions | Verified overlay bytes | Overlay code | Matched |
 | --- | ---: | ---: | ---: | ---: |
-| `SCES_036.97_MAIN` | 672 | 201,568 | 303,684 | 66.37% |
-| `SCES_036.98_MAIN` | 645 | 180,336 | 303,684 | 59.38% |
-| `SCES_036.99_MAIN` | 645 | 180,336 | 303,684 | 59.38% |
-| `SCES_037.00_MAIN` | 651 | 183,752 | 303,684 | 60.51% |
-| `SCES_037.01_MAIN` | 645 | 180,336 | 303,684 | 59.38% |
+| `SCES_036.97_MAIN` | 678 | 202,452 | 303,684 | 66.67% |
+| `SCES_036.98_MAIN` | 651 | 181,220 | 303,684 | 59.67% |
+| `SCES_036.99_MAIN` | 651 | 181,220 | 303,684 | 59.67% |
+| `SCES_037.00_MAIN` | 657 | 184,636 | 303,684 | 60.80% |
+| `SCES_037.01_MAIN` | 651 | 181,220 | 303,684 | 59.67% |
 
-Each total includes 25 BNR routines (2,968 bytes) and all 9,748 bytes of level code.
+Each total includes 31 BNR routines (3,852 bytes) and all 9,748 bytes of level code.
 Mapping `ARENA1.OVL` entry 10 adds `0x30..0x10AC` (4,220 bytes) to each denominator.
 The TITLE `iLoadTitleSprites` table binds six string pointers verified against their US
 literal offsets and contents. Switch tables use the full extent identified by the US

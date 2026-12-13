@@ -5,7 +5,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "regional/tools"))
 from bnr_inventory import JR_RA, bounds, describe
-from report_regional import bnr_match_rows, bnr_scopes, file_categories
+from report_regional import (bnr_match_rows, bnr_reference_rows, bnr_scopes, file_categories,
+                             ledger_for, regional_bindings, select)
 
 
 class RegionalBnrInventoryTests(unittest.TestCase):
@@ -40,6 +41,14 @@ class RegionalBnrInventoryTests(unittest.TestCase):
         self.assertEqual(file_categories(scopes[0]), ["overlay_code", "bnr_code", "overlay_obj_a"])
         self.assertEqual([row["file"] for row in unmapped], ["OBJ_C.BNR"])
         self.assertEqual(bnr_scopes({"build": "pal-g"}, inventory), ([], []))
+
+    def test_conflicting_main_word_and_unmoved_helper_evidence_is_rejected(self):
+        providers = ledger_for(select([])[0])["functions"]
+        shared = bnr_reference_rows()
+        for symbol in ("gGobjArray", "EGSMathFIXMul"):
+            conflict = {"group_linker_symbols": {symbol: "0x80000000"}, "name": "Other"}
+            with self.subTest(symbol=symbol), self.assertRaisesRegex(ValueError, "Inconsistent BNR reference"):
+                regional_bindings([*providers, conflict], shared)
 
     def test_unlinked_proofs_only_accept_address_independent_bodies(self):
         scope = {"module": "OBJ_A.BNR", "file": "BNR/OBJ_A.BNR",
@@ -78,7 +87,14 @@ class RegionalBnrInventoryTests(unittest.TestCase):
                 bind(proof, providers)
         with self.assertRaisesRegex(ValueError, "same-module callee"):
             bind(dict(proof, functions=[]), [provider])
-        self.assertEqual(bind(dict(proof, linked_sha256={"other": {"Caller": "pal"}}), [])[0]["name"], "Leaf")
+        unbound = bind(dict(proof, linked_sha256={"other": {"Caller": "pal"}}), [])
+        self.assertEqual([row["name"] for row in unbound], ["Leaf"])
+        caller.pop("relative_entry_chain")
+        caller["parts_callback"] = {"register": 7, "setup": 0, "call": 8}
+        with self.assertRaisesRegex(ValueError, "regional BNR proof"):
+            bind(proof, [provider])
+        parts = dict(proof, parts_incoming_sha256={"packed": {"Caller": "setup"}})
+        self.assertEqual(bind(parts, [provider])[1]["incoming_sha256"], "setup")
 
 
 if __name__ == "__main__":
