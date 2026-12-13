@@ -6,10 +6,22 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "regional/tools"))
 from bnr_inventory import JR_RA, bounds, describe
 from report_regional import (bnr_match_rows, bnr_reference_rows, bnr_scopes, file_categories,
-                             ledger_for, regional_bindings, select)
+                             ledger_for, regional_bindings, select, verify_startup_bss)
 
 
 class RegionalBnrInventoryTests(unittest.TestCase):
+    def test_startup_bss_requires_the_native_clear_loop_and_both_bounds(self):
+        version = dict(entry="0x80010000", code_end_exclusive="0x80100000",
+                       startup_bss=dict(start="0x8012F000", end="0x80141000"))
+        loop = struct.pack("<9I", 0x3C028013, 0x2442F000, 0x3C038014, 0x24631000,
+                           0xAC400000, 0x24420004, 0x0043082B, 0x1420FFFC, 0)
+        verify_startup_bss(version, lambda address, size: loop)
+        for index in (1, 3, 4, 7):
+            changed = bytearray(loop)
+            changed[index * 4] ^= 4
+            with self.subTest(index=index), self.assertRaisesRegex(ValueError, "clear loop"):
+                verify_startup_bss(version, lambda address, size: changed)
+
     def test_hashes_separate_the_final_delay_slot_from_the_tail(self):
         body = struct.pack("<4I", JR_RA, 0, JR_RA, 0x24020001)
         first = describe(body + b"\0\0", bounds(body + b"\0\0"))

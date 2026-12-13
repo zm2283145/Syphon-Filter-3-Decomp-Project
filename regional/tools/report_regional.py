@@ -34,6 +34,7 @@ from match_bnr_modules import (bnr_modules, build_worker, local_call_targets,
                                owned_body, verify_body, verify_main_reference, verify_parts_callback,
                                verify_parts_consumer, verify_relative_entry)  # noqa: E402
 from match_shared import load_manifest  # noqa: E402
+from match_sdk import load_manifest as sdk_manifest  # noqa: E402
 
 REGIONAL = ROOT / "regional"
 VERSIONS = REGIONAL / "versions.json"
@@ -44,7 +45,12 @@ BUILD = ROOT / "local/build/regional"
 UNRECOVERED = "src/unrecovered/README.md"
 PARTS_CONSUMER = "ObjectHierarchialPartsProcessing"
 WORD_OWNERS = {"gGobjArray": "SysPostMessage", "gameObjectsInfo": "SysPostMessage",
-               "mWaterSndData": "ObjectInitData"}
+               "mWaterSndData": "ObjectInitData", "gExploDir": "ObjectExplosion"}
+BSS_OWNERS = {"gExeTick": "GameSysIsTime", "gPlayerInfo": "EGSDisplaySplitScreen",
+              "gPlayer2Info": "iTargetProbLos", "particleInitFlag": "ParticlePoolAllocate",
+              "gCameraArray": "EGSDisplayFogSort", "sf3SnowParticleGroup": "ParticleUpdate",
+              "sf3SnowActive": "PlayerLandCASAnimCB"}
+BSS_ALIASES = {"sf3SnowParticleGroup": "D_80122554", "sf3SnowActive": "D_80122578"}
 FIXED_HELPERS = ("EGSMathFIXMul", "EGSMathFIXDiv")
 BOUNDED_HELPERS = {
     "DamageGOBJ": dict(caller="PlayerKnifeTaserCAS", call_offset=160,
@@ -132,7 +138,11 @@ def bnr_reference_rows():
     names = {*WORD_OWNERS.values(), *FIXED_HELPERS, "EGSMathFIX_VectorScaleToLength", PARTS_CONSUMER}
     names.update(BOUNDED_HELPERS)
     names.update(proof["caller"] for proof in BOUNDED_HELPERS.values())
-    return {r["name"]: r for r in load_manifest()["functions"] if r["name"] in names}
+    names.update(BSS_OWNERS.values())
+    names.add("iSysDisplayWindows")
+    shared = {r["name"]: r for r in load_manifest()["functions"] if r["name"] in names}
+    shared["rand"], = [r for r in sdk_manifest()["functions"] if r["symbol"] == "rand"]
+    return shared
 
 
 def regional_bindings(providers, shared):
@@ -141,16 +151,18 @@ def regional_bindings(providers, shared):
     bindings = {}
     owners = dict.fromkeys(FIXED_HELPERS, "EGSMathFIX_VectorScaleToLength")
     owners.update({symbol: proof["caller"] for symbol, proof in BOUNDED_HELPERS.items()})
-    for symbol, owner in {**WORD_OWNERS, **owners}.items():
+    owners["rand"] = "iSysDisplayWindows"
+    for symbol, owner in {**WORD_OWNERS, **BSS_OWNERS, **owners}.items():
         us, pal = shared[owner], by_name[owner]
-        old = us["linker_symbols"][symbol]
-        address = pal["group_linker_symbols"][symbol]
-        evidence = {p["group_linker_symbols"][symbol] for p in providers
-                    if symbol in p.get("group_linker_symbols", {})}
+        label = BSS_ALIASES.get(symbol, symbol)
+        old = us["linker_symbols"][label]
+        address = pal["group_linker_symbols"][label]
+        evidence = {p["group_linker_symbols"][label] for p in providers
+                    if label in p.get("group_linker_symbols", {})}
         if (pal["us_address"] != us["address"] or pal["source_path"] != us["source_path"]
                 or evidence != {address}
                 or symbol in FIXED_HELPERS and not old == address == shared[symbol]["address"]
-                or symbol in BOUNDED_HELPERS and old != shared[symbol]["address"]):
+                or (symbol in BOUNDED_HELPERS or symbol == "rand") and old != shared[symbol]["address"]):
             raise ValueError(f"Inconsistent BNR reference: {symbol}")
         bindings[symbol, old] = address
     return bindings
@@ -184,23 +196,26 @@ def bnr_match_rows(scopes, allowlist, modules, providers=(), bindings=None):
             stop = start + row["size"]
             parts = bool(row.get("parts_callback"))
             words = set(row.get("main_word_loads", {})) | set(row.get("main_word_addresses", {}))
+            bss = set(row.get("main_bss_direct_accesses", {})) | set(row.get("main_bss_word_addresses", {}))
             calls = set(row.get("call_sites", {}))
             if (start < end or start % 4 or row["size"] <= 0 or row["size"] % 4
                     or stop > int(scope["code_end"], 16)
                     or parts == bool(row.get("relative_entry_chain")) or parts != (row["name"] in incoming)
-                    or not words.issubset(WORD_OWNERS) or words & calls
-                    or set(row.get("linker_symbols", {})) != calls | words
-                    or bool(parts or words or calls or row.get("local_call_sites")) != (row["name"] in linked)
+                    or not words.issubset(WORD_OWNERS) or not bss.issubset(BSS_OWNERS)
+                    or (words | bss) & calls or set(row.get("linker_symbols", {})) != calls | words | bss
+                    or bool(parts or words or bss or calls or row.get("local_call_sites")) != (row["name"] in linked)
                     or any(value for key, value in row.items()
                            if key.startswith(("main_", "module_", "init_call", "timer_"))
-                           and key not in ("main_word_loads", "main_word_addresses"))):
+                           and key not in ("main_word_loads", "main_word_addresses",
+                                           "main_bss_direct_accesses", "main_bss_word_addresses"))):
                 raise ValueError(f"Unsupported regional BNR proof: {module} {row['name']}")
             if row["name"] in linked:
                 if parts:
                     row = dict(row, incoming_sha256=incoming[row["name"]])
                 symbols = {}
                 for symbol, us_address in row["linker_symbols"].items():
-                    external = symbol in words or symbol in FIXED_HELPERS or symbol in BOUNDED_HELPERS
+                    external = (symbol in words or symbol in bss or symbol == "rand"
+                                or symbol in FIXED_HELPERS or symbol in BOUNDED_HELPERS)
                     table = (bindings or {}) if external else main
                     if (symbol, us_address) not in table:
                         raise ValueError(f"Unverified regional MAIN provider: {symbol} at {us_address}")
@@ -233,6 +248,18 @@ def word_sections(rows):
     return [{"start": a, "end": hex(int(a, 16) + 4)} for a in sorted(addresses)]
 
 
+def verify_startup_bss(version, native):
+    start, stop = (int(version["startup_bss"][key], 16) for key in ("start", "end"))
+    if start >= stop or (start | stop) & 3 or start < int(version["code_end_exclusive"], 16):
+        raise ValueError("Invalid regional BSS bounds")
+    # The entry loop loads the two bounds, then clears one word per iteration.
+    expected = (0x3C020000 | ((start + 0x8000) >> 16), 0x24420000 | (start & 0xFFFF),
+                0x3C030000 | ((stop + 0x8000) >> 16), 0x24630000 | (stop & 0xFFFF),
+                0xAC400000, 0x24420004, 0x0043082B, 0x1420FFFC, 0)
+    if native(int(version["entry"], 16), 36) != struct.pack("<9I", *expected):
+        raise ValueError("Regional startup BSS clear loop differs")
+
+
 def verify_bnr_references(version, ledger, raw, rows):
     load = int(version["load_address"], 16)
     end = int(version["code_end_exclusive"], 16)
@@ -243,12 +270,17 @@ def verify_bnr_references(version, ledger, raw, rows):
             raise ValueError("BNR reference outside regional executable")
         return raw[offset:offset + size]
 
+    if struct.unpack_from("<I", raw, 16)[0] != int(version["entry"], 16):
+        raise ValueError("Regional executable entry differs")
+    verify_startup_bss(version, native)
     shared = bnr_reference_rows()
     for name in FIXED_HELPERS:
         owned_body(native, shared[name])
     providers = {p["name"]: dict(p, linker_symbols=p.get("group_linker_symbols", {}))
                  for p in ledger["functions"]}
     for row in rows:
+        if "rand" in row["call_sites"]:
+            owned_body(native, dict(shared["rand"], address=row["linker_symbols"]["rand"]))
         for symbol, fingerprint in row.get("bounded_helpers", {}).items():
             proof = dict(BOUNDED_HELPERS[symbol], address=row["linker_symbols"][symbol],
                          size=shared[symbol]["size"], target_sha256=fingerprint)
@@ -256,7 +288,8 @@ def verify_bnr_references(version, ledger, raw, rows):
         for field in ("main_word_loads", "main_word_addresses"):
             for symbol, evidence in row.get(field, {}).items():
                 address = int(row["linker_symbols"][symbol], 16)
-                if address < end or sha(native(address, 4)) != evidence["first_word_sha256"]:
+                if (not end <= address <= int(version["startup_bss"]["start"], 16) - 4
+                        or sha(native(address, 4)) != evidence["first_word_sha256"]):
                     raise ValueError(f"Invalid regional BNR MAIN word: {symbol}")
     consumer, = [p for p in ledger["functions"] if p["name"] == PARTS_CONSUMER
                  and p["us_address"] == shared[PARTS_CONSUMER]["address"]]
@@ -273,10 +306,10 @@ def build_bnr(version):
     for row in rows:
         grouped[row["module_id"]].append(row)
     modules = [dict(m, functions=grouped[m["id"]]) for m in bnr_modules() if m["id"] in grouped]
-    build_worker(modules, BUILD / version["version"] / "bnr", word_sections(rows))
+    build_worker(modules, BUILD / version["version"] / "bnr", word_sections(rows), version["startup_bss"])
 
 
-def rebuilt_bnr(row):
+def rebuilt_bnr(row, bss):
     root = BUILD / row["version"] / "bnr" / row["module_id"]
     stem = Path(row["source_path"]).stem
     path = Path(stem) / "module.elf"
@@ -284,7 +317,7 @@ def rebuilt_bnr(row):
     relocated = function_bytes(root / "relocated" / path, row["name"])
     if native != relocated:
         raise ValueError(f"Regional BNR changes with link base: {row['name']}")
-    verify_body(row, native, row.get("local_targets", {}), word_sections([row]))
+    verify_body(row, native, row.get("local_targets", {}), word_sections([row]), bss)
     return native
 
 
@@ -511,12 +544,12 @@ def generate(version, analysis, disc_root):
                 rows = [(r["file_offset"], r) for r in brows if r["file"] == s["file"]]
                 for start, row in rows:
                     verify_body(row, data[start:start + row["size"]], row.get("local_targets", {}),
-                                word_sections([row]))
+                                word_sections([row]), version["startup_bss"])
                     if row.get("parts_callback"):
                         verify_parts_callback(row, data, b, consumer)
                     else:
                         verify_relative_entry(row, data, b)
-                builder = rebuilt_bnr
+                builder = lambda r: rebuilt_bnr(r, version["startup_bss"])
             else:
                 rows = sorted((int(r["file_offset"], 16), r) for r in orows if r["file"] == s["file"])
                 builder = lambda r: function_bytes(ROOT / obuilt[(r["file"], r["name"])]["elf"], r["name"])
@@ -573,7 +606,7 @@ def verify(version):
                 (r["file"], r["name"], r["target_sha256"]) for r in orows):
             raise ValueError(f"{version['version']}: rebuilt overlay code differs from the ledger")
     for row in regional_bnr_rows(version, report_scopes(version)[0]):
-        rebuilt_bnr(row)
+        rebuilt_bnr(row, version["startup_bss"])
     output = ROOT / "local/build/bytematch" / version["version"]
     output.mkdir(parents=True, exist_ok=True)
     (output / "report.json").write_bytes(raw)

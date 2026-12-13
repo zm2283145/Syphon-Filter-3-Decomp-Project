@@ -274,7 +274,7 @@ def verify_module_byte_accesses(row, body):
         check(actual, expected, "BNR module byte accesses")
 
 
-def verify_body(row, body, local_targets=None, word_sections=None):
+def verify_body(row, body, local_targets=None, word_sections=None, bss=None):
     """Verify branches and explicitly bound code and data references."""
     check(len(body), row["size"], "BNR body length")
     check(sha256(body), row["target_sha256"], "BNR body SHA256")
@@ -299,7 +299,7 @@ def verify_body(row, body, local_targets=None, word_sections=None):
         raise ValueError("BNR symbol cannot bind more than one reference type")
     if initialized or stores or indexed or addresses or loads or bss_indexed or bss_direct or bss_addresses:
         scope = main_data_scope()
-    if stores or bss_indexed or bss_direct or bss_addresses:
+    if bss is None and (stores or bss_indexed or bss_direct or bss_addresses):
         start = scope["sections"][-1]["end"]
         bss = next(section for section in scope["excluded"] if section["start"] == start)
     if stores or bss_direct or initialized:
@@ -760,7 +760,7 @@ def verify_originals(modules, image, executable):
     print("Verified packed BNR module placements, MAIN dispatch, and native function references.")
 
 
-def build_worker(modules, build_root=BUILD, word_sections=None):
+def build_worker(modules, build_root=BUILD, word_sections=None, bss=None):
     bnr_overlay_units()
     manifest = match_shared.load_manifest()
     for module in modules:
@@ -804,7 +804,7 @@ def build_worker(modules, build_root=BUILD, word_sections=None):
             for row in rows:
                 stem = Path(row["source_path"]).stem
                 body = function_bytes(output / stem / "module.elf", row["name"])
-                verify_body(row, body, targets[row["name"]], word_sections)
+                verify_body(row, body, targets[row["name"]], word_sections, bss)
 
 
 def main():

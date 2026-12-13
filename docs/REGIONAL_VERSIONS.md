@@ -106,9 +106,9 @@ instructions or proof of different behavior. The canonical PAL ByteMatch reports
 include 73,008 BNR code bytes per build under `bnr_code` and in
 `overlay_code`. The suffix and unknown scopes are excluded from the denominator;
 unknown scopes are listed in each regional `build.json` (none in these builds).
-Each PAL build has 37 verified routines (5,424 bytes), leaving 67,584 unmatched.
+Each PAL build has 40 verified routines (6,488 bytes), leaving 66,520 unmatched.
 [`regional/bnr_matches.json`](../regional/bnr_matches.json) binds the eight
-address-independent routines to specific payloads. For 29 more routines it
+address-independent routines to specific payloads. For 32 more routines it
 records a linked body hash per payload. Direct calls use the named regional
 MAIN function with the same US entry address, except for the independently
 verified providers below. A module-local call
@@ -122,7 +122,7 @@ and parachute anchor checks also match with default compiler flags.
 The two vehicle parts callbacks use the original S7 registration checks,
 regional setup hashes and verified `ObjectHierarchialPartsProcessing` consumer
 instead of relative entry chains. The door, target and parachute routines
-use `SysPostMessage` and `ObjectInitData` to establish three relocated MAIN
+use `SysPostMessage`, `ObjectExplosion` and `ObjectInitData` to establish four relocated MAIN
 words, checking all other named references for agreement and the native first
 word against its US fingerprint. `EGSMathFIX_VectorScaleToLength` independently
 binds `EGSMathFIXMul` and `EGSMathFIXDiv`; both complete helper bodies match
@@ -132,6 +132,14 @@ For `DamageGOBJ` and `ObjectSetLightState`, verify both adjacent matched
 functions, an exact regional caller's JAL at the declared site, and the
 entire intervening body against its payload-specific fingerprint. Only the
 BNR callers `SF3ObjGlssImpact` and `SF3ObjLirSwitch` are credited.
+
+The executable entry's word-clear loop establishes the `startup_bss` bounds
+in `regional/versions.json`. Snow and falling-target code must access the
+named globals inside those bounds, using the same bindings as independently
+matched MAIN functions. `ParticleUpdate` and `PlayerLandCASAnimCB` identify
+the snow group and active flag by their original US addresses. The regional
+`rand` call also requires the complete 16-byte US SDK function fingerprint.
+Neither BSS storage nor the SDK function receives regional credit.
 
 Replay locally against the pinned raw disc images (`retail/` and the five
 `pal-*/` build directories):
@@ -234,13 +242,13 @@ routine of the same name is verified, the region-specific C replaces it for that
 
 | Version | Verified overlay functions | Verified overlay bytes | Overlay code | Matched |
 | --- | ---: | ---: | ---: | ---: |
-| `SCES_036.97_MAIN` | 684 | 204,024 | 303,684 | 67.18% |
-| `SCES_036.98_MAIN` | 657 | 182,792 | 303,684 | 60.19% |
-| `SCES_036.99_MAIN` | 657 | 182,792 | 303,684 | 60.19% |
-| `SCES_037.00_MAIN` | 663 | 186,208 | 303,684 | 61.32% |
-| `SCES_037.01_MAIN` | 657 | 182,792 | 303,684 | 60.19% |
+| `SCES_036.97_MAIN` | 687 | 205,088 | 303,684 | 67.53% |
+| `SCES_036.98_MAIN` | 660 | 183,856 | 303,684 | 60.54% |
+| `SCES_036.99_MAIN` | 660 | 183,856 | 303,684 | 60.54% |
+| `SCES_037.00_MAIN` | 666 | 187,272 | 303,684 | 61.67% |
+| `SCES_037.01_MAIN` | 660 | 183,856 | 303,684 | 60.54% |
 
-Each total includes 37 BNR routines (5,424 bytes) and all 9,748 bytes of level code.
+Each total includes 40 BNR routines (6,488 bytes) and all 9,748 bytes of level code.
 Mapping `ARENA1.OVL` entry 10 adds `0x30..0x10AC` (4,220 bytes) to each denominator.
 The TITLE `iLoadTitleSprites` table binds six string pointers verified against their US
 literal offsets and contents. Switch tables use the full extent identified by the US
