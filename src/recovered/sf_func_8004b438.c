@@ -14,7 +14,7 @@ typedef struct SfSniperPickup { uint8_t ammo_00; uint8_t pad_01[35]; } SfSniperP
 extern uint8_t *sfSniperPlayer1 __asm__("gPlayerInfo");
 extern uint8_t *sfSniperPlayer2 __asm__("sf_gPlayer2Info");
 extern SfSniperPickup gWeaponPickupAmmo[];
-extern void sf_func_8004AC88(uint8_t *gobj);
+extern void SniperCheckLOS(uint8_t *gobj);
 extern void CASRequestAction(int32_t id, int32_t action);
 
 void sf_func_8004B438(uint8_t *gobj)
@@ -30,7 +30,7 @@ void sf_func_8004B438(uint8_t *gobj)
     int32_t skip;
 
     if (active != 0) {
-    sf_func_8004AC88(gobj);
+    SniperCheckLOS(gobj);
     aim = *(uint8_t **)(view + 164);
     if (*(int32_t *)(aim + 1948) == 0)
         x = *(int32_t *)(aim + 1956);
