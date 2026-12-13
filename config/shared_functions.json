@@ -58701,6 +58701,77 @@
         "constant locals: w = 7 and h = 6 so the four endpoint scalings mult by an li-loaded register as retail does; literal 7 / 6 are shift-synthesised and the routine does not match",
         "reused temporaries: the coordinate temporary y holds the divisor 4 and the multiplier 10, and w2/h2 copy x/y, to reproduce retail's div/mult by register and its t0/a3 allocation; literals or separate variables do not match"
       ]
+    },
+    {
+      "name": "NPCObjDispatch",
+      "address": "0x80084A48",
+      "size": 2636,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/npc_obj_dispatch.c",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--gp-store-load-hazard",
+        "--absolute-externs=gGobjArray,gameObjectsInfo,gPlayerInfo,gPlayer2Info,gMultiPlayerFlag,generatorInfo,sf3_npc_hook_first,sf3_npc_hook_third"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gGobjArray": "0x80121C00",
+        "gameObjectsInfo": "0x80121BFC",
+        "gPlayerInfo": "0x8012D79C",
+        "gPlayer2Info": "0x8012DD30",
+        "gMultiPlayerFlag": "0x80122374",
+        "npcDeathfallScreamFlag": "0x801225B8",
+        "NPCNumActive": "0x80122614",
+        "msggameDamageSenderID": "0x801225C8",
+        "generatorSlotID": "0x80122610",
+        "genData": "0x8013843C",
+        "generatorInfo": "0x80122308",
+        "pathInfo": "0x80122598",
+        "sf3_npc_hook_first": "0x80138640",
+        "sf3_npc_hook_third": "0x8013863C",
+        "NPCDoAction": "0x80084770",
+        "NPCDoDamage": "0x800844B8",
+        "NPCDispatchInit": "0x8016AA20",
+        "NPCSetHearSound": "0x8007AC34",
+        "NPCDeactivate": "0x800897B8",
+        "NPCActivate": "0x80089434",
+        "npcCrouchRelease": "0x80089DE8",
+        "CASRequestAction": "0x80043DC4",
+        "SysPlaySong": "0x8008FA58",
+        "SysStopGobjXA": "0x80090894",
+        "NPCCreateGenerator": "0x80082BAC",
+        "LevelGetPathInfo": "0x8002DF1C",
+        "EGSFrameSetPosition": "0x800258D4",
+        "EGSFrameUpdateHierarchy": "0x80011084"
+      },
+      "rdata_address": "0x8010D5A8",
+      "rdata_sha256": "eef6c514b50ce6da11b71d34a6151d3aca7ae6ac738b0087ec8aedbc426b1d40",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "e099389d548ba17939544089185681d9447b2460a850112947cfde9fd83ffa9d",
+      "source_project": "sf3",
+      "name_source": "SF2 name (SF2 twin NPCObjDispatch, sf2_npc_obj_dispatch.c: same 39-entry message switch 2/4/5/9/12/24/30/39/40, same callees NPCDispatchInit/NPCDeactivate/NPCActivate/NPCDoAction/NPCDoDamage/NPCSetHearSound/NPCCreateGenerator/LevelGetPathInfo)",
+      "source_provenance": "Written for SF3 from the retail disassembly (claude match-ovl round 18); logic guided by the SF2 twin sf2_npc_obj_dispatch.c (register/asm forced, not copied). Typed views for the gobj, NPC AI record (bitfield state word), save record and message. Jump table .rdata 0x8010D5A8 (156 B). FORCED: 10 constructs, see forced_match and the source header; best natural form size-exact with 69 aligned diff lines (frame offsets, slot/save scheduling).",
+      "forced_match": [
+        "frame record struct for the address-taken locals (stack-slot order mode 16, path 20, pos 24, fallPos 40, pathMode 56; gcc 2.7 reuses block-scope slots and allocates aggregates first)",
+        "unused 12-byte tail of the frame record (retail frame 104 bytes)",
+        "scratch_call_asm: NPCDeactivate called inside the scratchpad stack switch (move a0; jal; nop), retail 0x80084E9C-0x80084EBC",
+        "single-use temporary cleared = newFlags & ~0x20 (save-record branch scheduling)",
+        "empty asm scheduling barrier in the save-record branch",
+        "single-use temporary slot = id - generatorSlotID (keeps the generatorSlotID load ahead of the record stores)",
+        "save record written through a uint32_t view in the generator branch (typed NpcSave elsewhere)",
+        "npc->ai re-read while the ai local holds it (5 sites; retail reloads lw 28(gobj))",
+        "npc->id re-read while the id local holds it (SysStopGobjXA argument)",
+        "msg->data1 re-read while the save local holds it (restore generator branch)"
+      ],
+      "original_inline_asm": "scratch_call",
+      "original_inline_asm_ranges": [
+        [
+          "0x80084E9C",
+          "0x80084EC0"
+        ]
+      ]
     }
   ]
 }
