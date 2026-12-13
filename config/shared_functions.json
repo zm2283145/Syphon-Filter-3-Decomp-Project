@@ -57060,6 +57060,30 @@
       "source_commit": "379ddc6a49278f9e6f99b09c07dbfa32b31098e6",
       "name_source": "SF2 January SYPHON.MAP at 0x80059098. SF3 iAnimateBarBox ends at the entry and iInterfaceUpdatePointers follows at 0x8005B638.",
       "source_provenance": "Adapted from MIT SF2 interface_update_bars.c (blob 7fa41cd9b7854ae0934acdd944f4275dacc5b72c). The only direct MAIN callers, InterfaceAnimate at 0x80059274 and InterfaceUpdate at 0x8005DD9C, pass the interface pointer in a0. No external direct transfer enters the interior. All 15 direct calls select five owned game providers and SDK rcos. SF3 moves the HUD group, mode, charge and color fields four bytes, reads the player status at +0x580, and uses visibility mask 0x1F81. Native references bind the palette at 0x8010D16C..0x8010D178 and label pointer slots at 0x8013C34C..0x8013C35C; they receive no data credit. PS1-only register bindings and empty constraints do not emit instructions. Twelve trailing zero bytes in linked .text overlap iInterfaceUpdatePointers and are excluded."
+    },
+    {
+      "name": "iCollisionWall_SeparatedOutToFitOnStack",
+      "address": "0x800BB2AC",
+      "size": 1872,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/i_collision_wall_separated_out_to_fit_on_stack.c",
+      "linker_symbols": {
+        "D_8012A574": "0x8012D79C",
+        "D_8012AAD0": "0x8012DD30",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "OuterProduct0": "0x800F3E18",
+        "iCollisionZeroVector": "0x8010E1BC"
+      },
+      "target_sha256": "2ba75f1e3149e16b52cf7a7d3f75ca88db3582fd8f79ec5330ae85b1a508f2ae",
+      "source_project": "sf2",
+      "source_commit": "c7c3889",
+      "name_source": "SF2 SYPHON.MAP name; SF2 retail disc1 0x800B80F4 has the same 1,872-byte normalized shape (1.0); the routine is unchanged apart from the player-record offset.",
+      "source_provenance": "Ported from MIT SF2 main c7c3889 src iCollisionWall_SeparatedOutToFitOnStack (heavily forced SF2 form). Only change: player record read at +244 (SF2 +220), as in the other SF3 player-info ports. FORCED per owner rule 2026-12-13 (last resort): natural rewrites without the barrier differ in 401 words, without the dot-product bindings in 4 words. Restricted match_shared build EXACT.",
+      "forced_match": [
+        "register variable bindings (5: dot-product temporaries $2/$3/$4, alignment tag $2)",
+        "empty asm statement with memory clobber (alignment tag computed before the mode load)",
+        "hand-computed byte-offset accessor macros (PTR/W/H)"
+      ]
     }
   ]
 }
