@@ -191,24 +191,64 @@ def module_byte_offsets(row, code_end, file_size):
     return offsets
 
 
-def module_data_offsets(row, code_end, file_size, by_name=None):
+def module_indexed_extents(module):
+    """Byte extents of the module's retail-verified indexed S7 groups (verify_indexed_s7)."""
+    extents = {}
+    for group in (module or {}).get("indexed_s7", []):
+        base = int(group["base"], 16)
+        extents[base] = base + (4 * group["words"] if "words" in group else 2 * group["halfwords"])
+    return extents
+
+
+def check_module_data_overlap(row, offsets, words, extents):
+    """Declared module data of one row may not overlap, except entries naming the same symbol.
+
+    Word references are byte extents [offset, offset + size); the size of an object whose address
+    is formed (address sites) is not proven by the code bytes, only bounded by this rule, the
+    module data interval and the indexed S7 groups the module evidence declares."""
+    spans = [(symbol, offset, offset + 1) for symbol, offset in offsets.items() if symbol not in words]
+    spans += [(symbol, entry["offset"], entry["offset"] + entry["size"]) for symbol, entry in words.items()]
+    indexed = {offset: symbol for symbol, offset in row.get("module_indexed_references", {}).items()}
+    spans += [(indexed.get(base, f"indexed_s7@0x{base:X}"), base, end) for base, end in extents.items()]
+    spans.sort(key=lambda span: span[1])
+    for (a, _, a_end), (b, b_start, _) in zip(spans, spans[1:]):
+        if b_start < a_end and a != b:
+            raise ValueError(f"Overlapping BNR module data: {a}, {b}")
+
+
+def module_data_offsets(row, code_end, file_size, by_name=None, module=None):
     offsets = module_byte_offsets(row, code_end, file_size)
     words = row.get("module_word_references", {})
     callbacks = row.get("module_callback_addresses", {})
+    indexed = row.get("module_indexed_references", {})
+    if indexed:
+        extents = module_indexed_extents(module)
+        if "_gp" in row["linker_symbols"] or "_gp" in row.get("local_call_sites", {}):
+            raise ValueError("BNR indexed module references require the module base as _gp")
+        for symbol, offset in indexed.items():
+            if (type(offset) is not int or offset not in extents or symbol == "_gp"
+                    or symbol in offsets or symbol in row["linker_symbols"]
+                    or symbol in row.get("local_call_sites", {})
+                    or (symbol in words and words[symbol]["offset"] != offset)):
+                raise ValueError(f"Invalid BNR indexed module reference: {symbol}")
+        offsets.update(indexed)
     if not words and not callbacks:
+        if indexed:
+            check_module_data_overlap(row, offsets, {}, module_indexed_extents(module))
         return offsets
-    reserved = {"_gp", *offsets, *row["linker_symbols"], *row.get("local_call_sites", {})}
+    reserved = {"_gp", *(set(offsets) - set(indexed)), *row["linker_symbols"], *row.get("local_call_sites", {})}
     if "_gp" in row["linker_symbols"] or "_gp" in row.get("local_call_sites", {}):
         raise ValueError("BNR module word references require the module base as _gp")
     for symbol, entry in words.items():
         offset, width, sites = entry["offset"], entry["size"], entry["sites"]
         if (symbol in reserved or type(offset) is not int or offset & 3
-                or type(width) is not int or width not in (4, 16)
-                or not code_end <= offset < 0x8000 or offset + width > file_size
-                or not sites or not set(sites) <= ({"address"} if width == 16 else {"load", "store"})
+                or type(width) is not int or width < 4 or width & 3
+                or not code_end <= offset < 0x8000 or offset + width > min(file_size, 0x8000)
+                or not sites or not set(sites) <= ({"load", "store"} if width == 4 else {"address"})
                 or not all(isinstance(values, list) and values for values in sites.values())):
             raise ValueError(f"Invalid BNR module word reference: {symbol}")
         offsets[symbol] = offset
+    check_module_data_overlap(row, offsets, words, module_indexed_extents(module) if indexed else {})
     for symbol, entry in callbacks.items():
         offset = entry["offset"]
         owner = (by_name or {}).get(symbol)
@@ -835,7 +875,7 @@ def verify_originals(modules, image, executable):
                 verify_index_sources(module, payload, native, shared, init_owner)
             for row in rows:
                 start = row["file_offset"]
-                module_data_offsets(row, code_end, len(payload), by_name)
+                module_data_offsets(row, code_end, len(payload), by_name, module)
                 verify_body(row, payload[start:start + row["size"]],
                             local_call_targets(row, by_name, code_end))
                 if "timer_registrar" in row:
@@ -900,7 +940,7 @@ def build_worker(modules, build_root=BUILD, word_sections=None, bss=None):
                     function["assembler_flags"] = [
                         *row.get("assembler_flags", []), "--pic-local-calls=" + ",".join(sorted(local))
                     ]
-                offsets = module_data_offsets(row, code_end, module["file_size"], by_name)
+                offsets = module_data_offsets(row, code_end, module["file_size"], by_name, module)
                 if offsets:
                     function["linker_symbols"] = dict(function["linker_symbols"], _gp=f"0x{base:08X}",
                         **{symbol: f"0x{base + offset:08X}" for symbol, offset in offsets.items()})
@@ -913,6 +953,9 @@ def build_worker(modules, build_root=BUILD, word_sections=None, bss=None):
                     references = set(row.get("module_word_references", {})) | set(row.get("module_callback_addresses", {}))
                     if references:
                         flags.append("--module-word-references=" + ",".join(sorted(references)))
+                    if row.get("module_indexed_references"):
+                        flags.append("--module-indexed-references="
+                                     + ",".join(sorted(row["module_indexed_references"])))
                     function["assembler_flags"] = flags
                 functions.append(function)
             match_shared.compile_worker(dict(manifest, functions=functions), build_dir=output)

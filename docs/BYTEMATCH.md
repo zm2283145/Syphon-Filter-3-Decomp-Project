@@ -271,3 +271,15 @@ totalled as forced. `tools/audit_forced.py` checks the fields and, when the extr
 decodes every word in the ranges against the declared form. A lone `break` (`"original_inline_asm": "debug_break"`, one
 word per range) is treated like the stack switch on the same ground: gcc 2.7.2 C cannot emit it, and the SF2 prototype
 build calls `EGSDebugAssert` where SF3 retail has `break 255` in AllocateFromTerrainCache.
+
+### BNR module-base references (indexed form)
+
+The BNR loader keeps the module base in `$s7`. `tools/match_bnr_modules.py` passes declared module data to the
+opt-in `maspsx_adapter.py` flags. A row's `"module_indexed_references": {"NAME": offset}` selects
+`--module-indexed-references`, which assembles `op r,NAME(idx)` as the native `addu $at,$s7,idx; op r,off($at); nop`
+(port of SF2's indexed module-base form). Each offset must be the base of one of the module's `indexed_s7` groups,
+whose sites are checked against the retail module. Width rule for `"module_word_references"`: `"size"` is the object
+extent in bytes, a multiple of 4. Size 4 allows only `load`/`store` sites; larger objects allow only `address` sites
+(`la`, the base of an array or struct, such as OBJ_FNPC's 3,072-byte slot array at `+0x1B80`). The code bytes do not
+prove the extent. It must stay inside the module data below `0x8000` and must not overlap any other module datum the
+row declares or any `indexed_s7` group (entries with the same name excepted). Without the field, output is unchanged.
