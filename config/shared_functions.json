@@ -58317,6 +58317,42 @@
       "forced_match": [
         "write through a mismatched type (1: '*(SfKtVec *)limits = VEC(settings, 60)' copies a 16-byte tagged vector into the 8-byte int32_t limits[2] at sp+80, overrunning past the 88-byte frame into the caller's argument area exactly as retail does; a real vector local changes the frame)"
       ]
+    },
+    {
+      "name": "DamageGobjCAS",
+      "address": "0x8008CCC0",
+      "size": 2360,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/damage_gobj_cas.c",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "D_80132FE4": "0x80132FE4",
+        "D_80138644": "0x80138644",
+        "DamageGobjCAS2": "0x8008BAE0",
+        "ParticleDamageDelay": "0x80070270",
+        "ParticleTracer": "0x800713D0",
+        "SniperGetTarget": "0x8004A0E8",
+        "SniperGetTargetHighVelocity": "0x8004A1E0",
+        "gGobjArray": "0x80121C00",
+        "gMultiPlayerFlag": "0x80122374",
+        "gPlayerInfo": "0x8012D79C",
+        "gameObjectsInfo": "0x80121BFC",
+        "iDamageGetDir": "0x8008A400",
+        "iDamagePacketAlloc": "0x8008A0E8",
+        "particleTaserState": "0x80122514",
+        "rand": "0x800F6F60",
+        "sf_gPlayer2Info": "0x8012DD30"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "04c008c91326d6926b3297b2100345f0ad249c63af9e3a10aa7166f2b68e2e80",
+      "source_project": "sf3_reconstruction",
+      "name_source": "SF2 prototype SYPHON.MAP DamageGobjCAS (0x80086378); existing SF3 callers already bind DamageGobjCAS = 0x8008CCC0",
+      "source_provenance": "Own SF3 C reconstruction (match-main round 13 draft, finished by match-ovl round 15). The taser part select is a small inline helper taking an int16_t part; the attacker-branch hit position is passed through a second extern name of D_80138644 (forced). Whole function rebuilds byte-exact against SF3 retail.",
+      "forced_match": [
+        "duplicate extern alias: hitArg declared as a second name of D_80138644 (asm label) and passed only to the attacker-branch iDamageGetDir call; with &D_80138644 gcc CSEs the address into the preceding .x store (sw v0,0(a0); retail stores .x through lui at) - 2 words"
+      ]
     }
   ]
 }
