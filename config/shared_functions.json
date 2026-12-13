@@ -58060,6 +58060,33 @@
       "source_project": "sf3",
       "name_source": "SF2 counterpart iJoystickUpdateMovement (SF2 0x8004F7F0, inventory twin probable 0.79) with the same callees (iJoystickConvertBetweenXZCameraRelativeVectorAndXZWorldVector, iJoystickGobjIsInRegularOrFallingRunAnimation, MovementGobjRegisterCharacterMovement, JoystickIsDirInputDeactivated).",
       "source_provenance": "Fresh SF3 decompilation (no SF1/SF2 matched source exists). claude match-main round 18. Natural C: no register hints, asm statements, volatile or extra flags; static inline helpers dirBit (pointer/index parameters modified in place), JmDot, JmFlip(&dot) and a JmJoy struct view of the facing word."
+    },
+    {
+      "name": "sf_func_80036390",
+      "address": "0x80036390",
+      "size": 1660,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/sf_func_80036390.c",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "iGameCameraUpdateTargetCollisionOffset": "0x80036380",
+        "iGameCameraGetAdditionalYOffsetDuringHang": "0x800324B0",
+        "memset": "0x800F6F00",
+        "RotMatrixYXZ": "0x800F9938",
+        "GameCameraCollide": "0x800B7E14",
+        "EGSGeometry_VectorToRotationMatrix": "0x8002864C",
+        "ApplyTransposeMatrixLV": "0x800F9414",
+        "ApplyMatrixLV": "0x800F3C60",
+        "CameraSetTarget": "0x8002FCD0"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "61df2e60ba393d6a1e009a6432c2b1eee5e609cd8c823eee7564e4c6c59b228c",
+      "source_project": "sf3",
+      "name_source": "Address name kept: SF2 counterpart is SF2 0x80035944 (camera target collision offset update), but the SF3 config already names the 0x80036380 stub iGameCameraUpdateTargetCollisionOffset (and iGameCameraModeUpdateTargets binds that name to 0x80036390), so no unique name is claimed here.",
+      "source_provenance": "Fresh SF3 decompilation following the SF2 0x80035944 logic (SF2 source is heavily forced; none used). claude match-main rounds 17-18. Natural C: no register hints, asm statements, volatile or extra flags; SfCoCam struct view for the per-mode table, CoBasis inline helper for EGSGeometry_VectorToRotationMatrix, if/else pivot sign tests."
     }
   ]
 }
