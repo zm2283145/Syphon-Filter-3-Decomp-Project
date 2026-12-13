@@ -57566,6 +57566,69 @@
         "register variable binding (1: level*16 local l16 in $12/t4)",
         "empty asm statement (1: keep-live of l16 after the clamps)"
       ]
+    },
+    {
+      "name": "TerrainUpdateActivation",
+      "address": "0x800A5228",
+      "size": 2548,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/terrain_update_activation.c",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gCameraArray": "0x80123660",
+        "cameraView": "0x801236FC",
+        "cameraSector": "0x80123800",
+        "gPlayerInfo": "0x8012D79C",
+        "primaryPlayer": "0x8012D79C",
+        "gOtherPlayerInfo": "0x8012DD30",
+        "gMultiPlayerFlag": "0x80122374",
+        "gGobjArray": "0x80121C00",
+        "gLevData": "0x80122430",
+        "targetDistanceLimit": "0x80122384",
+        "gLevelGameObjCount": "0x801222B4",
+        "sf3_level_index": "0x8012E2C4",
+        "sfTuCameraCache": "0x8013A0BC",
+        "objActivationList": "0x801222E0",
+        "gSHCount": "0x80121F18",
+        "gTUTime": "0x80121F2C",
+        "gForceStream": "0x80121F31",
+        "gStreamEnabled": "0x80121F32",
+        "D_80121F30": "0x80121F30",
+        "gTerrSector": "0x801223D0",
+        "gSHArray": "0x8013A0CC",
+        "StreamVramPage": "0x800A4AC8",
+        "EGSDisplayGetFuzzyFoggedOutDistance": "0x80017D48",
+        "ActivateSector": "0x800A5EBC",
+        "TerrainGetCollisionSector": "0x800A4F8C",
+        "iSectorPostObjectMessages": "0x800A5180",
+        "FindBadCacheEntries": "0x800A466C",
+        "FindSectorInNewMap": "0x800A4F20",
+        "DeactivateSector": "0x800A613C",
+        "NPCActivationOK": "0x800839E8",
+        "EGSDisplayAddAnim": "0x80012DE8",
+        "EGSDisplayDeleteAnim": "0x80012E84",
+        "ObjectTurnOnString": "0x8004702C",
+        "ObjectTurnOffString": "0x80047190",
+        "SHReq": "0x800A5C1C",
+        "GameSysFuzzyDistPt2Pt": "0x800A45E0",
+        "StreamSynchronous": "0x800A6998",
+        "SysPostMessage": "0x8002B608"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "76a6bbf17d9ec495e481e4ccbf4d2abc1bcb740cc5c49c3ee619d6ebba1f678c",
+      "source_project": "sf2",
+      "name_source": "SF2 verified twin (SF2 TerrainUpdateActivation, SYPHON.MAP name; same streaming/activation control flow, SF3 adds the VRAM-page flag, level-5 camera cache and iSectorPostObjectMessages calls).",
+      "source_provenance": "Adapted from MIT SF2 src/recovered/terrain_update_activation.c (claude/sf2-match-main 4bf8870a): SF2 register bindings and asm statements removed; SF3 additions written as C. claude match-main round 13. FORCED (owner rule 2026-12-13, last resort): 1 empty asm barrier, 1 duplicate alias (primaryPlayer = gPlayerInfo), 1 empty asm keep-live; best natural 16 aligned diff lines.",
+      "forced_match": [
+        "empty asm statement (1: list address barrier with memory clobber in the sector loop)",
+        "duplicate extern alias (1: primaryPlayer for gPlayerInfo at 0x8012D79C)",
+        "empty asm statement (1: keep-live of the spilled multiplayer byte with memory clobber)"
+      ]
     }
   ]
 }
