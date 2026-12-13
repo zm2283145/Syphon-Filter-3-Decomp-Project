@@ -58254,7 +58254,11 @@
       "target_sha256": "6cb5e39149379be14eb5f4e43bf451dcde558169a3be345ee21f17a0b5f5c30d",
       "source_project": "sf3",
       "name_source": "SF2 counterpart iJoystickUpdateMovement (SF2 0x8004F7F0, inventory twin probable 0.79) with the same callees (iJoystickConvertBetweenXZCameraRelativeVectorAndXZWorldVector, iJoystickGobjIsInRegularOrFallingRunAnimation, MovementGobjRegisterCharacterMovement, JoystickIsDirInputDeactivated).",
-      "source_provenance": "Fresh SF3 decompilation (no SF1/SF2 matched source exists). claude match-main round 18. Natural C: no register hints, asm statements, volatile or extra flags; static inline helpers dirBit (pointer/index parameters modified in place), JmDot, JmFlip(&dot) and a JmJoy struct view of the facing word."
+      "source_provenance": "Fresh SF3 decompilation (no SF1/SF2 matched source exists). claude match-main rounds 18-19. FORCED (2 constructs, FORCED comments in the source); otherwise no register hints, asm statements, volatile or extra flags. Angle/matrix temporaries are block-scoped locals (round 19: replaces the round-18 stack union; gcc shares the slots). Best natural form (plain 'if (U(joy, 492) >= 2) dot = -dot;'): 2296 bytes, not matching.",
+      "forced_match": [
+        "address-taking for stack-slot shaping (1: inline helper JmFlip(&dot, joy) takes dot's address only so dot stays in the frame at sp+144, retail sw/negu/sw/lw)",
+        "duplicate access form for scheduling (1: JmJoy struct view of the facing word joy+492, read elsewhere as U(joy, 492); MEM_IN_STRUCT lets the load move above the dot store; U(joy, 492) in JmFlip gives 2292 bytes)"
+      ]
     },
     {
       "name": "sf_func_80036390",

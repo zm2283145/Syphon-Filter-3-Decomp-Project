@@ -3,10 +3,12 @@
  * stores it at joy+708, chooses the movement mode (6 walk/none, 7 run, 8, 9/10 sidle) from the animation state,
  * facing dot product and joy state words, registers it with MovementGobjRegisterCharacterMovement and ramps the
  * run speed at joy+524. Name from the SF2 counterpart iJoystickUpdateMovement (SF2 0x8004F7F0, same callees).
- * Fresh SF3 C (claude match-main round 18). Natural C: no register hints, asm statements, volatile or extra flags.
- * Notes: dirBit is the SF2/SF3 state bit test with the pointer and index parameters modified in place; the facing dot
- * product is negated through JmFlip(&dot) (dot lives in the frame like retail) and the facing word is read through the
- * JmJoy struct view; the joy[529] switch lists case 6 with the default.
+ * Fresh SF3 C (claude match-main rounds 18-19). FORCED MATCH (2 constructs, marked FORCED below and listed in the manifest
+ * row's forced_match): JmFlip(&dot) takes dot's address only to keep it in the frame, and reads the facing word through
+ * the JmJoy struct view (a second access form for joy+492) only for scheduling. No register hints, asm statements,
+ * volatile or extra flags. The angle/matrix temporaries are block-scoped locals (gcc shares their frame slots itself).
+ * Notes: dirBit is the SF2/SF3 state bit test with the pointer and index parameters modified in place; the joy[529]
+ * switch lists case 6 with the default.
  */
 #include <stdint.h>
 
@@ -55,8 +57,12 @@ static inline int32_t JmDot(JmVec *a, JmVec *b)
     return EGSMathFIXMul(a->x, b->x) + EGSMathFIXMul(a->y, b->y) + EGSMathFIXMul(a->z, b->z);
 }
 
+/* FORCED: JmJoy is a second access form for the facing word (joy+492, read elsewhere as U(joy, 492)); the struct view
+ * (MEM_IN_STRUCT) lets the load schedule above the dot store as in retail. U(joy, 492) here: 2292 bytes. */
 typedef struct JmJoy { uint8_t pad[492]; uint32_t facing; } JmJoy;
 
+/* FORCED: takes the address of dot only so dot lives in the frame (sw/negu/sw/lw at sp+144 like retail);
+ * 'if (U(joy, 492) >= 2) dot = -dot;' gives 2296 bytes. */
 static inline void JmFlip(int32_t *v, uint8_t *joy)
 {
     if (((JmJoy *)joy)->facing >= 2)
@@ -66,9 +72,6 @@ static inline void JmFlip(int32_t *v, uint8_t *joy)
 int32_t iJoystickUpdateMovement(uint8_t *obj)
 {
     JmVec move, dir, stick, drift, rot;
-    union { JmVec v; struct { JmSVec angles, tmp; } s; } work;
-    JmMat matrix;
-    int32_t dot;
     uint8_t *joy, *camera, *track;
     int32_t speed, arm;
     uint32_t mode;
@@ -82,27 +85,36 @@ int32_t iJoystickUpdateMovement(uint8_t *obj)
     track = joy + 100;
     if (!obj || !P(obj, 12) || !W(P(obj, 12), 344))
         return 0;
-    work.v.x = W(P(obj, 12), 208) / 4096;
-    work.v.y = W(P(obj, 12), 212) / 4096;
-    work.v.z = W(P(obj, 12), 216) / 4096;
-    rot.x = (W(P(obj, 12), 192) + work.v.x) & 0xfff;
+    {
+    JmVec spin;
+
+    spin.x = W(P(obj, 12), 208) / 4096;
+    spin.y = W(P(obj, 12), 212) / 4096;
+    spin.z = W(P(obj, 12), 216) / 4096;
+    rot.x = (W(P(obj, 12), 192) + spin.x) & 0xfff;
     if (rot.x > 2048)
         rot.x -= 4096;
-    rot.y = (W(P(obj, 12), 196) + work.v.y) & 0xfff;
+    rot.y = (W(P(obj, 12), 196) + spin.y) & 0xfff;
     if (rot.y > 2048)
         rot.y -= 4096;
-    rot.z = (W(P(obj, 12), 200) + work.v.z) & 0xfff;
+    rot.z = (W(P(obj, 12), 200) + spin.z) & 0xfff;
     if (rot.z > 2048)
         rot.z -= 4096;
-    memset(&work.s.tmp, 0, sizeof(JmSVec));
-    work.s.tmp.x = rot.x;
-    work.s.tmp.y = rot.y;
-    work.s.tmp.z = rot.z;
-    work.s.angles = work.s.tmp;
-    RotMatrixYXZ(&work.s.angles, &matrix);
+    }
+    {
+    JmSVec angles, tmp;
+    JmMat matrix;
+
+    memset(&tmp, 0, sizeof(JmSVec));
+    tmp.x = rot.x;
+    tmp.y = rot.y;
+    tmp.z = rot.z;
+    angles = tmp;
+    RotMatrixYXZ(&angles, &matrix);
     dir.x = matrix.m[0][2];
     dir.y = matrix.m[1][2];
     dir.z = matrix.m[2][2];
+    }
     stick = VEC(joy, 116);
     drift = VEC(joy, 236);
     if (STATE[12] == 8) {
@@ -142,6 +154,8 @@ int32_t iJoystickUpdateMovement(uint8_t *obj)
             else
                 mode = 6;
         } else if (type == 1 || type == 2 || type == 9 || type == 4 || type == 10 || type == 12) {
+            int32_t dot;
+
             dot = JmDot(&dir, &move);
             JmFlip(&dot, joy);
             back = dot < 3548;
