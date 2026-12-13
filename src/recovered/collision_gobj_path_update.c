@@ -1,4 +1,5 @@
 #include "sf3/recovered.h"
+#include "sf3/movement_position.h"
 
 /* iCollisionGobjBasicUpdate_Path: SYPHON.MAP name by position (SF2 prototype 0x8008E424, same 912-byte size). */
 
@@ -41,7 +42,6 @@ extern void MovementGobjUpdateVelocity(SfPuGobj *gobj, int32_t a, int32_t b);
 extern void iCollisionGobjBasicUpdate_PathMovement(SfPuGobj *gobj, SfPuCollision *coll, uint8_t active, int32_t *point,
                                                    int32_t *dist);
 extern void iCollisionGobjBasicUpdate_PathCollision(SfPuGobj *gobj, SfPuCollision *coll, SfPuLeg *leg, int32_t *point);
-extern void MovementGobjUpdatePosition(SfPuGobj *gobj, int32_t a, int32_t b);
 extern void iCollisionGobjUpdateFallState(SfPuGobj *gobj);
 extern void iCollisionGobjBasicUpdateInAir(SfPuGobj *gobj, int32_t dist);
 extern void iCollisionGobjUpdateRotation(SfPuGobj *gobj);
@@ -67,7 +67,7 @@ void iCollisionGobjBasicUpdate_Path(SfPuGobj *gobj, SfPuCollision *coll, int32_t
     leg->flags_40 &= ~4;
     if (active && type == 3)
         iCollisionGobjBasicUpdate_PathCollision(gobj, coll, leg, point);
-    MovementGobjUpdatePosition(gobj, 1, 0);
+    MovementGobjUpdatePosition((uint8_t *)gobj, 1, 0);
     {
     SfPuVec a;
     SfPuVec b;
@@ -81,6 +81,7 @@ void iCollisionGobjBasicUpdate_Path(SfPuGobj *gobj, SfPuCollision *coll, int32_t
     b = leg->b_54;
     work = coll->work_158;
     end = *(SfPuVec *)(work + 120);
+    (void)end; /* Retail copies the endpoint but uses only the normal below. */
     normal = *(SfPuVec *)(work + 136);
     pos = gobj->collision_0c->pos_00;
     delta.x = b.x - a.x;

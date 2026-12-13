@@ -1,4 +1,4 @@
-#include "sf3/recovered.h"
+#include "sf3/text.h"
 
 /* TextAddStringMulti: SYPHON.MAP name by position (SF2 order, same size, callees iTextGetWindowOffsets, iTextAddStringCommon, iGetString, iTextRemoveString, EGSListAddToEnd, iPlaceString). Adds 'count' strings to text window 'id' as one chained block (each string's start time follows the previous one's length), rolling back all of them if one fails; returns the first ticket and optionally fills tickets[]. Centred (flag 4) and right-justified (flag 8) windows shift every line by the last line's extent. Field names are authored. */
 
@@ -25,7 +25,6 @@ typedef struct SfMultiString {
 int32_t TextAddStringMulti(uint32_t id, int32_t count, SfAddress *texts, uint32_t flags, int32_t duration,
                            int32_t *tickets)
 {
-    extern int32_t iTextAddStringCommon(SfTextWindowView *window, SfAddress text, uint32_t flags, int32_t duration, uint16_t *x, uint16_t *y);
     extern SfMultiString *iGetStringM(int32_t ticket) __asm__("iGetString");
     extern void iTextRemoveStringM(SfMultiString *string) __asm__("iTextRemoveString");
     extern void iPlaceStringM(SfMultiString *string) __asm__("iPlaceString");
@@ -46,7 +45,8 @@ int32_t TextAddStringMulti(uint32_t id, int32_t count, SfAddress *texts, uint32_
     iTextGetWindowOffsets((const uint8_t *)window, &x, &y);
     for (i = 0; i < count; i++) {
         SfAddress text = texts[i];
-        ticket = iTextAddStringCommon(window, text, flags, duration, &x, &y);
+        ticket = iTextAddStringCommon(window, (uint8_t *)(uintptr_t)text, (int32_t)flags,
+                                      (void *)(uintptr_t)(uint32_t)duration, (int16_t *)&x, (int16_t *)&y);
         if (ticket == -1) {
             while (i-- > 0) {
                 iTextRemoveStringM(iGetStringM(tickets[i]));

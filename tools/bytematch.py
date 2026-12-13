@@ -157,7 +157,8 @@ def validate_report(report, expected_total):
             category["id"] for category in category_definitions()]:
         raise ValueError("Missing ByteMatch categories")
     sdk_matched = sum(int(unit.get("measures", {}).get("matched_code", 0)) for unit in units
-                      if "sdk_library" in unit["metadata"]["progress_categories"])
+                      if "sdk_library" in unit["metadata"]["progress_categories"]
+                      and "main_code" in unit["metadata"]["progress_categories"])
     sdk_start, sdk_end = sdk_range()
     targets = category_totals(overlay, expected_total, matched - overlay_matched, main_data,
                               (sdk_end - sdk_start, sdk_matched))

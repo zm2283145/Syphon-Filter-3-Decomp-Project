@@ -1,9 +1,150 @@
-# Sony SDK library code in MAIN
+# SDK and sound-library code
+
+## Retained LIBPRESS code in MOVIE
+
+`config/overlay_sdk_functions.json` records the PsyQ 4.4 `LIBPRESS.LIB/LIBPRESS`
+member retained in USA retail `MOVIE.OVL`. Its five export spans occupy
+`+0x13F0..+0x18C0`, covering 1,232 bytes.
+
+| Export | MOVIE offset | Bytes |
+|---|---|---:|
+| `DecDCTReset` | `0x13F0` | 52 |
+| `DecDCTBufSize` | `0x1424` | 12 |
+| `DecDCTin` | `0x1430` | 124 |
+| `DecDCTout` | `0x14AC` | 32 |
+| `DecDCToutCallback` export span | `0x14CC` | 1,012 |
+
+The final export span contains seven unnamed internal helpers and eight bytes
+of original section alignment. The 24-byte C view at `+0x1824`,
+`movieGetPointedWordGuess`, describes one of those SDK helpers. Its progress
+ownership is the SDK export span. This migration adds 1,208 net matched bytes.
+
+`tools/match_overlay_sdk.py` pins the archive and original object hashes,
+resolves all 90 retained relocations through the piecewise text placement,
+and verifies every resulting instruction against retail. It also verifies
+the original 80-byte read-only section. Two initialized data words differ
+from the SDK object. The writable section supplies relocation address bindings.
+Data progress follows the reconstructed retail data objects.
+
+The retained code belongs to `overlay_code`, `overlay_movie`, `overlays` and
+`sdk_library`. The SDK category combines the MAIN library region and these
+MOVIE spans. The ownership audit rejects overlapping game-C credit, including
+short helpers whose instruction shapes also occur in other code.
+
+```sh
+python tools/match_overlay_sdk.py --analysis-root D:/Claude/SF3/analysis
+python tools/match_overlay_sdk.py --verify
+```
+
+The first command verifies local retail files against the original SDK archive.
+CI uses the second command to validate the authored manifest and placements.
+
+## Memory-card SDK objects in MOVIE
+
+The memory-card objects, SDK C and retained BIOS exports add 6,592 verified code bytes
+beyond the LIBPRESS spans.
+
+| Archive member | MOVIE text interval | Bytes | Resolved relocations |
+|---|---|---:|---:|
+| `LIBMCRD.LIB/LIBMCRD` retained exports and private routines | `+0x18F0..+0x1A08`, `+0x1D24..+0x1D8C`, `+0x2034..+0x28CC`, `+0x2B28..+0x2C58`, `+0x2DC8..+0x2FD8` | 3,416 | 241 |
+| `LIBMCRD.LIB/INIT` | `+0x18C0..+0x18F0` | 48 | 3 |
+| `LIBMCRD.LIB/USERFUNC` | `+0x30B0..+0x31C0` | 272 | 26 |
+| `LIBCARD.LIB/PATCH` | `+0x4384..+0x4554` | 464 | 24 |
+| `LIBMCRD.LIB/BIOS` retained exports | `+0x31C0..+0x3820` | 1,632 | 245 |
+| `LIBCARD.LIB/CARD` | `+0x3830..+0x3870` | 64 | 2 |
+| Seven `LIBCARD.LIB` BIOS API objects | offsets below | 112 | 0 |
+
+`USERFUNC` contains four exports. `PATCH` contains three exports and a
+152-byte private text prefix, recorded as an original object text span.
+The original object verifies that prefix's full extent and relationship to
+the exports. It is not assigned an invented SDK function symbol.
+
+The BIOS member retains 15 complete export spans across three original text
+intervals. Its original 48-byte `_card_open` and 32-byte `_card_close` exports
+are absent and receive no credit. Piecewise placement binds its remaining
+internal references, with six external calls bound to known MAIN SDK entries.
+Its 64-byte BSS section supplies relocation addresses only.
+
+The seven 16-byte API objects export `_card_info` at `+0x3820`, `_card_load`
+at `+0x3870`, `_new_card` at `+0x4310`, `_card_write` at `+0x4320`,
+`InitCARD2` at `+0x4330`, `StartCARD2` at `+0x4560`, and `_card_read` at
+`+0x4570`. Each complete original object has zero relocations and verifies
+byte-for-byte. Zero relocation counts are checked explicitly.
+
+`CARD` calls `_new_card` and `_card_write` through named exports in the same
+retail overlay. The verifier resolves these through registered object and
+symbol identities, then checks the targets' pinned original exports and full
+extents before returning any linked results. Arbitrary addresses, private text
+prefixes and exports in another overlay cannot supply these bindings.
+
+The manifest covers 55 original SDK spans and four SDK C routines in MOVIE,
+totaling 7,824 code bytes. The original-object spans have 631 verified text relocations.
+Each archive and original object is fingerprinted.
+`USERFUNC` also has a verified 32-byte read-only section. Its 16-byte data
+and 80-byte BSS sections supply relocation addresses only. `PATCH` has a
+16-byte BSS binding. These bindings add no data credit. Absent or empty
+sections are supported without inventing retail data objects.
+
+The `LIBMCRD` member contributes the complete `MemCardStart` (112 bytes), `MemCardStop` (64 bytes),
+`MemCardCallback` (20 bytes) and `MemCardSync` (284 bytes) exports.
+`MemCardStop` references BSS, MAIN `VSyncCallbacks` and the registered original
+BIOS `_card_stop` export in MOVIE. Its four operands verify independently.
+The 104-byte `MemCardExist` and `MemCardAccept` wrappers each have nine
+relocations. Both pass their immediate successor as the callback to
+`UserFuncOpen`. Original and native control flow, return delay slots and
+registration operands establish each boundary. The two callbacks remain
+uncredited. The 656-byte read-only section supplies literal ranges `[0,40)`,
+`[252,450)` and `[644,650)` plus two independently relocated tables. Only
+word offsets 4, 8, 12 and 16 of the writable section supply bindings.
+
+`MemCardReadData`, `MemCardWriteData`, `MemCardReadFile` and `MemCardWriteFile`
+each register the immediately following callback. The four callbacks extend
+to the next named export. Each file callback checks a 23-entry bound and
+jumps through its own table. All 46 original table relocations must resolve
+inside the associated callback and match the retail pointers. The tables
+and strings add no code or data credit.
+
+The 48-byte `INIT` export `MemCardInit` calls MOVIE's `InitCARD` and `StartCARD`
+and MAIN's `_bu_init`. The first two routines rebuild from the SF2 SDK C port
+at commit `b449fb44`, contributing 144 and 72 bytes through their return delay
+slots. The eight alignment bytes after the compiled `StartCARD` are excluded.
+The native `_patch_card_info` callee supplies a fingerprinted binding only.
+`MemCardCreateFile` at `+0x2C58` rebuilds all 252 bytes with GCC 2.8.1
+without assigning registers. Its path and error helpers are verified above;
+`_card_create2` at `+0x3C50` is reference only. Four alignment bytes are excluded.
+`MemCardFormat` at `+0x2D54` differs from the archive implementation.
+The SF2 `77f5c047` C wrapper rebuilds all 116 bytes with SF3 bindings,
+including the busy string, state, private error mapper and the reference-only
+`_card_format2` at `+0x3880`. The 12-byte alignment overrun is excluded.
+The public overlay SDK check rebuilds all four C routines without private inputs.
+
+`MemCardStart` registers a private 172-byte VSync callback at MOVIE
+`+0x2ED0..+0x2F7C`. The pinned original object's consecutive HI/LO expressions
+at `+0x50/+0x54` must resolve to that exact private entry. The following original
+JAL must call canonical `VSyncCallbacks`, with slot 7 supplied in its delay slot.
+The complete original caller export must be retained and verified. The private
+routine has a checked 24-byte frame, complete neighboring returns and a common
+return/NOP, with every instruction structurally reachable. Both original and
+retail code are checked for escaping control flow and outside direct references
+to its interior. Original J/JAL targets are resolved from original relocation
+expressions, independently of retail operands.
+
+An original `MemCardOpen` JAL also establishes the following private leaf's
+entry at source `+0x1B3C`. The path helper ends at `+0x1B98`, excluding
+eight object alignment bytes. `MemCardReadFile` calls it at MOVIE `+0x24B0`.
+`MemCardUnformat` ends at `+0x2E7C` before the private error mapper called
+at `+0x29BC`. The
+`referenced_private_function` span kind requires this closed evidence schema;
+it does not permit arbitrary private slices. Existing complete private-prefix
+and whole-section rules remain unchanged. The start/callback pair adds 284
+bytes and 16 strictly resolved operands through BSS, retained text and the
+registered original USERFUNC/BIOS exports. No data or padding credit is added.
+
+## Library region in MAIN
 
 The last 101,264 bytes of MAIN core `.text`, `0x800F2980`-`0x8010B510`, are
 Sony library code linked from the PsyQ SDK and SCEA's 989 Sound driver. They
-are tracked as the ByteMatch category `sdk_library` (a subset of
-`main_code`; the `main_code` totals are unchanged). `config/sdk_ranges.json`
+contribute to both `main_code` and `sdk_library`. `config/sdk_ranges.json`
 holds the library runs and the 393 identified functions; the agent-facing
 copy is `agents/_claims/SDK-RANGES.txt` on the build host.
 
@@ -53,13 +194,31 @@ Inc." The SF2 prototype, SF2 retail and SF3 August builds carry the same ids,
 so all three games link the same early-1998 PsyQ runtime (libgpu 1.140 is the
 PsyQ 4.3-era LIBGPU). The exact release number is not proven by these strings.
 
+## Private CD and controller functions in MAIN
+
+The four routines at `0x800F9DD8..0x800FA338` come from the beginning of
+`LIBCD.LIB/CDREAD`. The original `CdRead` and `CdReadSync` exports call the
+private read routine, which registers its callbacks. That first range occurs
+inside the coarse `strrchr` interval inferred from the SF2 prototype map.
+
+The five callback entries at `0x80109908..0x80109F2C` come from
+`LIBPAD.LIB/PADIF`. The SDK object and the packed game both install those
+addresses in the existing `padIntFunc` table. The final 12 bytes of archive
+alignment and the table's data are excluded from these code totals.
+
+Each name containing `_text_` identifies a private function by its original
+member offset. The verifier pins each archive and member, resolves all 250
+relocations in the retained text, and follows control flow through every
+instruction and delay slot. It counts 1,376 private CD bytes and 1,572
+private controller bytes.
+
 ## Credit from the original library objects
 
 The release is PsyQ **Runtime Library 4.4** (the SF2 data agent showed 4.3 is a strict
-subset and lacks several modules present here). `config/sdk_functions.json` lists 262
-library routines (66,824 bytes) with library, module, symbol, retail address, size and
+subset and lacks several modules present here). `config/sdk_functions.json` lists 276
+library routines (70,304 bytes) with library, module, symbol, retail address, size and
 retail SHA-256. `tools/match_sdk.py` (shared design with SF2, `tools/psyq_lib.py` parses
-the LIB/OBJ format) reads each routine's `.text` from the LIB files supplied outside the
+the LIB/OBJ format) reads the 275 archive-backed routines from LIB files supplied outside the
 repository (`SF_PSYQ_LIB`, default `../../sdk/4.4/lib`, i.e. `D:\Claude\SF3\sdk\4.4\lib`
 next to the worktrees) and places it at its address: non-relocated bytes must equal
 retail, relocated words keep their instruction bits, calls between listed routines must
@@ -69,16 +228,20 @@ image, as a linker would. Nothing from the SDK is committed.
 * `tools/matching.py` links the routines while generating the report (the LIB files must
   be present locally) and credits each as a recovered `core/<name>` unit (source path
   `config/sdk_functions.json`) in `main_code` and `sdk_library`.
-* CI (`python tools/match_sdk.py --verify`) has no SDK files and checks the manifest and
-  its placement (inside an SDK run, ascending, no overlap, not already credited from C).
+* CI (`python tools/match_sdk.py --verify`) validates SDK placement and rebuilds SDK-scoped C against the committed hashes. This requires the pinned compiler and assembler only.
 * Library routines are never credited as game C: `tools/audit_main_library.py` (CI test
-  `tests/test_audit_main_library.py`) fails any MAIN row with a PsyQ name, address or run. In Claude
-  round 3 seven routines moved here from C (`GsInitCoordinate2`, `SetDrawMove`, `CheckCallback`,
-  `CdLastPos`, `TransposeMatrix`, `CdIntToPos`, `CdPosToInt`); `AddPrim`, `GetTPage`, `TransMatrix` and
-  `GetVideoMode` were de-credited (SF3's release differs from 4.4: the 4.4 `.text` is longer).
-* Not listed: `AddPrim`, `GetTPage`, `TransMatrix`, `GetVideoMode` (above), `CdGetDiskType` (its 4.4 object does not reproduce the retail bytes) and the
-  989snd sound driver (29,420 bytes; not part of PsyQ and decompiled as game code by the
-  main agents, user decision 2026-12-03).
+  `tests/test_audit_main_library.py`) fails any MAIN row with a PsyQ name, address or run.
+* The complete PsyQ 4.4 export spans for `AddPrim`, `GetTPage`, `TransMatrix`
+  and `GetVideoMode` match the packed US executable. Each SDK row credits
+  instructions through the return delay slot. The verifier checks the original
+  archive and retail zero fill after that boundary and excludes those bytes.
+* The 360-byte retail `CdGetDiskType` differs from PsyQ 4.4's `LIBCD/TYPE`.
+  Its SDK manifest row points to C adapted from SF2. The build compiles those
+  source rows with the pinned project toolchain, checks their whole symbols in
+  CI, and compares them directly to the packed executable during local builds.
+  Twelve native padding bytes before `memcmp` receive no credit.
+* The 989snd sound driver
+  (29,420 bytes) follows the game-code reconstruction policy from 2026-12-03.
 
 SDK library data (for example `rsin_tbl`, `SQRT`, `GEnv`, `_spu_*`) lives in
 the normal `.rdata/.data/.sdata` ranges and is tracked there (docs/DATA.md).

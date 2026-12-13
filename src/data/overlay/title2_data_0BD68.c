@@ -176,7 +176,7 @@ extern char title2_05354[];
 extern char title2_055FC[];
 extern char title2_056D0[];
 extern char title2_068D4[];
-extern char title2_06F40[];
+extern void iSetupTally(void);
 extern char title2_07590[];
 extern char title2_076FC[];
 extern char title2_07850[];
@@ -411,7 +411,7 @@ unsigned int D_8015CE24[56] = {
     0x00000000, 0x00000000, (unsigned int)Title2PopModeWrapper_4AC4, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000007, (unsigned int)D_8015E0D8, (unsigned int)Title2PopModeWrapper_4D10, 0x00000000,
-    (unsigned int)title2_06F40, 0x00000000, (unsigned int)title2_07A18, (unsigned int)title2_07F44,
+    (unsigned int)iSetupTally, 0x00000000, (unsigned int)title2_07A18, (unsigned int)title2_07F44,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, (unsigned int)Title2PopWhenCountReached_7D5C, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,

@@ -18,7 +18,8 @@
       {"address": "0x800268F4", "size": 132, "sha256": "e7baadf68b930767252a7dcd9027a0be2cee58938d35ad8593f3d5950e3e0d6b"},
       {"address": "0x800267CC", "size": 248, "sha256": "4022eb467ddef05f315fef9d828d6351b6ab8a842475f78d5316cf8362bfacf5"},
       {"address": "0x80010750", "size": 100, "sha256": "56355dc16bf36eab106acab6b98865bd20e2c9ca50ff07575e639acba66f91ff"},
-      {"address": "0x80026C7C", "size": 404, "sha256": "b69f2be9fb6b7a4b02497f230c97694937494e4690fc12b1f6211f7b90ca28b6"}
+      {"address": "0x80026C7C", "size": 404, "sha256": "b69f2be9fb6b7a4b02497f230c97694937494e4690fc12b1f6211f7b90ca28b6"},
+      {"address": "0x8003BCB4", "size": 8, "sha256": "be007645e01d71bc2a438c22c04b318e9e2fc1f5d8bab79525a31ddd9b81d058"}
     ],
     "scope": "Actual canonical caller binds INIT at 8015E978. Two genuine INIT calls format the 19 level names as %s.OVL and pass A1=80150950/A2=1. Native CD-sector read and raw word-copy routes place the original module at that base; no executable-header subtraction or relocation assumed. FOG lookup uses slot10 before its 20-slot scan reaches the two CD-fill slots beyond the 18 structural records. Reference routines and BIOS A0 string contracts receive no new C credit; no emulated runtime success or original ABI guarantee."
   },
@@ -66,6 +67,51 @@
         "sf3_fog_africa2_byte": 1
       },
       "source_provenance": "Own authored clear-state label, no recovered original name or initialization/ABI promise. Unique complete straight-line32 at existing code-start40, JR24/NOP28, next distinct prologue at file72. Actual full image/module/name/load-base and each LUI/store binding qualified before C; first ordinary private CDK/default-G0/noGP exact2.017901629s, no variants/qualifiers/barriers/flags/tool forcing. Exactly zero word/word/byte writes to minimum4/4/1 views inside the unclassified post-code tail; extern declarations allocate no data. No original types, complete object sizes, prior contents, ownership or source data credit."
+    },
+    {
+      "name": "SF3FOG_Africa2Smoke",
+      "module": "AFRICA2.OVL",
+      "source_path": "src/recovered/fog_africa2_smoke.c",
+      "source_project": "sf3_reconstruction_from_actual_retail_level_overlay",
+      "file_offset": 1908,
+      "size": 116,
+      "sector_sha256": "d472e1166102bcb5db9e58b8ed9b6281970aa3671de68f0c52dda04c729ffb63",
+      "target_sha256": "f794ddc654f74ddccad3ee0613269e9872ad16bdc07271961962af70f9864d2d",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "sf3_fog_africa2_smoke_direction": "0x80116D40",
+        "sf3_fog_africa2_word_b": "0x801511B0",
+        "ParticleSmoke": "0x80072BA8",
+        "sf3_fog_africa2_shake": "0x80151168",
+        "GameCameraShakeStop": "0x80037684"
+      },
+      "symbol_sites": {
+        "sf3_fog_africa2_smoke_direction": [28, 32],
+        "sf3_fog_africa2_word_b": [48, 52],
+        "ParticleSmoke": [76],
+        "sf3_fog_africa2_shake": [84, 88],
+        "GameCameraShakeStop": [92]
+      },
+      "minimum_write_bytes": {"sf3_fog_africa2_word_b": 4},
+      "data_address_views": {
+        "sf3_fog_africa2_smoke_direction": 4,
+        "sf3_fog_africa2_shake": 8
+      },
+      "function_references": {
+        "ParticleSmoke": {
+          "address": "0x80072BA8",
+          "size": 52,
+          "sha256": "4f320c2fb6efee5f5f82b6ffdcafce6fdc69d0d224d9ea0382b8d8524846fc9c"
+        },
+        "GameCameraShakeStop": {
+          "address": "0x80037684",
+          "size": 8,
+          "sha256": "00a401d7322de8bde409413190a478e8ae8e5dd9cd0a091b841da38b685b7b27"
+        }
+      },
+      "unowned_alignment_pad": {"bytes": 12},
+      "source_provenance": "Authored from the complete AFRICA2 body at +0x774..+0x7E8, with genuine same-module JALs at +0x1F0 and +0x244 and no incoming interior edge. It clears the already-referenced tail word, calls ParticleSmoke with a point whose vertical component is negated and the address of the existing MAIN direction object, then passes the separate eight-byte tail view to GameCameraShakeStop. Native verification distinguishes both materialized data addresses from the direct store and two MAIN calls. CDK matches all 116 bytes with twelve unowned alignment bytes. No new callee or data credit."
     },
     {
       "name": "SF3FOG_Africa1GatedCall",
@@ -125,6 +171,53 @@
       "source_provenance": "Own authored label, not original name/prototype/return/ABI. BEFORE C full actual image/all19 FOG placements/main-INIT load base and whole JUNGLE3 module/code hashes checked; entire40 unique among all4 modules, preceding888 and pointer-referencing caller1828 each whole unique with all native CFG instructions reachable. Caller file55C/560 materializes this entry80150D08 into A2 for genuine JAL570 to80079AEC; this pointer evidence is not a registration/runtime interface guarantee or new callee credit. Caller578/57C also zero-stores the same tail byte. Recursive1506JSON audit found no prior same-root C/nonmatch. Root reads guestaddress word A0+28/min32natural4, then unsignedbyte pointed+18/min19natural1; only on zero stores1 to minimum1-byte80151768 in unclassified tail. No calls/GP, data allocation/credit, original types/layout/capacity/null-safety/ownership/runtime guarantee. FIRST ordinary private CDK/default-G0/noGP whole40 exact1.339746835s; unchanged public form, no source variants/types/qualifiers/barriers/newflags/tool forcing. Previous888/caller1828/othercallbacks/tail/header/copy bytes receive zero new C credit."
     },
     {
+      "name": "SF3FOG_Jungle3Destroyed",
+      "module": "JUNGLE3.OVL",
+      "source_path": "src/recovered/fog_jungle3_destroyed.c",
+      "source_project": "sf3_reconstruction_from_actual_retail_level_overlay",
+      "file_offset": 2820,
+      "size": 280,
+      "sector_sha256": "15cc64d9eaee507ce9d7baf00f900c1c72d985bd2934ce2fdc55c6e6164692d2",
+      "target_sha256": "5418eaa56d5d836f94c2b98cf47f496560ab676f920a8cab96d8c1ae3f1ac57a",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "sf3_fog_jungle3_first_object": "0x80151740",
+        "gGobjArray": "0x80121C00",
+        "InitGlobal_80121BFC": "0x80121BFC",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027D88",
+        "sf3_fog_jungle3_vector_call": "0x80150D30"
+      },
+      "symbol_sites": {
+        "sf3_fog_jungle3_first_object": [28, 32],
+        "gGobjArray": [36, 40],
+        "InitGlobal_80121BFC": [44, 48],
+        "EGSGeometry_GetFuzzyDistancePoint2Point": [216],
+        "sf3_fog_jungle3_vector_call": [248]
+      },
+      "minimum_read_bytes": {
+        "sf3_fog_jungle3_first_object": 4,
+        "gGobjArray": 4,
+        "InitGlobal_80121BFC": 4
+      },
+      "function_references": {
+        "EGSGeometry_GetFuzzyDistancePoint2Point": {
+          "address": "0x80027D88",
+          "size": 148,
+          "sha256": "19d2325db192c73a62a944ca19b5a2c4d077c48f4f808e3599fe0f69255596b2"
+        },
+        "sf3_fog_jungle3_vector_call": {
+          "module": "JUNGLE3.OVL",
+          "file_offset": 992,
+          "address": "0x80150D30",
+          "size": 1828,
+          "sha256": "13003a62c9588b776437e8fa05ace1678549a299acdb19c8f6e69e51abe61384"
+        }
+      },
+      "unowned_alignment_pad": {"bytes": 8},
+      "source_provenance": "Authored from the whole JUNGLE3 native callback at +0xB04..+0xC1C. It follows a complete return and the installer passes the exact entry to DamageSetDestroyedCallback at +0xDA8/+0xDAC; no direct edge enters the callback. A signed object index gates a byte view of the 76-byte record, then the callback compares two positions with their vertical components negated. Only signed distance below 1280 invokes the existing local vector routine in mode zero. The first point's explicit register pointer retains its address across both calls under CDK. The minimum views and authored label make no original type or capacity claim. Two callee references, module/global data and eight compiler pad bytes receive no new credit."
+    },
+    {
       "name": "SF3FOG_Jungle3GatedVectorCall",
       "module": "JUNGLE3.OVL",
       "source_path": "src/recovered/fog_jungle3_gated_vector_call.c",
@@ -160,6 +253,126 @@
         }
       },
       "source_provenance": "Own authored bounded label, not original name/type/layout/prototype/return/ABI/runtime guarantee. BEFORE C actualimage/all19FOG/mainINITbase/module/code pins; root148, localcallee1828 and pointer-reference236 wholeunique/closedCFG/allinstructionsreachable; genuine A3 entry materializations568/56C andD04/D08 before same80079AEC JAL;1526recursiveJSON zero priorC/nonmatch conflicts. SignedLH inputguestaddress24+14 must equal18; unsigned modulo32 gateword8012D880 minus16 must be<2, so only16/17. Onlythen canonicalactorword8012D79C ->guestaddress12 -> fourword16-byte localcopy using existing SfOffset4 view; genuine JAL124/delay128 to same-module1828 with originalA0/local16/A2=1. Minimuminput28natural4/state16natural2/actor16natural4/copied16natural4 views, no new nullguards/owner/capacity/type guarantee. No rootglobalwrites/data allocation, no localcallee1828/neighbor236/copy/tail/header/data credit. FIRSTordinaryprivate CDK/default-G0/noGP whole148 exact0.934974946s; unchangedpublic/no variants/newtypes/qualifiers/barriers/newflags/compilerforcing. General binder now explicitly validates same-module code identity/fileoffset/runtimeaddress/wholehash and true JAL separately from main-native callees; no profile/alignment change or held-installer retry."
+    },
+    {
+      "name": "SF3FOG_Jungle3ObjectEvent",
+      "module": "JUNGLE3.OVL",
+      "source_path": "src/recovered/fog_jungle3_object_event.c",
+      "source_project": "sf3_reconstruction_from_actual_retail_level_overlay",
+      "file_offset": 3248,
+      "size": 236,
+      "sector_sha256": "15cc64d9eaee507ce9d7baf00f900c1c72d985bd2934ce2fdc55c6e6164692d2",
+      "target_sha256": "1075a3970c703ecef5adf194320391b2fa0e63da5b62d0bc5af6d0fb58445e74",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "InitGlobal_80121BFC": "0x80121BFC",
+        "sf3_fog_jungle3_first_object": "0x80151740",
+        "sf3_fog_jungle3_second_object": "0x80151770",
+        "sf3_fog_jungle3_event_flag": "0x80151778",
+        "sf3_fog_jungle3_first_hook": "0x80150990",
+        "SF3FOG_Jungle3GatedVectorCall": "0x8015156C",
+        "npcSetupHooks": "0x80079AEC",
+        "npcCrouchRelease": "0x80089DE8"
+      },
+      "symbol_sites": {
+        "InitGlobal_80121BFC": [28, 32],
+        "sf3_fog_jungle3_first_object": [92, 96],
+        "sf3_fog_jungle3_second_object": [208, 212],
+        "sf3_fog_jungle3_event_flag": [120, 124],
+        "sf3_fog_jungle3_first_hook": [76, 80],
+        "SF3FOG_Jungle3GatedVectorCall": [84, 88],
+        "npcSetupHooks": [100],
+        "npcCrouchRelease": [128]
+      },
+      "minimum_read_bytes": {"InitGlobal_80121BFC": 4},
+      "minimum_write_bytes": {
+        "sf3_fog_jungle3_first_object": 4,
+        "sf3_fog_jungle3_second_object": 4,
+        "sf3_fog_jungle3_event_flag": 1
+      },
+      "function_references": {
+        "sf3_fog_jungle3_first_hook": {
+          "binding": "address",
+          "module": "JUNGLE3.OVL",
+          "file_offset": 64,
+          "address": "0x80150990",
+          "size": 888,
+          "sha256": "05fec8817a858b46d8558cec2c9e4a6fa98b55a81f19eb38c28f4ded16580d97"
+        },
+        "SF3FOG_Jungle3GatedVectorCall": {
+          "binding": "address",
+          "module": "JUNGLE3.OVL",
+          "file_offset": 3100,
+          "address": "0x8015156C",
+          "size": 148,
+          "sha256": "ec19a9fb55012805a35864d0f50860620fded6a8cd9c5d93c116bc598cf45333"
+        },
+        "npcSetupHooks": {
+          "address": "0x80079AEC",
+          "size": 72,
+          "sha256": "e53865226afbc8f7d1618e045b6e191708af648414c5d084ab36f603338635ea"
+        },
+        "npcCrouchRelease": {
+          "address": "0x80089DE8",
+          "size": 140,
+          "sha256": "66306d53235f6e93af17696204d45ccb40ee620a4fb2475515fc7b634117fbf2"
+        }
+      },
+      "unowned_alignment_pad": {"bytes": 4},
+      "source_provenance": "Authored from the pinned retail JUNGLE3 sector. Entry at +0xCB0 follows a complete return and is materialized by the separate installer at +0xDA0/+0xDA4. The callback ends at +0xD9C before that installer's prologue. Existing PSX compiler emits all 236 native bytes with a four-byte unowned zero pad. The neutral name, minimum field views and address-only hook references claim no original types, new data, referenced-hook or installer credit."
+    },
+    {
+      "name": "SF3FOG_Jungle3Install",
+      "module": "JUNGLE3.OVL",
+      "source_path": "src/recovered/fog_jungle3_install.c",
+      "source_project": "sf3_reconstruction_from_actual_retail_level_overlay",
+      "file_offset": 3484,
+      "size": 56,
+      "sector_sha256": "15cc64d9eaee507ce9d7baf00f900c1c72d985bd2934ce2fdc55c6e6164692d2",
+      "target_sha256": "5b32e856c0f293962abd48d8fb7c29a604ace2cd77c4df5f3c472edc2f109d76",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "init_entry_word_offset": 80,
+      "linker_symbols": {
+        "sf3_fog_object_event_hook": "0x801222A8",
+        "SF3FOG_Jungle3ObjectEvent": "0x80151600",
+        "SF3FOG_Jungle3Destroyed": "0x80151454",
+        "DamageSetDestroyedCallback": "0x8008B8E4"
+      },
+      "symbol_sites": {
+        "sf3_fog_object_event_hook": [24, 28],
+        "SF3FOG_Jungle3ObjectEvent": [4, 8],
+        "SF3FOG_Jungle3Destroyed": [12, 16],
+        "DamageSetDestroyedCallback": [32]
+      },
+      "minimum_write_bytes": {"sf3_fog_object_event_hook": 4},
+      "main_bss_writes": ["sf3_fog_object_event_hook"],
+      "function_references": {
+        "SF3FOG_Jungle3ObjectEvent": {
+          "binding": "address",
+          "module": "JUNGLE3.OVL",
+          "file_offset": 3248,
+          "address": "0x80151600",
+          "size": 236,
+          "sha256": "1075a3970c703ecef5adf194320391b2fa0e63da5b62d0bc5af6d0fb58445e74"
+        },
+        "SF3FOG_Jungle3Destroyed": {
+          "binding": "address",
+          "module": "JUNGLE3.OVL",
+          "file_offset": 2820,
+          "address": "0x80151454",
+          "size": 280,
+          "sha256": "5418eaa56d5d836f94c2b98cf47f496560ab676f920a8cab96d8c1ae3f1ac57a"
+        },
+        "DamageSetDestroyedCallback": {
+          "address": "0x8008B8E4",
+          "size": 16,
+          "sha256": "beffd4bad506695850cb0596695b25a3a20402d20277073791a51bd5d101931e"
+        }
+      },
+      "unowned_alignment_pad": {"bytes": 8},
+      "source_provenance": "Authored from the complete JUNGLE3 retail installer at +0xD9C..+0xDD4. INIT LevelSpecificInit dispatches it through slot 2 of the table at INIT +0x48 (entry word at +0x50); mode is unused and the caller ignores the result. The installer stores the earlier event entry in the existing MAIN BSS callback slot and passes a separate same-module address to the canonical DamageSetDestroyedCallback call. PSX emits the entire 56-byte body; eight zero pad bytes, the other callback body, and all data are excluded from new credit."
     },
     {
       "name": "SF3FOG_Arena1ResetState",
@@ -209,6 +422,68 @@
         }
       },
       "source_provenance": "Authored label (guess) for the first ARENA1.OVL routine (FOG2 multiplayer arena module, 20 identical placements). Clears two module words, sets a third to -1 and calls existing SysSoundSetExciteConstant(100). No original name/ABI claimed."
+    },
+    {
+      "name": "SF3FOG_Arena1Done",
+      "module": "ARENA1.OVL",
+      "source_path": "src/recovered/fog_arena1_done.c",
+      "source_project": "sf3_reconstruction_from_actual_retail_level_overlay",
+      "file_offset": 1076,
+      "size": 228,
+      "sector_sha256": "806beea75ab8515bc37b2e216cf98462ec490ae092c71cac29a807bbc08bc505",
+      "target_sha256": "d4b4c521fbbf90891cd09dbf675fcdeff988491a52957ed3e49587961ebad243",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "sf3_fog_arena1_interfaces": "0x8011746C",
+        "InterfaceSetMode": "0x80062D10",
+        "sf3_fog_arena1_done_entry": "0x80150D84",
+        "InterfaceSetDoneCallback": "0x800592A4",
+        "sf3_fog_arena1_actor_0": "0x8012D79C",
+        "sf3_fog_arena1_actor_1": "0x8012DD30",
+        "GameSysEOL": "0x8002D3F4"
+      },
+      "symbol_sites": {
+        "sf3_fog_arena1_interfaces": [32, 36],
+        "InterfaceSetMode": [80],
+        "sf3_fog_arena1_done_entry": [88, 92],
+        "InterfaceSetDoneCallback": [96],
+        "sf3_fog_arena1_actor_0": [128, 132],
+        "sf3_fog_arena1_actor_1": [160, 164],
+        "GameSysEOL": [184]
+      },
+      "minimum_read_bytes": {
+        "sf3_fog_arena1_actor_0": 4,
+        "sf3_fog_arena1_actor_1": 4
+      },
+      "data_address_views": {"sf3_fog_arena1_interfaces": 8},
+      "function_references": {
+        "sf3_fog_arena1_done_entry": {
+          "binding": "address",
+          "module": "ARENA1.OVL",
+          "file_offset": 1076,
+          "address": "0x80150D84",
+          "size": 228,
+          "sha256": "d4b4c521fbbf90891cd09dbf675fcdeff988491a52957ed3e49587961ebad243"
+        },
+        "InterfaceSetMode": {
+          "address": "0x80062D10",
+          "size": 260,
+          "sha256": "c6d1f2335b89be7302cb7dc22370d2deb2fd9b4645d404d13eaa97abc59778e5"
+        },
+        "InterfaceSetDoneCallback": {
+          "address": "0x800592A4",
+          "size": 168,
+          "sha256": "a6660013dd25cc9754d51454c4c9b89e4fbec3390ece85e65149740c227a37da"
+        },
+        "GameSysEOL": {
+          "address": "0x8002D3F4",
+          "size": 468,
+          "sha256": "bb82994bece574519d1514ebcdc65df6b8f09e88d4795adc1e0c84a73daed68c"
+        }
+      },
+      "unowned_alignment_pad": {"bytes": 12},
+      "source_provenance": "Authored from the whole ARENA1 callback at +0x434..+0x518. A preceding native return and the following claimed routine bound the interval; the distinct caller at +0xA5C/+0xA60 registers the exact entry using InterfaceSetDoneCallback. The callback loops over two words at the owned MAIN interface table, switching non-mode-12 entries and registering itself. When neither requires a change, it clears one byte in each player's pointed state and calls GameSysEOL. The observed zero in A0 is corroborated by the independent native call at MAIN 0x8002A368; the local declaration does not claim the callee uses the value or change the canonical recovered function. The existing PSX profile matches the whole callback. Twelve compiler pad bytes, existing MAIN data and all referenced functions receive no new credit."
     },
     {
       "module": "ARENA1.OVL",
@@ -282,6 +557,1244 @@
         }
       },
       "source_provenance": "Authored label (guess). For a non-null object, calls native 0x800920DC(object, 1) when its +12 view has a nonzero word at +0x160, and when the object is either canonical actor slot (0x8012D79C / 0x8012DD30) sets three words at +0x568..0x570 of its +0x20 record to -1. No original name or ABI claimed."
+    },
+    {
+      "name": "SF3FOG_Arena1ClaimResult",
+      "module": "ARENA1.OVL",
+      "source_path": "src/recovered/fog_arena1_claim_result.c",
+      "source_project": "sf3_reconstruction_from_actual_retail_level_overlay",
+      "file_offset": 3236,
+      "size": 140,
+      "sector_sha256": "806beea75ab8515bc37b2e216cf98462ec490ae092c71cac29a807bbc08bc505",
+      "target_sha256": "289e3bcf599f29147e04972c1f262b83cece54b4f4c44fefb106a9e299b8d64d",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "arena_result_owner": "0x80151ADC",
+        "InterfaceSetMode": "0x80062D10",
+        "arena_result_done": "0x80151128",
+        "InterfaceSetDoneCallback": "0x800592A4"
+      },
+      "symbol_sites": {
+        "arena_result_owner": [96, 100],
+        "InterfaceSetMode": [60],
+        "arena_result_done": [80, 84],
+        "InterfaceSetDoneCallback": [88]
+      },
+      "minimum_write_bytes": {"arena_result_owner": 4},
+      "function_references": {
+        "InterfaceSetMode": {
+          "address": "0x80062D10",
+          "size": 260,
+          "sha256": "c6d1f2335b89be7302cb7dc22370d2deb2fd9b4645d404d13eaa97abc59778e5"
+        },
+        "arena_result_done": {
+          "binding": "address",
+          "module": "ARENA1.OVL",
+          "file_offset": 2008,
+          "address": "0x80151128",
+          "size": 1228,
+          "sha256": "b906c10c9736bcaf016f42bc4c4993be7eee46aa238adf8d0bfecf59d3291e45"
+        },
+        "InterfaceSetDoneCallback": {
+          "address": "0x800592A4",
+          "size": 168,
+          "sha256": "a6660013dd25cc9754d51454c4c9b89e4fbec3390ece85e65149740c227a37da"
+        }
+      },
+      "unowned_alignment_pad": {"bytes": 4},
+      "source_provenance": "Authored label from ARENA1 +0xCA4..+0xD30. A direct native MAIN call at 0x8003BCB4 passes the object in A0 and consumes the low byte of the return. The first object sets the result-state byte, selects interface mode 12, registers the native +0x7D8 callback and records itself in the word cleared by SF3FOG_Arena1ResetState; later calls report whether the object is that owner. The entire routine matches under PSX. Fill, the MAIN caller and the registered callback receive no new credit."
+    },
+    {
+      "name": "SF3FOG_Arena1ClearInteraction",
+      "module": "ARENA1.OVL",
+      "source_path": "src/recovered/fog_arena1_clear_interaction.c",
+      "source_project": "sf3_reconstruction_from_actual_retail_level_overlay",
+      "file_offset": 1560,
+      "size": 448,
+      "sector_sha256": "806beea75ab8515bc37b2e216cf98462ec490ae092c71cac29a807bbc08bc505",
+      "target_sha256": "b1ac262d32c859c4d25c7b9d85d0c14347e7b8d8f5b092c7c75000138188c08e",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "arenaPlayer": "0x8012D79C",
+        "arenaPlayer2": "0x8012DD30",
+        "arenaMultiplayer": "0x80122374",
+        "arenaPlayerHotboxes": "0x8012DB74",
+        "arenaOtherHotboxes": "0x8012D5E0",
+        "arenaPlayerText": "0x8012DC24",
+        "arenaOtherText": "0x8012D690",
+        "HotboxIDMatchToObjectID": "0x800A7E68",
+        "SysPostMessage": "0x8002B608",
+        "TextIsStringShowing": "0x800A9E44",
+        "TextRemoveString": "0x800A9D58"
+      },
+      "symbol_sites": {
+        "arenaPlayer": [0, 4], "arenaPlayer2": [76, 80], "arenaMultiplayer": [56, 60],
+        "arenaPlayerHotboxes": [132, 136], "arenaOtherHotboxes": [92, 96],
+        "arenaPlayerText": [344, 348], "arenaOtherText": [304, 308],
+        "HotboxIDMatchToObjectID": [176], "SysPostMessage": [216],
+        "TextIsStringShowing": [364], "TextRemoveString": [384]
+      },
+      "minimum_read_bytes": {"arenaPlayer": 4, "arenaPlayer2": 4, "arenaMultiplayer": 1},
+      "data_address_views": {
+        "arenaPlayerHotboxes": 4, "arenaOtherHotboxes": 4, "arenaPlayerText": 4, "arenaOtherText": 4
+      },
+      "main_bss_address_views": ["arenaPlayerHotboxes", "arenaOtherHotboxes", "arenaPlayerText", "arenaOtherText"],
+      "function_references": {
+        "HotboxIDMatchToObjectID": {
+          "address": "0x800A7E68", "size": 592,
+          "sha256": "0239c2958c8ef76dddcf6d850a4efb25f090818982ee107a6d4bc1e7dab4e7f3"
+        },
+        "SysPostMessage": {
+          "address": "0x8002B608", "size": 796,
+          "sha256": "bdb0e9daca60041398fa33fdc761f4c2fe4c2e21c520205e120c82a499ca356e"
+        },
+        "TextIsStringShowing": {
+          "address": "0x800A9E44", "size": 120,
+          "sha256": "8fee360ff8db4f08100ffd742d0301f02c9f95b5353c9857afbd64a4f06e5b76"
+        },
+        "TextRemoveString": {
+          "address": "0x800A9D58", "size": 56,
+          "sha256": "c99940da9e6fefc0d54910f435afcd54ed5e59384ae27f59ef25ec59d534fa47"
+        }
+      },
+      "source_provenance": "Independently authored from packed ARENA1 +0x618..+0x7D8. Native JAL at +0xA94 selects the entry after the preceding return/delay at +0x610/+0x614. The entire routine matches under PSX. The four MAIN providers are independently owned, and the MAIN BSS address views carry no byte credit."
+    },
+    {
+      "name": "SF3FOG_Jungle3FirstHook",
+      "module": "JUNGLE3.OVL",
+      "source_path": "src/recovered/fog_jungle3_first_hook.c",
+      "source_project": "sf3_reconstruction_from_actual_retail_level_overlay",
+      "file_offset": 64,
+      "size": 888,
+      "sector_sha256": "15cc64d9eaee507ce9d7baf00f900c1c72d985bd2934ce2fdc55c6e6164692d2",
+      "target_sha256": "05fec8817a858b46d8558cec2c9e4a6fa98b55a81f19eb38c28f4ded16580d97",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "jungleInitialRecord": "0x80150978", "jungleInitialBytes": "0x80150988",
+        "jungleSavedMovement": "0x80151780", "jungleObjectInfo": "0x80121BFC",
+        "junglePhaseTimer": "0x80151778", "jungleRestorePath": "0x80151768",
+        "jungleSavedPoint": "0x80151750", "jungleSavedMode": "0x80151748",
+        "jungleSavedFlag": "0x80151760", "jungleSavedPath": "0x80151758",
+        "jungleTemporaryPath": "0x80151728", "SysPostMessage": "0x8002B608",
+        "ResetProbTimers": "0x8004CEEC", "LevelGetPathInfo": "0x8002DF1C",
+        "npcChangePathData": "0x8007C638", "npcMovementGobjSetPathEndPoints": "0x80079B34"
+      },
+      "symbol_sites": {
+        "jungleInitialRecord": [16, 20], "jungleInitialBytes": [60, 64],
+        "jungleSavedMovement": [712, 716], "jungleObjectInfo": [284, 288],
+        "junglePhaseTimer": [112, 116], "jungleRestorePath": [596, 600],
+        "jungleSavedPoint": [620, 624], "jungleSavedMode": [648, 652],
+        "jungleSavedFlag": [664, 668], "jungleSavedPath": [760, 764],
+        "jungleTemporaryPath": [580, 584], "SysPostMessage": [416],
+        "ResetProbTimers": [528], "LevelGetPathInfo": [568],
+        "npcChangePathData": [768], "npcMovementGobjSetPathEndPoints": [796]
+      },
+      "data_address_views": {
+        "jungleInitialRecord": 16, "jungleInitialBytes": 4,
+        "jungleSavedMovement": 16, "jungleTemporaryPath": 4
+      },
+      "minimum_read_bytes": {
+        "jungleObjectInfo": 4, "junglePhaseTimer": 1, "jungleRestorePath": 1,
+        "jungleSavedPoint": 1, "jungleSavedMode": 1, "jungleSavedFlag": 1, "jungleSavedPath": 4
+      },
+      "function_references": {
+        "SysPostMessage": {
+          "address": "0x8002B608", "size": 796,
+          "sha256": "bdb0e9daca60041398fa33fdc761f4c2fe4c2e21c520205e120c82a499ca356e"
+        },
+        "ResetProbTimers": {
+          "address": "0x8004CEEC", "size": 32,
+          "sha256": "0440b0ec6c2bd856a36f94ff865695d897617d6966d8e433e6eeee60fa59cc5b"
+        },
+        "LevelGetPathInfo": {
+          "address": "0x8002DF1C", "size": 104,
+          "sha256": "53a498292624210e534e6edf040061d2e11928f761a03e991ca4c6980b31d5a7"
+        },
+        "npcChangePathData": {
+          "address": "0x8007C638", "size": 44,
+          "sha256": "321a8ce2f09f6d6e341386016264878fce30dde70faeb320348def057a12aa36"
+        },
+        "npcMovementGobjSetPathEndPoints": {
+          "address": "0x80079B34", "size": 348,
+          "sha256": "dccb23300d6062024e46b9662dd5bd857b101e608581fead953446a51d1e336e"
+        }
+      },
+      "source_provenance": "Independently authored from packed JUNGLE3 +0x40..+0x3B8. The owned SF3FOG_Jungle3ObjectEvent registers this entry through npcSetupHooks. The entire routine matches under PSX, including the original prefix-record copies. Neither those data bindings nor the five already-owned MAIN callees receive new byte credit."
+    },
+    {
+      "name": "SF3FOG_Africa2TriggerChain",
+      "module": "AFRICA2.OVL",
+      "source_path": "src/recovered/fog_africa2_trigger_chain.c",
+      "source_project": "sf3_reconstruction_from_actual_retail_level_overlay",
+      "file_offset": 1540,
+      "size": 368,
+      "sector_sha256": "d472e1166102bcb5db9e58b8ed9b6281970aa3671de68f0c52dda04c729ffb63",
+      "target_sha256": "2167533fb17b512e8b716a0ec8cd8668ce3da90ec1f08c8091e49956cb767ee3",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "africaTriggerCount": "0x801511AC",
+        "africaSmokeActive": "0x801511B0",
+        "gExeTick": "0x80122354",
+        "africaObjectInfo": "0x80121BFC",
+        "africaObjects": "0x80121C00",
+        "PathGetVelocity": "0x8003AAB8",
+        "SysPostMessage": "0x8002B608"
+      },
+      "symbol_sites": {
+        "africaTriggerCount": [100, 104],
+        "africaSmokeActive": [0, 4],
+        "gExeTick": [56, 60],
+        "africaObjectInfo": [124, 128],
+        "africaObjects": [156, 160],
+        "PathGetVelocity": [200],
+        "SysPostMessage": [84]
+      },
+      "minimum_write_bytes": {"africaTriggerCount": 4},
+      "minimum_read_bytes": {
+        "africaSmokeActive": 4, "gExeTick": 4, "africaObjectInfo": 4, "africaObjects": 4
+      },
+      "function_references": {
+        "PathGetVelocity": {
+          "address": "0x8003AAB8", "size": 48,
+          "sha256": "1ac2a255d6e80ee4376c8f78596081c853f161061dbaef574e30f03414603bf9"
+        },
+        "SysPostMessage": {
+          "address": "0x8002B608", "size": 796,
+          "sha256": "bdb0e9daca60041398fa33fdc761f4c2fe4c2e21c520205e120c82a499ca356e"
+        }
+      },
+      "source_provenance": "Independently authored from packed AFRICA2 +0x604..+0x774. The native LUI/ADDIU at +0x454/+0x458 passes this entry to the MAIN scheduler called at +0x460. Both complete C builds match under the pinned CDK and PSX profiles. Only this routine is credited: the registering caller, data views and already-owned MAIN callees are unchanged."
+    },
+    {
+      "name": "SF3FOG_Jungle3ReactToThreat",
+      "module": "JUNGLE3.OVL",
+      "source_path": "src/recovered/fog_jungle3_react_to_threat.c",
+      "source_project": "sf3_reconstruction_from_actual_retail_level_overlay",
+      "file_offset": 992,
+      "size": 1828,
+      "sector_sha256": "15cc64d9eaee507ce9d7baf00f900c1c72d985bd2934ce2fdc55c6e6164692d2",
+      "target_sha256": "13003a62c9588b776437e8fa05ace1678549a299acdb19c8f6e69e51abe61384",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "junglePhaseTimer": "0x80151778", "jungleSavedPoint": "0x80151750",
+        "jungleSavedMode": "0x80151748", "jungleSavedFlag": "0x80151760",
+        "jungleRestorePath": "0x80151768", "jungleThreat": "0x80151770",
+        "jungleFirstObject": "0x80151740", "jungleSavedMovement": "0x80151780",
+        "jungleTemporaryPath": "0x80151728", "jungleSavedPath": "0x80151758",
+        "junglePlayer": "0x8012D79C", "junglePlayer2": "0x8012DD30",
+        "junglePlayerMode": "0x8012D880", "jungleObjects": "0x80121C00",
+        "jungleObjectInfo": "0x80121BFC", "jungleHookOne": "0x80150990",
+        "jungleHookTwo": "0x80150D08", "jungleHookThree": "0x8015156C",
+        "LevelGetPathInfo": "0x8002DF1C", "npcChangePathData": "0x8007C638",
+        "npcSetupHooks": "0x80079AEC", "GTEMath_VectorNormal": "0x80010B14",
+        "_LOSPointAlongDirection": "0x800589E8", "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027D88",
+        "npcMovementGobjSetPathEndPoints": "0x80079B34", "EGSMathFIXMul": "0x80010654",
+        "NPCShortScream": "0x80079DDC", "CASRequestAction": "0x80043DC4", "npcFindGrenade": "0x8007EB8C"
+      },
+      "symbol_sites": {
+        "junglePhaseTimer": [88, 92], "jungleSavedPoint": [264, 268],
+        "jungleSavedMode": [308, 312], "jungleSavedFlag": [300, 304],
+        "jungleRestorePath": [408, 412], "jungleThreat": [596, 600],
+        "jungleFirstObject": [1456, 1460], "jungleSavedMovement": [316, 320],
+        "jungleTemporaryPath": [156, 160], "jungleSavedPath": [224, 228],
+        "junglePlayer": [804, 808], "junglePlayer2": [1628, 1632],
+        "junglePlayerMode": [1284, 1288], "jungleObjects": [604, 608],
+        "jungleObjectInfo": [1692, 1696], "jungleHookOne": [372, 376],
+        "jungleHookTwo": [380, 384], "jungleHookThree": [392, 396],
+        "LevelGetPathInfo": [132], "npcChangePathData": [364],
+        "npcSetupHooks": [400], "GTEMath_VectorNormal": [460],
+        "_LOSPointAlongDirection": [588], "EGSGeometry_GetFuzzyDistancePoint2Point": [692],
+        "npcMovementGobjSetPathEndPoints": [1168], "EGSMathFIXMul": [1216],
+        "NPCShortScream": [1516], "CASRequestAction": [1600], "npcFindGrenade": [1732]
+      },
+      "minimum_write_bytes": {
+        "junglePhaseTimer": 1, "jungleSavedPoint": 1, "jungleSavedMode": 1,
+        "jungleSavedFlag": 1, "jungleRestorePath": 1, "jungleSavedPath": 4
+      },
+      "minimum_read_bytes": {
+        "jungleThreat": 4, "jungleFirstObject": 4, "junglePlayer": 4, "junglePlayer2": 4,
+        "junglePlayerMode": 4, "jungleObjects": 4, "jungleObjectInfo": 4
+      },
+      "data_address_views": {"jungleSavedMovement": 16, "jungleTemporaryPath": 4},
+      "function_references": {
+        "jungleHookOne": {
+          "binding": "address", "module": "JUNGLE3.OVL", "file_offset": 64,
+          "address": "0x80150990", "size": 888,
+          "sha256": "05fec8817a858b46d8558cec2c9e4a6fa98b55a81f19eb38c28f4ded16580d97"
+        },
+        "jungleHookTwo": {
+          "binding": "address", "module": "JUNGLE3.OVL", "file_offset": 952,
+          "address": "0x80150D08", "size": 40,
+          "sha256": "f48c1d92a9ffd8c2ccf0ffe6c9d75cd256139db643f55199bd85f79b86589378"
+        },
+        "jungleHookThree": {
+          "binding": "address", "module": "JUNGLE3.OVL", "file_offset": 3100,
+          "address": "0x8015156C", "size": 148,
+          "sha256": "ec19a9fb55012805a35864d0f50860620fded6a8cd9c5d93c116bc598cf45333"
+        },
+        "LevelGetPathInfo": {
+          "address": "0x8002DF1C", "size": 104,
+          "sha256": "53a498292624210e534e6edf040061d2e11928f761a03e991ca4c6980b31d5a7"
+        },
+        "npcChangePathData": {
+          "address": "0x8007C638", "size": 44,
+          "sha256": "321a8ce2f09f6d6e341386016264878fce30dde70faeb320348def057a12aa36"
+        },
+        "npcSetupHooks": {
+          "address": "0x80079AEC", "size": 72,
+          "sha256": "e53865226afbc8f7d1618e045b6e191708af648414c5d084ab36f603338635ea"
+        },
+        "GTEMath_VectorNormal": {
+          "address": "0x80010B14", "size": 304,
+          "sha256": "c711daf293c555a219bdd9fc194a602c1436f7d0de6db7dbb2518c4d72ed6ff3"
+        },
+        "_LOSPointAlongDirection": {
+          "address": "0x800589E8", "size": 192,
+          "sha256": "1f56e3ab795aff28f19bd79b940bb4ac0ec0a77e4ba454da8a2c645dac5c4a07"
+        },
+        "EGSGeometry_GetFuzzyDistancePoint2Point": {
+          "address": "0x80027D88", "size": 148,
+          "sha256": "19d2325db192c73a62a944ca19b5a2c4d077c48f4f808e3599fe0f69255596b2"
+        },
+        "npcMovementGobjSetPathEndPoints": {
+          "address": "0x80079B34", "size": 348,
+          "sha256": "dccb23300d6062024e46b9662dd5bd857b101e608581fead953446a51d1e336e"
+        },
+        "EGSMathFIXMul": {
+          "address": "0x80010654", "size": 68,
+          "sha256": "e3e08755e0d607774e70f3b91d05fb5970999f033185da0a62ccce722239d5ca"
+        },
+        "NPCShortScream": {
+          "address": "0x80079DDC", "size": 272,
+          "sha256": "b775863ce279642862fed0709370ad6b2599b7ffca6112c68a5d8955ded27330"
+        },
+        "CASRequestAction": {
+          "address": "0x80043DC4", "size": 212,
+          "sha256": "9284fc5057a6bc2924e9c335fd2f8018aeeb512b3f0fe17b6edafb57ca6af636"
+        },
+        "npcFindGrenade": {
+          "address": "0x8007EB8C", "size": 96,
+          "sha256": "e547ba9071ceeb08738e7cd0e356ee52a4216882d02dac11f1f48a80f8aea748"
+        }
+      },
+      "source_provenance": "Independently authored from the complete JUNGLE3 +0x3E0..+0xB04 routine. Both already-owned native callers fingerprint this entry and whole extent. The pinned PSX build matches all 1828 bytes without assembly; volatile access is limited to the four observed reads of the existing NPC state link. All eleven MAIN callees and three registered JUNGLE3 callbacks are independently owned; address bindings add no data credit."
+    },
+    {
+      "name": "SF3FOG_Arena1PlayPlayerCue",
+      "module": "ARENA1.OVL",
+      "source_path": "src/recovered/fog_arena1_play_cue.c",
+      "source_project": "sf3_reconstruction_from_actual_retail_level_overlay",
+      "file_offset": 108,
+      "size": 528,
+      "sector_sha256": "806beea75ab8515bc37b2e216cf98462ec490ae092c71cac29a807bbc08bc505",
+      "target_sha256": "e19e0022c7b05ef2a2b2ea9e049c1e6a5ea5432bb7ab60bf5442a458fa62ce1b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "expanded_div_offset": 228,
+      "linker_symbols": {
+        "arenaPlayer": "0x8012D79C",
+        "arenaPlayer2": "0x8012DD30",
+        "arenaSelection": "0x8012D6B4",
+        "arenaCueGroups": "0x80151A00",
+        "arenaCuesPlayed": "0x80151AD8",
+        "rand": "0x800F6F60",
+        "SysPlayXA": "0x80090408"
+      },
+      "symbol_sites": {
+        "arenaPlayer": [
+          0,
+          4
+        ],
+        "arenaPlayer2": [
+          36,
+          40
+        ],
+        "arenaSelection": [
+          80,
+          84,
+          88
+        ],
+        "arenaCueGroups": [
+          112,
+          116,
+          120
+        ],
+        "arenaCuesPlayed": [
+          480,
+          484
+        ],
+        "rand": [
+          148
+        ],
+        "SysPlayXA": [
+          488
+        ]
+      },
+      "minimum_read_bytes": {
+        "arenaPlayer": 4,
+        "arenaPlayer2": 4,
+        "arenaSelection": 1,
+        "arenaCueGroups": 4
+      },
+      "minimum_write_bytes": {
+        "arenaCuesPlayed": 4
+      },
+      "function_references": {
+        "rand": {
+          "address": "0x800F6F60",
+          "size": 16,
+          "sha256": "018c824df1097cceaaa4001d02b61faaafe1e13c197a60f3e5428fe7befa50de"
+        },
+        "SysPlayXA": {
+          "address": "0x80090408",
+          "size": 924,
+          "sha256": "ec71d49b25fc65f6bfff0eef05faab269f85d0141d657bdc34b0610801cf9a37"
+        }
+      },
+      "source_provenance": "The retail ARENA1 JAL at +0xC30 selects +0x6C immediately after the matched reset routine. The return at +0x274 and delay slot at +0x278 precede the separate +0x27C stack frame. The two rand calls and SysPlayXA select established MAIN/SDK entries. The signed remainder at +0x150 carries the divide-by-zero and signed-overflow traps. The player selection byte uses a 68-byte stride and the cue group an 8-byte stride. Based on the local Copilot cue reconstruction and confirmed against the complete native function; the name describes the observed behavior."
+    },
+    {
+      "name": "SF3FOG_Africa2BoulderDispatch",
+      "source_path": "src/recovered/fog_africa2_boulder_dispatch.c",
+      "size": 1468,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "gExeTick": "0x80122354",
+        "PathGetPoint": "0x8003AB20",
+        "MovementAddGobj": "0x80068FA8",
+        "movementGobjIsStopMoving": "0x800686C4",
+        "MovementRemoveGobj": "0x80069034",
+        "PathSetPositionToPoint": "0x8003ABB4",
+        "africaSmokeActive": "0x801511B0",
+        "SysPlaySong": "0x8008FA58",
+        "sf3_fog_africa2_smoke_direction": "0x80116D40",
+        "ParticleSmoke": "0x80072BA8",
+        "africaTriggerCount": "0x801511AC",
+        "SF3FOG_Africa2Smoke": "0x801510C4",
+        "SysPostMessage": "0x8002B608",
+        "CobjAddBulletCollisionBoxGobj": "0x80099D14",
+        "CobjAddCollisionBoxGobj": "0x80099DC4",
+        "CobjRemoveBulletCollisionBoxGobj": "0x80099E34",
+        "CobjRemoveCollisionBoxGobj": "0x80099E14",
+        "DamageGOBJDestroy": "0x8008E258",
+        "primaryPlayer": "0x8012D79C",
+        "fixedShakeOrigin": "0x801511B4",
+        "shakeOrigin": "0x80151158",
+        "sf3_fog_africa2_shake": "0x80151168",
+        "shakeParameters": "0x80151148",
+        "firstCamera": "0x8012D894",
+        "GameCameraShakeStart": "0x800374F8",
+        "isMultiplayer": "0x80122374",
+        "secondCamera": "0x8012DE28",
+        "PathGetVelocity": "0x8003AAB8",
+        "SF3FOG_Africa2TriggerChain": "0x80150F54",
+        "SysExeTickQueueTimer": "0x8002D0A8",
+        "PathGetNumPoints": "0x8003AAE8",
+        "EGSFrameSetPosition": "0x800258D4",
+        "LevelCreateGOBJ": "0x80161B70",
+        "PathSetupEX": "0x80169448",
+        "MovementGobjInit": "0x80068D78",
+        "PhysicsGobjBasicInit": "0x8003A5F4",
+        "CollisionGobjBasicInit": "0x800923E8"
+      },
+      "target_sha256": "62fca3a61f22107cfd5b823f11e20c0a2dd27cf63e110864dd0560d3999acfcb",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "module": "AFRICA2.OVL",
+      "file_offset": 72,
+      "sector_sha256": "d472e1166102bcb5db9e58b8ed9b6281970aa3671de68f0c52dda04c729ffb63",
+      "main_dispatch_class": 112,
+      "symbol_sites": {
+        "gGobjArray": [
+          32,
+          36
+        ],
+        "gExeTick": [
+          80,
+          84
+        ],
+        "PathGetPoint": [
+          144
+        ],
+        "MovementAddGobj": [
+          152
+        ],
+        "movementGobjIsStopMoving": [
+          188
+        ],
+        "MovementRemoveGobj": [
+          224
+        ],
+        "PathSetPositionToPoint": [
+          236
+        ],
+        "africaSmokeActive": [
+          492,
+          496
+        ],
+        "SysPlaySong": [
+          292
+        ],
+        "sf3_fog_africa2_smoke_direction": [
+          348,
+          352
+        ],
+        "ParticleSmoke": [
+          388
+        ],
+        "africaTriggerCount": [
+          500,
+          504
+        ],
+        "SF3FOG_Africa2Smoke": [
+          424
+        ],
+        "SysPostMessage": [
+          468
+        ],
+        "CobjAddBulletCollisionBoxGobj": [
+          544
+        ],
+        "CobjAddCollisionBoxGobj": [
+          572
+        ],
+        "CobjRemoveBulletCollisionBoxGobj": [
+          596
+        ],
+        "CobjRemoveCollisionBoxGobj": [
+          604
+        ],
+        "DamageGOBJDestroy": [
+          700
+        ],
+        "primaryPlayer": [
+          708,
+          712
+        ],
+        "fixedShakeOrigin": [
+          816,
+          820
+        ],
+        "shakeOrigin": [
+          852,
+          856
+        ],
+        "sf3_fog_africa2_shake": [
+          896,
+          900
+        ],
+        "shakeParameters": [
+          916,
+          920
+        ],
+        "firstCamera": [
+          924,
+          928
+        ],
+        "GameCameraShakeStart": [
+          948
+        ],
+        "isMultiplayer": [
+          956,
+          960
+        ],
+        "secondCamera": [
+          980,
+          984
+        ],
+        "PathGetVelocity": [
+          1028
+        ],
+        "SF3FOG_Africa2TriggerChain": [
+          1036,
+          1040
+        ],
+        "SysExeTickQueueTimer": [
+          1048
+        ],
+        "PathGetNumPoints": [
+          1140
+        ],
+        "EGSFrameSetPosition": [
+          1176
+        ],
+        "LevelCreateGOBJ": [
+          1224
+        ],
+        "PathSetupEX": [
+          1236
+        ],
+        "MovementGobjInit": [
+          1368
+        ],
+        "PhysicsGobjBasicInit": [
+          1388
+        ],
+        "CollisionGobjBasicInit": [
+          1428
+        ]
+      },
+      "function_references": {
+        "PathGetPoint": {
+          "address": "0x8003AB20",
+          "size": 148,
+          "sha256": "f1e0789175c95f8da8bcc23a334c563ff1ad13273b615d5878797ad05d585dd9"
+        },
+        "MovementAddGobj": {
+          "address": "0x80068FA8",
+          "size": 140,
+          "sha256": "ce6ed5fd96bc88f8113a0b751cb9f4b47de92ca9875c07712e64aa419be18feb"
+        },
+        "movementGobjIsStopMoving": {
+          "address": "0x800686C4",
+          "size": 144,
+          "sha256": "4a82e0cf80c05c4f5da8acfcd8fe502801ba152e60853dd98454ad7e8258f520"
+        },
+        "MovementRemoveGobj": {
+          "address": "0x80069034",
+          "size": 176,
+          "sha256": "f28ed16f5bfe93425c49d60dea0a7758731392dc697328446cae9080d9cadded"
+        },
+        "PathSetPositionToPoint": {
+          "address": "0x8003ABB4",
+          "size": 76,
+          "sha256": "9956bc290e9bb3ca7b29b2b9c2745d0e1ea189320224d501507d6e77c170fd8e"
+        },
+        "SysPlaySong": {
+          "address": "0x8008FA58",
+          "size": 640,
+          "sha256": "c7f1b1548819bb203eafe5420e21c56d725a8a01b0ccce86dd7d27088a23e68a"
+        },
+        "ParticleSmoke": {
+          "address": "0x80072BA8",
+          "size": 52,
+          "sha256": "4f320c2fb6efee5f5f82b6ffdcafce6fdc69d0d224d9ea0382b8d8524846fc9c"
+        },
+        "SF3FOG_Africa2Smoke": {
+          "address": "0x801510C4",
+          "module": "AFRICA2.OVL",
+          "file_offset": 1908,
+          "size": 116,
+          "sha256": "f794ddc654f74ddccad3ee0613269e9872ad16bdc07271961962af70f9864d2d"
+        },
+        "SysPostMessage": {
+          "address": "0x8002B608",
+          "size": 796,
+          "sha256": "bdb0e9daca60041398fa33fdc761f4c2fe4c2e21c520205e120c82a499ca356e"
+        },
+        "CobjAddBulletCollisionBoxGobj": {
+          "address": "0x80099D14",
+          "size": 88,
+          "sha256": "85593cbf1f475a59701c8c22519382bd3186a79604c6a67db30712067c52081e"
+        },
+        "CobjAddCollisionBoxGobj": {
+          "address": "0x80099DC4",
+          "size": 80,
+          "sha256": "38bca0f4721cadf780c6f4d179f4bcb5422fd5b83076528240e8eeeb0e9251ce"
+        },
+        "CobjRemoveBulletCollisionBoxGobj": {
+          "address": "0x80099E34",
+          "size": 40,
+          "sha256": "d85c9972e4d8d8b8ddadb9b52d2cb653897c58a59e7adf6ed0b8b3076212e3cc"
+        },
+        "CobjRemoveCollisionBoxGobj": {
+          "address": "0x80099E14",
+          "size": 32,
+          "sha256": "949c4943a7b5b3ca885e7544aee65a5c7dbf763e33d47bd2b1ff94a993f1f3b7"
+        },
+        "DamageGOBJDestroy": {
+          "address": "0x8008E258",
+          "size": 120,
+          "sha256": "d5bacb5b7ecbf4faa85aaf96ad818fc6427a158aeba4a26737a0c868a5530669"
+        },
+        "GameCameraShakeStart": {
+          "address": "0x800374F8",
+          "size": 396,
+          "sha256": "8d1495587772f8f0ae9991217bcddc54fb0a390dcb6a6d8e27063191198f6171"
+        },
+        "PathGetVelocity": {
+          "address": "0x8003AAB8",
+          "size": 48,
+          "sha256": "1ac2a255d6e80ee4376c8f78596081c853f161061dbaef574e30f03414603bf9"
+        },
+        "SF3FOG_Africa2TriggerChain": {
+          "address": "0x80150F54",
+          "module": "AFRICA2.OVL",
+          "file_offset": 1540,
+          "size": 368,
+          "sha256": "2167533fb17b512e8b716a0ec8cd8668ce3da90ec1f08c8091e49956cb767ee3",
+          "binding": "address"
+        },
+        "SysExeTickQueueTimer": {
+          "address": "0x8002D0A8",
+          "size": 212,
+          "sha256": "42e9a147e59b5f31c9a65beb35d1999705a4b18992a8fa073a75d869f900e36b"
+        },
+        "PathGetNumPoints": {
+          "address": "0x8003AAE8",
+          "size": 56,
+          "sha256": "66669ae44e09b2ac4a06a5714d88c2d9819b84a540eda939a437ea58d98aaf87"
+        },
+        "EGSFrameSetPosition": {
+          "address": "0x800258D4",
+          "size": 204,
+          "sha256": "d13e7b39b9a513dcd446f8a75f5d52a730523eeea6772ba3370be34359575e2c"
+        },
+        "LevelCreateGOBJ": {
+          "address": "0x80161B70",
+          "module": "INIT.OVL",
+          "file_offset": 12792,
+          "size": 1280,
+          "sha256": "9d78aa29715dd35af1010708ffd224f22321e51645365b425152ca728f8bb610"
+        },
+        "PathSetupEX": {
+          "address": "0x80169448",
+          "module": "INIT.OVL",
+          "file_offset": 43728,
+          "size": 36,
+          "sha256": "927d443e66fae682991c513065366743905af5fd3e59f053733e54c31ca9d014"
+        },
+        "MovementGobjInit": {
+          "address": "0x80068D78",
+          "size": 456,
+          "sha256": "64f666ec99230fa9ba34a1c131e1b2b0d328d0f1e232ef4eeef66d26869af433"
+        },
+        "PhysicsGobjBasicInit": {
+          "address": "0x8003A5F4",
+          "size": 80,
+          "sha256": "4ac786a00d619fb3a87c6cbe92047bff4d23545ad0bd4e5eacf0f66eeee31e72"
+        },
+        "CollisionGobjBasicInit": {
+          "address": "0x800923E8",
+          "size": 120,
+          "sha256": "5ba35d499c5a4a53852344092d1a8da7fff21276fd27d63a67db20bd21f93251"
+        }
+      },
+      "minimum_write_bytes": {
+        "africaSmokeActive": 4,
+        "africaTriggerCount": 4
+      },
+      "minimum_read_bytes": {
+        "gGobjArray": 4,
+        "gExeTick": 4,
+        "primaryPlayer": 4,
+        "fixedShakeOrigin": 1,
+        "firstCamera": 4,
+        "isMultiplayer": 1,
+        "secondCamera": 4
+      },
+      "data_address_views": {
+        "sf3_fog_africa2_smoke_direction": 4,
+        "shakeOrigin": 16,
+        "sf3_fog_africa2_shake": 4,
+        "shakeParameters": 4
+      },
+      "source_provenance": "MIT SF2 COLO dispatcher at 1361f005 (blob b043933f2a5bbbfa51e39d74cd150fcc3377561b). Packed AFRICA2.BIN assigns BOULD.TMD, BOULDB.TMD and BOULDC.TMD to class 112; MAIN gDispatchFunctions[112] points to +0x48. SF3 drops the pending-movement volume update, uses sound cues 19/20, and resets two counters and calls the smoke helper for message 17. Its callback address selects the owned AFRICA2 trigger at +0x604. INIT LevelCreateGOBJ (+0x31F8, 1280 bytes) is a native reference only. No data credit."
+    },
+    {
+      "name": "SF3FOG_Arena1ChooseSpawn",
+      "module": "ARENA1.OVL",
+      "source_path": "src/recovered/fog_arena1_choose_spawn.c",
+      "source_project": "sf3_reconstruction_from_actual_retail_level_overlay",
+      "file_offset": 636,
+      "size": 440,
+      "sector_sha256": "806beea75ab8515bc37b2e216cf98462ec490ae092c71cac29a807bbc08bc505",
+      "target_sha256": "c8982205c0cfd325b9f6251ddde7d81cc07b1bb29c52278f6f3dfcd89ddd1a4a",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gLevelGameObjCount": "0x801222B4",
+        "gameObjectsInfo": "0x80121BFC",
+        "sf3_fog_arena1_word_1190": "0x80151AE0",
+        "ObjectIDGetPosition": "0x80044FA4",
+        "EGSGeometry_GetFuzzyXZDistancePoint2Point": "0x80027D00",
+        "ObjectTeleportPlayer": "0x80048E70"
+      },
+      "symbol_sites": {
+        "gLevelGameObjCount": [
+          48,
+          52
+        ],
+        "gameObjectsInfo": [
+          108,
+          112
+        ],
+        "sf3_fog_arena1_word_1190": [
+          388,
+          392
+        ],
+        "ObjectIDGetPosition": [
+          216
+        ],
+        "EGSGeometry_GetFuzzyXZDistancePoint2Point": [
+          232
+        ],
+        "ObjectTeleportPlayer": [
+          380
+        ]
+      },
+      "minimum_read_bytes": {
+        "gLevelGameObjCount": 4,
+        "gameObjectsInfo": 4
+      },
+      "minimum_write_bytes": {
+        "sf3_fog_arena1_word_1190": 4
+      },
+      "function_references": {
+        "ObjectIDGetPosition": {
+          "address": "0x80044FA4",
+          "size": 288,
+          "sha256": "cf8c406b9f86de71995dad2147a484ada9ffe529018277ae9a57f11b413bee8c"
+        },
+        "EGSGeometry_GetFuzzyXZDistancePoint2Point": {
+          "address": "0x80027D00",
+          "size": 136,
+          "sha256": "b04cd87496053cfc88d3c48122a7f52f1703c5ae93ce0b71ba63095eada1592e"
+        },
+        "ObjectTeleportPlayer": {
+          "address": "0x80048E70",
+          "size": 908,
+          "sha256": "8c461e37d401c2e36cad88fa92a9dc60867b4c969b7259152e2381c0b1052006"
+        }
+      },
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "source_provenance": "The packed ARENA1 call at +0xC24 selects +0x27C. The preceding cue selector returns at +0x274, and this routine returns at +0x42C with its delay slot at +0x430 before the owned +0x434 routine. It ranks eligible 76-byte object records by fuzzy XZ distance. The observed threshold computation is discarded; the prior spawn loses its 100-times distance bonus. Complete native callees have independent MAIN ownership. Based on the local SF3 Copilot spawn draft and the verified SF3 instruction flow. Matching-only register constraints emit no instructions; eight trailing zero alignment bytes remain unowned."
+    },
+    {
+      "name": "MultiPlayerDamageRadius",
+      "module": "ARENA1.OVL",
+      "source_path": "src/recovered/fog_arena1_damage_radius.c",
+      "source_project": "sf3_reconstruction_from_actual_retail_level_overlay",
+      "file_offset": 3376,
+      "size": 892,
+      "sector_sha256": "806beea75ab8515bc37b2e216cf98462ec490ae092c71cac29a807bbc08bc505",
+      "target_sha256": "7e3926e42a8be8673f889910630edabe1dd390aac6879523d5d6032bbc4bfd5b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "expanded_div_offset": 720,
+      "expanded_div_result": "quotient",
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "arenaDamageOrigin": "0x801227AC",
+        "gPlayerInfo": "0x8012D79C",
+        "losHitsSorted": "0x80139380",
+        "losSortedCount": "0x80122698",
+        "losMaxDistance": "0x801226BC",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027D88",
+        "_LOSPoint2Point": "0x80058608",
+        "DamageGOBJ": "0x8008DC04"
+      },
+      "symbol_sites": {
+        "gGobjArray": [
+          28,
+          32
+        ],
+        "arenaDamageOrigin": [
+          208,
+          212
+        ],
+        "gPlayerInfo": [
+          232,
+          236,
+          240
+        ],
+        "losHitsSorted": [
+          464,
+          468
+        ],
+        "losSortedCount": [
+          436,
+          440
+        ],
+        "losMaxDistance": [
+          472,
+          476
+        ],
+        "EGSGeometry_GetFuzzyDistancePoint2Point": [
+          324
+        ],
+        "_LOSPoint2Point": [
+          428
+        ],
+        "DamageGOBJ": [
+          816
+        ]
+      },
+      "minimum_read_bytes": {
+        "gGobjArray": 4,
+        "gPlayerInfo": 4,
+        "losSortedCount": 4,
+        "losMaxDistance": 2
+      },
+      "minimum_write_bytes": {
+        "arenaDamageOrigin": 4
+      },
+      "main_bss_writes": [
+        "arenaDamageOrigin"
+      ],
+      "data_address_views": {
+        "losHitsSorted": 4
+      },
+      "main_bss_address_views": [
+        "losHitsSorted"
+      ],
+      "function_references": {
+        "EGSGeometry_GetFuzzyDistancePoint2Point": {
+          "address": "0x80027D88",
+          "size": 148,
+          "sha256": "19d2325db192c73a62a944ca19b5a2c4d077c48f4f808e3599fe0f69255596b2"
+        },
+        "_LOSPoint2Point": {
+          "address": "0x80058608",
+          "size": 992,
+          "sha256": "dbbd791c18797ae36c9fba24df6a8afaecff4b8f26ec4e2c3123288039247d4d"
+        },
+        "DamageGOBJ": {
+          "address": "0x8008DC04",
+          "size": 1432,
+          "sha256": "4267ae6d58631af0646b39598b048e69891e421e5add41cdc4b244aedc901f27"
+        }
+      },
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "source_provenance": "The owned MAIN DamageExplosion issues the retail JAL to this entry at 0x8008ED90. The preceding ARENA1 function returns at +0xD28 with its delay slot at +0xD2C. This routine returns at +0x10A4 with delay slot +0x10A8, ending at the packed code/data boundary +0x10AC. It checks both players against an explosion radius and the sorted LOS hits, scales damage beyond the inner radius, and calls DamageGOBJ. All three MAIN callees have independent exact ownership. The signed division uses native zero and overflow guards and reads LO. The matching-only constraint on collision flags emits no instructions. The four trailing allocation bytes are unowned."
+    },
+    {
+      "name": "MultiPlayerDoDeath",
+      "module": "ARENA1.OVL",
+      "source_path": "src/recovered/fog_arena1_player_death.c",
+      "source_project": "sf2_reconstruction_adapted_to_sf3_retail_level_overlay",
+      "file_offset": 2008,
+      "size": 1228,
+      "sector_sha256": "806beea75ab8515bc37b2e216cf98462ec490ae092c71cac29a807bbc08bc505",
+      "target_sha256": "b906c10c9736bcaf016f42bc4c4993be7eee46aa238adf8d0bfecf59d3291e45",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "arena_result_owner": "0x80151ADC",
+        "gPlayerInfo": "0x8012D79C",
+        "sf_gPlayer2Info": "0x8012DD30",
+        "sf_mp_interface_801177dc": "0x801177DC",
+        "gLevData2": "0x80122414",
+        "gWeaponPickupAmmo": "0x80132B7C",
+        "gGameOptionFlags": "0x8012D6B4",
+        "arenaWinLimit": "0x8012D735",
+        "arenaScoreFormat": "0x80150978",
+        "gSystemTick": "0x801223B8",
+        "sprintf": "0x800F3170",
+        "TextReplaceString": "0x800AAC9C",
+        "CASReset": "0x80043AE4",
+        "EGSDisplayQueueInterrupt": "0x800137C8",
+        "EGSCameraSetReferenceAnim": "0x800160E8",
+        "GameCameraResetModeToDefault": "0x800335E8",
+        "InterfaceSetMode": "0x80062D10",
+        "InterfaceSetDoneCallback": "0x800592A4",
+        "JoystickInfoReset": "0x80050998",
+        "CobjForceExitFromHotboxesInActiveSectors": "0x8009AC08",
+        "SF3FOG_Arena1ClearInteraction": "0x80150F68",
+        "WeaponDrop": "0x80066208",
+        "WeaponSetAmmo": "0x800658FC",
+        "WeaponAdd": "0x800654E4",
+        "PlayerCASInit": "0x8003B178",
+        "WeaponSelect": "0x8006606C",
+        "WeaponReplace": "0x80065E10",
+        "InterfaceWeaponChange": "0x8005E590",
+        "SF3FOG_Arena1ChooseSpawn": "0x80150BCC",
+        "SF3FOG_Arena1PlayPlayerCue": "0x801509BC",
+        "iPlayerRequestAction90": "0x8003B34C",
+        "SF3FOG_Arena1ResetObject_58C": "0x80150EDC",
+        "SF3FOG_Arena1Done": "0x80150D84",
+        "SF3FOG_Arena1SetupObject_518": "0x80150E68"
+      },
+      "symbol_sites": {
+        "arena_result_owner": [
+          660,
+          664
+        ],
+        "gPlayerInfo": [
+          48,
+          52
+        ],
+        "sf_gPlayer2Info": [
+          80,
+          84
+        ],
+        "sf_mp_interface_801177dc": [
+          96,
+          100
+        ],
+        "gLevData2": [
+          808,
+          812
+        ],
+        "gWeaponPickupAmmo": [
+          900,
+          904,
+          908
+        ],
+        "gGameOptionFlags": [
+          148,
+          152,
+          156
+        ],
+        "arenaWinLimit": [
+          336,
+          340
+        ],
+        "arenaScoreFormat": [
+          304,
+          308
+        ],
+        "gSystemTick": [
+          120,
+          124
+        ],
+        "sprintf": [
+          312
+        ],
+        "TextReplaceString": [
+          324
+        ],
+        "CASReset": [
+          388
+        ],
+        "EGSDisplayQueueInterrupt": [
+          408
+        ],
+        "EGSCameraSetReferenceAnim": [
+          436
+        ],
+        "GameCameraResetModeToDefault": [
+          496
+        ],
+        "InterfaceSetMode": [
+          624
+        ],
+        "InterfaceSetDoneCallback": [
+          652
+        ],
+        "JoystickInfoReset": [
+          680
+        ],
+        "CobjForceExitFromHotboxesInActiveSectors": [
+          688
+        ],
+        "SF3FOG_Arena1ClearInteraction": [
+          700
+        ],
+        "WeaponDrop": [
+          756
+        ],
+        "WeaponSetAmmo": [
+          784
+        ],
+        "WeaponAdd": [
+          948
+        ],
+        "PlayerCASInit": [
+          1040
+        ],
+        "WeaponSelect": [
+          1056
+        ],
+        "WeaponReplace": [
+          1064
+        ],
+        "InterfaceWeaponChange": [
+          1084
+        ],
+        "SF3FOG_Arena1ChooseSpawn": [
+          1100
+        ],
+        "SF3FOG_Arena1PlayPlayerCue": [
+          1112
+        ],
+        "iPlayerRequestAction90": [
+          1168
+        ],
+        "SF3FOG_Arena1ResetObject_58C": [
+          1176
+        ],
+        "SF3FOG_Arena1Done": [
+          644,
+          648
+        ],
+        "SF3FOG_Arena1SetupObject_518": [
+          396,
+          400
+        ]
+      },
+      "minimum_read_bytes": {
+        "gPlayerInfo": 4,
+        "sf_gPlayer2Info": 4,
+        "sf_mp_interface_801177dc": 4,
+        "gLevData2": 4,
+        "gWeaponPickupAmmo": 1,
+        "gGameOptionFlags": 4,
+        "arenaWinLimit": 1,
+        "gSystemTick": 4
+      },
+      "minimum_write_bytes": {
+        "arena_result_owner": 4
+      },
+      "data_address_views": {
+        "arenaScoreFormat": 4
+      },
+      "function_references": {
+        "sprintf": {
+          "address": "0x800F3170",
+          "size": 2192,
+          "sha256": "81726e729bc33ed497d38cfacdd1225c1dbc0584e80180c9458eaa6cf52abde6"
+        },
+        "TextReplaceString": {
+          "address": "0x800AAC9C",
+          "size": 988,
+          "sha256": "d21f50dff8698b3490d690264ae8bb854c7de6da8de474909a01d8d2f295a9ce"
+        },
+        "CASReset": {
+          "address": "0x80043AE4",
+          "size": 156,
+          "sha256": "f6486acf67ae8754cfd259bec5a42c91990f5f40e8dcf1933f09f4ad47d0c133"
+        },
+        "EGSDisplayQueueInterrupt": {
+          "address": "0x800137C8",
+          "size": 260,
+          "sha256": "77ada4b9a48659086104f21a8e2edef45e06a81c90e62842df076ceb1adc701e"
+        },
+        "EGSCameraSetReferenceAnim": {
+          "address": "0x800160E8",
+          "size": 40,
+          "sha256": "dc770441fdf75adc079dc43144254317bd7a1fbbe6ed6670dc685ebdd9f9d9bd"
+        },
+        "GameCameraResetModeToDefault": {
+          "address": "0x800335E8",
+          "size": 272,
+          "sha256": "58cb8e4dc40f839e46d3ad726e1a7e81cbc11ef931f687f9896d8d5de3a9e387"
+        },
+        "InterfaceSetMode": {
+          "address": "0x80062D10",
+          "size": 260,
+          "sha256": "c6d1f2335b89be7302cb7dc22370d2deb2fd9b4645d404d13eaa97abc59778e5"
+        },
+        "InterfaceSetDoneCallback": {
+          "address": "0x800592A4",
+          "size": 168,
+          "sha256": "a6660013dd25cc9754d51454c4c9b89e4fbec3390ece85e65149740c227a37da"
+        },
+        "JoystickInfoReset": {
+          "address": "0x80050998",
+          "size": 604,
+          "sha256": "ff140e9aa1be79d485a5bab65dd694131efa104dee3b404f9bb664f66ee96406"
+        },
+        "CobjForceExitFromHotboxesInActiveSectors": {
+          "address": "0x8009AC08",
+          "size": 32,
+          "sha256": "0371d1c53fe948a27a2a8a38dc071549da93ed20328c0168f989776913d8dac8"
+        },
+        "SF3FOG_Arena1ClearInteraction": {
+          "module": "ARENA1.OVL",
+          "file_offset": 1560,
+          "address": "0x80150F68",
+          "size": 448,
+          "sha256": "b1ac262d32c859c4d25c7b9d85d0c14347e7b8d8f5b092c7c75000138188c08e"
+        },
+        "WeaponDrop": {
+          "address": "0x80066208",
+          "size": 1328,
+          "sha256": "0d20861ca10f2ce6e60d8d9a4cc713f528f639ee9bedaed636676be89bac9b56"
+        },
+        "WeaponSetAmmo": {
+          "address": "0x800658FC",
+          "size": 52,
+          "sha256": "0b5a079dc72a0d264d626ba3abef3c43f61d2761047ec34150538992f54df50c"
+        },
+        "WeaponAdd": {
+          "address": "0x800654E4",
+          "size": 196,
+          "sha256": "1a3928a1f4c226d0a99fce8ca66a80428b3105f0916cb124aeb7bbe6b0e2c039"
+        },
+        "PlayerCASInit": {
+          "address": "0x8003B178",
+          "size": 268,
+          "sha256": "7006f66c15be91a5a443249d5e5eacdc262829995a98dd1b610179217443e201"
+        },
+        "WeaponSelect": {
+          "address": "0x8006606C",
+          "size": 412,
+          "sha256": "e780613167f1b612a7272c9736e69eef0dff3a9ef3636fc8cab88005c881e855"
+        },
+        "WeaponReplace": {
+          "address": "0x80065E10",
+          "size": 604,
+          "sha256": "1b817c9c1b23542cee66cf43d75e6cacde465989976424197fd2b5755b977899"
+        },
+        "InterfaceWeaponChange": {
+          "address": "0x8005E590",
+          "size": 172,
+          "sha256": "e275a81ecdd5f32d404a3779550aa1751f84846c97da5e68337da40564b2b4b4"
+        },
+        "SF3FOG_Arena1ChooseSpawn": {
+          "module": "ARENA1.OVL",
+          "file_offset": 636,
+          "address": "0x80150BCC",
+          "size": 440,
+          "sha256": "c8982205c0cfd325b9f6251ddde7d81cc07b1bb29c52278f6f3dfcd89ddd1a4a"
+        },
+        "SF3FOG_Arena1PlayPlayerCue": {
+          "module": "ARENA1.OVL",
+          "file_offset": 108,
+          "address": "0x801509BC",
+          "size": 528,
+          "sha256": "e19e0022c7b05ef2a2b2ea9e049c1e6a5ea5432bb7ab60bf5442a458fa62ce1b"
+        },
+        "iPlayerRequestAction90": {
+          "address": "0x8003B34C",
+          "size": 316,
+          "sha256": "8d4c6e880e6802df14707eb39efa9bc5293d69a2f660698b5ef84e7fb3535b9d"
+        },
+        "SF3FOG_Arena1ResetObject_58C": {
+          "module": "ARENA1.OVL",
+          "file_offset": 1420,
+          "address": "0x80150EDC",
+          "size": 140,
+          "sha256": "bedf0afc70a5a47fdc72d83ba0cd1f1c602cb642d0e67a9157bb11cd5b4d2718"
+        },
+        "SF3FOG_Arena1Done": {
+          "module": "ARENA1.OVL",
+          "file_offset": 1076,
+          "binding": "address",
+          "address": "0x80150D84",
+          "size": 228,
+          "sha256": "d4b4c521fbbf90891cd09dbf675fcdeff988491a52957ed3e49587961ebad243"
+        },
+        "SF3FOG_Arena1SetupObject_518": {
+          "module": "ARENA1.OVL",
+          "file_offset": 1304,
+          "binding": "address",
+          "address": "0x80150E68",
+          "size": 116,
+          "sha256": "1f9f1498772716fc7eaea495e3165ac83c79ce3a8f96db21b752a0ca655cf9df"
+        }
+      },
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "source_provenance": "Port of the MIT SF2 MultiPlayerDoDeath in mission_arena1_death.c at 4ea7526c (blob a738222a64511d93cb11f8dac30ee88fc8ad2370). The owned ARENA1 claim-result callback installation at +0xCF4/+0xCF8 selects +0x7D8. The preceding cleanup ends at +0x7D8 and the return/delay at +0xC9C/+0xCA0 precedes the claim-result body at +0xCA4. SF3 changes the player-record offsets, game-over mode, camera interrupt delay, two hotbox cleanup calls, weapon exception and ammunition count. The packed calls and registered callbacks match complete MAIN, SDK or same-overlay targets. The sprintf library body is a call reference only. Matching-only register constraints emit no instructions. The four trailing compiler alignment bytes are unowned."
     }
   ]
 }

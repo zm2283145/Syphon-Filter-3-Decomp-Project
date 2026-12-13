@@ -33,8 +33,8 @@ its final `jr ra` and delay-slot `nop`. `JUNGLE3.OVL` has 24 bytes between its
 disassembly-based scope. A section map or stronger native usage and ownership
 evidence is still needed to settle whether the short pre-code and post-code ranges are data,
 alignment, or initialized BSS. They have hashes in the manifest but are **not
-credited as data**. The five whole functions below match C; the remaining
-5,240 code bytes and all uncertain non-code ranges remain uncredited.
+credited as data**. The nine whole functions below match C; the remaining
+4,548 code bytes and all uncertain non-code ranges remain uncredited.
 
 ## First matched C and actual runtime binding
 
@@ -43,8 +43,12 @@ credited as data**. The five whole functions below match C; the remaining
 | `SF3FOG_GenericNoOp` | `GENERIC.OVL` | `[0x28, 0x30)` | `0x80150978` | 8 |
 | `SF3FOG_Africa1GatedCall` | `AFRICA1.OVL` | `[0x28, 0x64)` | `0x80150978` | 60 |
 | `SF3FOG_Africa2ClearState` | `AFRICA2.OVL` | `[0x28, 0x48)` | `0x80150978` | 32 |
+| `SF3FOG_Africa2Smoke` | `AFRICA2.OVL` | `[0x774, 0x7E8)` | `0x801510C4` | 116 |
 | `SF3FOG_Jungle3SetFlagIfZero` | `JUNGLE3.OVL` | `[0x3B8, 0x3E0)` | `0x80150D08` | 40 |
+| `SF3FOG_Jungle3Destroyed` | `JUNGLE3.OVL` | `[0xB04, 0xC1C)` | `0x80151454` | 280 |
 | `SF3FOG_Jungle3GatedVectorCall` | `JUNGLE3.OVL` | `[0xC1C, 0xCB0)` | `0x8015156C` | 148 |
+| `SF3FOG_Jungle3ObjectEvent` | `JUNGLE3.OVL` | `[0xCB0, 0xD9C)` | `0x80151600` | 236 |
+| `SF3FOG_Jungle3Install` | `JUNGLE3.OVL` | `[0xD9C, 0xDD4)` | `0x801516EC` | 56 |
 
 The identical virtual entry belongs to three mutually exclusive module images;
 the matcher compiles them separately. These are authored labels, not recovered
@@ -59,7 +63,7 @@ and level-name table at `0x100F0` bind all 19 retail level names to the
 original container's record-10 module. Native cached-HOG and CD-sector/raw
 word-copy paths place the full module at that base, without a PS-X-header
 subtraction. This is native loading evidence, not emulated runtime success or
-a guarantee that either function is invoked as an initializer.
+a guarantee that an initializer ran.
 
 The actual FOG reader copies 576 header bytes and its lookup scans 20 records;
 the structural format still defines 18. The extra two slots are `0xCD` fill
@@ -75,6 +79,14 @@ Its only effects are zero writes to minimum 4/4/1-byte views at
 `0x801511AC`, `0x801511B0`, `0x801511B4`, in the existing unclassified
 post-code tail. The extern declarations allocate no source data and imply no
 original object sizes, types, ownership, prior contents or complete layout.
+
+The separate 116-byte smoke function has direct native callers at `+0x1F0`
+and `+0x244` and ends at the module's code boundary. It clears the same tail
+word at `0x801511B0`, passes a local position and the existing MAIN direction
+object to `ParticleSmoke`, and stops the shake instance at `0x80151168`.
+The verifier checks both consecutive data-address loads separately from the
+store and the two MAIN calls. The existing CDK profile matches the whole
+body; no data, callee, or twelve-byte compiler padding credit is added.
 
 Full image/module identities, native boundaries and bindings were qualified
 before C. The first ordinary private and unchanged public forms both matched
@@ -128,8 +140,27 @@ and `0xD04/0xD08` are genuine A3 materializations, not runtime invocation proof.
 The first ordinary private and unchanged public148 forms match the existing
 compiler profile. The general binder now validates local callee module identity,
 file/code bounds, derived runtime address, whole native hash and genuine JAL;
-main-executable references remain separate. The1828-byte callee and236-byte
-reference remain native-only and receive no C, data or copy credit.
+main-executable references remain separate. The 1,828-byte callee remains
+native-only; the separate 236-byte object-event callback now matches C.
+
+The 56-byte installer follows the object-event callback's complete return and
+ends at the module's code boundary. INIT's `LevelSpecificInit` loads a level
+index, scales it by four, and dispatches through the table at INIT `+0x48`
+(`jalr` at `+0x5A0C`). Native slot 2 (`+0x50`) holds `0x801516EC`; the
+installer ignores the supplied mode. It stores `0x80151600` in the
+startup-cleared MAIN BSS slot `0x801222A8` and passes `0x80151454` to
+`DamageSetDestroyedCallback`. The existing PSX profile matches the whole
+installer. Its eight compiler pad bytes and the BSS slot receive no credit.
+Native verification checks the INIT pointer
+and both callback bodies independently of the MAIN call.
+
+The separately registered destroyed callback now matches all 280 bytes with
+the existing CDK profile. As in retail, it checks kind 95, compares the
+tracked and destroyed objects' positions with vertical components negated,
+and calls the local vector routine in mode zero when the fuzzy distance is
+less than 1,280. The MAIN distance helper reads three words per point; the
+local routine reads only the first and third words of its point argument.
+Neither callee nor the eight compiler pad bytes receive new credit here.
 
 Each FOG also carries copied standalone `BIN/MOVIE.OVL`, `MENU.OVL`,
 `TITLE.OVL`, `INIT.OVL`, and `TITLE2.OVL` payloads. Their prefixes match the
@@ -141,6 +172,18 @@ not been established as executable code and receives no code credit.
 SF2 uses the same 28-byte FOG record arrangement and contains named level
 overlays (for example `AIRBASE.OVL`). This is a structural comparison, not a
 claim that SF2's level-overlay code or runtime addresses match SF3.
+
+## Shared ARENA1 callback
+
+The existing PSX profile reproduces `SF3FOG_Arena1Done` at `[0x434, 0x518)`
+in full (228 bytes). Native code at `+0xA5C/+0xA60` passes its entry to
+`InterfaceSetDoneCallback`, and the callback can register itself. It switches
+each of the two MAIN interface slots to mode 12 if needed. If neither needs
+a change, it clears a byte in each player's pointed state and calls
+`GameSysEOL` with the observed zero in A0. The independent MAIN call at
+`0x8002A368` also supplies zero; no use of that argument by the callee is
+claimed. The 20 arena placements still share one code allocation, and the
+referenced data, callees, and 12 compiler pad bytes receive no credit here.
 
 ## Reproduce and extract locally
 

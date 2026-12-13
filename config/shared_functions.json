@@ -52,6 +52,519 @@
   },
   "functions": [
     {
+      "name": "AnimateProcess",
+      "source_path": "src/recovered/animate_process.c",
+      "address": "0x800A2B04",
+      "size": 1052,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mAnimateAimListInfo": "0x80139E00",
+        "sf_func_800A2684": "0x800A2684",
+        "LOSGetGobjLOSTestPoint": "0x80058524",
+        "PlayerEdgeGrabWithLeftHand": "0x8003D310",
+        "iAnimateGobjAim": "0x8009F988",
+        "iAnimateGobjSimple": "0x800A3D34"
+      },
+      "target_sha256": "1cf2f93b77023f2e5e5d8cd16eb2e5d051d86b6aa352a093bcd59c99b62c92fe",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "source_provenance": "MIT SF2 AnimateProcess at a18605ca89055e81fd2c170ff4a42253bd65e8ae (blob 2322a2cb20245b60e737de4aee515c21cfd88737). SF3 checks the geometry pointer before the animation flags and requires an additional animation pointer at +24. Packed retail MovementUpdateBeforeDisplay calls at 0x8006B810 and 0x8006B908 select modes 1 and 0. All five direct providers verified; the two unowned animation helpers are identified by SF2 map position and whole SF3 native boundaries. Two calls use the existing SF_SCRATCHPAD_CALL1 sequence. The next owned entry, AnimateInit, starts at 0x800A2F20."
+    },
+    {
+      "name": "DamageGOBJ",
+      "source_path": "src/recovered/damage_gobj.c",
+      "address": "0x8008DC04",
+      "size": 1432,
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "gameObjectsInfo": "0x80121BFC",
+        "gPlayerInfo": "0x8012D79C",
+        "sf_gPlayer2Info": "0x8012DD30",
+        "D_8012D79C": "0x8012D79C",
+        "gGameOptionFlags": "0x8012D6B4",
+        "gMultiPlayerFlag": "0x80122374",
+        "gSuperAmmo": "0x801223E4",
+        "mLosOverride": "0x80138450",
+        "ParticleGrenadeLauncher": "0x80073798",
+        "ParticleTearGasLauncher": "0x8007374C",
+        "CASRequestAction": "0x80043DC4",
+        "DamageGobjCAS": "0x8008CCC0",
+        "NPCKillParachuter": "0x80089E7C",
+        "SysPostMessage": "0x8002B608",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "4267ae6d58631af0646b39598b048e69891e421e5add41cdc4b244aedc901f27",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "source_project": "sf2",
+      "source_commit": "1361f005fce54fe868cbe3eb085af67365460f77",
+      "name_source": "SF2 January SYPHON.MAP DamageGOBJ at 0x80089D04, corroborated by the six direct calls in order in the mapped prototype, SF2 retail and SF3 retail.",
+      "source_provenance": "MIT SF2 sf2_sweep_round31.c (blob d47e7f7bcf39d697a455a244d91763c2192e01c2), adapted to SF3 weapon IDs, player weapon offset 228 and native bindings. All 25 direct MAIN game-text calls enter at 0x8008DC04, with no external transfer into the interior. The call at +0x57C supplies the target ID and action 15 to DamageGobjCAS; the same final call selects the named prototype provider, and the owned DamageGOBJDestroy independently calls its SF3 entry. Native [0x8008CCC0,0x8008D5F8) starts after a return/delay slot, indexes gGobjArray by the signed ID, and returns before DamageDeathCAS; no provider bytes are credited here. Five other callees already have ownership. The two particle calls supply both a source ID and a position pointer. Three PS1-only register bindings reproduce native weapon extraction with no instruction-emitting assembly or empty barriers. Sole 1,440-byte .text contains the 1,432-byte function plus eight unowned zero alignment bytes at the start of DamageDestroyImmediately."
+    },
+    {
+      "name": "iCASProcessAnim",
+      "source_path": "src/recovered/cas_process_anim.c",
+      "address": "0x80043E98",
+      "size": 1912,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "CASGetAnimSequence": "0x8004331C",
+        "CASRequestAction": "0x80043DC4",
+        "iCASIsAnimValid": "0x800433B0",
+        "gPlayerInfo": "0x8012D79C",
+        "sf_gPlayer2Info": "0x8012DD30",
+        "gCASAnimDataList": "0x8012F6D4",
+        "EGSDisplayGetHAWithType": "0x80016224",
+        "EGSDisplayHAStop": "0x8001644C",
+        "EGSDisplayHAStart3": "0x800162B4",
+        "iCASUpdateAnimData": "0x800437CC",
+        "iCASAnimCallbackFcn": "0x80042EB4",
+        "EGSDisplayAnimateHMD": "0x8001AB24",
+        "EGSFrameUpdateHierarchy": "0x80011084",
+        "casAnimEventList": "0x80115F40"
+      },
+      "target_sha256": "f4f8b7441c88570575218e55d5a113064330cef6e310d18e4d47ff7188670769",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "source_provenance": "MIT SF2 iCASApplyAction_80042DC8 at af7c3b0c (blob e6df901e6fe8b632bc30ad5633a0689197b8d4ec), based on SF1 sub_80029048 at 3def13d5. SF2 prototype SYPHON.MAP names iCASProcessAnim. Packed US SCUS_946.40 verifies caller iProcessActionReqList at 0x80044940, all nine direct providers and the stored iCASAnimCallbackFcn address. CASRequestAction ends at this entry; iCASProcessAnimDep begins at 0x80044610. Eight linker alignment bytes remain unowned."
+    },
+    {
+      "name": "iProcessActionReqList",
+      "source_path": "src/recovered/cas_process_action_requests.c",
+      "address": "0x800447B4",
+      "size": 988,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "CASGetAnimSequence": "0x8004331C",
+        "iCASGetAnimSeqState": "0x8004388C",
+        "iCASIsActionValid": "0x8004345C",
+        "iCASProcessAnim": "0x80043E98",
+        "iCASUpdateActionData": "0x80043554",
+        "SysPostMessage": "0x8002B608",
+        "gCASActionDataList": "0x8012F480",
+        "casPendingFlags": "0x8012F3E8",
+        "gCASFuncList": "0x80115EE4"
+      },
+      "target_sha256": "cb892494d61a631afccd45fc608c2bff25aa37e22d6305c9ffec840bc7a15ecb",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "source_provenance": "MIT SF2 iProcessActionReqList at 0a3d980de2ef43bdd3bfe74490d1d7f02a1991cb (blob c5a3810769f11d6b9a5cb90f6c7b0bfcea872117). SF2 prototype map names the loop. Packed US retail CASProcess calls the entry at 0x80044CF0. All six direct providers and three address bindings verified. Its call at 0x80044940 passes the object, action, animation pair and state to the independently bounded iCASProcessAnim at 0x80043E98, which receives reference-only credit. The next owned routine starts at 0x80044B90."
+    },
+    {
+      "name": "__relocDispatch",
+      "source_path": "src/recovered/reloc_dispatch.c",
+      "source_project": "sf3",
+      "address": "0x8002AA18",
+      "size": 192,
+      "target_sha256": "42326ca0d1388309089d7b76c86d0ef1f85967befffe56cb1c9dc4f088213427",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=relocHog"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "relocHog": "0x801222E8",
+        "sprintf": "0x800F3170",
+        "EGSHogGetBlockByName": "0x800277AC"
+      },
+      "source_provenance": "Independently authored from SF3 retail with nonemitting register constraints. Packed retail verifies the owned __reloc trampoline and the two direct providers, SDK sprintf and EGSHogGetBlockByName. Dynamic callback bodies are not included."
+    },
+    {
+      "name": "iDrawSniperCursor",
+      "source_path": "src/recovered/i_draw_sniper_cursor.c",
+      "source_project": "sf2",
+      "address": "0x8005C508",
+      "size": 1320,
+      "target_sha256": "c13d75ce07625929ebb98ce2e576cd01c280e68dc957ff30986a882d4edbc51d",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "rand": "0x800F6F60"
+      },
+      "source_provenance": "Adapted from MIT SF2 commit 7a09276fe2cce9596cc1006471e2d0c7ed279640 src/recovered/sf2_i_draw_sniper_cursor.c (blob 57a75c3c2ced7242b3aa191129d4d9c53cc92be1) for SF3 interface offsets and C arithmetic with nonemitting constraints. Independently checked against packed SF3 native ingress from iPlaceTargetCursor and the owned SDK rand provider.",
+      "unowned_alignment_pad": {"bytes": 8}
+    },
+    {
+      "name": "sf_func_800B5AF8",
+      "source_path": "src/recovered/script_dispatch_radio.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B5AF8",
+      "size": 356,
+      "target_sha256": "34c1dd7e32511decb6229a56145cfc0c467ad22af71bd2fdf95362951327b623",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gPlayerInfo"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gPlayerInfo": "0x8012D79C",
+        "ssThisXA": "0x8012204C",
+        "ssExecuteTime": "0x80122054",
+        "ssRadioXA": "0x8012205A",
+        "ssRadioXAData": "0x8012205C",
+        "ssXAVolume": "0x80122058",
+        "ssRadioWait": "0x80122088",
+        "ssRadioScript": "0x80122760",
+        "PlayerRequestRadio": "0x80042138"
+      },
+      "source_provenance": "Fresh SF3 C reconstruction of queued radio dispatch; native ingress at 0x8002B524 and owned PlayerRequestRadio at 0x80042138. Only empty compiler constraints; an explicit GP-relative timestamp store preserves the PSX load delay. The separate eight-byte prefix at 0x800B5AF0 remains uncredited.",
+      "unowned_alignment_pad": {"bytes": 12}
+    },
+    {
+      "name": "iInterfaceThreatSetLevel",
+      "source_path": "src/recovered/interface_threat_set_level.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80059DF8",
+      "size": 484,
+      "target_sha256": "52079c69064474794c171f3477c11732197e3c4a6949137704411a47c5d9e8b8",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gameObjectsInfo": "0x80121BFC",
+        "gInterfaceHighlightSlot": "0x80122060",
+        "gPlayerInfo": "0x8012D79C",
+        "gPlayer2Info": "0x8012DD30",
+        "gMultiPlayerFlag": "0x80122374",
+        "iFadeColor": "0x80058BA0"
+      },
+      "unowned_alignment_pad": {"bytes": 12},
+      "source_provenance": "Reconstructed from SF3 retail, extending the archived round 28 draft. The SF2 disc4 and disc8 SYPHON.MAP order corroborates the name; native iInterfaceUpdateRadar calls this entry at 0x8005ACA8. A volatile pointer read preserves the observed reload at 0x80059ED8. No compiler fill or successor bytes are credited."
+    },
+    {
+      "name": "iInterfaceThreatSetPosition",
+      "source_path": "src/recovered/i_interface_threat_set_position.c",
+      "address": "0x80059FDC",
+      "size": 864,
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "ObjectIDGetPosition": "0x80044FA4",
+        "ApplyMatrixLV": "0x800F3C60",
+        "iInterfaceThreatMaxFlash": "0x80059730",
+        "EGSDisplayDeletePoly": "0x800129C8"
+      },
+      "target_sha256": "02ab27cdcae7659d30d2cffbd46a16d486cf068989069d5338fd53ce25e59d1a",
+      "source_provenance": "MIT-licensed SF2 matched C, sf2_interface_threat_position.c at 98c4533439d2f91bf072a39b3463d5db66c0108a (blob 330c102c8634a3e676e4a813999f1a0c91dd0649). SF3 uses ObjectIDGetPosition and a four-byte shift in the projection anchor and slot offsets. Empty compiler constraints preserve the retail projection loads. Native iInterfaceUpdateRadar calls the entry at 0x8005AC8C; the three game callees and ApplyMatrixLV SDK binding are already verified."
+    },
+    {
+      "name": "iInterfaceUpdateRadar",
+      "source_path": "src/recovered/i_interface_update_radar.c",
+      "address": "0x8005A8E8",
+      "size": 1116,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=RadarHorizontalScale,gInterfaceHighlightSlot,radarHighlightLimit,gMultiPlayerFlag"
+      ],
+      "linker_symbols": {
+        "RadarHorizontalScale": "0x80117474",
+        "RadarVerticalAxis": "0x80121E60",
+        "RadarBasisOrigin": "0x8010D2A4",
+        "radarBlinkPeriod": "0x80121E40",
+        "radarBlinkState": "0x80121E42",
+        "radarBlinkCountdown": "0x80121E44",
+        "gInterfaceHighlightSlot": "0x80122060",
+        "radarHighlightLimit": "0x80122064",
+        "gMultiPlayerFlag": "0x80122374",
+        "InterfaceSetRadarWorldRadius": "0x8005934C",
+        "InterfaceRadarAddGobj": "0x8005A78C",
+        "SysPlaySong": "0x8008FA58",
+        "iInterfaceRadarDeactivate": "0x8005A5A4",
+        "iInterfaceRadarActivate": "0x8005A6D4",
+        "MatrixNormal_0": "0x800F95CC",
+        "TransposeMatrix": "0x800F9134",
+        "MulMatrix0": "0x800F9BC8",
+        "iInterfaceUpdatePointers": "0x8005B638",
+        "iInterfaceThreatSetPosition": "0x80059FDC",
+        "iInterfaceThreatSetLevel": "0x80059DF8",
+        "EGSMathFIXMul": "0x80010654",
+        "iInterfaceThreatAdd": "0x8005A33C",
+        "iInterfaceThreatRemove": "0x8005A474",
+        "iInterfaceThreatBlink": "0x80059AF0",
+        "_gp": "0x80121938"
+      },
+      "unowned_alignment_pad": {"bytes": 4},
+      "target_sha256": "8ef23e6b592c28c4e544c446d526e6780c2f1896dcccc454d047f5bfb50bbe48",
+      "source_provenance": "MIT-licensed SF2 matched C, sf2_interface_update_radar.c at 98c4533439d2f91bf072a39b3463d5db66c0108a (blob b29bb2698cd324f45269b4a20db33a1579fde3ad). The SF3 body adds radar highlight blink, radius, and audio behavior and uses its native camera and threat fields. Both MAIN call sites (0x8005DCC0, 0x80062004) and all 15 direct game/SDK bindings verified against SF3 USA MAIN."
+    },
+    {
+      "name": "TargetAimCAS",
+      "source_path": "src/recovered/target_aim_cas.c",
+      "address": "0x8004E78C",
+      "size": 1144,
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "gameObjectsInfo": "0x80121BFC",
+        "playerWeaponActionReady": "0x80132B7C",
+        "gMultiPlayerFlag": "0x80122374",
+        "gPlayerInfo": "0x8012D79C",
+        "gPlayer2Info": "0x8012DD30",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "EGSMathFIXMul": "0x80010654",
+        "AnimateGobjRequestAim": "0x800A30D4"
+      },
+      "unowned_alignment_pad": {"bytes": 8},
+      "target_sha256": "d6658147d43bbf934352f9635b0a890d946713465dcb6815afbb9494cc140139",
+      "source_provenance": "MIT-licensed SF2 matched source at d205bb42de9680328a4c6a62111a109df7344267 (blob 97d39c8da8f6a45f9b7a45dd7df16232638ff8e8). SF3 uses different weapon IDs, actor fields, and stack layout. Instruction-emitting inline assembly was replaced with C; only empty compiler constraints remain. Native callback slot 0x80115F24 and all outgoing calls independently verified."
+    },
+    {
+      "name": "CheckStreamRequests",
+      "source_path": "src/recovered/check_stream_requests.c",
+      "address": "0x800A6FAC",
+      "size": 1200,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gSystemState,streamDisc,streamSuppressErrors,cdError"
+      ],
+      "linker_symbols": {
+        "gSystemState": "0x80121B88",
+        "sf3_terrain_stream_pause": "0x80121F40",
+        "gCurrentStreamReq": "0x80121F3C",
+        "gStreamReqListRun": "0x801226F4",
+        "gStreamReqListPause": "0x80122708",
+        "streamDisc": "0x80122358",
+        "streamSuppressErrors": "0x80122420",
+        "streamSyncDeadline": "0x80121F38",
+        "streamStartSector": "0x80121F4C",
+        "streamPauseTicks": "0x80121F50",
+        "streamPreviousState": "0x80121F54",
+        "streamPauseFormat": "0x80121F58",
+        "streamBadPosition": "0x80121F60",
+        "streamStartError": "0x80121F68",
+        "streamBadSync": "0x80121F70",
+        "streamCdPosition": "0x801226EC",
+        "cdError": "0x80117DA8",
+        "cdResult": "0x801226F8",
+        "VSync": "0x800F7660",
+        "SwapStart": "0x800A6E9C",
+        "SysStopXA": "0x800907A4",
+        "CdControlF": "0x800F8CBC",
+        "FlushStreamReqList": "0x800A6B38",
+        "EGSListRemove": "0x80026560",
+        "sprintf": "0x800F3170",
+        "CdReadSync": "0x800FA4D4",
+        "CdLastPos": "0x800F8AEC",
+        "CdPosToInt": "0x800FB13C",
+        "CdSync": "0x800F8B18",
+        "CdIntToPos": "0x800FB038",
+        "CdControl": "0x800F8B80",
+        "CdRead": "0x800FA338",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "9d1e199be88680f23a9c818364fc286ac30899b7ee4673b261593dec3fbc2901",
+      "source_provenance": "MIT-licensed SF2 matched source at a36c3ef4da71353254863e631311769f9cd56fc7 (blob 8d9be8dfc5be85ae0bc4acd20b7a51c0260f8de8). Replaced instruction-emitting inline assembly with C and empty scheduling constraints. Seven native direct ingress sites and fourteen owned game/SDK direct callees verified against packed SF3 USA MAIN."
+    },
+    {
+      "name": "NPCResetToPathStart",
+      "source_path": "src/recovered/npc_reset_to_path_start.c",
+      "address": "0x8007B2A0",
+      "size": 1436,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gPlayerInfo,sf_gPlayer2Info"
+      ],
+      "linker_symbols": {
+        "D_8012F630": "0x80132B7C",
+        "gameObjectsInfo": "0x80121BFC",
+        "NPCUninitSlot": "0x80089314",
+        "sf_gPlayer2Info": "0x8012DD30",
+        "gPlayerInfo": "0x8012D79C",
+        "pathInfo": "0x80122598",
+        "EGSFrameUpdateHierarchy": "0x80011084",
+        "LevelGetPathInfo": "0x8002DF1C",
+        "PlayerCASInit": "0x8003B178",
+        "EGSFrameSetPosition": "0x800258D4",
+        "_gp": "0x80121938"
+      },
+      "unowned_alignment_pad": {"bytes": 4},
+      "target_sha256": "021b128451d4e464f238051899efdc21a81a864d433897500b90fc0f66b1654f",
+      "source_provenance": "MIT-licensed SF2 matched source sf_func_80078D5C at bee3eff3347b7b42659f8f158daa4c2a111b881d (blob 509d4e98544455d85e43f9c5a67bd92f1862aa9c); descriptive SF3 name. SF3 changes the path-type remapping and initializes an extra mode flag for object type 3. Native incoming MAIN call at 0x80082C98 and all five direct providers verified."
+    },
+    {
+      "name": "FindTarget",
+      "source_path": "src/recovered/find_target.c",
+      "address": "0x8004DD74",
+      "size": 1240,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=targetMultiplayer,targetDistanceLimit,targetTaserSelection,targetFilter,targetObjects,targetObjectInfo,targetPlayer,targetOtherPlayer"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "targetMultiplayer": "0x80122374",
+        "targetDistanceLimit": "0x80122384",
+        "targetTaserSelection": "0x8012246C",
+        "targetFilter": "0x80122364",
+        "targetPlayer": "0x8012D79C",
+        "targetOtherPlayer": "0x8012DD30",
+        "targetObjects": "0x80121C00",
+        "targetObjectInfo": "0x80121BFC",
+        "targetStatuses": "0x80132B7C",
+        "ValidateTarget": "0x8004D8A4",
+        "NPCPickNPCTarget": "0x8007A4FC",
+        "npcAreYouACop": "0x8007A114",
+        "npcGetActive": "0x8007A2AC",
+        "EGSGeometry_GetFuzzyXZDistancePoint2Point": "0x80027D00"
+      },
+      "unowned_alignment_pad": {"bytes": 8},
+      "target_sha256": "9ae61c78733a91808120b61cb88210436f64a16dce898528bf2e8e5f09ff8068",
+      "source_provenance": "MIT-licensed SF2 matched source at 0f6148c12740fd336c964e3ae74161d8dcfb9276 (blob 25a7b6acf7e74924ad884e5d6c55d0f8af47125e). Adapted SF3 candidate eligibility and data offsets; replaced all instruction-emitting assembly with C and empty scheduling constraints. All three native direct ingress sites and five direct providers are owned and verified."
+    },
+    {
+      "name": "NPCCreateGenerator",
+      "source_path": "src/recovered/npc_create_generator.c",
+      "address": "0x80082BAC",
+      "size": 324,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gGobjArray,gameObjectsInfo,gameObjectsModelInfo,generatorModelsReload,generatorInfosReload"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gGobjArray": "0x80121C00",
+        "gameObjectsInfo": "0x80121BFC",
+        "gameObjectsModelInfo": "0x801222EC",
+        "generatorModelsReload": "0x801222EC",
+        "generatorInfosReload": "0x80121BFC",
+        "EGSAnimHMDLinkModel": "0x800183EC",
+        "NPCResetToPathStart": "0x8007B2A0",
+        "GSActivateGameObject": "0x800A5CC8"
+      },
+      "unowned_alignment_pad": {"bytes": 12},
+      "target_sha256": "5c926e96a58fe9e38e9d914b77d1acf7064ec2b514755bf5a72f640391de3af3",
+      "source_provenance": "Fresh SF3 C from the USA retail interval immediately before NPCGenerate, with the established SF2 prototype name. Packed MAIN proof checks both native direct ingress sites and all three direct providers, including the newly owned NPCResetToPathStart. The apparent jump word at 0x800DAB5C is embedded HOG animation data, not code."
+    },
+    {
+      "name": "EGSDisplayStopLevel",
+      "source_path": "src/recovered/egs_display_stop_level.c",
+      "address": "0x80016F80",
+      "size": 156,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8",
+        "--absolute-externs=displayFlags,displayDrawMode,displayOrderingTable"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "displayFlags": "0x80123666",
+        "monitorCount": "0x80121944",
+        "displayDirty": "0x8012196E",
+        "displayTarget": "0x8012197C",
+        "displayBuffer": "0x80121964",
+        "displayCamera": "0x80121978",
+        "displayQueue": "0x80121970",
+        "displayDrawMode": "0x80123C06",
+        "displayOrderingTable": "0x80123CA0",
+        "displayMonitors": "0x80123660",
+        "EGSDisplayFlushCamera": "0x80017D88"
+      },
+      "unowned_alignment_pad": {"bytes": 4},
+      "target_sha256": "2678b7353497119ec6e19ca127c78c7edae90f9a384835b932a4455d2fb85851",
+      "source_provenance": "Fresh SF3 C with the existing EGSDisplayStopLevel binding name (also bound as EGSDisplayStopMonitors). Packed MAIN proof checks calls from iSysStartState and GameSysLevelStop and the owned EGSDisplayFlushCamera provider."
+    },
+    {
+      "name": "WeaponDrop",
+      "source_path": "src/recovered/weapon_drop.c",
+      "address": "0x80066208",
+      "size": 1328,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=dropObjectInfo,dropPlayer,dropOtherPlayer,dropDefaultCamera,dropMultiplayer"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "mWeaponUsed": "0x80132AF8",
+        "mWeaponAnimPool": "0x80132A80",
+        "mWeaponFramePool": "0x801325E8",
+        "dropObjectInfo": "0x80121BFC",
+        "dropPlayer": "0x8012D79C",
+        "dropOtherPlayer": "0x8012DD30",
+        "dropDefaultCamera": "0x8012D894",
+        "dropMultiplayer": "0x80122374",
+        "dropCallback": "0x80122470",
+        "gCameraArray": "0x80123660",
+        "EGSDisplayDeleteAnim": "0x80012E84",
+        "EGSDisplayAddAnim": "0x80012DE8",
+        "MatrixNormal_0": "0x800F95CC",
+        "EGSDisplayGetPointSector": "0x80017108",
+        "iWeaponAllocateAnim": "0x80065D1C"
+      },
+      "target_sha256": "0d20861ca10f2ce6e60d8d9a4cc713f528f639ee9bedaed636676be89bac9b56",
+      "source_provenance": "MIT-licensed SF2 matched source at 7a09276fe2cce9596cc1006471e2d0c7ed279640 (blob d71d4cdd8e9f00edb07afc2f01cf789398f799c0). Updated SF3 camera and player-state offsets, and replaced all instruction-emitting assembly with C and empty scheduling constraints. All five native ingress sites and five direct providers, including the independently owned MatrixNormal_0 SDK routine, were verified."
+    },
+    {
+      "name": "PushScriptState",
+      "source_path": "src/recovered/script_push_state.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B5C5C",
+      "size": 88,
+      "target_sha256": "b79523c07164a89cb82ef4526dc4491436650af4341d7e8c91b2a37946d25d16",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "ssCurrentScript": "0x8012277C",
+        "ssScriptStackDepth": "0x80122068",
+        "ssCurrentEvent": "0x80122738",
+        "ssEventStack": "0x80140480",
+        "ssScriptStack": "0x80140930"
+      },
+      "unowned_alignment_pad": {"bytes": 8},
+      "source_provenance": "Reconstructed from SF3 retail. Owned iScriptEvent calls this entry at 0x800B68C0 with the script and event; PopScriptState starts immediately after this lease. Matching-only empty asm preserves the native register assignment of the two array offsets; compiler fill is excluded."
+    },
+    {
+      "name": "ssVarSetInfo",
+      "source_path": "src/recovered/ss_var_set_info.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B26D4",
+      "size": 268,
+      "target_sha256": "86e9ad9c2f79a40457148c508508097ecd8380504c3b73936166b38fbe41b2a1",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gLevelSerial,gPlayerInfoE4,gLevelStageIndex,gLevelStage"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "ssLevelScript": "0x80122764",
+        "ssCurrentScript": "0x8012277C",
+        "gLevelSerial": "0x801236FC",
+        "gPlayerInfoE4": "0x8012D880",
+        "ssNearestChainDistance": "0x80122064",
+        "gInterfaceHighlightSlot": "0x80122060",
+        "gLevelStageIndex": "0x80121B70",
+        "gLevelStage": "0x80121B72"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "source_provenance": "Restored project-authored SF3 reconstruction from 61ac9b3. SF2 SYPHON.MAP names the corresponding script instruction; US retail ssCmdArray slot 254 at 0x80118348 holds this entry. The matching-only empty register barrier retains two position-case delay slots. The four compiler fill bytes overlapping the next retail lease are excluded."
+    },
+    {
       "name": "LevelCheckObjectives",
       "address": "0x8002EBC4",
       "size": 912,
@@ -262,6 +775,36 @@
         "gWeaponInfo": "0x80132B70"
       },
       "source_provenance": "Reconstructed from SF3 retail. The SF2 SYPHON.MAP identifies the 240-byte iPickupHandleMatchedWeaponID at prototype address 0x800AA034. An empty register barrier preserves the original ID, raw flags and shifted weapon ID at the six-bit lookup. The whole function matches SF3 retail."
+    },
+    {
+      "name": "iShadowCalculateVertices",
+      "source_path": "src/recovered/shadow_calculate_vertices.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B129C",
+      "size": 1992,
+      "target_sha256": "22282e9a25fde44e57d16d4c856f8f9a35ed247edea7ee5aa831af28ccfa034b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "initialBounds": "0x8010E030",
+        "shadowZero": "0x8010E050",
+        "shadowJoints": "0x8012202C",
+        "negativeReach": "0x8010E070",
+        "positiveReach": "0x8010E0C0",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "TransposeMatrix": "0x800F9134",
+        "SetRotMatrix": "0x80101CAC",
+        "ApplyRotMatrixLV": "0x80102CD0",
+        "mShadowAxisY": "0x8010E110"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "source_provenance": "MIT SF2 iShadowCalculateVertices at 59d08563 (blob 5992da11c2952375ac3f57b0890d8c9f1e6e0f81), based on SF1 sub_80093AC0 at 3def13d5. SF3 checks the object position and bone matrix list before projecting the five joints. The packed US caller iShadowBuildSlot passes the vertex count in a3 at 0x800B1AC4. All four call targets and the 1992-byte function match retail. Eight trailing assembler alignment bytes belong outside the function."
     },
     {
       "name": "iShadowBuildSlot",
@@ -587,6 +1130,29 @@
       "source_project": "sf3",
       "source_provenance": "Decompiled from SF3 retail; name from SF2 SYPHON.MAP by position and size (300 bytes in both).",
       "unowned_alignment_pad": {"bytes": 4}
+    },
+    {
+      "name": "EGSCameraCreateRetail",
+      "address": "0x80015DBC",
+      "size": 524,
+      "source_path": "src/recovered/egs_camera_create_retail.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": ["--dont-force-G0"],
+      "unowned_alignment_pad": {"bytes": 4},
+      "target_sha256": "ef84b8f4630719bd258c4ba4806f5814d26bd9b8231a00200a152654ff77f609",
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gCameraID": "0x80121944",
+        "gCameraArray": "0x80123660",
+        "cameraDefaultParameters": "0x80141430",
+        "EGSFrameCreate": "0x800247A4",
+        "GsInitCoordinate2": "0x800F6D60",
+        "EGSFrameGetPosition": "0x800257A8",
+        "EGSFrameSetPosition": "0x800258D4",
+        "EGSMemMalloc": "0x80026274"
+      },
+      "source_project": "sf2",
+      "source_provenance": "MIT-licensed SF2 src/recovered/sf2_egs_camera_create.c (blob bafa26fee5c9be8db53f279b83ae3a98699d04ea), independently matched to SF3 retail MAIN. Native calls at 0x80018024 in EGSDisplayMonitorInit and 0x800A85D8 in TextInitialize reach this complete body. SF3 loads and stores the halfword gCameraID at GP+0xC. Camera storage and defaults are runtime BSS, and GsInitCoordinate2 is an already-owned PsyQ export; none adds separate credit."
     },
     {
       "name": "EGSDisplayTransformWorldPointToScreen",
@@ -1635,6 +2201,97 @@
       "unowned_alignment_pad": {"bytes": 12}
     },
     {
+      "name": "ParticleGrenadeLauncher",
+      "source_path": "src/recovered/particle_grenade_launcher.c",
+      "address": "0x80073798",
+      "size": 988,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": ["--expand-div"],
+      "linker_symbols": {
+        "gameObjectsInfo": "0x80121BFC",
+        "gGobjArray": "0x80121C00",
+        "menuId_14D4": "0x8012E2C4",
+        "ssLinkedGobjB": "0x80122044",
+        "WeaponGetTip": "0x80065980",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027D88",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "ParticlePoolAllocate": "0x8006F2F4"
+      },
+      "unowned_alignment_pad": {"bytes": 4},
+      "target_sha256": "6613f92a91d89a67b51b7a52bc86d2cf9aa0999bf4e0147ff9954940b0ca76c1",
+      "source_provenance": "Independently authored SF3 reconstruction refined from a preserved retail draft. The complete USA MAIN routine matches, with four native callers and four owned direct callees."
+    },
+    {
+      "name": "iMovementGobjShouldExitCrawl",
+      "source_path": "src/recovered/i_movement_gobj_should_exit_crawl.c",
+      "address": "0x8006C044",
+      "size": 736,
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "EGSGeometryINT_PointProjectOnFacePlaneAlongY": "0x80028C34"
+      },
+      "target_sha256": "75c7e33c4ccec5824a78d6127537481d5ecabef46d67bf88e5ec255dca6fb11d",
+      "source_provenance": "MIT-licensed SF2 matched C, sf2_movement_should_exit_crawl.c at a18605ca89055e81fd2c170ff4a42253bd65e8ae (blob 2233ed689e5003e6bacbfda80adba0b369cf38b0); independently exact against SF3 USA MAIN, with a retail call at 0x8006C944. The following 2352-byte routine at 0x8006C324 remains unmatched."
+    },
+    {
+      "name": "EGSDisplayCalculateHMDTerrainLighting",
+      "source_path": "src/recovered/egs_display_calculate_hmd_terrain_lighting.c",
+      "address": "0x800194A8",
+      "size": 524,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": ["--expand-div"],
+      "linker_symbols": {
+        "EGSFrameGetPosition": "0x800257A8",
+        "EGSDisplayPointColor": "0x8001C1EC"
+      },
+      "unowned_alignment_pad": {"bytes": 4},
+      "target_sha256": "f840534354cbd1be878ed46ca0b5abe1714be0d40a88fbefda7d22a3699ec1df",
+      "source_provenance": "MIT-licensed SF2 matched C, sf2_sweep_round33.c at 67eca5b3ef3f81f974f5f954f6c8be3c6e65728f (blob 344fbbf0479d5e86cb539557f9585b13b73e084f); independently exact against SF3 USA MAIN with verified SF3 callees."
+    },
+    {
+      "name": "iPlayerHandleWeapons",
+      "source_path": "src/recovered/i_player_handle_weapons.c",
+      "address": "0x8003F9B8",
+      "size": 624,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": ["--dont-force-G0"],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gExeTick": "0x80122354",
+        "playerWeaponActionPending": "0x80122348",
+        "playerWeaponActionReady": "0x80132B7C",
+        "gPlayerActionRecordA": "0x80121D5C",
+        "gPlayerActionRecordB": "0x80121D68",
+        "LOSGetOverrideValue": "0x80085B80",
+        "SysPostMessage": "0x8002B608",
+        "playerWeaponActionUpdate": "0x8003EBAC"
+      },
+      "target_sha256": "f9ff6bf24d23e92444b36a5979394c738d9ff44a1b51c8a3f943b11e18aeeea7",
+      "source_provenance": "MIT-licensed SF2 matched C, sf2_player_handle_weapons.c at 67eca5b3ef3f81f974f5f954f6c8be3c6e65728f (blob bb93e6d9c0b1bb05d917d2f4e33893a3dc75d90a); adapted action IDs and message cases to SF3 retail. Independently exact against SF3 USA MAIN."
+    },
+    {
+      "name": "playerWeaponActionUpdate",
+      "source_path": "src/recovered/player_weapon_action_update.c",
+      "address": "0x8003EBAC",
+      "size": 1124,
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "gMultiPlayerFlag": "0x80122374",
+        "sf3_joystick_actor_0": "0x8012D79C",
+        "sf3_joystick_actor_1": "0x8012DD30",
+        "gGobjArray": "0x80121C00",
+        "gameObjectsInfo": "0x80121BFC",
+        "npcGetActive": "0x8007A2AC",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027D88",
+        "TargetViewConeCheck": "0x800501DC",
+        "ratan2": "0x800F2FC0",
+        "CASRequestAction": "0x80043DC4"
+      },
+      "unowned_alignment_pad": {"bytes": 12},
+      "target_sha256": "3cba2ca9bdcf191bc2fdaa5b16833590a6c3174f782645544a26d660613198eb",
+      "source_provenance": "MIT-licensed SF2 matched C, sf2_player_weapon_action_update.c at 67eca5b3ef3f81f974f5f954f6c8be3c6e65728f (blob 30bd43f627c4a31ca3587d41a14844c2523901d1); adapted to SF3 retail action IDs and weapon field offsets. Independently exact against SF3 USA MAIN."
+    },
+    {
       "name": "PlayerKnifeTaserCAS",
       "address": "0x8003F010",
       "size": 384,
@@ -2085,6 +2742,22 @@
       "unowned_alignment_pad": {"bytes": 8}
     },
     {
+      "name": "EdgeGobjUpdateAfterDisplay",
+      "address": "0x800BFF20",
+      "size": 780,
+      "source_path": "src/recovered/edge_gobj_update_after_display.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "iEdgeGobjExtractEdgesFromNearFaces": "0x800C03FC"
+      },
+      "target_sha256": "97ed9eb8347e6d691fc1933fd6d01328a2139a9a332f649615fd2e3bf953735d",
+      "unowned_alignment_pad": {"bytes": 4},
+      "sf2_source_commit": "ca44d29d1d38c6335ea2fc5a68fc87664fc74193",
+      "source_project": "sf2",
+      "source_provenance": "Adapted from the MIT-licensed SF2 source blob ad2c5a51003c5daa0b8331cd977dcf4feb96bee1 with the SF3 actor work pointer at offset 0x120. The packed MAIN call at 0x8006ADDC and the existing iEdgeGobjExtractEdgesFromNearFaces binding verify the full extent through 0x800C022C."
+    },
+    {
       "name": "EdgeGobjUpdateBeforeCollision",
       "source_path": "src/recovered/edge_gobj_update_before_collision.c",
       "source_project": "sf3_reconstruction",
@@ -2344,6 +3017,22 @@
       "source_project": "sf2",
       "source_provenance": "SF2 source shape (claude/sf2-main-a sf2_i_interface_weapon_place.c) adapted to SF3 (+4 field offsets, weapon-14 x-12 tail). x set in an else branch and 'x - 18' in a block temp give retail's register allocation.",
       "unowned_alignment_pad": {"bytes": 12}
+    },
+    {
+      "name": "InterfaceSetupGrid",
+      "source_path": "src/recovered/interface_setup_grid.c",
+      "address": "0x80064858",
+      "size": 276,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayBuildLineF": "0x80012D8C"
+      },
+      "target_sha256": "86620f619eb65b4534e0d2903adb94fa5ba667c338cb4a7bd50443a01d151d2d",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "source_provenance": "MIT SF2 InterfaceSetupGrid at a3138425 (source blob dc88e0f2f494f3d8a1d32894217e1ad8d6d44d8c). Packed retail MAIN callers 0x80061F20 and 0x80061F5C pass nine arguments; the loops issue two calls to owned EGSDisplayBuildLineF at 0x80012D8C. The next owned entry InterfaceAnimateBorder begins at 0x8006496C; 12 bytes of linked section fill carry no credit."
     },
     {
       "name": "InterfaceAnimateBorder",
@@ -4747,6 +5436,36 @@
       "commentary_pending": true
     },
     {
+      "name": "ssNearestChainObjectUpdate",
+      "source_path": "src/recovered/ss_nearest_chain_update.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B5924",
+      "size": 380,
+      "target_sha256": "4caff635d7ecf34ad190c7128260c926a9bc691ee98fbd49129f714251dccc84",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,ssScriptSelectedItem"
+      ],
+      "linker_symbols": {
+        "gameObjectsInfo": "0x80121BFC",
+        "gPlayerInfo": "0x8012D79C",
+        "ssScriptSelectedItem": "0x80121E40",
+        "ssNearestChainId": "0x80122060",
+        "ssNearestChainPrevId": "0x80122062",
+        "ssNearestChainValid": "0x8012205E",
+        "ssNearestChainDistance": "0x80122064",
+        "ObjectIDGetFuzzyXZDistance": "0x800B58C8",
+        "ObjectRadarRemove": "0x800453C0",
+        "_gp": "0x80121938"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "source_provenance": "Independently authored for SF3 from the USA retail executable. The authored name is not MAP-attested. The owned wrapper JAL at 0x800B5AB0 and the native script command table bind the complete body."
+    },
+    {
       "name": "ssNearestChainObjectWithin",
       "source_path": "src/recovered/ss_nearest_chain.c",
       "source_project": "sf3_reconstruction",
@@ -5321,6 +6040,39 @@
       "unowned_alignment_pad": {"bytes": 8}
     },
     {
+      "name": "iTextConvertCharToSprite",
+      "source_path": "src/recovered/text_convert_char_to_sprite.c",
+      "source_project": "sf2",
+      "sf2_source_commit": "867cb724d3b3c6ec0850dc1b72f5a98e366a0b6f",
+      "address": "0x800AB6CC",
+      "size": 396,
+      "target_sha256": "6161c9f969c29bd6b3ba82fcbcb51839175b828b68e32f4e2f5b9a6459e37c00",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "iTextGetCharUVCoords": "0x800AB598",
+        "mMiniLetterCoords": "0x8010D9F0",
+        "mMiniNumberCoords": "0x8010DA40",
+        "mMiniColonCoords": "0x80121FD0",
+        "mMiniPeriodCoords": "0x80121FD4",
+        "mMiniQuestionCoords": "0x80121FD8",
+        "mMiniExclamationCoords": "0x80121FDC",
+        "mMiniSingleQuoteCoords": "0x80121FE0",
+        "mMiniQuoteCoords": "0x80121FE4",
+        "mMiniCommaCoords": "0x80121FE8",
+        "mMiniDashCoords": "0x80121FEC",
+        "mMiniUnderscoreCoords": "0x80121FF0"
+      },
+      "rdata_address": "0x8010DCD8",
+      "rdata_sha256": "d11db6f6f99b678a335cdc40b34cc05297b79d6650f78c47a5f7c169e25459cb",
+      "source_provenance": "Ported from the published SF2 project source at 867cb724. Native SF3 callers at 0x800A9310 and 0x800AAF00 bind the complete helper. The PSX build independently matches the 396-byte US function and its 360-byte jump table within already-owned jtbl_8010DA98. Empty register constraints preserve the scaled table indices and native UV/spacing schedule. No new data, SDK or regional credit.",
+      "unowned_alignment_pad": {"bytes": 4}
+    },
+    {
       "name": "iTextGetCharUVCoords",
       "source_path": "src/recovered/text_get_char_uv_coords.c",
       "source_project": "sf3_reconstruction",
@@ -5372,6 +6124,20 @@
       },
       "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iPlasmaHotspot: name from the SF2 prototype SYPHON.MAP (same 504-byte size and three rand calls as SF2 0x800BC7BC); seeds random hotspot values inside the plasma's hotspot rectangle (second buffer when the flag bit is set). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail.",
       "unowned_alignment_pad": {"bytes": 8}
+    },
+    {
+      "name": "PlasmaRun",
+      "address": "0x800C54EC",
+      "size": 848,
+      "source_path": "src/recovered/plasma_run.c",
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "e703f89c24efd085ae4c8a76330ae7d0e9f4bc4b484a4346deac992c0a53c733",
+      "linker_symbols": {
+        "iPlasmaHotspot": "0x800C52F4",
+        "DrawSync": "0x800F4098",
+        "LoadImage": "0x800F42AC"
+      },
+      "source_provenance": "MIT-licensed SF2 matched C, sf2_plasma_run.c at a6539fc9af38e2d6dc1ac03269dcb7118602c4b2 (blob 403cb42401beb35de53cb818a73c6cb3b5cf733d); adapted to the SF3 recovered header and existing native plasma layout. Independently exact against SF3 USA MAIN."
     },
     {
       "name": "iEdgeCheckYRange",
@@ -6107,6 +6873,28 @@
       },
       "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). FriendlyGobjUpdateAfterCollision: name from the SF2 SYPHON.MAP counterpart (calls iCollisionGobj2HotBoxes then CollisionClearFakeFaces on the scratchpad stack; same size 76). Callee iCollisionGobj2HotBoxes named from the same MAP. Uses the shared SF_SCRATCHPAD_CALL macro pair (sf3/scratchpad.h). Compiled with gcc-2.7.2-psx. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail.",
       "unowned_alignment_pad": {"bytes": 4}
+    },
+    {
+      "name": "iFacelistTransformEmdGameObjectFaces",
+      "source_path": "src/recovered/face_list_transform_emd.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800BC194",
+      "size": 1220,
+      "target_sha256": "1daf172f1b9923300dafb282b05ad06d52fb8a5440a41438ba288f6c618abcca",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "PushMatrix": "0x800F3B10",
+        "SetRotMatrix": "0x80101CAC",
+        "SetTransMatrix": "0x80101C5C",
+        "RotTransSV": "0x80102FA4",
+        "ApplyRotMatrix": "0x80101C7C",
+        "PopMatrix": "0x800F3BB4"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "source_provenance": "MIT SF2 iFacelistTransformEmdGameObjectFaces at f7c7a638 (blob 43b54f7f2ee9e4e1f0a3e537b73b16d7748602fc). SF3 uses object-data offsets 0x120 and 0xF8. The packed US body lies between iFaceListNegateY and iFaceListCollectGameObjectPolys. All six SDK call targets, the native return and its delay slot are verified. Twelve trailing assembler alignment bytes are excluded."
     },
     {
       "name": "iFaceListCollectGameObjectPolys",
@@ -31158,6 +31946,33 @@
       "behavior_notes": "SetONLYobservedloadedBYTE1; genuineparentA1produceridentifiesentry; no setteralias/calleecredit."
     },
     {
+      "name": "StallFadeCallback",
+      "address": "0x8002C1D4",
+      "size": 88,
+      "source_path": "src/recovered/stall_fade_callback.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [
+        "-G16"
+      ],
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gCameraArray,sf3_first_camera_flags"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gStallFaded": "0x80122294",
+        "gCameraArray": "0x80123660",
+        "sf3_first_camera_flags": "0x80123666",
+        "EGSDisplayInfraredOff": "0x800198C0"
+      },
+      "target_sha256": "695148798a955b0a09396d56e9ec4f593a9bc5a568d04208af66a1316f19c199",
+      "sf2_prototype_address": "0x8002B398",
+      "source_project": "sf3",
+      "source_commit": "41e880d8b5cc2a660aabc85a1b0489ae7a6d91cb",
+      "source_provenance": "Restored the project-authored SF3 reconstruction from 41e880d. Native SysStall materializes this entry at 0x8002C28C/0x8002C290 and passes it to InterfaceSetDoneCallback at 0x8002C294. SF2 disc4 SYPHON.MAP corroborates the callback name and ordering. The eight compiler pad bytes are excluded; the next native function is SysStall.",
+      "unowned_alignment_pad": {"bytes": 8}
+    },
+    {
       "name": "SysStall",
       "address": "0x8002C22C",
       "size": 224,
@@ -34060,6 +34875,23 @@
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_interface_set_sniper_doodads.c (SF2 agent source) with SF3 offsets (224->248, 96->100); name from SF2 disc4 SYPHON.MAP.",
       "unowned_alignment_pad": {"bytes": 12}
+    },
+    {
+      "name": "iInterfaceAddMessageWindow",
+      "source_path": "src/recovered/interface_add_message_window.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800637DC",
+      "size": 148,
+      "target_sha256": "660f5f7f315b718930f6c31a197601a7b8efbbd1f1ffc7ff4109d4cf2b9c9912",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "TextAddWindow": "0x800A8700",
+        "TextSetWindowBackground": "0x800A8B8C"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "source_provenance": "Independently authored for SF3 from the USA retail executable. The existing InterfaceMessage caller binds the entry with its native JAL at 0x800638AC and supplies the existing name. Both text calls bind already matched MAIN entries."
     },
     {
       "name": "InterfaceMessage",
@@ -39687,6 +40519,27 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_path_object_is_at_closest_point.c (SF2 main-a agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "PathHandleEx",
+      "address": "0x8003AD70",
+      "size": 1032,
+      "source_path": "src/recovered/path_handle_ex.c",
+      "compiler": "gcc-2.7.2-psx",
+      "unowned_alignment_pad": {"bytes": 8},
+      "target_sha256": "6026fbfb08e66c485185d7c61b3fec698f09f222d0283a5a682b70a897c04501",
+      "linker_symbols": {
+        "LevelGetPathInfo": "0x8002DF1C",
+        "EGSAnimGetFrame": "0x800182D4",
+        "EGSFrameGetPosition": "0x800257A8",
+        "EGSGeometryINT_GetDistancePointToPoint": "0x80027C44",
+        "PathSetPositionToPoint": "0x8003ABB4",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "EGSMathFIXMul": "0x80010654",
+        "EGSFrameSetOrientation": "0x80025B64",
+        "GameSysRequestMove": "0x8002D5D0"
+      },
+      "source_provenance": "Independently authored against SF3 US retail MAIN. Native direct calls resolve to nine previously owned MAIN implementations. The eight fill bytes following the linked body are not credited."
+    },
+    {
       "name": "PlayerCASInit",
       "address": "0x8003B178",
       "size": 268,
@@ -39807,6 +40660,30 @@
       "unowned_alignment_pad": {"bytes": 8}
     },
     {
+      "name": "iPlayerRegisterPushForce",
+      "address": "0x8003CBE4",
+      "size": 1600,
+      "source_path": "src/recovered/i_player_register_push_force.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": ["--dont-force-G0"],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "D_8010CB50": "0x8010CB50",
+        "D_80121DEC": "0x80121DEC",
+        "EdgeGobjGetUpdatedJumpUpGrabEdge": "0x800C110C",
+        "CollisionGobj2ConstrainingEdge": "0x80092460",
+        "SysPlaySong": "0x8008FA58",
+        "EGSMathFIXMul": "0x80010654",
+        "EGSMathFIXDiv": "0x80010698",
+        "SquareRoot12": "0x800F9204"
+      },
+      "target_sha256": "081ad743b7f2fc61775527490105f032ec3c518c7d63d00b2813f78fe8a738b8",
+      "sf2_prototype_address": "0x8003BDA0",
+      "sf2_source_commit": "5b03e6aa82464ba6670b36cd001265565063f34f",
+      "source_project": "sf2",
+      "source_provenance": "Adapted from the MIT-licensed SF2 source blob 70b6462dba656310deaa5bd5d3e19641a501e06c. The SF3 PlayerJumpCASAnimCB call at 0x8003D2EC binds the entry, and the next owned function starts at 0x8003D224. The SF3 data and call bindings reproduce all 1600 retail bytes."
+    },
+    {
       "name": "PlayerJumpUpPrepareCASAnimCB",
       "address": "0x8003D224",
       "size": 124,
@@ -39915,6 +40792,47 @@
       "source_project": "sf2",
       "source_provenance": "Ported from SF2 src/recovered/sf2_player_open_door_casanim_cb.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP.",
       "unowned_alignment_pad": {"bytes": 4}
+    },
+    {
+      "name": "PlayerCameraModeCAS",
+      "address": "0x8003E48C",
+      "size": 1532,
+      "source_path": "src/recovered/player_camera_mode_cas.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": ["--absolute-externs=gGobjArray,gPlayerInfo,gOtherPlayerInfo"],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gGobjArray": "0x80121C00",
+        "gPlayerInfo": "0x8012D79C",
+        "gOtherPlayerInfo": "0x8012DD30",
+        "D_80109E58": "0x8010CB60",
+        "D_80109E68": "0x8010CB70",
+        "D_80109E78": "0x8010CB80",
+        "JoystickSetCamtrollerModeHang": "0x80057798",
+        "EGSDisplayDeleteAnim": "0x80012E84",
+        "CameraSetTarget": "0x8002FCD0",
+        "gameCameraSetFollowMaxAcceleration": "0x80036DA4",
+        "gameCameraSetFollowSpringiness": "0x80036B14",
+        "GameCameraPushStackValue": "0x800372A0",
+        "GameCameraPopStackValue": "0x800373C8",
+        "EGSDisplayAddAnim": "0x80012DE8",
+        "CASRequestAction": "0x80043DC4",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "npcCrouchRelease": "0x80089DE8",
+        "EGSMathFIXMul": "0x80010654",
+        "JoystickSetCamtrollerModeInteraction": "0x80057B30",
+        "MovementGobjRequestTeleport": "0x8006D0B8",
+        "movementExecuteResetFunction_ByDirection": "0x8006D2FC",
+        "JoystickCameraRequestCutToBehind": "0x80057524",
+        "SysPostMessage": "0x8002B608"
+      },
+      "target_sha256": "a31014c2dd6f5e5960cb41ffbb4ebf7f425e77c7e73fba0e0a7af0c5565c88cc",
+      "rdata_address": "0x8010CDA8",
+      "rdata_sha256": "f4473eda83adda7da23bdbebc8cdeac03aefe88138a3808e5bb4f14101cf0310",
+      "unowned_alignment_pad": {"bytes": 4},
+      "sf2_source_commit": "ca44d29d1d38c6335ea2fc5a68fc87664fc74193",
+      "source_project": "sf2",
+      "source_provenance": "Adapted from the MIT-licensed SF2 source blob 44206c30b0b2584db4c6c0ab2c4730f32e818c69. Packed MAIN binds slot 7 of iCASProcessAnimDep's table at 0x80115EE4 to this callback. The SF3 event branches, data and providers reproduce the full 1532-byte body and all 105 switch entries. The table receives no new data credit."
     },
     {
       "name": "IRModeCB",
@@ -41155,6 +42073,40 @@
       "source_provenance": "Ported from SF2 src/recovered/sf2_i_egsdisplay_sort_screen_irlight.c (SF2 agent source); name from SF2 disc4 SYPHON.MAP."
     },
     {
+      "name": "EGSDisplaySortFogScrim",
+      "address": "0x80013D44",
+      "size": 784,
+      "source_path": "src/recovered/egs_display_sort_fog_scrim.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": ["--dont-force-G0"],
+      "target_sha256": "2347fe96ce954567a058a7dd5889593da30b0695ca6a09001c24e5eb4af21dbd",
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "sf_fog_scrim_info_word": "0x80122200",
+        "gEGSIdentityMatrix": "0x8010F0D0",
+        "gCameraArray": "0x80123660",
+        "scrimViewSlot": "0x80123660",
+        "scrimProjection": "0x80123664",
+        "scrimCameraFlags": "0x80123664",
+        "scrimViewMode": "0x80123678",
+        "scrimViewMatrix": "0x8012367C",
+        "GsOUT_PACKET_P": "0x80142EDC",
+        "scrimPacketOut": "0x80142EDC",
+        "GsSetProjection": "0x800F3140",
+        "GsSetView2": "0x800F6F70",
+        "EGSDisplaySetupGTE": "0x8001084C",
+        "iegsDisplay_800213C8": "0x800213C8",
+        "GetTPage": "0x800F75D0",
+        "SetDrawTPage": "0x800F6ED0",
+        "EGSMiscMemcpy": "0x80010750",
+        "sf_scrim_add_packet": "0x80013114",
+        "memset": "0x800F6F00",
+        "EGSDisplaySortScreenOverlay": "0x80013B80"
+      },
+      "source_project": "sf2",
+      "source_provenance": "MIT SF2 src/recovered/sf2_display_fog_scrim.c (blob e73b3b9828ad4da1d548d6c5604c11950a47eabe), independently matched to the complete SF3 retail MAIN body with native call and data bindings. Incoming calls at 0x80014B58 and 0x80014BF0. GetTPage is a pinned native PsyQ address, not a credited SDK body in SF3."
+    },
+    {
       "name": "EGSDisplayFogSort",
       "address": "0x80014258",
       "size": 116,
@@ -41467,6 +42419,20 @@
       "sf3_demo_ntsc_address": "0x800536D4",
       "sf3_demo_pal_s_address": "0x80052518",
       "unowned_alignment_pad": {"bytes": 12}
+    },
+    {
+      "name": "iJoystickConvertBetweenXZCameraRelativeVectorAndXZWorldVector",
+      "address": "0x80052CAC",
+      "size": 840,
+      "source_path": "src/recovered/i_joystick_convert_xz_camera_relative_vector.c",
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "16f13f9af3d6e6929f84ea5d932a752442c82e5bdf332f6d854a7470b18cd36c",
+      "linker_symbols": {
+        "GTEMath_VectorNormal": "0x80010B14",
+        "EGSMathFIXMul": "0x80010654"
+      },
+      "unowned_alignment_pad": {"bytes": 8},
+      "source_provenance": "MIT-licensed SF2 matched C, sf2_joystick_camera_basis.c at a6539fc9af38e2d6dc1ac03269dcb7118602c4b2 (blob 0585eca8da68454aabf04aaf1f101f623c42d498); adapted to the SF3 recovered header. Independently exact against SF3 USA MAIN."
     },
     {
       "name": "MovementGobjGetPivotPointHeightAboveLowestPoint",
@@ -53516,6 +54482,2584 @@
       "rdata_address": "0x8010D044",
       "rdata_sha256": "d29c320b9d55001b371dc4478cdc5ac617c2173f2169f42842b3c42a982ba51f",
       "target_sha256": "e554e19007fa5db8550abaac62547973c1d0463f19d6976d25ee4b87a6716c91"
+    },
+    {
+      "name": "sf_func_80063224",
+      "source_path": "src/recovered/sf_func_80063224.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80063224",
+      "size": 308,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938"
+      },
+      "source_provenance": "SF3 retail SCUS_946.40 disassembly; fresh C (claude match-main round 9)",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "da2a67c4338a3f93bfabb557dffda522fa3330e99b5cc7fe50c88ef8ca9f48ee"
+    },
+    {
+      "name": "sf_func_8004B438",
+      "source_path": "src/recovered/sf_func_8004b438.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8004B438",
+      "size": 532,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "CASRequestAction": "0x80043DC4",
+        "_gp": "0x80121938",
+        "gPlayerInfo": "0x8012D79C",
+        "gWeaponPickupAmmo": "0x80132B7C",
+        "gameObjectsInfo": "0x80121BFC",
+        "sf_func_8004AC88": "0x8004AC88",
+        "sf_gPlayer2Info": "0x8012DD30"
+      },
+      "source_provenance": "SF3 retail SCUS_946.40 disassembly; fresh C (claude match-main round 9)",
+      "original_stack_overrun_evidence": "SF3 retail 0x8004B438 (publisher-verified from SCUS_946.40): frame 40 bytes (addiu sp,sp,-40); outgoing args sp+0..15, local x at sp+16, local y at sp+20, saved s0 sp+24, s1 sp+28, s2 sp+32, ra sp+36. When aim+1948 != 0 retail loads aim+1956..1968 and stores them to sp+16,20,24,28 (overwriting y and the s0/s1 save slots), and loads aim+2004..2016 into sp+20,24,28,32 (overwriting the s0/s1/s2 save slots); the epilogue then restores s0-s2 from the overwritten slots. The frame has only 8 bytes of locals, so the 16-byte record copy into a 4-byte int local is the original code's overrun, not an undersized declaration.",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "acbe2b8ae84d851b70f449df7f54db6f9f30e3bde69954c32c40e3d4eca12dac"
+    },
+    {
+      "name": "iMovementCharacterRelative",
+      "source_path": "src/recovered/i_movement_character_relative.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8006D548",
+      "size": 828,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "CASRequestAction": "0x80043DC4",
+        "FriendlyGobjEdgeProcess": "0x800C0C88",
+        "_gp": "0x80121938",
+        "gGobjArray": "0x80121C00",
+        "gPlayerInfo": "0x8012D79C",
+        "sf_gPlayer2Info": "0x8012DD30"
+      },
+      "source_provenance": "SF2 claude/sf2-match-main d406acf twin (opcode shape identical), ported to SF3 (claude match-main round 9). Whole function rebuilds byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "3937c2859d3bfa3cba599e181399226ecebd7088a1649ce00962a147e354a7f0"
+    },
+    {
+      "name": "iTargetGobjGetRandomNearbyPoint",
+      "source_path": "src/recovered/i_target_gobj_get_random_nearby_point.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8004FE38",
+      "size": 932,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "EGSMathFIXMul": "0x80010654",
+        "_gp": "0x80121938",
+        "rand": "0x800F6F60"
+      },
+      "source_provenance": "SF2 claude/sf2-match-main d406acf twin (opcode shape identical), ported to SF3 (claude match-main round 9). Whole function rebuilds byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "0b2d3423f5e668ba9e96a7de2d0e90b4c63c015027d041dc7602b96d9b5e577a"
+    },
+    {
+      "name": "iJoystickHandleLongJump",
+      "source_path": "src/recovered/i_joystick_handle_long_jump.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800564AC",
+      "size": 936,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "CASRequestAction": "0x80043DC4",
+        "EGSMathFIXMul": "0x80010654",
+        "EdgeGobjGetUpdatedGrabEdge": "0x800C1048",
+        "FriendlyGobjEdgeProcess": "0x800C0C88",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "JoystickGobjIsStrafeKeyPressedAndInPureStrafe": "0x8005182C",
+        "_gp": "0x80121938",
+        "particleTaserState": "0x80122514",
+        "sf3_pause_object_mode": "0x80066E58"
+      },
+      "source_provenance": "SF2 claude/sf2-match-main d406acf twin (opcode shape identical), ported to SF3 (claude match-main round 9). Whole function rebuilds byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "f3d75d792c492c8e36161588bc799459cb0946c59d9292e387ad313a94757aee"
+    },
+    {
+      "name": "MovementLongJumpCASAnimCB",
+      "source_path": "src/recovered/movement_long_jump_cas_anim_cb.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8006E6E4",
+      "size": 884,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "D_8010D4BC": "0x8010D4BC",
+        "D_8010D4CC": "0x8010D4CC",
+        "EGSMathFIXMul": "0x80010654",
+        "MovementBasicInfoReset": "0x80068874",
+        "_gp": "0x80121938",
+        "gGobjArray": "0x80121C00",
+        "gPlayerInfo": "0x8012D79C",
+        "iMovementGobjGetIntendedXZMoveDir": "0x8006821C",
+        "sf_func_80041190": "0x80041190",
+        "sf_gPlayer2Info": "0x8012DD30"
+      },
+      "source_provenance": "SF2 claude/sf2-match-main d406acf twin (opcode shape identical), ported to SF3 (claude match-main round 9). Whole function rebuilds byte-exact against SF3 retail.",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "16b859f0a57a8f54a61534420e6cfc93eded8b33ff222e90f5aa3c6da748a82b"
+    },
+    {
+      "name": "iFriendlyGobjClassifyEdge",
+      "source_path": "src/recovered/i_friendly_gobj_classify_edge.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800BD298",
+      "size": 848,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938"
+      },
+      "source_provenance": "SF2 claude/sf2-match-main 7458bee twin (opcode shape identical), ported by claude match-main round 10, unchanged",
+      "target_sha256": "16bcac3f56df5b4e943d48be7c59f94eebb771a81abe34aac9c6984794bebdec"
+    },
+    {
+      "name": "GobjLOSLoop",
+      "source_path": "src/recovered/gobj_los_loop.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8009CB28",
+      "size": 816,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "D_80121EFC": "0x80121EFC",
+        "D_801226A4": "0x801226A4",
+        "D_801226B8": "0x801226B8",
+        "D_80139C2C": "0x80139C2C",
+        "EGSDisplayLOSSectorPolys": "0x800210B0",
+        "InitBxv": "0x8009B464",
+        "LOSOnScreen": "0x8009C6D8",
+        "LOSRotBoxV": "0x8009BF70",
+        "LOSSetupGTE": "0x8009C750",
+        "LOSVectorNormal": "0x8009C56C",
+        "_gp": "0x80121938",
+        "losAnimFace": "0x80139C70",
+        "losEndPointZ": "0x801226BC",
+        "losHitArray": "0x801393D0",
+        "losHitCount": "0x80122678",
+        "losLine": "0x80139CC0",
+        "losWindowCount": "0x8012267C",
+        "losWindowList": "0x80139A10"
+      },
+      "source_provenance": "SF2 claude/sf2-match-main 7458bee twin (opcode shape identical), ported by claude match-main round 10, SF3 symbol names; one documented register hint (list node in $18)",
+      "target_sha256": "fa47dcd16f6229ba7f9ec63fbf68f5d7599001f1602a43ba75e915816c0a7464"
+    },
+    {
+      "name": "InitBxv2",
+      "source_path": "src/recovered/init_bxv2.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8009B074",
+      "size": 1008,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938"
+      },
+      "source_provenance": "SF2 claude/sf2-match-main 7458bee twin (opcode shape identical), ported by claude match-main round 10, unchanged",
+      "target_sha256": "02e8868d985c61fcff2c5f62d513585499d08262e7cc363e53d1769ddb2bb329"
+    },
+    {
+      "name": "iDrawGrenadeCursor",
+      "source_path": "src/recovered/i_draw_grenade_cursor.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8005CDA0",
+      "size": 1040,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "D_8010D2B0": "0x8010D2B0",
+        "D_8010D2C0": "0x8010D2C0",
+        "EGSDisplaySetupTransformWorldToScreen": "0x80013AF0",
+        "EGSDisplayTransformWorldToScreen": "0x800107B4",
+        "EGSMathFIXMul": "0x80010654",
+        "OuterProduct12": "0x800F3DC0",
+        "_gp": "0x80121938",
+        "gSystemTick": "0x801223B8",
+        "rand": "0x800F6F60",
+        "rcos": "0x800F92A4",
+        "rsin": "0x800F9344"
+      },
+      "source_provenance": "SF2 claude/sf2-match-main 7458bee twin (opcode shape identical), ported by claude match-main round 10; SF3 offsets +0xF8 / +4972 and symbol names",
+      "target_sha256": "92ce5b0bb6e2927e30ab06037419440d3b2359819923d13f0dff3d4f9694a8fa"
+    },
+    {
+      "name": "CameraPrepareForDisplay",
+      "source_path": "src/recovered/camera_prepare_for_display.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80031A48",
+      "size": 208,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gCameraOriginalProjections"
+      ],
+      "linker_symbols": {
+        "EGSFrameGetMatrix": "0x80024E28",
+        "_gp": "0x80121938",
+        "gCameraList": "0x80122320",
+        "gCameraOriginalMatrices": "0x8012D120",
+        "gCameraOriginalProjections": "0x8012B58C",
+        "iCameraScale": "0x80031BBC"
+      },
+      "source_provenance": "own C in the SF1 counterpart form (sub_8001AF64, claude/sf1-match-main d8fe596), claude match-main round 10",
+      "target_sha256": "5fe9034c87edb9954487d8767c81316f2843c574f7a3e6a10ee2648dab8bfd54"
+    },
+    {
+      "name": "CobjHandleHotBox",
+      "source_path": "src/recovered/cobj_handle_hot_box.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8009A0D0",
+      "size": 988,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "ApplyMatrixLV": "0x800F3C60",
+        "SysPostMessage": "0x8002B608",
+        "_gp": "0x80121938"
+      },
+      "source_provenance": "fresh C by claude match-main round 10 (SF1 CobjHandleHotBox counterpart form, claude/sf1-match-main d8fe596)",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "7a8d27eee017d385bfe0f184811cb05915ca9c20421456cf48b7ec11a601cdc1"
+    },
+    {
+      "name": "SysPlaySong",
+      "source_path": "src/recovered/sys_play_song.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8008FA58",
+      "size": 640,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "D_801389B0": "0x801389B0",
+        "_gp": "0x80121938",
+        "gSystemTick": "0x801223B8",
+        "iSndCalcVolPan": "0x8008F60C",
+        "mLoopSongUpdateCounter": "0x80121EE4",
+        "mLoopSongUpdateList": "0x801388D0",
+        "mSndBankList": "0x80138878",
+        "snd_IsSoundALooper": "0x800FC9F0",
+        "snd_PlaySoundVolPan": "0x800FC2D8"
+      },
+      "source_provenance": "fresh C by claude match-main round 10",
+      "target_sha256": "c7f1b1548819bb203eafe5420e21c56d725a8a01b0ccce86dd7d27088a23e68a"
+    },
+    {
+      "name": "iCollisionAddFaceToList",
+      "source_path": "src/recovered/i_collision_add_face_to_list.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800BAA48",
+      "size": 1164,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gGobjArray": "0x80121C00",
+        "gameObjectsInfo": "0x80121BFC",
+        "iCollisionCopy_tEGSAnimFace_To_tEGSFace": "0x800BA8D4"
+      },
+      "source_provenance": "SF2 claude/sf2-match-main 8531ddb twin (opcode shape identical), ported by claude match-main round 10, unchanged",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "729581cdf930bda0a7bbbaa66c24bcc66dfbb608ee18ef477f85a9802538a235"
+    },
+    {
+      "name": "iDrawTargetCursor",
+      "source_path": "src/recovered/i_draw_target_cursor.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8005BFD0",
+      "size": 1336,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "rand": "0x800F6F60"
+      },
+      "source_provenance": "SF2 claude/sf2-match-main 8531ddb twin (opcode shape identical), ported by claude match-main round 10; SF3 offsets +3276 / +88 / +0xF8",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "95bbf39781f8772a999861bdf27837bee3798862a22c5dbead7dddee72945094"
+    },
+    {
+      "name": "iJoystickUpdateRetreatState",
+      "source_path": "src/recovered/i_joystick_update_retreat_state.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800559C4",
+      "size": 448,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "source_provenance": "SF2 SYPHON.MAP name by position (iJoystickGobjPrepareGetBehind -> iJoystickUpdateRetreatState); fresh C from the SF3 disassembly, copilot sweep round 8",
+      "target_sha256": "deec1f0cf0ee38ed1db8d66a8ca3a31d7e13b8a5fdb2ceccff7065034cb23739"
+    },
+    {
+      "name": "ParticleBuildGlass",
+      "source_path": "src/recovered/particle_build_glass.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80074F1C",
+      "size": 716,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "rand": "0x800F6F60",
+        "ratan2": "0x800F2FC0",
+        "SquareRoot0": "0x800F9174",
+        "particleGlassTexture": "0x80074C74"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name; fresh C from the SF3 disassembly, copilot sweep round 8",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "9e78d620f7aed1c4c979ac729d57d34427afa86d12732f3129a6f4f21d53e8d1"
+    },
+    {
+      "name": "VIRTUALObjDispatch",
+      "source_path": "src/recovered/virtual_obj_dispatch.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800493B4",
+      "size": 792,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gameObjectsInfo": "0x80121BFC",
+        "gGobjArray": "0x80121C00",
+        "gExeTick": "0x80122354",
+        "gPlayerInfo": "0x8012D79C",
+        "ObjectIDGetPosition": "0x80044FA4",
+        "JoystickSetCamtrollerModeFixedPosition": "0x8005789C",
+        "JoystickCameraRequestGetBehind": "0x80057418",
+        "ObjectTeleportPlayer": "0x80048E70",
+        "func_8002E24C": "0x8002E24C",
+        "func_80168288": "0x80168288"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name; fresh C from the SF3 disassembly, copilot sweep round 8",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "e9e3fbfbbe51b7b2b613b42ccfadf01412f14bc2a0a53681369dc0cef0165ece"
+    },
+    {
+      "name": "WeaponDetermineGrenadeInitialVelocity",
+      "source_path": "src/recovered/weapon_determine_grenade_initial_velocity.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80041688",
+      "size": 840,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "ratan2": "0x800F2FC0",
+        "memset": "0x800F6F00",
+        "RotMatrixYXZ": "0x800F9938",
+        "EGSMathFIXMul": "0x80010654",
+        "func_80041610": "0x80041610",
+        "rand": "0x800F6F60",
+        "sf_func_80041190": "0x80041190"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name; fresh C from the SF3 disassembly, copilot sweep round 8",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "ed1ca393ec71ed9f309bc5126a0be04e38a1e3ce101537245925bc2f270a4a81"
+    },
+    {
+      "name": "iMovementGobjUpdateCASBeforeDisplay",
+      "source_path": "src/recovered/i_movement_gobj_update_cas_before_display.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8006CC54",
+      "size": 860,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gMultiPlayerFlag": "0x80122374",
+        "gPlayerInfo": "0x8012D79C",
+        "gPlayer2Info": "0x8012DD30",
+        "EdgeGobjGetUpdatedGrabEdge": "0x800C1048",
+        "iMovementGobjTurn": "0x8006DB90",
+        "sf_func_8006D884": "0x8006D884",
+        "sf_func_800B2534": "0x800B2534"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name; fresh C from the SF3 disassembly, copilot sweep round 8",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "4f942c5955400dde4ecc11c125c5fbcada7d90fad7fb0220e7c1790b33a10d35"
+    },
+    {
+      "name": "iDrawCrossbowCursor",
+      "source_path": "src/recovered/i_draw_crossbow_cursor.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8005CA30",
+      "size": 880,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "initWord_80121A80": "0x80121A80",
+        "rand": "0x800F6F60",
+        "rcos": "0x800F92A4",
+        "rsin": "0x800F9344"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name; fresh C from the SF3 disassembly, copilot sweep round 9",
+      "target_sha256": "f6d30df171c3278022fdec017074de9f53ce3799210eff29f07d834fd0f126b3"
+    },
+    {
+      "name": "iGameCameraUpdateTargetBasePosition",
+      "source_path": "src/recovered/i_game_camera_update_target_base_position.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80034ABC",
+      "size": 916,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "D_8010C114": "0x8010C114",
+        "EGSMathFIXMul": "0x80010654",
+        "EGSMath_VectorModulus": "0x800231BC",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "CameraSetTarget": "0x8002FCD0",
+        "RotMatrixYXZ": "0x800F9938",
+        "memset": "0x800F6F00"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name; fresh C from the SF3 disassembly, copilot sweep round 9",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "894362b3ca036229d35840c42303854fbfa1a714ad0889b624d297ccb2fcce7a"
+    },
+    {
+      "name": "iAnimateLetterbox",
+      "source_path": "src/recovered/i_animate_letterbox.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80062740",
+      "size": 960,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "iModifyAnimateFactor": "0x8005ED6C",
+        "EGSDisplayAddPoly": "0x80012960",
+        "EGSDisplayDeletePoly": "0x800129C8"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name; fresh C from the SF3 disassembly, copilot sweep round 9",
+      "target_sha256": "19a9dec938580250ebcec09b1ee5296edbe429e0ab711df7b8bac81031a21140"
+    },
+    {
+      "name": "ParticlePoolAllocate",
+      "source_path": "src/recovered/particle_pool_allocate.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8006F2F4",
+      "size": 968,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "D_801224B4": "0x801224B4",
+        "numActiveGroups": "0x8012253C",
+        "numGroups": "0x80122570",
+        "D_80122510": "0x80122510",
+        "particleGroupPool": "0x8012255C",
+        "particleInitFlag": "0x80122528",
+        "numActiveParticles": "0x80122558",
+        "particleInitLife": "0x801224A4",
+        "D_80122550": "0x80122550",
+        "D_801332C0": "0x801332C0",
+        "particleGroupAdd": "0x8006EC94"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name; fresh C from the SF3 disassembly, copilot sweep round 9",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "02bd61770f6dc1649bb659fce72d94c691175d829cad56d1c985e0ca219e1306"
+    },
+    {
+      "name": "TextReplaceString",
+      "source_path": "src/recovered/text_replace_string.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800AAC9C",
+      "size": 988,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "iGetString": "0x800A82D0",
+        "Textstrlen": "0x800A8E00",
+        "iTextAllocateSpriteBlock": "0x800A8E58",
+        "EGSDisplayDeleteChar": "0x8001289C",
+        "EGSDisplayAddChar": "0x80012834",
+        "strlen": "0x800FB5B4",
+        "iTextGetButton": "0x800AB858",
+        "func_800AB6CC": "0x800AB6CC",
+        "iPlaceString": "0x800A8310",
+        "gSystemTick": "0x801223B8",
+        "gTextCamera": "0x80122720"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name; fresh C from the SF3 disassembly, copilot sweep round 9",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "d21f50dff8698b3490d690264ae8bb854c7de6da8de474909a01d8d2f295a9ce"
+    },
+    {
+      "name": "iCobjForceExitFromHotboxesInActiveSectors",
+      "source_path": "src/recovered/i_cobj_force_exit_from_hotboxes_in_active_sectors.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8009A904",
+      "size": 772,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gPlayerInfo": "0x8012D79C",
+        "gLevData": "0x80122430",
+        "gTerrSectorCount": "0x801223B0",
+        "gTerrSector": "0x801223D0",
+        "gCobjDummySector_RotBox": "0x80139B6C",
+        "gCobjDummySector_Gobj": "0x80139C04",
+        "HotboxCallback": "0x800A76AC",
+        "EGSDisplayGetSectorRotBoxList": "0x80016F18",
+        "iHotboxAddToQueue": "0x800A80B8"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name; fresh C from the SF3 disassembly, copilot sweep round 9",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "b75f236124585fae878f4729bb5c0b559ef96afd7e406668feb56e0dd3d83bf5"
+    },
+    {
+      "name": "ParticleFloorObjDispatch",
+      "source_path": "src/recovered/particle_floor_obj_dispatch.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800799A8",
+      "size": 324,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gameObjectsInfo": "0x80121BFC",
+        "gParticleFloorY": "0x80122518",
+        "func_80168288": "0x80168288"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name; fresh C from the SF3 disassembly, copilot sweep round 9",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "7950bcd88a31a5cd7689be676ff995f3db420962f79b2d77a593e54dfdb4f275"
+    },
+    {
+      "name": "iJoystickModifyVirtualStickDestination",
+      "source_path": "src/recovered/i_joystick_modify_virtual_stick_destination.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800526F0",
+      "size": 688,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name; fresh C from the SF3 disassembly, copilot sweep round 9",
+      "target_sha256": "29ae570ce1a5240592c5251b9e5515e77ea56f021f3e03f90eb8782e71405f7e"
+    },
+    {
+      "name": "ObjectBeamLightConsider",
+      "source_path": "src/recovered/object_beam_light_consider.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80047A14",
+      "size": 972,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gameObjectsInfo": "0x80121BFC",
+        "gGobjArray": "0x80121C00",
+        "gExploDir": "0x80116D40",
+        "ObjectBeamSetFlashlightParams": "0x80047984",
+        "EGSMathFIXMul": "0x80010654",
+        "EGSFrameRemoveNode": "0x80024B28",
+        "EGSFrameSetPosition": "0x800258D4",
+        "EGSFrameSetOrientation": "0x80025B64",
+        "EGSFrameAddNode": "0x8002497C"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name; fresh C from the SF3 disassembly, copilot sweep round 9",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "a2760cef25d3a1e7513a354c79aec736e1b0714b111bda04c4444bd155611e47"
+    },
+    {
+      "name": "ParticleFireShow",
+      "source_path": "src/recovered/particle_fire_show.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80072DF4",
+      "size": 924,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {"_gp": "0x80121938", 
+        "gameObjectsInfo": "0x80121BFC",
+        "gGobjArray": "0x80121C00",
+        "gLevelGameObjCount": "0x801222B4",
+        "gTaserGobjID": "0x8012246C",
+        "particleInitFlag": "0x80122528",
+        "sf_particle_fire_direction_8010a820": "0x8010D520",
+        "rand": "0x800F6F60",
+        "ParticleInitLifeColorNoInfrared": "0x8006F944",
+        "ParticleInitEmitterPoint": "0x8006F6BC",
+        "sf3_level_get_path_info_role": "0x8002DF1C",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "particleMakeMask": "0x800751E8",
+        "ParticleInitDirection": "0x8006FAA0",
+        "ParticleInitEffectTexture": "0x80072360"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name; fresh C from the SF3 disassembly, copilot sweep round 9",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "817b53bd6c2db454e4d4426e8bde5fb7c427dbadc46d9cd273f64d89adea5241"
+    },
+    {
+      "name": "iGameCameraScrimUpdate",
+      "source_path": "src/recovered/i_game_camera_scrim_update.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80037F94",
+      "size": 1912,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": ["--expand-div"],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "D_80122354": "0x80122354",
+        "D_8012E2C4": "0x8012E2C4",
+        "D_8012D1C0": "0x8012D1C0",
+        "EGSMathFIXMul": "0x80010654",
+        "EGSFrameSetPosition": "0x800258D4",
+        "EGSFrameSetRotationMatrix": "0x80025198",
+        "EGSDisplayAddPoly": "0x80012960",
+        "EGSDisplayDeletePoly": "0x800129C8",
+        "memset": "0x800F6F00",
+        "rsin": "0x800F9344",
+        "RotMatrixYXZ": "0x800F9938",
+        "MulMatrix0": "0x800F9BC8",
+        "sf3_rotation_ease_update": "0x80037B98"
+      },
+      "unowned_alignment_pad": {"bytes": 8},
+      "target_sha256": "eac31cccef3556d82036d2e63150c3851472ab5e2932390ee5ecd4415fbfa50d",
+      "source_provenance": "Independently authored SF3 reconstruction resumed from preserved Copilot round 21 draft gcs/v36.c. Name from the SF2 prototype MAP; no SF2 C or original proprietary source used. Exact against SF3 USA MAIN."
+    },
+    {
+      "name": "sf3_rotation_ease_update",
+      "source_path": "src/recovered/sf3_rotation_ease_update.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80037B98",
+      "size": 1020,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMathFIXMul": "0x80010654",
+        "EGSMathFIXDiv": "0x80010698",
+        "memset": "0x800F6F00",
+        "RotMatrixYXZ": "0x800F9938",
+        "EGSFrameSetRotationMatrix": "0x80025198"
+      },
+      "source_provenance": "SF3-local name (no SF1/SF2 counterpart name); fresh C from the SF3 disassembly, copilot sweep round 10",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "9cbada5db069104219e0bfde9d98df545c7ee0662b8ea549f395561d21e6a48a"
+    },
+    {
+      "name": "iJoystickAdjustCameraLag",
+      "source_path": "src/recovered/i_joystick_adjust_camera_lag.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80055240",
+      "size": 1044,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iJoystickIsThereAnyDirectionalInput": "0x800521E8",
+        "CameraSetMoveValue": "0x8002FBC0",
+        "gameCameraSetFollowMaxAcceleration": "0x80036DA4",
+        "gameCameraSetFollowSpringiness": "0x80036B14",
+        "sf_joystick_climb_dir_default_8010a3d0": "0x8010D0A8"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name; fresh C from the SF3 disassembly, copilot sweep round 10",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "0adf26d28c953cf92d56af571afd7ecda214fec40502845d9a15609428243509"
+    },
+    {
+      "name": "sf3_player_target_los_update",
+      "source_path": "src/recovered/sf3_player_target_los_update.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8003F190",
+      "size": 1068,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gGobjArray,gMultiPlayerFlag,gSystemTick,gPlayerRadioFlag,losSortedCount,losMaxDistance,losHitsSorted,gPlayerInfo"
+      ],
+      "linker_symbols": {
+        "_LOSPoint2Point": "0x80058608",
+        "npcForceAwarenessLevel": "0x80089D54",
+        "gGobjArray": "0x80121C00",
+        "D_80121DF0": "0x80121DF0",
+        "gMultiPlayerFlag": "0x80122374",
+        "gSystemTick": "0x801223B8",
+        "gPlayerRadioFlag": "0x80122420",
+        "losSortedCount": "0x80122698",
+        "losMaxDistance": "0x801226BC",
+        "gPlayerInfo": "0x8012D79C",
+        "losHitsSorted": "0x80139380",
+        "_gp": "0x80121938",
+        "gGobjArrayFar": "0x80121C00",
+        "gMultiPlayerFlag_far": "0x80122374",
+        "gSystemTick_far": "0x801223B8"
+      },
+      "source_provenance": "SF3-local name (no SF1/SF2 counterpart name); fresh C from the SF3 disassembly, copilot sweep round 10",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "2f48b8a666ccb98336a97b0d526d03fcee1d9fe05b14559396c0d51cc2b363e0"
+    },
+    {
+      "name": "SaveRestoreContinue",
+      "source_path": "src/recovered/save_restore_continue.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B0550",
+      "size": 1008,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gSaveContinueFlag,gObjectives,gPlayerCameraF8,gLevData,gLevData2,gFlakJacketMarker,gExeTick,gbfHotboxOn,gbfHotboxLength,gLevelGameObjCount,gGobjArray,gNPCGeneratorCount,generatorInfo,gTerrainFog"
+      ],
+      "linker_symbols": {
+        "mLevelData": "0x8013E15C",
+        "gSaveContinueFlag": "0x8012236C",
+        "gObjectives": "0x801222C0",
+        "gPlayerCameraF8": "0x8012D894",
+        "gLevData": "0x80122430",
+        "gLevData2": "0x80122414",
+        "gPlayerInfo": "0x8012D79C",
+        "gFlakJacketMarker": "0x8012D88C",
+        "gExeTick": "0x80122354",
+        "gbfHotboxOn": "0x80121F80",
+        "gbfHotboxLength": "0x80121F78",
+        "gLevelGameObjCount": "0x801222B4",
+        "gGobjArray": "0x80121C00",
+        "gNPCGeneratorCount": "0x801223B4",
+        "generatorInfo": "0x80122308",
+        "gTerrainFog": "0x80121958",
+        "sf3_save_word_2728": "0x80122728",
+        "D_80117DBC": "0x80117DBC",
+        "D_80122028": "0x80122028",
+        "WeaponRestoreSaveInfo": "0x80067E70",
+        "SavePlayerRestore": "0x800AFEB4",
+        "TerrainFuckWithMyHead": "0x800A648C",
+        "JoystickCameraRequestCutToBehind": "0x80057524",
+        "InterfaceCountdownReset": "0x8005E340",
+        "EGSMiscBitCopy": "0x800266EC",
+        "SysPostMessage": "0x8002B608",
+        "ScriptRestore": "0x800B6E5C",
+        "TerrainReplaceVram": "0x800A6574",
+        "_gp": "0x80121938"
+      },
+      "source_provenance": "SF2 SYPHON.MAP name by position (directly before SavePrepareMemoryCardSave); fresh C from the SF3 disassembly, copilot sweep round 10",
+      "target_sha256": "b4d3bb5fb24777a7c6e03c4d3c8f58f62cd838f41f7dfeed0fa01a791872ba75"
+    },
+    {
+      "name": "JoystickGobjAlterHipMotion",
+      "source_path": "src/recovered/joystick_gobj_alter_hip_motion.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80051C4C",
+      "size": 772,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "sf_gPlayer2Info": "0x8012DD30",
+        "JoystickGobjIsInFastWalkBack": "0x80051914",
+        "EGSMathFIXMul": "0x80010654"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name by position (just after JoystickGobjShouldCollideWithEdges); fresh C from the SF3 disassembly, copilot sweep round 11",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "07bff74d3df136a3f7f1c4258bfef5b809c980815808acd261709b7c529e6642"
+    },
+    {
+      "name": "PlayerDetermineGrenadeInitialConditions",
+      "source_path": "src/recovered/player_determine_grenade_initial_conditions.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80040884",
+      "size": 888,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "sf_gPlayer2Info": "0x8012DD30",
+        "gGobjArray": "0x80121C00",
+        "gExeTick": "0x80122354",
+        "SniperGetTarget": "0x8004A0E8",
+        "npcFindGrenade": "0x8007EB8C",
+        "npcGetGrenadeDestination": "0x8007C4A8",
+        "WeaponDetermineGrenadeInitialVelocity": "0x80041688"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name (just before its callee WeaponDetermineGrenadeInitialVelocity); fresh C from the SF3 disassembly, copilot sweep round 11",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "93ca2babb17a9562bd28977d48c9c426de2db09ccb4694ab588dbc6e40a4eaa1"
+    },
+    {
+      "name": "iCollisionGobjBasicUpdate_PathPhysics",
+      "source_path": "src/recovered/i_collision_gobj_basic_update_path_physics.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80094988",
+      "size": 1484,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMathFIXMul": "0x80010654",
+        "EGSGeometry_VectorAlignAlongPlane": "0x80028844",
+        "sf_pathPhysicsBias_8010D760": "0x8010D760"
+      },
+      "source_provenance": "SF2 round 27 exact C (Syphon-Filter-2-Decomp-Project 6c20bdf8, SF2 0x80092144) ported by same-shape cross match; copilot sweep round 11",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "452dd9db9965fc71ab36000cf75e42bf7101c749833cbd901200963cb7613ddb"
+    },
+    {
+      "name": "sf_func_800A2684",
+      "source_path": "src/recovered/sf3_aim_stance_classify.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800A2684",
+      "size": 1152,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "sf_gPlayer2Info": "0x8012DD30",
+        "gameObjectsInfo": "0x80121BFC",
+        "sf_weaponAimTable_80132B7C": "0x80132B7C"
+      },
+      "source_provenance": "SF2 round 27 exact C sf_func_8009FD28 (Syphon-Filter-2-Decomp-Project 6c20bdf8) ported by same-shape cross match with SF3 field/kind/global relocations; copilot sweep round 11",
+      "target_sha256": "ce59be391aa828aa4708a943bca3713bfda5ec7948cdd5391b8aa16a37186a8b"
+    },
+    {
+      "name": "sf_func_800AB3CC",
+      "source_path": "src/recovered/sf3_fade_step_colors.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800AB3CC",
+      "size": 312,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {},
+      "source_provenance": "Fresh C from the SF3 disassembly (no SF1/SF2 matched source); copilot sweep round 12",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "d84b13b2ce90c77fd6ab89b22ff56acc5d7c89458fb4db81b8361d9206a40911"
+    },
+    {
+      "name": "sf_func_80014054",
+      "source_path": "src/recovered/sf3_draw_object_table.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80014054",
+      "size": 516,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=GsOUT_PACKET_P,D_80122374"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "GsOUT_PACKET_P": "0x80142EDC",
+        "D_80122224": "0x80122224",
+        "D_8012199C": "0x8012199C",
+        "D_80122374": "0x80122374",
+        "D_801240A0": "0x801240A0",
+        "func_800F3B10": "0x800F3B10",
+        "func_800F3BB4": "0x800F3BB4",
+        "func_80013AF0": "0x80013AF0",
+        "func_8009B56C": "0x8009B56C",
+        "func_8001896C": "0x8001896C",
+        "func_8001FD38": "0x8001FD38"
+      },
+      "source_provenance": "Fresh C from the SF3 disassembly (no SF1/SF2 matched source); copilot sweep round 12",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "8af817a5a0357b2b270eeebaa45659de9bed24d63f5dce59b9630eb01745437e"
+    },
+    {
+      "name": "iUseSetUseString",
+      "source_path": "src/recovered/i_use_set_use_string.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800AD484",
+      "size": 532,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=D_80121BFC,D_80122374,D_8012D79C,D_8012DD30"
+      ],
+      "linker_symbols": {
+        "D_80121BFC": "0x80121BFC",
+        "D_8012201C": "0x8012201C",
+        "D_80122374": "0x80122374",
+        "D_8012D79C": "0x8012D79C",
+        "D_8012DD30": "0x8012DD30",
+        "D_8012DB74": "0x8012DB74",
+        "D_8012D88C": "0x8012D88C",
+        "func_800AC694": "0x800AC694",
+        "func_800AD1C8": "0x800AD1C8",
+        "func_800AD3D4": "0x800AD3D4",
+        "func_800FB5B4": "0x800FB5B4",
+        "func_80063900": "0x80063900",
+        "_gp": "0x80121938"
+      },
+      "source_provenance": "SYPHON.MAP name iUseSetUseString (already bound at this address by UseAddUseString); fresh C from the SF3 disassembly, copilot sweep round 12",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "2219038f6015fed66810bbf8597f624fadf6bd8bfde79ed5e20951c9f3677074"
+    },
+    {
+      "name": "iMovementGobjLean",
+      "source_path": "src/recovered/i_movement_gobj_lean.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8006D884",
+      "size": 780,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "D_8010D4BC": "0x8010D4BC",
+        "func_800231BC": "0x800231BC"
+      },
+      "source_provenance": "SYPHON.MAP name (claude/sf3-match-main 99fe6fc identification); C independently re-derived from the SF3 disassembly. The in-range else arm repeats the real assignment because retail stores the value twice; accepted by user decision (only for stores retail actually duplicates). copilot sweep round 12",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "f74b19b0257368b7c679433df6734c410758cff0ff8c133f221e26d2ea7c3c43"
+    },
+    {
+      "name": "sf_func_800B9C64",
+      "source_path": "src/recovered/sf3_object_floor_quad.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B9C64",
+      "size": 1200,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "D_80140958": "0x80140958",
+        "D_80140988": "0x80140988",
+        "D_80122780": "0x80122780",
+        "_gp": "0x80121938"
+      },
+      "source_provenance": "Fresh C from the SF3 disassembly (no SF1/SF2 matched source); copilot sweep round 12",
+      "target_sha256": "99023849e3d97a4719cf2c58ff2edc3d3c6b02f978ed8c2ddf6090b99260e8ee"
+    },
+    {
+      "name": "ValidateTarget",
+      "source_path": "src/recovered/validate_target.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8004D8A4",
+      "size": 1232,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayGetFuzzyFoggedOutDistance": "0x80017D48",
+        "EGSFrameGetOrientation": "0x80025758",
+        "EGSGeometry_GetFuzzyXZDistancePoint2Point": "0x80027D00",
+        "EGSGeometry_VectorGetXZAngleFromZAxis": "0x800281A4",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "TargetViewConeCheck": "0x800501DC",
+        "gGobjArray": "0x80121C00",
+        "gMultiPlayerFlag": "0x80122374",
+        "gPlayerInfo": "0x8012D79C",
+        "sf_gPlayer2Info": "0x8012DD30",
+        "_gp": "0x80121938"
+      },
+      "source_provenance": "SF2 round 29 exact C ValidateTarget (Syphon-Filter-2-Decomp-Project 0bc67b4f, SF2 0x8004C394) ported by same-shape cross match with SF3 field relocations; copilot sweep round 12",
+      "target_sha256": "512642e56e02660e5f8c27a269663bb343a733a33b07859661f66f87ae884310"
+    },
+    {
+      "name": "TargetAcquire",
+      "source_path": "src/recovered/target_acquire.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8004ED90",
+      "size": 1384,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "CASRequestAction": "0x80043DC4",
+        "FindTarget": "0x8004DD74",
+        "NPCChangingTarget": "0x8007A428",
+        "ResetProbTimers": "0x8004CEEC",
+        "TargetAcquireNext": "0x8004E3FC",
+        "gGobjArray": "0x80121C00",
+        "gMultiPlayerFlag": "0x80122374",
+        "gPlayerInfo": "0x8012D79C",
+        "gWeaponInfo": "0x80132B70",
+        "gameObjectsInfo": "0x80121BFC",
+        "iTargetCameraUpdate": "0x8004D7C8",
+        "sf_gPlayer2Info": "0x8012DD30",
+        "_gp": "0x80121938",
+        "ValidateTarget": "0x8004D8A4",
+        "func_8004CF0C": "0x8004CF0C"
+      },
+      "source_provenance": "SF2 round 29 exact C TargetAcquire (Syphon-Filter-2-Decomp-Project 0bc67b4f, SF2 0x8004D878) ported by same-shape cross match with SF3 field and weapon-id relocations; copilot sweep round 12",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "38743f954fb835d3a037dc894911974c2f323e914b5245cefd0eb3f9fd18594a"
+    },
+    {
+      "name": "iJoystickUpdateTargetAngle",
+      "source_path": "src/recovered/i_joystick_update_target_angle.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80054BC4",
+      "size": 1348,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "func_8002FCD0": "0x8002FCD0",
+        "func_8002FD4C": "0x8002FD4C",
+        "func_8005584C": "0x8005584C",
+        "func_800558BC": "0x800558BC"
+      },
+      "source_provenance": "SYPHON.MAP name (SF2 twin 0x80053664); fresh C from the SF3 disassembly; copilot sweep round 13",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "7342207d1afa751db9486bbe5ac00c8eedac41d8c4a90b7780c9b25839103bb5"
+    },
+    {
+      "name": "PICKUPObjDispatch",
+      "source_path": "src/recovered/pickup_obj_dispatch.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800AF538",
+      "size": 1428,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "func_800AF3E8": "0x800AF3E8",
+        "func_80099D14": "0x80099D14",
+        "func_80099DC4": "0x80099DC4",
+        "func_80099E34": "0x80099E34",
+        "func_80099E14": "0x80099E14",
+        "func_80044FA4": "0x80044FA4",
+        "func_800AD104": "0x800AD104",
+        "func_8002B608": "0x8002B608",
+        "func_800AE268": "0x800AE268",
+        "func_800AD698": "0x800AD698",
+        "func_80046EE8": "0x80046EE8",
+        "func_800AD7E8": "0x800AD7E8",
+        "func_800AEC48": "0x800AEC48",
+        "func_800AE6C0": "0x800AE6C0",
+        "func_80018384": "0x80018384",
+        "func_8016733C": "0x8016733C",
+        "D_80121BFC": "0x80121BFC",
+        "D_80121C00": "0x80121C00",
+        "D_801222EC": "0x801222EC"
+      },
+      "source_provenance": "SYPHON.MAP name; fresh C from the SF3 disassembly (message unions instead of casts); copilot sweep round 13",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "3d8c49d2e0691359bac171e69bd02de70c6932bde5705de684d6ed3e2303058e"
+    },
+    {
+      "name": "sf_func_8002B138",
+      "source_path": "src/recovered/sf3_game_frame_update.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8002B138",
+      "size": 1232,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=D_80122378,D_80122354,D_80121F84,D_80122374,D_801222FC,D_8012D79C,D_8012E2C8,D_80121BFC,D_80121C00"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "D_8010F0F0": "0x8010F0F0",
+        "D_8010F340": "0x8010F340",
+        "D_80117DA8": "0x80117DA8",
+        "D_80121B88": "0x80121B88",
+        "D_80121BC4": "0x80121BC4",
+        "D_80121BC8": "0x80121BC8",
+        "D_80121BFC": "0x80121BFC",
+        "D_80121C00": "0x80121C00",
+        "D_80121F84": "0x80121F84",
+        "D_801222FC": "0x801222FC",
+        "D_80122354": "0x80122354",
+        "D_80122374": "0x80122374",
+        "D_80122378": "0x80122378",
+        "D_80129520": "0x80129520",
+        "D_8012A020": "0x8012A020",
+        "D_8012D79C": "0x8012D79C",
+        "D_8012D894": "0x8012D894",
+        "D_8012DD30": "0x8012DD30",
+        "D_8012DE28": "0x8012DE28",
+        "D_8012E2C8": "0x8012E2C8",
+        "func_80022A98": "0x80022A98",
+        "func_8002AAD8": "0x8002AAD8",
+        "func_8002B608": "0x8002B608",
+        "func_8002B924": "0x8002B924",
+        "func_8002D17C": "0x8002D17C",
+        "func_8002D828": "0x8002D828",
+        "func_8002D9E0": "0x8002D9E0",
+        "func_800319F0": "0x800319F0",
+        "func_80031A48": "0x80031A48",
+        "func_80031B18": "0x80031B18",
+        "func_80033700": "0x80033700",
+        "func_800357D4": "0x800357D4",
+        "func_8003F190": "0x8003F190",
+        "func_80044C54": "0x80044C54",
+        "func_8004B438": "0x8004B438",
+        "func_80050D48": "0x80050D48",
+        "func_8005DC60": "0x8005DC60",
+        "func_8006B7C0": "0x8006B7C0",
+        "func_8006B964": "0x8006B964",
+        "func_8006B9E0": "0x8006B9E0",
+        "func_80086DFC": "0x80086DFC",
+        "func_800A8138": "0x800A8138",
+        "func_800B1F94": "0x800B1F94",
+        "func_800B5AF8": "0x800B5AF8",
+        "func_800B6AE0": "0x800B6AE0",
+        "func_800BC8C4": "0x800BC8C4",
+        "func_800BC960": "0x800BC960"
+      },
+      "source_provenance": "Fresh C from the SF3 disassembly (per-frame game update); uses the established sf3/scratchpad.h SF_SCRATCHPAD_* macros (inline asm, allowed by user decision); copilot sweep round 13",
+      "target_sha256": "a1cebdfa138444de6788eb858994bb495f2291e8d5402e0a9766da3da4f623d6"
+    },
+    {
+      "name": "sf_func_8008022C",
+      "source_path": "src/recovered/sf3_npc_path_mode_action.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8008022C",
+      "size": 1460,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=D_80121BFC,D_8012D9B8,D_8012246C,D_80121C00"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "D_8012D79C": "0x8012D79C",
+        "D_80117CD0": "0x80117CD0",
+        "D_80121BFC": "0x80121BFC",
+        "D_80117BF0": "0x80117BF0",
+        "D_80117C24": "0x80117C24",
+        "D_80117C74": "0x80117C74",
+        "D_801225E0": "0x801225E0",
+        "D_8012D9B8": "0x8012D9B8",
+        "D_80117CA8": "0x80117CA8",
+        "D_8012246C": "0x8012246C",
+        "D_80137C38": "0x80137C38",
+        "D_80121C00": "0x80121C00",
+        "D_80137C48": "0x80137C48",
+        "D_80117D54": "0x80117D54",
+        "D_80117D2C": "0x80117D2C",
+        "D_80117D0C": "0x80117D0C",
+        "D_80117CE4": "0x80117CE4",
+        "func_8007C664": "0x8007C664",
+        "func_8007B83C": "0x8007B83C",
+        "func_8007C408": "0x8007C408",
+        "func_8007EF84": "0x8007EF84",
+        "func_8007EB8C": "0x8007EB8C",
+        "func_8007EBEC": "0x8007EBEC",
+        "func_8007E8B8": "0x8007E8B8",
+        "func_80027D88": "0x80027D88",
+        "func_8007E7FC": "0x8007E7FC",
+        "func_800801B4": "0x800801B4"
+      },
+      "source_provenance": "Fresh C from the SF3 disassembly (NPC path-node mode action select; 9-way switch with jump table at 0x8010D580; mode 4 outside the switch reaches the shared case-4 label by goto, as retail branches directly into it); copilot sweep round 13",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "1bf625c42a942580d9305e3b5ccbff910eec419de26b8e12e95a654109c4c1e1",
+      "rdata_address": "0x8010D580",
+      "rdata_sha256": "f3cbd5a6d436b0ffee5af7ba232b33768ab23af77274cfc49a60cd6416773cf4"
+    },
+    {
+      "name": "CobjLoop",
+      "source_path": "src/recovered/cobj_loop.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8009A4AC",
+      "size": 1112,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "D_80122430": "0x80122430",
+        "D_801223D0": "0x801223D0",
+        "D_801223B0": "0x801223B0",
+        "D_80121F7C": "0x80121F7C",
+        "HotboxCallback": "0x800A76AC",
+        "EGSDisplayGetSectorRotBoxList": "0x80016F18",
+        "EGSMiscMemset": "0x800266A8",
+        "iCobjForceExitFromHotboxesInActiveSectors": "0x8009A904",
+        "gCobjDummySector_RotBox": "0x80139B6C",
+        "gCobjDummySector_Gobj": "0x80139C04"
+      },
+      "source_provenance": "SYPHON.MAP name; fresh C from the SF3 disassembly; file-local scratchpad-call inline-asm macro in the style of sf3/scratchpad.h (allowed by user decision); copilot sweep round 14",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "ab8a9412108d99d195de9ae9894c315216bce54e93c04d2975cbf90c016b4494"
+    },
+    {
+      "name": "sf_func_80094670",
+      "source_path": "src/recovered/sf3_segment_plane_update.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80094670",
+      "size": 792,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "D_8010D770": "0x8010D770",
+        "func_800F3E18": "0x800F3E18",
+        "func_80010B14": "0x80010B14",
+        "func_80027D88": "0x80027D88",
+        "func_800231BC": "0x800231BC",
+        "func_80010698": "0x80010698",
+        "func_800B2048": "0x800B2048"
+      },
+      "source_provenance": "Fresh C from the SF3 disassembly (segment update against the owner surface plane); copilot sweep round 14",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "54706e874de0b8b5751b6079def475323744d8ed75f7ffe07e7c87c52228babe"
+    },
+    {
+      "name": "ParticleDisplayPolyWorld",
+      "source_path": "src/recovered/particle_display_poly_world.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80078564",
+      "size": 1112,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gSystemTick,D_80123666"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "ParticleFree": "0x8006EFBC",
+        "ParticleUpdateMovement": "0x80077250",
+        "EGSDisplayTransformWorldToScreen": "0x800107B4",
+        "cosTable": "0x80136930",
+        "gSystemTick": "0x801223B8",
+        "D_80123666": "0x80123666"
+      },
+      "source_provenance": "Own SF3 reconstruction following the sibling ParticleDisplayPolyFlat (src/recovered/particle_display_poly_flat.c). Name from the SF2 prototype SYPHON.MAP (disc4): ParticleDisplayPolyWorld at 0x80072E24, 1112 bytes (same size). The inventory candidate 0x80078554 was mis-bounded: its first 16 bytes are the epilogue tail of ParticleTransformWorldToScreen (0x800784F4). Whole function rebuilds byte-exact against SF3 retail; copilot sweep round 14",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "a375c2c394ddd6ebab29d3a194e6a4157fb6340ca58f683db87986171a4735f1"
+    },
+    {
+      "name": "ParticleUpdate",
+      "source_path": "src/recovered/particle_update.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800791AC",
+      "size": 1648,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=D_8012D79C,D_8012DD30,D_80122374,D_80122354,D_80133250,D_80133254,D_80133258,D_80133260,D_80136970,D_80136974,D_80136998,D_801369A0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "D_80122354": "0x80122354",
+        "D_80122374": "0x80122374",
+        "D_801224B8": "0x801224B8",
+        "D_801224BC": "0x801224BC",
+        "D_801224C0": "0x801224C0",
+        "D_801224C4": "0x801224C4",
+        "D_80122514": "0x80122514",
+        "D_80122520": "0x80122520",
+        "D_80122524": "0x80122524",
+        "D_80122530": "0x80122530",
+        "D_80122538": "0x80122538",
+        "D_8012253C": "0x8012253C",
+        "D_80122540": "0x80122540",
+        "D_80122548": "0x80122548",
+        "D_80122554": "0x80122554",
+        "D_8012255C": "0x8012255C",
+        "D_80122588": "0x80122588",
+        "D_8012258C": "0x8012258C",
+        "D_8012D79C": "0x8012D79C",
+        "D_8012DD30": "0x8012DD30",
+        "D_80133250": "0x80133250",
+        "D_80133254": "0x80133254",
+        "D_80133258": "0x80133258",
+        "D_80133260": "0x80133260",
+        "D_80136970": "0x80136970",
+        "D_80136974": "0x80136974",
+        "D_80136998": "0x80136998",
+        "D_801369A0": "0x801369A0",
+        "func_80013AF0": "0x80013AF0",
+        "func_800179D4": "0x800179D4",
+        "func_80017A38": "0x80017A38",
+        "func_800258D4": "0x800258D4",
+        "func_8002B608": "0x8002B608",
+        "func_80065980": "0x80065980",
+        "func_8006EFBC": "0x8006EFBC",
+        "func_8006F28C": "0x8006F28C",
+        "func_80072680": "0x80072680",
+        "func_80073250": "0x80073250",
+        "func_80073B74": "0x80073B74",
+        "func_80077D7C": "0x80077D7C",
+        "func_80078E94": "0x80078E94",
+        "func_80078FD0": "0x80078FD0",
+        "func_8008A1D0": "0x8008A1D0",
+        "func_8008EBFC": "0x8008EBFC",
+        "func_8008F114": "0x8008F114",
+        "func_8008FA58": "0x8008FA58"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name (ParticleUpdate at 0x80073A68); no SF1/SF2 source exists. Fresh C from the SF3 disassembly with two GNU nested inline helpers; uses the established sf3/scratchpad.h SF_SCRATCHPAD_CALL macro (inline asm, allowed by user decision); copilot sweep round 14",
+      "target_sha256": "ed9bd3645505cb6b92f6e0988d4e58aeacf90765458f47cb73e95ad7ed656cf1"
+    },
+    {
+      "name": "NPCPickNPCTarget",
+      "source_path": "src/recovered/npc_pick_npc_target.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8007A4FC",
+      "size": 1664,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gGobjArray,gMultiPlayerFlag,gPlayerInfo,gPlayer2Info"
+      ],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "gMultiPlayerFlag": "0x80122374",
+        "gPlayerInfo": "0x8012D79C",
+        "gPlayer2Info": "0x8012DD30",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027D88",
+        "npcGetActive": "0x8007A2AC",
+        "npcReturnNextEnemyNPCID": "0x8007A324",
+        "npcReturnFirstEnemyNPCID": "0x8007A404",
+        "_gp": "0x80121938"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name by position (the neighbours npcGetActive, npcReturnNextEnemyNPCID, npcReturnFirstEnemyNPCID and NPCChangingTarget already match in order); no SF1/SF2 source exists. Fresh C from the SF3 disassembly; whole function rebuilds byte-exact against SF3 retail; copilot sweep round 15",
+      "target_sha256": "6665e196c3e5f3700447de5d2047544d638c792be86bb2be520ef1565b67faf9"
+    },
+    {
+      "name": "NPCGenerate",
+      "source_path": "src/recovered/npc_generate.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80082CF0",
+      "size": 808,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=gGobjArray,generatorInfo,gExeTick,gLevData,gPlayerInfo"
+      ],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "generatorInfo": "0x80122308",
+        "gExeTick": "0x80122354",
+        "gLevData": "0x80122430",
+        "generatedIDTick": "0x801225E8",
+        "generatedID": "0x801225F8",
+        "generatorSlotID": "0x80122610",
+        "NPCNumActive": "0x80122614",
+        "gPlayerInfo": "0x8012D79C",
+        "pcPos": "0x80137C38",
+        "genData": "0x8013843C",
+        "EGSDisplayTransformWorldPointToScreen": "0x80015FC8",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027D88",
+        "NPCFindGobjIDForGenerator": "0x80082944",
+        "NPCGetGeneratorSinglePointPath": "0x800829D8",
+        "NPCFindGeneratorPath": "0x80082A68",
+        "NPCRemoveDead": "0x80083878",
+        "rand": "0x800F6F60",
+        "D_801369F8": "0x801369F8",
+        "D_80136A08": "0x80136A08",
+        "func_80082BAC": "0x80082BAC",
+        "_gp": "0x80121938"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name (NPCGenerate at 0x8007CAAC, between NPCCreateGenerator and NPCAbortGenerator, same as the SF3 layout). Fresh C from the SF3 disassembly (the SF2 tree only references it); callee NPCCreateGenerator (0x80082BAC) stays unmatched and is bound by address. Whole function rebuilds byte-exact against SF3 retail; copilot sweep round 15",
+      "target_sha256": "e09a9d1572f87f78c702d40f1cecb7c9d3bdbab296ce4186d94a35a77adb7233",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
+    },
+    {
+      "name": "iCASAnimCallbackFcn",
+      "source_path": "src/recovered/i_cas_anim_callback_fcn.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80042EB4",
+      "size": 1128,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "gCASAnimDataList": "0x8012F6D4",
+        "gCASAnimCallbackList": "0x80115F40",
+        "EGSDisplayGetHA": "0x800161E0",
+        "CASGetAnimSequence": "0x8004331C",
+        "iCASUpdateAnimData": "0x800437CC",
+        "CASRequestAction": "0x80043DC4"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name (iCASAnimCallbackFcn at 0x80040B44, same 1128-byte size, between BFCompNZ and CASGetAnimSequence as in the SF3 layout); no SF1/SF2 source exists. Fresh C from the SF3 disassembly; callees CASGetAnimSequence, iCASUpdateAnimData, CASRequestAction and EGSDisplayGetHA bound by address. Whole function rebuilds byte-exact against SF3 retail; copilot sweep round 15",
+      "target_sha256": "d9339176a6fee74587132c2e215f60a1eeb61489a621e5f0c67f428502b1adb9",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
+    },
+    {
+      "name": "ParticleGlassPaneCeiling",
+      "source_path": "src/recovered/particle_glass_pane_ceiling.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80076110",
+      "size": 1640,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=sf3_level_index"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "LevelGetPathInfo": "0x8002DF1C",
+        "ParticleFindFloor": "0x8007432C",
+        "particleMakeMask": "0x800751E8",
+        "rand": "0x800F6F60",
+        "ParticleInitEmitterMask": "0x8006F6F4",
+        "ParticleInitAngle": "0x8006F930",
+        "ParticleInitLifeColor": "0x8006F95C",
+        "ParticleInitDirection": "0x8006FAA0",
+        "ParticleStart": "0x8006FB44",
+        "ParticleBuildGlass": "0x80074F1C",
+        "sf3_level_index": "0x8012E2C4",
+        "D_80117AD8": "0x80117AD8",
+        "particleInitFlag": "0x80122528",
+        "particleInitRadius": "0x8012251C",
+        "numActiveParticles": "0x80122558"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name (ParticleGlassPaneCeiling at 0x80070A18, after particleMakeMask/ParticleGlassPaneWallShatter/ParticleGlassPaneWall as in the SF3 layout); SF1/SF2 have no matched source for it. Fresh C from the SF3 disassembly shaped after SF1's matched ParticleGlassPaneWall; callees (LevelGetPathInfo, ParticleFindFloor, particleMakeMask, ParticleInit*, ParticleStart, ParticleBuildGlass, rand) bound by address. Whole function rebuilds byte-exact against SF3 retail; copilot sweep round 15",
+      "target_sha256": "caf49ee5565f2873b25476856115481b8295274e1fbe7ff7224480d891707ebb",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
+    },
+    {
+      "name": "ParticleGlassPaneWall",
+      "source_path": "src/recovered/particle_glass_pane_wall.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8007587C",
+      "size": 2196,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=sf3_level_index,sf_splash_direction_8010a810,gGobjArray,gPlayerInfo,gPlayer2Info,gMultiPlayerFlag"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "LevelGetPathInfo": "0x8002DF1C",
+        "ParticleFindFloor": "0x8007432C",
+        "particleMakeMask": "0x800751E8",
+        "rand": "0x800F6F60",
+        "ParticleInitEmitterMask": "0x8006F6F4",
+        "ParticleInitEmitterXZPlane": "0x8006F77C",
+        "ParticleInitAngle": "0x8006F930",
+        "ParticleInitLifeColor": "0x8006F95C",
+        "ParticleInitDirection": "0x8006FAA0",
+        "ParticleStart": "0x8006FB44",
+        "ParticleBuildGlass": "0x80074F1C",
+        "particleGlassVRamSetup": "0x80074C00",
+        "EGSDisplayGetGMDTextureInfo": "0x800192D8",
+        "ParticleGlassPaneWallShatter": "0x80075228",
+        "sf3_level_index": "0x8012E2C4",
+        "sf_splash_direction_8010a810": "0x8010D510",
+        "gGobjArray": "0x80121C00",
+        "gPlayerInfo": "0x8012D79C",
+        "gPlayer2Info": "0x8012DD30",
+        "gMultiPlayerFlag": "0x80122374",
+        "particleFloorY": "0x80122520",
+        "particleInitFlag": "0x80122528",
+        "particleInitRadius": "0x8012251C",
+        "numActiveParticles": "0x80122558",
+        "D_80122502": "0x80122502",
+        "D_80122504": "0x80122504",
+        "D_80122506": "0x80122506",
+        "D_80122508": "0x80122508"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name (ParticleGlassPaneWall precedes ParticleGlassPaneCeiling as in the SF3 layout). Fresh C from the SF3 disassembly shaped after SF1's matched ParticleGlassPaneWall (EGS texture path, Shatter fallback on level 0x1C); one documented SF1-style local register-variable hint for g ($s3, no instructions). Whole function rebuilds byte-exact against SF3 retail; copilot sweep round 15",
+      "target_sha256": "4ccfe66a369b8487d4942d703a4105f641ed940e18ecd765b6c9e67669a33499",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
+    },
+    {
+      "name": "UpdateScenery",
+      "source_path": "src/recovered/update_scenery.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800C5CD4",
+      "size": 1172,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=gPlayerInfo,gCameraArray,gGobjArray,D_80119D58,mSceneryKindModels,gSceneryMasterAnims,mScenerySlotModels,gSceneryAnims"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "InitScenery": "0x800C5C84",
+        "rand": "0x800F6F60",
+        "EGSDisplayAddAnim": "0x80012DE8",
+        "EGSDisplayDeleteAnim": "0x80012E84",
+        "CobjAddBulletCollisionBoxGobj": "0x80099D14",
+        "CobjRemoveBulletCollisionBoxGobj": "0x80099E34",
+        "SysPostMessage": "0x8002B608",
+        "InterfaceMessage": "0x80063870",
+        "gPlayerInfo": "0x8012D79C",
+        "gCameraArray": "0x80123660",
+        "gGobjArray": "0x80121C00",
+        "gTrackOffset": "0x801220C0",
+        "gTrackBase": "0x80122784",
+        "mPersistentText": "0x801220B8",
+        "gSceneryCount": "0x801220C8",
+        "gSceneryMasterAnimCount": "0x801220C6",
+        "gTunnelMode": "0x801220CE",
+        "gTunnelCount": "0x801220CC",
+        "mSceneryResetByte": "0x801220D0",
+        "mSceneryLastActive": "0x801220D8",
+        "mSceneryNeedsInit": "0x801220DC",
+        "gTrainSpeed": "0x801220BC",
+        "mSceneryKindModels": "0x80119D4C",
+        "gSceneryMasterAnims": "0x801413A0",
+        "mScenerySlotModels": "0x801413D0",
+        "gSceneryAnims": "0x80141370",
+        "D_80119D58": "0x80119D58",
+        "D_8010E38C": "0x8010E38C",
+        "D_8010E398": "0x8010E398"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name (same size, at SF2 0x800BD198); no SF1/SF2 source; fresh C from the SF3 disassembly. Whole function rebuilds byte-exact against SF3 retail; copilot sweep round 16",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "c75f25866c900ab35b4abf98d6430e321bcc18826a09b0d0b76fa234f929f82c"
+    },
+    {
+      "name": "PhysicsCalculateInitialVelocityForTrajectory",
+      "source_path": "src/recovered/physics_calculate_initial_velocity_for_trajectory.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80041190",
+      "size": 1152,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "EGSMath_VectorModulus": "0x800231BC",
+        "EGSGeometryINT_VectorGetAngleFromXZPlane": "0x800280DC",
+        "SquareRoot12": "0x800F9204",
+        "rsin": "0x800F9344",
+        "rcos": "0x800F92A4",
+        "EGSMathFIXDiv": "0x80010698",
+        "EGSMathFIXMul": "0x80010654",
+        "GTEMath_VectorNormal": "0x80010B14"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name (same size, at SF2 0x8003F00C); no SF1/SF2 source; fresh C from the SF3 disassembly. Whole function rebuilds byte-exact against SF3 retail; copilot sweep round 16",
+      "target_sha256": "e21daed468910fbff6dc2ea922239bc4794ea799ad214a12e85c503c3381dae6"
+    },
+    {
+      "name": "iCollisionGetIntersectSphere2FacePlane",
+      "source_path": "src/recovered/i_collision_get_intersect_sphere2_face_plane.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B8958",
+      "size": 1164,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "EGSMathFIXDiv": "0x80010698",
+        "EGSMathFIXMul": "0x80010654"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name (same size, at SF2 0x800B0324); no SF1/SF2 source; fresh C from the SF3 disassembly. Whole function rebuilds byte-exact against SF3 retail; copilot sweep round 16",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "3238c26c449f7fdf8d4cb37651f86ca680b15dc6db72b251aeb9d21d5117ee56"
+    },
+    {
+      "name": "iGameCameraCut",
+      "source_path": "src/recovered/i_game_camera_cut.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80034FCC",
+      "size": 1324,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8"
+      ],
+      "linker_symbols": {
+        "CameraSetMoveValue": "0x8002FBC0",
+        "iGameCameraUpdateTargetOffsetAngle": "0x80033ADC",
+        "iGameCameraUpdateTargetCircleAngle": "0x80034638",
+        "iGameCameraUpdateTargetOffset": "0x80034A80",
+        "iGameCameraCalculateWorldRelativeOffset": "0x80031EBC",
+        "iGameCameraUpdateTargetBasePosition": "0x80034ABC",
+        "iGameCameraUpdateTargetLookAtPoint": "0x80034E50"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name (same size, at SF2 0x800340B8); no SF1/SF2 source; fresh C from the SF3 disassembly. Whole function rebuilds byte-exact against SF3 retail; copilot sweep round 16",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "f946bfaa2b0c0cb8635068cfa8e3b9422680d28349313ed19107b791235cc99e"
+    },
+    {
+      "name": "iCollisionGobjUpdateRotation",
+      "source_path": "src/recovered/i_collision_gobj_update_rotation.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80093E54",
+      "size": 1308,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8"
+      ],
+      "linker_symbols": {
+        "EGSMathFIXMul": "0x80010654",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "PhysicsGobjTriggerRotation": "0x8003A7F8",
+        "PhysicsGobjDampenRotation": "0x8003A9C8",
+        "mCollisionDetectorOffset": "0x8010D760"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name (same size, at SF2 0x8008CA74); no SF1/SF2 source; fresh C from the SF3 disassembly; a small iPositive(v, isNine) helper keeps the retail register choice (documented in source). Whole function rebuilds byte-exact against SF3 retail; copilot sweep round 16",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "43ba48520f66442d697e10b2b4eb334b02fe0ab7ed561361d20897cf405b03a2"
+    },
+    {
+      "name": "iFaceCollisionFirstPass_Camera",
+      "source_path": "src/recovered/i_face_collision_first_pass_camera.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800B78EC",
+      "size": 1320,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8"
+      ],
+      "linker_symbols": {},
+      "source_provenance": "SF2 prototype SYPHON.MAP name (same size, at SF2 0x800AF2C0); no SF1/SF2 source; fresh C from the SF3 disassembly; tri/quad bounds tests are GNU nested auto inline helpers (SF1 technique). Whole function rebuilds byte-exact against SF3 retail; copilot sweep round 16",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "0d54dd7a17eb96114373936c7a198eae3b58af08727e85a69ff023881a90ce16"
+    },
+    {
+      "name": "JoystickGobjTurn",
+      "source_path": "src/recovered/joystick_gobj_turn.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80056C88",
+      "size": 1316,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8"
+      ],
+      "linker_symbols": {
+        "ratan2": "0x800F2FC0",
+        "memset": "0x800F6F00",
+        "RotMatrixYXZ": "0x800F9938",
+        "D_8010D0A8": "0x8010D0A8"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name (same size, at SF2 0x80053268); no SF1/SF2 source; fresh C from the SF3 disassembly; unused frame array reproduces retail's empty stack slots (repo idiom), angle wrap is the nested auto inline helper from i_joystick_update_target_angle.c. Whole function rebuilds byte-exact against SF3 retail; copilot sweep round 16",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "b3bc77877c34183e004fb1778a800fb4ae078b391debe97e7623b1853db6286d"
+    },
+    {
+      "name": "iCollisionGobjBasicUpdate_Floor",
+      "source_path": "src/recovered/i_collision_gobj_basic_update_floor.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80095D74",
+      "size": 1456,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8"
+      ],
+      "linker_symbols": {
+        "mCollisionDetectorOffset": "0x8010D760",
+        "memset": "0x800F6F00",
+        "EGSMathFIXMul": "0x80010654",
+        "CollisionGobjRegisterShake": "0x8009736C",
+        "MovementGobjUpdatePosition": "0x80069C90",
+        "MovementGobjUpdateVelocity": "0x8006A654",
+        "iCollisionGobjUpdateRotation": "0x80093E54"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name (same size, at SF2 0x8008E978); no SF1/SF2 source; fresh C from the SF3 disassembly. Whole function rebuilds byte-exact against SF3 retail; copilot sweep round 16",
+      "target_sha256": "3b798b7e6013dd72130052b5510a0509cfb5f4b0f977e914ec20d4356846c9de"
+    },
+    {
+      "name": "iFaceCollisionFirstPass_Human",
+      "source_path": "src/recovered/i_face_collision_first_pass_human.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800BA114",
+      "size": 1984,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8"
+      ],
+      "linker_symbols": {
+        "gGobjArray": "0x80121C00",
+        "iCollisionAugmentBox": "0x800B7190"
+      },
+      "source_provenance": "SF2 prototype SYPHON.MAP name (same size, at SF2 0x800B1890); no SF1/SF2 source; fresh C from the SF3 disassembly, sibling of iFaceCollisionFirstPass_Camera (same nested auto inline tests). Whole function rebuilds byte-exact against SF3 retail; copilot sweep round 16",
+      "target_sha256": "c1260af6aa7010557b939c1454aa1cd8f3a06c7d4dbdcf9a7ded461fc44b6dfd"
+    },
+    {
+      "name": "ParticleDisplayPolyFlat4",
+      "address": "0x80077ED0",
+      "size": 1492,
+      "source_path": "src/recovered/particle_display_poly_flat4.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gMultiPlayerFlag",
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "ParticleTransformWorldToScreen": "0x800784F4",
+        "particleAddPoly": "0x8006EE44",
+        "particleDeletePoly": "0x8006ED58",
+        "gMultiPlayerFlag": "0x80122374",
+        "POSITION": "0x80142EA8",
+        "camera": "0x801224C0",
+        "EGSDisplayFogSprite": "0x80017E38",
+        "ParticleFree": "0x8006EFBC",
+        "cosTable": "0x80136930",
+        "player2UpdateFlag": "0x80122548",
+        "camera2Particle": "0x80122544",
+        "particleUpdateSpriteCamera2": "0x80077D04",
+        "D_80117A00": "0x80117A00",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "52ffcd0da4bb35e1383357df66dab27f5521ab76581d371023708eb21c19ad2d",
+      "sf2_prototype_address": "0x80075A20",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_sweep_round33.c (ParticleDisplayPolyFlat4, SF2 e1a8bef) by normalized-shape twin search; the complete SF3 retail body compiles exactly with SF3 call and data addresses. SF3 keeps the particle list link at +0x1C (SF2: +0xC), as in SF3 ParticleUpdateShell. SF2-address labels renamed to their SF3 owners/addresses.",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
+    },
+    {
+      "name": "sf_func_80039534",
+      "address": "0x80039534",
+      "size": 1032,
+      "source_path": "src/recovered/sf_func_80039534.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--absolute-externs=gameObjectsInfo",
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "EGSFrameSetPosition": "0x800258D4",
+        "gameObjectsInfo": "0x80121BFC",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "b2561717ef936b66ee06d6e8ff8de6b5bcf295df941a29ec4249057cb14f4fce",
+      "sf2_prototype_address": "0x800386EC",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_sweep_round34.c (sf_func_800386EC, SF2 e1a8bef) by normalized-shape twin search; the complete SF3 retail body compiles exactly with SF3 call and data addresses. SF3 places the scripted-camera keyframe block at object +0x1580 (SF2: +0x1534); inner layout unchanged.",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
+    },
+    {
+      "name": "SpriteRecenterMulti",
+      "address": "0x80057F84",
+      "size": 212,
+      "source_path": "src/recovered/sprite_recenter_multi.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "04ce3d5c534cb2986ee053e713ce8ca65d5a769802056356f4f8191f90144e62",
+      "sf2_prototype_address": "0x80056A24",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_sweep_round28.c (SpriteRecenterMulti, SF2 e1a8bef) by normalized-shape twin search; the complete SF3 retail body compiles exactly with SF3 call and data addresses.",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
+    },
+    {
+      "name": "iMovementGobjGetIntendedXZMoveDir",
+      "address": "0x8006821C",
+      "size": 212,
+      "source_path": "src/recovered/i_movement_gobj_get_intended_xz_move_dir.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "GTEMath_VectorNormal": "0x80010B14",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "26361c19901f945bd113d4f76304089ce95960849ce006021851191282d67195",
+      "sf2_prototype_address": "0x80065DC8",
+      "source_project": "sf2",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_sweep_round33.c (iMovementGobjGetIntendedXZMoveDir, SF2 e1a8bef) by normalized-shape twin search; the complete SF3 retail body compiles exactly with SF3 call and data addresses.",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
+    },
+    {
+      "name": "iEGSLensFlareGetCandidateLightSourcesAndCalculateBrightnesses",
+      "source_path": "src/recovered/lens_flare_get_candidates.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800C14BC",
+      "size": 1436,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "EGSMath_VectorFuzzyModulus": "0x80023374",
+        "EGSMath_VectorGetModulusAndNormalize": "0x8002311C",
+        "EGSMathFIXMul": "0x80010654",
+        "SquareRoot12": "0x800F9204",
+        "EGSListAdd": "0x80026460",
+        "EGSDisplaySetScreenWashOutBrightness": "0x80013C88"
+      },
+      "source_provenance": "SF3 linker symbol of EGSLensFlareUpdateCamera; SF2 counterpart 0x800BE58C is unmatched and no SF1/SF2 source exists; fresh C from the SF3 disassembly. Whole function rebuilds byte-exact against SF3 retail; copilot sweep round 17",
+      "target_sha256": "a576aa36e2d728b0e766d4892b3b506eced5c843b63ff951c9eb5f8f13901b3e",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
+    },
+    {
+      "name": "iEGSLensFlareCalculatePositionsAndRegisterInDisplay",
+      "source_path": "src/recovered/lens_flare_calculate_positions.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x800C1A58",
+      "size": 1020,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "func_800F3B10": "0x800F3B10",
+        "EGSDisplaySetupTransformWorldToScreen": "0x80013AF0",
+        "func_80102FD4": "0x80102FD4",
+        "EGSDisplayTransformWorldToScreen": "0x800107B4",
+        "EGSDisplayAddPoly": "0x80012960",
+        "EGSDisplayDeletePoly": "0x800129C8",
+        "func_800F3BB4": "0x800F3BB4",
+        "D_80119884": "0x80119884",
+        "D_801198B4": "0x801198B4",
+        "D_801198C4": "0x801198C4",
+        "D_801411C0": "0x801411C0",
+        "D_801411D0": "0x801411D0"
+      },
+      "source_provenance": "SF3 linker symbol of EGSLensFlareUpdateCamera; no SF1/SF2 source; fresh C from the SF3 disassembly. Whole function rebuilds byte-exact against SF3 retail; copilot sweep round 17",
+      "target_sha256": "e363c3f1178f04c8aa1545f2f2d07294e87e088decf8bf5e8501a6d466130f38",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
+    },
+    {
+      "name": "ParticleStart",
+      "source_path": "src/recovered/particle_start.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x8006FB44",
+      "size": 1836,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8",
+        "--expand-div",
+        "--absolute-externs=gMultiPlayerFlag,gHwayTexture_8011468C"
+      ],
+      "linker_symbols": {
+        "D_8011F784": "0x801224D4",
+        "D_8011F786": "0x801224D6",
+        "D_8011F788": "0x801224D8",
+        "D_8011F7FC": "0x8012254C",
+        "EGSDisplayBuildLineF": "0x80012D8C",
+        "EGSDisplayBuildLineG": "0x80012D54",
+        "EGSDisplayBuildPoly3F": "0x80012A10",
+        "EGSDisplayBuildPoly3FT": "0x80012A48",
+        "EGSTextureCreateSprite": "0x80025FE4",
+        "ParticleGroupFree": "0x8006F28C",
+        "ParticlePoolAllocate": "0x8006F2F4",
+        "emitterLineSlope": "0x801224CC",
+        "emitterMask": "0x80133230",
+        "emitterPos1": "0x801332A0",
+        "emitterPos2": "0x801332B0",
+        "emitterType": "0x801224D0",
+        "gHwayTexture_8011468C": "0x801173E4",
+        "gMultiPlayerFlag": "0x80122374",
+        "numGroups": "0x80122570",
+        "particleAddPoly": "0x8006EE44",
+        "particleFloorY": "0x80122520",
+        "particleGroupPool": "0x8012255C",
+        "particleInitColor": "0x801224A8",
+        "particleInitColorDelta": "0x801224B0",
+        "particleInitColorMask": "0x801224AC",
+        "particleInitFlag": "0x80122528",
+        "particleInitLife": "0x801224A4",
+        "particleInitRadius": "0x8012251C",
+        "particleInitVel": "0x80133240",
+        "particleInitVelMask": "0x801224DC",
+        "particleInitVelShift": "0x801224E0",
+        "rand": "0x800F6F60",
+        "_gp": "0x80121938"
+      },
+      "source_provenance": "SF2 SYPHON.MAP name; ported from SF2 src/recovered/sf2_sweep_round37.c (SF2 0x8006D758) with the SF3 particle layout shift (list link at +0x1C instead of +0xC). Whole function rebuilds byte-exact against SF3 retail; copilot round 21",
+      "target_sha256": "be24139590ed6c0d373c1845eba232bb8dc8ada2bb14ccdfabdaee3d6b426f2a",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
+    },
+    {
+      "name": "iCameraSeekToTarget",
+      "source_path": "src/recovered/camera_seek_to_target.c",
+      "source_project": "sf3_reconstruction",
+      "address": "0x80030B64",
+      "size": 1800,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "seekToXZTarget": "0x800313D8",
+        "seekToXYZTarget": "0x80031684",
+        "seekToTarget": "0x8003126C",
+        "gCamSeekScalar_8012B4F0": "0x8012B4F0",
+        "gCamSeekVector_8012B520": "0x8012B520",
+        "_gp": "0x80121938"
+      },
+      "source_provenance": "Name from the SF3 caller linkage (iCameraUpdateMoveInfoList); ported from SF1 src/recovered/demo_map_matches.c sub_8001A0A4 with SF3 callee and global names. Whole function rebuilds byte-exact against SF3 retail; copilot round 21",
+      "target_sha256": "27285d8f177fbc9faf1173ced76bbc0dc2a54669d27fbcdad06819ebaaff7366",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
+    },
+    {
+      "name": "iCollisionGobjGrabEdgeInitCallback",
+      "source_path": "src/recovered/collision_gobj_grab_edge_init_callback.c",
+      "source_project": "sf2",
+      "source_commit": "930bed25a48efd802c0dd5407433d78d5fe00071",
+      "sf2_retail_address": "0x80090AEC",
+      "address": "0x80093330",
+      "size": 1080,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "GTEMath_VectorNormal": "0x80010B14",
+        "EGSMathFIXMul": "0x80010654",
+        "EGSMathFIXDiv": "0x80010698",
+        "EGSFrameTransformPoint": "0x80025DC4",
+        "EdgeGobjGetUpdatedGrabEdge": "0x800C1048"
+      },
+      "target_sha256": "0d199e4a9f43fbce6662703d9e69fd203546e074f4030dfb944a6f83d8a3ce0f",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "source_provenance": "Ported from SF2 src/recovered/sf2_sweep_round39.c at commit 930bed25a48efd802c0dd5407433d78d5fe00071. Name follows the SF2 SYPHON.MAP and the existing SF3 CollisionGobjSetModeEdgeGrab callback linkage. The existing SF3 edge_intersect_xz_line2line.c inline definitions replace the SF2 header definitions. No body adaptation, compiler flags, register hints or inline assembly. Complete 1080-byte function matches actual SF3 retail, ending with jr ra/nop immediately before owned CollisionGobjSetModeEdgeGrab at 0x80093768. Emitted .text is 1088 bytes with 8 declared unowned zero alignment bytes, excluded from credit."
+    },
+    {
+      "name": "iAnimateScopeNoZoom",
+      "source_path": "src/recovered/interface_animate_scope_no_zoom.c",
+      "source_project": "sf2",
+      "source_commit": "a8838ade3702c92cb0c780df59c63927d90d023e",
+      "sf2_retail_address": "0x8005DEA4",
+      "address": "0x8005F518",
+      "size": 652,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iModifyAnimateFactor": "0x8005ED6C",
+        "EGSDisplayAddPoly": "0x80012960",
+        "EGSDisplayBuildLineG": "0x80012D54",
+        "iDeleteDoodads": "0x80058DEC",
+        "iInterpColor": "0x80058C10"
+      },
+      "target_sha256": "63b60280adb62b54dde6554b9e8b24e2f056a71fa3682fb7ede188241bb82643",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "source_provenance": "Ported from SF2 src/recovered/sf2_sweep_round42.c at a8838ade3702c92cb0c780df59c63927d90d023e (SF2 retail 0x8005DEA4). Name from SF2 January SYPHON.MAP and matching shared instruction shape. SF3 changes only the interface primitive base +0xC5C to +0xC60 and hide-state field +0x60 to +0x64, as read from actual SF3 retail instructions. Plain gcc-2.7.2-psx, no flags, register hints or inline assembly. Complete 652-byte routine matches retail; preceding routine ends jr ra/nop at 0x8005F510, next begins at 0x8005F7A4. The entry is referenced by the retail function-pointer word at 0x8010D180, with no outside direct branches into the routine interior. Emitted .text656 with 4 declared unowned zero alignment bytes excluded from credit."
+    },
+    {
+      "name": "NPCPutFireOnNPCMove",
+      "source_path": "src/recovered/npc_put_fire_on_npc_move.c",
+      "address": "0x8007BD0C",
+      "size": 1020,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "gGobjArray": "0x80121C00",
+        "gMultiPlayerFlag": "0x80122374",
+        "sf_gPlayer2Info": "0x8012DD30",
+        "SysPostMessage": "0x8002B608",
+        "DamageGOBJ": "0x8008DC04",
+        "NPCPutFireOnNPCShow": "0x8007BA60",
+        "bone": "0x80121EB8",
+        "gTaserGobjID": "0x8012246C",
+        "ParticleFireSetTime": "0x80073284",
+        "ParticleIsNPCOnFire": "0x80073364",
+        "ParticleNPCFireFade": "0x800734DC",
+        "ParticleNPCFireMove": "0x800735EC",
+        "D_801223DC": "0x801223DC"
+      },
+      "target_sha256": "1f52a2acbded2b9a20ab4539f59766b43d25421c8fce9918db1c22097967a66c",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "source_project": "sf2",
+      "source_commit": "a8838ade3702c92cb0c780df59c63927d90d023e",
+      "sf2_retail_address": "0x80079780",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_sweep_round37.c as published at a8838ade3702c92cb0c780df59c63927d90d023e (SF2 retail 0x80079780). Name from SF2 SYPHON.MAP and existing SF3 calls. SF3 retail changes weapon-kind offset +0xCC to +0xE4, kind id 0x12 to 0x17 and the health sentinel checks to signed less-than-zero / nonnegative. Plain gcc-2.7.2-psx with no flags, register hints or inline instructions. Entire 1020-byte routine matches retail. Preceding owned NPCPutFireOnNPCHide ends at entry 0x8007BD0C and following owned NPCDeadContactTheLiving starts at 0x8007C108. Five external direct calls or jumps target the entry, with no outside direct branches into its interior. Emitted .text1024 has four declared unowned zero alignment bytes excluded from credit."
+    },
+    {
+      "name": "NPCPointIQ",
+      "source_path": "src/recovered/npc_point_iq.c",
+      "address": "0x8007C7CC",
+      "size": 2096,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8",
+        "--absolute-externs=D_8012D7B4,gNPCGrenadeGobj"
+      ],
+      "linker_symbols": {
+        "GTEMath_VectorNormal": "0x80010B14",
+        "npcPos": "0x80137C48",
+        "pcPos": "0x80137C38",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027D88",
+        "NPCPickRandomPoint": "0x8007C6E0",
+        "npcGrenadeLandedCheck": "0x80122600",
+        "npcIsPosInThisDirection": "0x8007A080",
+        "gNPCGrenadeGobj": "0x8012E2D0",
+        "D_8012D7B4": "0x8012D7B4",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "6bec0d274a9e7961b55668cd8b9c48a01379c42b15b7de5ff79dfb698227daf0",
+      "source_project": "sf2",
+      "source_commit": "a8838ade3702c92cb0c780df59c63927d90d023e",
+      "sf2_retail_address": "0x8007A240",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_sweep_round37.c as published at a8838ade3702c92cb0c780df59c63927d90d023e (SF2 retail 0x8007A240, 2112 bytes). Name follows SF2 SYPHON.MAP and existing SF3 callers. Target-evidenced SF3 differences: follow flag 0x20000000 defaults to pcPos instead of an extrapolated player position and uses range256; the no-grenade-alert case sets path-repick bit0x1000 in the fallback tail. Existing gcc-2.7.2-psx -G8/--dont-force-G0 profile; npcGrenadeLandedCheck is GP-relative and the two grenade pointers use absolute addresses as in retail. No register hints or inline assembly instructions. Entire 2096-byte routine and sole emitted .text2096 match actual retail, with no padding credit. Previous owned NPCPickRandomPoint ends at0x8007C7CC and next owned NPCPickNextPoint starts at0x8007CFFC. Two outside direct calls target the entry, with no outside direct branches into its interior."
+    },
+    {
+      "name": "iSniperUpdateMode",
+      "source_path": "src/recovered/i_sniper_update_mode.c",
+      "address": "0x8004970C",
+      "size": 1444,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "iSniperGetHighestSetMode": "0x800496CC",
+        "JoystickSetCamtrollerModeSniper": "0x800579F0",
+        "JoystickSetCamtrollerModeGrenade": "0x80057A40",
+        "JoystickSetCamtrollerModeAim": "0x800579A0",
+        "JoystickSetCamtrollerModeLook": "0x80057950",
+        "CameraSetTarget": "0x8002FCD0",
+        "CameraSetMoveValue": "0x8002FBC0",
+        "CameraShiftTarget": "0x8002FD4C",
+        "InterfaceSetMode": "0x80062D10",
+        "gMissionFailed": "0x80122390",
+        "gMultiPlayerFlag": "0x80122374",
+        "gDifficultyHard": "0x80122388",
+        "sf3SniperScopeSound": "0x80121E08",
+        "D_8010CFCC": "0x8010CFCC",
+        "D_8010CFDC": "0x8010CFDC",
+        "D_8010CFEC": "0x8010CFEC",
+        "D_8010CFFC": "0x8010CFFC",
+        "D_8010D00C": "0x8010D00C",
+        "memset": "0x800F6F00",
+        "rand": "0x800F6F60",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "876d78216818dbc5b9370479fb82d7e6178b0ed8cd4059f89fa5178280622e5e",
+      "rdata_address": "0x8010D01C",
+      "rdata_sha256": "67be68263bfa9a15cfa7096fe68494f1b6a56e73f3053c632b2eabae481ffc2d",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "source_project": "sf3_reconstruction",
+      "name_source": "SF2 SYPHON.MAP iSniperUpdateMode, corroborated by the existing SF3 SniperSetMode and iSniperClearMode call bindings.",
+      "source_provenance": "Authored from complete SF3 retail instructions after comparison with SF1 sub_8002F5D8 at commit f0a895bade3744625d2b3efb9afd499799323f7d. SF3 expands that aiming-entry role to nine camtroller/animation modes and multiplayer/hard camera shake, so this is an SF3 reconstruction. Canonical SF3 camera/camtroller/UI names and bindings are reused. The ordinary gcc-2.7.2-psx/G8/dont-force-G0 profile preserves the actual GP-relative scope-sound LH. No additional compiler flags, register hints or inline assembly. The full 1444-byte routine and its 36-byte switch table match actual retail. The entire emitted .rdata40 also matches retail and carries no new data credit. Emitted .text1456 has 12 declared unowned zero alignment bytes excluded from credit. Preceded by owned iSniperGetHighestSetMode ending jr ra/move v0,v1 and followed by owned iSniperClearMode at 0x80049CB0. The two outside direct callers target the entry and no outside direct branches target the interior. Views describe accessed fields without claiming original record layouts or data ownership."
+    },
+    {
+      "name": "iInterfaceUpdatePointers",
+      "source_path": "src/recovered/interface_update_pointers.c",
+      "address": "0x8005B638",
+      "size": 1336,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "ApplyMatrixLV": "0x800F3C60",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "gSysInfo": "0x8012E2C4",
+        "ratan2": "0x800F2FC0",
+        "rcos": "0x800F92A4",
+        "rsin": "0x800F9344"
+      },
+      "target_sha256": "efaba5d238effd5ae41e343c8036d3de26f9090b913eabb2abfc19b0359e89e5",
+      "rdata_address": "0x8010D2E0",
+      "rdata_sha256": "5c3b90477e41c550bf85d9339e032b54a91abed9811e8448bc7710ca16fe95de",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "source_project": "sf2",
+      "source_commit": "a8838ade3702c92cb0c780df59c63927d90d023e",
+      "sf2_retail_address": "0x80059FD4",
+      "name_source": "SF2 SYPHON.MAP iInterfaceUpdatePointers before iAddTargetCursor, corroborated by matching retail layout and purpose.",
+      "source_provenance": "Ported from SF2 src/recovered/sf2_sweep_round40.c as published at a8838ade3702c92cb0c780df59c63927d90d023e. The SF2 explicit register-$4 hint is removed. SF3 shifts interface pointer fields +4 and replaces the SF2 camera-matrix-level branch with a level-direction switch: levels 6/10/12/13 use negative X, level 11 negative Z, all others positive Z. All changes follow actual SF3 retail instructions. Ordinary gcc-2.7.2-psx with the existing expand-div assembler profile preserves the native dynamic divide traps. No compiler extras, register hints or inline assembly. Complete 1336-byte function and its 32-byte eight-entry switch table match retail. Emitted .text1344 has eight declared unowned zero alignment bytes excluded from credit. The preceding routine ends jr ra/nop and the following owned iAddTargetCursor starts at 0x8005BB70. No outside direct branches enter the interior. Record views and local fields describe observed accesses without claiming original declarations or allocation."
+    },
+    {
+      "name": "iSaveCreateContinue",
+      "source_path": "src/recovered/i_save_create_continue.c",
+      "address": "0x800AFFE4",
+      "size": 1388,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gMissionFailed,gPlayerCameraF8,gObjectives,gFlakJacketMarker,gExeTick,gLevelGameObjCount,gGobjArray,gNPCGeneratorCount,generatorInfo,gbfHotboxOn,gbfHotboxLength,gLevData2,gTerrainFog,gSaveContinueFlag"
+      ],
+      "linker_symbols": {
+        "mLevelData": "0x8013E15C",
+        "gSaveContinueFlag": "0x8012236C",
+        "gObjectives": "0x801222C0",
+        "gPlayerCameraF8": "0x8012D894",
+        "gLevData2": "0x80122414",
+        "gPlayerInfo": "0x8012D79C",
+        "gFlakJacketMarker": "0x8012D88C",
+        "gExeTick": "0x80122354",
+        "gbfHotboxOn": "0x80121F80",
+        "gbfHotboxLength": "0x80121F78",
+        "gLevelGameObjCount": "0x801222B4",
+        "gGobjArray": "0x80121C00",
+        "gNPCGeneratorCount": "0x801223B4",
+        "generatorInfo": "0x80122308",
+        "gTerrainFog": "0x80121958",
+        "sf3_save_word_2728": "0x80122728",
+        "EGSMiscBitCopy": "0x800266EC",
+        "SysPostMessage": "0x8002B608",
+        "_gp": "0x80121938",
+        "gMissionFailed": "0x80122390",
+        "SaveCreateContinue": "0x800AFFB8",
+        "SavePlayerPreserve": "0x800AFDBC",
+        "ScriptSave": "0x800B6D00",
+        "FriendlyGobjGetReferenceY": "0x800AC2C4",
+        "InterfaceCountdownGet": "0x8005E3D0",
+        "WeaponGetSaveInfo": "0x80067D34",
+        "EGSMiscMemcpy": "0x80010750",
+        "D_8013A6E0": "0x8013A6E0"
+      },
+      "target_sha256": "6b31ca8663d0f1493b18dd6f96a79b297efa35550b493cc04b76778349a1207f",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "source_project": "sf3_reconstruction",
+      "name_source": "SF2 disc8_1 SYPHON.MAP iSaveCreateContinue at 0x800AB904, corroborated by the callback registered by the owned SaveCreateContinue wrapper and the complementary SaveRestoreContinue role.",
+      "source_provenance": "Fresh ordinary C reconstruction from the complete SF3 retail callback. Existing SaveRestoreContinue provides the inverse field views. Committed SF1 SaveObjectivesNTimersReinit and SaveInternalTimer at 9f24eecf464001d276925478c081dde6042f8f4e supply semantic context, with SF3 objective/countdown/tick layout established independently from retail. The whole 1388-byte body matches. Emitted .text is 1392 bytes including four declared unowned zero alignment bytes; the owned successor at 0x800B0550 retains those bytes and no padding receives credit. Field names describe observed accesses and do not establish complete original record allocations."
+    },
+    {
+      "name": "ObjectSetLightState",
+      "source_path": "src/recovered/object_set_light_state.c",
+      "address": "0x80048684",
+      "size": 852,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gTerrSectorCount,gTerrSector,gMultiPlayerFlag,gGobjArray"
+      ],
+      "linker_symbols": {
+        "gameObjectsInfo": "0x80121BFC",
+        "gTerrSectorCount": "0x801223B0",
+        "gTerrSector": "0x801223D0",
+        "gMultiPlayerFlag": "0x80122374",
+        "gPlayerInfo": "0x8012D79C",
+        "gGobjArray": "0x80121C00",
+        "EGSAnimHideDetailDef": "0x800183B8",
+        "EGSAnimShowDetailDef": "0x80018384",
+        "TerrainSectorIsCached": "0x800A4764",
+        "EGSDisplayFindSectorWithLight": "0x80012F80",
+        "EGSDisplaySectorLight": "0x80010444",
+        "EGSDisplayKillAnimatedLight": "0x8001035C",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "a8db2d9d24d73f98a4b35d105b4744b6fb2b0e2ae62fce5808faf68ac2c24d84",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "source_project": "sf1",
+      "source_commit": "b1815287fcb8aeef9b51da62c2b6f74c030e9364",
+      "sf1_retail_address": "0x8002BA08",
+      "name_source": "SF2 disc8_1 SYPHON.MAP ObjectSetLightState at 0x800472A4, corroborated by the owned ObjectBlinkingLightUpdateForShow caller and neighboring ObjectSetSectorLighting. Cross-game canonical name, not an original SF3 name attestation.",
+      "source_provenance": "Adapted the committed SF1 ordinary C ObjectSetLightState from src/recovered/counterpart_matches.c at b1815287fcb8aeef9b51da62c2b6f74c030e9364 (SF1 692 bytes), without its matching symbol aliases. SF3 uses flag mask 0x12, all cached 64-byte terrain sectors, direct byte subtypes 52..54 in 76-byte info records, and a single-player render-list animation refresh with kind/subtype exclusions. These changes and every field follow actual SF3 retail and the owned ObjectSetSectorLighting context. Halfword subtype views follow the SF1 source convention and are explicitly promoted for integer comparisons; original SF3 local declarations and complete object allocations are unknown. All 852 function bytes match. The only allocated output is 864-byte .text including 12 declared unowned zero alignment bytes; the owned successor at 0x800489D8 retains ownership and no padding receives credit."
+    },
+    {
+      "name": "InterfaceSetupBorder",
+      "source_path": "src/recovered/interface_setup_border.c",
+      "address": "0x80064664",
+      "size": 500,
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "EGSDisplayBuildLineF": "0x80012D8C",
+        "InterfaceBuildBorderPackets": "0x800C5168"
+      },
+      "target_sha256": "08930cb0e280f217e9a5c2b86fae7606a5b31af05da0f34a8e671cdb4bb42b36",
+      "unowned_alignment_pad": {"bytes": 12},
+      "source_project": "sf2",
+      "source_commit": "017f926afd333bda870afa8dc512705cb54c1d21",
+      "source_provenance": "MIT-licensed SF2 InterfaceSetupBorder, bound to the SF3 packet helper and flat-line builder and independently matched to SF3 retail."
+    },
+    {
+      "name": "InterfaceBuildBorderPackets",
+      "source_path": "src/recovered/interface_build_border_packets.c",
+      "address": "0x800C5168",
+      "size": 272,
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "EGSDisplayBuildPoly4FT": "0x80012B88"
+      },
+      "target_sha256": "1ddfedd8ad060b693c52cb622d25e23104ccbaf226b66afb82a7c753aaf41947",
+      "source_project": "sf2",
+      "source_commit": "017f926afd333bda870afa8dc512705cb54c1d21",
+      "name_source": "Descriptive SF3 name for SF2 MainFunction_800C2350, confirmed by the exact SF3 InterfaceSetupBorder caller.",
+      "source_provenance": "MIT-licensed SF2 packet construction helper, linked against the SF3 textured quad packet builder and independently matched to SF3 retail."
+    },
+    {
+      "name": "iCollisionGobj2Faces",
+      "source_path": "src/recovered/collision_gobj_two_faces.c",
+      "address": "0x800916DC",
+      "size": 736,
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "iCollisionGobjUpdateDetectorsInfo": "0x80091A7C",
+        "iCollisionGobjUpdateStiffDetectorInfo": "0x80091D88",
+        "CollisionGobjSetPushDetector": "0x800919BC",
+        "MovementGobjUpdateVelocity": "0x8006A654",
+        "CollisionPhysicsGobj_DetectorMotion": "0x80099420",
+        "CollisionGobjStiffDetector2Faces": "0x800B8E60"
+      },
+      "target_sha256": "576c539fb4e593bf039e8e303483ee6d62f1c5f376842a54b5f423ac2e16d8f2",
+      "source_project": "sf2",
+      "source_commit": "ec5efa570417c2dc6f6c2ab439a1e446b90cb58b",
+      "name_source": "SF2 SYPHON.MAP name, corroborated by the matched SF3 detector-motion caller and immediately following CollisionGobjSetPushDetector.",
+      "source_provenance": "MIT SF2 sf2_collision_two_faces.c (blob 8c5a3381e3fc6a7dc88dce83354a74ce7a6f3741). The SF3 retail caller at 0x80093A6C selects the entry between EGSCollideGetTransformedBox and CollisionGobjSetPushDetector. SF2 January PSRM0135.10 and its SYPHON.MAP bind calls at +0x7C/+0xA4 to CollisionPhysicsGobj_DetectorMotion and +0x23C to CollisionGobjStiffDetector2Faces. SF3 calls select [0x80099420,0x80099A94) and [0x800B8E60,0x800B9C64), respectively, each with independent entry and return, adjacent owned neighbors and no external interior transfer in MAIN game text. The first receives the object, zero, detector, face list and count; the second receives the object, detector, INT32_MAX, face list and count pointer. These references confer no provider credit. On PS1 only, gcc needs a $5 detector variable, an empty constraint on the fallback detector and an empty constraint on the disabled branch value. The linked caller owns exactly 736 bytes, with no alignment fill or allocated data."
+    },
+    {
+      "name": "iInterfaceUpdateMarkers",
+      "source_path": "src/recovered/interface_update_markers.c",
+      "address": "0x80064230",
+      "size": 924,
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "EGSDisplaySetupTransformWorldToScreen": "0x80013AF0",
+        "TextIsStringShowing": "0x800A9E44",
+        "TextSetStringIntensity": "0x800AAC44",
+        "EGSDisplayDeletePoly": "0x800129C8",
+        "iInterfaceHUDColor": "0x80059504",
+        "EGSListRemove": "0x80026560",
+        "iInterfaceMoveMarker": "0x80063B2C",
+        "gSystemTick": "0x801223B8",
+        "rcos": "0x800F92A4"
+      },
+      "target_sha256": "d667655bd91373426a43b8f90e5a10ed53c1134fb87444353c7399df1fe95c52",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "source_project": "sf2",
+      "source_commit": "1361f005fce54fe868cbe3eb085af67365460f77",
+      "name_source": "SF2 January SYPHON.MAP at 0x8006159C. Owned SF3 callers InterfaceUpdate (0x8005DD10) and InterfaceAddMarker (0x80063A88) select the entry.",
+      "source_provenance": "MIT SF2 sf2_interface_update_markers.c (blob 2daed971b285b64e17552b6936f1940da18e54c5). The SF3 player camera and hidden flag move by 24 bytes, the interface marker list and palette by four. Both native callers supply the interface pointer; no external transfer enters the body interior. The 13 direct calls cover seven owned game functions and SDK rcos. The +0x350 call selects it in the mapped SF2 January prototype, SF2 retail and SF3 retail. SF3 [0x80063B2C,0x80064230) starts after InterfaceAddMarker, saves the interface and marker arguments and returns immediately before this function. This caller row credits only the caller body. The compiler uses eleven PS1-only register bindings and four empty constraint sites; none emits an instruction. The 928-byte linked .text has four unowned alignment bytes overlapping the start of InterfaceIRView."
+    },
+    {
+      "name": "iJoystickHandleDirectionalInput",
+      "address": "0x80056854",
+      "size": 1076,
+      "target_sha256": "5eb0afbdae39f03f521ea7e1a6df26ac816655528bae9997a121ddd8a7e326ea",
+      "source_path": "src/recovered/joystick_handle_directional_input.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "iJoystickUpdateStrafeDir": "0x800522A8",
+        "iJoystickRescaleDirectionalInput": "0x80052424",
+        "iJoystickHandleDirectionalInputDeactivation": "0x8005260C",
+        "JoystickSetCamtrollerModeStrafe": "0x80057748",
+        "iJoystickModifyVirtualStickDestination": "0x800526F0",
+        "EGSMath_VectorModulus": "0x800231BC",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "iJoystickModifyVirtualStickTurn": "0x800529A0",
+        "iJoystickUpdateStrafeState": "0x80052ABC",
+        "iJoystickUpdateLookState": "0x80052C98",
+        "iJoystickUpdateRetreatState": "0x800559C4",
+        "iJoystickUpdateMovement": "0x80053064",
+        "iJoystickUpdateCamera": "0x80053954",
+        "iJoystickUpdateMovementDirection": "0x80055B84",
+        "iJoystickUpdateFlightControls": "0x800556E8",
+        "iJoystickHandleLongJump": "0x800564AC",
+        "PlayerCollisionWithWall": "0x800BBAC8",
+        "MovementGobjMoveCAS": "0x8006E1B0"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "source_project": "sf2",
+      "source_commit": "2defb29a4f6d17b98d13c897f6ffcb91f5973728",
+      "name_source": "SF2 January SYPHON.MAP at 0x80054BBC. JoystickProcess calls the mapped entry at 0x8004F4E4; matching SF2 and SF3 retail call sites pass the game object and controller-input pointer.",
+      "source_provenance": "MIT SF2 sf2_i_joystick_handle_directional_input.c (blob 8177c4bdff214da3a0b92a2dca27bacab8c36b24), adapted to SF3 movement offsets 244 and 248. The only external direct transfer in MAIN game text is the call at 0x8005116C. iJoystickHandleLongJump ends at the entry; the return and delay slot precede JoystickGobjTurn. The 20 native calls select 18 functions; 15 already have ownership. The consecutive stages iJoystickUpdateMovement [0x80053064,0x80053954), iJoystickUpdateCamera [0x80053954,0x80054AF8), and iJoystickUpdateMovementDirection [0x80055B84,0x800564AC) take the game object and are bounded by independent entries and returns. Their SF2 prototype names follow from the same ordered call sequence; these references confer no callee credit. All loads, moves, arithmetic and zero stores are expressed in C. PS1-only register bindings and empty tied-register constraints preserve native allocation and scheduling. The linked .text has 1,076 owned bytes and 12 unowned zero alignment bytes at the beginning of JoystickGobjTurn."
+    },
+    {
+      "name": "iTextAddStringCommon",
+      "address": "0x800A8F18",
+      "size": 1972,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/text_add_string_common.c",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gSystemTick,mStringCache"
+      ],
+      "linker_symbols": {
+        "mCurStringIndex": "0x80121F8C",
+        "mStringCache": "0x8013B878",
+        "mDashCoords": "0x80121FB4",
+        "mNextUpdate": "0x8012271C",
+        "gSystemTick": "0x801223B8",
+        "gTextCamera": "0x80122720",
+        "Textstrlen": "0x800A8E00",
+        "iTextAllocateSpriteBlock": "0x800A8E58",
+        "EGSDisplayAddChar": "0x80012834",
+        "iTextGetButton": "0x800AB858",
+        "iTextDeleteString": "0x800AB504",
+        "iMaybeTextUpdate": "0x800A8224",
+        "_gp": "0x80121938",
+        "iTextConvertCharToSprite": "0x800AB6CC"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "001901cdc4c7cc55f7b67afc5caec24cc11035d88c80163176d3538d687da2a5",
+      "source_project": "sf2",
+      "source_commit": "24b5236b6e22fd0cd9f38ee29419bd8f70992bee",
+      "name_source": "SF2 January SYPHON.MAP iTextAddStringCommon (0x800A4634), corroborated by four owned native SF3 callers and its position between iTextAllocateSpriteBlock and iTextGetWindowOffsets.",
+      "source_provenance": "MIT SF2 text_add_string_common.c, blob 9b5a289a76ebacd5c4b3b5c93fc8939a1857c09d, adapted from SF1 demo_map_matches.c at 60f93aad56c0ffe46636bd53f0e0023ce030e382. SF3 retains the drawable-character count: if it is nonpositive the anchor is the window x, otherwise it is the first glyph x. TextAddString, TextAddStringMulti, TextAddPersistentString and TextAddMovableString select the entry at 0x800A97F0, 0x800A9988, 0x800A9C68 and 0x800A9CFC respectively. Window, input text, tick duration and optional sprite buffer arrive in a0-a3; x/y cursor pointers occupy the fifth and sixth argument slots. No external direct transfer enters the interior in MAIN game text. All eight calls select seven independently owned functions. The plain C module matches all 1,972 bytes, with no inline assembly or fixed registers; 12 trailing zero bytes in its linked .text overlap the owned iTextGetWindowOffsets entry and are excluded."
+    },
+    {
+      "name": "PlayerUseCAS",
+      "address": "0x8003D708",
+      "size": 2168,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/player_use_cas.c",
+      "linker_symbols": {
+        "SysPostMessage": "0x8002B608",
+        "LevelRemoveContactMeiXingMsgForRadio": "0x8002F160",
+        "iPlayerUseCamera": "0x8003D594",
+        "WeaponFlameThrower": "0x800421BC",
+        "CASRequestAction": "0x80043DC4",
+        "ObjectTeleportPlayer": "0x80048E70",
+        "SniperModeHasNoZoomScope": "0x8004C0F0",
+        "JoystickDirInputDeactivate": "0x800516E0",
+        "JoystickCameraRequestGetBehind": "0x80057418",
+        "JoystickSetCamtrollerModeFixedPosition": "0x8005789C",
+        "InterfaceSetMode": "0x80062D10",
+        "WeaponSelect": "0x8006606C",
+        "SysSoundClearQueuedInterrupt": "0x80090A44",
+        "SysSoundIsXAQueued": "0x80090B64",
+        "UseGetFirstObjIDMsgID": "0x800ACFA8",
+        "PickupObjectOpenCrate": "0x800AE66C",
+        "PickupObjectIsNotMaxed": "0x800AE9E0",
+        "FriendlyGobjEdgeProcess": "0x800C0C88",
+        "gGobjArray": "0x80121C00",
+        "gameObjectsInfo": "0x80121BFC",
+        "gPlayerInfo": "0x8012D79C",
+        "sf_gPlayer2Info": "0x8012DD30",
+        "gSysInfo": "0x8012E2C4",
+        "particleTaserState": "0x80122514",
+        "gMissionFailed": "0x80122390"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "2f4bc0b382cc7ca81531bd2cc66d6cd2069e977f4bb7cccf5b4935e75634ed13",
+      "source_project": "sf2",
+      "rdata_address": "0x8010CD60",
+      "rdata_sha256": "b8a8b62f2d6c4bd4408d8bb7b3dbf1e179fd34f603cc0ec6183e3d09f768ec2c",
+      "source_commit": "4ea7526c2b5ad4ef5a19dc6486f4471fb966a5b0",
+      "name_source": "SF2 January SYPHON.MAP at 0x8003C9BC. In SF3, callback slot 8 at 0x80115F04 holds the entry between the owned iPlayerUseCamera and iPlayerOpenWeaponMenuCheck.",
+      "source_provenance": "Adapted from MIT SF2 player_use_cas.c (blob fc51fca9e12a4f85d00feb408e4876de2040feae), based on SF1 demo_map_matches.c at a4c59f9433e697312af1c3299a1bf527d348f20c. Native iCASProcessAnimDep loads the signed object ID and action argument into a0 and a1 at 0x800446DC/0x800446E0, then calls through 0x80115EE4 at 0x800446F4. All 34 direct calls select 18 owned providers. SF3 shifts inventory/player fields, checks mission failure, changes the flamethrower ID and interface mode, and changes the message dispatch and taser-dependent completion. The jump at 0x8003D9D0 uses all 17 entries of the already credited jtbl_8010CD60. No external direct transfer enters this body in MAIN game text. The matching C emits no assembly or register constraints. Eight linker alignment bytes at the following routine are excluded."
+    },
+    {
+      "name": "iInterfaceMoveMarker",
+      "address": "0x80063B2C",
+      "size": 1796,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/interface_move_marker.c",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "EGSDisplayTransformWorldToScreen": "0x800107B4",
+        "EGSDisplayAddPoly": "0x80012960",
+        "EGSDisplayDeletePoly": "0x800129C8",
+        "EGSDisplaySetupTransformWorldToScreen": "0x80013AF0",
+        "EGSFrameTransformVector": "0x80025E54",
+        "ObjectIDGetPosition": "0x80044FA4",
+        "TextMoveString": "0x800A9FD4",
+        "TextSetStringJustification": "0x800AA01C",
+        "TextStringRect": "0x800AA2B4",
+        "TextChangeStringDuration": "0x800AA4F4",
+        "TextSetStringIntensity": "0x800AAC44",
+        "gameObjectsInfo": "0x80121BFC",
+        "gameObjectsModelInfo": "0x801222EC",
+        "gPlayerInfo": "0x8012D79C",
+        "sf_gPlayer2Info": "0x8012DD30"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "1231a1356a643b538ee709f28fdb0bdbf811127c05b0274bc48ea4f7cac82a56",
+      "source_project": "sf2",
+      "source_commit": "8d07936abc7c5fc3fd6be858aec30aeef7a9c53a",
+      "name_source": "SF2 January SYPHON.MAP at 0x80060E9C and the mapped iInterfaceUpdateMarkers caller. The same call selects SF3 0x80063B2C at 0x80064580.",
+      "source_provenance": "Adapted from MIT SF2 interface_move_marker.c (blob ceea4ad494bab8c0245bf5a903c21a1470bdc3f9). Retail iInterfaceUpdateMarkers passes the HUD and marker in a0/a1. No other direct transfer from MAIN game text enters the interval. All 17 calls select 11 owned providers. SF3 moves the HUD colors four bytes and the player camera pointer 24 bytes, and clamps the text y coordinate eight pixels above the HUD bottom. The offscreen path passes the pre-existing stack word at sp+0x40 to TextMoveString. Two PS1-only register bindings, one empty register constraint and one empty memory constraint emit no instructions. The host fallback uses a zero offscreen x offset. Twelve linker alignment bytes overlap iInterfaceUpdateMarkers and are excluded."
+    },
+    {
+      "name": "MovementGobjUpdatePosition",
+      "address": "0x80069C90",
+      "size": 2500,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/movement_gobj_update_position.c",
+      "linker_symbols": {
+        "EGSMath_VectorGetModulusAndNormalize": "0x8002311C",
+        "EGSFrameUpdateNode": "0x80024C14",
+        "EGSFrameSetRotationYXZ": "0x800250AC",
+        "EGSFrameSetRotationMatrix": "0x80025198",
+        "EGSFrameSetPosition": "0x800258D4",
+        "EGSGeometry_RotationMatrixToAngleYXZ": "0x800281E4",
+        "EGSQuatFromAngleAxis": "0x800297F4",
+        "EGSQuatToMatrixRot": "0x800298C0",
+        "memset": "0x800F6F00",
+        "MatrixNormal_0": "0x800F95CC",
+        "RotMatrixYXZ": "0x800F9938",
+        "MulMatrix0": "0x800F9BC8",
+        "movementPositionZero": "0x8010D4BC"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "5ad1d7affbb5515a4365d85561d8e57e8383e0fc2a8d0e8583c475da1b000140",
+      "source_project": "sf2",
+      "source_commit": "1208c6684c1b66a040730e3da02b0a807957e489",
+      "name_source": "SF2 January SYPHON.MAP at 0x80066FB8, corroborated by six direct SF3 retail callers and the adjacent owned parent-child rotation and movement velocity routines.",
+      "source_provenance": "Adapted from MIT SF2 movement_gobj_update_position.c (blob 9e663d356614c6b811aaf392cdbd86ab0a73b542), based on SF1 demo_map_matches.c at 7bfebaad99881e7767b113cc74148c4b4d9a3ef3. Of 625 native instructions, 604 match SF2 verbatim. The 21 differences are 13 calls, seven internal jumps and the low immediate for a 16-byte zero vector at 0x8010D4BC. All call targets bind to eight owned game functions and four audited SDK routines. MAIN calls the entry at 0x8006AB20, 0x8006ACFC, 0x80095928, 0x800962E4, 0x800964B0 and 0x800972EC. Each supplies an object pointer followed by translation and rotation flags, consumed as low bytes. Five callers are owned; the sixth is only a native call site. No external direct transfer enters the interior. One PS1-only register binding and one empty label constraint reproduce the quaternion temporary allocation and basic block. Neither emits an instruction. The linked .text has 12 unowned alignment bytes overlapping MovementGobjUpdateVelocity. The vector receives no data credit."
+    },
+    {
+      "name": "iInterfaceUpdateBars",
+      "address": "0x8005AE54",
+      "size": 2020,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/interface_update_bars.c",
+      "linker_symbols": {
+        "iAnimateBarBox": "0x8005AD44",
+        "TextAddPersistentString": "0x800A9C24",
+        "TextRemoveString": "0x800A9D58",
+        "TextSetStringIntensity": "0x800AAC44",
+        "TextReplaceString": "0x800AAC9C",
+        "rcos": "0x800F92A4",
+        "gMultiPlayerFlag": "0x80122374",
+        "gSystemTick": "0x801223B8",
+        "D_8010D16C": "0x8010D16C",
+        "D_8010D170": "0x8010D170",
+        "D_8010D174": "0x8010D174",
+        "D_8013C34C": "0x8013C34C",
+        "D_8013C350": "0x8013C350",
+        "D_8013C354": "0x8013C354",
+        "D_8013C358": "0x8013C358"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "ba7e392255e50bca08c1c7f64c7339e30682295c378ac56ab68217c22c5433be",
+      "source_project": "sf2",
+      "source_commit": "379ddc6a49278f9e6f99b09c07dbfa32b31098e6",
+      "name_source": "SF2 January SYPHON.MAP at 0x80059098. SF3 iAnimateBarBox ends at the entry and iInterfaceUpdatePointers follows at 0x8005B638.",
+      "source_provenance": "Adapted from MIT SF2 interface_update_bars.c (blob 7fa41cd9b7854ae0934acdd944f4275dacc5b72c). The only direct MAIN callers, InterfaceAnimate at 0x80059274 and InterfaceUpdate at 0x8005DD9C, pass the interface pointer in a0. No external direct transfer enters the interior. All 15 direct calls select five owned game providers and SDK rcos. SF3 moves the HUD group, mode, charge and color fields four bytes, reads the player status at +0x580, and uses visibility mask 0x1F81. Native references bind the palette at 0x8010D16C..0x8010D178 and label pointer slots at 0x8013C34C..0x8013C35C; they receive no data credit. PS1-only register bindings and empty constraints do not emit instructions. Twelve trailing zero bytes in linked .text overlap iInterfaceUpdatePointers and are excluded."
     }
   ]
 }

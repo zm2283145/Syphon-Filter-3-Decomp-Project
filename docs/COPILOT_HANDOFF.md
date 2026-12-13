@@ -1,5 +1,1994 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## US overlay holds after 52d2537a (no new credit)
+
+**MOVIE Accept:** SF2's `--gas-reorder` is a custom textual MOVE expansion followed by
+GNU scheduling. SF3's adapter and four published MOVIE SDK C recipes have no such mode.
+Even with the seven isolated MOVE differences removed, the five words at `+0x1B8..+0x1CC`
+still differ. No compiler or assembler recipe changed. The PAL placements documented in
+`REGIONAL_VERSIONS.md` do not change US credit.
+
+**INIT player setup has a caller.** MAIN's switch uses the table at
+`0x8010CB90` and jumps at `0x8003B518`. Its first destination, `0x8003B520`, passes
+`s2` and `sp+32` to `0x8016A05C` (INIT `+0xB6E4`) via the JAL at
+`0x8003B524`. The two calls at INIT `+0xB810` and `+0xB888` reach
+`0x8001B94C..0x8001B994`, the last 72 bytes already covered by
+`EGSDisplaySortHMD`. The preceding jump and delay slot end at the entry;
+the leaf ends with its own return and delay slot. Treat this as an interior
+binding, not new MAIN credit. The missing `ib6e4/e3` draft is described below.
+
+**INIT `+0x31F8`**: the older r156 PSX 2.7.2 probe *emitted* 1,268 bytes;
+that was not a count of matched bytes. The retained r165 probe emitted
+1,296 (PSX) or 1,284 (CDK). Retail uses a 128-byte frame, block at `sp+72`
+and animation at `sp+76`. The r156 frame is 120 bytes; r165 also reverses
+the two slots. With PSX 2.7.2 the r135 indexed loops give a 136-byte
+frame, the r156 pointer loops give 120, and using one of each gives 128.
+The r156 object loop with the r135 generator loop, SF1 `16d11e59`'s
+signed-short ID and an explicit resource stride recovers the frame, slots
+and `s7`/`s8` assignments. This 1,272-byte variant matches 259 of 320
+words by sequence but only 15 in place. At `+0x0C` it narrows into `v1`
+before saving `s8`; retail saves `s8` first and narrows in `a0`. The first
+five calls are four bytes early and the next two are eight bytes early.
+
+**MOVIE**: for the existence callback, last result/retry are `0x8014BF44`
+and `0x8014BF40`; prior status/current flag are `0x8014BED0` and
+`0x8014BED4`. The invalid-state string is at `0x801469F8`. For acceptance,
+the five clears are in `BF4C, BF50, BF48, BF58, BF54` order (high half
+`8014`); retry is `BF4C`, new-card flag `BF58`, event `BF54`. Removing
+the constraints on the result pointer and channel/mask restores the saved
+registers. GCC 2.8.1 with `-mno-split-addresses` reproduces the dispatch
+instructions for the 51-entry table at `0x80146A00`. The initial four-byte
+displacements of entries 10 and 50 were independent: the address low half
+preceded `UserFuncOpen` instead of occupying its delay slot, while the
+error path copied the return value a second time. Keeping the channel live
+before deriving the state pointer restores the nested branch delay. Keeping
+the error result live separately from the owner and completion flag removes
+the extra copy. Separate raw and tested event values restore the case 50
+store order. As a diagnostic, stock GNU scheduling via the pinned
+`--passthrough` option then gives 680 bytes and all 51 exact destinations,
+but only 158 of 170 words match in place. Seven moves use OR rather than
+ADDU and `+0x1B8..+0x1CC` uses different registers. Splitting addresses
+instead misses the switch at callback `+0x24`. No opcode substitutions.
+
+**BNR**: both OBJ_INTR indirect calls (`+0x580`, `+0xA58`) load the
+zero-initialized `D_80122018`, skip null, and pass the signed object ID
+at `+2`, as in `sf_pickup_complete_notify`. `UseSetLevSpecObjCallback`
+writes the slot; `PickupInitData` clears it. That does not establish a
+non-null callback target. The same OBJ_SCEN payload occurs in all six
+builds; none of their MAIN or standalone images names `OBJ_SCEN`, while
+all six MAINs name both `OBJ_INTR` and `OBJ_FNPC`.
+
+Checking all 256 dispatch entries in each build gives 36 distinct relocation
+stubs, including FNPC kind 24 and INTR kinds 11, 12, 49, 103, 107 and 119.
+None selects SCEN. The two class descriptor hashes match across regions.
+Packed checks now verify 23 indexed FNPC references (four-word groups at
+`+0x2780` and `+0x27E0`, halfwords at `+0x2840`) and five indexed INTR
+halfword references (`+0x14C8`, `+0x1508`). These are displacements, not
+proof of array lengths or runtime index bounds. The direct module adapter
+does not cover indexed accesses. No additional US bytes are credited.
+
+`NPCInit` resets all 11 words of `npcList` (`0x80138460` US) to -1.
+`NPCListAdd` scans the first five. FNPC's allocation path at `+0x12CC`
+starts at `npcList + 5` and tests the remaining six words. A free slot
+branches to `+0x1270` and records its zero-based index within that suffix
+in the low nibble of `gameObjectsInfo[id] + 0x28`. On that path the
+index is 0..5: six 512-byte strides from `+0x1B80` reach `+0x2780`, and
+six 16-byte strides reach each of `+0x27E0` and `+0x2840`. The later
+signed nibble extractions alone allow -8..7.
+
+The type-9 path at `+0xA8` rejects negative nibbles at `+0xB4` before
+the six indexed access groups at `+0x2F0`, `+0x540`, `+0x5FC`, `+0x790`,
+`+0x7F4` and `+0xF58`. It does not reject 6 or 7 or check that the list
+still names the object. Removal selects either the AI list index or the
+nibble plus five, clears the selected word at `+0x17CC`, then sets the
+nibble to -1 at `+0x1804`. Allocation exhaustion exits at `+0x12FC`
+without writing the nibble; resetting the list does not reset that field.
+
+Using `LevelLoadWorldBin` and `AllocateGOBJ` on the four US DLF world
+tables gives 15/5/2/1 kind-24 objects in AFGHAN1/JUNGLE/LONDON2/LONDON3.
+All 23 start with nibble zero, not -1. Their maximum counts per individual
+sector activation list are 4/1/2/1. That is not a simultaneous activity
+bound. In particular, a fresh zero passes the sign test without proving
+ownership of slot zero. A dispatch-order or active-object proof is still
+needed before treating the guard as a live-slot guarantee.
+
+For PARA physics, GCC 2.7.2's first CSE pass merges the two independent
+stack-address expressions for `w.orientation` (SP+264). The resulting
+value lives across `EGSQuatToMatrixRot` in S0 and is reused for
+`ApplyMatrixLV`. The extra word is not introduced by the assembler or
+delay-slot pass. Changing pointer aliases alone did not remove that reuse.
+
+INTR registration at `+0x13B4` calls exact `INTERACTObjInit`. Its first-ID
+fields for kinds 11 and 107 agree with `PlayerResetActionRecords` at
+`0x80121D5C` and `0x80121D68`. The stores use the old count at record +2;
+the cursor loads use +4. The gaps from `+0x14C8` to `+0x1508` and then
+`+0x1528` would fit 32 and 16 halfwords, respectively, but neither the
+reset nor these increments proves such caps. In each PAL MAIN the only
+direct JAL found to the callback setter is also `PickupInitData` passing
+null. The two guarded calls are evidence of slot use, not a target.
+
+**Zero runs**: INIT `+0x100EC`, MENU `+0x8D5C`, MOVIE `+0x13EC` and
+TITLE `+0x6494` each follow a verified function by four zero bytes.
+The respective rebuilt `.text` excesses are 8, 0, 4 and 4 bytes, not
+uniform proof of retail ownership. MOVIE `+0x4304` follows a reference-only
+callee and `+0x4554` follows the exact end of the 464-byte PATCH object;
+each has 12 zeros before the next SDK export. All six runs follow a return
+and delay slot. A scan of MAIN and each enclosing overlay found no aligned
+pointer, direct jump, branch or nearby high/low address pair targeting them.
+This does not rule out computed references. Keep all 40 bytes in scope
+and uncredited.
+
+## MOVIE card I/O and format
+
+US code reaches **930,748 / 1,150,180 bytes (80.92%)**. The 2,924 new
+MOVIE SDK bytes bring US overlays to **276,168 / 303,644 (90.95%)**.
+The five packed mission overlays were already complete. No MAIN, PAL,
+data, or padding credit changes.
+
+The original LIBMCRD member verifies four read/write exports and their
+four callbacks at `+0x2034..+0x28CC`, then `MemCardUnformat` and the
+private error mapper at `+0x2DC8..+0x2ED0` and the path helper at
+`+0x2F7C..+0x2FD8`. The two switch tables supply 46 checked destinations
+but no credit. `MemCardCreateFile` (252 bytes) and `MemCardFormat`
+(116 bytes) at `+0x2C58..+0x2DC8` adapt SF2 `77f5c047` C without forced
+registers and with independent US bindings. See [SDK](SDK.md).
+
+## MOVIE memory card routines
+
+US code reaches **927,824 / 1,150,180 bytes (80.67%)** across 3,112
+placements. All 472 new bytes belong to the US MOVIE SDK. SF2 `b449fb44`
+provided the two C routines and identified the two card checks. The SF3
+build resolves their references to the retail US addresses.
+
+| Routine | MOVIE offset | Bytes | Verification |
+|---|---|---:|---|
+| `MemCardInit` | +0x18C0 | 48 | PsyQ INIT object with three calls |
+| `MemCardExist` | +0x19A0 | 104 | LIBMCRD object through the return delay slot |
+| `MemCardAccept` | +0x1D24 | 104 | LIBMCRD object through the return delay slot |
+| `InitCARD` | +0x2FD8 | 144 | C with ten resolved calls |
+| `StartCARD` | +0x3068 | 72 | C with four resolved calls |
+
+The two card checks register callbacks at +0x1A08 and +0x1D8C. The
+callbacks and the +0x4340 patch helper receive no credit. `StartCARD`
+ends where `UserFuncInit` begins. Eight compiler alignment bytes are
+excluded. The MOVIE SDK total is 4,900 bytes.
+
+SF1 `b670e210` added three MAIN functions and a MENU handler. SF3 has
+already recovered `InterfaceUpdate` at 0x8005DC60. The other two MAIN
+functions had no whole match. The four remaining bytes in MENU cannot
+hold the 448-byte handler.
+
+## TITLE2 settings, tally and SDK disc type
+
+US code reaches **927,352 / 1,150,180 bytes (80.63%)** across 3,107
+placements. Both TITLE2 functions also rebuild exactly in all five PAL
+versions, adding 2,200 bytes per version.
+
+- The memory card callback at TITLE2 +0x2D7C, `Title2LoadSettingsComplete`,
+  matches 780 bytes. It restores the control mappings and refreshes the
+  settings. The caller at +0x3088 now names the callback. The PS1 build
+  reserves two unused stack words to reproduce the retail save offsets.
+- `iSetupTally` matches 1,420 bytes at +0x6F40 in the US and +0x6F20
+  in PAL. The mode table points to the entry in each build. The SF2
+  implementation from `b1fae538` needed SF3 layout and line break changes.
+- `CdGetDiskType` matches 360 bytes at 0x80101CDC using the SF2 source
+  from `84ff2d4d` with SF3 bindings. It stays in the SDK total. The SDK
+  verifier now compiles the C source in CI and can additionally compare
+  the 275 archive routines locally with the private PsyQ libraries.
+
+The three matches exclude all trailing alignment. SF1 `80e81190` prompted
+a check of ParticleUpdate and PlayerReinit. Their SF3 entries already
+include the initial loads.
+
+## OBJ_GEN complete and TITLE data boundaries
+
+US code is **924,792 / 1,150,180 bytes (80.40%)** across 3,104
+placements. OBJ_GEN adds 1,812 bytes. Its full dispatcher matches at both
+load addresses and in all 28 packed placements. The nine object kinds
+share this entry. The checker verifies the initialized MAIN byte and
+halfword references against their own data objects. No provider bytes,
+data or 12-byte trailing alignment are added to code.
+
+The BNR total is 57,840 / 73,008 bytes, with 23 of 26 modules complete.
+The remaining gaps are OBJ_FNPC, OBJ_INTR and OBJ_SCEN.
+
+TITLE's final format string and nine-entry switch table now have independent
+boundaries. Ten bytes of alignment are excluded. The overlay data build
+reproduces all 23,350 scoped bytes across 39 objects.
+
+## Terrain, HUD bars and private SDK routines
+
+US code reaches **922,980 / 1,150,180 bytes (80.25%)** across 3,103
+placements. This round adds 6,636 exact US code bytes. Each of the five
+PAL overlays gains 1,668 bytes from the same terrain source.
+
+- INIT `SetupTerrain` at +0xA0D0 ends at +0xA754. The caller at +0x4E3C
+  passes the sector block size and preload flag. SF2 `a285b07e` supplied
+  the control flow. The SF3 port expresses the operations in C with empty
+  scheduling constraints and uses `EGSHogOpenDirectoryOnly`. All six
+  builds reproduce their respective retail bytes.
+- MAIN `iInterfaceUpdateBars` at `0x8005AE54` adds 2,020 bytes. SF2
+  `379ddc6a` provided the starting point. SF3 uses a different visibility
+  mask and different HUD and player offsets. Both callers still match.
+- The original CDREAD and PADIF members prove nine private routines
+  totaling 2,948 bytes. Their offset names are authored. See [SDK](SDK.md)
+  for the caller and callback evidence. The two C functions and PADIF
+  each exclude 12 trailing bytes of assembler alignment.
+- Following the SF2 menu audit, LHU and SH accesses confirm a halfword
+  repeat step at MENU +0x925C and MENU2 +0x8D50. Excluding the next two
+  bytes in each overlay reduces the verified overlay data total to 23,360.
+
+## OBJ_SNOW complete at both load addresses
+
+US code is **916,344 / 1,150,180 bytes (79.67%)** across 3,092
+placements. The 776-byte dispatcher completes all six OBJ_SNOW routines.
+The linked bodies reproduce the first 3,548 bytes of the packed module
+at both addresses. The following eight fill bytes remain excluded.
+
+SF2's snow dispatcher supplied the control flow. SF3 drops two level-17
+checks and moves the module state. The verifier checks the entry stub,
+MAIN references and S7-relative byte loads and stores against retail.
+The BNR total is 56,028 / 73,008 code bytes. Only OBJ_FNPC, OBJ_GEN,
+OBJ_INTR and OBJ_SCEN still have gaps.
+
+Treat the SENATE2 OBJ_SCEN payload as a possible SF2 remnant. All
+5,160 file bytes match SF2 at `4b76b63c`, including 3,032 code bytes.
+The US executable has no `OBJ_SCEN` name for the normal class lookup.
+Eight distinct JAL targets and the callback at `0x8002D9A4` land inside
+owned SF3 routines. For example, `0x800265F4` is EGSListRemove +0x94.
+Keep the payload in scope and uncredited pending SF3 binding evidence.
+
+## Display defaults in the MAIN text range
+
+US code is **915,568 / 1,150,180 bytes (79.60%)** across 3,091
+placements. The matched instruction count is unchanged. Following
+SF1 `c3ad730a` and SF2 `c98527cc`, the display words between the return
+at `0x8001D798` and the next entry at `0x8001D7B0` are excluded from
+code. The flash and ambient initializers add eight verified data bytes.
+Two runtime slots receive no credit. See [the SF3 references](DATA.md#display-defaults-embedded-in-text).
+
+
+## Complete US vehicle and parachute modules, movement and HUD markers
+
+US code now matches **915,568 / 1,150,196 bytes (79.60%)** across 3,091
+placements. This round adds 13,264 bytes, including 172 from PsyQ.
+
+- All 31 OBJ_VEH functions (11,560 bytes) and 25 OBJ_PARA functions
+  (10,872 bytes) reproduce the packed US modules at both test addresses.
+  Their code intervals end at +0x2D28 and +0x2A78 respectively. Data
+  following those boundaries is excluded. The vehicle dispatcher adds
+  SF3's type-132 handler and moving fire effect to the SF2 control flow.
+- The BNR verifier now checks module-relative address formation, word
+  accesses and callback targets. The two nested dispatch paths preserve
+  the original message. The parachute handler's LevelCreateGOBJ reference
+  is bounded by two owned INIT neighbors and confirmed from RELOC_OBJ_SCEN.
+  It earns no new INIT credit. The dispatcher uses the existing scratchpad
+  stack switch.
+- SF2 `8d07936a` and `1208c668` supplied the starting points for
+  `iInterfaceMoveMarker` (1,796 bytes) and `MovementGobjUpdatePosition`
+  (2,500 bytes). The retail marker routine reads an existing stack word
+  when positioning an offscreen caption. The host fallback uses zero.
+- The original PsyQ 4.4 objects verify AddPrim, GetTPage, GetVideoMode
+  and TransMatrix through their return delay slots. The SDK verifier
+  checks and excludes 32 bytes of trailing alignment across these four.
+
+Peer checks through SF1 `c3ad730a` and SF2 `19eb0444` found no further
+whole US transfers from the latest data and regional updates.
+
+
+## Player actions, text layout, face transforms and retail vehicles and multiplayer
+
+US code now matches **902,304 / 1,150,196 bytes (78.45%)** across 3,079
+placements. These eight functions add 11,804 bytes.
+
+- MAIN gains `PlayerUseCAS` at `0x8003D708`, `iTextAddStringCommon` at
+  `0x800A8F18` and `iFacelistTransformEmdGameObjectFaces` at `0x800BC194`.
+  The 17-entry jump table for player actions was checked separately and
+  receives no additional credit. All four text callers share the recovered
+  six-argument declaration.
+- Retail OBJ_VEH gains crash handling at `+0xF7C`, path updates at
+  `+0x147C` and driving at `+0x16F8`. SF2 provided the starting points.
+  SF3 uses its own sound cue, table offsets and path tracking. The drive
+  routine retains the native conditional after the constant mode selection.
+- ARENA1 gains `MultiPlayerDoDeath` at `+0x7D8` and `MultiPlayerDamageRadius`
+  at `+0xD30`. All 9,748 currently scoped FOG code bytes match. The level
+  verifier distinguishes signed quotient and remainder sequences.
+
+The comparison used SF1 `a4c59f94` and SF2 `4ea7526c`. All eight ranges
+exclude linker fill. The overlays were checked against the packed US disc.
+
+
+## CAS animation, shadow vertices and snow particles
+
+US code now matches **890,500 / 1,150,196 bytes (77.42%)** across 3,071
+placements. The 1,912-byte `iCASProcessAnim` at `0x80043E98` adapts the
+action handler from SF2 `af7c3b0c`. The caller at `0x80044940` and all nine
+direct providers were checked. Eight alignment bytes at the start of
+`iCASProcessAnimDep` remain excluded.
+
+The 1,992-byte `iShadowCalculateVertices` at `0x800B129C` follows SF2
+`59d08563` with the SF3 position and bone checks. Its caller now declares
+the fourth argument, a vertex count. Both callers still reproduce their
+retail code. The eight bytes following the shadow routine are excluded.
+
+The 1,616-byte snow update at `OBJ_SNOW +0x78C` ends at the
+code boundary `+0xDDC`. The dispatcher at `+0x0` remains open.
+
+SF2 `143c3614` supplied the update loop. SF3 uses a different camera field
+and stores the next particle pointer at byte 28. The module's wind flag is
+at `+0xE28`. For declared BNR byte loads, the assembler adapter preserves
+the two-word reference and relocates the load relative to S7. The verifier
+checks the empty high-word slot, the load and the data offset at both link
+bases. The flag receives no code credit. The five PAL totals are unchanged.
+
+## OBJ_GLSS and OBJ_TGT code complete
+
+The two dispatchers add **2,712 US retail bytes**, bringing the total to
+**884,980 / 1,150,196 (76.94%)** across 3,068 function placements.
+
+| Module | New dispatcher | Total matched code | Packed copies checked |
+| --- | ---: | ---: | ---: |
+| OBJ_GLSS | 1,204 | 2,256 / 2,256 | 17 |
+| OBJ_TGT | 1,508 | 3,508 / 3,508 | 14 |
+
+Both SF2 ports use the SF3 class tables, guarded INIT calls and native sound
+indices. OBJ_TGT also handles the level-specific loop and damage cues. The
+verifier checks all local calls and reproduces both modules at two load
+addresses. Each dispatcher excludes 12 trailing alignment bytes. Each uses
+one empty PS1 register constraint to schedule the message load.
+
+SF1 `3def13d` covers briefing selection, already matched as `iChangeBriefing`
+in both SF3 menu overlays. The dispatcher sources came from SF2 `2defb29a`.
+SF2 `e52fc41c` adds NPC generator creation. SF3 already owns the entire
+324-byte `NPCCreateGenerator` at `0x80082BAC`, despite the older note on
+its caller `NPCGenerate`.
+
+## Directional input, grid, lens flares, spawn selection and glass
+
+Six placements add **3,512 US retail bytes** for a total of
+**882,268 / 1,150,196 (76.71%)**.
+
+* MAIN gains 1,076 bytes for directional joystick input and 276 for the
+  interface grid. Both use C with register constraints on PS1. The three
+  movement and camera helpers called by the joystick routine remain uncredited.
+* INIT gains 1,088 bytes for camera lens flare setup at `+0xEA60`.
+* ARENA1 gains 440 bytes for spawn selection at `+0x27C`. The native code
+  computes an excess distance but uses the full distance for scoring.
+* OBJ_GLSS gains 392 bytes at `+0x534` and 240 at `+0x6BC` for impact and
+  shattering. Both match at both link bases with SF3 sound and camera bindings.
+
+The report excludes 40 bytes of compiler alignment. SF1 `6c317625` and SF2
+`2defb29a` were checked. The SF2 grid and glass impact routines in `a3138425`
+and the INIT camera routine in `cd1b9a0d` supplied new matches.
+
+## MENU map and OBJ_TGT glass effect
+
+The US retail report reaches **878,756 / 1,150,196 code bytes (76.40%)**.
+
+The MENU initializer at `+0x587C` adds 1,632 bytes. It shares the MENU2
+source, with six text handles and a 0x17000-byte stream buffer. The packed
+MENU mode table at `+0x9120` selects the function.
+
+The SF2 target helper adapted for OBJ_TGT adds 208 bytes at `+0x650`.
+Both link bases reproduce the native body. The verifier checks the full
+1,620-byte MAIN glass-particle callee against its neighbours and a separate
+call from `ParticleGlassPaneWall`. Only the overlay helper receives credit.
+The five PAL reports retain their existing totals and refresh the digest of
+the BNR verifier.
+
+## Animation, HUD markers and the MENU2 map
+
+The US retail build gains **3,604 bytes** and reaches **876,916 / 1,150,196
+code bytes (76.24%)**.
+
+| Retail entry | Routine | Exact bytes |
+| --- | --- | ---: |
+| MAIN `0x800A2B04` | `AnimateProcess` | 1,052 |
+| MAIN `0x80064230` | `iInterfaceUpdateMarkers` | 924 |
+| MENU2 `+0x54D0` | `iPreinitializeMap` | 1,628 |
+
+The MAIN ports adapt SF2 source. Both animation modes call the recovered
+entry, and two calls use the existing PS1 scratchpad stack macro. The
+marker routine calls the native movement helper at `0x80063B2C`. The MENU2
+mode table at `+0x8C1C` selects the map initializer. Each routine excludes
+four bytes of trailing compiler fill.
+
+## AFRICA2 boulder dispatcher
+
+The 1,468-byte SF3 boulder dispatcher completes the **1,984 scoped code bytes
+in AFRICA2.OVL**. The US retail report now covers **873,312 / 1,150,196
+code bytes (75.93%)**.
+
+The source adapts the COLO dispatcher published in SF2 commit `1361f005`.
+Three packed AFRICA2 boulder models use class 112, whose MAIN dispatch-table
+entry selects `AFRICA2.OVL +0x48`. The SF3 routine resets its smoke counters
+on message 17 and uses sound cues 19 and 20. The packed reference check covers
+24 direct callees and one callback address across MAIN, INIT and AFRICA2.
+The function ends immediately before the owned trigger routine at `+0x604`.
+Four bytes of compiler fill are excluded.
+
+## DamageGOBJ
+
+The SF2 port of `DamageGOBJ` adds **1,432 US MAIN code bytes** at
+`0x8008DC04`, bringing the report to **871,844 / 1,150,196 (75.80%)**.
+All 25 direct calls in MAIN enter at the start of the routine. The native
+calls to the particle launchers pass both a source ID and a position pointer.
+The final call binds to `DamageGobjCAS` at `0x8008CCC0`, independently
+identified by its prototype counterpart and the owned `DamageGOBJDestroy`
+caller. Eight bytes of compiler fill after the return belong to the following
+retail routine and are excluded.
+
+## ARENA1 player cues and two SF2 MAIN ports
+
+The US retail report reaches **870,412 / 1,150,196 code bytes (75.68%)**.
+The three recovered routines add 2,252 bytes.
+
+| Retail location | Routine | Exact bytes |
+| --- | --- | ---: |
+| MAIN `0x800447B4` | `iProcessActionReqList` | 988 |
+| MAIN `0x800916DC` | `iCollisionGobj2Faces` | 736 |
+| ARENA1 `+0x6C` | `SF3FOG_Arena1PlayPlayerCue` | 528 |
+
+The two MAIN routines use MIT-licensed SF2 source. Their manifests record the
+native calls and each external binding. Four bytes of compiler fill following
+the action request loop are excluded. The packed ARENA1 caller at `+0xC30`
+selects the cue routine, which calls the retail random-number and XA playback
+routines. Its complete linked body matches the packed module.
+
+The private PsyQ 4.4 audit identified the 84-byte `movieCardResultCode` and
+92-byte `movieCardMakeDeviceName` as internal LIBMCRD code. Withdrawing those
+two US MOVIE game-C credits brings the net gain to **2,076 bytes**.
+The alignment ledger now records the four unowned fill bytes after
+`EGSDisplayStopLevel` at `0x8001701C`, where `EndFlash` begins.
+
+## JUNGLE3 threat reaction
+
+`SF3FOG_Jungle3ReactToThreat` adds **1,828 unique US FOG code bytes**, reaching
+**868,336 / 1,150,196 (75.49%)**. Two packed JUNGLE3 callers select the
+exact C body at `+0x3E0`; all three registered JUNGLE3 callbacks and eleven
+direct MAIN callees are already owned. The verified native address bindings
+add no data credit, and MAIN, SDK, and PAL counts are unchanged.
+
+## AFRICA2 trigger chain
+
+`SF3FOG_Africa2TriggerChain` adds **368 unique US FOG code bytes**, reaching
+**866,508 / 1,150,196 (75.34%)**. The packed AFRICA2 scheduler call
+receives the callback at `+0x604`; the complete plain-C body matches under
+both pinned 2.7.2 compilers. Both direct MAIN callees already have ownership.
+No MAIN, SDK, data, or PAL credit is added.
+
+## Matching round 149
+
+`SF3FOG_Jungle3FirstHook` adds **888 unique US FOG code bytes**, reaching
+**866,140 / 1,150,196 (75.30%)**. The owned object event registers the
+exact entry, and the five MAIN callees already have ownership. The native
+address bindings cover two authenticated pre-code data views without
+claiming the header, code, padding, or any data credit. MAIN, SDK, and PAL
+counts are unchanged.
+
+## Matching round 148
+
+`SF3FOG_Arena1ClearInteraction` adds **448 unique US FOG code bytes**,
+reaching **865,252 / 1,150,196 (75.23%)**.
+The packed ARENA1 call at `+0xA94` selects the exact plain-C body at
+`+0x618`; all four direct MAIN callees retain their existing ownership.
+The code is counted once across the 20 identical ARENA1 placements.
+MAIN BSS address bindings verify existing runtime storage without adding
+data, SDK, or regional credit.
+
+## December 11 matching round 129
+
+`InitCasRetailTables` adds **356 unique US INIT code bytes**, reaching
+**864,804 / 1,150,196 (75.19%)** across 3,048 matched placements.
+
+Packed INIT verifies the initializer's call from `InitFunction_0479C` and
+adjacent bounds; packed MAIN confirms its CAS action, animation, and sequence
+tables. No MAIN, SDK, data, or regional credit is added.
+
+This forward correction withdraws `ParticleWind` (660 bytes) and
+`iInterfaceDoScope` (1,156 bytes). Both rebuilt byte-for-byte, but their
+instruction-emitting inline assembly is outside the approved exceptions and
+does not qualify for recovered C credit. Their original publication remains
+in history at `26568836`.
+
+## December 11 matching round 128
+
+`PlayerCameraModeCAS` adds **1,532 unique US MAIN bytes**, reaching
+**864,448 / 1,150,196 (75.16%)** across 3,047 matched placements.
+The pinned MIT SF2 source matches after adapting three SF3 event paths and
+rebinding actor state and call targets. Packed MAIN confirms slot 7 of the
+owned `iCASProcessAnimDep` callback table, all sixteen direct providers, the
+teleport function pointer, and the 105 existing switch entries. No overlay,
+SDK, data, or regional credit is added.
+
+## December 11 matching round 127
+
+`EdgeGobjUpdateAfterDisplay` adds **780 unique US MAIN bytes**, reaching
+**862,916 / 1,150,196 (75.02%)** across 3,046 matched placements.
+The pinned MIT SF2 source matches after adapting the actor work-pointer
+offset. Packed MAIN independently verifies the call from
+`iMovementUpdateLoop0_0` and the existing `iEdgeGobjExtractEdgesFromNearFaces`
+target. No overlay, SDK, data, or regional credit is added.
+
+## December 11 matching round 126
+
+`iPlayerRegisterPushForce` adds **1,600 unique US MAIN bytes**, reaching
+**862,136 / 1,150,196 (74.96%)** across 3,045 matched placements.
+The pinned MIT SF2 source matches after binding the SF3 data and calls.
+The packed MAIN proves the entry from `PlayerJumpCASAnimCB` and the
+existing MAIN and SDK call targets. No overlay, SDK, data, or regional
+credit is added.
+
+## December 11 matching round 125
+
+Three routines add **3,552 unique US overlay bytes**, reaching
+**860,536 / 1,150,196 (74.82%)** across 3,044 matched placements.
+
+| Routine | Bytes | Packed copies |
+|---|---:|---:|
+| `SF3ObjRotDispatch` | 2,004 | 6 |
+| `SF3ObjParaCheckAnchorProximity` | 500 | 1 |
+| `SF3ObjParaAttachActor` | 1,048 | 1 |
+
+Both load bases reproduce the pinned MIT SF2 adaptations. The packed proof
+binds both ROT class kinds to the already-matched INIT provider and verifies
+the PARA ingress routes, local calls, and all three `MovementGobjTeleport`
+address sites. No additional MAIN, SDK, data, or regional credit is claimed.
+
+## December 11 matching round 124
+
+Five `OBJ_SNKF` routines add **1,164 unique US overlay bytes**, reaching
+**856,984 / 1,150,196 (74.51%)** across 3,041 matched placements.
+
+| Routine | Bytes |
+|---|---:|
+| `SF3ObjSnkfDispatch` | 452 |
+| `SF3ObjSnkfFailMission` | 44 |
+| `SF3ObjSnkfRaiseAlert` | 192 |
+| `SF3ObjSnkfHitObject` | 316 |
+| `SF3ObjSnkfFailSlot` | 160 |
+
+The pinned MIT SF2 adaptation matches at both load bases. The packed
+`RIDGE.FOG` copy authenticates the native dispatcher, its already-matched
+INIT and MAIN providers, and the three-tick mission-failure callback with
+null timer data. The module tail remains outside code credit; MAIN, SDK,
+data, and regional credit are unchanged.
+
+## December 11 matching round 123
+
+Four routines add **2,620 unique US overlay bytes**, reaching
+**855,820 / 1,150,196 (74.41%)** across 3,036 matched placements.
+
+| Routine | Bytes | Packed copies |
+|---|---:|---:|
+| `SF3ObjLdetDispatch` | 500 | 1 |
+| `SF3ObjLdetTrigger` | 268 | 1 |
+| `SF3ObjPathDispatch` | 1,156 | 10 |
+| `SF3ObjSnowUpdateParticles` | 696 | 1 |
+
+The MIT SF2 adaptations match at both bases. Packed verification authenticates
+the LDET and PATH class entries, their already-matched INIT providers, and
+the SNOW helper's native entry. The SNOW dispatcher remains unclaimed;
+its helper's call to SDK `rand` earns no new SDK credit. No MAIN, data,
+or regional credit changes.
+
+## December 11 matching round 122
+
+Three object dispatchers add **6,192 unique US overlay bytes**, reaching
+**853,200 / 1,150,196 (74.18%)** across 3,032 matched placements.
+
+| Dispatcher | Bytes | Packed copies | SF3-specific behavior |
+|---|---:|---:|---|
+| `SF3ObjDoorDispatch` | 1,948 | 8 | Prompt 40 and a sound-field check before changing door side |
+| `SF3ObjDorpDispatch` | 2,244 | 8 | Prompt 40 and damage cleanup on collision removal |
+| `SF3ObjLitDispatch` | 2,000 | 33 | Type-specific animation flag and a live object-ID load |
+
+The pinned MIT SF2 adaptations match at both load bases. Packed verification
+checks the object-class entries, all MAIN and local providers, and each
+message-2 call to the already-matched `DOORObjInit` or `LIGHTObjInit`.
+No MAIN, SDK, data, or regional credit changes; compiler fill is not credited.
+
+## December 11 matching round 121
+
+`__relocDispatch` adds **192 unique US MAIN bytes**, reaching
+**847,008 / 1,150,196 (73.64%)** across 3,029 matched placements.
+Packed retail verifies its register-indirect entry from the owned
+`__reloc` trampoline and both direct providers, `EGSHogGetBlockByName`
+and SDK `sprintf`. Dynamic callback bodies are not credited. No SDK,
+overlay, data, or regional credit changes.
+
+## December 11 matching round 120
+
+`iDrawSniperCursor` adds **1,320 unique US MAIN bytes**, reaching
+**846,816 / 1,150,196 (73.62%)** across 3,028 matched placements.
+The pinned MIT SF2 adaptation uses SF3 interface offsets and
+preserves the native division using C arithmetic and empty HI/HI:LO
+constraints. Packed retail verifies the `iPlaceTargetCursor` call
+and the sole direct provider, SDK `rand`. No SDK, overlay, data,
+or regional credit changes.
+
+## December 11 matching round 119
+
+The queued radio dispatch routine at `0x800B5AF8` adds **356 unique
+US MAIN bytes**, reaching **845,496 / 1,150,196 (73.51%)** across
+3,027 matched placements. Its retail caller and the sole direct
+provider, `PlayerRequestRadio`, were verified from native and packed
+retail. The preceding eight-byte gap stays uncredited. No SDK,
+overlay, data, or regional credit changes.
+
+## December 11 matching round 118
+
+Three routines add **1,808 unique US MAIN bytes**, reaching
+**845,140 / 1,150,196 (73.48%)** across 3,026 matched placements.
+`NPCCreateGenerator` adds 324 bytes and calls the previously matched
+`NPCResetToPathStart`. `EGSDisplayStopLevel` adds 156 bytes.
+`WeaponDrop` adds 1,328 bytes from a pinned MIT SF2 adaptation with
+no instruction-emitting inline assembly. Packed retail ingress and
+all direct providers were verified, with SDK ownership counted
+separately. No SDK, overlay, data, or regional credit changes.
+
+## December 11 matching round 117
+
+`FindTarget` adds **1,240 unique US MAIN bytes**, reaching
+**843,332 / 1,150,196 (73.32%)** across 3,023 matched placements.
+The pinned MIT SF2 adaptation uses SF3's cop check and updated
+player layouts, with no instruction-emitting inline assembly.
+All three native direct ingress sites and five direct providers
+were verified. No SDK, overlay, data, or regional credit changes.
+
+## December 11 matching round 116
+
+`NPCResetToPathStart` adds **1,436 unique US MAIN bytes**, reaching
+**842,092 / 1,150,196 (73.21%)** across 3,022 matched placements.
+The pinned MIT SF2 adaptation matches SF3's expanded movement-mode
+initialization and path-type remapping. The native caller and all
+five direct providers were verified. No SDK, overlay, data, or
+regional credit changes; four compiler fill bytes remain uncredited.
+
+## December 11 matching round 115
+
+`CheckStreamRequests` adds **1,200 unique US MAIN bytes**, reaching
+**840,656 / 1,150,196 (73.09%)** across 3,021 matched placements.
+The pinned MIT SF2 adaptation uses C loads and stores in place of
+instruction-emitting assembly. Seven native ingress sites and all
+14 direct game/SDK callees were verified. No SDK, overlay, data,
+or regional credit changes.
+
+## December 11 matching round 114
+
+Two complete routines add **1,792 unique US retail code bytes**, reaching
+**839,456 / 1,150,196 (72.98%)** across 3,020 matched placements.
+`TargetAimCAS` adds 1,144 MAIN bytes, with its native callback slot
+and outgoing bindings verified. `iFaceListInitBoundingBoxPool` adds
+648 packed INIT bytes, with the `FaceListGobjInit` call and adjacent
+fake-face helper checked. Both MIT SF2 adaptations compile without
+instruction-emitting inline assembly. No SDK, data, or regional
+credit changes; compiler alignment fill remains uncredited.
+
+## December 11 matching round 113
+
+`iInterfaceUpdateRadar` adds **1,116 unique US MAIN bytes**, reaching
+**837,664 / 1,150,196 (72.83%)** across 3,018 matched placements.
+The pinned MIT SF2 adaptation matches the complete SF3 retail body
+including the SF3 highlight blink and sound behavior. Both native
+callers and all 15 direct bindings were verified, including the
+threat-position helper from round 112. No SDK, data, or regional
+credit changes; four compiler fill bytes remain uncredited.
+
+## December 11 matching round 112
+
+`iInterfaceThreatSetPosition` adds **864 unique US MAIN bytes**, reaching
+**836,548 / 1,150,196 (72.73%)** across 3,017 matched placements.
+The pinned MIT SF2 adaptation matches the complete SF3 retail body
+with SF3's position helper and shifted radar fields. The native radar
+caller and all outgoing bindings were verified; the radar caller itself
+remains uncredited. No SDK, data, or regional credit changes.
+
+## December 11 matching round 111
+
+`ParticleGrenadeLauncher` adds **988 unique US MAIN bytes**, reaching
+**835,684 / 1,150,196 (72.66%)** across 3,016 matched placements. The
+independently authored SF3 routine matches the full retail body and
+binds to four owned callees. `DamageGOBJ` now has this provider but
+still awaits `DamageGobjCAS` at `0x8008CCC0`. No SDK, data, or regional
+credit changes.
+
+## December 11 matching round 110
+
+`iMovementGobjShouldExitCrawl` adds **736 unique US MAIN bytes**, reaching
+**834,696 / 1,150,196 (72.57%)** across 3,015 matched placements. The
+pinned MIT SF2 source matches the full SF3 body. Its native caller and
+geometry callee were verified; the following 2,352-byte routine at
+`0x8006C324` remains uncredited. No SDK, data, or regional credit changes.
+
+## December 11 matching round 109
+
+`iPlayerHandleWeapons` (624 B) and `EGSDisplayCalculateHMDTerrainLighting`
+(524 B) add **1,148 unique US MAIN bytes**, reaching **833,960 /
+1,150,196 (72.51%)** across 3,014 matched placements. Both pinned MIT
+SF2 adaptations match their full SF3 retail bodies and bind to verified
+providers. The exact 736-byte `iCollisionGobj2Faces` remains uncredited
+pending its native providers at `0x80099420` and `0x800B8E60`. No SDK,
+data, or regional credit changes.
+
+## December 11 matching round 108
+
+`playerWeaponActionUpdate` adds **1,124 unique US MAIN bytes**, reaching
+**832,812 / 1,150,196 (72.41%)** across 3,012 matched placements. The
+pinned MIT SF2 adaptation uses SF3 action IDs 29 and 30 and two updated
+weapon-state offsets. Its retail caller and outgoing bindings were
+verified; the caller itself remains uncredited. No SDK, data, or
+regional credit changes.
+
+## December 11 matching round 107
+
+`iGameCameraScrimUpdate` adds **1,912 unique US MAIN bytes**, reaching
+**831,688 / 1,150,196 (72.31%)** across 3,011 matched placements. The
+independently authored draft now matches the complete retail body;
+its two native callers and all direct outgoing calls were verified.
+The existing rotation, SDK, and data owners retain their credit.
+
+## December 11 matching round 106
+
+The joystick camera-basis conversion (840 B) and `PlasmaRun` (848 B)
+add **1,688 unique US MAIN bytes**, reaching **829,776 / 1,150,196
+(72.14%)** across 3,010 matched placements. Both pinned MIT SF2
+adaptations match the complete SF3 retail bodies. Native MAIN callers
+and outgoing bindings were verified; PsyQ upload calls, alignment
+padding, data, and regional builds add no credit.
+
+## December 11 matching round 105
+
+`EGSDisplaySortFogScrim` adds **784 unique US MAIN bytes**, reaching
+**828,088 / 1,150,196 (72.00% rounded)** across 3,008 matched placements.
+The pinned MIT SF2 adaptation matches the complete SF3 body at
+`[0x80013D44, 0x80014054)`. The retail `GetTPage` call uses the known
+PsyQ entry; that SDK body remains uncredited because the available 4.4
+object does not match SF3's extent. No SDK, data, or regional credit changes.
+
+## December 11 matching round 104
+
+The ELEV (1,480 B) and LSPT (1,284 B) dispatchers add **2,764 unique US
+overlay bytes**, reaching **827,304 / 1,150,196 (71.93%)** across 3,007
+matched placements. The SF2 adaptations match at both link bases.
+Native class dispatch and message-2 guards bind the already-owned INIT
+entries `ELEVATORObjInit` and `InitFunction_08CB8` across four packed
+placements. Repeated copies, compiler fill, and the INIT bodies add no
+new credit.
+
+## December 11 matching round 103
+
+The elevator activation and path-start helpers add **276 unique US
+OBJ_ELEV bytes**, reaching **824,540 / 1,150,196 (71.69%)** across
+3,005 matched placements. Both native dispatcher entries and the
+same-module call chain were verified at both link bases. The caller
+dispatcher and repeated FOG copies remain uncredited, as does compiler
+alignment fill.
+
+## December 11 matching round 102
+
+The elevator path update (384 B), linked-door state (884 B), and
+target path advance (220 B) add **1,488 unique US overlay bytes**,
+reaching **824,264 / 1,150,196 (71.66%)** across 3,003 matched
+placements. Each uses the now-owned `PathHandleEx`; packed ingress,
+MAIN and local callees, and compiler output at both link bases were
+verified. The SF2 linked-door port retains its MIT notice. Repeated
+FOG copies, unowned callers, referenced data, and alignment fill add
+no credit.
+
+## December 11 matching round 101
+
+`PathHandleEx` adds **1,032 exact US MAIN bytes**, reaching
+**822,776 / 1,150,196 (71.53%)** across 3,000 matched placements.
+The independently authored C matches the entire retail interval and
+all nine direct callees are already owned. Eight compiler fill bytes
+remain uncredited. No overlay, data, regional, or SDK credit.
+
+## December 11 matching round 100
+
+The camera constructor adds **524 exact US MAIN bytes**, reaching
+**821,744 / 1,150,196 (71.44%)** across 2,999 matched placements. The SF2
+port retains its MIT notice and uses SF3's GP-relative halfword camera
+counter. Both native callers and the existing MAIN and PsyQ callees
+were verified. Camera storage and defaults are BSS. Four compiler fill
+bytes remain uncredited. No new data, regional, or SDK credit.
+
+## December 11 matching round 99
+
+The MOVIE buffer initializer (620 bytes), card result adapter (84), and
+device-name builder (92) add **796 exact US overlay bytes**, reaching
+**821,220 / 1,150,196 (71.40%)** across 2,998 matched placements. The SF2
+ports retain their MIT notices. Packed MOVIE bytes and native callers
+were checked independently; the initializer uses two already-matched
+callees. The six-byte device template, 20 compiler fill bytes, and
+unmatched callers receive no credit. No new regional or SDK credit.
+
+## December 11 matching round 98
+
+Four OBJ_PARA route helpers (velocity 412 bytes, initialization 336,
+interpolation 284, advancement 200) add **1,232 exact US overlay bytes**,
+reaching **820,424 / 1,150,196 (71.33%)** across 2,995 matched placements.
+The SF2 ports retain their MIT notices. Route advancement forwards the
+native third argument to the already-matched route condition. Unmatched
+callers and 16 bytes of compiler fill remain uncredited. No new data,
+regional, or SDK credit.
+
+## December 11 matching round 97
+
+The OBJ_PARA opening progression (380 bytes), stop/list transition (156),
+and route condition (184) add **720 exact US overlay bytes**, reaching
+**819,192 / 1,150,196 (71.22%)** across 2,991 matched placements. The SF2
+ports retain their MIT notices. Both opening progression calls within the
+module are verified against matched bodies. The remaining OBJ_PARA gaps
+and 16 bytes of compiler fill remain uncredited. No new data, regional,
+or SDK credit.
+
+## December 11 matching round 96
+
+The OBJ_PARA player visibility helper adds **776 exact US overlay bytes**
+for **818,472 / 1,150,196 (71.16%)** across 2,988 matched placements. The
+SF2 port retains its MIT notice. The two MAIN player slots and three
+already-owned PsyQ exports are verified separately. Eight compiler fill
+bytes and the caller remain uncredited. No new data, regional, or SDK credit.
+
+## December 11 matching round 95
+
+The interface border setup (500 bytes) and packet builder (272) add
+**772 exact US MAIN bytes**, and `VEHICLEObjInit` adds **596 exact US
+INIT bytes**, for **817,696 / 1,150,196 (71.09%)** across 2,987 matched
+placements. The SF2 ports retain their MIT notices. The initializer
+keeps SF3's level-11 exception. `PathSetupEX` was already credited, and
+the INIT callee at +0x31F8 remains uncredited. The 276-byte MAIN suffix
+and 24 compiler fill bytes remain uncredited. No new data, regional,
+or SDK credit.
+
+## December 11 matching round 94
+
+The OBJ_BEAM (316 bytes), OBJ_PART (364), and OBJ_LIR (408) dispatchers
+add **1,088 exact US overlay bytes** for **816,328 / 1,150,196 (70.97%)**
+across 2,984 matched placements. The SF2 ports retain their MIT notices.
+Packed INIT verification resolves all callees through the existing retail
+code partition, and LIR's two exclusive INIT branches are verified.
+Sixteen compiler fill bytes are excluded. No new INIT, data, regional,
+or SDK credit.
+
+## December 11 matching round 93
+
+The OBJ_DOOR rotation (504 bytes), side test (264), and song selection
+(172) add **940 exact US overlay bytes** for **815,240 / 1,150,196
+(70.88%)** across 2,981 matched placements. The SF2 ports retain their
+MIT notices. The eight packed copies and local calls are verified
+against SF3; the enclosing dispatcher remains uncredited. Twenty bytes
+of compiler fill are excluded. No new data, regional, or SDK credit.
+
+## December 11 matching round 92
+
+The OBJ_FIRE dispatcher (576 bytes), OBJ_SND dispatcher (548), OBJ_LIR
+light switch (152), and OBJ_VEH health tier (176) add **1,452 exact US
+overlay bytes** for **814,300 / 1,150,196 (70.80%)** across 2,978 matched
+placements. FIRE and SND use already-owned INIT routines; both native FIRE
+branch entries into the message-2 guard are verified. The three SF2 ports
+retain their MIT notices. Twenty compiler fill bytes are excluded. No new
+data, regional, or SDK credit.
+
+## December 11 matching round 91
+
+The OBJ_VEH linked-fire start (176 bytes), stop (128), and spawn (316),
+hazard update (368), and movement finish (332) add **1,320 exact US
+overlay bytes** for **812,848 / 1,150,196 (70.67%)** across 2,974 matched
+placements. Four SF2 ports retain their MIT notices; the SF3-specific
+spawn code was independently reconstructed. The level test uses the
+existing signed halfword in MAIN BSS. Eight compiler fill bytes are
+excluded. No new data, regional, or SDK credit.
+
+## December 11 matching round 90
+
+The OBJ_VEH fire-update (500 bytes), enable (64), and sound-start (104)
+routines add **668 exact US overlay bytes** for **811,528 / 1,150,196
+(70.56%)** across 2,969 matched placements. The update and enable ports
+retain their SF2 MIT notices. SF3's eight packed copies, relative call
+chain, existing MAIN bindings, and both build bases verify independently.
+Twenty compiler fill bytes are excluded. No new data, regional, or SDK credit.
+
+## December 11 matching round 89
+
+The switch, night-vision, and effect dispatchers add **3,312 exact US
+overlay bytes**: OBJ_SWIT (2,504), OBJ_NVIS (320), and OBJ_EFX (488).
+The result is **810,860 / 1,150,196 (70.50%)** across 2,966 matched
+placements. Each module is counted once across packed copies.
+
+The verifier ties the guarded message-2 calls to owned functions in the
+disc's packed INIT.OVL, passing through the native object-kind table,
+class stub, and S7-relative dispatcher. The switch timer callback is a
+verified MAIN code address, not data. Sixteen compiler fill bytes are
+excluded. No new data, regional, or SDK credit.
+
+## December 10 matching round 88
+
+The OBJ_VEH part destruction callback `[+0xE28, +0xEDC)` adds 180 exact
+US overlay bytes for **807,548 / 1,150,196 (70.21%)** across 2,963 matched
+placements. Registration passes the S7-relative callback in A3 to the
+existing hierarchical part consumer. Twelve compiler fill bytes are
+excluded. No new data, regional, or SDK credit.
+
+## December 10 matching round 87
+
+The OBJ_LIT light cycle `[+0x818, +0x9A4)` adds 396 exact US overlay
+bytes for **807,368 / 1,150,196 (70.19%)** across 2,962 matched placements.
+The flare call uses the existing PS1 scratchpad stack helper; it and the
+linked-light call bind to already matched functions in the same module.
+Four compiler fill bytes are excluded. No new data, regional, or SDK credit.
+
+## December 10 matching round 86
+
+The OBJ_TGT fall helper `[+0x720, +0x850)` adds 304 exact US overlay
+bytes for **806,972 / 1,150,196 (70.16%)** across 2,961 matched placements.
+Both references to the existing MAIN effect vector and the MAIN BSS tick
+load are verified. No alignment, data, regional, or SDK credit was added.
+
+## December 10 matching round 85
+
+The OBJ_TGT destruction handler `[+0x850, +0xC14)` adds 964 exact US
+overlay bytes for **806,668 / 1,150,196 (70.13%)** across 2,960 matched
+placements. The [MIT-licensed SF2 source](https://github.com/zm2283145/Syphon-Filter-2-Decomp-Project/blob/b33ccf7970b4af413c9ed385bbb01de331a139ca/src/recovered/bnr_obj_tgt_damage.c)
+was rebuilt against SF3's own packed bytes, ingress, and MAIN references.
+Twelve compiler fill bytes are excluded. The call to `rand` does not add
+SDK credit, and the separate dispatcher remains uncredited.
+
+## December 10 matching round 84
+
+The OBJ_PARA motion reset `[+0x1D4, +0x25C)` and OBJ_VEH fire sound
+teardown `[+0x25F4, +0x265C)` add 240 exact overlay bytes for
+**805,704 / 1,150,196 (70.05%)** across 2,959 matched placements.
+Both local calls are checked; the motion reset also verifies the
+address of the existing MAIN BSS counter-callback list. Sixteen
+compiler fill bytes are excluded. No new data, regional, or SDK credit.
+
+## December 10 matching round 83
+
+The OBJ_PARA detail reset `[+0x25C, +0x2A8)` and OBJ_VEH fire disable
+helper `[+0x24D8, +0x258C)` add 256 exact overlay bytes for
+**805,464 / 1,150,196 (70.03%)** across 2,957 matched placements.
+Both use checked relative calls to already-matched functions in their
+own modules. Sixteen compiler fill bytes are excluded. No new data,
+regional, or SDK credit.
+
+## December 10 matching round 82
+
+The OBJ_LIT linked-light loop matches `[+0x9A4, +0xA94)`, adding
+240 overlay bytes for **805,208 / 1,150,196 (70.01%)** across 2,955
+matched placements. The verified dispatcher call at `+0x264` reaches
+the helper. It walks the linked object IDs and updates each admitted
+model's state, clearing the timer when enabled. Both native loads of
+`gameObjectsInfo` and the load of `gGobjArray` are checked. No new
+data, regional, or SDK credit.
+
+## December 10 matching round 81
+
+The OBJ_LIT flare helper matches `[+0xA94, +0xAFC)`, adding 104
+overlay bytes for **804,968 / 1,150,196 (69.99%)** across 2,954
+matched placements. The verified dispatcher call at `+0x234` reaches
+the helper, which selects the flare size from the object flag and light
+kind. Eight compiler fill bytes are excluded. No new data, regional,
+or SDK credit.
+
+## December 10 matching round 80
+
+The OBJ_GLSS damage model selector matches `[+0x7AC, +0x844)`, adding
+152 overlay bytes for **804,864 / 1,150,196 (69.98%)** across 2,953
+matched placements. The verified dispatcher call at `+0x474` reaches
+the helper. It uses one-third and two-thirds damage thresholds and
+changes the model only when the selected state differs. Eight compiler
+fill bytes are excluded. No new data, regional, or SDK credit.
+
+## December 10 matching round 79
+
+The OBJ_SNOW group creator matches `[+0x674, +0x74C)`, adding 216
+overlay bytes for **804,712 / 1,150,196 (69.96%)** across 2,952
+matched placements. The verified dispatcher call at `+0x244` reaches
+the helper. It prepares the emitter at the player's position and
+starts the group through a checked `bal` to the already-matched snow
+initializer. The assembler binds that named call to the same module
+at both synthetic load bases. Eight compiler fill bytes are excluded.
+No new data, regional, or SDK credit.
+
+## December 10 matching round 78
+
+The OBJ_GLSS detail helper matches `[+0x4B4, +0x534)`, adding 128
+overlay bytes for **804,496 / 1,150,196 (69.94%)** across 2,951
+matched placements. The verified dispatcher call at `+0x404` reaches
+the helper. It updates the glass state for message 41 or chooses
+between setting the object's detail flag and showing the model's
+detail definition. No new data, regional, or SDK credit.
+
+## December 10 matching round 77
+
+The OBJ_VEH fire cleanup matches `[+0x28C8, +0x2924)`, adding
+92 overlay bytes for **804,368 / 1,150,196 (69.93%)** across 2,950
+matched placements. The verified dispatcher call at `+0x55C` reaches
+the helper. It checks the signed fire field in the `gameObjectsInfo`
+record and calls `ParticleFireHide` with the low 12 bits of the object
+ID. No new data, regional, or SDK credit.
+
+## December 10 matching round 76
+
+The OBJ_PARA route reader matches `[+0x2394, +0x2430)`, adding
+156 overlay bytes for **804,276 / 1,150,196 (69.93%)** across 2,949
+matched placements. The verified native route reaches the call from
+`+0x2760`; calls at `+0x2774` and `+0x28D8` also reach the reader. It
+copies three signed coordinates from either route layout. Four compiler
+fill bytes are excluded. No new data, regional, or SDK credit.
+
+## December 10 matching round 75
+
+The OBJ_PARA route successor matches `[+0x2430, +0x248C)`, adding
+92 overlay bytes for **804,120 / 1,150,196 (69.91%)** across 2,948
+matched placements. The verified native route reaches the final call
+at `+0x273C`. The helper advances a sequential route or reads a signed
+successor from the alternate route layout. Four compiler fill bytes
+are excluded. No new data, regional, or SDK credit.
+
+## December 10 matching round 74
+
+The OBJ_TGT display restore `[+0x5E4, +0x650)` and OBJ_VEH fire
+position helper `[+0x2260, +0x22A4)` add 176 exact overlay bytes for
+**804,028 / 1,150,196 (69.90%)** across 2,947 matched placements.
+Both use opt-in PC-relative handling of compiler-local jumps, following
+the SF2 BNR assembler approach. Fourteen target and eight vehicle copies
+count once per body; sixteen compiler fill bytes are excluded. No new
+data, regional, or SDK credit.
+
+## December 10 matching round 73
+
+Three OBJ_VEH part callbacks match `[+0xD88, +0xE28)`, adding
+160 overlay bytes for **803,852 / 1,150,196 (69.89%)** across 2,945
+matched placements. Two S7-relative registration sites pass the mode
+predicate and part actions to `ObjectHierarchialPartsProcessing`, whose
+native indirect calls are verified. Eight identical packed copies count
+once; sixteen compiler fill bytes are excluded. No new data, regional,
+or SDK credit.
+
+## December 10 matching round 72
+
+The OBJ_VEH contact gate matches `[+0x2924, +0x29A4)`, adding
+128 overlay bytes for **803,692 / 1,150,196 (69.87%)** across 2,942
+matched placements. The native call from `+0x654` reaches the helper,
+which checks the moving-object kill gate and updates the player flags
+before destroying the contacted object. Eight identical packed copies
+count once. No new data, regional, or SDK credit.
+
+## December 10 matching round 71
+
+The OBJ_VEH proximity-message check matches `[+0x29A4, +0x2A6C)`,
+adding 200 overlay bytes for **803,564 / 1,150,196 (69.86%)** across
+2,941 matched placements. The native route reaches the helper at
+`+0x2B10`, with a second player call at `+0x2B34`. It posts message 12
+when the player is alive, within range, and the MAIN BSS fire flag is
+clear. Eight identical packed copies count once; eight compiler fill
+bytes are excluded. No new data, regional, or SDK credit.
+
+## December 10 matching round 70
+
+The OBJ_BEAM flare helper matches `[+0x13C, +0x1C4)`, adding
+136 overlay bytes for **803,364 / 1,150,196 (69.85%)** across 2,940
+matched placements. The native call from `+0x78` reaches the helper,
+which chooses flare size and occlusion from the linked source type.
+Eleven identical packed copies count once; eight compiler fill bytes
+are excluded. No new data, regional, or SDK credit.
+
+## December 10 matching round 69
+
+The OBJ_SNOW particle initializer matches `[+0x5C0, +0x674)`, adding
+180 overlay bytes for **803,228 / 1,150,196 (69.83%)** across 2,939
+matched placements. The native call from `+0x720` reaches the helper.
+It copies the packed S7-relative direction vector and sets the MAIN BSS
+radius with a halfword store. Twelve compiler fill bytes are excluded.
+No new data, regional, or SDK credit.
+
+## December 10 matching round 68
+
+The OBJ_GLSS linked-object helper matches `[+0x844, +0x8D0)`, adding
+140 overlay bytes for **803,048 / 1,150,196 (69.82%)** across 2,938
+matched placements. The native call from `+0x414` reaches the helper,
+which destroys a linked object only when its type is 64. Seventeen
+identical packed copies count once; four compiler fill bytes are excluded.
+No new data, regional, or SDK credit.
+
+## December 10 matching round 67
+
+The OBJ_SNOW particle cleanup matches `[+0x74C, +0x78C)`, adding
+64 overlay bytes for **802,908 / 1,150,196 (69.81%)** across 2,937
+matched placements. The native call from `+0xF8` reaches the helper.
+The verifier checks the MAIN BSS word load, word store, and byte store
+by opcode and address, without awarding any BSS credit. No new data,
+regional, or SDK credit.
+
+## December 10 matching round 66
+
+The OBJ_VEH proximity helper matches `[+0xEDC, +0xF7C)`, adding
+160 overlay bytes for **802,844 / 1,150,196 (69.80%)** across 2,936
+matched placements. Two native calls reach the helper, which destroys
+a still-live vehicle when its fuzzy distance is at most 640.
+Eight identical packed copies count once. No new data, regional,
+or SDK credit.
+
+## December 10 matching round 65
+
+The OBJ_DORP song transition matches `[+0xCE8, +0xDC0)`, adding
+216 overlay bytes for **802,684 / 1,150,196 (69.79%)** across 2,935
+matched placements. The native call from `+0xB70` reaches the helper,
+which posts the transition, conditionally clears the detail flag,
+stops song 1, and starts song 2. Eight identical packed copies count
+once. No new data, regional, or SDK credit.
+
+## December 10 matching round 64
+
+The OBJ_DOOR song transition matches `[+0xB48, +0xBF8)`, adding
+176 overlay bytes for **802,468 / 1,150,196 (69.77%)** across 2,934
+matched placements. The native call from `+0x910` reaches the helper,
+which posts the transition, stops song 1, and starts song 2.
+Eight identical packed copies count once. No new data, regional,
+or SDK credit.
+
+## December 10 matching round 63
+
+The OBJ_DORP song initializer matches `[+0xC38, +0xCE8)`, adding
+176 overlay bytes for **802,292 / 1,150,196 (69.75%)** across 2,933
+matched placements. The native call from `+0x5A8` reaches the helper,
+which sets a conditional detail flag and starts the first two songs.
+Eight identical packed copies count once. No new data, regional,
+or SDK credit.
+
+## December 10 matching round 62
+
+Two adjacent OBJ_LIT mode filters match `[+0x7D0, +0x818)`, adding
+72 overlay bytes for **802,116 / 1,150,196 (69.74%)** across 2,932
+matched placements. The primary predicate excludes 99, 57, and 62;
+the secondary excludes 53, 59, and 60. Seven native calls bind the
+two leaves. Thirty-three identical packed copies count once; eight
+compiler fill bytes are excluded. No new data, regional, or SDK credit.
+
+## December 10 matching round 61
+
+`SF3ObjVehStopLoop` matches OBJ_VEH `[+0x15F0, +0x16A8)`, adding
+184 overlay bytes for **802,044 / 1,150,196 (69.73%)** across 2,930
+matched placements. The verified timer registrar passes `S7 + 0x15F0`.
+The callback looks up the vehicle song and stops it only if it loops.
+The matcher verifies the initialized `gameObjectsInfo` pointer load
+and the indexed `mSndBankList` load from MAIN BSS. Eight identical packed
+copies count once; no MAIN data, regional, SDK, or compiler fill credit.
+
+## December 10 matching round 60
+
+`SF3ObjTgtHideFire` matches OBJ_TGT `[+0xD60, +0xDB4)`, adding 84
+overlay bytes for **801,860 / 1,150,196 (69.72%)** across 2,929 matched
+placements. The native caller is at `+0x294`. The helper clears the fire
+flag, hides the particle effect, and stops its looping sound; the matcher
+verifies the initialized MAIN sound-block address `0x80116CD0` and its
+first native word. Fourteen identical packed copies count once. Twelve
+compiler fill bytes are excluded; no new data, regional, or SDK credit.
+
+## December 10 matching round 59
+
+`SF3ObjVehHideCallback` matches OBJ_VEH `[+0x13C8, +0x1410)`, adding
+72 overlay bytes for **801,776 / 1,150,196 (69.71%)** across 2,928 matched
+placements. The matcher verifies that the reachable native registrar
+passes `S7 + 0x13C8` to `SysExeTickQueueTimer`. The callback clears
+flag mask `0x20` and posts message 16. Eight identical packed copies
+count once; eight compiler fill bytes and all data and SDK credit are
+excluded from this change. Regional reports remain unchanged.
+
+## December 10 matching round 58
+
+`SF3ObjVehHideAndQueue` matches OBJ_VEH `[+0x1410, +0x147C)`, adding
+108 overlay bytes for **801,704 / 1,150,196 (69.70%)** across 2,927
+matched placements. Native callers at `+0x9B8` and `+0x15B8` bind the
+display change, message 23, and timer registration. Eight identical
+packed copies count once. The S7-relative callback at `+0x13C8` and
+four compiler fill bytes are excluded; no new data, regional, or SDK credit.
+
+## December 10 matching round 57
+
+`SF3ObjIntrPostUse` matches OBJ_INTR `[+0x140C, +0x148C)`, adding
+128 overlay bytes for **801,596 / 1,150,196 (69.69%)** across 2,926
+matched placements. Native callers at `+0x10E0` and `+0x1104` bind this
+use-string and flag check before message 17. Twenty-nine identical
+packed copies count once; no new data, regional, or SDK credit.
+
+## December 10 matching round 56
+
+`SF3ObjElevStartSongs` matches OBJ_ELEV `[+0x90C, +0x990)`, adding
+132 overlay bytes for **801,468 / 1,150,196 (69.68%)** across 2,925
+matched placements. The verified relative call chain reaches the helper
+via `+0x344`, `+0x844`, and `+0x8C4`. Twelve compiler fill bytes are
+excluded. No new data, regional, or SDK credit.
+
+## December 10 matching round 55
+
+`SF3ObjTgtShowFire` matches OBJ_TGT `[+0xCF0, +0xD60)`, adding 112
+overlay bytes for **801,336 / 1,150,196 (69.67%)** across 2,924
+matched placements. Native callers at `+0x174` and `+0x4C4` bind this
+flag-gated fire effect. Fourteen identical packed copies count once;
+no new data, regional, or SDK credit.
+
+## December 10 matching round 54
+
+`SF3ObjElevChangeSong` matches OBJ_ELEV `[+0x990, +0xA0C)`, adding
+124 overlay bytes for **801,224 / 1,150,196 (69.66%)** across 2,923
+matched placements. The native route calls this helper at `+0x720`;
+it stops song 41 and plays song 42 with the supplied source. The three
+identical packed placements count once. Four compiler fill bytes are
+excluded; no new data, regional, or SDK credit.
+
+## December 10 matching round 53
+
+Two adjacent OBJ_ELEV helpers match `[+0x748, +0x7F8)`, adding 176
+overlay bytes for **801,100 / 1,150,196 (69.65%)** across 2,922 matched
+placements. They post messages 36 and 35 and clear or set flag mask
+`0x2`, respectively. The module occurs in three identical packed
+placements and the code counts once. No new data, regional, or SDK credit.
+
+## December 10 matching round 52
+
+Two OBJ_VEH helpers add 164 overlay bytes for
+**800,924 / 1,150,196 (69.63%)** across 2,920 matched placements.
+`SF3ObjVehSetDisplayMode` `[+0xC84, +0xCD8)` updates a flag nibble and
+conditionally shows animation detail. `SF3ObjVehStartSoundCheck`
+`[+0x16A8, +0x16F8)` registers a timer with the module-relative callback
+at `S7 + 0x15F0`. The callback and twelve compiler fill bytes are excluded.
+Both bodies count once across eight packed placements; no new data,
+regional, or SDK credit.
+
+## December 10 matching round 51
+
+`SF3ObjVehReadMode` matches OBJ_VEH `[+0x221C, +0x2260)`, adding 68
+overlay bytes for **800,760 / 1,150,196 (69.62%)** across 2,918 matched
+placements. Native `bal` calls at `+0x22FC` and `+0x2504` bind this
+flag-nibble reader. The body counts once across all eight identical
+FOG/FOG2 placements. Neither the twelve compiler fill bytes nor any data,
+regional, or SDK bytes receive new credit.
+
+## December 10 matching round 50
+
+`SF3ObjParaUpdateMode` matches `[+0x2A8, +0x2D4)` in OBJ_PARA, adding
+44 overlay bytes for **800,692 / 1,150,196 (69.61%)** across 2,917 matched
+placements. The relative call at `+0x28C` binds the helper. It preserves
+the high flag bit while updating mode and looks up a word in MAIN at
+`0x80116D10`. The native instructions and first table word bind the
+address, not the table length. No new data, regional, or SDK credit.
+
+## December 10 matching round 49
+
+`SF3ObjParaClearMainWords` matches `[+0x1BC, +0x1D4)` in OBJ_PARA,
+adding 24 overlay bytes for **800,648 / 1,150,196 (69.61%)** across
+2,916 matched placements. The native `bal` at `+0x2378` binds the helper.
+The two absolute stores clear words in MAIN BSS, not BNR data. Both
+words and eight compiler fill bytes remain outside the credit.
+
+## December 10 matching round 48
+
+Four OBJ_PARA helpers add 272 overlay bytes for
+**800,624 / 1,150,196 (69.61%)** across 2,915 matched placements.
+The transform at `[+0x2114, +0x21C0)` reads its 16-byte template at
+`S7 + 0x2AA8`; the native MAIN dispatcher sets `S7` to the BNR base.
+The three contiguous leaves at `[+0x2A14, +0x2A78)` copy a link vector,
+read link field `+0x124`, and compare two signed link fields. Their
+names are descriptive. The template and compiler fill are not credited,
+and data, regional and SDK totals are unchanged.
+
+## December 10 matching round 47
+
+`SF3ObjParaDetach` matches OBJ_PARA `[+0x2048, +0x2114)`, adding 204
+overlay bytes for **800,352 / 1,150,196 (69.58%)** across 2,911 matched
+placements. The packed module comes from AFRICA1's DLF.RFF and its
+relative call at `+0x228C` binds the helper. The SF3 sound ID is 68.
+Both synthetic linker bases reproduce the same bytes; neither is a
+retail load address. The surrounding code and four compiler fill bytes
+remain uncredited. No new data, regional, or SDK credit.
+
+## December 10 matching round 46
+
+`iTextConvertCharToSprite` matches `[0x800AB6CC, 0x800AB858)`, adding
+396 MAIN bytes for **800,148 / 1,150,196 (69.57%)** across 2,910 matched
+placements. Native callers at `0x800A9310` and `0x800AAF00` bind the entry.
+The published SF2 implementation at `867cb724` also rebuilds the distinct
+US jump table at `0x8010DCD8` after binding SF3's own table and font data.
+The 360-byte jump table is already owned within `jtbl_8010DA98`, and four
+compiler fill bytes are excluded. No new data, regional, or SDK credit.
+
+## December 10 matching round 45
+
+`SF3FOG_Arena1ClaimResult` matches ARENA1 `[+0xCA4, +0xD30)`, adding
+140 bytes for **799,752 / 1,150,196 (69.53%)** across 2,909 matched
+placements. Native MAIN `0x8003BCB4` calls the entry and consumes its byte
+result. The first object claims the result screen, sets mode 12, and
+registers the native `+0x7D8` callback; later calls check the same owner.
+The label is descriptive. Four compiler fill bytes and both surrounding
+ARENA1 gaps remain uncredited. No regional or SDK credit changes.
+
+## December 10 matching round 44
+
+`iInterfaceThreatSetLevel` matches `[0x80059DF8, 0x80059FDC)`, adding
+484 MAIN bytes for **799,612 / 1,150,196 (69.52%)** across 2,908 matched
+placements. Native `iInterfaceUpdateRadar` calls the entry at `0x8005ACA8`.
+The helper classifies targets for either player, clamps their threat level,
+and fades the radar color. The volatile pointer read preserves the native
+reload at `0x80059ED8` instead of reusing the pointer from the target ID
+checks. Twelve compiler fill bytes are excluded; the 864-byte successor
+`iInterfaceThreatSetPosition` remains unmatched. No regional or SDK credit changes.
+
+## December 10 matching round 43
+
+`PushScriptState` matches `[0x800B5C5C, 0x800B5CB4)`, adding 88 MAIN bytes
+for **799,128 / 1,150,196 (69.48%)** across 2,907 matched placements.
+`iScriptEvent` calls the entry at `0x800B68C0`; its updated typed call also
+rebuilds exactly. The callee stacks the previous script and event and
+preserves the current event when the incoming low halfword is 11.
+Ordinary C swapped the registers holding the two array offsets; a
+matching-only empty constraint preserves the native assignment. Eight
+compiler fill bytes at `PopScriptState` are excluded, and the preceding
+364-byte gap remains unmatched. No regional or SDK credit changes.
+
+## December 10 matching round 42
+
+The US report restores `ssVarSetInfo` at `[0x800B26D4, 0x800B27E0)`,
+adding 268 MAIN bytes for **799,040 / 1,150,196 (69.47%)** across 2,906
+matched placements. Native `ssCmdArray` slot 254 (`0x80118348`) points to
+the entry. The instruction writes player, position, or level state into
+the selected script's variable slot. The project-authored C from `61ac9b3`
+rebuilds exactly under PSX GCC 2.7.2. Its empty matching-only register
+barrier keeps GCC from filling two native NOP delay slots with the next
+selector constants. The four trailing compiler fill bytes are excluded:
+`ssLevelDisableNPCs` begins at `0x800B27E0` and retains its own lease.
+No regional or SDK credit changes.
+
+## December 10 matching round 41
+
+The US report restores `StallFadeCallback` at `[0x8002C1D4, 0x8002C22C)`,
+adding 88 MAIN bytes for **798,772 / 1,150,196 (69.45%)** across 2,905 matched
+placements. The project-authored C from `41e880d` rebuilds exactly with CDK
+and `-G16`. Native `SysStall` materializes the callback in `A1` at
+`0x8002C28C/0x8002C290` and registers it at `0x8002C294`. The callback marks
+the stall faded and clears infrared mode when the camera flag requests it.
+The eight zero bytes at the end of the compiler section are unowned
+alignment padding; the next retail function, `SysStall`, remains unchanged.
+No regional or SDK credit changes.
+
+## December 10 matching round 40
+
+The US report adds one 148-byte MAIN function, reaching
+**798,684 / 1,150,196 code bytes (69.44%)** across 2,904 matched placements.
+`iInterfaceAddMessageWindow` matches `[0x800637DC, 0x80063870)` under PSX.
+Native `InterfaceMessage` calls the complete entry at `0x800638AC`. The
+helper centers a 210-by-60 window, adjusts its height offset when its left
+edge would fall outside the interface, binds the existing background packet
+and records the window handle. The 12 compiler pad bytes and the existing
+caller, callees, data and SDK ledgers receive no new credit.
+
+The ARENA1 hint cleanup, ARENA1 spawn selector and MAIN `PushScriptState`
+drafts remain uncredited. The latest SF1 weapon-strip step has no qualifying
+SF3 twin: the native next/previous pair is already owned by `WeaponSelect`
+and lacks the SF1 strip geometry.
+
+## December 10 matching round 39
+
+The US report adds one 380-byte MAIN function, reaching
+**798,536 / 1,150,196 code bytes (69.43%)** across 2,903 matched placements.
+`ssNearestChainObjectUpdate` matches `[0x800B5924, 0x800B5AA0)` under PSX.
+The owned wrapper calls it at `0x800B5AB0`, and the retail command table
+contains the entry pointer at `0x80118038`. Its descriptive name is
+authored, not MAP-attested. Starting the 76-byte record stride before
+the distance comparison reproduces the remaining branch delay slot
+without assembly. The adjacent matches and data and SDK ledgers are
+unchanged; four compiler padding bytes receive no credit.
+
+## December 10 matching round 38
+
+The US report adds one 228-byte ARENA1 callback, reaching
+**798,156 / 1,150,196 code bytes (69.39%)** across 2,902 matched placements.
+`SF3FOG_Arena1Done` matches `+0x434..+0x518` under the existing PSX profile.
+Both native callback-address loads bind the same complete body. The
+`GameSysEOL` call's zero argument is corroborated by a separate MAIN caller;
+the recovered MAIN function and all data and SDK ledgers are unchanged.
+
+The adjacent AFRICA2 chain callback at `+0x604..+0x774` remains uncredited:
+ordinary C is 356 bytes under CDK or 360 under PSX versus 368 native. The
+current mismatch is in the index's saved register and conditional tick
+update, not its pointer entry or whole-body boundaries.
+
+## December 10 matching round 37
+
+The US report adds one 116-byte AFRICA2 function, reaching
+**797,928 / 1,150,196 code bytes (69.37%)** across 2,901 matched placements.
+`SF3FOG_Africa2Smoke` matches `+0x774..+0x7E8` with the existing CDK profile.
+Two native calls reach its entry. The verifier distinguishes the MAIN
+direction and local shake address materializations from the existing tail
+word store and two MAIN calls. Scope, data credit, SDK credit and regional
+source digests are unchanged.
+
+SF2 `dfb1600be1b3f1768e3a67c7651a8daf422a3e94` withdrew game-C credit for
+MOVIE `_clr_card_event`. The SF3 body independently verifies at
+`+0x34F0..+0x35F8` with eight `TestEvent` calls and is already owned by
+`LIBMCRD.LIB:BIOS`; no SF3 ownership change was needed.
+
+## December 10 matching round 36
+
+The US report adds one 280-byte JUNGLE3 function, reaching
+**797,812 / 1,150,196 code bytes (69.36%)** across 2,900 matched placements.
+`SF3FOG_Jungle3Destroyed` matches the entire callback at `+0xB04..+0xC1C`.
+The installer passes this exact entry to `DamageSetDestroyedCallback`.
+The existing CDK compiler reproduces the local coordinate copies and keeps
+the first point's address live across the native distance call. Whole callee
+references, MAIN data, sector scope and alignment padding receive no credit.
+
+SF1 `399a09366b311650cad5ddd627dc6fdd6f7e745c` adds an interface step and
+a guarded child flag clear. The SF3 step-shaped hits in MAIN, MENU and MENU2
+are already owned; the child-flag signature produced no qualifying hit.
+SF2 remained at `9644fc6e4a6be952ee201645ed2ca7f2d48e69fa`.
+
+## December 10 matching round 35
+
+The US report adds one 56-byte JUNGLE3 function, reaching
+**797,532 / 1,150,196 code bytes (69.34%)** across 2,899 matched placements.
+Pinned INIT slot 2 points at the full installer at `+0xD9C..+0xDD4` in
+JUNGLE3. `LevelSpecificInit` calls it through the indexed table. The installer
+sets the object-event callback in the existing MAIN BSS slot and registers a
+separate destroyed callback; the PSX profile matches all 56 bytes. No credit
+is added for the destroyed callback, the BSS slot, or compiler padding.
+The next JUNGLE3 candidate is the referenced 280-byte destroyed callback at
+`+0xB04..+0xC1C`. SF1 and SF2 did not advance from the round 34 review.
+
+## December 10 matching round 34
+
+The US report adds 236 game-code bytes: **797,476 / 1,150,196 (69.33%)**
+across 2,898 placements. Data, SDK credit and regional ledgers are unchanged.
+
+`SF3FOG_Jungle3ObjectEvent` matches the entire retail JUNGLE3 callback at
+`+0xCB0..+0xD9C` using the existing PSX compiler profile. The native installer
+materializes the callback entry at `+0xDA0/+0xDA4`; no direct edge enters its
+interior. Unlike the earlier CDK draft, the PSX build reproduces both hook
+address loads and the native setup-call delay slot. Its four zero alignment
+bytes are not credited. The verifier checks address-only same-module code
+references separately from direct calls. The installer remains uncredited.
+
+SF1 `cb284f3027c619626331eb4db2db258522e430e9` adds a 12-byte particle
+setter. Its GP-relative byte-store and return sequence occurs in SF3 as the
+tail of the already-owned 32-byte `ParticleTaserSetTarget`, which also handles
+negative targets. No new standalone SF3 match was admitted. SF2 remained at
+`9644fc6e4a6be952ee201645ed2ca7f2d48e69fa`.
+
+## December 10 matching round 33
+
+The US report adds 968 code bytes: **797,240 / 1,150,196 (69.31%)** across
+2,897 placements. Code and data denominators and regional ledgers are unchanged.
+
+TITLE2 `Title2Function_00C9C` matches the entire separate mode-8 window reveal
+at `+0xC9C..+0x1064`. The dispatcher calls it at `+0x180C`; no other direct
+edge enters the routine. It builds 27 border pieces, updates their packet
+positions, and builds the grid and initial interface lines. The existing
+PSX recipe emits 976 bytes of `.text`, including eight unowned zero padding
+bytes. The retail target came from the round-32 target ELFs, whose TITLE2
+placements reconstruct the full file to its pinned retail SHA-256. The
+objdiff report reuses unchanged units from the verified round-32 baseline.
+
+The peer check reached SF1 `f37d5f2fdcdaed46deca7e14ac7c7d88810fdf8d` and SF2
+`9644fc6e4a6be952ee201645ed2ca7f2d48e69fa`. SF1's `SysPostMessage` already
+has authored SF3 coverage at `0x8002B608`. SF2's new MOVIE reset sequence
+corresponds to SF3 `+0x183C..+0x18B8` inside the verified original LIBPRESS span,
+so no C credit is added. GARAGE is not in the SF3 module scope; no shared
+routine ownership was established from the new SF2 GARAGE matches.
+
+## December 10 matching round 32
+
+The verified US report is **796,272 / 1,150,196 code bytes (69.23%)** across
+2,896 placements, a gain of 1,024 bytes from `bfd9d1b2`. Data totals and all
+global denominators remain unchanged.
+
+TITLE2 `Title2Function_009B8` now matches the complete 740-byte window-reveal
+routine at `+0x9B8..+0xC9C`. The older 1,708-byte target-only interval contains
+two independent functions: a separate dispatcher call targets the following
+968-byte routine at `+0xC9C`, which remains uncredited. This admission follows
+the first routine's complete return boundary. The dispatcher establishes its
+`uint8_t (uint8_t start, int32_t step)` contract. The source builds border/grid
+packets and invokes existing interface animation APIs, preserving the mutable
+line cursor across setup phases. The existing PSX recipe emits only 752-byte
+`.text`: 740 exact function bytes and 12 explicitly unowned zero padding bytes.
+The parent rebuilt it and verified the complete TITLE2 ledger: 107 functions /
+37,204 bytes. No original SF3 name or independent data credit is claimed.
+
+Original SDK `MemCardStart` adds 112 MOVIE bytes at `+0x18F0`; its complete
+private VSync callback adds 172 bytes at `+0x2ED0`. Both match pinned original
+LIBMCRD source sections and all 16 new relocation operands. The new private
+span rule requires a complete retained original caller, consecutive original
+HI/LO callback references, canonical VSync registration and literal slot 7.
+It also checks original and retail frame/return boundaries, complete structural
+reachability and outside direct interior references. Original jumps are resolved
+from original relocation expressions. A named original export's JAL establishes
+the next private leaf's entry; that leaf earns no credit. Unknown or escaping
+control flow, clipped/interior spans and unsupported expressions reject.
+Existing complete-prefix/whole-section rules remain unchanged. See [SDK proof
+details](SDK.md#memory-card-sdk-objects-in-movie).
+
+MOVIE SDK coverage is now 4,428 bytes across 41 spans, with 423 verified
+relocation operands. Global SDK tracking is 99,852 / 105,692 bytes. There is
+no new data credit or global denominator expansion. All 110 Linux unit tests,
+including 43 SDK tests, pass. Independent reviews passed for the SDK closure
+and TITLE2 source, including original/native boundaries, API contracts,
+allocated sections and library classification. The full original-library audit
+reports zero errors across 2,586 game-source placements. Scope/padding and
+all five unchanged regional reports pass. Existing MAIN source rows, headers
+and compiler recipes are unchanged from the preceding verified checkpoint.
+
+The substantial MAIN `ParticleUpdateTaser` reconstruction remains uncredited.
+Its best complete draft has the correct 2,712-byte body size and 208-byte frame,
+but 18 instruction words differ in endpoint interpolation/amplitude setup.
+Depth, color, particle-loop and final-hit phases align. The sole allocated
+section is 2,720-byte `.text`, including eight unowned zero alignment bytes.
+The full 678-instruction native CFG, callback-table entry and neighboring
+boundaries were rechecked. Main worker evidence is preserved under
+`D:/Claude/SF3/agents/codex-aim-round26/local/ROUND32-PARTICLE-UPDATE-TASER-HOLD.md`
+and `local/particle-update-taser-hold-proof.json`; no tracked source was admitted.
+The parent also held natural control-flow and existing-CDK retries of
+`ssVarSetInfo`; code size alone did not establish a match. Private notes:
+`local/var-info-round32/HOLD.md`. No register forcing, assembly, barriers,
+added compiler options or dummy operations were used in these attempts.
+
+The larger TITLE2 match-setup input handler at `+0x5CC4..+0x6688` remains
+nonmatching. Its 740-byte window setup sibling is the only new C admission.
+Overlay worker `local/ROUND32-HOLDS.md` records the 2,500-byte input draft and
+the separate 968-byte window routine. Earlier MAIN/overlay holds remain open.
+
+Post-round committed peer checks reached SF1
+`4fdf0ee921508db1aa86eb96795f751aede296e9` and SF2
+`fa847368daf8e289cca72ee84f857a74c19a00b2`. SF1's new fire constructor role
+is already covered by `ParticleFireShow` at `0x80072DF4` (924 bytes), with SF3
+path, scale and tint differences. The new SF2 map-availability role is already
+covered in MENU `+0x6618` and MENU2 `+0x6268`; SF3 adds the level-limit guard.
+SF2's new movie event poll is already covered as the original SDK
+`LIBMCRD/BIOS::_clr_card_event`, 264 bytes at MOVIE `+0x34F0`; its volatile
+C draft is not imported or credited again. The mission callback additions
+require native ownership review before any import. No prototype-only or
+similarity-only source was admitted. Continued peer triage is recorded in the
+private lead notes.
+
+## December 10 matching round 31
+
+The verified US report is **795,248 / 1,150,196 code bytes (69.14%)** across
+2,893 placements, a gain of 1,408 code bytes from `512b52e8`. Reconstructed
+data also gains 384 bytes: MAIN plus scripts now match 239,382 / 239,684 bytes,
+or 262,746 / 263,048 including overlay data. All denominators remain fixed.
+
+TITLE2 `iTitleJoystick` now matches all 1,344 retail bytes at
+`+0x8E18..+0x9358`. The existing TITLE handler supplied shared controller
+repeat and unaligned bit-array idioms; SF2 MAP order confirms the name.
+SF3's mode-15 controls, two unlock chords and multiplayer routing follow its
+own native body. Buttons are loaded as 16 bits and retained for 32-bit
+comparisons/history. The sole allocated `.text` is exactly 1,344 bytes, with
+no padding, data or extra exports. The actual frame dispatcher calls its
+entry at `+0x95E0`; no outside branch, jump or interior call enters the body.
+The preceding routine ends at `+0x8E18`, and the next owned routine begins
+at `+0x9358`. Callee contracts were reviewed separately. The controller-read
+declaration now agrees with the recovered MAIN return and port types; this
+cleanup leaves the emitted bytes unchanged. Parent canonical compilation and
+the complete TITLE2 ledger verify 106 functions / 36,464 bytes.
+
+The complete original `LIBMCRD::MemCardStop` export adds 64 MOVIE SDK bytes
+at `+0x1960..+0x19A0`. Its four new relocation operands bind the original BSS,
+MAIN `VSyncCallbacks` and the registered original MOVIE `_card_stop` export.
+It needs no omitted read-only or initialized-data section. All 39 SDK spans,
+4,144 bytes and 407 retained operands verify against pinned original objects.
+Global SDK tracking is 99,568 / 105,408 bytes. No SDK data credit or global
+denominator expansion was added. Larger memory-card exports remain held when
+their referenced read-only data or private callback closure is unproven.
+
+The 384-byte `_nrm_dat` table at MAIN `0x800C1184..0x800C1304` now has a
+complete C definition. All 192 halfwords independently satisfy
+`floor(32768 / sqrt(n))`, for `n=64..255`, and match the actual SF2 prototype
+table. Native `LOSVectorNormal` indexing and both neighboring boundaries
+confirm its role and full extent. The canonical ELF contains only the exact
+384-byte read-only object. The data loader admits text data only when its
+symbol, address, size and fingerprint cover a complete existing named
+initialized-data exclusion; duplicate named exclusions reject. The source is
+tracked under `main_text_data`, with code and data denominators unchanged.
+Runtime reservations and unowned alignment gaps receive no new credit.
+The complete source-data ledger verifies 1,380 objects / 93,466 bytes.
+See [data reconstruction details](DATA.md#normalization-table-embedded-in-text).
+
+All 102 Linux unit tests passed. Independent SDK, TITLE2 and normalization-table
+reviews passed; the parent verified the actual original SDK bytes and every
+retained affected overlay/data artifact. Scope and padding checks pass, as do
+all five unchanged regional reports. New US source rows are not added to the
+regional discovery ledgers by this round. The full original-library audit
+reports zero errors across 2,585 game-source placements. US report generation,
+ByteMatch readiness and rebuilt report verification passed. The final eight
+data tests were rerun on Linux after duplicate-exclusion hardening.
+
+Post-round peer review reached SF1
+`c03011f71089b8a88b38231a2f4cc5df55e053b4` and SF2
+`1f7645cfdc502608123348f1f62f96b3a0637fed`. New SF1 electronic destruction
+and aiming-mode classification already correspond to owned SF3
+`ObjectElectronicDestruction` and `sf_func_800A2684`; SF2's NPC selector and
+object lighting also have existing SF3 coverage. The SF1 breakable-explosion
+helper has no established standalone SF3 counterpart. No similarity-only
+credit was added. The final SF1 advance contains regional verification of the
+same aiming selector, with no additional recovered source body.
+
+The nearest-chain update at `0x800B5924..0x800B5AA0` was held this round: its best
+ordinary C draft has the correct 380-byte size but three instructions differ
+in index normalization/multiplication scheduling. A full-width chain-word
+alternative worsened the result and was rejected. The descriptive
+`ssNearestChainObjectUpdate` name is an authored guess, absent from both maps.
+MAIN worker `D:/Claude/SF3/agents/codex-aim-round26` preserves the evidence in
+`local/ROUND31-NEAREST-CHAIN-HOLD.md`. The camera constructor
+remains held at PSX 512 bytes or CDK 528 bytes versus native 524; its header
+return-type follow-up remains open. Earlier overlay and MAIN holds remain.
+
+The fresh MAIN `ssVarSetInfo` lead at `0x800B26D4..0x800B27E0` is also held.
+Both SF2 MAPs and the existing script function table corroborate its name.
+SF2 has an ordinary 136-byte counterpart; SF3 expands the selector handling.
+The bounded SF3 draft remains 244 bytes versus native 268 because the compiler
+shares two magnitude blocks and orders selectors differently. Standard absolute
+value spelling did not resolve it. No source or byte credit was admitted.
+Its command-table pointer at `0x80118348` lies inside the owned `ssCmdArray`.
+The same MAIN worker preserves `local/ROUND31-VAR-INFO-HOLD.md` and
+`local/round31-var-info-hold-proof.json` for the next attempt.
+
+## December 10 matching round 30
+
+The verified US report is **793,840 / 1,150,196 code bytes (69.02%)** across
+2,891 placements, a gain of 1,252 bytes from published `ee4d7b76`.
+
+`ObjectSetLightState` now matches the complete 852-byte MAIN body at
+`0x80048684..0x800489D8`. Its source adapts SF1's committed ordinary C
+counterpart (`b1815287`), with SF3's terrain-sector cache traversal, mask `0x12`,
+light subtypes and single-player render-list animation refresh. SF2 MAP evidence
+and the native SF3 blinking-light caller corroborate the role. The existing
+compiler recipe reproduces the body without register forcing, assembly,
+barriers or added flags. Its sole allocated section is 864-byte `.text`; the
+12 unowned zero alignment bytes receive no credit. Independent native extent,
+caller, internal-edge and predecessor/successor checks passed. The complete
+MAIN source ledger verifies 1,963 functions and 535,116 bytes.
+
+The original `LIBMCRD.LIB/LIBMCRD` exports `MemCardCallback` (20 bytes) and
+`MemCardSync` (284 bytes) add 304 MOVIE SDK bytes at `+0x2B28..+0x2C58`.
+All 16 retained operands resolve inside retained text or its 144-byte BSS
+binding. Original `.rdata` (656 bytes) and `.data` (32 bytes) are source-only
+unreferenced sections. The verifier checks their original identities and full
+extents, forbids retail addresses or credit metadata on omissions, and walks
+every retained relocation expression recursively. Referencing an omitted
+section, or encountering an unknown expression, fails validation. Larger
+exports requiring changed read-only data remain held. MOVIE SDK coverage is
+4,080 bytes across 38 spans, with 403 verified relocation operands. Global SDK
+tracking is 99,504 / 105,344 bytes; there is no new data credit or global scope
+expansion. Independent SDK source-closure review passed.
+
+Twelve independently identified empty retail callbacks add 96 code bytes across
+TITLE, TITLE2, MENU and MENU2. Each follows a complete native return and has its
+own original callback-table reference; none is a shared epilogue or padding.
+The new scope alternative verifies original table pointers, both boundaries
+and every scoped direct branch/jump/call into the entry or delay slot. It
+establishes entry identity only; C signature/return-use contracts were reviewed
+separately from original dispatchers. The ordinary repeated-body check remains.
+See [the callback evidence](OVERLAY_EMPTY_CALLBACKS.md). TITLE2 `+0xB6DC`
+reuses its existing source/export and gains an unused player formal. That
+source rebuilds unchanged in all five regional versions; existing regional
+reports and ledger fingerprints remain unchanged. New US entries have not
+been added to regional discovery ledgers.
+
+All 99 Linux unit tests pass, including 35 SDK tests and six new callback-entry
+rejection tests. The parent rebuilt every changed US source, rechecked all
+retained MAIN and affected overlay body fingerprints, and verified the complete
+merged build ledgers. Scope and padding checks pass (1,675 explicitly unowned
+pads and two pads inside native leases). The full original-library byte audit
+reports zero errors across 2,584 game-source placements. The changed shared
+TITLE2 source was independently checked against all five original regional
+files, with both function fingerprints unchanged.
+
+Post-round committed peer checks reviewed SF1
+`7231af6c6b258123523d6d12030e9f354e37f51f` and SF2
+`1c2b4e609c795426cd0abd59a20953d6a1be6db2`. Their frame dispatcher, save
+callback, CAS initialization and targeting additions correspond to already
+owned SF3 functions. SF1 screen clipping (732 bytes) remains an investigation
+lead; no concrete retained SF3 counterpart was established and no credit was
+added from similarity alone. Read committed peer objects rather than their
+uncommitted worktree files. Independent MAIN, SDK and callback-entry reviews
+passed, including native callback return-use contexts reviewed separately
+from the entry-identity checker.
+
+The parent camera constructor draft (`EGSCameraCreate`, native 524 bytes at
+`0x80015DBC`) remains 512 nonmatching bytes and earns no credit. Its current
+header declares a void result while native returns status; any future admission
+must reconcile the canonical declaration and rebuild affected callers.
+Private source/evidence: `local/camera-create/ROUND30-HOLD.md`. Worker-held
+TITLE2 settings (780 bytes), INIT bounding-box pool (648 bytes), vehicle, radar,
+threat, map, CAS and terrain-lighting drafts also remain uncredited.
+
+## December 10 matching round 29
+
+The verified US report is **792,588 / 1,150,196 code bytes (68.91%)** across
+2,876 placements, a net gain of 1,584 bytes from published `c1b660d8`.
+
+`iSaveCreateContinue` now matches all 1,388 MAIN bytes at `0x800AFFE4`.
+The owned `SaveCreateContinue` wrapper registers this exact callback with
+`EGSDisplayQueueInterrupt`; the SF2 prototype MAP corroborates its name.
+The snapshot saves player/script state, seven objective words, countdown and
+tick values, object/NPC/generator records, hotbox bits, weapons, VRAM and fog.
+The existing inverse `SaveRestoreContinue` and SF1 timer work supplied field
+and lifecycle context. The source follows SF3's own accesses and record limits.
+The standard existing compiler recipe reproduces it without register forcing,
+assembly, barriers or added options. Its sole allocated section is 1,392-byte
+`.text`, comprising the complete native body and four declared unowned zero
+alignment bytes. The following function retains ownership at `0x800B0550`.
+The complete MAIN source ledger verifies 1,962 functions and 534,264 bytes.
+
+The MENU initializer at `+0x3834` is now credited as the complete 36-byte
+`MenuFunction_03834`. The old 16-byte `PlayerClearNoFallFlag` overlay row
+began inside its conditional store tail at `+0x3848`. The actual mode-table
+pointer targets `+0x3834`; its signed-byte sentinel check is preserved.
+Replacing the suffix adds 20 net bytes. The separate MAIN function with that
+old name remains unchanged. MENU2's full 36-byte counterpart was already
+correct. All five regional MENU records were migrated, rebuilt against actual
+retail bytes and included in regenerated reports. The obsolete store-only
+source was removed after checking that no source manifest or regional ledger
+still referenced it. The complete MENU ledger verifies 77 functions / 30,552 bytes.
+
+Eight complete original `LIBCARD.LIB` objects add 176 MOVIE SDK bytes.
+`CARD` resolves two calls through named exports in the same overlay; seven
+16-byte BIOS API objects have explicitly checked zero relocation counts.
+The verifier checks the targets' pinned original exports before returning
+linked code. MOVIE SDK coverage is now 3,776 bytes across 36 spans, with
+387 resolved relocation operands. Global SDK tracking is 99,200 / 105,040
+bytes. These changes add no data credit or denominator expansion.
+
+All 88 Linux tests passed, including 30 SDK tests. The 30 SDK tests were also
+rerun successfully in the integrated checkout. Scope and alignment checks pass,
+and the original-library audit reports zero errors across 2,571 game-source
+placements. Independent reviews passed for the MAIN callback and SDK binding
+changes. The other 13 tiny overlay credits start after complete native returns;
+the bounded review found no further guarded suffix. Missing incoming references
+alone were not treated as evidence of invalid ownership.
+
+US report generation, ByteMatch readiness and rebuilt verification passed.
+All five regional reports were regenerated and verified in the active checkout.
+Their unchanged MAIN ledgers were rechecked from the previously verified source
+artifacts, with every retained body fingerprint and original retail comparison
+validated. Overlay sources were rebuilt. The restored Linux build workspace is
+`/home/zachminton/sf3-codex-round29-build`; the earlier temporary directory was
+gone. Export/import checked 2,111 matching source and recipe inputs. Mirror use
+requires synchronizing current source, manifests and deletions first.
+
+The post-round peer checks reviewed SF1
+`b1815287fcb8aeef9b51da62c2b6f74c030e9364` and SF2
+`d83b44b5b1024946b5977fba9a09fabf958e2376`. Their new bodies correspond to
+existing SF3 shadow initialization, weapon tables, scrim setup, joystick turning
+and glass-ceiling particles. No new complete source twin was established.
+SF2 MAP evidence supports naming existing INIT `InitFunction_0F6EC` as
+`ShadowInit`; this remains a naming and source-fidelity follow-up.
+
+`VEHICLEObjInit` at INIT `+0x96BC` remains held at the correct 596-byte size
+with 26 differing instruction words. The parent HUD threat-position draft also
+remains uncredited, with differing constant allocation and frame layout.
+Earlier radar, threat-level, terrain-lighting, map and CAS initializer holds remain.
+
+The next bounded MAIN lead is `ObjectSetLightState` at `0x80048684`, 852 bytes,
+between owned `ObjectGlassForceShatter` and `ObjectSetSectorLighting`.
+`ObjectBlinkingLightUpdateForShow` calls its entry at `0x80048BD8`.
+SF1's committed ordinary C counterpart is 692 bytes. SF3 adds cached terrain
+sector handling, animated light subtypes and render-list refresh behavior.
+Native evidence and reuse notes are preserved in the MAIN worker's ignored files.
+
+## December 10 matching round 28
+
+The verified US report is **791,004 / 1,150,196 code bytes (68.77%)** across
+2,867 placements, a net gain of 2,756 bytes from published `08eda61`.
+
+| Change | Retail location | Verified bytes |
+|---|---|---:|
+| `ShadowCreateTexture` C port | INIT `+0xF9B4` | 360 |
+| Complete `iInitializeChooser` C routine | TITLE2 `+0x76FC` | 48, replacing the former 20-byte suffix |
+| Original `LIBCARD/PATCH` SDK object | MOVIE `+0x4384` | 464 |
+| Original `LIBMCRD/USERFUNC` SDK object | MOVIE `+0x30B0` | 272 |
+| Retained `LIBMCRD/BIOS` SDK exports | MOVIE `+0x31C0` | 1,632 |
+
+The shadow source is unchanged from published SF2 commit
+`5fdc733690f8313f9074ecef44da1ebea4451866`, blob
+`59b340327e4dd3e586e7831ecf419478fe69a1e6`, except for its SF3 texture alias
+and two linker bindings. All 360 native bytes verify. Its eight emitted
+alignment bytes receive zero credit. The complete INIT ledger verifies
+130 functions and 52,524 source bytes, with unchanged prior sources, headers
+and compiler recipes checked against `08eda61`.
+
+The former TITLE2 chooser entry at `+0x7718` began in a branch delay slot.
+Its actual mode-table initialize callback starts at `+0x76FC` and guards the
+mode-word store with a state check. The full 48-byte routine and its entire
+allocation now match. TITLE's separate 20-byte initializer is a genuine entry
+and remains unchanged. All five regional TITLE2 records were corrected to
+their complete 48-byte routines and verified against the original retail files.
+Complete regional MAIN and overlay source ledgers were rebuilt, and all five
+reports were regenerated and verified again in the active checkout.
+
+The SDK additions use the existing original-object verifier. MOVIE now has
+28 registered SDK spans, 3,600 code bytes and 385 fully resolved retained
+relocations. The BIOS placement omits the original `_card_open` and
+`_card_close` exports that are absent from retail. The PATCH private prefix
+is explicitly an original object text span. Writable and BSS bindings add
+no data credit. Global SDK tracking is 99,024 / 104,864 bytes. See `docs/SDK.md`.
+
+All 80 Linux tests passed. The 22 SDK tests were rerun successfully on Windows
+and Linux after adding the BIOS metadata. Scope and alignment checks passed,
+and the original-library audit found zero errors across 2,570 game-source rows.
+The full TITLE2 and MENU ovl-b rebuilds passed. MAIN gains no new credit this
+round and retains its previously verified 1,961-function source ledger.
+US report generation, ByteMatch readiness and rebuilt report verification passed.
+
+The post-round peer refresh checked SF1
+`9f24eecf464001d276925478c081dde6042f8f4e` and SF2
+`f71fe961adbef68184854a353bcdad902eea1e16`. SF2's new floor quad, MOVIE
+strip callback and INIT briefing already have SF3 implementations. SF1's
+objective and timer work supplies context for the unowned
+`iSaveCreateContinue` at `0x800AFFE4`; no new complete twin was established.
+
+MAIN drafts remain held and uncredited. `iInterfaceUpdateRadar` at
+`0x8005A8E8` has a 1,116-byte native extent and a 1,088-byte semantic draft.
+The related SF1 source explicitly documents scheduler-forcing self-copies,
+which were excluded. `iInterfaceThreatSetLevel` at `0x80059DF8` reaches
+480 / 484 bytes, with one unresolved native pointer reload. The neighboring
+`iInterfaceThreatSetPosition` at `0x80059FDC` has an 864-byte native extent.
+Worker evidence is in ignored `agents/codex-aim-round26/local/ROUND28-MAIN-HOLDS.md`.
+The INIT `CASInitOnceOnly` and MENU2 map initializer also remain uncredited.
+
+## December 10 matching round 27
+
+The verified US report is now **788,248 / 1,150,196 code bytes (68.53%)**
+across 2,843 placements. This round adds 2,544 net matching bytes.
+
+`iInterfaceUpdatePointers` matches all 1,336 retail bytes at MAIN `0x8005B638`.
+The SF2-derived source uses SF3 interface offsets and its eight-entry level
+direction switch. The standard `gcc-2.7.2-psx` profile reproduces it without
+register constraints or added options. Its 32-byte switch table also verifies.
+The eight-byte emitted alignment tail receives zero credit. The complete local
+MAIN ledger verifies 1,961 functions and 532,876 source code bytes, with prior
+source and recipe identities checked against published checkpoint `6653d57`.
+
+SF2's MOVIE findings led to an original PsyQ 4.4 `LIBPRESS.LIB` member match
+in the retail MOVIE overlay. Five export spans cover 1,232 bytes, including
+`DecDCTReset`, `DecDCTBufSize`, `DecDCTin`, `DecDCTout`, and the retained
+`DecDCToutCallback` span with its private helpers. All 90 retained relocation
+operands, nonrelocated bits and original object bytes verify against retail.
+The existing 24-byte `movieGetPointedWordGuess` lies inside this SDK object.
+Its source remains available for callers and regional verification, while its
+separate game-C credit was removed. This makes the SDK increase 1,208 net bytes.
+
+The new `tools/match_overlay_sdk.py` reconstructs code from the pinned original
+object and explicit relocations. Its ROM-free `--verify` checks authored metadata
+in CI. Run without that flag and supply `--analysis-root D:/Claude/SF3/analysis`
+for the original SDK and retail proof. The verified 80-byte read-only section
+receives no new data credit. The 336-byte writable section supplies addresses
+only because two original words differ. Global SDK tracking now includes both
+MAIN and MOVIE exactly once, totaling 96,656 / 102,496 matched SDK bytes.
+
+All 75 Linux tests passed without skips. Scope, alignment and original-library
+audits passed, including zero errors across 2,569 scanned game-source rows.
+Report generation, ByteMatch readiness and rebuilt report verification passed.
+
+The overlay worker's `iPreinitializeMap` draft remains held. MENU2 `+0x54D0`
+has a 1,628-byte native extent, while the draft emits 1,632 bytes. Its first
+848 bytes match, but the arrow-quad loop still differs. It receives zero credit.
+Worker notes and source remain in the ignored
+`D:/Claude/SF3/agents/codex-sf1-20261210/local/ROUND27-HOLD.md` and
+`local/menu2_preinitialize_map.c`. The previously held terrain-lighting draft
+also receives zero credit. MAIN caller `0x8005AC70` is another bounded lead.
+
+## December 10 matching round 26
+
+Four new retail C placements add 8,876 code bytes.
+
+| Function | Retail location | Bytes | Source evidence |
+|---|---|---:|---|
+| `NPCPointIQ` | MAIN `0x8007C7CC` | 2,096 | SF2 round 37 with SF3 follow-goal and grenade-alert behavior |
+| `iSniperUpdateMode` | MAIN `0x8004970C` | 1,444 | Fresh SF3 reconstruction after reviewing SF1 aiming-mode entry |
+| `iMenuDoController` | MENU2 `+0x42EC` | 2,668 | Fresh retail reconstruction with SF2 MAP name and instruction twin |
+| `iMenuDoController` | MENU `+0x43AC` | 2,668 | Shared controller-editor source with the MENU runtime bindings |
+
+The two MAIN sources use the existing PS1 compiler profiles. The controller
+placements share one authored source. The native switch tables verify at
+36 bytes for aiming and 60 bytes for each controller placement. Credited code
+sizes follow the native function extents. The aiming allocation includes
+twelve declared alignment bytes and each controller allocation includes four.
+
+The local MAIN check validates all 1,960 function fingerprints. It rebuilds
+the added sources through the standard compiler routine and checks existing
+source and recipe identities against the published `212d532` checkpoint.
+The broad cache warm-up was stopped when this batch's MAIN sources were ready.
+An interrupted old sound artifact was rebuilt and verified against retail.
+
+The verified combined US report is 785,704 / 1,150,196 code bytes (68.31%)
+across 2,838 placements. Both affected overlay rebuilds passed. Scope and
+alignment checks passed, and the PsyQ 4.4 byte audit found zero errors across
+2,569 rows. All 57 Linux tests passed. Report generation, the ByteMatch CI
+readiness check, and rebuilt report verification passed.
+
+The terrain-lighting draft remains held with three differing store operands.
+Its current source and detailed follow-up notes are in ignored `local/terrain/`
+and `local/NEXT-MAIN-LEADS-20261210.md`.
+
+## December 10 pickup
+
+Codex resumed from published Copilot round 23 (`310ed32`) and recovered the
+unfinished round 24 from the Copilot worktree. Work continues in
+`D:\Claude\SF3\agents\codex-resume-20261210` on `codex/sf3-resume-20261210`.
+The four round 24 routines were rebuilt against the local retail overlays.
+The interrupted build failed because the two sprite-loader rows listed their own
+defined functions as external linker symbols. Those two redundant assignments
+have been removed. The existing multiplayer initializer retains its external
+binding to `iMpSpriteLoader` and remains byte-exact after the rename.
+
+The peer review checked SF1 main `b21f83ff1dd9648ffd829e218dc65e6126a3eb7d`
+and SF2 main `930bed25a48efd802c0dd5407433d78d5fe00071` from December 10.
+SF2's newly recovered `iCameraSeekToTarget` already has an SF3 implementation.
+The review selected SF2's `iCollisionGobjGrabEdgeInitCallback`, whose SF3
+callback binding is `0x80093330`. `iInterfaceUpdatePointers` is another lead
+that requires review of the SF2 source's register constraint before reuse.
+
+The callback port now matches all 1,080 retail bytes at `0x80093330` using
+the existing `gcc-2.7.2-psx` profile and SF3 edge-intersection helpers.
+The source records SF2 commit and retail address provenance. Its emitted
+`.text` is 1,088 bytes. The declared eight-byte alignment tail receives zero
+credit. The worker's full PsyQ 4.4 audit passed with zero errors across 2,559
+scanned rows, and its alignment audit passed.
+
+The second SF1 review included round 66 at
+`7e31c432c7e83f32806136ab39ed3c9423e2138d`. None of the 22 new MAIN rows
+from rounds 63 through 66 yielded a new complete normalized instruction twin.
+Several already have SF3 implementations. SF1's 104-byte kill helper
+`sub_8006A330` corresponds by call role to the already credited 120-byte SF3
+`DamageGOBJDestroy`, which includes null-attacker handling.
+`NPCPickHostageTarget`, `GameSysJoystickInit`, and
+`UseMsgUpdate4FlashlightChange` remain leads requiring SF3-specific work.
+This comparison adds zero matching credit.
+
+SF2 advanced during the review to round 42 at
+`a8838ade3702c92cb0c780df59c63927d90d023e`. Its new `iAnimateScopeNoZoom`
+ports to SF3 `0x8005F518`, matching all 652 bytes after two retail-evidenced
+interface offsets change from `0xC5C` to `0xC60` and `0x60` to `0x64`.
+The ordinary compiler profile reproduces the routine with no extra flags.
+The four-byte emitted alignment tail receives zero credit. Its retail
+fingerprint, entry reference, boundaries, allocation and PsyQ audit passed.
+
+The newer SF2 source also resolves the previously held
+`NPCPutFireOnNPCMove` at SF3 `0x8007BD0C`, matching all 1,020 bytes.
+The port follows the retail weapon offset, weapon ID and signed health
+checks. Its four emitted alignment bytes receive zero credit.
+
+Together, the four recovered Copilot overlay routines and three new SF2 MAIN
+ports add 7,432 code bytes across seven placements. The verified US report
+total is 776,828 / 1,150,196 code bytes (67.54%) across 2,834 placements.
+The complete local MAIN build verifies 1,958 functions and 528,000 bytes.
+The full build finished before the two final source integrations were loaded,
+so the two missing sources were then compiled with the same verification
+routine. The combined compiler results were checked against every manifest
+row and every compiled function before report generation resumed.
+The US report generation, ByteMatch CI gate and rebuilt report verification
+passed. The unit suite ran 57 tests with three skips and passed.
+The Linux rerun passed all 57 tests with zero skips.
+
+After the round, SF1 advanced to
+`49524d293fd358ee23e59b5823f6f734c9420e27`. Its new
+`PickupObjectIsNotMaxed` corresponds to the existing SF3 routine at
+`0x800AE9E0`. SF1 `MovementWorldRelative` fills the same movement callback
+role as SF3 `iMovementWorldRelative` at `0x8006DEB4`. SF3 also has separate
+turning code in `iMovementGobjTurn`. These additions supply no new SF3 credit.
+SF2 remained at `a8838ade3702c92cb0c780df59c63927d90d023e` after its port round.
+
+The first publication's US GitHub CI job passed and uploaded the ByteMatch
+artifact. The live badge reports 67.54%. Its five regional jobs exposed stale
+`Title2Function_09818` linker keys for the renamed `iMpSpriteLoader` call.
+Each regional initializer was relinked with the recovered name at its existing
+regional binding and checked against all 688 original retail bytes and its
+recorded hash. All five passed. The regional ledger keys and report provenance
+were refreshed, with zero additional matching credit. Broad regional discovery
+was stopped in favor of this verified repair to the five existing records.
+
 **December 4, 2026.** Matching has resumed from the historical stop. This is the pickup for the USA retail PlayStation executable `SCUS_946.40` and its retail overlays.
 
 **Resume update:** Matching has resumed. The four sound-global aliases
@@ -624,6 +2613,557 @@ Regional MAIN: `SCES_036.97` 1,699 functions / 389,192 bytes, the other versions
 US ByteMatch is now 656,684 / 1,150,196 code bytes (57.09%).
 Regional MAIN: `SCES_036.97` 1,711 functions / 398,352 bytes, the other versions 1,671-1,672; regional overlays `SCES_036.97` 421 / 82,384, others 417 / 80,392.
 
+
+## Claude round 6 (match-main `183880b`, `a3bbc20`; match-ovl `cbf4033`, `e1e6ecd`, `00be5a6`, `3b1537c`)
+
+22 new exact placements, 12,836 bytes: 6 MAIN C routines (4,420 bytes; all game C, no 989snd) and 16 INIT/MENU/MENU2/TITLE/TITLE2
+overlay C placements (8,416 bytes). No hand-written asm, SDK or data in this round. Every body passed the PsyQ 4.4
+containment check (none). Screened for forcing: no new `volatile`, no empty `__asm__` barriers, no compiler extra flags;
+one documented register hint (`Title2Function_07A18`, kept from its SF2 twin). The duplicate INIT `ClearHeapBelow` row
+in `e1e6ecd` was dropped (credited since round 4).
+
+**Evidence checks (publisher, from the retail disassembly):**
+* `sf_func_8004B438` (MAIN `0x8004B438`): retail has a 40-byte frame with `x` at `sp+16`, `y` at `sp+20` and
+  s0/s1/s2/ra saved at `sp+24..36`. When the aim record's mode word is set it stores the 16-byte record at
+  `sp+16..28` and `sp+20..32`, i.e. over `y` and the s0/s1/s2 save slots. The frame has only 8 bytes of locals, so
+  the 16-byte copy into a 4-byte local is the original code's overrun; the row carries `original_stack_overrun_evidence`.
+* INIT `SysInitSound` (`retained_unused_local_evidence`): SF3 retail `0x8016E60C` has a 64-byte frame, the hog
+  handle at `sp+0x30` and `sp+0x10..0x2F` never accessed; the SF1 prototype `SysInitSound` (`SCUS_942.40`
+  `0x8006A100`) does `strcpy`/`strlen` into a buffer at `sp+0x10` and stores `'H'` at `sp+0x0F+len` with the hog
+  at `sp+0x30`. The unreferenced `vhName[32]` is the original buffer, so the row is credited.
+
+**Renames (no bytes):** MENU `MenuTimedAmbientSound_3D00` and MENU2 `MenuFunction_03C40` -> `iMenuVolumeSfx`
+(SF2 map: the 212-byte routine right after `iMenuSetOption`; the credited `iMenuOptionChange` already links MENU
+`0x8014A650` as `iMenuVolumeSfx`).
+
+**Tools:** `match_regional_overlays.py` now rebuilds overlay routines with switch jump tables the way
+`match_regional.py` does for MAIN (`.rdata` address decoded from the local HI16/LO16 sites, linked table compared with
+the regional bytes, `rdata_address` recorded in the ledger row and used by `--verify`).
+
+| SF3 site | Name | Bytes | Kind / pad |
+|---|---|---:|---|
+| MAIN `0x800564AC` | `iJoystickHandleLongJump` | 936 | C; pad 8 |
+| MAIN `0x8004FE38` | `iTargetGobjGetRandomNearbyPoint` | 932 | C; pad 12 |
+| MAIN `0x8006E6E4` | `MovementLongJumpCASAnimCB` | 884 | C; pad 12 |
+| MAIN `0x8006D548` | `iMovementCharacterRelative` | 828 | C; pad 4 |
+| MAIN `0x8004B438` | `sf_func_8004B438` | 532 | C; pad 12 |
+| MAIN `0x80063224` | `sf_func_80063224` | 308 | C; pad 12 |
+| INIT `+0xC9D0` | `ScriptInit` | 476 | C; pad 4 |
+| INIT `+0xFC94` | `SysInitSound` | 816 | C |
+| MENU `+0x3AE8` | `iMenuSetOption` | 536 | C |
+| MENU `+0x66AC` | `MenuFunction_066AC` | 236 | C |
+| MENU2 `+0x3A28` | `iMenuSetOption` | 536 | C |
+| TITLE `+0x316C` | `TitleFunction_0316C` | 788 | C; pad 12 |
+| TITLE `+0x3BBC` | `TitleFunction_03BBC` | 336 | C |
+| TITLE `+0x4408` | `iChangeChooser` | 256 | C |
+| TITLE `+0x45FC` | `iChangeNamer` | 540 | C |
+| TITLE `+0x4880` | `iSetupChooser` | 608 | C |
+| TITLE2 `+0x4124` | `Title2Function_04124` | 940 | C; pad 4 |
+| TITLE2 `+0x4EDC` | `iChangeChooser` | 256 | C |
+| TITLE2 `+0x50D0` | `iChangeNamer` | 540 | C |
+| TITLE2 `+0x5354` | `iSetupChooser` | 608 | C |
+| TITLE2 `+0x7A18` | `Title2Function_07A18` | 484 | C; pad 12 |
+| TITLE2 `+0xAD40` | `iModifyMpPlayer` | 460 | C; pad 4 |
+US totals after this round: 669,520 / 1,150,196 exact code bytes (58.21%), 2,727 placements; shared_functions 1,886 rows / 451,956 B; overlay C 572 / 150,188 B; SDK 262 / 66,824 B.
+Regional MAIN: `SCES_036.97` 1,717 functions / 402,772 bytes, the other versions 1,676-1,677; regional overlays `SCES_036.97` 449 / 96,240, others 445 / 94,248.
+
+## Claude round 7 (match-main `6fd21b5`, `d3e7db8`, `316c6a9`; match-ovl `ce56d39`, `743cce0`)
+
+18 new exact placements, 14,528 bytes: 9 MAIN C routines (8,048 bytes) and 9 MENU/MENU2/TITLE/TITLE2 overlay C
+placements (6,480 bytes), integrated by the main session from Claude's unpushed integrator commits (fetched read-only,
+rebuilt exact, full gate passed). No hand-written asm, SDK or data. Screened for forcing: no `volatile`, no empty
+`__asm__` barriers, no invented flags. Existing authenticated settings only: `--expand-div` on `iDrawTargetCursor`
+(retail divide trap checks), `-G8 --dont-force-G0` on `CameraPrepareForDisplay` (plus `--absolute-externs`) and
+`SysPlaySong`. One documented register hint (`GobjLOSLoop`, the sector node in `$18`); the `__asm__` names in
+`iDrawGrenadeCursor` are symbol aliases only.
+
+**Held:** `iMovementGobjLean` (claude/sf3-match-main `99fe6fc`, 780 bytes) is not integrated. Its exact rebuild
+depends on `else r.lim = r.lim;`, a self-assignment whose only effect is to make gcc emit retail's second store; no
+reading of the routine needs it, so it is treated as a compiler-steering construct, not a reconstruction.
+**Update (Copilot round 12):** accepted by user decision. Retail really stores the unclamped value twice (in the
+branch delay slot and again in the in-range else arm), so the integrated source repeats the real assignment
+(`else lim.a = -vel.vy * 4;`) instead of the `r.lim = r.lim` self-assignment. The exception covers only stores
+that retail actually duplicates; the general rule against steering self-assignments still applies.
+
+| SF3 site | Name | Bytes | Kind / pad |
+|---|---|---:|---|
+| MAIN `0x8005BFD0` | `iDrawTargetCursor` | 1,336 | C; pad 8 |
+| MAIN `0x800BAA48` | `iCollisionAddFaceToList` | 1,164 | C; pad 4 |
+| MAIN `0x8005CDA0` | `iDrawGrenadeCursor` | 1,040 | C |
+| MAIN `0x8009B074` | `InitBxv2` | 1,008 | C |
+| MAIN `0x8009A0D0` | `CobjHandleHotBox` | 988 | C; pad 4 |
+| MAIN `0x800BD298` | `iFriendlyGobjClassifyEdge` | 848 | C |
+| MAIN `0x8009CB28` | `GobjLOSLoop` | 816 | C |
+| MAIN `0x8008FA58` | `SysPlaySong` | 640 | C |
+| MAIN `0x80031A48` | `CameraPrepareForDisplay` | 208 | C |
+| TITLE `0x80156548` | `iTitleJoystick` | 1,112 | C; pad 8 |
+| TITLE `0x80151D80` | `iTitleStart` | 812 | C |
+| TITLE `0x80153DD0` | `iLoadTitleSprites` | 656 | C |
+| TITLE `0x80155A10` | `iUpdateTitle` | 604 | C; pad 4 |
+| TITLE2 `0x80152DA8` | `iTitleStart` | 776 | C; pad 8 |
+| MENU `0x8014D3C0` | `iFlashMapMarkers` | 816 | C |
+| MENU `0x80149E0C` | `iRemoveMaps` | 444 | C; pad 4 |
+| MENU2 `0x8014CFB0` | `iFlashMapMarkers` | 816 | C |
+| MENU2 `0x80149D74` | `iRemoveMaps` | 444 | C; pad 4 |
+US totals after this round: 684,048 / 1,150,196 exact code bytes (59.47%), 2,745 placements; shared_functions 1,895 rows / 460,004 B.
+Regional MAIN: `SCES_036.97` 1,726 functions / 410,820 bytes, the other versions 1,682-1,684 (`iDrawTargetCursor` and
+`iDrawGrenadeCursor` differ in the PAL language builds); regional overlays `SCES_036.97` 453 / 99,544, others 449 / 97,552
+(`iLoadTitleSprites` recorded as `link_failed` regionally).
+
+## Copilot round 8
+
+5 new exact MAIN C placements, 3,656 bytes, fresh C from the SF3 disassembly (SF1 shapes used as guides where
+they exist). No hand-written asm, SDK or data. Screened for forcing: no `volatile`, no empty `__asm__` barriers, no
+invented flags. Existing authenticated settings only: `--expand-div` on `WeaponDetermineGrenadeInitialVelocity`
+(retail divide trap checks). Two documented local register hints in `iJoystickUpdateRetreatState` (`$6`, `$4`).
+`iMovementGobjUpdateCASBeforeDisplay` keeps a documented 72-byte local array that retail reserves in its frame but
+never reads.
+
+| SF3 site | Name | Bytes | Kind / pad |
+|---|---|---:|---|
+| MAIN `0x8006CC54` | `iMovementGobjUpdateCASBeforeDisplay` | 860 | C; pad 4 |
+| MAIN `0x80041688` | `WeaponDetermineGrenadeInitialVelocity` | 840 | C; pad 8 |
+| MAIN `0x800493B4` | `VIRTUALObjDispatch` | 792 | C; pad 8 |
+| MAIN `0x80074F1C` | `ParticleBuildGlass` | 716 | C; pad 4 |
+| MAIN `0x800559C4` | `iJoystickUpdateRetreatState` | 448 | C |
+US totals after this round: 687,704 / 1,150,196 exact code bytes (59.79%), 2,750 placements; shared_functions 1,900 rows / 463,660 B.
+Regional MAIN: `SCES_036.97` 1,731 functions / 414,476 bytes, the other versions 1,687-1,689; regional overlays unchanged.
+
+## Copilot round 9
+
+10 new exact MAIN C placements, 8,392 bytes, fresh C from the SF3 disassembly (SF2 prototype map names). No
+hand-written asm, SDK or data. Screened for forcing: no `volatile`, no empty `__asm__` barriers, no invented flags.
+Existing authenticated settings only: `--expand-div` on `iDrawCrossbowCursor` (retail divide trap checks) and
+`-G8 --dont-force-G0` with `_gp` `0x80121938` on the four routines that use gp-relative globals.
+`ParticleFireShow` also gained its missing `_gp` symbol. In the PAL builds `iDrawCrossbowCursor` and
+`iAnimateLetterbox` differ from US and are listed as `changed_in_region`.
+
+| SF3 site | Name | Bytes | Kind / pad |
+|---|---|---:|---|
+| MAIN `0x8005CA30` | `iDrawCrossbowCursor` | 880 | C |
+| MAIN `0x80034ABC` | `iGameCameraUpdateTargetBasePosition` | 916 | C; pad 12 |
+| MAIN `0x80062740` | `iAnimateLetterbox` | 960 | C |
+| MAIN `0x8006F2F4` | `ParticlePoolAllocate` | 968 | C; pad 8 |
+| MAIN `0x800AAC9C` | `TextReplaceString` | 988 | C; pad 4 |
+| MAIN `0x8009A904` | `iCobjForceExitFromHotboxesInActiveSectors` | 772 | C; pad 12 |
+| MAIN `0x800799A8` | `ParticleFloorObjDispatch` | 324 | C; pad 12 |
+| MAIN `0x800526F0` | `iJoystickModifyVirtualStickDestination` | 688 | C |
+| MAIN `0x80047A14` | `ObjectBeamLightConsider` | 972 | C; pad 4 |
+| MAIN `0x80072DF4` | `ParticleFireShow` | 924 | C; pad 4 |
+US totals after this round: 696,096 / 1,150,196 exact code bytes (60.52%), 2,760 placements; shared_functions 1,910 rows / 472,052 B.
+Regional MAIN: `SCES_036.97` 1,741 functions / 422,868 bytes, the other versions 1,695-1,697; regional overlays unchanged.
+
+## Copilot round 10
+
+4 new exact MAIN C placements, 4,140 bytes, fresh C from the SF3 disassembly. No hand-written asm, SDK or data.
+Screened for forcing: no `volatile`, no empty `__asm__` barriers, no invented flags. `sf3_player_target_los_update`
+and `SaveRestoreContinue` use the existing `-G8 --dont-force-G0` setting with `_gp` `0x80121938`.
+
+| SF3 site | Name | Bytes | Kind / pad |
+|---|---|---:|---|
+| MAIN `0x80037B98` | `sf3_rotation_ease_update` | 1020 | C; pad 4 |
+| MAIN `0x80055240` | `iJoystickAdjustCameraLag` | 1044 | C; pad 12 |
+| MAIN `0x8003F190` | `sf3_player_target_los_update` | 1068 | C; pad 4; -G8 --dont-force-G0 |
+| MAIN `0x800B0550` | `SaveRestoreContinue` | 1008 | C; -G8 --dont-force-G0 |
+US totals after this round: 700,236 / 1,150,196 exact code bytes (60.88%), 2,764 placements; shared_functions 1,914 rows / 476,192 B.
+Regional MAIN: `SCES_036.97` 1,745 functions / 427,008 bytes, the other versions 1,699-1,701; regional overlays unchanged.
+
+## Copilot round 11
+
+4 new exact MAIN C placements, 4,296 bytes. Two are fresh C from the SF3 disassembly; two are ports of SF2 round 27
+exact C (Syphon-Filter-2-Decomp-Project `6c20bdf8`), independently re-verified against the SF3 executable.
+Screened for forcing: no `volatile`, no empty `__asm__` barriers, no register-asm hints, no invented flags.
+
+| SF3 site | Name | Bytes | Kind / pad |
+|---|---|---:|---|
+| MAIN `0x80051C4C` | `JoystickGobjAlterHipMotion` | 772 | C; pad 12 |
+| MAIN `0x80040884` | `PlayerDetermineGrenadeInitialConditions` | 888 | C; pad 8 |
+| MAIN `0x80094988` | `iCollisionGobjBasicUpdate_PathPhysics` | 1484 | C; pad 4; SF2 port (SF2 `0x80092144`) |
+| MAIN `0x800A2684` | `sf_func_800A2684` | 1152 | C; SF2 port of `sf_func_8009FD28` with SF3 field/global relocations |
+
+US totals after this round: 704,532 / 1,150,196 exact code bytes (61.25%), 2,768 placements; shared_functions 1,918 rows / 480,488 B.
+Regional MAIN: `SCES_036.97` 1,749 functions / 431,304 bytes, the other versions 1,703-1,705; regional overlays unchanged.
+
+`iMovementGobjLean` (`0x8006D884`) was independently re-derived and stays held: it is exact only with a redundant
+else-arm store (`else r.lim = r.lim;` or an equivalent re-store of the same value), which the retail code does show.
+(Superseded in round 12: accepted by user decision; see the update in the held note above.)
+
+## Copilot round 12
+
+7 new exact MAIN C placements, 6,488 bytes. Screened for forcing: no `volatile`, no empty `__asm__` barriers, no
+register-asm hints, no invented flags; assembler options are limited to the authenticated `--dont-force-G0` /
+`--absolute-externs` alias settings already used elsewhere in MAIN.
+
+| SF3 site | Name | Bytes | Kind / pad |
+|---|---|---:|---|
+| MAIN `0x800AB3CC` | `sf_func_800AB3CC` | 312 | C; pad 8 |
+| MAIN `0x80014054` | `sf_func_80014054` | 516 | C; pad 12; `--dont-force-G0`, absolute `GsOUT_PACKET_P`/`D_80122374` |
+| MAIN `0x800AD484` | `iUseSetUseString` | 532 | C; pad 12 |
+| MAIN `0x8006D884` | `iMovementGobjLean` | 780 | C; pad 4; accepted by user decision (retail duplicate store) |
+| MAIN `0x800B9C64` | `sf_func_800B9C64` | 1200 | C; `--dont-force-G0` |
+| MAIN `0x8004D8A4` | `ValidateTarget` | 1232 | C; SF2 port (Syphon-Filter-2-Decomp-Project `0bc67b4f`) |
+| MAIN `0x8004ED90` | `TargetAcquire` | 1384 | C; pad 8; SF2 port (`0bc67b4f`) |
+
+US totals after this round: 710,488 / 1,150,196 code bytes (61.77%) across 2,775 exact placements.
+
+SF1/SF2 cross-check: SF2 has no commits after `0bc67b4f`; the 27 functions SF1 added since the previous snapshot
+have no SF3 twin within a 10% masked-instruction distance, so nothing further was ported.
+
+Near miss: MAIN `0x8004E78C` (1144 B) is the SF3 twin of SF2 `TargetAimCAS` (`0x8004D274`, 0 masked diffs, SF2
+MAP name). Fresh C reaches 2 diffs; the remaining difference is a `uint8_t` flag that retail keeps live in `$t0`
+(`addu t0,zero,zero` early, `andi v1,t0,0xFF` at the test) while gcc folds the single-set constant.
+
+## Copilot round 13
+
+4 new exact MAIN C placements, 5,468 bytes. Screened for forcing: no `volatile`, no empty `__asm__` barriers, no
+register-asm hints, no invented flags. `sf_func_8002B138` uses the established `sf3/scratchpad.h`
+`SF_SCRATCHPAD_*` macros (inline asm, allowed by user decision); it is not yet listed in the Claude-owned
+`_claims/INLINE-ASM-FUNCTIONS.txt`, which this session does not edit.
+
+| SF3 site | Name | Bytes | Kind / pad |
+|---|---|---:|---|
+| MAIN `0x8002B138` | `sf_func_8002B138` | 1232 | C; `--dont-force-G0`, absolute-extern aliases; scratchpad macros |
+| MAIN `0x80054BC4` | `iJoystickUpdateTargetAngle` | 1348 | C; pad 12; SYPHON.MAP name (SF2 twin `0x80053664`) |
+| MAIN `0x800AF538` | `PICKUPObjDispatch` | 1428 | C; pad 12; SYPHON.MAP name |
+| MAIN `0x8008022C` | `sf_func_8008022C` | 1460 | C; pad 12; `-G8 --dont-force-G0`, absolute-extern aliases; jump table `0x8010D580` |
+
+US totals after this round: 715,956 / 1,150,196 code bytes (62.25%) across 2,779 exact placements.
+
+## Copilot round 14
+
+4 new exact MAIN C placements, 4,664 bytes. Screened for forcing: no `volatile`, no empty `__asm__` barriers, no
+register-asm hints, no invented flags. `CobjLoop` uses a file-local scratchpad-call macro in the style of
+`sf3/scratchpad.h`, and `ParticleUpdate` uses the established `SF_SCRATCHPAD_CALL` macro (inline asm, allowed by
+user decision). `ParticleUpdate` writes two small helpers as GNU nested `auto inline` functions (SF1 technique) to
+reproduce retail inlining.
+
+| SF3 site | Name | Bytes | Kind / pad |
+|---|---|---:|---|
+| MAIN `0x8009A4AC` | `CobjLoop` | 1112 | C; pad 8; SYPHON.MAP name |
+| MAIN `0x80094670` | `sf_func_80094670` | 792 | C; pad 8; segment-plane update |
+| MAIN `0x80078564` | `ParticleDisplayPolyWorld` | 1112 | C; pad 8; `-G8 --dont-force-G0`, absolute-extern aliases; inventory start `0x80078554` was mis-bounded (16-byte epilogue tail of `ParticleTransformWorldToScreen`) |
+| MAIN `0x800791AC` | `ParticleUpdate` | 1648 | C; `-G8 --dont-force-G0`, absolute-extern aliases; nested inline helpers |
+
+US totals after this round: 720,620 / 1,150,196 code bytes (62.65%) across 2,783 exact placements.
+
+## Copilot round 15
+
+5 new exact MAIN C placements, 7,436 bytes. Screened for forcing: no `volatile`, no empty `__asm__` barriers, no
+invented flags. `ParticleGlassPaneWall` carries one documented SF1-style local register-variable hint (`g` in `$19`,
+emits no instructions); every other function is plain C. All names come from the SF2 prototype SYPHON.MAP by
+position/size; none has SF1/SF2 source, so all are fresh C from the SF3 disassembly.
+
+| SF3 site | Name | Bytes | Kind / flags |
+|---|---|---:|---|
+| MAIN `0x8007A4FC` | `NPCPickNPCTarget` | 1664 | C; `-G8 --dont-force-G0`, absolute-extern aliases |
+| MAIN `0x80082CF0` | `NPCGenerate` | 808 | C; `-G8 --dont-force-G0 --expand-div`, absolute-extern aliases; callee `NPCCreateGenerator` still unmatched |
+| MAIN `0x80042EB4` | `iCASAnimCallbackFcn` | 1128 | C; default profile |
+| MAIN `0x80076110` | `ParticleGlassPaneCeiling` | 1640 | C; `-G8 --dont-force-G0 --expand-div`, absolute-extern alias |
+| MAIN `0x8007587C` | `ParticleGlassPaneWall` | 2196 | C; `-G8 --dont-force-G0 --expand-div`, absolute-extern aliases; register hint (see above) |
+
+US totals after this round: 728,056 / 1,150,196 code bytes (63.30%) across 2,788 exact placements.
+## Copilot round 16
+
+9 new exact MAIN C placements, 12,196 bytes. All names come from the SF2 prototype SYPHON.MAP (same sizes); none has
+SF1/SF2 source, so all are fresh C from the SF3 disassembly. Forcing screen: no `volatile` and no empty `__asm__`
+barriers. Constructs to review:
+
+- `PhysicsCalculateInitialVelocityForTrajectory` carries one documented local register-variable hint (`t` in `$3`,
+  emits no instructions), the SF1 last-resort technique.
+- `iCollisionGobjUpdateRotation` routes two clamps through a nested `iPositive(v, isNine)` helper
+  (`v > lo ? v : 0`) whose second operand is the real flag, which reproduces the retail register choice. It is a
+  reconstruction choice, flagged here for review.
+- `JoystickGobjTurn` declares `int32_t unused[6]` for retail's empty sp+0x10..0x27 frame slots (established repo
+  idiom, as in `collision_gobj_update_in_air.c`), and reuses the angle-wrap nested `auto inline` helper from
+  `i_joystick_update_target_angle.c`.
+- `iFaceCollisionFirstPass_Camera` / `_Human` write the tri/quad bounds tests as GNU nested `auto inline` helpers
+  (SF1 technique). `_Human` keeps the shift vector and vertex array as sibling-block locals so they share retail's
+  sp+0x50 slot. Its face index uses the repo's `(uint32_t)(x << 18) >> 22` idiom.
+
+| SF3 site | Name | Bytes | Flags |
+|---|---|---:|---|
+| MAIN `0x800C5CD4` | `UpdateScenery` | 1172 | `-G8 --dont-force-G0 --expand-div`, absolute-extern aliases |
+| MAIN `0x80041190` | `PhysicsCalculateInitialVelocityForTrajectory` | 1152 | `-G8 --expand-div`; register hint |
+| MAIN `0x800B8958` | `iCollisionGetIntersectSphere2FacePlane` | 1164 | `-G8 --expand-div` |
+| MAIN `0x80034FCC` | `iGameCameraCut` | 1324 | `-G8` |
+| MAIN `0x80093E54` | `iCollisionGobjUpdateRotation` | 1308 | `-G8` |
+| MAIN `0x800B78EC` | `iFaceCollisionFirstPass_Camera` | 1320 | `-G8` |
+| MAIN `0x80056C88` | `JoystickGobjTurn` | 1316 | `-G8` |
+| MAIN `0x80095D74` | `iCollisionGobjBasicUpdate_Floor` | 1456 | `-G8` |
+| MAIN `0x800BA114` | `iFaceCollisionFirstPass_Human` | 1984 | `-G8` |
+
+US totals after this round: 740,252 / 1,150,196 code bytes (64.36%), 2,797 placements. Regional verified MAIN totals: 036.97 1,778 / 467,024 B; 036.98 1,733 / 446,748; 036.99 1,732 / 446,152; 037.00 1,733 / 446,748; 037.01 1,734 / 446,952.
+
+### Unpublished near misses at the stop (2026-12-07)
+
+These are private, gitignored drafts in the Copilot worktree's `local/work`, not committed. Resume from the noted
+blocker. None of them is published or credited.
+
+| SF3 site | Name (SF2 MAP) | Bytes | Best diff | Blocker |
+|---|---|---:|---:|---|
+| MAIN `0x80023DA8` | `EGSMathINT_Solve3LinearEquationsIn3Unknowns` | 1772 | 796 (first draft) | Logic fully decoded (pivot search, three scaled elimination stages via `EGSMathINT_ValueGetScaleForMultiplication`, back-substitution); only one compile tried, `-G8 --expand-div` |
+| MAIN `0x8007BD0C` | `NPCPutFireOnNPCMove` | 1020 | 9 | anim/bone-index register order in the NULL-npc loop |
+| MAIN `0x8008DC04` | `DamageGOBJ` (SF2 port) | 1432 | 21 | global-alloc swap weapon/amount; one register hint reaches 2 diffs |
+| MAIN `0x80048684` | ObjectSetLightState-like | 852 | 23 | player-list loop scheduling/regalloc |
+| MAIN `0x80064858` | grid-lines helper | 276 | 24 | x0/top register swap |
+| MAIN `0x80016F80` | EGSDisplayStopLevel-like | 156 | 18 | two masked stores scheduling |
+| MAIN `0x80063358` | `iInterfaceDoScope` | 1156 | 28 blocks | sched1/regalloc around rsin/rcos |
+| MAIN `0x8005C508` | `iDrawSniperCursor` | 1320 | 132 | w/h register allocation |
+| MAIN `0x80066208` | `WeaponDrop` | 1328 | 217 | loop store order, drop-flag join copy, tail scheduling |
+| MAIN `0x80075228` | `ParticleGlassPaneWallShatter` | 1620 | 156 | s5 constant held across compares; dx/dy priority |
+| MAIN `0x80013154` | `iEGSDisplaySort` | 1652 | 334 | global-alloc of `&gOtbl` vs `saved` |
+
+Untried named candidates (SF2 MAP name, same size): `0x80037F94` iGameCameraScrimUpdate (1912),
+`0x80043E98` iCASProcessAnim (1912), `0x800C356C` iBonesModRotateLeg (1760). (`0x800C14BC` was matched in
+round 17; `0x8006FB44` ParticleStart and `0x80030B64` iCameraSeekToTarget were ported in round 21.)
+
+## Copilot round 17
+
+7 new exact C placements, 5,808 bytes. Five are SF2 twins found by normalized-shape search and re-confirmed against
+the SF3 retail bytes; two are fresh C. Forcing screen: no `volatile`, no empty `__asm__` barriers, no register hints.
+
+- SF2 ports and field shifts: `ParticleDisplayPolyFlat4` uses the SF3 particle list link at +0x1C (SF2 +0xC, as in
+  SF3 `ParticleUpdateShell`). `sf_func_80039534` (SF2 `sf_func_800386EC`) moves the scripted-camera keyframe block
+  to object +0x1580 (SF2 +0x1534). `ModelStreamInit`, `SpriteRecenterMulti` and
+  `iMovementGobjGetIntendedXZMoveDir` port unchanged apart from SF3 addresses.
+- LensFlare pair (fresh C): the candidate scan builds the 2-D light index as `i << 2` and uses a nested `auto inline`
+  12-bit dot-product helper (SF1 technique). It needs `--expand-div` for retail's div-trap checks. Both carry a 4-byte
+  unowned alignment pad.
+
+| SF3 site | Name | Bytes | Flags |
+|---|---|---:|---|
+| MAIN `0x80077ED0` | `ParticleDisplayPolyFlat4` | 1492 | SF2 port |
+| MAIN `0x80039534` | `sf_func_80039534` | 1032 | SF2 port |
+| INIT `+0xE858` (`0x8016D1D0`) | `ModelStreamInit` | 404 | SF2 port |
+| MAIN `0x80057F84` | `SpriteRecenterMulti` | 212 | SF2 port |
+| MAIN `0x8006821C` | `iMovementGobjGetIntendedXZMoveDir` | 212 | SF2 port |
+| MAIN `0x800C14BC` | `iEGSLensFlareGetCandidateLightSourcesAndCalculateBrightnesses` | 1436 | `--expand-div`, pad 4 |
+| MAIN `0x800C1A58` | `iEGSLensFlareCalculatePositionsAndRegisterInDisplay` | 1020 | pad 4 |
+
+US totals after this round: 746,060 / 1,150,196 code bytes (64.86%), 2,804 placements.
+
+## Copilot round 18
+
+10 new exact overlay C placements, 5,288 bytes, all fresh C checked against the retail overlay bytes. Forcing screen:
+no `volatile`, no empty `__asm__` barriers, no register hints. `movieGetFrameFromStream` needs `--expand-div` for
+retail's div-trap checks. Rows with a compiled alignment pad past the retail lease record it as
+`unowned_alignment_pad`.
+
+| SF3 site | Name | Bytes | Flags |
+|---|---|---:|---|
+| MOVIE `+0x066C` (`0x80146FBC`) | `movieGetFrameFromStream` | 528 | `--expand-div` |
+| MOVIE `+0x0D10` (`0x80147660`) | `MovieOpen` | 584 | pad 8 |
+| MOVIE `+0x0994` (`0x801472E4`) | `movieDrawDecodedStripOfMovieFrame` | 284 | pad 4 |
+| INIT `+0x8534` (`0x80166EAC`) | `InitFunction_08534` | 272 | |
+| INIT `+0x5CAC` (`0x80164624`) | `InitFunction_05CAC` | 512 | |
+| TITLE2 `+0x7BFC` (`0x8015854C`) | `Title2Function_07BFC` | 344 | pad 8 |
+| TITLE2 `+0x7E3C` (`0x8015878C`) | `Title2Function_07E3C` | 228 | pad 12 |
+| INIT `+0xF108` (`0x8016DA80`) | `InitFunction_0F108` | 808 | pad 8 |
+| INIT `+0xB35C` (`0x80169CD4`) | `InitFunction_0B35C` | 816 | |
+| INIT `+0xCBEC` (`0x8016B564`) | `InitFunction_0CBEC` | 912 | |
+
+Parked this round (private drafts in `local/work`, not committed):
+- INIT `+0x96BC`, `+0xDB5C` and `+0x54AC`: register allocation and scheduling.
+- TITLE2 `+0x2D7C`: scheduling.
+- `snd_MakeVolumes`: matches only with `-fno-thread-jumps`, which is not an authenticated setting for this build.
+- INIT `+0xEA60` (`EGSLensFlareCreate`, 1088 B): the size matches but 143 instructions differ. gcc's loop pass
+  eliminates the inner counter `k` into pointer compares; retail keeps `k` in `s1`.
+
+MOVIE `+0x13EC` was skipped as probable libpress SDK code.
+
+US totals after this round: 751,348 / 1,150,196 code bytes (65.32%), 2,814 placements.
+
+## Copilot round 19
+
+2 new exact INIT C placements, 2,340 bytes, both fresh C checked against the retail overlay bytes. Forcing screen:
+no `volatile`, no empty `__asm__` barriers, no register hints.
+
+| SF3 site | Name | Bytes | Flags |
+|---|---|---:|---|
+| INIT `+0x4198` (`0x80162B10`) | `InitFunction_04198` | 1212 | `--expand-div` |
+| INIT `+0xC4B8` (`0x8016AE30`) | `InitFunction_0C4B8` | 1128 | |
+
+- `InitFunction_04198` is the mission-briefing screen setup. Its opening follows SF1's authored `LevelShowBriefing`;
+  the plasma, border and line setup is SF3-only. Retail register allocation needs one `int` counter shared by every
+  count loop. The 21- and 42-entry poly loops bound it with `sizeof` (which gives `sltiu`), and the 44-entry loop uses
+  a literal bound (`slti`). The constant blue term (`100 << 16`) is assigned after the line pointer, before the loop.
+- `InitFunction_0C4B8` builds the thirteen scrim `DR_MOVE` primitives. Retail's separate pointer induction comes from
+  taking `m = &mPMI[i]` after the `SetDrawMove` call. The `x = tex.vx - 7` local keeps retail's `(tex.vx - 7) + i`
+  association.
+
+US totals after this round: 753,688 / 1,150,196 code bytes (65.53%), 2,816 placements.
+
+## Copilot round 20
+
+3 new exact INIT C placements, 2,848 bytes, all fresh C checked against the retail overlay bytes. Forcing screen:
+no `volatile`, no empty `__asm__` barriers, no register hints.
+
+| SF3 site | Name | Bytes | Flags |
+|---|---|---:|---|
+| INIT `+0xF468` (`0x8016DDE0`) | `InitFunction_0F468` | 1272 | `--expand-div` |
+| INIT `+0x9924` (`0x8016829C`) | `iFinishGobjInit` | 924 | |
+| INIT `+0x54AC` (`0x80163E24`) | `InitFunction_054AC` | 652 | |
+
+- `InitFunction_0F468` is the game camera setup (camera block clear, full setup through `InitFunction_0F108`,
+  default mode/target/channel tables, then move channel 0 seeding).
+- `iFinishGobjInit` is the per-type second-stage gobj init dispatcher (SF2 name). SF3 adds kind `0x84` and `0x60`
+  cases.
+- `InitFunction_054AC` counts already-completed interact objective targets. Retail's branch layout needs the
+  combined kill test `(!destroyed && (flags & 0x20)) || (destroyed && health <= 0)`, the count check written as
+  an early `<= 0` return before `n` is loaded, and the second loop reusing the same `obj` local.
+
+US totals after this round: 756,536 / 1,150,196 code bytes (65.77%), 2,819 placements.
+
+### Parked INIT near misses (not published)
+
+| Site | Bytes | Best | Blocker |
+|---|---:|---|---|
+| INIT `+0xA0D0` (terrain-sector init) | 1668 | 136 diffs, size exact | `i` vs end/offsets register swap (s1/s2); retail's cache-init loop copies the entry pointer (`s1 = a1`) that no pointer form reproduces without growing 4–8 bytes. Needs `--expand-div`. |
+| INIT `+0x96BC` | — | 26 diffs | Register allocation and scheduling not resolved. |
+| INIT `+0xF9B4` | — | 10 diffs | abs/max register allocation. |
+| INIT `+0x31F8`, `+0x9CC0` | — | near | Parked during rounds 19–20, no exact form found. |
+
+Unclaimed single-function INIT gaps still open: `+0x26B0` (1932 B), `+0x479C` (2980 B), `+0xB6E4` (2004 B, player
+init: InterfaceCreate, controller, camera, collision and movement setup; no SF1/SF2 twin) and `+0x100EC` (7364 B).
+
+## Copilot round 21
+
+2 new exact MAIN C placements, 3,636 bytes, both ports from the post-round-20 SF1/SF2 check (SF1 main `e499bac`,
+SF2 main `0044031`), each re-confirmed against the SF3 retail bytes. Forcing screen: no `volatile`, no empty
+`__asm__` barriers, no register hints.
+
+| SF3 site | Name | Bytes | Source | Flags |
+|---|---|---:|---|---|
+| `0x8006FB44` | `ParticleStart` | 1836 | SF2 round 37 (`sf2_sweep_round37.c`) | `--dont-force-G0 -G8 --expand-div --absolute-externs=gMultiPlayerFlag,gHwayTexture_8011468C` |
+| `0x80030B64` | `iCameraSeekToTarget` | 1800 | SF1 `sub_8001A0A4` (`demo_map_matches.c`) | `-G8 --dont-force-G0` |
+
+- `ParticleStart`: the SF2 body is unchanged except for the SF3 particle layout, where the list link sits at `+0x1C`
+  (SF2 `+0xC`). The unshifted SF2 struct compiles to 1 diff.
+- `iCameraSeekToTarget`: the SF1 body only needed SF3 names for its callees (`seekToTarget`, `seekToXYZTarget`,
+  `seekToXZTarget`) and the two spring scratch records (`0x8012B4F0`, `0x8012B520`).
+
+US totals after this round: 760,172 / 1,150,196 code bytes (66.09%), 2,821 placements.
+
+Parked after round 21 (private drafts in the Copilot worktree's `local/work`, not committed or credited):
+
+| SF3 site | Name (SF2 MAP) | Bytes | Best diff | Blocker |
+|---|---|---:|---:|---|
+| MAIN `0x80037F94` | `iGameCameraScrimUpdate` | 1912 | 15 (`gcs/v36`, exact size) | (1) retail computes the `slt/negu/and` positive-part clamp of `0x1000 - fade` separately before each of the two `EGSMathFIXMul` calls, while every C spelling either folds to a `bgez` branch or is merged once by CSE; (2) retail keeps the scrim index `i` alive and tests it with `beqz`, while `i != 0` lets loop.c eliminate `i`. `i == 1` keeps `i` but tests with `bne` against 1 |
+| MAIN `0x800C356C` | `iBonesModRotateLeg` | 1760 | 220 (`bml/v14`) | retail holds `&aa` in `s0` and `&quat` in `s3` before the division `bgez`, while combine folds them; one `mult` sits in a delay slot |
+| MAIN `0x80043E98` | `iCASProcessAnim` | 1912 | 31 lines (`cas/t3`, 2 instructions short) | at both `st->req[slot]` sites retail reloads the spilled `slot` as `lhu t0,0x30(sp)` and then copies it (`addu v0,t0,zero`) before the `*20` multiply; every C form (casts, `int`/`uint16_t` temps, an inlined `SfCasReq` helper, other slot types) loads straight into the multiply register |
+| INIT `+0xB6E4` (`0x8016A05C`) | `InitFunction_0B6E4` (player init, no SF1/SF2 ancestor) | 2004 | 6 lines (`ib6e4/e3`, exact size) | (1) retail recomputes `sll a1,s3,2` for the `EGSDeviceControllerVibrate` port while the later `gPlayers[second]` stride reuses `s1 = second*4`; the ternary form reuses `s1` at both sites, an if/else crossjump form reverses which site recomputes, and the `(info != &gPlayers[0]) * 4` idiom rebuilds the compare; (2) the tail order `sw f18; li 1; sb b26; sb D_8012241C` comes out with `b26` after the first clear, or with `b26` and the `gameObjectsInfo` load hoisted above the `*0x4C` chain. A sweep of all 24 clear orders × struct/raw `b26` stayed at 13 or more lines |
+
+Keys for `InitFunction_0B6E4`:
+- The locals are `mat`, `void *hmd[2]`, then `pos` (a 16-byte `SfPiVec`, copied field by field), which places hmd at `0x40/0x44`. Each arm of the multiplayer test makes its own `func_8001B94C` call.
+- `f564` is set with one store of a nested ternary over `&gMpInfo[1/2/0]`. The camera global is `0x801173F0` and `b16` is signed.
+- The tail `gobj->f18` store must be the raw-offset form `*(uint8_t **)((uint8_t *)gobj + 0x18)`, the repo's `obj[0x26]` convention, so that the scalar global clears stay after it. Placing `b26 = 1` after `D_8012241C = 0` keeps the `gameObjectsInfo` load late.
+
+Keys for `iCASProcessAnim`:
+- Declaring the locals `slot, alt8000, data, keep, started` in that order gives retail's spill slots `0x30, 0x38, 0x40, 0x48, 0x50`.
+- The queue path uses a count temp, `n = st->count; st->queue[n].gobj = ...`, stored in the order gobj, b8, b9, c, seq.
+- The req path stores in the order anim, gobj, b8, b9, c, seq.
+- `started = 1;` comes after `EGSDisplayHAStart3(...)`, and the callback bits are `flags |= 0x04000000 | *gCASAnimCallbackList[data->seq];`.
+- Bit 31 only matches as a block-local temp: `uint32_t b = 0; if (data->flags) b = ((data->flags & 4) != 0) << 31; flags |= b;`. Ternaries and `&&` forms branch differently.
+
+Keys for `iGameCameraScrimUpdate`:
+- The wave terms only match as a `static inline` helper `SfGsWave(period, amp, phase)` that returns
+  `rsin((D_80122354[0] % period) * 4096 / period + phase) * amp / 4096`. Because the parameters were expanded before
+  constant propagation, retail keeps real `div` and `mult` against register constants (`0xA14` and `0x140` held in
+  `s0` and `s1`).
+- The scrim slots use the sibling's `((uint8_t **)(camera + 4896))[i]` index form.
+- `disp = *camera` is read inside the `x1328 != 0` test.
+- The poly loops use their own counter.
+
+## Copilot round 22
+
+2 new exact INIT C placements, 4,912 bytes, checked against the retail overlay bytes. Forcing screen: no
+`volatile`, no empty `__asm__` barriers, no register hints.
+
+| SF3 site | Name | Bytes | Source | Flags |
+|---|---|---:|---|---|
+| INIT `+0x26B0` (`0x80161028`) | `iCmnFileWeaponTable` | 1932 | fresh C | `--expand-div` |
+| INIT `+0x479C` (`0x80163114`) | `InitFunction_0479C` | 2980 | SF2 `InitFunction_04854` (`overlay_claude_co4.c`) | `--expand-div` |
+
+- `iCmnFileWeaponTable` takes its name from the SF1 SYPHON.MAP `init.text` order (`iCmnFileStringTable`,
+  `iCmnFileItemStringTable`, `iCmnFileWeaponTable`). SF3 places it directly after `iCmnFileItemStringTable`.
+- `InitFunction_0479C` is the master level init. SF3 adds three things to the SF2 body:
+  - the VRAM page-mask flag, read before `data` is set;
+  - the single-player `\MINIGAME` hog path;
+  - loading both `AMODEL.TIM` and `MODEL.HMD`.
+- In `InitFunction_0479C`, retail reloads the `info->flags` low byte in each arm of the multiplayer test, before
+  each `||` chain of type checks. A `switch` frees `$fp` and does not match.
+
+US totals after this round: 765,084 / 1,150,196 code bytes (66.52%), 2,823 placements.
+
+
+CI fix-forward: the 3706ee2 CI run (48536975856) failed ByteMatch readiness because
+`config/overlay_code_scope.json` was edited after that round's report provenance was
+generated. This round regenerates the report and provenance from the final config (gate OK,
+`tools/bytematch.py --ci` passes locally). Always run the gate after the last config edit.
+
+## Copilot round 23
+
+4 new exact MENU/MENU2 C placements, 4,312 bytes, checked against the retail overlay bytes. Forcing screen: no
+`volatile`, no empty `__asm__` barriers, no register hints, no flags.
+
+| SF3 site | Name | Bytes | Source |
+|---|---|---:|---|
+| MENU `+0x19EC` (`0x8014833C`) | `MenuFunction_019EC` | 416 | fresh C, SF1 counterpart `MenuBuildSliderBox` |
+| MENU2 `+0x198C` (nominal `0x801482DC`) | `MenuFunction_0198C` | 416 | same C as MENU `+0x19EC` |
+| MENU `+0x2BD0` (`0x80149520`) | `iChangeMap` | 1740 | SF2 `iChangeMap` (`overlay_claude_co1.c`) |
+| MENU2 `+0x2B38` (nominal `0x80149488`) | `iChangeMap` | 1740 | same C as MENU, MENU2 addresses |
+
+- The slider-box builder keeps a placeholder name. SF1's `MenuBuildSliderBox` is the counterpart, but SF3 changes
+  the bar y (`y`, SF1 `y-5`) and the z values (lines 2, quads `i`; SF1 5 and `i+3`).
+- gcc 2.7.2 `loop.c` only hoists an invariant when its lifetime is long enough. A short-lived invariant (an `sll`
+  feeding an `or` straight away) stays in the loop. Assigning invariants to locals at the start of the loop body
+  hoists them, and the assignment order sets the hoist and register order.
+- `iChangeMap` in SF3 widens the packed marker word (x at bits 8-17, y at 18-25, flags at 26-27; mask `0x3FFFF00`).
+  It adds:
+  - a marker availability check through the level map-list callback (`unk8`/`unkC`);
+  - two caption prefixes;
+  - a centred caption for the special marker;
+  - clamping of the caption to +/-158.
+- Keys to the exact `iChangeMap` build:
+  - The map list must be `const`, as in SF2. CSE then reuses `count` and the loop bound becomes retail's `a3` copy.
+  - Retail spills `y` and keeps `x` in `$s4`. Writing the clamped x positions back through `x` gives that priority.
+  - Use a separate rect local for the centred-caption path, and a fresh temp for the `*entry` reload before the
+    `+0x2C` store.
+- The 8-byte `jr ra; nop` stubs after `iChangeMap` (MENU `+0x329C`, MENU2 `+0x3204`) are SF2's empty
+  `iChangeVertCentering`. They compile exactly but are not credited: the empty body recurs at other offsets, as
+  with `Title2Function_0B6DC`.
+
+US totals after this round: 769,396 / 1,150,196 code bytes (66.89%), 2,827 placements.
+
+## Copilot round 24
+
+4 new exact MENU/TITLE2 C placements, 4,680 bytes, checked against the retail overlay bytes. Forcing screen: no
+`volatile`, no empty `__asm__` barriers, no register hints, no flags.
+
+| SF3 site | Name | Bytes | Source |
+|---|---|---:|---|
+| MENU `+0x4E18` (`0x8014B768`) | `MenuFunction_04E18` | 916 | fresh C (cheat/extras list builder) |
+| TITLE2 `+0x9818` (`0x8015A168`) | `iMpSpriteLoader` | 1448 | fresh C, SF2 MAP name |
+| TITLE2 `+0x9DC0` (`0x8015A710`) | `iTallySpriteLoader` | 1376 | fresh C, SF2 MAP name |
+| TITLE2 `+0x1064` (`0x801519B4`) | `Title2Function_01064` | 940 | fresh C (title mode 13 window animator) |
+
+- `Title2Function_09818` is renamed to its SF2 MAP name `iMpSpriteLoader`, including the call in
+  `Title2Function_056D0`.
+- The two sprite loaders inline SF2's bit-array test/set helpers. Writing them as GNU nested `auto inline` functions
+  inside the body reproduces the retail inlining (the SF1 technique).
+- `Title2Function_01064` starts at `+0x1064`, not at the stack adjust at `+0x106C`: the `gInterface` load is
+  scheduled ahead of the prologue. SF2 TITLE has the same routine at `+0xE64`, with no MAP name.
+- Keys to the exact `Title2Function_01064` build:
+  - Advance the frame and line pointers by `0x210` between the two style calls. A pointer that is set only once is
+    folded into a constant and loaded late; a reassigned one is set first, as in retail.
+  - Use an `int16_t` x. That blocks strength reduction of `y << 16` in the line loops.
+  - Reuse `line` for the style, grid and highlight pointers. Use a separate iterator for the highlight loops.
+  - Compute `step*10/12` first in the tail. That gives retail's `sll`/`sra` order.
+- Parked: `iPreinitializeMap` (MENU `+0x587C`) at 235 differing instructions. Blocker: the counterless poly loop
+  and the register allocation of the angle maths.
+
+US totals after this round: 774,076 / 1,150,196 code bytes (67.30%), 2,831 placements.
+
 ## Edge-caller pointer width
 
 The [existing caller](../src/recovered/i_friendly_gobj_handle_edges.c) now strips
@@ -706,12 +3246,10 @@ worker verification or ready markers do not establish integration acceptance.
 | `claude/sf3-main-b` | [61ac9b3](https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project/commit/61ac9b36ea0a7dbebea496ff2077e2ab51d1a52f) | Deferred `ssVarSetInfo`, `0x800B26D4`: 268-byte symbol, but retained 272-byte `.text` overlaps accepted `ssLevelDisableNPCs` by 4 bytes. |
 | `claude/sf3-main-b` | [fd601fe](https://github.com/zm2283145/Syphon-Filter-3-Decomp-Project/commit/fd601fe8dc14051e4c24cabb88bfca147d8db7b3) | Four 989snd global names integrated in this revision. Naming only, zero new bytes; affected regional provenance is regenerated. |
 
-The two deferred symbols total **356 bytes**, not accepted matching credit.
-Their independent loader-window reservation, historical allocations and missing
-source/header/artifact and host/guest evidence remain unresolved. Do not merge
-their bodies, shrink their complete allocations or infer acceptance from the
-sound naming integration. New admissions require actual source, whole-allocation
-and retail validation, followed by regenerated reports and the required gates.
+Those **356 bytes** were not credited at the original handoff. Rounds 41
+and 42 subsequently verified and admitted the two bodies under the unowned
+alignment rule. Their trailing compiler fill is still not credited, and the
+sound naming integration was not an admission of either function.
 ByteMatch runs on main pushes, pull requests and manual dispatch; inspect the
 actual original push run rather than assuming a push implies successful CI.
 

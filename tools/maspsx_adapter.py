@@ -1,7 +1,17 @@
 """Generic maspsx adapter: declared extern sizes inform GP decisions.
 
-The pinned checkout is imported unchanged. This adds symbol metadata before
-its normal processing; no instruction text or target addresses are rewritten.
+The pinned checkout is imported unchanged. The opt-in --pic-local-jumps flag
+assembles compiler-generated jumps to local labels as PC-relative branches
+for position-independent BNR code.
+The opt-in --pic-local-calls=NAME[,NAME...] flag assembles named local calls
+as PC-relative branches with link. The BNR matcher supplies their bindings.
+The opt-in --module-byte-loads=NAME[,NAME...] flag relocates direct unsigned
+byte loads into the BNR module. The native loader uses S7 for the base and
+leaves the original HI16 slot empty (also used by SF2's module-base mode).
+The opt-in --module-byte-stores=NAME[,NAME...] flag applies the matching
+store relocation to a declared byte within the same BNR data interval.
+The opt-in --module-word-references=NAME[,NAME...] flag relocates direct
+word loads and stores, or addresses formed with la, to the same module base.
 The opt-in --absolute-externs=NAME[,NAME...] flag drops the .extern size of
 those symbols (989snd reaches other modules' small globals with lui).
 The opt-in --mfhi-load-hazard flag keeps ASPSX's nop between mflo/mfhi, a
@@ -16,10 +26,39 @@ import maspsx
 
 ABSOLUTE_EXTERNS=()
 MFHI_LOAD_HAZARD=False
+PIC_LOCAL_JUMPS=False
+PIC_LOCAL_CALLS=()
+MODULE_BYTE_LOADS=()
+MODULE_BYTE_STORES=()
+MODULE_WORD_REFERENCES=()
+
+
+def relocate_module_reference(line, result):
+    """Keep the two instruction slots and any scheduled load delays."""
+    text = maspsx.strip_comments(line).strip()
+    match = re.fullmatch(r'(lbu|sb|lw|sw|la)\s+(\$[0-9]+),([A-Za-z_]\w*)', text)
+    if not match:
+        return result
+    op, register, symbol = match.groups()
+    allowed = {'lbu': MODULE_BYTE_LOADS, 'sb': MODULE_BYTE_STORES}.get(op, MODULE_WORD_REFERENCES)
+    if symbol not in allowed:
+        return result
+    instructions = [maspsx.strip_comments(item).strip() for item in result]
+    if instructions.count(text) != 1 or register == '$23':
+        raise ValueError('Unsupported BNR module reference: ' + text)
+    index = instructions.index(text)
+    if op == 'la':
+        replacement = [f'addu\t{register},$23,$0', f'addiu\t{register},{register},%gp_rel({symbol})']
+    else:
+        replacement = ['nop', f'{op}\t{register},%gp_rel({symbol})($23)']
+    return [*result[:index], *replacement, *result[index+1:]]
+
 
 class ExternAwareProcessor(maspsx.MaspsxProcessor):
     def process_line(self, line):
         res=super().process_line(line)
+        if MODULE_BYTE_LOADS or MODULE_BYTE_STORES or MODULE_WORD_REFERENCES:
+            res=relocate_module_reference(line,res)
         if not MFHI_LOAD_HAZARD:
             return res
         text=maspsx.strip_comments(line).strip()
@@ -41,6 +80,22 @@ class ExternAwareProcessor(maspsx.MaspsxProcessor):
         return res
 
     def preprocess_lines(self):
+        if PIC_LOCAL_JUMPS:
+            labels = {match[1] for line in self.lines
+                      if (match := re.fullmatch(r"\s*(\$L[0-9]+):\s*", line))}
+            for i, line in enumerate(self.lines):
+                match = re.fullmatch(r"(\s*)j\s+(\$L[0-9]+)\s*", line)
+                if match and match[2] in labels:
+                    self.lines[i] = f"{match[1]}bgez\t$0,{match[2]}"
+        if PIC_LOCAL_CALLS:
+            seen = set()
+            for i, line in enumerate(self.lines):
+                match = re.fullmatch(r"(\s*)jal\s+(\w+)\s*", line)
+                if match and match[2] in PIC_LOCAL_CALLS:
+                    self.lines[i] = f"{match[1]}bal\t{match[2]}"
+                    seen.add(match[2])
+            if seen != set(PIC_LOCAL_CALLS):
+                raise ValueError("Missing BNR local calls: " + ", ".join(sorted(set(PIC_LOCAL_CALLS) - seen)))
         if ABSOLUTE_EXTERNS:
             # Symbols that the original module reached with absolute (lui)
             # addressing although the compiler saw a small extern: drop their
@@ -95,11 +150,38 @@ class ExternAwareProcessor(maspsx.MaspsxProcessor):
                     raise ValueError('Unsupported small-extern operand form: '+operand)
 
 def main():
-    global ABSOLUTE_EXTERNS,MFHI_LOAD_HAZARD
+    global ABSOLUTE_EXTERNS,MFHI_LOAD_HAZARD,PIC_LOCAL_JUMPS,PIC_LOCAL_CALLS,MODULE_BYTE_LOADS,MODULE_BYTE_STORES,MODULE_WORD_REFERENCES
+    if '--pic-local-jumps' in sys.argv:
+        sys.argv.remove('--pic-local-jumps')
+        PIC_LOCAL_JUMPS=True
     if '--mfhi-load-hazard' in sys.argv:
         sys.argv.remove('--mfhi-load-hazard')
         MFHI_LOAD_HAZARD=True
     for arg in list(sys.argv):
+        if arg.startswith(('--module-byte-loads=', '--module-byte-stores=', '--module-word-references=')):
+            sys.argv.remove(arg)
+            names=tuple(arg.split('=',1)[1].split(','))
+            byte_loads = arg.startswith('--module-byte-loads=')
+            byte_stores = arg.startswith('--module-byte-stores=')
+            existing = (MODULE_BYTE_LOADS if byte_loads else
+                        MODULE_BYTE_STORES if byte_stores else MODULE_WORD_REFERENCES)
+            if existing or len(set(names)) != len(names) or not all(
+                    re.fullmatch(r'[A-Za-z_][A-Za-z_0-9]*',name) for name in names):
+                raise ValueError('Invalid BNR module symbol list: '+arg)
+            if byte_loads:
+                MODULE_BYTE_LOADS=names
+            elif byte_stores:
+                MODULE_BYTE_STORES=names
+            else:
+                MODULE_WORD_REFERENCES=names
+        if arg.startswith('--pic-local-calls='):
+            sys.argv.remove(arg)
+            names=tuple(arg.split('=',1)[1].split(','))
+            if PIC_LOCAL_CALLS or len(set(names)) != len(names) or not all(
+                    re.fullmatch(r'[A-Za-z_][A-Za-z_0-9]*',name) for name in names):
+                raise ValueError('Invalid --pic-local-calls name list: '+arg)
+            PIC_LOCAL_CALLS=names
+            maspsx.jump_mnemonics.add("bal")
         if arg.startswith('--absolute-externs='):
             sys.argv.remove(arg)
             names=tuple(arg.split('=',1)[1].split(','))
