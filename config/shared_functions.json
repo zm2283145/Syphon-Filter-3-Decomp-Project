@@ -57084,6 +57084,32 @@
         "empty asm statement with memory clobber (alignment tag computed before the mode load)",
         "hand-computed byte-offset accessor macros (PTR/W/H)"
       ]
+    },
+    {
+      "name": "iCollisionGetNormalAndTangentForces",
+      "address": "0x800975C4",
+      "size": 3288,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/i_collision_get_normal_and_tangent_forces.c",
+      "linker_symbols": {
+        "EGSMathFIXDiv": "0x80010698",
+        "EGSMathFIXMul": "0x80010654",
+        "EGSMathINT_SolveLinear2VectorEquationForParameters": "0x80024494",
+        "EGSMathINT_SolveLinear3VectorEquationForParameters": "0x800245D8",
+        "EGSMath_VectorModulus": "0x800231BC",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "OuterProduct12": "0x800F3DC0",
+        "forceBasis": "0x80138A2C",
+        "forceWeights": "0x80138A6C"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "96605b10c24623dce144022f05ae9a3c68b6d3c946fa585a382017d760b4277c",
+      "source_project": "sf2",
+      "source_commit": "c7c3889",
+      "name_source": "SF2 SYPHON.MAP name; SF2 retail disc1 0x80094E7C has the same 3,288-byte normalized shape (1.0).",
+      "source_provenance": "Ported from MIT SF2 main c7c3889 iCollisionGetNormalAndTangentForces. SF2 keeps two register bindings and an empty asm keep-live; in SF3 the plain C form (all three removed) and the typed Contact normal rebuild exactly, so the routine is clean C: no register variables, asm, volatile, dummy locals or byte-offset arithmetic. Restricted match_shared build EXACT; 8 trailing zero bytes of the linked .text are unowned alignment."
     }
   ]
 }
