@@ -57947,6 +57947,29 @@
       "source_commit": "5fb4a4e8c59163f0a06d3a76aae39993e46b4a8c",
       "name_source": "SF2 counterpart SniperCheckLOS (SF2 0x80049940, SYPHON.MAP/SF1 name, credited in SF2 claude round 29) with the same call sequence; SF3 adds LOSCopySortedHits and the losTestHit point.",
       "source_provenance": "Adapted from SF2 sf2_claude_main_r29.c SniperCheckLOS (SF2 claude-main claude/sf2-publish-r3 5fb4a4e8): SF3 player offsets +24, aim direction kept at aim +252, LOSCopySortedHits + losTestHit test point after SniperCheckHits. claude match-main round 16. No register hints, asm statements, volatile or extra flags."
+    },
+    {
+      "name": "sf_func_80060000",
+      "address": "0x80060000",
+      "size": 2204,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/sf_func_80060000.c",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "iModifyAnimateFactor": "0x8005ED6C",
+        "iDeleteDoodads": "0x80058DEC",
+        "EGSDisplayAddPoly": "0x80012960",
+        "rsin": "0x800F9344",
+        "rcos": "0x800F92A4"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "e7cc037eafa7467b7e10be35f81c60477b86f6f7f2abf1bd20b77057a64a47d7",
+      "source_project": "sf3",
+      "name_source": "No SF1/SF2 counterpart (SF3-only interface hide-state-7 animation, inventory unit 0x8005F7A4 second routine); address name kept, no defensible guess.",
+      "source_provenance": "Fresh SF3 decompilation in the style of the credited iAnimateIR (same doodad poly helpers). claude match-main round 16. Natural C: no register hints, asm statements, volatile or extra flags; the poly link word is read into a local before the kind store (retail load/store order)."
     }
   ]
 }
