@@ -58357,6 +58357,46 @@
       "forced_match": [
         "duplicate extern alias: hitArg declared as a second name of D_80138644 (asm label) and passed only to the attacker-branch iDamageGetDir call; with &D_80138644 gcc CSEs the address into the preceding .x store (sw v0,0(a0); retail stores .x through lui at) - 2 words"
       ]
+    },
+    {
+      "name": "PickupObjectTake",
+      "address": "0x800AEC48",
+      "size": 1460,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/pickup_object_take.c",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "mScriptedCamInUse": "0x80122330",
+        "gMultiPlayerFlag": "0x80122374",
+        "gPlayerInfo": "0x8012D79C",
+        "gPlayerCameraArray": "0x80129CD0",
+        "gGobjArray": "0x80121C00",
+        "gameObjectsInfo": "0x80121BFC",
+        "gWeaponPickupAmmo": "0x80132B7C",
+        "iPickupHandleMatchedWeaponID": "0x800AE8F0",
+        "WeaponHasMaxAmmo": "0x80065700",
+        "WeaponAddAmmo": "0x80065794",
+        "WeaponTransferAmmo": "0x80065670",
+        "WeaponAdd": "0x800654E4",
+        "StringTakeObjectMsg": "0x800AC7A0",
+        "iPickupObjectTakenMsg": "0x800AE7A0",
+        "PickupItemFromCrateComplete": "0x800AE6C0",
+        "iPickupUpdateData": "0x800AEBA0",
+        "SysExeTickQueueTimer": "0x8002D0A8",
+        "iPickupEquipSound": "0x800AE548",
+        "SF3FOG_Arena1PlayPlayerCue": "0x801509BC"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "9f521b614c6a7dc621d697b9b9e48ae61e21b262155573bfbfc53db1cf44bee4",
+      "source_project": "sf3_reconstruction",
+      "name_source": "SF2 prototype SYPHON.MAP PickupObjectTake (SF2 0x800A6DA4, same neighbours iPickupHandleMatchedWeaponID / iPickupUpdateData / iPickupObjectTakenMsg); SF1 MAP PickupObjectTake",
+      "source_provenance": "Own SF3 C reconstruction (match-ovl round 16) from SF3 retail, with SF1 counterpart_matches.c PickupObjectTake and the Copilot SF2 draft as logic orientation only. Pickup list as a struct of five 10-entry arrays at player record +1084. Two forced constructs (single-use message temporary, constant-600 local). Whole function rebuilds byte-exact against SF3 retail.",
+      "forced_match": [
+        "single-use temporary: 'type' holds gWeaponPickupAmmo[weapon].message_10 for the new-weapon StringTakeObjectMsg call only so the message load is scheduled before the amount load (retail lbu a3 then lh a2); without it 4 words differ",
+        "constant local: 'limit = 600' so the armour clamp compares against a register (retail li v0,600; slt) instead of slti 601; without it the clamp block differs (2 words + shift)"
+      ]
     }
   ]
 }
