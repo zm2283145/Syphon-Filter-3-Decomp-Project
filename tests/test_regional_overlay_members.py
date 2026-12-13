@@ -54,6 +54,19 @@ class RegionalOverlayMemberTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 mro.table_extent(data + suffix, digest)
 
+    def test_isolated_menu_members_bind_callbacks_from_their_own_us_overlay(self):
+        groups = mro.groups()
+        for name, callback in (("iSetupWeapon", "iWeaponLoader"), ("iMenuAllocate", "iMenuTextFinallyHere")):
+            for file in ("BIN/MENU.OVL", "BIN/MENU2.OVL"):
+                owner, = (g for g in groups if g["target_file"] == file and not g.get("defines")
+                          and name in {i["name"] for i in g["items"]})
+                peer, = (i for i in owner["items"] if i["name"] == callback)
+                variants = [g for g in groups if g["target_file"] == file and g.get("defines")
+                            and g["items"][0]["name"] == name]
+                self.assertTrue(variants)
+                for variant in variants:
+                    self.assertEqual(variant["linker_symbols"][callback], peer["address"])
+
     def test_member_relocs_stay_inside_the_member(self):
         self.assertEqual([r["offset"] for r in mro.member_relocs(self.relocs, 16, 8)], [16, 20])
         self.assertEqual([r["offset"] for r in mro.member_relocs(self.relocs, 0, 16)], [4])

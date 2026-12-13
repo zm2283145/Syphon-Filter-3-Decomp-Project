@@ -34,8 +34,8 @@
   "overlay_retail_round21",
   "overlay_retail_round22"
  ],
- "verified_functions": 622,
- "verified_bytes": 179240,
+ "verified_functions": 624,
+ "verified_bytes": 180504,
  "functions": [
   {
    "file": "BIN/INIT.OVL",
@@ -4676,6 +4676,39 @@
   },
   {
    "file": "BIN/MENU.OVL",
+   "name": "iSetupWeapon",
+   "source_path": "regional/src/menu/menu_i_setup_weapon.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x5450",
+   "file_offset": "0x5450",
+   "link_address": "0x8014BC28",
+   "size": 636,
+   "target_sha256": "173f4c8d25750a4aa1d117d009488aab4af871b9065be5fc9863122db77bc69a",
+   "group_linker_symbols": {
+    "D_80146D14": "0x80146B9C",
+    "D_8014F6C8": "0x8014F598",
+    "D_8014FA44": "0x8014F914",
+    "D_8014FF70": "0x8014FE40",
+    "MenuFunction_05004": "0x8014B9A8",
+    "MenuGlobal_80117688": "0x80117524",
+    "MenuGlobal_8014F6C4": "0x8014F594",
+    "MenuSource_8014FBB8": "0x8014FA88",
+    "StreamHogBlock": "0x800A6B58",
+    "WeaponGetNextID": "0x80065D1C",
+    "WeaponNumAvailable": "0x8006557C",
+    "gPlayerInfo": "0x8012D624",
+    "gUseMsgs": "0x8013BF00",
+    "gWeaponInfo": "0x801329F8",
+    "iWeaponLoader": "0x8014BA3C",
+    "mGenericMenuEntries": "0x8014F5A4"
+   },
+   "defines": {
+    "SF3_PAL_MENU_DELTA_B": "0x2FC"
+   },
+   "regional_variant": true
+  },
+  {
+   "file": "BIN/MENU.OVL",
    "name": "MenuFunction_05500",
    "source_path": "regional/src/menu/menu_menu_function_05500.c",
    "manifest": "overlay_ovlb",
@@ -6553,6 +6586,39 @@
     "menuExtension": "0x80146B44",
     "menuNames": "0x801329F8"
    }
+  },
+  {
+   "file": "BIN/MENU2.OVL",
+   "name": "iSetupWeapon",
+   "source_path": "regional/src/menu/menu2_i_setup_weapon.c",
+   "manifest": "overlay_ovla_menu2",
+   "us_file_offset": "0x50AC",
+   "file_offset": "0x50AC",
+   "link_address": "0x8014B884",
+   "size": 628,
+   "target_sha256": "bb68b9f73c617bb44c46c09591e5f8757a44c5b08ceb1627aaa2ebecfd22f06b",
+   "group_linker_symbols": {
+    "D_80146CCC": "0x80146B54",
+    "D_8014F1F0": "0x8014F078",
+    "D_8014F540": "0x8014F3C8",
+    "D_8014FA60": "0x8014F8E8",
+    "MenuFunction_05004": "0x8014B60C",
+    "MenuGlobal_80117688": "0x80117524",
+    "MenuGlobal_8014F1EC": "0x8014F074",
+    "MenuSource_8014F6A8": "0x8014F530",
+    "StreamHogBlock": "0x800A6B58",
+    "WeaponGetNextID": "0x80065D1C",
+    "WeaponNumAvailable": "0x8006557C",
+    "gPlayerInfo": "0x8012D624",
+    "gUseMsgs": "0x8013BF00",
+    "gWeaponInfo": "0x801329F8",
+    "iWeaponLoader": "0x8014B6A0",
+    "mGenericMenuEntries": "0x8014F07C"
+   },
+   "defines": {
+    "SF3_PAL_MENU_DELTA_B": "0x2FC"
+   },
+   "regional_variant": true
   },
   {
    "file": "BIN/MENU2.OVL",

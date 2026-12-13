@@ -34,8 +34,8 @@
   "overlay_retail_round21",
   "overlay_retail_round22"
  ],
- "verified_functions": 641,
- "verified_bytes": 195164,
+ "verified_functions": 645,
+ "verified_bytes": 198320,
  "functions": [
   {
    "file": "BIN/INIT.OVL",
@@ -4857,6 +4857,39 @@
   },
   {
    "file": "BIN/MENU.OVL",
+   "name": "iSetupWeapon",
+   "source_path": "regional/src/menu/menu_i_setup_weapon.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x5450",
+   "file_offset": "0x5450",
+   "link_address": "0x8014BEC8",
+   "size": 636,
+   "target_sha256": "fd8723c5f72bfd00ce4156031251a8578811ddfa1fb1e6d7d2c59dce742693b1",
+   "group_linker_symbols": {
+    "D_80146D14": "0x80146E3C",
+    "D_8014F6C8": "0x8014F838",
+    "D_8014FA44": "0x8014FBB4",
+    "D_8014FF70": "0x801500E0",
+    "MenuFunction_05004": "0x8014BC48",
+    "MenuGlobal_80117688": "0x801177A8",
+    "MenuGlobal_8014F6C4": "0x8014F834",
+    "MenuSource_8014FBB8": "0x8014FD28",
+    "StreamHogBlock": "0x800A6B58",
+    "WeaponGetNextID": "0x80065D1C",
+    "WeaponNumAvailable": "0x8006557C",
+    "gPlayerInfo": "0x8012D8C4",
+    "gUseMsgs": "0x8013C1A0",
+    "gWeaponInfo": "0x80132C98",
+    "iWeaponLoader": "0x8014BCDC",
+    "mGenericMenuEntries": "0x8014F844"
+   },
+   "defines": {
+    "SF3_PAL_MENU_DELTA_B": "0x28C"
+   },
+   "regional_variant": true
+  },
+  {
+   "file": "BIN/MENU.OVL",
    "name": "MenuFunction_05500",
    "source_path": "regional/src/menu/menu_menu_function_05500.c",
    "manifest": "overlay_ovlb",
@@ -5205,6 +5238,55 @@
    "group_linker_symbols": {
     "MenuCallee_801481E0": "0x80148308"
    }
+  },
+  {
+   "file": "BIN/MENU.OVL",
+   "name": "iMenuAllocate",
+   "source_path": "regional/src/menu/menu_i_menu_allocate.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x7E20",
+   "file_offset": "0x7E5C",
+   "link_address": "0x8014E8D4",
+   "size": 948,
+   "target_sha256": "7eb4d0d98913824cb589d7469888cf0309fcf253558eb40d39c1a55293251de9",
+   "group_linker_symbols": {
+    "D_80146978": "0x80146AA0",
+    "D_80146988": "0x80146AB0",
+    "D_80146D7C": "0x80146EA4",
+    "D_80146D8C": "0x80146EB4",
+    "DrawSync": "0x800F4180",
+    "EGSDisplayAddPoly": "0x80012978",
+    "EGSDisplayBuildLineF": "0x80012DA4",
+    "EGSDisplayPacketAreaMalloc": "0x80015CF8",
+    "LevelGetMenuHogHeader": "0x8002F3BC",
+    "MenuGlobal_80122720": "0x80122848",
+    "MenuPlasmaCallee_800C5168": "0x800C5250",
+    "MenuShort_8012E2C4": "0x8012E3EC",
+    "OpenHogForStreaming": "0x800A6B00",
+    "PlasmaInit": "0x800C5360",
+    "PlasmaInitPalette": "0x800C4FF8",
+    "StoreImage": "0x800F43F4",
+    "StreamHogBlock": "0x800A6B58",
+    "TextActivateAllWindows": "0x800A8D1C",
+    "TextAddWindow": "0x800A87E8",
+    "TextSetWindowColor": "0x800A8C30",
+    "TextSetWindowJustification": "0x800A8B28",
+    "TextSetWindowMini": "0x800A8BD4",
+    "TextSpriteInitialize": "0x800A879C",
+    "gInterface": "0x8011758C",
+    "gLevelNames": "0x8010F6B4",
+    "iMenuTextFinallyHere": "0x8014E748",
+    "mMainMenuWindow": "0x8014F824",
+    "mMenuWindowB0": "0x8014F820",
+    "mMenuWindowB8": "0x8014F828",
+    "mMenuWindowBC": "0x8014F82C",
+    "sprintf": "0x800F3258"
+   },
+   "defines": {
+    "SF3_PAL_MENU_DELTA_A": "0x28C",
+    "SF3_PAL_MENU_DELTA_B": "0x28C"
+   },
+   "regional_variant": true
   },
   {
    "file": "BIN/MENU.OVL",
@@ -6954,6 +7036,39 @@
   },
   {
    "file": "BIN/MENU2.OVL",
+   "name": "iSetupWeapon",
+   "source_path": "regional/src/menu/menu2_i_setup_weapon.c",
+   "manifest": "overlay_ovla_menu2",
+   "us_file_offset": "0x50AC",
+   "file_offset": "0x50AC",
+   "link_address": "0x8014BB24",
+   "size": 628,
+   "target_sha256": "3dcb1be57fcb2054e109607a4197121c841849476b7c735a974eb7f0351efc68",
+   "group_linker_symbols": {
+    "D_80146CCC": "0x80146DF4",
+    "D_8014F1F0": "0x8014F318",
+    "D_8014F540": "0x8014F668",
+    "D_8014FA60": "0x8014FB88",
+    "MenuFunction_05004": "0x8014B8AC",
+    "MenuGlobal_80117688": "0x801177A8",
+    "MenuGlobal_8014F1EC": "0x8014F314",
+    "MenuSource_8014F6A8": "0x8014F7D0",
+    "StreamHogBlock": "0x800A6B58",
+    "WeaponGetNextID": "0x80065D1C",
+    "WeaponNumAvailable": "0x8006557C",
+    "gPlayerInfo": "0x8012D8C4",
+    "gUseMsgs": "0x8013C1A0",
+    "gWeaponInfo": "0x80132C98",
+    "iWeaponLoader": "0x8014B940",
+    "mGenericMenuEntries": "0x8014F31C"
+   },
+   "defines": {
+    "SF3_PAL_MENU_DELTA_B": "0x28C"
+   },
+   "regional_variant": true
+  },
+  {
+   "file": "BIN/MENU2.OVL",
    "name": "MenuFunction_05500",
    "source_path": "regional/src/menu/menu2_function_05500.c",
    "manifest": "overlay_ovla_menu2",
@@ -7420,6 +7535,55 @@
     "sprintf": "0x800F3170"
    },
    "rdata_address": "0x80146E10"
+  },
+  {
+   "file": "BIN/MENU2.OVL",
+   "name": "iMenuAllocate",
+   "source_path": "regional/src/menu/menu2_i_menu_allocate.c",
+   "manifest": "overlay_ovla_menu2",
+   "us_file_offset": "0x7984",
+   "file_offset": "0x7984",
+   "link_address": "0x8014E3FC",
+   "size": 944,
+   "target_sha256": "dda72103aaa3a0b87b5a98b0173f185c9924ad32e7d65be653db8b515d2fce79",
+   "group_linker_symbols": {
+    "D_80146978": "0x80146AA0",
+    "D_80146988": "0x80146AB0",
+    "D_80146D34": "0x80146E5C",
+    "D_80146D44": "0x80146E6C",
+    "DrawSync": "0x800F4180",
+    "EGSDisplayAddPoly": "0x80012978",
+    "EGSDisplayBuildLineF": "0x80012DA4",
+    "EGSDisplayPacketAreaMalloc": "0x80015CF8",
+    "LevelGetMenuHogHeader": "0x8002F3BC",
+    "MenuGlobal_80122720": "0x80122848",
+    "MenuPlasmaCallee_800C5168": "0x800C5250",
+    "MenuShort_8012E2C4": "0x8012E3EC",
+    "OpenHogForStreaming": "0x800A6B00",
+    "PlasmaInit": "0x800C5360",
+    "PlasmaInitPalette": "0x800C4FF8",
+    "StoreImage": "0x800F43F4",
+    "StreamHogBlock": "0x800A6B58",
+    "TextActivateAllWindows": "0x800A8D1C",
+    "TextAddWindow": "0x800A87E8",
+    "TextSetWindowColor": "0x800A8C30",
+    "TextSetWindowJustification": "0x800A8B28",
+    "TextSetWindowMini": "0x800A8BD4",
+    "TextSpriteInitialize": "0x800A879C",
+    "gInterface": "0x8011758C",
+    "gLevelNames": "0x8010F6B4",
+    "iMenuTextFinallyHere": "0x8014E270",
+    "mMainMenuWindow": "0x8014F304",
+    "mMenuWindowB0": "0x8014F300",
+    "mMenuWindowB8": "0x8014F308",
+    "mMenuWindowBC": "0x8014F30C",
+    "sprintf": "0x800F3258"
+   },
+   "defines": {
+    "SF3_PAL_MENU_DELTA_A": "0x28C",
+    "SF3_PAL_MENU_DELTA_B": "0x28C"
+   },
+   "regional_variant": true
   },
   {
    "file": "BIN/MENU2.OVL",

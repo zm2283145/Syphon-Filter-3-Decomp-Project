@@ -150,6 +150,12 @@ def groups():
         if not entry["source_path"].startswith("regional/src/"):
             raise ValueError("Region-specific C lives under regional/src/")
         manifest, row = us_rows[(entry["manifest"], entry["file"], entry["name"])]
+        # Separating a member turns callbacks in the same US object into externals.
+        symbols = dict(row.get("linker_symbols", {}))
+        for peer in manifest["functions"]:
+            if (peer["source_path"] == row["source_path"] and peer["name"] != row["name"]
+                    and peer["target_file"] == entry["file"]):
+                symbols[peer["name"]] = peer["address"]
         for variant in entry["variants"]:
             result.append(dict(manifest=entry["manifest"], manifest_data=manifest, target_file=entry["file"],
                                source_path=entry["source_path"], defines=variant["defines"],
@@ -158,7 +164,7 @@ def groups():
                                compiler=row.get("compiler", manifest["compiler"]),
                                assembler_flags=row.get("assembler_flags", []),
                                extra_flags=row.get("compiler_extra_flags", []),
-                               linker_symbols=row.get("linker_symbols", {}),
+                               linker_symbols=symbols,
                                absolute_symbols=row.get("absolute_symbols"),
                                rdata_address=row.get("rdata_address"),
                                us_address=int(row["address"], 16),
