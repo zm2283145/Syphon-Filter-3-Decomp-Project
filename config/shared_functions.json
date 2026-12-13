@@ -58154,6 +58154,49 @@
           "0x8009BDB8"
         ]
       ]
+    },
+    {
+      "name": "DamageRadius",
+      "address": "0x8008E3E4",
+      "size": 2072,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/damage_radius.c",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=gGobjArray,gameObjectsInfo,gPlayerInfo,sf_gPlayer2Info,D_8013845C,gMultiPlayerFlag,losEndPointZ,losSortedCount,D_801223DC"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gGobjArray": "0x80121C00",
+        "gameObjectsInfo": "0x80121BFC",
+        "gPlayerInfo": "0x8012D79C",
+        "sf_gPlayer2Info": "0x8012DD30",
+        "gMultiPlayerFlag": "0x80122374",
+        "arenaDamageOrigin": "0x801227AC",
+        "D_8013845C": "0x8013845C",
+        "mLosOverride": "0x80138450",
+        "D_801223DC": "0x801223DC",
+        "losEndPointZ": "0x801226BC",
+        "losSortedCount": "0x80122698",
+        "losHitsSorted": "0x80139380",
+        "_LOSPoint2Point": "0x80058608",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027D88",
+        "DamageGOBJ": "0x8008DC04",
+        "CASRequestAction": "0x80043DC4",
+        "NPCPutFireOnNPCMove": "0x8007BD0C"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "36e137ed12467811e0d9facd07eb31c3c0e10e67472aee150d3b0bc098a3a725",
+      "source_project": "sf2",
+      "name_source": "SF2 twin DamageRadius (SF2 0x8008BC60, 2072 B, SYPHON.MAP name on both prototype discs; same callee set _LOSPoint2Point/EGSGeometry_GetFuzzyDistancePoint2Point/DamageGOBJ/CASRequestAction/NPCPutFireOnNPCMove)",
+      "source_provenance": "Ported from MIT SF2 src/recovered/sf2_claude_main_b_forced_r2.c DamageRadius (SF2 claude-main): SF3 offsets (bucket lists weapon +0xF8) and globals (arenaDamageOrigin, D_8013845C, D_801223DC); unused ppt alias removed. claude match-ovl round 14. FORCED (owner rule 2026-12-13): SF2's own two constructs.",
+      "forced_match": [
+        "register variable binding (1: block-local off = id * 4 in $2 before the gGobjArray load)",
+        "empty asm statement (1: volatile keep-live use of off, keeps stop = 0 ahead of the gGobjArray load as in retail)"
+      ]
     }
   ]
 }
