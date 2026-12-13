@@ -57110,6 +57110,40 @@
       "source_commit": "c7c3889",
       "name_source": "SF2 SYPHON.MAP name; SF2 retail disc1 0x80094E7C has the same 3,288-byte normalized shape (1.0).",
       "source_provenance": "Ported from MIT SF2 main c7c3889 iCollisionGetNormalAndTangentForces. SF2 keeps two register bindings and an empty asm keep-live; in SF3 the plain C form (all three removed) and the typed Contact normal rebuild exactly, so the routine is clean C: no register variables, asm, volatile, dummy locals or byte-offset arithmetic. Restricted match_shared build EXACT; 8 trailing zero bytes of the linked .text are unowned alignment."
+    },
+    {
+      "name": "iCollisionGobjUpdateModeGrab",
+      "address": "0x80092B2C",
+      "size": 2052,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/i_collision_gobj_update_mode_grab.c",
+      "linker_symbols": {
+        "CollisionGobj2ConstrainingEdge": "0x80092460",
+        "CollisionGobjSetModeGrab": "0x80092A48",
+        "CollisionGobjSetPushDetector": "0x800919BC",
+        "EGSFrameTransformPoint": "0x80025DC4",
+        "EGSMathINT_VectorClipToLength": "0x800238BC",
+        "EdgeGobjGetUpdatedGrabEdge": "0x800C1048",
+        "MovementGobjUpdateVelocity": "0x8006A654",
+        "iCollisionGobjUpdateDetectorsInfo": "0x80091A7C",
+        "iCollisionGobjUpdateStiffDetectorInfo": "0x80091D88",
+        "ratan2": "0x800F2FC0",
+        "sf_grab_mode_zero": "0x8010D760"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "786eb770d3c4bf7f2a6c4106d9f7c2118e620c79f7a12f3a8790c9d80f30fbeb",
+      "source_project": "sf2",
+      "source_commit": "c7c3889",
+      "name_source": "SF2 SYPHON.MAP name; SF2 retail disc1 0x800902E8 has the same 2,052-byte normalized shape (1.0).",
+      "source_provenance": "Ported from MIT SF2 main c7c3889 iCollisionGobjUpdateModeGrab (heavily forced SF2 form). The one SF2 asm statement that emitted instructions (lw/lw/sw) is replaced by ordinary C statements; everything else is SF2 unchanged. FORCED per owner rule 2026-12-13; no inline asm instructions remain. Restricted match_shared build EXACT.",
+      "forced_match": [
+        "register variable bindings (30)",
+        "empty asm statements (35)",
+        "volatile accesses (PHYS() pointer reads, scratch.angle and others; 33 uses)",
+        "hand-computed byte-offset accessor macros (WORD/POINTER/VECTOR/FRAME)"
+      ]
     }
   ]
 }
