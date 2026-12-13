@@ -16,6 +16,9 @@ The opt-in --absolute-externs=NAME[,NAME...] flag drops the .extern size of
 those symbols (989snd reaches other modules' small globals with lui).
 The opt-in --mfhi-load-hazard flag keeps ASPSX's nop between mflo/mfhi, a
 register-based load and the next mult/div (port of SF2 63ffd5f).
+The opt-in --gp-store-load-hazard flag keeps ASPSX's load-delay nop between a
+load and a store of the loaded register to a small (GP) extern: GNU as makes
+that store GP-relative, so pinned maspsx sees an $at macro and emits no nop.
 """
 from pathlib import Path
 import re,runpy,sys
@@ -26,6 +29,7 @@ import maspsx
 
 ABSOLUTE_EXTERNS=()
 MFHI_LOAD_HAZARD=False
+GP_STORE_LOAD_HAZARD=False
 PIC_LOCAL_JUMPS=False
 PIC_LOCAL_CALLS=()
 MODULE_BYTE_LOADS=()
@@ -59,6 +63,16 @@ class ExternAwareProcessor(maspsx.MaspsxProcessor):
         res=super().process_line(line)
         if MODULE_BYTE_LOADS or MODULE_BYTE_STORES or MODULE_WORD_REFERENCES:
             res=relocate_module_reference(line,res)
+        if GP_STORE_LOAD_HAZARD:
+            text=maspsx.strip_comments(line).strip()
+            match=re.fullmatch(r'(\w+)\s+(\$\w+),.*',text)
+            if match and match[1] in maspsx.load_mnemonics and res and not any(
+                    maspsx.strip_comments(r).strip()=='nop' for r in res):
+                after=maspsx.strip_comments(self.get_next_instruction(skip=0,ignore_nop=True,ignore_set=True)).strip()
+                store=re.fullmatch(r'(\w+)\s+(\$\w+),([A-Za-z_.$][A-Za-z_0-9.$]*)',after)
+                if (store and store[1] in maspsx.store_mnemonics and store[2]==match[2]
+                        and store[3] in getattr(self,'_adapter_small',())):
+                    res=res+['nop  # adapter: load, small-extern store hazard']
         if not MFHI_LOAD_HAZARD:
             return res
         text=maspsx.strip_comments(line).strip()
@@ -103,6 +117,10 @@ class ExternAwareProcessor(maspsx.MaspsxProcessor):
             self.lines=[line for line in self.lines if not re.fullmatch(
                 r'\s*\.extern\s+('+'|'.join(map(re.escape,ABSOLUTE_EXTERNS))+r')\s*,.*',
                 line.split('#',1)[0].rstrip())]
+        if GP_STORE_LOAD_HAZARD:
+            # GNU as (default -G 8) makes these stores GP-relative.
+            self._adapter_small={m[1] for line in self.lines if (m:=re.fullmatch(
+                r'\.extern\s+([A-Za-z_.$][A-Za-z_0-9.$]*)\s*,\s*([1-8])\s*',line.split('#',1)[0].strip()))}
         super().preprocess_lines()
         # The CLI otherwise appends a trailing-G0 for GNU as. Do not enable
         # extern GP selection when the effective backend threshold is zero.
@@ -150,13 +168,16 @@ class ExternAwareProcessor(maspsx.MaspsxProcessor):
                     raise ValueError('Unsupported small-extern operand form: '+operand)
 
 def main():
-    global ABSOLUTE_EXTERNS,MFHI_LOAD_HAZARD,PIC_LOCAL_JUMPS,PIC_LOCAL_CALLS,MODULE_BYTE_LOADS,MODULE_BYTE_STORES,MODULE_WORD_REFERENCES
+    global ABSOLUTE_EXTERNS,MFHI_LOAD_HAZARD,GP_STORE_LOAD_HAZARD,PIC_LOCAL_JUMPS,PIC_LOCAL_CALLS,MODULE_BYTE_LOADS,MODULE_BYTE_STORES,MODULE_WORD_REFERENCES
     if '--pic-local-jumps' in sys.argv:
         sys.argv.remove('--pic-local-jumps')
         PIC_LOCAL_JUMPS=True
     if '--mfhi-load-hazard' in sys.argv:
         sys.argv.remove('--mfhi-load-hazard')
         MFHI_LOAD_HAZARD=True
+    if '--gp-store-load-hazard' in sys.argv:
+        sys.argv.remove('--gp-store-load-hazard')
+        GP_STORE_LOAD_HAZARD=True
     for arg in list(sys.argv):
         if arg.startswith(('--module-byte-loads=', '--module-byte-stores=', '--module-word-references=')):
             sys.argv.remove(arg)
