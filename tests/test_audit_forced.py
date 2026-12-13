@@ -37,9 +37,18 @@ class AuditForcedTest(unittest.TestCase):
         row.update(original_inline_asm="scratch_call", original_inline_asm_ranges=[["0x80013150", "0x80013160"]])
         row["source_path"] = "tests/test_audit_forced.py"  # contains the __asm__ marker text below
         audit_forced.check_inline(row, "t:x", errors, {"SCUS_946.40": None})
-        self.assertEqual(errors, ["t:x: inline asm range 0x80013150-0x80013160 outside the routine"])
+        self.assertEqual(errors, ["t:x: scratch_call asm is forced C: forced_match must name scratch_call_asm",
+                                  "t:x: inline asm range 0x80013150-0x80013160 outside the routine"])
+        errors = []
+        row.update(forced_match=["scratch_call_asm: switch + argument move + jal + restore in one asm"],
+                   original_inline_asm_ranges=[["0x80013154", "0x80013168"]])
+        audit_forced.check_inline(row, "t:x", errors, {"SCUS_946.40": None})
+        self.assertEqual(errors, [])
         self.assertIsNone(audit_forced.parse_ranges([["0x10", "0x10"]]))
         self.assertEqual(audit_forced.parse_ranges(["0x10-0x18"]), [(0x10, 0x18)])
+
+    def test_debug_break_is_a_known_kind(self):
+        self.assertIn("debug_break", audit_forced.KINDS)
 
 
 # __asm__ (marker for test_inline_row_field_checks)

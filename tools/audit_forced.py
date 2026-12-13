@@ -6,18 +6,20 @@ dummy argument) may be credited as a last resort. Its manifest row must carry
 "forced_match": [one description per construct] and its source must carry a "FORCED:"
 comment.
 
-C with original inline asm: the original source switched to the scratchpad stack with
-asm macros (SF1 prototype scratch.h: SPAD_ENTER/SPAD_LEAVE for the switch alone,
-SCRATCH_CALLn for switch + argument moves + jal + restore). C cannot produce those
-instructions, so a row may carry
-    "original_inline_asm": "scratchpad_stack_switch" | "scratch_call",
+C with original inline asm: C cannot move $sp, so the original must have switched to
+the scratchpad stack with asm. A row may carry
+    "original_inline_asm": "scratchpad_stack_switch",
     "original_inline_asm_ranges": [["0xSTART", "0xEND"], ...]
-with half-open ranges in the row's own address space (MAIN address, or overlay file
-offset). The ranges must lie inside the routine. When the retail image is present
-(../../analysis/retail/extracted, local only) every word in a range is decoded and must be
-one of the macro's instructions: the switch (lui $at/$sp,0x1F80; sw $sp,n($at);
-ori $sp,$sp,n; lw $sp,n($sp)) and, for scratch_call only, moves/constant loads into
-$a0-$a3, jal and nop. This tool prints the totals reported separately from clean C. It
+when its asm is the switch alone (lui $at/$sp,0x1F80; sw $sp,n($at); ori $sp,$sp,n;
+lw $sp,n($sp)); it is totalled as its own category. The whole call sequence inside asm
+("original_inline_asm": "scratch_call": switch + argument moves/constant loads into
+$a0-$a3 + jal + nop + restore) is NOT original inline asm: such a row must also be forced
+(forced_match naming the construct "scratch_call_asm") and is totalled as forced. Ranges are
+half-open in the row's own address space (MAIN address, or overlay file offset) and must
+lie inside the routine. "debug_break" (same ground: C cannot emit a lone break) is a
+single break instruction per range, as where the prototype build called an assert. When the retail image is present (../../analysis/retail/extracted,
+local only) every word in a range is decoded and must belong to the declared form.
+This tool prints the totals reported separately from clean C. It
 does not change any credit.
 """
 import json
@@ -27,7 +29,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RETAIL = ROOT / "../../analysis/retail/extracted"
-KINDS = ("scratchpad_stack_switch", "scratch_call")
+KINDS = ("scratchpad_stack_switch", "debug_break", "scratch_call")
 
 
 def manifests():
@@ -109,6 +111,8 @@ def check_inline(row, where, errors, cache):
     if ranges is None:
         errors.append(f"{where}: original_inline_asm_ranges must be a non-empty list of [start, end) hex pairs")
         return
+    if kind == "scratch_call" and not any("scratch_call_asm" in str(x) for x in row.get("forced_match") or []):
+        errors.append(f"{where}: scratch_call asm is forced C: forced_match must name scratch_call_asm")
     origin = row.get("address") or row.get("file_offset")
     size = int(row.get("size", 0))
     if origin is not None:
@@ -125,7 +129,10 @@ def check_inline(row, where, errors, cache):
             continue  # retail image not present (CI): structural checks only
         has_jal = any(w >> 26 == 3 for w in words)
         for i, w in enumerate(words):
-            ok = switch_word(w) or (kind == "scratch_call" and call_word(w))
+            if kind == "debug_break":
+                ok = len(words) == 1 and w & 0xFC00003F == 0x0D
+            else:
+                ok = switch_word(w) or (kind == "scratch_call" and call_word(w))
             if not ok:
                 errors.append(f"{where}: retail word 0x{w:08X} at 0x{start + 4 * i:X} is not part of the {kind} macro")
         if kind == "scratchpad_stack_switch" and has_jal:
