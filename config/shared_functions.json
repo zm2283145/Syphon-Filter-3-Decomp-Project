@@ -42324,17 +42324,20 @@
       "unowned_alignment_pad": {"bytes": 12}
     },
     {
-      "name": "iGameCameraUpdateTargetCollisionOffset",
+      "name": "sf_func_80036380",
       "address": "0x80036380",
       "size": 16,
-      "source_path": "src/recovered/i_game_camera_update_target_collision_offset.c",
+      "source_path": "src/recovered/sf_func_80036380.c",
       "compiler": "gcc-2.7.2-psx",
       "assembler_flags": [],
       "linker_symbols": {},
       "target_sha256": "70cab538e87be7b63bf98cc9e06170c5f74e6c879f7dec837c02f80d7d1525a2",
-      "sf2_prototype_address": "0x80035488",
       "source_project": "sf3",
-      "source_provenance": "Decompiled from SF3 retail; name by position from SF2 disc4 SYPHON.MAP (SF3 body differs from SF2)."
+      "source_provenance": "Decompiled from SF3 retail (empty body, 48-byte frame).",
+      "forced_match": [
+        "unused local that pads the frame (1: int unused[12] gives retail's 48-byte frame around an empty body; publisher flag 2026-12-13 r8 under the screening standard)"
+      ],
+      "name_source": "Address name (guess only): sits where SF2 retail has the 228-B helper 0x80035860 (called by the 1,660-B routine in the same place; SF2 claude-main alias CameraAdjustMultiplayerCollision, not a SYPHON.MAP name); the SF2 body is multiplayer collision code and the SF3 body is empty, so no name is claimed. The former name iGameCameraUpdateTargetCollisionOffset moved to 0x80036390 (orchestrator ruling 2026-12-13: SF2 prototype MAPs disc4/disc8_1 have no helper here - GameCameraSetCollision is followed directly by the 1,640/1,612-B iGameCameraUpdateTargetCollisionOffset)."
     },
     {
       "name": "GameCameraModeGetDefaultLeadOffset",
@@ -58261,15 +58264,15 @@
       ]
     },
     {
-      "name": "sf_func_80036390",
+      "name": "iGameCameraUpdateTargetCollisionOffset",
       "address": "0x80036390",
       "size": 1660,
       "compiler": "gcc-2.7.2-psx",
-      "source_path": "src/recovered/sf_func_80036390.c",
+      "source_path": "src/recovered/i_game_camera_update_target_collision_offset.c",
       "assembler_flags": [],
       "linker_symbols": {
         "_gp": "0x80121938",
-        "iGameCameraUpdateTargetCollisionOffset": "0x80036380",
+        "sf_func_80036380": "0x80036380",
         "iGameCameraGetAdditionalYOffsetDuringHang": "0x800324B0",
         "memset": "0x800F6F00",
         "RotMatrixYXZ": "0x800F9938",
@@ -58283,8 +58286,9 @@
         "bytes": 4
       },
       "target_sha256": "61df2e60ba393d6a1e009a6432c2b1eee5e609cd8c823eee7564e4c6c59b228c",
+      "sf2_prototype_address": "0x80035488",
       "source_project": "sf3",
-      "name_source": "Address name kept: SF2 counterpart is SF2 0x80035944 (camera target collision offset update), but the SF3 config already names the 0x80036380 stub iGameCameraUpdateTargetCollisionOffset (and iGameCameraModeUpdateTargets binds that name to 0x80036390), so no unique name is claimed here.",
+      "name_source": "SF2 prototype SYPHON.MAP iGameCameraUpdateTargetCollisionOffset: disc4 0x80035488 (1,640 B) and disc8_1 0x80035B10 (1,612 B), each directly after GameCameraSetCollision and before GameCameraModeGetDefaultLeadOffset - the same neighbours as SF3 0x80036378/0x80036A0C; SF2 retail counterpart 0x80035944 (1,660 B); REMAINING-US twin search paired 0x80036390 with SF2 proto 0x80035488 (weak 0.43); the caller iGameCameraModeUpdateTargets already bound this name to 0x80036390. Renamed from sf_func_80036390 on the orchestrator ruling 2026-12-13 (publisher verified the MAP and config reads).",
       "source_provenance": "Fresh SF3 decompilation following the SF2 0x80035944 logic (SF2 source is heavily forced; none used). claude match-main rounds 17-19. FORCED (3 constructs, FORCED comments in the source); otherwise no register hints, asm statements, volatile or extra flags; SfCoCam struct view for the per-mode table, if/else pivot sign tests. Best natural form (direct EGSGeometry_VectorToRotationMatrix call): 1664 bytes, not matching.",
       "forced_match": [
         "scheduling wrapper (1: one-line static inline CoBasis(axis, &matrix) around EGSGeometry_VectorToRotationMatrix; the substituted argument makes the hit block recompute &matrix like retail; direct call gives 1664 bytes)",
@@ -58316,6 +58320,42 @@
       "source_provenance": "Fresh SF3 decompilation following the SF2 logic (the SF2 source is heavily forced - register hints and asm - and none of it was used). claude match-main round 19. FORCED (1 construct, FORCED comment in the source); no register hints, asm statements, volatile or extra flags; static inline helpers KtBit (state bit test) and KtTargetLocked (uint8_t result).",
       "forced_match": [
         "write through a mismatched type (1: '*(SfKtVec *)limits = VEC(settings, 60)' copies a 16-byte tagged vector into the 8-byte int32_t limits[2] at sp+80, overrunning past the 88-byte frame into the caller's argument area exactly as retail does; a real vector local changes the frame)"
+      ]
+    },
+    {
+      "name": "DamageGobjCAS",
+      "address": "0x8008CCC0",
+      "size": 2360,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/damage_gobj_cas.c",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "D_80132FE4": "0x80132FE4",
+        "D_80138644": "0x80138644",
+        "DamageGobjCAS2": "0x8008BAE0",
+        "ParticleDamageDelay": "0x80070270",
+        "ParticleTracer": "0x800713D0",
+        "SniperGetTarget": "0x8004A0E8",
+        "SniperGetTargetHighVelocity": "0x8004A1E0",
+        "gGobjArray": "0x80121C00",
+        "gMultiPlayerFlag": "0x80122374",
+        "gPlayerInfo": "0x8012D79C",
+        "gameObjectsInfo": "0x80121BFC",
+        "iDamageGetDir": "0x8008A400",
+        "iDamagePacketAlloc": "0x8008A0E8",
+        "particleTaserState": "0x80122514",
+        "rand": "0x800F6F60",
+        "sf_gPlayer2Info": "0x8012DD30"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "04c008c91326d6926b3297b2100345f0ad249c63af9e3a10aa7166f2b68e2e80",
+      "source_project": "sf3_reconstruction",
+      "name_source": "SF2 prototype SYPHON.MAP DamageGobjCAS (0x80086378); existing SF3 callers already bind DamageGobjCAS = 0x8008CCC0",
+      "source_provenance": "Own SF3 C reconstruction (match-main round 13 draft, finished by match-ovl round 15). The taser part select is a small inline helper taking an int16_t part; the attacker-branch hit position is passed through a second extern name of D_80138644 (forced). Whole function rebuilds byte-exact against SF3 retail.",
+      "forced_match": [
+        "duplicate extern alias: hitArg declared as a second name of D_80138644 (asm label) and passed only to the attacker-branch iDamageGetDir call; with &D_80138644 gcc CSEs the address into the preceding .x store (sw v0,0(a0); retail stores .x through lui at) - 2 words"
       ]
     },
     {

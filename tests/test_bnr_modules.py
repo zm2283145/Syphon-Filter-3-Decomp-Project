@@ -62,7 +62,8 @@ class BnrModuleScopeTests(unittest.TestCase):
                           ("BNR/OBJ_GLSS.BNR", 0, 1204), ("BNR/OBJ_GLSS.BNR", 0x4B4, 128),
                           ("BNR/OBJ_GLSS.BNR", 0x534, 392),
                           ("BNR/OBJ_GLSS.BNR", 0x6BC, 240), ("BNR/OBJ_GLSS.BNR", 0x7AC, 152),
-                          ("BNR/OBJ_GLSS.BNR", 0x844, 140), ("BNR/OBJ_INTR.BNR", 0x140C, 128),
+                          ("BNR/OBJ_GLSS.BNR", 0x844, 140), ("BNR/OBJ_INTR.BNR", 0, 5132),
+                          ("BNR/OBJ_INTR.BNR", 0x140C, 128),
                           ("BNR/OBJ_LDET.BNR", 0, 500), ("BNR/OBJ_LDET.BNR", 0x1F4, 268),
                           ("BNR/OBJ_LIR.BNR", 0, 408), ("BNR/OBJ_LIR.BNR", 0x198, 152)] +
                          [("BNR/OBJ_LIT.BNR", 0, 2000), ("BNR/OBJ_LIT.BNR", 0x7D0, 40), ("BNR/OBJ_LIT.BNR", 0x7F8, 32),
