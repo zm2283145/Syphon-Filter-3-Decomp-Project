@@ -50,6 +50,7 @@ PARTS_CONSUMER = "ObjectHierarchialPartsProcessing"
 WORD_OWNERS = {"gGobjArray": "SysPostMessage", "gameObjectsInfo": "SysPostMessage",
                "mWaterSndData": "ObjectInitData", "gExploDir": "ObjectExplosion"}
 BSS_OWNERS = {"gExeTick": "GameSysIsTime", "gPlayerInfo": "EGSDisplaySplitScreen",
+              "sf_level_index_8012E2C4": "iPlayerRequestAction90",
               "sf3ObjParaMainWord8012243C": "NPCDeactivate",
               "gNotKilledByMovingObject": "ObjectInitData", "gLevelAlerted": "LevelCheckParametersForDeath",
               "gSneakFailObjID": "LevelCheckParametersForDeath",

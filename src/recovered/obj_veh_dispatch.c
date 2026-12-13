@@ -48,7 +48,7 @@ void SF3ObjVehDispatch(uint8_t *msg)
     extern void SF3ObjVehUpdatePath(uint8_t *, int32_t, uint32_t, uint8_t *, uint8_t *);
     extern void SF3ObjVehFinishMovement(uint8_t *, int32_t, uint8_t *, uint32_t, int32_t);
     struct VehicleSpawnObject;
-    extern void SF3ObjVehSpawnLinkedFire(const struct VehicleSpawnObject *);
+    extern void SF3ObjVehSpawnLinkedFire(struct VehicleSpawnObject *);
     extern void SF3ObjVehStartLinkedFire(uint8_t *, int32_t);
     extern void SF3ObjVehHideParticleFire(uint8_t *);
     extern void SF3ObjVehStopLinkedFire(uint8_t *, int32_t);
@@ -117,7 +117,7 @@ void SF3ObjVehDispatch(uint8_t *msg)
             Vec pos, direction;
             int16_t *frame;
             if (!ParticleFindGroup(ID) && HP < (*(int16_t *)(PTR(obj, 24) + 6) >> 1))
-                SF3ObjVehSpawnLinkedFire((const struct VehicleSpawnObject *)obj);
+                SF3ObjVehSpawnLinkedFire((struct VehicleSpawnObject *)obj);
             pos = *(Vec *)PTR(obj, 12);
             frame = (int16_t *)PTR(PTR(obj, 8), 12);
             direction.x = frame[2];
@@ -154,7 +154,7 @@ void SF3ObjVehDispatch(uint8_t *msg)
             if (obj[0] & 8)
                 ObjectSoundBlockLoopStart(mVehicleSndData, 0, -1, obj);
             if (MASK & 0xf00)
-                SF3ObjVehSpawnLinkedFire((const struct VehicleSpawnObject *)obj);
+                SF3ObjVehSpawnLinkedFire((struct VehicleSpawnObject *)obj);
             if ((obj[39] & 32) && (obj[0] & 8))
                 ObjectRadarAdd(ID);
         } else if (!(obj[0] & 8)) {

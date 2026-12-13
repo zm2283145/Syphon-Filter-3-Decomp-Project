@@ -74,8 +74,29 @@ branches to `+0x1270` and records its zero-based index within that suffix
 in the low nibble of `gameObjectsInfo[id] + 0x28`. On that path the
 index is 0..5: six 512-byte strides from `+0x1B80` reach `+0x2780`, and
 six 16-byte strides reach each of `+0x27E0` and `+0x2840`. The later
-signed nibble extractions alone allow -8..7. Proving every reader uses a
-live allocated slot still requires tracking other writers and resets.
+signed nibble extractions alone allow -8..7.
+
+The type-9 path at `+0xA8` rejects negative nibbles at `+0xB4` before
+the six indexed access groups at `+0x2F0`, `+0x540`, `+0x5FC`, `+0x790`,
+`+0x7F4` and `+0xF58`. It does not reject 6 or 7 or check that the list
+still names the object. Removal selects either the AI list index or the
+nibble plus five, clears the selected word at `+0x17CC`, then sets the
+nibble to -1 at `+0x1804`. Allocation exhaustion exits at `+0x12FC`
+without writing the nibble; resetting the list does not reset that field.
+
+Using `LevelLoadWorldBin` and `AllocateGOBJ` on the four US DLF world
+tables gives 15/5/2/1 kind-24 objects in AFGHAN1/JUNGLE/LONDON2/LONDON3.
+All 23 start with nibble zero, not -1. Their maximum counts per individual
+sector activation list are 4/1/2/1. That is not a simultaneous activity
+bound. In particular, a fresh zero passes the sign test without proving
+ownership of slot zero. A dispatch-order or active-object proof is still
+needed before treating the guard as a live-slot guarantee.
+
+For PARA physics, GCC 2.7.2's first CSE pass merges the two independent
+stack-address expressions for `w.orientation` (SP+264). The resulting
+value lives across `EGSQuatToMatrixRot` in S0 and is reused for
+`ApplyMatrixLV`. The extra word is not introduced by the assembler or
+delay-slot pass. Changing pointer aliases alone did not remove that reuse.
 
 INTR registration at `+0x13B4` calls exact `INTERACTObjInit`. Its first-ID
 fields for kinds 11 and 107 agree with `PlayerResetActionRecords` at
