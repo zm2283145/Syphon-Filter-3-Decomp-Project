@@ -57271,6 +57271,39 @@
       "source_commit": "c7c38891482ffb56fd05b90e87aa1bce8f8a2489",
       "name_source": "SF2 verified twin (SF2 0x80069EB4 iMovementGobjUpdateCASAfterDisplay, same 2352-byte opcode shape); callees bind to owned SF3 routines of the same names.",
       "source_provenance": "Adapted from MIT SF2 sf2_movement_update_cas_after_display.c (blob 77d7d160169238cbb97a940dd5fe236496515638): weapon record +244 (SF2 +220), SF3 data names. claude match-main round 12. SF2's empty asm keep-live replaced by a second static inline bit-test helper that adjusts its index parameter in place. No register hints, asm statements, volatile or extra flags."
+    },
+    {
+      "name": "iJoystickUpdateMovementDirection",
+      "address": "0x80055B84",
+      "size": 2344,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/i_joystick_update_movement_direction.c",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "ApplyMatrixLV": "0x800F3C60",
+        "EGSGeometry_VectorProjectOnPlane": "0x80028750",
+        "EGSMathFIXMul": "0x80010654",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "GameCameraGetDirectionToTarget": "0x80033DC8",
+        "JoystickIsDirInputDeactivated": "0x800516FC",
+        "OuterProduct12": "0x800F3DC0",
+        "RotMatrixYXZ": "0x800F9938",
+        "gOtherPlayerInfo": "0x8012DD30",
+        "gPlayerInfo": "0x8012D79C",
+        "gameObjectsInfo": "0x80121BFC",
+        "iJoystickGobjShouldAllowTurning": "0x800520F0",
+        "memset": "0x800F6F00",
+        "statusTable": "0x80132B7C",
+        "D_8010D0D8": "0x8010D0D8"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "fa40b1cb76b6a713c609d1393e43b9b767eea4285db66734214a6c1e2b7a0cbe",
+      "source_project": "sf2",
+      "source_commit": "c7c38891482ffb56fd05b90e87aa1bce8f8a2489",
+      "name_source": "SF2 verified twin (SF2 0x80054624 iJoystickUpdateMovementDirection, same 2344-byte opcode shape); main already uses the name for 0x80055B84 in its JoystickProcess call references.",
+      "source_provenance": "Adapted from MIT SF2 sf2_joystick_update_movement_direction.c (blob 94f90f3d932cb79c37333c80a3e528f3b44b7242): joystick record +244, camera +248, SF3 data names. claude match-main round 12. SF2's register asm variable + inline la replaced by a static inline rotate helper; SF2's empty-asm keep-live of the dot product replaced by the plain store (borderline: write-only local dotResult, retail store at 0x80056060). No register hints, asm statements, volatile or extra flags."
     }
   ]
 }
