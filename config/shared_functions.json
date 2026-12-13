@@ -58662,6 +58662,41 @@
         "single-use temporary: 'type' holds gWeaponPickupAmmo[weapon].message_10 for the new-weapon StringTakeObjectMsg call only so the message load is scheduled before the amount load (retail lbu a3 then lh a2); without it 4 words differ",
         "constant local: 'limit = 600' so the armour clamp compares against a register (retail li v0,600; slt) instead of slti 601; without it the clamp block differs (2 words + shift)"
       ]
+    },
+    {
+      "name": "iInterfaceDoScope",
+      "address": "0x80063358",
+      "size": 1156,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/interface_do_scope.c",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=gGobjArray,gMultiPlayerFlag"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gGobjArray": "0x80121C00",
+        "gMultiPlayerFlag": "0x80122374",
+        "D_8013C36C": "0x8013C36C",
+        "D_80117478": "0x80117478",
+        "sprintf": "0x800F3170",
+        "TextIsStringShowing": "0x800A9E44",
+        "TextReplaceString": "0x800AAC9C",
+        "TextAddString": "0x800A9768",
+        "TextChangeStringDuration": "0x800AA4F4",
+        "iModifyTargetAnimateFactor": "0x8005BF44",
+        "rsin": "0x800F9344",
+        "rcos": "0x800F92A4"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "c5f9e2912c7e72c316f5fdcdea0d87ef7ef320539b7960ac609704d04b36c31f",
+      "source_project": "sf3",
+      "name_source": "SF2 iInterfaceDoScope (SF2 claude-match-main sf2_interface_do_scope.c, same routine; REMAINING-US twin SF2 0x8005E8D8); the SF3 iInterfaceSetScopeDoodads row already links iInterfaceDoScope at 0x80063358.",
+      "source_provenance": "Fresh SF3 C (claude match-main rounds 21-22). CLEAN: no register hints, asm, volatile, dummy locals; --expand-div assembler flag as in i_interface_set_scope_doodads. Borderline (listed in marker): x/y reused as step and divisor/multiplier, w/h hold constants (retail div/mult by register), (factor << 3) / 4, local ScPlayer/ScText views."
     }
   ]
 }
