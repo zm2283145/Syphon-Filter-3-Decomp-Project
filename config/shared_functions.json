@@ -58035,6 +58035,31 @@
       "forced_match": [
         "register hint $20 on y_rhs (global-alloc priority 0.4242 vs matrix pointer 0.4235 gives the s3/s4 swap)"
       ]
+    },
+    {
+      "name": "iJoystickUpdateMovement",
+      "address": "0x80053064",
+      "size": 2288,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/i_joystick_update_movement.c",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "D_8010D0A8": "0x8010D0A8",
+        "memset": "0x800F6F00",
+        "RotMatrixYXZ": "0x800F9938",
+        "iJoystickConvertBetweenXZCameraRelativeVectorAndXZWorldVector": "0x80052CAC",
+        "iJoystickGobjIsInRegularOrFallingRunAnimation": "0x80052FF4",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "EGSMathFIXMul": "0x80010654",
+        "CASRequestAction": "0x80043DC4",
+        "MovementGobjRegisterCharacterMovement": "0x8006BA3C",
+        "JoystickIsDirInputDeactivated": "0x800516FC"
+      },
+      "target_sha256": "6cb5e39149379be14eb5f4e43bf451dcde558169a3be345ee21f17a0b5f5c30d",
+      "source_project": "sf3",
+      "name_source": "SF2 counterpart iJoystickUpdateMovement (SF2 0x8004F7F0, inventory twin probable 0.79) with the same callees (iJoystickConvertBetweenXZCameraRelativeVectorAndXZWorldVector, iJoystickGobjIsInRegularOrFallingRunAnimation, MovementGobjRegisterCharacterMovement, JoystickIsDirInputDeactivated).",
+      "source_provenance": "Fresh SF3 decompilation (no SF1/SF2 matched source exists). claude match-main round 18. Natural C: no register hints, asm statements, volatile or extra flags; static inline helpers dirBit (pointer/index parameters modified in place), JmDot, JmFlip(&dot) and a JmJoy struct view of the facing word."
     }
   ]
 }
