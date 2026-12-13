@@ -47,6 +47,9 @@ class AuditForcedTest(unittest.TestCase):
         self.assertIsNone(audit_forced.parse_ranges([["0x10", "0x10"]]))
         self.assertEqual(audit_forced.parse_ranges(["0x10-0x18"]), [(0x10, 0x18)])
 
+    def test_debug_break_is_a_known_kind(self):
+        self.assertIn("debug_break", audit_forced.KINDS)
+
 
 # __asm__ (marker for test_inline_row_field_checks)
 

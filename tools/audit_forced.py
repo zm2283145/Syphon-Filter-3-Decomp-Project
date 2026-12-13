@@ -16,7 +16,8 @@ lw $sp,n($sp)); it is totalled as its own category. The whole call sequence insi
 $a0-$a3 + jal + nop + restore) is NOT original inline asm: such a row must also be forced
 (forced_match naming the construct "scratch_call_asm") and is totalled as forced. Ranges are
 half-open in the row's own address space (MAIN address, or overlay file offset) and must
-lie inside the routine. When the retail image is present (../../analysis/retail/extracted,
+lie inside the routine. "debug_break" (same ground: C cannot emit a lone break) is a
+single break instruction per range, as where the prototype build called an assert. When the retail image is present (../../analysis/retail/extracted,
 local only) every word in a range is decoded and must belong to the declared form.
 This tool prints the totals reported separately from clean C. It
 does not change any credit.
@@ -28,7 +29,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RETAIL = ROOT / "../../analysis/retail/extracted"
-KINDS = ("scratchpad_stack_switch", "scratch_call")
+KINDS = ("scratchpad_stack_switch", "debug_break", "scratch_call")
 
 
 def manifests():
@@ -128,7 +129,10 @@ def check_inline(row, where, errors, cache):
             continue  # retail image not present (CI): structural checks only
         has_jal = any(w >> 26 == 3 for w in words)
         for i, w in enumerate(words):
-            ok = switch_word(w) or (kind == "scratch_call" and call_word(w))
+            if kind == "debug_break":
+                ok = len(words) == 1 and w & 0xFC00003F == 0x0D
+            else:
+                ok = switch_word(w) or (kind == "scratch_call" and call_word(w))
             if not ok:
                 errors.append(f"{where}: retail word 0x{w:08X} at 0x{start + 4 * i:X} is not part of the {kind} macro")
         if kind == "scratchpad_stack_switch" and has_jal:
