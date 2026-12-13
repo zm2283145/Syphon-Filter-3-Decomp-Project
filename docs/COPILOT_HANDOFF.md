@@ -15,8 +15,14 @@ binding, not new MAIN credit. The missing `ib6e4/e3` draft is described below.
 that was not a count of matched bytes. The retained r165 probe emitted
 1,296 (PSX) or 1,284 (CDK). Retail uses a 128-byte frame, block at `sp+72`
 and animation at `sp+76`. The r156 frame is 120 bytes; r165 also reverses
-the two slots. SF1 `16d11e59`'s signed-short ID recovers the `s7`/`s8`
-argument assignments but still narrows into `v1` rather than `a0`.
+the two slots. With PSX 2.7.2 the r135 indexed loops give a 136-byte
+frame, the r156 pointer loops give 120, and using one of each gives 128.
+The r156 object loop with the r135 generator loop, SF1 `16d11e59`'s
+signed-short ID and an explicit resource stride recovers the frame, slots
+and `s7`/`s8` assignments. This 1,272-byte variant matches 259 of 320
+words by sequence but only 15 in place. At `+0x0C` it narrows into `v1`
+before saving `s8`; retail saves `s8` first and narrows in `a0`. The first
+five calls are four bytes early and the next two are eight bytes early.
 
 **MOVIE**: for the existence callback, last result/retry are `0x8014BF44`
 and `0x8014BF40`; prior status/current flag are `0x8014BED0` and
@@ -25,10 +31,18 @@ the five clears are in `BF4C, BF50, BF48, BF58, BF54` order (high half
 `8014`); retry is `BF4C`, new-card flag `BF58`, event `BF54`. Removing
 the constraints on the result pointer and channel/mask restores the saved
 registers. GCC 2.8.1 with `-mno-split-addresses` reproduces the dispatch
-instructions for the 51-entry table at `0x80146A00`, but entries 10 and 50
-point four bytes too far. The callback address low half precedes `UserFuncOpen`
-instead of occupying its delay slot. Splitting addresses misses the switch at
-callback `+0x24`. Equal 680-byte extents are not sufficient.
+instructions for the 51-entry table at `0x80146A00`. The initial four-byte
+displacements of entries 10 and 50 were independent: the address low half
+preceded `UserFuncOpen` instead of occupying its delay slot, while the
+error path copied the return value a second time. Keeping the channel live
+before deriving the state pointer restores the nested branch delay. Keeping
+the error result live separately from the owner and completion flag removes
+the extra copy. Separate raw and tested event values restore the case 50
+store order. As a diagnostic, stock GNU scheduling via the pinned
+`--passthrough` option then gives 680 bytes and all 51 exact destinations,
+but only 158 of 170 words match in place. Seven moves use OR rather than
+ADDU and `+0x1B8..+0x1CC` uses different registers. Splitting addresses
+instead misses the switch at callback `+0x24`. No opcode substitutions.
 
 **BNR**: both OBJ_INTR indirect calls (`+0x580`, `+0xA58`) load the
 zero-initialized `D_80122018`, skip null, and pass the signed object ID
