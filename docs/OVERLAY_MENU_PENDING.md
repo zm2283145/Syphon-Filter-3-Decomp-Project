@@ -81,7 +81,7 @@ Three further SF2 working decomp routines have complete retail MENU bodies:
 
 | Provisional label | MENU offset | Exact C bytes | Retail adaptation |
 | --- | ---: | ---: | --- |
-| `MenuFunction_030C8` | `0x346C` | 80 | heap word, slot offset, loop callee |
+| `iLeaveOptions` | `0x346C` | 80 | heap word, slot offset, loop callee |
 | `MenuFunction_014D4` | `0x1730` | 92 | six calls and menu ID word |
 | `MenuFunction_01F44` | `0x2168` | 96 | state word and loop callee |
 

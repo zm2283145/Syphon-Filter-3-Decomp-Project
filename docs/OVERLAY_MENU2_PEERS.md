@@ -17,7 +17,7 @@ used for separately verified retail `MENU.OVL` bodies:
 | `MenuFunction_021D4` | `0x2360` | 64 | `MENU2_MenuFunction_021D4_2360` |
 | `MenuFunction_01BF4` | `0x1E28` | 64 | `MENU2_MenuFunction_01BF4_1E28` |
 | `MenuFunction_04014` | `0x42A8` | 68 | `MENU2_MenuFunction_04014_42A8` |
-| `MenuFunction_030C8` | `0x33D4` | 80 | `MENU2_MenuFunction_030C8_33D4` |
+| `iLeaveOptions` | `0x33D4` | 80 | `MENU2_iLeaveOptions_33D4` |
 | `MenuFunction_014D4` | `0x16D0` | 92 | `MENU2_MenuFunction_014D4_16D0` |
 | `MenuFunction_01F44` | `0x20D0` | 96 | `MENU2_MenuFunction_01F44_20D0` |
 | `MenuFunction_00980` | `0xC60` | 96 | `MENU2_MenuFunction_00980_0C60` |

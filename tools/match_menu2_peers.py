@@ -27,7 +27,7 @@ def load_manifest():
         "MenuFunction_021D4": ("0x2360", 64, "src/recovered/menu_peer_21d4.c"),
         "MenuFunction_01BF4": ("0x1E28", 64, "src/recovered/menu_peer_1bf4.c"),
         "MenuFunction_04014": ("0x42A8", 68, "src/recovered/menu_peer_4014.c"),
-        "MenuFunction_030C8": ("0x33D4", 80, "src/recovered/menu_peer_30c8.c"),
+        "iLeaveOptions": ("0x33D4", 80, "src/recovered/menu_peer_30c8.c"),
         "MenuFunction_014D4": ("0x16D0", 92, "src/recovered/menu_peer_14d4.c"),
         "MenuFunction_01F44": ("0x20D0", 96, "src/recovered/menu_peer_1f44.c"),
         "MenuFunction_00980": ("0xC60", 96, "src/recovered/menu_peer_0980.c"),

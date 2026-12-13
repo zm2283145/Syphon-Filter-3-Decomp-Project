@@ -50,7 +50,7 @@ extern char MenuFunction_01F0C[];
 extern char MenuFunction_021D4[];
 extern char MenuFunction_02210[];
 extern char MenuFunction_02A34[];
-extern char MenuFunction_030C8[];
+extern char iLeaveOptions[];
 extern char MenuFunction_0379C[];
 extern char MenuFunction_03814[];
 extern char MenuFunction_04D58[];
@@ -192,7 +192,7 @@ unsigned int D_8014F4A0[16] = {
 };
 unsigned int D_8014F4E0[16] = {
     0x00000007, (unsigned int)D_8014F2F0, (unsigned int)MenuFunction_01F0C, (unsigned int)MenuFunction_04E00,
-    (unsigned int)iInitializeOption, (unsigned int)MenuFunction_030C8, (unsigned int)menu2_03A28, 0x00000000,
+    (unsigned int)iInitializeOption, (unsigned int)iLeaveOptions, (unsigned int)menu2_03A28, 0x00000000,
     0x0000000F, (unsigned int)D_8014F390, 0x00000000, 0x00000000,
     (unsigned int)menu2_0649C, 0x00000000, (unsigned int)menu2_03F90, 0x00000000
 };

@@ -49,7 +49,7 @@ extern char D_80150054[];
 extern char MenuFunction_01BCC[];
 extern char MenuFunction_01D20[];
 extern char MenuFunction_021D4[];
-extern char MenuFunction_030C8[];
+extern char iLeaveOptions[];
 extern char MenuOpenSlots_22A8[];
 extern char MenuPickLevelString_6618[];
 extern char MenuSetPendingStateIfActive[];
@@ -204,7 +204,7 @@ unsigned int D_8014F9C4[8] = {
 };
 unsigned int D_8014F9E4[16] = {
     0x00000009, (unsigned int)D_8014F7DC, (unsigned int)menu_01F78, (unsigned int)MenuSetPendingStateIfActive,
-    (unsigned int)iInitializeOption, (unsigned int)MenuFunction_030C8, (unsigned int)menu_03AE8, 0x00000000,
+    (unsigned int)iInitializeOption, (unsigned int)iLeaveOptions, (unsigned int)menu_03AE8, 0x00000000,
     0x0000000F, (unsigned int)D_8014F894, 0x00000000, 0x00000000,
     (unsigned int)menu_068AC, 0x00000000, (unsigned int)menu_04050, 0x00000000
 };

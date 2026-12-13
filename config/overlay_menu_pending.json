@@ -251,7 +251,8 @@
       }
     },
     {
-      "name": "MenuFunction_030C8",
+      "name": "iLeaveOptions",
+      "name_source": "SF2 SYPHON.MAP (co13 menu): iLeaveOptions is the 80-byte routine directly before iRemoveMaps; this 80-byte routine sits directly before the credited iRemoveMaps (MENU +0x346C+80 = +0x34BC, MENU2 +0x33D4+80 = +0x3424) and is the leave callback of the options mode-table entry (iInitializeOption, this routine, iMenuSetOption). Renamed by the publisher (rename only, no bytes; match-ovl round-8 proposal).",
       "scope": "menu_overlay",
       "address": "0x80146000",
       "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256; SF2 offset label is provisional for SF3",
@@ -266,7 +267,7 @@
         "MenuCallee_30C8": "0x80148604"
       },
       "source_provenance": "Independent complete SF3 retail MENU native body at +0x346C, compared against SF2 working decomp C with all fixed instructions retained and genuine address/call fields decoded from retail. Original SF3 symbol spelling unproven; minimum external C views, nominal link anchor only.",
-      "report_unit": "MENU_MenuFunction_030C8_346C"
+      "report_unit": "MENU_iLeaveOptions_346C"
     },
     {
       "name": "MenuFunction_014D4",

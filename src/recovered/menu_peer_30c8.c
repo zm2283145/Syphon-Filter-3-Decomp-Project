@@ -3,7 +3,7 @@
 extern SfAddress menuHeap_30C8;
 extern void MenuCallee_30C8(void *slot);
 
-void MenuFunction_030C8(void)
+void iLeaveOptions(void)
 {
     uint8_t *slot = (uint8_t *)(uintptr_t)(menuHeap_30C8 + 0x6C74);
     int32_t index;
