@@ -126,6 +126,7 @@ void iDamageShowParticle(int32_t id, SfIdsGobj *gobj, int32_t kind, int32_t *pos
             break;
         }
         if ((id == gPlayerInfo->id || (gMultiPlayerFlag && id == sf_gPlayer2Info->id)) && shooter->joy->sniper != 0) {
+            /* FORCED (publisher r10): gGobjArray[id] re-read here and below while shooter holds it; shooter-> is not exact. */
             bits = gGobjArray[id]->joy->bones;
             SF_IDS_POS(aim, gGobjArray[id]->anim->frame);
             aim.y = -aim.y;
@@ -143,6 +144,7 @@ void iDamageShowParticle(int32_t id, SfIdsGobj *gobj, int32_t kind, int32_t *pos
             sf_func_80071C64(id, gobj->id, pos, normal);
             break;
         }
+        /* FORCED (publisher r10): duplicate alias - shooter already holds gGobjArray[id]; from = shooter is not exact. */
         from = gGobjArray[id];
         weapon = SF_IDS_WEAPON(from);
         SF_IDS_POS(seg.p1, from->anim->frame);

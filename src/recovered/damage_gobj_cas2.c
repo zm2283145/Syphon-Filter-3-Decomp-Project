@@ -133,9 +133,12 @@ void DamageGobjCAS2(int16_t id, int16_t from, int16_t by, int32_t amount, int32_
     SfDg2Callback cb;
 
     gobj = gGobjArray[id];
+    /* FORCED (publisher r10): health and gobj->health are mixed below for the same record (reads through gobj->health, writes
+     * through health); either form throughout is not exact. */
     health = gobj->health;
     type = health->type;
     hurt = 1;
+    /* FORCED (publisher r10): '? 1 :' spelling of a boolean or; the plain || form is not exact. */
     isPlayer = gobj == gPlayerInfo ? 1 : gobj == sf_gPlayer2Info;
     if (SF_DG2_IS_PLAYER_ID(from) && gobj->state == 2) {
         NPCDamagedByPC(id);

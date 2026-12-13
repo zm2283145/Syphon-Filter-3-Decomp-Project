@@ -58898,7 +58898,11 @@
       "target_sha256": "d84c0e34903bad2f1c21faacbdfc7767bd16afb6d784012b634b4ee86f174975",
       "source_project": "sf2",
       "name_source": "SF2 verified twin iDamageShowParticle (SF2 SYPHON.MAP disc8_1 prototype 0x80086AC0; same 24-case surface-kind switch and callee set)",
-      "source_provenance": "Ported from MIT SF2 claude-main src/recovered/sf2_claude_main_b_r3.c (SF2 matcher B fresh C). SF3 deltas written as C: joystick record offsets +228/+540/+548, weapon ids 30 and 16/17, sound volume 0x640, object sounds 13/15/17, no level-19 splash variant, no glass-kind sound select. SF2 asm-label externs and parameter cast macros replaced by plain externs and typed parameters. claude match-ovl round 18. CLEAN: no register variables, asm, volatile or forcing constructs."
+      "source_provenance": "Ported from MIT SF2 claude-main src/recovered/sf2_claude_main_b_r3.c (SF2 matcher B fresh C). SF3 deltas written as C: joystick record offsets +228/+540/+548, weapon ids 30 and 16/17, sound volume 0x640, object sounds 13/15/17, no level-19 splash variant, no glass-kind sound select. SF2 asm-label externs and parameter cast macros replaced by plain externs and typed parameters. claude match-ovl round 18; delivered CLEAN, flagged forced by the publisher (r10). Borderline, not flagged: SF_IDS_WEAPON statement-expression and SF_IDS_POS copy macros, tbl/aim copies of the D_80121ED0 / D_8010D664 initialisers.",
+      "forced_match": [
+        "duplicate-alias local (publisher r10): from = gGobjArray[id] while shooter already holds gGobjArray[id] on the same path; from = shooter is not exact",
+        "re-read while a local holds the value (publisher r10): sniper branch reads gGobjArray[id]->joy->bones and gGobjArray[id]->anim->frame while shooter holds gGobjArray[id]; shooter-> is not exact"
+      ]
     },
     {
       "name": "DamageGobjCAS2",
@@ -58952,7 +58956,11 @@
       "target_sha256": "4d01261be6022937db485956d2185aa03017490191992592af9f0d22f9a7e019",
       "source_project": "sf2",
       "name_source": "SF2 verified twin DamageGobjCAS2 (SF2 SYPHON.MAP disc8_1 prototype 0x80087DF0; same hit/armour/kill flow and callee set)",
-      "source_provenance": "Ported from MIT SF2 claude-main src/recovered/sf2_claude_main_b_r3b.c (SF2 matcher B fresh C). SF3 deltas written as C: weapon-18 hand-off to iDamageTerrainType18, joystick weapon +228 / onFire +1408, SF3 weapon ids, hit songs 27/42, options-record index helper (record 0 below level 29), move mode 3 for model 93, level 2 final message test. Plain file-scope types and externs. claude match-ovl round 19. CLEAN: no register variables, asm, volatile or forcing constructs; borderline (judged clean): SfDg2OptionsIndex inline helper (needed: an inline ?: index is folded into per-arm byte offsets), mixed health-local / gobj->health accesses (each reload follows a call)."
+      "source_provenance": "Ported from MIT SF2 claude-main src/recovered/sf2_claude_main_b_r3b.c (SF2 matcher B fresh C). SF3 deltas written as C: weapon-18 hand-off to iDamageTerrainType18, joystick weapon +228 / onFire +1408, SF3 weapon ids, hit songs 27/42, options-record index helper (record 0 below level 29), move mode 3 for model 93, level 2 final message test. Plain file-scope types and externs. claude match-ovl round 19. CLEAN: no register variables, asm, volatile or forcing constructs; borderline (judged clean): SfDg2OptionsIndex inline helper (needed: an inline ?: index is folded into per-arm byte offsets), mixed health-local / gobj->health accesses (each reload follows a call). Publisher r10 screen: flagged forced (below); the (uint8_t)(gobj->state - 1) < 2 range tests are style only (state == 1 || state == 2 is also exact).",
+      "forced_match": [
+        "duplicate-alias access (publisher r10): the health local and gobj->health are mixed for the same record, including in one statement (reads through gobj->health, writes through health); all-health or all-gobj->health is not exact",
+        "unnatural boolean spelling (publisher r10): isPlayer = gobj == gPlayerInfo ? 1 : gobj == sf_gPlayer2Info; the plain || form is not exact"
+      ]
     }
   ]
 }
