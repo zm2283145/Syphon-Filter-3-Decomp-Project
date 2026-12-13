@@ -57535,6 +57535,37 @@
         "empty asm statements (9 from SF2 + 1 memory barrier added for SF3)",
         "hand-computed byte-offset accessor macros (I16/U16/I32/U32/PTR)"
       ]
+    },
+    {
+      "name": "sf_func_8006089C",
+      "address": "0x8006089C",
+      "size": 980,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/sf_func_8006089c.c",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "iModifyAnimateFactor": "0x8005ED6C",
+        "iInterfaceHUDColor": "0x80059504",
+        "SysPlaySong": "0x8008FA58",
+        "EGSDisplayBuildLineF": "0x80012D8C",
+        "EGSDisplayAddPoly": "0x80012960",
+        "iDeleteDoodads": "0x80058DEC",
+        "D_80121E6A": "0x80121E6A",
+        "D_80121E6C": "0x80121E6C"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "c6c373147e9d077ab886b545619617f731521452048467ec70f28bb44d8bf2b0",
+      "name_source": "Neutral address label: SF3-only interface mode-5 scope overlay callback (no SF1/SF2 twin); third routine of inventory unit 0x8005F7A4.",
+      "source_provenance": "Fresh C reconstructed from SF3 US retail, claude match-main rounds 11-13 (iface mode-5 animation, static inline atLeast/atMost clamps, /12 divides). FORCED (owner rule 2026-12-13, last resort): one register-bound local and one empty asm keep-live; best natural 8 words.",
+      "forced_match": [
+        "register variable binding (1: level*16 local l16 in $12/t4)",
+        "empty asm statement (1: keep-live of l16 after the clamps)"
+      ]
     }
   ]
 }
