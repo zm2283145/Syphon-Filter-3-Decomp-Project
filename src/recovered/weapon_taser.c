@@ -9,9 +9,10 @@
  * sf2_weapon_taser.c; REMAINING-US twin SF2 0x80062358 probable 0.61; SF3 PLAYERObjDispatch already links WeaponTaser here).
  * Written as SF3 C following the SF2 WeaponTaser logic (itself unforced, oriented on SF1's matched WeaponTaser) with SF3
  * offsets (player sniper record at +0x218, camtroller arg +0xFC, camera +0xF8). No register hints, asm, volatile or dummy
- * locals. WtBit is the game's tagged-pointer bit test; WtFriendly/WtDmg/WtK are honest helpers. */
+ * locals. FORCED: 3 constructs flagged by the publisher (round 8): WtPl view, integer address arithmetic, list re-read. WtBit is the game's tagged-pointer bit test; WtFriendly/WtDmg/WtK are honest helpers. */
 typedef struct WtVec { int32_t x, y, z, pad; } WtVec;
 typedef struct WtGobj { uint8_t pad00[2]; int16_t id; uint8_t pad04[8]; WtVec *move; uint32_t *bits; uint8_t *target; int16_t *health; uint32_t *npc; uint8_t *player; uint8_t pad24[2]; uint8_t state; } WtGobj;
+/* FORCED (publisher r8): one-field struct view for the player sniper word +0x21C, which is also read as *(int32_t *)(sn + 4). */
 typedef struct WtPl { uint8_t pad000[0x21c]; int32_t sniper; } WtPl;
 typedef struct WtWeapon { uint32_t w0; uint32_t w4; int16_t h8; int16_t kind; uint32_t w12a : 6; uint32_t near_damage : 10; uint32_t far_damage : 10; uint32_t w12b : 6; uint8_t pad16[20]; } WtWeapon;
 typedef struct WtSys { int16_t mode; } WtSys;
@@ -60,6 +61,7 @@ static inline uint8_t WtFriendly(WtGobj *g)
     uint8_t *info;
 
     if (g == gPlayerInfo || g == gPlayer2Info
+        /* FORCED (publisher r8): integer address arithmetic; 'gameObjectsInfo + g->id * 76' does not match */
         || ((info = (uint8_t *)(g->id * 76 + (uintptr_t)gameObjectsInfo))[42] != 65 && (*(uint16_t *)(info + 36) & 0x4000)))
         r = 1;
     return r;
@@ -158,6 +160,7 @@ void WeaponTaser(WtGobj *gobj, uint8_t fire)
                         if (gameObjectsInfo[w->id * 76 + 42] == 41)
                             stop = 1;
                         else
+                            /* FORCED (publisher r8): re-reads the list entry instead of w; 'w->id' does not match */
                             DamageGOBJ(gobj->id, gobj->id, ((WtGobj **)(sn + 0x7c))[i]->id, WtDmg(gWeaponInfo[23].near_damage), 16);
                     }
                 }

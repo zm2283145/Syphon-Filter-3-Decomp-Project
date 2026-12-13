@@ -58552,7 +58552,7 @@
       "target_sha256": "c443834550711b2407ebd8cb77c4523d116dd873621f3df217dd93d75da242f0",
       "source_project": "sf3",
       "name_source": "SF2 PLAYERObjDispatch (SF2 prototype PSRM0135.10 SYPHON.MAP name; SF2 retail 0x8003A568 4,244 B credited in SF2 claude-match-main sf2_player_obj_dispatch.c; REMAINING-US twin SF2 proto 0x80039F5C probable 0.72): same message set, same 45-entry jump table shape (messages 2..46), same callees (CASRequestAction, UseItemAdd/Release, JoystickSetCamtrollerMode*, CameraSetTarget radio setup).",
-      "source_provenance": "SF3 C written following the SF2 PLAYERObjDispatch logic (SF2 source unforced). claude match-main round 20; submitted as CLEAN, landed FORCED: 2 constructs flagged by the publisher in round 8 (see forced_match). No register hints, asm, volatile, dummy locals or extra flags.",
+      "source_provenance": "SF3 C written following the SF2 PLAYERObjDispatch logic (SF2 source unforced). claude match-main round 20; submitted as CLEAN, landed FORCED: 2 constructs flagged by the publisher in round 8 (see forced_match). No register hints, asm, volatile, dummy locals or extra flags.",
       "forced_match": [
         "duplicate access form (publisher r8): one-field struct view PoPl for the single player-record word +0x34 ('((PoPl *)gobj->player)->f34 |= 1'); every other player-record access is a byte offset; the plain offset form does not match",
         "arithmetic spelled out (publisher r8): 'ticks = r - r / 5 * 5' instead of 'r % 5' (same meaning; r % 5 does not match)"
@@ -58616,7 +58616,12 @@
       "target_sha256": "9781183e3818643cf4eb1bb5abd97687a313e6713fee3b8231fb7212a7e6500e",
       "source_project": "sf3",
       "name_source": "SF2/SF1 WeaponTaser (SF2 prototype SYPHON.MAP name; SF2 retail 0x80064A74 credited in SF2 claude-match-main sf2_weapon_taser.c; REMAINING-US twin SF2 0x80062358 probable 0.61): same fire/hold/release structure, same callees (SniperGetTarget, ParticleTaserSetTarget, ParticleTaser, DamageShowFlakJacketMsg, NPCSoundGobj, JoystickSetCamtrollerModeInteraction/Taser, ParticleTaserRetract); the SF3 PLAYERObjDispatch row already links WeaponTaser at 0x80066E58.",
-      "source_provenance": "SF3 C written following the SF2 WeaponTaser logic (SF2 source unforced) with SF3 offsets. claude match-main round 21. CLEAN: no register hints, asm, volatile, dummy locals or extra flags."
+      "source_provenance": "SF3 C written following the SF2 WeaponTaser logic (SF2 source unforced) with SF3 offsets. claude match-main round 21. submitted CLEAN, landed FORCED (3 constructs flagged by the publisher in round 8, see forced_match); no register hints, asm, volatile, dummy locals or extra flags.",
+      "forced_match": [
+        "duplicate access form (publisher r8): one-field struct view WtPl for the player sniper word +0x21C (also read as *(int32_t *)(sn + 4)); the byte-offset form does not match",
+        "integer address arithmetic (publisher r8): WtFriendly computes the object-info record as (uint8_t *)(g->id * 76 + (uintptr_t)gameObjectsInfo); the pointer form does not match",
+        "duplicate access form (publisher r8): DamageGOBJ argument re-reads ((WtGobj **)(sn + 0x7c))[i]->id although w holds that entry; w->id does not match"
+      ]
     }
   ]
 }
