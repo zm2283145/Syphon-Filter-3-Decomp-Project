@@ -5,9 +5,9 @@
  * heights and two alternating light sources in its own data; the module base is
  * reserved in $s7 throughout.
  *
- * FORCED: three constructs (see the FORCED comments below): the eight-byte
- * distance record, one integer-arithmetic record address and one empty asm
- * memory barrier. */
+ * FORCED: four constructs (see the FORCED comments below): the eight-byte
+ * distance record, a single-use temporary for the damage amount, one
+ * integer-arithmetic record address and one empty asm memory barrier. */
 void SF3ObjFnpcDispatch(uint8_t *msg)
 {
     typedef struct { int32_t x, y, z, pad; } Vec;
@@ -117,17 +117,15 @@ void SF3ObjFnpcDispatch(uint8_t *msg)
         int32_t found;
         int32_t fixedTarget, current, changing;
         uint8_t *data;
-        uint8_t *initialData;
         if (BITS.index < 0)
             return;
         found = 0;
         if (HEALTH(obj) <= 0)
             return;
-        initialData = DATA;
-        current = H(initialData, 0);
-        POS(position, obj);
+        current = H(DATA, 0);
         changing = 0;
-        data = initialData;
+        data = DATA;
+        POS(position, obj);
         if ((ANIM(link)[10]&16) && W(DATA, 0xe4) == (gExeTick&1))
             RESET_LIGHT();
         if ((FLAGS&1) != (gExeTick&1))
@@ -153,13 +151,7 @@ void SF3ObjFnpcDispatch(uint8_t *msg)
                 target.y = W(ROW(current), 28);
                 target.z = W(ROW(current), 32);
             }
-            {
-                uint8_t *frame = FRAME(obj);
-                point.x = W(frame, 20);
-                point.y = W(frame, 24);
-                point.z = W(frame, 28);
-                point.y = -point.y;
-            }
+            POS(point, obj);
             EGSGeometry_GetFuzzyDistancePoint2Point(&target.x, &point.x, &distance);
             /* Follow linked level records until the target is within range. */
             if (!ObjectNightVisionGetState() && distance < NPCGetVisibilityDistance(2)) {
@@ -183,8 +175,7 @@ void SF3ObjFnpcDispatch(uint8_t *msg)
             }
         }
         if (found) {
-            int32_t slot;
-            int32_t fields = FLAGS;
+            int32_t slot = BITS.index;
             uint8_t *other;
             int32_t time;
             W(data, 0x4c) = target.x;
@@ -192,7 +183,6 @@ void SF3ObjFnpcDispatch(uint8_t *msg)
             W(data, 0x54) = target.z;
             W(data, 0) |= 0x20000;
             W(data, 0) |= 0x100000;
-            slot = (fields<<28)>>28;
             POS(aim, obj);
             aim.x = target.x - aim.x;
             aim.y = target.y - aim.y;
@@ -249,10 +239,7 @@ void SF3ObjFnpcDispatch(uint8_t *msg)
                 H(DATA, 0x3e) += 56 + ((BITS.bonus-1)<<5);
             {
                 int32_t source = ID;
-                int32_t flags = W(ROW(source), 40);
-                
-                if (!(flags & 0x1000)) {
-
+                if (!(W(ROW(source), 40) & 0x1000)) {
                     SysPostMessage(1, 2, 0xffff, 0xffff, 0xe0000|(uint16_t)source, 0, 0, 0);
                     FLAGS |= 0x1000;
                 }
@@ -322,7 +309,10 @@ void SF3ObjFnpcDispatch(uint8_t *msg)
                         EGSDisplayPointSourceParams((uint8_t *)light, 400, ITEM.color);
                         EGSDisplayPointSourceOn(&light->state);
                         if (H(data, 0x3e)>120 && !(FLAGS&0x2000) && obj[0] != 24) {
-                            int32_t amount, result;
+                            /* FORCED: single-use temporary; computing the amount before the
+                             * call (not inside the argument list) keeps retail's evaluation
+                             * order (the call form evaluates ID/current first: 16 bytes short). */
+                            int32_t result;
                             H(data, 0x3e) = 120;
                             H(data, 0) = current;
                             result = ITEM.damage == 1022 ? -2 : ITEM.damage;
@@ -437,13 +427,7 @@ void SF3ObjFnpcDispatch(uint8_t *msg)
         if (FLAGS&0x200)
             ObjectRadarRemove(ID);
         {
-            int32_t *list = npcList;
-            int32_t *entry;
-            if (PTR(obj, 28))
-                entry = &list[(W(PTR(obj, 28), 12)<<20)>>28];
-            else
-                entry = &list[BITS.index+5];
-            *entry = -1;
+            npcList[PTR(obj, 28) ? (W(PTR(obj, 28), 12)<<20)>>28 : BITS.index+5] = -1;
         }
         FLAGS |= 15;
         if (ID == H(PTR(gPlayerInfo, 20), 0)) {
