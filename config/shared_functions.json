@@ -58357,6 +58357,118 @@
       "forced_match": [
         "duplicate extern alias: hitArg declared as a second name of D_80138644 (asm label) and passed only to the attacker-branch iDamageGetDir call; with &D_80138644 gcc CSEs the address into the preceding .x store (sw v0,0(a0); retail stores .x through lui at) - 2 words"
       ]
+    },
+    {
+      "name": "EGSDisplaySort",
+      "address": "0x800142F4",
+      "size": 3316,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/egs_display_sort.c",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gSystemState,D_80121ADC,D_80121AE0,contactList,GsOUT_PACKET_P,gImagePtr"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gCameraArray": "0x80123660",
+        "gOtbl": "0x80123270",
+        "gImages": "0x80125E38",
+        "gImagePtr": "0x80121A7C",
+        "D_8010F0AC": "0x8010F0AC",
+        "gOutPacket": "0x801221EC",
+        "screenIndex": "0x8012195E",
+        "bufferIndex": "0x80121960",
+        "tableIndex": "0x80121962",
+        "gDisplayFrameCounter": "0x80121940",
+        "D_801219C4": "0x801219C4",
+        "D_80122224": "0x80122224",
+        "lastMessage": "0x80122218",
+        "packetOverflow": "0x8012199C",
+        "D_801221FC": "0x801221FC",
+        "D_80121ADC": "0x80121ADC",
+        "D_80121AE0": "0x80121AE0",
+        "gSystemState": "0x80121B88",
+        "gFlashlightList": "0x80121964",
+        "D_80122230": "0x80122230",
+        "D_80122238": "0x80122238",
+        "D_80124050": "0x80124050",
+        "gTextureAnimationList": "0x8012197C",
+        "D_80121A00": "0x80121A00",
+        "cameraDefaultParameters": "0x80141430",
+        "GsWSMATRIX": "0x80141450",
+        "sf_view_801228E4": "0x801228E4",
+        "sf_view_flag_801235B0": "0x801235B0",
+        "D_80123620": "0x80123620",
+        "gCameraID": "0x80121944",
+        "gCurrentCamera": "0x80121946",
+        "contactList": "0x801236EC",
+        "gFlashEffect": "0x80121970",
+        "gTerrainFog": "0x80121958",
+        "gTerrainFogEnable": "0x8012194C",
+        "D_80123744": "0x80123744",
+        "GsOUT_PACKET_P": "0x80142EDC",
+        "gPacketAreaSize": "0x801219A4",
+        "reserveMore": "0x8012196E",
+        "sf_fog_scrim_info_word": "0x80122200",
+        "D_8012195C": "0x8012195C",
+        "gFogFlashlight": "0x80123510",
+        "D_80121998": "0x80121998",
+        "gMaxPackets": "0x8012223C",
+        "D_80121984": "0x80121984",
+        "D_80121A04": "0x80121A04",
+        "dTicks": "0x80121988",
+        "EGSDisplayCheckInterruptQueue": "0x800138CC",
+        "GsSetWorkBase": "0x800F3160",
+        "ratan2": "0x800F2FC0",
+        "EGSDisplayRunTextureAnimations": "0x80013024",
+        "GsInitCoordinate2": "0x800F6D60",
+        "EGSListFlush": "0x80026650",
+        "CreateMonitorAnimList": "0x80018210",
+        "GsSetView2": "0x800F6F70",
+        "GsClearOt": "0x800F66B8",
+        "GsSetProjection": "0x800F3140",
+        "GsSetLightMode": "0x800F6638",
+        "GsSetFogParam": "0x800F7610",
+        "EGSDisplaySetGTEAmbient": "0x8001AE3C",
+        "iEGSDisplaySort": "0x80013154",
+        "iEGSDisplaySortScreenWashOut": "0x80013C90",
+        "iEGSDisplaySortScreenIRLight": "0x80013D04",
+        "EGSDisplaySortFogScrim": "0x80013D44",
+        "EGSDisplayFlashlightInit": "0x80017A80",
+        "EGSDisplayFlashlightFrame": "0x80017AD4",
+        "EGSDisplayFlashlightParams": "0x80017AE8",
+        "EGSDisplayFlashlightOn": "0x80017AF8",
+        "FogFlashlightOff": "0x800142CC",
+        "EGSDisplayQueueInterrupt": "0x800137C8",
+        "EGSDisplayFogSort": "0x80014258",
+        "VSync": "0x800F7660",
+        "DrawSync": "0x800F4098",
+        "rand": "0x800F6F60",
+        "EGSDeviceRender": "0x80021BA8",
+        "AddPrim": "0x800F6F20"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "1f96d947e1ba8104ec92141a311b536cab9522e8a3dac95c86ebd43dc65539f1",
+      "source_project": "sf3",
+      "name_source": "SF2 EGSDisplaySort (SF2 prototype SYPHON.MAP name; SF2 retail 0x8001413C 3,332 B credited in SF2 claude-match-main sf2_egs_display_sort.c; REMAINING-US twin SF2 proto 0x80013F5C probable 0.70); SF3 name map already lists EGSDisplaySort 0x800142F4. Same call sequence and data layout (camera stride 480, flashlight entries, image records).",
+      "source_provenance": "SF3 C written from the SF2 EGSDisplaySort logic (SF2's empty asm barrier not used). claude match-main round 20. FORCED (1 construct). Original inline asm: scratchpad stack switch only (SF_SCRATCHPAD_CALL; the EGSDisplayFogSort call is C).",
+      "forced_match": [
+        "duplicate-alias local: 'lv' second name for the IR image record pointer (retail s7 copy used by the in-loop mark reload; natural form 3,264 B, movie not spilled)"
+      ],
+      "original_inline_asm": "scratchpad_stack_switch",
+      "original_inline_asm_ranges": [
+        [
+          "0x80014CB4",
+          "0x80014CC4"
+        ],
+        [
+          "0x80014CCC",
+          "0x80014CD4"
+        ]
+      ]
     }
   ]
 }
