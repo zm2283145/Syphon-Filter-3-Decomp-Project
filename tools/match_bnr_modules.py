@@ -76,6 +76,38 @@ def verify_indexed_word_load(body, sites, address, sections):
     check(((upper & 0xFFFF) << 16) + low, address, "BNR MAIN indexed word load address")
 
 
+MAIN_ACCESS_SHAPES = {"load_sbyte": (0x20, 1), "load_byte": (0x24, 1), "load_halfword": (0x21, 2),
+                      "load_uhalfword": (0x25, 2), "load_word": (0x23, 4),
+                      "store_byte": (0x28, 1), "store_halfword": (0x29, 2), "store_word": (0x2B, 4)}
+
+
+def main_addend(value):
+    """Byte offset of a referenced field or element from its bound MAIN symbol."""
+    if type(value) is not int or not 0 <= value < 0x8000:
+        raise ValueError(f"Invalid BNR MAIN reference addend: {value!r}")
+    return value
+
+
+def verify_main_indexed_access(body, sites, address, section, kind):
+    """lui base,%hi(SYM+N); addu base,base,index; op r,%lo(SYM+N)(base): a field of an indexed MAIN array."""
+    if kind not in MAIN_ACCESS_SHAPES:
+        raise ValueError(f"Unknown BNR MAIN access: {kind!r}")
+    opcode, width = MAIN_ACCESS_SHAPES[kind]
+    upper_site, add_site, access_site = sites
+    upper, add, access = (word(body, site) for site in sites)
+    base = (upper >> 16) & 31
+    sources = {(add >> 21) & 31, (add >> 16) & 31}
+    if (add_site != upper_site + 4 or access_site != add_site + 4 or address & (width - 1)
+            or not int(section["start"], 16) <= address <= int(section["end"], 16) - width
+            or upper >> 26 != 15 or (upper >> 21) & 31 or not base
+            or add >> 26 or (add & 0x7FF) != 0x21 or ((add >> 11) & 31) != base
+            or base not in sources or len(sources) != 2 or 0 in sources
+            or access >> 26 != opcode or ((access >> 21) & 31) != base):
+        raise ValueError(f"Invalid BNR MAIN indexed {kind}")
+    low = (access & 0x7FFF) - (access & 0x8000)
+    check(((upper & 0xFFFF) << 16) + low, address, "BNR MAIN indexed access address")
+
+
 def verify_main_direct_access(body, sites, address, section, kind):
     shapes = {"load_sbyte": (0x20, 1), "load_byte": (0x24, 1), "load_halfword": (0x21, 2),
               "load_uhalfword": (0x25, 2), "load_word": (0x23, 4),
@@ -119,7 +151,8 @@ def init_calls(row):
     if not primary:
         return ()
     alternate = primary.get("alternate")
-    return (primary, alternate) if alternate else (primary,)
+    extra = tuple({"symbol": primary["symbol"], "site": site} for site in primary.get("additional_sites", []))
+    return ((primary, alternate) if alternate else (primary,)) + extra
 
 
 def verify_init_guard(row, body):
@@ -172,6 +205,17 @@ def verify_init_guard(row, body):
                 or {offset: target for offset, target in branches.items() if guard < target < end}
                 != {selector: alternate}):
             raise ValueError("Unverified alternate BNR INIT call")
+    additional = init_call.get("additional_sites", [])
+    if additional:
+        # Further calls of the same INIT routine inside the guarded message-2 body
+        # (OBJ_FNPC creates its linked second object in the same handler).
+        end = branch_target(branch, guard)
+        if (len(set(additional)) != len(additional) or site in additional
+                or not all(type(extra) is int and not extra & 3 and guard < extra and extra + 4 < end
+                           for extra in additional)):
+            raise ValueError("Invalid additional BNR INIT call site")
+        for extra in additional:
+            word(body, extra + 4)
     word(body, site + 4)
     return site
 
@@ -327,19 +371,21 @@ def verify_body(row, body, local_targets=None, word_sections=None, bss=None):
     bss_indexed = row.get("main_bss_indexed_word_loads", {})
     bss_direct = row.get("main_bss_direct_accesses", {})
     bss_addresses = row.get("main_bss_word_addresses", {})
+    bss_indexed_fields = row.get("main_bss_indexed_accesses", {})
     code_addresses = row.get("main_code_addresses", {})
     guarded_calls = init_calls(row)
     initialized = row.get("main_initialized_accesses", {})
     references = (row["call_sites"], initialized, stores, indexed, addresses, loads, bss_indexed, bss_direct,
-                  bss_addresses, code_addresses, {call["symbol"] for call in guarded_calls})
+                  bss_addresses, bss_indexed_fields, code_addresses, {call["symbol"] for call in guarded_calls})
     bindings = set().union(*references)
     check(bindings, set(row["linker_symbols"]), "BNR named symbol bindings")
     bss_value_and_address = set(bss_direct) & set(bss_addresses)
     if len(bindings) + len(bss_value_and_address) != sum(map(len, references)):
         raise ValueError("BNR symbol cannot bind more than one reference type")
-    if initialized or stores or indexed or addresses or loads or bss_indexed or bss_direct or bss_addresses:
+    if (initialized or stores or indexed or addresses or loads or bss_indexed or bss_direct or bss_addresses
+            or bss_indexed_fields):
         scope = main_data_scope()
-    if bss is None and (stores or bss_indexed or bss_direct or bss_addresses):
+    if bss is None and (stores or bss_indexed or bss_direct or bss_addresses or bss_indexed_fields):
         start = scope["sections"][-1]["end"]
         bss = next(section for section in scope["excluded"] if section["start"] == start)
     if stores or bss_direct or initialized:
@@ -375,8 +421,20 @@ def verify_body(row, body, local_targets=None, word_sections=None, bss=None):
         if len(set(map(tuple, sites))) != len(sites):
             raise ValueError(f"Duplicate BNR MAIN BSS address sites: {symbol}")
         for site in sites:
-            verify_direct_word_reference(body, site, int(row["linker_symbols"][symbol], 16),
+            # [upper, lower] forms SYM; [upper, lower, N] forms SYM+N (an element or field address).
+            addend = main_addend(site[2]) if len(site) == 3 else 0
+            verify_direct_word_reference(body, site[:2], int(row["linker_symbols"][symbol], 16) + addend,
                                          (bss,), 0x09)
+    used_indexed = set()
+    for symbol, entries in bss_indexed_fields.items():
+        if not entries:
+            raise ValueError(f"Missing BNR MAIN BSS indexed access sites: {symbol}")
+        for kind, upper_site, add_site, access_site, addend in entries:
+            if access_site in used_indexed:
+                raise ValueError(f"Duplicate BNR MAIN indexed access site: {access_site:#x}")
+            verify_main_indexed_access(body, (upper_site, add_site, access_site),
+                                       int(row["linker_symbols"][symbol], 16) + main_addend(addend), bss, kind)
+            used_indexed.add(access_site)
     for entries, opcode in ((addresses, 0x09), (loads, 0x23)):
         for symbol, evidence in entries.items():
             sites = (evidence["sites"], *evidence.get("additional_sites", []))

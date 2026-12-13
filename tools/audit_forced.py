@@ -36,6 +36,7 @@ def manifests():
     yield ROOT / "config/shared_functions.json", "MAIN"
     for path in sorted((ROOT / "config").glob("overlay_*.json")):
         yield path, "OVERLAY"
+    yield ROOT / "config/bnr_module_scope.json", "OVERLAY"  # OBJ_*.BNR rows under modules[].functions
 
 
 def rows(data):
@@ -45,6 +46,9 @@ def rows(data):
                 for item in value:
                     if isinstance(item, dict) and "name" in item:
                         yield item
+                        for function in item.get("functions", []) if isinstance(item.get("functions"), list) else []:
+                            if isinstance(function, dict) and "name" in function:
+                                yield function
 
 
 def switch_word(w):
