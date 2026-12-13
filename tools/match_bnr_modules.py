@@ -96,6 +96,36 @@ def verify_main_direct_access(body, sites, address, section, kind):
     check(((upper & 0xFFFF) << 16) + low, address, "BNR MAIN access address")
 
 
+def initialized_record(symbol, evidence):
+    """Size and access list of a "main_initialized_field_accesses" entry."""
+    if (type(evidence) is not dict or set(evidence) != {"size", "accesses"}
+            or type(evidence["size"]) is not int or not 0 < evidence["size"] <= 0x8000
+            or not isinstance(evidence["accesses"], list) or not evidence["accesses"]):
+        raise ValueError(f"Invalid BNR initialized MAIN record: {symbol}")
+    for entry in evidence["accesses"]:
+        if (not isinstance(entry, list) or len(entry) != 4 or type(entry[3]) is not int
+                or not 0 <= entry[3] < evidence["size"]):
+            raise ValueError(f"Invalid BNR initialized MAIN field access: {symbol}")
+    return evidence["size"], evidence["accesses"]
+
+
+def verify_initialized_record_owners(symbol, address, size, owners, native):
+    """The record must be exactly covered by contiguous initialized MAIN data owners whose bytes match retail."""
+    cursor, section = address, None
+    for owner in sorted(owners, key=lambda owner: int(owner["address"], 16)):
+        start = int(owner["address"], 16)
+        if start + owner["size"] <= address or start >= address + size:
+            continue
+        if start != cursor or (section is not None and owner["section"] != section):
+            raise ValueError(f"BNR initialized MAIN record not covered by contiguous owners: {symbol}")
+        section = owner["section"]
+        check(sha256(native(start, owner["size"])), owner["target_sha256"],
+              "BNR initialized MAIN record owner SHA256")
+        cursor = start + owner["size"]
+    if cursor != address + size or section not in ("data", "sdata"):
+        raise ValueError(f"BNR initialized MAIN record not covered by contiguous owners: {symbol}")
+
+
 def local_call_targets(row, by_name, code_end):
     targets = {}
     for symbol in row.get("local_call_sites", {}):
@@ -330,23 +360,25 @@ def verify_body(row, body, local_targets=None, word_sections=None, bss=None):
     code_addresses = row.get("main_code_addresses", {})
     guarded_calls = init_calls(row)
     initialized = row.get("main_initialized_accesses", {})
+    initialized_fields = row.get("main_initialized_field_accesses", {})
     references = (row["call_sites"], initialized, stores, indexed, addresses, loads, bss_indexed, bss_direct,
-                  bss_addresses, code_addresses, {call["symbol"] for call in guarded_calls})
+                  bss_addresses, code_addresses, {call["symbol"] for call in guarded_calls}, initialized_fields)
     bindings = set().union(*references)
     check(bindings, set(row["linker_symbols"]), "BNR named symbol bindings")
     bss_value_and_address = set(bss_direct) & set(bss_addresses)
     if len(bindings) + len(bss_value_and_address) != sum(map(len, references)):
         raise ValueError("BNR symbol cannot bind more than one reference type")
-    if initialized or stores or indexed or addresses or loads or bss_indexed or bss_direct or bss_addresses:
+    if (initialized or stores or indexed or addresses or loads or bss_indexed or bss_direct or bss_addresses
+            or initialized_fields):
         scope = main_data_scope()
     if bss is None and (stores or bss_indexed or bss_direct or bss_addresses):
         start = scope["sections"][-1]["end"]
         bss = next(section for section in scope["excluded"] if section["start"] == start)
+    used_sites = set()
     if stores or bss_direct or initialized:
         accesses = {symbol: [["store_word", *sites]] for symbol, sites in stores.items()}
         accesses.update(bss_direct)
         accesses.update(initialized)
-        used_sites = set()
         for symbol, entries in accesses.items():
             if not entries:
                 raise ValueError(f"Missing BNR MAIN access sites: {symbol}")
@@ -363,6 +395,22 @@ def verify_body(row, body, local_targets=None, word_sections=None, bss=None):
                     raise ValueError(f"Duplicate BNR MAIN access site: {access_site:#x}")
                 verify_main_direct_access(body, (upper_site, access_site), address, section, kind)
                 used_sites.add(access_site)
+    for symbol, evidence in initialized_fields.items():
+        # lui r,%hi(SYM+N); op x,%lo(SYM+N)(r): a field at byte N of an initialized MAIN record of
+        # "size" bytes (OBJ_INTR's player action records). The extent and owners are checked natively.
+        size, entries = initialized_record(symbol, evidence)
+        address = int(row["linker_symbols"][symbol], 16)
+        sections = scope["sections"] if word_sections is None else word_sections
+        stored = any(entry[0].startswith("store_") for entry in entries)
+        if not any(int(s["start"], 16) <= address and address + size <= int(s["end"], 16)
+                   and not (stored and s.get("id") == "rdata") for s in sections):
+            raise ValueError(f"BNR initialized MAIN record outside writable initialized data: {symbol}")
+        extent = {"start": hex(address), "end": hex(address + size)}
+        for kind, upper_site, access_site, addend in entries:
+            if access_site in used_sites:
+                raise ValueError(f"Duplicate BNR MAIN access site: {access_site:#x}")
+            verify_main_direct_access(body, (upper_site, access_site), address + addend, extent, kind)
+            used_sites.add(access_site)
     for symbol, evidence in indexed.items():
         verify_indexed_word_load(body, evidence["sites"], int(row["linker_symbols"][symbol], 16),
                                  scope["sections"] if word_sections is None else word_sections)
@@ -907,6 +955,10 @@ def verify_originals(modules, image, executable):
                             raise ValueError(f"Invalid BNR initialized MAIN owner: {symbol}")
                     check(sha256(native(address, owner["size"])), owner["target_sha256"],
                           "BNR initialized MAIN object SHA256")
+                for symbol, evidence in row.get("main_initialized_field_accesses", {}).items():
+                    size, _ = initialized_record(symbol, evidence)
+                    verify_initialized_record_owners(symbol, int(row["linker_symbols"][symbol], 16), size,
+                                                     initialized.values(), native)
                 for field in ("main_indexed_word_loads", "main_word_addresses", "main_word_loads"):
                     for symbol, evidence in row.get(field, {}).items():
                         address = int(row["linker_symbols"][symbol], 16)
