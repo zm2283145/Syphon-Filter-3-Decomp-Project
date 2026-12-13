@@ -57858,6 +57858,59 @@
         "register hint value=$2 (char loop)",
         "register hint bucket=$4 (char loop)"
       ]
+    },
+    {
+      "name": "EGSDisplayDraw",
+      "address": "0x800152AC",
+      "size": 1488,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/egs_display_draw.c",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gDrawDirectSwap,gInfraredMode,gInfraredColor,POSITION"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gDisplayFrameCounter": "0x80121940",
+        "gDrawCameraCount": "0x80121944",
+        "screenIndex": "0x8012195E",
+        "gDrawDirectSwap": "0x80121B03",
+        "gInfraredMode": "0x80121A80",
+        "gInfraredColor": "0x80122240",
+        "POSITION": "0x80142EA8",
+        "gCameraArray": "0x80123660",
+        "gOtbl": "0x80123270",
+        "gDrawCenters": "0x801228BC",
+        "gDrawAreaPackets": "0x801227BC",
+        "gDrawOffsetPackets": "0x8012283C",
+        "D_80121A08": "0x80121A08",
+        "D_80121A0C": "0x80121A0C",
+        "D_80121A10": "0x80121A10",
+        "DrawSync": "0x800F4098",
+        "sf_func_800150A0": "0x800150A0",
+        "ResetGraph": "0x800F3E8C",
+        "GsSwapDispBuff": "0x800F6898",
+        "PlayerExitSniperMode": "0x800420BC",
+        "EGSDeviceProtectedCall": "0x800111B0",
+        "EGSDeviceGraphicsGetResolution": "0x80021F88",
+        "SetDispMask": "0x800F4000",
+        "MoviePlayNextFrame": "0x80147960",
+        "GsDrawOt": "0x800F3A00",
+        "GetDispEnv": "0x800F4B54",
+        "SetDrawArea": "0x800F4B88",
+        "SetDrawOffset": "0x800F4C08",
+        "AddPrim": "0x800F6F20",
+        "ClearImage": "0x800F421C",
+        "GsSortBoxFill": "0x800F3A30"
+      },
+      "target_sha256": "77904f44eabb776208cb54f860e573d223480942b62fcc401748c2218ec48faf",
+      "source_project": "sf3",
+      "name_source": "SF2 twin SF2 0x80014EF8 EGSDisplayDraw (shape 0.945)",
+      "source_provenance": "Fresh SF3 C following the SF2 EGSDisplayDraw logic (none of SF2's forcing used). FORCED (1 construct).",
+      "forced_match": [
+        "volatile empty asm memory barrier between the ordering-table length load and the camera rect load (scheduling)"
+      ]
     }
   ]
 }
