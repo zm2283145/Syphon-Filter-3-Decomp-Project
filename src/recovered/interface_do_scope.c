@@ -1,6 +1,5 @@
 /* iInterfaceDoScope (SF3 US 0x80063358, 1,156 B): sniper scope HUD - zoom-mode label text and the scope reticle line endpoints.
- * Name: SF2 iInterfaceDoScope (sf2_interface_do_scope.c); SF3 iInterfaceSetScopeDoodads already links iInterfaceDoScope at 0x80063358.
- * Forced (publisher r9): constants held in locals and the coordinate temporaries reused as constant holders (see FORCED comments). */
+ * Name: SF2 iInterfaceDoScope (sf2_interface_do_scope.c); SF3 iInterfaceSetScopeDoodads already links iInterfaceDoScope at 0x80063358. */
 #include <stdint.h>
 
 typedef struct ScPlayer { uint8_t pad000[548]; uint32_t buttons; uint8_t pad228[8]; int16_t objectIndex; } ScPlayer;
@@ -96,7 +95,6 @@ void iInterfaceDoScope(uint8_t *hud)
             sine = rsin(512);
             cosine = rcos(512);
             angle = 512;
-            /* FORCED: constants held in locals so retail's mult by an li-loaded register is reproduced; literal 7 / 6 are shift-synthesised and do not match. */
             w = 7;
             h = 6;
             x = cosine * w / 4096;
@@ -106,7 +104,6 @@ void iInterfaceDoScope(uint8_t *hud)
             y = cosine * h / 4096;
             ScCorners((uint32_t *)(lines + 112), x, y);
             x = 4 - factor;
-            /* FORCED: the y coordinate temporary reused to hold the divisor 4 (and below the multiplier 10) for retail's div/mult by register and its t0/a3 allocation; a literal or separate variables do not match. */
             y = 4;
             if (x < 4)
                 angle = (x << 9) / y;
@@ -115,7 +112,6 @@ void iInterfaceDoScope(uint8_t *hud)
             y = 10;
             x = 20 - (factor << 3) / 4;
             y = 20 - factor * y / 4;
-            /* FORCED: w2/h2 copies exist only because x/y are reused above. */
             w2 = x;
             h2 = y;
             x = cosine * w2 / 4096;
