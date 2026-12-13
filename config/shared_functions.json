@@ -57304,6 +57304,33 @@
       "source_commit": "c7c38891482ffb56fd05b90e87aa1bce8f8a2489",
       "name_source": "SF2 verified twin (SF2 0x80054624 iJoystickUpdateMovementDirection, same 2344-byte opcode shape); main already uses the name for 0x80055B84 in its JoystickProcess call references.",
       "source_provenance": "Adapted from MIT SF2 sf2_joystick_update_movement_direction.c (blob 94f90f3d932cb79c37333c80a3e528f3b44b7242): joystick record +244, camera +248, SF3 data names. claude match-main round 12. SF2's register asm variable + inline la replaced by a static inline rotate helper; SF2's empty-asm keep-live of the dot product replaced by the plain store (borderline: write-only local dotResult, retail store at 0x80056060). No register hints, asm statements, volatile or extra flags."
+    },
+    {
+      "name": "GameCameraUpdateShakeBeforeDisplay",
+      "address": "0x800357D4",
+      "size": 2400,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/game_camera_update_shake_before_display.c",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "rand": "0x800F6F60",
+        "SquareRoot12": "0x800F9204",
+        "EGSDeviceControllerVibrate": "0x80022BCC",
+        "D_8010C114": "0x8010C114",
+        "PlayerGetJoystickFromGameCamera": "0x80042CE0",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "gExeTick": "0x80122354",
+        "EGSListRemove": "0x80026560",
+        "EGSMath_VectorModulus": "0x800231BC",
+        "EGSMathFIXMul": "0x80010654"
+      },
+      "target_sha256": "cb9654c18450891c3d6ae4d16034d575e631b9f162ed279d2df2aaf0e98564aa",
+      "source_project": "sf2",
+      "source_commit": "c7c38891482ffb56fd05b90e87aa1bce8f8a2489",
+      "name_source": "SF2 verified twin (SF2 0x80034CB4 GameCameraUpdateShakeBeforeDisplay, same 2400-byte opcode shape); callees bind to owned SF3 routines of the same names.",
+      "source_provenance": "Adapted from MIT SF2 game_camera_update_shake_before_display.c (blob 3477d8f0e9dfa7434bedbdc4d06c74fd15957836): camera offsets +76, SF2 header helper iCollisionSwap restated as a file-scope static inline, D_8010C114 for the zero vector. claude match-main round 12. SF2's register hints and empty asm statements removed. No register hints, asm statements, volatile or extra flags (--expand-div is the SF2 row's)."
     }
   ]
 }
