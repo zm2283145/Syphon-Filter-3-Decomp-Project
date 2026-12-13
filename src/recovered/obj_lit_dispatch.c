@@ -9,7 +9,7 @@ void SF3ObjLitDispatch(uint8_t *packet)
     extern int32_t SF3ObjLitAllowsSecondaryMode(int32_t);
     extern void SF3ObjLitCycle(uint8_t *, SfAddress, int32_t);
     extern void SF3ObjLitUpdateLinked(uint8_t *, int32_t);
-    extern void SF3ObjLitUpdateFlare(uint8_t *, SfAddress, int32_t, uint8_t);
+    extern void SF3ObjLitUpdateFlare(uint8_t *, SfAddress, int32_t, uint32_t);
     extern void LIGHTObjInit(uint8_t *, int32_t);
     extern void CobjAddWindowGobj(uint8_t *, int32_t, int32_t, int32_t);
     extern void CobjRemoveWindowGobj(uint8_t *);

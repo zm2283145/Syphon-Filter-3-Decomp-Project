@@ -25,7 +25,7 @@ extern uint8_t *gameObjectsInfo;
 extern void ObjectSetLightState(uint8_t *, int32_t);
 extern void EGSAnimShowDetailDef(char *);
 extern void EGSAnimHideDetailDef(char *);
-extern void SF3ObjLitUpdateFlare(const uint8_t *, uint32_t, int32_t, uint32_t);
+extern void SF3ObjLitUpdateFlare(uint8_t *, uint32_t, int32_t, uint32_t);
 extern void SF3ObjLitUpdateLinked(const LightObject *, int32_t);
 
 void SF3ObjLitCycle(LightObject *object, uint32_t model, int32_t kind)
@@ -68,7 +68,7 @@ void SF3ObjLitCycle(LightObject *object, uint32_t model, int32_t kind)
             EGSAnimHideDetailDef((char *)anim);
     }
 
-    SF_SCRATCHPAD_CALL(SF3ObjLitUpdateFlare((const uint8_t *)object, model, kind,
+    SF_SCRATCHPAD_CALL(SF3ObjLitUpdateFlare((uint8_t *)object, model, kind,
                                           (object->flags >> 1) & 1));
     if (kind == 128)
         SF3ObjLitUpdateLinked(object, object->flags & 2);

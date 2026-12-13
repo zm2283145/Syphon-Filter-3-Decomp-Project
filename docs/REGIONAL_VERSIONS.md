@@ -106,9 +106,9 @@ instructions or proof of different behavior. The canonical PAL ByteMatch reports
 include 73,008 BNR code bytes per build under `bnr_code` and in
 `overlay_code`. The suffix and unknown scopes are excluded from the denominator;
 unknown scopes are listed in each regional `build.json` (none in these builds).
-Each PAL build has 71 verified routines (12,948 bytes), leaving 60,060 unmatched.
+Each PAL build has 73 verified routines (13,192 bytes), leaving 59,816 unmatched.
 [`regional/bnr_matches.json`](../regional/bnr_matches.json) binds the eight
-address-independent routines to specific payloads. For 63 more routines it
+address-independent routines to specific payloads. For 65 more routines it
 records a linked body hash per payload. Direct calls use the named regional
 MAIN function with the same US entry address, except for the independently
 verified providers below. A module-local call
@@ -204,6 +204,10 @@ match `SF3ObjVehSpawnLinkedFire`; `iPlayerRequestAction90` independently
 binds its level index. These two helpers and their callers
 `SF3ObjVehStopLinkedFire` and `SF3ObjVehUpdateHealthTier` add 712 bytes
 per PAL build without changing US credit.
+The same mutable input convention also matches `SF3ObjGlssDestroyLinked`
+and `SF3ObjLitUpdateFlare` without register constraints. Their calls to
+`DamageGOBJDestroy` and `MultiPlayerLensFlare` add another 244 matched
+overlay bytes per PAL build; neither enclosing dispatcher receives credit.
 
 The physical replay also checks every declared MAIN call in the uncredited
 PARA physics routine. Independent matched MAIN callers identify `ratan2`,
@@ -317,13 +321,13 @@ routine of the same name is verified, the region-specific C replaces it for that
 
 | Version | Verified overlay functions | Verified overlay bytes | Overlay code | Matched |
 | --- | ---: | ---: | ---: | ---: |
-| `SCES_036.97_MAIN` | 718 | 211,548 | 303,684 | 69.66% |
-| `SCES_036.98_MAIN` | 691 | 190,316 | 303,684 | 62.67% |
-| `SCES_036.99_MAIN` | 691 | 190,316 | 303,684 | 62.67% |
-| `SCES_037.00_MAIN` | 697 | 193,732 | 303,684 | 63.79% |
-| `SCES_037.01_MAIN` | 691 | 190,316 | 303,684 | 62.67% |
+| `SCES_036.97_MAIN` | 720 | 211,792 | 303,684 | 69.74% |
+| `SCES_036.98_MAIN` | 693 | 190,560 | 303,684 | 62.75% |
+| `SCES_036.99_MAIN` | 693 | 190,560 | 303,684 | 62.75% |
+| `SCES_037.00_MAIN` | 699 | 193,976 | 303,684 | 63.87% |
+| `SCES_037.01_MAIN` | 693 | 190,560 | 303,684 | 62.75% |
 
-Each total includes 71 BNR routines (12,948 bytes) and all 9,748 bytes of level code.
+Each total includes 73 BNR routines (13,192 bytes) and all 9,748 bytes of level code.
 Mapping `ARENA1.OVL` entry 10 adds `0x30..0x10AC` (4,220 bytes) to each denominator.
 The TITLE `iLoadTitleSprites` table binds six string pointers verified against their US
 literal offsets and contents. Switch tables use the full extent identified by the US
