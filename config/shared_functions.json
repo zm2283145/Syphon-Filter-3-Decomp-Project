@@ -57478,6 +57478,63 @@
         "volatile accesses (PHYS() pointer reads, scratch.angle and others; 33 uses)",
         "hand-computed byte-offset accessor macros (WORD/POINTER/VECTOR/FRAME)"
       ]
+    },
+    {
+      "name": "GobjCollideLoop",
+      "address": "0x8009E95C",
+      "size": 1932,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/gobj_collide_loop.c",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=contactList,specialModel,specialContact,contactMode,contactScratch,contactModeBase,contactRayX,contactRayY,contactRayZ,contactDirX,contactDirY,contactDirZ,gGobjArray,contactObjectInfo,sf_level_index_8012E2C4,D_80122046"
+      ],
+      "linker_symbols": {
+        "CollisionHumanSphere2Box": "0x8009F3A8",
+        "CollisionHumanSphere2Cylinder": "0x8009F264",
+        "D_8011F1DC": "0x80121F10",
+        "D_80122046": "0x80122046",
+        "EGSDisplaySetAlternateViewpoint": "0x8001778C",
+        "GetFuzzyDistancePoint2Point": "0x8009E8D0",
+        "GsSetProjection": "0x800F3140",
+        "InitBxv": "0x8009B464",
+        "ParticleFireGetRadius": "0x80072D78",
+        "SysPostMessage": "0x8002B608",
+        "UpdateContact": "0x8009DA98",
+        "_gp": "0x80121938",
+        "contactClassParams": "0x80132B74",
+        "contactDirX": "0x80139CD0",
+        "contactDirY": "0x80139CD4",
+        "contactDirZ": "0x80139CD8",
+        "contactFrame": "0x80139BC0",
+        "contactList": "0x801236EC",
+        "contactMode": "0x80139C84",
+        "contactModeBase": "0x80139C78",
+        "contactObjectInfo": "0x80121BFC",
+        "contactRayX": "0x80139CC0",
+        "contactRayY": "0x80139CC4",
+        "contactRayZ": "0x80139CC8",
+        "contactReplacementBounds": "0x8010D800",
+        "contactScratch": "0x801226A0",
+        "contactScratchBase": "0x80139D20",
+        "gGobjArray": "0x80121C00",
+        "sf_level_index_8012E2C4": "0x8012E2C4",
+        "specialContact": "0x80123802",
+        "specialModel": "0x801236FC"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "c33019260bba5fc92e7567bef778323e0806e9d4cd75f610d8c125a7dbf0d2c4",
+      "source_project": "sf2",
+      "source_commit": "c7c3889",
+      "name_source": "SF2 SYPHON.MAP name; SF3 body is the SF2 GobjCollideLoop (SF2 0x8009C044, 1,864 bytes) plus the SF3 level-11 skip, normalized shape 0.90; same callers/callees (UpdateContact, CollisionHumanSphere2Box/Cylinder, ParticleFireGetRadius).",
+      "source_provenance": "Adapted from MIT SF2 main c7c3889 src/recovered/gobj_collide_loop.c (heavily forced SF2 form). SF3 retail adds a level-11 (sf_level_index_8012E2C4) skip of the gobj whose id equals D_80122046, re-derives gameObjectsInfo[other->id] in the replace path and reads the player record at +288. FORCED per owner rule 2026-12-13: natural C (all bindings/barriers removed) is 1,912 bytes and 415 words off. No inline asm instructions. Restricted match_shared build EXACT.",
+      "forced_match": [
+        "register variable bindings (12, two renumbered for SF3)",
+        "empty asm statements (9 from SF2 + 1 memory barrier added for SF3)",
+        "hand-computed byte-offset accessor macros (I16/U16/I32/U32/PTR)"
+      ]
     }
   ]
 }
