@@ -58291,6 +58291,32 @@
         "stack-slot union (1: union { SfCoVec v; struct { SfCoSVec angles, scratch; } s; } temp - the int work vector and two short angle vectors share the sp+152 slot; separate locals do not match)",
         "write through a mismatched type (1: '*(SfCoVec *)&threshold = VEC(settings, 2004)' stores a 16-byte vector into the 4-byte int slot at sp+240, overrunning into the s0/s1 save slots exactly as retail does; a real vector local changes the frame)"
       ]
+    },
+    {
+      "name": "iGameCameraKeepTargetInView",
+      "address": "0x80033F30",
+      "size": 1800,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/i_game_camera_keep_target_in_view.c",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gMultiPlayerFlag"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gMultiPlayerFlag": "0x80122374"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "f8527eb7df3f7839e84b0cc3ae242faec5be3c9440a4bf541617ee3cef6d24e4",
+      "source_project": "sf3",
+      "name_source": "SF2 iGameCameraKeepTargetInView (SF2 retail 0x80033410, 1800 bytes, credited in SF2 claude-main as sf2_camera_keep_target.c; SF2 prototype SYPHON.MAP name; REMAINING-US twin iGameCameraKeepTargetInView SF2 proto 0x8003306C) - same size, same logic.",
+      "source_provenance": "Fresh SF3 decompilation following the SF2 logic (the SF2 source is heavily forced - register hints and asm - and none of it was used). claude match-main round 19. FORCED (1 construct, FORCED comment in the source); no register hints, asm statements, volatile or extra flags; static inline helpers KtBit (state bit test) and KtTargetLocked (uint8_t result).",
+      "forced_match": [
+        "write through a mismatched type (1: '*(SfKtVec *)limits = VEC(settings, 60)' copies a 16-byte tagged vector into the 8-byte int32_t limits[2] at sp+80, overrunning past the 88-byte frame into the caller's argument area exactly as retail does; a real vector local changes the frame)"
+      ]
     }
   ]
 }
