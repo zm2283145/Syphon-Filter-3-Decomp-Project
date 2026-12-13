@@ -58552,7 +58552,11 @@
       "target_sha256": "c443834550711b2407ebd8cb77c4523d116dd873621f3df217dd93d75da242f0",
       "source_project": "sf3",
       "name_source": "SF2 PLAYERObjDispatch (SF2 prototype PSRM0135.10 SYPHON.MAP name; SF2 retail 0x8003A568 4,244 B credited in SF2 claude-match-main sf2_player_obj_dispatch.c; REMAINING-US twin SF2 proto 0x80039F5C probable 0.72): same message set, same 45-entry jump table shape (messages 2..46), same callees (CASRequestAction, UseItemAdd/Release, JoystickSetCamtrollerMode*, CameraSetTarget radio setup).",
-      "source_provenance": "SF3 C written following the SF2 PLAYERObjDispatch logic (SF2 source unforced). claude match-main round 20. CLEAN: no register hints, asm, volatile, dummy locals or extra flags."
+      "source_provenance": "SF3 C written following the SF2 PLAYERObjDispatch logic (SF2 source unforced). claude match-main round 20; submitted as CLEAN, landed FORCED: 2 constructs flagged by the publisher in round 8 (see forced_match). No register hints, asm, volatile, dummy locals or extra flags.",
+      "forced_match": [
+        "duplicate access form (publisher r8): one-field struct view PoPl for the single player-record word +0x34 ('((PoPl *)gobj->player)->f34 |= 1'); every other player-record access is a byte offset; the plain offset form does not match",
+        "arithmetic spelled out (publisher r8): 'ticks = r - r / 5 * 5' instead of 'r % 5' (same meaning; r % 5 does not match)"
+      ]
     }
   ]
 }

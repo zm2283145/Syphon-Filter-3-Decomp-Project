@@ -7,7 +7,8 @@
  * 28, 30 death, 35/36 elevator, 38, 41/42 radio); SF3 adds messages 44/45 bodies, the D_80121DE8 resets, the
  * multiplayer player-flag bit, and shifted player-record offsets.
  * Written as SF3 C following the SF2 logic (the SF2 source is itself unforced). No register hints, asm, volatile or dummy
- * locals. PoBit is the tagged-pointer bit test (low two pointer bits add 8 per tag to the bit index) used across the game. */typedef struct PoVec { int32_t x, y, z, pad; } PoVec;
+ * locals. FORCED: 2 constructs flagged by the publisher (round 8): the one-field PoPl view and the spelled-out modulo. PoBit is the tagged-pointer bit test (low two pointer bits add 8 per tag to the bit index) used across the game. */typedef struct PoVec { int32_t x, y, z, pad; } PoVec;
+/* FORCED (publisher r8): one-field struct view of the player record, used for a single access (all other accesses are byte offsets). */
 typedef struct PoPl { uint8_t pad00[0x34]; uint32_t f34; } PoPl;
 typedef struct PoAnim { uint8_t pad00[12]; uint8_t *frame; } PoAnim;
 typedef struct PoMsg { uint16_t id; uint16_t pad02; int32_t from; int32_t to; } PoMsg;
@@ -232,7 +233,7 @@ void PLAYERObjDispatch(PoMsg *msg)
 
         rumble = 225;
         r = rand();
-        ticks = r - r / 5 * 5;
+        ticks = r - r / 5 * 5; /* FORCED (publisher r8): modulo spelled out; 'r % 5' does not match */
         shortTicks = ticks + 5;
         if (gobj->health[6] < 50)
             rumble = 127;
@@ -346,7 +347,7 @@ void PLAYERObjDispatch(PoMsg *msg)
         SysSoundPlayQueuedXA(42, gobj->id);
         *(uint32_t *)(gobj->player + 16) |= 4;
         gPlayerRadioFlag = 1;
-        ((PoPl *)gobj->player)->f34 |= 1;
+        ((PoPl *)gobj->player)->f34 |= 1; /* FORCED (publisher r8): PoPl view; '*(uint32_t *)(gobj->player + 0x34) |= 1' does not match */
         break;
     case 42:
         PlayerCleanupBeforeNastiness(gobj);
