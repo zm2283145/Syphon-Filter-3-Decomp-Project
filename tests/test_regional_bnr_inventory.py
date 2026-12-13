@@ -119,6 +119,30 @@ class RegionalBnrInventoryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "provider fingerprint"):
             bnr_match_rows([scope], {scope["module"]: entry}, [module], bindings=bindings)
 
+    def test_timer_registrar_must_be_owned_but_does_not_earn_credit(self):
+        scope = dict(module="OBJ_A.BNR", file="BNR/OBJ_A.BNR", file_sha256="packed", code_end="0x80")
+        registrar = dict(name="Queue", file_offset=8, size=64, relative_entry_chain=[[0, 8]],
+                         linker_symbols={"SysExeTickQueueTimer": "0x80010000"},
+                         call_sites={"SysExeTickQueueTimer": [32]})
+        callback = dict(name="Callback", file_offset=72, size=24, timer_registrar="Queue",
+                        linker_symbols={}, call_sites={})
+        module = dict(id="OBJ_A", name=scope["module"], functions=[registrar, callback])
+        entry = dict(payloads=["packed"], functions=[], linked_sha256={"packed": {"Callback": "pal"}})
+        provider = dict(name="SysExeTickQueueTimer", us_address="0x80010000", address="0x80010100")
+
+        def bind():
+            return bnr_match_rows([scope], {scope["module"]: entry}, [module], [provider])
+
+        with self.assertRaisesRegex(ValueError, "regional BNR proof"):
+            bind()
+        entry["timer_routes"] = {"packed": {"Callback": dict(registrar_sha256="body", incoming_sha256="setup")}}
+        row, = bind()
+        self.assertEqual(row["name"], "Callback")
+        self.assertEqual(row["registrar"]["linker_symbols"]["SysExeTickQueueTimer"], "0x80010100")
+        registrar["relative_entry_chain"] = []
+        with self.assertRaisesRegex(ValueError, "timer registrar"):
+            bind()
+
 
 if __name__ == "__main__":
     unittest.main()

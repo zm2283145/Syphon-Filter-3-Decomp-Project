@@ -32,7 +32,7 @@ from elf32 import function_bytes, write_text_elf  # noqa: E402
 from bnr_inventory import OUTPUT as BNR_INVENTORY, report_payloads  # noqa: E402
 from match_bnr_modules import (bnr_modules, build_worker, local_call_targets,
                                owned_body, verify_body, verify_main_reference, verify_parts_callback,
-                               verify_parts_consumer, verify_relative_entry)  # noqa: E402
+                               verify_parts_consumer, verify_relative_entry, verify_timer_entry)  # noqa: E402
 from match_shared import load_manifest  # noqa: E402
 from match_sdk import load_manifest as sdk_manifest  # noqa: E402
 
@@ -47,6 +47,7 @@ PARTS_CONSUMER = "ObjectHierarchialPartsProcessing"
 WORD_OWNERS = {"gGobjArray": "SysPostMessage", "gameObjectsInfo": "SysPostMessage",
                "mWaterSndData": "ObjectInitData", "gExploDir": "ObjectExplosion"}
 BSS_OWNERS = {"gExeTick": "GameSysIsTime", "gPlayerInfo": "EGSDisplaySplitScreen",
+              "mSndBankList": "SysStopSound",
               "gPlayer2Info": "iTargetProbLos", "particleInitFlag": "ParticlePoolAllocate",
               "gCameraArray": "EGSDisplayFogSort", "sf3SnowParticleGroup": "ParticleUpdate",
               "sf3SnowActive": "PlayerLandCASAnimCB"}
@@ -186,6 +187,7 @@ def bnr_match_rows(scopes, allowlist, modules, providers=(), bindings=None):
         native = by_name[module]
         linked = proof.get("linked_sha256", {}).get(scope["file_sha256"], {})
         incoming = proof.get("parts_incoming_sha256", {}).get(scope["file_sha256"], {})
+        timers = proof.get("timer_routes", {}).get(scope["file_sha256"], {})
         references = proof.get("main_reference_sha256", {}).get(scope["file_sha256"], {})
         names = [*proof["functions"], *linked]
         functions = {r["name"]: r for r in native["functions"] if r["name"] in names}
@@ -195,23 +197,38 @@ def bnr_match_rows(scopes, allowlist, modules, providers=(), bindings=None):
             start = row["file_offset"]
             stop = start + row["size"]
             parts = bool(row.get("parts_callback"))
+            timer = bool(row.get("timer_registrar"))
             words = set(row.get("main_word_loads", {})) | set(row.get("main_word_addresses", {}))
-            bss = set(row.get("main_bss_direct_accesses", {})) | set(row.get("main_bss_word_addresses", {}))
+            bss = (set(row.get("main_bss_direct_accesses", {})) | set(row.get("main_bss_word_addresses", {}))
+                   | set(row.get("main_bss_indexed_word_loads", {})))
             calls = set(row.get("call_sites", {}))
             if (start < end or start % 4 or row["size"] <= 0 or row["size"] % 4
                     or stop > int(scope["code_end"], 16)
-                    or parts == bool(row.get("relative_entry_chain")) or parts != (row["name"] in incoming)
+                    or sum((parts, timer, bool(row.get("relative_entry_chain")))) != 1
+                    or parts != (row["name"] in incoming) or timer != (row["name"] in timers)
                     or not words.issubset(WORD_OWNERS) or not bss.issubset(BSS_OWNERS)
                     or (words | bss) & calls or set(row.get("linker_symbols", {})) != calls | words | bss
-                    or bool(parts or words or bss or calls or row.get("local_call_sites")) != (row["name"] in linked)
+                    or bool(parts or timer or words or bss or calls or row.get("local_call_sites")) != (row["name"] in linked)
                     or any(value for key, value in row.items()
                            if key.startswith(("main_", "module_", "init_call", "timer_"))
                            and key not in ("main_word_loads", "main_word_addresses",
-                                           "main_bss_direct_accesses", "main_bss_word_addresses"))):
+                                           "main_bss_direct_accesses", "main_bss_word_addresses",
+                                           "main_bss_indexed_word_loads", "timer_registrar"))):
                 raise ValueError(f"Unsupported regional BNR proof: {module} {row['name']}")
             if row["name"] in linked:
                 if parts:
                     row = dict(row, incoming_sha256=incoming[row["name"]])
+                if timer:
+                    route = timers[row["name"]]
+                    registrar, = [r for r in native["functions"] if r["name"] == row["timer_registrar"]]
+                    if (not registrar.get("relative_entry_chain")
+                            or set(registrar["linker_symbols"]) != set(registrar["call_sites"])
+                            or registrar["file_offset"] + registrar["size"] > int(scope["code_end"], 16)):
+                        raise ValueError(f"Unsupported regional timer registrar: {registrar['name']}")
+                    # The registrar is evidence for entry, not a matched unit.
+                    addresses = {n: main[n, a] for n, a in registrar["linker_symbols"].items()}
+                    evidence = dict(registrar, linker_symbols=addresses, target_sha256=route["registrar_sha256"])
+                    row = dict(row, incoming_sha256=route["incoming_sha256"], registrar=evidence)
                 symbols = {}
                 for symbol, us_address in row["linker_symbols"].items():
                     external = (symbol in words or symbol in bss or symbol == "rand"
@@ -547,6 +564,11 @@ def generate(version, analysis, disc_root):
                                 word_sections([row]), version["startup_bss"])
                     if row.get("parts_callback"):
                         verify_parts_callback(row, data, b, consumer)
+                    elif row.get("timer_registrar"):
+                        registrar = row["registrar"]
+                        offset = registrar["file_offset"]
+                        verify_body(registrar, data[offset:offset + registrar["size"]])
+                        verify_timer_entry(row, registrar, data, b)
                     else:
                         verify_relative_entry(row, data, b)
                 builder = lambda r: rebuilt_bnr(r, version["startup_bss"])

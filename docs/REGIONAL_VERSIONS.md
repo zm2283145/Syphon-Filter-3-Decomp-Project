@@ -106,9 +106,9 @@ instructions or proof of different behavior. The canonical PAL ByteMatch reports
 include 73,008 BNR code bytes per build under `bnr_code` and in
 `overlay_code`. The suffix and unknown scopes are excluded from the denominator;
 unknown scopes are listed in each regional `build.json` (none in these builds).
-Each PAL build has 40 verified routines (6,488 bytes), leaving 66,520 unmatched.
+Each PAL build has 44 verified routines (7,032 bytes), leaving 65,976 unmatched.
 [`regional/bnr_matches.json`](../regional/bnr_matches.json) binds the eight
-address-independent routines to specific payloads. For 32 more routines it
+address-independent routines to specific payloads. For 36 more routines it
 records a linked body hash per payload. Direct calls use the named regional
 MAIN function with the same US entry address, except for the independently
 verified providers below. A module-local call
@@ -119,7 +119,7 @@ own build directory. The beam flare, glass model and linked light sources
 match without fixed registers or empty assembly constraints. The linked light
 and parachute anchor checks also match with default compiler flags.
 
-The two vehicle parts callbacks use the original S7 registration checks,
+The four vehicle parts callbacks use the original S7 registration checks,
 regional setup hashes and verified `ObjectHierarchialPartsProcessing` consumer
 instead of relative entry chains. The door, target and parachute routines
 use `SysPostMessage`, `ObjectExplosion` and `ObjectInitData` to establish four relocated MAIN
@@ -140,6 +140,12 @@ matched MAIN functions. `ParticleUpdate` and `PlayerLandCASAnimCB` identify
 the snow group and active flag by their original US addresses. The regional
 `rand` call also requires the complete 16-byte US SDK function fingerprint.
 Neither BSS storage nor the SDK function receives regional credit.
+
+`SF3ObjVehHideCallback` and `SF3ObjVehStopLoop` use the native timer route:
+verify the registrar's complete fingerprint, incoming relative branches,
+MAIN calls, S7-relative callback setup and timer arguments in the same payload.
+Neither registrar receives credit. `SysStopSound` independently binds the
+indexed `mSndBankList` load in the latter callback.
 
 Replay locally against the pinned raw disc images (`retail/` and the five
 `pal-*/` build directories):
@@ -242,13 +248,13 @@ routine of the same name is verified, the region-specific C replaces it for that
 
 | Version | Verified overlay functions | Verified overlay bytes | Overlay code | Matched |
 | --- | ---: | ---: | ---: | ---: |
-| `SCES_036.97_MAIN` | 687 | 205,088 | 303,684 | 67.53% |
-| `SCES_036.98_MAIN` | 660 | 183,856 | 303,684 | 60.54% |
-| `SCES_036.99_MAIN` | 660 | 183,856 | 303,684 | 60.54% |
-| `SCES_037.00_MAIN` | 666 | 187,272 | 303,684 | 61.67% |
-| `SCES_037.01_MAIN` | 660 | 183,856 | 303,684 | 60.54% |
+| `SCES_036.97_MAIN` | 691 | 205,632 | 303,684 | 67.71% |
+| `SCES_036.98_MAIN` | 664 | 184,400 | 303,684 | 60.72% |
+| `SCES_036.99_MAIN` | 664 | 184,400 | 303,684 | 60.72% |
+| `SCES_037.00_MAIN` | 670 | 187,816 | 303,684 | 61.85% |
+| `SCES_037.01_MAIN` | 664 | 184,400 | 303,684 | 60.72% |
 
-Each total includes 40 BNR routines (6,488 bytes) and all 9,748 bytes of level code.
+Each total includes 44 BNR routines (7,032 bytes) and all 9,748 bytes of level code.
 Mapping `ARENA1.OVL` entry 10 adds `0x30..0x10AC` (4,220 bytes) to each denominator.
 The TITLE `iLoadTitleSprites` table binds six string pointers verified against their US
 literal offsets and contents. Switch tables use the full extent identified by the US
