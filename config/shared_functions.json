@@ -58994,7 +58994,8 @@
       "source_provenance": "Ported from MIT SF2 claude-main src/recovered/sf2_collision_gobj_stiff_detector_2faces.c (SF2 publisher fresh C). SF3 deltas: face-list getter sf_func_800B9C64, no level-1 sf_func_800B8A64 pass; gobj/detector parameters typed directly (SF2 cast macros dropped). claude match-ovl round 19. FORCED 2 (same two constructs as SF2); best natural form 3,584 B (local/r19 sd2) / 3,580 B (sd3, two-statement forms).",
       "forced_match": [
         "single-use local 'top' (height + 48 in the non-tall arm; plain 'height + 48 + radius' lets fold compute radius + 48 first; 'height += 48; height += radius;' allocates differently)",
-        "single-use local 'stepUp' (radius10 / 4096 + 83; inline, fold reassociates the +83; 'rise = ...; rise = low.y + rise - ...' differs)"
+        "single-use local 'stepUp' (radius10 / 4096 + 83; inline, fold reassociates the +83; 'rise = ...; rise = low.y + rise - ...' differs)",
+        "staged arithmetic (publisher r10): 'climb = det->vy << 2; climb /= 4096; climb = SfSd2Pos(climb);' split only for retail's copy pattern; (det->vy << 2) / 4096 in one expression or one initialiser is not exact"
       ]
     }
   ]

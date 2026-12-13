@@ -107,6 +107,8 @@ static inline int32_t SfSd2BitTest(uint32_t *bits, int32_t index) { uint32_t tag
     if (stiff) {
         rise = 0;
     } else {
+        /* FORCED (publisher r10): the shift and the division are split over two statements only for retail's copy pattern;
+         * (det->vy << 2) / 4096 in one expression or one initialiser is not exact. */
         int32_t climb = det->vy << 2;
 
         climb /= 4096;
