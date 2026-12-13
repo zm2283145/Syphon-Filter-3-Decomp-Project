@@ -57390,6 +57390,36 @@
       "source_commit": "c7c3889",
       "name_source": "SF2 SYPHON.MAP name; SF2 retail disc1 0x80094E7C has the same 3,288-byte normalized shape (1.0).",
       "source_provenance": "Ported from MIT SF2 main c7c3889 iCollisionGetNormalAndTangentForces. SF2 keeps two register bindings and an empty asm keep-live; in SF3 the plain C form (all three removed) and the typed Contact normal rebuild exactly, so the routine is clean C: no register variables, asm, volatile, dummy locals or byte-offset arithmetic. Restricted match_shared build EXACT; 8 trailing zero bytes of the linked .text are unowned alignment."
+    },
+    {
+      "name": "iAnimateBinoculars",
+      "address": "0x80061780",
+      "size": 1476,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/i_animate_binoculars.c",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iModifyAnimateFactor": "0x8005ED6C",
+        "iInterfaceHUDColor": "0x80059504",
+        "iInterpColor": "0x80058C10",
+        "SysPlaySong": "0x8008FA58",
+        "rcos": "0x800F92A4",
+        "EGSDisplayAddPoly": "0x80012960",
+        "TextMoveString": "0x800A9FD4",
+        "iDeleteDoodads": "0x80058DEC",
+        "rsin": "0x800F9344"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "7f890c9e0e98763666549b704cb75defd854a91e42e0140f4ebf8e19a5895fde",
+      "source_project": "sf2",
+      "source_commit": "c7c38891482ffb56fd05b90e87aa1bce8f8a2489",
+      "name_source": "SF2 verified twin (SF2 0x8005F4A4 iAnimateBinoculars, SYPHON.MAP name; identical 1476-byte opcode sequence, only four interface offsets differ by +4); split from inventory unit 0x80061780 (iAnimateBinoculars + iAnimateMenu at 0x80061D44).",
+      "source_provenance": "Adapted from MIT SF2 sf2_i_animate_binoculars.c: interface offsets +4. claude match-main round 12. FORCED: constant-holding assignments of rx/ry/angle before use (SF2 form). No asm, register hints or volatile.",
+      "forced_match": [
+        "constant-holding assignments (rx = 150; ry = 165; angle = -2048; angle = 553) one statement before the arithmetic that uses them"
+      ]
     }
   ]
 }
