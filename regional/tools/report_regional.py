@@ -32,7 +32,7 @@ from elf32 import function_bytes, write_text_elf  # noqa: E402
 from bnr_inventory import OUTPUT as BNR_INVENTORY, report_payloads  # noqa: E402
 from match_bnr_modules import (BNR_SCOPE, bnr_modules, build_worker, direct_call, init_calls, local_call_targets,
                                owned_body, verify_body, verify_dispatch_entry, verify_init_chain, word,
-                               verify_main_reference, verify_parts_callback,
+                               verify_main_direct_access, verify_main_reference, verify_parts_callback,
                                verify_parts_consumer, verify_relative_entry, verify_timer_entry)  # noqa: E402
 from match_shared import load_manifest  # noqa: E402
 from match_sdk import load_manifest as sdk_manifest  # noqa: E402
@@ -48,6 +48,7 @@ PARTS_CONSUMER = "ObjectHierarchialPartsProcessing"
 WORD_OWNERS = {"gGobjArray": "SysPostMessage", "gameObjectsInfo": "SysPostMessage",
                "mWaterSndData": "ObjectInitData", "gExploDir": "ObjectExplosion"}
 BSS_OWNERS = {"gExeTick": "GameSysIsTime", "gPlayerInfo": "EGSDisplaySplitScreen",
+              "gNotKilledByMovingObject": "ObjectInitData", "gLevelAlerted": "LevelCheckParametersForDeath",
               "gSneakFailObjID": "LevelCheckParametersForDeath",
               "gameObjectsModelInfo": "ObjectIDGetPosition", "D_80122400": "PlayerLandCASAnimCB",
               "D_80122578": "PlayerLandCASAnimCB",
@@ -59,6 +60,7 @@ BSS_ALIASES = {"sf3SnowParticleGroup": "D_80122554", "sf3SnowActive": "D_8012257
 # Keys identify storage, not gameplay names. In particular PARA's list is
 # not the MAIN counter list despite a shared spelling in one US source.
 PEER_BSS = {
+    "OBJ_VEH.BNR": ("SF3ObjVehDestroyContact", "SF3ObjVehPostNearby", {"0x801223DC": "byte"}),
     "OBJ_LDET.BNR": ("SF3ObjLdetDispatch", "SF3ObjLdetTrigger",
                      {"0x801223BC": "word", "0x801223C8": "halfword", "0x801223F8": "byte"}),
     "OBJ_PARA.BNR": ("SF3ObjParaClearMainWords", "SF3ObjParaStop",
@@ -162,11 +164,13 @@ def bnr_reference_rows():
     names.add("iSysDisplayWindows")
     shared = {r["name"]: r for r in load_manifest()["functions"] if r["name"] in names}
     shared[SHATTER] = json.loads(BNR_SCOPE.read_bytes())["main_references"][SHATTER]
+    init = json.loads((ROOT / "config/overlay_ovlb.json").read_bytes())
+    shared["SNEAKFAILObjInit"], = [x for x in init["functions"] if x["name"] == "SNEAKFAILObjInit"]
     shared["rand"], = [r for r in sdk_manifest()["functions"] if r["symbol"] == "rand"]
     return shared
 
 
-def regional_bindings(providers, shared):
+def regional_bindings(providers, shared, init=()):
     """Use an independent matched MAIN caller to relocate each uncredited reference."""
     by_name = {p["name"]: p for p in providers}
     bindings = {}
@@ -199,6 +203,12 @@ def regional_bindings(providers, shared):
             or by_name["iCobjRemove"]["us_address"] != shared["iCobjRemove"]["address"]):
         raise ValueError("Inconsistent regional collision wrapper boundaries")
     bindings[window, shared[window]["address"]] = f"0x{second:08X}"
+    if init:
+        owner = shared["SNEAKFAILObjInit"]
+        pal, = [x for x in init if x["name"] == owner["name"] and x["file"] == owner["target_file"]
+                and x["source_path"] == owner["source_path"] and x["us_file_offset"] == owner["target_file_offset"]]
+        label = "InitGlobal_801222F0"
+        bindings["InitGlobal_8011F5A0", owner["linker_symbols"][label]] = pal["group_linker_symbols"][label]
     return bindings
 
 
@@ -276,7 +286,9 @@ def bnr_match_rows(scopes, allowlist, modules, providers=(), bindings=None, init
                     or sum((parts, timer, bool(dispatch), bool(row.get("relative_entry_chain")))) != 1
                     or dispatch and (start != 0 or not native.get("dispatch_kinds"))
                     or parts != (row["name"] in incoming) or timer != (row["name"] in timers)
-                    or not words.issubset(WORD_OWNERS) or not (bss - storage.keys()).issubset(BSS_OWNERS)
+                    or not words.issubset(WORD_OWNERS)
+                    or not (bss - storage.keys()).issubset({*BSS_OWNERS, "InitGlobal_8011F5A0"})
+                    or "timer_data" in row and (not timer or row["timer_data"] != "null")
                     or (words | bss) & calls or set(row.get("linker_symbols", {})) != calls | words | bss | dispatch
                     or bool(parts or timer or dispatch or words or bss or calls or row.get("local_call_sites")) != (row["name"] in linked)
                     or any(value for key, value in row.items()
@@ -284,7 +296,7 @@ def bnr_match_rows(scopes, allowlist, modules, providers=(), bindings=None, init
                            and key not in ("main_word_loads", "main_word_addresses",
                                            "main_bss_direct_accesses", "main_bss_word_addresses",
                                            "main_bss_indexed_word_loads", "main_bss_word_stores",
-                                           "timer_registrar", "init_call"))):
+                                           "timer_registrar", "timer_data", "init_call"))):
                 raise ValueError(f"Unsupported regional BNR proof: {module} {row['name']}")
             if row["name"] in linked:
                 if parts:
@@ -292,12 +304,14 @@ def bnr_match_rows(scopes, allowlist, modules, providers=(), bindings=None, init
                 if timer:
                     route = timers[row["name"]]
                     registrar, = [r for r in native["functions"] if r["name"] == row["timer_registrar"]]
+                    data = set(registrar.get("main_word_loads", {})) | set(registrar.get("main_bss_direct_accesses", {}))
                     if (not registrar.get("relative_entry_chain")
-                            or set(registrar["linker_symbols"]) != set(registrar["call_sites"])
+                            or set(registrar["linker_symbols"]) != set(registrar["call_sites"]) | data
                             or registrar["file_offset"] + registrar["size"] > int(scope["code_end"], 16)):
                         raise ValueError(f"Unsupported regional timer registrar: {registrar['name']}")
                     # The registrar is evidence for entry, not a matched unit.
-                    addresses = {n: main[n, a] for n, a in registrar["linker_symbols"].items()}
+                    addresses = {n: (bindings if n in data else main)[n, a]
+                                 for n, a in registrar["linker_symbols"].items()}
                     evidence = dict(registrar, linker_symbols=addresses, target_sha256=route["registrar_sha256"])
                     row = dict(row, incoming_sha256=route["incoming_sha256"], registrar=evidence)
                 symbols = {}
@@ -332,9 +346,10 @@ def bnr_match_rows(scopes, allowlist, modules, providers=(), bindings=None, init
 def regional_bnr_rows(version, scopes):
     providers = ledger_for(version)["functions"]
     shared = bnr_reference_rows()
-    bindings = regional_bindings(providers, shared)
+    init = overlay_rows_in_scope(version)
+    bindings = regional_bindings(providers, shared, init)
     rows = bnr_match_rows(scopes, json.loads(BNR_MATCHES.read_bytes()), bnr_modules(),
-                          providers, bindings, overlay_rows_in_scope(version))
+                          providers, bindings, init)
     return [dict(row, version=version["version"]) for row in rows]
 
 
@@ -392,6 +407,11 @@ def verify_dispatch_runtime(version, native, providers, init, rows, payloads):
 
     verify_init_chain(native, dict(providers, SysInit=state), dispatcher, base, init_owner,
                       change, sections, table, address)
+    for row in rows:
+        if "InitGlobal_8011F5A0" in row["linker_symbols"]:
+            _, body = init_owner("SNEAKFAILObjInit")
+            flag = int(row["linker_symbols"]["InitGlobal_8011F5A0"], 16)
+            verify_main_direct_access(body, (96, 100), flag, version["startup_bss"], "store_byte")
     modules = {m["id"]: m for m in bnr_modules()}
     for row in rows:
         if not init_calls(row):
@@ -425,7 +445,7 @@ def verify_bnr_references(version, ledger, raw, rows, init, payloads):
         owned_body(native, shared[name])
     providers = {p["name"]: dict(p, linker_symbols=p.get("group_linker_symbols", {}))
                  for p in ledger["functions"]}
-    if any(init_calls(row) for row in rows):
+    if any(init_calls(row) or "InitGlobal_8011F5A0" in row["linker_symbols"] for row in rows):
         scope, = [s for s in overlay_scope(version) if s["file"] == "BIN/INIT.OVL"]
         if init is None or sha(init) != scope["file_sha256"]:
             raise ValueError("Missing authenticated regional INIT")
@@ -434,7 +454,7 @@ def verify_bnr_references(version, ledger, raw, rows, init, payloads):
     bullet = providers["NPCDeactivate"]["linker_symbols"][COLLISION_PAIR[0]]
     if word(caller, 500) != direct_call(int(bullet, 16)):
         raise ValueError("Invalid regional collision wrapper caller")
-    for row in rows:
+    for row in [*rows, *(r["registrar"] for r in rows if "registrar" in r)]:
         if "rand" in row["call_sites"]:
             owned_body(native, dict(shared["rand"], address=row["linker_symbols"]["rand"]))
         for symbol, fingerprint in row.get("bounded_helpers", {}).items():
@@ -733,7 +753,8 @@ def generate(version, analysis, disc_root):
                     elif row.get("timer_registrar"):
                         registrar = row["registrar"]
                         offset = registrar["file_offset"]
-                        verify_body(registrar, data[offset:offset + registrar["size"]])
+                        verify_body(registrar, data[offset:offset + registrar["size"]],
+                                    word_sections=word_sections([registrar]), bss=version["startup_bss"])
                         verify_timer_entry(row, registrar, data, b)
                     elif not init_calls(row):
                         verify_relative_entry(row, data, b)

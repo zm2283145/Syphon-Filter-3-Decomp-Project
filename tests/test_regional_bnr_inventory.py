@@ -181,6 +181,10 @@ class RegionalBnrInventoryTests(unittest.TestCase):
         row, = bind()
         self.assertEqual(row["name"], "Callback")
         self.assertEqual(row["registrar"]["linker_symbols"]["SysExeTickQueueTimer"], "0x80010100")
+        callback["timer_data"] = "unknown"
+        with self.assertRaisesRegex(ValueError, "regional BNR proof"):
+            bind()
+        callback["timer_data"] = "null"
         registrar["relative_entry_chain"] = []
         with self.assertRaisesRegex(ValueError, "timer registrar"):
             bind()

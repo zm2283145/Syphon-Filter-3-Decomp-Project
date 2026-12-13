@@ -349,6 +349,45 @@
       }
     }
   },
+  "OBJ_SNKF.BNR": {
+    "payloads": [
+      "29a1fb90ad0e3ad24b61dcc7a1277a9935542ab7d081a43b2746bc16e7042bcf",
+      "7386a086ff1fb58a8ff4108ae5459ca3e785dcf28575c892bad4c256d8dcd322",
+      "a8a05b8f200fb36c2e1967ff5208c499bf0293b53dca615c92248cfa4839cf0a"
+    ],
+    "functions": [],
+    "timer_routes": {
+      "29a1fb90ad0e3ad24b61dcc7a1277a9935542ab7d081a43b2746bc16e7042bcf": {
+        "SF3ObjSnkfFailMission": {
+          "incoming_sha256": "6a1b6948cd515107d16d455551b5bfc410fe37992e2d9821e36a39ca06438593",
+          "registrar_sha256": "45b50108531965e9d9d3e028bc8725f9234860b9ae20396b66a5a004d4d9d7c3"
+        }
+      },
+      "7386a086ff1fb58a8ff4108ae5459ca3e785dcf28575c892bad4c256d8dcd322": {
+        "SF3ObjSnkfFailMission": {
+          "incoming_sha256": "6a1b6948cd515107d16d455551b5bfc410fe37992e2d9821e36a39ca06438593",
+          "registrar_sha256": "bc474617a7b8ff6e16b9e1edf610dc4f6c59da8e3735a025e1809a08ebf57f42"
+        }
+      },
+      "a8a05b8f200fb36c2e1967ff5208c499bf0293b53dca615c92248cfa4839cf0a": {
+        "SF3ObjSnkfFailMission": {
+          "incoming_sha256": "6a1b6948cd515107d16d455551b5bfc410fe37992e2d9821e36a39ca06438593",
+          "registrar_sha256": "c4ae260a25a8c33959c11db262f23b314ef688148316631f9d6be4f526066bd2"
+        }
+      }
+    },
+    "linked_sha256": {
+      "29a1fb90ad0e3ad24b61dcc7a1277a9935542ab7d081a43b2746bc16e7042bcf": {
+        "SF3ObjSnkfFailMission": "7e5ecec00a1bfe10a5be95afc627ab9006d88db4e02d7581c78daf5d6b566bdc"
+      },
+      "7386a086ff1fb58a8ff4108ae5459ca3e785dcf28575c892bad4c256d8dcd322": {
+        "SF3ObjSnkfFailMission": "51df1cd88846b132e5f8acd7bb8ffa663c4e12d92f8f975d3fc9a3610a74d147"
+      },
+      "a8a05b8f200fb36c2e1967ff5208c499bf0293b53dca615c92248cfa4839cf0a": {
+        "SF3ObjSnkfFailMission": "b0a2d7b02946557657b8c622169b7d3c3a0371498b54d15380a55c78fe41c7cf"
+      }
+    }
+  },
   "OBJ_SNOW.BNR": {
     "payloads": [
       "0949cbe6622b7b0b42a880d176be44f6458aefaccc1b238bdf1b296422d8cc1e",
@@ -435,7 +474,9 @@
         "SF3ObjVehModeAllowed": "41584477562e36eca4ba1de3555e3df5e35f3edb9fc88f660768446aec56f8fd",
         "SF3ObjVehDestroy": "e21217f6fc4e10e6d9e8a3ecbfce296d759190c736d1f9680b0df4b267caafd7",
         "SF3ObjVehHideCallback": "2209c93a92bc4e6b6078829b34aa5144a9c979cc709fbe5ea34d316247707014",
-        "SF3ObjVehStopLoop": "b5427e3760e395f7ecc3498dfd5bcf3e28a4994088bfa6ab83f75b30d5cf07ef"
+        "SF3ObjVehStopLoop": "b5427e3760e395f7ecc3498dfd5bcf3e28a4994088bfa6ab83f75b30d5cf07ef",
+        "SF3ObjVehDestroyContact": "54b0efa4a240e4b008c65d361f4340bd913e84ef16dc0719129075d40a18f082",
+        "SF3ObjVehPostNearby": "c57da4a0ffaa1ce0cca4f63dcd4f37bb73faebcbd8ad87bbf7ceece5c9bc4494"
       },
       "c835e7f20d879ade0be4d881d23d77a56bb7c4ccc7d636a039f460c1c65f01d6": {
         "SF3ObjVehSetDisplayMode": "2f5dab7f398e95641a27f45f4567c2a0301b32cfc489cf3a180fa3dbfe9cb6c2",
@@ -446,7 +487,9 @@
         "SF3ObjVehModeAllowed": "9ec642aea2a233545b3bd946d76af6266526324b6d5c4817ddea325f68e08cd8",
         "SF3ObjVehDestroy": "bc14a9442a66da42021feec6e1ad92a473ab5a0b294e6308cf2b3cdc57492a17",
         "SF3ObjVehHideCallback": "2209c93a92bc4e6b6078829b34aa5144a9c979cc709fbe5ea34d316247707014",
-        "SF3ObjVehStopLoop": "4e3c8c1889ed6e66081bc899cc5e72332d0806f817634d2641221e01d2dc65f1"
+        "SF3ObjVehStopLoop": "4e3c8c1889ed6e66081bc899cc5e72332d0806f817634d2641221e01d2dc65f1",
+        "SF3ObjVehDestroyContact": "ab07f79c0019e0e7ea7e1805731360caffaf1a29f477bfaa5a5120a3ae5c616c",
+        "SF3ObjVehPostNearby": "d36033187bada8a96542152a7c6732306ddc04af8259cfcfc33b5d81030faffc"
       },
       "c23ef80dad42b8914851caec832b685d748fad2377993d9225938b213acd3834": {
         "SF3ObjVehSetDisplayMode": "2f5dab7f398e95641a27f45f4567c2a0301b32cfc489cf3a180fa3dbfe9cb6c2",
@@ -457,7 +500,9 @@
         "SF3ObjVehModeAllowed": "36a5b3cd9401cfbcf8702bc4f7284e85b81de37bd8b40bc816b20b838dbc621e",
         "SF3ObjVehDestroy": "2ee9ade1c9cbb777bc5195ebfe4bb28c0af6326214b175de3ae14eece5a49999",
         "SF3ObjVehHideCallback": "2209c93a92bc4e6b6078829b34aa5144a9c979cc709fbe5ea34d316247707014",
-        "SF3ObjVehStopLoop": "e1d7da310dd0d093e479875faa7d523ac62bb20f83f6c4147834f651773bb1dd"
+        "SF3ObjVehStopLoop": "e1d7da310dd0d093e479875faa7d523ac62bb20f83f6c4147834f651773bb1dd",
+        "SF3ObjVehDestroyContact": "0209792ed6296b3deccbe7ae1ec1cddef541249790b970497ef96eddb605e08b",
+        "SF3ObjVehPostNearby": "83d066d712ac5bdf9a80cd965854e5062d1cd787f3f407f6b24c79e441993913"
       }
     },
     "parts_incoming_sha256": {
@@ -510,6 +555,17 @@
           "incoming_sha256": "09768f2796fbe5524884c338eea8927049fbd1d6a638934f4dbbea7a7a515d0d",
           "registrar_sha256": "24ac6f4f9dc2507459e9a1dff0bf9bd967bdd9e4c729404168c995a9e348b0d9"
         }
+      }
+    },
+    "peer_bss": {
+      "adadebe1a6c542b89f3f6fd3f037e43eda7eee5861a7b4d87c225fc391a18480": {
+        "0x801223DC": "0x80122504"
+      },
+      "c835e7f20d879ade0be4d881d23d77a56bb7c4ccc7d636a039f460c1c65f01d6": {
+        "0x801223DC": "0x80122264"
+      },
+      "c23ef80dad42b8914851caec832b685d748fad2377993d9225938b213acd3834": {
+        "0x801223DC": "0x801220C4"
       }
     }
   }
