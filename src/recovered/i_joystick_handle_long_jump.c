@@ -91,7 +91,7 @@ jd.dot = EGSMathFIXMul(jd.dir.x, edge[8]) + EGSMathFIXMul(jd.dir.z, edge[10]);
             *(int16_t *)(jmp + 602) = jd.dir.y;
             *(int16_t *)(jmp + 604) = jd.dir.z;
             if (*(int32_t *)(*(uint8_t **)(gobj + 32) + 228) == 23 && particleTaserState != 0)
-                sf3_pause_object_mode((SfAddress)gobj, 0);
+                WeaponTaser((SfAddress)gobj, 0);
             sfAction(*(int16_t *)(gobj + 2), 109);
         }
     }

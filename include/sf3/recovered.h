@@ -755,7 +755,7 @@ extern SfCameraFlagsView sf3_pause_camera, sf3_pause_second_camera;
 extern uint8_t gMultiPlayerFlag;
 extern SfAddress sf3_pause_title_display;
 void InterfaceForceOff(uint32_t first, uint32_t second);
-void sf3_pause_object_mode(SfAddress object, uint32_t mode);
+void WeaponTaser(SfAddress gobj, uint8_t fire);
 void EGSDeviceControllerVibrate(uint32_t a, uint32_t b, uint32_t c, uint32_t d);
 void SysStopAllSongs(void);
 void SysStopSound(void);

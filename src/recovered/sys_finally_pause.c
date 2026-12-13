@@ -19,6 +19,6 @@ void iSysFinallyPause(void)
             sf3_pause_second_camera.flags = (flags | 0x400) & 0xfffe;
     }
     if (!gMultiPlayerFlag)
-        sf3_pause_object_mode(sf3_joystick_actor_0, 0);
+        WeaponTaser(sf3_joystick_actor_0, 0);
     SysStatePop();
 }

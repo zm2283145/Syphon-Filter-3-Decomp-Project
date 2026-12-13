@@ -6,7 +6,7 @@ extern PlayerInfo gPlayerInfo[];
 extern uint8_t gMultiPlayerFlag;
 extern void SysSoundQueueXA(int xa, int arg);
 extern void CASRequestAction(int id, int action);
-extern void sf3_pause_object_mode(uint8_t *gobj, int on);
+extern void WeaponTaser(uint8_t *gobj, uint8_t fire);
 extern void StringContactMeiXingMsg(void);
 
 int PlayerGetJoystickFromGameCamera(void *camera)
@@ -22,7 +22,7 @@ int PlayerGetJoystickFromGameCamera(void *camera)
 void PlayerResetWeaponMode(void)
 {
     if (!gMultiPlayerFlag) {
-        sf3_pause_object_mode(gPlayerInfo[0].gobj, 0);
+        WeaponTaser(gPlayerInfo[0].gobj, 0);
     }
 }
 

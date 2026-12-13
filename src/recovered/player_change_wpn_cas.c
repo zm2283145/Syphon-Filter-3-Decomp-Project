@@ -35,7 +35,7 @@ void PlayerChangeWpnCAS(int16_t id, int32_t msg) {
 
     if (*(int32_t *)(*(uint8_t **)(gobj + 0x20) + 0xE4) == 0x17 &&
         (gobj == gPlayerInfo || gobj == sf_gPlayer2Info) && particleTaserState != 0) {
-        sf2_pause_object_mode((SfAddress)gobj, 0);
+        WeaponTaser((SfAddress)gobj, 0);
     }
     if (msg != 0x26) {
         if (msg == 0x34) {

@@ -524,7 +524,7 @@ extern SfCameraFlagsView sf2_pause_camera, sf2_pause_second_camera;
 extern uint8_t gMultiPlayerFlag;
 extern SfAddress sf2_pause_title_display;
 void InterfaceForceOff(uint32_t first, uint32_t second);
-void sf2_pause_object_mode(SfAddress object, uint32_t mode);
+void WeaponTaser(SfAddress gobj, uint8_t fire);
 void SysStall(const char *name, uint32_t unused, SfAddress callback);
 void SysStallCheck(void);
 void StallOverlayCallback(void);
