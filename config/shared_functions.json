@@ -58696,7 +58696,10 @@
       "target_sha256": "c5f9e2912c7e72c316f5fdcdea0d87ef7ef320539b7960ac609704d04b36c31f",
       "source_project": "sf3",
       "name_source": "SF2 iInterfaceDoScope (SF2 claude-match-main sf2_interface_do_scope.c, same routine; REMAINING-US twin SF2 0x8005E8D8); the SF3 iInterfaceSetScopeDoodads row already links iInterfaceDoScope at 0x80063358.",
-      "source_provenance": "Fresh SF3 C (claude match-main rounds 21-22). CLEAN: no register hints, asm, volatile, dummy locals; --expand-div assembler flag as in i_interface_set_scope_doodads. Borderline (listed in marker): x/y reused as step and divisor/multiplier, w/h hold constants (retail div/mult by register), (factor << 3) / 4, local ScPlayer/ScText views."
+      "source_provenance": "Fresh SF3 C (claude match-main rounds 21-22), delivered CLEAN; FORCED per orchestrator ruling (publisher r10): the coordinate temporary y reused for the unrelated divisor 4 and multiplier 10, plus w2/h2 copies that exist only because x/y are reused (each plain rewrite tested, none exact). Borderline, not flagged: w = 7 / h = 6 named dimensions (retail mult by li-loaded register), (factor << 3) / 4 shift spelling, factor re-read after iModifyTargetAnimateFactor, ScCorners inline helper (used 4x), file-local ScPlayer/ScText views. --expand-div assembler flag as in i_interface_set_scope_doodads.",
+      "forced_match": [
+        "reused temporaries: the coordinate temporary y holds the unrelated divisor 4 and then the multiplier 10, and w2/h2 copy x/y only because x/y are reused, to reproduce retail's div/mult by register and its t0/a3 allocation; literals or separate variables do not match"
+      ]
     }
   ]
 }
