@@ -1,5 +1,20 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## MOVIE card I/O and format
+
+US code reaches **930,748 / 1,150,180 bytes (80.92%)**. The 2,924 new
+MOVIE SDK bytes bring US overlays to **276,168 / 303,644 (90.95%)**.
+The five packed mission overlays were already complete. No MAIN, PAL,
+data, or padding credit changes.
+
+The original LIBMCRD member verifies four read/write exports and their
+four callbacks at `+0x2034..+0x28CC`, then `MemCardUnformat` and the
+private error mapper at `+0x2DC8..+0x2ED0` and the path helper at
+`+0x2F7C..+0x2FD8`. The two switch tables supply 46 checked destinations
+but no credit. `MemCardCreateFile` (252 bytes) and `MemCardFormat`
+(116 bytes) at `+0x2C58..+0x2DC8` adapt SF2 `77f5c047` C without forced
+registers and with independent US bindings. See [SDK](SDK.md).
+
 ## MOVIE memory card routines
 
 US code reaches **927,824 / 1,150,180 bytes (80.67%)** across 3,112

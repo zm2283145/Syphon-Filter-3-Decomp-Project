@@ -41,12 +41,13 @@ CI uses the second command to validate the authored manifest and placements.
 
 ## Memory-card SDK objects in MOVIE
 
-The memory-card objects and retained BIOS exports add 3,196 verified code bytes
+The memory-card objects, SDK C and retained BIOS exports add 6,592 verified code bytes
 beyond the LIBPRESS spans.
 
 | Archive member | MOVIE text interval | Bytes | Resolved relocations |
 |---|---|---:|---:|
-| `LIBMCRD.LIB/LIBMCRD` retained exports and callback | `+0x18F0..+0x19A0`, `+0x2B28..+0x2C58`, `+0x2ED0..+0x2F7C` | 652 | 36 |
+| `LIBMCRD.LIB/LIBMCRD` retained exports and private routines | `+0x18F0..+0x1A08`, `+0x1D24..+0x1D8C`, `+0x2034..+0x28CC`, `+0x2B28..+0x2C58`, `+0x2DC8..+0x2FD8` | 3,416 | 241 |
+| `LIBMCRD.LIB/INIT` | `+0x18C0..+0x18F0` | 48 | 3 |
 | `LIBMCRD.LIB/USERFUNC` | `+0x30B0..+0x31C0` | 272 | 26 |
 | `LIBCARD.LIB/PATCH` | `+0x4384..+0x4554` | 464 | 24 |
 | `LIBMCRD.LIB/BIOS` retained exports | `+0x31C0..+0x3820` | 1,632 | 245 |
@@ -76,8 +77,9 @@ symbol identities, then checks the targets' pinned original exports and full
 extents before returning any linked results. Arbitrary addresses, private text
 prefixes and exports in another overlay cannot supply these bindings.
 
-The manifest covers 44 original SDK spans and two SDK C routines in MOVIE,
-totaling 4,900 code bytes. The original-object spans have 444 verified relocations. Each archive and original object is fingerprinted.
+The manifest covers 55 original SDK spans and four SDK C routines in MOVIE,
+totaling 7,824 code bytes. The original-object spans have 631 verified text relocations.
+Each archive and original object is fingerprinted.
 `USERFUNC` also has a verified 32-byte read-only section. Its 16-byte data
 and 80-byte BSS sections supply relocation addresses only. `PATCH` has a
 16-byte BSS binding. These bindings add no data credit. Absent or empty
@@ -91,16 +93,30 @@ The 104-byte `MemCardExist` and `MemCardAccept` wrappers each have nine
 relocations. Both pass their immediate successor as the callback to
 `UserFuncOpen`. Original and native control flow, return delay slots and
 registration operands establish each boundary. The two callbacks remain
-uncredited. The retained code references the first 40 literal bytes of the
-656-byte read-only section. Only that prefix supplies relocation targets.
-The 32-byte data section remains an unreferenced source section.
+uncredited. The 656-byte read-only section supplies literal ranges `[0,40)`,
+`[252,450)` and `[644,650)` plus two independently relocated tables. Only
+word offsets 4, 8, 12 and 16 of the writable section supply bindings.
+
+`MemCardReadData`, `MemCardWriteData`, `MemCardReadFile` and `MemCardWriteFile`
+each register the immediately following callback. The four callbacks extend
+to the next named export. Each file callback checks a 23-entry bound and
+jumps through its own table. All 46 original table relocations must resolve
+inside the associated callback and match the retail pointers. The tables
+and strings add no code or data credit.
 
 The 48-byte `INIT` export `MemCardInit` calls MOVIE's `InitCARD` and `StartCARD`
 and MAIN's `_bu_init`. The first two routines rebuild from the SF2 SDK C port
 at commit `b449fb44`, contributing 144 and 72 bytes through their return delay
 slots. The eight alignment bytes after the compiled `StartCARD` are excluded.
 The native `_patch_card_info` callee supplies a fingerprinted binding only.
-The public overlay SDK check rebuilds both C routines without private inputs.
+`MemCardCreateFile` at `+0x2C58` rebuilds all 252 bytes with GCC 2.8.1
+without assigning registers. Its path and error helpers are verified above;
+`_card_create2` at `+0x3C50` is reference only. Four alignment bytes are excluded.
+`MemCardFormat` at `+0x2D54` differs from the archive implementation.
+The SF2 `77f5c047` C wrapper rebuilds all 116 bytes with SF3 bindings,
+including the busy string, state, private error mapper and the reference-only
+`_card_format2` at `+0x3880`. The 12-byte alignment overrun is excluded.
+The public overlay SDK check rebuilds all four C routines without private inputs.
 
 `MemCardStart` registers a private 172-byte VSync callback at MOVIE
 `+0x2ED0..+0x2F7C`. The pinned original object's consecutive HI/LO expressions
@@ -114,7 +130,10 @@ to its interior. Original J/JAL targets are resolved from original relocation
 expressions, independently of retail operands.
 
 An original `MemCardOpen` JAL also establishes the following private leaf's
-entry at source `+0x1B3C`. That leaf receives no credit. The new
+entry at source `+0x1B3C`. The path helper ends at `+0x1B98`, excluding
+eight object alignment bytes. `MemCardReadFile` calls it at MOVIE `+0x24B0`.
+`MemCardUnformat` ends at `+0x2E7C` before the private error mapper called
+at `+0x29BC`. The
 `referenced_private_function` span kind requires this closed evidence schema;
 it does not permit arbitrary private slices. Existing complete private-prefix
 and whole-section rules remain unchanged. The start/callback pair adds 284

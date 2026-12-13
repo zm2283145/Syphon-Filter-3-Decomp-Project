@@ -19,8 +19,8 @@ class OverlaySdkManifestTests(unittest.TestCase):
         self.manifest = sdk.load_manifest()
 
     def test_published_spans_cover_all_retained_bytes(self):
-        self.assertEqual(sum(row["size"] for row in self.manifest["functions"]), 4684)
-        self.assertEqual(sum(row["size"] for row in sdk.all_function_rows(self.manifest)), 4900)
+        self.assertEqual(sum(row["size"] for row in self.manifest["functions"]), 7240)
+        self.assertEqual(sum(row["size"] for row in sdk.all_function_rows(self.manifest)), 7824)
         self.assertEqual(self.manifest["modules"][0]["expected_relocations"], 90)
 
     def test_rebuilt_sdk_exports_bind_by_name_and_file(self):
@@ -43,6 +43,14 @@ class OverlaySdkManifestTests(unittest.TestCase):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 sdk.validate_manifest(manifest)
 
+    def test_create_file_requires_verified_path_and_reference_only_callee(self):
+        for symbol in ("mcPath", "_card_create2"):
+            manifest = copy.deepcopy(self.manifest)
+            create = next(r for r in manifest["source_functions"] if r["symbol"] == "MemCardCreateFile")
+            create["linker_symbols"][symbol] = create["linker_symbols"]["mcError"]
+            with self.subTest(symbol=symbol), self.assertRaisesRegex(ValueError, "differs from its provider"):
+                sdk.validate_manifest(manifest)
+
     def test_verified_literal_prefix_bounds_relocation_targets(self):
         module = next(m for m in self.manifest["modules"] if m["module"] == "LIBMCRD")
         binding = module["section_bindings"][".rdata"]
@@ -51,6 +59,17 @@ class OverlaySdkManifestTests(unittest.TestCase):
         self.assertEqual(sdk.section_address(module, obj, sid, 39), 0x80146950 + 0x80 + 39)
         with self.assertRaises(ValueError):
             sdk.section_address(module, obj, sid, 40)
+        for start, end in ((252, 450), (644, 650)):
+            for address in (start, end - 1):
+                self.assertEqual(sdk.section_address(module, obj, sid, address), 0x801469D0 + address)
+            for address in (start - 1, end):
+                with self.assertRaises(ValueError):
+                    sdk.section_address(module, obj, sid, address)
+        for table in binding["jump_tables"]:
+            self.assertEqual(sdk.section_address(module, obj, sid, table["offset"]),
+                             0x801469D0 + table["offset"])
+            with self.assertRaises(ValueError):
+                sdk.section_address(module, obj, sid, table["offset"] + 4)
         for size in (0, 39, binding["size"]):
             binding["verified_size"] = size
             with self.subTest(size=size), self.assertRaises(ValueError):
@@ -160,6 +179,8 @@ class OverlaySdkManifestTests(unittest.TestCase):
         for change in ("address", "id", "duplicate", "name", "size"):
             manifest = copy.deepcopy(self.manifest)
             module = next(m for m in manifest["modules"] if m["id"] == "MOVIE_LIBMCRD_EVENTS")
+            module["unreferenced_sections"] = {".data": {"object_section": 61443, "size": 32}}
+            del module["section_bindings"][".data"]
             view = module["unreferenced_sections"][".data"]
             if change == "address":
                 view["target_file_offset"] = "0x80"
@@ -172,6 +193,22 @@ class OverlaySdkManifestTests(unittest.TestCase):
                 module["unreferenced_sections"][".text"] = module["unreferenced_sections"].pop(".data")
             else:
                 view["size"] = -1
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                sdk.validate_manifest(manifest)
+
+    def test_card_callbacks_require_adjacent_owner_and_disjoint_tables(self):
+        for change in ("owner", "table", "word", "ingress"):
+            manifest = copy.deepcopy(self.manifest)
+            module = next(m for m in manifest["modules"] if m["module"] == "LIBMCRD")
+            if change == "owner":
+                next(r for r in manifest["functions"] if r["symbol"] == "MemCardReadData")["span_kind"] = "export"
+            elif change == "table":
+                module["section_bindings"][".rdata"]["jump_tables"][0]["offset"] = 420
+            elif change == "word":
+                module["section_bindings"][".data"]["bound_offsets"].append(32)
+            else:
+                leaf = next(r for r in manifest["functions"] if r.get("span_kind") == "called_private_leaf")
+                leaf["native_call"] = leaf["target_file_offset"]
             with self.subTest(change=change), self.assertRaises(ValueError):
                 sdk.validate_manifest(manifest)
 

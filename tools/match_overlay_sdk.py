@@ -53,6 +53,12 @@ def nonoverlapping(intervals):
         previous = end
 
 
+def literal_ranges(binding):
+    yield 0, binding.get("verified_size", binding["size"]), binding["target_sha256"]
+    for item in binding.get("literal_ranges", []):
+        yield item["offset"], item["size"], item["sha256"]
+
+
 def validate_manifest(manifest):
     config = json.loads((ROOT / "config/bytematch.json").read_text())
     scope = json.loads((ROOT / "config/overlay_code_scope.json").read_text())
@@ -107,12 +113,40 @@ def validate_manifest(manifest):
             size = binding["size"]
             if type(size) is not int or size < 0 or size % 4:
                 raise ValueError("SDK bound sections require nonnegative word extents")
+            if "bound_offsets" in binding:
+                words = binding["bound_offsets"]
+                if (name != ".data" or not words or any(type(i) is not int or i & 3 or not 0 <= i < size
+                                                        for i in words) or len(set(words)) != len(words)):
+                    raise ValueError("Invalid SDK data word bindings")
             if binding["verification"] == "exact_prefix":
                 extent = positive(binding["verified_size"])
                 if name != ".rdata" or extent >= size:
                     raise ValueError("Invalid verified prefix for SDK section")
+                for literal in binding.get("literal_ranges", []):
+                    start = positive(literal["offset"])
+                    if type(literal["size"]) is not int or literal["size"] <= 0:
+                        raise ValueError("Invalid SDK literal length")
+                    end = start + literal["size"]
+                    fingerprint(literal["sha256"])
+                    if start < extent or end > size or offset + end > target["size"]:
+                        raise ValueError("Invalid SDK literal range")
+                    section_intervals.append((offset + start, offset + ((end + 3) & ~3)))
+                    if any(offset + start < high and low < offset + end for low, high in target_intervals):
+                        raise ValueError("SDK literal overlaps retained text")
+                for table in binding.get("jump_tables", []):
+                    start = positive(table["offset"])
+                    if type(table["count"]) is not int or not 0 < table["count"] <= 0x7FFF:
+                        raise ValueError("Invalid SDK callback table count")
+                    end = start + 4 * table["count"]
+                    if (end > size or offset + end > number(target["code_start"])
+                            or not any(r["module_id"] == module_id and r.get("span_kind") == "registered_successor"
+                                       and number(r["object_text_offset"]) == number(table["callback"])
+                                       and number(table["callback"]) + r["size"] == number(table["end"])
+                                       for r in manifest["functions"])):
+                        raise ValueError("Invalid SDK callback table extent")
+                    section_intervals.append((offset + start, offset + end))
             else:
-                if "verified_size" in binding:
+                if any(k in binding for k in ("verified_size", "literal_ranges", "jump_tables")):
                     raise ValueError("Only an exact prefix may narrow an SDK section")
                 extent = size
             if offset % 4 or offset + extent > target["size"]:
@@ -153,9 +187,11 @@ def validate_manifest(manifest):
             raise ValueError("SDK unit differs from its module")
         span_kind = row.get("span_kind", "export")
         if span_kind not in ("export", "object_text_span", "referenced_private_function",
-                             "export_with_successor_callback"):
+                             "export_with_successor_callback", "called_private_leaf", "export_before_private_leaf",
+                             "registered_successor"):
             raise ValueError("Unsupported SDK span kind")
-        valid_symbol = (row["symbol"] == ".text" if span_kind in ("object_text_span", "referenced_private_function")
+        valid_symbol = (row["symbol"] == ".text" if span_kind in ("object_text_span", "referenced_private_function",
+                                                                 "called_private_leaf", "registered_successor")
                         else re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", row["symbol"]))
         if not valid_symbol:
             raise ValueError("Invalid SDK symbol")
@@ -172,6 +208,18 @@ def validate_manifest(manifest):
             private_function_evidence(row)
         size = positive(row["size"])
         start, offset = number(row["object_text_offset"]), number(row["target_file_offset"])
+        if span_kind == "registered_successor":
+            callback_owner(row, manifest)
+        if span_kind == "called_private_leaf":
+            for key, entry in (("object_call", start), ("native_call", offset)):
+                call = number(row[key])
+                if call & 3 or not 0 <= call < entry - 4:
+                    raise ValueError("Invalid SDK leaf call site")
+        if span_kind == "export_before_private_leaf" and not any(
+                other["module_id"] == row["module_id"] and other.get("span_kind") == "called_private_leaf"
+                and number(other["object_text_offset"]) == start + size
+                and number(other["target_file_offset"]) == offset + size for other in manifest["functions"]):
+            raise ValueError("SDK export lacks its adjacent private leaf")
         if (start | offset) & 3 or number(row["address"]) != number(module["base_address"]) + offset:
             raise ValueError("SDK unit address differs from placement")
         if target_offset(module, start, size) != offset:
@@ -200,6 +248,21 @@ def validate_manifest(manifest):
         providers = dict(externals)
         providers.update({symbol: addr for (ident, symbol), addr in exports.items()
                           if file_by_id[ident] == file})
+        if row["module_id"] == "MOVIE_LIBMCRD_SOURCE":
+            owner = modules["MOVIE_LIBMCRD_EVENTS"]
+            sections = owner["section_bindings"]
+            leaves = {r["name"]: number(r["address"]) for r in manifest["functions"]
+                      if r["module_id"] == owner["id"] and r.get("span_kind") == "called_private_leaf"}
+            if (owner["target_file"] != file or owner["library"] != row["library"]
+                    or "MOVIE_LIBMCRD_EVENTS_PrivateCardError" not in leaves
+                    or "MOVIE_LIBMCRD_EVENTS_PrivateCardPath" not in leaves
+                    or not any(a <= 420 and 450 <= a + n for a, n, _ in literal_ranges(sections[".rdata"]))
+                    or sections[".bss"]["size"] < 68):
+                raise ValueError("Missing LIBMCRD state or busy string")
+            providers.update(mcState=BASES[file] + number(sections[".bss"]["target_file_offset"]) + 48,
+                             mcBusy=BASES[file] + number(sections[".rdata"]["target_file_offset"]) + 420,
+                             mcPath=leaves["MOVIE_LIBMCRD_EVENTS_PrivateCardPath"],
+                             mcError=leaves["MOVIE_LIBMCRD_EVENTS_PrivateCardError"])
         for binding, reference in row.get("reference_only", {}).items():
             start = number(reference["target_file_offset"])
             length = positive(reference["size"])
@@ -247,11 +310,21 @@ def validate_manifest(manifest):
     return manifest
 
 
+def callback_owner(row, manifest):
+    owners = [r for r in manifest["functions"] if r["module_id"] == row["module_id"]
+              and r.get("span_kind") == "export_with_successor_callback"
+              and number(r["object_text_offset"]) + r["size"] == number(row["object_text_offset"])
+              and number(r["target_file_offset"]) + r["size"] == number(row["target_file_offset"])]
+    if len(owners) != 1:
+        raise ValueError("SDK callback lacks a unique adjacent registering export")
+    return owners[0]
+
+
 def overlay_export_addresses(manifest):
     modules = {module["id"]: module for module in manifest["modules"]}
     exports = {}
     for row in manifest["functions"]:
-        if row.get("span_kind", "export") in ("export", "export_with_successor_callback"):
+        if row.get("span_kind", "export") in ("export", "export_with_successor_callback", "export_before_private_leaf"):
             key = (row["module_id"], row["symbol"])
             if key in exports:
                 raise ValueError("Overlay SDK export is not unique")
@@ -304,7 +377,13 @@ def section_address(module, obj, section_id, offset, callback_entries=None):
             return callback_entries[offset]
         return number(module["base_address"]) + target_offset(module, offset)
     binding = module["section_bindings"][section.name]
-    if binding["object_section"] != section_id or not 0 <= offset < binding.get("verified_size", binding["size"]):
+    valid = 0 <= offset < binding["size"]
+    if section.name == ".rdata":
+        valid = (any(start <= offset < start + size for start, size, _ in literal_ranges(binding))
+                 or any(t["offset"] == offset for t in binding.get("jump_tables", [])))
+    if "bound_offsets" in binding:
+        valid = offset in binding["bound_offsets"]
+    if binding["object_section"] != section_id or not valid:
         raise ValueError("SDK relocation exceeds its bound section")
     return number(module["base_address"]) + number(binding["target_file_offset"]) + offset
 
@@ -426,13 +505,13 @@ def verify_object(module, obj, image, overlay_exports=None, callback_entries=Non
         if section.name != name or size != binding["size"]:
             raise ValueError("SDK bound section differs from original object")
         if binding["verification"] in ("exact", "exact_prefix"):
-            extent = binding.get("verified_size", binding["size"])
-            if any(off < extent for off, _, _ in section.patches):
-                raise ValueError("Literal SDK section proof contains a relocation")
-            offset = number(binding["target_file_offset"])
-            actual = image[offset:offset + extent]
-            if actual != bytes(section.data[:extent]) or sha(actual) != binding["target_sha256"]:
-                raise ValueError("SDK read-only section differs")
+            for start, extent, digest in literal_ranges(binding):
+                if any(off < start + extent and start < off + 4 for off, _, _ in section.patches):
+                    raise ValueError("Literal SDK section proof contains a relocation")
+                offset = number(binding["target_file_offset"]) + start
+                actual = image[offset:offset + extent]
+                if actual != bytes(section.data[start:start + extent]) or sha(actual) != digest:
+                    raise ValueError("SDK read-only section differs")
     return bytes(linked_text)
 
 
@@ -499,6 +578,33 @@ def link_all(extracted_root):
         offset = number(row["target_file_offset"])
         if compiled[row["name"]] != image[offset:offset + row["size"]]:
             raise ValueError("Compiled SDK C differs from its retail overlay")
+        if row["module_id"] == "MOVIE_LIBMCRD_SOURCE":
+            owner = next(m for m in manifest["modules"] if m["id"] == "MOVIE_LIBMCRD_EVENTS")
+            obj = original_object(owner, lib_dir)
+            sid, start, end = original_export(obj, row["symbol"])
+            text = obj.sections[sid]
+            if row["symbol"] == "MemCardCreateFile":
+                successor = (row["module_id"], "MemCardFormat")
+                witness = (("op", 0x2C), ("const", 0x1B3C), ("secbase", sid))
+                if (not any(r["module_id"] == owner["id"] and r.get("symbol") == "MemCardSync"
+                            and number(r["target_file_offset"]) + r["size"] == offset
+                            for r in manifest["functions"])
+                        or (0x1574, 0x4A, witness) not in text.patches
+                        or struct.unpack_from("<I", image, offset + 0x68)[0]
+                        != 0x0C000000 | ((number(row["linker_symbols"]["mcPath"]) >> 2) & 0x03FFFFFF)):
+                    raise ValueError("Missing MemCardSync boundary or CreateFile path call")
+            elif row["symbol"] == "MemCardFormat":
+                successor = (owner["id"], "MemCardUnformat")
+                witness = ("sym", next((k for k, v in obj.xrefs.items() if v == "_card_format"), None))
+            else:
+                raise ValueError("Unknown LIBMCRD C export")
+            if (not any(start <= site < end and kind == 0x4A and expr == witness
+                        for site, kind, expr in text.patches)
+                    or struct.unpack_from("<I", image, offset - 8)[0] != 0x03E00008
+                    or offset + row["size"] != overlay_exports[successor] - BASES[filename]):
+                raise ValueError("Missing LIBMCRD export witness or neighboring boundary")
+            verify_private_cfg(image, offset, offset + row["size"],
+                               lambda pc, word: 0x80000000 + ((word & 0x03FFFFFF) << 2) - BASES[filename])
         for target in row.get("reference_only", {}).values():
             pc = number(target["target_file_offset"])
             size = target["size"]
@@ -588,7 +694,7 @@ def direct_control(word, offset, jump_target):
     return None, None
 
 
-def verify_private_cfg(data, start, end, jump_target, *, signed_branches=False):
+def verify_private_cfg(data, start, end, jump_target, *, signed_branches=False, switch=None):
     """Accept complete ordinary leaf/calling CFGs, including every real delay slot."""
     def word(offset):
         return struct.unpack_from("<I", data, offset)[0]
@@ -614,6 +720,8 @@ def verify_private_cfg(data, start, end, jump_target, *, signed_branches=False):
         if value >> 26 == 0 and value & 63 in (8, 9):
             if value == 0x03E00008 and offset == end - 8:
                 kind = "return"
+            elif switch and offset == switch[0] and value == 0x00400008:
+                kind = "switch"
             elif value & 63 == 9 and (value >> 11) & 31 == 31 and not value & 0x7C0:
                 kind = "call"
             else:
@@ -645,6 +753,9 @@ def verify_private_cfg(data, start, end, jump_target, *, signed_branches=False):
         kind, target = controls[offset]
         reached.add(offset + 4)
         if kind == "return":
+            continue
+        if kind == "switch":
+            pending.extend(switch[1])
             continue
         same_registers = ((word(offset) >> 21) & 31) == ((word(offset) >> 16) & 31)
         always = kind == "branch" and same_registers and word(offset) >> 26 == 4
@@ -717,25 +828,61 @@ def verify_referenced_private_function(row, obj, module, image, manifest):
             or image[offset - 8:offset] != bytes(text.data[start - 8:start])
             or image[offset + row["size"]:offset + row["size"] + 4] != bytes(text.data[end:end + 4])):
         raise ValueError("Private SDK neighboring native boundaries differ")
+    verify_paired_cfg(obj, text, module, image, start, end, offset, low, high)
+    return start
+
+
+def verify_paired_cfg(obj, text, module, image, start, end, offset, low, high, *, signed=False, switch=None):
     source_target = lambda pc, value: source_direct_target(obj, text, pc, value)
     base = number(module["base_address"])
     native_target = lambda pc, value: (((base + pc + 4) & 0xF0000000) | ((value & 0x03FFFFFF) << 2)) - base
-    verify_private_cfg(text.data, start, end, source_target)
-    verify_private_cfg(image, offset, offset + row["size"], native_target)
+    native_end = offset + end - start
+    native_switch = None
+    if switch:
+        slide = offset - start
+        native_switch = switch[0] + slide, [target + slide for target in switch[1]]
+    verify_private_cfg(text.data, start, end, source_target, signed_branches=signed, switch=switch)
+    verify_private_cfg(image, offset, native_end, native_target, signed_branches=signed, switch=native_switch)
     for data, scan_start, scan_end, left, right, target in (
             (text.data, 0, len(text.data), start, end, source_target),
-            (image, low, high, offset, offset + row["size"], native_target)):
+            (image, low, high, offset, native_end, native_target)):
         for pc in range(scan_start, scan_end, 4):
             if left <= pc < right:
                 continue
             kind, address = direct_control(struct.unpack_from("<I", data, pc)[0], pc, target)
             if address is not None and left <= address < right and (kind != "call" or address != left):
                 raise ValueError("Outside SDK control enters a private routine interior")
+
+
+def verify_card_tail(row, obj, module, image):
+    text = next(section for section in obj.sections.values() if section.name == ".text")
+    start = number(row["object_text_offset"])
+    end = start + row["size"]
+    offset = number(row["target_file_offset"])
+    low, high = native_code_bounds(module["target_file"])
+    if (not 8 <= start < end <= len(text.data) or not low + 8 <= offset < offset + row["size"] <= high
+            or any(struct.unpack_from("<I", data, entry - 8)[0] != 0x03E00008
+                   for data, entry in ((text.data, start), (image, offset)))
+            or any(sid == text.id and value is not None and start < value < end
+                   for _, sid, value in obj.xdefs.values())):
+        raise ValueError("Invalid card routine boundaries")
+    if row["span_kind"] == "called_private_leaf":
+        site, native = number(row["object_call"]), number(row["native_call"])
+        expected = (("op", 0x2C), ("const", start), ("secbase", text.id))
+        if (any(sid == text.id and value == start for _, sid, value in obj.xdefs.values())
+                or not low <= native < high - 4
+                or [(k, e) for off, k, e in text.patches if off == site] != [(0x4A, expected)]
+                or struct.unpack_from("<I", text.data, site)[0] >> 26 != 3
+                or struct.unpack_from("<I", image, native)[0] != 0x0C000000 | ((number(row["address"]) >> 2) & 0x03FFFFFF)):
+            raise ValueError("Missing private card leaf call witness")
+    elif original_export(obj, row["symbol"])[:2] != (text.id, start):
+        raise ValueError("Card export entry differs")
+    verify_paired_cfg(obj, text, module, image, start, end, offset, low, high, signed=True)
     return start
 
 
 def verify_export_callback(row, obj, module, image, exports):
-    """Prove a named export ends at the following uncredited callback."""
+    """Prove a named export ends at its separately bounded callback."""
     sid, start, export_end = original_export(obj, row["symbol"])
     size, base = row["size"], number(module["base_address"])
     end, pc = start + size, number(row["target_file_offset"])
@@ -787,8 +934,59 @@ def verify_export_callback(row, obj, module, image, exports):
     return start
 
 
+def verify_callback_switch(obj, module, image, text, table):
+    binding = module["section_bindings"][".rdata"]
+    section = obj.sections[binding["object_section"]]
+    start, end = number(table["callback"]), number(table["end"])
+    index, count = table["offset"], table["count"]
+    expression = (("op", 0x2C), ("const", index), ("secbase", section.id))
+    sites = [(off, kind) for off, kind, expr in text.patches if start <= off < end and expr == expression]
+    if len(sites) != 2 or sites[0][1] != 0x52 or sites[1] != (sites[0][0] + 8, 0x54):
+        raise ValueError("Unbound SDK switch lookup")
+    hi = sites[0][0]
+    if not start + 12 <= hi < end - 16:
+        raise ValueError("SDK switch lookup outside callback")
+    bound, branch, shift, upper, add, load, delay, jump = struct.unpack_from("<8I", text.data, hi - 12)
+    if (bound != 0x2C620000 | count or branch >> 16 != 0x1040
+            or shift != 0x00031080 or upper >> 16 != 0x3C01 or add != 0x00220821
+            or load >> 16 != 0x8C22 or delay or jump != 0x00400008):
+        raise ValueError("Invalid SDK switch bounds or lookup")
+    entries = sorted((off, kind, expr) for off, kind, expr in section.patches
+                     if index <= off < index + count * 4)
+    if len(entries) != count:
+        raise ValueError("Incomplete SDK switch table")
+    targets = []
+    for i, (off, kind, expr) in enumerate(entries):
+        if (off != index + 4 * i or kind != 0x10 or len(expr) != 3 or expr[0] != ("op", 0x2C)
+                or expr[1][0] != "const" or expr[2] != ("secbase", text.id)
+                or not start <= expr[1][1] < end or expr[1][1] & 3):
+            raise ValueError("Invalid SDK switch destination")
+        address = resolve_expression(expr, module, obj)
+        if struct.unpack_from("<I", image, number(binding["target_file_offset"]) + off)[0] != address:
+            raise ValueError("Retail SDK switch destination differs")
+        targets.append(expr[1][1])
+    return hi + 16, targets
+
+
 def verify_source_span(row, obj, module=None, image=None, manifest=None):
     offset = number(row["object_text_offset"])
+    if row.get("span_kind") == "registered_successor":
+        owner = callback_owner(row, manifest)
+        sid, _, end = original_export(obj, owner["symbol"])
+        if offset + row["size"] != end:
+            raise ValueError("SDK callback does not reach the next named export")
+        text = obj.sections[sid]
+        tables = module["section_bindings"][".rdata"].get("jump_tables", [])
+        switches = [verify_callback_switch(obj, module, image, text, t) for t in tables
+                    if number(t["callback"]) == offset]
+        if len(switches) > 1:
+            raise ValueError("Ambiguous SDK callback switch")
+        verify_paired_cfg(obj, text, module, image, offset, end, number(row["target_file_offset"]),
+                          *native_code_bounds(module["target_file"]), signed=True,
+                          switch=switches[0] if switches else None)
+        return offset
+    if row.get("span_kind") in ("called_private_leaf", "export_before_private_leaf"):
+        return verify_card_tail(row, obj, module, image)
     if row.get("span_kind") == "export_with_successor_callback":
         return verify_export_callback(row, obj, module, image, overlay_export_addresses(manifest))
     if row.get("span_kind") == "referenced_private_function":

@@ -379,17 +379,22 @@
           "target_file_offset": "0x1d24"
         },
         {
+          "object_start": "0x8F4",
+          "object_end": "0x118C",
+          "target_file_offset": "0x2034"
+        },
+        {
           "object_start": "0x13EC",
           "object_end": "0x151C",
           "target_file_offset": "0x2B28"
         },
         {
-          "object_start": "0x1A90",
-          "object_end": "0x1B3C",
-          "target_file_offset": "0x2ED0"
+          "object_start": "0x1988",
+          "object_end": "0x1B98",
+          "target_file_offset": "0x2DC8"
         }
       ],
-      "expected_relocations": 54,
+      "expected_relocations": 241,
       "section_bindings": {
         ".bss": {
           "object_section": 61446,
@@ -402,22 +407,77 @@
           "target_file_offset": "0x80",
           "size": 656,
           "verified_size": 40,
+          "literal_ranges": [
+            {
+              "offset": 252,
+              "size": 198,
+              "sha256": "ffbb47fb49aa6bd1484634fa398492e5f0b875092c9e6ca5fb3a6798226aaeca"
+            },
+            {
+              "offset": 644,
+              "size": 6,
+              "sha256": "34dbbc1cb64c4fac89bc48fe166c3f1caf2d6b41871e529e5beab49472fc8aa9"
+            }
+          ],
+          "jump_tables": [
+            {"offset": 456, "count": 23, "callback": "0xDF4", "end": "0xF34"},
+            {"offset": 552, "count": 23, "callback": "0x104C", "end": "0x118C"}
+          ],
           "verification": "exact_prefix",
           "target_sha256": "6cadc2e6db6a5f6d5c7b5914c9e7659f936cbd4e75c0ed0f2ac6f956eb9d4071"
-        }
-      },
-      "unreferenced_sections": {
+        },
         ".data": {
           "object_section": 61443,
-          "size": 32
+          "target_file_offset": "0x5584",
+          "size": 32,
+          "verification": "binding_only",
+          "bound_offsets": [4, 8, 12, 16]
         }
       },
       "external_bindings": {
         "VSyncCallbacks": "0x800F7A54",
+        "strcat": "0x800FAFF8",
+        "open": "0x80108FC0",
+        "close": "0x80108FD0",
+        "lseek": "0x80108FE0",
+        "read": "0x80108FF0",
+        "write": "0x80109000",
         "printf": "0x800F6F10"
       },
-      "evidence": "Complete unchanged original exports MemCardStart, MemCardStop, MemCardCallback and MemCardSync, plus the complete original private VSync callback registered by MemCardStart. The pinned 7072-byte original text section supplies the callback entry HI/LO expressions, canonical VSyncCallbacks registration/slot7, previous return, complete 172-byte reachable CFG and a named-export JAL witness to the following private leaf. All retained operands resolve through BSS, retained text, canonical MAIN VSyncCallbacks or pinned same-overlay USERFUNC/BIOS exports. The original 656-byte rdata and 32-byte data sections remain source-only unreferenced sections; every retained expression term is checked against them. Other exports, the next private leaf and all padding receive no credit.",
+      "evidence": "MemCardStart registers the VSync callback in slot 7. MemCardUnformat ends before the private error mapper. Direct calls identify the mapper and path helper. The final eight object alignment bytes are excluded. Read/write wrappers register their following callbacks; file callbacks have separate 23-entry switch tables. Four writable words supply bindings only. No data credit.",
       "overlay_external_bindings": {
+        "_chk_card_event": {
+          "module_id": "MOVIE_LIBMCRD_BIOS",
+          "symbol": "_chk_card_event"
+        },
+        "_get_card_event": {
+          "module_id": "MOVIE_LIBMCRD_BIOS",
+          "symbol": "_get_card_event"
+        },
+        "_chk_card_event_x": {
+          "module_id": "MOVIE_LIBMCRD_BIOS",
+          "symbol": "_chk_card_event_x"
+        },
+        "_card_clear": {
+          "module_id": "MOVIE_LIBCARD_CARD",
+          "symbol": "_card_clear"
+        },
+        "_clr_card_event": {
+          "module_id": "MOVIE_LIBMCRD_BIOS",
+          "symbol": "_clr_card_event"
+        },
+        "_new_card": {
+          "module_id": "MOVIE_LIBCARD_A80",
+          "symbol": "_new_card"
+        },
+        "_card_write": {
+          "module_id": "MOVIE_LIBCARD_A78",
+          "symbol": "_card_write"
+        },
+        "_get_card_event_x": {
+          "module_id": "MOVIE_LIBMCRD_BIOS",
+          "symbol": "_get_card_event_x"
+        },
         "_card_stop": {
           "module_id": "MOVIE_LIBMCRD_BIOS",
           "symbol": "_card_stop"
@@ -1007,6 +1067,168 @@
       "object_text_offset": "0x0"
     },
     {
+      "name": "MOVIE_LIBMCRD_EVENTS_MemCardReadData",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x2034",
+      "address": "0x80148984",
+      "size": 184,
+      "target_sha256": "616344b16f26524aae250f1f3be1dde2f50efdf0c432e595b8f7db314e557565",
+      "module_id": "MOVIE_LIBMCRD_EVENTS",
+      "library": "LIBMCRD.LIB",
+      "module": "LIBMCRD",
+      "symbol": "MemCardReadData",
+      "object_text_offset": "0x8F4",
+      "span_kind": "export_with_successor_callback",
+      "callback_registration": {"api": "UserFuncOpen", "hi": "0x95C", "lo": "0x960", "call": "0x978"}
+    },
+    {
+      "name": "MOVIE_LIBMCRD_EVENTS_ReadDataCallback",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x20EC",
+      "address": "0x80148A3C",
+      "size": 316,
+      "target_sha256": "39780142183154fb924dd0388b80c5361abf332e8332bc5fe265859acf5acc02",
+      "module_id": "MOVIE_LIBMCRD_EVENTS",
+      "library": "LIBMCRD.LIB",
+      "module": "LIBMCRD",
+      "symbol": ".text",
+      "object_text_offset": "0x9AC",
+      "span_kind": "registered_successor"
+    },
+    {
+      "name": "MOVIE_LIBMCRD_EVENTS_MemCardWriteData",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x2228",
+      "address": "0x80148B78",
+      "size": 184,
+      "target_sha256": "31126b25ddaa5e25b1d967abc9175c436e5e95607d840fd48721e9cfa4000125",
+      "module_id": "MOVIE_LIBMCRD_EVENTS",
+      "library": "LIBMCRD.LIB",
+      "module": "LIBMCRD",
+      "symbol": "MemCardWriteData",
+      "object_text_offset": "0xAE8",
+      "span_kind": "export_with_successor_callback",
+      "callback_registration": {"api": "UserFuncOpen", "hi": "0xB50", "lo": "0xB54", "call": "0xB6C"}
+    },
+    {
+      "name": "MOVIE_LIBMCRD_EVENTS_WriteDataCallback",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x22E0",
+      "address": "0x80148C30",
+      "size": 316,
+      "target_sha256": "5f94a7ee61673d9aef3e72ffbddd848ac9296c25b224004ce18b419575e68dc5",
+      "module_id": "MOVIE_LIBMCRD_EVENTS",
+      "library": "LIBMCRD.LIB",
+      "module": "LIBMCRD",
+      "symbol": ".text",
+      "object_text_offset": "0xBA0",
+      "span_kind": "registered_successor"
+    },
+    {
+      "name": "MOVIE_LIBMCRD_EVENTS_MemCardReadFile",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x241C",
+      "address": "0x80148D6C",
+      "size": 280,
+      "target_sha256": "b388bef9f049063d638ae3f0b73bed07876559e3f091605053aa187754a3b114",
+      "module_id": "MOVIE_LIBMCRD_EVENTS",
+      "library": "LIBMCRD.LIB",
+      "module": "LIBMCRD",
+      "symbol": "MemCardReadFile",
+      "object_text_offset": "0xCDC",
+      "span_kind": "export_with_successor_callback",
+      "callback_registration": {"api": "UserFuncOpen", "hi": "0xD84", "lo": "0xD88", "call": "0xDA8"}
+    },
+    {
+      "name": "MOVIE_LIBMCRD_EVENTS_ReadFileCallback",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x2534",
+      "address": "0x80148E84",
+      "size": 320,
+      "target_sha256": "d13f8117765d5c72de3765e19f3f5aafd6283dfd8937291ca69bce7c9a18bcf4",
+      "module_id": "MOVIE_LIBMCRD_EVENTS",
+      "library": "LIBMCRD.LIB",
+      "module": "LIBMCRD",
+      "symbol": ".text",
+      "object_text_offset": "0xDF4",
+      "span_kind": "registered_successor"
+    },
+    {
+      "name": "MOVIE_LIBMCRD_EVENTS_MemCardWriteFile",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x2674",
+      "address": "0x80148FC4",
+      "size": 280,
+      "target_sha256": "bfeb3871803e71a430ff36a04e75e9c10a61b83f5aa1dcfee0826fd3d0d6211d",
+      "module_id": "MOVIE_LIBMCRD_EVENTS",
+      "library": "LIBMCRD.LIB",
+      "module": "LIBMCRD",
+      "symbol": "MemCardWriteFile",
+      "object_text_offset": "0xF34",
+      "span_kind": "export_with_successor_callback",
+      "callback_registration": {"api": "UserFuncOpen", "hi": "0xFDC", "lo": "0xFE0", "call": "0x1000"}
+    },
+    {
+      "name": "MOVIE_LIBMCRD_EVENTS_WriteFileCallback",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x278C",
+      "address": "0x801490DC",
+      "size": 320,
+      "target_sha256": "514e9f24cfb13f5a7a98c879f405f86acd3112ee79550efc51ada06cacf4abdb",
+      "module_id": "MOVIE_LIBMCRD_EVENTS",
+      "library": "LIBMCRD.LIB",
+      "module": "LIBMCRD",
+      "symbol": ".text",
+      "object_text_offset": "0x104C",
+      "span_kind": "registered_successor"
+    },
+    {
+      "name": "MOVIE_LIBMCRD_EVENTS_MemCardUnformat",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x2DC8",
+      "address": "0x80149718",
+      "size": 180,
+      "target_sha256": "59d461bd8bfe81f1ca71070aa84ae26ed3dfcb40ae11f70ca3dd4080101b2101",
+      "module_id": "MOVIE_LIBMCRD_EVENTS",
+      "library": "LIBMCRD.LIB",
+      "module": "LIBMCRD",
+      "symbol": "MemCardUnformat",
+      "object_text_offset": "0x1988",
+      "span_kind": "export_before_private_leaf"
+    },
+    {
+      "name": "MOVIE_LIBMCRD_EVENTS_PrivateCardError",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x2E7C",
+      "address": "0x801497CC",
+      "size": 84,
+      "target_sha256": "bbeab4029be302ff3498189ad5188751ed3f5f7a8dc3e58030a9d76878a0119a",
+      "module_id": "MOVIE_LIBMCRD_EVENTS",
+      "library": "LIBMCRD.LIB",
+      "module": "LIBMCRD",
+      "symbol": ".text",
+      "object_text_offset": "0x1A3C",
+      "span_kind": "called_private_leaf",
+      "object_call": "0x1280",
+      "native_call": "0x29BC"
+    },
+    {
+      "name": "MOVIE_LIBMCRD_EVENTS_PrivateCardPath",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x2F7C",
+      "address": "0x801498CC",
+      "size": 92,
+      "target_sha256": "4f5f2258f51d2d5bb60295218330b0952fa999c4efa94c47ddac579151285a8f",
+      "module_id": "MOVIE_LIBMCRD_EVENTS",
+      "library": "LIBMCRD.LIB",
+      "module": "LIBMCRD",
+      "symbol": ".text",
+      "object_text_offset": "0x1B3C",
+      "span_kind": "called_private_leaf",
+      "object_call": "0xD70",
+      "native_call": "0x24B0"
+    },
+    {
       "name": "MOVIE_LIBMCRD_EVENTS_PrivateVSyncCallback",
       "target_file": "BIN/MOVIE.OVL",
       "target_file_offset": "0x2ed0",
@@ -1088,6 +1310,66 @@
     }
   ],
   "source_functions": [
+    {
+      "name": "MemCardCreateFile",
+      "symbol": "MemCardCreateFile",
+      "library": "LIBMCRD.LIB",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x2C58",
+      "address": "0x801495A8",
+      "size": 252,
+      "target_sha256": "c6c6f3811f003c08fdf6ef366358a06d75893cf28a6ca618ff390e48f8e1fbdb",
+      "source_path": "src/sdk/movie_card_create.c",
+      "compiler": "gcc-2.8.1-psx",
+      "unowned_alignment_pad": {"bytes": 4},
+      "linker_symbols": {
+        "mcState": "0x8014BF70",
+        "mcBusy": "0x80146B74",
+        "printf": "0x800F6F10",
+        "mcPath": "0x801498CC",
+        "strcat": "0x800FAFF8",
+        "_card_create2": "0x8014A5A0",
+        "mcError": "0x801497CC"
+      },
+      "source_provenance": "MIT SF2 src/sdk/movie_libmcrd.c at 77f5c047 (blob 73511b35631bcc54ade6020cb62df2733ea16ea5), without register assignments. Follows MemCardSync and ends at MemCardFormat. The named LIBMCRD export also calls the private path helper. The retail low-level creation helper is reference only.",
+      "reference_only": {
+        "_card_create2": {
+          "target_file_offset": "0x3C50",
+          "size": 1716,
+          "target_sha256": "51a97a280c89671cf777cff67c29986f9c38ef93e23cf26454b6bb7a5e5cd799"
+        }
+      },
+      "module_id": "MOVIE_LIBMCRD_SOURCE"
+    },
+    {
+      "name": "MemCardFormat",
+      "symbol": "MemCardFormat",
+      "library": "LIBMCRD.LIB",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x2D54",
+      "address": "0x801496A4",
+      "size": 116,
+      "target_sha256": "bbf5dd7d1359dacb9aecb0854ec989dc3317edfb610bab1edffa7c0fca57e477",
+      "source_path": "src/sdk/movie_card_format.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "unowned_alignment_pad": {"bytes": 12},
+      "linker_symbols": {
+        "mcState": "0x8014BF70",
+        "mcBusy": "0x80146B74",
+        "printf": "0x800F6F10",
+        "_card_format2": "0x8014A1D0",
+        "mcError": "0x801497CC"
+      },
+      "source_provenance": "MIT SF2 src/sdk/movie_libmcrd.c at 77f5c047 (blob 73511b35631bcc54ade6020cb62df2733ea16ea5). The named LIBMCRD export uses the same busy-state references and error mapper but differs from this native variant. The preceding return and owned MemCardUnformat bound the complete SF3 rebuild.",
+      "reference_only": {
+        "_card_format2": {
+          "target_file_offset": "0x3880",
+          "size": 976,
+          "target_sha256": "e3392d5b84535380382029dd66f840d7b9c33037ecc3a3a471b680afdb8d6a25"
+        }
+      },
+      "module_id": "MOVIE_LIBMCRD_SOURCE"
+    },
     {
       "name": "InitCARD",
       "symbol": "InitCARD",
