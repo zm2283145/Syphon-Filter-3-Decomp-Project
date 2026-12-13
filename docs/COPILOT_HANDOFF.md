@@ -58,6 +58,15 @@ non-null callback target. The same OBJ_SCEN payload occurs in all six
 builds; none of their MAIN or standalone images names `OBJ_SCEN`, while
 all six MAINs name both `OBJ_INTR` and `OBJ_FNPC`.
 
+Checking all 256 dispatch entries in each build gives 36 distinct relocation
+stubs, including FNPC kind 24 and INTR kinds 11, 12, 49, 103, 107 and 119.
+None selects SCEN. The two class descriptor hashes match across regions.
+Packed checks now verify 23 indexed FNPC references (four-word groups at
+`+0x2780` and `+0x27E0`, halfwords at `+0x2840`) and five indexed INTR
+halfword references (`+0x14C8`, `+0x1508`). These are displacements, not
+proof of array lengths or runtime index bounds. The direct module adapter
+does not cover indexed accesses. No additional US bytes are credited.
+
 **Zero runs**: INIT `+0x100EC`, MENU `+0x8D5C`, MOVIE `+0x13EC` and
 TITLE `+0x6494` each follow a verified function by four zero bytes.
 The respective rebuilt `.text` excesses are 8, 0, 4 and 4 bytes, not

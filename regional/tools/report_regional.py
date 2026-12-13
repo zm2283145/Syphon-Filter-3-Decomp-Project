@@ -31,7 +31,9 @@ from bootstrap_matching import bootstrap, linux_run  # noqa: E402
 from elf32 import function_bytes, write_text_elf  # noqa: E402
 from bnr_inventory import OUTPUT as BNR_INVENTORY, report_payloads  # noqa: E402
 from match_bnr_modules import (BNR_SCOPE, bnr_modules, build_worker, direct_call, init_calls, local_call_targets,
-                               owned_body, verify_body, verify_dispatch_entry, verify_init_chain, word,
+                               module_data_offsets, owned_body, verify_body, verify_class_descriptor,
+                               verify_dispatch_entry, verify_indexed_s7, verify_init_chain, word,
+                               verify_module_byte_accesses, verify_module_word_references,
                                verify_main_direct_access, verify_main_reference, verify_parts_callback,
                                verify_parts_consumer, verify_relative_entry, verify_timer_entry)  # noqa: E402
 from match_shared import load_manifest  # noqa: E402
@@ -105,7 +107,7 @@ def digest(version):
     info, = select([version])
     rows = regional_bnr_rows(info, report_scopes(info)[0])
     if rows:
-        paths.extend([BNR_MATCHES, ROOT / "tools/match_bnr_modules.py"])
+        paths.extend([BNR_MATCHES, BNR_SCOPE, ROOT / "tools/match_bnr_modules.py"])
         shared = bnr_reference_rows()
         h.update(json.dumps(shared, sort_keys=True).encode())
         paths.extend(sorted({ROOT / row["source_path"] for row in rows}))
@@ -409,6 +411,33 @@ def verify_startup_bss(version, native):
         raise ValueError("Regional startup BSS clear loop differs")
 
 
+def verify_module_layouts(version, native, table, payloads, modules):
+    """Check native S7 evidence without admitting any new source rows."""
+    for scope in report_scopes(version)[0]:
+        if "module" not in scope:
+            continue
+        module = modules[Path(scope["module"]).stem]
+        payload = payloads[scope["module"], scope["file_sha256"]]
+        end = int(scope["code_end"], 16)
+        if "indexed_s7" in module:
+            stub = word(native(table, 1024), module["dispatch_kinds"][0] * 4)
+            verify_class_descriptor(dict(module, class_name_address=hex(stub + 24)),
+                                    module["descriptor_sha256"], native, table)
+            verify_indexed_s7(dict(module, code=dict(end=scope["code_end"])), payload)
+        functions = {x["name"]: x for x in module.get("functions", [])}
+        for row in functions.values():
+            if not module_data_offsets(row, end, len(payload), functions):
+                continue
+            start = row["file_offset"]
+            if start + row["size"] > end:
+                raise ValueError(f"Regional module reference outside code: {row['name']}")
+            body = payload[start:start + row["size"]]
+            verify_module_byte_accesses(row, body)
+            verify_module_word_references(row, body)
+            if row.get("relative_entry_chain"):
+                verify_relative_entry(row, payload, end)
+
+
 def verify_dispatch_runtime(version, native, providers, init, rows, payloads):
     """Bound the two uncredited runtime links between exact regional owners."""
     def bounded(name, before, after, size):
@@ -451,6 +480,7 @@ def verify_dispatch_runtime(version, native, providers, init, rows, payloads):
             flag = int(row["linker_symbols"]["InitGlobal_8011F5A0"], 16)
             verify_main_direct_access(body, (96, 100), flag, version["startup_bss"], "store_byte")
     modules = {m["id"]: m for m in bnr_modules()}
+    verify_module_layouts(version, native, table, payloads, modules)
     for row in rows:
         if not init_calls(row):
             continue

@@ -627,7 +627,37 @@ def verify_dispatch_route(row, payload, code_end, kinds):
         raise ValueError("Invalid BNR delegated dispatch call")
 
 
-def verify_dispatch_entry(module, row, native, init_owner, payload, table_address=0x8010F0F0):
+def verify_indexed_s7(module, payload):
+    """Check reciprocal indexed sites, not runtime index bounds or array extents."""
+    end = int(module["code"]["end"], 16)
+    expected = {}
+    for group in module["indexed_s7"]:
+        base = int(group["base"], 16)
+        width, count = (4, group["words"]) if "words" in group else (2, group["halfwords"])
+        if (base < end or base % width or count <= 0 or base + width * count > min(len(payload), 0x8000)
+                or not group["loads"] or not group["stores"]):
+            raise ValueError("Invalid indexed S7 storage evidence")
+        for operation, opcode in (("loads", 0x23 if width == 4 else 0x21),
+                                  ("stores", 0x2B if width == 4 else 0x29)):
+            for first in group[operation]:
+                for i in range(count):
+                    site = int(first, 16) + 12 * i
+                    if site in expected:
+                        raise ValueError("Duplicate indexed S7 site")
+                    expected[site] = opcode, base + width * i
+    actual = {}
+    for site in range(0, end - 4, 4):
+        add = word(payload, site)
+        if add & 0xFFE0FFFF != 0x02E00821 or not (add >> 16) & 31:
+            continue
+        access = word(payload, site + 4)
+        if (access >> 21) & 31 != 1:
+            raise ValueError("Indexed S7 access does not use the computed base")
+        actual[site] = access >> 26, access & 0xFFFF
+    check(actual, expected, "BNR indexed S7 sites")
+
+
+def verify_class_descriptor(module, fingerprint, native, table_address):
     stub = int(module["class_name_address"], 16) - 24
     table = native(table_address, 256 * 4)
     kinds = [i for i in range(256) if word(table, i * 4) == stub]
@@ -636,8 +666,13 @@ def verify_dispatch_entry(module, row, native, init_owner, payload, table_addres
         raise ValueError(f"No native BNR dispatcher kinds: {module['id']}")
     check(struct.unpack("<4I", native(stub, 16)),
           (0x3C088001, 0x35080000, 0x01002809, 0), "BNR class relocation stub")
-    check(sha256(native(stub, 16 + 8 + len(module["id"]) + 1)), row["incoming_sha256"],
+    check(sha256(native(stub, 16 + 8 + len(module["id"]) + 1)), fingerprint,
           "BNR class descriptor and stub SHA256")
+    return kinds
+
+
+def verify_dispatch_entry(module, row, native, init_owner, payload, table_address=0x8010F0F0):
+    kinds = verify_class_descriptor(module, row["incoming_sha256"], native, table_address)
     if row["file_offset"]:
         verify_dispatch_route(row, payload, int(module["code"]["end"], 16), kinds)
     for call in init_calls(row):
@@ -700,7 +735,9 @@ def verify_originals(modules, image, executable):
 
     for module in modules:
         rows = module.get("functions", [])
-        if not rows:
+        if "indexed_s7" in module:
+            verify_class_descriptor(module, module["descriptor_sha256"], native, 0x8010F0F0)
+        elif not rows:
             continue
         by_name = {row["name"]: row for row in rows}
         check(native(int(module["class_name_address"], 16), len(module["id"]) + 1),
@@ -728,6 +765,8 @@ def verify_originals(modules, image, executable):
             payload = dlf[start + offset:start + offset + size]
             check(sha256(payload), module["file_sha256"], "BNR packed module SHA256")
             code_end = int(module["code"]["end"], 16)
+            if "indexed_s7" in module:
+                verify_indexed_s7(module, payload)
             for row in rows:
                 start = row["file_offset"]
                 module_data_offsets(row, code_end, len(payload), by_name)

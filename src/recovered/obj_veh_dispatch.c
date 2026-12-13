@@ -83,7 +83,7 @@ void SF3ObjVehDispatch(uint8_t *msg)
     SfAddress *objects = gGobjArray;
     uint8_t *obj = (uint8_t *)(uintptr_t)objects[*(int32_t *)(msg + 8)];
 #ifdef SF_PS1_MATCHING
-    register uint8_t *info __asm__("$2") = (uint8_t *)(ID * 76 + (uintptr_t)gameObjectsInfo);
+    uint8_t *info = (uint8_t *)(ID * 76 + (uintptr_t)gameObjectsInfo);
 #else
     uint8_t *info = ID * 76 + gameObjectsInfo;
 #endif

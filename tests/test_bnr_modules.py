@@ -11,11 +11,24 @@ import overlay_progress as progress  # noqa: E402
 from match_bnr_modules import (  # noqa: E402
     local_call_targets, module_byte_offsets, module_data_offsets, verify_body, verify_main_direct_access,
     verify_dispatch_route, verify_init_guard, verify_init_reference, verify_main_reference, verify_module_byte_accesses, verify_module_word_references,
-    verify_parts_callback, verify_timer_entry,
+    verify_indexed_s7, verify_parts_callback, verify_timer_entry,
 )
 
 
 class BnrModuleScopeTests(unittest.TestCase):
+    def test_indexed_s7_requires_paired_access_and_in_file_displacement(self):
+        group = dict(base="0x10", halfwords=1, loads=["0x0"], stores=["0x8"])
+        module = dict(code=dict(end="0x10"), indexed_s7=[group])
+        words = [0x02E20821, 0x84230010, 0x02E40821, 0xA4230010, 0]
+        verify_indexed_s7(module, struct.pack("<5I", *words))
+        for index, value in ((0, 0x02C20821), (1, 0x84430010), (3, 0x84230010), (3, 0xA4230012)):
+            changed = words.copy()
+            changed[index] = value
+            with self.subTest(index=index, value=value), self.assertRaises(ValueError):
+                verify_indexed_s7(module, struct.pack("<5I", *changed))
+        with self.assertRaisesRegex(ValueError, "storage evidence"):
+            verify_indexed_s7(module, struct.pack("<4I", *words[:4]))
+
     def test_initialized_main_access_checks_width_and_load_direction(self):
         section = {"start": "0x80122046", "end": "0x8012204A"}
         operands = struct.pack("<II", 0x3C028012, 0x90422048)
