@@ -31,7 +31,7 @@ from bootstrap_matching import bootstrap, linux_run  # noqa: E402
 from elf32 import function_bytes, write_text_elf  # noqa: E402
 from bnr_inventory import OUTPUT as BNR_INVENTORY, report_payloads  # noqa: E402
 from match_bnr_modules import (bnr_modules, build_worker, local_call_targets,
-                               owned_body, verify_body, verify_parts_callback,
+                               owned_body, verify_body, verify_main_reference, verify_parts_callback,
                                verify_parts_consumer, verify_relative_entry)  # noqa: E402
 from match_shared import load_manifest  # noqa: E402
 
@@ -46,6 +46,12 @@ PARTS_CONSUMER = "ObjectHierarchialPartsProcessing"
 WORD_OWNERS = {"gGobjArray": "SysPostMessage", "gameObjectsInfo": "SysPostMessage",
                "mWaterSndData": "ObjectInitData"}
 FIXED_HELPERS = ("EGSMathFIXMul", "EGSMathFIXDiv")
+BOUNDED_HELPERS = {
+    "DamageGOBJ": dict(caller="PlayerKnifeTaserCAS", call_offset=160,
+                       preceding="DamageShowObjectBulletHole", following="DamageDestroyImmediately"),
+    "ObjectSetLightState": dict(caller="ObjectBlinkingLightUpdateForShow", call_offset=84,
+                                preceding="ObjectGlassForceShatter", following="ObjectSetSectorLighting"),
+}
 
 
 def sha(data):
@@ -124,6 +130,8 @@ def report_scopes(version):
 
 def bnr_reference_rows():
     names = {*WORD_OWNERS.values(), *FIXED_HELPERS, "EGSMathFIX_VectorScaleToLength", PARTS_CONSUMER}
+    names.update(BOUNDED_HELPERS)
+    names.update(proof["caller"] for proof in BOUNDED_HELPERS.values())
     return {r["name"]: r for r in load_manifest()["functions"] if r["name"] in names}
 
 
@@ -132,6 +140,7 @@ def regional_bindings(providers, shared):
     by_name = {p["name"]: p for p in providers}
     bindings = {}
     owners = dict.fromkeys(FIXED_HELPERS, "EGSMathFIX_VectorScaleToLength")
+    owners.update({symbol: proof["caller"] for symbol, proof in BOUNDED_HELPERS.items()})
     for symbol, owner in {**WORD_OWNERS, **owners}.items():
         us, pal = shared[owner], by_name[owner]
         old = us["linker_symbols"][symbol]
@@ -140,7 +149,8 @@ def regional_bindings(providers, shared):
                     if symbol in p.get("group_linker_symbols", {})}
         if (pal["us_address"] != us["address"] or pal["source_path"] != us["source_path"]
                 or evidence != {address}
-                or symbol in FIXED_HELPERS and not old == address == shared[symbol]["address"]):
+                or symbol in FIXED_HELPERS and not old == address == shared[symbol]["address"]
+                or symbol in BOUNDED_HELPERS and old != shared[symbol]["address"]):
             raise ValueError(f"Inconsistent BNR reference: {symbol}")
         bindings[symbol, old] = address
     return bindings
@@ -164,6 +174,7 @@ def bnr_match_rows(scopes, allowlist, modules, providers=(), bindings=None):
         native = by_name[module]
         linked = proof.get("linked_sha256", {}).get(scope["file_sha256"], {})
         incoming = proof.get("parts_incoming_sha256", {}).get(scope["file_sha256"], {})
+        references = proof.get("main_reference_sha256", {}).get(scope["file_sha256"], {})
         names = [*proof["functions"], *linked]
         functions = {r["name"]: r for r in native["functions"] if r["name"] in names}
         end = 0
@@ -189,13 +200,19 @@ def bnr_match_rows(scopes, allowlist, modules, providers=(), bindings=None):
                     row = dict(row, incoming_sha256=incoming[row["name"]])
                 symbols = {}
                 for symbol, us_address in row["linker_symbols"].items():
-                    table = (bindings or {}) if symbol in words or symbol in FIXED_HELPERS else main
+                    external = symbol in words or symbol in FIXED_HELPERS or symbol in BOUNDED_HELPERS
+                    table = (bindings or {}) if external else main
                     if (symbol, us_address) not in table:
                         raise ValueError(f"Unverified regional MAIN provider: {symbol} at {us_address}")
                     symbols[symbol] = table[symbol, us_address]
                 targets = local_call_targets(row, functions, int(scope["code_end"], 16))
+                bounded = {}
+                for symbol in calls.intersection(BOUNDED_HELPERS):
+                    if symbol not in references:
+                        raise ValueError(f"Missing regional BNR provider fingerprint: {symbol}")
+                    bounded[symbol] = references[symbol]
                 row = dict(row, linker_symbols=symbols, local_targets=targets,
-                           target_sha256=linked[row["name"]])
+                           target_sha256=linked[row["name"]], bounded_helpers=bounded)
             rows.append(dict(row, file=scope["file"], module_id=native["id"]))
             end = stop
     return rows
@@ -229,7 +246,13 @@ def verify_bnr_references(version, ledger, raw, rows):
     shared = bnr_reference_rows()
     for name in FIXED_HELPERS:
         owned_body(native, shared[name])
+    providers = {p["name"]: dict(p, linker_symbols=p.get("group_linker_symbols", {}))
+                 for p in ledger["functions"]}
     for row in rows:
+        for symbol, fingerprint in row.get("bounded_helpers", {}).items():
+            proof = dict(BOUNDED_HELPERS[symbol], address=row["linker_symbols"][symbol],
+                         size=shared[symbol]["size"], target_sha256=fingerprint)
+            verify_main_reference(symbol, proof, providers, native)
         for field in ("main_word_loads", "main_word_addresses"):
             for symbol, evidence in row.get(field, {}).items():
                 address = int(row["linker_symbols"][symbol], 16)

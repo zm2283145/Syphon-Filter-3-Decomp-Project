@@ -96,6 +96,17 @@ class RegionalBnrInventoryTests(unittest.TestCase):
         parts = dict(proof, parts_incoming_sha256={"packed": {"Caller": "setup"}})
         self.assertEqual(bind(parts, [provider])[1]["incoming_sha256"], "setup")
 
+    def test_bounded_provider_requires_the_selected_payload_fingerprint(self):
+        scope = dict(module="OBJ_A.BNR", file="BNR/OBJ_A.BNR", file_sha256="packed", code_end="0x40")
+        caller = dict(name="Caller", file_offset=16, size=24, relative_entry_chain=[[4, 16]],
+                      linker_symbols={"DamageGOBJ": "0x8008DC04"}, call_sites={"DamageGOBJ": [0]})
+        module = dict(id="OBJ_A", name=scope["module"], functions=[caller])
+        entry = dict(payloads=["packed"], functions=[], linked_sha256={"packed": {"Caller": "pal"}},
+                     main_reference_sha256={"other": {"DamageGOBJ": "unrelated"}})
+        bindings = {("DamageGOBJ", "0x8008DC04"): "0x8008DCEC"}
+        with self.assertRaisesRegex(ValueError, "provider fingerprint"):
+            bnr_match_rows([scope], {scope["module"]: entry}, [module], bindings=bindings)
+
 
 if __name__ == "__main__":
     unittest.main()

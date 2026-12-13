@@ -106,17 +106,18 @@ instructions or proof of different behavior. The canonical PAL ByteMatch reports
 include 73,008 BNR code bytes per build under `bnr_code` and in
 `overlay_code`. The suffix and unknown scopes are excluded from the denominator;
 unknown scopes are listed in each regional `build.json` (none in these builds).
-Each PAL build has 31 verified routines (3,852 bytes), leaving 69,156 unmatched.
+Each PAL build has 37 verified routines (5,424 bytes), leaving 67,584 unmatched.
 [`regional/bnr_matches.json`](../regional/bnr_matches.json) binds the eight
-address-independent routines to specific payloads. For 23 more routines it
+address-independent routines to specific payloads. For 29 more routines it
 records a linked body hash per payload. Direct calls use the named regional
-MAIN function with the same US entry address, except for the two fixed-point
-helpers described below. A module-local call
+MAIN function with the same US entry address, except for the independently
+verified providers below. A module-local call
 requires a separately matched callee in that payload. The native relative
 entry chains, incoming hashes and call sites are checked against packed data.
 The C must produce the same exact body at both link bases in the version's
-own build directory. Seven additional callers with fixed registers in their
-US sources are not included.
+own build directory. The beam flare, glass model and linked light sources
+match without fixed registers or empty assembly constraints. The linked light
+and parachute anchor checks also match with default compiler flags.
 
 The two vehicle parts callbacks use the original S7 registration checks,
 regional setup hashes and verified `ObjectHierarchialPartsProcessing` consumer
@@ -126,6 +127,11 @@ words, checking all other named references for agreement and the native first
 word against its US fingerprint. `EGSMathFIX_VectorScaleToLength` independently
 binds `EGSMathFIXMul` and `EGSMathFIXDiv`; both complete helper bodies match
 their US fingerprints at the same addresses. These proofs add no MAIN credit.
+
+For `DamageGOBJ` and `ObjectSetLightState`, verify both adjacent matched
+functions, an exact regional caller's JAL at the declared site, and the
+entire intervening body against its payload-specific fingerprint. Only the
+BNR callers `SF3ObjGlssImpact` and `SF3ObjLirSwitch` are credited.
 
 Replay locally against the pinned raw disc images (`retail/` and the five
 `pal-*/` build directories):
@@ -228,13 +234,13 @@ routine of the same name is verified, the region-specific C replaces it for that
 
 | Version | Verified overlay functions | Verified overlay bytes | Overlay code | Matched |
 | --- | ---: | ---: | ---: | ---: |
-| `SCES_036.97_MAIN` | 678 | 202,452 | 303,684 | 66.67% |
-| `SCES_036.98_MAIN` | 651 | 181,220 | 303,684 | 59.67% |
-| `SCES_036.99_MAIN` | 651 | 181,220 | 303,684 | 59.67% |
-| `SCES_037.00_MAIN` | 657 | 184,636 | 303,684 | 60.80% |
-| `SCES_037.01_MAIN` | 651 | 181,220 | 303,684 | 59.67% |
+| `SCES_036.97_MAIN` | 684 | 204,024 | 303,684 | 67.18% |
+| `SCES_036.98_MAIN` | 657 | 182,792 | 303,684 | 60.19% |
+| `SCES_036.99_MAIN` | 657 | 182,792 | 303,684 | 60.19% |
+| `SCES_037.00_MAIN` | 663 | 186,208 | 303,684 | 61.32% |
+| `SCES_037.01_MAIN` | 657 | 182,792 | 303,684 | 60.19% |
 
-Each total includes 31 BNR routines (3,852 bytes) and all 9,748 bytes of level code.
+Each total includes 37 BNR routines (5,424 bytes) and all 9,748 bytes of level code.
 Mapping `ARENA1.OVL` entry 10 adds `0x30..0x10AC` (4,220 bytes) to each denominator.
 The TITLE `iLoadTitleSprites` table binds six string pointers verified against their US
 literal offsets and contents. Switch tables use the full extent identified by the US
