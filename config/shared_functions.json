@@ -58997,6 +58997,45 @@
         "single-use local 'stepUp' (radius10 / 4096 + 83; inline, fold reassociates the +83; 'rise = ...; rise = low.y + rise - ...' differs)",
         "staged arithmetic (publisher r10): 'climb = det->vy << 2; climb /= 4096; climb = SfSd2Pos(climb);' split only for retail's copy pattern; (det->vy << 2) / 4096 in one expression or one initialiser is not exact"
       ]
+    },
+    {
+      "name": "sf_func_800150A0",
+      "address": "0x800150A0",
+      "size": 524,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/sf_func_800150a0.c",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "D_80121A08": "0x80121A08",
+        "D_80121A0C": "0x80121A0C",
+        "D_80121A10": "0x80121A10",
+        "D_80121A14": "0x80121A14",
+        "D_80121E68": "0x80121E68",
+        "gDisplayFrameCounter": "0x80121940",
+        "EGSDisplayPatchOTPrimitives": "0x800110E0",
+        "ClearImage": "0x800F421C",
+        "SetDrawArea": "0x800F4B88",
+        "DrawSync": "0x800F4098",
+        "AddPrim": "0x800F6F20",
+        "DrawOTag": "0x800F452C",
+        "DrawPrim": "0x800F44D0"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "8ec55b2b11ebd27cf5d0c87b3bb2b8074ade18583bbc89910b56b3946500bc54",
+      "source_project": "sf3",
+      "name_source": "Address name: no SF1/SF2 counterpart name found (SF2/SF1 searches in earlier rounds gave none); kept the existing sf_func_800150A0 linker-symbol name.",
+      "source_provenance": "Fresh SF3 C (claude match-main round 24, local/r24/p7.c). FORCED (5 constructs, FORCED comments in the source). Natural best 508 B (r22 ea1), not matching; without the register hint 2 words (r24 g25: sched of the y*2 shift); without the h barrier 12 words (y/h a1/a2 swap); without the x barrier 85 words (cse reuses x<<1 for w*2, size 508).",
+      "forced_match": [
+        "empty asm barrier (2: __asm__(\"\" : \"=r\"(x) : \"0\"(x)) after x = w, and __asm__(\"\" : \"=r\"(h) : \"0\"(h)) after y = h - stop cse from reusing the doubled copies for w * 2 / h * 2; the h barrier also lifts h over y in global-alloc priority)",
+        "variable reused for unrelated values (1: x holds the copy of y the 40-clamp is taken on - retail move v1,a2)",
+        "copy made only to be overwritten (1: x = w then x <<= 1)",
+        "register hint (1: register int32_t x asm(\"$3\"))"
+      ]
     }
   ]
 }
