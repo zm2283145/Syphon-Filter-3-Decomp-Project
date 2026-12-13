@@ -58035,6 +58035,57 @@
       "forced_match": [
         "register hint $20 on y_rhs (global-alloc priority 0.4242 vs matrix pointer 0.4235 gives the s3/s4 swap)"
       ]
+    },
+    {
+      "name": "ParticleUpdateTaser",
+      "address": "0x80070938",
+      "size": 2712,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/particle_update_taser.c",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=gTaserGobjID,gGobjArray,gSystemTick,gPlayerInfo"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "particleTaserState": "0x80122514",
+        "taserShooterGobj": "0x801224E8",
+        "SfTaserGroup": "0x801224E4",
+        "SfTaserLength": "0x801224EC",
+        "SfTaserLengthStart": "0x801224EE",
+        "SfTaserSegments": "0x801224F0",
+        "SfTaserWaveMagnitude": "0x8012247C",
+        "SfTaserWaveDrift": "0x80122480",
+        "SfTaserWavePhase": "0x80122484",
+        "SfTaserPlayerAnim": "0x801224F3",
+        "numActiveParticles": "0x80122558",
+        "gTaserGobjID": "0x8012246C",
+        "gGobjArray": "0x80121C00",
+        "gSystemTick": "0x801223B8",
+        "gPlayerInfo": "0x8012D79C",
+        "SfTaserTip": "0x80133250",
+        "SfTaserTipStart": "0x80133260",
+        "SfTaserDirection": "0x80133270",
+        "D_80136974": "0x80136974",
+        "ParticleTaserGetDestination": "0x800704BC",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "rand": "0x800F6F60",
+        "EGSDisplayPointSourceParams": "0x800179D4",
+        "NPCSoundGobj": "0x8007B00C",
+        "rsin": "0x800F9344",
+        "rcos": "0x800F92A4",
+        "ParticleFree": "0x8006EFBC",
+        "EGSDisplayTransformWorldToScreen": "0x800107B4",
+        "ParticleHitWall": "0x80073F78"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "d1dd8fb7167461ae76076f219ad9d20026d116d7fdd847952d9c2c899332313b",
+      "source_project": "sf3",
+      "name_source": "SF2 counterpart name (SF2 0x8006B4A8 ParticleUpdateTaser, REMAINING-US twin score 0.71; SF2 has no matched source)",
+      "source_provenance": "Fresh SF3 decompilation finished from the Copilot draft codex-aim-round26/local/particle_update_taser_draft-v14.c (2704 B): wave magnitude stored then read back into waveX; unnecessary temporaries removed (radius, depthGroup, tip/end partials). Natural C, no forcing. claude match-ovl round 14."
     }
   ]
 }
