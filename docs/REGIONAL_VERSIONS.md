@@ -1,5 +1,9 @@
 # Regional retail builds
 
+> **CI status (2026-12-13, owner decision):** the regional jobs in `.github/workflows/bytematch.yml` run only on
+> manual `workflow_dispatch`. Push and pull-request runs skip them so work can focus on the US version. The
+> committed regional ledgers and reports are unchanged. To re-enable, remove the `if:` line on the `regional` job.
+
 The USA retail `SCUS_946.40_MAIN` stays the primary ByteMatch version (see
 [BYTEMATCH.md](BYTEMATCH.md)). Each other retail build with distinct code is a
 separate version under the same

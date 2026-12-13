@@ -57062,28 +57062,308 @@
       "source_provenance": "Adapted from MIT SF2 interface_update_bars.c (blob 7fa41cd9b7854ae0934acdd944f4275dacc5b72c). The only direct MAIN callers, InterfaceAnimate at 0x80059274 and InterfaceUpdate at 0x8005DD9C, pass the interface pointer in a0. No external direct transfer enters the interior. All 15 direct calls select five owned game providers and SDK rcos. SF3 moves the HUD group, mode, charge and color fields four bytes, reads the player status at +0x580, and uses visibility mask 0x1F81. Native references bind the palette at 0x8010D16C..0x8010D178 and label pointer slots at 0x8013C34C..0x8013C35C; they receive no data credit. PS1-only register bindings and empty constraints do not emit instructions. Twelve trailing zero bytes in linked .text overlap iInterfaceUpdatePointers and are excluded."
     },
     {
-      "name": "iCollisionWall_SeparatedOutToFitOnStack",
-      "address": "0x800BB2AC",
-      "size": 1872,
+      "name": "iEdgeFind",
+      "address": "0x800BEA28",
+      "size": 2944,
       "compiler": "gcc-2.7.2-psx",
-      "source_path": "src/recovered/i_collision_wall_separated_out_to_fit_on_stack.c",
+      "source_path": "src/recovered/i_edge_find.c",
+      "assembler_flags": [
+        "--expand-div"
+      ],
       "linker_symbols": {
-        "D_8012A574": "0x8012D79C",
-        "D_8012AAD0": "0x8012DD30",
-        "GTEMath_VectorNormal": "0x80010B14",
-        "OuterProduct0": "0x800F3E18",
-        "iCollisionZeroVector": "0x8010E1BC"
+        "EGSMathFIXMul": "0x80010654",
+        "iEdgeINT_IsIntersectXZLine2LineSegment": "0x800BE828",
+        "iFriendlySolveForYOn2dLine": "0x800BE9C8"
       },
-      "target_sha256": "2ba75f1e3149e16b52cf7a7d3f75ca88db3582fd8f79ec5330ae85b1a508f2ae",
+      "target_sha256": "c840660190bb27c24bff5410e33116ba00adf5a70e7afa0aeacb4599c38df1da",
       "source_project": "sf2",
-      "source_commit": "c7c3889",
-      "name_source": "SF2 SYPHON.MAP name; SF2 retail disc1 0x800B80F4 has the same 1,872-byte normalized shape (1.0); the routine is unchanged apart from the player-record offset.",
-      "source_provenance": "Ported from MIT SF2 main c7c3889 src iCollisionWall_SeparatedOutToFitOnStack (heavily forced SF2 form). Only change: player record read at +244 (SF2 +220), as in the other SF3 player-info ports. FORCED per owner rule 2026-12-13 (last resort): natural rewrites without the barrier differ in 401 words, without the dot-product bindings in 4 words. Restricted match_shared build EXACT.",
-      "forced_match": [
-        "register variable bindings (5: dot-product temporaries $2/$3/$4, alignment tag $2)",
-        "empty asm statement with memory clobber (alignment tag computed before the mode load)",
-        "hand-computed byte-offset accessor macros (PTR/W/H)"
-      ]
+      "source_commit": "c7c38891482ffb56fd05b90e87aa1bce8f8a2489",
+      "name_source": "SF2 verified twin (SF2 0x800BBABC iEdgeFind, SYPHON.MAP name); every word except the three call targets is identical in SF3, and the callees bind to owned SF3 iEdgeINT_IsIntersectXZLine2LineSegment / iFriendlySolveForYOn2dLine / EGSMathFIXMul.",
+      "source_provenance": "Adapted from MIT SF2 i_edge_find.c (blob c1d7753a46212502a9f7a3f7e67a87c1c832949e), unchanged C; SF2 header types restated locally. claude match-main round 11. No register hints, asm statements, volatile or extra flags."
+    },
+    {
+      "name": "HotboxCallback",
+      "address": "0x800A76AC",
+      "size": 1980,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/hotbox_callback.c",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gbfHotboxOn": "0x80121F80",
+        "gLevelReady": "0x80122378",
+        "gMissionFailed": "0x80122390",
+        "D_801223DC": "0x801223DC",
+        "SysPostMessage": "0x8002B608",
+        "CASRequestAction": "0x80043DC4",
+        "NPCEnableGenerator": "0x8008352C",
+        "CollisionGobjSetLowCeilingBox": "0x80094370",
+        "JoystickSetCamtrollerModeFixedPosition": "0x8005789C"
+      },
+      "rdata_address": "0x8010D8D0",
+      "rdata_sha256": "291bc9d6b6d3afd53a571f8ed9fad88bf5a6120386d4011d1a7feb57ab75d1ff",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "ee90335c9395db49e2b9c370e1471f50b175ca34676289b5305db736da428f43",
+      "source_project": "sf2",
+      "source_commit": "c7c38891482ffb56fd05b90e87aa1bce8f8a2489",
+      "name_source": "SF2 verified twin (SF2 0x800A4C60 HotboxCallback, SYPHON.MAP name); same opcode shape, callees bind to the owned SF3 routines of the same names; existing SF3 rows already reference HotboxCallback at 0x800A76AC.",
+      "source_provenance": "Adapted from MIT SF2 sf2_hotbox_callback.c (blob 0fc32d627e1d1a8e0218a35b073f3e0b9fc95fac): player-info offsets +1344 -> +1400 and +220 -> +244, SF3 global names. claude match-main round 11. No register hints, asm statements, volatile or extra flags."
+    },
+    {
+      "name": "JoystickProcess",
+      "address": "0x80050D48",
+      "size": 2272,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/joystick_process.c",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gExeTick,gMultiPlayerFlag,D_801223EC"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "CASRequestAction": "0x80043DC4",
+        "EGSDeviceControllerRead": "0x80022A60",
+        "EGSDisplayQueueInterrupt": "0x800137C8",
+        "GameCameraGetPrimaryGobj": "0x800321EC",
+        "InterfaceForceOff": "0x80058EE4",
+        "PlayerConfirmOrders": "0x80041FE4",
+        "SysPostMessage": "0x8002B608",
+        "SysStall": "0x8002C22C",
+        "SysStatePush": "0x8002C6EC",
+        "SysStopMovie": "0x8002C930",
+        "TextInitialize": "0x800A8564",
+        "D_801223EC": "0x801223EC",
+        "D_801223D4": "0x801223D4",
+        "gDemoJoyIndex": "0x80121E10",
+        "gExeTick": "0x80122354",
+        "gMultiPlayerFlag": "0x80122374",
+        "gOtherPlayerInfo": "0x8012DD30",
+        "gPlayerInfo": "0x8012D79C",
+        "gPlayerRadioFlag": "0x80122420",
+        "gSystemState": "0x80121B88",
+        "gSystemTick": "0x801223B8",
+        "iJoystickDoWeaponSel": "0x800571AC",
+        "iJoystickFadeCB": "0x80050D20",
+        "iJoystickHandleDirectionalInput": "0x80056854",
+        "iJoystickRelTimerCB": "0x80050494",
+        "D_80121E38": "0x80121E38",
+        "srand": "0x800FB5C4"
+      },
+      "target_sha256": "62f7e25814feb4fe2a48afeee8698b9252edb4d0019c584cba9b70f28e5beb80",
+      "source_project": "sf2",
+      "source_commit": "c7c38891482ffb56fd05b90e87aa1bce8f8a2489",
+      "name_source": "SF2 verified twin (SF2 0x8004F7E8 JoystickProcess, SYPHON.MAP name); same opcode shape and 15 call targets bound to owned SF3 routines of the same names.",
+      "source_provenance": "Adapted from MIT SF2 sf2_joystick_process.c (blob dbc249a7603794896c4bc164bd4f89c018019434): player-info offsets +24, interface mode +104 / 14, SF3 global names. claude match-main round 11. No register hints, asm statements, volatile or extra flags."
+    },
+    {
+      "name": "iAnimateGobjSimple",
+      "address": "0x800A3D34",
+      "size": 1944,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/i_animate_gobj_simple.c",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "D_8010D840": "0x8010D840",
+        "ratan2": "0x800F2FC0",
+        "EGSGeometryINT_VectorGetAngleFromXZPlane": "0x800280DC",
+        "EGSFrameSetRotationParentYXZ": "0x80025070",
+        "memset": "0x800F6F00",
+        "RotMatrixYXZ": "0x800F9938",
+        "RUARM_MATRIX_TRANSFORM_BEFORE_SET_cobj_copy": "0x8009F6A0",
+        "EGSFrameSetRotationMatrix": "0x80025198",
+        "EGSFrameUpdateHierarchy": "0x80011084"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "319957b03411f407132cae5a734ae11682aeed301be0a65b9bb9a55503c67239",
+      "source_project": "sf2",
+      "source_commit": "c7c38891482ffb56fd05b90e87aa1bce8f8a2489",
+      "name_source": "SF2 twin (SF2 0x800A13BC iAnimateGobjSimple, SYPHON.MAP name, shape ratio 0.994: SF3 adds one guard); existing SF3 rows already reference iAnimateGobjSimple at 0x800A3D34.",
+      "source_provenance": "Adapted from MIT SF2 sf2_i_animate_gobj_simple.c (blob 0cccc1e6a97f8b850af96906f8085d66f95b7dff): early-out reordered and extended with the model +24 test, SF3 zero vector D_8010D840. claude match-main round 11. No register hints, asm statements, volatile or extra flags."
+    },
+    {
+      "name": "iAnimateIR",
+      "address": "0x8005F7A4",
+      "size": 2140,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/i_animate_ir.c",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSDisplayAddPoly": "0x80012960",
+        "InterfaceIRView": "0x800645CC",
+        "gInfraredMode": "0x80121A80",
+        "iDeleteDoodads": "0x80058DEC",
+        "iModifyAnimateFactor": "0x8005ED6C",
+        "rcos": "0x800F92A4",
+        "rsin": "0x800F9344"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "9782c3b72aef5d2011f0be325368d16571fe5d40a6fbda163a1680ab64cb5b09",
+      "source_project": "sf2",
+      "source_commit": "c7c38891482ffb56fd05b90e87aa1bce8f8a2489",
+      "name_source": "SF2 verified twin (SF2 0x8005E130 iAnimateIR, SYPHON.MAP name); same opcode shape, callees bind to owned SF3 routines of the same names.",
+      "source_provenance": "Adapted from MIT SF2 sf2_i_animate_ir.c (blob 641f9ca6ed52fa3455daf0bef2349948a22950c9): interface offsets +4. claude match-main round 11. No register hints, asm statements, volatile or extra flags."
+    },
+    {
+      "name": "iAnimateScope",
+      "address": "0x80060C70",
+      "size": 2832,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/i_animate_scope.c",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "EGSDisplayAddPoly": "0x80012960",
+        "SysPlaySong": "0x8008FA58",
+        "TextAddString": "0x800A9768",
+        "TextAddWindow": "0x800A8700",
+        "TextRemoveWindowNow": "0x800A8984",
+        "TextSetWindowColor": "0x800A8B48",
+        "TextSetWindowMini": "0x800A8AEC",
+        "iCreateLines": "0x80058CE8",
+        "iDeleteDoodads": "0x80058DEC",
+        "iInterfaceHUDColor": "0x80059504",
+        "iInterpColor": "0x80058C10",
+        "iModifyAnimateFactor": "0x8005ED6C",
+        "rcos": "0x800F92A4",
+        "rsin": "0x800F9344",
+        "D_8013C36C": "0x8013C36C",
+        "D_80117478": "0x80117478"
+      },
+      "target_sha256": "d11cf33d4c2d74bb99dfc2de289dc28c211ea9c38f07c5a0eaeda61e45cf8e38",
+      "source_project": "sf2",
+      "source_commit": "c7c38891482ffb56fd05b90e87aa1bce8f8a2489",
+      "name_source": "SF2 verified twin (SF2 0x8005E994 iAnimateScope, SYPHON.MAP name); same opcode shape, callees bind to owned SF3 routines of the same names.",
+      "source_provenance": "Adapted from MIT SF2 i_animate_scope.c (blob 39c08fe34014d5404b6af4f3ba3725e9b4ee1fed): interface offsets +4, SF3 data names. claude match-main round 11. One documented register hint (priority $23, SF2's); no asm statements, volatile or invented flags (--expand-div is the SF2 row's)."
+    },
+    {
+      "name": "iMovementGobjUpdateCASAfterDisplay",
+      "address": "0x8006C324",
+      "size": 2352,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/i_movement_gobj_update_cas_after_display.c",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "PlayerResetWeaponMode": "0x80042D30",
+        "EGSDisplayQueueInterrupt": "0x800137C8",
+        "FriendlyGobjEdgeProcess": "0x800C0C88",
+        "D_801223A8": "0x801223A8",
+        "particleTaserState": "0x80122514",
+        "ParticleFire": "0x80072BDC",
+        "gPlayerInfo": "0x8012D79C",
+        "iMovementGobjShouldExitCrawl": "0x8006C044",
+        "PlayerCleanupBeforeNastiness": "0x8003B320",
+        "LevelGameOverMsg": "0x8002E44C",
+        "CASRequestAction": "0x80043DC4",
+        "gOtherPlayerInfo": "0x8012DD30",
+        "imovementGobjIsFrozen": "0x8006AA10"
+      },
+      "target_sha256": "54893b3f098536449ced8b47221cbadc22e920243e158b026c9df0f284699339",
+      "source_project": "sf2",
+      "source_commit": "c7c38891482ffb56fd05b90e87aa1bce8f8a2489",
+      "name_source": "SF2 verified twin (SF2 0x80069EB4 iMovementGobjUpdateCASAfterDisplay, same 2352-byte opcode shape); callees bind to owned SF3 routines of the same names.",
+      "source_provenance": "Adapted from MIT SF2 sf2_movement_update_cas_after_display.c (blob 77d7d160169238cbb97a940dd5fe236496515638): weapon record +244 (SF2 +220), SF3 data names. claude match-main round 12. SF2's empty asm keep-live replaced by a second static inline bit-test helper that adjusts its index parameter in place. No register hints, asm statements, volatile or extra flags."
+    },
+    {
+      "name": "iJoystickUpdateMovementDirection",
+      "address": "0x80055B84",
+      "size": 2344,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/i_joystick_update_movement_direction.c",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "ApplyMatrixLV": "0x800F3C60",
+        "EGSGeometry_VectorProjectOnPlane": "0x80028750",
+        "EGSMathFIXMul": "0x80010654",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "GameCameraGetDirectionToTarget": "0x80033DC8",
+        "JoystickIsDirInputDeactivated": "0x800516FC",
+        "OuterProduct12": "0x800F3DC0",
+        "RotMatrixYXZ": "0x800F9938",
+        "gOtherPlayerInfo": "0x8012DD30",
+        "gPlayerInfo": "0x8012D79C",
+        "gameObjectsInfo": "0x80121BFC",
+        "iJoystickGobjShouldAllowTurning": "0x800520F0",
+        "memset": "0x800F6F00",
+        "statusTable": "0x80132B7C",
+        "D_8010D0D8": "0x8010D0D8"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "fa40b1cb76b6a713c609d1393e43b9b767eea4285db66734214a6c1e2b7a0cbe",
+      "source_project": "sf2",
+      "source_commit": "c7c38891482ffb56fd05b90e87aa1bce8f8a2489",
+      "name_source": "SF2 verified twin (SF2 0x80054624 iJoystickUpdateMovementDirection, same 2344-byte opcode shape); main already uses the name for 0x80055B84 in its JoystickProcess call references.",
+      "source_provenance": "Adapted from MIT SF2 sf2_joystick_update_movement_direction.c (blob 94f90f3d932cb79c37333c80a3e528f3b44b7242): joystick record +244, camera +248, SF3 data names. claude match-main round 12. SF2's register asm variable + inline la replaced by a static inline rotate helper; SF2's empty-asm keep-live of the dot product replaced by the plain store (borderline: write-only local dotResult, retail store at 0x80056060). No register hints, asm statements, volatile or extra flags."
+    },
+    {
+      "name": "GameCameraUpdateShakeBeforeDisplay",
+      "address": "0x800357D4",
+      "size": 2400,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/game_camera_update_shake_before_display.c",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "rand": "0x800F6F60",
+        "SquareRoot12": "0x800F9204",
+        "EGSDeviceControllerVibrate": "0x80022BCC",
+        "D_8010C114": "0x8010C114",
+        "PlayerGetJoystickFromGameCamera": "0x80042CE0",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "gExeTick": "0x80122354",
+        "EGSListRemove": "0x80026560",
+        "EGSMath_VectorModulus": "0x800231BC",
+        "EGSMathFIXMul": "0x80010654"
+      },
+      "target_sha256": "cb9654c18450891c3d6ae4d16034d575e631b9f162ed279d2df2aaf0e98564aa",
+      "source_project": "sf2",
+      "source_commit": "c7c38891482ffb56fd05b90e87aa1bce8f8a2489",
+      "name_source": "SF2 verified twin (SF2 0x80034CB4 GameCameraUpdateShakeBeforeDisplay, same 2400-byte opcode shape); callees bind to owned SF3 routines of the same names.",
+      "source_provenance": "Adapted from MIT SF2 game_camera_update_shake_before_display.c (blob 3477d8f0e9dfa7434bedbdc4d06c74fd15957836): camera offsets +76, SF2 header helper iCollisionSwap restated as a file-scope static inline, D_8010C114 for the zero vector. claude match-main round 12. SF2's register hints and empty asm statements removed. No register hints, asm statements, volatile or extra flags (--expand-div is the SF2 row's)."
+    },
+    {
+      "name": "iAnimateMenu",
+      "address": "0x80061D44",
+      "size": 2332,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/i_animate_menu.c",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "D_80121B78": "0x80121B78",
+        "EGSDisplayAddPoly": "0x80012960",
+        "EGSDisplayBuildLineF": "0x80012D8C",
+        "EGSDisplayDeletePoly": "0x800129C8",
+        "InterfaceAnimateBorder": "0x8006496C",
+        "InterfaceAnimateGrid": "0x80064B4C",
+        "InterfaceSetupBorder": "0x80064664",
+        "InterfaceSetupGrid": "0x80064858",
+        "gTextCamera": "0x80122720",
+        "iInterfaceUpdateRadar": "0x8005A8E8",
+        "iModifyAnimateFactor": "0x8005ED6C",
+        "D_8010D1AC": "0x8010D1AC",
+        "D_80117688": "0x80117688"
+      },
+      "rdata_address": "0x8010D370",
+      "rdata_sha256": "281c0175f1c615e69ee9c0b85a575d4cfd47e780da9394b6fa9204ba1b63bf79",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "8579d051871296d0de4906b401859b3639db3ee6764719db60ebfdd08413e24f",
+      "source_project": "sf2",
+      "source_commit": "c7c38891482ffb56fd05b90e87aa1bce8f8a2489",
+      "name_source": "SF2 counterpart (SF2 0x8005FA68 iAnimateMenu, SYPHON.MAP name) with the same call sequence and jump tables; SF3 adds the 5/6 line-count selection. Split from inventory unit 0x80061780 after iAnimateBinoculars.",
+      "source_provenance": "Adapted from MIT SF2 sf2_i_animate_menu.c (blob f7d022283fbcb00522b034f20faed4a58561b894): SF3 line-count flag, interface +4, menu block +3288, two switch tables at 0x8010D370 (204 bytes). claude match-main round 12. No register hints, asm statements, volatile or extra flags."
     },
     {
       "name": "iCollisionGetNormalAndTangentForces",
@@ -57110,6 +57390,30 @@
       "source_commit": "c7c3889",
       "name_source": "SF2 SYPHON.MAP name; SF2 retail disc1 0x80094E7C has the same 3,288-byte normalized shape (1.0).",
       "source_provenance": "Ported from MIT SF2 main c7c3889 iCollisionGetNormalAndTangentForces. SF2 keeps two register bindings and an empty asm keep-live; in SF3 the plain C form (all three removed) and the typed Contact normal rebuild exactly, so the routine is clean C: no register variables, asm, volatile, dummy locals or byte-offset arithmetic. Restricted match_shared build EXACT; 8 trailing zero bytes of the linked .text are unowned alignment."
+    },
+    {
+      "name": "iCollisionWall_SeparatedOutToFitOnStack",
+      "address": "0x800BB2AC",
+      "size": 1872,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/i_collision_wall_separated_out_to_fit_on_stack.c",
+      "linker_symbols": {
+        "D_8012A574": "0x8012D79C",
+        "D_8012AAD0": "0x8012DD30",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "OuterProduct0": "0x800F3E18",
+        "iCollisionZeroVector": "0x8010E1BC"
+      },
+      "target_sha256": "2ba75f1e3149e16b52cf7a7d3f75ca88db3582fd8f79ec5330ae85b1a508f2ae",
+      "source_project": "sf2",
+      "source_commit": "c7c3889",
+      "name_source": "SF2 SYPHON.MAP name; SF2 retail disc1 0x800B80F4 has the same 1,872-byte normalized shape (1.0); the routine is unchanged apart from the player-record offset.",
+      "source_provenance": "Ported from MIT SF2 main c7c3889 src iCollisionWall_SeparatedOutToFitOnStack (heavily forced SF2 form). Only change: player record read at +244 (SF2 +220), as in the other SF3 player-info ports. FORCED per owner rule 2026-12-13 (last resort): natural rewrites without the barrier differ in 401 words, without the dot-product bindings in 4 words. Restricted match_shared build EXACT.",
+      "forced_match": [
+        "register variable bindings (5: dot-product temporaries $2/$3/$4, alignment tag $2)",
+        "empty asm statement with memory clobber (alignment tag computed before the mode load)",
+        "hand-computed byte-offset accessor macros (PTR/W/H)"
+      ]
     },
     {
       "name": "iCollisionGobjUpdateModeGrab",
