@@ -58744,7 +58744,8 @@
         "address-taking for stack-slot shaping (2: inline JcScale(&rate, a) keeps rate in the frame at sp+108; inline JcDot(.., &along/&across) keeps along/across at sp+160/164)",
         "identical-arm conditional that only steers (1: if (AIMING && STATE[12] in {1,2,9}) speed = JC_AIM_SPEED; else speed = JC_RUN_SPEED; both 0x4C000 - leaves the dead lbu of STATE[12] and blocks CSE folding speed * 3 / 2)",
         "single-use temporaries that only reorder (3: sx = stick->x before the facing test; active = chan->active between the limits.y/limits.z stores; fov = limits.x so limits.x loads first)",
-        "register hint (1: register int32_t anim __asm__(\"$22\"); global-alloc priority tie otherwise gives scope s6/anim s7)"
+        "register hint (1: register int32_t anim __asm__(\"$22\"); global-alloc priority tie otherwise gives scope s6/anim s7)",
+        "re-reads while a local holds the value (publisher r10, consistent with NPCObjDispatch: ch re-derived raw from P(P(obj, 32), 248) while cam holds it, W(P(obj, 32), 540) re-read while anim holds it, in the LOS block; ch from the held cam or anim == 9: not exact)"
       ]
     },
     {
@@ -58841,7 +58842,8 @@
       "name_source": "SF2 verified twin iFaceListAddCollisionBox (SF2 0x8009B180, SYPHON.MAP name; same 3640-byte body and callees iFaceListCalculateHumanBox/EGSMathFIXMul/AnimFaceCalculateUnitNormal/AddFaceToFaceList)",
       "source_provenance": "Ported from MIT SF2 claude-main src/recovered/sf2_face_list_add_collision_box.c (SF2 publisher fresh C, 1 forced construct). SF3 change: face-list table at object->[32]->[288] (SF2 +264). claude match-ovl round 18. --expand-div for the inlined iCollisionSwap division. FORCED 1: single-use pointer local p in the simple-branch pad loop (plain form 3632 B; reusing v: 4 words).",
       "forced_match": [
-        "single-use pointer local p in the simple-branch pad loop (plain table->verts[..][x][y][z].pad = 0 strength-reduces the z index: 3632 B; reusing the v pointer: 4 register words)"
+        "single-use pointer local p in the simple-branch pad loop (plain table->verts[..][x][y][z].pad = 0 strength-reduces the z index: 3632 B; reusing the v pointer: 4 register words)",
+        "pointer array axes[3] = &ax[0..2] used only to index the face-normal loop (publisher r10; ax[i].x directly: not exact)"
       ]
     }
   ]

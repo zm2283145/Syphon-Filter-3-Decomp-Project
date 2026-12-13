@@ -235,6 +235,7 @@ int32_t iJoystickUpdateCamera(uint8_t *obj)
     if (joy->camMode == 9 || joy->camMode == 10 || joy->camMode == 11) {
         vel = D_8010D0A8;
         LOSGetGobjLOSTestPoint(obj, &los);
+        /* FORCED (publisher r10): re-derived from obj while cam holds the same pointer; **(uint8_t ***)cam is not exact. */
         ch = *(uint8_t **)*(uint8_t **)P(P(obj, 32), 248);
         view.x = W(ch, 20);
         view.y = W(ch, 24);
@@ -243,6 +244,7 @@ int32_t iJoystickUpdateCamera(uint8_t *obj)
         los.x = view.x;
         los.z = view.z;
         a = abs(joy->leanTime);
+        /* FORCED (publisher r10): W(P(obj, 32), 540) re-read while anim holds it; anim == 9 is not exact. */
         if (a == 0 || gMultiPlayerFlag || W(P(obj, 32), 540) == 9)
             LOSOverride(0, -1);
         else if (a > 0 && a < 20)

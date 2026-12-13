@@ -177,6 +177,7 @@ typedef struct SfFlSVec { int16_t x, y, z, pad; } SfFlSVec; typedef struct SfFlV
                 }
             }
         }
+        /* FORCED (publisher r10): pointer array used only to index the normals; ax[i].x directly is not exact. */
         axes[0] = &ax[0];
         axes[1] = &ax[1];
         axes[2] = &ax[2];
