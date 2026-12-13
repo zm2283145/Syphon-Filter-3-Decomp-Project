@@ -25,17 +25,86 @@ from bootstrap_matching import bootstrap, linux_run  # noqa: E402
 from elf32 import function_bytes  # noqa: E402
 
 MANIFESTS = ["overlay_functions", "overlay_menu2_peers", "overlay_menu_pending", "overlay_ovla_menu2",
-             "overlay_ovla_title", "overlay_ovlb", "overlay_title2_peers", "overlay_title_peers"]
+             "overlay_ovla_title", "overlay_ovlb", "overlay_title2_peers", "overlay_title_peers",
+             "overlay_init_functions", "overlay_sdk_functions", "shared_functions"]
+ROUNDS = [f"overlay_retail_round{i}" for i in range(2, 23)]
 OUT = mr.REGIONAL / "overlays"
 BUILD = mr.BUILD / "ovl"
 
 
+def retail_rows(manifest, credits):
+    """Use only published US placements, not prototype profiles or embedded copies."""
+    functions = manifest["functions"] if "functions" in manifest else [manifest["function"]]
+    by_name = {r["name"]: r for r in functions}
+    profiles = [p for p in manifest.get("profiles", []) if p["build"] == "retail"]
+    for credit in credits:
+        row = by_name[credit["name"]]
+        if row["size"] != credit["size"]:
+            raise ValueError(f"US overlay extent differs: {credit['name']}")
+        if profiles:
+            profile, = profiles
+            if "placements" in profile:
+                placement, = (p for p in profile["placements"] if p.get("name") == row["name"]
+                              or ("name" not in p and p["file"] == credit["file"]))
+            else:
+                placement = profile
+            address = placement.get("inferred_link_address") or placement.get("embedded_address")
+            if "first_embedded_address" in profile:
+                delta = int(credit["file_offset"], 16) - int(profile["first_file_offset"], 16)
+                address = hex(int(profile["first_embedded_address"], 16) + delta)
+            symbols = placement.get("linker_symbols", placement.get("callees", {}))
+            if "interface_force_off" in profile:
+                address = profile["embedded_title_address"]
+                symbols = {"InterfaceForceOff": profile["interface_force_off"]}
+            elif "first_callee" in profile:
+                symbols = {"sf3_title_screen_done_role": profile["first_callee"],
+                           "sf3_title_push_mode_role": profile["second_callee"]}
+            elif "callee" in profile:
+                role = {"iModifyMpBool": "sf3_text_set_string_intensity_role",
+                        "PathSetupEX": "sf3_i_path_setup_ex_role",
+                        "PathSetupEX_NoMoveInfo": "sf3_i_path_setup_ex_role",
+                        "EGSAnimHMDLink": "sf3_egs_anim_create_hmd_cache_role"}[row["name"]]
+                symbols = {role: profile["callee"]}
+            elif "select_object_role" in placement:
+                symbols = {"Sf3InitSelectObjectRole": placement["select_object_role"]}
+            elif isinstance(symbols, list):
+                roles = ["Sf3InitGetPathRole"]
+                if row["name"] == "iPathSetupEX":
+                    roles.append("Sf3InitPathInitializeRole")
+                symbols = dict(zip(roles, symbols, strict=True))
+        else:
+            placement, = (p for p in row["placements"]
+                          if p["build"] == "retail" and p["file"] == credit["file"])
+            address, symbols = placement["nominal_link_anchor"], {}
+        yield dict(row, target_file=credit["file"], target_file_offset=credit["file_offset"],
+                   address=address, linker_symbols=symbols)
+
+
 def groups():
     result = []
-    for name in MANIFESTS:
+    shared = json.loads((ROOT / "config/shared_functions.json").read_text())
+    scope = json.loads((ROOT / "config/overlay_code_scope.json").read_text())
+    us_rows = {}
+    for name in MANIFESTS + ROUNDS:
         manifest = json.loads((ROOT / "config" / f"{name}.json").read_text())
+        if name == "overlay_sdk_functions":
+            # Only SDK C uses the shared compiler recipe; archive objects are not PAL C.
+            rows = manifest["source_functions"]
+            manifest = shared
+        elif name == "overlay_init_functions":
+            rows = [dict(r, target_file=manifest["file"]) for r in manifest["functions"]]
+        elif name == "shared_functions":
+            by_name = {r["name"]: r for r in shared["functions"]}
+            rows = [dict(by_name[r["name"]], target_file=r["file"], target_file_offset=r["file_offset"])
+                    for r in scope["credited_exact_c"] if r["source_manifest"] == "shared_functions.json"]
+        elif name in ROUNDS:
+            rows = retail_rows(manifest, [r for r in scope["credited_exact_c"]
+                                          if r["source_manifest"] == name + ".json"])
+        else:
+            rows = manifest["functions"]
         grouped = defaultdict(list)
-        for row in manifest["functions"]:
+        for row in rows:
+            us_rows[(name, row["target_file"], row["name"])] = (manifest, row)
             grouped[(row["target_file"], row["source_path"])].append(row)
         for (target_file, source), rows in sorted(grouped.items()):
             rows.sort(key=lambda r: int(r["target_file_offset"], 16))
@@ -57,11 +126,11 @@ def groups():
                                linker_symbols=rows[0].get("linker_symbols", {}),
                                absolute_symbols=rows[0].get("absolute_symbols"),
                                rdata_address=rows[0].get("rdata_address"),
+                               rdata_sha256=rows[0].get("rdata_sha256"),
                                us_address=int(rows[0]["address"], 16), us_offset=start,
                                size=cursor - start))
     # FOG entry-10 level overlays (compiled with the shared MAIN settings, like match_level_overlays.py).
     level = json.loads((ROOT / "config/level_overlay_functions.json").read_text())
-    shared = json.loads((ROOT / "config/shared_functions.json").read_text())
     base = int(level["runtime_load_address"], 16)
     for row in level["functions"]:
         address = base + row["file_offset"]
@@ -77,11 +146,6 @@ def groups():
     # per-version preprocessor values (regional/overlay_sources.json).
     path = mr.REGIONAL / "overlay_sources.json"
     variants = json.loads(path.read_text())["functions"] if path.exists() else []
-    us_rows = {}
-    for name in MANIFESTS:
-        manifest = json.loads((ROOT / "config" / f"{name}.json").read_text())
-        for row in manifest["functions"]:
-            us_rows[(name, row["target_file"], row["name"])] = (manifest, row)
     for entry in variants:
         if not entry["source_path"].startswith("regional/src/"):
             raise ValueError("Region-specific C lives under regional/src/")
@@ -140,12 +204,47 @@ def regional_rdata(group, relocs, obj_text, region, base, address):
     return mr.decode_rdata(relocs, obj_text, lambda a: struct.unpack_from("<I", region, a - base)[0], address)
 
 
-def rdata_matches(elf, region, base, rdata):
-    """The linked jump table is data (never credited) but must equal the regional bytes."""
-    table = next((s["data"] for s in mr.read_elf(elf)["sections"]
-                  if s["name"] in (".rdata", ".rodata") and s["size"]), None)
+def linked_table(elf):
+    table, = (s["data"] for s in mr.read_elf(elf)["sections"]
+              if s["name"] in (".rdata", ".rodata") and s["size"])
+    return table
+
+
+def table_extent(table, fingerprint):
+    """Only the US manifest fingerprint can delimit a table before GNU section padding."""
+    for size in range(len(table), max(0, len(table) - 16), -4):
+        if not any(table[size:]) and mr.sha(table[:size]) == fingerprint:
+            return size
+    raise ValueError("US overlay table fingerprint mismatch")
+
+
+def rdata_matches(elf, region, base, rdata, size):
+    """Check every owned byte; neither the table nor GNU alignment earns code credit."""
+    table = linked_table(elf)
     off = rdata - base
-    return table is not None and 0 <= off and region[off:off + len(table)] == table
+    return (0 <= off and size <= len(table) and not any(table[size:])
+            and region[off:off + size] == table[:size])
+
+
+def title_sprite_symbols(group, us, region, base, rdata):
+    """The six TIM names are referenced only by the source's .rodata pointer table."""
+    names = ("D_80150DD8", "D_80150DE0", "D_80150DEC", "D_80150DF8", "D_80150E04", "D_80150E10")
+    us_base = group["us_address"] - group["us_offset"]
+    start = rdata - base
+    if not 0 <= start <= len(region) - 4 * len(names):
+        return None
+    result = {}
+    for i, name in enumerate(names):
+        original = int(group["linker_symbols"][name], 16)
+        if struct.unpack_from("<I", us, us_rdata(group) - us_base + i * 4)[0] != original:
+            raise ValueError(f"US TITLE sprite table differs: {name}")
+        target = struct.unpack_from("<I", region, start + i * 4)[0]
+        off = original - us_base
+        end = us.find(b"\0", off, us_rdata(group) - us_base)
+        if target - base != off or end <= off or region[off:end + 1] != us[off:end + 1]:
+            return None
+        result[name] = f"0x{target:08X}"
+    return result
 
 
 def member_relocs(relocs, start, size):
@@ -200,9 +299,11 @@ def credit_members(g, compiled_entry, us, region, base, version, claimed, rows, 
         absolute = dict(g.get("absolute_symbols") or {})
         absolute.update(split_constants(g, symbols) or {})
         rdata = None
+        uses_table = False
         if us_rdata(g) is not None:
             mine = member_relocs(relocs, rel, size)
-            if any(r["symbol"] is None and r.get("section") in (".rdata", ".rodata") for r in mine):
+            uses_table = any(r.get("section") in (".rdata", ".rodata") for r in mine)
+            if uses_table:
                 rdata, why_rdata = mr.decode_rdata(mine, obj_text,
                                                    lambda a: struct.unpack_from("<I", region, a - base)[0],
                                                    group_address)
@@ -228,7 +329,7 @@ def credit_members(g, compiled_entry, us, region, base, version, claimed, rows, 
             missing.append(dict(file=target_file, names=[name], group_member=True,
                                 reason="member_nonmatching_after_regional_link"))
             continue
-        if rdata is not None and rdata != us_rdata(g) and not rdata_matches(elf, region, base, rdata):
+        if uses_table and not rdata_matches(elf, region, base, rdata, g["table_size"]):
             missing.append(dict(file=target_file, names=[name], group_member=True,
                                 reason="member_regional_rdata_differs"))
             continue
@@ -262,10 +363,11 @@ def local_bases(relocs, obj_text, region, offset):
     """Group link addresses implied by local J/JAL sites at a regional file offset."""
     out = set()
     for r in relocs:
-        if r["symbol"] is None and r["type"] == mr.R_26:
+        if r["section"] == ".text" and r["type"] == mr.R_26:
             ow = struct.unpack_from("<I", obj_text, r["offset"])[0]
             rw = struct.unpack_from("<I", region, offset + r["offset"])[0]
-            local = (ow & 0x03FFFFFF) << 2
+            # A call to another function in the group adds its ELF symbol offset.
+            local = r["symbol_value"] + ((ow & 0x03FFFFFF) << 2)
             out.add((((rw & 0x03FFFFFF) << 2) - local) & 0x0FFFFFFF)
     return out
 
@@ -297,12 +399,21 @@ def discover(analysis, selected):
                         # e.g. a switch jump table in .rodata; not relocatable by this tool
                         compiled[key] = None
                     else:
+                        us_symbols = g["linker_symbols"]
+                        if "defines" in g:
+                            # A PAL variant may contain just one member of a larger US source.
+                            externals = {s["name"] for s in mr.read_elf(obj)["symbols"] if s["section"] == 0}
+                            us_symbols = {k: v for k, v in us_symbols.items() if k in externals or k == "_gp"}
                         try:
-                            _, us_code = mr.link(obj, asm, g, g["us_address"], g["linker_symbols"],
-                                                 folder("us", "SCUS_946.40_MAIN", g), us_rdata(g),
-                                                 g.get("absolute_symbols"))
+                            us_elf, us_code = mr.link(obj, asm, g, g["us_address"], us_symbols,
+                                                      folder("us", "SCUS_946.40_MAIN", g), us_rdata(g),
+                                                      g.get("absolute_symbols"))
                         except (subprocess.CalledProcessError, ValueError):
                             us_code = None
+                        if us_code is not None and us_rdata(g) is not None:
+                            table = linked_table(us_elf)
+                            g["table_size"] = (table_extent(table, g["rdata_sha256"])
+                                               if g.get("rdata_sha256") else len(table))
                         compiled[key] = (obj, asm, relocs, obj_text, us_code)
                 if compiled[key] is None:
                     missing.append(dict(file=target_file, names=[i["name"] for i in g["items"]],
@@ -333,9 +444,8 @@ def discover(analysis, selected):
                         bases.add((b | 0x80000000) - cands[0])
             us_base = fgroups[0]["us_address"] - fgroups[0]["us_offset"]
             if len(bases) > 1:
-                print(f"{version['version']} {target_file}: inconsistent overlay base {sorted(map(hex, bases))}")
+                raise ValueError(f"{version['version']} {target_file}: inconsistent overlay bases {sorted(map(hex, bases))}")
             base = bases.pop() if len(bases) == 1 else us_base
-            base_evidence = "local J/JAL sites" if base != us_base or len(bases) == 0 and False else "local J/JAL sites or US base (no local absolute jumps)"
             claimed = []
             split = []
             for g, cands in located:
@@ -362,6 +472,12 @@ def discover(analysis, selected):
                 if us_rdata(g) is not None and rdata is None:
                     missing.append(dict(file=target_file, names=names, reason=reason))
                     continue
+                if target_file == "BIN/TITLE.OVL" and names == ["iLoadTitleSprites"]:
+                    literals = title_sprite_symbols(g, us, region, base, rdata)
+                    if literals is None:
+                        missing.append(dict(file=target_file, names=names, reason="regional_sprite_names_differ"))
+                        continue
+                    symbols.update(literals)
                 for k, v in g["linker_symbols"].items():
                     if k == "_gp":
                         symbols["_gp"] = version["runtime_gp"]
@@ -372,7 +488,7 @@ def discover(analysis, selected):
                     missing.append(dict(file=target_file, names=names, reason=f"link_failed: {error}"))
                     continue
                 if code == region[off:off + g["size"]] and rdata is not None \
-                        and not rdata_matches(elf, region, base, rdata):
+                        and not rdata_matches(elf, region, base, rdata, g["table_size"]):
                     missing.append(dict(file=target_file, names=names, reason="regional_rdata_differs"))
                     continue
                 if code != region[off:off + g["size"]]:
@@ -414,7 +530,7 @@ def discover(analysis, selected):
                 credit_members(g, compiled[gkey(g)], us, region, base, version, claimed, rows, missing,
                                target_file, why)
         rows.sort(key=lambda r: (r["file"], int(r["file_offset"], 16)))
-        out = dict(version=version["version"], manifests=MANIFESTS,
+        out = dict(version=version["version"], manifests=MANIFESTS + ROUNDS,
                    verified_functions=len(rows), verified_bytes=sum(r["size"] for r in rows),
                    functions=rows, not_verified=missing)
         OUT.mkdir(parents=True, exist_ok=True)

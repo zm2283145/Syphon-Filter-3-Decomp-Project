@@ -27,18 +27,21 @@ scope. Data is not tracked for the regional versions.
 
 Overlay code is tracked too, in categories `overlay_code`, `level_overlay_code` and one
 `overlay_<name>` category per file, using file offsets as in the US report. Each US overlay code range
-(six standalone `BIN/*.OVL` files and the four unique FOG level overlays) is mapped into the
+(six standalone `BIN/*.OVL` files and the five unique FOG level overlays) is mapped into the
 regional file by `regional/tools/overlay_scopes.py`. The first and last US code words must fall
 inside relocation-masked aligned runs. The mapped ranges and their hashes are in
 `regional/overlay_scopes.json`. `regional/tools/match_regional_overlays.py` rebuilds the published
-US overlay C from the eight standard overlay manifests and `config/level_overlay_functions.json`
-in each regional file. It decodes the regional overlay link base from local J/JAL sites, which
-must agree within a file, and the external symbols from relocation sites. Results are in
+US overlay C from the standard manifests, INIT, retail rounds 2-22, the shared INIT placement,
+the four MOVIE SDK C rows (not archive objects), and `config/level_overlay_functions.json`.
+Local J/JAL sites must agree on the overlay link base. A call to another function in the
+same object uses both the instruction addend and the ELF symbol value. In INIT, omitting
+the latter incorrectly shifted the `LevelLoadCallback` call to `iProgressSetValue` by `0x278`.
+External symbols come from relocation sites. Results are in
 `regional/overlays/<VERSION>.json`. The FOG level overlays are read from each build's FOG
 entry 10 into the ignored `analysis/<build>/extracted/LEVEL/`. The BNR matcher
 separately rebuilds the exact `OBJ_*.BNR` routines used by the PAL reports.
 The US manifest, `config/bnr_module_scope.json`,
-contains 104 published routines (36,964 unique code bytes) across 23 BNR modules.
+contains 121 published routines (57,840 unique code bytes) across 24 BNR modules.
 
 Region-specific overlay C is listed in `regional/overlay_sources.json`. Fourteen MENU/MENU2
 routines read fields of the large menu state block, and PAL moved those fields. Fields from
@@ -193,18 +196,21 @@ Region-specific C (`regional/sources.json`):
 Each listed US routine that is not reproduced differs in that build. Where a region-specific
 routine of the same name is verified, the region-specific C replaces it for that build.
 
-| Version | Verified overlay functions | Verified overlay bytes | of overlay code | US overlay groups not reproduced |
-| --- | ---: | ---: | ---: | --- |
-| `SCES_036.97_MAIN` | 459 | 103,296 | 299,464 | MENU.OVL 11, MENU2.OVL 11 |
-| `SCES_036.98_MAIN` | 455 | 101,304 | 299,464 | MENU.OVL 11, MENU2.OVL 11, TITLE2.OVL 1 |
-| `SCES_036.99_MAIN` | 455 | 101,304 | 299,464 | MENU.OVL 11, MENU2.OVL 11, TITLE2.OVL 1 |
-| `SCES_037.00_MAIN` | 455 | 101,304 | 299,464 | MENU.OVL 11, MENU2.OVL 11, TITLE2.OVL 1 |
-| `SCES_037.01_MAIN` | 455 | 101,304 | 299,464 | MENU.OVL 11, MENU2.OVL 11, TITLE2.OVL 1 |
+| Version | Verified overlay functions | Verified overlay bytes | Overlay code | Matched |
+| --- | ---: | ---: | ---: | ---: |
+| `SCES_036.97_MAIN` | 623 | 177,820 | 303,684 | 58.55% |
+| `SCES_036.98_MAIN` | 615 | 171,180 | 303,684 | 56.37% |
+| `SCES_036.99_MAIN` | 615 | 171,180 | 303,684 | 56.37% |
+| `SCES_037.00_MAIN` | 615 | 171,180 | 303,684 | 56.37% |
+| `SCES_037.01_MAIN` | 615 | 171,180 | 303,684 | 56.37% |
 
-The TITLE `iLoadTitleSprites` row (Claude round 7) does not link at the regional TITLE addresses in any PAL
-build and is recorded as `link_failed`; its US credit is unaffected.
+Each total includes eight BNR routines (488 bytes) and all 9,748 bytes of level code.
+Mapping `ARENA1.OVL` entry 10 adds `0x30..0x10AC` (4,220 bytes) to each denominator.
+The TITLE `iLoadTitleSprites` table binds six string pointers verified against their US
+literal offsets and contents. Switch tables use the full extent identified by the US
+linked table fingerprint, not the next unit's bytes at the GNU alignment boundary.
+Neither table data nor compiler padding earns code credit.
 
-The TITLE2 `iModifyMP` group (a `.rodata` jump table) is recorded as `non_text_relocations`.
 MENU 0x478 appears in two US manifests: as `MenuFunction_00458` (`overlay_menu_pending`, credited)
 and as `MenuResumeAudio_0478` (`overlay_ovlb`). The regional ledger counts it once and records the
 second copy as `duplicate_us_range`.

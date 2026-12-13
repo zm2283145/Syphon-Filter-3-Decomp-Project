@@ -2,6 +2,12 @@
 
 ## US overlay holds after 52d2537a (no new credit)
 
+**MOVIE Accept:** SF2's `--gas-reorder` is a custom textual MOVE expansion followed by
+GNU scheduling. SF3's adapter and four published MOVIE SDK C recipes have no such mode.
+Even with the seven isolated MOVE differences removed, the five words at `+0x1B8..+0x1CC`
+still differ. No compiler or assembler recipe changed. The PAL placements documented in
+`REGIONAL_VERSIONS.md` do not change US credit.
+
 **INIT player setup has a caller.** MAIN's switch uses the table at
 `0x8010CB90` and jumps at `0x8003B518`. Its first destination, `0x8003B520`, passes
 `s2` and `sp+32` to `0x8016A05C` (INIT `+0xB6E4`) via the JAL at

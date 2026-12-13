@@ -8,11 +8,104 @@
   "overlay_ovla_title",
   "overlay_ovlb",
   "overlay_title2_peers",
-  "overlay_title_peers"
+  "overlay_title_peers",
+  "overlay_init_functions",
+  "overlay_sdk_functions",
+  "shared_functions",
+  "overlay_retail_round2",
+  "overlay_retail_round3",
+  "overlay_retail_round4",
+  "overlay_retail_round5",
+  "overlay_retail_round6",
+  "overlay_retail_round7",
+  "overlay_retail_round8",
+  "overlay_retail_round9",
+  "overlay_retail_round10",
+  "overlay_retail_round11",
+  "overlay_retail_round12",
+  "overlay_retail_round13",
+  "overlay_retail_round14",
+  "overlay_retail_round15",
+  "overlay_retail_round16",
+  "overlay_retail_round17",
+  "overlay_retail_round18",
+  "overlay_retail_round19",
+  "overlay_retail_round20",
+  "overlay_retail_round21",
+  "overlay_retail_round22"
  ],
- "verified_functions": 461,
- "verified_bytes": 105488,
+ "verified_functions": 607,
+ "verified_bytes": 170692,
  "functions": [
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "LoadHogFile",
+   "source_path": "src/recovered/load_hog_file_overlay.c",
+   "manifest": "overlay_retail_round21",
+   "us_file_offset": "0x4C0",
+   "file_offset": "0x4C0",
+   "link_address": "0x8015EB00",
+   "size": 100,
+   "target_sha256": "bbbdee4b14e31bf825d55634e3c59ca505b2a85df5e4f0e8ea1e90c850e84ffa",
+   "group_linker_symbols": {
+    "EGSHogOpen": "0x80027688",
+    "Sf3LoadHogFormatRole": "0x8015E7D4",
+    "sprintf": "0x800F2E88"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "LevelLoadWorldBin",
+   "source_path": "src/recovered/init_level_load_world_bin.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x524",
+   "file_offset": "0x524",
+   "link_address": "0x8015EB64",
+   "size": 868,
+   "target_sha256": "0b127647f82aef36fc27cb836720a350f38d762c4e144a3e37a724ec4c5f923a",
+   "group_linker_symbols": {
+    "D_80121F78": "0x80121C7C",
+    "D_80121F80": "0x80121C84",
+    "D_801222B8": "0x80121FA0",
+    "D_801222D0": "0x80121FB8",
+    "D_801223D8": "0x801220C0",
+    "D_8012B1E4": "0x8012AECC",
+    "D_8012E32C": "0x8012E014",
+    "D_8015EB1C": "0x8015E7E4",
+    "InitGlobal_8016EE04": "0x8016EACC",
+    "NPCInitData": "0x8016A63C",
+    "NPCInitTerrainGenerator": "0x80083558",
+    "ObjectInitData": "0x80044E48",
+    "PickupInitData": "0x800AC890",
+    "SysLoadData": "0x8002BB20",
+    "gBriefings": "0x80122000",
+    "gExeTick": "0x8012203C",
+    "gLevelAmbientObjectSounds": "0x801703B8",
+    "gLevelEOLMSounds": "0x801386D4",
+    "gLevelGameObjCount": "0x80121F9C",
+    "gLevelNames": "0x8010F294",
+    "gLevelSOLMSounds": "0x801386F0",
+    "gLevelUniqueGameObjCount_801222B0": "0x80121F98",
+    "gNPCGeneratorCount": "0x8012209C",
+    "gNumSectors": "0x80121FE0",
+    "gObjectives": "0x80121FA8",
+    "gStallLoaded": "0x801220AC",
+    "gSysInfo": "0x8012DFAC",
+    "gWorldBin_801222F4": "0x80121FDC",
+    "gameObjectsInfo": "0x80121900",
+    "gameObjectsModelInfo": "0x80121FD4",
+    "generatorActivationList_801222DC": "0x80121FC4",
+    "generatorInfo": "0x80121FF0",
+    "levelLoadHeader_801222E8": "0x80121FD0",
+    "mLevelBriefings_8012B4C0": "0x8012B1A8",
+    "mLevelInitSounds": "0x8016FB80",
+    "mLevelObjectives": "0x8012AB50",
+    "mNextTickAllowMsgIncompleteObjectives": "0x80121FAC",
+    "objActivationList": "0x80121FC8",
+    "sf_level_objective_tick_801222BC": "0x80121FA4",
+    "sprintf": "0x800F2E88"
+   }
+  },
   {
    "file": "BIN/INIT.OVL",
    "name": "iLevelLoadDatFileInit",
@@ -20,54 +113,9 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x888",
    "file_offset": "0x888",
-   "link_address": "0x8015F200",
+   "link_address": "0x8015EEC8",
    "size": 684,
-   "target_sha256": "0494fc522f21e554fa3d470d630372a7d726df93caab9af072af10e79cd8e620",
-   "group_member": true,
-   "group_offset": 868,
-   "group_linker_symbols": {
-    "D_80121F78": "0x80121F78",
-    "D_80121F80": "0x80121F80",
-    "D_801222B8": "0x801222B8",
-    "D_801222D0": "0x80121FB8",
-    "D_801223D8": "0x801220C0",
-    "D_8012AE38": "0x8012AE38",
-    "D_8012B1E4": "0x8012AECC",
-    "D_8012E32C": "0x8012E014",
-    "D_8015EB1C": "0x8015EB1C",
-    "InitGlobal_8016EE04": "0x8016EACC",
-    "NPCInitData": "0x8016A63C",
-    "NPCInitTerrainGenerator": "0x80083470",
-    "ObjectInitData": "0x80044E48",
-    "PickupInitData": "0x800AC890",
-    "SysLoadData": "0x8002BA50",
-    "gBriefings": "0x80122000",
-    "gExeTick": "0x8012203C",
-    "gLevelAmbientObjectSounds": "0x801703B8",
-    "gLevelEOLMSounds": "0x801386D4",
-    "gLevelGameObjCount": "0x801222B4",
-    "gLevelNames": "0x8010F594",
-    "gLevelSOLMSounds": "0x801386F0",
-    "gLevelUniqueGameObjCount_801222B0": "0x801222B0",
-    "gNPCGeneratorCount": "0x801223B4",
-    "gNumSectors": "0x801222F8",
-    "gObjectives": "0x80121FA8",
-    "gStallLoaded": "0x801220AC",
-    "gSysInfo": "0x8012E2C4",
-    "gWorldBin_801222F4": "0x801222F4",
-    "gameObjectsInfo": "0x80121BFC",
-    "gameObjectsModelInfo": "0x801222EC",
-    "generatorActivationList_801222DC": "0x801222DC",
-    "generatorInfo": "0x80122308",
-    "levelLoadHeader_801222E8": "0x801222E8",
-    "mLevelBriefings_8012B4C0": "0x8012B1A8",
-    "mLevelInitSounds": "0x8016FB80",
-    "mLevelObjectives": "0x8012AB50",
-    "mNextTickAllowMsgIncompleteObjectives": "0x80121FAC",
-    "objActivationList": "0x801222E0",
-    "sf_level_objective_tick_801222BC": "0x80121FA4",
-    "sprintf": "0x800F3170"
-   }
+   "target_sha256": "0494fc522f21e554fa3d470d630372a7d726df93caab9af072af10e79cd8e620"
   },
   {
    "file": "BIN/INIT.OVL",
@@ -76,7 +124,7 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0xB34",
    "file_offset": "0xB34",
-   "link_address": "0x8015F4AC",
+   "link_address": "0x8015F174",
    "size": 168,
    "target_sha256": "d83901298081812324279c1ea80cfc63120a8ba897540cc4294beeaa753f834c",
    "group_linker_symbols": {
@@ -88,12 +136,35 @@
   },
   {
    "file": "BIN/INIT.OVL",
+   "name": "iLevelDatGetShort",
+   "source_path": "src/recovered/level_dat_overlay.c",
+   "manifest": "overlay_init_functions",
+   "us_file_offset": "0xBDC",
+   "file_offset": "0xBDC",
+   "link_address": "0x8015F21C",
+   "size": 60,
+   "target_sha256": "7d9e2bda089eb6ae657cd8d414792a6bc0720627f6460661448a2ac1df9cc560",
+   "group_linker_symbols": {}
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "iLevelDatGetLong",
+   "source_path": "src/recovered/level_dat_overlay.c",
+   "manifest": "overlay_init_functions",
+   "us_file_offset": "0xC18",
+   "file_offset": "0xC18",
+   "link_address": "0x8015F258",
+   "size": 60,
+   "target_sha256": "9fd98b9cbbaadcd1a6a2d015fb4e01d42f4125cfaa17456237a8d4ce8d191b41"
+  },
+  {
+   "file": "BIN/INIT.OVL",
    "name": "iLevFileTextures",
    "source_path": "src/recovered/init_i_lev_file_textures.c",
    "manifest": "overlay_ovlb",
    "us_file_offset": "0xC54",
    "file_offset": "0xC54",
-   "link_address": "0x8015F5CC",
+   "link_address": "0x8015F294",
    "size": 664,
    "target_sha256": "d563ebdeb4406e20e3595202ccc33f996ba3866efdbcd61ea7257a8d06a8cd50",
    "group_linker_symbols": {
@@ -112,7 +183,7 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0xEEC",
    "file_offset": "0xEEC",
-   "link_address": "0x8015F864",
+   "link_address": "0x8015F52C",
    "size": 372,
    "target_sha256": "93180f511abbcf746f43ab042a16344f68b035b5cf107dd467b4cad20ea4d392"
   },
@@ -123,7 +194,7 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x1060",
    "file_offset": "0x1060",
-   "link_address": "0x8015F9D8",
+   "link_address": "0x8015F6A0",
    "size": 452,
    "target_sha256": "ec96438bfd77eb131055c443785f14f7cdeec7b4abebb60613a24a4b67024f24"
   },
@@ -134,7 +205,7 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x1224",
    "file_offset": "0x1224",
-   "link_address": "0x8015FB9C",
+   "link_address": "0x8015F864",
    "size": 584,
    "target_sha256": "b1447c4938e66b8c160a9a34b6459947d23bd90a78b83a616129d45df8a3e1d5",
    "group_linker_symbols": {
@@ -158,7 +229,7 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x146C",
    "file_offset": "0x146C",
-   "link_address": "0x8015FDE4",
+   "link_address": "0x8015FAAC",
    "size": 380,
    "target_sha256": "e31aecadcdef11e7f299bb4f3264c643d4ad91a5642711f775b02a157f41d6a3"
   },
@@ -169,7 +240,7 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x15E8",
    "file_offset": "0x15E8",
-   "link_address": "0x8015FF60",
+   "link_address": "0x8015FC28",
    "size": 324,
    "target_sha256": "67da72d0390ba06d8a6334430d7299818f73cfe8b77afde0c56aaba96eb7e7da"
   },
@@ -180,7 +251,7 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x172C",
    "file_offset": "0x172C",
-   "link_address": "0x801600A4",
+   "link_address": "0x8015FD6C",
    "size": 260,
    "target_sha256": "5c6c4730cda5cda4b6491eb51447f484c81c4461cfb031c301a16c4d45c924be"
   },
@@ -191,7 +262,7 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x1830",
    "file_offset": "0x1830",
-   "link_address": "0x801601A8",
+   "link_address": "0x8015FE70",
    "size": 260,
    "target_sha256": "ce6128fbdfb0c398b5af99524fcf2a4f1b6113ea940955b5b0bdedf40447f15e"
   },
@@ -202,7 +273,7 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x1934",
    "file_offset": "0x1934",
-   "link_address": "0x801602AC",
+   "link_address": "0x8015FF74",
    "size": 288,
    "target_sha256": "ce97b124a7fbbfe4e767a6bb4b9527d5b10453508db0b26232eefbb50fbcae1e"
   },
@@ -213,7 +284,7 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x1A54",
    "file_offset": "0x1A54",
-   "link_address": "0x801603CC",
+   "link_address": "0x80160094",
    "size": 308,
    "target_sha256": "11b8e337ae5a9e27a5ad27549ac11ff4c85cf62d2355b285eead93de477f282f"
   },
@@ -224,7 +295,7 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x1B88",
    "file_offset": "0x1B88",
-   "link_address": "0x80160500",
+   "link_address": "0x801601C8",
    "size": 284,
    "target_sha256": "cb37dd8ef92bef12b15050cb33605bec7bfda4dcaa3e8c0ec75614c733f37737"
   },
@@ -235,7 +306,7 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x1CA4",
    "file_offset": "0x1CA4",
-   "link_address": "0x8016061C",
+   "link_address": "0x801602E4",
    "size": 204,
    "target_sha256": "c44b74d4a19eb88a3cd6046e115a255e944bbf5a9552a646325c2f86546054c0",
    "group_linker_symbols": {
@@ -251,7 +322,7 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x1D70",
    "file_offset": "0x1D70",
-   "link_address": "0x801606E8",
+   "link_address": "0x801603B0",
    "size": 260,
    "target_sha256": "ef26a10807c4502f2f5d90976f8be00ef1caf800bc95418e45f45491fd42725a"
   },
@@ -262,7 +333,7 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x1E74",
    "file_offset": "0x1E74",
-   "link_address": "0x801607EC",
+   "link_address": "0x801604B4",
    "size": 260,
    "target_sha256": "e7bea03e63c050451e5c76d473a86ff29ff0087ea8de002a43069e37d07c0964",
    "group_linker_symbols": {
@@ -278,7 +349,7 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x1F78",
    "file_offset": "0x1F78",
-   "link_address": "0x801608F0",
+   "link_address": "0x801605B8",
    "size": 220,
    "target_sha256": "0916ac84c593e2eb9ac6a4df8b9caf6d0aaf9ce91fd2c23544acf6a941fbcc86"
   },
@@ -289,7 +360,7 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x2054",
    "file_offset": "0x2054",
-   "link_address": "0x801609CC",
+   "link_address": "0x80160694",
    "size": 144,
    "target_sha256": "1ed2582f2d5327198b7b1f75c6f1b2f957c544930470ad9c26d58ff6b1af0b6b",
    "group_linker_symbols": {
@@ -304,7 +375,7 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x20E4",
    "file_offset": "0x20E4",
-   "link_address": "0x80160A5C",
+   "link_address": "0x80160724",
    "size": 180,
    "target_sha256": "06b2718341257e5bf3a7760ff3797c6e0c01c8686180cd3c9e3dc76e49556f9f",
    "group_linker_symbols": {
@@ -319,21 +390,30 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x2198",
    "file_offset": "0x2198",
-   "link_address": "0x80160B10",
+   "link_address": "0x801607D8",
    "size": 212,
    "target_sha256": "fcc499fb3bef686dcfc9d2e26b5e65f394200c50c944d47a91cc8b4d46ca2db1",
-   "group_member": true,
-   "group_offset": 0,
    "group_linker_symbols": {
-    "D_801223C4": "0x801223C4",
-    "D_801223D8": "0x801223D8",
+    "D_801223C4": "0x801220AC",
+    "D_801223D8": "0x801220C0",
     "D_8012E358": "0x8012E040",
-    "D_8013C078": "0x8013C078",
-    "D_8013C328": "0x8013C328",
-    "D_8013C3B8": "0x8013C3B8",
-    "iLevelDatGetShort": "0x8015F554",
-    "strlen": "0x800FB5B4"
+    "D_8013C078": "0x8013BD60",
+    "D_8013C328": "0x8013C010",
+    "D_8013C3B8": "0x8013C0A0",
+    "iLevelDatGetShort": "0x8015F21C",
+    "strlen": "0x800FB408"
    }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "iCmnFileStringTable",
+   "source_path": "src/recovered/init_i_lev_file_movie_data.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x226C",
+   "file_offset": "0x226C",
+   "link_address": "0x801608AC",
+   "size": 688,
+   "target_sha256": "364b0feb8590d4b4395f30b1c4d160cf1004419fb297d537d5ad71cc56afd676"
   },
   {
    "file": "BIN/INIT.OVL",
@@ -342,18 +422,25 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x251C",
    "file_offset": "0x251C",
-   "link_address": "0x80160E94",
+   "link_address": "0x80160B5C",
    "size": 404,
-   "target_sha256": "29566b35b8cb9dca9f1fd0c8115fc1da9370d4f94d1d322d072054e4f95cb58c",
-   "group_member": true,
-   "group_offset": 900,
+   "target_sha256": "29566b35b8cb9dca9f1fd0c8115fc1da9370d4f94d1d322d072054e4f95cb58c"
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "iCmnFileWeaponTable",
+   "source_path": "src/recovered/init_i_cmn_file_weapon_table.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x26B0",
+   "file_offset": "0x26B0",
+   "link_address": "0x80160CF0",
+   "size": 1932,
+   "target_sha256": "70a87dd6b4eab895eaf715dad2026bf6ab3247f586664a18d14ce87c9901aa6b",
    "group_linker_symbols": {
-    "D_801223C4": "0x801223C4",
-    "D_801223D8": "0x801223D8",
-    "D_8012E358": "0x8012E358",
-    "D_8013C078": "0x8013BD60",
-    "D_8013C328": "0x8013C328",
-    "D_8013C3B8": "0x8013C3B8",
+    "Sf3SpriteInterfaceTableRole": "0x8016E8F8",
+    "WeaponSetPreviousNextIDs": "0x80065C54",
+    "gWeaponInfo": "0x80132858",
+    "iLevelDatGetLong": "0x8015F258",
     "iLevelDatGetShort": "0x8015F21C",
     "strlen": "0x800FB408"
    }
@@ -365,7 +452,7 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x2E3C",
    "file_offset": "0x2E3C",
-   "link_address": "0x801617B4",
+   "link_address": "0x8016147C",
    "size": 64,
    "target_sha256": "67c346e929b3616a080a6b10e06c1a8b8524afd08b7d175678dbca757b4ae69c",
    "group_linker_symbols": {
@@ -381,7 +468,7 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x2E7C",
    "file_offset": "0x2E7C",
-   "link_address": "0x801617F4",
+   "link_address": "0x801614BC",
    "size": 304,
    "target_sha256": "a01884b32529b4e4a6a458010fdc7e6c7800af56b3ea351da6883663db24aa08",
    "group_linker_symbols": {
@@ -399,7 +486,7 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x2FAC",
    "file_offset": "0x2FAC",
-   "link_address": "0x80161924",
+   "link_address": "0x801615EC",
    "size": 8,
    "target_sha256": "db4eb0d78b57a13cc32e4f4fb8527305c8e385c2b8410873d6dc3f296bb4db8b",
    "group_linker_symbols": {}
@@ -411,7 +498,7 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x2FB4",
    "file_offset": "0x2FB4",
-   "link_address": "0x8016192C",
+   "link_address": "0x801615F4",
    "size": 76,
    "target_sha256": "6604eea8e89d46313455cb1a7a78442078e1f8694ff9321b25c2ec1453e56d2a",
    "group_linker_symbols": {
@@ -429,7 +516,7 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x3000",
    "file_offset": "0x3000",
-   "link_address": "0x80161978",
+   "link_address": "0x80161640",
    "size": 252,
    "target_sha256": "30575dd1ee9f84065df8235f9a6325e5d50a3b53807b7ac3517cd8c2189bafaa",
    "group_linker_symbols": {
@@ -463,9 +550,107 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x30FC",
    "file_offset": "0x30FC",
-   "link_address": "0x80161A74",
+   "link_address": "0x8016173C",
    "size": 252,
    "target_sha256": "bfd063213ce1eb5bd552a8c9cccbc692decfd06bf9878a46a5c9c4c17aa8a12c"
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "InitFunction_036F8",
+   "source_path": "src/recovered/init_function_036f8.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x36F8",
+   "file_offset": "0x36F8",
+   "link_address": "0x80161D38",
+   "size": 1568,
+   "target_sha256": "5008769d3044c2031135a484315446186fe6a1feada0187032fc9af0f3089ff7",
+   "group_linker_symbols": {
+    "D_801222B0": "0x80121F98",
+    "D_8015EB64": "0x8015E82C",
+    "D_8015EB6C": "0x8015E834",
+    "D_8015EB74": "0x8015E83C",
+    "D_8015EB7C": "0x8015E844",
+    "EGSDisplayRegisterInfraredModel": "0x8001AAD4",
+    "EGSHogGetBlockByName": "0x80027868",
+    "EGSMemMalloc": "0x80026330",
+    "InitGlobal_8016EE04": "0x8016EACC",
+    "SysPostMessage": "0x8002B6D8",
+    "gLevelGameObjCount": "0x80121F9C",
+    "gameObjectsInfo": "0x80121900",
+    "gameObjectsModelInfo": "0x80121FD4",
+    "sf_level_permanent_hog_word": "0x80122044",
+    "strcat": "0x800FAE4C",
+    "strcmp": "0x800FAE6C",
+    "strlen": "0x800FB408"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "AllocateGOBJ",
+   "source_path": "src/recovered/init_allocate_gobj.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x3D18",
+   "file_offset": "0x3D18",
+   "link_address": "0x80162358",
+   "size": 416,
+   "target_sha256": "3478bcc0e3a999320ec212fdf13028fedd184594cb984ae169d548504ea66587",
+   "group_linker_symbols": {
+    "EGSMemMalloc": "0x80026330",
+    "LevelGameObjectIsInvisibleClass": "0x8002E140",
+    "gGobjArray": "0x80121904",
+    "gLevelGameObjCount": "0x80121F9C",
+    "gameObjectsInfo": "0x80121900",
+    "gameObjectsModelInfo": "0x80121FD4"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "SetupTextures",
+   "source_path": "src/recovered/init_setup_textures.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x3EB8",
+   "file_offset": "0x3EB8",
+   "link_address": "0x801624F8",
+   "size": 276,
+   "target_sha256": "ff22f3ed61744668826cf39b517690b81bb1e3694afa64fae2540d2878f957bc",
+   "group_linker_symbols": {
+    "D_801173D0": "0x801170D0",
+    "D_801223B8": "0x801220A0",
+    "D_8015EB84": "0x8015E84C",
+    "D_8015EB98": "0x8015E860",
+    "D_8016EB78": "0x8016E840",
+    "D_8016EB7C": "0x8016E844",
+    "D_8016EC18": "0x8016E8E0",
+    "D_8016FEE0": "0x8016FBA8",
+    "D_8018B338": "0x8018B000",
+    "EGSHogGetBlock": "0x80027790",
+    "EGSHogGetBlockCount": "0x8002776C",
+    "EGSTextureCreate": "0x80025F68",
+    "EGSTextureLoad": "0x80025FCC",
+    "InitProgressLines_8016FA48": "0x8016F710",
+    "InterfaceAnimate": "0x800591A8",
+    "SetupMultiTextures": "0x8016BFEC",
+    "SpriteCreateFootFx": "0x8016C144",
+    "SpriteSetupInterface": "0x8016BF44",
+    "TextUpdate": "0x800AA568",
+    "func_800142F4": "0x8001430C",
+    "func_800C54EC": "0x800C5200",
+    "gINTRFACEHog": "0x801703F0",
+    "gInterface": "0x8011716C",
+    "gSysInfo": "0x8012DFAC",
+    "strcmp": "0x800FAE6C"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "LevelLoadCallback",
+   "source_path": "src/recovered/init_setup_textures.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x3FCC",
+   "file_offset": "0x3FCC",
+   "link_address": "0x8016260C",
+   "size": 356,
+   "target_sha256": "ff95feb5e35035eb5336df2f323b42239a975312d032b8dd6fd7cef574c5a1ac"
   },
   {
    "file": "BIN/INIT.OVL",
@@ -474,38 +659,9 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x4130",
    "file_offset": "0x4130",
-   "link_address": "0x80162AA8",
+   "link_address": "0x80162770",
    "size": 104,
-   "target_sha256": "c73c753a50a3e49d42a253716866a559ed44ce289cde1d4952cd4915143f721f",
-   "group_member": true,
-   "group_offset": 632,
-   "group_linker_symbols": {
-    "D_801173D0": "0x801173D0",
-    "D_801223B8": "0x801223B8",
-    "D_8015EB84": "0x8015EB84",
-    "D_8015EB98": "0x8015EB98",
-    "D_8016EB78": "0x8016EB78",
-    "D_8016EB7C": "0x8016EB7C",
-    "D_8016EC18": "0x8016EC18",
-    "D_8016FEE0": "0x8016FEE0",
-    "D_8018B338": "0x8018B338",
-    "EGSHogGetBlock": "0x800276D4",
-    "EGSHogGetBlockCount": "0x800276B0",
-    "EGSTextureCreate": "0x80025EAC",
-    "EGSTextureLoad": "0x80025F10",
-    "InitProgressLines_8016FA48": "0x8016F710",
-    "InterfaceAnimate": "0x800590D8",
-    "SetupMultiTextures": "0x8016C324",
-    "SpriteCreateFootFx": "0x8016C47C",
-    "SpriteSetupInterface": "0x8016C27C",
-    "TextUpdate": "0x800AA6AC",
-    "func_800142F4": "0x800142F4",
-    "func_800C54EC": "0x800C54EC",
-    "gINTRFACEHog": "0x80170728",
-    "gInterface": "0x8011716C",
-    "gSysInfo": "0x8012E2C4",
-    "strcmp": "0x800FB018"
-   }
+   "target_sha256": "c73c753a50a3e49d42a253716866a559ed44ce289cde1d4952cd4915143f721f"
   },
   {
    "file": "BIN/INIT.OVL",
@@ -514,7 +670,7 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x4654",
    "file_offset": "0x4654",
-   "link_address": "0x80162FCC",
+   "link_address": "0x80162C94",
    "size": 104,
    "target_sha256": "a19ee4ac1f4158f143054e0b48f560c5e191a8db18318ed7f96e3025bd09ad67",
    "group_linker_symbols": {
@@ -526,12 +682,192 @@
   },
   {
    "file": "BIN/INIT.OVL",
+   "name": "SetupMultiplayer",
+   "source_path": "src/recovered/init_setup_multiplayer.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x46BC",
+   "file_offset": "0x46BC",
+   "link_address": "0x80162CFC",
+   "size": 224,
+   "target_sha256": "191306a15fd872aecd9d253ff328e62743f6e5a2c1ef5e79f927e0a1eeb85f73",
+   "group_linker_symbols": {
+    "EGSDisplaySplitScreen": "0x80017CA4",
+    "InterfaceSetClientRegion": "0x800594A0",
+    "gMultiPlayerFlag": "0x8012205C",
+    "gPlayerInfo": "0x8012D484"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "InitFunction_0479C",
+   "source_path": "src/recovered/init_function_0479c.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x479C",
+   "file_offset": "0x479C",
+   "link_address": "0x80162DDC",
+   "size": 2980,
+   "target_sha256": "718fa05d08b41d9b95ba7c9a593aafb9e390d9b925a97839ca8493dcebf1d75d",
+   "group_linker_symbols": {
+    "AllocateGOBJ": "0x80162358",
+    "AnimateInit": "0x800A2EB0",
+    "ClearHeapBelow": "0x80162C94",
+    "CobjInit": "0x80099E14",
+    "CollisionInit": "0x80091FF8",
+    "D_800C6168": "0x800C5E7C",
+    "D_80121C08": "0x8012190C",
+    "D_80121D54": "0x80121A58",
+    "D_80121D58": "0x80121A5C",
+    "D_80121F30": "0x80121C34",
+    "D_801222A0": "0x80121F88",
+    "D_801222C8": "0x80121FB0",
+    "D_801222D4": "0x80121FBC",
+    "D_80122300": "0x80121FE8",
+    "D_801223E0": "0x801220C8",
+    "D_8012240C": "0x801220F4",
+    "D_80123800": "0x801234E8",
+    "D_80123840": "0x80123528",
+    "D_8012AB73": "0x8012A85B",
+    "D_8013C32C": "0x8013C014",
+    "D_8015EB3C": "0x8015E804",
+    "D_8015EB84": "0x8015E84C",
+    "D_8015EB98": "0x8015E860",
+    "D_8015EBB4": "0x8015E87C",
+    "D_8015EBC4": "0x8015E88C",
+    "D_8015EBCC": "0x8015E894",
+    "D_8015EBD4": "0x8015E89C",
+    "D_8015EBE4": "0x8015E8AC",
+    "D_8015EBF0": "0x8015E8B8",
+    "D_8015EBF4": "0x8015E8BC",
+    "D_8015EC00": "0x8015E8C8",
+    "D_8015EC0C": "0x8015E8D4",
+    "D_8016EB60": "0x8016E828",
+    "D_8016EB74": "0x8016E83C",
+    "D_8016EDC8": "0x8016EA90",
+    "DamageInit": "0x8008B884",
+    "DrawSync": "0x800F3DB0",
+    "EGSDeviceCounterSetPeriodicCallback": "0x80022ECC",
+    "EGSDeviceCounterUnsetPeriodicCallback": "0x80022F74",
+    "EGSDisplayCameraMalloc": "0x80015A64",
+    "EGSDisplayMalloc": "0x80015BC0",
+    "EGSDisplayQueueInterrupt": "0x800137E0",
+    "EGSDisplayRegisterLevel": "0x80012780",
+    "EGSDisplaySetTerrainFog": "0x80016190",
+    "EGSFileClose": "0x80026F50",
+    "EGSFileGetBufferSize": "0x80026CE8",
+    "EGSFileOpen": "0x80026B58",
+    "EGSFileRead": "0x80026D38",
+    "EGSHogGetBlockByName": "0x80027868",
+    "EGSHogOpen": "0x80027688",
+    "EGSLensFlareInitSystem": "0x8016D02C",
+    "EGSMemAvail": "0x80026320",
+    "EGSMemFree": "0x8002639C",
+    "EGSMemGetHeap": "0x800263B4",
+    "EGSMemSetHeap": "0x800263A8",
+    "EGSMiscMemcpy": "0x80010750",
+    "EGSTextureCreate": "0x80025F68",
+    "EGSTextureLoad": "0x80025FCC",
+    "FixupTerrain": "0x801685D8",
+    "InitCreateRecords_5340": "0x80163980",
+    "InitFunction_030A8": "0x801615F4",
+    "InitFunction_036F8": "0x80161D38",
+    "InitFunction_04198": "0x801627D8",
+    "InitFunction_09E38": "0x80168478",
+    "InitFunction_0A9B0": "0x801691B4",
+    "InitFunction_0B35C": "0x8016999C",
+    "InitFunction_0C4B8": "0x8016AAF8",
+    "InitFunction_0F034": "0x8016D674",
+    "InitFunction_0F1BC": "0x8016DA70",
+    "InitResetLevelState_E790": "0x8016CDD0",
+    "InitStreamRequests": "0x800A65E8",
+    "InterfaceCreate": "0x8016B5BC",
+    "InterfaceForceOff": "0x80058FB4",
+    "InterfaceSetMode": "0x80062DF8",
+    "LevelLoadCallback": "0x8016260C",
+    "LevelLoadWorldBin": "0x8015EB64",
+    "LevelSetupLights": "0x8002E1A8",
+    "LevelSpecificInit": "0x80163ED4",
+    "LoadHogFile": "0x8015EB00",
+    "LoadImage": "0x800F3FC4",
+    "NPCInit": "0x8016A4F8",
+    "ParticleInit": "0x8016A77C",
+    "ScriptInit": "0x8016B010",
+    "SetupMultiplayer": "0x80162CFC",
+    "SetupTerrain": "0x80168710",
+    "SetupTextures": "0x801624F8",
+    "SpriteInitTemporary": "0x8005837C",
+    "StringInitMessages": "0x800AC734",
+    "SysExeTickQueueInit": "0x8002D130",
+    "SysInitMenuSoundBank": "0x8016E604",
+    "SysLoadOverlay": "0x8002BF3C",
+    "SysPlaySong": "0x8008F9E8",
+    "SysPostMessage": "0x8002B6D8",
+    "SysSoundStartSystem": "0x8008F270",
+    "SysStartLevel": "0x8002C9D4",
+    "SysStatePop": "0x8002C7F8",
+    "SysStatePush": "0x8002C7BC",
+    "TextAddPersistentString": "0x800A9AF4",
+    "TextInitialize": "0x800A84F4",
+    "TextSetStringIntensity": "0x800AAA54",
+    "TextSetStringJustification": "0x800A9EEC",
+    "TextSpriteInitialize": "0x800A8644",
+    "TextStringLength": "0x800A9F70",
+    "WeaponInit": "0x80168D94",
+    "WeaponSetAmmo": "0x800659E4",
+    "_SN_OVL_title2_org": "0x80150638",
+    "_SN_OVL_title_org": "0x80150638",
+    "func_80168638": "0x80168300",
+    "func_8016ADA8": "0x8016AA70",
+    "func_8016B524": "0x8016B1EC",
+    "func_8016E4DC": "0x8016E1A4",
+    "gContinueLevel": "0x80122054",
+    "gGobjArray": "0x80121904",
+    "gHanHogFile": "0x801220F0",
+    "gHanLvlHogFile": "0x80122084",
+    "gInEOLState": "0x80121FE4",
+    "gInitHeap": "0x801216AC",
+    "gLevData": "0x80122118",
+    "gLevelAlerted": "0x80121FF4",
+    "gLevelLoadHeader": "0x80121FD0",
+    "gLevelMenuHogHeader": "0x80121FF8",
+    "gLevelNames": "0x8010F294",
+    "gLevelOverlayNames": "0x8016E730",
+    "gLevelPostSoundHeap": "0x80121914",
+    "gLevelReady": "0x80122060",
+    "gLevelRestartHeap": "0x80121910",
+    "gLevelStartHeap": "0x80121908",
+    "gMissionFailed": "0x80122078",
+    "gMpGameInfo": "0x8012D394",
+    "gMultiPlayerFlag": "0x8012205C",
+    "gPlayerInfo": "0x8012D484",
+    "gScriptedCamEndCallback": "0x80122050",
+    "gStaticChunkCurrent": "0x80121818",
+    "gSysInfo": "0x8012DFAC",
+    "gSysMovieDoneCallback": "0x80121894",
+    "gTexturePageMap": "0x8013A3C8",
+    "gWorldBin": "0x80121FDC",
+    "iGameCameraHardModeMessageCB": "0x80039B68",
+    "iLevelLoadDatFile": "0x80161640",
+    "iLoadCommonDatFile": "0x8016173C",
+    "iProgressSetValue": "0x80162770",
+    "iSndRegisterXA": "0x8008F2C8",
+    "mScriptedCamInUse": "0x80122018",
+    "rcos": "0x800F90F8",
+    "rsin": "0x800F9198",
+    "sf_level_permanent_hog_word": "0x80122044",
+    "sf_sys_alt_flag_80121B78": "0x8012187C",
+    "sf_sys_demo_flag_801223D4": "0x801220BC",
+    "sprintf": "0x800F2E88",
+    "strlen": "0x800FB408"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
    "name": "InitCreateRecords_5340",
    "source_path": "src/recovered/init_init_create_records_5340.c",
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x5340",
    "file_offset": "0x5340",
-   "link_address": "0x80163CB8",
+   "link_address": "0x80163980",
    "size": 192,
    "target_sha256": "fe0a589d50070261bdffe03156bc53c4d736a126232f978e0a5b6007b01125e8",
    "group_linker_symbols": {
@@ -541,12 +877,47 @@
   },
   {
    "file": "BIN/INIT.OVL",
+   "name": "iLevelSoundStartAmbients",
+   "source_path": "src/recovered/init_i_level_sound_start_ambients.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x5400",
+   "file_offset": "0x5400",
+   "link_address": "0x80163A40",
+   "size": 172,
+   "target_sha256": "08e33ec59b834cafa18e339332534f8a46b9b3a41c763abb1aafb00f16b0f312",
+   "group_linker_symbols": {
+    "SysPlaySong": "0x8008F9E8",
+    "SysSoundPlayPeriodicSong": "0x8009128C",
+    "mLevelInitSounds": "0x8016FB80"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "InitFunction_054AC",
+   "source_path": "src/recovered/init_function_054ac.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x54AC",
+   "file_offset": "0x54AC",
+   "link_address": "0x80163AEC",
+   "size": 652,
+   "target_sha256": "9f102446117002ac5e92b7f2a2440adacdcfbc4700a16d99c649d500845e0e86",
+   "group_linker_symbols": {
+    "StringObjectiveObjectsRemaining": "0x800AC6E8",
+    "gGobjArray": "0x80121904",
+    "gLevelGameObjCount": "0x80121F9C",
+    "gObjectives": "0x80121FA8",
+    "gameObjectsInfo": "0x80121900",
+    "mLevelObjectives": "0x8012AB74"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
    "name": "FinishSettingUpGameObjects",
    "source_path": "src/recovered/init_finish_setting_up_game_objects.c",
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x5738",
    "file_offset": "0x5738",
-   "link_address": "0x801640B0",
+   "link_address": "0x80163D78",
    "size": 348,
    "target_sha256": "2a14c23cbfc96d1462668935ba80e2eb04954492da6c394a9d359dd98a2b49a0",
    "group_linker_symbols": {
@@ -560,37 +931,35 @@
   },
   {
    "file": "BIN/INIT.OVL",
-   "name": "AnimateLoadingScreen",
+   "name": "LevelSpecificInit",
    "source_path": "src/recovered/init_animate_loading_screen.c",
    "manifest": "overlay_ovlb",
-   "us_file_offset": "0x5A38",
-   "file_offset": "0x5A38",
-   "link_address": "0x801643B0",
-   "size": 252,
-   "target_sha256": "af3c338e9709a1979eefb7870a34f7c0588065dd6f8ad84b976cab8f35a2a41d",
-   "group_member": true,
-   "group_offset": 420,
+   "us_file_offset": "0x5894",
+   "file_offset": "0x5894",
+   "link_address": "0x80163ED4",
+   "size": 420,
+   "target_sha256": "5d3183d088cc4c9e80e412831ee704e97427fd5a9588c45a0f644d1e3ae4e368",
    "group_linker_symbols": {
-    "D_8002E7E4": "0x8002E7E4",
-    "D_80091370": "0x80091370",
-    "D_80121B90": "0x80121B90",
-    "D_80121BF8": "0x80121BF8",
-    "D_80121BF9": "0x80121BF9",
-    "D_80121BFA": "0x80121BFA",
-    "D_801222A8": "0x801222A8",
-    "D_801222AC": "0x801222AC",
-    "D_80122314": "0x80122314",
-    "D_80122360": "0x80122360",
-    "D_8012237C": "0x8012237C",
-    "D_80122398": "0x80122398",
-    "D_801223AC": "0x801223AC",
-    "D_801223D4": "0x801223D4",
-    "D_80122400": "0x80122400",
-    "D_80122414": "0x80122414",
-    "D_80122434": "0x80122434",
-    "D_80122438": "0x80122438",
-    "D_8012E2C4": "0x8012E2C4",
-    "D_8015E9C0": "0x8015E9C0",
+    "D_8002E7E4": "0x8002E8B4",
+    "D_80091370": "0x80091300",
+    "D_80121B90": "0x80121894",
+    "D_80121BF8": "0x801218FC",
+    "D_80121BF9": "0x801218FD",
+    "D_80121BFA": "0x801218FE",
+    "D_801222A8": "0x80121F90",
+    "D_801222AC": "0x80121F94",
+    "D_80122314": "0x80121FFC",
+    "D_80122360": "0x80122048",
+    "D_8012237C": "0x80122064",
+    "D_80122398": "0x80122080",
+    "D_801223AC": "0x80122094",
+    "D_801223D4": "0x801220BC",
+    "D_80122400": "0x801220E8",
+    "D_80122414": "0x801220FC",
+    "D_80122434": "0x8012211C",
+    "D_80122438": "0x80122120",
+    "D_8012E2C4": "0x8012DFAC",
+    "D_8015E9C0": "0x8015E688",
     "InitCallee_800129C8": "0x800129E0",
     "InitCallee_8006496C": "0x80064A54",
     "InitCallee_80064B4C": "0x80064C34",
@@ -602,14 +971,89 @@
     "InitGlobal_8016F5E8": "0x8016F2B0",
     "InitGlobal_8016FA08": "0x8016F6D0",
     "InitGlobal_8016FA38": "0x8016F700",
-    "func_8005E1E4": "0x8005E1E4",
-    "func_8007D5FC": "0x8007D5FC",
-    "func_8008B8D4": "0x8008B8D4",
-    "func_8008B8E4": "0x8008B8E4",
-    "func_80091370": "0x80091370",
-    "func_801640B0": "0x801640B0",
-    "iLevelSoundStartAmbients": "0x80163D78",
-    "iObjectInitCleanupAssociatedFireData": "0x8016498C"
+    "func_8005E1E4": "0x8005E2B4",
+    "func_8007D5FC": "0x8007D6E4",
+    "func_8008B8D4": "0x8008B864",
+    "func_8008B8E4": "0x8008B874",
+    "func_80091370": "0x80091300",
+    "func_801640B0": "0x80163D78",
+    "iLevelSoundStartAmbients": "0x80163A40",
+    "iObjectInitCleanupAssociatedFireData": "0x80164654"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "AnimateLoadingScreen",
+   "source_path": "src/recovered/init_animate_loading_screen.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x5A38",
+   "file_offset": "0x5A38",
+   "link_address": "0x80164078",
+   "size": 252,
+   "target_sha256": "af3c338e9709a1979eefb7870a34f7c0588065dd6f8ad84b976cab8f35a2a41d"
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "ObjectMakeMinimumBox",
+   "source_path": "src/recovered/object_bounds_overlay.c",
+   "manifest": "overlay_retail_round17",
+   "us_file_offset": "0x5B34",
+   "file_offset": "0x5B34",
+   "link_address": "0x80164174",
+   "size": 188,
+   "target_sha256": "1d94e45bacc6f927f3b1fccbc52a09c1fa05d10782e918ba339587ea704b382c",
+   "group_linker_symbols": {}
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "ObjectMakeMaximumBox",
+   "source_path": "src/recovered/object_bounds_overlay.c",
+   "manifest": "overlay_retail_round17",
+   "us_file_offset": "0x5BF0",
+   "file_offset": "0x5BF0",
+   "link_address": "0x80164230",
+   "size": 188,
+   "target_sha256": "30de78e110bfd550f6f8d78f1357fb74c7e4de4f061572b37de3466a2a331405"
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "InitFunction_05CAC",
+   "source_path": "src/recovered/init_function_05cac.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x5CAC",
+   "file_offset": "0x5CAC",
+   "link_address": "0x801642EC",
+   "size": 512,
+   "target_sha256": "d735043cc573de2df1707406e38a61721b5648f589b277535fc7adbc8e4fc8aa",
+   "group_linker_symbols": {}
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "iObjHasPath",
+   "source_path": "src/recovered/obj_has_path_overlay.c",
+   "manifest": "overlay_retail_round19",
+   "us_file_offset": "0x5EAC",
+   "file_offset": "0x5EAC",
+   "link_address": "0x801644EC",
+   "size": 72,
+   "target_sha256": "2532c7759a7c7ef4304dc0325b8a8bcae416aea847ef9bb37372fc54289d819c",
+   "group_linker_symbols": {
+    "Sf3InitGetPathRole": "0x8002DFEC"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "iObjMultiStateInit",
+   "source_path": "src/recovered/init_i_obj_multi_state_init.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x5EF4",
+   "file_offset": "0x5EF4",
+   "link_address": "0x80164534",
+   "size": 124,
+   "target_sha256": "4881fdbeb2710e6fa071d95674b68a9c9dfb667659d051b46a8c4ffec12ff93d",
+   "group_linker_symbols": {
+    "InitCallee_8004780C": "0x800478DC",
+    "initTable_80121BFC": "0x80121900"
    }
   },
   {
@@ -619,7 +1063,7 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x5F70",
    "file_offset": "0x5F70",
-   "link_address": "0x801648E8",
+   "link_address": "0x801645B0",
    "size": 164,
    "target_sha256": "4f817c5d999379220f5e14322d9e2cc0403a40093abb7bd7e2e04c69987b586f",
    "group_linker_symbols": {
@@ -634,7 +1078,7 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x6014",
    "file_offset": "0x6014",
-   "link_address": "0x8016498C",
+   "link_address": "0x80164654",
    "size": 368,
    "target_sha256": "2639e1b7f058862b0f2a8f9beb8e8d2e17c4e8d4ea96feda724fb2afd3a2264d",
    "group_linker_symbols": {
@@ -654,7 +1098,7 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x6184",
    "file_offset": "0x6184",
-   "link_address": "0x80164AFC",
+   "link_address": "0x801647C4",
    "size": 152,
    "target_sha256": "5bfe083af62392c6a98aec0824c00f4f389cce944684a48cfae02eb39ecb7e6a",
    "group_linker_symbols": {
@@ -669,7 +1113,7 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x621C",
    "file_offset": "0x621C",
-   "link_address": "0x80164B94",
+   "link_address": "0x8016485C",
    "size": 352,
    "target_sha256": "c107d2612b93e4415ae9c1a8be7a7e5ad31a99d43e6fd7b05d243688fa856953",
    "group_linker_symbols": {
@@ -686,7 +1130,7 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x637C",
    "file_offset": "0x637C",
-   "link_address": "0x80164CF4",
+   "link_address": "0x801649BC",
    "size": 264,
    "target_sha256": "9059b69f153a199d3ed0a95be0debd1e181282b422d815020f035661dca27a41",
    "group_linker_symbols": {
@@ -697,12 +1141,27 @@
   },
   {
    "file": "BIN/INIT.OVL",
+   "name": "iObjectAssociatedFireObjectModelCheck",
+   "source_path": "src/recovered/init_i_object_associated_fire_object_model_check.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x6484",
+   "file_offset": "0x6484",
+   "link_address": "0x80164AC4",
+   "size": 352,
+   "target_sha256": "233f3b3dcefec3c4e017d65187b760a9f5ff42f1c16fc718f8c0ea732f4dad54",
+   "group_linker_symbols": {
+    "D_8016EDC8": "0x8016EA90",
+    "EGSListAdd": "0x8002651C"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
    "name": "iObjectBeamAttachFlashlightVehicle",
    "source_path": "src/recovered/init_i_object_beam_attach_flashlight_vehicle.c",
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x65E4",
    "file_offset": "0x65E4",
-   "link_address": "0x80164F5C",
+   "link_address": "0x80164C24",
    "size": 252,
    "target_sha256": "245a3d40167ec44cabefb9ec429c0fff3fe8094b0790b6f85e8f9fd13f402ba9",
    "group_linker_symbols": {
@@ -716,25 +1175,283 @@
   },
   {
    "file": "BIN/INIT.OVL",
+   "name": "iFinishBeamInit",
+   "source_path": "src/recovered/i_finish_beam_init.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x66E0",
+   "file_offset": "0x66E0",
+   "link_address": "0x80164D20",
+   "size": 872,
+   "target_sha256": "db398fc5abd254d2c28dea18bfc4d100feee8a71656ad01243e29e5b941aa4b7",
+   "group_linker_symbols": {
+    "GAMESYS_CREATE_FRAME_WITH_HIERARCHY_AND_COPY_MATRIX": "0x8002DB18",
+    "ObjectMatchToRefID": "0x80046BA8",
+    "ObjectMatchTwoToRefID": "0x80046E8C",
+    "gGobjArray": "0x80121904",
+    "gameObjectsInfo": "0x80121900",
+    "iObjectBeamAttachFlashlightVehicle": "0x80164C24"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "BEAMObjInit",
+   "source_path": "src/recovered/beam_obj_init_overlay.c",
+   "manifest": "overlay_retail_round20",
+   "us_file_offset": "0x6A48",
+   "file_offset": "0x6A48",
+   "link_address": "0x80165088",
+   "size": 144,
+   "target_sha256": "e6acdcb696d27f3279050eaa6d304f3f284cf714e132a6ca2a4d5742a776d552",
+   "group_linker_symbols": {
+    "Sf3InitLookupObjectRole": "0x80161838",
+    "Sf3InitObjectTableRole": "0x80121900"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "iFinishDoorInit",
+   "source_path": "src/recovered/init_i_finish_door_init.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x6AD8",
+   "file_offset": "0x6AD8",
+   "link_address": "0x80165118",
+   "size": 260,
+   "target_sha256": "919715d91538e32744fed672f8adefc703a03e75f260a773aa431ff99ac2970d",
+   "group_linker_symbols": {
+    "gGobjArray": "0x80121904",
+    "gameObjectsInfo": "0x80121900"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "DOORObjInit",
+   "source_path": "src/recovered/door_obj_init.c",
+   "manifest": "overlay_retail_round14",
+   "us_file_offset": "0x6BDC",
+   "file_offset": "0x6BDC",
+   "link_address": "0x8016521C",
+   "size": 332,
+   "target_sha256": "22485327b0fff1b5f0ed2b40240f2a3eb22c135b90dfa64128cce61eb11ed8b6",
+   "group_linker_symbols": {
+    "sf3_is_wide_door_role": "0x800AEF68",
+    "sf3_level_create_gobj_role": "0x80161838",
+    "sf3_path_set_position_to_point_role": "0x8003AC84",
+    "sf3_path_setup_ex_role": "0x80169110"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "InitFunction_06D28",
+   "source_path": "src/recovered/init_function_06d28.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x6D28",
+   "file_offset": "0x6D28",
+   "link_address": "0x80165368",
+   "size": 188,
+   "target_sha256": "18d9892b2f92197fd77292d735fd2c82caa14bd732bb26c7bc89d05279dfbfd7",
+   "group_linker_symbols": {
+    "InitCallee_80161B70": "0x80161838",
+    "InitCallee_80169448": "0x80169110",
+    "gameObjectsInfo": "0x80121900"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "EFFECTS2ObjInit",
+   "source_path": "src/recovered/effects2_obj_init.c",
+   "manifest": "overlay_retail_round13",
+   "us_file_offset": "0x6DE4",
+   "file_offset": "0x6DE4",
+   "link_address": "0x80165424",
+   "size": 184,
+   "target_sha256": "226e1568e8781ab424fcff5752b85e139ff630ab934f2d2e76724a580ea6c7a1",
+   "group_linker_symbols": {
+    "sf3_level_create_gobj_role": "0x80161838",
+    "sf3_level_get_path_info_role": "0x8002DFEC"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "EFFECTS4ObjInit",
+   "source_path": "src/recovered/effects4_obj_init.c",
+   "manifest": "overlay_retail_round2",
+   "us_file_offset": "0x6E9C",
+   "file_offset": "0x6E9C",
+   "link_address": "0x801654DC",
+   "size": 20,
+   "target_sha256": "fd711ce12e77c9fd2f581fa6caf6d821c907c5254543f75b24bad213e9f646eb",
+   "group_linker_symbols": {}
+  },
+  {
+   "file": "BIN/INIT.OVL",
    "name": "iFinishElevatorDoorsInit",
    "source_path": "src/recovered/init_elevator_obj_init.c",
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x6EB0",
    "file_offset": "0x6EB0",
-   "link_address": "0x80165828",
+   "link_address": "0x801654F0",
    "size": 216,
    "target_sha256": "72e78987e4e13f7d3fd60fb7839b4590eba2933677f3de18d92d48d4c2d87cdb",
-   "group_member": true,
-   "group_offset": 0,
    "group_linker_symbols": {
-    "GAMESYS_CREATE_FRAME_WITH_HIERARCHY_AND_COPY_MATRIX": "0x8002DA48",
-    "InitCallee_8015BB50": "0x80161B70",
-    "PathGetNumPoints": "0x8003AAE8",
-    "PathSetPositionToPoint": "0x8003ABB4",
-    "PathSetupEX": "0x80169448",
+    "GAMESYS_CREATE_FRAME_WITH_HIERARCHY_AND_COPY_MATRIX": "0x8002DB18",
+    "InitCallee_8015BB50": "0x80161838",
+    "PathGetNumPoints": "0x8003ABB8",
+    "PathSetPositionToPoint": "0x8003AC84",
+    "PathSetupEX": "0x80169110",
     "gGobjArray": "0x80121904",
     "gameObjectsInfo": "0x80121900",
-    "gameObjectsModelInfo": "0x801222EC"
+    "gameObjectsModelInfo": "0x80121FD4"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "ELEVATORObjInit",
+   "source_path": "src/recovered/init_elevator_obj_init.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x6F88",
+   "file_offset": "0x6F88",
+   "link_address": "0x801655C8",
+   "size": 368,
+   "target_sha256": "8f8435b9113946be241309b2a22876e6b7ac740f66d8397e4456cca17775bf78"
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "FIREObjInit",
+   "source_path": "src/recovered/init_fireobj_init.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x70F8",
+   "file_offset": "0x70F8",
+   "link_address": "0x80165738",
+   "size": 336,
+   "target_sha256": "ec8e7b07a326afd1efcb8a343a6bb99fe5e8ca3195e904b09c6af48e6ba6e389",
+   "group_linker_symbols": {
+    "InitCallee_800F95CC": "0x800F9420",
+    "InitCallee_80161B70": "0x80161838",
+    "InitCallee_80169448": "0x80169110",
+    "InitGlobal_80121BFC": "0x80121900",
+    "InitGlobal_80121C00": "0x80121904"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "GENObjInit",
+   "source_path": "src/recovered/gen_obj_init.c",
+   "manifest": "overlay_retail_round15",
+   "us_file_offset": "0x7248",
+   "file_offset": "0x7248",
+   "link_address": "0x80165888",
+   "size": 464,
+   "target_sha256": "07731fd37b308a34d734ab089d00231ead72bd2a43932ce1675a015a6b0b7cc8",
+   "group_linker_symbols": {
+    "sf3_init_bxv_role": "0x8009B3F4",
+    "sf3_level_create_gobj_role": "0x80161838",
+    "sf3_object_make_minimum_box_role": "0x80164174"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "GLASSObjInit",
+   "source_path": "src/recovered/init_glassobj_init.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x7418",
+   "file_offset": "0x7418",
+   "link_address": "0x80165A58",
+   "size": 616,
+   "target_sha256": "71004b455ab22f22aceb14190a7084d081b405738d57a22c9a0798b425b218fd",
+   "group_linker_symbols": {
+    "InitCallee_8004E24C": "0x8004E31C",
+    "InitCallee_8009B464": "0x8009B3F4",
+    "InitCallee_80161B70": "0x80161838",
+    "InitCallee_801644AC": "0x80164174",
+    "InitCallee_8016946C": "0x80169134",
+    "InitGlobal_8012FB0C": "0x8012F7F4"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "iObjectHelicopterAttachRotor",
+   "source_path": "src/recovered/helicopter_attach_rotor.c",
+   "manifest": "overlay_retail_round16",
+   "us_file_offset": "0x7680",
+   "file_offset": "0x7680",
+   "link_address": "0x80165CC0",
+   "size": 144,
+   "target_sha256": "0ae0b8f1971402a5bb2e5013f4264a34cbeb6ae035f4d465775747b140abedec",
+   "group_linker_symbols": {
+    "sf3_create_gobj_frame_role": "0x8002DC10",
+    "sf3_object_match_to_ref_id_role": "0x80046BA8"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "iFinishHelicopterInit",
+   "source_path": "src/recovered/finish_helicopter_init.c",
+   "manifest": "overlay_retail_round8",
+   "us_file_offset": "0x7710",
+   "file_offset": "0x7710",
+   "link_address": "0x80165D50",
+   "size": 64,
+   "target_sha256": "82d43ee48aa6dad46a4b2bbd81498cae99b231590926cf10acaa7fdf1b0447a7",
+   "group_linker_symbols": {
+    "sf3_helicopter_attach_rotor_role": "0x80165CC0"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "HELICOPTERObjInit",
+   "source_path": "src/recovered/init_helicopterobj_init.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x7750",
+   "file_offset": "0x7750",
+   "link_address": "0x80165D90",
+   "size": 280,
+   "target_sha256": "008bc55682dcd784689cd2bc3f262ada18281d3a010863197add11076c3a6fa9",
+   "group_linker_symbols": {
+    "InitCallee_8002DA48": "0x8002DB18",
+    "InitCallee_8003A5F4": "0x8003A6C4",
+    "InitCallee_8004E24C": "0x8004E31C",
+    "InitCallee_80068D78": "0x80068E60",
+    "InitCallee_800923E8": "0x80092378",
+    "InitCallee_80161B70": "0x80161838",
+    "InitCallee_80164824": "0x801644EC",
+    "InitCallee_80164DFC": "0x80164AC4"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "IMAGEObjInit",
+   "source_path": "src/recovered/init_imageobj_init.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x7868",
+   "file_offset": "0x7868",
+   "link_address": "0x80165EA8",
+   "size": 200,
+   "target_sha256": "227d1e3a7b360b5b60bb273246ab372ae209d5a3a362ed414fcffc93a99c18a5",
+   "group_linker_symbols": {
+    "InitCallee_8004E24C": "0x8004E31C",
+    "InitCallee_80161B70": "0x80161838",
+    "InitGlobal_8012FB0C": "0x8012F7F4"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "INTERACTObjInit",
+   "source_path": "src/recovered/init_interact_obj_init.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x7930",
+   "file_offset": "0x7930",
+   "link_address": "0x80165F70",
+   "size": 640,
+   "target_sha256": "0e1887f08a081eba7e07a4db063af8be23057e256abac9e878a4077adc3f5bc5",
+   "group_linker_symbols": {
+    "D_80121D5C": "0x80121A60",
+    "D_80121D68": "0x80121A6C",
+    "D_8012FB0C": "0x8012F7F4",
+    "SysPostMessage": "0x8002B6D8",
+    "TargetInitGobj": "0x8004E31C",
+    "func_80161B70": "0x80161838",
+    "gameObjectsInfo": "0x80121900",
+    "gameObjectsModelInfo": "0x80121FD4"
    }
   },
   {
@@ -744,7 +1461,7 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x7BB0",
    "file_offset": "0x7BB0",
-   "link_address": "0x80166528",
+   "link_address": "0x801661F0",
    "size": 188,
    "target_sha256": "715b7137ea816822b1c35ee88f95f5c84f46554a2043efa2a0ea4aff9e324d2c",
    "group_linker_symbols": {
@@ -755,12 +1472,46 @@
   },
   {
    "file": "BIN/INIT.OVL",
+   "name": "InitFunction_07D24",
+   "source_path": "src/recovered/init_init_function_07d24.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x7C6C",
+   "file_offset": "0x7C6C",
+   "link_address": "0x801662AC",
+   "size": 116,
+   "target_sha256": "22277bc4c635f90d010a8410ac250f8ad33c078aae28e9d707d5ed2f1d1084d9",
+   "group_linker_symbols": {
+    "initTable_80121BFC": "0x80121900"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "LIGHTObjInit",
+   "source_path": "src/recovered/init_light_obj_init.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x7CE0",
+   "file_offset": "0x7CE0",
+   "link_address": "0x80166320",
+   "size": 500,
+   "target_sha256": "5622ec91a58a95fcd8358d780fc3cad99f881d57d05ba4d0f599872274996b2b",
+   "group_linker_symbols": {
+    "D_8012FB0C": "0x8012F7F4",
+    "InitFunction_07D24": "0x801662AC",
+    "ObjectMakeMaximumBox": "0x80164230",
+    "ObjectMakeMinimumBox": "0x80164174",
+    "PathSetupEX": "0x80169110",
+    "TargetInitGobj": "0x8004E31C",
+    "func_80161B70": "0x80161838"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
    "name": "InitFunction_07F8C",
    "source_path": "src/recovered/init_function_07f8c.c",
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x7ED4",
    "file_offset": "0x7ED4",
-   "link_address": "0x8016684C",
+   "link_address": "0x80166514",
    "size": 436,
    "target_sha256": "906139659b6299f2fe8641564f6572249e2f3b60d6c4dee4dff05569f717003c",
    "group_linker_symbols": {
@@ -771,30 +1522,72 @@
   },
   {
    "file": "BIN/INIT.OVL",
+   "name": "InitFunction_08140",
+   "source_path": "src/recovered/init_function_08140.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x8088",
+   "file_offset": "0x8088",
+   "link_address": "0x801666C8",
+   "size": 492,
+   "target_sha256": "7c5c005fb3591a88ca3d76e3ad9cc51a81e68d2838aa6c462cc52610ae519f74",
+   "group_linker_symbols": {
+    "EGSDisplayFlashlightFrame": "0x80017B0C",
+    "GAMESYS_CREATE_FRAME_WITH_HIERARCHY_AND_COPY_MATRIX": "0x8002DB18",
+    "GAMESYS_CREATE_FRAME_WITH_HIERARCHY_AND_COPY_MATRIX__FOR_GOBJ_WITH_MOVE_INFO": "0x8002DC10",
+    "gGobjArray": "0x80121904",
+    "gameObjectsInfo": "0x80121900"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "iLightRotatingFlashlightSetup",
+   "source_path": "src/recovered/rotating_flashlight_setup.c",
+   "manifest": "overlay_retail_round8",
+   "us_file_offset": "0x8274",
+   "file_offset": "0x8274",
+   "link_address": "0x801668B4",
+   "size": 80,
+   "target_sha256": "09fbbf9717b3c5d1bec61d39d7cc4e1debbd116a1a0f84737a78683c3ab13b63",
+   "group_linker_symbols": {
+    "sf3_flashlight_init_role": "0x80017AB8",
+    "sf3_flashlight_params_role": "0x80017B20"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "InitFunction_082C4",
+   "source_path": "src/recovered/init_nightvisionobj_init.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x82C4",
+   "file_offset": "0x82C4",
+   "link_address": "0x80166904",
+   "size": 436,
+   "target_sha256": "3a87b94f90c4bf5c97f1f5463e60268c3177a2c404069b90f5d8c67f70865585",
+   "group_linker_symbols": {
+    "EGSMemMalloc": "0x80026330",
+    "InitCallee_80017AD4": "0x80017B0C",
+    "InitCallee_8002DA48": "0x8002DB18",
+    "InitCallee_8003A5F4": "0x8003A6C4",
+    "InitCallee_8004E24C": "0x8004E31C",
+    "InitCallee_80068D78": "0x80068E60",
+    "InitCallee_800923E8": "0x80092378",
+    "InitCallee_80161B70": "0x80161838",
+    "InitCallee_80166BEC": "0x801668B4",
+    "InitGlobal_8012FB0C": "0x8012F7F4",
+    "gNightVisionGobjID": "0x80122080",
+    "gameObjectsInfo": "0x80121900"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
    "name": "NIGHTVISIONObjInit",
    "source_path": "src/recovered/init_nightvisionobj_init.c",
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x8478",
    "file_offset": "0x8478",
-   "link_address": "0x80166DF0",
+   "link_address": "0x80166AB8",
    "size": 28,
-   "target_sha256": "0f9c656bb8683ff761ad24315c43aa427c85c2a1e595660c57f7f617cd7f7b7a",
-   "group_member": true,
-   "group_offset": 436,
-   "group_linker_symbols": {
-    "EGSMemMalloc": "0x80026274",
-    "InitCallee_80017AD4": "0x80017AD4",
-    "InitCallee_8002DA48": "0x8002DA48",
-    "InitCallee_8003A5F4": "0x8003A5F4",
-    "InitCallee_8004E24C": "0x8004E24C",
-    "InitCallee_80068D78": "0x80068D78",
-    "InitCallee_800923E8": "0x800923E8",
-    "InitCallee_80161B70": "0x80161B70",
-    "InitCallee_80166BEC": "0x80166BEC",
-    "InitGlobal_8012FB0C": "0x8012FB0C",
-    "gNightVisionGobjID": "0x80122080",
-    "gameObjectsInfo": "0x80121BFC"
-   }
+   "target_sha256": "0f9c656bb8683ff761ad24315c43aa427c85c2a1e595660c57f7f617cd7f7b7a"
   },
   {
    "file": "BIN/INIT.OVL",
@@ -803,11 +1596,165 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x8494",
    "file_offset": "0x8494",
-   "link_address": "0x80166E0C",
+   "link_address": "0x80166AD4",
    "size": 16,
    "target_sha256": "7924a49c26f9bac0ac3c62557cd71c96e3e22c8dd164ab96eb7a5b21a27c6b9a",
    "group_linker_symbols": {
     "gNPCNightVisionStringsGobjID": "0x801222E4"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "PATHObjInit",
+   "source_path": "src/recovered/path_obj_init.c",
+   "manifest": "overlay_retail_round11",
+   "us_file_offset": "0x84A4",
+   "file_offset": "0x84A4",
+   "link_address": "0x80166AE4",
+   "size": 144,
+   "target_sha256": "1b24848297a075615e4c169914b46132c73f20db7cd8245150a9bb2cf03c94a8",
+   "group_linker_symbols": {
+    "sf3_level_create_gobj_role": "0x80161838",
+    "sf3_path_setup_ex_role": "0x80169110"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "InitFunction_08534",
+   "source_path": "src/recovered/init_function_08534.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x8534",
+   "file_offset": "0x8534",
+   "link_address": "0x80166B74",
+   "size": 272,
+   "target_sha256": "7e6143ef9128f2f6b19c4b946f6ca67aef8afc7df97b380b4d0eb346afa60c08",
+   "group_linker_symbols": {
+    "D_80121BFC": "0x80121900",
+    "D_8012D79C": "0x8012D484",
+    "D_8012DD30": "0x8012DA18"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "sf_func_80160F74",
+   "source_path": "src/recovered/init_sf_func_80160f74.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x8644",
+   "file_offset": "0x8644",
+   "link_address": "0x80166C84",
+   "size": 440,
+   "target_sha256": "20b71792850bf7dc10401f018463401b2247fc2db4fc8aec28de3bef1075c74d",
+   "group_linker_symbols": {
+    "EGSAnimSimpleCreate": "0x8016CC4C",
+    "EGSFrameSetPosition": "0x80025990",
+    "EGSFrameSetRotationMatrix": "0x80025254",
+    "EGSFrameUpdateHierarchy": "0x80011084",
+    "LevelGetGameObjectMatrix": "0x8002DEF8",
+    "LevelGetGameObjectStartPosition": "0x8002DF84",
+    "LevelGetModel": "0x8002E0F8",
+    "gGobjArray": "0x80121904",
+    "gameObjectsInfo": "0x80121900",
+    "strcpy": "0x800FAE7C"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "iFinishWeaponCrateInit",
+   "source_path": "src/recovered/init_i_finish_weapon_crate_init.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x87FC",
+   "file_offset": "0x87FC",
+   "link_address": "0x80166E3C",
+   "size": 296,
+   "target_sha256": "f727feaa26abc51560eb258a11bfe2cd5659ce86fdafac2fc044890aaea0f566",
+   "group_linker_symbols": {
+    "EGSAnimShowDetailDef": "0x800183BC",
+    "PickupSetDataIDs": "0x800ADE50",
+    "UseObjectTeleportCameraSetup": "0x801645B0",
+    "gameObjectsInfo": "0x80121900",
+    "gameObjectsModelInfo": "0x80121FD4"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "InitFunction_08924",
+   "source_path": "src/recovered/init_function_08924.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x8924",
+   "file_offset": "0x8924",
+   "link_address": "0x80166F64",
+   "size": 160,
+   "target_sha256": "d54149745db4852970ecdad06317d22b961aeb9a1dbaa9eab3fd10d5b497b436",
+   "group_linker_symbols": {
+    "gGobjArray": "0x80121904",
+    "gameObjectsInfo": "0x80121900"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "PICKUPObjInit",
+   "source_path": "src/recovered/init_pickup_obj_init.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x89C4",
+   "file_offset": "0x89C4",
+   "link_address": "0x80167004",
+   "size": 480,
+   "target_sha256": "caca2d8c6e8d3dbec505dfc3670e8c110fb8087fc9258ec3d975b32bc09ab593",
+   "group_linker_symbols": {
+    "D_80132B70": "0x80132858",
+    "D_8015EC18": "0x8015E8E0",
+    "InitCallee_80161B70": "0x80161838",
+    "PickupSetDataIDs": "0x800ADE50",
+    "func_80164624": "0x801642EC",
+    "func_80166EAC": "0x80166B74",
+    "gameObjectsInfo": "0x80121900",
+    "gameObjectsModelInfo": "0x80121FD4",
+    "sf_func_80160F74": "0x80166C84"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "ROTATINGObjInit",
+   "source_path": "src/recovered/init_rotatingobj_init.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x8BA4",
+   "file_offset": "0x8BA4",
+   "link_address": "0x801671E4",
+   "size": 276,
+   "target_sha256": "a7fc22fba07de4e9f58df1f46603b51681bef733be449792268b5cf336eb9911",
+   "group_linker_symbols": {
+    "InitCallee_8003A5F4": "0x8003A6C4",
+    "InitCallee_8004E24C": "0x8004E31C",
+    "InitCallee_80068D78": "0x80068E60",
+    "InitCallee_800923E8": "0x80092378",
+    "InitCallee_80161B70": "0x80161838",
+    "InitCallee_801644AC": "0x80164174",
+    "InitGlobal_80121BFC": "0x80121900",
+    "InitGlobal_8012FB0C": "0x8012F7F4"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "InitFunction_08CB8",
+   "source_path": "src/recovered/init_function_08cb8.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x8CB8",
+   "file_offset": "0x8CB8",
+   "link_address": "0x801672F8",
+   "size": 432,
+   "target_sha256": "e4507dbd6024c55607417446e7c5867b16e6d177f2fba7d1899033e0e7c50493",
+   "group_linker_symbols": {
+    "EGSMemMalloc": "0x80026330",
+    "InitCallee_80017A80": "0x80017AB8",
+    "InitCallee_80017AD4": "0x80017B0C",
+    "InitCallee_80017AE8": "0x80017B20",
+    "InitCallee_8002DA48": "0x8002DB18",
+    "InitCallee_8003AB20": "0x8003ABF0",
+    "InitCallee_8004E24C": "0x8004E31C",
+    "InitCallee_80161B70": "0x80161838",
+    "InitCallee_80169448": "0x80169110",
+    "InitGlobal_8012FB0C": "0x8012F7F4",
+    "gameObjectsInfo": "0x80121900"
    }
   },
   {
@@ -817,7 +1764,7 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x8E68",
    "file_offset": "0x8E68",
-   "link_address": "0x801677E0",
+   "link_address": "0x801674A8",
    "size": 176,
    "target_sha256": "9ba7d1b9ab75a29331cdb88a883965f7e0ea9bb2de0abf50e43353e75459fb94",
    "group_linker_symbols": {
@@ -830,12 +1777,28 @@
   },
   {
    "file": "BIN/INIT.OVL",
+   "name": "SOUNDObjInit",
+   "source_path": "src/recovered/init_sound_obj_init.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x8F18",
+   "file_offset": "0x8F18",
+   "link_address": "0x80167558",
+   "size": 336,
+   "target_sha256": "a989d11bce38d390b84805b8637c93bd390dcfd1ccd40309fccb31a9d012d7d1",
+   "group_linker_symbols": {
+    "D_801706F0": "0x801703B8",
+    "SysPostMessage": "0x8002B6D8",
+    "gameObjectsInfo": "0x80121900"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
    "name": "iFinishElevatorSwitchInit",
    "source_path": "src/recovered/init_i_finish_elevator_switch_init.c",
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x9068",
    "file_offset": "0x9068",
-   "link_address": "0x801679E0",
+   "link_address": "0x801676A8",
    "size": 224,
    "target_sha256": "0e3802b20f1a13e3fdc1fe81e7145600fb1a9d4c02a4cb0db9084a47bcab487e",
    "group_linker_symbols": {
@@ -847,12 +1810,46 @@
   },
   {
    "file": "BIN/INIT.OVL",
+   "name": "SWITCHObjInit",
+   "source_path": "src/recovered/init_switch_tgt_obj_init.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x9148",
+   "file_offset": "0x9148",
+   "link_address": "0x80167788",
+   "size": 448,
+   "target_sha256": "134164a65697caf7b70816b992f95777fe45d632e892537a671a8119c0a5b218",
+   "group_linker_symbols": {
+    "CollisionGobjBasicInit": "0x80092378",
+    "InitCallee_8015BB50": "0x80161838",
+    "InitGlobal_8012C7D8": "0x8012F7F4",
+    "MovementGobjInit": "0x80068E60",
+    "ObjectMakeMinimumBox": "0x80164174",
+    "PathSetupEX": "0x80169110",
+    "PhysicsGobjBasicInit": "0x8003A6C4",
+    "TargetInitGobj": "0x8004E31C",
+    "gameObjectsInfo": "0x80121900",
+    "gameObjectsModelInfo": "0x80121FD4"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "TGTObjInit",
+   "source_path": "src/recovered/init_switch_tgt_obj_init.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x9308",
+   "file_offset": "0x9308",
+   "link_address": "0x80167948",
+   "size": 488,
+   "target_sha256": "562ec65ff6463fe9f5ac07e45a780b72178ffe4a772e30d9412c90af7822492f"
+  },
+  {
+   "file": "BIN/INIT.OVL",
    "name": "iFinishVehicleSubPartInit",
    "source_path": "src/recovered/init_i_finish_vehicle_sub_part_init.c",
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x94F0",
    "file_offset": "0x94F0",
-   "link_address": "0x80167E68",
+   "link_address": "0x80167B30",
    "size": 208,
    "target_sha256": "0526de75bca2b03ca3d4cd3631f34e1646b844eff65332d4b96253e8bfa7dfa0",
    "group_linker_symbols": {
@@ -868,7 +1865,7 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x95C0",
    "file_offset": "0x95C0",
-   "link_address": "0x80167F38",
+   "link_address": "0x80167C00",
    "size": 136,
    "target_sha256": "1ec102e9ab00f042128a40b2f8fec9f0f4a6337bfb95b03b25e6bf220e4d1619",
    "group_linker_symbols": {
@@ -884,7 +1881,7 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x9648",
    "file_offset": "0x9648",
-   "link_address": "0x80167FC0",
+   "link_address": "0x80167C88",
    "size": 116,
    "target_sha256": "ca43c0c3e0d8055c0e9dd6837db2899544064764233acc36204b2e579b77c13e",
    "group_linker_symbols": {
@@ -894,12 +1891,101 @@
   },
   {
    "file": "BIN/INIT.OVL",
+   "name": "VEHICLEObjInit",
+   "source_path": "src/recovered/init_vehicle_object.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x96BC",
+   "file_offset": "0x96BC",
+   "link_address": "0x80167CFC",
+   "size": 596,
+   "target_sha256": "94a268786d61e44d4b7881b21a380b801e51c82c24228afe0bb217f2fae38b16",
+   "group_linker_symbols": {
+    "CollisionGobjBasicInit": "0x80092378",
+    "GAMESYS_CREATE_FRAME_WITH_HIERARCHY_AND_COPY_MATRIX": "0x8002DB18",
+    "InitCallee_8015BB50": "0x80161838",
+    "MovementGobjInit": "0x80068E60",
+    "PathSetupEX": "0x80169110",
+    "PhysicsGobjBasicInit": "0x8003A6C4",
+    "TargetInitGobj": "0x8004E31C",
+    "gameObjectsInfo": "0x80121900",
+    "sf_level_index_8012E2C4": "0x8012DFAC"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "VIRTUALObjInit",
+   "source_path": "src/recovered/virtual_obj_init.c",
+   "manifest": "overlay_retail_round2",
+   "us_file_offset": "0x9910",
+   "file_offset": "0x9910",
+   "link_address": "0x80167F50",
+   "size": 20,
+   "target_sha256": "166167c1eac3ce6249f5dddaee0268e1956718b1b5281faef9b09d183ddc1cd5",
+   "group_linker_symbols": {}
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "iFinishGobjInit",
+   "source_path": "src/recovered/init_function_09924.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x9924",
+   "file_offset": "0x9924",
+   "link_address": "0x80167F64",
+   "size": 924,
+   "target_sha256": "25d8a6d45718567dd509f45191e2eb0bcba813d5fa7375b39df3c56d171ef843",
+   "group_linker_symbols": {
+    "D_80122042": "0x80121D2A",
+    "D_80122044": "0x80121D2C",
+    "D_8012E2C4": "0x8012DFAC",
+    "InitFunction_08140": "0x801666C8",
+    "InitFunction_08924": "0x80166F64",
+    "UseObjectTeleportCameraSetup": "0x801645B0",
+    "func_8002DA48": "0x8002DB18",
+    "func_80099D14": "0x80099CA4",
+    "func_80099DC4": "0x80099D54",
+    "gGobjArray": "0x80121904",
+    "gameObjectsInfo": "0x80121900",
+    "iFinishAssociatedFireInit": "0x801649BC",
+    "iFinishBeaconLightInit": "0x801661F0",
+    "iFinishBeamInit": "0x80164D20",
+    "iFinishDoorInit": "0x80165118",
+    "iFinishElevatorDoorsInit": "0x801654F0",
+    "iFinishElevatorSwitchInit": "0x801676A8",
+    "iFinishHelicopterInit": "0x80165D50",
+    "iFinishVehicleInit": "0x80167C00",
+    "iFinishVehicleSubPartInit": "0x80167B30",
+    "iFinishWeaponCrateInit": "0x80166E3C",
+    "iObjMultiStateInit": "0x80164534"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "InitCasRetailTables",
+   "source_path": "src/recovered/init_cas_retail_tables.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x9CC0",
+   "file_offset": "0x9CC0",
+   "link_address": "0x80168300",
+   "size": 356,
+   "target_sha256": "dc93e98a583fe42059a7dd6a30762036521187725f28d0fd8b08b048790a786d",
+   "group_linker_symbols": {
+    "casRetailActions": "0x800EF4E8",
+    "casRetailAnimations": "0x800F1358",
+    "gCASActionData": "0x80122134",
+    "gCASActionList": "0x8012F168",
+    "gCASAnimData": "0x80122138",
+    "gCASAnimDataList": "0x8012F3BC",
+    "gCASAnimSeqList": "0x80115A60"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
    "name": "AckVram",
    "source_path": "src/recovered/init_ack_vram.c",
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x9E24",
    "file_offset": "0x9E24",
-   "link_address": "0x8016879C",
+   "link_address": "0x80168464",
    "size": 20,
    "target_sha256": "8054aac3740fe89aff108f043e16b78a7054727eae3f1e6b396b8be428672314",
    "group_linker_symbols": {
@@ -913,7 +1999,7 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x9E38",
    "file_offset": "0x9E38",
-   "link_address": "0x801687B0",
+   "link_address": "0x80168478",
    "size": 352,
    "target_sha256": "c81f7f3ac51c9796b85f0fc0422cd373539042dfc96f68e959b58630676322c1",
    "group_linker_symbols": {
@@ -940,7 +2026,7 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0x9F98",
    "file_offset": "0x9F98",
-   "link_address": "0x80168910",
+   "link_address": "0x801685D8",
    "size": 312,
    "target_sha256": "688f828f7bc289930ec0879ff625cfaeddba74542505fb57d1d45855f73c34aa",
    "group_linker_symbols": {
@@ -999,12 +2085,104 @@
   },
   {
    "file": "BIN/INIT.OVL",
+   "name": "WeaponInit",
+   "source_path": "src/recovered/init_weapon_init.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0xA754",
+   "file_offset": "0xA754",
+   "link_address": "0x80168D94",
+   "size": 452,
+   "target_sha256": "5dc5b6ff74c63cc2e9c00368bd1f4c673327732c86ac4b8a832a359c1590db44",
+   "group_linker_symbols": {
+    "D_80122474": "0x8012215C",
+    "D_80132B70": "0x80132858",
+    "D_8015EC18": "0x8015E8E0",
+    "D_8015EC54": "0x8015E91C",
+    "EGSAnimCreateMasterAnim": "0x8016CD58",
+    "EGSAnimSimpleCreate": "0x8016CC4C",
+    "EGSHogGetBlockByName": "0x80027868",
+    "LevelGetModel": "0x8002E0F8",
+    "gTaserGobjID": "0x80122154",
+    "mVestMasterAnim": "0x80122158",
+    "mWeaponAnimPool": "0x80132768",
+    "mWeaponUsed": "0x801327E0",
+    "sf_level_permanent_hog_word": "0x80122044",
+    "strcpy": "0x800FAE7C"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "InitFunction_0A790",
+   "source_path": "src/recovered/init_function_0a790.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0xA918",
+   "file_offset": "0xA918",
+   "link_address": "0x80168F58",
+   "size": 228,
+   "target_sha256": "6048a0ad4382396dc2750ae678384a7064a758da2237c895713ac7297f86eb50",
+   "group_linker_symbols": {
+    "SaveIsPlayerVirginal": "0x800B0B8C",
+    "SavePlayerRestore": "0x800AFC10",
+    "SaveReturnToSOL": "0x800AF828",
+    "SysPostMessage": "0x8002B6D8",
+    "func_80041DA0": "0x80041E70",
+    "func_800B0550": "0x800B02AC",
+    "func_80163E24": "0x80163AEC",
+    "gContinueLevel": "0x80122054",
+    "gMultiPlayerFlag": "0x8012205C",
+    "gPlayerInfo": "0x8012D484",
+    "mSaveEOLLock": "0x80122074",
+    "sf_gPlayer2Info": "0x8012DA18"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "iPathSetupEX",
+   "source_path": "src/recovered/i_path_setup_ex_overlay.c",
+   "manifest": "overlay_retail_round19",
+   "us_file_offset": "0xA9FC",
+   "file_offset": "0xA9FC",
+   "link_address": "0x8016903C",
+   "size": 212,
+   "target_sha256": "03b592c44ce17dfec72742698dccc59a8c1824301ce426cb75030e55c4d6cb0b",
+   "group_linker_symbols": {
+    "Sf3InitGetPathRole": "0x8002DFEC",
+    "Sf3InitPathInitializeRole": "0x80069054"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "PathSetupEX",
+   "source_path": "src/recovered/path_setup_ex.c",
+   "manifest": "overlay_retail_round6",
+   "us_file_offset": "0xAAD0",
+   "file_offset": "0xAAD0",
+   "link_address": "0x80169110",
+   "size": 36,
+   "target_sha256": "516f3079e6a50dd9e712246bd687c10525069245f23fbd8e778ab2d80750095b",
+   "group_linker_symbols": {
+    "sf3_i_path_setup_ex_role": "0x8016903C"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "PathSetupEX_NoMoveInfo",
+   "source_path": "src/recovered/path_setup_ex.c",
+   "manifest": "overlay_retail_round6",
+   "us_file_offset": "0xAAF4",
+   "file_offset": "0xAAF4",
+   "link_address": "0x80169134",
+   "size": 36,
+   "target_sha256": "6834eaa8453b261637f769727fcde7efa314f8d0e110fbd68569430c25af2f09"
+  },
+  {
+   "file": "BIN/INIT.OVL",
    "name": "InitFunction_AB18",
    "source_path": "src/recovered/init_init_function_ab18.c",
    "manifest": "overlay_ovlb",
    "us_file_offset": "0xAB18",
    "file_offset": "0xAB18",
-   "link_address": "0x80169490",
+   "link_address": "0x80169158",
    "size": 92,
    "target_sha256": "63ba4d870685a8a08e5e6d2cc4de588ea047c011acaabbe52a2205bafca1adaf",
    "group_linker_symbols": {
@@ -1014,12 +2192,104 @@
   },
   {
    "file": "BIN/INIT.OVL",
+   "name": "InitFunction_0A9B0",
+   "source_path": "src/recovered/init_init_function_0a9b0.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0xAB74",
+   "file_offset": "0xAB74",
+   "link_address": "0x801691B4",
+   "size": 84,
+   "target_sha256": "8e124d254f3dcc76e9a23f7f81279955e9f8d4da42a25faa5a1c6c0ad530f140",
+   "group_linker_symbols": {
+    "InitCallee_8002DF84": "0x8002E054",
+    "initBuffer_80115FD8": "0x80115CD8",
+    "initBuffer_80116270": "0x80115F70",
+    "initBuffer_8012D3C8": "0x8012D0B0"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "CollisionGobjInit",
+   "source_path": "src/recovered/init_collision_gobj_init.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0xABC8",
+   "file_offset": "0xABC8",
+   "link_address": "0x80169208",
+   "size": 352,
+   "target_sha256": "64129989bb12163d56261401eb7c1220b4cb0b84ff561c2a11f5b52f89b5bbe7",
+   "group_linker_symbols": {
+    "CollisionGobjBasicInit": "0x80092378",
+    "CollisionGobjSetFaceDepthInfo": "0x80092260",
+    "CollisionGobjSetMode": "0x8009204C",
+    "EGSMemMalloc": "0x80026330"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "CollisionDetectorInitParams",
+   "source_path": "src/recovered/init_collision_detector_init_params.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0xAD28",
+   "file_offset": "0xAD28",
+   "link_address": "0x80169368",
+   "size": 416,
+   "target_sha256": "6e56312356f16a243a0b2bfd5d2d882a3260311542d97bc0be1ec37063b6ba19",
+   "group_linker_symbols": {
+    "EGSFrameTransformPoint": "0x80025E80",
+    "MovementBasicInfoReset": "0x8006895C",
+    "MovementGobjGetPosition": "0x800684CC"
+   },
+   "rdata_address": "0x8015E928"
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "CollisionDetectorCreate",
+   "source_path": "src/recovered/init_collision_detector_create.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0xAEC8",
+   "file_offset": "0xAEC8",
+   "link_address": "0x80169508",
+   "size": 260,
+   "target_sha256": "a0d802b28e4218919e2ec5efc764fafa0c0b0314146c6fe55108d985c1fdd4b3",
+   "group_linker_symbols": {
+    "CollisionDetectorInitParams": "0x80169368",
+    "EGSMemMalloc": "0x80026330"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "InitFunction_0AFCC",
+   "source_path": "src/recovered/init_selected_value_overlay.c",
+   "manifest": "overlay_retail_round18",
+   "us_file_offset": "0xAFCC",
+   "file_offset": "0xAFCC",
+   "link_address": "0x8016960C",
+   "size": 80,
+   "target_sha256": "031f9afe0472d4e6b15b5767a7417c9062f9ead35d8084a8da874d600442db55",
+   "group_linker_symbols": {
+    "Sf3InitSelectObjectRole": "0x80092018"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "CollisionDetectorAddToList",
+   "source_path": "src/recovered/collision_list_overlay.c",
+   "manifest": "overlay_retail_round18",
+   "us_file_offset": "0xB01C",
+   "file_offset": "0xB01C",
+   "link_address": "0x8016965C",
+   "size": 92,
+   "target_sha256": "0bd5adffbf8ee748e1bbb3b5df07c97a0a8379a9308a01645f81852bfd4d29d1",
+   "group_linker_symbols": {}
+  },
+  {
+   "file": "BIN/INIT.OVL",
    "name": "iPlayerCollisionInit",
    "source_path": "src/recovered/init_i_player_collision_init.c",
    "manifest": "overlay_ovlb",
    "us_file_offset": "0xB078",
    "file_offset": "0xB078",
-   "link_address": "0x801699F0",
+   "link_address": "0x801696B8",
    "size": 740,
    "target_sha256": "84b2a212defaa93ce32ff8f561860695cc51824786683dc2df282d314977dabc",
    "group_linker_symbols": {
@@ -1040,7 +2310,7 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0xB35C",
    "file_offset": "0xB35C",
-   "link_address": "0x80169CD4",
+   "link_address": "0x8016999C",
    "size": 816,
    "target_sha256": "20ec2913de3fffd3f2fbe9b169df2b2d0803d30d92ac96a3743c6cba234cc5c0",
    "group_linker_symbols": {
@@ -1050,12 +2320,24 @@
   },
   {
    "file": "BIN/INIT.OVL",
+   "name": "InitFunction_0B68C",
+   "source_path": "src/recovered/init_flag_setup_overlay.c",
+   "manifest": "overlay_retail_round18",
+   "us_file_offset": "0xB68C",
+   "file_offset": "0xB68C",
+   "link_address": "0x80169CCC",
+   "size": 88,
+   "target_sha256": "87ae5f1795426bc4cc06c342d7f66ecbe0e0125140b1ac646c6071fbd59a72f1",
+   "group_linker_symbols": {}
+  },
+  {
+   "file": "BIN/INIT.OVL",
    "name": "NPCInit",
    "source_path": "src/recovered/init_npc_init.c",
    "manifest": "overlay_ovlb",
    "us_file_offset": "0xBEB8",
    "file_offset": "0xBEB8",
-   "link_address": "0x8016A830",
+   "link_address": "0x8016A4F8",
    "size": 324,
    "target_sha256": "7446bcc4fd74b58d0ae2feca4aa0d5593460447e95e2a59bdf6bbea3643c051a",
    "group_linker_symbols": {
@@ -1091,7 +2373,7 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0xBFFC",
    "file_offset": "0xBFFC",
-   "link_address": "0x8016A974",
+   "link_address": "0x8016A63C",
    "size": 172,
    "target_sha256": "ae33c41be9d563f7617f1b00f04fc029e579e1af0c78a6a2b84e842d59020b27",
    "group_linker_symbols": {
@@ -1105,12 +2387,31 @@
   },
   {
    "file": "BIN/INIT.OVL",
+   "name": "NPCDispatchInit",
+   "source_path": "src/recovered/npc_dispatch_init_overlay.c",
+   "manifest": "overlay_retail_round20",
+   "us_file_offset": "0xC0A8",
+   "file_offset": "0xC0A8",
+   "link_address": "0x8016A6E8",
+   "size": 148,
+   "target_sha256": "9f25c4aa47abffdc29b6c788a6b216ad3a8ae6e014cabd6942a693e50a17ab7a",
+   "group_linker_symbols": {
+    "Sf3InitAllocateRole": "0x80026330",
+    "Sf3InitLookupObjectRole": "0x80161838",
+    "Sf3InitNpcDataRole": "0x8002DEF8",
+    "Sf3InitNpcFinishRole": "0x8007B388",
+    "Sf3InitNpcGlobalRole": "0x8012D0B0",
+    "Sf3InitNpcOptionsRole": "0x800255A8"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
    "name": "ParticleInit",
    "source_path": "src/recovered/init_particle_init.c",
    "manifest": "overlay_ovlb",
    "us_file_offset": "0xC13C",
    "file_offset": "0xC13C",
-   "link_address": "0x8016AAB4",
+   "link_address": "0x8016A77C",
    "size": 756,
    "target_sha256": "97acec59f8b315fd4fabcf479fc9e9004b1771f09095bf909733bd70829c6078",
    "group_linker_symbols": {
@@ -1158,15 +2459,56 @@
   },
   {
    "file": "BIN/INIT.OVL",
+   "name": "TargetInit",
+   "source_path": "src/recovered/target_init_overlay.c",
+   "manifest": "overlay_retail_round21",
+   "us_file_offset": "0xC430",
+   "file_offset": "0xC430",
+   "link_address": "0x8016AA70",
+   "size": 72,
+   "target_sha256": "71918850feea7b724bd889c537f2f3a3d83290e17e4de52441d1b7e569adb7aa",
+   "group_linker_symbols": {
+    "Sf3TargetArrayRole": "0x8012FA7C",
+    "Sf3TargetMarkerRole": "0x8012204C",
+    "Sf3TargetOwnerRole": "0x80122118",
+    "Sf3TargetResultRole": "0x80116AE6"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
    "name": "InitFunction_0C478",
    "source_path": "src/recovered/init_function_0c478.c",
    "manifest": "overlay_ovlb",
    "us_file_offset": "0xC478",
    "file_offset": "0xC478",
-   "link_address": "0x8016ADF0",
+   "link_address": "0x8016AAB8",
    "size": 64,
    "target_sha256": "cb7911b403398ef15b3c46743d2749d0495e59e2e62b406f4a9b3ac093a37606",
    "group_linker_symbols": {}
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "InitFunction_0C4B8",
+   "source_path": "src/recovered/init_function_0c4b8.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0xC4B8",
+   "file_offset": "0xC4B8",
+   "link_address": "0x8016AAF8",
+   "size": 1128,
+   "target_sha256": "72890de6bfd9b93062cc2f4f0f4a3243c1f543021d4565a5c55a8acfb29e1c83",
+   "group_linker_symbols": {
+    "D_8012D360": "0x8012D048",
+    "D_8015ECA0": "0x8015E968",
+    "D_8015ECAC": "0x8015E974",
+    "GameCameraCreateScrimAnim": "0x800387DC",
+    "GameCameraSetScrimFR": "0x80038860",
+    "GameCameraSetScrimFlag": "0x80038858",
+    "InitFunction_0C478": "0x8016AAB8",
+    "LevelGetModel": "0x8002E0F8",
+    "SetDrawMove": "0x800F7648",
+    "gLevData": "0x80122118",
+    "mPMI": "0x8012CEA8"
+   }
   },
   {
    "file": "BIN/INIT.OVL",
@@ -1175,7 +2517,7 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0xC920",
    "file_offset": "0xC920",
-   "link_address": "0x8016B298",
+   "link_address": "0x8016AF60",
    "size": 176,
    "target_sha256": "c1975484649d0f4afd21b9be738a98715486a95d5b2528df31c17575bd6c6611",
    "group_linker_symbols": {
@@ -1187,12 +2529,96 @@
   },
   {
    "file": "BIN/INIT.OVL",
+   "name": "ScriptInit",
+   "source_path": "src/recovered/init_script_init.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0xC9D0",
+   "file_offset": "0xC9D0",
+   "link_address": "0x8016B010",
+   "size": 476,
+   "target_sha256": "027224072cf98ce2b83de9e0318eaf2ac4fad0f77c0ef43f4cf8a4aa6c34628a",
+   "group_linker_symbols": {
+    "BuildOpcodeDictionaries": "0x800B5804",
+    "D_8010F594": "0x8010F294",
+    "D_8012205A": "0x80121D42",
+    "D_8012205C": "0x80121D44",
+    "D_80122078": "0x80121D60",
+    "D_80122730": "0x80122418",
+    "D_8015ECB8": "0x8015E980",
+    "D_8015ECC4": "0x8015E98C",
+    "D_8016EC1C": "0x8016E8E4",
+    "FindScriptByName": "0x800B6864",
+    "ScriptReset": "0x800B6C78",
+    "SysLoadData": "0x8002BB20",
+    "gModelLoadedGobj": "0x80121D64",
+    "gSysInfo": "0x8012DFAC",
+    "sprintf": "0x800F2E88",
+    "ssCurrentScript": "0x80122464",
+    "ssExecuteTime": "0x80121D3C",
+    "ssLevelScript": "0x8012244C",
+    "ssScriptArray": "0x80140518",
+    "ssScriptCount": "0x8012245C",
+    "ssScriptList": "0x80121D1C",
+    "ssSubtitlePacket": "0x801403CC",
+    "ssSubtitleString": "0x80121D74",
+    "ssThisXA": "0x80121D34",
+    "ssThisXATime": "0x80121D38"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "InterfaceInit",
+   "source_path": "src/recovered/interface_init_overlay.c",
+   "manifest": "overlay_retail_round21",
+   "us_file_offset": "0xCBAC",
+   "file_offset": "0xCBAC",
+   "link_address": "0x8016B1EC",
+   "size": 64,
+   "target_sha256": "1d594bc26a4c1e04c5a752765bdd82e808bc6d399ba3d3408e6c3b184e80614d",
+   "group_linker_symbols": {
+    "Sf3InterfaceBuffer": "0x8011716C",
+    "Sf3InterfaceClearRole": "0x80026764",
+    "Sf3InterfaceGlobal0": "0x80117178",
+    "Sf3InterfaceGlobal1": "0x8011717C"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "InitFunction_0CBEC",
+   "source_path": "src/recovered/init_function_0cbec.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0xCBEC",
+   "file_offset": "0xCBEC",
+   "link_address": "0x8016B22C",
+   "size": 912,
+   "target_sha256": "8a0cf26069de0cbc476b83ed4871db1b174ac2e667f16174a92f74c96ea6a5eb",
+   "group_linker_symbols": {
+    "D_8015EC3C": "0x8015E904",
+    "D_8015ECCC": "0x8015E994",
+    "D_8015ECD0": "0x8015E998",
+    "EGSDisplayAddPoly": "0x80012978",
+    "EGSDisplayBuildLineF": "0x80012DA4",
+    "EGSDisplayBuildPoly3G": "0x80012AB0",
+    "EGSDisplayBuildPoly4G": "0x80012D14",
+    "EGSDisplayDeletePoly": "0x800129E0",
+    "EGSMemMalloc": "0x80026330",
+    "TextAddPersistentString": "0x800A9AF4",
+    "TextReplaceString": "0x800AAAAC",
+    "TextSetStringJustification": "0x800A9EEC",
+    "TextSpriteInitialize": "0x800A8644",
+    "gSplitVertical": "0x80121659",
+    "menuDisplay": "0x80122408",
+    "sf_mp_interface_801177dc": "0x801174DC"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
    "name": "InterfaceHealthMeterTexture",
    "source_path": "src/recovered/init_interface_health_meter_texture.c",
    "manifest": "overlay_ovlb",
    "us_file_offset": "0xD74C",
    "file_offset": "0xD74C",
-   "link_address": "0x8016C0C4",
+   "link_address": "0x8016BD8C",
    "size": 160,
    "target_sha256": "700b908d43c3147242107817120a47791901c7f9adb489b85d22fa603e8da06f",
    "group_linker_symbols": {
@@ -1202,16 +2628,49 @@
   },
   {
    "file": "BIN/INIT.OVL",
+   "name": "SpriteInitTextureRam",
+   "source_path": "src/recovered/sprite_init_texture_ram.c",
+   "manifest": "overlay_retail_round9",
+   "us_file_offset": "0xD7EC",
+   "file_offset": "0xD7EC",
+   "link_address": "0x8016BE2C",
+   "size": 96,
+   "target_sha256": "d1c821b33510c17f962a7bf1324a8e51e23c6d6d2d615e4245eb350b2f735482",
+   "group_linker_symbols": {
+    "sf3_egs_hog_get_block_by_name_role": "0x80027868",
+    "sf3_egs_texture_create_role": "0x80025F68"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
    "name": "InitSetTextureInfo_D84C",
    "source_path": "src/recovered/init_init_set_texture_info_d84c.c",
    "manifest": "overlay_ovlb",
    "us_file_offset": "0xD84C",
    "file_offset": "0xD84C",
-   "link_address": "0x8016C1C4",
+   "link_address": "0x8016BE8C",
    "size": 184,
    "target_sha256": "5e0deac5c4529155f4c5a891b4d67ff1ce99adf5650d9552858f67cea0a06984",
    "group_linker_symbols": {
     "initTextureInfo_80132084": "0x80131D6C"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "SpriteSetupInterface",
+   "source_path": "src/recovered/sprite_setup_interface_overlay.c",
+   "manifest": "overlay_retail_round22",
+   "us_file_offset": "0xD904",
+   "file_offset": "0xD904",
+   "link_address": "0x8016BF44",
+   "size": 168,
+   "target_sha256": "26a05162d2b5d5a3cdd0bb8958292fe022b32e0478854226ac45a72e0edf05b0",
+   "group_linker_symbols": {
+    "InterfaceHealthMeterTexture": "0x8016BD8C",
+    "Sf3SpriteInterfaceTableRole": "0x8016E8F8",
+    "Sf3SpriteSetupCheckRole": "0x80025FCC",
+    "SpriteCreateMap": "0x8016BE8C",
+    "SpriteInitTextureRam": "0x8016BE2C"
    }
   },
   {
@@ -1221,7 +2680,7 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0xD9AC",
    "file_offset": "0xD9AC",
-   "link_address": "0x8016C324",
+   "link_address": "0x8016BFEC",
    "size": 344,
    "target_sha256": "74b0ec1b6813fb40043fb657ce846516222bc3729834996f9ccb9321c89f212f",
    "group_linker_symbols": {
@@ -1235,14 +2694,70 @@
   },
   {
    "file": "BIN/INIT.OVL",
+   "name": "SpriteCreateFootFx",
+   "source_path": "src/recovered/sprite_create_foot_fx_overlay.c",
+   "manifest": "overlay_retail_round21",
+   "us_file_offset": "0xDB04",
+   "file_offset": "0xDB04",
+   "link_address": "0x8016C144",
+   "size": 88,
+   "target_sha256": "4f7599a0d62ed9478297f1f6217d00987a32a5569832763431a8a0cfeb0bf1d0",
+   "group_linker_symbols": {
+    "Sf3FootEffect0": "0x8016EA70",
+    "Sf3FootEffect1": "0x8016EA74",
+    "Sf3FootEffectBuffer": "0x80131D14",
+    "SpriteInitTextureRam": "0x8016BE2C"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "iFaceListInitBoundingBoxPool",
+   "source_path": "src/recovered/init_face_list_bounding_box_pool.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0xDB5C",
+   "file_offset": "0xDB5C",
+   "link_address": "0x8016C19C",
+   "size": 648,
+   "target_sha256": "49abd7ff9c32f92b8039707d4a983e70e853c2734487656abadec5f86020ad77",
+   "group_linker_symbols": {}
+  },
+  {
+   "file": "BIN/INIT.OVL",
    "name": "iFaceListInitFakeFacePool",
    "source_path": "src/recovered/init_i_face_list_init_fake_face_pool.c",
    "manifest": "overlay_ovlb",
    "us_file_offset": "0xDDE4",
    "file_offset": "0xDDE4",
-   "link_address": "0x8016C75C",
+   "link_address": "0x8016C424",
    "size": 172,
    "target_sha256": "32bca7630ebc60bc59526110592e1958a9f5f7fdd24e7848071979eadffca44a",
+   "group_linker_symbols": {}
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "FaceListGobjInit",
+   "source_path": "src/recovered/face_list_gobj_init.c",
+   "manifest": "overlay_retail_round7",
+   "us_file_offset": "0xDE90",
+   "file_offset": "0xDE90",
+   "link_address": "0x8016C4D0",
+   "size": 48,
+   "target_sha256": "34e7c003a6b51383016f69dd48dcfb5668d9302ec64f9ce50d6b9328741e20e4",
+   "group_linker_symbols": {
+    "sf3_face_list_init_bounding_box_pool_role": "0x8016C19C",
+    "sf3_face_list_init_fake_face_pool_role": "0x8016C424"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "SniperGobjInit",
+   "source_path": "src/recovered/sniper_gobj_init_overlay.c",
+   "manifest": "overlay_retail_round21",
+   "us_file_offset": "0xDEC0",
+   "file_offset": "0xDEC0",
+   "link_address": "0x8016C500",
+   "size": 24,
+   "target_sha256": "dd9bf6b4ce9f352c9c8d8f668c644eaa67e55984b9914da853ddf897fd0930c2",
    "group_linker_symbols": {}
   },
   {
@@ -1252,21 +2767,74 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0xDED8",
    "file_offset": "0xDED8",
-   "link_address": "0x8016C850",
+   "link_address": "0x8016C518",
    "size": 148,
    "target_sha256": "3397cb3a75860534016e005ab4e6f457c7dafac1e49dba011d1551beb9804d3f",
-   "group_member": true,
-   "group_offset": 0,
    "group_linker_symbols": {
-    "EGSDisplayRegisterHMD": "0x80016660",
+    "EGSDisplayRegisterHMD": "0x80016698",
     "EGSMemMalloc": "0x80026330",
     "initObjectArray2_80122220": "0x80121F08",
     "initObjectArray_80122204": "0x80121EEC",
     "initObjectCount_801219E0": "0x801216DC",
     "initObjectIndex_801219E2": "0x801216DE",
-    "masterAnimTMDs": "0x80122204",
-    "masterAnims": "0x80122220",
-    "maxMasterAnims": "0x801219E0"
+    "masterAnimTMDs": "0x80121EEC",
+    "masterAnims": "0x80121F08",
+    "maxMasterAnims": "0x801216DC"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "FindMasterAnim",
+   "source_path": "src/recovered/init_init_masters.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0xDF6C",
+   "file_offset": "0xDF6C",
+   "link_address": "0x8016C5AC",
+   "size": 396,
+   "target_sha256": "4e0a7f56ebc2e84138c52c188664a35130d9620d16598e0b2832baa19c0d4b16"
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "EGSFrameLinkParent",
+   "source_path": "src/recovered/frame.c",
+   "manifest": "shared_functions",
+   "us_file_offset": "0xE0F8",
+   "file_offset": "0xE0F8",
+   "link_address": "0x8016C738",
+   "size": 52,
+   "target_sha256": "d352d1f844590e6da8f90a4bde64a2233f96a158ce6941198a0671851c65d9e7",
+   "group_linker_symbols": {}
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "EGSAnimCreateHMDCache",
+   "source_path": "src/recovered/init_egs_anim_create_hmd_cache.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0xE12C",
+   "file_offset": "0xE12C",
+   "link_address": "0x8016C76C",
+   "size": 676,
+   "target_sha256": "d47dad2533e21c1e9a2f8a8eab17cecc0f89b91e0f6d2dcfcadda7aec1104700",
+   "group_linker_symbols": {
+    "EGSFrameCreateWithNode": "0x800248F4",
+    "EGSFrameLinkParent": "0x8016C738",
+    "EGSFrameSetMatrixParent": "0x8002556C",
+    "EGSMemMalloc": "0x80026330",
+    "gPlayerInfo": "0x8012D484"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "EGSAnimHMDLink",
+   "source_path": "src/recovered/egs_anim_hmd_link.c",
+   "manifest": "overlay_retail_round10",
+   "us_file_offset": "0xE3D0",
+   "file_offset": "0xE3D0",
+   "link_address": "0x8016CA10",
+   "size": 164,
+   "target_sha256": "14d1eec60586ce546a8d2f95e516631ca00035a900482ac7e8766276342367b8",
+   "group_linker_symbols": {
+    "sf3_egs_anim_create_hmd_cache_role": "0x8016C76C"
    }
   },
   {
@@ -1276,7 +2844,7 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0xE474",
    "file_offset": "0xE474",
-   "link_address": "0x8016CDEC",
+   "link_address": "0x8016CAB4",
    "size": 408,
    "target_sha256": "301645061b53ba1886b693d86be895a0cbade66a36c55f88e6b27ad56e2cfbea",
    "group_linker_symbols": {
@@ -1290,12 +2858,43 @@
   },
   {
    "file": "BIN/INIT.OVL",
+   "name": "EGSAnimSimpleCreate",
+   "source_path": "src/recovered/egs_anim_simple_create.c",
+   "manifest": "overlay_retail_round12",
+   "us_file_offset": "0xE60C",
+   "file_offset": "0xE60C",
+   "link_address": "0x8016CC4C",
+   "size": 268,
+   "target_sha256": "f50fa8afb8c62a18c003e13f93b7f75b2f45db856c8e934a2c336f6def0d468c",
+   "group_linker_symbols": {
+    "sf3_egs_anim_init_box_role": "0x8001832C",
+    "sf3_egs_mem_malloc_role": "0x80026330",
+    "sf3_find_master_anim_role": "0x8016C5AC"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "EGSAnimCreateMasterAnim",
+   "source_path": "src/recovered/egs_anim_create_master.c",
+   "manifest": "overlay_retail_round9",
+   "us_file_offset": "0xE718",
+   "file_offset": "0xE718",
+   "link_address": "0x8016CD58",
+   "size": 120,
+   "target_sha256": "543241f64123124ad1b79db2d6f5a3e3698479e10b29eebbfd92ae876c3d019d",
+   "group_linker_symbols": {
+    "sf3_egs_anim_init_box_role": "0x8001832C",
+    "sf3_find_master_anim_role": "0x8016C5AC"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
    "name": "InitResetLevelState_E790",
    "source_path": "src/recovered/init_init_reset_level_state_e790.c",
    "manifest": "overlay_ovlb",
    "us_file_offset": "0xE790",
    "file_offset": "0xE790",
-   "link_address": "0x8016D108",
+   "link_address": "0x8016CDD0",
    "size": 200,
    "target_sha256": "ba4350ea6478b5ec86c26e3dbf35ed9d2209e3afcf4c1200480d66701013b2fb",
    "group_linker_symbols": {
@@ -1327,7 +2926,7 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0xE858",
    "file_offset": "0xE858",
-   "link_address": "0x8016D1D0",
+   "link_address": "0x8016CE98",
    "size": 404,
    "target_sha256": "a6fe839569645c354659906f623381b3afa56429f77bac9b159e7aa45276e36f",
    "group_linker_symbols": {
@@ -1357,12 +2956,70 @@
   },
   {
    "file": "BIN/INIT.OVL",
+   "name": "EGSLensFlareInitSystem",
+   "source_path": "src/recovered/egs_lens_flare_init_system_overlay.c",
+   "manifest": "overlay_retail_round22",
+   "us_file_offset": "0xE9EC",
+   "file_offset": "0xE9EC",
+   "link_address": "0x8016D02C",
+   "size": 116,
+   "target_sha256": "30bbcaf9687ffe6783e15c2e039b9b0fd112fc0316b4be890f79ec3788e05e42",
+   "group_linker_symbols": {
+    "Sf3LensFlareCreateRole": "0x80010654",
+    "Sf3LensFlareResultsRole": "0x80140E98",
+    "Sf3LensFlareSourcesRole": "0x80119580"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "EGSLensFlareInitCamera",
+   "source_path": "src/recovered/lens_flare_init_camera.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0xEA60",
+   "file_offset": "0xEA60",
+   "link_address": "0x8016D0A0",
+   "size": 1088,
+   "target_sha256": "ca555cd6fcaf38d3c97e775e0244d09e59fb07fbaa252de33abfb7330fd97255",
+   "group_linker_symbols": {
+    "EGSDisplayBuildPoly4FT": "0x80012BA0",
+    "EGSMemMalloc": "0x80026330",
+    "lensFlareLimitX": "0x80140EA8",
+    "lensFlareLimitY": "0x80140EB8",
+    "mEGSLensFlareParams": "0x801195C0",
+    "mSizeFractions": "0x80119590",
+    "mTextureListIndexes": "0x801195A0"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
+   "name": "SYSCameraInit",
+   "source_path": "src/recovered/sys_camera_init_overlay.c",
+   "manifest": "overlay_retail_round20",
+   "us_file_offset": "0xEEA0",
+   "file_offset": "0xEEA0",
+   "link_address": "0x8016D4E0",
+   "size": 116,
+   "target_sha256": "4d8f313883ef79260e49b3dd787f711601b807ceb274910488d312dc445d517a",
+   "group_linker_symbols": {
+    "Sf3CameraBuffer0": "0x8012B288",
+    "Sf3CameraBuffer1": "0x8012B4B8",
+    "Sf3CameraBuffer2": "0x80122008",
+    "Sf3CameraClearRole": "0x80026764",
+    "Sf3CameraGlobal0": "0x8016EA88",
+    "Sf3CameraGlobal1": "0x80122004",
+    "Sf3CameraGlobal2": "0x80122014",
+    "Sf3CameraGlobal3": "0x80122010",
+    "Sf3CameraSmallClearRole": "0x800F6C18"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
    "name": "CameraInit",
    "source_path": "src/recovered/init_camera_init.c",
    "manifest": "overlay_ovlb",
    "us_file_offset": "0xEF14",
    "file_offset": "0xEF14",
-   "link_address": "0x8016D88C",
+   "link_address": "0x8016D554",
    "size": 288,
    "target_sha256": "aeb33271832c615ccab45ac3efde87f513675cf8c4bd4bb24c8375a73d37105f",
    "group_linker_symbols": {
@@ -1384,7 +3041,7 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0xF034",
    "file_offset": "0xF034",
-   "link_address": "0x8016D9AC",
+   "link_address": "0x8016D674",
    "size": 212,
    "target_sha256": "a370b13a669612477e5c7664f5558554beee28e67b0f1a057c2409ec337c1dab",
    "group_linker_symbols": {
@@ -1397,12 +3054,36 @@
   },
   {
    "file": "BIN/INIT.OVL",
+   "name": "InitFunction_0F108",
+   "source_path": "src/recovered/init_function_0f108.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0xF108",
+   "file_offset": "0xF108",
+   "link_address": "0x8016D748",
+   "size": 808,
+   "target_sha256": "cdcc589d818e8b6837111256e5cb5cc25e614aec9b174d7c15c76da00b2c0033",
+   "group_linker_symbols": {
+    "CameraActivate": "0x8002F3D0",
+    "CameraDisplay": "0x8002F4D4",
+    "CameraInit": "0x8016D554",
+    "CameraResetFrameInfo": "0x8002FB88",
+    "CameraSetMode": "0x8002F520",
+    "D_8015EC60": "0x8015E928",
+    "Sf3CameraBuffer0": "0x8012B288",
+    "Sf3CameraBuffer1": "0x8012B4B8",
+    "Sf3CameraGlobal1": "0x80122004",
+    "Sf3CameraGlobal2": "0x80122014",
+    "memset": "0x800F6C18"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
    "name": "InitFunction_0F1BC",
    "source_path": "src/recovered/init_init_function_0f1bc.c",
    "manifest": "overlay_ovlb",
    "us_file_offset": "0xF430",
    "file_offset": "0xF430",
-   "link_address": "0x8016DDA8",
+   "link_address": "0x8016DA70",
    "size": 56,
    "target_sha256": "86c9b30cc8858fe3b9e99deb1458a4861fe82838a320b17b040156e9a8510f99",
    "group_linker_symbols": {
@@ -1412,12 +3093,40 @@
   },
   {
    "file": "BIN/INIT.OVL",
+   "name": "InitFunction_0F468",
+   "source_path": "src/recovered/init_function_0f468.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0xF468",
+   "file_offset": "0xF468",
+   "link_address": "0x8016DAA8",
+   "size": 1272,
+   "target_sha256": "d2e75cb3eea4e87492e0144171320bbc14032e973757deff2d3adbf9fe621cd0",
+   "group_linker_symbols": {
+    "CameraSetMoveValue": "0x8002FC90",
+    "D_8010F0D0": "0x8010EDD0",
+    "D_8010F630": "0x8010F330",
+    "D_80110350": "0x80110050",
+    "D_80110884": "0x80110584",
+    "D_80121D44": "0x80121A48",
+    "D_80121D4C": "0x80121A50",
+    "D_80122374": "0x8012205C",
+    "D_8015EDC8": "0x8015EA90",
+    "D_8015EDD8": "0x8015EAA0",
+    "InitFunction_0F108": "0x8016D748",
+    "func_800372A0": "0x80037370",
+    "memset": "0x800F6C18",
+    "rcos": "0x800F90F8",
+    "rsin": "0x800F9198"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
    "name": "InitFunction_0F6EC",
    "source_path": "src/recovered/init_init_function_0f6ec.c",
    "manifest": "overlay_ovlb",
    "us_file_offset": "0xF960",
    "file_offset": "0xF960",
-   "link_address": "0x8016E2D8",
+   "link_address": "0x8016DFA0",
    "size": 84,
    "target_sha256": "3ce630f9dc06f235c958364d6012c07be39a5095f86f8455e7edd393f6754892",
    "group_linker_symbols": {
@@ -1428,12 +3137,27 @@
   },
   {
    "file": "BIN/INIT.OVL",
+   "name": "ShadowCreateTexture",
+   "source_path": "src/recovered/init_shadow_create_texture.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0xF9B4",
+   "file_offset": "0xF9B4",
+   "link_address": "0x8016DFF4",
+   "size": 360,
+   "target_sha256": "ccbbebab71617b3f87ad3650d35f3c59b1c109f98a7c3dfb1af7dc2ae5b7dd0e",
+   "group_linker_symbols": {
+    "EGSMath_VectorModulus": "0x80023278",
+    "shadowTexture_8016FAB8": "0x8016F780"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
    "name": "ShadowLoadTexture",
    "source_path": "src/recovered/init_shadow_load_texture.c",
    "manifest": "overlay_ovlb",
    "us_file_offset": "0xFB1C",
    "file_offset": "0xFB1C",
-   "link_address": "0x8016E494",
+   "link_address": "0x8016E15C",
    "size": 72,
    "target_sha256": "014130a7059e9f85de21b197b84aa143dcb734a78c65a6c6ccaae5c34cb21882",
    "group_linker_symbols": {
@@ -1443,12 +3167,27 @@
   },
   {
    "file": "BIN/INIT.OVL",
+   "name": "ShadowCreateAndLoadTexture",
+   "source_path": "src/recovered/shadow_create_load.c",
+   "manifest": "overlay_retail_round7",
+   "us_file_offset": "0xFB64",
+   "file_offset": "0xFB64",
+   "link_address": "0x8016E1A4",
+   "size": 40,
+   "target_sha256": "b2c081b2df10890396a0cad65e84e3b2b18011837743cf853c043d550ed51532",
+   "group_linker_symbols": {
+    "sf3_shadow_create_texture_role": "0x8016DFF4",
+    "sf3_shadow_load_texture_role": "0x8016E15C"
+   }
+  },
+  {
+   "file": "BIN/INIT.OVL",
    "name": "iSndLoadToSoundRam",
    "source_path": "src/recovered/init_i_snd_load_to_sound_ram.c",
    "manifest": "overlay_ovlb",
    "us_file_offset": "0xFB8C",
    "file_offset": "0xFB8C",
-   "link_address": "0x8016E504",
+   "link_address": "0x8016E1CC",
    "size": 264,
    "target_sha256": "f020323a5f30bbea72b9f5342c984d87480505730072046f1ef5ddaf78b10e5f",
    "group_linker_symbols": {
@@ -1473,7 +3212,7 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0xFC94",
    "file_offset": "0xFC94",
-   "link_address": "0x8016E60C",
+   "link_address": "0x8016E2D4",
    "size": 816,
    "target_sha256": "b9cdf0753f07c1f98582c9ad825ade853cbbc555182c7872819ab436c22cab4c",
    "group_linker_symbols": {
@@ -1519,7 +3258,7 @@
    "manifest": "overlay_ovlb",
    "us_file_offset": "0xFFC4",
    "file_offset": "0xFFC4",
-   "link_address": "0x8016E93C",
+   "link_address": "0x8016E604",
    "size": 296,
    "target_sha256": "c5c2c63245a768a4b2551c28aa72082d0b12fde7bc8c7ded9b860e1b47c62cfb",
    "group_linker_symbols": {
@@ -1907,6 +3646,18 @@
    "group_linker_symbols": {
     "MenuCallee_801479A8": "0x80147690"
    }
+  },
+  {
+   "file": "BIN/MENU.OVL",
+   "name": "iMenuSetupTextPointers",
+   "source_path": "src/recovered/menu_text_pointers.c",
+   "manifest": "overlay_retail_round2",
+   "us_file_offset": "0x1188",
+   "file_offset": "0x1188",
+   "link_address": "0x801477C0",
+   "size": 96,
+   "target_sha256": "4c6b656afde455f8cb84273c97796351c6a602d95ba45ae9842e97f117c9592c",
+   "group_linker_symbols": {}
   },
   {
    "file": "BIN/MENU.OVL",
@@ -2373,6 +4124,18 @@
   },
   {
    "file": "BIN/MENU.OVL",
+   "name": "MenuFunction_0329C",
+   "source_path": "src/recovered/menu_empty_mode_callback.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x329C",
+   "file_offset": "0x329C",
+   "link_address": "0x801498D4",
+   "size": 8,
+   "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+   "group_linker_symbols": {}
+  },
+  {
+   "file": "BIN/MENU.OVL",
    "name": "MenuFunction_030C8",
    "source_path": "regional/src/menu/menu_peer_30c8.c",
    "manifest": "overlay_menu_pending",
@@ -2629,6 +4392,87 @@
   },
   {
    "file": "BIN/MENU.OVL",
+   "name": "iMenuDoController",
+   "source_path": "src/recovered/menu_i_menu_do_controller.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x43AC",
+   "file_offset": "0x43AC",
+   "link_address": "0x8014A9E4",
+   "size": 2668,
+   "target_sha256": "724cc72db18f4de4da809b6cf3bc1a23576f1249fc21d7b3be5158a111846767",
+   "group_linker_symbols": {
+    "D_8012DB4D": "0x8012D835",
+    "EGSDeviceControllerVibrate": "0x80022C20",
+    "JoystickSetFlightControls": "0x80055724",
+    "SysJoystickInit": "0x8005099C",
+    "SysPlaySong": "0x8008F9E8",
+    "TextReplaceString": "0x800AAAAC",
+    "TextSetStringIntensity": "0x800AAA54",
+    "TextStringRect": "0x800AA170",
+    "gJoyMap": "0x80116B3C",
+    "gPlayerFlags": "0x8012D39C",
+    "gPlayerInfo": "0x8012D484",
+    "iGetControllerConfig": "0x8014A93C",
+    "iInitializeController": "0x8014CEE4",
+    "iMenuPopMenu": "0x80147C0C",
+    "iMenuSetController": "0x8014A688",
+    "iMenuSetOnOffItem": "0x80147EF8",
+    "iSetStandardTargetRect": "0x80147780",
+    "mButtonMap": "0x8014F898",
+    "mButtonNames": "0x80116B84",
+    "mChoice": "0x8014F8B8",
+    "mConfigNames": "0x8014FDF8",
+    "mControllerItems": "0x8014F5C4",
+    "mCurItem": "0x8014F3F0",
+    "mDefaultButtonMaps": "0x8014F8A4",
+    "mEmpty": "0x8014691C"
+   },
+   "rdata_address": "0x801469B0"
+  },
+  {
+   "file": "BIN/MENU.OVL",
+   "name": "MenuFunction_04E18",
+   "source_path": "src/recovered/menu_function_04e18.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x4E18",
+   "file_offset": "0x4E18",
+   "link_address": "0x8014B450",
+   "size": 916,
+   "target_sha256": "e714fb7331b855582a0acc4df575208c5c26419c772af90a66736fb753c4e2e4",
+   "group_linker_symbols": {
+    "D_80146C34": "0x8014691C",
+    "D_8014F9A4": "0x8014F6D4",
+    "D_8014FB90": "0x8014F8C0",
+    "D_8014FB94": "0x8014F8C4",
+    "D_8014FB98": "0x8014F8C8",
+    "D_8014FC88": "0x8014F9B8",
+    "D_8014FE78": "0x8014FBA8",
+    "D_8014FF18": "0x8014FC48",
+    "D_801500E0": "0x8014FE10",
+    "D_801500E4": "0x8014FE14",
+    "D_801500E8": "0x8014FE18",
+    "D_801500EC": "0x8014FE1C",
+    "D_801500FC": "0x8014FE2C",
+    "D_80150100": "0x8014FE30",
+    "D_80150104": "0x8014FE34",
+    "D_80150108": "0x8014FE38",
+    "D_8015010C": "0x8014FE3C",
+    "D_80150110": "0x8014FE40",
+    "D_80150114": "0x8014FE44",
+    "D_80150118": "0x8014FE48",
+    "D_8015011C": "0x8014FE4C",
+    "D_80150120": "0x8014FE50",
+    "D_80150124": "0x8014FE54",
+    "D_80150128": "0x8014FE58",
+    "gCheatModeFlags": "0x801220DC",
+    "gDifficultyHard": "0x80122070",
+    "gStringTable": "0x8013C010",
+    "strcat": "0x800FAE4C",
+    "strlen": "0x800FB408"
+   }
+  },
+  {
+   "file": "BIN/MENU.OVL",
    "name": "MenuSetPendingStateIfActive",
    "source_path": "src/recovered/menu_pending_state.c",
    "manifest": "overlay_menu_pending",
@@ -2657,6 +4501,30 @@
     "menuExtension": "0x801469EC",
     "menuNames": "0x80132858"
    }
+  },
+  {
+   "file": "BIN/MENU.OVL",
+   "name": "MenuFunction_05500",
+   "source_path": "regional/src/menu/menu_menu_function_05500.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x56CC",
+   "file_offset": "0x56CC",
+   "link_address": "0x8014BD04",
+   "size": 152,
+   "target_sha256": "b67ee4c1a22e26167c1fefe97e692cc8c4ccd7f18c339e7744c8bb531423ab01",
+   "group_linker_symbols": {
+    "MenuCallee_80026460": "0x8002651C",
+    "MenuCallee_80149520": "0x80149208",
+    "menuBase_80117688": "0x80117388",
+    "menuFlags_8014F6C4": "0x8014F3F4",
+    "menuPool_80122720": "0x80122408"
+   },
+   "defines": {
+    "SF3_PAL_MENU_DELTA_A": "0x28C",
+    "SF3_PAL_MENU_DELTA_B": "0x45C",
+    "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+   },
+   "regional_variant": true
   },
   {
    "file": "BIN/MENU.OVL",
@@ -3403,6 +5271,18 @@
   },
   {
    "file": "BIN/MENU2.OVL",
+   "name": "iMenuSetupTextPointers",
+   "source_path": "src/recovered/menu_text_pointers.c",
+   "manifest": "overlay_retail_round2",
+   "us_file_offset": "0x1168",
+   "file_offset": "0x1168",
+   "link_address": "0x801477A0",
+   "size": 96,
+   "target_sha256": "4c6b656afde455f8cb84273c97796351c6a602d95ba45ae9842e97f117c9592c",
+   "group_linker_symbols": {}
+  },
+  {
+   "file": "BIN/MENU2.OVL",
    "name": "MenuFunction_014B0",
    "source_path": "src/recovered/menu2_function_014b0.c",
    "manifest": "overlay_ovla_menu2",
@@ -3901,6 +5781,18 @@
   },
   {
    "file": "BIN/MENU2.OVL",
+   "name": "MenuFunction_0329C",
+   "source_path": "src/recovered/menu_empty_mode_callback.c",
+   "manifest": "overlay_ovla_menu2",
+   "us_file_offset": "0x3204",
+   "file_offset": "0x3204",
+   "link_address": "0x8014983C",
+   "size": 8,
+   "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+   "group_linker_symbols": {}
+  },
+  {
+   "file": "BIN/MENU2.OVL",
    "name": "MenuFunction_030C8",
    "source_path": "regional/src/menu/menu_peer_30c8.c",
    "manifest": "overlay_menu2_peers",
@@ -4213,6 +6105,45 @@
   },
   {
    "file": "BIN/MENU2.OVL",
+   "name": "iMenuDoController",
+   "source_path": "src/recovered/menu_i_menu_do_controller.c",
+   "manifest": "overlay_ovla_menu2",
+   "us_file_offset": "0x42EC",
+   "file_offset": "0x42EC",
+   "link_address": "0x8014A924",
+   "size": 2668,
+   "target_sha256": "9c7852d7a396d3f876d8e088e29620d0e10f957db136776720d311aa8b4266d2",
+   "group_linker_symbols": {
+    "D_8012DB4D": "0x8012D835",
+    "EGSDeviceControllerVibrate": "0x80022C20",
+    "JoystickSetFlightControls": "0x80055724",
+    "SysJoystickInit": "0x8005099C",
+    "SysPlaySong": "0x8008F9E8",
+    "TextReplaceString": "0x800AAAAC",
+    "TextSetStringIntensity": "0x800AAA54",
+    "TextStringRect": "0x800AA170",
+    "gJoyMap": "0x80116B3C",
+    "gPlayerFlags": "0x8012D39C",
+    "gPlayerInfo": "0x8012D484",
+    "iGetControllerConfig": "0x8014A87C",
+    "iInitializeController": "0x8014CAD4",
+    "iMenuPopMenu": "0x80147BEC",
+    "iMenuSetController": "0x8014A5C8",
+    "iMenuSetOnOffItem": "0x80147E98",
+    "iSetStandardTargetRect": "0x80147760",
+    "mButtonMap": "0x8014F344",
+    "mButtonNames": "0x80116B84",
+    "mChoice": "0x8014F364",
+    "mConfigNames": "0x8014F8A0",
+    "mControllerItems": "0x8014F078",
+    "mCurItem": "0x8014EED0",
+    "mDefaultButtonMaps": "0x8014F350",
+    "mEmpty": "0x8014691C"
+   },
+   "rdata_address": "0x80146968"
+  },
+  {
+   "file": "BIN/MENU2.OVL",
    "name": "MenuFunction_04D58",
    "source_path": "src/recovered/menu2_function_04d58.c",
    "manifest": "overlay_ovla_menu2",
@@ -4260,6 +6191,30 @@
     "menuExtension": "0x801469A4",
     "menuNames": "0x80132858"
    }
+  },
+  {
+   "file": "BIN/MENU2.OVL",
+   "name": "MenuFunction_05500",
+   "source_path": "regional/src/menu/menu2_function_05500.c",
+   "manifest": "overlay_ovla_menu2",
+   "us_file_offset": "0x5320",
+   "file_offset": "0x5320",
+   "link_address": "0x8014B958",
+   "size": 152,
+   "target_sha256": "5d314a01e5c08b8ea6980edb63ee490429b822ddc3ccdb3905bb212fb96ecb4d",
+   "group_linker_symbols": {
+    "MenuCallee_80025C3C": "0x8002651C",
+    "MenuCallee_80144AFC": "0x80149170",
+    "menuBase_80114920": "0x80117388",
+    "menuFlags_8014AC44": "0x8014EED4",
+    "menuPool_8011F9C4": "0x80122408"
+   },
+   "defines": {
+    "SF3_PAL_MENU_DELTA_A": "0x28C",
+    "SF3_PAL_MENU_DELTA_B": "0x45C",
+    "SF3_PAL_MENU_FIRST_OPTION_ID": "(-0x22)"
+   },
+   "regional_variant": true
   },
   {
    "file": "BIN/MENU2.OVL",
@@ -4525,6 +6480,110 @@
   },
   {
    "file": "BIN/MENU2.OVL",
+   "name": "iMenuJoystickHandle",
+   "source_path": "src/recovered/menu2_i_menu_text_finally_here.c",
+   "manifest": "overlay_ovla_menu2",
+   "us_file_offset": "0x6D1C",
+   "file_offset": "0x6D1C",
+   "link_address": "0x8014D354",
+   "size": 2780,
+   "target_sha256": "03c61c37532582a1ec6ed2b2919fd601052330ba157843f9a382a1eb271ad3b1",
+   "group_member": true,
+   "group_offset": 0,
+   "group_linker_symbols": {
+    "D_80146978": "0x80146978",
+    "D_80146988": "0x80146988",
+    "D_80146D34": "0x80146D34",
+    "D_80146D44": "0x80146D44",
+    "D_8014F640": "0x8014F328",
+    "D_8014F648": "0x8014F330",
+    "D_8014F690": "0x8014F378",
+    "D_8014F694": "0x8014F37C",
+    "D_8014F698": "0x8014F380",
+    "D_8014F69A": "0x8014F382",
+    "D_8014F69C": "0x8014F384",
+    "D_8014F69E": "0x8014F386",
+    "D_8014F6A0": "0x8014F388",
+    "DrawSync": "0x800F4098",
+    "EGSDeviceControllerRead": "0x80022AB4",
+    "EGSDisplayAddPoly": "0x80012960",
+    "EGSDisplayBuildLineF": "0x80012D8C",
+    "EGSDisplayPacketAreaMalloc": "0x80015CC0",
+    "EGSMiscMemcpy": "0x80010750",
+    "LevelGetMenuHogHeader": "0x8002F2EC",
+    "MenuCallee_80022428": "0x80022BCC",
+    "MenuCallee_8008D7A0": "0x8008FFC4",
+    "MenuFunction_01CE4": "0x8014831C",
+    "MenuFunction_02A34": "0x8014906C",
+    "MenuFunction_03648": "0x80149F30",
+    "MenuFunction_036E4": "0x80149FC8",
+    "MenuFunction_03E8C": "0x8014A4C4",
+    "MenuFunction_06F4C": "0x8014D328",
+    "MenuGlobal_8011F668": "0x801223B8",
+    "MenuGlobal_80120906": "0x80123666",
+    "MenuGlobal_80122720": "0x80122720",
+    "MenuGlobal_8014AC30": "0x8014F1D8",
+    "MenuGlobal_8014AC34": "0x8014F1DC",
+    "MenuGlobal_8014AC38": "0x8014F1E0",
+    "MenuGlobal_8014AC3C": "0x8014F1E4",
+    "MenuGlobal_8014AC40": "0x8014F1E8",
+    "MenuGlobal_8014AEE4": "0x8014F468",
+    "MenuGlobal_8014AEF4": "0x8014F478",
+    "MenuGlobal_8014AEF8": "0x8014F47C",
+    "MenuGlobal_8014B0D8": "0x8014F654",
+    "MenuGlobal_8014B0DC": "0x8014F658",
+    "MenuGlobal_8014B1B4": "0x8014F734",
+    "MenuGlobal_8014F47C": "0x8014F164",
+    "MenuPlasmaCallee_800C5168": "0x800C5168",
+    "MenuShort_8012E2C4": "0x8012E2C4",
+    "OpenHogForStreaming": "0x800A6A18",
+    "POSITION": "0x80142B90",
+    "PlasmaInit": "0x800C5278",
+    "PlasmaInitPalette": "0x800C4F10",
+    "StoreImage": "0x800F430C",
+    "StreamHogBlock": "0x800A6A70",
+    "SysPlaySong": "0x8008F9E8",
+    "TextActivateAllWindows": "0x800A8C34",
+    "TextAddString": "0x800A9768",
+    "TextAddWindow": "0x800A8700",
+    "TextSetStringSpeed": "0x800A9EBC",
+    "TextSetWindowColor": "0x800A8B48",
+    "TextSetWindowJustification": "0x800A8A40",
+    "TextSetWindowMini": "0x800A8AEC",
+    "TextSpriteInitialize": "0x800A86B4",
+    "TextStringLength": "0x800AA0A0",
+    "func_8014AC3C": "0x8014A924",
+    "gCheatInfo": "0x801220DC",
+    "gInterface": "0x8011746C",
+    "gLevelNames": "0x8010F594",
+    "gMultiPlayerFlag": "0x8012205C",
+    "gScreenOffset": "0x801217C8",
+    "gSystemTick": "0x801220A0",
+    "iChangeBriefing": "0x80148F04",
+    "iChangeMain": "0x80148F70",
+    "iMenuAbortGame": "0x80147FA4",
+    "iMenuPopMenu": "0x80147BEC",
+    "iMenuQuery": "0x80148180",
+    "iMenuSetMenu": "0x80147800",
+    "iMenuSetupTextPointers": "0x80147AB8",
+    "iMenuStop": "0x8014E434",
+    "mCurItem": "0x8014EED0",
+    "mMainMenuEntries": "0x8014F2B4",
+    "mMainMenuWindow": "0x8014F1DC",
+    "mMenuChangeTime": "0x8014F154",
+    "mMenuMode": "0x8014F160",
+    "mMenuModes": "0x8014F168",
+    "mMenuStringTable": "0x8014FA50",
+    "mMenuWindowB0": "0x8014F1D8",
+    "mMenuWindowB8": "0x8014F1E0",
+    "mMenuWindowBC": "0x8014F1E4",
+    "mSelectionRect": "0x8014F738",
+    "sprintf": "0x800F3170"
+   },
+   "rdata_address": "0x801469D0"
+  },
+  {
+   "file": "BIN/MENU2.OVL",
    "name": "iMenuStart",
    "source_path": "src/recovered/menu2_i_menu_text_finally_here.c",
    "manifest": "overlay_ovla_menu2",
@@ -4715,6 +6774,21 @@
     "gEndFrameNumber": "0x8014ABC4",
     "gMovieFile": "0x8014ABB8",
     "gMustStartStreamingFlag": "0x8014AC06"
+   }
+  },
+  {
+   "file": "BIN/MOVIE.OVL",
+   "name": "movieJustOpenedInitialization",
+   "source_path": "src/recovered/movie_just_opened_initialization.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x400",
+   "file_offset": "0x400",
+   "link_address": "0x80146A38",
+   "size": 620,
+   "target_sha256": "24efc297e39adfbff7d83f32e07368e13959a3e67965514f4fc02df0a57ea591",
+   "group_linker_symbols": {
+    "EGSDeviceGraphicsGetDrawingEnvironment": "0x80023074",
+    "MovieClose": "0x801479C8"
    }
   },
   {
@@ -5061,6 +7135,84 @@
    "target_sha256": "1b865b6ced478174f4fc5f4d3e032deaecd9eebed92b6dcd5f173a6c8410da76",
    "group_linker_symbols": {
     "moviePointer_8014B074": "0x8014AD5C"
+   }
+  },
+  {
+   "file": "BIN/MOVIE.OVL",
+   "name": "MemCardCreateFile",
+   "source_path": "src/sdk/movie_card_create.c",
+   "manifest": "overlay_sdk_functions",
+   "us_file_offset": "0x2C58",
+   "file_offset": "0x2C58",
+   "link_address": "0x80149290",
+   "size": 252,
+   "target_sha256": "19d0b4fb3a68603f91d183574415bb56ddac538c97004054b45a9c09f439afc6",
+   "group_linker_symbols": {
+    "_card_create2": "0x8014A288",
+    "mcBusy": "0x8014685C",
+    "mcError": "0x801494B4",
+    "mcPath": "0x801495B4",
+    "mcState": "0x8014BC58",
+    "printf": "0x800F6C28",
+    "strcat": "0x800FAE4C"
+   }
+  },
+  {
+   "file": "BIN/MOVIE.OVL",
+   "name": "MemCardFormat",
+   "source_path": "src/sdk/movie_card_format.c",
+   "manifest": "overlay_sdk_functions",
+   "us_file_offset": "0x2D54",
+   "file_offset": "0x2D54",
+   "link_address": "0x8014938C",
+   "size": 116,
+   "target_sha256": "1f802e7f39e504a235f99e0642aff8a5097b3bc04737107f7ac730a045a2f302",
+   "group_linker_symbols": {
+    "_card_format2": "0x80149EB8",
+    "mcBusy": "0x8014685C",
+    "mcError": "0x801494B4",
+    "mcState": "0x8014BC58",
+    "printf": "0x800F6C28"
+   }
+  },
+  {
+   "file": "BIN/MOVIE.OVL",
+   "name": "InitCARD",
+   "source_path": "src/sdk/movie_init_card.c",
+   "manifest": "overlay_sdk_functions",
+   "us_file_offset": "0x2FD8",
+   "file_offset": "0x2FD8",
+   "link_address": "0x80149610",
+   "size": 144,
+   "target_sha256": "be473073cad5777b6550cd514c32ede45285dd7bd12f847c5fcf4f4ab27078e1",
+   "group_linker_symbols": {
+    "ChangeClearPAD": "0x80103B20",
+    "EnterCriticalSection": "0x80103E40",
+    "ExitCriticalSection": "0x80103E20",
+    "InitCARD2": "0x8014A968",
+    "ReadInitPadFlag": "0x80109C88",
+    "VSync": "0x800F7378",
+    "_copy_memcard_patch": "0x8014AB58",
+    "_patch_card": "0x8014AA54",
+    "_patch_card2": "0x8014AAE8",
+    "_patch_card_info": "0x8014A978"
+   }
+  },
+  {
+   "file": "BIN/MOVIE.OVL",
+   "name": "StartCARD",
+   "source_path": "src/sdk/movie_start_card.c",
+   "manifest": "overlay_sdk_functions",
+   "us_file_offset": "0x3068",
+   "file_offset": "0x3068",
+   "link_address": "0x801496A0",
+   "size": 72,
+   "target_sha256": "e1a5b55833287662e5cd906575c827e5c80ed1ea449da02b2bd92b439827a1b6",
+   "group_linker_symbols": {
+    "ChangeClearPAD": "0x80103B20",
+    "EnterCriticalSection": "0x80103E40",
+    "ExitCriticalSection": "0x80103E20",
+    "StartCARD2": "0x8014AB98"
    }
   },
   {
@@ -5697,6 +7849,21 @@
   },
   {
    "file": "BIN/TITLE.OVL",
+   "name": "TitleFunction_026E4",
+   "source_path": "src/recovered/title_function_026e4.c",
+   "manifest": "overlay_ovla_title",
+   "us_file_offset": "0x26E4",
+   "file_offset": "0x26E4",
+   "link_address": "0x80152D1C",
+   "size": 268,
+   "target_sha256": "6dd7cf9cbdb867c8a84655d32b01ba77cc98a8398579576b0608905fe3bd9cdd",
+   "group_linker_symbols": {
+    "strlen": "0x800FB408"
+   },
+   "rdata_address": "0x801508D0"
+  },
+  {
+   "file": "BIN/TITLE.OVL",
    "name": "iCardWaitForCompletion",
    "source_path": "src/recovered/title_card_wait.c",
    "manifest": "overlay_title_peers",
@@ -5912,6 +8079,34 @@
   },
   {
    "file": "BIN/TITLE.OVL",
+   "name": "iLoadTitleSprites",
+   "source_path": "src/recovered/title_i_load_title_sprites.c",
+   "manifest": "overlay_ovla_title",
+   "us_file_offset": "0x3480",
+   "file_offset": "0x3480",
+   "link_address": "0x80153AB8",
+   "size": 656,
+   "target_sha256": "4578e2cd15b0962e735cbdfb0f11d9b959a4f9519f84cc3ba74a0e8a90b47c59",
+   "group_linker_symbols": {
+    "D_80150DD4": "0x80150ABC",
+    "D_80150DD8": "0x80150AC0",
+    "D_80150DE0": "0x80150AC8",
+    "D_80150DEC": "0x80150AD4",
+    "D_80150DF8": "0x80150AE0",
+    "D_80150E04": "0x80150AEC",
+    "D_80150E10": "0x80150AF8",
+    "EGSHogGetBlockByName": "0x80027868",
+    "EGSTextureCreate": "0x80025F68",
+    "EGSTextureCreateSprite": "0x800260A0",
+    "EGSTextureLoad": "0x80025FCC",
+    "EGSTextureSetSpriteTransparency": "0x8002627C",
+    "POSITION": "0x80142B90",
+    "mData": "0x8015E2B8"
+   },
+   "rdata_address": "0x80150B08"
+  },
+  {
+   "file": "BIN/TITLE.OVL",
    "name": "TitleScreenDone",
    "source_path": "src/recovered/title_screen_done.c",
    "manifest": "overlay_ovla_title",
@@ -5925,6 +8120,21 @@
     "SysStopMovie": "0x8002CA00",
     "gTextCamera": "0x80122408",
     "mData": "0x8015E2B8"
+   }
+  },
+  {
+   "file": "BIN/TITLE.OVL",
+   "name": "iTitleMovieDone",
+   "source_path": "src/recovered/title_movie_done.c",
+   "manifest": "overlay_retail_round4",
+   "us_file_offset": "0x3784",
+   "file_offset": "0x3784",
+   "link_address": "0x80153DBC",
+   "size": 40,
+   "target_sha256": "53fc4bb64cf8823a5fd465008891d291d932fb7cd6883a78f1dd1337b92effe1",
+   "group_linker_symbols": {
+    "sf3_title_push_mode_role": "0x801517DC",
+    "sf3_title_screen_done_role": "0x80153D48"
    }
   },
   {
@@ -6456,6 +8666,18 @@
   },
   {
    "file": "BIN/TITLE.OVL",
+   "name": "iInitializeVideo",
+   "source_path": "src/recovered/title_i_initialize_video.c",
+   "manifest": "overlay_ovla_title",
+   "us_file_offset": "0x4F20",
+   "file_offset": "0x4F20",
+   "link_address": "0x80155558",
+   "size": 8,
+   "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+   "group_linker_symbols": {}
+  },
+  {
+   "file": "BIN/TITLE.OVL",
    "name": "iTitleSetupNameLetters",
    "source_path": "src/recovered/title_setup_name_letters.c",
    "manifest": "overlay_ovla_title",
@@ -6541,6 +8763,18 @@
   },
   {
    "file": "BIN/TITLE.OVL",
+   "name": "iUpdateVideo",
+   "source_path": "src/recovered/title_i_update_video.c",
+   "manifest": "overlay_ovla_title",
+   "us_file_offset": "0x5348",
+   "file_offset": "0x5348",
+   "link_address": "0x80155980",
+   "size": 8,
+   "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+   "group_linker_symbols": {}
+  },
+  {
+   "file": "BIN/TITLE.OVL",
    "name": "iUpdateNewGame",
    "source_path": "src/recovered/title_i_update_new_game.c",
    "manifest": "overlay_ovla_title",
@@ -6593,6 +8827,18 @@
   },
   {
    "file": "BIN/TITLE.OVL",
+   "name": "iUpdateLevel",
+   "source_path": "src/recovered/title_i_update_level.c",
+   "manifest": "overlay_ovla_title",
+   "us_file_offset": "0x5590",
+   "file_offset": "0x5590",
+   "link_address": "0x80155BC8",
+   "size": 8,
+   "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+   "group_linker_symbols": {}
+  },
+  {
+   "file": "BIN/TITLE.OVL",
    "name": "TitleFunction_05598",
    "source_path": "src/recovered/title_function_05598.c",
    "manifest": "overlay_ovla_title",
@@ -6604,6 +8850,32 @@
    "group_linker_symbols": {
     "TitleCallee_80151B64": "0x8015184C",
     "mData": "0x8015E2B8"
+   }
+  },
+  {
+   "file": "BIN/TITLE.OVL",
+   "name": "iLeaveQuery",
+   "source_path": "src/recovered/title_i_leave_query.c",
+   "manifest": "overlay_ovla_title",
+   "us_file_offset": "0x55E8",
+   "file_offset": "0x55E8",
+   "link_address": "0x80155C20",
+   "size": 8,
+   "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+   "group_linker_symbols": {}
+  },
+  {
+   "file": "BIN/TITLE.OVL",
+   "name": "iLeaveLevel",
+   "source_path": "src/recovered/title_leave_level.c",
+   "manifest": "overlay_retail_round3",
+   "us_file_offset": "0x55F0",
+   "file_offset": "0x55F0",
+   "link_address": "0x80155C28",
+   "size": 36,
+   "target_sha256": "91b58804ed046c5bdee74e66c77b44628d5e870ce56a1a6b71740b7936697bbd",
+   "group_linker_symbols": {
+    "InterfaceForceOff": "0x80058FB4"
    }
   },
   {
@@ -7413,6 +9685,21 @@
     "title2OperationFail_8015CCE0": "0x8015C9A8",
     "title2SaveName_80150ED4": "0x80150BBC"
    }
+  },
+  {
+   "file": "BIN/TITLE2.OVL",
+   "name": "Title2Function_036B8",
+   "source_path": "src/recovered/title2_function_036b8.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x36B8",
+   "file_offset": "0x36B8",
+   "link_address": "0x80153CF0",
+   "size": 268,
+   "target_sha256": "f5c7bae9b374726dc29e641d44cc7e86af524d4fe54458e24cd8a5fbd5a18c0e",
+   "group_linker_symbols": {
+    "strlen": "0x800FB408"
+   },
+   "rdata_address": "0x80150BE8"
   },
   {
    "file": "BIN/TITLE2.OVL",
@@ -8328,6 +10615,29 @@
   },
   {
    "file": "BIN/TITLE2.OVL",
+   "name": "iUpdateTitle",
+   "source_path": "src/recovered/title2_empty_update_callbacks.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x7850",
+   "file_offset": "0x7830",
+   "link_address": "0x80157E68",
+   "size": 8,
+   "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+   "group_linker_symbols": {}
+  },
+  {
+   "file": "BIN/TITLE2.OVL",
+   "name": "iUpdateNewGame",
+   "source_path": "src/recovered/title2_empty_update_callbacks.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x7858",
+   "file_offset": "0x7838",
+   "link_address": "0x80157E70",
+   "size": 8,
+   "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1"
+  },
+  {
+   "file": "BIN/TITLE2.OVL",
    "name": "Title2EnterMode17_7860",
    "source_path": "src/recovered/title2_title2enter_mode17_7860.c",
    "manifest": "overlay_ovlb",
@@ -8406,6 +10716,18 @@
   },
   {
    "file": "BIN/TITLE2.OVL",
+   "name": "iUpdateLevel",
+   "source_path": "src/recovered/title_i_update_level.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x7D54",
+   "file_offset": "0x7D34",
+   "link_address": "0x8015836C",
+   "size": 8,
+   "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+   "group_linker_symbols": {}
+  },
+  {
+   "file": "BIN/TITLE2.OVL",
    "name": "Title2PopWhenCountReached_7D5C",
    "source_path": "src/recovered/title2_title2pop_when_count_reached_7d5c.c",
    "manifest": "overlay_ovlb",
@@ -8418,6 +10740,18 @@
     "iTitlePopMode": "0x80152874",
     "mData": "0x8015E2B8"
    }
+  },
+  {
+   "file": "BIN/TITLE2.OVL",
+   "name": "iLeaveQuery",
+   "source_path": "src/recovered/title_i_leave_query.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x7DAC",
+   "file_offset": "0x7D8C",
+   "link_address": "0x801583C4",
+   "size": 8,
+   "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+   "group_linker_symbols": {}
   },
   {
    "file": "BIN/TITLE2.OVL",
@@ -8465,6 +10799,20 @@
   },
   {
    "file": "BIN/TITLE2.OVL",
+   "name": "iLeaveLevel",
+   "source_path": "src/recovered/title_leave_level.c",
+   "manifest": "overlay_retail_round3",
+   "us_file_offset": "0x7F20",
+   "file_offset": "0x7F00",
+   "link_address": "0x80158538",
+   "size": 36,
+   "target_sha256": "91b58804ed046c5bdee74e66c77b44628d5e870ce56a1a6b71740b7936697bbd",
+   "group_linker_symbols": {
+    "InterfaceForceOff": "0x80058FB4"
+   }
+  },
+  {
+   "file": "BIN/TITLE2.OVL",
    "name": "iLeaveTally",
    "source_path": "src/recovered/title2_i_leave_tally.c",
    "manifest": "overlay_ovlb",
@@ -8496,6 +10844,108 @@
    "group_linker_symbols": {
     "MenuCallee_800F3170": "0x800F2E88",
     "MenuFormat_8015124C": "0x80150F34"
+   }
+  },
+  {
+   "file": "BIN/TITLE2.OVL",
+   "name": "Title2Function_08104",
+   "source_path": "src/recovered/title2_function_08104.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x8104",
+   "file_offset": "0x80E4",
+   "link_address": "0x8015871C",
+   "size": 920,
+   "target_sha256": "73215a6ace96df9cb0055dcab006dc8dd15821e5fd3713a46a30fae93e496b1c",
+   "group_linker_symbols": {
+    "D_80151254": "0x80150F3C",
+    "D_8015CCD4": "0x8015C99C",
+    "D_8015D110": "0x8015CDD8",
+    "D_8015E708": "0x8015E3D0",
+    "D_8015E840": "0x8015E508",
+    "D_8015E85C": "0x8015E524",
+    "D_8015E884": "0x8015E54C",
+    "D_8015E8B0": "0x8015E578",
+    "EGSDeviceGraphicsClearScreen": "0x80021EC0",
+    "SysPlaySong": "0x8008F9E8",
+    "TextAddString": "0x800A9638",
+    "TextAddStringMulti": "0x800A979C",
+    "TextRemoveWindowNow": "0x800A8914",
+    "TextStringLength": "0x800A9F70",
+    "TextStringMakeNoise": "0x800A9E4C",
+    "Title2Function_056D0": "0x80155D08",
+    "Title2LeaveMp_7DB4": "0x801583CC",
+    "Title2Shutdown_2760": "0x80152D98",
+    "func_80158A54": "0x8015871C",
+    "iChangeMpGeneric": "0x8015AC78",
+    "iCreateMultiString": "0x80158684",
+    "iLeaveMpOptions": "0x8015BCF4",
+    "iProgramMpController": "0x8015BDA4",
+    "iSetSelection": "0x80151EB8",
+    "mData": "0x8015E2B8",
+    "mModes": "0x8015C9AC",
+    "mMpArenasUnlocked": "0x8015C45C",
+    "mMpModes": "0x8015CDFC",
+    "mMpPositions": "0x8015CDF4",
+    "mNewMenu": "0x8015E248",
+    "mTitleMode": "0x8015C994",
+    "mTitleMpMode": "0x8015CDD8",
+    "sf_elevator_door_info_npc": "0x8012D41C",
+    "sprintf": "0x800F2E88",
+    "title2Word_80121BC0": "0x801218C4",
+    "title_01718": "0x80152244"
+   },
+   "rdata_address": "0x80150F48"
+  },
+  {
+   "file": "BIN/TITLE2.OVL",
+   "name": "Title2Function_0849C",
+   "source_path": "src/recovered/title2_function_08104.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x849C",
+   "file_offset": "0x847C",
+   "link_address": "0x80158AB4",
+   "size": 760,
+   "target_sha256": "f5e9c95cd8d176742c7ef53a1175dc2f7028df54eed465d2d7fa4414fbff6631"
+  },
+  {
+   "file": "BIN/TITLE2.OVL",
+   "name": "Title2Function_08794",
+   "source_path": "src/recovered/title2_function_08104.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x8794",
+   "file_offset": "0x8774",
+   "link_address": "0x80158DAC",
+   "size": 1668,
+   "target_sha256": "b50fa259d33bac4bdc5e77635595c5f28725852778528a63efdbd1d332b56539"
+  },
+  {
+   "file": "BIN/TITLE2.OVL",
+   "name": "iTitleJoystick",
+   "source_path": "src/recovered/title2_i_title_joystick.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x8E18",
+   "file_offset": "0x8DF8",
+   "link_address": "0x80159430",
+   "size": 1344,
+   "target_sha256": "3f4aaf0936f9da0401df4d42d4323c981e6eecf3ce70ab3f8021584f4675c4a1",
+   "group_linker_symbols": {
+    "D_80150E3C": "0x80150B24",
+    "D_8015D1FC": "0x8015CEC4",
+    "D_8015D200": "0x8015CEC8",
+    "D_8015D208": "0x8015CED0",
+    "D_8015E700": "0x8015E3C8",
+    "EGSDeviceControllerRead": "0x80022AB4",
+    "SysPlaySong": "0x8008F9E8",
+    "Title2Function_05CC4": "0x801562DC",
+    "Title2Function_08794": "0x80158DAC",
+    "gCheatInfo": "0x801220DC",
+    "iTitlePopMode": "0x80152874",
+    "mCurItem": "0x8015C99C",
+    "mData": "0x8015E2B8",
+    "mModes": "0x8015C9AC",
+    "mMpArenasUnlocked": "0x8015C45C",
+    "mTitleMode": "0x8015C994",
+    "mTitleMpMode": "0x8015CDD8"
    }
   },
   {
@@ -8578,6 +11028,65 @@
   },
   {
    "file": "BIN/TITLE2.OVL",
+   "name": "iMpSpriteLoader",
+   "source_path": "src/recovered/title2_i_mp_sprite_loader.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x9818",
+   "file_offset": "0x97F8",
+   "link_address": "0x80159E30",
+   "size": 1448,
+   "target_sha256": "34a8449717829ce11c3e459ce66d74fe25c6d19f69babc8cfa8390efb51568a4",
+   "group_linker_symbols": {
+    "D_8012D6B4": "0x8012D39C",
+    "D_8012D734": "0x8012D41C",
+    "D_801510EC": "0x80150DD4",
+    "D_80151284": "0x80150F6C",
+    "DrawSync": "0x800F3DB0",
+    "EGSTextureCreate": "0x80025F68",
+    "EGSTextureCreateSprite": "0x800260A0",
+    "EGSTextureLoad": "0x80025FCC",
+    "EGSTextureSetSpriteTransparency": "0x8002627C",
+    "POSITION": "0x80142B90",
+    "StreamHogBlock": "0x800A6A00",
+    "gSystemTick": "0x801220A0",
+    "mData": "0x8015E2B8",
+    "mMpArenasLoaded": "0x8015C458",
+    "mMpPlayersLoaded": "0x8015C460",
+    "sprintf": "0x800F2E88"
+   }
+  },
+  {
+   "file": "BIN/TITLE2.OVL",
+   "name": "iTallySpriteLoader",
+   "source_path": "src/recovered/title2_i_tally_sprite_loader.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x9DC0",
+   "file_offset": "0x9DA0",
+   "link_address": "0x8015A3D8",
+   "size": 1376,
+   "target_sha256": "6c47ba747ea3202035a117b3e3dbebcf7a65b31ce317996bad1f47231ea43e2f",
+   "group_linker_symbols": {
+    "D_8012D6B4": "0x8012D39C",
+    "D_8012D734": "0x8012D41C",
+    "D_801510EC": "0x80150DD4",
+    "D_80151284": "0x80150F6C",
+    "DrawSync": "0x800F3DB0",
+    "EGSFileClose": "0x80026F50",
+    "EGSTextureCreate": "0x80025F68",
+    "EGSTextureCreateSprite": "0x800260A0",
+    "EGSTextureLoad": "0x80025FCC",
+    "EGSTextureSetSpriteTransparency": "0x8002627C",
+    "POSITION": "0x80142B90",
+    "StreamHogBlock": "0x800A6A00",
+    "gSystemTick": "0x801220A0",
+    "mData": "0x8015E2B8",
+    "mMpArenasLoaded": "0x8015C458",
+    "mMpPlayersLoaded": "0x8015C460",
+    "sprintf": "0x800F2E88"
+   }
+  },
+  {
+   "file": "BIN/TITLE2.OVL",
    "name": "Title2ConfirmPlayer_A320",
    "source_path": "src/recovered/title2_title2confirm_player_a320.c",
    "manifest": "overlay_ovlb",
@@ -8641,6 +11150,18 @@
    "link_address": "0x8015AAEC",
    "size": 388,
    "target_sha256": "a8cdf454f4346dd51896df37d44ec4deb8bd20d23b870ccfd4eb0c328a7b725a"
+  },
+  {
+   "file": "BIN/TITLE2.OVL",
+   "name": "iExecuteMpControl",
+   "source_path": "src/recovered/title2_i_execute_mp_control.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0xA658",
+   "file_offset": "0xA638",
+   "link_address": "0x8015AC70",
+   "size": 8,
+   "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+   "group_linker_symbols": {}
   },
   {
    "file": "BIN/TITLE2.OVL",
@@ -8730,6 +11251,20 @@
     "iProgramMpController": "0x8015BDA4",
     "mMpModes": "0x8015CDFC",
     "mTitleMpMode": "0x8015CDD8"
+   }
+  },
+  {
+   "file": "BIN/TITLE2.OVL",
+   "name": "iModifyMpBool",
+   "source_path": "src/recovered/title_modify_mp_bool.c",
+   "manifest": "overlay_retail_round5",
+   "us_file_offset": "0xAA14",
+   "file_offset": "0xA9F4",
+   "link_address": "0x8015B02C",
+   "size": 124,
+   "target_sha256": "7938a06db9ca0a34d59b11f97c91bba44b4220d68599ff62a13351022d245df5",
+   "group_linker_symbols": {
+    "sf3_text_set_string_intensity_role": "0x800AAA54"
    }
   },
   {
@@ -9029,12 +11564,101 @@
    "manifest": "level_overlay_functions",
    "us_file_offset": "0x28",
    "file_offset": "0x28",
-   "link_address": "0x80150978",
+   "link_address": "0x80150660",
    "size": 32,
    "target_sha256": "86cafd6e98eb730d389051df936a41af314df6ce96325dfec1fb267902cd8308",
    "group_linker_symbols": {
     "sf3_fog_africa2_byte": "0x80150E9C",
     "sf3_fog_africa2_word_a": "0x80150E94",
+    "sf3_fog_africa2_word_b": "0x80150E98"
+   }
+  },
+  {
+   "file": "LEVEL/AFRICA2.OVL",
+   "name": "SF3FOG_Africa2BoulderDispatch",
+   "source_path": "src/recovered/fog_africa2_boulder_dispatch.c",
+   "manifest": "level_overlay_functions",
+   "us_file_offset": "0x48",
+   "file_offset": "0x48",
+   "link_address": "0x80150680",
+   "size": 1468,
+   "target_sha256": "7f79e642b317950e85fc5bded65bcefb7ce0776ddf964431d0bc50c2edebc59b",
+   "group_linker_symbols": {
+    "CobjAddBulletCollisionBoxGobj": "0x80099CA4",
+    "CobjAddCollisionBoxGobj": "0x80099D54",
+    "CobjRemoveBulletCollisionBoxGobj": "0x80099DC4",
+    "CobjRemoveCollisionBoxGobj": "0x80099DA4",
+    "CollisionGobjBasicInit": "0x80092378",
+    "DamageGOBJDestroy": "0x8008E1E8",
+    "EGSFrameSetPosition": "0x80025990",
+    "GameCameraShakeStart": "0x800375C8",
+    "LevelCreateGOBJ": "0x80161838",
+    "MovementAddGobj": "0x80069090",
+    "MovementGobjInit": "0x80068E60",
+    "MovementRemoveGobj": "0x8006911C",
+    "ParticleSmoke": "0x80072C90",
+    "PathGetNumPoints": "0x8003ABB8",
+    "PathGetPoint": "0x8003ABF0",
+    "PathGetVelocity": "0x8003AB88",
+    "PathSetPositionToPoint": "0x8003AC84",
+    "PathSetupEX": "0x80169110",
+    "PhysicsGobjBasicInit": "0x8003A6C4",
+    "SF3FOG_Africa2Smoke": "0x80150DAC",
+    "SF3FOG_Africa2TriggerChain": "0x80150C3C",
+    "SysExeTickQueueTimer": "0x8002D178",
+    "SysPlaySong": "0x8008F9E8",
+    "SysPostMessage": "0x8002B6D8",
+    "africaSmokeActive": "0x80150E98",
+    "africaTriggerCount": "0x80150E94",
+    "firstCamera": "0x8012D57C",
+    "fixedShakeOrigin": "0x80150E9C",
+    "gExeTick": "0x8012203C",
+    "gGobjArray": "0x80121904",
+    "isMultiplayer": "0x8012205C",
+    "movementGobjIsStopMoving": "0x800687AC",
+    "primaryPlayer": "0x8012D484",
+    "secondCamera": "0x8012DB10",
+    "sf3_fog_africa2_shake": "0x80150E50",
+    "sf3_fog_africa2_smoke_direction": "0x80116A40",
+    "shakeOrigin": "0x80150E40",
+    "shakeParameters": "0x80150E30"
+   }
+  },
+  {
+   "file": "LEVEL/AFRICA2.OVL",
+   "name": "SF3FOG_Africa2TriggerChain",
+   "source_path": "src/recovered/fog_africa2_trigger_chain.c",
+   "manifest": "level_overlay_functions",
+   "us_file_offset": "0x604",
+   "file_offset": "0x604",
+   "link_address": "0x80150C3C",
+   "size": 368,
+   "target_sha256": "23d698badc4467ca291484c6c261f221270c28320134ea561a44cc491b9c35b8",
+   "group_linker_symbols": {
+    "PathGetVelocity": "0x8003AB88",
+    "SysPostMessage": "0x8002B6D8",
+    "africaObjectInfo": "0x80121900",
+    "africaObjects": "0x80121904",
+    "africaSmokeActive": "0x80150E98",
+    "africaTriggerCount": "0x80150E94",
+    "gExeTick": "0x8012203C"
+   }
+  },
+  {
+   "file": "LEVEL/AFRICA2.OVL",
+   "name": "SF3FOG_Africa2Smoke",
+   "source_path": "src/recovered/fog_africa2_smoke.c",
+   "manifest": "level_overlay_functions",
+   "us_file_offset": "0x774",
+   "file_offset": "0x774",
+   "link_address": "0x80150DAC",
+   "size": 116,
+   "target_sha256": "6ea99b3b0fce2d38d3962b02ccbffc92a651fa5b7ac8be301827feb83a609d74",
+   "group_linker_symbols": {
+    "GameCameraShakeStop": "0x80037754",
+    "ParticleSmoke": "0x80072C90",
+    "sf3_fog_africa2_shake": "0x80150E50",
+    "sf3_fog_africa2_smoke_direction": "0x80116A40",
     "sf3_fog_africa2_word_b": "0x80150E98"
    }
   },
@@ -9045,7 +11669,7 @@
    "manifest": "level_overlay_functions",
    "us_file_offset": "0x30",
    "file_offset": "0x30",
-   "link_address": "0x80150980",
+   "link_address": "0x80150668",
    "size": 60,
    "target_sha256": "2494d166600e5e243fbe966b978a906cfe2dbaa166f00167f9560f8aae04959e",
    "group_linker_symbols": {
@@ -9057,12 +11681,71 @@
   },
   {
    "file": "LEVEL/ARENA1.OVL",
+   "name": "SF3FOG_Arena1PlayPlayerCue",
+   "source_path": "src/recovered/fog_arena1_play_cue.c",
+   "manifest": "level_overlay_functions",
+   "us_file_offset": "0x6C",
+   "file_offset": "0x6C",
+   "link_address": "0x801506A4",
+   "size": 528,
+   "target_sha256": "1711786ff5b40735b83e85259f23f489dca3c1bac940e0b0643f2bf2f0512b5f",
+   "group_linker_symbols": {
+    "SysPlayXA": "0x80090398",
+    "arenaCueGroups": "0x801516E8",
+    "arenaCuesPlayed": "0x801517C0",
+    "arenaPlayer": "0x8012D484",
+    "arenaPlayer2": "0x8012DA18",
+    "arenaSelection": "0x8012D39C",
+    "rand": "0x800F6C78"
+   }
+  },
+  {
+   "file": "LEVEL/ARENA1.OVL",
+   "name": "SF3FOG_Arena1ChooseSpawn",
+   "source_path": "src/recovered/fog_arena1_choose_spawn.c",
+   "manifest": "level_overlay_functions",
+   "us_file_offset": "0x27C",
+   "file_offset": "0x27C",
+   "link_address": "0x801508B4",
+   "size": 440,
+   "target_sha256": "80497d0c672aca2f1a041f87e15a1e1a4767708ee2b9f6f14bdc0e2128937297",
+   "group_linker_symbols": {
+    "EGSGeometry_GetFuzzyXZDistancePoint2Point": "0x80027DBC",
+    "ObjectIDGetPosition": "0x80045074",
+    "ObjectTeleportPlayer": "0x80048F40",
+    "gLevelGameObjCount": "0x80121F9C",
+    "gameObjectsInfo": "0x80121900",
+    "sf3_fog_arena1_word_1190": "0x801517C8"
+   }
+  },
+  {
+   "file": "LEVEL/ARENA1.OVL",
+   "name": "SF3FOG_Arena1Done",
+   "source_path": "src/recovered/fog_arena1_done.c",
+   "manifest": "level_overlay_functions",
+   "us_file_offset": "0x434",
+   "file_offset": "0x434",
+   "link_address": "0x80150A6C",
+   "size": 228,
+   "target_sha256": "bea824847a8eec73b55366db402977328a65da5796f15ae9c15550aa504fab63",
+   "group_linker_symbols": {
+    "GameSysEOL": "0x8002D4C4",
+    "InterfaceSetDoneCallback": "0x80059374",
+    "InterfaceSetMode": "0x80062DF8",
+    "sf3_fog_arena1_actor_0": "0x8012D484",
+    "sf3_fog_arena1_actor_1": "0x8012DA18",
+    "sf3_fog_arena1_done_entry": "0x80150A6C",
+    "sf3_fog_arena1_interfaces": "0x8011716C"
+   }
+  },
+  {
+   "file": "LEVEL/ARENA1.OVL",
    "name": "SF3FOG_Arena1SetupObject_518",
    "source_path": "src/recovered/fog_arena1_setup_object_518.c",
    "manifest": "level_overlay_functions",
    "us_file_offset": "0x518",
    "file_offset": "0x518",
-   "link_address": "0x80150E68",
+   "link_address": "0x80150B50",
    "size": 116,
    "target_sha256": "d0a46440ac608278febb5c8a11f3e9885298c84bc811e8082eb2d56ddc0ab993",
    "group_linker_symbols": {
@@ -9076,13 +11759,123 @@
    "manifest": "level_overlay_functions",
    "us_file_offset": "0x58C",
    "file_offset": "0x58C",
-   "link_address": "0x80150EDC",
+   "link_address": "0x80150BC4",
    "size": 140,
    "target_sha256": "aec4dae47f10a59912f8a99c954fe9538603dfb721ce0d2f4189f3afe82c8441",
    "group_linker_symbols": {
     "sf3_fog_arena1_actor_slot": "0x8012D484",
     "sf3_fog_arena1_native_call_920DC": "0x8009206C",
     "sf3_fog_arena1_second_actor_slot": "0x8012DA18"
+   }
+  },
+  {
+   "file": "LEVEL/ARENA1.OVL",
+   "name": "SF3FOG_Arena1ClearInteraction",
+   "source_path": "src/recovered/fog_arena1_clear_interaction.c",
+   "manifest": "level_overlay_functions",
+   "us_file_offset": "0x618",
+   "file_offset": "0x618",
+   "link_address": "0x80150C50",
+   "size": 448,
+   "target_sha256": "f09ebfa5450ca476af93c5990214aa3e17c7ab103431c5de4331d16d55a1229c",
+   "group_linker_symbols": {
+    "HotboxIDMatchToObjectID": "0x800A7DF8",
+    "SysPostMessage": "0x8002B6D8",
+    "TextIsStringShowing": "0x800A9D14",
+    "TextRemoveString": "0x800A9C28",
+    "arenaMultiplayer": "0x8012205C",
+    "arenaOtherHotboxes": "0x8012D2C8",
+    "arenaOtherText": "0x8012D378",
+    "arenaPlayer": "0x8012D484",
+    "arenaPlayer2": "0x8012DA18",
+    "arenaPlayerHotboxes": "0x8012D85C",
+    "arenaPlayerText": "0x8012D90C"
+   }
+  },
+  {
+   "file": "LEVEL/ARENA1.OVL",
+   "name": "MultiPlayerDoDeath",
+   "source_path": "src/recovered/fog_arena1_player_death.c",
+   "manifest": "level_overlay_functions",
+   "us_file_offset": "0x7D8",
+   "file_offset": "0x7D8",
+   "link_address": "0x80150E10",
+   "size": 1228,
+   "target_sha256": "cd4cadfc373b78d4d9fa5059917156abf69f315750b5873f96905d85307bcb96",
+   "group_linker_symbols": {
+    "CASReset": "0x80043BB4",
+    "CobjForceExitFromHotboxesInActiveSectors": "0x8009AB98",
+    "EGSCameraSetReferenceAnim": "0x80016120",
+    "EGSDisplayQueueInterrupt": "0x800137E0",
+    "GameCameraResetModeToDefault": "0x800336B8",
+    "InterfaceSetDoneCallback": "0x80059374",
+    "InterfaceSetMode": "0x80062DF8",
+    "InterfaceWeaponChange": "0x8005E660",
+    "JoystickInfoReset": "0x80050A68",
+    "PlayerCASInit": "0x8003B248",
+    "SF3FOG_Arena1ChooseSpawn": "0x801508B4",
+    "SF3FOG_Arena1ClearInteraction": "0x80150C50",
+    "SF3FOG_Arena1Done": "0x80150A6C",
+    "SF3FOG_Arena1PlayPlayerCue": "0x801506A4",
+    "SF3FOG_Arena1ResetObject_58C": "0x80150BC4",
+    "SF3FOG_Arena1SetupObject_518": "0x80150B50",
+    "TextReplaceString": "0x800AAAAC",
+    "WeaponAdd": "0x800655CC",
+    "WeaponDrop": "0x800662F0",
+    "WeaponReplace": "0x80065EF8",
+    "WeaponSelect": "0x80066154",
+    "WeaponSetAmmo": "0x800659E4",
+    "arenaScoreFormat": "0x80150660",
+    "arenaWinLimit": "0x8012D41D",
+    "arena_result_owner": "0x801517C4",
+    "gGameOptionFlags": "0x8012D39C",
+    "gLevData2": "0x801220FC",
+    "gPlayerInfo": "0x8012D484",
+    "gSystemTick": "0x801220A0",
+    "gWeaponPickupAmmo": "0x80132864",
+    "iPlayerRequestAction90": "0x8003B41C",
+    "sf_gPlayer2Info": "0x8012DA18",
+    "sf_mp_interface_801177dc": "0x801174DC",
+    "sprintf": "0x800F2E88"
+   }
+  },
+  {
+   "file": "LEVEL/ARENA1.OVL",
+   "name": "SF3FOG_Arena1ClaimResult",
+   "source_path": "src/recovered/fog_arena1_claim_result.c",
+   "manifest": "level_overlay_functions",
+   "us_file_offset": "0xCA4",
+   "file_offset": "0xCA4",
+   "link_address": "0x801512DC",
+   "size": 140,
+   "target_sha256": "e1178045d954926a25c8f9aacc8bb9787834fce78c9db3f198a915684aaf1ccb",
+   "group_linker_symbols": {
+    "InterfaceSetDoneCallback": "0x80059374",
+    "InterfaceSetMode": "0x80062DF8",
+    "arena_result_done": "0x80150E10",
+    "arena_result_owner": "0x801517C4"
+   }
+  },
+  {
+   "file": "LEVEL/ARENA1.OVL",
+   "name": "MultiPlayerDamageRadius",
+   "source_path": "src/recovered/fog_arena1_damage_radius.c",
+   "manifest": "level_overlay_functions",
+   "us_file_offset": "0xD30",
+   "file_offset": "0xD30",
+   "link_address": "0x80151368",
+   "size": 892,
+   "target_sha256": "370d3ce92e0f5e1d6928b7f605993546f79858d469ca6a132e742810b371c41b",
+   "group_linker_symbols": {
+    "DamageGOBJ": "0x8008DB94",
+    "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027E44",
+    "_LOSPoint2Point": "0x800586D8",
+    "arenaDamageOrigin": "0x80122494",
+    "gGobjArray": "0x80121904",
+    "gPlayerInfo": "0x8012D484",
+    "losHitsSorted": "0x80139068",
+    "losMaxDistance": "0x801223A4",
+    "losSortedCount": "0x80122380"
    }
   },
   {
@@ -9099,16 +11892,105 @@
   },
   {
    "file": "LEVEL/JUNGLE3.OVL",
+   "name": "SF3FOG_Jungle3FirstHook",
+   "source_path": "src/recovered/fog_jungle3_first_hook.c",
+   "manifest": "level_overlay_functions",
+   "us_file_offset": "0x40",
+   "file_offset": "0x40",
+   "link_address": "0x80150678",
+   "size": 888,
+   "target_sha256": "e2825015684d43b30c8a0a6a7471df8253e0f845033b8fd18cf4c5aa9a83f440",
+   "group_linker_symbols": {
+    "LevelGetPathInfo": "0x8002DFEC",
+    "ResetProbTimers": "0x8004CFBC",
+    "SysPostMessage": "0x8002B6D8",
+    "jungleInitialBytes": "0x80150670",
+    "jungleInitialRecord": "0x80150660",
+    "jungleObjectInfo": "0x80121900",
+    "junglePhaseTimer": "0x80151460",
+    "jungleRestorePath": "0x80151450",
+    "jungleSavedFlag": "0x80151448",
+    "jungleSavedMode": "0x80151430",
+    "jungleSavedMovement": "0x80151468",
+    "jungleSavedPath": "0x80151440",
+    "jungleSavedPoint": "0x80151438",
+    "jungleTemporaryPath": "0x80151410",
+    "npcChangePathData": "0x8007C720",
+    "npcMovementGobjSetPathEndPoints": "0x80079C1C"
+   }
+  },
+  {
+   "file": "LEVEL/JUNGLE3.OVL",
    "name": "SF3FOG_Jungle3SetFlagIfZero",
    "source_path": "src/recovered/fog_jungle3_set_flag_if_zero.c",
    "manifest": "level_overlay_functions",
    "us_file_offset": "0x3B8",
    "file_offset": "0x3B8",
-   "link_address": "0x80150D08",
+   "link_address": "0x801509F0",
    "size": 40,
    "target_sha256": "ea46363f46c076ea0cd7ad4a2942bdf4b7bbf94c021806d35e47283e0a3b5fa5",
    "group_linker_symbols": {
     "sf3_fog_jungle3_flag": "0x80151450"
+   }
+  },
+  {
+   "file": "LEVEL/JUNGLE3.OVL",
+   "name": "SF3FOG_Jungle3ReactToThreat",
+   "source_path": "src/recovered/fog_jungle3_react_to_threat.c",
+   "manifest": "level_overlay_functions",
+   "us_file_offset": "0x3E0",
+   "file_offset": "0x3E0",
+   "link_address": "0x80150A18",
+   "size": 1828,
+   "target_sha256": "1c0b31b52673fb9a19f5b39a601b2cd9a352b240af8e975fba6fd6ab8d0aed82",
+   "group_linker_symbols": {
+    "CASRequestAction": "0x80043E94",
+    "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027E44",
+    "EGSMathFIXMul": "0x80010654",
+    "GTEMath_VectorNormal": "0x80010B14",
+    "LevelGetPathInfo": "0x8002DFEC",
+    "NPCShortScream": "0x80079EC4",
+    "_LOSPointAlongDirection": "0x80058AB8",
+    "jungleFirstObject": "0x80151428",
+    "jungleHookOne": "0x80150678",
+    "jungleHookThree": "0x80151254",
+    "jungleHookTwo": "0x801509F0",
+    "jungleObjectInfo": "0x80121900",
+    "jungleObjects": "0x80121904",
+    "junglePhaseTimer": "0x80151460",
+    "junglePlayer": "0x8012D484",
+    "junglePlayer2": "0x8012DA18",
+    "junglePlayerMode": "0x8012D568",
+    "jungleRestorePath": "0x80151450",
+    "jungleSavedFlag": "0x80151448",
+    "jungleSavedMode": "0x80151430",
+    "jungleSavedMovement": "0x80151468",
+    "jungleSavedPath": "0x80151440",
+    "jungleSavedPoint": "0x80151438",
+    "jungleTemporaryPath": "0x80151410",
+    "jungleThreat": "0x80151458",
+    "npcChangePathData": "0x8007C720",
+    "npcFindGrenade": "0x8007EC74",
+    "npcMovementGobjSetPathEndPoints": "0x80079C1C",
+    "npcSetupHooks": "0x80079BD4"
+   }
+  },
+  {
+   "file": "LEVEL/JUNGLE3.OVL",
+   "name": "SF3FOG_Jungle3Destroyed",
+   "source_path": "src/recovered/fog_jungle3_destroyed.c",
+   "manifest": "level_overlay_functions",
+   "us_file_offset": "0xB04",
+   "file_offset": "0xB04",
+   "link_address": "0x8015113C",
+   "size": 280,
+   "target_sha256": "8dc640e6921051d5bcb28b6577730af7e440785162ed3ed45d34a0da6cdad7d8",
+   "group_linker_symbols": {
+    "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027E44",
+    "InitGlobal_80121BFC": "0x80121900",
+    "gGobjArray": "0x80121904",
+    "sf3_fog_jungle3_first_object": "0x80151428",
+    "sf3_fog_jungle3_vector_call": "0x80150A18"
    }
   },
   {
@@ -9118,7 +12000,7 @@
    "manifest": "level_overlay_functions",
    "us_file_offset": "0xC1C",
    "file_offset": "0xC1C",
-   "link_address": "0x8015156C",
+   "link_address": "0x80151254",
    "size": 148,
    "target_sha256": "0733f21206835537d3e0807a1098e3cdf417a12941a787005e5a266feaffc08b",
    "group_linker_symbols": {
@@ -9126,65 +12008,47 @@
     "sf3_fog_jungle3_vector_call": "0x80150A18",
     "sf3_joystick_actor_0": "0x8012D484"
    }
+  },
+  {
+   "file": "LEVEL/JUNGLE3.OVL",
+   "name": "SF3FOG_Jungle3ObjectEvent",
+   "source_path": "src/recovered/fog_jungle3_object_event.c",
+   "manifest": "level_overlay_functions",
+   "us_file_offset": "0xCB0",
+   "file_offset": "0xCB0",
+   "link_address": "0x801512E8",
+   "size": 236,
+   "target_sha256": "a821396b6034d158b3027433f5a04920a5be8e89f50be05e9a1009bec429b32d",
+   "group_linker_symbols": {
+    "InitGlobal_80121BFC": "0x80121900",
+    "SF3FOG_Jungle3GatedVectorCall": "0x80151254",
+    "npcCrouchRelease": "0x80089D78",
+    "npcSetupHooks": "0x80079BD4",
+    "sf3_fog_jungle3_event_flag": "0x80151460",
+    "sf3_fog_jungle3_first_hook": "0x80150678",
+    "sf3_fog_jungle3_first_object": "0x80151428",
+    "sf3_fog_jungle3_second_object": "0x80151458"
+   }
+  },
+  {
+   "file": "LEVEL/JUNGLE3.OVL",
+   "name": "SF3FOG_Jungle3Install",
+   "source_path": "src/recovered/fog_jungle3_install.c",
+   "manifest": "level_overlay_functions",
+   "us_file_offset": "0xD9C",
+   "file_offset": "0xD9C",
+   "link_address": "0x801513D4",
+   "size": 56,
+   "target_sha256": "f42d295d1e2a3eb5bb5d77bb34754ab84dd28193fa2d5fe98cc477c39933e880",
+   "group_linker_symbols": {
+    "DamageSetDestroyedCallback": "0x8008B874",
+    "SF3FOG_Jungle3Destroyed": "0x8015113C",
+    "SF3FOG_Jungle3ObjectEvent": "0x801512E8",
+    "sf3_fog_object_event_hook": "0x80121F90"
+   }
   }
  ],
  "not_verified": [
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "iFinishBeamInit"
-   ],
-   "reason": "nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "AllocateGOBJ"
-   ],
-   "reason": "nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "CollisionDetectorCreate"
-   ],
-   "reason": "nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "CollisionDetectorInitParams"
-   ],
-   "reason": "nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "CollisionGobjInit"
-   ],
-   "reason": "nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "EGSAnimCreateHMDCache"
-   ],
-   "reason": "nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "FIREObjInit"
-   ],
-   "reason": "nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "InitFunction_036F8"
-   ],
-   "reason": "nonmatching_after_regional_link"
-  },
   {
    "file": "BIN/INIT.OVL",
    "names": [
@@ -9195,334 +12059,9 @@
   {
    "file": "BIN/INIT.OVL",
    "names": [
-    "InitFunction_0479C"
-   ],
-   "reason": "nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "InitFunction_054AC"
-   ],
-   "reason": "nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "InitFunction_05CAC"
-   ],
-   "reason": "nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "InitFunction_06D28"
-   ],
-   "reason": "nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "InitFunction_08140"
-   ],
-   "reason": "nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "InitFunction_08534"
-   ],
-   "reason": "nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "InitFunction_08924"
-   ],
-   "reason": "nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "InitFunction_08CB8"
-   ],
-   "reason": "nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "iFinishGobjInit"
-   ],
-   "reason": "nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "InitFunction_0A790"
-   ],
-   "reason": "nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "InitFunction_0C4B8"
-   ],
-   "reason": "nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "InitFunction_0CBEC"
-   ],
-   "reason": "nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "InitFunction_0F108"
-   ],
-   "reason": "nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "InitFunction_0F468"
-   ],
-   "reason": "nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "GLASSObjInit"
-   ],
-   "reason": "nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "HELICOPTERObjInit"
-   ],
-   "reason": "nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "iCmnFileWeaponTable"
-   ],
-   "reason": "nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "iFinishDoorInit"
-   ],
-   "reason": "nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "iFinishWeaponCrateInit"
-   ],
-   "reason": "nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "iLevelSoundStartAmbients"
-   ],
-   "reason": "nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "iObjMultiStateInit"
-   ],
-   "reason": "nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "iObjectAssociatedFireObjectModelCheck"
-   ],
-   "reason": "nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "IMAGEObjInit"
-   ],
-   "reason": "nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "InitFunction_07D24"
-   ],
-   "reason": "nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "InitFunction_0A9B0"
-   ],
-   "reason": "nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "INTERACTObjInit"
-   ],
-   "reason": "nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
     "InterfaceCreate"
    ],
    "reason": "changed_in_region"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "LIGHTObjInit"
-   ],
-   "reason": "nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "PICKUPObjInit"
-   ],
-   "reason": "nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "ROTATINGObjInit"
-   ],
-   "reason": "nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "ScriptInit"
-   ],
-   "reason": "nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "SetupMultiplayer"
-   ],
-   "reason": "nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "sf_func_80160F74"
-   ],
-   "reason": "nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "SOUNDObjInit"
-   ],
-   "reason": "nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "WeaponInit"
-   ],
-   "reason": "nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "LevelSpecificInit"
-   ],
-   "group_member": true,
-   "reason": "member_nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "ELEVATORObjInit"
-   ],
-   "group_member": true,
-   "reason": "member_nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "iCmnFileStringTable"
-   ],
-   "group_member": true,
-   "reason": "member_nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "FindMasterAnim"
-   ],
-   "group_member": true,
-   "reason": "member_nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "LevelLoadWorldBin"
-   ],
-   "group_member": true,
-   "reason": "member_nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "InitFunction_082C4"
-   ],
-   "group_member": true,
-   "reason": "member_nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "SetupTextures"
-   ],
-   "group_member": true,
-   "reason": "member_nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "LevelLoadCallback"
-   ],
-   "group_member": true,
-   "reason": "member_nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "SWITCHObjInit"
-   ],
-   "group_member": true,
-   "reason": "member_nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/INIT.OVL",
-   "names": [
-    "TGTObjInit"
-   ],
-   "group_member": true,
-   "reason": "member_nonmatching_after_regional_link"
-  },
-  {
-   "file": "BIN/MENU.OVL",
-   "names": [
-    "MenuFunction_05500"
-   ],
-   "reason": "us_rebuild_differs_in_regional_tool"
   },
   {
    "file": "BIN/MENU.OVL",
@@ -9646,6 +12185,13 @@
   {
    "file": "BIN/MENU.OVL",
    "names": [
+    "iPreinitializeMap"
+   ],
+   "reason": "changed_in_region"
+  },
+  {
+   "file": "BIN/MENU.OVL",
+   "names": [
     "MenuSetupSpritePair"
    ],
    "reason": "changed_in_region"
@@ -9745,13 +12291,6 @@
    ],
    "group_member": true,
    "reason": "member_changed_in_region; member_changed_in_region"
-  },
-  {
-   "file": "BIN/MENU2.OVL",
-   "names": [
-    "MenuFunction_05500"
-   ],
-   "reason": "us_rebuild_differs_in_regional_tool"
   },
   {
    "file": "BIN/MENU2.OVL",
@@ -9875,6 +12414,13 @@
   {
    "file": "BIN/MENU2.OVL",
    "names": [
+    "iPreinitializeMap"
+   ],
+   "reason": "changed_in_region"
+  },
+  {
+   "file": "BIN/MENU2.OVL",
+   "names": [
     "iWeaponLoader"
    ],
    "group_member": true,
@@ -9923,14 +12469,6 @@
   {
    "file": "BIN/MENU2.OVL",
    "names": [
-    "iMenuJoystickHandle"
-   ],
-   "group_member": true,
-   "reason": "member_regional_rdata_differs"
-  },
-  {
-   "file": "BIN/MENU2.OVL",
-   "names": [
     "iMenuTextFinallyHere"
    ],
    "group_member": true,
@@ -9971,20 +12509,6 @@
   {
    "file": "BIN/TITLE.OVL",
    "names": [
-    "TitleFunction_026E4"
-   ],
-   "reason": "regional_rdata_differs"
-  },
-  {
-   "file": "BIN/TITLE.OVL",
-   "names": [
-    "iLoadTitleSprites"
-   ],
-   "reason": "link_failed: Command '['mipsel-linux-gnu-ld', '-T', 'local/build/regional/ovl/rg/SCES_036.99_MAIN/TITLE/overlay_ovla_title_title_i_load_title_sprites/module.ld', '-e', 'iLoadTitleSprites', '-o', 'local/build/regional/ovl/rg/SCES_036.99_MAIN/TITLE/overlay_ovla_title_title_i_load_title_sprites/module.elf', 'local/build/regional/obj/title_i_load_title_sprites/module.o']' returned non-zero exit status 1."
-  },
-  {
-   "file": "BIN/TITLE.OVL",
-   "names": [
     "AnimateMemCardScreen"
    ],
    "group_member": true,
@@ -10008,18 +12532,23 @@
   {
    "file": "BIN/TITLE2.OVL",
    "names": [
-    "Title2Function_036B8"
+    "Title2Function_01064"
    ],
-   "reason": "regional_rdata_differs"
+   "reason": "changed_in_region"
   },
   {
    "file": "BIN/TITLE2.OVL",
    "names": [
-    "Title2Function_08104",
-    "Title2Function_0849C",
-    "Title2Function_08794"
+    "Title2Function_009B8"
    ],
-   "reason": "regional_rdata_differs"
+   "reason": "changed_in_region"
+  },
+  {
+   "file": "BIN/TITLE2.OVL",
+   "names": [
+    "Title2Function_00C9C"
+   ],
+   "reason": "changed_in_region"
   },
   {
    "file": "BIN/TITLE2.OVL",

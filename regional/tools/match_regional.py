@@ -198,11 +198,11 @@ def relocations(obj, allow_rdata=False):
         strings = sections[symtab["link"]]["data"]
         for offset in range(0, section["size"], 8):
             r_offset, r_info = struct.unpack_from("<II", section["data"], offset)
-            name_off, _value, _size, _info, _other, shndx = struct.unpack_from(
+            name_off, value, _size, _info, _other, shndx = struct.unpack_from(
                 "<IIIBBH", symtab["data"], (r_info >> 8) * 16)
             name = strings[name_off:strings.find(b"\0", name_off)].decode()
             out.append(dict(offset=r_offset, type=r_info & 0xFF,
-                            symbol=name if shndx == 0 else None,
+                            symbol=name if shndx == 0 else None, symbol_value=value,
                             section=sections[shndx]["name"] if 0 < shndx < len(sections) else None))
     return out, sections[text_index]["data"]
 
