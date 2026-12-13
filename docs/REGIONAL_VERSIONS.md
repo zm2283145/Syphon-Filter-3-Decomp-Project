@@ -43,13 +43,17 @@ separately rebuilds the exact `OBJ_*.BNR` routines used by the PAL reports.
 The US manifest, `config/bnr_module_scope.json`,
 contains 121 published routines (57,840 unique code bytes) across 24 BNR modules.
 
-Region-specific overlay C is listed in `regional/overlay_sources.json`. Fourteen MENU/MENU2
+Region-specific overlay C is listed in `regional/overlay_sources.json`. Forty MENU/MENU2
 routines read fields of the large menu state block, and PAL moved those fields. Fields from
 0x3B00 on move by 0x28C in every PAL build. Fields from 0x6C74 on move by a language-dependent
 amount: 0x28C (E), 0x2FC (F, I), 0x45C (G) or 0x42C (S). MENU `iInitializeOption` also starts
 at option id -0x22 instead of -0x2A outside PAL-E. The copies under `regional/src/menu/` write
 these values as base + `SF3_PAL_MENU_DELTA_*` macros. The tool compiles one object per value set
 and verifies it exactly like the US overlay matches.
+Only builds where a variant relinks exactly are listed for the 26 additional placements.
+`iFlashMapMarkers` and `iMenuSetMenu` each share one C source across MENU and MENU2;
+each physical copy is verified separately. The US `iDrawInstructions` register hint
+was not carried into PAL: the unforced source failed the exact comparison.
 
 ## Identical releases (aliases)
 
@@ -198,11 +202,11 @@ routine of the same name is verified, the region-specific C replaces it for that
 
 | Version | Verified overlay functions | Verified overlay bytes | Overlay code | Matched |
 | --- | ---: | ---: | ---: | ---: |
-| `SCES_036.97_MAIN` | 623 | 177,820 | 303,684 | 58.55% |
-| `SCES_036.98_MAIN` | 615 | 171,180 | 303,684 | 56.37% |
-| `SCES_036.99_MAIN` | 615 | 171,180 | 303,684 | 56.37% |
-| `SCES_037.00_MAIN` | 615 | 171,180 | 303,684 | 56.37% |
-| `SCES_037.01_MAIN` | 615 | 171,180 | 303,684 | 56.37% |
+| `SCES_036.97_MAIN` | 649 | 195,652 | 303,684 | 64.43% |
+| `SCES_036.98_MAIN` | 626 | 176,592 | 303,684 | 58.15% |
+| `SCES_036.99_MAIN` | 626 | 176,592 | 303,684 | 58.15% |
+| `SCES_037.00_MAIN` | 630 | 179,728 | 303,684 | 59.18% |
+| `SCES_037.01_MAIN` | 626 | 176,592 | 303,684 | 58.15% |
 
 Each total includes eight BNR routines (488 bytes) and all 9,748 bytes of level code.
 Mapping `ARENA1.OVL` entry 10 adds `0x30..0x10AC` (4,220 bytes) to each denominator.

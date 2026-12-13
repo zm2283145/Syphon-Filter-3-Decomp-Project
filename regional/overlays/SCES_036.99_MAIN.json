@@ -34,8 +34,8 @@
   "overlay_retail_round21",
   "overlay_retail_round22"
  ],
- "verified_functions": 607,
- "verified_bytes": 170692,
+ "verified_functions": 618,
+ "verified_bytes": 176104,
  "functions": [
   {
    "file": "BIN/INIT.OVL",
@@ -3661,6 +3661,44 @@
   },
   {
    "file": "BIN/MENU.OVL",
+   "name": "iMenuSetMenu",
+   "source_path": "regional/src/menu/menu2_i_menu_set_menu.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x11E8",
+   "file_offset": "0x11E8",
+   "link_address": "0x80147820",
+   "size": 744,
+   "target_sha256": "2bf64c3ee7869217567276d834e5039d0b7f87dc159876be11af999f65ddbc01",
+   "group_linker_symbols": {
+    "D_801423FC": "0x8014691C",
+    "D_8014AEEC": "0x8014F6A4",
+    "D_8014B388": "0x8014FB38",
+    "InterfaceSetMode": "0x80062DF8",
+    "MenuGlobal_80114920": "0x80117388",
+    "MenuGlobal_8014AC30": "0x8014F3E0",
+    "MenuGlobal_8014AC3C": "0x8014F3EC",
+    "MenuGlobal_8014AEDC": "0x8014F694",
+    "MenuGlobal_8014B1B4": "0x8014F974",
+    "SysPlaySong": "0x8008F9E8",
+    "TextRemoveString": "0x800A9C28",
+    "TextRemoveWindow": "0x800A88B0",
+    "TextReplaceString": "0x800AAAAC",
+    "TextSetWindowColor": "0x800A8AC4",
+    "TextSetWindowJustification": "0x800A89D0",
+    "gSystemTick": "0x801220A0",
+    "mCurItem": "0x8014F3F0",
+    "mMenuChangeTime": "0x8014F6A0",
+    "mMenuMode": "0x8014F6AC",
+    "mMenuModes": "0x8014F6B4",
+    "mPrevMenuDepth": "0x8014F6B0"
+   },
+   "defines": {
+    "SF3_PAL_MENU_DELTA_B": "0x45C"
+   },
+   "regional_variant": true
+  },
+  {
+   "file": "BIN/MENU.OVL",
    "name": "iMenuPushMenu",
    "source_path": "src/recovered/menu_i_menu_push_menu.c",
    "manifest": "overlay_ovlb",
@@ -4008,6 +4046,34 @@
   },
   {
    "file": "BIN/MENU.OVL",
+   "name": "MenuApplySelection_21C8",
+   "source_path": "regional/src/menu/menu_menu_apply_selection_21c8.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x21C8",
+   "file_offset": "0x21C8",
+   "link_address": "0x80148800",
+   "size": 224,
+   "target_sha256": "5c0ec116a829ef70a9eb564921c2f7d2b5967dfde3fb79a9008116673db3317a",
+   "group_linker_symbols": {
+    "MenuCallee_1890": "0x80147EC8",
+    "MenuCallee_204C": "0x80148684",
+    "MenuCallee_2168": "0x801487A0",
+    "MenuCallee_829C": "0x8014E910",
+    "MenuNative_80012918": "0x80012930",
+    "MenuNative_8006606C": "0x80066154",
+    "menuLevelTable_8014FE08": "0x8014FB38",
+    "menuPlayerActor_8012D79C": "0x8012D484",
+    "menuPool_80122720": "0x80122408",
+    "menuSelection_8014F980": "0x8014F6B0",
+    "menuState_80117688": "0x80117388"
+   },
+   "defines": {
+    "SF3_PAL_MENU_DELTA_B": "0x45C"
+   },
+   "regional_variant": true
+  },
+  {
+   "file": "BIN/MENU.OVL",
    "name": "Menu_iExecuteQuery",
    "source_path": "src/recovered/menu_execute_query.c",
    "manifest": "overlay_menu_pending",
@@ -4157,6 +4223,32 @@
   },
   {
    "file": "BIN/MENU.OVL",
+   "name": "iLeaveCentering",
+   "source_path": "regional/src/menu/menu_i_leave_centering.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x3678",
+   "file_offset": "0x3678",
+   "link_address": "0x80149CB0",
+   "size": 288,
+   "target_sha256": "a4119aa086abf6a7e11de9497d7c0b914eab3531674d31b14c55ea0e13b5c7cd",
+   "group_linker_symbols": {
+    "D_8014FC68": "0x8014F998",
+    "EGSDisplayDeletePoly": "0x800129E0",
+    "MenuGlobal_80117688": "0x80117388",
+    "MenuGlobal_80123666": "0x8012334E",
+    "POSITION": "0x80142B90",
+    "TextSetStringIntensity": "0x800AAA54",
+    "gScreenOffset": "0x801217C8",
+    "gTextCamera": "0x80122408",
+    "mCurItem": "0x8014F3F0"
+   },
+   "defines": {
+    "SF3_PAL_MENU_DELTA_B": "0x45C"
+   },
+   "regional_variant": true
+  },
+  {
+   "file": "BIN/MENU.OVL",
    "name": "iLeaveWeapon",
    "source_path": "regional/src/menu/menu_i_leave_weapon.c",
    "manifest": "overlay_ovlb",
@@ -4281,6 +4373,62 @@
   },
   {
    "file": "BIN/MENU.OVL",
+   "name": "iMenuSetOption",
+   "source_path": "regional/src/menu/menu_i_menu_set_option.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x3AE8",
+   "file_offset": "0x3AE8",
+   "link_address": "0x8014A120",
+   "size": 536,
+   "target_sha256": "d1404f2ebb8b657fd563f2a3831e715808911df01b7b8ca114bd0f29883e698c",
+   "group_linker_symbols": {
+    "MenuFunction_00458": "0x80146AB0",
+    "MenuFunction_03A6C": "0x8014A40C",
+    "MenuGlobal_80117688": "0x80117388",
+    "MenuPauseAudio_3E1C": "0x8014A454",
+    "SysSetMusicExciteLevel": "0x80090C1C",
+    "SysSoundGetStereoFlag": "0x8008F430",
+    "iChangeGeneric": "0x80148B3C",
+    "iDrawInstructions": "0x801474D4",
+    "iMenuSelectSlider": "0x801481C4",
+    "iMenuSetOnOffItem": "0x80147EF8",
+    "iMenuVolumeSfx": "0x8014A338",
+    "mCurItem": "0x8014F3F0",
+    "mOptionMenuEntries": "0x8014F50C",
+    "snd_GetGlobalExcite": "0x800FE6C0"
+   },
+   "defines": {
+    "SF3_PAL_MENU_DELTA_B": "0x45C"
+   },
+   "regional_variant": true
+  },
+  {
+   "file": "BIN/MENU.OVL",
+   "name": "iMenuVolumeSfx",
+   "source_path": "regional/src/menu/menu_menu_timed_ambient_sound_3d00.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x3D00",
+   "file_offset": "0x3D00",
+   "link_address": "0x8014A338",
+   "size": 212,
+   "target_sha256": "cf40e77f8eb083591ad3db5c617f118959c2033053ac707e57ff742cb8f4148e",
+   "group_linker_symbols": {
+    "MenuCallee_8008FFC4": "0x8008FF54",
+    "MenuCallee_80090028": "0x8008FFB8",
+    "MenuNative_800681E0": "0x800682C8",
+    "MenuNative_800907A4": "0x80090734",
+    "SysPlaySong": "0x8008F9E8",
+    "menuPlayerActor_8012D79C": "0x8012D484",
+    "menuState_80117688": "0x80117388",
+    "menuTicks_801223B8": "0x801220A0"
+   },
+   "defines": {
+    "SF3_PAL_MENU_DELTA_B": "0x45C"
+   },
+   "regional_variant": true
+  },
+  {
+   "file": "BIN/MENU.OVL",
    "name": "MenuFunction_03A6C",
    "source_path": "src/recovered/menu_peer_3a6c.c",
    "manifest": "overlay_menu_pending",
@@ -4313,6 +4461,30 @@
     "MenuCallee_80090408": "0x80090398",
     "SysPauseXA": "0x80090874"
    }
+  },
+  {
+   "file": "BIN/MENU.OVL",
+   "name": "iMenuOptionVolumeChange",
+   "source_path": "regional/src/menu/menu_i_menu_option_volume_change.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x3E7C",
+   "file_offset": "0x3E7C",
+   "link_address": "0x8014A4B4",
+   "size": 208,
+   "target_sha256": "4db5babd12c044e5b3bbdd4cade245384c9af117774a026eaa5ce40053a37ecb",
+   "group_linker_symbols": {
+    "SysSoundGetMasterVolume": "0x8008F484",
+    "SysSoundIsXAPlaying": "0x8008FFB8",
+    "SysSoundSetMasterVolume": "0x8008F43C",
+    "gInterface": "0x8011716C",
+    "iMenuChangeSlider": "0x80148268",
+    "iMenuVolumeXA": "0x8014A454",
+    "mCurItem": "0x8014F3F0"
+   },
+   "defines": {
+    "SF3_PAL_MENU_DELTA_B": "0x45C"
+   },
+   "regional_variant": true
   },
   {
    "file": "BIN/MENU.OVL",
@@ -4735,6 +4907,30 @@
     "menuSavedWord": "0x8011717C",
     "menuSelectedWord": "0x8014F3E0"
    }
+  },
+  {
+   "file": "BIN/MENU.OVL",
+   "name": "iFlashMapMarkers",
+   "source_path": "regional/src/menu/menu2_i_flash_map_markers.c",
+   "manifest": "overlay_ovlb",
+   "us_file_offset": "0x6A70",
+   "file_offset": "0x6A70",
+   "link_address": "0x8014D0A8",
+   "size": 816,
+   "target_sha256": "2c43adcb87f1c73f175a2ae13f49b2e8cb2bfbe3ed4a32e35314308d4eaa0f48",
+   "group_linker_symbols": {
+    "InterfacePlaceQuad": "0x800590BC",
+    "MenuGlobal_80117688": "0x80117388",
+    "gSysInfo": "0x8012DFAC",
+    "gSystemTick": "0x801220A0",
+    "mCurItem": "0x8014F3F0",
+    "menuLevelInfo_80146AF8": "0x801467E0",
+    "rcos": "0x800F90F8"
+   },
+   "defines": {
+    "SF3_PAL_MENU_DELTA_B": "0x45C"
+   },
+   "regional_variant": true
   },
   {
    "file": "BIN/MENU.OVL",
@@ -5283,6 +5479,44 @@
   },
   {
    "file": "BIN/MENU2.OVL",
+   "name": "iMenuSetMenu",
+   "source_path": "regional/src/menu/menu2_i_menu_set_menu.c",
+   "manifest": "overlay_ovla_menu2",
+   "us_file_offset": "0x11C8",
+   "file_offset": "0x11C8",
+   "link_address": "0x80147800",
+   "size": 744,
+   "target_sha256": "b68ccfd14efddba1db470dd89a5b4cf8a94adc0ec6db0b713b26c7e70944530a",
+   "group_linker_symbols": {
+    "D_801423FC": "0x8014691C",
+    "D_8014AEEC": "0x8014F158",
+    "D_8014B388": "0x8014F5E0",
+    "InterfaceSetMode": "0x80062DF8",
+    "MenuGlobal_80114920": "0x80117388",
+    "MenuGlobal_8014AC30": "0x8014EEC0",
+    "MenuGlobal_8014AC3C": "0x8014EECC",
+    "MenuGlobal_8014AEDC": "0x8014F148",
+    "MenuGlobal_8014B1B4": "0x8014F41C",
+    "SysPlaySong": "0x8008F9E8",
+    "TextRemoveString": "0x800A9C28",
+    "TextRemoveWindow": "0x800A88B0",
+    "TextReplaceString": "0x800AAAAC",
+    "TextSetWindowColor": "0x800A8AC4",
+    "TextSetWindowJustification": "0x800A89D0",
+    "gSystemTick": "0x801220A0",
+    "mCurItem": "0x8014EED0",
+    "mMenuChangeTime": "0x8014F154",
+    "mMenuMode": "0x8014F160",
+    "mMenuModes": "0x8014F168",
+    "mPrevMenuDepth": "0x8014F164"
+   },
+   "defines": {
+    "SF3_PAL_MENU_DELTA_B": "0x45C"
+   },
+   "regional_variant": true
+  },
+  {
+   "file": "BIN/MENU2.OVL",
    "name": "MenuFunction_014B0",
    "source_path": "src/recovered/menu2_function_014b0.c",
    "manifest": "overlay_ovla_menu2",
@@ -5814,6 +6048,32 @@
   },
   {
    "file": "BIN/MENU2.OVL",
+   "name": "iLeaveCentering",
+   "source_path": "regional/src/menu/menu2_i_leave_centering.c",
+   "manifest": "overlay_ovla_menu2",
+   "us_file_offset": "0x35E0",
+   "file_offset": "0x35E0",
+   "link_address": "0x80149C18",
+   "size": 288,
+   "target_sha256": "7f9fea14f1cb620cfda3bcc8fe2c09435486dda1dee039aef6974664a30d9abd",
+   "group_linker_symbols": {
+    "D_8014F758": "0x8014F440",
+    "EGSDisplayDeletePoly": "0x800129E0",
+    "MenuGlobal_80117688": "0x80117388",
+    "MenuGlobal_80123666": "0x8012334E",
+    "POSITION": "0x80142B90",
+    "TextSetStringIntensity": "0x800AAA54",
+    "gScreenOffset": "0x801217C8",
+    "gTextCamera": "0x80122408",
+    "mCurItem": "0x8014EED0"
+   },
+   "defines": {
+    "SF3_PAL_MENU_DELTA_B": "0x45C"
+   },
+   "regional_variant": true
+  },
+  {
+   "file": "BIN/MENU2.OVL",
    "name": "iLeaveWeapon",
    "source_path": "regional/src/menu/menu2_leave_weapon.c",
    "manifest": "overlay_ovla_menu2",
@@ -5938,6 +6198,37 @@
     "menuSelection_8014AC40": "0x8014EED0",
     "snd_GetGlobalExcite": "0x800FE86C"
    }
+  },
+  {
+   "file": "BIN/MENU2.OVL",
+   "name": "iMenuSetOption",
+   "source_path": "regional/src/menu/menu2_i_menu_set_option.c",
+   "manifest": "overlay_ovla_menu2",
+   "us_file_offset": "0x3A28",
+   "file_offset": "0x3A28",
+   "link_address": "0x8014A060",
+   "size": 536,
+   "target_sha256": "4d578c3020c19359aeb6d576df84dde1beb6948ad0c38806ce44d676f4a7568e",
+   "group_linker_symbols": {
+    "MenuFunction_00458": "0x80146A68",
+    "MenuFunction_01860": "0x80147E98",
+    "MenuFunction_03A6C": "0x8014A34C",
+    "MenuFunction_03D5C": "0x8014A394",
+    "MenuGlobal_80117688": "0x80117388",
+    "SysSetMusicExciteLevel": "0x80090C1C",
+    "SysSoundGetStereoFlag": "0x8008F430",
+    "iChangeGeneric": "0x80148AA4",
+    "iDrawInstructions": "0x801474B4",
+    "iMenuSelectSlider": "0x80148164",
+    "iMenuVolumeSfx": "0x8014A278",
+    "mCurItem": "0x8014EED0",
+    "mOptionMenuEntries": "0x8014EFD8",
+    "snd_GetGlobalExcite": "0x800FE6C0"
+   },
+   "defines": {
+    "SF3_PAL_MENU_DELTA_B": "0x45C"
+   },
+   "regional_variant": true
   },
   {
    "file": "BIN/MENU2.OVL",
@@ -6439,6 +6730,30 @@
     "menuSavedWord": "0x8011717C",
     "menuSelectedWord": "0x8014EEC0"
    }
+  },
+  {
+   "file": "BIN/MENU2.OVL",
+   "name": "iFlashMapMarkers",
+   "source_path": "regional/src/menu/menu2_i_flash_map_markers.c",
+   "manifest": "overlay_ovla_menu2",
+   "us_file_offset": "0x6660",
+   "file_offset": "0x6660",
+   "link_address": "0x8014CC98",
+   "size": 816,
+   "target_sha256": "ce7bf880d15468a24cfcaa9da1cfa1e2914aebbe075eec1e548dd3506bb7d3af",
+   "group_linker_symbols": {
+    "InterfacePlaceQuad": "0x800590BC",
+    "MenuGlobal_80117688": "0x80117388",
+    "gSysInfo": "0x8012DFAC",
+    "gSystemTick": "0x801220A0",
+    "mCurItem": "0x8014EED0",
+    "menuLevelInfo_80146AF8": "0x801467E0",
+    "rcos": "0x800F90F8"
+   },
+   "defines": {
+    "SF3_PAL_MENU_DELTA_B": "0x45C"
+   },
+   "regional_variant": true
   },
   {
    "file": "BIN/MENU2.OVL",
