@@ -57970,6 +57970,47 @@
       "source_project": "sf3",
       "name_source": "No SF1/SF2 counterpart (SF3-only interface hide-state-7 animation, inventory unit 0x8005F7A4 second routine); address name kept, no defensible guess.",
       "source_provenance": "Fresh SF3 decompilation in the style of the credited iAnimateIR (same doodad poly helpers). claude match-main round 16. Natural C: no register hints, asm statements, volatile or extra flags; the poly link word is read into a local before the kind store (retail load/store order)."
+    },
+    {
+      "name": "SniperCheckHits",
+      "address": "0x8004A278",
+      "size": 2168,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/sniper_check_hits.c",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "losSortedCount": "0x80122698",
+        "losHitsSorted": "0x80139380",
+        "losBlocker": "0x80122680",
+        "gGobjArray": "0x80121C00",
+        "gameObjectsInfo": "0x80121BFC",
+        "gPlayerInfo": "0x8012D79C",
+        "gMultiPlayerFlag": "0x80122374",
+        "gDifficultyHard": "0x80122388",
+        "gNPCNightVisionStringsOn": "0x80122620",
+        "gSysInfo": "0x8012E2C4",
+        "mpOptionIndex_8012D738": "0x8012D738",
+        "gWeaponPickupAmmo": "0x80132B7C",
+        "sniperTargetLabel": "0x8013C368",
+        "NPCGetSpecialString": "0x80079D24",
+        "HMDLOSLoop": "0x8009AC28",
+        "TextIsStringShowing": "0x800A9E44",
+        "TextChangeStringDuration": "0x800AA4F4",
+        "InterfaceAddMarker": "0x80063900",
+        "iLOSVerifyHits": "0x8009D47C"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "95a3a7f70c739b1a5beb27e0e90c159de8f2ff40b64201efc39718ce42c6e0ac",
+      "source_project": "sf3",
+      "name_source": "SF2 counterpart SniperCheckHits (SF2 0x800490B8, credited in SF2 claude-main sf2_sniper_check_hits.c) with the same call sequence (called from SniperCheckLOS 0x8004AC88)",
+      "source_provenance": "Fresh SF3 C following the SF2 SniperCheckHits logic (SF2 source is register-asm throughout; none used). claude match-main rounds 16-17. FORCED (2 constructs); best natural 8 words (local/r16/sh12.c).",
+      "forced_match": [
+        "register hint $2 on the main-loop hit->type reload (global-alloc allocation order)",
+        "register hint $2 on the penetration-loop hit-id temporary (written-out ShId expansion; register allocation + delay-slot fill)"
+      ]
     }
   ]
 }
