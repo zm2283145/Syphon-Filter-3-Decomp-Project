@@ -24,8 +24,8 @@ void func_800AE268(int32_t id, Obj *o, int32_t s, int32_t b);
 void func_800AD698(int32_t id, Obj *o, int32_t n);
 void func_80046EE8(int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f, int32_t g, int32_t h);
 void func_800AD7E8(int32_t id, int32_t t);
-void func_800AEC48(int32_t a, int32_t b);
-void func_800AE6C0(int32_t a, int32_t i, int32_t k);
+uint8_t PickupObjectTake(int32_t id, uint8_t manual);
+void PickupItemFromCrateComplete(int32_t id, int32_t index, int32_t arg);
 void func_80018384(Sub8 *p);
 void func_8016733C(Obj *o, int32_t k, int32_t s);
 
@@ -106,13 +106,13 @@ void PICKUPObjDispatch(Msg *m)
             }
         }
     } else if (msg == 20 || msg == 21) {
-        func_800AEC48(m->a4, 1);
+        PickupObjectTake(m->a4, 1);
         if (kind == 0x49) {
             i = obj->u.s.type;
-            func_800AE6C0(m->a4, i, kind);
+            PickupItemFromCrateComplete(m->a4, i, kind);
             while ((i = D_80121BFC[i].next) != -1) {
                 if (!(D_80121C00[i]->u.s.fl & 0x20))
-                    func_800AE6C0(m->a4, i, D_80121BFC[i].kind);
+                    PickupItemFromCrateComplete(m->a4, i, D_80121BFC[i].kind);
             }
         }
         fl = obj->u.s.fl;

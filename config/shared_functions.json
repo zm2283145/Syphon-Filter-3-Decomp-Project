@@ -55611,8 +55611,8 @@
         "func_800AD698": "0x800AD698",
         "func_80046EE8": "0x80046EE8",
         "func_800AD7E8": "0x800AD7E8",
-        "func_800AEC48": "0x800AEC48",
-        "func_800AE6C0": "0x800AE6C0",
+        "PickupObjectTake": "0x800AEC48",
+        "PickupItemFromCrateComplete": "0x800AE6C0",
         "func_80018384": "0x80018384",
         "func_8016733C": "0x8016733C",
         "D_80121BFC": "0x80121BFC",
@@ -58696,10 +58696,55 @@
       "target_sha256": "c5f9e2912c7e72c316f5fdcdea0d87ef7ef320539b7960ac609704d04b36c31f",
       "source_project": "sf3",
       "name_source": "SF2 iInterfaceDoScope (SF2 claude-match-main sf2_interface_do_scope.c, same routine; REMAINING-US twin SF2 0x8005E8D8); the SF3 iInterfaceSetScopeDoodads row already links iInterfaceDoScope at 0x80063358.",
-      "source_provenance": "Fresh SF3 C (claude match-main rounds 21-22), delivered CLEAN; flagged forced by the publisher (r9): constants held in locals w/h, x/y reused as the divisor 4 / multiplier 10 holders with w2/h2 copies (each plain rewrite tested, none exact). Not flagged: (factor << 3) / 4 shift spelling, factor re-read after iModifyTargetAnimateFactor, ScCorners inline helper (used 4x), file-local ScPlayer/ScText views. --expand-div assembler flag as in i_interface_set_scope_doodads.",
+      "source_provenance": "Fresh SF3 C (claude match-main rounds 21-22), delivered CLEAN; FORCED per orchestrator ruling (publisher r10): the coordinate temporary y reused for the unrelated divisor 4 and multiplier 10, plus w2/h2 copies that exist only because x/y are reused (each plain rewrite tested, none exact). Borderline, not flagged: w = 7 / h = 6 named dimensions (retail mult by li-loaded register), (factor << 3) / 4 shift spelling, factor re-read after iModifyTargetAnimateFactor, ScCorners inline helper (used 4x), file-local ScPlayer/ScText views. --expand-div assembler flag as in i_interface_set_scope_doodads.",
       "forced_match": [
-        "constant locals: w = 7 and h = 6 so the four endpoint scalings mult by an li-loaded register as retail does; literal 7 / 6 are shift-synthesised and the routine does not match",
-        "reused temporaries: the coordinate temporary y holds the divisor 4 and the multiplier 10, and w2/h2 copy x/y, to reproduce retail's div/mult by register and its t0/a3 allocation; literals or separate variables do not match"
+        "reused temporaries: the coordinate temporary y holds the unrelated divisor 4 and then the multiplier 10, and w2/h2 copy x/y only because x/y are reused, to reproduce retail's div/mult by register and its t0/a3 allocation; literals or separate variables do not match"
+      ]
+    },
+    {
+      "name": "iJoystickUpdateCamera",
+      "address": "0x80053954",
+      "size": 4516,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/i_joystick_update_camera.c",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gMultiPlayerFlag"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "D_8010D0A8": "0x8010D0A8",
+        "gMultiPlayerFlag": "0x80122374",
+        "SniperModeHasZoomScope": "0x8004C090",
+        "SniperModeHasScope": "0x8004C0AC",
+        "EGSDeviceControllerRead": "0x80022A60",
+        "CameraShiftTarget": "0x8002FD4C",
+        "CameraSetTarget": "0x8002FCD0",
+        "LOSGetGobjLOSTestPoint": "0x80058524",
+        "LOSOverride": "0x80085B44",
+        "CASRequestAction": "0x80043DC4",
+        "iJoystickHandleTransitionToCameraBehindTheBack": "0x80054AF8",
+        "ratan2": "0x800F2FC0",
+        "EGSMathFIXMul": "0x80010654",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "iJoystickUpdateTargetAngle": "0x80054BC4",
+        "iJoystickAdjustCameraPitchAndDistance": "0x80055108",
+        "iJoystickAdjustCameraLag": "0x80055240"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "049784df66f3046bfa8de93bf80fed5d8c65aff0cb1ebb07443269b5bdfc04a2",
+      "source_project": "sf3",
+      "name_source": "SF2 iJoystickUpdateCamera (SF2 SYPHON.MAP name; SF2 twin 0x800523F4, same 4,516 B, matched by SF2 matcher B 1a4f2e43; REMAINING-US twin SF2 proto 0x80050068 probable 0.78). The SF3 iJoystickHandleDirectionalInput row already links iJoystickUpdateCamera at 0x80053954 (stage range [0x80053954,0x80054AF8)).",
+      "source_provenance": "Fresh SF3 C (claude match-main round 23), structure cross-checked with the SF2 matcher-B twin source. Honest struct views for the joystick/camera/channel records used for every access. FORCED (8 constructs, FORCED comments in the source); no asm statements, volatile or extra flags (the SF2 twin needed an empty asm barrier for the dead STATE[12] load; here an identical-arm speed selection reproduces it). Best natural form (no forced constructs, scalar rate/along/across): 4476 bytes (r23 jc4), not matching; with all but the register hint: 4516 B, 16 words (s6/s7 swap).",
+      "forced_match": [
+        "unused frame-padding local (1: int32_t spare; (void)&spare; reserves the retail slot sp+104 before rate)",
+        "address-taking for stack-slot shaping (2: inline JcScale(&rate, a) keeps rate in the frame at sp+108; inline JcDot(.., &along/&across) keeps along/across at sp+160/164)",
+        "identical-arm conditional that only steers (1: if (AIMING && STATE[12] in {1,2,9}) speed = JC_AIM_SPEED; else speed = JC_RUN_SPEED; both 0x4C000 - leaves the dead lbu of STATE[12] and blocks CSE folding speed * 3 / 2)",
+        "single-use temporaries that only reorder (3: sx = stick->x before the facing test; active = chan->active between the limits.y/limits.z stores; fov = limits.x so limits.x loads first)",
+        "register hint (1: register int32_t anim __asm__(\"$22\"); global-alloc priority tie otherwise gives scope s6/anim s7)"
       ]
     },
     {
