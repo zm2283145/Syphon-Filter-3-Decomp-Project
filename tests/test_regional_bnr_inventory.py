@@ -57,10 +57,17 @@ class RegionalBnrInventoryTests(unittest.TestCase):
     def test_conflicting_main_word_and_unmoved_helper_evidence_is_rejected(self):
         providers = ledger_for(select([])[0])["functions"]
         shared = bnr_reference_rows()
-        for symbol in ("gGobjArray", "EGSMathFIXMul"):
+        for symbol in ("gGobjArray", "EGSMathFIXMul", "gCobjDummySector_Gobj", "CobjRemoveBulletCollisionBoxGobj"):
             conflict = {"group_linker_symbols": {symbol: "0x80000000"}, "name": "Other"}
             with self.subTest(symbol=symbol), self.assertRaisesRegex(ValueError, "Inconsistent BNR reference"):
                 regional_bindings([*providers, conflict], shared)
+
+    def test_collision_pair_requires_exact_second_boundary(self):
+        providers = ledger_for(select([])[0])["functions"]
+        shifted = [dict(p, address=hex(int(p["address"], 16) + 4)) if p["name"] == "CobjInit" else p
+                   for p in providers]
+        with self.assertRaisesRegex(ValueError, "collision wrapper boundaries"):
+            regional_bindings(shifted, bnr_reference_rows())
 
     def test_unlinked_proofs_only_accept_address_independent_bodies(self):
         scope = {"module": "OBJ_A.BNR", "file": "BNR/OBJ_A.BNR",

@@ -30,7 +30,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from bootstrap_matching import bootstrap, linux_run  # noqa: E402
 from elf32 import function_bytes, write_text_elf  # noqa: E402
 from bnr_inventory import OUTPUT as BNR_INVENTORY, report_payloads  # noqa: E402
-from match_bnr_modules import (bnr_modules, build_worker, local_call_targets,
+from match_bnr_modules import (BNR_SCOPE, bnr_modules, build_worker, direct_call, local_call_targets, word,
                                owned_body, verify_body, verify_main_reference, verify_parts_callback,
                                verify_parts_consumer, verify_relative_entry, verify_timer_entry)  # noqa: E402
 from match_shared import load_manifest  # noqa: E402
@@ -53,7 +53,11 @@ BSS_OWNERS = {"gExeTick": "GameSysIsTime", "gPlayerInfo": "EGSDisplaySplitScreen
               "sf3SnowActive": "PlayerLandCASAnimCB"}
 BSS_ALIASES = {"sf3SnowParticleGroup": "D_80122554", "sf3SnowActive": "D_80122578"}
 FIXED_HELPERS = ("EGSMathFIXMul", "EGSMathFIXDiv")
+COLLISION_PAIR = ("CobjRemoveBulletCollisionBoxGobj", "CobjRemoveWindowGobj")
+SHATTER = "ParticleGlassPaneWallShatter"
 BOUNDED_HELPERS = {
+    SHATTER: dict(caller="ParticleGlassPaneWall", call_offset=268,
+                  preceding="particleMakeMask", following="ParticleGlassPaneWall"),
     "DamageGOBJ": dict(caller="PlayerKnifeTaserCAS", call_offset=160,
                        preceding="DamageShowObjectBulletHole", following="DamageDestroyImmediately"),
     "ObjectSetLightState": dict(caller="ObjectBlinkingLightUpdateForShow", call_offset=84,
@@ -79,8 +83,10 @@ def digest(version):
     rows = regional_bnr_rows(info, report_scopes(info)[0])
     if rows:
         paths.extend([BNR_MATCHES, ROOT / "tools/match_bnr_modules.py"])
-        h.update(json.dumps(bnr_reference_rows(), sort_keys=True).encode())
+        shared = bnr_reference_rows()
+        h.update(json.dumps(shared, sort_keys=True).encode())
         paths.extend(sorted({ROOT / row["source_path"] for row in rows}))
+        paths.extend(ROOT / shared[name]["source_path"] for name in COLLISION_PAIR)
         h.update(json.dumps(rows, sort_keys=True).encode())
     for path in paths:
         h.update(path.relative_to(ROOT).as_posix().encode() + b"\0"
@@ -140,8 +146,10 @@ def bnr_reference_rows():
     names.update(BOUNDED_HELPERS)
     names.update(proof["caller"] for proof in BOUNDED_HELPERS.values())
     names.update(BSS_OWNERS.values())
+    names.update((*COLLISION_PAIR, "NPCDeactivate", "CobjInit", "iCobjRemove"))
     names.add("iSysDisplayWindows")
     shared = {r["name"]: r for r in load_manifest()["functions"] if r["name"] in names}
+    shared[SHATTER] = json.loads(BNR_SCOPE.read_bytes())["main_references"][SHATTER]
     shared["rand"], = [r for r in sdk_manifest()["functions"] if r["symbol"] == "rand"]
     return shared
 
@@ -153,6 +161,8 @@ def regional_bindings(providers, shared):
     owners = dict.fromkeys(FIXED_HELPERS, "EGSMathFIX_VectorScaleToLength")
     owners.update({symbol: proof["caller"] for symbol, proof in BOUNDED_HELPERS.items()})
     owners["rand"] = "iSysDisplayWindows"
+    owners[COLLISION_PAIR[0]] = "NPCDeactivate"
+    owners["gCobjDummySector_Gobj"] = "CobjInit"
     for symbol, owner in {**WORD_OWNERS, **BSS_OWNERS, **owners}.items():
         us, pal = shared[owner], by_name[owner]
         label = BSS_ALIASES.get(symbol, symbol)
@@ -166,6 +176,17 @@ def regional_bindings(providers, shared):
                 or (symbol in BOUNDED_HELPERS or symbol == "rand") and old != shared[symbol]["address"]):
             raise ValueError(f"Inconsistent BNR reference: {symbol}")
         bindings[symbol, old] = address
+    # Both wrappers have the same relocation-masked shape. Require the owned
+    # caller, both boundaries and independent full C links, not a scan order.
+    bullet, window = COLLISION_PAIR
+    before = by_name["CobjRemoveCollisionBoxGobj"]
+    start = int(before["address"], 16) + before["size"]
+    second = start + shared[bullet]["size"]
+    if (int(bindings[bullet, shared[bullet]["address"]], 16) != start
+            or second + shared[window]["size"] != int(by_name["CobjInit"]["address"], 16)
+            or by_name["iCobjRemove"]["us_address"] != shared["iCobjRemove"]["address"]):
+        raise ValueError("Inconsistent regional collision wrapper boundaries")
+    bindings[window, shared[window]["address"]] = f"0x{second:08X}"
     return bindings
 
 
@@ -232,14 +253,14 @@ def bnr_match_rows(scopes, allowlist, modules, providers=(), bindings=None):
                 symbols = {}
                 for symbol, us_address in row["linker_symbols"].items():
                     external = (symbol in words or symbol in bss or symbol == "rand"
-                                or symbol in FIXED_HELPERS or symbol in BOUNDED_HELPERS)
+                                or symbol in FIXED_HELPERS or symbol in BOUNDED_HELPERS or symbol in COLLISION_PAIR)
                     table = (bindings or {}) if external else main
                     if (symbol, us_address) not in table:
                         raise ValueError(f"Unverified regional MAIN provider: {symbol} at {us_address}")
                     symbols[symbol] = table[symbol, us_address]
                 targets = local_call_targets(row, functions, int(scope["code_end"], 16))
                 bounded = {}
-                for symbol in calls.intersection(BOUNDED_HELPERS):
+                for symbol in calls.intersection(set(BOUNDED_HELPERS) | set(COLLISION_PAIR)):
                     if symbol not in references:
                         raise ValueError(f"Missing regional BNR provider fingerprint: {symbol}")
                     bounded[symbol] = references[symbol]
@@ -295,10 +316,18 @@ def verify_bnr_references(version, ledger, raw, rows):
         owned_body(native, shared[name])
     providers = {p["name"]: dict(p, linker_symbols=p.get("group_linker_symbols", {}))
                  for p in ledger["functions"]}
+    _, caller = owned_body(native, providers["NPCDeactivate"])
+    bullet = providers["NPCDeactivate"]["linker_symbols"][COLLISION_PAIR[0]]
+    if word(caller, 500) != direct_call(int(bullet, 16)):
+        raise ValueError("Invalid regional collision wrapper caller")
     for row in rows:
         if "rand" in row["call_sites"]:
             owned_body(native, dict(shared["rand"], address=row["linker_symbols"]["rand"]))
         for symbol, fingerprint in row.get("bounded_helpers", {}).items():
+            if symbol in COLLISION_PAIR:
+                owned_body(native, dict(shared[symbol], address=row["linker_symbols"][symbol],
+                                        target_sha256=fingerprint))
+                continue
             proof = dict(BOUNDED_HELPERS[symbol], address=row["linker_symbols"][symbol],
                          size=shared[symbol]["size"], target_sha256=fingerprint)
             verify_main_reference(symbol, proof, providers, native)
@@ -313,6 +342,27 @@ def verify_bnr_references(version, ledger, raw, rows):
     return verify_parts_consumer(native, consumer)
 
 
+def verify_collision_links(version, rows):
+    from match_regional import compile_object, link, us_groups
+
+    shared = bnr_reference_rows()
+    providers = {p["name"]: p for p in ledger_for(version)["functions"]}
+    bindings = regional_bindings(list(providers.values()), shared)
+    manifest, groups = us_groups()
+    for name in COLLISION_PAIR:
+        owner = shared[name]
+        group, = [g for g in groups if g["source_path"] == owner["source_path"]]
+        sector = "gCobjDummySector_Gobj"
+        symbols = {"iCobjRemove": providers["iCobjRemove"]["address"],
+                   sector: bindings[sector, owner["linker_symbols"][sector]]}
+        address = int(bindings[name, owner["address"]], 16)
+        obj, asm = compile_object(manifest, group)
+        _, body = link(obj, asm, group, address, symbols, BUILD / version["version"] / "references" / name)
+        hashes = {r["bounded_helpers"][name] for r in rows if name in r.get("bounded_helpers", {})}
+        if hashes != {sha(body)}:
+            raise ValueError(f"Regional collision provider differs: {name}")
+
+
 def build_bnr(version):
     if os.name == "nt":
         linux_run(["python3", "regional/tools/report_regional.py", "--build-bnr",
@@ -320,6 +370,7 @@ def build_bnr(version):
         return
     grouped = defaultdict(list)
     rows = regional_bnr_rows(version, report_scopes(version)[0])
+    verify_collision_links(version, rows)
     for row in rows:
         grouped[row["module_id"]].append(row)
     modules = [dict(m, functions=grouped[m["id"]]) for m in bnr_modules() if m["id"] in grouped]
