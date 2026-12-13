@@ -58817,6 +58817,32 @@
           "0x80084EC0"
         ]
       ]
+    },
+    {
+      "name": "iFaceListAddCollisionBox",
+      "address": "0x8009DA98",
+      "size": 3640,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/face_list_add_collision_box.c",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "EGSMathFIXMul": "0x80010654",
+        "AnimFaceCalculateUnitNormal": "0x8009D798",
+        "AddFaceToFaceList": "0x8009D8A0",
+        "iFaceListCalculateHumanBox": "0x8009D8E0"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "target_sha256": "c9f1d0ac86438ff897e4d979bc3fa14d8cc834ab4085de2cc030ee34fc5c859e",
+      "source_project": "sf2",
+      "name_source": "SF2 verified twin iFaceListAddCollisionBox (SF2 0x8009B180, SYPHON.MAP name; same 3640-byte body and callees iFaceListCalculateHumanBox/EGSMathFIXMul/AnimFaceCalculateUnitNormal/AddFaceToFaceList)",
+      "source_provenance": "Ported from MIT SF2 claude-main src/recovered/sf2_face_list_add_collision_box.c (SF2 publisher fresh C, 1 forced construct). SF3 change: face-list table at object->[32]->[288] (SF2 +264). claude match-ovl round 18. --expand-div for the inlined iCollisionSwap division. FORCED 1: single-use pointer local p in the simple-branch pad loop (plain form 3632 B; reusing v: 4 words).",
+      "forced_match": [
+        "single-use pointer local p in the simple-branch pad loop (plain table->verts[..][x][y][z].pad = 0 strength-reduces the z index: 3632 B; reusing the v pointer: 4 register words)"
+      ]
     }
   ]
 }
