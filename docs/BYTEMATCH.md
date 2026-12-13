@@ -260,12 +260,12 @@ in the report, and progress notes give them separately from clean C. Rows withou
 
 ### C with original inline asm (orchestrator ruling under the owner's rule, 2026-12-13)
 
-Inline asm is allowed only where the original used it. The original source switched to the scratchpad stack with asm
-macros (the SF1 prototype `scratch.h`: `SPAD_ENTER`/`SPAD_LEAVE` for the switch alone, `SCRATCH_CALLn` for the switch,
-argument moves, `jal` and restore); C cannot produce `lui $at,0x1F80; sw $sp,n($at); lui $sp,0x1F80; ori $sp,$sp,n ...
-lw $sp,n($sp)`. A row reproducing such a block carries `"original_inline_asm": "scratchpad_stack_switch"` (switch only)
-or `"scratch_call"` (switch + argument moves + `jal` + restore) and `"original_inline_asm_ranges"` (half-open retail
-ranges in the row's address space). The asm may contain nothing else; the rest of the routine is plain C, and any other
-steering makes the row forced as well. `tools/audit_forced.py` checks the fields, decodes every retail word in the
-ranges when the extracted image is present locally, and totals this category separately from clean C, forced C and
-hand-written asm.
+Inline asm is allowed only where the original used it. C cannot move `$sp`, so the switch to the scratchpad stack
+(`lui $at,0x1F80; sw $sp,n($at); lui $sp,0x1F80; ori $sp,$sp,n ... lw $sp,n($sp)`) must have been asm in the original
+too. A row whose asm is exactly those switch instructions carries `"original_inline_asm": "scratchpad_stack_switch"`
+and `"original_inline_asm_ranges"` (half-open retail ranges in the row's address space); the rest of the routine is
+plain C and the row is totalled as its own category, separate from clean C, forced C and hand-written asm. Putting the
+argument moves, the `jal` and the restore inside the asm as well (`"original_inline_asm": "scratch_call"`) is not
+evidenced as original: such a row is forced C, must name the construct `scratch_call_asm` in `forced_match`, and is
+totalled as forced. `tools/audit_forced.py` checks the fields and, when the extracted retail image is present locally,
+decodes every word in the ranges against the declared form.

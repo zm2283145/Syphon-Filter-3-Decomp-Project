@@ -6,18 +6,19 @@ dummy argument) may be credited as a last resort. Its manifest row must carry
 "forced_match": [one description per construct] and its source must carry a "FORCED:"
 comment.
 
-C with original inline asm: the original source switched to the scratchpad stack with
-asm macros (SF1 prototype scratch.h: SPAD_ENTER/SPAD_LEAVE for the switch alone,
-SCRATCH_CALLn for switch + argument moves + jal + restore). C cannot produce those
-instructions, so a row may carry
-    "original_inline_asm": "scratchpad_stack_switch" | "scratch_call",
+C with original inline asm: C cannot move $sp, so the original must have switched to
+the scratchpad stack with asm. A row may carry
+    "original_inline_asm": "scratchpad_stack_switch",
     "original_inline_asm_ranges": [["0xSTART", "0xEND"], ...]
-with half-open ranges in the row's own address space (MAIN address, or overlay file
-offset). The ranges must lie inside the routine. When the retail image is present
-(../../analysis/retail/extracted, local only) every word in a range is decoded and must be
-one of the macro's instructions: the switch (lui $at/$sp,0x1F80; sw $sp,n($at);
-ori $sp,$sp,n; lw $sp,n($sp)) and, for scratch_call only, moves/constant loads into
-$a0-$a3, jal and nop. This tool prints the totals reported separately from clean C. It
+when its asm is the switch alone (lui $at/$sp,0x1F80; sw $sp,n($at); ori $sp,$sp,n;
+lw $sp,n($sp)); it is totalled as its own category. The whole call sequence inside asm
+("original_inline_asm": "scratch_call": switch + argument moves/constant loads into
+$a0-$a3 + jal + nop + restore) is NOT original inline asm: such a row must also be forced
+(forced_match naming the construct "scratch_call_asm") and is totalled as forced. Ranges are
+half-open in the row's own address space (MAIN address, or overlay file offset) and must
+lie inside the routine. When the retail image is present (../../analysis/retail/extracted,
+local only) every word in a range is decoded and must belong to the declared form.
+This tool prints the totals reported separately from clean C. It
 does not change any credit.
 """
 import json
@@ -109,6 +110,8 @@ def check_inline(row, where, errors, cache):
     if ranges is None:
         errors.append(f"{where}: original_inline_asm_ranges must be a non-empty list of [start, end) hex pairs")
         return
+    if kind == "scratch_call" and not any("scratch_call_asm" in str(x) for x in row.get("forced_match") or []):
+        errors.append(f"{where}: scratch_call asm is forced C: forced_match must name scratch_call_asm")
     origin = row.get("address") or row.get("file_offset")
     size = int(row.get("size", 0))
     if origin is not None:
