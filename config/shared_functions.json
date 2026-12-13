@@ -58011,6 +58011,30 @@
         "register hint $2 on the main-loop hit->type reload (global-alloc allocation order)",
         "register hint $2 on the penetration-loop hit-id temporary (written-out ShId expansion; register allocation + delay-slot fill)"
       ]
+    },
+    {
+      "name": "EGSMathINT_Solve3LinearEquationsIn3Unknowns",
+      "address": "0x80023DA8",
+      "size": 1772,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/egs_math_solve3_linear_equations.c",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "EGSMathINT_ValueGetScaleForMultiplication": "0x80023D40"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "489d4bf83ecb01a36f919a98beb38d3f08a612262f27060c48645788521970a0",
+      "source_project": "sf3",
+      "name_source": "SF2 counterpart EGSMathINT_Solve3LinearEquationsIn3Unknowns (same size and code shape; name already used by SF3 callers in config)",
+      "source_provenance": "Fresh SF3 C (SF2 source is ~100 asm statements; none used). claude match-main rounds 16-17. Matrix parameter non-const. FORCED (1 construct); best natural 3 words (local/r17/so52.c, store order) / 31 words with retail store order (local/r17/so49.c).",
+      "forced_match": [
+        "register hint $20 on y_rhs (global-alloc priority 0.4242 vs matrix pointer 0.4235 gives the s3/s4 swap)"
+      ]
     }
   ]
 }
