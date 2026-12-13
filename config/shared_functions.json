@@ -58197,6 +58197,38 @@
         "register variable binding (1: block-local off = id * 4 in $2 before the gGobjArray load)",
         "empty asm statement (1: volatile keep-live use of off, keeps stop = 0 ahead of the gGobjArray load as in retail)"
       ]
+    },
+    {
+      "name": "CollisionPhysicsGobj_DetectorMotion",
+      "address": "0x80099420",
+      "size": 1652,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/collision_physics_gobj_detector_motion.c",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "iCollisionGobjGetRelativeVelocityAndRelativeForce": "0x8009829C",
+        "iCollisionPhysicsGobjGetPush": "0x800985A4",
+        "iCollisionGetNormalAndTangentForces": "0x800975C4",
+        "iCollisionPhysicsVectorProjectOnFaces": "0x80098E18",
+        "EGSMathFIXMul": "0x80010654",
+        "iCollisionPhysicsFaceGetFrictionForceValue": "0x80099024",
+        "iCollisionPhysicsGetKineticFrictionForce": "0x80099078",
+        "iCollisionPhysicsApplySquish": "0x8009916C",
+        "PhysicsGobjRegisterForce": "0x8003A6E0"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "134e57fb60407b3dcc5d318d189d2156274b1766028dd4e86c6bb2c48624f731",
+      "source_project": "sf3",
+      "name_source": "SF2 twin CollisionPhysicsGobj_DetectorMotion (SF2 claude-main 0x80096CD8, 1652 B, same 11 callees) and SF1 CollisionPhysicsGobj_DetectorMotion",
+      "source_provenance": "Fresh SF3 decompilation with the SF2/SF1 logic as a guide (SF2 source is register-asm throughout, not used). claude match-ovl round 14. FORCED (owner rule 2026-12-13): one parameter-copy local.",
+      "forced_match": [
+        "duplicate alias local (1: faces = contacts parameter copy, moves the a3 copy out of the entry block as in retail)"
+      ]
     }
   ]
 }
