@@ -57420,6 +57420,30 @@
       "forced_match": [
         "constant-holding assignments (rx = 150; ry = 165; angle = -2048; angle = 553) one statement before the arithmetic that uses them"
       ]
+    },
+    {
+      "name": "iCollisionWall_SeparatedOutToFitOnStack",
+      "address": "0x800BB2AC",
+      "size": 1872,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/i_collision_wall_separated_out_to_fit_on_stack.c",
+      "linker_symbols": {
+        "D_8012A574": "0x8012D79C",
+        "D_8012AAD0": "0x8012DD30",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "OuterProduct0": "0x800F3E18",
+        "iCollisionZeroVector": "0x8010E1BC"
+      },
+      "target_sha256": "2ba75f1e3149e16b52cf7a7d3f75ca88db3582fd8f79ec5330ae85b1a508f2ae",
+      "source_project": "sf2",
+      "source_commit": "c7c3889",
+      "name_source": "SF2 SYPHON.MAP name; SF2 retail disc1 0x800B80F4 has the same 1,872-byte normalized shape (1.0); the routine is unchanged apart from the player-record offset.",
+      "source_provenance": "Ported from MIT SF2 main c7c3889 src iCollisionWall_SeparatedOutToFitOnStack (heavily forced SF2 form). Only change: player record read at +244 (SF2 +220), as in the other SF3 player-info ports. FORCED per owner rule 2026-12-13 (last resort): natural rewrites without the barrier differ in 401 words, without the dot-product bindings in 4 words. Restricted match_shared build EXACT.",
+      "forced_match": [
+        "register variable bindings (5: dot-product temporaries $2/$3/$4, alignment tag $2)",
+        "empty asm statement with memory clobber (alignment tag computed before the mode load)",
+        "hand-computed byte-offset accessor macros (PTR/W/H)"
+      ]
     }
   ]
 }
