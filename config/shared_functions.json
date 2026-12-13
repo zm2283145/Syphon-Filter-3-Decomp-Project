@@ -57629,6 +57629,68 @@
         "duplicate extern alias (1: primaryPlayer for gPlayerInfo at 0x8012D79C)",
         "empty asm statement (1: keep-live of the spilled multiplayer byte with memory clobber)"
       ]
+    },
+    {
+      "name": "CAMERAObjDispatch",
+      "address": "0x80039C18",
+      "size": 2524,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/camera_obj_dispatch.c",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--gp-store-load-hazard",
+        "--absolute-externs=gGobjArray,gameObjectsInfo,gPlayerInfo,sf_gPlayer2Info,gPlayerCameraF8,gMissionFailed,gMultiPlayerFlag,sf_sys_demo_flag_8011F684,sf_camera_fade_flag_8011f650,particleTaserState"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gGobjArray": "0x80121C00",
+        "gameObjectsInfo": "0x80121BFC",
+        "gPlayerInfo": "0x8012D79C",
+        "sf_gPlayer2Info": "0x8012DD30",
+        "gPlayerCameraF8": "0x8012D894",
+        "gMissionFailed": "0x80122390",
+        "gMultiPlayerFlag": "0x80122374",
+        "sf_sys_demo_flag_8011F684": "0x801223D4",
+        "sf_camera_fade_flag_8011f650": "0x801223A0",
+        "mScriptedCamInUse": "0x80122330",
+        "mFadeGobjID": "0x80122334",
+        "mFadeCameraFlag": "0x80122338",
+        "mStartCamID": "0x8012233C",
+        "particleTaserState": "0x80122514",
+        "iGameCamFadeStartCB": "0x8003993C",
+        "iEndScriptedCam": "0x80039AE4",
+        "PlayerCleanupBeforeNastiness": "0x8003B320",
+        "WeaponTaser": "0x80066E58",
+        "CASRequestAction": "0x80043DC4",
+        "InterfaceSetMode": "0x80062D10",
+        "InterfaceSetDoneCallback": "0x800592A4",
+        "InterfaceForceOff": "0x80058EE4",
+        "UseRemoveUseStringsForScriptCamBegin": "0x800ADB30",
+        "JoystickSetCamtrollerModeScripted": "0x80057B84",
+        "iGameCameraScriptedCamSetupPath": "0x80039354",
+        "sf_func_80039534": "0x80039534",
+        "GameCameraGetCurrentPosition": "0x80031F2C",
+        "GameCameraGetTargetPosition": "0x80031F78",
+        "SysSoundIsXAPlaying": "0x80090028",
+        "SysPostMessage": "0x8002B608",
+        "EGSMemMalloc": "0x80026274",
+        "EGSFrameCreate": "0x800247A4",
+        "EGSFrameSetMatrix": "0x800254EC",
+        "PathSetupEX_NoMoveInfo": "0x8016946C"
+      },
+      "rdata_address": "0x8010C1B8",
+      "rdata_sha256": "4c05d2a0036c170e8a8cedab8f8962d003b691b6e32b0ca3b8d27c481a3a171f",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "91014f8e6f4db30c211932faef1130fd41fa935ab950e0b524fcb0975a8bfa7b",
+      "source_project": "sf2",
+      "name_source": "SF2 verified twin (SF2 0x80038DD0 CAMERAObjDispatch, SYPHON.MAP name; same 42-entry message switch, SF3 adds the taser shutdown, the >= 10 fade test and the case-43 fade guard).",
+      "source_provenance": "Adapted from MIT SF2 src/recovered/sf2_sweep_round37.c (claude/sf2-match-main 4bf8870a): SF3 offsets, interface modes 12/11, WeaponTaser call, case-43 fade 5/15 guard; absolute globals through --absolute-externs; --gp-store-load-hazard keeps the retail load-delay nop before the mStartCamID store. claude match-main round 13. FORCED (owner rule 2026-12-13): 1 register hint + 1 empty asm keep-live (SF2 had the same two).",
+      "forced_match": [
+        "register variable binding (1: never-set noMove flag in $20/s4)",
+        "empty asm statement (1: keep-live use of noMove after its test)"
+      ]
     }
   ]
 }
