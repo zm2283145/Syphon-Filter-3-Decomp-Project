@@ -58285,7 +58285,12 @@
       "target_sha256": "61df2e60ba393d6a1e009a6432c2b1eee5e609cd8c823eee7564e4c6c59b228c",
       "source_project": "sf3",
       "name_source": "Address name kept: SF2 counterpart is SF2 0x80035944 (camera target collision offset update), but the SF3 config already names the 0x80036380 stub iGameCameraUpdateTargetCollisionOffset (and iGameCameraModeUpdateTargets binds that name to 0x80036390), so no unique name is claimed here.",
-      "source_provenance": "Fresh SF3 decompilation following the SF2 0x80035944 logic (SF2 source is heavily forced; none used). claude match-main rounds 17-18. Natural C: no register hints, asm statements, volatile or extra flags; SfCoCam struct view for the per-mode table, CoBasis inline helper for EGSGeometry_VectorToRotationMatrix, if/else pivot sign tests."
+      "source_provenance": "Fresh SF3 decompilation following the SF2 0x80035944 logic (SF2 source is heavily forced; none used). claude match-main rounds 17-19. FORCED (3 constructs, FORCED comments in the source); otherwise no register hints, asm statements, volatile or extra flags; SfCoCam struct view for the per-mode table, if/else pivot sign tests. Best natural form (direct EGSGeometry_VectorToRotationMatrix call): 1664 bytes, not matching.",
+      "forced_match": [
+        "scheduling wrapper (1: one-line static inline CoBasis(axis, &matrix) around EGSGeometry_VectorToRotationMatrix; the substituted argument makes the hit block recompute &matrix like retail; direct call gives 1664 bytes)",
+        "stack-slot union (1: union { SfCoVec v; struct { SfCoSVec angles, scratch; } s; } temp - the int work vector and two short angle vectors share the sp+152 slot; separate locals do not match)",
+        "write through a mismatched type (1: '*(SfCoVec *)&threshold = VEC(settings, 2004)' stores a 16-byte vector into the 4-byte int slot at sp+240, overrunning into the s0/s1 save slots exactly as retail does; a real vector local changes the frame)"
+      ]
     }
   ]
 }

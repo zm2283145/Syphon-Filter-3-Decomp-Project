@@ -1,10 +1,11 @@
 /* sf_func_80036390 (SF3 US 0x80036390, 1660 bytes): game-camera target collision offset update.
  * SF2 counterpart: SF2 0x80035944 (credited in SF2 claude-main with heavy forcing; not used here). SF3 calls the
  * 0x80036380 stub (config name iGameCameraUpdateTargetCollisionOffset) where SF2 calls CameraAdjustMultiplayerCollision.
- * Fresh natural C (claude match-main rounds 17-18): no register hints, asm statements, volatile or extra flags.
- * Notes: the per-mode table is read through the SfCoCam struct view (camera + mode*60 operand order); the axis
- * rotation matrix call goes through the CoBasis inline helper (its argument is substituted, so the hit block
- * recomputes &matrix like retail); the pivot sign tests are if/else statements.
+ * Fresh SF3 C (claude match-main rounds 17-19). FORCED MATCH (3 constructs, all marked FORCED below and listed in the
+ * manifest row's forced_match): the CoBasis scheduling wrapper, the temp stack-slot union and the threshold vector write
+ * through a 4-byte int. No register hints, asm statements, volatile or extra flags.
+ * Notes: the per-mode table is read through the SfCoCam struct view (camera + mode*60 operand order); the pivot sign
+ * tests are if/else statements.
  */
 #include <stdint.h>
 
@@ -32,6 +33,9 @@ typedef struct SfCoCam { uint8_t pad[3684]; SfCoMode modes[8]; } SfCoCam;
 #define VEC(p, n) (*(SfCoVec *)((p) + (n)))
 #define SIGN(v) ((v) > 0 ? 1 : (v) >> 31)
 
+/* FORCED: wrapper that exists only to change code generation - passing &matrix through an inline parameter makes the
+ * hit block recompute the address like retail (the direct call EGSGeometry_VectorToRotationMatrix(axis, 0, &matrix)
+ * CSEs it into a callee-saved register: 1664 bytes). */
 static inline void CoBasis(SfCoVec *axis, SfCoMat *m)
 {
     EGSGeometry_VectorToRotationMatrix(axis, 0, m);
@@ -41,6 +45,8 @@ void sf_func_80036390(uint8_t *camera)
 {
     SfCoVec origin, base, target, ray, direction, rotation;
     SfCoMat matrix;
+    /* FORCED: stack-slot union - the int work vector and the two short angle vectors share one 16-byte frame slot
+     * (sp+152) as in retail; separate locals give a different frame. */
     union { SfCoVec v; struct { SfCoSVec angles, scratch; } s; } temp;
     uint8_t collision[8];
     SfCoVec previous, next, delta, pivot;
@@ -135,6 +141,8 @@ void sf_func_80036390(uint8_t *camera)
             if (WORD(settings, 1948) == 0)
                 threshold = WORD(settings, 2004);
             else
+                /* FORCED: write through a mismatched type - retail copies the whole 16-byte tagged vector into the
+                 * 4-byte threshold slot (sp+240), overrunning into the s0/s1 save slots; a real vector local changes the frame. */
                 *(SfCoVec *)&threshold = VEC(settings, 2004);
             if (threshold >= 352 && camera[4762] == 0) {
                 if (abs(next.x) < abs(previous.x) && abs(delta.x) > 16) {
