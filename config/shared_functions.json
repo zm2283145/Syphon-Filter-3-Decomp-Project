@@ -58961,6 +58961,41 @@
         "duplicate-alias access (publisher r10): the health local and gobj->health are mixed for the same record, including in one statement (reads through gobj->health, writes through health); all-health or all-gobj->health is not exact",
         "unnatural boolean spelling (publisher r10): isPlayer = gobj == gPlayerInfo ? 1 : gobj == sf_gPlayer2Info; the plain || form is not exact"
       ]
+    },
+    {
+      "name": "CollisionGobjStiffDetector2Faces",
+      "address": "0x800B8E60",
+      "size": 3588,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/collision_gobj_stiff_detector_2faces.c",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gGobjArray,iCollisionZeroVector"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gGobjArray": "0x80121C00",
+        "iCollisionZeroVector": "0x8010E1BC",
+        "iCollisionSetUpBox": "0x800B704C",
+        "sf_func_800B9C64": "0x800B9C64",
+        "iFaceCollisionFirstPass_Human": "0x800BA114",
+        "iCollisionGetIntersectSphere2Face": "0x800B8DE4",
+        "iCollisionAddFaceToList": "0x800BAA48",
+        "iFaceCollisionClearOutTempProximityBits": "0x800B7230",
+        "iCollisionSendMessages": "0x800BAED4",
+        "iCollisionTallyUpPositionAdjustments": "0x800BBC1C"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "be8257431f976b2a1f5728d29e5adc187fe885da7a96e30a9eed629ba248ba29",
+      "source_project": "sf2",
+      "name_source": "SF2 verified twin CollisionGobjStiffDetector2Faces (SF2 SYPHON.MAP, SF2 retail 0x800B5C30; same two-sphere detector flow and callee set)",
+      "source_provenance": "Ported from MIT SF2 claude-main src/recovered/sf2_collision_gobj_stiff_detector_2faces.c (SF2 publisher fresh C). SF3 deltas: face-list getter sf_func_800B9C64, no level-1 sf_func_800B8A64 pass; gobj/detector parameters typed directly (SF2 cast macros dropped). claude match-ovl round 19. FORCED 2 (same two constructs as SF2); best natural form 3,584 B (local/r19 sd2) / 3,580 B (sd3, two-statement forms).",
+      "forced_match": [
+        "single-use local 'top' (height + 48 in the non-tall arm; plain 'height + 48 + radius' lets fold compute radius + 48 first; 'height += 48; height += radius;' allocates differently)",
+        "single-use local 'stepUp' (radius10 / 4096 + 83; inline, fold reassociates the +83; 'rise = ...; rise = low.y + rise - ...' differs)"
+      ]
     }
   ]
 }
