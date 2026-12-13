@@ -934,7 +934,7 @@ uint32_t MovementBasicInfoUpdate(uint32_t *movement,
                                  const SfOffset4 *position);
 int32_t GameVelocityToMilesPerHour(int32_t value);
 void SYSGameInit(void);
-int32_t GameSysIsTime(uint32_t start, uint32_t duration);
+uint8_t GameSysIsTime(uint32_t start, uint32_t duration);
 void GameSysTableHook(void);
 void GameSysFrameInit(void);
 int32_t snd_GetDopplerPitchMod(int32_t value);
