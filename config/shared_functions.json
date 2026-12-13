@@ -57791,6 +57791,73 @@
       "source_project": "sf3",
       "name_source": "SF2/SF1 MainLoop (SF3 config already binds MainLoop to 0x80029FB8)",
       "source_provenance": "Fresh SF3 decompilation, SF1 claude/sf1-match-main MainLoop (claude_main_r8.c) as guide. Natural C, no forcing. One original inline-asm break 0 (retail 0x8002A24C, debug pad combination)."
+    },
+    {
+      "name": "iEGSDisplaySort",
+      "address": "0x80013154",
+      "size": 1652,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/i_egs_display_sort.c",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=GsOUT_PACKET_P,displayMode,irPacketBase,D_8001D7A8,D_8001D7AC"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gOtbl": "0x80123270",
+        "gOutPacket": "0x801221EC",
+        "GsOUT_PACKET_P": "0x80142EDC",
+        "packetLimit": "0x801219A0",
+        "bufferIndex": "0x80121960",
+        "tableIndex": "0x80121962",
+        "screenIndex": "0x8012195E",
+        "gPacketAreaSize": "0x801219A4",
+        "packetOverflow": "0x8012199C",
+        "counter1": "0x8012220C",
+        "counter2": "0x801221F8",
+        "page": "0x801219E4",
+        "displayMode": "0x80121B88",
+        "D_8001D7A8": "0x8001D7A8",
+        "D_8001D7AC": "0x8001D7AC",
+        "irPacketBase": "0x8015E5F0",
+        "reserveMore": "0x8012196E",
+        "upVector": "0x8010B550",
+        "lightVector": "0x80124090",
+        "lightDefault": "0x8010EF20",
+        "lastMessage": "0x80122218",
+        "badPacket": "0x801219E8",
+        "OuterProduct12": "0x800F3DC0",
+        "GsSetFlatLight": "0x800F2A50",
+        "sortSprite": "0x800F6718",
+        "sortFast": "0x800F70D0",
+        "sortAlternate": "0x80019C10",
+        "InitPointSources": "0x80016954",
+        "initLighting": "0x80016BD4",
+        "sortScene": "0x8001CE70",
+        "sortScratch": "0x80011508",
+        "setPage": "0x800F6ED0",
+        "a_prim": "0x80013114",
+        "EGSMiscMemcpy": "0x80010750"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "0140c99ea2f12653027e869b598aee453a1ea598ef2615ef7d7f2c7997c2e9ef",
+      "source_project": "sf3",
+      "name_source": "SF2 verified twin SF2 0x80013040 iEGSDisplaySort (shape 0.907)",
+      "source_provenance": "SF2 i_egs_display_sort.c (round 177) adapted; SF3 IR packet redirect, scene word resets and sorter addresses written as C. FORCED (9 constructs incl. scratch_call_asm).",
+      "forced_match": [
+        "scratch_call_asm: sortScratch called inside SF_SCRATCHPAD_CALL3 (switch + 3 argument moves + jal + restore), retail 0x800134DC-0x80013504",
+        "register hint shift=$6",
+        "register hint one=$4",
+        "empty asm keep-live of shift",
+        "volatile empty asm barrier on limit (memory) after the depth computation",
+        "register hint words=$3 (poly loop)",
+        "empty asm barrier on words",
+        "register hint value=$2 (char loop)",
+        "register hint bucket=$4 (char loop)"
+      ]
     }
   ]
 }
