@@ -58225,9 +58225,10 @@
       "target_sha256": "134e57fb60407b3dcc5d318d189d2156274b1766028dd4e86c6bb2c48624f731",
       "source_project": "sf3",
       "name_source": "SF2 twin CollisionPhysicsGobj_DetectorMotion (SF2 claude-main 0x80096CD8, 1652 B, same 11 callees) and SF1 CollisionPhysicsGobj_DetectorMotion",
-      "source_provenance": "Fresh SF3 decompilation with the SF2/SF1 logic as a guide (SF2 source is register-asm throughout, not used). claude match-ovl round 14. FORCED (owner rule 2026-12-13): one parameter-copy local.",
+      "source_provenance": "Fresh SF3 decompilation with the SF2/SF1 logic as a guide (SF2 source is register-asm throughout, not used). claude match-ovl round 14. FORCED (owner rule 2026-12-13): one parameter-copy local and one frame-shaping 2-word array (flagged by the publisher).",
       "forced_match": [
-        "duplicate alias local (1: faces = contacts parameter copy, moves the a3 copy out of the entry block as in retail)"
+        "duplicate alias local (1: faces = contacts parameter copy, moves the a3 copy out of the entry block as in retail)",
+        "frame-shaping local (1: int32_t normalMagnitude[2] - the callee iCollisionGetNormalAndTangentForces writes one word; the second word only places the slot at 152..159; a scalar does not match; added by the publisher)"
       ]
     }
   ]
