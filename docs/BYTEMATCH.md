@@ -257,4 +257,15 @@ carries a `FORCED:` comment. Inline asm that emits real instructions, `.word` bl
 whole-allocation exactness, library containment or the padding rule stay rejected. `tools/audit_forced.py` (also run by
 `tests/test_audit_forced.py`) checks both markers and prints the forced MAIN and overlay totals. Forced bytes still count
 in the report, and progress notes give them separately from clean C. Rows without the field are not relabelled.
-closures, or the 8-byte stub rule.
+
+### C with original inline asm (orchestrator ruling under the owner's rule, 2026-12-13)
+
+Inline asm is allowed only where the original used it. The original source switched to the scratchpad stack with asm
+macros (the SF1 prototype `scratch.h`: `SPAD_ENTER`/`SPAD_LEAVE` for the switch alone, `SCRATCH_CALLn` for the switch,
+argument moves, `jal` and restore); C cannot produce `lui $at,0x1F80; sw $sp,n($at); lui $sp,0x1F80; ori $sp,$sp,n ...
+lw $sp,n($sp)`. A row reproducing such a block carries `"original_inline_asm": "scratchpad_stack_switch"` (switch only)
+or `"scratch_call"` (switch + argument moves + `jal` + restore) and `"original_inline_asm_ranges"` (half-open retail
+ranges in the row's address space). The asm may contain nothing else; the rest of the routine is plain C, and any other
+steering makes the row forced as well. `tools/audit_forced.py` checks the fields, decodes every retail word in the
+ranges when the extracted image is present locally, and totals this category separately from clean C, forced C and
+hand-written asm.

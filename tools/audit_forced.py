@@ -1,17 +1,33 @@
-"""Audit and total the forced-match rows (owner decision 2026-12-13).
+"""Audit and total the forced-match and original-inline-asm rows (owner decisions 2026-12-13).
 
-A routine that reproduces retail only with a compiler-steering construct (extra register
-binding, empty asm barrier, shaping local, volatile, alias, offset arithmetic, dummy
-argument) may be credited as a last resort. Its manifest row must carry
-"forced_match": [one description per construct] and its source must carry a
-"FORCED:" comment. This tool checks both and prints the forced totals that are
-reported separately from clean C. It does not change any credit.
+Forced: a routine that reproduces retail only with a compiler-steering construct (extra
+register binding, empty asm barrier, shaping local, volatile, alias, offset arithmetic,
+dummy argument) may be credited as a last resort. Its manifest row must carry
+"forced_match": [one description per construct] and its source must carry a "FORCED:"
+comment.
+
+C with original inline asm: the original source switched to the scratchpad stack with
+asm macros (SF1 prototype scratch.h: SPAD_ENTER/SPAD_LEAVE for the switch alone,
+SCRATCH_CALLn for switch + argument moves + jal + restore). C cannot produce those
+instructions, so a row may carry
+    "original_inline_asm": "scratchpad_stack_switch" | "scratch_call",
+    "original_inline_asm_ranges": [["0xSTART", "0xEND"], ...]
+with half-open ranges in the row's own address space (MAIN address, or overlay file
+offset). The ranges must lie inside the routine. When the retail image is present
+(../../analysis/retail/extracted, local only) every word in a range is decoded and must be
+one of the macro's instructions: the switch (lui $at/$sp,0x1F80; sw $sp,n($at);
+ori $sp,$sp,n; lw $sp,n($sp)) and, for scratch_call only, moves/constant loads into
+$a0-$a3, jal and nop. This tool prints the totals reported separately from clean C. It
+does not change any credit.
 """
 import json
+import struct
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+RETAIL = ROOT / "../../analysis/retail/extracted"
+KINDS = ("scratchpad_stack_switch", "scratch_call")
 
 
 def manifests():
@@ -29,34 +45,130 @@ def rows(data):
                         yield item
 
 
+def switch_word(w):
+    if w in (0x3C011F80, 0x3C1D1F80):  # lui $at,0x1F80 / lui $sp,0x1F80
+        return True
+    top = w & 0xFFFF0000
+    return top in (0xAC3D0000, 0x37BD0000, 0x8FBD0000)  # sw $sp,n($at) / ori $sp,$sp,n / lw $sp,n($sp)
+
+
+def call_word(w):
+    if w == 0 or w >> 26 == 3:  # nop / jal
+        return True
+    op, rs, rt, rd = w >> 26, (w >> 21) & 31, (w >> 16) & 31, (w >> 11) & 31
+    if op == 0 and (w & 0x3F) in (0x21, 0x25) and rt == 0 and 4 <= rd <= 7 and (w >> 6) & 31 == 0:
+        return True  # move $aN, reg (addu/or)
+    return op in (0x09, 0x0D, 0x0F) and 4 <= rt <= 7  # addiu/ori/lui into $aN
+
+
+def parse_ranges(value):
+    out = []
+    if not isinstance(value, list) or not value:
+        return None
+    for item in value:
+        if isinstance(item, str) and "-" in item:
+            item = item.split("-", 1)
+        if not (isinstance(item, (list, tuple)) and len(item) == 2):
+            return None
+        try:
+            start, end = (int(str(x), 16) for x in item)
+        except ValueError:
+            return None
+        if start >= end or start % 4 or end % 4:
+            return None
+        out.append((start, end))
+    return out
+
+
+def retail_words(row, start, end, cache):
+    if "address" in row:
+        image = cache.setdefault("SCUS_946.40", _read(RETAIL / "SCUS_946.40"))
+        if image is None:
+            return None
+        lo = 0x800 + start - 0x80010000
+    elif "file" in row and "file_offset" in row:
+        image = cache.setdefault(row["file"], _read(RETAIL / row["file"]))
+        if image is None:
+            return None
+        lo = start
+    else:
+        return None
+    return struct.unpack_from(f"<{(end - start) // 4}I", image, lo)
+
+
+def _read(path):
+    return path.read_bytes() if path.is_file() else None
+
+
+def check_inline(row, where, errors, cache):
+    kind = row["original_inline_asm"]
+    if kind not in KINDS:
+        errors.append(f"{where}: original_inline_asm must be one of {KINDS}")
+        return
+    ranges = parse_ranges(row.get("original_inline_asm_ranges"))
+    if ranges is None:
+        errors.append(f"{where}: original_inline_asm_ranges must be a non-empty list of [start, end) hex pairs")
+        return
+    origin = row.get("address") or row.get("file_offset")
+    size = int(row.get("size", 0))
+    if origin is not None:
+        lo = int(origin, 16)
+        for start, end in ranges:
+            if start < lo or end > lo + size:
+                errors.append(f"{where}: inline asm range 0x{start:X}-0x{end:X} outside the routine")
+    source = row.get("source_path") or row.get("source")
+    if not source or "__asm__" not in (ROOT / source).read_text(encoding="utf-8", errors="replace"):
+        errors.append(f"{where}: original_inline_asm row but the source has no __asm__")
+    for start, end in ranges:
+        words = retail_words(row, start, end, cache)
+        if words is None:
+            continue  # retail image not present (CI): structural checks only
+        has_jal = any(w >> 26 == 3 for w in words)
+        for i, w in enumerate(words):
+            ok = switch_word(w) or (kind == "scratch_call" and call_word(w))
+            if not ok:
+                errors.append(f"{where}: retail word 0x{w:08X} at 0x{start + 4 * i:X} is not part of the {kind} macro")
+        if kind == "scratchpad_stack_switch" and has_jal:
+            errors.append(f"{where}: jal inside a switch-only range (use scratch_call)")
+
+
 def audit():
-    errors, totals, seen = [], {"MAIN": [0, 0], "OVERLAY": [0, 0]}, set()
+    errors, seen, cache = [], set(), {}
+    totals = {"MAIN": [0, 0], "OVERLAY": [0, 0]}
+    inline = {"MAIN": [0, 0], "OVERLAY": [0, 0]}
     for path, scope in manifests():
         for row in rows(json.loads(path.read_text(encoding="utf-8"))):
-            if "forced_match" not in row:
+            forced_row, inline_row = "forced_match" in row, "original_inline_asm" in row
+            if not (forced_row or inline_row):
                 continue
             where = f"{path.name}:{row['name']}"
-            forced = row["forced_match"]
-            if not (isinstance(forced, list) and forced and all(isinstance(x, str) and x for x in forced)):
-                errors.append(f"{where}: forced_match must be a non-empty list of strings")
-            source = row.get("source_path") or row.get("source")
-            if not source or "FORCED" not in (ROOT / source).read_text(encoding="utf-8", errors="replace"):
-                errors.append(f"{where}: source lacks a FORCED comment")
+            if forced_row:
+                forced = row["forced_match"]
+                if not (isinstance(forced, list) and forced and all(isinstance(x, str) and x for x in forced)):
+                    errors.append(f"{where}: forced_match must be a non-empty list of strings")
+                source = row.get("source_path") or row.get("source")
+                if not source or "FORCED" not in (ROOT / source).read_text(encoding="utf-8", errors="replace"):
+                    errors.append(f"{where}: source lacks a FORCED comment")
+            if inline_row:
+                check_inline(row, where, errors, cache)
             key = (row["name"], row.get("address") or row.get("file_offset"), row.get("file"))
             if key in seen:
                 continue
             seen.add(key)
-            totals[scope][0] += 1
-            totals[scope][1] += int(row.get("size", 0))
-    return errors, totals
+            bucket = totals if forced_row else inline  # a forced row stays forced even with original asm
+            bucket[scope][0] += 1
+            bucket[scope][1] += int(row.get("size", 0))
+    return errors, totals, inline
 
 
 def main():
-    errors, totals = audit()
+    errors, totals, inline = audit()
     for message in errors:
         print(f"ERROR {message}")
     for scope, (count, size) in totals.items():
         print(f"forced {scope} C: {count} routines, {size} bytes")
+    for scope, (count, size) in inline.items():
+        print(f"original inline asm {scope} C: {count} routines, {size} bytes")
     return 1 if errors else 0
 
 
