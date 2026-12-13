@@ -10,11 +10,13 @@
  * is register-asm throughout) and the SF1 counterpart; fresh natural C from the retail code with the SF2/SF1
  * logic as a guide.
  *
- * FORCED: 1 construct (owner rules 2026-12-13, last resort; row "forced_match"):
+ * FORCED: 2 constructs (owner rules 2026-12-13, last resort; row "forced_match"):
  *   the contact-face array parameter is copied into a local ('faces = contacts;' after the physics lookup).
  *   Without the copy gcc keeps the parameter copy at function entry and sched2 fills the first load-delay slots
  *   with the a2/a3 moves (1640 B, first block only; local/r14 dm2.c). Other forms tried (~30 compiles): flags
  *   store through a pointer, flags &= ~1, statement orders, K&R definition, a memory barrier (1648 B).
+ *   2-word normalMagnitude array (added by the publisher): iCollisionGetNormalAndTangentForces writes only *mag; the second
+ *   word only places the slot at 152..159 like retail. A scalar does not match.
  *   Natural keys: the coefficient selection is a per-branch macro (retail repeats the 4096 tests in all four
  *   branches and cross-jumps the tails); the normal-force output is a 2-word array (retail frame slot 152..159).
  */
@@ -89,7 +91,7 @@ int32_t CollisionPhysicsGobj_DetectorMotion(DmGobj *gobj, int32_t unused, DmDete
     DmVec tangentForce;
     DmVec direction;
     DmVec reaction;
-    int32_t normalMagnitude[2];
+    int32_t normalMagnitude[2]; /* FORCED: frame-shaping array; the callee writes one word (publisher r7: a scalar does not match) */
     DmVec projected;
     DmVec sumFriction;
     DmVec faceFriction;
