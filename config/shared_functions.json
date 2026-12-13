@@ -57361,6 +57361,39 @@
       "source_commit": "c7c38891482ffb56fd05b90e87aa1bce8f8a2489",
       "name_source": "SF2 verified twin (SF2 0x80034CB4 GameCameraUpdateShakeBeforeDisplay, same 2400-byte opcode shape); callees bind to owned SF3 routines of the same names.",
       "source_provenance": "Adapted from MIT SF2 game_camera_update_shake_before_display.c (blob 3477d8f0e9dfa7434bedbdc4d06c74fd15957836): camera offsets +76, SF2 header helper iCollisionSwap restated as a file-scope static inline, D_8010C114 for the zero vector. claude match-main round 12. SF2's register hints and empty asm statements removed. No register hints, asm statements, volatile or extra flags (--expand-div is the SF2 row's)."
+    },
+    {
+      "name": "iAnimateMenu",
+      "address": "0x80061D44",
+      "size": 2332,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/i_animate_menu.c",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "D_80121B78": "0x80121B78",
+        "EGSDisplayAddPoly": "0x80012960",
+        "EGSDisplayBuildLineF": "0x80012D8C",
+        "EGSDisplayDeletePoly": "0x800129C8",
+        "InterfaceAnimateBorder": "0x8006496C",
+        "InterfaceAnimateGrid": "0x80064B4C",
+        "InterfaceSetupBorder": "0x80064664",
+        "InterfaceSetupGrid": "0x80064858",
+        "gTextCamera": "0x80122720",
+        "iInterfaceUpdateRadar": "0x8005A8E8",
+        "iModifyAnimateFactor": "0x8005ED6C",
+        "D_8010D1AC": "0x8010D1AC",
+        "D_80117688": "0x80117688"
+      },
+      "rdata_address": "0x8010D370",
+      "rdata_sha256": "281c0175f1c615e69ee9c0b85a575d4cfd47e780da9394b6fa9204ba1b63bf79",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "8579d051871296d0de4906b401859b3639db3ee6764719db60ebfdd08413e24f",
+      "source_project": "sf2",
+      "source_commit": "c7c38891482ffb56fd05b90e87aa1bce8f8a2489",
+      "name_source": "SF2 counterpart (SF2 0x8005FA68 iAnimateMenu, SYPHON.MAP name) with the same call sequence and jump tables; SF3 adds the 5/6 line-count selection. Split from inventory unit 0x80061780 after iAnimateBinoculars.",
+      "source_provenance": "Adapted from MIT SF2 sf2_i_animate_menu.c (blob f7d022283fbcb00522b034f20faed4a58561b894): SF3 line-count flag, interface +4, menu block +3288, two switch tables at 0x8010D370 (204 bytes). claude match-main round 12. No register hints, asm statements, volatile or extra flags."
     }
   ]
 }
