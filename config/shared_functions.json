@@ -57304,6 +57304,36 @@
       "source_commit": "c7c38891482ffb56fd05b90e87aa1bce8f8a2489",
       "name_source": "SF2 verified twin (SF2 0x80054624 iJoystickUpdateMovementDirection, same 2344-byte opcode shape); main already uses the name for 0x80055B84 in its JoystickProcess call references.",
       "source_provenance": "Adapted from MIT SF2 sf2_joystick_update_movement_direction.c (blob 94f90f3d932cb79c37333c80a3e528f3b44b7242): joystick record +244, camera +248, SF3 data names. claude match-main round 12. SF2's register asm variable + inline la replaced by a static inline rotate helper; SF2's empty-asm keep-live of the dot product replaced by the plain store (borderline: write-only local dotResult, retail store at 0x80056060). No register hints, asm statements, volatile or extra flags."
+    },
+    {
+      "name": "iAnimateBinoculars",
+      "address": "0x80061780",
+      "size": 1476,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/i_animate_binoculars.c",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iModifyAnimateFactor": "0x8005ED6C",
+        "iInterfaceHUDColor": "0x80059504",
+        "iInterpColor": "0x80058C10",
+        "SysPlaySong": "0x8008FA58",
+        "rcos": "0x800F92A4",
+        "EGSDisplayAddPoly": "0x80012960",
+        "TextMoveString": "0x800A9FD4",
+        "iDeleteDoodads": "0x80058DEC",
+        "rsin": "0x800F9344"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "7f890c9e0e98763666549b704cb75defd854a91e42e0140f4ebf8e19a5895fde",
+      "source_project": "sf2",
+      "source_commit": "c7c38891482ffb56fd05b90e87aa1bce8f8a2489",
+      "name_source": "SF2 verified twin (SF2 0x8005F4A4 iAnimateBinoculars, SYPHON.MAP name; identical 1476-byte opcode sequence, only four interface offsets differ by +4); split from inventory unit 0x80061780 (iAnimateBinoculars + iAnimateMenu at 0x80061D44).",
+      "source_provenance": "Adapted from MIT SF2 sf2_i_animate_binoculars.c: interface offsets +4. claude match-main round 12. FORCED: constant-holding assignments of rx/ry/angle before use (SF2 form). No asm, register hints or volatile.",
+      "forced_match": [
+        "constant-holding assignments (rx = 150; ry = 165; angle = -2048; angle = 553) one statement before the arithmetic that uses them"
+      ]
     }
   ]
 }
