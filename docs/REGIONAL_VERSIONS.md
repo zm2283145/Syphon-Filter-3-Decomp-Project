@@ -106,11 +106,16 @@ instructions or proof of different behavior. The canonical PAL ByteMatch reports
 include 73,008 BNR code bytes per build under `bnr_code` and in
 `overlay_code`. The suffix and unknown scopes are excluded from the denominator;
 unknown scopes are listed in each regional `build.json` (none in these builds).
-Eight routines in `OBJ_LIT`, `OBJ_PARA`, and `OBJ_VEH` account for 488 matched
-bytes per PAL build. [`regional/bnr_matches.json`](../regional/bnr_matches.json)
-allows only the packed payloads that independently verified the full body and
-relative entry chain. The routines have no address bindings, and their tracked C
-must rebuild exactly at both BNR proof bases. The other 72,520 bytes remain unmatched.
+Each PAL build has 25 verified routines (2,968 bytes), leaving 70,040 unmatched.
+[`regional/bnr_matches.json`](../regional/bnr_matches.json) binds the eight
+address-independent routines to specific payloads. For 17 more routines it
+records a linked body hash per payload. Each direct call requires the named
+regional MAIN function with the same US entry address. A module-local call
+requires a separately matched callee in that payload. The native relative
+entry chains, incoming hashes and call sites are checked against packed data.
+The C must produce the same exact body at both link bases in the version's
+own build directory. Seven additional callers with fixed registers in their
+US sources are not included.
 
 Replay locally against the pinned raw disc images (`retail/` and the five
 `pal-*/` build directories):
@@ -166,7 +171,7 @@ regional updates do not invalidate the US ByteMatch provenance.
 python regional\tools\match_regional.py --discover --analysis-root D:\Claude\SF3\analysis
 python regional\tools\match_regional.py --verify
 python regional\tools\match_regional_overlays.py --verify
-python tools\match_bnr_modules.py
+python regional\tools\report_regional.py --build-bnr
 python regional\tools\report_regional.py --generate --analysis-root D:\Claude\SF3\analysis --disc-root D:\Claude\SF3\local
 python regional\tools\report_regional.py --verify
 ```
@@ -213,13 +218,13 @@ routine of the same name is verified, the region-specific C replaces it for that
 
 | Version | Verified overlay functions | Verified overlay bytes | Overlay code | Matched |
 | --- | ---: | ---: | ---: | ---: |
-| `SCES_036.97_MAIN` | 655 | 199,088 | 303,684 | 65.56% |
-| `SCES_036.98_MAIN` | 628 | 177,856 | 303,684 | 58.57% |
-| `SCES_036.99_MAIN` | 628 | 177,856 | 303,684 | 58.57% |
-| `SCES_037.00_MAIN` | 634 | 181,272 | 303,684 | 59.69% |
-| `SCES_037.01_MAIN` | 628 | 177,856 | 303,684 | 58.57% |
+| `SCES_036.97_MAIN` | 672 | 201,568 | 303,684 | 66.37% |
+| `SCES_036.98_MAIN` | 645 | 180,336 | 303,684 | 59.38% |
+| `SCES_036.99_MAIN` | 645 | 180,336 | 303,684 | 59.38% |
+| `SCES_037.00_MAIN` | 651 | 183,752 | 303,684 | 60.51% |
+| `SCES_037.01_MAIN` | 645 | 180,336 | 303,684 | 59.38% |
 
-Each total includes eight BNR routines (488 bytes) and all 9,748 bytes of level code.
+Each total includes 25 BNR routines (2,968 bytes) and all 9,748 bytes of level code.
 Mapping `ARENA1.OVL` entry 10 adds `0x30..0x10AC` (4,220 bytes) to each denominator.
 The TITLE `iLoadTitleSprites` table binds six string pointers verified against their US
 literal offsets and contents. Switch tables use the full extent identified by the US

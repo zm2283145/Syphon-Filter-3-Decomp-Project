@@ -41,7 +41,7 @@ class RegionalBnrInventoryTests(unittest.TestCase):
         self.assertEqual([row["file"] for row in unmapped], ["OBJ_C.BNR"])
         self.assertEqual(bnr_scopes({"build": "pal-g"}, inventory), ([], []))
 
-    def test_only_allowlisted_address_independent_bnr_bodies_receive_credit(self):
+    def test_unlinked_proofs_only_accept_address_independent_bodies(self):
         scope = {"module": "OBJ_A.BNR", "file": "BNR/OBJ_A.BNR",
                  "file_sha256": "verified", "code_end": "0x18"}
         proof = {"OBJ_A.BNR": {"payloads": ["verified"], "functions": ["Leaf"]}}
@@ -54,6 +54,31 @@ class RegionalBnrInventoryTests(unittest.TestCase):
                          {"relative_entry_chain": []}):
             with self.subTest(mutation=mutation), self.assertRaisesRegex(ValueError, "regional BNR proof"):
                 bnr_match_rows([scope], proof, [dict(module, functions=[dict(leaf, **mutation)])])
+
+    def test_linked_body_requires_both_regional_main_and_local_owners(self):
+        scope = dict(module="OBJ_A.BNR", file="BNR/OBJ_A.BNR", file_sha256="packed", code_end="0x40")
+        leaf = dict(name="Leaf", file_offset=8, size=8, relative_entry_chain=[[0, 8]], target_sha256="leaf")
+        caller = dict(name="Caller", file_offset=16, size=24, relative_entry_chain=[[4, 16]],
+                      linker_symbols={"Play": "0x80010000"}, call_sites={"Play": [0]},
+                      local_call_sites={"Leaf": [8]}, target_sha256="retail")
+        module = dict(id="OBJ_A", name=scope["module"], functions=[leaf, caller])
+        proof = dict(payloads=["packed"], functions=["Leaf"], linked_sha256={"packed": {"Caller": "pal"}})
+        provider = dict(name="Play", us_address="0x80010000", address="0x80010100")
+
+        def bind(entries, providers):
+            return bnr_match_rows([scope], {scope["module"]: entries}, [module], providers)
+
+        _, linked = bind(proof, [provider])
+        self.assertEqual(linked["linker_symbols"], {"Play": "0x80010100"})
+        self.assertEqual(linked["target_sha256"], "pal")
+        self.assertEqual(linked["local_targets"], {"Leaf": 8})
+        self.assertEqual(caller["linker_symbols"]["Play"], "0x80010000")
+        for providers in ([], [dict(provider, us_address="0x80010004")], [provider, provider]):
+            with self.assertRaisesRegex(ValueError, "regional MAIN provider"):
+                bind(proof, providers)
+        with self.assertRaisesRegex(ValueError, "same-module callee"):
+            bind(dict(proof, functions=[]), [provider])
+        self.assertEqual(bind(dict(proof, linked_sha256={"other": {"Caller": "pal"}}), [])[0]["name"], "Leaf")
 
 
 if __name__ == "__main__":

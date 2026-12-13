@@ -1,7 +1,8 @@
 """Generate / verify per-build ByteMatch reports for the SF3 regional retail builds.
 
   --generate --analysis-root DIR --disc-root DIR [--version V]   local, needs game files and
-      compiled ELFs under local/build/regional and local/build/bnr_modules
+      compiled ELFs under local/build/regional
+  --build-bnr [--version V]                                rebuild both regional proof bases
   --verify [--version V]                                    CI, ROM-free
 
 Categories per version: main_code (whole main-executable code range, see
@@ -26,11 +27,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
-from bootstrap_matching import bootstrap  # noqa: E402
+from bootstrap_matching import bootstrap, linux_run  # noqa: E402
 from elf32 import function_bytes, write_text_elf  # noqa: E402
 from bnr_inventory import OUTPUT as BNR_INVENTORY, report_payloads  # noqa: E402
-from match_bnr_modules import (BUILD as BNR_BUILD, bnr_modules, verify_body,
-                               verify_relative_entry)  # noqa: E402
+from match_bnr_modules import (bnr_modules, build_worker, local_call_targets,
+                               verify_body, verify_relative_entry)  # noqa: E402
 
 REGIONAL = ROOT / "regional"
 VERSIONS = REGIONAL / "versions.json"
@@ -56,7 +57,7 @@ def digest(version):
         if extra.exists():
             paths.append(extra)
     info, = select([version])
-    rows = regional_bnr_rows(report_scopes(info)[0])
+    rows = regional_bnr_rows(info, report_scopes(info)[0])
     if rows:
         paths.extend([BNR_MATCHES, ROOT / "tools/match_bnr_modules.py"])
         paths.extend(sorted({ROOT / row["source_path"] for row in rows}))
@@ -114,8 +115,14 @@ def report_scopes(version):
     return overlay_scope(version) + scopes, unknown
 
 
-def bnr_match_rows(scopes, allowlist, modules):
-    """Only carry over address-independent US bodies on explicitly proven payloads."""
+def bnr_match_rows(scopes, allowlist, modules, providers=()):
+    """Bind direct calls only to verified regional MAIN entries or credited local peers."""
+    main = {}
+    for provider in providers:
+        key = (provider["name"], provider["us_address"])
+        if key in main:
+            raise ValueError(f"Ambiguous regional MAIN provider: {key}")
+        main[key] = provider["address"]
     by_name = {m["name"]: m for m in modules}
     rows = []
     for scope in scopes:
@@ -124,38 +131,63 @@ def bnr_match_rows(scopes, allowlist, modules):
         if not proof or scope["file_sha256"] not in proof["payloads"]:
             continue
         native = by_name[module]
-        functions = {row["name"]: row for row in native["functions"]}
+        linked = proof.get("linked_sha256", {}).get(scope["file_sha256"], {})
+        names = [*proof["functions"], *linked]
+        functions = {r["name"]: r for r in native["functions"] if r["name"] in names}
         end = 0
-        for row in sorted((functions[name] for name in proof["functions"]),
+        for row in sorted((functions[name] for name in names),
                           key=lambda r: r["file_offset"]):
             start = row["file_offset"]
             stop = start + row["size"]
             if (start < end or start % 4 or row["size"] <= 0 or row["size"] % 4
                     or stop > int(scope["code_end"], 16)
                     or not row.get("relative_entry_chain")
-                    or any(row.get(k) for k in ("linker_symbols", "call_sites", "local_call_sites",
-                                                 "main_word_loads", "main_word_addresses",
-                                                 "main_indexed_word_loads", "main_code_addresses",
-                                                 "timer_registrar", "parts_callback", "init_call"))):
+                    or set(row.get("linker_symbols", {})) != set(row.get("call_sites", {}))
+                    or bool(row.get("call_sites") or row.get("local_call_sites")) != (row["name"] in linked)
+                    or any(value for key, value in row.items() if key.startswith(("main_", "module_", "init_call"))
+                           or key in ("timer_registrar", "parts_callback"))):
                 raise ValueError(f"Unsupported regional BNR proof: {module} {row['name']}")
+            if row["name"] in linked:
+                symbols = {}
+                for symbol, us_address in row["linker_symbols"].items():
+                    if (symbol, us_address) not in main:
+                        raise ValueError(f"Unverified regional MAIN provider: {symbol} at {us_address}")
+                    symbols[symbol] = main[symbol, us_address]
+                targets = local_call_targets(row, functions, int(scope["code_end"], 16))
+                row = dict(row, linker_symbols=symbols, local_targets=targets,
+                           target_sha256=linked[row["name"]])
             rows.append(dict(row, file=scope["file"], module_id=native["id"]))
             end = stop
     return rows
 
 
-def regional_bnr_rows(scopes):
-    return bnr_match_rows(scopes, json.loads(BNR_MATCHES.read_bytes()), bnr_modules())
+def regional_bnr_rows(version, scopes):
+    rows = bnr_match_rows(scopes, json.loads(BNR_MATCHES.read_bytes()), bnr_modules(),
+                          ledger_for(version)["functions"])
+    return [dict(row, version=version["version"]) for row in rows]
+
+
+def build_bnr(version):
+    if os.name == "nt":
+        linux_run(["python3", "regional/tools/report_regional.py", "--build-bnr",
+                   "--version", version["version"]])
+        return
+    grouped = defaultdict(list)
+    for row in regional_bnr_rows(version, report_scopes(version)[0]):
+        grouped[row["module_id"]].append(row)
+    modules = [dict(m, functions=grouped[m["id"]]) for m in bnr_modules() if m["id"] in grouped]
+    build_worker(modules, BUILD / version["version"] / "bnr")
 
 
 def rebuilt_bnr(row):
-    root = BNR_BUILD / row["module_id"]
+    root = BUILD / row["version"] / "bnr" / row["module_id"]
     stem = Path(row["source_path"]).stem
     path = Path(stem) / "module.elf"
     native = function_bytes(root / path, row["name"])
     relocated = function_bytes(root / "relocated" / path, row["name"])
     if native != relocated:
         raise ValueError(f"Regional BNR changes with link base: {row['name']}")
-    verify_body(row, native, {})
+    verify_body(row, native, row.get("local_targets", {}))
     return native
 
 
@@ -200,7 +232,7 @@ def summary(version, report, ledger):
     start = int(version["code_start"], 16)
     end = int(version["code_end_exclusive"], 16)
     scopes, bnr_unknown = report_scopes(version)
-    brows = regional_bnr_rows(scopes)
+    brows = regional_bnr_rows(version, scopes)
     orows = [*overlay_rows_in_scope(version), *brows]
     ovl_total = sum(int(s["code_end"], 16) - int(s["code_start"], 16) for s in scopes)
     bnr_total = sum(int(s["code_end"], 16) for s in scopes if "module" in s)
@@ -365,7 +397,7 @@ def generate(version, analysis, disc_root):
         obuilt = {(r["file"], r["name"]): r for r in json.loads(
             (BUILD / version["version"] / "overlay_build.json").read_text())}
         orows = overlay_rows_in_scope(version)
-        brows = regional_bnr_rows(scopes)
+        brows = regional_bnr_rows(version, scopes)
         payloads = report_payloads(disc_root, version["build"])
         for s in scopes:
             if "module" in s:
@@ -380,7 +412,7 @@ def generate(version, analysis, disc_root):
             if "module" in s:
                 rows = [(r["file_offset"], r) for r in brows if r["file"] == s["file"]]
                 for start, row in rows:
-                    verify_body(row, data[start:start + row["size"]], {})
+                    verify_body(row, data[start:start + row["size"]], row.get("local_targets", {}))
                     verify_relative_entry(row, data, b)
                 builder = rebuilt_bnr
             else:
@@ -438,7 +470,7 @@ def verify(version):
         if sorted((r["file"], r["name"], r["compiled_sha256"]) for r in obuilt) != sorted(
                 (r["file"], r["name"], r["target_sha256"]) for r in orows):
             raise ValueError(f"{version['version']}: rebuilt overlay code differs from the ledger")
-    for row in regional_bnr_rows(report_scopes(version)[0]):
+    for row in regional_bnr_rows(version, report_scopes(version)[0]):
         rebuilt_bnr(row)
     output = ROOT / "local/build/bytematch" / version["version"]
     output.mkdir(parents=True, exist_ok=True)
@@ -453,16 +485,21 @@ def main():
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--generate", action="store_true")
     parser.add_argument("--verify", action="store_true")
+    parser.add_argument("--build-bnr", action="store_true")
     parser.add_argument("--analysis-root", type=Path)
     parser.add_argument("--disc-root", type=Path)
     parser.add_argument("--version", action="append")
     args = parser.parse_args()
-    if args.generate == args.verify:
-        parser.error("choose exactly one of --generate or --verify")
+    if sum((args.generate, args.verify, args.build_bnr)) != 1:
+        parser.error("choose exactly one of --generate, --verify or --build-bnr")
     if args.generate and not (args.analysis_root and args.disc_root):
         parser.error("--generate requires --analysis-root and --disc-root")
+    if args.build_bnr:
+        bootstrap()
     for version in select(args.version):
-        if args.generate:
+        if args.build_bnr:
+            build_bnr(version)
+        elif args.generate:
             generate(version, args.analysis_root, args.disc_root)
         else:
             verify(version)

@@ -758,7 +758,7 @@ def verify_originals(modules, image, executable):
     print("Verified packed BNR module placements, MAIN dispatch, and native function references.")
 
 
-def build_worker(modules):
+def build_worker(modules, build_root=BUILD):
     bnr_overlay_units()
     manifest = match_shared.load_manifest()
     for module in modules:
@@ -768,9 +768,9 @@ def build_worker(modules):
         by_name = {row["name"]: row for row in rows}
         code_end = int(module["code"]["end"], 16)
         targets = {row["name"]: local_call_targets(row, by_name, code_end) for row in rows}
-        primary = BUILD / module["id"]
+        primary = build_root / module["id"]
         for index, base in reversed(list(enumerate(LINK_BASES))):
-            match_shared.BUILD = primary if index == 0 else primary / "relocated"
+            output = primary if index == 0 else primary / "relocated"
             functions = []
             for row in rows:
                 function = dict(row, address=f"0x{base + row['file_offset']:08X}",
@@ -798,10 +798,10 @@ def build_worker(modules):
                         flags.append("--module-word-references=" + ",".join(sorted(references)))
                     function["assembler_flags"] = flags
                 functions.append(function)
-            match_shared.compile_worker(dict(manifest, functions=functions))
+            match_shared.compile_worker(dict(manifest, functions=functions), build_dir=output)
             for row in rows:
                 stem = Path(row["source_path"]).stem
-                body = function_bytes(match_shared.BUILD / stem / "module.elf", row["name"])
+                body = function_bytes(output / stem / "module.elf", row["name"])
                 verify_body(row, body, targets[row["name"]])
 
 
