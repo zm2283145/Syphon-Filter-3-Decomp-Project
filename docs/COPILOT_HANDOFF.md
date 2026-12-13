@@ -1,5 +1,54 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## US overlay holds after 52d2537a (no new credit)
+
+**INIT player setup has a caller.** MAIN's switch uses the table at
+`0x8010CB90` and jumps at `0x8003B518`. Its first destination, `0x8003B520`, passes
+`s2` and `sp+32` to `0x8016A05C` (INIT `+0xB6E4`) via the JAL at
+`0x8003B524`. The two calls at INIT `+0xB810` and `+0xB888` reach
+`0x8001B94C..0x8001B994`, the last 72 bytes already covered by
+`EGSDisplaySortHMD`. The preceding jump and delay slot end at the entry;
+the leaf ends with its own return and delay slot. Treat this as an interior
+binding, not new MAIN credit. The missing `ib6e4/e3` draft is described below.
+
+**INIT `+0x31F8`**: the older r156 PSX 2.7.2 probe *emitted* 1,268 bytes;
+that was not a count of matched bytes. The retained r165 probe emitted
+1,296 (PSX) or 1,284 (CDK). Retail uses a 128-byte frame, block at `sp+72`
+and animation at `sp+76`. The r156 frame is 120 bytes; r165 also reverses
+the two slots. SF1 `16d11e59`'s signed-short ID recovers the `s7`/`s8`
+argument assignments but still narrows into `v1` rather than `a0`.
+
+**MOVIE**: for the existence callback, last result/retry are `0x8014BF44`
+and `0x8014BF40`; prior status/current flag are `0x8014BED0` and
+`0x8014BED4`. The invalid-state string is at `0x801469F8`. For acceptance,
+the five clears are in `BF4C, BF50, BF48, BF58, BF54` order (high half
+`8014`); retry is `BF4C`, new-card flag `BF58`, event `BF54`. Removing
+the constraints on the result pointer and channel/mask restores the saved
+registers. GCC 2.8.1 with `-mno-split-addresses` reproduces the dispatch
+instructions for the 51-entry table at `0x80146A00`, but entries 10 and 50
+point four bytes too far. The callback address low half precedes `UserFuncOpen`
+instead of occupying its delay slot. Splitting addresses misses the switch at
+callback `+0x24`. Equal 680-byte extents are not sufficient.
+
+**BNR**: both OBJ_INTR indirect calls (`+0x580`, `+0xA58`) load the
+zero-initialized `D_80122018`, skip null, and pass the signed object ID
+at `+2`, as in `sf_pickup_complete_notify`. `UseSetLevSpecObjCallback`
+writes the slot; `PickupInitData` clears it. That does not establish a
+non-null callback target. The same OBJ_SCEN payload occurs in all six
+builds; none of their MAIN or standalone images names `OBJ_SCEN`, while
+all six MAINs name both `OBJ_INTR` and `OBJ_FNPC`.
+
+**Zero runs**: INIT `+0x100EC`, MENU `+0x8D5C`, MOVIE `+0x13EC` and
+TITLE `+0x6494` each follow a verified function by four zero bytes.
+The respective rebuilt `.text` excesses are 8, 0, 4 and 4 bytes, not
+uniform proof of retail ownership. MOVIE `+0x4304` follows a reference-only
+callee and `+0x4554` follows the exact end of the 464-byte PATCH object;
+each has 12 zeros before the next SDK export. All six runs follow a return
+and delay slot. A scan of MAIN and each enclosing overlay found no aligned
+pointer, direct jump, branch or nearby high/low address pair targeting them.
+This does not rule out computed references. Keep all 40 bytes in scope
+and uncredited.
+
 ## MOVIE card I/O and format
 
 US code reaches **930,748 / 1,150,180 bytes (80.92%)**. The 2,924 new
