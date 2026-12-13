@@ -46,6 +46,12 @@ def data_objects():
     names = [row["name"] for row in manifest["objects"]]
     if len(names) != len(set(names)):
         raise ValueError("Duplicate data object name")
+    embedded_rows = [row for row in
+                     json.loads(MAIN_CODE_EXCLUSIONS.read_text(encoding="utf-8"))["ranges"]
+                     if "data_symbol" in row]
+    embedded = {row["data_symbol"]: row for row in embedded_rows}
+    if len(embedded) != len(embedded_rows):
+        raise ValueError("Duplicate named embedded data exclusion")
     for row in manifest["objects"]:
         source = Path(row["source_path"])
         if (not row["source_path"].startswith("src/data/") or ".." in source.parts
@@ -54,6 +60,15 @@ def data_objects():
         if (type(row["size"]) is not int or row["size"] <= 0
                 or len(row["target_sha256"]) != 64):
             raise ValueError(f"Invalid data object: {row['name']}")
+        if row["section"] == "text":
+            exclusion = embedded.get(row["name"])
+            if (exclusion is None or int(row["address"], 16) != int(exclusion["start"], 16)
+                    or row["size"] != exclusion["size"]
+                    or int(exclusion["end"], 16) - int(exclusion["start"], 16) != row["size"]
+                    or row["target_sha256"] != exclusion["sha256"]):
+                raise ValueError("Embedded data object must cover its complete named exclusion")
+        elif row["section"] not in SECTION_CATEGORY:
+            raise ValueError(f"Unknown initialized data section: {row['section']}")
     return manifest
 
 
@@ -106,7 +121,7 @@ def verify_main_data(raw):
             raise ValueError("Main data range outside the PS-X payload")
         if sha256(raw[2048 + start - load:2048 + end - load]) != row["sha256"]:
             raise ValueError(f"Main data fingerprint changed at {row['start']}")
-    for unit in main_data_units():
+    for unit in main_data_units() + embedded_data_units():
         payload = raw[2048 + unit["address"] - load:2048 + unit["address"] + unit["size"] - load]
         if unit["recovered"] and sha256(payload) != unit["target_sha256"]:
             raise ValueError(f"Retail data fingerprint mismatch: {unit['name']}")
@@ -172,14 +187,23 @@ def main_code_categories(address):
 
 
 def embedded_data_units():
-    """Target-only initialized tables in otherwise executable sections."""
+    """Initialized tables in text; credit only complete, verified data objects."""
     scope = json.loads(MAIN_CODE_EXCLUSIONS.read_text(encoding="utf-8"))
-    return [{"name": f"main_data/text/{row['data_symbol']}",
-             "symbol": row["data_symbol"], "kind": "data", "recovered": False,
-             "address": int(row["start"], 16), "size": row["size"],
-             "source_path": "src/unrecovered/README.md",
-             "categories": ["main_data", "main_text_data"]}
-            for row in scope["ranges"] if "data_symbol" in row]
+    objects = {row["name"]: row for row in data_objects()["objects"] if row["section"] == "text"}
+    result = []
+    for row in scope["ranges"]:
+        if "data_symbol" not in row:
+            continue
+        source = objects.get(row["data_symbol"])
+        unit = {"name": f"main_data/text/{row['data_symbol']}",
+                "symbol": row["data_symbol"], "kind": "data", "recovered": source is not None,
+                "address": int(row["start"], 16), "size": row["size"],
+                "source_path": source["source_path"] if source else "src/unrecovered/README.md",
+                "categories": ["main_data", "main_text_data"]}
+        if source:
+            unit["target_sha256"] = source["target_sha256"]
+        result.append(unit)
+    return result
 
 
 def extra_data_units():

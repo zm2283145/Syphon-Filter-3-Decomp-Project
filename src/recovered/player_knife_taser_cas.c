@@ -8,7 +8,7 @@ extern SfAddress sf_taser_flash_80132FA4;
 extern uint8_t gWeaponInfo[];
 extern void EGSAnimGunFlash2(SfAddress anim, int32_t kind, SfAddress flash);
 extern void SysPlaySong(int32_t bank, int32_t sound, int32_t volume, int32_t *position);
-extern void DamageGOBJ(int32_t source, int32_t weapon, int16_t target, int16_t damage, int16_t type);
+extern void DamageGOBJ(int16_t source, int16_t weapon, int16_t target, int16_t damage, int16_t type);
 extern void NPCSoundGobj(int32_t sound, int32_t gobj, int32_t *position, int32_t volume);
 
 void PlayerKnifeTaserCAS(int16_t id, int32_t event)

@@ -40,30 +40,40 @@ compiled bytes.
 * Load addresses: INIT `0x8015E978`; MENU, MENU2, MOVIE `0x80146950`; TITLE,
   TITLE2 `0x80150950` (every in-overlay `jal` target lands on a function
   prologue at that base).
-* Sections: the overlay id word `[0,4)` (bytes 4-7 are alignment padding before
-  the 8-aligned `.rdata`, as in the SF2 prototype maps, and are not counted),
-  `.rdata` `[8, code_start)` (INIT has no id word: `[0, code_start)`), `.data`
-  `[code_end, last nonzero word)`. The zero tail stays unclassified: without an
-  SF3 map, BSS and trailing zero data cannot be separated.
+* The id word occupies `[0,4)`. Read-only data starts at byte 8, or at
+  byte 0 for INIT, which has no id word. Initialized writable data follows
+  code. The manifest records section boundaries and excludes known alignment
+  and unclassified trailing zeros.
 * Objects are split at code references, pointer targets and string literals.
   Names come from the SF2 overlay data (SF2 SYPHON.MAP / SF2 `overlay_data_objects.json`)
   where the SF2 object aligns uniquely with SF3 bytes (pointers compared through
   their targets): `mMapPlayerPointerOffsets`, `mMainLinks`, `controllerAssignments`,
   `mPresetControllerConfiguration`, `mFileHeader`, `LoadLevFileBlock`,
   `mBorderPaletteColors`, `gParticleTextureFnames`, `gBulletTextureFnames`; the
-  rest are `D_<address>` placeholders.
+  TITLE switch table has the authored name `titleModeTargets`. Other
+  unidentified objects use `D_<address>` placeholders.
 
 | Overlay | id word | .rdata | .data | Total |
 | --- | ---: | ---: | ---: | ---: |
 | INIT | - | 1,216 | 856 | 2,072 |
-| MENU | 4 | 1,136 | 1,280 | 2,420 |
-| MENU2 | 4 | 1,064 | 1,228 | 2,296 |
+| MENU | 4 | 1,136 | 1,278 | 2,418 |
+| MENU2 | 4 | 1,064 | 1,226 | 2,294 |
 | MOVIE | 4 | 824 | 4,160 | 4,988 |
-| TITLE | 4 | 1,368 | 2,152 | 3,524 |
+| TITLE | 4 | 1,358 | 2,152 | 3,514 |
 | TITLE2 | 4 | 2,416 | 2,924 | 5,344 |
 
-All 20,644 bytes match (the old 20,664-byte denominator included the 5 x 4
-padding bytes after the id words).
+All 20,630 standalone overlay data bytes match. The five id words each
+have four bytes of excluded alignment. Two more boundaries follow the
+retail references and the compiler output.
+
+* MENU and MENU2 each end their initialized data with a 16-bit repeat
+  step. The two loads and two stores in each joystick handler use that
+  width. The following two zero bytes per overlay are excluded.
+* TITLE uses the format at `+0x52C` through its terminator at `+0x531`.
+  The next reference is the nine-entry jump table at `+0x538` in
+  `TitleFunction_056AC`. Its 36 bytes have the same SHA-256 as the table
+  linked with the function. The six bytes before the table and four
+  bytes after it are excluded.
 
 The same manifest covers the FOG level modules and the DLF.RFF object modules:
 
@@ -78,7 +88,7 @@ The same manifest covers the FOG level modules and the DLF.RFF object modules:
   module's own `overlay_obj_*` category (`overlay_data` aggregate). The trailing
   zero suffix stays excluded.
 
-Overlay data in all: 23,364 bytes in 38 objects, all rebuilt from C.
+The 39 overlay objects reproduce all 23,350 scoped data bytes.
 
 ## CI behavior
 
@@ -156,7 +166,7 @@ hashes do not. Do not edit stored hashes to conceal an EOL mismatch.
 ## Main-code exclusions
 
 `config/main_code_exclusions.json` lists ranges inside the core code range that
-are not code; `tools/matching.py` emits no objdiff unit for them and
+are excluded from code. Only named data ranges have separate data units.
 `bytematch.py` verifies each range's SHA-256 against the retail EXE and
 subtracts it from the `main_code` total (the provenance pins the file's hash).
 
@@ -172,9 +182,18 @@ on disc and receive their values at runtime. The exclusion manifest records
 their load/store evidence and retail hashes. Like the `_patch1Array` work
 buffer, these slots receive neither code nor initialized-data credit.
 
+Four display words at `0x8001D7A0` through `0x8001D7AF` are excluded
+from code. The first two hold the flash intensity and ambient light
+defaults, adding eight initialized bytes to `main_text_data`. The other
+two are cleared at runtime and remain uncredited. The [display
+references](DATA.md#display-defaults-embedded-in-text) establish the
+boundary independently of the SF2 comparison.
+
 The normalized-vector lookup table `_nrm_dat` occupies 384 retail bytes at
 `0x800C1184`. Its halfwords are initialized on disc, and `main_text_data`
-tracks them as target-only data. The 96-byte ParticleTransformWorldToScreen
+tracks the complete C reconstruction in `src/data/nrm_dat.c` as matched data.
+Each of its 192 entries is `floor(32768 / sqrt(n))`, for `n=64..255`.
+Its existing data extent and code exclusion are unchanged. The 96-byte ParticleTransformWorldToScreen
 slot at `0x800784F4` starts empty and receives code at runtime from
 EGSDisplayTransformWorldToScreen. Its exclusion ends at `0x80078554`, where
 the static return epilogue begins.
@@ -193,9 +212,9 @@ Besides code, the report tracks (see [DATA](DATA.md), [SDK](SDK.md) and
 
 | Category | Content |
 | --- | --- |
-| `main_data` | MAIN `.rdata` + `.data` + `.sdata`, 93,384 bytes (`main_rdata`, `main_idata`, `main_sdata` split it by section) |
+| `main_data` | 93,776 bytes across `.rdata`, `.data`, `.sdata` and 392 initialized bytes embedded in text (`main_text_data`) |
 | `level_overlay_data` | scoped data in the five unique retail FOG level modules |
-| `sdk_library` | Sony SDK library code at `0x800F2980`-`0x8010B510`, 101,264 bytes (subset of `main_code`) |
+| `sdk_library` | MAIN library region, 101,264 bytes, plus the 4,428 verified MOVIE SDK bytes |
 | `level_script` | the 19 FOG `<LEVEL>.SS` script bytecode files, 145,916 bytes |
 
 Data credit comes only from `config/data_objects.json` objects rebuilt by

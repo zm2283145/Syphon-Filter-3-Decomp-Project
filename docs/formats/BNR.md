@@ -32,6 +32,15 @@ data/bss section: the block is executed in place.
 to the end of the enclosing data; its real length is bounded by DLF header +0x70.
 
 ## Matching note
-These modules are game code (object behaviours); they are outside the main-EXE/overlay
-ByteMatch scopes today. Extract with `docs/formats/tools/rff.py DLF.RFF -x OUT` (no BNR split
-yet) or `docs/formats/tools/hog.py` on the region at header +0x6C.
+The USA ByteMatch overlay denominator includes these modules once each. Recovered code is
+reported by module-relative file offset, not a retail virtual address. The BNR matcher
+rebuilds each recovered function at two synthetic addresses in the same MIPS jump region
+and verifies that both yield the original bytes. To check the native packed placement,
+dispatcher and call bindings as well, run `python tools/match_bnr_modules.py --image IMAGE --target-exe EXE`.
+Declared MAIN BSS word stores must also match their native LUI/SW pair and fall within
+the retail BSS range; the store targets do not receive data credit.
+Declared indexed word loads verify the scaling and address instructions against the
+initialized MAIN range. A native first-word fingerprint binds the table base without
+claiming its extent or giving it data credit.
+Extract with `docs/formats/tools/rff.py DLF.RFF -x OUT` or use
+`docs/formats/tools/hog.py` on the region at header +0x6C.

@@ -23,6 +23,10 @@ void Title2Function_0B654(int32_t unused, int32_t count)
     }
 }
 
-void Title2Function_0B6DC(void)
+/* A separate native entry, not alignment: mMpModes[1].leave at +0xC820
+ * and the direct call at +0x8C80 both target +0xB6DC. The established
+ * caller names this iLeaveMpOptions and supplies a player number;
+ * preserve the existing export name for regional source ledgers. */
+void Title2Function_0B6DC(int32_t player)
 {
 }

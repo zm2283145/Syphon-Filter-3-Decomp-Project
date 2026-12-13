@@ -17,7 +17,6 @@ typedef struct SfScriptRunView {
 
 extern int32_t ssData;
 extern int32_t ssThis;
-extern void PushScriptState(void);
 extern void PopScriptState(void);
 extern void iScriptEventSubtitle(int32_t id);
 extern uint8_t evgobjCheck(int32_t data, int32_t cond);
@@ -34,7 +33,7 @@ void iScriptEvent(SfScriptRunView *script, uint32_t event_arg, int32_t data)
     int32_t i;
     int32_t type;
 
-    PushScriptState();
+    PushScriptState((SfScriptView *)script, event_arg);
     if (event == 5 && script == (SfScriptRunView *)ssLevelScript) {
         iScriptEventSubtitle(data);
     } else if (event == 36) {

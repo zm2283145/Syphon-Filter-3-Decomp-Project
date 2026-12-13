@@ -11,7 +11,7 @@ extern int32_t MenuNative_800681E0(int32_t range);
 extern uint8_t MenuCallee_80090028(void);
 extern void MenuNative_800907A4(void);
 
-void MenuTimedAmbientSound_3D00(void)
+void iMenuVolumeSfx(void)
 {
     uint32_t *timer = (uint32_t *)(menuState_80117688 + 0x1E28C);
     MenuCallee_8008FFC4(0);

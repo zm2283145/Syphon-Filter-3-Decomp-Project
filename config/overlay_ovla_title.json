@@ -281,15 +281,45 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x139C",
       "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
-      "source_path": "src/recovered/title_setup_text_pointers.c",
+      "source_path": "src/recovered/title_i_title_start.c",
       "compiler": "gcc-2.7.2-psx",
-      "linker_symbols": {},
-      "source_provenance": "Adapted unchanged from MIT-licensed SF2 recovered title_overlay_round39.c (SF2 TITLE iSetupTextPointers).",
+      "linker_symbols": {
+        "InitStreamRequests": "0x800A6658",
+        "InterfaceForceOff": "0x80058EE4",
+        "EGSDisplayPacketAreaMalloc": "0x80015CC0",
+        "EGSFileOpen": "0x80026A9C",
+        "EGSHogOpen_Common": "0x800272C8",
+        "EGSHogGetBlockByName": "0x800277AC",
+        "TitleCallee_80148240": "0x80148240",
+        "TextAddWindow": "0x800A8700",
+        "TextSetWindowColor": "0x800A8B48",
+        "TextSetWindowJustification": "0x800A8A40",
+        "TextSpriteInitialize": "0x800A86B4",
+        "EGSDisplayBuildPoly4F": "0x80012AE0",
+        "EGSDisplayAddPoly": "0x80012960",
+        "EGSMiscMemset": "0x800266A8",
+        "PlasmaInitPalette": "0x800C4F10",
+        "PlasmaInit": "0x800C5278",
+        "mTitleModeDepth": "0x80157420",
+        "D_80156E5C": "0x80156E5C",
+        "D_80150A48": "0x80150A48",
+        "titleByte_80122358": "0x80122358",
+        "D_80150BA0": "0x80150BA0",
+        "D_80150BB0": "0x80150BB0",
+        "D_8015E708": "0x8015E708",
+        "mTitleSelectionCorners": "0x80158EF0",
+        "gTextCamera": "0x80122720",
+        "mTitleSelection": "0x8015E5C0",
+        "D_80157650": "0x80157650",
+        "D_80157FB0": "0x80157FB0",
+        "D_80158910": "0x80158910",
+        "D_80150B40": "0x80150B40",
+        "iTitleInit": "0x80151C64",
+        "mData": "0x8015E5F0"
+      },
+      "source_provenance": "Adapted unchanged from MIT-licensed SF2 recovered title_overlay_round39.c (SF2 TITLE iSetupTextPointers). Grouped with iTitleStart in src/recovered/title_i_title_start.c (one 960-byte .text equal to the retail allocation, no alignment pad); the single-function source is kept for the regional ledgers.",
       "name_source": "SF2 prototype SYPHON.MAP name of the byte-matching SF2 counterpart",
-      "report_unit": "TITLE_iSetupTextPointers_139C",
-      "unowned_alignment_pad": {
-        "bytes": 12
-      }
+      "report_unit": "TITLE_iSetupTextPointers_139C"
     },
     {
       "name": "iTitleStop",
@@ -803,21 +833,56 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x4508",
       "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
-      "source_path": "src/recovered/title_wrap_item.c",
+      "source_path": "src/recovered/title_i_change_namer.c",
       "compiler": "gcc-2.7.2-psx",
       "linker_symbols": {
         "mTitleMode": "0x8015741C",
         "mModes": "0x80157434",
         "mCurItem": "0x80157424",
         "TitleCallee_800AAC44": "0x800AAC44",
-        "TitleCallee_801540FC": "0x801540FC"
+        "TitleCallee_801540FC": "0x801540FC",
+        "mNamerLetters": "0x80150E48",
+        "mNamerSprites": "0x801573A8",
+        "EGSDeviceControllerRead": "0x80022A60",
+        "TextReplaceString": "0x800AAC9C",
+        "iSetTextRect": "0x801540FC",
+        "mFilenameLetters": "0x80158DE0"
       },
       "source_provenance": "Authored for SF3 retail TITLE: wraps the item index within the mode's item count and moves the highlight. mCurItem declared as an array (address kept in a register).",
       "name_source": "GUESS - descriptive name, no SF1/SF2 map counterpart confirmed",
-      "report_unit": "TITLE_iTitleWrapItem_4508",
-      "unowned_alignment_pad": {
-        "bytes": 12
-      }
+      "report_unit": "TITLE_iTitleWrapItem_4508"
+    },
+    {
+      "name": "iChangeNamer",
+      "scope": "title_overlay",
+      "address": "0x80154F4C",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 540,
+      "target_sha256": "0e25f05112cee1b17797f44643de733049cf97f540b22f263c61aa0736c73fe9",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x45FC",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_i_change_namer.c",
+      "linker_symbols": {
+        "mTitleMode": "0x8015741C",
+        "mModes": "0x80157434",
+        "mCurItem": "0x80157424",
+        "TitleCallee_800AAC44": "0x800AAC44",
+        "TitleCallee_801540FC": "0x801540FC",
+        "mNamerLetters": "0x80150E48",
+        "mNamerSprites": "0x801573A8",
+        "EGSDeviceControllerRead": "0x80022A60",
+        "TextReplaceString": "0x800AAC9C",
+        "iSetTextRect": "0x801540FC",
+        "mFilenameLetters": "0x80158DE0"
+      },
+      "sf2_name": "title_052D8",
+      "sf2_source": "src/recovered/overlay_claude_co15.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported from SF2 src/recovered/overlay_claude_co15.c (title_052D8, SF2 TITLE +0x52D8, 540 bytes; claude/sf2-match-ovl 4f8c4e5 (co15)) found by difflib shape similarity against every matched SF1/SF2 body (xsim3, shape ratio 1.0) with aligned symbol relink, compiled with gcc-2.7.2-psx against the SF3 include tree. Identical shape; only relinked addresses differ. Grouped after the credited iTitleWrapItem (same source) so the pair is one whole allocation. The complete SF3 retail body compiles exactly.",
+      "name_source": "SF2 config/title_modes_data.json (claude/sf2-match-ovl) names the SF2 twin's address 0x80150C28 iChangeNamer (title mode table entry); verified twin: identical instruction shape and size, exact port.",
+      "compiler": "gcc-2.7.2-psx",
+      "report_unit": "TITLE_iChangeNamer_45FC"
     },
     {
       "name": "iTitleSelectItem",
@@ -1809,6 +1874,478 @@
       "unowned_alignment_pad": {
         "bytes": 4
       }
+    },
+    {
+      "name": "TitleFunction_0316C",
+      "scope": "title_overlay",
+      "address": "0x80153ABC",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 788,
+      "target_sha256": "14dd79267a5b7dda8167ad212e40df8462200ef0acba38bf4b873933a00ac0cb",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x316C",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_function_0316c.c",
+      "linker_symbols": {
+        "MemCardSync": "0x8014948C",
+        "func_801478A8": "0x801478A8",
+        "sf_func_8014F5EC": "0x801538D4",
+        "iCardCheckError": "0x80153458",
+        "iLoadSettings": "0x80152C88",
+        "iOperationFlush": "0x801522D0",
+        "iOperationPop": "0x80152258",
+        "iTitlePopMode": "0x80151B64",
+        "iTitleRestart": "0x8015236C",
+        "mCardFailedCallback": "0x80157430",
+        "mData": "0x8015E5F0",
+        "mQueryType": "0x80157374",
+        "mSettingsExist": "0x80158DC4",
+        "mTitleMode": "0x8015741C",
+        "TitleFunction_02D98": "0x801536E8"
+      },
+      "sf2_name": "title_03E84",
+      "sf2_source": "src/recovered/overlay_claude_co15.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported from SF2 src/recovered/overlay_claude_co15.c (title_03E84, SF2 TITLE +0x3E84, 788 bytes; claude/sf2-match-ovl 4f8c4e5 (co15)) found by difflib shape similarity against every matched SF1/SF2 body (xsim3, shape ratio 1.0) with aligned symbol relink, compiled with gcc-2.7.2-psx against the SF3 include tree. Identical shape; only relinked addresses differ. The complete SF3 retail body compiles exactly.",
+      "name_source": "Offset placeholder: the SF2 twin title_03E84 (claude/sf2-match-ovl co15) is itself named by its SF2 TITLE.OVL offset (no SYPHON.MAP name); identical instruction shape and size in SF3.",
+      "compiler": "gcc-2.7.2-psx",
+      "report_unit": "TITLE_TitleFunction_0316C_316C",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
+    },
+    {
+      "name": "TitleFunction_03BBC",
+      "scope": "title_overlay",
+      "address": "0x8015450C",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 336,
+      "target_sha256": "eb85b962dbb0371629b48e19951a05845ce824987410dbc16ddd75051a43bcaa",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x3BBC",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_function_03bbc.c",
+      "linker_symbols": {
+        "mCurItem": "0x80157424",
+        "SysPlayMovie": "0x8002CED0",
+        "SysStopMovie": "0x8002C930",
+        "UnpauseTerrainStream": "0x800A74BC",
+        "gSystemTick": "0x801223B8",
+        "iTitlePushMode": "0x80151AF4",
+        "mMovieInterruptTime": "0x80158DCC",
+        "mStartupMovies": "0x80156EEC",
+        "movieOpenFlag": "0x8014AF10"
+      },
+      "sf2_name": "title_048A0",
+      "sf2_source": "src/recovered/overlay_claude_co13.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported from SF2 src/recovered/overlay_claude_co13.c (title_048A0, SF2 TITLE +0x48A0, 340 bytes; claude/sf2-match-ovl c1599c3 (co13)) found by difflib shape similarity against every matched SF1/SF2 body (xsim3, shape ratio 1.0) with aligned symbol relink, compiled with gcc-2.7.2-psx against the SF3 include tree. Shape ratio 0.97: SF3 has two startup movies (the 'movie ended or past the first entry' test is > 0 and the loop/limit compares are < 2; SF2 >= 3 and < 4), pinned by the retail compares. The current-item word is reached as mCurItem[0] (extern array), which gives retail's address-in-s0 form. The complete SF3 retail body compiles exactly.",
+      "name_source": "Offset placeholder: the SF2 twin title_048A0 (claude/sf2-match-ovl co13) is offset-named. NOT iUpdateIntro: that name is already credited at TITLE +0x531C (SF2 title_modes_data.json puts iUpdateIntro at a different address); the round-6 worklist note calling +0x3BBC iUpdateIntro was wrong.",
+      "compiler": "gcc-2.7.2-psx",
+      "report_unit": "TITLE_TitleFunction_03BBC_3BBC"
+    },
+    {
+      "name": "iSetupChooser",
+      "scope": "title_overlay",
+      "address": "0x801551D0",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 608,
+      "target_sha256": "34d8784c55ae2a472ab3fe71f26bcac7f7ca9da122e53aaf5a4785bcea0bad4d",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x4880",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_i_setup_chooser.c",
+      "linker_symbols": {
+        "D_80156EFC": "0x80156EFC",
+        "titleSaveEntries_801573AC": "0x801573AC",
+        "D_80158DC0": "0x80158DC0",
+        "D_80158DC2": "0x80158DC2",
+        "D_80158DC8": "0x80158DC8",
+        "D_8015E71C": "0x8015E71C",
+        "D_8015E8F0": "0x8015E8F0",
+        "D_8015E8F4": "0x8015E8F4",
+        "D_8015E8F8": "0x8015E8F8",
+        "sf_func_8014F5EC": "0x801538D4",
+        "iOperationNext": "0x8015230C",
+        "iTitlePopMode": "0x80151B64",
+        "mData": "0x8015E5F0",
+        "mSettingsExist": "0x80158DC4"
+      },
+      "sf2_name": "title_0555C",
+      "sf2_source": "src/recovered/overlay_claude_co15.c",
+      "sf2_manifest": "overlay_functions.json",
+      "source_provenance": "Ported from SF2 src/recovered/overlay_claude_co15.c (title_0555C, SF2 TITLE +0x555C, 608 bytes; claude/sf2-match-ovl 4f8c4e5 (co15)) found by difflib shape similarity against every matched SF1/SF2 body (xsim3, shape ratio 1.0) with aligned symbol relink, compiled with gcc-2.7.2-psx against the SF3 include tree. Identical shape; only relinked addresses differ. The complete SF3 retail body compiles exactly.",
+      "name_source": "SF2 config/title_modes_data.json (claude/sf2-match-ovl) names the SF2 twin's address 0x80150EAC iSetupChooser (title mode table entry); verified twin: identical instruction shape and size, exact port.",
+      "compiler": "gcc-2.7.2-psx",
+      "report_unit": "TITLE_iSetupChooser_4880"
+    },
+    {
+      "name": "iChangeChooser",
+      "scope": "title_overlay",
+      "address": "0x80154D58",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 256,
+      "target_sha256": "d1a6495bf4bc590e5357601ad158eb1223b595177b1045ba775fd9ddf222e021",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x4408",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_i_change_chooser.c",
+      "linker_symbols": {
+        "titleSaveEntries_801573AC": "0x801573AC",
+        "D_801574B4": "0x801574B4",
+        "mCurItem": "0x80157424",
+        "TextSetStringIntensity": "0x800AAC44",
+        "iSetTextRect": "0x801540FC"
+      },
+      "sf2_name": "",
+      "sf2_source": "",
+      "sf2_manifest": "",
+      "source_provenance": "Written for SF3 from the retail disassembly in the SF2 near-miss form (SF2 agents/_wip/claude-match-ovl/r5/0a34_g_nearmiss.c, SF2 TITLE 0x80150A34, shape-identical 256 bytes), with each item address written as &table[index] off the table itself (not off a copied base pointer). gcc then keeps the table address in s2, copies it to s0 when the first &table[...] reuses it, and holds &mCurItem (extern int32_t mCurItem[], accessed as mCurItem[0]) in s1 - the retail register picture; the base-pointer form leaves 7 diffs (s0/s1 swap, &mCurItem after li a1,110). No register hints, no flags. The complete retail body compiles exactly.",
+      "name_source": "SF2 config/title_modes_data.json (claude/sf2-match-ovl) names the SF2 address 0x80150A34 iChangeChooser (title mode table: mChooserEntries, iExecuteChooser, iChangeChooser, iSetupChooser); the SF2 body at TITLE +0x50E4 has the identical normalized instruction shape and size (256 bytes) as SF3 TITLE +0x4408 and TITLE2 +0x4EDC. SF3 iSetupChooser (this round) is the same table's next entry.",
+      "compiler": "gcc-2.7.2-psx",
+      "report_unit": "TITLE_iChangeChooser_4408"
+    },
+    {
+      "name": "iTitleStart",
+      "scope": "title_overlay",
+      "address": "0x80151D80",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 812,
+      "target_sha256": "140778b4dff2780dcd08a9aea3be3ea421bb7f5829f9ca2ce49fcde912d64851",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x1430",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_i_title_start.c",
+      "linker_symbols": {
+        "InitStreamRequests": "0x800A6658",
+        "InterfaceForceOff": "0x80058EE4",
+        "EGSDisplayPacketAreaMalloc": "0x80015CC0",
+        "EGSFileOpen": "0x80026A9C",
+        "EGSHogOpen_Common": "0x800272C8",
+        "EGSHogGetBlockByName": "0x800277AC",
+        "TitleCallee_80148240": "0x80148240",
+        "TextAddWindow": "0x800A8700",
+        "TextSetWindowColor": "0x800A8B48",
+        "TextSetWindowJustification": "0x800A8A40",
+        "TextSpriteInitialize": "0x800A86B4",
+        "EGSDisplayBuildPoly4F": "0x80012AE0",
+        "EGSDisplayAddPoly": "0x80012960",
+        "EGSMiscMemset": "0x800266A8",
+        "PlasmaInitPalette": "0x800C4F10",
+        "PlasmaInit": "0x800C5278",
+        "mTitleModeDepth": "0x80157420",
+        "D_80156E5C": "0x80156E5C",
+        "D_80150A48": "0x80150A48",
+        "titleByte_80122358": "0x80122358",
+        "D_80150BA0": "0x80150BA0",
+        "D_80150BB0": "0x80150BB0",
+        "D_8015E708": "0x8015E708",
+        "mTitleSelectionCorners": "0x80158EF0",
+        "gTextCamera": "0x80122720",
+        "mTitleSelection": "0x8015E5C0",
+        "D_80157650": "0x80157650",
+        "D_80157FB0": "0x80157FB0",
+        "D_80158910": "0x80158910",
+        "D_80150B40": "0x80150B40",
+        "iTitleInit": "0x80151C64",
+        "mData": "0x8015E5F0"
+      },
+      "sf2_name": "",
+      "sf2_source": "",
+      "sf2_manifest": "",
+      "source_provenance": "Written for SF3 from the retail disassembly (no SF1/SF2 source; SF2 TITLE +0x1EBC, 836 bytes, has the same shape at 0.981 and is uncredited there). The plasma set-up follows the credited MENU iMenuAllocate; the 8-byte HOG object type follows EGSHogOpen_Common (EGSMemMalloc(8)). No register hints, no flags. Grouped after iSetupTextPointers: the two routines link as one 960-byte .text equal to the retail allocation.",
+      "name_source": "SF2 SYPHON.MAP order iSetupTextPointers, iTitleStart, iTitleStop matches SF3 +0x139C, +0x1430, +0x175C; SF3 TitleSaveScreen (TITLE +0x6428) calls 0x80151D80 exactly where SF2 TitleSaveScreen (title_overlay_round34.c) calls iTitleStart, and the existing SF3 linker labels already name 0x80151D80 iTitleStart.",
+      "compiler": "gcc-2.7.2-psx",
+      "report_unit": "TITLE_iTitleStart_1430"
+    },
+    {
+      "name": "iUpdateTitle",
+      "scope": "title_overlay",
+      "address": "0x80155A10",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 604,
+      "target_sha256": "3254a2b9d02d99a2c9f596a8dea74da6f3fbc7c28c9a7a5d2ddfa5ed899fc562",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x50C0",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_i_update_title.c",
+      "linker_symbols": {
+        "gMovieOpenFlag": "0x8014AF10",
+        "gMovieFrameNumber": "0x8014AF14",
+        "mData": "0x8015E5F0",
+        "mCurItem": "0x80157424",
+        "iTitleMovieDone": "0x801540D4",
+        "mNumSyphonFiles": "0x80158DC1"
+      },
+      "sf2_name": "",
+      "sf2_source": "",
+      "sf2_manifest": "",
+      "source_provenance": "Written for SF3 from the retail disassembly (no SF1/SF2 source; SF2 TITLE +0x66B8 has the identical shape and size, uncredited there). Entry layout and fade rules follow the credited iUpdateNewGame; the grey level is written back in each fade branch (cross-jumped tails), which also gives retail's register choice. No register hints, no flags. The complete retail body compiles exactly; the standalone .text pads 4 alignment zero bytes past the retail lease (flagged unowned_alignment_pad).",
+      "name_source": "SF2 title_modes.c / SF2 SYPHON.MAP: iUpdateTitle is the update callback of title mode 0; the SF3 TITLE mode table at 0x80157434 holds {2, 0, iExecuteTitle, iChangeTitle, 0, iInitializeTitle, 0x80155A10, 0} (0x80155A10 = TITLE +0x50C0), same layout as SF2's mode 0 entry; SF2 map order iInitializeDemo, iUpdateTitle, iUpdateIntro matches SF3 +0x5058, +0x50C0, +0x531C, and SF2 TITLE +0x66B8 (604 bytes, between iInitializeDemo and iUpdateIntro) is shape-identical.",
+      "compiler": "gcc-2.7.2-psx",
+      "report_unit": "TITLE_iUpdateTitle_50C0",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
+    },
+    {
+      "name": "iLoadTitleSprites",
+      "scope": "title_overlay",
+      "address": "0x80153DD0",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 656,
+      "target_sha256": "62f2fa0387c00be2d06d09bb70ba88b4562210e15cc0a1c2aadb12052b0e4ffc",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x3480",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_i_load_title_sprites.c",
+      "linker_symbols": {
+        "mData": "0x8015E5F0",
+        "POSITION": "0x80142EA8",
+        "EGSHogGetBlockByName": "0x800277AC",
+        "EGSTextureCreate": "0x80025EAC",
+        "EGSTextureLoad": "0x80025F10",
+        "EGSTextureCreateSprite": "0x80025FE4",
+        "EGSTextureSetSpriteTransparency": "0x800261C0",
+        "D_80150DD4": "0x80150DD4",
+        "D_80150DD8": "0x80150DD8",
+        "D_80150DE0": "0x80150DE0",
+        "D_80150DEC": "0x80150DEC",
+        "D_80150DF8": "0x80150DF8",
+        "D_80150E04": "0x80150E04",
+        "D_80150E10": "0x80150E10"
+      },
+      "sf2_name": "",
+      "sf2_source": "",
+      "sf2_manifest": "",
+      "source_provenance": "Written for SF3 from the retail disassembly (no SF1/SF2 source; SF2 TITLE +0x4198, 604 bytes, has the same shape at 0.933 and is uncredited there). Sprite positions are GNU constructor expressions offset by POSITION; the TIM names and the black colour initialiser are referenced by their retail .rdata labels; the 24-byte name table is checked at its retail .rdata address 0x80150E20. No register hints, no flags. The complete retail body compiles exactly and its .text is exactly the retail allocation.",
+      "name_source": "SF2 SYPHON.MAP order iCardProcess, iLoadTitleSprites, TitleScreenDone matches SF3 TitleFunction_0316C (SF2 title_03E84), +0x3480, TitleScreenDone (+0x3710); the routine loads the six title-menu TIM sprites.",
+      "compiler": "gcc-2.7.2-psx",
+      "rdata_address": "0x80150E20",
+      "rdata_sha256": "fc2bf285d6c13053b8b127dd69ddfea4da6a6fe8c77922dfb8ab3a6a43c878fe",
+      "report_unit": "TITLE_iLoadTitleSprites_3480"
+    },
+    {
+      "name": "iTitleJoystick",
+      "scope": "title_overlay",
+      "address": "0x80156548",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 1112,
+      "target_sha256": "0290a3adac97c8df5120c6a05bb6c69517da56292d2ae76a4b2e08257e7ad117",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x5BF8",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_i_title_joystick.c",
+      "linker_symbols": {
+        "mModes": "0x80157434",
+        "D_80157634": "0x80157634",
+        "D_80157640": "0x80157640",
+        "D_80157648": "0x80157648",
+        "D_80150B54": "0x80150B54",
+        "mCurItem": "0x80157424",
+        "EGSDeviceControllerRead": "0x80022A60",
+        "iTitleCheat": "0x801564B4",
+        "iTitlePopMode": "0x80151B64",
+        "SysPlaySong": "0x8008FA58"
+      },
+      "sf2_name": "",
+      "sf2_source": "",
+      "sf2_manifest": "",
+      "source_provenance": "Written for SF3 from the retail disassembly (no SF1/SF2 source; SF2 TITLE +0x7F74, 1132 bytes, has the same shape at 0.934 and is uncredited there). The cheat entry is addressed as &table[j] off the table (table address kept in a saved register, as retail); bit tests use the game's unaligned bit-array idiom. No register hints, no flags, no forcing. The complete retail body compiles exactly; the standalone .text pads 8 alignment zero bytes past the retail lease (flagged unowned_alignment_pad).",
+      "name_source": "SF2 SYPHON.MAP order iTitleJoystickMp, iTitleJoystick, iTitleHandleOff: SF2 TITLE +0x7F74 (between title_078FC and title_083E0) is the shape twin of SF3 TITLE +0x5BF8; the routine is the title pad handler (cheat keys, key repeat, mode select/change callbacks).",
+      "compiler": "gcc-2.7.2-psx",
+      "report_unit": "TITLE_iTitleJoystick_5BF8",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      }
+    },
+    {
+      "name": "iInitializeVideo",
+      "scope": "title_overlay",
+      "address": "0x80155870",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 8,
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x4F20",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_i_initialize_video.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {},
+      "source_provenance": "Complete independent retail eight-byte title mode 6 initialize. All eight original bytes and entire allocated source section checked. Table identities and native boundaries distinguish this function from identical return bytes elsewhere; no uniqueness claim and no alignment bytes credited.",
+      "name_source": "SF2 original SYPHON.MAP and committed title callback source/table role correspondence; no original SF3 MAP name claimed.",
+      "native_entry_evidence": {
+        "role": "title mode 6 initialize",
+        "table_pointer_file_offsets": [
+          "0x6BB8"
+        ],
+        "preceding_jr_ra": "0x4F18",
+        "preceding_delay_slot": "0x4F1C",
+        "own_jr_ra": "0x4F20",
+        "own_delay_slot": "0x4F24",
+        "code_scan_no_branches_or_jumps_into_body": true,
+        "direct_calls": [],
+        "return_value": "ignored by void callback dispatcher",
+        "nominal_overlay_base": "0x80150950",
+        "code_scan_no_calls_to_delay_slot": true,
+        "table_pointer_nominal_addresses": [
+          "0x80157508"
+        ],
+        "dispatch": {
+          "table_base": "0x80157434",
+          "field": "0x14",
+          "calls": [
+            "0x5B1C"
+          ],
+          "arguments": 0
+        },
+        "game_callback_identity": "Private game mode-table callback, with original SF2 role references; no SDK object/export claim. Raw bytes alone are not identity evidence."
+      },
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "report_unit": "TITLE_iInitializeVideo_4F20"
+    },
+    {
+      "name": "iUpdateVideo",
+      "scope": "title_overlay",
+      "address": "0x80155C98",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 8,
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x5348",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_i_update_video.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {},
+      "source_provenance": "Complete independent retail eight-byte title mode 6 update. All eight original bytes and entire allocated source section checked. Table identities and native boundaries distinguish this function from identical return bytes elsewhere; no uniqueness claim and no alignment bytes credited.",
+      "name_source": "SF2 original SYPHON.MAP and committed title callback source/table role correspondence; no original SF3 MAP name claimed.",
+      "native_entry_evidence": {
+        "role": "title mode 6 update",
+        "table_pointer_file_offsets": [
+          "0x6BBC"
+        ],
+        "preceding_jr_ra": "0x5340",
+        "preceding_delay_slot": "0x5344",
+        "own_jr_ra": "0x5348",
+        "own_delay_slot": "0x534C",
+        "code_scan_no_branches_or_jumps_into_body": true,
+        "direct_calls": [],
+        "return_value": "ignored by void callback dispatcher",
+        "nominal_overlay_base": "0x80150950",
+        "code_scan_no_calls_to_delay_slot": true,
+        "table_pointer_nominal_addresses": [
+          "0x8015750C"
+        ],
+        "dispatch": {
+          "table_base": "0x80157434",
+          "field": "0x18",
+          "calls": [
+            "0x636C"
+          ],
+          "arguments": 0
+        },
+        "game_callback_identity": "Private game mode-table callback, with original SF2 role references; no SDK object/export claim. Raw bytes alone are not identity evidence."
+      },
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "report_unit": "TITLE_iUpdateVideo_5348"
+    },
+    {
+      "name": "iUpdateLevel",
+      "scope": "title_overlay",
+      "address": "0x80155EE0",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 8,
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x5590",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_i_update_level.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {},
+      "source_provenance": "Complete independent retail eight-byte title mode 9 update. All eight original bytes and entire allocated source section checked. Table identities and native boundaries distinguish this function from identical return bytes elsewhere; no uniqueness claim and no alignment bytes credited.",
+      "name_source": "SF2 original SYPHON.MAP and committed title callback source/table role correspondence; no original SF3 MAP name claimed.",
+      "native_entry_evidence": {
+        "role": "title mode 9 update",
+        "table_pointer_file_offsets": [
+          "0x6C1C"
+        ],
+        "preceding_jr_ra": "0x5588",
+        "preceding_delay_slot": "0x558C",
+        "own_jr_ra": "0x5590",
+        "own_delay_slot": "0x5594",
+        "code_scan_no_branches_or_jumps_into_body": true,
+        "direct_calls": [],
+        "return_value": "ignored by void callback dispatcher",
+        "nominal_overlay_base": "0x80150950",
+        "code_scan_no_calls_to_delay_slot": true,
+        "table_pointer_nominal_addresses": [
+          "0x8015756C"
+        ],
+        "dispatch": {
+          "table_base": "0x80157434",
+          "field": "0x18",
+          "calls": [
+            "0x636C"
+          ],
+          "arguments": 0
+        },
+        "game_callback_identity": "Private game mode-table callback, with original SF2 role references; no SDK object/export claim. Raw bytes alone are not identity evidence."
+      },
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "report_unit": "TITLE_iUpdateLevel_5590"
+    },
+    {
+      "name": "iLeaveQuery",
+      "scope": "title_overlay",
+      "address": "0x80155F38",
+      "address_role": "nominal_link_anchor_only; retail identity is target file, offset and SHA-256",
+      "size": 8,
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "target_file": "BIN/TITLE.OVL",
+      "target_file_offset": "0x55E8",
+      "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
+      "source_path": "src/recovered/title_i_leave_query.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {},
+      "source_provenance": "Complete independent retail eight-byte title mode 1 leave. All eight original bytes and entire allocated source section checked. Table identities and native boundaries distinguish this function from identical return bytes elsewhere; no uniqueness claim and no alignment bytes credited.",
+      "name_source": "SF2 original SYPHON.MAP and committed title callback source/table role correspondence; no original SF3 MAP name claimed.",
+      "native_entry_evidence": {
+        "role": "title mode 1 leave",
+        "table_pointer_file_offsets": [
+          "0x6B20"
+        ],
+        "preceding_jr_ra": "0x55E0",
+        "preceding_delay_slot": "0x55E4",
+        "own_jr_ra": "0x55E8",
+        "own_delay_slot": "0x55EC",
+        "code_scan_no_branches_or_jumps_into_body": true,
+        "direct_calls": [],
+        "return_value": "ignored by void callback dispatcher",
+        "nominal_overlay_base": "0x80150950",
+        "code_scan_no_calls_to_delay_slot": true,
+        "table_pointer_nominal_addresses": [
+          "0x80157470"
+        ],
+        "dispatch": {
+          "table_base": "0x80157434",
+          "field": "0x1C",
+          "calls": [
+            "0x10E8"
+          ],
+          "arguments": 0
+        },
+        "game_callback_identity": "Private game mode-table callback, with original SF2 role references; no SDK object/export claim. Raw bytes alone are not identity evidence."
+      },
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "report_unit": "TITLE_iLeaveQuery_55E8"
     }
   ]
 }

@@ -59,6 +59,32 @@
       "sha256": "2ea9ab9198d1638007400cd2c3bef1cc745b864b76011a0e1bc52180ac6452d4",
       "content": "Runtime code storage for ParticleTransformWorldToScreen. All 24 words are zero on disc.",
       "evidence": "ParticleUpdateGlass copies 24 instruction words from EGSDisplayTransformWorldToScreen into this slot using EGSMiscMemcpy. Its jump to 0x80078554 enters a static 16-byte epilogue beyond the slot."
+    },
+    {
+      "start": "0x8001D7A0",
+      "end": "0x8001D7A4",
+      "size": 4,
+      "sha256": "3f56473d402a3176f3cb8bbe1a85ae9805d876cb1a8398188774c6afc929cb8b",
+      "content": "Initial flash intensity.",
+      "evidence": "EGSDisplaySetFlashTime stores at 0x80016E5C and EGSDisplaySortSector loads at 0x8001EA0C. The preceding return and delay slot at 0x8001D798/9C end before the word.",
+      "data_symbol": "gFlashIntensity"
+    },
+    {
+      "start": "0x8001D7A4",
+      "end": "0x8001D7A8",
+      "size": 4,
+      "sha256": "f62a189bbc9901b9bfe27e2299e8edb014560cdd50c0b2095f9b2608414736b5",
+      "content": "Packed ambient light with three channels set to 15.",
+      "evidence": "SavePrepareMemoryCardSave reads the word at 0x800B0A6C. SaveMemoryCardLoaded writes the replicated channel value at 0x800B0D38.",
+      "data_symbol": "gAmbientLight"
+    },
+    {
+      "start": "0x8001D7A8",
+      "end": "0x8001D7B0",
+      "size": 8,
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "content": "Two writable display slots cleared at runtime. No initialized-data credit.",
+      "evidence": "Independent zero stores at 0x800134C0 and 0x800134C8 address the two words. The next owned routine iegsDisplay_8001D7B0 begins immediately afterward. No direct jump or branch enters the display data block."
     }
   ]
 }

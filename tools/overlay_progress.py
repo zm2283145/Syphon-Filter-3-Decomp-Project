@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 
 import data_progress
+from match_overlay_sdk import all_function_rows, load_manifest as overlay_sdk_manifest
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -49,17 +50,47 @@ def bnr_modules():
 
 
 def bnr_overlay_units():
-    """One target-only code unit per unique BNR module (nothing is credited yet)."""
+    """Partition BNR code at recovered function boundaries using only file offsets."""
     units = []
     for module in bnr_modules():
         start, end = int(module["code"]["start"], 16), int(module["code"]["end"], 16)
-        units.append({
-            "name": f"overlay/{module['id']}/unrecovered_{start:05X}_{end:05X}",
-            "file": module["file"], "offset": start, "size": end - start,
-            "target_sha256": module["code"]["sha256"],
-            "kind": "code", "category": "overlay_code", "recovered": False,
-            "symbols": [(f"Unknown_{module['id']}_{start:05X}", 0, end - start)],
-        })
+        common = dict(file=module["file"], kind="code", category="overlay_code")
+        functions = module.get("functions", [])
+        cursor = start
+
+        def gap(stop):
+            if cursor < stop:
+                unit = dict(common, name=f"overlay/{module['id']}/unrecovered_{cursor:05X}_{stop:05X}",
+                            offset=cursor, size=stop - cursor, recovered=False,
+                            symbols=[(f"Unknown_{module['id']}_{cursor:05X}", 0, stop - cursor)])
+                if cursor == start and stop == end:
+                    unit["target_sha256"] = module["code"]["sha256"]
+                units.append(unit)
+
+        names = set()
+        for row in functions:
+            offset, size, name = row["file_offset"], row["size"], row["name"]
+            if (type(offset) is not int or type(size) is not int or offset < cursor
+                    or size <= 0 or (offset | size) & 3 or offset + size > end
+                    or not name.isidentifier() or name in names):
+                raise ValueError(f"Invalid BNR function extent or name: {module['name']}:{name}")
+            source = ROOT / row["source_path"]
+            if (not row["source_path"].startswith("src/recovered/") or ".." in source.parts
+                    or source.suffix != ".c" or not source.is_file()
+                    or not source.resolve().is_relative_to((ROOT / "src/recovered").resolve())):
+                raise ValueError(f"Invalid BNR C source: {name}")
+            for key in ("target_sha256", "incoming_sha256"):
+                digest = row[key]
+                if len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
+                    raise ValueError(f"Invalid BNR {key}: {name}")
+            gap(offset)
+            units.append(dict(common, name=f"overlay/{module['id']}/{name}",
+                              offset=offset, size=size, recovered=True,
+                              manifest="bnr_module_scope", function=name, source_path=row["source_path"],
+                              target_sha256=row["target_sha256"], symbols=[(name, 0, size)]))
+            cursor = offset + size
+            names.add(name)
+        gap(end)
     return units
 
 
@@ -79,6 +110,10 @@ def level_functions():
     base = int(manifest["runtime_load_address"], 16)
     if base != 0x80150950:
         raise ValueError("Invalid level runtime base")
+    main_data = data_progress.main_data_scope()
+    bss_start = main_data["sections"][-1]["end"]
+    bss = next(row for row in main_data["excluded"] if row["start"] == bss_start)
+    init_code_start = int(init["code_start"], 16)
     identities = set()
     intervals = {name: [] for name in modules}
     for row in manifest["functions"]:
@@ -102,7 +137,14 @@ def level_functions():
                 or not (ROOT / source).resolve().is_relative_to(ROOT.resolve())
                 or not (ROOT / source).is_file()):
             raise ValueError("Invalid level C source path")
-        if row["compiler"] != "gcc-2.7.2-cdk" or row["assembler_flags"] != []:
+        div_site = row.get("expanded_div_offset")
+        if div_site is not None and (type(div_site) is not int or div_site < 0 or div_site & 3
+                                     or div_site + 44 > size):
+            raise ValueError("Invalid native signed divide sequence offset")
+        if "expanded_div_result" in row and (div_site is None or row["expanded_div_result"] not in ("quotient", "remainder")):
+            raise ValueError("Invalid native signed divide result")
+        flags = ["--expand-div"] if div_site is not None else []
+        if row["compiler"] not in {"gcc-2.7.2-cdk", "gcc-2.7.2-psx"} or row["assembler_flags"] != flags:
             raise ValueError("Level C must preserve its qualified compiler profile")
         if (len(row["target_sha256"]) != 64
                 or any(c not in "0123456789abcdef" for c in row["target_sha256"])):
@@ -112,9 +154,23 @@ def level_functions():
             raise ValueError("Whole level C fingerprint differs from its scope")
         writes = row.get("minimum_write_bytes", {})
         reads = row.get("minimum_read_bytes", {})
+        data_addresses = row.get("data_address_views", {})
+        bss_writes = row.get("main_bss_writes", [])
+        bss_addresses = row.get("main_bss_address_views", [])
+        if (not isinstance(bss_writes, list) or not all(isinstance(name, str) for name in bss_writes)
+                or not set(bss_writes) <= writes.keys()):
+            raise ValueError("MAIN BSS bindings must be declared native writes")
+        if (not isinstance(bss_addresses, list) or not all(isinstance(name, str) for name in bss_addresses)
+                or not set(bss_addresses) <= data_addresses.keys()):
+            raise ValueError("MAIN BSS address bindings must be declared native address views")
+        if "init_entry_word_offset" in row:
+            site = row["init_entry_word_offset"]
+            if type(site) is not int or site < 0 or site & 3 or site + 4 > init_code_start:
+                raise ValueError("Invalid level entry pointer location in INIT data")
         references = row.get("function_references", {})
-        if (writes.keys() & reads.keys() or (writes.keys() | reads.keys()) & references.keys()
-                or row["linker_symbols"].keys() != writes.keys() | reads.keys() | references.keys()
+        binding_names = writes.keys() | reads.keys() | references.keys() | data_addresses.keys()
+        if (len(binding_names) != len(writes) + len(reads) + len(references) + len(data_addresses)
+                or row["linker_symbols"].keys() != binding_names
                 or row["symbol_sites"].keys() != row["linker_symbols"].keys()):
             raise ValueError("Level symbol binding evidence is incomplete")
         for name, address in row["linker_symbols"].items():
@@ -123,13 +179,23 @@ def level_functions():
             if name in references:
                 reference = references[name]
                 size = reference["size"]
+                binding = reference.get("binding", "call")
+                if binding not in ("call", "address") or (binding == "address" and "module" not in reference):
+                    raise ValueError("Invalid native level function binding")
                 if "module" in reference:
                     start = reference.get("file_offset")
-                    if (reference["module"] != row["module"] or type(start) is not int
-                            or start & 3 or absolute != base + start):
-                        raise ValueError("Invalid same-module level callee reference")
-                    code_start = base + module["code_start"]
-                    code_end = base + module["code_end"]
+                    if reference["module"] == "INIT.OVL" and binding == "call":
+                        target_base = int(evidence["init_load_address"], 16)
+                        code_start = target_base + init_code_start
+                        code_end = target_base + int(init["code_end"], 16)
+                    elif reference["module"] == row["module"]:
+                        target_base = base
+                        code_start = base + module["code_start"]
+                        code_end = base + module["code_end"]
+                    else:
+                        raise ValueError("Invalid level callee module")
+                    if type(start) is not int or start & 3 or absolute != target_base + start:
+                        raise ValueError("Invalid level callee file offset")
                 else:
                     if "file_offset" in reference:
                         raise ValueError("Level callee file offset requires a module identity")
@@ -140,9 +206,30 @@ def level_functions():
                         or absolute < code_start or absolute + size > code_end
                         or len(reference["sha256"]) != 64
                         or any(c not in "0123456789abcdef" for c in reference["sha256"])
-                        or len(sites) != 1 or type(sites[0]) is not int
-                        or sites[0] < 0 or sites[0] & 3 or sites[0] + 4 > row["size"]):
-                    raise ValueError("Invalid native level callee reference")
+                        or len(sites) != (2 if binding == "address" else 1)
+                        or any(type(i) is not int or i < 0 or i & 3 or i + 4 > row["size"] for i in sites)
+                        or (binding == "address" and sites[1] != sites[0] + 4)):
+                    raise ValueError("Invalid native level function reference")
+                continue
+            if name in data_addresses:
+                width = data_addresses[name]
+                if type(width) is not int or width not in (4, 8, 16):
+                    raise ValueError("Invalid level data-address view width")
+                in_module_prefix = (base + module["header_end"] <= absolute
+                                    and absolute + width <= base + module["code_start"])
+                in_module_tail = (base + module["code_end"] <= absolute
+                                  and absolute + width <= base + module["meaningful_end"])
+                in_main_initialized = any(int(section["start"], 16) <= absolute
+                                          and absolute + width <= int(section["end"], 16)
+                                          for section in main_data["sections"])
+                valid_region = (int(bss["start"], 16) <= absolute
+                                and absolute + width <= int(bss["end"], 16)) if name in bss_addresses else (
+                                    in_module_prefix or in_module_tail or in_main_initialized)
+                if (absolute & 3 or not valid_region
+                        or len(sites) != 2 or any(type(i) is not int or i < 0
+                                                  or i & 3 or i + 4 > row["size"] for i in sites)
+                        or sites[1] != sites[0] + 4):
+                    raise ValueError("Invalid level data-address binding")
                 continue
             width = (writes if name in writes else reads)[name]
             if type(width) is not int or width not in (1, 2, 4):
@@ -154,9 +241,15 @@ def level_functions():
             in_main_noncode = (name in reads
                                and int(config["code_end_exclusive"], 16) <= absolute
                                and absolute + width <= base)
-            if (len(sites) != 2 or any(type(i) is not int or i < 0
-                                              or i & 3 or i + 4 > row["size"] for i in sites)
-                    or absolute % width or not (in_module_data or in_main_noncode)):
+            if name in bss_writes:
+                valid_region = int(bss["start"], 16) <= absolute and absolute + width <= int(bss["end"], 16)
+            else:
+                valid_region = in_module_data or in_main_noncode
+            indexed_read = name in reads and len(sites) == 3
+            if ((len(sites) != 2 and not indexed_read)
+                    or any(type(i) is not int or i < 0 or i & 3 or i + 4 > row["size"] for i in sites)
+                    or (indexed_read and sites != [sites[0], sites[0] + 4, sites[0] + 8])
+                    or absolute % width or not valid_region):
                 raise ValueError("Invalid level data binding or minimum write view")
     for ranges in intervals.values():
         ranges.sort()
@@ -250,6 +343,8 @@ def overlay_categories(item):
     if item["file"].startswith("BNR/") and item["kind"] == "code":
         categories.append("bnr_module_code")
     categories.append("overlay_" + Path(item["file"]).stem.lower())
+    if item.get("sdk"):
+        categories.append("sdk_library")
     return categories
 
 
@@ -349,7 +444,9 @@ def expected_overlay_units():
     for manifest in MANIFESTS:
         content = json.loads(manifest.read_text(encoding="utf-8"))
         manifests[manifest.stem] = content
-    credits = code["credited_exact_c"]
+    credits = code["credited_exact_c"] + [
+        dict(row, file=row["target_file"], file_offset=row["target_file_offset"], sdk=True)
+        for row in all_function_rows(overlay_sdk_manifest())]
     if len({(row["file"], row["name"]) for row in credits}) != len(credits):
         raise ValueError("Duplicate credited overlay file/function pair")
     data_files = {row["file"]: row for row in data["overlays"]}
@@ -388,6 +485,17 @@ def expected_overlay_units():
             if offset < cursor or offset + size > end or size <= 0 or size & 3:
                 raise ValueError(f"Credited function exceeds {name} code range")
             gap(offset)
+            if credit.get("sdk"):
+                units.append({
+                    "name": f"overlay/{name}/sdk_{credit['name']}",
+                    "file": filename, "offset": offset, "size": size,
+                    "target_sha256": credit["target_sha256"],
+                    "source_path": credit.get("source_path", "config/overlay_sdk_functions.json"),
+                    "manifest": "overlay_sdk_functions", "function": credit["name"],
+                    "kind": "code", "category": "overlay_code", "recovered": True,
+                    "sdk": True, "symbols": [(credit["name"], 0, size)]})
+                cursor = offset + size
+                continue
             manifest_name = credit.get("source_manifest", "").removesuffix(".json")
             manifest = manifests.get(manifest_name)
             rows = manifest.get("functions", []) if manifest else []

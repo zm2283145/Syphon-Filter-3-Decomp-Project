@@ -41,8 +41,8 @@
         {
           "section": "data",
           "start": "0x8D60",
-          "end": "0x9260",
-          "evidence": "<ovl>.data: from code_end in config/overlay_code_scope.json to the last nonzero word (config/overlay_data_scope.json); the zero tail stays unclassified (BSS or padding, no SF3 map to separate them)."
+          "end": "0x925E",
+          "evidence": "The final menu repeat step is a halfword at 8014FBAC (LHU, LHU, SH, SH at +0x7628, +0x7648, +0x7A68, +0x7A9C). Exclude the two following zero bytes."
         }
       ]
     },
@@ -66,8 +66,8 @@
         {
           "section": "data",
           "start": "0x8888",
-          "end": "0x8D54",
-          "evidence": "<ovl>.data: from code_end in config/overlay_code_scope.json to the last nonzero word (config/overlay_data_scope.json); the zero tail stays unclassified (BSS or padding, no SF3 map to separate them)."
+          "end": "0x8D52",
+          "evidence": "The final menu repeat step is a halfword at 8014F6A0 (LHU, LHU, SH, SH at +0x7228, +0x7248, +0x7668, +0x769C). Exclude the two following zero bytes."
         }
       ]
     },
@@ -110,8 +110,14 @@
         {
           "section": "rdata",
           "start": "0x8",
-          "end": "0x560",
-          "evidence": "<ovl>.rdata: from the overlay start (after the id word and padding) to code_start in config/overlay_code_scope.json."
+          "end": "0x532",
+          "evidence": "The final sprintf format at +0x52C is five characters plus the NUL terminator. Exclude the next six bytes before the eight-aligned switch table."
+        },
+        {
+          "section": "rdata",
+          "start": "0x538",
+          "end": "0x55C",
+          "evidence": "TitleFunction_056AC loads nine destinations at +0x538. The compiler emits exactly 36 table bytes matching the existing rdata fingerprint. Four bytes before code are alignment."
         },
         {
           "section": "data",
@@ -671,8 +677,8 @@
       "section": "data",
       "file_offset": "0x8D60",
       "address": "0x8014F6B0",
-      "size": 1280,
-      "target_sha256": "cbe0319fcb0de628c7600b26dbbce2506b2a1244162575d576ae250bd7fa3c32",
+      "size": 1278,
+      "target_sha256": "38a00273e072b844425b14267dd7c9e47c76e555dbe2b43554021f0ace03997c",
       "source_path": "src/data/overlay/menu_data_08D60.c",
       "symbols": {
         "D_8014F6B0": "0x8014F6B0",
@@ -945,8 +951,8 @@
       "section": "data",
       "file_offset": "0x8888",
       "address": "0x8014F1D8",
-      "size": 1228,
-      "target_sha256": "ccf65190a7925cffc65ca17d9de119c697705070a29487064847c325e861e339",
+      "size": 1226,
+      "target_sha256": "b430001ecfdd9ce3160a4fcb516f9e77c05e8355255cf44696ea55408c70dbe2",
       "source_path": "src/data/overlay/menu2_data_08888.c",
       "symbols": {
         "D_8014F1D8": "0x8014F1D8",
@@ -1238,8 +1244,8 @@
       "section": "rdata",
       "file_offset": "0x8",
       "address": "0x80150958",
-      "size": 1368,
-      "target_sha256": "0af29c65a9465d7a86dc001250c057df2ceadd2008084a197ee5ac5f21b0b87c",
+      "size": 1322,
+      "target_sha256": "f0db424dc9bbb13a39233df8d3d931ca545ba03283cc8beb8910789dda1ef449",
       "source_path": "src/data/overlay/title_rdata_00008.c",
       "symbols": {
         "D_80150958": "0x80150958",
@@ -1315,8 +1321,7 @@
         "D_80150E48": "0x80150E48",
         "D_80150E70": "0x80150E70",
         "D_80150E74": "0x80150E74",
-        "D_80150E7C": "0x80150E7C",
-        "D_80150E84": "0x80150E84"
+        "D_80150E7C": "0x80150E7C"
       },
       "external_symbols": {
         "title_02754": "0x801530A4",
@@ -1346,7 +1351,22 @@
         "title_02E58": "0x801537A8",
         "title_02EA0": "0x801537F0",
         "title_02EB0": "0x80153800",
-        "title_02EEC": "0x8015383C",
+        "title_02EEC": "0x8015383C"
+      }
+    },
+    {
+      "name": "TitleRdata_00538",
+      "file": "BIN/TITLE.OVL",
+      "section": "rdata",
+      "file_offset": "0x538",
+      "address": "0x80150E88",
+      "size": 36,
+      "target_sha256": "e956036c88efd261965d5cd4bed0203d33880d77b221f2500a03f68ae4ec64e4",
+      "source_path": "src/data/overlay/title_rdata_00538.c",
+      "symbols": {
+        "titleModeTargets": "0x80150E88"
+      },
+      "external_symbols": {
         "title_05778": "0x801560C8",
         "title_05790": "0x801560E0",
         "title_057D0": "0x80156120",
@@ -1963,7 +1983,7 @@
         "title2_055FC": "0x80155F4C",
         "title2_056D0": "0x80156020",
         "title2_068D4": "0x80157224",
-        "title2_06F40": "0x80157890",
+        "iSetupTally": "0x80157890",
         "title2_07590": "0x80157EE0",
         "title2_076FC": "0x8015804C",
         "title2_07850": "0x801581A0",

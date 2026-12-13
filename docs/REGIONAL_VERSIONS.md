@@ -27,24 +27,44 @@ scope. Data is not tracked for the regional versions.
 
 Overlay code is tracked too, in categories `overlay_code`, `level_overlay_code` and one
 `overlay_<name>` category per file, using file offsets as in the US report. Each US overlay code range
-(six standalone `BIN/*.OVL` files and the four unique FOG level overlays) is mapped into the
+(six standalone `BIN/*.OVL` files and the five unique FOG level overlays) is mapped into the
 regional file by `regional/tools/overlay_scopes.py`. The first and last US code words must fall
 inside relocation-masked aligned runs. The mapped ranges and their hashes are in
 `regional/overlay_scopes.json`. `regional/tools/match_regional_overlays.py` rebuilds the published
-US overlay C from the eight standard overlay manifests and `config/level_overlay_functions.json`
-in each regional file. It decodes the regional overlay link base from local J/JAL sites, which
-must agree within a file, and the external symbols from relocation sites. Results are in
+US overlay C from the standard manifests, INIT, retail rounds 2-22, the shared INIT placement,
+the four MOVIE SDK C rows (not archive objects), and `config/level_overlay_functions.json`.
+Local J/JAL sites must agree on the overlay link base. A call to another function in the
+same object uses both the instruction addend and the ELF symbol value. In INIT, omitting
+the latter incorrectly shifted the `LevelLoadCallback` call to `iProgressSetValue` by `0x278`.
+External symbols come from relocation sites. Results are in
 `regional/overlays/<VERSION>.json`. The FOG level overlays are read from each build's FOG
-entry 10 into the ignored `analysis/<build>/extracted/LEVEL/`. The `OBJ_*.BNR` modules have no
-published US C yet; `regional/disc_inventory.json` records their hashes.
+entry 10 into the ignored `analysis/<build>/extracted/LEVEL/`. The BNR matcher
+separately rebuilds the exact `OBJ_*.BNR` routines used by the PAL reports.
+The US manifest, `config/bnr_module_scope.json`,
+contains 121 published routines (57,840 unique code bytes) across 24 BNR modules.
 
-Region-specific overlay C is listed in `regional/overlay_sources.json`. Fourteen MENU/MENU2
+Region-specific overlay C is listed in `regional/overlay_sources.json`. Forty-six MENU/MENU2
 routines read fields of the large menu state block, and PAL moved those fields. Fields from
 0x3B00 on move by 0x28C in every PAL build. Fields from 0x6C74 on move by a language-dependent
 amount: 0x28C (E), 0x2FC (F, I), 0x45C (G) or 0x42C (S). MENU `iInitializeOption` also starts
 at option id -0x22 instead of -0x2A outside PAL-E. The copies under `regional/src/menu/` write
 these values as base + `SF3_PAL_MENU_DELTA_*` macros. The tool compiles one object per value set
 and verifies it exactly like the US overlay matches.
+Only builds where a variant relinks exactly are listed for the 32 additional variants.
+`iFlashMapMarkers` and `iMenuSetMenu` each share one C source across MENU and MENU2;
+each physical copy is verified separately. The US `iDrawInstructions` register hint
+was not carried into PAL: the unforced source failed the exact comparison.
+
+When built separately, `iSetupWeapon` and `iMenuAllocate` reference callbacks that were
+local to their US source groups. The US reference link uses the named sibling in the
+same overlay; the PAL link uses the actual relocation sites. `iSetupWeapon` points to
+`iWeaponLoader` at MENU `+0x5264` and MENU2 `+0x4EC8` in each PAL build. PAL-E's
+`iMenuAllocate` points to `iMenuTextFinallyHere` at `+0x7CD0` and `+0x77F8`, respectively.
+These are caller matches only. Neither callback receives credit from these references.
+
+The briefing entry helpers `MenuFunction_063C0` and `MenuFunction_06010` use the
+same menu flag at US offset 16000 (`0x3E80`). Applying `SF3_PAL_MENU_DELTA_A`
+matches both 140-byte helpers in PAL-E and PAL-I only.
 
 ## Identical releases (aliases)
 
@@ -63,10 +83,149 @@ August 2001 prototype and the two playable demos stay research inputs only
 `regional/disc_inventory.json` records, per release, the SHA256 of the disc
 image, main executable, `SYSTEM.CNF`, the six `BIN/*.OVL` files, the FOG entry-10
 level overlays (`GENERIC`, `AFRICA1`, `AFRICA2`, `JUNGLE3`, `ARENA1`) and
-the `OBJ_*.BNR` code modules inside each FOG's `DLF.RFF`. `GENERIC.OVL` is
-identical in every retail build. All other standalone OVLs, the other four
-level overlays and 25 of the 26 `OBJ_*.BNR` modules differ from US, and they
-also differ between PAL languages.
+the `OBJ_*.BNR` modules packed in the `DLF.RFF` archives under `FOG/` and `FOG2/`.
+`GENERIC.OVL` is identical in every retail build. All six standalone OVLs and
+the other four FOG level overlays differ from US in each PAL build.
+
+## Regional BNR differences
+
+[`regional/bnr_inventory.json`](../regional/bnr_inventory.json) records BNR payload
+hashes, packed placement counts, and separate hashes for the code scope and
+the trailing bytes. It deduplicates whole payloads across the six retail builds:
+1,380 packed placements resolve to 101 distinct payloads across 26 module names.
+`OBJ_SCEN.BNR` is identical in all six builds. Each of the other 25 modules has
+four variants: US, PAL English, PAL German, and one shared by PAL French,
+Italian, and Spanish. The PAL changes fall within the
+code scope; the suffix (including any data or padding) is unchanged from US.
+
+The inventory uses the US convention of offset zero through the last `JR RA`
+and its delay slot. A PAL scope is recorded only when the return and delay slot
+end at the established US boundary; otherwise it is `unknown`. These are raw
+byte differences, which may include address relocations, not a count of changed
+instructions or proof of different behavior. The canonical PAL ByteMatch reports
+include 73,008 BNR code bytes per build under `bnr_code` and in
+`overlay_code`. The suffix and unknown scopes are excluded from the denominator;
+unknown scopes are listed in each regional `build.json` (none in these builds).
+Each PAL build has 73 verified routines (13,192 bytes), leaving 59,816 unmatched.
+[`regional/bnr_matches.json`](../regional/bnr_matches.json) binds the eight
+address-independent routines to specific payloads. For 65 more routines it
+records a linked body hash per payload. Direct calls use the named regional
+MAIN function with the same US entry address, except for the independently
+verified providers below. A module-local call
+requires a separately matched callee in that payload. The native relative
+entry chains, incoming hashes and call sites are checked against packed data.
+The C must produce the same exact body at both link bases in the version's
+own build directory. The beam flare, glass model and linked light sources
+match without fixed registers or empty assembly constraints. The linked light
+and parachute anchor checks also match with default compiler flags.
+
+The four vehicle parts callbacks use the original S7 registration checks,
+regional setup hashes and verified `ObjectHierarchialPartsProcessing` consumer
+instead of relative entry chains. The door, target and parachute routines
+use `SysPostMessage`, `ObjectExplosion` and `ObjectInitData` to establish four relocated MAIN
+words, checking all other named references for agreement and the native first
+word against its US fingerprint. `EGSMathFIX_VectorScaleToLength` independently
+binds `EGSMathFIXMul` and `EGSMathFIXDiv`; both complete helper bodies match
+their US fingerprints at the same addresses. These proofs add no MAIN credit.
+
+For `DamageGOBJ` and `ObjectSetLightState`, verify both adjacent matched
+functions, an exact regional caller's JAL at the declared site, and the
+entire intervening body against its payload-specific fingerprint. Only the
+BNR callers `SF3ObjGlssImpact` and `SF3ObjLirSwitch` are credited.
+
+The executable entry's word-clear loop establishes the `startup_bss` bounds
+in `regional/versions.json`. Snow and falling-target code must access the
+named globals inside those bounds, using the same bindings as independently
+matched MAIN functions. `ParticleUpdate` and `PlayerLandCASAnimCB` identify
+the snow group and active flag by their original US addresses. The regional
+`rand` call also requires the complete 16-byte US SDK function fingerprint.
+Neither BSS storage nor the SDK function receives regional credit.
+
+`SF3ObjVehHideCallback` and `SF3ObjVehStopLoop` use the native timer route:
+verify the registrar's complete fingerprint, incoming relative branches,
+MAIN calls, S7-relative callback setup and timer arguments in the same payload.
+Neither registrar receives credit. `SysStopSound` independently binds the
+indexed `mSndBankList` load in the latter callback.
+
+`SF3ObjSnkfFailMission` uses the three-tick, null-data timer path. Both
+its signed byte load and the uncredited registrar's load must agree with
+the store at `SNEAKFAILObjInit + 100` in the matching INIT. The callback
+also rebuilds without reserving register 23 in the US build.
+
+`SF3ObjGlssShatter` and `SF3ObjTgtShatter` share the native particle helper
+bounded by `particleMakeMask` and `ParticleGlassPaneWall`, with a call at
+`ParticleGlassPaneWall + 268`. `NPCDeactivate + 500` selects the first of two
+adjacent collision wrappers between `CobjRemoveCollisionBoxGobj` and `CobjInit`.
+Both wrappers must relink exactly against the owned `iCobjRemove` and sector
+bindings: the bullet list uses `+0x2C`, the window list `+0x30`. These MAIN
+references do not earn credit.
+
+BEAM, LIR, PART and SND enter through the regional `SysPostMessage` table.
+Check all 256 slots and the original class descriptor, relocation trampoline,
+S7 entry, and GP-relative filename argument. The regional `SysInit` and
+relocation dispatcher are fingerprinted between matched neighbours and
+receive no credit. The same load, object-create and synchronous message
+checks apply as in the US build. Each guarded INIT call must select an exact
+in-scope owner with the original name and US offset, including LIR's alternate.
+
+LDET and PARA also require two separately verified functions per payload to
+agree on each `peer_bss` address. The LDET class entry writes the word,
+halfword and byte read by its trigger. Two distinct PARA entry chains reach
+the clear routine and the list operations. Both must use the same two
+distinct words. These are storage references only: PARA's US `0x80122394`
+is not the MAIN counter list at `0x8012226C`, despite a shared source label.
+In VEH the contact handler's byte store and `SF3ObjVehPostNearby`'s load
+must agree, with `ObjectInitData` separately binding the moving-object flag.
+
+ELEV and TGT independently call the same native `PathHandleEx`, bounded by
+`PathObjectIsAtClosestPoint` and `PlayerCASInit`. Require its entire regional
+fingerprint and all 14 direct calls to nine independently bound targets.
+The `pathContext` address is the `gObjPathScaleVector` object in the three
+contiguous 16-byte objects immediately before `gExploDir`. All three must
+match their full US hashes. Only the four unforced overlay callers and
+local helpers earn credit, not the native provider or data.
+
+The first of those three objects is `mChuteStateFrames`, declared as a
+mutable array in the data source. The ordinary indexed read in
+`SF3ObjParaUpdateMode` matches without register or scheduling constraints.
+Both reset routines call this helper. The opening routine also calls it
+and uses the `gParachuteSystemGobjID` binding from `NPCDeactivate`.
+
+`SF3ObjVehDisableFire` and `SF3ObjVehStopFireSound` use the incoming object
+directly. Both match without register hints. Native layout checks also cover
+the six module-relative US rows in GEN, PARA, SNOW and VEH, and the indexed
+FNPC/INTR accesses. These checks do not credit the enclosing dispatchers,
+unmatched local callees or any module data.
+
+`SF3ObjVehHideParticleFire` now uses the mutable object type declared by
+its callers. With a read-only object GCC's second scheduling pass moved
+the ID load ahead of the prologue. Ordinary mutable model reads also
+match `SF3ObjVehSpawnLinkedFire`; `iPlayerRequestAction90` independently
+binds its level index. These two helpers and their callers
+`SF3ObjVehStopLinkedFire` and `SF3ObjVehUpdateHealthTier` add 712 bytes
+per PAL build without changing US credit.
+The same mutable input convention also matches `SF3ObjGlssDestroyLinked`
+and `SF3ObjLitUpdateFlare` without register constraints. Their calls to
+`DamageGOBJDestroy` and `MultiPlayerLensFlare` add another 244 matched
+overlay bytes per PAL build; neither enclosing dispatcher receives credit.
+
+The physical replay also checks every declared MAIN call in the uncredited
+PARA physics routine. Independent matched MAIN callers identify `ratan2`,
+`memset`, `RotMatrixYXZ`, `ApplyMatrixLV`, `SquareRoot12`, `OuterProduct12`
+and `GTEMath_VectorNormal`. Three SDK bodies match US unchanged. The four
+relocated bodies have regional fingerprints checked against the US owners
+with local jump offsets preserved and only lookup addresses relocated.
+Replay verifies the complete referenced `ratan_tbl`, `rcossin_tbl`, `SQRT`
+and `_nrm_dat` objects, not just their leading words. The table used by
+vector normalization is selected by its actual reference, not by searching
+for a unique copy. These proofs confer no MAIN, data or caller credit.
+
+Replay locally against the pinned raw disc images (`retail/` and the five
+`pal-*/` build directories):
+
+```powershell
+python regional\tools\bnr_inventory.py D:\Claude\SF3\local
+```
 
 ## What differs from US (main executable)
 
@@ -114,7 +273,9 @@ regional updates do not invalidate the US ByteMatch provenance.
 ```powershell
 python regional\tools\match_regional.py --discover --analysis-root D:\Claude\SF3\analysis
 python regional\tools\match_regional.py --verify
-python regional\tools\report_regional.py --generate --analysis-root D:\Claude\SF3\analysis
+python regional\tools\match_regional_overlays.py --verify
+python regional\tools\report_regional.py --build-bnr
+python regional\tools\report_regional.py --generate --analysis-root D:\Claude\SF3\analysis --disc-root D:\Claude\SF3\local
 python regional\tools\report_regional.py --verify
 ```
 
@@ -131,11 +292,11 @@ Generated from `regional/functions/*.json`. Counts are per version and overlap h
 
 | Version | Verified functions | Verified bytes | of main code | Region-specific C | US routines changed in region |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `SCES_036.97_MAIN` | 1,711 | 398,352 | 1,029,680 | 2 | 7 |
-| `SCES_036.98_MAIN` | 1,671 | 382,600 | 1,029,116 | 4 | 36 |
-| `SCES_036.99_MAIN` | 1,670 | 382,004 | 1,028,704 | 4 | 36 |
-| `SCES_037.00_MAIN` | 1,671 | 382,600 | 1,029,116 | 4 | 36 |
-| `SCES_037.01_MAIN` | 1,672 | 382,804 | 1,029,116 | 4 | 35 |
+| `SCES_036.97_MAIN` | 1,778 | 467,024 | 1,029,680 | 2 | 7 |
+| `SCES_036.98_MAIN` | 1,733 | 446,748 | 1,029,116 | 4 | 40 |
+| `SCES_036.99_MAIN` | 1,732 | 446,152 | 1,028,704 | 4 | 40 |
+| `SCES_037.00_MAIN` | 1,733 | 446,748 | 1,029,116 | 4 | 40 |
+| `SCES_037.01_MAIN` | 1,734 | 446,952 | 1,029,116 | 4 | 39 |
 
 In PAL-E the changed US routines are `EGSDeviceGraphicsInit`, `EGSDisplayAddMovie`,
 `EGSDisplayDeleteMovie`, `EGSDisplaySortScreenOverlay`, `InterfaceSetClientRegion`, `SysStopMovie`
@@ -158,15 +319,21 @@ Region-specific C (`regional/sources.json`):
 Each listed US routine that is not reproduced differs in that build. Where a region-specific
 routine of the same name is verified, the region-specific C replaces it for that build.
 
-| Version | Verified overlay functions | Verified overlay bytes | of overlay code | US overlay groups not reproduced |
-| --- | ---: | ---: | ---: | --- |
-| `SCES_036.97_MAIN` | 421 | 82,384 | 226,456 | MENU.OVL 11, MENU2.OVL 11 |
-| `SCES_036.98_MAIN` | 417 | 80,392 | 226,456 | MENU.OVL 11, MENU2.OVL 11, TITLE2.OVL 1 |
-| `SCES_036.99_MAIN` | 417 | 80,392 | 226,456 | MENU.OVL 11, MENU2.OVL 11, TITLE2.OVL 1 |
-| `SCES_037.00_MAIN` | 417 | 80,392 | 226,456 | MENU.OVL 11, MENU2.OVL 11, TITLE2.OVL 1 |
-| `SCES_037.01_MAIN` | 417 | 80,392 | 226,456 | MENU.OVL 11, MENU2.OVL 11, TITLE2.OVL 1 |
+| Version | Verified overlay functions | Verified overlay bytes | Overlay code | Matched |
+| --- | ---: | ---: | ---: | ---: |
+| `SCES_036.97_MAIN` | 720 | 211,792 | 303,684 | 69.74% |
+| `SCES_036.98_MAIN` | 693 | 190,560 | 303,684 | 62.75% |
+| `SCES_036.99_MAIN` | 693 | 190,560 | 303,684 | 62.75% |
+| `SCES_037.00_MAIN` | 699 | 193,976 | 303,684 | 63.87% |
+| `SCES_037.01_MAIN` | 693 | 190,560 | 303,684 | 62.75% |
 
-The TITLE2 `iModifyMP` group (a `.rodata` jump table) is recorded as `non_text_relocations`.
+Each total includes 73 BNR routines (13,192 bytes) and all 9,748 bytes of level code.
+Mapping `ARENA1.OVL` entry 10 adds `0x30..0x10AC` (4,220 bytes) to each denominator.
+The TITLE `iLoadTitleSprites` table binds six string pointers verified against their US
+literal offsets and contents. Switch tables use the full extent identified by the US
+linked table fingerprint, not the next unit's bytes at the GNU alignment boundary.
+Neither table data nor compiler padding earns code credit.
+
 MENU 0x478 appears in two US manifests: as `MenuFunction_00458` (`overlay_menu_pending`, credited)
 and as `MenuResumeAudio_0478` (`overlay_ovlb`). The regional ledger counts it once and records the
 second copy as `duplicate_us_range`.

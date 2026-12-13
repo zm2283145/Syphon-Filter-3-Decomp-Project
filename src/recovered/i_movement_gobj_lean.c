@@ -1,71 +1,84 @@
-#include "sf3/recovered.h"
-
-/* iMovementGobjLean: SYPHON.MAP prototype name (opcode shape 1.000). Leans a game object's collision body into its
- * motion: unless the object type (+0x10 -> byte +0xC) is 17, takes the body's velocity (+0x80, scaled by 4096) and,
- * for a type-1 object with tagged bit 3 set whose body is not flagged 0x80 (+0x154) and whose horizontal speed (+0x20,
- * modulus) passes a speed-dependent threshold, targets a forward lean from the body's current angle (+0xA0, y * -4
- * clamped to +-0xC16C1) minus the velocity, otherwise half the backward velocity; the X lean follows the X velocity;
- * the difference to the current angle (Y zeroed) is added to the angular velocity (+0xF0). Fresh C by claude match-
- * main round 10; the speed and angle records keep their scalar right after the vector, as retail's frame does. RETAIL
- * NOTE: the clamp ends in 'else r.lim = r.lim;' because retail stores the unclamped value twice: once before the
- * compares (0x8006DA54 sw v1,0x58(sp), branch delay slot) and again on the in-range path (0x8006DA7C sw v1,0x58(sp));
- * the conditional-expression form gives a different body (98 words). */
-
-#include "sf3/script.h"
-
-typedef struct SfLnVec { int32_t x, y, z, pad; } SfLnVec;
-typedef struct SfLnAngle { SfLnVec a; int32_t lim; } SfLnAngle;
-typedef struct SfLnSpeed { SfLnVec w; int32_t len; } SfLnSpeed;
-
-extern SfLnVec D_8010D4BC;
-extern void EGSMath_VectorModulus(SfLnVec *vector, int32_t *modulus);
-
-#define COLL (*(uint8_t **)(gobj + 12))
-
-void iMovementGobjLean(uint8_t *gobj)
-{
-    SfLnVec v;
-    SfLnVec target;
-    SfLnSpeed m;
-    SfLnAngle r;
-    SfLnVec d;
-
-    target = D_8010D4BC;
-    if ((*(uint8_t **)(gobj + 16))[12] == 17)
-        return;
-    v = *(SfLnVec *)(COLL + 128);
-    v.x <<= 12;
-    v.y <<= 12;
-    v.z <<= 12;
-    if (iBitArrayTest(3, *(uint32_t **)(gobj + 16)) && (*(uint8_t **)(gobj + 16))[12] == 1 &&
-        !(*(uint32_t *)(COLL + 340) & 0x80)) {
-        m.w = *(SfLnVec *)(COLL + 32);
-        m.w.y = 0;
-        EGSMath_VectorModulus(&m.w, &m.len);
-        if (v.z > 0x4FA4F ? m.len >= 0x3321 : m.len > 0xB320) {
-            r.a = *(SfLnVec *)(COLL + 160);
-            r.lim = -r.a.y * 4;
-            if (r.lim > 0xC16C1)
-                r.lim = 0xC16C1;
-            else if (r.lim < -0xC16C1)
-                r.lim = -0xC16C1;
-            else
-                r.lim = r.lim;
-            target.z = r.lim - v.z;
-            target.z /= 8;
-        } else {
-            target.z = -(v.z / 2);
+/* SF3 MAIN 0x8006D884 (780 bytes). iMovementGobjLean: leans the object toward its velocity, clamping the target to
+ * +/-0xC16C1. Retail stores the unclamped value twice (in the branch delay slot and again in the in-range else arm),
+ * so the else arm repeats the real assignment; accepted by user decision because that second store is in retail. */
+typedef int int32_t; typedef unsigned char uint8_t; typedef unsigned int uint32_t;
+typedef struct { int32_t vx, vy, vz, pad; } VECTOR;
+typedef struct { int32_t a, b; } Pair;
+typedef struct Obj {
+    uint8_t _0[0x20];
+    VECTOR p20;
+    uint8_t _30[0x50];
+    VECTOR p80;
+    uint8_t _90[0x10];
+    VECTOR pA0;
+    uint8_t _B0[0x40];
+    int32_t fF0;
+    int32_t fF4;
+    int32_t fF8;
+    uint8_t _FC[0x58];
+    int32_t f154;
+} Obj;
+typedef struct GObj {
+    int32_t _0[3];
+    Obj *obj;
+    uint32_t flags;
+} GObj;
+typedef struct Info { uint8_t _0[0xC]; uint8_t type; } Info;
+extern VECTOR D_8010D4BC;
+extern void func_800231BC(VECTOR *, Pair *);
+#define OBJ_FLAG(g, n) ({ uint32_t _p = (uint32_t)(g)->flags; int32_t _b = (n); if (_p & 3) { _b = (_p & 3) * 8 + (n); _p &= ~3; } ((uint32_t *)_p)[_b >> 5] & (1 << (_b & 31)); })
+void iMovementGobjLean(GObj *gobj) {
+    VECTOR pos;
+    VECTOR tgt;
+    VECTOR p;
+    Pair ang;
+    VECTOR vel;
+    Pair lim;
+    VECTOR d;
+    auto inline uint32_t testBit(uint32_t *bits, int32_t bit);
+    inline uint32_t testBit(uint32_t *bits, int32_t bit)
+    {
+        if ((uint32_t)bits & 3) {
+            bit += ((uint32_t)bits & 3) * 8;
+            bits = (uint32_t *)((uint32_t)bits & ~3);
         }
-    } else {
-        target.z = -(v.z / 2);
+        {
+            int32_t word = bit >> 5;
+            uint32_t mask = 1 << (bit & 31);
+            return bits[word] & mask;
+        }
     }
-    r.a = *(SfLnVec *)(COLL + 160);
-    target.x = -(v.x + r.a.x) / 2;
-    d.x = target.x - r.a.x;
-    d.y = target.y - r.a.y;
-    d.z = target.z - r.a.z;
-    d.y = 0;
-    *(int32_t *)(COLL + 240) += d.x;
-    *(int32_t *)(COLL + 244) += d.y;
-    *(int32_t *)(COLL + 248) += d.z;
+    tgt = D_8010D4BC;
+    if (((Info *)gobj->flags)->type != 0x11) {
+        pos = gobj->obj->p80;
+        pos.vx <<= 12;
+        pos.vy <<= 12;
+        pos.vz <<= 12;
+        if (testBit((uint32_t *)gobj->flags, 3) && ((Info *)gobj->flags)->type == 1 && !(gobj->obj->f154 & 0x80)) {
+            p = gobj->obj->p20;
+            p.vy = 0;
+            func_800231BC(&p, &ang);
+            if (pos.vz > 0x4FA4F ? ang.a >= 0x3321 : ang.a > 0xB320) {
+                vel = gobj->obj->pA0;
+                lim.a = -vel.vy * 4;
+                if (lim.a > 0xC16C1) lim.a = 0xC16C1;
+                else if (lim.a < -0xC16C1) lim.a = -0xC16C1;
+                else lim.a = -vel.vy * 4;
+                tgt.vz = lim.a - pos.vz;
+                tgt.vz = tgt.vz / 8;
+                goto done;
+            }
+        }
+        tgt.vz = -(pos.vz / 2);
+    done:
+        vel = gobj->obj->pA0;
+        tgt.vx = -(pos.vx + vel.vx) / 2;
+        d.vx = tgt.vx - vel.vx;
+        d.vy = tgt.vy - vel.vy;
+        d.vz = tgt.vz - vel.vz;
+        d.vy = 0;
+        gobj->obj->fF0 += d.vx;
+        gobj->obj->fF4 += d.vy;
+        gobj->obj->fF8 += d.vz;
+    }
 }

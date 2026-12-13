@@ -22,7 +22,7 @@ extern uint32_t MenuCallee_800681E0(int32_t a);
 extern uint8_t MenuCallee_80090028(void);
 extern void MenuCallee_800907A4(void);
 
-void MenuFunction_03C40(void)
+void iMenuVolumeSfx(void)
 {
     uint32_t *timer = (uint32_t *)(uintptr_t)(menuBase_80117688 + (0x1E28C + SF3_PAL_MENU_DELTA_B));
 
