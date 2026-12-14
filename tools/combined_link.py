@@ -8,7 +8,7 @@ from pathlib import Path
 import struct
 
 from bootstrap_matching import ROOT, linux_run
-from elf32 import read_elf, write_text_elf
+from elf32 import read_elf, write_data_elf, write_text_elf
 import match_data
 import match_overlay_data
 import match_overlay_sdk
@@ -680,7 +680,14 @@ SDK_LABELS = {
     "SpuSetVoiceAttr": (*range(316, 372, 8), *range(540, 596, 8)),
 }
 
+VSYNC_FIELDS = {
+    8: ("GsADIVH", 18), 12: ("GsADIVH", 22),
+    16: ("D_8011AA5C", 0), 20: ("D_8011AA60", 0),
+}
+
 SDK_REFERENCES = {
+    "ReadInitPadFlag": ("LIBAPI.LIB", {"LibApiPadData"}),
+    "VSync": ("LIBETC.LIB", {"Vcount", "D_8010E788", *(name for name, _ in VSYNC_FIELDS.values())}),
     **{name: ("LIBGTE.LIB", {field for field, _ in MATRIX_FIELDS.values()})
        for name in ("PushMatrix", "PopMatrix")},
     "_patch_gte": ("LIBGTE.LIB", {"D_80146920"}),
@@ -739,6 +746,7 @@ SDK_REFERENCES = {
 
 
 SDK_CALLS = {
+    "VSync": {"puts", "ChangeClearPAD", "ChangeClearRCnt"},
     "PushMatrix": {"printf"},
     "PopMatrix": {"printf"},
     "_patch_gte": {"EnterCriticalSection", "FlushCache", "ExitCriticalSection"},
@@ -769,7 +777,7 @@ SDK_CALLS = {
 
 def sdk_object(row, routine):
     """Translate original PsyQ patch expressions to MIPS REL, never from retail operands."""
-    raw, patches, refs, defs = routine
+    raw, patches, _, defs = routine
     name = row["symbol"]
     library, tables = SDK_REFERENCES.get(name, (None, set()))
     if (library and row["library"] != library
@@ -777,6 +785,11 @@ def sdk_object(row, routine):
         raise ValueError(f"Unexpected SDK extent or missing patches: {name}")
     text, = [(sec, off) for n, sec, off in defs.values() if n == name]
     calls = SDK_CALLS.get(name, set())
+    return translate_patches(name, library, row.get("module"), routine, text, tables, calls)
+
+
+def translate_patches(name, library, module, routine, text, tables, calls):
+    raw, patches, refs, defs = routine
     expected = tables | calls
     code = bytearray(raw)
     relocations = []
@@ -806,6 +819,16 @@ def sdk_object(row, routine):
                 addend -= text[1]
                 if not 0 <= addend < len(raw) or addend % 4:
                     raise ValueError(f"Local code pointer outside {name}")
+            elif name == "MovieCardPatchText" and expr == ("secbase", 61446) and not addend:
+                symbol = "cardPatchReturn"
+            elif name == "ReadInitPadFlag" and expr == ("secbase", 61443) and not addend:
+                symbol = "LibApiPadData"
+            elif name == "VSync" and expr == ("secbase", 61443):
+                if addend not in VSYNC_FIELDS:
+                    raise ValueError("Unexpected VSync data field")
+                symbol, addend = VSYNC_FIELDS[addend]
+            elif name == "VSync" and expr == ("secbase", 61441) and not addend:
+                symbol = "D_8010E788"
             elif name in ("PushMatrix", "PopMatrix") and expr == ("secbase", 61443):
                 symbol, addend = MATRIX_FIELDS[addend]
             elif name == "_patch_gte" and expr == ("secbase", 61446) and not addend:
@@ -839,7 +862,7 @@ def sdk_object(row, routine):
             else:
                 symbol, = [table for table in tables if
                            (expr[0] == "sym" and (refs.get(expr[1]) == table
-                            or (table in SDK_STORAGE.get((library, row.get("module")), ())
+                            or (table in SDK_STORAGE.get((library, module), ())
                                 and defs.get(expr[1]) == (table, 61446, None))))
                            or (expr[0] == "secbase" and (table, expr[1], 0) in defs.values())]
             if kind == 0x52:
@@ -877,6 +900,40 @@ def check_sdk_storage(obj, names):
                    if n == name and off is None and obj.sections[sec].name == ".bss"]
         if obj.uninitialized_sizes[symbol] != RUNTIME[name][1]:
             raise ValueError(f"Wrong SDK allocation: {name}")
+
+
+def pad_data(data, image, root):
+    """LIBAPI PAD owns the final 16 bytes, not the preceding PADIF callbacks."""
+    row, = [r for r in data if r.get("symbol") == "padIntFunc"]
+    start = row["address"] + 32
+    elf = read_elf(match_data.BUILD / Path(row["source_path"]).stem / "module.o")
+    section, = [s for s in elf["sections"] if s["name"] == ".data"]
+    rel, = [s for s in elf["sections"] if s["name"] == ".rel.data"]
+    payload = section["data"][32:]
+    if (start != 0x80121038 or row["size"] != 48 or not row["recovered"]
+            or [off for off, _ in struct.iter_unpack("<II", rel["data"])] != [0, 4, 8, 12, 16]
+            or hashlib.sha256(payload).hexdigest() != "37315a3e22e5cf5293b20b1ea3b5d0dbc84fa371b57e0eb0728e5c0e15880026"):
+        raise ValueError("Incorrect PAD data fragment")
+    if image is not None:
+        member, = [m for m in psyq_lib.parse_lib((root / "LIBAPI.LIB").read_bytes()) if m.name == "PAD"]
+        source = member.obj.sections[61443]
+        if (source.name != ".data" or source.patches or source.data != payload
+                or image.count(payload) != 1 or image.find(payload) != start - 0x8000F800):
+            raise ValueError("Incorrect original LIBAPI PAD data")
+    path = BUILD / "sdk" / "pad_data.o"
+    write_data_elf(path, payload, "LibApiPadData")
+    return Object(path, ".data", start, len(payload), [], {"LibApiPadData": start}, {})
+
+
+def check_vsync_storage(obj, image):
+    # The unreferenced prefix differs. Only the suffix is shared.
+    for sid, name, skip, size, address in ((61443, ".data", 8, 32, 0x8011AA54),
+                                           (61441, ".rdata", 0, 16, 0x8010E788)):
+        section = obj.sections[sid]
+        payload = section.data[skip:]
+        if (section.name != name or section.patches or len(section.data) != size
+                or image.count(payload) != 1 or image.find(payload) != address - 0x8000F800):
+            raise ValueError(f"Incorrect VSync {name} placement")
 
 
 def check_gte_storage(members, image):
@@ -959,9 +1016,12 @@ def sdk_inputs(matches, keys, data, image):
             or not (SDK_REFERENCES.keys() | SDK_CALLS.keys()) <= {r["symbol"] for r in rows}):
         raise ValueError("Invalid SDK link inventory")
     private = image is not None
+    root = Path(os.environ.get("SF_PSYQ_LIB", ROOT / "../../sdk/4.4/lib"))
+    pad = pad_data(data, image, root)
     if private:
-        root = Path(os.environ.get("SF_PSYQ_LIB", ROOT / "../../sdk/4.4/lib"))
         table = match_sdk.library_routines(root)
+        vsync, = [m for m in psyq_lib.parse_lib((root / "LIBETC.LIB").read_bytes()) if m.name == "VSYNC"]
+        check_vsync_storage(vsync.obj, image)
         check_gte_storage({m.name: m for m in psyq_lib.parse_lib((root / "LIBGTE.LIB").read_bytes())}, image)
         member, = [m for m in psyq_lib.parse_lib((root / "LIBC.LIB").read_bytes()) if m.name == "SPRINTF"]
         check_sprintf(member, image)
@@ -975,11 +1035,12 @@ def sdk_inputs(matches, keys, data, image):
             if library == "LIBSPU.LIB":
                 check_spu_tables(members, image)
     addresses = {r["symbol"]: r["address"] for r in data if r["recovered"] and "address" in r}
+    addresses.update(pad.exports)
     addresses["D_80146920"] = RUNTIME["D_80146920"][0]
     for symbols in SDK_STORAGE.values():
         addresses.update({name: RUNTIME[name][0] for name in symbols})
     addresses.update({r["symbol"]: int(r["address"], 16) for r in rows})
-    objects, interface, names = [], {}, set()
+    objects, interface, names = [pad], {}, set()
     for row in rows:
         name = row["symbol"]
         if private:
@@ -1010,6 +1071,85 @@ def sdk_inputs(matches, keys, data, image):
 
 MOVIE_CARD_EXPORTS = {"_card_info", "_card_load", "InitCARD2", "StartCARD2",
                       "_card_write", "_card_read", "_new_card"}
+MOVIE_RUNTIME = {"cardPatchReturn": (0x8014C320, 16)}
+
+
+def movie_card_members(units, base, private, resident):
+    """Keep the patch prefix with its consumers; INIT uses only its first export."""
+    manifest = match_overlay_sdk.load_manifest()
+    root = Path(os.environ.get("SF_PSYQ_LIB", ROOT / "../../sdk/4.4/lib"))
+    wrappers = {r["name"]: int(r["address"], 16) for r in manifest["source_functions"]
+                if r["target_file"] == "BIN/MOVIE.OVL" and r["name"] in ("InitCARD", "StartCARD")}
+    if wrappers.keys() != {"InitCARD", "StartCARD"}:
+        raise ValueError("Missing MOVIE card source definitions")
+    objects, interface, replay = [], {}, set()
+    for key in ("MOVIE_LIBCARD_PATCH", "MOVIE_LIBMCRD_INIT"):
+        module, = [m for m in manifest["modules"] if m["id"] == key]
+        patch = key == "MOVIE_LIBCARD_PATCH"
+        placement, = module["text_placements"]
+        start = base + int(placement["target_file_offset"], 16)
+        size = int(placement["object_end"], 16)
+        imports = {k: int(v, 16) for k, v in module["external_bindings"].items()}
+        if (int(placement["object_start"], 16) or module["target_file"] != "BIN/MOVIE.OVL"
+                or any(resident.get(k) != v for k, v in imports.items())):
+            raise ValueError(f"Missing resident dependency or incorrect placement: {key}")
+        if not patch:
+            imports.update(wrappers)
+        calls = set(imports)
+        tables = set()
+        if patch:
+            binding = module["section_bindings"][".bss"]
+            address, length = MOVIE_RUNTIME["cardPatchReturn"]
+            if (base + int(binding["target_file_offset"], 16), binding["size"]) != (address, length):
+                raise ValueError("Incorrect card patch storage")
+            imports["cardPatchReturn"] = address
+            tables.add("cardPatchReturn")
+        spans, functions, cursor = [], [], 0
+        rows = sorted((r for r in manifest["functions"] if r["module_id"] == key),
+                      key=lambda r: int(r["address"], 16))
+        for row in rows:
+            unit, = [u for u in units if u.get("function") == row["name"] and u["file"] == module["target_file"]]
+            if (not unit["sdk"] or not unit["recovered"] or unit["size"] != row["size"]
+                    or unit["target_sha256"] != row["target_sha256"]
+                    or base + unit["offset"] != start + cursor or int(row["address"], 16) != start + cursor):
+                raise ValueError(f"Invalid MOVIE member span: {row['name']}")
+            spans.append(dict(unit, address=start + cursor))
+            if row["symbol"] != ".text":
+                functions.append((row["symbol"], cursor, unit["size"]))
+            cursor += unit["size"]
+        if cursor != size:
+            raise ValueError(f"Incomplete MOVIE member placement: {key}")
+        exports = {name: start + offset for name, offset, _ in functions}
+        if not private:
+            interface.update(exports)
+            replay.update(u["name"] for u in spans)
+            continue
+        obj = match_overlay_sdk.original_object(module, root)
+        text = obj.sections[61442]
+        for symbol, offset, count in functions:
+            if match_overlay_sdk.original_export(obj, symbol) != (61442, offset, offset + count):
+                raise ValueError(f"Incorrect original MOVIE export: {symbol}")
+        labels = []
+        name = "MemCardInit"
+        if patch:
+            bss = obj.sections[61446]
+            if (len(text.data) != size or bss.name != ".bss" or bss.bss != length
+                    or bss.data or bss.patches):
+                raise ValueError("Incorrect original PATCH layout")
+            name = "MovieCardPatchText"
+            labels.append((name, 0))
+            exports[name] = start
+        patches = [p for p in text.patches if p[0] < size]
+        if text.name != ".text" or len(patches) != module["expected_relocations"]:
+            raise ValueError(f"Incorrect MOVIE relocation inventory: {key}")
+        routine = text.data[:size], patches, obj.xrefs, obj.xdefs
+        code, relocs = translate_patches(name, module["library"], module["module"], routine,
+                                         (61442, 0), tables, calls)
+        path = BUILD / "sdk" / f"movie_{start:X}.o"
+        write_text_elf(path, code, 0, functions=functions, labels=labels,
+                       relocatable=True, relocations=relocs)
+        objects.append(Object(path, ".text", start, size, spans, exports, imports))
+    return objects, interface, replay, wrappers
 
 
 def movie_card_inputs(units, base, private):
@@ -1234,12 +1374,12 @@ def runtime_symbols():
 
 
 def link(target, objects, resident, image, base):
-    runtime = RUNTIME if target == "MAIN" else {}
+    runtime = RUNTIME if target == "MAIN" else MOVIE_RUNTIME if target == "MOVIE" else {}
     fields = RUNTIME_FIELDS if target == "MAIN" else {}
     aliases = {**ALIASES, **main_views(objects)} if target == "MAIN" else LEVEL_ALIASES.get(target, {})
     if target == "INIT":
         aliases = INIT_ALIASES
-    definitions = runtime_symbols() if target == "MAIN" else {}
+    definitions = runtime_symbols() if target == "MAIN" else {k: v[0] for k, v in runtime.items()}
     group = closed(objects, {**resident, **definitions}, aliases)
     if not group:
         return set(), {}
@@ -1380,10 +1520,13 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
         imports = resident
         if file == "BIN/MOVIE.OVL":
             cards, local, replay = movie_card_inputs(overlays, base, image is not None)
-            objects.extend(cards)
-            imports = {**resident, **local}
-            names.update(replay)
+            members, extra, spans, wrappers = movie_card_members(overlays, base, image is not None, resident)
+            objects.extend(cards + members)
+            imports = {**resident, **local, **extra}
+            names.update(replay | spans)
         linked, exports = link(Path(file).stem, objects, imports, image, base)
+        if file == "BIN/MOVIE.OVL" and any(exports.get(k) != v for k, v in wrappers.items()):
+            raise ValueError("Missing MOVIE memory card wrapper")
         if file == init_file and any(exports.get(INIT_IMPORTS[k]) != v for k, v in reverse.items()):
             raise ValueError("MAIN import missing from final INIT link")
         names.update(linked)

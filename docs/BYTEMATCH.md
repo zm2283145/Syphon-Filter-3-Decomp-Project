@@ -144,6 +144,27 @@ MAIN controller polling uses eight 60-byte device records followed by
 two 34-byte input buffers (a header and four eight-byte packets per port).
 Both allocations are runtime storage only.
 
+`VSync` uses the existing C objects at `GsADIVH+18`, `GsADIVH+22`,
+`D_8011AA5C` and `D_8011AA60`, plus `Vcount` and `D_8010E788`.
+The original LIBETC member's 24-byte `.data` suffix and 16-byte diagnostic
+each occur exactly once in MAIN. The unused eight-byte prefix differs at
+byte six, so the link keeps the recovered C data and rejects references
+into that prefix.
+
+`ReadInitPadFlag` uses the last 16 bytes of the compiled `padIntFunc`
+aggregate. That fragment matches the original LIBAPI PAD `.data` section
+and occurs only at `0x80121038`. Its five preceding PADIF callback
+relocations stay outside the fragment. The aggregate earns no linked
+data credit until all five resolve.
+
+MOVIE keeps the complete LIBCARD PATCH text together, including its
+152-byte private prefix. Its 24 relocations use local text, a 16-byte
+MOVIE-only BSS allocation, `EnterCriticalSection` and `FlushCache`.
+The first 48 bytes of LIBMCRD INIT link as `MemCardInit` against both
+local card wrappers and MAIN `_bu_init`. The following `MemCardEnd`
+is not present in that placement. Replay checks both wrappers in the
+final MOVIE link; no card exports are shared with MENU or TITLE.
+
 For LIBCD, LIBPAD and LIBSPU, high and low relocations must agree on
 both symbol and addend. A section-relative pointer into a PAD routine
 stays inside that routine. In the SPU data section, offsets 16 and 20

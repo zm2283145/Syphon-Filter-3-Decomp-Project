@@ -8,7 +8,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from combined_link import (Object, Table, check_sdk_storage, closed, complete_tables,
                            export_data_fields, init_imports, main_views, movie_card_inputs, referenced_symbols,
-                           sdk_object, sdk_payload, share_vector, switch_table,
+                           movie_card_members, sdk_object, sdk_payload, share_vector, switch_table,
                            verify_completion)
 from elf32 import read_elf, write_text_elf
 from psyq_lib import parse_obj
@@ -19,6 +19,20 @@ def obj(address, name, imports):
 
 
 class CombinedLinkTests(unittest.TestCase):
+    def test_movie_patch_replay_requires_resident_providers_and_full_prefix(self):
+        from matching import expected_overlay_units
+        units = expected_overlay_units()
+        providers = {"_bu_init": 0x80105BE0, "FlushCache": 0x8010B500, "EnterCriticalSection": 0x80103FEC}
+        _, local, replay, wrappers = movie_card_members(units, 0x80146950, False, providers)
+        self.assertEqual(local["MemCardInit"], 0x80148210)
+        self.assertEqual(set(wrappers), {"InitCARD", "StartCARD"})
+        self.assertNotIn("MovieCardPatchText", local)
+        prefix, = [name for name in replay if name.endswith("private_text_prefix")]
+        with self.assertRaises(ValueError):
+            movie_card_members([u for u in units if u["name"] != prefix], 0x80146950, False, providers)
+        with self.assertRaises(ValueError):
+            movie_card_members(units, 0x80146950, False, dict(providers, FlushCache=0x8010B504))
+
     def test_movie_card_replay_requires_unique_local_members(self):
         from matching import expected_overlay_units
         units = [u for u in expected_overlay_units() if u["name"].startswith("overlay/MOVIE/sdk_MOVIE_LIBCARD_")]
