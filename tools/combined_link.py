@@ -33,6 +33,7 @@ RUNTIME = {
     "sf3_fog_object_event_hook": (0x801222A8, 4),
     "gLevelGameObjCount": (0x801222B4, 4),
     "gObjectives": (0x801222C0, 4),
+    "gNextTickAllowMsgLongText": (0x801222CC, 4),
     "relocHog": (0x801222E8, 4),
     "gameObjectsModelInfo": (0x801222EC, 4),
     "generatorInfo": (0x80122308, 4),
@@ -47,6 +48,7 @@ RUNTIME = {
     "gMultiPlayerFlag": (0x80122374, 1),
     "gLevelReady": (0x80122378, 1),
     "gDifficultyHard": (0x80122388, 1),
+    "gPlayerArmor": (0x801223C0, 4),
     "mSaveEOLLock": (0x8012238C, 4),
     "gMissionFailed": (0x80122390, 1),
     "mSndListenAtCamera": (0x801223A0, 1),
@@ -55,10 +57,13 @@ RUNTIME = {
     "gSystemTick": (0x801223B8, 4),
     "gTerrSector": (0x801223D0, 4),
     "D_801223DC": (0x801223DC, 1),
+    "gSuperAmmo": (0x801223E4, 1),
+    "gPlayerHitpoints": (0x801223E8, 4),
     "gCheatInfo": (0x801223F4, 4),
     "gLevelIsGabe": (0x801223FC, 2 * 4),
     "gLevelIsCarryover": (0x80122404, 2 * 4),
     "sf3_level_timer_target_word": (0x80122414, 4),
+    "gPlayerRadioFlag": (0x80122420, 1),
     "mSndFarSoundsEnabled": (0x80122428, 1),
     "gLevData": (0x80122430, 4),
     "gUsingSndBigFire": (0x80122438, 1),
@@ -67,7 +72,9 @@ RUNTIME = {
     "mCASDelayStartTime": (0x80122448, 4),
     "gCASActionData": (0x8012244C, 4),
     "gCASAnimData": (0x80122450, 4),
+    "mTargetLastMoving": (0x80122468, 4),
     "gTaserGobjID": (0x8012246C, 2),
+    "mWeaponPickupDefaultData": (0x80122470, 4),
     "SfTaserWaveMagnitude": (0x8012247C, 4),
     "SfTaserWaveDrift": (0x80122480, 4),
     "SfTaserWavePhase": (0x80122484, 4),
@@ -189,6 +196,7 @@ RUNTIME = {
     "sf_text_window_rect": (0x80122714, 8),
     "mNextUpdate": (0x8012271C, 4),
     "gTextCamera": (0x80122720, 4),
+    "gDeviceDetonated": (0x80122724, 1),
     "sf3_save_word_2728": (0x80122728, 4),
     "ssSubtitleFrames": (0x80122734, 4),
     "ssCurrentEvent": (0x80122738, 2),
@@ -198,6 +206,7 @@ RUNTIME = {
     "ssThis": (0x80122770, 4),
     "ssScriptCount": (0x80122774, 2),
     "ssCurrentScript": (0x8012277C, 4),
+    "gTrackBase": (0x80122784, 4),
     "sf3_xa_callback_context_word": (0x801227A4, 4),
     "sf3_xa_callback_argument_word": (0x801227A8, 4),
     "D_801227AC": (0x801227AC, 16),
@@ -215,6 +224,7 @@ RUNTIME = {
     "Sf3CameraBuffer0": (0x8012B5A0, 0x230),
     "Sf3CameraBuffer1": (0x8012B7D0, 0x1950),
     "sf_use_item_list_npc": (0x8012D5BC, 4 + 2 * 8 * 2),
+    "sf_use_string_list_npc": (0x8012D5E0, 0x54 + 8 * 2),
     "gGameOptionFlags": (0x8012D6B4, 4),
     "gPlayerInfo": (0x8012D79C, 0x594),
     "gPlayer2Info": (0x8012DD30, 0x594),
@@ -236,6 +246,7 @@ RUNTIME = {
     "sf3_sprite_temporary_lengths": (0x80131F84, 42 * 4),
     "gMapList": (0x80132084, 83 * 16),
     "sf_weapon_tip_matrix_801325c8": (0x801325C8, 32),
+    "mWeaponFramePool": (0x801325E8, 30 * 36),
     "mWeaponNext": (0x80132A28, 40),
     "mWeaponPrev": (0x80132A58, 40),
     "mWeaponAnimPool": (0x80132A80, 30 * 4),
@@ -292,6 +303,8 @@ RUNTIME = {
     "gUseMsgs": (0x8013C078, 42 * 4 * 4),
     "gStringTable": (0x8013C328, 36 * 4),
     "D_8013C3B8": (0x8013C3B8, 39 * 4),
+    "gLockedStringTable": (0x8013C454, 0x14 + 4 * 4),
+    "gUseStringTable": (0x8013C478, 0x100 + 25 * 4),
     "mSolData": (0x8013C5DC, 39 * 176),
     "mPlayerData": (0x8013E0AC, 176),
     "mLevelData": (0x8013E15C, 2156 * 4),
@@ -302,6 +315,8 @@ RUNTIME = {
     "GsIDMATRIX": (0x80141410, 32),
     "GsIDMATRIX2": (0x80141430, 32),
     "GsWSMATRIX": (0x80141450, 32),
+    "_LC": (0x80141470, 32),
+    "GsLIGHTWSMATRIX": (0x80141490, 32),
     "GsORGOFSX": (0x80142E20, 2),
     "GsORGOFSY": (0x80142E24, 2),
     "PSDCNT": (0x80142E30, 4),
@@ -350,6 +365,17 @@ RUNTIME_FIELDS = {
     },
 }
 ALIASES = {
+    "sf_sys_alt_flag_80121B78": "titleFlagA_80121B78",
+    "sf3_hog_store_cd_footer": "titleFlagA_80121B78",
+    "sf_level_bits_801223FC": "gLevelIsGabe",
+    "sf_level_index_8012E2C4": "gSysInfo",
+    "sf3SniperScopeAltFlag": "gSysInfo",
+    "gExeTickFar": "gExeTick",
+    "mScriptedCamInUse_far": "mScriptedCamInUse",
+    "mExciteShootFlag": "sf3_shooting_excite_byte",
+    "mExciteConstant": "sf3_sound_excite_constant_word",
+    "D_801222EC": "generatorInfo",
+    "generatorModelsReload": "generatorInfo",
     "sf3_texture_origin": "POSITION",
     "InitArray_8013C078": "gUseMsgs",
     "D_8013C078": "gUseMsgs",
@@ -501,6 +527,7 @@ POOLS = {
     0x8010D7A0: ("D_8010D7A0", 0, 16),
 }
 DATA_FIELDS = {
+    "particleEffectTexture": {"D_80117AD8": 216},
     "gMultiTextures": {"gHwayTexture_8011468C": 20, "gHwayTexture_801173E4": 20},
 }
 
@@ -710,6 +737,7 @@ PADIF_DATA = {"gPanTable", "_padChanStart", "_padFixResult", "_padFuncClrCmdNo",
               "_padModeMtap", "_padSioChan"}
 
 SDK_REFERENCES = {
+    "GsSetFlatLight": ("LIBGS.LIB", {"GsLIGHTWSMATRIX", "_LC"}),
     "ReadInitPadFlag": ("LIBAPI.LIB", {"padIntFunc"}),
     "setRC2wait": ("LIBPAD.LIB", {"_startTime", "_waitTime"}),
     "chkRC2wait": ("LIBPAD.LIB", {"_startTime", "_waitTime"}),
@@ -792,6 +820,7 @@ SDK_REFERENCES = {
 
 
 SDK_CALLS = {
+    "GsSetFlatLight": {"SetColorMatrix", "SquareRoot0"},
     "PadStartCom": {"_padStartCom"},
     "_padStartCom": {"ChangeClearRCnt", "EnterCriticalSection", "ExitCriticalSection", "SysDeqIntRP", "SysEnqIntRP"},
     "_padSioRW": {"chkRC2wait"},
@@ -970,6 +999,7 @@ def translate_patches(name, library, module, routine, text, tables, calls):
 
 
 SDK_STORAGE = {
+    ("LIBGS.LIB", "GS_107"): ("GsLIGHTWSMATRIX", "_LC"),
     ("LIBPAD.LIB", "WAITRC2"): ("_startTime", "_waitTime"),
     ("LIBGS.LIB", "GS_123"): ("GsIDMATRIX", "GsIDMATRIX2", "GsWSMATRIX", "GsWSMATRIX_ORG"),
     ("LIBGS.LIB", "GS_001"): ("GsORGOFSX", "GsORGOFSY", "PSDCNT", "POSITION"),

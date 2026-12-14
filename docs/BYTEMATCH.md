@@ -188,6 +188,13 @@ respective file boundaries. The links check these runtime ranges against
 the initialized sections and the authenticated zero tails. They do not
 count the runtime bytes or intervening gaps as linked data.
 
+The damage-effect link uses LIBGS `GS_107`'s two 32-byte allocations,
+`_LC` and `GsLIGHTWSMATRIX`, and the direction vector at
+`particleEffectTexture+216`. That closes `iDamageShowParticle` and
+its 96-byte switch table. Pickup initialization clears four locked
+and 25 ordinary string entries. Save restoration uses 30 frames of
+36 bytes each. None of those runtime arrays add data credit.
+
 For LIBCD, LIBPAD and LIBSPU, high and low relocations must agree on
 both symbol and addend. A section-relative pointer into a PAD routine
 stays inside that routine. In the SPU data section, offsets 16 and 20
