@@ -7,7 +7,7 @@ from pathlib import Path
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from combined_link import (Object, Table, check_overlay_runtime, check_sdk_storage, closed, complete_tables,
+from combined_link import (Object, Table, check_overlay_runtime, check_sdk_storage, closed, complete_tables, title_storage,
                            cdread_offset, check_text_storage, controller_import, gpu_field, gpu_offset,
                            export_data_fields, init_imports, load_boundaries, main_views, movie_card_inputs, referenced_symbols,
                            movie_card_members, sdk_object, sdk_payload, share_vector, switch_table, translate_patches,
@@ -133,6 +133,13 @@ class CombinedLinkTests(unittest.TestCase):
         defs[1] = ("CD_flush", 61442, 3904)
         with self.assertRaises(ValueError):
             translate()
+
+    def test_title_tail_fits_between_title_file_and_init(self):
+        bounds = {"sf_sys_title_overlay_end_80159188": 0x80159188, "sf3_heap_origin": 0x8015E978}
+        self.assertIn("mData", title_storage(bounds))
+        for field, value in (("sf_sys_title_overlay_end_80159188", 0x8015E5C1), ("sf3_heap_origin", 0x8015E5F3)):
+            with self.assertRaises(ValueError):
+                title_storage({**bounds, field: value})
 
     def test_menu_runtime_cannot_extend_into_data_or_past_its_image(self):
         base = 0x80146950

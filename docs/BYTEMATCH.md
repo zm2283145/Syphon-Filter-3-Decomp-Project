@@ -102,6 +102,11 @@ to `0x80123364` resolves to the second 44-byte `gPointSourceArray` record.
 `InitPointSources` bounds the count and the final entry holds the sentinel.
 Five 480-byte camera slots fit up to the 12-entry interrupt pool. The text
 initializer accesses 175 sprites, 64 strings and eight windows.
+The first camera's scene-list field is the contact list used by the renderer.
+`SortHMDs` collects up to six visible models, with four ordering-table
+slots per model. The same indices bound its draw-move packets, rectangle
+scratch records, and per-model lists. These are uninitialized allocations
+and earn no data credit.
 
 The event and script stacks share a depth counter. Their halfword and
 pointer strides fit ten slots each before `gModelHeaders` and `D_80140958`;
@@ -262,11 +267,20 @@ The MOVIE decoder uses three retained LIBPRESS text ranges and a private
 read-only pool. These support authored callers but do not add SDK units.
 The two menu banks use separate cursor records and setters. Only TITLE2
 owns the pointer slot at `0x8015E5F0` within its file.
+TITLE initializes the corresponding pointer and cursor beyond its own
+file, inside the shared allocation bounded by TITLE's end and INIT's
+origin. Neither allocation extends the authenticated file. The menu and
+title banks can use relocation-free literals and fields extracted from
+their compiled objects; partial objects earn no data credit.
 
 The SPU link checks the original SPU register and diagnostic sections,
 the allocation exports in S_M and the referenced S_INI data after its
 version header. DMA and transfer calls into other exports follow the
 original target and offset even where intervening functions were omitted.
+`FindFreeCallback` scans five records and the periodic counter writes four
+words in each. The resulting 80-byte runtime pool supplies the resident
+stream callback used by MOVIE. INIT's path wrappers share `iPathSetupEX`,
+which calls MAIN's `LevelGetPathInfo` and `MovementGobjBasicInit`.
 
 Native BNRs link separately at both proof bases. The private build compares
 the sections to the authenticated module files; source-only replay checks

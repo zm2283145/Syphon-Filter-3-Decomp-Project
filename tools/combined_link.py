@@ -16,6 +16,8 @@ import match_sdk
 import match_shared
 import main_sdk_private
 import movie_press_link
+import overlay_literals
+import standalone_link_bindings
 import psyq_lib
 import sdk_tags
 
@@ -34,6 +36,7 @@ RUNTIME = {
     "gPointSourceHMD": (0x801221E8, 4),
     "gOutPacket": (0x801221EC, 2 * 4),
     "masterAnimTMDs": (0x80122204, 4),
+    "lastMessage": (0x80122218, 8),
     "masterAnims": (0x80122220, 4),
     "gHMDVertTriplets": (0x80122234, 2),
     "gMaxPackets": (0x8012223C, 2),
@@ -247,12 +250,21 @@ RUNTIME = {
     "gPointSourceArray": (0x80123338, 10 * 44),
     "gCameraArray": (0x80123660, 5 * 480),
     "gDisplayInterruptPool": (0x80123FC0, 12 * 12),
+    "lightVector": (0x80124090, 4 * 4),
     "gDamagePolys": (0x80124CA0, 60 * 56),
+    # SortHMDs collects six models, then uses four ordering-table slots per model.
+    "D_801259C0": (0x801259C0, 6 * 4),
+    "D_801259D8": (0x801259D8, 6 * 2),
+    "D_801259E4": (0x801259E4, 6 * 4),
+    "D_80125A00": (0x80125A00, 24 * 24),
     "hmdOtbl": (0x80125C40, 24 * 20),
+    "D_80125E20": (0x80125E20, 6 * 4),
     "gImages": (0x80125E38, 5 * 68),
+    "D_80125F8C": (0x80125F8C, 24 * 8),
     "gControllerStates": (0x8012604C, 8 * 60),
     "gControllerBufSlot": (0x8012622C, 2 * 34),
     "mVibInstr": (0x8012627C, 6 * 16),
+    "gCallbackArray": (0x8012646C, 5 * 16),
     "sf3_file_slots": (0x801291BC, 5 * 20),
     "gExeTickTimerPool": (0x80129460, 16 * 12),
     # SysInit clears 100 entries at a 28-byte stride; SysPostMessage indexes +4.
@@ -452,7 +464,8 @@ RUNTIME_FIELDS = {
                      "D_8013C358": 48, "D_80138590": 60, "D_80138594": 64,
                      "sniperTargetLabel": 64, "D_8013C36C": 68, "InitArray_8013C3B4": 35 * 4},
     "D_8013C3B8": {"InitArray_8013C450": 38 * 4},
-    "gCameraArray": {"D_80123666": 6, "gLevelSerial": 0x9C, "displayDrawMode": 3 * 480 + 6,
+    "gCameraArray": {"D_80123666": 6, "contactList": 0x8C,
+                     "gLevelSerial": 0x9C, "displayDrawMode": 3 * 480 + 6,
                      "displayOrderingTable": 3 * 480 + 0xA0, "gDisplayLevelType": 3 * 480 + 10,
                      "cameraView": 0x9C, "cameraSector": 416, "sf3_pause_second_camera": 3 * 480},
     "gPlayer2Info": {"sf3_pause_title_display": 0xF8},
@@ -2067,7 +2080,7 @@ def main_views(objects):
     return views
 
 
-def closed(objects, resident, aliases=None):
+def closed(objects, resident, aliases=None, *, gp=GP):
     """Drop missing/wrong providers transitively; mutually dependent groups can stay."""
     active = {obj.start: obj for obj in objects}
     if len(active) != len(objects):
@@ -2079,7 +2092,7 @@ def closed(objects, resident, aliases=None):
                 if name in providers:
                     raise ValueError(f"Multiple definitions: {name}")
                 providers[name] = address
-        providers["_gp"] = GP
+        providers["_gp"] = gp
         for alias, owner in (aliases or {}).items():
             if owner in providers:
                 if alias in providers:
@@ -2145,6 +2158,10 @@ INIT_IMPORTS = {
     "D_80169290": "InitFunction_0A790",
 }
 INIT_ALIASES = {
+    "InitCallee_80169448": "PathSetupEX",
+    "sf3_i_path_setup_ex_role": "iPathSetupEX",
+    "Sf3InitGetPathRole": "LevelGetPathInfo",
+    "Sf3InitPathInitializeRole": "MovementGobjBasicInit",
     "Sf3CameraGlobal0": "CameraGlobal0",
     "Sf3CameraBuffer2": "gCameraList",
     "Sf3CameraClearRole": "EGSMiscMemset",
@@ -2244,6 +2261,12 @@ def runtime_symbols():
     return definitions
 
 
+for bank, allocations in standalone_link_bindings.RUNTIME.items():
+    OVERLAY_RUNTIME.setdefault(bank, {}).update(allocations)
+for bank, views in standalone_link_bindings.ALIASES.items():
+    LEVEL_ALIASES.setdefault(bank, {}).update(views)
+
+
 def check_overlay_runtime(target, base, sections, image):
     if target not in OVERLAY_RUNTIME:
         return
@@ -2302,8 +2325,23 @@ def load_boundaries(layout, images):
     }
 
 
-def link(target, objects, resident, image, base, boundaries=None):
+def title_storage(resident):
+    end = resident["sf_sys_title_overlay_end_80159188"]
+    for address, size in sorted(standalone_link_bindings.TITLE_RUNTIME_TAIL.values()):
+        if size <= 0 or address < end or address + size > resident["sf3_heap_origin"]:
+            raise ValueError("Invalid shared TITLE runtime extent")
+        end = address + size
+    return {**OVERLAY_RUNTIME["TITLE"], **standalone_link_bindings.TITLE_RUNTIME_TAIL}
+
+
+def link(target, objects, resident, image, base, boundaries=None, *, gp=GP, module_storage=None):
     runtime = RUNTIME if target == "MAIN" else OVERLAY_RUNTIME.get(target, {})
+    if target == "TITLE":
+        runtime = title_storage(resident)
+    if module_storage is not None:
+        if not target.startswith("BNR_") or gp != base or runtime:
+            raise ValueError("Invalid module storage domain")
+        runtime = module_storage
     fields = RUNTIME_FIELDS if target == "MAIN" else {}
     aliases = {**ALIASES, **main_views(objects)} if target == "MAIN" else LEVEL_ALIASES.get(target, {})
     if target == "INIT":
@@ -2311,7 +2349,11 @@ def link(target, objects, resident, image, base, boundaries=None):
     definitions = runtime_symbols() if target == "MAIN" else {k: v[0] for k, v in runtime.items()}
     if boundaries:
         definitions.update({name: value for name, (value, _) in boundaries.items()})
-    group = closed(objects, {**resident, **definitions}, aliases)
+    providers = {**resident, **definitions}
+    group = closed(objects, providers, aliases, gp=gp)
+    inputs = overlay_literals.independent_leaves(target, objects, group)
+    if inputs is not objects:
+        group = closed(inputs, providers, aliases, gp=gp)
     if not group:
         return set(), {}
     folder = BUILD / target
@@ -2324,7 +2366,7 @@ def link(target, objects, resident, image, base, boundaries=None):
     used.update(owner for owner in aliases.values() if owner in resident)
     lines = [f"{name} = {resident[name]:#x};" for name in sorted(used)]
     if not any("_gp" in obj.exports for obj in group):
-        lines.append(f"_gp = {GP:#x};")
+        lines.append(f"_gp = {gp:#x};")
     lines.append("SECTIONS {")
     placements = []
     for obj in group:
@@ -2373,7 +2415,7 @@ def link(target, objects, resident, image, base, boundaries=None):
     symbols = {s["name"]: s["value"] for s in result["symbols"] if s["binding"]}
     if boundaries and not boundaries.keys() <= {s["name"] for s in result["symbols"] if s["section"] == 0xFFF1}:
         raise ValueError("Missing absolute load boundary")
-    if (symbols.get("_gp") != GP or any(symbols.get(k) != v for k, v in definitions.items())
+    if (symbols.get("_gp") != gp or any(symbols.get(k) != v for k, v in definitions.items())
             or any(symbols.get(k) != resident[k] for k in used)):
         raise ValueError(f"Incorrect symbol placement in {target}")
     names = set()

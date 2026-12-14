@@ -21,13 +21,14 @@ MAIN_ALIASES = {
 }
 
 
-def has_gp_relocations(path):
-    return any(info & 255 == 7
-               for section in read_elf(path)["sections"] if section["type"] == 9
-               for _, info in struct.iter_unpack("<II", section["data"]))
+def gp_references(path):
+    elf = read_elf(path)
+    return {elf["symbols"][info >> 8]["name"]
+            for section in elf["sections"] if section["type"] == 9
+            for _, info in struct.iter_unpack("<II", section["data"]) if info & 255 == 7}
 
 
-def module_objects(module, units, build, base, index):
+def module_objects(module, units, build, base, index, *, module_gp=False):
     code = {row["name"]: row for row in module["functions"]}
     end = int(module["code"]["end"], 16)
     text_build = build / "bnr_modules" / module["id"]
@@ -35,6 +36,7 @@ def module_objects(module, units, build, base, index):
         text_build /= "relocated"
     grouped = defaultdict(list)
     calls = defaultdict(dict)
+    module_data = defaultdict(dict)
     for unit in units:
         offset, size = unit["offset"], unit["size"]
         if unit["kind"] == "code":
@@ -43,6 +45,9 @@ def module_objects(module, units, build, base, index):
             local = match_bnr_modules.local_call_targets(row, code, end)
             for name, value in local.items():
                 calls[path][name] = base + value
+            offsets = match_bnr_modules.module_data_offsets(row, end, module["file_size"], code, module)
+            for name, value in offsets.items():
+                module_data[path][name] = base + value
             if not 0 <= offset < offset + size <= end:
                 raise ValueError(f"{unit['name']}: text outside the native code interval")
         else:
@@ -52,8 +57,8 @@ def module_objects(module, units, build, base, index):
         grouped[path].append(dict(unit, address=base + offset))
     result = []
     for path, parts in grouped.items():
-        # A module-S7 relocation cannot be placed in the resident GP domain.
-        if has_gp_relocations(path):
+        gp_symbols = gp_references(path)
+        if gp_symbols and (not module_gp or not gp_symbols <= module_data[path].keys()):
             continue
         obj = combined_link.candidate(path, parts)
         if obj is None or obj.table or obj.pool:
@@ -61,8 +66,9 @@ def module_objects(module, units, build, base, index):
         for unit in parts:
             if unit["kind"] == "code" and obj.exports.get(unit["function"]) != unit["address"]:
                 raise ValueError(f"{unit['name']}: bad native function export")
-        if any(obj.imports.get(symbol, obj.exports.get(symbol)) != value for symbol, value in calls[path].items()):
-            raise ValueError(f"{path}: wrong same-module call relocation")
+        for symbol, value in (calls[path] | module_data[path]).items():
+            if obj.imports.get(symbol, obj.exports.get(symbol)) != value:
+                raise ValueError(f"{path}: wrong same-module relocation for {symbol}")
         result.append(obj)
     return result
 
@@ -73,6 +79,10 @@ def providers_for(objects, module, main, init):
                   for site in match_bnr_modules.init_calls(row)}
     local_export_names = ({row["name"] for row in module["functions"]}
                           | {name for obj in objects for name in obj.exports})
+    for row in module["functions"]:
+        for field in ("module_byte_loads", "module_byte_stores", "module_word_references",
+                      "module_indexed_references", "module_callback_addresses"):
+            local_export_names.update(row.get(field, {}))
     external = {name for obj in objects for name in obj.imports} - local_export_names - {"_gp"}
     aliases = MAIN_ALIASES.get(module["id"], {})
     providers = {name: init[name] for name in external & init_names & init.keys()}
@@ -81,6 +91,18 @@ def providers_for(objects, module, main, init):
         if owner in main:
             providers[name] = main[owner]
     return providers
+
+
+def snow_storage(module, base, payload):
+    sites = {(row["name"], field): row[field]["snowWindEnabled"]
+             for row in module["functions"] for field in ("module_byte_loads", "module_byte_stores")
+             if "snowWindEnabled" in row.get(field, {})}
+    if (sites != {("SF3ObjSnowDispatch", "module_byte_stores"): {"offset": 0xE28, "sites": [0x1AC]},
+                  ("SF3ObjSnowUpdateGroup", "module_byte_loads"): {"offset": 0xE28, "sites": [0x308]}}
+            or not int(module["code"]["end"], 16) <= 0xE28 < module["file_size"]
+            or payload is not None and payload[0xE28:0xE29] != b"\0"):
+        raise ValueError("Incorrect OBJ_SNOW wind flag")
+    return {"snowWindEnabled": (base + 0xE28, 1)}
 
 
 def link_modules(images, build, main, init):
@@ -101,9 +123,11 @@ def link_modules(images, build, main, init):
         owned = [u for u in units if u["file"] == file and u["recovered"]]
         results = []
         for index, base in enumerate(match_bnr_modules.LINK_BASES):
-            objects = module_objects(module, owned, build, base, index)
+            snow = name == "OBJ_SNOW"
+            objects = module_objects(module, owned, build, base, index, module_gp=snow)
             resident = providers_for(objects, module, main, init)
-            sections, _ = combined_link.link(f"BNR_{name}_{base:X}", objects, resident, payload, base)
+            options = {"gp": base, "module_storage": snow_storage(module, base, payload)} if snow else {}
+            sections, _ = combined_link.link(f"BNR_{name}_{base:X}", objects, resident, payload, base, **options)
             results.append(sections)
         first, second = results
         if first != second:

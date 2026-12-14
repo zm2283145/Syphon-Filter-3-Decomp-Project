@@ -5,10 +5,27 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
 from combined_link import Object, closed
-from link_bnr import providers_for
+from link_bnr import providers_for, snow_storage
 
 
 class NativeBnrLinkTests(unittest.TestCase):
+    def test_snow_storage_requires_both_access_sites_and_zero_byte(self):
+        module = {"code": {"end": "0xDDC"}, "file_size": 0xE30, "functions": [
+            {"name": "SF3ObjSnowDispatch", "module_byte_stores": {
+                "snowWindEnabled": {"offset": 0xE28, "sites": [0x1AC]}}},
+            {"name": "SF3ObjSnowUpdateGroup", "module_byte_loads": {
+                "snowWindEnabled": {"offset": 0xE28, "sites": [0x308]}}},
+        ]}
+        payload = bytearray(0xE30)
+        for base in (0x80150000, 0x80170000):
+            self.assertEqual(snow_storage(module, base, payload), {"snowWindEnabled": (base + 0xE28, 1)})
+        payload[0xE28] = 1
+        with self.assertRaises(ValueError):
+            snow_storage(module, base, payload)
+        module["functions"].pop()
+        with self.assertRaises(ValueError):
+            snow_storage(module, base, None)
+
     def test_native_call_uses_same_module_and_init_call_uses_init(self):
         base = 0x80150000
         init_address = 0x80161000
@@ -37,6 +54,20 @@ class NativeBnrLinkTests(unittest.TestCase):
         self.assertEqual(closed([body], providers_for([body], verified, owners, {})), [body])
         self.assertEqual(closed([body], providers_for([body], other, owners, {})), [])
         self.assertEqual(closed([body], providers_for([body], verified, {}, {})), [])
+
+    def test_module_gp_flag_cannot_use_an_equal_address_in_main(self):
+        base = 0x80150000
+        flag = base + 0xE28
+        module = {"id": "OBJ_SNOW", "functions": [
+            {"name": "update", "module_byte_loads": {"snowWindEnabled": {"offset": 0xE28}}},
+        ]}
+        update = Object(None, ".text", base, 16, [], {"update": base},
+                        {"snowWindEnabled": flag})
+        byte = Object(None, ".data", flag, 1, [], {"snowWindEnabled": flag}, {})
+        borrowed = {"snowWindEnabled": flag}
+        self.assertEqual(closed([update], providers_for([update], module, borrowed, {})), [])
+        self.assertEqual(closed([update, byte], providers_for([update, byte], module, borrowed, {})),
+                         [update, byte])
 
 
 if __name__ == "__main__":

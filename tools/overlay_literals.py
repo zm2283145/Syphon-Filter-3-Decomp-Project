@@ -1,0 +1,56 @@
+"""Bank-local data leaves that can link before their parent tables."""
+
+import struct
+
+from bootstrap_matching import ROOT, linux_run
+from elf32 import read_elf, write_data_elf
+
+
+LEAVES = {
+    "MENU": (("D_80146D98", 8, False), ("controllerAssignments", 12, True),
+             ("mPresetControllerConfiguration", 20, True), ("D_8014F9E4", 4, True)),
+    "MENU2": (("D_80146D50", 8, False), ("controllerAssignments", 12, True),
+              ("mPresetControllerConfiguration", 20, True), ("D_8014F4E0", 4, True)),
+    "TITLE": (("D_80150E74", 8, False), ("D_80157424", 8, True), ("D_80150E70", 4, False),
+              ("D_8015742C", 4, True), ("D_80157430", 4, True)),
+    "TITLE2": (("D_8015124C", 8, False), ("D_8015CCD4", 4, True), ("D_8015117C", 4, False),
+              ("D_8015CC58", 4, True), ("D_8015CCDC", 4, True), ("D_8015CCE0", 4, True)),
+}
+
+
+def independent_leaves(target, objects, linked):
+    """Relink compiled data leaves without claiming their full data unit."""
+    from combined_link import BUILD, Object
+
+    removed, leaves = set(), []
+    for symbol, extent, writable in LEAVES.get(target, ()):
+        owner, = [obj for obj in objects if symbol in obj.exports]
+        if owner in linked:
+            continue
+        address = owner.exports[symbol]
+        offset = address - owner.start
+        elf = read_elf(owner.path)
+        section, = [s for s in elf["sections"] if s["name"] == owner.section]
+        if (section["type"] != 1 or section["flags"] != (3 if writable else 2)
+                or not 0 <= offset <= owner.size - extent
+                or any(address < other < address + extent for other in owner.exports.values())):
+            raise ValueError(f"{target}: invalid data leaf extent for {symbol}")
+        for reloc in elf["sections"]:
+            if reloc["name"] not in (".rel" + owner.section, ".rela" + owner.section):
+                continue
+            layout = "<IIi" if reloc["type"] == 4 else "<II"
+            if any(offset - 3 <= entry[0] < offset + extent
+                   for entry in struct.iter_unpack(layout, reloc["data"])):
+                raise ValueError(f"{target}: relocation overlaps data leaf {symbol}")
+        folder = BUILD / "sdk"
+        folder.mkdir(parents=True, exist_ok=True)
+        output = folder / f"{target.lower()}_{symbol}.o"
+        write_data_elf(output, section["data"][offset:offset + extent], symbol)
+        if not writable:
+            linux_run(["mipsel-linux-gnu-objcopy", "--rename-section",
+                       ".data=.rodata,alloc,load,readonly,data,contents",
+                       output.relative_to(ROOT).as_posix()])
+        leaves.append(Object(output, ".data" if writable else ".rodata", address, extent, [],
+                             {symbol: address}, {}))
+        removed.add(owner.start)
+    return [obj for obj in objects if obj.start not in removed] + leaves if leaves else objects

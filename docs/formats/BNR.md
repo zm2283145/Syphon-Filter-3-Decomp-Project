@@ -66,8 +66,12 @@ dispatcher and call bindings as well, run `python tools/match_bnr_modules.py --i
 `tools/link_bnr.py` also checks combined allocations against the packed retail
 modules at both proof bases. It accepts verified MAIN and INIT export maps,
 keeps same-module calls local, and excludes inherited `OBJ_SCEN` and copies of
-the same module from the linked units. BNR objects with GP-relative relocations
-are not included in this combined link.
+the same module from the linked units. OBJ_SNOW uses a separate `_gp` at
+each proof base for its S7-relative module accesses. The dispatch store at
+`+0x1AC` and update load at `+0x308` establish a one-byte runtime flag at
+module offset `0xE28`. Its zero value does not establish initialized data
+ownership, so it receives no data credit. Other modules' unresolved GP
+relocations stay out of the combined link.
 Declared MAIN BSS word stores must also match their native LUI/SW pair and fall within
 the retail BSS range; the store targets do not receive data credit.
 Declared indexed word loads verify the scaling and address instructions against the
