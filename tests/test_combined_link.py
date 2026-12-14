@@ -6,7 +6,8 @@ from pathlib import Path
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from combined_link import Object, closed, math_object, sdk_payload, verify_completion
+from combined_link import (Object, Table, closed, complete_tables, math_object,
+                           sdk_payload, share_vector, switch_table, verify_completion)
 from elf32 import read_elf, write_text_elf
 
 
@@ -15,6 +16,46 @@ def obj(address, name, imports):
 
 
 class CombinedLinkTests(unittest.TestCase):
+    def test_switch_only_counts_contiguous_relocations_and_complete_owners(self):
+        owner = dict(name="table", address=32, size=12, recovered=True, section="rdata",
+                     target_sha256=hashlib.sha256(b"abcdefghijkl").hexdigest())
+        payload = b"abcdefgh" + bytes(8)
+        row = dict(name="fn", rdata_address="20", rdata_sha256=hashlib.sha256(payload).hexdigest())
+        linked = dict(sections=[dict(name=".rdata", address=32, data=payload)])
+        rel = dict(name=".rel.rodata", data=struct.pack("<4I", 0, 2, 4, 2))
+        raw = dict(name=".rodata", size=16, data=bytes(16))
+        elf = dict(sections=[dict(name=".text"), raw, rel], symbols=[dict(section=0, type=3)])
+        first = switch_table(elf, row, [owner], linked)
+        self.assertEqual(first.size, 8)
+        sections = {32: dict(data=payload[:8]), 40: dict(data=b"ijkl")}
+        last = Table(40, 4, owner, hashlib.sha256(b"ijkl").hexdigest())
+        self.assertEqual(list(complete_tables([first], sections)), [])
+        self.assertEqual(list(complete_tables([last, first], sections)), ["table"])
+        owner["target_sha256"] = "wrong"
+        with self.assertRaises(ValueError):
+            list(complete_tables([first, last], sections))
+        raw["data"] = bytes(15) + b"x"
+        self.assertIsNone(switch_table(elf, row, [owner], linked))
+        raw["data"] = bytes(16)
+        for offset, kind in ((8, 2), (4, 4)):
+            rel["data"] = struct.pack("<4I", 0, 2, offset, kind)
+            self.assertIsNone(switch_table(elf, row, [owner], linked))
+
+    def test_vector_pool_requires_exactly_one_local_hi_lo_pair(self):
+        rel = dict(name=".rel.text")
+        elf = dict(sections=[dict(name=".rodata"), dict(name=".symtab", link=2, data=bytes(16)),
+                             dict(name=".strtab", data=b"\0"), rel], symbols=[dict(section=0, type=3)])
+        for kinds in ((5,), (6, 5), (5, 6, 6), (5, 6)):
+            data = bytearray(200)
+            struct.pack_into("<I", data, 136, 160)
+            rel["data"] = b"".join(struct.pack("<II", 4*i, k) for i, k in enumerate(kinds))
+            if kinds != (5, 6):
+                with self.assertRaises(ValueError):
+                    share_vector(data, 0, elf, 32)
+            else:
+                share_vector(data, 0, elf, 32)
+                self.assertEqual(struct.unpack_from("<I4xI", data, 164), (261, 262))
+
     def test_math_relocations_use_original_expressions_not_placeholder_fields(self):
         row = dict(symbol="rcos", library="LIBGTE.LIB", size=12)
         expr = (("op", 46), ("const", 2048), ("sym", 4))

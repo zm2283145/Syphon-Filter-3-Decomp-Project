@@ -49,7 +49,21 @@ operands. `rsin` jumps into the separately defined `sin_1`; both share
 one original section. The four backing tables are linked from data C.
 CI checks their presence and replays the same private interface.
 
-Multi-section objects, unconverted SDK members, relocatable BNRs (including
+The linker places compiler switch tables separately from their functions.
+Only consecutive `R_MIPS_32` entries into the same object's text count.
+For example, three renderer switches cover `jtbl_8010DA98` (576 + 360 + 336
+bytes). All fragments must link contiguously and match the full table hash
+before the data unit counts. Two local zero vectors share existing data at
+`0x8010B634` and `0x8010D7A0`: the linker redirects the local HI/LO pair
+to the verified owner without editing instructions or counting data twice.
+
+`SysInit` and `SysPostMessage` establish the queue header and 100 28-byte
+slots. Other new NOLOAD storage covers the system index and table pointer,
+two players' controller records, the bank pointer used by `SysInitSound`
+and `GlSectorInfo` in `gte_los_loop.c`. Queue storage alone does not link
+`SysPostMessage`: both dispatch tables still need their callback providers.
+
+Other multi-section objects, unconverted SDK members, relocatable BNRs (including
 on-disc-only `OBJ_SCEN`), level scripts and the opaque span receive no
 combined credit from isolated checks.
 

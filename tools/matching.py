@@ -21,12 +21,12 @@ import combined_link
 import match_sdk
 import match_overlay_sdk
 from match_sdk import MANIFEST as SDK_MANIFEST
-from data_progress import (extra_data_units, main_code_categories, sdk_range,
+from data_progress import (data_objects, extra_data_units, main_code_categories, sdk_range,
                            verify_main_data)
 from level_scripts import load_local as load_level_scripts
 from level_script_asm import assemble as assemble_level_script
 from elf32 import function_bytes, write_data_elf, write_text_elf
-from match_data import BUILD as DATA_BUILD, object_bytes
+from match_data import BUILD as DATA_BUILD, linked_data, object_bytes
 from match_shared import BUILD, MANIFEST
 from overlay_progress import (category_definitions, category_totals,
                               expected_overlay_units, overlay_categories,
@@ -376,6 +376,7 @@ def generate(config, target):
         cursor = address + size
     gap(end)
     verify_main_data(raw)
+    data_by_symbol = {row["name"]: row for row in data_objects()["objects"]}
     scripts = load_level_scripts()
     for item in extra_data_units():
         if "address" in item:
@@ -396,7 +397,7 @@ def generate(config, target):
                 compiled = assemble_level_script(
                     (ROOT / item["source_path"]).read_text(encoding="latin-1"))
             else:
-                compiled = object_bytes(item["symbol"])
+                compiled = linked_data(data_by_symbol[item["symbol"]])
             if compiled != payload or sha256(payload) != item["target_sha256"]:
                 raise ValueError(f"Retail data mismatch: {item['name']}")
             base_name = f"base_{slug}.elf"

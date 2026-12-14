@@ -175,6 +175,11 @@ def object_bytes(name):
     """Bytes of a verified compiled data object from the local build."""
     manifest = data_objects()
     item = next(row for row in manifest["objects"] if row["name"] == name)
+    return linked_data(item)
+
+
+def linked_data(item):
+    """Read a row from an already validated manifest without reparsing it per unit."""
     linked = read_elf(BUILD / Path(item["source_path"]).stem / "module.elf")
     section = next(s for s in linked["sections"]
                    if s["name"] in DATA_SECTIONS and s["flags"] & 2 and s["size"])

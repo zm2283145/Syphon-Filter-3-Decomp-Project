@@ -28,13 +28,28 @@ RUNTIME = {
     "mCASDelayStartTime": (0x80122448, 4),
     "particleGroupPool": (0x8012255C, 4),
     "numGroups": (0x80122570, 2),
+    "D_80122654": (0x80122654, 4),  # SysInitSound's bank pointer
     "ssLevelScript": (0x80122764, 4),
     "ssCurrentScript": (0x8012277C, 4),
+    # SysInit clears 100 entries at a 28-byte stride; SysPostMessage indexes +4.
+    "sysMsgQueue": (0x80129520, 4),
+    "sf3_sys_messages": (0x80129524, 100 * 28),
     "gPlayerInfo": (0x8012D79C, 0x594),
     "gPlayer2Info": (0x8012DD30, 0x594),
+    "gSysInfo": (0x8012E2C4, 4),
+    "sf3_game_sys_table_slot": (0x8012E2C8, 4),
+    "mJoyBtnInfo": (0x8012FDD4, 2 * 8 * 16 * 24),
+    "D_80139BAC": (0x80139BAC, 20),  # GlSectorInfo in gte_los_loop.c
     "mStringCache": (0x8013B878, 64 * 28),
 }
 ALIASES = {
+    "sf3_list_count": "sf3_debug_flags",
+    "sf_camera_xyz_mask_8010C124": "D_8010C124",
+    "sf_func_80031A78": "iGameCameraSetMode",
+    "mButtonCoords": "D_8010DA60",
+    "D_80129520": "sysMsgQueue",
+    "sf3_level_index": "gSysInfo",
+    "D_8012E2C8": "sf3_game_sys_table_slot",
     "gGobjArray": "InitGlobal_80121C00",
     "gameObjectsInfo": "InitGlobal_80121BFC",
     "gameObjectsInfoAbs": "InitGlobal_80121BFC",
@@ -49,6 +64,25 @@ ALIASES = {
     "gOtherPlayerInfo": "gPlayer2Info",
     "gPlayer2InfoFar": "gPlayer2Info",
 }
+# Contiguous four-byte glyph views used by the three text renderer switches.
+for index, glyph in enumerate((
+        "Colon", "Slash", "Period", "Question", "Exclamation", "SingleQuote", "Quote",
+        "Comma", "Dash", "LParen", "RParen", "Semicolon", "Degree", "Underscore", "Percent",
+        "MiniColon", "MiniPeriod", "MiniQuestion", "MiniExclamation", "MiniSingleQuote",
+        "MiniQuote", "MiniComma", "MiniDash", "MiniUnderscore", "ButtonD", "ButtonU", "ButtonRL")):
+    ALIASES[f"m{glyph}Coords"] = f"D_{0x80121F94 + 4*index:X}"
+POOLS = {
+    0x8010B634: ("gEGSMathIdentityMatrix", 32),
+    0x8010D7A0: ("D_8010D7A0", 0),
+}
+
+
+@dataclass
+class Table:
+    start: int
+    size: int
+    owner: dict
+    fingerprint: str
 
 
 @dataclass
@@ -60,13 +94,82 @@ class Object:
     units: list
     exports: dict
     imports: dict
+    table: Table | None = None
+    pool: int | None = None
 
 
-def candidate(path, units):
+def switch_table(obj, row, data, linked):
+    """Only consecutive R_MIPS_32 entries into this object's code, not assembler fill."""
+    start = int(row["rdata_address"], 16)
+    sections = obj["sections"]
+    reloc = next((s for s in sections if s["name"] == ".rel.rodata"), None)
+    if not reloc:
+        return None
+    entries = list(struct.iter_unpack("<II", reloc["data"]))
+    for i, (offset, info) in enumerate(entries):
+        sym = obj["symbols"][info >> 8]
+        if (offset != 4 * i or info & 255 != 2 or sym["type"] != 3
+                or sections[sym["section"]]["name"] != ".text"):
+            return None
+    size = 4 * len(entries)
+    section = next(s for s in sections if s["name"] == ".rodata")
+    if not size or not size <= section["size"] <= size + 12 or any(section["data"][size:]):
+        return None
+    owner = next((u for u in data if u.get("section") == "rdata" and u["recovered"]
+                  and u["address"] <= start and start + size <= u["address"] + u["size"]), None)
+    if not owner:
+        return None
+    original, = [s for s in linked["sections"] if s["name"] == ".rdata"]
+    if (original["address"] != start or not match_shared.rdata_matches(original["data"], row["rdata_sha256"])
+            or any(original["data"][size:])):
+        raise ValueError(f"Unexpected isolated switch: {row['name']}")
+    return Table(start, size, owner, hashlib.sha256(original["data"][:size]).hexdigest())
+
+
+def complete_tables(tables, sections):
+    """Three separate switches can own one report unit; never round up partial coverage."""
+    fragments = defaultdict(list)
+    for table in tables:
+        payload = sections[table.start]["data"]
+        if len(payload) != table.size or hashlib.sha256(payload).hexdigest() != table.fingerprint:
+            raise ValueError(f"Incorrect switch table at {table.start:#x}")
+        fragments[table.owner["name"]].append(table)
+    for name, parts in fragments.items():
+        owner = parts[0].owner
+        cursor = owner["address"]
+        digest = hashlib.sha256()
+        for table in sorted(parts, key=lambda t: t.start):
+            if cursor != table.start:
+                break
+            digest.update(sections[cursor]["data"])
+            cursor += table.size
+        else:
+            if cursor == owner["address"] + owner["size"]:
+                if digest.hexdigest() != owner["target_sha256"]:
+                    raise ValueError(f"Incorrect combined switch unit: {name}")
+                yield name
+
+
+def candidate(path, units, data=()):
     """The isolated link supplies constraints, never bytes or definitions."""
     obj = read_elf(path)
     sections = [s for s in obj["sections"] if s["flags"] & 2 and s["size"]
                 and s["name"] not in (".reginfo", ".MIPS.abiflags")]
+    table = pool = None
+    linked = read_elf(path.with_suffix(".elf"))
+    if (len(sections) == 2 and [s["name"] for s in sections] == [".text", ".rodata"]
+            and "rdata_address" in units[0]):
+        address = int(units[0]["rdata_address"], 16)
+        if address in POOLS:
+            if (sections[1]["data"] != bytes(16) or any(s["name"] == ".rel.rodata" for s in obj["sections"])
+                    or hashlib.sha256(sections[1]["data"]).hexdigest() != units[0]["rdata_sha256"]):
+                raise ValueError(f"Unexpected local vector: {path}")
+            pool = address
+        else:
+            table = switch_table(obj, units[0], data, linked)
+            if not table:
+                return None
+        sections = sections[:1]
     if len(sections) != 1 or obj["type"] != 1:
         return None
     section, = sections
@@ -85,7 +188,6 @@ def candidate(path, units):
         if rel["name"] == ".rel" + section["name"]:
             if any(offset >= size for offset, _ in struct.iter_unpack("<II", rel["data"])):
                 raise ValueError(f"Relocation in discarded tail: {path}")
-    linked = read_elf(path.with_suffix(".elf"))
     values = {s["name"]: s["value"] for s in linked["symbols"] if s["binding"]}
     exports, imports = {}, {}
     for symbol in obj["symbols"]:
@@ -98,7 +200,10 @@ def candidate(path, units):
             imports[name] = values[name]
         else:
             return None
-    return Object(path, section["name"], start, size, ordered, exports, imports)
+    if pool:
+        owner, delta = POOLS[pool]
+        imports[owner] = pool - delta
+    return Object(path, section["name"], start, size, ordered, exports, imports, table, pool)
 
 
 def sdk_payload(row, routine):
@@ -232,13 +337,47 @@ def closed(objects, resident, aliases=None):
             del active[key]
 
 
+def share_vector(data, shoff, elf, address):
+    """Retarget one local HI/LO pair to an external view, without touching .text."""
+    sections = elf["sections"]
+    indices = {s["name"]: i for i, s in enumerate(sections)}
+    ro = indices[".rodata"]
+    local, = [i for i, s in enumerate(elf["symbols"]) if s["section"] == ro]
+    if elf["symbols"][local]["type"] != 3:
+        raise ValueError("Expected a local vector section symbol")
+    sym = indices[".symtab"]
+    strings = sections[sym]["link"]
+    names = sections[strings]["data"]
+    external = struct.pack("<IIIBBH", len(names), 0, 0, 0x10, 0, 0)
+    for i, suffix in ((sym, external), (strings, f"pool_{address:X}\0".encode("ascii"))):
+        payload = sections[i]["data"] + suffix
+        struct.pack_into("<II", data, shoff + 40*i + 16, len(data), len(payload))
+        data.extend(payload)
+    rel = indices[".rel.text"]
+    start, = struct.unpack_from("<I", data, shoff + 40*rel + 16)
+    kinds = []
+    for i, (_, info) in enumerate(struct.iter_unpack("<II", sections[rel]["data"])):
+        if info >> 8 == local:
+            kinds.append(info & 255)
+            struct.pack_into("<I", data, start + i*8 + 4, len(elf["symbols"]) << 8 | (info & 255))
+    if kinds != [5, 6]:
+        raise ValueError("Expected paired local vector references")
+    struct.pack_into("<I", data, shoff + ro*40 + 20, 0)
+
+
 def trimmed(obj):
     # Only change sh_size: the assembler's zero overrun is not owned by this unit.
     data = bytearray(obj.path.read_bytes())
     shoff, = struct.unpack_from("<I", data, 32)
-    sections = read_elf(obj.path)["sections"]
+    elf = read_elf(obj.path)
+    sections = elf["sections"]
     index, = [i for i, s in enumerate(sections) if s["name"] == obj.section]
     struct.pack_into("<I", data, shoff + index * 40 + 20, obj.size)
+    if obj.table:
+        index, = [i for i, s in enumerate(sections) if s["name"] == ".rodata"]
+        struct.pack_into("<I", data, shoff + index * 40 + 20, obj.table.size)
+    if obj.pool:
+        share_vector(data, shoff, elf, obj.pool)
     return data
 
 
@@ -258,16 +397,24 @@ def link(target, objects, resident, image, base):
     used = {name for obj in group for name in obj.imports if name in resident}
     lines = [f"{name} = {resident[name]:#x};" for name in sorted(used)]
     lines.extend([f"_gp = {GP:#x};", "SECTIONS {"])
-    end = 0
+    placements = []
     for obj in group:
-        if obj.start < end:
-            raise ValueError("Overlapping link inputs")
-        end = obj.start + obj.size
         path = folder / f"u{obj.start:X}.o"
         path.write_bytes(trimmed(obj))
-        lines.append(f".u{obj.start:X} {obj.start:#x} : SUBALIGN(1) "
-                     f"{{ {path.relative_to(ROOT).as_posix()}({obj.section}) }}")
+        placements.append((obj.start, obj.size, path, obj.section, obj.units))
+        if obj.table:
+            placements.append((obj.table.start, obj.table.size, path, ".rodata", []))
+        if obj.pool:
+            owner, delta = POOLS[obj.pool]
+            lines.append(f"pool_{obj.pool:X} = {owner} + {delta};")
         definitions.update(obj.exports)
+    end = 0
+    for start, size, path, section, _ in sorted(placements):
+        if start < end:
+            raise ValueError(f"Overlapping link inputs at {start:#x}")
+        end = start + size
+        lines.append(f".u{start:X} {start:#x} : SUBALIGN(1) "
+                     f"{{ {path.relative_to(ROOT).as_posix()}({section}) }}")
     for name, (address, size) in runtime.items():
         lines.append(f".bss.{name} {address:#x} (NOLOAD) : {{ {name} = .; . += {size}; }}")
     for alias, owner in aliases.items():
@@ -285,24 +432,32 @@ def link(target, objects, resident, image, base):
         bss = sections.pop(address)
         if (bss["type"], bss["size"], bss["flags"]) != (8, size, 3):
             raise ValueError(f"Incorrect BSS allocation: {name}")
-    if set(sections) != {obj.start for obj in group}:
+    if set(sections) != {p[0] for p in placements}:
         raise ValueError(f"Unexpected sections in {target}")
     symbols = {s["name"]: s["value"] for s in result["symbols"] if s["binding"]}
     if any(symbols.get(k) != v for k, v in definitions.items()):
         raise ValueError(f"Incorrect symbol placement in {target}")
     names = set()
-    for obj in group:
-        part = sections[obj.start]
-        if part["size"] != obj.size or part["type"] != 1:
-            raise ValueError(f"Invalid combined placement: {obj.path}")
-        for unit in obj.units:
-            offset = unit["address"] - obj.start
-            pos = unit["address"] - base
+    for start, size, path, section, units in placements:
+        part = sections[start]
+        if (part["size"] != size or part["type"] != 1
+                or section == ".rodata" and part["flags"] != 2):
+            raise ValueError(f"Invalid combined placement: {path}")
+        if image is not None and part["data"] != image[start-base:start-base+size]:
+            raise ValueError(f"Combined section differs from retail: {path}")
+        for unit in units:
+            offset = unit["address"] - start
             payload = part["data"][offset:offset + unit["size"]]
-            if (hashlib.sha256(payload).hexdigest() != unit["target_sha256"]
-                    or image is not None and payload != image[pos:pos + unit["size"]]):
+            if hashlib.sha256(payload).hexdigest() != unit["target_sha256"]:
                 raise ValueError(f"Combined link mismatch: {unit['name']}")
             names.add(unit["name"])
+    names.update(complete_tables([obj.table for obj in group if obj.table], sections))
+    for obj in group:
+        if obj.pool:
+            owner, = [s for a, s in sections.items() if a <= obj.pool and obj.pool + 16 <= a + s["size"]]
+            delta = obj.pool - owner["address"]
+            if symbols[f"pool_{obj.pool:X}"] != obj.pool or owner["data"][delta:delta + 16] != bytes(16):
+                raise ValueError(f"Invalid shared constant: {obj.path}")
     print(f"{target}: linked {len(group)}/{len(objects)} candidates, {len(names)} units")
     return names, {name: symbols[name] for name in definitions}
 
@@ -339,7 +494,7 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
         grouped[file][path].append(dict(row, address=bases[file] + row["offset"]))
 
     def inputs(file):
-        return [obj for path, rows in grouped[file].items() if (obj := candidate(path, rows))]
+        return [obj for path, rows in grouped[file].items() if (obj := candidate(path, rows, data))]
 
     sdk, interface, replay = sdk_inputs(matches, keys, data, original is not None)
     names, resident = link("MAIN", inputs("MAIN") + sdk, interface, original, 0x80010000 - 2048)
