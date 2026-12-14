@@ -111,10 +111,17 @@ The 48 script condition slots link as one 384-byte `ssCondArray` at
 `ssEvaluateIf`, not the separate 128-entry command table.
 
 Private builds also verify the original `LIBGS` member `GS_123` declares
-three 32-byte BSS matrices (`GsIDMATRIX`, `GsIDMATRIX2`, `GsWSMATRIX`).
+four 32-byte BSS matrices (`GsIDMATRIX`, `GsIDMATRIX2`, `GsWSMATRIX`
+and `GsWSMATRIX_ORG`).
 `GsInitCoordinate2` uses the first via its original HI/LO pair, while
 `EGSCameraCreateRetail` copies the second as `cameraDefaultParameters`.
-These are distinct from the engine's initialized identity matrix.
+`GsSetView2` uses the last two. Its `GsGetLw` dependency references
+the 128-byte `DSTACK` in `MATRIX`, including a `DSTACK - 4` relocation,
+not a second allocation. `GS_001` supplies `PSDCNT`, `POSITION` and
+both origin offsets; `GLOBAL` supplies the packet pointer.
+`Gssub_make_matrix` references the member's own `GsIDMATRIX` BSS
+definition and the 35-entry switch at `0x8010E3A8`. Four local labels
+resolve the switch without adding functions or counting its alignment.
 
 For LIBCD, LIBPAD and LIBSPU, high and low relocations must agree on
 both symbol and addend. A section-relative pointer into a PAD routine

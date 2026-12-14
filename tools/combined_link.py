@@ -244,10 +244,16 @@ RUNTIME = {
     "ssEventStack": (0x80140480, 10 * 2),
     "ssScriptArray": (0x80140830, 64 * 4),
     "ssScriptStack": (0x80140930, 10 * 4),
+    "GsWSMATRIX_ORG": (0x801413F0, 32),
     "GsIDMATRIX": (0x80141410, 32),
     "GsIDMATRIX2": (0x80141430, 32),
     "GsWSMATRIX": (0x80141450, 32),
+    "GsORGOFSX": (0x80142E20, 2),
+    "GsORGOFSY": (0x80142E24, 2),
+    "PSDCNT": (0x80142E30, 4),
     "POSITION": (0x80142EA8, 2 * 2),
+    "GsOUT_PACKET_P": (0x80142EDC, 4),
+    "DSTACK": (0x80142EEC, 128),
     "gChannelStatus": (0x80145AC0, 24 * 72),
     "D_80146210": (0x80146210, 48),  # LIBCD BIOS section allocation, not StMode.
     "gAutoFreeState": (0x80146258, 24),
@@ -593,14 +599,20 @@ SPRINTF_FIELDS = {
     (61441, 40): "jtbl_8010E460",
 }
 SDK_LABELS = {
+    "Gssub_make_matrix": (124, 148, 172, 192),
     "sprintf": (708, 720, 732, 776, 864, 1152, 1408, 1428, 1440, 1704, 1736, 1876, 1928),
     "SpuSetCommonAttr": (*range(88, 152, 8), *range(280, 344, 8)),
     "SpuSetVoiceAttr": (*range(316, 372, 8), *range(540, 596, 8)),
 }
 
 SDK_REFERENCES = {
+    "Gssub_make_matrix": ("LIBGS.LIB", {"GsIDMATRIX", "jtbl_8010E3A8"}),
     "sprintf": ("LIBC.LIB", set(SPRINTF_FIELDS.values())),
     "GsInitCoordinate2": ("LIBGS.LIB", {"GsIDMATRIX"}),
+    "GsSetView2": ("LIBGS.LIB", {"GsWSMATRIX", "GsWSMATRIX_ORG"}),
+    "GsGetLw": ("LIBGS.LIB", {"DSTACK", "PSDCNT"}),
+    "GsSetWorkBase": ("LIBGS.LIB", {"GsOUT_PACKET_P"}),
+    "GsSortFastSprite": ("LIBGS.LIB", {"GsOUT_PACKET_P", "GsORGOFSX", "GsORGOFSY"}),
     "SquareRoot0": ("LIBGTE.LIB", {"SQRT"}),
     "SquareRoot12": ("LIBGTE.LIB", {"SQRT"}),
     "rcos": ("LIBGTE.LIB", {"rsin_tbl"}),
@@ -660,6 +672,8 @@ SDK_CALLS = {
     "PadSetActAlign": {"_padSetActAlign"},
     "SpuSetTransferStartAddr": {"_spu_FsetRXXa"},
     "GsSetProjection": {"SetGeomScreen"},
+    "GsSetView2": {"GsGetLw", "TransposeMatrix", "ApplyMatrixLV", "GsMulCoord2"},
+    "GsGetLw": {"GsMulCoord3"},
     "GsMulCoord2": {"ApplyMatrixLV", "MulMatrix2"},
     "GsMulCoord3": {"ApplyMatrixLV", "MulMatrix"},
     "GsSetFogParam": {"SetDQA", "SetDQB", "SetFarColor"},
@@ -707,6 +721,8 @@ def sdk_object(row, routine):
                 addend -= text[1]
                 if not 0 <= addend < len(raw) or addend % 4:
                     raise ValueError(f"Local code pointer outside {name}")
+            elif name == "Gssub_make_matrix" and expr == ("secbase", 61441) and not addend:
+                symbol = "jtbl_8010E3A8"
             elif expr[0] == "secbase" and name == "sprintf":
                 symbol = SPRINTF_FIELDS[expr[1], addend]
                 addend = 0
@@ -731,7 +747,9 @@ def sdk_object(row, routine):
                 addend -= base
             else:
                 symbol, = [table for table in tables if
-                           (expr[0] == "sym" and refs.get(expr[1]) == table)
+                           (expr[0] == "sym" and (refs.get(expr[1]) == table
+                            or (table in SDK_STORAGE.get((library, row.get("module")), ())
+                                and defs.get(expr[1]) == (table, 61446, None))))
                            or (expr[0] == "secbase" and (table, expr[1], 0) in defs.values())]
             if kind == 0x52:
                 if pending is not None:
@@ -754,7 +772,10 @@ def sdk_object(row, routine):
 
 
 SDK_STORAGE = {
-    ("LIBGS.LIB", "GS_123"): ("GsIDMATRIX", "GsIDMATRIX2", "GsWSMATRIX"),
+    ("LIBGS.LIB", "GS_123"): ("GsIDMATRIX", "GsIDMATRIX2", "GsWSMATRIX", "GsWSMATRIX_ORG"),
+    ("LIBGS.LIB", "GS_001"): ("GsORGOFSX", "GsORGOFSY", "PSDCNT", "POSITION"),
+    ("LIBGS.LIB", "GLOBAL"): ("GsOUT_PACKET_P",),
+    ("LIBGS.LIB", "MATRIX"): ("DSTACK",),
     ("LIBSPU.LIB", "SPU"): ("_spu_RQ",),
 }
 
@@ -844,6 +865,8 @@ def sdk_inputs(matches, keys, data, image):
         for (library, module), symbols in SDK_STORAGE.items():
             members = {m.name: m for m in psyq_lib.parse_lib((root / library).read_bytes())}
             check_sdk_storage(members[module].obj, symbols)
+            if (library, module) == ("LIBGS.LIB", "GS_123"):
+                match_sdk.verify_data_alignment(members[module], image)
             if library == "LIBSPU.LIB":
                 check_spu_tables(members, image)
     addresses = {r["symbol"]: r["address"] for r in data if r["recovered"] and "address" in r}

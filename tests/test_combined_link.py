@@ -149,6 +149,19 @@ class CombinedLinkTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             sdk_object(row, routine)
 
+    def test_sdk_member_can_reference_its_own_declared_bss(self):
+        row = dict(symbol="Gssub_make_matrix", library="LIBGS.LIB", module="GS_123", size=16)
+        defs = {1: ("Gssub_make_matrix", 61442, 0), 4: ("GsIDMATRIX", 61446, None)}
+        patches = [(0, 82, ("sym", 4)), (4, 84, ("sym", 4)),
+                   (8, 82, ("secbase", 61441)), (12, 84, ("secbase", 61441))]
+        routine = (bytes(16), patches, {}, defs)
+        _, relocs = sdk_object(row, routine)
+        self.assertEqual([r[2] for r in relocs], ["GsIDMATRIX"] * 2 + ["jtbl_8010E3A8"] * 2)
+        for bad in (("GsIDMATRIX", 61443, 0), ("GsIDMATRIX2", 61446, None)):
+            defs[4] = bad
+            with self.assertRaises(ValueError):
+                sdk_object(row, routine)
+
     def test_sdk_jump_uses_member_relative_offset_or_declared_callee(self):
         row = dict(symbol="GsSetProjection", size=8)
         patches = [(0, 74, ("sym", 3)), (4, 74, (("op", 44), ("const", 32), ("secbase", 1)))]
