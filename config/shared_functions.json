@@ -59872,6 +59872,57 @@
         "Explicit zero recoil addition",
         "Scalar agTick alias of gSystemTick"
       ]
+    },
+    {
+      "name": "iEdgeValidate",
+      "address": "0x800BD764",
+      "size": 3956,
+      "source_path": "src/recovered/i_edge_validate.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": ["--expand-div"],
+      "linker_symbols": {
+        "iEdgeINT_IsIntersectXZLine2Line": "0x800BD5E8",
+        "RotTrans": "0x80101C2C",
+        "SetRotMatrix": "0x80101CAC",
+        "SetTransMatrix": "0x80101C5C",
+        "ApplyRotMatrix": "0x80101C7C",
+        "FriendlyPreparePlayerAndCameraFaceListsBeforeUse": "0x800BC8C4",
+        "FriendlyRevertPlayerAndCameraFaceListsAfterUse": "0x800BC960",
+        "iEdgeIsIntersectXZPointToFace": "0x800BE6D8",
+        "iEdgeIsIntersectXYPointToFace": "0x800BE780",
+        "EGSGeometryINT_PointProjectOnFacePlaneAlongY": "0x80028C34",
+        "EGSGeometryINT_PointProjectOnFacePlaneAlongZ": "0x80028CE0",
+        "EGSMathFIXMul": "0x80010654",
+        "_gp": "0x80121938",
+        "EGSMath_MatrixInvert": "0x80023BF4",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "EGSFrameTransformPoint": "0x80025DC4",
+        "D_80116B70": "0x80119844",
+        "D_80116B80": "0x80119854",
+        "D_80116B90": "0x80119864",
+        "D_8013C7E8": "0x80140FE8",
+        "D_8013C938": "0x80141138",
+        "D_8013C958": "0x80141158"
+      },
+      "target_sha256": "ece09652c4e29fca47b65d3e6a2525c8cd755a142f70268f2fa153c376feafb1",
+      "rdata_address": "0x8010E20C",
+      "rdata_sha256": "c1b245d91a44973947297e576511b7fc55cbcd06159cb0f111101e601b36843e",
+      "unowned_alignment_pad": {"bytes": 12},
+      "source_project": "sf2",
+      "source_commit": "908be71cc315a729ce8786949132bc11c239016c",
+      "name_source": "SF2 SYPHON.MAP name; SF3 iFriendlyGobjHandleEdges calls this entry at 0x800BF78C, before iEdgeIsIntersectXZPointToFace.",
+      "source_provenance": "MIT SF2 round 189, Claude matcher G and team, src/recovered/sf2_edge_validate.c (blob b6a0f9a8dba65349f896cab7ef3cc63a356a5704). Only the compatibility include changed. D_ names are SF2 labels, not SF3 addresses. SF3 vectors follow the EdgeGobjInit copy and precede mEdgeConstrainInfo. Work, matrix and face are contiguous before INIT lens flare results; see COPILOT_HANDOFF. FORCED as in the team source.",
+      "forced_match": [
+        "Bind bestStart and bestEnd to $8 and $10",
+        "Fence memory before and after the transformed X read and result initialization",
+        "Bind both scoped sign temporaries q to $3",
+        "Bind the point cursor p to $16 and origin to $12",
+        "Keep the valid-run index n with an empty tied constraint",
+        "Overlap vector and short-vector scratch in SfEvTmp",
+        "Keep scoped single-use values for probe stores and run comparisons",
+        "Use separate byte cursors and explicit row offsets for points and probes",
+        "Use separate vector aliases within mEdgeDetectionInfo"
+      ]
     }
   ]
 }

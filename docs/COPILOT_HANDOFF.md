@@ -1,5 +1,25 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## US edge validation after a0e7d96f
+
+`iEdgeValidate` adds 3,956 forced MAIN C bytes at `0x800BD764`. The call
+at `0x800BF78C` is in `iFriendlyGobjHandleEdges`. All 137 text relocations
+are included in the comparison; the next routine starts at `0x800BE6D8`,
+so the 12 assembler fill bytes are not credited.
+
+* `EdgeGobjInit` copies 1,341 words from `mEdgeDetectionInfo` (`0x80118350`).
+  The next three 16-byte vectors at `0x80119844`, `0x80119854`, `0x80119864`
+  give +20 Z, +20 Y and -20 Z before `mEdgeConstrainInfo` at `0x80119874`.
+* The 336-byte work area, 32-byte matrix and 84-byte face start at
+  `0x80140FE8`, `0x80141138`, `0x80141158`. Respectively 26, 13 and 5
+  high/low relocation pairs agree. They fit between `negatedList` at
+  `0x801409A8` and INIT `EGSLensFlareInitSystem` results at `0x801411B0`,
+  with four bytes after the face. No BSS credit.
+* The 32 read-only bytes match existing `D_8010E20C` and `D_8010E21C`
+  before `jtbl_8010E22C`. Both retain their existing data ownership.
+
+US MAIN is 818,824 / 846,536 (96.73%); overall 1,119,396 / 1,150,180 (97.32%).
+
 ## US aim animation after 1b3d12b6
 
 `iAnimateGobjAim` adds 11,516 forced MAIN C bytes at `0x8009F988`.
