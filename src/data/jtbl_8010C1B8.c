@@ -1,5 +1,5 @@
 /* jtbl_8010C1B8: MAIN .rdata 0x8010C1B8, 168 bytes: table of 42 code addresses
- * (switch jump table or function-pointer table; the owning routine is not matched yet).
+ * for the matched CAMERAObjDispatch switch.
  * Placeholder names: L_<address> for code labels, matched function names where known. */
 
 extern char L_80039C8C[];

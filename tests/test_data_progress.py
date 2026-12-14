@@ -13,6 +13,7 @@ import data_progress
 import bytematch
 import level_scripts
 import matching
+import match_data
 import match_shared
 import match_sdk
 import psyq_lib
@@ -21,6 +22,24 @@ import sdk_tags
 
 
 class DataProgressTests(unittest.TestCase):
+    def test_opaque_link_requires_file_backed_readonly_data_and_both_anchors(self):
+        size = match_data.CAMERA_END - match_data.CAMERA_START
+        section = dict(name=".rdata", type=1, address=match_data.CAMERA_START,
+                       flags=2, size=size, data=bytes(size))
+        symbols = [dict(name=name, value=value, section=1) for name, value in
+                   (("jtbl_8010C1B8", 0x8010C1B8), ("opaque_8010C260", 0x8010C260),
+                    ("D_8010C2F0", 0x8010C2F0))]
+        linked = dict(sections=[dict(flags=0), section], symbols=symbols)
+        with patch.object(match_data, "CAMERA_SHA256", match_data.sha(section["data"])):
+            match_data.verify_camera_link(linked)
+            for change in (dict(flags=3), dict(flags=6), dict(type=8), dict(size=size-1),
+                           dict(address=0x8010C1BC), dict(data=bytes(168) + b"x" + bytes(size-169))):
+                with patch.dict(section, change), self.assertRaises(ValueError):
+                    match_data.verify_camera_link(linked)
+            for symbol in symbols:
+                with patch.dict(symbol, value=symbol["value"] + 4), self.assertRaises(ValueError):
+                    match_data.verify_camera_link(linked)
+
     def test_main_data_units_and_alignment_tile_the_sections(self):
         scope = data_progress.main_data_scope()
         units = data_progress.main_data_units()

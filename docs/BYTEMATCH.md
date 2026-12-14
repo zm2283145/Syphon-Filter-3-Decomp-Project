@@ -253,6 +253,18 @@ was introduced, 1,540 credited sources (1,253 MAIN, 287 overlay) carried such a 
 flagged. The rule does not relax unique identity, the library-code rule, the no-forcing rule,
 closures, or the 8-byte stub rule.
 
+### US contextual stubs
+
+The owner-approved exception to `fd1f9e08` is limited to the
+[nine listed US MAIN entries](COPILOT_HANDOFF.md#us-contextual-stubs-and-opaque-link-after-77bb062b).
+Each eight-byte C symbol must match in full. Private generation additionally
+requires exactly one occurrence of its 40-byte window in the authenticated
+EXE and verifies each incoming table word or JAL in MAIN or INIT. Hosted
+verification reconstructs the same pinned window from neighboring linked
+function symbols and checks the incoming words in rebuilt tables and callers.
+Only the body counts. This does not establish standalone uniqueness or
+authorize other recurring stubs, regional copies or grouped context credit.
+
 ### Forced matches (owner decision, 2026-12-13)
 
 The no-forcing rule above is unchanged for ordinary credit. As a last resort, the owner allows a routine to be credited

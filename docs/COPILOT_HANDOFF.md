@@ -1,10 +1,10 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
-## US alignment and withdrawn stubs after 9a18a765
+## US contextual stubs and opaque link after 77bb062b
 
 [24 unowned intervals](DATA.md#us-initialized-section-alignment) remove
 136 bytes from the US data denominator, with no new matches. The 144-byte
-camera-to-animation gap remains unresolved. No code units changed.
+camera-to-animation gap is [linked but not recovered](DATA.md#opaque-us-read-only-span).
 
 For the nine withdrawals in `fd1f9e08`, rebuild the sources and manifest
 rows from `02bcbd4ced2aeb7f1e39e3b3f377c68ccb23f4a2` in an isolated
@@ -31,8 +31,19 @@ Addresses and offsets are hex. For each entry, the 40-byte window from
 the authenticated MAIN image. No direct MAIN jump or branch into a second
 word was found in `.text` outside the animation HOG; no initialized table
 pointer targets a second word. The contexts and incoming references locate
-the entries but do not establish standalone identity. **All 72 bytes remain
-uncredited**; the historical source rows are not part of the active build.
+the entries but do not establish standalone identity. The owner-approved
+[closed exception](BYTEMATCH.md#us-contextual-stubs) restores only these
+72 bytes. `tools/contextual_stubs.py` verifies the current sources, including
+the corrected INIT target name. Neither context nor assembler tails add credit.
+
+`iMovementUpdateLoop3_2` tests movement `+0x15C` at `8006B520` and calls
+`PhysicsGobjUpdate` at `8006B5C8` on the nonzero path. The ordinary zero
+path can apply gravity inline. A bounded adjusted-base scan of US MAIN and
+37 overlay/module files found the constructor zero store at `80068EB0`
+and both reads (`8006B520`, `8003A660`), not a positive setter. Gameplay
+samples in all 19 campaign segments never reached the call or accessed
+the opaque range after loading. This is not exhaustive execution evidence;
+neither routine has a demonstrated dependency on the span.
 
 ## US 989SND mixer after 640cacb0
 

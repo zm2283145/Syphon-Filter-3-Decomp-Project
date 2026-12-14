@@ -16,6 +16,7 @@ from bytematch import CONFIG_PATH, prepare, scope, sha256, verify_target
 from data_progress import main_code_exclusions, main_code_total, main_unit_keys, sdk_code_total
 import particle_storage
 import sdk_tags
+import contextual_stubs
 import match_sdk
 import match_overlay_sdk
 from match_sdk import MANIFEST as SDK_MANIFEST
@@ -116,7 +117,7 @@ def core_matches(config):
     return matches
 
 
-def summary(config, report):
+def summary(config, report, original=None, init_image=None):
     start, end, _ = scope(config)
     main_total = main_code_total(start, end)
     matches = core_matches(config)
@@ -165,6 +166,9 @@ def summary(config, report):
                 or result["compiled_sha256"] != item["target_sha256"]):
             raise ValueError(f"Invalid compiled overlay match: {item['name']}")
     main_data = extra_data_units()
+    init = overlay_by_name["overlay/INIT/ScriptInit"]
+    contextual_stubs.verify(matches, main_data, init, BUILD, overlay_build_root(init),
+                            object_bytes, original, init_image)
     main_data_by_name = {item["name"]: item for item in main_data}
     main_data_total = sum(item["size"] for item in main_data)
     main_data_matched = sum(item["size"] for item in main_data if item["recovered"])
@@ -447,7 +451,7 @@ def generate(config, target):
             values["matched_data"] = "0"
             values["matched_data_percent"] = 0.0
     report_path.write_bytes((json.dumps(report, indent=2) + "\n").encode())
-    result = summary(config, report)
+    result = summary(config, report, raw, overlay_binaries["BIN/INIT.OVL"])
     PROGRESS.mkdir(parents=True, exist_ok=True)
     (PROGRESS / "build.json").write_bytes(
         (json.dumps(result, indent=2) + "\n").encode("utf-8"))

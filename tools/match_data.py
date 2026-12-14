@@ -16,12 +16,18 @@ from collections import defaultdict
 from pathlib import Path
 
 from bootstrap_matching import ROOT, bootstrap, linux_run
-from data_progress import data_objects, verify_main_data
+from data_progress import data_objects, main_data_units, verify_main_data
 from elf32 import read_elf
 from match_shared import MANIFEST as CODE_MANIFEST
 
 BUILD = ROOT / "local/build/data"
 DATA_SECTIONS = (".rdata", ".rodata", ".data", ".sdata")
+CAMERA_LINK = BUILD / "camera_strings"
+CAMERA_START = 0x8010C1B8
+OPAQUE_START = 0x8010C260
+STRINGS_START = 0x8010C2F0
+CAMERA_END = 0x8010CB30
+CAMERA_SHA256 = "2cb2f2a12391350aef5a41bd95056c4c961bd1f0c804e736926018bb64fe6f0b"
 
 
 def sha(data):
@@ -40,6 +46,56 @@ def data_linker_script(address, symbols):
             + " ".join(f"{name} 0x{address:08X} : SUBALIGN(1) {{ *({name}) }}" for name in DATA_SECTIONS)
             + " /DISCARD/ : { *(.reginfo) *(.MIPS.abiflags) *(.pdr) *(.comment)"
             " *(.gnu.attributes) } }\n")
+
+
+def verify_camera_link(linked, original=None):
+    """Check preservation, not recovery. Both anchors must come from real input objects."""
+    allocated = [s for s in linked["sections"] if s["flags"] & 2 and s["size"]]
+    if len(allocated) != 1:
+        raise ValueError("Expected one contiguous camera/strings section")
+    section = allocated[0]
+    data = section["data"]
+    if (section["type"] != 1 or section["name"] != ".rdata" or section["flags"] != 2
+            or section["address"] != CAMERA_START or section["size"] != CAMERA_END - CAMERA_START
+            or sha(data) != CAMERA_SHA256):
+        raise ValueError("Invalid camera/strings read-only image")
+    index = linked["sections"].index(section)
+    for name, address in (("jtbl_8010C1B8", CAMERA_START), ("opaque_8010C260", OPAQUE_START),
+                          ("D_8010C2F0", STRINGS_START)):
+        if [s["value"] for s in linked["symbols"] if s["name"] == name and s["section"] == index] != [address]:
+            raise ValueError(f"Invalid camera/strings boundary: {name}")
+    if original is not None:
+        offset = 2048 + CAMERA_START - int.from_bytes(original[0x18:0x1c], "little")
+        if data != original[offset:offset + len(data)]:
+            raise ValueError("Preserved camera/strings image differs from retail")
+
+
+def link_camera_data(grouped):
+    table, strings = "src/data/jtbl_8010C1B8.c", "src/data/strings_8010C2F0.c"
+    gaps = [(u["address"], u["size"]) for u in main_data_units()
+            if not u["recovered"] and u["address"] < STRINGS_START
+            and u["address"] + u["size"] > OPAQUE_START]
+    if gaps != [(OPAQUE_START, STRINGS_START - OPAQUE_START)]:
+        raise ValueError("Opaque preservation must cover exactly the uncredited gap")
+    CAMERA_LINK.mkdir(parents=True, exist_ok=True)
+    script = CAMERA_LINK / "module.ld"
+    elf = CAMERA_LINK / "module.elf"
+    symbols = grouped[table][0]["linker_symbols"]
+    script.write_text("".join(f"{k} = {v};\n" for k, v in symbols.items()) + """
+SECTIONS {
+  .rdata 0x8010C1B8 (READONLY) : SUBALIGN(1) {
+    *(.rodata)
+    opaque_8010C260 = .;
+    BYTE(0)
+    . += 143;
+    *(.rdata)
+  }
+  /DISCARD/ : { *(.reginfo) *(.MIPS.abiflags) *(.pdr) *(.comment) *(.gnu.attributes) }
+}
+""", encoding="ascii")
+    run_checked(["mipsel-linux-gnu-ld", "-T", str(script), "-o", str(elf),
+                 *(str(BUILD / Path(path).stem / "module.o") for path in (table, strings))])
+    verify_camera_link(read_elf(elf))
 
 
 def compile_worker(manifest):
@@ -110,6 +166,7 @@ def compile_worker(manifest):
     (BUILD / "build.json").write_text(json.dumps(report, indent=2) + "\n")
     if not all(r["exact"] for r in results):
         raise ValueError("One or more data objects did not match retail data")
+    link_camera_data(grouped)
     print(f"Verified {len(results)} data objects, {report['matched_bytes']} exact bytes.",
           flush=True)
 
@@ -144,6 +201,8 @@ def main():
         linux_run(["python3", "tools/match_data.py", "--worker"])
     else:
         compile_worker(manifest)
+    if args.target_exe:
+        verify_camera_link(read_elf(CAMERA_LINK / "module.elf"), args.target_exe.read_bytes())
     print("SF3 data build verified against committed retail fingerprints.")
 
 

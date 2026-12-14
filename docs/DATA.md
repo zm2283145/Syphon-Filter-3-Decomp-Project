@@ -1,5 +1,19 @@
 # MAIN executable data tracking
 
+## Opaque US read-only span
+
+`tools/match_data.py` also links the actual camera switch and animation
+string objects together in `local/build/data/camera_strings/module.elf`.
+The 42-entry table ends at `0x8010C260`; `D_8010C2F0` begins the strings.
+Between them, `opaque_8010C260` marks 144 file-backed zero bytes, not a
+claim about the original allocation, contents' purpose or padding. The
+entire read-only section `[0x8010C1B8,0x8010CB30)` is fingerprinted and
+compared directly with retail when `--target-exe` is supplied. This is a
+native partial link, not a bootable executable. The interval remains one
+target-only unit; it adds no recovered bytes and removes no eligible bytes.
+
+## MAIN layout
+
 SF3 has no linker map. The MAIN executable (`SCUS_946.40`, PS-X payload
 `0x80010000`-`0x801DC000`) is partitioned as follows; the boundaries are
 reconstructed from the startup code and the SF2 prototype `SYPHON.MAP`.
