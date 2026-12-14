@@ -212,14 +212,24 @@ RUNTIME = {
     "gSysInfo": (0x8012E2C4, 4),
     "sf3_game_sys_table_slot": (0x8012E2C8, 4),
     "gNPCGrenadeGobj": (0x8012E2D0, 3 * 4),
+    "InitBytes_8012E358": (0x8012E358, 2 * 39),
     "gCASActionList": (0x8012F480, 149 * 4),
     "gCASAnimDataList": (0x8012F6D4, 185 * 4),
     "gObjectSoundTable": (0x8012FA90, 4 + 8 * (3 * 2 + 1 + 4)),
+    "gSavedPointDir": (0x8012FAEC, 16),
+    "gSavedPointPos": (0x8012FAFC, 16),
     "mJoyBtnInfo": (0x8012FDD4, 2 * 8 * 16 * 24),
     "D_801315D4": (0x801315D4, 6 * 44),
     "D_801316E4": (0x801316E4, 4 * 44),
     "D_80131794": (0x80131794, 4 * 44),
+    "sf3_sprite_temporary": (0x80131844, 42 * 44),
+    "sf3_sprite_temporary_lengths": (0x80131F84, 42 * 4),
+    "gMapList": (0x80132084, 83 * 16),
     "sf_weapon_tip_matrix_801325c8": (0x801325C8, 32),
+    "mWeaponNext": (0x80132A28, 40),
+    "mWeaponPrev": (0x80132A58, 40),
+    "mWeaponAnimPool": (0x80132A80, 30 * 4),
+    "mWeaponUsed": (0x80132AF8, 30 * 4),
     "gWeaponInfo": (0x80132B70, 40 * 36),
     "fireLightPos": (0x80133220, 16),
     "emitterMask": (0x80133230, 16),
@@ -269,6 +279,9 @@ RUNTIME = {
     "mTextSpriteCache": (0x8013AD88, 175 * 16),
     "mStringCache": (0x8013B878, 64 * 28),
     "mWindowList": (0x8013BF78, 8 * 24),
+    "gUseMsgs": (0x8013C078, 42 * 4 * 4),
+    "gStringTable": (0x8013C328, 36 * 4),
+    "D_8013C3B8": (0x8013C3B8, 39 * 4),
     "mSolData": (0x8013C5DC, 39 * 176),
     "mPlayerData": (0x8013E0AC, 176),
     "mLevelData": (0x8013E15C, 2156 * 4),
@@ -301,7 +314,15 @@ RUNTIME_FIELDS = {
     "particleWind": {"D_80136924": 4, "D_80136928": 8},
     "cosTable": {"windSin512": 8, "windCos512": 24},
     "mPointSrcLights": {"D_80136974": 4, "D_80136998": 40, "D_801369A0": 48},
-    "gWeaponInfo": {"D_8012F630": 12, "sf_weaponAimTable_80132B7C": 12},
+    "gWeaponInfo": {"contactClassParams": 4, "gWeaponSpriteInfo": 8, "D_8012F630": 12,
+                    "D_80132B7C": 12, "sf_weaponAimTable_80132B7C": 12,
+                    "bonesWeaponTable": 12, "playerWeaponActionReady": 12,
+                    "statusTable": 12, "targetStatuses": 12},
+    "gStringTable": {"gLevelCheckpointText": 8, "gLevelGameOverText": 32,
+                     "D_8013C34C": 36, "D_8013C350": 40, "D_8013C354": 44,
+                     "D_8013C358": 48, "D_80138590": 60, "D_80138594": 64,
+                     "sniperTargetLabel": 64, "D_8013C36C": 68, "InitArray_8013C3B4": 35 * 4},
+    "D_8013C3B8": {"InitArray_8013C450": 38 * 4},
     "gCameraArray": {"D_80123666": 6, "gLevelSerial": 0x9C},
     "gPlayerInfo": {"D_8012D7B4": 0x18, "gPlayerInfoE4": 0xE4, "gFlakJacketMarker": 0xF0,
                     "gPlayerCameraF8": 0xF8, "D_8012D9B8": 0x21C},
@@ -314,6 +335,9 @@ RUNTIME_FIELDS = {
     },
 }
 ALIASES = {
+    "sf3_texture_origin": "POSITION",
+    "InitArray_8013C078": "gUseMsgs",
+    "D_8013C078": "gUseMsgs",
     "D_8012246C": "gTaserGobjID",
     "D_801225E0": "aimID",
     "D_80137C38": "pcPos",
@@ -456,9 +480,10 @@ for index, glyph in enumerate((
         "MiniQuote", "MiniComma", "MiniDash", "MiniUnderscore", "ButtonD", "ButtonU", "ButtonRL")):
     ALIASES[f"m{glyph}Coords"] = f"D_{0x80121F94 + 4*index:X}"
 POOLS = {
-    0x8010B634: ("gEGSMathIdentityMatrix", 32),
-    0x8010D540: ("D_8010D540", 0),
-    0x8010D7A0: ("D_8010D7A0", 0),
+    0x8010B634: ("gEGSMathIdentityMatrix", 32, 16),
+    0x8010D45C: ("D_8010D45C", 0, 48),
+    0x8010D540: ("D_8010D540", 0, 16),
+    0x8010D7A0: ("D_8010D7A0", 0, 16),
 }
 DATA_FIELDS = {
     "gMultiTextures": {"gHwayTexture_8011468C": 20, "gHwayTexture_801173E4": 20},
@@ -571,9 +596,10 @@ def candidate(path, units, data=()):
             and "rdata_address" in units[0]):
         address = int(units[0]["rdata_address"], 16)
         if address in POOLS:
-            if (len(sections[1]["data"]) != 16 or any(s["name"] == ".rel.rodata" for s in obj["sections"])
+            if (len(sections[1]["data"]) != POOLS[address][2]
+                    or any(s["name"] == ".rel.rodata" for s in obj["sections"])
                     or hashlib.sha256(sections[1]["data"]).hexdigest() != units[0]["rdata_sha256"]):
-                raise ValueError(f"Unexpected local vector: {path}")
+                raise ValueError(f"Unexpected local constant: {path}")
             pool = address
         else:
             table = switch_table(obj, units[0], data, linked)
@@ -614,7 +640,7 @@ def candidate(path, units, data=()):
         else:
             return None
     if pool:
-        owner, delta = POOLS[pool]
+        owner, delta, _ = POOLS[pool]
         imports[owner] = pool - delta
     export_data_fields(ordered, exports)
     return Object(path, section["name"], start, size, ordered, exports, imports, table, pool)
@@ -1191,7 +1217,7 @@ def link(target, objects, resident, image, base):
         if obj.table:
             placements.append((obj.table.start, obj.table.size, path, ".rodata", []))
         if obj.pool:
-            owner, delta = POOLS[obj.pool]
+            owner, delta, _ = POOLS[obj.pool]
             lines.append(f"pool_{obj.pool:X} = {owner} + {delta};")
         for owner in obj.exports.keys() & DATA_FIELDS.keys():
             lines.extend(f"{name} = {owner} + {delta};" for name, delta in DATA_FIELDS[owner].items())
@@ -1245,10 +1271,11 @@ def link(target, objects, resident, image, base):
     names.update(complete_tables([obj.table for obj in group if obj.table], sections))
     for obj in group:
         if obj.pool:
-            owner, = [s for a, s in sections.items() if a <= obj.pool and obj.pool + 16 <= a + s["size"]]
+            length = POOLS[obj.pool][2]
+            owner, = [s for a, s in sections.items() if a <= obj.pool and obj.pool + length <= a + s["size"]]
             delta = obj.pool - owner["address"]
             if (symbols[f"pool_{obj.pool:X}"] != obj.pool
-                    or hashlib.sha256(owner["data"][delta:delta + 16]).hexdigest() != obj.units[0]["rdata_sha256"]):
+                    or hashlib.sha256(owner["data"][delta:delta + length]).hexdigest() != obj.units[0]["rdata_sha256"]):
                 raise ValueError(f"Invalid shared constant: {obj.path}")
     print(f"{target}: linked {len(group)}/{len(objects)} candidates, {len(names)} units")
     return names, {name: symbols[name] for name in definitions}

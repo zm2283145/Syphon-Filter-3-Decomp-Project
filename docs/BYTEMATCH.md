@@ -63,7 +63,9 @@ bytes). All fragments must link contiguously and match the full table hash
 before the data unit counts. Two local zero vectors at `0x8010B634` and
 `0x8010D7A0` and the glass direction vector at `0x8010D540` share existing
 data. The linker redirects each local HI/LO pair to the verified owner and
-checks the linked vector against the compiler constant's fingerprint.
+checks the linked bytes against the compiler constant's fingerprint.
+The same check covers the complete 48-byte `WeaponReplace` diagnostic
+at `0x8010D45C`, including its terminator and without duplicate data credit.
 
 `SysInit` and `SysPostMessage` establish the queue header and 100 28-byte
 slots. Other new NOLOAD storage covers the system index and table pointer,
@@ -216,6 +218,12 @@ the slot search in `iAnimateGobjAddToAimList`. The display's 60 damage
 decals (56 bytes each) are separate from the 16 queued damage packets
 (32 bytes each). `ObjectInitData` and `ObjectGetSong` share an eight-entry
 sound table ending at `0x8012FAEC`. All four arrays are runtime storage.
+
+The inventory UI uses 83 map records, 42 temporary sprites with a parallel
+length array, two 40-byte navigation lists and 30 animation slots with
+matching owner words. INIT clears 42 rows of four message pointers and
+two adjacent string arrays backwards from their last words (36 and 39
+entries). The linker exposes those last words as fields, not extra arrays.
 
 Other multi-section objects, unconverted SDK members, relocatable BNRs (including
 on-disc-only `OBJ_SCEN`), level scripts and the opaque span receive no
