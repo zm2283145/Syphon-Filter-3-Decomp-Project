@@ -233,6 +233,7 @@ uint8_t GameCameraCollide(uint8_t *cam, int32_t *origin, int32_t *ray, int32_t *
                     }
                 }
                 if (pass == 1) {
+                    /* FORCED: info.face->normal re-read while nrm holds it (no call between) and diff.dot reused for both pass-1 dot products (nrm / own local: not exact) */
                     diff.dot = info.face->normal->x * dir[0] + info.face->normal->y * dir[1] + info.face->normal->z * dir[2];
                     diff.dot = diff.dot / 4096;
                     if (flat) {

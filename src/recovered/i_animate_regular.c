@@ -26,6 +26,7 @@ typedef struct SfRgLine { int32_t link; int32_t unk04; uint32_t tag; uint32_t co
 #define WORD(p, n) (*(int32_t *)((p) + (n)))
 #define UWORD(p, n) (*(uint32_t *)((p) + (n)))
 #define XY(x, y) ((uint16_t)(x) | ((uint32_t)(y) << 16))
+/* FORCED: halfword adds through (int16_t *)&a / &b - address-taking only to put the packed words in memory (arithmetic and union forms not exact) */
 static inline uint32_t AddXY(uint32_t a, uint32_t b)
 {
     ((int16_t *)&a)[0] += ((int16_t *)&b)[0];

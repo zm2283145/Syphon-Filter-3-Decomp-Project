@@ -59316,7 +59316,8 @@
         "delete loop written as a goto loop (for/while: loop.c reduces the offset to a pointer giv; retail keeps n and offset bivs)",
         "step-0 block: one reused temp and single-use p0..p4 temporaries staging the packed words (plain c0 = x | ((y + 6) << 16): 36 words differ)",
         "w/h reused for each stage (dx/dy, ix/iy, w = arm; SF1 twin shape) - separate variables tie dy/iy to the division temporaries",
-        "zero clamp of length spelled as block-local t/mask/and (if/?:/MAX forms fold to MAX and branch)"
+        "zero clamp of length spelled as block-local t/mask/and (if/?:/MAX forms fold to MAX and branch)",
+        "publisher flag (r11): AddXY adds the packed halfwords through (int16_t *)&a / &b views of its parameters - address-taking only to put a and b in memory; the shift/sign-extend arithmetic form and a word/halfword union form are both not exact"
       ]
     },
     {
@@ -59346,7 +59347,9 @@
       "source_provenance": "SF3 C from claude match-ovl round 17 (port of SF2 matcher B drafts, iCollisionSwap inline, --expand-div) finished in round 22 with SF2 claude-match-main-c round 3 (commit 27753056) pass-1 store order (radius, move, f28, f2c, f30, f34, flags |= 6). FORCED 2 constructs (same as the SF2 delivery). Best natural-leaning form: r22 gk1 (SF2 k2 order) 4 words, one store slot.",
       "forced_match": [
         "frame-shaping array with overflowing struct-view write: int32_t offset[2] receives the whole 16-byte params vector through '*(SfGccVec *)offset = params->offset' in the type!=0 arm (retail's own write; SF2: a SfGccVec offset grows the frame by 8, 148 lines)",
-        "dot product kept as a member after the difference vector in one local struct 'diff' so it lives in the frame (retail sw 288(sp)); SF2: a plain int32_t dot gives 49 lines"
+        "dot product kept as a member after the difference vector in one local struct 'diff' so it lives in the frame (retail sw 288(sp)); SF2: a plain int32_t dot gives 49 lines",
+        "publisher flag (r11): pass-1 dot products re-read info.face->normal while nrm holds that pointer, no call between ('nrm->' in both: not exact)",
+        "publisher flag (r11): the diff.dot member is reused for the two pass-1 dot products (dir, unit ray) - a separate local for them is not exact"
       ]
     },
     {
@@ -59425,7 +59428,8 @@
         "fogStart reused as the index of both later loops (own index variables: 3716 B)",
         "identical-arm if around the DoSortHMD call (SF1 has distinct arms; one call: infrared test hoisted, slots differ)",
         "second min helper shape SfMinI (if/return) for the fog brightening adds (SfMin there: 490 words)",
-        "max(1024 - d, 0) spelled as x = 0; t0 = 1024 - d; if (t0 > 0) x = t0 at three sites (SfPos: 21 words; if (d < 1024): 22)"
+        "max(1024 - d, 0) spelled as x = 0; t0 = 1024 - d; if (t0 > 0) x = t0 at three sites (SfPos: 21 words; if (d < 1024): 22)",
+        "publisher flag (r11): 'obj == camera->self' re-read for the 0x20 flag clear right after isSelf = obj == self, no call between ('isSelf' or 'obj == self' there: not exact)"
       ]
     }
   ]

@@ -276,7 +276,7 @@ void SortHMDs(SfHmdCamera *camera, SfHmdList *list, int otIndex)
         flags = camera->flags;
         isSelf = obj == self;
         tex = obj->flags9 & 0xF;
-        if (obj == camera->self)
+        if (obj == camera->self) /* FORCED: re-read of camera->self right after isSelf (no call between; isSelf / self: not exact) */
             flags &= 0xFFDF;
         if (obj->flags10 & 1)
             pos->level = SfMin(pos->level + 1, 255);
