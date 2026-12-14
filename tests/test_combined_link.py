@@ -18,6 +18,21 @@ def obj(address, name, imports):
 
 
 class CombinedLinkTests(unittest.TestCase):
+    def test_sdk_switch_labels_are_not_functions_or_extra_imports(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "switch.o"
+            write_text_elf(path, bytes(12), 0, "fn", relocatable=True,
+                           labels=[("case", 8)], relocations=[(0, 4, "case"), (4, 4, "other")])
+            elf = read_elf(path)
+            label, = [s for s in elf["symbols"] if s["name"] == "case"]
+            self.assertEqual((label["section"], label["type"], label["value"], label["size"]),
+                             (1, 0, 8, 0))
+            self.assertEqual([elf["symbols"][i]["name"] for i in sorted(referenced_symbols(elf))],
+                             ["case", "other"])
+            for bad in (("fn", 4), ("case", 2), ("case", 12)):
+                with self.assertRaises(ValueError):
+                    write_text_elf(path, bytes(12), 0, "fn", relocatable=True, labels=[bad])
+
     def test_libgs_requires_original_bss_declarations(self):
         records = bytearray(b"LNK\x02")
         records.extend(struct.pack("<BHHBB", 16, 7, 0, 4, 4) + b".bss")

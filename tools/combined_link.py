@@ -25,6 +25,7 @@ RUNTIME = {
     "ssScriptFlag2": (0x80122278, 1),
     "gLevelGameObjCount": (0x801222B4, 4),
     "gObjectives": (0x801222C0, 4),
+    "relocHog": (0x801222E8, 4),
     "gameObjectsModelInfo": (0x801222EC, 4),
     "generatorInfo": (0x80122308, 4),
     "gExeTick": (0x80122354, 4),
@@ -64,6 +65,7 @@ RUNTIME = {
     "ssCurrentScript": (0x8012277C, 4),
     "sf3_xa_callback_context_word": (0x801227A4, 4),
     "sf3_xa_callback_argument_word": (0x801227A8, 4),
+    "D_801227AC": (0x801227AC, 16),
     "gPointSourceArray": (0x80123338, 10 * 44),
     "gCameraArray": (0x80123660, 5 * 480),
     "gDisplayInterruptPool": (0x80123FC0, 12 * 12),
@@ -111,6 +113,7 @@ POINT_FIELDS = {
     "D_80123364": 44, "D_80123368": 44 + 4, "D_80123374": 44 + 16,
 }
 ALIASES = {
+    "L_80010000": "__reloc",
     "gHotboxQueueCount": "sf3_game_init_word",
     "gSoundTickCount": "sf_sound_tick_word",
     "g_sndproc_XATickProc": "sf3_xa_tick_handler_word",
@@ -345,7 +348,16 @@ def sdk_payload(row, routine):
     return raw[:size]
 
 
+SPRINTF_FIELDS = {
+    (61443, 0): "D_8011A56C",
+    (61441, 0): "D_8010E438",
+    (61441, 20): "D_8010E44C",
+    (61441, 40): "jtbl_8010E460",
+}
+SPRINTF_LABELS = (708, 720, 732, 776, 864, 1152, 1408, 1428, 1440, 1704, 1736, 1876, 1928)
+
 SDK_REFERENCES = {
+    "sprintf": ("LIBC.LIB", set(SPRINTF_FIELDS.values())),
     "GsInitCoordinate2": ("LIBGS.LIB", {"GsIDMATRIX"}),
     "SquareRoot0": ("LIBGTE.LIB", {"SQRT"}),
     "SquareRoot12": ("LIBGTE.LIB", {"SQRT"}),
@@ -383,6 +395,7 @@ SDK_REFERENCES = {
 
 
 SDK_CALLS = {
+    "sprintf": {"strlen", "memchr", "memmove"},
     "SpuSetReverbVoice": {"_SpuSetAnyVoice"},
     "rsin": {"sin_1"},
     "PadSetAct": {"_padSetAct"},
@@ -436,6 +449,9 @@ def sdk_object(row, routine):
                 addend -= text[1]
                 if not 0 <= addend < len(raw) or addend % 4:
                     raise ValueError(f"Local code pointer outside {name}")
+            elif expr[0] == "secbase" and name == "sprintf":
+                symbol = SPRINTF_FIELDS[expr[1], addend]
+                addend = 0
             elif expr[0] == "secbase" and library == "LIBSPU.LIB":
                 # The first 24 bytes belong to _spu_RXX; subsequent fields have XDEFs.
                 base = 0 if 0 <= addend < 24 else addend
@@ -479,16 +495,31 @@ def check_sdk_storage(obj, names):
             raise ValueError(f"Wrong SDK allocation: {name}")
 
 
-def sdk_inputs(matches, keys, data, private):
+def check_sprintf(member, image):
+    match_sdk.verify_data_alignment(member, image)
+    sections = member.obj.sections
+    if (sections[61441].name != ".rdata" or sections[61443].name != ".data"
+            or len(sections[61443].data) != 16 or sections[61443].patches
+            or sorted({expr[1][1] for _, _, expr in sections[61441].patches}) != list(SPRINTF_LABELS)):
+        raise ValueError("Unexpected sprintf data sections or switch targets")
+    offset = 0x8011A56C - 0x8000F800
+    if image[offset:offset + 16] != sections[61443].data:
+        raise ValueError("Incorrect sprintf data placement")
+
+
+def sdk_inputs(matches, keys, data, image):
     """Private links contain original LIB text. CI can replay only their symbol interface."""
     approved = json.loads((ROOT / "config/sdk_link_exports.json").read_text())["symbols"]
     rows = [r for r in matches if r.get("sdk") and "module" in r and "object_text_offset" not in r]
     if ([r["symbol"] for r in rows if r["symbol"] in approved] != approved
             or not (SDK_REFERENCES.keys() | SDK_CALLS.keys()) <= {r["symbol"] for r in rows}):
         raise ValueError("Invalid SDK link inventory")
+    private = image is not None
     if private:
         root = Path(os.environ.get("SF_PSYQ_LIB", ROOT / "../../sdk/4.4/lib"))
         table = match_sdk.library_routines(root)
+        member, = [m for m in psyq_lib.parse_lib((root / "LIBC.LIB").read_bytes()) if m.name == "SPRINTF"]
+        check_sprintf(member, image)
         for (library, module), symbols in SDK_STORAGE.items():
             member, = [m for m in psyq_lib.parse_lib((root / library).read_bytes()) if m.name == module]
             check_sdk_storage(member.obj, symbols)
@@ -507,6 +538,8 @@ def sdk_inputs(matches, keys, data, private):
             continue
         start = int(row["address"], 16)
         unit = dict(row, kind="code", address=start, name="core/" + keys[row["name"], start])
+        labels = [(f"L_{start + off:X}", off) for off in SPRINTF_LABELS] if name == "sprintf" else []
+        exports = {name: start, **{label: start + offset for label, offset in labels}}
         if private:
             path = BUILD / "sdk" / f"{start:X}.o"
             imports = {}
@@ -515,10 +548,10 @@ def sdk_inputs(matches, keys, data, private):
                 imports = {sym: addresses[sym] for _, _, sym in relocs if sym != name}
             else:
                 payload, relocs = sdk_payload(row, routine), []
-            write_text_elf(path, payload, 0, name, relocatable=True, relocations=relocs)
-            objects.append(Object(path, ".text", start, row["size"], [unit], {name: start}, imports))
+            write_text_elf(path, payload, 0, name, relocatable=True, relocations=relocs, labels=labels)
+            objects.append(Object(path, ".text", start, row["size"], [unit], exports, imports))
         else:
-            interface[name] = start
+            interface.update(exports)
             names.add(unit["name"])
     return objects, interface, names
 
@@ -742,7 +775,7 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
     def inputs(file):
         return [obj for path, rows in grouped[file].items() if (obj := candidate(path, rows, data))]
 
-    sdk, interface, replay = sdk_inputs(matches, keys, data, original is not None)
+    sdk, interface, replay = sdk_inputs(matches, keys, data, original)
     names, resident = link("MAIN", inputs("MAIN") + sdk, interface, original, 0x80010000 - 2048)
     required = set(SDK_REFERENCES).union(SDK_CALLS, *SDK_CALLS.values())
     for _, tables in SDK_REFERENCES.values():

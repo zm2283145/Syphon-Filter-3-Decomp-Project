@@ -124,6 +124,15 @@ uses 24 auto-free bytes and 24 envelope halfwords. `snd_InitEventEngine`
 clears 32 events of 36 bytes and `snd_SRAMInitMalloc` clears 17 nodes
 of 24 bytes. The controller switch uses six 16-byte vibration records.
 
+`sprintf` and `jtbl_8010E460` form a cycle. The original LIBC member's
+45 switch relocations target 13 distinct offsets inside `sprintf`. Those
+offsets become zero-size text labels, not extra functions. The source C
+table resolves back to them; the code resolves its two strings, table and
+16-byte data block against linked C objects. This also resolves
+`__relocDispatch` and the first MAIN trampoline, `__reloc` at `0x80010000`.
+The memory descriptor in `data_8011FC70.c` now uses that real symbol,
+`hmdMin` and the damage direction vector. This is not a bootable image.
+
 Other multi-section objects, unconverted SDK members, relocatable BNRs (including
 on-disc-only `OBJ_SCEN`), level scripts and the opaque span receive no
 combined credit from isolated checks.

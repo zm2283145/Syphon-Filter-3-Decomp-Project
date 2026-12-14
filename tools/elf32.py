@@ -55,7 +55,7 @@ def function_bytes(path, name):
 
 
 def write_text_elf(path, code, address, function=None, functions=None, *, relocatable=False,
-                   relocations=()):
+                   relocations=(), labels=()):
     """Wrap local code with one function or multiple (name, offset, size) entries."""
     if relocatable and address:
         raise ValueError('Relocatable text must use section-relative offsets')
@@ -75,9 +75,16 @@ def write_text_elf(path, code, address, function=None, functions=None, *, reloca
         strings += name.encode('ascii') + b'\0'
         seen.add(name)
         previous_end = offset + size
+    for name, offset in labels:
+        if name in seen or offset % 4 or not 0 <= offset < len(code):
+            raise ValueError('Duplicate or invalid text label')
+        symbols += struct.pack('<IIIBBH', len(strings), address + offset, 0, 0x10, 0, 1)
+        strings += name.encode('ascii') + b'\0'
+        seen.add(name)
     rel = bytearray()
     if relocations:
         indices = {name: i for i, (name, _, _) in enumerate(entries, 2)}
+        indices.update({name: i for i, (name, _) in enumerate(labels, 2 + len(entries))})
         occupied = set()
         for offset, kind, name in relocations:
             if (offset in occupied or offset % 4 or not 0 <= offset <= len(code) - 4
