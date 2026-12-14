@@ -59318,6 +59318,36 @@
         "w/h reused for each stage (dx/dy, ix/iy, w = arm; SF1 twin shape) - separate variables tie dy/iy to the division temporaries",
         "zero clamp of length spelled as block-local t/mask/and (if/?:/MAX forms fold to MAX and branch)"
       ]
+    },
+    {
+      "name": "GameCameraCollide",
+      "address": "0x800B7E14",
+      "size": 2884,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/game_camera_collide.c",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "linker_symbols": {
+        "GTEMath_VectorNormal": "0x80010B14",
+        "iCollisionSetUpBox": "0x800B704C",
+        "iFaceCollisionFirstPass_Camera": "0x800B78EC",
+        "iCollisionGetIntersectSphere2Face": "0x800B8DE4",
+        "iFaceCollisionClearOutTempProximityBits": "0x800B7230",
+        "gGobjArray": "0x80121C00",
+        "iCollisionZeroVector": "0x8010E1BC"
+      },
+      "target_sha256": "4101151cc1d488fb6ead991ea0023ac4a9cb512b75c63c501164a53b56c111a3",
+      "source_project": "sf3",
+      "name_source": "SYPHON.MAP-derived SF2 name GameCameraCollide (SF2 0x800B4BE4 twin, same size 2,884 B: same two-pass sweep/sphere flow and callee set; SF1 matched twin func_80021230 gamecam.c)",
+      "source_provenance": "SF3 C from claude match-ovl round 17 (port of SF2 matcher B drafts, iCollisionSwap inline, --expand-div) finished in round 22 with SF2 claude-match-main-c round 3 (commit 27753056) pass-1 store order (radius, move, f28, f2c, f30, f34, flags |= 6). FORCED 2 constructs (same as the SF2 delivery). Best natural-leaning form: r22 gk1 (SF2 k2 order) 4 words, one store slot.",
+      "forced_match": [
+        "frame-shaping array with overflowing struct-view write: int32_t offset[2] receives the whole 16-byte params vector through '*(SfGccVec *)offset = params->offset' in the type!=0 arm (retail's own write; SF2: a SfGccVec offset grows the frame by 8, 148 lines)",
+        "dot product kept as a member after the difference vector in one local struct 'diff' so it lives in the frame (retail sw 288(sp)); SF2: a plain int32_t dot gives 49 lines"
+      ]
     }
   ]
 }
