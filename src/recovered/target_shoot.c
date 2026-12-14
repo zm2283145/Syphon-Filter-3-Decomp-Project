@@ -77,6 +77,7 @@ static inline int32_t TsDmgA(int16_t d)
     return r;
 }
 
+/* FORCED: second helper with TsR's meaning (TsR at the first site's far damage: not exact) */
 static inline int32_t TsDmg(int16_t d)
 {
     int32_t r;
@@ -109,7 +110,7 @@ int32_t TargetShoot(uint8_t *gobj, uint8_t canHit)
     else
         AnimateGobjRequestShotRecoil(gobj, 1);
     fx = target->fx;
-    if (target->fx == 0)
+    if (target->fx == 0) /* FORCED: re-read while fx holds it (no call between) */
         fx = gLevData2[19];
     weapon = TsGetWeapon(gobj);
     f = *(TsFrame **)(*(uint8_t **)(gobj + 8) + 12);
@@ -125,7 +126,7 @@ int32_t TargetShoot(uint8_t *gobj, uint8_t canHit)
         tpos.y = f->t[1];
         tpos.z = f->t[2];
         tpos.y = -tpos.y;
-        f = *(TsFrame **)(*(uint8_t **)(t + 8) + 12);
+        f = *(TsFrame **)(*(uint8_t **)(t + 8) + 12); /* FORCED: re-derivation of the value f already holds */
         tdir.x = f->m[0][2];
         tdir.y = f->m[1][2];
         tdir.z = f->m[2][2];
@@ -138,7 +139,7 @@ int32_t TargetShoot(uint8_t *gobj, uint8_t canHit)
     if (target->ref >= 0) {
         DamageGOBJ(*(int16_t *)(gobj + 2), *(int16_t *)(gobj + 2), target->ref, TsR(gWeaponInfo[weapon].far_damage), 2194);
         if (gGobjArray[target->ref][38] == 15) {
-          done:
+          done: /* FORCED: shared zero-return label inside this block; every 'return 0' is 'goto done' (plain returns not exact) */
             return 0;
         }
     }
@@ -153,7 +154,7 @@ int32_t TargetShoot(uint8_t *gobj, uint8_t canHit)
         muzzle.y = -muzzle.y;
         EGSGeometry_GetFuzzyDistancePoint2Point(&muzzle, &target->hit, &dist);
         {
-            int32_t w = weapon;
+            int32_t w = weapon; /* FORCED: copy only to steer (weapon directly not exact; also at the second site) */
 
             if (dist < 961)
                 dmg = TsDmgA(gWeaponInfo[w].near_damage);
@@ -241,7 +242,7 @@ int32_t TargetShoot(uint8_t *gobj, uint8_t canHit)
                     if (dist < 961) {
                         d = (int16_t)gWeaponInfo[w].near_damage;
                         if (d == 1022)
-                            goto unhurt;
+                            goto unhurt; /* FORCED: goto into the far arm's else to share r = -2 (not exact without) */
                         damage = d;
                     } else {
                         d = (int16_t)gWeaponInfo[w].far_damage;

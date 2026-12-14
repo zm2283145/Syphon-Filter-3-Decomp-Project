@@ -59474,7 +59474,13 @@
         "register int32_t r __asm__(\"$2\") at the second distance site (iPlayerShoot A5 recipe)",
         "no-op (int16_t) casts on the near/far damage bitfield loads at the second site",
         "single-use temporary ext = (int16_t)damage before the call",
-        "empty __asm__ volatile(\"\" : : \"r\"(d)) at the damage join"
+        "empty __asm__ volatile(\"\" : : \"r\"(d)) at the damage join",
+        "publisher flag (r11): 'if (target->fx == 0)' re-reads target->fx right after fx = target->fx, no call between ('fx == 0': not exact)",
+        "publisher flag (r11): second 'f = *(TsFrame **)(*(uint8_t **)(t + 8) + 12)' re-derivation while f already holds it, no call between (dropping it: not exact)",
+        "publisher flag (r11): every zero return written as 'goto done' to a 'done: return 0;' label inside the ref==15 if block ('return 0' at each site: not exact)",
+        "publisher flag (r11): 'goto unhurt' from the near arm into the far arm's else block (with the '!= 1022' far test) at the second damage site ('r = -2' in both arms: not exact)",
+        "publisher flag (r11): block-local copies 'int32_t w = weapon' used only to index gWeaponInfo at both damage sites (weapon directly: not exact at either site)",
+        "publisher flag (r11): TsDmg, a second helper identical in meaning to TsR, for the first site's far damage (TsR there: not exact)"
       ]
     }
   ]
