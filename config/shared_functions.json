@@ -59397,6 +59397,57 @@
         "single-use temporary ext = (int16_t)damage before the call",
         "empty __asm__ volatile(\"\" : : \"r\"(d)) at the damage join"
       ]
+    },
+    {
+      "name": "SniperShoot",
+      "address": "0x8004B64C",
+      "size": 2580,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/sniper_shoot.c",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gWeaponInfo,gMultiPlayerFlag,gPlayerInfo,gPlayer2Info,gameObjectsInfo,gGobjArray,losBlocker,mpOptionIndex_8012D738,playerWeaponActionPending,gLevData2,D_80122360"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gWeaponInfo": "0x80132B7C",
+        "gMultiPlayerFlag": "0x80122374",
+        "gPlayerInfo": "0x8012D79C",
+        "gPlayer2Info": "0x8012DD30",
+        "gameObjectsInfo": "0x80121BFC",
+        "gGobjArray": "0x80121C00",
+        "losBlocker": "0x80122680",
+        "mpOptionIndex_8012D738": "0x8012D738",
+        "playerWeaponActionPending": "0x80122348",
+        "gLevData2": "0x80122414",
+        "D_80122360": "0x80122360",
+        "AnimateGobjRequestShotRecoil": "0x800A3358",
+        "DamageGOBJ": "0x8008DC04",
+        "ParticleGrenadeLauncher": "0x80073798",
+        "ParticleTearGasLauncher": "0x8007374C",
+        "DamageExplosion": "0x8008EBFC",
+        "DamageGasCloud": "0x8008F114",
+        "ParticleHitWall": "0x80073F78",
+        "NPCSound": "0x8007AD28",
+        "NPCRecordPlayerSighting": "0x8007D2B0",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027D88",
+        "DamageTerrainWithBulletHole": "0x8008DA0C",
+        "ParticleTracer": "0x800713D0"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "aad45e4922380aadad9edab921a1bdbb0f065bfa31501c72a80308bd3df62602",
+      "source_project": "sf3",
+      "name_source": "SF2 SniperShoot 0x8004A264 (SYPHON.MAP name; same sniper shot routine with five 1022 -> -2 remap sites, SF2 matcher D exact form 7f84cebf); SF3 symbol sub_8004B64C in the iPlayerShoot row linker symbols (called in sniper mode).",
+      "source_provenance": "Fresh SF3 C (claude match-main round 27): port of SF2 matcher D exact SniperShoot to SF3 weapon numbers and offsets plus the SF3-only bullet-hole loop over the ray surface records (local/r27/ss2.c; ss1 3 words = one pad size). FORCED (4 constructs, FORCED comments in the source). Best natural: none exact; ss4 (no a1 hint) 2 words, ss5 (plain tracer call) 5 words, ss3 (separate vectors) 11 words. Borderline (kept): remap test written != with the -2 in the else arm, double window-count test (if + for), SfSsRay/SfSsAim record views.",
+      "forced_match": [
+        "empty __asm__ volatile after r = -2 in the remap helper SsDmg (stops if-conversion; jump2 then cross-jumps the remap sites like retail)",
+        "register int32_t bh __asm__(\"a1\") on the bones-hit word (plain: 2 words)",
+        "a0-a2 register hints with an empty asm use for the ParticleTracer arguments (plain call: 5 words)",
+        "one vector v reused for the negated surface normal and the distance target (separate vectors: 11 words)"
+      ]
     }
   ]
 }
