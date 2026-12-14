@@ -59352,6 +59352,51 @@
         "second min helper shape SfMinI (if/return) for the fog brightening adds (SfMin there: 490 words)",
         "max(1024 - d, 0) spelled as x = 0; t0 = 1024 - d; if (t0 > 0) x = t0 at three sites (SfPos: 21 words; if (d < 1024): 22)"
       ]
+    },
+    {
+      "name": "TargetShoot",
+      "address": "0x8004F2F8",
+      "size": 2880,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/target_shoot.c",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gGobjArray,gPlayerInfo,gPlayer2Info,gameObjectsInfo,gMultiPlayerFlag,gLevData2,playerWeaponActionPending"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gGobjArray": "0x80121C00",
+        "gPlayerInfo": "0x8012D79C",
+        "gPlayer2Info": "0x8012DD30",
+        "gameObjectsInfo": "0x80121BFC",
+        "gWeaponInfo": "0x80132B7C",
+        "gMultiPlayerFlag": "0x80122374",
+        "gLevData2": "0x80122414",
+        "playerWeaponActionPending": "0x80122348",
+        "AnimateGobjRequestShotRecoil": "0x800A3358",
+        "TargetViewConeCheck": "0x800501DC",
+        "CASRequestAction": "0x80043DC4",
+        "DamageGOBJ": "0x8008DC04",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027D88",
+        "DamageTerrainWithBulletHole": "0x8008DA0C",
+        "DamageTerrain": "0x8008D86C",
+        "NPCDoNoDamage": "0x8007DF00",
+        "iTargetGobjGetRandomNearbyPoint": "0x8004FE38",
+        "rand": "0x800F6F60"
+      },
+      "target_sha256": "fcaf2af3514bcdeb224af377f0ea3f83b6f7fdbc4bc78d1cf765acec8c80152b",
+      "source_project": "sf3",
+      "name_source": "SF2 TargetShoot 0x8004DDE0 (SYPHON.MAP name; same shot resolution, SF2 matcher D exact form 0fa33bf6); existing SF3 symbol TargetShoot 0x8004F2F8 in the iPlayerShoot row linker symbols.",
+      "source_provenance": "Fresh SF3 C (claude match-main rounds 21-27; final local/r27/t6.c = r26 t4 + SF2 matcher D round-3 keys: int16_t weapon without casts, every zero return except the state-15 one as goto done, second streak alias, TsDmgA/TsDmg at the first distance site). FORCED (6 constructs, FORCED comments in the source). Best natural: none exact; t5 (no TsDmgA asm, keys otherwise) 2872 B; r26 t4 2832 B. Borderline (kept): goto done for every zero return, near goto unhurt into the far arm, != far test, block-local int32_t w = weapon copy, TsR/TsDmg remap helpers.",
+      "forced_match": [
+        "second extern alias sfTsStreak2 of playerWeaponActionPending for the last streak update (one symbol: the identical updates cross-jump into one)",
+        "empty __asm__ before r = -2 in the first site's near remap helper TsDmgA (keeps the arm from cross-jumping into the far arm)",
+        "register int32_t r __asm__(\"$2\") at the second distance site (iPlayerShoot A5 recipe)",
+        "no-op (int16_t) casts on the near/far damage bitfield loads at the second site",
+        "single-use temporary ext = (int16_t)damage before the call",
+        "empty __asm__ volatile(\"\" : : \"r\"(d)) at the damage join"
+      ]
     }
   ]
 }
