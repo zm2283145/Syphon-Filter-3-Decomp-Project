@@ -6,7 +6,8 @@ from pathlib import Path
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from combined_link import (Object, Table, check_sdk_storage, closed, complete_tables, controller_import,
+from combined_link import (Object, Table, check_overlay_runtime, check_sdk_storage, closed, complete_tables,
+                           controller_import,
                            export_data_fields, init_imports, main_views, movie_card_inputs, referenced_symbols,
                            movie_card_members, sdk_object, sdk_payload, share_vector, switch_table,
                            verify_completion)
@@ -19,6 +20,18 @@ def obj(address, name, imports):
 
 
 class CombinedLinkTests(unittest.TestCase):
+    def test_menu_runtime_cannot_extend_into_data_or_past_its_image(self):
+        base = 0x80146950
+        for target, start in (("MENU", 0x8014FF60), ("MENU2", 0x8014FA50)):
+            image = bytes(start - base + 120 * 4)
+            sections = [{"end": hex(start - base - 2)}]
+            check_overlay_runtime(target, base, sections, image)
+            for bad in (image[:-4], image + bytes(4), image[:-1] + b"\x01"):
+                with self.assertRaises(ValueError):
+                    check_overlay_runtime(target, base, sections, bad)
+            with self.assertRaises(ValueError):
+                check_overlay_runtime(target, base, [{"end": hex(start - base + 1)}], image)
+
     def test_split_pad_export_uses_target_relative_jump(self):
         row = dict(symbol="_padSendAtLoadInfo", library="LIBPAD.LIB", module="PADCMD", size=4)
         defs = {1: ("_padSendAtLoadInfo", 61442, 28), 2: ("_padCmdParaMode", 61442, 2900)}

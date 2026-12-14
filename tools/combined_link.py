@@ -36,6 +36,10 @@ RUNTIME = {
     "relocHog": (0x801222E8, 4),
     "gameObjectsModelInfo": (0x801222EC, 4),
     "generatorInfo": (0x80122308, 4),
+    "Sf3CameraGlobal1": (0x8012231C, 4),
+    "gCameraList": (0x80122320, 8),
+    "Sf3CameraGlobal3": (0x80122328, 4),
+    "Sf3CameraGlobal2": (0x8012232C, 4),
     "mScriptedCamInUse": (0x80122330, 4),
     "gExeTick": (0x80122354, 4),
     "sf_level_permanent_hog_word": (0x8012235C, 4),
@@ -208,6 +212,8 @@ RUNTIME = {
     # SysInit clears 100 entries at a 28-byte stride; SysPostMessage indexes +4.
     "sysMsgQueue": (0x80129520, 4),
     "sf3_sys_messages": (0x80129524, 100 * 28),
+    "Sf3CameraBuffer0": (0x8012B5A0, 0x230),
+    "Sf3CameraBuffer1": (0x8012B7D0, 0x1950),
     "sf_use_item_list_npc": (0x8012D5BC, 4 + 2 * 8 * 2),
     "gGameOptionFlags": (0x8012D6B4, 4),
     "gPlayerInfo": (0x8012D79C, 0x594),
@@ -215,6 +221,7 @@ RUNTIME = {
     "gSysInfo": (0x8012E2C4, 4),
     "sf3_game_sys_table_slot": (0x8012E2C8, 4),
     "gNPCGrenadeGobj": (0x8012E2D0, 3 * 4),
+    "D_8012E32C": (0x8012E32C, 30),
     "InitBytes_8012E358": (0x8012E358, 2 * 39),
     "gCASActionList": (0x8012F480, 149 * 4),
     "gCASAnimDataList": (0x8012F6D4, 185 * 4),
@@ -1196,7 +1203,19 @@ def sdk_inputs(matches, keys, data, image):
 
 MOVIE_CARD_EXPORTS = {"_card_info", "_card_load", "InitCARD2", "StartCARD2",
                       "_card_write", "_card_read", "_new_card"}
-MOVIE_RUNTIME = {"cardPatchReturn": (0x8014C320, 16)}
+OVERLAY_RUNTIME = {
+    "MOVIE": {"cardPatchReturn": (0x8014C320, 16)},
+    "INIT": {
+        "CameraGlobal0": (0x8016EDC0, 2),
+        "D_8016EDC8": (0x8016EDC8, 4 + 7 * 4 + 7 * 4),
+        "InitGlobal_8016EE04": (0x8016EE04, 4),
+        "shadowTexture_8016FAB8": (0x8016FAB8, 32 * 16 * 2),
+        "mLevelInitSounds": (0x8016FEB8, 4 + 8 * 4),
+        "gLevelAmbientObjectSounds": (0x801706F0, 4 + 8 * 6),
+    },
+    "MENU": {"mMenuStringTable": (0x8014FF60, 120 * 4)},
+    "MENU2": {"mMenuStringTable": (0x8014FA50, 120 * 4)},
+}
 
 
 def movie_card_members(units, base, private, resident):
@@ -1224,7 +1243,7 @@ def movie_card_members(units, base, private, resident):
         tables = set()
         if patch:
             binding = module["section_bindings"][".bss"]
-            address, length = MOVIE_RUNTIME["cardPatchReturn"]
+            address, length = OVERLAY_RUNTIME["MOVIE"]["cardPatchReturn"]
             if (base + int(binding["target_file_offset"], 16), binding["size"]) != (address, length):
                 raise ValueError("Incorrect card patch storage")
             imports["cardPatchReturn"] = address
@@ -1429,6 +1448,14 @@ INIT_IMPORTS = {
     "D_80169290": "InitFunction_0A790",
 }
 INIT_ALIASES = {
+    "Sf3CameraGlobal0": "CameraGlobal0",
+    "Sf3CameraBuffer2": "gCameraList",
+    "Sf3CameraClearRole": "EGSMiscMemset",
+    "Sf3CameraSmallClearRole": "memset",
+    "D_80168AA8": "D_8016EDC8",
+    "D_801706F0": "gLevelAmbientObjectSounds",
+    "InitCallee_800FB5B4": "strlen",
+    "InitCallee_800F42AC": "LoadImage",
     "initObjectArray_80122204": "masterAnimTMDs",
     "initObjectArray2_80122220": "masterAnims",
     "sf3_egs_mem_malloc_role": "EGSMemMalloc",
@@ -1442,6 +1469,8 @@ INIT_ALIASES = {
     "Sf3InitNpcFinishRole": "NPCResetToPathStart",
 }
 LEVEL_ALIASES = {
+    "MENU": {"menuPointerTable_8014FF60": "mMenuStringTable"},
+    "MENU2": {"menuPointerTable_8014FF60": "mMenuStringTable"},
     "AFRICA1": {
         "sf3_fog_africa1_gate_word": "gSaveContinueFlag",
         "sf3_fog_africa1_actor_slot": "gPlayerInfo",
@@ -1481,6 +1510,7 @@ def init_imports(main, init, resident, aliases):
         group = closed(main, {**resident, **edges}, aliases)
         providers = {**resident, **exports(group)}
         providers.update({alias: providers[owner] for alias, owner in aliases.items() if owner in providers})
+        providers.update({k: v[0] for k, v in OVERLAY_RUNTIME["INIT"].items()})
         available = imports(closed(init, providers, INIT_ALIASES))
         if available == edges:
             return edges
@@ -1498,6 +1528,20 @@ def runtime_symbols():
     return definitions
 
 
+def check_overlay_runtime(target, base, sections, image):
+    if target not in OVERLAY_RUNTIME:
+        return
+    end = base + max(int(s["end"], 16) for s in sections)
+    for address, size in sorted(OVERLAY_RUNTIME[target].values()):
+        if size <= 0 or address < end:
+            raise ValueError(f"Overlapping runtime storage in {target}")
+        end = address + size
+        if image is not None and (end > base + len(image) or any(image[address-base:end-base])):
+            raise ValueError(f"Invalid runtime storage in {target}")
+    if target in ("MENU", "MENU2") and image is not None and end != base + len(image):
+        raise ValueError(f"Incorrect string table extent in {target}")
+
+
 def controller_import(main, movie):
     callers = [obj for obj in main if "MemCardInit" in obj.imports]
     if (len(callers) != 1 or callers[0].exports.get("EGSDeviceControllerInit") != 0x80021FF4
@@ -1507,7 +1551,7 @@ def controller_import(main, movie):
 
 
 def link(target, objects, resident, image, base):
-    runtime = RUNTIME if target == "MAIN" else MOVIE_RUNTIME if target == "MOVIE" else {}
+    runtime = RUNTIME if target == "MAIN" else OVERLAY_RUNTIME.get(target, {})
     fields = RUNTIME_FIELDS if target == "MAIN" else {}
     aliases = {**ALIASES, **main_views(objects)} if target == "MAIN" else LEVEL_ALIASES.get(target, {})
     if target == "INIT":
@@ -1650,6 +1694,7 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
     movie = {}
     for file, base in bases.items():
         image = images[file] if images is not None else None
+        check_overlay_runtime(Path(file).stem, base, layout["files"][file]["sections"], image)
         objects = init if file == init_file else inputs(file)
         imports = resident
         if file == "BIN/MOVIE.OVL":

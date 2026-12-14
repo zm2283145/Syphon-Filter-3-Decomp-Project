@@ -176,6 +176,18 @@ After the standalone links, MAIN links again with just the verified
 the first resident link must keep their addresses. Other overlays never
 use this second link as their import source.
 
+INIT's fire table has seven keys and seven list heads: the insertion
+and cleanup loops cap the index at six. The infrared filename pointer
+starts at +0x3C, not after an eighth head. The 32-by-16 halfword shadow
+texture ends at the initial sound table. The eight ambient object records
+leave four bytes at the end of INIT unclaimed. `SYSCameraInit` clears two
+adjacent resident buffers and the two-pointer `gCameraList`.
+
+Both SF3 menu text loaders write 120 pointers, ending exactly at their
+respective file boundaries. The links check these runtime ranges against
+the initialized sections and the authenticated zero tails. They do not
+count the runtime bytes or intervening gaps as linked data.
+
 For LIBCD, LIBPAD and LIBSPU, high and low relocations must agree on
 both symbol and addend. A section-relative pointer into a PAD routine
 stays inside that routine. In the SPU data section, offsets 16 and 20
