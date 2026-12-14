@@ -136,6 +136,14 @@ section. The second diagnostic starts 49 bytes into the same string block.
 relocation pairs must resolve there. `PATCHGTE` contributes a separate
 16-byte BSS section, not initialized data.
 
+MOVIE links seven whole, relocation-free `LIBCARD` members from their
+pinned original objects. Hosted replay exposes those exports only inside
+MOVIE. `StartCARD` calls the local `StartCARD2` and three resident MAIN
+providers. This does not make `MemCardInit` available to MAIN.
+MAIN controller polling uses eight 60-byte device records followed by
+two 34-byte input buffers (a header and four eight-byte packets per port).
+Both allocations are runtime storage only.
+
 For LIBCD, LIBPAD and LIBSPU, high and low relocations must agree on
 both symbol and addend. A section-relative pointer into a PAD routine
 stays inside that routine. In the SPU data section, offsets 16 and 20

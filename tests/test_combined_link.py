@@ -7,7 +7,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from combined_link import (Object, Table, check_sdk_storage, closed, complete_tables,
-                           export_data_fields, init_imports, main_views, referenced_symbols,
+                           export_data_fields, init_imports, main_views, movie_card_inputs, referenced_symbols,
                            sdk_object, sdk_payload, share_vector, switch_table,
                            verify_completion)
 from elf32 import read_elf, write_text_elf
@@ -19,6 +19,20 @@ def obj(address, name, imports):
 
 
 class CombinedLinkTests(unittest.TestCase):
+    def test_movie_card_replay_requires_unique_local_members(self):
+        from matching import expected_overlay_units
+        units = [u for u in expected_overlay_units() if u["name"].startswith("overlay/MOVIE/sdk_MOVIE_LIBCARD_")]
+        start = next(u for u in units if u["function"].endswith("_StartCARD2"))
+        other = [u for u in units if u != start]
+        _, interface, replay = movie_card_inputs(units, 0x80146950, False)
+        self.assertIn(start["name"], replay)
+        caller = obj(8, "StartCARD", {"StartCARD2": 0x8014AEB0})
+        self.assertEqual(closed([caller], interface), [caller])
+        for bad in (units + [start], other + [dict(start, file="BIN/MENU.OVL")],
+                    other + [dict(start, offset=start["offset"] + 4)]):
+            with self.assertRaises(ValueError):
+                movie_card_inputs(bad, 0x80146950, False)
+
     def test_sprite_pointer_requires_complete_descriptor_owner(self):
         owner = obj(16, "gMultiTextures", {"sprites": 80})
         row = dict(kind="data", symbol="gMultiTextures", address=16, size=36)

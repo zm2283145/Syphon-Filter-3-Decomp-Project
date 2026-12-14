@@ -11,6 +11,7 @@ from bootstrap_matching import ROOT, linux_run
 from elf32 import read_elf, write_text_elf
 import match_data
 import match_overlay_data
+import match_overlay_sdk
 import match_sdk
 import match_shared
 import psyq_lib
@@ -200,6 +201,8 @@ RUNTIME = {
     "gCameraArray": (0x80123660, 5 * 480),
     "gDisplayInterruptPool": (0x80123FC0, 12 * 12),
     "gDamagePolys": (0x80124CA0, 60 * 56),
+    "gControllerStates": (0x8012604C, 8 * 60),
+    "gControllerBufSlot": (0x8012622C, 2 * 34),
     "mVibInstr": (0x8012627C, 6 * 16),
     "gExeTickTimerPool": (0x80129460, 16 * 12),
     # SysInit clears 100 entries at a 28-byte stride; SysPostMessage indexes +4.
@@ -1005,6 +1008,49 @@ def sdk_inputs(matches, keys, data, image):
     return objects, interface, names
 
 
+MOVIE_CARD_EXPORTS = {"_card_info", "_card_load", "InitCARD2", "StartCARD2",
+                      "_card_write", "_card_read", "_new_card"}
+
+
+def movie_card_inputs(units, base, private):
+    """Only whole, relocation-free card members are available as MOVIE-local leaves."""
+    manifest = match_overlay_sdk.load_manifest()
+    modules = {m["id"]: m for m in manifest["modules"]}
+    rows = {r["name"]: r for r in manifest["functions"] if r["symbol"] in MOVIE_CARD_EXPORTS}
+    objects, interface, replay = [], {}, set()
+    seen = set()
+    root = Path(os.environ.get("SF_PSYQ_LIB", ROOT / "../../sdk/4.4/lib"))
+    for unit in units:
+        if unit["file"] != "BIN/MOVIE.OVL" or unit.get("function") not in rows:
+            continue
+        row = rows[unit["function"]]
+        module = modules[row["module_id"]]
+        symbol = row["symbol"]
+        start = base + unit["offset"]
+        size = unit["size"]
+        if (symbol in seen or module["library"] != "LIBCARD.LIB" or module["target_file"] != unit["file"]
+                or module["expected_relocations"] or not unit["recovered"] or not unit["sdk"]
+                or start != int(row["address"], 16) or size != row["size"]
+                or unit["target_sha256"] != row["target_sha256"]):
+            raise ValueError(f"Invalid MOVIE card unit: {symbol}")
+        seen.add(symbol)
+        if private:
+            obj = match_overlay_sdk.original_object(module, root)
+            sid, offset, end = match_overlay_sdk.original_export(obj, symbol)
+            section = obj.sections[sid]
+            if offset or end != size or size != len(section.data) or section.patches:
+                raise ValueError(f"Expected complete MOVIE card export: {symbol}")
+            path = BUILD / "sdk" / f"movie_{start:X}.o"
+            write_text_elf(path, bytes(section.data), 0, symbol, relocatable=True)
+            objects.append(Object(path, ".text", start, size, [dict(unit, address=start)], {symbol: start}, {}))
+        else:
+            interface[symbol] = start
+            replay.add(unit["name"])
+    if seen != MOVIE_CARD_EXPORTS:
+        raise ValueError("Incomplete MOVIE card export inventory")
+    return objects, interface, replay
+
+
 def main_views(objects):
     """Require an exact exported MAIN unit start and an unambiguous address label."""
     owners = {}
@@ -1331,7 +1377,13 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
     for file, base in bases.items():
         image = images[file] if images is not None else None
         objects = init if file == init_file else inputs(file)
-        linked, exports = link(Path(file).stem, objects, resident, image, base)
+        imports = resident
+        if file == "BIN/MOVIE.OVL":
+            cards, local, replay = movie_card_inputs(overlays, base, image is not None)
+            objects.extend(cards)
+            imports = {**resident, **local}
+            names.update(replay)
+        linked, exports = link(Path(file).stem, objects, imports, image, base)
         if file == init_file and any(exports.get(INIT_IMPORTS[k]) != v for k, v in reverse.items()):
             raise ValueError("MAIN import missing from final INIT link")
         names.update(linked)
