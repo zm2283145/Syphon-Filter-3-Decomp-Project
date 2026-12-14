@@ -59043,6 +59043,77 @@
         "re-read of gobj->model->frame while model is held in a local (model->frame: 2,424 B)",
         "SF_FF_SHIFT stages the bone translation add through temp (load/add/store; 'bone->mat.x += delta.x' 2,340 B)"
       ]
+    },
+    {
+      "name": "sf_func_800150A0",
+      "address": "0x800150A0",
+      "size": 524,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/sf_func_800150a0.c",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "D_80121A08": "0x80121A08",
+        "D_80121A0C": "0x80121A0C",
+        "D_80121A10": "0x80121A10",
+        "D_80121A14": "0x80121A14",
+        "D_80121E68": "0x80121E68",
+        "gDisplayFrameCounter": "0x80121940",
+        "EGSDisplayPatchOTPrimitives": "0x800110E0",
+        "ClearImage": "0x800F421C",
+        "SetDrawArea": "0x800F4B88",
+        "DrawSync": "0x800F4098",
+        "AddPrim": "0x800F6F20",
+        "DrawOTag": "0x800F452C",
+        "DrawPrim": "0x800F44D0"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "8ec55b2b11ebd27cf5d0c87b3bb2b8074ade18583bbc89910b56b3946500bc54",
+      "source_project": "sf3",
+      "name_source": "Address name: no SF1/SF2 counterpart name found (SF2/SF1 searches in earlier rounds gave none); kept the existing sf_func_800150A0 linker-symbol name.",
+      "source_provenance": "Fresh SF3 C (claude match-main round 24, local/r24/p7.c). FORCED (5 constructs, FORCED comments in the source). Natural best 508 B (r22 ea1), not matching; without the register hint 2 words (r24 g25: sched of the y*2 shift); without the h barrier 12 words (y/h a1/a2 swap); without the x barrier 85 words (cse reuses x<<1 for w*2, size 508).",
+      "forced_match": [
+        "empty asm barrier (2: __asm__(\"\" : \"=r\"(x) : \"0\"(x)) after x = w, and __asm__(\"\" : \"=r\"(h) : \"0\"(h)) after y = h - stop cse from reusing the doubled copies for w * 2 / h * 2; the h barrier also lifts h over y in global-alloc priority)",
+        "variable reused for unrelated values (1: x holds the copy of y the 40-clamp is taken on - retail move v1,a2)",
+        "copy made only to be overwritten (1: x = w then x <<= 1)",
+        "register hint (1: register int32_t x asm(\"$3\"))",
+        "re-read while a local holds the value (publisher r10: AddPrim/DrawOTag re-derive buf->ot + 400 while ot holds it; ot is not exact)"
+      ]
+    },
+    {
+      "name": "iGameCameraSetMode",
+      "address": "0x80032540",
+      "size": 2816,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/i_game_camera_set_mode.c",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "CameraSetMoveValue": "0x8002FBC0",
+        "CameraSetTarget": "0x8002FCD0",
+        "D_8010C114": "0x8010C114",
+        "EGSFrameSetPosition": "0x800258D4",
+        "GameCameraRequestCut": "0x8003636C",
+        "gameCameraSetFollowMaxAcceleration": "0x80036DA4",
+        "gameCameraSetFollowMaxVelocity": "0x80036F70",
+        "gameCameraSetFollowSpringiness": "0x80036B14",
+        "iGameCameraGetAdditionalYOffsetDuringHang": "0x800324B0",
+        "iGameCameraResetFrameInfo": "0x800323E4"
+      },
+      "rdata_address": "0x8010C134",
+      "rdata_sha256": "697393a5148c97f1d69fa2dd7ef60aed87bc5463b0931084ab308f5e54be2060",
+      "target_sha256": "b99b7800e9b4dc9f9c6edbfc09de4f2f8cf78156c0dc1bbdc7a5bc72850d6add",
+      "source_project": "sf3",
+      "name_source": "SF2 iGameCameraSetMode 0x80031A78 (same size 2816, same mode table/preset logic; SF2 game_camera_set_mode_internal.c row).",
+      "source_provenance": "Fresh SF3 C (claude match-main rounds 12-25, final local/r25/d4.c). FORCED (3 constructs, FORCED comments in the source). Without the do/while(0) the follow-limit calls reuse the long-lived struct-copy source pseudo for &mask (r14 gsm_n 51 words; r24 h1 with an empty asm 9 words); entry-> in place of the second view: 2800 B; resetAngle in place of resetZoom: 2804 B.",
+      "forced_match": [
+        "do { } while (0) around the zoom-target statements (its NOTE_INSN_LOOP_END ends the first cse path so the three follow-limit calls take a fresh &mask - retail addiu s0,sp,24 - instead of the long-lived MOVE struct-copy source pseudo; wrapping other statements or macros (ALL/TARGET/APPLY/extra block) does not match)",
+        "second view of the mode entry: off = mode * 60, p = cam + off, m = p + 3680 in the 12/15/16 arm instead of entry-> (plain entry-> is 2800 B)",
+        "duplicate flag: resetZoom = resetAngle, never changed separately (plain resetAngle is 2804 B)"
+      ]
     }
   ]
 }
