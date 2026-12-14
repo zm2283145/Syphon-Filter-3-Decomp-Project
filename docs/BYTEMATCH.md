@@ -84,6 +84,20 @@ sectors and face buffers. The common table loader caps the item table at
 at a 72-byte stride. These are link-time storage views, not recovered
 initialized data or claims about the original declaration names.
 
+The first 244 bytes of `.sdata` define `_gp` at `0x80121938`. Their pointer
+to `0x80123364` resolves to the second 44-byte `gPointSourceArray` record.
+`InitPointSources` bounds the count and the final entry holds the sentinel.
+Five 480-byte camera slots fit up to the 12-entry interrupt pool. The text
+initializer accesses 175 sprites, 64 strings and eight windows.
+
+The event and script stacks share a depth counter. Their halfword and
+pointer strides fit ten slots each before `gModelHeaders` and `D_80140958`;
+the preceding script pointer array fits 64 entries. These are bounded
+NOLOAD views, not claims about the game's maximum safe recursion depth.
+Unused declarations from inline headers (for example, `ssLevelScript` in
+`PushScriptState`) are not dependencies unless a REL or RELA entry uses
+their symbol index. Every actual import must still resolve.
+
 Other multi-section objects, unconverted SDK members, relocatable BNRs (including
 on-disc-only `OBJ_SCEN`), level scripts and the opaque span receive no
 combined credit from isolated checks.

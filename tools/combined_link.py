@@ -21,6 +21,7 @@ GP = 0x80121938
 RUNTIME = {
     "gLevelGameObjCount": (0x801222B4, 4),
     "gObjectives": (0x801222C0, 4),
+    "gameObjectsModelInfo": (0x801222EC, 4),
     "generatorInfo": (0x80122308, 4),
     "gExeTick": (0x80122354, 4),
     "gMultiPlayerFlag": (0x80122374, 1),
@@ -35,12 +36,18 @@ RUNTIME = {
     "npcGetActiveIndex": (0x80122590, 4),
     "generatorSlotID": (0x80122610, 2),
     "D_80122654": (0x80122654, 4),  # SysInitSound's bank pointer
+    "mNextUpdate": (0x8012271C, 4),
+    "gTextCamera": (0x80122720, 4),
     "ssSubtitleFrames": (0x80122734, 4),
     "ssCurrentEvent": (0x80122738, 2),
     "ssLevelScript": (0x80122764, 4),
     "ssData": (0x8012276C, 4),
     "ssThis": (0x80122770, 4),
+    "ssScriptCount": (0x80122774, 2),
     "ssCurrentScript": (0x8012277C, 4),
+    "gPointSourceArray": (0x80123338, 10 * 44),
+    "gCameraArray": (0x80123660, 5 * 480),
+    "gDisplayInterruptPool": (0x80123FC0, 12 * 12),
     # SysInit clears 100 entries at a 28-byte stride; SysPostMessage indexes +4.
     "sysMsgQueue": (0x80129520, 4),
     "sf3_sys_messages": (0x80129524, 100 * 28),
@@ -61,10 +68,24 @@ RUNTIME = {
     "gCobjDummySector_Gobj": (0x80139C04, 64),
     "losAnimFace": (0x80139C70, 40),
     "tempAnimFace": (0x80139C98, 40),
+    "mTextSpriteCache": (0x8013AD88, 175 * 16),
     "mStringCache": (0x8013B878, 64 * 28),
+    "mWindowList": (0x8013BF78, 8 * 24),
+    "ssEventStack": (0x80140480, 10 * 2),
+    "ssScriptArray": (0x80140830, 64 * 4),
+    "ssScriptStack": (0x80140930, 10 * 4),
+    "cameraDefaultParameters": (0x80141430, 32),
     "gChannelStatus": (0x80145AC0, 24 * 72),
 }
+POINT_FIELDS = {
+    "D_8012333C": 4, "D_80123340": 8, "D_80123348": 16,
+    "D_80123364": 44, "D_80123368": 44 + 4, "D_80123374": 44 + 16,
+}
 ALIASES = {
+    "sf3_system_state": "sf3_stream_state",
+    "gSystemState": "sf3_stream_state",
+    "sf3_npc_generator_table": "generatorInfo",
+    "EGSCameraCreate": "EGSCameraCreateRetail",
     "sf3_script_data_word": "ssData",
     "sf3_script_this_word": "ssThis",
     "D_80138460": "npcList",
@@ -188,6 +209,16 @@ def complete_tables(tables, sections):
                 yield name
 
 
+def referenced_symbols(obj):
+    """An inline header can declare an undefined symbol without emitting a reference."""
+    used = set()
+    for section in obj["sections"]:
+        if section["type"] in (4, 9):  # SHT_RELA, SHT_REL
+            fmt = "<IIi" if section["type"] == 4 else "<II"
+            used.update(entry[1] >> 8 for entry in struct.iter_unpack(fmt, section["data"]))
+    return used
+
+
 def candidate(path, units, data=()):
     """The isolated link supplies constraints, never bytes or definitions."""
     obj = read_elf(path)
@@ -228,8 +259,11 @@ def candidate(path, units, data=()):
                 raise ValueError(f"Relocation in discarded tail: {path}")
     values = {s["name"]: s["value"] for s in linked["symbols"] if s["binding"]}
     exports, imports = {}, {}
-    for symbol in obj["symbols"]:
+    referenced = referenced_symbols(obj)
+    for number, symbol in enumerate(obj["symbols"]):
         if not symbol["binding"]:
+            continue
+        if not symbol["section"] and number not in referenced:
             continue
         name = symbol["name"]
         if symbol["section"] == index and symbol["value"] < size:
@@ -467,6 +501,9 @@ def link(target, objects, resident, image, base):
     runtime = RUNTIME if target == "MAIN" else {}
     aliases = {**ALIASES, **data_views(objects)} if target == "MAIN" else {}
     definitions = {k: v[0] for k, v in runtime.items()}
+    if target == "MAIN":
+        definitions.update({k: definitions["gPointSourceArray"] + delta
+                            for k, delta in POINT_FIELDS.items()})
     group = closed(objects, {**resident, **definitions}, aliases)
     if not group:
         return set(), {}
@@ -479,7 +516,9 @@ def link(target, objects, resident, image, base):
     used = {name for obj in group for name in obj.imports if name in resident}
     used.update(owner for owner in aliases.values() if owner in resident)
     lines = [f"{name} = {resident[name]:#x};" for name in sorted(used)]
-    lines.extend([f"_gp = {GP:#x};", "SECTIONS {"])
+    if not any("_gp" in obj.exports for obj in group):
+        lines.append(f"_gp = {GP:#x};")
+    lines.append("SECTIONS {")
     placements = []
     for obj in group:
         path = folder / f"u{obj.start:X}.o"
@@ -500,6 +539,8 @@ def link(target, objects, resident, image, base):
                      f"{{ {path.relative_to(ROOT).as_posix()}({section}) }}")
     for name, (address, size) in runtime.items():
         lines.append(f".bss.{name} {address:#x} (NOLOAD) : {{ {name} = .; . += {size}; }}")
+    if target == "MAIN":
+        lines.extend(f"{name} = gPointSourceArray + {delta};" for name, delta in POINT_FIELDS.items())
     for alias, owner in aliases.items():
         if owner in definitions or owner in resident:
             lines.append(f"{alias} = {owner};")
@@ -518,7 +559,7 @@ def link(target, objects, resident, image, base):
     if set(sections) != {p[0] for p in placements}:
         raise ValueError(f"Unexpected sections in {target}")
     symbols = {s["name"]: s["value"] for s in result["symbols"] if s["binding"]}
-    if any(symbols.get(k) != v for k, v in definitions.items()):
+    if symbols.get("_gp") != GP or any(symbols.get(k) != v for k, v in definitions.items()):
         raise ValueError(f"Incorrect symbol placement in {target}")
     names = set()
     for start, size, path, section, units in placements:
