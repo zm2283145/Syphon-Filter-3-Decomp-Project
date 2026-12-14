@@ -26,6 +26,8 @@ RUNTIME = {
     "gControllerSendBuf": (0x80122254, 2 * 2),
     "gControllerSendFlag": (0x80122258, 2),
     "ssScriptFlag2": (0x80122278, 1),
+    "gExeTickTimerList": (0x80122290, 4),
+    "sf3_fog_object_event_hook": (0x801222A8, 4),
     "gLevelGameObjCount": (0x801222B4, 4),
     "gObjectives": (0x801222C0, 4),
     "relocHog": (0x801222E8, 4),
@@ -63,9 +65,13 @@ RUNTIME = {
     "numGroups": (0x80122570, 2),
     "npcGetActiveIndex": (0x80122590, 4),
     "pathInfo": (0x80122598, 4),
+    "npcDeathfallScreamFlag": (0x801225B8, 1),
+    "msggameDamageSenderID": (0x801225C8, 2),
     "npcCluelessVisibilityOverride": (0x801225D8, 4),
     "npcCombatVisibilityOverride": (0x801225DC, 4),
     "generatorSlotID": (0x80122610, 2),
+    "NPCNumActive": (0x80122614, 1),
+    "npcGrenadeThrowerID": (0x80122618, 4 * 2),
     "mMMD": (0x80122640, 4),
     "mSndMMD": (0x8012264C, 4),
     "D_80122654": (0x80122654, 4),  # SysInitSound's bank pointer
@@ -98,6 +104,7 @@ RUNTIME = {
     "gCameraArray": (0x80123660, 5 * 480),
     "gDisplayInterruptPool": (0x80123FC0, 12 * 12),
     "mVibInstr": (0x8012627C, 6 * 16),
+    "gExeTickTimerPool": (0x80129460, 16 * 12),
     # SysInit clears 100 entries at a 28-byte stride; SysPostMessage indexes +4.
     "sysMsgQueue": (0x80129520, 4),
     "sf3_sys_messages": (0x80129524, 100 * 28),
@@ -107,6 +114,7 @@ RUNTIME = {
     "gPlayer2Info": (0x8012DD30, 0x594),
     "gSysInfo": (0x8012E2C4, 4),
     "sf3_game_sys_table_slot": (0x8012E2C8, 4),
+    "gNPCGrenadeGobj": (0x8012E2D0, 3 * 4),
     "gCASActionList": (0x8012F480, 149 * 4),
     "gCASAnimDataList": (0x8012F6D4, 185 * 4),
     "mJoyBtnInfo": (0x8012FDD4, 2 * 8 * 16 * 24),
@@ -114,6 +122,9 @@ RUNTIME = {
     "genData": (0x8013843C, 5 * 4),
     "npcList": (0x80138460, 11 * 4),
     "npcActiveIQ": (0x801384C8, 5 * 64),
+    "sf3_npc_hook_second": (0x80138638, 4),
+    "sf3_npc_hook_third": (0x8013863C, 4),
+    "sf3_npc_hook_first": (0x80138640, 4),
     "mSndBankList": (0x80138878, 6 * 4),  # Through the menu bank at index 5.
     "mSndCallbackInfo": (0x801388A0, 3 * 16),
     "mLoopSongUpdateList": (0x801388D0, 8 * 28),
@@ -159,6 +170,9 @@ RUNTIME_FIELDS = {
     },
 }
 ALIASES = {
+    "npcGrenadeThrowerID_far": "npcGrenadeThrowerID",
+    "gameObjectsInfoFar": "InitGlobal_80121BFC",
+    "gWeaponPickupAmmo": "D_8012F630",
     "maxMasterAnims": "initObjectCount_801219E0",
     "func_800799A8": "ParticleFloorObjDispatch",
     "sf3_prob_timer_word": "gExeTick",
@@ -819,6 +833,30 @@ INIT_ALIASES = {
     "Sf3InitNpcOptionsRole": "EGSFrameSetMatrix",
     "Sf3InitNpcFinishRole": "NPCResetToPathStart",
 }
+LEVEL_ALIASES = {
+    "AFRICA1": {
+        "sf3_fog_africa1_gate_word": "gSaveContinueFlag",
+        "sf3_fog_africa1_actor_slot": "gPlayerInfo",
+        "sf3_fog_africa1_native_call": "CASRequestAction",
+    },
+    "AFRICA2": {
+        "sf3_fog_africa2_word_a": "D_801511AC",
+        "sf3_fog_africa2_word_b": "D_801511B0",
+        "sf3_fog_africa2_byte": "D_801511B4",
+        "sf3_fog_africa2_smoke_direction": "gExploDir",
+        "sf3_fog_africa2_shake": "D_80151168",
+    },
+    "ARENA1": {
+        "sf3_fog_arena1_word_1188": "D_80151AD8",
+        "sf3_fog_arena1_word_118C": "D_80151ADC",
+        "sf3_fog_arena1_word_1190": "D_80151AE0",
+        "sf3_fog_arena1_actor_slot": "gPlayerInfo",
+        "sf3_fog_arena1_second_actor_slot": "gPlayer2Info",
+        "sf3_fog_arena1_native_call_160E8": "EGSCameraSetReferenceAnim",
+        "sf3_fog_arena1_native_call_920DC": "CollisionGobjAllowSlidingFlag",
+    },
+    "JUNGLE3": {"sf3_fog_jungle3_flag": "D_80151768"},
+}
 
 
 def init_imports(main, init, resident, aliases):
@@ -855,7 +893,7 @@ def runtime_symbols():
 def link(target, objects, resident, image, base):
     runtime = RUNTIME if target == "MAIN" else {}
     fields = RUNTIME_FIELDS if target == "MAIN" else {}
-    aliases = {**ALIASES, **data_views(objects)} if target == "MAIN" else {}
+    aliases = {**ALIASES, **data_views(objects)} if target == "MAIN" else LEVEL_ALIASES.get(target, {})
     if target == "INIT":
         aliases = INIT_ALIASES
     definitions = runtime_symbols() if target == "MAIN" else {}

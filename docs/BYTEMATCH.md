@@ -178,6 +178,13 @@ of this comparison. The BIOS pointer at section offset 748 targets the
 volume and sector routines use fields within `CD_intstr`; `CdMix` now
 resolves through `CD_vol`, allowing the memory-card stereo setting to link.
 
+The FOG links resolve each mission's state against that image's own
+exports. For instance, `0x801511AC` is an AFRICA2 state word but also a
+TITLE2 string. Only AFRICA2's definition can satisfy its clear routine.
+The AFRICA1 callback uses MAIN's continue flag, first player and
+`CASRequestAction`. None of these local definitions are shared between
+missions or used to fill INIT's loading table.
+
 Other multi-section objects, unconverted SDK members, relocatable BNRs (including
 on-disc-only `OBJ_SCEN`), level scripts and the opaque span receive no
 combined credit from isolated checks.
