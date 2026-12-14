@@ -28,11 +28,13 @@ RUNTIME = {
     "relocHog": (0x801222E8, 4),
     "gameObjectsModelInfo": (0x801222EC, 4),
     "generatorInfo": (0x80122308, 4),
+    "mScriptedCamInUse": (0x80122330, 4),
     "gExeTick": (0x80122354, 4),
     "gMultiPlayerFlag": (0x80122374, 1),
     "gLevelReady": (0x80122378, 1),
     "gDifficultyHard": (0x80122388, 1),
     "gMissionFailed": (0x80122390, 1),
+    "mSndListenAtCamera": (0x801223A0, 1),
     "gTerrSectorCount": (0x801223B0, 4),
     "gNPCGeneratorCount": (0x801223B4, 4),
     "gSystemTick": (0x801223B8, 4),
@@ -40,6 +42,7 @@ RUNTIME = {
     "D_801223DC": (0x801223DC, 1),
     "gCheatInfo": (0x801223F4, 4),
     "sf3_level_timer_target_word": (0x80122414, 4),
+    "mSndFarSoundsEnabled": (0x80122428, 1),
     "mCASDelayGobjID": (0x80122440, 2),
     "mCASDelayTime": (0x80122444, 4),
     "mCASDelayStartTime": (0x80122448, 4),
@@ -50,7 +53,10 @@ RUNTIME = {
     "npcCluelessVisibilityOverride": (0x801225D8, 4),
     "npcCombatVisibilityOverride": (0x801225DC, 4),
     "generatorSlotID": (0x80122610, 2),
+    "mMMD": (0x80122640, 4),
+    "mSndMMD": (0x8012264C, 4),
     "D_80122654": (0x80122654, 4),  # SysInitSound's bank pointer
+    "mXATrash": (0x80122668, 4),
     "D_8012270C": (0x8012270C, 8),
     "sf_text_window_rect": (0x80122714, 8),
     "mNextUpdate": (0x8012271C, 4),
@@ -83,7 +89,10 @@ RUNTIME = {
     "genData": (0x8013843C, 5 * 4),
     "npcList": (0x80138460, 11 * 4),
     "npcActiveIQ": (0x801384C8, 5 * 64),
-    "sf3_xa_quip_id_halfword": (0x801388A8, 2),
+    "mSndBankList": (0x80138878, 6 * 4),  # Through the menu bank at index 5.
+    "mSndCallbackInfo": (0x801388A0, 3 * 16),
+    "mLoopSongUpdateList": (0x801388D0, 8 * 28),
+    "D_801389B0": (0x801389B0, 5 * 12),
     "mCobjInfoAllocation": (0x80138A84, 115 * 20),
     "gCobjDummySector_RotBox": (0x80139B6C, 64),
     "D_80139BAC": (0x80139BAC, 20),  # GlSectorInfo in gte_los_loop.c
@@ -108,11 +117,20 @@ RUNTIME = {
     "gSRAMFreeNodeStorage": (0x80146720, 17 * 24),
     "_spu_RQ": (0x8014690C, 20),
 }
-POINT_FIELDS = {
-    "D_8012333C": 4, "D_80123340": 8, "D_80123348": 16,
-    "D_80123364": 44, "D_80123368": 44 + 4, "D_80123374": 44 + 16,
+RUNTIME_FIELDS = {
+    "gPointSourceArray": {
+        "D_8012333C": 4, "D_80123340": 8, "D_80123348": 16,
+        "D_80123364": 44, "D_80123368": 44 + 4, "D_80123374": 44 + 16,
+    },
+    "mSndCallbackInfo": {
+        "sf3_xa_quip_id_halfword": 8, "mSndCallbackInfo1": 16, "sf3_xa_queue_word": 16,
+    },
 }
 ALIASES = {
+    "mMstrVol": "sf3_master_volume_bytes",
+    "D_801388D0": "mLoopSongUpdateList",
+    "sf_camera_fade_flag_801223A0": "mSndListenAtCamera",
+    "gLevelFlag_80122428": "mSndFarSoundsEnabled",
     "L_80010000": "__reloc",
     "gHotboxQueueCount": "sf3_game_init_word",
     "gSoundTickCount": "sf_sound_tick_word",
@@ -699,9 +717,12 @@ def link(target, objects, resident, image, base):
     runtime = RUNTIME if target == "MAIN" else {}
     aliases = {**ALIASES, **data_views(objects)} if target == "MAIN" else {}
     definitions = {k: v[0] for k, v in runtime.items()}
-    if target == "MAIN":
-        definitions.update({k: definitions["gPointSourceArray"] + delta
-                            for k, delta in POINT_FIELDS.items()})
+    fields = RUNTIME_FIELDS if target == "MAIN" else {}
+    for owner, views in fields.items():
+        for name, delta in views.items():
+            if not 0 <= delta < runtime[owner][1] or name in definitions:
+                raise ValueError(f"Invalid runtime field {name}")
+            definitions[name] = definitions[owner] + delta
     group = closed(objects, {**resident, **definitions}, aliases)
     if not group:
         return set(), {}
@@ -737,8 +758,8 @@ def link(target, objects, resident, image, base):
                      f"{{ {path.relative_to(ROOT).as_posix()}({section}) }}")
     for name, (address, size) in runtime.items():
         lines.append(f".bss.{name} {address:#x} (NOLOAD) : {{ {name} = .; . += {size}; }}")
-    if target == "MAIN":
-        lines.extend(f"{name} = gPointSourceArray + {delta};" for name, delta in POINT_FIELDS.items())
+    for owner, views in fields.items():
+        lines.extend(f"{name} = {owner} + {delta};" for name, delta in views.items())
     for alias, owner in aliases.items():
         if owner in definitions or owner in resident:
             lines.append(f"{alias} = {owner};")

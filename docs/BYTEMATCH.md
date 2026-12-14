@@ -141,6 +141,12 @@ address. `_spu_note2pitch` uses offsets 16 and 40 in that unit.
 also uses `jtbl_8010EE90`. The 30 original switch entries resolve to
 internal text labels. Neither alignment gap contributes linked bytes.
 
+`SysPlaySong` now links through `iSndCalcVolPan` and `snd_PlaySoundVolPan`.
+The sound storage covers the six bank slots through the menu bank, three
+16-byte XA records, eight 28-byte loop slots and five 12-byte excite records.
+The quip and queue fields are views into the XA records, not extra allocations.
+These runtime definitions contribute no initialized data credit.
+
 Other multi-section objects, unconverted SDK members, relocatable BNRs (including
 on-disc-only `OBJ_SCEN`), level scripts and the opaque span receive no
 combined credit from isolated checks.
