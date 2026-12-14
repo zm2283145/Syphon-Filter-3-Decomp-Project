@@ -8,7 +8,7 @@ from pathlib import Path
 import struct
 
 from bootstrap_matching import ROOT, linux_run
-from elf32 import read_elf, write_data_elf, write_text_elf
+from elf32 import read_elf, write_text_elf
 import match_data
 import match_overlay_data
 import match_overlay_sdk
@@ -301,12 +301,17 @@ RUNTIME = {
     "POSITION": (0x80142EA8, 2 * 2),
     "GsOUT_PACKET_P": (0x80142EDC, 4),
     "DSTACK": (0x80142EEC, 128),
+    "PadPortStorage": (0x80142F6C, 624),
     "gChannelStatus": (0x80145AC0, 24 * 72),
+    "PadMainStorage": (0x801461E0, 32),
+    "PadCmdStorage": (0x80146200, 16),
     "D_80146210": (0x80146210, 48),  # LIBCD BIOS section allocation, not StMode.
     "gAutoFreeState": (0x80146258, 24),
     "gEnvelopeStatus": (0x80146270, 24 * 2),
     "gEventList": (0x801462A0, 32 * 36),
     "gSRAMFreeNodeStorage": (0x80146720, 17 * 24),
+    "_waitTime": (0x801468F4, 4),
+    "_startTime": (0x801468F8, 4),
     "_spu_RQ": (0x8014690C, 20),
     "D_80146920": (0x80146920, 16),  # LIBGTE PATCHGTE section allocation.
 }
@@ -685,8 +690,42 @@ VSYNC_FIELDS = {
     16: ("D_8011AA5C", 0), 20: ("D_8011AA60", 0),
 }
 
+PAD_BSS = {"PADPORTD": "PadPortStorage", "PADMAIN": "PadMainStorage", "PADCMD": "PadCmdStorage"}
+PAD_TARGETS = {
+    "_padInitSioMode": (1120, 1060), "_padClrIntSio0": (3340, 144), "_padWaitRXready": (3484, 52),
+    "_padGetActSize": (784, 56), "_padLoadActInfo": (840, 1396), "_padCmdParaMode": (2900, 172),
+    "_dirFailAuto": (936, 280),
+}
+PADIF_CALLS = {"_padClrIntSio0", "_padSioRW", "_padSioRW2", "_padWaitRXready", "setRC2wait"}
+PADIF_DATA = {"gPanTable", "_padChanStart", "_padFixResult", "_padFuncClrCmdNo", "_padFuncCurrLimit",
+              "_padFuncGetGunPos", "_padFuncGetTxd", "_padFuncNextPort", "_padFuncRecvAuto",
+              "_padFuncSendAuto", "_padFuncSetGunPort", "_padGunExec", "_padInfoDir",
+              "_padModeMtap", "_padSioChan"}
+
 SDK_REFERENCES = {
-    "ReadInitPadFlag": ("LIBAPI.LIB", {"LibApiPadData"}),
+    "ReadInitPadFlag": ("LIBAPI.LIB", {"padIntFunc"}),
+    "setRC2wait": ("LIBPAD.LIB", {"_startTime", "_waitTime"}),
+    "chkRC2wait": ("LIBPAD.LIB", {"_startTime", "_waitTime"}),
+    "_padStartCom": ("LIBPAD.LIB", {"PadMainStorage", "_padFuncClrInfo", "_padInfoDir",
+                                     "_padIntExec", "_padFixResult"}),
+    "_padWaitRXready": ("LIBPAD.LIB", {"_padFixResult"}),
+    "_padClrIntSio0": ("LIBPAD.LIB", {"_padFixResult"}),
+    "_padSioRW": ("LIBPAD.LIB", {"_padFixResult", "_startTime", "_waitTime"}),
+    "_padSioRW2": ("LIBPAD.LIB", {"_padFixResult", "_padSioState", "_startTime", "_waitTime"}),
+    "_padInitSioMode": ("LIBPAD.LIB", {"padIntFunc", "_padFuncNextPort", "_padFuncRecvAuto",
+                                        "_padFuncClrCmdNo", "_padSioChan", "_padSioState", "_padFixResult"}),
+    "_padSetVsyncParam": ("LIBPAD.LIB", {"PadMainStorage", "_padFuncNextPort", "_padFuncIntGun",
+                                          "_padInfoDir", "_padIntExec", "_padSioChan", "_padSioState",
+                                          "_padTotalCurr", "_padChanStart", "_padChanStop", "_padFixResult"}),
+    "_padRecvAtLoadInfo": ("LIBPAD.LIB", {"_padFuncClrInfo"}),
+    "_padLoadActInfo": ("LIBPAD.LIB", {"PadCmdStorage", "_padFuncChkEng"}),
+    "_padInitDirSeq": ("LIBPAD.LIB", {"_padFuncChkEng", "_padFuncClrInfo", "_padFuncRecvAuto",
+                                       "_padFuncSendAuto", "_dirFailAuto"}),
+    "PadInitDirect": ("LIBPAD.LIB", {"PadPortStorage", "D_8011FB6C", "_padChanStop", "_padFixResult",
+                                      "_padFuncClrCmdNo", "_padFuncClrInfo", "_padFuncCurrLimit",
+                                      "_padFuncGetTxd", "_padFuncNextPort", "_padFuncPort2Info",
+                                      "_padFuncPtr2Port", "_padInfoDir", "_padIntExec", "_padModeMtap",
+                                      "_padSioChan", "_padSioState", "_padTotalCurr"}),
     "VSync": ("LIBETC.LIB", {"Vcount", "D_8010E788", *(name for name, _ in VSYNC_FIELDS.values())}),
     **{name: ("LIBGTE.LIB", {field for field, _ in MATRIX_FIELDS.values()})
        for name in ("PushMatrix", "PopMatrix")},
@@ -746,6 +785,18 @@ SDK_REFERENCES = {
 
 
 SDK_CALLS = {
+    "PadStartCom": {"_padStartCom"},
+    "_padStartCom": {"ChangeClearRCnt", "EnterCriticalSection", "ExitCriticalSection", "SysDeqIntRP", "SysEnqIntRP"},
+    "_padSioRW": {"chkRC2wait"},
+    "_padSioRW2": {"chkRC2wait", "setRC2wait"},
+    "_padClrIntSio0": {"chkRC2wait"},
+    "_padInitSioMode": {"chkRC2wait", "setRC2wait", "_padClrIntSio0", "_padWaitRXready"},
+    "_padSetVsyncParam": {"_padInitSioMode"},
+    "_padSendAtLoadInfo": {"_padCmdParaMode"},
+    "_padRecvAtLoadInfo": {"_padGetActSize", "_padLoadActInfo"},
+    "_padLoadActInfo": {"_padCmdParaMode"},
+    "_padInitDirSeq": {"_padCmdParaMode", "_padRecvAtLoadInfo", "_padSendAtLoadInfo"},
+    "PadInitDirect": {"_dirFailAuto", "_padInitDirSeq", "_padInitSioMode", "_padSetVsyncParam", "bzero"},
     "VSync": {"puts", "ChangeClearPAD", "ChangeClearRCnt"},
     "PushMatrix": {"printf"},
     "PopMatrix": {"printf"},
@@ -779,7 +830,7 @@ def sdk_object(row, routine):
     """Translate original PsyQ patch expressions to MIPS REL, never from retail operands."""
     raw, patches, _, defs = routine
     name = row["symbol"]
-    library, tables = SDK_REFERENCES.get(name, (None, set()))
+    library, tables = SDK_REFERENCES.get(name, (row.get("library"), set()))
     if (library and row["library"] != library
             or len(raw) != row["size"] or not patches):
         raise ValueError(f"Unexpected SDK extent or missing patches: {name}")
@@ -803,7 +854,19 @@ def translate_patches(name, library, module, routine, text, tables, calls):
         if expr[0] in (("op", 44), ("op", 46)) and expr[1][0] == "const":
             addend = expr[1][1] * (1 if expr[0][1] == 44 else -1)
             expr = expr[2]
-        if kind == 0x4A and expr == ("secbase", text[0]):
+        target = None
+        if (library == "LIBPAD.LIB" and expr == ("secbase", text[0])
+                and not text[1] <= addend < text[1] + len(raw)):
+            # The retail link omits some intervening exports. Rebase at the
+            # original target export, not at the caller's relocated address.
+            target, = [n for n, sid, off in defs.values() if sid == text[0] and n in PAD_TARGETS
+                       and off == PAD_TARGETS[n][0] and off <= addend < off + PAD_TARGETS[n][1]]
+            if target not in (calls if kind == 0x4A else tables) or addend % 4:
+                raise ValueError(f"Unexpected cross-export reference in {name}")
+            addend -= PAD_TARGETS[target][0]
+        if kind == 0x4A and target:
+            symbol, field = target, addend >> 2
+        elif kind == 0x4A and expr == ("secbase", text[0]):
             addend -= text[1]
             symbol = name
             if name == "rsin" and addend == len(raw) and ("sin_1", text[0], len(raw)) in defs.values():
@@ -814,15 +877,29 @@ def translate_patches(name, library, module, routine, text, tables, calls):
         elif kind == 0x4A and expr[0] == "sym" and not addend and refs.get(expr[1]) in calls:
             symbol, field = refs[expr[1]], 0
         elif kind in (0x52, 0x54):
-            if expr == ("secbase", text[0]):
+            if target:
+                symbol = target
+            elif expr == ("secbase", text[0]):
                 symbol = name
                 addend -= text[1]
                 if not 0 <= addend < len(raw) or addend % 4:
                     raise ValueError(f"Local code pointer outside {name}")
+            elif module in PAD_BSS and expr == ("secbase", 61446):
+                symbol = PAD_BSS[module]
+                if not 0 <= addend < RUNTIME[symbol][1]:
+                    raise ValueError(f"Incorrect {module} storage offset")
+            elif module == "PADMAIN" and expr == ("secbase", 61443) and 8 <= addend <= 112:
+                base = min(addend, 96)
+                symbol, = [n for n, sid, off in defs.values() if sid == 61443 and off == base]
+                addend -= base
+            elif module == "PADPORTD" and expr == ("secbase", 61443) and not addend:
+                symbol = "D_8011FB6C"
+            elif module == "PADIF" and expr == ("secbase", 61443) and addend in (0, 4, 8, 12):
+                symbol, addend = "gPanTable", 0x2F0 + addend
             elif name == "MovieCardPatchText" and expr == ("secbase", 61446) and not addend:
                 symbol = "cardPatchReturn"
             elif name == "ReadInitPadFlag" and expr == ("secbase", 61443) and not addend:
-                symbol = "LibApiPadData"
+                symbol, addend = "padIntFunc", 32
             elif name == "VSync" and expr == ("secbase", 61443):
                 if addend not in VSYNC_FIELDS:
                     raise ValueError("Unexpected VSync data field")
@@ -886,6 +963,7 @@ def translate_patches(name, library, module, routine, text, tables, calls):
 
 
 SDK_STORAGE = {
+    ("LIBPAD.LIB", "WAITRC2"): ("_startTime", "_waitTime"),
     ("LIBGS.LIB", "GS_123"): ("GsIDMATRIX", "GsIDMATRIX2", "GsWSMATRIX", "GsWSMATRIX_ORG"),
     ("LIBGS.LIB", "GS_001"): ("GsORGOFSX", "GsORGOFSY", "PSDCNT", "POSITION"),
     ("LIBGS.LIB", "GLOBAL"): ("GsOUT_PACKET_P",),
@@ -902,7 +980,7 @@ def check_sdk_storage(obj, names):
             raise ValueError(f"Wrong SDK allocation: {name}")
 
 
-def pad_data(data, image, root):
+def check_pad_data(data, image, root):
     """LIBAPI PAD owns the final 16 bytes, not the preceding PADIF callbacks."""
     row, = [r for r in data if r.get("symbol") == "padIntFunc"]
     start = row["address"] + 32
@@ -920,9 +998,53 @@ def pad_data(data, image, root):
         if (source.name != ".data" or source.patches or source.data != payload
                 or image.count(payload) != 1 or image.find(payload) != start - 0x8000F800):
             raise ValueError("Incorrect original LIBAPI PAD data")
-    path = BUILD / "sdk" / "pad_data.o"
-    write_data_elf(path, payload, "LibApiPadData")
-    return Object(path, ".data", start, len(payload), [], {"LibApiPadData": start}, {})
+
+
+def padif_input(matches, keys, addresses, image, root):
+    rows = sorted((r for r in matches if r.get("library") == "LIBPAD.LIB" and r.get("module") == "PADIF"),
+                  key=lambda r: int(r["object_text_offset"], 16))
+    start = 0x80109908
+    entries, units, cursor = [], [], 0
+    for row in rows:
+        address = int(row["address"], 16)
+        if int(row["object_text_offset"], 16) != cursor or address != start + cursor:
+            raise ValueError("Invalid PADIF placement")
+        entries.append((f"func_{address:X}", cursor, row["size"]))
+        units.append(dict(row, kind="code", address=address, name="core/" + keys[row["name"], address]))
+        cursor += row["size"]
+    if len(entries) != 5 or cursor != 1572 or rows[-1]["unowned_alignment_pad"]["bytes"] != 12:
+        raise ValueError("Incorrect PADIF callback coverage")
+    exports = {name: start + off for name, off, _ in entries}
+    if image is None:
+        return [], exports, {u["name"] for u in units}
+    members = {m.name: m.obj for m in psyq_lib.parse_lib((root / "LIBPAD.LIB").read_bytes())}
+    for module, storage in PAD_BSS.items():
+        bss = members[module].sections[61446]
+        if bss.name != ".bss" or bss.bss != RUNTIME[storage][1] or bss.data or bss.patches:
+            raise ValueError(f"Incorrect original {module} BSS")
+    for module, address, skip, size in (("PADMAIN", 0x8011FE08, 8, 128), ("PADPORTD", 0x8011FB6C, 0, 16)):
+        section = members[module].sections[61443]
+        offset = address - 0x8000F800
+        if (section.name != ".data" or section.patches or len(section.data) != size
+                or section.data[skip:] != image[offset + skip:offset + size]):
+            raise ValueError(f"Incorrect original {module} data")
+    obj = members["PADIF"]
+    text, data = obj.sections[61442], obj.sections[61443]
+    offsets = [off for _, off, _ in entries]
+    expected = [(16 + 4*i, 16, (("op", 44), ("const", off), ("secbase", 61442))
+                 if off else ("secbase", 61442)) for i, off in enumerate(offsets)]
+    offset = 0x80121008 - 0x8000F800
+    if (data.name != ".data" or len(data.data) != 48 or data.patches != expected
+            or data.data[:16] != image[offset:offset + 16] or data.data[36:] != image[offset + 36:offset + 48]
+            or text.name != ".text" or len(text.data) != cursor + 12 or any(text.data[cursor:])):
+        raise ValueError("Incorrect original PADIF table or text extent")
+    name = entries[0][0]
+    routine = text.data[:cursor], text.patches, obj.xrefs, obj.xdefs
+    code, relocs = translate_patches(name, "LIBPAD.LIB", "PADIF", routine, (61442, 0), PADIF_DATA, PADIF_CALLS)
+    path = BUILD / "sdk" / "padif.o"
+    write_text_elf(path, code, 0, functions=entries, relocatable=True, relocations=relocs)
+    imports = {n: addresses[n] for n in PADIF_DATA | PADIF_CALLS}
+    return [Object(path, ".text", start, cursor, units, exports, imports)], {}, set()
 
 
 def check_vsync_storage(obj, image):
@@ -1017,7 +1139,7 @@ def sdk_inputs(matches, keys, data, image):
         raise ValueError("Invalid SDK link inventory")
     private = image is not None
     root = Path(os.environ.get("SF_PSYQ_LIB", ROOT / "../../sdk/4.4/lib"))
-    pad = pad_data(data, image, root)
+    check_pad_data(data, image, root)
     if private:
         table = match_sdk.library_routines(root)
         vsync, = [m for m in psyq_lib.parse_lib((root / "LIBETC.LIB").read_bytes()) if m.name == "VSYNC"]
@@ -1035,12 +1157,15 @@ def sdk_inputs(matches, keys, data, image):
             if library == "LIBSPU.LIB":
                 check_spu_tables(members, image)
     addresses = {r["symbol"]: r["address"] for r in data if r["recovered"] and "address" in r}
-    addresses.update(pad.exports)
+    addresses.update({n: RUNTIME[n][0] for n in PAD_BSS.values()})
     addresses["D_80146920"] = RUNTIME["D_80146920"][0]
     for symbols in SDK_STORAGE.values():
         addresses.update({name: RUNTIME[name][0] for name in symbols})
     addresses.update({r["symbol"]: int(r["address"], 16) for r in rows})
-    objects, interface, names = [pad], {}, set()
+    if {r["symbol"]: r["size"] for r in rows if r["symbol"] in PAD_TARGETS} != {
+            n: size for n, (_, size) in PAD_TARGETS.items()}:
+        raise ValueError("Invalid split LIBPAD target extents")
+    objects, interface, names = padif_input(matches, keys, addresses, image, root)
     for row in rows:
         name = row["symbol"]
         if private:
@@ -1373,6 +1498,14 @@ def runtime_symbols():
     return definitions
 
 
+def controller_import(main, movie):
+    callers = [obj for obj in main if "MemCardInit" in obj.imports]
+    if (len(callers) != 1 or callers[0].exports.get("EGSDeviceControllerInit") != 0x80021FF4
+            or callers[0].imports["MemCardInit"] != 0x80148210 or movie.get("MemCardInit") != 0x80148210):
+        raise ValueError("Invalid MAIN controller to MOVIE dependency")
+    return {"MemCardInit": movie["MemCardInit"]}
+
+
 def link(target, objects, resident, image, base):
     runtime = RUNTIME if target == "MAIN" else MOVIE_RUNTIME if target == "MOVIE" else {}
     fields = RUNTIME_FIELDS if target == "MAIN" else {}
@@ -1507,13 +1640,14 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
     main = inputs("MAIN") + sdk
     reverse = init_imports(main, init, {**interface, **runtime_symbols()}, {**ALIASES, **main_views(main)})
     names, resident = link("MAIN", main, {**interface, **reverse}, original, 0x80010000 - 2048)
-    required = set(SDK_REFERENCES).union(SDK_CALLS, *SDK_CALLS.values())
+    required = set(SDK_REFERENCES).union(SDK_CALLS, *SDK_CALLS.values(), PADIF_DATA, PADIF_CALLS)
     for _, tables in SDK_REFERENCES.values():
         required.update(tables)
     if not required <= (resident.keys() | interface.keys()):
         raise ValueError("Missing linked SDK provider")
     names.update(replay)
     resident.update(interface)
+    movie = {}
     for file, base in bases.items():
         image = images[file] if images is not None else None
         objects = init if file == init_file else inputs(file)
@@ -1525,11 +1659,19 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
             imports = {**resident, **local, **extra}
             names.update(replay | spans)
         linked, exports = link(Path(file).stem, objects, imports, image, base)
-        if file == "BIN/MOVIE.OVL" and any(exports.get(k) != v for k, v in wrappers.items()):
-            raise ValueError("Missing MOVIE memory card wrapper")
+        if file == "BIN/MOVIE.OVL":
+            if any(exports.get(k) != v for k, v in wrappers.items()):
+                raise ValueError("Missing MOVIE memory card wrapper")
+            movie = controller_import(main, {**extra, **exports})
         if file == init_file and any(exports.get(INIT_IMPORTS[k]) != v for k, v in reverse.items()):
             raise ValueError("MAIN import missing from final INIT link")
         names.update(linked)
+    # Other overlays see only the first resident closure, never MOVIE's exports.
+    final, exports = link("MAIN", main, {**interface, **reverse, **movie}, original, 0x80010000 - 2048)
+    if (exports.get("EGSDeviceControllerInit") != 0x80021FF4
+            or any(exports.get(k) != v for k, v in resident.items() if k not in interface)):
+        raise ValueError("Controller link lost resident providers")
+    names.update(final)
     return names
 
 

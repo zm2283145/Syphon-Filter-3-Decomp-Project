@@ -6,7 +6,7 @@ from pathlib import Path
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from combined_link import (Object, Table, check_sdk_storage, closed, complete_tables,
+from combined_link import (Object, Table, check_sdk_storage, closed, complete_tables, controller_import,
                            export_data_fields, init_imports, main_views, movie_card_inputs, referenced_symbols,
                            movie_card_members, sdk_object, sdk_payload, share_vector, switch_table,
                            verify_completion)
@@ -19,6 +19,30 @@ def obj(address, name, imports):
 
 
 class CombinedLinkTests(unittest.TestCase):
+    def test_split_pad_export_uses_target_relative_jump(self):
+        row = dict(symbol="_padSendAtLoadInfo", library="LIBPAD.LIB", module="PADCMD", size=4)
+        defs = {1: ("_padSendAtLoadInfo", 61442, 28), 2: ("_padCmdParaMode", 61442, 2900)}
+
+        def convert(offset):
+            expr = (("op", 44), ("const", offset), ("secbase", 61442))
+            return sdk_object(row, (bytes(4), [(0, 74, expr)], {}, defs))
+
+        code, relocs = convert(2932)
+        self.assertEqual(relocs, [(0, 4, "_padCmdParaMode")])
+        self.assertEqual(struct.unpack("<I", code), (8,))
+        for offset in (2896, 2933, 3072):
+            with self.assertRaises(ValueError):
+                convert(offset)
+
+    def test_movie_reverse_import_requires_exact_controller_and_final_export(self):
+        movie = {"MemCardInit": 0x80148210}
+        controller = obj(0x80021FF4, "EGSDeviceControllerInit", movie)
+        self.assertEqual(controller_import([controller], dict(movie, InitCARD=0x80149928)), movie)
+        for callers, exports in (([controller], {}), ([controller], {"MemCardInit": 0x80148214}),
+                                 ([controller, obj(8, "other", movie)], movie)):
+            with self.assertRaises(ValueError):
+                controller_import(callers, exports)
+
     def test_movie_patch_replay_requires_resident_providers_and_full_prefix(self):
         from matching import expected_overlay_units
         units = expected_overlay_units()

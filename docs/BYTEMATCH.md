@@ -151,11 +151,18 @@ each occur exactly once in MAIN. The unused eight-byte prefix differs at
 byte six, so the link keeps the recovered C data and rejects references
 into that prefix.
 
-`ReadInitPadFlag` uses the last 16 bytes of the compiled `padIntFunc`
-aggregate. That fragment matches the original LIBAPI PAD `.data` section
-and occurs only at `0x80121038`. Its five preceding PADIF callback
-relocations stay outside the fragment. The aggregate earns no linked
-data credit until all five resolve.
+`ReadInitPadFlag` uses `padIntFunc+32`. Those last 16 bytes match the
+original LIBAPI PAD `.data` section uniquely at `0x80121038`. The five
+preceding callback pointers link against the five starts identified by
+the original PADIF data relocations. All 1,572 bytes of callback text
+link together; the 12 trailing alignment bytes remain excluded.
+
+LIBPAD exports are not contiguous in retail. For example, PADCMD's
+reference to `.text+2932` links as `_padCmdParaMode+32`, not as an
+offset from the caller's retail address. Each target must be inside
+the named original export. PADMAIN uses only its matching data suffix
+from +8. PADPORTD has a separate 16-byte data object at `0x8011FB6C`;
+the next word is not part of that SDK section.
 
 MOVIE keeps the complete LIBCARD PATCH text together, including its
 152-byte private prefix. Its 24 relocations use local text, a 16-byte
@@ -164,6 +171,10 @@ The first 48 bytes of LIBMCRD INIT link as `MemCardInit` against both
 local card wrappers and MAIN `_bu_init`. The following `MemCardEnd`
 is not present in that placement. Replay checks both wrappers in the
 final MOVIE link; no card exports are shared with MENU or TITLE.
+After the standalone links, MAIN links again with just the verified
+`MemCardInit` export for `EGSDeviceControllerInit`. All providers from
+the first resident link must keep their addresses. Other overlays never
+use this second link as their import source.
 
 For LIBCD, LIBPAD and LIBSPU, high and low relocations must agree on
 both symbol and addend. A section-relative pointer into a PAD routine
