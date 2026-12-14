@@ -18,9 +18,29 @@ class OverlaySdkManifestTests(unittest.TestCase):
     def setUp(self):
         self.manifest = sdk.load_manifest()
 
+    def test_source_data_bindings_are_checked(self):
+        # match-ovl r22: SDK C data symbols bind inside a registered module section or to a
+        # declared private object outside every binding and outside the overlay code.
+        for name, symbol, change in (
+                ("MemCardAcceptCallback", "mcNew", {"offset": 4096}),
+                ("MemCardAcceptCallback", "mcNew", {"section": ".text"}),
+                ("_card_create2", "cardFrame", {"address": "0x8014BF40"}),
+                ("_card_create2", "cardFrame", {"private": ".text"})):
+            manifest = copy.deepcopy(self.manifest)
+            row = next(r for r in manifest["source_functions"] if r["name"] == name)
+            row["data_bindings"][symbol].update(change)
+            if "address" in change:
+                row["linker_symbols"][symbol] = change["address"]
+            with self.assertRaises(ValueError):
+                sdk.validate_manifest(manifest)
+        manifest = copy.deepcopy(self.manifest)
+        row = next(r for r in manifest["source_functions"] if r["name"] == "MemCardAcceptCallback")
+        row["linker_symbols"]["mcNew"] = "0x8014BF5C"
+        with self.assertRaises(ValueError):
+            sdk.validate_manifest(manifest)
     def test_published_spans_cover_all_retained_bytes(self):
         self.assertEqual(sum(row["size"] for row in self.manifest["functions"]), 7240)
-        self.assertEqual(sum(row["size"] for row in sdk.all_function_rows(self.manifest)), 7824)
+        self.assertEqual(sum(row["size"] for row in sdk.all_function_rows(self.manifest)), 12664)
         self.assertEqual(self.manifest["modules"][0]["expected_relocations"], 90)
 
     def test_rebuilt_sdk_exports_bind_by_name_and_file(self):
@@ -33,7 +53,7 @@ class OverlaySdkManifestTests(unittest.TestCase):
                 start["linker_symbols"]["StartCARD2"] = "0x8014AEB4"
             elif change == "private":
                 init = next(row for row in manifest["source_functions"] if row["symbol"] == "InitCARD")
-                init["reference_only"]["_patch_card_info"]["target_file_offset"] = "0x4344"
+                init["linker_symbols"]["_patch_card_info"] = "0x80146C94"
             elif change == "module":
                 start["module_id"] = manifest["modules"][0]["id"]
             elif change == "overlap":

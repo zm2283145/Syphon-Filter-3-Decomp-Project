@@ -111,10 +111,10 @@ slots. The eight alignment bytes after the compiled `StartCARD` are excluded.
 The native `_patch_card_info` callee supplies a fingerprinted binding only.
 `MemCardCreateFile` at `+0x2C58` rebuilds all 252 bytes with GCC 2.8.1
 without assigning registers. Its path and error helpers are verified above;
-`_card_create2` at `+0x3C50` is reference only. Four alignment bytes are excluded.
+`_card_create2` at `+0x3C50` is now rebuilt SDK C (below). Four alignment bytes are excluded.
 `MemCardFormat` at `+0x2D54` differs from the archive implementation.
 The SF2 `77f5c047` C wrapper rebuilds all 116 bytes with SF3 bindings,
-including the busy string, state, private error mapper and the reference-only
+including the busy string, state, private error mapper and the rebuilt
 `_card_format2` at `+0x3880`. The 12-byte alignment overrun is excluded.
 The public overlay SDK check rebuilds all four C routines without private inputs.
 
@@ -245,3 +245,31 @@ image, as a linker would. Nothing from the SDK is committed.
 
 SDK library data (for example `rsin_tbl`, `SQRT`, `GEnv`, `_spu_*`) lives in
 the normal `.rdata/.data/.sdata` ranges and is tracked there (docs/DATA.md).
+
+## MOVIE newer-revision LIBMCRD / LIBCARD routines (SDK C, match-ovl r22)
+
+Five MOVIE routines belong to a newer LIBMCRD/LIBCARD revision than the pinned 4.4 archives
+(no byte-identical 4.4 object: the MemCardAccept callback differs from the 4.4 member by one
+immediate, `slti 17` against `slti 9`; the MemCardExist callback, `MemCardGetDirentry`,
+`_card_format2` and `_card_create2` are restructured or absent). They are rebuilt as SDK C
+(`source_functions`, category sdk_library, never game C) from the SF2 project's matched
+sources at the same MOVIE offsets, with gcc 2.8.1 and `-mno-split-addresses`:
+
+| Routine | MOVIE offset | Bytes | Module id | Assembler flag |
+|---|---|---:|---|---|
+| `MemCardExistCallback` | +0x1A08 | 796 | `MOVIE_LIBMCRD_C` | `--gas-reorder` |
+| `MemCardAcceptCallback` | +0x1D8C | 680 | `MOVIE_LIBMCRD_C` | `--gas-reorder` |
+| `MemCardGetDirentry` | +0x28CC | 604 | `MOVIE_LIBMCRD_C` | `--gas-reorder` |
+| `_card_format2` | +0x3880 | 976 | `MOVIE_LIBCARD_C` | `--unaligned-load-delay` |
+| `_card_create2` | +0x3C50 | 1,716 | `MOVIE_LIBCARD_C` | `--gas-indexed-loads` |
+| `_patch_card_info` | +0x4340 | 68 | `MOVIE_LIBCARD_ASM` | hand-written assembly (`src/asm`) |
+
+The SF2 C keeps the SDK register allocation with register hints and empty asm constraints.
+Data symbols use the new `data_bindings` row key: a byte inside a registered module section
+binding (`module_id`, `section`, `offset`), or a declared private object of the newer object
+(`private` section, `address`, `size`) that must lie outside every registered binding and
+outside the overlay code. The MemCardAccept callback's switch table is linked at its retail
+`.rdata` address (`rdata_address`/`rdata_sha256`); local verification compares the compiled
+table with the retail bytes. The three assembler modes are ports of the SF2 adapter flags. `_patch_card_info` is hand-written
+assembly (no frame, `` saved in PATCH `.bss`, BIOS B0:57, FlushCache); source rows may name
+`src/asm/*.s` files only with `hand_written_assembly: true`.
