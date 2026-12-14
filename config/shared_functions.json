@@ -59777,6 +59777,51 @@
         "Bind the fourth motion word to $8",
         "Keep the memset byte count before clearing the two motion components"
       ]
+    },
+    {
+      "name": "ParticleUpdateExplosion",
+      "address": "0x800768C8",
+      "size": 1984,
+      "source_path": "src/recovered/particle_update_explosion.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=D_80117A00,fireLightPos,particleWind,cosTable",
+        "--expand-div",
+        "--gp-store-load-hazard"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "D_80117A00": "0x80117A00",
+        "fireLightGroup": "0x80122568",
+        "fireLightScale": "0x801224C8",
+        "fireLightPos": "0x80133220",
+        "particleWind": "0x80136920",
+        "cosTable": "0x80136930",
+        "ParticleFree": "0x8006EFBC",
+        "EGSMathFIX_VectorClipToLength": "0x800237B4",
+        "sf_func_80076778": "0x80076778",
+        "rand": "0x800F6F60"
+      },
+      "target_sha256": "32c79d4039be22251e825049b034c089b33c5a24173a0c4b2c2e0c684e5c6633",
+      "source_project": "sf2",
+      "name_source": "SF2 ParticleUpdateExplosion at 0x800743D8. SF3 ssUpdateAndDisplay dispatches updateFunc[0] at 0x801179D0 to this symbol.",
+      "source_provenance": "Claude round 11 auto-port of MIT SF2 particle update. Restored typed fields, masked colors and C operators; SF3 next link at +28 agrees with ParticleFree. The GP store hazard is the light scale byte load followed by a halfword store. FORCED under the 2026-12-13 rule.",
+      "forced_match": [
+        "Group translation, velocity, flicker and the velocity pointer in a padded frame",
+        "Bind next to $23",
+        "Bind velocityBase to $7",
+        "Shift decremented life into the sign half before testing it",
+        "Keep next and fence memory after the recycling ParticleFree call",
+        "Bind vertical to $2",
+        "Bind emitterY to $3",
+        "Reload the output pointer through a volatile lvalue for the clipping call",
+        "Bind flicker to $7",
+        "Bind the color product to $7",
+        "Keep the masked green channel before the signed shift",
+        "Bind yStep to $3",
+        "Bind the final Z load to $4"
+      ]
     }
   ]
 }

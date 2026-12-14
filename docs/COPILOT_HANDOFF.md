@@ -1,5 +1,13 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## US particle callback after fd7561c8
+
+`ParticleUpdateExplosion` adds 1,984 forced MAIN C bytes at `0x800768C8`.
+`ssUpdateAndDisplay` dispatches it through `updateFunc[0]`. The SF3 next
+pointer is at +28, not +12. The existing GP store hazard recipe covers the
+`fireLightScale` store. This does not credit `ParticleWind`.
+US MAIN is 803,352 / 846,536 (94.90%); overall 1,103,924 / 1,150,180 (95.98%).
+
 ## US collision push after aa4950ec
 
 `iCollisionPhysicsGobjGetPush` adds 2,164 forced MAIN C bytes between
