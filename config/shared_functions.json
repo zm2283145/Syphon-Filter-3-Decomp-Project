@@ -59733,6 +59733,50 @@
         "Bind selected path targetNpc to $5",
         "Bind movement to $4 for both aggregate copies"
       ]
+    },
+    {
+      "name": "iCollisionPhysicsGobjGetPush",
+      "address": "0x800985A4",
+      "size": 2164,
+      "source_path": "src/recovered/collision_physics_gobj_get_push.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMathFIXMul": "0x80010654",
+        "EGSMathFIXDiv": "0x80010698",
+        "JoystickGobjIsInPureStrafeAndDefaultCASModeAndNotCollidingWithWall": "0x800517A0",
+        "memset": "0x800F6F00",
+        "RotMatrixYXZ": "0x800F9938"
+      },
+      "target_sha256": "ebd6aa3c57367010dcd60a026c94bfc62768c5cf324ceeaccc6789528f30c5d6",
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "source_project": "sf2",
+      "name_source": "SF2 iCollisionPhysicsGobjGetPush at 0x80095E5C; SF3 CollisionPhysicsGobj_DetectorMotion +0xE0 calls this entry.",
+      "source_provenance": "Claude round 11 auto-port of MIT SF2 push response. Restored vector copies and replaced emitting loads, moves and flag tests with C. Camera pointer at +248 agrees with SF3 joystick movement. FORCED under the 2026-12-13 rule. Ends at iCollisionPhysicsVectorProjectOnFaces.",
+      "forced_match": [
+        "Group padded vectors, signed flags, dot products and angles in work",
+        "Overlap the rotation matrix and projected vector in work.result",
+        "Use the pushMemClear declaration for memset",
+        "Use the pushRotation declaration for RotMatrixYXZ",
+        "Bind surface to $2",
+        "Stage the unnegated forward Y before writing the negated component",
+        "Stage the second contact inputs before storing the first product",
+        "Bind the Y product to $17 for surface dots only",
+        "Stage the second projection inputs before storing the first result",
+        "Bind addX to $2 for the staged X, Y and Z tests",
+        "Bind the signed Y flag load to $3",
+        "Keep raw before testing the Y flag",
+        "Bind clear to $5",
+        "Empty $5 clobber consuming the camera pointer before clear",
+        "Keep clear before copying camera motion",
+        "Scope the four camera loads and stores in a single-pass do block",
+        "Bind the second motion word to $6",
+        "Bind the third motion word to $7",
+        "Bind the fourth motion word to $8",
+        "Keep the memset byte count before clearing the two motion components"
+      ]
     }
   ]
 }

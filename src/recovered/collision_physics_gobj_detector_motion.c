@@ -64,7 +64,7 @@ typedef struct {
 } DmGobj;
 
 extern void iCollisionGobjGetRelativeVelocityAndRelativeForce(DmGobj *gobj, uint8_t *other, DmVec *velocity, DmVec *force);
-extern void iCollisionPhysicsGobjGetPush(DmGobj *gobj, DmDetector *detector, DmVec *velocity, DmVec *force);
+extern int32_t iCollisionPhysicsGobjGetPush(uint8_t *gobj, uint8_t *detector, int32_t *velocity, int32_t *force);
 extern void iCollisionGetNormalAndTangentForces(DmVec *force, DmVec *tangent, DmVec *direction, int32_t *normal, DmFace **faces, int32_t *count);
 extern void iCollisionPhysicsVectorProjectOnFaces(DmVec *in, DmFace **faces, int32_t count, DmVec *direction, DmVec *out, int32_t *length);
 extern int32_t EGSMathFIXMul(int32_t a, int32_t b);
@@ -125,7 +125,7 @@ int32_t CollisionPhysicsGobj_DetectorMotion(DmGobj *gobj, int32_t unused, DmDete
         }
         iCollisionGobjGetRelativeVelocityAndRelativeForce(gobj, topObject, &velocity, &force);
     }
-    iCollisionPhysicsGobjGetPush(gobj, detector, &pushVelocity, &pushForce);
+    iCollisionPhysicsGobjGetPush((uint8_t *)gobj, (uint8_t *)detector, &pushVelocity.x, &pushForce.x);
     if (physics->hold == 0) {
         velocity.x += pushVelocity.x;
         velocity.y += pushVelocity.y;

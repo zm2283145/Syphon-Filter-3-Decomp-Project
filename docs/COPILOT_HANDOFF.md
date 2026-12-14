@@ -1,5 +1,14 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## US collision push after aa4950ec
+
+`iCollisionPhysicsGobjGetPush` adds 2,164 forced MAIN C bytes between
+`iCollisionGobjGetRelativeVelocityAndRelativeForce` and
+`iCollisionPhysicsVectorProjectOnFaces`. The caller at `0x80099500`
+still matches. The camera pointer is at +248 rather than SF2's +224.
+The 12-byte linker overrun is uncredited. US MAIN is 801,368 / 846,536
+(94.66%); overall 1,101,940 / 1,150,180 (95.81%).
+
 ## US NPCKill after b92f1f7e
 
 `NPCKill` adds 2,112 forced MAIN C bytes at `0x80083C78`, called by
