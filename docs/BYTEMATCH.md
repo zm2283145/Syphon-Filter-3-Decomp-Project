@@ -204,6 +204,12 @@ indexes 6, 4 and 4 sprites of 44 bytes. `ParticleInit` and the allocator
 share a pool of 120 records of 116 bytes; initialization starts 32 bytes
 inside each record. These runtime arrays and field names add no data credit.
 
+`AnimateInit` clears seven active flags at a 100-byte stride, matching
+the slot search in `iAnimateGobjAddToAimList`. The display's 60 damage
+decals (56 bytes each) are separate from the 16 queued damage packets
+(32 bytes each). `ObjectInitData` and `ObjectGetSong` share an eight-entry
+sound table ending at `0x8012FAEC`. All four arrays are runtime storage.
+
 Other multi-section objects, unconverted SDK members, relocatable BNRs (including
 on-disc-only `OBJ_SCEN`), level scripts and the opaque span receive no
 combined credit from isolated checks.
