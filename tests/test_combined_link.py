@@ -21,6 +21,19 @@ def obj(address, name, imports):
 
 
 class CombinedLinkTests(unittest.TestCase):
+    def test_iso_directory_end_only_at_comparison(self):
+        def translate(offset, delta):
+            expr = (("op", 44), ("const", delta), ("secbase", 61446))
+            patches = [(offset, 82, expr), (offset + 4, 84, expr)]
+            return translate_patches("CdSearchFile", "LIBCD.LIB", "ISO9660",
+                                     (bytes(2416), patches, {}, {}), (61442, 0), {"IsoDirectoryStorage"}, set())
+
+        self.assertEqual(translate(2156, 9216)[1][-1], (2160, 6, "IsoDirectoryStorage"))
+        with self.assertRaises(ValueError):
+            translate(2152, 9216)
+        with self.assertRaises(ValueError):
+            translate(2156, 9220)
+
     def test_loader_boundaries_reject_displaced_or_truncated_overlays(self):
         path = Path(__file__).resolve().parents[1] / "config" / "overlay_data_objects.json"
         layout = json.loads(path.read_text())

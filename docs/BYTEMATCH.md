@@ -234,6 +234,13 @@ ends at the HUD archive. Both MAIN links assert these boundaries, and
 INIT's `ClearHeapBelow` uses the resulting file size, 73,136 bytes.
 These markers carry no code or data credit.
 
+`CdSearchFile` uses the original ISO9660 member's 9,216-byte directory
+workspace. Its end pointer is a comparison bound, not a reference to the
+following XA cue. The system stack and cached overlay name, the callback
+tables, and the level-name pointers now compile as three groups. This
+keeps an unresolved callback from blocking unrelated data. All five
+original units retain their addresses, sizes and fingerprints.
+
 For LIBCD, LIBPAD and LIBSPU, high and low relocations must agree on
 both symbol and addend. A section-relative pointer into a PAD routine
 stays inside that routine. In the SPU data section, offsets 16 and 20

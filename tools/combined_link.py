@@ -367,6 +367,7 @@ RUNTIME = {
     "GsLIGHT_MODE": (0x801431E4, 4),
     "GsCLIP3far": (0x801431E8, 4),
     "GsCLIP3near": (0x801431EC, 4),
+    "IsoDirectoryStorage": (0x801431F0, 9216),
     "TheCue": (0x801455F0, 8 * 32),
     "sf_xa_sector_header": (0x801456F0, 16 * 4),
     "gChannelStatus": (0x80145AC0, 24 * 72),
@@ -827,7 +828,10 @@ PADIF_DATA = {"gPanTable", "_padChanStart", "_padFixResult", "_padFuncClrCmdNo",
 BIOS_COMMON = {"CD_mode", "CD_comstr", "CD_intstr", "D_80146210", "D_8010ED0C", "D_8010ED1C"}
 BIOS_CALLBACKS = {"CD_cbsync", "CD_cbready"}
 BIOS_CALLS = {"VSync", "printf", "puts", "CheckCallback", "BIOS_text_0000", "CD_flush"}
+ISO_STRINGS = (0, 28, 52, 80, 112, 124, 140, 184, 192, 240, 276, 308, 328, 364, 396, 424, 428, 432, 460)
 SDK_REFERENCES = {
+    "CdSearchFile": ("LIBCD.LIB", {"CD_nopen", "CD_debug", "CD_read_dma_mode", "IsoDirectoryStorage"}
+                     | {f"D_{0x8010E8A8 + off:X}" for off in ISO_STRINGS}),
     "GsSetLightMode": ("LIBGS.LIB", {"D_8010E738", "GsLIGHT_MODE"}),
     "GsSetDrawBuffClip": ("LIBGS.LIB", {"PSDOFSX", "PSDOFSY", "CLIP2", "GsDRAWENV", "PSDIDX"}),
     "GsSetDrawBuffOffset": ("LIBGS.LIB", {"PSDOFSX", "PSDOFSY", "POSITION", "GsORGOFSX", "GsORGOFSY",
@@ -946,6 +950,7 @@ SDK_REFERENCES = {
 
 
 SDK_CALLS = {
+    "CdSearchFile": {"printf", "strncmp", "memcpy", "strcmp", "CdIntToPos", "CdControl", "CdRead", "CdReadSync"},
     "GsSetLightMode": {"printf"},
     "GsSetDrawBuffClip": {"PutDrawEnv"},
     "GsSetDrawBuffOffset": {"PutDrawEnv", "SetGeomOffset"},
@@ -1158,6 +1163,17 @@ def translate_patches(name, library, module, routine, text, tables, calls):
                 symbol, addend = ("Vcount", addend - 32) if addend else ("gRevRamUse", 40)
             elif name == "startIntrDMA" and expr == ("secbase", 61443) and addend in (0, 4, 36):
                 symbol, addend = "Vcount", addend + 16
+            elif module == "ISO9660" and expr == ("secbase", 61441) and addend in (*ISO_STRINGS, 430):
+                base = 428 if addend == 430 else addend
+                symbol, addend = f"D_{0x8010E8A8 + base:X}", addend - base
+            elif module == "ISO9660" and expr == ("secbase", 61443) and addend in (0, 4):
+                symbol, addend = "CD_read_dma_mode", 220 + addend
+            elif module == "ISO9660" and expr == ("secbase", 61446):
+                symbol = "IsoDirectoryStorage"
+                # The final comparison forms a one-past pointer, not another allocation.
+                if not 0 <= addend < RUNTIME[symbol][1] and not (
+                        addend == RUNTIME[symbol][1] and (kind, offset) in ((0x52, 2156), (0x54, 2160))):
+                    raise ValueError("Unexpected ISO9660 directory extent")
             elif module == "CDREAD" and expr == ("secbase", 61443) and addend in (0, 8, 12, 28, 32, 36, 40):
                 symbol, addend = "CD_read_dma_mode", 156 + addend
             elif module == "CDREAD" and expr == ("secbase", 61441) and addend in (0, 24, 48):
@@ -1395,6 +1411,8 @@ def check_spu_tables(members, image):
 def check_sdk_sections(root, image):
     for library, member, sid, base, length in (
             ("LIBCD.LIB", "SYS", 61443, 0x8011FB8C, 128),
+            ("LIBCD.LIB", "ISO9660", 61441, 0x8010E8A8, 496),
+            ("LIBCD.LIB", "ISO9660", 61443, 0x8011FC5C, 16),
             ("LIBETC.LIB", "VMODE", 61443, 0x8011FC0C, 16),
             ("LIBGS.LIB", "2D_COM1", 61441, 0x8010EB70, 48),
             ("LIBGS.LIB", "GS_108", 61441, 0x8010E738, 32),
@@ -1409,8 +1427,10 @@ def check_sdk_sections(root, image):
         if (section.name != {61441: ".rdata", 61443: ".data"}[sid]
                 or len(payload) != length or any(p[0] < length for p in section.patches)
                 or image[base - 0x8000F800:base - 0x8000F800 + length] != payload
-                or (member != "VMODE" and image.count(payload) != 1)):
+                or (length > 16 and image.count(payload) != 1)):
             raise ValueError(f"Incorrect {library} {member} data")
+        if member == "ISO9660" and obj.sections[61446].bss != RUNTIME["IsoDirectoryStorage"][1]:
+            raise ValueError("Incorrect ISO9660 directory storage")
         if member == "INTR" and sid == 61443:
             check_intr_table(section)
 
@@ -1617,6 +1637,7 @@ def sdk_inputs(matches, keys, data, image):
     addresses["D_80146210"] = RUNTIME["D_80146210"][0]
     addresses["GpuScratch"] = RUNTIME["GpuScratch"][0]
     addresses["GsGraphScratch"] = RUNTIME["GsGraphScratch"][0]
+    addresses["IsoDirectoryStorage"] = RUNTIME["IsoDirectoryStorage"][0]
     for symbols in SDK_STORAGE.values():
         addresses.update({name: RUNTIME[name][0] for name in symbols})
     addresses.update({r["symbol"]: int(r["address"], 16) for r in rows})
