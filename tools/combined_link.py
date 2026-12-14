@@ -59,10 +59,53 @@ RUNTIME = {
     "mCASDelayStartTime": (0x80122448, 4),
     "gCASActionData": (0x8012244C, 4),
     "gCASAnimData": (0x80122450, 4),
+    "particleInitLife": (0x801224A4, 4),
+    "particleInitColor": (0x801224A8, 4),
+    "particleInitColorMask": (0x801224AC, 4),
+    "particleInitColorDelta": (0x801224B0, 4),
+    "D_801224B4": (0x801224B4, 4),
+    "D_801224B8": (0x801224B8, 4),
+    "D_801224BC": (0x801224BC, 4),
+    "camera": (0x801224C0, 4),
+    "camera2": (0x801224C4, 4),
+    "emitterLineSlope": (0x801224CC, 4),
+    "emitterType": (0x801224D0, 4),
+    "sf3_particle_angle": (0x801224D4, 8),
+    "particleInitVelMask": (0x801224DC, 4),
+    "particleInitVelShift": (0x801224E0, 4),
+    "tracerGroup": (0x8012250C, 4),
+    "D_80122510": (0x80122510, 2),
     "particleTaserState": (0x80122514, 2),
     "gParticleFloorY": (0x80122518, 4),
+    "particleInitRadius": (0x8012251C, 2),
+    "particleFloorY": (0x80122520, 2),
+    "D_80122524": (0x80122524, 4),
+    "particleInitFlag": (0x80122528, 4),
+    "shellGroup": (0x8012252C, 4),
+    "D_80122530": (0x80122530, 1),
+    "particleFireWaveFlag": (0x80122534, 1),
+    "externalWindFlag": (0x80122538, 1),
+    "numActiveGroups": (0x8012253C, 2),
+    "groupUpdateList": (0x80122540, 4),
+    "camera2Particle": (0x80122544, 4),
+    "player2UpdateFlag": (0x80122548, 1),
+    "D_8011F7FC": (0x8012254C, 1),
+    "D_80122550": (0x80122550, 2),
+    "D_80122554": (0x80122554, 4),
+    "numActiveParticles": (0x80122558, 2),
     "particleGroupPool": (0x8012255C, 4),
+    "particleHotboxDepth": (0x80122560, 4),
+    "prevFireLightGroup": (0x80122564, 4),
+    "fireLightGroup": (0x80122568, 4),
+    "particleHotboxWidth": (0x8012256C, 4),
     "numGroups": (0x80122570, 2),
+    "particleInHotboxCounter": (0x80122574, 4),
+    "D_80122578": (0x80122578, 1),
+    "D_8012257C": (0x8012257C, 1),
+    "particleHotboxFlag": (0x80122580, 1),
+    "groupUpdateListIndex": (0x80122584, 2),
+    "D_80122588": (0x80122588, 1),
+    "D_8012258C": (0x8012258C, 2),
     "npcGetActiveIndex": (0x80122590, 4),
     "pathInfo": (0x80122598, 4),
     "npcDeathfallScreamFlag": (0x801225B8, 1),
@@ -118,7 +161,22 @@ RUNTIME = {
     "gCASActionList": (0x8012F480, 149 * 4),
     "gCASAnimDataList": (0x8012F6D4, 185 * 4),
     "mJoyBtnInfo": (0x8012FDD4, 2 * 8 * 16 * 24),
+    "D_801315D4": (0x801315D4, 6 * 44),
+    "D_801316E4": (0x801316E4, 4 * 44),
+    "D_80131794": (0x80131794, 4 * 44),
     "gWeaponInfo": (0x80132B70, 40 * 36),
+    "emitterMask": (0x80133230, 16),
+    "particleInitVel": (0x80133240, 16),
+    "D_80133250": (0x80133250, 3 * 4),
+    "D_80133260": (0x80133260, 3 * 4),
+    "particleHotboxPos": (0x80133290, 16),
+    "emitterPos1": (0x801332A0, 16),
+    "emitterPos2": (0x801332B0, 16),
+    "D_801332C0": (0x801332C0, 120 * 116),
+    "particleWind": (0x80136920, 3 * 4),
+    "cosTable": (0x80136930, 32 * 2),
+    # Two 52-byte strides, each with a leading flag before its point source.
+    "mPointSrcLights": (0x80136970, 2 * 52),
     "genData": (0x8013843C, 5 * 4),
     "npcList": (0x80138460, 11 * 4),
     "npcActiveIQ": (0x801384C8, 5 * 64),
@@ -149,6 +207,7 @@ RUNTIME = {
     "GsIDMATRIX": (0x80141410, 32),
     "GsIDMATRIX2": (0x80141430, 32),
     "GsWSMATRIX": (0x80141450, 32),
+    "POSITION": (0x80142EA8, 2 * 2),
     "gChannelStatus": (0x80145AC0, 24 * 72),
     "D_80146210": (0x80146210, 48),  # LIBCD BIOS section allocation, not StMode.
     "gAutoFreeState": (0x80146258, 24),
@@ -158,6 +217,12 @@ RUNTIME = {
     "_spu_RQ": (0x8014690C, 20),
 }
 RUNTIME_FIELDS = {
+    "sf3_particle_angle": {"D_8011F784": 0, "D_8011F786": 2, "D_8011F788": 4},
+    "D_801332C0": {"D_801332E0": 32},
+    "D_80133250": {"D_80133254": 4, "D_80133258": 8},
+    "particleWind": {"D_80136924": 4, "D_80136928": 8},
+    "cosTable": {"windSin512": 8, "windCos512": 24},
+    "mPointSrcLights": {"D_80136974": 4, "D_80136998": 40, "D_801369A0": 48},
     "gWeaponInfo": {"D_8012F630": 12},
     "gCameraArray": {"gLevelSerial": 0x9C},
     "gPlayerInfo": {"gPlayerInfoE4": 0xE4, "gFlakJacketMarker": 0xF0, "gPlayerCameraF8": 0xF8},
@@ -170,6 +235,32 @@ RUNTIME_FIELDS = {
     },
 }
 ALIASES = {
+    "D_80122354": "gExeTick",
+    "D_80122374": "gMultiPlayerFlag",
+    "D_801224C0": "camera",
+    "D_801224C4": "camera2",
+    "D_80122514": "particleTaserState",
+    "D_80122520": "particleFloorY",
+    "D_8012252C": "shellGroup",
+    "D_80122534": "particleFireWaveFlag",
+    "D_80122538": "externalWindFlag",
+    "D_8012253C": "numActiveGroups",
+    "D_80122540": "groupUpdateList",
+    "D_80122548": "player2UpdateFlag",
+    "D_8012255C": "particleGroupPool",
+    "D_8012DD30": "gPlayer2Info",
+    "D_80136920": "particleWind",
+    "D_80136970": "mPointSrcLights",
+    "sf_particle_find_floor_override_80122518": "gParticleFloorY",
+    "sf_particle_shatter_size_80122588": "D_80122588",
+    "sf3_particle_life_color_word0": "particleInitLife",
+    "sf3_particle_life_color_word1": "particleInitColor",
+    "sf3_particle_life_color_word2": "particleInitColorMask",
+    "sf3_particle_life_color_word3": "particleInitColorDelta",
+    "sf3_particle_direction_word0": "particleInitVelMask",
+    "sf3_particle_direction_word1": "particleInitVelShift",
+    "sf3_particle_direction_vector": "particleInitVel",
+    "gBulletTextureList": "D_801315D4",
     "npcGrenadeThrowerID_far": "npcGrenadeThrowerID",
     "gameObjectsInfoFar": "InitGlobal_80121BFC",
     "gWeaponPickupAmmo": "D_8012F630",
@@ -269,6 +360,9 @@ POOLS = {
     0x8010B634: ("gEGSMathIdentityMatrix", 32),
     0x8010D7A0: ("D_8010D7A0", 0),
 }
+DATA_FIELDS = {
+    "gMultiTextures": {"gHwayTexture_8011468C": 20, "gHwayTexture_801173E4": 20},
+}
 
 
 @dataclass
@@ -354,6 +448,18 @@ def referenced_symbols(obj):
     return used
 
 
+def export_data_fields(units, exports):
+    for unit in units:
+        if unit["kind"] != "data" or unit.get("symbol") not in DATA_FIELDS:
+            continue
+        owner = unit["symbol"]
+        for field, delta in DATA_FIELDS[owner].items():
+            if (exports.get(owner) != unit["address"] or field in exports
+                    or not 0 <= delta <= unit["size"] - 4):
+                raise ValueError(f"Invalid linked data field: {field}")
+            exports[field] = unit["address"] + delta
+
+
 def candidate(path, units, data=()):
     """The isolated link supplies constraints, never bytes or definitions."""
     obj = read_elf(path)
@@ -410,6 +516,7 @@ def candidate(path, units, data=()):
     if pool:
         owner, delta = POOLS[pool]
         imports[owner] = pool - delta
+    export_data_fields(ordered, exports)
     return Object(path, section["name"], start, size, ordered, exports, imports, table, pool)
 
 
@@ -922,6 +1029,8 @@ def link(target, objects, resident, image, base):
         if obj.pool:
             owner, delta = POOLS[obj.pool]
             lines.append(f"pool_{obj.pool:X} = {owner} + {delta};")
+        for owner in obj.exports.keys() & DATA_FIELDS.keys():
+            lines.extend(f"{name} = {owner} + {delta};" for name, delta in DATA_FIELDS[owner].items())
         definitions.update(obj.exports)
     end = 0
     for start, size, path, section, _ in sorted(placements):

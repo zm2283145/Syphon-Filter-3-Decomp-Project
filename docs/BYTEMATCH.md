@@ -185,6 +185,13 @@ The AFRICA1 callback uses MAIN's continue flag, first player and
 `CASRequestAction`. None of these local definitions are shared between
 missions or used to fill INIT's loading table.
 
+AFRICA2 smoke calls MAIN's `ParticleSmoke`. Its texture lookup uses the
+sprite pointer at `gMultiTextures + 20`, which is available only when
+the entire three-record descriptor object links. `SetupMultiTextures`
+indexes 6, 4 and 4 sprites of 44 bytes. `ParticleInit` and the allocator
+share a pool of 120 records of 116 bytes; initialization starts 32 bytes
+inside each record. These runtime arrays and field names add no data credit.
+
 Other multi-section objects, unconverted SDK members, relocatable BNRs (including
 on-disc-only `OBJ_SCEN`), level scripts and the opaque span receive no
 combined credit from isolated checks.

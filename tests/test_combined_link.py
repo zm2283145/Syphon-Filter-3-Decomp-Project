@@ -7,7 +7,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from combined_link import (Object, Table, check_sdk_storage, closed, complete_tables, data_views,
-                           init_imports, referenced_symbols, sdk_object, sdk_payload, share_vector, switch_table,
+                           export_data_fields, init_imports, referenced_symbols, sdk_object, sdk_payload, share_vector, switch_table,
                            verify_completion)
 from elf32 import read_elf, write_text_elf
 from psyq_lib import parse_obj
@@ -18,6 +18,17 @@ def obj(address, name, imports):
 
 
 class CombinedLinkTests(unittest.TestCase):
+    def test_sprite_pointer_requires_complete_descriptor_owner(self):
+        owner = obj(16, "gMultiTextures", {"sprites": 80})
+        row = dict(kind="data", symbol="gMultiTextures", address=16, size=36)
+        export_data_fields([row], owner.exports)
+        caller = obj(8, "caller", {"gHwayTexture_8011468C": 36})
+        self.assertEqual(closed([owner, caller], {}), [])
+        self.assertEqual(closed([owner, caller], {"sprites": 80}), [caller, owner])
+        for bad in (dict(row, size=23), dict(row, address=20)):
+            with self.assertRaises(ValueError):
+                export_data_fields([bad], {"gMultiTextures": 16})
+
     def test_sdk_switch_labels_are_not_functions_or_extra_imports(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "switch.o"
