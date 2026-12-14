@@ -8,7 +8,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from combined_link import (Object, Table, check_overlay_runtime, check_sdk_storage, closed, complete_tables,
-                           cdread_offset, controller_import, gpu_field, gpu_offset,
+                           cdread_offset, check_text_storage, controller_import, gpu_field, gpu_offset,
                            export_data_fields, init_imports, load_boundaries, main_views, movie_card_inputs, referenced_symbols,
                            movie_card_members, sdk_object, sdk_payload, share_vector, switch_table, translate_patches,
                            verify_completion)
@@ -21,6 +21,13 @@ def obj(address, name, imports):
 
 
 class CombinedLinkTests(unittest.TestCase):
+    def test_runtime_slot_rejects_nonzero_retail_contents(self):
+        image = bytearray(0x90000)
+        check_text_storage(image)
+        image[0x8001CD9C - 0x8000F800] = 1
+        with self.assertRaisesRegex(ValueError, "gSortInfo"):
+            check_text_storage(image)
+
     def test_iso_directory_end_only_at_comparison(self):
         def translate(offset, delta):
             expr = (("op", 44), ("const", delta), ("secbase", 61446))

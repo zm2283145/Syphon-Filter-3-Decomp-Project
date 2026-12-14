@@ -241,6 +241,13 @@ tables, and the level-name pointers now compile as three groups. This
 keeps an unresolved callback from blocking unrelated data. All five
 original units retain their addresses, sizes and fingerprints.
 
+Four writable intervals inside MAIN text are checked against the existing
+non-code exclusions and the original zero bytes: the sort pointer, two
+display words, the LOS face selector and two LOS pointers. The linker
+reserves them as `NOLOAD` storage, without counting them as code or
+recovered data. The two 27-entry movie sector tables and 30-entry move
+queues likewise supply runtime addresses only.
+
 For LIBCD, LIBPAD and LIBSPU, high and low relocations must agree on
 both symbol and addend. A section-relative pointer into a PAD routine
 stays inside that routine. In the SPU data section, offsets 16 and 20

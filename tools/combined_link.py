@@ -20,9 +20,17 @@ import sdk_tags
 
 BUILD = ROOT / "local/build/combined"
 GP = 0x80121938
+TEXT_STORAGE = {
+    "gSortInfo": (0x8001CD9C, 4),
+    "D_8001D7A8": (0x8001D7A8, 8),
+    "gLOSFace": (0x8009BDEC, 4),
+    "gTestHit": (0x8009BF68, 8),
+}
 # Startup clears [0x801221D8,0x80146950). Only allocate supported views.
 # The two player records have stride 0x594 (cas_process, collision_gobj2_hot_boxes).
 RUNTIME = {
+    **TEXT_STORAGE,
+    "gPointSourceHMD": (0x801221E8, 4),
     "gOutPacket": (0x801221EC, 2 * 4),
     "masterAnimTMDs": (0x80122204, 4),
     "masterAnims": (0x80122220, 4),
@@ -30,6 +38,7 @@ RUNTIME = {
     "gMaxPackets": (0x8012223C, 2),
     "gInfraredColor": (0x80122240, 4),
     "gImageSize": (0x8012224C, 4),
+    "gGabeInCamera": (0x80122250, 1),
     "gControllerSendBuf": (0x80122254, 2 * 2),
     "gControllerSendFlag": (0x80122258, 2),
     "gScreenWidth": (0x8012225A, 2),
@@ -37,7 +46,11 @@ RUNTIME = {
     "gCounterCallbackList": (0x8012226C, 4),
     "gIsCounterCallbackCodeInProgress": (0x80122270, 1),
     "ssScriptFlag2": (0x80122278, 1),
+    "gStallCallback": (0x80122284, 4),
     "gExeTickTimerList": (0x80122290, 4),
+    "gStallFaded": (0x80122294, 1),
+    "gStallTicks": (0x80122298, 2),
+    "gStallLoaded": (0x8012229C, 1),
     "sf3_fog_object_event_hook": (0x801222A8, 4),
     "gLevelGameObjCount": (0x801222B4, 4),
     "gObjectives": (0x801222C0, 4),
@@ -57,6 +70,7 @@ RUNTIME = {
     "gMultiPlayerFlag": (0x80122374, 1),
     "gLevelReady": (0x80122378, 1),
     "gDifficultyHard": (0x80122388, 1),
+    "targetDistanceLimit": (0x80122384, 4),
     "gPlayerArmor": (0x801223C0, 4),
     "mSaveEOLLock": (0x8012238C, 4),
     "gMissionFailed": (0x80122390, 1),
@@ -233,6 +247,7 @@ RUNTIME = {
     "gCameraArray": (0x80123660, 5 * 480),
     "gDisplayInterruptPool": (0x80123FC0, 12 * 12),
     "gDamagePolys": (0x80124CA0, 60 * 56),
+    "hmdOtbl": (0x80125C40, 24 * 20),
     "gImages": (0x80125E38, 5 * 68),
     "gControllerStates": (0x8012604C, 8 * 60),
     "gControllerBufSlot": (0x8012622C, 2 * 34),
@@ -242,6 +257,11 @@ RUNTIME = {
     # SysInit clears 100 entries at a 28-byte stride; SysPostMessage indexes +4.
     "sysMsgQueue": (0x80129520, 4),
     "sf3_sys_messages": (0x80129524, 100 * 28),
+    "gMovieInfo": (0x8012AB70, 24),
+    "gMovieStartSector": (0x8012AB98, 27 * 4),
+    "gMovieEndSector": (0x8012AC04, 27 * 4),
+    "gMoveRequests": (0x8012AC70, 30 * 4),
+    "gPrevMoveRequests": (0x8012ACF0, 30 * 4),
     "Sf3CameraBuffer0": (0x8012B5A0, 0x230),
     "Sf3CameraBuffer1": (0x8012B7D0, 0x1950),
     "sf_use_item_list_npc": (0x8012D5BC, 4 + 2 * 8 * 2),
@@ -312,6 +332,8 @@ RUNTIME = {
     "gCobjDummySector_Gobj": (0x80139C04, 64),
     "losAnimFace": (0x80139C70, 40),
     "tempAnimFace": (0x80139C98, 40),
+    "losMatrix308": (0x80139CE0, 32),
+    "inverseLosMatrix309": (0x80139D00, 32),
     "mElectrocuteSaved14": (0x80139D40, 32),
     "mElectrocuteSaved6": (0x80139D60, 32),
     "mElectrocuteSaved12": (0x80139D80, 32),
@@ -319,6 +341,7 @@ RUNTIME = {
     "mElectrocuteCurrent6": (0x80139DC0, 32),
     "mElectrocuteCurrent12": (0x80139DE0, 32),
     "mAnimateAimListInfo": (0x80139E00, 7 * 100),
+    "sfTuCameraCache": (0x8013A0BC, 16),
     "gVRAMMap": (0x8013A2C0, 2 * 33 * 16),
     "gTexturePageMap": (0x8013A6E0, 2 * 32),
     "sf3_stream_requests": (0x8013A770, 30 * 36),
@@ -384,6 +407,8 @@ RUNTIME = {
     "D_80146920": (0x80146920, 16),  # LIBGTE PATCHGTE section allocation.
 }
 RUNTIME_FIELDS = {
+    "D_8001D7A8": {"D_8001D7AC": 4},
+    "gTestHit": {"gTestRay": 4},
     "gOutPacket": {"sf3_packet_area_base": 0, "sf3_packet_area_current": 4},
     "sf3_particle_angle": {"D_8011F784": 0, "D_8011F786": 2, "D_8011F788": 4},
     "D_801332C0": {"D_801332E0": 32},
@@ -401,7 +426,9 @@ RUNTIME_FIELDS = {
                      "sniperTargetLabel": 64, "D_8013C36C": 68, "InitArray_8013C3B4": 35 * 4},
     "D_8013C3B8": {"InitArray_8013C450": 38 * 4},
     "gCameraArray": {"D_80123666": 6, "gLevelSerial": 0x9C, "displayDrawMode": 3 * 480 + 6,
-                     "displayOrderingTable": 3 * 480 + 0xA0},
+                     "displayOrderingTable": 3 * 480 + 0xA0, "gDisplayLevelType": 3 * 480 + 10,
+                     "cameraView": 0x9C, "cameraSector": 416, "sf3_pause_second_camera": 3 * 480},
+    "gPlayer2Info": {"sf3_pause_title_display": 0xF8},
     "gPlayerInfo": {"D_8012D7B4": 0x18, "gPlayerInfoE4": 0xE4, "gFlakJacketMarker": 0xF0,
                     "gPlayerCameraF8": 0xF8, "D_8012D9B8": 0x21C},
     "gPointSourceArray": {
@@ -413,6 +440,11 @@ RUNTIME_FIELDS = {
     },
 }
 ALIASES = {
+    "sf3_pause_camera": "gCameraArray",
+    "sf3_first_camera_flags": "D_80123666",
+    "gPointSourceList": "sf3_point_source_head",
+    "sf3_movie_status_bytes": "gMovieInfo",
+    "primaryPlayer": "gPlayerInfo",
     "sf3_texture_overlay_name": "tcOverlay",
     "gStreamFilePointer": "sf3_stream_file_pointer",
     "gIsStreamingFlag": "sf3_is_streaming",
@@ -1995,6 +2027,17 @@ def init_imports(main, init, resident, aliases):
     return {}
 
 
+def check_text_storage(image):
+    ranges = json.loads((ROOT / "config/main_code_exclusions.json").read_text())["ranges"]
+    for name, (start, size) in TEXT_STORAGE.items():
+        row, = [r for r in ranges if int(r["start"], 16) == start]
+        offset = start - 0x8000F800
+        if (int(row["end"], 16) != start + size or row["size"] != size
+                or row["sha256"] != hashlib.sha256(bytes(size)).hexdigest()
+                or (image is not None and image[offset:offset + size] != bytes(size))):
+            raise ValueError(f"Incorrect text storage: {name}")
+
+
 def runtime_symbols():
     definitions = {k: v[0] for k, v in RUNTIME.items()}
     for owner, views in RUNTIME_FIELDS.items():
@@ -2165,6 +2208,7 @@ def link(target, objects, resident, image, base, boundaries=None):
 
 
 def build(matches, keys, data, overlays, overlay_root, original=None, images=None):
+    check_text_storage(original)
     layout = json.loads(match_overlay_data.MANIFEST.read_text())
     bases = {file: int(row["load_address"], 16) for file, row in layout["files"].items()
              if file.endswith(".OVL")}
