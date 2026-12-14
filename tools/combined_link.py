@@ -34,6 +34,8 @@ RUNTIME = {
     "gControllerSendFlag": (0x80122258, 2),
     "gScreenWidth": (0x8012225A, 2),
     "gScreenHeight": (0x8012225C, 2),
+    "gCounterCallbackList": (0x8012226C, 4),
+    "gIsCounterCallbackCodeInProgress": (0x80122270, 1),
     "ssScriptFlag2": (0x80122278, 1),
     "gExeTickTimerList": (0x80122290, 4),
     "sf3_fog_object_event_hook": (0x801222A8, 4),
@@ -196,6 +198,7 @@ RUNTIME = {
     "gNumTerrainDataBlocks": (0x801226C8, 4),
     "gTerrainCacheFreeBlocks": (0x801226CC, 4),
     "gTerrainCacheInactiveBlocks": (0x801226DC, 4),
+    "gTextureCache": (0x801226E0, 4),
     "gSectorsPerBlock": (0x801226E8, 4),
     "streamCdPosition": (0x801226EC, 4),
     "mSwapState": (0x801226F0, 1),
@@ -234,6 +237,7 @@ RUNTIME = {
     "gControllerStates": (0x8012604C, 8 * 60),
     "gControllerBufSlot": (0x8012622C, 2 * 34),
     "mVibInstr": (0x8012627C, 6 * 16),
+    "sf3_file_slots": (0x801291BC, 5 * 20),
     "gExeTickTimerPool": (0x80129460, 16 * 12),
     # SysInit clears 100 entries at a 28-byte stride; SysPostMessage indexes +4.
     "sysMsgQueue": (0x80129520, 4),
@@ -315,6 +319,9 @@ RUNTIME = {
     "mElectrocuteCurrent6": (0x80139DC0, 32),
     "mElectrocuteCurrent12": (0x80139DE0, 32),
     "mAnimateAimListInfo": (0x80139E00, 7 * 100),
+    "gVRAMMap": (0x8013A2C0, 2 * 33 * 16),
+    "gTexturePageMap": (0x8013A6E0, 2 * 32),
+    "sf3_stream_requests": (0x8013A770, 30 * 36),
     "gHotboxQueue": (0x8013ABA8, 30 * 16),
     "mTextSpriteCache": (0x8013AD88, 175 * 16),
     "mStringCache": (0x8013B878, 64 * 28),
@@ -405,6 +412,12 @@ RUNTIME_FIELDS = {
     },
 }
 ALIASES = {
+    "sf3_texture_overlay_name": "tcOverlay",
+    "gStreamFilePointer": "sf3_stream_file_pointer",
+    "gIsStreamingFlag": "sf3_is_streaming",
+    "D_8013A6E0": "gTexturePageMap",
+    "sf_interface_animate_table_8010d178": "mAnimate",
+    "sf3_stream_texture_cache": "gTextureCache",
     "displayFlags": "D_80123666",
     "displayMonitors": "gCameraArray",
     "monitorCount": "gCameraID",
@@ -593,6 +606,12 @@ POOLS = {
     0x8010D7A0: ("D_8010D7A0", 0, 16),
 }
 DATA_FIELDS = {
+    "mBarRGB": {"D_8010D16C": 4, "D_8010D170": 8, "D_8010D174": 12},
+    "mCurrentMarker": {"sf_str_percent_d_80121e78": 4},
+    "gInterface": {
+        "sf_mp_interface_801177dc": 0x370, "sf_mp_boxes_801177e0": 0x374,
+        "sf_mp_frame_80117860": 0x3F4, "sf_mp_dividers_801178f0": 0x484, "sf_mp_ticks_80117910": 0x4A4,
+    },
     "sdk_static_8011EA6C": {"D_8011EAC4": 88},
     "particleEffectTexture": {"D_80117AD8": 216},
     "gMultiTextures": {"gHwayTexture_8011468C": 20, "gHwayTexture_801173E4": 20},
@@ -1987,13 +2006,51 @@ def controller_import(main, movie):
     return {"MemCardInit": movie["MemCardInit"]}
 
 
-def link(target, objects, resident, image, base):
+def load_boundaries(layout, images):
+    """Link address and size roles, not the objects occupying those addresses."""
+    scope = json.loads((ROOT / "config/overlay_code_scope.json").read_text())["overlays"]
+    excluded = json.loads((ROOT / "config/main_data_scope.json").read_text())["excluded"]
+    bss, = [r for r in excluded if r["start"] == "0x801221D8"]
+    region, = [r for r in excluded if r["start"] == bss["end"]]
+    cache = int(bss["end"], 16)
+    sizes, bases = {}, {}
+    for row in scope:
+        file, name = row["file"], row["name"]
+        entry = layout["files"][file]
+        sizes[name] = row["size"]
+        bases[name] = int(entry["load_address"], 16)
+        if (row["sha256"] != entry["sha256"] or (images is not None and
+                (len(images[file]) != sizes[name] or hashlib.sha256(images[file]).hexdigest() != row["sha256"]))):
+            raise ValueError(f"Incorrect overlay extent: {name}")
+    title = bases["TITLE"]
+    heap = title + sizes["TITLE2"]
+    end = heap + sizes["INIT"]
+    if (any(bases[n] != cache or cache + sizes[n] > title for n in ("MENU", "MENU2", "MOVIE"))
+            or title != bases["TITLE2"] or title - cache != 0xA000 or sizes["TITLE"] > sizes["TITLE2"]
+            or heap != bases["INIT"] or end != int(region["end"], 16)):
+        raise ValueError("Inconsistent overlay load boundaries")
+    return {
+        "sf3_stream_texture_cache_base": (cache, f"{bss['start']} + {cache - int(bss['start'], 16):#x}"),
+        "sf3_stall_selected_texture_cache": (cache, "sf3_stream_texture_cache_base"),
+        "_SN_OVL_title_org": (title, "sf3_stream_texture_cache_base + 0xA000"),
+        "sf_sys_alt_title_org_80150950": (title, "_SN_OVL_title_org"),
+        "sf3_texture_cache_stream_size": (title - cache, "_SN_OVL_title_org - sf3_stream_texture_cache_base"),
+        "sf_sys_title_overlay_end_80159188": (title + sizes["TITLE"], f"_SN_OVL_title_org + {sizes['TITLE']:#x}"),
+        "sf3_heap_origin": (heap, f"_SN_OVL_title_org + {sizes['TITLE2']:#x}"),
+        "gINTRFACEHog": (end, f"sf3_heap_origin + {sizes['INIT']:#x}"),
+        "sf3_init_overlay_size": (sizes["INIT"], "gINTRFACEHog - sf3_heap_origin"),
+    }
+
+
+def link(target, objects, resident, image, base, boundaries=None):
     runtime = RUNTIME if target == "MAIN" else OVERLAY_RUNTIME.get(target, {})
     fields = RUNTIME_FIELDS if target == "MAIN" else {}
     aliases = {**ALIASES, **main_views(objects)} if target == "MAIN" else LEVEL_ALIASES.get(target, {})
     if target == "INIT":
         aliases = INIT_ALIASES
     definitions = runtime_symbols() if target == "MAIN" else {k: v[0] for k, v in runtime.items()}
+    if boundaries:
+        definitions.update({name: value for name, (value, _) in boundaries.items()})
     group = closed(objects, {**resident, **definitions}, aliases)
     if not group:
         return set(), {}
@@ -2038,6 +2095,9 @@ def link(target, objects, resident, image, base):
             lines.append(f"{alias} = {owner};")
             definitions[alias] = definitions[owner] if owner in definitions else resident[owner]
     lines.append("/DISCARD/ : { *(.reginfo .MIPS.abiflags .pdr .comment .gnu.attributes) }\n}")
+    for name, (value, expr) in (boundaries or {}).items():
+        lines.append(f"{name} = ABSOLUTE({expr});")
+        lines.append(f'ASSERT({name} == {value:#x}, "Invalid {name}")')
     script.write_text("\n".join(lines) + "\n", encoding="ascii")
     command = ["mipsel-linux-gnu-ld", "-T", script.relative_to(ROOT).as_posix(),
                "-o", output.relative_to(ROOT).as_posix()]
@@ -2051,6 +2111,8 @@ def link(target, objects, resident, image, base):
     if set(sections) != {p[0] for p in placements}:
         raise ValueError(f"Unexpected sections in {target}")
     symbols = {s["name"]: s["value"] for s in result["symbols"] if s["binding"]}
+    if boundaries and not boundaries.keys() <= {s["name"] for s in result["symbols"] if s["section"] == 0xFFF1}:
+        raise ValueError("Missing absolute load boundary")
     if (symbols.get("_gp") != GP or any(symbols.get(k) != v for k, v in definitions.items())
             or any(symbols.get(k) != resident[k] for k in used)):
         raise ValueError(f"Incorrect symbol placement in {target}")
@@ -2119,8 +2181,10 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
     init_file, = [file for file in bases if Path(file).stem == "INIT"]
     init = inputs(init_file)
     main = inputs("MAIN") + sdk
-    reverse = init_imports(main, init, {**interface, **runtime_symbols()}, {**ALIASES, **main_views(main)})
-    names, resident = link("MAIN", main, {**interface, **reverse}, original, 0x80010000 - 2048)
+    boundaries = load_boundaries(layout, images)
+    providers = {**interface, **runtime_symbols(), **{k: v for k, (v, _) in boundaries.items()}}
+    reverse = init_imports(main, init, providers, {**ALIASES, **main_views(main)})
+    names, resident = link("MAIN", main, {**interface, **reverse}, original, 0x80010000 - 2048, boundaries)
     required = set(SDK_REFERENCES).union(SDK_CALLS, *SDK_CALLS.values(), PADIF_DATA, PADIF_CALLS)
     required.update(CDREAD_DATA, CDREAD_CALLS, {"CdRead", "CdReadSync"})
     required.update(GPU_DATA, GPU_CALLS, {"ResetGraph", "D_8010E518", "jtbl_8011A898"})
@@ -2151,7 +2215,7 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
             raise ValueError("MAIN import missing from final INIT link")
         names.update(linked)
     # Other overlays see only the first resident closure, never MOVIE's exports.
-    final, exports = link("MAIN", main, {**interface, **reverse, **movie}, original, 0x80010000 - 2048)
+    final, exports = link("MAIN", main, {**interface, **reverse, **movie}, original, 0x80010000 - 2048, boundaries)
     if (exports.get("EGSDeviceControllerInit") != 0x80021FF4
             or any(exports.get(k) != v for k, v in resident.items() if k not in interface)):
         raise ValueError("Controller link lost resident providers")

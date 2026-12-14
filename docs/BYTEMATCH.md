@@ -226,6 +226,14 @@ at its first instruction. Both initializers share the GS_001 draw and
 display environments. Their sizes (92 and 20 bytes) and the GS_104
 clip and lighting words come from the original library declarations.
 
+The loader uses absolute linker symbols, not the data that happens to
+occupy a load address. MAIN's startup clear ends at the texture cache.
+The 40 KiB cache ends at the common TITLE base. TITLE and TITLE2 have
+different file ends; only TITLE2 ends at the INIT base. INIT in turn
+ends at the HUD archive. Both MAIN links assert these boundaries, and
+INIT's `ClearHeapBelow` uses the resulting file size, 73,136 bytes.
+These markers carry no code or data credit.
+
 For LIBCD, LIBPAD and LIBSPU, high and low relocations must agree on
 both symbol and addend. A section-relative pointer into a PAD routine
 stays inside that routine. In the SPU data section, offsets 16 and 20

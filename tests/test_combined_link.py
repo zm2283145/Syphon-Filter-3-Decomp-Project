@@ -1,4 +1,5 @@
 import hashlib
+import json
 import struct
 import sys
 import tempfile
@@ -8,7 +9,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from combined_link import (Object, Table, check_overlay_runtime, check_sdk_storage, closed, complete_tables,
                            cdread_offset, controller_import, gpu_field, gpu_offset,
-                           export_data_fields, init_imports, main_views, movie_card_inputs, referenced_symbols,
+                           export_data_fields, init_imports, load_boundaries, main_views, movie_card_inputs, referenced_symbols,
                            movie_card_members, sdk_object, sdk_payload, share_vector, switch_table, translate_patches,
                            verify_completion)
 from elf32 import read_elf, write_text_elf
@@ -20,6 +21,15 @@ def obj(address, name, imports):
 
 
 class CombinedLinkTests(unittest.TestCase):
+    def test_loader_boundaries_reject_displaced_or_truncated_overlays(self):
+        path = Path(__file__).resolve().parents[1] / "config" / "overlay_data_objects.json"
+        layout = json.loads(path.read_text())
+        with self.assertRaisesRegex(ValueError, "extent"):
+            load_boundaries(layout, {"BIN/INIT.OVL": b""})
+        layout["files"]["BIN/TITLE2.OVL"]["load_address"] = "0x80150954"
+        with self.assertRaisesRegex(ValueError, "boundaries"):
+            load_boundaries(layout, None)
+
     def test_graph_init_shared_entry_follows_second_export(self):
         defs = {18: ("GsInitGraph2", 61442, 400)}
         patch = (0, 74, (("op", 44), ("const", 504), ("secbase", 61442)))
