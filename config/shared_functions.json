@@ -2658,6 +2658,80 @@
       "source_provenance": "Decompiled for SF3 from retail bytes (SF2 SoundProcessThreat 0x80089C38 792 is unmatched; SF3 adds the gMultiPlayerFlag early-out). SoundProcessThreat: SYPHON.MAP name by position (SF2 order SysUpdateMusicExciteLevel, SoundProcessThreat, iSndExciteShootCB; same callees npcGetActive, EGSGeometry_GetFuzzyDistancePoint2Point, SysUpdateMusicExciteLevel and table mExciteLevelModTable). Computes the music excite level from the active NPCs: the highest threat class picks a base from mExciteLevelModTable[5..9], each of up to five near NPCs (nearest first) adds weight[i] * max(0, ((3200 - distance) >> 5) / div) / div, plus mExciteConstant and the shoot bonus; clamped to 1..100. gMultiPlayerFlag (0x80122374) is a guessed name; the threat variable is reused for the base level as in retail register allocation. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
+      "name": "NPCLosCheck",
+      "address": "0x80086DFC",
+      "size": 8508,
+      "source_path": "src/recovered/npc_los_check.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gPlayerInfo,gMultiPlayerFlag,gameObjectsInfo,gExeTick,gGobjArray,gLevData2,losSortedCount,gLevelGameObjCount,mLosOverride,D_80121EFC,losHitsSorted,sf3_level_index"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gPlayerInfo": "0x8012D79C",
+        "gExeTick": "0x80122354",
+        "D_80122624": "0x80122624",
+        "D_80121EFC": "0x80121EFC",
+        "D_801225B0": "0x801225B0",
+        "D_80122604": "0x80122604",
+        "npcGetActive": "0x8007A2AC",
+        "gMultiPlayerFlag": "0x80122374",
+        "D_80121EBC": "0x80121EBC",
+        "gGobjArray": "0x80121C00",
+        "EGSDisplayGetAnimSector": "0x80019700",
+        "sf3_level_index": "0x8012E2C4",
+        "NPCDeactivateGenerated": "0x800833CC",
+        "D_80122595": "0x80122595",
+        "_LOSPoint2Point": "0x80058608",
+        "NPCProcessLos": "0x80086CFC",
+        "GetSortOrder": "0x80086DBC",
+        "losHitsSorted": "0x80139380",
+        "NPCSetLOSFirstSeen": "0x8007E12C",
+        "losSortedCount": "0x80122698",
+        "_LOSPointAlongDirection": "0x800589E8",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027D88",
+        "npcVisibilityDistance": "0x801225BC",
+        "gLevData2": "0x80122414",
+        "mLosOverride": "0x80138450",
+        "LOSCopySortedHits": "0x80099C44",
+        "gameObjectsInfo": "0x80121BFC",
+        "HMDLOSLoop": "0x8009AC28",
+        "gLevelGameObjCount": "0x801222B4",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "npcRequestKneel": "0x8007C2DC",
+        "npcRequestKneelRelease": "0x8007C408",
+        "NPCLosUpdateOtherStuff": "0x80085CDC",
+        "D_801225D0": "0x801225D0",
+        "SysPlaySong": "0x8008FA58",
+        "NPCDoShootingSchedule": "0x800868E8"
+      },
+      "target_sha256": "23f7a68125caca972f3d4303e1431cefb2d7c3a54c9ae98ac88a7d9b7eb48224",
+      "source_project": "sf2",
+      "source_commit": "1a7b929740220801e08cde5a0c77e8b6a4e53850",
+      "source_provenance": "MIT SF2 src/recovered/sf2_npc_los_check.c (blob 7f29ec03ab2c883e2ca045a298c3017999b602e6). US sf_func_8002B138 calls this entry at 0x8002B4A4 between GetSortOrder and NPCInitSlot. SF3 level 20 exception, player stride 0x594, target direction, LOSCopySortedHits, extra hit priority and fallback material. All 245 relocations verified.",
+      "forced_match": [
+        "scratch_call_asm: NPCLosUpdateOtherStuff within the original stack switch, move a0 and jal at 0x80088E84 and 0x80088E88",
+        "register hints for self (s2) and target (s3)",
+        "typed aliases for gGobjArray and gameObjectsInfo",
+        "reuse self for the other player",
+        "single-use bit-test temporaries w, s and m",
+        "nested scopes for reusable stack slots and shared loop exit",
+        "integer address view for the PS1 fallback hit type"
+      ],
+      "original_inline_asm": "scratch_call",
+      "original_inline_asm_ranges": [
+        [
+          "0x80088E74",
+          "0x80088E98"
+        ]
+      ],
+      "unowned_alignment_pad": {
+        "bytes": 4
+      }
+    },
+    {
       "name": "NPCInitSlot",
       "source_path": "src/recovered/npc_init_slot.c",
       "source_project": "sf3_reconstruction",

@@ -1,5 +1,20 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## US NPC line of sight after a6b99149
+
+`sf_func_8002B138` calls `NPCLosCheck` at `0x8002B4A4`. The complete
+8,508-byte body lies between `GetSortOrder` and `NPCInitSlot`. All 245
+relocations agree, including the call to `LOSCopySortedHits` after the
+last directional query. Four bytes of isolated assembler fill are unowned.
+
+The SF3 player stride is `0x594`. Other changes from the SF2 team source
+include the level 20 exception, direction copy at target +252, signed
+health checks and mode 12 hit priority. The fallback reads the type at
+the last hit address plus eight even when the address is zero; this is
+PS1 behavior, not a host-safe API. The original scratchpad call to
+`NPCLosUpdateOtherStuff` at `[0x80088E74, 0x80088E98)` is forced C under
+the existing scratch-call rule.
+
 ## US data boundaries after ceaf7fed
 
 [Native references](DATA.md#us-music-table-and-cd-error-buffer) correct
