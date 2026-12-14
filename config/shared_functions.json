@@ -59822,6 +59822,56 @@
         "Bind yStep to $3",
         "Bind the final Z load to $4"
       ]
+    },
+    {
+      "name": "iAnimateGobjAim",
+      "address": "0x8009F988",
+      "size": 11516,
+      "source_path": "src/recovered/i_animate_gobj_aim.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSFrameSetRotationMatrix": "0x80025198",
+        "EGSFrameSetRotationParentYXZ": "0x80025070",
+        "EGSFrameUpdateHierarchy": "0x80011084",
+        "EGSFrameUpdateNode": "0x80024C14",
+        "EGSGeometryINT_GetXZDistancePoint2Point": "0x80027CA0",
+        "EGSGeometryINT_VectorGetAngleFromXZPlane": "0x800280DC",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027D88",
+        "EGSGeometry_RotationMatrixToAngleYXZ": "0x800281E4",
+        "EGSGeometry_VectorReverseRotateYXZ": "0x80027FD4",
+        "EGSGeometry_VectorToRotationMatrix": "0x8002864C",
+        "EGSMathFIXMul": "0x80010654",
+        "LUARM_MATRIX_TRANSFORM_AFTER_GET_cobj_copy": "0x8009F798",
+        "LUARM_MATRIX_TRANSFORM_BEFORE_SET_cobj_copy": "0x8009F890",
+        "MATRIX_180_AROUND_Y_cobj_copy": "0x8009F4B4",
+        "MulMatrix0": "0x800F9BC8",
+        "RUARM_MATRIX_TRANSFORM_AFTER_GET_cobj_copy": "0x8009F5AC",
+        "RUARM_MATRIX_TRANSFORM_BEFORE_SET_cobj_copy": "0x8009F6A0",
+        "RotMatrixYXZ": "0x800F9938",
+        "gSystemTick": "0x801223B8",
+        "memset": "0x800F6F00",
+        "ratan2": "0x800F2FC0",
+        "zeroVector": "0x8010D840",
+        "_gp": "0x80121938"
+      },
+      "target_sha256": "5fc0f694028fe93a47fc090ecc58ac6380d092de9e7f88f07e7e10e80ede311b",
+      "unowned_alignment_pad": {"bytes": 4},
+      "source_project": "sf2",
+      "source_commit": "8de52e965eb92e8ba41e65f3c9d89947f2f1392d",
+      "name_source": "SYPHON.MAP via SF2 iAnimateGobjAim at 0x8009D02C. Both SF3 AnimateProcess calls bind 0x8009F988.",
+      "source_provenance": "MIT SF2 round 187 team source src/recovered/sf2_i_animate_gobj_aim.c (blob e47ebe8f6494964523a3118d4a62e3fe3d87f4f6), changing only the compatibility include. SF3 iAnimateGobjSimple identifies zeroVector as D_8010D840. FORCED: retain all nine original constructs. The next SF3 function starts at 0x800A2684.",
+      "forced_match": [
+        "Block barrier at the spine tail",
+        "Inner hit block barrier",
+        "First empty elbow block barrier",
+        "Second empty elbow block barrier",
+        "Block barrier around elbowAng",
+        "Address-taking AgDot helper",
+        "Address-taking AgFuzzy helper",
+        "Explicit zero recoil addition",
+        "Scalar agTick alias of gSystemTick"
+      ]
     }
   ]
 }

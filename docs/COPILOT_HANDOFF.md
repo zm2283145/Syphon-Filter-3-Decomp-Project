@@ -1,5 +1,13 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## US aim animation after 1b3d12b6
+
+`iAnimateGobjAim` adds 11,516 forced MAIN C bytes at `0x8009F988`.
+Only the compatibility include changed from SF2 round 187. `AnimateProcess`
+calls this routine and `iAnimateGobjSimple` identifies its zero vector.
+The four assembler fill bytes overlap `sf_func_800A2684` and are excluded.
+US MAIN is 814,868 / 846,536 (96.26%); overall 1,115,440 / 1,150,180 (96.98%).
+
 ## US particle callback after fd7561c8
 
 `ParticleUpdateExplosion` adds 1,984 forced MAIN C bytes at `0x800768C8`.
