@@ -92,8 +92,36 @@ def verify_init_entry(row, init, base):
         raise ValueError("INIT level entry pointer changed")
 
 
+def verify_africa2_dispatch_class(path, module, entries, fog):
+    """Class 112 is a MAIN table slot, but its owner is only the AFRICA2 image."""
+    record, sector, count = entries[2]
+    dlf = fog[sector * 2048:(sector + count) * 2048]
+    perm_hog, _, _, world_start = struct.unpack_from("<4I", dlf)
+    if record != "DLF.RFF" or not 0 < world_start < perm_hog <= len(dlf):
+        raise ValueError(f"{path}: invalid DLF world extent")
+    world = dlf[world_start:perm_hog]
+    _, _, object_count, model_count, _, _, _, model_start, object_start, *_ = struct.unpack_from("<12I", world)
+    if not 0x30 <= model_start <= model_start + 20 * model_count == object_start <= len(world) - 76 * object_count:
+        raise ValueError(f"{path}: invalid SF3 model or object tables")
+    boulders = {}
+    for index in range(model_count):
+        row = model_start + 20 * index
+        if struct.unpack_from("<H", world, row)[0] == 112:
+            name, = struct.unpack_from("<I", world, row + 4)
+            boulders[index] = world[name:world.index(b"\0", name)]
+    if module != "AFRICA2.OVL":
+        if boulders:
+            raise ValueError(f"{path}: competing owner of MAIN dispatch class 112")
+        return
+    expected = [b"BOULD.TMD", b"BOULDB.TMD", b"BOULDC.TMD"]
+    models_in_use = {struct.unpack_from("<I", world, object_start + 76 * index)[0]
+                     for index in range(object_count)}
+    if sorted(boulders.values()) != sorted(expected) or not boulders.keys() <= models_in_use:
+        raise ValueError(f"{path}: class 112 does not select all three packed AFRICA2 boulders")
+
+
 def verify_originals(manifest, image, target):
-    verify_level_inputs(image, ROOT / "local/level_overlays")
+    verify_level_inputs(image, ROOT / "local/level_overlays", verify_africa2_dispatch_class)
     evidence = manifest["runtime_evidence"]
     exe = target.read_bytes()
     init = (target.parent / "BIN/INIT.OVL").read_bytes()

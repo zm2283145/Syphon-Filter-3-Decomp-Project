@@ -50,6 +50,21 @@ class CombinedLinkTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "boundaries"):
             load_boundaries(layout, None)
 
+    def test_normalization_shared_entry_requires_original_export(self):
+        defs = {1: ("VectorNormalSS", 61442, 208)}
+        patch = (16, 74, (("op", 44), ("const", 256), ("secbase", 61442)))
+
+        def translate():
+            return translate_patches("VectorNormal", "LIBGTE.LIB", "MSC02",
+                                     (bytes(48), [patch], {}, defs), (61442, 160), set(), {"VectorNormalSS"})
+
+        code, relocs = translate()
+        self.assertEqual(relocs, [(16, 4, "VectorNormalSS")])
+        self.assertEqual(struct.unpack_from("<I", code, 16)[0], 48 // 4)
+        defs[1] = ("VectorNormalSS", 61442, 212)
+        with self.assertRaises(ValueError):
+            translate()
+
     def test_graph_init_shared_entry_follows_second_export(self):
         defs = {18: ("GsInitGraph2", 61442, 400)}
         patch = (0, 74, (("op", 44), ("const", 504), ("secbase", 61442)))
@@ -121,15 +136,15 @@ class CombinedLinkTests(unittest.TestCase):
 
     def test_menu_runtime_cannot_extend_into_data_or_past_its_image(self):
         base = 0x80146950
-        for target, start in (("MENU", 0x8014FF60), ("MENU2", 0x8014FA50)):
+        for target, cursor, start in (("MENU", 0x8014FC48, 0x8014FF60), ("MENU2", 0x8014F738, 0x8014FA50)):
             image = bytes(start - base + 120 * 4)
-            sections = [{"end": hex(start - base - 2)}]
+            sections = [{"end": hex(cursor - base - 2)}]
             check_overlay_runtime(target, base, sections, image)
             for bad in (image[:-4], image + bytes(4), image[:-1] + b"\x01"):
                 with self.assertRaises(ValueError):
                     check_overlay_runtime(target, base, sections, bad)
             with self.assertRaises(ValueError):
-                check_overlay_runtime(target, base, [{"end": hex(start - base + 1)}], image)
+                check_overlay_runtime(target, base, [{"end": hex(cursor - base + 1)}], image)
 
     def test_split_pad_export_uses_target_relative_jump(self):
         row = dict(symbol="_padSendAtLoadInfo", library="LIBPAD.LIB", module="PADCMD", size=4)

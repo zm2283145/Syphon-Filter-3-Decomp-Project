@@ -15,6 +15,7 @@ import match_overlay_sdk
 import match_sdk
 import match_shared
 import main_sdk_private
+import movie_press_link
 import psyq_lib
 import sdk_tags
 
@@ -394,19 +395,45 @@ RUNTIME = {
     "TheCue": (0x801455F0, 8 * 32),
     "sf_xa_sector_header": (0x801456F0, 16 * 4),
     "gChannelStatus": (0x80145AC0, 24 * 72),
+    "StreamInterruptScratch": (0x80146180, 16),
+    "StFunc1": (0x80146190, 4),
+    "StFunc2": (0x80146194, 4),
+    "StEmu_Addr": (0x80146198, 4),
+    "StCdIntrFlag": (0x8014619C, 4),
+    "CChannel": (0x801461A0, 4),
+    "StCHANNEL": (0x801461A4, 4),
+    "Stframe_no": (0x801461A8, 4),
+    "StRgb24": (0x801461AC, 4),
+    "StEndFrame": (0x801461B0, 4),
+    "StSTART_FLAG": (0x801461B4, 4),
+    "StEmu_Idx": (0x801461B8, 4),
+    "Stsector_offset": (0x801461BC, 2),
+    "StFinalSector": (0x801461C0, 4),
+    "StRingBase": (0x801461C4, 4),
+    "StRingAddr": (0x801461C8, 4),
+    "StRingIdx1": (0x801461CC, 4),
+    "StRingIdx2": (0x801461D0, 4),
+    "StRingIdx3": (0x801461D4, 4),
+    "StRingSize": (0x801461D8, 4),
+    "StStartFrame": (0x801461DC, 4),
     "PadMainStorage": (0x801461E0, 32),
     "PadCmdStorage": (0x80146200, 16),
     "D_80146210": (0x80146210, 48),  # LIBCD BIOS section allocation, not StMode.
+    "StMode": (0x80146240, 4),
+    "StreamReadyScratch": (0x80146244, 16),
     "gAutoFreeState": (0x80146258, 24),
     "gEnvelopeStatus": (0x80146270, 24 * 2),
     "gEventList": (0x801462A0, 32 * 36),
     "gSRAMFreeNodeStorage": (0x80146720, 17 * 24),
+    "FirstFileScratch": (0x801468B8, 48),
+    "GlobalCallback": (0x801468E8, 12),
     "_waitTime": (0x801468F4, 4),
     "_startTime": (0x801468F8, 4),
     "_spu_RQ": (0x8014690C, 20),
     "D_80146920": (0x80146920, 16),  # LIBGTE PATCHGTE section allocation.
 }
 RUNTIME_FIELDS = {
+    "StCdIntrFlag": {"D_8014619C": 0},
     "D_8001D7A8": {"D_8001D7AC": 4},
     "gTestHit": {"gTestRay": 4},
     "gOutPacket": {"sf3_packet_area_base": 0, "sf3_packet_area_current": 4},
@@ -832,6 +859,7 @@ SPRINTF_FIELDS = {
     (61441, 40): "jtbl_8010E460",
 }
 SDK_LABELS = {
+    "PadInfoAct": (128, 140, 152, 164, 176),
     "SetIntrMask": (24, 704, 1032, 1192),
     "BIOS_text_0000": (612, 868, 944, 1072, 1200),
     "Gssub_make_matrix": (124, 148, 172, 192),
@@ -861,7 +889,56 @@ BIOS_COMMON = {"CD_mode", "CD_comstr", "CD_intstr", "D_80146210", "D_8010ED0C", 
 BIOS_CALLBACKS = {"CD_cbsync", "CD_cbready"}
 BIOS_CALLS = {"VSync", "printf", "puts", "CheckCallback", "BIOS_text_0000", "CD_flush"}
 ISO_STRINGS = (0, 28, 52, 80, 112, 124, 140, 184, 192, 240, 276, 308, 328, 364, 396, 424, 428, 432, 460)
+STREAM_RING = {"StRingAddr", "StRingSize", "StRingBase", "StRgb24", "StEmu_Addr", "StEmu_Idx",
+               "StRingIdx1", "StRingIdx2", "StRingIdx3", "StSTART_FLAG", "StStartFrame", "StEndFrame",
+               "StFinalSector", "Stframe_no", "Stsector_offset", "StCdIntrFlag", "StCHANNEL", "CChannel"}
+STREAM_DATA = {off: f"D_{0x8011FCC0 + off:X}" for off in (0, 8, 12, 16, 20, 24, 28, 32, 48)}
+STREAM_SCRATCH = {"C_011": "StreamInterruptScratch", "C_004": "StreamReadyScratch"}
+SPU_ALLOC = {"_spu_AllocBlockNum": "D_80121928", "_spu_AllocLastNum": "D_8012192C", "_spu_memList": "D_80121930"}
 SDK_REFERENCES = {
+    "firstfile": ("LIBAPI.LIB", {"FirstFileScratch"}),
+    "SpuWritePartly": ("LIBSPU.LIB", {"_spu_inTransfer", "_spu_mem_mode_plus", "_spu_transferCallback", "_spu_tsa"}),
+    "SpuClearReverbWorkArea": ("LIBSPU.LIB", {"_spu_EVdma", "_spu_mem_mode_plus", "_spu_rev_startaddr",
+                                             "_spu_transMode", "_spu_transferCallback", "_spu_zerobuf"}),
+    "SpuSetReverb": ("LIBSPU.LIB", {"_spu_RXX", "_spu_rev_flag", "_spu_rev_offsetaddr", "_spu_rev_reserve_wa"}),
+    "SpuSetReverbModeType": ("LIBSPU.LIB", {"_spu_RXX", "_spu_rev_attr", "_spu_rev_offsetaddr",
+                                          "_spu_rev_param", "_spu_rev_startaddr"}),
+    "_SpuIsInAllocateArea_": ("LIBSPU.LIB", {"D_80121930", "_spu_mem_mode_plus"}),
+    "_spu_init": ("LIBSPU.LIB", {"_spu_RQ", "_spu_RXX", "_spu_tsa", "_spu_transMode", "_spu_addrMode",
+                                 "_spu_mem_mode", "_spu_mem_mode_plus", "_spu_mem_mode_unit", "_spu_mem_mode_unitM",
+                                 "_spu_inTransfer", "_spu_transferCallback", "_spu_IRQCallback",
+                                 "D_8010EEB0", "D_8010EEC0", "D_8010EED0", "D_8010EEE4"}),
+    "_spu_FiDMA": ("LIBSPU.LIB", {"_spu_RXX", "_spu_transferCallback", "_spu_IRQCallback"}),
+    "_spu_t": ("LIBSPU.LIB", {"_spu_RXX", "_spu_tsa", "_spu_mem_mode_plus", "_spu_IRQCallback"}),
+    "_spu_Fw": ("LIBSPU.LIB", {"_spu_tsa", "_spu_transMode", "_spu_mem_mode_plus"}),
+    "_SpuInit": ("LIBSPU.LIB", {*SPU_ALLOC.values(),
+                                "_spu_rev_startaddr", "_spu_transMode", "_spu_keystat", "_spu_trans_mode",
+                                "_spu_rev_flag", "_spu_rev_reserve_wa", "_spu_rev_offsetaddr", "_spu_rev_attr",
+                                "_spu_RQvoice", "_spu_RQmask", "_spu_voice_centerNote", "_spu_env"}),
+    "SpuStart": ("LIBSPU.LIB", {"_spu_FiDMA", "_spu_EVdma", "_spu_isCalled"}),
+    "CdRead2": ("LIBCD.LIB", {"StMode", "data_ready_callback"}),
+    "StCdInterrupt": ("LIBCD.LIB", (STREAM_RING - {"StRingIdx3"}) | set(STREAM_DATA.values()) |
+                      {"StFunc2", "StMode", "D_8010EB50", "debug_cause", "StreamInterruptScratch"}),
+    "StClearRing": ("LIBCD.LIB", {"StCdIntrFlag", "StFinalSector", "StRingIdx1", "StRingIdx2",
+                                  "StRingIdx3", "StRingSize", "Stframe_no", "Stsector_offset"}),
+    "StUnSetRing": ("LIBCD.LIB", {"DS_active", "debug_cause"}),
+    "StSetStream": ("LIBCD.LIB", {"CChannel", "StCHANNEL", "StEmu_Addr", "StFunc1", "StFunc2",
+                                  "StRgb24", "Stframe_no", "Stsector_offset"}),
+    "StSetMask": ("LIBCD.LIB", {"StEndFrame", "StSTART_FLAG", "StStartFrame"}),
+    "StSetRing": ("LIBCD.LIB", {"StRingAddr", "StRingSize"}),
+    "StGetNext": ("LIBCD.LIB", {"StEndFrame", "StRingAddr", "StRingIdx3", "StRingSize"}),
+    "StFreeRing": ("LIBCD.LIB", {"StRingAddr", "StRingIdx3", "StRingSize"}),
+    "data_ready_callback": ("LIBCD.LIB", {"StFinalSector", "StFunc1", "StRingAddr", "StRingIdx1",
+                                          "StRingIdx2", "StreamReadyScratch"}),
+    "init_ring_status": ("LIBCD.LIB", {"StRingAddr"}),
+    "PadInfoAct": ("LIBPAD.LIB", {"_padFuncPort2Info", "jtbl_8010E808"}),
+    "BreakDraw": ("LIBGPU.LIB", {"D_8011FC90", "D_8011FC98"}),
+    "DsReadyCallback": ("Libds.lib", {"GlobalCallback"}),
+    "VectorNormalSS": ("LIBGTE.LIB", {"rsin_tbl"}),
+    **{n: ("LIBAPI.LIB", {"_ramsize"}) for n in ("SetRCnt", "StartRCnt", "ResetRCnt")},
+    "CdInit": ("LIBCD.LIB", {"D_8010E828", "D_8011FB7C", "CD_read_dma_mode", "CD_cbsync", "CD_cbready"}),
+    "CD_init": ("LIBCD.LIB", BIOS_CALLBACKS | {"CD_status", "CD_status1", "CD_mode", "CD_intstr",
+                                               "D_8010EE00", "D_8010EE0C", "CD_set_test_parmnum"}),
     "CdSearchFile": ("LIBCD.LIB", {"CD_nopen", "CD_debug", "CD_read_dma_mode", "IsoDirectoryStorage"}
                      | {f"D_{0x8010E8A8 + off:X}" for off in ISO_STRINGS}),
     "GsSetLightMode": ("LIBGS.LIB", {"D_8010E738", "GsLIGHT_MODE"}),
@@ -982,6 +1059,31 @@ SDK_REFERENCES = {
 
 
 SDK_CALLS = {
+    "firstfile": {"strcmp", "firstfile2"},
+    "SpuInit": {"_SpuInit"},
+    "SpuWritePartly": {"_spu_Fw", "_spu_FsetRXXa"},
+    "SpuClearReverbWorkArea": {"WaitEvent", "_spu_t", "_SpuIsInAllocateArea_"},
+    "SpuSetReverb": {"_SpuIsInAllocateArea_"},
+    "SpuSetReverbModeType": {"_spu_setReverbAttr", "SpuClearReverbWorkArea", "_spu_FsetRXX", "_SpuIsInAllocateArea_"},
+    "_spu_init": {"printf", "_spu_Fw1ts"},
+    "_spu_FiDMA": {"DeliverEvent", "_spu_Fw1ts"},
+    "_spu_t": {"_spu_FsetPCR"},
+    "_spu_Fw": {"_spu_t", "_spu_init"},
+    "_SpuInit": {"ResetCallback", "_spu_init", "_spu_FsetRXX", "SpuStart"},
+    "SpuStart": {"EnterCriticalSection", "OpenEvent", "_SpuDataCallback", "EnableEvent", "ExitCriticalSection"},
+    "_SpuDataCallback": {"DMACallback"},
+    "CdRead2": {"CdControl", "CdDataCallback", "StCdInterrupt", "CdReadyCallback"},
+    "StCdInterrupt": {"init_ring_status", "printf", "data_ready_callback", "CdReady"},
+    "StClearRing": {"init_ring_status"},
+    "StUnSetRing": {"CdDataCallback", "CdReadyCallback", "DsDataCallback", "ExitCriticalSection",
+                    "DsReadyCallback", "EnterCriticalSection"},
+    "StSetStream": {"StSetMask"},
+    "StSetRing": {"StClearRing"},
+    "DsDataCallback": {"DMACallback"},
+    "VectorNormal": {"VectorNormalSS"},
+    "MatrixNormal_0": {"OuterProduct12", "VectorNormal"},
+    "CdInit": {"CD_init", "CD_initvol", "printf", "DeliverEvent"},
+    "CD_init": {"printf", "ResetCallback", "puts", "InterruptCallback", "CD_cw", "CD_sync"},
     "CdSearchFile": {"printf", "strncmp", "memcpy", "strcmp", "CdIntToPos", "CdControl", "CdRead", "CdReadSync"},
     "GsSetLightMode": {"printf"},
     "GsSetDrawBuffClip": {"PutDrawEnv"},
@@ -1099,13 +1201,32 @@ def translate_patches(name, library, module, routine, text, tables, calls):
         if library == "LIBGPU.LIB" and module == "SYS" and expr == ("secbase", text[0]):
             addend = gpu_offset(addend)
         target = None
+        if (library == "LIBSPU.LIB" and kind == 0x4A and expr == ("secbase", text[0])
+                and not text[1] <= addend < text[1] + len(raw)):
+            target, origin = {
+                ("SPU", 2776): ("_spu_Fw1ts", 2776),
+                ("SPU", 2736): ("_spu_FsetPCR", 2608),
+                ("SPU", 2696): ("_spu_FsetPCR", 2608),
+                ("SPU", 1444): ("_spu_t", 1444),
+                ("SPU", 640): ("_spu_init", 0),
+                ("S_INI", 232): ("SpuStart", 232),
+            }.get((module, addend), (None, None))
+            if target not in calls or (target, text[0], origin) not in defs.values():
+                raise ValueError(f"Unverified SPU target in {name}")
+            addend -= origin
+        if (name == "VectorNormal" and kind == 0x4A and expr == ("secbase", 61442) and addend == 256
+                and ("VectorNormalSS", 61442, 208) in defs.values()):
+            target, addend = "VectorNormalSS", 48
+        if (name == "CD_init" and kind in (0x52, 0x54) and expr == ("secbase", 61442) and addend == 5768
+                and ("CD_set_test_parmnum", 61442, 5756) in defs.values()):
+            target, addend = "CD_set_test_parmnum", 12
         if (name == "GsInitGraph" and kind == 0x4A and expr == ("secbase", 61442) and addend == 504
                 and ("GsInitGraph2", 61442, 400) in defs.values()):
             target, addend = "GsInitGraph2", 104
         if (library == "LIBCD.LIB" and module == "BIOS" and kind == 0x4A
                 and expr == ("secbase", text[0]) and not text[1] <= addend < text[1] + len(raw)):
             # The 4.5 prefix is eight bytes longer; later 4.4 exports move again.
-            target = {0: "BIOS_text_0000", 1372: "CD_sync", 3896: "CD_flush"}.get(addend)
+            target = {0: "BIOS_text_0000", 1372: "CD_sync", 2724: "CD_cw", 3896: "CD_flush"}.get(addend)
             if target not in calls or (addend and (target, text[0], addend) not in defs.values()):
                 raise ValueError(f"Unverified BIOS target in {name}")
             addend = 0
@@ -1138,6 +1259,26 @@ def translate_patches(name, library, module, routine, text, tables, calls):
                 addend -= text[1]
                 if not 0 <= addend < len(raw) or addend % 4:
                     raise ValueError(f"Local code pointer outside {name}")
+            elif module in STREAM_SCRATCH and expr == ("secbase", 61446) and addend in (0, 4):
+                symbol = STREAM_SCRATCH[module]
+            elif module == "C_011" and expr == ("secbase", 61441) and not addend:
+                symbol = "D_8010EB50"
+            elif module == "C_011" and expr == ("secbase", 61443):
+                symbol, addend = ("debug_cause" if addend == 72 else STREAM_DATA[addend]), 0
+            elif module == "C_003" and expr == ("secbase", 61443) and addend in (0, 12):
+                symbol, addend = "debug_cause", 24 + addend
+            elif name == "PadInfoAct" and expr == ("secbase", 61441) and not addend:
+                symbol = "jtbl_8010E808"
+            elif name == "BreakDraw" and expr == ("secbase", 61443) and addend in (0, 8):
+                symbol, addend = f"D_{0x8011FC90 + addend:X}", 0
+            elif module == "COUNTER" and expr == ("secbase", 61443) and addend in (0, 4, 8):
+                symbol, addend = "_ramsize", 4 + addend
+            elif name == "VectorNormalSS" and expr == ("secbase", 61443) and addend == 20:
+                symbol, addend = "rsin_tbl", 0x824
+            elif name == "CdInit" and expr == ("secbase", 61441) and not addend:
+                symbol = "D_8010E828"
+            elif name == "CdInit" and expr == ("secbase", 61443) and addend in (0, 4):
+                symbol, addend = ("CD_read_dma_mode" if addend else "D_8011FB7C"), 0
             elif name == "GsInitGraph2" and expr == ("secbase", 61446) and not addend:
                 symbol = "GsGraphScratch"
             elif name == "GsSetLightMode" and expr == ("secbase", 61441) and not addend:
@@ -1222,7 +1363,7 @@ def translate_patches(name, library, module, routine, text, tables, calls):
             elif expr == ("secbase", 61443) and "CD_intstr" in tables:
                 if addend >= 172:
                     if addend not in (172, 204, 332, 460, 588, 688, 741) and not (
-                            addend % 4 == 0 and (716 <= addend <= 740 or 768 <= addend <= 784)):
+                            addend % 4 == 0 and (716 <= addend <= 744 or 768 <= addend <= 784)):
                         raise ValueError(f"Unsupported BIOS field in {name}")
                     base = 172
                 else:
@@ -1237,6 +1378,18 @@ def translate_patches(name, library, module, routine, text, tables, calls):
                 symbol = "jtbl_8010EE30"
                 if name == "SpuSetVoiceAttr":
                     symbol, addend = ("jtbl_8010EE90", 0) if addend else ("jtbl_8010EE30", 64)
+            elif library == "LIBSPU.LIB" and expr[0] == "sym" and refs.get(expr[1]) in SPU_ALLOC and not addend:
+                symbol = SPU_ALLOC[refs[expr[1]]]
+            elif name == "firstfile" and expr == ("secbase", 61446) and addend in (0, 8):
+                symbol = "FirstFileScratch"
+            elif name == "_spu_init" and expr == ("secbase", 61441) and addend in (0, 16, 32, 52):
+                symbol, addend = f"D_{0x8010EEB0 + addend:X}", 0
+            elif module == "SPU" and expr == ("secbase", 61443) and addend in (64, 80, 84, 88):
+                symbol, addend = "_spu_IRQCallback", addend - 60
+            elif module == "S_INI" and expr == ("secbase", 61443):
+                base = {36: 32, 106: 60}.get(addend, addend)
+                symbol, = [t for t in tables if (t, 61443, base) in defs.values()]
+                addend -= base
             elif expr[0] == "secbase" and library == "LIBSPU.LIB":
                 # The first 24 bytes belong to _spu_RXX; subsequent fields have XDEFs.
                 base = 0 if 0 <= addend < 24 else addend
@@ -1269,6 +1422,10 @@ def translate_patches(name, library, module, routine, text, tables, calls):
 
 
 SDK_STORAGE = {
+    ("LIBCD.LIB", "CDROM"): STREAM_RING,
+    ("LIBCD.LIB", "C_005"): ("StFunc1", "StFunc2"),
+    ("LIBCD.LIB", "BIOS"): ("StMode",),
+    ("Libds.lib", "DSCB"): ("GlobalCallback",),
     ("LIBGPU.LIB", "SYS"): ("_que",),
     ("LIBGS.LIB", "GS_107"): ("GsLIGHTWSMATRIX", "_LC"),
     ("LIBPAD.LIB", "WAITRC2"): ("_startTime", "_waitTime"),
@@ -1419,6 +1576,10 @@ def check_cd_bios(member, image):
 
 
 def check_spu_tables(members, image):
+    alloc = members["S_M"].obj
+    if any((name, 61443, int(label[2:], 16) - 0x80121928) not in alloc.xdefs.values()
+           for name, label in SPU_ALLOC.items()):
+        raise ValueError("Invalid LIBSPU allocation exports")
     init = members["S_INI"].obj
     pitch = members["S_N2P"].obj.sections[61443]
     head = init.sections[61443]
@@ -1426,6 +1587,7 @@ def check_spu_tables(members, image):
     if (("_spu_isCalled", 61443, 112) not in init.xdefs.values()
             or head.name != ".data" or pitch.name != ".data" or head.patches or pitch.patches
             or len(head.data) != 128 or len(pitch.data) != 288 or image.count(pitch.data) != 1
+            or head.data[8:112] != image[offset - 104:offset]
             or head.data[112:] + pitch.data != image[offset:offset + 304]):
         raise ValueError("Invalid LIBSPU pitch data")
     match_sdk.verify_data_alignment(members["S_SVA"], image)
@@ -1443,6 +1605,17 @@ def check_spu_tables(members, image):
 def check_sdk_sections(root, image):
     for library, member, sid, base, length in (
             ("LIBCD.LIB", "SYS", 61443, 0x8011FB8C, 128),
+            ("LIBCD.LIB", "C_011", 61441, 0x8010EB50, 32),
+            ("LIBCD.LIB", "C_011", 61443, 0x8011FCC0, 80),
+            ("LIBCD.LIB", "C_003", 61443, 0x8011FD20, 16),
+            ("LIBCD.LIB", "EVENT", 61441, 0x8010E828, 32),
+            ("LIBCD.LIB", "EVENT", 61443, 0x8011FB7C, 16),
+            ("LIBGPU.LIB", "BREAK", 61443, 0x8011FC90, 32),
+            ("LIBAPI.LIB", "COUNTER", 61443, 0x80120CF0, 32),
+            ("LIBSPU.LIB", "SPU", 61441, 0x8010EEB0, 80),
+            ("LIBSPU.LIB", "SPU", 61443, 0x80121048, 96),
+            ("LIBSPU.LIB", "S_M", 61443, 0x80121928, 16),
+            ("LIBGTE.LIB", "MSC02", 61443, 0x80120B38, 416),
             ("LIBCD.LIB", "ISO9660", 61441, 0x8010E8A8, 496),
             ("LIBCD.LIB", "ISO9660", 61443, 0x8011FC5C, 16),
             ("LIBETC.LIB", "VMODE", 61443, 0x8011FC0C, 16),
@@ -1647,6 +1820,14 @@ def sdk_inputs(matches, keys, data, image):
     if private:
         table = match_sdk.library_routines(root)
         check_sdk_sections(root, image)
+        first, = [m.obj for m in psyq_lib.parse_lib((root / "LIBAPI.LIB").read_bytes()) if m.name == "FIRST"]
+        if first.sections[61446].bss != RUNTIME["FirstFileScratch"][1]:
+            raise ValueError("Incorrect FIRST scratch storage")
+        pad, = [m.obj for m in psyq_lib.parse_lib((root / "LIBPAD.LIB").read_bytes()) if m.name == "PADENTRY"]
+        if (("PadInfoAct", 61442, 624) not in pad.xdefs.values() or pad.sections[61441].patches != [
+                (4*i, 16, (("op", 44), ("const", 624 + off), ("secbase", 61442)))
+                for i, off in enumerate(SDK_LABELS["PadInfoAct"])]):
+            raise ValueError("Incorrect PadInfoAct table")
         vsync, = [m for m in psyq_lib.parse_lib((root / "LIBETC.LIB").read_bytes()) if m.name == "VSYNC"]
         check_vsync_storage(vsync.obj, image)
         check_gte_storage({m.name: m for m in psyq_lib.parse_lib((root / "LIBGTE.LIB").read_bytes())}, image)
@@ -1654,6 +1835,9 @@ def sdk_inputs(matches, keys, data, image):
         check_sprintf(member, image)
         bios, = [m for m in psyq_lib.parse_lib((root / "LIBCD.LIB").read_bytes()) if m.name == "BIOS"]
         check_cd_bios(bios, image)
+        for m in psyq_lib.parse_lib((root / "LIBCD.LIB").read_bytes()):
+            if m.name in STREAM_SCRATCH and m.obj.sections[61446].bss != RUNTIME[STREAM_SCRATCH[m.name]][1]:
+                raise ValueError(f"Incorrect {m.name} stream storage")
         for (library, module), symbols in SDK_STORAGE.items():
             members = {m.name: m for m in psyq_lib.parse_lib((root / library).read_bytes())}
             check_sdk_storage(members[module].obj, symbols)
@@ -1670,6 +1854,8 @@ def sdk_inputs(matches, keys, data, image):
     addresses["GpuScratch"] = RUNTIME["GpuScratch"][0]
     addresses["GsGraphScratch"] = RUNTIME["GsGraphScratch"][0]
     addresses["IsoDirectoryStorage"] = RUNTIME["IsoDirectoryStorage"][0]
+    addresses["FirstFileScratch"] = RUNTIME["FirstFileScratch"][0]
+    addresses.update({n: RUNTIME[n][0] for n in STREAM_SCRATCH.values()})
     for symbols in SDK_STORAGE.values():
         addresses.update({name: RUNTIME[name][0] for name in symbols})
     addresses.update({r["symbol"]: int(r["address"], 16) for r in rows})
@@ -1713,6 +1899,7 @@ def sdk_inputs(matches, keys, data, image):
 MOVIE_CARD_EXPORTS = {"_card_info", "_card_load", "InitCARD2", "StartCARD2",
                       "_card_write", "_card_read", "_new_card"}
 OVERLAY_RUNTIME = {
+    "TITLE2": {"mData": (0x8015E5F0, 4)},
     "MOVIE": {"cardPatchReturn": (0x8014C320, 16)},
     "INIT": {
         "CameraGlobal0": (0x8016EDC0, 2),
@@ -1722,8 +1909,9 @@ OVERLAY_RUNTIME = {
         "mLevelInitSounds": (0x8016FEB8, 4 + 8 * 4),
         "gLevelAmbientObjectSounds": (0x801706F0, 4 + 8 * 6),
     },
-    "MENU": {"mMenuStringTable": (0x8014FF60, 120 * 4)},
-    "MENU2": {"mMenuStringTable": (0x8014FA50, 120 * 4)},
+    "MENU": {"mSelectionRect": (0x8014FC48, 24), "mMenuStringTable": (0x8014FF60, 120 * 4)},
+    "MENU2": {"mCursorTarget": (0x8014F738, 8), "mCursorCurrent": (0x8014F740, 8),
+              "mCursorStep": (0x8014F748, 8), "mMenuStringTable": (0x8014FA50, 120 * 4)},
 }
 
 
@@ -1978,8 +2166,16 @@ INIT_ALIASES = {
     "Sf3InitNpcFinishRole": "NPCResetToPathStart",
 }
 LEVEL_ALIASES = {
-    "MENU": {"menuPointerTable_8014FF60": "mMenuStringTable"},
-    "MENU2": {"menuPointerTable_8014FF60": "mMenuStringTable"},
+    "MOVIE": {"gNumDecodingBuffers": "D_8014AEEC", "movieStreamBufferSectorCount": "D_8014AF04",
+              "gEndOfFrameFlag": "D_8014AF1A", "movieOpenFlag": "D_8014AF10"},
+    **{menu: {"menuPointerTable_8014FF60": "mMenuStringTable", "menuUpdateSliderPrimitive": "InterfacePlaceQuad",
+              "menuState_00B80": "gPlayerInfo", "menuPlayerActor_8012D79C": "gPlayerInfo",
+              "menuState_1F44": "gPlayerInfo", "menuDisplay": "gTextCamera",
+              "menuDeletePrimitive": "EGSDisplayDeletePoly", "MenuCallee_1F44": "WeaponGetNextID",
+              **specific}
+       for menu, specific in (("MENU", {"MenuCallee_801479A8": "iSetTargetRect"}),
+                              ("MENU2", {"MenuCallee_801479A8": "iSetSelection", "menuState_8012D79C": "gPlayerInfo",
+                                         "menu2CurrentMapSection": "MenuFunction_00B80"}))},
     "AFRICA1": {
         "sf3_fog_africa1_gate_word": "gSaveContinueFlag",
         "sf3_fog_africa1_actor_slot": "gPlayerInfo",
@@ -2260,6 +2456,7 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
     names.update(replay)
     resident.update(interface)
     movie = {}
+    init_exports = {}
     for file, base in bases.items():
         image = images[file] if images is not None else None
         check_overlay_runtime(Path(file).stem, base, layout["files"][file]["sections"], image)
@@ -2268,16 +2465,24 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
         if file == "BIN/MOVIE.OVL":
             cards, local, replay = movie_card_inputs(overlays, base, image is not None)
             members, extra, spans, wrappers = movie_card_members(overlays, base, image is not None, resident)
-            objects.extend(cards + members)
+            press, decoder, press_data = movie_press_link.inputs(objects, base, image, resident)
+            objects.extend(cards + members + press)
             imports = {**resident, **local, **extra}
+            if image is None:
+                imports.update(decoder)
             names.update(replay | spans)
         linked, exports = link(Path(file).stem, objects, imports, image, base)
         if file == "BIN/MOVIE.OVL":
+            if (any(exports.get(k) != v for k, v in press_data.exports.items())
+                    or image is not None and any(exports.get(k) != v for k, v in decoder.items())):
+                raise ValueError("Missing MOVIE decoder provider")
             if any(exports.get(k) != v for k, v in wrappers.items()):
                 raise ValueError("Missing MOVIE memory card wrapper")
             movie = controller_import(main, {**extra, **exports})
-        if file == init_file and any(exports.get(INIT_IMPORTS[k]) != v for k, v in reverse.items()):
-            raise ValueError("MAIN import missing from final INIT link")
+        if file == init_file:
+            if any(exports.get(INIT_IMPORTS[k]) != v for k, v in reverse.items()):
+                raise ValueError("MAIN import missing from final INIT link")
+            init_exports = exports
         names.update(linked)
     # Other overlays see only the first resident closure, never MOVIE's exports.
     final, exports = link("MAIN", main, {**interface, **reverse, **movie}, original, 0x80010000 - 2048, boundaries)
@@ -2285,6 +2490,8 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
             or any(exports.get(k) != v for k, v in resident.items() if k not in interface)):
         raise ValueError("Controller link lost resident providers")
     names.update(final)
+    from link_bnr import link_modules
+    names.update(link_modules(images, ROOT / "local/build", resident, init_exports))
     return names
 
 

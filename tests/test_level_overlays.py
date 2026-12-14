@@ -17,6 +17,25 @@ import overlay_progress as progress
 
 
 class LevelOverlayTests(unittest.TestCase):
+    def test_africa2_class_requires_live_boulder_models_and_exclusive_owner(self):
+        world = bytearray(0x190)
+        struct.pack_into("<12I", world, 0, 0, 0, 3, 3, 0, 0, 0, 0x30, 0x6C, 0, 0, 0)
+        for index, name in enumerate((b"BOULD.TMD", b"BOULDB.TMD", b"BOULDC.TMD")):
+            offset = 0x160 + 16 * index
+            struct.pack_into("<HHI", world, 0x30 + 20 * index, 112, 0, offset)
+            struct.pack_into("<I", world, 0x6C + 76 * index, index)
+            world[offset:offset + len(name)] = name
+        dlf = struct.pack("<4I", len(world) + 16, 0, 0, 16) + world
+        entries = [None, None, ("DLF.RFF", 1, 1)]
+        fog = bytes(2048) + dlf.ljust(2048, b"\0")
+        matcher.verify_africa2_dispatch_class("FOG/AFRICA2.FOG", "AFRICA2.OVL", entries, fog)
+        with self.assertRaisesRegex(ValueError, "competing owner"):
+            matcher.verify_africa2_dispatch_class("FOG/JUNGLE3.FOG", "JUNGLE3.OVL", entries, fog)
+        without_use = bytearray(fog)
+        struct.pack_into("<I", without_use, 2048 + 16 + 0x6C, 1)
+        with self.assertRaisesRegex(ValueError, "all three packed AFRICA2 boulders"):
+            matcher.verify_africa2_dispatch_class("FOG/AFRICA2.FOG", "AFRICA2.OVL", entries, without_use)
+
     def test_partitions_unique_modules_without_data_or_copy_credit(self):
         units = progress.level_overlay_units()
         self.assertEqual(sum(row["size"] for row in units), 9748)

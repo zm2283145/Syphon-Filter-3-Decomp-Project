@@ -248,6 +248,31 @@ reserves them as `NOLOAD` storage, without counting them as code or
 recovered data. The two 27-entry movie sector tables and 30-entry move
 queues likewise supply runtime addresses only.
 
+The CD stream ring uses the original CDROM and C_005 storage declarations,
+including a two-byte sector offset and the interrupt flag shared with MOVIE.
+The BIOS mode word and the two 16-byte callback workspaces are separate.
+`VectorNormal` calls `VectorNormalSS+48`; `CD_init` installs the handler
+at `CD_set_test_parmnum+12`. Both offsets follow original member exports,
+not the distance between functions after linking. The five `PadInfoAct`
+branches also require the original PADENTRY table relocations. MENU and
+MENU2 call the resident `InterfacePlaceQuad`; the MOVIE setters and frame
+wait use only their own linked data exports.
+
+The MOVIE decoder uses three retained LIBPRESS text ranges and a private
+read-only pool. These support authored callers but do not add SDK units.
+The two menu banks use separate cursor records and setters. Only TITLE2
+owns the pointer slot at `0x8015E5F0` within its file.
+
+The SPU link checks the original SPU register and diagnostic sections,
+the allocation exports in S_M and the referenced S_INI data after its
+version header. DMA and transfer calls into other exports follow the
+original target and offset even where intervening functions were omitted.
+
+Native BNRs link separately at both proof bases. The private build compares
+the sections to the authenticated module files; source-only replay checks
+the same unit hashes at both bases. Run `match_bnr_modules.py` with
+`--image` and `--target-exe` to check packed-disc placements independently.
+
 For LIBCD, LIBPAD and LIBSPU, high and low relocations must agree on
 both symbol and addend. A section-relative pointer into a PAD routine
 stays inside that routine. In the SPU data section, offsets 16 and 20

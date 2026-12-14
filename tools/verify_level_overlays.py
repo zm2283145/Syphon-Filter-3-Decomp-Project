@@ -57,7 +57,7 @@ def records_from_fog(data, scope):
     return declared_sectors, entries
 
 
-def verify(image, out=None):
+def verify(image, out=None, check_placement=None):
     scope = json.loads(SCOPE.read_text(encoding="utf-8"))
     check(file_sha256(image), scope["image_sha256"], "retail image SHA256")
     disc = Disc(image)
@@ -102,6 +102,8 @@ def verify(image, out=None):
         check(struct.unpack_from("<I", payload)[0], module["first_word"], name + " first word")
         check(payload[code_end - 8:code_end], b"\x08\x00\xe0\x03\0\0\0\0",
               name + " final JR RA / NOP")
+        if check_placement is not None:
+            check_placement(path, name, entries, fog)
         seen.add(name)
         if out:
             out.mkdir(parents=True, exist_ok=True)

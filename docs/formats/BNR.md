@@ -63,6 +63,11 @@ reported by module-relative file offset, not a retail virtual address. The BNR m
 rebuilds each recovered function at two synthetic addresses in the same MIPS jump region
 and verifies that both yield the original bytes. To check the native packed placement,
 dispatcher and call bindings as well, run `python tools/match_bnr_modules.py --image IMAGE --target-exe EXE`.
+`tools/link_bnr.py` also checks combined allocations against the packed retail
+modules at both proof bases. It accepts verified MAIN and INIT export maps,
+keeps same-module calls local, and excludes inherited `OBJ_SCEN` and copies of
+the same module from the linked units. BNR objects with GP-relative relocations
+are not included in this combined link.
 Declared MAIN BSS word stores must also match their native LUI/SW pair and fall within
 the retail BSS range; the store targets do not receive data credit.
 Declared indexed word loads verify the scaling and address instructions against the
