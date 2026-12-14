@@ -156,6 +156,17 @@ class CombinedLinkTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             sdk_object(row, routine)
 
+    def test_cd_bios_register_fields_require_the_original_section_export(self):
+        row = dict(symbol="CD_vol", library="LIBCD.LIB", size=8)
+        defs = {1: ("CD_vol", 61442, 0), 2: ("CD_intstr", 61443, 172)}
+        field = (("op", 44), ("const", 716), ("secbase", 61443))
+        routine = (bytes(8), [(0, 82, field), (4, 84, field)], {}, defs)
+        self.assertEqual(sdk_object(row, routine), (struct.pack("<II", 0, 544),
+                         [(0, 5, "CD_intstr"), (4, 6, "CD_intstr")]))
+        defs[2] = ("CD_intstr", 61443, 176)
+        with self.assertRaises(ValueError):
+            sdk_object(row, routine)
+
     def test_pitch_tables_rebase_both_pairs_into_shared_data_owner(self):
         row = dict(symbol="_spu_note2pitch", library="LIBSPU.LIB", size=16)
         base = ("secbase", 61443)

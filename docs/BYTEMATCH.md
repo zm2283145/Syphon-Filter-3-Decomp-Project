@@ -155,6 +155,14 @@ restore path. MAIN's `gameSysTable` record 1 points to INIT at file offset
 `0xA918` (`InitFunction_0A790`), which calls MAIN's `SysPostMessage`.
 The two images cannot claim that cycle from isolated address matches.
 
+The LIBCD BIOS check relocates the original `.data` and compares the 792
+bytes from `CD_cbsync` through the end of `CD_intstr` with retail. The
+preceding eight-byte SDK tag differs between 4.4 and 4.5 and is not part
+of this comparison. The BIOS pointer at section offset 748 targets the
+48-byte section reservation, not the separate `StMode` symbol. The CD
+volume and sector routines use fields within `CD_intstr`; `CdMix` now
+resolves through `CD_vol`, allowing the memory-card stereo setting to link.
+
 Other multi-section objects, unconverted SDK members, relocatable BNRs (including
 on-disc-only `OBJ_SCEN`), level scripts and the opaque span receive no
 combined credit from isolated checks.

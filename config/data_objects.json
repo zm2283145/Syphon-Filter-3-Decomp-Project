@@ -11193,16 +11193,15 @@
         "D_8010ECD8": "0x8010ECD8",
         "D_8010ECCC": "0x8010ECCC",
         "D_8010EC24": "0x8010EC24",
-        "D_8012016C": "0x8012016C",
         "D_80146210": "0x80146210",
-        "D_8011FEAD": "0x8011FEAD",
-        "D_8011FE9C": "0x8011FE9C",
-        "D_8011FEA8": "0x8011FEA8",
+        "CD_mode": "0x8011FEAC",
+        "CD_status": "0x8011FE9C",
+        "CD_pos": "0x8011FEA8",
         "D_8010EDC8": "0x8010EDC8"
       },
       "sf2_prototype_name": "CD_intstr",
       "sf2_prototype_address": "0x80116570",
-      "provenance": "Same layout as the SF2 prototype object (non-pointer words identical, pointer slots relocated); extent to the next prototype symbol."
+      "provenance": "LIBCD BIOS .data +172 to +800. The original relocations at +744 through +764 reference .data +740, .bss, CD_com (CD_mode+1), CD_status, CD_pos and .rdata +504."
     },
     {
       "name": "SQRT",

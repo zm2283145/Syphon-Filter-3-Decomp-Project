@@ -11,10 +11,9 @@ extern char D_8010ECEC[];
 extern char D_8010ECF8[];
 extern char D_8010ED04[];
 extern char D_8010EDC8[];
-extern char D_8011FE9C[];
-extern char D_8011FEA8[];
-extern char D_8011FEAD[];
-extern char D_8012016C[];
+extern unsigned int CD_status[1];
+extern unsigned int CD_pos[1];
+extern unsigned char CD_mode[4];
 extern char D_80146210[];
 
 unsigned int CD_intstr[157] = {
@@ -53,8 +52,8 @@ unsigned int CD_intstr[157] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x1F801800, 0x1F801801, 0x1F801802, 0x1F801803,
-    0x1F801020, 0x1F801C00, 0x00000000, (unsigned int)D_8012016C,
-    (unsigned int)D_80146210, (unsigned int)D_8011FEAD, (unsigned int)D_8011FE9C, (unsigned int)D_8011FEA8,
+    0x1F801020, 0x1F801C00, 0x00000000, (unsigned int)&CD_intstr[142],
+    (unsigned int)D_80146210, (unsigned int)&CD_mode[1], (unsigned int)CD_status, (unsigned int)CD_pos,
     (unsigned int)D_8010EDC8, 0x1F801018, 0x1F8010F0, 0x1F8010B0,
     0x1F8010B4, 0x1F8010B8, 0x00000000, 0x00000000,
     0x00000000,

@@ -122,6 +122,7 @@ RUNTIME = {
     "GsIDMATRIX2": (0x80141430, 32),
     "GsWSMATRIX": (0x80141450, 32),
     "gChannelStatus": (0x80145AC0, 24 * 72),
+    "D_80146210": (0x80146210, 48),  # LIBCD BIOS section allocation, not StMode.
     "gAutoFreeState": (0x80146258, 24),
     "gEnvelopeStatus": (0x80146270, 24 * 2),
     "gEventList": (0x801462A0, 32 * 36),
@@ -422,6 +423,11 @@ SDK_REFERENCES = {
     "CdLastPos": ("LIBCD.LIB", {"CD_pos"}),
     "CdSyncCallback": ("LIBCD.LIB", {"CD_cbsync"}),
     "CdReadyCallback": ("LIBCD.LIB", {"CD_cbready"}),
+    "CD_flush": ("LIBCD.LIB", {"CD_intstr"}),
+    "CD_vol": ("LIBCD.LIB", {"CD_intstr"}),
+    "CD_initvol": ("LIBCD.LIB", {"CD_intstr"}),
+    "CD_getsector": ("LIBCD.LIB", {"CD_intstr"}),
+    "CD_getsector2": ("LIBCD.LIB", {"CD_intstr"}),
     "SpuSetTransferCallback": ("LIBSPU.LIB", {"_spu_transferCallback"}),
     "_spu_note2pitch": ("LIBSPU.LIB", {"_spu_isCalled"}),
     "SpuSetVoiceNote": ("LIBSPU.LIB", {"_spu_RXX", "_spu_voice_centerNote"}),
@@ -445,6 +451,10 @@ SDK_REFERENCES = {
 
 
 SDK_CALLS = {
+    "CdFlush": {"CD_flush"},
+    "CdMix": {"CD_vol"},
+    "CdGetSector": {"CD_getsector"},
+    "CdGetSector2": {"CD_getsector2"},
     "SpuSetVoiceNote": {"_spu_note2pitch"},
     "SpuSetVoiceAttr": {"_spu_note2pitch", "_spu_FsetRXXa"},
     "sprintf": {"strlen", "memchr", "memmove"},
@@ -504,6 +514,12 @@ def sdk_object(row, routine):
             elif expr[0] == "secbase" and name == "sprintf":
                 symbol = SPRINTF_FIELDS[expr[1], addend]
                 addend = 0
+            elif expr == ("secbase", 61443) and "CD_intstr" in tables:
+                if (("CD_intstr", 61443, 172) not in defs.values() or addend % 4
+                        or not (716 <= addend <= 740 or 768 <= addend <= 784)):
+                    raise ValueError(f"Unsupported BIOS field in {name}")
+                symbol = "CD_intstr"
+                addend -= 172
             elif expr == ("secbase", 61443) and name == "_spu_note2pitch" and addend in (0, 24):
                 symbol = "_spu_isCalled"
                 addend += 16
@@ -567,6 +583,31 @@ def check_sprintf(member, image):
         raise ValueError("Incorrect sprintf data placement")
 
 
+def check_cd_bios(member, image):
+    match_sdk.verify_data_alignment(member, image)
+    section = member.obj.sections[61443]
+    bss = member.obj.sections[61446]
+    address, size = RUNTIME["D_80146210"]
+    if (section.name != ".data" or len(section.data) != 800 or bss.name != ".bss"
+            or bss.bss != size or bss.data or bss.patches):
+        raise ValueError("Invalid LIBCD BIOS sections")
+    bases = {61441: 0x8010EBD0, 61443: 0x8011FE88, 61446: address}
+    data = bytearray(section.data)
+    for pos, kind, expr in section.patches:
+        delta = 0
+        if expr[0] == ("op", 44) and expr[1][0] == "const":
+            delta, expr = expr[1][1], expr[2]
+        if kind != 16 or expr[0] != "secbase" or expr[1] not in bases or pos % 4:
+            raise ValueError("Unexpected LIBCD BIOS data relocation")
+        struct.pack_into("<I", data, pos, bases[expr[1]] + delta)
+    offset = bases[61443] - 0x8000F800
+    # The separate eight-byte PsyQ version tag precedes CD_cbsync.
+    if (("CD_cbsync", 61443, 8) not in member.obj.xdefs.values()
+            or section.patches.count((748, 16, ("secbase", 61446))) != 1
+            or image[offset + 8:offset + len(data)] != data[8:] or image.count(data[8:]) != 1):
+        raise ValueError("Incorrect LIBCD BIOS data placement")
+
+
 def check_spu_tables(members, image):
     init = members["S_INI"].obj
     pitch = members["S_N2P"].obj.sections[61443]
@@ -602,6 +643,8 @@ def sdk_inputs(matches, keys, data, image):
         table = match_sdk.library_routines(root)
         member, = [m for m in psyq_lib.parse_lib((root / "LIBC.LIB").read_bytes()) if m.name == "SPRINTF"]
         check_sprintf(member, image)
+        bios, = [m for m in psyq_lib.parse_lib((root / "LIBCD.LIB").read_bytes()) if m.name == "BIOS"]
+        check_cd_bios(bios, image)
         for (library, module), symbols in SDK_STORAGE.items():
             members = {m.name: m for m in psyq_lib.parse_lib((root / library).read_bytes())}
             check_sdk_storage(members[module].obj, symbols)
