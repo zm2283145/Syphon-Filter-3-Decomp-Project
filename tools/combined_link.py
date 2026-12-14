@@ -14,7 +14,9 @@ import match_overlay_data
 import match_overlay_sdk
 import match_sdk
 import match_shared
+import main_sdk_private
 import psyq_lib
+import sdk_tags
 
 BUILD = ROOT / "local/build/combined"
 GP = 0x80121938
@@ -190,7 +192,9 @@ RUNTIME = {
     "gTerrainCacheFreeBlocks": (0x801226CC, 4),
     "gTerrainCacheInactiveBlocks": (0x801226DC, 4),
     "gSectorsPerBlock": (0x801226E8, 4),
+    "streamCdPosition": (0x801226EC, 4),
     "sf3_stream_run_head": (0x801226F4, 4),
+    "cdResult": (0x801226F8, 8),
     "sf3_stream_pause_head": (0x80122708, 4),
     "D_8012270C": (0x8012270C, 8),
     "sf_text_window_rect": (0x80122714, 8),
@@ -207,6 +211,11 @@ RUNTIME = {
     "ssScriptCount": (0x80122774, 2),
     "ssCurrentScript": (0x8012277C, 4),
     "gTrackBase": (0x80122784, 4),
+    "CueNextRead": (0x80122790, 4),
+    "CueNextWrite": (0x80122794, 4),
+    "gStartPos": (0x80122798, 4),
+    "gEndPos": (0x8012279C, 4),
+    "gIndex": (0x801227A0, 4),
     "sf3_xa_callback_context_word": (0x801227A4, 4),
     "sf3_xa_callback_argument_word": (0x801227A8, 4),
     "D_801227AC": (0x801227AC, 16),
@@ -324,6 +333,8 @@ RUNTIME = {
     "GsOUT_PACKET_P": (0x80142EDC, 4),
     "DSTACK": (0x80142EEC, 128),
     "PadPortStorage": (0x80142F6C, 624),
+    "TheCue": (0x801455F0, 8 * 32),
+    "sf_xa_sector_header": (0x801456F0, 16 * 4),
     "gChannelStatus": (0x80145AC0, 24 * 72),
     "PadMainStorage": (0x801461E0, 32),
     "PadCmdStorage": (0x80146200, 16),
@@ -365,6 +376,12 @@ RUNTIME_FIELDS = {
     },
 }
 ALIASES = {
+    "sf_xa_word_8011F398": "sf_xa_position_word",
+    "sf3_cd_error": "cdError",
+    "sf3_stream_cd_result": "cdResult",
+    "gStreamReqListRun": "sf3_stream_run_head",
+    "gStreamReqListPause": "sf3_stream_pause_head",
+    "gCurrentStreamReq": "sf3_current_stream_request",
     "sf_sys_alt_flag_80121B78": "titleFlagA_80121B78",
     "sf3_hog_store_cd_footer": "titleFlagA_80121B78",
     "sf_level_bits_801223FC": "gLevelIsGabe",
@@ -713,6 +730,7 @@ SPRINTF_FIELDS = {
     (61441, 40): "jtbl_8010E460",
 }
 SDK_LABELS = {
+    "BIOS_text_0000": (612, 868, 944, 1072, 1200),
     "Gssub_make_matrix": (124, 148, 172, 192),
     "sprintf": (708, 720, 732, 776, 864, 1152, 1408, 1428, 1440, 1704, 1736, 1876, 1928),
     "SpuSetCommonAttr": (*range(88, 152, 8), *range(280, 344, 8)),
@@ -736,7 +754,23 @@ PADIF_DATA = {"gPanTable", "_padChanStart", "_padFixResult", "_padFuncClrCmdNo",
               "_padFuncSendAuto", "_padFuncSetGunPort", "_padGunExec", "_padInfoDir",
               "_padModeMtap", "_padSioChan"}
 
+BIOS_COMMON = {"CD_mode", "CD_comstr", "CD_intstr", "D_80146210", "D_8010ED0C", "D_8010ED1C"}
+BIOS_CALLBACKS = {"CD_cbsync", "CD_cbready"}
+BIOS_CALLS = {"VSync", "printf", "puts", "CheckCallback", "BIOS_text_0000", "CD_flush"}
 SDK_REFERENCES = {
+    "CheckCallback": ("LIBETC.LIB", {"sdk_static_8011EA6C"}),
+    "BIOS_text_0000": ("LIBCD.LIB", {"CD_debug", "CD_status", "CD_status1", "CD_nopen",
+                                      "CD_mode", "CD_comstr", "CD_intstr", "D_80146210",
+                                      "D_8010ED38", "D_8010ED44", "D_8010ED60", "D_8010ED74",
+                                      "jtbl_8010ED80"}),
+    "CD_sync": ("LIBCD.LIB", BIOS_COMMON | BIOS_CALLBACKS | {"D_8010ED94"}),
+    "CD_ready": ("LIBCD.LIB", BIOS_COMMON | BIOS_CALLBACKS | {"D_8010ED9C"}),
+    "CD_cw": ("LIBCD.LIB", BIOS_COMMON | BIOS_CALLBACKS |
+              {"CD_debug", "CD_pos", "D_8010EDA8", "D_8010EDB0", "D_8010EDC0"}),
+    "CD_datasync": ("LIBCD.LIB", BIOS_COMMON | {"D_8010EE18"}),
+    "CD_set_test_parmnum": ("LIBCD.LIB", BIOS_CALLBACKS | {"CD_intstr", "D_80146210"}),
+    **{name: ("LIBCD.LIB", {"CD_cbsync", "CD_status", "CD_read_dma_mode"})
+       for name in ("CdControl", "CdControlF", "CdControlB")},
     "GsSetFlatLight": ("LIBGS.LIB", {"GsLIGHTWSMATRIX", "_LC"}),
     "ReadInitPadFlag": ("LIBAPI.LIB", {"padIntFunc"}),
     "setRC2wait": ("LIBPAD.LIB", {"_startTime", "_waitTime"}),
@@ -820,6 +854,18 @@ SDK_REFERENCES = {
 
 
 SDK_CALLS = {
+    "BIOS_text_0000": {"printf", "puts"},
+    "CD_sync": BIOS_CALLS,
+    "CD_ready": BIOS_CALLS,
+    "CD_cw": BIOS_CALLS | {"CD_sync"},
+    "CD_datasync": {"printf", "puts", "VSync", "CD_flush"},
+    "CD_set_test_parmnum": {"BIOS_text_0000"},
+    "CdSync": {"CD_sync"},
+    "CdReady": {"CD_ready"},
+    "CdDataSync": {"CD_datasync"},
+    "CdControl": {"CD_cw"},
+    "CdControlF": {"CD_cw"},
+    "CdControlB": {"CD_cw", "CD_sync"},
     "GsSetFlatLight": {"SetColorMatrix", "SquareRoot0"},
     "PadStartCom": {"_padStartCom"},
     "_padStartCom": {"ChangeClearRCnt", "EnterCriticalSection", "ExitCriticalSection", "SysDeqIntRP", "SysEnqIntRP"},
@@ -870,7 +916,10 @@ def sdk_object(row, routine):
     if (library and row["library"] != library
             or len(raw) != row["size"] or not patches):
         raise ValueError(f"Unexpected SDK extent or missing patches: {name}")
-    text, = [(sec, off) for n, sec, off in defs.values() if n == name]
+    if name == "BIOS_text_0000":
+        text = (61442, 0)
+    else:
+        text, = [(sec, off) for n, sec, off in defs.values() if n == name]
     calls = SDK_CALLS.get(name, set())
     return translate_patches(name, library, row.get("module"), routine, text, tables, calls)
 
@@ -891,6 +940,13 @@ def translate_patches(name, library, module, routine, text, tables, calls):
             addend = expr[1][1] * (1 if expr[0][1] == 44 else -1)
             expr = expr[2]
         target = None
+        if (library == "LIBCD.LIB" and module == "BIOS" and kind == 0x4A
+                and expr == ("secbase", text[0]) and not text[1] <= addend < text[1] + len(raw)):
+            # The 4.5 prefix is eight bytes longer; later 4.4 exports move again.
+            target = {0: "BIOS_text_0000", 1372: "CD_sync", 3896: "CD_flush"}.get(addend)
+            if target not in calls or (addend and (target, text[0], addend) not in defs.values()):
+                raise ValueError(f"Unverified BIOS target in {name}")
+            addend = 0
         if (library == "LIBPAD.LIB" and expr == ("secbase", text[0])
                 and not text[1] <= addend < text[1] + len(raw)):
             # The retail link omits some intervening exports. Rebase at the
@@ -953,12 +1009,27 @@ def translate_patches(name, library, module, routine, text, tables, calls):
             elif expr[0] == "secbase" and name == "sprintf":
                 symbol = SPRINTF_FIELDS[expr[1], addend]
                 addend = 0
+            elif name == "CheckCallback" and expr == ("secbase", 61443) and addend == 90:
+                symbol = "sdk_static_8011EA6C"
+            elif module == "SYS" and library == "LIBCD.LIB" and expr == ("secbase", 61443) and not addend:
+                symbol, addend = "CD_read_dma_mode", 12
+            elif module == "BIOS" and library == "LIBCD.LIB" and expr == ("secbase", 61441):
+                symbol = "jtbl_8010ED80" if addend == 432 else f"D_{0x8010EBD0 + addend:X}"
+                addend = 0
+            elif module == "BIOS" and library == "LIBCD.LIB" and expr == ("secbase", 61446):
+                if addend not in (0, 8, 16, 24, 28, 32):
+                    raise ValueError("Unexpected BIOS BSS offset")
+                symbol = "D_80146210"
             elif expr == ("secbase", 61443) and "CD_intstr" in tables:
-                if (("CD_intstr", 61443, 172) not in defs.values() or addend % 4
-                        or not (716 <= addend <= 740 or 768 <= addend <= 784)):
-                    raise ValueError(f"Unsupported BIOS field in {name}")
-                symbol = "CD_intstr"
-                addend -= 172
+                if addend >= 172:
+                    if addend not in (172, 204, 332, 460, 588, 688, 741) and not (
+                            addend % 4 == 0 and (716 <= addend <= 740 or 768 <= addend <= 784)):
+                        raise ValueError(f"Unsupported BIOS field in {name}")
+                    base = 172
+                else:
+                    base = 36 if addend == 37 else addend
+                symbol, = [n for n, sid, off in defs.values() if sid == 61443 and off == base and n in tables]
+                addend -= base
             elif expr == ("secbase", 61443) and name == "_spu_note2pitch" and addend in (0, 24):
                 symbol = "_spu_isCalled"
                 addend += 16
@@ -1167,10 +1238,36 @@ def check_spu_tables(members, image):
             raise ValueError(f"Unexpected {module} switch labels")
 
 
+def check_cd_controls(root, image):
+    for library, member, base, length in (("LIBCD.LIB", "SYS", 0x8011FB8C, 128),
+                                          ("LIBETC.LIB", "INTR", 0x8011EA6C, 4288)):
+        obj, = [m.obj for m in psyq_lib.parse_lib((root / library).read_bytes()) if m.name == member]
+        section = obj.sections[61443]
+        payload = section.data[:length]
+        if (section.name != ".data" or len(payload) != length or any(p[0] < length for p in section.patches)
+                or image.count(payload) != 1 or image.find(payload) != base - 0x8000F800):
+            raise ValueError(f"Incorrect {library} {member} data")
+
+
+def cd_prefix(addresses, image):
+    manifest = json.loads((ROOT / "config/sdk_functions.json").read_text())
+    modules, _ = main_sdk_private.validate_private_modules(manifest)
+    module = dict(modules[main_sdk_private.CD_BIOS])
+    obj = match_overlay_sdk.original_object(module, sdk_tags.library_dir())
+    module["external_bindings"] = {name: hex(addresses[name]) for name in obj.xrefs.values()}
+    owners = json.loads((ROOT / "config/data_objects.json").read_text())["objects"]
+    match_overlay_sdk.verify_object(module, obj, image[0x800:])
+    main_sdk_private.verify_cd_bios(module, obj, image[0x800:], {r["name"]: r for r in owners})
+    text = obj.sections[61442]
+    return text.data[:1380], [p for p in text.patches if p[0] < 1380], obj.xrefs, obj.xdefs
+
+
 def sdk_inputs(matches, keys, data, image):
     """Private links contain original LIB text. CI can replay only their symbol interface."""
     approved = json.loads((ROOT / "config/sdk_link_exports.json").read_text())["symbols"]
     rows = [r for r in matches if r.get("sdk") and "module" in r and "object_text_offset" not in r]
+    prefix, = [r for r in matches if r["name"] == "BIOS_text_0000"]
+    rows.append(dict(prefix, symbol=prefix["name"]))
     if ([r["symbol"] for r in rows if r["symbol"] in approved] != approved
             or not (SDK_REFERENCES.keys() | SDK_CALLS.keys()) <= {r["symbol"] for r in rows}):
         raise ValueError("Invalid SDK link inventory")
@@ -1179,6 +1276,7 @@ def sdk_inputs(matches, keys, data, image):
     check_pad_data(data, image, root)
     if private:
         table = match_sdk.library_routines(root)
+        check_cd_controls(root, image)
         vsync, = [m for m in psyq_lib.parse_lib((root / "LIBETC.LIB").read_bytes()) if m.name == "VSYNC"]
         check_vsync_storage(vsync.obj, image)
         check_gte_storage({m.name: m for m in psyq_lib.parse_lib((root / "LIBGTE.LIB").read_bytes())}, image)
@@ -1196,6 +1294,7 @@ def sdk_inputs(matches, keys, data, image):
     addresses = {r["symbol"]: r["address"] for r in data if r["recovered"] and "address" in r}
     addresses.update({n: RUNTIME[n][0] for n in PAD_BSS.values()})
     addresses["D_80146920"] = RUNTIME["D_80146920"][0]
+    addresses["D_80146210"] = RUNTIME["D_80146210"][0]
     for symbols in SDK_STORAGE.values():
         addresses.update({name: RUNTIME[name][0] for name in symbols})
     addresses.update({r["symbol"]: int(r["address"], 16) for r in rows})
@@ -1206,7 +1305,7 @@ def sdk_inputs(matches, keys, data, image):
     for row in rows:
         name = row["symbol"]
         if private:
-            routine = table[row["library"], row["module"], name]
+            routine = cd_prefix(addresses, image) if name == "BIOS_text_0000" else table[row["library"], row["module"], name]
             if (not routine[1]) != (name in approved):
                 raise ValueError(f"Changed SDK relocation inventory: {name}")
         if name not in approved and name not in SDK_REFERENCES and name not in SDK_CALLS:

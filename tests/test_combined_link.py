@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from combined_link import (Object, Table, check_overlay_runtime, check_sdk_storage, closed, complete_tables,
                            controller_import,
                            export_data_fields, init_imports, main_views, movie_card_inputs, referenced_symbols,
-                           movie_card_members, sdk_object, sdk_payload, share_vector, switch_table,
+                           movie_card_members, sdk_object, sdk_payload, share_vector, switch_table, translate_patches,
                            verify_completion)
 from elf32 import read_elf, write_text_elf
 from psyq_lib import parse_obj
@@ -20,6 +20,20 @@ def obj(address, name, imports):
 
 
 class CombinedLinkTests(unittest.TestCase):
+    def test_bios_calls_rebase_at_prefix_and_moved_exports(self):
+        defs = {1: ("CD_flush", 61442, 3896)}
+        patches = [(0, 74, ("secbase", 61442)), (4, 74, (("op", 44), ("const", 3896), ("secbase", 61442)))]
+        routine = bytes(8), patches, {}, defs
+
+        def translate():
+            return translate_patches("CD_ready", "LIBCD.LIB", "BIOS", routine, (61442, 2012),
+                                     set(), {"BIOS_text_0000", "CD_flush"})
+
+        self.assertEqual(translate(), (bytes(8), [(0, 4, "BIOS_text_0000"), (4, 4, "CD_flush")]))
+        defs[1] = ("CD_flush", 61442, 3904)
+        with self.assertRaises(ValueError):
+            translate()
+
     def test_menu_runtime_cannot_extend_into_data_or_past_its_image(self):
         base = 0x80146950
         for target, start in (("MENU", 0x8014FF60), ("MENU2", 0x8014FA50)):

@@ -195,6 +195,15 @@ its 96-byte switch table. Pickup initialization clears four locked
 and 25 ordinary string entries. Save restoration uses 30 frames of
 36 bytes each. None of those runtime arrays add data credit.
 
+The CD link combines the pinned PsyQ 4.5 BIOS prefix with PsyQ 4.4
+exports. The prefix is eight bytes longer than the 4.4 version, so
+section-relative calls to the prefix, `CD_sync` and `CD_flush` resolve
+through their individual providers. The five-case table at `0x8010ED80`
+uses the 4.5 labels. `CheckCallback` reads the verified INTR data prefix;
+the three `CdControl` variants use the 128-byte SYS table inside
+`CD_read_dma_mode`. XA playback wraps eight 32-byte cues immediately
+before its 16-word sector header.
+
 For LIBCD, LIBPAD and LIBSPU, high and low relocations must agree on
 both symbol and addend. A section-relative pointer into a PAD routine
 stays inside that routine. In the SPU data section, offsets 16 and 20
