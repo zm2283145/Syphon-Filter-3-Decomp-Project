@@ -59182,6 +59182,46 @@
         "single-use int temporary 'y = pathInfo[point].y; obj->move->h106 = y;' for retail's lh (direct: 3 words)",
         "wait counter spelled out through the word view of the w24 union ('(w24.w >> 8) & 0x1F' test and masked increment) although the wait bitfield exists (bitfield test or ++: 5160 B)"
       ]
+    },
+    {
+      "name": "NPCTakeShot",
+      "address": "0x80086388",
+      "size": 1376,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/npc_take_shot.c",
+      "linker_symbols": {
+        "gPlayerInfo": "0x8012D79C",
+        "gPlayer2Info": "0x8012DD30",
+        "gLevData2": "0x80122414",
+        "gExeTick": "0x80122354",
+        "gWeaponInfo": "0x80132B80",
+        "gameObjectsInfo": "0x80121BFC",
+        "gGobjArray": "0x80121C00",
+        "WeaponGetPlayerFireRate": "0x800681A4",
+        "GameSysIsTime": "0x8002D2A0",
+        "NPCSoundGobj": "0x8007B00C",
+        "NPCSetLOSFirstSeen": "0x8007E12C",
+        "WeaponSubRound": "0x800668F0",
+        "sf_func_8004F2F8": "0x8004F2F8",
+        "EGSAnimGunFlash2": "0x800170C0",
+        "SysSoundSetShootingExciteLevel": "0x8009107C",
+        "DamageGOBJ": "0x8008DC04",
+        "rand": "0x800F6F60",
+        "CASRequestAction": "0x80043DC4",
+        "SysPostMessage": "0x8002B608",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027D88"
+      },
+      "target_sha256": "9109991b78fc43d90cfffdbbe3a979e74248d31a17dbe7b259c1879f3351143e",
+      "source_project": "sf3",
+      "name_source": "SYPHON.MAP-derived SF2 name NPCTakeShot (SF2 0x8007FF3C twin: same fire-rate/burst/hit/DamageGOBJ flow and callee set)",
+      "source_provenance": "Fresh C from the SF3 retail disassembly, claude match-ovl rounds 15-17 and 21; damage block uses SF2 claude-match-main-d iPlayerShoot recipe (round 2). FORCED 5 constructs; best natural form 3 words off (r15 tsV per-arm inline helper).",
+      "forced_match": [
+        "register hint 'register int32_t r asm(\"$2\")' on the far-arm result (without: 5 words)",
+        "no-op (int16_t) cast on the near damage bitfield load into d (keeps the bitfield extract out of d; both casts dropped: 1372 B)",
+        "no-op (int16_t) cast on the far damage bitfield load into d",
+        "single-use temporary 'ext = (int16_t)damage' passed to DamageGOBJ so the asm sits below the sll/sra (damage directly: 2 words)",
+        "empty asm use '__asm__ volatile (\"\" : : \"r\"(d))' so the near d does not die in 'damage = d' (without: 6 words)"
+      ]
     }
   ]
 }
