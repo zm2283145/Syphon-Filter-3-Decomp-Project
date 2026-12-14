@@ -1,5 +1,21 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## US leg and arm rotation after 78eea802
+
+`iBonesModRotateLeg` (`0x800C356C`, 1,760 bytes) and `iBonesModRotateArm`
+(`0x800C3C4C`, 1,328 bytes) occupy the contiguous interval between
+`iBonesModGetSkeletonState` and the still-uncredited dispatcher at
+`0x800C417C`. Its two leg calls (`0x800C47E0`, `0x800C4804`) and two arm
+calls (`0x800C4968`, `0x800C4984`) are the only external direct entries
+in MAIN code, excluding the documented animation HOG. Both bodies are
+unique. All 20 leg and 11 arm relocations agree with the native placements.
+
+The MIT SF2 team implementations and Claude's retained leg draft supplied
+the starting points. Both SF3 implementations use forced C with no emitting
+assembly. As in `movement_gobj_update_position.c`, an address-taken label
+keeps GCC from reusing the matrix pointer across `EGSQuatToMatrixRot`.
+The leg uses its actual scratch matrix, not a numeric stack address.
+
 ## US NPC line of sight after a6b99149
 
 `sf_func_8002B138` calls `NPCLosCheck` at `0x8002B4A4`. The complete

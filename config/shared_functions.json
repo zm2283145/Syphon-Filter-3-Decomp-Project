@@ -53505,6 +53505,64 @@
       "unowned_alignment_pad": {"bytes": 8}
     },
     {
+      "name": "iBonesModRotateLeg",
+      "address": "0x800C356C",
+      "size": 1760,
+      "source_path": "src/recovered/bones_mod_rotate_leg.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "GTEMath_VectorNormal": "0x80010B14",
+        "EGSMathFIXMul": "0x80010654",
+        "EGSMath_VectorGetModulusAndNormalize": "0x8002311C",
+        "EGSQuatFromAngleAxis": "0x800297F4",
+        "EGSQuatToMatrixRot": "0x800298C0",
+        "MulMatrix0": "0x800F9BC8",
+        "ApplyMatrixLV": "0x800F3C60",
+        "CompMatrixLV": "0x800F96E8"
+      },
+      "target_sha256": "c443afe2efc3ffc11ab75ef08aaa3acdf5790301e93aab90b9ae7de594e53735",
+      "source_project": "sf2",
+      "source_commit": "1a7b929740220801e08cde5a0c77e8b6a4e53850",
+      "source_provenance": "MIT SF2 src/recovered/sf2_bones_mod_rotate_leg.c (blob 2a89c5ef0bd8bdc42513495106b7ad08634aecea). Adapted via the retained Claude SF3 leg draft. Replaced emitting assembly with C. Unique US body; iBonesModRotateLegsAndArms calls it at 0x800C47E0 and 0x800C4804. All native bindings checked against existing SF3 links.",
+      "forced_match": [
+        "register bindings for bone indices, pointers, vector components and transformation arguments",
+        "empty constraints and memory barriers for load and store scheduling",
+        "address-taken compose label to end matrix pointer reuse",
+        "volatile accesses for mirrored translations and alternating halfword transfers",
+        "scratch layout and explicit bone table byte offsets",
+        "empty $30 clobber for saved-register ordering and LO input for the tilt product"
+      ]
+    },
+    {
+      "name": "iBonesModRotateArm",
+      "address": "0x800C3C4C",
+      "size": 1328,
+      "source_path": "src/recovered/bones_mod_rotate_arm.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "EGSMathFIXMul": "0x80010654",
+        "EGSMath_VectorGetModulusAndNormalize": "0x8002311C",
+        "EGSQuatFromAngleAxis": "0x800297F4",
+        "EGSQuatToMatrixRot": "0x800298C0",
+        "ApplyMatrixLV": "0x800F3C60",
+        "MulMatrix0": "0x800F9BC8",
+        "CompMatrixLV": "0x800F96E8"
+      },
+      "target_sha256": "b6b242a1ec22f0131c82178e4df089775fff9c838740c7831722f000359bd486",
+      "source_project": "sf2",
+      "source_commit": "1a7b929740220801e08cde5a0c77e8b6a4e53850",
+      "source_provenance": "MIT SF2 src/recovered/sf2_bones_mod_rotate_arm.c (blob a0f4219af299056dd805c919b8c9da44f23e6eb6). Replaced emitting assembly with C. Unique US body; iBonesModRotateLegsAndArms calls it at 0x800C4968 and 0x800C4984. All native bindings checked against existing SF3 links.",
+      "forced_match": [
+        "register bindings for bone indices, pointers, vector components and transformation arguments",
+        "empty constraints and memory barriers for load and store scheduling",
+        "address-taken compose label to end matrix pointer reuse",
+        "volatile accesses for mirrored translations and alternating halfword transfers",
+        "scratch layout and explicit bone table byte offsets"
+      ]
+    },
+    {
       "name": "DecDCTvlcBuild3",
       "address": "0x800C49BC",
       "size": 76,
