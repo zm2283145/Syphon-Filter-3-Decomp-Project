@@ -271,6 +271,10 @@ totalled as forced. `tools/audit_forced.py` checks the fields and, when the extr
 decodes every word in the ranges against the declared form. A lone `break` (`"original_inline_asm": "debug_break"`, one
 word per range) is treated like the stack switch on the same ground: gcc 2.7.2 C cannot emit it, and the SF2 prototype
 build calls `EGSDebugAssert` where SF3 retail has `break 255` in AllocateFromTerrainCache.
+Owner ruling 2026-12-13: instruction-emitting asm of this debug-assert/break kind counts as C with original inline
+asm and is credited; `debug_break` is final (no longer provisional). AllocateFromTerrainCache carries it for
+retail 0x800A4900 (`break 0,255`, word 0x00003FCD); its two other `break` words (0x800A4838, 0x800A4850) are the
+`--expand-div` divide traps emitted by the compiler path, not asm.
 
 ### BNR module-base references (indexed form)
 
