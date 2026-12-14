@@ -108,6 +108,25 @@ Element types are storage widths (`unsigned int`/`short`/`char`) unless the
 layout is known; the original struct declarations are still to be written.
 Unidentified data is not dumped as anonymous byte arrays: it stays unmatched.
 
+## US PsyQ scalar exports
+
+Five named exports fill 18 bytes between previously matched objects. The
+addresses below are storage addresses, not proof of the original C types.
+Use `tools/psyq_lib.py` on the private 4.4 archives to inspect the named
+members' `.data` exports and `.text` patches. The manifest pins each scalar
+separately. No adjacent export or section alignment earns additional credit.
+
+| Address | Export | Independent placement evidence |
+| --- | --- | --- |
+| `0x8011AA04` | `_qin` | LIBGPU SYS +376, between `GEnv` and `_qout`. The retained queue code has 21 HI/LO pairs for +376 and 20 for +380. All 82 patch words agree using `0x800F3A80` as the offset origin for this run only, not the base of the complete SYS member. |
+| `0x8011AA3C`, `0x8011AA40` | `GsADIVZ`, `GsADIVW` | LIBGS GLOBAL +0 and +4. The unrelocated 16-byte section occurs once and places `GsADIVH` at +6. |
+| `0x80120CE8` | `_stacksize` | LIBSN SNDEF +0. The eight-byte section occurs once and places `_ramsize` at +4. |
+| `0x80121114` | `_spu_env` | LIBSPU S_INI +108, after the 48-byte voice center-note table and before `_spu_isCalled`. `_SpuInit` +208/+212 constructs the address and stores zero there. |
+
+The remaining 26 runs (284 bytes) are zero-filled. Some coincide with
+section tails, but zero contents alone do not identify a source object.
+They remain in the denominator without credit.
+
 ## Display defaults embedded in text
 
 SF2 `c98527cc` identifies three display words after a return and its

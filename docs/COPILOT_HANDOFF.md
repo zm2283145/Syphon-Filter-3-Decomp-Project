@@ -1,5 +1,11 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## US SDK data after 6e888a7e
+
+[Five original SDK exports](DATA.md#us-psyq-scalar-exports) add 18 data
+bytes without changing code. All 284 remaining MAIN data bytes are zero;
+do not presume the 144-byte interval at `0x8010C260` is alignment.
+
 ## US ParticleWind after 351838a3
 
 `ParticleWind` at `0x80072680` adds 660 forced C bytes. Unlike the withdrawn

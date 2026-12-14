@@ -10242,6 +10242,16 @@
       "provenance": "Byte-identical to the SF2 prototype object of the same name; extent to the next prototype symbol."
     },
     {
+      "name": "_qin",
+      "section": "data",
+      "address": "0x8011AA04",
+      "size": 4,
+      "target_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "source_path": "src/data/_qin.c",
+      "linker_symbols": {},
+      "provenance": "PsyQ 4.4 LIBGPU SYS .data +376 between GEnv and _qout. All 21 retained address pairs agree with this word and 20 pairs agree with _qout."
+    },
+    {
       "name": "_qout",
       "section": "data",
       "address": "0x8011AA08",
@@ -10252,6 +10262,26 @@
       "sf2_prototype_name": "_qout",
       "sf2_prototype_address": "0x80110D34",
       "provenance": "Byte-identical to the SF2 prototype object of the same name; extent to the next prototype symbol."
+    },
+    {
+      "name": "GsADIVZ",
+      "section": "data",
+      "address": "0x8011AA3C",
+      "size": 4,
+      "target_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "source_path": "src/data/gs_adiv.c",
+      "linker_symbols": {},
+      "provenance": "PsyQ 4.4 LIBGS GLOBAL .data +0 to GsADIVW. Unique exact 16-byte section including GsADIVH."
+    },
+    {
+      "name": "GsADIVW",
+      "section": "data",
+      "address": "0x8011AA40",
+      "size": 2,
+      "target_sha256": "5b9f13720f7a45875e7095b41e43a15ec699bb298bc7b811495911d683a1b1f0",
+      "source_path": "src/data/gs_adiv.c",
+      "linker_symbols": {},
+      "provenance": "PsyQ 4.4 LIBGS GLOBAL .data +4 to GsADIVH at +6."
     },
     {
       "name": "GsADIVH",
@@ -11159,6 +11189,16 @@
       "provenance": "Byte-identical to the SF2 prototype object of the same name; extent to the next prototype symbol."
     },
     {
+      "name": "_stacksize",
+      "section": "data",
+      "address": "0x80120CE8",
+      "size": 4,
+      "target_sha256": "94751be059d25844fadecb89656e16fe3ec44058475017859ec762f26173f014",
+      "source_path": "src/data/_stacksize.c",
+      "linker_symbols": {},
+      "provenance": "PsyQ 4.4 LIBSN SNDEF .data +0 to _ramsize. Unique exact eight-byte section."
+    },
+    {
       "name": "_ramsize",
       "section": "data",
       "address": "0x80120CEC",
@@ -11471,6 +11511,16 @@
       "sf2_prototype_name": "_spu_voice_centerNote",
       "sf2_prototype_address": "0x80117720",
       "provenance": "Byte-identical to the SF2 prototype object of the same name; extent to the next prototype symbol."
+    },
+    {
+      "name": "_spu_env",
+      "section": "data",
+      "address": "0x80121114",
+      "size": 4,
+      "target_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "source_path": "src/data/_spu_env.c",
+      "linker_symbols": {},
+      "provenance": "PsyQ 4.4 LIBSPU S_INI .data +108 to _spu_isCalled. Original _SpuInit relocations +208/+212 resolve to this store at 0x8010AA10/14."
     },
     {
       "name": "_spu_isCalled",
