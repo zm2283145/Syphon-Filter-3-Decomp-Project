@@ -59284,6 +59284,40 @@
         "publisher flag (r11): 'goto unhurt' from the near arm into the far arm's else block (with the far test written as '!= 1022') to share 'r = -2'; 'r = -2' written in both arms is not exact",
         "publisher flag (r11): static inline PsFireMode(weapon) wrapper for gWeaponInfo[weapon].fireMode - the direct field access in its place is not exact (helper only steers)"
       ]
+    },
+    {
+      "name": "iAnimateRegular",
+      "address": "0x8005EDBC",
+      "size": 1884,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/i_animate_regular.c",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gMultiPlayerFlag": "0x80122374",
+        "iDeleteTargetCursor": "0x8005BE3C",
+        "iModifyAnimateFactor": "0x8005ED6C",
+        "InterfaceWeaponSelect": "0x8005E8B8",
+        "iInterfaceRadarDeactivate": "0x8005A5A4",
+        "iInterfaceRadarActivate": "0x8005A6D4",
+        "EGSDisplayDeletePoly": "0x800129C8",
+        "iCreateLines": "0x80058CE8",
+        "iInterfaceWeaponPlace": "0x8005E3F4",
+        "iInterfaceCountdownPlace": "0x8005DEF8"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "target_sha256": "f335903a325b6557a989f4194fec01f36c0295daab126aa6c8c6a243612257cc",
+      "source_project": "sf3",
+      "name_source": "SF2 iAnimateRegular 0x8005D748 (SYPHON.MAP name; same interface zoom step with SF3 offsets +4) and SF1 matched twin func_8004146C (interface.c).",
+      "source_provenance": "Fresh SF3 C (claude match-main round 27): port of SF2 matcher C exact form (SF2 src/recovered/sf2_i_animate_regular.c, commit 2144483e) to SF3 offsets; exact on first compile (local/r27/rg1.c). FORCED (4 constructs, FORCED comments in the source). Best natural: none exact; rg2 (step-0 block written plainly) 36 words; r24 rgc 194 words. Borderline (kept): (int16_t *) halfword views in AddXY on by-value words (packed XY add), (uint8_t) cast of iModifyAnimateFactor result, honest SfRgBox/SfRgTri/SfRgLine record views.",
+      "forced_match": [
+        "delete loop written as a goto loop (for/while: loop.c reduces the offset to a pointer giv; retail keeps n and offset bivs)",
+        "step-0 block: one reused temp and single-use p0..p4 temporaries staging the packed words (plain c0 = x | ((y + 6) << 16): 36 words differ)",
+        "w/h reused for each stage (dx/dy, ix/iy, w = arm; SF1 twin shape) - separate variables tie dy/iy to the division temporaries",
+        "zero clamp of length spelled as block-local t/mask/and (if/?:/MAX forms fold to MAX and branch)"
+      ]
     }
   ]
 }
