@@ -7,7 +7,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from combined_link import (Object, Table, check_sdk_storage, closed, complete_tables, data_views,
-                           referenced_symbols, sdk_object, sdk_payload, share_vector, switch_table,
+                           init_imports, referenced_symbols, sdk_object, sdk_payload, share_vector, switch_table,
                            verify_completion)
 from elf32 import read_elf, write_text_elf
 from psyq_lib import parse_obj
@@ -180,6 +180,18 @@ class CombinedLinkTests(unittest.TestCase):
         patches[2:] = [(8, 82, bad), (12, 84, bad)]
         with self.assertRaises(ValueError):
             sdk_object(row, routine)
+
+    def test_init_cycle_requires_both_images_and_prunes_dependent_reverse_edges(self):
+        main = [obj(8, "sysTable", {"D_80169290": 32}),
+                obj(16, "SysPostMessage", {"sysTable": 8})]
+        init = [obj(32, "InitFunction_0A790", {"SysPostMessage": 16}),
+                obj(40, "AckVram", {"sysTable": 8})]
+        self.assertEqual(init_imports(main, init, {}, {}),
+                         {"D_80169290": 32, "sf3_stream_ack_identity": 40})
+        init[0].imports["missing"] = 48
+        self.assertEqual(init_imports(main, init, {}, {}), {})
+        self.assertEqual(init_imports(main, init, {"missing": 52}, {}), {})
+        self.assertEqual(init_imports(main, [obj(32, "other", {})], {}, {}), {})
 
     def test_alias_requires_the_underlying_linked_provider(self):
         group = [obj(8, "caller", {"view": 16}), obj(16, "storage", {"other": 32})]

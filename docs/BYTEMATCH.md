@@ -153,7 +153,12 @@ of 44 words and 2,156 level words into those same three buffers. These
 definitions link the save preparation and end-of-level code, not the full
 restore path. MAIN's `gameSysTable` record 1 points to INIT at file offset
 `0xA918` (`InitFunction_0A790`), which calls MAIN's `SysPostMessage`.
-The two images cannot claim that cycle from isolated address matches.
+The linker removes unavailable INIT providers and their MAIN dependents
+until both sides agree, then checks imports against the separate linked
+images. This resolves the particle floor dispatch call to `VIRTUALObjInit`
+and the stream callback comparison against `AckVram`. The `SysPostMessage`
+cycle still lacks providers. INIT exports are not passed on as resident
+MAIN symbols to other overlays.
 
 The LIBCD BIOS check relocates the original `.data` and compares the 792
 bytes from `CD_cbsync` through the end of `CD_intstr` with retail. The

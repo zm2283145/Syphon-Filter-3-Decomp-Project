@@ -51,7 +51,10 @@ RUNTIME = {
     "mCASDelayGobjID": (0x80122440, 2),
     "mCASDelayTime": (0x80122444, 4),
     "mCASDelayStartTime": (0x80122448, 4),
+    "gCASActionData": (0x8012244C, 4),
+    "gCASAnimData": (0x80122450, 4),
     "particleTaserState": (0x80122514, 2),
+    "gParticleFloorY": (0x80122518, 4),
     "particleGroupPool": (0x8012255C, 4),
     "numGroups": (0x80122570, 2),
     "npcGetActiveIndex": (0x80122590, 4),
@@ -63,6 +66,13 @@ RUNTIME = {
     "D_80122654": (0x80122654, 4),  # SysInitSound's bank pointer
     "mStereoModeFlag": (0x8012265C, 1),
     "mXATrash": (0x80122668, 4),
+    "gTerrainCache": (0x801226C4, 4),
+    "gNumTerrainDataBlocks": (0x801226C8, 4),
+    "gTerrainCacheFreeBlocks": (0x801226CC, 4),
+    "gTerrainCacheInactiveBlocks": (0x801226DC, 4),
+    "gSectorsPerBlock": (0x801226E8, 4),
+    "sf3_stream_run_head": (0x801226F4, 4),
+    "sf3_stream_pause_head": (0x80122708, 4),
     "D_8012270C": (0x8012270C, 8),
     "sf_text_window_rect": (0x80122714, 8),
     "mNextUpdate": (0x8012271C, 4),
@@ -92,6 +102,8 @@ RUNTIME = {
     "gPlayer2Info": (0x8012DD30, 0x594),
     "gSysInfo": (0x8012E2C4, 4),
     "sf3_game_sys_table_slot": (0x8012E2C8, 4),
+    "gCASActionList": (0x8012F480, 149 * 4),
+    "gCASAnimDataList": (0x8012F6D4, 185 * 4),
     "mJoyBtnInfo": (0x8012FDD4, 2 * 8 * 16 * 24),
     "gWeaponInfo": (0x80132B70, 40 * 36),
     "genData": (0x8013843C, 5 * 4),
@@ -141,6 +153,7 @@ RUNTIME_FIELDS = {
     },
 }
 ALIASES = {
+    "func_800799A8": "ParticleFloorObjDispatch",
     "sf3_prob_timer_word": "gExeTick",
     "gContinueLevel": "gSaveContinueFlag",
     "gLevData2": "sf3_level_timer_target_word",
@@ -779,16 +792,49 @@ def trimmed(obj):
     return data
 
 
-def link(target, objects, resident, image, base):
-    runtime = RUNTIME if target == "MAIN" else {}
-    aliases = {**ALIASES, **data_views(objects)} if target == "MAIN" else {}
-    definitions = {k: v[0] for k, v in runtime.items()}
-    fields = RUNTIME_FIELDS if target == "MAIN" else {}
-    for owner, views in fields.items():
+INIT_IMPORTS = {
+    "func_80168288": "VIRTUALObjInit",
+    "sf3_stream_ack_identity": "AckVram",
+    "D_80169290": "InitFunction_0A790",
+}
+
+
+def init_imports(main, init, resident, aliases):
+    """Keep a reverse edge only if both images can satisfy the entire cycle."""
+    def exports(group):
+        return {name: address for obj in group for name, address in obj.exports.items()}
+
+    def imports(group):
+        symbols = exports(group)
+        return {name: symbols[owner] for name, owner in INIT_IMPORTS.items() if owner in symbols}
+
+    edges = imports(init)
+    while edges:
+        group = closed(main, {**resident, **edges}, aliases)
+        providers = {**resident, **exports(group)}
+        providers.update({alias: providers[owner] for alias, owner in aliases.items() if owner in providers})
+        available = imports(closed(init, providers))
+        if available == edges:
+            return edges
+        edges = available
+    return {}
+
+
+def runtime_symbols():
+    definitions = {k: v[0] for k, v in RUNTIME.items()}
+    for owner, views in RUNTIME_FIELDS.items():
         for name, delta in views.items():
-            if not 0 <= delta < runtime[owner][1] or name in definitions:
+            if not 0 <= delta < RUNTIME[owner][1] or name in definitions:
                 raise ValueError(f"Invalid runtime field {name}")
             definitions[name] = definitions[owner] + delta
+    return definitions
+
+
+def link(target, objects, resident, image, base):
+    runtime = RUNTIME if target == "MAIN" else {}
+    fields = RUNTIME_FIELDS if target == "MAIN" else {}
+    aliases = {**ALIASES, **data_views(objects)} if target == "MAIN" else {}
+    definitions = runtime_symbols() if target == "MAIN" else {}
     group = closed(objects, {**resident, **definitions}, aliases)
     if not group:
         return set(), {}
@@ -797,7 +843,7 @@ def link(target, objects, resident, image, base):
     script = folder / "combined.ld"
     output = folder / "combined.elf"
     # MIPS ld --just-symbols can rebase section-relative imports to zero.
-    # Export only the symbols consumed here, from the verified MAIN link.
+    # Import only the symbols consumed here. Check reverse edges against the final INIT link.
     used = {name for obj in group for name in obj.imports if name in resident}
     used.update(owner for owner in aliases.values() if owner in resident)
     lines = [f"{name} = {resident[name]:#x};" for name in sorted(used)]
@@ -844,7 +890,8 @@ def link(target, objects, resident, image, base):
     if set(sections) != {p[0] for p in placements}:
         raise ValueError(f"Unexpected sections in {target}")
     symbols = {s["name"]: s["value"] for s in result["symbols"] if s["binding"]}
-    if symbols.get("_gp") != GP or any(symbols.get(k) != v for k, v in definitions.items()):
+    if (symbols.get("_gp") != GP or any(symbols.get(k) != v for k, v in definitions.items())
+            or any(symbols.get(k) != resident[k] for k in used)):
         raise ValueError(f"Incorrect symbol placement in {target}")
     names = set()
     for start, size, path, section, units in placements:
@@ -906,7 +953,11 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
         return [obj for path, rows in grouped[file].items() if (obj := candidate(path, rows, data))]
 
     sdk, interface, replay = sdk_inputs(matches, keys, data, original)
-    names, resident = link("MAIN", inputs("MAIN") + sdk, interface, original, 0x80010000 - 2048)
+    init_file, = [file for file in bases if Path(file).stem == "INIT"]
+    init = inputs(init_file)
+    main = inputs("MAIN") + sdk
+    reverse = init_imports(main, init, {**interface, **runtime_symbols()}, {**ALIASES, **data_views(main)})
+    names, resident = link("MAIN", main, {**interface, **reverse}, original, 0x80010000 - 2048)
     required = set(SDK_REFERENCES).union(SDK_CALLS, *SDK_CALLS.values())
     for _, tables in SDK_REFERENCES.values():
         required.update(tables)
@@ -916,7 +967,10 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
     resident.update(interface)
     for file, base in bases.items():
         image = images[file] if images is not None else None
-        linked, _ = link(Path(file).stem, inputs(file), resident, image, base)
+        objects = init if file == init_file else inputs(file)
+        linked, exports = link(Path(file).stem, objects, resident, image, base)
+        if file == init_file and any(exports.get(INIT_IMPORTS[k]) != v for k, v in reverse.items()):
+            raise ValueError("MAIN import missing from final INIT link")
         names.update(linked)
     return names
 
