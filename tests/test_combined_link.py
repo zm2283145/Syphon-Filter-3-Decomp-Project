@@ -167,6 +167,21 @@ class CombinedLinkTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             sdk_object(row, routine)
 
+    def test_matrix_stack_diagnostics_share_a_single_data_owner(self):
+        row = dict(symbol="PopMatrix", library="LIBGTE.LIB", size=36)
+        patches = []
+        for i, offset in enumerate((0, 12, 16, 705)):
+            expr = (("op", 44), ("const", offset), ("secbase", 61443))
+            patches.extend([(8*i, 82, expr), (8*i + 4, 84, expr)])
+        patches.append((32, 74, ("sym", 2)))
+        routine = (bytes(36), patches, {2: "printf"}, {1: ("PopMatrix", 61442, 164)})
+        code, relocs = sdk_object(row, routine)
+        self.assertEqual(relocs[6:8], [(24, 5, "D_8011A80C"), (28, 6, "D_8011A80C")])
+        self.assertEqual(struct.unpack_from("<II", code, 24), (0, 49))
+        patches[7] = (28, 84, (("op", 44), ("const", 656), ("secbase", 61443)))
+        with self.assertRaises(ValueError):
+            sdk_object(row, routine)
+
     def test_sdk_member_can_reference_its_own_declared_bss(self):
         row = dict(symbol="Gssub_make_matrix", library="LIBGS.LIB", module="GS_123", size=16)
         defs = {1: ("Gssub_make_matrix", 61442, 0), 4: ("GsIDMATRIX", 61446, None)}

@@ -292,6 +292,7 @@ RUNTIME = {
     "gEventList": (0x801462A0, 32 * 36),
     "gSRAMFreeNodeStorage": (0x80146720, 17 * 24),
     "_spu_RQ": (0x8014690C, 20),
+    "D_80146920": (0x80146920, 16),  # LIBGTE PATCHGTE section allocation.
 }
 RUNTIME_FIELDS = {
     "sf3_particle_angle": {"D_8011F784": 0, "D_8011F786": 2, "D_8011F788": 4},
@@ -630,6 +631,13 @@ def sdk_payload(row, routine):
     return raw[:size]
 
 
+MATRIX_FIELDS = {
+    0: ("D_8011A57C", 0),
+    12: ("D_8011A588", 0),
+    16: ("D_8011A58C", 0),
+    656: ("D_8011A80C", 0),
+    705: ("D_8011A80C", 49),
+}
 SPRINTF_FIELDS = {
     (61443, 0): "D_8011A56C",
     (61441, 0): "D_8010E438",
@@ -644,6 +652,11 @@ SDK_LABELS = {
 }
 
 SDK_REFERENCES = {
+    **{name: ("LIBGTE.LIB", {field for field, _ in MATRIX_FIELDS.values()})
+       for name in ("PushMatrix", "PopMatrix")},
+    "_patch_gte": ("LIBGTE.LIB", {"D_80146920"}),
+    "InitGeom": ("LIBGTE.LIB", {"gPanTable"}),
+    "gte_init": ("LIBGS.LIB", {"GsORGOFSX", "GsORGOFSY"}),
     "Gssub_make_matrix": ("LIBGS.LIB", {"GsIDMATRIX", "jtbl_8010E3A8"}),
     "sprintf": ("LIBC.LIB", set(SPRINTF_FIELDS.values())),
     "GsInitCoordinate2": ("LIBGS.LIB", {"GsIDMATRIX"}),
@@ -697,6 +710,11 @@ SDK_REFERENCES = {
 
 
 SDK_CALLS = {
+    "PushMatrix": {"printf"},
+    "PopMatrix": {"printf"},
+    "_patch_gte": {"EnterCriticalSection", "FlushCache", "ExitCriticalSection"},
+    "InitGeom": {"_patch_gte"},
+    "gte_init": {"InitGeom", "SetFarColor", "SetGeomOffset"},
     "CdFlush": {"CD_flush"},
     "CdMix": {"CD_vol"},
     "CdGetSector": {"CD_getsector"},
@@ -759,6 +777,12 @@ def sdk_object(row, routine):
                 addend -= text[1]
                 if not 0 <= addend < len(raw) or addend % 4:
                     raise ValueError(f"Local code pointer outside {name}")
+            elif name in ("PushMatrix", "PopMatrix") and expr == ("secbase", 61443):
+                symbol, addend = MATRIX_FIELDS[addend]
+            elif name == "_patch_gte" and expr == ("secbase", 61446) and not addend:
+                symbol = "D_80146920"
+            elif name == "InitGeom" and expr == ("secbase", 61443) and not addend:
+                symbol, addend = "gPanTable", 0x2E0
             elif name == "Gssub_make_matrix" and expr == ("secbase", 61441) and not addend:
                 symbol = "jtbl_8010E3A8"
             elif expr[0] == "secbase" and name == "sprintf":
@@ -824,6 +848,19 @@ def check_sdk_storage(obj, names):
                    if n == name and off is None and obj.sections[sec].name == ".bss"]
         if obj.uninitialized_sizes[symbol] != RUNTIME[name][1]:
             raise ValueError(f"Wrong SDK allocation: {name}")
+
+
+def check_gte_storage(members, image):
+    for name, address, size in (("MTX_006", 0x8011A57C, 784), ("MSC00", 0x80120FF8, 16)):
+        section = members[name].obj.sections[61443]
+        offset = address - 0x8000F800
+        if (section.name != ".data" or section.patches or len(section.data) != size
+                or section.data != image[offset:offset + size]
+                or (name == "MTX_006" and image.count(section.data) != 1)):
+            raise ValueError(f"Incorrect LIBGTE data placement: {name}")
+    bss = members["PATCHGTE"].obj.sections[61446]
+    if bss.name != ".bss" or bss.bss != RUNTIME["D_80146920"][1] or bss.data or bss.patches:
+        raise ValueError("Incorrect PATCHGTE storage")
 
 
 def check_sprintf(member, image):
@@ -896,6 +933,7 @@ def sdk_inputs(matches, keys, data, image):
     if private:
         root = Path(os.environ.get("SF_PSYQ_LIB", ROOT / "../../sdk/4.4/lib"))
         table = match_sdk.library_routines(root)
+        check_gte_storage({m.name: m for m in psyq_lib.parse_lib((root / "LIBGTE.LIB").read_bytes())}, image)
         member, = [m for m in psyq_lib.parse_lib((root / "LIBC.LIB").read_bytes()) if m.name == "SPRINTF"]
         check_sprintf(member, image)
         bios, = [m for m in psyq_lib.parse_lib((root / "LIBCD.LIB").read_bytes()) if m.name == "BIOS"]
@@ -908,6 +946,7 @@ def sdk_inputs(matches, keys, data, image):
             if library == "LIBSPU.LIB":
                 check_spu_tables(members, image)
     addresses = {r["symbol"]: r["address"] for r in data if r["recovered"] and "address" in r}
+    addresses["D_80146920"] = RUNTIME["D_80146920"][0]
     for symbols in SDK_STORAGE.values():
         addresses.update({name: RUNTIME[name][0] for name in symbols})
     addresses.update({r["symbol"]: int(r["address"], 16) for r in rows})

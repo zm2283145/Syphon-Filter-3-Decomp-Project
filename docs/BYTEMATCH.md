@@ -127,6 +127,13 @@ both origin offsets; `GLOBAL` supplies the packet pointer.
 definition and the 35-entry switch at `0x8010E3A8`. Four local labels
 resolve the switch without adding functions or counting its alignment.
 
+`PushMatrix` and `PopMatrix` share the unique 784-byte `MTX_006` data
+section. The second diagnostic starts 49 bytes into the same string block.
+`InitGeom` references `MSC00` data at `0x80120FF8` inside the existing
+`gPanTable` report extent. Its zeros are not unique; both original
+relocation pairs must resolve there. `PATCHGTE` contributes a separate
+16-byte BSS section, not initialized data.
+
 For LIBCD, LIBPAD and LIBSPU, high and low relocations must agree on
 both symbol and addend. A section-relative pointer into a PAD routine
 stays inside that routine. In the SPU data section, offsets 16 and 20
