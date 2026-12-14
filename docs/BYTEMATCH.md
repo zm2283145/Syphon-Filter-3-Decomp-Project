@@ -164,7 +164,11 @@ until both sides agree, then checks imports against the separate linked
 images. This resolves the particle floor dispatch call to `VIRTUALObjInit`
 and the stream callback comparison against `AckVram`. The `SysPostMessage`
 cycle still lacks providers. INIT exports are not passed on as resident
-MAIN symbols to other overlays.
+MAIN symbols to other overlays. INIT's `InitMasters` and `FindMasterAnim`
+use two MAIN pointer slots and the actual halfword count. Resolving the
+allocator, registration, box and cache calls also links `EGSAnimSimpleCreate`
+back to MAIN's `GameCameraCreateScrimAnim`. The `NPCDispatchInit` edge
+still requires a complete `LevelCreateGOBJ` link.
 
 The LIBCD BIOS check relocates the original `.data` and compares the 792
 bytes from `CD_cbsync` through the end of `CD_intstr` with retail. The

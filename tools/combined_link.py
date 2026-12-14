@@ -20,6 +20,9 @@ GP = 0x80121938
 # Startup clears [0x801221D8,0x80146950). Only allocate supported views.
 # The two player records have stride 0x594 (cas_process, collision_gobj2_hot_boxes).
 RUNTIME = {
+    "masterAnimTMDs": (0x80122204, 4),
+    "masterAnims": (0x80122220, 4),
+    "gHMDVertTriplets": (0x80122234, 2),
     "gControllerSendBuf": (0x80122254, 2 * 2),
     "gControllerSendFlag": (0x80122258, 2),
     "ssScriptFlag2": (0x80122278, 1),
@@ -30,6 +33,7 @@ RUNTIME = {
     "generatorInfo": (0x80122308, 4),
     "mScriptedCamInUse": (0x80122330, 4),
     "gExeTick": (0x80122354, 4),
+    "sf_level_permanent_hog_word": (0x8012235C, 4),
     "gSaveContinueFlag": (0x8012236C, 4),
     "gMultiPlayerFlag": (0x80122374, 1),
     "gLevelReady": (0x80122378, 1),
@@ -58,6 +62,7 @@ RUNTIME = {
     "particleGroupPool": (0x8012255C, 4),
     "numGroups": (0x80122570, 2),
     "npcGetActiveIndex": (0x80122590, 4),
+    "pathInfo": (0x80122598, 4),
     "npcCluelessVisibilityOverride": (0x801225D8, 4),
     "npcCombatVisibilityOverride": (0x801225DC, 4),
     "generatorSlotID": (0x80122610, 2),
@@ -142,6 +147,7 @@ RUNTIME = {
     "_spu_RQ": (0x8014690C, 20),
 }
 RUNTIME_FIELDS = {
+    "gWeaponInfo": {"D_8012F630": 12},
     "gCameraArray": {"gLevelSerial": 0x9C},
     "gPlayerInfo": {"gPlayerInfoE4": 0xE4, "gFlakJacketMarker": 0xF0, "gPlayerCameraF8": 0xF8},
     "gPointSourceArray": {
@@ -153,6 +159,7 @@ RUNTIME_FIELDS = {
     },
 }
 ALIASES = {
+    "maxMasterAnims": "initObjectCount_801219E0",
     "func_800799A8": "ParticleFloorObjDispatch",
     "sf3_prob_timer_word": "gExeTick",
     "gContinueLevel": "gSaveContinueFlag",
@@ -793,9 +800,24 @@ def trimmed(obj):
 
 
 INIT_IMPORTS = {
+    "EGSAnimSimpleCreate": "EGSAnimSimpleCreate",
+    "NPCDispatchInit": "NPCDispatchInit",
     "func_80168288": "VIRTUALObjInit",
     "sf3_stream_ack_identity": "AckVram",
     "D_80169290": "InitFunction_0A790",
+}
+INIT_ALIASES = {
+    "initObjectArray_80122204": "masterAnimTMDs",
+    "initObjectArray2_80122220": "masterAnims",
+    "sf3_egs_mem_malloc_role": "EGSMemMalloc",
+    "sf3_find_master_anim_role": "FindMasterAnim",
+    "sf3_egs_anim_init_box_role": "EGSAnimInitBox",
+    "sf3_egs_anim_create_hmd_cache_role": "EGSAnimCreateHMDCache",
+    "Sf3InitLookupObjectRole": "LevelCreateGOBJ",
+    "Sf3InitAllocateRole": "EGSMemMalloc",
+    "Sf3InitNpcDataRole": "LevelGetGameObjectMatrix",
+    "Sf3InitNpcOptionsRole": "EGSFrameSetMatrix",
+    "Sf3InitNpcFinishRole": "NPCResetToPathStart",
 }
 
 
@@ -813,7 +835,7 @@ def init_imports(main, init, resident, aliases):
         group = closed(main, {**resident, **edges}, aliases)
         providers = {**resident, **exports(group)}
         providers.update({alias: providers[owner] for alias, owner in aliases.items() if owner in providers})
-        available = imports(closed(init, providers))
+        available = imports(closed(init, providers, INIT_ALIASES))
         if available == edges:
             return edges
         edges = available
@@ -834,6 +856,8 @@ def link(target, objects, resident, image, base):
     runtime = RUNTIME if target == "MAIN" else {}
     fields = RUNTIME_FIELDS if target == "MAIN" else {}
     aliases = {**ALIASES, **data_views(objects)} if target == "MAIN" else {}
+    if target == "INIT":
+        aliases = INIT_ALIASES
     definitions = runtime_symbols() if target == "MAIN" else {}
     group = closed(objects, {**resident, **definitions}, aliases)
     if not group:
