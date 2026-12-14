@@ -44,3 +44,23 @@ initialized MAIN range. A native first-word fingerprint binds the table base wit
 claiming its extent or giving it data credit.
 Extract with `docs/formats/tools/rff.py DLF.RFF -x OUT` or use
 `docs/formats/tools/hog.py` on the region at header +0x6C.
+
+## Remnant modules (OBJ_SCEN.BNR)
+
+`OBJ_SCEN.BNR` is a byte-identical remnant of the SF2 module of the same name: the 5,160-byte file and its
+SHA-256 (`b203adc9...`) are equal in both games, and `SCUS_946.40` has no `OBJ_SCEN` class name, descriptor
+or dispatcher kind, so SF3 never instantiates it. Its absolute references are SF2 addresses: the 20 `jal`
+sites (14 targets, `scenCallee_*`/`sf_func_*` names), the address of one MAIN routine formed with
+`lui`/`addiu` (`scenCallee_8002D9A4`) and seven MAIN data words (`D_801xxxxx`) point mid-function or at
+unrelated data in SF3 and carry no SF3 meaning. They are never bound to SF3 symbols.
+
+`config/bnr_module_scope.json` marks the module with `remnant_of: "SF2 OBJ_SCEN.BNR"` and
+`remnant_payload_sha256` (must equal the module file SHA-256). Only such a module may use remnant mode
+(`tools/match_bnr_modules.py`): its five rows (the SF2 C, SF2's authored `OBJ_SCEN_<offset>` names) are built
+with the SF2 adapter's generic `--module-base-symbols` mode (`module_base_symbols`: symbol -> module offset)
+at both link bases; every foreign reference is declared per site in `foreign_references` (a `jal` site, or a
+`[lui, lower]` pair) and checked word for word; any undeclared `jal` or MAIN-range `lui` fails; and the rows
+must tile the code interval and rebuild its SHA-256 byte for byte. With a disc image the packed FOG placement
+is still verified; the class-name, descriptor and dispatch-entry checks are skipped for a remnant, because
+there is no SF3 class to check. Category: overlay code (OBJ_SCEN_05C0 FORCED, 2 constructs; the three
+`break 0` traps at +0x104, +0x160 and +0x77C are original inline asm, `debug_break`).

@@ -996,8 +996,12 @@ def verify_originals(modules, image, executable):
         elif not rows:
             continue
         by_name = {row["name"]: row for row in rows}
-        check(native(int(module["class_name_address"], 16), len(module["id"]) + 1),
-              module["id"].encode("ascii") + b"\0", "BNR module class name")
+        is_remnant = remnant(module)
+        if not is_remnant:
+            # A remnant has no SF3 class: SCUS_946.40 holds no class name, descriptor or dispatcher
+            # kind for it, so only the packed placement and the byte-identical rebuild are checked.
+            check(native(int(module["class_name_address"], 16), len(module["id"]) + 1),
+                  module["id"].encode("ascii") + b"\0", "BNR module class name")
         if not module["placements"]:
             raise ValueError(f"No native BNR container placement: {module['name']}")
         for placement in module["placements"]:
@@ -1024,6 +1028,15 @@ def verify_originals(modules, image, executable):
             if "indexed_s7" in module:
                 verify_indexed_s7(module, payload)
                 verify_index_sources(module, payload, native, shared, init_owner)
+            if is_remnant:
+                bodies = {}
+                for row in rows:
+                    remnant_base_offsets(row, code_end, len(payload))
+                    body = payload[row["file_offset"]:row["file_offset"] + row["size"]]
+                    verify_remnant_body(row, body, local_call_targets(row, by_name, code_end))
+                    bodies[row["name"]] = body
+                verify_remnant_payload(module, bodies)
+                continue
             for row in rows:
                 start = row["file_offset"]
                 module_data_offsets(row, code_end, len(payload), by_name, module)
@@ -1070,12 +1083,164 @@ def verify_originals(modules, image, executable):
     print("Verified packed BNR module placements, MAIN dispatch, and native function references.")
 
 
+# Remnant modules: a BNR file that is byte-identical to another game's module (OBJ_SCEN.BNR is the SF2
+# module unchanged; SCUS_946.40 has no OBJ_SCEN class). Its absolute references are that game's
+# addresses and mean nothing in SF3: they are listed per site and checked word for word, and are
+# never bound to SF3 symbols. The whole code payload must rebuild byte-identical.
+REMNANTS = {"SF2 OBJ_SCEN.BNR"}
+FOREIGN_LOWER = {0x09, 0x20, 0x21, 0x23, 0x24, 0x25, 0x28, 0x29, 0x2B}
+
+
+def remnant(module):
+    origin = module.get("remnant_of")
+    if origin is None:
+        return False
+    if origin not in REMNANTS or module.get("remnant_payload_sha256") != module["file_sha256"]:
+        raise ValueError(f"Invalid BNR remnant declaration: {module['name']}")
+    return True
+
+
+def remnant_base_offsets(row, code_end, file_size):
+    offsets = row.get("module_base_symbols", {})
+    reserved = set(row["linker_symbols"]) | set(row.get("local_call_sites", {})) | {"_gp"}
+    for symbol, offset in offsets.items():
+        if (symbol in reserved or type(offset) is not int
+                or not code_end <= offset < min(file_size, 0x8000)):
+            raise ValueError(f"Invalid BNR remnant module symbol: {symbol}")
+    return offsets
+
+
+def foreign_sites(row):
+    """{site: (kind, address, partner)} for every declared foreign reference of a remnant row."""
+    references = row.get("foreign_references", {})
+    if set(references) != set(row["linker_symbols"]):
+        raise ValueError("BNR remnant symbols must all be declared foreign references")
+    expected = {}
+    for symbol, entry in references.items():
+        address = int(entry["address"], 16)
+        if (set(entry) != {"address", "sites"} or int(row["linker_symbols"][symbol], 16) != address
+                or not 0x80000000 <= address < 0x80200000 or not entry["sites"]):
+            raise ValueError(f"Invalid BNR foreign reference: {symbol}")
+        for site in entry["sites"]:
+            if isinstance(site, int):
+                pairs = [(site, ("call", address, None))]
+            elif isinstance(site, list) and len(site) == 2 and all(type(v) is int for v in site):
+                pairs = [(site[0], ("hi", address, site[1])), (site[1], ("lo", address, site[0]))]
+            else:
+                raise ValueError(f"Invalid BNR foreign reference site: {symbol}")
+            for offset, value in pairs:
+                if offset in expected or offset & 3 or offset < 0:
+                    raise ValueError(f"Duplicate or invalid BNR foreign site: {offset:#x}")
+                expected[offset] = value
+    return expected
+
+
+def verify_remnant_body(row, body, local_targets=None):
+    """Body hash, every foreign site word for word, and no undeclared absolute call or MAIN-range HI16."""
+    check(len(body), row["size"], "BNR body length")
+    check(sha256(body), row["target_sha256"], "BNR body SHA256")
+    expected = foreign_sites(row)
+    local_sites = row.get("local_call_sites", {})
+    local_targets = local_targets or {}
+    check(set(local_sites), set(local_targets), "BNR named local call bindings")
+    local_calls = {site: local_targets[symbol] for symbol, sites in local_sites.items() for site in sites}
+    for offset, (kind, address, partner) in expected.items():
+        instruction = word(body, offset)
+        if kind == "call":
+            check(instruction, direct_call(address), "BNR foreign call")
+        elif kind == "hi":
+            lower = word(body, partner)
+            if (instruction >> 21 != 0x0F << 5 or (instruction >> 16) & 31 != (lower >> 21) & 31
+                    or not offset < partner or lower >> 26 not in FOREIGN_LOWER):
+                raise ValueError(f"Invalid BNR foreign address pair at {offset:#x}")
+            check(((instruction & 0xFFFF) << 16) + ((lower & 0xFFFF) ^ 0x8000) - 0x8000,
+                  address, "BNR foreign address")
+    for offset in range(0, len(body), 4):
+        instruction = word(body, offset)
+        opcode = instruction >> 26
+        if offset in local_calls:
+            check(instruction >> 16, 0x0411, "BNR local call opcode")
+            check(branch_target(instruction, row["file_offset"] + offset), local_calls[offset],
+                  "BNR local call target")
+        elif opcode == 3:
+            if expected.get(offset, ("",))[0] != "call":
+                raise ValueError(f"Undeclared BNR remnant call at {offset:#x}")
+        elif opcode == 0x0F and 0x8001 <= (instruction & 0xFFFF) <= 0x801F:
+            if expected.get(offset, ("",))[0] != "hi":
+                raise ValueError(f"Undeclared BNR remnant absolute address at {offset:#x}")
+        elif opcode == 2 or (opcode == 0 and instruction & 63 in (8, 9) and instruction != 0x03E00008):
+            raise ValueError(f"Unsupported BNR code transfer at {offset:#x}")
+        elif opcode in (1, 4, 5, 6, 7) and not 0 <= branch_target(instruction, offset) < len(body):
+            raise ValueError(f"BNR branch crosses function boundary at {offset:#x}")
+
+
+def verify_remnant_payload(module, bodies):
+    """The rows tile the code payload and rebuild it byte for byte."""
+    rows = sorted(module["functions"], key=lambda row: row["file_offset"])
+    cursor = int(module["code"]["start"], 16)
+    for row in rows:
+        check(row["file_offset"], cursor, "BNR remnant row tiling")
+        cursor += row["size"]
+    check(cursor, int(module["code"]["end"], 16), "BNR remnant code end")
+    code = b"".join(bodies[row["name"]] for row in rows)
+    check(sha256(code), module["code"]["sha256"], "BNR remnant code payload SHA256")
+    for row in rows:
+        check(row["incoming_sha256"], module["code"]["sha256"], "BNR remnant row incoming fingerprint")
+
+
+def build_remnant(module, build_root):
+    manifest = match_shared.load_manifest()
+    rows = module["functions"]
+    by_name = {row["name"]: row for row in rows}
+    code_end = int(module["code"]["end"], 16)
+    targets = {row["name"]: local_call_targets(row, by_name, code_end) for row in rows}
+    primary = build_root / module["id"]
+    for index, base in reversed(list(enumerate(LINK_BASES))):
+        output = primary if index == 0 else primary / "relocated"
+        # Rows sharing one source file are built together, so they share one symbol and flag set.
+        groups = {}
+        for row in rows:
+            offsets = remnant_base_offsets(row, code_end, module["file_size"])
+            group = groups.setdefault(row["source_path"], dict(symbols={}, local={}, offsets={}, flags=[]))
+            for key, values in (("symbols", row["linker_symbols"]), ("local", targets[row["name"]]),
+                                ("offsets", offsets)):
+                for symbol, value in values.items():
+                    if group[key].get(symbol, value) != value:
+                        raise ValueError(f"Conflicting BNR remnant symbol: {symbol}")
+                    group[key][symbol] = value
+            group["flags"] += [flag for flag in row.get("assembler_flags", []) if flag not in group["flags"]]
+        functions = []
+        for row in rows:
+            group = groups[row["source_path"]]
+            symbols = dict(group["symbols"], _gp=f"0x{base:08X}",
+                           **{symbol: f"0x{base + offset:08X}" for symbol, offset in group["local"].items()},
+                           **{symbol: f"0x{base + offset:08X}" for symbol, offset in group["offsets"].items()})
+            flags = list(group["flags"])
+            if group["local"]:
+                flags.append("--pic-local-calls=" + ",".join(sorted(group["local"])))
+            if group["offsets"]:
+                flags.append("--module-base-symbols=" + ",".join(sorted(group["offsets"])))
+            functions.append(dict(row, address=f"0x{base + row['file_offset']:08X}", compiler="gcc-2.7.2-psx",
+                                  linker_symbols=symbols, assembler_flags=flags,
+                                  compiler_extra_flags=[*row.get("compiler_extra_flags", []), "-ffixed-$23"]))
+        match_shared.compile_worker(dict(manifest, functions=functions), build_dir=output)
+        bodies = {}
+        for row in rows:
+            body = function_bytes(output / Path(row["source_path"]).stem / "module.elf", row["name"])
+            verify_remnant_body(row, body, targets[row["name"]])
+            bodies[row["name"]] = body
+        verify_remnant_payload(module, bodies)
+
+
 def build_worker(modules, build_root=BUILD, word_sections=None, bss=None):
     bnr_overlay_units()
     manifest = match_shared.load_manifest()
     for module in modules:
         rows = module.get("functions", [])
         if not rows:
+            continue
+        if remnant(module):
+            build_remnant(module, build_root)
             continue
         by_name = {row["name"]: row for row in rows}
         code_end = int(module["code"]["end"], 16)

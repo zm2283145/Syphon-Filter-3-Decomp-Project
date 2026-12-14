@@ -28,6 +28,10 @@ standalone assembler invocation to GNU as in reorder mode, keeping PsyQ's MOVE e
 The opt-in --gas-indexed-loads flag delegates symbolic indexed integer loads to GNU as
 (its temporary-register choice), and --unaligned-load-delay gives ULW/USW the load/store
 delay analysis of LWR/SWL (GCC 2.8.1 packed fields). Ported from SF2 claude-main tools/maspsx_adapter.py.
+The opt-in --module-base-symbols=NAME[,NAME...] flag is the SF2 adapter's generic module-base
+mode (ported unchanged for remnant BNR modules): every absolute HI16/LO16 use of a listed module
+symbol becomes $s7-relative ('lw r,SYM' -> 'nop; lw r,%gp_rel(SYM)($23)', indexed forms ->
+'addu $at,$23,b; op r,%gp_rel(SYM)($at); nop', 'la r,SYM' -> 'addu r,$23,$0; addiu r,r,%gp_rel(SYM)').
 """
 from pathlib import Path
 import re,runpy,subprocess,sys
@@ -46,6 +50,8 @@ MODULE_BYTE_STORES=()
 MODULE_WORD_REFERENCES=()
 MODULE_INDEXED_REFERENCES=()
 GAS_INDEXED_LOADS=False
+MODULE_BASE_SYMBOLS=()
+MODULE_BASE_REGISTER='$23'
 
 
 def relocate_module_reference(line, result):
@@ -110,6 +116,73 @@ def relocate_module_indexed(line, result):
     return out
 
 
+# Port of SF2 claude-main tools/maspsx_adapter.py module_base_rewrite (remnant BNR modules).
+def module_base_rewrite(line,res):
+    """Rewrite maspsx's output for one gcc line that references a module symbol."""
+    text=maspsx.strip_comments(line).strip()
+    pieces=text.split(None,1)
+    op=pieces[0] if pieces else ''
+    operand_re=r'(?:'+'|'.join(map(re.escape,MODULE_BASE_SYMBOLS))+r')(?:\+[0-9]+)?'
+    base=MODULE_BASE_REGISTER
+    if op=='la':
+        m=re.fullmatch(r'(\$\w+),('+operand_re+r')',pieces[1])
+        if not m or [maspsx.strip_comments(r).strip() for r in res].count(text)!=1:
+            raise ValueError('Unsupported module-base address form: '+text)
+        out=[]
+        for r in res:
+            if maspsx.strip_comments(r).strip()==text:
+                out+=[f'addu\t{m[1]},{base},$0  # adapter: module base',
+                      f'addiu\t{m[1]},{m[1]},%gp_rel({m[2]})']
+            else: out.append(r)
+        return out
+    if op in maspsx.load_mnemonics or op in maspsx.store_mnemonics:
+        m=re.fullmatch(r'(\$\w+),('+operand_re+r')(?:\((\$\w+)\))?',pieces[1])
+        if not m:
+            raise ValueError('Unsupported module-base access form: '+text)
+        dest,operand,index=m[1],m[2],m[3]
+        stripped=[maspsx.strip_comments(r).strip() for r in res]
+        if index is None:
+            if stripped.count(text)!=1:
+                raise ValueError('Unexpected maspsx output for: '+text)
+            out=[]
+            for r,t in zip(res,stripped):
+                if t==text:
+                    out+=['nop  # adapter: module base (HI16 slot)',
+                          f'{op}\t{dest},%gp_rel({operand})({base})']
+                else: out.append(r)
+            return out
+        if op in maspsx.store_mnemonics and stripped.count(text)==1:
+            # maspsx passes indexed stores through unexpanded; give them the load path's form.
+            out=[]
+            for r,t in zip(res,stripped):
+                if t==text:
+                    out+=['.set\tnoat',
+                          f'addu\t$at,{base},{index}  # adapter: module base',
+                          f'{op}\t{dest},%gp_rel({operand})($at)',
+                          'nop  # adapter: module base (HI16 slot)',
+                          '.set\tat']
+                else: out.append(r)
+            return out
+        lui=f'lui\t$at,%hi({operand})'; addu=f'addu\t$at,$at,{index}'
+        access=f'{op}\t{dest},%lo({operand})($at)'
+        if stripped.count(lui)!=1 or stripped.count(addu)!=1 or stripped.count(access)!=1:
+            raise ValueError('Unexpected maspsx expansion for: '+text)
+        out=[]
+        for r,t in zip(res,stripped):
+            if t==lui: continue
+            if t==addu: out.append(f'addu\t$at,{base},{index}  # adapter: module base')
+            elif t==access:
+                out.append(f'{op}\t{dest},%gp_rel({operand})($at)')
+                # maspsx may already have inserted the load delay for a dependent
+                # instruction. Reuse that slot only when no label intervenes.
+                following = [x for x in stripped[stripped.index(access)+1:] if x and x != '.set\tat']
+                if op not in maspsx.load_mnemonics or following != ['nop']:
+                    out.append('nop  # adapter: module base (HI16 slot)')
+            else: out.append(r)
+        return out
+    raise ValueError('Unsupported module-base symbol use: '+text)
+
+
 def gas_indexed_load(line,res):
     """Delegate symbolic indexed integer loads to GNU as, keeping load delays (SF2 port)."""
     text=maspsx.strip_comments(line).strip()
@@ -142,6 +215,12 @@ class ExternAwareProcessor(maspsx.MaspsxProcessor):
         res=super().process_line(line)
         if GAS_INDEXED_LOADS:
             res=gas_indexed_load(line,res)
+        if MODULE_BASE_SYMBOLS:
+            text=maspsx.strip_comments(line).strip()
+            if (text and not text.startswith('.') and not text.endswith(':') and re.search(
+                    r'(?<![A-Za-z_0-9.$])(?:'+'|'.join(map(re.escape,MODULE_BASE_SYMBOLS))
+                    +r')(?![A-Za-z_0-9.$])',text)):
+                res=module_base_rewrite(line,res)
         if MODULE_BYTE_LOADS or MODULE_BYTE_STORES or MODULE_WORD_REFERENCES:
             res=relocate_module_reference(line,res)
         if MODULE_INDEXED_REFERENCES:
@@ -253,7 +332,15 @@ class ExternAwareProcessor(maspsx.MaspsxProcessor):
 def main():
     if '--gas-reorder' in sys.argv:
         return gas_reorder(sys.argv[1:])
-    global GAS_INDEXED_LOADS
+    global GAS_INDEXED_LOADS,MODULE_BASE_SYMBOLS
+    for arg in list(sys.argv):
+        if arg.startswith('--module-base-symbols='):
+            sys.argv.remove(arg)
+            names=tuple(arg.split('=',1)[1].split(','))
+            if MODULE_BASE_SYMBOLS or len(set(names)) != len(names) or not all(
+                    re.fullmatch(r'[A-Za-z_][A-Za-z_0-9]*',name) for name in names):
+                raise ValueError('Invalid --module-base-symbols name list: '+arg)
+            MODULE_BASE_SYMBOLS=names
     if '--gas-indexed-loads' in sys.argv:
         sys.argv.remove('--gas-indexed-loads')
         GAS_INDEXED_LOADS=True

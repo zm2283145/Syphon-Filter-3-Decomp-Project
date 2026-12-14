@@ -120,7 +120,7 @@ def check_inline(row, where, errors, cache):
     origin = row.get("address") or row.get("file_offset")
     size = int(row.get("size", 0))
     if origin is not None:
-        lo = int(origin, 16)
+        lo = origin if isinstance(origin, int) else int(origin, 16)  # BNR rows: integer file offsets
         for start, end in ranges:
             if start < lo or end > lo + size:
                 errors.append(f"{where}: inline asm range 0x{start:X}-0x{end:X} outside the routine")
