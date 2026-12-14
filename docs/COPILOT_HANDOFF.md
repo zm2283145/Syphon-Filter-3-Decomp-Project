@@ -1,5 +1,23 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## US sorters after ebdbd391
+
+`iEGSDisplaySort` calls `SortEMDs` at `0x800134CC` and `SortGs` at
+`0x800134F8`. Each has a unique complete US body and no direct interior
+call. The SF2 team sources at `1a7b9297` needed more than new bindings:
+
+* `SortEMDs` (2,352 bytes, 137 relocations) uses a single tilt ladder,
+  loads the low-tilt limit from `D_80121A9C` and tests camera bit `0x20`
+  after `0x10`. `InitPointSources` establishes `gPointSourceArray` at
+  `0x80123338`, stride 44; the two frame and position pairs are at +4/+16.
+* `SortGs` (4,728 bytes, 99 relocations) uses player offsets `0x3B0` and
+  `0x21C` and lacks the SF2 type-50 special case. The unsigned lighting
+  shift and s6 binding avoid an extra copy. Its four `gte_ldbkdir` uses
+  are the existing hardware macro (12 control-register transfers).
+  The following eight bytes belong to `EGSDisplayRegisterLevel`.
+
+Both are forced C. The new MAIN forced subtotal is 52 routines, 137,896 bytes.
+
 ## US SDK data after 6e888a7e
 
 [Five original SDK exports](DATA.md#us-psyq-scalar-exports) add 18 data
