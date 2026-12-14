@@ -354,7 +354,11 @@ SPRINTF_FIELDS = {
     (61441, 20): "D_8010E44C",
     (61441, 40): "jtbl_8010E460",
 }
-SPRINTF_LABELS = (708, 720, 732, 776, 864, 1152, 1408, 1428, 1440, 1704, 1736, 1876, 1928)
+SDK_LABELS = {
+    "sprintf": (708, 720, 732, 776, 864, 1152, 1408, 1428, 1440, 1704, 1736, 1876, 1928),
+    "SpuSetCommonAttr": (*range(88, 152, 8), *range(280, 344, 8)),
+    "SpuSetVoiceAttr": (*range(316, 372, 8), *range(540, 596, 8)),
+}
 
 SDK_REFERENCES = {
     "sprintf": ("LIBC.LIB", set(SPRINTF_FIELDS.values())),
@@ -378,6 +382,11 @@ SDK_REFERENCES = {
     "CdSyncCallback": ("LIBCD.LIB", {"CD_cbsync"}),
     "CdReadyCallback": ("LIBCD.LIB", {"CD_cbready"}),
     "SpuSetTransferCallback": ("LIBSPU.LIB", {"_spu_transferCallback"}),
+    "_spu_note2pitch": ("LIBSPU.LIB", {"_spu_isCalled"}),
+    "SpuSetVoiceNote": ("LIBSPU.LIB", {"_spu_RXX", "_spu_voice_centerNote"}),
+    "SpuSetCommonAttr": ("LIBSPU.LIB", {"_spu_RXX", "jtbl_8010EE30"}),
+    "SpuSetVoiceAttr": ("LIBSPU.LIB", {"_spu_RXX", "_spu_voice_centerNote",
+                                      "jtbl_8010EE30", "jtbl_8010EE90"}),
     "SpuSetTransferStartAddr": ("LIBSPU.LIB", {"_spu_tsa", "_spu_mem_mode_plus"}),
     "_spu_FsetPCR": ("LIBSPU.LIB", {"_spu_RXX"}),
     "_spu_FsetRXX": ("LIBSPU.LIB", {"_spu_RXX", "_spu_mem_mode_plus"}),
@@ -395,6 +404,8 @@ SDK_REFERENCES = {
 
 
 SDK_CALLS = {
+    "SpuSetVoiceNote": {"_spu_note2pitch"},
+    "SpuSetVoiceAttr": {"_spu_note2pitch", "_spu_FsetRXXa"},
     "sprintf": {"strlen", "memchr", "memmove"},
     "SpuSetReverbVoice": {"_SpuSetAnyVoice"},
     "rsin": {"sin_1"},
@@ -452,6 +463,14 @@ def sdk_object(row, routine):
             elif expr[0] == "secbase" and name == "sprintf":
                 symbol = SPRINTF_FIELDS[expr[1], addend]
                 addend = 0
+            elif expr == ("secbase", 61443) and name == "_spu_note2pitch" and addend in (0, 24):
+                symbol = "_spu_isCalled"
+                addend += 16
+            elif (expr == ("secbase", 61441) and name in ("SpuSetCommonAttr", "SpuSetVoiceAttr")
+                  and addend in (0, 32)):
+                symbol = "jtbl_8010EE30"
+                if name == "SpuSetVoiceAttr":
+                    symbol, addend = ("jtbl_8010EE90", 0) if addend else ("jtbl_8010EE30", 64)
             elif expr[0] == "secbase" and library == "LIBSPU.LIB":
                 # The first 24 bytes belong to _spu_RXX; subsequent fields have XDEFs.
                 base = 0 if 0 <= addend < 24 else addend
@@ -500,11 +519,33 @@ def check_sprintf(member, image):
     sections = member.obj.sections
     if (sections[61441].name != ".rdata" or sections[61443].name != ".data"
             or len(sections[61443].data) != 16 or sections[61443].patches
-            or sorted({expr[1][1] for _, _, expr in sections[61441].patches}) != list(SPRINTF_LABELS)):
+            or sorted({expr[1][1] for _, _, expr in sections[61441].patches}) != list(SDK_LABELS["sprintf"])):
         raise ValueError("Unexpected sprintf data sections or switch targets")
     offset = 0x8011A56C - 0x8000F800
     if image[offset:offset + 16] != sections[61443].data:
         raise ValueError("Incorrect sprintf data placement")
+
+
+def check_spu_tables(members, image):
+    init = members["S_INI"].obj
+    pitch = members["S_N2P"].obj.sections[61443]
+    head = init.sections[61443]
+    offset = 0x80121118 - 0x8000F800
+    if (("_spu_isCalled", 61443, 112) not in init.xdefs.values()
+            or head.name != ".data" or pitch.name != ".data" or head.patches or pitch.patches
+            or len(head.data) != 128 or len(pitch.data) != 288 or image.count(pitch.data) != 1
+            or head.data[112:] + pitch.data != image[offset:offset + 304]):
+        raise ValueError("Invalid LIBSPU pitch data")
+    match_sdk.verify_data_alignment(members["S_SVA"], image)
+    common = members["S_SCA"]
+    match_sdk.verify_sdk_switch(common, image, common.obj.sections[61441], common.obj.sections[61442],
+                                0x8010EE30, 0x801074F4, range(0, 64, 4))
+    for module, name in (("S_SCA", "SpuSetCommonAttr"), ("S_SVA", "SpuSetVoiceAttr")):
+        section = members[module].obj.sections[61441]
+        labels = SDK_LABELS[name]
+        if (section.name != ".rdata" or len(section.data) != 64
+                or sorted(expr[1][1] for _, _, expr in section.patches) != list(labels)):
+            raise ValueError(f"Unexpected {module} switch labels")
 
 
 def sdk_inputs(matches, keys, data, image):
@@ -521,8 +562,10 @@ def sdk_inputs(matches, keys, data, image):
         member, = [m for m in psyq_lib.parse_lib((root / "LIBC.LIB").read_bytes()) if m.name == "SPRINTF"]
         check_sprintf(member, image)
         for (library, module), symbols in SDK_STORAGE.items():
-            member, = [m for m in psyq_lib.parse_lib((root / library).read_bytes()) if m.name == module]
-            check_sdk_storage(member.obj, symbols)
+            members = {m.name: m for m in psyq_lib.parse_lib((root / library).read_bytes())}
+            check_sdk_storage(members[module].obj, symbols)
+            if library == "LIBSPU.LIB":
+                check_spu_tables(members, image)
     addresses = {r["symbol"]: r["address"] for r in data if r["recovered"] and "address" in r}
     for symbols in SDK_STORAGE.values():
         addresses.update({name: RUNTIME[name][0] for name in symbols})
@@ -538,7 +581,7 @@ def sdk_inputs(matches, keys, data, image):
             continue
         start = int(row["address"], 16)
         unit = dict(row, kind="code", address=start, name="core/" + keys[row["name"], start])
-        labels = [(f"L_{start + off:X}", off) for off in SPRINTF_LABELS] if name == "sprintf" else []
+        labels = [(f"L_{start + off:X}", off) for off in SDK_LABELS.get(name, ())]
         exports = {name: start, **{label: start + offset for label, offset in labels}}
         if private:
             path = BUILD / "sdk" / f"{start:X}.o"

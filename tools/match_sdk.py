@@ -91,6 +91,12 @@ def verify_data_alignment(module, image):
         "S_SVA": (0x801089C0, [*range(0, 28, 4), *range(32, 60, 4)]),
     }
     origin, offsets = switches.get(module.name, (0, ()))
+    verify_sdk_switch(module, image, section, text, base, origin, offsets)
+
+
+def verify_sdk_switch(module, image, section, text, base, origin, offsets):
+    data = bytearray(section.data)
+    size = len(data)
     if [i for i, _, _ in section.patches] != list(offsets):
         raise ValueError(f"Unexpected SDK data relocations in {module.name}")
     for i, kind, expr in section.patches:

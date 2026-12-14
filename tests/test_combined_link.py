@@ -156,6 +156,20 @@ class CombinedLinkTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             sdk_object(row, routine)
 
+    def test_pitch_tables_rebase_both_pairs_into_shared_data_owner(self):
+        row = dict(symbol="_spu_note2pitch", library="LIBSPU.LIB", size=16)
+        base = ("secbase", 61443)
+        field = (("op", 44), ("const", 24), base)
+        patches = [(0, 82, base), (4, 84, base), (8, 82, field), (12, 84, field)]
+        routine = (bytes(16), patches, {}, {1: ("_spu_note2pitch", 61442, 0)})
+        body, relocs = sdk_object(row, routine)
+        self.assertEqual(struct.unpack("<4I", body), (0, 16, 0, 40))
+        self.assertEqual([r[2] for r in relocs], ["_spu_isCalled"] * 4)
+        bad = (("op", 44), ("const", 28), base)
+        patches[2:] = [(8, 82, bad), (12, 84, bad)]
+        with self.assertRaises(ValueError):
+            sdk_object(row, routine)
+
     def test_alias_requires_the_underlying_linked_provider(self):
         group = [obj(8, "caller", {"view": 16}), obj(16, "storage", {"other": 32})]
         aliases = {"view": "storage"}

@@ -11569,12 +11569,10 @@
       "size": 304,
       "target_sha256": "bf7497352ccde986ec6513181632134716412ce25eace96fd8cb0da3fbf31618",
       "source_path": "src/data/_spu_iscalled.c",
-      "linker_symbols": {
-        "func_800E8000": "0x800E8000"
-      },
+      "linker_symbols": {},
       "sf2_prototype_name": "_spu_isCalled",
       "sf2_prototype_address": "0x80117754",
-      "provenance": "Same layout as the SF2 prototype object (non-pointer words identical, pointer slots relocated); extent to the next prototype symbol."
+      "provenance": "LIBSPU S_INI .data +112 holds _spu_isCalled. Its last 16 bytes precede S_N2P's complete 288-byte unrelocated .data at 0x80121128. The word at 0x80121140 is a pair of pitch constants, not a pointer."
     },
     {
       "name": "_spu_rev_startaddr",

@@ -1,14 +1,10 @@
-/* _spu_isCalled: MAIN data 0x80121118, 304 bytes. Name from the SF2 prototype SYPHON.MAP
- * (0x80117754); same layout as the prototype with SF3 addresses in the 1 pointer slots.
- * Pointer targets are named after matched symbols where known, otherwise by address.
- * Element type is the storage width only; the original declaration is not reconstructed. */
-
-extern char func_800E8000[];
+/* The existing 304-byte report unit spans the last 16 bytes of LIBSPU S_INI
+ * and the 288-byte S_N2P pitch tables. S_N2P has no data relocations. */
 
 unsigned int _spu_isCalled[76] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x879C8000, 0x98378FAC, 0xAADCA145, 0xBFC8B504,
-    0xD744CB2F, 0xF1A1E411, (unsigned int)func_800E8000, 0x802C801D,
+    0xD744CB2F, 0xF1A1E411, 0x800E8000, 0x802C801D,
     0x804A803B, 0x80678058, 0x80858076, 0x80A38094,
     0x80C080B1, 0x80DE80CF, 0x80FC80ED, 0x811A810B,
     0x81388129, 0x81558146, 0x81738164, 0x81918182,

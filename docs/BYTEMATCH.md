@@ -133,6 +133,14 @@ table resolves back to them; the code resolves its two strings, table and
 The memory descriptor in `data_8011FC70.c` now uses that real symbol,
 `hmdMin` and the damage direction vector. This is not a bootable image.
 
+The `_spu_isCalled` report unit combines the last 16 bytes of LIBSPU
+`S_INI` with all 288 bytes of `S_N2P` pitch data. The original member has
+no data relocations: `0x800E8000` packs two pitch values, not a function
+address. `_spu_note2pitch` uses offsets 16 and 40 in that unit.
+`SpuSetCommonAttr` and `SpuSetVoiceAttr` share `jtbl_8010EE30`; the latter
+also uses `jtbl_8010EE90`. The 30 original switch entries resolve to
+internal text labels. Neither alignment gap contributes linked bytes.
+
 Other multi-section objects, unconverted SDK members, relocatable BNRs (including
 on-disc-only `OBJ_SCEN`), level scripts and the opaque span receive no
 combined credit from isolated checks.
