@@ -90,6 +90,7 @@ static inline int32_t dirBit(uint32_t *bits, int32_t idx)
     return (bits[word] & mask) != 0;
 }
 
+/* FORCED: wrapper only steers - gWeaponInfo[weapon].fireMode written directly is not exact */
 static inline uint32_t PsFireMode(int32_t weapon)
 {
     return gWeaponInfo[weapon].fireMode;
@@ -194,7 +195,7 @@ void iPlayerShoot(uint8_t *obj, int32_t action)
                             /* FORCED: no-op (int16_t) casts on both bitfield loads - stop extract_bit_field targeting d (plain: 2944 B) */
                             d = (int16_t)gWeaponInfo[weapon].nearDamage;
                             if (d == 1022)
-                                goto unhurt;
+                                goto unhurt; /* FORCED: goto into the far arm's else to share r = -2 ('r = -2' in both arms not exact) */
                             damage = d;
                         } else {
                             d = (int16_t)gWeaponInfo[weapon].farDamage;

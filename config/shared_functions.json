@@ -59220,7 +59220,8 @@
         "no-op (int16_t) cast on the near damage bitfield load into d (keeps the bitfield extract out of d; both casts dropped: 1372 B)",
         "no-op (int16_t) cast on the far damage bitfield load into d",
         "single-use temporary 'ext = (int16_t)damage' passed to DamageGOBJ so the asm sits below the sll/sra (damage directly: 2 words)",
-        "empty asm use '__asm__ volatile (\"\" : : \"r\"(d))' so the near d does not die in 'damage = d' (without: 6 words)"
+        "empty asm use '__asm__ volatile (\"\" : : \"r\"(d))' so the near d does not die in 'damage = d' (without: 6 words)",
+        "publisher flag (r11): 'goto unhurt' from the near arm into the far arm's else block (with the far test written as '!= 1022') to share 'r = -2'; the plain form with 'r = -2' written in both arms, and the '== 1022' far test, are not exact"
       ]
     },
     {
@@ -59277,7 +59278,9 @@
         "register int32_t r __asm__(\"$2\") - far result kept in v0 (plain int32_t r: 5 words differ)",
         "empty __asm__ volatile(\"\" : : \"r\"(d)) at the damage join - the near and-result must not die in the copy to damage (else expand_preferences gives it the damage register)",
         "no-op (int16_t) casts on the nearDamage/farDamage bitfield loads (plain: 2944 B, extract_bit_field targets d)",
-        "single-use temporary ext = (int16_t)damage before the asm (lets reorg steal the sll into the near jump delay slot)"
+        "single-use temporary ext = (int16_t)damage before the asm (lets reorg steal the sll into the near jump delay slot)",
+        "publisher flag (r11): 'goto unhurt' from the near arm into the far arm's else block (with the far test written as '!= 1022') to share 'r = -2'; 'r = -2' written in both arms is not exact",
+        "publisher flag (r11): static inline PsFireMode(weapon) wrapper for gWeaponInfo[weapon].fireMode - the direct field access in its place is not exact (helper only steers)"
       ]
     }
   ]

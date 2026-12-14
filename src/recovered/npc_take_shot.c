@@ -5,7 +5,8 @@
    bits, shot sound and first-seen, burst countdown and refire delay, round use, hit roll (sf_func_8004F2F8), shot message, gun flash,
    and on a hit DamageGOBJ with the weapon's near/far damage (1022 = -2) by range.
    FORCED (5 constructs, all in the near/far damage block, the SF2 matcher D iPlayerShoot recipe): the r register hint, the two (int16_t)
-   casts on the bitfield loads, the single-use ext conversion temporary and the empty asm use of d. Best natural form 3 words off
+   casts on the bitfield loads, the single-use ext conversion temporary and the empty asm use of d; publisher r11 adds the goto unhurt
+   into the far arm (with the '!=' far test). Best natural form 3 words off
    (r15 tsV: per-arm inline damage helper). */
 void NPCTakeShot(uint8_t *npc, int32_t range)
 {
@@ -102,7 +103,7 @@ void NPCTakeShot(uint8_t *npc, int32_t range)
         if (range <= 960) {
             d = (int16_t)gWeaponInfo[type].damage; /* FORCED: no-op cast - keeps the bitfield extract out of d */
             if (d == 1022)
-                goto unhurt;
+                goto unhurt; /* FORCED: goto into the far arm's else to share r = -2 (r = -2 in both arms / '== 1022' far test not exact) */
             damage = d;
         } else {
             d = (int16_t)gWeaponInfo[type].farDamage; /* FORCED: no-op cast */
