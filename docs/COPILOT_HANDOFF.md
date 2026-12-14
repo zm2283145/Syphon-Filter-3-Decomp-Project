@@ -1,10 +1,24 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## US limb dispatcher after 5fcb6cea
+
+`iBonesModRotateLegsAndArms` completes the 5,200-byte rotation group.
+The only external direct call to its unique 2,112-byte body is at
+`0x800C29A8` in `iGameSysGobjForceFemaleSkeletonHackStep2`. All 23
+relocations agree, including the two calls to each limb routine, three
+local jumps and references to the three initialized rotation tables.
+The SF3 player equipment index is at `+0xE4` rather than SF2's `+0xCC`.
+
+The MIT SF2 dispatcher was adapted to forced C without emitting assembly.
+The empty HI:LO constraints follow `iDrawSniperCursor`; the signed
+reciprocal calculation agrees with division by 360 for all 54 table
+elements after scaling. No additional data or alignment bytes are counted.
+
 ## US leg and arm rotation after 78eea802
 
 `iBonesModRotateLeg` (`0x800C356C`, 1,760 bytes) and `iBonesModRotateArm`
 (`0x800C3C4C`, 1,328 bytes) occupy the contiguous interval between
-`iBonesModGetSkeletonState` and the still-uncredited dispatcher at
+`iBonesModGetSkeletonState` and the dispatcher at
 `0x800C417C`. Its two leg calls (`0x800C47E0`, `0x800C4804`) and two arm
 calls (`0x800C4968`, `0x800C4984`) are the only external direct entries
 in MAIN code, excluding the documented animation HOG. Both bodies are

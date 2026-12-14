@@ -53563,6 +53563,38 @@
       ]
     },
     {
+      "name": "iBonesModRotateLegsAndArms",
+      "address": "0x800C417C",
+      "size": 2112,
+      "source_path": "src/recovered/bones_mod_rotate_limbs.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "linker_symbols": {
+        "iBonesModGetSkeletonType": "0x800C1EA8",
+        "iBonesModGetSkeletonState": "0x800C3514",
+        "mBonesModLegRotateAmount": "0x80119AD4",
+        "mBonesModLegTwistAmount": "0x80119B7C",
+        "iBonesModRotateLeg": "0x800C356C",
+        "bonesActorOne": "0x8012D79C",
+        "bonesActorTwo": "0x8012DD30",
+        "bonesObjectInfo": "0x80121BFC",
+        "bonesWeaponTable": "0x80132B7C",
+        "mBonesModArmRotateAmount": "0x80119B94",
+        "iBonesModRotateArm": "0x800C3C4C"
+      },
+      "target_sha256": "f480c794f2d8f4caa1c1267e3fd040ccb39e3b511e5add1a7d8dc6410573dab6",
+      "source_project": "sf2",
+      "source_commit": "1a7b929740220801e08cde5a0c77e8b6a4e53850",
+      "source_provenance": "MIT SF2 src/recovered/sf2_bones_mod_rotate_limbs.c (blob 3035c30ec590c50a2d4f4b9a83ba406722dc60b7). Unique US dispatcher called by iGameSysGobjForceFemaleSkeletonHackStep2 at 0x800C29A8; SF3 player offset +0xE4. All 23 relocations verified including both calls to each matched limb routine. Replaced emitting assembly with C.",
+      "forced_match": [
+        "register bindings for flag, angle, table and call temporaries",
+        "empty constraints and clobbers for packed flag and axis lifetimes",
+        "volatile movement and flag views, mirrored axis stores",
+        "local aliases for player records, object info and equipment table",
+        "indexed byte offsets and signed divide-by-360 reciprocal products using empty HI:LO constraints"
+      ]
+    },
+    {
       "name": "DecDCTvlcBuild3",
       "address": "0x800C49BC",
       "size": 76,
