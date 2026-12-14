@@ -108,6 +108,25 @@ Element types are storage widths (`unsigned int`/`short`/`char`) unless the
 layout is known; the original struct declarations are still to be written.
 Unidentified data is not dumped as anonymous byte arrays: it stays unmatched.
 
+## US music table and CD error buffer
+
+The old prototype-based split started `xDir`, `mExciteLevelModTable` and
+`cdError` four bytes early. The linked US callers give these boundaries:
+
+| Start | Owner | Native evidence |
+| --- | --- | --- |
+| `0x80117D7C` | Four consecutive four-byte bone tables | `WhichBoneIsHit` uses `mBoneHitTorso`, `mBoneHitRight`, `mBoneHitLeft` and `mBoneHitFrontBack` at successive four-byte intervals. |
+| `0x80117D8C` | `xDir` | `DamageShowObjectBulletHole` passes this direction vector. |
+| `0x80117D9C` | `mExciteLevelModTable` | `SoundProcessThreat` uses indices 0 through 10, including the shoot bonus at +10. |
+| `0x80117DA8` | `cdError` | `CheckStreamRequests`, `UnpauseTerrain` and MOVIE all address this buffer. |
+| `0x80117DD0` | `ssCondArray` | `ssEvaluateIf` indexes this independently linked handler table. |
+
+These eight addresses are each `0x2CD4` above the corresponding SF2 US
+binding at `1a7b9297`. The 40-byte interval from `cdError` to `ssCondArray`
+also agrees with the prototype map (`0x8010E3E4` to `0x8010E40C`). This is
+an allocation boundary, not a claim that every byte is written at runtime.
+Only the last four bytes of the buffer were previously unaccounted for.
+
 ## US PsyQ scalar exports
 
 Five named exports fill 18 bytes between previously matched objects. The
@@ -123,7 +142,7 @@ separately. No adjacent export or section alignment earns additional credit.
 | `0x80120CE8` | `_stacksize` | LIBSN SNDEF +0. The eight-byte section occurs once and places `_ramsize` at +4. |
 | `0x80121114` | `_spu_env` | LIBSPU S_INI +108, after the 48-byte voice center-note table and before `_spu_isCalled`. `_SpuInit` +208/+212 constructs the address and stores zero there. |
 
-The remaining 26 runs (284 bytes) are zero-filled. Some coincide with
+The remaining 25 runs (280 bytes) are zero-filled. Some coincide with
 section tails, but zero contents alone do not identify a source object.
 They remain in the denominator without credit.
 

@@ -9671,49 +9671,89 @@
       "name": "peek",
       "section": "data",
       "address": "0x80117D54",
-      "size": 52,
-      "target_sha256": "94be37e15105f64c8ad16d354381f5b2c1e020bff2fbae7cabdf23e2d258d328",
+      "size": 40,
+      "target_sha256": "9081a050c37f3efaf8eaed27f7c41224db2e0cac4a089515e4daf6dd5794d3f2",
       "source_path": "src/data/peek_etc.c",
+      "linker_symbols": {},
       "sf2_prototype_name": "peek",
       "sf2_prototype_address": "0x8010E394",
-      "provenance": "SF3 counterpart: same position and extent as the SF2 prototype object between matched neighbours; SF3 values, pointer slots relocated.",
-      "linker_symbols": {}
+      "provenance": "NPCPathModeAction uses the action at 0x80117D54. Group includes NPCDoAction lookup +0x20; stop before the first WhichBoneIsHit table, not at the prototype xDir offset."
+    },
+    {
+      "name": "mBoneHitTorso",
+      "section": "data",
+      "address": "0x80117D7C",
+      "size": 4,
+      "target_sha256": "b33067d6d07a94ae01099cf6cd552d9e7f4544ba8e596222ef6eed0eef72739e",
+      "source_path": "src/data/peek_etc.c",
+      "linker_symbols": {},
+      "provenance": "WhichBoneIsHit references this table directly. Four bytes to mBoneHitRight, as in SF2 US."
+    },
+    {
+      "name": "mBoneHitRight",
+      "section": "data",
+      "address": "0x80117D80",
+      "size": 4,
+      "target_sha256": "903aed2a009db4e7ad8162b364c19faca4d0c90bae35aed3f89de33332b9dca2",
+      "source_path": "src/data/peek_etc.c",
+      "linker_symbols": {},
+      "provenance": "WhichBoneIsHit references this table directly. Four bytes to mBoneHitLeft, as in SF2 US."
+    },
+    {
+      "name": "mBoneHitLeft",
+      "section": "data",
+      "address": "0x80117D84",
+      "size": 4,
+      "target_sha256": "7cbfe76414412a2425c71cf07969d51f06cf15856d2458937463d59a71fa4d45",
+      "source_path": "src/data/peek_etc.c",
+      "linker_symbols": {},
+      "provenance": "WhichBoneIsHit references this table directly. Four bytes to mBoneHitFrontBack, as in SF2 US."
+    },
+    {
+      "name": "mBoneHitFrontBack",
+      "section": "data",
+      "address": "0x80117D88",
+      "size": 4,
+      "target_sha256": "d6ed331a60e025673e7880f5270b5a2b18b7fe28b4108722387cd97d66476ac0",
+      "source_path": "src/data/peek_etc.c",
+      "linker_symbols": {},
+      "provenance": "WhichBoneIsHit references this table directly. Four bytes to xDir, as in SF2 US."
     },
     {
       "name": "xDir",
       "section": "data",
-      "address": "0x80117D88",
+      "address": "0x80117D8C",
       "size": 16,
-      "target_sha256": "a1083a249e9c5673cc690ae7b9cd21996bc9ffa1748403ddfe5362b5b9005669",
+      "target_sha256": "0b7b95d56b8b82adcc8fc76349bd1dbbfcdf3857515e9045523ce70ec1436050",
       "source_path": "src/data/peek_etc.c",
+      "linker_symbols": {},
       "sf2_prototype_name": "xDir",
       "sf2_prototype_address": "0x8010E3C8",
-      "provenance": "SF3 counterpart: same position and extent as the SF2 prototype object between matched neighbours; SF3 values, pointer slots relocated.",
-      "linker_symbols": {}
+      "provenance": "DamageShowObjectBulletHole passes the vector at 0x80117D8C; 16 bytes to SoundProcessThreat table, as in SF2."
     },
     {
       "name": "mExciteLevelModTable",
       "section": "data",
-      "address": "0x80117D98",
+      "address": "0x80117D9C",
       "size": 12,
-      "target_sha256": "bb14e5277f84c4edb795f3de8ab51cc00dac309892631376ef5b2006806d4833",
+      "target_sha256": "c4451cae328f894d6f6464c719afcb8e43861616344532f8cdf270f34e5f7b4f",
       "source_path": "src/data/peek_etc.c",
+      "linker_symbols": {},
       "sf2_prototype_name": "mExciteLevelModTable",
       "sf2_prototype_address": "0x8010E3D8",
-      "provenance": "SF3 counterpart: same position and extent as the SF2 prototype object between matched neighbours; SF3 values, pointer slots relocated.",
-      "linker_symbols": {}
+      "provenance": "SoundProcessThreat indexes bytes 0..10 from 0x80117D9C. The allocation ends at cdError, 12 bytes later as in SF2."
     },
     {
       "name": "cdError",
       "section": "data",
-      "address": "0x80117DA4",
+      "address": "0x80117DA8",
       "size": 40,
-      "target_sha256": "e074bdcc29579806180625a917a32f889acf95951673450d58a7b44c87c4d258",
+      "target_sha256": "2c34ce1df23b838c5abf2a7f6437cca3d3067ed509ff25f11df6b11b582b51eb",
       "source_path": "src/data/cderror.c",
       "linker_symbols": {},
       "sf2_prototype_name": "cdError",
       "sf2_prototype_address": "0x8010E3E4",
-      "provenance": "SF3 counterpart of the SF2 prototype object (same size and position, at least 75% of the non-pointer words identical); contents are the SF3 retail values; extent to the next prototype symbol."
+      "provenance": "CheckStreamRequests, UnpauseTerrain and MOVIE use 0x80117DA8. ssEvaluateIf places ssCondArray at +40, the same interval as SF2 US and the prototype map."
     },
     {
       "name": "ssCondArray",

@@ -1,5 +1,12 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## US data boundaries after ceaf7fed
+
+[Native references](DATA.md#us-music-table-and-cd-error-buffer) correct
+the prototype-derived boundaries through `cdError`. Only four additional
+bytes are covered: the end of the 40-byte buffer before `ssCondArray`.
+The remaining 25 zero runs (280 bytes) stay uncredited.
+
 ## US glass shatter after 3e65f27b
 
 `ParticleGlassPaneWall` calls `ParticleGlassPaneWallShatter` at `0x80075988`.
