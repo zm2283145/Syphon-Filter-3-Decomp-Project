@@ -24,9 +24,23 @@ retail bytes. Hosted verification rebuilds the links and checks every flag,
 category and total. Objdiff calculates `complete_code`, `complete_data` and
 `complete_units` from these flags; `matched_*` remains independent.
 
-The first pass handles single-section inputs. Multi-section objects, private
-SDK members, relocatable BNRs (including on-disc-only `OBJ_SCEN`), level
-scripts and the opaque span receive no combined credit from isolated checks.
+MAIN also allocates uninitialized storage (`NOLOAD`) for the level object
+count, execution tick, multiplayer flag, two script pointers and two
+`0x594`-byte player records. These are inside the startup clear range and
+earn no data credit. Alternate names bind to those allocations or to actual
+linked `.sdata` definitions, never directly to a missing provider.
+
+For [relocation-free PsyQ exports](../config/sdk_link_exports.json), private
+generation parses the original LIB members, checks the export inventory,
+rejects patches and undeclared tails, and links the original text as MIPS
+relocatable objects. The combined output must still match retail. Hosted CI
+has no libraries: it replays the verified SDK symbol interface and checks
+the ledger against the report, **not** the private SDK bytes. Regenerating
+the report requires those bytes. No dummy SDK code is emitted.
+
+Multi-section objects, unconverted SDK members, relocatable BNRs (including
+on-disc-only `OBJ_SCEN`), level scripts and the opaque span receive no
+combined credit from isolated checks.
 
 ## Retail scope
 

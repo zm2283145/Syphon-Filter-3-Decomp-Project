@@ -3,11 +3,12 @@ from collections import defaultdict
 from dataclasses import dataclass
 import hashlib
 import json
+import os
 from pathlib import Path
 import struct
 
 from bootstrap_matching import ROOT, linux_run
-from elf32 import read_elf
+from elf32 import read_elf, write_text_elf
 import match_data
 import match_overlay_data
 import match_sdk
@@ -15,6 +16,27 @@ import match_shared
 
 BUILD = ROOT / "local/build/combined"
 GP = 0x80121938
+# Startup clears [0x801221D8,0x80146950). Only allocate supported views.
+# The two player records have stride 0x594 (cas_process, collision_gobj2_hot_boxes).
+RUNTIME = {
+    "gLevelGameObjCount": (0x801222B4, 4),
+    "gExeTick": (0x80122354, 4),
+    "gMultiPlayerFlag": (0x80122374, 1),
+    "ssLevelScript": (0x80122764, 4),
+    "ssCurrentScript": (0x8012277C, 4),
+    "gPlayerInfo": (0x8012D79C, 0x594),
+    "gPlayer2Info": (0x8012DD30, 0x594),
+}
+ALIASES = {
+    "gGobjArray": "InitGlobal_80121C00",
+    "gameObjectsInfo": "InitGlobal_80121BFC",
+    "gMultiPlayerFlag_far": "gMultiPlayerFlag",
+    "gMultiPlayerFlagFar": "gMultiPlayerFlag",
+    "gPlayerInfoFar": "gPlayerInfo",
+    "sf_gPlayer2Info": "gPlayer2Info",
+    "gOtherPlayerInfo": "gPlayer2Info",
+    "gPlayer2InfoFar": "gPlayer2Info",
+}
 
 
 @dataclass
@@ -67,7 +89,47 @@ def candidate(path, units):
     return Object(path, section["name"], start, size, ordered, exports, imports)
 
 
-def closed(objects, resident):
+def sdk_payload(row, routine):
+    raw, patches, _, definitions = routine
+    size = row["size"]
+    tail = row.get("unowned_alignment_pad", {}).get("bytes", 0)
+    if (patches or row["symbol"] not in {name for name, _, _ in definitions.values()}
+            or len(raw) != size + tail or any(raw[size:])
+            or hashlib.sha256(raw[:size]).hexdigest() != row["target_sha256"]):
+        raise ValueError(f"Not a relocation-free SDK export: {row['name']}")
+    return raw[:size]
+
+
+def sdk_inputs(matches, keys, private):
+    """Private links contain original LIB text. CI can replay only their symbol interface."""
+    approved = json.loads((ROOT / "config/sdk_link_exports.json").read_text())["symbols"]
+    rows = [r for r in matches if r.get("sdk") and "module" in r and "object_text_offset" not in r]
+    if [r["symbol"] for r in rows if r["symbol"] in approved] != approved:
+        raise ValueError("Invalid SDK link inventory")
+    if private:
+        table = match_sdk.library_routines(Path(os.environ.get("SF_PSYQ_LIB", ROOT / "../../sdk/4.4/lib")))
+    objects, interface, names = [], {}, set()
+    for row in rows:
+        name = row["symbol"]
+        if private:
+            routine = table[row["library"], row["module"], name]
+            if (not routine[1]) != (name in approved):
+                raise ValueError(f"Changed SDK relocation inventory: {name}")
+        if name not in approved:
+            continue
+        start = int(row["address"], 16)
+        unit = dict(row, kind="code", address=start, name="core/" + keys[row["name"], start])
+        if private:
+            path = BUILD / "sdk" / f"{start:X}.o"
+            write_text_elf(path, sdk_payload(row, routine), 0, name, relocatable=True)
+            objects.append(Object(path, ".text", start, row["size"], [unit], {name: start}, {}))
+        else:
+            interface[name] = start
+            names.add(unit["name"])
+    return objects, interface, names
+
+
+def closed(objects, resident, aliases=None):
     """Drop missing/wrong providers transitively; mutually dependent groups can stay."""
     active = {obj.start: obj for obj in objects}
     if len(active) != len(objects):
@@ -80,6 +142,11 @@ def closed(objects, resident):
                     raise ValueError(f"Multiple definitions: {name}")
                 providers[name] = address
         providers["_gp"] = GP
+        for alias, owner in (aliases or {}).items():
+            if owner in providers:
+                if alias in providers:
+                    raise ValueError(f"Duplicate alias: {alias}")
+                providers[alias] = providers[owner]
         missing = [key for key, obj in active.items()
                    if any(providers.get(k) != v for k, v in obj.imports.items())]
         if not missing:
@@ -99,7 +166,10 @@ def trimmed(obj):
 
 
 def link(target, objects, resident, image, base):
-    group = closed(objects, resident)
+    runtime = RUNTIME if target == "MAIN" else {}
+    aliases = ALIASES if target == "MAIN" else {}
+    definitions = {k: v[0] for k, v in runtime.items()}
+    group = closed(objects, {**resident, **definitions}, aliases)
     if not group:
         return set(), {}
     folder = BUILD / target
@@ -120,6 +190,13 @@ def link(target, objects, resident, image, base):
         path.write_bytes(trimmed(obj))
         lines.append(f".u{obj.start:X} {obj.start:#x} : SUBALIGN(1) "
                      f"{{ {path.relative_to(ROOT).as_posix()}({obj.section}) }}")
+        definitions.update(obj.exports)
+    for name, (address, size) in runtime.items():
+        lines.append(f".bss.{name} {address:#x} (NOLOAD) : {{ {name} = .; . += {size}; }}")
+    for alias, owner in aliases.items():
+        if owner in definitions:
+            lines.append(f"{alias} = {owner};")
+            definitions[alias] = definitions[owner]
     lines.append("/DISCARD/ : { *(.reginfo .MIPS.abiflags .pdr .comment .gnu.attributes) }\n}")
     script.write_text("\n".join(lines) + "\n", encoding="ascii")
     command = ["mipsel-linux-gnu-ld", "-T", script.relative_to(ROOT).as_posix(),
@@ -127,16 +204,20 @@ def link(target, objects, resident, image, base):
     linux_run(command)
     result = read_elf(output)
     sections = {s["address"]: s for s in result["sections"] if s["flags"] & 2 and s["size"]}
+    for name, (address, size) in runtime.items():
+        bss = sections.pop(address)
+        if (bss["type"], bss["size"], bss["flags"]) != (8, size, 3):
+            raise ValueError(f"Incorrect BSS allocation: {name}")
     if set(sections) != {obj.start for obj in group}:
         raise ValueError(f"Unexpected sections in {target}")
     symbols = {s["name"]: s["value"] for s in result["symbols"] if s["binding"]}
-    exports, names = {}, set()
+    if any(symbols.get(k) != v for k, v in definitions.items()):
+        raise ValueError(f"Incorrect symbol placement in {target}")
+    names = set()
     for obj in group:
         part = sections[obj.start]
-        if (part["size"] != obj.size or part["type"] != 1
-                or any(symbols.get(k) != v for k, v in obj.exports.items())):
+        if part["size"] != obj.size or part["type"] != 1:
             raise ValueError(f"Invalid combined placement: {obj.path}")
-        exports.update({name: symbols[name] for name in obj.exports})
         for unit in obj.units:
             offset = unit["address"] - obj.start
             pos = unit["address"] - base
@@ -146,7 +227,7 @@ def link(target, objects, resident, image, base):
                 raise ValueError(f"Combined link mismatch: {unit['name']}")
             names.add(unit["name"])
     print(f"{target}: linked {len(group)}/{len(objects)} candidates, {len(names)} units")
-    return names, exports
+    return names, {name: symbols[name] for name in definitions}
 
 
 def build(matches, keys, data, overlays, overlay_root, original=None, images=None):
@@ -183,7 +264,10 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
     def inputs(file):
         return [obj for path, rows in grouped[file].items() if (obj := candidate(path, rows))]
 
-    names, resident = link("MAIN", inputs("MAIN"), {}, original, 0x80010000 - 2048)
+    sdk, interface, replay = sdk_inputs(matches, keys, original is not None)
+    names, resident = link("MAIN", inputs("MAIN") + sdk, interface, original, 0x80010000 - 2048)
+    names.update(replay)
+    resident.update(interface)
     for file, base in bases.items():
         image = images[file] if images is not None else None
         linked, _ = link(Path(file).stem, inputs(file), resident, image, base)

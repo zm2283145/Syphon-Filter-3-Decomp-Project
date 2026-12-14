@@ -1,9 +1,10 @@
+import hashlib
 import sys
 from pathlib import Path
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from combined_link import Object, closed, verify_completion
+from combined_link import Object, closed, sdk_payload, verify_completion
 
 
 def obj(address, name, imports):
@@ -11,6 +12,26 @@ def obj(address, name, imports):
 
 
 class CombinedLinkTests(unittest.TestCase):
+    def test_alias_requires_the_underlying_linked_provider(self):
+        group = [obj(8, "caller", {"view": 16}), obj(16, "storage", {"other": 32})]
+        aliases = {"view": "storage"}
+        self.assertEqual(closed(group, {}, aliases), [])
+        self.assertEqual(closed(group, {"other": 32}, aliases), group)
+        self.assertEqual(closed(group, {"other": 32}, {"view": "other"}), [group[1]])
+
+    def test_only_unpatched_original_sdk_export_with_declared_tail(self):
+        body = b"test"
+        row = dict(name="example", symbol="example", size=4, unowned_alignment_pad={"bytes": 4},
+                   target_sha256=hashlib.sha256(body).hexdigest())
+        defs = {1: ("example", 1, 0)}
+        raw = body + bytes(4)
+        self.assertEqual(sdk_payload(row, (raw, [], {}, defs)), body)
+        for payload, patches, exports in ((raw, [(0, 74, ("sym", 1))], defs),
+                                          (raw, [], {}), (body, [], defs),
+                                          (body * 2, [], defs), (bytes(8), [], defs)):
+            with self.assertRaises(ValueError):
+                sdk_payload(row, (payload, patches, {}, exports))
+
     def test_dependency_must_be_present_at_the_right_address(self):
         group = [obj(8, "a", {"b": 16}), obj(16, "b", {"a": 8, "main": 32})]
         self.assertEqual(closed(group, {}), [])

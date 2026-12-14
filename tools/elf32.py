@@ -54,8 +54,10 @@ def function_bytes(path, name):
     return section['data'][offset:offset + symbol['size']]
 
 
-def write_text_elf(path, code, address, function=None, functions=None):
+def write_text_elf(path, code, address, function=None, functions=None, *, relocatable=False):
     """Wrap local code with one function or multiple (name, offset, size) entries."""
+    if relocatable and address:
+        raise ValueError('Relocatable text must use section-relative offsets')
     if function is not None and functions is not None:
         raise ValueError('Choose one function or a symbol inventory')
     entries = [(function, 0, len(code))] if function else (functions or [])
@@ -87,7 +89,8 @@ def write_text_elf(path, code, address, function=None, functions=None):
                 struct.pack('<10I', 23, 3, 0, 0, offsets[4], len(names), 0, 0, 1, 0)]
     data.extend(b''.join(sections))
     ident = b'\x7fELF\x01\x01\x01' + bytes(9)
-    data[:52] = ident + struct.pack('<HHIIIIIHHHHHH', 2, 8, 1, address, 0, shoff, 0x1001, 52, 0, 0, 40, 5, 4)
+    data[:52] = ident + struct.pack('<HHIIIIIHHHHHH', 1 if relocatable else 2, 8, 1,
+                                    address, 0, shoff, 0x1001, 52, 0, 0, 40, 5, 4)
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     Path(path).write_bytes(data)
 
