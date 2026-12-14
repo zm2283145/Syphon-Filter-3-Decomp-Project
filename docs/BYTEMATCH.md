@@ -212,6 +212,15 @@ resulting `DMACallback`. The CDREAD link retains four private callbacks,
 relocations across the omitted 416-byte `CdReadBreak` range and rejects
 references into discarded code.
 
+The graphics link places 17 LIBGPU SYS exports from seven retained text
+ranges. It rebases 601 relocations and verifies the 15 callback pointers
+inside `SetDrawEnv`. The original version header differs from retail, so
+the link uses the recovered data owners, not a copy of the SDK section.
+The 336-byte scratch area and 6,144-byte `_que` are separate runtime
+allocations. The display uses ten ordering tables, two packet pointers
+and five 68-byte infrared records. None of these allocations count as
+initialized data.
+
 For LIBCD, LIBPAD and LIBSPU, high and low relocations must agree on
 both symbol and addend. A section-relative pointer into a PAD routine
 stays inside that routine. In the SPU data section, offsets 16 and 20

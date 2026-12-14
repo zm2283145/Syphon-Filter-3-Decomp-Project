@@ -23,9 +23,13 @@ GP = 0x80121938
 # Startup clears [0x801221D8,0x80146950). Only allocate supported views.
 # The two player records have stride 0x594 (cas_process, collision_gobj2_hot_boxes).
 RUNTIME = {
+    "gOutPacket": (0x801221EC, 2 * 4),
     "masterAnimTMDs": (0x80122204, 4),
     "masterAnims": (0x80122220, 4),
     "gHMDVertTriplets": (0x80122234, 2),
+    "gMaxPackets": (0x8012223C, 2),
+    "gInfraredColor": (0x80122240, 4),
+    "gImageSize": (0x8012224C, 4),
     "gControllerSendBuf": (0x80122254, 2 * 2),
     "gControllerSendFlag": (0x80122258, 2),
     "gScreenWidth": (0x8012225A, 2),
@@ -45,6 +49,7 @@ RUNTIME = {
     "Sf3CameraGlobal2": (0x8012232C, 4),
     "mScriptedCamInUse": (0x80122330, 4),
     "gExeTick": (0x80122354, 4),
+    "gCurrentDisc": (0x80122358, 1),
     "sf_level_permanent_hog_word": (0x8012235C, 4),
     "gSaveContinueFlag": (0x8012236C, 4),
     "gMultiPlayerFlag": (0x80122374, 1),
@@ -193,6 +198,7 @@ RUNTIME = {
     "gTerrainCacheInactiveBlocks": (0x801226DC, 4),
     "gSectorsPerBlock": (0x801226E8, 4),
     "streamCdPosition": (0x801226EC, 4),
+    "mSwapState": (0x801226F0, 1),
     "sf3_stream_run_head": (0x801226F4, 4),
     "cdResult": (0x801226F8, 8),
     "sf3_stream_pause_head": (0x80122708, 4),
@@ -219,10 +225,12 @@ RUNTIME = {
     "sf3_xa_callback_context_word": (0x801227A4, 4),
     "sf3_xa_callback_argument_word": (0x801227A8, 4),
     "D_801227AC": (0x801227AC, 16),
+    "gOtbl": (0x80123270, 10 * 20),
     "gPointSourceArray": (0x80123338, 10 * 44),
     "gCameraArray": (0x80123660, 5 * 480),
     "gDisplayInterruptPool": (0x80123FC0, 12 * 12),
     "gDamagePolys": (0x80124CA0, 60 * 56),
+    "gImages": (0x80125E38, 5 * 68),
     "gControllerStates": (0x8012604C, 8 * 60),
     "gControllerBufSlot": (0x8012622C, 2 * 34),
     "mVibInstr": (0x8012627C, 6 * 16),
@@ -291,6 +299,8 @@ RUNTIME = {
     "mSndCallbackInfo": (0x801388A0, 3 * 16),
     "mLoopSongUpdateList": (0x801388D0, 8 * 28),
     "D_801389B0": (0x801389B0, 5 * 12),
+    "gLevelEOLMSounds": (0x801389EC, 4 + 8 * 3),
+    "gLevelSOLMSounds": (0x80138A08, 4 + 8 * 4),
     "mCobjInfoAllocation": (0x80138A84, 115 * 20),
     "gCobjDummySector_RotBox": (0x80139B6C, 64),
     "D_80139BAC": (0x80139BAC, 20),  # GlSectorInfo in gte_los_loop.c
@@ -326,6 +336,8 @@ RUNTIME = {
     "GsWSMATRIX": (0x80141450, 32),
     "_LC": (0x80141470, 32),
     "GsLIGHTWSMATRIX": (0x80141490, 32),
+    "GpuScratch": (0x801414B0, 336),
+    "_que": (0x80141600, 6144),
     "GsORGOFSX": (0x80142E20, 2),
     "GsORGOFSY": (0x80142E24, 2),
     "PSDCNT": (0x80142E30, 4),
@@ -349,6 +361,7 @@ RUNTIME = {
     "D_80146920": (0x80146920, 16),  # LIBGTE PATCHGTE section allocation.
 }
 RUNTIME_FIELDS = {
+    "gOutPacket": {"sf3_packet_area_base": 0, "sf3_packet_area_current": 4},
     "sf3_particle_angle": {"D_8011F784": 0, "D_8011F786": 2, "D_8011F788": 4},
     "D_801332C0": {"D_801332E0": 32},
     "D_80133250": {"D_80133254": 4, "D_80133258": 8},
@@ -376,6 +389,21 @@ RUNTIME_FIELDS = {
     },
 }
 ALIASES = {
+    "sf3_packet_area_reserved": "menuFlag_801219AC",
+    "sf3_packet_area_saved_base": "D_80121A1C",
+    "sf3_packet_area_saved_current": "D_80121A20",
+    "sf3_packet_area_saved_word0": "D_80121A24",
+    "sf3_movie_malloc_message": "D_8010B560",
+    "gPacketAreaSize": "sf3_packet_area_word0",
+    "gPacketAreaSafeSize": "sf3_packet_area_word1",
+    "mColorMode": "sf3_graphics_color_mode",
+    "gInfraredMode": "sf3_infrared_active",
+    "sf3_unprepare_xa_call_view": "snd_UnprepareXA",
+    "streamDisc": "gCurrentDisc",
+    "gLanguage": "gCurrentDisc",
+    "streamSuppressErrors": "gPlayerRadioFlag",
+    "sf3_level_objective_delay_byte": "gPlayerRadioFlag",
+    "sf_sys_alt_flag_copy_80121B7A": "titleFlagC_80121B7A",
     "sf_xa_word_8011F398": "sf_xa_position_word",
     "sf3_cd_error": "cdError",
     "sf3_stream_cd_result": "cdResult",
@@ -760,6 +788,11 @@ BIOS_COMMON = {"CD_mode", "CD_comstr", "CD_intstr", "D_80146210", "D_8010ED0C", 
 BIOS_CALLBACKS = {"CD_cbsync", "CD_cbready"}
 BIOS_CALLS = {"VSync", "printf", "puts", "CheckCallback", "BIOS_text_0000", "CD_flush"}
 SDK_REFERENCES = {
+    "_make_packet": ("LIBGS.LIB", {"D_8010EB70"}),
+    "GsSortBoxFill": ("LIBGS.LIB", {"GsORGOFSX", "GsORGOFSY", "GsOUT_PACKET_P"}),
+    "GsSortSprite": ("LIBGS.LIB", {"GsORGOFSX", "GsORGOFSY", "GsOUT_PACKET_P", "GsIDMATRIX"}),
+    "SetVideoMode": ("LIBETC.LIB", {"CD_read_dma_mode"}),
+    "GetVideoMode": ("LIBETC.LIB", {"CD_read_dma_mode"}),
     **{name: ("LIBETC.LIB", {"D_8011FB4C"}) for name in (
         "ResetCallback", "InterruptCallback", "DMACallback", "VSyncCallback", "VSyncCallbacks")},
     "SetIntrMask": ("LIBETC.LIB", {"sdk_static_8011EA6C", "D_8011FB4C", "D_8011FB50",
@@ -862,6 +895,12 @@ SDK_REFERENCES = {
 
 
 SDK_CALLS = {
+    "GsClearOt": {"ClearOTagR"},
+    "GsDrawOt": {"DrawOTag"},
+    "_make_packet": {"printf"},
+    "GsSortBoxFill": {"_make_packet"},
+    "GsSortSprite": {"_make_packet", "TransMatrix", "SetTransMatrix", "ReadGeomScreen",
+                     "RotTransPers4", "RotMatrix", "ScaleMatrix", "SetRotMatrix"},
     "CdDataCallback": {"DMACallback"},
     "SetIntrMask": {"setjmp", "HookEntryInt", "startIntrVSync", "startIntrDMA", "_96_remove",
                     "ExitCriticalSection", "printf", "ReturnFromException", "ChangeClearPAD",
@@ -926,6 +965,12 @@ def sdk_object(row, routine):
     """Translate original PsyQ patch expressions to MIPS REL, never from retail operands."""
     raw, patches, _, defs = routine
     name = row["symbol"]
+    if name == "GetVideoMode":
+        if (row["size"] != 16 or row["unowned_alignment_pad"]["bytes"] != 12
+                or raw[16:] != bytes(12) or struct.unpack_from("<I", raw, 8)[0] != 0x03E00008):
+            raise ValueError("Invalid GetVideoMode tail")
+        raw = raw[:16]
+        routine = raw, patches, routine[2], defs
     library, tables = SDK_REFERENCES.get(name, (row.get("library"), set()))
     if (library and row["library"] != library
             or len(raw) != row["size"] or not patches):
@@ -955,6 +1000,8 @@ def translate_patches(name, library, module, routine, text, tables, calls):
             expr = expr[2]
         if module == "CDREAD" and expr == ("secbase", text[0]):
             addend = cdread_offset(addend)
+        if library == "LIBGPU.LIB" and module == "SYS" and expr == ("secbase", text[0]):
+            addend = gpu_offset(addend)
         target = None
         if (library == "LIBCD.LIB" and module == "BIOS" and kind == 0x4A
                 and expr == ("secbase", text[0]) and not text[1] <= addend < text[1] + len(raw)):
@@ -992,6 +1039,12 @@ def translate_patches(name, library, module, routine, text, tables, calls):
                 addend -= text[1]
                 if not 0 <= addend < len(raw) or addend % 4:
                     raise ValueError(f"Local code pointer outside {name}")
+            elif name == "_make_packet" and expr == ("secbase", 61441) and not addend:
+                symbol = "D_8010EB70"
+            elif module == "VMODE" and expr == ("secbase", 61443) and not addend:
+                symbol, addend = "CD_read_dma_mode", 140
+            elif library == "LIBGPU.LIB" and module == "SYS":
+                symbol, addend = gpu_field(expr, addend, defs)
             elif module in PAD_BSS and expr == ("secbase", 61446):
                 symbol = PAD_BSS[module]
                 if not 0 <= addend < RUNTIME[symbol][1]:
@@ -1102,6 +1155,7 @@ def translate_patches(name, library, module, routine, text, tables, calls):
 
 
 SDK_STORAGE = {
+    ("LIBGPU.LIB", "SYS"): ("_que",),
     ("LIBGS.LIB", "GS_107"): ("GsLIGHTWSMATRIX", "_LC"),
     ("LIBPAD.LIB", "WAITRC2"): ("_startTime", "_waitTime"),
     ("LIBGS.LIB", "GS_123"): ("GsIDMATRIX", "GsIDMATRIX2", "GsWSMATRIX", "GsWSMATRIX_ORG"),
@@ -1270,9 +1324,11 @@ def check_spu_tables(members, image):
             raise ValueError(f"Unexpected {module} switch labels")
 
 
-def check_cd_controls(root, image):
+def check_sdk_sections(root, image):
     for library, member, sid, base, length in (
             ("LIBCD.LIB", "SYS", 61443, 0x8011FB8C, 128),
+            ("LIBETC.LIB", "VMODE", 61443, 0x8011FC0C, 16),
+            ("LIBGS.LIB", "2D_COM1", 61441, 0x8010EB70, 48),
             ("LIBETC.LIB", "INTR", 61443, 0x8011EA6C, 4288),
             ("LIBETC.LIB", "INTR", 61441, 0x8010E798, 112),
             ("LIBETC.LIB", "INTR_VB", 61443, 0x8011FDA8, 48),
@@ -1283,7 +1339,8 @@ def check_cd_controls(root, image):
         payload = section.data[:length]
         if (section.name != {61441: ".rdata", 61443: ".data"}[sid]
                 or len(payload) != length or any(p[0] < length for p in section.patches)
-                or image.count(payload) != 1 or image.find(payload) != base - 0x8000F800):
+                or image[base - 0x8000F800:base - 0x8000F800 + length] != payload
+                or (member != "VMODE" and image.count(payload) != 1)):
             raise ValueError(f"Incorrect {library} {member} data")
         if member == "INTR" and sid == 61443:
             check_intr_table(section)
@@ -1366,6 +1423,94 @@ def cdread_input(matches, keys, addresses, image, root):
     return [Object(path, ".text", start, len(code), units, exports, imports)], {}, set()
 
 
+GPU_RANGES = ((0, 372), (740, 1424), (1576, 1952), (2152, 2720),
+              (2988, 4312), (4360, 10952), (12000, 12080))
+GPU_CALLBACKS = (8432, 8468, 6420, 8192, 8248, 8312, 7552, 6980, 9156, 8228, 6196, 8384, 9764, 6172, 10100)
+GPU_STRINGS = (56, 88, 200, 220, 240, 252, 272, 276, 300, 312, 324, 360, 384, 404, 456, 480)
+GPU_DATA = {"D_8011A894", "D_8011A8D4", "D_8011A8D8", "GEnv", "_qin", "_qout", "_que",
+            "GpuScratch"} | {f"D_{0x8010E518 + off:X}" for off in GPU_STRINGS}
+GPU_CALLS = {"printf", "ResetCallback", "GPU_cw", "DMACallback", "memcpy", "GetVideoMode", "SetIntrMask", "VSync"}
+
+
+def gpu_offset(offset):
+    cursor = 0
+    for start, end in GPU_RANGES:
+        if start <= offset < end:
+            return cursor + offset - start
+        cursor += end - start
+    raise ValueError("Reference to omitted GPU text")
+
+
+def gpu_field(expr, offset, defs):
+    if expr == ("secbase", 61441) and offset in GPU_STRINGS:
+        return f"D_{0x8010E518 + offset:X}", 0
+    if expr == ("secbase", 61446) and offset in (0, 40, 72):
+        return "GpuScratch", offset
+    if expr[0] == "sym" and defs.get(expr[1]) == ("_que", 61446, None) and offset in (0, 4, 8, 12):
+        return "_que", offset
+    if expr == ("secbase", 61443):
+        if offset in (8, 72, 76):
+            return f"D_{0x8011A88C + offset:X}", 0
+        if 80 <= offset < 376:
+            return "GEnv", offset - 80
+        if offset == 376:
+            return "_qin", 0
+        if 380 <= offset <= 400 and offset % 4 == 0:
+            return "_qout", offset - 380
+    raise ValueError("Unsupported GPU storage reference")
+
+
+def gpu_input(matches, keys, addresses, image, root):
+    start = 0x800F3E8C
+    rows = sorted((r for r in matches if r.get("library") == "LIBGPU.LIB" and r.get("module") == "SYS"),
+                  key=lambda r: int(r["address"], 16))
+    entries, units, cursor = [], [], 0
+    for row in rows:
+        address = int(row["address"], 16)
+        if address != start + cursor:
+            raise ValueError("Noncontiguous GPU exports")
+        entries.append((row["symbol"], cursor, row["size"]))
+        units.append(dict(row, kind="code", address=address, name="core/" + keys[row["name"], address]))
+        cursor += row["size"]
+    if len(entries) != 17 or cursor != sum(b - a for a, b in GPU_RANGES) or entries[0][0] != "ResetGraph":
+        raise ValueError("Incorrect GPU coverage")
+    labels = [(f"L_{start + gpu_offset(off):X}", gpu_offset(off)) for off in GPU_CALLBACKS]
+    exports = {name: start + off for name, off, _ in entries}
+    exports.update({name: start + off for name, off in labels})
+    if image is None:
+        return [], exports, {u["name"] for u in units}
+    obj, = [m.obj for m in psyq_lib.parse_lib((root / "LIBGPU.LIB").read_bytes()) if m.name == "SYS"]
+    text, data, strings = (obj.sections[i] for i in (61442, 61443, 61441))
+    for name, offset, size in entries:
+        original, = [pos for n, sid, pos in obj.xdefs.values() if sid == 61442 and n == name]
+        if gpu_offset(original) != offset or gpu_offset(original + size - 1) != offset + size - 1:
+            raise ValueError(f"Invalid original GPU range: {name}")
+    expected = [(12 + 4*i, 16, (("op", 44), ("const", off), ("secbase", 61442)))
+                for i, off in enumerate(GPU_CALLBACKS)]
+    # The unreferenced eight-byte version header differs in retail.
+    string_start = addresses["D_8010E518"] - 0x8000F800
+    env_start = addresses["GEnv"] - 0x8000F800
+    if (len(text.data) != 12080 or obj.sections[61446].bss != RUNTIME["GpuScratch"][1]
+            or strings.patches or len(strings.data) != 544 or image.find(strings.data) != string_start
+            or image.count(strings.data) != 1 or len(data.data) != 416
+            or data.data[80:] != image[env_start:env_start + 336]
+            or data.patches[:1] != [(8, 16, ("secbase", 61441))] or data.patches[1:16] != expected
+            or data.patches[16:] != [(72, 16, (("op", 44), ("const", 8), ("secbase", 61443))),
+                                     (76, 16, ("sym", 22))] or obj.xrefs[22] != "printf"):
+        raise ValueError("Unexpected GPU sections or callback table")
+    raw = b"".join(text.data[a:b] for a, b in GPU_RANGES)
+    patches = [(gpu_offset(off), kind, expr) for off, kind, expr in text.patches
+               if any(a <= off < b for a, b in GPU_RANGES)]
+    if len(patches) != 601:
+        raise ValueError("Unexpected GPU relocation count")
+    routine = raw, patches, obj.xrefs, obj.xdefs
+    code, relocs = translate_patches("ResetGraph", "LIBGPU.LIB", "SYS", routine, (61442, 0), GPU_DATA, GPU_CALLS)
+    path = BUILD / "sdk" / "gpu.o"
+    write_text_elf(path, code, 0, functions=entries, relocatable=True, relocations=relocs, labels=labels)
+    imports = {n: addresses[n] for n in GPU_DATA | GPU_CALLS}
+    return [Object(path, ".text", start, cursor, units, exports, imports)], {}, set()
+
+
 def sdk_inputs(matches, keys, data, image):
     """Private links contain original LIB text. CI can replay only their symbol interface."""
     approved = json.loads((ROOT / "config/sdk_link_exports.json").read_text())["symbols"]
@@ -1380,7 +1525,7 @@ def sdk_inputs(matches, keys, data, image):
     check_pad_data(data, image, root)
     if private:
         table = match_sdk.library_routines(root)
-        check_cd_controls(root, image)
+        check_sdk_sections(root, image)
         vsync, = [m for m in psyq_lib.parse_lib((root / "LIBETC.LIB").read_bytes()) if m.name == "VSYNC"]
         check_vsync_storage(vsync.obj, image)
         check_gte_storage({m.name: m for m in psyq_lib.parse_lib((root / "LIBGTE.LIB").read_bytes())}, image)
@@ -1399,6 +1544,7 @@ def sdk_inputs(matches, keys, data, image):
     addresses.update({n: RUNTIME[n][0] for n in PAD_BSS.values()})
     addresses["D_80146920"] = RUNTIME["D_80146920"][0]
     addresses["D_80146210"] = RUNTIME["D_80146210"][0]
+    addresses["GpuScratch"] = RUNTIME["GpuScratch"][0]
     for symbols in SDK_STORAGE.values():
         addresses.update({name: RUNTIME[name][0] for name in symbols})
     addresses.update({r["symbol"]: int(r["address"], 16) for r in rows})
@@ -1406,10 +1552,11 @@ def sdk_inputs(matches, keys, data, image):
             n: size for n, (_, size) in PAD_TARGETS.items()}:
         raise ValueError("Invalid split LIBPAD target extents")
     objects, interface, names = padif_input(matches, keys, addresses, image, root)
-    reads, callbacks, replay = cdread_input(matches, keys, addresses, image, root)
-    objects.extend(reads)
-    interface.update(callbacks)
-    names.update(replay)
+    for member in (cdread_input, gpu_input):
+        inputs, callbacks, replay = member(matches, keys, addresses, image, root)
+        objects.extend(inputs)
+        interface.update(callbacks)
+        names.update(replay)
     for row in rows:
         name = row["symbol"]
         if private:
@@ -1923,6 +2070,7 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
     names, resident = link("MAIN", main, {**interface, **reverse}, original, 0x80010000 - 2048)
     required = set(SDK_REFERENCES).union(SDK_CALLS, *SDK_CALLS.values(), PADIF_DATA, PADIF_CALLS)
     required.update(CDREAD_DATA, CDREAD_CALLS, {"CdRead", "CdReadSync"})
+    required.update(GPU_DATA, GPU_CALLS, {"ResetGraph", "D_8010E518", "jtbl_8011A898"})
     for _, tables in SDK_REFERENCES.values():
         required.update(tables)
     if not required <= (resident.keys() | interface.keys()):

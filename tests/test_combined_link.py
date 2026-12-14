@@ -7,7 +7,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from combined_link import (Object, Table, check_overlay_runtime, check_sdk_storage, closed, complete_tables,
-                           cdread_offset, controller_import,
+                           cdread_offset, controller_import, gpu_field, gpu_offset,
                            export_data_fields, init_imports, main_views, movie_card_inputs, referenced_symbols,
                            movie_card_members, sdk_object, sdk_payload, share_vector, switch_table, translate_patches,
                            verify_completion)
@@ -20,6 +20,22 @@ def obj(address, name, imports):
 
 
 class CombinedLinkTests(unittest.TestCase):
+    def test_gpu_cross_export_targets_exclude_removed_code(self):
+        self.assertEqual(gpu_offset(996), 0x800F4100 - 0x800F3E8C)
+        self.assertEqual(gpu_offset(12040), 0x800F6570 - 0x800F3E8C)
+        for off in (372, 736, 1424, 10952, 11996, 12080):
+            with self.assertRaises(ValueError):
+                gpu_offset(off)
+
+    def test_gpu_queue_requires_named_bss_not_anonymous_scratch(self):
+        defs = {87: ("_que", 61446, None)}
+        self.assertEqual(gpu_field(("sym", 87), 12, defs), ("_que", 12))
+        self.assertEqual(gpu_field(("secbase", 61446), 72, defs), ("GpuScratch", 72))
+        with self.assertRaises(ValueError):
+            gpu_field(("sym", 87), 12, {87: ("_que", 61443, 0)})
+        with self.assertRaises(ValueError):
+            gpu_field(("secbase", 61443), 6, defs)
+
     def test_cdread_moves_local_jumps_but_rejects_removed_exports(self):
         for offset in (1376, 1788, 2464):
             with self.assertRaises(ValueError):
