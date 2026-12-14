@@ -22,7 +22,7 @@ void NPCTakeShot(uint8_t *npc, int32_t range)
     typedef struct { uint32_t flags, :16, burst:5, :11; } Burst;
     extern uint8_t *gPlayerInfo, *gPlayer2Info, *gLevData2;
     extern uint32_t gExeTick;
-    extern Item gWeaponInfo[];
+    extern Item gWeaponInfo[] __asm__("gWeaponInfoFlags");
     extern int32_t WeaponGetPlayerFireRate(int32_t weapon);
     extern void NPCSoundGobj(int32_t sound, int32_t gobj, int32_t position, int32_t volume);
     extern void NPCSetLOSFirstSeen(uint8_t *npc, int32_t seen);

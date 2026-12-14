@@ -12,6 +12,8 @@ from overlay_progress import bnr_data_units, bnr_modules, bnr_overlay_units
 
 MAIN_ALIASES = {
     "OBJ_ELEV": {"pathContext": "gObjPathScaleVector"},
+    "OBJ_FNPC": {"gWeaponInfo": "gWeaponInfoFlags"},
+    "OBJ_INTR": {"gWeaponInfo": "gWeaponInfoFlags"},
     "OBJ_LSPT": {"pathContext": "gObjPathScaleVector"},
     "OBJ_PARA": {"sf3ObjParaModeTable": "mChuteStateFrames"},
     "OBJ_PATH": {"gPathData_80116D20": "gObjPathScaleVector"},

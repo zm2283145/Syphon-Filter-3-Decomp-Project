@@ -92,6 +92,28 @@ def verify_init_entry(row, init, base):
         raise ValueError("INIT level entry pointer changed")
 
 
+def verify_init_callbacks(manifest, init, base, banks):
+    evidence = manifest["runtime_evidence"]
+    table = evidence["init_callback_table_offset"]
+    functions = {row["name"]: row for row in manifest["functions"]}
+    seen = set()
+    if table < 0 or table + 4 * len(banks) > len(init):
+        raise ValueError("INIT level callback table is out of bounds")
+    for name, slots in evidence["init_callback_slots"].items():
+        row = functions.get(name)
+        if row is None:
+            raise ValueError(f"Unknown INIT level callback {name}")
+        for slot in slots:
+            if type(slot) is not int or not 0 <= slot < len(banks) or slot in seen:
+                raise ValueError(f"Invalid or duplicate INIT level callback slot {slot}")
+            pointer, = struct.unpack_from("<I", init, table + slot * 4)
+            if banks[slot] != row["module"] or pointer != base + row["file_offset"]:
+                raise ValueError(f"INIT level callback slot {slot} does not select {name} in {banks[slot]}")
+            seen.add(slot)
+    if len(seen) != len(banks):
+        raise ValueError("INIT level callback slots do not cover the level banks")
+
+
 def verify_africa2_dispatch_class(path, module, entries, fog):
     """Class 112 is a MAIN table slot, but its owner is only the AFRICA2 image."""
     record, sector, count = entries[2]
@@ -164,13 +186,18 @@ def verify_originals(manifest, image, target):
         raise ValueError("Level load base or filename format changed")
     scope = json.loads((ROOT / "config/level_overlay_scope.json").read_text())
     placements = {row["fog_path"]: row for row in scope["placements"]}
-    for index in range(19):
+    banks = []
+    for index in range(39):
         pointer = struct.unpack_from("<I", init, evidence["init_level_name_table_offset"] + index * 4)[0]
         module = string(init, pointer - init_base) + ".OVL"
         level_pointer = word(int(symbols["sf3_level_names"], 16) + index * 4)
         name = string(exe, level_pointer - int.from_bytes(exe[0x18:0x1C], "little") + 2048)
-        if placements["FOG/" + name + ".FOG"]["name"] != module:
-            raise ValueError("Level name no longer selects the verified FOG module")
+        directory = "FOG" if index < 19 else "FOG2"
+        path = f"{directory}/{name}.FOG"
+        if placements.get(path, {}).get("name") != module:
+            raise ValueError(f"{path}: level name no longer selects the verified FOG module")
+        banks.append(module)
+    verify_init_callbacks(manifest, init, base, banks)
     dispatch = next(obj for obj in data_progress.data_objects()["objects"]
                     if obj["name"] == "gDispatchFunctions")
     dispatch_words = native(int(dispatch["address"], 16), dispatch["size"])
@@ -187,7 +214,7 @@ def verify_originals(manifest, image, target):
         verify_function_references(row, data, native, init)
         body = data[row["file_offset"]:row["file_offset"] + row["size"]]
         verify_function_bindings(row, body)
-    print("Actual image, 19 FOG placements, runtime load chain and complete C bodies verified.")
+    print("Actual image, 39 FOG/FOG2 callback selections, runtime load chain and complete C bodies verified.")
 
 
 def build_worker(manifest):

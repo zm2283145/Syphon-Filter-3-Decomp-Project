@@ -69,6 +69,16 @@ class NativeBnrLinkTests(unittest.TestCase):
         self.assertEqual(closed([update, byte], providers_for([update, byte], module, borrowed, {})),
                          [update, byte])
 
+    def test_weapon_view_keeps_main_record_base_unmodified(self):
+        body = Object(None, ".text", 0x80150000, 16, [], {}, {"gWeaponInfo": 0x80132B80})
+        owners = {"gWeaponInfo": 0x80132B70, "gWeaponInfoFlags": 0x80132B80}
+        for module in ("OBJ_FNPC", "OBJ_INTR", "OBJ_GEN"):
+            with self.subTest(module=module):
+                scope = {"id": module, "functions": []}
+                resident = providers_for([body], scope, owners, {})
+                self.assertEqual(closed([body], resident), [body] if module != "OBJ_GEN" else [])
+        self.assertEqual(owners["gWeaponInfo"], 0x80132B70)
+
 
 if __name__ == "__main__":
     unittest.main()

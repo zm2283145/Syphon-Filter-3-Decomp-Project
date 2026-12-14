@@ -151,8 +151,12 @@ installer ignores the supplied mode. It stores `0x80151600` in the
 startup-cleared MAIN BSS slot `0x801222A8` and passes `0x80151454` to
 `DamageSetDestroyedCallback`. The existing PSX profile matches the whole
 installer. Its eight compiler pad bytes and the BSS slot receive no credit.
-Native verification checks the INIT pointer
-and both callback bodies independently of the MAIN call.
+Native verification checks all 39 INIT slots against the level-name tables
+and authenticated FOG/FOG2 placements. Besides JUNGLE3 at slot 2, slots 3
+and 4 select AFRICA1 and AFRICA2, slots 19–38 select ARENA1, and the rest
+select GENERIC. GENERIC, AFRICA1, and AFRICA2 share the pointer value
+`0x80150978` but provide different functions. AFRICA2's MAIN class 112
+entry is separate from its INIT callback.
 
 The separately registered destroyed callback now matches all 280 bytes with
 the existing CDK profile. As in retail, it checks kind 95, compares the

@@ -19,7 +19,7 @@ void LOSSortHits(void)
     extern SfLosHit *losHitsSorted[];
     extern uint32_t losHitCount;
     extern SfLosHit losHitArray[];
-    extern uint32_t D_8011F1C4;
+    extern uint32_t D_8011F1C4 __asm__("D_80121EF8");
     extern uint8_t gEGSIdentityMatrix[];
     extern void LOSSetupGTE(void *matrix);
     extern uint32_t LOSCalculateZ(int32_t x, int32_t y, int32_t z);

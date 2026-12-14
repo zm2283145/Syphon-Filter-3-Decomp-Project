@@ -444,6 +444,18 @@ class CombinedLinkTests(unittest.TestCase):
         self.assertEqual(init_imports(main, init, {"missing": 52}, {}), {})
         self.assertEqual(init_imports(main, [obj(32, "other", {})], {}, {}), {})
 
+    def test_boulder_cycle_needs_selected_bank_and_both_init_exports(self):
+        main = [obj(8, "gDispatchFunctions", {"D_80150998": 0x80150998}),
+                obj(16, "SysPostMessage", {"gDispatchFunctions": 8})]
+        init = [obj(32, "LevelCreateGOBJ", {}), obj(40, "PathSetupEX", {})]
+        mission = [obj(0x80150998, "SF3FOG_Africa2BoulderDispatch",
+                       {"SysPostMessage": 16, "LevelCreateGOBJ": 32, "PathSetupEX": 40})]
+        self.assertEqual(init_imports(main, init, {}, {}, mission), {"D_80150998": 0x80150998})
+        self.assertEqual(init_imports(main, init[:1], {}, {}, mission), {})
+        self.assertEqual(init_imports(main, init, {}, {}, [obj(0x80150998, "other", {})]), {})
+        mission[0].imports["DamageGOBJDestroy"] = 48
+        self.assertEqual(init_imports(main, init, {}, {}, mission), {})
+
     def test_alias_requires_the_underlying_linked_provider(self):
         group = [obj(8, "caller", {"view": 16}), obj(16, "storage", {"other": 32})]
         aliases = {"view": "storage"}

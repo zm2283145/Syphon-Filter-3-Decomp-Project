@@ -17,18 +17,18 @@ void PickupObjectSet(int32_t object, int16_t id, int32_t value_36, int32_t value
     extern uint8_t *gPlayerInfo;
     extern uint8_t *gPlayer2Gobj[] __asm__("gPlayerInfo+0x594");
     extern SfPickupList gPlayer1Pickups[] __asm__("gPlayerInfo+0x43C");
-    extern SfPickupList gOtherPickups[] __asm__("gPlayerCameraArray+0x3974");
+    extern SfPickupList gSharedPickups[];
     SfPickupList *list;
     int32_t n;
 
     if (mScriptedCamInUse == 0 && *(int16_t *)(*(uint8_t **)(((uint8_t **)gGobjArray)[object] + 24) + 8) > 0) {
         if (object != *(int16_t *)(gPlayerInfo + 2)) {
             if (gMultiPlayerFlag) {
-                list = gOtherPickups;
+                list = gSharedPickups;
                 if (object == *(int16_t *)(gPlayer2Gobj[0] + 2))
-                    list = (SfPickupList *)((uint8_t *)gOtherPickups + 2856);
+                    list = (SfPickupList *)((uint8_t *)gSharedPickups + 2856);
             } else {
-                list = gOtherPickups;
+                list = gSharedPickups;
             }
         } else {
             list = gPlayer1Pickups;

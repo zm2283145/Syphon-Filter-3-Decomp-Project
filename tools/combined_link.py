@@ -59,6 +59,7 @@ RUNTIME = {
     "gLevelGameObjCount": (0x801222B4, 4),
     "gObjectives": (0x801222C0, 4),
     "gNextTickAllowMsgLongText": (0x801222CC, 4),
+    "objActivationList": (0x801222E0, 4),
     "relocHog": (0x801222E8, 4),
     "gameObjectsModelInfo": (0x801222EC, 4),
     "generatorInfo": (0x80122308, 4),
@@ -70,6 +71,7 @@ RUNTIME = {
     "gExeTick": (0x80122354, 4),
     "gCurrentDisc": (0x80122358, 1),
     "sf_level_permanent_hog_word": (0x8012235C, 4),
+    "Sf3TargetMarkerRole": (0x80122364, 4),
     "gSaveContinueFlag": (0x8012236C, 4),
     "gMultiPlayerFlag": (0x80122374, 1),
     "gLevelReady": (0x80122378, 1),
@@ -78,6 +80,7 @@ RUNTIME = {
     "gPlayerArmor": (0x801223C0, 4),
     "mSaveEOLLock": (0x8012238C, 4),
     "gMissionFailed": (0x80122390, 1),
+    "gHanLvlHogFile": (0x8012239C, 4),
     "mSndListenAtCamera": (0x801223A0, 1),
     "gTerrSectorCount": (0x801223B0, 4),
     "gNPCGeneratorCount": (0x801223B4, 4),
@@ -102,6 +105,7 @@ RUNTIME = {
     "mTargetLastMoving": (0x80122468, 4),
     "gTaserGobjID": (0x8012246C, 2),
     "mWeaponPickupDefaultData": (0x80122470, 4),
+    "mMovementTeleportRequestCount": (0x80122478, 4),
     "SfTaserWaveMagnitude": (0x8012247C, 4),
     "SfTaserWaveDrift": (0x80122480, 4),
     "SfTaserWavePhase": (0x80122484, 4),
@@ -186,12 +190,14 @@ RUNTIME = {
     "D_8012258C": (0x8012258C, 2),
     "npcGetActiveIndex": (0x80122590, 4),
     "pathInfo": (0x80122598, 4),
+    "npcReturnEnemyNPCIDIndex": (0x801225A0, 1),
     "pointActionMoveMode": (0x801225AC, 2),
     "npcDeathfallScreamFlag": (0x801225B8, 1),
     "msggameDamageSenderID": (0x801225C8, 2),
     "npcCluelessVisibilityOverride": (0x801225D8, 4),
     "npcCombatVisibilityOverride": (0x801225DC, 4),
     "aimID": (0x801225E0, 2),
+    "generatedID": (0x801225F8, 2),
     "npcGrenadeLandedCheck": (0x80122600, 1),
     "sf_npc_threat_limit_8012260C": (0x8012260C, 2),
     "generatorSlotID": (0x80122610, 2),
@@ -212,6 +218,18 @@ RUNTIME = {
     "mXATrash": (0x80122668, 4),
     "mPeriodicSongIndex": (0x80122670, 4),
     "mPeriodicSongFlag": (0x80122674, 1),
+    "losHitCount": (0x80122678, 4),
+    "losWindowCount": (0x8012267C, 4),
+    "losBlocker": (0x80122680, 4),
+    "losSourceGobj": (0x80122684, 4),
+    "losResultCount": (0x8012268C, 4),
+    "losTestHit": (0x80122694, 4),
+    "losSortedCount": (0x80122698, 4),
+    "contactScratch": (0x801226A0, 4),
+    "D_801226A4": (0x801226A4, 2),
+    "losSourceWeapon": (0x801226A8, 4),
+    "D_801226B8": (0x801226B8, 4),
+    "losEndPointZ": (0x801226BC, 2),
     "gTerrainCache": (0x801226C4, 4),
     "gNumTerrainDataBlocks": (0x801226C8, 4),
     "gTerrainCacheFreeBlocks": (0x801226CC, 4),
@@ -246,8 +264,12 @@ RUNTIME = {
     "sf3_xa_callback_context_word": (0x801227A4, 4),
     "sf3_xa_callback_argument_word": (0x801227A8, 4),
     "D_801227AC": (0x801227AC, 16),
+    "sf_view_801228E4": (0x801228E4, 32 + 4),
     "gOtbl": (0x80123270, 10 * 20),
     "gPointSourceArray": (0x80123338, 10 * 44),
+    "sf_view_flag_801235B0": (0x801235B0, 80),
+    "sf_ws_matrix_80123600": (0x80123600, 32),
+    "sf_ws_matrix_80123640": (0x80123640, 32),
     "gCameraArray": (0x80123660, 5 * 480),
     "gDisplayInterruptPool": (0x80123FC0, 12 * 12),
     "lightVector": (0x80124090, 4 * 4),
@@ -275,11 +297,11 @@ RUNTIME = {
     "gMovieEndSector": (0x8012AC04, 27 * 4),
     "gMoveRequests": (0x8012AC70, 30 * 4),
     "gPrevMoveRequests": (0x8012ACF0, 30 * 4),
+    "mLevelObjectives": (0x8012AE68, 0x178 + 2 * 256),
     "Sf3CameraBuffer0": (0x8012B5A0, 0x230),
     "Sf3CameraBuffer1": (0x8012B7D0, 0x1950),
-    "sf_use_item_list_npc": (0x8012D5BC, 4 + 2 * 8 * 2),
-    "sf_use_string_list_npc": (0x8012D5E0, 0x54 + 8 * 2),
-    "gGameOptionFlags": (0x8012D6B4, 4),
+    "levelHmdBlocks": (0x8012D3C8, (165 + 20) * 4),
+    **standalone_link_bindings.MAIN_MP_RUNTIME,
     "gPlayerInfo": (0x8012D79C, 0x594),
     "gPlayer2Info": (0x8012DD30, 0x594),
     "gSysInfo": (0x8012E2C4, 4),
@@ -299,6 +321,7 @@ RUNTIME = {
     "sf3_sprite_temporary": (0x80131844, 42 * 44),
     "sf3_sprite_temporary_lengths": (0x80131F84, 42 * 4),
     "gMapList": (0x80132084, 83 * 16),
+    "dummyCobjInfo": (0x801325B4, 20),
     "sf_weapon_tip_matrix_801325c8": (0x801325C8, 32),
     "mWeaponFramePool": (0x801325E8, 30 * 36),
     "mWeaponNext": (0x80132A28, 40),
@@ -306,6 +329,9 @@ RUNTIME = {
     "mWeaponAnimPool": (0x80132A80, 30 * 4),
     "mWeaponUsed": (0x80132AF8, 30 * 4),
     "gWeaponInfo": (0x80132B70, 40 * 36),
+    "mMovementTeleportRequestList": (0x80133110, 4 * 60),
+    "tracerAxis": (0x80133200, 16),
+    "tracerTip": (0x80133210, 16),
     "fireLightPos": (0x80133220, 16),
     "emitterMask": (0x80133230, 16),
     "particleInitVel": (0x80133240, 16),
@@ -325,12 +351,15 @@ RUNTIME = {
     "pcPos": (0x80137C38, 16),
     "npcPos": (0x80137C48, 16),
     "genData": (0x8013843C, 5 * 4),
+    "mLosOverride": (0x80138450, 4 * 4),
     "npcList": (0x80138460, 11 * 4),
+    "gLevelNpcStrings": (0x8013848C, 4 + 2 * 6 * 2 + 8 + 6 * 4),
     "npcActiveIQ": (0x801384C8, 5 * 64),
     "npcGrenadeDestinationPos": (0x80138608, 3 * 16),
     "sf3_npc_hook_second": (0x80138638, 4),
     "sf3_npc_hook_third": (0x8013863C, 4),
     "sf3_npc_hook_first": (0x80138640, 4),
+    "D_80138644": (0x80138644, 16),
     "damagePacketList": (0x80138654, 16 * 32),
     "mSndBankList": (0x80138878, 6 * 4),  # Through the menu bank at index 5.
     "mSndCallbackInfo": (0x801388A0, 3 * 16),
@@ -338,13 +367,23 @@ RUNTIME = {
     "D_801389B0": (0x801389B0, 5 * 12),
     "gLevelEOLMSounds": (0x801389EC, 4 + 8 * 3),
     "gLevelSOLMSounds": (0x80138A08, 4 + 8 * 4),
+    "forceBasis": (0x80138A2C, 4 * 16),
+    "forceWeights": (0x80138A6C, 3 * 2 * 4),
     "mCobjInfoAllocation": (0x80138A84, 115 * 20),
+    "losHitsSorted": (0x80139380, 20 * 4),
+    "losHitArray": (0x801393D0, 20 * 80),
+    "losWindowList": (0x80139A10, 20 * 16),
+    "losResultHits": (0x80139B50, 7 * 4),
     "gCobjDummySector_RotBox": (0x80139B6C, 64),
     "D_80139BAC": (0x80139BAC, 20),  # GlSectorInfo in gte_los_loop.c
+    "contactFrame": (0x80139BC0, 36),
     "tempAnimFaceVertices": (0x80139BE4, 4 * 4 * 2),
     "gCobjDummySector_Gobj": (0x80139C04, 64),
+    "losResultGobjs": (0x80139C44, 7 * 4),
+    "D_80139C60": (0x80139C60, 3 * 4),
     "losAnimFace": (0x80139C70, 40),
     "tempAnimFace": (0x80139C98, 40),
+    "losLine": (0x80139CC0, 2 * 16),
     "losMatrix308": (0x80139CE0, 32),
     "inverseLosMatrix309": (0x80139D00, 32),
     "mElectrocuteSaved14": (0x80139D40, 32),
@@ -445,6 +484,11 @@ RUNTIME = {
     "D_80146920": (0x80146920, 16),  # LIBGTE PATCHGTE section allocation.
 }
 RUNTIME_FIELDS = {
+    "gLevelIsCarryover": {"gHanHogFile": 4},
+    "levelHmdBlocks": {"sf_use_item_list_npc": 0x1F4, "sf_use_string_list_npc": 0x218,
+                       "gSharedPickups": 0x27C},
+    **standalone_link_bindings.MAIN_MP_FIELDS,
+    "mLevelObjectives": {"levelInteractObjectives": 0x24},
     "StCdIntrFlag": {"D_8014619C": 0},
     "D_8001D7A8": {"D_8001D7AC": 4},
     "gTestHit": {"gTestRay": 4},
@@ -458,7 +502,12 @@ RUNTIME_FIELDS = {
     "gWeaponInfo": {"contactClassParams": 4, "gWeaponSpriteInfo": 8, "D_8012F630": 12,
                     "D_80132B7C": 12, "sf_weaponAimTable_80132B7C": 12,
                     "bonesWeaponTable": 12, "playerWeaponActionReady": 12,
-                    "statusTable": 12, "targetStatuses": 12},
+                    "statusTable": 12, "targetStatuses": 12, "gWeaponInfoFlags": 0x10,
+                    "D_80132FE4": 31 * 36 + 0x18},
+    "mLosOverride": {"D_8013845C": 3 * 4},
+    "losWindowList": {"D_80139A18": 8},
+    "gCobjDummySector_Gobj": {"D_80139C2C": 0x28},
+    "losAnimFace": {"contactMode": 0x14},
     "gStringTable": {"gLevelCheckpointText": 8, "gLevelGameOverText": 32,
                      "D_8013C34C": 36, "D_8013C350": 40, "D_8013C354": 44,
                      "D_8013C358": 48, "D_80138590": 60, "D_80138594": 64,
@@ -480,6 +529,21 @@ RUNTIME_FIELDS = {
     },
 }
 ALIASES = {
+    "gSpecialNPCTable": "gLevelNpcStrings",
+    "targetFilter": "Sf3TargetMarkerRole",
+    "targetMultiplayer": "gMultiPlayerFlag",
+    "targetTaserSelection": "gTaserGobjID",
+    "targetPlayer": "gPlayerInfo",
+    "targetOtherPlayer": "gPlayer2Info",
+    "targetObjects": "InitGlobal_80121C00",
+    "targetObjectInfo": "InitGlobal_80121BFC",
+    "dropMultiplayer": "gMultiPlayerFlag",
+    "dropObjectInfo": "InitGlobal_80121BFC",
+    "dropPlayer": "gPlayerInfo",
+    "dropOtherPlayer": "gPlayer2Info",
+    "dropDefaultCamera": "gPlayerCameraF8",
+    "dropCallback": "mWeaponPickupDefaultData",
+    "sf3_enemy_npc_iteration_cursor": "npcReturnEnemyNPCIDIndex",
     "sf3_pause_camera": "gCameraArray",
     "sf3_first_camera_flags": "D_80123666",
     "gPointSourceList": "sf3_point_source_head",
@@ -527,7 +591,8 @@ ALIASES = {
     "mExciteShootFlag": "sf3_shooting_excite_byte",
     "mExciteConstant": "sf3_sound_excite_constant_word",
     "D_801222EC": "generatorInfo",
-    "generatorModelsReload": "generatorInfo",
+    "generatorModelsReload": "gameObjectsModelInfo",
+    "generatorInfosReload": "InitGlobal_80121BFC",
     "sf3_texture_origin": "POSITION",
     "InitArray_8013C078": "gUseMsgs",
     "D_8013C078": "gUseMsgs",
@@ -679,9 +744,11 @@ POOLS = {
     0x8010D7A0: ("D_8010D7A0", 0, 16),
 }
 DATA_FIELDS = {
+    "D_80115FC8": {"initBuffer_80115FD8": 0x10},
     "mBarRGB": {"D_8010D16C": 4, "D_8010D170": 8, "D_8010D174": 12},
     "mCurrentMarker": {"sf_str_percent_d_80121e78": 4},
     "gInterface": {
+        "D_80117688": 0x21C,
         "sf_mp_interface_801177dc": 0x370, "sf_mp_boxes_801177e0": 0x374,
         "sf_mp_frame_80117860": 0x3F4, "sf_mp_dividers_801178f0": 0x484, "sf_mp_ticks_80117910": 0x4A4,
     },
@@ -2158,6 +2225,16 @@ INIT_IMPORTS = {
     "D_80169290": "InitFunction_0A790",
 }
 INIT_ALIASES = {
+    "Sf3InitNpcGlobalRole": "levelHmdBlocks",
+    "initBuffer_8012D3C8": "levelHmdBlocks",
+    "InitCallee_8002DF84": "LevelLoadHMD",
+    "initBuffer_80116270": "gAddlLevelAnimFiles",
+    "Sf3LoadHogFormatRole": "D_8015EB0C",
+    "terrainHogFormat": "D_8015EC40",
+    "func_80161B70": "LevelCreateGOBJ",
+    "InitCallee_80161B70": "LevelCreateGOBJ",
+    "func_80163E24": "InitFunction_054AC",
+    "func_80041DA0": "PlayerReinit",
     "InitCallee_80169448": "PathSetupEX",
     "sf3_i_path_setup_ex_role": "iPathSetupEX",
     "Sf3InitGetPathRole": "LevelGetPathInfo",
@@ -2218,8 +2295,32 @@ LEVEL_ALIASES = {
 }
 
 
-def init_imports(main, init, resident, aliases):
-    """Keep a reverse edge only if both images can satisfy the entire cycle."""
+AFRICA2_INIT = {"LevelCreateGOBJ", "PathSetupEX"}
+BOULDER = "SF3FOG_Africa2BoulderDispatch"
+
+
+def check_boulder_slot(main):
+    callers = [obj for obj in main if "D_80150998" in obj.imports]
+    if (len(callers) != 1 or callers[0].exports.get("gDispatchFunctions") != 0x8010F0F0
+            or callers[0].imports["D_80150998"] != 0x80150998):
+        raise ValueError("Invalid MAIN to AFRICA2 dispatch dependency")
+    elf = read_elf(callers[0].path)
+    sites = [(section["name"], offset, info & 255) for section in elf["sections"]
+             if section["type"] == 9 for offset, info in struct.iter_unpack("<II", section["data"])
+             if elf["symbols"][info >> 8]["name"] == "D_80150998"]
+    if sites != [(".rel.data", 112 * 4, 2)]:
+        raise ValueError("Expected one R_MIPS_32 at dispatch class 112")
+
+
+def check_hmd_lists(image):
+    for address, count in ((0x80115FD8, 165), (0x80116270, 20)):
+        names = struct.unpack_from(f"<{count + 1}I", image, address - 0x8000F800)
+        if names[-1] or not all(0x8010B510 <= name < GP + 0x8A0 for name in names[:-1]):
+            raise ValueError(f"Invalid LevelLoadHMD name list at {address:#x}")
+
+
+def init_imports(main, init, resident, aliases, africa2=()):
+    """Keep reverse edges only when all participating images close together."""
     def exports(group):
         return {name: address for obj in group for name, address in obj.exports.items()}
 
@@ -2228,12 +2329,20 @@ def init_imports(main, init, resident, aliases):
         return {name: symbols[owner] for name, owner in INIT_IMPORTS.items() if owner in symbols}
 
     edges = imports(init)
+    if exports(africa2).get(BOULDER) == 0x80150998:
+        edges["D_80150998"] = 0x80150998
     while edges:
         group = closed(main, {**resident, **edges}, aliases)
         providers = {**resident, **exports(group)}
         providers.update({alias: providers[owner] for alias, owner in aliases.items() if owner in providers})
-        providers.update({k: v[0] for k, v in OVERLAY_RUNTIME["INIT"].items()})
-        available = imports(closed(init, providers, INIT_ALIASES))
+        runtime = {k: v[0] for k, v in OVERLAY_RUNTIME["INIT"].items()}
+        linked = closed(init, {**providers, **runtime}, INIT_ALIASES)
+        available = imports(linked)
+        if "D_80150998" in edges and "gDispatchFunctions" in providers:
+            providers.update({k: v for k, v in exports(linked).items() if k in AFRICA2_INIT})
+            mission = closed(africa2, providers, LEVEL_ALIASES["AFRICA2"])
+            if exports(mission).get(BOULDER) == edges["D_80150998"]:
+                available["D_80150998"] = edges["D_80150998"]
         if available == edges:
             return edges
         edges = available
@@ -2351,7 +2460,8 @@ def link(target, objects, resident, image, base, boundaries=None, *, gp=GP, modu
         definitions.update({name: value for name, (value, _) in boundaries.items()})
     providers = {**resident, **definitions}
     group = closed(objects, providers, aliases, gp=gp)
-    inputs = overlay_literals.independent_leaves(target, objects, group)
+    # INIT literals are selected before solving the two-image callback cycle.
+    inputs = objects if target == "INIT" else overlay_literals.independent_leaves(target, objects, group)
     if inputs is not objects:
         group = closed(inputs, providers, aliases, gp=gp)
     if not group:
@@ -2447,6 +2557,8 @@ def link(target, objects, resident, image, base, boundaries=None, *, gp=GP, modu
 
 def build(matches, keys, data, overlays, overlay_root, original=None, images=None):
     check_text_storage(original)
+    if original is not None:
+        check_hmd_lists(original)
     layout = json.loads(match_overlay_data.MANIFEST.read_text())
     bases = {file: int(row["load_address"], 16) for file, row in layout["files"].items()
              if file.endswith(".OVL")}
@@ -2486,7 +2598,14 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
     main = inputs("MAIN") + sdk
     boundaries = load_boundaries(layout, images)
     providers = {**interface, **runtime_symbols(), **{k: v for k, (v, _) in boundaries.items()}}
-    reverse = init_imports(main, init, providers, {**ALIASES, **main_views(main)})
+    possible = {**providers, **{k: v for obj in main for k, v in obj.exports.items()},
+                **{k: v[0] for k, v in OVERLAY_RUNTIME["INIT"].items()}}
+    possible.update({k: possible[v] for k, v in {**ALIASES, **main_views(main)}.items() if v in possible})
+    init = overlay_literals.independent_leaves("INIT", init, closed(init, possible, INIT_ALIASES))
+    africa_file, = [file for file in bases if Path(file).stem == "AFRICA2"]
+    africa2 = inputs(africa_file)
+    check_boulder_slot(main)
+    reverse = init_imports(main, init, providers, {**ALIASES, **main_views(main)}, africa2)
     names, resident = link("MAIN", main, {**interface, **reverse}, original, 0x80010000 - 2048, boundaries)
     required = set(SDK_REFERENCES).union(SDK_CALLS, *SDK_CALLS.values(), PADIF_DATA, PADIF_CALLS)
     required.update(CDREAD_DATA, CDREAD_CALLS, {"CdRead", "CdReadSync"})
@@ -2499,11 +2618,14 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
     resident.update(interface)
     movie = {}
     init_exports = {}
-    for file, base in bases.items():
+    for file in sorted(bases, key=lambda key: key != init_file):
+        base = bases[file]
         image = images[file] if images is not None else None
         check_overlay_runtime(Path(file).stem, base, layout["files"][file]["sections"], image)
-        objects = init if file == init_file else inputs(file)
+        objects = init if file == init_file else africa2 if file == africa_file else inputs(file)
         imports = resident
+        if file == africa_file:
+            imports = {**resident, **{k: v for k, v in init_exports.items() if k in AFRICA2_INIT}}
         if file == "BIN/MOVIE.OVL":
             cards, local, replay = movie_card_inputs(overlays, base, image is not None)
             members, extra, spans, wrappers = movie_card_members(overlays, base, image is not None, resident)
@@ -2522,9 +2644,11 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
                 raise ValueError("Missing MOVIE memory card wrapper")
             movie = controller_import(main, {**extra, **exports})
         if file == init_file:
-            if any(exports.get(INIT_IMPORTS[k]) != v for k, v in reverse.items()):
+            if any(exports.get(INIT_IMPORTS[k]) != v for k, v in reverse.items() if k in INIT_IMPORTS):
                 raise ValueError("MAIN import missing from final INIT link")
             init_exports = exports
+        if file == africa_file and "D_80150998" in reverse and exports.get(BOULDER) != reverse["D_80150998"]:
+            raise ValueError("MAIN import missing from final AFRICA2 link")
         names.update(linked)
     # Other overlays see only the first resident closure, never MOVIE's exports.
     final, exports = link("MAIN", main, {**interface, **reverse, **movie}, original, 0x80010000 - 2048, boundaries)

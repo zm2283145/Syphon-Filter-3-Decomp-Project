@@ -32,7 +32,7 @@ int32_t NPCKill(int32_t actorId, int32_t otherId, Vec *trajectory)
     extern void DamageGOBJ(int16_t, int16_t, int16_t, int16_t, int16_t);
     extern void NPCShortScream(int32_t, int32_t);
     extern PathPoint *pathInfo;
-    extern WeaponInfo gWeaponInfo[];
+    extern WeaponInfo gWeaponInfo[] __asm__("gWeaponInfoFlags");
     extern int16_t gTaserGobjID, aimID;
     register int32_t actor __asm__("$23") = actorId;
     int32_t other = otherId;

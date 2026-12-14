@@ -71,7 +71,7 @@ typedef struct GlSectorInfo {
 } GlSectorInfo;
 typedef struct GlObjectInfo { uint8_t pad00[36]; uint16_t weapon; uint8_t pad26[38]; } GlObjectInfo;
 
-extern int32_t D_800210A4[3];
+extern int32_t losSectorScratch[3];
 extern int32_t losWindowCount;
 extern int32_t D_80121EF8;
 extern GlSectorHit D_80139A18[];
@@ -85,7 +85,7 @@ extern int16_t losEndPointZ;
 extern int32_t D_80139C60[3];
 extern void *contactScratch;
 extern uint8_t sf_ws_matrix_80123600[];
-extern int32_t terrainLoadMode;
+extern int32_t targetDistanceLimit;
 extern int16_t D_801226B8;
 extern int32_t losHitCount;
 extern int16_t D_801226A4;
@@ -133,9 +133,9 @@ void GTELOSLoop(void *query, uint8_t windows, uint8_t arg2)
     ignore = Q->ignore;
     flag = Q->flag;
     endZ = Q->endZ;
-    D_800210A4[2] = 0;
-    D_800210A4[0] = 0;
-    D_800210A4[1] = 0;
+    losSectorScratch[2] = 0;
+    losSectorScratch[0] = 0;
+    losSectorScratch[1] = 0;
     losWindowCount = 0;
     D_80121EF8 = 0;
     for (i = 0; i < 20; i++) {
@@ -175,8 +175,8 @@ void GTELOSLoop(void *query, uint8_t windows, uint8_t arg2)
     D_80139C60[1] = origin->y + origin[1].y;
     D_80139C60[2] = origin->z + origin[1].z;
     far = endZ;
-    if (terrainLoadMode < far)
-        far = terrainLoadMode;
+    if (targetDistanceLimit < far)
+        far = targetDistanceLimit;
     if ((normal.y >= 0 ? normal.y : -normal.y) < 1001)
         D_801226B8 = far + 320;
     else

@@ -25,7 +25,7 @@ typedef struct SfWeaponInfoRec {
     uint8_t pad_04[0x20];
 } SfWeaponInfoRec;
 
-extern int16_t losMaxDistance;
+extern int16_t losMaxDistance __asm__("losEndPointZ");
 extern SfLosHitRec *losBlocker;
 extern int32_t losAnimFaceMode[] __asm__("losAnimFace+0x14");
 extern uint8_t losLine[];

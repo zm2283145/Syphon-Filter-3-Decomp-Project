@@ -107,6 +107,36 @@ The first camera's scene-list field is the contact list used by the renderer.
 slots per model. The same indices bound its draw-move packets, rectangle
 scratch records, and per-model lists. These are uninitialized allocations
 and earn no data credit.
+The contact-force solver passes four 16-byte vectors and receives three
+numerator/divisor pairs. The particle tracer uses separate 16-byte axis
+and tip records and reads the existing first-camera flags field. These
+scratch records also earn no data credit.
+`LOSOverride` writes three coordinates and an activation word used by
+NPC aiming. The shot and kill routines share the field at offset `0x10`
+within each 36-byte weapon record; that view doesn't allocate a second table.
+The LOS collectors use 20 hit records, 20 sorted hit pointers and 20
+window records. The verifier writes at most seven hit/object pairs and
+references the existing material tables and ray endpoint. The hit and
+window scratch pools are `NOLOAD`, not recovered retail data.
+`GobjLOSLoop` traverses the list heads in the existing dummy object
+sector. `GTELOSLoop` sets the mode in the existing LOS face record
+and clears `losSectorScratch`, a three-word object exported from the
+existing assembly unit immediately before `EGSDisplayLOSSectorPolys`.
+The alternate viewpoint uses a 36-byte view, an 80-byte SDK coordinate,
+and two copied world matrices.
+The collision frame includes the node pointer read by the frame setters.
+`_LOSPoint2Point` copies its 20-byte dummy window result record.
+The teleport producer caps the request queue at four 60-byte records. The
+enemy iterator resets and advances one shared byte. Terrain activation uses
+the pointer initialized by the world loader, and `generatedID` holds the
+pending NPC's 16-bit ID. The damage path writes a temporary 16-byte vector
+and reads a field within weapon record 31, not a second weapon table.
+The target initializer clears the callback slot read by `FindTarget`.
+Targeting, weapon drops and NPC generator reloads reuse the existing
+object-info pointers; weapon drops also use the first player's camera field.
+The level NPC string table holds six typed string entries loaded by INIT.
+`PickupObjectSet` uses a separate ten-entry shared pickup list; its player
+lists are fields in the existing player records, not in the camera array.
 
 The event and script stacks share a depth counter. Their halfword and
 pointer strides fit ten slots each before `gModelHeaders` and `D_80140958`;
@@ -282,6 +312,15 @@ words in each. The resulting 80-byte runtime pool supplies the resident
 stream callback used by MOVIE. INIT's path wrappers share `iPathSetupEX`,
 which calls MAIN's `LevelGetPathInfo` and `MovementGobjBasicInit`.
 
+INIT's `.HAN` and other file-name literals come from relocation-free
+declarations in the compiled read-only object. They can supply callers
+such as `LevelCreateGOBJ` without crediting the unresolved level callback
+table in the same object. The subobjective reader's two 256-byte buffers
+end at `0x8012B1E0`, bounding the `0x378`-byte objective record. The INIT
+interaction counter addresses this record at `+0x24`, matching the count,
+type and message offsets used by MAIN. The multiplayer flags likewise
+belong to the 196-byte record cleared at startup, not a separate allocation.
+
 Native BNRs link separately at both proof bases. The private build compares
 the sections to the authenticated module files; source-only replay checks
 the same unit hashes at both bases. Run `match_bnr_modules.py` with
@@ -356,6 +395,19 @@ TITLE2 string. Only AFRICA2's definition can satisfy its clear routine.
 The AFRICA1 callback uses MAIN's continue flag, first player and
 `CASRequestAction`. None of these local definitions are shared between
 missions or used to fill INIT's loading table.
+
+MAIN class 112 is the single `R_MIPS_32` at `gDispatchFunctions + 448`.
+Only AFRICA2's boulder handler can supply it. The linker closes that cycle
+with MAIN and INIT, then checks the final bank export. AFRICA2 can import
+only `LevelCreateGOBJ` and `PathSetupEX` from INIT. Missing targets remove
+the cycle rather than letting a different bank at the same address stand in.
+
+`LevelLoadHMD` indexes 165 common and 20 additional block pointers. The
+two name-list terminators bound one shared runtime range ending at
+`gMpGameInfo`. The NPC use lists and shared pickups are views inside
+that range, not extra allocations. The common HOG handle also occupies
+the second carryover word. These are address overlaps, not a claim about
+the original declarations or when the game reuses the storage.
 
 AFRICA2 smoke calls MAIN's `ParticleSmoke`. Its texture lookup uses the
 sprite pointer at `gMultiTextures + 20`, which is available only when

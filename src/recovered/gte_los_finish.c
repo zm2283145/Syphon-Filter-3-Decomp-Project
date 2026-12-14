@@ -32,7 +32,7 @@ void GTELOSFinish(uint8_t *los)
     extern SfLosWindow losWindowList[];
     extern SfLosHitRec losHitArray[];
     extern SfLosFaceBuf losAnimFace;
-    extern SfLosFaceBuf losGobjFace;
+    extern SfLosFaceBuf losGobjFace __asm__("tempAnimFace");
     extern uint8_t losLine[];
     extern void iLOSSetupAnimFace(SfLosWindow *window, SfLosFaceBuf *face);
     extern void TransformGobjFaceToWorld(SfLosFaceBuf *src, void *matrix, SfLosFaceBuf *dst);

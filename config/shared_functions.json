@@ -679,7 +679,7 @@
       "compiler": "gcc-2.7.2-psx",
       "assembler_flags": [],
       "linker_symbols": {
-        "D_8011F1C4": "0x80121EF8",
+        "D_80121EF8": "0x80121EF8",
         "LOSCalculateZ": "0x8009C69C",
         "LOSSetupGTE": "0x8009C750",
         "gEGSIdentityMatrix": "0x8010F0D0",
@@ -704,7 +704,7 @@
       "assembler_flags": [
         "--expand-div",
         "--dont-force-G0",
-        "--absolute-externs=gameObjectsInfo,gPlayerInfo,sf_gPlayer2Info,MenuGlobal_80120906,gWeaponInfo,D_8012FBDC,D_8012FBEC"
+        "--absolute-externs=gameObjectsInfo,gPlayerInfo,sf_gPlayer2Info,D_80123666,gWeaponInfo,tracerAxis,tracerTip"
       ],
       "linker_symbols": {
         "_gp": "0x80121938",
@@ -717,7 +717,7 @@
         "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027D88",
         "rand": "0x800F6F60",
         "EGSDisplayBuildLineG": "0x80012D54",
-        "MenuGlobal_80120906": "0x80123666",
+        "D_80123666": "0x80123666",
         "tracerGroup": "0x8012250C",
         "shellGroup": "0x8012252C",
         "particleAddPoly": "0x8006EE44",
@@ -725,8 +725,8 @@
         "WeaponGetTip": "0x80065980",
         "particleFloorY": "0x80122520",
         "ParticlePoolAllocate": "0x8006F2F4",
-        "D_8012FBDC": "0x80133200",
-        "D_8012FBEC": "0x80133210"
+        "tracerAxis": "0x80133200",
+        "tracerTip": "0x80133210"
       },
       "target_sha256": "535298442f2036b3d50ce039699b4a102535af1b70f4ab1ac2894b28904d4854",
       "source_project": "sf2",
@@ -2250,7 +2250,7 @@
       "linker_symbols": {
         "gameObjectsInfo": "0x80121BFC",
         "gGobjArray": "0x80121C00",
-        "menuId_14D4": "0x8012E2C4",
+        "gSysInfo": "0x8012E2C4",
         "ssLinkedGobjB": "0x80122044",
         "WeaponGetTip": "0x80065980",
         "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027D88",
@@ -5154,7 +5154,7 @@
         "gGobjArray": "0x80121C00",
         "gPlayerInfo": "0x8012D79C",
         "gMultiPlayerFlag": "0x80122374",
-        "gPlayerCameraArray": "0x80129CD0"
+        "gSharedPickups": "0x8012D644"
       },
       "source_provenance": "Ported to SF3 from the matched SF2 source (claude/sf2-main-b, SF2 0x800AB7E8); symbols relocated to SF3 addresses. PickupObjectSet: SYPHON.MAP name (ported from SF2 main-b). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail."
     },
@@ -5378,7 +5378,7 @@
       ],
       "linker_symbols": {
         "_gp": "0x80121938",
-        "losMaxDistance": "0x801226BC",
+        "losEndPointZ": "0x801226BC",
         "losBlocker": "0x80122680",
         "losAnimFace": "0x80139C70",
         "losLine": "0x80139CC0",
@@ -5409,9 +5409,9 @@
         "losBlocker": "0x80122680",
         "losHitsSorted": "0x80139380",
         "losSourceWeapon": "0x801226A8",
-        "losMaterialLimit": "0x80116D50",
-        "losMaterialStrength": "0x80116D78",
-        "losMaxDistance": "0x801226BC",
+        "D_80116D50": "0x80116D50",
+        "D_80116D78": "0x80116D78",
+        "losEndPointZ": "0x801226BC",
         "losSourceGobj": "0x80122684",
         "losResultCount": "0x8012268C",
         "losResultHits": "0x80139B50",
@@ -5466,7 +5466,7 @@
         "losWindowList": "0x80139A10",
         "losHitArray": "0x801393D0",
         "losAnimFace": "0x80139C70",
-        "losGobjFace": "0x80139C98",
+        "tempAnimFace": "0x80139C98",
         "losLine": "0x80139CC0",
         "iLOSSetupAnimFace": "0x8009B56C",
         "TransformGobjFaceToWorld": "0x8009B4A0",
@@ -5797,7 +5797,7 @@
       "linker_symbols": {
         "losResultCount": "0x8012268C",
         "losSortedCount": "0x80122698",
-        "losMaxDistance": "0x801226BC",
+        "losEndPointZ": "0x801226BC",
         "losHitsSorted": "0x80139380",
         "LOSSortHits": "0x8009D244",
         "iLOSVerifyHits": "0x8009D47C"
@@ -58743,11 +58743,11 @@
       "source_path": "src/recovered/gte_los_loop.c",
       "assembler_flags": [
         "--dont-force-G0",
-        "--absolute-externs=gPlayerInfo,sf_gPlayer2Info,gameObjectsInfo,terrainLoadMode,gLevData,gTerrSectorCount,gTerrSector,contactMode"
+        "--absolute-externs=gPlayerInfo,sf_gPlayer2Info,gameObjectsInfo,targetDistanceLimit,gLevData,gTerrSectorCount,gTerrSector,contactMode"
       ],
       "linker_symbols": {
         "_gp": "0x80121938",
-        "D_800210A4": "0x800210A4",
+        "losSectorScratch": "0x800210A4",
         "losWindowCount": "0x8012267C",
         "D_80121EF8": "0x80121EF8",
         "D_80139A18": "0x80139A18",
@@ -58761,7 +58761,7 @@
         "D_80139C60": "0x80139C60",
         "contactScratch": "0x801226A0",
         "sf_ws_matrix_80123600": "0x80123600",
-        "terrainLoadMode": "0x80122384",
+        "targetDistanceLimit": "0x80122384",
         "D_801226B8": "0x801226B8",
         "losHitCount": "0x80122678",
         "D_801226A4": "0x801226A4",
@@ -59839,7 +59839,7 @@
         "gPlayer2Info": "0x8012DD30",
         "gLevData2": "0x80122414",
         "gExeTick": "0x80122354",
-        "gWeaponInfo": "0x80132B80",
+        "gWeaponInfoFlags": "0x80132B80",
         "gameObjectsInfo": "0x80121BFC",
         "gGobjArray": "0x80121C00",
         "WeaponGetPlayerFireRate": "0x800681A4",
@@ -60412,7 +60412,7 @@
       "compiler": "gcc-2.7.2-psx",
       "assembler_flags": [
         "--dont-force-G0",
-        "--absolute-externs=gGobjArray,gameObjectsInfo,gWeaponInfo,sf3_level_index,gTaserGobjID"
+        "--absolute-externs=gGobjArray,gameObjectsInfo,gWeaponInfoFlags,sf3_level_index,gTaserGobjID"
       ],
       "linker_symbols": {
         "_gp": "0x80121938",
@@ -60429,7 +60429,7 @@
         "GTEMath_VectorNormal": "0x80010B14",
         "PhysicsCalculateInitialVelocityForTrajectory": "0x80041190",
         "pathInfo": "0x80122598",
-        "gWeaponInfo": "0x80132B80",
+        "gWeaponInfoFlags": "0x80132B80",
         "aimID": "0x801225E0",
         "gTaserGobjID": "0x8012246C",
         "gameObjectsInfo": "0x80121BFC",

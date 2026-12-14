@@ -1,5 +1,5 @@
 # iegsDisplay_80020F9C (NAME IS A GUESS: unnamed local routine of the hand-written display module; no SF1/SF2 counterpart found)
-# SF3 retail SCUS_946.40 0x80020F9C, 276 bytes
+# SF3 retail SCUS_946.40 0x80020F9C, 264 bytes followed by a 12-byte scratch object.
 #
 # Judged hand-written assembly: part of the hand-written GTE display module between gCollidePolys and
 # EGSDisplaySortDamage - non-ABI register interfaces (arguments/results in t-registers, $at used freely), raw cop2
@@ -82,7 +82,11 @@ iegsDisplay_80020F9C:
 .LiegsDisplay_80020F9C_109C:
 	jr	$ra
 	addu	$v0, $t9, $zero
-	nop
-	nop
-	nop
 	.end	iegsDisplay_80020F9C
+
+	.globl	losSectorScratch
+	.type	losSectorScratch, @object
+losSectorScratch:
+	.zero	12
+	.size	losSectorScratch, .-losSectorScratch
+	.size	iegsDisplay_80020F9C, .-iegsDisplay_80020F9C

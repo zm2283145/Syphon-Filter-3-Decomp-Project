@@ -1,11 +1,27 @@
 """Bank-local storage and symbol views for standalone link closures."""
 
+# MAIN startup clears the whole multiplayer record, including the first
+# player's flags word that was previously allocated as its own runtime slot.
+MAIN_MP_RUNTIME = {"gMpGameInfo": (0x8012D6AC, 0xC4)}
+MAIN_MP_FIELDS = {"gMpGameInfo": {"gGameOptionFlags": 8, "mpOptionIndex_8012D738": 140}}
+
 RUNTIME = {
     "TITLE": {
         "mFilenameLetters": (0x80158DE0, 8 * 4),
         "mTitleSelectionCorners": (0x80158EF0, 2 * 32),
+        "D_80157650": (0x80157650, 2400),
+        "D_80157FB0": (0x80157FB0, 2400),
+        "D_80158910": (0x80158910, 1200),
     },
-    "TITLE2": {"mFilenameLetters": (0x8015E0B8, 8 * 4)},
+    "TITLE2": {
+        "mFilenameLetters": (0x8015E0B8, 8 * 4),
+        "mTitleSelectionCorners": (0x8015E2D8, 2 * 32),
+        "mTitleSelection": (0x8015E5C0, 6 * 8),
+        "D_8015D228": (0x8015D228, 1296),
+        "D_8015D738": (0x8015D738, 1296),
+        "D_8015DC48": (0x8015DC48, 1128),
+        "D_8015E708": (0x8015E708, 156 * 4),
+    },
     "MOVIE": {
         "gMovieFileFake": (0x8014BF10, 16),
         "gPartlyDecodedDataSize_LongWords": (0x8014BF24, 4),
@@ -20,6 +36,7 @@ RUNTIME = {
 TITLE_RUNTIME_TAIL = {
     "mTitleSelection": (0x8015E5C0, 6 * 8),
     "mData": (0x8015E5F0, 4),
+    "D_8015E708": (0x8015E708, 156 * 4),
 }
 
 ALIASES = {
@@ -32,6 +49,7 @@ ALIASES = {
         "menuPendingState": "D_8014F9E4",
         "menuActive": "gCheatInfo",
         "sf3_player_no_fall_flag": "gLanguage",
+        "menuState_80117688": "D_80117688",
     },
     "MENU2": {
         "MenuFormat_80142578": "D_80146D50",
@@ -42,6 +60,7 @@ ALIASES = {
         "menuMode_8014F4E0": "D_8014F4E0",
         "menuFlags_801223F4": "gCheatInfo",
         "menuByte_80122358": "gLanguage",
+        "menuBase_80114920": "D_80117688",
     },
     "TITLE": {
         "MenuFormat_80142578": "D_80150E74",
@@ -62,6 +81,7 @@ ALIASES = {
         "mNameText": "D_8015CC58",
         "mCardSuccessCallback": "D_8015CCDC",
         "mCardFailedCallback": "D_8015CCE0",
+        "D_8012D6AC": "gMpGameInfo",
     },
     "MOVIE": {
         "gDecodedDataBufferIndex": "D_8014AF0C",
@@ -71,6 +91,7 @@ ALIASES = {
         "gRingBuffer": "D_8014AEF0",
         "gMustStartStreamingFlag": "D_8014AF1E",
         "gPauseFlag": "D_8014AF1C",
+        "gLoopFlag": "D_8014AF1D",
         "gEndOfMovieFlag": "D_8014AF1B",
         "gStartOfMovieFlag": "D_8014AF19",
         "gMovieJustOpenedFlag": "D_8014AF18",
@@ -84,6 +105,7 @@ ALIASES = {
         "gMovieOpenFlag": "D_8014AF10",
         "gMovieFile": "D_8014AED0",
         "movieStreamWord": "D_8014AEDC",
+        "movieCdErrorText": "D_80146978",
         "moviePausedFlag": "D_8014AF1C",
         "moviePauseDisplay": "EGSFileStreamPause",
         "moviePauseStream": "StSetMask",
@@ -107,3 +129,7 @@ ALIASES = {
         "gPartlyDecodedDataBuffer": "D_8014AEF4",
     },
 }
+
+for bank in ("MENU", "MENU2"):
+    ALIASES[bank].update(dict.fromkeys(("MenuGlobal_80117688", "menuBase_80117688", "menuPacketBase",
+                                        "MenuGlobal_80114920", "menuHeap_30C8"), "D_80117688"))

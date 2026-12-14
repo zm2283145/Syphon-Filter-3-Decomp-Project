@@ -23,7 +23,7 @@ typedef struct SfGlPart {
 
 extern SfGlInfo *gameObjectsInfo;
 extern SfGlGobj **gGobjArray;
-extern int16_t menuId_14D4;
+extern int16_t menuId_14D4 __asm__("gSysInfo");
 extern int16_t ssLinkedGobjB;
 extern uint8_t *ParticlePoolAllocate(int32_t count, int32_t flags, int32_t size);
 extern int32_t WeaponGetTip(SfGlGobj *gobj, int32_t *tip);

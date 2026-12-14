@@ -7,6 +7,11 @@ from elf32 import read_elf, write_data_elf
 
 
 LEAVES = {
+    "INIT": (("D_8015EB0C", 16, False), ("D_8015EB1C", 16, False),
+             ("D_8015EB2C", 16, False), ("D_8015EB3C", 8, False), ("D_8015EB44", 24, False),
+             ("D_8015EB5C", 8, False), ("D_8015EB64", 8, False), ("D_8015EB6C", 8, False),
+             ("D_8015EB74", 8, False), ("D_8015EC18", 12, False), ("D_8015EC40", 20, False),
+             ("D_8015ECB8", 12, False), ("D_8015ECC4", 8, False)),
     "MENU": (("D_80146D98", 8, False), ("controllerAssignments", 12, True),
              ("mPresetControllerConfiguration", 20, True), ("D_8014F9E4", 4, True)),
     "MENU2": (("D_80146D50", 8, False), ("controllerAssignments", 12, True),
@@ -15,6 +20,7 @@ LEAVES = {
               ("D_8015742C", 4, True), ("D_80157430", 4, True)),
     "TITLE2": (("D_8015124C", 8, False), ("D_8015CCD4", 4, True), ("D_8015117C", 4, False),
               ("D_8015CC58", 4, True), ("D_8015CCDC", 4, True), ("D_8015CCE0", 4, True)),
+    "MOVIE": (("D_80146978", 8, False),),
 }
 
 

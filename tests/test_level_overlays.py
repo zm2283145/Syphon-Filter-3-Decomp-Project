@@ -187,6 +187,25 @@ class LevelOverlayTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 matcher.verify_init_entry(row, bad, base)
 
+    def test_init_callback_ownership_depends_on_selected_bank_not_address(self):
+        base = 0x80150950
+        init = bytes(4) + struct.pack("<II", base + 40, base + 40)
+        banks = ["GENERIC.OVL", "AFRICA2.OVL"]
+        slots = {"generic": [0], "africa": [1]}
+        manifest = {
+            "runtime_evidence": {"init_callback_table_offset": 4, "init_callback_slots": slots},
+            "functions": [
+                {"name": "generic", "module": banks[0], "file_offset": 40},
+                {"name": "africa", "module": banks[1], "file_offset": 40},
+            ],
+        }
+        matcher.verify_init_callbacks(manifest, init, base, banks)
+        with self.assertRaisesRegex(ValueError, "slot 0"):
+            matcher.verify_init_callbacks(manifest, init, base, banks[::-1])
+        slots["africa"] = []
+        with self.assertRaisesRegex(ValueError, "cover"):
+            matcher.verify_init_callbacks(manifest, init, base, banks)
+
     def test_data_address_view_cannot_claim_code_bss_or_padding(self):
         symbol = "sf3_fog_africa2_smoke_direction"
         for address in ("0x80037684", "0x801222A8", "0x801510C4", "0x801511B8"):

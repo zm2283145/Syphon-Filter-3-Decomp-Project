@@ -87,9 +87,9 @@ typedef struct SfTrVec { int32_t x, y, z, pad; } SfTrVec; typedef struct SfTrMat
     extern SfTrGobj *sf_gPlayer2Info_ __asm__("sf_gPlayer2Info");
     extern uint8_t *gameObjectsInfo;
     extern SfTrWpn gWeaponInfo_[] __asm__("gWeaponInfo");
-    extern SfTrVec D_8012FBDC;
-    extern SfTrVec D_8012FBEC;
-    extern struct SfTrMenu { uint16_t flags; } MenuGlobal_80120906;
+    extern SfTrVec D_8012FBDC __asm__("tracerAxis");
+    extern SfTrVec D_8012FBEC __asm__("tracerTip");
+    extern struct SfTrMenu { uint16_t flags; } MenuGlobal_80120906 __asm__("D_80123666");
     extern int16_t numActiveParticles;
     extern int16_t particleFloorY;
     extern SfTrGroup *tracerGroup;

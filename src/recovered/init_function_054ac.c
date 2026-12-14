@@ -51,7 +51,7 @@ typedef struct SfGobj {
     SfGobjAnim *anim;
 } SfGobj;
 
-extern SfLevelObjectives mLevelObjectives;
+extern SfLevelObjectives mLevelObjectives __asm__("levelInteractObjectives");
 extern SfObjectiveText *gObjectives;
 extern int32_t gLevelGameObjCount;
 extern SfGobjInfo *gameObjectsInfo;

@@ -27,7 +27,7 @@ void LOSVerifyHits(SfLosRequest *los)
 {
     extern int32_t losResultCount;
     extern int32_t losSortedCount;
-    extern int16_t losMaxDistance;
+    extern int16_t losMaxDistance __asm__("losEndPointZ");
     extern SfLosHit *losHitsSorted;
     extern void LOSSortHits(SfLosRequest *los);
     extern void iLOSVerifyHits(void);
