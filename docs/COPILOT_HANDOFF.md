@@ -1,5 +1,14 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## US NPCIQ after 245ebbb7
+
+`NPCIQ` adds 1,980 forced MAIN C bytes at `0x800809B8`. The caller is
+`NPCLosUpdateOtherStuff` at `0x80086020`. The SF2 draft lacked SF3's level 6
+surrender check; action 86 and the live AI flag agree with `NPCSurrender`.
+All snapshot and tagged-bit operations are C. The four-byte linker overrun
+belongs to `NPCFaceDirection`. US totals: 797,092 / 846,536 MAIN (94.16%)
+and 1,097,664 / 1,150,180 overall (95.43%). Overlay and PAL totals unchanged.
+
 ## US collision update and scenery routing after 9eeaeaea
 
 `CollisionGobjBasicUpdate_LOS` adds 3,700 forced MAIN C bytes at `0x800964F8`.

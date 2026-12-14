@@ -59584,6 +59584,59 @@
         "Bind the push component px to $2 after the last use of o",
         "Bind the X sum rx to $4"
       ]
+    },
+    {
+      "name": "NPCIQ",
+      "address": "0x800809B8",
+      "size": 1980,
+      "source_path": "src/recovered/npc_iq.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gPlayerInfo,gameObjectsInfo,sf3_level_index"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "npcGetThreatFromPC": "0x8007C228",
+        "npcRequestKneelRelease": "0x8007C408",
+        "NPCRecordPlayerSighting": "0x8007D2B0",
+        "NPCSetAwarenessLevel": "0x8007D418",
+        "NPCSetLOSFirstSeen": "0x8007E12C",
+        "doShootingLogic": "0x8007E228",
+        "SysPostMessage": "0x8002B608",
+        "ObjectNightVisionGetState": "0x80047468",
+        "CASRequestAction": "0x80043DC4",
+        "sf_func_8007DC4C": "0x8007DC4C",
+        "npcPCInvisibleFlag": "0x80121EA8",
+        "npcGrenadeLandedCheck": "0x80122600",
+        "bossSafeThreshold": "0x8012260C",
+        "gPlayerInfo": "0x8012D79C",
+        "gameObjectsInfo": "0x80121BFC",
+        "sf3_level_index": "0x8012E2C4"
+      },
+      "target_sha256": "14f1603f99d1ab12181421b24fa57ba39b0c6163bbc7b05b246e97d61d1aede9",
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "source_project": "sf2",
+      "name_source": "SF2 NPCIQ at 0x8007E420; SF3 NPCLosUpdateOtherStuff +0x344 calls this entry between NPCRandomActions and NPCFaceDirection.",
+      "source_provenance": "Claude round 10 MAIN auto-port of MIT SF2 NPCIQ. Replaced instruction-emitting snapshot, mask and tagged-bit operations with C, rebound SF3 providers and added the level 6 surrender action. FORCED under the 2026-12-13 rule.",
+      "forced_match": [
+        "Keep the weapon pointer live before the snapshot",
+        "Read both entry flag words into locals before assigning the snapshot",
+        "Bind the tagged displacement to $2 in TEST_FLAG (bits 10 and 3)",
+        "Keep the scaled displacement before adding each bit number in TEST_FLAG",
+        "Stage one before loading the indexed word in TEST_FLAG",
+        "Bind the initial alert word to $2",
+        "Bind requestMask to $3",
+        "Keep the high part of requestMask before adding 0x400",
+        "Empty $3 clobber before the first NPCSetAwarenessLevel call",
+        "Bind maskValue to $3 in all seven SNAP_MASK tests",
+        "Keep maskValue before reading the snapshot in each SNAP_MASK test",
+        "Keep the 0x02000000 mask before reading the first flags word",
+        "Bind kneelMask to $2",
+        "Bind the final tactic to $3"
+      ]
     }
   ]
 }
