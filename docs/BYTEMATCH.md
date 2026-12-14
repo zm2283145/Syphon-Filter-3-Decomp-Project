@@ -75,7 +75,11 @@ MAIN can bind a `D_XXXXXXXX` import to a named data export or vice versa
 only when the address in that label is both the beginning of the recovered
 data unit and the actual symbol location. Automatic views require one consistent address
 across all candidate uses and disappear if the defining object drops out.
-This does not turn arbitrary offsets, code addresses or holes into providers.
+Code imports named `func_XXXXXXXX` or `sf_func_XXXXXXXX` require an exact
+match to a single exported non-SDK MAIN function entry, not an interior label.
+SDK aliases remain explicit so private builds and hosted replay agree.
+Legacy names whose digits differ from their SF3 address still need explicit
+bindings. Neither mechanism supplies arbitrary offsets or missing objects.
 
 For example, `gCASAnimSeqList` points to 14 named sequences through address
 labels. Its first slot references `D_801110BC`, a separate 60-byte unit

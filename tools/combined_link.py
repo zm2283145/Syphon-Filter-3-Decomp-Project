@@ -286,15 +286,15 @@ ALIASES = {
     "SfTaserTip": "D_80133250",
     "SfTaserTipStart": "D_80133260",
     "sf3_level_get_path_info_role": "LevelGetPathInfo",
-    "func_800768C8": "ParticleUpdateExplosion",
-    "func_800789BC": "ParticleUpdateTracer",
-    "func_80070938": "ParticleUpdateTaser",
-    "func_80078B94": "ParticleUpdateShell",
-    "func_80073B74": "ParticleUpdateGrenadeLauncher",
-    "func_800775E4": "ParticleDisplayLine",
-    "func_8007793C": "ParticleDisplayPolyFlat",
-    "func_80078564": "ParticleDisplayPolyWorld",
-    "func_80077ED0": "ParticleDisplayPolyFlat4",
+    "iBonesModGetSkeletonType": "GobjGetBit30State",
+    "LevelGetDeathLandDistance": "LevelGetMenuDefault",
+    "ObjectSetBlinkingRadar": "ObjectClearBlinkingRadar",
+    "sf3_shooting_excite_clear_entry": "iSndExciteShootCB",
+    "iPlayerSniperShotCB": "iPlayerCountdownGrenadeTargetPointAvailableTime_Callback",
+    "iEGSDisplayGMDApply": "sf_func_80018728",
+    "sf3_reverse_transform_point": "EGSMath_VectorApplyReverseMatrix",
+    "sf_func_80031A78": "iGameCameraSetMode",  # Legacy name; SF3 entry is 0x80032540.
+    "func_800F3E18": "OuterProduct0",
     "D_80122354": "gExeTick",
     "D_80122374": "gMultiPlayerFlag",
     "D_801224C0": "camera",
@@ -325,7 +325,6 @@ ALIASES = {
     "gameObjectsInfoFar": "InitGlobal_80121BFC",
     "gWeaponPickupAmmo": "D_8012F630",
     "maxMasterAnims": "initObjectCount_801219E0",
-    "func_800799A8": "ParticleFloorObjDispatch",
     "sf3_prob_timer_word": "gExeTick",
     "gContinueLevel": "gSaveContinueFlag",
     "gLevData2": "sf3_level_timer_target_word",
@@ -366,7 +365,6 @@ ALIASES = {
     "ssCond27": "ssNpcIsActiveAndFlagged",
     "ssCond28": "ssNearestChainObjectWithin",
     "ssCond29": "ssScriptFlag2IsSet",
-    "func_800AB3CC": "sf_func_800AB3CC",
     "sf3_text_update_entry": "TextUpdate",
     "sf3_system_state": "sf3_stream_state",
     "gSystemState": "sf3_stream_state",
@@ -390,7 +388,6 @@ ALIASES = {
     "gBankListHead": "sf3_sound_bank_head",
     "sf3_list_count": "sf3_debug_flags",
     "sf_camera_xyz_mask_8010C124": "D_8010C124",
-    "sf_func_80031A78": "iGameCameraSetMode",
     "mButtonCoords": "D_8010DA60",
     "D_80129520": "sysMsgQueue",
     "sf3_level_index": "gSysInfo",
@@ -902,9 +899,10 @@ def sdk_inputs(matches, keys, data, image):
     return objects, interface, names
 
 
-def data_views(objects):
-    """Require an exact MAIN data export and its address label on one side of each view."""
+def main_views(objects):
+    """Require an exact exported MAIN unit start and an unambiguous address label."""
     owners = {}
+    functions = defaultdict(set)
     exports = set()
     uses = defaultdict(set)
     for obj in objects:
@@ -912,6 +910,12 @@ def data_views(objects):
         for name, address in obj.imports.items():
             uses[name].add(address)
         for unit in obj.units:
+            # Private SDK objects are absent during source-only replay.
+            if unit["kind"] == "code" and not unit.get("sdk"):
+                symbol = unit["name"].removeprefix("core/")
+                if obj.exports.get(symbol) == unit["address"]:
+                    functions[unit["address"]].add(symbol)
+                continue
             if unit["kind"] != "data":
                 continue
             address = unit["address"]
@@ -925,6 +929,8 @@ def data_views(objects):
         address, = addresses
         if address in owners and f"D_{address:08X}" in (name, owners[address]):
             views[name] = owners[address]
+        elif name in (f"func_{address:08X}", f"sf_func_{address:08X}") and len(functions[address]) == 1:
+            views[name], = functions[address]
     return views
 
 
@@ -1078,7 +1084,7 @@ def runtime_symbols():
 def link(target, objects, resident, image, base):
     runtime = RUNTIME if target == "MAIN" else {}
     fields = RUNTIME_FIELDS if target == "MAIN" else {}
-    aliases = {**ALIASES, **data_views(objects)} if target == "MAIN" else LEVEL_ALIASES.get(target, {})
+    aliases = {**ALIASES, **main_views(objects)} if target == "MAIN" else LEVEL_ALIASES.get(target, {})
     if target == "INIT":
         aliases = INIT_ALIASES
     definitions = runtime_symbols() if target == "MAIN" else {}
@@ -1206,7 +1212,7 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
     init_file, = [file for file in bases if Path(file).stem == "INIT"]
     init = inputs(init_file)
     main = inputs("MAIN") + sdk
-    reverse = init_imports(main, init, {**interface, **runtime_symbols()}, {**ALIASES, **data_views(main)})
+    reverse = init_imports(main, init, {**interface, **runtime_symbols()}, {**ALIASES, **main_views(main)})
     names, resident = link("MAIN", main, {**interface, **reverse}, original, 0x80010000 - 2048)
     required = set(SDK_REFERENCES).union(SDK_CALLS, *SDK_CALLS.values())
     for _, tables in SDK_REFERENCES.values():

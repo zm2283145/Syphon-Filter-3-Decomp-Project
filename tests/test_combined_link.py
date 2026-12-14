@@ -6,8 +6,9 @@ from pathlib import Path
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from combined_link import (Object, Table, check_sdk_storage, closed, complete_tables, data_views,
-                           export_data_fields, init_imports, referenced_symbols, sdk_object, sdk_payload, share_vector, switch_table,
+from combined_link import (Object, Table, check_sdk_storage, closed, complete_tables,
+                           export_data_fields, init_imports, main_views, referenced_symbols,
+                           sdk_object, sdk_payload, share_vector, switch_table,
                            verify_completion)
 from elf32 import read_elf, write_text_elf
 from psyq_lib import parse_obj
@@ -71,23 +72,40 @@ class CombinedLinkTests(unittest.TestCase):
         owner = obj(16, "D_00000010", {"storage": 32})
         owner.units = [dict(kind="data", symbol="D_00000010", address=16)]
         group = [caller, owner]
-        aliases = data_views(group)
+        aliases = main_views(group)
         self.assertEqual(aliases, {"view": "D_00000010"})
         self.assertEqual(closed(group, {}, aliases), [])
-        self.assertEqual(data_views(group + [obj(24, "other", {"view": 32})]), {})
+        self.assertEqual(main_views(group + [obj(24, "other", {"view": 32})]), {})
         owner.units[0]["kind"] = "code"
-        self.assertEqual(data_views(group), {})
+        owner.units[0]["name"] = "core/D_00000010"
+        self.assertEqual(main_views(group), {})
         owner.units[0]["kind"] = "data"
         owner.exports.clear()
-        self.assertEqual(data_views(group), {})
+        self.assertEqual(main_views(group), {})
+
+    def test_function_views_require_the_exact_exported_entry_and_closed_owner(self):
+        caller = obj(8, "caller", {"func_00000010": 16})
+        owner = obj(16, "handler", {"storage": 32})
+        owner.units = [dict(kind="code", name="core/handler", address=16)]
+        group = [caller, owner]
+        views = main_views(group)
+        self.assertEqual(views, {"func_00000010": "handler"})
+        self.assertEqual(closed(group, {}, views), [])
+        self.assertEqual(closed(group, {"storage": 32}, views), group)
+        self.assertEqual(main_views(group + [obj(24, "other", {"func_00000010": 20})]), {})
+        owner.units[0]["sdk"] = True
+        self.assertEqual(main_views(group), {})
+        owner.units[0]["sdk"] = False
+        caller.imports = {"func_00000014": 20, "sf_func_00000014": 16, "D_00000010": 16}
+        self.assertEqual(main_views(group), {})
 
     def test_address_import_must_identify_the_exact_named_data_export(self):
         owner = obj(16, "seq", {})
         owner.units = [dict(kind="data", symbol="seq", address=16)]
         caller = obj(8, "caller", {"D_00000010": 16, "other": 16, "D_00000014": 16})
-        self.assertEqual(data_views([owner, caller]), {"D_00000010": "seq"})
+        self.assertEqual(main_views([owner, caller]), {"D_00000010": "seq"})
         owner.exports["seq"] = 20
-        self.assertEqual(data_views([owner, caller]), {})
+        self.assertEqual(main_views([owner, caller]), {})
 
     def test_switch_only_counts_contiguous_relocations_and_complete_owners(self):
         owner = dict(name="table", address=32, size=12, recovered=True, section="rdata",
