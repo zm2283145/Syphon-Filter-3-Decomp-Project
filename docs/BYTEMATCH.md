@@ -147,6 +147,14 @@ The sound storage covers the six bank slots through the menu bank, three
 The quip and queue fields are views into the XA records, not extra allocations.
 These runtime definitions contribute no initialized data credit.
 
+`SaveClearData` clears 6,864, 176 and 8,624 bytes. `SaveMemoryCardLoaded`
+independently copies 39 start-of-level slots of 44 words, one player slot
+of 44 words and 2,156 level words into those same three buffers. These
+definitions link the save preparation and end-of-level code, not the full
+restore path. MAIN's `gameSysTable` record 1 points to INIT at file offset
+`0xA918` (`InitFunction_0A790`), which calls MAIN's `SysPostMessage`.
+The two images cannot claim that cycle from isolated address matches.
+
 Other multi-section objects, unconverted SDK members, relocatable BNRs (including
 on-disc-only `OBJ_SCEN`), level scripts and the opaque span receive no
 combined credit from isolated checks.
