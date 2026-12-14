@@ -22,14 +22,26 @@ RUNTIME = {
     "gLevelGameObjCount": (0x801222B4, 4),
     "gExeTick": (0x80122354, 4),
     "gMultiPlayerFlag": (0x80122374, 1),
+    "gSystemTick": (0x801223B8, 4),
+    "mCASDelayGobjID": (0x80122440, 2),
+    "mCASDelayTime": (0x80122444, 4),
+    "mCASDelayStartTime": (0x80122448, 4),
+    "particleGroupPool": (0x8012255C, 4),
+    "numGroups": (0x80122570, 2),
     "ssLevelScript": (0x80122764, 4),
     "ssCurrentScript": (0x8012277C, 4),
     "gPlayerInfo": (0x8012D79C, 0x594),
     "gPlayer2Info": (0x8012DD30, 0x594),
+    "mStringCache": (0x8013B878, 64 * 28),
 }
 ALIASES = {
     "gGobjArray": "InitGlobal_80121C00",
     "gameObjectsInfo": "InitGlobal_80121BFC",
+    "gameObjectsInfoAbs": "InitGlobal_80121BFC",
+    "gameObjectsInfoNear": "InitGlobal_80121BFC",
+    "gGobjArrayFar": "InitGlobal_80121C00",
+    "gSystemTick_far": "gSystemTick",
+    "gSystemTickAbs": "gSystemTick",
     "gMultiPlayerFlag_far": "gMultiPlayerFlag",
     "gMultiPlayerFlagFar": "gMultiPlayerFlag",
     "gPlayerInfoFar": "gPlayerInfo",
@@ -100,7 +112,63 @@ def sdk_payload(row, routine):
     return raw[:size]
 
 
-def sdk_inputs(matches, keys, private):
+MATH_TABLES = {
+    "SquareRoot0": "SQRT", "SquareRoot12": "SQRT",
+    "rcos": "rsin_tbl", "sin_1": "rsin_tbl", "rsin": "sin_1",
+    "RotMatrix": "rcossin_tbl", "RotMatrixYXZ": "rcossin_tbl",
+    "ratan2": "ratan_tbl",
+}
+
+
+def math_object(row, routine):
+    """Translate original LIBGTE patch expressions to MIPS REL, never from retail operands."""
+    raw, patches, refs, defs = routine
+    name = row["symbol"]
+    if row["library"] != "LIBGTE.LIB" or len(raw) != row["size"]:
+        raise ValueError(f"Unexpected LIBGTE extent: {name}")
+    text, = [(sec, off) for n, sec, off in defs.values() if n == name]
+    table = MATH_TABLES[name]
+    code = bytearray(raw)
+    relocations = []
+    pending = None
+    for offset, kind, expr in patches:
+        addend = 0
+        if expr[0] in (("op", 44), ("op", 46)) and expr[1][0] == "const":
+            addend = expr[1][1] * (1 if expr[0][1] == 44 else -1)
+            expr = expr[2]
+        if kind == 0x4A and expr == ("secbase", text[0]):
+            addend -= text[1]
+            symbol = name
+            if name == "rsin" and addend == len(raw) and (table, text[0], len(raw)) in defs.values():
+                symbol, addend = table, 0
+            if not 0 <= addend < len(raw) or addend % 4:
+                raise ValueError(f"Jump outside {name}")
+            field = addend >> 2
+        elif kind in (0x52, 0x54) and (
+                expr[0] == "sym" and refs[expr[1]] == table
+                or expr[0] == "secbase" and (table, expr[1], 0) in defs.values()):
+            symbol = table
+            if kind == 0x52:
+                if pending is not None:
+                    raise ValueError("Unpaired LIBGTE high relocation")
+                pending = addend
+                field = ((addend + 0x8000) >> 16) & 0xFFFF
+            else:
+                if pending != addend:
+                    raise ValueError("Inconsistent LIBGTE low relocation")
+                pending = None
+                field = addend & 0xFFFF
+        else:
+            raise ValueError(f"Unsupported {name} relocation at {offset:#x}")
+        word, = struct.unpack_from("<I", raw, offset)
+        struct.pack_into("<I", code, offset, (word & match_sdk.KEEP[kind]) | field)
+        relocations.append((offset, {0x4A: 4, 0x52: 5, 0x54: 6}[kind], symbol))
+    if pending is not None or {r[2] for r in relocations} - {name} != {table}:
+        raise ValueError(f"Invalid LIBGTE references: {name}")
+    return code, relocations
+
+
+def sdk_inputs(matches, keys, data, private):
     """Private links contain original LIB text. CI can replay only their symbol interface."""
     approved = json.loads((ROOT / "config/sdk_link_exports.json").read_text())["symbols"]
     rows = [r for r in matches if r.get("sdk") and "module" in r and "object_text_offset" not in r]
@@ -108,6 +176,8 @@ def sdk_inputs(matches, keys, private):
         raise ValueError("Invalid SDK link inventory")
     if private:
         table = match_sdk.library_routines(Path(os.environ.get("SF_PSYQ_LIB", ROOT / "../../sdk/4.4/lib")))
+    addresses = {r["symbol"]: r["address"] for r in data if r["recovered"] and "address" in r}
+    addresses.update({r["symbol"]: int(r["address"], 16) for r in rows})
     objects, interface, names = [], {}, set()
     for row in rows:
         name = row["symbol"]
@@ -115,14 +185,21 @@ def sdk_inputs(matches, keys, private):
             routine = table[row["library"], row["module"], name]
             if (not routine[1]) != (name in approved):
                 raise ValueError(f"Changed SDK relocation inventory: {name}")
-        if name not in approved:
+        if name not in approved and name not in MATH_TABLES:
             continue
         start = int(row["address"], 16)
         unit = dict(row, kind="code", address=start, name="core/" + keys[row["name"], start])
         if private:
             path = BUILD / "sdk" / f"{start:X}.o"
-            write_text_elf(path, sdk_payload(row, routine), 0, name, relocatable=True)
-            objects.append(Object(path, ".text", start, row["size"], [unit], {name: start}, {}))
+            imports = {}
+            if name in MATH_TABLES:
+                payload, relocs = math_object(row, routine)
+                provider = MATH_TABLES[name]
+                imports[provider] = addresses[provider]
+            else:
+                payload, relocs = sdk_payload(row, routine), []
+            write_text_elf(path, payload, 0, name, relocatable=True, relocations=relocs)
+            objects.append(Object(path, ".text", start, row["size"], [unit], {name: start}, imports))
         else:
             interface[name] = start
             names.add(unit["name"])
@@ -264,8 +341,10 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
     def inputs(file):
         return [obj for path, rows in grouped[file].items() if (obj := candidate(path, rows))]
 
-    sdk, interface, replay = sdk_inputs(matches, keys, original is not None)
+    sdk, interface, replay = sdk_inputs(matches, keys, data, original is not None)
     names, resident = link("MAIN", inputs("MAIN") + sdk, interface, original, 0x80010000 - 2048)
+    if not set(MATH_TABLES.values()) <= (resident.keys() | interface.keys()):
+        raise ValueError("Missing linked LIBGTE provider")
     names.update(replay)
     resident.update(interface)
     for file, base in bases.items():

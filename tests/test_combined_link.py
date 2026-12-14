@@ -1,10 +1,13 @@
 import hashlib
+import struct
 import sys
+import tempfile
 from pathlib import Path
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from combined_link import Object, closed, sdk_payload, verify_completion
+from combined_link import Object, closed, math_object, sdk_payload, verify_completion
+from elf32 import read_elf, write_text_elf
 
 
 def obj(address, name, imports):
@@ -12,6 +15,26 @@ def obj(address, name, imports):
 
 
 class CombinedLinkTests(unittest.TestCase):
+    def test_math_relocations_use_original_expressions_not_placeholder_fields(self):
+        row = dict(symbol="rcos", library="LIBGTE.LIB", size=12)
+        expr = (("op", 46), ("const", 2048), ("sym", 4))
+        patches = [(0, 82, expr), (4, 84, expr),
+                   (8, 74, (("op", 44), ("const", 8), ("secbase", 3)))]
+        routine = (bytes([255]) * 12, patches, {4: "rsin_tbl"}, {1: ("rcos", 3, 0)})
+        body, relocs = math_object(row, routine)
+        self.assertEqual(struct.unpack("<III", body), (0xFFFF0000, 0xFFFFF800, 0xFC000002))
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "math.o"
+            write_text_elf(path, body, 0, "rcos", relocatable=True, relocations=relocs)
+            elf = read_elf(path)
+            section, = [s for s in elf["sections"] if s["name"] == ".rel.text"]
+            self.assertEqual([(offset, info & 255, elf["symbols"][info >> 8]["name"])
+                              for offset, info in struct.iter_unpack("<II", section["data"])],
+                             [(0, 5, "rsin_tbl"), (4, 6, "rsin_tbl"), (8, 4, "rcos")])
+        patches[1] = (4, 84, ("sym", 4))
+        with self.assertRaises(ValueError):
+            math_object(row, routine)
+
     def test_alias_requires_the_underlying_linked_provider(self):
         group = [obj(8, "caller", {"view": 16}), obj(16, "storage", {"other": 32})]
         aliases = {"view": "storage"}

@@ -26,7 +26,10 @@ category and total. Objdiff calculates `complete_code`, `complete_data` and
 
 MAIN also allocates uninitialized storage (`NOLOAD`) for the level object
 count, execution tick, multiplayer flag, two script pointers and two
-`0x594`-byte player records. These are inside the startup clear range and
+`0x594`-byte player records. The timer, CAS delay fields, particle group
+pointer and count, and 64 text cache slots follow the accesses in
+`CASRequestAction`, `ParticleFindGroup` and `TextInitialize`. These
+allocations are inside the startup clear range and
 earn no data credit. Alternate names bind to those allocations or to actual
 linked `.sdata` definitions, never directly to a missing provider.
 
@@ -37,6 +40,14 @@ relocatable objects. The combined output must still match retail. Hosted CI
 has no libraries: it replays the verified SDK symbol interface and checks
 the ledger against the report, **not** the private SDK bytes. Regenerating
 the report requires those bytes. No dummy SDK code is emitted.
+
+The private linker also converts the original `LIBGTE` patches for
+`SquareRoot0`, `SquareRoot12`, `RotMatrix`, `RotMatrixYXZ`, `ratan2`,
+`rcos`, `rsin` and `sin_1` into MIPS `R_MIPS_26`, `HI16` and `LO16`
+relocations. The addends come from PsyQ expressions, not executable
+operands. `rsin` jumps into the separately defined `sin_1`; both share
+one original section. The four backing tables are linked from data C.
+CI checks their presence and replays the same private interface.
 
 Multi-section objects, unconverted SDK members, relocatable BNRs (including
 on-disc-only `OBJ_SCEN`), level scripts and the opaque span receive no

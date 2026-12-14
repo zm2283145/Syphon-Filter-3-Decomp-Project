@@ -54,10 +54,13 @@ def function_bytes(path, name):
     return section['data'][offset:offset + symbol['size']]
 
 
-def write_text_elf(path, code, address, function=None, functions=None, *, relocatable=False):
+def write_text_elf(path, code, address, function=None, functions=None, *, relocatable=False,
+                   relocations=()):
     """Wrap local code with one function or multiple (name, offset, size) entries."""
     if relocatable and address:
         raise ValueError('Relocatable text must use section-relative offsets')
+    if relocations and not relocatable:
+        raise ValueError('Text relocations require an ET_REL object')
     if function is not None and functions is not None:
         raise ValueError('Choose one function or a symbol inventory')
     entries = [(function, 0, len(code))] if function else (functions or [])
@@ -72,7 +75,25 @@ def write_text_elf(path, code, address, function=None, functions=None, *, reloca
         strings += name.encode('ascii') + b'\0'
         seen.add(name)
         previous_end = offset + size
+    rel = bytearray()
+    if relocations:
+        indices = {name: i for i, (name, _, _) in enumerate(entries, 2)}
+        occupied = set()
+        for offset, kind, name in relocations:
+            if (offset in occupied or offset % 4 or not 0 <= offset <= len(code) - 4
+                    or kind not in (4, 5, 6)):
+                raise ValueError('Invalid MIPS text relocation')
+            occupied.add(offset)
+            if name not in indices:
+                indices[name] = len(symbols) // 16
+                symbols += struct.pack('<IIIBBH', len(strings), 0, 0, 0x10, 0, 0)
+                strings += name.encode('ascii') + b'\0'
+            rel.extend(struct.pack('<II', offset, indices[name] << 8 | kind))
+        rel_name = len(names)
+        names += b'.rel.text\0'
     payloads = [bytes(), code, symbols, strings, names]
+    if rel:
+        payloads.append(rel)
     offsets, data = [0], bytearray(bytes(52))
     for payload in payloads[1:]:
         while len(data) % 4:
@@ -87,10 +108,12 @@ def write_text_elf(path, code, address, function=None, functions=None, *, reloca
                 struct.pack('<10I', 7, 2, 0, 0, offsets[2], len(symbols), 3, 2, 4, 16),
                 struct.pack('<10I', 15, 3, 0, 0, offsets[3], len(strings), 0, 0, 1, 0),
                 struct.pack('<10I', 23, 3, 0, 0, offsets[4], len(names), 0, 0, 1, 0)]
+    if rel:
+        sections.append(struct.pack('<10I', rel_name, 9, 0x40, 0, offsets[5], len(rel), 2, 1, 4, 8))
     data.extend(b''.join(sections))
     ident = b'\x7fELF\x01\x01\x01' + bytes(9)
     data[:52] = ident + struct.pack('<HHIIIIIHHHHHH', 1 if relocatable else 2, 8, 1,
-                                    address, 0, shoff, 0x1001, 52, 0, 0, 40, 5, 4)
+                                    address, 0, shoff, 0x1001, 52, 0, 0, 40, len(sections), 4)
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     Path(path).write_bytes(data)
 
