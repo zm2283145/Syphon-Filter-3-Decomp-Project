@@ -338,13 +338,28 @@ RUNTIME = {
     "GsLIGHTWSMATRIX": (0x80141490, 32),
     "GpuScratch": (0x801414B0, 336),
     "_que": (0x80141600, 6144),
+    "GsGraphScratch": (0x80142E00, 32),
     "GsORGOFSX": (0x80142E20, 2),
     "GsORGOFSY": (0x80142E24, 2),
+    "CLIP2": (0x80142E28, 8),
     "PSDCNT": (0x80142E30, 4),
+    "PSDGPU": (0x80142E34, 2),
+    "PSDIDX": (0x80142E38, 2),
+    "PSDBASEX": (0x80142E3C, 4),
+    "PSDBASEY": (0x80142E40, 4),
+    "GsDRAWENV": (0x80142E44, 92),
+    "PSDOFSX": (0x80142EA0, 4),
+    "PSDOFSY": (0x80142EA4, 4),
     "POSITION": (0x80142EA8, 2 * 2),
+    "GsDISPENV": (0x80142EAC, 20),
     "GsOUT_PACKET_P": (0x80142EDC, 4),
     "DSTACK": (0x80142EEC, 128),
     "PadPortStorage": (0x80142F6C, 624),
+    "HWD0": (0x801431DC, 4),
+    "VWD0": (0x801431E0, 4),
+    "GsLIGHT_MODE": (0x801431E4, 4),
+    "GsCLIP3far": (0x801431E8, 4),
+    "GsCLIP3near": (0x801431EC, 4),
     "TheCue": (0x801455F0, 8 * 32),
     "sf_xa_sector_header": (0x801456F0, 16 * 4),
     "gChannelStatus": (0x80145AC0, 24 * 72),
@@ -377,7 +392,8 @@ RUNTIME_FIELDS = {
                      "D_8013C358": 48, "D_80138590": 60, "D_80138594": 64,
                      "sniperTargetLabel": 64, "D_8013C36C": 68, "InitArray_8013C3B4": 35 * 4},
     "D_8013C3B8": {"InitArray_8013C450": 38 * 4},
-    "gCameraArray": {"D_80123666": 6, "gLevelSerial": 0x9C},
+    "gCameraArray": {"D_80123666": 6, "gLevelSerial": 0x9C, "displayDrawMode": 3 * 480 + 6,
+                     "displayOrderingTable": 3 * 480 + 0xA0},
     "gPlayerInfo": {"D_8012D7B4": 0x18, "gPlayerInfoE4": 0xE4, "gFlakJacketMarker": 0xF0,
                     "gPlayerCameraF8": 0xF8, "D_8012D9B8": 0x21C},
     "gPointSourceArray": {
@@ -389,6 +405,11 @@ RUNTIME_FIELDS = {
     },
 }
 ALIASES = {
+    "displayFlags": "D_80123666",
+    "displayMonitors": "gCameraArray",
+    "monitorCount": "gCameraID",
+    "displayCamera": "sf3_point_source_head",
+    "displayQueue": "gFlashEffect",
     "sf3_packet_area_reserved": "menuFlag_801219AC",
     "sf3_packet_area_saved_base": "D_80121A1C",
     "sf3_packet_area_saved_current": "D_80121A20",
@@ -788,6 +809,17 @@ BIOS_COMMON = {"CD_mode", "CD_comstr", "CD_intstr", "D_80146210", "D_8010ED0C", 
 BIOS_CALLBACKS = {"CD_cbsync", "CD_cbready"}
 BIOS_CALLS = {"VSync", "printf", "puts", "CheckCallback", "BIOS_text_0000", "CD_flush"}
 SDK_REFERENCES = {
+    "GsSetLightMode": ("LIBGS.LIB", {"D_8010E738", "GsLIGHT_MODE"}),
+    "GsSetDrawBuffClip": ("LIBGS.LIB", {"PSDOFSX", "PSDOFSY", "CLIP2", "GsDRAWENV", "PSDIDX"}),
+    "GsSetDrawBuffOffset": ("LIBGS.LIB", {"PSDOFSX", "PSDOFSY", "POSITION", "GsORGOFSX", "GsORGOFSY",
+                                          "GsDRAWENV", "PSDGPU", "PSDIDX"}),
+    "GsInit3D": ("LIBGS.LIB", {"HWD0", "VWD0", "GsCLIP3near", "GsCLIP3far", "GsLIGHT_MODE", "POSITION"}),
+    "GsDefDispBuff": ("LIBGS.LIB", {"PSDOFSX", "PSDOFSY", "PSDBASEX", "PSDBASEY", "PSDGPU"}),
+    "GsSwapDispBuff": ("LIBGS.LIB", {"PSDOFSX", "PSDOFSY", "GsDISPENV", "PSDCNT", "PSDIDX"}),
+    "GsInitGraph": ("LIBGS.LIB", {"GsDRAWENV", "GsDISPENV", "PSDGPU", "PSDIDX"}),
+    "GsInitGraph2": ("LIBGS.LIB", {"GsGraphScratch", "GsDRAWENV", "GsDISPENV", "PSDGPU", "PSDCNT",
+                                   "CLIP2", "PSDBASEX", "PSDBASEY", "POSITION", "HWD0", "VWD0",
+                                   "GsIDMATRIX", "GsIDMATRIX2", "GsLIGHTWSMATRIX", "_LC"}),
     "_make_packet": ("LIBGS.LIB", {"D_8010EB70"}),
     "GsSortBoxFill": ("LIBGS.LIB", {"GsORGOFSX", "GsORGOFSY", "GsOUT_PACKET_P"}),
     "GsSortSprite": ("LIBGS.LIB", {"GsORGOFSX", "GsORGOFSY", "GsOUT_PACKET_P", "GsIDMATRIX"}),
@@ -895,6 +927,14 @@ SDK_REFERENCES = {
 
 
 SDK_CALLS = {
+    "GsSetLightMode": {"printf"},
+    "GsSetDrawBuffClip": {"PutDrawEnv"},
+    "GsSetDrawBuffOffset": {"PutDrawEnv", "SetGeomOffset"},
+    "GsInit3D": {"GsSetDrawBuffOffset"},
+    "GsDefDispBuff": {"GsSetDrawBuffClip", "GsSetDrawBuffOffset"},
+    "GsSwapDispBuff": {"GsSetDrawBuffClip", "GsSetDrawBuffOffset", "SetDispMask", "PutDispEnv"},
+    "GsInitGraph": {"GsInitGraph2", "gte_init", "GsSetDrawBuffClip", "GsSetDrawBuffOffset",
+                    "ResetGraph", "PutDrawEnv", "PutDispEnv", "GetVideoMode"},
     "GsClearOt": {"ClearOTagR"},
     "GsDrawOt": {"DrawOTag"},
     "_make_packet": {"printf"},
@@ -1003,6 +1043,9 @@ def translate_patches(name, library, module, routine, text, tables, calls):
         if library == "LIBGPU.LIB" and module == "SYS" and expr == ("secbase", text[0]):
             addend = gpu_offset(addend)
         target = None
+        if (name == "GsInitGraph" and kind == 0x4A and expr == ("secbase", 61442) and addend == 504
+                and ("GsInitGraph2", 61442, 400) in defs.values()):
+            target, addend = "GsInitGraph2", 104
         if (library == "LIBCD.LIB" and module == "BIOS" and kind == 0x4A
                 and expr == ("secbase", text[0]) and not text[1] <= addend < text[1] + len(raw)):
             # The 4.5 prefix is eight bytes longer; later 4.4 exports move again.
@@ -1039,6 +1082,10 @@ def translate_patches(name, library, module, routine, text, tables, calls):
                 addend -= text[1]
                 if not 0 <= addend < len(raw) or addend % 4:
                     raise ValueError(f"Local code pointer outside {name}")
+            elif name == "GsInitGraph2" and expr == ("secbase", 61446) and not addend:
+                symbol = "GsGraphScratch"
+            elif name == "GsSetLightMode" and expr == ("secbase", 61441) and not addend:
+                symbol = "D_8010E738"
             elif name == "_make_packet" and expr == ("secbase", 61441) and not addend:
                 symbol = "D_8010EB70"
             elif module == "VMODE" and expr == ("secbase", 61443) and not addend:
@@ -1159,7 +1206,9 @@ SDK_STORAGE = {
     ("LIBGS.LIB", "GS_107"): ("GsLIGHTWSMATRIX", "_LC"),
     ("LIBPAD.LIB", "WAITRC2"): ("_startTime", "_waitTime"),
     ("LIBGS.LIB", "GS_123"): ("GsIDMATRIX", "GsIDMATRIX2", "GsWSMATRIX", "GsWSMATRIX_ORG"),
-    ("LIBGS.LIB", "GS_001"): ("GsORGOFSX", "GsORGOFSY", "PSDCNT", "POSITION"),
+    ("LIBGS.LIB", "GS_001"): ("GsORGOFSX", "GsORGOFSY", "PSDCNT", "POSITION", "PSDIDX", "PSDGPU",
+                              "GsDRAWENV", "GsDISPENV", "PSDBASEX", "PSDBASEY", "PSDOFSX", "PSDOFSY", "CLIP2"),
+    ("LIBGS.LIB", "GS_104"): ("HWD0", "VWD0", "GsCLIP3near", "GsCLIP3far", "GsLIGHT_MODE"),
     ("LIBGS.LIB", "GLOBAL"): ("GsOUT_PACKET_P",),
     ("LIBGS.LIB", "MATRIX"): ("DSTACK",),
     ("LIBSPU.LIB", "SPU"): ("_spu_RQ",),
@@ -1329,6 +1378,7 @@ def check_sdk_sections(root, image):
             ("LIBCD.LIB", "SYS", 61443, 0x8011FB8C, 128),
             ("LIBETC.LIB", "VMODE", 61443, 0x8011FC0C, 16),
             ("LIBGS.LIB", "2D_COM1", 61441, 0x8010EB70, 48),
+            ("LIBGS.LIB", "GS_108", 61441, 0x8010E738, 32),
             ("LIBETC.LIB", "INTR", 61443, 0x8011EA6C, 4288),
             ("LIBETC.LIB", "INTR", 61441, 0x8010E798, 112),
             ("LIBETC.LIB", "INTR_VB", 61443, 0x8011FDA8, 48),
@@ -1536,6 +1586,8 @@ def sdk_inputs(matches, keys, data, image):
         for (library, module), symbols in SDK_STORAGE.items():
             members = {m.name: m for m in psyq_lib.parse_lib((root / library).read_bytes())}
             check_sdk_storage(members[module].obj, symbols)
+            if module == "GS_001" and members[module].obj.sections[61446].bss != RUNTIME["GsGraphScratch"][1]:
+                raise ValueError("Incorrect GS_001 anonymous storage")
             if (library, module) == ("LIBGS.LIB", "GS_123"):
                 match_sdk.verify_data_alignment(members[module], image)
             if library == "LIBSPU.LIB":
@@ -1545,6 +1597,7 @@ def sdk_inputs(matches, keys, data, image):
     addresses["D_80146920"] = RUNTIME["D_80146920"][0]
     addresses["D_80146210"] = RUNTIME["D_80146210"][0]
     addresses["GpuScratch"] = RUNTIME["GpuScratch"][0]
+    addresses["GsGraphScratch"] = RUNTIME["GsGraphScratch"][0]
     for symbols in SDK_STORAGE.values():
         addresses.update({name: RUNTIME[name][0] for name in symbols})
     addresses.update({r["symbol"]: int(r["address"], 16) for r in rows})

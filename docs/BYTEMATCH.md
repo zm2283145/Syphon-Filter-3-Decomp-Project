@@ -221,6 +221,11 @@ allocations. The display uses ten ordering tables, two packet pointers
 and five 68-byte infrared records. None of these allocations count as
 initialized data.
 
+`GsInitGraph` enters `GsInitGraph2` at byte 104 of that export, not
+at its first instruction. Both initializers share the GS_001 draw and
+display environments. Their sizes (92 and 20 bytes) and the GS_104
+clip and lighting words come from the original library declarations.
+
 For LIBCD, LIBPAD and LIBSPU, high and low relocations must agree on
 both symbol and addend. A section-relative pointer into a PAD routine
 stays inside that routine. In the SPU data section, offsets 16 and 20

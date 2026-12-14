@@ -20,6 +20,21 @@ def obj(address, name, imports):
 
 
 class CombinedLinkTests(unittest.TestCase):
+    def test_graph_init_shared_entry_follows_second_export(self):
+        defs = {18: ("GsInitGraph2", 61442, 400)}
+        patch = (0, 74, (("op", 44), ("const", 504), ("secbase", 61442)))
+
+        def translate():
+            return translate_patches("GsInitGraph", "LIBGS.LIB", "GS_001",
+                                     (bytes(400), [patch], {}, defs), (61442, 0), set(), {"GsInitGraph2"})
+
+        code, relocs = translate()
+        self.assertEqual(relocs, [(0, 4, "GsInitGraph2")])
+        self.assertEqual(struct.unpack_from("<I", code)[0], 104 // 4)
+        defs[18] = ("GsInitGraph2", 61442, 404)
+        with self.assertRaises(ValueError):
+            translate()
+
     def test_gpu_cross_export_targets_exclude_removed_code(self):
         self.assertEqual(gpu_offset(996), 0x800F4100 - 0x800F3E8C)
         self.assertEqual(gpu_offset(12040), 0x800F6570 - 0x800F3E8C)
