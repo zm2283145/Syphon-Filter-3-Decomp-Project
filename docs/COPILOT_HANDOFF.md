@@ -1,5 +1,14 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## US ParticleWind after 351838a3
+
+`ParticleWind` at `0x80072680` adds 660 forced C bytes. Unlike the withdrawn
+version, the compiler generates all loads, stores and products. The final X
+product is an input to an empty LO constraint before the phase stores. All
+53 compiler asm blocks are empty. The isolated link's 12 extra bytes are
+not credited: `ParticleExplosion` begins immediately at `0x80072914`.
+MAIN forced C: 50 routines, 130,816 bytes.
+
 ## US inherited SCEN after 21556bff
 
 All 303,604 supported overlay code bytes match on disc. [SCEN](formats/BNR.md#sf3-senate2-inherited-sf2-code)

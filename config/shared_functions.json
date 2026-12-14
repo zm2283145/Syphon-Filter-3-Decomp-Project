@@ -54202,6 +54202,48 @@
       "target_sha256": "b1c1dda93c9c12b1667148a43ff030b966ca1ccd64c3850b8ab6952cc57e16f9"
     },
     {
+      "name": "ParticleWind",
+      "address": "0x80072680",
+      "size": 660,
+      "source_path": "src/recovered/particle_wind.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=cosTable,particleWind,windCos512,windSin512"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "phaseY0": "0x80122488",
+        "phaseY1": "0x8012248A",
+        "phase0": "0x8012248C",
+        "phase1": "0x8012248E",
+        "phase2": "0x80122490",
+        "phase3": "0x80122492",
+        "phase4": "0x80122494",
+        "phase5": "0x80122496",
+        "phase6": "0x80122498",
+        "phase7": "0x8012249A",
+        "cosTable": "0x80136930",
+        "particleWind": "0x80136920",
+        "windCos512": "0x80136948",
+        "windSin512": "0x80136938"
+      },
+      "target_sha256": "482445cc04ca39c3791923a662c18d4f43ad2c2c5bb03c6184b3845c5ce27050",
+      "source_project": "sf2",
+      "source_commit": "a508e69be8e3f5601e9282c8d54e68e7ec5c4864",
+      "source_provenance": "MIT SF2 sf2_particle_wind.c (blob 6fbbd3cf95006d67f236ef997aded3dc63f70909) via Claude's SF3 draft. C loads, stores and products replace the emitting inline assembly. ParticleUpdate calls this entry at 0x80079314 between the matched ParticleInitEffectTexture and ParticleExplosion extents.",
+      "forced_match": [
+        "register bindings for phases, indices, directions, strengths, deltas and work values",
+        "empty tied-register keep-live constraints",
+        "empty memory barrier on the first Z product",
+        "empty LO dependency before phase stores on the final X product",
+        "padded stack local with volatile vector components",
+        "volatile phase and wind Y stores",
+        "separate extern aliases for two fixed cosine table entries"
+      ],
+      "unowned_alignment_pad": {"bytes": 12}
+    },
+    {
       "name": "EGSDisplayBuildPoly4FT",
       "source_path": "src/recovered/egs_display_build_poly4ft.c",
       "source_project": "sf3_reconstruction",
