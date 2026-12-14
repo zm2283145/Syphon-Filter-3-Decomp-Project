@@ -218,7 +218,7 @@ Besides code, the report tracks (see [DATA](DATA.md), [SDK](SDK.md) and
 
 | Category | Content |
 | --- | --- |
-| `main_data` | 93,800 bytes across `.rdata`, `.data`, `.sdata`, 392 initialized bytes embedded in text (`main_text_data`) and 24 SDK signature bytes (`main_data_sdk`) |
+| `main_data` | 93,664 bytes: 93,384 physical `.rdata`, `.data`, `.sdata` bytes less [136 unowned alignment bytes](DATA.md#us-initialized-section-alignment), plus 392 initialized bytes embedded in text (`main_text_data`) and 24 SDK signature bytes (`main_data_sdk`) |
 | `level_overlay_data` | scoped data in the five unique retail FOG level modules |
 | `sdk_library` | MAIN library region, 101,160 executable bytes after signatures and alignment, plus 12,664 MOVIE SDK bytes |
 | `level_script` | the 19 FOG `<LEVEL>.SS` script bytecode files, 145,916 bytes |

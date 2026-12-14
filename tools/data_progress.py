@@ -21,6 +21,31 @@ SDK_RANGES = ROOT / "config/sdk_ranges.json"
 MAIN_CODE_EXCLUSIONS = ROOT / "config/main_code_exclusions.json"
 SECTION_CATEGORY = {"rdata": "main_rdata", "data": "main_idata", "sdata": "main_sdata"}
 
+# Number of relocated words before the first eight-byte alignment boundary.
+SWITCH_WORDS = {
+    "iGameCameraSetMode": 15, "PLAYERObjDispatch": 45, "PlayerEdgeGrabCASAnimCB": 69,
+    "PlayerUseCAS": 17, "iSniperUpdateMode": 9, "iAddTargetCursor": 5,
+    "iPlaceTargetCursor": 5, "InterfaceUpdate": 15, "iAnimateMenu": 25,
+    "sf_func_8008022C": 9,
+}
+
+# PsyQ 4.4 member -> (archive, native section base, length, unowned [start,end) offsets).
+# Keep the word-rounded allocations of existing data objects intact.
+SDK_DATA_ALIGNMENT = {
+    "GS_123": ("LIBGS", 0x8010E3A8, 144, ((140, 144),)),
+    "SPRINTF": ("LIBC", 0x8010E438, 224, ((220, 224),)),
+    "INTR": ("LIBETC", 0x8010E798, 112, ((108, 112),)),
+    "PADENTRY": ("LIBPAD", 0x8010E808, 32, ((20, 32),)),
+    "CDREAD": ("LIBCD", 0x8010E858, 80, ((68, 80),)),
+    "ISO9660": ("LIBCD", 0x8010E8A8, 496, ((492, 496),)),
+    "TYPE": ("LIBCD", 0x8010EB30, 32, ((24, 32),)),
+    "INTR_DMA": ("LIBETC", 0x8010EBA0, 48, ((44, 48),)),
+    "BIOS": ("LIBCD", 0x8010EBD0, 608, ((428, 432), (596, 608))),
+    "S_SVA": ("LIBSPU", 0x8010EE70, 64, ((28, 32), (60, 64))),
+    "SPU": ("LIBSPU", 0x8010EEB0, 80, ((72, 80),)),
+    "RATAN": ("LIBGTE", 0x80119D5C, 2064, ((2052, 2064),)),
+}
+
 
 def sha256(data):
     return hashlib.sha256(data).hexdigest()
@@ -75,8 +100,35 @@ def data_objects():
     return manifest
 
 
+def alignment_gaps(scope):
+    """Only independently placed, complete alignment gaps may leave the report."""
+    functions = json.loads((ROOT / "config/shared_functions.json").read_text(encoding="utf-8"))
+    bases = {r["name"]: int(r["rdata_address"], 16) for r in functions["functions"]
+             if r["name"] in SWITCH_WORDS and "rdata_address" in r}
+    expected = {(name, bases[name] + 4 * count, 4) for name, count in SWITCH_WORDS.items()
+                if name in bases}
+    if len(expected) != len(SWITCH_WORDS):
+        raise ValueError("Missing switch alignment owner")
+    for name, (_, base, _, spans) in SDK_DATA_ALIGNMENT.items():
+        expected.update((name, base + start, end - start) for start, end in spans)
+    gaps = set()
+    for row in scope["excluded"]:
+        if "alignment" not in row:
+            continue
+        start, end = int(row["start"], 16), int(row["end"], 16)
+        key = row["alignment"], start, end - start
+        if key not in expected or row["sha256"] != sha256(bytes(end - start)):
+            raise ValueError("Invalid MAIN data alignment")
+        expected.remove(key)
+        gaps.add((start, end))
+    if expected:
+        raise ValueError("Missing MAIN data alignment")
+    return gaps
+
+
 def main_data_units():
     scope = main_data_scope()
+    padding = alignment_gaps(scope)
     objects = data_objects()["objects"]
     units = []
     for section in scope["sections"]:
@@ -88,6 +140,10 @@ def main_data_units():
 
         def gap(stop):
             nonlocal cursor
+            if (cursor, stop) in padding:
+                padding.remove((cursor, stop))
+                cursor = stop
+                return
             if stop > cursor:
                 units.append({"name": f"main_data/{section['id']}/unrecovered_{cursor:08X}",
                               "section": section["id"], "address": cursor,
@@ -110,6 +166,8 @@ def main_data_units():
                           "target_sha256": row["target_sha256"]})
             cursor = address + row["size"]
         gap(end)
+    if padding:
+        raise ValueError("MAIN data alignment must span a complete gap between objects")
     return units
 
 

@@ -10,6 +10,7 @@ import json
 import os
 import re
 import shutil
+import struct
 import subprocess
 import sys
 from collections import defaultdict
@@ -17,6 +18,7 @@ from pathlib import Path
 
 from bootstrap_matching import ROOT, bootstrap, linux_run
 from elf32 import function_bytes, read_elf
+from data_progress import SWITCH_WORDS
 import particle_storage
 
 MANIFEST = ROOT / "config/shared_functions.json"
@@ -248,6 +250,20 @@ def rdata_matches(table, fingerprint):
     return False
 
 
+def verify_switch_alignment(name, table, sections):
+    """Prove that the excluded word is assembler fill, not a relocated case."""
+    words = SWITCH_WORDS[name]
+    stop = 4 * words
+    offsets = list(range(0, stop, 4))
+    if name == "iAnimateMenu":
+        offsets.extend(range(stop + 4, 2 * stop + 4, 4))
+    relocs = [(offset, info & 255) for section in sections if section["name"] == ".rel.rodata"
+              for offset, info in struct.iter_unpack("<II", section["data"])]
+    if (relocs != [(offset, 2) for offset in offsets]
+            or len(table) != offsets[-1] + 8 or table[stop:stop + 4] != bytes(4)):
+        raise ValueError(f"Unexpected switch alignment: {name}")
+
+
 def compile_worker(manifest, build_dir=None):
     if build_dir is None:
         build_dir = BUILD
@@ -389,6 +405,8 @@ def compile_worker(manifest, build_dir=None):
                 # The jump tables must also come out byte-exact at their retail address.
                 tables = [s["data"] for s in linked["sections"] if s["name"] == ".rdata"]
                 exact = exact and len(tables) == 1 and rdata_matches(tables[0], item["rdata_sha256"])
+                if exact and name in SWITCH_WORDS and manifest.get("version") == "SCUS_946.40_MAIN":
+                    verify_switch_alignment(name, tables[0], read_elf(obj)["sections"])
             result = dict(name=name, address=item["address"], bytes=len(code),
                           compiled_sha256=sha(code), exact=exact)
             if name == particle_storage.OWNER:

@@ -13,23 +13,79 @@ import data_progress
 import bytematch
 import level_scripts
 import matching
+import match_shared
+import match_sdk
+import psyq_lib
 import particle_storage
 import sdk_tags
 
 
 class DataProgressTests(unittest.TestCase):
-    def test_main_data_units_tile_the_sections(self):
+    def test_main_data_units_and_alignment_tile_the_sections(self):
         scope = data_progress.main_data_scope()
         units = data_progress.main_data_units()
         start = int(scope["sections"][0]["start"], 16)
         end = int(scope["sections"][-1]["end"], 16)
-        self.assertEqual(units[0]["address"], start)
-        self.assertTrue(all(a["address"] + a["size"] == b["address"]
-                            for a, b in zip(units, units[1:])))
-        self.assertEqual(units[-1]["address"] + units[-1]["size"], end)
-        self.assertEqual(sum(u["size"] for u in units), 93384)
+        spans = [(u["address"], u["address"] + u["size"]) for u in units]
+        spans.extend(data_progress.alignment_gaps(scope))
+        spans.sort()
+        self.assertEqual(spans[0][0], start)
+        self.assertTrue(all(a[1] == b[0] for a, b in zip(spans, spans[1:])))
+        self.assertEqual(spans[-1][1], end)
+        self.assertEqual(sum(u["size"] for u in units), 93384 - 136)
+        self.assertEqual([(u["address"], u["size"]) for u in units if not u["recovered"]],
+                         [(0x8010C260, 144)])
         self.assertTrue(all(u["kind"] == "data" and "main_data" in u["categories"]
                             for u in units))
+
+    def test_alignment_requires_exact_gap_and_anchored_zero_fingerprint(self):
+        for change in ({"end": "0x8010C178"}, {"alignment": "CAMERAObjDispatch"},
+                       {"sha256": "0" * 64}):
+            scope = data_progress.main_data_scope()
+            next(r for r in scope["excluded"] if r.get("alignment") == "iGameCameraSetMode").update(change)
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                data_progress.alignment_gaps(scope)
+        objects = data_progress.data_objects()
+        next(r for r in objects["objects"] if r["name"] == "jtbl_8010C134")["size"] += 4
+        with patch.object(data_progress, "data_objects", return_value=objects):
+            with self.assertRaisesRegex(ValueError, "complete gap"):
+                data_progress.main_data_units()
+
+    def test_switch_fill_cannot_hide_a_relocation_or_nonzero_word(self):
+        table = bytearray(24)
+        section = {"name": ".rel.rodata",
+                   "data": b"".join(struct.pack("<II", i, 2) for i in range(0, 20, 4))}
+        match_shared.verify_switch_alignment("iAddTargetCursor", table, [section])
+        table[20] = 1
+        with self.assertRaises(ValueError):
+            match_shared.verify_switch_alignment("iAddTargetCursor", table, [section])
+        table[20] = 0
+        section["data"] += struct.pack("<II", 20, 2)
+        with self.assertRaises(ValueError):
+            match_shared.verify_switch_alignment("iAddTargetCursor", table, [section])
+
+    def test_sdk_switch_exclusion_requires_original_labels_and_unowned_fill(self):
+        obj = psyq_lib.Obj()
+        section = psyq_lib.Section(1, ".rdata", 0, 8)
+        obj.sections = {1: section, 2: psyq_lib.Section(2, ".text", 0, 4)}
+        module = psyq_lib.Module("PADENTRY", [], obj)
+        section.data = bytearray(32)
+        image = bytearray(0x800 + 0x8010E808 - match_sdk.LOAD + 32)
+        for i in range(0, 20, 4):
+            struct.pack_into("<I", section.data, i, 100 + i)
+            section.patches.append((i, 16, (("op", 44), ("const", 100 + i), ("secbase", 2))))
+            struct.pack_into("<I", image, len(image) - 32 + i, 0x800F85AC + 100 + i)
+        match_sdk.verify_data_alignment(module, image)
+        obj.locals.append(("other", 1, 20))
+        with self.assertRaisesRegex(ValueError, "Invalid SDK alignment"):
+            match_sdk.verify_data_alignment(module, image)
+        obj.locals.clear()
+        image[-32] ^= 1
+        with self.assertRaisesRegex(ValueError, "placement differs"):
+            match_sdk.verify_data_alignment(module, image)
+        section.patches.pop()
+        with self.assertRaisesRegex(ValueError, "relocations"):
+            match_sdk.verify_data_alignment(module, image)
 
     def test_sdk_range_and_categories(self):
         start, end = data_progress.sdk_range()

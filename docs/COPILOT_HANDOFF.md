@@ -1,5 +1,39 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## US alignment and withdrawn stubs after 9a18a765
+
+[24 unowned intervals](DATA.md#us-initialized-section-alignment) remove
+136 bytes from the US data denominator, with no new matches. The 144-byte
+camera-to-animation gap remains unresolved. No code units changed.
+
+For the nine withdrawals in `fd1f9e08`, rebuild the sources and manifest
+rows from `02bcbd4ced2aeb7f1e39e3b3f377c68ccb23f4a2` in an isolated
+directory with `match_shared.compile_worker`. Include the preceding
+80-byte `ssNearestChainObjectWithin` from the same revision for the last
+row. Its source uses `--dont-force-G0`. Compare each linked symbol (not
+the assembler fill) directly with the eight bytes at the indicated US
+address. All nine are exact. Compiler columns refer to GCC 2.7.2 variants.
+
+| Address | Entry | Compiler | Body / copies in EXE | Native reference | Context SHA-256 prefix |
+| --- | --- | --- | --- | --- | --- |
+| `8002D5C8` | GameSysFrameInit | CDK | empty / 2,158 | `gameSysTable+28` at `8010F37C` | `6a35bcd12afa7581` |
+| `800336F8` | iGameCameraModeInit | PSX | return 1 / 13 | `mGameCameraModeDefinition` at `80110884` | `fa3f03ad76af7dc7` |
+| `80042088` | PlayerFailMission | PSX | empty / 2,158 | LevelMissionFailed `8002E6C8` | `75e0397ac6fe03a2` |
+| `80089C4C` | NPCDamagedByPC | CDK | empty / 2,158 | WeaponTaser `8006709C`, DamageGobjCAS2 `8008BBD4` | `8e88ab1901efb0cb` |
+| `80089E74` | NPCFlashlightToggle | CDK | empty / 2,158 | ssNpcFlashlight `800B5810` | `b27628e6eabb6044` |
+| `800B2F4C` | ssXAIsDone | CDK | return 0 / 42 | `ssCondArray+8` at `80117DD8` | `4e283f8dbe91d0ee` |
+| `800B3B4C` | ssNpcRadarBlink | CDK | empty / 2,158 | `ssCmdArray+1B8` at `80118108` | `456aadd74238ad78` |
+| `800B5634` | ssDo | CDK | empty / 2,158 | `ssCmdArray+140` at `80118090` | `81a5407d06990f69` |
+| `800B5AF0` | BuildOpcodeDictionaries (historical `ssNearestChainNop`) | PSX | empty / 2,158 | INIT ScriptInit `+CA6C`, JAL at `8016B3E4` | `ce22aa649dc3b1d7` |
+
+Addresses and offsets are hex. For each entry, the 40-byte window from
+16 bytes before the entry through 16 bytes after its body occurs once in
+the authenticated MAIN image. No direct MAIN jump or branch into a second
+word was found in `.text` outside the animation HOG; no initialized table
+pointer targets a second word. The contexts and incoming references locate
+the entries but do not establish standalone identity. **All 72 bytes remain
+uncredited**; the historical source rows are not part of the active build.
+
 ## US 989SND mixer after 640cacb0
 
 `snd_MakeVolumes` occupies `[0x800FE9C4, 0x800FECF8)`. Ten direct calls

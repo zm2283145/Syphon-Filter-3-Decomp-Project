@@ -16,9 +16,10 @@ reconstructed from the startup code and the SF2 prototype `SYPHON.MAP`.
 | `0x8018B338`-`0x801AB4A0` | 131,432 | embedded effect TIM HOG + padding | excluded (archive) |
 | `0x801AB4A0`-`0x801DC000` | 199,520 | embedded XLOAD bundle HOG (nests the TITLE HOG and an INIT.OVL copy) + padding | excluded (archive) |
 
-The three contiguous initialized sections contain 93,384 bytes. Adding
+The three contiguous initialized sections contain 93,384 physical bytes.
+Removing [136 bytes of alignment](#us-initialized-section-alignment) and adding
 392 initialized bytes embedded in text and 24 [SDK signature bytes](SDK.md#psyq-45-signatures)
-brings the MAIN data scope to 93,800 bytes. Each object earns credit when its source reproduces its
+brings the MAIN data scope to 93,664 bytes. Each object earns credit when its source reproduces its
 entire retail allocation.
 
 ## Boundary evidence
@@ -142,18 +143,75 @@ separately. No adjacent export or section alignment earns additional credit.
 | `0x80120CE8` | `_stacksize` | LIBSN SNDEF +0. The eight-byte section occurs once and places `_ramsize` at +4. |
 | `0x80121114` | `_spu_env` | LIBSPU S_INI +108, after the 48-byte voice center-note table and before `_spu_isCalled`. `_SpuInit` +208/+212 constructs the address and stores zero there. |
 
-The remaining 25 runs (280 bytes) are zero-filled. Some coincide with
-section tails, but zero contents alone do not identify a source object.
-They remain in the denominator without credit.
+## US initialized-section alignment
 
-For example, both private LIBGTE RATAN members (4.4 and 4.5) have a
-2,064-byte `.data` section at the matching `ratan_tbl` anchor. Neither
-names an object in the last 12 bytes at `0x8011A560`. The section size
-alone does not extend the 2,052-byte table. Likewise, the 4.4 LIBCD BIOS
-`.rdata` member at `0x8010EBD0` has references to offset 420 (the last
-string before the switch) and 432 (the five-entry jump table), not the
-four intervening bytes at offset 428. No tracked linker binding identifies
-an object inside the 144 bytes after `jtbl_8010C1B8` either.
+`config/main_data_scope.json` retains the original physical section boundaries
+and hashes. Its 24 `alignment` rows are complete, previously unmatched gaps.
+They remove 124 `.rdata` bytes and 12 `.data` bytes without awarding credit.
+`tools/data_progress.py` checks their exact owner-relative positions, zero
+hashes and adjacency to the existing allocations. No existing object's
+word-rounded extent changes. The US data denominator goes from 263,066 to
+262,930, with 262,786 matched bytes in both reports.
+
+The historical C builds emit these `.align 3` switches. Each row has one
+unrelocated four-byte word after the listed `R_MIPS_32` entries, rounding
+the table to eight bytes **relative to the input section**, not necessarily
+at an eight-byte retail address. `tools/match_shared.py` checks the object
+relocation sequence and linked fill in addition to the retail table hash.
+
+| Source function | Table start | Entries | Fill start |
+| --- | --- | ---: | --- |
+| iGameCameraSetMode | `8010C134` | 15 | `8010C170` |
+| PLAYERObjDispatch | `8010CB90` | 45 | `8010CC44` |
+| PlayerEdgeGrabCASAnimCB | `8010CC48` | 69 | `8010CD5C` |
+| PlayerUseCAS | `8010CD60` | 17 | `8010CDA4` |
+| iSniperUpdateMode | `8010D01C` | 9 | `8010D040` |
+| iAddTargetCursor | `8010D300` | 5 | `8010D314` |
+| iPlaceTargetCursor | `8010D318` | 5 | `8010D32C` |
+| InterfaceUpdate | `8010D330` | 15 | `8010D36C` |
+| iAnimateMenu | `8010D370` | 25 | `8010D3D4` |
+| sf_func_8008022C | `8010D580` | 9 | `8010D5A4` |
+
+The first eight entries of `jtbl_8010D2E0` belong to `iInterfaceUpdatePointers`;
+the final five belong to `iAddTargetCursor`. `iAnimateMenu` has another 25
+entries at `8010D3D8`. Only the internal gap counts as alignment here, not
+the isolated build's overrun at `8010D43C`.
+
+For PsyQ, `tools/match_sdk.py` checks each full private 4.4 member data
+section at its unique US location. It rejects symbols in the gaps and checks
+the exact relocation offsets, label expressions and linked targets. The
+following addresses are hexadecimal; offsets and lengths are decimal.
+The reference column identifies the native low-half instruction for the
+table or final string. Section ends round to 16 bytes relative to the
+member; internal switch tables align to eight. No alignment is inferred
+from an unreferenced zero run alone.
+
+| Member | Base / bytes | Native reference and extent | Unowned offsets, end exclusive |
+| --- | --- | --- | --- |
+| LIBGS GS_123 | `8010E3A8` / 144 | `800F29EC`, 35 cases | 140-144 |
+| LIBC SPRINTF | `8010E438` / 224 | `800F3424`, 45 cases at +40 | 220-224 |
+| LIBETC INTR | `8010E798` / 112 | `800F7CF4`, string +80 through NUL at +104 | 108-112 |
+| LIBPAD PADENTRY | `8010E808` / 32 | `800F888C`, five cases | 20-32 |
+| LIBCD CDREAD | `8010E858` / 80 | `800FA210`, string +48 through NUL at +65 | 68-80 |
+| LIBCD ISO9660 | `8010E8A8` / 496 | `800FAF4C`, string +460 through NUL at +489 | 492-496 |
+| LIBCD TYPE | `8010EB30` / 32 | `80101E14`, `CD001` at +16 through NUL at +21 | 24-32 |
+| LIBETC INTR_DMA | `8010EBA0` / 48 | `80103E84`, string +28 through NUL at +42 | 44-48 |
+| LIBCD BIOS | `8010EBD0` / 608 | `80106138` string +420, `80105E44` five cases +432, `80106F28` final string +584 through NUL at +595 | 428-432, 596-608 |
+| LIBSPU S_SVA | `8010EE70` / 64 | `80108AEC`, `80108BCC`, two seven-entry tables | 28-32, 60-64 |
+| LIBSPU SPU | `8010EEB0` / 80 | `8010A340`, string +52 through NUL at +71 | 72-80 |
+| LIBGTE RATAN | `80119D5C` / 2,064 | `800F307C`, `800F3104`, 1,025 halfwords in a 2,052-byte allocation | 2,052-2,064 |
+
+The PADENTRY and BIOS relocation origins are local to the switch labels,
+not proof of a contiguous text member. The BIOS data also matches the
+4.5 member with switch origin `80105BF0` instead of `80105BF8`. Both RATAN
+versions match the entire section. SF1 `2687a1d1` independently distinguishes
+the 1,025 entries from the assembler tail.
+
+**Still tracked:** `[8010C260,8010C2F0)` (144 bytes). `CAMERAObjDispatch`
+ends its 42-entry table exactly at the start, with no assembler overrun.
+The last non-null `gGabeAnimFiles` pointer selects the string at the end.
+SF2 `8305c483` `src/data/rdata_80109558.c` explicitly borrows this SF3 split,
+so it is not independent evidence of ownership or alignment.
 
 ## Display defaults embedded in text
 

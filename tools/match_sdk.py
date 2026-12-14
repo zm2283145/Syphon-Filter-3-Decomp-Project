@@ -19,6 +19,7 @@ from pathlib import Path
 import struct
 
 from bootstrap_matching import ROOT, bootstrap, linux_run
+from data_progress import SDK_DATA_ALIGNMENT
 from elf32 import function_bytes, write_text_elf
 from match_shared import compile_worker
 import psyq_lib
@@ -69,10 +70,47 @@ def load_manifest():
     validate_private_modules(manifest)
     return manifest
 
-def library_routines(lib_dir):
+def verify_data_alignment(module, image):
+    """Relocate just the original member's data. Text origins apply only to switch labels."""
+    _, base, size, spans = SDK_DATA_ALIGNMENT[module.name]
+    section_name = ".data" if module.name == "RATAN" else ".rdata"
+    section, = (s for s in module.obj.sections.values() if s.name == section_name)
+    text, = (s for s in module.obj.sections.values() if s.name == ".text")
+    data = bytearray(section.data)
+    symbols = list(module.obj.xdefs.values()) + module.obj.locals
+    for start, end in spans:
+        if (len(data) != size or any(data[start:end])
+                or any(sid == section.id and off is not None and start <= off < end
+                       for _, sid, off in symbols)):
+            raise ValueError(f"Invalid SDK alignment in {module.name}")
+    switches = {
+        "GS_123": (0x800F2980, range(0, 140, 4)),
+        "SPRINTF": (0x800F3170, range(40, 220, 4)),
+        "PADENTRY": (0x800F85AC, range(0, 20, 4)),
+        "BIOS": (0x80105BF8, range(432, 452, 4)),
+        "S_SVA": (0x801089C0, [*range(0, 28, 4), *range(32, 60, 4)]),
+    }
+    origin, offsets = switches.get(module.name, (0, ()))
+    if [i for i, _, _ in section.patches] != list(offsets):
+        raise ValueError(f"Unexpected SDK data relocations in {module.name}")
+    for i, kind, expr in section.patches:
+        label, = struct.unpack_from("<I", data, i)
+        if kind != 16 or expr != (("op", 44), ("const", label), ("secbase", text.id)):
+            raise ValueError(f"Unexpected SDK switch target in {module.name}")
+        struct.pack_into("<I", data, i, origin + label)
+    offset = 0x800 + base - LOAD
+    if image[offset:offset + size] != data or image.count(data) != 1:
+        raise ValueError(f"SDK data placement differs for {module.name}")
+
+
+def library_routines(lib_dir, image=None):
     table = {}
+    pending = set(SDK_DATA_ALIGNMENT) if image is not None else set()
     for path in sorted(Path(lib_dir).glob("*.[Ll][Ii][Bb]")):
         for module in psyq_lib.parse_lib(path.read_bytes()):
+            if module.name in pending and path.stem.upper() == SDK_DATA_ALIGNMENT[module.name][0]:
+                verify_data_alignment(module, image)
+                pending.remove(module.name)
             for sid, section in module.obj.sections.items():
                 if section.name != ".text":
                     continue
@@ -86,6 +124,8 @@ def library_routines(lib_dir):
                         bytes(section.data[off:end]),
                         [(o - off, t, e) for o, t, e in section.patches if off <= o < end],
                         module.obj.xrefs, module.obj.xdefs)
+    if pending:
+        raise ValueError(f"Missing SDK data alignment members: {sorted(pending)}")
     return table
 
 
@@ -172,7 +212,7 @@ def link_all(exe):
     manifest = load_manifest()
     lib_dir = Path(os.environ.get("SF_PSYQ_LIB", ROOT / "../../sdk/4.4/lib"))
     image = Path(exe).read_bytes()
-    table = library_routines(lib_dir)
+    table = library_routines(lib_dir, image)
     addresses = {row["symbol"]: int(row["address"], 16) for row in manifest["functions"]}
     data_rows = json.loads((ROOT / "config/data_objects.json").read_text(encoding="utf-8"))["objects"]
     private = link_private_modules(manifest, lib_dir, image, data_rows, LOAD)
