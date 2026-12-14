@@ -39,11 +39,15 @@ def units(ranges, functions):
     return result
 
 
+def library_dir():
+    return Path(os.environ.get("SF_PSYQ45_LIB", "local/inputs/psyq45/LIB"))
+
+
 def verify(image, functions):
     import match_sdk
     import psyq_lib
 
-    root = Path(os.environ.get("SF_PSYQ45_LIB", "local/inputs/psyq45/LIB"))
+    root = library_dir()
     addresses = {r["symbol"]: int(r["address"], 16) for r in functions}
     result = {}
     for symbol, (address, library, module, archive_hash, digest) in TAGS.items():

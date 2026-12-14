@@ -1,7 +1,7 @@
 {
   "version": "SCUS_946.40_MAIN",
   "target_executable_sha256": "b4b32cc92e6b8634762893b637bc9a471442edbeb7569afcfb18eafbe82b9460",
-  "release": "Sony PsyQ Runtime Library 4.4",
+  "release": "Sony PsyQ Runtime Library 4.4; LIBCD BIOS private prefix from 4.5 (SF_PSYQ45_LIB)",
   "library_dir": "../../sdk/4.4/lib (override with SF_PSYQ_LIB); never committed",
   "method": "Each routine is the .text of the named library function, taken from the original LIB object and placed at its retail address. Non-relocated bytes must equal retail; relocated fields keep their instruction bits and must resolve consistently (calls to other listed routines must hit their retail addresses). PsyQ library routines are never credited as game C (tools/audit_main_library.py); the 989snd sound driver is decompiled as game code and is not listed. See tools/match_sdk.py and docs/SDK.md.",
   "functions": [
@@ -1758,6 +1758,16 @@
       "target_sha256": "6d011673eb04bf3a24a7326b3e0c93884881d829922f15cd3c1829b2c7dcbd4f"
     },
     {
+      "name": "BIOS_text_0000",
+      "library": "LIBCD.LIB",
+      "module": "BIOS",
+      "symbol": "BIOS.text+0x0",
+      "object_text_offset": "0x0",
+      "address": "0x80105BF0",
+      "size": 1380,
+      "target_sha256": "90de8eb082ff96555bfc9fdbc10f9a329daf76ce6a90a4f205985c5cd045835a"
+    },
+    {
       "name": "CD_sync",
       "library": "LIBCD.LIB",
       "module": "BIOS",
@@ -2532,6 +2542,54 @@
     }
   ],
   "private_modules": [
+    {
+      "library": "LIBCD.LIB",
+      "module": "BIOS",
+      "archive_sha256": "a60e6300f95d1d225c16e8c3199094bcdd7253791cca34392f0fa667fa296697",
+      "object_sha256": "017dd2c06b40e46697ea6648a045edcf1ca7ff632ef82e0fe42403223cb6b5b5",
+      "base_address": "0x80010000",
+      "text_placements": [
+        {
+          "object_start": "0x0",
+          "object_end": "0x1104",
+          "target_file_offset": "0xf5bf0"
+        }
+      ],
+      "section_bindings": {
+        ".rdata": {
+          "object_section": 61441,
+          "target_file_offset": "0xfebd0",
+          "size": 608,
+          "verification": "exact_prefix",
+          "verified_size": 432,
+          "target_sha256": "b43b40d15a06f58c9d9ae7d4eab5b96226680e6d70e5725f60e9ace7f8001778",
+          "literal_ranges": [
+            {
+              "offset": 452,
+              "size": 156,
+              "sha256": "23088b588c6305a29309515678a9d05c978e1724e5a47182231675731ced5842"
+            }
+          ],
+          "jump_tables": [
+            {"offset": 432, "count": 5, "callback": "0x0", "end": "0x564"}
+          ]
+        },
+        ".data": {
+          "object_section": 61443,
+          "target_file_offset": "0x10fe88",
+          "size": 800,
+          "verification": "relocated"
+        },
+        ".bss": {
+          "object_section": 61446,
+          "target_file_offset": "0x136210",
+          "size": 48,
+          "verification": "binding_only"
+        }
+      },
+      "expected_relocations": 350,
+      "entry_callers": ["CD_sync", "CD_ready", "CD_cw"]
+    },
     {
       "library": "LIBCD.LIB",
       "module": "CDREAD",

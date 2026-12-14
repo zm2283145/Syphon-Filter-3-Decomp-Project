@@ -1,5 +1,11 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## US LIBCD BIOS after 4659f49d
+
+The [private LIBCD entry](SDK.md#libcd-bios-private-entry) adds 1,380 SDK
+bytes. Local report generation now requires the pinned `LIBCD.LIB` beside
+the three 4.5 signature archives. Do not substitute the whole 4.5 member.
+
 ## US standalone alignment after 2588dca1
 
 All six standalone code scopes are complete. [Six alignment gaps](OVERLAYS.md#unowned-us-alignment)

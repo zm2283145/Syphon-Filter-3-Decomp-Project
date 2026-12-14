@@ -11,6 +11,22 @@ import match_overlay_sdk as overlay
 
 
 class MainSdkPrivateTests(unittest.TestCase):
+    def test_cd_bios_stops_before_initintr_and_requires_switch_and_callers(self):
+        raw = json.loads((ROOT / "config/sdk_functions.json").read_text())
+        for case in ("initintr", "caller", "switch", "relocations"):
+            manifest = deepcopy(raw)
+            module = next(m for m in manifest["private_modules"] if m["module"] == "BIOS")
+            if case == "initintr":
+                module["text_placements"][0]["object_end"] = "0x1150"
+            elif case == "caller":
+                module["entry_callers"].pop()
+            elif case == "switch":
+                module["section_bindings"][".rdata"]["jump_tables"][0]["count"] -= 1
+            else:
+                module["expected_relocations"] -= 1
+            with self.subTest(case=case), self.assertRaises(ValueError):
+                private.validate_private_modules(manifest)
+
     def test_private_rows_require_pinned_nonoverlapping_placements(self):
         raw = json.loads((ROOT / "config/sdk_functions.json").read_text())
         modules, grouped = private.validate_private_modules(raw)

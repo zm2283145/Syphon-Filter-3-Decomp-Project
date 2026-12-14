@@ -216,7 +216,7 @@ private controller bytes.
 
 Keep `SF_PSYQ_LIB` on 4.4. For US report generation and staging, set
 `SF_PSYQ45_LIB` to the private directory containing `LIBC.LIB`, `LIBAPI.LIB`
-and `LIBGTE.LIB` (default `local/inputs/psyq45/LIB`). `tools/sdk_tags.py`
+`LIBGTE.LIB` and `LIBCD.LIB` (default `local/inputs/psyq45/LIB`). `tools/sdk_tags.py`
 pins the 4.5 archives from `FoxdieTeam/psyq_sdk` revision
 `c2ef6aec5823c6ca3a2ceef4ee370495e92fa4d2`, `psyq_4.5/lib`.
 
@@ -226,11 +226,21 @@ precede `puts`, `_96_remove` and `InitGeom`. Each is unrelocated. The full
 relocations. Only the signatures enter `main_data_sdk`; existing export
 credit is unchanged. CI checks the pinned metadata and report without SDK files.
 
-The 4.5 `LIBCD.LIB` BIOS prefix at `0x80105BF0` agrees for 1,380 bytes under
-the SDK relocation checks (102 patches), unlike 4.4. The first six exports
-also agree, but 4.5 inserts `CD_initintr` where SF3 starts `CD_init` at
-`0x80106CF4`. This comparison does not establish private function ownership.
-No prefix credit or change to the 4.4 provider follows from it.
+### LIBCD BIOS private entry
+
+The 4.5 `LIBCD.LIB` BIOS private routine `[0x80105BF0,0x80106154)` earns
+1,380 SDK bytes. The pinned member's first 4,356 bytes link through
+`CD_initvol` with 350 resolved relocations, 102 in the private routine.
+`CD_sync`, `CD_ready` and `CD_cw` call offset zero. The five original
+switch relocations at `.rdata+432` reproduce `jtbl_8010ED80`. Both original
+and linked control flow reach all 345 words, including delay slots. The
+four apparent branches in the embedded animation HOG are not instructions.
+
+The 608-byte read-only section and all 800 initialized bytes (46 pointer
+relocations) agree with existing data. `CD_intstr` independently binds
+the 48-byte BSS base `0x80146210`. No data or public export is counted
+again. Stop before `CD_initintr` at object offset `0x1104`: SF3 places
+`CD_init` there instead. The remaining ordinary SDK provider stays on 4.4.
 
 ## Credit from the original library objects
 
