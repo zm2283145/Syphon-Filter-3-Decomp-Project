@@ -49,6 +49,13 @@ operands. `rsin` jumps into the separately defined `sin_1`; both share
 one original section. The four backing tables are linked from data C.
 CI checks their presence and replays the same private interface.
 
+`GsSetProjection`, `GsMulCoord2`, `GsMulCoord3` and `GsSetFogParam` call
+verified SDK exports through `R_MIPS_26`. `SetDrawMode`, `GsGetTimInfo`,
+`memcmp`, `memmove` and `_spu_Fw1ts` use jumps inside their own exports.
+The converter subtracts the original symbol offset from section-relative
+targets and rejects jumps outside the verified extent. The allocator's
+`sf3_sdk_memset` name binds to the real `memset` export.
+
 The linker places compiler switch tables separately from their functions.
 Only consecutive `R_MIPS_32` entries into the same object's text count.
 For example, three renderer switches cover `jtbl_8010DA98` (576 + 360 + 336

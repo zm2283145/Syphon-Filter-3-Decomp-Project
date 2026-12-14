@@ -43,6 +43,11 @@ RUNTIME = {
     "mStringCache": (0x8013B878, 64 * 28),
 }
 ALIASES = {
+    "sf3_sdk_memset": "memset",
+    "mCollisionDetectorOffset": "D_8010D760",
+    "iCollisionZeroVector": "D_8010E1BC",
+    "gJoyMap": "mainWordTable_4014",
+    "gBankListHead": "sf3_sound_bank_head",
     "sf3_list_count": "sf3_debug_flags",
     "sf_camera_xyz_mask_8010C124": "D_8010C124",
     "sf_func_80031A78": "iGameCameraSetMode",
@@ -225,18 +230,34 @@ MATH_TABLES = {
 }
 
 
-def math_object(row, routine):
-    """Translate original LIBGTE patch expressions to MIPS REL, never from retail operands."""
+SDK_CALLS = {
+    "GsSetProjection": {"SetGeomScreen"},
+    "GsMulCoord2": {"ApplyMatrixLV", "MulMatrix2"},
+    "GsMulCoord3": {"ApplyMatrixLV", "MulMatrix"},
+    "GsSetFogParam": {"SetDQA", "SetDQB", "SetFarColor"},
+    "SetDrawMode": set(), "GsGetTimInfo": set(), "memcmp": set(),
+    "memmove": set(), "_spu_Fw1ts": set(),
+}
+
+
+def sdk_object(row, routine):
+    """Translate original PsyQ patch expressions to MIPS REL, never from retail operands."""
     raw, patches, refs, defs = routine
     name = row["symbol"]
-    if row["library"] != "LIBGTE.LIB" or len(raw) != row["size"]:
-        raise ValueError(f"Unexpected LIBGTE extent: {name}")
+    if (name in MATH_TABLES and row["library"] != "LIBGTE.LIB"
+            or len(raw) != row["size"] or not patches):
+        raise ValueError(f"Unexpected SDK extent or missing patches: {name}")
     text, = [(sec, off) for n, sec, off in defs.values() if n == name]
-    table = MATH_TABLES[name]
+    table = MATH_TABLES.get(name)
+    expected = {table} if table else SDK_CALLS[name]
     code = bytearray(raw)
     relocations = []
     pending = None
+    seen = set()
     for offset, kind, expr in patches:
+        if offset % 4 or not 0 <= offset <= len(raw) - 4 or offset in seen:
+            raise ValueError(f"Invalid patch offset in {name}")
+        seen.add(offset)
         addend = 0
         if expr[0] in (("op", 44), ("op", 46)) and expr[1][0] == "const":
             addend = expr[1][1] * (1 if expr[0][1] == 44 else -1)
@@ -249,7 +270,9 @@ def math_object(row, routine):
             if not 0 <= addend < len(raw) or addend % 4:
                 raise ValueError(f"Jump outside {name}")
             field = addend >> 2
-        elif kind in (0x52, 0x54) and (
+        elif kind == 0x4A and expr[0] == "sym" and not addend and refs.get(expr[1]) in expected:
+            symbol, field = refs[expr[1]], 0
+        elif table and kind in (0x52, 0x54) and (
                 expr[0] == "sym" and refs[expr[1]] == table
                 or expr[0] == "secbase" and (table, expr[1], 0) in defs.values()):
             symbol = table
@@ -268,8 +291,8 @@ def math_object(row, routine):
         word, = struct.unpack_from("<I", raw, offset)
         struct.pack_into("<I", code, offset, (word & match_sdk.KEEP[kind]) | field)
         relocations.append((offset, {0x4A: 4, 0x52: 5, 0x54: 6}[kind], symbol))
-    if pending is not None or {r[2] for r in relocations} - {name} != {table}:
-        raise ValueError(f"Invalid LIBGTE references: {name}")
+    if pending is not None or {r[2] for r in relocations} - {name} != expected:
+        raise ValueError(f"Invalid SDK references: {name}")
     return code, relocations
 
 
@@ -277,7 +300,8 @@ def sdk_inputs(matches, keys, data, private):
     """Private links contain original LIB text. CI can replay only their symbol interface."""
     approved = json.loads((ROOT / "config/sdk_link_exports.json").read_text())["symbols"]
     rows = [r for r in matches if r.get("sdk") and "module" in r and "object_text_offset" not in r]
-    if [r["symbol"] for r in rows if r["symbol"] in approved] != approved:
+    if ([r["symbol"] for r in rows if r["symbol"] in approved] != approved
+            or not (MATH_TABLES.keys() | SDK_CALLS.keys()) <= {r["symbol"] for r in rows}):
         raise ValueError("Invalid SDK link inventory")
     if private:
         table = match_sdk.library_routines(Path(os.environ.get("SF_PSYQ_LIB", ROOT / "../../sdk/4.4/lib")))
@@ -290,17 +314,16 @@ def sdk_inputs(matches, keys, data, private):
             routine = table[row["library"], row["module"], name]
             if (not routine[1]) != (name in approved):
                 raise ValueError(f"Changed SDK relocation inventory: {name}")
-        if name not in approved and name not in MATH_TABLES:
+        if name not in approved and name not in MATH_TABLES and name not in SDK_CALLS:
             continue
         start = int(row["address"], 16)
         unit = dict(row, kind="code", address=start, name="core/" + keys[row["name"], start])
         if private:
             path = BUILD / "sdk" / f"{start:X}.o"
             imports = {}
-            if name in MATH_TABLES:
-                payload, relocs = math_object(row, routine)
-                provider = MATH_TABLES[name]
-                imports[provider] = addresses[provider]
+            if name in MATH_TABLES or name in SDK_CALLS:
+                payload, relocs = sdk_object(row, routine)
+                imports = {sym: addresses[sym] for _, _, sym in relocs if sym != name}
             else:
                 payload, relocs = sdk_payload(row, routine), []
             write_text_elf(path, payload, 0, name, relocatable=True, relocations=relocs)
@@ -395,6 +418,7 @@ def link(target, objects, resident, image, base):
     # MIPS ld --just-symbols can rebase section-relative imports to zero.
     # Export only the symbols consumed here, from the verified MAIN link.
     used = {name for obj in group for name in obj.imports if name in resident}
+    used.update(owner for owner in aliases.values() if owner in resident)
     lines = [f"{name} = {resident[name]:#x};" for name in sorted(used)]
     lines.extend([f"_gp = {GP:#x};", "SECTIONS {"])
     placements = []
@@ -418,9 +442,9 @@ def link(target, objects, resident, image, base):
     for name, (address, size) in runtime.items():
         lines.append(f".bss.{name} {address:#x} (NOLOAD) : {{ {name} = .; . += {size}; }}")
     for alias, owner in aliases.items():
-        if owner in definitions:
+        if owner in definitions or owner in resident:
             lines.append(f"{alias} = {owner};")
-            definitions[alias] = definitions[owner]
+            definitions[alias] = definitions[owner] if owner in definitions else resident[owner]
     lines.append("/DISCARD/ : { *(.reginfo .MIPS.abiflags .pdr .comment .gnu.attributes) }\n}")
     script.write_text("\n".join(lines) + "\n", encoding="ascii")
     command = ["mipsel-linux-gnu-ld", "-T", script.relative_to(ROOT).as_posix(),
@@ -498,8 +522,9 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
 
     sdk, interface, replay = sdk_inputs(matches, keys, data, original is not None)
     names, resident = link("MAIN", inputs("MAIN") + sdk, interface, original, 0x80010000 - 2048)
-    if not set(MATH_TABLES.values()) <= (resident.keys() | interface.keys()):
-        raise ValueError("Missing linked LIBGTE provider")
+    required = set(MATH_TABLES.values()).union(*SDK_CALLS.values(), MATH_TABLES, SDK_CALLS)
+    if not required <= (resident.keys() | interface.keys()):
+        raise ValueError("Missing linked SDK provider")
     names.update(replay)
     resident.update(interface)
     for file, base in bases.items():

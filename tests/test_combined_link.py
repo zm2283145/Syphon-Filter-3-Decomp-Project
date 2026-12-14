@@ -6,7 +6,7 @@ from pathlib import Path
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from combined_link import (Object, Table, closed, complete_tables, math_object,
+from combined_link import (Object, Table, closed, complete_tables, sdk_object,
                            sdk_payload, share_vector, switch_table, verify_completion)
 from elf32 import read_elf, write_text_elf
 
@@ -62,7 +62,7 @@ class CombinedLinkTests(unittest.TestCase):
         patches = [(0, 82, expr), (4, 84, expr),
                    (8, 74, (("op", 44), ("const", 8), ("secbase", 3)))]
         routine = (bytes([255]) * 12, patches, {4: "rsin_tbl"}, {1: ("rcos", 3, 0)})
-        body, relocs = math_object(row, routine)
+        body, relocs = sdk_object(row, routine)
         self.assertEqual(struct.unpack("<III", body), (0xFFFF0000, 0xFFFFF800, 0xFC000002))
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "math.o"
@@ -74,7 +74,18 @@ class CombinedLinkTests(unittest.TestCase):
                              [(0, 5, "rsin_tbl"), (4, 6, "rsin_tbl"), (8, 4, "rcos")])
         patches[1] = (4, 84, ("sym", 4))
         with self.assertRaises(ValueError):
-            math_object(row, routine)
+            sdk_object(row, routine)
+
+    def test_sdk_jump_uses_member_relative_offset_or_declared_callee(self):
+        row = dict(symbol="GsSetProjection", size=8)
+        patches = [(0, 74, ("sym", 3)), (4, 74, (("op", 44), ("const", 32), ("secbase", 1)))]
+        routine = (bytes(8), patches, {3: "SetGeomScreen"}, {1: ("GsSetProjection", 1, 28)})
+        self.assertEqual(sdk_object(row, routine), (struct.pack("<II", 0, 1),
+                         [(0, 4, "SetGeomScreen"), (4, 4, "GsSetProjection")]))
+        for target in (("sym", 7), (("op", 44), ("const", 36), ("secbase", 1))):
+            patches[1] = (4, 74, target)
+            with self.assertRaises(ValueError):
+                sdk_object(row, routine)
 
     def test_alias_requires_the_underlying_linked_provider(self):
         group = [obj(8, "caller", {"view": 16}), obj(16, "storage", {"other": 32})]
