@@ -1331,14 +1331,7 @@
         "_card_create2": "0x8014A5A0",
         "mcError": "0x801497CC"
       },
-      "source_provenance": "MIT SF2 src/sdk/movie_libmcrd.c at 77f5c047 (blob 73511b35631bcc54ade6020cb62df2733ea16ea5), without register assignments. Follows MemCardSync and ends at MemCardFormat. The named LIBMCRD export also calls the private path helper. The retail low-level creation helper is reference only.",
-      "reference_only": {
-        "_card_create2": {
-          "target_file_offset": "0x3C50",
-          "size": 1716,
-          "target_sha256": "51a97a280c89671cf777cff67c29986f9c38ef93e23cf26454b6bb7a5e5cd799"
-        }
-      },
+      "source_provenance": "MIT SF2 src/sdk/movie_libmcrd.c at 77f5c047 (blob 73511b35631bcc54ade6020cb62df2733ea16ea5), without register assignments. Follows MemCardSync and ends at MemCardFormat. The named LIBMCRD export also calls the private path helper. Its low-level creation helper _card_create2 is a rebuilt SDK C export (match-ovl r22).",
       "module_id": "MOVIE_LIBMCRD_SOURCE"
     },
     {
@@ -1361,13 +1354,6 @@
         "mcError": "0x801497CC"
       },
       "source_provenance": "MIT SF2 src/sdk/movie_libmcrd.c at 77f5c047 (blob 73511b35631bcc54ade6020cb62df2733ea16ea5). The named LIBMCRD export uses the same busy-state references and error mapper but differs from this native variant. The preceding return and owned MemCardUnformat bound the complete SF3 rebuild.",
-      "reference_only": {
-        "_card_format2": {
-          "target_file_offset": "0x3880",
-          "size": 976,
-          "target_sha256": "e3392d5b84535380382029dd66f840d7b9c33037ecc3a3a471b680afdb8d6a25"
-        }
-      },
       "module_id": "MOVIE_LIBMCRD_SOURCE"
     },
     {
@@ -1395,13 +1381,6 @@
         "ExitCriticalSection": "0x80103FCC"
       },
       "source_provenance": "MIT SF2 src/sdk/movie_card_init.c at b449fb44 (blob a034caa18ef68a5060280cd0aaeed30c74f2acf0). The original MemCardInit export calls this MOVIE entry. SF3 native call destinations and the return delay slot are verified.",
-      "reference_only": {
-        "_patch_card_info": {
-          "target_file_offset": "0x4340",
-          "size": 68,
-          "target_sha256": "7d2bf2d6bbb3ca0b1fdc9b86452b2eab317371adeea55dd0b8dc1ec6bb0528c3"
-        }
-      },
       "module_id": "MOVIE_LIBCARD_SOURCE"
     },
     {
@@ -1430,6 +1409,337 @@
       },
       "source_provenance": "MIT SF2 src/sdk/movie_card_init.c at b449fb44 (blob a034caa18ef68a5060280cd0aaeed30c74f2acf0). The original MemCardInit export calls this MOVIE entry. SF3 native call destinations and the return delay slot are verified.",
       "module_id": "MOVIE_LIBCARD_SOURCE"
+    },
+    {
+      "name": "MemCardExistCallback",
+      "symbol": "MemCardExistCallback",
+      "library": "LIBMCRD.LIB",
+      "module_id": "MOVIE_LIBMCRD_C",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x1A08",
+      "address": "0x80148358",
+      "size": 796,
+      "target_sha256": "1d776d53fe8cdd3c1392904a9301cb1a2fe1f4eb2021048ddfe51189d569d14d",
+      "source_path": "src/sdk/movie_card_exist_callback.c",
+      "compiler": "gcc-2.8.1-psx",
+      "compiler_extra_flags": [
+        "-mno-split-addresses"
+      ],
+      "assembler_flags": [
+        "--gas-reorder"
+      ],
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "linker_symbols": {
+        "mcState": "0x8014BF70",
+        "mcError": "0x801497CC",
+        "_clr_card_event": "0x80149E40",
+        "_get_card_event_x": "0x8014A020",
+        "printf": "0x800F6F10",
+        "mcLastResult": "0x8014BF44",
+        "mcRetries": "0x8014BF40",
+        "mcPrevStatus": "0x8014BED0",
+        "mcStatus": "0x8014BED4",
+        "_card_info": "0x8014A170",
+        "_card_clear": "0x8014A180",
+        "_chk_card_event": "0x8014A0F8",
+        "_get_card_event": "0x80149F48",
+        "_chk_card_event_x": "0x8014A134",
+        "mcInvalid": "0x801469F8"
+      },
+      "data_bindings": {
+        "mcLastResult": {
+          "module_id": "MOVIE_LIBMCRD_EVENTS",
+          "section": ".bss",
+          "offset": 4
+        },
+        "mcRetries": {
+          "module_id": "MOVIE_LIBMCRD_EVENTS",
+          "section": ".bss",
+          "offset": 0
+        },
+        "mcPrevStatus": {
+          "private": ".data",
+          "address": "0x8014BED0",
+          "size": 4
+        },
+        "mcStatus": {
+          "module_id": "MOVIE_LIBMCRD_EVENTS",
+          "section": ".data",
+          "offset": 0
+        },
+        "mcInvalid": {
+          "module_id": "MOVIE_LIBMCRD_EVENTS",
+          "section": ".rdata",
+          "offset": 40
+        }
+      },
+      "source_provenance": "Port of SF2 claude-main src/sdk/movie_exist.c (SF2 config/movie_sdk_c.json row MemCardExistCallback, same MOVIE file offset, gcc-2.8.1-psx -mno-split-addresses --gas-reorder), SF3 bindings = SF2 MOVIE addresses + 0x4800 and SF3 MAIN SDK exports. SDK lane: PsyQ LIBMCRD/LIBCARD code of a newer revision than the 4.4 archive (no byte-identical 4.4 object; see FOR-PUBLISHER r22 table). The SF2 C keeps the SDK register allocation with register hints and empty asm constraints (FORCED in game-C terms: 21 hint/asm lines)."
+    },
+    {
+      "name": "MemCardAcceptCallback",
+      "symbol": "MemCardAcceptCallback",
+      "library": "LIBMCRD.LIB",
+      "module_id": "MOVIE_LIBMCRD_C",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x1D8C",
+      "address": "0x801486DC",
+      "size": 680,
+      "target_sha256": "dba6ff3b3d0a717316c59d4f4ee8d9226448dfbdc024256246109c4b4889f5a6",
+      "source_path": "src/sdk/movie_card_accept_callback.c",
+      "compiler": "gcc-2.8.1-psx",
+      "compiler_extra_flags": [
+        "-mno-split-addresses"
+      ],
+      "assembler_flags": [
+        "--gas-reorder"
+      ],
+      "rdata_address": "0x80146A00",
+      "rdata_sha256": "3b5ed7790d9c4e26c840d07f6e995915b62b00fdbbc8d8664a5912ab03537f08",
+      "unowned_alignment_pad": {
+        "bytes": 8
+      },
+      "linker_symbols": {
+        "mcState": "0x8014BF70",
+        "MemCardExistCallback": "0x80148358",
+        "UserFuncOpen": "0x80149A10",
+        "mcError": "0x801497CC",
+        "_clr_card_event": "0x80149E40",
+        "_get_card_event_x": "0x8014A020",
+        "_card_info": "0x8014A170",
+        "_card_clear": "0x8014A180",
+        "_chk_card_event": "0x8014A0F8",
+        "_get_card_event": "0x80149F48",
+        "_chk_card_event_x": "0x8014A134",
+        "_card_load": "0x8014A1C0",
+        "mcAcceptRetry": "0x8014BF4C",
+        "mcAcceptUnknown": "0x8014BF50",
+        "mcAcceptCount": "0x8014BF48",
+        "mcNew": "0x8014BF58",
+        "mcAcceptEvent": "0x8014BF54"
+      },
+      "data_bindings": {
+        "mcAcceptRetry": {
+          "module_id": "MOVIE_LIBMCRD_EVENTS",
+          "section": ".bss",
+          "offset": 12
+        },
+        "mcAcceptUnknown": {
+          "module_id": "MOVIE_LIBMCRD_EVENTS",
+          "section": ".bss",
+          "offset": 16
+        },
+        "mcAcceptCount": {
+          "module_id": "MOVIE_LIBMCRD_EVENTS",
+          "section": ".bss",
+          "offset": 8
+        },
+        "mcNew": {
+          "module_id": "MOVIE_LIBMCRD_EVENTS",
+          "section": ".bss",
+          "offset": 24
+        },
+        "mcAcceptEvent": {
+          "module_id": "MOVIE_LIBMCRD_EVENTS",
+          "section": ".bss",
+          "offset": 20
+        }
+      },
+      "source_provenance": "Port of SF2 claude-main src/sdk/movie_accept.c (SF2 config/movie_sdk_c.json row MemCardAcceptCallback, same MOVIE file offset, gcc-2.8.1-psx -mno-split-addresses --gas-reorder), SF3 bindings = SF2 MOVIE addresses + 0x4800 and SF3 MAIN SDK exports. SDK lane: PsyQ LIBMCRD/LIBCARD code of a newer revision than the 4.4 archive (no byte-identical 4.4 object; see FOR-PUBLISHER r22 table). The SF2 C keeps the SDK register allocation with register hints and empty asm constraints (FORCED in game-C terms: 19 hint/asm lines)."
+    },
+    {
+      "name": "MemCardGetDirentry",
+      "symbol": "MemCardGetDirentry",
+      "library": "LIBMCRD.LIB",
+      "module_id": "MOVIE_LIBMCRD_C",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x28CC",
+      "address": "0x8014921C",
+      "size": 604,
+      "target_sha256": "daea9fa3eeb32275cde655b1676efdca6e547c49a5924969923a1922010a6b6a",
+      "source_path": "src/sdk/movie_card_get_direntry.c",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": [
+        "--gas-reorder"
+      ],
+      "unowned_alignment_pad": {
+        "bytes": 4
+      },
+      "linker_symbols": {
+        "mcState": "0x8014BF70",
+        "mcBusy": "0x80146B74",
+        "mcAlreadyOpen": "0x801469D0",
+        "MemCardAcceptCallback": "0x801486DC",
+        "UserFuncOpen": "0x80149A10",
+        "mcError": "0x801497CC",
+        "mcPath": "0x801498CC",
+        "_clr_card_event": "0x80149E40",
+        "_get_card_event_x": "0x8014A020",
+        "MemCardCallback": "0x80149478",
+        "MemCardSync": "0x8014948C",
+        "mcCallbackBackup": "0x8014BFC8",
+        "mcChannel": "0x8014BF80",
+        "printf": "0x800F6F10",
+        "strcat": "0x800FAFF8",
+        "firstfile": "0x80109010",
+        "nextfile": "0x801092B0"
+      },
+      "data_bindings": {
+        "mcAlreadyOpen": {
+          "module_id": "MOVIE_LIBMCRD_EVENTS",
+          "section": ".rdata",
+          "offset": 0
+        },
+        "mcCallbackBackup": {
+          "module_id": "MOVIE_LIBMCRD_EVENTS",
+          "section": ".bss",
+          "offset": 136
+        },
+        "mcChannel": {
+          "module_id": "MOVIE_LIBMCRD_EVENTS",
+          "section": ".bss",
+          "offset": 64
+        }
+      },
+      "source_provenance": "Port of SF2 claude-main src/sdk/movie_getdirentry.c (SF2 config/movie_sdk_c.json row MemCardGetDirentry, same MOVIE file offset, gcc-2.8.1-psx --gas-reorder), SF3 bindings = SF2 MOVIE addresses + 0x4800 and SF3 MAIN SDK exports. SDK lane: PsyQ LIBMCRD/LIBCARD code of a newer revision than the 4.4 archive (no byte-identical 4.4 object; see FOR-PUBLISHER r22 table). The SF2 C keeps the SDK register allocation with register hints and empty asm constraints (FORCED in game-C terms: 46 hint/asm lines)."
+    },
+    {
+      "name": "_card_format2",
+      "symbol": "_card_format2",
+      "library": "LIBCARD.LIB",
+      "module_id": "MOVIE_LIBCARD_C",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x3880",
+      "address": "0x8014A1D0",
+      "size": 976,
+      "target_sha256": "e3392d5b84535380382029dd66f840d7b9c33037ecc3a3a471b680afdb8d6a25",
+      "source_path": "src/sdk/movie_card_format2.c",
+      "compiler": "gcc-2.8.1-psx",
+      "compiler_extra_flags": [
+        "-mno-split-addresses"
+      ],
+      "assembler_flags": [
+        "--unaligned-load-delay"
+      ],
+      "linker_symbols": {
+        "cardFrame": "0x8014C2A0",
+        "cardDirectory": "0x8014C060",
+        "cardBadSectors": "0x8014C240",
+        "bzero": "0x8010512C",
+        "_clr_card_event": "0x80149E40",
+        "_get_card_event": "0x80149F48",
+        "_get_card_event_x": "0x8014A020",
+        "_card_write": "0x8014AC70",
+        "_card_clear": "0x8014A180",
+        "_card_load": "0x8014A1C0"
+      },
+      "data_bindings": {
+        "cardFrame": {
+          "private": ".bss",
+          "address": "0x8014C2A0",
+          "size": 128
+        },
+        "cardDirectory": {
+          "private": ".bss",
+          "address": "0x8014C060",
+          "size": 480
+        },
+        "cardBadSectors": {
+          "private": ".bss",
+          "address": "0x8014C240",
+          "size": 80
+        }
+      },
+      "source_provenance": "Port of SF2 claude-main src/sdk/movie_card_format.c (SF2 config/movie_sdk_c.json row _card_format2, same MOVIE file offset, gcc-2.8.1-psx -mno-split-addresses --unaligned-load-delay), SF3 bindings = SF2 MOVIE addresses + 0x4800 and SF3 MAIN SDK exports. SDK lane: PsyQ LIBMCRD/LIBCARD code of a newer revision than the 4.4 archive (no byte-identical 4.4 object; see FOR-PUBLISHER r22 table). The SF2 C keeps the SDK register allocation with register hints and empty asm constraints (FORCED in game-C terms: 30 hint/asm lines)."
+    },
+    {
+      "name": "_card_create2",
+      "symbol": "_card_create2",
+      "library": "LIBCARD.LIB",
+      "module_id": "MOVIE_LIBCARD_C",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x3C50",
+      "address": "0x8014A5A0",
+      "size": 1716,
+      "target_sha256": "51a97a280c89671cf777cff67c29986f9c38ef93e23cf26454b6bb7a5e5cd799",
+      "source_path": "src/sdk/movie_card_create2.c",
+      "compiler": "gcc-2.8.1-psx",
+      "compiler_extra_flags": [
+        "-mno-split-addresses"
+      ],
+      "assembler_flags": [
+        "--gas-indexed-loads"
+      ],
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "linker_symbols": {
+        "cardFrame": "0x8014C2A0",
+        "cardDirectory": "0x8014C060",
+        "cardExists": "0x80146C80",
+        "cardSelection": "0x8014C290",
+        "strcmp": "0x800FB018",
+        "strncpy": "0x8010AEA0",
+        "printf": "0x800F6F10",
+        "_card_read": "0x8014AEC0",
+        "bzero": "0x8010512C",
+        "_clr_card_event": "0x80149E40",
+        "_get_card_event": "0x80149F48",
+        "_get_card_event_x": "0x8014A020",
+        "_card_write": "0x8014AC70",
+        "_card_clear": "0x8014A180",
+        "_card_load": "0x8014A1C0"
+      },
+      "data_bindings": {
+        "cardFrame": {
+          "private": ".bss",
+          "address": "0x8014C2A0",
+          "size": 128
+        },
+        "cardDirectory": {
+          "private": ".bss",
+          "address": "0x8014C060",
+          "size": 480
+        },
+        "cardExists": {
+          "private": ".rdata",
+          "address": "0x80146C80",
+          "size": 12
+        },
+        "cardSelection": {
+          "private": ".bss",
+          "address": "0x8014C290",
+          "size": 16
+        }
+      },
+      "source_provenance": "Port of SF2 claude-main src/sdk/movie_card_create.c (SF2 config/movie_sdk_c.json row _card_create2, same MOVIE file offset, gcc-2.8.1-psx -mno-split-addresses --gas-indexed-loads), SF3 bindings = SF2 MOVIE addresses + 0x4800 and SF3 MAIN SDK exports. SDK lane: PsyQ LIBMCRD/LIBCARD code of a newer revision than the 4.4 archive (no byte-identical 4.4 object; see FOR-PUBLISHER r22 table). The SF2 C keeps the SDK register allocation with register hints and empty asm constraints (FORCED in game-C terms: 54 hint/asm lines)."
+    },
+    {
+      "name": "_patch_card_info",
+      "symbol": "_patch_card_info",
+      "library": "LIBCARD.LIB",
+      "module_id": "MOVIE_LIBCARD_ASM",
+      "target_file": "BIN/MOVIE.OVL",
+      "target_file_offset": "0x4340",
+      "address": "0x8014AC90",
+      "size": 68,
+      "target_sha256": "7d2bf2d6bbb3ca0b1fdc9b86452b2eab317371adeea55dd0b8dc1ec6bb0528c3",
+      "source_path": "src/asm/movie_patch_card_info.s",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "MOVIE +0x4340..+0x4384, directly before the pinned LIBCARD PATCH member (+0x4384). No ABI frame: $ra saved to a global word at the start of PATCH .bss, BIOS B0:57 (GetB0Table) via jalr $t2, trapping addi to form the table entry +0x1988, the clearing store in the FlushCache jal delay slot. Same pattern as LIBAPI CHCLRPAD _remove_ChgclrPAD (LCS 11/17) without critical sections. SF2 January SYPHON.MAP names it _patch_card_info.",
+      "linker_symbols": {
+        "cardPatchReturn": "0x8014C320",
+        "FlushCache": "0x8010B500"
+      },
+      "data_bindings": {
+        "cardPatchReturn": {
+          "module_id": "MOVIE_LIBCARD_PATCH",
+          "section": ".bss",
+          "offset": 0
+        }
+      },
+      "source_provenance": "Port of SF2 claude-main src/asm/movie_patch_card_info.s (SF2 config/movie_sdk_asm.json, same MOVIE offset); SF3 bindings: PATCH .bss and MAIN FlushCache. SDK lane (hand-written PsyQ assembly of a newer LIBCARD revision; no 4.4 member)."
     }
   ]
 }
