@@ -4,6 +4,32 @@ The [SF3 project](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project
 tracks the USA retail build as `SCUS_946.40_MAIN`. The [generated retail report](../config/progress/SCUS_946.40_MAIN/report.json)
 contains current code and data totals for the executable and each overlay.
 
+## Combined US links
+
+After the source builds in the [workflow](../.github/workflows/bytematch.yml),
+run `python tools/matching.py --verify`. With private inputs, generate the
+report first using `python tools/matching.py --target-exe analysis/retail/extracted/SCUS_946.40`.
+The commands build fresh MIPS ELF files under `local/build/combined/` for
+MAIN, each standalone overlay and each of the five distinct level overlays.
+These are partial links. Even a small overlay can have only data linked.
+
+`tools/combined_link.py` takes the relocatable objects, not bytes from the
+isolated links. An isolated symbol value constrains a reference but cannot
+provide it. The linker removes objects with missing or misplaced providers
+until all remaining dependencies resolve. Overlays import only verified MAIN
+exports, never another overlay. `_gp` is the US ABI anchor. Only assembler
+zero tails beyond the owned extent can be trimmed. Each unit must match its
+full fingerprint at its native location and, during generation, the actual
+retail bytes. Hosted verification rebuilds the links and checks every flag,
+category and total. Objdiff calculates `complete_code`, `complete_data` and
+`complete_units` from these flags; `matched_*` remains independent.
+
+The first pass handles single-section inputs. Multi-section objects, private
+SDK members, relocatable BNRs (including on-disc-only `OBJ_SCEN`), level
+scripts and the opaque span receive no combined credit from isolated checks.
+
+## Retail scope
+
 The retail level overlay manifest pins 19 single-player `FOG/` placements
 (GENERIC, AFRICA1, AFRICA2 and JUNGLE3) and 20 multiplayer `FOG2/` arena placements
 (ARENA1). The `level_overlay_code` and `level_overlay_data` categories count

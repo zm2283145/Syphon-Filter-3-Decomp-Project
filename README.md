@@ -1,99 +1,67 @@
 # Syphon Filter 3 Decomp Project
 
-[![ByteMatch](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project.svg?version=SCUS_946.40_MAIN&label=Retail%20code%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project)
+**100% of the tracked US PlayStation code matches the original game.**
+That covers 3,227 function placements in the main executable and overlays
+(modules the game loads as needed). **Linking is underway. The project
+does not yet produce a bootable game.**
 
-This project reconstructs the retail Syphon Filter 3 PlayStation executable and
-overlays, using shared engine code and prototype symbols from Syphon Filter 1
-and 2. The [generated retail report](config/progress/SCUS_946.40_MAIN/report.json) records exact matches.
+[![US code matched](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project.svg?version=SCUS_946.40_MAIN&label=US%20code%20matched&measure=matched_code_percent)][progress]
+[![US data matched](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project.svg?version=SCUS_946.40_MAIN&label=US%20data%20matched&measure=matched_data_percent)][progress]
+[![US code linked](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project.svg?version=SCUS_946.40_MAIN&label=US%20code%20linked&measure=complete_code_percent)][progress]
+[![US data linked](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project.svg?version=SCUS_946.40_MAIN&label=US%20data%20linked&measure=complete_data_percent)][progress]
 
-## Initial findings
+[View live progress on ByteMatch][progress] · [Latest US totals](config/progress/SCUS_946.40_MAIN/build.json) · [Regional versions](docs/REGIONAL_VERSIONS.md)
 
-- The supplied August 2001 PAL prototype contains 30 distinct project source
-  path strings in its main executable. These are useful for identifying original
-  modules, but are not source files or a function symbol table.
-- No named `.MAP` or `.SYM` file was found on either supplied SF3 prototype disc.
-  The disc and raw-image scans found no obvious embedded ELF or debug section.
-- Exact code intervals from named SF1 and SF2 prototype linker maps occur in all
-  three SF3 executables. The SF2 map offers more initial matches than the SF1 map.
-- The October review prototype is much closer to USA retail than the August
-  prototype in executable size; all three require separate analysis.
+## Reading the progress bars
 
-See [the initial investigation](docs/INITIAL_FINDINGS.md) for input hashes,
-methods, counts, examples, and limits.
-The [demo investigation](docs/DEMOS.md) covers the two supplied playable demos.
-The [AI pickup handoff](docs/AI_HANDOFF.md) records an earlier verified checkpoint
-and the next executable and overlay tasks.
+- **Matched (striped):** a function or data object reproduces the original
+  bytes on its own. During that check, other functions can stand in as addresses.
+- **Linked (solid):** the whole unit also matches when built together with
+  its dependencies at the original addresses. Linked bytes are part of the
+  matched total, not extra credit.
 
-## First matching C
+We have identified **99.95% of tracked US data**. The remaining
+[144 bytes](docs/DATA.md#opaque-us-read-only-span) are preserved in place,
+but their purpose is unknown. They still count as unrecovered. The
+inherited `OBJ_SCEN` module is present on disc; we have not established
+that SF3 runs it. Progress measures tracked code and data, not game assets
+or playability.
 
-The [shared-code report](docs/SHARED_CODE.md) lists 347 reconstructed routines,
-and the [retail overlay reports](docs/OVERLAYS.md) record 119 more. The
-[FOG level overlay report](docs/FOG_LEVEL_OVERLAYS.md) documents the initial single-player routines.
-The reports provide addresses,
-source provenance, and byte-match evidence across SF1, SF2, and SF3. The
-recovered C is under `src/recovered/`, with bounded structure views under
-`include/sf3/`. Mapped function names come from the earlier prototype maps;
-FOG function labels, local variables and structure fields are authored views.
+## Getting started
 
-On Windows with Ubuntu 24.04 WSL, or on Linux with `cpp` and
-`binutils-mipsel-linux-gnu` installed, reproduce the pinned PS1 build:
+Browse [recovered code](src/recovered/), [data](src/data/) and
+[headers](include/sf3/). For a first build, use Python 3 on Linux or Windows
+with Ubuntu 24.04 in WSL. Install `cpp` and `binutils-mipsel-linux-gnu`
+in Linux, then run from the repository root:
 
 ```sh
-python tools/match_shared.py --verify --target-exe analysis/retail/extracted/SCUS_946.40
-python tools/match_overlays.py --verify --analysis-root analysis
-python tools/match_init_overlays.py --analysis-root analysis
+python tools/match_shared.py --verify
+python tools/match_data.py --verify
 ```
 
-Without a local game executable, the same commands without `--target-exe` and
-`--analysis-root` rebuild and check the C against committed retail fingerprints.
-Toolchain downloads and build output stay under ignored `local/`.
+These checks use recorded fingerprints. Tool downloads and build products
+stay in `local/`. See [the full build workflow](.github/workflows/bytematch.yml)
+and [linking and report verification](docs/BYTEMATCH.md#combined-us-links)
+for the remaining steps. For direct comparison, supply your own disc and
+SDK inputs. Never commit images, game executables, assets, original maps,
+libraries or generated binaries.
 
-## ByteMatch tracker
+The primary version is US retail (`SCUS_946.40`). English, French, German,
+Italian and Spanish PAL releases have [separate records](docs/REGIONAL_VERSIONS.md).
+Their builds run manually; US results do not carry over.
 
-The registered [ByteMatch project](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project)
-tracks the USA retail executable and overlays under `SCUS_946.40_MAIN`.
-The `level_overlay_code` and `level_overlay_data` categories cover five
-level modules. The single-player containers supply GENERIC, AFRICA1, AFRICA2 and
-JUNGLE3. The multiplayer arenas share ARENA1. Repeated copies count once.
-The [generated retail report](config/progress/SCUS_946.40_MAIN/report.json) gives the current byte totals for
-each category. See [tracker setup](docs/BYTEMATCH.md) for the verification commands.
+## Research and credits
 
-## Reproduce the local research
+This project builds on the team's Syphon Filter 1 and 2 work. SF1 supplied
+disc inspection and PS1 build support; SF2 supplied the original report
+gate and the model for tracking linked units. Both contributed shared
+engine code and prototype symbol names. [Source provenance](config/shared_functions.json)
+records the origins of individual routines. Some names and structure fields
+are reconstructions, not original source names.
 
-Python 3 and the standard library are sufficient. Supply your own extracted
-BIN/CUE images and run `tools/inspect_psx_disc.py` on each BIN:
+[Disc and prototype research](docs/INITIAL_FINDINGS.md) · [Demos](docs/DEMOS.md) ·
+[Shared code](docs/SHARED_CODE.md) · [Overlays](docs/OVERLAYS.md) ·
+[Level modules](docs/FOG_LEVEL_OVERLAYS.md) · [SDK](docs/SDK.md) ·
+[Contributor handoff](docs/COPILOT_HANDOFF.md)
 
-```sh
-python tools/inspect_psx_disc.py "path/to/Syphon Filter 3 (USA).bin" --out analysis/retail
-python tools/inspect_psx_disc.py "path/to/August prototype.bin" --out analysis/august
-python tools/inspect_psx_disc.py "path/to/October prototype.bin" --out analysis/october
-```
-
-To compare named code from an SF1 or SF2 prototype map with an extracted SF3
-PS-X executable:
-
-```sh
-python tools/compare_mapped_code.py \
-  --map "path/to/SYPHON.MAP" \
-  --source-exe "path/to/SF2-prototype-executable" \
-  --target-exe "analysis/retail/extracted/SCUS_946.40"
-```
-
-The disc inspection tool is carried over from the sibling SF1 research project.
-The ByteMatch report gate is adapted from the sibling SF2 project. The code
-comparison tool and initial report are specific to the SF3 start. In total,
-27 C bodies and PS1 build support are adapted from the SF1 decomp, 167 more
-bodies from SF2, including `EGSDisplayFlushCamera`72 and
-`EGSDisplayGetHMDSector`76,
-and 105 were reconstructed here from original maps or actual
-SF3 code. The sibling source commits are recorded in
-`config/shared_functions.json`.
-
-## Repository policy
-
-Disc images, game executables, assets, original maps, and generated analysis
-stay local. The root `.gitignore` permits only authored source, configuration,
-documentation, tests, and tools.
-Do not force-add game data.
-Confirmed source-only matching rounds are synchronized to remote `main`, not
-left on separate published work branches.
+[progress]: https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project?version=SCUS_946.40_MAIN

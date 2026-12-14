@@ -17,6 +17,7 @@ from data_progress import main_code_exclusions, main_code_total, main_unit_keys,
 import particle_storage
 import sdk_tags
 import contextual_stubs
+import combined_link
 import match_sdk
 import match_overlay_sdk
 from match_sdk import MANIFEST as SDK_MANIFEST
@@ -117,7 +118,7 @@ def core_matches(config):
     return matches
 
 
-def summary(config, report, original=None, init_image=None):
+def summary(config, report, original=None, init_image=None, linked=None):
     start, end, _ = scope(config)
     main_total = main_code_total(start, end)
     matches = core_matches(config)
@@ -166,6 +167,9 @@ def summary(config, report, original=None, init_image=None):
                 or result["compiled_sha256"] != item["target_sha256"]):
             raise ValueError(f"Invalid compiled overlay match: {item['name']}")
     main_data = extra_data_units()
+    if linked is None:
+        linked = combined_link.build(matches, keys, main_data, overlay, overlay_build_root)
+    combined_link.verify_completion(report, linked)
     init = overlay_by_name["overlay/INIT/ScriptInit"]
     contextual_stubs.verify(matches, main_data, init, BUILD, overlay_build_root(init),
                             object_bytes, original, init_image)
@@ -272,6 +276,9 @@ def summary(config, report, original=None, init_image=None):
                 or int(values.get("matched_data", 0)) != data_matched):
             raise ValueError(f"Incorrect ByteMatch category: {category['id']}")
     return {"version": config["version"], "code_bytes": main_total + overlay_code,
+            "complete_code": int(measures["complete_code"]),
+            "complete_data": int(measures["complete_data"]),
+            "complete_units": measures["complete_units"],
             "matched_bytes": matched_bytes + overlay_matched,
             "main_code_bytes": main_total, "main_matched_bytes": matched_bytes,
             "overlay_code_bytes": overlay_code, "overlay_matched_bytes": overlay_matched,
@@ -430,6 +437,10 @@ def generate(config, target):
                            function=item["function"])
             row["base_path"] = base_name
         units.append(row)
+    linked = combined_link.build(matches, keys, extra_data_units(), expected_overlay_units(),
+                                 overlay_build_root, raw, overlay_binaries)
+    for unit in units:
+        unit["metadata"]["complete"] = unit["name"] in linked
     (OUTPUT / "objdiff.json").write_text(
         json.dumps({"build_target": False, "build_base": False,
                     "progress_categories": category_definitions(),
@@ -451,7 +462,7 @@ def generate(config, target):
             values["matched_data"] = "0"
             values["matched_data_percent"] = 0.0
     report_path.write_bytes((json.dumps(report, indent=2) + "\n").encode())
-    result = summary(config, report, raw, overlay_binaries["BIN/INIT.OVL"])
+    result = summary(config, report, raw, overlay_binaries["BIN/INIT.OVL"], linked)
     PROGRESS.mkdir(parents=True, exist_ok=True)
     (PROGRESS / "build.json").write_bytes(
         (json.dumps(result, indent=2) + "\n").encode("utf-8"))
