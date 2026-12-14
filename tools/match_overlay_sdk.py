@@ -16,6 +16,7 @@ import struct
 from bootstrap_matching import ROOT
 from match_sdk import KEEP, compile_sources, rebuild_sources
 from psyq_lib import parse_lib
+from elf32 import read_elf
 
 
 MANIFEST = ROOT / "config/overlay_sdk_functions.json"
@@ -237,7 +238,7 @@ def validate_manifest(manifest):
         pad = row.get("unowned_alignment_pad", {}).get("bytes", 0)
         if (type(pad) is not int or pad not in (0, 4, 8, 12)
                 or name in names or not re.fullmatch(r"[A-Za-z_]\w*", name) or row["symbol"] != name
-                or not re.fullmatch(r"src/sdk/[A-Za-z_0-9]+\.c", path) or not (ROOT / path).is_file()
+                or not (re.fullmatch(r"src/sdk/[A-Za-z_0-9]+\.c", path) or (row.get("hand_written_assembly") is True and re.fullmatch(r"src/asm/[a-z0-9_]+\.s", path))) or not (ROOT / path).is_file()
                 or not re.fullmatch(r"LIB[A-Z0-9_]+\.LIB", row["library"]) or not row["source_provenance"]
                 or offset % 4 or number(row["address"]) != BASES[file] + offset
                 or not number(target["code_start"]) <= offset < offset + size <= number(target["code_end"])):
@@ -248,7 +249,7 @@ def validate_manifest(manifest):
         providers = dict(externals)
         providers.update({symbol: addr for (ident, symbol), addr in exports.items()
                           if file_by_id[ident] == file})
-        if row["module_id"] == "MOVIE_LIBMCRD_SOURCE":
+        if row["module_id"] in ("MOVIE_LIBMCRD_SOURCE", "MOVIE_LIBMCRD_C"):
             owner = modules["MOVIE_LIBMCRD_EVENTS"]
             sections = owner["section_bindings"]
             leaves = {r["name"]: number(r["address"]) for r in manifest["functions"]
@@ -271,6 +272,8 @@ def validate_manifest(manifest):
                 raise ValueError("Invalid reference-only SDK call target")
             fingerprint(reference["target_sha256"])
             providers[binding] = BASES[file] + start
+        for binding, reference in row.get("data_bindings", {}).items():
+            providers[binding] = data_binding_address(binding, reference, row, modules, providers, file, target)
         if any(providers.get(k) != number(v) for k, v in row["linker_symbols"].items()):
             raise ValueError("SDK C linker symbol differs from its provider")
     for intervals in row_intervals.values():
@@ -308,6 +311,37 @@ def validate_manifest(manifest):
                 or evidence["callback_api"] not in modules[row["module_id"]]["external_bindings"]):
             raise ValueError("Private SDK callback lacks a complete retained registration context")
     return manifest
+
+
+def data_binding_address(binding, reference, row, modules, providers, file, target):
+    """Address of an SDK C data symbol: a byte inside a registered module's section binding of the
+    same overlay file, or a declared private object of the reconstructed (non-4.4) source object
+    that lies outside every registered section binding and outside the overlay code."""
+    if binding in providers or binding not in row["linker_symbols"] or not isinstance(reference, dict):
+        raise ValueError("Invalid SDK C data binding")
+    base = BASES[file]
+    bound = [(base + number(b["target_file_offset"]), b["size"]) for m in modules.values()
+             if m["target_file"] == file for b in m.get("section_bindings", {}).values()]
+    if set(reference) == {"module_id", "section", "offset"}:
+        module = modules.get(reference["module_id"])
+        offset = reference["offset"]
+        if (module is None or module["target_file"] != file or type(offset) is not int
+                or reference["section"] not in module.get("section_bindings", {})):
+            raise ValueError("Invalid SDK C module data binding")
+        section = module["section_bindings"][reference["section"]]
+        if not 0 <= offset < section["size"]:
+            raise ValueError("SDK C data binding exceeds its module section")
+        return base + number(section["target_file_offset"]) + offset
+    if set(reference) == {"private", "address", "size"}:
+        address, size = number(reference["address"]), reference["size"]
+        if (reference["private"] not in (".bss", ".data", ".rdata") or type(size) is not int or size <= 0
+                or any(start < address + size and address < start + length for start, length in bound)
+                or base + number(target["code_start"]) < address + size
+                and address < base + number(target["code_end"])
+                or not base <= address < base + 0x10000):
+            raise ValueError("Invalid private SDK C data object")
+        return address
+    raise ValueError("Malformed SDK C data binding")
 
 
 def callback_owner(row, manifest):
@@ -544,6 +578,11 @@ def rebuild_overlay_sources(manifest):
                            "tools/match_overlay_sdk.py")
 
 
+def compiled_rdata(row):
+    elf = read_elf(ROOT / "local/build/overlay_sdk_source" / Path(row["source_path"]).stem / "module.elf")
+    return b"".join(section["data"] for section in elf["sections"] if section["name"] in (".rdata", ".rodata"))
+
+
 def link_all(extracted_root):
     manifest = load_manifest()
     overlay_exports = overlay_export_addresses(manifest)
@@ -578,6 +617,16 @@ def link_all(extracted_root):
         offset = number(row["target_file_offset"])
         if compiled[row["name"]] != image[offset:offset + row["size"]]:
             raise ValueError("Compiled SDK C differs from its retail overlay")
+        if "rdata_address" in row:
+            # Switch jump tables: the compiled .rdata must equal the retail bytes at the bound address.
+            # The linker pads .rdata to its section alignment with zero words; the fingerprint
+            # covers the table itself, which must equal the retail bytes at the bound address.
+            table = compiled_rdata(row)
+            start = number(row["rdata_address"]) - BASES[filename]
+            size = next((n for n in range(4, len(table) + 1, 4) if sha(table[:n]) == row["rdata_sha256"]), 0)
+            if (not size or any(table[size:]) or len(table) - size >= 16
+                    or image[start:start + size] != table[:size]):
+                raise ValueError("Compiled SDK C jump table differs from its retail overlay")
         if row["module_id"] == "MOVIE_LIBMCRD_SOURCE":
             owner = next(m for m in manifest["modules"] if m["id"] == "MOVIE_LIBMCRD_EVENTS")
             obj = original_object(owner, lib_dir)

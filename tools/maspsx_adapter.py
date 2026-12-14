@@ -23,9 +23,14 @@ register-based load and the next mult/div (port of SF2 63ffd5f).
 The opt-in --gp-store-load-hazard flag keeps ASPSX's load-delay nop between a
 load and a store of the loaded register to a small (GP) extern: GNU as makes
 that store GP-relative, so pinned maspsx sees an $at macro and emits no nop.
+The opt-in --gas-reorder flag (port of SF2's adapter, SDK objects only) hands a whole
+standalone assembler invocation to GNU as in reorder mode, keeping PsyQ's MOVE expansion.
+The opt-in --gas-indexed-loads flag delegates symbolic indexed integer loads to GNU as
+(its temporary-register choice), and --unaligned-load-delay gives ULW/USW the load/store
+delay analysis of LWR/SWL (GCC 2.8.1 packed fields). Ported from SF2 claude-main tools/maspsx_adapter.py.
 """
 from pathlib import Path
-import re,runpy,sys
+import re,runpy,subprocess,sys
 ROOT=Path(__file__).resolve().parents[1]
 TOOL=ROOT/'local/toolchain/maspsx'
 sys.path.insert(0,str(TOOL))
@@ -40,6 +45,7 @@ MODULE_BYTE_LOADS=()
 MODULE_BYTE_STORES=()
 MODULE_WORD_REFERENCES=()
 MODULE_INDEXED_REFERENCES=()
+GAS_INDEXED_LOADS=False
 
 
 def relocate_module_reference(line, result):
@@ -104,9 +110,38 @@ def relocate_module_indexed(line, result):
     return out
 
 
+def gas_indexed_load(line,res):
+    """Delegate symbolic indexed integer loads to GNU as, keeping load delays (SF2 port)."""
+    text=maspsx.strip_comments(line).strip()
+    m=re.fullmatch(r'(lb|lbu|lh|lhu|lw)\s+(\$\d+),([A-Za-z_.$][\w.$]*(?:\+-?\d+)?)\((\$\d+)\)',text)
+    if not m:
+        return res
+    op,dest,symbol,index=m.groups()
+    expansion=['# EXPAND_AT START','.set\tnoat',f'lui\t$at,%hi({symbol})',
+               f'addu\t$at,$at,{index}',f'{op}\t{dest},%lo({symbol})($at)',
+               '.set\tat','# EXPAND_AT END']
+    if res[:len(expansion)] != expansion:
+        raise ValueError('Unexpected indexed load expansion: '+text)
+    return [line]+res[len(expansion):]
+
+
+def gas_reorder(args):
+    """SDK objects assembled by GNU as in reorder mode; PsyQ MOVE expansion kept (SF2 port)."""
+    if len(args) != 5 or args[:4] != [
+            '--aspsx-version=2.77', '--run-assembler', '--gas-reorder', '-o']:
+        raise ValueError("GNU reorder mode requires a standalone assembler invocation")
+    source = re.sub(
+        r'(?m)^([ \t]*)move[ \t]+(\$\w+),[ \t]*(\$\w+)(?=[ \t]*(?:#|$))',
+        r'\1addu\t\2,\3,$0', sys.stdin.read())
+    subprocess.run(['mipsel-linux-gnu-as', '-EL', '-G0', '-O2', '-march=r3000',
+                    '-mabi=32', '-o', args[-1]], input=source, text=True, check=True)
+
+
 class ExternAwareProcessor(maspsx.MaspsxProcessor):
     def process_line(self, line):
         res=super().process_line(line)
+        if GAS_INDEXED_LOADS:
+            res=gas_indexed_load(line,res)
         if MODULE_BYTE_LOADS or MODULE_BYTE_STORES or MODULE_WORD_REFERENCES:
             res=relocate_module_reference(line,res)
         if MODULE_INDEXED_REFERENCES:
@@ -216,6 +251,16 @@ class ExternAwareProcessor(maspsx.MaspsxProcessor):
                     raise ValueError('Unsupported small-extern operand form: '+operand)
 
 def main():
+    if '--gas-reorder' in sys.argv:
+        return gas_reorder(sys.argv[1:])
+    global GAS_INDEXED_LOADS
+    if '--gas-indexed-loads' in sys.argv:
+        sys.argv.remove('--gas-indexed-loads')
+        GAS_INDEXED_LOADS=True
+    if '--unaligned-load-delay' in sys.argv:
+        sys.argv.remove('--unaligned-load-delay')
+        maspsx.load_mnemonics.add('ulw')
+        maspsx.store_mnemonics.add('usw')
     global ABSOLUTE_EXTERNS,MFHI_LOAD_HAZARD,GP_STORE_LOAD_HAZARD,PIC_LOCAL_JUMPS,PIC_LOCAL_CALLS,MODULE_BYTE_LOADS,MODULE_BYTE_STORES,MODULE_WORD_REFERENCES,MODULE_INDEXED_REFERENCES
     if '--pic-local-jumps' in sys.argv:
         sys.argv.remove('--pic-local-jumps')
