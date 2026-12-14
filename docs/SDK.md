@@ -108,7 +108,7 @@ The 48-byte `INIT` export `MemCardInit` calls MOVIE's `InitCARD` and `StartCARD`
 and MAIN's `_bu_init`. The first two routines rebuild from the SF2 SDK C port
 at commit `b449fb44`, contributing 144 and 72 bytes through their return delay
 slots. The eight alignment bytes after the compiled `StartCARD` are excluded.
-The native `_patch_card_info` callee supplies a fingerprinted binding only.
+The native `_patch_card_info` callee is now verified as assembly below.
 `MemCardCreateFile` at `+0x2C58` rebuilds all 252 bytes with GCC 2.8.1
 without assigning registers. Its path and error helpers are verified above;
 `_card_create2` at `+0x3C50` is now rebuilt SDK C (below). Four alignment bytes are excluded.
@@ -116,7 +116,7 @@ without assigning registers. Its path and error helpers are verified above;
 The SF2 `77f5c047` C wrapper rebuilds all 116 bytes with SF3 bindings,
 including the busy string, state, private error mapper and the rebuilt
 `_card_format2` at `+0x3880`. The 12-byte alignment overrun is excluded.
-The public overlay SDK check rebuilds all four C routines without private inputs.
+The public overlay SDK check rebuilds these four C routines without private inputs.
 
 `MemCardStart` registers a private 172-byte VSync callback at MOVIE
 `+0x2ED0..+0x2F7C`. The pinned original object's consecutive HI/LO expressions
@@ -248,12 +248,13 @@ the normal `.rdata/.data/.sdata` ranges and is tracked there (docs/DATA.md).
 
 ## MOVIE newer-revision LIBMCRD / LIBCARD routines (SDK C, match-ovl r22)
 
-Five MOVIE routines belong to a newer LIBMCRD/LIBCARD revision than the pinned 4.4 archives
+Five MOVIE C routines and one assembly routine differ from the pinned 4.4 archives
 (no byte-identical 4.4 object: the MemCardAccept callback differs from the 4.4 member by one
 immediate, `slti 17` against `slti 9`; the MemCardExist callback, `MemCardGetDirentry`,
 `_card_format2` and `_card_create2` are restructured or absent). They are rebuilt as SDK C
 (`source_functions`, category sdk_library, never game C) from the SF2 project's matched
-sources at the same MOVIE offsets, with gcc 2.8.1 and `-mno-split-addresses`:
+sources at the same MOVIE offsets, with GCC 2.8.1 (`-mno-split-addresses` except
+for `MemCardGetDirentry`) for C:
 
 | Routine | MOVIE offset | Bytes | Module id | Assembler flag |
 |---|---|---:|---|---|
@@ -271,7 +272,15 @@ binding (`module_id`, `section`, `offset`), or a declared private object of the 
 outside the overlay code. The MemCardAccept callback's switch table is linked at its retail
 `.rdata` address (`rdata_address`/`rdata_sha256`); local verification compares the compiled
 table with the retail bytes. The three assembler modes are ports of the SF2 adapter flags. `_patch_card_info` is hand-written
-assembly (no frame, `` saved in PATCH `.bss`, BIOS B0:57, FlushCache); source rows may name
+assembly (no frame, `$ra` saved in PATCH `.bss`, BIOS B0:57, FlushCache); source rows may name
 `src/asm/*.s` files only with `hand_written_assembly: true`.
 
 Rows marked `"register_pinned": true` (the five MOVIE `MOVIE_LIBMCRD_C` / `MOVIE_LIBCARD_C` reconstructions) keep the original SDK object's register allocation through register hints and empty asm constraints; they are SDK C (register-pinned), not natural C, and stay in the SDK lane outside the game forced-C totals (owner/orchestrator ruling 2026-12-13).
+
+The two callbacks immediately follow `MemCardExist` and `MemCardAccept`,
+which materialize their addresses at MOVIE +0x19C4 and +0x1D48. TITLE
+and TITLE2 call `MemCardGetDirentry` at +0x2F54/+0x2FF8 and +0x3F0C/+0x3FB0
+respectively. The format, create and patch calls are at MOVIE +0x2D88,
++0x2CF0 and +0x3038. Local verification walks all six control-flow graphs,
+including the 51 linked switch destinations. The 4,772 bytes of pinned SDK C
+and 68 bytes of SDK assembly exclude the 12 zero bytes after `_card_create2`.

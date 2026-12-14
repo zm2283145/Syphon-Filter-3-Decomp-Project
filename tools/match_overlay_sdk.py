@@ -15,6 +15,7 @@ import struct
 
 from bootstrap_matching import ROOT
 from match_sdk import KEEP, compile_sources, rebuild_sources
+from match_shared import validate_asm_item
 from psyq_lib import parse_lib
 from elf32 import read_elf
 
@@ -236,9 +237,17 @@ def validate_manifest(manifest):
         file, offset, size = row["target_file"], number(row["target_file_offset"]), positive(row["size"])
         target = files[file]
         pad = row.get("unowned_alignment_pad", {}).get("bytes", 0)
+        if path.endswith(".s") or "hand_written_assembly" in row:
+            validate_asm_item(row)
+        elif not re.fullmatch(r"src/sdk/[A-Za-z_0-9]+\.c", path):
+            raise ValueError("Invalid SDK C source path")
+        if row["module_id"] in ("MOVIE_LIBMCRD_C", "MOVIE_LIBCARD_C"):
+            note = row.get("register_pinned_note")
+            if row.get("register_pinned") is not True or not isinstance(note, str) or not note.strip():
+                raise ValueError("Missing SDK register-pinning disclosure")
         if (type(pad) is not int or pad not in (0, 4, 8, 12)
                 or name in names or not re.fullmatch(r"[A-Za-z_]\w*", name) or row["symbol"] != name
-                or not (re.fullmatch(r"src/sdk/[A-Za-z_0-9]+\.c", path) or (row.get("hand_written_assembly") is True and re.fullmatch(r"src/asm/[a-z0-9_]+\.s", path))) or not (ROOT / path).is_file()
+                or not (ROOT / path).is_file()
                 or not re.fullmatch(r"LIB[A-Z0-9_]+\.LIB", row["library"]) or not row["source_provenance"]
                 or offset % 4 or number(row["address"]) != BASES[file] + offset
                 or not number(target["code_start"]) <= offset < offset + size <= number(target["code_end"])):
@@ -338,7 +347,7 @@ def data_binding_address(binding, reference, row, modules, providers, file, targ
                 or any(start < address + size and address < start + length for start, length in bound)
                 or base + number(target["code_start"]) < address + size
                 and address < base + number(target["code_end"])
-                or not base <= address < base + 0x10000):
+                or not base <= address < address + size <= base + 0x10000):
             raise ValueError("Invalid private SDK C data object")
         return address
     raise ValueError("Malformed SDK C data binding")
@@ -617,16 +626,22 @@ def link_all(extracted_root):
         offset = number(row["target_file_offset"])
         if compiled[row["name"]] != image[offset:offset + row["size"]]:
             raise ValueError("Compiled SDK C differs from its retail overlay")
+        switch = None
         if "rdata_address" in row:
-            # Switch jump tables: the compiled .rdata must equal the retail bytes at the bound address.
-            # The linker pads .rdata to its section alignment with zero words; the fingerprint
-            # covers the table itself, which must equal the retail bytes at the bound address.
+            # Only the 51 destinations belong to the table, not the linker's final fill.
             table = compiled_rdata(row)
             start = number(row["rdata_address"]) - BASES[filename]
-            size = next((n for n in range(4, len(table) + 1, 4) if sha(table[:n]) == row["rdata_sha256"]), 0)
-            if (not size or any(table[size:]) or len(table) - size >= 16
+            size = 51 * 4
+            if (row["name"] != "MemCardAcceptCallback" or not 0 <= start <= offset - size
+                    or not 0 <= len(table) - size < 16 or any(table[size:])
+                    or sha(table[:size]) != row["rdata_sha256"]
                     or image[start:start + size] != table[:size]):
                 raise ValueError("Compiled SDK C jump table differs from its retail overlay")
+            switch = (offset + 0x38, [word - BASES[filename] for word, in struct.iter_unpack("<I", table[:size])])
+        if row["module_id"] in ("MOVIE_LIBMCRD_C", "MOVIE_LIBCARD_C", "MOVIE_LIBCARD_ASM"):
+            verify_private_cfg(image, offset, offset + row["size"],
+                               lambda pc, word: 0x80000000 + ((word & 0x03FFFFFF) << 2) - BASES[filename],
+                               signed_branches=True, switch=switch)
         if row["module_id"] == "MOVIE_LIBMCRD_SOURCE":
             owner = next(m for m in manifest["modules"] if m["id"] == "MOVIE_LIBMCRD_EVENTS")
             obj = original_object(owner, lib_dir)

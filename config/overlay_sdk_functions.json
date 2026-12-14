@@ -1608,7 +1608,7 @@
       },
       "source_provenance": "Port of SF2 claude-main src/sdk/movie_getdirentry.c (SF2 config/movie_sdk_c.json row MemCardGetDirentry, same MOVIE file offset, gcc-2.8.1-psx --gas-reorder), SF3 bindings = SF2 MOVIE addresses + 0x4800 and SF3 MAIN SDK exports. SDK lane: PsyQ LIBMCRD/LIBCARD code of a newer revision than the 4.4 archive (no byte-identical 4.4 object; see FOR-PUBLISHER r22 table). The SF2 C keeps the SDK register allocation with register hints and empty asm constraints (FORCED in game-C terms: 46 hint/asm lines).",
       "register_pinned": true,
-      "register_pinned_note": "SDK C (register-pinned): the reconstruction keeps the SDK object's register allocation with 20 register hints and 24 empty asm constraints; in game-C terms these are forcing constructs, so the row is not natural C (owner/orchestrator ruling 2026-12-13; SDK lane, not counted as game forced C)"
+      "register_pinned_note": "SDK C (register-pinned): 22 register bindings and 24 empty asm statements after preprocessing, including multiple bindings per declaration. The skip and limit parameters are volatile. Not natural game C."
     },
     {
       "name": "_card_format2",
@@ -1659,7 +1659,7 @@
       },
       "source_provenance": "Port of SF2 claude-main src/sdk/movie_card_format.c (SF2 config/movie_sdk_c.json row _card_format2, same MOVIE file offset, gcc-2.8.1-psx -mno-split-addresses --unaligned-load-delay), SF3 bindings = SF2 MOVIE addresses + 0x4800 and SF3 MAIN SDK exports. SDK lane: PsyQ LIBMCRD/LIBCARD code of a newer revision than the 4.4 archive (no byte-identical 4.4 object; see FOR-PUBLISHER r22 table). The SF2 C keeps the SDK register allocation with register hints and empty asm constraints (FORCED in game-C terms: 30 hint/asm lines).",
       "register_pinned": true,
-      "register_pinned_note": "SDK C (register-pinned): the reconstruction keeps the SDK object's register allocation with 0 register hints and 4 empty asm constraints; in game-C terms these are forcing constructs, so the row is not natural C (owner/orchestrator ruling 2026-12-13; SDK lane, not counted as game forced C)"
+      "register_pinned_note": "SDK C (register-pinned): 34 register bindings and 33 empty asm statements after preprocessing, including REG, KEEP and repeated frame macros. Not natural game C."
     },
     {
       "name": "_card_create2",
@@ -1723,7 +1723,7 @@
       },
       "source_provenance": "Port of SF2 claude-main src/sdk/movie_card_create.c (SF2 config/movie_sdk_c.json row _card_create2, same MOVIE file offset, gcc-2.8.1-psx -mno-split-addresses --gas-indexed-loads), SF3 bindings = SF2 MOVIE addresses + 0x4800 and SF3 MAIN SDK exports. SDK lane: PsyQ LIBMCRD/LIBCARD code of a newer revision than the 4.4 archive (no byte-identical 4.4 object; see FOR-PUBLISHER r22 table). The SF2 C keeps the SDK register allocation with register hints and empty asm constraints (FORCED in game-C terms: 54 hint/asm lines).",
       "register_pinned": true,
-      "register_pinned_note": "SDK C (register-pinned): the reconstruction keeps the SDK object's register allocation with 0 register hints and 5 empty asm constraints; in game-C terms these are forcing constructs, so the row is not natural C (owner/orchestrator ruling 2026-12-13; SDK lane, not counted as game forced C)"
+      "register_pinned_note": "SDK C (register-pinned): 55 register bindings and 60 empty asm statements after preprocessing, including REG, KEEP and repeated copy macros. The input name and needed fields are volatile. Not natural game C."
     },
     {
       "name": "_patch_card_info",

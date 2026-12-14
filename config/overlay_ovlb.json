@@ -11206,6 +11206,49 @@
       ],
       "source_provenance": "Written for SF3 from the retail disassembly (no SF1/SF2 twin found). gcc-2.7.2-psx. Confirm/reject paths are inline SysPlaySong(5, 2|0, 0, 0); return; (cross-jumped), firstPlayer unsigned (multu by the %12 reciprocal), switch cases call Title2Function_05A98(table[x]) [+ Title2Function_059F4(arena, model)]; the bit tests are an inline BitArrayTest (tagged-pointer form, as title2_function_059f4.c). FORCED: one construct (MP_INFO_FROM_CHOICES, used three times) - see forced_match; the choices pointer local itself is an ordinary typed temporary also used for limit. No register variables, asm, volatile, dummy locals or flags. The rebuilt .text is 2,512 bytes: its 12 trailing alignment bytes overlap the next routine at +0x6688 and are unowned.",
       "name_source": "Neutral offset label (multiplayer match-setup joystick handler: called with the pressed mask; SF3 name not proven)."
+    },
+    {
+      "name": "LevelCreateGOBJ",
+      "scope": "init_overlay",
+      "address": "0x80161B70",
+      "address_role": "inferred_runtime_address (overlay base + file offset); retail identity is target file, offset and SHA-256",
+      "size": 1280,
+      "target_sha256": "9d78aa29715dd35af1010708ffd224f22321e51645365b425152ca728f8bb610",
+      "target_file": "BIN/INIT.OVL",
+      "target_file_offset": "0x31F8",
+      "target_file_sha256": "518a7f34bad7aa2cd5268ad5cb69ecb71fd5fbc897f3d8d07842af96b87c3e8d",
+      "source_path": "src/recovered/init_level_create_gobj.c",
+      "compiler": "gcc-2.7.2-psx",
+      "linker_symbols": {
+        "gameObjectsInfo": "0x80121BFC",
+        "gGobjArray": "0x80121C00",
+        "gameObjectsModelInfo": "0x801222EC",
+        "generatorInfo": "0x80122308",
+        "gLevelGameObjCount": "0x801222B4",
+        "gNPCGeneratorCount": "0x801223B4",
+        "sf_level_permanent_hog_word": "0x8012235C",
+        "D_8015EB5C": "0x8015EB5C",
+        "strlen": "0x800FB5B4",
+        "strcat": "0x800FAFF8",
+        "EGSHogGetBlockByName": "0x800277AC",
+        "EGSAnimHMDCreate": "0x8016CDEC",
+        "EGSAnimSimpleCreate": "0x8016CF84",
+        "FixupEMDGameObject": "0x800A64C8",
+        "LevelGetGameObjectStartPosition": "0x8002DEB4",
+        "EGSFrameSetPosition": "0x800258D4",
+        "LevelGetGameObjectMatrix": "0x8002DE28",
+        "EGSFrameSetRotationMatrix": "0x80025198",
+        "EGSFrameUpdateHierarchy": "0x80011084"
+      },
+      "forced_match": [
+        "test variable node (set once to 0 after the object load, first-loop start index) - entry test slt v0,zero,v1 and the +0x88 load-delay nop",
+        "dead store i = node at the end (keeps node the cse class canonical)",
+        "register hint count asm(\"$6\")",
+        "integer model address kind * 20 + (uint32_t)gameObjectsModelInfo (function entry)",
+        "integer model address in the shared-HMD arm"
+      ],
+      "source_provenance": "Written for SF3 from the retail disassembly (no SF1/SF2 C: SF2 binds LevelCreateGOBJ only as a symbol; SF1 INIT 0x8014C94C twin has fixed 5 instances, shape guide only). match-ovl rounds 10-22 and match-main rounds 27-29 (~70 compiles). FORCED (owner rule, last resort): five constructs, each marked in the source and each removal tested (no $6 hint 12 words; &gameObjectsModelInfo[kind] at either site 1 word; no dead store 1,272 B; node=0 at its declaration 17 lines; literal 0 loop start 50 lines). Mechanism: local-alloc update_equiv_regs replaces the once-set constant pseudo at its single use and recog swaps the comparison (retail slt v0,zero,v1); sched1 puts the deleted node=0 set into the name-load delay so the gGobjArray chain stays early (retail nop at +0x88).",
+      "name_source": "LevelCreateGOBJ: the INIT symbol 0x80161B70 already bound under that name in bnr_module_scope.json/level_overlay_functions.json (OBJ_SCEN/OBJ_FNPC call sites, SF2 symbol twin). Not byte-proven from an SF1/SF2 map; SF2 name by role and call site."
     }
   ]
 }

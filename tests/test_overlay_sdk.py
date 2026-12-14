@@ -25,6 +25,7 @@ class OverlaySdkManifestTests(unittest.TestCase):
                 ("MemCardAcceptCallback", "mcNew", {"offset": 4096}),
                 ("MemCardAcceptCallback", "mcNew", {"section": ".text"}),
                 ("_card_create2", "cardFrame", {"address": "0x8014BF40"}),
+                ("_card_create2", "cardFrame", {"address": "0x8015694C"}),
                 ("_card_create2", "cardFrame", {"private": ".text"})):
             manifest = copy.deepcopy(self.manifest)
             row = next(r for r in manifest["source_functions"] if r["name"] == name)
@@ -38,6 +39,19 @@ class OverlaySdkManifestTests(unittest.TestCase):
         row["linker_symbols"]["mcNew"] = "0x8014BF5C"
         with self.assertRaises(ValueError):
             sdk.validate_manifest(manifest)
+
+    def test_rebuilt_sdk_sources_require_disclosures(self):
+        for name, field in (("MemCardGetDirentry", "register_pinned"),
+                            ("_card_create2", "register_pinned_note"),
+                            ("_patch_card_info", "hand_written_evidence"),
+                            ("_patch_card_info", "hand_written_assembly")):
+            with self.subTest(name=name, field=field):
+                manifest = copy.deepcopy(self.manifest)
+                row = next(r for r in manifest["source_functions"] if r["name"] == name)
+                del row[field]
+                with self.assertRaises(ValueError):
+                    sdk.validate_manifest(manifest)
+
     def test_published_spans_cover_all_retained_bytes(self):
         self.assertEqual(sum(row["size"] for row in self.manifest["functions"]), 7240)
         self.assertEqual(sum(row["size"] for row in sdk.all_function_rows(self.manifest)), 12664)

@@ -1,5 +1,22 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## US overlay integration after Claude round 45 (2026-12-13)
+
+The US report now covers 300,572 / 303,644 overlay bytes (98.99%) and
+1,091,984 / 1,150,180 overall (94.94%). MAIN and PAL credit did not change.
+INIT `LevelCreateGOBJ` at `+0x31F8` adds 1,280 forced C bytes under the
+December 13 rule. Its five constructs are disclosed in `overlay_ovlb.json`;
+the pre-existing INIT reference has the same address, size and fingerprint.
+MOVIE adds 4,772 register-pinned SDK C bytes and 68 SDK assembly bytes
+([entry and switch evidence](SDK.md#movie-newer-revision-libmcrd--libcard-routines-sdk-c-match-ovl-r22)).
+The SDK subcategory grows by 4,840 total and matched bytes, not additional
+physical code. Earlier INIT, MOVIE, FNPC and INTR holds below are historical.
+
+The remaining 3,072 bytes are `OBJ_SCEN` (3,032) and the six zero runs
+listed below (40). The SF2 remnant proposal skips native dispatch checks:
+identical payloads and foreign addresses do not prove SF3 ownership.
+Do not use the draft exception or count linker fill as code.
+
 ## US overlay holds after 52d2537a (no new credit)
 
 **MOVIE Accept:** SF2's `--gas-reorder` is a custom textual MOVE expansion followed by
@@ -110,8 +127,8 @@ null. The two guarded calls are evidence of slot use, not a target.
 **Zero runs**: INIT `+0x100EC`, MENU `+0x8D5C`, MOVIE `+0x13EC` and
 TITLE `+0x6494` each follow a verified function by four zero bytes.
 The respective rebuilt `.text` excesses are 8, 0, 4 and 4 bytes, not
-uniform proof of retail ownership. MOVIE `+0x4304` follows a reference-only
-callee and `+0x4554` follows the exact end of the 464-byte PATCH object;
+uniform proof of retail ownership. MOVIE `+0x4304` follows the now-verified
+`_card_create2` and `+0x4554` follows the exact end of the 464-byte PATCH object;
 each has 12 zeros before the next SDK export. All six runs follow a return
 and delay slot. A scan of MAIN and each enclosing overlay found no aligned
 pointer, direct jump, branch or nearby high/low address pair targeting them.
