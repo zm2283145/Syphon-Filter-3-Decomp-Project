@@ -1,0 +1,213 @@
+{
+  "source_project": "sf2",
+  "source_commit": "2f5565d0c314a98c7503528783854f870504c482",
+  "scope_blob": "de7c4f376d5a6f5ff3fa086a4e56899ea13589a4",
+  "functions_blob": "9ace5fa17dda1920030bbaf92f9cb7709cdf70b6",
+  "file_sha256": "b203adc95b1566edba91e723c1e25aaec35f97fcfdeb5579918454ba7b56d53d",
+  "code_sha256": "5be590bfa998cb540ef66699a42b4b1330e5fd4273e6aa8cd290344dc82de75a",
+  "functions": [
+    {
+      "name": "OBJ_SCEN_0000",
+      "file_offset": 0,
+      "size": 912,
+      "source_path": "src/recovered/inherited_obj_scen_0000.c",
+      "source_sha256": "e7d47af293474350535a7fe1519213bce29be2b08ed46e2dba166c9e4c03dcc9",
+      "sf2_source": "src/recovered/bnr_obj_scen.c",
+      "sf2_blob": "21aee01dff1f4e194f1d8d31bda11e470f0923c9",
+      "target_sha256": "cacce8ef0574fb85444310d35f23f6b2890c74356d14d588ecd943a48c07bcd5",
+      "incoming_sha256": "5be590bfa998cb540ef66699a42b4b1330e5fd4273e6aa8cd290344dc82de75a",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--pic-local-calls=OBJ_SCEN_05C0,OBJ_SCEN_0390",
+        "--module-base-symbols=OBJ_SCEN_D_11D0,OBJ_SCEN_D_11E0,OBJ_SCEN_D_11E2,OBJ_SCEN_D_10E4,OBJ_SCEN_D_1138,OBJ_SCEN_D_1148,OBJ_SCEN_D_117C,OBJ_SCEN_D_118C,OBJ_SCEN_D_1208,OBJ_SCEN_D_1218"
+      ],
+      "linker_symbols": {
+        "D_8012209C": "0x8012209C",
+        "D_80131728": "0x80131728",
+        "D_801361C4": "0x801361C4",
+        "OBJ_SCEN_0390": "0x80180390",
+        "OBJ_SCEN_05C0": "0x801805C0",
+        "OBJ_SCEN_D_10E4": "0x801810E4",
+        "OBJ_SCEN_D_1138": "0x80181138",
+        "OBJ_SCEN_D_1148": "0x80181148",
+        "OBJ_SCEN_D_117C": "0x8018117C",
+        "OBJ_SCEN_D_118C": "0x8018118C",
+        "OBJ_SCEN_D_11D0": "0x801811D0",
+        "OBJ_SCEN_D_11E0": "0x801811E0",
+        "OBJ_SCEN_D_11E2": "0x801811E2",
+        "OBJ_SCEN_D_1208": "0x80181208",
+        "OBJ_SCEN_D_1218": "0x80181218",
+        "sf_func_800265F4": "0x800265F4",
+        "sf_func_80026660": "0x80026660",
+        "sf_func_8009834C": "0x8009834C",
+        "sf_func_800DB0A0": "0x800DB0A0",
+        "sf_func_8016F1CC": "0x8016F1CC",
+        "sf_func_80177820": "0x80177820",
+        "_gp": "0x80180000"
+      },
+      "original_inline_asm": "debug_break",
+      "original_inline_asm_ranges": [
+        [
+          "0x104",
+          "0x108"
+        ],
+        [
+          "0x160",
+          "0x164"
+        ]
+      ]
+    },
+    {
+      "name": "OBJ_SCEN_0390",
+      "file_offset": 912,
+      "size": 464,
+      "source_path": "src/recovered/inherited_obj_scen_0390.c",
+      "source_sha256": "fc17ba8acb8ef3c1460a7b44dbb071caa2ae2596feec66ead548e097d618fbec",
+      "sf2_source": "src/recovered/bnr_obj_scen_register.c",
+      "sf2_blob": "0e8cecb0229b48c100defa2a48c98c55f068e4e8",
+      "target_sha256": "f5e2c25c70aebb470ca6aa2730f2dc34e2d732b2ef46f789d2e92df001159fe2",
+      "incoming_sha256": "5be590bfa998cb540ef66699a42b4b1330e5fd4273e6aa8cd290344dc82de75a",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [
+        "-ffixed-$23"
+      ],
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--module-base-symbols=OBJ_SCEN_D_11D8,OBJ_SCEN_D_11DC,OBJ_SCEN_D_11DE,OBJ_SCEN_D_11E2,OBJ_SCEN_D_11DA,OBJ_SCEN_D_11D4,OBJ_SCEN_D_13D8,OBJ_SCEN_D_11FC,OBJ_SCEN_D_13A0,OBJ_SCEN_D_11EC"
+      ],
+      "linker_symbols": {
+        "OBJ_SCEN_D_11D8": "0x801811D8",
+        "OBJ_SCEN_D_11DC": "0x801811DC",
+        "OBJ_SCEN_D_11DE": "0x801811DE",
+        "OBJ_SCEN_D_11E2": "0x801811E2",
+        "OBJ_SCEN_D_11DA": "0x801811DA",
+        "OBJ_SCEN_D_11D4": "0x801811D4",
+        "OBJ_SCEN_D_13D8": "0x801813D8",
+        "OBJ_SCEN_D_11FC": "0x801811FC",
+        "OBJ_SCEN_D_13A0": "0x801813A0",
+        "OBJ_SCEN_D_11EC": "0x801811EC",
+        "D_801228C0": "0x801228C0",
+        "scenCallee_8002D9A4": "0x8002D9A4",
+        "scenCallee_80013640": "0x80013640",
+        "D_80122098": "0x80122098",
+        "_gp": "0x80180000"
+      }
+    },
+    {
+      "name": "OBJ_SCEN_0560",
+      "file_offset": 1376,
+      "size": 64,
+      "source_path": "src/recovered/inherited_obj_scen_0560.c",
+      "source_sha256": "635395da2bc4862e8011d3b95cfcad6ac4684bb03d26c8ba446fa4aca951871d",
+      "sf2_source": "src/recovered/bnr_obj_scen.c",
+      "sf2_blob": "21aee01dff1f4e194f1d8d31bda11e470f0923c9",
+      "target_sha256": "58ab13aa733ef13da3a178c1dac32a521a2bba44857e83a9874d3b12273df7d7",
+      "incoming_sha256": "5be590bfa998cb540ef66699a42b4b1330e5fd4273e6aa8cd290344dc82de75a",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--module-base-symbols=OBJ_SCEN_D_11D8,OBJ_SCEN_D_1398"
+      ],
+      "linker_symbols": {
+        "D_80131728": "0x80131728",
+        "OBJ_SCEN_D_11D8": "0x801811D8",
+        "OBJ_SCEN_D_1398": "0x80181398",
+        "_gp": "0x80180000"
+      }
+    },
+    {
+      "name": "OBJ_SCEN_05A0",
+      "file_offset": 1440,
+      "size": 32,
+      "source_path": "src/recovered/inherited_obj_scen_05a0.c",
+      "source_sha256": "22521c7e87d362e351510d90339afcc49f2c042090607a1bc275eb1f57ff92fe",
+      "sf2_source": "src/recovered/bnr_obj_scen.c",
+      "sf2_blob": "21aee01dff1f4e194f1d8d31bda11e470f0923c9",
+      "target_sha256": "de2282ff32597c978cb80385d721575f57e74b6cca51cc2ca9134755acb9f390",
+      "incoming_sha256": "5be590bfa998cb540ef66699a42b4b1330e5fd4273e6aa8cd290344dc82de75a",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--module-base-symbols=OBJ_SCEN_D_11E0,OBJ_SCEN_D_11E2"
+      ],
+      "linker_symbols": {
+        "OBJ_SCEN_D_11E0": "0x801811E0",
+        "OBJ_SCEN_D_11E2": "0x801811E2",
+        "_gp": "0x80180000"
+      }
+    },
+    {
+      "name": "OBJ_SCEN_05C0",
+      "file_offset": 1472,
+      "size": 1560,
+      "source_path": "src/recovered/inherited_obj_scen_05c0.c",
+      "source_sha256": "435d5150b3c26fa085e214f202b3330fe257d0927ba85d38ef013b1e11335189",
+      "sf2_source": "src/recovered/bnr_obj_scen_update.c",
+      "sf2_blob": "5be1dd010cf822a8aae0a94671899be3e8eac39a",
+      "target_sha256": "67884f5ea34222fc1c48c851d368b271ff2411f181b4acb7686e556b1893a835",
+      "incoming_sha256": "5be590bfa998cb540ef66699a42b4b1330e5fd4273e6aa8cd290344dc82de75a",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [
+        "-ffixed-$23"
+      ],
+      "assembler_flags": [
+        "--pic-local-jumps",
+        "--pic-local-calls=OBJ_SCEN_0560",
+        "--expand-div",
+        "--module-base-symbols=OBJ_SCEN_D_11E4,OBJ_SCEN_D_11DC,OBJ_SCEN_D_11E0,OBJ_SCEN_D_11E2,OBJ_SCEN_D_11DA,OBJ_SCEN_D_11D4,OBJ_SCEN_D_13D8,OBJ_SCEN_D_13A0,OBJ_SCEN_D_11EC,OBJ_SCEN_D_1408,OBJ_SCEN_D_1398,OBJ_SCEN_D_11D0,OBJ_SCEN_D_1204,OBJ_SCEN_D_1200,OBJ_SCEN_D_11E8,OBJ_SCEN_D_119C,OBJ_SCEN_D_1138,OBJ_SCEN_D_11A0,OBJ_SCEN_D_11B8"
+      ],
+      "linker_symbols": {
+        "OBJ_SCEN_D_11E4": "0x801811E4",
+        "OBJ_SCEN_D_11DC": "0x801811DC",
+        "OBJ_SCEN_D_11E0": "0x801811E0",
+        "OBJ_SCEN_D_11E2": "0x801811E2",
+        "OBJ_SCEN_D_11DA": "0x801811DA",
+        "OBJ_SCEN_D_11D4": "0x801811D4",
+        "OBJ_SCEN_D_13D8": "0x801813D8",
+        "OBJ_SCEN_D_13A0": "0x801813A0",
+        "OBJ_SCEN_D_11EC": "0x801811EC",
+        "OBJ_SCEN_D_1408": "0x80181408",
+        "OBJ_SCEN_D_1398": "0x80181398",
+        "OBJ_SCEN_D_11D0": "0x801811D0",
+        "OBJ_SCEN_D_1204": "0x80181204",
+        "OBJ_SCEN_D_1200": "0x80181200",
+        "OBJ_SCEN_D_11E8": "0x801811E8",
+        "OBJ_SCEN_D_119C": "0x8018119C",
+        "OBJ_SCEN_D_1138": "0x80181138",
+        "OBJ_SCEN_D_11A0": "0x801811A0",
+        "OBJ_SCEN_D_11B8": "0x801811B8",
+        "D_80131728": "0x80131728",
+        "D_8012209C": "0x8012209C",
+        "D_80122DD4": "0x80122DD4",
+        "D_80123FF8": "0x80123FF8",
+        "scenCallee_80012CE4": "0x80012CE4",
+        "scenCallee_80012DBC": "0x80012DBC",
+        "scenCallee_800A4D48": "0x800A4D48",
+        "scenCallee_800A4E68": "0x800A4E68",
+        "scenCallee_8002BB74": "0x8002BB74",
+        "scenCallee_80017BE8": "0x80017BE8",
+        "scenCallee_800DB100": "0x800DB100",
+        "scenCallee_800265F4": "0x800265F4",
+        "scenCallee_80026660": "0x80026660",
+        "OBJ_SCEN_0560": "0x80180560",
+        "_gp": "0x80180000"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 8,
+        "reason": "Isolated assembly rounds to 1568 bytes. The reviewed code ends after the delay slot at +0xBD4."
+      },
+      "original_inline_asm": "debug_break",
+      "original_inline_asm_ranges": [
+        [
+          "0x77C",
+          "0x780"
+        ]
+      ],
+      "forced_match": [
+        "register binding: selected object in s0",
+        "empty asm: keep selected object live across lookup"
+      ]
+    }
+  ]
+}

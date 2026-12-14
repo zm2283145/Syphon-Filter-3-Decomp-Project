@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 
 import data_progress
+import inherited_scen
 import overlay_alignment
 from match_overlay_sdk import all_function_rows, load_manifest as overlay_sdk_manifest
 
@@ -56,7 +57,10 @@ def bnr_overlay_units():
     for module in bnr_modules():
         start, end = int(module["code"]["start"], 16), int(module["code"]["end"], 16)
         common = dict(file=module["file"], kind="code", category="overlay_code")
-        functions = module.get("functions", [])
+        inherited = inherited_scen.rows(module)
+        functions = inherited or module.get("functions", [])
+        if inherited:
+            common["inherited"] = True
         cursor = start
 
         def gap(stop):
@@ -343,6 +347,8 @@ def overlay_categories(item):
                           else "level_overlay_data")
     if item["file"].startswith("BNR/") and item["kind"] == "code":
         categories.append("bnr_module_code")
+        if item.get("inherited"):
+            categories.append("bnr_inherited_code")
     categories.append("overlay_" + Path(item["file"]).stem.lower())
     if item.get("sdk"):
         categories.append("sdk_library")
@@ -362,6 +368,8 @@ def category_definitions():
     if bnr_modules():
         categories.append({"id": "bnr_module_code",
                            "name": "DLF.RFF object modules (OBJ_*.BNR) code"})
+        categories.append({"id": "bnr_inherited_code",
+                           "name": "Inherited SF2 code on disc (SF3 runtime unconfirmed)"})
     categories.extend({"id": "overlay_" + row["name"].lower(),
                        "name": row["name"] + ".OVL"}
                       for row in code["overlays"])
@@ -721,6 +729,8 @@ def verify_overlay_inputs(executable):
         binaries["FOG/" + module["name"]] = raw
     for module in bnr_modules():
         raw = (ROOT / module["input"]).read_bytes()
+        if inherited_scen.rows(module):
+            inherited_scen.verify_payload(module, raw)
         start, end = int(module["code"]["start"], 16), int(module["code"]["end"], 16)
         if (len(raw) != module["file_size"] or sha256(raw) != module["file_sha256"]
                 or sha256(raw[start:end]) != module["code"]["sha256"]):

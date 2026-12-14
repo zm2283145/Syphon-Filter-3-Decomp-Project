@@ -1,5 +1,11 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## US inherited SCEN after 21556bff
+
+All 303,604 supported overlay code bytes match on disc. [SCEN](formats/BNR.md#sf3-senate2-inherited-sf2-code)
+accounts for 3,032 inherited bytes, **not** an SF3 native link. The kind-113
+MAIN evidence below still applies. MAIN was unchanged in this round.
+
 ## US SDK alignment after 763a650c
 
 [Nine verified SDK gaps](SDK.md#us-main-sdk-alignment) total 80 bytes,

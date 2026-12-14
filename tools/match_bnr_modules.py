@@ -9,6 +9,7 @@ from pathlib import Path
 
 import match_sdk
 import match_shared
+import inherited_scen
 from bootstrap_matching import ROOT, bootstrap, linux_run
 from bytematch import CONFIG_PATH, sha256, verify_target
 from data_progress import data_objects, main_data_scope
@@ -991,13 +992,15 @@ def verify_originals(modules, image, executable):
 
     for module in modules:
         rows = module.get("functions", [])
+        inherited = inherited_scen.rows(module)
         if "indexed_s7" in module:
             verify_class_descriptor(module, module["descriptor_sha256"], native, 0x8010F0F0)
-        elif not rows:
+        elif not rows and not inherited:
             continue
         by_name = {row["name"]: row for row in rows}
-        check(native(int(module["class_name_address"], 16), len(module["id"]) + 1),
-              module["id"].encode("ascii") + b"\0", "BNR module class name")
+        if not inherited:
+            check(native(int(module["class_name_address"], 16), len(module["id"]) + 1),
+                  module["id"].encode("ascii") + b"\0", "BNR module class name")
         if not module["placements"]:
             raise ValueError(f"No native BNR container placement: {module['name']}")
         for placement in module["placements"]:
@@ -1020,6 +1023,11 @@ def verify_originals(modules, image, executable):
                   (placement["offset_in_dlf"], module["file_size"]), "BNR HOG block extent")
             payload = dlf[start + offset:start + offset + size]
             check(sha256(payload), module["file_sha256"], "BNR packed module SHA256")
+            if inherited:
+                inherited_scen.verify_payload(module, payload)
+                check(payload, (ROOT / module["input"]).read_bytes(), "SENATE2 SCEN extracted copy")
+                print("OBJ_SCEN: inherited SF2 payload verified on disc; SF3 runtime unconfirmed.")
+                continue
             code_end = int(module["code"]["end"], 16)
             if "indexed_s7" in module:
                 verify_indexed_s7(module, payload)
@@ -1067,13 +1075,23 @@ def verify_originals(modules, image, executable):
                         address = int(row["linker_symbols"][symbol], 16)
                         check(sha256(native(address, 4)), evidence["first_word_sha256"],
                               "BNR MAIN initialized word SHA256")
-    print("Verified packed BNR module placements, MAIN dispatch, and native function references.")
+    print("Verified packed BNR placements and native modules' MAIN dispatch and references.")
 
 
 def build_worker(modules, build_root=BUILD, word_sections=None, bss=None):
     bnr_overlay_units()
     manifest = match_shared.load_manifest()
     for module in modules:
+        inherited = inherited_scen.rows(module)
+        if inherited:
+            primary = build_root / module["id"]
+            for base, output in ((0x80180000, primary / "sf2"), (LINK_BASES[1], primary / "relocated"),
+                                 (LINK_BASES[0], primary)):
+                functions = [inherited_scen.rebase(row, base) for row in inherited]
+                match_shared.compile_worker(dict(manifest, functions=functions), build_dir=output)
+                code = b"".join(inherited_scen.linked_body(r, output) for r in functions)
+                inherited_scen.verify_code(module, code)
+            continue
         rows = module.get("functions", [])
         if not rows:
             continue

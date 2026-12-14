@@ -37,6 +37,7 @@ def manifests():
     for path in sorted((ROOT / "config").glob("overlay_*.json")):
         yield path, "OVERLAY"
     yield ROOT / "config/bnr_module_scope.json", "OVERLAY"  # OBJ_*.BNR rows under modules[].functions
+    yield ROOT / "config/inherited_scen.json", "OVERLAY"
 
 
 def rows(data):
@@ -117,10 +118,10 @@ def check_inline(row, where, errors, cache):
         return
     if kind == "scratch_call" and not any("scratch_call_asm" in str(x) for x in row.get("forced_match") or []):
         errors.append(f"{where}: scratch_call asm is forced C: forced_match must name scratch_call_asm")
-    origin = row.get("address") or row.get("file_offset")
+    origin = row.get("address", row.get("file_offset"))
     size = int(row.get("size", 0))
     if origin is not None:
-        lo = int(origin, 16)
+        lo = origin if type(origin) is int else int(origin, 16)
         for start, end in ranges:
             if start < lo or end > lo + size:
                 errors.append(f"{where}: inline asm range 0x{start:X}-0x{end:X} outside the routine")

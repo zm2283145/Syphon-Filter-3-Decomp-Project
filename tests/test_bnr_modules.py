@@ -1,4 +1,6 @@
 import hashlib
+import json
+from unittest.mock import patch
 import struct
 import sys
 import unittest
@@ -8,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 import overlay_progress as progress  # noqa: E402
+import inherited_scen  # noqa: E402
 from match_bnr_modules import (  # noqa: E402
     local_call_targets, module_byte_offsets, module_data_offsets, verify_body, verify_main_direct_access,
     verify_dispatch_route, verify_init_guard, verify_init_reference, verify_main_reference, verify_module_byte_accesses, verify_module_word_references,
@@ -16,6 +19,31 @@ from match_bnr_modules import (  # noqa: E402
 
 
 class BnrModuleScopeTests(unittest.TestCase):
+    def test_inherited_proof_is_specific_to_senate2(self):
+        module = next(m for m in progress.bnr_modules() if m["id"] == "OBJ_SCEN")
+        for change in (dict(id="OBJ_FIRE"), dict(placements=[]), dict(file_sha256="0"*64),
+                       dict(functions=[]), dict(dispatch_kinds=[113])):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                inherited_scen.rows(dict(module, **change))
+        with self.assertRaisesRegex(ValueError, "payload"):
+            inherited_scen.verify_payload(module, bytes(5160))
+        with self.assertRaisesRegex(ValueError, "relocation"):
+            inherited_scen.verify_code(module, bytes(3032))
+        with patch.object(inherited_scen, "ROOT") as root, self.assertRaisesRegex(ValueError, "source"):
+            (root / "src").read_bytes.return_value = b"changed C"
+            inherited_scen.rows(module)
+        proof = json.loads(inherited_scen.MANIFEST.read_bytes())
+        proof["functions"][0]["linker_symbols"]["sf_func_800265F4"] = "0x800C583C"
+        with patch.object(inherited_scen, "MANIFEST") as manifest, self.assertRaisesRegex(ValueError, "bindings"):
+            manifest.read_bytes.return_value = json.dumps(proof).encode()
+            inherited_scen.rows(module)
+
+    def test_only_scen_code_is_inherited(self):
+        inherited = [u for u in progress.bnr_overlay_units() + progress.bnr_data_units()
+                     if "bnr_inherited_code" in progress.overlay_categories(u)]
+        self.assertEqual({(u["file"], u["kind"]) for u in inherited}, {("BNR/OBJ_SCEN.BNR", "code")})
+        self.assertEqual(sum(u["size"] for u in inherited), 3032)
+
     def test_indexed_s7_requires_paired_access_and_in_file_displacement(self):
         group = dict(base="0x10", halfwords=1, loads=["0x0"], stores=["0x8"])
         module = dict(code=dict(end="0x10"), indexed_s7=[group])
@@ -42,7 +70,7 @@ class BnrModuleScopeTests(unittest.TestCase):
         modules = progress.bnr_modules()
         self.assertEqual(len(modules), 26)
         units = progress.bnr_overlay_units()
-        self.assertEqual(len(units), 124)
+        self.assertEqual(len(units), 128)
         self.assertEqual(sum(unit["size"] for unit in units), 73008)
         recovered = [unit for unit in units if unit["recovered"]]
         self.assertEqual([(u["file"], u["offset"], u["size"]) for u in recovered],
@@ -78,7 +106,10 @@ class BnrModuleScopeTests(unittest.TestCase):
                            (0x2830, 284), (0x294C, 200), (0x2A14, 48),
                            (0x2A44, 20), (0x2A58, 32))] +
                          [("BNR/OBJ_PART.BNR", 0, 364), ("BNR/OBJ_PATH.BNR", 0, 1156),
-                          ("BNR/OBJ_ROT.BNR", 0, 2004), ("BNR/OBJ_SND.BNR", 0, 548),
+                          ("BNR/OBJ_ROT.BNR", 0, 2004),
+                          ("BNR/OBJ_SCEN.BNR", 0, 912), ("BNR/OBJ_SCEN.BNR", 0x390, 464),
+                          ("BNR/OBJ_SCEN.BNR", 0x560, 64), ("BNR/OBJ_SCEN.BNR", 0x5A0, 32),
+                          ("BNR/OBJ_SCEN.BNR", 0x5C0, 1560), ("BNR/OBJ_SND.BNR", 0, 548),
                           ("BNR/OBJ_SNKF.BNR", 0, 452), ("BNR/OBJ_SNKF.BNR", 0x1C4, 44),
                           ("BNR/OBJ_SNKF.BNR", 0x1F0, 192), ("BNR/OBJ_SNKF.BNR", 0x2B0, 316),
                           ("BNR/OBJ_SNKF.BNR", 0x3EC, 160),

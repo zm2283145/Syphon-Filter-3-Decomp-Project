@@ -45,19 +45,26 @@ MODULE_BYTE_LOADS=()
 MODULE_BYTE_STORES=()
 MODULE_WORD_REFERENCES=()
 MODULE_INDEXED_REFERENCES=()
+SCEN_SYMBOLS=()
 GAS_INDEXED_LOADS=False
 
 
 def relocate_module_reference(line, result):
     """Keep the two instruction slots and any scheduled load delays."""
     text = maspsx.strip_comments(line).strip()
-    match = re.fullmatch(r'(lbu|sb|lw|sw|la)\s+(\$[0-9]+),([A-Za-z_]\w*)', text)
+    match = re.fullmatch(r'(lbu|sb|lw|sw|la|lh|lhu|sh|lb)\s+(\$[0-9]+),([A-Za-z_]\w*)(\+[0-9]+)?', text)
     if not match:
         return result
-    op, register, symbol = match.groups()
-    allowed = {'lbu': MODULE_BYTE_LOADS, 'sb': MODULE_BYTE_STORES}.get(op, MODULE_WORD_REFERENCES)
+    op, register, symbol, addend = match.groups()
+    if SCEN_SYMBOLS:
+        allowed = SCEN_SYMBOLS
+    elif addend or op in ('lh', 'lhu', 'sh', 'lb'):
+        return result
+    else:
+        allowed = {'lbu': MODULE_BYTE_LOADS, 'sb': MODULE_BYTE_STORES}.get(op, MODULE_WORD_REFERENCES)
     if symbol not in allowed:
         return result
+    symbol += addend or ''
     instructions = [maspsx.strip_comments(item).strip() for item in result]
     if instructions.count(text) != 1 or register == '$23':
         raise ValueError('Unsupported BNR module reference: ' + text)
@@ -73,7 +80,7 @@ def relocate_module_indexed(line, result):
     """Port of the indexed branch of SF2's module-base rewrite (keeps the word count)."""
     text = maspsx.strip_comments(line).strip()
     match = re.fullmatch(r'(lw|sw|lh|lhu|sh|lb|lbu|sb)\s+(\$[0-9]+),([A-Za-z_]\w*)(\+[0-9]+)?\((\$[0-9]+)\)', text)
-    if not match or match[3] not in MODULE_INDEXED_REFERENCES:
+    if not match or match[3] not in (SCEN_SYMBOLS or MODULE_INDEXED_REFERENCES):
         return result
     op, dest, name, addend, index = match.groups()
     symbol = name + (addend or '')
@@ -142,9 +149,9 @@ class ExternAwareProcessor(maspsx.MaspsxProcessor):
         res=super().process_line(line)
         if GAS_INDEXED_LOADS:
             res=gas_indexed_load(line,res)
-        if MODULE_BYTE_LOADS or MODULE_BYTE_STORES or MODULE_WORD_REFERENCES:
+        if MODULE_BYTE_LOADS or MODULE_BYTE_STORES or MODULE_WORD_REFERENCES or SCEN_SYMBOLS:
             res=relocate_module_reference(line,res)
-        if MODULE_INDEXED_REFERENCES:
+        if MODULE_INDEXED_REFERENCES or SCEN_SYMBOLS:
             res=relocate_module_indexed(line,res)
         if GP_STORE_LOAD_HAZARD:
             text=maspsx.strip_comments(line).strip()
@@ -253,7 +260,7 @@ class ExternAwareProcessor(maspsx.MaspsxProcessor):
 def main():
     if '--gas-reorder' in sys.argv:
         return gas_reorder(sys.argv[1:])
-    global GAS_INDEXED_LOADS
+    global GAS_INDEXED_LOADS, SCEN_SYMBOLS
     if '--gas-indexed-loads' in sys.argv:
         sys.argv.remove('--gas-indexed-loads')
         GAS_INDEXED_LOADS=True
@@ -272,6 +279,13 @@ def main():
         sys.argv.remove('--gp-store-load-hazard')
         GP_STORE_LOAD_HAZARD=True
     for arg in list(sys.argv):
+        if arg.startswith('--module-base-symbols='):
+            sys.argv.remove(arg)
+            names = tuple(arg.split('=', 1)[1].split(','))
+            if SCEN_SYMBOLS or len(set(names)) != len(names) or not all(
+                    re.fullmatch(r'OBJ_SCEN_D_[0-9A-F]{4}', name) for name in names):
+                raise ValueError('Invalid inherited SCEN symbol list: ' + arg)
+            SCEN_SYMBOLS = names
         if arg.startswith(('--module-byte-loads=', '--module-byte-stores=', '--module-word-references=')):
             sys.argv.remove(arg)
             names=tuple(arg.split('=',1)[1].split(','))
@@ -309,6 +323,9 @@ def main():
             if not all(re.fullmatch(r'[A-Za-z_][A-Za-z_0-9]*',name) for name in names):
                 raise ValueError('Invalid --absolute-externs name list: '+arg)
             ABSOLUTE_EXTERNS=names
+    if SCEN_SYMBOLS and (MODULE_BYTE_LOADS or MODULE_BYTE_STORES or MODULE_WORD_REFERENCES
+                         or MODULE_INDEXED_REFERENCES):
+        raise ValueError('Cannot combine inherited and native BNR references')
     maspsx.MaspsxProcessor=ExternAwareProcessor
     runpy.run_path(str(TOOL/'maspsx.py'),run_name='__main__')
 

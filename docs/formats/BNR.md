@@ -8,7 +8,33 @@
 ## Where
 A HOG inside `DLF.RFF` (header +0x6C offset, +0x70 size, see [RFF.md](RFF.md)) holding
 `OBJ_<NAME>.BNR` blocks, e.g. AIRBASE: `OBJ_DOOR, OBJ_DORP, OBJ_GEN, OBJ_GLSS, OBJ_INTR,
-OBJ_LIT, OBJ_SNKF, OBJ_SWIT, OBJ_TGT`. Only the classes a level uses are included.
+OBJ_LIT, OBJ_SNKF, OBJ_SWIT, OBJ_TGT`. Presence does not establish runtime use.
+
+### SF3 SENATE2: inherited SF2 code
+
+`FOG/SENATE2.FOG` (LBA 26041), record sector 411, has its BNR HOG at
+DLF +114756. The unique `OBJ_SCEN.BNR` at DLF +132044 has the same 5,160-byte
+SHA-256 (`b203adc95b1566edba91e723c1e25aaec35f97fcfdeb5579918454ba7b56d53d`)
+as the [SF2 TRAIN module](https://github.com/zm2283145/Syphon-Filter-2-Decomp-Project/blob/2f5565d0c314a98c7503528783854f870504c482/config/bnr_module_scope.json).
+`config/inherited_scen.json` pins the scope and `mission_overlay_functions.json`
+Git blobs and the three MIT SF2 team source blobs. The implementation is split
+by function for independent links, using the local SF2 include and the two SF2
+scenery types from `include/sf/recovered.h`. Names are authored offsets.
+
+Run `python tools/match_bnr_modules.py --image IMAGE --target-exe EXE` with the
+pinned US inputs and extracted BNR copies. Without private inputs the worker
+still rebuilds the five functions at the SF2 nominal anchor 0x80180000 and
+proof bases 0x80150000 and 0x80170000. Only module symbols and `_gp` move.
+Each link checks 128 text relocations (20 calls, 17 HI/LO pairs, 71 S7-relative
+references and three local branches), individual symbols and the contiguous
+code hash over `[0,0xBD8)`. The final eight assembler fill bytes are not code.
+The original `break 0` assertions are at +104, +160 and +77C hex; +5C0 also
+uses an s0 constraint and empty barrier and is disclosed as forced.
+
+The SF3 kind-113 dispatch table selects MAIN `RELOC_OBJ_SCEN` at 0x800C583C.
+Nine of 14 distinct absolute call targets in this file land inside other SF3
+routines. These are **SF2 bindings only**. No SF3 link, load or execution of
+this copy has been confirmed. Other BNRs retain native proof requirements.
 
 ## Content
 Each block is the `.text` (followed by `.rdata`) of one object class, linked separately at

@@ -5,8 +5,10 @@ placements totaling 220,848 bytes, including SDK code. Some C routines have dist
 placements in both `MENU.OVL` and `MENU2.OVL`, or in `TITLE.OVL` and
 `TITLE2.OVL`. Prototype and demo overlays supply comparisons only.
 The five FOG scopes are documented separately in
-[the FOG investigation](FOG_LEVEL_OVERLAYS.md). The remaining 3,032-byte
-`OBJ_SCEN.BNR` interval is not standalone alignment and stays in scope.
+[the FOG investigation](FOG_LEVEL_OVERLAYS.md). US code totals 303,604 /
+303,604 on disc: 220,848 standalone, 9,748 FOG and 73,008 BNR. This includes
+[3,032 inherited SF2 bytes](formats/BNR.md#sf3-senate2-inherited-sf2-code)
+in `OBJ_SCEN.BNR`, not verified as linked or running in SF3.
 
 The USA retail disc has six `BIN/*.OVL` files. The offsets below are offsets
 within the extracted files, not runtime addresses. `INIT.OVL`, `MOVIE.OVL`,

@@ -282,6 +282,13 @@ asm and is credited; `debug_break` is final (no longer provisional). AllocateFro
 retail 0x800A4900 (`break 0,255`, word 0x00003FCD); its two other `break` words (0x800A4838, 0x800A4850) are the
 `--expand-div` divide traps emitted by the compiler path, not asm.
 
+### Inherited BNR code
+
+`bnr_inherited_code` is a subset of `bnr_module_code`, not additional
+coverage. Only [SENATE2 OBJ_SCEN](formats/BNR.md#sf3-senate2-inherited-sf2-code)
+qualifies: five SF2 source matches, 3,032 bytes on disc, SF3 runtime unconfirmed.
+The separate 1,584 initialized data bytes remain counted once as data.
+
 ### BNR module-base references (indexed form)
 
 The BNR loader keeps the module base in `$s7`. `tools/match_bnr_modules.py` passes declared module data to the
