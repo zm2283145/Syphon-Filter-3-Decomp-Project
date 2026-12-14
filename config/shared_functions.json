@@ -59222,6 +59222,63 @@
         "single-use temporary 'ext = (int16_t)damage' passed to DamageGOBJ so the asm sits below the sll/sra (damage directly: 2 words)",
         "empty asm use '__asm__ volatile (\"\" : : \"r\"(d))' so the near d does not die in 'damage = d' (without: 6 words)"
       ]
+    },
+    {
+      "name": "iPlayerShoot",
+      "address": "0x8003FD00",
+      "size": 2948,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/i_player_shoot.c",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gWeaponInfo,gGobjArray,gExeTick,gSystemTick,gMultiPlayerFlag,particleTaserState,D_80122360"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gWeaponInfo": "0x80132B7C",
+        "gGobjArray": "0x80121C00",
+        "gExeTick": "0x80122354",
+        "gSystemTick": "0x801223B8",
+        "gMultiPlayerFlag": "0x80122374",
+        "particleTaserState": "0x80122514",
+        "D_80122360": "0x80122360",
+        "D_80122344": "0x80122344",
+        "playerWeaponActionPending": "0x80122348",
+        "D_8012234C": "0x8012234C",
+        "D_80122350": "0x80122350",
+        "WeaponTaser": "0x80066E58",
+        "WeaponGetRounds": "0x80066DA0",
+        "SysPostMessage": "0x8002B608",
+        "iPlayerHandleWeapons": "0x8003F9B8",
+        "CASRequestAction": "0x80043DC4",
+        "PlayerShootCASAnimCB": "0x8003F7CC",
+        "WeaponGetFireRate": "0x800681E0",
+        "GameSysIsTime": "0x8002D2A0",
+        "WeaponSubRound": "0x800668F0",
+        "EGSAnimGunFlash2": "0x800170C0",
+        "SF3FOG_Arena1PlayPlayerCue": "0x801509BC",
+        "sub_8004B64C": "0x8004B64C",
+        "TargetShoot": "0x8004F2F8",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027D88",
+        "DamageGOBJ": "0x8008DC04",
+        "SysPlaySong": "0x8008FA58",
+        "SniperGetTarget": "0x8004A0E8",
+        "WeaponGrenadeGetThrowPointForTargetedGobj": "0x80041610"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "310c5d8e22a1184fb4d6593ba8513eb244f6935dc62abe369c2df73a0de0f6e2",
+      "source_project": "sf3",
+      "name_source": "SF2 iPlayerShoot 0x8003EC88 (same shoot logic, same 1022->-2 near/far damage block; SF2 matcher D exact form db8c147c); existing SF3 symbol iPlayerShoot 0x8003FD00 in shared_functions linker symbols.",
+      "source_provenance": "Fresh SF3 C (claude match-main rounds 18-26; final local/r26/p1.c = r24 q2 + SF2 matcher D's A5 damage-block form). FORCED (4 constructs, FORCED comments in the source). Best natural: r24 q2 9 words / ps16 8 words. Borderline (kept, natural-looking): function-scope d shared by both arms, '!=' far test, goto into the far arm's else label, SfPsShoot state word/byte union.",
+      "forced_match": [
+        "register int32_t r __asm__(\"$2\") - far result kept in v0 (plain int32_t r: 5 words differ)",
+        "empty __asm__ volatile(\"\" : : \"r\"(d)) at the damage join - the near and-result must not die in the copy to damage (else expand_preferences gives it the damage register)",
+        "no-op (int16_t) casts on the nearDamage/farDamage bitfield loads (plain: 2944 B, extract_bit_field targets d)",
+        "single-use temporary ext = (int16_t)damage before the asm (lets reorg steal the sll into the near jump delay slot)"
+      ]
     }
   ]
 }
