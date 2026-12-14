@@ -1,5 +1,27 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## US collision update and scenery routing after 9eeaeaea
+
+`CollisionGobjBasicUpdate_LOS` adds 3,700 forced MAIN C bytes at `0x800964F8`.
+Claude's `lo10` draft differed at +0x7E0 and +0x7E8. Reusing the object
+register for the push component after loading the base component matches
+the X sum. The 12-byte linker overrun belongs to the following routine.
+US totals: 795,112 / 846,536 MAIN and 1,095,684 / 1,150,180 overall (95.26%).
+
+SENATE2's DLF has three objects using three kind-113 models. `AllocateGOBJ`
+copies that model field to object-info byte +0x2A. `InitFunction_036F8`
+posts message 2 at priority 5; `SysPostMessage` selects dispatch slot 113,
+which points directly to MAIN `RELOC_OBJ_SCEN` (`0x800C583C`), not a loader
+stub. `RegisterScenery` queues `SysSceneryUpdate`, which posts message 9
+through the same table. The separate 5,160-byte HOG entry at DLF +0x203CC
+is present, but nine of its 14 distinct direct call targets fall inside
+other matched MAIN routines rather than at their entries.
+
+The linked `.text` excesses after `SysInitMenuSoundBank`, `MenuExecute`,
+`MovieClose`, `_card_create2`, the original LIBCARD PATCH member and
+`TitleSaveScreen` are 8, 0, 4, 12, 0 and 4 bytes respectively. None extends
+a function symbol into the six zero runs. Keep the overlay denominator intact.
+
 ## US overlay integration after Claude round 45 (2026-12-13)
 
 The US report now covers 300,572 / 303,644 overlay bytes (98.99%) and

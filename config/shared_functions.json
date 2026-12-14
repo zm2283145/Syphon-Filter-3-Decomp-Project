@@ -59533,6 +59533,57 @@
         "a0-a2 register hints with an empty asm use for the ParticleTracer arguments (plain call: 5 words)",
         "one vector v reused for the negated surface normal and the distance target (separate vectors: 11 words)"
       ]
+    },
+    {
+      "name": "CollisionGobjBasicUpdate_LOS",
+      "address": "0x800964F8",
+      "size": 3700,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/collision_gobj_basic_update_los.c",
+      "assembler_flags": ["--expand-div"],
+      "linker_symbols": {
+        "D_8012D7B4": "0x8012D7B4",
+        "DamageGOBJ": "0x8008DC04",
+        "EGSMathFIXDiv": "0x80010698",
+        "EGSMathFIXMul": "0x80010654",
+        "EGSMath_VectorModulus": "0x800231BC",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "MovementGobjUpdatePosition": "0x80069C90",
+        "MovementGobjUpdateVelocity": "0x8006A654",
+        "ShadowCalculateProjectionMatrix": "0x800B2048",
+        "SysPostMessage": "0x8002B608",
+        "_LOSPoint2Point": "0x80058608",
+        "gGobjArray": "0x80121C00",
+        "gMultiPlayerFlag": "0x80122374",
+        "gPlayerInfo": "0x8012D79C",
+        "gPlayer2Info": "0x8012DD30",
+        "gSysInfo": "0x8012E2C4",
+        "gameObjectsInfo": "0x80121BFC",
+        "iCollisionGobjBasicUpdateInAir": "0x80093D80",
+        "iCollisionGobjUpdateFallState": "0x80093A84",
+        "iCollisionGobjUpdateRotation": "0x80093E54",
+        "losHitsSorted": "0x80139380",
+        "npcGrenadeThrowerID": "0x80122618"
+      },
+      "unowned_alignment_pad": {
+        "bytes": 12
+      },
+      "target_sha256": "7ab0bbee50732bdd71993b450f525cdc7b00cb7b9153cbe8bce3f029887d1f2f",
+      "source_project": "sf3",
+      "name_source": "SF2 SYPHON.MAP role name; existing SF3 CollisionGobjBasicUpdate_Floor +0x18 and iMovementGobjUpdateCollisionAndTranslation +0xF4 calls.",
+      "source_provenance": "Claude SF3 match-main round 27 lo10 draft, completed by matching the object and push lifetimes at +0x7D4..+0x7EC. Original draft differed at +0x7E0 and +0x7E8. FORCED under the 2026-12-13 rule. Exact between CollisionGobjUpdate and CollisionGobjRegisterShake; trailing 12 bytes excluded.",
+      "forced_match": [
+        "Shared tmp union for the ray, vectors and scalar outputs at sp+208",
+        "Group the hit byte and four results in res at sp+264",
+        "Reuse the dot product variable for its sign",
+        "Copy index to gidx at the hit-list join",
+        "Retain the first moving reset before the special path",
+        "Repeat the flat reset on contact",
+        "Bind the object pointer o to $2 for the X sum",
+        "Bind the base component bx to $3",
+        "Bind the push component px to $2 after the last use of o",
+        "Bind the X sum rx to $4"
+      ]
     }
   ]
 }
