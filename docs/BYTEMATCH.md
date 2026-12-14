@@ -196,7 +196,11 @@ Each of its 192 entries is `floor(32768 / sqrt(n))`, for `n=64..255`.
 Its existing data extent and code exclusion are unchanged. The 96-byte ParticleTransformWorldToScreen
 slot at `0x800784F4` starts empty and receives code at runtime from
 EGSDisplayTransformWorldToScreen. Its exclusion ends at `0x80078554`, where
-the static return epilogue begins.
+the static return epilogue begins. The linked 192-byte `ParticleUpdateGlass`
+allocation includes a 96-byte ELF object at that location between its 80-byte
+head and 16-byte return. Only the two executable spans count as `main_asm`.
+The verifier pins this allocation, jump and exclusion; other overlaps fail.
+The three [PsyQ signatures](SDK.md#psyq-45-signatures) are data, not code.
 
 Effect on the percentages (user decision 2026-12-03): the `main_code`
 denominator falls from 1,029,392 to 847,096 bytes and the overall code
@@ -212,7 +216,7 @@ Besides code, the report tracks (see [DATA](DATA.md), [SDK](SDK.md) and
 
 | Category | Content |
 | --- | --- |
-| `main_data` | 93,776 bytes across `.rdata`, `.data`, `.sdata` and 392 initialized bytes embedded in text (`main_text_data`) |
+| `main_data` | 93,800 bytes across `.rdata`, `.data`, `.sdata`, 392 initialized bytes embedded in text (`main_text_data`) and 24 SDK signature bytes (`main_data_sdk`) |
 | `level_overlay_data` | scoped data in the five unique retail FOG level modules |
 | `sdk_library` | MAIN library region, 101,264 bytes, plus the 4,428 verified MOVIE SDK bytes |
 | `level_script` | the 19 FOG `<LEVEL>.SS` script bytecode files, 145,916 bytes |

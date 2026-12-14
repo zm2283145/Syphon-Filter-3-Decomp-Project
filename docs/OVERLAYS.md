@@ -1,11 +1,12 @@
 # Retail overlay scope
 
-The current tracker credits 164 exact C placements totaling 14,496 bytes in
-the six retail overlay code intervals. Some C routines have distinct exact
+All six standalone US overlays have complete executable coverage: 703
+placements totaling 220,848 bytes, including SDK code. Some C routines have distinct exact
 placements in both `MENU.OVL` and `MENU2.OVL`, or in `TITLE.OVL` and
 `TITLE2.OVL`. Prototype and demo overlays supply comparisons only.
-Four unique code-only FOG level overlay scopes are documented separately in
-[the FOG investigation](FOG_LEVEL_OVERLAYS.md); they currently have no C credit.
+The five FOG scopes are documented separately in
+[the FOG investigation](FOG_LEVEL_OVERLAYS.md). The remaining 3,032-byte
+`OBJ_SCEN.BNR` interval is not standalone alignment and stays in scope.
 
 The USA retail disc has six `BIN/*.OVL` files. The offsets below are offsets
 within the extracted files, not runtime addresses. `INIT.OVL`, `MOVIE.OVL`,
@@ -13,7 +14,7 @@ and `TITLE.OVL` also occur byte for byte in the main executable's payload;
 their embedded payload locations are not assumed to be execution locations.
 `MENU.OVL`, `MENU2.OVL`, and `TITLE2.OVL` have no complete embedded copy.
 
-| File | Code start | Code end, exclusive | Code bytes | File-backed non-code bytes |
+| File | Code start | Code end, exclusive | Gross section bytes | File-backed non-code bytes |
 | --- | ---: | ---: | ---: | ---: |
 | `INIT.OVL` | `0x4C0` | `0x100F0` | 64,560 | 2,072 |
 | `MENU.OVL` | `0x478` | `0x8D60` | 35,048 | 2,424 |
@@ -32,6 +33,34 @@ neighboring content, not a linker map or proof of every individual function.
 The SF2 prototype map independently identifies `init.text`, `menu.text`,
 `movie.text`, and `title.text` as separate text sections, but it does not give
 the SF3 retail offsets.
+
+### Unowned US alignment
+
+The section hashes above still cover all 220,888 bytes. The following 40
+bytes are neither executable nor data credit. Each zero run starts **after**
+the matched `jr ra` and its delay instruction and ends at the next owned
+boundary. The section tails align to eight bytes; the SDK entries align to
+16. These are retail file gaps, not lengths copied from compiler fill flags.
+
+| File | Excluded interval | Last function | Delay | Next owner |
+| --- | --- | --- | --- | --- |
+| INIT | `[100EC,100F0)` | `SysInitMenuSoundBank` | nop | `InitData_100F0` pointers |
+| MENU | `[8D5C,8D60)` | `MenuExecute` | nop | `MenuData_08D60` (`FFFFFFFF`) |
+| MOVIE | `[13EC,13F0)` | `MovieClose` | restore SP by 24 | LIBPRESS `DecDCTReset` |
+| MOVIE | `[4304,4310)` | `_card_create2` | restore SP by 72 | LIBCARD A80 `_new_card` |
+| MOVIE | `[4554,4560)` | `_copy_memcard_patch` | nop | LIBCARD A75 `StartCARD2` |
+| TITLE | `[6494,6498)` | `TitleSaveScreen` | nop | `TitleData_06498` pointers |
+
+Offsets are hexadecimal. `tools/overlay_alignment.py` requires exact gap
+and neighbor identities, checks the retail return, delay and zero bytes,
+and rejects local direct transfers or stored pointers into a gap. The
+file-to-address biases are INIT `8015E978`, MENU/MOVIE `80146950` and
+TITLE `80150950`, not nominal compiler anchors. A separate scan of MAIN,
+standalone, FOG and BNR files found no direct jump or pointer into these
+gaps in the owning image. Three JALs at MENU `4598`, `4918` and `68F0`
+resolve to MENU's matched `MenuFunction_03FB0` at `4304`, **not** MOVIE.
+No matching constructed address was found in MAIN or standalone code.
+The identical MOVIE offsets in SF2 are corroboration only.
 
 The non-code ranges in `config/overlay_data_scope.json` cover the file prefix
 before code and the interval after code through at least the final nonzero

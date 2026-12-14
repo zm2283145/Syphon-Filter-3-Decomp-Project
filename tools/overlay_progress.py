@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 
 import data_progress
+import overlay_alignment
 from match_overlay_sdk import all_function_rows, load_manifest as overlay_sdk_manifest
 
 
@@ -631,7 +632,7 @@ def expected_overlay_units():
         raise ValueError("Duplicate overlay report unit")
     if len(credits) != sum(unit["recovered"] and unit["kind"] == "code" for unit in units):
         raise ValueError("Credited overlay function has no file")
-    return (units + level_overlay_units() + level_overlay_data_units()
+    return (overlay_alignment.exclude(units) + level_overlay_units() + level_overlay_data_units()
             + bnr_overlay_units() + bnr_data_units())
 
 
@@ -708,6 +709,7 @@ def verify_overlay_inputs(executable):
         start, end = int(row["code_start"], 16), int(row["code_end"], 16)
         if sha256(raw[start:end]) != row["code_sha256"]:
             raise ValueError(f"Retail overlay code fingerprint changed: {row['file']}")
+        overlay_alignment.verify(row, raw)
         binaries[row["file"]] = raw
     for module in level_modules():
         raw = (ROOT / "local/level_overlays" / module["name"]).read_bytes()

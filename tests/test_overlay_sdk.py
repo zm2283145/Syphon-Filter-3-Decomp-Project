@@ -687,6 +687,33 @@ class OverlaySdkOriginalObjectTests(unittest.TestCase):
 
 
 class OverlaySdkTrackingTests(unittest.TestCase):
+    def test_alignment_requires_exact_return_fill_and_no_entry(self):
+        import overlay_alignment as alignment
+
+        row = dict(name="MOVIE", code_start="0x340", code_end="0x4580")
+        raw = bytearray(0x4600)
+        for start, _, delay, *_ in alignment.GAPS["MOVIE"]:
+            struct.pack_into("<II", raw, start - 8, 0x03E00008, delay)
+        self.assertEqual(alignment.verify(row, raw), 28)
+        for site, word in ((0x13E4, 0), (0x13E8, 0), (0x430C, 1),
+                           (0x4580, 0x8014AC58), (0x340, 0x0C000000 | (0x14AEA4 >> 2)),
+                           (0x13C0, 0x1000000A)):
+            changed = raw.copy()
+            struct.pack_into("<I", changed, site, word)
+            with self.subTest(site=site), self.assertRaises(ValueError):
+                alignment.verify(row, changed)
+
+    def test_alignment_cannot_hide_a_claim_or_changed_boundary(self):
+        import overlay_progress as progress
+
+        code, data = progress.scopes()
+        owner = next(r for r in code["credited_exact_c"] if r["name"] == "MovieClose")
+        for size in (88, 96):
+            owner["size"] = size
+            with patch.object(progress, "scopes", return_value=(code, data)), \
+                    self.subTest(size=size), self.assertRaises(ValueError):
+                progress.expected_overlay_units()
+
     def test_sdk_spans_occupy_one_code_partition(self):
         import overlay_progress as progress
 
@@ -702,10 +729,13 @@ class OverlaySdkTrackingTests(unittest.TestCase):
         self.assertFalse(any(row.get("function") == "movieGetPointedWordGuess" for row in units))
         movie = next(row for row in progress.scopes()[0]["overlays"] if row["name"] == "MOVIE")
         cursor = int(movie["code_start"], 16)
+        gaps = {0x13EC: 0x13F0, 0x4304: 0x4310, 0x4554: 0x4560}
         for row in sorted((row for row in units if row["file"] == movie["file"]
                            and row["kind"] == "code"), key=lambda row: row["offset"]):
+            cursor = gaps.pop(cursor, cursor)
             self.assertEqual(row["offset"], cursor)
             cursor += row["size"]
+        self.assertFalse(gaps)
         self.assertEqual(cursor, int(movie["code_end"], 16))
 
     def test_report_validator_counts_overlay_sdk_bytes_once(self):
@@ -730,7 +760,7 @@ class OverlaySdkTrackingTests(unittest.TestCase):
             patch.object(bytematch, "main_unit_keys", return_value={
                 ("SDK_MAIN", 0x80010000): "SDK_MAIN"}),
             patch.object(bytematch, "main_code_categories", return_value=["main_code", "sdk_library"]),
-            patch.object(bytematch, "sdk_range", return_value=(0, 100)),
+            patch.object(bytematch, "sdk_code_total", return_value=100),
             patch.object(bytematch, "category_definitions", return_value=definitions),
             patch.object(progress, "category_definitions", return_value=definitions),
         ):

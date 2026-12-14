@@ -85,6 +85,30 @@
       "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
       "content": "Two writable display slots cleared at runtime. No initialized-data credit.",
       "evidence": "Independent zero stores at 0x800134C0 and 0x800134C8 address the two words. The next owned routine iegsDisplay_8001D7B0 begins immediately afterward. No direct jump or branch enters the display data block."
+    },
+    {
+      "start": "0x80103CAC",
+      "end": "0x80103CB4",
+      "size": 8,
+      "sha256": "78158a20c3c5d9d0c59d63f044fe043c552b974d1cd9f7f4d86d2039e14feca0",
+      "sdk_tag": "puts",
+      "evidence": "PsyQ 4.5 LIBC/A63 unrelocated signature before the sole export at +8."
+    },
+    {
+      "start": "0x80103FAC",
+      "end": "0x80103FB4",
+      "size": 8,
+      "sha256": "ba6895de8d2cd7bb4a55485aa1d7f7a75af84046597371e928d5864f23051421",
+      "sdk_tag": "_96_remove",
+      "evidence": "PsyQ 4.5 LIBAPI/C114 unrelocated signature before the sole export at +8."
+    },
+    {
+      "start": "0x80109798",
+      "end": "0x801097A0",
+      "size": 8,
+      "sha256": "66afad3cf899e5fa76eb7c37530762b33788e8759d7baab1e5e3540e627c490c",
+      "sdk_tag": "InitGeom",
+      "evidence": "PsyQ 4.5 LIBGTE/MSC00 unrelocated signature before the sole export at +8."
     }
   ]
 }

@@ -11,6 +11,9 @@ import hashlib
 import json
 from pathlib import Path
 
+import particle_storage
+import sdk_tags
+
 ROOT = Path(__file__).resolve().parents[1]
 MAIN_DATA_SCOPE = ROOT / "config/main_data_scope.json"
 DATA_OBJECTS = ROOT / "config/data_objects.json"
@@ -163,13 +166,19 @@ def main_code_total(start, end):
     return total
 
 
+def sdk_code_total():
+    start, end = sdk_range()
+    return end - start - sum(high - low for low, high, _ in main_code_exclusions()
+                             if start <= low and high <= end)
+
+
 def main_asm_routines():
     """Address -> size of every MAIN routine matched as hand-written assembly (src/asm/*.s)."""
     global _MAIN_ASM
     if _MAIN_ASM is None:
         rows = json.loads((ROOT / "config/shared_functions.json").read_text(
             encoding="utf-8"))["functions"]
-        _MAIN_ASM = {int(row["address"], 16): row["size"] for row in rows
+        _MAIN_ASM = {int(row["address"], 16): particle_storage.code_size(row) for row in rows
                      if row["source_path"].endswith(".s")}
     return _MAIN_ASM
 
@@ -209,12 +218,16 @@ def embedded_data_units():
 def extra_data_units():
     """Main executable data units followed by level script units."""
     import level_scripts
-    return main_data_units() + embedded_data_units() + level_scripts.script_units()
+    ranges = json.loads(MAIN_CODE_EXCLUSIONS.read_text(encoding="utf-8"))["ranges"]
+    functions = json.loads((ROOT / "config/sdk_functions.json").read_text(encoding="utf-8"))["functions"]
+    return (main_data_units() + embedded_data_units() + sdk_tags.units(ranges, functions)
+            + level_scripts.script_units())
 
 
 def category_definitions():
     return [{"id": "main_data", "name": "Main executable data"},
             {"id": "main_text_data", "name": "Initialized data embedded in MAIN text"},
+            {"id": "main_data_sdk", "name": "PsyQ library signatures"},
             {"id": "main_rdata", "name": "Main read-only data (.rdata)"},
             {"id": "main_idata", "name": "Main initialized data (.data)"},
             {"id": "main_sdata", "name": "Main small data (.sdata)"},

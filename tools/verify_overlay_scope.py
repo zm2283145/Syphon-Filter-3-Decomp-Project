@@ -10,6 +10,9 @@ import json
 import struct
 from pathlib import Path
 
+import overlay_alignment
+from overlay_progress import expected_overlay_units
+
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -130,10 +133,12 @@ def verify(extracted: Path) -> None:
         last_nonzero = max(i for i, value in enumerate(contents) if value)
         assert number(suffix["end"]) >= (last_nonzero + 4) & ~3, name
         assert not any(contents[number(suffix["end"]):]), name
-        print(f"{name}: code {end-start:,} bytes; file-backed non-code "
+        padding = overlay_alignment.verify(row, contents)
+        print(f"{name}: code {end-start-padding:,} bytes; alignment {padding} bytes; file-backed non-code "
               f"{start + number(suffix['end']) - end:,} bytes")
 
     assert not data_by_file, sorted(data_by_file)
+    expected_overlay_units()  # Check both owners of every excluded gap, including SDK exports.
     for credit in code["credited_exact_c"]:
         function = None
         row = next(row for row in code["overlays"] if row["file"] == credit["file"])

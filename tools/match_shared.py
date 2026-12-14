@@ -17,6 +17,7 @@ from pathlib import Path
 
 from bootstrap_matching import ROOT, bootstrap, linux_run
 from elf32 import function_bytes, read_elf
+import particle_storage
 
 MANIFEST = ROOT / "config/shared_functions.json"
 # Hand-written assembly sources (src/asm/*.s): GNU as for the R3000, as in SF1.
@@ -380,6 +381,8 @@ def compile_worker(manifest, build_dir=None):
             name = item["name"]
             symbols = [s for s in linked["symbols"] if s["name"] == name and s["type"] == 2]
             code = function_bytes(elf, name)
+            if name == particle_storage.OWNER:
+                particle_storage.verify_link(linked, code)
             exact = (len(symbols) == 1 and symbols[0]["value"] == int(item["address"], 16)
                      and len(code) == item["size"] and sha(code) == item["target_sha256"])
             if rdata is not None and item is items[0]:
@@ -388,6 +391,8 @@ def compile_worker(manifest, build_dir=None):
                 exact = exact and len(tables) == 1 and rdata_matches(tables[0], item["rdata_sha256"])
             result = dict(name=name, address=item["address"], bytes=len(code),
                           compiled_sha256=sha(code), exact=exact)
+            if name == particle_storage.OWNER:
+                result["code_bytes"] = particle_storage.code_size(item)
             results.append(result)
             print(f"{name}: {len(code)} bytes, {'EXACT' if exact else 'NONMATCHING'}", flush=True)
         return results
@@ -402,7 +407,8 @@ def compile_worker(manifest, build_dir=None):
     else:
         chunks = [build_one(*group) for group in groups]
     results = [result for chunk in chunks for result in chunk]
-    report = dict(version=manifest["version"], matched_bytes=sum(r["bytes"] for r in results if r["exact"]),
+    matched = sum(r.get("code_bytes", r["bytes"]) for r in results if r["exact"])
+    report = dict(version=manifest["version"], matched_bytes=matched,
                   functions=results)
     (build_dir / "build.json").write_text(json.dumps(report, indent=2) + "\n")
     if not all(r["exact"] for r in results):

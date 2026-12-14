@@ -6,7 +6,7 @@ reconstructed from the startup code and the SF2 prototype `SYPHON.MAP`.
 
 | Range (exclusive end) | Bytes | Content | ByteMatch |
 | --- | ---: | --- | --- |
-| `0x80010000`-`0x8010B510` | 1,029,392 | core `.text` (incl. the 182,296-byte animation HOG at `0x800C6168`) | `main_code` (846,536 bytes after all code exclusions) |
+| `0x80010000`-`0x8010B510` | 1,029,392 | core `.text` (incl. the 182,296-byte animation HOG at `0x800C6168`) | `main_code` (846,512 bytes after all code exclusions) |
 | `0x8010B510`-`0x8010EF00` | 14,832 | `.rdata`: string literals, jump tables, const tables | `main_data`, `main_rdata` |
 | `0x8010EF00`-`0x80121938` | 76,344 | `.data`: initialized globals and tables | `main_data`, `main_idata` |
 | `0x80121938`-`0x801221D8` | 2,208 | `.sdata`: gp-relative small initialized globals | `main_data`, `main_sdata` |
@@ -17,8 +17,8 @@ reconstructed from the startup code and the SF2 prototype `SYPHON.MAP`.
 | `0x801AB4A0`-`0x801DC000` | 199,520 | embedded XLOAD bundle HOG (nests the TITLE HOG and an INIT.OVL copy) + padding | excluded (archive) |
 
 The three contiguous initialized sections contain 93,384 bytes. Adding
-392 initialized bytes embedded in text brings the MAIN data scope to
-93,776 bytes. Each object earns credit when its source reproduces its
+392 initialized bytes embedded in text and 24 [SDK signature bytes](SDK.md#psyq-45-signatures)
+brings the MAIN data scope to 93,800 bytes. Each object earns credit when its source reproduces its
 entire retail allocation.
 
 ## Boundary evidence

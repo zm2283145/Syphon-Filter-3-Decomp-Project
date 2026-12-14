@@ -13,7 +13,9 @@ from pathlib import Path
 
 from bootstrap_matching import ROOT, bootstrap
 from bytematch import CONFIG_PATH, prepare, scope, sha256, verify_target
-from data_progress import main_code_exclusions, main_code_total, main_unit_keys
+from data_progress import main_code_exclusions, main_code_total, main_unit_keys, sdk_code_total
+import particle_storage
+import sdk_tags
 import match_sdk
 import match_overlay_sdk
 from match_sdk import MANIFEST as SDK_MANIFEST
@@ -102,7 +104,13 @@ def core_matches(config):
         address = int(item["address"], 16)
         if address < previous or address + item["size"] > end:
             raise ValueError("Overlapping or out-of-scope recovered function")
-        if any(address < high and low < address + item["size"] for low, high, _ in exclusions):
+        overlaps = [span for span in exclusions
+                    if address < span[1] and span[0] < address + item["size"]]
+        if item["name"] == particle_storage.OWNER and "sdk" not in item:
+            particle_storage.code_size(item)
+            if overlaps != [particle_storage.SLOT]:
+                raise ValueError("Invalid particle runtime slot exclusion")
+        elif overlaps:
             raise ValueError(f"Recovered function intersects a main-code exclusion: {item['name']}")
         previous = address + item["size"]
     return matches
@@ -130,6 +138,7 @@ def summary(config, report):
             continue
         result = compiled[(item["name"], int(item["address"], 16))]
         if (not result["exact"] or result["bytes"] != item["size"]
+                or result.get("code_bytes", result["bytes"]) != particle_storage.code_size(item)
                 or result["compiled_sha256"] != item["target_sha256"]):
             raise ValueError(f"Invalid compiled match: {item['name']}")
     overlay_builds = {}
@@ -164,12 +173,12 @@ def summary(config, report):
         data_build = {row["name"]: row for row in json.loads(
             (DATA_BUILD / "build.json").read_text())["objects"]}
     for item in main_data:
-        if item["recovered"] and "file" not in item:  # level scripts are assembled in generate()
+        if item["recovered"] and "file" not in item and "sdk_tag" not in item:
             result = data_build[item["symbol"]]
             if (not result["exact"] or result["bytes"] != item["size"]
                     or result["compiled_sha256"] != item["target_sha256"]):
                 raise ValueError(f"Invalid compiled data match: {item['name']}")
-    matched_bytes = sum(item["size"] for item in matches)
+    matched_bytes = sum(map(particle_storage.code_size, matches))
     measures = report["measures"]
     if (int(measures["total_code"]) != main_total + overlay_code
             or int(measures["matched_code"]) != matched_bytes + overlay_matched
@@ -197,8 +206,9 @@ def summary(config, report):
             data_observed.add(name)
         elif name in expected:
             item = expected[name]
-            if (name in observed or int(unit["measures"]["total_code"]) != item["size"]
-                    or int(unit["measures"]["matched_code"]) != item["size"]
+            size = particle_storage.code_size(item)
+            if (name in observed or int(unit["measures"]["total_code"]) != size
+                    or int(unit["measures"]["matched_code"]) != size
                     or unit["metadata"]["source_path"] != item["source_path"]
                     or unit["metadata"].get("progress_categories")
                     != main_code_categories(int(item["address"], 16))
@@ -248,7 +258,7 @@ def summary(config, report):
     sdk_matched = sum(item["size"] for item in matches
                       if sdk_start <= int(item["address"], 16) < sdk_end)
     targets = category_totals(overlay, main_total, matched_bytes, main_data,
-                              (sdk_end - sdk_start, sdk_matched))
+                              (sdk_code_total(), sdk_matched))
     for category in categories:
         code_bytes, exact_bytes, data_bytes, data_matched = targets[category["id"]]
         values = category["measures"]
@@ -281,6 +291,7 @@ def generate(config, target):
     code = raw[2048 + start - load:2048 + end - load]
     matches = core_matches(config)
     sdk_linked = match_sdk.link_all(target)
+    tags = sdk_tags.verify(raw, match_sdk.load_manifest()["functions"])
     overlay_sdk_linked = match_overlay_sdk.link_all(target.parent)
     call_targets = set()
     for offset in range(0, len(code), 4):
@@ -339,6 +350,9 @@ def generate(config, target):
         if (sha256(target_bytes) != item["target_sha256"]
                 or compiled != target_bytes):
             raise ValueError(f"Retail mismatch: {item['name']}")
+        if item["name"] == particle_storage.OWNER:
+            compiled = particle_storage.code_view(compiled)
+            target_bytes = particle_storage.code_view(target_bytes)
         target_name = f"target_{key}.elf"
         base_name = f"base_{key}.elf"
         write_text_elf(OUTPUT / target_name, target_bytes, address, function=item["name"])
@@ -365,7 +379,9 @@ def generate(config, target):
                "metadata": {"source_path": item["source_path"],
                             "progress_categories": item["categories"], "complete": False}}
         if item["recovered"]:
-            if "file" in item:
+            if "sdk_tag" in item:
+                compiled = tags[item["sdk_tag"]]
+            elif "file" in item:
                 compiled = assemble_level_script(
                     (ROOT / item["source_path"]).read_text(encoding="latin-1"))
             else:

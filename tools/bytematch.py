@@ -16,7 +16,7 @@ from pathlib import Path, PurePosixPath
 from data_progress import (MAIN_CODE_EXCLUSIONS, main_code_exclusions, main_code_total,
                            main_unit_keys)
 from data_progress import (MAIN_DATA_SCOPE, SDK_RANGES, extra_data_units,
-                           main_code_categories, sdk_range, verify_main_data)
+                           main_code_categories, sdk_code_total, verify_main_data)
 from level_scripts import SCOPE as LEVEL_SCRIPT_SCOPE
 from overlay_progress import (CODE_SCOPE, DATA_SCOPE, category_definitions,
                               category_totals, expected_overlay_units,
@@ -159,9 +159,8 @@ def validate_report(report, expected_total):
     sdk_matched = sum(int(unit.get("measures", {}).get("matched_code", 0)) for unit in units
                       if "sdk_library" in unit["metadata"]["progress_categories"]
                       and "main_code" in unit["metadata"]["progress_categories"])
-    sdk_start, sdk_end = sdk_range()
     targets = category_totals(overlay, expected_total, matched - overlay_matched, main_data,
-                              (sdk_end - sdk_start, sdk_matched))
+                              (sdk_code_total(), sdk_matched))
     for category in categories:
         expected_code, expected_match, expected_data, expected_data_match = \
             targets[category["id"]]
@@ -231,6 +230,9 @@ def main():
         if not config["matching_build_ready"]:
             raise ValueError("First establish the retail code scope and matching build")
         expected_total = verify_target(args.target_exe, config)
+        import match_sdk
+        import sdk_tags
+        sdk_tags.verify(args.target_exe.read_bytes(), match_sdk.load_manifest()["functions"])
         verify_overlay_inputs(args.target_exe)
         raw = args.stage_report.read_bytes()
         validate_report(json.loads(raw), expected_total)

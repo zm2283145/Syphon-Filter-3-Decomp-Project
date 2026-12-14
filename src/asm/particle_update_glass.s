@@ -1,5 +1,4 @@
-# ParticleUpdateGlass - SF3 retail SCUS_946.40 0x800784A4, 80 bytes (SF2 SYPHON.MAP name and size by position, followed by
-# ParticleTransformWorldToScreen 112).
+# ParticleUpdateGlass - SF3 retail SCUS_946.40 0x800784A4, 80-byte head and 16-byte return.
 #
 # Judged hand-written assembly: 8-byte frame with ra at 0(sp) around a jal (gcc 2.7.2 always reserves the 16-byte
 # outgoing argument area), a dead 'lw t4' that is immediately overwritten, and it ends by jumping into the epilogue
@@ -7,9 +6,10 @@
 # Self-modifying: on first use it copies 24 instruction words of EGSDisplayTransformWorldToScreen into the 96-byte
 # zero code slot at ParticleTransformWorldToScreen (EGSMiscMemcpy, word count), stores the slot address in the
 # routine pointer at gp+1364 and sets the flag byte at gp+1368. The 96-byte slot itself is runtime-filled data
-# inside .text and is NOT part of this file.
+# inside .text and is excluded from code credit. Slot and return layout adapted from
+# MIT SF2 round 193 (2f5565d0); see LICENSE.
 # Matched as an assembly source file (user decision 2026-12-03 10:44, second).
-# SYMS: ParticleTransformWorldToScreen=0x800784F4 EGSDisplayTransformWorldToScreen=0x800107B4 EGSMiscMemcpy=0x80010750
+# SYMS: EGSDisplayTransformWorldToScreen=0x800107B4 EGSMiscMemcpy=0x80010750
 
 	.set	noreorder
 	.set	noat
@@ -36,6 +36,15 @@ ParticleUpdateGlass:
 	sw	$t4, 1364($gp)		# routine pointer = patched slot
 	sb	$v0, 1368($gp)		# slot filled
 .Ldone:
-	j	ParticleTransformWorldToScreen + 96	# shared epilogue at the end of the code slot
+	j	.Lreturn
+	nop
+	.type	ParticleTransformWorldToScreen, @object
+ParticleTransformWorldToScreen:
+	.space	96
+	.size	ParticleTransformWorldToScreen, .-ParticleTransformWorldToScreen
+.Lreturn:
+	lw	$ra, 0($sp)
+	addiu	$sp, $sp, 8
+	jr	$ra
 	nop
 	.end	ParticleUpdateGlass

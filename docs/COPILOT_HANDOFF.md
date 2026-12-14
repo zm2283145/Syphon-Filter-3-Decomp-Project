@@ -1,5 +1,20 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## US standalone alignment after 2588dca1
+
+All six standalone code scopes are complete. [Six alignment gaps](OVERLAYS.md#unowned-us-alignment)
+remove 40 bytes from the denominator without new matches. US overlay code
+is 300,572 / 303,604. Only `OBJ_SCEN.BNR` remains unmatched (3,032 bytes).
+
+## US particle return and SDK metadata after 2588dca1
+
+`ParticleUpdateGlass` adds 16 hand-written return bytes. The 192-byte
+allocation contains 96 bytes of runtime storage that earn no credit.
+Three eight-byte PsyQ 4.5 signatures move from code scope to initialized
+data. See [SDK verification](SDK.md#psyq-45-signatures) for the additional
+private input and the uncredited LIBCD BIOS prefix. The 4.5 member diverges
+at `CD_initintr`; private entry and binding proofs are still required.
+
 ## US 989snd global-pointer switches after b1541071
 
 `StoreMyGP`, `MyGP` and `TheirGP` add 56 hand-written assembly bytes

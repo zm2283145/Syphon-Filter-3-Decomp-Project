@@ -212,6 +212,26 @@ relocations in the retained text, and follows control flow through every
 instruction and delay slot. It counts 1,376 private CD bytes and 1,572
 private controller bytes.
 
+## PsyQ 4.5 signatures
+
+Keep `SF_PSYQ_LIB` on 4.4. For US report generation and staging, set
+`SF_PSYQ45_LIB` to the private directory containing `LIBC.LIB`, `LIBAPI.LIB`
+and `LIBGTE.LIB` (default `local/inputs/psyq45/LIB`). `tools/sdk_tags.py`
+pins the 4.5 archives from `FoxdieTeam/psyq_sdk` revision
+`c2ef6aec5823c6ca3a2ceef4ee370495e92fa4d2`, `psyq_4.5/lib`.
+
+The eight-byte signatures at `0x80103CAC`, `0x80103FAC` and `0x80109798`
+precede `puts`, `_96_remove` and `InitGeom`. Each is unrelocated. The full
+32-, 32- and 144-byte members link exactly, including the five `InitGeom`
+relocations. Only the signatures enter `main_data_sdk`; existing export
+credit is unchanged. CI checks the pinned metadata and report without SDK files.
+
+The 4.5 `LIBCD.LIB` BIOS prefix at `0x80105BF0` agrees for 1,380 bytes under
+the SDK relocation checks (102 patches), unlike 4.4. The first six exports
+also agree, but 4.5 inserts `CD_initintr` where SF3 starts `CD_init` at
+`0x80106CF4`. This comparison does not establish private function ownership.
+No prefix credit or change to the 4.4 provider follows from it.
+
 ## Credit from the original library objects
 
 The release is PsyQ **Runtime Library 4.4** (the SF2 data agent showed 4.3 is a strict

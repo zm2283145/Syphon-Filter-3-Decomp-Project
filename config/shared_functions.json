@@ -51951,18 +51951,17 @@
     {
       "name": "ParticleUpdateGlass",
       "address": "0x800784A4",
-      "size": 80,
+      "size": 192,
       "source_path": "src/asm/particle_update_glass.s",
       "linker_symbols": {
-        "ParticleTransformWorldToScreen": "0x800784F4",
         "EGSDisplayTransformWorldToScreen": "0x800107B4",
         "EGSMiscMemcpy": "0x80010750"
       },
-      "target_sha256": "5525a9f9848a1b92f18ef05c9bc77f0aec5c2266563de3d716a8dff6b05120f1",
+      "target_sha256": "d007abbb1985b7a6698b277f73e774fd9ef38f27e07d5d6dc1bc7474fc95c35a",
       "source_project": "sf3",
       "hand_written_assembly": true,
       "hand_written_evidence": "Self-modifying code patcher: 8-byte frame without the gcc argument area, a dead load, and a tail jump into another routine's epilogue. Counted in the source: 0 trapping add/addi/sub/neg (gcc 2.7.2 emits addu/addiu/subu for C int code), 0 explicit $at uses.",
-      "source_provenance": "Hand-written assembly source for SF3 from the retail bytes (main-a); GNU as -march=r3000 -mabi=32 -EL -no-pad-sections. Name from SF2 SYPHON.MAP by position (ParticleUpdateGlass 80 bytes, then ParticleTransformWorldToScreen 112 bytes in both games)."
+      "source_provenance": "SF3 main-a assembly head; slot and return layout from MIT SF2 round 193 (2f5565d0). SF3 jump at 0x800784EC reaches the return at 0x80078554. Verify all 192 bytes but count only 80 + 16 as assembly."
     },
     {
       "name": "ParticleUpdateTracer",

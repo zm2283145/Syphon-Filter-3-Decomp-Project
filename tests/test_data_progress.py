@@ -12,6 +12,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import data_progress
 import level_scripts
 import matching
+import particle_storage
+import sdk_tags
 
 
 class DataProgressTests(unittest.TestCase):
@@ -44,9 +46,13 @@ class DataProgressTests(unittest.TestCase):
             (0x8009BF68, 0x8009BF70),
             (0x800C1184, 0x800C1304),
             (0x800C6168, 0x800F2980),
+            (0x80103CAC, 0x80103CB4),
+            (0x80103FAC, 0x80103FB4),
+            (0x80109798, 0x801097A0),
         ])
         self.assertEqual(data_progress.main_code_total(0x80010000, 0x8010B510),
-                         1029392 - 182296 - 48 - 16 - 96 - 384 - 16)
+                         1029392 - 182296 - 48 - 16 - 96 - 384 - 16 - 24)
+        self.assertEqual(data_progress.sdk_code_total(), end - start - 24)
         self.assertEqual(data_progress.main_code_categories(start),
                          ["main_code", "sdk_library"])
 
@@ -127,6 +133,49 @@ class DataProgressTests(unittest.TestCase):
                     matching, "main_code_exclusions", return_value=[(low, high, "")]):
                 with self.assertRaisesRegex(ValueError, "intersects a main-code exclusion"):
                     matching.core_matches(config)
+
+    def test_particle_allocation_requires_exact_storage_and_owner(self):
+        config = {"code_start": "0x800784A4", "code_end_exclusive": "0x80078564",
+                  "code_sha256": "0" * 64}
+        row, = matching.core_matches(config)
+        self.assertEqual(particle_storage.code_size(row), 80 + 16)
+        self.assertEqual(data_progress.main_asm_routines()[0x800784A4], 96)
+        low, high, digest = particle_storage.SLOT
+        for spans in ([], [(low, high, "0" * 64)], [(low + 4, high, digest)],
+                      [particle_storage.SLOT, (high, high + 4, digest)]):
+            with self.subTest(spans=spans), patch.object(matching, "main_code_exclusions", return_value=spans):
+                with self.assertRaisesRegex(ValueError, "runtime slot"):
+                    matching.core_matches(config)
+        for changes in ({"source_path": "src/asm/other.s"}, {"size": 188},
+                        {"target_sha256": "0" * 64}, {"hand_written_assembly": False}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                particle_storage.code_size(dict(row, **changes))
+
+    def test_sdk_metadata_requires_exact_tag_and_export(self):
+        rows = json.loads(data_progress.MAIN_CODE_EXCLUSIONS.read_text())["ranges"]
+        tags = [r for r in rows if "sdk_tag" in r]
+        functions = json.loads(matching.SDK_MANIFEST.read_text())["functions"]
+        units = sdk_tags.units(tags, functions)
+        self.assertEqual(sum(u["size"] for u in units), 24)
+        self.assertTrue(all(u["kind"] == "data" and "main_data_sdk" in u["categories"] for u in units))
+        for changes in ({"sha256": "0" * 64}, {"start": "0x80103CA8"},
+                        {"data_symbol": "alias"}, {"sdk_tag": tags[1]["sdk_tag"]}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                sdk_tags.units([dict(tags[0], **changes), *tags[1:]], functions)
+        with self.assertRaises(ValueError):
+            sdk_tags.units(tags, [f for f in functions if f["symbol"] != "puts"])
+
+    def test_particle_projection_rejects_storage_or_return_changes(self):
+        allocation = b"a" * 80 + bytes(96) + b"b" * 16
+        with patch.object(particle_storage, "DIGEST", data_progress.sha256(allocation)):
+            self.assertEqual(particle_storage.code_view(allocation), b"a" * 80 + b"b" * 16)
+            for offset in (72, 80, 175, 176, 191):
+                changed = bytearray(allocation)
+                changed[offset] ^= 1
+                with self.subTest(offset=offset), self.assertRaises(ValueError):
+                    particle_storage.code_view(changed)
+            with self.assertRaises(ValueError):
+                particle_storage.verify_link({"symbols": []}, allocation)
 
     def test_level_script_units(self):
         units = level_scripts.script_units()
