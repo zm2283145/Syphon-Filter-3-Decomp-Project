@@ -1,5 +1,21 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## US 989SND mixer after 640cacb0
+
+`snd_MakeVolumes` occupies `[0x800FE9C4, 0x800FECF8)`. Ten direct calls
+enter the unique body and none enters its interior. The eight relocations
+are four local jumps, one GP-relative mode load (`snd_SetPlaybackMode`
+uses the same flag) and one shared high plus two low parts for `gPanTable`.
+The isolated assembler's 12 trailing bytes are not part of the match.
+
+The MIT SF2 implementation was adapted to forced C. GCC 2.8.1 can use
+the native sign register without disrupting earlier volume scaling when
+each branch keeps its divisor live through the quotient handoff. No
+instruction-emitting assembly remains. Only the nine nonunique eight-byte
+MAIN stubs remain uncredited in US code. The INIT `ScriptInit` call at
+file offset `0xCA6C` identifies `0x800B5AF0` as `BuildOpcodeDictionaries`,
+not the tentative `ssNearestChainNop`; it does not make the body unique.
+
 ## US limb dispatcher after 5fcb6cea
 
 `iBonesModRotateLegsAndArms` completes the 5,200-byte rotation group.

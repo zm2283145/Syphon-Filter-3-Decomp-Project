@@ -8342,6 +8342,29 @@
       "source_provenance": "Ported from the SF2 repository matched source (src/recovered/snd_xa.c, compiler gcc-2.8.1-psx); SF3 struct offsets/constants adjusted where SF3 differs. Name from the SF2 SYPHON.MAP counterpart (masked-relocation match with SF2 retail 0x800F9A10); global names from the same MAP. Whole function rebuilds byte-exact against SF3 retail."
     },
     {
+      "name": "snd_MakeVolumes",
+      "source_path": "src/recovered/snd_make_volumes.c",
+      "source_project": "sf2",
+      "source_commit": "1a7b929740220801e08cde5a0c77e8b6a4e53850",
+      "address": "0x800FE9C4",
+      "size": 820,
+      "target_sha256": "027825065349a7e77a4c3509c3c68f8dc35bd5f1d8af5d9c63969754649e0b04",
+      "compiler": "gcc-2.8.1-psx",
+      "assembler_flags": ["--dont-force-G0", "--expand-div"],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gStereoOrMono": "0x8012213C",
+        "sndPanCoefficients": "0x80120D18"
+      },
+      "source_provenance": "989SND. Adapted MIT SF2 src/recovered/snd_make_volumes.c (blob 00f75351df87540eb8ffee61084fa68b4e14d7ec), replacing emitting assembly with C. Ten US calls enter the unique body between snd_SetPlaybackMode and snd_AdjustVolToGroup. The former confirms the GP-relative mode flag; sndPanCoefficients views the native gPanTable.",
+      "forced_match": [
+        "register bindings for output, channel products, samples and magnitudes",
+        "empty constraints for pan, sample and branch-local quotient lifetimes",
+        "byte indexing into the gPanTable alias"
+      ],
+      "unowned_alignment_pad": {"bytes": 12}
+    },
+    {
       "name": "snd_AdjustVolToGroup",
       "source_path": "src/recovered/snd_adjust_vol_to_group.c",
       "source_project": "sf3_reconstruction",

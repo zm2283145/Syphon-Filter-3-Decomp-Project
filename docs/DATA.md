@@ -146,6 +146,15 @@ The remaining 25 runs (280 bytes) are zero-filled. Some coincide with
 section tails, but zero contents alone do not identify a source object.
 They remain in the denominator without credit.
 
+For example, both private LIBGTE RATAN members (4.4 and 4.5) have a
+2,064-byte `.data` section at the matching `ratan_tbl` anchor. Neither
+names an object in the last 12 bytes at `0x8011A560`. The section size
+alone does not extend the 2,052-byte table. Likewise, the 4.4 LIBCD BIOS
+`.rdata` member at `0x8010EBD0` has references to offset 420 (the last
+string before the switch) and 432 (the five-entry jump table), not the
+four intervening bytes at offset 428. No tracked linker binding identifies
+an object inside the 144 bytes after `jtbl_8010C1B8` either.
+
 ## Display defaults embedded in text
 
 SF2 `c98527cc` identifies three display words after a return and its
