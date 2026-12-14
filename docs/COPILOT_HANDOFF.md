@@ -1,5 +1,14 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## US 989snd global-pointer switches after b1541071
+
+`StoreMyGP`, `MyGP` and `TheirGP` add 56 hand-written assembly bytes
+between `EnableEvent` and `OpenEvent`. SF3 `snd_StartSoundSystem` saves
+the driver base; `snd_SoundTickHandler` brackets its callback with the
+other two routines. Existing data owners `D_80120D10` and `D_80120D14`
+remain unchanged. No C or PsyQ archive match is claimed for these routines.
+US MAIN is 818,880 / 846,536 (96.73%); overall 1,119,452 / 1,150,180 (97.33%).
+
 ## US edge validation after a0e7d96f
 
 `iEdgeValidate` adds 3,956 forced MAIN C bytes at `0x800BD764`. The call

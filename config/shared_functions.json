@@ -59923,6 +59923,48 @@
         "Use separate byte cursors and explicit row offsets for points and probes",
         "Use separate vector aliases within mEdgeDetectionInfo"
       ]
+    },
+    {
+      "name": "StoreMyGP",
+      "address": "0x80108024",
+      "size": 16,
+      "source_path": "src/asm/snd_store_my_gp.s",
+      "linker_symbols": {"gMyGP": "0x80120D10"},
+      "target_sha256": "a8115b29fb5f67ed975b09fda372272a94773a3cce33b25231b93e87e322c1c1",
+      "source_project": "sf2",
+      "source_commit": "f5bb723d2e0cb40e11da006ca5f0928a2e9f8f98",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "Frameless 989snd leaf stores the incoming $gp register itself using $at, not an ABI argument. Called by snd_StartSoundSystem at 0x800FD004.",
+      "source_provenance": "Unchanged MIT SF2 main-b source. SF3 sdk_ranges identifies the 989SND entry after EnableEvent; D_80120D10 is the first of two words before gPanTable."
+    },
+    {
+      "name": "MyGP",
+      "address": "0x80108034",
+      "size": 24,
+      "source_path": "src/asm/snd_my_gp.s",
+      "linker_symbols": {
+        "gMyGP": "0x80120D10",
+        "gTheirGP": "0x80120D14"
+      },
+      "target_sha256": "eb477781af4846002c8e3381a875f21a1e433aee88c428add1006476fe36aa39",
+      "source_project": "sf2",
+      "source_commit": "f5bb723d2e0cb40e11da006ca5f0928a2e9f8f98",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "Frameless 989snd callback entry saves the caller's $gp via $at and replaces $gp itself with the driver's saved base. Called by snd_SoundTickHandler at 0x801078BC.",
+      "source_provenance": "Unchanged MIT SF2 main-b source. SF3 sdk_ranges identifies this 989SND entry; both data addresses agree with the adjacent save and restore routines."
+    },
+    {
+      "name": "TheirGP",
+      "address": "0x8010804C",
+      "size": 16,
+      "source_path": "src/asm/snd_their_gp.s",
+      "linker_symbols": {"gTheirGP": "0x80120D14"},
+      "target_sha256": "362636ea3dca01b32c55760c91c3f7b05cbddc5699d9155e39a20be5349e9f94",
+      "source_project": "sf2",
+      "source_commit": "f5bb723d2e0cb40e11da006ca5f0928a2e9f8f98",
+      "hand_written_assembly": true,
+      "hand_written_evidence": "Frameless 989snd leaf uses $gp as both address temporary and destination, restoring the caller's small-data base. Called by snd_SoundTickHandler at 0x80107A68.",
+      "source_provenance": "Unchanged MIT SF2 main-b source. SF3 sdk_ranges identifies this 989SND entry before OpenEvent; D_80120D14 is the second word before gPanTable."
     }
   ]
 }
