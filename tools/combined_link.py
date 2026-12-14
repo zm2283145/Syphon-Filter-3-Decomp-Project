@@ -20,6 +20,8 @@ GP = 0x80121938
 # Startup clears [0x801221D8,0x80146950). Only allocate supported views.
 # The two player records have stride 0x594 (cas_process, collision_gobj2_hot_boxes).
 RUNTIME = {
+    "gControllerSendBuf": (0x80122254, 2 * 2),
+    "gControllerSendFlag": (0x80122258, 2),
     "ssScriptFlag2": (0x80122278, 1),
     "gLevelGameObjCount": (0x801222B4, 4),
     "gObjectives": (0x801222C0, 4),
@@ -27,16 +29,20 @@ RUNTIME = {
     "generatorInfo": (0x80122308, 4),
     "gExeTick": (0x80122354, 4),
     "gMultiPlayerFlag": (0x80122374, 1),
+    "gLevelReady": (0x80122378, 1),
     "gDifficultyHard": (0x80122388, 1),
+    "gMissionFailed": (0x80122390, 1),
     "gTerrSectorCount": (0x801223B0, 4),
     "gNPCGeneratorCount": (0x801223B4, 4),
     "gSystemTick": (0x801223B8, 4),
     "gTerrSector": (0x801223D0, 4),
+    "D_801223DC": (0x801223DC, 1),
     "gCheatInfo": (0x801223F4, 4),
     "sf3_level_timer_target_word": (0x80122414, 4),
     "mCASDelayGobjID": (0x80122440, 2),
     "mCASDelayTime": (0x80122444, 4),
     "mCASDelayStartTime": (0x80122448, 4),
+    "particleTaserState": (0x80122514, 2),
     "particleGroupPool": (0x8012255C, 4),
     "numGroups": (0x80122570, 2),
     "npcGetActiveIndex": (0x80122590, 4),
@@ -44,6 +50,8 @@ RUNTIME = {
     "npcCombatVisibilityOverride": (0x801225DC, 4),
     "generatorSlotID": (0x80122610, 2),
     "D_80122654": (0x80122654, 4),  # SysInitSound's bank pointer
+    "D_8012270C": (0x8012270C, 8),
+    "sf_text_window_rect": (0x80122714, 8),
     "mNextUpdate": (0x8012271C, 4),
     "gTextCamera": (0x80122720, 4),
     "ssSubtitleFrames": (0x80122734, 4),
@@ -54,9 +62,12 @@ RUNTIME = {
     "ssThis": (0x80122770, 4),
     "ssScriptCount": (0x80122774, 2),
     "ssCurrentScript": (0x8012277C, 4),
+    "sf3_xa_callback_context_word": (0x801227A4, 4),
+    "sf3_xa_callback_argument_word": (0x801227A8, 4),
     "gPointSourceArray": (0x80123338, 10 * 44),
     "gCameraArray": (0x80123660, 5 * 480),
     "gDisplayInterruptPool": (0x80123FC0, 12 * 12),
+    "mVibInstr": (0x8012627C, 6 * 16),
     # SysInit clears 100 entries at a 28-byte stride; SysPostMessage indexes +4.
     "sysMsgQueue": (0x80129520, 4),
     "sf3_sys_messages": (0x80129524, 100 * 28),
@@ -78,6 +89,7 @@ RUNTIME = {
     "gCobjDummySector_Gobj": (0x80139C04, 64),
     "losAnimFace": (0x80139C70, 40),
     "tempAnimFace": (0x80139C98, 40),
+    "gHotboxQueue": (0x8013ABA8, 30 * 16),
     "mTextSpriteCache": (0x8013AD88, 175 * 16),
     "mStringCache": (0x8013B878, 64 * 28),
     "mWindowList": (0x8013BF78, 8 * 24),
@@ -88,12 +100,20 @@ RUNTIME = {
     "GsIDMATRIX2": (0x80141430, 32),
     "GsWSMATRIX": (0x80141450, 32),
     "gChannelStatus": (0x80145AC0, 24 * 72),
+    "gAutoFreeState": (0x80146258, 24),
+    "gEnvelopeStatus": (0x80146270, 24 * 2),
+    "gEventList": (0x801462A0, 32 * 36),
+    "gSRAMFreeNodeStorage": (0x80146720, 17 * 24),
+    "_spu_RQ": (0x8014690C, 20),
 }
 POINT_FIELDS = {
     "D_8012333C": 4, "D_80123340": 8, "D_80123348": 16,
     "D_80123364": 44, "D_80123368": 44 + 4, "D_80123374": 44 + 16,
 }
 ALIASES = {
+    "gHotboxQueueCount": "sf3_game_init_word",
+    "gSoundTickCount": "sf_sound_tick_word",
+    "g_sndproc_XATickProc": "sf3_xa_tick_handler_word",
     "sf3_xa_frame_callback_entry": "iSndXAFrameCB",
     "sf3_auto_reverb_call_view": "snd_AutoReverb",
     "gRadioModeFar": "gSysInfo",
@@ -352,6 +372,9 @@ SDK_REFERENCES = {
     "_spu_FsetRXXa": ("LIBSPU.LIB", {"_spu_RXX", "_spu_mem_mode", "_spu_mem_mode_plus",
                                      "_spu_mem_mode_unit", "_spu_mem_mode_unitM"}),
     "SpuSetReverbModeDepth": ("LIBSPU.LIB", {"_spu_RXX", "_spu_rev_attr"}),
+    "SpuSetKey": ("LIBSPU.LIB", {"_spu_RXX", "_spu_env", "_spu_RQ", "_spu_RQmask",
+                                  "_spu_RQvoice", "_spu_keystat"}),
+    "_SpuSetAnyVoice": ("LIBSPU.LIB", {"_spu_RXX", "_spu_env", "_spu_RQ", "_spu_RQmask"}),
     **{name: ("LIBSPU.LIB", {"_spu_RXX"}) for name in (
         "SpuSetCommonCDMix", "SpuSetCommonCDReverb", "SpuSetCommonCDVolume",
         "SpuSetVoiceVolume", "SpuSetCommonMasterVolume", "SpuGetVoiceEnvelope",
@@ -360,6 +383,7 @@ SDK_REFERENCES = {
 
 
 SDK_CALLS = {
+    "SpuSetReverbVoice": {"_SpuSetAnyVoice"},
     "rsin": {"sin_1"},
     "PadSetAct": {"_padSetAct"},
     "PadSetActAlign": {"_padSetActAlign"},
@@ -441,12 +465,18 @@ def sdk_object(row, routine):
     return code, relocations
 
 
-def check_matrix_storage(obj):
-    for name in ("GsIDMATRIX", "GsIDMATRIX2", "GsWSMATRIX"):
+SDK_STORAGE = {
+    ("LIBGS.LIB", "GS_123"): ("GsIDMATRIX", "GsIDMATRIX2", "GsWSMATRIX"),
+    ("LIBSPU.LIB", "SPU"): ("_spu_RQ",),
+}
+
+
+def check_sdk_storage(obj, names):
+    for name in names:
         symbol, = [k for k, (n, sec, off) in obj.xdefs.items()
                    if n == name and off is None and obj.sections[sec].name == ".bss"]
         if obj.uninitialized_sizes[symbol] != RUNTIME[name][1]:
-            raise ValueError(f"Wrong LIBGS allocation: {name}")
+            raise ValueError(f"Wrong SDK allocation: {name}")
 
 
 def sdk_inputs(matches, keys, data, private):
@@ -459,10 +489,12 @@ def sdk_inputs(matches, keys, data, private):
     if private:
         root = Path(os.environ.get("SF_PSYQ_LIB", ROOT / "../../sdk/4.4/lib"))
         table = match_sdk.library_routines(root)
-        member, = [m for m in psyq_lib.parse_lib((root / "LIBGS.LIB").read_bytes()) if m.name == "GS_123"]
-        check_matrix_storage(member.obj)
+        for (library, module), symbols in SDK_STORAGE.items():
+            member, = [m for m in psyq_lib.parse_lib((root / library).read_bytes()) if m.name == module]
+            check_sdk_storage(member.obj, symbols)
     addresses = {r["symbol"]: r["address"] for r in data if r["recovered"] and "address" in r}
-    addresses["GsIDMATRIX"] = RUNTIME["GsIDMATRIX"][0]
+    for symbols in SDK_STORAGE.values():
+        addresses.update({name: RUNTIME[name][0] for name in symbols})
     addresses.update({r["symbol"]: int(r["address"], 16) for r in rows})
     objects, interface, names = [], {}, set()
     for row in rows:

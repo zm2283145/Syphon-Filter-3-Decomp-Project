@@ -117,6 +117,13 @@ own exports. The SDK calls and their data providers must all survive
 the combined link. Script command names that refer to those dependencies
 do not earn partial credit for the command table.
 
+`SpuSetKey` and `_SpuSetAnyVoice` share `_spu_RQ`, a 20-byte BSS
+declaration from LIBSPU's `SPU` member. The latter's biased address uses
+the original negative addend, not a second allocation. The sound tick
+uses 24 auto-free bytes and 24 envelope halfwords. `snd_InitEventEngine`
+clears 32 events of 36 bytes and `snd_SRAMInitMalloc` clears 17 nodes
+of 24 bytes. The controller switch uses six 16-byte vibration records.
+
 Other multi-section objects, unconverted SDK members, relocatable BNRs (including
 on-disc-only `OBJ_SCEN`), level scripts and the opaque span receive no
 combined credit from isolated checks.

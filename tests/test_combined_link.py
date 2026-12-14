@@ -6,7 +6,7 @@ from pathlib import Path
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from combined_link import (Object, Table, check_matrix_storage, closed, complete_tables, data_views,
+from combined_link import (Object, Table, check_sdk_storage, closed, complete_tables, data_views,
                            referenced_symbols, sdk_object, sdk_payload, share_vector, switch_table,
                            verify_completion)
 from elf32 import read_elf, write_text_elf
@@ -24,14 +24,15 @@ class CombinedLinkTests(unittest.TestCase):
         for i, name in enumerate((b"GsIDMATRIX", b"GsIDMATRIX2", b"GsWSMATRIX"), 1):
             records.extend(struct.pack("<BHHIB", 48, i, 7, 32, len(name)) + name)
         obj = parse_obj(records + b"\0")
-        check_matrix_storage(obj)
+        names = ("GsIDMATRIX", "GsIDMATRIX2", "GsWSMATRIX")
+        check_sdk_storage(obj, names)
         obj.uninitialized_sizes[2] = 16
         with self.assertRaises(ValueError):
-            check_matrix_storage(obj)
+            check_sdk_storage(obj, names)
         obj.uninitialized_sizes[2] = 32
         obj.sections[7].name = ".data"
         with self.assertRaises(ValueError):
-            check_matrix_storage(obj)
+            check_sdk_storage(obj, names)
 
     def test_inline_declaration_is_not_a_relocation(self):
         elf = dict(sections=[dict(type=9, data=struct.pack("<II", 0, 2 << 8 | 5)),
