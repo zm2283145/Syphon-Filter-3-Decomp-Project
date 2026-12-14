@@ -70,6 +70,20 @@ two players' controller records, the bank pointer used by `SysInitSound`
 and `GlSectorInfo` in `gte_los_loop.c`. Queue storage alone does not link
 `SysPostMessage`: both dispatch tables still need their callback providers.
 
+MAIN can use another name for a `D_XXXXXXXX` data export only when the
+address in that label is both the beginning of the recovered data unit and
+the actual symbol location. Automatic views require one consistent address
+across all candidate uses and disappear if the defining object drops out.
+This does not turn arbitrary offsets, code addresses or holes into providers.
+
+Runtime storage follows the pointer and record accesses in the sources:
+`NPCInit` clears 11 list entries, `NPCFindGeneratorPath` scans five slots,
+`CobjInit` indexes 115 collision records and initializes the two dummy
+sectors and face buffers. The common table loader caps the item table at
+40 records of 36 bytes, and `snd_InitVoiceAllocator` clears 24 channels
+at a 72-byte stride. These are link-time storage views, not recovered
+initialized data or claims about the original declaration names.
+
 Other multi-section objects, unconverted SDK members, relocatable BNRs (including
 on-disc-only `OBJ_SCEN`), level scripts and the opaque span receive no
 combined credit from isolated checks.

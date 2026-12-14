@@ -20,29 +20,62 @@ GP = 0x80121938
 # The two player records have stride 0x594 (cas_process, collision_gobj2_hot_boxes).
 RUNTIME = {
     "gLevelGameObjCount": (0x801222B4, 4),
+    "gObjectives": (0x801222C0, 4),
+    "generatorInfo": (0x80122308, 4),
     "gExeTick": (0x80122354, 4),
     "gMultiPlayerFlag": (0x80122374, 1),
+    "gTerrSectorCount": (0x801223B0, 4),
     "gSystemTick": (0x801223B8, 4),
+    "gTerrSector": (0x801223D0, 4),
     "mCASDelayGobjID": (0x80122440, 2),
     "mCASDelayTime": (0x80122444, 4),
     "mCASDelayStartTime": (0x80122448, 4),
     "particleGroupPool": (0x8012255C, 4),
     "numGroups": (0x80122570, 2),
+    "npcGetActiveIndex": (0x80122590, 4),
+    "generatorSlotID": (0x80122610, 2),
     "D_80122654": (0x80122654, 4),  # SysInitSound's bank pointer
+    "ssSubtitleFrames": (0x80122734, 4),
+    "ssCurrentEvent": (0x80122738, 2),
     "ssLevelScript": (0x80122764, 4),
+    "ssData": (0x8012276C, 4),
+    "ssThis": (0x80122770, 4),
     "ssCurrentScript": (0x8012277C, 4),
     # SysInit clears 100 entries at a 28-byte stride; SysPostMessage indexes +4.
     "sysMsgQueue": (0x80129520, 4),
     "sf3_sys_messages": (0x80129524, 100 * 28),
+    "sf_use_item_list_npc": (0x8012D5BC, 4 + 2 * 8 * 2),
     "gPlayerInfo": (0x8012D79C, 0x594),
     "gPlayer2Info": (0x8012DD30, 0x594),
     "gSysInfo": (0x8012E2C4, 4),
     "sf3_game_sys_table_slot": (0x8012E2C8, 4),
     "mJoyBtnInfo": (0x8012FDD4, 2 * 8 * 16 * 24),
+    "gWeaponInfo": (0x80132B70, 40 * 36),
+    "genData": (0x8013843C, 5 * 4),
+    "npcList": (0x80138460, 11 * 4),
+    "npcActiveIQ": (0x801384C8, 5 * 64),
+    "mCobjInfoAllocation": (0x80138A84, 115 * 20),
+    "gCobjDummySector_RotBox": (0x80139B6C, 64),
     "D_80139BAC": (0x80139BAC, 20),  # GlSectorInfo in gte_los_loop.c
+    "tempAnimFaceVertices": (0x80139BE4, 4 * 4 * 2),
+    "gCobjDummySector_Gobj": (0x80139C04, 64),
+    "losAnimFace": (0x80139C70, 40),
+    "tempAnimFace": (0x80139C98, 40),
     "mStringCache": (0x8013B878, 64 * 28),
+    "gChannelStatus": (0x80145AC0, 24 * 72),
 }
 ALIASES = {
+    "sf3_script_data_word": "ssData",
+    "sf3_script_this_word": "ssThis",
+    "D_80138460": "npcList",
+    "gameObjectsInfo_far": "InitGlobal_80121BFC",
+    "gGobjArray_far": "InitGlobal_80121C00",
+    "D_8012D79C": "gPlayerInfo",
+    "sf3_joystick_actor_0": "gPlayerInfo",
+    "sf3_joystick_actor_1": "gPlayer2Info",
+    "gLockoutEventProcessing": "sf3_event_processing_lock_word",
+    "gTransferDoneCallback": "sf3_sound_transfer_callback",
+    "sndPanCoefficients": "gPanTable",
     "sf3_sdk_memset": "memset",
     "mCollisionDetectorOffset": "D_8010D760",
     "iCollisionZeroVector": "D_8010E1BC",
@@ -334,6 +367,32 @@ def sdk_inputs(matches, keys, data, private):
     return objects, interface, names
 
 
+def data_views(objects):
+    """Bind consistent MAIN references only to exported, address-labelled data units."""
+    owners = {}
+    exports = set()
+    uses = defaultdict(set)
+    for obj in objects:
+        exports.update(obj.exports)
+        for name, address in obj.imports.items():
+            uses[name].add(address)
+        for unit in obj.units:
+            if unit["kind"] != "data":
+                continue
+            address = unit["address"]
+            label = f"D_{address:08X}"
+            if unit["symbol"] == label and obj.exports.get(label) == address:
+                owners[address] = label
+    views = {}
+    for name, addresses in uses.items():
+        if len(addresses) != 1 or name in exports or name in ALIASES or name in RUNTIME:
+            continue
+        address, = addresses
+        if address in owners:
+            views[name] = owners[address]
+    return views
+
+
 def closed(objects, resident, aliases=None):
     """Drop missing/wrong providers transitively; mutually dependent groups can stay."""
     active = {obj.start: obj for obj in objects}
@@ -406,7 +465,7 @@ def trimmed(obj):
 
 def link(target, objects, resident, image, base):
     runtime = RUNTIME if target == "MAIN" else {}
-    aliases = ALIASES if target == "MAIN" else {}
+    aliases = {**ALIASES, **data_views(objects)} if target == "MAIN" else {}
     definitions = {k: v[0] for k, v in runtime.items()}
     group = closed(objects, {**resident, **definitions}, aliases)
     if not group:

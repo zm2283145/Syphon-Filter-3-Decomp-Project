@@ -6,7 +6,7 @@ from pathlib import Path
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from combined_link import (Object, Table, closed, complete_tables, sdk_object,
+from combined_link import (Object, Table, closed, complete_tables, data_views, sdk_object,
                            sdk_payload, share_vector, switch_table, verify_completion)
 from elf32 import read_elf, write_text_elf
 
@@ -16,6 +16,21 @@ def obj(address, name, imports):
 
 
 class CombinedLinkTests(unittest.TestCase):
+    def test_native_data_view_requires_unique_use_and_exact_exported_unit(self):
+        caller = obj(8, "caller", {"view": 16, "inside": 20})
+        owner = obj(16, "D_00000010", {"storage": 32})
+        owner.units = [dict(kind="data", symbol="D_00000010", address=16)]
+        group = [caller, owner]
+        aliases = data_views(group)
+        self.assertEqual(aliases, {"view": "D_00000010"})
+        self.assertEqual(closed(group, {}, aliases), [])
+        self.assertEqual(data_views(group + [obj(24, "other", {"view": 32})]), {})
+        owner.units[0]["kind"] = "code"
+        self.assertEqual(data_views(group), {})
+        owner.units[0]["kind"] = "data"
+        owner.exports.clear()
+        self.assertEqual(data_views(group), {})
+
     def test_switch_only_counts_contiguous_relocations_and_complete_owners(self):
         owner = dict(name="table", address=32, size=12, recovered=True, section="rdata",
                      target_sha256=hashlib.sha256(b"abcdefghijkl").hexdigest())
