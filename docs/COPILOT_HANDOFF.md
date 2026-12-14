@@ -1,5 +1,13 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## US ParticleTracer after 70447817
+
+`ParticleTracer` at `0x800713D0` adds 2,196 forced C bytes. The SF2 Matcher F
+source needs two different player field offsets and SF3-specific ID checks.
+The four separate comparisons account for the additional word. Both typed
+aliases and the empty scheduling barrier are disclosed; the following 12
+assembler fill bytes are not credited. MAIN forced C: 49 routines, 130,156 bytes.
+
 ## US LIBCD BIOS after 4659f49d
 
 The [private LIBCD entry](SDK.md#libcd-bios-private-entry) adds 1,380 SDK

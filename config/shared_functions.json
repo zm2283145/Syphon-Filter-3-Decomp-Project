@@ -696,6 +696,46 @@
       "unowned_alignment_pad": {"bytes": 8}
     },
     {
+      "name": "ParticleTracer",
+      "address": "0x800713D0",
+      "size": 2196,
+      "source_path": "src/recovered/particle_tracer.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gPlayerInfo,sf_gPlayer2Info,MenuGlobal_80120906,gWeaponInfo,D_8012FBDC,D_8012FBEC"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gameObjectsInfo": "0x80121BFC",
+        "gPlayerInfo": "0x8012D79C",
+        "sf_gPlayer2Info": "0x8012DD30",
+        "GTEMath_VectorNormal": "0x80010B14",
+        "EGSDisplayBuildLineF": "0x80012D8C",
+        "gWeaponInfo": "0x80132B70",
+        "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027D88",
+        "rand": "0x800F6F60",
+        "EGSDisplayBuildLineG": "0x80012D54",
+        "MenuGlobal_80120906": "0x80123666",
+        "tracerGroup": "0x8012250C",
+        "shellGroup": "0x8012252C",
+        "particleAddPoly": "0x8006EE44",
+        "numActiveParticles": "0x80122558",
+        "WeaponGetTip": "0x80065980",
+        "particleFloorY": "0x80122520",
+        "ParticlePoolAllocate": "0x8006F2F4",
+        "D_8012FBDC": "0x80133200",
+        "D_8012FBEC": "0x80133210"
+      },
+      "target_sha256": "535298442f2036b3d50ce039699b4a102535af1b70f4ab1ac2894b28904d4854",
+      "source_project": "sf2",
+      "source_commit": "a508e69be8e3f5601e9282c8d54e68e7ec5c4864",
+      "source_provenance": "MIT SF2 Matcher F ParticleTracer with SF3 player offsets and ID tests. Existing SF3 callers name this entry between ParticleUpdateTaser and sf_func_80071C64. Native address pairs bind both 16-byte vectors immediately before fireLightPos.",
+      "forced_match": ["empty_asm_barrier", "duplicate_extern_alias"],
+      "unowned_alignment_pad": {"bytes": 12}
+    },
+    {
       "name": "sf_func_80071C64",
       "address": "0x80071C64",
       "size": 996,
