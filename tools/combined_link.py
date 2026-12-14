@@ -63,6 +63,7 @@ RUNTIME = {
     "relocHog": (0x801222E8, 4),
     "gameObjectsModelInfo": (0x801222EC, 4),
     "generatorInfo": (0x80122308, 4),
+    "gLevelAlerted": (0x8012230C, 1),
     "Sf3CameraGlobal1": (0x8012231C, 4),
     "gCameraList": (0x80122320, 8),
     "Sf3CameraGlobal3": (0x80122328, 4),
@@ -75,6 +76,7 @@ RUNTIME = {
     "gSaveContinueFlag": (0x8012236C, 4),
     "gMultiPlayerFlag": (0x80122374, 1),
     "gLevelReady": (0x80122378, 1),
+    "gSneakFailObjID": (0x8012237C, 2),
     "gDifficultyHard": (0x80122388, 1),
     "targetDistanceLimit": (0x80122384, 4),
     "gPlayerArmor": (0x801223C0, 4),
@@ -93,10 +95,12 @@ RUNTIME = {
     "gLevelIsGabe": (0x801223FC, 2 * 4),
     "gLevelIsCarryover": (0x80122404, 2 * 4),
     "sf3_level_timer_target_word": (0x80122414, 4),
+    "gSectorMap": (0x80122418, 4),
     "gPlayerRadioFlag": (0x80122420, 1),
     "mSndFarSoundsEnabled": (0x80122428, 1),
     "gLevData": (0x80122430, 4),
     "gUsingSndBigFire": (0x80122438, 1),
+    "gParachuteSystemGobjID": (0x8012243C, 4),
     "mCASDelayGobjID": (0x80122440, 2),
     "mCASDelayTime": (0x80122444, 4),
     "mCASDelayStartTime": (0x80122448, 4),
@@ -190,13 +194,18 @@ RUNTIME = {
     "D_8012258C": (0x8012258C, 2),
     "npcGetActiveIndex": (0x80122590, 4),
     "pathInfo": (0x80122598, 4),
+    "deactivatedIDTick": (0x8012259C, 4),
     "npcReturnEnemyNPCIDIndex": (0x801225A0, 1),
+    "NPCPopRemoveID": (0x801225A8, 2),
     "pointActionMoveMode": (0x801225AC, 2),
     "npcDeathfallScreamFlag": (0x801225B8, 1),
     "msggameDamageSenderID": (0x801225C8, 2),
+    "NPCEndActivationFlag": (0x801225CC, 1),
     "npcCluelessVisibilityOverride": (0x801225D8, 4),
     "npcCombatVisibilityOverride": (0x801225DC, 4),
     "aimID": (0x801225E0, 2),
+    "NPCPopAddID": (0x801225E4, 2),
+    "D_801225E8": (0x801225E8, 4),
     "generatedID": (0x801225F8, 2),
     "npcGrenadeLandedCheck": (0x80122600, 1),
     "sf_npc_threat_limit_8012260C": (0x8012260C, 2),
@@ -293,6 +302,8 @@ RUNTIME = {
     "sysMsgQueue": (0x80129520, 4),
     "sf3_sys_messages": (0x80129524, 100 * 28),
     "gMovieInfo": (0x8012AB70, 24),
+    # SysStall appends ".OVL" to MENU, MENU2 or MOVIE, including the NUL.
+    "gStallName": (0x8012AB88, 10),
     "gMovieStartSector": (0x8012AB98, 27 * 4),
     "gMovieEndSector": (0x8012AC04, 27 * 4),
     "gMoveRequests": (0x8012AC70, 30 * 4),
@@ -348,8 +359,11 @@ RUNTIME = {
     # Two 52-byte strides, each with a leading flag before its point source.
     "mPointSrcLights": (0x80136970, 2 * 52),
     "sf_npc_face_direction_delta_801369d8": (0x801369D8, 3 * 4),
+    "target": (0x80136A18, 5 * 512),
+    "moveCASInfo": (0x80137418, 5 * 416),
     "pcPos": (0x80137C38, 16),
     "npcPos": (0x80137C48, 16),
+    "moveInfo": (0x80137C6C, 5 * 400),
     "genData": (0x8013843C, 5 * 4),
     "mLosOverride": (0x80138450, 4 * 4),
     "npcList": (0x80138460, 11 * 4),
@@ -361,6 +375,7 @@ RUNTIME = {
     "sf3_npc_hook_first": (0x80138640, 4),
     "D_80138644": (0x80138644, 16),
     "damagePacketList": (0x80138654, 16 * 32),
+    "mGasDamageInfo": (0x80138854, 0x24),
     "mSndBankList": (0x80138878, 6 * 4),  # Through the menu bank at index 5.
     "mSndCallbackInfo": (0x801388A0, 3 * 16),
     "mLoopSongUpdateList": (0x801388D0, 8 * 28),
@@ -394,6 +409,8 @@ RUNTIME = {
     "mElectrocuteCurrent12": (0x80139DE0, 32),
     "mAnimateAimListInfo": (0x80139E00, 7 * 100),
     "sfTuCameraCache": (0x8013A0BC, 16),
+    # Uncredited reservation up to the next live array, not a recovered capacity.
+    "gSHArray": (0x8013A0CC, 0x8013A2C0 - 0x8013A0CC),
     "gVRAMMap": (0x8013A2C0, 2 * 33 * 16),
     "gTexturePageMap": (0x8013A6E0, 2 * 32),
     "sf3_stream_requests": (0x8013A770, 30 * 36),
@@ -529,6 +546,15 @@ RUNTIME_FIELDS = {
     },
 }
 ALIASES = {
+    "sf3ObjParaMainWord8012243C": "gParachuteSystemGobjID",
+    "gSneakFailObjID_far": "gSneakFailObjID",
+    "mDamageDestroyedCallback": "sf_damage_destroyed_callback_word",
+    "sf_sys_menu_stall_alt_name_80121BD8": "D_80121BD8",
+    "sf_sys_menu_stall_name_80121BE0": "D_80121BE0",
+    "gMovieStallToken": "D_80121BE8",
+    "gasCloudSoundID": "D_80121EC8",
+    "arenaDamageOrigin": "D_801227AC",
+    "iDamageTerrainType18": "DamageExplosion",
     "gSpecialNPCTable": "gLevelNpcStrings",
     "targetFilter": "Sf3TargetMarkerRole",
     "targetMultiplayer": "gMultiPlayerFlag",
@@ -2225,6 +2251,7 @@ INIT_IMPORTS = {
     "D_80169290": "InitFunction_0A790",
 }
 INIT_ALIASES = {
+    "D_80137C6C": "moveInfo",
     "Sf3InitNpcGlobalRole": "levelHmdBlocks",
     "initBuffer_8012D3C8": "levelHmdBlocks",
     "InitCallee_8002DF84": "LevelLoadHMD",
@@ -2283,6 +2310,7 @@ LEVEL_ALIASES = {
         "sf3_fog_africa2_shake": "D_80151168",
     },
     "ARENA1": {
+        "losMaxDistance": "losEndPointZ",
         "sf3_fog_arena1_word_1188": "D_80151AD8",
         "sf3_fog_arena1_word_118C": "D_80151ADC",
         "sf3_fog_arena1_word_1190": "D_80151AE0",
@@ -2297,19 +2325,31 @@ LEVEL_ALIASES = {
 
 AFRICA2_INIT = {"LevelCreateGOBJ", "PathSetupEX"}
 BOULDER = "SF3FOG_Africa2BoulderDispatch"
+ARENA_DAMAGE = "MultiPlayerDamageRadius"
 
 
-def check_boulder_slot(main):
-    callers = [obj for obj in main if "D_80150998" in obj.imports]
-    if (len(callers) != 1 or callers[0].exports.get("gDispatchFunctions") != 0x8010F0F0
-            or callers[0].imports["D_80150998"] != 0x80150998):
-        raise ValueError("Invalid MAIN to AFRICA2 dispatch dependency")
-    elf = read_elf(callers[0].path)
-    sites = [(section["name"], offset, info & 255) for section in elf["sections"]
-             if section["type"] == 9 for offset, info in struct.iter_unpack("<II", section["data"])
-             if elf["symbols"][info >> 8]["name"] == "D_80150998"]
-    if sites != [(".rel.data", 112 * 4, 2)]:
-        raise ValueError("Expected one R_MIPS_32 at dispatch class 112")
+def check_mission_imports(main):
+    for symbol, target, owner, start, site in (
+            ("D_80150998", 0x80150998, "gDispatchFunctions", 0x8010F0F0, (".rel.data", 112 * 4, 2)),
+            (ARENA_DAMAGE, 0x80151680, "DamageExplosion", 0x8008EBFC, (".rel.text", 0x194, 4))):
+        callers = [obj for obj in main if symbol in obj.imports]
+        if (len(callers) != 1 or callers[0].exports.get(owner) != start
+                or callers[0].imports[symbol] != target):
+            raise ValueError(f"Invalid mission import: {symbol}")
+        elf = read_elf(callers[0].path)
+        relocs = [(section["name"], offset, info & 255, elf["symbols"][info >> 8]["name"])
+                  for section in elf["sections"] if section["type"] == 9
+                  for offset, info in struct.iter_unpack("<II", section["data"])]
+        sites = [r[:3] for r in relocs if r[3] == symbol]
+        if sites != [site]:
+            raise ValueError(f"Incorrect mission relocation: {symbol}")
+        if symbol == ARENA_DAMAGE:
+            text, = [s["data"] for s in elf["sections"] if s["name"] == ".text"]
+            if (callers[0].imports.get("gMultiPlayerFlag") != 0x80122374
+                    or (".rel.text", 0x154, 5, "gMultiPlayerFlag") not in relocs
+                    or (".rel.text", 0x158, 6, "gMultiPlayerFlag") not in relocs
+                    or struct.unpack_from("<I", text, 0x160)[0] != 0x10400010):
+                raise ValueError("Missing multiplayer gate on ARENA1 call")
 
 
 def check_hmd_lists(image):
@@ -2319,7 +2359,7 @@ def check_hmd_lists(image):
             raise ValueError(f"Invalid LevelLoadHMD name list at {address:#x}")
 
 
-def init_imports(main, init, resident, aliases, africa2=()):
+def init_imports(main, init, resident, aliases, africa2=(), arena1=()):
     """Keep reverse edges only when all participating images close together."""
     def exports(group):
         return {name: address for obj in group for name, address in obj.exports.items()}
@@ -2331,6 +2371,8 @@ def init_imports(main, init, resident, aliases, africa2=()):
     edges = imports(init)
     if exports(africa2).get(BOULDER) == 0x80150998:
         edges["D_80150998"] = 0x80150998
+    if exports(arena1).get(ARENA_DAMAGE) == 0x80151680:
+        edges[ARENA_DAMAGE] = 0x80151680
     while edges:
         group = closed(main, {**resident, **edges}, aliases)
         providers = {**resident, **exports(group)}
@@ -2338,6 +2380,10 @@ def init_imports(main, init, resident, aliases, africa2=()):
         runtime = {k: v[0] for k, v in OVERLAY_RUNTIME["INIT"].items()}
         linked = closed(init, {**providers, **runtime}, INIT_ALIASES)
         available = imports(linked)
+        if ARENA_DAMAGE in edges and "DamageExplosion" in providers:
+            arena = closed(arena1, providers, LEVEL_ALIASES["ARENA1"])
+            if exports(arena).get(ARENA_DAMAGE) == edges[ARENA_DAMAGE]:
+                available[ARENA_DAMAGE] = edges[ARENA_DAMAGE]
         if "D_80150998" in edges and "gDispatchFunctions" in providers:
             providers.update({k: v for k, v in exports(linked).items() if k in AFRICA2_INIT})
             mission = closed(africa2, providers, LEVEL_ALIASES["AFRICA2"])
@@ -2602,10 +2648,10 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
                 **{k: v[0] for k, v in OVERLAY_RUNTIME["INIT"].items()}}
     possible.update({k: possible[v] for k, v in {**ALIASES, **main_views(main)}.items() if v in possible})
     init = overlay_literals.independent_leaves("INIT", init, closed(init, possible, INIT_ALIASES))
-    africa_file, = [file for file in bases if Path(file).stem == "AFRICA2"]
-    africa2 = inputs(africa_file)
-    check_boulder_slot(main)
-    reverse = init_imports(main, init, providers, {**ALIASES, **main_views(main)}, africa2)
+    missions = {Path(file).stem: inputs(file) for file in bases if Path(file).stem in ("AFRICA2", "ARENA1")}
+    check_mission_imports(main)
+    reverse = init_imports(main, init, providers, {**ALIASES, **main_views(main)},
+                           missions["AFRICA2"], missions["ARENA1"])
     names, resident = link("MAIN", main, {**interface, **reverse}, original, 0x80010000 - 2048, boundaries)
     required = set(SDK_REFERENCES).union(SDK_CALLS, *SDK_CALLS.values(), PADIF_DATA, PADIF_CALLS)
     required.update(CDREAD_DATA, CDREAD_CALLS, {"CdRead", "CdReadSync"})
@@ -2622,9 +2668,10 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
         base = bases[file]
         image = images[file] if images is not None else None
         check_overlay_runtime(Path(file).stem, base, layout["files"][file]["sections"], image)
-        objects = init if file == init_file else africa2 if file == africa_file else inputs(file)
+        bank = Path(file).stem
+        objects = init if file == init_file else missions.get(bank) or inputs(file)
         imports = resident
-        if file == africa_file:
+        if bank == "AFRICA2":
             imports = {**resident, **{k: v for k, v in init_exports.items() if k in AFRICA2_INIT}}
         if file == "BIN/MOVIE.OVL":
             cards, local, replay = movie_card_inputs(overlays, base, image is not None)
@@ -2647,8 +2694,10 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
             if any(exports.get(INIT_IMPORTS[k]) != v for k, v in reverse.items() if k in INIT_IMPORTS):
                 raise ValueError("MAIN import missing from final INIT link")
             init_exports = exports
-        if file == africa_file and "D_80150998" in reverse and exports.get(BOULDER) != reverse["D_80150998"]:
+        if bank == "AFRICA2" and "D_80150998" in reverse and exports.get(BOULDER) != reverse["D_80150998"]:
             raise ValueError("MAIN import missing from final AFRICA2 link")
+        if bank == "ARENA1" and ARENA_DAMAGE in reverse and exports.get(ARENA_DAMAGE) != reverse[ARENA_DAMAGE]:
+            raise ValueError("MAIN import missing from final ARENA1 link")
         names.update(linked)
     # Other overlays see only the first resident closure, never MOVIE's exports.
     final, exports = link("MAIN", main, {**interface, **reverse, **movie}, original, 0x80010000 - 2048, boundaries)

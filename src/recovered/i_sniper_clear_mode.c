@@ -31,7 +31,7 @@ void iSniperClearMode(uint8_t *gobj)
     extern void JoystickSetCamtrollerModeGrenade(uint8_t *gobj, int32_t a, int32_t b);
     extern void JoystickSetCamtrollerModeAim(uint8_t *gobj, int32_t a, int32_t b);
     extern void JoystickSetCamtrollerModeLook(uint8_t *gobj, int32_t a, int32_t b);
-    extern void PlayerRecordGrenadeTargetPointUponManualAimRelease(uint8_t *gobj);
+    extern void PlayerSniperShoot(uint8_t *gobj);
     extern void iSniperUpdateMode(uint8_t *gobj, int32_t mode);
     extern uint32_t sfSetMode(uint8_t *iface, int32_t mode) __asm__("InterfaceSetMode");
     uint8_t *state;
@@ -82,7 +82,7 @@ void iSniperClearMode(uint8_t *gobj)
         cleared = 1;
         break;
     case 7:
-        PlayerRecordGrenadeTargetPointUponManualAimRelease(gobj);
+        PlayerSniperShoot(gobj);
     case 8:
         JoystickSetCamtrollerModeGrenade(gobj, 0, 0);
         cleared = 1;

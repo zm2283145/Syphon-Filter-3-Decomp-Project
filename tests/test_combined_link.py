@@ -456,6 +456,15 @@ class CombinedLinkTests(unittest.TestCase):
         mission[0].imports["DamageGOBJDestroy"] = 48
         self.assertEqual(init_imports(main, init, {}, {}, mission), {})
 
+    def test_arena_damage_must_close_in_its_own_bank(self):
+        main = [obj(8, "DamageExplosion", {"MultiPlayerDamageRadius": 0x80151680}),
+                obj(16, "DamageGOBJ", {"DamageExplosion": 8})]
+        arena = [obj(0x80151680, "MultiPlayerDamageRadius", {"DamageGOBJ": 16})]
+        self.assertEqual(init_imports(main, [], {}, {}, arena1=arena), {"MultiPlayerDamageRadius": 0x80151680})
+        self.assertEqual(init_imports(main, [], {}, {}, africa2=arena), {})
+        arena[0].imports["LevelCreateGOBJ"] = 32
+        self.assertEqual(init_imports(main, [obj(32, "LevelCreateGOBJ", {})], {}, {}, arena1=arena), {})
+
     def test_alias_requires_the_underlying_linked_provider(self):
         group = [obj(8, "caller", {"view": 16}), obj(16, "storage", {"other": 32})]
         aliases = {"view": "storage"}

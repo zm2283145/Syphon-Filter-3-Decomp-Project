@@ -9,6 +9,8 @@
 
 void DamageExplosion(int32_t owner, int32_t *position, int32_t type)
 {
+    typedef struct { int32_t words[4]; } SfDamageVector;
+    extern const SfDamageVector D_8010D684, D_8010D694;
     extern uint8_t *gPlayerGobj1[] __asm__("gPlayerInfo");
     extern uint8_t *gPlayerGobj2[] __asm__("gPlayerInfo+0x594");
     extern uint8_t *gPlayerCamera1[] __asm__("gPlayerInfo+0xF8");
@@ -29,8 +31,8 @@ void DamageExplosion(int32_t owner, int32_t *position, int32_t type)
                              int32_t c);
     extern void GameCameraShakeStart(uint8_t *camera, int32_t a, int32_t b, int32_t c, int32_t *shake, int32_t d,
                                      int32_t *position);
-    int32_t velocity[4] = {0, 0x1000, 0, 0};
-    int32_t shake[4] = {3, 9, 3, 0};
+    SfDamageVector velocity = D_8010D684;
+    SfDamageVector shake = D_8010D694;
     int32_t hits;
     uint8_t big;
     int32_t inner;
@@ -77,12 +79,12 @@ void DamageExplosion(int32_t owner, int32_t *position, int32_t type)
     }
     NPCSoundGobj(1, owner, position, 32000);
     if (hits > 0 || !type)
-        ParticleExplosion(666, position, velocity, 4096, 1);
+        ParticleExplosion(666, position, velocity.words, 4096, 1);
     else
-        ParticleExplosion(-1, position, velocity, 4096, 1);
+        ParticleExplosion(-1, position, velocity.words, 4096, 1);
     if (hits > 0) ParticleFire(-1, position, 4096, -1, 0, 0, 20);
-    GameCameraShakeStart(gPlayerCamera1[0], 0, 5, 1, shake, 0, position);
-    if (gMultiPlayerFlag) GameCameraShakeStart(gPlayerCamera2[0], 0, 5, 1, shake, 0, position);
+    GameCameraShakeStart(gPlayerCamera1[0], 0, 5, 1, shake.words, 0, position);
+    if (gMultiPlayerFlag) GameCameraShakeStart(gPlayerCamera2[0], 0, 5, 1, shake.words, 0, position);
     if (type) {
         uint8_t check = npcGrenadeLandedCheck;
         if (owner == ((int16_t *)gPlayerGobj1[0])[1] ||

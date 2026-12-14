@@ -3629,10 +3629,10 @@
         "NPCSoundGobj": "0x8007B00C",
         "ParticleExplosion": "0x80072914",
         "ParticleFire": "0x80072BDC",
-        "GameCameraShakeStart": "0x800374F8"
+        "GameCameraShakeStart": "0x800374F8",
+        "D_8010D684": "0x8010D684",
+        "D_8010D694": "0x8010D694"
       },
-      "rdata_address": "0x8010D684",
-      "rdata_sha256": "aa22f88fe1ded71ee7f7b65b44d17c60188017b443a6758db199ecf8fc67a368",
       "source_provenance": "SF3 version of the SF2 matched source (claude/sf2-main-b src/recovered/damage_explosion.c), extended for the SF3 differences. DamageExplosion (SYPHON.MAP name; SF3 adds the type-666 big explosion and level-10 radius/height cases; rdata 0x8010D684 = velocity + shake initialisers; built with -fno-cse-skip-blocks: with it the level-10 constant and the big flag are re-loaded per test as in retail, plain -O2 keeps them in s7/s4) Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail.",
       "unowned_alignment_pad": {"bytes": 8}
     },
@@ -4325,10 +4325,9 @@
         "ParticleFire": "0x80072BDC",
         "iDamageGasCloudCB": "0x8008EFC4",
         "mGasDamageInfo": "0x80138854",
-        "SysExeTickQueueTimer": "0x8002D0A8"
+        "SysExeTickQueueTimer": "0x8002D0A8",
+        "D_8010D684": "0x8010D684"
       },
-      "rdata_address": "0x8010D684",
-      "rdata_sha256": "babe6c808271fe64a7dfbbbace8ad2af8d06bc89875c721edee6af2831802c4a",
       "source_provenance": "Ported to SF3 from the matched SF2 source (claude/sf2-main-b, SF2 0x8008C8E8); symbols relocated to SF3 addresses. DamageGasCloud: SYPHON.MAP name (ported from SF2). Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail.",
       "unowned_alignment_pad": {"bytes": 4}
     },
@@ -4582,14 +4581,14 @@
       "compiler": "gcc-2.7.2-psx",
       "assembler_flags": [],
       "linker_symbols": {
-        "gParachuteGroundY": "0x80137C3C",
+        "pcPos": "0x80137C38",
         "NPCShortScream": "0x80079DDC",
         "DamageDestroyImmediately": "0x8008E19C",
         "CASRequestAction": "0x80043DC4",
         "NPCRadarRemove": "0x8007E0A4",
         "CobjRemoveCollisionBoxGobj": "0x80099E14"
       },
-      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). NPCKillParachuter: SYPHON.MAP name by position (between NPCFlashlightToggle and NPCRadio); SF2 references CASRequestAction / NPCRadarRemove kept, SF3 body extended; gParachuteGroundY (0x80137C3C) is an authored name. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail.",
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). NPCKillParachuter: SYPHON.MAP name by position (between NPCFlashlightToggle and NPCRadio). The scream threshold uses pcPos[1], also read by NPCInitSlot. Whole function rebuilds byte-exact against SF3 retail.",
       "unowned_alignment_pad": {"bytes": 12}
     },
     {
@@ -55068,7 +55067,7 @@
         "JoystickSetCamtrollerModeGrenade": "0x80057A40",
         "JoystickSetCamtrollerModeLook": "0x80057950",
         "JoystickSetCamtrollerModeSniper": "0x800579F0",
-        "PlayerRecordGrenadeTargetPointUponManualAimRelease": "0x8003FC78",
+        "PlayerSniperShoot": "0x8003FC78",
         "_gp": "0x80121938",
         "iSniperGetHighestSetMode": "0x800496CC",
         "iSniperUpdateMode": "0x8004970C"

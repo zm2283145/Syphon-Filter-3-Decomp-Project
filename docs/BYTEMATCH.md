@@ -137,6 +137,20 @@ object-info pointers; weapon drops also use the first player's camera field.
 The level NPC string table holds six typed string entries loaded by INIT.
 `PickupObjectSet` uses a separate ten-entry shared pickup list; its player
 lists are fields in the existing player records, not in the camera array.
+`DamageExplosion` and `DamageGasCloud` reference the existing velocity
+and camera-shake constants rather than emitting duplicate local constants.
+The gas cloud timer uses the same 36-byte state record as its initializer.
+The MAIN stall filename buffer reserves the ten bytes needed for the
+longest retail caller name plus `.OVL` and its terminator. The menu and
+movie callers use the existing initialized name strings.
+`NPCKillParachuter` reads the Y component of the existing `pcPos` vector.
+`iSniperClearMode` calls the already recovered `PlayerSniperShoot` entry.
+The level alert byte and sneak-fail object halfword written by INIT are
+MAIN storage. Damage handling uses the existing initialized callback word.
+`NPCListAdd` selects one of five slots. `NPCInitSlot` uses that index
+for the target, movement, and movement-CAS arrays; INIT initializes the
+same five movement records. Activation request IDs and timing fields
+reserve only the widths used by their writers and readers.
 
 The event and script stacks share a depth counter. Their halfword and
 pointer strides fit ten slots each before `gModelHeaders` and `D_80140958`;
@@ -401,6 +415,17 @@ Only AFRICA2's boulder handler can supply it. The linker closes that cycle
 with MAIN and INIT, then checks the final bank export. AFRICA2 can import
 only `LevelCreateGOBJ` and `PathSetupEX` from INIT. Missing targets remove
 the cycle rather than letting a different bank at the same address stand in.
+
+`DamageExplosion` has a different reverse edge: the multiplayer flag
+load at `+0x154/+0x158` and branch at `+0x160` gate the call at `+0x194`.
+That call must resolve to ARENA1's `MultiPlayerDamageRadius`, with its
+own MAIN dependencies satisfied. ARENA1 receives no AFRICA2 or INIT
+imports. All 20 multiplayer placements select ARENA1.
+
+`SHReq` appends four-byte sector-hold records consumed by
+`TerrainUpdateActivation`. The linker reserves the interval between the
+camera cache end and `gVRAMMap` as uncredited runtime space. This bounds
+the reservation, not the original declaration or a limit checked by the game.
 
 `LevelLoadHMD` indexes 165 common and 20 additional block pointers. The
 two name-list terminators bound one shared runtime range ending at

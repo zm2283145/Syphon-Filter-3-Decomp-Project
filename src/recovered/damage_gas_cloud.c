@@ -6,6 +6,7 @@
 
 void DamageGasCloud(int32_t owner, int32_t *position, uint8_t landed, int32_t poison)
 {
+    typedef struct { int32_t words[4]; } SfDamageVector;
     typedef struct SfGasCloudInfo {
         int32_t position_00[3];
         int32_t pad_0c;
@@ -16,6 +17,7 @@ void DamageGasCloud(int32_t owner, int32_t *position, uint8_t landed, int32_t po
         uint8_t landed_20;
     } SfGasCloudInfo;
     extern SfGasCloudInfo mGasDamageInfo;
+    extern const SfDamageVector D_8010D684;
     extern int32_t gasCloudSoundID;
     extern uint8_t gMultiPlayerFlag;
     extern void iDamageGasCloudCB(uint8_t *cloud);
@@ -27,7 +29,7 @@ void DamageGasCloud(int32_t owner, int32_t *position, uint8_t landed, int32_t po
     extern void ParticleFire(int32_t owner, int32_t *position, int32_t size, uint32_t color, int32_t a, int32_t b,
                              int32_t c);
     extern void SysExeTickQueueTimer(void *callback, uint32_t ticks, void *data);
-    int32_t velocity[4] = {0, 0x1000, 0, 0};
+    SfDamageVector velocity = D_8010D684;
     uint32_t color;
     int32_t damage;
 
@@ -45,7 +47,7 @@ void DamageGasCloud(int32_t owner, int32_t *position, uint8_t landed, int32_t po
         gasCloudSoundID = 45;
     }
     NPCSoundGobj(1, owner, position, 960);
-    ParticleExplosion(-1, position, velocity, 1024, 0);
+    ParticleExplosion(-1, position, velocity.words, 1024, 0);
     ParticleFire(-1, position, 5120, color, 0, 200, 0);
     mGasDamageInfo.position_00[0] = position[0];
     mGasDamageInfo.position_00[1] = position[1];
