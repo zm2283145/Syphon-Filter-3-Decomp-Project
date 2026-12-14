@@ -59068,6 +59068,52 @@
         "second view of the mode entry: off = mode * 60, p = cam + off, m = p + 3680 in the 12/15/16 arm instead of entry-> (plain entry-> is 2800 B)",
         "duplicate flag: resetZoom = resetAngle, never changed separately (plain resetAngle is 2804 B)"
       ]
+    },
+    {
+      "name": "iGameSysGobjForceFemaleSkeletonHackStep2",
+      "address": "0x800C2054",
+      "size": 2432,
+      "compiler": "gcc-2.7.2-psx",
+      "source_path": "src/recovered/game_sys_force_female_skeleton_step2.c",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gMultiPlayerFlag,mBonesModArmLength,mBonesModButtSwayClamp,D_8010E30C,D_8010E31C,D_8010E32C"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gMultiPlayerFlag": "0x80122374",
+        "mBonesModArmLength": "0x80119BAC",
+        "mBonesModButtSwayClamp": "0x80119BA0",
+        "D_8010E30C": "0x8010E30C",
+        "D_8010E31C": "0x8010E31C",
+        "D_8010E32C": "0x8010E32C",
+        "iBonesModGetSkeletonType": "0x800C1EA8",
+        "EGSGeometry_VectorRotateYXZ": "0x80027ECC",
+        "EGSFrameTransformVector": "0x80025E54",
+        "EGSQuatFromYXZ": "0x800295D4",
+        "EGSQuatSlerpInfoResetStartAndEnd": "0x80029A48",
+        "EGSQuatSlerp": "0x80029C84",
+        "EGSQuatToMatrixRot": "0x800298C0",
+        "memset": "0x800F6F00",
+        "RotMatrixYXZ": "0x800F9938",
+        "MulMatrix0": "0x800F9BC8",
+        "iBonesModRotateLegsAndArms": "0x800C417C"
+      },
+      "target_sha256": "c76bd4748dd2c4081c2017701d36134b6b4e6af6325999ee3eb38532e1c6f03e",
+      "source_project": "sf3",
+      "name_source": "SYPHON.MAP-derived SF2 name iGameSysGobjForceFemaleSkeletonHackStep2 (SF2 0x800B953C twin: same arm-length scale / tilt shift / hip slerp / undo-tilt flow and callee set; SF3 address already named in config)",
+      "source_provenance": "Fresh C written from the SF3 retail disassembly, claude match-ovl rounds 19-20 (SF2 claude-main game_sys_force_female_skeleton_step2.c read for orientation only). FORCED 9 constructs; best natural-leaning form 2,436 B (local/r19 ff12, itself with the stack union) / 2,424 B (r19 ff17 without the asm/hint additions).",
+      "forced_match": [
+        "register hint: model in $18 (type/model priority otherwise swap s1/s2 in every variant)",
+        "unused spare local in SfFfBlendRotation that only sizes the inline frame to 48 bytes (retail shares it with the undo/rotation block)",
+        "register hint: slerp start copy 'from' in $16 inside SfFfQuatBlend",
+        "register hint: slerp out argument 'dst' in $5 (retail loads a1 before the clamp)",
+        "two empty asm statements with $3/$4 register hints keeping retail's two discarded reloads of blend.amount / blend.t after EGSQuatSlerp (no natural source found: plain reads, an unused inline helper and if/else arms that cross-jump are all deleted)",
+        "register hint: SfFfHipAdjust result r in $6",
+        "register hint + volatile empty asm barrier: adjust copy 'enabled' in $19 so the copy stays at the join before the sway-clamp load",
+        "re-read of gobj->model->frame while model is held in a local (model->frame: 2,424 B)",
+        "SF_FF_SHIFT stages the bone translation add through temp (load/add/store; 'bone->mat.x += delta.x' 2,340 B)"
+      ]
     }
   ]
 }
