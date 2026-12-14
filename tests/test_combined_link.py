@@ -7,7 +7,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from combined_link import (Object, Table, check_overlay_runtime, check_sdk_storage, closed, complete_tables,
-                           controller_import,
+                           cdread_offset, controller_import,
                            export_data_fields, init_imports, main_views, movie_card_inputs, referenced_symbols,
                            movie_card_members, sdk_object, sdk_payload, share_vector, switch_table, translate_patches,
                            verify_completion)
@@ -20,6 +20,30 @@ def obj(address, name, imports):
 
 
 class CombinedLinkTests(unittest.TestCase):
+    def test_cdread_moves_local_jumps_but_rejects_removed_exports(self):
+        for offset in (1376, 1788, 2464):
+            with self.assertRaises(ValueError):
+                cdread_offset(offset)
+        patches = [(0, 74, (("op", 44), ("const", offset), ("secbase", 61442)))
+                   for offset in (888, 1916)]
+        for patch, destination in zip(patches, (888, 1500)):
+            code, relocs = translate_patches("prefix", "LIBCD.LIB", "CDREAD",
+                                             (bytes(2048), [patch], {}, {}), (61442, 0), set(), set())
+            self.assertEqual(struct.unpack_from("<I", code)[0], destination // 4)
+            self.assertEqual(relocs, [(0, 4, "prefix")])
+
+    def test_interrupt_wrapper_requires_callback_pointer_not_register(self):
+        row = dict(symbol="InterruptCallback", library="LIBETC.LIB", module="INTR", size=8)
+        defs = {1: ("InterruptCallback", 61442, 48)}
+
+        def wrapper(offset):
+            expr = (("op", 44), ("const", offset), ("secbase", 61443))
+            return sdk_object(row, (bytes(8), [(0, 82, expr), (4, 84, expr)], {}, defs))
+
+        self.assertEqual(wrapper(4320)[1], [(0, 5, "D_8011FB4C"), (4, 6, "D_8011FB4C")])
+        with self.assertRaises(ValueError):
+            wrapper(4324)
+
     def test_bios_calls_rebase_at_prefix_and_moved_exports(self):
         defs = {1: ("CD_flush", 61442, 3896)}
         patches = [(0, 74, ("secbase", 61442)), (4, 74, (("op", 44), ("const", 3896), ("secbase", 61442)))]

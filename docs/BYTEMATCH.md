@@ -204,6 +204,14 @@ the three `CdControl` variants use the 128-byte SYS table inside
 `CD_read_dma_mode`. XA playback wraps eight 32-byte cues immediately
 before its 16-word sector header.
 
+The INTR table supplies four labels inside `SetIntrMask`. Its callback
+wrappers, VSync and DMA initialization link together, with both 48-byte
+data sections checked against the game. `CdDataCallback` calls the
+resulting `DMACallback`. The CDREAD link retains four private callbacks,
+`CdRead` and `CdReadSync` in one object. It translates all 135 retained
+relocations across the omitted 416-byte `CdReadBreak` range and rejects
+references into discarded code.
+
 For LIBCD, LIBPAD and LIBSPU, high and low relocations must agree on
 both symbol and addend. A section-relative pointer into a PAD routine
 stays inside that routine. In the SPU data section, offsets 16 and 20

@@ -544,6 +544,7 @@ POOLS = {
     0x8010D7A0: ("D_8010D7A0", 0, 16),
 }
 DATA_FIELDS = {
+    "sdk_static_8011EA6C": {"D_8011EAC4": 88},
     "particleEffectTexture": {"D_80117AD8": 216},
     "gMultiTextures": {"gHwayTexture_8011468C": 20, "gHwayTexture_801173E4": 20},
 }
@@ -730,6 +731,7 @@ SPRINTF_FIELDS = {
     (61441, 40): "jtbl_8010E460",
 }
 SDK_LABELS = {
+    "SetIntrMask": (24, 704, 1032, 1192),
     "BIOS_text_0000": (612, 868, 944, 1072, 1200),
     "Gssub_make_matrix": (124, 148, 172, 192),
     "sprintf": (708, 720, 732, 776, 864, 1152, 1408, 1428, 1440, 1704, 1736, 1876, 1928),
@@ -758,6 +760,12 @@ BIOS_COMMON = {"CD_mode", "CD_comstr", "CD_intstr", "D_80146210", "D_8010ED0C", 
 BIOS_CALLBACKS = {"CD_cbsync", "CD_cbready"}
 BIOS_CALLS = {"VSync", "printf", "puts", "CheckCallback", "BIOS_text_0000", "CD_flush"}
 SDK_REFERENCES = {
+    **{name: ("LIBETC.LIB", {"D_8011FB4C"}) for name in (
+        "ResetCallback", "InterruptCallback", "DMACallback", "VSyncCallback", "VSyncCallbacks")},
+    "SetIntrMask": ("LIBETC.LIB", {"sdk_static_8011EA6C", "D_8011FB4C", "D_8011FB50",
+                                   "D_8011FB54", "D_8011FB58", "D_8011FB5C", "D_8010E7CC", "D_8010E7E8"}),
+    "startIntrVSync": ("LIBETC.LIB", {"gRevRamUse", "Vcount"}),
+    "startIntrDMA": ("LIBETC.LIB", {"Vcount", "D_8010EBA0", "D_8010EBBC"}),
     "CheckCallback": ("LIBETC.LIB", {"sdk_static_8011EA6C"}),
     "BIOS_text_0000": ("LIBCD.LIB", {"CD_debug", "CD_status", "CD_status1", "CD_nopen",
                                       "CD_mode", "CD_comstr", "CD_intstr", "D_80146210",
@@ -854,6 +862,12 @@ SDK_REFERENCES = {
 
 
 SDK_CALLS = {
+    "CdDataCallback": {"DMACallback"},
+    "SetIntrMask": {"setjmp", "HookEntryInt", "startIntrVSync", "startIntrDMA", "_96_remove",
+                    "ExitCriticalSection", "printf", "ReturnFromException", "ChangeClearPAD",
+                    "ChangeClearRCnt", "EnterCriticalSection", "ResetEntryInt"},
+    "startIntrVSync": {"InterruptCallback"},
+    "startIntrDMA": {"InterruptCallback", "printf"},
     "BIOS_text_0000": {"printf", "puts"},
     "CD_sync": BIOS_CALLS,
     "CD_ready": BIOS_CALLS,
@@ -939,6 +953,8 @@ def translate_patches(name, library, module, routine, text, tables, calls):
         if expr[0] in (("op", 44), ("op", 46)) and expr[1][0] == "const":
             addend = expr[1][1] * (1 if expr[0][1] == 44 else -1)
             expr = expr[2]
+        if module == "CDREAD" and expr == ("secbase", text[0]):
+            addend = cdread_offset(addend)
         target = None
         if (library == "LIBCD.LIB" and module == "BIOS" and kind == 0x4A
                 and expr == ("secbase", text[0]) and not text[1] <= addend < text[1] + len(raw)):
@@ -1009,8 +1025,24 @@ def translate_patches(name, library, module, routine, text, tables, calls):
             elif expr[0] == "secbase" and name == "sprintf":
                 symbol = SPRINTF_FIELDS[expr[1], addend]
                 addend = 0
-            elif name == "CheckCallback" and expr == ("secbase", 61443) and addend == 90:
-                symbol = "sdk_static_8011EA6C"
+            elif library == "LIBETC.LIB" and module == "INTR" and expr == ("secbase", 61443):
+                if addend in (88, 90, 92, 136, 148):
+                    symbol = "sdk_static_8011EA6C"
+                elif addend in (4320, 4324, 4328, 4332, 4336):
+                    symbol, addend = f"D_{0x8011EA6C + addend:X}", 0
+                else:
+                    raise ValueError("Unknown interrupt register")
+            elif name in ("SetIntrMask", "startIntrDMA") and expr == ("secbase", 61441):
+                base = 0x8010E798 if name == "SetIntrMask" else 0x8010EBA0
+                symbol, addend = f"D_{base + addend:X}", 0
+            elif name == "startIntrVSync" and expr == ("secbase", 61443) and addend in (0, 32, 36):
+                symbol, addend = ("Vcount", addend - 32) if addend else ("gRevRamUse", 40)
+            elif name == "startIntrDMA" and expr == ("secbase", 61443) and addend in (0, 4, 36):
+                symbol, addend = "Vcount", addend + 16
+            elif module == "CDREAD" and expr == ("secbase", 61443) and addend in (0, 8, 12, 28, 32, 36, 40):
+                symbol, addend = "CD_read_dma_mode", 156 + addend
+            elif module == "CDREAD" and expr == ("secbase", 61441) and addend in (0, 24, 48):
+                symbol, addend = f"D_{0x8010E858 + addend:X}", 0
             elif module == "SYS" and library == "LIBCD.LIB" and expr == ("secbase", 61443) and not addend:
                 symbol, addend = "CD_read_dma_mode", 12
             elif module == "BIOS" and library == "LIBCD.LIB" and expr == ("secbase", 61441):
@@ -1239,14 +1271,32 @@ def check_spu_tables(members, image):
 
 
 def check_cd_controls(root, image):
-    for library, member, base, length in (("LIBCD.LIB", "SYS", 0x8011FB8C, 128),
-                                          ("LIBETC.LIB", "INTR", 0x8011EA6C, 4288)):
+    for library, member, sid, base, length in (
+            ("LIBCD.LIB", "SYS", 61443, 0x8011FB8C, 128),
+            ("LIBETC.LIB", "INTR", 61443, 0x8011EA6C, 4288),
+            ("LIBETC.LIB", "INTR", 61441, 0x8010E798, 112),
+            ("LIBETC.LIB", "INTR_VB", 61443, 0x8011FDA8, 48),
+            ("LIBETC.LIB", "INTR_DMA", 61443, 0x8011FDD8, 48),
+            ("LIBETC.LIB", "INTR_DMA", 61441, 0x8010EBA0, 48)):
         obj, = [m.obj for m in psyq_lib.parse_lib((root / library).read_bytes()) if m.name == member]
-        section = obj.sections[61443]
+        section = obj.sections[sid]
         payload = section.data[:length]
-        if (section.name != ".data" or len(payload) != length or any(p[0] < length for p in section.patches)
+        if (section.name != {61441: ".rdata", 61443: ".data"}[sid]
+                or len(payload) != length or any(p[0] < length for p in section.patches)
                 or image.count(payload) != 1 or image.find(payload) != base - 0x8000F800):
             raise ValueError(f"Incorrect {library} {member} data")
+        if member == "INTR" and sid == 61443:
+            check_intr_table(section)
+
+
+def check_intr_table(section):
+    targets = [(4288, 61441, 0), (4296, 61442, 1084), (4300, 61442, 404),
+               (4304, 61442, 1412), (4312, 61442, 1572), (4316, 61443, 88), (4320, 61443, 4288)]
+    expected = [(off, 16, (("op", 44), ("const", delta), ("secbase", sid)) if delta else ("secbase", sid))
+                for off, sid, delta in targets]
+    if section.patches != expected or sorted(delta - 380 for _, sid, delta in targets if sid == 61442) != list(
+            SDK_LABELS["SetIntrMask"]):
+        raise ValueError("Unexpected INTR callback table")
 
 
 def cd_prefix(addresses, image):
@@ -1260,6 +1310,60 @@ def cd_prefix(addresses, image):
     main_sdk_private.verify_cd_bios(module, obj, image[0x800:], {r["name"]: r for r in owners})
     text = obj.sections[61442]
     return text.data[:1380], [p for p in text.patches if p[0] < 1380], obj.xrefs, obj.xdefs
+
+
+CDREAD_DATA = {"D_8011FB7C", "CD_read_dma_mode", "D_8010E858", "D_8010E870", "D_8010E888"}
+CDREAD_CALLS = {"CdSyncCallback", "CdDataCallback", "CdGetSector2", "CdDataSync", "CdGetSector",
+                "CdPosToInt", "puts", "VSync", "CdReadyCallback", "CdControlF", "CdStatus",
+                "CdControl", "CdLastPos", "CdFlush", "CdMode", "CdControlB", "CdReady"}
+
+
+def cdread_offset(offset):
+    if 0 <= offset < 1376:
+        return offset
+    if 1792 <= offset < 2464:
+        return offset - 416
+    raise ValueError("Reference to omitted CDREAD text")
+
+
+def cdread_input(matches, keys, addresses, image, root):
+    start = 0x800F9DD8
+    rows = sorted((r for r in matches if r.get("library") == "LIBCD.LIB" and r.get("module") == "CDREAD"),
+                  key=lambda r: int(r["address"], 16))
+    entries, units = [], []
+    offsets = (0, 52, 680, 888, 1792, 2204)
+    for row, offset in zip(rows, offsets, strict=True):
+        address = int(row["address"], 16)
+        if (address != start + cdread_offset(offset)
+                or ("object_text_offset" in row and int(row["object_text_offset"], 16) != offset)):
+            raise ValueError("Incorrect CDREAD entry")
+        entries.append((row["name"], address - start, row["size"]))
+        units.append(dict(row, kind="code", address=address, name="core/" + keys[row["name"], address]))
+    if [off + size for _, off, size in entries] != [52, 680, 888, 1376, 1788, 2048]:
+        raise ValueError("Invalid CDREAD extents")
+    exports = {name: start + off for name, off, _ in entries}
+    if image is None:
+        return [], exports, {u["name"] for u in units}
+    manifest = json.loads((ROOT / "config/sdk_functions.json").read_text())
+    modules, _ = main_sdk_private.validate_private_modules(manifest)
+    module = dict(modules["LIBCD.LIB", "CDREAD"])
+    obj = match_overlay_sdk.original_object(module, root)
+    refs = {i: module["data_aliases"].get(name, name) for i, name in obj.xrefs.items()}
+    module["external_bindings"] = {name: hex(addresses[refs[i]]) for i, name in obj.xrefs.items()}
+    match_overlay_sdk.verify_object(module, obj, image[0x800:])
+    text = obj.sections[61442]
+    patches = [(cdread_offset(off), kind, expr) for off, kind, expr in text.patches
+               if off < 1376 or 1792 <= off < 2464]
+    if len(patches) != 135 or any((name, 61442, off) not in obj.xdefs.values()
+                                 for name, off in (("CdRead", 1792), ("CdReadSync", 2204))):
+        raise ValueError("Unexpected CDREAD exports or relocation count")
+    routine = text.data[:1376] + text.data[1792:2464], patches, refs, obj.xdefs
+    code, relocs = translate_patches(entries[0][0], "LIBCD.LIB", "CDREAD", routine,
+                                    (61442, 0), CDREAD_DATA, CDREAD_CALLS)
+    path = BUILD / "sdk" / "cdread.o"
+    write_text_elf(path, code, 0, functions=entries, relocatable=True, relocations=relocs)
+    imports = {n: addresses[n] for n in CDREAD_DATA | CDREAD_CALLS}
+    return [Object(path, ".text", start, len(code), units, exports, imports)], {}, set()
 
 
 def sdk_inputs(matches, keys, data, image):
@@ -1302,6 +1406,10 @@ def sdk_inputs(matches, keys, data, image):
             n: size for n, (_, size) in PAD_TARGETS.items()}:
         raise ValueError("Invalid split LIBPAD target extents")
     objects, interface, names = padif_input(matches, keys, addresses, image, root)
+    reads, callbacks, replay = cdread_input(matches, keys, addresses, image, root)
+    objects.extend(reads)
+    interface.update(callbacks)
+    names.update(replay)
     for row in rows:
         name = row["symbol"]
         if private:
@@ -1814,6 +1922,7 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
     reverse = init_imports(main, init, {**interface, **runtime_symbols()}, {**ALIASES, **main_views(main)})
     names, resident = link("MAIN", main, {**interface, **reverse}, original, 0x80010000 - 2048)
     required = set(SDK_REFERENCES).union(SDK_CALLS, *SDK_CALLS.values(), PADIF_DATA, PADIF_CALLS)
+    required.update(CDREAD_DATA, CDREAD_CALLS, {"CdRead", "CdReadSync"})
     for _, tables in SDK_REFERENCES.values():
         required.update(tables)
     if not required <= (resident.keys() | interface.keys()):
