@@ -59,6 +59,23 @@ RUNTIME = {
     "mCASDelayStartTime": (0x80122448, 4),
     "gCASActionData": (0x8012244C, 4),
     "gCASAnimData": (0x80122450, 4),
+    "gTaserGobjID": (0x8012246C, 2),
+    "SfTaserWaveMagnitude": (0x8012247C, 4),
+    "SfTaserWaveDrift": (0x80122480, 4),
+    "SfTaserWavePhase": (0x80122484, 4),
+    "phaseY0": (0x80122488, 2),
+    "phaseY1": (0x8012248A, 2),
+    "phase0": (0x8012248C, 2),
+    "phase1": (0x8012248E, 2),
+    "phase2": (0x80122490, 2),
+    "phase3": (0x80122492, 2),
+    "phase4": (0x80122494, 2),
+    "phase5": (0x80122496, 2),
+    "phase6": (0x80122498, 2),
+    "phase7": (0x8012249A, 2),
+    "D_8012249C": (0x8012249C, 4),
+    "sf_particle_update_fire_light_fader_8011f750": (0x801224A0, 1),
+    "sf_particle_update_fire_light_blast_mark_flag_8011f751": (0x801224A1, 1),
     "particleInitLife": (0x801224A4, 4),
     "particleInitColor": (0x801224A8, 4),
     "particleInitColorMask": (0x801224AC, 4),
@@ -68,11 +85,30 @@ RUNTIME = {
     "D_801224BC": (0x801224BC, 4),
     "camera": (0x801224C0, 4),
     "camera2": (0x801224C4, 4),
+    "fireLightScale": (0x801224C8, 2),
     "emitterLineSlope": (0x801224CC, 4),
     "emitterType": (0x801224D0, 4),
     "sf3_particle_angle": (0x801224D4, 8),
     "particleInitVelMask": (0x801224DC, 4),
     "particleInitVelShift": (0x801224E0, 4),
+    "SfTaserGroup": (0x801224E4, 4),
+    "taserShooterGobj": (0x801224E8, 4),
+    "SfTaserLength": (0x801224EC, 2),
+    "SfTaserLengthStart": (0x801224EE, 2),
+    "SfTaserSegments": (0x801224F0, 2),
+    "taserTargetBone": (0x801224F2, 1),
+    "SfTaserPlayerAnim": (0x801224F3, 1),
+    "taserScopeMode": (0x801224F4, 1),
+    "gtVRamTP": (0x801224F6, 2),
+    "gtCLUT": (0x801224F8, 2),
+    "gtVRamX": (0x801224FA, 2),
+    "gtVRamY": (0x801224FC, 2),
+    "gtVRamW": (0x801224FE, 2),
+    "gtVRamH": (0x80122500, 2),
+    "D_80122502": (0x80122502, 2),
+    "D_80122504": (0x80122504, 2),
+    "D_80122506": (0x80122506, 2),
+    "D_80122508": (0x80122508, 2),
     "tracerGroup": (0x8012250C, 4),
     "D_80122510": (0x80122510, 2),
     "particleTaserState": (0x80122514, 2),
@@ -164,11 +200,15 @@ RUNTIME = {
     "D_801315D4": (0x801315D4, 6 * 44),
     "D_801316E4": (0x801316E4, 4 * 44),
     "D_80131794": (0x80131794, 4 * 44),
+    "sf_weapon_tip_matrix_801325c8": (0x801325C8, 32),
     "gWeaponInfo": (0x80132B70, 40 * 36),
+    "fireLightPos": (0x80133220, 16),
     "emitterMask": (0x80133230, 16),
     "particleInitVel": (0x80133240, 16),
-    "D_80133250": (0x80133250, 3 * 4),
-    "D_80133260": (0x80133260, 3 * 4),
+    "D_80133250": (0x80133250, 16),
+    "D_80133260": (0x80133260, 16),
+    "SfTaserDirection": (0x80133270, 16),
+    "taserTargetOffset": (0x80133280, 3 * 4),
     "particleHotboxPos": (0x80133290, 16),
     "emitterPos1": (0x801332A0, 16),
     "emitterPos2": (0x801332B0, 16),
@@ -224,7 +264,7 @@ RUNTIME_FIELDS = {
     "cosTable": {"windSin512": 8, "windCos512": 24},
     "mPointSrcLights": {"D_80136974": 4, "D_80136998": 40, "D_801369A0": 48},
     "gWeaponInfo": {"D_8012F630": 12},
-    "gCameraArray": {"gLevelSerial": 0x9C},
+    "gCameraArray": {"D_80123666": 6, "gLevelSerial": 0x9C},
     "gPlayerInfo": {"gPlayerInfoE4": 0xE4, "gFlakJacketMarker": 0xF0, "gPlayerCameraF8": 0xF8},
     "gPointSourceArray": {
         "D_8012333C": 4, "D_80123340": 8, "D_80123348": 16,
@@ -235,6 +275,20 @@ RUNTIME_FIELDS = {
     },
 }
 ALIASES = {
+    "glassLevel": "gSysInfo",
+    "glassBreakSoundPos": "D_801224BC",
+    "SfTaserTip": "D_80133250",
+    "SfTaserTipStart": "D_80133260",
+    "sf3_level_get_path_info_role": "LevelGetPathInfo",
+    "func_800768C8": "ParticleUpdateExplosion",
+    "func_800789BC": "ParticleUpdateTracer",
+    "func_80070938": "ParticleUpdateTaser",
+    "func_80078B94": "ParticleUpdateShell",
+    "func_80073B74": "ParticleUpdateGrenadeLauncher",
+    "func_800775E4": "ParticleDisplayLine",
+    "func_8007793C": "ParticleDisplayPolyFlat",
+    "func_80078564": "ParticleDisplayPolyWorld",
+    "func_80077ED0": "ParticleDisplayPolyFlat4",
     "D_80122354": "gExeTick",
     "D_80122374": "gMultiPlayerFlag",
     "D_801224C0": "camera",
@@ -358,6 +412,7 @@ for index, glyph in enumerate((
     ALIASES[f"m{glyph}Coords"] = f"D_{0x80121F94 + 4*index:X}"
 POOLS = {
     0x8010B634: ("gEGSMathIdentityMatrix", 32),
+    0x8010D540: ("D_8010D540", 0),
     0x8010D7A0: ("D_8010D7A0", 0),
 }
 DATA_FIELDS = {
@@ -471,7 +526,7 @@ def candidate(path, units, data=()):
             and "rdata_address" in units[0]):
         address = int(units[0]["rdata_address"], 16)
         if address in POOLS:
-            if (sections[1]["data"] != bytes(16) or any(s["name"] == ".rel.rodata" for s in obj["sections"])
+            if (len(sections[1]["data"]) != 16 or any(s["name"] == ".rel.rodata" for s in obj["sections"])
                     or hashlib.sha256(sections[1]["data"]).hexdigest() != units[0]["rdata_sha256"]):
                 raise ValueError(f"Unexpected local vector: {path}")
             pool = address
@@ -1083,7 +1138,8 @@ def link(target, objects, resident, image, base):
         if obj.pool:
             owner, = [s for a, s in sections.items() if a <= obj.pool and obj.pool + 16 <= a + s["size"]]
             delta = obj.pool - owner["address"]
-            if symbols[f"pool_{obj.pool:X}"] != obj.pool or owner["data"][delta:delta + 16] != bytes(16):
+            if (symbols[f"pool_{obj.pool:X}"] != obj.pool
+                    or hashlib.sha256(owner["data"][delta:delta + 16]).hexdigest() != obj.units[0]["rdata_sha256"]):
                 raise ValueError(f"Invalid shared constant: {obj.path}")
     print(f"{target}: linked {len(group)}/{len(objects)} candidates, {len(names)} units")
     return names, {name: symbols[name] for name in definitions}

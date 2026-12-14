@@ -38,6 +38,7 @@ ParticleUpdateGlass:
 .Ldone:
 	j	.Lreturn
 	nop
+	.globl	ParticleTransformWorldToScreen
 	.type	ParticleTransformWorldToScreen, @object
 ParticleTransformWorldToScreen:
 	.space	96

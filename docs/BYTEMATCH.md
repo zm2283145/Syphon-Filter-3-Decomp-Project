@@ -60,9 +60,10 @@ The linker places compiler switch tables separately from their functions.
 Only consecutive `R_MIPS_32` entries into the same object's text count.
 For example, three renderer switches cover `jtbl_8010DA98` (576 + 360 + 336
 bytes). All fragments must link contiguously and match the full table hash
-before the data unit counts. Two local zero vectors share existing data at
-`0x8010B634` and `0x8010D7A0`: the linker redirects the local HI/LO pair
-to the verified owner without editing instructions or counting data twice.
+before the data unit counts. Two local zero vectors at `0x8010B634` and
+`0x8010D7A0` and the glass direction vector at `0x8010D540` share existing
+data. The linker redirects each local HI/LO pair to the verified owner and
+checks the linked vector against the compiler constant's fingerprint.
 
 `SysInit` and `SysPostMessage` establish the queue header and 100 28-byte
 slots. Other new NOLOAD storage covers the system index and table pointer,
@@ -392,7 +393,8 @@ slot at `0x800784F4` starts empty and receives code at runtime from
 EGSDisplayTransformWorldToScreen. Its exclusion ends at `0x80078554`, where
 the static return epilogue begins. The linked 192-byte `ParticleUpdateGlass`
 allocation includes a 96-byte ELF object at that location between its 80-byte
-head and 16-byte return. Only the two executable spans count as `main_asm`.
+head and 16-byte return. The renderer imports this slot as an object, not
+a second function. Only the two executable spans count as `main_asm`.
 The verifier pins this allocation, jump and exclusion; other overlaps fail.
 The three [PsyQ signatures](SDK.md#psyq-45-signatures) are data, not code.
 The [nine SDK alignment gaps](SDK.md#us-main-sdk-alignment) total 80 bytes
