@@ -273,3 +273,5 @@ outside the overlay code. The MemCardAccept callback's switch table is linked at
 table with the retail bytes. The three assembler modes are ports of the SF2 adapter flags. `_patch_card_info` is hand-written
 assembly (no frame, `` saved in PATCH `.bss`, BIOS B0:57, FlushCache); source rows may name
 `src/asm/*.s` files only with `hand_written_assembly: true`.
+
+Rows marked `"register_pinned": true` (the five MOVIE `MOVIE_LIBMCRD_C` / `MOVIE_LIBCARD_C` reconstructions) keep the original SDK object's register allocation through register hints and empty asm constraints; they are SDK C (register-pinned), not natural C, and stay in the SDK lane outside the game forced-C totals (owner/orchestrator ruling 2026-12-13).
