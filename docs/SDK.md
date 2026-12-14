@@ -242,6 +242,27 @@ the 48-byte BSS base `0x80146210`. No data or public export is counted
 again. Stop before `CD_initintr` at object offset `0x1104`: SF3 places
 `CD_init` there instead. The remaining ordinary SDK provider stays on 4.4.
 
+## US MAIN SDK alignment
+
+The original MAIN hash still includes all nine intervals identified by
+`sdk_alignment` in `config/main_code_exclusions.json`. Each starts after
+`jr ra` and its delay slot and ends at another independently linked symbol.
+The verifier checks both owners and the zero hashes, and rejects incoming
+direct transfers from code or aligned pointers from the payload.
+
+* The original P06, P00, VMODE, MTX_07 and PADIF members include 44
+  unrelocated trailing zeros in total. Their complete spans link exactly.
+* The retained LIBCD SYS runs are separate. `CdStatus` to `SetVideoMode`
+  spans 1,304 bytes (1,300 code + 4 fill). `CdIntToPos` to `ApplyMatrixSV`
+  spans 400 (388 + 12). The last BIOS export to `DeliverEvent` spans 236
+  (228 + 8). `CdGetDiskType` to `memcmp` spans 372 (360 + 12), not the
+  GNU assembler's 368-byte standalone section.
+
+The latter four symbol distances agree with the SF2 January map as
+documented in SF2 round 193. The native SF3 boundaries and reference
+checks establish the exclusions, not SF2 addresses. No code or data
+credit is awarded for these 80 bytes.
+
 ## Credit from the original library objects
 
 The release is PsyQ **Runtime Library 4.4** (the SF2 data agent showed 4.3 is a strict

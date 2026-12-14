@@ -87,6 +87,78 @@
       "evidence": "Independent zero stores at 0x800134C0 and 0x800134C8 address the two words. The next owned routine iegsDisplay_8001D7B0 begins immediately afterward. No direct jump or branch enters the display data block."
     },
     {
+      "start": "0x800F6F5C",
+      "end": "0x800F6F60",
+      "size": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "sdk_alignment": ["AddPrim", "rand"],
+      "evidence": "LIBGPU P06 links its complete 64-byte text including four trailing zeros after the 60-byte export."
+    },
+    {
+      "start": "0x800F760C",
+      "end": "0x800F7610",
+      "size": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "sdk_alignment": ["GetTPage", "GsSetFogParam"],
+      "evidence": "LIBGPU P00 links its complete 64-byte text including four trailing zeros after the 60-byte export."
+    },
+    {
+      "start": "0x800F8FE0",
+      "end": "0x800F8FE4",
+      "size": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "sdk_alignment": ["CdDataSync", "SetVideoMode"],
+      "evidence": "LIBCD SYS retained run from CdStatus at 0x800F8ACC rounds 0x514 to 0x518 before LIBETC VMODE. The next SYS export CdIntToPos is separately placed at 0x800FB038."
+    },
+    {
+      "start": "0x800F9008",
+      "end": "0x800F9014",
+      "size": 12,
+      "sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b",
+      "sdk_alignment": ["GetVideoMode", "GsInit3D"],
+      "evidence": "LIBETC VMODE retains both exports plus twelve trailing zero bytes to the original 48-byte member end."
+    },
+    {
+      "start": "0x800FB1BC",
+      "end": "0x800FB1C8",
+      "size": 12,
+      "sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b",
+      "sdk_alignment": ["CdPosToInt", "ApplyMatrixSV"],
+      "evidence": "LIBCD SYS suffix CdIntToPos and CdPosToInt links 260 + 128 bytes through object end. Twelve bytes round the retained section to 400 before LIBGTE MTX_06."
+    },
+    {
+      "start": "0x80101E44",
+      "end": "0x80101E50",
+      "size": 12,
+      "sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b",
+      "sdk_alignment": ["CdGetDiskType", "memcmp"],
+      "evidence": "The verified 360-byte SDK C symbol and LIBC MEMCMP are 372 bytes apart. LIBCD TYPE has the same twelve-byte zero tail after its shorter 328-byte export."
+    },
+    {
+      "start": "0x80103AC8",
+      "end": "0x80103AD4",
+      "size": 12,
+      "sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b",
+      "sdk_alignment": ["TransMatrix", "RotTransPers4"],
+      "evidence": "LIBGTE MTX_07 links its complete 48-byte text including twelve trailing zeros after the 36-byte export."
+    },
+    {
+      "start": "0x8010730C",
+      "end": "0x80107314",
+      "size": 8,
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "sdk_alignment": ["CD_set_test_parmnum", "DeliverEvent"],
+      "evidence": "The final 228-byte 4.4 BIOS export ends at object offset 5984. Eight bytes round the retained suffix from CD_init at 0x80106CF4 to 1568 bytes before LIBAPI A07, matching the prototype 236-byte export spacing."
+    },
+    {
+      "start": "0x80109F2C",
+      "end": "0x80109F38",
+      "size": 12,
+      "sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b",
+      "sdk_alignment": ["PADIF_text_0290", "ReadInitPadFlag"],
+      "evidence": "The pinned LIBPAD PADIF private routine ends at +0x624. Its unrelocated zeros extend to the full member end +0x630, before the separately retained LIBAPI PAD export."
+    },
+    {
       "start": "0x80103CAC",
       "end": "0x80103CB4",
       "size": 8,

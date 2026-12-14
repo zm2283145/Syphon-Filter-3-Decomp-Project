@@ -1,5 +1,12 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## US SDK alignment after 763a650c
+
+[Nine verified SDK gaps](SDK.md#us-main-sdk-alignment) total 80 bytes,
+without any increase to matched bytes. Only the 820-byte 989snd
+`snd_MakeVolumes` remains unmatched in the SDK category. The nine
+nonunique MAIN stubs de-credited in `fd1f9e08` are not padding.
+
 ## US ParticleTracer after 70447817
 
 `ParticleTracer` at `0x800713D0` adds 2,196 forced C bytes. The SF2 Matcher F

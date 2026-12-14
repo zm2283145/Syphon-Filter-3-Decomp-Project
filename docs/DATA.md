@@ -6,7 +6,7 @@ reconstructed from the startup code and the SF2 prototype `SYPHON.MAP`.
 
 | Range (exclusive end) | Bytes | Content | ByteMatch |
 | --- | ---: | --- | --- |
-| `0x80010000`-`0x8010B510` | 1,029,392 | core `.text` (incl. the 182,296-byte animation HOG at `0x800C6168`) | `main_code` (846,512 bytes after all code exclusions) |
+| `0x80010000`-`0x8010B510` | 1,029,392 | core `.text` (incl. the 182,296-byte animation HOG at `0x800C6168`) | `main_code` (846,432 bytes after all code exclusions) |
 | `0x8010B510`-`0x8010EF00` | 14,832 | `.rdata`: string literals, jump tables, const tables | `main_data`, `main_rdata` |
 | `0x8010EF00`-`0x80121938` | 76,344 | `.data`: initialized globals and tables | `main_data`, `main_idata` |
 | `0x80121938`-`0x801221D8` | 2,208 | `.sdata`: gp-relative small initialized globals | `main_data`, `main_sdata` |

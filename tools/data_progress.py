@@ -153,7 +153,25 @@ def main_code_exclusions():
         raise ValueError("Invalid main-code exclusion ranges")
     if any(a[1] > b[0] for a, b in zip(rows, rows[1:])):
         raise ValueError("Overlapping main-code exclusion ranges")
+    functions = json.loads((ROOT / "config/sdk_functions.json").read_text(encoding="utf-8"))["functions"]
+    verify_sdk_boundaries(data["ranges"], functions)
     return rows
+
+
+def verify_sdk_boundaries(ranges, functions):
+    owners = {r["name"]: r for r in functions}
+    for row in ranges:
+        if "sdk_alignment" not in row:
+            continue
+        before, after = (owners.get(name) for name in row["sdk_alignment"])
+        size = row["size"]
+        if (not before or not after or size not in (4, 8, 12)
+                or row["sha256"] != hashlib.sha256(bytes(size)).hexdigest()
+                or int(row["end"], 16) - int(row["start"], 16) != size
+                or int(before["address"], 16) + before["size"] != int(row["start"], 16)
+                or int(after["address"], 16) != int(row["end"], 16)
+                or "sdk_tag" in row or "data_symbol" in row):
+            raise ValueError("Invalid SDK alignment boundary")
 
 
 def main_code_total(start, end):

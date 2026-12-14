@@ -10,6 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import data_progress
+import bytematch
 import level_scripts
 import matching
 import particle_storage
@@ -46,15 +47,42 @@ class DataProgressTests(unittest.TestCase):
             (0x8009BF68, 0x8009BF70),
             (0x800C1184, 0x800C1304),
             (0x800C6168, 0x800F2980),
+            (0x800F6F5C, 0x800F6F60),
+            (0x800F760C, 0x800F7610),
+            (0x800F8FE0, 0x800F8FE4),
+            (0x800F9008, 0x800F9014),
+            (0x800FB1BC, 0x800FB1C8),
+            (0x80101E44, 0x80101E50),
+            (0x80103AC8, 0x80103AD4),
             (0x80103CAC, 0x80103CB4),
             (0x80103FAC, 0x80103FB4),
+            (0x8010730C, 0x80107314),
             (0x80109798, 0x801097A0),
+            (0x80109F2C, 0x80109F38),
         ])
         self.assertEqual(data_progress.main_code_total(0x80010000, 0x8010B510),
-                         1029392 - 182296 - 48 - 16 - 96 - 384 - 16 - 24)
-        self.assertEqual(data_progress.sdk_code_total(), end - start - 24)
+                         1029392 - 182296 - 48 - 16 - 96 - 384 - 16 - 24 - 80)
+        self.assertEqual(data_progress.sdk_code_total(), end - start - 24 - 80)
         self.assertEqual(data_progress.main_code_categories(start),
                          ["main_code", "sdk_library"])
+
+    def test_sdk_alignment_rejects_missing_return_nonzero_fill_or_entry(self):
+        gap = dict(start="0x80010010", end="0x80010018", size=8,
+                   sdk_alignment=["first", "next"], sha256=data_progress.sha256(bytes(8)))
+        owners = [dict(name="first", address="0x80010000", size=16),
+                  dict(name="next", address="0x80010018", size=8)]
+        data_progress.verify_sdk_boundaries([gap], owners)
+        owners[0]["size"] += 4
+        with self.assertRaises(ValueError):
+            data_progress.verify_sdk_boundaries([gap], owners)
+        raw = bytearray(36)
+        struct.pack_into("<II", raw, 8, 0x03E00008, 0x27BD0028)
+        bytematch.verify_sdk_alignment(raw, 0x80010000, 0x80010020, [gap])
+        for site, word in ((8, 0), (16, 1), (32, 0x80010014), (0, 0x10000003), (0, 0x0C004005)):
+            changed = raw.copy()
+            struct.pack_into("<I", changed, site, word)
+            with self.subTest(site=site, word=word), self.assertRaises(ValueError):
+                bytematch.verify_sdk_alignment(changed, 0x80010000, 0x80010020, [gap])
 
     def test_initialized_table_and_runtime_code_slot_have_distinct_data_scope(self):
         units = data_progress.extra_data_units()

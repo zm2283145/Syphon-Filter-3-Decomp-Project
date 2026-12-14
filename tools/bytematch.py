@@ -64,6 +64,38 @@ def scope(config):
     return start, end, expected_hash
 
 
+def verify_sdk_alignment(raw, load, code_end, ranges):
+    from match_overlay_sdk import direct_control
+
+    gaps = set()
+    for row in ranges:
+        if "sdk_alignment" not in row:
+            continue
+        start, end = int(row["start"], 16), int(row["end"], 16)
+        offset = start - load
+        if (offset < 8 or raw[offset-8:offset-4] != struct.pack("<I", 0x03E00008)
+                or raw[offset:offset + end - start] != bytes(end - start)):
+            raise ValueError(f"Invalid SDK return or fill at {start:#x}")
+        gaps.update(range(start, end))
+    if not gaps:
+        return
+    excluded = iter(sorted((int(r["start"], 16), int(r["end"], 16)) for r in ranges))
+    low, high = next(excluded)
+    for offset in range(0, len(raw) - 3, 4):
+        pc = load + offset
+        word, = struct.unpack_from("<I", raw, offset)
+        if word in gaps:
+            raise ValueError(f"Pointer into SDK alignment at {pc:#x}")
+        while pc >= high:
+            low, high = next(excluded, (code_end, 0x100000000))
+        if pc >= code_end or low <= pc < high:
+            continue
+        _, target = direct_control(word, pc, lambda addr, w: ((addr + 4) & 0xF0000000)
+                                   | ((w & 0x03FFFFFF) << 2))
+        if target in gaps:
+            raise ValueError(f"Control enters SDK alignment at {pc:#x}")
+
+
 def verify_target(path, config):
     raw = path.read_bytes()
     if not raw.startswith(b"PS-X EXE") or sha256(raw) != config["target_executable_sha256"]:
@@ -78,6 +110,7 @@ def verify_target(path, config):
     for low, high, digest in main_code_exclusions():
         if sha256(raw[2048 + low - load:2048 + high - load]) != digest:
             raise ValueError(f"Main-code exclusion fingerprint changed at 0x{low:08X}")
+    verify_sdk_alignment(raw[2048:], load, end, json.loads(MAIN_CODE_EXCLUSIONS.read_text())["ranges"])
     verify_main_data(raw)
     return main_code_total(start, end)
 
