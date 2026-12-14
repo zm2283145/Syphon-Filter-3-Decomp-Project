@@ -125,6 +125,21 @@ class CombinedLinkTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 sdk_object(row, routine)
 
+    def test_spu_section_addends_select_real_export_and_pair_by_symbol(self):
+        row = dict(symbol="_spu_FsetRXX", library="LIBSPU.LIB", size=16)
+        defs = {1: ("_spu_FsetRXX", 1, 128), 2: ("_spu_RXX", 2, 0),
+                3: ("_spu_mem_mode_plus", 2, 40)}
+        field = (("op", 44), ("const", 40), ("secbase", 2))
+        patches = [(0, 82, ("secbase", 2)), (4, 84, ("secbase", 2)),
+                   (8, 82, field), (12, 84, field)]
+        routine = (bytes(16), patches, {}, defs)
+        body, relocs = sdk_object(row, routine)
+        self.assertEqual(body, bytes(16))
+        self.assertEqual([r[2] for r in relocs], ["_spu_RXX"] * 2 + ["_spu_mem_mode_plus"] * 2)
+        patches[1], patches[3] = (4, 84, field), (12, 84, ("secbase", 2))
+        with self.assertRaises(ValueError):
+            sdk_object(row, routine)
+
     def test_alias_requires_the_underlying_linked_provider(self):
         group = [obj(8, "caller", {"view": 16}), obj(16, "storage", {"other": 32})]
         aliases = {"view": "storage"}

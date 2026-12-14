@@ -29,21 +29,26 @@ RUNTIME = {
     "gMultiPlayerFlag": (0x80122374, 1),
     "gDifficultyHard": (0x80122388, 1),
     "gTerrSectorCount": (0x801223B0, 4),
+    "gNPCGeneratorCount": (0x801223B4, 4),
     "gSystemTick": (0x801223B8, 4),
     "gTerrSector": (0x801223D0, 4),
     "gCheatInfo": (0x801223F4, 4),
+    "sf3_level_timer_target_word": (0x80122414, 4),
     "mCASDelayGobjID": (0x80122440, 2),
     "mCASDelayTime": (0x80122444, 4),
     "mCASDelayStartTime": (0x80122448, 4),
     "particleGroupPool": (0x8012255C, 4),
     "numGroups": (0x80122570, 2),
     "npcGetActiveIndex": (0x80122590, 4),
+    "npcCluelessVisibilityOverride": (0x801225D8, 4),
+    "npcCombatVisibilityOverride": (0x801225DC, 4),
     "generatorSlotID": (0x80122610, 2),
     "D_80122654": (0x80122654, 4),  # SysInitSound's bank pointer
     "mNextUpdate": (0x8012271C, 4),
     "gTextCamera": (0x80122720, 4),
     "ssSubtitleFrames": (0x80122734, 4),
     "ssCurrentEvent": (0x80122738, 2),
+    "ssRadioScript": (0x80122760, 4),
     "ssLevelScript": (0x80122764, 4),
     "ssData": (0x8012276C, 4),
     "ssThis": (0x80122770, 4),
@@ -89,6 +94,21 @@ POINT_FIELDS = {
     "D_80123364": 44, "D_80123368": 44 + 4, "D_80123374": 44 + 16,
 }
 ALIASES = {
+    "sf3_xa_frame_callback_entry": "iSndXAFrameCB",
+    "sf3_auto_reverb_call_view": "snd_AutoReverb",
+    "gRadioModeFar": "gSysInfo",
+    "sf3_npc_crouch_request_action": "CASRequestAction",
+    "ssCmd00": "ssCheatEnable",
+    "ssCmd09": "ssNpcSetBrightness",
+    "ssCmd0A": "ssSetSelectedItem",
+    "ssCmd1D": "ssNearestChainObjectUpdate",
+    "ssCmd1E": "ssParameterOp",
+    "ssCmd1F": "ssNpcMakeCopAlerted",
+    "ssCmd20": "ssLinkedGobjOp",
+    "ssCmd48": "ssGobjSetCollisionValue",
+    "ssCmd49": "ssGabeReturnToSavedPoint",
+    "ssCmd4A": "ssXAAttenuate",
+    "ssCmd4E": "ssControllerVibrate",
     "cameraDefaultParameters": "GsIDMATRIX2",
     "ssLevelFlags": "gCheatInfo",
     "ssCond25": "ssLevelFlagIsSet",
@@ -306,15 +326,44 @@ def sdk_payload(row, routine):
 
 
 SDK_REFERENCES = {
-    "GsInitCoordinate2": "GsIDMATRIX",
-    "SquareRoot0": "SQRT", "SquareRoot12": "SQRT",
-    "rcos": "rsin_tbl", "sin_1": "rsin_tbl", "rsin": "sin_1",
-    "RotMatrix": "rcossin_tbl", "RotMatrixYXZ": "rcossin_tbl",
-    "ratan2": "ratan_tbl",
+    "GsInitCoordinate2": ("LIBGS.LIB", {"GsIDMATRIX"}),
+    "SquareRoot0": ("LIBGTE.LIB", {"SQRT"}),
+    "SquareRoot12": ("LIBGTE.LIB", {"SQRT"}),
+    "rcos": ("LIBGTE.LIB", {"rsin_tbl"}),
+    "sin_1": ("LIBGTE.LIB", {"rsin_tbl"}),
+    "RotMatrix": ("LIBGTE.LIB", {"rcossin_tbl"}),
+    "RotMatrixYXZ": ("LIBGTE.LIB", {"rcossin_tbl"}),
+    "ratan2": ("LIBGTE.LIB", {"ratan_tbl"}),
+    "PadSetAct": ("LIBPAD.LIB", {"_padFuncPort2Info"}),
+    "PadSetActAlign": ("LIBPAD.LIB", {"_padFuncPort2Info"}),
+    "PadGetState": ("LIBPAD.LIB", {"_padFuncPort2Info"}),
+    "PadInfoMode": ("LIBPAD.LIB", {"_padFuncPort2Info"}),
+    "_padSetActAlign": ("LIBPAD.LIB", {"_padFuncChkEng"}),
+    "_dirFailAuto": ("LIBPAD.LIB", {"_padFuncClrInfo"}),
+    "CdStatus": ("LIBCD.LIB", {"CD_status"}),
+    "CdMode": ("LIBCD.LIB", {"CD_mode"}),
+    "CdLastPos": ("LIBCD.LIB", {"CD_pos"}),
+    "CdSyncCallback": ("LIBCD.LIB", {"CD_cbsync"}),
+    "CdReadyCallback": ("LIBCD.LIB", {"CD_cbready"}),
+    "SpuSetTransferCallback": ("LIBSPU.LIB", {"_spu_transferCallback"}),
+    "SpuSetTransferStartAddr": ("LIBSPU.LIB", {"_spu_tsa", "_spu_mem_mode_plus"}),
+    "_spu_FsetPCR": ("LIBSPU.LIB", {"_spu_RXX"}),
+    "_spu_FsetRXX": ("LIBSPU.LIB", {"_spu_RXX", "_spu_mem_mode_plus"}),
+    "_spu_FsetRXXa": ("LIBSPU.LIB", {"_spu_RXX", "_spu_mem_mode", "_spu_mem_mode_plus",
+                                     "_spu_mem_mode_unit", "_spu_mem_mode_unitM"}),
+    "SpuSetReverbModeDepth": ("LIBSPU.LIB", {"_spu_RXX", "_spu_rev_attr"}),
+    **{name: ("LIBSPU.LIB", {"_spu_RXX"}) for name in (
+        "SpuSetCommonCDMix", "SpuSetCommonCDReverb", "SpuSetCommonCDVolume",
+        "SpuSetVoiceVolume", "SpuSetCommonMasterVolume", "SpuGetVoiceEnvelope",
+        "_spu_setReverbAttr")},
 }
 
 
 SDK_CALLS = {
+    "rsin": {"sin_1"},
+    "PadSetAct": {"_padSetAct"},
+    "PadSetActAlign": {"_padSetActAlign"},
+    "SpuSetTransferStartAddr": {"_spu_FsetRXXa"},
     "GsSetProjection": {"SetGeomScreen"},
     "GsMulCoord2": {"ApplyMatrixLV", "MulMatrix2"},
     "GsMulCoord3": {"ApplyMatrixLV", "MulMatrix"},
@@ -328,13 +377,13 @@ def sdk_object(row, routine):
     """Translate original PsyQ patch expressions to MIPS REL, never from retail operands."""
     raw, patches, refs, defs = routine
     name = row["symbol"]
-    library = "LIBGS.LIB" if name == "GsInitCoordinate2" else "LIBGTE.LIB"
-    if (name in SDK_REFERENCES and row["library"] != library
+    library, tables = SDK_REFERENCES.get(name, (None, set()))
+    if (library and row["library"] != library
             or len(raw) != row["size"] or not patches):
         raise ValueError(f"Unexpected SDK extent or missing patches: {name}")
     text, = [(sec, off) for n, sec, off in defs.values() if n == name]
-    table = SDK_REFERENCES.get(name)
-    expected = {table} if table else SDK_CALLS[name]
+    calls = SDK_CALLS.get(name, set())
+    expected = tables | calls
     code = bytearray(raw)
     relocations = []
     pending = None
@@ -350,24 +399,35 @@ def sdk_object(row, routine):
         if kind == 0x4A and expr == ("secbase", text[0]):
             addend -= text[1]
             symbol = name
-            if name == "rsin" and addend == len(raw) and (table, text[0], len(raw)) in defs.values():
-                symbol, addend = table, 0
+            if name == "rsin" and addend == len(raw) and ("sin_1", text[0], len(raw)) in defs.values():
+                symbol, addend = "sin_1", 0
             if not 0 <= addend < len(raw) or addend % 4:
                 raise ValueError(f"Jump outside {name}")
             field = addend >> 2
-        elif kind == 0x4A and expr[0] == "sym" and not addend and refs.get(expr[1]) in expected:
+        elif kind == 0x4A and expr[0] == "sym" and not addend and refs.get(expr[1]) in calls:
             symbol, field = refs[expr[1]], 0
-        elif table and kind in (0x52, 0x54) and (
-                expr[0] == "sym" and refs[expr[1]] == table
-                or expr[0] == "secbase" and (table, expr[1], 0) in defs.values()):
-            symbol = table
+        elif kind in (0x52, 0x54):
+            if expr == ("secbase", text[0]):
+                symbol = name
+                addend -= text[1]
+                if not 0 <= addend < len(raw) or addend % 4:
+                    raise ValueError(f"Local code pointer outside {name}")
+            elif expr[0] == "secbase" and library == "LIBSPU.LIB":
+                # The first 24 bytes belong to _spu_RXX; subsequent fields have XDEFs.
+                base = 0 if 0 <= addend < 24 else addend
+                symbol, = [t for t in tables if (t, expr[1], base) in defs.values()]
+                addend -= base
+            else:
+                symbol, = [table for table in tables if
+                           (expr[0] == "sym" and refs.get(expr[1]) == table)
+                           or (expr[0] == "secbase" and (table, expr[1], 0) in defs.values())]
             if kind == 0x52:
                 if pending is not None:
                     raise ValueError("Unpaired SDK high relocation")
-                pending = addend
+                pending = (symbol, addend)
                 field = ((addend + 0x8000) >> 16) & 0xFFFF
             else:
-                if pending != addend:
+                if pending != (symbol, addend):
                     raise ValueError("Inconsistent SDK low relocation")
                 pending = None
                 field = addend & 0xFFFF
@@ -652,7 +712,9 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
 
     sdk, interface, replay = sdk_inputs(matches, keys, data, original is not None)
     names, resident = link("MAIN", inputs("MAIN") + sdk, interface, original, 0x80010000 - 2048)
-    required = set(SDK_REFERENCES.values()).union(*SDK_CALLS.values(), SDK_REFERENCES, SDK_CALLS)
+    required = set(SDK_REFERENCES).union(SDK_CALLS, *SDK_CALLS.values())
+    for _, tables in SDK_REFERENCES.values():
+        required.update(tables)
     if not required <= (resident.keys() | interface.keys()):
         raise ValueError("Missing linked SDK provider")
     names.update(replay)

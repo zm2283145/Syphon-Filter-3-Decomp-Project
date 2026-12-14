@@ -109,6 +109,14 @@ three 32-byte BSS matrices (`GsIDMATRIX`, `GsIDMATRIX2`, `GsWSMATRIX`).
 `EGSCameraCreateRetail` copies the second as `cameraDefaultParameters`.
 These are distinct from the engine's initialized identity matrix.
 
+For LIBCD, LIBPAD and LIBSPU, high and low relocations must agree on
+both symbol and addend. A section-relative pointer into a PAD routine
+stays inside that routine. In the SPU data section, offsets 16 and 20
+are inside the 24-byte `_spu_RXX` object; later fields bind to their
+own exports. The SDK calls and their data providers must all survive
+the combined link. Script command names that refer to those dependencies
+do not earn partial credit for the command table.
+
 Other multi-section objects, unconverted SDK members, relocatable BNRs (including
 on-disc-only `OBJ_SCEN`), level scripts and the opaque span receive no
 combined credit from isolated checks.
