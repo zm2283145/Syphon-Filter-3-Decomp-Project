@@ -98,6 +98,17 @@ Unused declarations from inline headers (for example, `ssLevelScript` in
 `PushScriptState`) are not dependencies unless a REL or RELA entry uses
 their symbol index. Every actual import must still resolve.
 
+The 48 script condition slots link as one 384-byte `ssCondArray` at
+`0x80117DD0`. The five numbered callback labels `ssCond25` through
+`ssCond29` resolve to the corresponding verified C entries. This closes
+`ssEvaluateIf`, not the separate 128-entry command table.
+
+Private builds also verify the original `LIBGS` member `GS_123` declares
+three 32-byte BSS matrices (`GsIDMATRIX`, `GsIDMATRIX2`, `GsWSMATRIX`).
+`GsInitCoordinate2` uses the first via its original HI/LO pair, while
+`EGSCameraCreateRetail` copies the second as `cameraDefaultParameters`.
+These are distinct from the engine's initialized identity matrix.
+
 Other multi-section objects, unconverted SDK members, relocatable BNRs (including
 on-disc-only `OBJ_SCEN`), level scripts and the opaque span receive no
 combined credit from isolated checks.

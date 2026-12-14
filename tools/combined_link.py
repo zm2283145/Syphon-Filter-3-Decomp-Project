@@ -13,21 +13,25 @@ import match_data
 import match_overlay_data
 import match_sdk
 import match_shared
+import psyq_lib
 
 BUILD = ROOT / "local/build/combined"
 GP = 0x80121938
 # Startup clears [0x801221D8,0x80146950). Only allocate supported views.
 # The two player records have stride 0x594 (cas_process, collision_gobj2_hot_boxes).
 RUNTIME = {
+    "ssScriptFlag2": (0x80122278, 1),
     "gLevelGameObjCount": (0x801222B4, 4),
     "gObjectives": (0x801222C0, 4),
     "gameObjectsModelInfo": (0x801222EC, 4),
     "generatorInfo": (0x80122308, 4),
     "gExeTick": (0x80122354, 4),
     "gMultiPlayerFlag": (0x80122374, 1),
+    "gDifficultyHard": (0x80122388, 1),
     "gTerrSectorCount": (0x801223B0, 4),
     "gSystemTick": (0x801223B8, 4),
     "gTerrSector": (0x801223D0, 4),
+    "gCheatInfo": (0x801223F4, 4),
     "mCASDelayGobjID": (0x80122440, 2),
     "mCASDelayTime": (0x80122444, 4),
     "mCASDelayStartTime": (0x80122448, 4),
@@ -61,6 +65,7 @@ RUNTIME = {
     "genData": (0x8013843C, 5 * 4),
     "npcList": (0x80138460, 11 * 4),
     "npcActiveIQ": (0x801384C8, 5 * 64),
+    "sf3_xa_quip_id_halfword": (0x801388A8, 2),
     "mCobjInfoAllocation": (0x80138A84, 115 * 20),
     "gCobjDummySector_RotBox": (0x80139B6C, 64),
     "D_80139BAC": (0x80139BAC, 20),  # GlSectorInfo in gte_los_loop.c
@@ -74,7 +79,9 @@ RUNTIME = {
     "ssEventStack": (0x80140480, 10 * 2),
     "ssScriptArray": (0x80140830, 64 * 4),
     "ssScriptStack": (0x80140930, 10 * 4),
-    "cameraDefaultParameters": (0x80141430, 32),
+    "GsIDMATRIX": (0x80141410, 32),
+    "GsIDMATRIX2": (0x80141430, 32),
+    "GsWSMATRIX": (0x80141450, 32),
     "gChannelStatus": (0x80145AC0, 24 * 72),
 }
 POINT_FIELDS = {
@@ -82,6 +89,15 @@ POINT_FIELDS = {
     "D_80123364": 44, "D_80123368": 44 + 4, "D_80123374": 44 + 16,
 }
 ALIASES = {
+    "cameraDefaultParameters": "GsIDMATRIX2",
+    "ssLevelFlags": "gCheatInfo",
+    "ssCond25": "ssLevelFlagIsSet",
+    "ssCond26": "ssGabeIsActionMode10",
+    "ssCond27": "ssNpcIsActiveAndFlagged",
+    "ssCond28": "ssNearestChainObjectWithin",
+    "ssCond29": "ssScriptFlag2IsSet",
+    "func_800AB3CC": "sf_func_800AB3CC",
+    "sf3_text_update_entry": "TextUpdate",
     "sf3_system_state": "sf3_stream_state",
     "gSystemState": "sf3_stream_state",
     "sf3_npc_generator_table": "generatorInfo",
@@ -289,7 +305,8 @@ def sdk_payload(row, routine):
     return raw[:size]
 
 
-MATH_TABLES = {
+SDK_REFERENCES = {
+    "GsInitCoordinate2": "GsIDMATRIX",
     "SquareRoot0": "SQRT", "SquareRoot12": "SQRT",
     "rcos": "rsin_tbl", "sin_1": "rsin_tbl", "rsin": "sin_1",
     "RotMatrix": "rcossin_tbl", "RotMatrixYXZ": "rcossin_tbl",
@@ -311,11 +328,12 @@ def sdk_object(row, routine):
     """Translate original PsyQ patch expressions to MIPS REL, never from retail operands."""
     raw, patches, refs, defs = routine
     name = row["symbol"]
-    if (name in MATH_TABLES and row["library"] != "LIBGTE.LIB"
+    library = "LIBGS.LIB" if name == "GsInitCoordinate2" else "LIBGTE.LIB"
+    if (name in SDK_REFERENCES and row["library"] != library
             or len(raw) != row["size"] or not patches):
         raise ValueError(f"Unexpected SDK extent or missing patches: {name}")
     text, = [(sec, off) for n, sec, off in defs.values() if n == name]
-    table = MATH_TABLES.get(name)
+    table = SDK_REFERENCES.get(name)
     expected = {table} if table else SDK_CALLS[name]
     code = bytearray(raw)
     relocations = []
@@ -345,12 +363,12 @@ def sdk_object(row, routine):
             symbol = table
             if kind == 0x52:
                 if pending is not None:
-                    raise ValueError("Unpaired LIBGTE high relocation")
+                    raise ValueError("Unpaired SDK high relocation")
                 pending = addend
                 field = ((addend + 0x8000) >> 16) & 0xFFFF
             else:
                 if pending != addend:
-                    raise ValueError("Inconsistent LIBGTE low relocation")
+                    raise ValueError("Inconsistent SDK low relocation")
                 pending = None
                 field = addend & 0xFFFF
         else:
@@ -363,16 +381,28 @@ def sdk_object(row, routine):
     return code, relocations
 
 
+def check_matrix_storage(obj):
+    for name in ("GsIDMATRIX", "GsIDMATRIX2", "GsWSMATRIX"):
+        symbol, = [k for k, (n, sec, off) in obj.xdefs.items()
+                   if n == name and off is None and obj.sections[sec].name == ".bss"]
+        if obj.uninitialized_sizes[symbol] != RUNTIME[name][1]:
+            raise ValueError(f"Wrong LIBGS allocation: {name}")
+
+
 def sdk_inputs(matches, keys, data, private):
     """Private links contain original LIB text. CI can replay only their symbol interface."""
     approved = json.loads((ROOT / "config/sdk_link_exports.json").read_text())["symbols"]
     rows = [r for r in matches if r.get("sdk") and "module" in r and "object_text_offset" not in r]
     if ([r["symbol"] for r in rows if r["symbol"] in approved] != approved
-            or not (MATH_TABLES.keys() | SDK_CALLS.keys()) <= {r["symbol"] for r in rows}):
+            or not (SDK_REFERENCES.keys() | SDK_CALLS.keys()) <= {r["symbol"] for r in rows}):
         raise ValueError("Invalid SDK link inventory")
     if private:
-        table = match_sdk.library_routines(Path(os.environ.get("SF_PSYQ_LIB", ROOT / "../../sdk/4.4/lib")))
+        root = Path(os.environ.get("SF_PSYQ_LIB", ROOT / "../../sdk/4.4/lib"))
+        table = match_sdk.library_routines(root)
+        member, = [m for m in psyq_lib.parse_lib((root / "LIBGS.LIB").read_bytes()) if m.name == "GS_123"]
+        check_matrix_storage(member.obj)
     addresses = {r["symbol"]: r["address"] for r in data if r["recovered"] and "address" in r}
+    addresses["GsIDMATRIX"] = RUNTIME["GsIDMATRIX"][0]
     addresses.update({r["symbol"]: int(r["address"], 16) for r in rows})
     objects, interface, names = [], {}, set()
     for row in rows:
@@ -381,14 +411,14 @@ def sdk_inputs(matches, keys, data, private):
             routine = table[row["library"], row["module"], name]
             if (not routine[1]) != (name in approved):
                 raise ValueError(f"Changed SDK relocation inventory: {name}")
-        if name not in approved and name not in MATH_TABLES and name not in SDK_CALLS:
+        if name not in approved and name not in SDK_REFERENCES and name not in SDK_CALLS:
             continue
         start = int(row["address"], 16)
         unit = dict(row, kind="code", address=start, name="core/" + keys[row["name"], start])
         if private:
             path = BUILD / "sdk" / f"{start:X}.o"
             imports = {}
-            if name in MATH_TABLES or name in SDK_CALLS:
+            if name in SDK_REFERENCES or name in SDK_CALLS:
                 payload, relocs = sdk_object(row, routine)
                 imports = {sym: addresses[sym] for _, _, sym in relocs if sym != name}
             else:
@@ -622,7 +652,7 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
 
     sdk, interface, replay = sdk_inputs(matches, keys, data, original is not None)
     names, resident = link("MAIN", inputs("MAIN") + sdk, interface, original, 0x80010000 - 2048)
-    required = set(MATH_TABLES.values()).union(*SDK_CALLS.values(), MATH_TABLES, SDK_CALLS)
+    required = set(SDK_REFERENCES.values()).union(*SDK_CALLS.values(), SDK_REFERENCES, SDK_CALLS)
     if not required <= (resident.keys() | interface.keys()):
         raise ValueError("Missing linked SDK provider")
     names.update(replay)
