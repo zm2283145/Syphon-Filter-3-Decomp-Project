@@ -70,11 +70,17 @@ two players' controller records, the bank pointer used by `SysInitSound`
 and `GlSectorInfo` in `gte_los_loop.c`. Queue storage alone does not link
 `SysPostMessage`: both dispatch tables still need their callback providers.
 
-MAIN can use another name for a `D_XXXXXXXX` data export only when the
-address in that label is both the beginning of the recovered data unit and
-the actual symbol location. Automatic views require one consistent address
+MAIN can bind a `D_XXXXXXXX` import to a named data export or vice versa
+only when the address in that label is both the beginning of the recovered
+data unit and the actual symbol location. Automatic views require one consistent address
 across all candidate uses and disappear if the defining object drops out.
 This does not turn arbitrary offsets, code addresses or holes into providers.
+
+For example, `gCASAnimSeqList` points to 14 named sequences through address
+labels. Its first slot references `D_801110BC`, a separate 60-byte unit
+between the last callback terminator and `seq_auto_target`. The sequence
+now builds separately from the callback lists. Its original extent and
+fingerprint are unchanged; unresolved callbacks receive no credit.
 
 Runtime storage follows the pointer and record accesses in the sources:
 `NPCInit` clears 11 list entries, `NPCFindGeneratorPath` scans five slots,

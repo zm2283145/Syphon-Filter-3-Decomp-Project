@@ -1,13 +1,11 @@
-/* CAS animation callback lists: MAIN data 0x80110A54-0x801110F8 (1,700 bytes).
+/* CAS animation callback lists: MAIN data 0x80110A54-0x801110BC (1,640 bytes).
  * Each list is {frame, callback} pairs ended by {-1, 0}; gCASAnimCBList (0x80115F34) points at them.
  * Names from the SF2 prototype SYPHON.MAP: SF3 keeps the prototype's definition order (0x80107478-
  * 0x80107A60) with the same frame numbers, so each SF3 list is identified by position and contents.
  * iCallback_80110A54 (new in SF3, inserted before iCallbackBEAT) has no prototype counterpart: name is
  * a placeholder. iCallbackHANDTASER gained a frame-1 entry in SF3; gCASAnimCBList points one entry
  * into it (0x80110F64). Callback functions are named after the prototype callback in the same slot
- * where the frames agree (counterpart names, not yet matched as code); others keep func_ names.
- * D_801110BC (60 bytes, new in SF3, before seq_auto_target) is an animation-sequence-like table
- * kept as storage words; placeholder name. */
+ * where the frames agree (counterpart names, not yet matched as code); others keep func_ names. */
 
 extern void GameCamDeathViewCASAnimCB();
 extern void MovementLongJumpCASAnimCB();
@@ -250,9 +248,4 @@ CASAnimCB iCallbackSNDSTROL2[2] = {
 /* SF2 prototype 0x80107A50 */
 CASAnimCB iCallbackSNDKNROL[2] = {
     { 9, PlayerRollSndCASAnimCB }, { -1, 0 },
-};
-
-unsigned int D_801110BC[15] = {
-    0x00180001, 0xFFFF0000, 0x000000FF, 0x00000001, 0x0000000E, 0x00000001, 0xFFFF0000, 0x000000FF,
-    0x00000002, 0x0000000F, 0x00000002, 0xFFFF0000, 0x000000FF, 0x2A0000FF, 0x0000000E,
 };

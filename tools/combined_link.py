@@ -697,7 +697,7 @@ def sdk_inputs(matches, keys, data, image):
 
 
 def data_views(objects):
-    """Bind consistent MAIN references only to exported, address-labelled data units."""
+    """Require an exact MAIN data export and its address label on one side of each view."""
     owners = {}
     exports = set()
     uses = defaultdict(set)
@@ -709,15 +709,15 @@ def data_views(objects):
             if unit["kind"] != "data":
                 continue
             address = unit["address"]
-            label = f"D_{address:08X}"
-            if unit["symbol"] == label and obj.exports.get(label) == address:
-                owners[address] = label
+            symbol = unit["symbol"]
+            if obj.exports.get(symbol) == address:
+                owners[address] = symbol
     views = {}
     for name, addresses in uses.items():
         if len(addresses) != 1 or name in exports or name in ALIASES or name in RUNTIME:
             continue
         address, = addresses
-        if address in owners:
+        if address in owners and f"D_{address:08X}" in (name, owners[address]):
             views[name] = owners[address]
     return views
 

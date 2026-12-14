@@ -70,6 +70,14 @@ class CombinedLinkTests(unittest.TestCase):
         owner.exports.clear()
         self.assertEqual(data_views(group), {})
 
+    def test_address_import_must_identify_the_exact_named_data_export(self):
+        owner = obj(16, "seq", {})
+        owner.units = [dict(kind="data", symbol="seq", address=16)]
+        caller = obj(8, "caller", {"D_00000010": 16, "other": 16, "D_00000014": 16})
+        self.assertEqual(data_views([owner, caller]), {"D_00000010": "seq"})
+        owner.exports["seq"] = 20
+        self.assertEqual(data_views([owner, caller]), {})
+
     def test_switch_only_counts_contiguous_relocations_and_complete_owners(self):
         owner = dict(name="table", address=32, size=12, recovered=True, section="rdata",
                      target_sha256=hashlib.sha256(b"abcdefghijkl").hexdigest())
