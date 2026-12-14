@@ -1,5 +1,13 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## US NPCKill after b92f1f7e
+
+`NPCKill` adds 2,112 forced MAIN C bytes at `0x80083C78`, called by
+`DamageGobjCAS2` at `0x8008C0D4`. Both `DamageGOBJ` sites use the signed
+short prototype. The level 18 movement exception uses whole vector copies
+including padding, not a read of an uninitialized scalar. No linker overrun.
+US MAIN is 799,204 / 846,536 (94.41%); overall 1,099,776 / 1,150,180 (95.62%).
+
 ## US NPCIQ after 245ebbb7
 
 `NPCIQ` adds 1,980 forced MAIN C bytes at `0x800809B8`. The caller is
