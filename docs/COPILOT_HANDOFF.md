@@ -1,5 +1,21 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## US glass shatter after 3e65f27b
+
+`ParticleGlassPaneWall` calls `ParticleGlassPaneWallShatter` at `0x80075988`.
+The unique 1,620-byte body starts at `0x80075228` after `particleMakeMask`
+and ends at `0x8007587C`, with no outside call into its interior. The
+isolated assembler's 12 fill bytes overlap the next retail function and
+are explicitly unowned.
+All 54 relocations agree, including the texture bounds at `0x80122502` through
+`0x80122508` also used by the caller. This supersedes the old 156-word hold.
+
+The SF2 team source needed the SF3 particle link at +28, the actor matrix
+path through +248, level 40 texture selection and the level 28 texture,
+size, lifetime, extent and angle overrides. The three mask calls, color
+selection and return are C, not the SF2 instruction-emitting sequences.
+The remaining non-emitting constraints are disclosed as forced C.
+
 ## US sorters after ebdbd391
 
 `iEGSDisplaySort` calls `SortEMDs` at `0x800134CC` and `SortGs` at

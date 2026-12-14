@@ -56094,6 +56094,56 @@
       }
     },
     {
+      "name": "ParticleGlassPaneWallShatter",
+      "address": "0x80075228",
+      "size": 1620,
+      "source_path": "src/recovered/particle_glass_pane_wall_shatter.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=glassLevel,gameObjectsInfo,gGobjArray,gPlayerInfo,gPlayer2Info,gMultiPlayerFlag"
+      ],
+      "linker_symbols": {
+        "_gp": "0x80121938",
+        "gameObjectsInfo": "0x80121BFC",
+        "glassLevel": "0x8012E2C4",
+        "particleGlassVRamSetup": "0x80074C00",
+        "EGSDisplayGetGMDTextureInfo": "0x800192D8",
+        "particleMakeMask": "0x800751E8",
+        "gGobjArray": "0x80121C00",
+        "gPlayerInfo": "0x8012D79C",
+        "gMultiPlayerFlag": "0x80122374",
+        "gPlayer2Info": "0x8012DD30",
+        "D_80122506": "0x80122506",
+        "D_80122508": "0x80122508",
+        "D_80122502": "0x80122502",
+        "D_80122504": "0x80122504",
+        "ParticleInitDirectionZero": "0x8006FA78",
+        "ParticleInitEmitterMask": "0x8006F6F4",
+        "ParticleInitAngle": "0x8006F930",
+        "ParticleInitLifeColor": "0x8006F95C",
+        "particleInitFlag": "0x80122528",
+        "particleInitRadius": "0x8012251C",
+        "ParticleStart": "0x8006FB44",
+        "particleGlassTexture": "0x80074C74",
+        "rand": "0x800F6F60"
+      },
+      "target_sha256": "d4db2aa29b7808b95477cdfad207fc5f2da93980b0fa212a518fd2d00e0b0506",
+      "source_project": "sf2",
+      "source_commit": "1a7b929740220801e08cde5a0c77e8b6a4e53850",
+      "source_provenance": "MIT SF2 src/recovered/sf2_particle_glass_pane_wall_shatter.c (blob df900da25cfd024c6015f5b1b8c72c9ba7723afa). US ParticleGlassPaneWall call at 0x80075988; unique complete extent from the end of particleMakeMask to ParticleGlassPaneWall. SF3 particle link +28, actor matrix +248, level 40 texture and level 28 overrides. Replaced all emitting SF2 sequences with C calls, color selection and return. All 54 relocations checked.",
+      "forced_match": [
+        "register bindings for extents, group, particle, object record, level, flags, colors, texture and velocity calculations",
+        "local typed aliases for gGobjArray, ParticleStart and glass state",
+        "volatile direction, particle, texture and special-byte accesses",
+        "shaped frame, integer address arithmetic and single-use temporaries",
+        "empty tied register constraints, record and frame lifetime inputs and memory barrier"
+      ],
+      "unowned_alignment_pad": {
+        "bytes": 12
+      }
+    },
+    {
       "name": "ParticleGlassPaneWall",
       "source_path": "src/recovered/particle_glass_pane_wall.c",
       "source_project": "sf3_reconstruction",
