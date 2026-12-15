@@ -10,8 +10,8 @@ extern void InitCallee_8002DA48(SfAddress frame, int32_t zero);
 extern void InitCallee_80068D78(uint8_t *object, int32_t a, int32_t b, int32_t c, int32_t d);
 extern void InitCallee_8003A5F4(uint8_t *object, int32_t a, int32_t b);
 extern void InitCallee_800923E8(uint8_t *object, int32_t a, int32_t b, int32_t c, int32_t d, int32_t e);
-extern void InitCallee_80166BEC(uint8_t *object, uint8_t *light, int32_t value);
-extern void InitCallee_80017AD4(uint8_t *light, int32_t frame, int32_t zero);
+extern void InitCallee_80166BEC(SfAddress unused, uint8_t *light, uint32_t value);
+extern void InitCallee_80017AD4(uint32_t *light, SfAddress frame, uint8_t enabled);
 extern uint8_t InitGlobal_8012FB0C;
 
 void InitFunction_082C4(uint8_t *object, int32_t mode)
@@ -40,8 +40,8 @@ void InitFunction_082C4(uint8_t *object, int32_t mode)
     InitCallee_800923E8(object, *(int32_t *)(uintptr_t)(*(SfAddress *)(object + 0xC) + 4), 0x666, 0x1000, 0x800, 0);
     light = (uint8_t *)(uintptr_t)EGSMemMalloc(0x50);
     *(uint8_t **)(gameObjectsInfo + *(int16_t *)(object + 2) * 76 + 0x24) = light;
-    InitCallee_80166BEC(object, light, 0xFF);
-    InitCallee_80017AD4(light, *(int32_t *)(uintptr_t)(*(SfAddress *)(object + 8) + 0xC), 0);
+    InitCallee_80166BEC((SfAddress)object, light, 0xFF);
+    InitCallee_80017AD4((uint32_t *)light, *(SfAddress *)(uintptr_t)(*(SfAddress *)(object + 8) + 0xC), 0);
     if (mode != 0x40)
         *(int32_t *)(light + 4) |= 2;
 }

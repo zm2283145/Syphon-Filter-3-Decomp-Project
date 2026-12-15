@@ -9,8 +9,8 @@ void NPCInitData(void)
     extern uint32_t npcSlots_80137C58[];
     extern uint8_t npcFlag_80122620;
     extern int16_t npcIndex_801225FC;
-    extern void InitCallee_80089C54(int32_t value);
-    extern void InitCallee_80089C64(int32_t value);
+    extern SfAddress InitCallee_80089C54(SfAddress callback);
+    extern SfAddress InitCallee_80089C64(SfAddress callback);
     int16_t *first;
     int16_t *second;
     uint32_t *third;

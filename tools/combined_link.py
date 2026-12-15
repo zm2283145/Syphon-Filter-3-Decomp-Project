@@ -91,6 +91,7 @@ RUNTIME = {
     "gPlayerArmor": (0x801223C0, 4),
     "mSaveEOLLock": (0x8012238C, 4),
     "gMissionFailed": (0x80122390, 1),
+    "gNightVisionGobjID": (0x80122398, 2),
     "gHanLvlHogFile": (0x8012239C, 4),
     "mSndListenAtCamera": (0x801223A0, 1),
     "gTerrSectorCount": (0x801223B0, 4),
@@ -218,11 +219,13 @@ RUNTIME = {
     "D_801225E8": (0x801225E8, 4),
     "npcGenSlotInc": (0x801225F0, 2),
     "generatedID": (0x801225F8, 2),
+    "mNPCAlertGobjID": (0x801225FC, 2),
     "npcGrenadeLandedCheck": (0x80122600, 1),
     "sf_npc_threat_limit_8012260C": (0x8012260C, 2),
     "generatorSlotID": (0x80122610, 2),
     "NPCNumActive": (0x80122614, 1),
     "npcGrenadeThrowerID": (0x80122618, 4 * 2),
+    "mNPCAlertActive": (0x80122620, 1),
     "rightHitMinCos": (0x8012262C, 4),
     "leftHitMinCos": (0x80122630, 4),
     "frontHitMinCos": (0x80122634, 4),
@@ -328,6 +331,9 @@ RUNTIME = {
     "gMoveRequests": (0x8012AC70, 30 * 4),
     "gPrevMoveRequests": (0x8012ACF0, 30 * 4),
     "mLevelObjectives": (0x8012AE68, 0x178 + 2 * 256),
+    # INIT +0x5340 consumes eight records from iLevFileTextures, ending
+    # at the briefing buffer. The last two fields are bytes 88 and 89.
+    "D_8012B1E0": (0x8012B1E0, 8 * 92),
     "gCameraOriginalProjections": (0x8012B58C, 2 * 4),
     "Sf3CameraBuffer0": (0x8012B5A0, 0x230),
     "Sf3CameraBuffer1": (0x8012B7D0, 0x1950),
@@ -350,6 +356,9 @@ RUNTIME = {
     "gObjectSoundTable": (0x8012FA90, 4 + 8 * (3 * 2 + 1 + 4)),
     "gSavedPointDir": (0x8012FAEC, 16),
     "gSavedPointPos": (0x8012FAFC, 16),
+    # Multiple INIT constructors supply the same mode-zero TargetInfo.
+    # TargetInitGobj uses 512 bytes for its own allocation of this record.
+    "D_8012FB0C": (0x8012FB0C, 512),
     "mTargetTimerList": (0x8012FD94, 8 * 8),
     "mJoyBtnInfo": (0x8012FDD4, 2 * 8 * 16 * 24),
     "D_801315D4": (0x801315D4, 6 * 44),
@@ -389,6 +398,7 @@ RUNTIME = {
     "moveCASInfo": (0x80137418, 5 * 416),
     "pcPos": (0x80137C38, 16),
     "npcPos": (0x80137C48, 16),
+    "npcSlots_80137C58": (0x80137C58, 5 * 4),
     "moveInfo": (0x80137C6C, 5 * 400),
     "genData": (0x8013843C, 5 * 4),
     "mLosOverride": (0x80138450, 4 * 4),
@@ -531,6 +541,9 @@ RUNTIME = {
     "D_80146920": (0x80146920, 16),  # LIBGTE PATCHGTE section allocation.
 }
 RUNTIME_FIELDS = {
+    # NPCInitData clears the six category / subtype / status / string rows
+    # after the count word, through the last pointer at +56.
+    "gLevelNpcStrings": {"npcData_80138490": 4},
     "gLevelIsCarryover": {"gHanHogFile": 4},
     "levelHmdBlocks": {"sf_use_item_list_npc": 0x1F4, "sf_use_string_list_npc": 0x218,
                        "gSharedPickups": 0x27C},
@@ -576,6 +589,9 @@ RUNTIME_FIELDS = {
     },
 }
 ALIASES = {
+    "gNpcRadarEscortID": "mNPCAlertGobjID",
+    "gNpcRadarEscortOn": "mNPCAlertActive",
+    "gNPCNightVisionStringsOn": "mNPCAlertActive",
     "sf3_hanimation_records": "gHAnimationArray",
     "sf3_terrain_fog_word": "gTerrainFog",
     "sf_level_serial_8012099c": "gLevelSerial",
@@ -797,6 +813,7 @@ ALIASES = {
     "gameObjectsInfo": "InitGlobal_80121BFC",
     "gameObjectsInfoAbs": "InitGlobal_80121BFC",
     "gameObjectsInfoNear": "InitGlobal_80121BFC",
+    "gameObjectsInfoFlags": "InitGlobal_80121BFC",
     "gGobjArrayFar": "InitGlobal_80121C00",
     "gSystemTick_far": "gSystemTick",
     "gSystemTickAbs": "gSystemTick",
@@ -2358,6 +2375,33 @@ INIT_IMPORTS = {
     "D_80169290": "InitFunction_0A790",
 }
 INIT_ALIASES = {
+    "InitCallee_8009B464": "InitBxv",
+    "InitCallee_8016946C": "PathSetupEX_NoMoveInfo",
+    "InitCallee_8003AB20": "PathGetPoint",
+    "InitCallee_80017AD4": "EGSDisplayFlashlightFrame",
+    "InitCallee_80017AE8": "EGSDisplayFlashlightParams",
+    "InitCallee_80166BEC": "iLightRotatingFlashlightSetup",
+    "D_80122398": "gNightVisionGobjID",
+    "initRecords_8012B1E0": "D_8012B1E0",
+    "InitNative_80016E68": "EGSDisplayInitTextureAnimation",
+    # The camera constructor copies 15 x 224 and 18 x 60 bytes from MAIN.
+    "D_8010F0D0": "gEGSIdentityMatrix",
+    "D_8010F630": "mGameCameraParams",
+    "D_80110350": "mGameCameraModeParams",
+    "D_80110884": "mGameCameraModeDefinition",
+    "func_800372A0": "GameCameraPushStackValue",
+    "InitCallee_8016DDE0": "InitFunction_0F468",
+    "sf3_helicopter_attach_rotor_role": "iObjectHelicopterAttachRotor",
+    "InitCallee_801644AC": "ObjectMakeMinimumBox",
+    "InitCallee_80046BCC": "ObjectMatchToRefIDByCatID",
+    "InitCallee_80167E68": "iFinishVehicleSubPartInit",
+    "InitGlobal_8012FB0C": "D_8012FB0C",
+    "InitGlobal_8012C7D8": "D_8012FB0C",
+    "gNPCNightVisionStringsGobjID": "mNPCAlertGobjID",
+    "npcIndex_801225FC": "mNPCAlertGobjID",
+    "npcFlag_80122620": "mNPCAlertActive",
+    "InitCallee_80089C54": "NPCCombatModeCallback",
+    "InitCallee_80089C64": "NPCSetDeactivateCallback",
     "cameraArenaLevel_8015EDC0": "D_8015EDC0",
     "Sf3InterfaceBuffer": "gInterface",
     "Sf3InterfaceClearRole": "EGSMiscMemset",

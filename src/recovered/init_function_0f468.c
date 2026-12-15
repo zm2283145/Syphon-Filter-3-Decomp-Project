@@ -75,7 +75,7 @@ extern int rsin(int a);
 extern uint8_t InitFunction_0F108(void *cam, void **display, SfGcVec *pos, SfGcVec *angle, int32_t fov,
                                   uint8_t *view, uint8_t priority, uint32_t seventh, int32_t infoCount,
                                   int32_t dataCount, uint8_t *mode, void *params, uint8_t activate, uint8_t show);
-extern void func_800372A0(SfGameCam *cam, int32_t value, int32_t index, int32_t extra);
+extern void func_800372A0(SfGameCam *cam, int32_t value, int32_t index, uint8_t flag);
 
 void InitFunction_0F468(SfGameCam *cam)
 {

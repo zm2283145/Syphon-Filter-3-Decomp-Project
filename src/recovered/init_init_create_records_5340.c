@@ -13,7 +13,7 @@ typedef struct InitRecord92View {
 } InitRecord92View;
 
 extern InitRecord92View initRecords_8012B1E0[8];
-extern uint8_t *InitNative_80016E68(InitRecord92View *record, uint8_t *data, int32_t count, uint8_t *extra, int32_t flags);
+extern uint8_t *InitNative_80016E68(void *textures, void *target, int32_t type, int32_t user, int32_t frame);
 
 void InitCreateRecords_5340(void)
 {
@@ -24,7 +24,7 @@ void InitCreateRecords_5340(void)
             break;
         }
         object = InitNative_80016E68(&initRecords_8012B1E0[i], initRecords_8012B1E0[i].data,
-                                     initRecords_8012B1E0[i].count, initRecords_8012B1E0[i].unknown_48, 0);
+                                     initRecords_8012B1E0[i].count, (int32_t)initRecords_8012B1E0[i].unknown_48, 0);
         object[6] = initRecords_8012B1E0[i].byte_59;
         object[5] = initRecords_8012B1E0[i].byte_58;
     }

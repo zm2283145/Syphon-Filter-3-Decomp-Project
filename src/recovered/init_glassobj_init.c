@@ -8,7 +8,7 @@
 
 extern void InitCallee_80161B70(int16_t id, int32_t zero);
 extern void InitCallee_8009B464(uint8_t *box);
-extern void InitCallee_8016946C(uint8_t *object, int32_t zero);
+extern uint8_t InitCallee_8016946C(SfAddress object, uint8_t value);
 extern void InitCallee_8004E24C(uint8_t *object, void *source, int32_t mode);
 extern void InitCallee_801644AC(uint8_t *object, int32_t x, int32_t y, int32_t z);
 extern uint8_t InitGlobal_8012FB0C[];
@@ -27,7 +27,7 @@ void GLASSObjInit(uint8_t *object, int32_t mode)
                 InitCallee_8009B464(*(uint8_t **)(*(uint8_t **)(object + 8) + 0x10));
                 *(int16_t *)(*(uint8_t **)(*(uint8_t **)(object + 8) + 0x10) + 0x3A) = 0x180;
                 if (mode != 0x2B) {
-                    InitCallee_8016946C(object, 0);
+                    InitCallee_8016946C((SfAddress)object, 0);
                 }
             } else if (mode == 0x29) {
                 InitCallee_8009B464(*(uint8_t **)(*(uint8_t **)(object + 8) + 0x10));

@@ -14,6 +14,7 @@ LEAVES = {
              ("D_8015ECA0", 12, False), ("D_8015ECAC", 12, False),
              ("D_8015ECB8", 12, False), ("D_8015ECC4", 8, False),
              ("D_8015EC60", 16, False), ("D_8015EDC0", 8, False),
+             ("D_8015EDC8", 16, False), ("D_8015EDD8", 16, False),
              ("D_8015EE0C", 20, False), ("D_8015EE20", 20, False)),
     "MENU": (("D_80146D98", 8, False), ("controllerAssignments", 12, True),
              ("mPresetControllerConfiguration", 20, True), ("D_8014F9E4", 4, True), ("D_8014F6C4", 4, True)),

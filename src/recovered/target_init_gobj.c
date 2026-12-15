@@ -35,7 +35,7 @@ typedef struct {
     uint8_t pad236[276];
 } TargetInfo;
 
-extern ProbRow mProbTable[];
+extern uint32_t mProbTable[41];
 extern int32_t gExeTick;
 extern void *EGSMemMalloc(int size);
 extern void *memset(void *dst, int c, unsigned int n);
@@ -56,7 +56,9 @@ void TargetInitGobj(uint8_t *gobj, TargetInfo *t, int mode)
     *(TargetInfo **)(gobj + 20) = t;
     for (i = 14; i >= 0; i--)
         t->probValue[i] = 0;
-    t->prob = &mProbTable[mode - 1];
+    /* Mode zero disables the probability callbacks. It still stores the
+     * native address one row before the table, without indexing that row. */
+    t->prob = (ProbRow *)((uintptr_t)mProbTable - sizeof(ProbRow) + (uint32_t)mode * sizeof(ProbRow));
     if (mode == 1)
         goto all;
     if (mode == 2) {

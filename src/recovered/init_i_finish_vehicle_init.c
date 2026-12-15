@@ -5,7 +5,7 @@
 
 void iFinishVehicleInit(uint8_t *object)
 {
-    extern uint8_t *InitCallee_80046BCC(int16_t id, int32_t mode);
+    extern uint8_t *InitCallee_80046BCC(int16_t id, int16_t category);
     extern void InitCallee_80167E68(uint8_t *other);
     extern SfAddress initTable_80121BFC;
     uint8_t *other;
