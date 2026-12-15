@@ -26,6 +26,28 @@ class NativeBnrLinkTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "player selection"):
             door_actors(module, main)
 
+    def test_object_initializers_require_the_correct_bank(self):
+        from link_bnr import bnr_modules
+
+        modules = {m["id"]: m for m in bnr_modules()}
+        for name, function, address in (("OBJ_BEAM", "BEAMObjInit", 0x801653C0),
+                                        ("OBJ_SNKF", "SNEAKFAILObjInit", 0x801677E0)):
+            module = modules[name]
+            caller = Object(None, ".text", 0x80150000, 8, [], {}, {function: address})
+            self.assertFalse(providers_for([caller], module, caller.imports, {}))
+            self.assertEqual(providers_for([caller], module, {}, caller.imports), caller.imports)
+            wrong = providers_for([caller], module, caller.imports, {function: address + 4})
+            self.assertFalse(closed([caller], wrong))
+
+    def test_objective_index_must_be_signed(self):
+        from link_bnr import bnr_modules, objective_imports
+
+        module, = [m for m in bnr_modules() if m["id"] == "OBJ_SNKF"]
+        row, = [r for r in module["functions"] if r["name"] == "SF3ObjSnkfRaiseAlert"]
+        row["main_bss_direct_accesses"]["InitGlobal_8011F5A0"][0][0] = "load_byte"
+        with self.assertRaisesRegex(ValueError, "signed objective"):
+            objective_imports(module)
+
     def test_effect_counter_cannot_borrow_the_packet_area(self):
         from link_bnr import bnr_modules
 

@@ -22,10 +22,13 @@ def relocations(elf, rename=None):
             for p, t in struct.iter_unpack("<II", s["data"]) for n in [elf["symbols"][t >> 8]["name"]]]
 
 
-def qualify(objects, directory):
+def qualify(objects, directory, *, init=False):
     directory.mkdir(exist_ok=True, parents=True)
     by_start = {o.start: o for o in objects}
-    for start, (old, new, address) in ROWS.items():
+    # MAIN exports Sf3InitObjectTableRole as the AFRICA1 string. The
+    # identically spelled external in BEAM is the 76-byte object table.
+    rows = {0x801653C0: ("Sf3InitObjectTableRole", "InitGlobal_80121BFC", 0x80121BFC)} if init else ROWS
+    for start, (old, new, address) in rows.items():
         obj = by_start[start]
         elf = read_elf(obj.path)
         refs = [(p, t) for sec, p, t, n in relocations(elf) if n == old and sec == ".rel.text"]
@@ -33,7 +36,12 @@ def qualify(objects, directory):
                 or any(s["section"] for s in elf["symbols"] if s["name"] == old)):
             raise ValueError(f"Invalid external role for {start:#x}")
         code, = [s["data"] for s in elf["sections"] if s["name"] == ".text"]
-        if old == "mPersistentText":
+        if init:
+            if (obj.exports.get("BEAMObjInit") != start or refs != [(96, 5), (100, 6)]
+                    or obj.imports.get("Sf3InitLookupObjectRole") != 0x80161B70
+                    or any(struct.unpack_from("<H", code, p)[0] for p, _ in refs)):
+                raise ValueError("Invalid BEAM object table reference")
+        elif old == "mPersistentText":
             if refs != [(0xA0, 7)]:
                 raise ValueError("Incorrect scenery radius access")
         else:

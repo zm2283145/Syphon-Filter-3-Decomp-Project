@@ -178,6 +178,9 @@ RUNTIME = {
     "gSaveContinueFlag": (0x8012236C, 4),
     "gMultiPlayerFlag": (0x80122374, 1),
     "gLevelReady": (0x80122378, 1),
+    # INIT selects a signed objective index or -1. Both BNR consumers
+    # sign-extend that single byte when passing it to LevelMissionFailed.
+    "sneakFailObjective": (0x801222F0, 1),
     "gSneakFailObjID": (0x8012237C, 2),
     "gDifficultyHard": (0x80122388, 1),
     "targetDistanceLimit": (0x80122384, 4),
@@ -2728,6 +2731,12 @@ INIT_ALIASES = {
     "sf3_find_master_anim_role": "FindMasterAnim",
     "sf3_egs_anim_init_box_role": "EGSAnimInitBox",
     "sf3_egs_anim_create_hmd_cache_role": "EGSAnimCreateHMDCache",
+    # BEAM initializes offset 0x48 in the same 76-byte records that
+    # LevelCreateGOBJ populates. SNEAKFAIL reads the halfword at 0x4A.
+    "InitGlobal_8012237C": "gSneakFailObjID",
+    "InitGlobal_801222C0": "gObjectives",
+    "InitGlobal_801222F0": "sneakFailObjective",
+    "InitCallee_8002B608": "SysPostMessage",
     "Sf3InitLookupObjectRole": "LevelCreateGOBJ",
     "Sf3InitAllocateRole": "EGSMemMalloc",
     "Sf3InitNpcDataRole": "LevelGetGameObjectMatrix",
@@ -3235,6 +3244,7 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
     check_display_lights(main)
     main = pickup_link.qualify(main, RUNTIME, BUILD / "roles")
     main = cas_link.qualify(main, RUNTIME, BUILD / "roles")
+    init = main_roles.qualify(init, BUILD / "roles", init=True)
     init = init_player_bindings.qualify(init, main, RUNTIME, BUILD / "roles")
     boundaries = load_boundaries(layout, images)
     movie_objects = inputs("BIN/MOVIE.OVL")

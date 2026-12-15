@@ -90,9 +90,23 @@ bytes of MAIN code, 42,424 bytes of overlay code, 5,772 bytes of MAIN
 data and 1,216 bytes of INIT data. No previously complete units dropped.
 The collision link adds 1,664 MAIN code bytes. The animation and movement
 link adds another 5,468 and `SortGs` adds 4,728. The combined links cover
-973,732 of 1,150,036 code bytes, including 5,972 from the door link,
+975,532 of 1,150,036 code bytes, including 5,972 from the door link,
 9,732 from FNPC and VEH, 7,720 from GEN, INTR and SNOW, 8,112 from PARA
-and 3,260 from EFX, ROT and LDET. Boot and gameplay remain unverified.
+followed by 3,260 from EFX, ROT and LDET and 1,800 from BEAM, SNKF and INIT. Boot and gameplay remain unverified.
+
+All 129 tracked code and data units in the 25 native object modules
+link at both proof bases. That covers 69,976 code bytes and 448 data
+bytes counted once across 229 disc placements. The inherited scenery
+module remains outside native dispatch and inside the retail totals.
+
+BEAM and SNKF require their own INIT providers. BEAM initializes a
+halfword at offset 0x48 of a 76-byte object record. The INIT object
+uses the same external name as the unrelated AFRICA1 string in MAIN.
+The link qualifies only the reference at offsets 96 and 100 in
+`BEAMObjInit`. The input instructions and relocation types stay intact.
+SNKF reads the next halfword and checks it against the objective count
+at offset 0x18. The initializer writes a signed index or -1. Both
+consumers in the module load the signed byte at 0x801222F0.
 
 EFX increments, decrements and resets the camera scroll effect count.
 The module spelling `sf3_packet_area_word0` refers to 0x8012245C.

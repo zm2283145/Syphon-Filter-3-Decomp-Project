@@ -272,6 +272,20 @@ def effect_imports(module, main):
     return {}
 
 
+def objective_imports(module):
+    """Match both signed objective loads and the indexed 36-byte record flags."""
+    if module["id"] != "OBJ_SNKF":
+        return {}
+    rows = {r["name"]: r for r in module["functions"]}
+    for name, first in (("SF3ObjSnkfFailMission", 8), ("SF3ObjSnkfRaiseAlert", 108)):
+        refs = rows[name]["main_bss_direct_accesses"]
+        if refs["InitGlobal_8011F5A0"] != [["load_sbyte", first, first + 4]]:
+            raise ValueError("Invalid signed objective reference")
+    if rows["SF3ObjSnkfFailSlot"]["main_bss_indexed_word_loads"]["D_8012F634"] != [20, 32, 36, 40]:
+        raise ValueError("Invalid SNKF record flags")
+    return {"InitGlobal_8011F5A0": "sneakFailObjective", "D_8012F634": "gWeaponInfoFlags"}
+
+
 def providers_for(objects, module, main, init):
     """Keep INIT calls in their proved domain, not in MAIN or another overlay."""
     init_names = {site["symbol"] for row in module["functions"]
@@ -284,7 +298,8 @@ def providers_for(objects, module, main, init):
             local_export_names.update(row.get(field, {}))
     external = {name for obj in objects for name in obj.imports} - local_export_names - {"_gp"}
     aliases = (MAIN_ALIASES.get(module["id"], {}) | door_actors(module, main)
-               | vehicle_sound(module) | para_lists(module, main) | effect_imports(module, main))
+               | vehicle_sound(module) | para_lists(module, main)
+               | effect_imports(module, main) | objective_imports(module))
     providers = {name: init[name] for name in external & init_names & init.keys()}
     for name in external - init_names:
         owner = aliases.get(name, name)
