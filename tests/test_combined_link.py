@@ -67,7 +67,9 @@ class CombinedLinkTests(unittest.TestCase):
         for bank, kind, prompt in (("TITLE", 0x80157374, "titleWindow"),
                                    ("TITLE2", 0x8015CC24, "title2QueryText")):
             fields = query_text_fields(bank, storage)["D_8015E708"]
-            self.assertEqual(fields, {"D_8015E72C": 36, prompt + "_8015E91C": 532,
+            self.assertEqual(fields, {"D_8015E8B8": 432, "D_8015E8D8": 464, "D_8015E8DC": 468,
+                                      "D_8015E8E0": 472, "D_8015E974": 620,
+                                      "D_8015E72C": 36, prompt + "_8015E91C": 532,
                                       prompt + "_8015E920": 536})
             with self.assertRaises(ValueError):
                 query_text_fields(bank, {"D_8015E708": (0x8015E708, 134 * 4)})
@@ -162,11 +164,41 @@ class CombinedLinkTests(unittest.TestCase):
     def test_loader_boundaries_reject_displaced_or_truncated_overlays(self):
         path = Path(__file__).resolve().parents[1] / "config" / "overlay_data_objects.json"
         layout = json.loads(path.read_text())
+        with self.assertRaisesRegex(ValueError, "texture archive"):
+            load_boundaries(layout, None, b"")
         with self.assertRaisesRegex(ValueError, "extent"):
             load_boundaries(layout, {"BIN/INIT.OVL": b""})
         layout["files"]["BIN/TITLE2.OVL"]["load_address"] = "0x80150954"
         with self.assertRaisesRegex(ValueError, "boundaries"):
             load_boundaries(layout, None)
+
+    def test_init_fields_require_complete_backing_arrays(self):
+        from combined_link import OVERLAY_RUNTIME, init_runtime_symbols
+
+        with patch.dict(OVERLAY_RUNTIME["INIT"], {"D_8016FA38": (0x8016FA38, 119)}):
+            with self.assertRaisesRegex(ValueError, "progress line"):
+                init_runtime_symbols()
+        with self.assertRaisesRegex(ValueError, "frame table"):
+            export_data_fields([{"object": "InitData_100F0"}],
+                               {"D_8016EB78": 0x8016EB78, "D_8016EC18": 0x8016EC14})
+
+    def test_card_switch_rejects_foreign_target_and_does_not_credit_parent(self):
+        from title_card_start import check_switch
+
+        raw = bytes(32)
+        data = struct.pack("<8I", *([0x801536E8] * 8))
+        row = {"function": "TitleFunction_02D98", "address": 0x801536E8, "size": 384,
+               "rdata_address": "0x80150DB0", "rdata_sha256": hashlib.sha256(data).hexdigest()}
+        source = {"sections": [{"name": ".text"}, {"name": ".rodata", "data": raw}],
+                  "symbols": [{"type": 3, "section": 0}]}
+        linked = {"sections": [{"name": ".rdata", "address": 0x80150DB0, "data": data}]}
+        entries = [(i, 2) for i in range(0, 32, 4)]
+        size = check_switch(row, source, linked, entries)
+        table = Table(0x80150DB0, size, None, row["rdata_sha256"])
+        self.assertEqual(list(complete_tables([table], {table.start: {"data": data}})), [])
+        source["sections"][1]["data"] = struct.pack("<I", 384) + raw[4:]
+        with self.assertRaisesRegex(ValueError, "switch target"):
+            check_switch(row, source, linked, entries)
 
     def test_normalization_shared_entry_requires_original_export(self):
         defs = {1: ("VectorNormalSS", 61442, 208)}

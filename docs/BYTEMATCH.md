@@ -10,7 +10,7 @@ excludes only those 19 bytecode files from the native upload. The
 [full retail view](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project/SCUS_946.40_RETAIL) retains all 4,680 units.
 Both views describe the same build. Never add their totals. The data
 denominator for linking changes from 262,930 to 117,014 bytes. Each view
-contains the same 101,820 linked data bytes and 4,358 linked units.
+contains the same 101,820 linked data bytes and 4,381 linked units.
 The 144 [accepted opaque bytes](DATA.md#opaque-us-read-only-span) also
 link in a file-backed MAIN section. The inherited `OBJ_SCEN` module
 remains outside the tracked scope.
@@ -100,7 +100,7 @@ bytes of MAIN code, 42,424 bytes of overlay code, 5,772 bytes of MAIN
 data and 1,216 bytes of INIT data. No previously complete units dropped.
 The collision link adds 1,664 MAIN code bytes. The animation and movement
 link adds another 5,468 and `SortGs` adds 4,728. The combined links cover
-1,025,708 of 1,150,036 code bytes, including 5,972 from the door link,
+1,032,088 of 1,150,036 code bytes, including 5,972 from the door link,
 9,732 from FNPC and VEH, 7,720 from GEN, INTR and SNOW, 8,112 from PARA
 followed by 3,260 from EFX, ROT and LDET and 1,800 from BEAM, SNKF and INIT.
 The demo and level inputs add 5,328 code bytes in five units. The two
@@ -112,6 +112,13 @@ bytes and the 856-byte INIT data table. The frame update binds to the
 case-sensitive `CameraUpdate` export, not its disambiguated report key
 `CameraUpdate_800319F0`. Neither matched nor linked bytes establish
 the original purpose of the 144 opaque bytes.
+
+Both title banks call the memory-card services in the MOVIE cache loaded
+for state 4. Their card and shutdown routines add 5,644 linked code bytes.
+The six compiler switch tables retain their own relocations without
+crediting the larger data units. INIT adds 736 bytes for texture setup,
+the loading callback and progress lines. The HUD and effects archive
+boundaries identify loader addresses only; neither archive earns data credit.
 Boot and gameplay remain unverified.
 
 Both title banks populate 156 text pointers. Query setup takes the address

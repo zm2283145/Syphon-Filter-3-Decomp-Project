@@ -1,11 +1,74 @@
-"""Verify the state-4 title bank and its single MOVIE memory-card import."""
+"""Verify the state-4 title banks and their resident MOVIE card services."""
 from dataclasses import replace
+import hashlib
 import struct
 
 from bootstrap_matching import ROOT, linux_run
-from elf32 import read_elf
+from elf32 import read_elf, write_data_elf
 
 PACKET_SLOT = 0x8015E5F0
+
+SERVICES = {
+    "MemCardStart": 0x80148240, "MemCardStop": 0x801482B0, "MemCardExist": 0x801482F0,
+    "MemCardAccept": 0x80148674, "MemCardReadFile": 0x80148D6C, "MemCardWriteFile": 0x80148FC4,
+    "MemCardGetDirentry": 0x8014921C, "MemCardSync": 0x8014948C,
+    "MemCardCreateFile": 0x801495A8, "MemCardFormat": 0x801496A4,
+}
+
+
+def services(exports):
+    if any(exports.get(name) != address for name, address in SERVICES.items()):
+        raise ValueError("Incomplete MOVIE card services")
+    return {name: exports[name] for name in SERVICES}
+
+
+def check_switch(row, obj, linked, entries):
+    """Keep compiler switch relocations; the two error switches have a zero word between them."""
+    offsets = {
+        "TitleFunction_026E4": range(0, 364, 4), "Title2Function_036B8": range(0, 364, 4),
+        "iCardCheckError": (*range(0, 28, 4), *range(32, 60, 4)),
+        "TitleFunction_02D98": range(0, 32, 4), "Title2Function_03D3C": range(0, 32, 4),
+    }[row["function"]]
+    size = offsets[-1] + 4
+    raw, = [s["data"] for s in obj["sections"] if s["name"] == ".rodata"]
+    final, = [s for s in linked["sections"] if s["name"] == ".rdata"]
+    data = final["data"]
+    if (final["address"] != int(row["rdata_address"], 16)
+            or [pos for pos, _ in entries] != list(offsets)
+            or len(raw) != len(data) or not size <= len(raw) < size + 16 or any(raw[size:] + data[size:])
+            or (size == 60 and any(raw[28:32] + data[28:32]))
+            or hashlib.sha256(data[:size]).hexdigest() != row["rdata_sha256"]):
+        raise ValueError("Incorrect card switch layout")
+    for pos, info in entries:
+        symbol = obj["symbols"][info >> 8]
+        delta, = struct.unpack_from("<I", raw, pos)
+        if (info & 255 != 2 or symbol["type"] != 3 or obj["sections"][symbol["section"]]["name"] != ".text"
+                or delta % 4 or delta >= row["size"]
+                or struct.unpack_from("<I", data, pos)[0] != row["address"] + delta):
+            raise ValueError("Invalid card switch target")
+    return size
+
+
+def query_pointer(bank, objects, inputs):
+    """Only the first pointer is mQueryData, not the adjacent name strings."""
+    from combined_link import BUILD, Object
+
+    name = {"TITLE": "D_80156DE8", "TITLE2": "D_8015C6B8"}[bank]
+    owner, = [o for o in objects if name in o.exports]
+    if owner in inputs:
+        return inputs
+    address = owner.exports[name]
+    offset = address - owner.start
+    elf = read_elf(owner.path)
+    raw, = [s["data"] for s in elf["sections"] if s["name"] == ".data"]
+    refs = [(p - offset, k, n) for p, k, n in _relocs(elf, ".rel.data") if offset - 3 <= p < offset + 4]
+    target = "D_8015E8B8"
+    if (refs != [(0, 2, target)] or owner.imports.get(target) != 0x8015E8B8
+            or not 0 <= offset <= owner.size - 4 or raw[offset:offset + 4] != bytes(4)):
+        raise ValueError("Invalid card query pointer")
+    path = BUILD / "sdk" / (name + ".o")
+    write_data_elf(path, raw[offset:offset + 4], name, relocations=[(0, target)])
+    return inputs + [Object(path, ".data", address, 4, [], {name: address}, {target: owner.imports[target]})]
 
 
 def check_packet_owner(bank, exports):
@@ -87,8 +150,17 @@ def qualify(bank, objects, movie_card):
         "TITLE": (0x80151D80, 0x1A8, "mTitleModeDepth", 0xC0, 0x80157424, 0x80155430),
         "TITLE2": (0x80152DA8, 0xF0, "mTitleModeStackDepth", 0x30, 0x8015CCD4, 0x80155F04),
     }[bank]
-    if movie_card.get("MemCardStart") != 0x80148240:
-        raise ValueError("Missing linked MOVIE MemCardStart")
+    services(movie_card)
+    for obj in objects:
+        for name, target in obj.imports.items():
+            if target not in SERVICES.values():
+                continue
+            elf = read_elf(obj.path)
+            text, = [s["data"] for s in elf["sections"] if s["name"] == ".text"]
+            refs = [(p, k) for p, k, n in _relocs(elf) if n == name]
+            if (not refs or any(k != 4 or struct.unpack_from("<I", text, p)[0] != 0x0C000000
+                                for p, k in refs)):
+                raise ValueError(f"Unexpected {bank} card service reference: {name}")
     alloc, store = (0xC8, 0xD4) if bank == "TITLE" else (0x40, 0x5C)
     start, elf = _caller(objects, "iTitleStart", address, (
         ("EGSDisplayPacketAreaMalloc", 0x80015CC0, 4, alloc), ("mData", PACKET_SLOT, 5, store),

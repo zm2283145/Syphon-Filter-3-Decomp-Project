@@ -12,6 +12,9 @@ MAIN_MP_FIELDS = {"gMpGameInfo": {"gGameOptionFlags": 8, "mpOptionIndex_8012D738
 
 RUNTIME = {
     "TITLE": {
+        "D_80158DC0": (0x80158DC0, 1), "mNumSyphonFiles": (0x80158DC1, 1),
+        "D_80158DC2": (0x80158DC2, 2), "mSettingsExist": (0x80158DC4, 1),
+        "D_80158DC8": (0x80158DC8, 4), "D_80158F30": (0x80158F30, 15 * 40),
         "mFilenameLetters": (0x80158DE0, 8 * 4),
         "mTitleSelectionCorners": (0x80158EF0, 2 * 32),
         "D_80157650": (0x80157650, 2400),
@@ -19,6 +22,9 @@ RUNTIME = {
         "D_80158910": (0x80158910, 1200),
     },
     "TITLE2": {
+        "D_8015E5F8": (0x8015E5F8, 1), "mNumSyphonFiles": (0x8015E318, 1),
+        "D_8015E588": (0x8015E588, 2), "mSettingsExist": (0x8015E5B8, 1),
+        "D_8015E320": (0x8015E320, 4), "D_8015E328": (0x8015E328, 15 * 40),
         "mNewMenu": (0x8015E580, 4),
         # The cold save path pushes modes 0, 8, 13 and 2.
         "mTitleModeStack": (0x8015E590, 4 * 4),
@@ -54,7 +60,8 @@ def query_text_fields(bank, runtime):
     if runtime.get(table) != (0x8015E708, 156 * 4):
         raise ValueError("Invalid title text pointer table")
     prefix = {"TITLE": "titleWindow", "TITLE2": "title2QueryText"}[bank]
-    return {table: {"D_8015E72C": 9 * 4, prefix + "_8015E91C": 133 * 4,
+    return {table: {**{f"D_{0x8015E708 + i * 4:08X}": i * 4 for i in (108, 116, 117, 118, 155)},
+                    "D_8015E72C": 9 * 4, prefix + "_8015E91C": 133 * 4,
                     prefix + "_8015E920": 134 * 4}}
 
 
@@ -96,6 +103,12 @@ def title2_fields(runtime):
             result[symbol] = base + delta
     return result
 
+
+CARD_CALLS = {
+    "func_801495A8": "MemCardCreateFile", "func_80148FC4": "MemCardWriteFile",
+    "func_801482F0": "MemCardExist", "func_80148674": "MemCardAccept",
+    "func_80148D6C": "MemCardReadFile",
+}
 
 ALIASES = {
     "MENU": {
@@ -159,6 +172,11 @@ ALIASES = {
         "TitleCallee_80148240": "MemCardStart",
         "mCardSuccessCallback": "D_8015742C",
         "mCardFailedCallback": "D_80157430",
+        **CARD_CALLS,
+        "mQueryData": "D_80156DE8", "mCursorPoly": "mTitleSelectionCorners",
+        "titleCardFileTemplate": "D_80150BBC", "titleCardGameFileTemplate": "D_80150BD4",
+        "D_80156F38": "mFileHeader", "iCardDo": "TitleFunction_02D98",
+        "func_801532A4": "TitleFunction_02954",
     },
     "TITLE2": {
         "titlePopMode": "iTitlePopMode",
@@ -196,6 +214,15 @@ ALIASES = {
         "mNameText": "D_8015CC58",
         "mCardSuccessCallback": "D_8015CCDC",
         "mCardFailedCallback": "D_8015CCE0",
+        **CARD_CALLS, "Title2Native_801482B0": "MemCardStop",
+        "mQueryData": "D_8015C6B8", "titleCardFileTemplate": "D_80150ED4",
+        "titleCardGameFileTemplate": "D_80150EEC", "D_8015C7E8": "mFileHeader",
+        "iCardDo": "Title2Function_03D3C", "iTitleOpenWindowB": "Title2ShowQuery_2D04",
+        "title2Pool_80122720": "gTextCamera", "title2Entries_8015E2D8": "mTitleSelectionCorners",
+        "Title2Native_800129C8": "EGSDisplayDeletePoly", "Title2Callee_1F7C": "iRemoveWindows",
+        "Title2Native_80015D50": "EGSDisplayPacketAreaFree", "mMpArenasUnlocked": "D_8015C794",
+        "title2OperationFail_8015CCE0": "D_8015CCE0", "title2OperationDone_8015CCDC": "D_8015CCDC",
+        "title2SaveName_80150ED4": "D_80150ED4",
         "D_8012D6AC": "gMpGameInfo",
     },
     "MOVIE": {

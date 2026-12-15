@@ -715,6 +715,7 @@ RUNTIME = {
     "D_80146920": (0x80146920, 16),  # LIBGTE PATCHGTE section allocation.
 }
 RUNTIME_FIELDS = {
+    "gMovieInfo": {"titleStopFlag_GUESS": 3, "D_8012AB73": 3},
     "D_8012E3A8": {"D_8012C110": 0xFFC},
     "gSystemClock": {"sf3_clock_counter_word": 4},
     **standalone_link_bindings.MAIN_MP_FIELDS,
@@ -1103,6 +1104,7 @@ POOLS = {
     0x8010D7A0: ("D_8010D7A0", 0, 16),
 }
 DATA_FIELDS = {
+    "D_8016EB78": {"D_8016EB7C": 4},
     "mProbTable": {"Sf3TargetResultRole": 0x4E},
     "sysTable": {"D_8010F340": 4},
     "gImageColors": {"D_8010F0AC": 4},
@@ -1135,7 +1137,7 @@ DATA_FIELDS = {
 class Table:
     start: int
     size: int
-    owner: dict
+    owner: dict | None
     fingerprint: str
     second_owner: dict | None = None
 
@@ -1196,6 +1198,9 @@ def switch_table(obj, row, data, linked):
     if not reloc:
         return None
     entries = list(struct.iter_unpack("<II", reloc["data"]))
+    if row.get("file") in ("BIN/TITLE.OVL", "BIN/TITLE2.OVL"):
+        size = title_card_start.check_switch(row, obj, linked, entries)
+        return Table(start, size, None, row["rdata_sha256"])
     if start == 0x8010E170:
         raw, = [s["data"] for s in sections if s["name"] == ".rodata"]
         path, = [u for u in data if u.get("address") == start and u["recovered"] and u["size"] == 16]
@@ -1255,7 +1260,9 @@ def complete_tables(tables, sections):
                     raise ValueError("Incorrect menu switch owner")
                 yield owner["name"]
             continue
-        fragments[table.owner["name"]].append(table)
+        # Card switches share storage with a larger, incomplete overlay unit.
+        if table.owner is not None:
+            fragments[table.owner["name"]].append(table)
     for name, parts in fragments.items():
         owner = parts[0].owner
         cursor = owner["address"]
@@ -1284,6 +1291,13 @@ def referenced_symbols(obj):
 
 def export_data_fields(units, exports):
     for unit in units:
+        if unit.get("object") == "InitData_100F0":
+            # The callback increments the counter, then indexes 39 frame limits.
+            if (exports.get("D_8016EB78") != 0x8016EB78 or exports.get("D_8016EC18") != 0x8016EC18
+                    or "D_8016EB7C" in exports):
+                raise ValueError("Invalid INIT loading frame table")
+            exports["D_8016EB7C"] = exports["D_8016EB78"] + DATA_FIELDS["D_8016EB78"]["D_8016EB7C"]
+            continue
         if unit["kind"] != "data" or unit.get("symbol") not in DATA_FIELDS:
             continue
         owner = unit["symbol"]
@@ -2741,6 +2755,10 @@ INIT_IMPORTS = {
     "InitFunction_0A790": "InitFunction_0A790",
 }
 INIT_ALIASES = {
+    "D_801223B8": "gSystemTick",
+    "D_801173D0": "gMultiTextures",
+    "func_800C54EC": "PlasmaRun",
+    "func_800142F4": "EGSDisplaySort",
     "Sf3TargetArrayRole": "mTargetTimerList",
     "Sf3TargetOwnerRole": "gLevData",
     "SpriteCreateMap": "InitSetTextureInfo_D84C",
@@ -3047,6 +3065,21 @@ def check_mission_imports(main):
                 raise ValueError("Missing multiplayer gate on ARENA1 call")
 
 
+def check_texture_inputs(init):
+    setup, = [o for o in init if "SetupTextures" in o.exports]
+    refs = main_roles.relocations(read_elf(setup.path))
+    for name, address, sites in (
+        ("gINTRFACEHog", 0x80170728, [(0x30, 5), (0x34, 6)]),
+        ("D_8018B338", 0x8018B338, [(0x40, 5), (0x44, 6)]),
+        ("D_8016EB7C", 0x8016EB7C, [(0x1C0, 5), (0x1C8, 6)]),
+        ("func_800142F4", 0x800142F4, [(0x250, 4)]),
+        ("InitProgressLines_8016FA48", 0x8016FA48, [(0x2B0, 5), (0x2B8, 6), (0x2BC, 5), (0x2C4, 6)]),
+    ):
+        if (setup.imports.get(name) != address
+                or [(p, k) for s, p, k, n in refs if n == name and s == ".rel.text"] != sites):
+            raise ValueError(f"Incorrect INIT texture reference: {name}")
+
+
 def check_level_inputs(main, init, image):
     """Check the demo pointer, distinct model count and paired briefing records."""
     count = "gLevelUniqueGameObjCount_801222B0"
@@ -3117,6 +3150,19 @@ def check_hmd_lists(image):
             raise ValueError(f"Invalid LevelLoadHMD name list at {address:#x}")
 
 
+INIT_FIELDS = {"D_8016FA38": {"InitProgressLines_8016FA48": 16}}
+
+
+def init_runtime_symbols():
+    runtime = OVERLAY_RUNTIME["INIT"]
+    if runtime["D_8016FA38"] != (0x8016FA38, 5 * 24):
+        raise ValueError("Invalid INIT progress line storage")
+    symbols = {k: v[0] for k, v in runtime.items()}
+    for owner, fields in INIT_FIELDS.items():
+        symbols.update({name: symbols[owner] + offset for name, offset in fields.items()})
+    return symbols
+
+
 def init_imports(main, init, resident, aliases, africa2=(), arena1=(), *, playback=None, level_entries=None):
     """Keep reverse edges only when all participating images close together."""
     def exports(group):
@@ -3137,7 +3183,7 @@ def init_imports(main, init, resident, aliases, africa2=(), arena1=(), *, playba
         group = closed(main, {**resident, **(playback or {}), **edges}, aliases)
         providers = {**resident, **exports(group)}
         providers.update({alias: providers[owner] for alias, owner in aliases.items() if owner in providers})
-        runtime = {k: v[0] for k, v in OVERLAY_RUNTIME["INIT"].items()}
+        runtime = init_runtime_symbols()
         linked = closed(init, {**providers, **runtime, **(level_entries or {})}, INIT_ALIASES)
         available = imports(linked)
         if arena1_bindings.IMPORTS.keys() & edges.keys():
@@ -3273,7 +3319,7 @@ def controller_import(main, movie):
     return {"MemCardInit": movie["MemCardInit"]}
 
 
-def load_boundaries(layout, images):
+def load_boundaries(layout, images, original=None):
     """Link address and size roles, not the objects occupying those addresses."""
     scope = json.loads((ROOT / "config/overlay_code_scope.json").read_text())["overlays"]
     excluded = json.loads((ROOT / "config/main_data_scope.json").read_text())["excluded"]
@@ -3292,6 +3338,20 @@ def load_boundaries(layout, images):
     title = bases["TITLE"]
     heap = title + sizes["TITLE2"]
     end = heap + sizes["INIT"]
+    hud, = [r for r in excluded if r["start"] == region["end"]]
+    effects, = [r for r in excluded if r["start"] == hud["end"]]
+    for entry, count, names, data, tail in ((hud, 97, 0x19C, 0x5D8, 4), (effects, 118, 0x1F0, 0x750, 0)):
+        start = int(entry["start"], 16)
+        length = int(entry["end"], 16) - start
+        if length != entry["size"]:
+            raise ValueError("Invalid texture archive extent")
+        if original is not None:
+            offset = start - 0x8000F800
+            archive = original[offset:offset + length]
+            if (hashlib.sha256(archive).hexdigest() != entry["sha256"]
+                    or struct.unpack_from("<4I", archive, 4) != (count, 20, names, data)
+                    or data + struct.unpack_from("<I", archive, 20 + count * 4)[0] + tail != length):
+                raise ValueError("Invalid texture archive boundary")
     if (any(bases[n] != cache or cache + sizes[n] > title for n in ("MENU", "MENU2", "MOVIE"))
             or title != bases["TITLE2"] or title - cache != 0xA000 or sizes["TITLE"] > sizes["TITLE2"]
             or heap != bases["INIT"] or end != int(region["end"], 16)):
@@ -3305,6 +3365,7 @@ def load_boundaries(layout, images):
         "sf_sys_title_overlay_end_80159188": (title + sizes["TITLE"], f"_SN_OVL_title_org + {sizes['TITLE']:#x}"),
         "sf3_heap_origin": (heap, f"_SN_OVL_title_org + {sizes['TITLE2']:#x}"),
         "gINTRFACEHog": (end, f"sf3_heap_origin + {sizes['INIT']:#x}"),
+        "D_8018B338": (int(effects["start"], 16), f"gINTRFACEHog + {hud['size']:#x}"),
         "sf3_init_overlay_size": (sizes["INIT"], "gINTRFACEHog - sf3_heap_origin"),
     }
 
@@ -3332,7 +3393,10 @@ def link(target, objects, resident, image, base, boundaries=None, *, gp=GP, modu
     aliases = {**ALIASES, **main_views(objects)} if target == "MAIN" else LEVEL_ALIASES.get(target, {})
     if target == "INIT":
         aliases = INIT_ALIASES
+        fields = INIT_FIELDS
     definitions = runtime_symbols() if target == "MAIN" else {k: v[0] for k, v in runtime.items()}
+    if target == "INIT":
+        definitions = init_runtime_symbols()
     if target == "ARENA1":
         fields = arena1_bindings.FIELDS
         definitions.update(arena1_bindings.fields(objects, resident))
@@ -3358,10 +3422,17 @@ def link(target, objects, resident, image, base, boundaries=None, *, gp=GP, modu
     inputs = objects if target == "INIT" else overlay_literals.independent_leaves(target, objects, group)
     if target in ("TITLE", "TITLE2"):
         inputs = title_leave.prepare(target, objects, inputs, runtime)
+        inputs = title_card_start.query_pointer(target, objects, inputs)
         if target == "TITLE2":
             inputs = title2_names.extract(objects, inputs)
     if inputs is not objects:
         group = closed(inputs, providers, aliases, gp=gp)
+    if target == "INIT":
+        setup, = [o for o in objects if "SetupTextures" in o.exports]
+        if setup not in group:
+            available = {**providers, **{n: a for o in group for n, a in o.exports.items()}}
+            missing = [n for n, a in setup.imports.items() if available.get(aliases.get(n, n)) != a]
+            raise ValueError(f"Unlinked INIT texture providers: {missing}")
     if target in ("TITLE", "TITLE2"):
         group = title_leave.complete(group)
     if target == "MAIN":
@@ -3515,12 +3586,13 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
     init = main_roles.qualify(init, BUILD / "roles", init=True)
     init = init_player_bindings.qualify(init, main, RUNTIME, BUILD / "roles")
     check_level_inputs(main, init, original)
-    boundaries = load_boundaries(layout, images)
+    check_texture_inputs(init)
+    title_card_start.check_state(main, original)
+    boundaries = load_boundaries(layout, images, original)
     movie_objects = inputs("BIN/MOVIE.OVL")
     playback = playback_imports(main, movie_objects)
     providers = {**interface, **runtime_symbols(), **{k: v for k, (v, _) in boundaries.items()}}
-    possible = {**providers, **{k: v for obj in main for k, v in obj.exports.items()},
-                **{k: v[0] for k, v in OVERLAY_RUNTIME["INIT"].items()}}
+    possible = {**providers, **{k: v for obj in main for k, v in obj.exports.items()}, **init_runtime_symbols()}
     possible.update({k: possible[v] for k, v in {**ALIASES, **main_views(main)}.items() if v in possible})
 
     missions = {Path(file).stem: inputs(file) for file in bases if Path(file).stem in level_entry_link.BANKS}
@@ -3531,7 +3603,12 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
     # exports and require them again after each final link below.
     save = {"TITLE": ("sf3_save_screen_default", "TitleSaveScreen"),
             "TITLE2": ("sf3_save_screen_selected", "Title2Function_09680")}
-    save_refs = {}
+    # INIT calls EGSDisplaySort, whose state-4 branch needs the shared packet
+    # slot. Require both allocations now and both final title producers below.
+    slot = standalone_link_bindings.TITLE_RUNTIME_TAIL["mData"]
+    if slot != OVERLAY_RUNTIME["TITLE2"]["mData"] or slot != (title_card_start.PACKET_SLOT, 4):
+        raise ValueError("Inconsistent title packet slots")
+    save_refs = {"irPacketBase": slot[0]}
     for bank, (role, target) in save.items():
         caller, = [o for o in main if role in o.imports]
         candidates = inputs(f"BIN/{bank}.OVL")
@@ -3563,7 +3640,6 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
     first_main = names.copy()
     names.update(replay)
     resident.update(interface)
-    title_card_start.check_state(main, original)
     movie = {}
     title_card = {}
     mission_exports = {}
@@ -3614,7 +3690,7 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
                 raise ValueError("Missing MOVIE card event provider")
             check_playback_exports(playback, exports)
             movie = controller_import(main, {**extra, **exports})
-            title_card = {"MemCardStart": (callbacks if image is None else exports)["MemCardStart"]}
+            title_card = title_card_start.services({**callbacks, **exports} if image is None else exports)
         if bank in ("TITLE", "TITLE2"):
             title_card_start.check_packet_owner(bank, exports)
             title.update(title_animation_import(main, bank, objects, exports))
@@ -3638,7 +3714,6 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
     # Other overlays see only the first resident closure, never MOVIE's exports.
     if set(title) != {"AnimateTitleMode", "AnimateAltTitleMode"}:
         raise ValueError("Both title animation providers are required")
-    title["irPacketBase"] = title_card_start.PACKET_SLOT
     final, exports = link("MAIN", main, {**interface, **reverse, **movie, **title},
                           original, 0x80010000 - 2048, boundaries)
     message_link.verify_final(exports, init_exports)
