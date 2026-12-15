@@ -554,6 +554,8 @@ ALIASES = {
     "func_800F3B10": "PushMatrix",
     "func_800F3BB4": "PopMatrix",
     "gFogDebugText": "lastMessage",
+    "L_80062B00": "iAnimateFade",
+    "radarBlinkPeriod": "ssScriptSelectedItem",
     "iEGSDisplayFogSortPass": "sf_func_80014054",
     "sf3_clock_callback_entry": "ServiceCallbacks",
     "exeTickTimerList": "gExeTickTimerList",
@@ -791,6 +793,7 @@ DATA_FIELDS = {
     "mBarRGB": {"D_8010D16C": 4, "D_8010D170": 8, "D_8010D174": 12},
     "mCurrentMarker": {"sf_str_percent_d_80121e78": 4},
     "gInterface": {
+        "sf3_radar_scale": 8, "RadarHorizontalScale": 8,
         "InitGlobal_80117478": 0xC,
         "Sf3InterfaceGlobal0": 0xC, "Sf3InterfaceGlobal1": 0x10,
         "D_80117688": 0x21C,
@@ -809,6 +812,7 @@ class Table:
     size: int
     owner: dict
     fingerprint: str
+    second_owner: dict | None = None
 
 
 @dataclass
@@ -824,6 +828,40 @@ class Object:
     pool: int | None = None
 
 
+def menu_switches(obj, row, data, linked, entries):
+    """iAnimateMenu has two 25-slot tables separated by an excluded alignment word."""
+    start = 0x8010D370
+    tables = (start, start + 104)
+    if row["address"] != 0x80061D44 or row["size"] != 2332:
+        raise ValueError("Wrong menu switch owner")
+    gap, = [r for r in json.loads((ROOT / "config/main_data_scope.json").read_text())["excluded"]
+            if r.get("alignment") == "iAnimateMenu"]
+    if (int(gap["start"], 16), int(gap["end"], 16), gap["sha256"]) != (
+            start + 100, start + 104, hashlib.sha256(bytes(4)).hexdigest()):
+        raise ValueError("Invalid menu table alignment")
+    raw, = [s["data"] for s in obj["sections"] if s["name"] == ".rodata"]
+    final, = [s for s in linked["sections"] if s["name"] == ".rdata"]
+    payload = final["data"]
+    if (final["address"] != start or len(raw) != 208 or len(payload) != 208
+            or not match_shared.rdata_matches(payload, row["rdata_sha256"])
+            or any(any(b[100:104] + b[204:]) for b in (raw, payload))
+            or [off for off, _ in entries] != [i + j for i in (0, 104) for j in range(0, 100, 4)]):
+        raise ValueError("Invalid menu switch layout")
+    for offset, info in entries:
+        sym = obj["symbols"][info >> 8]
+        delta, = struct.unpack_from("<I", raw, offset)
+        if (info & 255 != 2 or sym["type"] != 3 or obj["sections"][sym["section"]]["name"] != ".text"
+                or delta % 4 or delta >= row["size"]
+                or struct.unpack_from("<I", payload, offset)[0] != row["address"] + delta):
+            raise ValueError("Invalid menu case relocation")
+    owners = []
+    for address in tables:
+        owner, = [u for u in data if u.get("section") == "rdata" and u["recovered"]
+                  and u["address"] == address and u["size"] == 100]
+        owners.append(owner)
+    return Table(start, 204, owners[0], hashlib.sha256(payload[:204]).hexdigest(), owners[1])
+
+
 def switch_table(obj, row, data, linked):
     """Only consecutive R_MIPS_32 entries into this object's code, not assembler fill."""
     start = int(row["rdata_address"], 16)
@@ -832,6 +870,8 @@ def switch_table(obj, row, data, linked):
     if not reloc:
         return None
     entries = list(struct.iter_unpack("<II", reloc["data"]))
+    if start == 0x8010D370:
+        return menu_switches(obj, row, data, linked, entries)
     for i, (offset, info) in enumerate(entries):
         sym = obj["symbols"][info >> 8]
         if (offset != 4 * i or info & 255 != 2 or sym["type"] != 3
@@ -859,6 +899,15 @@ def complete_tables(tables, sections):
         payload = sections[table.start]["data"]
         if len(payload) != table.size or hashlib.sha256(payload).hexdigest() != table.fingerprint:
             raise ValueError(f"Incorrect switch table at {table.start:#x}")
+        if table.second_owner is not None:
+            if table.start != 0x8010D370 or table.size != 204 or payload[100:104] != bytes(4):
+                raise ValueError("Incorrect paired menu tables")
+            for offset, owner in ((0, table.owner), (104, table.second_owner)):
+                if (owner["address"] != table.start + offset or owner["size"] != 100
+                        or hashlib.sha256(payload[offset:offset + 100]).hexdigest() != owner["target_sha256"]):
+                    raise ValueError("Incorrect menu switch owner")
+                yield owner["name"]
+            continue
         fragments[table.owner["name"]].append(table)
     for name, parts in fragments.items():
         owner = parts[0].owner

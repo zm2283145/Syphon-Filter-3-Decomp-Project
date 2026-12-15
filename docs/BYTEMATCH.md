@@ -480,6 +480,20 @@ takes both the start flag and the step. Small data declarations used
 by these links retain their original bank and leave their parent units
 incomplete until every dependency of the full unit resolves.
 
+### Menu animation and radar
+
+The pointer at `0x8010D1A8` relocates to the linked `iAnimateFade`.
+The following style data feeds `iAnimateMenu`. Its two 25-entry
+switch tables begin at `0x8010D370` and `0x8010D3D8`. Both require
+all 25 local text relocations and their own exact data hashes. The
+four-byte gap remains excluded. The last four bytes of assembler
+padding are outside the pair.
+
+`InterfaceSetRadarWorldRadius` writes two halfwords at `gInterface`
+offsets 8 and 10. `iInterfaceUpdateRadar` reads the same pair and
+loads the blink period at GP offset `0x508`, the two-byte storage
+already exported as `ssScriptSelectedItem`.
+
 ### Fog sort table
 
 The US `EGSDisplaySortSector` producer checks the count against 95,

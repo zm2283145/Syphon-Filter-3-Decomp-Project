@@ -352,6 +352,22 @@ class CombinedLinkTests(unittest.TestCase):
         owner.exports["seq"] = 20
         self.assertEqual(main_views([owner, caller]), {})
 
+    def test_menu_switches_exclude_the_middle_word_and_verify_both_tables(self):
+        start = 0x8010D370
+        first, last = b"a" * 100, b"b" * 100
+        left, right = [dict(name=name, size=100, address=start + offset,
+                            target_sha256=hashlib.sha256(data).hexdigest())
+                       for name, data, offset in (("left", first, 0), ("right", last, 104))]
+
+        def completed(payload):
+            table = Table(start, len(payload), left, hashlib.sha256(payload).hexdigest(), right)
+            return list(complete_tables([table], {start: dict(data=payload)}))
+
+        self.assertEqual(completed(first + bytes(4) + last), ["left", "right"])
+        for wrong in (first + b"fill" + last, first + bytes(4) + first, last + bytes(4) + last):
+            with self.assertRaises(ValueError):
+                completed(wrong)
+
     def test_switch_only_counts_contiguous_relocations_and_complete_owners(self):
         owner = dict(name="table", address=32, size=12, recovered=True, section="rdata",
                      target_sha256=hashlib.sha256(b"abcdefghijkl").hexdigest())
