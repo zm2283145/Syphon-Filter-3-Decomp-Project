@@ -22,6 +22,18 @@ def obj(address, name, imports):
 
 
 class CombinedLinkTests(unittest.TestCase):
+    def test_title_animation_cannot_use_another_banks_entry(self):
+        from combined_link import title_animation_import
+
+        caller = obj(0x800626C0, "iAnimateTitle", {"AnimateTitleMode": 0x80151294})
+        provider = obj(0x80151294, "TitleFunction_00944", {})
+        provider.units = [dict(file="BIN/TITLE.OVL", function="TitleFunction_00944", address=provider.start)]
+        with self.assertRaisesRegex(ValueError, "Incorrect title animation provider"):
+            title_animation_import([caller], "TITLE", [provider], {})
+        provider.units[0]["file"] = "BIN/TITLE2.OVL"
+        with self.assertRaisesRegex(ValueError, "Incorrect title animation provider"):
+            title_animation_import([caller], "TITLE", [provider], provider.exports)
+
     def test_fog_records_reject_incomplete_writer(self):
         from combined_link import check_fog_records
 

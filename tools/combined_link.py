@@ -2578,6 +2578,41 @@ def check_overlay_runtime(target, base, sections, image):
         raise ValueError(f"Incorrect string table extent in {target}")
 
 
+def check_title_selection(image):
+    """The two loader names and the two animation calls use the same byte."""
+    loader = (0x93820240, 0x3C048011, 0x2484BDC0, 0x10400003, 0, 0x3C048011, 0x2484BDB4,
+              0x3C058015, 0x24A50950, 0x0C00AF9B, 0x24060004)
+    animate = (0x3C028012, 0x90421B78, 0, 0x14400006, 0, 0x8E05004C, 0x0C0544A5, 0x02202021,
+               0x080189CA, 0x304200FF, 0x8E05004C, 0x0C054851, 0x02202021)
+    for address, expected in ((0x8002C3F8 + 0x1FC, struct.pack("<11I", *loader)),
+                              (0x800626C0 + 0x30, struct.pack("<13I", *animate)),
+                              (0x8010BDB4, b"TITLE2.OVL\0\0TITLE.OVL\0")):
+        pos = address - 0x8000F800
+        if image[pos:pos + len(expected)] != expected:
+            raise ValueError("Unexpected title selection")
+
+
+def title_animation_import(main, bank, objects, exports):
+    name, owner, target, offset = {
+        "TITLE": ("AnimateTitleMode", "TitleFunction_00944", 0x80151294, 0x48),
+        "TITLE2": ("AnimateAltTitleMode", "Title2Function_017F4", 0x80152144, 0x5C),
+    }[bank]
+    caller, = [o for o in main if name in o.imports]
+    provider, = [o for o in objects if owner in o.exports]
+    if (caller.exports.get("iAnimateTitle") != 0x800626C0 or caller.imports[name] != target
+            or provider.section != ".text" or provider.exports[owner] != target or exports.get(owner) != target
+            or not any(r["file"] == f"BIN/{bank}.OVL" and r.get("function") == owner
+                       and r["address"] == target for r in provider.units)):
+        raise ValueError(f"Incorrect title animation provider for {bank}")
+    elf = read_elf(caller.path)
+    calls = [(s["name"], pos, info & 255) for s in elf["sections"] if s["type"] == 9
+             for pos, info in struct.iter_unpack("<II", s["data"])
+             if elf["symbols"][info >> 8]["name"] == name]
+    if calls != [(".rel.text", offset, 4)]:
+        raise ValueError(f"Unexpected animation call to {bank}")
+    return {name: exports[owner]}
+
+
 def playback_imports(main, movie):
     """Constrain only the direct playback calls, never export MOVIE to other banks."""
     edges = {}
@@ -2782,6 +2817,7 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
     if original is not None:
         check_hmd_lists(original)
         check_fog_records(original)
+        check_title_selection(original)
     layout = json.loads(match_overlay_data.MANIFEST.read_text())
     bases = {file: int(row["load_address"], 16) for file, row in layout["files"].items()
              if file.endswith(".OVL")}
@@ -2843,6 +2879,7 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
     names.update(replay)
     resident.update(interface)
     movie = {}
+    title = {}
     init_exports = {}
     for file in sorted(bases, key=lambda key: key != init_file):
         base = bases[file]
@@ -2876,6 +2913,8 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
                 raise ValueError("Missing MOVIE memory card wrapper")
             check_playback_exports(playback, exports)
             movie = controller_import(main, {**extra, **exports})
+        if bank in ("TITLE", "TITLE2"):
+            title.update(title_animation_import(main, bank, objects, exports))
         if file == init_file:
             if any(exports.get(INIT_IMPORTS[k]) != v for k, v in reverse.items() if k in INIT_IMPORTS):
                 raise ValueError("MAIN import missing from final INIT link")
@@ -2886,7 +2925,10 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
             raise ValueError("MAIN import missing from final ARENA1 link")
         names.update(linked)
     # Other overlays see only the first resident closure, never MOVIE's exports.
-    final, exports = link("MAIN", main, {**interface, **reverse, **movie}, original, 0x80010000 - 2048, boundaries)
+    if set(title) != {"AnimateTitleMode", "AnimateAltTitleMode"}:
+        raise ValueError("Both title animation providers are required")
+    final, exports = link("MAIN", main, {**interface, **reverse, **movie, **title},
+                          original, 0x80010000 - 2048, boundaries)
     if (exports.get("EGSDeviceControllerInit") != 0x80021FF4
             or any(exports.get(k) != v for k, v in resident.items() if k not in interface)):
         raise ValueError("Controller link lost resident providers")

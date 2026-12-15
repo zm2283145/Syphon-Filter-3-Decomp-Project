@@ -480,6 +480,17 @@ takes both the start flag and the step. Small data declarations used
 by these links retain their original bank and leave their parent units
 incomplete until every dependency of the full unit resolves.
 
+### Title animation dispatch
+
+The US loader and iAnimateTitle use the same selection byte. The link checks
+the two overlay names, the loader branches and the dispatch instructions.
+Each call must have a single R_MIPS_26 relocation at its expected offset
+and a matching function in the final link of the selected TITLE or TITLE2
+file. Only iAnimateTitle imports these two handlers. The TITLE wrapper
+forwards both the start value and the step to the level or memory card
+animation. This adds six linked functions (1,504 code bytes). The two
+overlays retain separate address spaces.
+
 ### Menu animation and radar
 
 The pointer at `0x8010D1A8` relocates to the linked `iAnimateFade`.

@@ -90,6 +90,11 @@ ALIASES = {
         "menuBase_80114920": "D_80117688",
     },
     "TITLE": {
+        "titleMode_8015741C": "D_8015741C",
+        "TitleCallee_80064664": "InterfaceSetupBorder",
+        "TitleCallee_80064858": "InterfaceSetupGrid",
+        "TitleCallee_80150EB0": "AnimateMemCardScreen",
+        "TitleCallee_80151098": "AnimateLevel",
         "MenuFormat_80142578": "D_80150E74",
         "MenuCallee_800F045C": "sprintf",
         "titleModeWord": "D_80157424",
