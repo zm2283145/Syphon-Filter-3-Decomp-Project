@@ -34,6 +34,43 @@ class CombinedLinkTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Incorrect title animation provider"):
             title_animation_import([caller], "TITLE", [provider], provider.exports)
 
+    def test_title_query_mask_cannot_bind_the_filename(self):
+        import main_roles
+        from standalone_link_bindings import ALIASES
+
+        self.assertNotIn("D_80150E38", ALIASES["TITLE"])
+        query = obj(0x80152408, "iQuery", {"D_80150E38": 0x80150B50})
+        code = bytes(28) + struct.pack("<II", 0x3C040000, 0x24840000)
+        elf = {"type": 1, "symbols": [], "sections": [{"name": ".text", "data": code}]}
+        refs = [(".rel.text", p, k, "D_80150E38") for p, k in ((28, 5), (32, 6))]
+        with tempfile.TemporaryDirectory() as folder, patch.object(main_roles, "read_elf", return_value=elf), \
+                patch.object(main_roles, "relocations", return_value=refs):
+            with patch.dict(query.imports, {"D_80150E38": 0x80150E38}), self.assertRaisesRegex(ValueError, "external role"):
+                main_roles.qualify([query], Path(folder), title=True)
+            refs.pop()
+            with self.assertRaisesRegex(ValueError, "query mask"):
+                main_roles.qualify([query], Path(folder), title=True)
+
+    def test_title_queries_require_their_own_state_and_text(self):
+        from standalone_link_bindings import ALIASES, query_text_fields
+
+        storage = {"D_8015E708": (0x8015E708, 156 * 4)}
+        for bank, kind, prompt in (("TITLE", 0x80157374, "titleWindow"),
+                                   ("TITLE2", 0x8015CC24, "title2QueryText")):
+            fields = query_text_fields(bank, storage)["D_8015E708"]
+            self.assertEqual(fields, {"D_8015E72C": 36, prompt + "_8015E91C": 532,
+                                      prompt + "_8015E920": 536})
+            with self.assertRaises(ValueError):
+                query_text_fields(bank, {"D_8015E708": (0x8015E708, 134 * 4)})
+            caller = obj(0x80152000, "reply", {"mQueryType": kind, "mQueryCallback": kind + 4})
+            slots = {f"D_{addr:08X}": addr for addr in (kind, kind + 4)}
+            self.assertEqual(closed([caller], slots, ALIASES[bank]), [caller])
+            other = "TITLE" if bank == "TITLE2" else "TITLE2"
+            self.assertFalse(closed([caller], slots, ALIASES[other]))
+            for key in slots:
+                with patch.dict(slots, {key: slots[key] + 4}):
+                    self.assertFalse(closed([caller], slots, ALIASES[bank]))
+
     def test_level_inputs_reject_cross_bank_and_swapped_counts(self):
         from combined_link import check_level_inputs, RUNTIME
 

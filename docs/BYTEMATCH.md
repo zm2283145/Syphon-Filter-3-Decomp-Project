@@ -90,11 +90,27 @@ bytes of MAIN code, 42,424 bytes of overlay code, 5,772 bytes of MAIN
 data and 1,216 bytes of INIT data. No previously complete units dropped.
 The collision link adds 1,664 MAIN code bytes. The animation and movement
 link adds another 5,468 and `SortGs` adds 4,728. The combined links cover
-980,860 of 1,150,036 code bytes, including 5,972 from the door link,
+983,536 of 1,150,036 code bytes, including 5,972 from the door link,
 9,732 from FNPC and VEH, 7,720 from GEN, INTR and SNOW, 8,112 from PARA
 followed by 3,260 from EFX, ROT and LDET and 1,800 from BEAM, SNKF and INIT.
-The demo and level inputs add 5,328 code bytes in five units.
+The demo and level inputs add 5,328 code bytes in five units. The two
+title banks add another 2,676 bytes in 20 units.
 Boot and gameplay remain unverified.
+
+Both title banks populate 156 text pointers. Query setup takes the address
+of slot 9, and the two prompt wrappers read slots 133 and 134. The query
+type and callback are separate in each bank. Both setup and execution
+must reference the same pair within the selected bank. Only the callback
+slot is established here. Individual callback providers still require
+their own links. The shared query source names the TITLE2 mask
+`D_80150E38`. In TITLE that symbol instead belongs to a card filename
+format. Only the undefined query reference is renamed, with instruction
+and relocation checks. TITLE also flushes the operation queue on mode pop,
+with the same exclusions for modes 1, 5 and 7 as TITLE2. Both selection
+paths expand the rectangle returned by MAIN's `TextStringRect`. The
+TITLE2 window selector uses `TextWindowRect` and the two-choice highlight
+calls `TextSetStringIntensity` with complementary RGB values. Linking the
+individual state words earns no credit for the surrounding data tables.
 
 The demo path in `MainLoop` clears the pointer that `JoystickProcess` uses,
 sets it to the playback buffer and passes its address to `SysLoadData`.

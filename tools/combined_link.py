@@ -3118,7 +3118,10 @@ def link(target, objects, resident, image, base, boundaries=None, *, gp=GP, modu
     if target == "TITLE":
         views = title_save_fields.corners(target, objects, runtime)
         fields = {**fields, **views}
-        for owner, parts in views.items():
+    if target in ("TITLE", "TITLE2"):
+        standalone_link_bindings.check_queries(target, objects)
+        fields = {**fields, **standalone_link_bindings.query_text_fields(target, runtime)}
+        for owner, parts in fields.items():
             definitions.update({n: runtime[owner][0] + offset for n, offset in parts.items()})
     if boundaries:
         definitions.update({name: value for name, (value, _) in boundaries.items()})
@@ -3353,6 +3356,8 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
         imports = {**resident, **level_callbacks} if bank == "INIT" else resident
         if bank in ("TITLE", "TITLE2"):
             objects = title_card_start.qualify(bank, objects, title_card)
+            if bank == "TITLE":
+                objects = main_roles.qualify(objects, BUILD / "roles", title=True)
             imports = {**resident, **title_card}
         if bank == "AFRICA2":
             imports = {**resident, **{k: v for k, v in init_exports.items() if k in AFRICA2_INIT}}

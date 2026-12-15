@@ -22,12 +22,16 @@ def relocations(elf, rename=None):
             for p, t in struct.iter_unpack("<II", s["data"]) for n in [elf["symbols"][t >> 8]["name"]]]
 
 
-def qualify(objects, directory, *, init=False):
+def qualify(objects, directory, *, init=False, title=False):
     directory.mkdir(exist_ok=True, parents=True)
     by_start = {o.start: o for o in objects}
     # MAIN exports Sf3InitObjectTableRole as the AFRICA1 string. The
     # identically spelled external in BEAM is the 76-byte object table.
     rows = {0x801653C0: ("Sf3InitObjectTableRole", "InitGlobal_80121BFC", 0x80121BFC)} if init else ROWS
+    if title:
+        # Only the shared query reader uses TITLE2's mask spelling. In
+        # TITLE the same name also denotes the memory card filename format.
+        rows = {0x80152408: ("D_80150E38", "D_80150B50", 0x80150B50)}
     for start, (old, new, address) in rows.items():
         obj = by_start[start]
         elf = read_elf(obj.path)
@@ -36,7 +40,11 @@ def qualify(objects, directory, *, init=False):
                 or any(s["section"] for s in elf["symbols"] if s["name"] == old)):
             raise ValueError(f"Invalid external role for {start:#x}")
         code, = [s["data"] for s in elf["sections"] if s["name"] == ".text"]
-        if init:
+        if title:
+            if (obj.exports.get("iQuery") != start or refs != [(0x1C, 5), (0x20, 6)]
+                    or struct.unpack_from("<II", code, 0x1C) != (0x3C040000, 0x24840000)):
+                raise ValueError("Incorrect TITLE query mask")
+        elif init:
             if (obj.exports.get("BEAMObjInit") != start or refs != [(96, 5), (100, 6)]
                     or obj.imports.get("Sf3InitLookupObjectRole") != 0x80161B70
                     or any(struct.unpack_from("<H", code, p)[0] for p, _ in refs)):

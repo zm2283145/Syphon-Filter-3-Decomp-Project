@@ -1,6 +1,9 @@
 """Bank-local storage and symbol views for standalone link closures."""
 
+import struct
+
 import title_save_fields
+from title_card_start import _caller, _relocs
 
 # MAIN startup clears the whole multiplayer record, including the first
 # player's flags word that was previously allocated as its own runtime slot.
@@ -44,6 +47,36 @@ TITLE_RUNTIME_TAIL = {
     "mData": (0x8015E5F0, 4),
     "D_8015E708": (0x8015E708, 156 * 4),
 }
+
+def query_text_fields(bank, runtime):
+    """The query choices start at string 9. Both prompt wrappers use 133 and 134."""
+    table = "D_8015E708"
+    if runtime.get(table) != (0x8015E708, 156 * 4):
+        raise ValueError("Invalid title text pointer table")
+    prefix = {"TITLE": "titleWindow", "TITLE2": "title2QueryText"}[bank]
+    return {table: {"D_8015E72C": 9 * 4, prefix + "_8015E91C": 133 * 4,
+                    prefix + "_8015E920": 134 * 4}}
+
+
+def check_queries(bank, objects):
+    """Require the local text initializer and both ends of the query handoff."""
+    start, pos, setup, query, execute, kind = {
+        "TITLE": (0x80151D80, 0x198, 0x80151CEC, 0x80152408, 0x80154304, 0x80157374),
+        "TITLE2": (0x80152DA8, 0xE0, 0x80152D14, 0x801533A8, 0x80155004, 0x8015CC24),
+    }[bank]
+    obj, elf = _caller(objects, "iTitleStart", start, (("D_8015E708", 0x8015E708, 5, pos),))
+    text, = [s["data"] for s in elf["sections"] if s["name"] == ".text"]
+    if (obj.exports.get("iSetupTextPointers", obj.imports.get("iSetupTextPointers")) != setup
+            or _relocs(elf).count((pos + 8, 4, "iSetupTextPointers")) != 1
+            or struct.unpack_from("<4I", text, pos) != (0x3C050000, 0x24A50000, 0x0C000000, 0x2404009C)):
+        raise ValueError("Invalid title text initialization")
+    _caller(objects, "iQuery", query, (
+        ("mQueryCallback", kind + 4, 5, 0x104), ("mQueryType", kind, 5, 0x114),
+        ("D_8015E72C", 0x8015E72C, 5, 0x150)))
+    _caller(objects, "iExecuteQuery", execute, (
+        ("mQueryType", kind, 5, 4), ("mQueryCallback", kind + 4, 5, 0x40),
+        ("mQueryType", kind, 5, 0x48), ("mQueryCallback", kind + 4, 5, 0x58)))
+
 
 # The two border passes build 12 and 15 elements of 48 bytes each.
 TITLE2_FIELDS = {
@@ -95,6 +128,20 @@ ALIASES = {
         "menuBase_80114920": "D_80117688",
     },
     "TITLE": {
+        "TitleCallee_80151AF4": "iTitlePushMode",
+        "TitleCallee_80151B64": "iTitlePopMode",
+        "TitleCallee_801522D0": "iOperationFlush",
+        "TitleCallee_80152408": "iQuery",
+        "titlePopMode": "iTitlePopMode",
+        "titleGetTextRectangle": "TextStringRect",
+        "mUsesMemCard": "D_80150B5C",
+        # The shared iQuery source names TITLE2 slots. These are their
+        # single-player equivalents in the query row and reply state.
+        "D_8015CC08": "D_80157358",
+        "D_8015CC18": "D_80157368",
+        "D_8015CC1C": "D_8015736C",
+        "mQueryType": "D_80157374",
+        "mQueryCallback": "D_80157378",
         "title_055E8": "iLeaveQuery",
         **title_save_fields.VIEWS,
         "titleMode_8015741C": "D_8015741C",
@@ -114,6 +161,13 @@ ALIASES = {
         "mCardFailedCallback": "D_80157430",
     },
     "TITLE2": {
+        "titlePopMode": "iTitlePopMode",
+        "titleGetTextRectangle": "TextStringRect",
+        "Title2Native_800AA4AC": "TextWindowRect",
+        "sf3_text_set_string_intensity_role": "TextSetStringIntensity",
+        "mUsesMemCard": "D_80150E44",
+        "mQueryType": "D_8015CC24",
+        "mQueryCallback": "D_8015CC28",
         "mMpPositions": "D_8015D12C",
         "title2_07DAC": "iLeaveQuery",
         "title2_07F44": "iLeaveTally",
