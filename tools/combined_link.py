@@ -33,6 +33,8 @@ TEXT_STORAGE = {
 # The two player records have stride 0x594 (cas_process, collision_gobj2_hot_boxes).
 RUNTIME = {
     **TEXT_STORAGE,
+    "sf3_clock_counter_word": (0x80122268, 4),
+    "gInEOLState": (0x801222FC, 1),
     "gPointSourceHMD": (0x801221E8, 4),
     "gOutPacket": (0x801221EC, 2 * 4),
     "masterAnimTMDs": (0x80122204, 4),
@@ -546,6 +548,12 @@ RUNTIME_FIELDS = {
     },
 }
 ALIASES = {
+    "sf3_clock_callback_entry": "ServiceCallbacks",
+    "exeTickTimerList": "gExeTickTimerList",
+    "exeTickTimerArray": "gExeTickTimerPool",
+    "gameObjectsModelInfo_far": "gameObjectsModelInfo",
+    "sf3_level_model_lookup_call_view": "EGSHogGetBlockByName",
+    "sf3_level_permanent_hog_word": "sf_level_permanent_hog_word",
     "sf3ObjParaMainWord8012243C": "gParachuteSystemGobjID",
     "gSneakFailObjID_far": "gSneakFailObjID",
     "mDamageDestroyedCallback": "sf_damage_destroyed_callback_word",
@@ -777,6 +785,7 @@ DATA_FIELDS = {
     "mCurrentMarker": {"sf_str_percent_d_80121e78": 4},
     "gInterface": {
         "InitGlobal_80117478": 0xC,
+        "Sf3InterfaceGlobal0": 0xC, "Sf3InterfaceGlobal1": 0x10,
         "D_80117688": 0x21C,
         "sf_mp_interface_801177dc": 0x370, "sf_mp_boxes_801177e0": 0x374,
         "sf_mp_frame_80117860": 0x3F4, "sf_mp_dividers_801178f0": 0x484, "sf_mp_ticks_80117910": 0x4A4,
@@ -2260,6 +2269,9 @@ INIT_IMPORTS = {
     "D_80169290": "InitFunction_0A790",
 }
 INIT_ALIASES = {
+    "cameraArenaLevel_8015EDC0": "D_8015EDC0",
+    "Sf3InterfaceBuffer": "gInterface",
+    "Sf3InterfaceClearRole": "EGSMiscMemset",
     # INIT object constructors use the current bank's LevelCreateGOBJ.
     # Some older names retain offsets from a different build.
     "InitCallee_8015BB50": "LevelCreateGOBJ",
@@ -2591,6 +2603,9 @@ def link(target, objects, resident, image, base, boundaries=None, *, gp=GP, modu
     if target == "INIT":
         aliases = INIT_ALIASES
     definitions = runtime_symbols() if target == "MAIN" else {k: v[0] for k, v in runtime.items()}
+    if target == "TITLE2":
+        fields = standalone_link_bindings.TITLE2_FIELDS
+        definitions.update(standalone_link_bindings.title2_fields(runtime))
     if boundaries:
         definitions.update({name: value for name, (value, _) in boundaries.items()})
     providers = {**resident, **definitions}

@@ -39,8 +39,31 @@ TITLE_RUNTIME_TAIL = {
     "D_8015E708": (0x8015E708, 156 * 4),
 }
 
+# The two border passes build 12 and 15 elements of 48 bytes each.
+TITLE2_FIELDS = {
+    "D_8015D228": {"D_8015D478": 0x250, "D_8015D480": 0x258, "D_8015D728": 0x500, "D_8015D730": 0x508},
+    "D_8015D738": {"D_8015D8B0": 0x178, "D_8015D8B4": 0x17C, "D_8015D970": 0x238, "D_8015D974": 0x23C},
+}
+
+
+def title2_fields(runtime):
+    result = {}
+    for owner, views in TITLE2_FIELDS.items():
+        base, size = runtime[owner]
+        for symbol, delta in views.items():
+            if (size != 27 * 48 or delta % 4 or not 0 <= delta <= size - 4
+                    or symbol != f"D_{base + delta:08X}" or symbol in runtime):
+                raise ValueError(f"Invalid TITLE2 border field: {symbol}")
+            result[symbol] = base + delta
+    return result
+
+
 ALIASES = {
     "MENU": {
+        "MenuGlobal_8014F6C4": "D_8014F6C4",
+        "MenuGlobal_80122720": "gTextCamera",
+        "MenuCallee_800A6BA0": "FlushAllStreamRequests",
+        "MenuCallee_80012918": "EGSDisplayDeleteSprite",
         "MenuFormat_80146D98": "D_80146D98",
         "MenuCallee_800F3170": "sprintf",
         "menuCandidates": "mPresetControllerConfiguration",
@@ -52,6 +75,10 @@ ALIASES = {
         "menuState_80117688": "D_80117688",
     },
     "MENU2": {
+        "MenuGlobal_8014AC44": "D_8014F1EC",
+        "MenuGlobal_8011F9C4": "gTextCamera",
+        "MenuCallee_800A40C0": "FlushAllStreamRequests",
+        "MenuCallee_8001285C": "EGSDisplayDeleteSprite",
         "MenuFormat_80142578": "D_80146D50",
         "MenuCallee_800F045C": "sprintf",
         "menuCandidates": "mPresetControllerConfiguration",
@@ -72,6 +99,13 @@ ALIASES = {
         "mCardFailedCallback": "D_80157430",
     },
     "TITLE2": {
+        "Title2InterfaceBuffer": "gInterface",
+        "Title2Native_80064664": "InterfaceSetupBorder",
+        "TitleCallee_80064664": "InterfaceSetupBorder",
+        "Title2Native_80064858": "InterfaceSetupGrid",
+        "TitleCallee_80064858": "InterfaceSetupGrid",
+        "Title2Function_01410": "AnimateLevel",
+        "mTitleMode": "D_8015CCCC",
         "MenuFormat_8015124C": "D_8015124C",
         "MenuCallee_800F3170": "sprintf",
         "titleModeWord": "D_8015CCD4",

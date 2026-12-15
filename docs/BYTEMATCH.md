@@ -463,6 +463,23 @@ a compilation unit with `LevelSpecificInit` and remains incomplete.
 The two menu banks each call their own `iMenuDeleteSlider` through
 `MenuCallee_30C8`. MENU calls `0x80148604` and MENU2 calls `0x801485A4`.
 
+### Clock, queue and interface links
+
+`EGSDeviceCounterInitSystemClock` registers `ServiceCallbacks` with
+`VSyncCallback`. Both access the same four-byte counter at `0x80122268`.
+Timer initialization and polling share the list and pool used by
+`SysExeTickQueueTimer`. `SysCopyMsgQueue` reads the end-of-level flag
+at `0x801222FC` to suppress types 9 and 15. This flag is one byte.
+
+INIT clears the interface buffer and writes the two words at offsets
+12 and 16 of the existing interface state. MENU and MENU2 use separate
+sprite slots when leaving the selection screen. TITLE2 uses two arrays
+of 27 border packets, each 48 bytes long. The linker checks that field
+references stay inside their respective arrays. The level animation
+takes both the start flag and the step. Small data declarations used
+by these links retain their original bank and leave their parent units
+incomplete until every dependency of the full unit resolves.
+
 ### Sector holds and level data
 
 `SHReq` appends four-byte sector-hold records consumed by

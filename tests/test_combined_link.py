@@ -22,6 +22,20 @@ def obj(address, name, imports):
 
 
 class CombinedLinkTests(unittest.TestCase):
+    def test_title2_border_fields_require_two_complete_packet_arrays(self):
+        from standalone_link_bindings import RUNTIME, title2_fields
+
+        runtime = RUNTIME["TITLE2"]
+        fields = title2_fields(runtime)
+        self.assertEqual(len(fields), 8)
+        self.assertEqual(fields["D_8015D730"], 0x8015D228 + 26 * 48 + 40)
+        self.assertEqual(fields["D_8015D974"], 0x8015D738 + 11 * 48 + 44)
+        for invalid in ({"D_8015D228": (0x8015D228, 26 * 48)},
+                        {"D_8015D738": (0x8015D73C, 27 * 48)},
+                        {"D_8015D974": (0x8015D974, 4)}):
+            with self.assertRaisesRegex(ValueError, "Invalid TITLE2"):
+                title2_fields({**runtime, **invalid})
+
     def test_runtime_slot_rejects_nonzero_retail_contents(self):
         image = bytearray(0x90000)
         check_text_storage(image)
