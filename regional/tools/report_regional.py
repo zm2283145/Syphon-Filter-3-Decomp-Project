@@ -109,6 +109,8 @@ BOUNDED_HELPERS = {
 import regional_data
 import regional_sdk
 import pal_movie
+import pal_bnr
+import inherited_scen
 from pal_scope import exclusions
 
 
@@ -132,6 +134,8 @@ def digest(version):
     paths.extend((REGIONAL / "tools/pal_overlay_data.py", REGIONAL / "overlay_data.json",
                   REGIONAL / "src/overlay/title_rdata_00008.c", REGIONAL / "src/overlay/title2_rdata_00008.c",
                   ROOT / "config/overlay_data_objects.json", ROOT / "tools/match_overlay_data.py"))
+    paths.extend((REGIONAL / "tools/pal_bnr.py", pal_bnr.PINS, ROOT / "tools/inherited_scen.py",
+                  ROOT / "config/inherited_scen.json"))
     paths.extend((REGIONAL / "tools/pal_movie.py", REGIONAL / "movie_sdk.json",
                   ROOT / "tools/sdk_tags.py", ROOT / "tools/match_overlay_sdk.py",
                   ROOT / "config/overlay_sdk_functions.json"))
@@ -437,13 +441,20 @@ def regional_bnr_rows(version, scopes):
     bindings = regional_bindings(providers, shared, init)
     rows = bnr_match_rows(scopes, json.loads(BNR_MATCHES.read_bytes()), bnr_modules(),
                           providers, bindings, init)
-    return [dict(row, version=version["version"]) for row in rows]
+    existing = [dict(row, version=version["version"]) for row in rows]
+    return pal_bnr.complete(version, scopes, providers, init, existing)
 
 
 def word_sections(rows):
     addresses = {address for row in rows for symbol, address in row["linker_symbols"].items()
-                 if symbol in WORD_OWNERS or symbol in ("pathContext", "sf3ObjParaModeTable")}
-    return [{"start": a, "end": hex(int(a, 16) + 4)} for a in sorted(addresses)]
+                 if any(symbol in row.get(field, {}) for field in
+                        ("main_word_loads", "main_word_addresses", "main_indexed_word_loads"))}
+    sections = [{"start": a, "end": hex(int(a, 16) + 4)} for a in sorted(addresses)]
+    for row in rows:
+        for name, entry in row.get("main_initialized_field_accesses", {}).items():
+            address = row["linker_symbols"][name]
+            sections.append(dict(start=address, end=hex(int(address, 16) + entry["size"])))
+    return sections
 
 
 def verify_startup_bss(version, native):
@@ -560,7 +571,7 @@ def verify_dispatch_runtime(version, native, providers, init, rows, payloads):
     modules = {m["id"]: m for m in bnr_modules()}
     verify_module_layouts(version, native, table, payloads, modules, providers, init_owner)
     for row in rows:
-        if not init_calls(row):
+        if row.get("inherited") or (row["file_offset"] and not init_calls(row)):
             continue
         module = modules[row["module_id"]]
         kind = module["dispatch_kinds"][0]
@@ -575,14 +586,17 @@ def verify_dispatch_runtime(version, native, providers, init, rows, payloads):
 
 def verify_path_reference(native, shared, providers, bindings, rows):
     callers = [row for row in rows if "PathHandleEx" in row["call_sites"]]
-    if {row["module_id"] for row in callers} != {"OBJ_ELEV", "OBJ_TGT"}:
+    witnesses = [r for r in callers if "PathHandleEx" in r.get("bounded_helpers", {})]
+    if {row["module_id"] for row in witnesses} != {"OBJ_ELEV", "OBJ_TGT"}:
         raise ValueError("PathHandleEx requires both independent module callers")
     for name in PATH_DATA:
         item = shared[name]
         owned_body(native, dict(item, address=bindings[name, item["address"]]))
     helper = shared["PathHandleEx"]
     address = bindings["PathHandleEx", helper["address"]]
-    fingerprint, = {row["bounded_helpers"]["PathHandleEx"] for row in callers}
+    if any(int(r["linker_symbols"]["PathHandleEx"], 16) != int(address, 16) for r in callers):
+        raise ValueError("Inconsistent regional PathHandleEx binding")
+    fingerprint, = {row["bounded_helpers"]["PathHandleEx"] for row in witnesses}
     _, body = owned_body(native, dict(helper, address=address, target_sha256=fingerprint))
     calls = {}
     for site, symbol in PATH_CALLS.items():
@@ -611,6 +625,9 @@ def verify_bnr_references(version, ledger, raw, rows, init, payloads):
     if struct.unpack_from("<I", raw, 16)[0] != int(version["entry"], 16):
         raise ValueError("Regional executable entry differs")
     verify_startup_bss(version, native)
+    # SCEN has its own inherited on-disc proof and no established SF3 runtime.
+    rows = [r for r in rows if not r.get("inherited")]
+    pal_bnr.verify_initialized(version, rows, native)
     shared = bnr_reference_rows()
     for name in FIXED_HELPERS:
         owned_body(native, shared[name])
@@ -687,7 +704,8 @@ def build_bnr(version):
     verify_collision_links(version, rows)
     for row in rows:
         grouped[row["module_id"]].append(row)
-    modules = [dict(m, functions=grouped[m["id"]]) for m in bnr_modules() if m["id"] in grouped]
+    modules = [m if inherited_scen.rows(m) else dict(m, functions=grouped[m["id"]])
+               for m in bnr_modules() if m["id"] in grouped]
     build_worker(modules, BUILD / version["version"] / "bnr", word_sections(rows), version["startup_bss"])
 
 
@@ -699,7 +717,11 @@ def rebuilt_bnr(row, bss):
     relocated = function_bytes(root / "relocated" / path, row["name"])
     if native != relocated:
         raise ValueError(f"Regional BNR changes with link base: {row['name']}")
-    verify_body(row, native, row.get("local_targets", {}), word_sections([row]), bss)
+    if row.get("inherited"):
+        if sha(native) != row["target_sha256"]:
+            raise ValueError(f"Inherited SCEN mismatch at {row['name']}")
+    else:
+        verify_body(row, native, row.get("local_targets", {}), word_sections([row]), bss)
     return native
 
 
@@ -968,7 +990,12 @@ def generate(version, analysis, disc_root):
                 raise ValueError(f"Overlay code hash mismatch: {s['file']}")
             if "module" in s:
                 rows = [(r["file_offset"], r) for r in brows if r["file"] == s["file"]]
+                if s["module"] == "OBJ_SCEN.BNR":
+                    module, = [m for m in bnr_modules() if m["name"] == s["module"]]
+                    inherited_scen.verify_payload(module, data)
                 for start, row in rows:
+                    if row.get("inherited"):
+                        continue
                     verify_body(row, data[start:start + row["size"]], row.get("local_targets", {}),
                                 word_sections([row]), version["startup_bss"])
                     if row.get("parts_callback"):
@@ -979,7 +1006,7 @@ def generate(version, analysis, disc_root):
                         verify_body(registrar, data[offset:offset + registrar["size"]],
                                     word_sections=word_sections([registrar]), bss=version["startup_bss"])
                         verify_timer_entry(row, registrar, data, b)
-                    elif not init_calls(row):
+                    elif start and not init_calls(row):
                         verify_relative_entry(row, data, b)
                 builder = lambda r: rebuilt_bnr(r, version["startup_bss"])
             else:

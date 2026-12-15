@@ -122,7 +122,16 @@ instructions or proof of different behavior. The canonical PAL ByteMatch reports
 include 73,008 BNR code bytes per build under `bnr_code` and in
 `overlay_code`. The suffix and unknown scopes are excluded from the denominator;
 unknown scopes are listed in each regional `build.json` (none in these builds).
-Each PAL build has 73 verified routines (13,192 bytes), leaving 59,816 unmatched.
+Each PAL build has 128 exact routines covering 73,008 bytes in 26 modules.
+`regional/bnr_functions.json` binds every function to its specific payload hash.
+The 73 earlier routines retain their original evidence. For the remaining
+routines, the regional plan maps US references to exact MAIN and INIT entries,
+the initialized object layout and the native startup BSS range. For the two
+localized interface targets, all independently matched callers must agree.
+The module build checks calls, field accesses and branches at both link bases.
+The five inherited SCEN functions are verified against the identical packed
+file and their original SF2 bindings. This establishes their on-disc contents
+without assuming that SF3 executes them.
 [`regional/bnr_matches.json`](../regional/bnr_matches.json) binds the eight
 address-independent routines to specific payloads. For 65 more routines it
 records a linked body hash per payload. Direct calls use the named regional
@@ -332,16 +341,16 @@ layout. Only the entry and return count as code.
 ## Current status
 
 These counts measure exact byte matches. They do not measure a full executable link.
-Each row includes 73 packed routines (13,192 of 73,008 bytes) and all 9,748
+Each row includes 128 packed routines (all 73,008 bytes) and all 9,748
 bytes of level overlay code. Script bytes are already included in data.
 
 | Version | MAIN code | Overlay code | Combined code | Data | Script bytes |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `SCES_036.97_MAIN` | 846,720 / 846,720 | 231,276 / 303,684 | 93.71% | 262,794 / 262,938 | 145,916 |
-| `SCES_036.98_MAIN` | 798,516 / 846,156 | 210,044 / 303,684 | 87.71% | 261,830 / 261,974 | 145,060 |
-| `SCES_036.99_MAIN` | 797,920 / 845,740 | 210,044 / 303,684 | 87.69% | 262,130 / 262,274 | 145,364 |
-| `SCES_037.00_MAIN` | 798,516 / 846,156 | 213,460 / 303,684 | 88.01% | 261,802 / 261,946 | 145,032 |
-| `SCES_037.01_MAIN` | 798,720 / 846,156 | 210,044 / 303,684 | 87.73% | 261,770 / 261,914 | 145,000 |
+| `SCES_036.97_MAIN` | 846,720 / 846,720 | 291,092 / 303,684 | 98.91% | 262,794 / 262,938 | 145,916 |
+| `SCES_036.98_MAIN` | 798,516 / 846,156 | 269,860 / 303,684 | 92.92% | 261,830 / 261,974 | 145,060 |
+| `SCES_036.99_MAIN` | 797,920 / 845,740 | 269,860 / 303,684 | 92.90% | 262,130 / 262,274 | 145,364 |
+| `SCES_037.00_MAIN` | 798,516 / 846,156 | 273,276 / 303,684 | 93.21% | 261,802 / 261,946 | 145,032 |
+| `SCES_037.01_MAIN` | 798,720 / 846,156 | 269,860 / 303,684 | 92.93% | 261,770 / 261,914 | 145,000 |
 
 
 The functions listed under `not_verified` include US originals for which a
