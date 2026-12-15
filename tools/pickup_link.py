@@ -11,6 +11,8 @@ from elf32 import read_elf
 STRIDE = 0x594
 PLAYER = "gPlayerInfo"
 CALLERS = {
+    # The door and elevator IDs share the same signed player selection.
+    "sf_elevator_door_info_npc": dict.fromkeys((0x800AF260, 0x800AF31C), 0x560),
     "gPlayerCameraArray": {0x800AE7A0: 0, 0x800AEC48: 0x43C},
     "gSharedPickups": {0x800AE358: 0x43C},
     "sf_use_item_list_npc": dict.fromkeys((0x800ACC20, 0x800ACCD8, 0x800ACDAC, 0x800ACED4, 0x800ACFA8), 0x3B4),
@@ -50,6 +52,14 @@ def _rewrite(obj, old, field, player, directory):
             or any(word(p + 4) != add | bias for p in (a, b))
             or word(a + 20) != add | (2 * STRIDE) or word(primary + 4) != add | field):
         raise ValueError(f"Unexpected list address arithmetic at {obj.start:#x}")
+
+    if old == "sf_elevator_door_info_npc":
+        # Pair the setter's halfword stores with the stop check's two reads.
+        accesses = {0x800AF260: ((0x74, 0xA4650000), (0x7C, 0xA4660002)),
+                    0x800AF31C: ((0x78, 0x84620000), (0x8C, 0x84670002))}
+        if (reg != 3 or field != 0x560 or field + 4 > STRIDE
+                or any(word(p) != value for p, value in accesses[obj.start])):
+            raise ValueError("Unexpected elevator ID pair")
 
     # Use the TU's existing gPlayerInfo symbol and signed LO16 addends. Both
     # HI16 addends remain zero. Preserve the independent per-game source links.

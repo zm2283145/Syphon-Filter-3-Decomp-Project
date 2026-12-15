@@ -75,6 +75,23 @@ def module_objects(module, units, build, base, index, *, module_gp=False):
     return result
 
 
+def door_actors(module, main):
+    """Only OBJ_DORP's multiplayer-gated stop check consumes these actor pointers."""
+    if module["id"] != "OBJ_DORP":
+        return {}
+    state, = [row for row in module["functions"] if row["name"] == "SF3ObjDorpLinkedState"]
+    refs = state["main_bss_direct_accesses"]
+    if (refs.get("DoorPrimaryActor") != [["load_word", 692, 696]]
+            or refs.get("gMultiPlayerFlag") != [["load_byte", 720, 724]]
+            or refs.get("DoorSecondActor") != [["load_word", 740, 744]]
+            or state["call_sites"].get("ElevatorDoorStopCheck") != [772]):
+        raise ValueError("Unexpected OBJ_DORP player selection")
+    if (main.get("ElevatorDoorStopCheck") != 0x800AF31C
+            or "gPlayerInfo" not in main or main.get("gPlayer2Info") != main["gPlayerInfo"] + 0x594):
+        return {}
+    return {"DoorPrimaryActor": "gPlayerInfo", "DoorSecondActor": "gPlayer2Info"}
+
+
 def providers_for(objects, module, main, init):
     """Keep INIT calls in their proved domain, not in MAIN or another overlay."""
     init_names = {site["symbol"] for row in module["functions"]
@@ -86,7 +103,7 @@ def providers_for(objects, module, main, init):
                       "module_indexed_references", "module_callback_addresses"):
             local_export_names.update(row.get(field, {}))
     external = {name for obj in objects for name in obj.imports} - local_export_names - {"_gp"}
-    aliases = MAIN_ALIASES.get(module["id"], {})
+    aliases = MAIN_ALIASES.get(module["id"], {}) | door_actors(module, main)
     providers = {name: init[name] for name in external & init_names & init.keys()}
     for name in external - init_names:
         owner = aliases.get(name, name)

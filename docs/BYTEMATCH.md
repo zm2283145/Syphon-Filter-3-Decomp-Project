@@ -90,7 +90,18 @@ bytes of MAIN code, 42,424 bytes of overlay code, 5,772 bytes of MAIN
 data and 1,216 bytes of INIT data. No previously complete units dropped.
 The collision link adds 1,664 MAIN code bytes. The animation and movement
 link adds another 5,468 and `SortGs` adds 4,728. The combined links cover
-938,936 of 1,150,036 code bytes. Boot and gameplay remain unverified.
+944,908 of 1,150,036 code bytes including 5,972 from the door link. Boot and gameplay remain unverified.
+
+The two elevator routines select the door and elevator halfwords at
+player offset 0x560. With stride 0x594 the fallback is player base
+minus 0x34. Adding two strides to that fallback selects the second
+player's pair. The link checks both halfword stores and both reads
+before using the existing signed player relocation. The fallback
+overlaps the multiplayer options range. It gets no storage of its own.
+Both door modules check the sender against the actor ID at offset 2
+before calling `ElevatorDoorStopCheck`. In `OBJ_DORP` the second actor
+load follows the multiplayer test. Both modules link at both proof
+bases, adding 5,580 unique bytes alongside 392 bytes in MAIN.
 
 The display sorter reads the run byte, light count and selected index
 that `EGSDisplaySort` writes at GP offsets 0x8C4, 0x8F8 and 0x900.

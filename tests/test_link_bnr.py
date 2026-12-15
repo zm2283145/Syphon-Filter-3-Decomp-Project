@@ -9,6 +9,23 @@ from link_bnr import providers_for, snow_storage
 
 
 class NativeBnrLinkTests(unittest.TestCase):
+    def test_door_actors_require_the_real_player_pair_and_stop_check(self):
+        from link_bnr import bnr_modules, door_actors
+
+        module, = [m for m in bnr_modules() if m["id"] == "OBJ_DORP"]
+        main = {"gPlayerInfo": 0x8012D79C, "gPlayer2Info": 0x8012DD30,
+                "ElevatorDoorStopCheck": 0x800AF31C}
+        self.assertEqual(door_actors(module, main),
+                         {"DoorPrimaryActor": "gPlayerInfo", "DoorSecondActor": "gPlayer2Info"})
+        self.assertFalse(door_actors(dict(module, id="OBJ_DOOR"), main))
+        for symbol in main:
+            self.assertFalse(door_actors(module, {k: v for k, v in main.items() if k != symbol}))
+        self.assertFalse(door_actors(module, dict(main, gPlayer2Info=main["gPlayerInfo"])))
+        row, = [r for r in module["functions"] if r["name"] == "SF3ObjDorpLinkedState"]
+        row["main_bss_direct_accesses"]["DoorSecondActor"] = [["load_word", 692, 696]]
+        with self.assertRaisesRegex(ValueError, "player selection"):
+            door_actors(module, main)
+
     def test_snow_storage_requires_both_access_sites_and_zero_byte(self):
         module = {"code": {"end": "0xDDC"}, "file_size": 0xE30, "functions": [
             {"name": "SF3ObjSnowDispatch", "module_byte_stores": {
