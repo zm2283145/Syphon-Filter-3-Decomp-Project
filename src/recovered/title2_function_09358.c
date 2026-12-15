@@ -136,7 +136,10 @@ void Title2Function_09498(void) {
 /* Title2Function_09680 (offset placeholder): saves/restores the player selections and names and returns to the title interface. */
 void Title2Function_09680(int32_t arg)
 {
-    typedef struct { char name[8]; uint8_t sel; uint8_t unknown9[59]; } Title2PlayerRec;
+    /* Two native single-player names contain eight characters. Their NUL
+     * occupies the selection byte at +8. Keep the full record accessible
+     * to strcpy, including this overlap, as on the original hardware. */
+    typedef uint8_t Title2PlayerRec[68];
     extern Title2PlayerRec D_8012D6AC[2];
     extern int16_t D_8015C7A4[4];
     extern int32_t D_8015CCC8;
@@ -151,8 +154,8 @@ void Title2Function_09680(int32_t arg)
     extern void iTitleStart(void);
     extern void iTitlePushMode(int32_t mode);
 
-    D_8015C7A4[0] = D_8012D6AC[0].sel;
-    D_8015C7A4[1] = D_8012D6AC[1].sel;
+    D_8015C7A4[0] = D_8012D6AC[0][8];
+    D_8015C7A4[1] = D_8012D6AC[1][8];
     D_8015C7A4[2] = D_8012D734;
     D_8015C7A4[3] = D_80121B72;
     D_8015CCC8 = arg;
@@ -166,14 +169,14 @@ void Title2Function_09680(int32_t arg)
         } else
             iTitlePushMode(15);
     }
-    D_8012D6AC[1].sel = D_8015C7A4[1];
+    D_8012D6AC[1][8] = D_8015C7A4[1];
     D_8012D734 = D_8015C7A4[2];
-    D_8012D6AC[0].sel = D_8015C7A4[0];
+    D_8012D6AC[0][8] = D_8015C7A4[0];
     if (!gMultiPlayerFlag)
-        strcpy(D_8012D6AC[0].name, D_8015C728[D_8015C7A4[0]]);
+        strcpy((char *)D_8012D6AC[0], D_8015C728[D_8015C7A4[0]]);
     else {
-        strcpy(D_8012D6AC[0].name, D_8015C6BC[D_8015C7A4[0]]);
-        strcpy(D_8012D6AC[1].name, D_8015C6BC[D_8015C7A4[1]]);
+        strcpy((char *)D_8012D6AC[0], D_8015C6BC[D_8015C7A4[0]]);
+        strcpy((char *)D_8012D6AC[1], D_8015C6BC[D_8015C7A4[1]]);
     }
     if (arg != -1)
         iTitlePushMode(2);
