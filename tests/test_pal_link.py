@@ -7,6 +7,29 @@ import pal_link as pal
 
 
 class RegionalLink(unittest.TestCase):
+    def test_view_requires_a_consistent_reference_to_an_exported_owner(self):
+        unit = dict(kind="data", symbol="_nrm_dat", address=0x800C126C)
+        owner = pal.joint.Object(None, ".rodata", unit["address"], 384, [unit],
+                                 {"_nrm_dat": unit["address"]}, {})
+        caller = pal.joint.Object(None, ".text", 0, 4, [], {}, {"ram_800C1184": unit["address"]})
+        self.assertEqual(pal.main_views([caller, owner])["ram_800C1184"], "_nrm_dat")
+        other = pal.joint.Object(None, ".text", 4, 4, [], {}, {"ram_800C1184": unit["address"] + 4})
+        self.assertNotIn("ram_800C1184", pal.main_views([caller, owner, other]))
+        self.assertNotIn("ram_800C1184", pal.main_views([caller]))
+
+    def test_heap_follows_title2_not_shorter_title(self):
+        version = pal.report.select(None)[0]
+        cache = int(version["startup_bss"]["end"], 16)
+        files = {f"BIN/{name}.OVL": (cache, b"") for name in ("MENU", "MENU2", "MOVIE")}
+        files["BIN/TITLE.OVL"] = cache + 0xA000, bytes(8)
+        files["BIN/TITLE2.OVL"] = cache + 0xA000, bytes(16)
+        files["BIN/INIT.OVL"] = cache + 0xA010, bytes(32)
+        result = pal.boundaries(version, files)
+        self.assertEqual(result["gINTRFACEHog"][0], cache + 0xA030)
+        files["BIN/INIT.OVL"] = cache + 0xA008, bytes(32)
+        with self.assertRaisesRegex(ValueError, "load boundaries"):
+            pal.boundaries(version, files)
+
     def test_storage_follows_each_build_not_gp_or_us(self):
         for version in pal.report.select(None):
             with self.subTest(version=version["version"]):

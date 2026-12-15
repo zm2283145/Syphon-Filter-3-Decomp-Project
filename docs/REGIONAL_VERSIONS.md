@@ -406,6 +406,9 @@ The linker checks each file's hash, derives startup storage from that executable
 and links MAIN before its separate overlay banks. An isolated symbol address
 constrains an import; it cannot supply a missing definition. The PAL counter
 section sits at `CD_read_dma_mode + 0x8C`, shifting the video fields by 32 bytes.
+US address labels can name a PAL owner only at its exact exported start.
+The startup clear loop sets the cache boundary. TITLE2 starts 0xA000 bytes
+later, and its file extent determines the INIT base.
 Each credited section must match the retail image and each unit's own hash.
 `local/build/regional/<VERSION>/joint.json` lists the linked units, addresses,
 sizes and hashes. This private measurement is separate from the isolated
@@ -413,11 +416,11 @@ ByteMatch reports below.
 
 | Build | Linked code / scope (bytes) | Linked functions / scope | Linked initialized data / scope (bytes) |
 | --- | ---: | ---: | ---: |
-| English | 293,396 / 1,150,368 | 1,415 / 3,232 | 87,008 / 117,022 |
-| French | 292,980 / 1,149,804 | 1,414 / 3,232 | 86,956 / 116,914 |
-| German | 292,908 / 1,149,388 | 1,413 / 3,231 | 86,952 / 116,910 |
-| Italian | 292,980 / 1,149,804 | 1,414 / 3,232 | 86,956 / 116,914 |
-| Spanish | 292,980 / 1,149,804 | 1,414 / 3,232 | 86,956 / 116,914 |
+| English | 419,272 / 1,150,368 | 1,693 / 3,232 | 88,160 / 117,022 |
+| French | 418,856 / 1,149,804 | 1,692 / 3,232 | 88,108 / 116,914 |
+| German | 418,784 / 1,149,388 | 1,691 / 3,231 | 88,104 / 116,910 |
+| Italian | 418,856 / 1,149,804 | 1,692 / 3,232 | 88,108 / 116,914 |
+| Spanish | 418,856 / 1,149,804 | 1,692 / 3,232 | 88,108 / 116,914 |
 
 The code scope retains the published denominator, including five inherited
 `OBJ_SCEN.BNR` functions (3,032 bytes) that have no confirmed SF3 runtime.

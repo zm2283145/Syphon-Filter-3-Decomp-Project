@@ -39,6 +39,59 @@ def images(version, root):
     return result, skips
 
 
+def main_views(objects):
+    """US address labels survive in the source, but not at their original addresses."""
+    original = {r["name"]: int(r["address"], 16) for r in pal_main.data_objects()["objects"]}
+    uses = defaultdict(set)
+    owners = {}
+    exported = set()
+    for obj in objects:
+        exported.update(obj.exports)
+        for name, address in obj.imports.items():
+            uses[name].add(address)
+        for unit in obj.units:
+            symbol = unit.get("function") or unit["symbol"]
+            old = unit.get("us_address") or original.get(symbol)
+            if old and obj.exports.get(symbol) == unit["address"]:
+                owners[unit["address"]] = symbol, old, unit["kind"]
+    aliases = dict(joint.ALIASES)
+    for name, addresses in uses.items():
+        if len(addresses) != 1 or name in exported or name in aliases or name in joint.RUNTIME:
+            continue
+        address, = addresses
+        if address not in owners:
+            continue
+        symbol, old, kind = owners[address]
+        if kind == "data" and (symbol == f"D_{old:08X}" or name in (f"D_{old:08X}", f"ram_{old:08X}")):
+            aliases[name] = symbol
+        elif kind == "code" and name in (f"func_{old:08X}", f"sf_func_{old:08X}"):
+            aliases[name] = symbol
+    return aliases
+
+
+def boundaries(version, files):
+    cache = int(version["startup_bss"]["end"], 16)
+    bases = {Path(f).stem: base for f, (base, _) in files.items()}
+    sizes = {Path(f).stem: len(data) for f, (_, data) in files.items()}
+    title = bases["TITLE"]
+    heap = bases["INIT"]
+    if (any(bases[n] != cache or cache + sizes[n] > title for n in ("MENU", "MENU2", "MOVIE"))
+            or title != bases["TITLE2"] or title - cache != 0xA000
+            or sizes["TITLE"] > sizes["TITLE2"] or title + sizes["TITLE2"] != heap):
+        raise ValueError("Invalid PAL overlay load boundaries")
+    return {
+        "sf3_stream_texture_cache_base": (cache, f"{version['startup_bss']['start']} + 0x24778"),
+        "sf3_stall_selected_texture_cache": (cache, "sf3_stream_texture_cache_base"),
+        "_SN_OVL_title_org": (title, "sf3_stream_texture_cache_base + 0xA000"),
+        "sf_sys_alt_title_org_80150950": (title, "_SN_OVL_title_org"),
+        "sf3_texture_cache_stream_size": (title - cache, "_SN_OVL_title_org - sf3_stream_texture_cache_base"),
+        "sf_sys_title_overlay_end_80159188": (title + sizes["TITLE"], f"_SN_OVL_title_org + {sizes['TITLE']:#x}"),
+        "sf3_heap_origin": (heap, f"_SN_OVL_title_org + {sizes['TITLE2']:#x}"),
+        "gINTRFACEHog": (heap + sizes["INIT"], f"sf3_heap_origin + {sizes['INIT']:#x}"),
+        "sf3_init_overlay_size": (sizes["INIT"], "gINTRFACEHog - sf3_heap_origin"),
+    }
+
+
 def main_layout(version, skips, objects):
     start, end = (int(version["startup_bss"][k], 16) for k in ("start", "end"))
     if end - start != 0x80146950 - 0x801221D8:
@@ -57,7 +110,7 @@ def main_layout(version, skips, objects):
             if not start <= address < address + size <= end:
                 raise ValueError(f"Invalid startup storage: {name}")
         runtime[name] = address, size
-    return runtime, joint.RUNTIME_FIELDS, {**joint.ALIASES, **joint.main_views(objects)}
+    return runtime, joint.RUNTIME_FIELDS, main_views(objects)
 
 
 def code_inputs(version, manifest, groups, banks, skips):
@@ -89,8 +142,10 @@ def code_inputs(version, manifest, groups, banks, skips):
                 raise ValueError(f"Excluded MAIN range: {row['name']}")
             name = "core/" + row["name"] if file == "MAIN" else report.unit_name(file, row["name"])
             units.append(dict(name=name, function=row["name"], address=address, kind="code",
+                              us_address=int(row["us_address"], 16) if row.get("us_address") else None,
                               size=row["size"], target_sha256=row["target_sha256"]))
-        constraints = {n: int(a, 16) for n, a in items[0]["group_linker_symbols"].items()}
+        symbols = {**items[0]["group_linker_symbols"], **items[0].get("absolute_symbols", {})}
+        constraints = {n: int(a, 16) for n, a in symbols.items()}
         candidate = joint.candidate(obj, units, constraints=constraints)
         if candidate:
             if any(candidate.exports.get(u["function"]) != u["address"] for u in units):
@@ -194,8 +249,9 @@ def build(version, root, manifest, groups, banks, routines, counter):
         else:
             aliases = joint.INIT_ALIASES if bank == "INIT" else joint.LEVEL_ALIASES.get(bank, {})
             layout = {}, {}, aliases
+        bounds = boundaries(version, files) if file == "MAIN" else None
         names, exports = joint.link(version["build"] + "_" + bank, objects[file], resident,
-                                    image, base, gp=int(version["runtime_gp"], 16), regional_layout=layout)
+                                    image, base, bounds, gp=int(version["runtime_gp"], 16), regional_layout=layout)
         if file == "MAIN":
             resident = exports
         for obj in objects[file]:
