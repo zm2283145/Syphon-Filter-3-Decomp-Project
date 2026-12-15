@@ -10,6 +10,23 @@ import pal_link as pal
 
 
 class RegionalLink(unittest.TestCase):
+    def test_stream_callback_rejects_stale_data_spelling_and_non_gp_reference(self):
+        alias = "sf3_file_error_callback"
+        owner = "D_80121B48"
+        data = pal.joint.Object(None, ".sdata", 64, 12, [dict(symbol=owner, size=4, address=68)],
+                                {"palGpAfterStreaming": 64, owner: 68, alias: 72}, {})
+        caller = pal.joint.Object(None, ".text", 4, 16, [], {}, {alias: 72})
+        elf = {"symbols": [{"name": alias, "section": 0}]}
+        with patch.object(pal.joint, "read_elf", return_value=elf), \
+                patch.object(pal.joint.main_roles, "relocations") as relocations:
+            relocations.return_value = [(".rel.text", 0, 7, alias)]
+            with self.assertRaisesRegex(ValueError, "file state"):
+                list(pal.stream_roles([caller, data], None))
+            caller.imports[alias] = 68
+            relocations.return_value = [(".rel.text", 0, 4, alias)]
+            with self.assertRaisesRegex(ValueError, "file state"):
+                list(pal.stream_roles([caller, data], None))
+
     def test_startup_flag_follows_inserted_counter_and_precedes_heap_words(self):
         def data(name, address, size):
             unit = dict(symbol=name, kind="data", address=address, size=size)

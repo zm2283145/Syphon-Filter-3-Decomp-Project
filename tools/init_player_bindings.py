@@ -32,17 +32,18 @@ def _text(elf):
     return section["data"]
 
 
-def check_fields(obj, elf, runtime):
-    if (obj.start != 0x8016A05C or obj.size != 2004 or elf["type"] != 1 or
+def check_fields(obj, elf, runtime, *, init_shift=0, storage_shift=0):
+    if (obj.start != 0x8016A05C + init_shift or obj.size != 2004 or elf["type"] != 1 or
             obj.exports.get("InitFunction_0B6E4") != obj.start):
         raise ValueError("Wrong INIT player owner")
     owners = {**RUNTIME, "gNPCGrenadeGobj": (0x8012E2D0, 3 * 4),
               "levelHmdBlocks": (0x8012D3C8, 185 * 4), "gMpGameInfo": (0x8012D6AC, 0xC4),
               "gInEOLState": (0x801222FC, 1), "gPlayerRadioFlag": (0x80122420, 1)}
-    if any(runtime.get(n) != v for n, v in owners.items()):
+    if any(runtime.get(n) != (a + storage_shift, size) for n, (a, size) in owners.items()):
         raise ValueError("Changed MAIN player storage")
     # The TUs used biased addresses. No storage is allocated at those expressions.
     for old, (new, address, delta) in ROLES.items():
+        address += storage_shift
         if (obj.imports.get(old) != address or new in obj.imports
                 or runtime[new][0] + delta != address
                 or [s["section"] for s in elf["symbols"] if s["name"] == old] != [0]):
@@ -85,19 +86,19 @@ def check_fields(obj, elf, runtime):
         raise ValueError("Changed INIT player field arithmetic")
 
 
-def qualify(objects, main, runtime, directory):
+def qualify(objects, main, runtime, directory, *, init_shift=0, storage_shift=0, hmd_start=0x8001B10C):
     """Retain all instructions and HI/LO targets while changing the owner/addend pair."""
     obj, = [o for o in objects if "InitFunction_0B6E4" in o.exports]
     hmd, = [o for o in main if "EGSDisplayFixupMPC" in o.exports]
     asm = read_elf(hmd.path)
     entry, = [s for s in asm["symbols"] if s["name"] == "EGSDisplayFixupMPC"]
-    if (hmd.start != 0x8001B10C or hmd.size != 2184 or hmd.exports[entry["name"]] != 0x8001B94C
+    if (hmd.start != hmd_start or hmd.size != 2184 or hmd.exports[entry["name"]] != hmd_start + 0x840
             or asm["sections"][entry["section"]]["name"] != ".text"
             or (entry["value"], entry["size"]) != (0x840, 72)
             or obj.imports.get(entry["name"]) != hmd.start + entry["value"]):
         raise ValueError("Missing EGSDisplayFixupMPC assembly entry")
     elf = read_elf(obj.path)
-    check_fields(obj, elf, runtime)
+    check_fields(obj, elf, runtime, init_shift=init_shift, storage_shift=storage_shift)
     names = {old: new for old, (new, _, _) in ROLES.items()}
     imports = dict(obj.imports)
     for old, (new, _, delta) in ROLES.items():

@@ -424,6 +424,10 @@ the empty constructor section; this does not establish `__SN_ENTRY_POINT`.
 MOVIE links the retained decoder around its independently compiled 24-byte
 getter. Only the six pinned SDK pieces and the getter count in that range.
 MAIN playback calls require the selected MOVIE bank's final text exports.
+The PAL file callbacks use GP-relative words whose source labels still follow
+US ordering. The linker checks each reference against its compiled owner.
+`MovieOpen` and `MovieClose` now link; `MoviePlayNextFrame` still needs the
+resident message path through `SysStopMovie`.
 US address labels can name a PAL owner only at its exact exported start.
 SDK jump tables retain the source label names, but their targets move with
 the linked PAL routine. Localized text uses the accent and atlas tables
@@ -457,15 +461,15 @@ ByteMatch reports below.
 
 | Build | Linked code / scope (bytes) | Linked functions / scope | Linked initialized data / scope (bytes) |
 | --- | ---: | ---: | ---: |
-| English | 653,148 / 1,150,368 | 2,218 / 3,232 | 92,672 / 117,022 |
-| French | 652,552 / 1,149,804 | 2,217 / 3,232 | 92,564 / 116,914 |
-| German | 652,480 / 1,149,388 | 2,216 / 3,231 | 92,560 / 116,910 |
-| Italian | 652,552 / 1,149,804 | 2,217 / 3,232 | 92,564 / 116,914 |
-| Spanish | 652,552 / 1,149,804 | 2,217 / 3,232 | 92,564 / 116,914 |
+| English | 664,976 / 1,150,368 | 2,267 / 3,232 | 92,672 / 117,022 |
+| French | 664,380 / 1,149,804 | 2,266 / 3,232 | 92,564 / 116,914 |
+| German | 664,308 / 1,149,388 | 2,265 / 3,231 | 92,560 / 116,910 |
+| Italian | 664,380 / 1,149,804 | 2,266 / 3,232 | 92,564 / 116,914 |
+| Spanish | 664,380 / 1,149,804 | 2,266 / 3,232 | 92,564 / 116,914 |
 
 The code scope retains the published denominator, including five inherited
 `OBJ_SCEN.BNR` functions (3,032 bytes) that have no confirmed SF3 runtime.
-The linked totals include 63 packed functions (16,028 bytes) and 448 bytes
+The linked totals include 64 packed functions (16,344 bytes) and 448 bytes
 of initialized module data per build. The data scope excludes
 scripts and BSS but includes the 144 unrecovered camera bytes. Isolated
 matches, unlinked dependencies and alignment do not earn joint credit.

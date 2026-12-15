@@ -26,7 +26,7 @@ def _refs(elf, aliases=None):
             for p, t in struct.iter_unpack("<II", s["data"]) for n in [elf["symbols"][t >> 8]["name"]]]
 
 
-def _rewrite(obj, old, field, player, directory):
+def _rewrite(obj, old, field, player, directory, caller):
     elf = read_elf(obj.path)
     if elf["type"] != 1 or obj.section != ".text" or obj.imports.get(PLAYER) != player:
         raise ValueError("Unexpected pickup code or player reference")
@@ -58,7 +58,7 @@ def _rewrite(obj, old, field, player, directory):
         accesses = {0x800AF260: ((0x74, 0xA4650000), (0x7C, 0xA4660002)),
                     0x800AF31C: ((0x78, 0x84620000), (0x8C, 0x84670002))}
         if (reg != 3 or field != 0x560 or field + 4 > STRIDE
-                or any(word(p) != value for p, value in accesses[obj.start])):
+                or any(word(p) != value for p, value in accesses[caller])):
             raise ValueError("Unexpected elevator ID pair")
 
     # Use the TU's existing gPlayerInfo symbol and signed LO16 addends. Both
@@ -88,7 +88,7 @@ def _rewrite(obj, old, field, player, directory):
     return replace(obj, path=path, imports={n: addr for n, addr in obj.imports.items() if n != old})
 
 
-def qualify(objects, runtime, directory):
+def qualify(objects, runtime, directory, *, placements=None):
     player, size = runtime[PLAYER]
     if size != STRIDE or runtime["gPlayer2Info"] != (player + STRIDE, STRIDE):
         raise ValueError("Unexpected player stride")
@@ -96,8 +96,10 @@ def qualify(objects, runtime, directory):
     directory.mkdir(exist_ok=True, parents=True)
     for old, rows in CALLERS.items():
         uses = [o for o in objects if old in o.imports]
-        if {o.start for o in uses} != rows.keys() or len(uses) != len(rows):
+        callers = {placements[n] if placements is not None else n: n for n in rows}
+        if {o.start for o in uses} != callers.keys() or len(uses) != len(rows):
             raise ValueError(f"Unexpected set of list callers for {old}")
         for obj in uses:
-            updated[obj.start] = _rewrite(obj, old, rows[obj.start], player, directory)
+            caller = callers[obj.start]
+            updated[obj.start] = _rewrite(obj, old, rows[caller], player, directory, caller)
     return [updated.get(o.start, o) for o in objects]

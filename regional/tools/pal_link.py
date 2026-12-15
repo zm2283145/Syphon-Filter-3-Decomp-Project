@@ -154,7 +154,8 @@ def main_layout(version, skips, objects):
             if not start <= address < address + size <= end:
                 raise ValueError(f"Invalid startup storage: {name}")
         runtime[name] = address, size
-    return runtime, joint.RUNTIME_FIELDS, main_views(objects, runtime)
+    fields = {**joint.RUNTIME_FIELDS, "GsDISPENV": {"sf3_GsDISPENV_screen_h": 14}}
+    return runtime, fields, main_views(objects, runtime)
 
 
 def overlay_layout(scope, original, base, image):
@@ -591,6 +592,55 @@ def mission_inputs(objects, files, runtime):
     return missions, entries, arena_entries
 
 
+def stream_roles(main, folder):
+    # The PAL data source retains US labels. The last word in this sequence
+    # belongs to the PAL frame loop, not to the HOG file service.
+    roles = {
+        "gEndOfStreamCallback": "palGpAfterStreaming",
+        "sf3_file_error_callback": "D_80121B48",
+        "sf3_fog_file_pointer": "sf3_file_error_callback",
+        "sf3_fog_header": "sf3_fog_file_pointer",
+        "sf3_files_initialized": "sf3_fog_header",
+        "sf3_hog_name_sentinel": "sf3_files_initialized",
+        "palFrameVSync": "sf3_hog_name_sentinel",
+    }
+    data, = [o for o in main if "palGpAfterStreaming" in o.exports]
+    words = {u["symbol"]: u["address"] for u in data.units if u["size"] == 4}
+    for obj in main:
+        changes = {n: roles[n] for n in obj.imports.keys() & roles.keys()}
+        if not changes:
+            yield obj
+            continue
+        elf = joint.read_elf(obj.path)
+        refs = joint.main_roles.relocations(elf)
+        for name, owner in changes.items():
+            uses = [(s, k) for s, _, k, n in refs if n == name]
+            if (not uses or set(uses) != {(".rel.text", 7)} or obj.imports[name] != words[owner]
+                    or data.exports.get(owner) != words[owner]
+                    or [s["section"] for s in elf["symbols"] if s["name"] == name] != [0]):
+                raise ValueError(f"Invalid PAL file state reference: {name}")
+        yield joint.main_roles.rename_imports(obj, elf, changes, folder)
+
+
+def qualify_roles(objects, files, runtime, build):
+    folder = joint.BUILD / build / "roles"
+    shift = runtime["gPlayerInfo"][0] - joint.RUNTIME["gPlayerInfo"][0]
+    placements = {u["us_address"]: u["address"] for obj in objects["MAIN"] for u in obj.units
+                  if u.get("us_address") and u["address"] == obj.start}
+    main = joint.main_roles.qualify(objects["MAIN"], folder, placements=placements, storage_shift=shift)
+    main = joint.pickup_link.qualify(main, runtime, folder, placements=placements)
+    objects["MAIN"] = list(stream_roles(main, folder))
+    init = "BIN/INIT.OVL"
+    init_shift = files[init][0] - 0x8015E978
+    # Unlike the player records, BEAM's initialized table follows the GP layout.
+    table, = [obj.exports["InitGlobal_80121BFC"] for obj in main if "InitGlobal_80121BFC" in obj.exports]
+    objects[init] = joint.main_roles.qualify(objects[init], folder, init=True, init_shift=init_shift,
+                                             storage_shift=shift, object_table=table)
+    objects[init] = joint.init_player_bindings.qualify(
+        objects[init], objects["MAIN"], runtime, folder, init_shift=init_shift, storage_shift=shift,
+        hmd_start=placements[0x8001B10C])
+
+
 def bank_closure(objects, files, layouts, providers, gp, build, playback):
     runtime, _, aliases = layouts["MAIN"]
     missions, entries, arena_entries = mission_inputs(objects, files, runtime)
@@ -653,7 +703,13 @@ def build(version, root, manifest, groups, banks, routines, counter, disc_root):
     layouts = {f: overlay_layout(scopes[f], original.get(f), base, image)
                for f, (base, image) in files.items() if f != "MAIN"}
     runtime, fields, aliases = layouts["MAIN"] = main_layout(version, skips, objects["MAIN"])
+    qualify_roles(objects, files, runtime, version["build"])
     bounds.update(startup_bounds(version, objects["MAIN"]))
+    vlc, = [u for obj in objects["MAIN"] for u in obj.units if u.get("symbol") == "transformBeforeSet"]
+    if vlc["size"] != 332:
+        raise ValueError("Incorrect PAL VLC table extent")
+    for name, offset in (("ram_80119C3C", 60), ("ram_80119D14", 276), ("ram_80119D18", 280)):
+        bounds[name] = vlc["address"] + offset, f"transformBeforeSet + {offset}"
     objects["MAIN"].extend(sdk_inputs(version, files["MAIN"][1], runtime, objects["MAIN"], routines, counter, bounds))
     archive = private_archive(version, files["MAIN"][1], skips)
     objects["MAIN"].extend(archive)
