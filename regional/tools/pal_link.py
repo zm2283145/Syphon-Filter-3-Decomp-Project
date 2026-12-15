@@ -467,6 +467,15 @@ def sdk_inputs(version, raw, runtime, objects, routines, counter, bounds):
     lib = Path(os.environ["SF_PSYQ_LIB"])
     joint.check_startup_sections(lib)
     keys = {(r["name"], int(r["address"], 16)): r["name"] for r in rows}
+    pad, = [o for o in objects if "padIntFunc" in o.exports]
+    joint.check_pad_data(pad.units, raw, lib, path=pad.path,
+                         start_address=regional_sdk.data_address(version, 0x80121038))
+    placements = {a: regional_sdk.data_address(version, a) for a in (0x8011FE08, 0x8011FB6C, 0x80121008)}
+    callbacks, _, _ = joint.padif_input(rows, keys, addresses, raw, lib, output=output, placements=placements,
+                                       start=regional_sdk.sdk_address(version, 0x80109908))
+    if pad.imports != callbacks[0].exports:
+        raise ValueError("Incorrect PAL controller callback table")
+    yield from callbacks
     modules, _ = joint.main_sdk_private.validate_private_modules(manifest)
     cdread = modules["LIBCD.LIB", "CDREAD"]
     regional_sdk.place_module(version, cdread)
@@ -591,26 +600,23 @@ def private_archive(version, raw, skips):
     return objects
 
 
-def movie_inputs(version, objects, base, image, scopes, main):
+def movie_inputs(version, objects, base, image, scopes, main, runtime):
     movie = report.pal_movie
     plan = movie.layout(version)
     output = joint.BUILD / version["build"] / "sdk"
-    literals = (("D_80146980", 28, False), ("D_8014699C", 16, False),
-                ("D_801469AC", 16, False), ("D_801469BC", 16, False), ("D_801469CC", 4, False))
-    objects = joint.overlay_literals.independent_leaves("MOVIE", objects, [], output_dir=output, extra=literals)
+    for module in plan["modules"]:
+        module["target_file_sha256"] = scopes[movie.FILE]["file_sha256"]
     pins = {r["name"]: r for r in movie.rows(version, scopes.values())}
     units = []
     split = []
     for row in plan["functions"]:
-        if row["module_id"] != "MOVIE_LIBPRESS":
-            continue
         parts = []
         offset = int(row["target_file_offset"], 16)
         for name, delta, size in movie.pieces(row):
             pin = pins[name]
             if (int(pin["file_offset"], 16) != offset + delta or pin["size"] != size
                     or mr.sha(image[offset+delta:offset+delta+size]) != pin["target_sha256"]):
-                raise ValueError(f"Incorrect PAL decoder span: {name}")
+                raise ValueError(f"Incorrect PAL MOVIE SDK span: {name}")
             parts.append(dict(name=report.unit_name(movie.FILE, name), file=movie.FILE, function=name,
                               address=base + offset + delta, offset=offset + delta, size=size, kind="code",
                               sdk=True, recovered=True, target_sha256=pin["target_sha256"]))
@@ -625,7 +631,15 @@ def movie_inputs(version, objects, base, image, scopes, main):
     resident = {n: a for obj in main for n, a in obj.exports.items()}
     press, decoder, _, _ = joint.movie_press_link.inputs(
         objects, base, image, resident, units, manifest=plan, output_dir=output, split=(before, getter, after))
-    return objects + press, decoder
+    cards, _, _ = joint.movie_card_inputs(units, base, True, manifest=plan, output_dir=output)
+    members, _, _, wrappers = joint.movie_card_members(
+        units, base, True, resident, manifest=plan, output_dir=output, runtime=runtime)
+    callback, = [o for o in objects if "MemCardAcceptCallback" in o.exports]
+    objects = [o for o in objects if o is not callback]
+    resident.update({n: a for obj in cards for n, a in obj.exports.items()})
+    events, callbacks, _ = joint.movie_card_events.inputs(
+        units, base, image, resident, objects, manifest=plan, output_dir=output, callback=callback)
+    return objects + press + cards + members + events, {**decoder, **callbacks, **wrappers}
 
 
 def display_views(main, image, localized):
@@ -842,13 +856,15 @@ def build(version, root, manifest, groups, banks, routines, counter, disc_root):
     providers.update({name: address for name, (address, _) in bounds.items()})
     callers = {r["name"]: int(r["address"], 16) for r in report.ledger_for(version)["functions"]}
     movie = "BIN/MOVIE.OVL"
-    objects[movie], decoder = movie_inputs(version, objects[movie], *files[movie], scopes, objects["MAIN"])
+    objects[movie], decoder = movie_inputs(version, objects[movie], *files[movie], scopes, objects["MAIN"],
+                                           layouts[movie][0])
     playback = joint.playback_imports(objects["MAIN"], objects[movie], callers=callers, movie_base=files[movie][0])
     fragments = standalone_inputs(objects, files, layouts, version["build"])
     reverse, callbacks, entries, arena_entries, playback = bank_closure(
         objects, files, layouts, providers, gp, version["build"], playback)
     mission_exports = {}
     resident = reverse
+    movie_exports = {}
     init = {}
     credited = {}
     for file, (base, image) in files.items():
@@ -856,6 +872,17 @@ def build(version, root, manifest, groups, banks, routines, counter, disc_root):
         imports = resident
         if bank == "INIT":
             imports = {**resident, **callbacks}
+        elif bank in ("TITLE", "TITLE2"):
+            shift = files[movie][0] - 0x80146950
+            if base != files[movie][0] + 0xA000:
+                raise ValueError("Unexpected PAL title placement")
+            services = joint.title_card_start.services(movie_exports, shift=shift)
+            objects[file] = joint.title_card_start.qualify(
+                bank, objects[file], services, shift=shift, tail_shift=files["BIN/INIT.OVL"][0] - 0x8015E978,
+                allocator=resident["EGSDisplayPacketAreaMalloc"], output_dir=joint.BUILD / version["build"] / "sdk")
+            imports = {**resident, **services}
+            if bank == "TITLE":
+                imports.update(joint.title_card_start.playback(objects[file], movie_exports, shift=shift))
         elif bank == "AFRICA2":
             imports = {**resident, **{n: a for n, a in init.items() if n in joint.AFRICA2_INIT}}
         names, exports = joint.link(version["build"] + "_" + bank, objects[file], imports,
@@ -874,6 +901,7 @@ def build(version, root, manifest, groups, banks, routines, counter, disc_root):
                 if init.get(joint.INIT_IMPORTS[role]) != reverse[role]:
                     raise ValueError(f"Unresolved PAL INIT provider: {role}")
         elif bank == "MOVIE":
+            movie_exports = exports
             joint.check_playback_exports(playback, exports)
             joint.check_playback_exports(decoder, exports)
             if "movieGetPointedWordGuess" not in exports:

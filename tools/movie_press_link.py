@@ -84,18 +84,7 @@ def inputs(objects, base, image, resident, overlays, *, manifest=None, output_di
     ro_start = base + int(rodata["target_file_offset"], 16)
     ro_name = "D_80146980"
     pool, = [o for o in objects if o.section == ".rodata" and o.exports.get(ro_name) == ro_start]
-    pools = [pool]
-    if split:
-        pools = sorted((o for o in objects if o.section == ".rodata"
-                        and ro_start <= o.start < ro_start + rodata["size"]), key=lambda o: o.start)
-        cursor = ro_start
-        for obj in pools:
-            if obj.start != cursor or obj.imports or len(obj.exports) != 1:
-                raise ValueError("Invalid decoder literal partition")
-            cursor += obj.size
-        if cursor != ro_start + rodata["size"]:
-            raise ValueError("Incomplete decoder literal partition")
-    elif ro_start + rodata["size"] > pool.start + pool.size:
+    if not pool.start <= ro_start < ro_start + rodata["size"] <= pool.start + pool.size:
         raise ValueError("Missing MOVIE decoder literal owner")
     data_names = {addr: name for name, addr in data.exports.items()}
     folder = output_dir or BUILD / "sdk"
@@ -144,11 +133,8 @@ def inputs(objects, base, image, resident, overlays, *, manifest=None, output_di
                 reloc, field = 4, 0
             else:
                 if ro_start <= address < ro_start + rodata["size"]:
-                    owner, = [o for o in pools if o.start <= address < o.start + o.size]
                     name = ro_name
-                    if split:
-                        name, = [n for n, a in owner.exports.items() if a == owner.start]
-                    addend = address - owner.exports[name]
+                    addend = address - ro_start
                 else:
                     name = data_names[address]
                 if kind == 0x52 and pending is None:

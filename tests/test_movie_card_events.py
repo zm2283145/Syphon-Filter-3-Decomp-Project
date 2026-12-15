@@ -56,6 +56,16 @@ class MovieCardEventsTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Unowned MOVIE card storage"):
                 events._reference(module, obj, ("secbase", 61446), {}, {}, [], {})
 
+    def test_regional_switch_keeps_source_label_and_relocates_owner(self):
+        obj = SimpleNamespace(sections={61441: SimpleNamespace(name=".rdata")})
+        module = {"id": "MOVIE_LIBMCRD_EVENTS"}
+        shift = -0x318
+        args = (module, obj, ("secbase", 61441), {}, {}, [], {})
+        with patch.object(events.sdk, "resolve_expression", return_value=0x80146BF8 + shift):
+            self.assertEqual(events._reference(*args, shift=shift), ("D_80146B94", 0x80146B94 + shift, 100))
+            with self.assertRaisesRegex(ValueError, "Unowned"):
+                events._reference(*args)
+
 
 if __name__ == "__main__":
     unittest.main()

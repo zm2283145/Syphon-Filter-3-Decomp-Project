@@ -27,7 +27,7 @@ def fields(runtime):
     return {n: base + off for n, off in FIELDS.items()}
 
 
-def _switches(owner):
+def _switches(owner, *, shift=0):
     elf = read_elf(owner.path)
     rel, = [s for s in elf["sections"] if s["name"] == ".rel.rodata"]
     edges = {}
@@ -43,9 +43,9 @@ def _switches(owner):
             ("WriteFileCallback", 0x80146BF8, 23, 0x801490DC, 320)):
         targets = []
         for i in range(count):
-            name = edges.pop(first - owner.start + i * 4, None)
+            name = edges.pop(first + shift - owner.start + i * 4, None)
             address = owner.imports.get(name, -1)
-            if not start <= address < start + size or address % 4:
+            if not start + shift <= address < start + shift + size or address % 4:
                 raise ValueError(f"Wrong MOVIE switch target for {key}")
             targets.append((name, address))
         switches[key] = targets
@@ -54,23 +54,23 @@ def _switches(owner):
     return switches
 
 
-def _accept(row, callback, switches):
+def _accept(row, callback, switches, *, shift=0, source=None, output_dir=None):
     """Keep the whole SDK C callback, sharing its 51-word table with MovieRdata."""
     from combined_link import BUILD, Object
 
     name = "MemCardAcceptCallback"
     address = int(row["address"], 16)
-    src = ROOT / "local/build/overlay_sdk_source" / row["source_path"].split("/")[-1][:-2] / "module.o"
+    src = source or ROOT / "local/build/overlay_sdk_source" / row["source_path"].split("/")[-1][:-2] / "module.o"
     elf = read_elf(src)
     parts = {s["name"]: s["data"] for s in elf["sections"]}
     size, text, table = row["size"], parts[".text"], parts[".rodata"]
     if (elf["type"] != 1 or size != 680 or len(text) != size + 8 or any(text[size:])
             or callback["size"] != size or callback["target_sha256"] != row["target_sha256"]
-            or callback["offset"] != address - 0x80146950 or not callback["sdk"] or not callback["recovered"]
+            or callback["offset"] != address - shift - 0x80146950 or not callback["sdk"] or not callback["recovered"]
             or len(table) != 208 or any(table[204:])):
         raise ValueError("Unexpected MemCardAcceptCallback source layout")
     target = b"".join(struct.pack("<I", addr) for _, addr in switches)
-    if (sdk.sha(target) != row["rdata_sha256"] or int(row["rdata_address"], 16) != 0x80146A00
+    if (sdk.sha(target) != row["rdata_sha256"] or int(row["rdata_address"], 16) != 0x80146A00 + shift
             or [s["value"] for s in elf["symbols"] if s["name"] == name and s["type"] == 2] != [0]):
         raise ValueError("Unverified MemCardAcceptCallback table")
 
@@ -95,22 +95,22 @@ def _accept(row, callback, switches):
         elif ref == ".rodata":
             lookup.append((off, kind))
             ref = "D_80146A00"
-            imports[ref] = 0x80146A00
+            imports[ref] = 0x80146A00 + shift
         else:
             imports[ref] = int(row["linker_symbols"][ref], 16)
         relocs.append((off, kind, ref))
     if lookup != [(0x28, 5), (0x30, 6)]:
         raise ValueError("Missing MemCardAcceptCallback lookup")
     labels = [(n, v - address) for n, v in sorted(set(switches))]
-    path = BUILD / "sdk" / "movie_card_accept.o"
+    path = (output_dir or BUILD / "sdk") / "movie_card_accept.o"
     write_text_elf(path, text[:size], 0, function=name, labels=labels, relocatable=True, relocations=relocs)
     return Object(path, ".text", address, size, [dict(callback, address=address)],
                   {name: address, **dict(switches)}, imports)
 
 
-def prepare(manifest, objects, units):
-    owner, = [o for o in objects if o.section == ".rodata" and o.start == 0x80146958 and o.size == 824]
-    switches = _switches(owner)
+def prepare(manifest, objects, units, *, shift=0, callback=None, output_dir=None):
+    owner, = [o for o in objects if o.section == ".rodata" and o.start == 0x80146958 + shift and o.size == 824]
+    switches = _switches(owner, shift=shift)
     found = set()
     for row in manifest["source_functions"]:
         for name, spec in row.get("data_bindings", {}).items():
@@ -122,5 +122,16 @@ def prepare(manifest, objects, units):
         raise ValueError("Missing MOVIE SDK C storage")
     name = "MemCardAcceptCallback"
     row, = [r for r in manifest["source_functions"] if r["name"] == name]
+    if callback is not None:
+        unit, = callback.units
+        if (unit["function"] != name or callback.start != int(row["address"], 16)
+                or callback.table.start != 0x80146A00 + shift or callback.table.size != 204):
+            raise ValueError("Wrong regional accept callback")
+        row = dict(row, target_sha256=unit["target_sha256"], rdata_address=hex(callback.table.start),
+                   rdata_sha256=callback.table.fingerprint,
+                   linker_symbols={n: hex(a) for n, a in callback.imports.items()})
+        unit = dict(unit, offset=callback.start - shift - 0x80146950, sdk=True, recovered=True)
+        return _accept(row, unit, switches.pop(name), shift=shift, source=callback.path,
+                       output_dir=output_dir), switches
     unit, = [r for r in units if r["file"] == "BIN/MOVIE.OVL" and r.get("function") == name]
     return _accept(row, unit, switches.pop(name)), switches

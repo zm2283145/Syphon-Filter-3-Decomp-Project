@@ -46,7 +46,7 @@ def _records(manifest, units, base):
     return records
 
 
-def _member(module, manifest, image, base):
+def _member(module, manifest, image, base, *, shift=0):
     root = Path(os.environ.get("SF_PSYQ_LIB", ROOT / "../../sdk/4.4/lib"))
     obj = sdk.original_object(module, root)
     overlay = sdk.overlay_export_addresses(manifest)
@@ -62,7 +62,7 @@ def _member(module, manifest, image, base):
     if (module["library"] != "LIBMCRD.LIB" or module["target_file"] != "BIN/MOVIE.OVL"
             or sdk.sha(image) != module["target_file_sha256"] or int(module["base_address"], 16) != base
             or bss.name != ".bss" or bss.bss != size or bss.data or bss.patches
-            or base + int(binding["target_file_offset"], 16) != start or binding["size"] != size):
+            or base + int(binding["target_file_offset"], 16) != start + shift or binding["size"] != size):
         raise ValueError("Unexpected MOVIE memory card event member")
     # Recheck the full retained placements, including unlinked neighbors.
     callbacks = {}
@@ -74,7 +74,7 @@ def _member(module, manifest, image, base):
     return obj, overlay, callbacks
 
 
-def _reference(module, obj, expression, overlay, callbacks, records, resident):
+def _reference(module, obj, expression, overlay, callbacks, records, resident, *, shift=0):
     target = sdk.resolve_expression(expression, module, obj, overlay, callbacks)
     term = expression[-1] if expression[0] == ("op", 44) else expression
     if term[0] == "sym":
@@ -86,28 +86,30 @@ def _reference(module, obj, expression, overlay, callbacks, records, resident):
     if term[0] != "secbase":
         raise ValueError("Unsupported card relocation expression")
     section = obj.sections[term[1]].name
+    label = target - shift
     if section == ".text":
-        if target in callbacks.values() and target in (0x80148358, 0x801486DC):
-            name = "MemCardExistCallback" if target == 0x80148358 else "MemCardAcceptCallback"
+        if target in callbacks.values() and label in (0x80148358, 0x801486DC):
+            name = "MemCardExistCallback" if label == 0x80148358 else "MemCardAcceptCallback"
             return name, target, 0
         name, _, owner = next_record(records, module["id"], target)
         return name, owner["address"], target - owner["address"]
     if section == ".bss":
         name, base, size = STORAGE[module["id"]]
+        base += shift
         if base <= target <= base + size - 4:
             return name, base, target - base
     if module["id"] == "MOVIE_LIBMCRD_USERFUNC":
-        if section == ".rdata" and target == 0x80146C60:
+        if section == ".rdata" and label == 0x80146C60:
             return "D_80146C60", target, 0
-        if section == ".data" and target == 0x8014BF00:
+        if section == ".data" and label == 0x8014BF00:
             return "D_8014BF00", target, 0
     if module["id"] == "MOVIE_LIBMCRD_EVENTS":
-        if section == ".rdata" and target in (0x80146B98, 0x80146BF8):
-            return "D_80146B94", 0x80146B94, target - 0x80146B94
-        if ((section == ".rdata" and target in (0x801469D0, 0x80146ACC, 0x80146AF4, 0x80146B18,
+        if section == ".rdata" and label in (0x80146B98, 0x80146BF8):
+            return "D_80146B94", 0x80146B94 + shift, label - 0x80146B94
+        if ((section == ".rdata" and label in (0x801469D0, 0x80146ACC, 0x80146AF4, 0x80146B18,
                                                0x80146B44, 0x80146B74, 0x80146C54))
-                or (section == ".data" and target in (0x8014BED8, 0x8014BEDC, 0x8014BEE0, 0x8014BEE4))):
-            return f"D_{target:08X}", target, 0
+                or (section == ".data" and label in (0x8014BED8, 0x8014BEDC, 0x8014BEE0, 0x8014BEE4))):
+            return f"D_{label:08X}", target, 0
     raise ValueError(f"Unowned MOVIE card storage at {target:#x}")
 
 
@@ -117,18 +119,25 @@ def next_record(records, module, address):
     return entry
 
 
-def inputs(units, base, image, resident, objects):
+def inputs(units, base, image, resident, objects, *, manifest=None, output_dir=None, callback=None):
     """Private links use original PsyQ relocations. Public replay follows the SDK ledger."""
     from combined_link import BUILD, Object
 
-    manifest = sdk.load_manifest()
+    shift = 0
+    if manifest is None:
+        manifest = sdk.load_manifest()
+        output_dir = BUILD / "sdk"
+    elif image is None or output_dir is None or callback is None:
+        raise ValueError("Regional events require private MOVIE inputs")
+    else:
+        shift = base - 0x80146950
     records = _records(manifest, units, base)
     required = {name: u["address"] for name, _, u in records}
-    accept, switches = tables.prepare(manifest, objects, units)
+    accept, switches = tables.prepare(manifest, objects, units, shift=shift, callback=callback, output_dir=output_dir)
     required.update({n: a for targets in switches.values() for n, a in targets})
     if image is None:
         return [accept], required, {u["name"] for _, _, u in records}
-    members = {m["id"]: (m, *_member(m, manifest, image, base))
+    members = {m["id"]: (m, *_member(m, manifest, image, base, shift=shift))
                for m in manifest["modules"] if m["id"] in MODULES}
     objects = [accept]
     for name, row, unit in records:
@@ -150,7 +159,7 @@ def inputs(units, base, image, resident, objects):
         for site, kind, expr in text.patches:
             if not first <= site < first + size:
                 continue
-            symbol, origin, delta = _reference(module, obj, expr, overlay, callbacks, records, resident)
+            symbol, origin, delta = _reference(module, obj, expr, overlay, callbacks, records, resident, shift=shift)
             if symbol != name:
                 imports[symbol] = origin
             if kind == 0x4A and delta % 4 == 0:
@@ -169,7 +178,7 @@ def inputs(units, base, image, resident, objects):
             relocs.append((offset, reloc, symbol))
         if pending is not None:
             raise ValueError(f"Unpaired MOVIE relocation in {name}")
-        path = BUILD / "sdk" / f"movie_card_{name}.o"
+        path = output_dir / f"movie_card_{name}.o"
         address = unit["address"]
         labels = [(n, v - address) for n, v in sorted(set(targets))]
         write_text_elf(path, code, 0, function=name, labels=labels, relocatable=True, relocations=relocs)

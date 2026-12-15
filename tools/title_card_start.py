@@ -16,8 +16,8 @@ SERVICES = {
 }
 
 
-def services(exports):
-    if any(exports.get(name) != address for name, address in SERVICES.items()):
+def services(exports, *, shift=0):
+    if any(exports.get(name) != address + shift for name, address in SERVICES.items()):
         raise ValueError("Incomplete MOVIE card services")
     return {name: exports[name] for name in SERVICES}
 
@@ -100,9 +100,10 @@ def check_pointers(bank, objects):
             raise ValueError(f"Invalid title pointer: {symbol}")
 
 
-def playback(objects, exports):
+def playback(objects, exports, *, shift=0):
     """State 4 keeps MOVIE below TITLE; TITLE2 does not use these three exports."""
     required = {"MovieResync": 0x801478A8, "D_8014AF10": 0x8014AF10, "D_8014AF14": 0x8014AF14}
+    required = {n: a + shift for n, a in required.items()}
     if any(exports.get(n) != a for n, a in required.items()):
         raise ValueError("Missing resident title playback provider")
     for name, address, flag, pos, frame in (
@@ -116,12 +117,12 @@ def playback(objects, exports):
         sites = [(flag, required["D_8014AF10"], 5, pos)]
         if frame is not None:
             sites.append(("gMovieFrameNumber", required["D_8014AF14"], 5, frame))
-        _, elf = _caller(objects, name, address, sites)
+        _, elf = _caller(objects, name, address + shift, sites)
         raw, = [s["data"] for s in elf["sections"] if s["name"] == ".text"]
         if (struct.unpack_from("<I", raw, pos + 4)[0] != 0x90420000
                 or frame is not None and struct.unpack_from("<I", raw, frame + 4)[0] != 0x8C420000):
             raise ValueError(f"Incorrect MOVIE status load: {name}")
-    _, poll = _caller(objects, "TitleFunction_0316C", 0x80153ABC,
+    _, poll = _caller(objects, "TitleFunction_0316C", 0x80153ABC + shift,
                       (("func_801478A8", required["MovieResync"], 4, 0x2B8),))
     raw, = [s["data"] for s in poll["sections"] if s["name"] == ".text"]
     if struct.unpack_from("<I", raw, 0x2B8)[0] != 0x0C000000:
@@ -200,7 +201,7 @@ def check_state(main, original):
             raise ValueError("Unexpected state-4 loader or save-screen branch")
 
 
-def qualify(bank, objects, movie_card):
+def qualify(bank, objects, movie_card, *, shift=0, tail_shift=0, allocator=0x80015CC0, output_dir=None):
     """Keep the two iSetupNamer uses distinct from the real TITLE2 stack depth."""
     from combined_link import BUILD
 
@@ -208,10 +209,13 @@ def qualify(bank, objects, movie_card):
         "TITLE": (0x80151D80, 0x1A8, "mTitleModeDepth", 0xC0, 0x80157424, 0x80155430),
         "TITLE2": (0x80152DA8, 0xF0, "mTitleModeStackDepth", 0x30, 0x8015CCD4, 0x80155F04),
     }[bank]
-    services(movie_card)
+    address += shift
+    current += shift if bank == "TITLE" else tail_shift
+    setup += shift
+    services(movie_card, shift=shift)
     for obj in objects:
         for name, target in obj.imports.items():
-            if target not in SERVICES.values():
+            if target - shift not in SERVICES.values():
                 continue
             elf = read_elf(obj.path)
             text, = [s["data"] for s in elf["sections"] if s["name"] == ".text"]
@@ -221,7 +225,7 @@ def qualify(bank, objects, movie_card):
                 raise ValueError(f"Unexpected {bank} card service reference: {name}")
     alloc, store = (0xC8, 0xD4) if bank == "TITLE" else (0x40, 0x5C)
     start, elf = _caller(objects, "iTitleStart", address, (
-        ("EGSDisplayPacketAreaMalloc", 0x80015CC0, 4, alloc), ("mData", PACKET_SLOT, 5, store),
+        ("EGSDisplayPacketAreaMalloc", allocator, 4, alloc), ("mData", PACKET_SLOT + tail_shift, 5, store),
         ("TitleCallee_80148240", movie_card["MemCardStart"], 4, call), (depth, current - 4, 5, index)))
     sites = [(o.start, pos, kind) for o in objects if "TitleCallee_80148240" in o.imports
              for pos, kind, n in _relocs(read_elf(o.path)) if n == "TitleCallee_80148240"]
@@ -250,7 +254,7 @@ def qualify(bank, objects, movie_card):
     # symbol, verifying unchanged instructions and all relocation identities.
     old, new = "mTitleModeStackDepth", "mCurItem"
     namer, before = _caller(objects, "iSetupNamer", setup, ((old, current, 5, 0x38),))
-    path = BUILD / "sdk" / f"{bank.lower()}_namer.o"
+    path = (output_dir or BUILD / "sdk") / f"{bank.lower()}_namer.o"
     path.parent.mkdir(parents=True, exist_ok=True)
     linux_run(["mipsel-linux-gnu-objcopy", "--redefine-sym", f"{old}={new}",
                namer.path.relative_to(ROOT).as_posix(), path.relative_to(ROOT).as_posix()])

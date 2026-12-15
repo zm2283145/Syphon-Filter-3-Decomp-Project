@@ -2086,15 +2086,15 @@ def check_sdk_storage(obj, names):
             raise ValueError(f"Wrong SDK allocation: {name}")
 
 
-def check_pad_data(data, image, root):
+def check_pad_data(data, image, root, *, path=None, start_address=0x80121038):
     """LIBAPI PAD owns the final 16 bytes, not the preceding PADIF callbacks."""
     row, = [r for r in data if r.get("symbol") == "padIntFunc"]
     start = row["address"] + 32
-    elf = read_elf(match_data.BUILD / Path(row["source_path"]).stem / "module.o")
+    elf = read_elf(path or match_data.BUILD / Path(row["source_path"]).stem / "module.o")
     section, = [s for s in elf["sections"] if s["name"] == ".data"]
     rel, = [s for s in elf["sections"] if s["name"] == ".rel.data"]
     payload = section["data"][32:]
-    if (start != 0x80121038 or row["size"] != 48 or not row["recovered"]
+    if (start != start_address or row["size"] != 48 or not row["recovered"]
             or [off for off, _ in struct.iter_unpack("<II", rel["data"])] != [0, 4, 8, 12, 16]
             or hashlib.sha256(payload).hexdigest() != "37315a3e22e5cf5293b20b1ea3b5d0dbc84fa371b57e0eb0728e5c0e15880026"):
         raise ValueError("Incorrect PAD data fragment")
@@ -2106,16 +2106,15 @@ def check_pad_data(data, image, root):
             raise ValueError("Incorrect original LIBAPI PAD data")
 
 
-def padif_input(matches, keys, addresses, image, root):
+def padif_input(matches, keys, addresses, image, root, *, start=0x80109908, placements=None, output=None):
     rows = sorted((r for r in matches if r.get("library") == "LIBPAD.LIB" and r.get("module") == "PADIF"),
                   key=lambda r: int(r["object_text_offset"], 16))
-    start = 0x80109908
     entries, units, cursor = [], [], 0
     for row in rows:
         address = int(row["address"], 16)
         if int(row["object_text_offset"], 16) != cursor or address != start + cursor:
             raise ValueError("Invalid PADIF placement")
-        entries.append((f"func_{address:X}", cursor, row["size"]))
+        entries.append((f"func_{0x80109908 + cursor:X}", cursor, row["size"]))
         units.append(dict(row, kind="code", address=address, name="core/" + keys[row["name"], address]))
         cursor += row["size"]
     if len(entries) != 5 or cursor != 1572 or rows[-1]["unowned_alignment_pad"]["bytes"] != 12:
@@ -2130,6 +2129,8 @@ def padif_input(matches, keys, addresses, image, root):
             raise ValueError(f"Incorrect original {module} BSS")
     for module, address, skip, size in (("PADMAIN", 0x8011FE08, 8, 128), ("PADPORTD", 0x8011FB6C, 0, 16)):
         section = members[module].sections[61443]
+        if placements is not None:
+            address = placements[address]
         offset = address - 0x8000F800
         if (section.name != ".data" or section.patches or len(section.data) != size
                 or section.data[skip:] != image[offset + skip:offset + size]):
@@ -2139,7 +2140,7 @@ def padif_input(matches, keys, addresses, image, root):
     offsets = [off for _, off, _ in entries]
     expected = [(16 + 4*i, 16, (("op", 44), ("const", off), ("secbase", 61442))
                  if off else ("secbase", 61442)) for i, off in enumerate(offsets)]
-    offset = 0x80121008 - 0x8000F800
+    offset = (0x80121008 if placements is None else placements[0x80121008]) - 0x8000F800
     if (data.name != ".data" or len(data.data) != 48 or data.patches != expected
             or data.data[:16] != image[offset:offset + 16] or data.data[36:] != image[offset + 36:offset + 48]
             or text.name != ".text" or len(text.data) != cursor + 12 or any(text.data[cursor:])):
@@ -2147,7 +2148,7 @@ def padif_input(matches, keys, addresses, image, root):
     name = entries[0][0]
     routine = text.data[:cursor], text.patches, obj.xrefs, obj.xdefs
     code, relocs = translate_patches(name, "LIBPAD.LIB", "PADIF", routine, (61442, 0), PADIF_DATA, PADIF_CALLS)
-    path = BUILD / "sdk" / "padif.o"
+    path = (output or BUILD / "sdk") / "padif.o"
     write_text_elf(path, code, 0, functions=entries, relocatable=True, relocations=relocs)
     imports = {n: addresses[n] for n in PADIF_DATA | PADIF_CALLS}
     return [Object(path, ".text", start, cursor, units, exports, imports)], {}, set()
@@ -2647,9 +2648,13 @@ OVERLAY_RUNTIME = {
 }
 
 
-def movie_card_members(units, base, private, resident):
+def movie_card_members(units, base, private, resident, *, manifest=None, output_dir=None, runtime=None):
     """Keep the patch prefix with its consumers; INIT uses only its first export."""
-    manifest = match_overlay_sdk.load_manifest()
+    if manifest is None:
+        manifest = match_overlay_sdk.load_manifest()
+        output_dir, runtime = BUILD / "sdk", OVERLAY_RUNTIME["MOVIE"]
+    elif not private or output_dir is None or runtime is None:
+        raise ValueError("Regional card members require private inputs and local storage")
     root = Path(os.environ.get("SF_PSYQ_LIB", ROOT / "../../sdk/4.4/lib"))
     wrappers = {r["name"]: int(r["address"], 16) for r in manifest["source_functions"]
                 if r["target_file"] == "BIN/MOVIE.OVL" and r["name"] in ("InitCARD", "StartCARD")}
@@ -2672,7 +2677,7 @@ def movie_card_members(units, base, private, resident):
         tables = set()
         if patch:
             binding = module["section_bindings"][".bss"]
-            address, length = OVERLAY_RUNTIME["MOVIE"]["cardPatchReturn"]
+            address, length = runtime["cardPatchReturn"]
             if (base + int(binding["target_file_offset"], 16), binding["size"]) != (address, length):
                 raise ValueError("Incorrect card patch storage")
             imports["cardPatchReturn"] = address
@@ -2718,16 +2723,20 @@ def movie_card_members(units, base, private, resident):
         routine = text.data[:size], patches, obj.xrefs, obj.xdefs
         code, relocs = translate_patches(name, module["library"], module["module"], routine,
                                          (61442, 0), tables, calls)
-        path = BUILD / "sdk" / f"movie_{start:X}.o"
+        path = output_dir / f"movie_{start:X}.o"
         write_text_elf(path, code, 0, functions=functions, labels=labels,
                        relocatable=True, relocations=relocs)
         objects.append(Object(path, ".text", start, size, spans, exports, imports))
     return objects, interface, replay, wrappers
 
 
-def movie_card_inputs(units, base, private):
+def movie_card_inputs(units, base, private, *, manifest=None, output_dir=None):
     """Only whole, relocation-free card members are available as MOVIE-local leaves."""
-    manifest = match_overlay_sdk.load_manifest()
+    if manifest is None:
+        manifest = match_overlay_sdk.load_manifest()
+        output_dir = BUILD / "sdk"
+    elif not private or output_dir is None:
+        raise ValueError("Regional card exports require private inputs")
     modules = {m["id"]: m for m in manifest["modules"]}
     rows = {r["name"]: r for r in manifest["functions"] if r["symbol"] in MOVIE_CARD_EXPORTS}
     objects, interface, replay = [], {}, set()
@@ -2753,7 +2762,7 @@ def movie_card_inputs(units, base, private):
             section = obj.sections[sid]
             if offset or end != size or size != len(section.data) or section.patches:
                 raise ValueError(f"Expected complete MOVIE card export: {symbol}")
-            path = BUILD / "sdk" / f"movie_{start:X}.o"
+            path = output_dir / f"movie_{start:X}.o"
             write_text_elf(path, bytes(section.data), 0, symbol, relocatable=True)
             objects.append(Object(path, ".text", start, size, [dict(unit, address=start)], {symbol: start}, {}))
         else:

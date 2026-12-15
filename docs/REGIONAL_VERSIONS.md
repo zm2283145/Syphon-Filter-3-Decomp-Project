@@ -423,6 +423,10 @@ The SNMAIN constructor flag follows the same insertion. `__main` links against
 the empty constructor section; this does not establish `__SN_ENTRY_POINT`.
 MOVIE links the retained decoder around its independently compiled 24-byte
 getter. Only the six pinned SDK pieces and the getter count in that range.
+The five PADIF callbacks supply the controller table used by `ReadInitPadFlag`
+and MOVIE's `InitCARD`. MOVIE now links all 38 memory-card event spans and
+the complete 824-byte read-only declaration, including three callback tables.
+Both title banks use only the card services exported by the final MOVIE link.
 MAIN playback calls require the selected MOVIE bank's final text exports.
 The PAL file callbacks use GP-relative words whose source labels still follow
 US ordering. The linker checks each reference against its compiled owner.
@@ -471,11 +475,11 @@ ByteMatch reports below.
 
 | Build | Linked code / scope (bytes) | Linked functions / scope | Linked initialized data / scope (bytes) |
 | --- | ---: | ---: | ---: |
-| English | 679,420 / 1,150,368 | 2,286 / 3,232 | 92,968 / 117,022 |
-| French | 680,644 / 1,149,804 | 2,289 / 3,232 | 92,860 / 116,914 |
-| German | 680,572 / 1,149,388 | 2,288 / 3,231 | 92,856 / 116,910 |
-| Italian | 680,644 / 1,149,804 | 2,289 / 3,232 | 92,860 / 116,914 |
-| Spanish | 680,644 / 1,149,804 | 2,289 / 3,232 | 92,860 / 116,914 |
+| English | 695,612 / 1,150,368 | 2,354 / 3,232 | 93,840 / 117,022 |
+| French | 696,836 / 1,149,804 | 2,357 / 3,232 | 93,732 / 116,914 |
+| German | 696,764 / 1,149,388 | 2,356 / 3,231 | 93,728 / 116,910 |
+| Italian | 696,836 / 1,149,804 | 2,357 / 3,232 | 93,732 / 116,914 |
+| Spanish | 696,836 / 1,149,804 | 2,357 / 3,232 | 93,732 / 116,914 |
 
 The code scope retains the published denominator, including five inherited
 `OBJ_SCEN.BNR` functions (3,032 bytes) that have no confirmed SF3 runtime.
