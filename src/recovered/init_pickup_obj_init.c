@@ -4,22 +4,25 @@
 
 /* PICKUPObjInit: January SYPHON.MAP name. Sets object type 0xA, resolves the pickup data ids, and either initialises
  * the model or creates the weapon crate model by name. */
-void PICKUPObjInit(uint8_t *obj, int32_t kind) {
+void PICKUPObjInit(uint8_t *obj, int32_t kind, int32_t subtype) {
     extern uint8_t *gameObjectsModelInfo;
-    extern void func_80166EAC(void);
-    extern void InitCallee_80161B70(int32_t, int32_t);
-    extern void func_80164624(uint8_t *, int32_t);
+    struct Gobj;
+    struct InitObject5CAC;
+    extern void func_80166EAC(struct Gobj *);
+    extern void InitCallee_80161B70(int16_t, uint32_t);
+    extern void func_80164624(struct InitObject5CAC *, int32_t);
     extern void sf_func_80160F74(int16_t id, char *name);
     extern uint8_t D_80132B70[][0x24];
     extern char D_8015EC18[];
     int16_t bit6;
     int16_t dataId;
+    (void)subtype;
     bit6 = 0;
     dataId = 0;
     obj[0x26] = 0xA;
     if (*(int32_t *)(gameObjectsInfo + *(int16_t *)(obj + 2) * 0x4C + 0x24) != 0) {
         if (kind != 0x49) {
-            func_80166EAC();
+            func_80166EAC((struct Gobj *)obj);
             PickupSetDataIDs(obj[1], (uint16_t *)&bit6, (uint16_t *)&dataId);
         }
         *(int32_t *)(gameObjectsInfo + *(int16_t *)(obj + 2) * 0x4C + 0x24) = 0;
@@ -28,7 +31,7 @@ void PICKUPObjInit(uint8_t *obj, int32_t kind) {
         if (**(uint8_t **)(gameObjectsModelInfo + *(int32_t *)(gameObjectsInfo + *(int16_t *)(obj + 2) * 0x4C) * 0x14 + 4) != 0) {
             InitCallee_80161B70(*(int16_t *)(obj + 2), 0);
             (*(uint8_t **)(obj + 8))[9] = 0x40;
-            func_80164624(obj, 0x60);
+            func_80164624((struct InitObject5CAC *)obj, 0x60);
             if (kind == 0x49) {
                 (*(uint8_t **)(obj + 8))[0xB] |= 0x40;
             }

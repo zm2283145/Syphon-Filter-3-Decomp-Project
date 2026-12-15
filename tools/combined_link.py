@@ -2391,6 +2391,12 @@ INIT_IMPORTS = {
     "D_80169290": "InitFunction_0A790",
 }
 INIT_ALIASES = {
+    "D_80132B70": "gWeaponInfo",
+    "func_80164624": "InitFunction_05CAC",
+    "func_80166EAC": "InitFunction_08534",
+    "D_80122042": "ssLinkedGobjA",
+    "D_80122044": "ssLinkedGobjB",
+    "func_8002DA48": "GAMESYS_CREATE_FRAME_WITH_HIERARCHY_AND_COPY_MATRIX",
     "InitCallee_8009B464": "InitBxv",
     "InitCallee_8016946C": "PathSetupEX_NoMoveInfo",
     "InitCallee_8003AB20": "PathGetPoint",

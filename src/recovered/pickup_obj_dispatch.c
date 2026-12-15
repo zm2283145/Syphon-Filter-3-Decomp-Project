@@ -27,7 +27,7 @@ void func_800AD7E8(int32_t id, int32_t t);
 uint8_t PickupObjectTake(int32_t id, uint8_t manual);
 void PickupItemFromCrateComplete(int32_t id, int32_t index, int32_t arg);
 void func_80018384(Sub8 *p);
-void func_8016733C(Obj *o, int32_t k, int32_t s);
+void func_8016733C(uint8_t *o, int32_t k, int32_t s);
 
 void PICKUPObjDispatch(Msg *m)
 {
@@ -132,6 +132,6 @@ void PICKUPObjDispatch(Msg *m)
             }
         }
     } else if (msg == 2) {
-        func_8016733C(obj, kind, sub);
+        func_8016733C((uint8_t *)obj, kind, sub);
     }
 }

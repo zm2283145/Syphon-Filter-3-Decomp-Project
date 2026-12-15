@@ -3,8 +3,10 @@
 /* SF3 retail BIN/INIT.OVL +0x9924 (924 bytes): iFinishGobjInit, the SF2 name (January SYPHON.MAP) of the
  * counterpart called from FinishSettingUpGameObjects: dispatches the second-stage init for a gobj by object type (+0x26) and kind.
  * SF3 adds a kind 0x84 sub-part case and a kind 0x60 block that, in level 0xB, links the object's partner
- * gobj chain, flags both partners and refreshes their animation state. As in retail, the second partner is
- * used even when its link is -1. Fresh C from the SF3 disassembly, following the SF2 control flow. */
+ * gobj chain, flags both partners and registers their collision boxes.
+ * The US level-11 chain is 26 -> 28 -> 27. The retail calls depend on the second link being present.
+ * See verify_init_objects.py for the placement and constructor checks.
+ * Fresh C from the SF3 disassembly, following the SF2 control flow. */
 typedef struct SfGobjInfo {
     uint8_t opaque00[0x30];
     int32_t link_30;
@@ -15,8 +17,8 @@ typedef struct SfGobjInfo {
 extern SfGobjInfo *gameObjectsInfo;
 extern uint8_t **gGobjArray;
 extern int16_t D_8012E2C4;
-extern int16_t D_80122042;
-extern int16_t D_80122044;
+extern uint16_t D_80122042;
+extern uint16_t D_80122044;
 extern void InitFunction_08924(uint8_t *obj);
 extern void UseObjectTeleportCameraSetup(uint8_t *obj);
 extern void iFinishWeaponCrateInit(uint8_t *obj, int32_t kind);
@@ -31,9 +33,10 @@ extern void iObjMultiStateInit(uint8_t *obj);
 extern void iFinishBeaconLightInit(uint8_t *obj);
 extern void iFinishHelicopterInit(uint8_t *obj);
 extern void iFinishElevatorDoorsInit(uint8_t *obj);
-extern void func_8002DA48(void *a, void *b);
-extern void func_80099D14(uint8_t *obj, int32_t a, int32_t b, int32_t c);
-extern void func_80099DC4(uint8_t *obj, int32_t a, int32_t b, int32_t c, int32_t d);
+extern void func_8002DA48(uint32_t *frame, uint32_t parent);
+extern int32_t func_80099D14(uint32_t gobj, uint8_t box, uint32_t data, uint8_t window);
+struct SfCollisionBoxOwner12;
+extern int32_t func_80099DC4(struct SfCollisionBoxOwner12 *obj, uint32_t a, uint32_t b, uint8_t c, uint8_t d);
 
 void iFinishGobjInit(uint8_t *obj, int32_t kind)
 {
@@ -58,20 +61,20 @@ void iFinishGobjInit(uint8_t *obj, int32_t kind)
         link = gameObjectsInfo[*(int16_t *)(obj + 2)].link_30;
         src = gGobjArray[link];
         src[0x27] |= 1;
-        func_8002DA48(*(uint8_t **)(src + 8) + 0xC, *(void **)(*(uint8_t **)(obj + 8) + 0xC));
+        func_8002DA48((uint32_t *)(*(uint8_t **)(src + 8) + 0xC), *(uint32_t *)(*(uint8_t **)(obj + 8) + 0xC));
         link = gameObjectsInfo[link].link_30;
         if (link != -1) {
             D_80122044 = link;
             dst = gGobjArray[link];
-            func_8002DA48(*(uint8_t **)(dst + 8) + 0xC, *(void **)(*(uint8_t **)(src + 8) + 0xC));
+            func_8002DA48((uint32_t *)(*(uint8_t **)(dst + 8) + 0xC), *(uint32_t *)(*(uint8_t **)(src + 8) + 0xC));
             dst[0x27] |= 1;
         }
         gameObjectsInfo[*(int16_t *)(obj + 2)].link_30 = 0;
         D_80122042 = *(int16_t *)(src + 2);
-        func_80099D14(dst, 1, 0, 0);
-        func_80099DC4(dst, 1, 0, 1, 0);
-        func_80099D14(src, 1, 0, 0);
-        func_80099DC4(src, 1, 0, 1, 0);
+        func_80099D14((uint32_t)(uintptr_t)dst, 1, 0, 0);
+        func_80099DC4((struct SfCollisionBoxOwner12 *)dst, 1, 0, 1, 0);
+        func_80099D14((uint32_t)(uintptr_t)src, 1, 0, 0);
+        func_80099DC4((struct SfCollisionBoxOwner12 *)src, 1, 0, 1, 0);
     } else if (obj[0x26] == 7) {
         iFinishVehicleInit(obj);
     } else if (kind == 0x84) {

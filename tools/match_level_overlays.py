@@ -143,7 +143,8 @@ def verify_africa2_dispatch_class(path, module, entries, fog):
 
 
 def verify_originals(manifest, image, target):
-    verify_level_inputs(image, ROOT / "local/level_overlays", verify_africa2_dispatch_class)
+    from verify_init_objects import placement_checks
+
     evidence = manifest["runtime_evidence"]
     exe = target.read_bytes()
     init = (target.parent / "BIN/INIT.OVL").read_bytes()
@@ -187,6 +188,7 @@ def verify_originals(manifest, image, target):
     scope = json.loads((ROOT / "config/level_overlay_scope.json").read_text())
     placements = {row["fog_path"]: row for row in scope["placements"]}
     banks = []
+    paths = []
     for index in range(39):
         pointer = struct.unpack_from("<I", init, evidence["init_level_name_table_offset"] + index * 4)[0]
         module = string(init, pointer - init_base) + ".OVL"
@@ -197,6 +199,16 @@ def verify_originals(manifest, image, target):
         if placements.get(path, {}).get("name") != module:
             raise ValueError(f"{path}: level name no longer selects the verified FOG module")
         banks.append(module)
+        paths.append(path)
+
+    observe, finish = placement_checks(init, native, paths)
+
+    def verify_objects(path, module, entries, fog):
+        verify_africa2_dispatch_class(path, module, entries, fog)
+        observe(path, module, entries, fog)
+
+    verify_level_inputs(image, ROOT / "local/level_overlays", verify_objects)
+    finish()
     verify_init_callbacks(manifest, init, base, banks)
     dispatch = next(obj for obj in data_progress.data_objects()["objects"]
                     if obj["name"] == "gDispatchFunctions")

@@ -13,7 +13,7 @@ typedef struct { int32_t vx, vy, vz, pad; } InitVector5CAC;
 typedef struct { int16_t m[3][3]; int32_t t[3]; } InitMatrix5CAC;
 typedef struct { InitVector5CAC min; InitVector5CAC max; } InitBox5CAC;
 typedef struct { uint8_t unk0[0xC]; InitMatrix5CAC *matrix; InitBox5CAC *box; } InitModel5CAC;
-typedef struct { uint8_t unk0[8]; InitModel5CAC *model; } InitObject5CAC;
+typedef struct InitObject5CAC { uint8_t unk0[8]; InitModel5CAC *model; } InitObject5CAC;
 
 int abs(int);
 
