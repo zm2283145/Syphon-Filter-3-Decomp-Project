@@ -2,7 +2,7 @@
 
 void iSysStartMovie(void)
 {
-    extern char mStrings[];
+    extern uint8_t sf3_heap_origin[];
     extern int32_t gSystemStateWord __asm__("gSystemState");
     extern struct {
         uint8_t index;
@@ -18,12 +18,12 @@ void iSysStartMovie(void)
     extern uint8_t gMovieCount;
     extern int32_t gMovieStartSector[];
     extern int32_t gMovieEndSector[];
-    extern void MovieSetStreamBufferNumSectors(int32_t sectors);
-    extern void MovieSetDoubleDecodeBuffers(int32_t enable);
-    extern int32_t MovieOpen(int32_t start, int32_t end, int32_t width, int32_t height,
-                             int32_t loops, void (*done)(void), char *name, int32_t frame_size);
+    extern int32_t MovieSetStreamBufferNumSectors(int32_t sectors);
+    extern int32_t MovieSetDoubleDecodeBuffers(uint8_t enable);
+    extern int32_t MovieOpen(int32_t start, int32_t end, int32_t min_x, int32_t min_y,
+                             int32_t end_frame, int32_t callback, int32_t buffer, int32_t buffer_size);
     extern void SysPlayMovieCB(void);
-    char *name = mStrings + 0x1f8;
+    uint8_t *buffer = sf3_heap_origin;
     int32_t result;
 
     if (gSystemStateWord == 9)
@@ -40,7 +40,8 @@ void iSysStartMovie(void)
         result = 5;
     else
         result = MovieOpen(gMovieStartSector[gMovieInfo.index], gMovieEndSector[gMovieInfo.index],
-                           gMovieInfo.width, gMovieInfo.height, -1, SysStopMovie, name,
+                           gMovieInfo.width, gMovieInfo.height, -1, (int32_t)(uintptr_t)SysStopMovie,
+                           (int32_t)(uintptr_t)buffer,
                            gMovieInfo.frame_size);
     if (result == 0) {
         SysPlayMovieCB();

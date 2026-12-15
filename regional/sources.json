@@ -89,6 +89,31 @@
     "ssSubtitleString": "0x80121F14"
    },
    "us_counterpart_address": "0x800B6090"
+  },
+  {
+   "name": "ssNearestChainObjectWithin",
+   "source_path": "regional/src/pal/ss_nearest_chain.c",
+   "versions": [
+    "SCES_036.97_MAIN",
+    "SCES_036.98_MAIN",
+    "SCES_036.99_MAIN",
+    "SCES_037.00_MAIN",
+    "SCES_037.01_MAIN"
+   ],
+   "reference_build": "pal-e",
+   "reference_address": "0x800B5B88",
+   "size": 80,
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "--dont-force-G0"
+   ],
+   "reference_linker_symbols": {
+    "_gp": "0x80121A58",
+    "ssNearestChainDistance": "0x8012218C",
+    "ssNearestChainObjectUpdate": "0x800B5A0C",
+    "ssNearestChainValid": "0x80122186"
+   },
+   "us_counterpart_address": "0x800B5AA0"
   }
  ]
 }

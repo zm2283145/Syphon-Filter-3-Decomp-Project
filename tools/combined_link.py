@@ -576,6 +576,7 @@ ALIASES = {
     "sf3_movie_status_bytes": "gMovieInfo",
     "primaryPlayer": "gPlayerInfo",
     "sf3_texture_overlay_name": "tcOverlay",
+    "sf3_stream_overlay": "tcOverlay",
     "gStreamFilePointer": "sf3_stream_file_pointer",
     "gIsStreamingFlag": "sf3_is_streaming",
     "D_8013A6E0": "gTexturePageMap",
@@ -770,10 +771,12 @@ POOLS = {
     0x8010D7A0: ("D_8010D7A0", 0, 16),
 }
 DATA_FIELDS = {
+    "cdError": {"D_80117DBC": 0x14},
     "D_80115FC8": {"initBuffer_80115FD8": 0x10},
     "mBarRGB": {"D_8010D16C": 4, "D_8010D170": 8, "D_8010D174": 12},
     "mCurrentMarker": {"sf_str_percent_d_80121e78": 4},
     "gInterface": {
+        "InitGlobal_80117478": 0xC,
         "D_80117688": 0x21C,
         "sf_mp_interface_801177dc": 0x370, "sf_mp_boxes_801177e0": 0x374,
         "sf_mp_frame_80117860": 0x3F4, "sf_mp_dividers_801178f0": 0x484, "sf_mp_ticks_80117910": 0x4A4,
@@ -2011,6 +2014,11 @@ OVERLAY_RUNTIME = {
         "CameraGlobal0": (0x8016EDC0, 2),
         "D_8016EDC8": (0x8016EDC8, 4 + 7 * 4 + 7 * 4),
         "InitGlobal_8016EE04": (0x8016EE04, 4),
+        "D_8016EE08": (0x8016EE08, 21 * 48),
+        "D_8016F1F8": (0x8016F1F8, 42 * 24),
+        "D_8016F5E8": (0x8016F5E8, 44 * 24),
+        "D_8016FA08": (0x8016FA08, 48),
+        "D_8016FA38": (0x8016FA38, 5 * 24),
         "shadowTexture_8016FAB8": (0x8016FAB8, 32 * 16 * 2),
         "mLevelInitSounds": (0x8016FEB8, 4 + 8 * 4),
         "gLevelAmbientObjectSounds": (0x801706F0, 4 + 8 * 6),
@@ -2244,6 +2252,7 @@ def trimmed(obj):
 
 
 INIT_IMPORTS = {
+    "AnimateLoadingScreen": "AnimateLoadingScreen",
     "EGSAnimSimpleCreate": "EGSAnimSimpleCreate",
     "NPCDispatchInit": "NPCDispatchInit",
     "func_80168288": "VIRTUALObjInit",
@@ -2251,6 +2260,54 @@ INIT_IMPORTS = {
     "D_80169290": "InitFunction_0A790",
 }
 INIT_ALIASES = {
+    # INIT object constructors use the current bank's LevelCreateGOBJ.
+    # Some older names retain offsets from a different build.
+    "InitCallee_8015BB50": "LevelCreateGOBJ",
+    "InitFunction_031F8": "LevelCreateGOBJ",
+    "sf3_level_create_gobj_role": "LevelCreateGOBJ",
+    "sf3_path_setup_ex_role": "PathSetupEX",
+    "sf3_path_set_position_to_point_role": "PathSetPositionToPoint",
+    "sf3_is_wide_door_role": "IsWideDoor",
+    "sf3_init_bxv_role": "InitBxv",
+    "sf3_object_make_minimum_box_role": "ObjectMakeMinimumBox",
+    "initTable_80121BFC": "InitGlobal_80121BFC",
+    "initObjects_80121C00": "InitGlobal_80121C00",
+    "InitCallee_8004780C": "ObjectMultiStateSetModel",
+    "InitCallee_80046A18": "ObjectInvisibleMatchToRefID",
+    "InitCallee_8002DA48": "GAMESYS_CREATE_FRAME_WITH_HIERARCHY_AND_COPY_MATRIX",
+    "InitCallee_80026274": "EGSMemMalloc",
+    "InitCallee_80017A80": "EGSDisplayFlashlightInit",
+    "InitCallee_80047984": "ObjectBeamSetFlashlightParams",
+    "InitCallee_800247A4": "EGSFrameCreate",
+    "InitCallee_8002497C": "EGSFrameAddNode",
+    "sf3_flashlight_init_role": "EGSDisplayFlashlightInit",
+    "sf3_flashlight_params_role": "EGSDisplayFlashlightParams",
+    "sf3_object_match_to_ref_id_role": "ObjectMatchToRefID",
+    "sf3_create_gobj_frame_role": "GAMESYS_CREATE_FRAME_WITH_HIERARCHY_AND_COPY_MATRIX__FOR_GOBJ_WITH_MOVE_INFO",
+    "InitCallee_8004E24C": "TargetInitGobj",
+    "InitCallee_80164824": "iObjHasPath",
+    "InitCallee_80068D78": "MovementGobjInit",
+    "InitCallee_8003A5F4": "PhysicsGobjBasicInit",
+    "InitCallee_800923E8": "CollisionGobjBasicInit",
+    "InitCallee_80164DFC": "iObjectAssociatedFireObjectModelCheck",
+    "InitCallee_8015F590": "iLevelDatGetLong",
+    "InitCallee_800F95CC": "MatrixNormal_0",
+    "InitNative_80027AB8": "EGSHogGetBlockInfoFromHeader",
+    "InitNative_800277AC": "EGSHogGetBlockByName",
+    "sf3_egs_hog_get_block_by_name_role": "EGSHogGetBlockByName",
+    "sf3_egs_texture_create_role": "EGSTextureCreate",
+    "sf3_shadow_create_texture_role": "ShadowCreateTexture",
+    "sf3_shadow_load_texture_role": "ShadowLoadTexture",
+    "sf3_face_list_init_bounding_box_pool_role": "iFaceListInitBoundingBoxPool",
+    "sf3_face_list_init_fake_face_pool_role": "iFaceListInitFakeFacePool",
+    "Sf3InitSelectObjectRole": "CollisionGobjGetInfo",
+    **{f"InitGlobal_{address}": f"D_{address}" for address in
+       ("8016EE08", "8016F1F8", "8016F5E8", "8016FA08", "8016FA38")},
+    "InitCallee_8006496C": "InterfaceAnimateBorder",
+    "InitCallee_80064B4C": "InterfaceAnimateGrid",
+    "InitCallee_800A8984": "TextRemoveWindowNow",
+    "InitCallee_800129C8": "EGSDisplayDeletePoly",
+    "InitGlobal_80122720": "gTextCamera",
     "D_80137C6C": "moveInfo",
     "Sf3InitNpcGlobalRole": "levelHmdBlocks",
     "initBuffer_8012D3C8": "levelHmdBlocks",
@@ -2289,7 +2346,8 @@ INIT_ALIASES = {
 LEVEL_ALIASES = {
     "MOVIE": {"gNumDecodingBuffers": "D_8014AEEC", "movieStreamBufferSectorCount": "D_8014AF04",
               "gEndOfFrameFlag": "D_8014AF1A", "movieOpenFlag": "D_8014AF10"},
-    **{menu: {"menuPointerTable_8014FF60": "mMenuStringTable", "menuUpdateSliderPrimitive": "InterfacePlaceQuad",
+    **{menu: {"MenuCallee_30C8": "iMenuDeleteSlider",
+              "menuPointerTable_8014FF60": "mMenuStringTable", "menuUpdateSliderPrimitive": "InterfacePlaceQuad",
               "menuState_00B80": "gPlayerInfo", "menuPlayerActor_8012D79C": "gPlayerInfo",
               "menuState_1F44": "gPlayerInfo", "menuDisplay": "gTextCamera",
               "menuDeletePrimitive": "EGSDisplayDeletePoly", "MenuCallee_1F44": "WeaponGetNextID",
@@ -2359,7 +2417,7 @@ def check_hmd_lists(image):
             raise ValueError(f"Invalid LevelLoadHMD name list at {address:#x}")
 
 
-def init_imports(main, init, resident, aliases, africa2=(), arena1=()):
+def init_imports(main, init, resident, aliases, africa2=(), arena1=(), *, playback=None):
     """Keep reverse edges only when all participating images close together."""
     def exports(group):
         return {name: address for obj in group for name, address in obj.exports.items()}
@@ -2374,7 +2432,7 @@ def init_imports(main, init, resident, aliases, africa2=(), arena1=()):
     if exports(arena1).get(ARENA_DAMAGE) == 0x80151680:
         edges[ARENA_DAMAGE] = 0x80151680
     while edges:
-        group = closed(main, {**resident, **edges}, aliases)
+        group = closed(main, {**resident, **(playback or {}), **edges}, aliases)
         providers = {**resident, **exports(group)}
         providers.update({alias: providers[owner] for alias, owner in aliases.items() if owner in providers})
         runtime = {k: v[0] for k, v in OVERLAY_RUNTIME["INIT"].items()}
@@ -2434,6 +2492,37 @@ def check_overlay_runtime(target, base, sections, image):
             raise ValueError(f"Invalid runtime storage in {target}")
     if target in ("MENU", "MENU2") and image is not None and end != base + len(image):
         raise ValueError(f"Incorrect string table extent in {target}")
+
+
+def playback_imports(main, movie):
+    """Constrain only the direct playback calls, never export MOVIE to other banks."""
+    edges = {}
+    for name, target, caller, start, offset in (
+            ("MovieClose", 0x80147CE0, "SysStopMovie", 0x8002C930, 0x98),
+            ("MovieOpen", 0x80147660, "iSysStartMovie", 0x8002CC50, 0xEC),
+            ("MovieSetStreamBufferNumSectors", 0x80147650, "iSysStartMovie", 0x8002CC50, 0x28),
+            ("MovieSetDoubleDecodeBuffers", 0x8014762C, "iSysStartMovie", 0x8002CC50, 0x30)):
+        users = [o for o in main if name in o.imports]
+        owners = [o for o in movie if name in o.exports]
+        if (len(users) != 1 or users[0].exports.get(caller) != start or users[0].imports[name] != target
+                or len(owners) != 1 or owners[0].section != ".text" or owners[0].exports[name] != target
+                or not any(u["file"] == "BIN/MOVIE.OVL" and u.get("function") == name
+                           and u["address"] == target for u in owners[0].units)):
+            raise ValueError(f"Invalid MAIN playback import: {name}")
+        elf = read_elf(users[0].path)
+        sites = [(s["name"], pos, info & 255) for s in elf["sections"] if s["type"] == 9
+                 for pos, info in struct.iter_unpack("<II", s["data"])
+                 if elf["symbols"][info >> 8]["name"] == name]
+        if sites != [(".rel.text", start - users[0].start + offset, 4)]:
+            raise ValueError(f"Incorrect playback call relocation: {name}")
+        edges[name] = owners[0].exports[name]
+    return edges
+
+
+def check_playback_exports(playback, exports):
+    for name, target in playback.items():
+        if exports.get(name) != target:
+            raise ValueError(f"MAIN import missing from final MOVIE link: {name}")
 
 
 def controller_import(main, movie):
@@ -2643,6 +2732,8 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
     init = inputs(init_file)
     main = inputs("MAIN") + sdk
     boundaries = load_boundaries(layout, images)
+    movie_objects = inputs("BIN/MOVIE.OVL")
+    playback = playback_imports(main, movie_objects)
     providers = {**interface, **runtime_symbols(), **{k: v for k, (v, _) in boundaries.items()}}
     possible = {**providers, **{k: v for obj in main for k, v in obj.exports.items()},
                 **{k: v[0] for k, v in OVERLAY_RUNTIME["INIT"].items()}}
@@ -2651,7 +2742,8 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
     missions = {Path(file).stem: inputs(file) for file in bases if Path(file).stem in ("AFRICA2", "ARENA1")}
     check_mission_imports(main)
     reverse = init_imports(main, init, providers, {**ALIASES, **main_views(main)},
-                           missions["AFRICA2"], missions["ARENA1"])
+                           missions["AFRICA2"], missions["ARENA1"], playback=playback)
+    reverse.update(playback)
     names, resident = link("MAIN", main, {**interface, **reverse}, original, 0x80010000 - 2048, boundaries)
     required = set(SDK_REFERENCES).union(SDK_CALLS, *SDK_CALLS.values(), PADIF_DATA, PADIF_CALLS)
     required.update(CDREAD_DATA, CDREAD_CALLS, {"CdRead", "CdReadSync"})
@@ -2669,7 +2761,12 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
         image = images[file] if images is not None else None
         check_overlay_runtime(Path(file).stem, base, layout["files"][file]["sections"], image)
         bank = Path(file).stem
-        objects = init if file == init_file else missions.get(bank) or inputs(file)
+        if bank == "MOVIE":
+            objects = movie_objects
+        elif bank == "INIT":
+            objects = init
+        else:
+            objects = missions[bank] if bank in missions else inputs(file)
         imports = resident
         if bank == "AFRICA2":
             imports = {**resident, **{k: v for k, v in init_exports.items() if k in AFRICA2_INIT}}
@@ -2689,6 +2786,7 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
                 raise ValueError("Missing MOVIE decoder provider")
             if any(exports.get(k) != v for k, v in wrappers.items()):
                 raise ValueError("Missing MOVIE memory card wrapper")
+            check_playback_exports(playback, exports)
             movie = controller_import(main, {**extra, **exports})
         if file == init_file:
             if any(exports.get(INIT_IMPORTS[k]) != v for k, v in reverse.items() if k in INIT_IMPORTS):

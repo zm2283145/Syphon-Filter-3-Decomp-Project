@@ -1,8 +1,13 @@
 # Regional retail builds
 
 > **CI status (2026-12-13, owner decision):** the regional jobs in `.github/workflows/bytematch.yml` run only on
-> manual `workflow_dispatch`. Push and pull-request runs skip them so work can focus on the US version. The
-> committed regional ledgers and reports are unchanged. To re-enable, remove the `if:` line on the `regional` job.
+> manual `workflow_dispatch`. Push and pull-request runs skip them so work can focus on the US version. To re-enable, remove the `if:` line on the `regional` job.
+
+The December 14 refresh rebuilt all five PAL reports with unchanged totals.
+It updates stale group symbols and pins the single-function PAL version of
+`ss_nearest_chain.c` from `fd1f9e08`. The US group gained a second function
+that is outside the PAL ledger. BNR report generation now passes the module
+to the indexed data extent check, including for `OBJ_FNPC_D_2780`.
 
 The USA retail `SCUS_946.40_MAIN` stays the primary ByteMatch version (see
 [BYTEMATCH.md](BYTEMATCH.md)). Each other retail build with distinct code is a

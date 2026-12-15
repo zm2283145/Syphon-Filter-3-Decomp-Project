@@ -16,8 +16,8 @@ These are partial links. Even a small overlay can have only data linked.
 `tools/combined_link.py` takes the relocatable objects, not bytes from the
 isolated links. An isolated symbol value constrains a reference but cannot
 provide it. The linker removes objects with missing or misplaced providers
-until all remaining dependencies resolve. Overlays import only verified MAIN
-exports, never another overlay. `_gp` is the US ABI anchor. Only assembler
+until all remaining dependencies resolve. Overlay imports normally come from verified MAIN
+exports. The bank-specific exceptions below also require the final provider link. `_gp` is the US ABI anchor. Only assembler
 zero tails beyond the owned extent can be trimmed. Each unit must match its
 full fingerprint at its native location and, during generation, the actual
 retail bytes. Hosted verification rebuilds the links and checks every flag,
@@ -421,6 +421,49 @@ load at `+0x154/+0x158` and branch at `+0x160` gate the call at `+0x194`.
 That call must resolve to ARENA1's `MultiPlayerDamageRadius`, with its
 own MAIN dependencies satisfied. ARENA1 receives no AFRICA2 or INIT
 imports. All 20 multiplayer placements select ARENA1.
+
+### Stream completion, sound and playback
+
+`SysStreamTextureCacheOverlay` copies the filename suffix and clears the
+first byte of the 16-byte `tcOverlay` array. `DataStreamCallback` restores
+that byte from the tagged context. `SysSetSongVolPan` calls the six-argument
+pan sweep at `0x800FD278`, then `snd_SetSoundVolPan`. These functions and
+`SysSoundUpdate` now link in MAIN.
+
+`SysPlayMovie` requests the MOVIE bank through the stall path using the
+`MOVIE` token and `%s.OVL` format. The startup path loads the same bank.
+MAIN's playback imports are limited to four direct calls. The offsets
+below are relative to the start of each caller.
+
+| Caller | Call offset | MOVIE provider | Address |
+|---|---:|---|---:|
+| iSysStartMovie | 0x28 | MovieSetStreamBufferNumSectors | 0x80147650 |
+| iSysStartMovie | 0x30 | MovieSetDoubleDecodeBuffers | 0x8014762C |
+| iSysStartMovie | 0xEC | MovieOpen | 0x80147660 |
+| SysStopMovie | 0x98 | MovieClose | 0x80147CE0 |
+
+The linker checks each call relocation, requires a matching MOVIE text
+owner and checks the final MOVIE exports. The seventh argument to
+`MovieOpen` supplies ring-buffer space at the heap origin, immediately
+after TITLE2. MENU and MENU2 occupy the same cache but cannot supply
+the playback calls. The larger `SysPostMessage` cycle still holds the
+start and stop routines. `MoviePlayNextFrame` has no reverse import.
+
+### INIT object setup
+
+The door, path, effects, generator, elevator and vehicle initializers
+use INIT's `LevelCreateGOBJ` at `0x80161B70`. Some labels still use an
+earlier build's address. The recovered callee, the isolated relocation
+target and the combined retail call must agree. The object-info table
+indexes 76-byte records through the pointer at `0x80121BFC`. Its neighbor
+at `0x80121C00` points to the object-pointer array. INIT's loading-screen
+buffers occupy uncredited runtime storage. `AnimateLoadingScreen` shares
+a compilation unit with `LevelSpecificInit` and remains incomplete.
+
+The two menu banks each call their own `iMenuDeleteSlider` through
+`MenuCallee_30C8`. MENU calls `0x80148604` and MENU2 calls `0x801485A4`.
+
+### Sector holds and level data
 
 `SHReq` appends four-byte sector-hold records consumed by
 `TerrainUpdateActivation`. The linker reserves the interval between the

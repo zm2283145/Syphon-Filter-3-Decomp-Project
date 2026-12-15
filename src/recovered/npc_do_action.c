@@ -13,7 +13,7 @@ void NPCDoAction(uint8_t *gobj)
     extern int32_t pathInfo;
     extern uint8_t tbl[] __asm__("D_80117D74");
     extern int32_t LevelGetPathInfo(int32_t, int32_t *, int32_t *);
-    extern void NPCProcessShortScream(int32_t);
+    extern void NPCScreamPlay(int32_t);
     extern void func_8008132C(uint8_t *);
     extern void NPCAim(uint8_t *);
     extern void sf_shadow_set_color(uint8_t *, C3 *, int32_t);
@@ -25,7 +25,7 @@ void NPCDoAction(uint8_t *gobj)
     if (npc != 0 && (*(uint32_t *)npc & 0x80)) {
         npcPos = **(V4 **)(gobj + 0xc);
         if ((int32_t)((*(uint32_t *)(*(uint8_t **)(*(uint8_t **)(gobj + 0x1c) + 8) + 0x24) >> 23) & 3) > 0) {
-            NPCProcessShortScream(*(int16_t *)(gobj + 2));
+            NPCScreamPlay(*(int16_t *)(gobj + 2));
         }
         if ((*(int16_t **)(gobj + 0x18))[4] > 0 && *(int16_t *)(gobj + 2) != gTaserGobjID[0]) {
             SF_SCRATCHPAD_CALL1(func_8008132C, gobj);

@@ -7,10 +7,10 @@
 void iScriptEventSubtitle(int32_t id)
 {
     extern int32_t ssSubtitleXAPlaying;
-    extern void SubtitleContinue();
+    extern void Subtitle(char *text);
     if (id == ssSubtitleXAPlaying) {
         ssSubtitleXAPlaying = -1;
-        EGSDisplayQueueInterrupt((SfAddress)SubtitleContinue, 0, 0x7FFFFFFF);
+        EGSDisplayQueueInterrupt((SfAddress)Subtitle, 0, 0x7FFFFFFF);
         TextRemoveWindowNow(TextAddWindow(-100, 42, 200, 32));
     }
 }

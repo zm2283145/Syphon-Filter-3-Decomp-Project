@@ -2800,7 +2800,7 @@
         "CASRequestAction": "0x80043DC4",
         "NPCRadarAdd": "0x8007DF34",
         "NPCGetGeneratorIndex": "0x80082750",
-        "NPCGetMoveMode": "0x8007DC4C",
+        "sf_func_8007DC4C": "0x8007DC4C",
         "EGSGeometry_GetFuzzyDistancePoint2Point": "0x80027D88",
         "SysPostMessage": "0x8002B608"
       },
@@ -10183,7 +10183,7 @@
       "linker_symbols": {
         "iSndCalcVolPan": "0x8008F60C",
         "mSndBankList": "0x80138878",
-        "snd_SetSoundNoteFine": "0x800FD278",
+        "sf_func_800FD278": "0x800FD278",
         "snd_SetSoundVolPan": "0x800FCC48"
       },
       "source_provenance": "Ported from the SF2 repository matched source (src/recovered/sound_song_control.c, compiler gcc-2.7.2-psx); SF3 struct offsets/constants adjusted where SF3 differs. Name from the SF2 SYPHON.MAP counterpart (masked-relocation match with SF2 retail 0x8008D678); global names from the same MAP. Whole function rebuilds byte-exact against SF3 retail."
@@ -10322,7 +10322,7 @@
       "linker_symbols": {
         "_gp": "0x80121938",
         "ssSubtitleXAPlaying": "0x80122090",
-        "SubtitleContinue": "0x800B5F90",
+        "Subtitle": "0x800B5F90",
         "EGSDisplayQueueInterrupt": "0x800137C8",
         "TextAddWindow": "0x800A8700",
         "TextRemoveWindowNow": "0x800A8984"
@@ -34492,7 +34492,7 @@
         "--dont-force-G0"
       ],
       "linker_symbols": {
-        "mStrings": "0x8015E780",
+        "sf3_heap_origin": "0x8015E978",
         "gSystemState": "0x80121B88",
         "SysStatePop": "0x8002C728",
         "MovieSetStreamBufferNumSectors": "0x80147650",
@@ -53048,7 +53048,7 @@
         "D_80117D74": "0x80117D74",
         "LevelGetPathInfo": "0x8002DF1C",
         "NPCAim": "0x800855D4",
-        "NPCProcessShortScream": "0x80079EEC",
+        "NPCScreamPlay": "0x80079EEC",
         "NPCPutFireOnNPCMove": "0x8007BD0C",
         "func_8008132C": "0x8008132C",
         "gTaserGobjID": "0x8012246C",

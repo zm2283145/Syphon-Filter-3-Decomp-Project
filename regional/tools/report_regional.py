@@ -481,7 +481,7 @@ def verify_module_layouts(version, native, table, payloads, modules, providers, 
             verify_index_sources(module, payload, native, providers, init_owner)
         functions = {x["name"]: x for x in module.get("functions", [])}
         for row in functions.values():
-            if not module_data_offsets(row, end, len(payload), functions):
+            if not module_data_offsets(row, end, len(payload), functions, module):
                 continue
             start = row["file_offset"]
             if start + row["size"] > end:

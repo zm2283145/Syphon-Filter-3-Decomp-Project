@@ -52,7 +52,7 @@ int32_t NPCActivate(int32_t id)
     extern void CASRequestAction(int32_t id, int32_t action);
     extern void NPCRadarAdd(int32_t id);
     extern int32_t NPCGetGeneratorIndex(int32_t id);
-    extern uint8_t NPCGetMoveMode(uint8_t *gobj);
+    extern int32_t sf_func_8007DC4C(uint8_t *gobj);
     uint8_t *gobj = sGobjArray[id];
     SfNpcActInfo *npc = *(SfNpcActInfo **)(gobj + 28);
     int32_t seen;
@@ -119,7 +119,7 @@ int32_t NPCActivate(int32_t id)
     if (*(*(uint8_t **)(gobj + 16) + 12) == 19) {
         CASRequestAction(id, 141);
     }
-    (*(SfNpcActInfo **)(gobj + 28))->state[53] = NPCGetMoveMode(gobj);
+    (*(SfNpcActInfo **)(gobj + 28))->state[53] = sf_func_8007DC4C(gobj);
     CASRequestAction(id, 6);
     return 1;
 }
