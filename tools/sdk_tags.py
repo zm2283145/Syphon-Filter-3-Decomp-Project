@@ -43,14 +43,14 @@ def library_dir():
     return Path(os.environ.get("SF_PSYQ45_LIB", "local/inputs/psyq45/LIB"))
 
 
-def verify(image, functions):
+def verify(image, functions, *, tags=TAGS):
     import match_sdk
     import psyq_lib
 
     root = library_dir()
     addresses = {r["symbol"]: int(r["address"], 16) for r in functions}
     result = {}
-    for symbol, (address, library, module, archive_hash, digest) in TAGS.items():
+    for symbol, (address, library, module, archive_hash, digest) in tags.items():
         raw = (root / library).read_bytes()
         if sha256(raw).hexdigest() != archive_hash:
             raise ValueError(f"Wrong PsyQ 4.5 archive: {library}")

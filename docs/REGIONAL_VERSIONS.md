@@ -3,11 +3,9 @@
 > **CI status (2026-12-13, owner decision):** the regional jobs in `.github/workflows/bytematch.yml` run only on
 > manual `workflow_dispatch`. Push and pull-request runs skip them so work can focus on the US version. To re-enable, remove the `if:` line on the `regional` job.
 
-The December 14 refresh rebuilt all five PAL reports with unchanged totals.
-It updates stale group symbols and pins the single-function PAL version of
-`ss_nearest_chain.c` from `fd1f9e08`. The US group gained a second function
-that is outside the PAL ledger. BNR report generation now passes the module
-to the indexed data extent check, including for `OBJ_FNPC_D_2780`.
+The December 14 PAL reports include MAIN code and data, overlay code and
+data, and all 19 scripts in each language. Each release has its own category
+totals. See [Current status](#current-status) for the measured byte counts.
 
 The USA retail `SCUS_946.40_MAIN` stays the primary ByteMatch version (see
 [BYTEMATCH.md](BYTEMATCH.md)). Each other retail build with distinct code is a
@@ -16,7 +14,7 @@ separate version under the same
 following the SF1 tracker's per-region layout. Releases that are byte-identical
 to a tracked build are recorded as aliases, not as extra versions.
 
-| Version | Release | Main executable | Main code scope |
+| Version | Release | Main executable | Raw span before exclusions |
 | --- | --- | --- | ---: |
 | `SCUS_946.40_MAIN` | USA retail (primary, unchanged) | `SCUS_946.40` | 1,029,392 |
 | `SCES_036.97_MAIN` | PAL English `SCES-03697` | `SCES_036.97` | 1,029,680 |
@@ -32,7 +30,17 @@ Hashes, load addresses, startup GP values and code-range hashes are pinned in
 `regional/versions.json`. Each code scope runs from `0x80010000` through the
 core `.text` routine `FlushCache`. Its 16 US bytes occur exactly once in
 every regional executable. This is the same convention as the US main-code
-scope. Data is not tracked for the regional versions.
+scope. The table gives the raw spans. The code denominator excludes the
+embedded archive, runtime storage, embedded data and SDK signatures after
+checking their bounds and fingerprints for each build.
+
+MAIN data covers initialized, read-only, small and embedded objects plus
+three PsyQ signatures. The 144 bytes after the camera table remain target-only
+as in the US report. The 39 overlay objects are attributed to their own files
+and to the overlay data category. Level scripts are read from entry 14 of each
+level's FOG container. Generation verifies the image hash, record count, script
+extent and sector fill. CI assembles each script against its own fingerprint.
+Six English scripts use the US source unchanged. The rest use regional sources.
 
 Overlay code is tracked too, in categories `overlay_code`, `level_overlay_code` and one
 `overlay_<name>` category per file, using file offsets as in the US report. Each US overlay code range
@@ -41,7 +49,7 @@ regional file by `regional/tools/overlay_scopes.py`. The first and last US code 
 inside relocation-masked aligned runs. The mapped ranges and their hashes are in
 `regional/overlay_scopes.json`. `regional/tools/match_regional_overlays.py` rebuilds the published
 US overlay C from the standard manifests, INIT, retail rounds 2-22, the shared INIT placement,
-the four MOVIE SDK C rows (not archive objects), and `config/level_overlay_functions.json`.
+MOVIE SDK source rows, and `config/level_overlay_functions.json`.
 Local J/JAL sites must agree on the overlay link base. A call to another function in the
 same object uses both the instruction addend and the ELF symbol value. In INIT, omitting
 the latter incorrectly shifted the `LevelLoadCallback` call to `iProgressSetValue` by `0x278`.
@@ -49,8 +57,7 @@ External symbols come from relocation sites. Results are in
 `regional/overlays/<VERSION>.json`. The FOG level overlays are read from each build's FOG
 entry 10 into the ignored `analysis/<build>/extracted/LEVEL/`. The BNR matcher
 separately rebuilds the exact `OBJ_*.BNR` routines used by the PAL reports.
-The US manifest, `config/bnr_module_scope.json`,
-contains 121 published routines (57,840 unique code bytes) across 24 BNR modules.
+The US BNR manifest is `config/bnr_module_scope.json`.
 
 Region-specific overlay C is listed in `regional/overlay_sources.json`. Forty-six MENU/MENU2
 routines read fields of the large menu state block, and PAL moved those fields. Fields from
@@ -148,7 +155,7 @@ named globals inside those bounds, using the same bindings as independently
 matched MAIN functions. `ParticleUpdate` and `PlayerLandCASAnimCB` identify
 the snow group and active flag by their original US addresses. The regional
 `rand` call also requires the complete 16-byte US SDK function fingerprint.
-Neither BSS storage nor the SDK function receives regional credit.
+BSS storage receives no credit. SDK code is checked separately.
 
 `SF3ObjVehHideCallback` and `SF3ObjVehStopLoop` use the native timer route:
 verify the registrar's complete fingerprint, incoming relative branches,
@@ -277,7 +284,21 @@ Region-specific C (routines whose regional code differs from US) lives under
 rule. Nothing under `regional/` is part of the US report's source digest, so
 regional updates do not invalidate the US ByteMatch provenance.
 
-## Regenerate (local, needs the extracted executables)
+For assembly the matcher replaces paired absolute RAM operands with
+linker symbols and preserves byte offsets. The reference object must still
+link to the original US bytes. The sound switch tables end at the length
+established by the US fingerprint. GNU assembler fill may extend beyond
+that length and must be zero.
+
+The MAIN and MOVIE library checks use the original PsyQ archives locally.
+Generation requires the authenticated discs, extracted executables and
+overlays, plus the US build's PsyQ 4.4 libraries and the pinned 4.5 LIBCD,
+LIBC, LIBAPI and LIBGTE archives. Set `SF_PSYQ_LIB` and `SF_PSYQ45_LIB` to
+the local library directories when using nondefault paths. No libraries
+or retail inputs are stored in the report. The MOVIE LIBPRESS span is split
+around the independently compiled 24-byte getter at file offset 0x1824.
+
+## Regenerate locally
 
 ```powershell
 python regional\tools\match_regional.py --discover --analysis-root D:\Claude\SF3\analysis
@@ -288,35 +309,31 @@ python regional\tools\report_regional.py --generate --analysis-root D:\Claude\SF
 python regional\tools\report_regional.py --verify
 ```
 
-Commit `regional/functions/*.json` and `regional/progress/<VERSION>/{report,build,provenance}.json`.
-CI (`regional` job in `.github/workflows/bytematch.yml`, ROM-free) rebuilds
-every recorded routine at its regional address with the recorded symbols. It
+Keep the regional sources, ledgers, manifests and report files together.
+The regional job rebuilds C, assembly and scripts without discs and checks
+the recorded fingerprints for private archive objects. It
 checks the report totals and provenance, then uploads one
 `<VERSION>_report` artifact per version. The job is `continue-on-error` so it
 never blocks the US report.
 
 ## Current status
 
-Generated from `regional/functions/*.json`. Counts are per version and overlap heavily, so do not add them up.
+These counts measure exact byte matches. They do not measure a full executable link.
+Each row includes 73 packed routines (13,192 of 73,008 bytes) and all 9,748
+bytes of level overlay code. Script bytes are already included in data.
 
-| Version | Verified functions | Verified bytes | of main code | Region-specific C | US routines changed in region |
+| Version | MAIN code | Overlay code | Combined code | Data | Script bytes |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `SCES_036.97_MAIN` | 1,778 | 467,024 | 1,029,680 | 2 | 7 |
-| `SCES_036.98_MAIN` | 1,733 | 446,748 | 1,029,116 | 4 | 40 |
-| `SCES_036.99_MAIN` | 1,732 | 446,152 | 1,028,704 | 4 | 40 |
-| `SCES_037.00_MAIN` | 1,733 | 446,748 | 1,029,116 | 4 | 40 |
-| `SCES_037.01_MAIN` | 1,734 | 446,952 | 1,029,116 | 4 | 39 |
+| `SCES_036.97_MAIN` | 830,868 / 846,720 | 231,276 / 303,684 | 92.33% | 262,794 / 262,938 | 145,916 |
+| `SCES_036.98_MAIN` | 786,356 / 846,156 | 210,044 / 303,684 | 86.66% | 261,830 / 261,974 | 145,060 |
+| `SCES_036.99_MAIN` | 785,760 / 845,740 | 210,044 / 303,684 | 86.64% | 262,130 / 262,274 | 145,364 |
+| `SCES_037.00_MAIN` | 786,356 / 846,156 | 213,460 / 303,684 | 86.95% | 261,802 / 261,946 | 145,032 |
+| `SCES_037.01_MAIN` | 786,560 / 846,156 | 210,044 / 303,684 | 86.67% | 261,770 / 261,914 | 145,000 |
 
-In PAL-E the changed US routines are `EGSDeviceGraphicsInit`, `EGSDisplayAddMovie`,
-`EGSDisplayDeleteMovie`, `EGSDisplaySortScreenOverlay`, `InterfaceSetClientRegion`, `SysStopMovie`
-and `main`. The other PAL builds add the localised HUD/interface and text routines (`Interface*`,
-`iInterface*`, weapon-menu and countdown helpers, `TextSetWindowMini`, `iTextGetWindowOffsets`,
-`iSubtitle`, and in some builds `SysPlayMovieCB` or `sf_shadow_set_color`). The ledgers list each one under
-`not_verified` with its reason. Other reasons are:
-* `ambiguous_N_occurrences`: no unique placement.
-* `regional_rdata_differs`: the routine's switch jump table (placed at the regional `.rdata` address decoded from its own HI16/LO16 sites) does not equal the regional table. Jump tables stay data and are never credited.
-* `non_text_relocations` / `us_rebuild_differs_in_regional_tool`: relocations or sections the tool cannot place. Since Claude round 3, rows with `rdata_address` or `absolute_symbols` are rebuilt, so these reasons no longer occur for them.
-* `authored_asm_not_rebuilt_by_regional_tool`: the 62 `main_asm` routines, which are authored assembly, not C.
+
+The functions listed under `not_verified` include US originals for which a
+regional variant may already have matched. Use the matched intervals to
+measure outstanding bytes. A name in that list alone does not establish a gap.
 
 Region-specific C (`regional/sources.json`):
 
@@ -328,15 +345,6 @@ Region-specific C (`regional/sources.json`):
 Each listed US routine that is not reproduced differs in that build. Where a region-specific
 routine of the same name is verified, the region-specific C replaces it for that build.
 
-| Version | Verified overlay functions | Verified overlay bytes | Overlay code | Matched |
-| --- | ---: | ---: | ---: | ---: |
-| `SCES_036.97_MAIN` | 720 | 211,792 | 303,684 | 69.74% |
-| `SCES_036.98_MAIN` | 693 | 190,560 | 303,684 | 62.75% |
-| `SCES_036.99_MAIN` | 693 | 190,560 | 303,684 | 62.75% |
-| `SCES_037.00_MAIN` | 699 | 193,976 | 303,684 | 63.87% |
-| `SCES_037.01_MAIN` | 693 | 190,560 | 303,684 | 62.75% |
-
-Each total includes 73 BNR routines (13,192 bytes) and all 9,748 bytes of level code.
 Mapping `ARENA1.OVL` entry 10 adds `0x30..0x10AC` (4,220 bytes) to each denominator.
 The TITLE `iLoadTitleSprites` table binds six string pointers verified against their US
 literal offsets and contents. Switch tables use the full extent identified by the US
@@ -346,4 +354,3 @@ Neither table data nor compiler padding earns code credit.
 MENU 0x478 appears in two US manifests: as `MenuFunction_00458` (`overlay_menu_pending`, credited)
 and as `MenuResumeAudio_0478` (`overlay_ovlb`). The regional ledger counts it once and records the
 second copy as `duplicate_us_range`.
-

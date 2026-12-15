@@ -1,8 +1,8 @@
-"""Rebuild published SF3 C for the other retail builds (main executable).
+"""Rebuild published SF3 C and assembly for the other retail builds (main executable).
 
 Every distinct regional build is its own ByteMatch version. A routine earns
-credit in a build only when the SAME tracked C source, compiled with the same
-compiler/flags as the US match, links byte-for-byte at that build's address.
+credit only when its tracked source, compiled or assembled with the US
+toolchain, links byte-for-byte at that build's address.
 Regional linker symbol values are decoded from the regional executable at the
 object's relocation sites and must agree across every site; they are recorded
 in regional/functions/<VERSION>.json so CI can rebuild without game data.
@@ -59,6 +59,48 @@ def load_versions():
     return config
 
 
+def assembly_addresses(source):
+    """Give LUI and signed low PS1 RAM operands a common linker symbol.
+
+    Use only the US assembly here. The reference link still has to reproduce
+    the US body before the regional matcher can bind any different address.
+    """
+    import re
+
+    # The two subdivision callers use a numeric JAL to this named helper.
+    helper = "iegsDisplay_80021588"
+    source, calls = re.subn(r"(?m)^(\s*jal\s+)0x80021588\b", rf"\g<1>{helper}", source)
+    lines = source.splitlines(keepends=True)
+    symbols = {helper: "0x80021588"} if calls else {}
+    for i, line in enumerate(lines[:-1]):
+        high = re.fullmatch(r"\s*lui\s+(\$\w+),\s*(0x80[01][0-9a-fA-F])\s*", line.partition("#")[0])
+        if not high:
+            continue
+        reg = re.escape(high[1])
+        j = i + 1
+        # Indexed reads, e.g. GTEMath_VectorNormal, add the index between halves.
+        if re.fullmatch(rf"\s*addu\s+{reg},\s*{reg},\s*\$\w+\s*", lines[j]) and j + 1 < len(lines):
+            j += 1
+        low = re.fullmatch(
+            rf"\s*(?:(?:addiu|addi)\s+\$\w+,\s*{reg},\s*(-?\d+)"
+            rf"|(?:l[bhwu]+|s[bhw]|[ls]wc2)\s+\$\w+,\s*(-?\d+)\({reg}\))\s*", lines[j].partition("#")[0])
+        if not low:
+            continue
+        field = 1 if low[1] else 2
+        address = (int(high[2], 16) << 16) + int(low[field])
+        if not 0x80010000 <= address < 0x80200000:
+            continue
+        word = address & ~3
+        name = f"ram_{word:08X}"
+        symbols[name] = f"0x{word:08X}"
+        if word != address:
+            name += f"+{address - word}"
+        lines[i] = line[:high.start(2)] + f"%hi({name})" + line[high.end(2):]
+        tail = lines[j]
+        lines[j] = tail[:low.start(field)] + f"%lo({name})" + tail[low.end(field):]
+    return "".join(lines), symbols
+
+
 def us_groups():
     """Published US MAIN matches grouped by source file (contiguous groups)."""
     manifest = json.loads(MANIFEST.read_text())
@@ -80,6 +122,11 @@ def us_groups():
                            us_address=int(items[0]["address"], 16),
                            size=int(items[-1]["address"], 16) + items[-1]["size"]
                            - int(items[0]["address"], 16)))
+    for group in result:
+        if group["source_path"].endswith(".s"):
+            source = (ROOT / group["source_path"]).read_text()
+            group["assembly"], symbols = assembly_addresses(source)
+            group["linker_symbols"] = {**group["linker_symbols"], **symbols}
     # Region-specific C (a routine whose regional code differs from the US routine).
     regional = json.loads(SOURCES.read_text())["functions"] if SOURCES.exists() else []
     for entry in regional:
@@ -111,12 +158,19 @@ def compile_object(manifest, group):
     key = hashlib.sha256(json.dumps([group["source_path"], group["compiler"], group["assembler_flags"],
                                      group["extra_flags"], sorted(defines.items()),
                                      manifest["compiler_flags"], manifest["assembler_version"],
-                                     input_digest(group["source_path"])]).encode()).hexdigest()
+                                     input_digest(group["source_path"]) + group.get("assembly", "")]).encode()).hexdigest()
     if stamp.exists() and obj.exists() and asm.exists() and stamp.read_text() == key:
         return obj, asm.read_text()
 
     def rel(path):
         return path.relative_to(ROOT).as_posix()
+    if group["source_path"].endswith(".s"):
+        from match_shared import ASM_FLAGS
+        source = ROOT / group["source_path"]
+        asm.write_text(group.get("assembly", source.read_text()))
+        run_checked(["mipsel-linux-gnu-as", *ASM_FLAGS, "-o", rel(obj), rel(asm)])
+        stamp.write_text(key)
+        return obj, asm.read_text()
     run_checked(["cpp", "-P", "-DSF_PS1_MATCHING", "-nostdinc", "-Itools/ps1_compat",
                  *[f"-D{k}={v}" for k, v in sorted(defines.items())],
                  "-Iinclude", group["source_path"], "-o", rel(pp)])
@@ -399,8 +453,12 @@ def discover(analysis, selected, incremental=False):
             source = group["source_path"]
             if "versions" in group and version["version"] not in group["versions"]:
                 continue
+            if "reference_build" in group and any(
+                    item["name"] == group["items"][0]["name"] for item in rows):
+                # A shared group can grow to cover a formerly standalone PAL variant.
+                continue
             old = previous_rows.get(source)
-            if (old and [r["name"] for r in old] == [i["name"] for i in group["items"]]
+            if (old and "assembly" not in group and [r["name"] for r in old] == [i["name"] for i in group["items"]]
                     and [r["us_address"] for r in old] == [
                         group.get("us_counterpart") or i["address"] for i in group["items"]][:len(old)]
                     and old[0].get("source_sha256", source_sha(source)) == source_sha(source)):
@@ -408,11 +466,6 @@ def discover(analysis, selected, incremental=False):
                 rows.extend(old)
                 continue
             ref_exe = us_exe
-            if not source.endswith(".c"):
-                for item in group["items"]:
-                    missing.append(dict(name=item["name"], us_address=item["address"], size=item["size"],
-                                        source_path=source, reason="authored_asm_not_rebuilt_by_regional_tool"))
-                continue
             if "reference_build" in group:
                 ref_version = next(v for v in config["versions"] if v["build"] == group["reference_build"])
                 ref_exe = read_exe(analysis / ref_version["build"] / "extracted" / ref_version["executable"])
@@ -489,7 +542,15 @@ def discover(analysis, selected, incremental=False):
                         # regional bytes so the rebuilt routine is the regional one
                         table = next(s["data"] for s in read_elf(elf)["sections"]
                                      if s["name"] in (".rdata", ".rodata") and s["size"])
-                        if table != exe["payload"][rdata - exe["load"]:rdata - exe["load"] + len(table)]:
+                        extent = len(table)
+                        fingerprint = group["items"][0].get("rdata_sha256")
+                        if fingerprint:
+                            from match_regional_overlays import table_extent, linked_table
+                            reference = BUILD / "reference" / version["version"] / stem_of(source) / "module.elf"
+                            extent = table_extent(linked_table(reference), fingerprint)
+                        offset = rdata - exe["load"]
+                        if (extent > len(table) or any(table[extent:])
+                                or table[:extent] != exe["payload"][offset:offset + extent]):
                             code, reason = None, "regional_rdata_differs"
                     if code is not None:
                         target = exe["payload"][address - exe["load"]:

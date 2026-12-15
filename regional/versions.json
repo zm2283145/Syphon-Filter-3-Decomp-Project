@@ -1,8 +1,8 @@
 {
  "schema_version": 1,
  "reference_version": "SCUS_946.40_MAIN",
- "scope": "Main executable code from 0x80010000 through the core .text FlushCache routine, plus authenticated standalone, level, and BNR overlay code. Regional data is not tracked.",
- "credit_rule": "Only published SF3 C that rebuilds byte-for-byte at the regional address earns credit; relocation-masked similarity earns none.",
+ "scope": "MAIN through FlushCache after verified exclusions, standalone and level overlays, and packed BNR code. Data includes MAIN, SDK signatures, overlay objects and level scripts.",
+ "credit_rule": "Credit requires an exact regional rebuild from C, assembly, level script source or authenticated SDK objects. Relocation-masked similarity earns no credit.",
  "versions": [
   {
    "version": "SCES_036.97_MAIN",

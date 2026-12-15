@@ -5,13 +5,13 @@
   --build-bnr [--version V]                                rebuild both regional proof bases
   --verify [--version V]                                    CI, ROM-free
 
-Categories per version: main_code (whole main-executable code range, see
+Categories per version: main_code (native code after verified exclusions, see
 regional/versions.json), overlay_code (standalone BIN/*.OVL and unique FOG level
 overlay code ranges mapped from the US scopes, plus authenticated object modules),
 level_overlay_code, bnr_code, and one overlay_<name> category per file. Unrecovered code
-stays in the denominator as target-only units; only routines in
-regional/functions/<V>.json, regional/overlays/<V>.json, and the payload-bound
-regional/bnr_matches.json (rebuilt from tracked C) count as matched. Overlay
+stays in the denominator as target-only units. C and assembly are rebuilt in CI.
+Original SDK objects are linked against authenticated inputs during generation.
+Data categories cover MAIN, scripts, and mapped overlay data. Overlay
 coordinates are file offsets, as in the US report.
 """
 import argparse
@@ -106,6 +106,12 @@ BOUNDED_HELPERS = {
 }
 
 
+import regional_data
+import regional_sdk
+import pal_movie
+from pal_scope import exclusions
+
+
 def sha(data):
     return hashlib.sha256(data).hexdigest()
 
@@ -121,6 +127,23 @@ def digest(version):
         if extra.exists():
             paths.append(extra)
     info, = select([version])
+    paths.extend(REGIONAL / "tools" / name for name in (
+        "regional_data.py", "regional_sdk.py", "pal_main.py", "pal_scope.py"))
+    paths.extend((REGIONAL / "tools/pal_overlay_data.py", REGIONAL / "overlay_data.json",
+                  REGIONAL / "src/overlay/title_rdata_00008.c", REGIONAL / "src/overlay/title2_rdata_00008.c",
+                  ROOT / "config/overlay_data_objects.json", ROOT / "tools/match_overlay_data.py"))
+    paths.extend((REGIONAL / "tools/pal_movie.py", REGIONAL / "movie_sdk.json",
+                  ROOT / "tools/sdk_tags.py", ROOT / "tools/match_overlay_sdk.py",
+                  ROOT / "config/overlay_sdk_functions.json"))
+    paths.extend((REGIONAL / "main_scope.json", REGIONAL / "sdk" / f"{version}.json",
+                  REGIONAL / "scripts" / info["build"] / "scope.json",
+                  REGIONAL / "main_data" / f"{version}.json"))
+    paths.extend(ROOT / "tools" / name for name in (
+        "match_data.py", "match_sdk.py", "level_script_asm.py", "level_scripts.py", "data_progress.py"))
+    paths.extend(ROOT / "config" / name for name in (
+        "sdk_functions.json", "main_code_exclusions.json", "main_data_scope.json",
+        "level_script_scope.json", "data_objects.json"))
+    paths.extend(sorted({ROOT / row["source_path"] for row in regional_data.definitions(info, report_scopes(info)[0])}))
     rows = regional_bnr_rows(info, report_scopes(info)[0])
     if rows:
         paths.extend([BNR_MATCHES, BNR_SCOPE, ROOT / "tools/match_bnr_modules.py"])
@@ -689,10 +712,20 @@ def file_categories(row):
     return cats + [row["category"]]
 
 
-def category_definitions(scopes):
-    cats = [{"id": "main_code", "name": "Main executable code"}]
+def category_definitions(scopes, version):
+    label = version["label"].split(" (")[0]
+    cats = [{"id": "main_code", "name": f"Main executable code ({label})"},
+            {"id": "main_sdk", "name": "MAIN PsyQ library"},
+            {"id": "main_data", "name": f"Main executable data ({label})"},
+            {"id": "main_data_sdk", "name": "MAIN SDK signatures"},
+            {"id": "main_rdata", "name": "MAIN read-only data"},
+            {"id": "main_idata", "name": "MAIN initialized data"},
+            {"id": "main_sdata", "name": "MAIN small data"},
+            {"id": "main_embedded", "name": "MAIN embedded data"},
+            {"id": "level_script", "name": f"Level scripts ({label})"}]
     if scopes:
-        cats.append({"id": "overlay_code", "name": "Overlay code"})
+        cats.append({"id": "overlay_data", "name": f"Overlay data ({label})"})
+        cats.append({"id": "overlay_code", "name": f"Overlay code ({label})"})
         if any(s["file"].startswith("LEVEL/") for s in scopes):
             cats.append({"id": "level_overlay_code", "name": "FOG level overlay code"})
         if any("module" in s for s in scopes):
@@ -710,6 +743,8 @@ def overlay_rows_in_scope(version):
         off = int(row["file_offset"], 16)
         if s and int(s["code_start"], 16) <= off and off + row["size"] <= int(s["code_end"], 16):
             rows.append(row)
+    if pal_movie.FILE in scopes:
+        rows.extend(pal_movie.rows(version, scopes.values()))
     return rows
 
 
@@ -726,21 +761,36 @@ def summary(version, report, ledger):
     ovl_total = sum(int(s["code_end"], 16) - int(s["code_start"], 16) for s in scopes)
     bnr_total = sum(int(s["code_end"], 16) for s in scopes if "module" in s)
     ovl_matched = sum(r["size"] for r in orows)
-    matched = {f"core/{row['name']}": row for row in ledger["functions"]}
+    sdk_rows = regional_sdk.rows(version)
+    main_size = end - start - sum(z - a for a, z in exclusions(version))
+    main_matched = ledger["verified_bytes"] + sum(row["size"] for row in sdk_rows)
+    matched = {f"core/{row['name']}": row for row in ledger["functions"] + sdk_rows}
+    sdk_names = {f"core/{row['name']}" for row in sdk_rows}
+    data = {row["name"]: row for row in regional_data.definitions(version, scopes)}
+    total_data = sum(row["size"] for row in data.values())
+    recovered = sum(row["size"] for row in data.values() if row.get("recovered", True))
+    accounted = set()
     omatched = {unit_name(r["file"], r["name"]): r for r in orows}
     scope_by_file = {s["file"]: s for s in scopes}
     m = report["measures"]
-    if (int(m["total_code"]) != end - start + ovl_total
-            or int(m.get("matched_code", 0)) != ledger["verified_bytes"] + ovl_matched
-            or m.get("matched_functions", 0) != ledger["verified_functions"] + len(orows)
-            or int(m.get("total_data", 0)) != 0):
+    if (int(m["total_code"]) != main_size + ovl_total
+            or int(m.get("matched_code", 0)) != main_matched + ovl_matched
+            or m.get("matched_functions", 0) != len(matched) + len(orows)
+            or int(m.get("total_data", 0)) != total_data
+            or int(m.get("matched_data", 0)) != recovered):
         raise ValueError(f"{version['version']}: report totals differ from the regional ledgers/scope")
     seen, oseen, unknown = set(), set(), 0
     ounknown = defaultdict(int)
     for unit in report["units"]:
         name, meta = unit["name"], unit.get("metadata", {})
+        if name in data:
+            if name in accounted:
+                raise ValueError("Duplicate data unit")
+            regional_data.verify_unit(unit, data[name])
+            accounted.add(name)
+            continue
         if name.startswith("core/"):
-            if meta.get("progress_categories") != ["main_code"]:
+            if meta.get("progress_categories") != (["main_code", "main_sdk"] if name in sdk_names else ["main_code"]):
                 raise ValueError(f"Bad category: {name}")
             if name in matched:
                 row = matched[name]
@@ -776,7 +826,9 @@ def summary(version, report, ledger):
             ounknown[file] += int(unit["measures"]["total_code"])
         else:
             raise ValueError(f"Unexpected overlay unit: {name}")
-    if seen != set(matched) or unknown + ledger["verified_bytes"] != end - start:
+    if accounted != set(data):
+        raise ValueError("Missing data units")
+    if seen != set(matched) or unknown + main_matched != main_size:
         raise ValueError(f"{version['version']}: units do not cover the main code scope exactly")
     if oseen != set(omatched):
         raise ValueError(f"{version['version']}: overlay matches missing from the report")
@@ -785,7 +837,7 @@ def summary(version, report, ledger):
         if ounknown[file] + credited != int(s["code_end"], 16) - int(s["code_start"], 16):
             raise ValueError(f"{version['version']}: units do not cover {file} exactly")
     categories = report.get("categories", [])
-    if [c.get("id") for c in categories] != [c["id"] for c in category_definitions(scopes)]:
+    if [c.get("id") for c in categories] != [c["id"] for c in category_definitions(scopes, version)]:
         raise ValueError("Unexpected categories")
     if bnr_total:
         bnr = next(c["measures"] for c in categories if c["id"] == "bnr_code")
@@ -803,9 +855,9 @@ def summary(version, report, ledger):
             for child in value:
                 metadata_only(child)
     metadata_only(report)
-    result = {"version": version["version"], "main_code_bytes": end - start,
-              "main_matched_bytes": ledger["verified_bytes"],
-              "matched_functions": ledger["verified_functions"],
+    result = {"version": version["version"], "main_code_bytes": main_size,
+              "main_matched_bytes": main_matched, "data_bytes": total_data, "data_matched_bytes": recovered,
+              "matched_functions": len(matched),
               "provisional_functions": m["total_functions"], "unit_count": len(report["units"])}
     if scopes:
         result.update(overlay_code_bytes=ovl_total, overlay_matched_bytes=ovl_matched,
@@ -815,7 +867,7 @@ def summary(version, report, ledger):
     return result
 
 
-def target_units(out, units, code, base, start, end, matches, categories, prefix, builder):
+def target_units(out, units, code, base, start, end, matches, categories, prefix, builder, skips=()):
     """Gap units (JAL-target boundaries) plus matched units over [start, end) of one code blob."""
     calls = set()
     for off in range(0, len(code), 4):
@@ -842,8 +894,16 @@ def target_units(out, units, code, base, start, end, matches, categories, prefix
                                    "complete": False}})
         cursor = stop
 
-    for address, row in matches:
+    entries = list(matches) + [(a, {"skip": z}) for a, z in skips]
+    for address, row in sorted(entries, key=lambda pair: pair[0]):
+        if address < cursor or address >= end:
+            raise ValueError(f"Overlapping code at {address:#x}")
         gap(address)
+        if "skip" in row:
+            cursor = row["skip"]
+            continue
+        if address + row["size"] > end:
+            raise ValueError("Code extends past the declared scope")
         target = code[address - start:address - start + row["size"]]
         compiled = builder(row)
         if compiled != target or sha(target) != row["target_sha256"]:
@@ -855,7 +915,8 @@ def target_units(out, units, code, base, start, end, matches, categories, prefix
         write_text_elf(out / tname, target, address + base, function=row["name"])
         write_text_elf(out / bname, compiled, address + base, function=row["name"])
         units.append({"name": f"{prefix}{row['name']}", "target_path": tname, "base_path": bname,
-                      "metadata": {"source_path": row["source_path"], "progress_categories": categories,
+                      "metadata": {"source_path": row["source_path"],
+                                   "progress_categories": categories + (["main_sdk"] if row.get("pal_sdk") else []),
                                    "complete": False}})
         cursor = address + row["size"]
     gap(end)
@@ -878,9 +939,12 @@ def generate(version, analysis, disc_root):
         shutil.rmtree(out)
     out.mkdir(parents=True)
     units = []
+    sdk = regional_sdk.verify(version, raw)
+    sdk_rows = [dict(r, pal_sdk=True) for r in regional_sdk.rows(version)]
     target_units(out, units, code, 0, start, end,
-                 [(int(r["address"], 16), r) for r in ledger["functions"]], ["main_code"], "core/",
-                 lambda r: function_bytes(ROOT / built[r["name"]]["elf"], r["name"]))
+                 [(int(r["address"], 16), r) for r in ledger["functions"] + sdk_rows], ["main_code"], "core/",
+                 lambda r: sdk[r["name"]] if r.get("pal_sdk") else function_bytes(
+                     ROOT / built[r["name"]]["elf"], r["name"]), exclusions(version, raw))
     scopes, _ = report_scopes(version)
     if scopes:
         obuilt = {(r["file"], r["name"]): r for r in json.loads(
@@ -889,6 +953,8 @@ def generate(version, analysis, disc_root):
         brows = regional_bnr_rows(version, scopes)
         init = (analysis / version["build"] / "extracted/BIN/INIT.OVL").read_bytes()
         payloads = report_payloads(disc_root, version["build"])
+        regional_data.add_data(out, units, version, scopes, raw, disc_root,
+                               analysis / version["build"] / "extracted", payloads)
         consumer = verify_bnr_references(version, ledger, raw, brows, init, payloads)
         for s in scopes:
             if "module" in s:
@@ -918,11 +984,16 @@ def generate(version, analysis, disc_root):
                 builder = lambda r: rebuilt_bnr(r, version["startup_bss"])
             else:
                 rows = sorted((int(r["file_offset"], 16), r) for r in orows if r["file"] == s["file"])
-                builder = lambda r: function_bytes(ROOT / obuilt[(r["file"], r["name"])]["elf"], r["name"])
+                movie = pal_movie.link(version, data) if s["file"] == pal_movie.FILE else {}
+
+                def builder(r):
+                    if r["name"] in movie:
+                        return movie[r["name"]]
+                    return function_bytes(ROOT / obuilt[(r["file"], r["name"])]["elf"], r["name"])
             target_units(out, units, data[a:b], 0, a, b, rows, file_categories(s),
                          Path(s["file"]).name + ":", builder)
     (out / "objdiff.json").write_text(json.dumps({"build_target": False, "build_base": False,
-                                                  "progress_categories": category_definitions(scopes),
+                                                  "progress_categories": category_definitions(scopes, version),
                                                   "units": units}, indent=2) + "\n")
     objdiff = bootstrap()
     report_path = out / "report.json"
@@ -957,6 +1028,9 @@ def verify(version):
                       "code_sha256": version["code_sha256"]}:
         raise ValueError(f"{version['version']}: regional report provenance is stale")
     ledger = ledger_for(version)
+    regional_sdk.verify(version)
+    for _ in regional_data.rebuild(version, report_scopes(version)[0]):
+        pass
     result = summary(version, json.loads(raw), ledger)
     if result != json.loads((folder / "build.json").read_text()):
         raise ValueError(f"{version['version']}: build summary differs")
