@@ -90,9 +90,22 @@ bytes of MAIN code, 42,424 bytes of overlay code, 5,772 bytes of MAIN
 data and 1,216 bytes of INIT data. No previously complete units dropped.
 The collision link adds 1,664 MAIN code bytes. The animation and movement
 link adds another 5,468 and `SortGs` adds 4,728. The combined links cover
-975,532 of 1,150,036 code bytes, including 5,972 from the door link,
+980,860 of 1,150,036 code bytes, including 5,972 from the door link,
 9,732 from FNPC and VEH, 7,720 from GEN, INTR and SNOW, 8,112 from PARA
-followed by 3,260 from EFX, ROT and LDET and 1,800 from BEAM, SNKF and INIT. Boot and gameplay remain unverified.
+followed by 3,260 from EFX, ROT and LDET and 1,800 from BEAM, SNKF and INIT.
+The demo and level inputs add 5,328 code bytes in five units.
+Boot and gameplay remain unverified.
+
+The demo path in `MainLoop` clears the pointer that `JoystickProcess` uses,
+sets it to the playback buffer and passes its address to `SysLoadData`.
+The private check verifies those instructions without linking the caller.
+In INIT, `LevelLoadWorldBin` and `InitFunction_036F8` use a distinct model
+count at `0x801222B0` and a placed object count four bytes later.
+`iLevelLoadDatFileInit` publishes two 24-byte briefing records and clears
+their counts at offset 12. The briefing reader fills each record with
+three strings, the count and up to two additional pointers. The records
+fit between the eight texture entries and the camera scalars.
+These runtime allocations add no initialized data credit.
 
 All 129 tracked code and data units in the 25 native object modules
 link at both proof bases. That covers 69,976 code bytes and 448 data

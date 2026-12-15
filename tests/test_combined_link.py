@@ -34,6 +34,28 @@ class CombinedLinkTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Incorrect title animation provider"):
             title_animation_import([caller], "TITLE", [provider], provider.exports)
 
+    def test_level_inputs_reject_cross_bank_and_swapped_counts(self):
+        from combined_link import check_level_inputs, RUNTIME
+
+        models = {"gLevelGameObjCount": 0x801222B4, "gameObjectsModelInfo": 0x801222EC}
+        joy = obj(0x80050D48, "JoystickProcess", {"D_801223D4": 0x801223D4, "D_801223EC": 0x801223EC})
+        init = [obj(0x8015EE9C, "LevelLoadWorldBin", {**models, "gLevelUniqueGameObjCount_801222B0": 0x801222B0}),
+                obj(0x80162070, "InitFunction_036F8", {**models, "D_801222B0": 0x801222B0}),
+                obj(0x8015F200, "iLevelLoadDatFileInit", {"gBriefings": 0x80122318, "mLevelBriefings_8012B4C0": 0x8012B4C0}),
+                obj(0x8015F864, "iLevFileBriefing", {"mLevelBriefings": 0x8012B4C0})]
+        check_level_inputs([joy], init, None)
+        with self.assertRaisesRegex(ValueError, "MainLoop"):
+            check_level_inputs([joy], init, bytes(0x20000))
+        for user in init:
+            with self.assertRaises(ValueError):
+                check_level_inputs([joy, user], [o for o in init if o != user], None)
+        for user in [joy, *init]:
+            for name, address in user.imports.items():
+                with patch.dict(user.imports, {name: address + 4}), self.assertRaises(ValueError):
+                    check_level_inputs([joy], init, None)
+        with patch.dict(RUNTIME, {"mLevelBriefings": (0x8012B4C0, 24)}), self.assertRaises(ValueError):
+            check_level_inputs([joy], init, None)
+
     def test_display_lights_require_both_owners_and_matching_storage(self):
         from combined_link import RUNTIME, check_display_lights
 

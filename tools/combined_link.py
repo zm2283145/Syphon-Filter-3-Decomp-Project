@@ -156,6 +156,7 @@ RUNTIME = {
     "gStallTicks": (0x80122298, 2),
     "gStallLoaded": (0x8012229C, 1),
     "sf3_fog_object_event_hook": (0x801222A8, 4),
+    "gLevelUniqueGameObjCount_801222B0": (0x801222B0, 4),
     "gLevelGameObjCount": (0x801222B4, 4),
     "gObjectives": (0x801222C0, 4),
     "gNextTickAllowMsgLongText": (0x801222CC, 4),
@@ -201,6 +202,7 @@ RUNTIME = {
     "D_801223DC": (0x801223DC, 1),
     "gSuperAmmo": (0x801223E4, 1),
     "gPlayerHitpoints": (0x801223E8, 4),
+    "D_801223EC": (0x801223EC, 4),
     "gCheatInfo": (0x801223F4, 4),
     "gLevelIsGabe": (0x801223FC, 2 * 4),
     "gLevelIsCarryover": (0x80122404, 2 * 4),
@@ -444,6 +446,8 @@ RUNTIME = {
     # INIT +0x5340 consumes eight records from iLevFileTextures, ending
     # at the briefing buffer. The last two fields are bytes 88 and 89.
     "D_8012B1E0": (0x8012B1E0, 8 * 92),
+    # iLevelLoadDatFileInit publishes two records and clears both counts.
+    "mLevelBriefings": (0x8012B4C0, 2 * 24),
     # iCameraSeekToTarget shares nine signed words and six vectors plus three limits.
     "gCamSeekScalar_8012B4F0": (0x8012B4F0, 9 * 4),
     "gCamSeekVector_8012B520": (0x8012B520, 6 * 16 + 3 * 4),
@@ -2598,6 +2602,8 @@ INIT_IMPORTS = {
     "InitFunction_0A790": "InitFunction_0A790",
 }
 INIT_ALIASES = {
+    "D_801222B0": "gLevelUniqueGameObjCount_801222B0",
+    "mLevelBriefings_8012B4C0": "mLevelBriefings",
     "D_80122420": "gPlayerRadioFlag",
     "InitFunction_0DEC0": "SniperGobjInit",
     "menuDisplay": "gTextCamera",
@@ -2813,6 +2819,38 @@ def check_mission_imports(main):
                     or (".rel.text", 0x158, 6, "gMultiPlayerFlag") not in relocs
                     or struct.unpack_from("<I", text, 0x160)[0] != 0x10400010):
                 raise ValueError("Missing multiplayer gate on ARENA1 call")
+
+
+def check_level_inputs(main, init, image):
+    """Check the demo pointer, distinct model count and paired briefing records."""
+    count = "gLevelUniqueGameObjCount_801222B0"
+    slots = {"D_801223EC": (0x801223EC, 4), count: (0x801222B0, 4),
+             "mLevelBriefings": (0x8012B4C0, 2 * 24)}
+    if any(RUNTIME.get(k) != v for k, v in slots.items()):
+        raise ValueError("Invalid level input storage")
+    # Both INIT objects iterate the model list separately from all placed objects.
+    models = {"gLevelGameObjCount": 0x801222B4, "gameObjectsModelInfo": 0x801222EC}
+    for bank, name, address, refs in (
+        (main, "JoystickProcess", 0x80050D48, {"D_801223D4": 0x801223D4, "D_801223EC": 0x801223EC}),
+        (init, "LevelLoadWorldBin", 0x8015EE9C, {**models, count: 0x801222B0}),
+        (init, "InitFunction_036F8", 0x80162070, {**models, "D_801222B0": 0x801222B0}),
+        (init, "iLevelLoadDatFileInit", 0x8015F200, {"gBriefings": 0x80122318, "mLevelBriefings_8012B4C0": 0x8012B4C0}),
+        (init, "iLevFileBriefing", 0x8015F864, {"mLevelBriefings": 0x8012B4C0}),
+    ):
+        users = [o for o in bank if o.exports.get(name) == address]
+        if len(users) != 1 or any(users[0].imports.get(k) != v for k, v in refs.items()):
+            raise ValueError(f"Invalid level input references in {name}")
+    if image is not None:
+        # MainLoop clears the pointer, assigns the buffer, then passes its
+        # address to SysLoadData. MainLoop itself earns no link credit here.
+        for pc, words in (
+            (0x8002A600, (0x3C028012, 0x904223D4, 0x3C018012, 0xAC2023EC)),
+            (0x8002A638, (0x3C028015, 0x2442E950, 0x3C018012, 0xAC2223EC)),
+            (0x8002A654, (0x3C058012, 0x24A523EC, 0x0C00AE94, 0x24061000)),
+        ):
+            offset = pc - 0x8000F800
+            if image[offset:offset + 16] != struct.pack("<4I", *words):
+                raise ValueError("Invalid MainLoop demo producer")
 
 
 def check_display_lights(main):
@@ -3246,6 +3284,7 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
     main = cas_link.qualify(main, RUNTIME, BUILD / "roles")
     init = main_roles.qualify(init, BUILD / "roles", init=True)
     init = init_player_bindings.qualify(init, main, RUNTIME, BUILD / "roles")
+    check_level_inputs(main, init, original)
     boundaries = load_boundaries(layout, images)
     movie_objects = inputs("BIN/MOVIE.OVL")
     playback = playback_imports(main, movie_objects)
