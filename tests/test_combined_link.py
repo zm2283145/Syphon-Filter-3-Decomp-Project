@@ -402,9 +402,26 @@ class CombinedLinkTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "addend"):
             map_references(owner, data[:4] + struct.pack("<I", 4) + data[8:], [])
 
+    def test_menu2_last_entry_skips_second_handle_but_needs_sixth(self):
+        from combined_link import OVERLAY_RUNTIME
+        from menu_bindings import views
+        storage = OVERLAY_RUNTIME["MENU2"]
+        self.assertEqual(views("MENU2", storage)["D_8014F758"]["D_8014F76C"], 20)
+        with self.assertRaisesRegex(ValueError, "menu text"):
+            views("MENU2", {**storage, "D_8014F758": (0x8014F758, 20)})
+
+    def test_menu2_links_start_inside_seven_byte_timer_object(self):
+        owner = [{"object": "Menu2Data_08888"}]
+        exports = {f"D_{a:08X}": a for a in (0x8014F46C, 0x8014F473, 0x8014F480, 0x8014F498,
+                                             0x8014F640, 0x8014F654)}
+        with self.assertRaisesRegex(ValueError, "menu data extent"):
+            export_data_fields(owner, {**exports, "unexpected": 0x8014F470})
+        export_data_fields(owner, exports)
+        self.assertEqual(exports["D_8014F470"], 0x8014F470)
+
     def test_menu_runtime_cannot_extend_into_data_or_past_its_image(self):
         base = 0x80146950
-        for target, cursor, start in (("MENU", 0x8014FC48, 0x8014FF60), ("MENU2", 0x8014F738, 0x8014FA50)):
+        for target, cursor, start in (("MENU", 0x8014FBB0, 0x8014FF60), ("MENU2", 0x8014F6A8, 0x8014FA50)):
             image = bytes(start - base + 120 * 4)
             sections = [{"end": hex(cursor - base - 2)}]
             check_overlay_runtime(target, base, sections, image)

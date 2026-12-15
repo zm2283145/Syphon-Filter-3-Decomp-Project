@@ -3,6 +3,7 @@
 import struct
 
 import title_save_fields
+import menu_bindings
 from title_card_start import _caller, _relocs
 
 # MAIN startup clears the whole multiplayer record, including the first
@@ -17,8 +18,9 @@ MAIN_MP_FIELDS = {"gMpGameInfo": {
 }}
 
 RUNTIME = {
-    "MENU": {"D_8014FC68": (0x8014FC68, 6 * 4)},
-    "MENU2": {"D_8014F758": (0x8014F758, 5 * 4)},
+    "MENU": {**menu_bindings.runtime("MENU"), "D_8014FBB0": (0x8014FBB0, 4),
+             "D_8014FC68": (0x8014FC68, 6 * 4)},
+    "MENU2": {**menu_bindings.runtime("MENU2"), "D_8014F758": (0x8014F758, 6 * 4)},
     "TITLE": {
         "D_80158DC0": (0x80158DC0, 1), "mNumSyphonFiles": (0x80158DC1, 1),
         "D_80158DC2": (0x80158DC2, 2), "mSettingsExist": (0x80158DC4, 1),
@@ -149,10 +151,7 @@ def title2_fields(runtime):
 
 
 def menu_fields(bank, runtime):
-    start = {"MENU": 0x8014FF60, "MENU2": 0x8014FA50}[bank]
-    if runtime.get("mMenuStringTable") != (start, 120 * 4):
-        raise ValueError("Invalid menu text table")
-    return {"mMenuStringTable": {f"MenuInstructionText_{start + 62 * 4:08X}": 62 * 4}}
+    return menu_bindings.views(bank, runtime)
 
 
 def check_selection(bank, group):
@@ -184,6 +183,7 @@ CARD_CALLS = {
 ALIASES = {
     "MENU": {
         **MENU_VIEWS,
+        **menu_bindings.aliases("MENU"),
         "mCurItem": "D_8014F6C0", "mapTextHandles": "D_8014FC68",
         "menuLevelInfo_80146AF8": "D_80146AF8",
         "mMenuWindowB8": "D_8014F6B8", "MenuMapSection_04E8": "MenuFunction_00B80",
@@ -205,6 +205,7 @@ ALIASES = {
     },
     "MENU2": {
         **MENU_VIEWS,
+        **menu_bindings.aliases("MENU2"),
         "mCurItem": "D_8014F1E8", "menuSelection_8014F1E8": "D_8014F1E8",
         "menuLevelInfo_80146AF8": "D_80146AF8", "menu2_00DF0": "Menu2MapSection_0DF0",
         "MenuCallee_80148520": "iMenuChangeSlider", "MenuCallee_8014A70C": "MenuFunction_03DBC",

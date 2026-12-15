@@ -32,7 +32,7 @@ import standalone_link_bindings
 import title2_names
 import title_card_start
 import title_leave
-import title_rodata
+import standalone_rodata
 import title_save_fields
 import psyq_lib
 import sdk_tags
@@ -765,7 +765,8 @@ RUNTIME_FIELDS = {
                      "cameraView": 0x9C, "cameraSector": 416, "sf3_pause_second_camera": 3 * 480},
     "gPlayer2Info": {"sf3_pause_title_display": 0xF8},
     "gPlayerInfo": {"D_8012D7B4": 0x18, "gPlayerInfoE4": 0xE4, "gFlakJacketMarker": 0xF0,
-                    "gPlayerCameraF8": 0xF8, "D_8012D9B8": 0x21C},
+                    "gPlayerCameraF8": 0xF8, "D_8012D9B8": 0x21C, "D_8012DB4D": 0x3B1},
+    "POSITION": {"D_80142EAA": 2},
     "gPointSourceArray": {
         "D_8012333C": 4, "D_80123340": 8, "D_80123348": 16,
         "D_80123364": 44, "D_80123368": 44 + 4, "D_80123374": 44 + 16,
@@ -1111,6 +1112,9 @@ DATA_FIELDS = {
     "D_8015CCE4": {"D_8015CCFC": 24},
     "D_8015CF98": {"mMpPlayerEntries": 40, "D_8015CFDC": 68},
     "D_8015D210": {"D_8015D218": 8},
+    "D_8014F984": {"D_8014F988": 4}, "D_8014FB44": {"D_8014FB50": 12},
+    "D_8014F480": {"D_8014F484": 4}, "D_8014F640": {"D_8014F648": 8},
+    "D_8014F46C": {"D_8014F470": 4},
     "gLevelNames": {"D_8010F608": 29 * 4},
     "mProbTable": {"Sf3TargetResultRole": 0x4E},
     "sysTable": {"D_8010F340": 4},
@@ -1205,7 +1209,7 @@ def switch_table(obj, row, data, linked):
     if not reloc:
         return None
     entries = list(struct.iter_unpack("<II", reloc["data"]))
-    if row.get("file") in ("BIN/TITLE.OVL", "BIN/TITLE2.OVL"):
+    if row.get("file") in ("BIN/TITLE.OVL", "BIN/TITLE2.OVL", "BIN/MENU.OVL", "BIN/MENU2.OVL"):
         size = title_card_start.check_switch(row, obj, linked, entries)
         return Table(start, size, None, row["rdata_sha256"])
     if start == 0x8010E170:
@@ -1298,6 +1302,16 @@ def referenced_symbols(obj):
 
 def export_data_fields(units, exports):
     for unit in units:
+        if unit.get("object") in ("MenuData_08D60", "Menu2Data_08888"):
+            parents = (("D_8014F984", 24), ("D_8014FB44", 28)) if unit["object"] == "MenuData_08D60" else (
+                ("D_8014F46C", 7), ("D_8014F480", 24), ("D_8014F640", 20))
+            for name, size in parents:
+                base = int(name[2:], 16)
+                if exports.get(name) != base or min(v for v in exports.values() if v > base) != base + size:
+                    raise ValueError(f"Invalid menu data extent: {name}")
+                for field, offset in DATA_FIELDS[name].items():
+                    exports[field] = base + offset
+            continue
         if unit.get("object") == "Title2Data_0BD68":
             for name, end in (("D_8015CCE4", 0x8015CD64), ("D_8015CF98", 0x8015CFE0),
                               ("D_8015D210", 0x8015D224)):
@@ -3439,6 +3453,7 @@ def link(target, objects, resident, image, base, boundaries=None, *, gp=GP, modu
         fields = title_save_fields.corners(target, objects, runtime)
     if target in ("MENU", "MENU2"):
         fields = standalone_link_bindings.menu_fields(target, runtime)
+        aliases = {**aliases, **title_leave.mode_callbacks(objects, target)}
     if target in ("TITLE", "TITLE2"):
         standalone_link_bindings.check_queries(target, objects)
         fields = {**fields, **standalone_link_bindings.title_fields(runtime, target),
@@ -3452,8 +3467,8 @@ def link(target, objects, resident, image, base, boundaries=None, *, gp=GP, modu
     group = closed(objects, providers, aliases, gp=gp)
     # INIT literals are selected before solving the two-image callback cycle.
     fragments = []
-    if target in ("TITLE", "TITLE2"):
-        inputs, fragments = title_rodata.prepare(target, objects)
+    if target in standalone_rodata.TABLES:
+        inputs, fragments = standalone_rodata.prepare(target, objects)
     else:
         inputs = objects if target == "INIT" else overlay_literals.independent_leaves(target, objects, group)
     if target in ("TITLE", "TITLE2"):
@@ -3469,7 +3484,7 @@ def link(target, objects, resident, image, base, boundaries=None, *, gp=GP, modu
             available = {**providers, **{n: a for o in group for n, a in o.exports.items()}}
             missing = [n for n, a in setup.imports.items() if available.get(aliases.get(n, n)) != a]
             raise ValueError(f"Unlinked INIT texture providers: {missing}")
-    if target in ("TITLE", "TITLE2") and len(group) != len(inputs):
+    if target in standalone_rodata.TABLES and len(group) != len(inputs):
         raise ValueError(f"Incomplete {target} link: {[hex(o.start) for o in inputs if o not in group]}")
     if target in ("MENU", "MENU2"):
         standalone_link_bindings.check_selection(target, group)

@@ -617,6 +617,10 @@ def expected_overlay_units():
                           **({key: original[key] for key in ("rdata_address", "rdata_sha256")}
                              if (manifest_name == "overlay_ovlb" and filename == "BIN/INIT.OVL"
                                  and credit["name"] == "CollisionDetectorInitParams")
+                             or (filename in ("BIN/MENU.OVL", "BIN/MENU2.OVL") and credit["name"] in (
+                                 "iMenuSetController", "iMenuDoController", "iMenuJoystickHandle",
+                                 "iMenuGenericStart", "iExecuteMain", "iExecuteOption")
+                                 and "rdata_address" in original)
                              or (filename in ("BIN/TITLE.OVL", "BIN/TITLE2.OVL") and credit["name"] in (
                                  "TitleFunction_026E4", "Title2Function_036B8", "iCardCheckError",
                                  "TitleFunction_02D98", "Title2Function_03D3C",

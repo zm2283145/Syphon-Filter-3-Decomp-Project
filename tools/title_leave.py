@@ -21,15 +21,17 @@ TABLE = "mTitleModeTable"
 LAYOUT = {"TITLE": (0x80157434, 16, 16), "TITLE2": (0x8015CCE4, 0, 17)}
 
 
-def mode_callbacks(objects):
-    """Resolve TITLE2's offset labels only to actual entry points in this bank."""
-    owner, = [o for o in objects if "D_8015CCE4" in o.exports]
+def mode_callbacks(objects, bank="TITLE2"):
+    """Resolve offset labels only to actual entry points in this bank."""
+    anchor = {"TITLE2": "D_8015CCE4", "MENU": "D_8014F984", "MENU2": "D_8014F480"}[bank]
+    owner, = [o for o in objects if anchor in o.exports]
+    base = 0x80150950 if bank == "TITLE2" else 0x80146950
     names = {}
     for label, address in owner.imports.items():
-        if not label.startswith("title2_"):
+        if not label.startswith(bank.lower() + "_"):
             continue
-        if label != f"title2_{address - 0x80150950:05X}":
-            raise ValueError(f"Invalid TITLE2 callback label: {label}")
+        if label != f"{bank.lower()}_{address - base:05X}":
+            raise ValueError(f"Invalid {bank} callback label: {label}")
         entry, = [u["function"] for o in objects if o.section == ".text" for u in o.units
                   if u["address"] == address and o.exports.get(u["function"]) == address]
         names[label] = entry

@@ -31,6 +31,10 @@ def check_switch(row, obj, linked, entries):
         "TitleFunction_056AC": range(0, 36, 4), "iLoadTitleSprites": range(0, 24, 4),
         "Title2Function_01C0C": range(0, 48, 4), "Title2Function_08104": range(0, 36, 4),
         "iModifyMpMain": range(0, 24, 4),
+        "iExecuteMain": range(0, 28, 4), "iExecuteOption": range(0, 40, 4),
+        "iMenuSetController": range(0, 60, 4), "iMenuDoController": range(0, 60, 4),
+        "iMenuJoystickHandle": (*range(0, 52, 4), *range(56, 76, 4)),
+        "iMenuGenericStart": range(0, 32, 4),
     }[row["function"]]
     size = offsets[-1] + 4
     raw, = [s["data"] for s in obj["sections"] if s["name"] == ".rodata"]
@@ -39,7 +43,8 @@ def check_switch(row, obj, linked, entries):
     if (final["address"] != int(row["rdata_address"], 16)
             or [pos for pos, _ in entries] != list(offsets)
             or len(raw) != len(data) or not size <= len(raw) < size + 16 or any(raw[size:] + data[size:])
-            or (size == 60 and any(raw[28:32] + data[28:32]))
+            or (row["function"] == "iCardCheckError" and any(raw[28:32] + data[28:32]))
+            or (row["function"] == "iMenuJoystickHandle" and any(raw[52:56] + data[52:56]))
             or hashlib.sha256(data[:size]).hexdigest() != row["rdata_sha256"]):
         raise ValueError("Incorrect card switch layout")
     for pos, info in entries:
