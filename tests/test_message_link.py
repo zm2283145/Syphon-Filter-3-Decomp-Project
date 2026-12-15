@@ -55,6 +55,11 @@ class MessageLinkTests(unittest.TestCase):
         resident = message_link.RESIDENT
         init = {"InitFunction_0A790": 0x80169290, **{n: a for _, _, n, a in message_link.CALLS.values()}}
         message_link.verify_final(resident, init)
+        moved = {key: value + 0x108 for key, value in init.items()}
+        placements = {key: value + 0xE8 for key, value in resident.items()}
+        message_link.verify_final(placements, moved, placements=placements, init_shift=0x108)
+        with self.assertRaisesRegex(ValueError, "INIT message"):
+            message_link.verify_final(placements, init, placements=placements, init_shift=0x108)
         for image in (resident, init):
             for key in image:
                 bad = {**image, key: image[key] + 4}

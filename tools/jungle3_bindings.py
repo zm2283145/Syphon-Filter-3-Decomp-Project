@@ -54,7 +54,7 @@ DIRECT = {"sf3_fog_jungle3_vector_call", "DamageSetDestroyedCallback", "SysPostM
           "npcMovementGobjSetPathEndPoints"}
 
 
-def check(objects):
+def check(objects, *, base=0x80150950):
     """Reject ambiguous ownership or a different set of live relocation sites."""
     expected = {k: offsets for k, (_, offsets) in {**LOCAL, **RESIDENT}.items()}
     expected.update(CALLBACKS)
@@ -70,7 +70,7 @@ def check(objects):
                 role = elf["symbols"][info >> 8]["name"]
                 if role not in sites:
                     continue
-                sites[role].append((obj.start - 0x80150950 + offset, info & 255))
+                sites[role].append((obj.start - base + offset, info & 255))
                 owner = VIEWS.get(role, role)
                 if role in LOCAL or owner.startswith("SF3FOG_"):
                     provider, = [o for o in objects if owner in o.exports]

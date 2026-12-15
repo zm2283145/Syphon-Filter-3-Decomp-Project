@@ -68,9 +68,9 @@ def check(main, init, *, placements=RESIDENT, init_shift=0):
     require(callback, "SysPostMessage", placements["SysPostMessage"], [(0xCC, 4)])
 
 
-def verify_final(exports, init):
-    if any(exports.get(n) != a for n, a in RESIDENT.items()):
+def verify_final(exports, init, *, placements=RESIDENT, init_shift=0):
+    if any(exports.get(n) != placements[n] for n in RESIDENT):
         raise ValueError("MAIN message dispatch incomplete")
-    if (init.get("InitFunction_0A790") != 0x80169290
-            or any(init.get(n) != a for _, _, n, a in CALLS.values())):
+    if (init.get("InitFunction_0A790") != 0x80169290 + init_shift
+            or any(init.get(n) != a + init_shift for _, _, n, a in CALLS.values())):
         raise ValueError("INIT message dispatch incomplete")

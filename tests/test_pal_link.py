@@ -11,6 +11,20 @@ import pal_link as pal
 
 
 class RegionalLink(unittest.TestCase):
+    def test_title_callback_needs_both_source_offset_and_regional_export(self):
+        label = "title2_07DAC"
+        address = 0x801507D8 + 0x7D8C
+        owner = pal.joint.Object(None, ".data", 0, 4, [], {"D_8015CCE4": 0}, {label: address})
+        entry = pal.joint.Object(None, ".text", address, 8, [dict(function="leave", address=address)],
+                                 {"leave": address}, {})
+        callbacks = pal.joint.title_leave.mode_callbacks
+        self.assertEqual(callbacks([owner, entry], offsets={address: 0x7DAC}), {label: "leave"})
+        with self.assertRaisesRegex(ValueError, "callback label"):
+            callbacks([owner, entry], offsets={address: 0x7D8C})
+        entry.exports["leave"] += 4
+        with self.assertRaises(ValueError):
+            callbacks([owner, entry], offsets={address: 0x7DAC})
+
     def test_menu_tables_require_both_named_owners_and_exclude_gap(self):
         def owner(symbol, address):
             return dict(name=symbol, symbol=symbol, address=address, size=100,

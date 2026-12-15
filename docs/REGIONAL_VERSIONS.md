@@ -430,8 +430,11 @@ Both title banks use only the card services exported by the final MOVIE link.
 MAIN playback calls require the selected MOVIE bank's final text exports.
 The PAL file callbacks use GP-relative words whose source labels still follow
 US ordering. The linker checks each reference against its compiled owner.
-`MovieOpen` and `MovieClose` now link; `MoviePlayNextFrame` still needs the
-resident message path through `SysStopMovie`.
+`MoviePlayNextFrame` links through `SysStopMovie` and the resident message path.
+Both title banks must export their own save and animation entries and share
+the packet slot read by MAIN. Localized animation tails retain only the
+original compiler members after the replaced code. Each relocation uses
+the constraints of its own caller, not those of an omitted sibling.
 US address labels can name a PAL owner only at its exact exported start.
 SDK jump tables retain the source label names, but their targets move with
 the linked PAL routine. Localized text uses the accent and atlas tables
@@ -459,12 +462,15 @@ LEVEL banks share TITLE's regional load address. All 39 INIT callback slots
 must match both the retail pointers and the compiler's relocations to the
 named bank entries. This replaces the nominal GENERIC and AFRICA1 addresses
 without changing their file offsets. Equal addresses cannot substitute for
-an export from another bank. Until all five entries link, INIT uses only
-independent literals from the blocked tables, with no partial data credit.
+an export from another bank. All five entries and the complete INIT table
+must survive the final links. MAIN's `sysTable` calls INIT's `InitFunction_0A790`,
+which calls `SysPostMessage` back in MAIN. The linker checks both directions
+and the final AFRICA2 boulder and ARENA1 damage callbacks.
 Each credited section must match the retail image and each unit's own hash.
 Switch entries must point into the same compiler object's code. A shared
 table earns data credit only when all its fragments link. A pooled constant
-must fit inside one linked data declaration and earns no duplicate credit.
+must have linked backing and earns no duplicate credit. The XA filename
+pool spans two adjacent declarations of 16 and 12 bytes.
 `iAnimateMenu` supplies two 100-byte switch tables. Neither the four-byte
 gap between them nor the compiler's trailing padding counts. Localized
 `TextInitialize` reads the last 16 bytes of `palAtlasParams` rather than
@@ -475,24 +481,22 @@ ByteMatch reports below.
 
 | Build | Linked code / scope (bytes) | Linked functions / scope | Linked initialized data / scope (bytes) |
 | --- | ---: | ---: | ---: |
-| English | 695,612 / 1,150,368 | 2,354 / 3,232 | 93,840 / 117,022 |
-| French | 696,836 / 1,149,804 | 2,357 / 3,232 | 93,732 / 116,914 |
-| German | 696,764 / 1,149,388 | 2,356 / 3,231 | 93,728 / 116,910 |
-| Italian | 696,836 / 1,149,804 | 2,357 / 3,232 | 93,732 / 116,914 |
-| Spanish | 696,836 / 1,149,804 | 2,357 / 3,232 | 93,732 / 116,914 |
+| English | 1,041,840 / 1,150,368 | 3,037 / 3,232 | 108,406 / 117,022 |
+| French | 1,041,276 / 1,149,804 | 3,037 / 3,232 | 108,298 / 116,914 |
+| German | 1,040,860 / 1,149,388 | 3,036 / 3,231 | 108,294 / 116,910 |
+| Italian | 1,041,276 / 1,149,804 | 3,037 / 3,232 | 108,298 / 116,914 |
+| Spanish | 1,041,276 / 1,149,804 | 3,037 / 3,232 | 108,298 / 116,914 |
 
 The code scope retains the published denominator, including five inherited
 `OBJ_SCEN.BNR` functions (3,032 bytes) that have no confirmed SF3 runtime.
-The linked totals include 64 packed functions (16,344 bytes) and 448 bytes
+The linked totals include 123 packed functions (69,976 bytes) and 448 bytes
 of initialized module data per build. The data scope excludes
 scripts and BSS but includes the 144 unrecovered camera bytes. Isolated
 matches, unlinked dependencies and alignment do not earn joint credit.
 
-All five builds still lack the complete message dispatch cycle. MAIN's
-`sysTable` needs INIT's `InitFunction_0A790`, which calls `SysPostMessage`
-back in MAIN. The dispatch table also needs AFRICA2's boulder callback,
-and the damage path needs ARENA1's `MultiPlayerDamageRadius`. Matching their
-addresses alone cannot establish those links.
+Excluding inherited SCEN and the unrecovered camera interval, each build
+still lacks 190 functions (105,496 bytes) and 6,888 initialized data bytes,
+including MENU and MENU2 dependencies.
 
 ## Current status
 

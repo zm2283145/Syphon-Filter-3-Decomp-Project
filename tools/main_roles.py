@@ -70,7 +70,7 @@ def qualify(objects, directory, *, init=False, title=False, placements=None, sto
         if title and old == "iTitleSetMode":
             if (obj.exports.get("iTitleCheat") != start or refs != [(0x7C, 4)]
                     or struct.unpack_from("<I", code, 0x7C)[0] != 0x0C000000
-                    or obj.imports.get("gCheatAvailableFlag") != 0x801223A4
+                    or obj.imports.get("gCheatAvailableFlag") != 0x801223A4 + storage_shift
                     or [(p, k) for sec, p, k, n in relocations(elf)
                         if sec == ".rel.text" and n == "gCheatAvailableFlag"] != [(0x48, 5), (0x4C, 6)]
                     or struct.unpack_from("<II", code, 0x48) != (0x3C020000, 0x90420000)):

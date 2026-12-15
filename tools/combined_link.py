@@ -1339,13 +1339,13 @@ def referenced_symbols(obj):
     return used
 
 
-def export_data_fields(units, exports):
+def export_data_fields(units, exports, *, shift=0):
     for unit in units:
         if unit.get("object") in ("MenuData_08D60", "Menu2Data_08888"):
             parents = (("D_8014F984", 24), ("D_8014FB44", 28)) if unit["object"] == "MenuData_08D60" else (
                 ("D_8014F46C", 7), ("D_8014F480", 24), ("D_8014F640", 20))
             for name, size in parents:
-                base = int(name[2:], 16)
+                base = int(name[2:], 16) + shift
                 if exports.get(name) != base or min(v for v in exports.values() if v > base) != base + size:
                     raise ValueError(f"Invalid menu data extent: {name}")
                 for field, offset in DATA_FIELDS[name].items():
@@ -1354,7 +1354,8 @@ def export_data_fields(units, exports):
         if unit.get("object") == "Title2Data_0BD68":
             for name, end in (("D_8015CCE4", 0x8015CD64), ("D_8015CF98", 0x8015CFE0),
                               ("D_8015D210", 0x8015D224)):
-                base = int(name[2:], 16)
+                base = int(name[2:], 16) + shift
+                end += shift
                 if (exports.get(name) != base or min((v for v in exports.values() if v > base),
                                                      default=unit["address"] + unit["size"]) != end):
                     raise ValueError(f"Invalid TITLE2 data extent: {name}")
@@ -1364,14 +1365,14 @@ def export_data_fields(units, exports):
                     exports[field] = base + offset
             continue
         if unit.get("object") == "TitleData_06498":
-            if (exports.get("D_80157434") != 0x80157434 or exports.get("D_801574B4") != 0x801574B4
-                    or exports.get("D_80157574") != 0x80157574 or "D_8015744C" in exports):
+            if (exports.get("D_80157434") != 0x80157434 + shift or exports.get("D_801574B4") != 0x801574B4 + shift
+                    or exports.get("D_80157574") != 0x80157574 + shift or "D_8015744C" in exports):
                 raise ValueError("Invalid TITLE mode descriptors")
             exports["D_8015744C"] = exports["D_80157434"] + DATA_FIELDS["D_80157434"]["D_8015744C"]
             continue
         if unit.get("object") == "InitData_100F0":
             # The callback increments the counter, then indexes 39 frame limits.
-            if (exports.get("D_8016EB78") != 0x8016EB78 or exports.get("D_8016EC18") != 0x8016EC18
+            if (exports.get("D_8016EB78") != 0x8016EB78 + shift or exports.get("D_8016EC18") != 0x8016EC18 + shift
                     or "D_8016EB7C" in exports):
                 raise ValueError("Invalid INIT loading frame table")
             exports["D_8016EB7C"] = exports["D_8016EB78"] + DATA_FIELDS["D_8016EB78"]["D_8016EB7C"]
@@ -1453,6 +1454,8 @@ def candidate(path, units, data=(), *, constraints=None, regional_rodata=None):
             return None
     if pool and regional_rodata:
         imports[pool[1]] = pool[0] - pool[2]
+        if pool[1] == "D_8010D724":
+            imports["D_8010D734"] = pool[0] + 16
         pool = pool[0]
     elif pool:
         owner, delta, _ = POOLS[pool]
@@ -2835,13 +2838,13 @@ def closed(objects, resident, aliases=None, *, gp=GP):
             del active[key]
 
 
-def share_vector(data, shoff, elf, address, *, model=False, pal=False):
+def share_vector(data, shoff, elf, address, *, model=False, pal=False, xa=False):
     """Retarget one local HI/LO pair to an external view, without touching .text."""
     sections = elf["sections"]
     indices = {s["name"]: i for i, s in enumerate(sections)}
     ro = indices[".rodata"]
     locals_ = [i for i, s in enumerate(elf["symbols"]) if s["section"] == ro]
-    if address == 0x8010D724:
+    if xa or address == 0x8010D724:
         trash, = [i for i in locals_ if elf["symbols"][i]["name"] == "trash.4"]
         if elf["symbols"][trash]["value"] != 16 or trash in referenced_symbols(elf):
             raise ValueError("Unexpected XA filename label")
@@ -2886,7 +2889,7 @@ def share_vector(data, shoff, elf, address, *, model=False, pal=False):
         for i in range(count):
             struct.pack_into("<I", data, pos + 8*i, 4*i)
         return
-    if address == 0x8010D724:
+    if xa or address == 0x8010D724:
         text = sections[indices[".text"]]["data"]
         if (sites != [0x38, 0x3C, 0xD4, 0xD8] or kinds != [5, 6, 5, 6]
                 or [struct.unpack_from("<H", text, site)[0] for site in sites] != [0, 0, 0, 16]):
@@ -2919,7 +2922,7 @@ def trimmed(obj):
     elif obj.table and obj.table.start in (0x8010E180, 0x8010B7EC):
         share_vector(data, shoff, elf, int(obj.units[0]["rdata_address"], 16), model=True)
     if obj.pool:
-        share_vector(data, shoff, elf, obj.pool)
+        share_vector(data, shoff, elf, obj.pool, xa="D_8010D734" in obj.imports)
     return data
 
 
@@ -3734,8 +3737,10 @@ def link(target, objects, resident, image, base, boundaries=None, *, gp=GP, modu
         end = start + size
         lines.append(f".u{start:X} {start:#x} : SUBALIGN(1) "
                      f"{{ {path.relative_to(ROOT).as_posix()}({section}) }}")
-    if target in ("TITLE", "TITLE2") and "mTitleModeTable" in definitions:
-        lines.append(title_leave.assignment(target, definitions))
+    if "mTitleModeTable" in definitions:
+        bank = target.split("_")[-1] if regional_layout is not None else target
+        shift = 0 if regional_layout is None else base - 0x80150950 - (32 if bank == "TITLE2" else 0)
+        lines.append(title_leave.assignment(bank, definitions, shift=shift))
     for name, (address, size) in runtime.items():
         lines.append(f".bss.{name} {address:#x} (NOLOAD) : {{ {name} = .; . += {size}; }}")
     for owner, views in fields.items():
