@@ -17,7 +17,14 @@ MAIN_ALIASES = {
     "OBJ_LSPT": {"pathContext": "gObjPathScaleVector"},
     "OBJ_PARA": {"sf3ObjParaModeTable": "mChuteStateFrames"},
     "OBJ_PATH": {"gPathData_80116D20": "gObjPathScaleVector"},
-    "OBJ_SNOW": {"sf3SnowActive": "D_80122578", "sf3SnowParticleGroup": "D_80122554"},
+    # ParticleInit clears the flags. The resident particle update and
+    # object messages consume the same group, wind vector and object ID.
+    "OBJ_SNOW": {"sf3SnowActive": "D_80122578", "sf3SnowParticleGroup": "D_80122554",
+                 "sf3SnowPrimary": "D_8012257C", "sf3SnowEnabled": "D_8012258C",
+                 "snowObjectID": "D_80122400", "particleWindX": "particleWind",
+                 "particleWindY": "D_80136924", "particleWindZ": "D_80136928"},
+    # The full 1376-byte MAIN fingerprint in bnr_module_scope matches this provider.
+    "OBJ_GEN": {"func_80083DA8": "NPCTakeShot"},
     "OBJ_TGT": {"pathContext": "gObjPathScaleVector"},
     "OBJ_VEH": {"sf3VehiclePathData": "gObjPathScaleVector"},
 }
@@ -28,6 +35,59 @@ def gp_references(path):
     return {elf["symbols"][info >> 8]["name"]
             for section in elf["sections"] if section["type"] == 9
             for _, info in struct.iter_unpack("<II", section["data"]) if info & 255 == 7}
+
+
+# Owner symbol, module-relative start and byte extent in the compiled data object.
+LOCAL_FIELDS = {
+    "OBJ_GEN": ("D_00000714", 0x714, 44, {"linkedObject": (0x738, 4), "linkIndex": (0x73C, 4)}),
+    "OBJ_INTR": ("D_000014B0", 0x14B0, 24, {"OBJ_INTR_D_14B0": (0x14B0, 24)}),
+    "OBJ_SNOW": ("D_00000DDC", 0xDDC, 64, {"snowInitialWind": (0xE00, 16)}),
+}
+
+
+def module_fields(module, obj, base):
+    """Keep interior references dependent on the real linked data declaration."""
+    owner, start, size, fields = LOCAL_FIELDS[module["id"]]
+    refs = {k: (v["offset"], v["size"]) for row in module["functions"]
+            for k, v in row.get("module_word_references", {}).items()}
+    if (obj.section != ".data" or obj.exports.get(owner) != base + start
+            or obj.start > base + start or obj.start + obj.size != base + start + size):
+        raise ValueError("Incorrect BNR data owner")
+    for name, (offset, width) in fields.items():
+        if (not start <= offset < offset + width <= start + size or name in obj.exports
+                or refs.get(name) != (offset, width)):
+            raise ValueError("Invalid BNR data field")
+    return {name: (owner, offset - start) for name, (offset, _) in fields.items()}
+
+
+def tail_storage(module, base, payload):
+    """Reserve only the zero storage evidenced by the module's own access sites."""
+    name = module["id"]
+    row, = [r for r in module["functions"] if r["file_offset"] == 0]
+    if name == "OBJ_GEN":
+        start, length = 0x740, 0x750
+        fields = {"steadyTicks": (0x748, 4)}
+    elif name == "OBJ_INTR":
+        start, length = 0x14C8, 0x1530
+        fields = {"OBJ_INTR_D_14C8": (0x14C8, 64), "OBJ_INTR_D_1528": (0x1528, 4)}
+    else:
+        raise ValueError("Unsupported BNR tail")
+    refs = row["module_word_references"]
+    if (start != sum(LOCAL_FIELDS[name][1:3]) or length != module["file_size"]
+            or any((refs[k]["offset"], refs[k]["size"]) != spec for k, spec in fields.items())
+            or payload is not None and (len(payload) != length or any(payload[start:]))):
+        raise ValueError("Invalid BNR zero storage")
+    if name == "OBJ_INTR":
+        # The second indexed list proves halfword access, not a capacity.
+        if (row["module_indexed_references"] != {"OBJ_INTR_D_14C8": 0x14C8, "OBJ_INTR_D_1508": 0x1508}
+                or match_bnr_modules.module_indexed_extents(module) != {0x14C8: 0x14CA, 0x1508: 0x150A}):
+            raise ValueError("Invalid indexed BNR storage")
+        fields["OBJ_INTR_D_1508"] = (0x1508, 2)
+        if payload is not None:
+            match_bnr_modules.verify_indexed_s7(module, payload)
+    if payload is not None:
+        match_bnr_modules.verify_module_word_references(row, payload[:row["size"]])
+    return {k: (base + offset, size) for k, (offset, size) in fields.items()}
 
 
 def module_objects(module, units, build, base, index, *, module_gp=False):
@@ -65,6 +125,10 @@ def module_objects(module, units, build, base, index, *, module_gp=False):
         obj = combined_link.candidate(path, parts)
         if obj is None or obj.table or obj.pool:
             raise ValueError(f"{path}: unsupported native object shape")
+        if module["id"] in LOCAL_FIELDS and parts[0]["kind"] == "data":
+            obj.module_fields = module_fields(module, obj, base)
+            for field, (owner, delta) in obj.module_fields.items():
+                obj.exports[field] = obj.exports[owner] + delta
         for unit in parts:
             if unit["kind"] == "code" and obj.exports.get(unit["function"]) != unit["address"]:
                 raise ValueError(f"{unit['name']}: bad native function export")
@@ -178,11 +242,12 @@ def link_modules(images, build, main, init):
         for index, base in enumerate(match_bnr_modules.LINK_BASES):
             # S7-relative relocations use this module's own proof base.
             # VEH callbacks must close against actual functions from the same bank.
-            local_gp = name in {"OBJ_SNOW", "OBJ_FNPC", "OBJ_VEH"}
+            local_gp = name in LOCAL_FIELDS or name in {"OBJ_FNPC", "OBJ_VEH"}
             objects = module_objects(module, owned, build, base, index, module_gp=local_gp)
             resident = providers_for(objects, module, main, init)
             options = {"gp": base} if local_gp else {}
-            storage = {"OBJ_SNOW": snow_storage, "OBJ_FNPC": fnpc_storage}.get(name)
+            storage = {"OBJ_SNOW": snow_storage, "OBJ_FNPC": fnpc_storage,
+                       "OBJ_GEN": tail_storage, "OBJ_INTR": tail_storage}.get(name)
             if storage:
                 options["module_storage"] = storage(module, base, payload)
             sections, _ = combined_link.link(f"BNR_{name}_{base:X}", objects, resident, payload, base, **options)

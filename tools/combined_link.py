@@ -1032,6 +1032,7 @@ class Object:
     imports: dict
     table: Table | None = None
     pool: int | None = None
+    module_fields: dict | None = None
 
 
 def menu_switches(obj, row, data, linked, entries):
@@ -3101,6 +3102,11 @@ def link(target, objects, resident, image, base, boundaries=None, *, gp=GP, modu
         if obj.pool:
             owner, delta, _ = POOLS[obj.pool]
             lines.append(f"pool_{obj.pool:X} = {owner} + {delta};")
+        for field, (owner, delta) in (obj.module_fields or {}).items():
+            if (not target.startswith("BNR_") or owner not in obj.exports
+                    or obj.exports.get(field) != obj.exports[owner] + delta):
+                raise ValueError("Invalid local module data field")
+            lines.append(f"{field} = {owner} + {delta};")
         for owner in obj.exports.keys() & DATA_FIELDS.keys():
             lines.extend(f"{name} = {owner} + {delta};" for name, delta in DATA_FIELDS[owner].items())
         definitions.update(obj.exports)

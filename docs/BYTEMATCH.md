@@ -90,8 +90,19 @@ bytes of MAIN code, 42,424 bytes of overlay code, 5,772 bytes of MAIN
 data and 1,216 bytes of INIT data. No previously complete units dropped.
 The collision link adds 1,664 MAIN code bytes. The animation and movement
 link adds another 5,468 and `SortGs` adds 4,728. The combined links cover
-954,640 of 1,150,036 code bytes, including 5,972 from the door link
-and 9,732 from the FNPC and vehicle dispatchers. Boot and gameplay remain unverified.
+962,360 of 1,150,036 code bytes, including 5,972 from the door link,
+9,732 from FNPC and VEH and 7,720 from GEN, INTR and SNOW. Boot and gameplay remain unverified.
+
+The GEN, INTR and SNOW dispatchers use fields in the compiled module
+data objects. GEN loads the last two words of its 44-byte block.
+INTR passes the address of a 24-byte message. SNOW copies the vector
+at module offset 0xE00 and writes the resident wind components.
+Each field stays attached to its defining object through the final link.
+GEN's counter and INTR's indexed lists and counter occupy zero-filled
+storage outside those declarations. The second INTR list proves an
+indexed halfword access without establishing a capacity. No new data
+bytes are counted. The GEN call at offset 1672 resolves to the existing
+MAIN function with the same 1,376-byte fingerprint as the module manifest.
 
 The FNPC dispatcher selects one of six 512-byte slots. It keeps
 two arrays of six 16-byte vectors, six heights and two alternating

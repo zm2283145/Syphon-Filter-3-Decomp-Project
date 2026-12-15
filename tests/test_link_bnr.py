@@ -26,6 +26,41 @@ class NativeBnrLinkTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "player selection"):
             door_actors(module, main)
 
+    def test_initialized_fields_follow_the_compiled_module_owner(self):
+        from link_bnr import bnr_modules, module_fields
+
+        module, = [m for m in bnr_modules() if m["id"] == "OBJ_GEN"]
+        for base in (0x80150000, 0x80170000):
+            data = Object(None, ".data", base + 0x714, 44, [], {"D_00000714": base + 0x714}, {})
+            fields = module_fields(module, data, base)
+            self.assertEqual(fields["linkedObject"], ("D_00000714", 36))
+            self.assertEqual(fields["linkIndex"], ("D_00000714", 40))
+            with self.assertRaisesRegex(ValueError, "owner"):
+                module_fields(module, data, base + 0x20000)
+            data.size -= 4
+            with self.assertRaisesRegex(ValueError, "owner"):
+                module_fields(module, data, base)
+            data.size += 4
+            data.exports.clear()
+            with self.assertRaisesRegex(ValueError, "owner"):
+                module_fields(module, data, base)
+
+    def test_bnr_tails_reject_nonzero_and_misplaced_fields(self):
+        from link_bnr import bnr_modules, tail_storage
+
+        for name, field, offset in (("OBJ_GEN", "steadyTicks", 0x748),
+                                     ("OBJ_INTR", "OBJ_INTR_D_1528", 0x1528)):
+            module, = [m for m in bnr_modules() if m["id"] == name]
+            base = 0x80170000
+            self.assertEqual(tail_storage(module, base, None)[field], (base + offset, 4))
+            payload = bytearray(module["file_size"])
+            payload[offset] = 1
+            with self.assertRaisesRegex(ValueError, "zero storage"):
+                tail_storage(module, base, payload)
+            module["functions"][0]["module_word_references"][field]["offset"] += 4
+            with self.assertRaisesRegex(ValueError, "zero storage"):
+                tail_storage(module, base, None)
+
     def test_fnpc_storage_rejects_wrong_extent_and_nonzero_tail(self):
         from link_bnr import bnr_modules, fnpc_storage
 
