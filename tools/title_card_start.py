@@ -62,8 +62,6 @@ def pointer_leaves(bank, objects, inputs):
 
     name = {"TITLE": "D_80156DE8", "TITLE2": "D_8015C6B8"}[bank]
     owner, = [o for o in objects if name in o.exports]
-    if owner in inputs:
-        return inputs
     elf = read_elf(owner.path)
     raw, = [s["data"] for s in elf["sections"] if s["name"] == ".data"]
     pointers = {name: ("D_8015E8B8",)}
@@ -81,6 +79,8 @@ def pointer_leaves(bank, objects, inputs):
                 or any(owner.exports.get(t, owner.imports.get(t)) != a for t, a in imports.items())
                 or not 0 <= offset <= owner.size - size or raw[offset:offset + size] != bytes(size)):
             raise ValueError(f"Invalid title pointer: {symbol}")
+        if owner in inputs:
+            continue
         path = BUILD / "sdk" / (symbol + ".o")
         write_data_elf(path, raw[offset:offset + size], symbol, relocations=[(p, t) for p, _, t in refs])
         # The intro loop dereferences entry 2 before testing the index.

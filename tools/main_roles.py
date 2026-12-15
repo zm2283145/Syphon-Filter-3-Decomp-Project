@@ -35,7 +35,8 @@ def qualify(objects, directory, *, init=False, title=False):
     if title:
         # Only the shared query reader uses TITLE2's mask spelling. In
         # TITLE the same name also denotes the memory card filename format.
-        rows = {0x80152408: ("D_80150E38", "D_80150B50", 0x80150B50)}
+        rows = {0x80152408: ("D_80150E38", "D_80150B50", 0x80150B50),
+                0x801564B4: ("iTitleSetMode", "iTitlePushMode", 0x80151AF4)}
     for start, (old, new, address) in rows.items():
         obj = by_start[start]
         elf = read_elf(obj.path)
@@ -44,7 +45,15 @@ def qualify(objects, directory, *, init=False, title=False):
                 or any(s["section"] for s in elf["symbols"] if s["name"] == old)):
             raise ValueError(f"Invalid external role for {start:#x}")
         code, = [s["data"] for s in elf["sections"] if s["name"] == ".text"]
-        if title:
+        if title and old == "iTitleSetMode":
+            if (obj.exports.get("iTitleCheat") != start or refs != [(0x7C, 4)]
+                    or struct.unpack_from("<I", code, 0x7C)[0] != 0x0C000000
+                    or obj.imports.get("gCheatAvailableFlag") != 0x801223A4
+                    or [(p, k) for sec, p, k, n in relocations(elf)
+                        if sec == ".rel.text" and n == "gCheatAvailableFlag"] != [(0x48, 5), (0x4C, 6)]
+                    or struct.unpack_from("<II", code, 0x48) != (0x3C020000, 0x90420000)):
+                raise ValueError("Incorrect TITLE cheat dispatch")
+        elif title:
             if (obj.exports.get("iQuery") != start or refs != [(0x1C, 5), (0x20, 6)]
                     or struct.unpack_from("<II", code, 0x1C) != (0x3C040000, 0x24840000)):
                 raise ValueError("Incorrect TITLE query mask")

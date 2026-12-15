@@ -64,6 +64,18 @@ TITLE_RUNTIME_TAIL = {
     "D_8015E708": (0x8015E708, 156 * 4),
 }
 
+def title_fields(runtime):
+    views = {}
+    for name, base, count, stride, first in (
+            ("mFilenameLetters", 0x80158DE0, 8, 4, 0),
+            ("D_80158F30", 0x80158F30, 15, 40, 1),
+            ("mTitleSelection", 0x8015E5C0, 12, 4, 8)):
+        if runtime.get(name) != (base, count * stride):
+            raise ValueError(f"Incorrect TITLE array: {name}")
+        views[name] = {f"D_{base + i * stride:08X}": i * stride for i in range(first, count)}
+    return views
+
+
 def query_text_fields(bank, runtime):
     """The query choices start at string 9. Both prompt wrappers use 133 and 134."""
     table = "D_8015E708"
@@ -72,7 +84,7 @@ def query_text_fields(bank, runtime):
     prefix = {"TITLE": "titleWindow", "TITLE2": "title2QueryText"}[bank]
     indices = (108, 116, 117, 118, 155)
     if bank == "TITLE":
-        indices += (7, 8, 10, 78, 85, 95, 106, 128, 129)
+        indices += (5, 7, 8, 10, 78, 85, 95, 106, 121, 122, 123, 124, 128, 129, 131, 153, 154)
     return {table: {**{f"D_{0x8015E708 + i * 4:08X}": i * 4 for i in indices},
                     "D_8015E72C": 9 * 4, "mStrings": 27 * 4,
                     prefix + "_8015E8E8": 120 * 4, "D_8015E910": 130 * 4,
@@ -220,6 +232,22 @@ ALIASES = {
         "mQueryType": "D_80157374",
         "mQueryCallback": "D_80157378",
         "title_055E8": "iLeaveQuery",
+        "title_03A30": "TitleFunction_03A30", "title_03BBC": "TitleFunction_03BBC",
+        "title_03D30": "TitleFunction_03D30", "title_03EC0": "iExecuteNamer",
+        "title_04028": "iExecuteNewGame", "title_04408": "iChangeChooser",
+        "title_045FC": "iChangeNamer", "title_04880": "iSetupChooser",
+        "title_04B28": "iSetupLevel", "title_04BFC": "iInitializeTitle",
+        "title_04F20": "iInitializeVideo", "title_050C0": "iUpdateTitle",
+        "title_05348": "iUpdateVideo", "title_05350": "iUpdateNewGame",
+        "title_05590": "iUpdateLevel", "titleContinueSaveInitialization": "iTitleSetupYesNo",
+        "mModes": "D_80157434", "titleItemCount_80157574": "D_80157574",
+        "titleSaveEntries_801573AC": "D_801573AC", "titleWord_80157374": "D_80157374",
+        "mNamerSprites": "D_801573A8", "mNamerLetters": "D_80150E48",
+        "TitleCallee_800AAC44": "TextSetStringIntensity", "TitleCallee_801540FC": "iSetTextRect",
+        "gCheatModeFlags": "gCheatInfo", "gCheatAvailableFlag": "D_801223A4",
+        "EGSMenuSetItem": "SysPlaySong", "iPrepareCheat": "TitleScreenDone",
+        "func_80156328": "TitleFunction_059D8", "func_80156548": "iTitleJoystick",
+        "func_800C54EC": "PlasmaRun", "func_80153ABC": "TitleFunction_0316C",
         **title_save_fields.VIEWS,
         "titleMode_8015741C": "D_8015741C",
         "TitleCallee_80064664": "InterfaceSetupBorder",

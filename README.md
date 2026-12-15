@@ -23,8 +23,8 @@ does not yet produce a bootable game.**
 The default report covers native code and data. All 117,014 native data
 bytes match (100%), including 144 bytes of
 [accepted opaque storage](docs/DATA.md#opaque-us-read-only-span).
-The combined build links 103,178 native data bytes (88.18%) and
-1,050,380 code bytes (91.33%). The
+The combined build links 105,330 native data bytes (90.01%) and
+1,055,544 code bytes (91.78%). The
 [full retail view](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project/SCUS_946.40_RETAIL) also tracks
 19 interpreted scripts. All 145,916 script bytes assemble exactly.
 

@@ -67,17 +67,6 @@ LEAVES = {
               ("D_8014F1E8", 2, True), ("D_8014F1EA", 2, True),
               ("D_8014F45C", 4, True), ("D_8014F460", 4, True),
               ("mPresetControllerConfiguration", 20, True), ("D_8014F4E0", 4, True), ("D_8014F1EC", 4, True)),
-    "TITLE": (("mFileHeader", 512, True),
-              ("D_80157138", 464, True), ("D_80157308", 8, True), ("D_80157310", 40, True),
-              ("D_80157358", 4, True), ("D_80157368", 4, True), ("D_8015736C", 8, True),
-              ("D_80157374", 4, True), ("D_80157378", 4, True),
-              ("D_8015763C", 4, True), ("D_801573A8", 4, True),
-              ("D_80157424", 8, True),
-              ("D_8015742C", 4, True), ("D_80157430", 4, True), ("D_8015741C", 4, True), ("D_80157418", 4, True),
-              ("D_80157420", 4, True),
-              # All six 24-byte records selected by iTitleStart.
-              ("D_80156E5C", 24, True), ("D_80156E74", 24, True),
-              ("D_80156E8C", 48, True), ("D_80156EBC", 48, True)),
     "TITLE2": (
                ("D_80150ED4", 24, False), ("D_80150EEC", 16, False), ("D_801510E8", 4, False),
                ("D_8015106C", 24, False), ("mFileHeader", 512, True), ("D_8015C794", 4, True),

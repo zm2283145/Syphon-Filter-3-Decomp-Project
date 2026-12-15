@@ -67,6 +67,21 @@ class CombinedLinkTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "query mask"):
                 main_roles.qualify([query], Path(folder), title=True)
 
+    def test_title_chooser_requires_full_directory_and_mode_rows(self):
+        from standalone_link_bindings import title_fields
+        runtime = title_storage({"sf_sys_title_overlay_end_80159188": 0x80159188,
+                                 "sf3_heap_origin": 0x8015E978})
+        fields = title_fields(runtime)
+        self.assertEqual(fields["D_80158F30"]["D_80159160"], 14 * 40)
+        with self.assertRaisesRegex(ValueError, "TITLE array"):
+            title_fields({**runtime, "D_80158F30": (0x80158F30, 14 * 40)})
+        modes = {"D_80157434": 0x80157434, "D_801574B4": 0x801574B4, "D_80157574": 0x80157574}
+        owner = [{"object": "TitleData_06498"}]
+        with self.assertRaisesRegex(ValueError, "mode descriptors"):
+            export_data_fields(owner, {**modes, "D_801574B4": 0x801574B8})
+        export_data_fields(owner, modes)
+        self.assertEqual(modes["D_8015744C"], 0x8015744C)
+
     def test_title_queries_require_their_own_state_and_text(self):
         from standalone_link_bindings import ALIASES, query_text_fields
 
@@ -74,9 +89,12 @@ class CombinedLinkTests(unittest.TestCase):
         for bank, kind, prompt in (("TITLE", 0x80157374, "titleWindow"),
                                    ("TITLE2", 0x8015CC24, "title2QueryText")):
             fields = query_text_fields(bank, storage)["D_8015E708"]
-            extra = {"D_8015E724": 28, "D_8015E728": 32, "D_8015E730": 40,
+            extra = {"D_8015E71C": 20, "D_8015E724": 28, "D_8015E728": 32, "D_8015E730": 40,
                      "D_8015E840": 312, "D_8015E85C": 340, "D_8015E884": 380,
-                     "D_8015E8B0": 424, "D_8015E908": 512, "D_8015E90C": 516} if bank == "TITLE" else {}
+                     "D_8015E8B0": 424, "D_8015E8EC": 484, "D_8015E8F0": 488,
+                     "D_8015E8F4": 492, "D_8015E8F8": 496, "D_8015E908": 512,
+                     "D_8015E90C": 516, "D_8015E914": 524, "D_8015E96C": 612,
+                     "D_8015E970": 616} if bank == "TITLE" else {}
             self.assertEqual(fields, {**extra, "D_8015E8B8": 432, "D_8015E8D8": 464, "D_8015E8DC": 468,
                                       "D_8015E8E0": 472, "D_8015E974": 620,
                                       "D_8015E72C": 36, "mStrings": 108,

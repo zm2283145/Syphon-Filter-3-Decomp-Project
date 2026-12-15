@@ -10,7 +10,7 @@ excludes only those 19 bytecode files from the native upload. The
 [full retail view](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project/SCUS_946.40_RETAIL) retains all 4,680 units.
 Both views describe the same build. Never add their totals. The data
 denominator for linking changes from 262,930 to 117,014 bytes. Each view
-contains the same 103,178 linked data bytes and 4,447 linked units.
+contains the same 105,330 linked data bytes and 4,462 linked units.
 The 144 [accepted opaque bytes](DATA.md#opaque-us-read-only-span) also
 link in a file-backed MAIN section. Both reports count the inherited
 `OBJ_SCEN` module once for matching (3,032 code and 1,584 data bytes).
@@ -101,7 +101,7 @@ bytes of MAIN code, 42,424 bytes of overlay code, 5,772 bytes of MAIN
 data and 1,216 bytes of INIT data. No previously complete units dropped.
 The collision link adds 1,664 MAIN code bytes. The animation and movement
 link adds another 5,468 and `SortGs` adds 4,728. The combined links cover
-1,050,380 of 1,150,036 code bytes, including 5,972 from the door link,
+1,055,544 of 1,150,036 code bytes, including 5,972 from the door link,
 9,732 from FNPC and VEH, 7,720 from GEN, INTR and SNOW, 8,112 from PARA
 followed by 3,260 from EFX, ROT and LDET and 1,800 from BEAM, SNKF and INIT.
 The demo and level inputs add 5,328 code bytes in five units. The two
@@ -140,6 +140,13 @@ bytes. The link combines the compiled literals, sprite pointers and switch
 tables into two read-only units of 1,322 and 36 bytes. Each unit must cover
 its entire original range and match its own hash. Neither the six-byte gap
 between them nor assembler fill counts.
+
+The remaining TITLE routines add 5,164 code bytes. Their mode callbacks
+link against the original 2,152-byte writable object, including all 15
+directory pointers and eight filename slots. The cheat handler calls
+`iTitlePushMode` at `0x80151AF4` despite the local `iTitleSetMode` name.
+Only that caller's undefined symbol changes; other calls still resolve
+to the actual setter at `0x80151A08`.
 Boot and gameplay remain unverified.
 
 Both title banks populate 156 text pointers. Query setup takes the address

@@ -213,6 +213,7 @@ RUNTIME = {
     "gNightVisionGobjID": (0x80122398, 2),
     "gHanLvlHogFile": (0x8012239C, 4),
     "mSndListenAtCamera": (0x801223A0, 1),
+    "D_801223A4": (0x801223A4, 1),
     "gTerrSectorCount": (0x801223B0, 4),
     "gNPCGeneratorCount": (0x801223B4, 4),
     "gSystemTick": (0x801223B8, 4),
@@ -1106,6 +1107,7 @@ POOLS = {
 }
 DATA_FIELDS = {
     "D_8016EB78": {"D_8016EB7C": 4},
+    "D_80157434": {"D_8015744C": 24},
     "mProbTable": {"Sf3TargetResultRole": 0x4E},
     "sysTable": {"D_8010F340": 4},
     "gImageColors": {"D_8010F0AC": 4},
@@ -1292,6 +1294,12 @@ def referenced_symbols(obj):
 
 def export_data_fields(units, exports):
     for unit in units:
+        if unit.get("object") == "TitleData_06498":
+            if (exports.get("D_80157434") != 0x80157434 or exports.get("D_801574B4") != 0x801574B4
+                    or exports.get("D_80157574") != 0x80157574 or "D_8015744C" in exports):
+                raise ValueError("Invalid TITLE mode descriptors")
+            exports["D_8015744C"] = exports["D_80157434"] + DATA_FIELDS["D_80157434"]["D_8015744C"]
+            continue
         if unit.get("object") == "InitData_100F0":
             # The callback increments the counter, then indexes 39 frame limits.
             if (exports.get("D_8016EB78") != 0x8016EB78 or exports.get("D_8016EC18") != 0x8016EC18
@@ -3409,7 +3417,7 @@ def link(target, objects, resident, image, base, boundaries=None, *, gp=GP, modu
         definitions.update(standalone_link_bindings.title2_fields(runtime))
     if target == "TITLE":
         views = title_save_fields.corners(target, objects, runtime)
-        fields = {**fields, **views}
+        fields = {**fields, **views, **standalone_link_bindings.title_fields(runtime)}
     if target in ("MENU", "MENU2"):
         fields = standalone_link_bindings.menu_fields(target, runtime)
     if target in ("TITLE", "TITLE2"):
@@ -3426,12 +3434,11 @@ def link(target, objects, resident, image, base, boundaries=None, *, gp=GP, modu
     fragments = []
     if target == "TITLE":
         inputs, fragments = title_rodata.prepare(objects)
-        inputs = overlay_literals.independent_leaves(target, inputs, group)
     else:
         inputs = objects if target == "INIT" else overlay_literals.independent_leaves(target, objects, group)
     if target in ("TITLE", "TITLE2"):
-        inputs = title_leave.prepare(target, objects, inputs, runtime)
         inputs = title_card_start.pointer_leaves(target, objects, inputs)
+        inputs = title_leave.prepare(target, objects, inputs, runtime)
         if target == "TITLE2":
             inputs = title2_names.extract(objects, inputs)
     if inputs is not objects:
