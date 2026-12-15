@@ -840,6 +840,13 @@ class CombinedLinkTests(unittest.TestCase):
         self.assertEqual(init_imports(main, init, {"missing": 52}, {}), {})
         self.assertEqual(init_imports(main, [obj(32, "other", {})], {}, {}), {})
 
+    def test_regional_init_cycle_uses_its_own_gp_and_storage(self):
+        main = [obj(8, "SysPostMessage", {"InitFunction_0A790": 32, "_gp": 64})]
+        init = [obj(32, "InitFunction_0A790", {"SysPostMessage": 8, "CameraGlobal0": 48, "_gp": 64})]
+        for gp, address in ((64, 48), (68, 48), (64, 52)):
+            edges = init_imports(main, init, {}, {}, gp=gp, init_storage={"CameraGlobal0": address})
+            self.assertEqual(edges, {"InitFunction_0A790": 32} if (gp, address) == (64, 48) else {})
+
     def test_boulder_cycle_needs_selected_bank_and_both_init_exports(self):
         main = [obj(8, "gDispatchFunctions", {"D_80150998": 0x80150998}),
                 obj(16, "SysPostMessage", {"gDispatchFunctions": 8})]

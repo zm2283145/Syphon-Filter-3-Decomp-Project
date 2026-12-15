@@ -3250,7 +3250,8 @@ def init_runtime_symbols():
     return symbols
 
 
-def init_imports(main, init, resident, aliases, africa2=(), arena1=(), *, playback=None, level_entries=None):
+def init_imports(main, init, resident, aliases, africa2=(), arena1=(), *, playback=None, level_entries=None,
+                 gp=GP, init_storage=None):
     """Keep reverse edges only when all participating images close together."""
     def exports(group):
         return {name: address for obj in group for name, address in obj.exports.items()}
@@ -3267,11 +3268,11 @@ def init_imports(main, init, resident, aliases, africa2=(), arena1=(), *, playba
         edges["D_80150998"] = 0x80150998
     edges.update(arena1_bindings.imports(exports(arena1)))
     while edges:
-        group = closed(main, {**resident, **(playback or {}), **edges}, aliases)
+        group = closed(main, {**resident, **(playback or {}), **edges}, aliases, gp=gp)
         providers = {**resident, **exports(group)}
         providers.update({alias: providers[owner] for alias, owner in aliases.items() if owner in providers})
-        runtime = init_runtime_symbols()
-        linked = closed(init, {**providers, **runtime, **(level_entries or {})}, INIT_ALIASES)
+        runtime = init_runtime_symbols() if init_storage is None else init_storage
+        linked = closed(init, {**providers, **runtime, **(level_entries or {})}, INIT_ALIASES, gp=gp)
         available = imports(linked)
         if arena1_bindings.IMPORTS.keys() & edges.keys():
             views = (arena1_bindings.fields(arena1, providers)

@@ -440,24 +440,32 @@ def build(version, root, manifest, groups, banks, routines, counter, disc_root):
         objects[file].append(obj)
     for file, obj in data_inputs(version, files["MAIN"][1]):
         objects[file].append(obj)
-    resident = {}
+    gp = int(version["runtime_gp"], 16)
+    bounds = boundaries(version, files)
+    layouts = {f: overlay_layout(scopes[f], original.get(f), base, image)
+               for f, (base, image) in files.items() if f != "MAIN"}
+    runtime, fields, aliases = layouts["MAIN"] = main_layout(version, skips, objects["MAIN"])
+    objects["MAIN"].extend(sdk_inputs(version, files["MAIN"][1], runtime, objects["MAIN"], routines, counter))
+    providers = joint.runtime_symbols(runtime, fields)
+    providers.update({name: address for name, (address, _) in bounds.items()})
+    init_file = "BIN/INIT.OVL"
+    reverse = joint.init_imports(objects["MAIN"], objects[init_file], providers, aliases, gp=gp,
+                                 init_storage=joint.runtime_symbols(*layouts[init_file][:2]))
+    resident = reverse
     init = {}
     credited = {}
     for file, (base, image) in files.items():
         bank = Path(file).stem
-        if file == "MAIN":
-            layout = main_layout(version, skips, objects[file])
-            objects[file].extend(sdk_inputs(version, image, layout[0], objects[file], routines, counter))
-        else:
-            layout = overlay_layout(scopes[file], original.get(file), base, image)
-        bounds = boundaries(version, files) if file == "MAIN" else None
         names, exports = joint.link(version["build"] + "_" + bank, objects[file], resident,
-                                    image, base, bounds, gp=int(version["runtime_gp"], 16),
-                                    regional_layout=layout, pools=pools[file])
+                                    image, base, bounds if file == "MAIN" else None, gp=gp,
+                                    regional_layout=layouts[file], pools=pools[file])
         if file == "MAIN":
             resident = exports
         elif bank == "INIT":
             init = exports
+            for role, address in reverse.items():
+                if init.get(joint.INIT_IMPORTS[role]) != address:
+                    raise ValueError(f"Unresolved PAL INIT provider: {role}")
         for obj in objects[file]:
             for u in obj.units:
                 if u["name"] in names:

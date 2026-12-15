@@ -413,7 +413,8 @@ proof bases (`0x80150000` and `0x80170000`) must yield the same linked units.
 Each module counts once, regardless of repeated placements.
 
 The linker checks each file's hash, derives startup storage from that executable
-and links MAIN before its separate overlay banks. An isolated symbol address
+and resolves MAIN and INIT callbacks together before linking their separate
+images. Every reverse import must survive the final INIT link. An isolated symbol address
 constrains an import; it cannot supply a missing definition. The PAL counter
 section sits at `CD_read_dma_mode + 0x8C`, shifting the later video and CDREAD
 fields by 32 bytes but leaving direct DMA mode references unchanged. GPU and CD
@@ -440,11 +441,11 @@ ByteMatch reports below.
 
 | Build | Linked code / scope (bytes) | Linked functions / scope | Linked initialized data / scope (bytes) |
 | --- | ---: | ---: | ---: |
-| English | 632,628 / 1,150,368 | 2,161 / 3,232 | 91,984 / 117,022 |
-| French | 632,032 / 1,149,804 | 2,160 / 3,232 | 91,876 / 116,914 |
-| German | 631,960 / 1,149,388 | 2,159 / 3,231 | 91,872 / 116,910 |
-| Italian | 632,032 / 1,149,804 | 2,160 / 3,232 | 91,876 / 116,914 |
-| Spanish | 632,032 / 1,149,804 | 2,160 / 3,232 | 91,876 / 116,914 |
+| English | 634,240 / 1,150,368 | 2,167 / 3,232 | 91,984 / 117,022 |
+| French | 633,644 / 1,149,804 | 2,166 / 3,232 | 91,876 / 116,914 |
+| German | 633,572 / 1,149,388 | 2,165 / 3,231 | 91,872 / 116,910 |
+| Italian | 633,644 / 1,149,804 | 2,166 / 3,232 | 91,876 / 116,914 |
+| Spanish | 633,644 / 1,149,804 | 2,166 / 3,232 | 91,876 / 116,914 |
 
 The code scope retains the published denominator, including five inherited
 `OBJ_SCEN.BNR` functions (3,032 bytes) that have no confirmed SF3 runtime.
