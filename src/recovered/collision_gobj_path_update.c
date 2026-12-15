@@ -1,5 +1,6 @@
 #include "sf3/recovered.h"
 #include "sf3/movement_position.h"
+#include "sf3/path_update.h"
 
 /* iCollisionGobjBasicUpdate_Path: SYPHON.MAP name by position (SF2 prototype 0x8008E424, same 912-byte size). */
 
@@ -36,17 +37,24 @@ typedef struct SfPuGobj {
     SfPuCollision *collision_0c;
 } SfPuGobj;
 
-extern void iCollisionGobjBasicUpdate_PathLegUpdate();
-extern void iCollisionGobjBasicUpdate_PathPhysics(SfPuGobj *gobj, SfPuCollision *coll, SfPuLeg *leg, int32_t arg);
-extern void MovementGobjUpdateVelocity(SfPuGobj *gobj, int32_t a, int32_t b);
-extern void iCollisionGobjBasicUpdate_PathMovement(SfPuGobj *gobj, SfPuCollision *coll, uint8_t active, int32_t *point,
-                                                   int32_t *dist);
-extern void iCollisionGobjBasicUpdate_PathCollision(SfPuGobj *gobj, SfPuCollision *coll, SfPuLeg *leg, int32_t *point);
-extern void iCollisionGobjUpdateFallState(SfPuGobj *gobj);
-extern void iCollisionGobjBasicUpdateInAir(SfPuGobj *gobj, int32_t dist);
-extern void iCollisionGobjUpdateRotation(SfPuGobj *gobj);
+struct PathOwner;
+struct PathSegment;
+struct SfPmGobj;
+struct SfPmCollision;
+struct SfPcGobj;
+struct SfPcCollision;
+struct SfPcLeg;
+extern void iCollisionGobjBasicUpdate_PathLegUpdate(void *, struct PathOwner *, struct PathSegment *, uint8_t, SfPathVector *);
+extern void iCollisionGobjBasicUpdate_PathPhysics(uint8_t *, uint8_t *, uint8_t *, struct SfPathVector *);
+extern void MovementGobjUpdateVelocity(char *gobj, uint8_t a, uint8_t b);
+extern void iCollisionGobjBasicUpdate_PathMovement(struct SfPmGobj *, struct SfPmCollision *, uint8_t, int32_t *, int32_t *);
+extern void iCollisionGobjBasicUpdate_PathCollision(struct SfPcGobj *, struct SfPcCollision *, struct SfPcLeg *, int32_t *);
+extern int32_t iCollisionGobjUpdateFallState(uint8_t *gobj);
+extern void iCollisionGobjBasicUpdateInAir(uint8_t *gobj, int32_t dist);
+extern void iCollisionGobjUpdateRotation(uint8_t *gobj);
 
-void iCollisionGobjBasicUpdate_Path(SfPuGobj *gobj, SfPuCollision *coll, int32_t *point, int32_t arg, uint8_t project)
+void iCollisionGobjBasicUpdate_Path(struct SfPuGobj *gobj, struct SfPuCollision *coll,
+                                    SfPathVector *point, SfPathVector *motion, uint8_t project)
 {
     int32_t dist;
     uint8_t active;
@@ -60,13 +68,15 @@ void iCollisionGobjBasicUpdate_Path(SfPuGobj *gobj, SfPuCollision *coll, int32_t
         active = type != 0;
     leg = (SfPuLeg *)coll->work_158;
     if (leg->flags_40 & 0x40)
-        iCollisionGobjBasicUpdate_PathLegUpdate(gobj, coll, leg, active, point);
-    iCollisionGobjBasicUpdate_PathPhysics(gobj, coll, leg, arg);
-    MovementGobjUpdateVelocity(gobj, 1, 0);
-    iCollisionGobjBasicUpdate_PathMovement(gobj, coll, active, point, &dist);
+        iCollisionGobjBasicUpdate_PathLegUpdate(gobj, (struct PathOwner *)coll, (struct PathSegment *)leg,
+                                                active, point);
+    iCollisionGobjBasicUpdate_PathPhysics((uint8_t *)gobj, (uint8_t *)coll, (uint8_t *)leg, motion);
+    MovementGobjUpdateVelocity((char *)gobj, 1, 0);
+    iCollisionGobjBasicUpdate_PathMovement((struct SfPmGobj *)gobj, (struct SfPmCollision *)coll, active, &point->vx, &dist);
     leg->flags_40 &= ~4;
     if (active && type == 3)
-        iCollisionGobjBasicUpdate_PathCollision(gobj, coll, leg, point);
+        iCollisionGobjBasicUpdate_PathCollision((struct SfPcGobj *)gobj, (struct SfPcCollision *)coll,
+                                                (struct SfPcLeg *)leg, &point->vx);
     MovementGobjUpdatePosition((uint8_t *)gobj, 1, 0);
     {
     SfPuVec a;
@@ -84,18 +94,18 @@ void iCollisionGobjBasicUpdate_Path(SfPuGobj *gobj, SfPuCollision *coll, int32_t
     (void)end; /* Retail copies the endpoint but uses only the normal below. */
     normal = *(SfPuVec *)(work + 136);
     pos = gobj->collision_0c->pos_00;
-    delta.x = b.x - a.x;
-    delta.y = b.y - a.y;
-    delta.z = b.z - a.z;
+    delta.x = (int32_t)((uint32_t)b.x - a.x);
+    delta.y = (int32_t)((uint32_t)b.y - a.y);
+    delta.z = (int32_t)((uint32_t)b.z - a.z);
     if (delta.x == 0 && delta.z == 0) {
         y = a.y;
         if (b.y < y)
             y = b.y;
     } else {
         if (__builtin_abs(delta.x) > __builtin_abs(delta.z))
-            y = a.y + delta.y * (pos.x - a.x) / delta.x;
+            y = (int32_t)((uint32_t)a.y + (int32_t)(delta.y * ((uint32_t)pos.x - a.x)) / delta.x);
         else
-            y = a.y + delta.y * (pos.z - a.z) / delta.z;
+            y = (int32_t)((uint32_t)a.y + (int32_t)(delta.y * ((uint32_t)pos.z - a.z)) / delta.z);
     }
     if (y < -32767)
         y = -32767;
@@ -110,7 +120,7 @@ void iCollisionGobjBasicUpdate_Path(SfPuGobj *gobj, SfPuCollision *coll, int32_t
         }
     }
     }
-    iCollisionGobjUpdateFallState(gobj);
-    iCollisionGobjBasicUpdateInAir(gobj, dist);
-    iCollisionGobjUpdateRotation(gobj);
+    iCollisionGobjUpdateFallState((uint8_t *)gobj);
+    iCollisionGobjBasicUpdateInAir((uint8_t *)gobj, dist);
+    iCollisionGobjUpdateRotation((uint8_t *)gobj);
 }

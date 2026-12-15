@@ -4,7 +4,7 @@
 
 void FogFlashlightOff(void)
 {
-    extern char gFogFlashlight[];
-    extern void EGSDisplayFlashlightOff(void *light);
+    extern uint32_t gFogFlashlight[];
+    extern uint32_t EGSDisplayFlashlightOff(uint32_t *light);
     EGSDisplayFlashlightOff(gFogFlashlight);
 }

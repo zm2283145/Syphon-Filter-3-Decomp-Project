@@ -295,6 +295,8 @@ RUNTIME = {
     "gHAnimationArray": (0x80122908, 14 * 172),
     "gOtbl": (0x80123270, 10 * 20),
     "gPointSourceArray": (0x80123338, 10 * 44),
+    # EGSDisplayFlashlightInit writes words 0..7 and 19 down through 16.
+    "gFogFlashlight": (0x80123510, 20 * 4),
     "sf_view_flag_801235B0": (0x801235B0, 80),
     "sf_ws_matrix_80123600": (0x80123600, 32),
     "sf_ws_matrix_80123640": (0x80123640, 32),
@@ -465,6 +467,8 @@ RUNTIME = {
     "mStringCache": (0x8013B878, 64 * 28),
     "mWindowList": (0x8013BF78, 8 * 24),
     "gUseMsgs": (0x8013C078, 42 * 4 * 4),
+    # StringInitMessages clears two (message, key) pairs, ending at gStringTable.
+    "mStringSubObjectiveInfo": (0x8013C318, 2 * 8),
     "gStringTable": (0x8013C328, 36 * 4),
     "D_8013C3B8": (0x8013C3B8, 39 * 4),
     "gLockedStringTable": (0x8013C454, 0x14 + 4 * 4),
@@ -599,6 +603,9 @@ RUNTIME_FIELDS = {
     },
 }
 ALIASES = {
+    "iCollisionGobjBasicUpdate_PathLegUpdate": "sf_func_80094670",
+    "iObjectBeamSetLensFlare": "MultiPlayerLensFlare",
+
     "sf3_friendly_word": "gFaceListPreparedCount",
     "initWord_80121A80": "sf3_infrared_active",
     "D_8012A574": "gPlayerInfo",

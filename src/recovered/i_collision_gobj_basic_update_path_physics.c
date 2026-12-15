@@ -3,14 +3,13 @@
  * relocates the zero-vector global (0x8010D760) and EGSGeometry_VectorAlignAlongPlane. Camera-relative push vector:
  * right/forward axes from the camera matrix scaled by the stick input, projected onto the ground plane, plus the
  * 0xCCCC/0x19998 push strength. The first scaled component is stored through an int pointer to the vector (a plain
- * C type pun); that non-struct store is what lets retail schedule it after the following in->x reload. */
-#include <stdint.h>
+ * C type pun); that non-struct store is what lets retail schedule it after the following in->vx reload. */
+#include "sf3/path_update.h"
 
 typedef struct { int32_t x, y, z, pad; } SfP2Vec;
-typedef struct { int32_t x, y, z; } SfP2In;
 typedef struct { SfP2Vec p; SfP2Vec n; } SfP2Plane;
 
-void iCollisionGobjBasicUpdate_PathPhysics(uint8_t *obj, uint8_t *ctl, uint8_t *st, SfP2In *in)
+void iCollisionGobjBasicUpdate_PathPhysics(uint8_t *obj, uint8_t *ctl, uint8_t *st, SfPathVector *in)
 {
     extern int32_t EGSMathFIXMul(int32_t a, int32_t b);
     auto inline uint32_t iBitArrayTestBits(uint32_t *bits, int32_t index)
@@ -53,8 +52,8 @@ void iCollisionGobjBasicUpdate_PathPhysics(uint8_t *obj, uint8_t *ctl, uint8_t *
     acc = sf_pathPhysicsBias_8010D760;
     pl = *(SfP2Plane *)(*(uint8_t **)(ctl + 344) + 120);
     if (*(uint32_t *)(*(uint8_t **)(obj + 12) + 340) & 0x40000) {
-        in->z -= *(int32_t *)(st + 236);
-        in->y -= *(int32_t *)(st + 240);
+        in->vz -= *(int32_t *)(st + 236);
+        in->vy -= *(int32_t *)(st + 240);
         m = *(int16_t **)(*(uint8_t **)(obj + 8) + 12);
         right.x = m[2];
         right.y = m[5];
@@ -63,18 +62,18 @@ void iCollisionGobjBasicUpdate_PathPhysics(uint8_t *obj, uint8_t *ctl, uint8_t *
         fwd.y = 0;
         fwd.z = -right.x;
         fwd.x = right.z;
-        if (in->x != 0) {
-            *(int32_t *)&t = EGSMathFIXMul(fwd.x, in->x);
-            t.y = EGSMathFIXMul(fwd.y, in->x);
-            t.z = EGSMathFIXMul(fwd.z, in->x);
+        if (in->vx != 0) {
+            *(int32_t *)&t = EGSMathFIXMul(fwd.x, in->vx);
+            t.y = EGSMathFIXMul(fwd.y, in->vx);
+            t.z = EGSMathFIXMul(fwd.z, in->vx);
             acc.x += t.x;
             acc.y += t.y;
             acc.z += t.z;
         }
-        if (in->z != 0) {
-            *(int32_t *)&t = EGSMathFIXMul(right.x, in->z);
-            t.y = EGSMathFIXMul(right.y, in->z);
-            t.z = EGSMathFIXMul(right.z, in->z);
+        if (in->vz != 0) {
+            *(int32_t *)&t = EGSMathFIXMul(right.x, in->vz);
+            t.y = EGSMathFIXMul(right.y, in->vz);
+            t.z = EGSMathFIXMul(right.z, in->vz);
             acc.x += t.x;
             acc.y += t.y;
             acc.z += t.z;
@@ -90,7 +89,7 @@ void iCollisionGobjBasicUpdate_PathPhysics(uint8_t *obj, uint8_t *ctl, uint8_t *
         } else {
             EGSGeometry_VectorAlignAlongPlane(&acc, &pl.n, &acc);
         }
-        acc.y += in->y;
+        acc.y += in->vy;
     }
     fwd = *(SfP2Vec *)(ctl + 96);
     acc.x += fwd.x;

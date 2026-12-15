@@ -1,13 +1,13 @@
-typedef int int32_t; typedef short int16_t; typedef unsigned short uint16_t; typedef unsigned char uint8_t; typedef unsigned int uint32_t;
+#include "sf3/path_update.h"
 
 /* SF3 MAIN 0x80094670 (792 bytes). Unnamed in the SF2 prototype map. Fresh C from the SF3 disassembly: updates a
  * segment against its owner's surface plane (vector helpers at 0x800F3E18, 0x80010B14, 0x80027D88, 0x800231BC).
  * Whole function rebuilds byte-exact. */
-typedef struct { int32_t vx, vy, vz, pad; } VECTOR;
+typedef SfPathVector VECTOR;
 typedef struct { VECTOR pt; VECTOR n; } Plane;
 typedef struct { uint8_t pad[0x78]; Plane pl; } Surf;
-typedef struct { uint8_t pad[0x158]; Surf *surf; } Owner;
-typedef struct {
+typedef struct PathOwner { uint8_t pad[0x158]; Surf *surf; } Owner;
+typedef struct PathSegment {
     uint8_t pad[0x40];
     uint32_t f0 : 1;
     uint32_t hit : 1;
@@ -49,9 +49,9 @@ void sf_func_80094670(void *unused, Owner *owner, Seg *seg, uint8_t test, VECTOR
 
     a = seg->a;
     b = seg->b;
-    d.vx = b.vx - a.vx;
-    d.vy = b.vy - a.vy;
-    d.vz = b.vz - a.vz;
+    d.vx = (int32_t)((uint32_t)b.vx - a.vx);
+    d.vy = (int32_t)((uint32_t)b.vy - a.vy);
+    d.vz = (int32_t)((uint32_t)b.vz - a.vz);
     if (d.vx == 0 && d.vz == 0) {
         pl.n.vy = 0x1000;
         pl.n.vx = 0;
@@ -65,7 +65,7 @@ void sf_func_80094670(void *unused, Owner *owner, Seg *seg, uint8_t test, VECTOR
     } else {
         t.vx = d.vz;
         t.vy = 0;
-        t.vz = -d.vx;
+        t.vz = (int32_t)(0u - (uint32_t)d.vx);
         func_800F3E18(&d, &t, &pl.n);
         func_80010B14(&pl.n, &pl.n);
         func_80027D88(&a, ref, &da);
@@ -87,7 +87,7 @@ void sf_func_80094670(void *unused, Owner *owner, Seg *seg, uint8_t test, VECTOR
         dir.vz = 0;
     }
     s = owner->surf;
-    len <<= 12;
+    len = (int32_t)((uint32_t)len << 12);
     s->pl = pl;
     seg->len = len;
     seg->dir = dir;
