@@ -17,12 +17,12 @@ BUILD = ROOT / "local/build/overlays"
 def load_manifest():
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     expected = {
-        "MovieSetStreamBufferNumSectors": ("0xD00", 16, "src/recovered/movie_stream_buffer.c"),
-        "MovieResync": ("0xF58", 32, "src/recovered/movie_resync.c"),
-        "MovieClose": ("0x1390", 92, "src/recovered/movie_close.c"),
-        "MovieRewind": ("0xF78", 152, "src/recovered/movie_rewind.c"),
-        "MovieSetDoubleDecodeBuffers": ("0xCDC", 36, "src/recovered/movie_double_decode_buffers.c"),
-        "MoviePause": ("0x131C", 116, "src/recovered/movie_pause.c"),
+        "MovieSetStreamBufferNumSectors": ("0xD00", 16, "src/overlays/movie.c"),
+        "MovieResync": ("0xF58", 32, "src/overlays/movie.c"),
+        "MovieClose": ("0x1390", 92, "src/overlays/movie.c"),
+        "MovieRewind": ("0xF78", 152, "src/overlays/movie.c"),
+        "MovieSetDoubleDecodeBuffers": ("0xCDC", 36, "src/overlays/movie.c"),
+        "MoviePause": ("0x131C", 116, "src/overlays/movie.c"),
     }
     if (manifest["version"] != "SCUS_946.40_MAIN"
             or len(manifest["functions"]) != len(expected)

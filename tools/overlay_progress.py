@@ -80,9 +80,9 @@ def bnr_overlay_units():
                     or not name.isidentifier() or name in names):
                 raise ValueError(f"Invalid BNR function extent or name: {module['name']}:{name}")
             source = ROOT / row["source_path"]
-            if (not row["source_path"].startswith("src/recovered/") or ".." in source.parts
+            if (not row["source_path"].startswith("src/bnr/") or ".." in source.parts
                     or source.suffix != ".c" or not source.is_file()
-                    or not source.resolve().is_relative_to((ROOT / "src/recovered").resolve())):
+                    or not source.resolve().is_relative_to((ROOT / "src/bnr").resolve())):
                 raise ValueError(f"Invalid BNR C source: {name}")
             for key in ("target_sha256", "incoming_sha256"):
                 digest = row[key]
@@ -137,7 +137,7 @@ def level_functions():
         identities.add(identity)
         intervals[row["module"]].append((offset, offset + size))
         source = Path(row["source_path"])
-        if (not row["source_path"].startswith("src/recovered/")
+        if (not row["source_path"].startswith("src/missions/")
                 or ".." in source.parts or source.suffix != ".c"
                 or not (ROOT / source).resolve().is_relative_to(ROOT.resolve())
                 or not (ROOT / source).is_file()):

@@ -21,7 +21,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x4E68",
       "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
-      "source_path": "src/recovered/title_initialize_save.c",
+      "source_path": "src/overlays/title_title2.c",
       "linker_symbols": {
         "titleModeWord": "0x80157424",
         "titleContinueSaveInitialization": "0x80155678"
@@ -41,7 +41,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x385C",
       "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
-      "source_path": "src/recovered/title_start_first_level.c",
+      "source_path": "src/overlays/title.c",
       "linker_symbols": {
         "titleLevelStartState": "0x8012236C",
         "titleBeginLevel": "0x80151AF4"
@@ -61,7 +61,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x3FE8",
       "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
-      "source_path": "src/recovered/title_execute_level.c",
+      "source_path": "src/overlays/title_title2.c",
       "linker_symbols": {
         "titleModeWord": "0x80157424",
         "titleLevelStartState": "0x8012236C",
@@ -81,7 +81,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x27F0",
       "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
-      "source_path": "src/recovered/title_card_wait.c",
+      "source_path": "src/overlays/title_title2.c",
       "linker_symbols": {
         "MemCardSync": "0x8014948C",
         "iCardCheckError": "0x80153458"
@@ -101,7 +101,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x4F0C",
       "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
-      "source_path": "src/recovered/title_initialize_chooser.c",
+      "source_path": "src/overlays/title.c",
       "linker_symbols": {
         "titleModeWord": "0x80157424"
       },
@@ -121,7 +121,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x3EA0",
       "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
-      "source_path": "src/recovered/title_pop_wrapper_3ea0.c",
+      "source_path": "src/overlays/title.c",
       "linker_symbols": {
         "titlePopMode": "0x80151B64"
       },
@@ -138,7 +138,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x531C",
       "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
-      "source_path": "src/recovered/title_update_intro.c",
+      "source_path": "src/overlays/title.c",
       "linker_symbols": {
         "movieOpenFlag": "0x8014AF10",
         "titleExecuteIntro": "0x8015450C"
@@ -159,7 +159,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x5564",
       "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
-      "source_path": "src/recovered/title_update_demo.c",
+      "source_path": "src/overlays/title.c",
       "linker_symbols": {
         "movieOpenFlag": "0x8014AF10",
         "titlePopMode": "0x80151B64"
@@ -180,7 +180,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x25E0",
       "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
-      "source_path": "src/recovered/title_save_game_complete.c",
+      "source_path": "src/overlays/title.c",
       "linker_symbols": {
         "titleVerifyFileBuffers": "0x801525B8",
         "titlePopMode": "0x80151B64",
@@ -202,7 +202,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x189C",
       "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
-      "source_path": "src/recovered/title_operation_queue.c",
+      "source_path": "src/overlays/title_title2.c",
       "linker_symbols": {
         "mData": "0x8015E5F0",
         "mCardSuccessCallback": "0x8015742C",
@@ -222,7 +222,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x1908",
       "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
-      "source_path": "src/recovered/title_operation_queue.c",
+      "source_path": "src/overlays/title_title2.c",
       "linker_symbols": {
         "mData": "0x8015E5F0",
         "mCardSuccessCallback": "0x8015742C",
@@ -242,7 +242,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x1980",
       "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
-      "source_path": "src/recovered/title_operation_queue.c",
+      "source_path": "src/overlays/title_title2.c",
       "linker_symbols": {
         "mData": "0x8015E5F0",
         "mCardSuccessCallback": "0x8015742C",
@@ -262,7 +262,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x19BC",
       "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
-      "source_path": "src/recovered/title_operation_queue.c",
+      "source_path": "src/overlays/title_title2.c",
       "linker_symbols": {
         "mData": "0x8015E5F0",
         "mCardSuccessCallback": "0x8015742C",
@@ -282,7 +282,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x1A1C",
       "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
-      "source_path": "src/recovered/title_restart.c",
+      "source_path": "src/overlays/title_title2.c",
       "linker_symbols": {
         "iOperationFlush": "0x801522D0",
         "mUsesMemCard": "0x80150B5C",
@@ -308,7 +308,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x5B64",
       "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
-      "source_path": "src/recovered/title_cheat.c",
+      "source_path": "src/overlays/title.c",
       "linker_symbols": {
         "gDifficultyHard": "0x80122388",
         "gCheatAvailableFlag": "0x801223A4",
@@ -334,7 +334,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x4AE0",
       "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
-      "source_path": "src/recovered/title_setup_namer.c",
+      "source_path": "src/overlays/title_title2.c",
       "linker_symbols": {
         "mFilenameLettersDefault": "0x80150E70",
         "mFilenameLetters": "0x80158DE0",
@@ -357,7 +357,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x28F8",
       "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
-      "source_path": "src/recovered/title_card_write_file.c",
+      "source_path": "src/overlays/title_title2.c",
       "linker_symbols": {
         "iCardWaitForCompletion": "0x80153140",
         "iTitlePushMode": "0x80151AF4",
@@ -383,7 +383,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x6428",
       "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
-      "source_path": "src/recovered/title_save_screen.c",
+      "source_path": "src/overlays/title.c",
       "linker_symbols": {
         "mTitleMode": "0x8015741C",
         "mContinueToNextLevel": "0x80157418",
@@ -406,7 +406,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x1314",
       "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
-      "source_path": "src/recovered/title_init_data.c",
+      "source_path": "src/overlays/title_title2.c",
       "linker_symbols": {
         "EGSMiscMemset": "0x800266A8"
       },
@@ -427,7 +427,7 @@
       "target_file": "BIN/TITLE.OVL",
       "target_file_offset": "0x1018",
       "target_file_sha256": "3f4f177aa5ac49b280a1347798e7c6e58be56d845356920f05736cb41fe1c2c4",
-      "source_path": "src/recovered/title_remove_windows.c",
+      "source_path": "src/overlays/title_title2.c",
       "linker_symbols": {
         "mData": "0x8015E5F0",
         "TextRemoveWindowNow": "0x800A8984"

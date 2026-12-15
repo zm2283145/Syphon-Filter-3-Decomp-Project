@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 
 import match_shared
+import source_units
 from bootstrap_matching import ROOT, bootstrap, linux_run
 
 
@@ -30,7 +31,7 @@ def load_manifest() -> dict:
     functions = manifest["functions"]
     assert [f["name"] for f in functions] == ["PathSetupEX", "PathSetupEX_NoMoveInfo"]
     assert [f["size"] for f in functions] == [36, 36]
-    assert len({f["source_path"] for f in functions}) == 1
+    assert len({source_units.key(f) for f in functions}) == 1
     assert (ROOT / functions[0]["source_path"]).is_file()
     assert [p["build"] for p in manifest["profiles"]] == [
         "retail", "august", "october", "demo_ntsc", "demo_pal_s"]

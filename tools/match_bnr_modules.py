@@ -7,6 +7,8 @@ import struct
 import sys
 from pathlib import Path
 
+import source_units
+
 import match_sdk
 import match_shared
 import inherited_scen
@@ -1133,7 +1135,7 @@ def build_worker(modules, build_root=BUILD, word_sections=None, bss=None):
                 functions.append(function)
             match_shared.compile_worker(dict(manifest, functions=functions), build_dir=output)
             for row in rows:
-                stem = Path(row["source_path"]).stem
+                stem = source_units.stem(row)
                 body = function_bytes(output / stem / "module.elf", row["name"])
                 verify_body(row, body, targets[row["name"]], word_sections, bss)
 

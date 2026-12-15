@@ -5,7 +5,7 @@ SF3 USA retail `BIN/TITLE2.OVL` contains a complete 72-byte body at file
 `128fa7179f1c67ed484125ed793be6f44eafde97404110e552a23ad402696f6c`.
 It lies inside the pinned retail TITLE2 code interval `[0x978, 0xBD68)` and
 is unique among the six retail overlays. The pinned PSX GCC 2.7.2 build of
-`src/recovered/title2_modify_mp_controller.c` reproduces all 72 bytes.
+the `title2_modify_mp_controller` unit in `src/overlays/title2.c` reproduces all 72 bytes.
 
 SF2's published `iModifyMpController` source provides the provisional name
 and natural C. The complete SF2 and SF3 bodies have identical instructions

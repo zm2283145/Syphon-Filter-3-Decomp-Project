@@ -32,7 +32,7 @@ def load_manifest(stem):
         if (row["target_file"] != target_file or row["size"] <= 0 or row["size"] % 4
                 or offset % 4
                 or row.get("report_unit") != f"{Path(target_file).stem}_{row['name']}_{offset:04X}"
-                or not row["source_path"].startswith("src/recovered/")
+                or not row["source_path"].startswith("src/overlays/")
                 or not (ROOT / row["source_path"]).is_file()):
             raise ValueError(f"Unexpected {stem} row: {row['name']}")
     return manifest

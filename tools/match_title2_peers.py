@@ -17,22 +17,22 @@ BUILD = ROOT / "local/build/title2_peers"
 def load_manifest():
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     expected = {
-        "iInitializeSave": ("0x76D0", 44, "src/recovered/title_initialize_save.c"),
-        "iExecuteLevel": ("0x4C0C", 64, "src/recovered/title_execute_level.c"),
-        "iCardWaitForCompletion": ("0x37C4", 72, "src/recovered/title_card_wait.c"),
-        "iSetupMpPlayer": ("0xB0FC", 72, "src/recovered/title2_setup_mp_player.c"),
-        "Title2PopModeWrapper_4AC4": ("0x4AC4", 32, "src/recovered/title2_pop_wrapper_4ac4.c"),
-        "Title2PopModeWrapper_4D10": ("0x4D10", 32, "src/recovered/title2_pop_wrapper_4d10.c"),
-        "iOperationPush": ("0x283C", 108, "src/recovered/title_operation_queue.c"),
-        "iOperationPop": ("0x28A8", 120, "src/recovered/title_operation_queue.c"),
-        "iOperationFlush": ("0x2920", 60, "src/recovered/title_operation_queue.c"),
-        "iOperationNext": ("0x295C", 96, "src/recovered/title_operation_queue.c"),
-        "iModifyMpController": ("0xAF0C", 72, "src/recovered/title2_modify_mp_controller.c"),
-        "iTitleRestart": ("0x29BC", 156, "src/recovered/title_restart.c"),
-        "iSetupNamer": ("0x55B4", 72, "src/recovered/title_setup_namer.c"),
-        "iCardWriteFile": ("0x38CC", 92, "src/recovered/title_card_write_file.c"),
-        "iTitleInit": ("0x233C", 136, "src/recovered/title_init_data.c"),
-        "iRemoveWindows": ("0x1F7C", 160, "src/recovered/title_remove_windows.c"),
+        "iInitializeSave": ("0x76D0", 44, "src/overlays/title_title2.c"),
+        "iExecuteLevel": ("0x4C0C", 64, "src/overlays/title_title2.c"),
+        "iCardWaitForCompletion": ("0x37C4", 72, "src/overlays/title_title2.c"),
+        "iSetupMpPlayer": ("0xB0FC", 72, "src/overlays/title2.c"),
+        "Title2PopModeWrapper_4AC4": ("0x4AC4", 32, "src/overlays/title2.c"),
+        "Title2PopModeWrapper_4D10": ("0x4D10", 32, "src/overlays/title2.c"),
+        "iOperationPush": ("0x283C", 108, "src/overlays/title_title2.c"),
+        "iOperationPop": ("0x28A8", 120, "src/overlays/title_title2.c"),
+        "iOperationFlush": ("0x2920", 60, "src/overlays/title_title2.c"),
+        "iOperationNext": ("0x295C", 96, "src/overlays/title_title2.c"),
+        "iModifyMpController": ("0xAF0C", 72, "src/overlays/title2.c"),
+        "iTitleRestart": ("0x29BC", 156, "src/overlays/title_title2.c"),
+        "iSetupNamer": ("0x55B4", 72, "src/overlays/title_title2.c"),
+        "iCardWriteFile": ("0x38CC", 92, "src/overlays/title_title2.c"),
+        "iTitleInit": ("0x233C", 136, "src/overlays/title_title2.c"),
+        "iRemoveWindows": ("0x1F7C", 160, "src/overlays/title_title2.c"),
     }
     rows = manifest["functions"]
     if (manifest["version"] != "SCUS_946.40_MAIN" or len(rows) != len(expected)

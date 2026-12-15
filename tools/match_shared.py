@@ -16,6 +16,8 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+import source_units
+
 from bootstrap_matching import ROOT, bootstrap, linux_run
 from elf32 import function_bytes, read_elf
 from data_progress import SWITCH_WORDS
@@ -39,8 +41,7 @@ def load_manifest():
     pairs = [(item["name"], int(item["address"], 16)) for item in manifest["functions"]]
     if len(pairs) != len(set(pairs)) or not pairs:
         raise ValueError("Duplicate or empty function list")
-    stems = [Path(path).stem.lower()
-             for path in {item["source_path"] for item in manifest["functions"]}]
+    stems = [stem.lower() for _, stem in {source_units.key(item) for item in manifest["functions"]}]
     if len(stems) != len(set(stems)):
         raise ValueError("Source file names must differ by more than letter case")
     for item in manifest["functions"]:
@@ -269,7 +270,7 @@ def compile_worker(manifest, build_dir=None):
         build_dir = BUILD
     grouped = defaultdict(list)
     for item in manifest["functions"]:
-        grouped[item["source_path"]].append(item)
+        grouped[source_units.key(item)].append(item)
     build_dir.mkdir(parents=True, exist_ok=True)
     tool_fingerprint = None
     if os.environ.get("SF_MATCH_CACHE"):
@@ -278,7 +279,8 @@ def compile_worker(manifest, build_dir=None):
             tools / "match_shared.py", tools / "maspsx_adapter.py",
             tools.parent / "config/matching_toolchain.json") if path.is_file()))
 
-    def build_one(source_path, items):
+    def build_one(key, items):
+        source_path, stem = key
         results = []
         items.sort(key=lambda item: int(item["address"], 16))
         base = int(items[0]["address"], 16)
@@ -287,7 +289,6 @@ def compile_worker(manifest, build_dir=None):
             if int(item["address"], 16) != cursor:
                 raise ValueError(f"Noncontiguous functions in {source_path}")
             cursor += item["size"]
-        stem = Path(source_path).stem
         compiler = items[0].get("compiler", manifest["compiler"])
         assembler_flags = items[0].get("assembler_flags", [])
         linker_symbols = items[0].get("linker_symbols", {})
@@ -322,7 +323,7 @@ def compile_worker(manifest, build_dir=None):
                          obj.relative_to(ROOT).as_posix()])
         else:
             run_checked(["cpp", "-P", "-DSF_PS1_MATCHING", "-nostdinc",
-                         "-Itools/ps1_compat", "-Iinclude", source_path,
+                         "-Itools/ps1_compat", "-Iinclude", *source_units.cpp_input(items[0], folder),
                          "-o", pp.relative_to(ROOT).as_posix()])
             cache = None
             if tool_fingerprint is not None and pp.is_file():

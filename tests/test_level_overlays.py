@@ -83,7 +83,7 @@ class LevelOverlayTests(unittest.TestCase):
                              ("file_offset", 41), ("size", 12),
                              ("sector_sha256", "0" * 64),
                              ("target_sha256", "0" * 64),
-                             ("source_path", "src/recovered/../../outside.c")):
+                             ("source_path", "src/missions/../../outside.c")):
             manifest = copy.deepcopy(original)
             manifest["functions"][0][field] = value
             with self.subTest(field=field), \

@@ -9,6 +9,8 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import source_units  # noqa: E402
 
 
 @unittest.skipUnless(sys.platform.startswith("linux") and shutil.which("cc"),
@@ -20,6 +22,8 @@ class EdgeTaggedBitsTests(unittest.TestCase):
         build.mkdir(parents=True, exist_ok=True)
         cls.temp = tempfile.TemporaryDirectory(prefix="edge-tagged-bits-test-", dir=build)
         fixture = Path(cls.temp.name) / "fixture.c"
+        (fixture.parent / "i_friendly_gobj_handle_edges.c").write_bytes(source_units.contents(
+            dict(source_path="src/main/edge.c", name="iFriendlyGobjHandleEdges")))
         fixture.write_text(r"""
 #include <assert.h>
 #include <stdlib.h>
@@ -94,7 +98,7 @@ void probe(uint8_t *bits, int32_t tag, int32_t set)
         subprocess.run(
             ["cc", "-O2", "-shared", "-fPIC", "-Wall", "-Wextra", "-Werror",
              "-fsanitize=undefined", "-fno-sanitize-recover=all",
-             "-I", str(ROOT / "include"), "-I", str(ROOT / "src/recovered"),
+             "-I", str(ROOT / "include"),
              str(fixture), "-o", str(library)], check=True)
         cls.library = ctypes.CDLL(str(library))
         cls.probe = cls.library.probe

@@ -23,6 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
+import source_units  # noqa: E402
 from bootstrap_matching import bootstrap, linux_run  # noqa: E402
 from elf32 import function_bytes, read_elf  # noqa: E402
 from match_shared import MANIFEST, linker_script, run_checked  # noqa: E402
@@ -36,11 +37,12 @@ US_MAIN = (0x80010000, 0x8010B510)
 R_26, R_HI16, R_LO16, R_GPREL16 = 4, 5, 6, 7
 
 
-def stem_of(source):
-    """Build-folder name; region-specific sources must not collide with src/recovered stems."""
+def stem_of(group):
+    """Separate regional object names from their shared counterparts."""
+    source, stem = source_units.key(group)
     if source.startswith("regional/src/"):
-        return "regional_" + source[len("regional/src/"):].rsplit(".", 1)[0].replace("/", "_")
-    return Path(source).stem
+        return "regional_" + source.split("/")[2] + "_" + stem
+    return stem
 
 
 def sha(data):
@@ -103,15 +105,15 @@ def assembly_addresses(source):
 
 
 def us_groups():
-    """Published US MAIN matches grouped by source file (contiguous groups)."""
+    """Published US MAIN matches grouped by compiler input (contiguous groups)."""
     manifest = json.loads(MANIFEST.read_text())
     groups = defaultdict(list)
     for item in manifest["functions"]:
         address = int(item["address"], 16)
         if US_MAIN[0] <= address < US_MAIN[1]:
-            groups[item["source_path"]].append(item)
+            groups[source_units.key(item)].append(item)
     result = []
-    for source, items in sorted(groups.items()):
+    for (source, _), items in sorted(groups.items()):
         items.sort(key=lambda item: int(item["address"], 16))
         result.append(dict(source_path=source, items=items,
                            compiler=items[0].get("compiler", manifest["compiler"]),
@@ -134,7 +136,7 @@ def us_groups():
     for entry in regional:
         # A localized source can serve multiple layouts, but only one per version.
         for version in entry["versions"]:
-            key = (entry["source_path"], version)
+            key = (source_units.key(entry), version)
             if key in assigned:
                 raise ValueError(f"Overlapping MAIN source variants: {key}")
             assigned.add(key)
@@ -166,7 +168,7 @@ def us_groups():
 
 # ---------------------------------------------------------------- compile/link
 def compile_object(manifest, group):
-    stem = stem_of(group["source_path"])
+    stem = stem_of(group)
     defines = group.get("defines", {})
     if defines:
         stem += "_" + sha(json.dumps(defines, sort_keys=True).encode())[:10]
@@ -177,7 +179,7 @@ def compile_object(manifest, group):
     key = hashlib.sha256(json.dumps([group["source_path"], group["compiler"], group["assembler_flags"],
                                      group["extra_flags"], sorted(defines.items()),
                                      manifest["compiler_flags"], manifest["assembler_version"],
-                                     input_digest(group["source_path"]) + group.get("assembly", "")]).encode()).hexdigest()
+                                     input_digest(group) + group.get("assembly", "")]).encode()).hexdigest()
     if stamp.exists() and obj.exists() and asm.exists() and stamp.read_text() == key:
         return obj, asm.read_text()
 
@@ -192,7 +194,7 @@ def compile_object(manifest, group):
         return obj, asm.read_text()
     run_checked(["cpp", "-P", "-DSF_PS1_MATCHING", "-nostdinc", "-Itools/ps1_compat",
                  *[f"-D{k}={v}" for k, v in sorted(defines.items())],
-                 "-Iinclude", group["source_path"], "-o", rel(pp)])
+                 "-Iinclude", *source_units.cpp_input(group, folder), "-o", rel(pp)])
     run_checked([f"local/toolchain/{group['compiler']}/cc1", *manifest["compiler_flags"],
                  *group["extra_flags"], rel(pp), "-o", rel(asm)])
     with asm.open("rb") as stream:
@@ -206,7 +208,7 @@ def compile_object(manifest, group):
 _INCLUDE_DIGEST = None
 
 
-def input_digest(source):
+def input_digest(group):
     """Local object cache key: the source plus every header/compat file."""
     global _INCLUDE_DIGEST
     if _INCLUDE_DIGEST is None:
@@ -216,8 +218,8 @@ def input_digest(source):
                 if path.is_file():
                     h.update(path.relative_to(ROOT).as_posix().encode() + path.read_bytes())
         _INCLUDE_DIGEST = h.hexdigest()
-    path = ROOT / source
-    data = path.read_bytes()
+    path = ROOT / group["source_path"]
+    data = source_units.contents(group)
     # The two PAL map initializers share C through a source-local include.
     # Track quoted .inc files outside the global header directories too.
     dependencies = re.findall(rb'^\s*#\s*include\s*"([^"]+\.inc)"', data, re.MULTILINE)
@@ -442,8 +444,8 @@ def boundary_ok(us_exe, exe, us_address, address, size):
 
 
 # ---------------------------------------------------------------- discover
-def source_sha(source):
-    return sha((ROOT / source).read_bytes().replace(b"\r\n", b"\n"))
+def source_sha(group):
+    return sha(source_units.contents(group))
 
 
 def saved_anchors(version, ledger, exe):
@@ -490,7 +492,7 @@ def discover(analysis, selected, incremental=False):
         previous_rows = defaultdict(list)
         if incremental and ledger.get("executable_sha256") == exe["sha256"]:
             for row in ledger["functions"]:
-                previous_rows[row["source_path"]].append(row)
+                previous_rows[source_units.key(row)].append(row)
         for group in groups:
             source = group["source_path"]
             if "versions" in group and version["version"] not in group["versions"]:
@@ -499,20 +501,20 @@ def discover(analysis, selected, incremental=False):
                     item["name"] == group["items"][0]["name"] for item in rows):
                 # A shared group can grow to cover a formerly standalone PAL variant.
                 continue
-            old = previous_rows.get(source)
+            old = previous_rows.get(source_units.key(group))
             if (old and "assembly" not in group and "reference_build" not in group
                     and [r["name"] for r in old] == [i["name"] for i in group["items"]]
                     and [r["us_address"] for r in old] == [
                         group.get("us_counterpart") or i["address"] for i in group["items"]][:len(old)]
-                    and old[0].get("source_sha256", source_sha(source)) == source_sha(source)):
-                old[0]["source_sha256"] = source_sha(source)
+                    and old[0].get("source_sha256", source_sha(group)) == source_sha(group)):
+                old[0]["source_sha256"] = source_sha(group)
                 rows.extend(old)
                 continue
             ref_exe = us_exe
             if "reference_build" in group:
                 ref_version = next(v for v in config["versions"] if v["build"] == group["reference_build"])
                 ref_exe = read_exe(analysis / ref_version["build"] / "extracted" / ref_version["executable"])
-            if (version["version"], source) not in objects:
+            if (version["version"], source_units.key(group)) not in objects:
                 obj, asm = compile_object(manifest, group)
                 try:
                     relocs, obj_text = relocations(obj, allow_rdata=group.get("rdata_address") is not None)
@@ -524,16 +526,16 @@ def discover(analysis, selected, incremental=False):
                     continue
                 try:
                     _, us_code = link(obj, asm, group, group["us_address"], group["linker_symbols"],
-                                      BUILD / "reference" / version["version"] / stem_of(source),
+                                      BUILD / "reference" / version["version"] / stem_of(group),
                                       int(group["rdata_address"], 16) if group.get("rdata_address") else None,
                                       group.get("absolute_symbols"))
                 except (subprocess.CalledProcessError, ValueError):
                     us_code = None  # e.g. data sections this tool cannot place
                 us_target = ref_exe["payload"][group["us_address"] - ref_exe["load"]:
                                                group["us_address"] - ref_exe["load"] + group["size"]]
-                objects[(version["version"], source)] = (obj, asm, relocs, obj_text, us_code,
+                objects[(version["version"], source_units.key(group))] = (obj, asm, relocs, obj_text, us_code,
                                                          us_code == us_target)
-            obj, asm, relocs, obj_text, us_code, us_ok = objects[(version["version"], source)]
+            obj, asm, relocs, obj_text, us_code, us_ok = objects[(version["version"], source_units.key(group))]
             if not us_ok:
                 print(f"WARNING: US rebuild differs, skipped: {source}", flush=True)
                 for item in group["items"]:
@@ -575,7 +577,7 @@ def discover(analysis, selected, incremental=False):
                 if symbols is not None:
                     if "_gp" in group["linker_symbols"]:
                         symbols["_gp"] = f"0x{exe['gp']:08X}"
-                    folder = BUILD / version["version"] / stem_of(source)
+                    folder = BUILD / version["version"] / stem_of(group)
                     try:
                         elf, code = link(obj, asm, group, address, symbols, folder, rdata, absolute)
                     except (subprocess.CalledProcessError, ValueError) as error:
@@ -589,7 +591,7 @@ def discover(analysis, selected, incremental=False):
                         fingerprint = group["items"][0].get("rdata_sha256")
                         if fingerprint:
                             from match_regional_overlays import table_extent, linked_table
-                            reference = BUILD / "reference" / version["version"] / stem_of(source) / "module.elf"
+                            reference = BUILD / "reference" / version["version"] / stem_of(group) / "module.elf"
                             extent = table_extent(linked_table(reference), fingerprint)
                         offset = rdata - exe["load"]
                         if (extent > len(table) or any(table[extent:])
@@ -629,7 +631,7 @@ def discover(analysis, selected, incremental=False):
                                             sha(us_exe["payload"][pos:pos + row["size"]]) == row["target_sha256"])
                             if group.get("defines"):
                                 rows[first]["defines"] = group["defines"]
-                            rows[first]["source_sha256"] = source_sha(source)
+                            rows[first]["source_sha256"] = source_sha(group)
                             rows[first]["group_linker_symbols"] = dict(sorted(symbols.items()))
                             if rdata is not None:
                                 rows[first]["rdata_address"] = f"0x{rdata:08X}"
@@ -672,8 +674,8 @@ def verify(selected):
             raise ValueError("Ledger/version executable mismatch")
         rows = defaultdict(list)
         for row in ledger["functions"]:
-            rows[row["source_path"]].append(row)
-        by_source = {g["source_path"]: g for g in groups
+            rows[source_units.key(row)].append(row)
+        by_source = {source_units.key(g): g for g in groups
                      if "versions" not in g or version["version"] in g["versions"]}
         results = []
         for source, items in rows.items():
@@ -682,7 +684,7 @@ def verify(selected):
                 raise ValueError(f"Regional rows differ from the US manifest group: {source}")
             if items[0].get("defines", {}) != group.get("defines", {}):
                 raise ValueError(f"Regional layout changed for {source}")
-            if "source_sha256" in items[0] and items[0]["source_sha256"] != source_sha(source):
+            if "source_sha256" in items[0] and items[0]["source_sha256"] != source_sha(group):
                 raise ValueError(f"Regional source changed for {source}")
             key = (source, tuple(sorted(group.get("defines", {}).items())), group["compiler"],
                    tuple(group["assembler_flags"]), tuple(group["extra_flags"]))
@@ -691,7 +693,7 @@ def verify(selected):
             obj, asm = objects[key]
             address = int(items[0]["address"], 16)
             elf, code = link(obj, asm, group, address, items[0]["group_linker_symbols"],
-                             BUILD / version["version"] / stem_of(source),
+                             BUILD / version["version"] / stem_of(group),
                              int(items[0]["rdata_address"], 16) if items[0].get("rdata_address") else None,
                              items[0].get("absolute_symbols"))
             offset = 0

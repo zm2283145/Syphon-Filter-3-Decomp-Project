@@ -34,7 +34,7 @@ or playability.
 
 ## Getting started
 
-Browse [recovered code](src/recovered/), [data](src/data/) and
+Browse [recovered code by subsystem](docs/SOURCE_LAYOUT.md), [data](src/data/) and
 [headers](include/sf3/). For a first build, use Python 3 on Linux or Windows
 with Ubuntu 24.04 in WSL. Install `cpp` and `binutils-mipsel-linux-gnu`
 in Linux, then run from the repository root:

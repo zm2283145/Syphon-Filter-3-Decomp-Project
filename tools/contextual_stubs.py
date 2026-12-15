@@ -4,6 +4,8 @@ import hashlib
 import struct
 from pathlib import Path
 
+import source_units
+
 from elf32 import function_bytes
 
 
@@ -62,7 +64,7 @@ def verify(matches, data, init, build, init_build, object_bytes, original=None, 
     tables = {row["symbol"]: row for row in data if row["recovered"] and "address" in row}
 
     def linked(row):
-        body = function_bytes(build / Path(row["source_path"]).stem / "module.elf", row["name"])
+        body = function_bytes(build / source_units.stem(row) / "module.elf", row["name"])
         if len(body) != row["size"]:
             raise ValueError(f"Incorrect linked extent: {row['name']}")
         return body
@@ -77,7 +79,7 @@ def verify(matches, data, init, build, init_build, object_bytes, original=None, 
         for owner, site in sites:
             pointer = 0x8010EF00 <= site < 0x80121938
             if owner == "ScriptInit":
-                payload = function_bytes(init_build / Path(init["source_path"]).stem / "module.elf", owner)
+                payload = function_bytes(init_build / source_units.stem(init) / "module.elf", owner)
                 offset = 0xCA6C - init["offset"]
                 if original is not None:
                     check_ingress(address, site, init_image[0xCA6C:0xCA70], False)

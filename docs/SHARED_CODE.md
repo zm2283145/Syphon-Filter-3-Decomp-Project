@@ -3220,8 +3220,8 @@ regression, accounting, provenance, and actual/regional publication gates.
 
 The linker map supplies function names and addresses. It does not supply
 local variable names, complete types, or original source bodies. The current
-structure views are bounded by observed field accesses, and filenames under
-`src/recovered/` indicate current organization rather than proven original
+structure views are bounded by observed field accesses, and the
+[source layout](SOURCE_LAYOUT.md) indicates current organization rather than proven original
 module ownership. Of the 30,908 exact bytes, 30,856 lie in the main code scope
 tracked by ByteMatch; 52 are in an overlay. The provisional function inventory
 is described in [the ByteMatch notes](BYTEMATCH.md).

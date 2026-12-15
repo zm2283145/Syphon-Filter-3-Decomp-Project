@@ -5,12 +5,13 @@ import json
 from pathlib import Path
 import struct
 
+import source_units
 from elf32 import function_bytes, read_elf
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "config/inherited_scen.json"
 # Canonical projection of the five SF2 2f5565d0 builds, including sources and bindings.
-PIN = "f8495e1fe9dc238c14ff2daed4058469dcc23a1fd6e96bc2078587b2b3d9bfe1"
+PIN = "7c3abe0a50a35c4ea5e3cab54afdb209cf46645c17a2954c90fcb1625c615e88"
 PLACEMENT = dict(fog_path="FOG/SENATE2.FOG", fog_lba=26041, dlf_record_sector=411,
                  dlf_chunk_offset=114756, offset_in_dlf=132044)
 
@@ -33,7 +34,7 @@ def rows(module):
         raise ValueError("Invalid inherited SCEN identity or runtime claim")
     cursor = 0
     for row in proof["functions"]:
-        source = (ROOT / row["source_path"]).read_bytes().replace(b"\r\n", b"\n")
+        source = source_units.contents(row)
         if (sha256(source).hexdigest() != row["source_sha256"] or row["file_offset"] != cursor
                 or row["incoming_sha256"] != proof["code_sha256"]):
             raise ValueError("Invalid inherited SCEN source or extent")
@@ -63,7 +64,7 @@ def rebase(row, base):
 
 def linked_body(row, output):
     """Check each relocatable instruction against the documented SF2 binding."""
-    folder = output / Path(row["source_path"]).stem
+    folder = output / source_units.stem(row)
     body = function_bytes(folder / "module.elf", row["name"])
     obj = read_elf(folder / "module.o")
     text, = [s["data"] for s in obj["sections"] if s["name"] == ".text"]

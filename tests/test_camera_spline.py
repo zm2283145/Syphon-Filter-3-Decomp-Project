@@ -9,6 +9,8 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import source_units  # noqa: E402
 
 
 def midpoint(a, b):
@@ -50,13 +52,16 @@ class CameraSplineTests(unittest.TestCase):
         build.mkdir(parents=True, exist_ok=True)
         cls.temp = tempfile.TemporaryDirectory(prefix="camera-spline-test-", dir=build)
         library = Path(cls.temp.name) / "spline.so"
+        sources = []
+        for suffix in ("CreateSplineFromPath", "SubdividePathCurve", "GetMidPoint"):
+            row = dict(source_path="src/main/camera_effects.c", name="iGameCameraScriptedCam" + suffix)
+            source = library.parent / (source_units.stem(row) + ".c")
+            source.write_bytes(source_units.contents(row))
+            sources.append(source)
         subprocess.run(
             ["cc", "-O2", "-shared", "-fPIC", "-fsanitize=undefined",
              "-fno-sanitize-recover=all", "-I", str(ROOT / "include"),
-             *(str(ROOT / "src/recovered" / name) for name in (
-                 "game_camera_scripted_cam_create_spline_from_path.c",
-                 "game_camera_scripted_cam_subdivide_path_curve.c",
-                 "camera_midpoint.c")), "-o", str(library)], check=True)
+             *sources, "-o", str(library)], check=True)
         cls.library = ctypes.CDLL(str(library))
         cls.function = cls.library.iGameCameraScriptedCamCreateSplineFromPath
         cls.function.argtypes = [ctypes.c_void_p, ctypes.c_int32, ctypes.c_void_p, ctypes.c_void_p]

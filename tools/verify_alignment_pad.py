@@ -17,6 +17,8 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+import source_units
+
 ROOT = Path(__file__).resolve().parents[1]
 FLAG = "unowned_alignment_pad"
 MAIN_FILE_BASE = 0x80010000 - 0x800
@@ -66,8 +68,8 @@ def groups():
     shared = load("shared_functions.json")
     by_source = defaultdict(list)
     for row in shared["functions"]:
-        by_source[row["source_path"]].append((int(row["address"], 16) - MAIN_FILE_BASE, row["size"], row))
-    for source, items in by_source.items():
+        by_source[source_units.key(row)].append((int(row["address"], 16) - MAIN_FILE_BASE, row["size"], row))
+    for (source, _), items in by_source.items():
         yield "shared_functions.json", "SCUS_946.40", items, source
     code = load("overlay_code_scope.json")
     manifests = {}
@@ -84,23 +86,23 @@ def groups():
                  and int(str(r["target_file_offset"]), 16) == offset]
         if exact:
             candidates = exact
-        sources = {r["source_path"] for r in candidates}
+        sources = {source_units.key(r) for r in candidates}
         if len(sources) != 1:
             raise SystemExit(f"cannot resolve the source of {name} {credit['name']}: {sorted(sources)}")
         row = candidates[0]
-        by_key[(name, credit["file"], row["source_path"])].append((offset, credit["size"], row))
-    for (name, image, source), items in by_key.items():
+        by_key[(name, credit["file"], source_units.key(row))].append((offset, credit["size"], row))
+    for (name, image, unit), items in by_key.items():
         # Uncredited rows that share the source (for example an 8-byte stub) are part
         # of the same linked .text, so they count toward its extent.
         have = {offset for offset, _, _ in items}
         for row in manifests[name]:
-            if (row["source_path"] == source and "target_file_offset" in row
+            if (source_units.key(row) == unit and "target_file_offset" in row
                     and row.get("target_file", image) == image):
                 offset = int(str(row["target_file_offset"]), 16)
                 if offset not in have:
                     items.append((offset, row["size"], row))
                     have.add(offset)
-        yield name, image, items, source
+        yield name, image, items, unit[0]
 
 
 def main():

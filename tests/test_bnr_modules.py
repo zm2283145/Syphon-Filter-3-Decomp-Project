@@ -29,8 +29,8 @@ class BnrModuleScopeTests(unittest.TestCase):
             inherited_scen.verify_payload(module, bytes(5160))
         with self.assertRaisesRegex(ValueError, "relocation"):
             inherited_scen.verify_code(module, bytes(3032))
-        with patch.object(inherited_scen, "ROOT") as root, self.assertRaisesRegex(ValueError, "source"):
-            (root / "src").read_bytes.return_value = b"changed C"
+        with patch.object(inherited_scen.source_units, "contents", return_value=b"changed C"), \
+                self.assertRaisesRegex(ValueError, "source"):
             inherited_scen.rows(module)
         proof = json.loads(inherited_scen.MANIFEST.read_bytes())
         proof["functions"][0]["linker_symbols"]["sf_func_800265F4"] = "0x800C583C"

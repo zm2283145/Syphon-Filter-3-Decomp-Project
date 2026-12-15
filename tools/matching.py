@@ -11,6 +11,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import source_units
+
 from bootstrap_matching import ROOT, bootstrap
 from bytematch import CONFIG_PATH, prepare, scope, sha256, verify_target
 from data_progress import main_code_exclusions, main_code_total, main_unit_keys, sdk_code_total
@@ -356,7 +358,7 @@ def generate(config, target):
         if item.get("sdk"):
             compiled = sdk_linked[item["name"]]
         else:
-            compiled = function_bytes(BUILD / Path(item["source_path"]).stem / "module.elf",
+            compiled = function_bytes(BUILD / source_units.stem(item) / "module.elf",
                                       item["name"])
         if (sha256(target_bytes) != item["target_sha256"]
                 or compiled != target_bytes):
@@ -430,7 +432,7 @@ def generate(config, target):
                 compiled = overlay_sdk_linked[item["function"]]
             else:
                 build_root = overlay_build_root(item)
-                compiled = function_bytes(build_root / Path(item["source_path"]).stem / "module.elf",
+                compiled = function_bytes(build_root / source_units.stem(item) / "module.elf",
                                           item["function"])
             if (compiled != payload or sha256(payload) != item["target_sha256"]):
                 raise ValueError(f"Retail overlay mismatch: {item['name']}")

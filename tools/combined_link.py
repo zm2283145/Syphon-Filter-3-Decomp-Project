@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import struct
 
+import source_units
 from bootstrap_matching import ROOT, linux_run
 from elf32 import read_elf, write_text_elf
 import arena1_bindings
@@ -3293,7 +3294,7 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
             continue
         root = match_sdk.BUILD / "source" if row.get("sdk") else match_shared.BUILD
         address = int(row["address"], 16)
-        path = root / Path(row["source_path"]).stem / "module.o"
+        path = root / source_units.stem(row) / "module.o"
         grouped["MAIN"][path].append(dict(row, address=address, kind="code",
                                          name="core/" + keys[row["name"], address]))
     for row in data:
@@ -3309,7 +3310,7 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
             path = match_overlay_data.BUILD / name / (name + ".o")
         else:
             root = ROOT / "local/build/overlay_sdk_source" if row.get("sdk") else overlay_root(row)
-            path = root / Path(row["source_path"]).stem / "module.o"
+            path = root / source_units.stem(row) / "module.o"
         grouped[file][path].append(dict(row, address=bases[file] + row["offset"]))
 
     def inputs(file):

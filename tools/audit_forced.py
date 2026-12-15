@@ -27,6 +27,8 @@ import struct
 import sys
 from pathlib import Path
 
+import source_units
+
 ROOT = Path(__file__).resolve().parents[1]
 RETAIL = ROOT / "../../analysis/retail/extracted"
 KINDS = ("scratchpad_stack_switch", "debug_break", "scratch_call")
@@ -126,7 +128,7 @@ def check_inline(row, where, errors, cache):
             if start < lo or end > lo + size:
                 errors.append(f"{where}: inline asm range 0x{start:X}-0x{end:X} outside the routine")
     source = row.get("source_path") or row.get("source")
-    if not source or "__asm__" not in (ROOT / source).read_text(encoding="utf-8", errors="replace"):
+    if not source or "__asm__" not in source_units.contents(dict(row, source_path=source)).decode("utf-8", errors="replace"):
         errors.append(f"{where}: original_inline_asm row but the source has no __asm__")
     for start, end in ranges:
         words = retail_words(row, start, end, cache)
@@ -159,7 +161,7 @@ def audit():
                 if not (isinstance(forced, list) and forced and all(isinstance(x, str) and x for x in forced)):
                     errors.append(f"{where}: forced_match must be a non-empty list of strings")
                 source = row.get("source_path") or row.get("source")
-                if not source or "FORCED" not in (ROOT / source).read_text(encoding="utf-8", errors="replace"):
+                if not source or "FORCED" not in source_units.contents(dict(row, source_path=source)).decode("utf-8", errors="replace"):
                     errors.append(f"{where}: source lacks a FORCED comment")
             if inline_row:
                 check_inline(row, where, errors, cache)

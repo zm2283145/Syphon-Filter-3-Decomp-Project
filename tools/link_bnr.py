@@ -4,6 +4,8 @@ import struct
 from collections import defaultdict
 from pathlib import Path
 
+import source_units
+
 import combined_link
 import match_bnr_modules
 from elf32 import read_elf
@@ -151,7 +153,7 @@ def module_objects(module, units, build, base, index, *, module_gp=False):
         offset, size = unit["offset"], unit["size"]
         if unit["kind"] == "code":
             row = code[unit["function"]]
-            path = text_build / Path(row["source_path"]).stem / "module.o"
+            path = text_build / source_units.stem(row) / "module.o"
             local = match_bnr_modules.local_call_targets(row, code, end)
             for name, value in local.items():
                 calls[path][name] = base + value

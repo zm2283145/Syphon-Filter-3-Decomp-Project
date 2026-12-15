@@ -2324,29 +2324,29 @@ or assembler changes (`gcc-2.7.2-psx`, the existing ovl-b recipe):
 
 | Function | File + offset | Link address | Bytes | Source |
 |---|---|---|---:|---|
-| `iMenuOptionVolumeChange` | `BIN/MENU.OVL+0x3E7C` | `0x8014A7CC` | 208 | [source](../src/recovered/menu_i_menu_option_volume_change.c) |
-| `SetupMultiplayer` | `BIN/INIT.OVL+0x46BC` | `0x80163034` | 224 | [source](../src/recovered/init_setup_multiplayer.c) |
-| `iMenuTextFinallyHere` | `BIN/MENU.OVL+0x7C94` | `0x8014E5E4` | 396 | [source](../src/recovered/menu_i_menu_text_finally_here.c) |
-| `MenuFunction_07E20` | `BIN/MENU.OVL+0x7E20` | `0x8014E770` | 948 | [source](../src/recovered/menu_i_menu_text_finally_here.c) |
-| `iReinitMpInfo` | `BIN/TITLE2.OVL+0x978` | `0x801512C8` | 64 | [source](../src/recovered/title2_i_reinit_mp_info.c) |
-| `Title2Function_0195C` | `BIN/TITLE2.OVL+0x195C` | `0x801522AC` | 592 | [source](../src/recovered/title2_function_0195c.c) |
-| `iKillCursor` | `BIN/TITLE2.OVL+0x1BAC` | `0x801524FC` | 96 | [source](../src/recovered/title2_function_0195c.c) |
-| `Title2InitializeMpMain_B144` | `BIN/TITLE2.OVL+0xB144` | `0x8015BA94` | 412 | [source](../src/recovered/title2_mp_init.c) |
-| `iInitializeMpOptions` | `BIN/TITLE2.OVL+0xB2E0` | `0x8015BC30` | 296 | [source](../src/recovered/title2_mp_init.c) |
-| `iInitializeMpPlayer` | `BIN/TITLE2.OVL+0xB408` | `0x8015BD58` | 288 | [source](../src/recovered/title2_mp_init.c) |
-| `iInitializeMpControl` | `BIN/TITLE2.OVL+0xB528` | `0x8015BE78` | 300 | [source](../src/recovered/title2_mp_init.c) |
-| `Title2Function_0160C` | `BIN/TITLE2.OVL+0x160C` | `0x80151F5C` | 488 | [source](../src/recovered/title2_window_reveal_160c.c) |
-| `Title2Function_017F4` | `BIN/TITLE2.OVL+0x17F4` | `0x80152144` | 140 | [source](../src/recovered/title2_window_reveal_160c.c) |
-| `iSetSelection` | `BIN/TITLE2.OVL+0x1880` | `0x801521D0` | 220 | [source](../src/recovered/title2_window_reveal_160c.c) |
-| `iTitleSetMode` | `BIN/TITLE2.OVL+0x201C` | `0x8015296C` | 432 | [source](../src/recovered/title2_i_title_set_mode.c) |
-| `Title2Function_0B654` | `BIN/TITLE2.OVL+0xB654` | `0x8015BFA4` | 136 | [source](../src/recovered/title2_sprite_fade_b654.c) |
-| `iQuery` | `BIN/TITLE2.OVL+0x2A58` | `0x801533A8` | 432 | [source](../src/recovered/title2_query_2a58.c) |
-| `iSaveSettings` | `BIN/TITLE2.OVL+0x3178` | `0x80153AC8` | 928 | [source](../src/recovered/title2_save_settings_3178.c) |
-| `Title2Function_056D0` | `BIN/TITLE2.OVL+0x56D0` | `0x80156020` | 688 | [source](../src/recovered/title2_mp_screen_init_56d0.c) |
-| `iExecuteMpOptions` | `BIN/TITLE2.OVL+0xA388` | `0x8015ACD8` | 332 | [source](../src/recovered/title2_mp_execute_a388.c) |
-| `iExecuteMpPlayer` | `BIN/TITLE2.OVL+0xA4D4` | `0x8015AE24` | 388 | [source](../src/recovered/title2_mp_execute_a388.c) |
-| `iModifyMpMain` | `BIN/TITLE2.OVL+0xAA90` | `0x8015B3E0` | 276 | [source](../src/recovered/title2_i_modify_mp.c) |
-| `iModifyMpOptions` | `BIN/TITLE2.OVL+0xABA4` | `0x8015B4F4` | 412 | [source](../src/recovered/title2_i_modify_mp.c) |
+| `iMenuOptionVolumeChange` | `BIN/MENU.OVL+0x3E7C` | `0x8014A7CC` | 208 | [source](../src/overlays/menu.c) |
+| `SetupMultiplayer` | `BIN/INIT.OVL+0x46BC` | `0x80163034` | 224 | [source](../src/overlays/init.c) |
+| `iMenuTextFinallyHere` | `BIN/MENU.OVL+0x7C94` | `0x8014E5E4` | 396 | [source](../src/overlays/menu.c) |
+| `MenuFunction_07E20` | `BIN/MENU.OVL+0x7E20` | `0x8014E770` | 948 | [source](../src/overlays/menu.c) |
+| `iReinitMpInfo` | `BIN/TITLE2.OVL+0x978` | `0x801512C8` | 64 | [source](../src/overlays/title2.c) |
+| `Title2Function_0195C` | `BIN/TITLE2.OVL+0x195C` | `0x801522AC` | 592 | [source](../src/overlays/title2.c) |
+| `iKillCursor` | `BIN/TITLE2.OVL+0x1BAC` | `0x801524FC` | 96 | [source](../src/overlays/title2.c) |
+| `Title2InitializeMpMain_B144` | `BIN/TITLE2.OVL+0xB144` | `0x8015BA94` | 412 | [source](../src/overlays/title2.c) |
+| `iInitializeMpOptions` | `BIN/TITLE2.OVL+0xB2E0` | `0x8015BC30` | 296 | [source](../src/overlays/title2.c) |
+| `iInitializeMpPlayer` | `BIN/TITLE2.OVL+0xB408` | `0x8015BD58` | 288 | [source](../src/overlays/title2.c) |
+| `iInitializeMpControl` | `BIN/TITLE2.OVL+0xB528` | `0x8015BE78` | 300 | [source](../src/overlays/title2.c) |
+| `Title2Function_0160C` | `BIN/TITLE2.OVL+0x160C` | `0x80151F5C` | 488 | [source](../src/overlays/title2.c) |
+| `Title2Function_017F4` | `BIN/TITLE2.OVL+0x17F4` | `0x80152144` | 140 | [source](../src/overlays/title2.c) |
+| `iSetSelection` | `BIN/TITLE2.OVL+0x1880` | `0x801521D0` | 220 | [source](../src/overlays/title2.c) |
+| `iTitleSetMode` | `BIN/TITLE2.OVL+0x201C` | `0x8015296C` | 432 | [source](../src/overlays/title2.c) |
+| `Title2Function_0B654` | `BIN/TITLE2.OVL+0xB654` | `0x8015BFA4` | 136 | [source](../src/overlays/title2.c) |
+| `iQuery` | `BIN/TITLE2.OVL+0x2A58` | `0x801533A8` | 432 | [source](../src/overlays/title_title2.c) |
+| `iSaveSettings` | `BIN/TITLE2.OVL+0x3178` | `0x80153AC8` | 928 | [source](../src/overlays/title2.c) |
+| `Title2Function_056D0` | `BIN/TITLE2.OVL+0x56D0` | `0x80156020` | 688 | [source](../src/overlays/title2.c) |
+| `iExecuteMpOptions` | `BIN/TITLE2.OVL+0xA388` | `0x8015ACD8` | 332 | [source](../src/overlays/title2.c) |
+| `iExecuteMpPlayer` | `BIN/TITLE2.OVL+0xA4D4` | `0x8015AE24` | 388 | [source](../src/overlays/title2.c) |
+| `iModifyMpMain` | `BIN/TITLE2.OVL+0xAA90` | `0x8015B3E0` | 276 | [source](../src/overlays/title2.c) |
+| `iModifyMpOptions` | `BIN/TITLE2.OVL+0xABA4` | `0x8015B4F4` | 412 | [source](../src/overlays/title2.c) |
 Names follow the SF2 sources; SF3 layout differences (slider table offset,
 1428-byte player record) come from the retail disassembly. The MENU
 `iMenuTextFinallyHere` port is paired in one source with its uncredited
@@ -3532,7 +3532,7 @@ US totals after this round: 969,536 / 1,150,180 code bytes (84.29%); of today's 
 
 ## Edge-caller pointer width
 
-The [existing caller](../src/recovered/i_friendly_gobj_handle_edges.c) now strips
+The [existing caller](../src/main/edge.c) now strips
 bit-array pointer tags through `uintptr_t`, retaining high host address bits.
 Its byte-pointer input is aligned before conversion to a word pointer.
 The actual final 564-byte retail function and its complete 576-byte emitted
@@ -3547,7 +3547,7 @@ provider boundaries. These checks do not certify the providers, unresolved
 
 ## Camera-path constructor
 
-The [new C source](../src/recovered/game_camera_scripted_cam_create_spline_from_path.c)
+The [new C source](../src/main/camera_effects.c)
 matches the complete retail function and its entire 528-byte linked `.text`,
 without normalization, additional allocated sections or profile changes.
 The name follows the existing caller's positional SF2-derived label, not a

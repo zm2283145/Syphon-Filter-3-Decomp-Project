@@ -27,6 +27,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
+import source_units  # noqa: E402
 from bootstrap_matching import bootstrap, linux_run  # noqa: E402
 from elf32 import function_bytes, write_text_elf  # noqa: E402
 from bnr_inventory import OUTPUT as BNR_INVENTORY, report_payloads  # noqa: E402
@@ -122,7 +123,7 @@ def sha(data):
 def digest(version):
     """Binds a report to the regional inputs that define it (not to unrelated US work)."""
     h = hashlib.sha256()
-    paths = [VERSIONS, REGIONAL / "functions" / f"{version}.json",
+    paths = [ROOT / "tools/source_units.py", VERSIONS, REGIONAL / "functions" / f"{version}.json",
              REGIONAL / "tools/match_regional.py", REGIONAL / "tools/report_regional.py",
              BNR_INVENTORY, REGIONAL / "disc_inventory.json", REGIONAL / "tools/bnr_inventory.py"]
     for extra in (REGIONAL / "sources.json", SCOPES, REGIONAL / "overlays" / f"{version}.json",
@@ -687,7 +688,7 @@ def verify_collision_links(version, rows):
     manifest, groups = us_groups()
     for name in COLLISION_PAIR:
         owner = shared[name]
-        group, = [g for g in groups if g["source_path"] == owner["source_path"]]
+        group, = [g for g in groups if source_units.key(g) == source_units.key(owner)]
         sector = "gCobjDummySector_Gobj"
         symbols = {"iCobjRemove": providers["iCobjRemove"]["address"],
                    sector: bindings[sector, owner["linker_symbols"][sector]]}
@@ -716,7 +717,7 @@ def build_bnr(version):
 
 def rebuilt_bnr(row, bss):
     root = BUILD / row["version"] / "bnr" / row["module_id"]
-    stem = Path(row["source_path"]).stem
+    stem = source_units.stem(row)
     path = Path(stem) / "module.elf"
     native = function_bytes(root / path, row["name"])
     relocated = function_bytes(root / "relocated" / path, row["name"])

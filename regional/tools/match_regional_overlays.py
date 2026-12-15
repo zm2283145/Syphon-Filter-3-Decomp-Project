@@ -19,6 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
+import source_units  # noqa: E402
 sys.path.insert(0, str(ROOT / "regional/tools"))
 import match_regional as mr  # noqa: E402
 from bootstrap_matching import bootstrap, linux_run  # noqa: E402
@@ -105,8 +106,8 @@ def groups():
         grouped = defaultdict(list)
         for row in rows:
             us_rows[(name, row["target_file"], row["name"])] = (manifest, row)
-            grouped[(row["target_file"], row["source_path"])].append(row)
-        for (target_file, source), rows in sorted(grouped.items()):
+            grouped[(row["target_file"], source_units.key(row))].append(row)
+        for (target_file, (source, _)), rows in sorted(grouped.items()):
             rows.sort(key=lambda r: int(r["target_file_offset"], 16))
             start = int(rows[0]["target_file_offset"], 16)
             cursor = start
@@ -153,7 +154,7 @@ def groups():
         # Separating a member turns callbacks in the same US object into externals.
         symbols = dict(row.get("linker_symbols", {}))
         for peer in manifest["functions"]:
-            if (peer["source_path"] == row["source_path"] and peer["name"] != row["name"]
+            if (source_units.key(peer) == source_units.key(row) and peer["name"] != row["name"]
                     and peer["target_file"] == entry["file"]):
                 symbols[peer["name"]] = peer["address"]
         # Some PAL menu settings have a separate third audio channel.
@@ -179,12 +180,12 @@ def groups():
 
 
 def gkey(g):
-    return (g["manifest"], g["target_file"], g["source_path"],
+    return (g["manifest"], g["target_file"], source_units.key(g),
             json.dumps(g.get("defines", {}), sort_keys=True))
 
 
 def folder(kind, version, group):
-    name = group["manifest"] + "_" + mr.stem_of(group["source_path"])
+    name = group["manifest"] + "_" + mr.stem_of(group)
     if group.get("defines"):
         name += "_" + mr.sha(json.dumps(group["defines"], sort_keys=True).encode())[:10]
     return BUILD / kind / version / Path(group["target_file"]).stem / name
@@ -578,7 +579,7 @@ def verify(selected):
         current = None
         for row in grouped.pop(None, []):
             if "group_linker_symbols" in row:
-                current = (row["manifest"], row["file"], row["source_path"],
+                current = (row["manifest"], row["file"], source_units.key(row),
                            json.dumps(row.get("defines", {}), sort_keys=True))
             regrouped[current].append(row)
         grouped = regrouped
@@ -606,7 +607,7 @@ def verify(selected):
                                     elf=elf.relative_to(ROOT).as_posix()))
                 o += r["size"]
         for r in members:
-            key = (r["manifest"], r["file"], r["source_path"], json.dumps(r.get("defines", {}), sort_keys=True))
+            key = (r["manifest"], r["file"], source_units.key(r), json.dumps(r.get("defines", {}), sort_keys=True))
             g = index.get(key)
             offsets = dict((i["name"], o) for i, o in member_offsets(g)) if g else {}
             if g is None or offsets.get(r["name"]) != r["group_offset"]:

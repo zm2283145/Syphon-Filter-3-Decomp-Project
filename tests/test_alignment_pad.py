@@ -10,9 +10,9 @@ import verify_alignment_pad as pad  # noqa: E402
 
 class AlignmentPadTests(unittest.TestCase):
     def test_pad_after(self):
-        self.assertEqual(pad.pad_after("src/recovered/x.c", 236), 4)
-        self.assertEqual(pad.pad_after("src/recovered/x.c", 240), 0)
-        self.assertEqual(pad.pad_after("src/recovered/x.c", 228), 12)
+        self.assertEqual(pad.pad_after("src/main/x.c", 236), 4)
+        self.assertEqual(pad.pad_after("src/main/x.c", 240), 0)
+        self.assertEqual(pad.pad_after("src/main/x.c", 228), 12)
         self.assertEqual(pad.pad_after("src/asm/x.s", 236), 0)
 
     def test_pad_inside_retail_lease_needs_no_flag(self):
