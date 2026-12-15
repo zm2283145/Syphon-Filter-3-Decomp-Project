@@ -212,6 +212,17 @@ class CombinedLinkTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             translate(2156, 9220)
 
+    def test_private_cas_rejects_missing_input_instead_of_using_replay(self):
+        import cas_link
+        with tempfile.TemporaryDirectory() as folder:
+            with self.assertRaisesRegex(ValueError, "animation archive"):
+                cas_link.private_inputs(b"", Path(folder))
+            objects, interface = cas_link.private_inputs(None, Path(folder))
+            self.assertFalse(objects)
+            self.assertFalse(list(Path(folder).iterdir()))
+            self.assertEqual(interface["gXAScenes1"] - interface["casRetailActions"], 149 * 48)
+            self.assertEqual(interface["casRetailAnimations"] - interface["gXATrash"], 144 + 5 * 4)
+
     def test_loader_boundaries_reject_displaced_or_truncated_overlays(self):
         path = Path(__file__).resolve().parents[1] / "config" / "overlay_data_objects.json"
         layout = json.loads(path.read_text())

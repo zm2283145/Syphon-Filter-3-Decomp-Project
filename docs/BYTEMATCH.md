@@ -10,7 +10,7 @@ excludes only those 19 bytecode files from the native upload. The
 [full retail view](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project/SCUS_946.40_RETAIL) retains all 4,680 units.
 Both views describe the same build. Never add their totals. The data
 denominator for linking changes from 262,930 to 117,014 bytes. Each view
-contains the same 115,374 linked data bytes and 4,646 linked units.
+contains the same 115,374 linked data bytes and 4,650 linked units.
 The 144 [accepted opaque bytes](DATA.md#opaque-us-read-only-span) also
 link in a file-backed MAIN section. Both reports count the inherited
 `OBJ_SCEN` module once for matching (3,032 code and 1,584 data bytes).
@@ -101,7 +101,7 @@ bytes of MAIN code, 42,424 bytes of overlay code, 5,772 bytes of MAIN
 data and 1,216 bytes of INIT data. No previously complete units dropped.
 The collision link adds 1,664 MAIN code bytes. The animation and movement
 link adds another 5,468 and `SortGs` adds 4,728. The combined links cover
-1,139,604 of 1,150,036 code bytes, including 5,972 from the door link,
+1,143,912 of 1,150,036 code bytes, including 5,972 from the door link,
 9,732 from FNPC and VEH, 7,720 from GEN, INTR and SNOW, 8,112 from PARA
 followed by 3,260 from EFX, ROT and LDET and 1,800 from BEAM, SNKF and INIT.
 The demo and level inputs add 5,328 code bytes in five units. The two
@@ -131,6 +131,17 @@ share read-only storage with the original map records and literals.
 MENU2's five main entries reference handle slots 0, 2, 3, 4 and 5.
 Its first three menu links begin four bytes into the seven-byte timer
 object; the next link starts at the adjacent byte.
+
+`SysInit`, `iSndRegisterXA` and the last two INIT routines add 4,308
+code bytes. All 176 INIT units link. `SysInit` uses the start of the
+XLOAD archive and calls the linked INIT entry. The XA filenames share
+one 28-byte compiled pool with the existing string objects.
+
+Private generation links six uncredited asset inputs from the authenticated
+US executable: the animation HOG, 149 CAS actions, three XA directories
+and 153 animation records with their sentinel. The HOG ends at
+`0x800EF7D4`, before the actions. The final 28 alignment bytes are not
+linked. Hosted builds replay only the symbol interface, not the assets.
 
 The two title banks add another 5,072 bytes across 21 save, load and
 menu routines. The saved controller mappings occupy 50 bytes inside

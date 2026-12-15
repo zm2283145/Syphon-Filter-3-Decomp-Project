@@ -50,6 +50,12 @@ TEXT_STORAGE = {
 # The two player records have stride 0x594 (cas_process, collision_gobj2_hot_boxes).
 RUNTIME = {
     **TEXT_STORAGE,
+    "sf_hog_entry_80122288": (0x80122288, 4),
+    "D_801222A0": (0x801222A0, 4),
+    "D_801222C8": (0x801222C8, 1),
+    "D_801222D4": (0x801222D4, 4),
+    "D_80122300": (0x80122300, 4),
+    "D_801223E0": (0x801223E0, 4),
     # MainLoop state 7 sets this byte. INIT and PlayerClearNoFallFlag clear
     # it before the next action.
     "sf3_player_no_fall_flag": (0x801223A8, 1),
@@ -752,12 +758,13 @@ RUNTIME_FIELDS = {
     "losWindowList": {"D_80139A18": 8},
     "gCobjDummySector_Gobj": {"D_80139C2C": 0x28},
     "losAnimFace": {"contactMode": 0x14, "contactModeBase": 8},
-    "gStringTable": {"contactStrings": 16, "gLevelCheckpointText": 8, "gLevelGameOverText": 32,
+    "gStringTable": {"D_8013C32C": 4, "contactStrings": 16, "gLevelCheckpointText": 8, "gLevelGameOverText": 32,
                      "D_8013C34C": 36, "D_8013C350": 40, "D_8013C354": 44,
                      "D_8013C358": 48, "D_80138590": 60, "D_80138594": 64,
                      "sniperTargetLabel": 64, "D_8013C36C": 68, "InitArray_8013C3B4": 35 * 4},
     "D_8013C3B8": {"D_8013C404": 19 * 4, "D_8013C42C": 29 * 4, "InitArray_8013C450": 38 * 4},
     "gCameraArray": {"D_80123666": 6, "contactList": 0x8C, "specialContact": 0x1A2,
+                     "D_80123800": 0x1A0, "D_80123840": 480,
                      "scrimCameraFlags": 4, "scrimProjection": 4, "scrimViewMode": 0x18,
                      "scrimViewMatrix": 0x1C, "D_80123744": 0xE4,
                      "gLevelSerial": 0x9C, "displayDrawMode": 3 * 480 + 6,
@@ -1104,6 +1111,7 @@ POOLS = {
     0x8010B634: ("gEGSMathIdentityMatrix", 32, 16),
     0x8010D45C: ("D_8010D45C", 0, 48),
     0x8010D540: ("D_8010D540", 0, 16),
+    0x8010D724: ("D_8010D724", 0, 28),
     0x8010D7A0: ("D_8010D7A0", 0, 16),
 }
 DATA_FIELDS = {
@@ -1407,6 +1415,8 @@ def candidate(path, units, data=()):
     if pool:
         owner, delta, _ = POOLS[pool]
         imports[owner] = pool - delta
+        if pool == 0x8010D724:
+            imports["D_8010D734"] = pool + 16
     if table and table.start == 0x8010E180:
         imports["D_8010E170"] = 0x8010E170
     export_data_fields(ordered, exports)
@@ -2721,7 +2731,13 @@ def share_vector(data, shoff, elf, address, *, model=False):
     sections = elf["sections"]
     indices = {s["name"]: i for i, s in enumerate(sections)}
     ro = indices[".rodata"]
-    local, = [i for i, s in enumerate(elf["symbols"]) if s["section"] == ro]
+    locals_ = [i for i, s in enumerate(elf["symbols"]) if s["section"] == ro]
+    if address == 0x8010D724:
+        trash, = [i for i in locals_ if elf["symbols"][i]["name"] == "trash.4"]
+        if elf["symbols"][trash]["value"] != 16 or trash in referenced_symbols(elf):
+            raise ValueError("Unexpected XA filename label")
+        locals_.remove(trash)
+    local, = locals_
     if elf["symbols"][local]["type"] != 3:
         raise ValueError("Expected a local vector section symbol")
     sym = indices[".symtab"]
@@ -2757,7 +2773,12 @@ def share_vector(data, shoff, elf, address, *, model=False):
         for i in range(7):
             struct.pack_into("<I", data, pos + 8*i, 4*i)
         return
-    if address == 0x8010E20C:
+    if address == 0x8010D724:
+        text = sections[indices[".text"]]["data"]
+        if (sites != [0x38, 0x3C, 0xD4, 0xD8] or kinds != [5, 6, 5, 6]
+                or [struct.unpack_from("<H", text, site)[0] for site in sites] != [0, 0, 0, 16]):
+            raise ValueError("Unexpected XA filename references")
+    elif address == 0x8010E20C:
         text = sections[indices[".text"]]["data"]
         if (sites != [0x38, 0x3C, 0x278, 0x27C] or kinds != [5, 6, 5, 6]
                 or [struct.unpack_from("<I", text, site)[0] for site in sites] !=
@@ -2789,6 +2810,9 @@ def trimmed(obj):
 INIT_CALLS = {role: row[2] for role, row in message_link.CALLS.items()}
 INIT_IMPORTS = {
     **INIT_CALLS,
+    "sf_init_entry_80163114": "InitFunction_0479C",
+    "SYSCameraInit": "SYSCameraInit",
+    "InitFunction_0F6EC": "InitFunction_0F6EC",
     "AnimateLoadingScreen": "AnimateLoadingScreen",
     "EGSAnimSimpleCreate": "EGSAnimSimpleCreate",
     "NPCDispatchInit": "NPCDispatchInit",
@@ -2797,6 +2821,12 @@ INIT_IMPORTS = {
     "InitFunction_0A790": "InitFunction_0A790",
 }
 INIT_ALIASES = {
+    "gStaticChunkCurrent": "sf3_static_chunk_current",
+    "func_8016B524": "InterfaceInit",
+    "func_8016E4DC": "ShadowCreateAndLoadTexture",
+    "func_80168638": "InitCasRetailTables",
+    "gLevelOverlayNames": "D_8016EA68",
+    "func_8016ADA8": "TargetInit",
     "D_801223B8": "gSystemTick",
     "D_801173D0": "gMultiTextures",
     "func_800C54EC": "PlasmaRun",
@@ -3382,7 +3412,9 @@ def load_boundaries(layout, images, original=None):
     end = heap + sizes["INIT"]
     hud, = [r for r in excluded if r["start"] == region["end"]]
     effects, = [r for r in excluded if r["start"] == hud["end"]]
-    for entry, count, names, data, tail in ((hud, 97, 0x19C, 0x5D8, 4), (effects, 118, 0x1F0, 0x750, 0)):
+    xload, = [r for r in excluded if r["start"] == effects["end"]]
+    for entry, count, names, data, tail in ((hud, 97, 0x19C, 0x5D8, 4), (effects, 118, 0x1F0, 0x750, 0),
+                                            (xload, 8, 0x38, 0x8C, 124)):
         start = int(entry["start"], 16)
         length = int(entry["end"], 16) - start
         if length != entry["size"]:
@@ -3408,6 +3440,7 @@ def load_boundaries(layout, images, original=None):
         "sf3_heap_origin": (heap, f"_SN_OVL_title_org + {sizes['TITLE2']:#x}"),
         "gINTRFACEHog": (end, f"sf3_heap_origin + {sizes['INIT']:#x}"),
         "D_8018B338": (int(effects["start"], 16), f"gINTRFACEHog + {hud['size']:#x}"),
+        "sf_hog_base_801AB4A0": (int(xload["start"], 16), f"D_8018B338 + {effects['size']:#x}"),
         "sf3_init_overlay_size": (sizes["INIT"], "gINTRFACEHog - sf3_heap_origin"),
     }
 
@@ -3591,7 +3624,6 @@ def link(target, objects, resident, image, base, boundaries=None, *, gp=GP, modu
 
 def build(matches, keys, data, overlays, overlay_root, original=None, images=None):
     check_text_storage(original)
-    cas_link.verify_retail(original)
     if original is not None:
         check_hmd_lists(original)
         check_fog_records(original)
@@ -3630,12 +3662,15 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
         return [obj for path, rows in grouped[file].items() if (obj := candidate(path, rows, data))]
 
     sdk, interface, replay = sdk_inputs(matches, keys, data, original)
+    packed, packed_interface = cas_link.private_inputs(original, BUILD / "private")
+    interface.update(packed_interface)
     init_file, = [file for file in bases if Path(file).stem == "INIT"]
     init = inputs(init_file)
     main = main_roles.qualify(inputs("MAIN") + sdk, BUILD / "roles")
     check_display_lights(main)
     main = pickup_link.qualify(main, RUNTIME, BUILD / "roles")
     main = cas_link.qualify(main, RUNTIME, BUILD / "roles")
+    main.extend(packed)
     init = main_roles.qualify(init, BUILD / "roles", init=True)
     init = init_player_bindings.qualify(init, main, RUNTIME, BUILD / "roles")
     check_level_inputs(main, init, original)
@@ -3780,6 +3815,10 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
             "main_data/data/gDispatchFunctions", "main_data/data/gameSysTable"} <= final:
         raise ValueError("Incomplete final MAIN dispatch units")
     names.update(final)
+    if (not {"core/SysInit", "core/iSndRegisterXA", "overlay/INIT/InitFunction_0479C",
+             "overlay/INIT/InitCasRetailTables"} <= names
+            or any(exports.get(name) != obj.start for obj in packed for name in obj.exports)):
+        raise ValueError("Incomplete INIT startup or private CAS/XA providers")
     for symbol, (start, _, module, _, _) in sdk_tags.TAGS.items():
         if (f"main_data/sdk/{module}" not in names or f"core/{symbol}" not in names
                 or (exports if original is not None else interface).get(symbol) != start + 8):

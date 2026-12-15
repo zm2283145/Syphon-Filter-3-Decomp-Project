@@ -1,9 +1,11 @@
 """Check the two CAS pointer tables across their original compilation boundaries."""
 from dataclasses import replace
+import hashlib
+import json
 import struct
 
 from bootstrap_matching import ROOT, linux_run
-from elf32 import read_elf
+from elf32 import read_elf, write_data_elf
 from main_roles import relocations
 
 # The first three entries in each tracked table finish the preceding list.
@@ -156,6 +158,49 @@ def check_group(group):
                             ({0x80042EB4, 0x80043E98}, {0x80115F34, 0x80115FC8, 0x80110A54})):
         if starts & callers and not owners <= starts:
             raise ValueError("Incomplete CAS table in MAIN link")
+
+
+def private_inputs(original, folder):
+    """Keep the excluded HOG, CAS and XA inputs out of the report and public build."""
+    from combined_link import Object
+
+    ranges = json.loads((ROOT / "config/main_code_exclusions.json").read_text())["ranges"]
+    span, = [r for r in ranges if r["start"] == "0x800C6168"]
+    start = int(span["start"], 16)
+    actions = start + 0x9B4 + 0x28CB8
+    scenes = actions + 149 * 48
+    blocks = {"gXAScenes1": (b"1NCS", 37), "gXAScenes2": (b"2NCS", 9), "gXATrash": (b"HSRT", 5)}
+    exports = {"D_800C6168": start, "casRetailActions": actions}
+    for name, (_, count) in blocks.items():
+        exports[name] = scenes
+        scenes += 144 + count * 4
+    exports["casRetailAnimations"] = scenes
+    end = scenes + 153 * 32 + 4
+    if end + 28 != int(span["end"], 16) or end + 28 - start != span["size"]:
+        raise ValueError("Invalid packed CAS/XA extent")
+    if original is None:
+        return [], exports
+
+    raw = original[start - 0x8000F800:end + 28 - 0x8000F800]
+    if (hashlib.sha256(raw).hexdigest() != span["sha256"] or any(raw[-28:])
+            or struct.unpack_from("<4I", raw, 4) != (166, 20, 0x2B0, 0x9B4)
+            or struct.unpack_from("<I", raw, 20 + 166 * 4)[0] != 0x28CB8):
+        raise ValueError("Incorrect animation archive or packed records")
+    verify_retail(original)
+    folder.mkdir(parents=True, exist_ok=True)
+    objects = []
+    stops = [*exports.values(), end]
+    for (name, address), stop in zip(exports.items(), stops[1:]):
+        payload = raw[address - start:stop - start]
+        if name in blocks:
+            tag, count = blocks[name]
+            offsets = struct.unpack_from(f"<{count}I", payload, 144)
+            if payload[:4] != tag or not all(a < b for a, b in zip((0, *offsets), offsets)):
+                raise ValueError(f"Invalid XA directory: {name}")
+        path = folder / f"{name}.o"
+        write_data_elf(path, payload, name)
+        objects.append(Object(path, ".data", address, len(payload), [], {name: address}, {}))
+    return objects, {}
 
 
 def verify_retail(original):
