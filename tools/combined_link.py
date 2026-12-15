@@ -1355,7 +1355,7 @@ def export_data_fields(units, exports):
             exports[field] = unit["address"] + delta
 
 
-def candidate(path, units, data=(), *, constraints=None):
+def candidate(path, units, data=(), *, constraints=None, regional_rodata=None):
     """The isolated link supplies constraints, never bytes or definitions."""
     obj = read_elf(path)
     sections = [s for s in obj["sections"] if s["flags"] & 2 and s["size"]
@@ -1365,8 +1365,12 @@ def candidate(path, units, data=(), *, constraints=None):
         linked = read_elf(path.with_suffix(".elf"))
         constraints = {s["name"]: s["value"] for s in linked["symbols"] if s["binding"]}
     elif len(sections) != 1:
-        # Regional constraints cover single-section objects, not US switch tables.
-        return None
+        if not regional_rodata or [s["name"] for s in sections] != [".text", ".rodata"]:
+            return None
+        table, pool = regional_rodata(obj)
+        if not table and not pool:
+            return None
+        sections = sections[:1]
     if (len(sections) == 2 and [s["name"] for s in sections] == [".text", ".rodata"]
             and "rdata_address" in units[0]):
         if units[0].get("function") == "iModifyMpMain" and [
@@ -1416,7 +1420,10 @@ def candidate(path, units, data=(), *, constraints=None):
             imports[name] = constraints[name]
         else:
             return None
-    if pool:
+    if pool and regional_rodata:
+        imports[pool[1]] = pool[0] - pool[2]
+        pool = pool[0]
+    elif pool:
         owner, delta, _ = POOLS[pool]
         imports[owner] = pool - delta
         if pool == 0x8010D724:
@@ -3464,7 +3471,7 @@ def title_storage(resident):
 
 
 def link(target, objects, resident, image, base, boundaries=None, *, gp=GP, module_storage=None,
-         regional_layout=None):
+         regional_layout=None, pools=POOLS):
     if target == "JUNGLE3":
         jungle3_bindings.check(objects)
     runtime = RUNTIME if target == "MAIN" else OVERLAY_RUNTIME.get(target, {})
@@ -3561,7 +3568,7 @@ def link(target, objects, resident, image, base, boundaries=None, *, gp=GP, modu
         if obj.table:
             placements.append((obj.table.start, obj.table.size, path, ".rodata", []))
         if obj.pool:
-            owner, delta, _ = POOLS[obj.pool]
+            owner, delta, _ = pools[obj.pool]
             lines.append(f"pool_{obj.pool:X} = {owner} + {delta};")
         for field, (owner, delta) in (obj.module_fields or {}).items():
             if (not target.startswith("BNR_") or owner not in obj.exports
@@ -3627,7 +3634,7 @@ def link(target, objects, resident, image, base, boundaries=None, *, gp=GP, modu
     names.update(complete_tables([obj.table for obj in group if obj.table] + fragments, sections))
     for obj in group:
         if obj.pool:
-            length = POOLS[obj.pool][2]
+            length = pools[obj.pool][2]
             owner, = [s for a, s in sections.items() if a <= obj.pool and obj.pool + length <= a + s["size"]]
             delta = obj.pool - owner["address"]
             if (symbols[f"pool_{obj.pool:X}"] != obj.pool

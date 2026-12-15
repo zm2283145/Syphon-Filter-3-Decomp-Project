@@ -1,3 +1,4 @@
+import struct
 import sys
 import unittest
 from pathlib import Path
@@ -7,6 +8,25 @@ import pal_link as pal
 
 
 class RegionalLink(unittest.TestCase):
+    def test_switch_checks_local_targets_and_ignores_assembler_fill(self):
+        obj = {"symbols": [dict(type=3, section=0)], "sections": [
+            dict(name=".text"), dict(name=".rodata", data=struct.pack("<4I", 4, 0, 0, 0)),
+            dict(name=".rel.rodata", data=struct.pack("<4I", 0, 2, 4, 2))]}
+        units = [dict(name="switch", address=0x1000, size=8)]
+        image = struct.pack("<2I", 0x1004, 0x1000)
+        owner = dict(name="data", address=0x2000, size=8, target_sha256=pal.mr.sha(image))
+        table, pool = pal.rodata(obj, 0x2000, units, [owner], image, 0x2000, {})
+        self.assertIsNone(pool)
+        self.assertEqual(table.size, 8)
+        self.assertEqual(list(pal.joint.complete_tables([table], {0x2000: {"data": image}})), ["data"])
+        with self.assertRaisesRegex(ValueError, "switch entry"):
+            pal.rodata(obj, 0x2000, units, [owner], image[::-1], 0x2000, {})
+
+    def test_pool_cannot_span_two_separate_data_owners(self):
+        obj = {"sections": [dict(name=".rodata", data=bytes(16))]}
+        owners = [dict(address=a, symbol=str(a), size=8) for a in (32, 40)]
+        self.assertEqual(pal.rodata(obj, 32, [{}], owners, bytes(16), 32, {}), (None, None))
+
     def test_view_requires_a_consistent_reference_to_an_exported_owner(self):
         unit = dict(kind="data", symbol="_nrm_dat", address=0x800C126C)
         owner = pal.joint.Object(None, ".rodata", unit["address"], 384, [unit],

@@ -5,6 +5,7 @@ from collections import defaultdict
 import json
 import os
 from pathlib import Path
+import struct
 
 import match_regional as mr
 import match_regional_overlays as overlays
@@ -113,9 +114,52 @@ def main_layout(version, skips, objects):
     return runtime, joint.RUNTIME_FIELDS, main_views(objects)
 
 
-def code_inputs(version, manifest, groups, banks, skips):
+def rodata(obj, address, units, owners, image, base, pools):
+    sections = obj["sections"]
+    raw, = [s["data"] for s in sections if s["name"] == ".rodata"]
+    reloc = next((s for s in sections if s["name"] == ".rel.rodata"), None)
+    offset = address - base
+    if not reloc:
+        # Only share a whole local constant within one independently rebuilt owner.
+        parts = [u for u in owners if u["address"] <= address
+                 and address + len(raw) <= u["address"] + u["size"]]
+        if len(parts) != 1 or raw != image[offset:offset + len(raw)]:
+            return None, None
+        owner, = parts
+        view = owner["symbol"], address - owner["address"], len(raw)
+        if pools.setdefault(address, view) != view:
+            raise ValueError("Conflicting regional constant views")
+        units[0]["rdata_sha256"] = mr.sha(raw)
+        return None, (address, *view)
+
+    # Compiler switches consist of consecutive R_MIPS_32 entries into this
+    # object's own text. Exclude assembler padding and tables with mixed data.
+    entries = list(struct.iter_unpack("<II", reloc["data"]))
+    size = len(entries) * 4
+    if not size or not size <= len(raw) < size + 16 or any(raw[size:]):
+        return None, None
+    text_size = sum(u["size"] for u in units)
+    target = image[offset:offset + size]
+    for i, (site, info) in enumerate(entries):
+        symbol = obj["symbols"][info >> 8]
+        if (site != 4 * i or info & 255 != 2 or symbol["type"] != 3
+                or sections[symbol["section"]]["name"] != ".text"):
+            return None, None
+        delta, = struct.unpack_from("<I", raw, site)
+        if (delta % 4 or delta >= text_size or len(target) != size
+                or struct.unpack_from("<I", target, site)[0] != units[0]["address"] + delta):
+            raise ValueError(f"Invalid regional switch entry: {units[0]['name']}")
+    owner = next((u for u in owners if u["address"] <= address
+                  and address + size <= u["address"] + u["size"]), None)
+    if owners and not owner:
+        return None, None
+    return joint.Table(address, size, owner, mr.sha(target)), None
+
+
+def code_inputs(version, manifest, groups, banks, skips, files, pools):
     main = {source_units.key(g): g for g in groups
             if "versions" not in g or version["version"] in g["versions"]}
+    owners = [u for u in pal_main.plan(version)[2] if u["recovered"] and "main_rdata" in u["categories"]]
     rows = report.ledger_for(version)["functions"] + report.overlay_ledger(version)["functions"]
     grouped = defaultdict(list)
     key = None
@@ -146,7 +190,13 @@ def code_inputs(version, manifest, groups, banks, skips):
                               size=row["size"], target_sha256=row["target_sha256"]))
         symbols = {**items[0]["group_linker_symbols"], **items[0].get("absolute_symbols", {})}
         constraints = {n: int(a, 16) for n, a in symbols.items()}
-        candidate = joint.candidate(obj, units, constraints=constraints)
+        def local_data(elf):
+            address = int(items[0]["rdata_address"], 16)
+            base, image = files[file]
+            return rodata(elf, address, units, owners if file == "MAIN" else [], image, base, pools[file])
+
+        candidate = joint.candidate(obj, units, constraints=constraints,
+                                    regional_rodata=local_data if items[0].get("rdata_address") else None)
         if candidate:
             if any(candidate.exports.get(u["function"]) != u["address"] for u in units):
                 raise ValueError(f"Incorrect regional function placement: {source}")
@@ -235,7 +285,8 @@ def measure(credited, units):
 def build(version, root, manifest, groups, banks, routines, counter):
     files, skips = images(version, root)
     objects = defaultdict(list)
-    for file, obj in code_inputs(version, manifest, groups, banks, skips):
+    pools = defaultdict(dict)
+    for file, obj in code_inputs(version, manifest, groups, banks, skips, files, pools):
         objects[file].append(obj)
     for file, obj in data_inputs(version, files["MAIN"][1]):
         objects[file].append(obj)
@@ -251,7 +302,8 @@ def build(version, root, manifest, groups, banks, routines, counter):
             layout = {}, {}, aliases
         bounds = boundaries(version, files) if file == "MAIN" else None
         names, exports = joint.link(version["build"] + "_" + bank, objects[file], resident,
-                                    image, base, bounds, gp=int(version["runtime_gp"], 16), regional_layout=layout)
+                                    image, base, bounds, gp=int(version["runtime_gp"], 16),
+                                    regional_layout=layout, pools=pools[file])
         if file == "MAIN":
             resident = exports
         for obj in objects[file]:

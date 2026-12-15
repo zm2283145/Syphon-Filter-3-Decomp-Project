@@ -410,17 +410,20 @@ US address labels can name a PAL owner only at its exact exported start.
 The startup clear loop sets the cache boundary. TITLE2 starts 0xA000 bytes
 later, and its file extent determines the INIT base.
 Each credited section must match the retail image and each unit's own hash.
+Switch entries must point into the same compiler object's code. A shared
+table earns data credit only when all its fragments link. A pooled constant
+must fit inside one linked data declaration and earns no duplicate credit.
 `local/build/regional/<VERSION>/joint.json` lists the linked units, addresses,
 sizes and hashes. This private measurement is separate from the isolated
 ByteMatch reports below.
 
 | Build | Linked code / scope (bytes) | Linked functions / scope | Linked initialized data / scope (bytes) |
 | --- | ---: | ---: | ---: |
-| English | 419,272 / 1,150,368 | 1,693 / 3,232 | 88,160 / 117,022 |
-| French | 418,856 / 1,149,804 | 1,692 / 3,232 | 88,108 / 116,914 |
-| German | 418,784 / 1,149,388 | 1,691 / 3,231 | 88,104 / 116,910 |
-| Italian | 418,856 / 1,149,804 | 1,692 / 3,232 | 88,108 / 116,914 |
-| Spanish | 418,856 / 1,149,804 | 1,692 / 3,232 | 88,108 / 116,914 |
+| English | 500,124 / 1,150,368 | 1,834 / 3,232 | 90,276 / 117,022 |
+| French | 491,324 / 1,149,804 | 1,813 / 3,232 | 88,952 / 116,914 |
+| German | 491,252 / 1,149,388 | 1,812 / 3,231 | 88,948 / 116,910 |
+| Italian | 491,324 / 1,149,804 | 1,813 / 3,232 | 88,952 / 116,914 |
+| Spanish | 491,324 / 1,149,804 | 1,813 / 3,232 | 88,952 / 116,914 |
 
 The code scope retains the published denominator, including five inherited
 `OBJ_SCEN.BNR` functions (3,032 bytes) that have no confirmed SF3 runtime.
