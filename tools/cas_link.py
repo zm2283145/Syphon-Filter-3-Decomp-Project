@@ -66,11 +66,18 @@ def _slots(obj, size, offsets):
     return raw, [n for _, _, _, n in refs]
 
 
-def qualify(objects, runtime, directory):
+def qualify(objects, runtime, directory, *, placements=None):
     by = {o.start: o for o in objects}
-    if (runtime.get("gWeaponInfo") != (0x80132B70, 40 * 36)
-            or runtime.get("gCASActionList") != (0x8012F480, 149 * 4)
-            or runtime.get("D_80122314") != (0x80122314, 1)):
+
+    def at(address):
+        return address if placements is None else placements[address]
+
+    def reader(address, roles, words):
+        _check(by[at(address)], {n: (at(a), sites) for n, (a, sites) in roles.items()}, words)
+
+    if (runtime.get("gWeaponInfo") != (at(0x80132B70), 40 * 36)
+            or runtime.get("gCASActionList") != (at(0x8012F480), 149 * 4)
+            or runtime.get("D_80122314") != (at(0x80122314), 1)):
         raise ValueError("Unexpected CAS runtime owners")
     functions = {}
     for obj in objects:
@@ -86,38 +93,38 @@ def qualify(objects, runtime, directory):
         return name
 
     # Two indexed callers share the function list; one used its old storage name.
-    _check(by[0x80044610], {"gCASDepCallbacks": (0x80115EE4, [(0xD4, 5), (0xDC, 6)])},
+    reader(0x80044610, {"gCASDepCallbacks": (0x80115EE4, [(0xD4, 5), (0xDC, 6)])},
            {0xBC: 0x86420004, 0xC8: 0x00021080, 0xD8: 0x00220821, 0xDC: 0x8C220000, 0xE4: 0x0040F809})
-    _check(by[0x800447B4], {"gCASFuncList": (0x80115EE4, [(0x1F8, 5), (0x1FC, 6), (0x300, 5), (0x304, 6)]),
+    reader(0x800447B4, {"gCASFuncList": (0x80115EE4, [(0x1F8, 5), (0x1FC, 6), (0x300, 5), (0x304, 6)]),
                             "gCASActionDataList": (0x8012F480, [(0x90, 5), (0x98, 6)])},
            {0x84: 0x00151080, 0x98: 0x8C310000, 0x1F4: 0x00021080, 0x200: 0x00481021,
             0x20C: 0x8C420000, 0x214: 0x0040F809, 0x314: 0x00031080, 0x318: 0x00481021,
             0x31C: 0x8C420000, 0x324: 0x0040F809})
-    _check(by[0x80042EB4], {"gCASAnimCallbackList": (0x80115F40, [(0xBC, 5), (0xC4, 6)])},
+    reader(0x80042EB4, {"gCASAnimCallbackList": (0x80115F40, [(0xBC, 5), (0xC4, 6)])},
            {0xB8: 0x00031080, 0xC4: 0x8C350000, 0xDC: 0x001410C0, 0xE0: 0x00551021,
             0xE8: 0x8C420004, 0xF0: 0x0040F809})
-    _check(by[0x80043E98], {"casAnimEventList": (0x80115F40, [(0x560, 5), (0x568, 6)])},
+    reader(0x80043E98, {"casAnimEventList": (0x80115F40, [(0x560, 5), (0x568, 6)])},
            {0x55C: 0x00031080, 0x568: 0x8C230000, 0x570: 0x90630000})
-    _check(by[0x8003F010], {"sf_taser_flash_80132FA4": (0x80132FA4, [(0x50, 5), (0x54, 6)])},
+    reader(0x8003F010, {"sf_taser_flash_80132FA4": (0x80132FA4, [(0x50, 5), (0x54, 6)])},
            {0x50: 0x3C060000, 0x54: 0x8CC60000, 0x58: 0x0C000000, 0x5C: 0x24050003})
-    _check(by[0x8002F160], {
+    reader(0x8002F160, {
         "sf3_level_contact_message_byte": (0x80122314, [(0x10, 7), (0x20, 7)]),
         "sf3_level_contact_delayed_entry": (0x8002F118, [(0x24, 5), (0x28, 6)]),
         "sf3_level_replace_contact_message_view": (0x800ACAC8, [(8, 4)]),
         "sf3_level_contact_queue_view": (0x8002D0A8, [(0x2C, 4)])},
         {0x10: 0x93820000, 0x18: 0x10400006, 0x1C: 0x24050028, 0x20: 0xA3800000,
          0x24: 0x3C040000, 0x28: 0x24840000, 0x30: 0x00003021})
-    _check(by[0x8003D224], {"PlayerFootCASAnimCB": (0x8003CB8C, [(0x58, 4)])}, {0x58: 0x0C000000})
+    reader(0x8003D224, {"PlayerFootCASAnimCB": (0x8003CB8C, [(0x58, 4)])}, {0x58: 0x0C000000})
 
-    action, anim, tail = [by[p] for p in (0x80115ED8, 0x80115F34, 0x80115FC8)]
+    action, anim, tail = [by[at(p)] for p in (0x80115ED8, 0x80115F34, 0x80115FC8)]
     _, a = _slots(action, 92, range(0, 92, 4))
     _, b = _slots(anim, 148, range(0, 148, 4))
     _, c = _slots(tail, 20, range(0, 20, 4))
     if (action.exports.get("gCASDepCallbacks") != action.start + 12
             or anim.exports.get("gCASAnimCallbackList") != anim.start + 12
-            or tail.imports[c[-1]] != 0x8010CA28):
+            or tail.imports[c[-1]] != at(0x8010CA28)):
         raise ValueError("Incorrect CAS table boundaries")
-    lists = by[0x80110A54]
+    lists = by[at(0x80110A54)]
     frames = []
     for unit in lists.units:
         p = unit["address"] - lists.start
@@ -129,8 +136,8 @@ def qualify(objects, runtime, directory):
             or any(struct.unpack_from("<iI", raw, u["address"] - lists.start + u["size"] - 8) != (-1, 0)
                    for u in lists.units)
             or [p for p, n in zip(frames, names) if n == "PlayerFootCASAnimCB"] != list(range(0x7C, 0xBD, 8))
-            or lists.imports["PlayerFootCASAnimCB"] != 0x8003D224
-            or lists.imports["func_8003CB8C"] != 0x8003CB8C):
+            or lists.imports["PlayerFootCASAnimCB"] != at(0x8003D224)
+            or lists.imports["func_8003CB8C"] != at(0x8003CB8C)):
         raise ValueError("Incorrect CAS frame callbacks")
     owners = {u["address"]: u["symbol"] for u in lists.units}
     pointers = [o.imports[n] for o, fields in ((anim, b[3:]), (tail, c[:4])) for n in fields]
@@ -146,9 +153,9 @@ def qualify(objects, runtime, directory):
             0x800447B4: {"gCASFuncList": "gCASDepCallbacks", "gCASActionDataList": "gCASActionList"},
             0x80043E98: {"casAnimEventList": "gCASAnimCallbackList"},
             0x8002F160: {"sf3_level_contact_message_byte": "D_80122314",
-                         "sf3_level_contact_delayed_entry": target(0x8002F118),
-                         "sf3_level_replace_contact_message_view": target(0x800ACAC8)}}.items():
-        by[start] = _rename(by[start], directory, changes)
+                         "sf3_level_contact_delayed_entry": target(at(0x8002F118)),
+                         "sf3_level_replace_contact_message_view": target(at(0x800ACAC8))}}.items():
+        by[at(start)] = _rename(by[at(start)], directory, changes)
     return [by[obj.start] for obj in objects]
 
 

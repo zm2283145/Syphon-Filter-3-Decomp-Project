@@ -1456,6 +1456,8 @@ def candidate(path, units, data=(), *, constraints=None, regional_rodata=None):
         imports[pool[1]] = pool[0] - pool[2]
         if pool[1] == "D_8010D724":
             imports["D_8010D734"] = pool[0] + 16
+        elif pool[1] == "D_8010E20C":
+            imports["D_8010E21C"] = pool[0] + 16
         pool = pool[0]
     elif pool:
         owner, delta, _ = POOLS[pool]
@@ -2838,7 +2840,7 @@ def closed(objects, resident, aliases=None, *, gp=GP):
             del active[key]
 
 
-def share_vector(data, shoff, elf, address, *, model=False, pal=False, xa=False):
+def share_vector(data, shoff, elf, address, *, model=False, pal=False, xa=False, edge=False):
     """Retarget one local HI/LO pair to an external view, without touching .text."""
     sections = elf["sections"]
     indices = {s["name"]: i for i, s in enumerate(sections)}
@@ -2894,7 +2896,7 @@ def share_vector(data, shoff, elf, address, *, model=False, pal=False, xa=False)
         if (sites != [0x38, 0x3C, 0xD4, 0xD8] or kinds != [5, 6, 5, 6]
                 or [struct.unpack_from("<H", text, site)[0] for site in sites] != [0, 0, 0, 16]):
             raise ValueError("Unexpected XA filename references")
-    elif address == 0x8010E20C:
+    elif edge or address == 0x8010E20C:
         text = sections[indices[".text"]]["data"]
         if (sites != [0x38, 0x3C, 0x278, 0x27C] or kinds != [5, 6, 5, 6]
                 or [struct.unpack_from("<I", text, site)[0] for site in sites] !=
@@ -2922,7 +2924,7 @@ def trimmed(obj):
     elif obj.table and obj.table.start in (0x8010E180, 0x8010B7EC):
         share_vector(data, shoff, elf, int(obj.units[0]["rdata_address"], 16), model=True)
     if obj.pool:
-        share_vector(data, shoff, elf, obj.pool, xa="D_8010D734" in obj.imports)
+        share_vector(data, shoff, elf, obj.pool, xa="D_8010D734" in obj.imports, edge="D_8010E21C" in obj.imports)
     return data
 
 
@@ -3509,7 +3511,7 @@ def check_playback_exports(playback, exports):
             raise ValueError(f"MAIN import missing from final MOVIE link: {name}")
 
 
-def loop_imports(main, bank, objects, exports):
+def loop_imports(main, bank, objects, exports, *, pal_cache=None, loop_start=0x80029FB8):
     """Expose only final bank entries used by the resident state machine."""
     calls = {
         "TITLE": (("TitleFunction_061D4", 0x80156B24, (0x448,)),),
@@ -3526,27 +3528,37 @@ def loop_imports(main, bank, objects, exports):
     }
     if bank not in calls and bank not in fields:
         return {}
-    loop, = [o for o in main if o.exports.get("MainLoop") == 0x80029FB8]
+    loop, = [o for o in main if o.exports.get("MainLoop") == loop_start]
+    shift = 0
+    if pal_cache is not None:
+        # MENU gains another 12 bytes after MenuExecute. TITLE2 ends 32 bytes earlier.
+        shift = pal_cache - 0x80146950 + {"MENU": 60, "TITLE2": -32, "INIT": -32}.get(bank, 0)
+
+    def site(pos):
+        return pos + 12 if pal_cache is not None and pos >= 0x2D0 else pos
+
     imports = {}
     for owner, address, sites in calls.get(bank, ()):
         role = f"sf_func_{address:X}"
-        message_link.require(loop, role, address, [(pos, 4) for pos in sites])
+        address += shift
+        message_link.require(loop, role, address, [(site(pos), 4) for pos in sites])
         message_link.entry(objects, owner, address, bank)
         if exports.get(owner) != address:
             raise ValueError(f"Missing {bank} state entry: {owner}")
         imports[role] = exports[owner]
     for role, (owner, address, sites) in fields.get(bank, {}).items():
-        message_link.require(loop, role, address, [(pos + i * 4, 5 + i) for pos in sites for i in range(2)])
+        address += shift
+        message_link.require(loop, role, address, [(site(pos) + i * 4, 5 + i) for pos in sites for i in range(2)])
         if exports.get(owner) != address:
             raise ValueError(f"Missing {bank} state field: {owner}")
         imports[role] = exports[owner]
     return imports
 
 
-def controller_import(main, movie):
+def controller_import(main, movie, *, start=0x80021FF4, movie_base=0x80146950):
     callers = [obj for obj in main if "MemCardInit" in obj.imports]
-    if (len(callers) != 1 or callers[0].exports.get("EGSDeviceControllerInit") != 0x80021FF4
-            or callers[0].imports["MemCardInit"] != 0x80148210 or movie.get("MemCardInit") != 0x80148210):
+    if (len(callers) != 1 or callers[0].exports.get("EGSDeviceControllerInit") != start
+            or callers[0].imports["MemCardInit"] != movie_base + 0x18C0 or movie.get("MemCardInit") != movie_base + 0x18C0):
         raise ValueError("Invalid MAIN controller to MOVIE dependency")
     return {"MemCardInit": movie["MemCardInit"]}
 
@@ -3720,7 +3732,8 @@ def link(target, objects, resident, image, base, boundaries=None, *, gp=GP, modu
             owner, delta, _ = pools[obj.pool]
             lines.append(f"pool_{obj.pool:X} = {owner} + {delta};")
         for field, (owner, delta) in (obj.module_fields or {}).items():
-            if (not target.startswith("BNR_") or owner not in obj.exports
+            if ((not target.startswith("BNR_") and not (regional_layout is not None and target.endswith("_MENU")))
+                    or owner not in obj.exports
                     or obj.exports.get(field) != obj.exports[owner] + delta):
                 raise ValueError("Invalid local module data field")
             lines.append(f"{field} = {owner} + {delta};")

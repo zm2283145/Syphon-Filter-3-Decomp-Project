@@ -99,6 +99,7 @@ def boundaries(version, files):
     return {
         "sf3_stream_texture_cache_base": (cache, f"{version['startup_bss']['start']} + 0x24778"),
         "sf3_stall_selected_texture_cache": (cache, "sf3_stream_texture_cache_base"),
+        "D_8014E950": (cache + 0x8000, "sf3_stream_texture_cache_base + 0x8000"),
         "_SN_OVL_title_org": (title, "sf3_stream_texture_cache_base + 0xA000"),
         "sf_sys_alt_title_org_80150950": (title, "_SN_OVL_title_org"),
         "sf3_texture_cache_stream_size": (title - cache, "_SN_OVL_title_org - sf3_stream_texture_cache_base"),
@@ -154,7 +155,7 @@ def main_layout(version, skips, objects):
             if not start <= address < address + size <= end:
                 raise ValueError(f"Invalid startup storage: {name}")
         runtime[name] = address, size
-    fields = {**joint.RUNTIME_FIELDS, "GsDISPENV": {"sf3_GsDISPENV_screen_h": 14}}
+    fields = {**joint.RUNTIME_FIELDS, "GsDISPENV": {"sf3_GsDISPENV_screen": 8, "sf3_GsDISPENV_screen_h": 14}}
     return runtime, fields, main_views(objects, runtime)
 
 
@@ -208,15 +209,18 @@ def rodata(obj, address, units, owners, image, base, pools):
             pools[address] = view
             units[0]["rdata_sha256"] = mr.sha(raw)
             return None, (address, *view)
-        if units[0].get("function") == "iSndRegisterXA":
-            for name, pos, size in (("D_8010D724", 0, 16), ("D_8010D734", 16, 12)):
+        pairs = {"iSndRegisterXA": ("D_8010D724", "D_8010D734", 12),
+                 "iEdgeValidate": ("D_8010E20C", "D_8010E21C", 16)}
+        if units[0].get("function") in pairs:
+            first, second, tail = pairs[units[0]["function"]]
+            for name, pos, size in ((first, 0, 16), (second, 16, tail)):
                 owner, = [u for u in owners if u["symbol"] == name]
                 if (owner["address"] != address + pos or owner["size"] != size
                         or owner["target_sha256"] != mr.sha(raw[pos:pos+size])):
-                    raise ValueError("Incorrect PAL XA path owner")
-            if len(raw) != 28 or image[offset:offset+28] != raw:
-                raise ValueError("Incorrect PAL XA paths")
-            view = "D_8010D724", 0, 28
+                    raise ValueError(f"Incorrect PAL pooled declaration: {name}")
+            if len(raw) != 16 + tail or image[offset:offset+len(raw)] != raw:
+                raise ValueError(f"Incorrect PAL pooled constants: {first}")
+            view = first, 0, len(raw)
             pools[address] = view
             units[0]["rdata_sha256"] = mr.sha(raw)
             return None, (address, *view)
@@ -316,7 +320,8 @@ def member_input(version, group, path, assembly, rows):
     start = row["group_offset"]
     size = sum(r["size"] for r in rows)
     extent, table = PREFIX_MEMBERS.get((row["file"], row["name"]), (size, 0))
-    if size != extent:
+    offsets = {m["name"]: off for m, off in overlays.member_offsets(group)}
+    if size != extent or any(offsets[r["name"]] != r["group_offset"] for r in rows):
         raise ValueError("Unexpected PAL member extent")
     first = f"\t.ent\t{row['name']}\n"
     marker = f"\t.end\t{rows[-1]['name']}\n"
@@ -331,9 +336,9 @@ def member_input(version, group, path, assembly, rows):
         mr.run_checked(["python3", "tools/maspsx_adapter.py",
                         f"--aspsx-version={group['manifest_data']['assembler_version']}", "--run-assembler",
                         *group["assembler_flags"], "-o", output.relative_to(mr.ROOT).as_posix()], stdin=stream)
-    original, prefix = joint.read_elf(path), joint.read_elf(output)
+    original, retained = joint.read_elf(path), joint.read_elf(output)
     raw, = [s["data"] for s in original["sections"] if s["name"] == ".text"]
-    data, = [s["data"] for s in prefix["sections"] if s["name"] == ".text"]
+    data, = [s["data"] for s in retained["sections"] if s["name"] == ".text"]
     expected = bytearray(raw[start:start+size])
     refs = []
     for sec, pos, kind, symbol in joint.main_roles.relocations(original):
@@ -349,14 +354,14 @@ def member_input(version, group, path, assembly, rows):
     if data[:size] != expected or any(data[size:]):
         raise ValueError(f"Changed {row['name']} code")
     if table:
-        tables = [next(s["data"] for s in e["sections"] if s["name"] == ".rodata") for e in (original, prefix)]
+        tables = [next(s["data"] for s in e["sections"] if s["name"] == ".rodata") for e in (original, retained)]
         if len(tables[0]) != table or tables[0] != tables[1]:
             raise ValueError("Changed PAL member switch")
-    if [r for r in joint.main_roles.relocations(prefix) if r[0] != ".rel.pdr"] != refs:
+    if [r for r in joint.main_roles.relocations(retained) if r[0] != ".rel.pdr"] != refs:
         raise ValueError(f"Changed {row['name']} relocations")
     constraints = {}
     group_base = int(row["link_address"], 16) - start
-    local = {m["name"]: group_base + off for m, off in overlays.member_offsets(group)}
+    local = {name: group_base + off for name, off in offsets.items()}
     for sec, pos, _, name in refs:
         if sec != ".rel.text" or not name:
             continue
@@ -376,16 +381,16 @@ def code_inputs(version, manifest, groups, banks, skips, files, pools):
     grouped = defaultdict(list)
     key = None
     for row in rows:
-        if (row.get("group_member") and (row.get("file"), row["name"]) not in PREFIX_MEMBERS
-                and not row["file"].startswith("BIN/TITLE")):
-            continue
         file = row.get("file", "MAIN")
         if "group_linker_symbols" in row:
-            key = file, source_units.key(row), row.get("manifest"), json.dumps(row.get("defines", {}), sort_keys=True)
+            source = file, source_units.key(row), row.get("manifest"), json.dumps(row.get("defines", {}), sort_keys=True)
+            if (not row.get("group_member") or not key or key[:4] != source
+                    or grouped[key][-1]["group_offset"] + grouped[key][-1]["size"] != row["group_offset"]):
+                key = (*source, row.get("group_offset"))
         if key is None or key[:2] != (file, source_units.key(row)):
             raise ValueError(f"Orphan regional compiler member: {row['name']}")
         grouped[key].append(row)
-    for (file, source, owner, defines), items in grouped.items():
+    for (file, source, owner, defines, _), items in grouped.items():
         group = main[source] if file == "MAIN" else banks[owner, file, source, defines]
         member = items[0].get("group_member")
         expected = group["items"]
@@ -464,9 +469,11 @@ def data_inputs(version, files):
             obj = level_data(path, row, unit, files[row["file"]][0])
         else:
             obj = joint.candidate(path, [dict(unit, kind="data", address=int(row["address"], 16))])
-            if obj and row["name"] in ("TitleData_06498", "Title2Data_0BD68", "InitData_100F0"):
+            if obj and row["name"] in ("TitleData_06498", "Title2Data_0BD68", "InitData_100F0",
+                                       "MenuData_08D60", "Menu2Data_08888"):
                 obj.units[0]["file"] = row["file"]
                 shift = obj.start - {"TitleData_06498": 0x80156DE8, "Title2Data_0BD68": 0x8015C6B8,
+                                     "MenuData_08D60": 0x8014F6B0, "Menu2Data_08888": 0x8014F1D8,
                                      "InitData_100F0": 0x8016EA68}[row["name"]]
                 joint.export_data_fields([dict(obj.units[0], object=row["name"])], obj.exports, shift=shift)
         if obj:
@@ -729,6 +736,23 @@ def display_views(main, image, localized):
                 (0x3C050000, 0x24A50000, 0x0C000000, 0x24040002)):
             raise ValueError("Incorrect PAL flat light consumer")
     result = {"ram_8001C434": (light, "EGSDisplayPointColor + 584")}
+    sector, = [o for o in main if "EGSDisplaySortSector" in o.exports]
+    if sector.size != 6308 or sector.exports["EGSDisplaySortSector"] != sector.start:
+        raise ValueError("Incorrect PAL sector assembly extent")
+    for role, delta, site in (("ram_8001EDCC", 0xD50, 0x2C), ("ram_8001E0B8", 0x3C, 0x4C)):
+        joint.message_link.require(sector, role, sector.start + delta, [(site, 5), (site + 4, 6)])
+        result[role] = sector.start + delta, f"EGSDisplaySortSector + {delta}"
+    joint.message_link.require(sector, "ram_8001132C", 0x8001132C, [(0x44, 5), (0x48, 6)])
+    saved, = [u for o in main for u in o.units if u.get("symbol") == "D_80121AFC"]
+    counter, = [u for o in main for u in o.units if u.get("symbol") == "palGpBeforeIdentity"]
+    if saved["size"] != 6 or counter["size"] != 4:
+        raise ValueError("Incorrect PAL device state extent")
+    protected, = [o for o in main if "EGSDeviceProtectedCall" in o.exports]
+    wait, = [o for o in main if "palWaitForScanlines" in o.exports]
+    joint.message_link.require(protected, "ram_80121B00", saved["address"] + 4,
+                               [(0x130, 5), (0x134, 6), (0x13C, 5), (0x140, 6)])
+    joint.message_link.require(wait, "palLastCounter", counter["address"], [(0x18, 7), (0x54, 7)])
+    result["ram_80121B00"] = saved["address"] + 4, "D_80121AFC + 4"
     if localized:
         atlas, = [u for o in main for u in o.units if u.get("symbol") == "palAtlasParams"]
         camera = atlas["address"] + 36
@@ -752,8 +776,7 @@ def mission_inputs(objects, files, runtime):
     init_base, image = files["BIN/INIT.OVL"]
     entries = levels.candidates(objects["BIN/INIT.OVL"], missions, level_base=base,
                                 init_base=init_base, prefix="LEVEL/")
-    # Check the table against retail even when a missing callback prevents
-    # the complete data owner from participating in the final INIT link.
+    # The complete INIT table must match the retail pointers before linking.
     manifest = json.loads((mr.ROOT / "config/level_overlay_functions.json").read_text())
     callbacks = dict(entries.values())
     for name, slots in manifest["runtime_evidence"]["init_callback_slots"].items():
@@ -813,6 +836,13 @@ def qualify_roles(objects, files, runtime, build):
                   if u.get("us_address") and u["address"] == obj.start}
     main = joint.main_roles.qualify(objects["MAIN"], folder, placements=placements, storage_shift=shift)
     main = joint.pickup_link.qualify(main, runtime, folder, placements=placements)
+    data = {n: a for obj in main for n, a in obj.exports.items()}
+    placements.update({joint.RUNTIME[n][0]: runtime[n][0] for n in ("gWeaponInfo", "gCASActionList", "D_80122314")})
+    placements.update({0x80110A54: data["iCallback_80110A54"], 0x80115ED8: data["gCASFuncList"],
+                       0x80115F34: data["gCASAnimCBList"], 0x80115FC8: data["D_80115FC8"],
+                       0x80115EE4: data["gCASDepCallbacks"], 0x80115F40: data["gCASAnimCallbackList"],
+                       0x8010CA28: data["D_8010CA28"], 0x80132FA4: runtime["gWeaponInfo"][0] + 29 * 36 + 32})
+    main = joint.cas_link.qualify(main, runtime, folder, placements=placements)
     objects["MAIN"] = list(stream_roles(main, folder))
     init = "BIN/INIT.OVL"
     init_shift = files[init][0] - 0x8015E978
@@ -857,6 +887,36 @@ TITLE_CALLS = {
     "TITLE2": (("sf3_save_screen_selected", "Title2Function_09680", 0x9660, 0x2C),
                ("AnimateAltTitleMode", "Title2Function_017F4", 0x17F4, 0x5C)),
 }
+
+
+def menu_inputs(objects, layouts, version):
+    for bank in ("MENU", "MENU2"):
+        file = f"BIN/{bank}.OVL"
+        group = objects[file]
+        runtime, fields, aliases = layouts[file]
+        offsets = {int(r["link_address"], 16): int(r["us_file_offset"], 16)
+                   for r in report.overlay_ledger(version)["functions"] if r["file"] == file}
+        callbacks = joint.title_leave.mode_callbacks(group, bank, offsets=offsets)
+        layouts[file] = runtime, fields, {**aliases, **callbacks}
+
+    # PAL stores volume channel 2 and stereo in the two halves of one word.
+    group = objects["BIN/MENU.OVL"]
+    word = "D_8014F6D0"
+    owner, = [o for o in group if word in o.exports]
+    start = owner.exports[word]
+    if owner.exports.get("D_8014F6D4") != start + 4:
+        raise ValueError("Incorrect PAL audio word extent")
+    owner.exports.update(palSavedVolume2=start, palSavedStereo=start + 2)
+    views = {"palSavedVolume2": (word, 0), "palSavedStereo": (word, 2)}
+    folder = joint.BUILD / version["build"] / "roles"
+    for index, obj in enumerate(group):
+        if obj is owner:
+            group[index] = replace(owner, module_fields=views)
+        elif word in obj.imports:
+            if obj.imports[word] != start + 2 or obj.imports.get("palSavedVolume2") != start:
+                raise ValueError("Incorrect PAL menu audio fields")
+            group[index] = joint.main_roles.rename_imports(obj, joint.read_elf(obj.path),
+                                                            {word: "palSavedStereo"}, folder)
 
 
 def title_inputs(objects, files, layouts, version):
@@ -904,7 +964,7 @@ def title_inputs(objects, files, layouts, version):
     return edges
 
 
-def bank_closure(objects, files, layouts, providers, gp, playback, title):
+def bank_closure(objects, files, layouts, providers, gp, bank_edges):
     runtime, _, aliases = layouts["MAIN"]
     missions, entries, arena_entries, placements = mission_inputs(objects, files, runtime)
     init_file = "BIN/INIT.OVL"
@@ -915,8 +975,8 @@ def bank_closure(objects, files, layouts, providers, gp, playback, title):
     reverse = joint.init_imports(
         objects["MAIN"], objects[init_file], providers, aliases, missions["AFRICA2"], missions["ARENA1"],
         gp=gp, init_storage=storage, level_entries=callbacks, arena_entries=arena_entries,
-        playback={**playback, **title}, boulder=files["LEVEL/AFRICA2.OVL"][0] + 0x48)
-    return {**reverse, **playback, **title}, callbacks, entries, arena_entries, placements
+        playback=bank_edges, boulder=files["LEVEL/AFRICA2.OVL"][0] + 0x48)
+    return {**reverse, **bank_edges}, callbacks, entries, arena_entries, placements
 
 
 def build(version, root, manifest, groups, banks, routines, counter, disc_root):
@@ -935,6 +995,7 @@ def build(version, root, manifest, groups, banks, routines, counter, disc_root):
     layouts = {f: overlay_layout(scopes[f], original.get(f), base, image)
                for f, (base, image) in files.items() if f != "MAIN"}
     runtime, fields, aliases = layouts["MAIN"] = main_layout(version, skips, objects["MAIN"])
+    aliases.update(ram_8001132C="_Patch1", palLastCounter="palGpBeforeIdentity")
     qualify_roles(objects, files, runtime, version["build"])
     bounds.update(startup_bounds(version, objects["MAIN"]))
     bounds.update(display_views(objects["MAIN"], files["MAIN"], version["build"] != "pal-e"))
@@ -954,9 +1015,28 @@ def build(version, root, manifest, groups, banks, routines, counter, disc_root):
                                            layouts[movie][0])
     playback = joint.playback_imports(objects["MAIN"], objects[movie], callers=callers, movie_base=files[movie][0])
     fragments = standalone_inputs(objects, files, layouts, version["build"])
+    menu_inputs(objects, layouts, version)
     title = title_inputs(objects, files, layouts, version)
+    cache = files[movie][0]
+
+    def loop_edges(file, exports):
+        edges = joint.loop_imports(objects["MAIN"], Path(file).stem, objects[file], exports,
+                                   pal_cache=cache, loop_start=callers["MainLoop"])
+        if file == movie:
+            edges.update(joint.controller_import(objects["MAIN"], exports,
+                                                start=callers["EGSDeviceControllerInit"], movie_base=cache))
+        return edges
+
+    loop = {}
+    bank_edges = {**playback, **title}
+    for file in ("BIN/TITLE.OVL", "BIN/TITLE2.OVL", "BIN/MENU.OVL", "BIN/MENU2.OVL", movie, "BIN/INIT.OVL"):
+        exports = {n: a for o in objects[file] for n, a in o.exports.items()}
+        exports.update(joint.runtime_symbols(*layouts[file][:2]))
+        exports.update({n: exports[owner] for n, owner in layouts[file][2].items() if owner in exports})
+        loop[file] = loop_edges(file, exports)
+        bank_edges.update(loop[file])
     reverse, callbacks, entries, arena_entries, placements = bank_closure(
-        objects, files, layouts, providers, gp, playback, title)
+        objects, files, layouts, providers, gp, bank_edges)
     mission_exports = {}
     resident = reverse
     movie_exports = {}
@@ -979,10 +1059,12 @@ def build(version, root, manifest, groups, banks, routines, counter, disc_root):
                                     image, base, bounds if file == "MAIN" else None, gp=gp,
                                     regional_layout=layouts[file], pools=pools[file],
                                     regional_fragments=fragments.get(file, ()))
+        if file in loop and loop_edges(file, exports) != loop[file]:
+            raise ValueError(f"Missing PAL loop provider: {file}")
         if file == "MAIN":
             resident = exports
-            if "__main" not in exports:
-                raise ValueError("Missing PAL SNMAIN constructor routine")
+            if not {"__main", "__SN_ENTRY_POINT", "main", "MainLoop"} <= exports.keys():
+                raise ValueError("Missing PAL startup or main loop")
             if any(obj.units or exports.get(n) != obj.start for obj in archive for n in obj.exports):
                 raise ValueError("Incorrect PAL private archive ownership")
         elif bank == "INIT":
@@ -1029,6 +1111,13 @@ def build(version, root, manifest, groups, banks, routines, counter, disc_root):
             credited[name] = unit
     baseline = json.loads((report.PROGRESS / version["version"] / "report.json").read_text())
     totals = measure(credited, baseline["units"])
+    expected = {u["name"] for u in baseline["units"]
+                if not u["name"].startswith("level_script/")
+                and u["name"] != "main_data/rdata/unrecovered_camera_range"
+                and "overlay_obj_scen" not in u["metadata"]["progress_categories"]
+                and (disc_root or not any(c.startswith("overlay_obj_") for c in u["metadata"]["progress_categories"]))}
+    if expected != credited.keys():
+        raise ValueError(f"Incorrect PAL native inventory: {sorted(expected ^ credited.keys())}")
     output = mr.BUILD / version["version"]
     output.mkdir(parents=True, exist_ok=True)
     (output / "joint.json").write_text(json.dumps(dict(version=version["version"], totals=totals,

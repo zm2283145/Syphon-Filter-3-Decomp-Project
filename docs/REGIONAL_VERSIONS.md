@@ -420,7 +420,9 @@ section sits at `CD_read_dma_mode + 0x8C`, shifting the later video and CDREAD
 fields by 32 bytes but leaving direct DMA mode references unchanged. GPU and CD
 code comes from original SDK members with relocations applied at PAL addresses.
 The SNMAIN constructor flag follows the same insertion. `__main` links against
-the empty constructor section; this does not establish `__SN_ENTRY_POINT`.
+the empty constructor section. `__SN_ENTRY_POINT` links against the regional
+clear range, GP, heap setup and `main`. `MainLoop` uses the final exports
+of both menu banks, both title banks, MOVIE and INIT.
 MOVIE links the retained decoder around its independently compiled 24-byte
 getter. Only the six pinned SDK pieces and the getter count in that range.
 The five PADIF callbacks supply the controller table used by `ReadInitPadFlag`
@@ -454,7 +456,10 @@ and two title banks split their read-only declarations around 19 compiler
 tables. Each case must agree with its bank's relocation even when the
 source label still names a US offset. MENU2's joystick handler comes from
 the first member of a larger compiler object. Reassembly must preserve
-that member's bytes, both switches and their relocations.
+that member's bytes, both switches and their relocations. The two menus
+also retain `iMenuStart` after a replaced member. MENU's `MenuExecute`
+moves by 60 bytes within the file, not the 72 bytes used for its data.
+Its third volume setting and stereo flag occupy separate halfwords.
 The `ParticleUpdateGlass` assembly links as one 192-byte allocation. Only its
 80-byte head and 16-byte return count. The 96-byte runtime slot between them
 is neither code nor initialized data.
@@ -470,7 +475,9 @@ Each credited section must match the retail image and each unit's own hash.
 Switch entries must point into the same compiler object's code. A shared
 table earns data credit only when all its fragments link. A pooled constant
 must have linked backing and earns no duplicate credit. The XA filename
-pool spans two adjacent declarations of 16 and 12 bytes.
+pool spans two adjacent declarations of 16 and 12 bytes. `iEdgeValidate`
+uses two adjacent 16-byte vectors. The CAS link checks all 38 animation
+lists and their 167 callback slots against each release's compiled functions.
 `iAnimateMenu` supplies two 100-byte switch tables. Neither the four-byte
 gap between them nor the compiler's trailing padding counts. Localized
 `TextInitialize` reads the last 16 bytes of `palAtlasParams` rather than
@@ -481,11 +488,11 @@ ByteMatch reports below.
 
 | Build | Linked code / scope (bytes) | Linked functions / scope | Linked initialized data / scope (bytes) |
 | --- | ---: | ---: | ---: |
-| English | 1,041,840 / 1,150,368 | 3,037 / 3,232 | 108,406 / 117,022 |
-| French | 1,041,276 / 1,149,804 | 3,037 / 3,232 | 108,298 / 116,914 |
-| German | 1,040,860 / 1,149,388 | 3,036 / 3,231 | 108,294 / 116,910 |
-| Italian | 1,041,276 / 1,149,804 | 3,037 / 3,232 | 108,298 / 116,914 |
-| Spanish | 1,041,276 / 1,149,804 | 3,037 / 3,232 | 108,298 / 116,914 |
+| English | 1,147,336 / 1,150,368 | 3,227 / 3,232 | 115,294 / 117,022 |
+| French | 1,146,772 / 1,149,804 | 3,227 / 3,232 | 115,186 / 116,914 |
+| German | 1,146,356 / 1,149,388 | 3,226 / 3,231 | 115,182 / 116,910 |
+| Italian | 1,146,772 / 1,149,804 | 3,227 / 3,232 | 115,186 / 116,914 |
+| Spanish | 1,146,772 / 1,149,804 | 3,227 / 3,232 | 115,186 / 116,914 |
 
 The code scope retains the published denominator, including five inherited
 `OBJ_SCEN.BNR` functions (3,032 bytes) that have no confirmed SF3 runtime.
@@ -494,9 +501,11 @@ of initialized module data per build. The data scope excludes
 scripts and BSS but includes the 144 unrecovered camera bytes. Isolated
 matches, unlinked dependencies and alignment do not earn joint credit.
 
-Excluding inherited SCEN and the unrecovered camera interval, each build
-still lacks 190 functions (105,496 bytes) and 6,888 initialized data bytes,
-including MENU and MENU2 dependencies.
+All five builds link every eligible native unit: 4,661 in English, 4,649
+in German and 4,650 each in French, Italian and Spanish. The only gaps in
+the table are inherited SCEN (five functions and 1,584 initialized data
+bytes) and the 144-byte camera interval. The 19 level scripts are separate.
+This proves the named native units, not a rebuilt disc or a playable image.
 
 ## Current status
 

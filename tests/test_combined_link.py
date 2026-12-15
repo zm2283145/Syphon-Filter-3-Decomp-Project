@@ -62,6 +62,20 @@ class CombinedLinkTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Missing MENU2 state entry"):
                 loop_imports([caller], "MENU2", [provider], {"MenuExecute": 0x8014F51C})
 
+    def test_pal_menu_loop_uses_entry_shift_not_data_shift(self):
+        from combined_link import loop_imports
+        caller = obj(0x8002A074, "MainLoop", {"sf_func_8014F51C": 0x8014F680})
+        provider = obj(0x8014F680, "MenuExecute", {})
+        provider.units = [dict(file="BIN/MENU.OVL", function="MenuExecute", address=provider.start)]
+        with patch("message_link.require") as require:
+            edges = loop_imports([caller], "MENU", [provider], provider.exports,
+                                 pal_cache=0x80146A78, loop_start=caller.start)
+            require.assert_called_once_with(caller, "sf_func_8014F51C", provider.start, [(0x48C, 4)])
+            self.assertEqual(edges, caller.imports)
+            with self.assertRaisesRegex(ValueError, "Missing MENU state entry"):
+                loop_imports([caller], "MENU", [provider], {"MenuExecute": provider.start + 12},
+                             pal_cache=0x80146A78, loop_start=caller.start)
+
     def test_startup_rejects_destructor_count_in_constructor_loop(self):
         from combined_link import startup_object
         row = dict(symbol="__main", library="LIBSN.LIB", module="SNMAIN", size=112)
