@@ -1,0 +1,236 @@
+"""Jointly link PAL native objects against each release's own extracted files."""
+
+import argparse
+from collections import defaultdict
+import json
+import os
+from pathlib import Path
+
+import match_regional as mr
+import match_regional_overlays as overlays
+import report_regional as report
+import combined_link as joint
+import match_overlay_data
+import pal_main
+import pal_overlay_data
+import pal_scope
+import regional_sdk
+import source_units
+
+
+def images(version, root):
+    directory = root / version["build"] / "extracted"
+    raw = (directory / version["executable"]).read_bytes()
+    if mr.sha(raw) != version["executable_sha256"]:
+        raise ValueError("Executable hash mismatch")
+    base = int(version["load_address"], 16) - 2048
+    report.verify_startup_bss(version, lambda a, size: raw[a-base:a-base+size])
+    skips = report.exclusions(version, raw)
+    result = {"MAIN": (base, raw)}
+    rows = report.overlay_ledger(version)["functions"]
+    for scope in report.overlay_scope(version):
+        file = scope["file"]
+        image = (directory / file).read_bytes()
+        if mr.sha(image) != scope["file_sha256"]:
+            raise ValueError(f"Overlay hash mismatch: {file}")
+        start, = {int(r["link_address"], 16) - int(r["file_offset"], 16)
+                  for r in rows if r["file"] == file}
+        result[file] = start, image
+    return result, skips
+
+
+def main_layout(version, skips, objects):
+    start, end = (int(version["startup_bss"][k], 16) for k in ("start", "end"))
+    if end - start != 0x80146950 - 0x801221D8:
+        raise ValueError("Unexpected PAL startup storage extent")
+    runtime = {}
+    original = sorted(int(row["start"], 16) for row in json.loads(pal_scope.RANGES.read_text())["ranges"])
+    placements = dict(zip(original, skips, strict=True))
+    for name, (address, size) in joint.RUNTIME.items():
+        if name in joint.TEXT_STORAGE:
+            # The same five excluded text slots move independently of BSS.
+            address, stop = placements[address]
+            if stop - address != size:
+                raise ValueError(f"Invalid text storage: {name}")
+        else:
+            address += start - 0x801221D8
+            if not start <= address < address + size <= end:
+                raise ValueError(f"Invalid startup storage: {name}")
+        runtime[name] = address, size
+    return runtime, joint.RUNTIME_FIELDS, {**joint.ALIASES, **joint.main_views(objects)}
+
+
+def code_inputs(version, manifest, groups, banks, skips):
+    main = {source_units.key(g): g for g in groups
+            if "versions" not in g or version["version"] in g["versions"]}
+    rows = report.ledger_for(version)["functions"] + report.overlay_ledger(version)["functions"]
+    grouped = defaultdict(list)
+    key = None
+    for row in rows:
+        if row.get("group_member"):
+            continue
+        file = row.get("file", "MAIN")
+        if "group_linker_symbols" in row:
+            key = file, source_units.key(row), row.get("manifest"), json.dumps(row.get("defines", {}), sort_keys=True)
+        if key is None or key[:2] != (file, source_units.key(row)):
+            raise ValueError(f"Orphan regional compiler member: {row['name']}")
+        grouped[key].append(row)
+    for (file, source, owner, defines), items in grouped.items():
+        group = main[source] if file == "MAIN" else banks[owner, file, source, defines]
+        if ([(m["name"], m["size"]) for m in group["items"]] != [(r["name"], r["size"]) for r in items]
+                or version["version"] not in group.get("versions", [version["version"]])
+                or group.get("defines", {}) != items[0].get("defines", {})):
+            raise ValueError(f"Incorrect PAL compiler group: {source}")
+        obj, _ = mr.compile_object(group.get("manifest_data", manifest), group)
+        units = []
+        for row in items:
+            address = int(row["address" if file == "MAIN" else "link_address"], 16)
+            if file == "MAIN" and any(a < address + row["size"] and address < z for a, z in skips):
+                raise ValueError(f"Excluded MAIN range: {row['name']}")
+            name = "core/" + row["name"] if file == "MAIN" else report.unit_name(file, row["name"])
+            units.append(dict(name=name, function=row["name"], address=address, kind="code",
+                              size=row["size"], target_sha256=row["target_sha256"]))
+        constraints = {n: int(a, 16) for n, a in items[0]["group_linker_symbols"].items()}
+        candidate = joint.candidate(obj, units, constraints=constraints)
+        if candidate:
+            if any(candidate.exports.get(u["function"]) != u["address"] for u in units):
+                raise ValueError(f"Incorrect regional function placement: {source}")
+            yield file, candidate
+
+
+def data_inputs(version, raw):
+    grouped = defaultdict(list)
+    for row, block, _ in pal_main.rebuild(version, raw):
+        if block is not None:
+            grouped[row["source_path"]].append(dict(row, kind="data"))
+    for source, units in grouped.items():
+        path = pal_main.OUTPUT / version["version"] / Path(source).stem / "module.o"
+        obj = joint.candidate(path, units)
+        if obj:
+            yield "MAIN", obj
+    scopes, _ = report.report_scopes(version)
+    for row, unit in pal_overlay_data.layout(version, scopes):
+        if not row["file"].startswith("BIN/"):
+            continue
+        match_overlay_data.compile_object(row)
+        path = match_overlay_data.BUILD / row["name"] / (row["name"] + ".o")
+        obj = joint.candidate(path, [dict(unit, kind="data", address=int(row["address"], 16))])
+        if obj:
+            yield row["file"], obj
+
+
+def sdk_inputs(version, raw, runtime, objects, routines, counter):
+    rows = regional_sdk.rows(version)
+    approved = json.loads((mr.ROOT / "config/sdk_link_exports.json").read_text())["symbols"]
+    tags = joint.sdk_tags.verify(raw, rows, tags=regional_sdk.tags(version), routines=routines)
+    signatures = {r["sdk_tag"]: dict(r, kind="data") for r in regional_sdk.tag_rows(version)}
+    addresses = {k: a for k, (a, _) in runtime.items()}
+    addresses.update({k: a for obj in objects for k, a in obj.exports.items()})
+    addresses.update({r["symbol"]: int(r["address"], 16) for r in rows})
+    # PAL moved COUNTER's initialized section inside the expanded CD data owner.
+    offset = addresses["CD_read_dma_mode"] + 0x8C - int(version["load_address"], 16) + 2048
+    if len(counter) != 32 or raw[offset:offset+32] != counter or raw.count(counter) != 1:
+        raise ValueError("Unexpected PAL COUNTER storage")
+    for row in rows:
+        if "object_text_offset" in row or "module" not in row:
+            continue
+        name = row["symbol"]
+        routine = routines[row["library"], row["module"], name]
+        start = int(row["address"], 16)
+        if name in approved:
+            payload, relocs = joint.sdk_payload(row, routine), []
+        elif name in joint.SDK_REFERENCES or name in joint.SDK_CALLS or name == "GetRCnt":
+            payload, relocs = joint.sdk_object(row, routine, pal_counter=True)
+        else:
+            continue
+        required = {symbol for _, _, symbol in relocs if symbol != name}
+        if not required <= addresses.keys():
+            continue
+        path = joint.BUILD / version["build"] / "sdk" / f"{start:X}.o"
+        labels = [(f"L_{start + offset:X}", offset) for offset in joint.SDK_LABELS.get(name, ())]
+        signature = tags.get(name, b"")
+        joint.write_sdk_member(path, name, payload, relocs, labels, signature)
+        units = [signatures[name]] if signature else []
+        units.append(dict(row, name="core/" + row["name"], address=start, kind="code", sdk=True))
+        exports = {name: start, **{n: start + off for n, off in labels}}
+        yield joint.Object(path, ".text", start - len(signature), len(payload) + len(signature),
+                           units, exports, {n: addresses[n] for n in required})
+
+
+def measure(credited, units):
+    remaining = set(credited)
+    totals = dict(code=0, functions=0, data=0)
+    for unit in units:
+        name = unit["name"]
+        if name not in remaining:
+            continue
+        row = credited[name]
+        kind = row["kind"]
+        if (name.startswith(("level_script/", "OBJ_SCEN.BNR:"))
+                or int(unit["measures"].get("matched_" + kind, 0)) != row["size"]):
+            raise ValueError(f"Invalid regional joint credit: {name}")
+        totals[kind] += row["size"]
+        totals["functions"] += kind == "code"
+        remaining.remove(name)
+    if remaining or not all(totals.values()):
+        raise ValueError(f"Missing regional joint units: {sorted(remaining)}")
+    return totals
+
+
+def build(version, root, manifest, groups, banks, routines, counter):
+    files, skips = images(version, root)
+    objects = defaultdict(list)
+    for file, obj in code_inputs(version, manifest, groups, banks, skips):
+        objects[file].append(obj)
+    for file, obj in data_inputs(version, files["MAIN"][1]):
+        objects[file].append(obj)
+    resident = {}
+    credited = {}
+    for file, (base, image) in files.items():
+        bank = Path(file).stem
+        if file == "MAIN":
+            layout = main_layout(version, skips, objects[file])
+            objects[file].extend(sdk_inputs(version, image, layout[0], objects[file], routines, counter))
+        else:
+            aliases = joint.INIT_ALIASES if bank == "INIT" else joint.LEVEL_ALIASES.get(bank, {})
+            layout = {}, {}, aliases
+        names, exports = joint.link(version["build"] + "_" + bank, objects[file], resident,
+                                    image, base, gp=int(version["runtime_gp"], 16), regional_layout=layout)
+        if file == "MAIN":
+            resident = exports
+        for obj in objects[file]:
+            for u in obj.units:
+                if u["name"] in names:
+                    if u["name"] in credited:
+                        raise ValueError(f"Duplicate joint credit: {u['name']}")
+                    credited[u["name"]] = dict(file=file, address=hex(u["address"]), kind=u["kind"],
+                                               size=u["size"], sha256=u["target_sha256"])
+    baseline = json.loads((report.PROGRESS / version["version"] / "report.json").read_text())
+    totals = measure(credited, baseline["units"])
+    output = mr.BUILD / version["version"]
+    output.mkdir(parents=True, exist_ok=True)
+    (output / "joint.json").write_text(json.dumps(dict(version=version["version"], totals=totals,
+                                                      units=credited), indent=1, sort_keys=True) + "\n")
+    print(version["version"], totals, flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--analysis-root", type=Path, required=True)
+    parser.add_argument("--version", action="append")
+    args = parser.parse_args()
+    versions = report.select(args.version)
+    if args.version and set(args.version) != {v["version"] for v in versions}:
+        parser.error("Unknown PAL version")
+    manifest, groups = mr.us_groups()
+    banks = {overlays.gkey(g): g for g in overlays.groups()}
+    lib = Path(os.environ["SF_PSYQ_LIB"])
+    routines = joint.match_sdk.library_routines(lib)
+    counter, = [m.obj.sections[61443].data for m in joint.psyq_lib.parse_lib((lib / "LIBAPI.LIB").read_bytes())
+                if m.name == "COUNTER"]
+    for version in versions:
+        build(version, args.analysis_root, manifest, groups, banks, routines, counter)
+
+
+if __name__ == "__main__":
+    main()

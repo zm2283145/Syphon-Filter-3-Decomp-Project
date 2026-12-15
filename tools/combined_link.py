@@ -1355,13 +1355,18 @@ def export_data_fields(units, exports):
             exports[field] = unit["address"] + delta
 
 
-def candidate(path, units, data=()):
+def candidate(path, units, data=(), *, constraints=None):
     """The isolated link supplies constraints, never bytes or definitions."""
     obj = read_elf(path)
     sections = [s for s in obj["sections"] if s["flags"] & 2 and s["size"]
                 and s["name"] not in (".reginfo", ".MIPS.abiflags")]
     table = pool = None
-    linked = read_elf(path.with_suffix(".elf"))
+    if constraints is None:
+        linked = read_elf(path.with_suffix(".elf"))
+        constraints = {s["name"]: s["value"] for s in linked["symbols"] if s["binding"]}
+    elif len(sections) != 1:
+        # Regional constraints cover single-section objects, not US switch tables.
+        return None
     if (len(sections) == 2 and [s["name"] for s in sections] == [".text", ".rodata"]
             and "rdata_address" in units[0]):
         if units[0].get("function") == "iModifyMpMain" and [
@@ -1397,7 +1402,6 @@ def candidate(path, units, data=()):
         if rel["name"] == ".rel" + section["name"]:
             if any(offset >= size for offset, _ in struct.iter_unpack("<II", rel["data"])):
                 raise ValueError(f"Relocation in discarded tail: {path}")
-    values = {s["name"]: s["value"] for s in linked["symbols"] if s["binding"]}
     exports, imports = {}, {}
     referenced = referenced_symbols(obj)
     for number, symbol in enumerate(obj["symbols"]):
@@ -1408,8 +1412,8 @@ def candidate(path, units, data=()):
         name = symbol["name"]
         if symbol["section"] == index and symbol["value"] < size:
             exports[name] = start + symbol["value"]
-        elif not symbol["section"] and name in values:
-            imports[name] = values[name]
+        elif not symbol["section"] and name in constraints:
+            imports[name] = constraints[name]
         else:
             return None
     if pool:
@@ -1748,7 +1752,7 @@ SDK_CALLS = {
 }
 
 
-def sdk_object(row, routine):
+def sdk_object(row, routine, *, pal_counter=False):
     """Translate original PsyQ patch expressions to MIPS REL, never from retail operands."""
     raw, patches, _, defs = routine
     name = row["symbol"]
@@ -1767,10 +1771,13 @@ def sdk_object(row, routine):
     else:
         text, = [(sec, off) for n, sec, off in defs.values() if n == name]
     calls = SDK_CALLS.get(name, set())
-    return translate_patches(name, library, row.get("module"), routine, text, tables, calls)
+    if pal_counter and row.get("module") == "COUNTER":
+        tables = {"CD_read_dma_mode"}
+    return translate_patches(name, library, row.get("module"), routine, text, tables, calls,
+                             pal_counter=pal_counter)
 
 
-def translate_patches(name, library, module, routine, text, tables, calls):
+def translate_patches(name, library, module, routine, text, tables, calls, *, pal_counter=False):
     raw, patches, refs, defs = routine
     expected = tables | calls
     code = bytearray(raw)
@@ -1861,7 +1868,7 @@ def translate_patches(name, library, module, routine, text, tables, calls):
             elif name == "BreakDraw" and expr == ("secbase", 61443) and addend in (0, 8):
                 symbol, addend = f"D_{0x8011FC90 + addend:X}", 0
             elif module == "COUNTER" and expr == ("secbase", 61443) and addend in (0, 4, 8):
-                symbol, addend = "_ramsize", 4 + addend
+                symbol, addend = ("CD_read_dma_mode", 140 + addend) if pal_counter else ("_ramsize", 4 + addend)
             elif name == "VectorNormalSS" and expr == ("secbase", 61443) and addend == 20:
                 symbol, addend = "rsin_tbl", 0x824
             elif name == "CdInit" and expr == ("secbase", 61441) and not addend:
@@ -1990,6 +1997,8 @@ def translate_patches(name, library, module, routine, text, tables, calls):
                             or (table in SDK_STORAGE.get((library, module), ())
                                 and defs.get(expr[1]) == (table, 61446, None))))
                            or (expr[0] == "secbase" and (table, expr[1], 0) in defs.values())]
+            if pal_counter and symbol == "CD_read_dma_mode" and module in ("VMODE", "CDREAD", "ISO9660"):
+                addend += 32
             if kind == 0x52:
                 if pending is not None:
                     raise ValueError("Unpaired SDK high relocation")
@@ -3285,11 +3294,11 @@ def check_text_storage(image):
             raise ValueError(f"Incorrect text storage: {name}")
 
 
-def runtime_symbols():
-    definitions = {k: v[0] for k, v in RUNTIME.items()}
-    for owner, views in RUNTIME_FIELDS.items():
+def runtime_symbols(runtime=RUNTIME, fields=RUNTIME_FIELDS):
+    definitions = {k: v[0] for k, v in runtime.items()}
+    for owner, views in fields.items():
         for name, delta in views.items():
-            if not 0 <= delta < RUNTIME[owner][1] or name in definitions:
+            if not 0 <= delta < runtime[owner][1] or name in definitions:
                 raise ValueError(f"Invalid runtime field {name}")
             definitions[name] = definitions[owner] + delta
     return definitions
@@ -3454,7 +3463,8 @@ def title_storage(resident):
     return {**OVERLAY_RUNTIME["TITLE"], **standalone_link_bindings.TITLE_RUNTIME_TAIL}
 
 
-def link(target, objects, resident, image, base, boundaries=None, *, gp=GP, module_storage=None):
+def link(target, objects, resident, image, base, boundaries=None, *, gp=GP, module_storage=None,
+         regional_layout=None):
     if target == "JUNGLE3":
         jungle3_bindings.check(objects)
     runtime = RUNTIME if target == "MAIN" else OVERLAY_RUNTIME.get(target, {})
@@ -3469,7 +3479,12 @@ def link(target, objects, resident, image, base, boundaries=None, *, gp=GP, modu
     if target == "INIT":
         aliases = INIT_ALIASES
         fields = INIT_FIELDS
-    definitions = runtime_symbols() if target == "MAIN" else {k: v[0] for k, v in runtime.items()}
+    if regional_layout is not None:
+        if not target.startswith("pal-") or module_storage is not None:
+            raise ValueError("Invalid regional link domain")
+        runtime, fields, aliases = regional_layout
+    definitions = runtime_symbols(runtime, fields) if target == "MAIN" or regional_layout is not None else {
+        k: v[0] for k, v in runtime.items()}
     if target == "INIT":
         definitions = init_runtime_symbols()
     if target == "ARENA1":

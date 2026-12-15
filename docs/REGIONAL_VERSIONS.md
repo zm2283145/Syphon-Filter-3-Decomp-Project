@@ -392,6 +392,39 @@ Each switch table must match the retail data through its verified extent.
   There is no 72-byte `sf_shadow_set_color` helper between them. Together
   the two differences explain the 416-byte reduction in German MAIN code.
 
+## Native joint links
+
+Run `python3 regional/tools/pal_link.py --analysis-root DIR` from the repository
+root in Linux or WSL after bootstrapping the matching tools. Set `SF_PSYQ_LIB`
+and `SF_PSYQ45_LIB` to the private PsyQ 4.4 and 4.5 library directories.
+`DIR` contains `pal-e/extracted`, `pal-f/extracted`, `pal-g/extracted`,
+`pal-i/extracted` and `pal-s/extracted`. Pass `--version SCES_036.97_MAIN`
+to limit the run to one version. The command reads the extracted executables,
+BIN and LEVEL files without needing disc copies. Regional CI remains manual.
+
+The linker checks each file's hash, derives startup storage from that executable
+and links MAIN before its separate overlay banks. An isolated symbol address
+constrains an import; it cannot supply a missing definition. The PAL counter
+section sits at `CD_read_dma_mode + 0x8C`, shifting the video fields by 32 bytes.
+Each credited section must match the retail image and each unit's own hash.
+`local/build/regional/<VERSION>/joint.json` lists the linked units, addresses,
+sizes and hashes. This private measurement is separate from the isolated
+ByteMatch reports below.
+
+| Build | Linked code / scope (bytes) | Linked functions / scope | Linked initialized data / scope (bytes) |
+| --- | ---: | ---: | ---: |
+| English | 293,396 / 1,150,368 | 1,415 / 3,232 | 87,008 / 117,022 |
+| French | 292,980 / 1,149,804 | 1,414 / 3,232 | 86,956 / 116,914 |
+| German | 292,908 / 1,149,388 | 1,413 / 3,231 | 86,952 / 116,910 |
+| Italian | 292,980 / 1,149,804 | 1,414 / 3,232 | 86,956 / 116,914 |
+| Spanish | 292,980 / 1,149,804 | 1,414 / 3,232 | 86,956 / 116,914 |
+
+The code scope retains the published denominator, including five inherited
+`OBJ_SCEN.BNR` functions (3,032 bytes) that have no confirmed SF3 runtime.
+No packed modules count as jointly linked here. The data scope excludes
+scripts and BSS but includes the 144 unrecovered camera bytes. Isolated
+matches, unlinked dependencies and alignment do not earn joint credit.
+
 ## Current status
 
 These counts measure exact byte matches. They do not measure a full executable link.
