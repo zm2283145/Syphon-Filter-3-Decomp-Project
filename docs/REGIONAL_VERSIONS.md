@@ -394,13 +394,23 @@ Each switch table must match the retail data through its verified extent.
 
 ## Native joint links
 
-Run `python3 regional/tools/pal_link.py --analysis-root DIR` from the repository
-root in Linux or WSL after bootstrapping the matching tools. Set `SF_PSYQ_LIB`
+Run these commands from the repository root in Linux or WSL after bootstrapping
+the matching tools. Set `SF_PSYQ_LIB`
 and `SF_PSYQ45_LIB` to the private PsyQ 4.4 and 4.5 library directories.
 `DIR` contains `pal-e/extracted`, `pal-f/extracted`, `pal-g/extracted`,
 `pal-i/extracted` and `pal-s/extracted`. Pass `--version SCES_036.97_MAIN`
-to limit the run to one version. The command reads the extracted executables,
-BIN and LEVEL files without needing disc copies. Regional CI remains manual.
+to limit the run to one version. `DISCS` points to the existing directory of
+per-build disc folders. The linker reads them in place. Regional CI remains manual.
+
+```sh
+python3 regional/tools/report_regional.py --build-bnr
+python3 regional/tools/pal_link.py --analysis-root DIR --disc-root DISCS
+```
+
+For MAIN and unpacked overlays only, skip the first command and omit `--disc-root`.
+Packed links require authenticated disc hashes and module placements. Both
+proof bases (`0x80150000` and `0x80170000`) must yield the same linked units.
+Each module counts once, regardless of repeated placements.
 
 The linker checks each file's hash, derives startup storage from that executable
 and links MAIN before its separate overlay banks. An isolated symbol address
@@ -419,15 +429,16 @@ ByteMatch reports below.
 
 | Build | Linked code / scope (bytes) | Linked functions / scope | Linked initialized data / scope (bytes) |
 | --- | ---: | ---: | ---: |
-| English | 500,124 / 1,150,368 | 1,834 / 3,232 | 90,276 / 117,022 |
-| French | 491,324 / 1,149,804 | 1,813 / 3,232 | 88,952 / 116,914 |
-| German | 491,252 / 1,149,388 | 1,812 / 3,231 | 88,948 / 116,910 |
-| Italian | 491,324 / 1,149,804 | 1,813 / 3,232 | 88,952 / 116,914 |
-| Spanish | 491,324 / 1,149,804 | 1,813 / 3,232 | 88,952 / 116,914 |
+| English | 508,952 / 1,150,368 | 1,880 / 3,232 | 90,724 / 117,022 |
+| French | 500,152 / 1,149,804 | 1,859 / 3,232 | 89,400 / 116,914 |
+| German | 500,080 / 1,149,388 | 1,858 / 3,231 | 89,396 / 116,910 |
+| Italian | 500,152 / 1,149,804 | 1,859 / 3,232 | 89,400 / 116,914 |
+| Spanish | 500,152 / 1,149,804 | 1,859 / 3,232 | 89,400 / 116,914 |
 
 The code scope retains the published denominator, including five inherited
 `OBJ_SCEN.BNR` functions (3,032 bytes) that have no confirmed SF3 runtime.
-No packed modules count as jointly linked here. The data scope excludes
+The linked totals include 46 packed functions (8,828 bytes) and 448 bytes
+of initialized module data per build. The data scope excludes
 scripts and BSS but includes the 144 unrecovered camera bytes. Isolated
 matches, unlinked dependencies and alignment do not earn joint credit.
 

@@ -11,6 +11,7 @@ import match_regional as mr
 import match_regional_overlays as overlays
 import report_regional as report
 import combined_link as joint
+import link_bnr
 import match_overlay_data
 import pal_main
 import pal_overlay_data
@@ -282,7 +283,51 @@ def measure(credited, units):
     return totals
 
 
-def build(version, root, manifest, groups, banks, routines, counter):
+def packed_units(version, disc_root, files, resident, init):
+    scopes, _ = report.report_scopes(version)
+    payloads = report.report_payloads(disc_root, version["build"])
+    ledger = report.ledger_for(version)
+    rows = report.regional_bnr_rows(version, scopes)
+    report.verify_bnr_references(version, ledger, files["MAIN"][1], rows, files["BIN/INIT.OVL"][1], payloads)
+    originals = {m["name"]: m for m in report.bnr_modules()}
+    modules, units, images = [], [], {}
+    for scope in scopes:
+        if "module" not in scope:
+            continue
+        module = originals[scope["module"]]
+        file = scope["file"]
+        payload = payloads[scope["module"], scope["file_sha256"]]
+        if module.get("inherited_code"):
+            report.inherited_scen.verify_payload(module, payload)
+            continue
+        functions = [r for r in rows if r["file"] == file]
+        if (not functions or file != module["file"] or file in images
+                or mr.sha(payload[:int(scope["code_end"], 16)]) != scope["code_sha256"]):
+            raise ValueError(f"Unexpected packed module layout: {file}")
+        modules.append(dict(module, functions=functions, file_sha256=scope["file_sha256"]))
+        images[file] = payload
+        for row in functions:
+            units.append(dict(row, kind="code", name=report.unit_name(file, row["name"]),
+                              function=row["name"], offset=row["file_offset"], recovered=True))
+    for row, unit in pal_overlay_data.layout(version, scopes):
+        if row["file"] in images:
+            match_overlay_data.compile_object(row)
+            units.append(dict(unit, file=row["file"], offset=int(row["file_offset"], 16),
+                              kind="data", object=row["name"], recovered=True))
+    stop, = [int(r["address"], 16) for r in ledger["functions"] if r["name"] == "ElevatorDoorStopCheck"]
+    sound, = [int(r["address"], 16) for r in pal_main.definitions(version) if r["name"] == "mVehicleEngineSndData"]
+    linked = link_bnr.link_banks(images, mr.ROOT / "local/build", resident, init, modules, units,
+                                 text_root=mr.BUILD / version["version"] / "bnr",
+                                 prefix=version["build"] + "_", gp=int(version["runtime_gp"], 16),
+                                 provider_addresses=dict(stop_address=stop, sound_address=sound,
+                                                         bss_shift=int(version["startup_bss"]["start"], 16) - 0x801221D8))
+    for unit in units:
+        if unit["name"] in linked:
+            yield unit["name"], dict(file=unit["file"], offset=hex(unit["offset"]), kind=unit["kind"],
+                                     size=unit["size"], sha256=unit["target_sha256"])
+
+
+def build(version, root, manifest, groups, banks, routines, counter, disc_root):
     files, skips = images(version, root)
     objects = defaultdict(list)
     pools = defaultdict(dict)
@@ -291,6 +336,7 @@ def build(version, root, manifest, groups, banks, routines, counter):
     for file, obj in data_inputs(version, files["MAIN"][1]):
         objects[file].append(obj)
     resident = {}
+    init = {}
     credited = {}
     for file, (base, image) in files.items():
         bank = Path(file).stem
@@ -306,6 +352,8 @@ def build(version, root, manifest, groups, banks, routines, counter):
                                     regional_layout=layout, pools=pools[file])
         if file == "MAIN":
             resident = exports
+        elif bank == "INIT":
+            init = exports
         for obj in objects[file]:
             for u in obj.units:
                 if u["name"] in names:
@@ -313,6 +361,11 @@ def build(version, root, manifest, groups, banks, routines, counter):
                         raise ValueError(f"Duplicate joint credit: {u['name']}")
                     credited[u["name"]] = dict(file=file, address=hex(u["address"]), kind=u["kind"],
                                                size=u["size"], sha256=u["target_sha256"])
+    if disc_root:
+        for name, unit in packed_units(version, disc_root, files, resident, init):
+            if name in credited:
+                raise ValueError(f"Duplicate packed credit: {name}")
+            credited[name] = unit
     baseline = json.loads((report.PROGRESS / version["version"] / "report.json").read_text())
     totals = measure(credited, baseline["units"])
     output = mr.BUILD / version["version"]
@@ -325,6 +378,7 @@ def build(version, root, manifest, groups, banks, routines, counter):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--analysis-root", type=Path, required=True)
+    parser.add_argument("--disc-root", type=Path, help="Include packed modules after report_regional.py --build-bnr")
     parser.add_argument("--version", action="append")
     args = parser.parse_args()
     versions = report.select(args.version)
@@ -337,7 +391,7 @@ def main():
     counter, = [m.obj.sections[61443].data for m in joint.psyq_lib.parse_lib((lib / "LIBAPI.LIB").read_bytes())
                 if m.name == "COUNTER"]
     for version in versions:
-        build(version, args.analysis_root, manifest, groups, banks, routines, counter)
+        build(version, args.analysis_root, manifest, groups, banks, routines, counter, args.disc_root)
 
 
 if __name__ == "__main__":

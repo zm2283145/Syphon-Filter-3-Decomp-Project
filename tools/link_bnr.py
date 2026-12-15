@@ -83,7 +83,7 @@ def para_storage(module, base, payload):
     return {"paraUpZeroTail": (base + 0x2AC0, 8), "previousSteering": (base + 0x2AC8, 4)}
 
 
-def para_lists(module, main):
+def para_lists(module, main, bss_shift=0):
     """Resolve the two local names for each resident list only inside OBJ_PARA."""
     if module["id"] != "OBJ_PARA":
         return {}
@@ -103,7 +103,7 @@ def para_lists(module, main):
             or visible["ParaPrimaryActor"] != [["load_word", 48, 52]]
             or visible["ParaSecondActor"] != [["load_word", 68, 72]]):
         raise ValueError("Unexpected parachute list or actor references")
-    if main.get("gCounterCallbackList") in {0x80122394, 0x801223CC}:
+    if main.get("gCounterCallbackList") in {0x80122394 + bss_shift, 0x801223CC + bss_shift}:
         raise ValueError("Parachute list conflicts with resident timer callbacks")
     return {"sf3ObjParaMainWord80122394": "paraAvailable", "D_8011F644": "paraAvailable",
             "gCounterCallbackList": "paraAvailable", "sf3ObjParaMainWord801223CC": "paraActive",
@@ -140,10 +140,10 @@ def tail_storage(module, base, payload):
     return {k: (base + offset, size) for k, (offset, size) in fields.items()}
 
 
-def module_objects(module, units, build, base, index, *, module_gp=False):
+def module_objects(module, units, build, base, index, *, module_gp=False, text_root=None):
     code = {row["name"]: row for row in module["functions"]}
     end = int(module["code"]["end"], 16)
-    text_build = build / "bnr_modules" / module["id"]
+    text_build = (text_root or build / "bnr_modules") / module["id"]
     if index:
         text_build /= "relocated"
     grouped = defaultdict(list)
@@ -189,7 +189,7 @@ def module_objects(module, units, build, base, index, *, module_gp=False):
     return result
 
 
-def door_actors(module, main):
+def door_actors(module, main, stop_address=0x800AF31C):
     """Only OBJ_DORP's multiplayer-gated stop check consumes these actor pointers."""
     if module["id"] != "OBJ_DORP":
         return {}
@@ -200,13 +200,13 @@ def door_actors(module, main):
             or refs.get("DoorSecondActor") != [["load_word", 740, 744]]
             or state["call_sites"].get("ElevatorDoorStopCheck") != [772]):
         raise ValueError("Unexpected OBJ_DORP player selection")
-    if (main.get("ElevatorDoorStopCheck") != 0x800AF31C
+    if (main.get("ElevatorDoorStopCheck") != stop_address
             or "gPlayerInfo" not in main or main.get("gPlayer2Info") != main["gPlayerInfo"] + 0x594):
         return {}
     return {"DoorPrimaryActor": "gPlayerInfo", "DoorSecondActor": "gPlayer2Info"}
 
 
-def vehicle_sound(module):
+def vehicle_sound(module, sound_address=0x80116C90):
     """The dispatcher's four block start/stop calls use the resident engine sound block."""
     if module["id"] != "OBJ_VEH":
         return {}
@@ -214,7 +214,7 @@ def vehicle_sound(module):
     uses = row["main_word_addresses"]["mVehicleSndData"]
     if ([uses["sites"], *uses["additional_sites"]] !=
             [[916, 920], [1336, 1340], [1872, 1876], [2020, 2024]]
-            or row["linker_symbols"]["mVehicleSndData"] != "0x80116C90"):
+            or int(row["linker_symbols"]["mVehicleSndData"], 16) != sound_address):
         raise ValueError("Unexpected vehicle sound block references")
     return {"mVehicleSndData": "mVehicleEngineSndData"}
 
@@ -240,7 +240,7 @@ def fnpc_storage(module, base, payload):
     return {f"OBJ_FNPC_D_{i:X}": (base + i, size) for i, size in sizes.items()}
 
 
-def effect_imports(module, main):
+def effect_imports(module, main, bss_shift=0):
     """Require the paired accesses in each bank before resolving its resident state."""
     bank = module["id"]
     if bank not in {"OBJ_EFX", "OBJ_ROT", "OBJ_LDET"}:
@@ -250,7 +250,7 @@ def effect_imports(module, main):
         refs = accesses["SF3ObjEfxDispatch"]["sf3_packet_area_word0"]
         if (refs != [["load_word", 256, 260], ["load_word", 288, 292], ["store_word", 304, 308],
                      ["load_word", 376, 380], ["store_word", 392, 396], ["store_word", 416, 420],
-                     ["store_word", 456, 460]] or main.get("sf3_packet_area_word0") == 0x8012245C):
+                     ["store_word", 456, 460]] or main.get("sf3_packet_area_word0") == 0x8012245C + bss_shift):
             raise ValueError("Invalid scroll effect counter")
         return {"sf3_packet_area_word0": "activeScrollEffects"}
     if bank == "OBJ_ROT":
@@ -288,7 +288,7 @@ def objective_imports(module):
     return {"InitGlobal_8011F5A0": "sneakFailObjective", "D_8012F634": "gWeaponInfoFlags"}
 
 
-def providers_for(objects, module, main, init):
+def providers_for(objects, module, main, init, *, stop_address=0x800AF31C, sound_address=0x80116C90, bss_shift=0):
     """Keep INIT calls in their proved domain, not in MAIN or another overlay."""
     init_names = {site["symbol"] for row in module["functions"]
                   for site in match_bnr_modules.init_calls(row)}
@@ -299,9 +299,9 @@ def providers_for(objects, module, main, init):
                       "module_indexed_references", "module_callback_addresses"):
             local_export_names.update(row.get(field, {}))
     external = {name for obj in objects for name in obj.imports} - local_export_names - {"_gp"}
-    aliases = (MAIN_ALIASES.get(module["id"], {}) | door_actors(module, main)
-               | vehicle_sound(module) | para_lists(module, main)
-               | effect_imports(module, main) | objective_imports(module))
+    aliases = (MAIN_ALIASES.get(module["id"], {}) | door_actors(module, main, stop_address)
+               | vehicle_sound(module, sound_address) | para_lists(module, main, bss_shift)
+               | effect_imports(module, main, bss_shift) | objective_imports(module))
     providers = {name: init[name] for name in external & init_names & init.keys()}
     for name in external - init_names:
         owner = aliases.get(name, name)
@@ -330,9 +330,16 @@ def link_modules(images, build, main, init):
     """
     modules = [module for module in bnr_modules() if module.get("functions") and not module.get("inherited_code")]
     units = bnr_overlay_units() + bnr_data_units()
+    return link_banks(images, build, main, init, modules, units)
+
+
+def link_banks(images, build, main, init, modules, units, *, text_root=None, prefix="",
+               gp=combined_link.GP, provider_addresses=None):
     linked = set()
     for module in modules:
         name, file = module["id"], module["file"]
+        if module.get("inherited_code") or name == "OBJ_SCEN":
+            raise ValueError("Inherited SCEN has no native link")
         payload = images[file] if images is not None else None
         if payload is not None and (len(payload) != module["file_size"]
                                     or match_bnr_modules.sha256(payload) != module["file_sha256"]):
@@ -343,14 +350,14 @@ def link_modules(images, build, main, init):
             # S7-relative relocations use this module's own proof base.
             # VEH callbacks must close against actual functions from the same bank.
             local_gp = name in LOCAL_FIELDS or name in {"OBJ_FNPC", "OBJ_VEH"}
-            objects = module_objects(module, owned, build, base, index, module_gp=local_gp)
-            resident = providers_for(objects, module, main, init)
-            options = {"gp": base} if local_gp else {}
+            objects = module_objects(module, owned, build, base, index, module_gp=local_gp, text_root=text_root)
+            resident = providers_for(objects, module, main, init, **(provider_addresses or {}))
+            options = {"gp": base if local_gp else gp}
             storage = {"OBJ_SNOW": snow_storage, "OBJ_FNPC": fnpc_storage,
                        "OBJ_GEN": tail_storage, "OBJ_INTR": tail_storage, "OBJ_PARA": para_storage}.get(name)
             if storage:
                 options["module_storage"] = storage(module, base, payload)
-            sections, _ = combined_link.link(f"BNR_{name}_{base:X}", objects, resident, payload, base, **options)
+            sections, _ = combined_link.link(f"BNR_{prefix}{name}_{base:X}", objects, resident, payload, base, **options)
             results.append(sections)
         first, second = results
         if first != second:

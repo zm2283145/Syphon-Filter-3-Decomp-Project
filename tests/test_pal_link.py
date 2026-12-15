@@ -8,6 +8,22 @@ import pal_link as pal
 
 
 class RegionalLink(unittest.TestCase):
+    def test_english_timer_at_us_parachute_address_is_not_a_collision(self):
+        module, = [m for m in pal.report.bnr_modules() if m["id"] == "OBJ_PARA"]
+        shift = int(pal.report.select(["SCES_036.97_MAIN"])[0]["startup_bss"]["start"], 16) - 0x801221D8
+        timer = pal.joint.RUNTIME["gCounterCallbackList"][0] + shift
+        main = {"gCounterCallbackList": timer}
+        aliases = pal.link_bnr.para_lists(module, main, shift)
+        self.assertEqual(aliases["gCounterCallbackList"], "paraAvailable")
+        main["gCounterCallbackList"] = pal.joint.RUNTIME["paraActive"][0] + shift
+        with self.assertRaisesRegex(ValueError, "timer callbacks"):
+            pal.link_bnr.para_lists(module, main, shift)
+
+    def test_inherited_bank_is_rejected_before_linking(self):
+        module, = [m for m in pal.report.bnr_modules() if m["id"] == "OBJ_SCEN"]
+        with self.assertRaisesRegex(ValueError, "Inherited SCEN"):
+            pal.link_bnr.link_banks({}, None, {}, {}, [module], [])
+
     def test_switch_checks_local_targets_and_ignores_assembler_fill(self):
         obj = {"symbols": [dict(type=3, section=0)], "sections": [
             dict(name=".text"), dict(name=".rodata", data=struct.pack("<4I", 4, 0, 0, 0)),
