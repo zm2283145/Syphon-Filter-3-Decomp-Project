@@ -6,11 +6,11 @@ That covers 3,227 function placements in the main executable and overlays
 does not yet produce a bootable game.**
 
 [![US code matched](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project.svg?version=SCUS_946.40_MAIN&label=US%20code%20matched&measure=matched_code_percent)][progress]
-[![US data matched](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project.svg?version=SCUS_946.40_MAIN&label=US%20data%20matched&measure=matched_data_percent)][progress]
+[![US native data matched](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project.svg?version=SCUS_946.40_MAIN&label=US%20native%20data%20matched&measure=matched_data_percent)][progress]
 [![US code linked](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project.svg?version=SCUS_946.40_MAIN&label=US%20code%20linked&measure=complete_code_percent)][progress]
-[![US data linked](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project.svg?version=SCUS_946.40_MAIN&label=US%20data%20linked&measure=complete_data_percent)][progress]
+[![US native data linked](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project.svg?version=SCUS_946.40_MAIN&label=US%20native%20data%20linked&measure=complete_data_percent)][progress]
 
-[View live progress on ByteMatch][progress] · [Latest US totals](config/progress/SCUS_946.40_MAIN/build.json) · [Regional versions](docs/REGIONAL_VERSIONS.md)
+[View live progress on ByteMatch][progress] · [Full retail report](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project?version=SCUS_946.40_RETAIL) · [Latest US totals](config/progress/SCUS_946.40_MAIN/build.json) · [Regional versions](docs/REGIONAL_VERSIONS.md)
 
 ## Reading the progress bars
 
@@ -20,7 +20,12 @@ does not yet produce a bootable game.**
   its dependencies at the original addresses. Linked bytes are part of the
   matched total, not extra credit.
 
-We have identified **99.95% of tracked US data**. The remaining
+The default report covers native code and data. Of 117,014 native data
+bytes, 116,870 match (99.88%) and 100,644 link (86.01%). The
+[full retail view](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project?version=SCUS_946.40_RETAIL) also tracks
+19 interpreted scripts. All 145,916 script bytes assemble exactly.
+
+We have identified **99.95% of tracked US data** including scripts. The remaining
 [144 bytes](docs/DATA.md#opaque-us-read-only-span) are preserved in place,
 but their purpose is unknown. They still count as unrecovered. The
 inherited `OBJ_SCEN` module is present on disc; we have not established

@@ -4,6 +4,15 @@ The [SF3 project](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project
 tracks the USA retail build as `SCUS_946.40_MAIN`. The [generated retail report](../config/progress/SCUS_946.40_MAIN/report.json)
 contains current code and data totals for the executable and each overlay.
 
+The default US view includes all native code and data. CI checks the full
+report first. It compares the script inventory with the FOG manifest and
+excludes only those 19 bytecode files from the native upload. The
+[full retail view](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project?version=SCUS_946.40_RETAIL) retains all 4,680 units.
+Both views describe the same build. Never add their totals. The data
+denominator for linking changes from 262,930 to 117,014 bytes. The
+100,644 linked bytes are unchanged. Both views include the 144
+unidentified bytes and inherited scenery.
+
 ## Combined US links
 
 After the source builds in the [workflow](../.github/workflows/bytematch.yml),
@@ -79,9 +88,18 @@ The US build gains 242,944 code bytes and 6,988 initialized data bytes
 compared with `93caac7c`. The 529 newly complete units include 200,520
 bytes of MAIN code, 42,424 bytes of overlay code, 5,772 bytes of MAIN
 data and 1,216 bytes of INIT data. No previously complete units dropped.
-The subsequent collision link adds 1,664 MAIN code bytes. The partial
-links now cover 928,740 of 1,150,036 code bytes and 100,644 of 262,930
-data bytes. Boot and gameplay remain unverified.
+The collision link adds 1,664 MAIN code bytes. The animation and movement
+link adds another 5,468. The combined links cover 934,208 of 1,150,036
+code bytes. Boot and gameplay remain unverified.
+
+`iBonesModRotateLegsAndArms` compares its actor with the first word of
+each player record, just as `BonesModScalesAndAngles` does. The records
+are 0x594 bytes apart. For other actors it reads offset 36 in a 76-byte
+object record indexed by the signed ID at actor offset 2. This uses
+the same object table as `ObjectBeamGetLensFlareSourceObject`. The
+existing absolute references bind to these three allocations. The
+combined link also resolves the skeleton adjustment, the scale and
+angle pass, three movement loops and the pre-display update.
 
 `CobjLoop` reads the same 16-byte neighbor lists at offset 0x90 in
 `gLevData` that INIT uses in `SetupTerrain`. It checks the sector index
@@ -761,8 +779,8 @@ The 39 overlay objects reproduce all 23,350 scoped data bytes.
 On pushes and pull requests, `.github/workflows/bytematch.yml` rebuilds the
 main, standalone and module-separated FOG overlay C routines, checks report provenance, and runs
 `python tools/matching.py --verify` against the rebuilt exact matches.
-Only then does CI upload the metadata artifact
-`SCUS_946.40_MAIN_report`. The workflow includes no game data or upload
+Only then does CI upload the two metadata artifacts
+`SCUS_946.40_MAIN_report` and `SCUS_946.40_RETAIL_report`. The workflow includes no game data or upload
 token. ByteMatch accepts history from successful default-branch push runs.
 
 The artifact format and push-run behavior follow the

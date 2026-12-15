@@ -38,9 +38,9 @@ void iBonesModRotateLegsAndArms(uint8_t *input_actor)
     extern int32_t mBonesModLegTwistAmount[6];
     extern int16_t mBonesModArmRotateAmount[6];
     /* Local views of the two player records, object info and equipment table. */
-    extern uint8_t *bonesActorOne;
-    extern uint8_t *bonesActorTwo;
-    extern uint8_t *bonesObjectInfo;
+    extern SfAddress gPlayerInfoFar[];
+    extern SfAddress gPlayer2InfoFar[];
+    extern uint8_t *gameObjectsInfoAbs[];
     extern uint32_t bonesWeaponTable[][9];
     register uint8_t *actor __asm__("$20") = input_actor;
     register uint8_t *skeleton __asm__("$23");
@@ -386,10 +386,10 @@ void iBonesModRotateLegsAndArms(uint8_t *input_actor)
     }
     if (!flags.rotate_arms || flags.no_arms)
         return;
-    if (actor == bonesActorOne || actor == bonesActorTwo)
+    if ((SfAddress)actor == gPlayerInfoFar[0] || (SfAddress)actor == gPlayer2InfoFar[0])
         index = *(uint32_t *)(*(uint8_t **)(actor + 32) + 0xE4);
     else
-        index = *(uint16_t *)(bonesObjectInfo + *(int16_t *)(actor + 2) * 76 + 36) & 63;
+        index = *(uint16_t *)(gameObjectsInfoAbs[0] + *(int16_t *)(actor + 2) * 76 + 36) & 63;
     if (((bonesWeaponTable[index][0] >> 27) & 7) == 2)
         return;
     if (!flags.left_override && !flags.right_override && !flags.forward_override)
