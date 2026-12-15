@@ -23,11 +23,12 @@ def services(exports):
 
 
 def check_switch(row, obj, linked, entries):
-    """Keep compiler switch relocations; the two error switches have a zero word between them."""
+    """Keep compiler table relocations; the two error switches have a zero word between them."""
     offsets = {
         "TitleFunction_026E4": range(0, 364, 4), "Title2Function_036B8": range(0, 364, 4),
         "iCardCheckError": (*range(0, 28, 4), *range(32, 60, 4)),
         "TitleFunction_02D98": range(0, 32, 4), "Title2Function_03D3C": range(0, 32, 4),
+        "TitleFunction_056AC": range(0, 36, 4), "iLoadTitleSprites": range(0, 24, 4),
     }[row["function"]]
     size = offsets[-1] + 4
     raw, = [s["data"] for s in obj["sections"] if s["name"] == ".rodata"]
@@ -42,6 +43,12 @@ def check_switch(row, obj, linked, entries):
     for pos, info in entries:
         symbol = obj["symbols"][info >> 8]
         delta, = struct.unpack_from("<I", raw, pos)
+        if row["function"] == "iLoadTitleSprites":
+            target = (0x80150DD8, 0x80150DE0, 0x80150DEC, 0x80150DF8, 0x80150E04, 0x80150E10)[pos // 4]
+            if (info & 255 != 2 or symbol["section"] or symbol["name"] != f"D_{target:08X}"
+                    or delta or struct.unpack_from("<I", data, pos)[0] != target):
+                raise ValueError("Invalid title sprite name pointer")
+            continue
         if (info & 255 != 2 or symbol["type"] != 3 or obj["sections"][symbol["section"]]["name"] != ".text"
                 or delta % 4 or delta >= row["size"]
                 or struct.unpack_from("<I", data, pos)[0] != row["address"] + delta):

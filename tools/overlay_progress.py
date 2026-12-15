@@ -619,7 +619,8 @@ def expected_overlay_units():
                                  and credit["name"] == "CollisionDetectorInitParams")
                              or (filename in ("BIN/TITLE.OVL", "BIN/TITLE2.OVL") and credit["name"] in (
                                  "TitleFunction_026E4", "Title2Function_036B8", "iCardCheckError",
-                                 "TitleFunction_02D98", "Title2Function_03D3C")) else {}),
+                                 "TitleFunction_02D98", "Title2Function_03D3C",
+                                 "iLoadTitleSprites", "TitleFunction_056AC")) else {}),
                           "kind": "code", "category": "overlay_code",
                           "recovered": True,
                           "symbols": [(credit["name"], 0, size)]})

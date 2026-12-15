@@ -74,7 +74,10 @@ class CombinedLinkTests(unittest.TestCase):
         for bank, kind, prompt in (("TITLE", 0x80157374, "titleWindow"),
                                    ("TITLE2", 0x8015CC24, "title2QueryText")):
             fields = query_text_fields(bank, storage)["D_8015E708"]
-            self.assertEqual(fields, {"D_8015E8B8": 432, "D_8015E8D8": 464, "D_8015E8DC": 468,
+            extra = {"D_8015E724": 28, "D_8015E728": 32, "D_8015E730": 40,
+                     "D_8015E840": 312, "D_8015E85C": 340, "D_8015E884": 380,
+                     "D_8015E8B0": 424, "D_8015E908": 512, "D_8015E90C": 516} if bank == "TITLE" else {}
+            self.assertEqual(fields, {**extra, "D_8015E8B8": 432, "D_8015E8D8": 464, "D_8015E8DC": 468,
                                       "D_8015E8E0": 472, "D_8015E974": 620,
                                       "D_8015E72C": 36, "mStrings": 108,
                                       prompt + "_8015E8E8": 480, "D_8015E910": 520,
@@ -190,6 +193,26 @@ class CombinedLinkTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "frame table"):
             export_data_fields([{"object": "InitData_100F0"}],
                                {"D_8016EB78": 0x8016EB78, "D_8016EC18": 0x8016EC14})
+
+    def test_title_sprite_names_require_ordered_zero_addend_relocations(self):
+        from title_card_start import check_switch
+        targets = (0x80150DD8, 0x80150DE0, 0x80150DEC, 0x80150DF8, 0x80150E04, 0x80150E10)
+        data = struct.pack("<6I", *targets)
+        row = dict(function="iLoadTitleSprites", rdata_address="80150E20",
+                   rdata_sha256=hashlib.sha256(data).hexdigest())
+        raw = bytearray(24)
+        source = dict(sections=[dict(name=".rodata", data=raw)],
+                      symbols=[dict(section=0, name=f"D_{a:08X}") for a in targets])
+        linked = dict(sections=[dict(name=".rdata", address=0x80150E20, data=data)])
+        entries = [(4 * i, i << 8 | 2) for i in range(6)]
+        self.assertEqual(check_switch(row, source, linked, entries), 24)
+        raw[0] = 8
+        with self.assertRaisesRegex(ValueError, "sprite name"):
+            check_switch(row, source, linked, entries)
+        raw[0] = 0
+        source["symbols"].reverse()
+        with self.assertRaisesRegex(ValueError, "sprite name"):
+            check_switch(row, source, linked, entries)
 
     def test_card_switch_rejects_foreign_target_and_does_not_credit_parent(self):
         from title_card_start import check_switch
@@ -595,6 +618,7 @@ class CombinedLinkTests(unittest.TestCase):
         sections = {32: dict(data=payload[:8]), 40: dict(data=b"ijkl")}
         last = Table(40, 4, owner, hashlib.sha256(b"ijkl").hexdigest())
         self.assertEqual(list(complete_tables([first], sections)), [])
+        self.assertEqual(list(complete_tables([first, first, last], sections)), [])
         self.assertEqual(list(complete_tables([last, first], sections)), ["table"])
         owner["target_sha256"] = "wrong"
         with self.assertRaises(ValueError):

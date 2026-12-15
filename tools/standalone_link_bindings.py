@@ -22,6 +22,7 @@ RUNTIME = {
         "D_80158DC2": (0x80158DC2, 2), "mSettingsExist": (0x80158DC4, 1),
         "D_80158DC8": (0x80158DC8, 4), "D_80158F30": (0x80158F30, 15 * 40),
         "mStartLevel": (0x80158DD0, 4),
+        "D_80158E00": (0x80158E00, 19 * 12),
         "mMovieInterruptTime": (0x80158DCC, 4),
         "mFilenameLetters": (0x80158DE0, 8 * 4),
         "mTitleSelectionCorners": (0x80158EF0, 2 * 32),
@@ -69,7 +70,10 @@ def query_text_fields(bank, runtime):
     if runtime.get(table) != (0x8015E708, 156 * 4):
         raise ValueError("Invalid title text pointer table")
     prefix = {"TITLE": "titleWindow", "TITLE2": "title2QueryText"}[bank]
-    return {table: {**{f"D_{0x8015E708 + i * 4:08X}": i * 4 for i in (108, 116, 117, 118, 155)},
+    indices = (108, 116, 117, 118, 155)
+    if bank == "TITLE":
+        indices += (7, 8, 10, 78, 85, 95, 106, 128, 129)
+    return {table: {**{f"D_{0x8015E708 + i * 4:08X}": i * 4 for i in indices},
                     "D_8015E72C": 9 * 4, "mStrings": 27 * 4,
                     prefix + "_8015E8E8": 120 * 4, "D_8015E910": 130 * 4,
                     prefix + "_8015E91C": 133 * 4,
@@ -256,6 +260,17 @@ ALIASES = {
         "mTitleDemoMovies": "D_80156EF8", "titleDemoMovieIndex": "D_8015763C",
         "titleLetterSprites_801573A8": "D_801573A8", "titleLetters_80158DE0": "mFilenameLetters",
         "TitleCallee_800AAC9C": "TextReplaceString",
+        "titleSelectedLevel": "mStartLevel", "titleFinishLevelSelection": "iKillCursor",
+        "TitleCallee_80154060": "TitleScreenDone", "TitleCallee_800A86B4": "TextSpriteInitialize",
+        "TitleCallee_800A8700": "TextAddWindow", "TitleCallee_800A8B48": "TextSetWindowColor",
+        "TitleCallee_800A8A40": "TextSetWindowJustification", "TitleCallee_800A6E9C": "SwapStart",
+        "TitleCallee_801521EC": "iOperationPush", "TitleCallee_80152E3C": "iLoadGame",
+        "titleWindow_8011747C": "Sf3InterfaceGlobal1", "MenuSource_8013C3B8": "D_8013C3B8",
+        "D_8012D734": "gControllerSettings", "D_8012D6B4": "gGameOptionFlags",
+        "sf_func_80153DD0": "iLoadTitleSprites", "titleTime_801223B8": "gSystemTick",
+        "titleWord_8012236C": "gSaveContinueFlag", "titleByte_80122374": "gMultiPlayerFlag",
+        "TitleCallee_8002C728": "SysStatePop", "TitleCallee_8002ACBC": "SysChangeLevel",
+        "TitleCallee_8002C888": "SysHalt",
     },
     "TITLE2": {
         "titlePopMode": "iTitlePopMode",

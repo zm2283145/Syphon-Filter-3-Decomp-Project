@@ -32,6 +32,7 @@ import standalone_link_bindings
 import title2_names
 import title_card_start
 import title_leave
+import title_rodata
 import title_save_fields
 import psyq_lib
 import sdk_tags
@@ -3422,7 +3423,12 @@ def link(target, objects, resident, image, base, boundaries=None, *, gp=GP, modu
     providers = {**resident, **definitions}
     group = closed(objects, providers, aliases, gp=gp)
     # INIT literals are selected before solving the two-image callback cycle.
-    inputs = objects if target == "INIT" else overlay_literals.independent_leaves(target, objects, group)
+    fragments = []
+    if target == "TITLE":
+        inputs, fragments = title_rodata.prepare(objects)
+        inputs = overlay_literals.independent_leaves(target, inputs, group)
+    else:
+        inputs = objects if target == "INIT" else overlay_literals.independent_leaves(target, objects, group)
     if target in ("TITLE", "TITLE2"):
         inputs = title_leave.prepare(target, objects, inputs, runtime)
         inputs = title_card_start.pointer_leaves(target, objects, inputs)
@@ -3528,7 +3534,7 @@ def link(target, objects, resident, image, base, boundaries=None, *, gp=GP, modu
             if hashlib.sha256(payload).hexdigest() != unit["target_sha256"]:
                 raise ValueError(f"Combined link mismatch: {unit['name']}")
             names.add(unit["name"])
-    names.update(complete_tables([obj.table for obj in group if obj.table], sections))
+    names.update(complete_tables([obj.table for obj in group if obj.table] + fragments, sections))
     for obj in group:
         if obj.pool:
             length = POOLS[obj.pool][2]
