@@ -10,6 +10,19 @@ import pal_link as pal
 
 
 class RegionalLink(unittest.TestCase):
+    def test_level_data_rejects_relocations_against_the_nominal_base(self):
+        row = dict(name="level", address="0x1008", file_offset="0x8", symbols={"entry": "0x100C"})
+        elf = dict(sections=[dict(type=9, size=8)])
+        obj = pal.joint.Object(None, ".data", 0x2008, 8, [], {"entry": 0x200C}, {})
+        with patch.object(pal.joint, "read_elf", return_value=elf), patch.object(
+                pal.joint, "candidate", return_value=obj):
+            with self.assertRaisesRegex(ValueError, "level data relocation"):
+                pal.level_data(None, row, {}, 0x2000)
+            elf["sections"].clear()
+            self.assertIs(pal.level_data(None, row, {}, 0x2000), obj)
+            with self.assertRaisesRegex(ValueError, "level data exports"):
+                pal.level_data(None, row, {}, 0x1000)
+
     def test_glass_slot_stays_in_assembly_but_out_of_credited_units(self):
         units = [dict(function="ParticleUpdateGlass", address=0x1000, size=80),
                  dict(function="ParticleUpdateGlassReturn", address=0x10B0, size=16)]

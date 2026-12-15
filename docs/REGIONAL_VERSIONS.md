@@ -431,6 +431,8 @@ must be zero-filled and outside initialized data; none earns data credit.
 The `ParticleUpdateGlass` assembly links as one 192-byte allocation. Only its
 80-byte head and 16-byte return count. The 96-byte runtime slot between them
 is neither code nor initialized data.
+LEVEL data uses bank-relative offsets. The GENERIC and AFRICA1 leaves have
+no relocations, so their nominal link addresses do not prove runtime placement.
 Each credited section must match the retail image and each unit's own hash.
 Switch entries must point into the same compiler object's code. A shared
 table earns data credit only when all its fragments link. A pooled constant
@@ -441,11 +443,11 @@ ByteMatch reports below.
 
 | Build | Linked code / scope (bytes) | Linked functions / scope | Linked initialized data / scope (bytes) |
 | --- | ---: | ---: | ---: |
-| English | 634,240 / 1,150,368 | 2,167 / 3,232 | 91,984 / 117,022 |
-| French | 633,644 / 1,149,804 | 2,166 / 3,232 | 91,876 / 116,914 |
-| German | 633,572 / 1,149,388 | 2,165 / 3,231 | 91,872 / 116,910 |
-| Italian | 633,644 / 1,149,804 | 2,166 / 3,232 | 91,876 / 116,914 |
-| Spanish | 633,644 / 1,149,804 | 2,166 / 3,232 | 91,876 / 116,914 |
+| English | 634,488 / 1,150,368 | 2,171 / 3,232 | 92,672 / 117,022 |
+| French | 633,892 / 1,149,804 | 2,170 / 3,232 | 92,564 / 116,914 |
+| German | 633,820 / 1,149,388 | 2,169 / 3,231 | 92,560 / 116,910 |
+| Italian | 633,892 / 1,149,804 | 2,170 / 3,232 | 92,564 / 116,914 |
+| Spanish | 633,892 / 1,149,804 | 2,170 / 3,232 | 92,564 / 116,914 |
 
 The code scope retains the published denominator, including five inherited
 `OBJ_SCEN.BNR` functions (3,032 bytes) that have no confirmed SF3 runtime.

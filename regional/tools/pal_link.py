@@ -270,9 +270,23 @@ def code_inputs(version, manifest, groups, banks, skips, files, pools):
             yield file, candidate
 
 
-def data_inputs(version, raw):
+def level_data(path, row, unit, base):
+    # The isolated level compiler uses one nominal base. Only offsets survive.
+    if row.get("external_symbols") or any(s["type"] in (4, 9) and s["size"]
+                                          for s in joint.read_elf(path)["sections"]):
+        raise ValueError(f"Unexpected level data relocation: {row['name']}")
+    address = base + int(row["file_offset"], 16)
+    obj = joint.candidate(path, [dict(unit, kind="data", address=address)], constraints={})
+    expected = {name: address + int(value, 16) - int(row["address"], 16)
+                for name, value in row["symbols"].items()}
+    if not obj or obj.exports != expected:
+        raise ValueError(f"Invalid level data exports: {row['name']}")
+    return obj
+
+
+def data_inputs(version, files):
     grouped = defaultdict(list)
-    for row, block, _ in pal_main.rebuild(version, raw):
+    for row, block, _ in pal_main.rebuild(version, files["MAIN"][1]):
         if block is not None:
             grouped[row["source_path"]].append(dict(row, kind="data"))
     for source, units in grouped.items():
@@ -282,11 +296,14 @@ def data_inputs(version, raw):
             yield "MAIN", obj
     scopes, _ = report.report_scopes(version)
     for row, unit in pal_overlay_data.layout(version, scopes):
-        if not row["file"].startswith("BIN/"):
+        if row["file"] not in files:
             continue
         match_overlay_data.compile_object(row)
         path = match_overlay_data.BUILD / row["name"] / (row["name"] + ".o")
-        obj = joint.candidate(path, [dict(unit, kind="data", address=int(row["address"], 16))])
+        if row["file"].startswith("LEVEL/"):
+            obj = level_data(path, row, unit, files[row["file"]][0])
+        else:
+            obj = joint.candidate(path, [dict(unit, kind="data", address=int(row["address"], 16))])
         if obj:
             yield row["file"], obj
 
@@ -438,7 +455,7 @@ def build(version, root, manifest, groups, banks, routines, counter, disc_root):
     pools = defaultdict(dict)
     for file, obj in code_inputs(version, manifest, groups, banks, skips, files, pools):
         objects[file].append(obj)
-    for file, obj in data_inputs(version, files["MAIN"][1]):
+    for file, obj in data_inputs(version, files):
         objects[file].append(obj)
     gp = int(version["runtime_gp"], 16)
     bounds = boundaries(version, files)
