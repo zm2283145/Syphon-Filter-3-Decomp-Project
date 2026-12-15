@@ -1,10 +1,12 @@
 #include "sf3/recovered.h"
 
-/* GameSysEOL: SF2 prototype SYPHON.MAP name; SF2 source (data agent) adapted to SF3: levels below
- * 18 advance, and on the last levels a CD build in single player first steps a 5-byte per-level
- * record (mission stage) before halting. Names of the SF3-only globals are guesses. */
-typedef struct { uint8_t flag; uint8_t stages[4]; } LevelStageRecord; /* guessed layout, 5 bytes per level */
-extern LevelStageRecord gLevelStageTable[]; /* guess: 0x8012D6DC */
+#include "sf3/mp_game_info.h"
+
+/* GameSysEOL, SF2 prototype SYPHON.MAP. TITLE2 +0x5CC4 selects level
+ * 19 + arena and stores the model in gLevelStageIndex. MAIN forms its
+ * byte address as 0x31 + level * 5 + model from the full record base.
+ * For arenas 0..9 and models 0..4 this covers choices at +0x90..+0xC1.
+ * Keep the earlier level 18 path in the enclosing record as well. */
 extern int16_t gLevelStageIndex;       /* guess */
 extern int16_t gLevelStage;            /* guess */
 extern int16_t gLevelStageRestart;     /* guess */
@@ -35,7 +37,7 @@ void GameSysEOL(void)
         SysSaveScreen(1);
     } else {
         if (sf3_hog_store_cd_footer && !gMultiPlayerFlag) {
-            uint8_t *base = gLevelStageTable[info[0]].stages;
+            uint8_t *base = (uint8_t *)&gMpGameInfo + 0x31 + info[0] * 5;
             uint8_t *rec;
             int stage;
             rec = base + gLevelStageIndex;

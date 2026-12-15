@@ -33,6 +33,18 @@ base and the pointer to the first string, with no direct reference into the
 gap. The scan checked aligned pointers and same-register LUI pairs within
 32 instructions. Indirect access through a computed offset remains possible.
 
+Two SF3 development builds preserve filenames inside this interval.
+The August build at `8010E0F8` and the NTSC demo at `8010CA6C` contain
+80 zero bytes, `s/path.c`, 32 zero bytes, `h/object.h`, 32 zero bytes
+and a second `h/object.h`. Each string occupies 12 bytes with padding.
+All 42 case targets move by `+0xE04` and `+0x6F8` respectively. The same
+`0x840` bytes of animation strings follow both 180-byte intervals.
+
+The October build at `8010C380` and Spanish demo at `8010AC1C` instead
+have 144 zero bytes. Their switch targets move by `+0xD0` and `-0x574`.
+The filenames establish three zero-filled runs in the earlier layouts.
+Their absence in retail leaves the individual declarations unresolved.
+
 Four SF2 development executables have a longer interval in the equivalent
 position. The December and January builds with symbol maps place its start
 at `80102BEC` and `8010726C`. Each development interval contains 80 zero bytes, the

@@ -2401,7 +2401,7 @@ INIT_IMPORTS = {
     "NPCDispatchInit": "NPCDispatchInit",
     "func_80168288": "VIRTUALObjInit",
     "sf3_stream_ack_identity": "AckVram",
-    "D_80169290": "InitFunction_0A790",
+    "InitFunction_0A790": "InitFunction_0A790",
 }
 INIT_ALIASES = {
     "D_80132B70": "gWeaponInfo",

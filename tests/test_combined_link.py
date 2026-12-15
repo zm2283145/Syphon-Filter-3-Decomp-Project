@@ -520,12 +520,12 @@ class CombinedLinkTests(unittest.TestCase):
             sdk_object(row, routine)
 
     def test_init_cycle_requires_both_images_and_prunes_dependent_reverse_edges(self):
-        main = [obj(8, "sysTable", {"D_80169290": 32}),
+        main = [obj(8, "sysTable", {"InitFunction_0A790": 32}),
                 obj(16, "SysPostMessage", {"sysTable": 8})]
         init = [obj(32, "InitFunction_0A790", {"SysPostMessage": 16}),
                 obj(40, "AckVram", {"sysTable": 8})]
         self.assertEqual(init_imports(main, init, {}, {}),
-                         {"D_80169290": 32, "sf3_stream_ack_identity": 40})
+                         {"InitFunction_0A790": 32, "sf3_stream_ack_identity": 40})
         init[0].imports["missing"] = 48
         self.assertEqual(init_imports(main, init, {}, {}), {})
         self.assertEqual(init_imports(main, init, {"missing": 52}, {}), {})

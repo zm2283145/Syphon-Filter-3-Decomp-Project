@@ -1,34 +1,37 @@
-/* System and game callback tables. MAIN 0x8010F33C; SF2 SYPHON.MAP names, SF3 values. */
-extern char D_80169290[];
-extern char GameSysFrameInit[];
-extern char MenuCallee_800AA6AC[];
-extern char SysScriptEvent[];
-extern char func_8002D2D4[];
-extern char func_8002D3F4[];
-extern char func_800791AC[];
+/* PS1 system and game message tables. MAIN installs gameSysTable at
+ * runtime. INIT owns the level-start callback in game slot 1. */
+#include "sf3/recovered.h"
 
-/* SF2 prototype 0x80105D58 */
-unsigned int sysTable[6] = {
-    0x00000000, 0x00000000, 0x00000000, 0x00000001, (unsigned int)SysScriptEvent, 0x00000000,
+extern void InitFunction_0A790(void);
+extern void GameSysUpdate(void);
+extern void GameSysEOL(void);
+extern void ParticleUpdate(void);
+extern void TextUpdate(void);
+
+SfSystemDispatchView sysTable[2] = {
+    { 0, 0, 0 },
+    { 1, SysScriptEvent, 0 }
 };
-/* SF2 prototype 0x80105D70 */
+
+/* These are PS1 address words. The game callbacks use different
+ * arguments from SysScriptEvent and the object dispatch routines. */
 unsigned int gameSysTable[144] = {
-    0x00000000, 0x00000000, 0x00000000, 0x00000001, (unsigned int)D_80169290, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000001, (unsigned int)InitFunction_0A790, 0x00000000,
     0x00000002, 0x00000000, 0x00000000, 0x00000003, (unsigned int)GameSysFrameInit, 0x00000000,
     0x00000004, 0x00000000, 0x00000000, 0x00000005, 0x00000000, 0x00000000,
     0x00000006, 0x00000000, 0x00000000, 0x00000007, 0x00000000, 0x00000000,
     0x00000008, 0x00000000, 0x00000000, 0x00000009, 0x00000000, 0x00000000,
     0x0000000A, 0x00000000, 0x00000000, 0x0000000B, 0x00000000, 0x00000000,
     0x0000000C, 0x00000000, 0x00000000, 0x0000000D, 0x00000000, 0x00000000,
-    0x0000000E, (unsigned int)func_800791AC, 0x00000000, 0x0000000F, (unsigned int)func_8002D2D4, 0x00000000,
+    0x0000000E, (unsigned int)ParticleUpdate, 0x00000000, 0x0000000F, (unsigned int)GameSysUpdate, 0x00000000,
     0x00000010, 0x00000000, 0x00000000, 0x00000011, 0x00000000, 0x00000000,
     0x00000012, 0x00000000, 0x00000000, 0x00000013, 0x00000000, 0x00000000,
     0x00000014, 0x00000000, 0x00000000, 0x00000015, 0x00000000, 0x00000000,
     0x00000016, 0x00000000, 0x00000000, 0x00000017, 0x00000000, 0x00000000,
     0x00000018, 0x00000000, 0x00000000, 0x00000019, 0x00000000, 0x00000000,
     0x0000001A, 0x00000000, 0x00000000, 0x0000001B, 0x00000000, 0x00000000,
-    0x0000001C, 0x00000000, 0x00000000, 0x0000001D, (unsigned int)MenuCallee_800AA6AC, 0x00000000,
-    0x0000001E, 0x00000000, 0x00000000, 0x0000001F, (unsigned int)func_8002D3F4, 0x00000000,
+    0x0000001C, 0x00000000, 0x00000000, 0x0000001D, (unsigned int)TextUpdate, 0x00000000,
+    0x0000001E, 0x00000000, 0x00000000, 0x0000001F, (unsigned int)GameSysEOL, 0x00000000,
     0x00000020, 0x00000000, 0x00000000, 0x00000021, 0x00000000, 0x00000000,
     0x00000022, 0x00000000, 0x00000000, 0x00000023, 0x00000000, 0x00000000,
     0x00000024, 0x00000000, 0x00000000, 0x00000025, 0x00000000, 0x00000000,

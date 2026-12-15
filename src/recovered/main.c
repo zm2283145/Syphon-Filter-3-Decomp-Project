@@ -1,32 +1,10 @@
-#include <stdint.h>
+#include "sf3/mp_game_info.h"
 
 /* main: SF2 prototype SYPHON.MAP name (port of the SF2 agent source sf2_main.c with the SF3
  * changes: sets ssScriptFlag2, the multiplayer record block is 196 bytes and its first option byte
  * starts at 0, and gLanguage (the byte SF2 used as gCurrentDisc) is reset to -1). gcc emits the SDK
  * __main call itself. AUTHORED names (no MAP symbol): sf_main_cheat_available_801223a4,
  * sf_main_default_player_name_80121b60, MainLoop (SF2 counterpart name of 0x80029FB8). */
-typedef struct { char s[5]; } SfMpName;
-typedef struct {
-    SfMpName name;
-    uint8_t pad05[3];
-    uint32_t flags0 : 8;
-    uint32_t flags8 : 1;
-    uint32_t options : 3;
-    uint32_t flags12 : 4;
-    uint32_t value : 8;
-    uint32_t flags24 : 8;
-    uint8_t rest[56];
-} SfMpPlayer;
-typedef struct {
-    SfMpPlayer player[2];
-    uint8_t a;
-    uint8_t b;
-    uint8_t pad[2];
-    uint8_t flags;
-    uint8_t pad2[55];
-} SfMpGameInfo;
-
-extern SfMpGameInfo gMpGameInfo;
 extern char sf_main_default_player_name_80121b60[5] __attribute__((aligned(4)));
 extern uint8_t ssScriptFlag2;
 extern void EGSMiscMemset(uint32_t *dst, int value, int size);

@@ -759,11 +759,6 @@ void SysStopAllSongs(void);
 void SysStopSound(void);
 void iSysCloseWindows(void);
 extern int32_t mDemoWin;
-typedef struct SfSystemMessageView {
-    uint8_t unknown_00[12];
-    uint32_t event;
-} SfSystemMessageView;
-void SysScriptEvent(const SfSystemMessageView *message);
 void ScriptEvent(uint32_t first, uint32_t second);
 typedef struct SfSystemMessageQueueView {
     int32_t count;
@@ -777,6 +772,7 @@ typedef struct SfSystemMessageSlotView {
     uint32_t first, second;
     uint32_t argument0, argument1, argument2, argument3;
 } SfSystemMessageSlotView;
+void SysScriptEvent(SfSystemMessageSlotView *message);
 typedef void (*SfSystemMessageDispatch)(SfSystemMessageSlotView *);
 typedef void (*SfSystemMessagePrepare)(SfSystemMessageSlotView *, uint32_t,
                                        uint32_t, uint32_t, uint32_t);
