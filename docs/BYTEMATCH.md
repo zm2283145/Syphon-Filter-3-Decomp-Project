@@ -480,6 +480,17 @@ takes both the start flag and the step. Small data declarations used
 by these links retain their original bank and leave their parent units
 incomplete until every dependency of the full unit resolves.
 
+### Fog sort table
+
+The US `EGSDisplaySortSector` producer checks the count against 95,
+multiplies the index by 32 and writes through offset 28. The link
+checks those instructions in the authenticated executable before using
+the runtime array at `0x801240A0` and count at `0x80122224`.
+The draw pass brackets traversal with `PushMatrix` and `PopMatrix`.
+Both fog-sort calls pass a mode (0 or 1) and the camera address in
+the first two registers and discard the packet count. Debug output
+uses the existing eight-byte `lastMessage` buffer.
+
 ### Sector holds and level data
 
 `SHReq` appends four-byte sector-hold records consumed by

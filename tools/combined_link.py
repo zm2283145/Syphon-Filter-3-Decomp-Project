@@ -33,6 +33,9 @@ TEXT_STORAGE = {
 # The two player records have stride 0x594 (cas_process, collision_gobj2_hot_boxes).
 RUNTIME = {
     **TEXT_STORAGE,
+    # EGSDisplaySortSector caps the count at 95 and indexes by 32 bytes.
+    "D_80122224": (0x80122224, 4),
+    "D_801240A0": (0x801240A0, 95 * 32),
     "sf3_clock_counter_word": (0x80122268, 4),
     "gInEOLState": (0x801222FC, 1),
     "gPointSourceHMD": (0x801221E8, 4),
@@ -548,6 +551,10 @@ RUNTIME_FIELDS = {
     },
 }
 ALIASES = {
+    "func_800F3B10": "PushMatrix",
+    "func_800F3BB4": "PopMatrix",
+    "gFogDebugText": "lastMessage",
+    "iEGSDisplayFogSortPass": "sf_func_80014054",
     "sf3_clock_callback_entry": "ServiceCallbacks",
     "exeTickTimerList": "gExeTickTimerList",
     "exeTickTimerArray": "gExeTickTimerPool",
@@ -2422,6 +2429,22 @@ def check_mission_imports(main):
                 raise ValueError("Missing multiplayer gate on ARENA1 call")
 
 
+def check_fog_records(image):
+    """Check the writer's limit, stride, count update and last word of each record."""
+    count, word = RUNTIME["D_80122224"]
+    base, size = RUNTIME["D_801240A0"]
+    instructions = {
+        0xFBC0: 0x3C088012, 0xFBC4: 0x8D082224, 0xFBC8: 0x3C0B8012, 0xFBCC: 0x256B40A0,
+        0xFBD8: 0x2901005F, 0xFBDC: 0x1020FECA, 0xFBE0: 0x00085140, 0xFBE8: 0x016A5820,
+        0xFC0C: 0x25080001, 0xFC10: 0x3C018012, 0xFC14: 0xAC282224, 0xFC18: 0xAD640000,
+        0xFC3C: 0xAD68001C, 0xFC4C: 0xAD68001C,
+    }
+    if ((count, word, base, size) != (0x80122224, 4, 0x801240A0, 95 * 32)
+            or any(image[offset:offset + 4] != struct.pack("<I", value)
+                   for offset, value in instructions.items())):
+        raise ValueError("Invalid fog record producer")
+
+
 def check_hmd_lists(image):
     for address, count in ((0x80115FD8, 165), (0x80116270, 20)):
         names = struct.unpack_from(f"<{count + 1}I", image, address - 0x8000F800)
@@ -2709,6 +2732,7 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
     check_text_storage(original)
     if original is not None:
         check_hmd_lists(original)
+        check_fog_records(original)
     layout = json.loads(match_overlay_data.MANIFEST.read_text())
     bases = {file: int(row["load_address"], 16) for file, row in layout["files"].items()
              if file.endswith(".OVL")}

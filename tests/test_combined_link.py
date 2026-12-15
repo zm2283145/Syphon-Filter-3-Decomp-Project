@@ -22,6 +22,12 @@ def obj(address, name, imports):
 
 
 class CombinedLinkTests(unittest.TestCase):
+    def test_fog_records_reject_incomplete_writer(self):
+        from combined_link import check_fog_records
+
+        with self.assertRaisesRegex(ValueError, "Invalid fog record producer"):
+            check_fog_records(bytes(0xFC50))
+
     def test_title2_border_fields_require_two_complete_packet_arrays(self):
         from standalone_link_bindings import RUNTIME, title2_fields
 
