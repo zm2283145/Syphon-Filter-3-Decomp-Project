@@ -10,6 +10,29 @@ import pal_link as pal
 
 
 class RegionalLink(unittest.TestCase):
+    def test_relocated_boulder_requires_both_init_and_correct_mission(self):
+        def obj(start, name, imports):
+            return pal.joint.Object(None, ".text", start, 4, [], {name: start}, imports)
+
+        main = [obj(8, "gDispatchFunctions", {"D_80150998": 128})]
+        init = [obj(32, "LevelCreateGOBJ", {"gDispatchFunctions": 8})]
+        africa = [obj(128, pal.joint.BOULDER, {"LevelCreateGOBJ": 32, "_gp": 96})]
+        options = dict(gp=96, boulder=128, init_storage={})
+        self.assertEqual(pal.joint.init_imports(main, init, {}, {}, africa, **options),
+                         {"D_80150998": 128})
+        self.assertFalse(pal.joint.init_imports(main, [], {}, {}, africa, **options))
+        self.assertFalse(pal.joint.init_imports(main, init, {}, {}, arena1=africa, **options))
+        self.assertFalse(pal.joint.init_imports(main, init, {}, {}, africa, gp=96))
+
+    def test_relocated_arena_damage_requires_final_bank_export(self):
+        role = pal.arena.DAMAGE
+        entries = {**pal.arena.ENTRIES, role: 128}
+        self.assertFalse(pal.arena.imports({role: pal.arena.ENTRIES[role]}, entries=entries))
+        edges = pal.arena.imports({role: 128}, entries=entries)
+        self.assertEqual(edges, {role: 128})
+        with self.assertRaisesRegex(ValueError, "final ARENA1"):
+            pal.arena.verify_final(edges, {role: 132}, entries=entries)
+
     def test_texture_archives_reject_nonzero_sector_padding(self):
         image = bytearray()
         ends = []

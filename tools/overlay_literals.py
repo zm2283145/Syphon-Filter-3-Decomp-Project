@@ -55,7 +55,7 @@ LEAVES = {
 }
 
 
-def independent_leaves(target, objects, linked):
+def independent_leaves(target, objects, linked, *, output_dir=None):
     """Relink compiled data leaves without claiming their full data unit."""
     from combined_link import BUILD, Object
 
@@ -80,7 +80,7 @@ def independent_leaves(target, objects, linked):
                 if offset - 3 <= pos < offset + extent:
                     raise ValueError(f"{target}: relocation overlaps data leaf {symbol}")
         payload = section["data"][offset:offset + extent]
-        folder = BUILD / "sdk"
+        folder = output_dir or BUILD / "sdk"
         folder.mkdir(parents=True, exist_ok=True)
         output = folder / f"{target.lower()}_{symbol}.o"
         write_data_elf(output, payload, symbol)

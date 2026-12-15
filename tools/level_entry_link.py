@@ -18,7 +18,7 @@ def check_slots(expected, relocations):
         raise ValueError("INIT callback table must relocate each slot to its selected level entry")
 
 
-def candidates(init, missions):
+def candidates(init, missions, *, level_base=0x80150950, init_base=0x8015E978, prefix="FOG/"):
     manifest = json.loads((ROOT / "config/level_overlay_functions.json").read_text())
     rows = {r["name"]: r for r in manifest["functions"]}
     entries = {}
@@ -29,8 +29,8 @@ def candidates(init, missions):
         obj, = [o for o in missions[bank] if name in o.exports]
         unit, = obj.units
         if (bank in entries or obj.section != ".text" or obj.start != obj.exports[name]
-                or obj.start != 0x80150950 + row["file_offset"]
-                or unit["file"] != "FOG/" + row["module"] or unit["function"] != name):
+                or obj.start != level_base + row["file_offset"]
+                or unit["file"] != prefix + row["module"] or unit["function"] != name):
             raise ValueError(f"Wrong level entry provider for {name}")
         entries[bank] = (name, obj.start)
         for index in slots:
@@ -39,7 +39,7 @@ def candidates(init, missions):
             expected[index] = name
     owner, = [o for o in init if "D_8015E9C0" in o.exports]
     if (entries.keys() != set(BANKS) or None in expected or owner.section != ".rodata"
-            or owner.start != 0x8015E978 or owner.exports["D_8015E9C0"] != owner.start + 0x48
+            or owner.start != init_base or owner.exports["D_8015E9C0"] != owner.start + 0x48
             or owner.imports != dict(entries.values())):
         raise ValueError("Incomplete INIT level callback providers")
     elf = read_elf(owner.path)

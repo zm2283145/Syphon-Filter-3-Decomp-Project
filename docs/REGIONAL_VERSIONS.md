@@ -436,8 +436,12 @@ must be zero-filled and outside initialized data; none earns data credit.
 The `ParticleUpdateGlass` assembly links as one 192-byte allocation. Only its
 80-byte head and 16-byte return count. The 96-byte runtime slot between them
 is neither code nor initialized data.
-LEVEL data uses bank-relative offsets. The GENERIC and AFRICA1 leaves have
-no relocations, so their nominal link addresses do not prove runtime placement.
+LEVEL banks share TITLE's regional load address. All 39 INIT callback slots
+must match both the retail pointers and the compiler's relocations to the
+named bank entries. This replaces the nominal GENERIC and AFRICA1 addresses
+without changing their file offsets. Equal addresses cannot substitute for
+an export from another bank. Until all five entries link, INIT uses only
+independent literals from the blocked tables, with no partial data credit.
 Each credited section must match the retail image and each unit's own hash.
 Switch entries must point into the same compiler object's code. A shared
 table earns data credit only when all its fragments link. A pooled constant
@@ -448,15 +452,15 @@ ByteMatch reports below.
 
 | Build | Linked code / scope (bytes) | Linked functions / scope | Linked initialized data / scope (bytes) |
 | --- | ---: | ---: | ---: |
-| English | 634,844 / 1,150,368 | 2,172 / 3,232 | 92,672 / 117,022 |
-| French | 634,248 / 1,149,804 | 2,171 / 3,232 | 92,564 / 116,914 |
-| German | 634,176 / 1,149,388 | 2,170 / 3,231 | 92,560 / 116,910 |
-| Italian | 634,248 / 1,149,804 | 2,171 / 3,232 | 92,564 / 116,914 |
-| Spanish | 634,248 / 1,149,804 | 2,171 / 3,232 | 92,564 / 116,914 |
+| English | 651,364 / 1,150,368 | 2,208 / 3,232 | 92,672 / 117,022 |
+| French | 650,768 / 1,149,804 | 2,207 / 3,232 | 92,564 / 116,914 |
+| German | 650,696 / 1,149,388 | 2,206 / 3,231 | 92,560 / 116,910 |
+| Italian | 650,768 / 1,149,804 | 2,207 / 3,232 | 92,564 / 116,914 |
+| Spanish | 650,768 / 1,149,804 | 2,207 / 3,232 | 92,564 / 116,914 |
 
 The code scope retains the published denominator, including five inherited
 `OBJ_SCEN.BNR` functions (3,032 bytes) that have no confirmed SF3 runtime.
-The linked totals include 60 packed functions (13,848 bytes) and 448 bytes
+The linked totals include 63 packed functions (16,028 bytes) and 448 bytes
 of initialized module data per build. The data scope excludes
 scripts and BSS but includes the 144 unrecovered camera bytes. Isolated
 matches, unlinked dependencies and alignment do not earn joint credit.

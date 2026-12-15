@@ -3192,10 +3192,13 @@ BOULDER = "SF3FOG_Africa2BoulderDispatch"
 ARENA_DAMAGE = "MultiPlayerDamageRadius"
 
 
-def check_mission_imports(main):
+def check_mission_imports(main, *, placements=None, level_base=0x80150950):
+    flag = placements["gMultiPlayerFlag"] if placements is not None else 0x80122374
     for symbol, target, owner, start, site in (
-            ("D_80150998", 0x80150998, "gDispatchFunctions", 0x8010F0F0, (".rel.data", 112 * 4, 2)),
-            (ARENA_DAMAGE, 0x80151680, "DamageExplosion", 0x8008EBFC, (".rel.text", 0x194, 4))):
+            ("D_80150998", level_base + 0x48, "gDispatchFunctions", 0x8010F0F0, (".rel.data", 112 * 4, 2)),
+            (ARENA_DAMAGE, level_base + 0xD30, "DamageExplosion", 0x8008EBFC, (".rel.text", 0x194, 4))):
+        if placements is not None:
+            start = placements[owner]
         callers = [obj for obj in main if symbol in obj.imports]
         if (len(callers) != 1 or callers[0].exports.get(owner) != start
                 or callers[0].imports[symbol] != target):
@@ -3209,7 +3212,7 @@ def check_mission_imports(main):
             raise ValueError(f"Incorrect mission relocation: {symbol}")
         if symbol == ARENA_DAMAGE:
             text, = [s["data"] for s in elf["sections"] if s["name"] == ".text"]
-            if (callers[0].imports.get("gMultiPlayerFlag") != 0x80122374
+            if (callers[0].imports.get("gMultiPlayerFlag") != flag
                     or (".rel.text", 0x154, 5, "gMultiPlayerFlag") not in relocs
                     or (".rel.text", 0x158, 6, "gMultiPlayerFlag") not in relocs
                     or struct.unpack_from("<I", text, 0x160)[0] != 0x10400010):
@@ -3315,7 +3318,7 @@ def init_runtime_symbols():
 
 
 def init_imports(main, init, resident, aliases, africa2=(), arena1=(), *, playback=None, level_entries=None,
-                 gp=GP, init_storage=None):
+                 gp=GP, init_storage=None, boulder=0x80150998, arena_entries=arena1_bindings.ENTRIES):
     """Keep reverse edges only when all participating images close together."""
     def exports(group):
         return {name: address for obj in group for name, address in obj.exports.items()}
@@ -3328,9 +3331,9 @@ def init_imports(main, init, resident, aliases, africa2=(), arena1=(), *, playba
                 if owner in symbols and (name not in INIT_CALLS or name in requested)}
 
     edges = imports(init)
-    if exports(africa2).get(BOULDER) == 0x80150998:
-        edges["D_80150998"] = 0x80150998
-    edges.update(arena1_bindings.imports(exports(arena1)))
+    if exports(africa2).get(BOULDER) == boulder:
+        edges["D_80150998"] = boulder
+    edges.update(arena1_bindings.imports(exports(arena1), entries=arena_entries))
     while edges:
         group = closed(main, {**resident, **(playback or {}), **edges}, aliases, gp=gp)
         providers = {**resident, **exports(group)}
@@ -3341,11 +3344,11 @@ def init_imports(main, init, resident, aliases, africa2=(), arena1=(), *, playba
         if arena1_bindings.IMPORTS.keys() & edges.keys():
             views = (arena1_bindings.fields(arena1, providers)
                      if arena1_bindings.CUE in edges or "sub_801515F4" in edges else {})
-            arena = closed(arena1, {**providers, **views}, LEVEL_ALIASES["ARENA1"])
-            available.update(arena1_bindings.imports(exports(arena), group))
+            arena = closed(arena1, {**providers, **views}, LEVEL_ALIASES["ARENA1"], gp=gp)
+            available.update(arena1_bindings.imports(exports(arena), group, entries=arena_entries))
         if "D_80150998" in edges and "gDispatchFunctions" in providers:
             providers.update({k: v for k, v in exports(linked).items() if k in AFRICA2_INIT})
-            mission = closed(africa2, providers, LEVEL_ALIASES["AFRICA2"])
+            mission = closed(africa2, providers, LEVEL_ALIASES["AFRICA2"], gp=gp)
             if exports(mission).get(BOULDER) == edges["D_80150998"]:
                 available["D_80150998"] = edges["D_80150998"]
         if available == edges:
@@ -3596,7 +3599,7 @@ def link(target, objects, resident, image, base, boundaries=None, *, gp=GP, modu
         k: v[0] for k, v in runtime.items()}
     if target == "INIT":
         definitions = init_runtime_symbols()
-    if target == "ARENA1":
+    if target == "ARENA1" or (regional_layout is not None and target.endswith("_ARENA1")):
         fields = arena1_bindings.FIELDS
         definitions.update(arena1_bindings.fields(objects, resident))
     if target == "MOVIE":

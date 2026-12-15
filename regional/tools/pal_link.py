@@ -12,7 +12,9 @@ import match_regional as mr
 import match_regional_overlays as overlays
 import report_regional as report
 import combined_link as joint
+import arena1_bindings as arena
 from data_progress import sdk_range
+import level_entry_link as levels
 import link_bnr
 import match_overlay_data
 import pal_main
@@ -39,6 +41,10 @@ def images(version, root):
             raise ValueError(f"Overlay hash mismatch: {file}")
         start, = {int(r["link_address"], 16) - int(r["file_offset"], 16)
                   for r in rows if r["file"] == file}
+        if file in ("LEVEL/GENERIC.OVL", "LEVEL/AFRICA1.OVL"):
+            # Neither leaf references its own bank. INIT's relocated callback
+            # slots below establish the load base instead of the isolated link.
+            start = int(version["startup_bss"]["end"], 16) + 0xA000
         result[file] = start, image
     return result, skips
 
@@ -273,10 +279,12 @@ def code_inputs(version, manifest, groups, banks, skips, files, pools):
         units = []
         for row in items:
             address = int(row["address" if file == "MAIN" else "link_address"], 16)
+            if file.startswith("LEVEL/"):
+                address = files[file][0] + int(row["file_offset"], 16)
             if file == "MAIN" and any(a < address + row["size"] and address < z for a, z in skips):
                 raise ValueError(f"Excluded MAIN range: {row['name']}")
             name = "core/" + row["name"] if file == "MAIN" else report.unit_name(file, row["name"])
-            units.append(dict(name=name, function=row["name"], address=address, kind="code",
+            units.append(dict(name=name, function=row["name"], address=address, kind="code", file=file,
                               us_address=int(row["us_address"], 16) if row.get("us_address") else None,
                               size=row["size"], target_sha256=row["target_sha256"]))
         symbols = {**items[0]["group_linker_symbols"], **items[0].get("absolute_symbols", {})}
@@ -491,6 +499,71 @@ def private_archive(version, raw, skips):
     return objects
 
 
+def mission_inputs(objects, files, runtime):
+    missions = {bank: objects[f"LEVEL/{bank}.OVL"] for bank in levels.BANKS}
+    base = files["BIN/TITLE.OVL"][0]
+    if any(files[f"LEVEL/{bank}.OVL"][0] != base for bank in missions):
+        raise ValueError("Inconsistent PAL level load addresses")
+    init_base, image = files["BIN/INIT.OVL"]
+    entries = levels.candidates(objects["BIN/INIT.OVL"], missions, level_base=base,
+                                init_base=init_base, prefix="LEVEL/")
+    # Check the table against retail even when a missing callback prevents
+    # the complete data owner from participating in the final INIT link.
+    manifest = json.loads((mr.ROOT / "config/level_overlay_functions.json").read_text())
+    callbacks = dict(entries.values())
+    for name, slots in manifest["runtime_evidence"]["init_callback_slots"].items():
+        if any(struct.unpack_from("<I", image, 0x48 + i * 4)[0] != callbacks[name] for i in slots):
+            raise ValueError(f"Incorrect PAL INIT callback: {name}")
+    main = objects["MAIN"]
+    placements = {u["function"]: u["address"] for obj in main for u in obj.units if u.get("function")}
+    placements["gDispatchFunctions"], = [u["address"] for obj in main for u in obj.units
+                                        if u.get("symbol") == "gDispatchFunctions"]
+    placements["gMultiPlayerFlag"] = runtime["gMultiPlayerFlag"][0]
+    arena_entries = {r["name"]: base + r["file_offset"] for r in manifest["functions"]
+                     if r["module"] == "ARENA1.OVL" and r["name"] in arena.ENTRIES}
+    joint.check_mission_imports(main, placements=placements, level_base=base)
+    arena.check_main(main, placements=placements, entries=arena_entries)
+    arena.check(missions["ARENA1"], runtime, entries=arena_entries, file="LEVEL/ARENA1.OVL",
+                setter_address=placements["InterfaceSetDoneCallback"],
+                bss_shift=runtime["gPlayerInfo"][0] - joint.RUNTIME["gPlayerInfo"][0])
+    return missions, entries, arena_entries
+
+
+def bank_closure(objects, files, layouts, providers, gp, build):
+    runtime, _, aliases = layouts["MAIN"]
+    missions, entries, arena_entries = mission_inputs(objects, files, runtime)
+    init_file = "BIN/INIT.OVL"
+    storage = joint.runtime_symbols(*layouts[init_file][:2])
+    for callbacks in (dict(entries.values()), {}):
+        if not callbacks:
+            # No partial callback table. Keep only independently compiled
+            # literals which have no relocation overlapping their byte range.
+            objects[init_file] = joint.overlay_literals.independent_leaves(
+                "INIT", objects[init_file], [], output_dir=joint.BUILD / build / "leaves")
+        reverse = joint.init_imports(
+            objects["MAIN"], objects[init_file], providers, aliases, missions["AFRICA2"], missions["ARENA1"],
+            gp=gp, init_storage=storage, level_entries=callbacks, arena_entries=arena_entries,
+            boulder=files["LEVEL/AFRICA2.OVL"][0] + 0x48)
+        if not callbacks:
+            break
+        main = joint.closed(objects["MAIN"], {**providers, **reverse}, aliases, gp=gp)
+        resident = {**providers, **{n: a for obj in main for n, a in obj.exports.items()}}
+        resident.update({n: resident[owner] for n, owner in aliases.items() if owner in resident})
+        init = joint.closed(objects[init_file], {**resident, **storage, **callbacks}, joint.INIT_ALIASES, gp=gp)
+        mission_exports = {}
+        for bank, group in missions.items():
+            extra = {}
+            if bank == "AFRICA2":
+                extra = {n: a for obj in init for n, a in obj.exports.items() if n in joint.AFRICA2_INIT}
+            elif bank == "ARENA1":
+                extra = arena.fields(group, resident)
+            linked = joint.closed(group, {**resident, **extra}, joint.LEVEL_ALIASES.get(bank), gp=gp)
+            mission_exports[bank] = {n: a for obj in linked for n, a in obj.exports.items()}
+        if levels.imports(entries, mission_exports):
+            break
+    return reverse, callbacks, entries, arena_entries
+
+
 def build(version, root, manifest, groups, banks, routines, counter, disc_root):
     files, skips = images(version, root)
     scopes = {s["file"]: s for s in report.overlay_scope(version)}
@@ -512,15 +585,19 @@ def build(version, root, manifest, groups, banks, routines, counter, disc_root):
     objects["MAIN"].extend(archive)
     providers = joint.runtime_symbols(runtime, fields)
     providers.update({name: address for name, (address, _) in bounds.items()})
-    init_file = "BIN/INIT.OVL"
-    reverse = joint.init_imports(objects["MAIN"], objects[init_file], providers, aliases, gp=gp,
-                                 init_storage=joint.runtime_symbols(*layouts[init_file][:2]))
+    reverse, callbacks, entries, arena_entries = bank_closure(objects, files, layouts, providers, gp, version["build"])
+    mission_exports = {}
     resident = reverse
     init = {}
     credited = {}
     for file, (base, image) in files.items():
         bank = Path(file).stem
-        names, exports = joint.link(version["build"] + "_" + bank, objects[file], resident,
+        imports = resident
+        if bank == "INIT":
+            imports = {**resident, **callbacks}
+        elif bank == "AFRICA2":
+            imports = {**resident, **{n: a for n, a in init.items() if n in joint.AFRICA2_INIT}}
+        names, exports = joint.link(version["build"] + "_" + bank, objects[file], imports,
                                     image, base, bounds if file == "MAIN" else None, gp=gp,
                                     regional_layout=layouts[file], pools=pools[file])
         if file == "MAIN":
@@ -529,9 +606,11 @@ def build(version, root, manifest, groups, banks, routines, counter, disc_root):
                 raise ValueError("Incorrect PAL private archive ownership")
         elif bank == "INIT":
             init = exports
-            for role, address in reverse.items():
-                if init.get(joint.INIT_IMPORTS[role]) != address:
+            for role in reverse.keys() & joint.INIT_IMPORTS.keys():
+                if init.get(joint.INIT_IMPORTS[role]) != reverse[role]:
                     raise ValueError(f"Unresolved PAL INIT provider: {role}")
+        elif bank in entries:
+            mission_exports[bank] = exports
         for obj in objects[file]:
             for u in obj.units:
                 if u["name"] in names:
@@ -539,6 +618,11 @@ def build(version, root, manifest, groups, banks, routines, counter, disc_root):
                         raise ValueError(f"Duplicate joint credit: {u['name']}")
                     credited[u["name"]] = dict(file=file, address=hex(u["address"]), kind=u["kind"],
                                                size=u["size"], sha256=u["target_sha256"])
+    if callbacks and levels.imports(entries, mission_exports) != callbacks:
+        raise ValueError("Unresolved PAL level callbacks")
+    if "D_80150998" in reverse and mission_exports["AFRICA2"].get(joint.BOULDER) != reverse["D_80150998"]:
+        raise ValueError("Unresolved PAL AFRICA2 dispatch")
+    arena.verify_final(reverse, mission_exports["ARENA1"], entries=arena_entries)
     if disc_root:
         for name, unit in packed_units(version, disc_root, files, resident, init):
             if name in credited:
