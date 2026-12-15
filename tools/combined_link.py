@@ -176,6 +176,10 @@ RUNTIME = {
     "gPlayerArmor": (0x801223C0, 4),
     "mSaveEOLLock": (0x8012238C, 4),
     "gMissionFailed": (0x80122390, 1),
+    # OBJ_PARA clears both heads. Reset queues an available chute, attach
+    # moves it to the active list, stop reverses the move.
+    "paraAvailable": (0x80122394, 4),
+    "paraActive": (0x801223CC, 4),
     "gNightVisionGobjID": (0x80122398, 2),
     "gHanLvlHogFile": (0x8012239C, 4),
     "mSndListenAtCamera": (0x801223A0, 1),

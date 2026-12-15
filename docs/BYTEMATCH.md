@@ -90,8 +90,21 @@ bytes of MAIN code, 42,424 bytes of overlay code, 5,772 bytes of MAIN
 data and 1,216 bytes of INIT data. No previously complete units dropped.
 The collision link adds 1,664 MAIN code bytes. The animation and movement
 link adds another 5,468 and `SortGs` adds 4,728. The combined links cover
-962,360 of 1,150,036 code bytes, including 5,972 from the door link,
-9,732 from FNPC and VEH and 7,720 from GEN, INTR and SNOW. Boot and gameplay remain unverified.
+970,472 of 1,150,036 code bytes, including 5,972 from the door link,
+9,732 from FNPC and VEH, 7,720 from GEN, INTR and SNOW and 8,112 from PARA. Boot and gameplay remain unverified.
+
+The parachute module clears two resident list heads. Reset adds a
+chute to the available list at 0x80122394. Attachment removes it and
+adds it to the active list at 0x801223CC. Stop reverses the transfer.
+The old spelling `gCounterCallbackList` in the module refers to the
+available list. MAIN's timer callback head remains at 0x8012226C.
+Only the parachute module uses this interpretation.
+
+The 16-byte up vector starts at module offset 0x2AB8. Its first two
+words belong to the compiled data block. The retail module supplies
+eight zero bytes at 0x2AC0, immediately before the steering word at
+0x2AC8. The link reserves and checks those bytes separately. Neither
+the zero tail nor the steering word adds initialized data credit.
 
 The GEN, INTR and SNOW dispatchers use fields in the compiled module
 data objects. GEN loads the last two words of its 44-byte block.

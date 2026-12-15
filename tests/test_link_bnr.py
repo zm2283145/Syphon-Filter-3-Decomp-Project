@@ -26,6 +26,37 @@ class NativeBnrLinkTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "player selection"):
             door_actors(module, main)
 
+    def test_para_lists_do_not_borrow_the_timer_head(self):
+        from link_bnr import bnr_modules
+
+        module, = [m for m in bnr_modules() if m["id"] == "OBJ_PARA"]
+        main = {"gCounterCallbackList": 0x8012226C, "paraActive": 0x801223CC}
+        consumer = Object(None, ".text", 0x80150000, 4, [], {}, {"gCounterCallbackList": 0x80122394})
+        self.assertEqual(providers_for([consumer], module, main, {}), {})
+        main["paraAvailable"] = 0x80122394
+        self.assertEqual(providers_for([consumer], module, main, {}), consumer.imports)
+        self.assertEqual(main["gCounterCallbackList"], 0x8012226C)
+        with self.assertRaisesRegex(ValueError, "timer callbacks"):
+            providers_for([consumer], module, dict(main, gCounterCallbackList=0x80122394), {})
+        row, = [r for r in module["functions"] if r["name"] == "SF3ObjParaStop"]
+        row["call_sites"]["EGSListAdd"] = [52]
+        with self.assertRaisesRegex(ValueError, "parachute list"):
+            providers_for([consumer], module, main, {})
+
+    def test_para_vector_requires_zero_tail_before_steering(self):
+        from link_bnr import bnr_modules, para_storage
+
+        module, = [m for m in bnr_modules() if m["id"] == "OBJ_PARA"]
+        for base in (0x80150000, 0x80170000):
+            storage = para_storage(module, base, None)
+            self.assertEqual(storage["paraUpZeroTail"], (base + 0x2AC0, 8))
+            self.assertEqual(storage["previousSteering"], (base + 0x2AC8, 4))
+        for pos in (0x2AC0, 0x2AC7, 0x2AC8):
+            payload = bytearray(module["file_size"])
+            payload[pos] = 1
+            with self.assertRaisesRegex(ValueError, "vector tail"):
+                para_storage(module, base, payload)
+
     def test_initialized_fields_follow_the_compiled_module_owner(self):
         from link_bnr import bnr_modules, module_fields
 

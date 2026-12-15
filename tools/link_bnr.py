@@ -39,6 +39,8 @@ def gp_references(path):
 
 # Owner symbol, module-relative start and byte extent in the compiled data object.
 LOCAL_FIELDS = {
+    "OBJ_PARA": ("D_00002A78", 0x2A78, 72, {"paraDrift": (0x2A98, 16), "paraZero": (0x2AA8, 16),
+                                             "paraUp": (0x2AB8, 16)}),
     "OBJ_GEN": ("D_00000714", 0x714, 44, {"linkedObject": (0x738, 4), "linkIndex": (0x73C, 4)}),
     "OBJ_INTR": ("D_000014B0", 0x14B0, 24, {"OBJ_INTR_D_14B0": (0x14B0, 24)}),
     "OBJ_SNOW": ("D_00000DDC", 0xDDC, 64, {"snowInitialWind": (0xE00, 16)}),
@@ -54,10 +56,56 @@ def module_fields(module, obj, base):
             or obj.start > base + start or obj.start + obj.size != base + start + size):
         raise ValueError("Incorrect BNR data owner")
     for name, (offset, width) in fields.items():
-        if (not start <= offset < offset + width <= start + size or name in obj.exports
+        # The last vector continues into the two checked zero words
+        # immediately following the initialized declaration.
+        extra = 8 if module["id"] == "OBJ_PARA" and name == "paraUp" else 0
+        if (not start <= offset < start + size or offset + width > start + size + extra
+                or name in obj.exports
                 or refs.get(name) != (offset, width)):
             raise ValueError("Invalid BNR data field")
     return {name: (owner, offset - start) for name, (offset, _) in fields.items()}
+
+
+def para_storage(module, base, payload):
+    physics, = [r for r in module["functions"] if r["name"] == "SF3ObjParaUpdatePhysics"]
+    words = physics["module_word_references"]
+    if (module["file_size"] != 0x2AD8 or LOCAL_FIELDS["OBJ_PARA"][1:3] != (0x2A78, 72)
+            or words["paraUp"] != {"offset": 0x2AB8, "size": 16, "sites": {"address": [2316]}}
+            or words["previousSteering"] != {"offset": 0x2AC8, "size": 4,
+                                             "sites": {"load": [3180, 3212], "store": [3364]}}
+            or payload is not None and (len(payload) != 0x2AD8 or any(payload[0x2AC0:]))):
+        raise ValueError("Invalid parachute vector tail or steering word")
+    if payload is not None:
+        start = physics["file_offset"]
+        match_bnr_modules.verify_module_word_references(physics, payload[start:start + physics["size"]])
+    return {"paraUpZeroTail": (base + 0x2AC0, 8), "previousSteering": (base + 0x2AC8, 4)}
+
+
+def para_lists(module, main):
+    """Resolve the two local names for each resident list only inside OBJ_PARA."""
+    if module["id"] != "OBJ_PARA":
+        return {}
+    rows = {r["name"]: r for r in module["functions"]}
+    clear = rows["SF3ObjParaClearMainWords"]["main_bss_word_stores"]
+    reset = rows["SF3ObjParaResetMotion"]
+    attach = rows["SF3ObjParaAttachActor"]
+    stop = rows["SF3ObjParaStop"]
+    visible = rows["SF3ObjParaCheckVisibility"]["main_bss_direct_accesses"]
+    if (clear != {"sf3ObjParaMainWord801223CC": [0, 4], "sf3ObjParaMainWord80122394": [8, 12]}
+            or reset["main_bss_word_addresses"]["gCounterCallbackList"] != [92, 96]
+            or reset["call_sites"]["EGSListAdd"] != [108]
+            or attach["main_bss_word_addresses"] != {"D_8011F644": [228, 232], "D_8011F67C": [248, 252]}
+            or stop["main_bss_word_addresses"] != {
+                "sf3ObjParaMainWord801223CC": [16, 20], "gCounterCallbackList": [60, 64]}
+            or stop["call_sites"]["EGSListRemove"] != [52] or stop["call_sites"]["EGSListAdd"] != [68]
+            or visible["ParaPrimaryActor"] != [["load_word", 48, 52]]
+            or visible["ParaSecondActor"] != [["load_word", 68, 72]]):
+        raise ValueError("Unexpected parachute list or actor references")
+    if main.get("gCounterCallbackList") in {0x80122394, 0x801223CC}:
+        raise ValueError("Parachute list conflicts with resident timer callbacks")
+    return {"sf3ObjParaMainWord80122394": "paraAvailable", "D_8011F644": "paraAvailable",
+            "gCounterCallbackList": "paraAvailable", "sf3ObjParaMainWord801223CC": "paraActive",
+            "D_8011F67C": "paraActive", "ParaPrimaryActor": "gPlayerInfo", "ParaSecondActor": "gPlayer2Info"}
 
 
 def tail_storage(module, base, payload):
@@ -201,7 +249,8 @@ def providers_for(objects, module, main, init):
                       "module_indexed_references", "module_callback_addresses"):
             local_export_names.update(row.get(field, {}))
     external = {name for obj in objects for name in obj.imports} - local_export_names - {"_gp"}
-    aliases = MAIN_ALIASES.get(module["id"], {}) | door_actors(module, main) | vehicle_sound(module)
+    aliases = (MAIN_ALIASES.get(module["id"], {}) | door_actors(module, main)
+               | vehicle_sound(module) | para_lists(module, main))
     providers = {name: init[name] for name in external & init_names & init.keys()}
     for name in external - init_names:
         owner = aliases.get(name, name)
@@ -247,7 +296,7 @@ def link_modules(images, build, main, init):
             resident = providers_for(objects, module, main, init)
             options = {"gp": base} if local_gp else {}
             storage = {"OBJ_SNOW": snow_storage, "OBJ_FNPC": fnpc_storage,
-                       "OBJ_GEN": tail_storage, "OBJ_INTR": tail_storage}.get(name)
+                       "OBJ_GEN": tail_storage, "OBJ_INTR": tail_storage, "OBJ_PARA": para_storage}.get(name)
             if storage:
                 options["module_storage"] = storage(module, base, payload)
             sections, _ = combined_link.link(f"BNR_{name}_{base:X}", objects, resident, payload, base, **options)
