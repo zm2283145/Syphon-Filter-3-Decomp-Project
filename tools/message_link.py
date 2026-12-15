@@ -40,8 +40,9 @@ def entry(objects, name, target, bank):
     return obj
 
 
-def check(main, init):
+def check(main, init, *, placements=RESIDENT, init_shift=0):
     for symbol, (caller, offset, owner, address) in CALLS.items():
+        address += init_shift
         obj, = [o for o in main if symbol in o.imports]
         if obj.exports.get(caller) != obj.start or obj.section != ".text":
             raise ValueError(f"Incorrect INIT call from {caller}")
@@ -50,21 +51,21 @@ def check(main, init):
 
     def resident(name):
         obj, = [o for o in main if name in o.exports]
-        if obj.exports[name] != RESIDENT[name]:
+        if obj.exports[name] != placements[name]:
             raise ValueError(f"Misplaced message provider {name}")
         return obj
 
     post = resident("SysPostMessage")
-    require(post, "sysTable", RESIDENT["sysTable"],
+    require(post, "sysTable", placements["sysTable"],
             [(p, k) for hi in (0xA4, 0xC4, 0x154) for p, k in ((hi, 5), (hi + 8, 6))])
-    require(post, "gDispatchFunctions", RESIDENT["gDispatchFunctions"], [(0x1D8, 5), (0x1E0, 6)])
-    require(resident("GameSysTableHook"), "gameSysTable", RESIDENT["gameSysTable"], [(0, 5), (4, 6)])
+    require(post, "gDispatchFunctions", placements["gDispatchFunctions"], [(0x1D8, 5), (0x1E0, 6)])
+    require(resident("GameSysTableHook"), "gameSysTable", placements["gameSysTable"], [(0, 5), (4, 6)])
     table = resident("sysTable")
-    if table is not resident("gameSysTable") or table.section != ".data" or table.start != RESIDENT["sysTable"]:
+    if table is not resident("gameSysTable") or table.section != ".data" or table.start != placements["sysTable"]:
         raise ValueError("Missing system callback table owner")
-    require(table, "InitFunction_0A790", 0x80169290, [(0x28, 2)])
-    callback = entry(init, "InitFunction_0A790", 0x80169290, "INIT")
-    require(callback, "SysPostMessage", RESIDENT["SysPostMessage"], [(0xCC, 4)])
+    require(table, "InitFunction_0A790", 0x80169290 + init_shift, [(0x28, 2)])
+    callback = entry(init, "InitFunction_0A790", 0x80169290 + init_shift, "INIT")
+    require(callback, "SysPostMessage", placements["SysPostMessage"], [(0xCC, 4)])
 
 
 def verify_final(exports, init):

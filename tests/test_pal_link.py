@@ -1,3 +1,4 @@
+import hashlib
 import json
 import struct
 import sys
@@ -10,6 +11,26 @@ import pal_link as pal
 
 
 class RegionalLink(unittest.TestCase):
+    def test_menu_tables_require_both_named_owners_and_exclude_gap(self):
+        def owner(symbol, address):
+            return dict(name=symbol, symbol=symbol, address=address, size=100,
+                        target_sha256=hashlib.sha256(bytes(100)).hexdigest())
+
+        first = owner("jtbl_8010D370", 256)
+        second = owner("jtbl_8010D3D8", 360)
+        for gap in (bytes(4), b"oops"):
+            payload = bytes(100) + gap + bytes(100)
+            table = pal.joint.Table(256, 204, first, hashlib.sha256(payload).hexdigest(), second)
+            sections = {256: {"data": payload}}
+            if any(gap):
+                with self.assertRaisesRegex(ValueError, "paired menu"):
+                    list(pal.joint.complete_tables([table], sections, regional=True))
+            else:
+                self.assertEqual(list(pal.joint.complete_tables([table], sections, regional=True)),
+                                 [first["name"], second["name"]])
+                with self.assertRaisesRegex(ValueError, "US menu"):
+                    list(pal.joint.complete_tables([table], sections))
+
     def test_stream_callback_rejects_stale_data_spelling_and_non_gp_reference(self):
         alias = "sf3_file_error_callback"
         owner = "D_80121B48"
@@ -172,6 +193,23 @@ class RegionalLink(unittest.TestCase):
         self.assertEqual(list(pal.joint.complete_tables([table], {0x2000: {"data": image}})), ["data"])
         with self.assertRaisesRegex(ValueError, "switch entry"):
             pal.rodata(obj, 0x2000, units, [owner], image[::-1], 0x2000, {})
+
+    def test_model_switch_keeps_path_owned_by_its_original_declaration(self):
+        literal = b"\\%s\\NPC.HOG;1\0\0\0"
+        target = struct.pack("<7I", *range(0x1000, 0x101C, 4))
+        refs = b"".join(struct.pack("<II", off, 2) for off in range(16, 44, 4))
+        obj = {"symbols": [dict(type=3, section=0)], "sections": [
+            dict(name=".text"), dict(name=".rodata", data=literal + struct.pack("<7I", *range(0, 28, 4)) + bytes(4)),
+            dict(name=".rel.rodata", data=refs)]}
+        units = [dict(name="core/ssModelOp", function="ssModelOp", address=0x1000, size=952)]
+        path = dict(symbol="D_8010E170", address=0x2000, size=16, target_sha256=pal.mr.sha(literal))
+        owner = dict(symbol="jtbl_8010E180", address=0x2010, size=28, target_sha256=pal.mr.sha(target))
+        table, _ = pal.rodata(obj, 0x2000, units, [path, owner], literal + target, 0x2000, {})
+        self.assertIs(table.path_owner, path)
+        self.assertIs(table.owner, owner)
+        self.assertEqual((table.start, table.size), (0x2010, 28))
+        with self.assertRaisesRegex(ValueError, "switch prefix"):
+            pal.rodata(obj, 0x2000, units, [path, owner], bytes(16) + target, 0x2000, {})
 
     def test_pool_cannot_span_two_separate_data_owners(self):
         obj = {"sections": [dict(name=".rodata", data=bytes(16))]}

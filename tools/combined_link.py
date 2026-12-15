@@ -1167,6 +1167,7 @@ class Table:
     owner: dict | None
     fingerprint: str
     second_owner: dict | None = None
+    path_owner: dict | None = None
 
 
 @dataclass
@@ -1183,22 +1184,29 @@ class Object:
     module_fields: dict | None = None
 
 
-def menu_switches(obj, row, data, linked, entries):
+def menu_switches(obj, row, data, linked, entries, *, regional=None):
     """iAnimateMenu has two 25-slot tables separated by an excluded alignment word."""
-    start = 0x8010D370
+    start = 0x8010D370 if regional is None else regional[0]
     tables = (start, start + 104)
-    if row["address"] != 0x80061D44 or row["size"] != 2332:
+    if row["address" if regional is None else "us_address"] != 0x80061D44 or row["size"] != 2332:
         raise ValueError("Wrong menu switch owner")
     gap, = [r for r in json.loads((ROOT / "config/main_data_scope.json").read_text())["excluded"]
             if r.get("alignment") == "iAnimateMenu"]
     if (int(gap["start"], 16), int(gap["end"], 16), gap["sha256"]) != (
-            start + 100, start + 104, hashlib.sha256(bytes(4)).hexdigest()):
+            0x8010D370 + 100, 0x8010D370 + 104, hashlib.sha256(bytes(4)).hexdigest()):
         raise ValueError("Invalid menu table alignment")
     raw, = [s["data"] for s in obj["sections"] if s["name"] == ".rodata"]
-    final, = [s for s in linked["sections"] if s["name"] == ".rdata"]
-    payload = final["data"]
-    if (final["address"] != start or len(raw) != 208 or len(payload) != 208
-            or not match_shared.rdata_matches(payload, row["rdata_sha256"])
+    if regional is None:
+        final, = [s for s in linked["sections"] if s["name"] == ".rdata"]
+        payload = final["data"]
+        if (final["address"] != start or len(payload) != 208
+                or not match_shared.rdata_matches(payload, row["rdata_sha256"])):
+            raise ValueError("Invalid menu switch layout")
+    else:
+        payload = regional[1]
+        if len(payload) != 204:
+            raise ValueError("Incomplete regional menu switch")
+    if (len(raw) != 208
             or any(any(b[100:104] + b[204:]) for b in (raw, payload))
             or [off for off, _ in entries] != [i + j for i in (0, 104) for j in range(0, 100, 4)]):
         raise ValueError("Invalid menu switch layout")
@@ -1210,9 +1218,12 @@ def menu_switches(obj, row, data, linked, entries):
                 or struct.unpack_from("<I", payload, offset)[0] != row["address"] + delta):
             raise ValueError("Invalid menu case relocation")
     owners = []
-    for address in tables:
-        owner, = [u for u in data if u.get("section") == "rdata" and u["recovered"]
+    for address, symbol in zip(tables, ("jtbl_8010D370", "jtbl_8010D3D8")):
+        owner, = [u for u in data if (regional is not None or u.get("section") == "rdata") and u["recovered"]
                   and u["address"] == address and u["size"] == 100]
+        if regional is not None and (owner["symbol"] != symbol or hashlib.sha256(
+                payload[address-start:address-start+100]).hexdigest() != owner["target_sha256"]):
+            raise ValueError("Incorrect regional menu switch owner")
         owners.append(owner)
     return Table(start, 204, owners[0], hashlib.sha256(payload[:204]).hexdigest(), owners[1])
 
@@ -1277,7 +1288,7 @@ def switch_table(obj, row, data, linked):
     return Table(start, size, owner, hashlib.sha256(original["data"][:size]).hexdigest())
 
 
-def complete_tables(tables, sections):
+def complete_tables(tables, sections, *, regional=False):
     """Three separate switches can own one report unit; never round up partial coverage."""
     fragments = defaultdict(list)
     for table in tables:
@@ -1285,7 +1296,13 @@ def complete_tables(tables, sections):
         if len(payload) != table.size or hashlib.sha256(payload).hexdigest() != table.fingerprint:
             raise ValueError(f"Incorrect switch table at {table.start:#x}")
         if table.second_owner is not None:
-            if table.start != 0x8010D370 or table.size != 204 or payload[100:104] != bytes(4):
+            if regional:
+                if (table.owner.get("symbol"), table.second_owner.get("symbol")) != (
+                        "jtbl_8010D370", "jtbl_8010D3D8"):
+                    raise ValueError("Incorrect regional menu switch owners")
+            elif table.start != 0x8010D370:
+                raise ValueError("Incorrect US menu switch address")
+            if table.size != 204 or payload[100:104] != bytes(4):
                 raise ValueError("Incorrect paired menu tables")
             for offset, owner in ((0, table.owner), (104, table.second_owner)):
                 if (owner["address"] != table.start + offset or owner["size"] != 100
@@ -1442,7 +1459,9 @@ def candidate(path, units, data=(), *, constraints=None, regional_rodata=None):
         imports[owner] = pool - delta
         if pool == 0x8010D724:
             imports["D_8010D734"] = pool + 16
-    if table and table.start in (0x8010E180, 0x8010B7EC):
+    if table and table.path_owner:
+        imports[table.path_owner["symbol"]] = table.path_owner["address"]
+    elif table and table.start in (0x8010E180, 0x8010B7EC):
         imports[f"D_{address:X}"] = address
     export_data_fields(ordered, exports)
     return Object(path, section["name"], start, size, ordered, exports, imports, table, pool)
@@ -2807,7 +2826,7 @@ def closed(objects, resident, aliases=None, *, gp=GP):
             del active[key]
 
 
-def share_vector(data, shoff, elf, address, *, model=False):
+def share_vector(data, shoff, elf, address, *, model=False, pal=False):
     """Retarget one local HI/LO pair to an external view, without touching .text."""
     sections = elf["sections"]
     indices = {s["name"]: i for i, s in enumerate(sections)}
@@ -2845,6 +2864,8 @@ def share_vector(data, shoff, elf, address, *, model=False):
             0x8010E170: (16, 7, [0x44, 0x4C, 0x28C, 0x290]),
             0x8010B7D4: (24, 14, [0x2B8, 0x2C0, 0x668, 0x66C]),
         }[address]
+        if pal and address == 0x8010B7D4:
+            expected = [0x2C4, 0x2CC, 0x674, 0x678]
         text = sections[indices[".text"]]["data"]
         if (sites != expected or kinds != [5, 6, 5, 6]
                 or [struct.unpack_from("<H", text, site)[0] for site in sites] != [0, prefix, 0, 0]):
@@ -2883,7 +2904,10 @@ def trimmed(obj):
     if obj.table:
         index, = [i for i, s in enumerate(sections) if s["name"] == ".rodata"]
         struct.pack_into("<I", data, shoff + index * 40 + 20, obj.table.size)
-    if obj.table and obj.table.start in (0x8010E180, 0x8010B7EC):
+    if obj.table and obj.table.path_owner:
+        label = obj.table.path_owner["symbol"]
+        share_vector(data, shoff, elf, int(label.removeprefix("D_"), 16), model=True, pal=True)
+    elif obj.table and obj.table.start in (0x8010E180, 0x8010B7EC):
         share_vector(data, shoff, elf, int(obj.units[0]["rdata_address"], 16), model=True)
     if obj.pool:
         share_vector(data, shoff, elf, obj.pool)
@@ -3748,7 +3772,8 @@ def link(target, objects, resident, image, base, boundaries=None, *, gp=GP, modu
             if hashlib.sha256(payload).hexdigest() != unit["target_sha256"]:
                 raise ValueError(f"Combined link mismatch: {unit['name']}")
             names.add(unit["name"])
-    names.update(complete_tables([obj.table for obj in group if obj.table] + fragments, sections))
+    names.update(complete_tables([obj.table for obj in group if obj.table] + fragments, sections,
+                                 regional=regional_layout is not None))
     for obj in group:
         if obj.pool:
             length = pools[obj.pool][2]

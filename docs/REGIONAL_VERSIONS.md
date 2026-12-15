@@ -455,17 +455,21 @@ Each credited section must match the retail image and each unit's own hash.
 Switch entries must point into the same compiler object's code. A shared
 table earns data credit only when all its fragments link. A pooled constant
 must fit inside one linked data declaration and earns no duplicate credit.
+`iAnimateMenu` supplies two 100-byte switch tables. Neither the four-byte
+gap between them nor the compiler's trailing padding counts. Localized
+`TextInitialize` reads the last 16 bytes of `palAtlasParams` rather than
+using the separate English camera declaration.
 `local/build/regional/<VERSION>/joint.json` lists the linked units, addresses,
 sizes and hashes. This private measurement is separate from the isolated
 ByteMatch reports below.
 
 | Build | Linked code / scope (bytes) | Linked functions / scope | Linked initialized data / scope (bytes) |
 | --- | ---: | ---: | ---: |
-| English | 664,976 / 1,150,368 | 2,267 / 3,232 | 92,672 / 117,022 |
-| French | 664,380 / 1,149,804 | 2,266 / 3,232 | 92,564 / 116,914 |
-| German | 664,308 / 1,149,388 | 2,265 / 3,231 | 92,560 / 116,910 |
-| Italian | 664,380 / 1,149,804 | 2,266 / 3,232 | 92,564 / 116,914 |
-| Spanish | 664,380 / 1,149,804 | 2,266 / 3,232 | 92,564 / 116,914 |
+| English | 673,496 / 1,150,368 | 2,273 / 3,232 | 92,968 / 117,022 |
+| French | 673,236 / 1,149,804 | 2,273 / 3,232 | 92,860 / 116,914 |
+| German | 673,164 / 1,149,388 | 2,272 / 3,231 | 92,856 / 116,910 |
+| Italian | 673,236 / 1,149,804 | 2,273 / 3,232 | 92,860 / 116,914 |
+| Spanish | 673,236 / 1,149,804 | 2,273 / 3,232 | 92,860 / 116,914 |
 
 The code scope retains the published denominator, including five inherited
 `OBJ_SCEN.BNR` functions (3,032 bytes) that have no confirmed SF3 runtime.

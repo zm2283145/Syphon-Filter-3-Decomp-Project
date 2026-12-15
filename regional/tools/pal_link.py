@@ -212,9 +212,29 @@ def rodata(obj, address, units, owners, image, base, pools):
         units[0]["rdata_sha256"] = mr.sha(raw)
         return None, (address, *view)
 
-    # Compiler switches consist of consecutive R_MIPS_32 entries into this
-    # object's own text. Exclude assembler padding and tables with mixed data.
+    # MainLoop and ssModelOp share the preceding path literal with a separate
+    # data declaration. Retain its addend but emit only the switch here.
     entries = list(struct.iter_unpack("<II", reloc["data"]))
+    path = None
+    mixed = {"MainLoop": ("D_8010B7D4", 2608, b"\\COMMON\\%s.DEM;1" + bytes(8), 14),
+             "ssModelOp": ("D_8010E170", 952, b"\\%s\\NPC.HOG;1\0\0\0", 7)}
+    function = units[0].get("function")
+    if function == "iAnimateMenu":
+        return joint.menu_switches(obj, units[0], owners, None, entries,
+                                   regional=(address, image[offset:offset+204])), None
+    if function in mixed:
+        symbol, extent, literal, count = mixed[function]
+        prefix = len(literal)
+        path, = [u for u in owners if u["symbol"] == symbol]
+        if (len(units) != 1 or units[0]["size"] != extent or len(entries) != count
+                or path["address"] != address or path["size"] != prefix
+                or path["target_sha256"] != mr.sha(literal) or raw[:prefix] != literal
+                or image[offset:offset+prefix] != literal):
+            raise ValueError(f"Incorrect PAL switch prefix for {function}")
+        entries = [(site - prefix, info) for site, info in entries]
+        raw = raw[prefix:]
+        address += prefix
+        offset += prefix
     size = len(entries) * 4
     if not size or not size <= len(raw) < size + 16 or any(raw[size:]):
         return None, None
@@ -233,7 +253,9 @@ def rodata(obj, address, units, owners, image, base, pools):
                   and address + size <= u["address"] + u["size"]), None)
     if owners and not owner:
         return None, None
-    return joint.Table(address, size, owner, mr.sha(target)), None
+    if path and (owner["address"] != address or owner["size"] != size or owner["target_sha256"] != mr.sha(target)):
+        raise ValueError(f"Incorrect PAL switch owner for {function}")
+    return joint.Table(address, size, owner, mr.sha(target), path_owner=path), None
 
 
 def glass_input(path, units, constraints, skips):
@@ -562,6 +584,37 @@ def movie_inputs(version, objects, base, image, scopes, main):
     return objects + press, decoder
 
 
+def display_views(main, image, localized):
+    base, raw = image
+    color, = [o for o in main if "EGSDisplayPointColor" in o.exports]
+    light = color.start + 584
+    if (color.size != 612 or color.exports["EGSDisplayPointColor"] != color.start
+            or raw[light-base:light-base+28] != bytes(28)):
+        raise ValueError("Incorrect PAL flat light owner")
+    for name, site in (("EGSDisplayFindHMDBoneNormalFacing", 0x19C),
+                       ("EGSDisplayFindAnimBoneVertexNearAndFacing", 0x230)):
+        obj, = [o for o in main if name in o.exports]
+        joint.message_link.require(obj, "ram_8001C434", light, [(site, 5), (site + 4, 6)])
+        text, refs = arena.relocations(obj)
+        if ((site + 8, 4, "GsSetFlatLight") not in refs or struct.unpack_from("<4I", text, site) !=
+                (0x3C050000, 0x24A50000, 0x0C000000, 0x24040002)):
+            raise ValueError("Incorrect PAL flat light consumer")
+    result = {"ram_8001C434": (light, "EGSDisplayPointColor + 584")}
+    if localized:
+        atlas, = [u for o in main for u in o.units if u.get("symbol") == "palAtlasParams"]
+        camera = atlas["address"] + 36
+        if atlas["size"] != 52 or raw[camera-base:camera-base+16] != bytes(16):
+            raise ValueError("Incorrect PAL text camera field")
+        obj, = [o for o in main if "TextInitialize" in o.exports]
+        joint.message_link.require(obj, "sf3_text_camera_defaults", camera, [(0x10, 5), (0x14, 6)])
+        text, _ = arena.relocations(obj)
+        if (struct.unpack_from("<5I", text, 0x10) != (0x3C060000, 0x24C60000, 0x8CC20000, 0x8CC30004, 0x8CC50008)
+                or struct.unpack_from("<I", text, 0x30)[0] != 0x8CC2000C):
+            raise ValueError("Incorrect PAL text camera loads")
+        result["sf3_text_camera_defaults"] = camera, "palAtlasParams + 36"
+    return result
+
+
 def mission_inputs(objects, files, runtime):
     missions = {bank: objects[f"LEVEL/{bank}.OVL"] for bank in levels.BANKS}
     base = files["BIN/TITLE.OVL"][0]
@@ -579,8 +632,9 @@ def mission_inputs(objects, files, runtime):
             raise ValueError(f"Incorrect PAL INIT callback: {name}")
     main = objects["MAIN"]
     placements = {u["function"]: u["address"] for obj in main for u in obj.units if u.get("function")}
-    placements["gDispatchFunctions"], = [u["address"] for obj in main for u in obj.units
-                                        if u.get("symbol") == "gDispatchFunctions"]
+    placements.update({u["symbol"]: u["address"] for obj in main for u in obj.units
+                       if u.get("symbol") in joint.message_link.RESIDENT})
+    joint.message_link.check(main, objects["BIN/INIT.OVL"], placements=placements, init_shift=init_base - 0x8015E978)
     placements["gMultiPlayerFlag"] = runtime["gMultiPlayerFlag"][0]
     arena_entries = {r["name"]: base + r["file_offset"] for r in manifest["functions"]
                      if r["module"] == "ARENA1.OVL" and r["name"] in arena.ENTRIES}
@@ -705,6 +759,7 @@ def build(version, root, manifest, groups, banks, routines, counter, disc_root):
     runtime, fields, aliases = layouts["MAIN"] = main_layout(version, skips, objects["MAIN"])
     qualify_roles(objects, files, runtime, version["build"])
     bounds.update(startup_bounds(version, objects["MAIN"]))
+    bounds.update(display_views(objects["MAIN"], files["MAIN"], version["build"] != "pal-e"))
     vlc, = [u for obj in objects["MAIN"] for u in obj.units if u.get("symbol") == "transformBeforeSet"]
     if vlc["size"] != 332:
         raise ValueError("Incorrect PAL VLC table extent")
