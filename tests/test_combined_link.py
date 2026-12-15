@@ -34,6 +34,23 @@ class CombinedLinkTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Incorrect title animation provider"):
             title_animation_import([caller], "TITLE", [provider], provider.exports)
 
+    def test_display_lights_require_both_owners_and_matching_storage(self):
+        from combined_link import RUNTIME, check_display_lights
+
+        refs = {"D_801221FC": 0x801221FC, "D_80122230": 0x80122230,
+                "D_80122238": 0x80122238, "D_80124050": 0x80124050}
+        pair = [obj(0x800142F4, "EGSDisplaySort", refs.copy()),
+                obj(0x80011508, "SortGs", refs.copy())]
+        check_display_lights(pair)
+        for owner in pair:
+            with self.assertRaises(ValueError):
+                check_display_lights([owner])
+            for slot, address in refs.items():
+                with patch.dict(owner.imports, {slot: address + 4}), self.assertRaises(ValueError):
+                    check_display_lights(pair)
+        with patch.dict(RUNTIME, {"D_80122238": (0x80122238, 4)}), self.assertRaises(ValueError):
+            check_display_lights(pair)
+
     def test_fog_records_reject_incomplete_writer(self):
         from combined_link import check_fog_records
 

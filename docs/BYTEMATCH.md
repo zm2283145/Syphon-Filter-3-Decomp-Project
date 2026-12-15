@@ -89,8 +89,20 @@ compared with `93caac7c`. The 529 newly complete units include 200,520
 bytes of MAIN code, 42,424 bytes of overlay code, 5,772 bytes of MAIN
 data and 1,216 bytes of INIT data. No previously complete units dropped.
 The collision link adds 1,664 MAIN code bytes. The animation and movement
-link adds another 5,468. The combined links cover 934,208 of 1,150,036
-code bytes. Boot and gameplay remain unverified.
+link adds another 5,468 and `SortGs` adds 4,728. The combined links cover
+938,936 of 1,150,036 code bytes. Boot and gameplay remain unverified.
+
+The display sorter reads the run byte, light count and selected index
+that `EGSDisplaySort` writes at GP offsets 0x8C4, 0x8F8 and 0x900.
+The writer resets the count and sets the index to -1 before walking
+the light list. At 0x80014458 it scales the count by 16 and stores
+three position words and a packed angle. At 0x80011CF4 `SortGs` uses
+the same stride and reads the angle and flag from offset 12.
+Both objects must reference the same four locations. The records begin
+at 0x80124050, immediately after the interrupt pool. The link reserves
+only the first demonstrated 16-byte record. The next known vector is
+at 0x80124090 and the list traversal has no explicit capacity check.
+No initialized data or producer code gains credit from this allocation.
 
 `iBonesModRotateLegsAndArms` compares its actor with the first word of
 each player record, just as `BonesModScalesAndAngles` does. The records

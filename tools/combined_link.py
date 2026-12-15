@@ -386,6 +386,13 @@ RUNTIME = {
     "sf_ws_matrix_80123600": (0x80123600, 32),
     "sf_ws_matrix_80123640": (0x80123640, 32),
     "gCameraArray": (0x80123660, 5 * 480),
+    # EGSDisplaySort publishes a run byte, count, selected index and
+    # 16-byte position/angle records for SortGs. Only reserve the
+    # first proven record. The list walk has no explicit capacity.
+    "D_801221FC": (0x801221FC, 1),
+    "D_80122230": (0x80122230, 4),
+    "D_80122238": (0x80122238, 2),
+    "D_80124050": (0x80124050, 16),
     "gDisplayInterruptPool": (0x80123FC0, 12 * 12),
     "lightVector": (0x80124090, 4 * 4),
     "gDamagePolys": (0x80124CA0, 60 * 56),
@@ -2786,6 +2793,21 @@ def check_mission_imports(main):
                 raise ValueError("Missing multiplayer gate on ARENA1 call")
 
 
+def check_display_lights(main):
+    """Require matching references in both the GP writer and the absolute reader."""
+    slots = {"D_801221FC": (GP + 0x8C4, 1), "D_80122230": (GP + 0x8F8, 4),
+             "D_80122238": (GP + 0x900, 2), "D_80124050": (0x80124050, 16)}
+    pool, length = RUNTIME["gDisplayInterruptPool"]
+    base, size = slots["D_80124050"]
+    if (any(RUNTIME.get(k) != v for k, v in slots.items())
+            or pool + length != base or base + size > RUNTIME["lightVector"][0]):
+        raise ValueError("Invalid display light storage")
+    for name, address in (("EGSDisplaySort", 0x800142F4), ("SortGs", 0x80011508)):
+        owners = [obj for obj in main if obj.exports.get(name) == address]
+        if len(owners) != 1 or any(owners[0].imports.get(k) != v[0] for k, v in slots.items()):
+            raise ValueError(f"Missing display light references in {name}")
+
+
 def check_fog_records(image):
     """Check the writer's limit, stride, count update and last word of each record."""
     count, word = RUNTIME["D_80122224"]
@@ -3192,6 +3214,7 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
     init_file, = [file for file in bases if Path(file).stem == "INIT"]
     init = inputs(init_file)
     main = main_roles.qualify(inputs("MAIN") + sdk, BUILD / "roles")
+    check_display_lights(main)
     main = pickup_link.qualify(main, RUNTIME, BUILD / "roles")
     main = cas_link.qualify(main, RUNTIME, BUILD / "roles")
     init = init_player_bindings.qualify(init, main, RUNTIME, BUILD / "roles")
