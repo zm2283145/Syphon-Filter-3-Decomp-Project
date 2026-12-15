@@ -72,6 +72,7 @@ RUNTIME = {
     "gameObjectsModelInfo": (0x801222EC, 4),
     "generatorInfo": (0x80122308, 4),
     "gLevelMenuHogHeader": (0x80122310, 4),
+    "wpnID": (0x80122340, 4),
     "gLevelAlerted": (0x8012230C, 1),
     "Sf3CameraGlobal1": (0x8012231C, 4),
     "gCameraList": (0x80122320, 8),
@@ -334,6 +335,9 @@ RUNTIME = {
     # INIT +0x5340 consumes eight records from iLevFileTextures, ending
     # at the briefing buffer. The last two fields are bytes 88 and 89.
     "D_8012B1E0": (0x8012B1E0, 8 * 92),
+    # iCameraSeekToTarget shares nine signed words and six vectors plus three limits.
+    "gCamSeekScalar_8012B4F0": (0x8012B4F0, 9 * 4),
+    "gCamSeekVector_8012B520": (0x8012B520, 6 * 16 + 3 * 4),
     "gCameraOriginalProjections": (0x8012B58C, 2 * 4),
     "Sf3CameraBuffer0": (0x8012B5A0, 0x230),
     "Sf3CameraBuffer1": (0x8012B7D0, 0x1950),
@@ -351,6 +355,10 @@ RUNTIME = {
     "gNPCGrenadeGobj": (0x8012E2D0, 3 * 4),
     "D_8012E32C": (0x8012E32C, 30),
     "InitBytes_8012E358": (0x8012E358, 2 * 39),
+    # CASGetHipMotion fills fourteen four-byte rows beginning at +4.
+    "D_8012C110": (0x8012F3A4, 4 + 14 * 4),
+    # iCASCopyRequestList sets one byte per action ID. CASProcessActionRequests clears it.
+    "mActFlagList": (0x8012F3E8, 149),
     "gCASActionList": (0x8012F480, 149 * 4),
     "gCASAnimDataList": (0x8012F6D4, 185 * 4),
     "gObjectSoundTable": (0x8012FA90, 4 + 8 * (3 * 2 + 1 + 4)),
@@ -366,6 +374,8 @@ RUNTIME = {
     "D_80131794": (0x80131794, 4 * 44),
     "sf3_sprite_temporary": (0x80131844, 42 * 44),
     "sf3_sprite_temporary_lengths": (0x80131F84, 42 * 4),
+    # SpriteCreateFootFX initializes the records at +0 and +44, ending at gMapList.
+    "sf3_foot_fx_texture_table": (0x8013202C, 2 * 44),
     "gMapList": (0x80132084, 83 * 16),
     "dummyCobjInfo": (0x801325B4, 20),
     "sf_weapon_tip_matrix_801325c8": (0x801325C8, 32),
@@ -589,6 +599,11 @@ RUNTIME_FIELDS = {
     },
 }
 ALIASES = {
+    "sf3_friendly_word": "gFaceListPreparedCount",
+    "initWord_80121A80": "sf3_infrared_active",
+    "D_8012A574": "gPlayerInfo",
+    "D_8012AAD0": "gPlayer2Info",
+    "casPendingFlags": "mActFlagList",
     "gNpcRadarEscortID": "mNPCAlertGobjID",
     "gNpcRadarEscortOn": "mNPCAlertActive",
     "gNPCNightVisionStringsOn": "mNPCAlertActive",
