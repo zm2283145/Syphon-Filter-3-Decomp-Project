@@ -15,6 +15,7 @@ import match_overlay_sdk
 import match_sdk
 import match_shared
 import main_sdk_private
+import movie_card_events
 import movie_press_link
 import overlay_literals
 import standalone_link_bindings
@@ -2074,7 +2075,7 @@ MOVIE_CARD_EXPORTS = {"_card_info", "_card_load", "InitCARD2", "StartCARD2",
                       "_card_write", "_card_read", "_new_card"}
 OVERLAY_RUNTIME = {
     "TITLE2": {"mData": (0x8015E5F0, 4)},
-    "MOVIE": {"cardPatchReturn": (0x8014C320, 16)},
+    "MOVIE": {"cardPatchReturn": (0x8014C320, 16), **movie_card_events.RUNTIME},
     "INIT": {
         "CameraGlobal0": (0x8016EDC0, 2),
         "D_8016EDC8": (0x8016EDC8, 4 + 7 * 4 + 7 * 4),
@@ -2899,11 +2900,13 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
             cards, local, replay = movie_card_inputs(overlays, base, image is not None)
             members, extra, spans, wrappers = movie_card_members(overlays, base, image is not None, resident)
             press, decoder, press_data = movie_press_link.inputs(objects, base, image, resident)
-            objects.extend(cards + members + press)
+            events, callbacks, event_spans = movie_card_events.inputs(overlays, base, image, resident)
+            objects.extend(cards + members + press + events)
             imports = {**resident, **local, **extra}
             if image is None:
                 imports.update(decoder)
-            names.update(replay | spans)
+                imports.update(callbacks)
+            names.update(replay | spans | event_spans)
         linked, exports = link(Path(file).stem, objects, imports, image, base)
         if file == "BIN/MOVIE.OVL":
             if (any(exports.get(k) != v for k, v in press_data.exports.items())
@@ -2911,6 +2914,8 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
                 raise ValueError("Missing MOVIE decoder provider")
             if any(exports.get(k) != v for k, v in wrappers.items()):
                 raise ValueError("Missing MOVIE memory card wrapper")
+            if image is not None and any(exports.get(k) != v for k, v in callbacks.items()):
+                raise ValueError("Missing MOVIE card event provider")
             check_playback_exports(playback, exports)
             movie = controller_import(main, {**extra, **exports})
         if bank in ("TITLE", "TITLE2"):

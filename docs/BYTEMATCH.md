@@ -480,6 +480,15 @@ takes both the start flag and the step. Small data declarations used
 by these links retain their original bank and leave their parent units
 incomplete until every dependency of the full unit resolves.
 
+### MOVIE memory card events
+
+The MOVIE link adds 24 SDK functions (2,556 code bytes) for card startup,
+shutdown, VSync, event handling and synchronization. The private build
+checks the original LIBMCRD members, converts the retained PsyQ relocations
+and requires the resulting MOVIE exports. Its three SDK BSS allocations
+add no data credit. The public replay checks the same function inventory
+against the SDK manifest and uses the existing verified spans.
+
 ### Title animation dispatch
 
 The US loader and iAnimateTitle use the same selection byte. The link checks
