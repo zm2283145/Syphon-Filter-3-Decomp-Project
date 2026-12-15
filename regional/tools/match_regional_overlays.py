@@ -156,19 +156,25 @@ def groups():
             if (peer["source_path"] == row["source_path"] and peer["name"] != row["name"]
                     and peer["target_file"] == entry["file"]):
                 symbols[peer["name"]] = peer["address"]
+        # Some PAL menu settings have a separate third audio channel.
+        # Its temporary reference address is only used to build a search template.
+        # The final address is decoded and checked at every regional relocation.
+        symbols.update(entry.get("reference_symbols", {}))
         for variant in entry["variants"]:
+            size = variant.get("size", row["size"])
             result.append(dict(manifest=entry["manifest"], manifest_data=manifest, target_file=entry["file"],
                                source_path=entry["source_path"], defines=variant["defines"],
                                versions=variant["versions"],
-                               items=[dict(name=row["name"], address=row["address"], size=row["size"])],
+                               items=[dict(name=row["name"], address=row["address"], size=size)],
                                compiler=row.get("compiler", manifest["compiler"]),
                                assembler_flags=row.get("assembler_flags", []),
                                extra_flags=row.get("compiler_extra_flags", []),
                                linker_symbols=symbols,
                                absolute_symbols=row.get("absolute_symbols"),
                                rdata_address=row.get("rdata_address"),
+                               us_table_sha256=row.get("rdata_sha256"),
                                us_address=int(row["address"], 16),
-                               us_offset=int(row["target_file_offset"], 16), size=row["size"]))
+                               us_offset=int(row["target_file_offset"], 16), size=size))
     return result
 
 
@@ -418,8 +424,16 @@ def discover(analysis, selected):
                             us_code = None
                         if us_code is not None and us_rdata(g) is not None:
                             table = linked_table(us_elf)
-                            g["table_size"] = (table_extent(table, g["rdata_sha256"])
-                                               if g.get("rdata_sha256") else len(table))
+                            if g.get("us_table_sha256"):
+                                # The targets inside the PAL table move. Verify the original
+                                # extent against its US owner before comparing the PAL link.
+                                start = us_rdata(g) - g["us_address"] + g["us_offset"]
+                                size, = [n for n in range(len(table), max(0, len(table) - 16), -4)
+                                         if mr.sha(us[start:start + n]) == g["us_table_sha256"]]
+                                g["table_size"] = size
+                            else:
+                                g["table_size"] = (table_extent(table, g["rdata_sha256"])
+                                                   if g.get("rdata_sha256") else len(table))
                         compiled[key] = (obj, asm, relocs, obj_text, us_code)
                 if compiled[key] is None:
                     missing.append(dict(file=target_file, names=[i["name"] for i in g["items"]],

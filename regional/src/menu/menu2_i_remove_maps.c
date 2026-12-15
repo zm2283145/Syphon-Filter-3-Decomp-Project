@@ -8,9 +8,9 @@ void iRemoveMaps(void)
     struct MenuSpr { uint8_t d[0x28]; int32_t active; };
     struct MenuPq { int32_t active; uint8_t d[0x1C]; uint8_t poly2[0x20]; }; /* one map marker: two 32-byte quads */
     struct MenuBlk {
-        uint8_t p0[(0x6C40 + SF3_PAL_MENU_DELTA_A)];
+        uint8_t p0[(0x6C40 + SF3_PAL_MENU_DELTA_B)];
         uint8_t polyA[0x18];
-        uint8_t polyB[(0x1DC74 + SF3_PAL_MENU_DELTA_B) - (0x6C58 + SF3_PAL_MENU_DELTA_A)];
+        uint8_t polyB[(0x1DC74 + SF3_PAL_MENU_DELTA_B) - (0x6C58 + SF3_PAL_MENU_DELTA_B)];
         struct MenuSpr spr[2];
         uint8_t p1[(0x1DF8C + SF3_PAL_MENU_DELTA_B) - (0x1DCCC + SF3_PAL_MENU_DELTA_B)];
         int32_t polyC[8];

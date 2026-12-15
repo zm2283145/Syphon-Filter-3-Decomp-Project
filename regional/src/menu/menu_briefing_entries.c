@@ -12,7 +12,7 @@ void MenuFunction_063C0(void)
     int32_t i;
     Ent *m = mGenericMenuEntries;
 
-    if (*(int32_t *)(MenuGlobal_80117688 + (0x3E80 + SF3_PAL_MENU_DELTA_A)) == 0) {
+    if (*(int32_t *)(MenuGlobal_80117688 + (0x3E80 + PAL_ENTRY_SHIFT)) == 0) {
         for (i = 0; i < 3; i++) {
             m[i].a = 0;
             m[i].b = &gBriefings[i];

@@ -30,7 +30,7 @@ void iSetupCentering(void)
     for (i = 0; i < 5; i++)
         TextSetStringIntensity(D_8014F758[i], 0, 0, 0);
     menu = MenuGlobal_80117688;
-    string = TextAddPersistentString(D_8014FBB4, *menu + (0x3E80 + SF3_PAL_MENU_DELTA_A), 0, 0);
+    string = TextAddPersistentString(D_8014FBB4, *menu + (0x3E80 + PAL_ENTRY_SHIFT), 0, 0);
     TextSetStringJustification(string, 0);
     TextSetStringIntensity(string, 130, 160, 200);
     rect = TextStringRect(string, 0);

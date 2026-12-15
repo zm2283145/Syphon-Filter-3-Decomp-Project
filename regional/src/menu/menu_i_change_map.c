@@ -36,7 +36,7 @@ void iChangeMap(int32_t item)
     extern void InterfacePlaceQuad(uint8_t *quad, int32_t a, uint32_t pos, int32_t b, int32_t c);
     extern void SysPlaySong(int32_t a, int32_t b, int32_t c, int32_t d);
 
-    char buf[80];
+    char buf[PAL_MAP_CAPACITY];
     const struct MapList *map;
     int32_t count;
     uint8_t *base;
@@ -103,8 +103,8 @@ void iChangeMap(int32_t item)
         return;
     TextRemoveWindowNow(MenuGlobal_8014F6B0);
     mCurItem = item;
-    win = base + (0x6c40 + SF3_PAL_MENU_DELTA_A);
-    font = base + (0x3e80 + SF3_PAL_MENU_DELTA_A);
+    win = base + (0x6c40 + SF3_PAL_MENU_DELTA_B);
+    font = base + (0x3e80 + PAL_ENTRY_SHIFT);
     if (item >= 0) {
         entry = &map->items[item];
         bits = *entry;
@@ -119,7 +119,7 @@ void iChangeMap(int32_t item)
                 prefix = D_801500C0;
             else
                 prefix = D_801500BC;
-            if (strlen(name) + strlen(prefix) + 3 >= 80)
+            if (strlen(name) + strlen(prefix) + 3 >= PAL_MAP_CAPACITY)
                 strlen(prefix);
             sprintf(buf, D_80146C80, prefix, name);
             string = TextAddString(MenuGlobal_8014F6B0, buf, -1, font);

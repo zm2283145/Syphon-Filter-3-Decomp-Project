@@ -30,8 +30,8 @@ void iMenuMoveCursor(void)
     x2 = x + (D_8014FC50[2] >> 6);
     y2 = y + (D_8014FC50[3] >> 6);
     base = MenuGlobal_80117688;
-    *(uint32_t *)(base + (0x6c20 + SF3_PAL_MENU_DELTA_A)) = (x & 0xffff) | (y << 16);
-    *(uint32_t *)(base + (0x6c30 + SF3_PAL_MENU_DELTA_A)) = (x2 & 0xffff) | (y << 16);
-    *(uint32_t *)(base + (0x6c28 + SF3_PAL_MENU_DELTA_A)) = (x & 0xffff) | (y2 << 16);
-    *(uint32_t *)(base + (0x6c38 + SF3_PAL_MENU_DELTA_A)) = (x2 & 0xffff) | (y2 << 16);
+    *(uint32_t *)(base + (0x6c20 + SF3_PAL_MENU_DELTA_B)) = (x & 0xffff) | (y << 16);
+    *(uint32_t *)(base + (0x6c30 + SF3_PAL_MENU_DELTA_B)) = (x2 & 0xffff) | (y << 16);
+    *(uint32_t *)(base + (0x6c28 + SF3_PAL_MENU_DELTA_B)) = (x & 0xffff) | (y2 << 16);
+    *(uint32_t *)(base + (0x6c38 + SF3_PAL_MENU_DELTA_B)) = (x2 & 0xffff) | (y2 << 16);
 }

@@ -38,9 +38,9 @@ void iChangeWeapon(int32_t direction)
     EGSDisplayAddSprite((uint8_t *)gTextCamera, sprites + mCurItem * 44);
     if (gWeaponInfo[weapon][0xd] != 0) {
         int32_t *handle;
-        font = *base + (0x5760 + SF3_PAL_MENU_DELTA_A);
+        font = *base + (0x5760 + PAL_ROUNDS_SHIFT);
         strcpy(text, D_8014FBC4);
-        WeaponMakeRoundsString(player, weapon, text + 6);
+        WeaponMakeRoundsString(player, weapon, text + PAL_ROUNDS_PREFIX);
         handle = MenuGlobal_8014F734;
         if (*handle != -1) {
             *handle = TextReplaceString(*handle, text);

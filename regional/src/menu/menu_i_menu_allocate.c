@@ -64,14 +64,14 @@ void iMenuAllocate(void)
     ((SfMenuIfaceView *)gInterface)->menu = (SfAddress)base;
     sprintf(name, D_80146D7C, gLevelNames[MenuShort_8012E2C4]);
     header = LevelGetMenuHogHeader();
-    *(uint32_t *)(base + (0x6c70 + SF3_PAL_MENU_DELTA_A)) = header;
+    *(uint32_t *)(base + (0x6c70 + SF3_PAL_MENU_DELTA_B)) = header;
     OpenHogForStreaming(name, (SfHogSectorHeaderView *)header);
     StreamHogBlock(D_80146D8C, (SfAddress)(base + (0x6c74 + SF3_PAL_MENU_DELTA_B)), 0x17000, -1,
                    (SfAddress)iMenuTextFinallyHere);
     *(int32_t *)(base + (0x1e28c + SF3_PAL_MENU_DELTA_B)) = 0;
-    TextSpriteInitialize(base + (0x3ba0 + SF3_PAL_MENU_DELTA_A), 46);
-    TextSpriteInitialize(base + (0x3e80 + SF3_PAL_MENU_DELTA_A), 410);
-    TextSpriteInitialize(base + (0x5820 + SF3_PAL_MENU_DELTA_A), 25);
+    TextSpriteInitialize(base + (0x3ba0 + SF3_PAL_MENU_DELTA_A), PAL_LABEL_COUNT);
+    TextSpriteInitialize(base + (0x3e80 + PAL_ENTRY_SHIFT), PAL_ENTRY_COUNT);
+    TextSpriteInitialize(base + (0x5820 + PAL_INSTRUCTION_SHIFT), PAL_INSTRUCTION_COUNT);
     TextActivateAllWindows(0);
     mMenuWindowB0 = TextAddWindow(-140, -91, 165, 168);
     mMainMenuWindow = TextAddWindow(65, 12, 90, 100);
@@ -83,7 +83,7 @@ void iMenuAllocate(void)
     TextSetWindowJustification(mMainMenuWindow, 0);
     TextSetWindowMini(mMenuWindowBC, 1);
     TextSetWindowJustification(mMenuWindowB8, 0);
-    lines = base + (0x69d0 + SF3_PAL_MENU_DELTA_A);
+    lines = base + (0x69d0 + SF3_PAL_MENU_DELTA_B);
     for (row = 0, top = 10, bottom = 21; row < 6; top += 16, row++, bottom += 16) {
         for (i = 0; i < 4; i++) {
             xy0 = ((i & 2) ? 155 : 65) | (((i & 2) ? bottom : top) << 16);
@@ -102,7 +102,7 @@ void iMenuAllocate(void)
     plasma->b7 = 32;
     plasma->mode |= 2;
     plasma->speed = 4075;
-    sprite = base + (0x6c10 + SF3_PAL_MENU_DELTA_A);
+    sprite = base + (0x6c10 + SF3_PAL_MENU_DELTA_B);
     MenuPlasmaCallee_800C5168(plasma, sprite, 1, 1);
     *(uint32_t *)(sprite + 12) = 0x2c604040;
     sprite[15] |= 2;

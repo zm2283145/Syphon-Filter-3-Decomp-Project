@@ -14,6 +14,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import struct
 import subprocess
 import sys
@@ -204,7 +205,13 @@ def input_digest(source):
                 if path.is_file():
                     h.update(path.relative_to(ROOT).as_posix().encode() + path.read_bytes())
         _INCLUDE_DIGEST = h.hexdigest()
-    return sha((ROOT / source).read_bytes()) + _INCLUDE_DIGEST
+    path = ROOT / source
+    data = path.read_bytes()
+    # The two PAL map initializers share C through a source-local include.
+    # Track quoted .inc files outside the global header directories too.
+    dependencies = re.findall(rb'^\s*#\s*include\s*"([^"]+\.inc)"', data, re.MULTILINE)
+    local = "".join(sha((path.parent / name.decode()).read_bytes()) for name in dependencies)
+    return sha(data) + local + _INCLUDE_DIGEST
 
 
 def link(obj, asm, group, address, symbols, folder, rdata_address=None, absolute_symbols=None):

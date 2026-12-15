@@ -63,17 +63,17 @@ void iMenuStop(void) {
     }
     cam = (uint8_t *)gTextCamera;
     MenuGlobal_80117688[0] = 0;
-    for (p = base + (0x59B0 + SF3_PAL_MENU_DELTA_A); p < base + (0x5F50 + SF3_PAL_MENU_DELTA_A); p += 0x30)
+    for (p = base + (0x59B0 + SF3_PAL_MENU_DELTA_B); p < base + (0x5F50 + SF3_PAL_MENU_DELTA_B); p += 0x30)
         EGSDisplayDeletePoly(cam, p);
-    for (p = base + (0x5F50 + SF3_PAL_MENU_DELTA_A); p < base + (0x64F0 + SF3_PAL_MENU_DELTA_A); p += 0x18)
+    for (p = base + (0x5F50 + SF3_PAL_MENU_DELTA_B); p < base + (0x64F0 + SF3_PAL_MENU_DELTA_B); p += 0x18)
         EGSDisplayDeletePoly(cam, p);
-    for (p = base + (0x64F0 + SF3_PAL_MENU_DELTA_A); p < base + (0x6820 + SF3_PAL_MENU_DELTA_A); p += 0x18)
+    for (p = base + (0x64F0 + SF3_PAL_MENU_DELTA_B); p < base + (0x6820 + SF3_PAL_MENU_DELTA_B); p += 0x18)
         EGSDisplayDeletePoly(cam, p);
-    for (p = base + (0x6820 + SF3_PAL_MENU_DELTA_A); p < base + (0x69D0 + SF3_PAL_MENU_DELTA_A); p += 0x18)
+    for (p = base + (0x6820 + SF3_PAL_MENU_DELTA_B); p < base + (0x69D0 + SF3_PAL_MENU_DELTA_B); p += 0x18)
         EGSDisplayDeletePoly(cam, p);
-    for (p = base + (0x69D0 + SF3_PAL_MENU_DELTA_A); p < base + (0x6C10 + SF3_PAL_MENU_DELTA_A); p += 0x18)
+    for (p = base + (0x69D0 + SF3_PAL_MENU_DELTA_B); p < base + (0x6C10 + SF3_PAL_MENU_DELTA_B); p += 0x18)
         EGSDisplayDeletePoly(cam, p);
-    EGSDisplayDeletePoly(cam, base + (0x6C10 + SF3_PAL_MENU_DELTA_A));
+    EGSDisplayDeletePoly(cam, base + (0x6C10 + SF3_PAL_MENU_DELTA_B));
     for (p = base + (0x1E290 + SF3_PAL_MENU_DELTA_B); p < base + (0x1E2B0 + SF3_PAL_MENU_DELTA_B); p += 0x20)
         EGSDisplayDeletePoly(cam, p);
     TextRemoveWindowNow(MenuGlobal_8014F6B0);

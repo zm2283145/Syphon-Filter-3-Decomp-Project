@@ -110,6 +110,7 @@ import regional_data
 import regional_sdk
 import pal_movie
 import pal_bnr
+import pal_alignment
 import inherited_scen
 from pal_scope import exclusions
 
@@ -134,6 +135,10 @@ def digest(version):
     paths.extend((REGIONAL / "tools/pal_overlay_data.py", REGIONAL / "overlay_data.json",
                   REGIONAL / "src/overlay/title_rdata_00008.c", REGIONAL / "src/overlay/title2_rdata_00008.c",
                   ROOT / "config/overlay_data_objects.json", ROOT / "tools/match_overlay_data.py"))
+    paths.extend((REGIONAL / "tools/pal_alignment.py", ROOT / "tools/overlay_alignment.py",
+                  REGIONAL / "overlay_sources.json", REGIONAL / "src/retail/menu_map_initializer.inc"))
+    paths.extend(sorted({ROOT / r["source_path"] for r in overlay_ledger(info)["functions"]
+                         if r["source_path"].startswith("regional/src/")}))
     paths.extend((REGIONAL / "tools/pal_bnr.py", pal_bnr.PINS, ROOT / "tools/inherited_scen.py",
                   ROOT / "config/inherited_scen.json"))
     paths.extend((REGIONAL / "tools/pal_movie.py", REGIONAL / "movie_sdk.json",
@@ -780,7 +785,13 @@ def summary(version, report, ledger):
     scopes, bnr_unknown = report_scopes(version)
     brows = regional_bnr_rows(version, scopes)
     orows = [*overlay_rows_in_scope(version), *brows]
-    ovl_total = sum(int(s["code_end"], 16) - int(s["code_start"], 16) for s in scopes)
+    skips = pal_alignment.ranges(version, scopes, orows)
+
+    def code_size(s):
+        alignment = sum(z - a for a, z in skips.get(s["file"], ()))
+        return int(s["code_end"], 16) - int(s["code_start"], 16) - alignment
+
+    ovl_total = sum(map(code_size, scopes))
     bnr_total = sum(int(s["code_end"], 16) for s in scopes if "module" in s)
     ovl_matched = sum(r["size"] for r in orows)
     sdk_rows = regional_sdk.rows(version)
@@ -856,7 +867,7 @@ def summary(version, report, ledger):
         raise ValueError(f"{version['version']}: overlay matches missing from the report")
     for file, s in scope_by_file.items():
         credited = sum(r["size"] for r in orows if r["file"] == file)
-        if ounknown[file] + credited != int(s["code_end"], 16) - int(s["code_start"], 16):
+        if ounknown[file] + credited != code_size(s):
             raise ValueError(f"{version['version']}: units do not cover {file} exactly")
     categories = report.get("categories", [])
     if [c.get("id") for c in categories] != [c["id"] for c in category_definitions(scopes, version)]:
@@ -972,6 +983,7 @@ def generate(version, analysis, disc_root):
         obuilt = {(r["file"], r["name"]): r for r in json.loads(
             (BUILD / version["version"] / "overlay_build.json").read_text())}
         orows = overlay_rows_in_scope(version)
+        skips = pal_alignment.ranges(version, scopes, orows)
         brows = regional_bnr_rows(version, scopes)
         init = (analysis / version["build"] / "extracted/BIN/INIT.OVL").read_bytes()
         payloads = report_payloads(disc_root, version["build"])
@@ -1011,6 +1023,7 @@ def generate(version, analysis, disc_root):
                 builder = lambda r: rebuilt_bnr(r, version["startup_bss"])
             else:
                 rows = sorted((int(r["file_offset"], 16), r) for r in orows if r["file"] == s["file"])
+                pal_alignment.verify(s, data, orows)
                 movie = pal_movie.link(version, data) if s["file"] == pal_movie.FILE else {}
 
                 def builder(r):
@@ -1018,7 +1031,7 @@ def generate(version, analysis, disc_root):
                         return movie[r["name"]]
                     return function_bytes(ROOT / obuilt[(r["file"], r["name"])]["elf"], r["name"])
             target_units(out, units, data[a:b], 0, a, b, rows, file_categories(s),
-                         Path(s["file"]).name + ":", builder)
+                         Path(s["file"]).name + ":", builder, skips.get(s["file"], ()))
     (out / "objdiff.json").write_text(json.dumps({"build_target": False, "build_base": False,
                                                   "progress_categories": category_definitions(scopes, version),
                                                   "units": units}, indent=2) + "\n")

@@ -102,8 +102,8 @@ void iChangeMap(int32_t item)
         return;
     TextRemoveWindowNow(MenuGlobal_8014F1D8);
     mCurItem = item;
-    win = base + (0x6c40 + SF3_PAL_MENU_DELTA_A);
-    font = base + (0x3e80 + SF3_PAL_MENU_DELTA_A);
+    win = base + (0x6c40 + SF3_PAL_MENU_DELTA_B);
+    font = base + (0x3e80 + PAL_ENTRY_SHIFT);
     if (item >= 0) {
         entry = &map->items[item];
         bits = *entry;

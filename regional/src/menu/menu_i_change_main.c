@@ -45,7 +45,7 @@ void iChangeMain(int32_t item)
             mMenuModes[D_8014F974[mCurItem]].leave(D_8014F974[item]);
         TextSetStringIntensity(mMainMenuEntries[mCurItem].text[0], 0x6e, 0x82, 0xc8);
         color = 0x40c8826e;
-    poly = (struct Poly *)(MenuGlobal_80117688 + (0x69d0 + SF3_PAL_MENU_DELTA_A)) + mCurItem * 4;
+    poly = (struct Poly *)(MenuGlobal_80117688 + (0x69d0 + SF3_PAL_MENU_DELTA_B)) + mCurItem * 4;
         for (i = 3; i >= 0; i--)
             poly[i].rgbc = color;
         mCurItem = item;
@@ -59,7 +59,7 @@ void iChangeMain(int32_t item)
         TextSetWindowJustification(MenuGlobal_8014F6B0, -1);
     TextSetStringIntensity(mMainMenuEntries[mCurItem].text[0], 0xb4, 0xb4, 0xf0);
     color = 0x40f0b4b4;
-    poly = (struct Poly *)(MenuGlobal_80117688 + (0x69d0 + SF3_PAL_MENU_DELTA_A)) + mCurItem * 4;
+    poly = (struct Poly *)(MenuGlobal_80117688 + (0x69d0 + SF3_PAL_MENU_DELTA_B)) + mCurItem * 4;
     for (i = 3; i >= 0; i--)
         poly[i].rgbc = color;
     SysPlaySong(5, 2, 0, 0);

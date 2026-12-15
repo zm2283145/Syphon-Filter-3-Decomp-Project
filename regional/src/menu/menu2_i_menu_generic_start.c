@@ -40,7 +40,7 @@ void iMenuGenericStart(int32_t start)
     extern int32_t TextStringLength(int32_t ticket, int32_t all);
     char buffer[24];
     char *strs[6];
-    struct SF2Font16 *font = (struct SF2Font16 *)(MenuGlobal_80117688 + (0x3E80 + SF3_PAL_MENU_DELTA_A));
+    struct SF2Font16 *font = (struct SF2Font16 *)(MenuGlobal_80117688 + (0x3E80 + PAL_ENTRY_SHIFT));
     int32_t mode = mMenuMode;
     struct SF2MenuMode32 *m;
     struct SF2MenuEntry12 *entry;

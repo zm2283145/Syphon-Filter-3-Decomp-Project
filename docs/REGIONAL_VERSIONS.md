@@ -59,28 +59,50 @@ entry 10 into the ignored `analysis/<build>/extracted/LEVEL/`. The BNR matcher
 separately rebuilds the exact `OBJ_*.BNR` routines used by the PAL reports.
 The US BNR manifest is `config/bnr_module_scope.json`.
 
-Region-specific overlay C is listed in `regional/overlay_sources.json`. Forty-six MENU/MENU2
-routines read fields of the large menu state block, and PAL moved those fields. Fields from
-0x3B00 on move by 0x28C in every PAL build. Fields from 0x6C74 on move by a language-dependent
-amount: 0x28C (E), 0x2FC (F, I), 0x45C (G) or 0x42C (S). MENU `iInitializeOption` also starts
-at option id -0x22 instead of -0x2A outside PAL-E. The copies under `regional/src/menu/` write
-these values as base + `SF3_PAL_MENU_DELTA_*` macros. The tool compiles one object per value set
-and verifies it exactly like the US overlay matches.
-Only builds where a variant relinks exactly are listed for the 32 additional variants.
-`iFlashMapMarkers` and `iMenuSetMenu` each share one C source across MENU and MENU2;
-each physical copy is verified separately. The US `iDrawInstructions` register hint
-was not carried into PAL: the unforced source failed the exact comparison.
+The per-language settings in `regional/overlay_sources.json` select the C
+under `regional/src/menu/` and `regional/src/retail/`. Each selection is
+compiled and linked against its own release. All five builds verify 672
+routines (223,424 bytes) plus 56 MOVIE SDK routines (7,216 bytes).
+The 9,748 bytes of FOG level code are included in the first figure.
 
-When built separately, `iSetupWeapon` and `iMenuAllocate` reference callbacks that were
-local to their US source groups. The US reference link uses the named sibling in the
-same overlay; the PAL link uses the actual relocation sites. `iSetupWeapon` points to
-`iWeaponLoader` at MENU `+0x5264` and MENU2 `+0x4EC8` in each PAL build. PAL-E's
-`iMenuAllocate` points to `iMenuTextFinallyHere` at `+0x7CD0` and `+0x77F8`, respectively.
-These are caller matches only. Neither callback receives credit from these references.
+The MENU audio path saves and restores three volume settings. Both
+`iMenuJoystickHandle` (2,980 bytes) and `MenuExecute` (416 bytes) reference
+the same third setting within each release. The latter routine fills the
+space up to the first MENU data object, so the US end gap does not apply.
+The MENU and MENU2 copies of `iDrawInstructions` use the original US
+register hint. The switch table comparison uses the size established by
+the US table hash and verifies the relocated PAL entries independently.
 
-The briefing entry helpers `MenuFunction_063C0` and `MenuFunction_06010` use the
-same menu flag at US offset 16000 (`0x3E80`). Applying `SF3_PAL_MENU_DELTA_A`
-matches both 140-byte helpers in PAL-E and PAL-I only.
+MENU and MENU2 have the same initial field shift of 0x28C. Text sprite
+counts determine subsequent layout differences. These shifts are relative
+to the US layout. Each HUD glyph occupies 16 bytes.
+
+| Build | Label sprites | Entry sprites | Instruction sprites | Late field shift | HUD glyphs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| English | 46 | 410 | 25 | 0x28C | 19 |
+| French | 49 | 410 | 29 | 0x2FC | 17 |
+| German | 41 | 440 | 29 | 0x45C | 20 |
+| Italian | 46 | 410 | 32 | 0x2FC | 32 |
+| Spanish | 53 | 420 | 34 | 0x42C | 32 |
+
+The briefing entry helpers at MENU +0x63C0 and MENU2 +0x6010 use
+`PAL_ENTRY_SHIFT` for the menu flag at US offset 0x3E80.
+The German MENU2 main window starts at x = 61 and spans 114 pixels.
+Both allocation and selection use these dimensions. The other builds
+use x = 65 and a width of 90. The INIT and title routines use the HUD
+glyph count to locate the fields following the text sprites.
+
+The two separately compiled callbacks in each overlay have independent
+matches. `iSetupWeapon` references `iWeaponLoader` at MENU +0x5264 and
+MENU2 +0x4EC8. `iMenuAllocate` references `iMenuTextFinallyHere` at
+MENU +0x7CD0 and MENU2 +0x77F8.
+
+Five verified alignment gaps account for 36 bytes outside the code total.
+`regional/tools/pal_alignment.py` checks both adjacent owners in INIT,
+MOVIE and TITLE against the US boundaries. During generation it also
+checks the return, delay slot, alignment, zero fill and absence of direct
+branches, jumps or pointers into each gap within that overlay. Matching
+never awards function bytes for this padding.
 
 ## Identical releases (aliases)
 
@@ -169,11 +191,11 @@ BSS storage receives no credit. SDK code is checked separately.
 `SF3ObjVehHideCallback` and `SF3ObjVehStopLoop` use the native timer route:
 verify the registrar's complete fingerprint, incoming relative branches,
 MAIN calls, S7-relative callback setup and timer arguments in the same payload.
-Neither registrar receives credit. `SysStopSound` independently binds the
+The registrars are matched separately from these callbacks. `SysStopSound` independently binds the
 indexed `mSndBankList` load in the latter callback.
 
 `SF3ObjSnkfFailMission` uses the three-tick, null-data timer path. Both
-its signed byte load and the uncredited registrar's load must agree with
+its signed byte load and the registrar's load must agree with
 the store at `SNEAKFAILObjInit + 100` in the matching INIT. The callback
 also rebuilds without reserving register 23 in the US build.
 
@@ -219,8 +241,8 @@ and uses the `gParachuteSystemGobjID` binding from `NPCDeactivate`.
 `SF3ObjVehDisableFire` and `SF3ObjVehStopFireSound` use the incoming object
 directly. Both match without register hints. Native layout checks also cover
 the six module-relative US rows in GEN, PARA, SNOW and VEH, and the indexed
-FNPC/INTR accesses. These checks do not credit the enclosing dispatchers,
-unmatched local callees or any module data.
+FNPC/INTR accesses. Separate function matches establish coverage of the enclosing dispatchers
+and local callees. Module data is accounted for independently.
 
 `SF3ObjVehHideParticleFire` now uses the mutable object type declared by
 its callers. With a read-only object GCC's second scheduling pass moved
@@ -232,9 +254,9 @@ per PAL build without changing US credit.
 The same mutable input convention also matches `SF3ObjGlssDestroyLinked`
 and `SF3ObjLitUpdateFlare` without register constraints. Their calls to
 `DamageGOBJDestroy` and `MultiPlayerLensFlare` add another 244 matched
-overlay bytes per PAL build; neither enclosing dispatcher receives credit.
+overlay bytes per PAL build. The enclosing dispatchers have separate matches.
 
-The physical replay also checks every declared MAIN call in the uncredited
+The physical replay also checks every declared MAIN call in the
 PARA physics routine. Independent matched MAIN callers identify `ratan2`,
 `memset`, `RotMatrixYXZ`, `ApplyMatrixLV`, `SquareRoot12`, `OuterProduct12`
 and `GTEMath_VectorNormal`. Three SDK bodies match US unchanged. The four
@@ -346,11 +368,11 @@ bytes of level overlay code. Script bytes are already included in data.
 
 | Version | MAIN code | Overlay code | Combined code | Data | Script bytes |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `SCES_036.97_MAIN` | 846,720 / 846,720 | 291,092 / 303,684 | 98.91% | 262,794 / 262,938 | 145,916 |
-| `SCES_036.98_MAIN` | 798,516 / 846,156 | 269,860 / 303,684 | 92.92% | 261,830 / 261,974 | 145,060 |
-| `SCES_036.99_MAIN` | 797,920 / 845,740 | 269,860 / 303,684 | 92.90% | 262,130 / 262,274 | 145,364 |
-| `SCES_037.00_MAIN` | 798,516 / 846,156 | 273,276 / 303,684 | 93.21% | 261,802 / 261,946 | 145,032 |
-| `SCES_037.01_MAIN` | 798,720 / 846,156 | 269,860 / 303,684 | 92.93% | 261,770 / 261,914 | 145,000 |
+| `SCES_036.97_MAIN` | 846,720 / 846,720 | 303,648 / 303,648 | 100.00% | 262,794 / 262,938 | 145,916 |
+| `SCES_036.98_MAIN` | 798,516 / 846,156 | 303,648 / 303,648 | 95.86% | 261,830 / 261,974 | 145,060 |
+| `SCES_036.99_MAIN` | 797,920 / 845,740 | 303,648 / 303,648 | 95.84% | 262,130 / 262,274 | 145,364 |
+| `SCES_037.00_MAIN` | 798,516 / 846,156 | 303,648 / 303,648 | 95.86% | 261,802 / 261,946 | 145,032 |
+| `SCES_037.01_MAIN` | 798,720 / 846,156 | 303,648 / 303,648 | 95.87% | 261,770 / 261,914 | 145,000 |
 
 
 The functions listed under `not_verified` include US originals for which a
