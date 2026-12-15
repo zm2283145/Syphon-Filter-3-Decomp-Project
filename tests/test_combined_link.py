@@ -275,6 +275,10 @@ class CombinedLinkTests(unittest.TestCase):
         linked = dict(sections=[dict(name=".rdata", address=0x80150E20, data=data)])
         entries = [(4 * i, i << 8 | 2) for i in range(6)]
         self.assertEqual(check_switch(row, source, linked, entries), 24)
+        moved = struct.pack("<6I", *(a + 0x128 for a in targets))
+        self.assertEqual(check_switch(row, source, None, entries, regional=(0x128, moved)), 24)
+        with self.assertRaisesRegex(ValueError, "sprite name"):
+            check_switch(row, source, None, entries, regional=(0x128, data))
         raw[0] = 8
         with self.assertRaisesRegex(ValueError, "sprite name"):
             check_switch(row, source, linked, entries)

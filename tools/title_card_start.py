@@ -22,7 +22,7 @@ def services(exports):
     return {name: exports[name] for name in SERVICES}
 
 
-def check_switch(row, obj, linked, entries):
+def check_switch(row, obj, linked, entries, *, regional=None):
     """Keep compiler table relocations; the two error switches have a zero word between them."""
     offsets = {
         "TitleFunction_026E4": range(0, 364, 4), "Title2Function_036B8": range(0, 364, 4),
@@ -38,14 +38,20 @@ def check_switch(row, obj, linked, entries):
     }[row["function"]]
     size = offsets[-1] + 4
     raw, = [s["data"] for s in obj["sections"] if s["name"] == ".rodata"]
-    final, = [s for s in linked["sections"] if s["name"] == ".rdata"]
-    data = final["data"]
-    if (final["address"] != int(row["rdata_address"], 16)
-            or [pos for pos, _ in entries] != list(offsets)
-            or len(raw) != len(data) or not size <= len(raw) < size + 16 or any(raw[size:] + data[size:])
+    shift = 0
+    if regional is None:
+        final, = [s for s in linked["sections"] if s["name"] == ".rdata"]
+        data = final["data"]
+        if (final["address"] != int(row["rdata_address"], 16) or len(raw) != len(data)
+                or hashlib.sha256(data[:size]).hexdigest() != row["rdata_sha256"]):
+            raise ValueError("Incorrect card switch layout")
+    else:
+        shift, payload = regional
+        data = payload[:size]
+    if ([pos for pos, _ in entries] != list(offsets)
+            or len(data) < size or not size <= len(raw) < size + 16 or any(raw[size:] + data[size:])
             or (row["function"] == "iCardCheckError" and any(raw[28:32] + data[28:32]))
-            or (row["function"] == "iMenuJoystickHandle" and any(raw[52:56] + data[52:56]))
-            or hashlib.sha256(data[:size]).hexdigest() != row["rdata_sha256"]):
+            or (row["function"] == "iMenuJoystickHandle" and any(raw[52:56] + data[52:56]))):
         raise ValueError("Incorrect card switch layout")
     for pos, info in entries:
         symbol = obj["symbols"][info >> 8]
@@ -53,7 +59,7 @@ def check_switch(row, obj, linked, entries):
         if row["function"] == "iLoadTitleSprites":
             target = (0x80150DD8, 0x80150DE0, 0x80150DEC, 0x80150DF8, 0x80150E04, 0x80150E10)[pos // 4]
             if (info & 255 != 2 or symbol["section"] or symbol["name"] != f"D_{target:08X}"
-                    or delta or struct.unpack_from("<I", data, pos)[0] != target):
+                    or delta or struct.unpack_from("<I", data, pos)[0] != target + shift):
                 raise ValueError("Invalid title sprite name pointer")
             continue
         # The second function in this shared object emits the switch.

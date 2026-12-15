@@ -27,7 +27,7 @@ VECTORS = {
 }
 
 
-def _literal(owner, raw, start, end, refs):
+def _literal(owner, raw, start, end, refs, output=None):
     from combined_link import BUILD, Object
 
     offset = start - owner.start
@@ -35,7 +35,7 @@ def _literal(owner, raw, start, end, refs):
     exports = {k: v for k, v in owner.exports.items() if start <= v < end}
     first = next((k for k, a in exports.items() if a == start), f"ovl_literal_{start:X}")
     exports[first] = start
-    path = BUILD / "sdk" / f"ovl_literal_{start:X}.o"
+    path = (output or BUILD / "sdk") / f"ovl_literal_{start:X}.o"
     write_data_elf(path, raw[offset:offset + size], first, relocations=refs)
     args = ["mipsel-linux-gnu-objcopy", "--rename-section", ".data=.rodata,alloc,load,readonly,data,contents"]
     for name, address in exports.items():
@@ -48,38 +48,43 @@ def _literal(owner, raw, start, end, refs):
     return Object(path, ".rodata", start, size, [], exports, imports)
 
 
-def prepare(bank, objects):
+def prepare(bank, objects, *, regional_base=None, placements=None, output=None):
     """Compare the aggregate's named targets to the compiler's section-relative cases."""
     from combined_link import Table
 
     result = list(objects)
     fragments = []
     base = 0x80146950 if bank.startswith("MENU") else 0x80150950
+    shift = 0 if regional_base is None else regional_base - base
     for key, starts in TABLES[bank].items():
-        owner, = [o for o in objects if any(u.get("object") == key for u in o.units)]
+        field = "object" if regional_base is None else "symbol"
+        owner, = [o for o in objects if any(u.get(field) == key for u in o.units)]
         unit, = owner.units
         result.remove(owner)
         elf = read_elf(owner.path)
         raw, = [s["data"] for s in elf["sections"] if s["name"] == ".rodata"]
+        labels = {pos: name for pos, kind, name in _relocs(elf, ".rel.rodata") if kind == 2}
         vectors = []
         cuts = []
         if bank.startswith("MENU"):
-            pos = 0x80146AF8 - owner.start
+            pos = 0x80146AF8 + shift - owner.start
             vectors = [(p, k, n) for p, k, n in _relocs(elf, ".rel.rodata") if pos <= p < pos + 304]
-            map_references(owner, raw[pos:pos + 304], [(p - pos, k, n) for p, k, n in vectors])
-            cuts = [0x80146AF8, 0x80146C28]
+            map_references(owner, raw[pos:pos + 304], [(p - pos, k, n) for p, k, n in vectors], shift=shift)
+            cuts = [0x80146AF8 + shift, 0x80146C28 + shift]
         if bank == "TITLE2":
-            cuts = [0x8015112C]
+            cuts = [0x8015112C + shift]
             for address, targets in VECTORS.items():
                 for i, target in enumerate(targets):
                     name = f"D_{target:08X}"
-                    if owner.exports.get(name, owner.imports.get(name)) != target:
+                    expected_target = target if regional_base is None else placements[name]
+                    if owner.exports.get(name, owner.imports.get(name)) != expected_target:
                         raise ValueError("Incorrect TITLE2 vector target")
-                    vectors.append((address + 4 * i - owner.start, 2, name))
+                    vectors.append((address + shift + 4 * i - owner.start, 2, name))
         expected = list(vectors)
         cursor = owner.start
         spans = []
         for start in starts:
+            start += shift
             code, = [o for o in objects if o.table and o.table.start == start]
             table = code.table
             if not cursor <= start <= owner.start + owner.size - table.size:
@@ -90,6 +95,11 @@ def prepare(bank, objects):
                 if not name:
                     target = code.start + struct.unpack_from("<I", payload, pos)[0]
                     name = f"{bank.lower()}_{target - base:05X}"
+                    if regional_base is not None:
+                        # The PAL declaration keeps US labels even when a case moved.
+                        name = labels.get(start + pos - owner.start, "")
+                        if not name.startswith(bank.lower() + "_"):
+                            raise ValueError(f"Incorrect {bank} case label")
                     if owner.imports.get(name) != target:
                         raise ValueError(f"{bank} case label differs from compiler target")
                 expected.append((start + pos - owner.start, kind, name))
@@ -107,7 +117,7 @@ def prepare(bank, objects):
             boundaries = [lo, *(p for p in cuts if lo < p < hi), hi]
             for start, end in zip(boundaries, boundaries[1:]):
                 refs = [(owner.start + p - start, n) for p, _, n in vectors if start <= owner.start + p < end]
-                literal = _literal(owner, raw, start, end, refs)
+                literal = _literal(owner, raw, start, end, refs, output)
                 result.append(literal)
                 payload = bytearray(raw[start - owner.start:end - owner.start])
                 for pos, name in refs:

@@ -219,6 +219,15 @@ def rodata(obj, address, units, owners, image, base, pools):
     mixed = {"MainLoop": ("D_8010B7D4", 2608, b"\\COMMON\\%s.DEM;1" + bytes(8), 14),
              "ssModelOp": ("D_8010E170", 952, b"\\%s\\NPC.HOG;1\0\0\0", 7)}
     function = units[0].get("function")
+    bank = Path(units[0].get("file", "")).stem
+    if bank in joint.standalone_rodata.TABLES:
+        if function == "iModifyMpMain" and [(u["function"], u["size"]) for u in units] != [
+                ("iModifyMpMain", 276), ("iModifyMpOptions", 412)]:
+            raise ValueError("Incorrect regional multiplayer switch")
+        shift = base - (0x80146950 if bank.startswith("MENU") else 0x80150950)
+        size = joint.title_card_start.check_switch(units[0], obj, None, entries,
+                                                   regional=(shift, image[offset:offset+len(raw)]))
+        return joint.Table(address, size, None, mr.sha(image[offset:offset+size])), None
     if function == "iAnimateMenu":
         return joint.menu_switches(obj, units[0], owners, None, entries,
                                    regional=(address, image[offset:offset+204])), None
@@ -277,6 +286,37 @@ def glass_input(path, units, constraints, skips):
     return replace(obj, units=units)
 
 
+def joystick_prefix(version, group, path, assembly, row):
+    """The PAL MENU2 group retains the first function and both of its switches."""
+    if (row["group_offset"] != 0 or row["size"] != 2780 or group["items"][0]["name"] != row["name"]
+            or group["items"][0]["size"] != row["size"]):
+        raise ValueError("Invalid MENU2 joystick prefix")
+    marker = "\t.end\tiMenuJoystickHandle\n"
+    if assembly.count(marker) != 1:
+        raise ValueError("Missing MENU2 joystick boundary")
+    folder = joint.BUILD / version["build"] / "MENU2"
+    folder.mkdir(parents=True, exist_ok=True)
+    source = folder / "joystick.s"
+    output = folder / "joystick.o"
+    source.write_text(assembly[:assembly.index(marker) + len(marker)])
+    with source.open("rb") as stream:
+        mr.run_checked(["python3", "tools/maspsx_adapter.py",
+                        f"--aspsx-version={group['manifest_data']['assembler_version']}", "--run-assembler",
+                        *group["assembler_flags"], "-o", output.relative_to(mr.ROOT).as_posix()], stdin=stream)
+    original, prefix = joint.read_elf(path), joint.read_elf(output)
+    for name, size in ((".text", row["size"]), (".rodata", 80)):
+        raw, = [s["data"] for s in original["sections"] if s["name"] == name]
+        data, = [s["data"] for s in prefix["sections"] if s["name"] == name]
+        if len(raw) < size or data[:size] != raw[:size] or any(data[size:]):
+            raise ValueError(f"Changed MENU2 joystick {name}")
+    refs = [r for r in joint.main_roles.relocations(original)
+            if r[0] == ".rel.rodata" or r[0] == ".rel.text" and r[1] < row["size"]
+            or r == (".rel.pdr", 0, 2, row["name"])]
+    if joint.main_roles.relocations(prefix) != refs:
+        raise ValueError("Changed MENU2 joystick relocations")
+    return output
+
+
 def code_inputs(version, manifest, groups, banks, skips, files, pools):
     main = {source_units.key(g): g for g in groups
             if "versions" not in g or version["version"] in g["versions"]}
@@ -285,7 +325,7 @@ def code_inputs(version, manifest, groups, banks, skips, files, pools):
     grouped = defaultdict(list)
     key = None
     for row in rows:
-        if row.get("group_member"):
+        if row.get("group_member") and (row.get("file"), row["name"]) != ("BIN/MENU2.OVL", "iMenuJoystickHandle"):
             continue
         file = row.get("file", "MAIN")
         if "group_linker_symbols" in row:
@@ -295,11 +335,15 @@ def code_inputs(version, manifest, groups, banks, skips, files, pools):
         grouped[key].append(row)
     for (file, source, owner, defines), items in grouped.items():
         group = main[source] if file == "MAIN" else banks[owner, file, source, defines]
-        if ([(m["name"], m["size"]) for m in group["items"]] != [(r["name"], r["size"]) for r in items]
+        member = items[0].get("group_member")
+        expected = group["items"][:1] if member else group["items"]
+        if ([(m["name"], m["size"]) for m in expected] != [(r["name"], r["size"]) for r in items]
                 or version["version"] not in group.get("versions", [version["version"]])
                 or group.get("defines", {}) != items[0].get("defines", {})):
             raise ValueError(f"Incorrect PAL compiler group: {source}")
-        obj, _ = mr.compile_object(group.get("manifest_data", manifest), group)
+        obj, assembly = mr.compile_object(group.get("manifest_data", manifest), group)
+        if member:
+            obj = joystick_prefix(version, group, obj, assembly, items[0])
         units = []
         for row in items:
             address = int(row["address" if file == "MAIN" else "link_address"], 16)
@@ -695,6 +739,32 @@ def qualify_roles(objects, files, runtime, build):
         hmd_start=placements[0x8001B10C])
 
 
+def standalone_inputs(objects, files, layouts, build):
+    bindings = joint.standalone_link_bindings
+    runtime, fields, _ = layouts["BIN/TITLE.OVL"]
+    alternate = layouts["BIN/TITLE2.OVL"][0]
+    base, image = files["BIN/TITLE.OVL"]
+    cursor = base + len(image)
+    for name, (_, size) in sorted(bindings.TITLE_RUNTIME_TAIL.items(), key=lambda pair: pair[1]):
+        address, extent = alternate[name]
+        if not (0 < size <= extent and cursor <= address and address + size <= files["BIN/INIT.OVL"][0]):
+            raise ValueError("Incorrect PAL shared TITLE storage")
+        runtime[name] = address, size
+        cursor = address + size
+    original = {**joint.OVERLAY_RUNTIME["TITLE"], **bindings.TITLE_RUNTIME_TAIL}
+    fields.update(bindings.title_fields(original))
+    fields.update(bindings.query_text_fields("TITLE", original))
+    fragments = {}
+    for bank in joint.standalone_rodata.TABLES:
+        file = f"BIN/{bank}.OVL"
+        output = joint.BUILD / build / bank
+        output.mkdir(parents=True, exist_ok=True)
+        placements = {n: a for f in ("MAIN", file) for o in objects[f] for n, a in o.exports.items()}
+        objects[file], fragments[file] = joint.standalone_rodata.prepare(
+            bank, objects[file], regional_base=files[file][0], placements=placements, output=output)
+    return fragments
+
+
 def bank_closure(objects, files, layouts, providers, gp, build, playback):
     runtime, _, aliases = layouts["MAIN"]
     missions, entries, arena_entries = mission_inputs(objects, files, runtime)
@@ -774,6 +844,7 @@ def build(version, root, manifest, groups, banks, routines, counter, disc_root):
     movie = "BIN/MOVIE.OVL"
     objects[movie], decoder = movie_inputs(version, objects[movie], *files[movie], scopes, objects["MAIN"])
     playback = joint.playback_imports(objects["MAIN"], objects[movie], callers=callers, movie_base=files[movie][0])
+    fragments = standalone_inputs(objects, files, layouts, version["build"])
     reverse, callbacks, entries, arena_entries, playback = bank_closure(
         objects, files, layouts, providers, gp, version["build"], playback)
     mission_exports = {}
@@ -789,7 +860,8 @@ def build(version, root, manifest, groups, banks, routines, counter, disc_root):
             imports = {**resident, **{n: a for n, a in init.items() if n in joint.AFRICA2_INIT}}
         names, exports = joint.link(version["build"] + "_" + bank, objects[file], imports,
                                     image, base, bounds if file == "MAIN" else None, gp=gp,
-                                    regional_layout=layouts[file], pools=pools[file])
+                                    regional_layout=layouts[file], pools=pools[file],
+                                    regional_fragments=fragments.get(file, ()))
         if file == "MAIN":
             resident = exports
             if "__main" not in exports:

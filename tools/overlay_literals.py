@@ -16,7 +16,7 @@ def map_markers():
         raise ValueError("Invalid marker array end")
 
 
-def map_references(owner, payload, refs):
+def map_references(owner, payload, refs, *, shift=0):
     """Validate each map's marker span and preserve both function pointer columns."""
     imports = {}
     expected = []
@@ -27,9 +27,9 @@ def map_references(owner, payload, refs):
         if not count:
             continue
         marker = f"D_{address:08X}"
-        if owner.exports.get(marker) != address:
+        if owner.exports.get(marker) != address + shift:
             raise ValueError("Missing map marker export")
-        imports[marker] = address
+        imports[marker] = address + shift
         expected.append((pos + 4, 2, marker))
         for offset in ([8, 12] if i in (0, 4, 5, 6, 13, 15, 17) else [8]):
             name, = [n for p, k, n in refs if p == pos + offset and k == 2]

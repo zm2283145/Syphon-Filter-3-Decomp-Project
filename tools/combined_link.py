@@ -3607,7 +3607,7 @@ def title_storage(resident):
 
 
 def link(target, objects, resident, image, base, boundaries=None, *, gp=GP, module_storage=None,
-         regional_layout=None, pools=POOLS):
+         regional_layout=None, pools=POOLS, regional_fragments=()):
     if target == "JUNGLE3":
         jungle3_bindings.check(objects)
     runtime = RUNTIME if target == "MAIN" else OVERLAY_RUNTIME.get(target, {})
@@ -3657,7 +3657,8 @@ def link(target, objects, resident, image, base, boundaries=None, *, gp=GP, modu
     providers = {**resident, **definitions}
     group = closed(objects, providers, aliases, gp=gp)
     # INIT literals are selected before solving the two-image callback cycle.
-    fragments = []
+    fragments = [part for part in regional_fragments if any(
+        o.start == part.start and o.size == part.size and o.section == ".rodata" for o in group)]
     if target in standalone_rodata.TABLES:
         inputs, fragments = standalone_rodata.prepare(target, objects)
     else:
