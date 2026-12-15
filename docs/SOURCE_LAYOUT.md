@@ -18,6 +18,20 @@ For example, `Title2Function_0160C`, `Title2Function_017F4` and `iSetSelection`
 share `title2_window_reveal_160c` in [title2.c](../src/overlays/title2.c).
 Historical `source_file` and `sf2_source` fields still identify upstream files.
 
+## Reading MAIN
+
+[MAIN names](../include/sf3/main_names.h) describe observed behavior, not
+recovered debug symbols. For example, `TextStepFadeColors` still uses
+`sf_func_800AB3CC` in the unit marker and link maps. Look up the placement
+in the selected region's manifest rather than treating a US label as a PAL
+address.
+
+## Reading INIT
+
+[INIT names](../include/sf3/init_names.h) keep the original linker labels.
+Some labels use inherited offsets: `InitAllocateGameCamera` maps to
+`InitFunction_0F1BC`, but the US routine starts at INIT `+0xF430`.
+
 ## Reading the TITLE overlays
 
 The [card and query names](../src/overlays/title_card.inc) describe behavior,
@@ -37,6 +51,18 @@ into different objects.
 The encoders write byte-swapped Shift-JIS halfwords, replacing unsupported characters
 with a space and reporting failure. The window builders remove old windows
 before adding prompts. TITLE2 also handles mode 15 with two fixed rectangles.
+
+## Reading level and object modules
+
+In `src/missions`, `arena_player.inc` and `jungle_hooks.inc` map callback
+roles to the original FOG labels. Each level has its own address space.
+For example, the two ARENA1 respawn helpers run at different times:
+`MultiPlayerDoDeath` queues `ArenaPrepareRespawn` but calls
+`ArenaResetPlayerState` directly.
+
+The `.inc` files in `src/bnr` describe partial records used by multiple
+functions in the same object module. Keep each function's unit marker;
+the BNR verifier checks the module at both relocation bases.
 
 ## Editing a module
 

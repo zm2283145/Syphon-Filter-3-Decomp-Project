@@ -1952,6 +1952,7 @@ void EGSDisplaySortFogScrim(int32_t x, int32_t z, int32_t overlayMode,
 }
 
 /* SF3 unit: sf3_draw_object_table | sf_func_80014054 */
+#include "sf3/main_names.h"
 /* SF3 MAIN 0x80014054 (516 bytes). Walks the active object table, culls each nearby object against the view (skipping it
  * and clearing its model draw bits when it fails), submits the rest for drawing and returns the number of 40-byte
  * packets emitted. mode selects type-3 objects only, or everything except them. */
@@ -1971,7 +1972,7 @@ void func_80013AF0(int32_t a);
 void func_8009B56C(Pair *in, Out *out);
 uint8_t func_8001896C(Out *out, int32_t a, int32_t b);
 void func_8001FD38(Obj *o, int32_t a);
-uint16_t sf_func_80014054(uint8_t mode, int32_t arg) {
+uint16_t DisplayDrawObjectTable(uint8_t mode, int32_t arg) {
     uint8_t *start = GsOUT_PACKET_P;
     Pair in;
     Out out;
@@ -2453,6 +2454,7 @@ void EGSDisplayFlush(void)
 }
 
 /* SF3 unit: sf_func_800150a0 | sf_func_800150A0 */
+#include "sf3/main_names.h"
 /* sf_func_800150A0 (SF3 US 0x800150A0, 524 bytes; no SF1/SF2 name found - address name).
  * Flash-box helper: takes the current display area D_80121A14, clamps the two signed sizes at D_80121E68[1]/[2]
  * to >= 0 and to at most 80 x 40, centres a (2*w) x (2*h) rectangle on the 384 x 240 screen (moved to the other
@@ -2470,7 +2472,7 @@ typedef struct { uint32_t tag; uint32_t code[2]; } SfDrArea;
 typedef struct { uint32_t tag; uint8_t r0, g0, b0, code; int16_t x0, y0, w, h; } SfTile;
 typedef struct { uint32_t pad0; uint32_t *ot; } SfDispBuf;
 
-void sf_func_800150A0(void)
+void DisplayDrawFlashBox(void)
 {
     extern SfDispBuf *D_80121A08, *D_80121A0C;
     extern int32_t D_80121A10;
@@ -2547,6 +2549,7 @@ void sf_func_800150A0(void)
     }
 }
 /* SF3 unit: egs_display_draw | EGSDisplayDraw */
+#include "sf3/main_names.h"
 #include <stdint.h>
 
 /* EGSDisplayDraw 0x800152AC (1,488 B; SF2 name of the twin SF2 0x80014EF8, shape 0.945). Per-frame display draw: optional
@@ -2592,7 +2595,7 @@ extern SfDrawPacket gDrawAreaPackets[], gDrawOffsetPackets[];
 extern SfDrawOt *D_80121A08, *D_80121A0C;
 extern int32_t D_80121A10;
 extern void DrawSync(int32_t);
-extern void sf_func_800150A0(void);
+extern void DisplayDrawFlashBox(void);
 extern void ResetGraph(int32_t);
 extern void GsSwapDispBuff(void);
 extern void PlayerExitSniperMode(void);
@@ -2626,7 +2629,7 @@ int32_t EGSDisplayDraw(void)
 
     if (gDisplayFrameCounter > 0 && gDisplayFrameCounter != 0x7FFFFFFF && (gCameraArray[0].flags & 0x20)) {
         DrawSync(0);
-        sf_func_800150A0();
+        DisplayDrawFlashBox();
     }
     ResetGraph(1);
     DrawSync(0);

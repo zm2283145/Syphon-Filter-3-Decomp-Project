@@ -1124,23 +1124,7 @@ void SF3ObjParaHandleActorMessage(uint8_t *msg)
 
 /* SF3 unit: obj_para_read_route | SF3ObjParaReadRoutePoint */
 #include <stdint.h>
-
-typedef struct {
-    int16_t v[3];
-    int16_t pad;
-} ParaPoint8;
-
-typedef struct {
-    int16_t v[3];
-    int16_t flags;
-    int8_t next;
-    uint8_t pad[3];
-} ParaPoint12;
-
-typedef struct {
-    int32_t count;
-    const ParaPoint8 *points;
-} ParaPath8;
+#include "para_route.inc"
 
 void SF3ObjParaReadRoutePoint(const void *path, int32_t mode, int32_t index, volatile int32_t *out)
 {
@@ -1148,7 +1132,7 @@ void SF3ObjParaReadRoutePoint(const void *path, int32_t mode, int32_t index, vol
 
     __asm__ ("" : "=r"(base) : "0"(base));
     switch (mode) {
-    case 1: {
+    case PARA_ROUTE_INDEXED: {
         const ParaPath8 *p = base;
         const ParaPoint8 * volatile const *points = &p->points;
         out[0] = (*points)[index].v[0];
@@ -1158,7 +1142,7 @@ void SF3ObjParaReadRoutePoint(const void *path, int32_t mode, int32_t index, vol
         out[2] = (*points)[index].v[2];
         break;
     }
-    case 2: {
+    case PARA_ROUTE_LINKED: {
         const ParaPoint12 *p = base;
         int32_t *output = (int32_t *)out;
         output[0] = p[index].v[0];
@@ -1173,26 +1157,16 @@ void SF3ObjParaReadRoutePoint(const void *path, int32_t mode, int32_t index, vol
 
 /* SF3 unit: obj_para_next_route | SF3ObjParaNextRoutePoint */
 #include <stdint.h>
-
-typedef struct {
-    int32_t count;
-} ParaPath8;
-
-typedef struct {
-    int16_t v[3];
-    int16_t flags;
-    int8_t next;
-    uint8_t pad[3];
-} ParaPoint12;
+#include "para_route.inc"
 
 int32_t SF3ObjParaNextRoutePoint(const void *path, int32_t mode, int32_t index)
 {
     switch (mode) {
-    case 1:
+    case PARA_ROUTE_INDEXED:
         if (index != ((const ParaPath8 *)path)->count - 1)
             return index + 1;
         break;
-    case 2:
+    case PARA_ROUTE_LINKED:
         return ((const ParaPoint12 *)path)[index].next;
     }
     return -1;

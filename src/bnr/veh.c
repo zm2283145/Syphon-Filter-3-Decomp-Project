@@ -392,45 +392,23 @@ void SF3ObjVehDispatch132(uint8_t *raw)
 
 /* SF3 unit: obj_veh_display_mode | SF3ObjVehSetDisplayMode */
 #include <stdint.h>
-
-typedef struct {
-    uint8_t pad00[10];
-    uint8_t flags;
-} VehicleDisplay;
-
-typedef struct {
-    uint8_t pad00[4];
-    uint32_t flags;
-    VehicleDisplay *display;
-} VehicleObject;
+#include "vehicle.inc"
 
 extern void EGSAnimShowDetailDef(VehicleDisplay *display);
 
 void SF3ObjVehSetDisplayMode(VehicleObject *object, uint32_t mode)
 {
-    uint32_t flags = object->flags;
+    uint32_t flags = object->state;
     VehicleDisplay *display = object->display;
 
-    object->flags = (flags & ~0xf00u) | ((mode << 8) & 0xf00u);
+    object->state = (flags & ~(uint32_t)VEH_DISPLAY_MASK) | ((mode << VEH_DISPLAY_SHIFT) & VEH_DISPLAY_MASK);
     if (display->flags & 8)
         EGSAnimShowDetailDef(display);
 }
 
 /* SF3 unit: obj_veh_update_health_tier | SF3ObjVehUpdateHealthTier */
 #include <stdint.h>
-
-typedef struct {
-    uint8_t reserved[6];
-    uint16_t maximum;
-    int16_t current;
-} VehicleHealth;
-
-typedef struct {
-    uint32_t reserved;
-    uint32_t state;
-    uint8_t padding[16];
-    const VehicleHealth *health;
-} VehicleObject;
+#include "vehicle.inc"
 
 struct VehicleSpawnObject;
 extern void SF3ObjVehSpawnLinkedFire(struct VehicleSpawnObject *);
@@ -455,8 +433,9 @@ void SF3ObjVehUpdateHealthTier(uint8_t *vehicle, int32_t unusedKind)
     else
         tier = current < twoThirds;
     state = object->state;
-    if (tier != (int32_t)((state & 0xF00) >> 8)) {
-        object->state = (state & ~0xF00u) | ((uint32_t)tier << 8);
+    /* Spawn fire on entry to the middle tier, not on every update. */
+    if (tier != (int32_t)((state & VEH_DISPLAY_MASK) >> VEH_DISPLAY_SHIFT)) {
+        object->state = (state & ~(uint32_t)VEH_DISPLAY_MASK) | ((uint32_t)tier << VEH_DISPLAY_SHIFT);
         if (tier == 1)
             SF3ObjVehSpawnLinkedFire((struct VehicleSpawnObject *)object);
     }
@@ -464,11 +443,7 @@ void SF3ObjVehUpdateHealthTier(uint8_t *vehicle, int32_t unusedKind)
 
 /* SF3 unit: obj_veh_mode_allowed | SF3ObjVehModeAllowed */
 #include <stdint.h>
-
-typedef struct {
-    uint8_t reserved[2];
-    int16_t id;
-} VehicleObject;
+#include "vehicle.inc"
 
 typedef struct {
     uint8_t reserved[74];
@@ -510,11 +485,7 @@ void SF3ObjVehClearPartDamage(uint8_t *part, void *arg)
 
 /* SF3 unit: obj_veh_destroy | SF3ObjVehDestroy */
 #include <stdint.h>
-
-typedef struct {
-    uint8_t reserved[2];
-    int16_t id;
-} VehicleObject;
+#include "vehicle.inc"
 
 extern uint8_t *gameObjectsInfo;
 extern VehicleObject **gGobjArray;
@@ -554,22 +525,7 @@ lookup:
 
 /* SF3 unit: obj_veh_destroy_nearby | SF3ObjVehDestroyNearby */
 #include <stdint.h>
-
-typedef struct {
-    int32_t axes[4];
-} Position;
-
-typedef struct {
-    uint8_t reserved[8];
-    int16_t health;
-} VehicleDamageState;
-
-typedef struct {
-    uint8_t reserved[12];
-    const Position *position;
-    uint8_t reserved2[8];
-    const VehicleDamageState *damage;
-} VehicleObject;
+#include "vehicle.inc"
 
 extern int32_t EGSGeometry_GetFuzzyDistancePoint2Point(const int32_t *, const int32_t *, int32_t *);
 extern void DamageGOBJDestroy(void *, void *, int16_t);
@@ -580,7 +536,7 @@ void SF3ObjVehDestroyNearby(VehicleObject *vehicle, void *owner, const int32_t *
     int32_t distance;
 
     EGSGeometry_GetFuzzyDistancePoint2Point(origin.axes, position, &distance);
-    if (distance <= 640 && vehicle->damage->health > 0)
+    if (distance <= 640 && vehicle->health->current > 0)
         DamageGOBJDestroy(vehicle, owner, 18);
 }
 
@@ -797,12 +753,7 @@ void SF3ObjVehCrash(uint8_t *obj, int32_t path, int32_t attackerId)
 
 /* SF3 unit: obj_veh_hide_callback | SF3ObjVehHideCallback */
 #include <stdint.h>
-
-typedef struct {
-    uint8_t flags;
-    uint8_t reserved;
-    int16_t id;
-} VehicleObject;
+#include "vehicle.inc"
 
 extern void SysPostMessage(int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t);
 
@@ -816,14 +767,10 @@ void SF3ObjVehHideCallback(VehicleObject *object)
 
 /* SF3 unit: obj_veh_hide_queue | SF3ObjVehHideAndQueue */
 #include <stdint.h>
+#include "vehicle.inc"
 
 /* The native BNR dispatcher supplies the module base in S7. */
 register const uint8_t *module __asm__("$23");
-
-typedef struct {
-    uint8_t reserved[2];
-    int16_t id;
-} VehicleObject;
 
 extern void ObjectVehicleAnimDisplayState(VehicleObject *, int32_t);
 extern void SysPostMessage(int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t);
@@ -918,11 +865,7 @@ void SF3ObjVehUpdatePath(uint8_t *gobj, int32_t path, uint32_t flags, uint8_t *r
 
 /* SF3 unit: obj_veh_stop_loop | SF3ObjVehStopLoop */
 #include <stdint.h>
-
-typedef struct {
-    uint8_t reserved[2];
-    int16_t id;
-} VehicleObject;
+#include "vehicle.inc"
 
 typedef struct {
     uint8_t reserved[42];
@@ -1380,24 +1323,13 @@ int32_t SF3ObjVehDrive(uint8_t *object, int32_t kind, uint32_t options, void *un
 
 /* SF3 unit: obj_veh_read_mode | SF3ObjVehReadMode */
 #include <stdint.h>
-
-typedef struct {
-    uint8_t pad00[8];
-    int16_t field08;
-} VehicleLink;
-
-typedef struct VehicleReadModeObject {
-    uint8_t pad00[4];
-    uint32_t flags;
-    uint8_t pad08[16];
-    VehicleLink *link;
-} VehicleObject;
+#include "vehicle.inc"
 
 int32_t SF3ObjVehReadMode(const VehicleObject *object, int32_t raw)
 {
-    int32_t mode = (object->flags & 0xf000) >> 12;
+    int32_t mode = (object->state & VEH_FIRE_MASK) >> VEH_FIRE_SHIFT;
 
-    if (!raw && object->link->field08 > 0 && mode >= 2)
+    if (!raw && object->health->current > 0 && mode >= 2)
         mode = 1;
     return mode;
 }
@@ -1627,12 +1559,7 @@ uint8_t SF3ObjVehEnableFire(uint8_t *object, int32_t mode)
 
 /* SF3 unit: obj_veh_disable_fire | SF3ObjVehDisableFire */
 #include <stdint.h>
-
-typedef struct {
-    uint8_t flags;
-    uint8_t reserved;
-    int16_t id;
-} VehicleObject;
+#include "vehicle.inc"
 
 extern int32_t SF3ObjVehReadMode(const VehicleObject *, int32_t);
 extern void ParticleFireHide(int16_t);
@@ -1664,11 +1591,7 @@ int32_t SF3ObjVehDisableFire(VehicleObject *object, int32_t raw)
 
 /* SF3 unit: obj_veh_start_fire_sound | SF3ObjVehStartFireSound */
 #include <stdint.h>
-
-typedef struct {
-    uint8_t reserved[38];
-    uint8_t kind;
-} VehicleObject;
+#include "vehicle.inc"
 
 extern uint8_t SF3ObjVehEnableFire(uint8_t *, int32_t);
 extern void ObjectSmallFireSndStart(VehicleObject *);
@@ -1680,8 +1603,8 @@ void SF3ObjVehStartFireSound(VehicleObject *object)
 
     if (SF3ObjVehEnableFire((uint8_t *)object, 2)) {
         kind = object->kind;
-        if (kind != 7) {
-            if (kind != 17)
+        if (kind != VEH_FIRE_SILENT_KIND) {
+            if (kind != VEH_FIRE_MEDIUM_KIND)
                 ObjectSmallFireSndStart(object);
             else
                 ObjectMedFireSndStart(object);
@@ -1691,11 +1614,7 @@ void SF3ObjVehStartFireSound(VehicleObject *object)
 
 /* SF3 unit: obj_veh_stop_fire_sound | SF3ObjVehStopFireSound */
 #include <stdint.h>
-
-typedef struct {
-    uint8_t reserved[38];
-    uint8_t kind;
-} VehicleObject;
+#include "vehicle.inc"
 
 extern int32_t SF3ObjVehDisableFire(VehicleObject *, int32_t);
 extern void ObjectSmallFireSndStop(VehicleObject *);
@@ -1707,8 +1626,8 @@ void SF3ObjVehStopFireSound(VehicleObject *object)
 
     if ((uint8_t)SF3ObjVehDisableFire(object, 2)) {
         kind = object->kind;
-        if (kind != 7) {
-            if (kind != 17)
+        if (kind != VEH_FIRE_SILENT_KIND) {
+            if (kind != VEH_FIRE_MEDIUM_KIND)
                 ObjectSmallFireSndStop(object);
             else
                 ObjectMedFireSndStop(object);
@@ -1941,10 +1860,7 @@ void SF3ObjVehDestroyContact(void *vehicle, void *target)
 
 /* SF3 unit: obj_veh_post_nearby | SF3ObjVehPostNearby */
 #include <stdint.h>
-
-typedef struct {
-    int32_t axes[4];
-} Position;
+#include "vehicle.inc"
 
 typedef struct {
     uint8_t reserved[8];

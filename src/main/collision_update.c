@@ -226,6 +226,7 @@ void iCollisionGobjHandleLowCeiling(uint8_t *gobj)
 }
 
 /* SF3 unit: sf3_segment_plane_update | sf_func_80094670 */
+#include "sf3/main_names.h"
 #include "sf3/path_update.h"
 
 /* SF3 MAIN 0x80094670 (792 bytes). Unnamed in the SF2 prototype map. Fresh C from the SF3 disassembly: updates a
@@ -261,7 +262,7 @@ void func_800231BC(VECTOR *v, int32_t *out);
 int32_t func_80010698(int32_t a, int32_t b);
 int32_t func_800B2048(VECTOR *n, void *box);
 
-void sf_func_80094670(void *unused, Owner *owner, Seg *seg, uint8_t test, VECTOR *ref)
+void CollisionUpdatePlaneSegment(void *unused, Owner *owner, Seg *seg, uint8_t test, VECTOR *ref)
 {
     VECTOR a;
     VECTOR b;

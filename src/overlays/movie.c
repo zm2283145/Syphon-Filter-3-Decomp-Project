@@ -213,6 +213,15 @@ set_decoded_size:
  * +0x404 from SF2); data names by the SF2 movie.data layout (+0x3E0).
  * Rebuilt from SF3 retail; assembled with --expand-div like the other
  * divide-checking MOVIE routines. */
+#include "movie_stream.inc"
+
+enum { MOVIE_VIDEO_SECTOR = 0x8001, MOVIE_POLL_LIMIT = 300000 };
+
+#ifdef SF_PS1_MATCHING
+#define movieFrameLimit D_8014AF24
+#define moviePreviousFrame D_8014AF28
+#endif
+
 typedef struct {
     unsigned short id;
     unsigned short type;
@@ -221,50 +230,42 @@ typedef struct {
     unsigned long frameCount;
 } StHeader;
 
-typedef struct {
-    unsigned char loc[4];
-    unsigned int size;
-    int end;
-    unsigned char startLoc[4];
-} MovieStream;
-
-extern MovieStream *gMovieFile;
-extern int gEndFrameNumber;
 extern unsigned int gMovieFrameNumber;
 extern unsigned char gMovieJustOpenedFlag;
 extern unsigned char gEndOfMovieFlag;
-extern unsigned int D_8014AF24;
-extern unsigned int D_8014AF28;
+extern unsigned int movieFrameLimit;
+extern unsigned int moviePreviousFrame;
 extern int StGetNext(unsigned long **addr, StHeader **header);
 
 int movieGetFrameFromStream(unsigned long **addr, StHeader **header)
 {
-    unsigned int i;
-    int r;
+    unsigned int polls;
+    int status;
     unsigned int frame;
-    unsigned int limit = 300000;
+    unsigned int limit = MOVIE_POLL_LIMIT;
 
-    if (D_8014AF28 == D_8014AF24 && gMovieJustOpenedFlag == 0)
+    /* The limit is inclusive. Stop before polling for the following frame. */
+    if (moviePreviousFrame == movieFrameLimit && gMovieJustOpenedFlag == 0)
         gEndOfMovieFlag = 1;
     if (gEndOfMovieFlag == 0) {
-        r = 1;
-        i = 0;
-        while (r == 1) {
-            if (i++ >= limit)
+        status = 1;
+        polls = 0;
+        while (status == 1) {
+            if (polls++ >= limit)
                 break;
-            r = StGetNext(addr, header);
+            status = StGetNext(addr, header);
         }
-        if (r == 1 || (*header)->type != 0x8001 || (*header)->secCount != 0)
+        if (status == 1 || (*header)->type != MOVIE_VIDEO_SECTOR || (*header)->secCount != 0)
             gEndOfMovieFlag = 1;
         if (gEndOfMovieFlag == 0) {
             if (gMovieJustOpenedFlag == 0) {
                 frame = (*header)->frameCount;
-                if (D_8014AF24 < frame || D_8014AF28 >= frame)
+                if (movieFrameLimit < frame || moviePreviousFrame >= frame)
                     gEndOfMovieFlag = 1;
             } else if (gEndFrameNumber > 0) {
-                D_8014AF24 = gEndFrameNumber;
+                movieFrameLimit = gEndFrameNumber;
             } else {
-                D_8014AF24 = gMovieFile->size / ((*header)->nSectors << 11);
+                movieFrameLimit = gMovieFile->sizeBytes / ((*header)->nSectors << MOVIE_SECTOR_SHIFT);
             }
         }
     }
@@ -272,7 +273,8 @@ int movieGetFrameFromStream(unsigned long **addr, StHeader **header)
         frame = (*header)->frameCount;
     else
         frame = 0;
-    D_8014AF28 = frame;
+    /* The caller checks gEndOfMovieFlag, not the return value, for EOF. */
+    moviePreviousFrame = frame;
     gMovieFrameNumber = frame;
     return 0;
 }
@@ -319,7 +321,7 @@ int32_t movieStartDCTDecompressAndDrawFrame(uint32_t *input, uint32_t size, int3
  * SYPHON.MAP counterpart movieDrawDecodedStripOfMovieFrame (MOVIE map slot,
  * SF3 +0x404 from SF2), the DecDCTout callback installed by MovieOpen.
  * Rebuilt from SF3 retail; D_8014619C lies outside the MOVIE data block. */
-typedef struct MovieRect { short x, y, w, h; } MovieRect;
+#include "movie_rect.inc"
 extern int gMovieColorMode;
 extern int D_8014619C;
 extern MovieRect gMovieDrawArea;
@@ -345,6 +347,7 @@ void movieDrawDecodedStripOfMovieFrame(void)
         DrawSync(0);
         gEndOfFrameFlag = 1;
     }
+    /* Upload the completed strip while the decoder fills the other buffer. */
     gDecodedDataBufferIndex = gDecodedDataBufferIndex == 0;
     LoadImage(gStripOfMovieDrawArea, gDecodedDataBuffer[gDecodedDataBufferIndex]);
     gStripOfMovieDrawArea->x += gStripOfMovieDrawArea->w;
@@ -355,11 +358,10 @@ void movieDrawDecodedStripOfMovieFrame(void)
  * Ported from the SF2 reconstruction in src/recovered/movie_overlay_ovlb2.c (MIT). */
 #include "sf2/recovered.h"
 
+#include "movie_rect.inc"
+
 int32_t movieStepA_GetFrame(void)
 {
-    struct MovieRect {
-        int16_t x, y, w, h;
-    };
     extern uint8_t gEndOfMovieFlag;
     extern uint8_t gMovieJustOpenedFlag;
     extern int32_t gMovieMinXOnScreen;
@@ -413,11 +415,11 @@ close:
  * Ported from the SF2 reconstruction in src/recovered/movie_overlay_ovlb2.c (MIT). */
 #include "sf2/recovered.h"
 
+#include "movie_rect.inc"
+
 int32_t movieStepB_DrawFrame(void)
 {
-    struct MovieRect {
-        int16_t x, y, w, h;
-    } clip;
+    MovieRect clip;
     extern int32_t gMovieMinXOnScreen;
     extern int32_t gMovieMinYOnScreen;
     extern struct MovieRect gMovieDrawArea;
@@ -479,18 +481,10 @@ int32_t MovieSetStreamBufferNumSectors(int32_t sector_count)
  * the existing SF3 caller symbol tables (config); SF2 MovieOpen is a 624-byte
  * relative, so this body is rebuilt from SF3 retail rather than ported.
  * Data names follow the SF2 movie.data layout (+0x3E0). */
-typedef struct { unsigned char minute, second, sector, track; } CdlLOC;
-
-typedef struct {
-    CdlLOC loc;
-    int size;
-    int end;
-    CdlLOC startLoc;
-} MovieStream;
+#include "movie_stream.inc"
 
 extern MovieStream gMovieFileFake;
-extern MovieStream *gMovieFile;
-extern int gMovieMinXOnScreen, gMovieMinYOnScreen, gEndFrameNumber;
+extern int gMovieMinXOnScreen, gMovieMinYOnScreen;
 extern int gEndOfMovieCallbackFunction, gUserSpecifiedBufferRemaining;
 extern int gUserSpecifiedBufferSizeRemaining;
 extern int gRingBuffer, gRingBufferNumSectors, gPartlyDecodedDataBufferIndex;
@@ -519,8 +513,8 @@ int MovieOpen(int startSector, int endSector, int minX, int minY, int endFrame,
     gMovieFile = &gMovieFileFake;
     CdIntToPos(startSector, &gMovieFileFake.loc);
     CdIntToPos(startSector, &gMovieFileFake.startLoc);
-    gMovieFileFake.end = endSector;
-    gMovieFileFake.size = (endSector - startSector) << 11;
+    gMovieFileFake.endSector = endSector;
+    gMovieFileFake.sizeBytes = (endSector - startSector) << MOVIE_SECTOR_SHIFT;
     if (minX < 0 || minY < 0)
         return 1;
     if (gMovieOpenFlag != 0) {
@@ -549,8 +543,8 @@ int MovieOpen(int startSector, int endSector, int minX, int minY, int endFrame,
     DecDCTvlcBuild3();
     pos = gUserSpecifiedBufferRemaining;
     gRingBuffer = pos;
-    gUserSpecifiedBufferRemaining = pos + (gRingBufferNumSectors << 11);
-    gUserSpecifiedBufferSizeRemaining -= gRingBufferNumSectors << 11;
+    gUserSpecifiedBufferRemaining = pos + (gRingBufferNumSectors << MOVIE_SECTOR_SHIFT);
+    gUserSpecifiedBufferSizeRemaining -= gRingBufferNumSectors << MOVIE_SECTOR_SHIFT;
     if (gUserSpecifiedBufferSizeRemaining < 0) {
         MovieClose();
         return 0x1F;

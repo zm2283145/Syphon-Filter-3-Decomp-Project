@@ -360,6 +360,8 @@ extern SfAddress sf3_sound_transfer_callback;
 extern SfAddress sf3_sound_bank_head;
 extern SfAddress gMIDIListHead;
 
+enum { SF_STREAM_SLOT_COUNT = 30, SF_STREAM_FREE = -1, SF_STREAM_BUSY = 0 };
+
 typedef struct SfStreamRequestView {
     SfAddress destination;
     uint32_t sector, sectors;
@@ -367,12 +369,12 @@ typedef struct SfStreamRequestView {
     SfAddress dispatch;
     SfAddress completion;
     uint32_t context;
-    int32_t marker_1c;
+    int32_t availability;
 } SfStreamRequestView;
 
 typedef struct SfStreamPoolSlotView {
     SfStreamRequestView request;
-    int32_t index_20;
+    int32_t slotIndex;
 } SfStreamPoolSlotView;
 
 void InitStreamRequests(void);
@@ -527,8 +529,8 @@ _Static_assert(offsetof(SfMidiNode, next) == 12, "MIDI node next offset");
 _Static_assert(offsetof(SfStreamRequestView, completion) == 0x14, "stream completion offset");
 _Static_assert(offsetof(SfStreamRequestView, context) == 0x18, "stream context offset");
 _Static_assert(offsetof(SfStreamRequestView, dispatch) == 0x10, "stream dispatch offset");
-_Static_assert(offsetof(SfStreamRequestView, marker_1c) == 0x1c, "stream marker offset");
-_Static_assert(offsetof(SfStreamPoolSlotView, index_20) == 0x20, "stream slot index offset");
+_Static_assert(offsetof(SfStreamRequestView, availability) == 0x1c, "stream availability offset");
+_Static_assert(offsetof(SfStreamPoolSlotView, slotIndex) == 0x20, "stream slot index offset");
 _Static_assert(sizeof(SfStreamPoolSlotView) == 36, "stream slot stride");
 _Static_assert(offsetof(SfListNode, next) == 8, "list next offset");
 _Static_assert(sizeof(SfTextGlyphView) == 16, "text glyph stride");

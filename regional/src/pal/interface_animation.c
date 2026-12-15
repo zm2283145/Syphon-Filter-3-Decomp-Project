@@ -1,4 +1,5 @@
 /* SF3 unit: sf_func_8006089c | sf_func_8006089C */
+#include "sf3/main_names.h"
 /* PAL adaptation of src/recovered/sf_func_8006089c.c. Address notes below refer to US. */
 #include "sf3/recovered.h"
 
@@ -21,7 +22,7 @@ static inline int32_t atMost(int32_t value, int32_t high)
  * plays sound 35 / deletes doodads, then sizes the 28-line reticle and the four corner brackets from the factor and
  * publishes the inner half extents to D_80121E6A/D_80121E6C. Fresh C (claude match-main rounds 11-13).
  */
-int32_t sf_func_8006089C(uint8_t *iface, uint8_t show)
+int32_t InterfaceAnimateMode5Reticle(uint8_t *iface, uint8_t show)
 {
 #define WORD(p, n) (*(int32_t *)((p) + (n)))
 #define XY(x, y) ((uint16_t)(x) | ((uint32_t)(y) << 16))

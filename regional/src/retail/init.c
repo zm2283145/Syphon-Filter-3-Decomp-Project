@@ -1,4 +1,5 @@
 /* SF3 unit: init_function_04198 | InitFunction_04198 */
+#include "sf3/init_names.h"
 /* PAL adaptation of src/recovered/init_function_04198.c. Address notes refer to the US source. */
 #include <stdint.h>
 
@@ -27,7 +28,7 @@ typedef struct {
     char *objectives[2];
 } SfInitBriefing;
 
-void InitFunction_04198(void)
+void InitMissionBriefing(void)
 {
     extern int32_t InitGlobal_80117478[];
     extern SfInitBriefing *menuValues_80122318;

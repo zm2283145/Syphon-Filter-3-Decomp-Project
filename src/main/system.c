@@ -307,6 +307,7 @@ void SysInit(uint8_t mode)
 }
 
 /* SF3 unit: sf3_game_frame_update | sf_func_8002B138 */
+#include "sf3/main_names.h"
 typedef int int32_t; typedef short int16_t; typedef unsigned short uint16_t; typedef unsigned char uint8_t;
 #include "sf3/scratchpad.h"
 
@@ -367,7 +368,7 @@ void func_800357D4(int32_t p);
 void func_80031A48(void);
 void func_800B1F94(void);
 
-void sf_func_8002B138(void)
+void GameUpdateFrameTasks(void)
 {
     int32_t i;
     int32_t n;

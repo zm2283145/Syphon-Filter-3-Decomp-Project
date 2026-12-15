@@ -1,4 +1,5 @@
 /* SF3 unit: sort_hmds | SortHMDs */
+#include "sf3/main_names.h"
 #include <stdint.h>
 #include "sf3/gte.h"
 
@@ -135,7 +136,7 @@ extern void AddPrim(void *ot, void *p);
 extern void DoSortHMD(void *hmd, int key, uint32_t *ot, SfHmdObj *obj);
 extern int GobjClampByInfoField2(SfHmdOwner *gobj, int value, int offset);
 extern void GsSortOt(SfHmdOT *src, SfHmdOT *dst);
-extern void sf_func_80016BD4(SfHmdCamera *camera);
+extern void LightingUpdatePointLights(SfHmdCamera *camera);
 static inline int SfMin(int a, int b)
 {
     if (a > b)
@@ -423,7 +424,7 @@ void SortHMDs(SfHmdCamera *camera, SfHmdList *list, int otIndex)
             gPointSourceCount = c + 1;
             D_80123340[c].obj = D_801259E4[fogStart];
         }
-        sf_func_80016BD4(camera);
+        LightingUpdatePointLights(camera);
     }
 }
 /* SF3 unit: display_register_infrared_model | EGSDisplayRegisterInfraredModel */

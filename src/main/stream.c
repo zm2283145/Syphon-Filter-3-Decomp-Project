@@ -9,9 +9,9 @@ void InitStreamRequests(void)
     sf3_current_stream_request = 0;
     sf3_stream_run_head = 0;
     sf3_stream_pause_head = 0;
-    for (index = 0; index < 30; ++index) {
-        sf3_stream_requests[index].request.marker_1c = -1;
-        sf3_stream_requests[index].index_20 = index;
+    for (index = 0; index < SF_STREAM_SLOT_COUNT; ++index) {
+        sf3_stream_requests[index].request.availability = SF_STREAM_FREE;
+        sf3_stream_requests[index].slotIndex = index;
     }
 }
 
@@ -29,6 +29,8 @@ SfStreamRequestView *StreamRequest(SfAddress destination, uint32_t sector,
     SfListNode *last = 0;
     SfStreamRequestView *request;
     int32_t index;
+    /* Only the active queue participates in duplicate detection. The
+     * destination and context identify a request, not the sector range. */
     while (node) {
         SfStreamRequestView *existing =
             (SfStreamRequestView *)(uintptr_t)node->value;
@@ -38,8 +40,8 @@ SfStreamRequestView *StreamRequest(SfAddress destination, uint32_t sector,
         node = (SfListNode *)(uintptr_t)last->next;
     }
     request = 0;
-    for (index = 0; index < 30; ++index) {
-        if (sf3_stream_requests[index].request.marker_1c != 0) {
+    for (index = 0; index < SF_STREAM_SLOT_COUNT; ++index) {
+        if (sf3_stream_requests[index].request.availability != SF_STREAM_BUSY) {
             request = &sf3_stream_requests[index].request;
             request->destination = destination;
             request->sector = sector;
@@ -47,7 +49,7 @@ SfStreamRequestView *StreamRequest(SfAddress destination, uint32_t sector,
             request->context = context;
             request->dispatch = (SfAddress)(uintptr_t)done;
             request->completion = 0;
-            request->marker_1c = 0;
+            request->availability = SF_STREAM_BUSY;
             request->kind = kind;
             break;
         }
@@ -192,7 +194,7 @@ void FlushStreamReqList(SfAddress *list)
         SfStreamRequestView *request =
             (SfStreamRequestView *)(uintptr_t)node->value;
         EGSListRemove(list, node);
-        request->marker_1c = -1;
+        request->availability = SF_STREAM_FREE;
         node = next;
     }
 }
@@ -537,15 +539,15 @@ unpaused:
                         ((void (*)(SfStreamRequestView *))(uintptr_t)request->dispatch)(request);
                     goto dispatch_complete;
                 } else {
-                    register int32_t clearedMarker __asm__("$2") = -1;
+                    register int32_t freeSlot __asm__("$2") = SF_STREAM_FREE;
                     register SfAddress *removalQueue __asm__("$4") = &gStreamReqListPause;
                     register int32_t currentState __asm__("$3");
-                    BIND1(clearedMarker);
+                    BIND1(freeSlot);
                     BIND1(removalQueue);
                     request->kind = 0;
                     currentState = SYSTEM_STATE();
                     BIND1(currentState);
-                    request->marker_1c = clearedMarker;
+                    request->availability = freeSlot;
                     if (!currentState)
                         removalQueue = &gStreamReqListRun;
                     EGSListRemove(removalQueue, (SfListNode *)(uintptr_t)gCurrentStreamReq);
@@ -555,7 +557,7 @@ dispatch_complete:
                 {
                     EGSListRemove(SELECT_QUEUE, (SfListNode *)(uintptr_t)gCurrentStreamReq);
                     gCurrentStreamReq = 0;
-                    request->marker_1c = -1;
+                    request->availability = SF_STREAM_FREE;
                     request->kind = 0;
                 }
             } else {
@@ -670,7 +672,7 @@ void FlushStreamRequests(uint32_t context)
         if (request->context == context && request->dispatch !=
             (SfAddress)(uintptr_t)sf3_stream_ack_identity) {
             request->dispatch = (SfAddress)(uintptr_t)FlushedStreamCallback;
-            request->marker_1c = -1;
+            request->availability = SF_STREAM_FREE;
             sf3_current_stream_request = 0;
         }
     }
@@ -681,7 +683,7 @@ void FlushStreamRequests(uint32_t context)
         if (request->context == context) {
             EGSListRemove(sf3_stream_state[0] == 0 ?
                           &sf3_stream_run_head : &sf3_stream_pause_head, node);
-            request->marker_1c = -1;
+            request->availability = SF_STREAM_FREE;
         }
         node = next;
     }

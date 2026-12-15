@@ -603,12 +603,13 @@ typedef struct AgVec { int32_t vx, vy, vz, pad; } AgVec; typedef struct AgSVec {
 }
 
 /* SF3 unit: sf3_aim_stance_classify | sf_func_800A2684 */
+#include "sf3/main_names.h"
 /* SF3 MAIN 0x800A2684 (1152 bytes). Aim/stance classifier ported from the SF2 round 27 exact C sf_func_8009FD28
  * (Syphon-Filter-2-Decomp-Project 6c20bdf8): same instruction shape; SF3 moves the player weapon kind to +0xE4,
  * renumbers the excluded weapon kinds (0x13/0x14 -> 0x1D/0x1E, 0x16/0x17 -> 0x1F/0x20) and relocates the globals. */
 #include <stdint.h>
 
-int32_t sf_func_800A2684(uint8_t *ctx)
+int32_t AnimationClassifyAimStance(uint8_t *ctx)
 {
     auto inline uint32_t iBitArrayTestBits(uint32_t *bits, int32_t index)
     {
@@ -716,6 +717,7 @@ int32_t sf_func_800A2684(uint8_t *ctx)
 }
 
 /* SF3 unit: animate_process | AnimateProcess */
+#include "sf3/main_names.h"
 /*
  * Adapted from Syphon-Filter-2-Decomp-Project, src/recovered/sf2_animate_process.c,
  * blob 2322a2cb20245b60e737de4aee515c21cfd88737.
@@ -762,7 +764,7 @@ int32_t sf_func_800A2684(uint8_t *ctx)
 void AnimateProcess(int32_t mode)
 {
     extern volatile uint8_t mAnimateAimListInfo[];
-    extern int32_t sf_func_800A2684(uint8_t *);
+    extern int32_t AnimationClassifyAimStance(uint8_t *);
     extern void LOSGetGobjLOSTestPoint(uint8_t *, int32_t *);
     extern void PlayerEdgeGrabWithLeftHand(char *);
     extern void iAnimateGobjAim(uint8_t *);
@@ -818,7 +820,7 @@ void AnimateProcess(int32_t mode)
                     LOSGetGobjLOSTestPoint(ENTRY_PTR(24),
                                            (int32_t *)(mAnimateAimListInfo + offset + 24));
                 }
-                ready = (uint8_t)sf_func_800A2684(record);
+                ready = (uint8_t)AnimationClassifyAimStance(record);
                 if (ready != (uint32_t)one)
                     goto processed;
                 if (!ENTRY_BYTE(8)) {

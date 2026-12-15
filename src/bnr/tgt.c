@@ -292,31 +292,7 @@ void SF3ObjTgtShatter(Target *target, int32_t shooter)
 
 /* SF3 unit: obj_tgt_check_fall | SF3ObjTgtCheckFall */
 #include <stdint.h>
-
-typedef struct {
-    int32_t x, y, z, pad;
-} Vec;
-
-typedef struct {
-    uint8_t reserved[12];
-    int32_t *frame;
-} TargetAnim;
-
-typedef struct {
-    uint8_t reserved[32];
-    Vec position;
-} TargetMotion;
-
-typedef struct {
-    uint8_t flags;
-    uint8_t reserved1;
-    uint16_t id;
-    uint8_t reserved2[4];
-    TargetAnim *anim;
-    TargetMotion *motion;
-    uint8_t reserved3[23];
-    uint8_t controls;
-} TargetObject;
+#include "target_path.inc"
 
 extern uint32_t gExeTick;
 extern int32_t gExploDir[];
@@ -530,21 +506,7 @@ void SF3ObjTgtApplyDamage(uint8_t *target, int32_t reason, int32_t source)
 
 /* SF3 unit: obj_tgt_advance_path | SF3ObjTgtAdvancePath */
 #include <stdint.h>
-
-typedef struct {
-    uint8_t reserved[12];
-    int32_t *frame;
-} TargetAnim;
-
-typedef struct {
-    uint8_t flags;
-    uint8_t reserved1;
-    uint16_t id;
-    uint8_t reserved2[4];
-    TargetAnim *anim;
-    uint8_t reserved3[27];
-    uint8_t controls;
-} TargetObject;
+#include "target_path.inc"
 
 extern uint32_t gExeTick;
 extern int32_t gExploDir[];

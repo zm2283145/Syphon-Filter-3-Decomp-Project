@@ -817,6 +817,7 @@ void iCollisionGetIntersectSphere2Face(uint8_t *info)
 }
 
 /* SF3 unit: collision_gobj_stiff_detector_2faces | CollisionGobjStiffDetector2Faces */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
 static inline int32_t iCollisionMax(int32_t a, int32_t b)
@@ -833,7 +834,7 @@ static inline int32_t SfSd2BitTest(uint32_t *bits, int32_t index) { uint32_t tag
     /* FORCED: two single-use locals that only reorder: 'stepUp' (radius10 / 4096 + 83, otherwise fold reassociates the +83) and 'top' (height + 48 in the non-tall arm, otherwise fold computes radius + 48 first) */
     extern SfSd2Vec iCollisionZeroVector;
     extern void iCollisionSetUpBox(SfSd2Vec *pos, int32_t radius, int32_t y_min, int32_t y_max, SfSd2Vec *move, int32_t pad_xz, int32_t pad_y, int32_t *box);
-    extern uint8_t *sf_func_800B9C64(SfSd2Gobj *gobj);
+    extern uint8_t *CollisionBuildFloorQuad(SfSd2Gobj *gobj);
     extern void iFaceCollisionFirstPass_Human(int32_t *box, uint8_t *list, int32_t y_max, int32_t y_min);
     extern void iCollisionGetIntersectSphere2Face(SfSd2Info *info);
     extern uint8_t iCollisionAddFaceToList(uint8_t **objects, int32_t *count, SfSd2Info *info, SfSd2Gobj *gobj);
@@ -885,7 +886,7 @@ static inline int32_t SfSd2BitTest(uint32_t *bits, int32_t index) { uint32_t tag
         tall = 1;
     }
     *count = 0;
-    faces = sf_func_800B9C64(gobj);
+    faces = CollisionBuildFloorQuad(gobj);
     if (!SfSd2Crouch(gobj)) {
         radius = det->radius;
         pos = det->pos;

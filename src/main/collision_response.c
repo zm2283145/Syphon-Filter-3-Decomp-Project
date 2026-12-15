@@ -1,4 +1,5 @@
 /* SF3 unit: sf3_object_floor_quad | sf_func_800B9C64 */
+#include "sf3/main_names.h"
 /* SF3 MAIN 0x800B9C64 (1200 bytes). Builds a one-face 512x512 floor quad under an object for collision: if the
  * object's gobj passes the state-bit checks and it has a floor, the static face (normal 0,0x1000,0) is linked up and its four
  * vertices are placed +/-0x100 around the object's position at the floor height. Otherwise returns arg->ent->f28. */
@@ -27,7 +28,7 @@ extern Face D_80140958[];
 extern SVECTOR D_80140988[][4];
 extern uint8_t D_80122780[1];
 
-void *sf_func_800B9C64(Arg *arg)
+void *CollisionBuildFloorQuad(Arg *arg)
 {
     auto inline uint32_t testBit(uint32_t *bits, int32_t bit);
     inline uint32_t testBit(uint32_t *bits, int32_t bit)

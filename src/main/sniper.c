@@ -625,6 +625,7 @@ void SniperCheckHits(uint8_t *gobj, int32_t weapon)
     }
 }
 /* SF3 unit: sf_func_8004aaf0 | sf_func_8004AAF0 */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
 /* SF3 MAIN 0x8004AAF0 (408 bytes). sf_func_8004AAF0: no attested name (static helper; the SF2 project calls its twin
@@ -636,7 +637,7 @@ void SniperCheckHits(uint8_t *gobj, int32_t weapon)
  * vector per +1948) are equal, projects the camera frame position onto the plane through the camera target along the
  * frame's view axis (EGSGeometry_PointProjectOnPlane); otherwise falls back to LOSGetGobjLOSTestPoint. The frame Y is
  * negated after the Z read, which keeps retail's two stores of pos.y */
-void sf_func_8004AAF0(uint8_t *gobj, uint8_t *camera, int32_t *out)
+void SniperGetLineOfSightPoint(uint8_t *gobj, uint8_t *camera, int32_t *out)
 {
     struct vec4 { int32_t x, y, z, w; };
     struct line { struct vec4 p, d; };
@@ -679,6 +680,7 @@ void sf_func_8004AAF0(uint8_t *gobj, uint8_t *camera, int32_t *out)
 }
 
 /* SF3 unit: sniper_check_los | SniperCheckLOS */
+#include "sf3/main_names.h"
 #include <stdint.h>
 
 /* SniperCheckLOS (SF3 0x8004AC88): SF2 SniperCheckLOS (SF2 0x80049940, claude/sf2 round 29) adapted to SF3.
@@ -744,7 +746,7 @@ extern int32_t losResultCount;
 extern int32_t losResultGobjs[];
 extern SfSlHit *losResultHits[];
 extern void LOSGetGobjLOSTestPoint(uint8_t *gobj, SfSlVec *point);
-extern void sf_func_8004AAF0(uint8_t *gobj, uint8_t *camera, SfSlVec *out);
+extern void SniperGetLineOfSightPoint(uint8_t *gobj, uint8_t *camera, SfSlVec *out);
 extern int32_t _LOSPointAlongAngleDirectionYXZ(SfSlRequest *req);
 extern int32_t _LOSPointAlongDirection(SfSlRequest *req);
 extern void AnimateGobjRequestAim(uint8_t *gobj, SfSlVec *point, uint32_t target, uint8_t use_gobj, uint8_t kind, uint8_t request, int32_t data);
@@ -797,7 +799,7 @@ void SniperCheckLOS(uint8_t *gobj)
             dir.x = a.x - b.x;
             dir.y = a.y - b.y;
             dir.z = a.z - b.z;
-            sf_func_8004AAF0(gobj, cam, &pos);
+            SniperGetLineOfSightPoint(gobj, cam, &pos);
         }
         ai->aim_dir = dir;
         req.from = &pos;
@@ -815,7 +817,7 @@ void SniperCheckLOS(uint8_t *gobj)
     } else {
         SfSlMatrix *m;
 
-        sf_func_8004AAF0(gobj, cam, &a);
+        SniperGetLineOfSightPoint(gobj, cam, &a);
         m = ***(SfSlMatrix ****)(SL_PLAYER(gobj) + 248);
         b.x = m->m[0][2];
         b.y = m->m[1][2];
@@ -919,6 +921,7 @@ void SniperCheckLOS(uint8_t *gobj)
     sn->window_count = n;
 }
 /* SF3 unit: sf_func_8004b438 | sf_func_8004B438 */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
 /* sf_func_8004B438: no MAP name (SF3 sniper-mode routine next to SniperCheckLOS; name unknown). Runs the sniper LOS
@@ -938,7 +941,7 @@ extern SfSniperPickup gWeaponPickupAmmo[];
 extern void SniperCheckLOS(uint8_t *gobj);
 extern void CASRequestAction(int32_t id, int32_t action);
 
-void sf_func_8004B438(uint8_t *gobj)
+void SniperRequestAimActions(uint8_t *gobj)
 {
     uint8_t *info = *(uint8_t **)(gobj + 32);
     int32_t active = *(int32_t *)(info + 540);

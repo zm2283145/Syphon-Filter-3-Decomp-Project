@@ -1,4 +1,5 @@
 /* SF3 unit: script_dispatch_radio | sf_func_800B5AF8 */
+#include "sf3/main_names.h"
 /* Localized PAL version of regional/src/pal/script_dispatch_radio.c. Address notes below refer to that source. */
 /* PAL adaptation of src/recovered/script_dispatch_radio.c. Address notes below refer to US. */
 #include <stdint.h>
@@ -26,7 +27,7 @@ extern void PlayerRequestRadio(int xa, int mode, int arg);
 
 #define BIND(value) __asm__ ("" : "=r"(value) : "0"(value))
 
-void sf_func_800B5AF8(void)
+void ScriptDispatchQueuedRadio(void)
 {
     uint32_t framePadding[2];
     register int xa __asm__("$4") = ssRadioXA;

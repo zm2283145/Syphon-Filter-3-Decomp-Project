@@ -874,6 +874,7 @@ void doPointAction(short *npc, int index)
 }
 
 /* SF3 unit: sf3_npc_path_mode_action | sf_func_8008022C */
+#include "sf3/main_names.h"
 typedef int int32_t; typedef short int16_t; typedef unsigned short uint16_t; typedef unsigned char uint8_t; typedef unsigned int uint32_t;
 
 typedef struct { int16_t x, y, z; uint16_t flags; int16_t pad[2]; } PathNode;
@@ -949,7 +950,7 @@ void func_80027D88(VECTOR *a, VECTOR *b, int32_t *out);
 int32_t func_8007E7FC(PathNode *path, Obj *obj);
 void func_800801B4(Obj *obj, int32_t id);
 
-void sf_func_8008022C(PathNode *path, Obj *obj, int32_t state)
+void NPCApplyPathModeAction(PathNode *path, Obj *obj, int32_t state)
 {
     NpcAI *ai;
     AnimCtl *anim;
@@ -1128,6 +1129,7 @@ void NPCRandomActions(uint8_t *npc)
     ai[59] = 0;
 }
 /* SF3 unit: npc_iq | NPCIQ */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
 /* Adapted from Claude's SF2 NPCIQ port (MIT, see LICENSE).
@@ -1136,7 +1138,7 @@ void NPCRandomActions(uint8_t *npc)
  * SF3 also requests NPCSurrender's action 86 on level 6. */
 void NPCIQ(uint8_t *actor)
 {
-    extern int32_t sf_func_8007DC4C(uint8_t *);
+    extern int32_t NPCChooseCoverStance(uint8_t *);
     extern void NPCSetAwarenessLevel(uint8_t *, int32_t, int32_t);
     extern void NPCRecordPlayerSighting(uint8_t *);
     extern uint32_t ObjectNightVisionGetState(void);
@@ -1208,7 +1210,7 @@ void NPCIQ(uint8_t *actor)
             U32(weapon, 48) = 0;
     }
     if (!(snapshot.first & 0x100))
-        sf_func_8007DC4C(npc);
+        NPCChooseCoverStance(npc);
     {
         register uint32_t initial __asm__("$2") = snapshot.first;
         uint32_t invisible;
@@ -1417,6 +1419,7 @@ int NPCFaceDirection(uint8_t *gobj, int32_t *target)
 }
 
 /* SF3 unit: npc_iq_every_frame | NPCIQEveryFrame */
+#include "sf3/main_names.h"
 #include <stdint.h>
 
 /* NPCIQEveryFrame (SF3 retail MAIN 0x8008132C, 5,156 bytes; SF2 0x8007ED60; SYPHON.MAP name). Port of the SF2 claude-match-main-b draft
@@ -1474,7 +1477,7 @@ extern void NPCSound(int32_t, NqMove *, int32_t, int32_t);
 extern void doPointAction(NqObj *, int32_t);
 extern int rand(void);
 extern void NPCThrowGrenade(NqObj *, NqV3 *);
-extern void sf_func_8008022C(NqPathPt *, NqObj *, int32_t);
+extern void NPCApplyPathModeAction(NqPathPt *, NqObj *, int32_t);
 extern void NPCRethinkNextPoint(NqObj *, NqPathPt *);
 extern void SysPostMessage(int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t);
 extern int32_t NPCPickNextPoint(NqObj *, NqPathPt *, int32_t);
@@ -1662,9 +1665,9 @@ void NPCIQEveryFrame(NqObj *obj)
                     SysPostMessage(1, 2, 0xFFFF, 0xFFFF, 0x90000 | (((cur << 9) | obj->id) & 0xFFFF), 0, 0, 0);
                 npc->fl.f0.w &= ~0x80000;
                 if (!((npc->fl.f0.w & 0x1000) || (npc->w0c.w & 0x30) == 0x10) || (npc->fl.f0.w & 0x800000))
-                    sf_func_8008022C(pathInfo, obj, 0);
+                    NPCApplyPathModeAction(pathInfo, obj, 0);
                 else
-                    sf_func_8008022C(pathInfo, obj, 6);
+                    NPCApplyPathModeAction(pathInfo, obj, 6);
             }
             if (f.f0.w & 0x80000) {
                 if (!(f.f0.w & 0x800000))
@@ -1729,7 +1732,7 @@ void NPCIQEveryFrame(NqObj *obj)
                         mode = 6;
                 }
                 if (mode == 6)
-                    sf_func_8008022C(pathInfo, obj, 0);
+                    NPCApplyPathModeAction(pathInfo, obj, 0);
             } else {
                 mode = 6;
                 /* FORCED: wait counter via the word view of w24 (the wait bitfield test/increment is 4 bytes longer) */

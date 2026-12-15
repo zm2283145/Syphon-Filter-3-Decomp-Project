@@ -520,8 +520,9 @@ int32_t iAnimateIR(uint8_t *iface, uint8_t show)
 }
 
 /* SF3 unit: sf_func_80060000 | sf_func_80060000 */
+#include "sf3/main_names.h"
 /* sf_func_80060000 (SF3 0x80060000, 2,204 bytes): SF3-only interface animation for hide state 7 (between iAnimateBinoculars (6)
- * and iAnimateMenu (8)); no SF1/SF2 counterpart, so the address name is kept (no defensible guess). Written fresh in the
+ * and iAnimateMenu (8)); no SF1/SF2 counterpart. The name describes the ring, not the item. Written fresh in the
  * style of iAnimateIR: waits for the doodad polys (22 quads at +972, 4 triangles at +1804, 12 quads at +108 of the
  * interface primitive block +3168), on show builds the frame / rotating ring vertices, at level 12 resets the colours, and
  * while level < 12 fades the three grey levels and scales the corner brackets. The poly link word is read before the kind
@@ -534,7 +535,7 @@ extern void EGSDisplayAddPoly(uint8_t *, uint8_t *);
 extern int rsin(int);
 extern int rcos(int);
 
-int32_t sf_func_80060000(uint8_t *iface, uint8_t show)
+int32_t InterfaceAnimateState7Ring(uint8_t *iface, uint8_t show)
 {
 #define WORD(p, n) (*(int32_t *)((p) + (n)))
 #define HALF(p, n) (*(int16_t *)((p) + (n)))
@@ -744,6 +745,7 @@ int32_t sf_func_80060000(uint8_t *iface, uint8_t show)
 #undef XY
 }
 /* SF3 unit: sf_func_8006089c | sf_func_8006089C */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
 static inline int32_t atLeast(int32_t value, int32_t low)
@@ -765,7 +767,7 @@ static inline int32_t atMost(int32_t value, int32_t high)
  * plays sound 35 / deletes doodads, then sizes the 28-line reticle and the four corner brackets from the factor and
  * publishes the inner half extents to D_80121E6A/D_80121E6C. Fresh C (claude match-main rounds 11-13).
  */
-int32_t sf_func_8006089C(uint8_t *iface, uint8_t show)
+int32_t InterfaceAnimateMode5Reticle(uint8_t *iface, uint8_t show)
 {
 #define WORD(p, n) (*(int32_t *)((p) + (n)))
 #define XY(x, y) ((uint16_t)(x) | ((uint32_t)(y) << 16))
@@ -1673,6 +1675,7 @@ void InterfaceSetSniperDoodads(uint8_t *iface)
 }
 
 /* SF3 unit: sf_func_80063224 | sf_func_80063224 */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
 /* sf_func_80063224: no MAP name (SF3-only routine; its only caller is InterfaceUpdate for interface mode 5; main-a's
@@ -1685,7 +1688,7 @@ void InterfaceSetSniperDoodads(uint8_t *iface)
 /* 24-byte interface strip sprite: colour word at +12, two x coordinates at +16 and +20. */
 typedef struct SfStripSprite { int32_t pad0[3]; uint32_t color; int16_t x0, pad1, x1, pad2; } SfStripSprite;
 
-void sf_func_80063224(uint8_t *iface)
+void InterfaceUpdateMode5Strip(uint8_t *iface)
 {
     uint32_t color = 0x404DAEFF;
     uint8_t *edges = iface + 3168;

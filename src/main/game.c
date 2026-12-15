@@ -43,6 +43,7 @@ int main(void)
 }
 
 /* SF3 unit: main_loop | MainLoop */
+#include "sf3/main_names.h"
 #include <stdint.h>
 
 /* MainLoop 0x80029FB8 (SF2/SF1 name; the SF3 system frame loop, 2,588 B + .rodata 0x8010B7D4: the demo path format
@@ -123,7 +124,7 @@ void MainLoop(void)
     extern void SysStopMovie(void);
     extern void JoystickProcess(SfMlGobj *gobj);
     extern void SwapStart(int32_t, int32_t);
-    extern void sf_func_8002B138(void);
+    extern void GameUpdateFrameTasks(void);
     extern int32_t MovementAddGobj(SfMlGobj *gobj);
     extern int32_t MovementRemoveGobj(SfMlGobj *gobj);
     extern uint8_t SysGetMovieStatus(void);
@@ -218,7 +219,7 @@ void MainLoop(void)
                 if (D_80122358 < 0) {
                     SwapStart(0, 1);
                 } else {
-                    sf_func_8002B138();
+                    GameUpdateFrameTasks();
                     gSaveTimer++;
                     MovementAddGobj(gPlayerInfo[0].gobj);
                     if (gMultiPlayerFlag)

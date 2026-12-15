@@ -293,6 +293,7 @@ int iEGSDisplayGMDFind(GMDFace *face, GMDView **view, uint8_t twoSided, uint8_t 
 }
 
 /* SF3 unit: sf_func_80018728 | sf_func_80018728 */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
 /* SF3 MAIN 0x80018728 (580 bytes). sf_func_80018728 (no attested name; other SF3 rows call this address under the
@@ -304,7 +305,7 @@ int iEGSDisplayGMDFind(GMDFace *face, GMDView **view, uint8_t twoSided, uint8_t 
  * screen z <= 0) takes the screen-space cross product z with OuterProduct0 and returns 0 when its sign disagrees with
  * the ccw flag; otherwise returns 1. Fresh C; the edge vectors are filled completely and their z cleared afterwards
  * (b.z then a.z), and the cross-product z is read into a local */
-int32_t sf_func_80018728(uint8_t *poly, int32_t unused, uint8_t test, uint8_t ccw)
+int32_t DisplayTestGmdFaceFacing(uint8_t *poly, int32_t unused, uint8_t test, uint8_t ccw)
 {
     typedef struct { int32_t x, y, z, pad; } SfQuadVec;
     typedef struct { int16_t x, y, z; } SfQuadPoint;

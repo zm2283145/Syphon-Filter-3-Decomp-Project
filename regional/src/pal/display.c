@@ -456,6 +456,7 @@ int32_t EGSDisplaySort(uint8_t run, int32_t tick)
 }
 
 /* SF3 unit: sf_func_800150a0 | sf_func_800150A0 */
+#include "sf3/main_names.h"
 /* PAL adaptation of src/recovered/sf_func_800150a0.c. Address notes below refer to US. */
 /* sf_func_800150A0 (SF3 US 0x800150A0, 524 bytes; no SF1/SF2 name found - address name).
  * Flash-box helper: takes the current display area D_80121A14, clamps the two signed sizes at D_80121E68[1]/[2]
@@ -474,7 +475,7 @@ typedef struct { uint32_t tag; uint32_t code[2]; } SfDrArea;
 typedef struct { uint32_t tag; uint8_t r0, g0, b0, code; int16_t x0, y0, w, h; } SfTile;
 typedef struct { uint32_t pad0; uint32_t *ot; } SfDispBuf;
 
-void sf_func_800150A0(void)
+void DisplayDrawFlashBox(void)
 {
     extern SfDispBuf *D_80121A08, *D_80121A0C;
     extern int32_t D_80121A10;
@@ -552,6 +553,7 @@ void sf_func_800150A0(void)
 }
 
 /* SF3 unit: egs_display_draw | EGSDisplayDraw */
+#include "sf3/main_names.h"
 /* PAL adaptation of src/recovered/egs_display_draw.c. Address notes below refer to US. */
 #include <stdint.h>
 
@@ -598,7 +600,7 @@ extern SfDrawPacket gDrawAreaPackets[], gDrawOffsetPackets[];
 extern SfDrawOt *D_80121A08, *D_80121A0C;
 extern int32_t D_80121A10;
 extern void DrawSync(int32_t);
-extern void sf_func_800150A0(void);
+extern void DisplayDrawFlashBox(void);
 extern void ResetGraph(int32_t);
 extern void GsSwapDispBuff(void);
 extern void PlayerExitSniperMode(void);
@@ -632,7 +634,7 @@ int32_t EGSDisplayDraw(void)
 
     if (gDisplayFrameCounter > 0 && gDisplayFrameCounter != 0x7FFFFFFF && (gCameraArray[0].flags & 0x20)) {
         DrawSync(0);
-        sf_func_800150A0();
+        DisplayDrawFlashBox();
     }
     ResetGraph(1);
     DrawSync(0);

@@ -539,57 +539,35 @@ void SF3ObjDorpLinkedState(int32_t actor, uint8_t *object, int32_t event, int32_
 
 /* SF3 unit: obj_dorp_start_songs | SF3ObjDorpStartSongs */
 #include <stdint.h>
-
-typedef struct {
-    uint8_t reserved[10];
-    uint8_t flags;
-} DoorDetail;
-
-typedef struct {
-    uint8_t flags;
-    uint8_t reserved[7];
-    DoorDetail *detail;
-} DoorObject;
+#include "door_sound.inc"
 
 extern int16_t ObjectPlaySong(int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t);
 
-void SF3ObjDorpStartSongs(DoorObject *door, int32_t a, int32_t b)
+void SF3ObjDorpStartSongs(DoorObject *door, int32_t category, int32_t subtype)
 {
     int32_t source = (int32_t)(uintptr_t)door;
 
     if (door->flags & 1)
         door->detail->flags |= 64;
 
-    ObjectPlaySong(a, b, 0, 0, -1, source, 0);
-    ObjectPlaySong(a, b, 1, 0, -1, source, 0);
+    ObjectPlaySong(category, subtype, 0, 0, -1, source, 0);
+    ObjectPlaySong(category, subtype, 1, 0, -1, source, 0);
 }
 
 /* SF3 unit: obj_dorp_change_song | SF3ObjDorpChangeSong */
 #include <stdint.h>
-
-typedef struct {
-    uint8_t reserved[10];
-    uint8_t flags;
-} DoorDetail;
-
-typedef struct {
-    uint8_t flags;
-    uint8_t reserved[1];
-    uint16_t id;
-    uint8_t reserved2[4];
-    DoorDetail *detail;
-} DoorObject;
+#include "door_sound.inc"
 
 extern void SysPostMessage(int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t);
 extern void ObjectStopSong(int32_t, int32_t, int32_t, int32_t, int32_t);
 extern int16_t ObjectPlaySong(int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t);
 
-void SF3ObjDorpChangeSong(DoorObject *door, int32_t a, int32_t b)
+void SF3ObjDorpChangeSong(DoorObject *door, int32_t category, int32_t subtype)
 {
     SysPostMessage(1, 2, 0xffff, 0xffff, door->id | 0xA0000, 0, 0, 0);
     if (!(door->flags & 1))
         door->detail->flags &= (uint8_t)~64;
-    ObjectStopSong(a, b, 1, 0, -1);
-    ObjectPlaySong(a, b, 2, 0, -1, (int32_t)(uintptr_t)door, 0);
+    ObjectStopSong(category, subtype, 1, 0, -1);
+    ObjectPlaySong(category, subtype, 2, 0, -1, (int32_t)(uintptr_t)door, 0);
 }
 

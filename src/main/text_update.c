@@ -345,57 +345,53 @@ int32_t iTextAnimateStringOn(uint8_t *text)
     return 0;
 }
 /* SF3 unit: sf3_fade_step_colors | sf_func_800AB3CC */
+#include "sf3/main_names.h"
 /* SF3 MAIN 0x800AB3CC (312 bytes). Steps each entry's RGB toward the fade target: one eighth of the
  * remaining difference per call, or one unit once the difference is below 8. */
 #include <stdint.h>
 
-typedef struct {
-    uint8_t pad[4];
-    uint8_t r, g, b;
-    uint8_t pad2[9];
-} FadeEntry;
+#include "text_glyph.inc"
 
 typedef struct {
-    FadeEntry *ents;
-    uint8_t p[8];
-    uint16_t n;
-    uint8_t p2[2];
-    uint8_t r, g, b;
+    SfTextGlyph16 *glyphs;
+    uint8_t unknown04[8];
+    uint16_t count;
+    uint8_t unknown0E[2];
+    uint8_t targetRed, targetGreen, targetBlue;
 } FadeState;
 
-void sf_func_800AB3CC(FadeState *f)
+void TextStepFadeColors(FadeState *fade)
 {
     int32_t i;
-    FadeEntry *e;
+    SfTextGlyph16 *glyph;
     int32_t dr, dg, db;
 
-    for (i = 0, e = f->ents; i < f->n; i++, e++) {
-        dr = f->r; dr -= e->r; dr /= 8;
-        dg = f->g; dg -= e->g; dg /= 8;
-        db = f->b; db -= e->b; db /= 8;
-        if (dr != 0) e->r += dr;
-        else if (e->r < f->r) e->r++;
-        else if (e->r > f->r) e->r--;
-        if (dg != 0) e->g += dg;
-        else if (e->g < f->g) e->g++;
-        else if (e->g > f->g) e->g--;
-        if (db != 0) e->b += db;
-        else if (e->b < f->b) e->b++;
-        else if (e->b > f->b) e->b--;
+    for (i = 0, glyph = fade->glyphs; i < fade->count; i++, glyph++) {
+        dr = fade->targetRed;
+        dr -= glyph->red_04;
+        dr /= 8;
+        dg = fade->targetGreen;
+        dg -= glyph->green_05;
+        dg /= 8;
+        db = fade->targetBlue;
+        db -= glyph->blue_06;
+        db /= 8;
+        if (dr != 0) glyph->red_04 += dr;
+        else if (glyph->red_04 < fade->targetRed) glyph->red_04++;
+        else if (glyph->red_04 > fade->targetRed) glyph->red_04--;
+        if (dg != 0) glyph->green_05 += dg;
+        else if (glyph->green_05 < fade->targetGreen) glyph->green_05++;
+        else if (glyph->green_05 > fade->targetGreen) glyph->green_05--;
+        if (db != 0) glyph->blue_06 += db;
+        else if (glyph->blue_06 < fade->targetBlue) glyph->blue_06++;
+        else if (glyph->blue_06 > fade->targetBlue) glyph->blue_06--;
     }
 }
 
 /* SF3 unit: text_delete_string | iTextDeleteString */
 #include "sf3/recovered.h"
 
-typedef struct SfTextGlyph16 {
-    uint8_t pad_00[4];
-    uint8_t red_04;
-    uint8_t green_05;
-    uint8_t blue_06;
-    uint8_t pad_07[9];
-} SfTextGlyph16;
-
+#include "text_glyph.inc"
 void iTextDeleteString(SfTextStringView *string)
 {
     int32_t count;

@@ -627,6 +627,7 @@ void iGameCameraScriptedCamSetupPath(uint8_t *cam, uint8_t flags, uint8_t fixup,
     }
 }
 /* SF3 unit: sf_func_80039534 | sf_func_80039534 */
+#include "sf3/main_names.h"
 /* SF3 MAIN 0x80039534: ported from SF2 src/recovered/sf2_sweep_round34.c (sf_func_800386EC) by normalized-shape twin search; SF3 call and data addresses relinked.
  * SF3 places the scripted-camera keyframe block at object +0x1580 (SF2: +0x1534); inner layout unchanged. */
 #include "sf2/recovered.h"
@@ -642,7 +643,7 @@ void iGameCameraScriptedCamSetupPath(uint8_t *cam, uint8_t flags, uint8_t fixup,
  * bumping the counter.
  * Register hint: retail keeps the camera block pointer in $s0; the local register-variable hint
  * (cam -> $16) reproduces that allocation and emits no instructions. */
-int32_t sf_func_80039534(uint8_t *obj)
+int32_t CameraStepScriptedKeyframe(uint8_t *obj)
 {
     typedef struct { int16_t x; int16_t y; int16_t z; int16_t t; } SfKfKey;
     typedef struct {
@@ -858,6 +859,7 @@ void iEndScriptedCam(uint8_t *gobj, uint8_t flag)
     }
 }
 /* SF3 unit: camera_obj_dispatch | CAMERAObjDispatch */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
 /* CAMERAObjDispatch (SF3 0x80039C18, 2524 bytes; SF2 0x80038DD0 twin, SYPHON.MAP name).
@@ -933,7 +935,7 @@ void CAMERAObjDispatch(uint8_t *message)
     extern void sfCo_UseRemoveUseStringsForScriptCamBegin(int32_t id) __asm__("UseRemoveUseStringsForScriptCamBegin");
     extern void sfCo_JoystickSetCamtrollerModeScripted(SfCoPlayer *player, int32_t on, SfCoObj *obj, SfCoObj *target, int32_t mode) __asm__("JoystickSetCamtrollerModeScripted");
     extern void sfCo_iGameCameraScriptedCamSetupPath(SfCoCam *cam, int32_t a, int32_t reset, int32_t point) __asm__("iGameCameraScriptedCamSetupPath");
-    extern uint8_t sfCo_sf_func_80039534(SfCoCam *cam) __asm__("sf_func_80039534");
+    extern uint8_t CameraStepScriptedKeyframe(SfCoCam *cam) __asm__("sf_func_80039534");
     extern void sfCo_GameCameraGetCurrentPosition(SfCoCam *cam, SfCoVec *out) __asm__("GameCameraGetCurrentPosition");
     extern void sfCo_GameCameraGetTargetPosition(SfCoCam *cam, SfCoVec *out) __asm__("GameCameraGetTargetPosition");
     extern uint8_t sfCo_SysSoundIsXAPlaying(void) __asm__("SysSoundIsXAPlaying");
@@ -1054,7 +1056,7 @@ void CAMERAObjDispatch(uint8_t *message)
             if (gobj->scripted == 0) {
                 sfCo_iGameCameraScriptedCamSetupPath(cam, 0, 1, cam->point);
             }
-            ok = sfCo_sf_func_80039534(cam);
+            ok = CameraStepScriptedKeyframe(cam);
             dead = 0;
         } else {
             dead = 1;

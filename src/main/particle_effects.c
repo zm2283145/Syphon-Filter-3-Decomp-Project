@@ -1,4 +1,5 @@
 /* SF3 unit: sf_func_80071c64 | sf_func_80071C64 */
+#include "sf3/main_names.h"
 /* sf_func_80071C64: ported from SF2 src/recovered/sf2_sweep_round7.c (sf_func_8006F870, 996 bytes; SF2 main 7e9def8)
  * onto its normalized-shape SF3 twin. SF3 moves the character-info fields +0x18 (0xE0 -> 0xF8, 0x204 -> 0x21C).
  * The routine is not in the January SYPHON.MAP, so it keeps an address name. */
@@ -6,7 +7,7 @@
 #undef BFT
 
 /* sf_func_80071C64: bullet-impact particle burst. Emits the hit spray along the surface normal, then a blood or secondary spray depending on whether the hit gobj is an NPC or a player. */
-void *sf_func_80071C64(int32_t owner, int32_t gidx, int32_t *pos, uint32_t *dir) {
+void *ParticleStartImpactSpray(int32_t owner, int32_t gidx, int32_t *pos, uint32_t *dir) {
     #define BFT(ptr, idx) ({ \
         uint32_t *bits_ = (uint32_t *)(ptr); \
         int32_t index_ = (idx); \
@@ -257,6 +258,7 @@ void *ParticleHitFlakJacket(int32_t owner, int32_t gidx, int32_t *pos, uint32_t 
 #undef BFT
 
 /* SF3 unit: particle_init_effect_texture | ParticleInitEffectTexture */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
 /* SF3 MAIN 0x80072360 (800 bytes). ParticleInitEffectTexture: SF2 prototype SYPHON.MAP name. Port of SF2
@@ -279,7 +281,7 @@ uint8_t *ParticleInitEffectTexture(int32_t type, int32_t size, int32_t life)
     extern SfFxVec particleInitVel;
     extern SfFxVec particleWind;
     extern uint8_t *ParticleStart(int32_t count, int32_t a, int32_t b);
-    extern void sf_func_80076778(uint8_t *p, int32_t type);
+    extern void ParticleSetSpriteTexture(uint8_t *p, int32_t type);
     extern void EGSMathFIX_VectorClipToLength(SfFxVec *in, uint32_t len, SfFxVec *out);
     SfFxVec w;
     SfEffectInfo *e;
@@ -313,7 +315,7 @@ uint8_t *ParticleInitEffectTexture(int32_t type, int32_t size, int32_t life)
             *(int16_t *)(p + 0x24) = type;
             *(int16_t *)(p + 0x64) = n;
             *(int16_t *)(p + 0x26) = (int16_t)n * i / D_801224B4 + 1;
-            sf_func_80076778(p, type);
+            ParticleSetSpriteTexture(p, type);
             p = *(uint8_t **)(p + 0x1c);
         }
         *(int16_t *)(g + 0xc) = emitterPos1.x;

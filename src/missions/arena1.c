@@ -1,17 +1,22 @@
 /* SF3 unit: fog_arena1_reset_state | SF3FOG_Arena1ResetState */
 #include "sf3/recovered.h"
+#include "arena_player.inc"
 
-extern int32_t sf3_fog_arena1_word_1188;
-extern int32_t sf3_fog_arena1_word_118C;
-extern int32_t sf3_fog_arena1_word_1190;
+#ifdef SF_PS1_MATCHING
+#define arenaCuesPlayed sf3_fog_arena1_word_1188
+#define arenaResultOwner sf3_fog_arena1_word_118C
+#endif
+extern uint32_t arenaCuesPlayed;
+extern SfAddress arenaResultOwner;
+extern int32_t arenaLastSpawn;
 extern void SysSoundSetExciteConstant(uint32_t value);
 
 void SF3FOG_Arena1ResetState(int32_t mode)
 {
     (void)mode;
-    sf3_fog_arena1_word_1188 = 0;
-    sf3_fog_arena1_word_118C = 0;
-    sf3_fog_arena1_word_1190 = -1;
+    arenaCuesPlayed = 0;
+    arenaResultOwner = 0;
+    arenaLastSpawn = -1;
     SysSoundSetExciteConstant(100);
 }
 
@@ -80,6 +85,7 @@ choose:
 
 /* SF3 unit: fog_arena1_choose_spawn | SF3FOG_Arena1ChooseSpawn */
 #include <stdint.h>
+#include "arena_player.inc"
 
 typedef struct {
     uint8_t reserved[42];
@@ -94,7 +100,7 @@ typedef struct { uint8_t reserved[12]; ArenaPoint *position; } ArenaActorPositio
 
 extern int32_t gLevelGameObjCount;
 extern uint8_t *gameObjectsInfo;
-extern int32_t sf3_fog_arena1_word_1190;
+extern int32_t arenaLastSpawn;
 extern void ObjectIDGetPosition(int16_t id, int32_t *position);
 extern int32_t EGSGeometry_GetFuzzyXZDistancePoint2Point(int32_t *a, int32_t *b, int32_t *distance);
 extern void ObjectTeleportPlayer(uint8_t *actor, int32_t id, int32_t sector, uint8_t zoom);
@@ -160,7 +166,8 @@ void SF3FOG_Arena1ChooseSpawn(uint8_t *player, const void *otherPlayer, int32_t 
 #else
             (void)excess;
 #endif
-            score = sf3_fog_arena1_word_1190 == *read ? 0 : (int32_t)((uint32_t)distance * 100u);
+            /* The previous spawn remains eligible but loses the distance bonus. */
+            score = arenaLastSpawn == *read ? 0 : (int32_t)((uint32_t)distance * 100u);
             score = (int32_t)((uint32_t)score + (uint32_t)result.distance);
             if (bestScore < score) {
                 bestScore = score;
@@ -171,7 +178,7 @@ void SF3FOG_Arena1ChooseSpawn(uint8_t *player, const void *otherPlayer, int32_t 
         } while ((int32_t)(uintptr_t)read < 4 * count + (int32_t)(uintptr_t)begin);
     }
     ObjectTeleportPlayer(player, chosen, 666, 1);
-    sf3_fog_arena1_word_1190 = chosen;
+    arenaLastSpawn = chosen;
 }
 
 /* SF3 unit: fog_arena1_done | SF3FOG_Arena1Done */
@@ -213,41 +220,44 @@ void SF3FOG_Arena1Done(void)
 
 /* SF3 unit: fog_arena1_setup_object_518 | SF3FOG_Arena1SetupObject_518 */
 #include "sf3/recovered.h"
+#include "arena_player.inc"
 
-extern void sf3_fog_arena1_native_call_160E8(void *first, void *second);
+extern void arenaSetReferenceAnim(void *camera, void *animation);
 
-void SF3FOG_Arena1SetupObject_518(uint8_t *object)
+/* MultiPlayerDoDeath queues this callback separately from the loadout reset. */
+void ArenaPrepareRespawn(uint8_t *object)
 {
-    *(int16_t *)(*(uint8_t **)(object + 0x18) + 6) = 600;
-    *(int16_t *)(*(uint8_t **)(object + 0x18) + 8) = 150;
-    *(int16_t *)(*(uint8_t **)(object + 0x18) + 14) = 0;
-    **(uint32_t **)(object + 0x14) |= 0x10000;
-    sf3_fog_arena1_native_call_160E8(**(void ***)(*(uint8_t **)(object + 0x20) + 0xF8),
-                                     *(void **)(object + 8));
+    ArenaPlayer *player = (ArenaPlayer *)object;
+    player->vitals->armor = 600;
+    player->vitals->health = 150;
+    player->vitals->half0E = 0;
+    *player->flags |= 0x10000;
+    arenaSetReferenceAnim(*player->info->camera, player->animation);
 }
 
 /* SF3 unit: fog_arena1_reset_object_58c | SF3FOG_Arena1ResetObject_58C */
 #include "sf3/recovered.h"
+#include "arena_player.inc"
 
-extern uint8_t *sf3_fog_arena1_actor_slot;
-extern uint8_t *sf3_fog_arena1_second_actor_slot;
-extern void sf3_fog_arena1_native_call_920DC(uint8_t *object, int32_t value);
+extern ArenaPlayer *sf3_fog_arena1_actor_slot;
+extern ArenaPlayer *sf3_fog_arena1_second_actor_slot;
+extern void arenaAllowSliding(ArenaPlayer *player, int32_t enabled);
 
-void SF3FOG_Arena1ResetObject_58C(uint8_t *object)
+void ArenaResetPlayerState(ArenaPlayer *player)
 {
     uint8_t *view;
-    if (object == 0) {
+    if (player == 0) {
         return;
     }
-    view = *(uint8_t **)(object + 12);
+    view = player->view;
     if (view != 0 && *(int32_t *)(view + 0x160) != 0) {
-        sf3_fog_arena1_native_call_920DC(object, 1);
+        arenaAllowSliding(player, 1);
     }
-    if (object == sf3_fog_arena1_actor_slot || object == sf3_fog_arena1_second_actor_slot) {
-        uint8_t *data = *(uint8_t **)(object + 0x20);
-        *(int32_t *)(data + 0x568) = -1;
-        *(int32_t *)(data + 0x56C) = -1;
-        *(int32_t *)(data + 0x570) = -1;
+    if (player == sf3_fog_arena1_actor_slot || player == sf3_fog_arena1_second_actor_slot) {
+        ArenaPlayerInfo *info = player->info;
+        info->resetSlots[0] = -1;
+        info->resetSlots[1] = -1;
+        info->resetSlots[2] = -1;
     }
 }
 
@@ -326,6 +336,7 @@ clear_text:
  * ARENA1 registers this callback when a player dies. SF3 also removes the
  * actor from active hotboxes before restoring the multiplayer loadout. */
 #include "sf3/recovered.h"
+#include "arena_player.inc"
 
 #ifdef SF_PS1_MATCHING
 #define ARENA_REGISTER(name) __asm__(name)
@@ -358,7 +369,7 @@ void MultiPlayerDoDeath(void)
     extern uint32_t TextReplaceString(uint32_t, char *);
     extern void SF3FOG_Arena1Done(void);
     extern void CASReset(int32_t);
-    extern void SF3FOG_Arena1SetupObject_518(uint8_t *);
+    extern void ArenaPrepareRespawn(uint8_t *);
     extern void GameCameraResetModeToDefault(uint8_t *, int32_t);
     extern void JoystickInfoReset(int32_t);
     extern void WeaponDrop(uint8_t *, int32_t);
@@ -371,7 +382,7 @@ void MultiPlayerDoDeath(void)
     extern void SF3FOG_Arena1ChooseSpawn(uint8_t *, const void *, int32_t);
     extern void SF3FOG_Arena1PlayPlayerCue(void *, int32_t);
     extern void iPlayerRequestAction90(uint8_t *);
-    extern void SF3FOG_Arena1ResetObject_58C(uint8_t *);
+    extern void ArenaResetPlayerState(ArenaPlayer *);
     uint8_t *actor, *other, *scoreboard;
     register uint8_t *inventory ARENA_REGISTER("$17");
     int scoreIndex;
@@ -434,7 +445,7 @@ void MultiPlayerDoDeath(void)
         }
     }
     CASReset(ID(actor));
-    EGSDisplayQueueInterrupt((SfAddress)(uintptr_t)SF3FOG_Arena1SetupObject_518, 20, (uint32_t)(uintptr_t)actor);
+    EGSDisplayQueueInterrupt((SfAddress)(uintptr_t)ArenaPrepareRespawn, 20, (uint32_t)(uintptr_t)actor);
     EGSCameraSetReferenceAnim(*(uint8_t **)CAMERA(actor), *(uint8_t **)(actor + 8));
     CONTROLS(actor)[21] = 0;
     CONTROLS(other)[21] = 0;
@@ -483,7 +494,7 @@ void MultiPlayerDoDeath(void)
     CONTROLS(actor)[20] = 0;
     arena_result_owner = 0;
     iPlayerRequestAction90(actor);
-    SF3FOG_Arena1ResetObject_58C(actor);
+    ArenaResetPlayerState((ArenaPlayer *)actor);
 #undef INFO
 #undef STATS
 #undef CONTROLS

@@ -1,10 +1,11 @@
 /* SF3 unit: sf_func_80016bd4 | sf_func_80016BD4 */
+#include "sf3/main_names.h"
 /* SF3 MAIN 0x80016BD4: ported from SF2 src/recovered/sf2_sweep_round11.c (sf_func_80016778) by normalized-shape twin search; SF3 call and data addresses relinked.
  * Renamed SF2-address labels: sf_func_800169C8->EGSFastInitFaceList. */
 #include "sf2/recovered.h"
 
 /* sf_func_80016BD4: Updates the point light sources for a camera, following their attached objects and the player light. */
-void sf_func_80016BD4(uint8_t *cam)
+void LightingUpdatePointLights(uint8_t *cam)
 {
     typedef struct {
         int32_t w0;

@@ -1,4 +1,5 @@
 /* SF3 unit: script_dispatch_radio | sf_func_800B5AF8 */
+#include "sf3/main_names.h"
 #include <stdint.h>
 
 typedef struct {
@@ -24,7 +25,7 @@ extern void PlayerRequestRadio(int xa, int mode, int arg);
 
 #define BIND(value) __asm__ ("" : "=r"(value) : "0"(value))
 
-void sf_func_800B5AF8(void)
+void ScriptDispatchQueuedRadio(void)
 {
     uint32_t framePadding[2];
     register int xa __asm__("$4") = ssRadioXA;

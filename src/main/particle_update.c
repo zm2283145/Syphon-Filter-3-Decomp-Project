@@ -1,43 +1,66 @@
 /* SF3 unit: sf_func_80076778 | sf_func_80076778 */
+#include "sf3/main_names.h"
 /* SF3 MAIN 0x80076778: ported from SF2 src/recovered/sf2_sweep_round12.c (sf_func_80074288) by normalized-shape twin search; SF3 call and data addresses relinked.
  * Renamed SF2-address labels: D_80114C98->D_80117A00, gHwayTexture_8011468C->gHwayTexture_801173E4. */
 #include "sf2/recovered.h"
 
 /* sf_func_80076778: Sets up the highway texture sprite page and transparency. */
-void sf_func_80076778(uint8_t *arg0, int32_t arg1)
+void ParticleSetSpriteTexture(uint8_t *particle, int32_t effectIndex)
 {
-    typedef struct { uint8_t pad[8]; uint8_t trans; uint8_t tex; uint8_t pad2[2]; } Entry;
-    typedef struct { uint8_t pad[0xC]; int32_t flags; int16_t x, y; uint16_t w, h; uint8_t pad2[4]; uint16_t u, v; uint8_t pad3[0xC]; } Tex;
-    typedef struct { int32_t code; uint8_t pad[4]; uint16_t w, h; int16_t tpage; uint8_t pad2; uint8_t v; uint16_t a, b; uint8_t pad3[4]; int16_t cx, cy; } Spr;
-    extern Entry D_80117A00[];
-    extern Tex *gHwayTexture_801173E4;
-    Entry *ent = &D_80117A00[arg1];
-    Spr *s = (Spr *)(arg0 + 0x30);
-    Tex *t;
-    int32_t mode, shift, tp, x;
+    typedef struct {
+        uint8_t pad[8];
+        uint8_t transparency, textureIndex;
+        uint8_t pad2[2];
+    } ParticleEffect;
+    typedef struct {
+        uint8_t pad[0xC];
+        int32_t flags;
+        int16_t x, y;
+        uint16_t w, h;
+        uint8_t pad2[4];
+        uint16_t u, v;
+        uint8_t pad3[0xC];
+    } ParticleTexture;
+    typedef struct {
+        int32_t code;
+        uint8_t pad[4];
+        uint16_t w, h;
+        int16_t tpage;
+        uint8_t u, v;
+        uint16_t textureU, textureV;
+        uint8_t pad3[4];
+        int16_t cx, cy;
+    } ParticleSprite;
+    extern ParticleEffect D_80117A00[];
+    extern ParticleTexture *gHwayTexture_801173E4;
+    ParticleEffect *effect = &D_80117A00[effectIndex];
+    ParticleSprite *sprite = (ParticleSprite *)(particle + 0x30);
+    ParticleTexture *texture;
+    int32_t mode, shift, page;
 
-    EGSTextureSetSpriteTransparency(s, ent->trans);
-    t = &gHwayTexture_801173E4[ent->tex];
-    mode = t->flags & 3;
+    EGSTextureSetSpriteTransparency(sprite, effect->transparency);
+    texture = &gHwayTexture_801173E4[effect->textureIndex];
+    mode = texture->flags & 3;
     shift = 2 - mode;
-    tp = GetTPage(mode, 0, t->x, t->y) & 0x1F;
-    if (tp < 0x10) {
-        arg0[0x3E] = (t->x - (tp << 6)) << shift;
+    page = GetTPage(mode, 0, texture->x, texture->y) & 0x1F;
+    if (page < 0x10) {
+        sprite->u = (texture->x - (page << 6)) << shift;
     } else {
-        arg0[0x3E] = (t->x - ((tp - 0x10) << 6)) << shift;
+        sprite->u = (texture->x - ((page - 0x10) << 6)) << shift;
     }
-    s->v = t->y;
-    s->tpage = tp;
-    s->w = t->w << shift;
-    s->h = t->h;
-    s->cx = s->w >> 1;
-    s->cy = s->h >> 1;
-    s->a = t->u;
-    s->b = t->v;
-    s->code |= 0x80000000 | (mode << 24);
+    sprite->v = texture->y;
+    sprite->tpage = page;
+    sprite->w = texture->w << shift;
+    sprite->h = texture->h;
+    sprite->cx = sprite->w >> 1;
+    sprite->cy = sprite->h >> 1;
+    sprite->textureU = texture->u;
+    sprite->textureV = texture->v;
+    sprite->code |= 0x80000000 | (mode << 24);
 }
 
 /* SF3 unit: particle_update_explosion | ParticleUpdateExplosion */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
 /* Adapted from Claude's SF2 particle callback port (MIT, see LICENSE).
@@ -58,7 +81,7 @@ void ParticleUpdateExplosion(uint8_t *group)
     extern void ParticleFree(uint8_t *, uint8_t *, uint8_t *);
     extern int32_t EGSMathFIX_VectorClipToLength(Vector *, int32_t, Vector *);
     extern int rand(void);
-    extern void sf_func_80076778(uint8_t *, int32_t);
+    extern void ParticleSetSpriteTexture(uint8_t *, int32_t);
     struct {
         Vector translation, velocity;
         int32_t flicker, pad;
@@ -225,7 +248,7 @@ void ParticleUpdateExplosion(uint8_t *group)
                 U32(poly, 32) = (uint32_t)rand() << 12;
                 if (S16(p, 36) != textureId) {
                     S16(p, 36) = textureId;
-                    sf_func_80076778(p, textureId);
+                    ParticleSetSpriteTexture(p, textureId);
                 }
             }
         }

@@ -321,19 +321,7 @@ void SF3ObjElevSetFlagTwo(ElevatorObject *object, int32_t recipient)
 
 /* SF3 unit: obj_elev_activate_path | SF3ObjElevActivatePath */
 #include <stdint.h>
-
-typedef struct {
-    uint8_t reserved[10];
-    uint8_t flags;
-    uint8_t reserved2;
-    int32_t *frame;
-} ElevatorAnim;
-
-typedef struct {
-    uint8_t flags;
-    uint8_t reserved[7];
-    ElevatorAnim *animation;
-} Elevator;
+#include "elevator.inc"
 
 extern void SF3ObjElevSetFlagTwo(Elevator *, int32_t);
 extern void SF3ObjElevBeginPath(Elevator *, int32_t, int32_t, int32_t);
@@ -367,19 +355,7 @@ void SF3ObjElevActivatePath(Elevator *lift, int32_t event, int32_t argument, int
 
 /* SF3 unit: obj_elev_begin_path | SF3ObjElevBeginPath */
 #include <stdint.h>
-
-typedef struct {
-    uint8_t reserved[10];
-    uint8_t flags;
-    uint8_t reserved2;
-    int32_t *frame;
-} ElevatorAnim;
-
-typedef struct {
-    uint8_t flags;
-    uint8_t reserved[7];
-    ElevatorAnim *animation;
-} Elevator;
+#include "elevator.inc"
 
 extern void SF3ObjElevStartSongs(int32_t, int32_t, int32_t);
 extern void SF3ObjElevUpdatePath(Elevator *, int32_t, int32_t, int32_t);

@@ -1,29 +1,25 @@
 /* SF3 unit: save_sol_state | SaveReturnToSOL SaveSOLState */
 #include "sf3/recovered.h"
+#include "save_sizes.inc"
 
-/* SaveReturnToSOL/SaveSOLState: ported from the SF2 matched source (save_player_virginal.c) with SF3's 0xB0-byte start-of-level slots and 0x2C-byte player block. Names and globals from the SF2 SYPHON.MAP. Compiled with gcc-2.7.2-cdk. */
+/* Ported from SF2 save_player_virginal.c (SYPHON.MAP names, gcc-2.7.2-cdk).
+ * Both directions copy the full 40-item record: 44 words, not 44 bytes. */
+extern int16_t gSysInfo;
+extern uint8_t mPlayerData[];
+extern uint8_t mSolData[];
 
-/* SF3 saves 40 items per player record, so each start-of-level slot is 0xB0 bytes and the
-   live player data block is 0x2C bytes (SF2: 0x98 / 0x26). */
 void SaveReturnToSOL(void)
 {
-    extern int16_t gSysInfo;
-    extern uint8_t mPlayerData[];
-    extern uint8_t mSolData[];
-    extern void EGSMiscMemcpy(void *dest, const void *source, uint32_t size);
-    EGSMiscMemcpy(mPlayerData, mSolData + gSysInfo * 0xB0, 0x2C);
+    EGSMiscMemcpy(mPlayerData, mSolData + gSysInfo * SAVE_PLAYER_BYTES, SAVE_PLAYER_WORDS);
 }
 
 void SaveSOLState(void)
 {
-    extern int16_t gSysInfo;
-    extern uint8_t mPlayerData[];
-    extern uint8_t mSolData[];
-    extern void EGSMiscMemcpy(void *dest, const void *source, uint32_t size);
-    EGSMiscMemcpy(mSolData + gSysInfo * 0xB0, mPlayerData, 0x2C);
+    EGSMiscMemcpy(mSolData + gSysInfo * SAVE_PLAYER_BYTES, mPlayerData, SAVE_PLAYER_WORDS);
 }
 /* SF3 unit: save_eol | SaveEOL */
 #include "sf3/recovered.h"
+#include "save_sizes.inc"
 
 /* SaveEOL: SYPHON.MAP name by position (between SaveSOLState and SavePlayerPreserve; same references gLevelIsGabe,
  * gSysInfo, mLevelData, gLevelIsCarryover, mSolData, mPlayerData, SavePlayerPreserve, EGSMiscMemcpy). End of level:
@@ -71,13 +67,13 @@ static inline uint32_t iBitArrayGet(uint32_t *bits, int32_t index)
 
 void SaveEOL(void)
 {
-    int32_t gabe;
-    int32_t same;
-    uint32_t carry;
+    int32_t currentIsGabe;
+    int32_t nextIsGabe;
+    uint32_t carryOver;
     int16_t level;
     int32_t i;
 
-    gabe = iBitArrayTest(gLevelIsGabe, gSysInfo[0]);
+    currentIsGabe = iBitArrayTest(gLevelIsGabe, gSysInfo[0]);
     SavePlayerPreserve();
     level = gSysInfo[0];
     mLevelData[0] = level + 1;
@@ -86,36 +82,30 @@ void SaveEOL(void)
             mLevelData[1] = level + 1;
         }
         i = level + 1;
-        same = iBitArrayTest(gLevelIsGabe, i);
-        carry = iBitArrayGet(gLevelIsCarryover, i);
-        while (i < 39) {
-            if (gabe == same) {
-                if (!carry) {
+        nextIsGabe = iBitArrayTest(gLevelIsGabe, i);
+        carryOver = iBitArrayGet(gLevelIsCarryover, i);
+        /* Other characters' levels neither inherit nor stop this chain. */
+        while (i < SAVE_SLOT_COUNT) {
+            if (currentIsGabe == nextIsGabe) {
+                if (!carryOver) {
                     return;
                 }
-                EGSMiscMemcpy(mSolData + i * 176, mPlayerData, 44);
+                EGSMiscMemcpy(mSolData + i * SAVE_PLAYER_BYTES, mPlayerData, SAVE_PLAYER_WORDS);
             }
             i++;
-            same = iBitArrayTest(gLevelIsGabe, i);
-            carry = iBitArrayGet(gLevelIsCarryover, i);
+            nextIsGabe = iBitArrayTest(gLevelIsGabe, i);
+            carryOver = iBitArrayGet(gLevelIsCarryover, i);
         }
     }
 }
 /* SF3 unit: save_player_preserve | SavePlayerPreserve */
 #include "sf3/recovered.h"
+#include "save_player.inc"
 
 /* SavePlayerPreserve: name and globals from the SF2 SYPHON.MAP counterpart (same size 248, beside SaveSOLState); layout shared with the matched SavePlayerRestore (SF3: 40 items). Health is raised to at least 10 before saving. Compiled with gcc-2.7.2-psx. */
 
-/* Counterpart of SavePlayerRestore (same SF3 player-save layout: 40 items, 0x2C-byte block). */
 int32_t SavePlayerPreserve(void)
 {
-    typedef struct { uint8_t b[4]; } SfSaveWord;
-    typedef struct { uint16_t health; uint16_t armor; uint8_t weapon; uint8_t pad[3]; int32_t a; int32_t b; SfSaveWord items[40]; } SfPlayerSave;
-    typedef struct { int32_t a; int32_t b; SfSaveWord items[40]; } SfPlayerState;
-    extern SfAddress gPlayerInfo[];
-    extern SfPlayerSave mPlayerData;
-    extern int16_t gSysInfo[];
-    extern uint8_t mLevelData[];
     extern uint8_t SaveIsPlayerVirginal(void);
     extern void SaveSOLState(void);
     uint8_t *player = (uint8_t *)gPlayerInfo[0];
@@ -124,14 +114,15 @@ int32_t SavePlayerPreserve(void)
     SfPlayerSave *save = &mPlayerData;
     int32_t i;
     state = (SfPlayerState *)(info + 0x3C);
-    if (*(int16_t *)(*(uint8_t **)(player + 0x18) + 8) < 10)
-        *(int16_t *)(*(uint8_t **)(player + 0x18) + 8) = 10;
-    save->health = *(uint16_t *)(*(uint8_t **)(player + 0x18) + 8);
-    mPlayerData.armor = *(uint16_t *)(*(uint8_t **)(player + 0x18) + 6);
+    /* The floor also changes the live player's health. */
+    if ((*(SfSaveVitals **)(player + 0x18))->health < SAVE_MIN_HEALTH)
+        (*(SfSaveVitals **)(player + 0x18))->health = SAVE_MIN_HEALTH;
+    save->health = (*(SfSaveVitals **)(player + 0x18))->health;
+    mPlayerData.armor = (*(SfSaveVitals **)(player + 0x18))->armor;
     mPlayerData.weapon = *(int32_t *)(info + 0xE4);
-    mPlayerData.a = *(int32_t *)(info + 0x3C);
-    mPlayerData.b = *(int32_t *)(info + 0x40);
-    for (i = 0; i < 40; i++)
+    mPlayerData.word3C = state->word3C;
+    mPlayerData.word40 = state->word40;
+    for (i = 0; i < SAVE_ITEM_COUNT; i++)
         save->items[i] = state->items[i];
     mLevelData[0] = gSysInfo[0];
     if (SaveIsPlayerVirginal())
@@ -140,19 +131,13 @@ int32_t SavePlayerPreserve(void)
 }
 /* SF3 unit: save_player_restore | SavePlayerRestore */
 #include "sf3/recovered.h"
+#include "save_player.inc"
 
 /* Ported from the SF2 repository source (src/recovered/save_player_restore.c, SF2 retail 0x800AD35C); names from the SF2 SYPHON.MAP. */
 
 int32_t SavePlayerRestore(void)
 {
-    typedef struct { uint8_t b[4]; } SfSaveWord;
-    typedef struct { uint16_t health; uint16_t armor; uint8_t weapon; uint8_t pad[3]; int32_t a; int32_t b; SfSaveWord items[40]; } SfPlayerSave;
-    typedef struct { int32_t a; int32_t b; SfSaveWord items[40]; } SfPlayerState;
-    extern SfAddress gPlayerInfo[];
-    extern SfPlayerSave mPlayerData;
     extern uint8_t gWeaponInfo[];
-    extern int16_t gSysInfo[];
-    extern uint8_t mLevelData[];
     extern void WeaponSelect(uint8_t *, int32_t, int32_t);
     extern void WeaponReplace(uint8_t *);
     extern void PlayerCASInit(uint8_t *, int32_t);
@@ -161,12 +146,12 @@ int32_t SavePlayerRestore(void)
     SfPlayerState *state;
     SfPlayerSave *save = &mPlayerData;
     int32_t i;
-    *(uint16_t *)(*(uint8_t **)(player + 0x18) + 8) = save->health;
-    *(uint16_t *)(*(uint8_t **)(player + 0x18) + 6) = mPlayerData.armor;
+    (*(SfSaveVitals **)(player + 0x18))->health = save->health;
+    (*(SfSaveVitals **)(player + 0x18))->armor = mPlayerData.armor;
     state = (SfPlayerState *)(info + 0x3C);
-    *(int32_t *)(info + 0x3C) = mPlayerData.a;
-    *(int32_t *)(info + 0x40) = mPlayerData.b;
-    for (i = 0; i < 40; i++)
+    state->word3C = mPlayerData.word3C;
+    state->word40 = mPlayerData.word40;
+    for (i = 0; i < SAVE_ITEM_COUNT; i++)
         state->items[i] = save->items[i];
     WeaponSelect(player, save->weapon, 0);
     WeaponReplace(player);
@@ -478,54 +463,14 @@ int32_t SaveRestoreContinue(void)
 
 /* SF3 unit: save_prepare_memory_card_save | SavePrepareMemoryCardSave */
 #include "sf3/recovered.h"
+#include "save_sizes.inc"
 
 /* SavePrepareMemoryCardSave: SYPHON.MAP name by position (SF2 order: after SaveRestoreContinue, before SaveVerifyData).
  * Builds the memory-card image: version 3, the saved options (pad map, display flags, ambient light level, volumes,
  * stereo, difficulty, continue flag, screen offset, timer), the 39 start-of-level slots, the player data and the
  * level data, then an xor and a sum checksum over the image; returns the image size. Mirror of SaveMemoryCardLoaded;
  * option field names are authored, gGameOptionFlags and gSaveContinueFlag are guessed names. */
-typedef struct SfSaveOptions {
-    uint32_t flag0 : 1;
-    uint32_t stereo : 1;
-    uint32_t cont : 1;
-    uint32_t flag3 : 1;
-    uint32_t flag4 : 1;
-    uint32_t pad5 : 3;
-    uint32_t light : 6;
-    uint32_t hard : 1;
-    uint32_t pad15 : 1;
-    uint8_t volume[3];
-    uint8_t joy[8];
-    uint8_t pad_0d;
-    int16_t screen_x;
-    int16_t screen_y;
-    uint8_t pad_12[2];
-    int32_t timer;
-} SfSaveOptions;
-typedef struct SfSaveImage {
-    int32_t version;
-    SfSaveOptions options;
-    uint8_t sol[39][176];
-    uint8_t player[176];
-    uint8_t level[1];
-} SfSaveImage;
-typedef struct SfGameOptionFlags {
-    uint32_t pad0 : 9;
-    uint32_t flag9 : 1;
-    uint32_t flag10 : 1;
-    uint32_t flag11 : 1;
-    uint32_t pad12 : 20;
-} SfGameOptionFlags;
-
-extern uint8_t mSolData[39][176];
-extern uint8_t mPlayerData[];
-extern uint8_t mLevelData[];
-extern int32_t gJoyMap[8];
-extern SfGameOptionFlags gGameOptionFlags;
-extern int32_t gAmbientLight;
-extern int16_t gScreenOffset[2];
-extern uint8_t gDifficultyHard;
-extern int32_t gSaveTimer;
+#include "save_image.inc"
 extern int32_t gSaveContinueFlag;
 extern int32_t SysSoundGetStereoFlag(void);
 
@@ -538,18 +483,18 @@ int32_t SavePrepareMemoryCardSave(uint8_t *data)
     uint32_t *word;
     uint32_t *end;
 
-    save->version = 3;
+    save->version = SAVE_VERSION;
     for (i = 0; i < 8; i++) {
         save->options.joy[i] = gJoyMap[i];
     }
     save->options.flag0 = gGameOptionFlags.flag9;
     save->options.flag3 = gGameOptionFlags.flag10;
     save->options.flag4 = gGameOptionFlags.flag11;
-    for (i = 0; i < 39; i++) {
-        EGSMiscMemcpy(save->sol[i], mSolData[i], 44);
+    for (i = 0; i < SAVE_SLOT_COUNT; i++) {
+        EGSMiscMemcpy(save->sol[i], mSolData[i], SAVE_PLAYER_WORDS);
     }
-    EGSMiscMemcpy(save->player, mPlayerData, 44);
-    EGSMiscMemcpy(save->level, mLevelData, 2156);
+    EGSMiscMemcpy(save->player, mPlayerData, SAVE_PLAYER_WORDS);
+    EGSMiscMemcpy(save->level, mLevelData, SAVE_LEVEL_WORDS);
     save->options.light = gAmbientLight;
     save->options.volume[0] = SysSoundGetMasterVolume(0);
     save->options.volume[1] = SysSoundGetMasterVolume(1);
@@ -560,23 +505,25 @@ int32_t SavePrepareMemoryCardSave(uint8_t *data)
     save->options.screen_x = gScreenOffset[0];
     save->options.screen_y = gScreenOffset[1];
     save->options.timer = gSaveTimer;
-    end = (uint32_t *)((uint8_t *)save + 15736);
+    end = (uint32_t *)((uint8_t *)save + SAVE_CHECKED_WORDS * 4);
     for (word = (uint32_t *)save; word < end; word++) {
         check_sum += *word;
         check_xor ^= *word;
     }
-    *(uint32_t *)((uint8_t *)save + 15736) = check_xor;
-    *(uint32_t *)((uint8_t *)save + 15740) = check_sum;
-    return 15744;
+    /* Keep the checksum stores relative to the image, not the scan cursor. */
+    *(uint32_t *)((uint8_t *)save + SAVE_CHECKED_WORDS * 4) = check_xor;
+    *(uint32_t *)((uint8_t *)save + (SAVE_CHECKED_WORDS + 1) * 4) = check_sum;
+    return (SAVE_CHECKED_WORDS + 2) * sizeof(uint32_t);
 }
 /* SF3 unit: save_verify | SaveVerifyData */
 #include "sf3/recovered.h"
+#include "save_sizes.inc"
 
 uint32_t SaveVerifyData(const uint32_t *data)
 {
     register uint32_t sum __asm__("$6") = 0;
     register uint32_t checksum __asm__("$5");
-    const uint32_t *end = data + 0xf5e;
+    const uint32_t *end = data + SAVE_CHECKED_WORDS;
     register uint32_t expected __asm__("$3");
     register uint32_t result __asm__("$2");
     __asm__("" : "=r"(sum) : "0"(sum));
@@ -596,6 +543,7 @@ uint32_t SaveVerifyData(const uint32_t *data)
 
 /* SF3 unit: save_memory_card_loaded | SaveMemoryCardLoaded */
 #include "sf3/recovered.h"
+#include "save_sizes.inc"
 
 /* SF3 MAIN 0x800B0BE0 (516 bytes). SaveMemoryCardLoaded: SF2 prototype SYPHON.MAP name (0x800A8FD8; follows SaveVerifyData
  * in both images, opcode-shape ratio 0.858) and the same references as the SF2 routine (mSolData, mPlayerData,
@@ -608,48 +556,7 @@ uint32_t SaveVerifyData(const uint32_t *data)
  * screen offset, difficulty, timer, continue flag); unlike SF2 it returns the current level instead of calling
  * SysChangeLevel. Option field names are authored; gGameOptionFlags (0x8012D6B4) and gSaveContinueFlag (0x8012236C)
  * are guessed names. */
-typedef struct SfSaveOptions {
-    uint32_t flag0 : 1;
-    uint32_t stereo : 1;
-    uint32_t cont : 1;
-    uint32_t flag3 : 1;
-    uint32_t flag4 : 1;
-    uint32_t pad5 : 3;
-    uint32_t light : 6;
-    uint32_t hard : 1;
-    uint32_t pad15 : 1;
-    uint8_t volume[3];
-    uint8_t joy[8];
-    uint8_t pad_0d;
-    int16_t screen_x;
-    int16_t screen_y;
-    uint8_t pad_12[2];
-    int32_t timer;
-} SfSaveOptions;
-typedef struct SfSaveImage {
-    int32_t version;
-    SfSaveOptions options;
-    uint8_t sol[39][176];
-    uint8_t player[176];
-    uint8_t level[1];
-} SfSaveImage;
-typedef struct SfGameOptionFlags {
-    uint32_t pad0 : 9;
-    uint32_t flag9 : 1;
-    uint32_t flag10 : 1;
-    uint32_t flag11 : 1;
-    uint32_t pad12 : 20;
-} SfGameOptionFlags;
-
-extern uint8_t mSolData[39][176];
-extern uint8_t mPlayerData[];
-extern uint8_t mLevelData[];
-extern int32_t gJoyMap[8];
-extern SfGameOptionFlags gGameOptionFlags;
-extern int32_t gAmbientLight;
-extern int16_t gScreenOffset[2];
-extern uint8_t gDifficultyHard;
-extern int32_t gSaveTimer;
+#include "save_image.inc"
 extern int32_t gSaveContinueFlag;
 extern void SysSoundSetMasterVolume(int32_t channel, int32_t volume);
 extern void SysSoundSetStereoFlag(int32_t stereo);
@@ -661,17 +568,17 @@ int32_t SaveMemoryCardLoaded(SfSaveImage *save)
     int32_t light;
     uint8_t level;
 
-    if (save->version != 3) {
+    if (save->version != SAVE_VERSION) {
         return 0;
     }
     if (!((uint8_t (*)(void))SaveVerifyData)()) {
         return 0;
     }
-    for (i = 0; i < 39; i++) {
-        EGSMiscMemcpy(mSolData[i], save->sol[i], 44);
+    for (i = 0; i < SAVE_SLOT_COUNT; i++) {
+        EGSMiscMemcpy(mSolData[i], save->sol[i], SAVE_PLAYER_WORDS);
     }
-    EGSMiscMemcpy(mPlayerData, save->player, 44);
-    EGSMiscMemcpy(mLevelData, save->level, 2156);
+    EGSMiscMemcpy(mPlayerData, save->player, SAVE_PLAYER_WORDS);
+    EGSMiscMemcpy(mLevelData, save->level, SAVE_LEVEL_WORDS);
     options = &save->options;
     for (i = 0; i < 8; i++) {
         gJoyMap[i] = options->joy[i];
@@ -710,6 +617,7 @@ uint32_t SaveGetHighestLevel(void)
 
 /* SF3 unit: save_is_player_virginal | SaveIsPlayerVirginal */
 #include "sf3/recovered.h"
+#include "save_sizes.inc"
 
 /* Ported from the SF2 repository source (src/recovered/save_player_virginal.c, SF2 retail 0x800AE2D4); names from the SF2 SYPHON.MAP. */
 
@@ -717,11 +625,12 @@ int32_t SaveIsPlayerVirginal(void)
 {
     extern int16_t gSysInfo;
     extern uint8_t mSolData[];
-    return *(uint16_t *)(mSolData + gSysInfo * 0xB0) == 0;
+    return *(uint16_t *)(mSolData + gSysInfo * SAVE_PLAYER_BYTES) == 0;
 }
 
 /* SF3 unit: save_clear_data | SaveClearData */
 #include "sf3/recovered.h"
+#include "save_sizes.inc"
 
 /* SF3-only routine (no SF2 prototype counterpart between SaveIsPlayerVirginal and iShadowGetColor). Name is a GUESS: clears mSolData (6864), mPlayerData (176), mLevelData (8624) with EGSMiscMemset plus two gp save words (sf3_save_word_2728 / sf3_save_word_2020, guessed names). */
 
@@ -733,9 +642,9 @@ extern int32_t sf3_save_word_2020;
 
 void SaveClearData(void)
 {
-    EGSMiscMemset(mSolData, 0, 6864);
-    EGSMiscMemset(mPlayerData, 0, 176);
-    EGSMiscMemset(mLevelData, 0, 8624);
+    EGSMiscMemset(mSolData, 0, SAVE_SLOT_COUNT * SAVE_PLAYER_BYTES);
+    EGSMiscMemset(mPlayerData, 0, SAVE_PLAYER_BYTES);
+    EGSMiscMemset(mLevelData, 0, SAVE_LEVEL_BYTES);
     EGSMiscMemset(&sf3_save_word_2728, 0, 4);
     sf3_save_word_2020 = 0;
 }

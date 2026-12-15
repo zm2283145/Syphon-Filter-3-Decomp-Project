@@ -611,7 +611,9 @@ int32_t snd_GetTickRate(void)
 }
 
 /* SF3 unit: snd_pan_sweep_start_800fd278 | sf_func_800FD278 */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
+#include "sound_bank.inc"
 
 /* sf_func_800FD278 (no SYPHON.MAP name: the SF2 prototype lacks this 989snd routine; SF2 retail has the same 1020-byte
  * unmatched routine at 0x800FAF08 between snd_GetTickRate and snd_PanSweepEventProc; gcc-2.8.1-psx). Starts or
@@ -645,97 +647,98 @@ extern SfSndEvent *snd_GetFreeEvent(void);
 extern void snd_StartEvent(SfSndEvent *ev);
 extern int32_t snd_PanSweepEventProc(SfSndEvent *ev);
 
-void sf_func_800FD278(uint8_t *bank, int16_t sound, int16_t pan, int16_t dir, int16_t time, int16_t mode)
+void snd_StartPanSweep(uint8_t *bank, int16_t sound, int16_t targetPan, int16_t direction, int16_t duration, int16_t mode)
 {
-    uint8_t *tone;
+    SfBank *soundBank = (SfBank *)bank;
+    SfSound36 *entry;
     int32_t delta;
-    int32_t shortest;
-    int32_t d2;
+    int32_t shortestPath;
+    int32_t targetDelta;
     int16_t steps;
-    SfSndEvent *ev;
+    SfSndEvent *event;
 
-    shortest = 0;
+    shortestPath = 0;
     if (bank == 0)
         return;
-    if (sound >= *(int16_t *)(bank + 0x18))
+    if (sound >= soundBank->num_sounds_18)
         return;
     if (sound < 0)
         return;
-    tone = (uint8_t *)(uintptr_t)*(SfAddress *)(bank + 0x20) + sound * 36;
-    if (*(int32_t *)tone == 14)
+    entry = &soundBank->sounds_20[sound];
+    if (entry->type_00 == 14)
         return;
     if (!snd_IsSoundPlaying(bank, sound)) {
-        *(int16_t *)(tone + 0x14) = pan;
+        entry->pan_14 = targetPan;
         return;
     }
-    delta = pan - *(int16_t *)(tone + 0x14);
-    if (dir == 0) {
-        shortest = 1;
-        dir = 1;
+    delta = targetPan - entry->pan_14;
+    if (direction == 0) {
+        shortestPath = 1;
+        direction = 1;
     }
-    if (dir > 0 && delta < 0)
+    if (direction > 0 && delta < 0)
         delta += 360;
-    if (dir < 0 && delta > 0)
+    if (direction < 0 && delta > 0)
         delta -= 360;
-    if (shortest && abs(delta) > 180) {
-        dir = -dir;
+    if (shortestPath && abs(delta) > 180) {
+        direction = -direction;
         delta -= 360;
     }
     if (mode == 4)
-        time = (time * abs(delta)) / 180;
-    ev = snd_FindMatchingEvent(bank, sound, 2);
-    if (time == 0) {
-        snd_RemoveEvent(ev);
+        duration = (duration * abs(delta)) / 180;
+    event = snd_FindMatchingEvent(bank, sound, 2);
+    if (duration == 0) {
+        snd_RemoveEvent(event);
         snd_UnlockEventProcessing();
-        snd_SetSoundVolPan(bank, sound, -2, pan);
+        snd_SetSoundVolPan(bank, sound, -2, targetPan);
         return;
     }
     if (delta == 0) {
-        snd_RemoveEvent(ev);
+        snd_RemoveEvent(event);
         snd_UnlockEventProcessing();
         return;
     }
-    if (mode == 3 && ev) {
-        d2 = pan - ev->target_1e;
-        if (dir > 0 && d2 < 0)
-            d2 += 360;
-        if (dir < 0 && d2 > 0)
-            d2 -= 360;
-        if (d2 == 0) {
-            snd_RemoveEvent(ev);
-            snd_SetSoundVolPan(bank, sound, -2, pan);
+    if (mode == 3 && event) {
+        targetDelta = targetPan - event->target_1e;
+        if (direction > 0 && targetDelta < 0)
+            targetDelta += 360;
+        if (direction < 0 && targetDelta > 0)
+            targetDelta -= 360;
+        if (targetDelta == 0) {
+            snd_RemoveEvent(event);
+            snd_SetSoundVolPan(bank, sound, -2, targetPan);
             return;
         }
-        time = abs((delta * time) / d2);
-        if (time <= 0)
-            time = 1;
+        duration = abs((delta * duration) / targetDelta);
+        if (duration <= 0)
+            duration = 1;
     }
-    if (ev == 0) {
-        ev = snd_GetFreeEvent();
-        if (ev == 0) {
-            snd_SetSoundVolPan(bank, sound, -2, pan);
+    if (event == 0) {
+        event = snd_GetFreeEvent();
+        if (event == 0) {
+            snd_SetSoundVolPan(bank, sound, -2, targetPan);
             return;
         }
     }
-    if (time > abs(delta)) {
-        ev->slow_1c = 1;
-        steps = abs(time / delta);
-        ev->count_16 = steps;
-        ev->reload_1a = steps;
+    if (duration > abs(delta)) {
+        event->slow_1c = 1;
+        steps = abs(duration / delta);
+        event->count_16 = steps;
+        event->reload_1a = steps;
         if (delta < 0)
-            ev->step_18 = -1;
+            event->step_18 = -1;
         else
-            ev->step_18 = 1;
+            event->step_18 = 1;
     } else {
-        ev->slow_1c = 0;
-        ev->reload_1a = 0;
-        ev->step_18 = (delta * 100) / time;
+        event->slow_1c = 0;
+        event->reload_1a = 0;
+        event->step_18 = (delta * 100) / duration;
     }
-    ev->sound_0c = sound;
-    ev->proc_20 = (SfAddress)(uintptr_t)snd_PanSweepEventProc;
-    ev->target_1e = pan;
-    ev->bank_08 = bank;
-    ev->type_14 = 2;
-    snd_StartEvent(ev);
+    event->sound_0c = sound;
+    event->proc_20 = (SfAddress)(uintptr_t)snd_PanSweepEventProc;
+    event->target_1e = targetPan;
+    event->bank_08 = bank;
+    event->type_14 = 2;
+    snd_StartEvent(event);
 }
 

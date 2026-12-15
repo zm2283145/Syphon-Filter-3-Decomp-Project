@@ -1,16 +1,21 @@
 /* SF3 unit: fog_africa2_clear_state | SF3FOG_Africa2ClearState */
 #include "sf3/recovered.h"
 
-extern uint32_t sf3_fog_africa2_word_a;
-extern uint32_t sf3_fog_africa2_word_b;
-extern uint8_t sf3_fog_africa2_byte;
+#ifdef SF_PS1_MATCHING
+#define africaTriggerCount sf3_fog_africa2_word_a
+#define africaSmokeActive sf3_fog_africa2_word_b
+#define fixedShakeOrigin sf3_fog_africa2_byte
+#endif
+extern int32_t africaTriggerCount;
+extern int32_t africaSmokeActive;
+extern uint8_t fixedShakeOrigin;
 
 void SF3FOG_Africa2ClearState(int32_t mode)
 {
     (void)mode;
-    sf3_fog_africa2_word_a = 0;
-    sf3_fog_africa2_word_b = 0;
-    sf3_fog_africa2_byte = 0;
+    africaTriggerCount = 0;
+    africaSmokeActive = 0;
+    fixedShakeOrigin = 0;
 }
 
 /* SF3 unit: fog_africa2_boulder_dispatch | SF3FOG_Africa2BoulderDispatch */
@@ -312,6 +317,8 @@ void SF3FOG_Africa2TriggerChain(AfricaTrigger *trigger)
     trigger->eventTick = tick;
     SysPostMessage(9, 4, trigger->objectId, trigger->objectId, 0, 0, 0, 0);
     africaTriggerCount = 1;
+    /* The messages go out immediately. Each boulder reads its own delayed
+     * start tick, accumulated from the previous link in the chain. */
     next = africaObjectInfo[trigger->objectId].nextTrigger;
     while (next != -1) {
         int32_t delay;
@@ -334,7 +341,10 @@ advance_tick:
 /* SF3 unit: fog_africa2_smoke | SF3FOG_Africa2Smoke */
 #include "sf3/recovered.h"
 
-extern int32_t sf3_fog_africa2_word_b;
+#ifdef SF_PS1_MATCHING
+#define africaSmokeActive sf3_fog_africa2_word_b
+#endif
+extern int32_t africaSmokeActive;
 extern int32_t sf3_fog_africa2_smoke_direction;
 extern struct { uint32_t word; int32_t active; } sf3_fog_africa2_shake;
 extern void ParticleSmoke(int32_t id, const int32_t *position,
@@ -349,7 +359,7 @@ void SF3FOG_Africa2Smoke(const uint8_t *object)
 
     position[0] = coords[5];
     position[1] = coords[6];
-    sf3_fog_africa2_word_b = 0;
+    africaSmokeActive = 0;
     position[2] = coords[7];
     position[1] = (int32_t)(0u - (uint32_t)position[1]);
     ParticleSmoke(-1, position, &sf3_fog_africa2_smoke_direction, 4096, 0);

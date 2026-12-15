@@ -1,5 +1,6 @@
 /* SF3 unit: fog_jungle3_first_hook | SF3FOG_Jungle3FirstHook */
 #include <stdint.h>
+#include "jungle_hooks.inc"
 
 typedef struct { int32_t xyz[4]; } JungleVector;
 typedef struct { uint8_t bytes[4]; } JungleBytes;
@@ -45,7 +46,7 @@ extern int32_t LevelGetPathInfo(int32_t, int32_t *, void **);
 extern void npcChangePathData(int32_t, void *);
 extern void npcMovementGobjSetPathEndPoints(JungleActor *, int32_t, int32_t, int32_t);
 
-void SF3FOG_Jungle3FirstHook(JungleActor *actor)
+void JungleUpdateTemporaryPath(JungleActor *actor)
 {
     /* Retail copies both records before testing the actor's phase. */
     JungleVector initial = jungleInitialRecord[0];
@@ -104,16 +105,18 @@ void SF3FOG_Jungle3FirstHook(JungleActor *actor)
 
 /* SF3 unit: fog_jungle3_set_flag_if_zero | SF3FOG_Jungle3SetFlagIfZero */
 #include "sf3/recovered.h"
+#include "jungle_hooks.inc"
 
-extern uint8_t sf3_fog_jungle3_flag;
+extern uint8_t jungleRestoreRequested;
 
-void SF3FOG_Jungle3SetFlagIfZero(const uint8_t *input)
+/* Point zero requests restoration. The path update waits for the timer. */
+void JungleRequestPathRestore(const uint8_t *input)
 {
     const uint8_t *referenced = (const uint8_t *)(uintptr_t)
         *(const SfAddress *)(input + 28);
 
     if (referenced[18] == 0)
-        sf3_fog_jungle3_flag = 1;
+        jungleRestoreRequested = 1;
 }
 
 /* SF3 unit: fog_jungle3_react_to_threat | SF3FOG_Jungle3ReactToThreat */
@@ -343,17 +346,18 @@ void SF3FOG_Jungle3ReactToThreat(uint8_t *actor, const JungleVec *threat, int32_
 
 /* SF3 unit: fog_jungle3_destroyed | SF3FOG_Jungle3Destroyed */
 #include "sf3/recovered.h"
+#include "jungle_hooks.inc"
 
-extern SfAddress InitGlobal_80121BFC;
-extern int32_t sf3_fog_jungle3_first_object;
-extern void sf3_fog_jungle3_vector_call(uint8_t *input, const int32_t *vector,
-                                       uint32_t mode);
+extern const JungleObjectRecord *jungleObjectTable;
+extern int32_t jungleTrackedId;
+extern void jungleReactToPosition(uint8_t *actor, const int32_t *position,
+                                  uint32_t considerPlayer);
 
 void SF3FOG_Jungle3Destroyed(int16_t index)
 {
-    uint8_t *tracked = (uint8_t *)(uintptr_t)gGobjArray[sf3_fog_jungle3_first_object];
+    uint8_t *tracked = (uint8_t *)(uintptr_t)gGobjArray[jungleTrackedId];
 
-    if (*(const uint8_t *)(uintptr_t)(InitGlobal_80121BFC + index * 76 + 42) == 95) {
+    if (jungleObjectTable[index].category == 95) {
         const uint8_t *destroyed = (const uint8_t *)(uintptr_t)gGobjArray[index];
         const uint8_t *state = (const uint8_t *)(uintptr_t)*(const SfAddress *)(destroyed + 8);
         const int32_t *coords = (const int32_t *)(uintptr_t)*(const SfAddress *)(state + 12);
@@ -376,41 +380,43 @@ void SF3FOG_Jungle3Destroyed(int16_t index)
 
         EGSGeometry_GetFuzzyDistancePoint2Point(to, from_pos, &distance);
         if (distance < 1280)
-            sf3_fog_jungle3_vector_call(tracked, from_pos, 0);
+            jungleReactToPosition(tracked, from_pos, 0);
     }
 }
 
 /* SF3 unit: fog_jungle3_gated_vector_call | SF3FOG_Jungle3GatedVectorCall */
 #include "sf3/recovered.h"
+#include "jungle_hooks.inc"
 
-extern uint32_t sf3_fog_jungle3_gate;
+extern uint32_t jungleCurrentPlayerMode;
 extern SfAddress sf3_joystick_actor_0;
-void sf3_fog_jungle3_vector_call(uint8_t *input, const SfOffset4 *vector,
-                               uint32_t mode);
+void jungleReactToPosition(uint8_t *actor, const SfOffset4 *position,
+                           uint32_t considerPlayer);
 
-void SF3FOG_Jungle3GatedVectorCall(uint8_t *input)
+void JungleReactToPlayer(uint8_t *input)
 {
     const uint8_t *state = (const uint8_t *)(uintptr_t)
         *(const SfAddress *)(input + 24);
 
     if (*(const int16_t *)(state + 14) == 18 &&
-        sf3_fog_jungle3_gate - 16u < 2u) {
+        jungleCurrentPlayerMode - 16u < 2u) {
         const uint8_t *actor = (const uint8_t *)(uintptr_t)sf3_joystick_actor_0;
         const SfOffset4 *source = (const SfOffset4 *)(uintptr_t)
             *(const SfAddress *)(actor + 12);
         SfOffset4 local = *source;
 
-        sf3_fog_jungle3_vector_call(input, &local, 1);
+        jungleReactToPosition(input, &local, 1);
     }
 }
 
 /* SF3 unit: fog_jungle3_object_event | SF3FOG_Jungle3ObjectEvent */
 #include "sf3/recovered.h"
+#include "jungle_hooks.inc"
 
-extern SfAddress InitGlobal_80121BFC;
-extern int32_t sf3_fog_jungle3_first_object;
-extern int32_t sf3_fog_jungle3_second_object;
-extern uint8_t sf3_fog_jungle3_event_flag;
+extern const JungleObjectRecord *jungleObjectTable;
+extern int32_t jungleTrackedId;
+extern int32_t jungleThreatId;
+extern uint8_t jungleHookTimer;
 extern uint8_t sf3_fog_jungle3_first_hook[];
 
 void SF3FOG_Jungle3ObjectEvent(const uint8_t *object, int32_t event)
@@ -419,14 +425,14 @@ void SF3FOG_Jungle3ObjectEvent(const uint8_t *object, int32_t event)
 
     if (event == 1) {
         index = *(const int16_t *)(object + 2);
-        if (*(const int16_t *)(uintptr_t)(InitGlobal_80121BFC + index * 76 + 0x4A) == 17) {
+        if (jungleObjectTable[index].subtype == 17) {
             SfAddress first = (SfAddress)(uintptr_t)sf3_fog_jungle3_first_hook;
-            SfAddress third = (SfAddress)(uintptr_t)SF3FOG_Jungle3GatedVectorCall;
+            SfAddress third = (SfAddress)(uintptr_t)JungleReactToPlayer;
             uint8_t *state;
 
-            sf3_fog_jungle3_first_object = index;
+            jungleTrackedId = index;
             npcSetupHooks(index, first, 0, third);
-            sf3_fog_jungle3_event_flag = 0;
+            jungleHookTimer = 0;
             state = (uint8_t *)(uintptr_t)*(const SfAddress *)(object + 24);
             *(int16_t *)(state + 8) = 32767;
             npcCrouchRelease(object);
@@ -436,8 +442,8 @@ void SF3FOG_Jungle3ObjectEvent(const uint8_t *object, int32_t event)
 
     if (event == 35) {
         index = *(const int16_t *)(object + 2);
-        if (*(const int16_t *)(uintptr_t)(InitGlobal_80121BFC + index * 76 + 0x4A) == 16)
-            sf3_fog_jungle3_second_object = index;
+        if (jungleObjectTable[index].subtype == 16)
+            jungleThreatId = index;
     }
 }
 
