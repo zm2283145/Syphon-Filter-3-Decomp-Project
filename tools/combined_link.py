@@ -2228,6 +2228,36 @@ def gpu_input(matches, keys, addresses, image, root):
     return [Object(path, ".text", start, cursor, units, exports, imports)], {}, set()
 
 
+def sdk_signatures(data, rows):
+    """Pair each signature with its export. Require all three even during public replay."""
+    tags = [r for r in data if "sdk_tag" in r]
+    by_symbol = {r["sdk_tag"]: r for r in tags}
+    if len(tags) != len(sdk_tags.TAGS) or by_symbol.keys() != sdk_tags.TAGS.keys():
+        raise ValueError("Invalid SDK signature inventory")
+    for name, (base, lib, module, _, digest) in sdk_tags.TAGS.items():
+        tag = by_symbol[name]
+        row, = [r for r in rows if r["symbol"] == name]
+        if ((tag["name"], tag["kind"], tag["address"], tag["size"], tag["target_sha256"])
+                != (f"main_data/sdk/{module}", "data", base, 8, digest)
+                or not tag["recovered"] or int(row["address"], 16) != base + 8
+                or (row["library"], row["module"]) != (lib, module)):
+            raise ValueError(f"Unexpected SDK signature owner: {name}")
+    return by_symbol
+
+
+def write_sdk_member(path, name, payload, relocs, labels, signature=b""):
+    """Keep the unpatched member prefix outside the function symbol."""
+    offset = len(signature)
+    if name in sdk_tags.TAGS:
+        if offset != 8 or hashlib.sha256(signature).hexdigest() != sdk_tags.TAGS[name][-1]:
+            raise ValueError(f"Incorrect SDK signature: {name}")
+    elif offset:
+        raise ValueError(f"Unexpected SDK prefix: {name}")
+    write_text_elf(path, signature + payload, 0, functions=[(name, offset, len(payload))],
+                   relocatable=True, relocations=[(p + offset, k, n) for p, k, n in relocs],
+                   labels=[(n, p + offset) for n, p in labels])
+
+
 def sdk_inputs(matches, keys, data, image):
     """Private links contain original LIB text. CI can replay only their symbol interface."""
     approved = json.loads((ROOT / "config/sdk_link_exports.json").read_text())["symbols"]
@@ -2239,9 +2269,11 @@ def sdk_inputs(matches, keys, data, image):
         raise ValueError("Invalid SDK link inventory")
     private = image is not None
     root = Path(os.environ.get("SF_PSYQ_LIB", ROOT / "../../sdk/4.4/lib"))
+    signatures = sdk_signatures(data, rows)
     check_pad_data(data, image, root)
     if private:
         table = match_sdk.library_routines(root)
+        prefixes = sdk_tags.verify(image, match_sdk.load_manifest()["functions"], routines=table)
         check_sdk_sections(root, image)
         first, = [m.obj for m in psyq_lib.parse_lib((root / "LIBAPI.LIB").read_bytes()) if m.name == "FIRST"]
         if first.sections[61446].bss != RUNTIME["FirstFileScratch"][1]:
@@ -2311,11 +2343,16 @@ def sdk_inputs(matches, keys, data, image):
                 imports = {sym: addresses[sym] for _, _, sym in relocs if sym != name}
             else:
                 payload, relocs = sdk_payload(row, routine), []
-            write_text_elf(path, payload, 0, name, relocatable=True, relocations=relocs, labels=labels)
-            objects.append(Object(path, ".text", start, row["size"], [unit], exports, imports))
+            signature = prefixes.get(name, b"")
+            write_sdk_member(path, name, payload, relocs, labels, signature)
+            units = [signatures[name], unit] if signature else [unit]
+            objects.append(Object(path, ".text", start - len(signature), len(payload) + len(signature),
+                                  units, exports, imports))
         else:
             interface.update(exports)
             names.add(unit["name"])
+            if name in signatures:
+                names.add(signatures[name]["name"])
     return objects, interface, names
 
 
@@ -3420,6 +3457,10 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
             "main_data/data/gDispatchFunctions", "main_data/data/gameSysTable"} <= final:
         raise ValueError("Incomplete final MAIN dispatch units")
     names.update(final)
+    for symbol, (start, _, module, _, _) in sdk_tags.TAGS.items():
+        if (f"main_data/sdk/{module}" not in names or f"core/{symbol}" not in names
+                or (exports if original is not None else interface).get(symbol) != start + 8):
+            raise ValueError(f"Signature lost SDK provider: {symbol}")
     from link_bnr import link_modules
     names.update(link_modules(images, ROOT / "local/build", resident, init_exports))
     return names

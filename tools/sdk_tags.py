@@ -43,7 +43,7 @@ def library_dir():
     return Path(os.environ.get("SF_PSYQ45_LIB", "local/inputs/psyq45/LIB"))
 
 
-def verify(image, functions, *, tags=TAGS):
+def verify(image, functions, *, tags=TAGS, routines=None):
     import match_sdk
     import psyq_lib
 
@@ -66,6 +66,8 @@ def verify(image, functions, *, tags=TAGS):
             raise ValueError(f"Unexpected PsyQ signature or export: {module}")
         routine = (bytes(section.data[8:]), [(o - 8, k, e) for o, k, e in section.patches],
                    obj.xrefs, obj.xdefs)
+        if routines is not None and routine != routines[library, module, symbol]:
+            raise ValueError(f"Changed SDK body or relocation inventory: {module}")
         body = match_sdk.link(row, routine, image, addresses)
         start = address - match_sdk.LOAD + 2048
         if (sha256(body).hexdigest() != row["target_sha256"]

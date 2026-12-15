@@ -363,6 +363,47 @@ class CombinedLinkTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 export_data_fields([bad], {"gMultiTextures": 16})
 
+    def test_sdk_signature_preserves_export_and_moves_all_relocations(self):
+        from combined_link import write_sdk_member, sdk_tags
+        from main_roles import relocations
+
+        prefix = b"test tag"
+        body = bytes(24)
+        info = (0x80100000, "mock", "member", None, hashlib.sha256(prefix).hexdigest())
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(sdk_tags.TAGS, {"example": info}):
+            path = Path(tmp) / "member.o"
+            for wrong in (b"", prefix[:-1], bytes(8)):
+                with self.assertRaises(ValueError):
+                    write_sdk_member(path, "example", body, [], [], wrong)
+            with self.assertRaises(ValueError):
+                write_sdk_member(path, "unknown", body, [], [], prefix)
+            write_sdk_member(path, "example", body, [(0, 5, "data"), (4, 6, "data"),
+                                                    (8, 4, "call")], [("label", 16)], prefix)
+            elf = read_elf(path)
+            text, = [s for s in elf["sections"] if s["name"] == ".text"]
+            self.assertEqual(text["data"], prefix + body)
+            symbols = {s["name"]: (s["value"], s["size"]) for s in elf["symbols"]}
+            self.assertEqual(symbols["example"], (8, 24))
+            self.assertEqual(symbols["label"], (24, 0))
+            self.assertEqual(relocations(elf), [(".rel.text", 8, 5, "data"),
+                                                (".rel.text", 12, 6, "data"),
+                                                (".rel.text", 16, 4, "call")])
+
+    def test_sdk_signatures_reject_detached_or_duplicate_prefixes(self):
+        from combined_link import sdk_signatures, sdk_tags, match_sdk
+        from data_progress import extra_data_units
+
+        tags = [r for r in extra_data_units() if "sdk_tag" in r]
+        rows = [r for r in match_sdk.load_manifest()["functions"] if r.get("symbol") in sdk_tags.TAGS]
+        self.assertEqual(set(sdk_signatures(tags, rows)), set(sdk_tags.TAGS))
+        for bad in (tags[:-1], tags + tags[:1]):
+            with self.assertRaises(ValueError):
+                sdk_signatures(bad, rows)
+        for item in tags:
+            for changes in ({"size": 12}, {"recovered": False}, {"address": item["address"] + 4}):
+                with patch.dict(item, changes), self.assertRaises(ValueError):
+                    sdk_signatures(tags, rows)
+
     def test_sdk_switch_labels_are_not_functions_or_extra_imports(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "switch.o"

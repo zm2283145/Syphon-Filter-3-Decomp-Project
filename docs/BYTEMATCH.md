@@ -9,8 +9,8 @@ report first. It compares the script inventory with the FOG manifest and
 excludes only those 19 bytecode files from the native upload. The
 [full retail view](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project?version=SCUS_946.40_RETAIL) retains all 4,680 units.
 Both views describe the same build. Never add their totals. The data
-denominator for linking changes from 262,930 to 117,014 bytes. The
-100,644 linked bytes are unchanged. Both views include the 144
+denominator for linking changes from 262,930 to 117,014 bytes. Each view
+contains the same 100,668 linked data bytes. Both views include the 144
 unidentified bytes and inherited scenery.
 
 ## Combined US links
@@ -995,7 +995,9 @@ allocation includes a 96-byte ELF object at that location between its 80-byte
 head and 16-byte return. The renderer imports this slot as an object, not
 a second function. Only the two executable spans count as `main_asm`.
 The verifier pins this allocation, jump and exclusion; other overlaps fail.
-The three [PsyQ signatures](SDK.md#psyq-45-signatures) are data, not code.
+The three [PsyQ signatures](SDK.md#psyq-45-signatures) now link with
+their original library members. They add 24 initialized bytes to both
+views. The function extents and export addresses stay unchanged.
 The [nine SDK alignment gaps](SDK.md#us-main-sdk-alignment) total 80 bytes
 and count as neither code nor data.
 

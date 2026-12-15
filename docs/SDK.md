@@ -224,7 +224,13 @@ The eight-byte signatures at `0x80103CAC`, `0x80103FAC` and `0x80109798`
 precede `puts`, `_96_remove` and `InitGeom`. Each is unrelocated. The full
 32-, 32- and 144-byte members link exactly, including the five `InitGeom`
 relocations. Only the signatures enter `main_data_sdk`; existing export
-credit is unchanged. CI checks the pinned metadata and report without SDK files.
+credit is unchanged. For the combined US link, the private build checks
+each body, patch expression, import and export against the existing 4.4
+input before using the pinned 4.5 signature. Each member occupies one ELF
+section. The function starts eight bytes into it, with relocations moved
+by the same amount. The final comparison checks the whole section against
+retail and checks the signature and function hashes independently.
+CI replays the three pairs using the pinned metadata without SDK files.
 
 ### LIBCD BIOS private entry
 
