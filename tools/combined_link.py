@@ -3409,9 +3409,12 @@ def link(target, objects, resident, image, base, boundaries=None, *, gp=GP, modu
     if target == "TITLE":
         views = title_save_fields.corners(target, objects, runtime)
         fields = {**fields, **views}
+    if target in ("MENU", "MENU2"):
+        fields = standalone_link_bindings.menu_fields(target, runtime)
     if target in ("TITLE", "TITLE2"):
         standalone_link_bindings.check_queries(target, objects)
         fields = {**fields, **standalone_link_bindings.query_text_fields(target, runtime)}
+    if target in ("MENU", "MENU2", "TITLE", "TITLE2"):
         for owner, parts in fields.items():
             definitions.update({n: runtime[owner][0] + offset for n, offset in parts.items()})
     if boundaries:
@@ -3435,6 +3438,8 @@ def link(target, objects, resident, image, base, boundaries=None, *, gp=GP, modu
             raise ValueError(f"Unlinked INIT texture providers: {missing}")
     if target in ("TITLE", "TITLE2"):
         group = title_leave.complete(group)
+    if target in ("MENU", "MENU2"):
+        standalone_link_bindings.check_selection(target, group)
     if target == "MAIN":
         cas_link.check_group(group)
     if not group:

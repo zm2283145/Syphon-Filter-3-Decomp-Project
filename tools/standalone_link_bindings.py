@@ -11,6 +11,8 @@ MAIN_MP_RUNTIME = {"gMpGameInfo": (0x8012D6AC, 0xC4)}
 MAIN_MP_FIELDS = {"gMpGameInfo": {"gGameOptionFlags": 8, "mpOptionIndex_8012D738": 140}}
 
 RUNTIME = {
+    "MENU": {"D_8014FC68": (0x8014FC68, 6 * 4)},
+    "MENU2": {"D_8014F758": (0x8014F758, 5 * 4)},
     "TITLE": {
         "D_80158DC0": (0x80158DC0, 1), "mNumSyphonFiles": (0x80158DC1, 1),
         "D_80158DC2": (0x80158DC2, 2), "mSettingsExist": (0x80158DC4, 1),
@@ -104,6 +106,32 @@ def title2_fields(runtime):
     return result
 
 
+def menu_fields(bank, runtime):
+    start = {"MENU": 0x8014FF60, "MENU2": 0x8014FA50}[bank]
+    if runtime.get("mMenuStringTable") != (start, 120 * 4):
+        raise ValueError("Invalid menu text table")
+    return {"mMenuStringTable": {f"MenuInstructionText_{start + 62 * 4:08X}": 62 * 4}}
+
+
+def check_selection(bank, group):
+    """The index is a word, but centering saves and restores its two halves."""
+    start = {"MENU": 0x8014F6C0, "MENU2": 0x8014F1E8}[bank]
+    for address in (start, start + 2):
+        owner, = [o for o in group if o.exports.get(f"D_{address:08X}") == address]
+        if owner.section != ".data" or not owner.start <= address <= owner.start + owner.size - 2:
+            raise ValueError("Incomplete menu selection storage")
+
+
+MENU_VIEWS = {
+    "MenuGlobal_80123666": "D_80123666", "iSetStandardTargetRect": "MenuFunction_00EEC",
+    "MenuInstructionFormat_80146C28": "D_80146C28",
+    "menuNames": "gWeaponInfo", "menuCopyName": "strcpy",
+    "MenuCallee_8008FFC4": "SysPauseSound", "MenuCallee_8008FCD8": "SysStopSong",
+    "MenuCallee_80090028": "SysSoundIsXAPlaying", "MenuCallee_800907A4": "SysStopXA",
+    "MenuCallee_80090408": "SysPlayXA", "MenuCallee_800681E0": "WeaponGetFireRate",
+    "MenuNative_800681E0": "WeaponGetFireRate", "MenuNative_800907A4": "SysStopXA",
+}
+
 CARD_CALLS = {
     "func_801495A8": "MemCardCreateFile", "func_80148FC4": "MemCardWriteFile",
     "func_801482F0": "MemCardExist", "func_80148674": "MemCardAccept",
@@ -112,6 +140,13 @@ CARD_CALLS = {
 
 ALIASES = {
     "MENU": {
+        **MENU_VIEWS,
+        "mCurItem": "D_8014F6C0", "mapTextHandles": "D_8014FC68",
+        "menuLevelInfo_80146AF8": "D_80146AF8",
+        "mMenuWindowB8": "D_8014F6B8", "MenuMapSection_04E8": "MenuFunction_00B80",
+        "MenuGlobal_8014FB60": "D_8014FB60", "MenuGlobal_8014FB64": "D_8014FB64",
+        "menuExtension": "D_80146D04", "menuTicks_801223B8": "gSystemTick",
+        "iMenuVolumeXA": "MenuPauseAudio_3E1C", "iMenuVolumeMusic": "MenuFunction_03A6C",
         "MenuGlobal_8014F6C4": "D_8014F6C4",
         "MenuGlobal_80122720": "gTextCamera",
         "MenuCallee_800A6BA0": "FlushAllStreamRequests",
@@ -126,6 +161,21 @@ ALIASES = {
         "menuState_80117688": "D_80117688",
     },
     "MENU2": {
+        **MENU_VIEWS,
+        "mCurItem": "D_8014F1E8", "menuSelection_8014F1E8": "D_8014F1E8",
+        "menuLevelInfo_80146AF8": "D_80146AF8", "menu2_00DF0": "Menu2MapSection_0DF0",
+        "MenuCallee_80148520": "iMenuChangeSlider", "MenuCallee_8014A70C": "MenuFunction_03DBC",
+        "MenuCallee_8014A590": "iMenuVolumeSfx", "MenuCallee_8014A664": "MenuFunction_03A6C",
+        "mapTextHandles": "D_8014F758", "MenuGlobal_8014F1EC": "D_8014F1EC",
+        "MenuGlobal_8014F1E0": "D_8014F1E0", "MenuGlobal_8014F654": "D_8014F654",
+        "MenuGlobal_8014F658": "D_8014F658", "menuExtension": "D_80146CBC",
+        "menuTime_801223B8": "gSystemTick", "MenuCallee_800908E4": "SysPauseXA",
+        "MenuCallee_8008F4F4": "SysSoundGetMasterVolume", "MenuCallee_8008F4AC": "SysSoundSetMasterVolume",
+        "MenuCallee_8008F478": "SysSoundSetStereoFlag", "TitleCallee_800AAC44": "TextSetStringIntensity",
+        "MenuCallee_800AA2B4": "TextStringRect", "MenuCallee_80147A78": "MenuFunction_00EEC",
+        "MenuCallee_80147988": "iSetSelection", "menuSprites_8014F45C": "D_8014F45C",
+        "menuCount_8014F460": "D_8014F460", "MenuCallee_8014A6AC": "MenuFunction_03D5C",
+        "MenuCallee_801481B0": "MenuFunction_01860", "iMenuSetOnOffItem": "MenuFunction_01860",
         "MenuGlobal_8014AC44": "D_8014F1EC",
         "MenuGlobal_8011F9C4": "gTextCamera",
         "MenuCallee_800A40C0": "FlushAllStreamRequests",

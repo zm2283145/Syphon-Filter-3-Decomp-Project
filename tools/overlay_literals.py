@@ -6,6 +6,43 @@ from bootstrap_matching import ROOT, linux_run
 from elf32 import read_elf, write_data_elf
 
 
+def map_markers():
+    """The nonempty rows point to consecutive four-byte marker records."""
+    cursor = 0x80146990
+    for count in (5, 7, 0, 6, 6, 7, 10, 0, 3, 4, 9, 2, 11, 3, 6, 7, 0, 4, 0):
+        yield cursor, count
+        cursor += 4 * count
+    if cursor != 0x80146AF8:
+        raise ValueError("Invalid marker array end")
+
+
+MARKERS = tuple((f"D_{addr:08X}", count * 4, False) for addr, count in map_markers() if count)
+
+
+def map_references(owner, payload, refs):
+    """Validate each map's marker span and preserve both function pointer columns."""
+    imports = {}
+    expected = []
+    for i, (address, count) in enumerate(map_markers()):
+        pos = i * 16
+        if struct.unpack_from("<4I", payload, pos) != (count, 0, 0, 0):
+            raise ValueError("Unexpected map record or relocation addend")
+        if not count:
+            continue
+        marker = f"D_{address:08X}"
+        if owner.exports.get(marker) != address:
+            raise ValueError("Missing map marker export")
+        imports[marker] = address
+        expected.append((pos + 4, 2, marker))
+        for offset in ([8, 12] if i in (0, 4, 5, 6, 13, 15, 17) else [8]):
+            name, = [n for p, k, n in refs if p == pos + offset and k == 2]
+            imports[name] = owner.imports[name]
+            expected.append((pos + offset, 2, name))
+    if sorted(refs) != expected:
+        raise ValueError("Unexpected map dispatch relocations")
+    return imports
+
+
 LEAVES = {
     "INIT": (("D_8016EB60", 4, True), ("D_8016EC20", 16, True),
              ("D_8015EB0C", 16, False), ("D_8015EB1C", 16, False),
@@ -18,8 +55,17 @@ LEAVES = {
              ("D_8015EDC8", 16, False), ("D_8015EDD8", 16, False),
              ("D_8015EE0C", 20, False), ("D_8015EE20", 20, False)),
     "MENU": (("D_80146D98", 8, False), ("controllerAssignments", 12, True),
+             *MARKERS, ("D_80146AF8", 19 * 16, False),
+             ("D_80146978", 16, False), ("D_80146C28", 12, False), ("D_80146D04", 4, False),
+             ("D_8014F6B8", 4, True), ("D_8014FB60", 4, True), ("D_8014FB64", 4, True),
+             ("D_8014F6C0", 2, True), ("D_8014F6C2", 2, True),
              ("mPresetControllerConfiguration", 20, True), ("D_8014F9E4", 4, True), ("D_8014F6C4", 4, True)),
     "MENU2": (("D_80146D50", 8, False), ("controllerAssignments", 12, True),
+              *MARKERS, ("D_80146AF8", 19 * 16, False),
+              ("D_80146978", 16, False), ("D_80146C28", 12, False), ("D_80146CBC", 4, False),
+              ("D_8014F1E0", 4, True), ("D_8014F654", 4, True), ("D_8014F658", 4, True),
+              ("D_8014F1E8", 2, True), ("D_8014F1EA", 2, True),
+              ("D_8014F45C", 4, True), ("D_8014F460", 4, True),
               ("mPresetControllerConfiguration", 20, True), ("D_8014F4E0", 4, True), ("D_8014F1EC", 4, True)),
     "TITLE": (("D_80150B50", 4, False), ("D_80150B5C", 4, False),
               ("D_80150BBC", 24, False), ("D_80150BD4", 16, False), ("D_80150DD0", 4, False),
@@ -88,22 +134,28 @@ def independent_leaves(target, objects, linked):
                 or not 0 <= offset <= owner.size - extent
                 or any(address < other < address + extent for other in owner.exports.values())):
             raise ValueError(f"{target}: invalid data leaf extent for {symbol}")
+        refs = []
         for reloc in elf["sections"]:
             if reloc["name"] not in (".rel" + owner.section, ".rela" + owner.section):
                 continue
             layout = "<IIi" if reloc["type"] == 4 else "<II"
-            if any(offset - 3 <= entry[0] < offset + extent
-                   for entry in struct.iter_unpack(layout, reloc["data"])):
-                raise ValueError(f"{target}: relocation overlaps data leaf {symbol}")
+            for pos, info, *_ in struct.iter_unpack(layout, reloc["data"]):
+                if not offset - 3 <= pos < offset + extent:
+                    continue
+                if symbol != "D_80146AF8" or reloc["type"] != 9:
+                    raise ValueError(f"{target}: relocation overlaps data leaf {symbol}")
+                refs.append((pos - offset, info & 255, elf["symbols"][info >> 8]["name"]))
+        payload = section["data"][offset:offset + extent]
+        imports = map_references(owner, payload, refs) if symbol == "D_80146AF8" else {}
         folder = BUILD / "sdk"
         folder.mkdir(parents=True, exist_ok=True)
         output = folder / f"{target.lower()}_{symbol}.o"
-        write_data_elf(output, section["data"][offset:offset + extent], symbol)
+        write_data_elf(output, payload, symbol, relocations=[(p, n) for p, _, n in refs])
         if not writable:
             linux_run(["mipsel-linux-gnu-objcopy", "--rename-section",
                        ".data=.rodata,alloc,load,readonly,data,contents",
                        output.relative_to(ROOT).as_posix()])
         leaves.append(Object(output, ".data" if writable else ".rodata", address, extent, [],
-                             {symbol: address}, {}))
+                             {symbol: address}, imports))
         removed.add(owner.start)
     return [obj for obj in objects if obj.start not in removed] + leaves if leaves else objects

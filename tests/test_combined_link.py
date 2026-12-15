@@ -291,6 +291,29 @@ class CombinedLinkTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 title_storage({**bounds, field: value})
 
+    def test_menu_selection_needs_both_halves_in_the_same_bank(self):
+        from standalone_link_bindings import check_selection
+
+        halves = [Object(Path("selection"), ".data", addr, 2, [], {f"D_{addr:08X}": addr}, {})
+                  for addr in (0x8014F6C0, 0x8014F6C2, 0x8014F1EA)]
+        check_selection("MENU", halves[:2])
+        with self.assertRaises(ValueError):
+            check_selection("MENU", halves[::2])
+        halves[1].size = 1
+        with self.assertRaises(ValueError):
+            check_selection("MENU", halves[:2])
+
+    def test_map_dispatch_requires_marker_and_section_relocations(self):
+        from overlay_literals import map_references
+
+        owner = obj(0x80146958, "D_80146990", {"transform": 0x80146E9C})
+        owner.exports["D_80146990"] = 0x80146990
+        data = struct.pack("<I", 5) + bytes(300)
+        with self.assertRaises(ValueError):
+            map_references(owner, data, [(4, 2, "D_80146990"), (8, 2, "transform")])
+        with self.assertRaisesRegex(ValueError, "addend"):
+            map_references(owner, data[:4] + struct.pack("<I", 4) + data[8:], [])
+
     def test_menu_runtime_cannot_extend_into_data_or_past_its_image(self):
         base = 0x80146950
         for target, cursor, start in (("MENU", 0x8014FC48, 0x8014FF60), ("MENU2", 0x8014F738, 0x8014FA50)):
