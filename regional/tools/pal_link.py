@@ -186,6 +186,7 @@ def overlay_layout(scope, original, base, image):
         fields = joint.INIT_FIELDS
     elif bank == "MOVIE":
         fields = {"movieCardEvents": joint.movie_card_tables.FIELDS}
+        aliases = {**aliases, "moviePointer_8014B074": "D_8014B074"}
     elif bank == "TITLE2":
         fields = {**bindings.TITLE2_FIELDS, **bindings.title_fields(storage, bank),
                   **bindings.query_text_fields(bank, storage)}
@@ -359,7 +360,26 @@ def bios_prefix(version, raw, module, addresses):
     return text.data[:1380], [p for p in text.patches if p[0] < 1380], obj.xrefs, obj.xdefs
 
 
-def sdk_inputs(version, raw, runtime, objects, routines, counter):
+def startup_bounds(version, objects):
+    owners = {u["symbol"]: (u["address"], u["size"]) for obj in objects for u in obj.units
+              if u["kind"] == "data" and obj.exports.get(u.get("symbol")) == u["address"]}
+    dma, size = owners["CD_read_dma_mode"]
+    clear = int(version["startup_bss"]["start"], 16)
+    # PAL inserts the 32-byte COUNTER before SNMAIN's first word.
+    if (size != 236 + 32 + 4 or owners["D_8011FC70"] != (dma + size, 4)
+            or owners["D_8011FC74"] != (dma + size + 4, 28)
+            or owners["D_801221D4"] != (clear - 4, 4)):
+        raise ValueError("Incorrect PAL SNMAIN storage")
+    owner, = [obj for obj in objects if "CD_read_dma_mode" in obj.exports]
+    if owner.exports["snConstructed"] != dma + 236:
+        raise ValueError("Unexpected SNMAIN field offset")
+    owner.exports["snConstructed"] = dma + size - 4
+    return {"snClearStart": (clear, "D_801221D4 + 4"),
+            "snCtors": (clear, "ADDR(.ctors)"),
+            "snCtorCount": (0, "SIZEOF(.ctors) / 4")}
+
+
+def sdk_inputs(version, raw, runtime, objects, routines, counter, bounds):
     rows = regional_sdk.rows(version)
     manifest = joint.match_sdk.load_manifest()
     original = {r["name"]: int(r["address"], 16) for r in manifest["functions"]}
@@ -369,6 +389,8 @@ def sdk_inputs(version, raw, runtime, objects, routines, counter):
     addresses = {k: a for k, (a, _) in runtime.items()}
     addresses.update({k: a for obj in objects for k, a in obj.exports.items()})
     addresses.update({r["symbol"]: int(r["address"], 16) for r in rows})
+    addresses.update({k: a for k, (a, _) in bounds.items()})
+    addresses["_gp"] = int(version["runtime_gp"], 16)
     # PAL moved COUNTER's initialized section inside the expanded CD data owner.
     offset = addresses["CD_read_dma_mode"] + 0x8C - int(version["load_address"], 16) + 2048
     if len(counter) != 32 or raw[offset:offset+32] != counter or raw.count(counter) != 1:
@@ -376,6 +398,7 @@ def sdk_inputs(version, raw, runtime, objects, routines, counter):
     output = joint.BUILD / version["build"] / "sdk"
     output.mkdir(parents=True, exist_ok=True)
     lib = Path(os.environ["SF_PSYQ_LIB"])
+    joint.check_startup_sections(lib)
     keys = {(r["name"], int(r["address"], 16)): r["name"] for r in rows}
     modules, _ = joint.main_sdk_private.validate_private_modules(manifest)
     cdread = modules["LIBCD.LIB", "CDREAD"]
@@ -397,7 +420,9 @@ def sdk_inputs(version, raw, runtime, objects, routines, counter):
             routine = routines[row["library"], row["module"], row["symbol"]]
         name = row["symbol"]
         start = int(row["address"], 16)
-        if name in approved:
+        if name in ("__main", "__SN_ENTRY_POINT"):
+            payload, relocs = joint.startup_object(row, routine)
+        elif name in approved:
             payload, relocs = joint.sdk_payload(row, routine), []
         elif name in joint.SDK_REFERENCES or name in joint.SDK_CALLS or name == "GetRCnt":
             payload, relocs = joint.sdk_object(row, routine, pal_counter=True)
@@ -499,6 +524,43 @@ def private_archive(version, raw, skips):
     return objects
 
 
+def movie_inputs(version, objects, base, image, scopes, main):
+    movie = report.pal_movie
+    plan = movie.layout(version)
+    output = joint.BUILD / version["build"] / "sdk"
+    literals = (("D_80146980", 28, False), ("D_8014699C", 16, False),
+                ("D_801469AC", 16, False), ("D_801469BC", 16, False), ("D_801469CC", 4, False))
+    objects = joint.overlay_literals.independent_leaves("MOVIE", objects, [], output_dir=output, extra=literals)
+    pins = {r["name"]: r for r in movie.rows(version, scopes.values())}
+    units = []
+    split = []
+    for row in plan["functions"]:
+        if row["module_id"] != "MOVIE_LIBPRESS":
+            continue
+        parts = []
+        offset = int(row["target_file_offset"], 16)
+        for name, delta, size in movie.pieces(row):
+            pin = pins[name]
+            if (int(pin["file_offset"], 16) != offset + delta or pin["size"] != size
+                    or mr.sha(image[offset+delta:offset+delta+size]) != pin["target_sha256"]):
+                raise ValueError(f"Incorrect PAL decoder span: {name}")
+            parts.append(dict(name=report.unit_name(movie.FILE, name), file=movie.FILE, function=name,
+                              address=base + offset + delta, offset=offset + delta, size=size, kind="code",
+                              sdk=True, recovered=True, target_sha256=pin["target_sha256"]))
+        # The retained SDK export includes the C getter. Verify the original
+        # member as a whole, then credit only its two separately pinned parts.
+        row["target_sha256"] = mr.sha(image[offset:offset+row["size"]])
+        if len(parts) == 2:
+            split.append(parts)
+        units.append(dict(parts[0], function=row["name"], size=row["size"], target_sha256=row["target_sha256"]))
+    (before, after), = split
+    getter, = [o for o in objects if "movieGetPointedWordGuess" in o.exports]
+    resident = {n: a for obj in main for n, a in obj.exports.items()}
+    press, decoder, _, _ = joint.movie_press_link.inputs(
+        objects, base, image, resident, units, manifest=plan, output_dir=output, split=(before, getter, after))
+    return objects + press, decoder
+
+
 def mission_inputs(objects, files, runtime):
     missions = {bank: objects[f"LEVEL/{bank}.OVL"] for bank in levels.BANKS}
     base = files["BIN/TITLE.OVL"][0]
@@ -529,26 +591,37 @@ def mission_inputs(objects, files, runtime):
     return missions, entries, arena_entries
 
 
-def bank_closure(objects, files, layouts, providers, gp, build):
+def bank_closure(objects, files, layouts, providers, gp, build, playback):
     runtime, _, aliases = layouts["MAIN"]
     missions, entries, arena_entries = mission_inputs(objects, files, runtime)
     init_file = "BIN/INIT.OVL"
     storage = joint.runtime_symbols(*layouts[init_file][:2])
+    movie = "BIN/MOVIE.OVL"
+    movie_storage = joint.runtime_symbols(*layouts[movie][:2])
+    candidates = playback
     for callbacks in (dict(entries.values()), {}):
         if not callbacks:
             # No partial callback table. Keep only independently compiled
             # literals which have no relocation overlapping their byte range.
             objects[init_file] = joint.overlay_literals.independent_leaves(
                 "INIT", objects[init_file], [], output_dir=joint.BUILD / build / "leaves")
-        reverse = joint.init_imports(
-            objects["MAIN"], objects[init_file], providers, aliases, missions["AFRICA2"], missions["ARENA1"],
-            gp=gp, init_storage=storage, level_entries=callbacks, arena_entries=arena_entries,
-            boulder=files["LEVEL/AFRICA2.OVL"][0] + 0x48)
+        playback = candidates
+        while True:
+            reverse = joint.init_imports(
+                objects["MAIN"], objects[init_file], providers, aliases, missions["AFRICA2"], missions["ARENA1"],
+                gp=gp, init_storage=storage, level_entries=callbacks, arena_entries=arena_entries,
+                playback=playback, boulder=files["LEVEL/AFRICA2.OVL"][0] + 0x48)
+            reverse.update(playback)
+            main = joint.closed(objects["MAIN"], {**providers, **reverse}, aliases, gp=gp)
+            resident = {**providers, **{n: a for obj in main for n, a in obj.exports.items()}}
+            resident.update({n: resident[owner] for n, owner in aliases.items() if owner in resident})
+            linked = joint.closed(objects[movie], {**resident, **movie_storage}, layouts[movie][2], gp=gp)
+            available = {n: a for obj in linked for n, a in obj.exports.items() if playback.get(n) == a}
+            if available == playback:
+                break
+            playback = available
         if not callbacks:
             break
-        main = joint.closed(objects["MAIN"], {**providers, **reverse}, aliases, gp=gp)
-        resident = {**providers, **{n: a for obj in main for n, a in obj.exports.items()}}
-        resident.update({n: resident[owner] for n, owner in aliases.items() if owner in resident})
         init = joint.closed(objects[init_file], {**resident, **storage, **callbacks}, joint.INIT_ALIASES, gp=gp)
         mission_exports = {}
         for bank, group in missions.items():
@@ -561,7 +634,7 @@ def bank_closure(objects, files, layouts, providers, gp, build):
             mission_exports[bank] = {n: a for obj in linked for n, a in obj.exports.items()}
         if levels.imports(entries, mission_exports):
             break
-    return reverse, callbacks, entries, arena_entries
+    return reverse, callbacks, entries, arena_entries, playback
 
 
 def build(version, root, manifest, groups, banks, routines, counter, disc_root):
@@ -580,12 +653,18 @@ def build(version, root, manifest, groups, banks, routines, counter, disc_root):
     layouts = {f: overlay_layout(scopes[f], original.get(f), base, image)
                for f, (base, image) in files.items() if f != "MAIN"}
     runtime, fields, aliases = layouts["MAIN"] = main_layout(version, skips, objects["MAIN"])
-    objects["MAIN"].extend(sdk_inputs(version, files["MAIN"][1], runtime, objects["MAIN"], routines, counter))
+    bounds.update(startup_bounds(version, objects["MAIN"]))
+    objects["MAIN"].extend(sdk_inputs(version, files["MAIN"][1], runtime, objects["MAIN"], routines, counter, bounds))
     archive = private_archive(version, files["MAIN"][1], skips)
     objects["MAIN"].extend(archive)
     providers = joint.runtime_symbols(runtime, fields)
     providers.update({name: address for name, (address, _) in bounds.items()})
-    reverse, callbacks, entries, arena_entries = bank_closure(objects, files, layouts, providers, gp, version["build"])
+    callers = {r["name"]: int(r["address"], 16) for r in report.ledger_for(version)["functions"]}
+    movie = "BIN/MOVIE.OVL"
+    objects[movie], decoder = movie_inputs(version, objects[movie], *files[movie], scopes, objects["MAIN"])
+    playback = joint.playback_imports(objects["MAIN"], objects[movie], callers=callers, movie_base=files[movie][0])
+    reverse, callbacks, entries, arena_entries, playback = bank_closure(
+        objects, files, layouts, providers, gp, version["build"], playback)
     mission_exports = {}
     resident = reverse
     init = {}
@@ -602,6 +681,8 @@ def build(version, root, manifest, groups, banks, routines, counter, disc_root):
                                     regional_layout=layouts[file], pools=pools[file])
         if file == "MAIN":
             resident = exports
+            if "__main" not in exports:
+                raise ValueError("Missing PAL SNMAIN constructor routine")
             if any(obj.units or exports.get(n) != obj.start for obj in archive for n in obj.exports):
                 raise ValueError("Incorrect PAL private archive ownership")
         elif bank == "INIT":
@@ -609,6 +690,11 @@ def build(version, root, manifest, groups, banks, routines, counter, disc_root):
             for role in reverse.keys() & joint.INIT_IMPORTS.keys():
                 if init.get(joint.INIT_IMPORTS[role]) != reverse[role]:
                     raise ValueError(f"Unresolved PAL INIT provider: {role}")
+        elif bank == "MOVIE":
+            joint.check_playback_exports(playback, exports)
+            joint.check_playback_exports(decoder, exports)
+            if "movieGetPointedWordGuess" not in exports:
+                raise ValueError("Missing PAL MOVIE getter")
         elif bank in entries:
             mission_exports[bank] = exports
         for obj in objects[file]:

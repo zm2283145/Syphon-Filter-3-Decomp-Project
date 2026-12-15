@@ -508,6 +508,16 @@ class CombinedLinkTests(unittest.TestCase):
 
         with patch("combined_link.read_elf", side_effect=calls):
             self.assertEqual(playback_imports(main, movie), expected)
+            shifted = {name: address + 0x128 for name, address in expected.items()}
+            moved = [obj(o.start + 0xD0, o.path.name, {n: shifted[n] for n in o.imports}) for o in main]
+            providers = [obj(address, name, {}) for name, address in shifted.items()]
+            for o in providers:
+                o.units = [dict(file="BIN/MOVIE.OVL", function=o.path.name, address=o.start)]
+            placements = {o.path.name: o.start for o in moved}
+            self.assertEqual(playback_imports(moved, providers, callers=placements, movie_base=0x80146A78),
+                             shifted)
+            with self.assertRaisesRegex(ValueError, "MovieClose"):
+                playback_imports(moved, providers, callers=placements)
             with self.assertRaisesRegex(ValueError, "MoviePlayNextFrame"):
                 playback_imports(main, movie[:-1])
             for callers, owners in (([start, obj(stop.start, "other", stop.imports)], movie),

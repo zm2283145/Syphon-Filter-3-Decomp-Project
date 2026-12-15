@@ -55,12 +55,12 @@ LEAVES = {
 }
 
 
-def independent_leaves(target, objects, linked, *, output_dir=None):
+def independent_leaves(target, objects, linked, *, output_dir=None, extra=()):
     """Relink compiled data leaves without claiming their full data unit."""
     from combined_link import BUILD, Object
 
     removed, leaves = set(), []
-    for symbol, extent, writable in LEAVES.get(target, ()):
+    for symbol, extent, writable in (*LEAVES.get(target, ()), *extra):
         owner, = [obj for obj in objects if symbol in obj.exports]
         if owner in linked:
             continue

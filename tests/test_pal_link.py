@@ -10,6 +10,24 @@ import pal_link as pal
 
 
 class RegionalLink(unittest.TestCase):
+    def test_startup_flag_follows_inserted_counter_and_precedes_heap_words(self):
+        def data(name, address, size):
+            unit = dict(symbol=name, kind="data", address=address, size=size)
+            return pal.joint.Object(None, ".data", address, size, [unit], {name: address}, {})
+
+        dma = data("CD_read_dma_mode", 0x1000, 272)
+        dma.exports["snConstructed"] = 0x1000 + 236
+        objects = [dma, data("D_8011FC70", 0x1110, 4), data("D_8011FC74", 0x1114, 28),
+                   data("D_801221D4", 0x1FFC, 4)]
+        version = {"startup_bss": {"start": "0x2000"}}
+        objects[1] = data("D_8011FC70", 0x10F0, 4)
+        with self.assertRaisesRegex(ValueError, "SNMAIN storage"):
+            pal.startup_bounds(version, objects)
+        objects[1] = data("D_8011FC70", 0x1110, 4)
+        bounds = pal.startup_bounds(version, objects)
+        self.assertEqual(dma.exports["snConstructed"], 0x110C)
+        self.assertEqual(bounds["snCtors"][0], 0x2000)
+
     def test_relocated_boulder_requires_both_init_and_correct_mission(self):
         def obj(start, name, imports):
             return pal.joint.Object(None, ".text", start, 4, [], {name: start}, imports)

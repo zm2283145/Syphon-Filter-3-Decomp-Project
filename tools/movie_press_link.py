@@ -42,11 +42,14 @@ def _units(manifest, module, overlays, base):
     return groups
 
 
-def inputs(objects, base, image, resident, overlays):
+def inputs(objects, base, image, resident, overlays, *, manifest=None, output_dir=None, split=None):
     """Supply the three retained LIBPRESS ranges and their five SDK units."""
     from combined_link import BUILD, Object
 
-    manifest = load_manifest()
+    if manifest is None:
+        manifest = load_manifest()
+    elif image is None or output_dir is None:
+        raise ValueError("Regional decoder requires private inputs and a separate output directory")
     module, = [row for row in manifest["modules"] if row["id"] == "MOVIE_LIBPRESS"]
     if base != int(module["base_address"], 16):
         raise ValueError("Incorrect MOVIE decoder base")
@@ -81,10 +84,21 @@ def inputs(objects, base, image, resident, overlays):
     ro_start = base + int(rodata["target_file_offset"], 16)
     ro_name = "D_80146980"
     pool, = [o for o in objects if o.section == ".rodata" and o.exports.get(ro_name) == ro_start]
-    if ro_start + rodata["size"] > pool.start + pool.size:
+    pools = [pool]
+    if split:
+        pools = sorted((o for o in objects if o.section == ".rodata"
+                        and ro_start <= o.start < ro_start + rodata["size"]), key=lambda o: o.start)
+        cursor = ro_start
+        for obj in pools:
+            if obj.start != cursor or obj.imports or len(obj.exports) != 1:
+                raise ValueError("Invalid decoder literal partition")
+            cursor += obj.size
+        if cursor != ro_start + rodata["size"]:
+            raise ValueError("Incomplete decoder literal partition")
+    elif ro_start + rodata["size"] > pool.start + pool.size:
         raise ValueError("Missing MOVIE decoder literal owner")
     data_names = {addr: name for name, addr in data.exports.items()}
-    folder = BUILD / "sdk"
+    folder = output_dir or BUILD / "sdk"
     folder.mkdir(parents=True, exist_ok=True)
     result = []
 
@@ -97,6 +111,21 @@ def inputs(objects, base, image, resident, overlays):
         if kind == 0x4A and not (expression[0] == "sym" and expression[1] in original.xrefs):
             labels[address] = f"MoviePressText_{address:08X}"
         patches.append((offset, kind, address))
+
+    if split:
+        before, getter, after = split
+        low, high, start = spans.pop()
+        (row, unit), = groups.pop(low)
+        first = low + before["size"]
+        last = first + getter.size
+        if (unit["address"] != start or before["address"] != start or getter.start != start + before["size"]
+                or getter.exports.get("movieGetPointedWordGuess") != getter.start or getter.size != 24
+                or after["address"] != getter.start + getter.size or last + after["size"] != high
+                or any(getter.start <= addr < after["address"] for addr in labels)):
+            raise ValueError("Incorrect MOVIE getter partition")
+        spans.extend(((low, first, start), (last, high, after["address"])))
+        groups[low] = [(row, before)]
+        groups[last] = [(None, after)]
 
     for low, high, start in spans:
         code = bytearray(text.data[low:high])
@@ -115,7 +144,11 @@ def inputs(objects, base, image, resident, overlays):
                 reloc, field = 4, 0
             else:
                 if ro_start <= address < ro_start + rodata["size"]:
-                    name, addend = ro_name, address - ro_start
+                    owner, = [o for o in pools if o.start <= address < o.start + o.size]
+                    name = ro_name
+                    if split:
+                        name, = [n for n, a in owner.exports.items() if a == owner.start]
+                    addend = address - owner.exports[name]
                 else:
                     name = data_names[address]
                 if kind == 0x52 and pending is None:
@@ -135,7 +168,7 @@ def inputs(objects, base, image, resident, overlays):
         if pending is not None:
             raise ValueError("Unpaired MOVIE decoder high relocation")
         path = folder / f"movie_press_{start:08X}.o"
-        functions = [(row["symbol"], unit["address"] - start, unit["size"]) for row, unit in groups[low]]
+        functions = [(row["symbol"], unit["address"] - start, unit["size"]) for row, unit in groups[low] if row]
         if any(exports.get(n) != start + off for n, off, _ in functions):
             raise ValueError("Missing retained LIBPRESS export")
         local = [(n, addr - start) for n, addr in exports.items() if n not in required]

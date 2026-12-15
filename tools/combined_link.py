@@ -2487,6 +2487,18 @@ def startup_object(row, routine):
                              (11567, 168 if name == "__main" else 0), tables, calls)
 
 
+def check_startup_sections(root):
+    sn, = [m.obj for m in psyq_lib.parse_lib((root / "LIBSN.LIB").read_bytes()) if m.name == "SNMAIN"]
+    if ([sn.sections[i].name for i in range(11567, 11574)] !=
+            [".text", ".ctors", ".dtors", ".data", ".sdata", ".sbss", ".bss"]
+            or sn.sections[11568].data or sn.sections[11568].bss
+            or sn.sections[11572].bss != RUNTIME["snSavedReturn"][1]
+            or sn.sections[11570].data != bytes(36)
+            or not {("__heapbase", 11570, 4), ("__heapsize", 11570, 8),
+                    ("__SN_ENTRY_POINT", 11567, 0), ("__main", 11567, 168)} <= set(sn.xdefs.values())):
+        raise ValueError("Invalid SDK startup sections")
+
+
 def sdk_inputs(matches, keys, data, image):
     """Private links contain original LIB text. CI can replay only their symbol interface."""
     approved = json.loads((ROOT / "config/sdk_link_exports.json").read_text())["symbols"]
@@ -2502,15 +2514,7 @@ def sdk_inputs(matches, keys, data, image):
     check_pad_data(data, image, root)
     if private:
         table = match_sdk.library_routines(root)
-        sn, = [m.obj for m in psyq_lib.parse_lib((root / "LIBSN.LIB").read_bytes()) if m.name == "SNMAIN"]
-        if ([sn.sections[i].name for i in range(11567, 11574)] !=
-                [".text", ".ctors", ".dtors", ".data", ".sdata", ".sbss", ".bss"]
-                or sn.sections[11568].data or sn.sections[11568].bss
-                or sn.sections[11572].bss != RUNTIME["snSavedReturn"][1]
-                or sn.sections[11570].data != bytes(36)
-                or not {("__heapbase", 11570, 4), ("__heapsize", 11570, 8),
-                        ("__SN_ENTRY_POINT", 11567, 0), ("__main", 11567, 168)} <= set(sn.xdefs.values())):
-            raise ValueError("Invalid SDK startup sections")
+        check_startup_sections(root)
         prefixes = sdk_tags.verify(image, match_sdk.load_manifest()["functions"], routines=table)
         check_sdk_sections(root, image)
         first, = [m.obj for m in psyq_lib.parse_lib((root / "LIBAPI.LIB").read_bytes()) if m.name == "FIRST"]
@@ -3434,7 +3438,7 @@ def title_animation_import(main, bank, objects, exports):
     return {name: exports[owner]}
 
 
-def playback_imports(main, movie):
+def playback_imports(main, movie, *, callers=None, movie_base=0x80146950):
     """Constrain only the direct playback calls, never export MOVIE to other banks."""
     edges = {}
     for name, target, caller, start, offset in (
@@ -3443,6 +3447,9 @@ def playback_imports(main, movie):
             ("MovieOpen", 0x80147660, "iSysStartMovie", 0x8002CC50, 0xEC),
             ("MovieSetStreamBufferNumSectors", 0x80147650, "iSysStartMovie", 0x8002CC50, 0x28),
             ("MovieSetDoubleDecodeBuffers", 0x8014762C, "iSysStartMovie", 0x8002CC50, 0x30)):
+        if callers is not None:
+            start = callers[caller]
+        target = movie_base + (target - 0x80146950)
         users = [o for o in main if name in o.imports]
         owners = [o for o in movie if name in o.exports]
         if (len(users) != 1 or users[0].exports.get(caller) != start or users[0].imports[name] != target
@@ -3681,7 +3688,10 @@ def link(target, objects, resident, image, base, boundaries=None, *, gp=GP, modu
                 raise ValueError("Invalid local module data field")
             lines.append(f"{field} = {owner} + {delta};")
         for owner in obj.exports.keys() & DATA_FIELDS.keys():
-            lines.extend(f"{name} = {owner} + {delta};" for name, delta in DATA_FIELDS[owner].items())
+            for name, delta in DATA_FIELDS[owner].items():
+                if regional_layout is not None and name == "snConstructed":
+                    delta += 32  # PAL COUNTER precedes SNMAIN within CD_read_dma_mode.
+                lines.append(f"{name} = {owner} + {delta};")
         definitions.update(obj.exports)
     end = 0
     for start, size, path, section, _ in sorted(placements):
@@ -3700,7 +3710,7 @@ def link(target, objects, resident, image, base, boundaries=None, *, gp=GP, modu
         if owner in definitions or owner in resident:
             lines.append(f"{alias} = {owner};")
             definitions[alias] = definitions[owner] if owner in definitions else resident[owner]
-    if target == "MAIN":
+    if target == "MAIN" or (regional_layout is not None and boundaries and "snCtors" in boundaries):
         lines.append(".ctors (D_801221D4 + 4) : { *(.ctors) }")
     lines.append("/DISCARD/ : { *(.reginfo .MIPS.abiflags .pdr .comment .gnu.attributes) }\n}")
     for name, (value, expr) in (boundaries or {}).items():
