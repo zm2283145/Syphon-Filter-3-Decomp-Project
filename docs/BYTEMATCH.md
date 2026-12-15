@@ -90,7 +90,18 @@ bytes of MAIN code, 42,424 bytes of overlay code, 5,772 bytes of MAIN
 data and 1,216 bytes of INIT data. No previously complete units dropped.
 The collision link adds 1,664 MAIN code bytes. The animation and movement
 link adds another 5,468 and `SortGs` adds 4,728. The combined links cover
-944,908 of 1,150,036 code bytes including 5,972 from the door link. Boot and gameplay remain unverified.
+954,640 of 1,150,036 code bytes, including 5,972 from the door link
+and 9,732 from the FNPC and vehicle dispatchers. Boot and gameplay remain unverified.
+
+The FNPC dispatcher selects one of six 512-byte slots. It keeps
+two arrays of six 16-byte vectors, six heights and two alternating
+44-byte lights in the module's zero-filled tail. These reservations
+are local to the module and add no initialized data. The vehicle
+dispatcher takes the addresses of three callbacks through the module
+base. All three must come from the same linked vehicle module. The four
+engine sound block references bind to the existing 64-byte MAIN data
+object used for loop playback. The two dispatchers match at both
+proof bases across four FNPC and eight vehicle placements.
 
 The two elevator routines select the door and elevator halfwords at
 player offset 0x560. With stride 0x594 the fallback is player base

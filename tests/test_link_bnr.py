@@ -26,6 +26,39 @@ class NativeBnrLinkTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "player selection"):
             door_actors(module, main)
 
+    def test_fnpc_storage_rejects_wrong_extent_and_nonzero_tail(self):
+        from link_bnr import bnr_modules, fnpc_storage
+
+        module, = [m for m in bnr_modules() if m["id"] == "OBJ_FNPC"]
+        for base in (0x80150000, 0x80170000):
+            slots = fnpc_storage(module, base, None)
+            self.assertEqual(slots["OBJ_FNPC_D_2780"], (base + 0x2780, 96))
+            self.assertEqual(slots["OBJ_FNPC_D_2840"], (base + 0x2840, 12))
+            start, size = slots["OBJ_FNPC_D_2850"]
+            self.assertEqual(start + size, base + module["file_size"])
+        payload = bytearray(module["file_size"])
+        payload[-1] = 1
+        with self.assertRaisesRegex(ValueError, "zero-filled"):
+            fnpc_storage(module, base, payload)
+        with self.assertRaisesRegex(ValueError, "layout"):
+            fnpc_storage(dict(module, file_size=module["file_size"] - 4), base, None)
+
+    def test_vehicle_callback_requires_its_own_module(self):
+        from link_bnr import bnr_modules
+
+        module, = [m for m in bnr_modules() if m["id"] == "OBJ_VEH"]
+        base = 0x80150000
+        name = "SF3ObjVehModeAllowed"
+        entry = Object(None, ".text", base, 2728, [], {"SF3ObjVehDispatch": base},
+                       {name: base + 3464, "mVehicleSndData": 0x80116C90})
+        main = {name: base + 3464, "mVehicleEngineSndData": 0x80116C90}
+        providers = providers_for([entry], module, main, {})
+        self.assertEqual(providers, {"mVehicleSndData": 0x80116C90})
+        self.assertFalse(closed([entry], providers, gp=base))
+        callback = Object(None, ".text", base + 3464, 108, [], {name: base + 3464}, {})
+        self.assertEqual(closed([entry, callback], providers, gp=base), [entry, callback])
+        self.assertNotIn(entry, closed([entry, callback], {}, gp=base))
+
     def test_snow_storage_requires_both_access_sites_and_zero_byte(self):
         module = {"code": {"end": "0xDDC"}, "file_size": 0xE30, "functions": [
             {"name": "SF3ObjSnowDispatch", "module_byte_stores": {

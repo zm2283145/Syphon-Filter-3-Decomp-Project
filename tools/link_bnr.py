@@ -92,6 +92,40 @@ def door_actors(module, main):
     return {"DoorPrimaryActor": "gPlayerInfo", "DoorSecondActor": "gPlayer2Info"}
 
 
+def vehicle_sound(module):
+    """The dispatcher's four block start/stop calls use the resident engine sound block."""
+    if module["id"] != "OBJ_VEH":
+        return {}
+    row, = [r for r in module["functions"] if r["name"] == "SF3ObjVehDispatch"]
+    uses = row["main_word_addresses"]["mVehicleSndData"]
+    if ([uses["sites"], *uses["additional_sites"]] !=
+            [[916, 920], [1336, 1340], [1872, 1876], [2020, 2024]]
+            or row["linker_symbols"]["mVehicleSndData"] != "0x80116C90"):
+        raise ValueError("Unexpected vehicle sound block references")
+    return {"mVehicleSndData": "mVehicleEngineSndData"}
+
+
+def fnpc_storage(module, base, payload):
+    """Six slots, two vector arrays, heights and a pair of alternating lights."""
+    row, = module["functions"]
+    words = row["module_word_references"]
+    indexed = row["module_indexed_references"]
+    sizes = {0x1B80: 6 * 512, 0x2780: 6 * 16, 0x27E0: 6 * 16, 0x2840: 6 * 2, 0x2850: 88}
+    if (module["id"] != "OBJ_FNPC" or row["name"] != "SF3ObjFnpcDispatch"
+            or row["file_offset"] or row["size"] != 0x1B5C or module["file_size"] != 0x28A8
+            or module["tail_nonzero"]
+            or {k: (v["offset"], v["size"]) for k, v in words.items()} != {
+                f"OBJ_FNPC_D_{i:X}": (i, sizes[i]) for i in (0x1B80, 0x27E0, 0x2850)}
+            or indexed != {f"OBJ_FNPC_D_{i:X}": i for i in (0x2780, 0x27E0, 0x2840)}):
+        raise ValueError("Invalid FNPC storage layout")
+    if payload is not None:
+        if len(payload) != module["file_size"] or any(payload[row["size"]:]):
+            raise ValueError("Expected zero-filled FNPC storage")
+        match_bnr_modules.verify_indexed_s7(module, payload)
+        match_bnr_modules.verify_module_word_references(row, payload[:row["size"]])
+    return {f"OBJ_FNPC_D_{i:X}": (base + i, size) for i, size in sizes.items()}
+
+
 def providers_for(objects, module, main, init):
     """Keep INIT calls in their proved domain, not in MAIN or another overlay."""
     init_names = {site["symbol"] for row in module["functions"]
@@ -103,7 +137,7 @@ def providers_for(objects, module, main, init):
                       "module_indexed_references", "module_callback_addresses"):
             local_export_names.update(row.get(field, {}))
     external = {name for obj in objects for name in obj.imports} - local_export_names - {"_gp"}
-    aliases = MAIN_ALIASES.get(module["id"], {}) | door_actors(module, main)
+    aliases = MAIN_ALIASES.get(module["id"], {}) | door_actors(module, main) | vehicle_sound(module)
     providers = {name: init[name] for name in external & init_names & init.keys()}
     for name in external - init_names:
         owner = aliases.get(name, name)
@@ -142,10 +176,15 @@ def link_modules(images, build, main, init):
         owned = [u for u in units if u["file"] == file and u["recovered"]]
         results = []
         for index, base in enumerate(match_bnr_modules.LINK_BASES):
-            snow = name == "OBJ_SNOW"
-            objects = module_objects(module, owned, build, base, index, module_gp=snow)
+            # S7-relative relocations use this module's own proof base.
+            # VEH callbacks must close against actual functions from the same bank.
+            local_gp = name in {"OBJ_SNOW", "OBJ_FNPC", "OBJ_VEH"}
+            objects = module_objects(module, owned, build, base, index, module_gp=local_gp)
             resident = providers_for(objects, module, main, init)
-            options = {"gp": base, "module_storage": snow_storage(module, base, payload)} if snow else {}
+            options = {"gp": base} if local_gp else {}
+            storage = {"OBJ_SNOW": snow_storage, "OBJ_FNPC": fnpc_storage}.get(name)
+            if storage:
+                options["module_storage"] = storage(module, base, payload)
             sections, _ = combined_link.link(f"BNR_{name}_{base:X}", objects, resident, payload, base, **options)
             results.append(sections)
         first, second = results
