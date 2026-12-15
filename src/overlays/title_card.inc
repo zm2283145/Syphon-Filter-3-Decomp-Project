@@ -4,16 +4,6 @@
 /* TITLE and TITLE2 have separate entry points. Keep the offset labels used
  * by the retail and PAL link maps while naming their roles in C. */
 #ifdef SF_PS1_MATCHING
-#define TitleRebuildQueryWindows  TitleFunction_00D10
-#define Title2RebuildQueryWindows Title2Function_01C0C
-#define TitleEncodeCardTitle      TitleFunction_026E4
-#define Title2EncodeCardTitle     Title2Function_036B8
-#define TitleBeginCardSave        TitleFunction_02954
-#define Title2BeginCardSave       Title2Function_03928
-#define TitleRunCardOperation     TitleFunction_02D98
-#define Title2RunCardOperation    Title2Function_03D3C
-#define TitlePollCard             TitleFunction_0316C
-#define Title2PollCard            Title2Function_04124
 #define titleQueryRects           D_80150B60
 #define title2QueryRects          D_80150E48
 #define titleGameIcon             D_80156F38

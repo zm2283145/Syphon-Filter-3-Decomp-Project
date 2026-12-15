@@ -1,24 +1,34 @@
 /* SF3 unit: fog_africa2_clear_state | SF3FOG_Africa2ClearState */
+#include "sf3/mission_names.h"
 #include "sf3/recovered.h"
 
 #ifdef SF_PS1_MATCHING
-#define africaTriggerCount sf3_fog_africa2_word_a
-#define africaSmokeActive sf3_fog_africa2_word_b
-#define fixedShakeOrigin sf3_fog_africa2_byte
+#define mCaveinRocks sf3_fog_africa2_word_a
+#define mCaveinRocksDoneFalling sf3_fog_africa2_word_b
+#define mCaveinShakePosFound sf3_fog_africa2_byte
 #endif
-extern int32_t africaTriggerCount;
-extern int32_t africaSmokeActive;
-extern uint8_t fixedShakeOrigin;
+extern int32_t mCaveinRocks;
+extern int32_t mCaveinRocksDoneFalling;
+extern uint8_t mCaveinShakePosFound;
 
-void SF3FOG_Africa2ClearState(int32_t mode)
+void AFRICA2Init(int32_t mode)
 {
     (void)mode;
-    africaTriggerCount = 0;
-    africaSmokeActive = 0;
-    fixedShakeOrigin = 0;
+    mCaveinRocks = 0;
+    mCaveinRocksDoneFalling = 0;
+    mCaveinShakePosFound = 0;
 }
 
 /* SF3 unit: fog_africa2_boulder_dispatch | SF3FOG_Africa2BoulderDispatch */
+#ifdef SF_PS1_MATCHING
+#define mCaveinRocks                             africaTriggerCount
+#define mCaveinRocksDoneFalling                  africaSmokeActive
+#define mCaveinShakePosFound                     fixedShakeOrigin
+#define mCaveinShakePos                          shakeOrigin
+#define mCaveinShakeInfo                         sf3_fog_africa2_shake
+#define mCaveinShakeVector2                      shakeParameters
+#endif
+#include "sf3/mission_names.h"
 /*
  * Adapted from Syphon-Filter-2-Decomp-Project, src/recovered/sf2_colo_schedule_dispatch.c,
  * blob b043933f2a5bbbfa51e39d74cd150fcc3377561b.
@@ -65,7 +75,7 @@ extern uint32_t gExeTick;
 
 
 /* The AFRICA2 world assigns BOULD, BOULDB and BOULDC to dispatch class 112. */
-void SF3FOG_Africa2BoulderDispatch(uint8_t *message)
+void FALLINGObjDispatch(uint8_t *message)
 {
 #define I16(p, n) (*(int16_t *)((p) + (n)))
 #define U16(p, n) (*(uint16_t *)((p) + (n)))
@@ -80,8 +90,8 @@ void SF3FOG_Africa2BoulderDispatch(uint8_t *message)
     extern void PathSetPositionToPoint(uint8_t *, int32_t);
     extern void SysPlaySong(int32_t, int32_t, uint8_t *, int32_t);
     extern void ParticleSmoke(int32_t, int32_t *, const void *, int32_t, int32_t);
-    extern void SF3FOG_Africa2Smoke(const uint8_t *);
-    extern void SF3FOG_Africa2TriggerChain(uint8_t *);
+    extern void iCaveinStopCallback(const uint8_t *);
+    extern void iCaveinStartCallback(uint8_t *);
     extern void CobjAddBulletCollisionBoxGobj(uint8_t *, int32_t, int32_t, int32_t);
     extern void CobjRemoveBulletCollisionBoxGobj(uint8_t *);
     extern void DamageGOBJDestroy(uint8_t *, uint8_t *, int32_t);
@@ -95,10 +105,10 @@ void SF3FOG_Africa2BoulderDispatch(uint8_t *message)
     extern void PhysicsGobjBasicInit(uint8_t *, int32_t, int32_t);
     extern void CollisionGobjBasicInit(uint8_t *, uint8_t *, int32_t, int32_t, int32_t, int32_t);
     extern uint8_t *primaryPlayer, *firstCamera, *secondCamera;
-    extern uint8_t isMultiplayer, fixedShakeOrigin;
-    extern uint32_t africaSmokeActive, africaTriggerCount;
-    extern uint8_t sf3_fog_africa2_smoke_direction[], sf3_fog_africa2_shake[], shakeParameters[];
-    extern BoulderPoint shakeOrigin;
+    extern uint8_t isMultiplayer, mCaveinShakePosFound;
+    extern uint32_t mCaveinRocksDoneFalling, mCaveinRocks;
+    extern uint8_t sf3_fog_africa2_smoke_direction[], mCaveinShakeInfo[], mCaveinShakeVector2[];
+    extern BoulderPoint mCaveinShakePos;
     uint8_t *object = (uint8_t *)(uintptr_t)gGobjArray[U32(message, 8)];
     register uint8_t *shake BOULDER_REGISTER("$19");
     uint8_t *params;
@@ -132,9 +142,9 @@ void SF3FOG_Africa2BoulderDispatch(uint8_t *message)
                     object[1] = (object[1] & 0xf8) | 4;
                     MovementRemoveGobj(object);
                     PathSetPositionToPoint(object, 1);
-                    ++africaSmokeActive;
+                    ++mCaveinRocksDoneFalling;
                     stop = 1;
-                    if (!(africaSmokeActive & 2)) {
+                    if (!(mCaveinRocksDoneFalling & 2)) {
                         SysPlaySong(1, 19, object, 0);
                     } else {
                         uint8_t *graphics;
@@ -168,8 +178,8 @@ void SF3FOG_Africa2BoulderDispatch(uint8_t *message)
                         position.coord[2] = z;
                         ParticleSmoke(owner, coords, preset, scale, 0);
                     }
-                    if (africaTriggerCount == africaSmokeActive)
-                        SF3FOG_Africa2Smoke(object);
+                    if (mCaveinRocks == mCaveinRocksDoneFalling)
+                        iCaveinStopCallback(object);
                 }
             }
         }
@@ -184,9 +194,9 @@ void SF3FOG_Africa2BoulderDispatch(uint8_t *message)
             SysPostMessage(9, 4, id, id, 0, 0, 0, 0);
         }
     } else if (kind == 17) {
-        africaSmokeActive = 0;
-        africaTriggerCount = 0;
-        SF3FOG_Africa2Smoke(object);
+        mCaveinRocksDoneFalling = 0;
+        mCaveinRocks = 0;
+        iCaveinStopCallback(object);
     } else if (kind == 5) {
         CobjAddBulletCollisionBoxGobj(object, 1, 0, 0);
         CobjAddCollisionBoxGobj((SfCollisionBoxOwner12 *)object, 1, 0, 1, 1);
@@ -212,17 +222,17 @@ void SF3FOG_Africa2BoulderDispatch(uint8_t *message)
         uint32_t multiple;
         if (I16(PTR(object, 24), 8) <= 0 || (object[1] & 7))
             return;
-        if (!fixedShakeOrigin)
-            shakeOrigin = *(BoulderPoint *)PTR(primaryPlayer, 12);
-        shake = sf3_fog_africa2_shake;
+        if (!mCaveinShakePosFound)
+            mCaveinShakePos = *(BoulderPoint *)PTR(primaryPlayer, 12);
+        shake = mCaveinShakeInfo;
         shake_arg = shake;
         BOULDER_KEEP_ORDER(shake_arg);
         target = -1;
         enabled = 1;
         BOULDER_KEEP_PAIR_ORDER(target, enabled);
-        params = shakeParameters;
+        params = mCaveinShakeVector2;
         camera = (int32_t *)firstCamera;
-        origin = &shakeOrigin;
+        origin = &mCaveinShakePos;
         GameCameraShakeStart((uint8_t *)camera, shake_arg, target, enabled, params, 0, origin);
         multiple = isMultiplayer;
         shake_arg = shake;
@@ -236,7 +246,7 @@ void SF3FOG_Africa2BoulderDispatch(uint8_t *message)
             delay = PathGetVelocity(object);
         else
             delay = 10;
-        SysExeTickQueueTimer(SF3FOG_Africa2TriggerChain, delay, object);
+        SysExeTickQueueTimer(iCaveinStartCallback, delay, object);
     } else if (kind == 39) {
         U32(PTR(message, 12), 0) = object[1];
     } else if (kind == 40) {
@@ -285,6 +295,11 @@ void SF3FOG_Africa2BoulderDispatch(uint8_t *message)
 }
 
 /* SF3 unit: fog_africa2_trigger_chain | SF3FOG_Africa2TriggerChain */
+#ifdef SF_PS1_MATCHING
+#define mCaveinRocks                             africaTriggerCount
+#define mCaveinRocksDoneFalling                  africaSmokeActive
+#endif
+#include "sf3/mission_names.h"
 #include <stdint.h>
 
 typedef struct {
@@ -300,23 +315,23 @@ typedef struct {
     uint8_t suffix[24];
 } AfricaObjectInfo;
 
-extern int32_t africaTriggerCount, africaSmokeActive, gExeTick;
+extern int32_t mCaveinRocks, mCaveinRocksDoneFalling, gExeTick;
 extern AfricaObjectInfo *africaObjectInfo;
 extern AfricaTrigger **africaObjects;
 extern int32_t PathGetVelocity(AfricaTrigger *);
 extern void SysPostMessage(int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t);
 
-void SF3FOG_Africa2TriggerChain(AfricaTrigger *trigger)
+void iCaveinStartCallback(AfricaTrigger *trigger)
 {
     AfricaTrigger *start = trigger;
     int32_t next, tick;
 
-    if (africaSmokeActive)
+    if (mCaveinRocksDoneFalling)
         return;
     tick = gExeTick;
     trigger->eventTick = tick;
     SysPostMessage(9, 4, trigger->objectId, trigger->objectId, 0, 0, 0, 0);
-    africaTriggerCount = 1;
+    mCaveinRocks = 1;
     /* The messages go out immediately. Each boulder reads its own delayed
      * start tick, accumulated from the previous link in the chain. */
     next = africaObjectInfo[trigger->objectId].nextTrigger;
@@ -334,24 +349,28 @@ advance_tick:
         trigger->eventTick = tick;
         SysPostMessage(9, 4, start->objectId, next, 0, 0, 0, 0);
         next = africaObjectInfo[trigger->objectId].nextTrigger;
-        africaTriggerCount++;
+        mCaveinRocks++;
     }
 }
 
 /* SF3 unit: fog_africa2_smoke | SF3FOG_Africa2Smoke */
+#ifdef SF_PS1_MATCHING
+#define mCaveinShakeInfo                         sf3_fog_africa2_shake
+#endif
+#include "sf3/mission_names.h"
 #include "sf3/recovered.h"
 
 #ifdef SF_PS1_MATCHING
-#define africaSmokeActive sf3_fog_africa2_word_b
+#define mCaveinRocksDoneFalling sf3_fog_africa2_word_b
 #endif
-extern int32_t africaSmokeActive;
+extern int32_t mCaveinRocksDoneFalling;
 extern int32_t sf3_fog_africa2_smoke_direction;
-extern struct { uint32_t word; int32_t active; } sf3_fog_africa2_shake;
+extern struct { uint32_t word; int32_t active; } mCaveinShakeInfo;
 extern void ParticleSmoke(int32_t id, const int32_t *position,
                           const int32_t *direction, int32_t scale, int32_t flags);
 extern void GameCameraShakeStop(uint8_t *shake);
 
-void SF3FOG_Africa2Smoke(const uint8_t *object)
+void iCaveinStopCallback(const uint8_t *object)
 {
     const uint8_t *frame = (const uint8_t *)(uintptr_t)*(const SfAddress *)(object + 8);
     register const int32_t *coords = (const int32_t *)(uintptr_t)*(const SfAddress *)(frame + 12);
@@ -359,10 +378,10 @@ void SF3FOG_Africa2Smoke(const uint8_t *object)
 
     position[0] = coords[5];
     position[1] = coords[6];
-    africaSmokeActive = 0;
+    mCaveinRocksDoneFalling = 0;
     position[2] = coords[7];
     position[1] = (int32_t)(0u - (uint32_t)position[1]);
     ParticleSmoke(-1, position, &sf3_fog_africa2_smoke_direction, 4096, 0);
-    GameCameraShakeStop((uint8_t *)&sf3_fog_africa2_shake);
+    GameCameraShakeStop((uint8_t *)&mCaveinShakeInfo);
 }
 

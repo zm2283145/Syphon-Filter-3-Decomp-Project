@@ -78,6 +78,7 @@ void PlayerShootCASAnimCB(int16_t id)
     }
 }
 /* SF3 unit: i_player_handle_weapons | iPlayerHandleWeapons */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
 int32_t iPlayerHandleWeapons(uint8_t *player, uint32_t requested, int32_t started)
@@ -86,8 +87,8 @@ int32_t iPlayerHandleWeapons(uint8_t *player, uint32_t requested, int32_t starte
     extern int32_t playerWeaponActionPending;
     extern int16_t gPlayerActionRecordA, gPlayerActionRecordB;
     extern uint8_t playerWeaponActionReady[];
-    extern int32_t LOSGetOverrideValue(void);
-    extern void playerWeaponActionUpdate(uint8_t *player, uint32_t action);
+    extern int32_t LOSGetOverrideFlag(void);
+    extern void iPlayerFindCloseTarget(uint8_t *player, uint32_t action);
     register uint32_t action __asm__("$17") = requested;
     register uint8_t *weapon __asm__("$16") = *(uint8_t **)(player + 0x20);
     register int32_t handled __asm__("$19");
@@ -143,11 +144,11 @@ int32_t iPlayerHandleWeapons(uint8_t *player, uint32_t requested, int32_t starte
         mask <<= index;
         __asm__ ("" : "=r"(word), "=r"(mask) : "0"(word), "1"(mask));
         if (!(word & mask) &&
-            LOSGetOverrideValue() == -1) {
+            LOSGetOverrideFlag() == -1) {
             uint32_t flags = *(uint32_t *)(weapon + 0x10);
             if (flags & 4) {
                 *(uint32_t *)(weapon + 0x10) = flags & ~4u;
-                playerWeaponActionUpdate(player, action);
+                iPlayerFindCloseTarget(player, action);
             }
         }
         return handled;
@@ -229,6 +230,7 @@ void iPlayerCountdownGrenadeTargetPointAvailableTime_Callback(uint32_t data)
 }
 
 /* SF3 unit: i_player_shoot | iPlayerShoot */
+#include "sf3/mission_names.h"
 #include <stdint.h>
 
 typedef struct SfPsVec { int32_t x, y, z, pad; } SfPsVec;
@@ -288,7 +290,7 @@ extern int32_t WeaponGetFireRate(int32_t weapon);
 extern uint8_t GameSysIsTime(uint32_t tick, int32_t delay);
 extern void WeaponSubRound(uint8_t *obj, int32_t a);
 extern void EGSAnimGunFlash2(uint8_t *anim, int32_t a, uint32_t flash);
-extern void SF3FOG_Arena1PlayPlayerCue(uint8_t *obj, int32_t a);
+extern void MultiPlayerTrashTalk(uint8_t *obj, int32_t a);
 extern void sub_8004B64C(uint8_t *obj);
 extern int32_t TargetShoot(uint8_t *obj, int32_t canHit, int32_t c);
 extern void EGSGeometry_GetFuzzyDistancePoint2Point(uint8_t *a, SfPsVec *b, int32_t *dist);
@@ -392,7 +394,7 @@ void iPlayerShoot(uint8_t *obj, int32_t action)
                             D_80122344 = 0;
                         if (D_80122344 > 10) {
                             D_80122344 = 0;
-                            SF3FOG_Arena1PlayPlayerCue(obj, 0);
+                            MultiPlayerTrashTalk(obj, 0);
                             D_8012234C = gSystemTick;
                         }
                         W(P(PL, 1380), 32)++;

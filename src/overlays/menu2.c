@@ -26,9 +26,10 @@ uint32_t iGetShownObjectives(void)
 }
 
 /* SF3 unit: menu2_function_00504 | MenuFunction_00504 */
+#include "sf3/menu2_names.h"
 #include "sf3/recovered.h"
 
-int32_t MenuFunction_00504(const int32_t *input, uint32_t *output)
+int32_t iTokyoMapPosition(const int32_t *input, uint32_t *output)
 {
     int32_t x = input[0] / 37 - 24;
     int32_t y = input[2] / -37 - 104;
@@ -37,9 +38,10 @@ int32_t MenuFunction_00504(const int32_t *input, uint32_t *output)
 }
 
 /* SF3 unit: menu2_function_00568 | MenuFunction_00568 */
+#include "sf3/menu2_names.h"
 #include "sf3/recovered.h"
 
-int32_t MenuFunction_00568(void)
+int32_t iTokyoWhichMap(void)
 {
     extern SfAddress menuState_8012D79C;
     const SfAddress *state = (const SfAddress *)(uintptr_t)menuState_8012D79C;
@@ -52,9 +54,10 @@ int32_t MenuFunction_00568(void)
 }
 
 /* SF3 unit: menu2_function_0070c | MenuFunction_0070C */
+#include "sf3/menu2_names.h"
 #include "sf3/recovered.h"
 
-int32_t MenuFunction_0070C(void)
+int32_t iAfrica2WhichMap(void)
 {
     extern SfAddress menuState_8012D79C;
     const SfAddress *state = (const SfAddress *)(uintptr_t)menuState_8012D79C;
@@ -65,9 +68,10 @@ int32_t MenuFunction_0070C(void)
     return 1;
 }
 /* SF3 unit: menu2_function_007dc | MenuFunction_007DC */
+#include "sf3/menu2_names.h"
 #include "sf3/recovered.h"
 
-int32_t MenuFunction_007DC(void)
+int32_t iAfghan2WhichMap(void)
 {
     extern SfAddress menuState_8012D79C;
     const SfAddress *state = (const SfAddress *)(uintptr_t)menuState_8012D79C;
@@ -79,9 +83,10 @@ int32_t MenuFunction_007DC(void)
 }
 
 /* SF3 unit: menu2_transform_0834 | MenuTransform_0834 */
+#include "sf3/menu2_names.h"
 #include "sf3/recovered.h"
 
-int32_t MenuTransform_0834(const int32_t *input, uint32_t *output)
+int32_t iLondon1MapPosition(const int32_t *input, uint32_t *output)
 {
     int32_t low = input[2] / 54 - 51;
     int32_t high = input[0] / 56 + 21;
@@ -89,9 +94,10 @@ int32_t MenuTransform_0834(const int32_t *input, uint32_t *output)
     return 1;
 }
 /* SF3 unit: menu2_function_00898 | MenuFunction_00898 */
+#include "sf3/menu2_names.h"
 #include "sf3/recovered.h"
 
-int32_t MenuFunction_00898(void)
+int32_t iLondon1WhichMap(void)
 {
     extern SfAddress menuState_8012D79C;
     const SfAddress *state = (const SfAddress *)(uintptr_t)menuState_8012D79C;
@@ -107,9 +113,10 @@ int32_t MenuFunction_00898(void)
 }
 
 /* SF3 unit: menu2_transform_0a2c | MenuTransform_0A2C */
+#include "sf3/menu2_names.h"
 #include "sf3/recovered.h"
 
-int32_t MenuTransform_0A2C(const int32_t *input, uint32_t *output)
+int32_t iAfghan3MapPosition(const int32_t *input, uint32_t *output)
 {
     int32_t x = input[0] / -88 - 38;
     int32_t y = input[2] / 98 - 84;
@@ -118,9 +125,10 @@ int32_t MenuTransform_0A2C(const int32_t *input, uint32_t *output)
 }
 
 /* SF3 unit: menu2_transform_0a8c | MenuTransform_0A8C */
+#include "sf3/menu2_names.h"
 #include "sf3/recovered.h"
 
-int32_t MenuTransform_0A8C(const int32_t *input, uint32_t *output)
+int32_t iTriage1MapPosition(const int32_t *input, uint32_t *output)
 {
     int32_t low = input[2] / 94 - 163;
     int32_t high = input[0] / 94 - 4;
@@ -129,9 +137,10 @@ int32_t MenuTransform_0A8C(const int32_t *input, uint32_t *output)
 }
 
 /* SF3 unit: menu2_transform_0af0 | MenuTransform_0AF0 */
+#include "sf3/menu2_names.h"
 #include "sf3/recovered.h"
 
-int32_t MenuTransform_0AF0(const int32_t *input, uint32_t *output)
+int32_t iTriage2MapPosition(const int32_t *input, uint32_t *output)
 {
     int32_t low;
     int32_t high;
@@ -147,9 +156,10 @@ int32_t MenuTransform_0AF0(const int32_t *input, uint32_t *output)
 }
 
 /* SF3 unit: menu2_function_00ba4 | MenuFunction_00BA4 */
+#include "sf3/menu2_names.h"
 #include "sf3/recovered.h"
 
-int32_t MenuFunction_00BA4(void)
+int32_t iTriage2WhichMap(void)
 {
     extern SfAddress menuState_8012D79C;
     const SfAddress *state = (const SfAddress *)(uintptr_t)menuState_8012D79C;
@@ -161,9 +171,10 @@ int32_t MenuFunction_00BA4(void)
 }
 
 /* SF3 unit: menu2_function_00cc0 | MenuFunction_00CC0 */
+#include "sf3/menu2_names.h"
 #include "sf3/recovered.h"
 
-int32_t MenuFunction_00CC0(void)
+int32_t iRidgeWhichMap(void)
 {
     extern SfAddress menuState_8012D79C;
     const SfAddress *state = (const SfAddress *)(uintptr_t)menuState_8012D79C;
@@ -175,9 +186,10 @@ int32_t MenuFunction_00CC0(void)
 }
 
 /* SF3 unit: menu2_transform_0d2c | MenuTransform_0D2C */
+#include "sf3/menu2_names.h"
 #include "sf3/recovered.h"
 
-int32_t MenuTransform_0D2C(const int32_t *input, uint32_t *output)
+int32_t iSenateMapPosition(const int32_t *input, uint32_t *output)
 {
     int32_t low;
     int32_t high;
@@ -193,12 +205,13 @@ int32_t MenuTransform_0D2C(const int32_t *input, uint32_t *output)
 }
 
 /* SF3 unit: menu2_map_section_0df0 | Menu2MapSection_0DF0 */
+#include "sf3/menu2_names.h"
 #include "sf3/recovered.h"
 
 extern uint8_t *menuPlayerActor_8012D79C;
 extern int32_t menu2CurrentMapSection(void);
 
-int32_t Menu2MapSection_0DF0(void)
+int32_t iSenateWhichMap(void)
 {
     SfOffset4 position = **(SfOffset4 **)(menuPlayerActor_8012D79C + 12);
     if ((int32_t)position.word[1] < -400) {
@@ -374,6 +387,7 @@ void iMenuSetMenu(int32_t mode) {
 }
 
 /* SF3 unit: menu2_function_014b0 | MenuFunction_014B0 */
+#include "sf3/menu2_names.h"
 #include "sf3/recovered.h"
 
 // SYM menuIndex_8014F47C=0x8014F47C
@@ -388,7 +402,7 @@ extern int32_t menuWord_8014F478;
 extern int32_t menuSelection_8014F1E8;
 extern void MenuCallee_80147B18(int32_t value);
 
-void MenuFunction_014B0(int32_t value)
+void iMenuPushMenu(int32_t value)
 {
     int32_t i;
 
@@ -440,9 +454,10 @@ void iMenuPopMenu(void)
 }
 
 /* SF3 unit: menu2_function_01418 | MenuFunction_01418 */
+#include "sf3/menu2_names.h"
 #include "sf3/recovered.h"
 
-void MenuFunction_01418(int32_t enabled)
+void iMenuAbortGame(int32_t enabled)
 {
     extern void MenuCallee_8014A1AC(void);
     extern void MenuCallee_8008DF60(void);
@@ -506,6 +521,7 @@ void iMenuQueryDirect(int32_t text, int32_t type, int32_t item, void (*callback)
 }
 
 /* SF3 unit: menu2_function_01860 | MenuFunction_01860 */
+#include "sf3/menu2_names.h"
 #include "sf3/recovered.h"
 
 // SYM TitleCallee_800AAC44=0x800AAC44
@@ -516,7 +532,7 @@ extern void TitleCallee_800AAC44(SfAddress sprite, int32_t r, int32_t g, int32_t
 extern int32_t MenuCallee_800AA2B4(SfAddress sprite, int32_t a);
 extern void MenuCallee_80147A78(int32_t value);
 
-void MenuFunction_01860(MenuYesNo *query, int32_t yes, int32_t active)
+void iMenuSetOnOffItem(MenuYesNo *query, int32_t yes, int32_t active)
 {
     if (active) {
         if (yes) {
@@ -540,11 +556,12 @@ void MenuFunction_01860(MenuYesNo *query, int32_t yes, int32_t active)
 }
 
 /* SF3 unit: menu2_function_0198c | MenuFunction_0198C */
+#include "sf3/menu2_names.h"
 #include <stdint.h>
 
-/* SF3 retail BIN/MENU2.OVL +0x198C (416 bytes): MenuFunction_0198C. Placeholder offset name. MENU2 twin of MENU
+/* SF3 retail BIN/MENU2.OVL +0x198C (416 bytes): iMenuBuildSlider. MENU2 twin of MENU
  * MenuFunction_019EC (menu slider box builder). SF1 counterpart: MenuBuildSliderBox. */
-void MenuFunction_0198C(void *object, int32_t y, int32_t width, int32_t value)
+void iMenuBuildSlider(void *object, int32_t y, int32_t width, int32_t value)
 {
     struct SfMenuLine { uint32_t tag; int16_t z; uint8_t pad06[9]; uint8_t code; uint8_t pad10[8]; };
     struct SfMenuQuad { uint32_t tag; int16_t z; uint8_t pad06[9]; uint8_t code; uint8_t pad10[16]; };
@@ -591,6 +608,7 @@ void MenuFunction_0198C(void *object, int32_t y, int32_t width, int32_t value)
 }
 
 /* SF3 unit: menu2_function_01ce4 | MenuFunction_01CE4 */
+#include "sf3/menu2_names.h"
 #include "sf3/recovered.h"
 
 // SYM menuSelection_8014F1E8=0x8014F1E8
@@ -612,7 +630,7 @@ extern uint8_t menuModes_8014F470[];
 extern int32_t *menuValues_80122318;
 extern void SysPlaySong(int32_t a, int32_t b, int32_t c, int32_t d);
 
-void MenuFunction_01CE4(void)
+void iExecuteMain(void)
 {
     switch (menuSelection_8014F1E8) {
     case 0:
@@ -644,6 +662,7 @@ void MenuFunction_01CE4(void)
     SysPlaySong(5, 0, 0, 0);
 }
 /* SF3 unit: menu2_function_01e68 | MenuFunction_01E68 */
+#include "sf3/menu2_names.h"
 #include "sf3/recovered.h"
 
 // SYM menuSelection_8014F1E8=0x8014F1E8
@@ -655,41 +674,50 @@ extern int32_t menuSelection_8014F1E8;
 extern int32_t MenuCallee_8014A110(int32_t selection);
 extern uint8_t menuByte_80122388;
 extern void MenuCallee_80148778(void);
-extern void MenuCallee_80148180(int32_t a, int32_t b, int32_t c, int32_t d);
+#ifdef SF_PS1_MATCHING
+#define iMenuQuery MenuCallee_80148180
+#endif
+extern void iMenuQuery(int32_t a, int32_t b, int32_t c, int32_t d);
 
-void MenuFunction_01E68(void)
+void iExecuteCheat(void)
 {
     int32_t status = MenuCallee_8014A110(menuSelection_8014F1E8);
     if (status != 0 && status == 2) {
         if (!menuByte_80122388)
             MenuCallee_80148778();
         else
-            MenuCallee_80148180(119, 0, 0, 0);
+            iMenuQuery(119, 0, 0, 0);
     }
 }
 
 /* SF3 unit: menu2_function_01f0c | MenuFunction_01F0C */
+#include "sf3/menu_peer_names.h"
+#include "sf3/menu2_names.h"
 #include "sf3/recovered.h"
 
 // SYM menuSelection_8014F1E8=0x8014F1E8
 // SYM MenuCallee_80148180=0x80148180
 // SYM MenuCallee_80147E00=0x80147E00
-// SYM MenuFunction_014D4=0x80148020
-// SYM MenuFunction_01418=0x80147FA4
+// SYM iMenuRestartLevel=0x80148020
+// SYM iMenuAbortGame=0x80147FA4
 extern int32_t menuSelection_8014F1E8;
-extern void MenuCallee_80148180(int32_t a, int32_t b, int32_t c, void (*callback)(int32_t));
+#ifdef SF_PS1_MATCHING
+#undef iMenuQuery
+#define iMenuQuery MenuCallee_80148180
+#endif
+extern void iMenuQuery(int32_t a, int32_t b, int32_t c, void (*callback)(int32_t));
 extern void MenuCallee_80147E00(int32_t value);
-extern void MenuFunction_014D4(int32_t value);
-extern void MenuFunction_01418(int32_t value);
+extern void iMenuRestartLevel(int32_t value);
+extern void iMenuAbortGame(int32_t value);
 
-void MenuFunction_01F0C(void)
+void iExecuteOption(void)
 {
     switch (menuSelection_8014F1E8) {
     case 0:
-        MenuCallee_80148180(77, 2, 0, MenuFunction_014D4);
+        iMenuQuery(77, 2, 0, iMenuRestartLevel);
         break;
     case 1:
-        MenuCallee_80148180(76, 2, 0, MenuFunction_01418);
+        iMenuQuery(76, 2, 0, iMenuAbortGame);
         break;
     case 6:
         MenuCallee_80147E00(4);
@@ -731,6 +759,7 @@ uint8_t iWeaponChangeAllowed(void)
 }
 
 /* SF3 unit: menu2_function_02130 | MenuFunction_02130 */
+#include "sf3/menu2_names.h"
 #include "sf3/recovered.h"
 
 // SYM menuState_8012D79C=0x8012D79C
@@ -753,9 +782,12 @@ extern SfAddress menuBase_80117688;
 extern void MenuCallee_8014E74C(void);
 extern int32_t MenuCallee_80148A20(int32_t index);
 extern void MenuCallee_8006606C(SfAddress state, int32_t value, int32_t c);
-extern void MenuCallee_80148180(int32_t a, int32_t b, int32_t c, int32_t d);
+#ifdef SF_PS1_MATCHING
+#define iMenuQuery MenuCallee_80148180
+#endif
+extern void iMenuQuery(int32_t a, int32_t b, int32_t c, int32_t d);
 
-void MenuFunction_02130(void)
+void iSelectWeapon(void)
 {
     SfAddress state = menuState_8012D79C;
     int32_t index = menuTable_8014F8F8[menuIndex_8014F47C].second;
@@ -767,11 +799,12 @@ void MenuFunction_02130(void)
         MenuCallee_8014E74C();
         MenuCallee_8006606C(state, MenuCallee_80148A20(index), 0);
     } else {
-        MenuCallee_80148180(72, 0, 0, 0);
+        iMenuQuery(72, 0, 0, 0);
     }
 }
 
 /* SF3 unit: menu2_function_02210 | MenuFunction_02210 */
+#include "sf3/menu2_names.h"
 #include "sf3/recovered.h"
 
 // SYM menuBase_80117688=0x80117688
@@ -779,7 +812,7 @@ void MenuFunction_02130(void)
 // SYM menuSelection_8014F1E8=0x8014F1E8
 // SYM MenuCallee_80148A20=0x80148A20
 // SYM MenuCallee_8014807C=0x8014807C
-// SYM MenuFunction_02130=0x80148A80
+// SYM iSelectWeapon=0x80148A80
 // SYM MenuCallee_80148904=0x80148904
 // SYM MenuCallee_801477CC=0x801477CC
 extern SfAddress menuBase_80117688;
@@ -787,11 +820,11 @@ extern void MenuCallee_800A6998(void);
 extern int32_t menuSelection_8014F1E8;
 extern int32_t MenuCallee_80148A20(int32_t selection);
 extern void MenuCallee_8014807C(SfAddress entry, int32_t a, int32_t b, void (*callback)(void));
-extern void MenuFunction_02130(void);
+extern void iSelectWeapon(void);
 extern uint8_t MenuCallee_80148904(void);
 extern void MenuCallee_801477CC(int32_t a, int32_t b);
 
-void MenuFunction_02210(void)
+void iExecuteWeapon(void)
 {
     SfAddress *list = (SfAddress *)(uintptr_t)(menuBase_80117688 + 15104);
     SfAddress *entry = list;
@@ -801,7 +834,7 @@ void MenuFunction_02210(void)
         if (!*entry)
             MenuCallee_800A6998();
     }
-    MenuCallee_8014807C(list[MenuCallee_80148A20(menuSelection_8014F1E8)], 1, 0, MenuFunction_02130);
+    MenuCallee_8014807C(list[MenuCallee_80148A20(menuSelection_8014F1E8)], 1, 0, iSelectWeapon);
     if (MenuCallee_80148904())
         MenuCallee_801477CC(3, 4);
     else
@@ -1024,6 +1057,7 @@ void iChangeBriefing(int32_t item)
 }
 
 /* SF3 unit: menu2_function_02a34 | MenuFunction_02A34 */
+#include "sf3/menu2_names.h"
 #include "sf3/recovered.h"
 
 // SYM menuCount_8014F460=0x8014F460
@@ -1043,7 +1077,7 @@ extern void TitleCallee_800AAC44(SfAddress sprite, int32_t r, int32_t g, int32_t
 extern int32_t MenuCallee_800AA2B4(SfAddress sprite, int32_t a);
 extern void MenuCallee_80147A78(int32_t value);
 
-void MenuFunction_02A34(int32_t item)
+void iChangeQuery(int32_t item)
 {
     SfAddress *sprites;
 
@@ -1262,6 +1296,7 @@ void iChangeMap(int32_t item)
 }
 
 /* SF3 unit: menu2_i_change_weapon | iChangeWeapon */
+#include "sf3/menu_peer_names.h"
 /* SF3 retail BIN/MENU2.OVL +0x320C: iChangeWeapon. Exact at its own bytes; the standalone .text adds 8 alignment zero bytes past the retail lease (padded row, flagged unowned_alignment_pad). */
 #include "sf2/recovered.h"
 
@@ -1278,7 +1313,7 @@ void iChangeWeapon(int32_t direction)
     extern char D_80146C34[];
     extern void iChangeGeneric(int32_t direction);
     extern void iDrawInstructions(int32_t which, int32_t detail);
-    extern int32_t MenuFunction_01F44(int32_t item);
+    extern int32_t iGetWeaponID(int32_t item);
     extern void WeaponMakeRoundsString(uint32_t player, int32_t weapon, char *text);
     extern int32_t TextReplaceString(int32_t string, char *text);
     extern int32_t TextAddPersistentString(char *text, void *font, int32_t x, int32_t y);
@@ -1297,7 +1332,7 @@ void iChangeWeapon(int32_t direction)
     iDrawInstructions(0, 4);
     if (direction == 0x7f)
         return;
-    weapon = MenuFunction_01F44(mCurItem);
+    weapon = iGetWeaponID(mCurItem);
     EGSDisplayAddSprite((uint8_t *)gTextCamera, sprites + mCurItem * 44);
     if (gWeaponInfo[weapon][0xd] != 0) {
         int32_t *handle;
@@ -1440,23 +1475,25 @@ void iLeaveWeapon(int32_t mode)
 }
 
 /* SF3 unit: menu2_function_0379c | MenuFunction_0379C */
+#include "sf3/menu2_names.h"
 #include "sf3/recovered.h"
 
 extern int8_t menuByte_80122358;
 
-void MenuFunction_0379C(void)
+void iLeaveSwap(void)
 {
     if (menuByte_80122358 == -1)
         menuByte_80122358 = 0;
 }
 
 /* SF3 unit: menu2_function_037c0 | MenuFunction_037C0 */
+#include "sf3/menu2_names.h"
 #include "sf3/recovered.h"
 
 // SYM menuFlags_801223F4=0x801223F4
 extern uint32_t menuFlags_801223F4;
 
-int32_t MenuFunction_037C0(int32_t index)
+int32_t iWhichCheat(int32_t index)
 {
     if (menuFlags_801223F4 & 1) {
         if (index == 0)
@@ -1469,6 +1506,7 @@ int32_t MenuFunction_037C0(int32_t index)
 }
 
 /* SF3 unit: menu2_function_03814 | MenuFunction_03814 */
+#include "sf3/menu2_names.h"
 #include "sf3/recovered.h"
 
 // SYM menuCount_8014F4A0=0x8014F4A0
@@ -1489,7 +1527,7 @@ extern void MenuCallee_801481B0(MenuItem *item, int32_t state, int32_t mode);
 extern void MenuCallee_80148DBC(int32_t value);
 extern void MenuCallee_801477CC(int32_t a, int32_t b);
 
-void MenuFunction_03814(int32_t value)
+void iMenuSetCheat(int32_t value)
 {
     if (menuCount_8014F4A0 > 0) {
         if (!MenuCallee_8014A110(menuSelection_8014F1E8))
@@ -1507,9 +1545,10 @@ void MenuFunction_03814(int32_t value)
 }
 
 /* SF3 unit: menu2_function_03648 | MenuFunction_03648 */
+#include "sf3/menu2_names.h"
 #include "sf3/recovered.h"
 
-int32_t MenuFunction_03648(void)
+int32_t iMenuCheatRight(void)
 {
     extern int32_t menuSelection_8014AC40;
     extern uint8_t menuItems_8014B1F8[];
@@ -1534,10 +1573,12 @@ int32_t MenuFunction_03648(void)
 }
 
 /* SF3 unit: menu2_i_menu_set_option | MenuFunction_036E4 iMenuSetOption */
-/* SF3 retail BIN/MENU2.OVL +0x3990..+0x3C40: MenuFunction_036E4 (152 bytes) and iMenuSetOption (536 bytes), linked as one 688-byte .text that is exactly the retail allocation (MenuFunction_036E4's former 8-byte alignment pad is gone). */
+#include "sf3/menu_peer_names.h"
+#include "sf3/menu2_names.h"
+/* SF3 retail BIN/MENU2.OVL +0x3990..+0x3C40: iMenuCheatLeft (152 bytes) and iMenuSetOption (536 bytes), linked as one 688-byte .text that is exactly the retail allocation (iMenuCheatLeft's former 8-byte alignment pad is gone). */
 #include "sf2/recovered.h"
 
-int32_t MenuFunction_036E4(void)
+int32_t iMenuCheatLeft(void)
 {
     extern int32_t menuSelection_8014AC40;
     extern uint8_t menuItems_8014B1F8[];
@@ -1561,7 +1602,7 @@ int32_t MenuFunction_036E4(void)
     return 0;
 }
 
-/* iMenuSetOption (MENU2 copy; SF2 twin iMenuSetOption): sound options item handler. Renamed labels: MenuFunction_03AB4->MenuFunction_03D5C, MenuGlobal_80114920->MenuGlobal_80117688, iMenuSetOnOffItem->MenuFunction_01860. */
+/* iMenuSetOption (MENU2 copy; SF2 twin iMenuSetOption): sound options item handler. Renamed labels: MenuFunction_03AB4->iMenuVolumeXA, MenuGlobal_80114920->MenuGlobal_80117688, iMenuSetOnOffItem->iMenuSetOnOffItem. */
 /* iMenuSetOption: Sound options item handler: deselects the current volume slider (restoring the music excite level) or redraws the stereo on/off item, runs the generic item change, shows the matching instruction line, then selects the new slider and plays its preview (sfx, music or XA) or redraws the stereo item. */
 void iMenuSetOption(int32_t button)
 {
@@ -1569,14 +1610,14 @@ void iMenuSetOption(int32_t button)
     extern int32_t mCurItem;
     extern struct MenuItem mOptionMenuEntries[];
     extern uint8_t *MenuGlobal_80117688;
-    extern void MenuFunction_01860(struct MenuItem *item, int32_t on, int32_t redraw);
+    extern void iMenuSetOnOffItem(struct MenuItem *item, int32_t on, int32_t redraw);
     extern void iMenuSelectSlider(uint8_t *slider, int32_t selected);
-    extern void MenuFunction_00458(void);
+    extern void iMenuVolumeMusicStop(void);
     extern void iChangeGeneric(int32_t item);
     extern void iDrawInstructions(int32_t which, int32_t count);
     extern void iMenuVolumeSfx(void);
-    extern void MenuFunction_03A6C(void);
-    extern void MenuFunction_03D5C(void);
+    extern void iMenuVolumeMusic(void);
+    extern void iMenuVolumeXA(void);
     auto inline uint8_t *MenuSliders(void);
     inline uint8_t *MenuSliders(void)
     {
@@ -1591,10 +1632,10 @@ void iMenuSetOption(int32_t button)
         iMenuSelectSlider(&MenuSliders()[(mCurItem - 2) * 112], 0);
         if (snd_GetGlobalExcite() < 10)
             SysSetMusicExciteLevel(10);
-        MenuFunction_00458();
+        iMenuVolumeMusicStop();
         break;
     case 5:
-        MenuFunction_01860(item, (uint8_t)SysSoundGetStereoFlag(), 0);
+        iMenuSetOnOffItem(item, (uint8_t)SysSoundGetStereoFlag(), 0);
         break;
     }
     iChangeGeneric(button);
@@ -1615,15 +1656,15 @@ void iMenuSetOption(int32_t button)
             iMenuVolumeSfx();
             break;
         case 3:
-            MenuFunction_03A6C();
+            iMenuVolumeMusic();
             break;
         case 4:
-            MenuFunction_03D5C();
+            iMenuVolumeXA();
             break;
         }
         break;
     case 5:
-        MenuFunction_01860(item, (uint8_t)SysSoundGetStereoFlag(), 1);
+        iMenuSetOnOffItem(item, (uint8_t)SysSoundGetStereoFlag(), 1);
         break;
     }
 }
@@ -1664,6 +1705,7 @@ void iMenuVolumeSfx(void)
 }
 
 /* SF3 unit: menu2_function_03d5c | MenuFunction_03D5C */
+#include "sf3/menu2_names.h"
 #include "sf3/recovered.h"
 
 // SYM MenuCallee_8008FFC4=0x8008FFC4
@@ -1677,7 +1719,7 @@ extern uint8_t MenuCallee_80090028(void);
 extern void MenuCallee_8008FCD8(int32_t a, int32_t b);
 extern void MenuCallee_80090408(int32_t a, int32_t b, int32_t c, int32_t d, int32_t e);
 
-void MenuFunction_03D5C(void)
+void iMenuVolumeXA(void)
 {
     MenuCallee_8008FFC4(0);
     MenuCallee_800908E4(2);
@@ -1688,6 +1730,7 @@ void MenuFunction_03D5C(void)
 }
 
 /* SF3 unit: menu2_function_03dbc | MenuFunction_03DBC */
+#include "sf3/menu2_names.h"
 #include "sf3/recovered.h"
 
 // SYM menuSelection_8014F1E8=0x8014F1E8
@@ -1705,7 +1748,7 @@ extern void MenuCallee_80148520(uint8_t *slider, int32_t value);
 extern uint8_t MenuCallee_80090028(void);
 extern void MenuCallee_8014A6AC(void);
 
-void MenuFunction_03DBC(int32_t delta)
+void iMenuOptionVolumeChange(int32_t delta)
 {
     int32_t channel = menuSelection_8014F1E8 - 2;
     int16_t value = MenuCallee_8008F4F4(channel) + delta;
@@ -1724,6 +1767,7 @@ void MenuFunction_03DBC(int32_t delta)
 }
 
 /* SF3 unit: menu2_function_03e8c | MenuFunction_03E8C */
+#include "sf3/menu2_names.h"
 #include "sf3/recovered.h"
 
 // SYM menuSelection_8014F1E8=0x8014F1E8
@@ -1746,7 +1790,7 @@ extern void SysPlaySong(int32_t a, int32_t b, int32_t c, int32_t d);
 extern void MenuCallee_8008F478(int32_t value);
 extern void MenuCallee_801481B0(MenuItem *item, int32_t state, int32_t mode);
 
-int32_t MenuFunction_03E8C(int32_t direction)
+int32_t iMenuOptionChange(int32_t direction)
 {
     MenuItem *item = &menuOptions_8014F2F0[menuSelection_8014F1E8];
 
@@ -1863,6 +1907,7 @@ void iMenuSetController(int32_t button)
 }
 
 /* SF3 unit: menu2_function_04d58 | MenuFunction_04D58 */
+#include "sf3/menu2_names.h"
 #include "sf3/recovered.h"
 
 // SYM menuFlags_801223F4=0x801223F4
@@ -1879,7 +1924,7 @@ extern uint8_t menuTextB_8014FBD8[];
 extern uint8_t menuByte_80121B78;
 extern int32_t menuCount_8014F4A0;
 
-void MenuFunction_04D58(void)
+void iSetupCheat(void)
 {
     MenuItem *item = menuItems_8014F778;
     uint32_t flags = menuFlags_801223F4;
@@ -1916,11 +1961,12 @@ void MenuFunction_04E00(void)
 }
 
 /* SF3 unit: menu2_function_05500 | MenuFunction_05500 iSetupWeapon iWeaponLoader */
-/* SF3 retail BIN/MENU2.OVL +0x4EC8..+0x53B8: iWeaponLoader (484 bytes) and iSetupWeapon (628) precede MenuFunction_05500 (152) in this source: the 1,264-byte .text is exactly the retail allocation. iWeaponLoader and iSetupWeapon are the MENU placements (src/recovered/menu_menu_function_05500.c, from SF2 src/recovered/overlay_sweep_round14.c, MIT) with the MENU2 data; MENU2 streams 0xC000-byte weapon picture blocks (MENU 0x17000). */
+#include "sf3/menu_peer_names.h"
+/* SF3 retail BIN/MENU2.OVL +0x4EC8..+0x53B8: iWeaponLoader (484 bytes) and iSetupWeapon (628) precede iMapLoadingDone (152) in this source: the 1,264-byte .text is exactly the retail allocation. iWeaponLoader and iSetupWeapon are the MENU placements (src/recovered/menu_menu_function_05500.c, from SF2 src/recovered/overlay_sweep_round14.c, MIT) with the MENU2 data; MENU2 streams 0xC000-byte weapon picture blocks (MENU 0x17000). */
 #include "sf2/recovered.h"
 
 /* iWeaponLoader, MENU2 placement of the MENU routine: chained weapon picture loader passed by iSetupWeapon as its stream callback. MENU2 stream size 0xC000 (MENU 0x17000). Renamed labels: D_80146D08->D_80146CC0, D_80146D14->D_80146CCC, MenuFunction_00F2C->iMenuSetupTextPointers, MenuGlobal_8014F6C4->MenuGlobal_8014F1EC. */
-/* iWeaponLoader (MENU +0x5264, 492 bytes) and iSetupWeapon (+0x5450, 636 bytes) precede MenuFunction_05500 (+0x56CC, 152 bytes) in this source: the 1,280-byte .text is exactly the retail allocation 0x5264-0x5764. */
+/* iWeaponLoader (MENU +0x5264, 492 bytes) and iSetupWeapon (+0x5450, 636 bytes) precede iMapLoadingDone (+0x56CC, 152 bytes) in this source: the 1,280-byte .text is exactly the retail allocation 0x5264-0x5764. */
 /* SF3 port of SF2 src/recovered/overlay_sweep_round14.c (menu_05098, SF2 637040a). SF3 picture work buffer at MenuGlobal+0x6C74 (SF2 +0x5F9C) and sprite records at +0x1DCCC (SF2 +0x1CFF4) (the +0xCD8 menu-area shift); 40 pictures (SF2 34), special id 0x20 (SF2 0x17), 3000-byte palette copy +0xC20 -> +0x3B00 (SF2 2500, +0xAF0 -> +0x3200). Name from the SF2 SYPHON.MAP (iWeaponLoader). Renamed SF2-address labels: D_8013E6AA->D_80142EAA, D_801424E8->D_80146CC0, D_801424F4->D_80146CCC, MenuGlobal_80114920->MenuGlobal_80117688, MenuGlobal_8014AC44->MenuGlobal_8014F1EC. */
 /* iWeaponLoader: Chained menu picture loader. For an index below 40 it uploads the picture already streamed into the work buffer (MenuGlobal_80117688+0x6C74) as a texture sprite for slot index, marks the sprite ready and syncs. Unless the abort flag 0x40 is set, it then queues the next picture by name through StreamHogBlock with itself as the completion callback, wrapping to the closing request when the list returns to the first entry. For index 40 and above it copies the buffer into the palette area, runs iMenuSetupTextPointers over the 40 entries and sets flag 0x40. */
 void iWeaponLoader(uint32_t index)
@@ -1932,7 +1978,7 @@ void iWeaponLoader(uint32_t index)
     extern uint16_t D_80142EAA;
     extern struct HogName D_80146CC0;
     extern char D_80146CCC[];
-    extern int32_t MenuFunction_01F44(int32_t index);
+    extern int32_t iGetWeaponID(int32_t index);
     extern void MenuFunction_05004(int32_t id, char *name);
     extern void iMenuSetupTextPointers(int32_t count, uint8_t *dst, uint8_t *src);
     extern void EGSTextureCreate(void *texture);
@@ -1949,7 +1995,7 @@ void iWeaponLoader(uint32_t index)
 
     if (index < 40) {
         sprite = base + 0x1dccc + index * 44;
-        first = MenuFunction_01F44(0);
+        first = iGetWeaponID(0);
         texture[0] = buffer;
         EGSTextureCreate(texture);
         EGSTextureCreateSprite(texture, sprite, POSITION + 0x27, D_80142EAA - 0x56, 0, 0);
@@ -1960,7 +2006,7 @@ void iWeaponLoader(uint32_t index)
             return;
         index++;
         do {
-            id = MenuFunction_01F44(index);
+            id = iGetWeaponID(index);
             if (id != first) {
                 if (id == 0x20)
                     *(struct HogName *)name = D_80146CC0;
@@ -1985,10 +2031,10 @@ void iWeaponLoader(uint32_t index)
 void iSetupWeapon(void);
 
 
-void MenuFunction_05500(void);
+void iMapLoadingDone(void);
 
 /* iSetupWeapon, MENU2 placement of the MENU routine. MENU2 stream size 0xC000 (MENU 0x17000). Renamed labels: D_80146D14->D_80146CCC, MenuGlobal_8014F6C4->MenuGlobal_8014F1EC, D_8014F6C8->D_8014F1F0, D_8014FA44->D_8014F540, D_8014FF70->D_8014FA60, MenuSource_8014FBB8->MenuSource_8014F6A8. */
-/* iWeaponLoader (MENU +0x5264, 492 bytes) and iSetupWeapon (+0x5450, 636 bytes) precede MenuFunction_05500 (+0x56CC, 152 bytes) in this source: the 1,280-byte .text is exactly the retail allocation 0x5264-0x5764. */
+/* iWeaponLoader (MENU +0x5264, 492 bytes) and iSetupWeapon (+0x5450, 636 bytes) precede iMapLoadingDone (+0x56CC, 152 bytes) in this source: the 1,280-byte .text is exactly the retail allocation 0x5264-0x5764. */
 /* SF3 port of SF2 src/recovered/overlay_sweep_round14.c (menu_05098, SF2 637040a). SF3 picture work buffer at MenuGlobal+0x6C74 (SF2 +0x5F9C) and sprite records at +0x1DCCC (SF2 +0x1CFF4) (the +0xCD8 menu-area shift); 40 pictures (SF2 34), special id 0x20 (SF2 0x17), 3000-byte palette copy +0xC20 -> +0x3B00 (SF2 2500, +0xAF0 -> +0x3200). Name from the SF2 SYPHON.MAP (iWeaponLoader). Renamed SF2-address labels: D_8013E6AA->D_80142EAA, D_801424E8->D_80146D08, D_801424F4->D_80146CCC, MenuGlobal_80114920->MenuGlobal_80117688, MenuGlobal_8014AC44->MenuGlobal_8014F1EC. */
 /* iWeaponLoader: Chained menu picture loader. For an index below 40 it uploads the picture already streamed into the work buffer (MenuGlobal_80117688+0x6C74) as a texture sprite for slot index, marks the sprite ready and syncs. Unless the abort flag 0x40 is set, it then queues the next picture by name through StreamHogBlock with itself as the completion callback, wrapping to the closing request when the list returns to the first entry. For index 40 and above it copies the buffer into the palette area, runs MenuFunction_00F2C over the 40 entries and sets flag 0x40. */
 void iWeaponLoader(uint32_t index);
@@ -2058,9 +2104,9 @@ void iSetupWeapon(void)
     }
 }
 
-void MenuFunction_05500(void);
+void iMapLoadingDone(void);
 
-void MenuFunction_05500(void)
+void iMapLoadingDone(void)
 {
     extern SfAddress menuPool_8011F9C4;
     extern SfAddress menuBase_80114920;
@@ -2138,7 +2184,8 @@ void MenuFunction_053B8(int32_t index)
 #include "menu_map_initializer.inc"
 
 /* SF3 unit: menu2_i_setup_objectives | MenuFunction_06010 iSetupObjectives iSetupParameters */
-/* SF3 retail BIN/MENU2.OVL +0x5B2C..+0x609C: iSetupObjectives (744 bytes), iSetupParameters (508) and MenuFunction_06010 (140), linked as one 1,392-byte .text that is exactly the retail allocation. */
+#include "sf3/menu2_names.h"
+/* SF3 retail BIN/MENU2.OVL +0x5B2C..+0x609C: iSetupObjectives (744 bytes), iSetupParameters (508) and iSetupBriefing (140), linked as one 1,392-byte .text that is exactly the retail allocation. */
 #include "sf2/recovered.h"
 
 /* SF3 port of SF2 src/recovered/overlay_sweep_round14.c (menu_05C94, SF2 637040a). SF3 objective arrays have 11 entries, so the name words start at gObjectives+0xA4 (SF2 +0x98). Renamed SF2-address labels: D_8014AFFC->D_8014F580, D_8014B4E8->D_8014FA60, D_8014B610->D_8014FB8C, D_8014B614->D_8014FB90, D_8014B618->D_8014FB94, MenuSource_8014B128->MenuSource_8014F6A8. */
@@ -2280,8 +2327,8 @@ void iSetupParameters(void)
  * SF3 tests the menu-global flag at +16000 (SF2: +13672).
  * Renamed SF2-address labels: D_8014B03C->D_8014F5C0, MenuGlobal_80114920->MenuGlobal_80117688, MenuSource_8014B128->MenuSource_8014F6A8. */
 
-/* MenuFunction_06010: Fills the generic menu entries with the briefing pointers and menu source slots when the briefing menu is not already set up. */
-void MenuFunction_06010(void)
+/* iSetupBriefing: Fills the generic menu entries with the briefing pointers and menu source slots when the briefing menu is not already set up. */
+void iSetupBriefing(void)
 {
     typedef struct { int32_t a; int32_t *b; int32_t *c; } Ent;
     extern uint8_t *MenuGlobal_80117688;
@@ -2306,9 +2353,10 @@ void MenuFunction_06010(void)
 }
 
 /* SF3 unit: menu2_function_06268 | MenuFunction_06268 iSetupCentering */
+#include "sf3/menu2_names.h"
 #include "sf3/recovered.h"
 
-/* iSetupCentering (MENU2 +0x609C, 460 bytes) is grouped with MenuFunction_06268 (148 bytes): the 608-byte .text is exactly the retail allocation 0x609C-0x62FC. */
+/* iSetupCentering (MENU2 +0x609C, 460 bytes) is grouped with iSetupMapStandin (148 bytes): the 608-byte .text is exactly the retail allocation 0x609C-0x62FC. */
 /* SF3 port of SF2 src/recovered/overlay_sweep_round14.c (menu_06204, SF2 637040a). SF3 menu poly/fade area at MenuGlobal+0x1E290 (SF2 +0x1D538; the known +0xD58 shift). Menu font at MenuGlobal+16000 (SF2 +13672). MENU2 has five centering strings. Name from the SF2 SYPHON.MAP (iSetupCentering). Renamed SF2-address labels: D_8014B1D8->D_8014F758, D_8014B634->D_8014FBB4, MenuGlobal_80114920->MenuGlobal_80117688, MenuGlobal_80120906->MenuGlobal_80123666, MenuGlobal_8014B1B4->MenuGlobal_8014F734. */
 /* iSetupCentering: Enters screen centering: switches interface mode, clears instructions, dims the six centering strings, adds a persistent prompt string and builds a Poly4F backdrop 5x4 pixels around its rectangle, marks the poly semi-transparent and adds it to the text camera, then saves the string handle and the current screen offset and sets bit 0 of MenuGlobal_80123666. Counterpart of iLeaveCentering. */
 void iSetupCentering(void)
@@ -2369,7 +2417,7 @@ extern void *menuText_8014F388;
 extern int32_t menuYes_8014FBA0;
 extern int32_t menuNo_8014FBA4;
 
-void MenuFunction_06268(void)
+void iSetupMapStandin(void)
 {
     MenuCheck *check = &menuChecks_80146AF8[menuIndex_8012E2C4];
     int32_t ok;
@@ -2391,6 +2439,7 @@ void MenuFunction_06268(void)
 }
 
 /* SF3 unit: menu2_function_062fc | MenuFunction_062FC */
+#include "sf3/menu2_names.h"
 #include "sf3/recovered.h"
 
 // SYM menuFlags_801223F4=0x801223F4
@@ -2406,7 +2455,7 @@ extern void MenuCallee_801481B0(uint8_t *item, int32_t state, int32_t mode);
 extern int32_t menuCount_8014F4A0;
 extern void MenuCallee_80147988(int32_t a, int32_t b, int32_t c, int32_t d);
 
-void MenuFunction_062FC(void)
+void iInitializeCheat(void)
 {
     int32_t count = 0;
     if (menuFlags_801223F4 & 1) {
@@ -2601,6 +2650,7 @@ void iFlashMapMarkers(void)
 }
 
 /* SF3 unit: menu2_function_06990 | MenuFunction_06990 iMenuMoveCursor */
+#include "sf3/menu2_names.h"
 #include "sf3/recovered.h"
 
 // SYM menuIndex_8014F47C=0x8014F47C
@@ -2615,7 +2665,7 @@ extern void MenuCallee_8014E74C(void);
 extern void MenuCallee_8002D364(void);
 extern void MenuCallee_8002ACBC(int32_t value, int32_t a, int32_t b);
 
-void MenuFunction_06990(void)
+void iCheckForSwappedCD(void)
 {
     int32_t value = menuTable_8014F8F8[menuIndex_8014F47C - 1].second;
     MenuCallee_8014E74C();
@@ -2623,7 +2673,7 @@ void MenuFunction_06990(void)
     MenuCallee_8002ACBC(value, 1, 1);
 }
 
-/* iMenuMoveCursor (MENU2 +0x69EC, 772 bytes) is grouped with MenuFunction_06990 (92 bytes): the 864-byte .text is exactly the retail allocation 0x6990-0x6CF0. */
+/* iMenuMoveCursor (MENU2 +0x69EC, 772 bytes) is grouped with iCheckForSwappedCD (92 bytes): the 864-byte .text is exactly the retail allocation 0x6990-0x6CF0. */
 /* SF3 port of SF2 src/recovered/overlay_sweep_round14.c (iMenuMoveCursor, SF2 637040a). Cursor POLY_G4 xy words at MenuGlobal+0x6C20.. (SF2 +0x5F48..). Renamed SF2-address labels: D_8014B1C0->D_8014F740, D_8014B1C8->D_8014F748, MenuGlobal_80114920->MenuGlobal_80117688. */
 /* iMenuMoveCursor: Eases the four menu selection-cursor rectangle components (x, y, w, h in 10.6 fixed point at D_8014F740) toward mSelectionRect: while the distance exceeds half the per-component step it adds the step, otherwise it snaps to the target and clears the step. Then writes the rectangle as the four xy words of the cursor POLY_G4 at MenuGlobal_80117688+0x5F40. */
 void iMenuMoveCursor(void)
@@ -2660,10 +2710,15 @@ void iMenuMoveCursor(void)
 }
 
 /* SF3 unit: menu2_i_menu_text_finally_here | iMenuAllocate iMenuJoystickHandle iMenuStart iMenuTextFinallyHere */
+#include "sf3/menu_peer_names.h"
+#include "sf3/menu2_names.h"
+/* These two imports already use their map spellings. */
+#undef iMenuQuery
+#undef iMenuAbortGame
 /* SF3 retail BIN/MENU2.OVL +0x6D1C..+0x7DFC: iMenuJoystickHandle (2,780 bytes), iMenuTextFinallyHere (396), iMenuAllocate (944) and iMenuStart (200), linked as one 4,320-byte .text that is exactly the retail allocation. iMenuJoystickHandle is ported from the SF2 reconstruction (src/recovered/overlay_claude_co1.c, SF2 branch claude/sf2-match-ovl a9e5897, MIT); iMenuTextFinallyHere and iMenuAllocate are the MENU placements (src/recovered/menu_i_menu_text_finally_here.c, from SF2 src/recovered/overlay_menu_ovlb7.c, MIT) with the MENU2 data; iMenuStart is the MENU2 placement of iMenuStart. */
 #include "sf2/recovered.h"
 
-/* SF3 port of SF2 src/recovered/overlay_claude_co1.c (iMenuJoystickHandle, SF2 branch claude/sf2-match-ovl a9e5897). MENU2: two cheat sequences (SF2 three), scroll-repeat items 2-4 of menu 3 (SF2 4-6). iMenuJoystickHandle: menu joystick handler (pad polling with unplug/replug handling, edge detection, direction dispatch to the mode callbacks, key repeat and the cheat key sequences). Renamed labels: D_8014B0BC->D_8014F640, D_8014B0C8->D_8014F648, D_8014B110->D_8014F690, D_8014B114->D_8014F694, D_8014B118->D_8014F698, D_8014B11A->D_8014F69A, D_8014B11C->D_8014F69C, D_8014B11E->D_8014F69E, D_8014B120->D_8014F6A0, MenuCallee_801434C8->iMenuPopMenu, MenuCallee_8014A1AC->iMenuStop, MenuGlobal_8014AEF8->MenuGlobal_8014F47C, func_801461A8->func_8014AC3C, iChangeQuery_menu->MenuFunction_02A34, iExecuteMain->MenuFunction_01CE4, iMenuOptionChange->MenuFunction_03E8C. */
+/* SF3 port of SF2 src/recovered/overlay_claude_co1.c (iMenuJoystickHandle, SF2 branch claude/sf2-match-ovl a9e5897). MENU2: two cheat sequences (SF2 three), scroll-repeat items 2-4 of menu 3 (SF2 4-6). iMenuJoystickHandle: menu joystick handler (pad polling with unplug/replug handling, edge detection, direction dispatch to the mode callbacks, key repeat and the cheat key sequences). Renamed labels: D_8014B0BC->D_8014F640, D_8014B0C8->D_8014F648, D_8014B110->D_8014F690, D_8014B114->D_8014F694, D_8014B118->D_8014F698, D_8014B11A->D_8014F69A, D_8014B11C->D_8014F69C, D_8014B11E->D_8014F69E, D_8014B120->D_8014F6A0, MenuCallee_801434C8->iMenuPopMenu, MenuCallee_8014A1AC->iMenuStop, MenuGlobal_8014AEF8->MenuGlobal_8014F47C, func_801461A8->func_8014AC3C, iChangeQuery_menu->iChangeQuery, iExecuteMain->iExecuteMain, iMenuOptionChange->iMenuOptionChange. */
 /* iMenuJoystickHandle: Menu joystick handler: polls pad 0 (and pad 4 in multiplayer) through EGSDeviceControllerRead, handling unplug/replug, edge-detects new presses against the previous buttons, maps START/SELECT to the menu exit, turns d-pad presses into a direction (1 left, 2 right, 3 up, 4 down), dispatches them to the current menu mode's change callback and per-mode handlers (options, query, screen centering, controller page), confirms through the mode's select callback, runs the key-repeat timers and checks the three cheat key sequences. */
 void iMenuJoystickHandle(void)
 {
@@ -2704,15 +2759,15 @@ void iMenuJoystickHandle(void)
     extern uint32_t D_8014F648[];
     extern uint32_t gCheatInfo;
     extern void EGSDeviceControllerRead(struct Pad **pad, int32_t port);
-    extern void MenuFunction_06F4C(int32_t port);
+    extern void iMenuQueryJoystickMissing(int32_t port);
     extern void iMenuStop(void);
     extern void iMenuPopMenu(void);
-    extern int32_t MenuFunction_03648(void);
-    extern int32_t MenuFunction_036E4(void);
-    extern int32_t MenuFunction_03E8C(int32_t delta);
-    extern void MenuFunction_02A34(int32_t item);
+    extern int32_t iMenuCheatRight(void);
+    extern int32_t iMenuCheatLeft(void);
+    extern int32_t iMenuOptionChange(int32_t delta);
+    extern void iChangeQuery(int32_t item);
     extern void SysPlaySong(int32_t a, int32_t b, int32_t c, int32_t d);
-    extern void MenuFunction_01CE4(void);
+    extern void iExecuteMain(void);
     extern void iMenuSetMenu(int32_t menu);
     extern void func_8014AC3C(uint16_t pressed);
     extern void iChangeBriefing(int32_t item);
@@ -2731,14 +2786,14 @@ void iMenuJoystickHandle(void)
         EGSDeviceControllerRead(&pad, 4);
         if (pad->status == 0xff) {
             if (D_8014F694 == 0)
-                MenuFunction_06F4C(1);
+                iMenuQueryJoystickMissing(1);
             D_8014F694 |= 2;
         } else if (D_8014F694 & 2) {
             if (pad->buttons != 0) {
                 D_8014F694 &= ~2;
                 if (D_8014F694 == 0)
                     goto restart;
-                MenuFunction_06F4C(0);
+                iMenuQueryJoystickMissing(0);
             }
         } else
             buttons = pad->buttons;
@@ -2746,14 +2801,14 @@ void iMenuJoystickHandle(void)
     EGSDeviceControllerRead(&pad, 0);
     if (pad->status == 0xff) {
         if (D_8014F694 == 0)
-            MenuFunction_06F4C(0);
+            iMenuQueryJoystickMissing(0);
         D_8014F694 |= 1;
     } else if (D_8014F694 & 1) {
         if (pad->buttons != 0) {
             D_8014F694 &= ~1;
             if (D_8014F694 == 0)
                 goto restart;
-            MenuFunction_06F4C(1);
+            iMenuQueryJoystickMissing(1);
         }
     }
     if (D_8014F694 != 0)
@@ -2804,21 +2859,21 @@ restart:
         switch (mMenuMode) {
         case 1:
             if (dir == 2)
-                handled = MenuFunction_03648();
+                handled = iMenuCheatRight();
             if (dir == 1)
-                handled = MenuFunction_036E4();
+                handled = iMenuCheatLeft();
             break;
         case 3:
             if (dir == 2)
-                handled = MenuFunction_03E8C(D_8014F6A0);
+                handled = iMenuOptionChange(D_8014F6A0);
             if (dir == 1)
-                handled = MenuFunction_03E8C(-D_8014F6A0);
+                handled = iMenuOptionChange(-D_8014F6A0);
             break;
         case 5:
             if (dir == 2)
-                MenuFunction_02A34(mCurItem + 1);
+                iChangeQuery(mCurItem + 1);
             if (dir == 1)
-                MenuFunction_02A34(mCurItem - 1);
+                iChangeQuery(mCurItem - 1);
             handled = 1;
             break;
         case 11:
@@ -2862,7 +2917,7 @@ restart:
         if (!handled) {
             if (mMenuMode == 0) {
                 if (dir == 1)
-                    MenuFunction_01CE4();
+                    iExecuteMain();
             } else if (dir == 2) {
                 while (MenuGlobal_8014F47C)
                     iMenuPopMenu();

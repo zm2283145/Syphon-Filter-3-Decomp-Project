@@ -1,4 +1,4 @@
-/* TITLE.OVL +0x538. TitleFunction_056AC loads nine branch destinations
+/* TITLE.OVL +0x538. iAddEntriesToWindow loads nine branch destinations
  * at 0x80150E88. The format string ends at +0x532 and code starts at
  * +0x560. Neither alignment gap belongs to this table. */
 extern char title_05778[];

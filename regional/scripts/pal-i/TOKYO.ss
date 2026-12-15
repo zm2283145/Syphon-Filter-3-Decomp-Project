@@ -785,7 +785,7 @@ script DAUGHTERGENS
     if
       cond ssNpcIsDown 0x00FC
       cond ssNpcIsActive 0x00FC /and
-      cond ssCond27 0x00FC /not,and
+      cond ssNpcIsInViewCone 0x00FC /not,and
     then
       ssVarInc #1
       if
@@ -797,7 +797,7 @@ script DAUGHTERGENS
     if
       cond ssNpcIsDown 0x00FD
       cond ssNpcIsActive 0x00FD /and
-      cond ssCond27 0x00FD /not,and
+      cond ssNpcIsInViewCone 0x00FD /not,and
     then
       ssVarInc #2
       if
@@ -809,7 +809,7 @@ script DAUGHTERGENS
     if
       cond ssNpcIsDown 0x00FE
       cond ssNpcIsActive 0x00FE /and
-      cond ssCond27 0x00FE /not,and
+      cond ssNpcIsInViewCone 0x00FE /not,and
     then
       ssVarInc #3
       if
@@ -821,7 +821,7 @@ script DAUGHTERGENS
     if
       cond ssNpcIsDown 0x00FF
       cond ssNpcIsActive 0x00FF /and
-      cond ssCond27 0x00FF /not,and
+      cond ssNpcIsInViewCone 0x00FF /not,and
     then
       ssVarInc #4
       if
@@ -833,7 +833,7 @@ script DAUGHTERGENS
     if
       cond ssNpcIsDown 0x0100
       cond ssNpcIsActive 0x0100 /and
-      cond ssCond27 0x0100 /not,and
+      cond ssNpcIsInViewCone 0x0100 /not,and
     then
       ssVarInc #5
       if
@@ -845,7 +845,7 @@ script DAUGHTERGENS
     if
       cond ssNpcIsDown 0x0101
       cond ssNpcIsActive 0x0101 /and
-      cond ssCond27 0x0101 /not,and
+      cond ssNpcIsInViewCone 0x0101 /not,and
     then
       ssVarInc #6
       if
@@ -857,7 +857,7 @@ script DAUGHTERGENS
     if
       cond ssNpcIsDown 0x0102
       cond ssNpcIsActive 0x0102 /and
-      cond ssCond27 0x0102 /not,and
+      cond ssNpcIsInViewCone 0x0102 /not,and
     then
       ssVarInc #7
       if
@@ -1602,7 +1602,7 @@ script BOTTOM_FLOOR_FIGHT
   event 0 0x0000
     if
       cond ssNpcIsDown 0x00A8
-      cond ssCond27 0x00A8 /not,and
+      cond ssNpcIsInViewCone 0x00A8 /not,and
       cond ssNpcIsActive 0x00A8 /and
     then
       ssVarInc #2
@@ -1614,7 +1614,7 @@ script BOTTOM_FLOOR_FIGHT
     endif
     if
       cond ssNpcIsDown 0x00A9
-      cond ssCond27 0x00A9 /not,and
+      cond ssNpcIsInViewCone 0x00A9 /not,and
       cond ssNpcIsActive 0x00A9 /and
     then
       ssVarInc #3
@@ -1626,7 +1626,7 @@ script BOTTOM_FLOOR_FIGHT
     endif
     if
       cond ssNpcIsDown 0x00AA
-      cond ssCond27 0x00AA /not,and
+      cond ssNpcIsInViewCone 0x00AA /not,and
       cond ssNpcIsActive 0x00AA /and
     then
       ssVarInc #4
@@ -1638,7 +1638,7 @@ script BOTTOM_FLOOR_FIGHT
     endif
     if
       cond ssNpcIsDown 0x00AB
-      cond ssCond27 0x00AB /not,and
+      cond ssNpcIsInViewCone 0x00AB /not,and
       cond ssNpcIsActive 0x00AB /and
     then
       ssVarInc #5
@@ -1650,7 +1650,7 @@ script BOTTOM_FLOOR_FIGHT
     endif
     if
       cond ssNpcIsDown 0x00AC
-      cond ssCond27 0x00AC /not,and
+      cond ssNpcIsInViewCone 0x00AC /not,and
       cond ssNpcIsActive 0x00AC /and
     then
       ssVarInc #6
@@ -1662,7 +1662,7 @@ script BOTTOM_FLOOR_FIGHT
     endif
     if
       cond ssNpcIsDown 0x00AD
-      cond ssCond27 0x00AD /not,and
+      cond ssNpcIsInViewCone 0x00AD /not,and
       cond ssNpcIsActive 0x00AD /and
     then
       ssVarInc #7
@@ -1674,7 +1674,7 @@ script BOTTOM_FLOOR_FIGHT
     endif
     if
       cond ssNpcIsDown 0x00AE
-      cond ssCond27 0x00AE /not,and
+      cond ssNpcIsInViewCone 0x00AE /not,and
       cond ssNpcIsActive 0x00AE /and
     then
       ssVarInc #8
@@ -1686,7 +1686,7 @@ script BOTTOM_FLOOR_FIGHT
     endif
     if
       cond ssNpcIsDown 0x00AF
-      cond ssCond27 0x00AF /not,and
+      cond ssNpcIsInViewCone 0x00AF /not,and
       cond ssNpcIsActive 0x00AF /and
     then
       ssVarInc #9
@@ -3941,7 +3941,7 @@ script JEFFELEVATORS
     if
       cond ssVarIsEqual 0x000B 0x0001
     then
-      ssCmd4E #0
+      ssControllerShake #0
     endif
     end
   endevent
@@ -4277,119 +4277,119 @@ script FACESWAPPING
     end
   endevent
   event 11 0x0000
-    ssCmd09 0x00B1 #0
-    ssCmd09 0x00B2 #1
-    ssCmd09 0x00B3 #2
-    ssCmd09 0x00B4 #3
-    ssCmd09 0x00B5 #4
-    ssCmd09 0x00B6 #0
-    ssCmd09 0x00B8 #1
-    ssCmd09 #10 0x0002
-    ssCmd09 #11 0x0003
-    ssCmd09 #12 0x0004
-    ssCmd09 0x00B0 #5
-    ssCmd09 0x00BB #6
-    ssCmd09 0x00BF #7
-    ssCmd09 #52 0x0008
-    ssCmd09 #53 0x0009
-    ssCmd09 #54 0x000A
-    ssCmd09 #55 0x0007
-    ssCmd09 0x009B #10
-    ssCmd09 0x00A8 #5
-    ssCmd09 0x00A9 #6
-    ssCmd09 0x00AA #7
-    ssCmd09 0x00AB #8
-    ssCmd09 0x00AC #9
-    ssCmd09 0x00AD #10
-    ssCmd09 0x00AE #5
-    ssCmd09 0x00AF #6
-    ssCmd09 0x00A3 #7
-    ssCmd09 0x00A4 #8
-    ssCmd09 0x00A5 #9
-    ssCmd09 0x00FC #10
-    ssCmd09 0x00FD #5
-    ssCmd09 0x00FE #6
-    ssCmd09 0x00FF #7
-    ssCmd09 0x0100 #8
-    ssCmd09 0x0101 #9
-    ssCmd09 0x0102 #10
-    ssCmd09 0x00BE #11
-    ssCmd09 0x00C0 #11
-    ssCmd09 0x00C1 #11
-    ssCmd09 0x00C2 #11
-    ssCmd09 0x00C3 #11
+    ssNpcSetTexture 0x00B1 #0
+    ssNpcSetTexture 0x00B2 #1
+    ssNpcSetTexture 0x00B3 #2
+    ssNpcSetTexture 0x00B4 #3
+    ssNpcSetTexture 0x00B5 #4
+    ssNpcSetTexture 0x00B6 #0
+    ssNpcSetTexture 0x00B8 #1
+    ssNpcSetTexture #10 0x0002
+    ssNpcSetTexture #11 0x0003
+    ssNpcSetTexture #12 0x0004
+    ssNpcSetTexture 0x00B0 #5
+    ssNpcSetTexture 0x00BB #6
+    ssNpcSetTexture 0x00BF #7
+    ssNpcSetTexture #52 0x0008
+    ssNpcSetTexture #53 0x0009
+    ssNpcSetTexture #54 0x000A
+    ssNpcSetTexture #55 0x0007
+    ssNpcSetTexture 0x009B #10
+    ssNpcSetTexture 0x00A8 #5
+    ssNpcSetTexture 0x00A9 #6
+    ssNpcSetTexture 0x00AA #7
+    ssNpcSetTexture 0x00AB #8
+    ssNpcSetTexture 0x00AC #9
+    ssNpcSetTexture 0x00AD #10
+    ssNpcSetTexture 0x00AE #5
+    ssNpcSetTexture 0x00AF #6
+    ssNpcSetTexture 0x00A3 #7
+    ssNpcSetTexture 0x00A4 #8
+    ssNpcSetTexture 0x00A5 #9
+    ssNpcSetTexture 0x00FC #10
+    ssNpcSetTexture 0x00FD #5
+    ssNpcSetTexture 0x00FE #6
+    ssNpcSetTexture 0x00FF #7
+    ssNpcSetTexture 0x0100 #8
+    ssNpcSetTexture 0x0101 #9
+    ssNpcSetTexture 0x0102 #10
+    ssNpcSetTexture 0x00BE #11
+    ssNpcSetTexture 0x00C0 #11
+    ssNpcSetTexture 0x00C1 #11
+    ssNpcSetTexture 0x00C2 #11
+    ssNpcSetTexture 0x00C3 #11
     end
   endevent
   event 6 0x0006
-    ssCmd09 THIS #10
+    ssNpcSetTexture THIS #10
     end
   endevent
   event 6 0x0007
-    ssCmd09 THIS #9
+    ssNpcSetTexture THIS #9
     end
   endevent
   event 6 0x0008
-    ssCmd09 THIS #8
+    ssNpcSetTexture THIS #8
     end
   endevent
   event 6 0x0009
-    ssCmd09 THIS #7
+    ssNpcSetTexture THIS #7
     end
   endevent
   event 6 0x000A
-    ssCmd09 THIS #6
+    ssNpcSetTexture THIS #6
     end
   endevent
   event 6 0x000B
-    ssCmd09 THIS #5
+    ssNpcSetTexture THIS #5
     end
   endevent
   event 6 0x000C
-    ssCmd09 THIS #10
+    ssNpcSetTexture THIS #10
     end
   endevent
   event 6 0x000D
-    ssCmd09 THIS #9
+    ssNpcSetTexture THIS #9
     end
   endevent
   event 6 0x000E
-    ssCmd09 THIS #8
+    ssNpcSetTexture THIS #8
     end
   endevent
   event 6 0x000F
-    ssCmd09 THIS #7
+    ssNpcSetTexture THIS #7
     end
   endevent
   event 6 0x0010
-    ssCmd09 THIS #6
+    ssNpcSetTexture THIS #6
     end
   endevent
   event 6 0x0011
-    ssCmd09 THIS #5
+    ssNpcSetTexture THIS #5
     end
   endevent
   event 6 0x0012
-    ssCmd09 THIS #10
+    ssNpcSetTexture THIS #10
     end
   endevent
   event 6 0x0013
-    ssCmd09 THIS #9
+    ssNpcSetTexture THIS #9
     end
   endevent
   event 6 0x0014
-    ssCmd09 THIS #8
+    ssNpcSetTexture THIS #8
     end
   endevent
   event 6 0x0015
-    ssCmd09 THIS #7
+    ssNpcSetTexture THIS #7
     end
   endevent
   event 6 0x0016
-    ssCmd09 THIS #6
+    ssNpcSetTexture THIS #6
     end
   endevent
   event 6 0x0017
-    ssCmd09 THIS #5
+    ssNpcSetTexture THIS #5
     end
   endevent
   event 6 0x0003
@@ -4397,35 +4397,35 @@ script FACESWAPPING
       cond ssVarIsEqual 0x0000 0x0004
     then
       ssGobjForceSorting THIS #4
-      ssCmd09 THIS #9
+      ssNpcSetTexture THIS #9
       ssVarSet #0 0x0005
     endif
     if
       cond ssVarIsEqual 0x0000 0x0003
     then
       ssGobjForceSorting THIS #4
-      ssCmd09 THIS #8
+      ssNpcSetTexture THIS #8
       ssVarSet #0 0x0004
     endif
     if
       cond ssVarIsEqual 0x0000 0x0002
     then
       ssGobjForceSorting THIS #4
-      ssCmd09 THIS #7
+      ssNpcSetTexture THIS #7
       ssVarSet #0 0x0003
     endif
     if
       cond ssVarIsEqual 0x0000 0x0001
     then
       ssGobjForceSorting THIS #4
-      ssCmd09 THIS #6
+      ssNpcSetTexture THIS #6
       ssVarSet #0 0x0002
     endif
     if
       cond ssVarIsEqual 0x0000 0x0000
     then
       ssGobjForceSorting THIS #4
-      ssCmd09 THIS #5
+      ssNpcSetTexture THIS #5
       ssVarSet #0 0x0001
     endif
     end
@@ -4435,35 +4435,35 @@ script FACESWAPPING
       cond ssVarIsEqual 0x0001 0x0004
     then
       ssGobjForceSorting THIS #4
-      ssCmd09 THIS #10
+      ssNpcSetTexture THIS #10
       ssVarSet #1 0x0005
     endif
     if
       cond ssVarIsEqual 0x0001 0x0003
     then
       ssGobjForceSorting THIS #4
-      ssCmd09 THIS #9
+      ssNpcSetTexture THIS #9
       ssVarSet #1 0x0004
     endif
     if
       cond ssVarIsEqual 0x0001 0x0002
     then
       ssGobjForceSorting THIS #4
-      ssCmd09 THIS #8
+      ssNpcSetTexture THIS #8
       ssVarSet #1 0x0003
     endif
     if
       cond ssVarIsEqual 0x0001 0x0001
     then
       ssGobjForceSorting THIS #4
-      ssCmd09 THIS #7
+      ssNpcSetTexture THIS #7
       ssVarSet #1 0x0002
     endif
     if
       cond ssVarIsEqual 0x0001 0x0000
     then
       ssGobjForceSorting THIS #4
-      ssCmd09 THIS #6
+      ssNpcSetTexture THIS #6
       ssVarSet #1 0x0001
     endif
     end
@@ -4473,49 +4473,49 @@ script FACESWAPPING
       cond ssVarIsEqual 0x0002 0x0004
     then
       ssGobjForceSorting THIS #4
-      ssCmd09 THIS #7
+      ssNpcSetTexture THIS #7
       ssVarSet #2 0x0005
     endif
     if
       cond ssVarIsEqual 0x0002 0x0003
     then
       ssGobjForceSorting THIS #4
-      ssCmd09 THIS #8
+      ssNpcSetTexture THIS #8
       ssVarSet #2 0x0004
     endif
     if
       cond ssVarIsEqual 0x0002 0x0002
     then
       ssGobjForceSorting THIS #4
-      ssCmd09 THIS #10
+      ssNpcSetTexture THIS #10
       ssVarSet #2 0x0003
     endif
     if
       cond ssVarIsEqual 0x0002 0x0001
     then
       ssGobjForceSorting THIS #4
-      ssCmd09 THIS #9
+      ssNpcSetTexture THIS #9
       ssVarSet #2 0x0002
     endif
     if
       cond ssVarIsEqual 0x0002 0x0000
     then
       ssGobjForceSorting THIS #4
-      ssCmd09 THIS #6
+      ssNpcSetTexture THIS #6
       ssVarSet #2 0x0001
     endif
     end
   endevent
   event 6 0x0000
-    ssCmd09 THIS #8
+    ssNpcSetTexture THIS #8
     end
   endevent
   event 6 0x0001
-    ssCmd09 THIS #6
+    ssNpcSetTexture THIS #6
     end
   endevent
   event 6 0x0002
-    ssCmd09 THIS #10
+    ssNpcSetTexture THIS #10
     end
   endevent
   tail 0x8400
@@ -4633,7 +4633,7 @@ script DOUBLESECRETSECRET
     if
       cond ssGabeIsCrouching 0x0000
       cond ssBoxIsInUse 0x0012 /and
-      cond ssCond27 0x0030 /not,and
+      cond ssNpcIsInViewCone 0x0030 /not,and
       cond ssVarIsEqual 0x0000 0x0003 /and
     then
       ssDo #0

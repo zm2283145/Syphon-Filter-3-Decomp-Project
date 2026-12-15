@@ -188,6 +188,8 @@ void SysScriptEvent(SfSystemMessageSlotView *message)
 }
 
 /* SF3 unit: sys_init | SysInit */
+#include "sf3/init_names.h"
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
 /* SF3 MAIN 0x8002AEAC (652 bytes). SysInit: SF2 prototype SYPHON.MAP name (0x8002A1F0, unique best opcode-shape twin,
@@ -197,7 +199,7 @@ void SysScriptEvent(SfSystemMessageSlotView *message)
  * EGSHMDSetAnimationFinishedCallback(0) after it; mode 1 clears mSaveEOLLock, brings up graphics, display and CD,
  * points gLoadHogFile at its hog entry (0x801AB4A0), loads MOVIE.OVL and the clock/controller, and clears
  * gCurrentDisc; other modes pause/unpause the terrain stream before reinitializing the display; after INIT.OVL it runs
- * SYSRelocInit, SYSCasInit, SYSCameraInit (INIT.OVL), SYSMovementInit, SYSGameInit, PlayerResetActionRecords, the
+ * SYSRelocInit, SYSCasInit, SYSCameraInit (INIT.OVL), SYSMovementInit, SYSGameInit, SYSPlayerInit, the
  * INIT.OVL routine at 0x8016E2D8 and SysJoystickInit; it clears gPlayerInfo (0xB28 bytes) unless mode is 3, and stores
  * -1 in mDemoWin. gLevelGameObjCount, gGobjArray, gLevelReady, mSaveEOLLock and gCurrentDisc are reached with
  * lui/absolute addressing (--absolute-externs). */
@@ -227,8 +229,8 @@ void SysInit(uint8_t mode)
     extern void SYSCasInit(void);
     extern void SYSCameraInit(void);
     extern void SYSMovementInit(void);
-    extern void PlayerResetActionRecords(void);
-    extern void InitFunction_0F6EC(void);
+    extern void SYSPlayerInit(void);
+    extern void ShadowInit(void);
     extern void SysJoystickInit(void);
     extern void *memset(void *dst, int32_t value, uint32_t size);
     extern void sf_init_entry_80163114(uint8_t mode);
@@ -285,8 +287,8 @@ void SysInit(uint8_t mode)
     SYSCameraInit();
     SYSMovementInit();
     SYSGameInit();
-    PlayerResetActionRecords();
-    InitFunction_0F6EC();
+    SYSPlayerInit();
+    ShadowInit();
     SysJoystickInit();
     if (mode != 3) {
         memset(sfSysInitPlayerInfo, 0, 0xB28);

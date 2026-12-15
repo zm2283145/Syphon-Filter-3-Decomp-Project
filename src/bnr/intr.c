@@ -1,4 +1,5 @@
 /* SF3 unit: obj_intr_dispatch | SF3ObjIntrDispatch */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
 /* OBJ_INTR.BNR module entry (interactive objects: switches, pickups, charges).
@@ -51,7 +52,7 @@ void SF3ObjIntrDispatch(uint8_t *msg)
     extern void CobjRemoveBulletCollisionBoxGobj(uint8_t *);
     extern void ObjectRadarAdd(int32_t);
     extern void ObjectRadarRemove(int32_t);
-    extern void ObjectSetBlinkingRadarOn(int32_t);
+    extern void ObjectSetBlinkingRadar(int32_t);
     extern void ObjectClearBlinkingRadar(int32_t);
     extern uint8_t UseStringAlreadyInList(int32_t, int32_t);
     extern void UseAddUseString(int32_t, uint8_t *, int32_t);
@@ -116,7 +117,7 @@ void SF3ObjIntrDispatch(uint8_t *msg)
         if (kind == 11 || kind == 107) {
             ObjectRadarAdd(ID(obj));
             if (kind == 11 || !obj[0])
-                ObjectSetBlinkingRadarOn(ID(obj));
+                ObjectSetBlinkingRadar(ID(obj));
             CobjAddBulletCollisionBoxGobj(obj, 1, 0, 1);
             return;
         }
@@ -298,7 +299,7 @@ void SF3ObjIntrDispatch(uint8_t *msg)
                     charge[0] = timer - 1;
                     if (!charge[0]) {
                         InterfaceMessage(0, OBJ_INTR_D_14B0, 120);
-                        ObjectSetBlinkingRadarOn(ID(charge));
+                        ObjectSetBlinkingRadar(ID(charge));
                     }
                 }
             }

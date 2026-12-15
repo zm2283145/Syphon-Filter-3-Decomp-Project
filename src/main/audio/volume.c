@@ -1,10 +1,8 @@
 /* SF3 unit: snd_pan_sweep_event_proc | snd_PanSweepEventProc */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
-/* snd_PanSweepEventProc (GUESSED name, SF3-only 989snd event callback between snd_GetTickRate and snd_SetSoundNoteFine; gcc-2.8.1-psx) */
-
-/* snd_PanSweepEventProc (GUESSED name; SF3-only 989snd routine with no SF2 prototype counterpart, between
- * snd_GetTickRate and snd_SetSoundNoteFine). Event callback that sweeps a playing sound's pan toward a target: when
+/* 989snd (gcc-2.8.1-psx). Sweeps a playing sound's pan toward a target: when
  * the sound stopped it just stores the target pan in the tone (+0x14); otherwise it advances the pan by the event's
  * step (+0x18, in 1/100 degree), snaps to the target (+0x1E) once passed (taking the 0/360 wrap into account), wraps
  * into 0..359 and applies it with snd_SetSoundVolPan (volume -2 = unchanged). Returns 1 when the target is reached.
@@ -23,7 +21,7 @@ typedef struct SfPanSweepEvent {
 extern int32_t snd_IsSoundPlaying(uint8_t *bank, int32_t sound);
 extern void snd_SetSoundVolPan(uint8_t *bank, int32_t sound, int32_t volume, int32_t pan);
 
-int32_t snd_PanSweepEventProc(SfPanSweepEvent *ev)
+int32_t snd_AutoPanHandler(SfPanSweepEvent *ev)
 {
     uint8_t *tone;
     int16_t pan;

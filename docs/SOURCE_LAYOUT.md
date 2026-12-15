@@ -18,10 +18,13 @@ For example, `Title2Function_0160C`, `Title2Function_017F4` and `iSetSelection`
 share `title2_window_reveal_160c` in [title2.c](../src/overlays/title2.c).
 Historical `source_file` and `sf2_source` fields still identify upstream files.
 
-## Reading MAIN
+## Reading source names
 
-[MAIN names](../include/sf3/main_names.h) describe observed behavior, not
-recovered debug symbols. For example, `TextStepFadeColors` still uses
+Where the bank, neighboring functions and behavior agree, the C source
+uses names from an SF3 symbol map. This does not identify the map's build
+or imply that the code is identical. Other names describe observed behavior.
+Unit markers, provider IDs and relocation labels stay stable in matching
+builds. For example, [MAIN](../include/sf3/main_names.h)'s `iTextAnimateStringColor` uses
 `sf_func_800AB3CC` in the unit marker and link maps. Look up the placement
 in the selected region's manifest rather than treating a US label as a PAL
 address.
@@ -29,24 +32,23 @@ address.
 ## Reading INIT
 
 [INIT names](../include/sf3/init_names.h) keep the original linker labels.
-Some labels use inherited offsets: `InitAllocateGameCamera` maps to
+Some labels use inherited offsets: `GameCameraCreate` maps to
 `InitFunction_0F1BC`, but the US routine starts at INIT `+0xF430`.
 
 ## Reading the TITLE overlays
 
-The [card and query names](../src/overlays/title_card.inc) describe behavior,
-not recovered debug symbols. Matching builds keep separate offset labels
-for the two overlays. For example, `TitleEncodeCardTitle` and
-`Title2EncodeCardTitle` compile the [same encoder](../src/overlays/title_encode_card_title.inc)
-into different objects.
+[TITLE](../include/sf3/title_names.h) and [TITLE2](../include/sf3/title2_names.h)
+use separate matching labels even when the C name is the same. For example,
+each bank compiles [the card title encoder](../src/overlays/title_encode_card_title.inc)
+into its own object. MENU and MENU2 follow the same convention.
 
 | Role | [TITLE](../src/overlays/title.c) | [TITLE2](../src/overlays/title2.c) |
 | --- | --- | --- |
-| `EncodeCardTitle` | `TitleFunction_026E4` | `Title2Function_036B8` |
-| `RebuildQueryWindows` | `TitleFunction_00D10` | `Title2Function_01C0C` |
-| `BeginCardSave` | `TitleFunction_02954` | `Title2Function_03928` |
-| `RunCardOperation` | `TitleFunction_02D98` | `Title2Function_03D3C` |
-| `PollCard` | `TitleFunction_0316C` | `Title2Function_04124` |
+| `iCardToSjis` | `TitleFunction_026E4` | `Title2Function_036B8` |
+| `iDrawInstructions` | `TitleFunction_00D10` | `Title2Function_01C0C` |
+| `iCardCreateFile` | `TitleFunction_02954` | `Title2Function_03928` |
+| `iCardDo` | `TitleFunction_02D98` | `Title2Function_03D3C` |
+| `iCardProcess` | `TitleFunction_0316C` | `Title2Function_04124` |
 
 The encoders write byte-swapped Shift-JIS halfwords, replacing unsupported characters
 with a space and reporting failure. The window builders remove old windows
@@ -57,8 +59,8 @@ before adding prompts. TITLE2 also handles mode 15 with two fixed rectangles.
 In `src/missions`, `arena_player.inc` and `jungle_hooks.inc` map callback
 roles to the original FOG labels. Each level has its own address space.
 For example, the two ARENA1 respawn helpers run at different times:
-`MultiPlayerDoDeath` queues `ArenaPrepareRespawn` but calls
-`ArenaResetPlayerState` directly.
+`MultiPlayerDoDeath` queues `MultiPlayerResetHitpoints` but calls
+`MovementGobjResetPeek` directly.
 
 The `.inc` files in `src/bnr` describe partial records used by multiple
 functions in the same object module. Keep each function's unit marker;

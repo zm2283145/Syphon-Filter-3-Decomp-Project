@@ -159,21 +159,21 @@ script COURTYARD
   event 0 0x0000
     if
       cond ssNpcIsDown 0x0000
-      cond ssCond27 0x0000 /not,and
+      cond ssNpcIsInViewCone 0x0000 /not,and
       cond ssNpcIsActive 0x0000 /and
     then
       ssNpcDisable #0
     endif
     if
       cond ssNpcIsDown 0x0001
-      cond ssCond27 0x0001 /not,and
+      cond ssNpcIsInViewCone 0x0001 /not,and
       cond ssNpcIsActive 0x0001 /and
     then
       ssNpcDisable #1
     endif
     if
       cond ssNpcIsDown 0x0002
-      cond ssCond27 0x0002 /not,and
+      cond ssNpcIsInViewCone 0x0002 /not,and
       cond ssNpcIsActive 0x0002 /and
     then
       ssNpcDisable #2
@@ -240,7 +240,7 @@ script MOVETANK
     ssGobjSetDisableNever #26 0x0001
     ssGobjSetActivationDist #26
     ssNpcInvulnerable #26
-    ssCmd20 #0
+    ssTankOp #0
     end
   endevent
   event 10 0x0015
@@ -277,7 +277,7 @@ script MOVETANK
     if
       cond ssVarIsEqual 0x0000 0x0000
       cond ssGabeIsNear 0x001A 0x00C8 /and
-      cond ssScriptFlagIsSet 0x0000 /and
+      cond ssTankIsReady 0x0000 /and
     then
       ssVarSet #0 0x0063
       ssDo #0
@@ -321,12 +321,12 @@ script MOVETANK
   endevent
   event 11 0x0000
     if
-      cond ssScriptFlagIsSet 0x0000
+      cond ssTankIsReady 0x0000
       cond ssGabeIsNear 0x001A 0x001C /not,and
       cond ssVarIsEqual 0x0001 0x0000 /and
       cond ssNpcIsAlive 0x0008 /and
     then
-      ssCmd20 #2
+      ssTankOp #2
       if
         cond ssVarIsEqual 0x0004 0x0001
       then
@@ -373,9 +373,9 @@ script MOVETANK
   endevent
   event 8 0x0004
     if
-      cond ssScriptFlagIsSet 0x0000
+      cond ssTankIsReady 0x0000
     then
-      ssCmd20 #2
+      ssTankOp #2
       ssTimerSet #7 0x001E
     else
     endif
@@ -515,7 +515,7 @@ script LEVEL
       cond ssVarIsEqual 0x0000 0x0000
     then
       ssScriptEnable #5
-      ssCmd20 #0
+      ssTankOp #0
       ssVarSet #0 0x0001
     endif
     end

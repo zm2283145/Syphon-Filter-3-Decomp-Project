@@ -950,7 +950,7 @@ void func_80027D88(VECTOR *a, VECTOR *b, int32_t *out);
 int32_t func_8007E7FC(PathNode *path, Obj *obj);
 void func_800801B4(Obj *obj, int32_t id);
 
-void NPCApplyPathModeAction(PathNode *path, Obj *obj, int32_t state)
+void initPointAction(PathNode *path, Obj *obj, int32_t state)
 {
     NpcAI *ai;
     AnimCtl *anim;
@@ -1138,7 +1138,7 @@ void NPCRandomActions(uint8_t *npc)
  * SF3 also requests NPCSurrender's action 86 on level 6. */
 void NPCIQ(uint8_t *actor)
 {
-    extern int32_t NPCChooseCoverStance(uint8_t *);
+    extern int32_t NPCGetMoveMode(uint8_t *);
     extern void NPCSetAwarenessLevel(uint8_t *, int32_t, int32_t);
     extern void NPCRecordPlayerSighting(uint8_t *);
     extern uint32_t ObjectNightVisionGetState(void);
@@ -1210,7 +1210,7 @@ void NPCIQ(uint8_t *actor)
             U32(weapon, 48) = 0;
     }
     if (!(snapshot.first & 0x100))
-        NPCChooseCoverStance(npc);
+        NPCGetMoveMode(npc);
     {
         register uint32_t initial __asm__("$2") = snapshot.first;
         uint32_t invisible;
@@ -1463,7 +1463,7 @@ extern NqGameObjInfo *gameObjectsInfo;
 extern uint8_t *gLevData2;
 extern uint8_t gMultiPlayerFlag;
 extern int32_t gExeTick;
-extern int16_t D_80122596, pointActionMoveMode, aimID, D_8012258C, D_80122400;
+extern int16_t D_80122596, pointActionMoveMode, aimID, D_8012258C, gWeatherObjID;
 extern int32_t D_80122554;
 extern NqPathPt *pathInfo;
 extern NqV4 D_801369E8;
@@ -1477,7 +1477,7 @@ extern void NPCSound(int32_t, NqMove *, int32_t, int32_t);
 extern void doPointAction(NqObj *, int32_t);
 extern int rand(void);
 extern void NPCThrowGrenade(NqObj *, NqV3 *);
-extern void NPCApplyPathModeAction(NqPathPt *, NqObj *, int32_t);
+extern void initPointAction(NqPathPt *, NqObj *, int32_t);
 extern void NPCRethinkNextPoint(NqObj *, NqPathPt *);
 extern void SysPostMessage(int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t);
 extern int32_t NPCPickNextPoint(NqObj *, NqPathPt *, int32_t);
@@ -1665,9 +1665,9 @@ void NPCIQEveryFrame(NqObj *obj)
                     SysPostMessage(1, 2, 0xFFFF, 0xFFFF, 0x90000 | (((cur << 9) | obj->id) & 0xFFFF), 0, 0, 0);
                 npc->fl.f0.w &= ~0x80000;
                 if (!((npc->fl.f0.w & 0x1000) || (npc->w0c.w & 0x30) == 0x10) || (npc->fl.f0.w & 0x800000))
-                    NPCApplyPathModeAction(pathInfo, obj, 0);
+                    initPointAction(pathInfo, obj, 0);
                 else
-                    NPCApplyPathModeAction(pathInfo, obj, 6);
+                    initPointAction(pathInfo, obj, 6);
             }
             if (f.f0.w & 0x80000) {
                 if (!(f.f0.w & 0x800000))
@@ -1732,7 +1732,7 @@ void NPCIQEveryFrame(NqObj *obj)
                         mode = 6;
                 }
                 if (mode == 6)
-                    NPCApplyPathModeAction(pathInfo, obj, 0);
+                    initPointAction(pathInfo, obj, 0);
             } else {
                 mode = 6;
                 /* FORCED: wait counter via the word view of w24 (the wait bitfield test/increment is 4 bytes longer) */
@@ -1819,7 +1819,7 @@ face:
     CASRequestAction(obj->id, 5);
     ai->w24.b.sawPlayer = nqTestBit(obj->bits, 1) != 0;
     if (D_8012258C && D_80122554)
-        SysPostMessage(24, 4, obj->id, D_80122400, 0, 0, 0, 0);
+        SysPostMessage(24, 4, obj->id, gWeatherObjID, 0, 0, 0, 0);
 }
 /* SF3 unit: npc_get_generator_index | NPCGetGeneratorIndex */
 #include "sf3/recovered.h"

@@ -2010,6 +2010,7 @@ void iFriendlyGobjEdgeProcess(SfFeGobj *gobj, int32_t mode)
     }
 }
 /* SF3 unit: friendly_gobj_edge_object_is_moving | iFriendlyGobjEdgeObjectIsMoving */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
 /* Ported from the SF2 repository source (src/recovered/friendly_edge_process.c, SF2 retail 0x800BDCCC).
@@ -2017,7 +2018,7 @@ void iFriendlyGobjEdgeProcess(SfFeGobj *gobj, int32_t mode)
    FriendlyGobjEdgeProcess is the SF3 routine at 0x800C0C88 (GetSp + iFriendlyGobjEdgeProcess), which calls
    this helper; it reports whether the edge's attached type-7 object moves faster than 0x8000. */
 
-int32_t iFriendlyGobjEdgeObjectIsMoving(uint8_t *gobj)
+int32_t iIsMovingVehicle(uint8_t *gobj)
 {
     typedef struct { int32_t v[4]; } SfVec4;
     extern void EGSMath_VectorModulus(SfVec4 *, int32_t *);
@@ -2038,13 +2039,14 @@ int32_t iFriendlyGobjEdgeObjectIsMoving(uint8_t *gobj)
 }
 
 /* SF3 unit: friendly_gobj_edge_process | FriendlyGobjEdgeProcess */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
 /* FriendlyGobjEdgeProcess: name from the SF2 prototype SYPHON.MAP (SF2 0x800B8198, 816 bytes; same callees GetSp and iFriendlyGobjEdgeProcess, follows it in both games). Mode switch uses the jump table at 0x8010E27C (second half of the data agent's jtbl_8010E22C). Scratchpad stack call via the shared sf3/scratchpad.h ENTER/LEAVE sequences (listed in INLINE-ASM-FUNCTIONS.txt). */
 
 /* FriendlyGobjEdgeProcess: name from the SF2 prototype SYPHON.MAP (SF2 0x800B8198, 816 bytes: same
    callees GetSp + iFriendlyGobjEdgeProcess, follows iFriendlyGobjEdgeProcess in both games; SF3 adds
-   a call to the guessed iFriendlyGobjEdgeObjectIsMoving at 0x800C0BFC). For player 1 or 2 it runs
+   a call to iIsMovingVehicle at 0x800C0BFC). For player 1 or 2 it runs
    iFriendlyGobjEdgeProcess (on the scratchpad stack unless GetSp() says the stack is already there),
    then, when the edge mode is enabled for the object, picks the matching edge record (switch, jump
    table 0x8010E27C) and optionally copies it into the object's grab-edge state (mode 6 also copies it
@@ -2105,7 +2107,7 @@ extern uint8_t *gPlayerInfo[];
 extern uint8_t *mFriendlyPlayer2[] __asm__("gPlayerInfo+0x594");
 extern int32_t GetSp(void);
 extern void iFriendlyGobjEdgeProcess(uint8_t *gobj, int32_t mode);
-extern uint8_t iFriendlyGobjEdgeObjectIsMoving(SfFepEdge *edge);
+extern uint8_t iIsMovingVehicle(SfFepEdge *edge);
 
 int32_t FriendlyGobjEdgeProcess(uint8_t *gobj, int32_t mode, uint8_t copy)
 {
@@ -2185,7 +2187,7 @@ int32_t FriendlyGobjEdgeProcess(uint8_t *gobj, int32_t mode, uint8_t copy)
     if (!edge) {
         goto fail;
     }
-    if ((mode == 4 || mode == 21) && iFriendlyGobjEdgeObjectIsMoving(edge)) {
+    if ((mode == 4 || mode == 21) && iIsMovingVehicle(edge)) {
         goto fail;
     }
     if (!edge) {

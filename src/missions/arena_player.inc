@@ -1,7 +1,7 @@
 #ifdef SF_PS1_MATCHING
-#define ArenaPrepareRespawn SF3FOG_Arena1SetupObject_518
-#define ArenaResetPlayerState SF3FOG_Arena1ResetObject_58C
-#define arenaLastSpawn sf3_fog_arena1_word_1190
+#define MultiPlayerResetHitpoints SF3FOG_Arena1SetupObject_518
+#define MovementGobjResetPeek SF3FOG_Arena1ResetObject_58C
+#define mLastSpawnID sf3_fog_arena1_word_1190
 #define arenaSetReferenceAnim sf3_fog_arena1_native_call_160E8
 #define arenaAllowSliding sf3_fog_arena1_native_call_920DC
 #endif

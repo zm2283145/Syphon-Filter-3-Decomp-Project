@@ -59,6 +59,7 @@ void GameCameraSetScrimScrollRate(char *camera, int rate)
 }
 
 /* SF3 unit: i_game_camera_scrim_update | iGameCameraScrimUpdate */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
 typedef struct SfGsVec { int32_t vx, vy, vz, pad; } SfGsVec;
@@ -93,7 +94,7 @@ void iGameCameraScrimUpdate(uint8_t *cam)
     extern void EGSFrameSetRotationMatrix(uint8_t *frame, uint8_t *parent, SfGsMatrix *m);
     extern int32_t EGSDisplayAddPoly(uint8_t *display, uint8_t *poly);
     extern SfGsMatrix *MulMatrix0(SfGsMatrix *a, SfGsMatrix *b, SfGsMatrix *out);
-    extern void sf3_rotation_ease_update(uint8_t *cam);
+    extern void iGameCameraScrimUpdateMotion(uint8_t *cam);
     SfGsVec base;
     SfGsVec out;
     SfGsMatrix *mat;
@@ -178,7 +179,7 @@ void iGameCameraScrimUpdate(uint8_t *cam)
                     EGSFrameSetRotationMatrix(*(uint8_t **)(((uint8_t **)(cam + 4896))[i] + 0xC), NULL, &m);
             }
         }
-        sf3_rotation_ease_update(cam);
+        iGameCameraScrimUpdateMotion(cam);
     }
     if (*(int32_t *)(cam + 0x1328) != 0) {
         disp = *(uint8_t **)cam;
@@ -643,7 +644,7 @@ void iGameCameraScriptedCamSetupPath(uint8_t *cam, uint8_t flags, uint8_t fixup,
  * bumping the counter.
  * Register hint: retail keeps the camera block pointer in $s0; the local register-variable hint
  * (cam -> $16) reproduces that allocation and emits no instructions. */
-int32_t CameraStepScriptedKeyframe(uint8_t *obj)
+int32_t iGameCameraScriptedCamUpdatePath(uint8_t *obj)
 {
     typedef struct { int16_t x; int16_t y; int16_t z; int16_t t; } SfKfKey;
     typedef struct {
@@ -935,7 +936,7 @@ void CAMERAObjDispatch(uint8_t *message)
     extern void sfCo_UseRemoveUseStringsForScriptCamBegin(int32_t id) __asm__("UseRemoveUseStringsForScriptCamBegin");
     extern void sfCo_JoystickSetCamtrollerModeScripted(SfCoPlayer *player, int32_t on, SfCoObj *obj, SfCoObj *target, int32_t mode) __asm__("JoystickSetCamtrollerModeScripted");
     extern void sfCo_iGameCameraScriptedCamSetupPath(SfCoCam *cam, int32_t a, int32_t reset, int32_t point) __asm__("iGameCameraScriptedCamSetupPath");
-    extern uint8_t CameraStepScriptedKeyframe(SfCoCam *cam) __asm__("sf_func_80039534");
+    extern uint8_t iGameCameraScriptedCamUpdatePath(SfCoCam *cam) __asm__("sf_func_80039534");
     extern void sfCo_GameCameraGetCurrentPosition(SfCoCam *cam, SfCoVec *out) __asm__("GameCameraGetCurrentPosition");
     extern void sfCo_GameCameraGetTargetPosition(SfCoCam *cam, SfCoVec *out) __asm__("GameCameraGetTargetPosition");
     extern uint8_t sfCo_SysSoundIsXAPlaying(void) __asm__("SysSoundIsXAPlaying");
@@ -1056,7 +1057,7 @@ void CAMERAObjDispatch(uint8_t *message)
             if (gobj->scripted == 0) {
                 sfCo_iGameCameraScriptedCamSetupPath(cam, 0, 1, cam->point);
             }
-            ok = CameraStepScriptedKeyframe(cam);
+            ok = iGameCameraScriptedCamUpdatePath(cam);
             dead = 0;
         } else {
             dead = 1;

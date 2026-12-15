@@ -1,8 +1,9 @@
 /* SF3 unit: menu2_briefing_entries | MenuFunction_06010 */
+#include "sf3/menu2_names.h"
 /* PAL member of src/recovered/menu2_i_setup_objectives.c, adapted from SF2 overlay_sweep_round11.c (MIT). */
 #include <stdint.h>
 
-void MenuFunction_06010(void)
+void iSetupBriefing(void)
 {
     typedef struct { int32_t a; int32_t *b; int32_t *c; } Ent;
     extern uint8_t *MenuGlobal_80117688;
@@ -27,6 +28,7 @@ void MenuFunction_06010(void)
 }
 
 /* SF3 unit: menu2_function_02130 | MenuFunction_02130 */
+#include "sf3/menu2_names.h"
 /* PAL builds: the same routine as src/recovered/menu2_function_02130.c with the menu-state offsets that moved
  * in the PAL releases written as base + delta. SF3_PAL_MENU_DELTA_A (0x28C, all PAL)
  * shifts fields from 0x3B00, SF3_PAL_MENU_DELTA_B (language dependent) the fields from
@@ -54,9 +56,12 @@ extern SfAddress menuBase_80117688;
 extern void MenuCallee_8014E74C(void);
 extern int32_t MenuCallee_80148A20(int32_t index);
 extern void MenuCallee_8006606C(SfAddress state, int32_t value, int32_t c);
-extern void MenuCallee_80148180(int32_t a, int32_t b, int32_t c, int32_t d);
+#ifdef SF_PS1_MATCHING
+#define iMenuQuery MenuCallee_80148180
+#endif
+extern void iMenuQuery(int32_t a, int32_t b, int32_t c, int32_t d);
 
-void MenuFunction_02130(void)
+void iSelectWeapon(void)
 {
     SfAddress state = menuState_8012D79C;
     int32_t index = menuTable_8014F8F8[menuIndex_8014F47C].second;
@@ -68,11 +73,12 @@ void MenuFunction_02130(void)
         MenuCallee_8014E74C();
         MenuCallee_8006606C(state, MenuCallee_80148A20(index), 0);
     } else {
-        MenuCallee_80148180(72, 0, 0, 0);
+        iMenuQuery(72, 0, 0, 0);
     }
 }
 
 /* SF3 unit: menu2_function_02210 | MenuFunction_02210 */
+#include "sf3/menu2_names.h"
 /* PAL builds: the same routine as src/recovered/menu2_function_02210.c with the menu-state offsets that moved
  * in the PAL releases written as base + delta. SF3_PAL_MENU_DELTA_A (0x28C, all PAL)
  * shifts fields from 0x3B00, SF3_PAL_MENU_DELTA_B (language dependent) the fields from
@@ -85,7 +91,7 @@ void MenuFunction_02130(void)
 // SYM menuSelection_8014F1E8=0x8014F1E8
 // SYM MenuCallee_80148A20=0x80148A20
 // SYM MenuCallee_8014807C=0x8014807C
-// SYM MenuFunction_02130=0x80148A80
+// SYM iSelectWeapon=0x80148A80
 // SYM MenuCallee_80148904=0x80148904
 // SYM MenuCallee_801477CC=0x801477CC
 extern SfAddress menuBase_80117688;
@@ -93,11 +99,11 @@ extern void MenuCallee_800A6998(void);
 extern int32_t menuSelection_8014F1E8;
 extern int32_t MenuCallee_80148A20(int32_t selection);
 extern void MenuCallee_8014807C(SfAddress entry, int32_t a, int32_t b, void (*callback)(void));
-extern void MenuFunction_02130(void);
+extern void iSelectWeapon(void);
 extern uint8_t MenuCallee_80148904(void);
 extern void MenuCallee_801477CC(int32_t a, int32_t b);
 
-void MenuFunction_02210(void)
+void iExecuteWeapon(void)
 {
     SfAddress *list = (SfAddress *)(uintptr_t)(menuBase_80117688 + (15104 + SF3_PAL_MENU_DELTA_A));
     SfAddress *entry = list;
@@ -107,7 +113,7 @@ void MenuFunction_02210(void)
         if (!*entry)
             MenuCallee_800A6998();
     }
-    MenuCallee_8014807C(list[MenuCallee_80148A20(menuSelection_8014F1E8)], 1, 0, MenuFunction_02130);
+    MenuCallee_8014807C(list[MenuCallee_80148A20(menuSelection_8014F1E8)], 1, 0, iSelectWeapon);
     if (MenuCallee_80148904())
         MenuCallee_801477CC(3, 4);
     else
@@ -155,6 +161,7 @@ void iMenuVolumeSfx(void)
 }
 
 /* SF3 unit: menu2_function_03dbc | MenuFunction_03DBC */
+#include "sf3/menu2_names.h"
 /* PAL builds: the same routine as src/recovered/menu2_function_03dbc.c with the menu-state offsets that moved
  * in the PAL releases written as base + delta. SF3_PAL_MENU_DELTA_A (0x28C, all PAL)
  * shifts fields from 0x3B00, SF3_PAL_MENU_DELTA_B (language dependent) the fields from
@@ -177,7 +184,7 @@ extern void MenuCallee_80148520(uint8_t *slider, int32_t value);
 extern uint8_t MenuCallee_80090028(void);
 extern void MenuCallee_8014A6AC(void);
 
-void MenuFunction_03DBC(int32_t delta)
+void iMenuOptionVolumeChange(int32_t delta)
 {
     int32_t channel = menuSelection_8014F1E8 - 2;
     int16_t value = MenuCallee_8008F4F4(channel) + delta;
@@ -250,6 +257,7 @@ void MenuFunction_053B8(int32_t index)
 }
 
 /* SF3 unit: menu2_function_05500 | MenuFunction_05500 */
+#include "sf3/menu_peer_names.h"
 /* PAL builds: the same routine as src/recovered/menu2_function_05500.c with the menu-state offsets that moved
  * in the PAL releases written as base + delta. SF3_PAL_MENU_DELTA_A (0x28C, all PAL)
  * shifts fields from 0x3B00, SF3_PAL_MENU_DELTA_B (language dependent) the fields from
@@ -257,7 +265,7 @@ void MenuFunction_053B8(int32_t index)
  * regional/overlay_sources.json. */
 #include "sf3/recovered.h"
 
-void MenuFunction_05500(void)
+void iMapLoadingDone(void)
 {
     extern SfAddress menuPool_8011F9C4;
     extern SfAddress menuBase_80114920;
@@ -548,6 +556,7 @@ void iChangeMap(int32_t item)
 }
 
 /* SF3 unit: menu2_i_change_weapon | iChangeWeapon */
+#include "sf3/menu_peer_names.h"
 /* PAL menu-state layout. The original notes below describe the US source. */
 /* SF3 retail BIN/MENU2.OVL +0x320C: iChangeWeapon. Exact at its own bytes; the standalone .text adds 8 alignment zero bytes past the retail lease (padded row, flagged unowned_alignment_pad). */
 #include "sf2/recovered.h"
@@ -565,7 +574,7 @@ void iChangeWeapon(int32_t direction)
     extern char D_80146C34[];
     extern void iChangeGeneric(int32_t direction);
     extern void iDrawInstructions(int32_t which, int32_t detail);
-    extern int32_t MenuFunction_01F44(int32_t item);
+    extern int32_t iGetWeaponID(int32_t item);
     extern void WeaponMakeRoundsString(uint32_t player, int32_t weapon, char *text);
     extern int32_t TextReplaceString(int32_t string, char *text);
     extern int32_t TextAddPersistentString(char *text, void *font, int32_t x, int32_t y);
@@ -584,7 +593,7 @@ void iChangeWeapon(int32_t direction)
     iDrawInstructions(0, 4);
     if (direction == 0x7f)
         return;
-    weapon = MenuFunction_01F44(mCurItem);
+    weapon = iGetWeaponID(mCurItem);
     EGSDisplayAddSprite((uint8_t *)gTextCamera, sprites + mCurItem * 44);
     if (gWeaponInfo[weapon][0xd] != 0) {
         int32_t *handle;
@@ -946,10 +955,12 @@ void iMenuMoveCursor(void)
 }
 
 /* SF3 unit: menu2_i_menu_set_option | iMenuSetOption */
+#include "sf3/menu_peer_names.h"
+#include "sf3/menu2_names.h"
 /* PAL member of src/recovered/menu2_i_menu_set_option.c; original US notes below. */
 #include "sf2/recovered.h"
 
-/* iMenuSetOption (MENU2 copy; SF2 twin iMenuSetOption): sound options item handler. Renamed labels: MenuFunction_03AB4->MenuFunction_03D5C, MenuGlobal_80114920->MenuGlobal_80117688, iMenuSetOnOffItem->MenuFunction_01860. */
+/* iMenuSetOption (MENU2 copy; SF2 twin iMenuSetOption): sound options item handler. Renamed labels: MenuFunction_03AB4->iMenuVolumeXA, MenuGlobal_80114920->MenuGlobal_80117688, iMenuSetOnOffItem->iMenuSetOnOffItem. */
 /* iMenuSetOption: Sound options item handler: deselects the current volume slider (restoring the music excite level) or redraws the stereo on/off item, runs the generic item change, shows the matching instruction line, then selects the new slider and plays its preview (sfx, music or XA) or redraws the stereo item. */
 void iMenuSetOption(int32_t button)
 {
@@ -957,14 +968,14 @@ void iMenuSetOption(int32_t button)
     extern int32_t mCurItem;
     extern struct MenuItem mOptionMenuEntries[];
     extern uint8_t *MenuGlobal_80117688;
-    extern void MenuFunction_01860(struct MenuItem *item, int32_t on, int32_t redraw);
+    extern void iMenuSetOnOffItem(struct MenuItem *item, int32_t on, int32_t redraw);
     extern void iMenuSelectSlider(uint8_t *slider, int32_t selected);
-    extern void MenuFunction_00458(void);
+    extern void iMenuVolumeMusicStop(void);
     extern void iChangeGeneric(int32_t item);
     extern void iDrawInstructions(int32_t which, int32_t count);
     extern void iMenuVolumeSfx(void);
-    extern void MenuFunction_03A6C(void);
-    extern void MenuFunction_03D5C(void);
+    extern void iMenuVolumeMusic(void);
+    extern void iMenuVolumeXA(void);
     auto inline uint8_t *MenuSliders(void);
     inline uint8_t *MenuSliders(void)
     {
@@ -979,10 +990,10 @@ void iMenuSetOption(int32_t button)
         iMenuSelectSlider(&MenuSliders()[(mCurItem - 2) * 112], 0);
         if (snd_GetGlobalExcite() < 10)
             SysSetMusicExciteLevel(10);
-        MenuFunction_00458();
+        iMenuVolumeMusicStop();
         break;
     case 5:
-        MenuFunction_01860(item, (uint8_t)SysSoundGetStereoFlag(), 0);
+        iMenuSetOnOffItem(item, (uint8_t)SysSoundGetStereoFlag(), 0);
         break;
     }
     iChangeGeneric(button);
@@ -1003,15 +1014,15 @@ void iMenuSetOption(int32_t button)
             iMenuVolumeSfx();
             break;
         case 3:
-            MenuFunction_03A6C();
+            iMenuVolumeMusic();
             break;
         case 4:
-            MenuFunction_03D5C();
+            iMenuVolumeXA();
             break;
         }
         break;
     case 5:
-        MenuFunction_01860(item, (uint8_t)SysSoundGetStereoFlag(), 1);
+        iMenuSetOnOffItem(item, (uint8_t)SysSoundGetStereoFlag(), 1);
         break;
     }
 }

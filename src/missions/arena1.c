@@ -1,27 +1,32 @@
 /* SF3 unit: fog_arena1_reset_state | SF3FOG_Arena1ResetState */
+#include "sf3/mission_names.h"
 #include "sf3/recovered.h"
 #include "arena_player.inc"
 
 #ifdef SF_PS1_MATCHING
-#define arenaCuesPlayed sf3_fog_arena1_word_1188
-#define arenaResultOwner sf3_fog_arena1_word_118C
+#define mRandXAFlags sf3_fog_arena1_word_1188
+#define mDeadGobj sf3_fog_arena1_word_118C
 #endif
-extern uint32_t arenaCuesPlayed;
-extern SfAddress arenaResultOwner;
-extern int32_t arenaLastSpawn;
+extern uint32_t mRandXAFlags;
+extern SfAddress mDeadGobj;
+extern int32_t mLastSpawnID;
 extern void SysSoundSetExciteConstant(uint32_t value);
 
-void SF3FOG_Arena1ResetState(int32_t mode)
+void Arena1Init(int32_t mode)
 {
     (void)mode;
-    arenaCuesPlayed = 0;
-    arenaResultOwner = 0;
-    arenaLastSpawn = -1;
+    mRandXAFlags = 0;
+    mDeadGobj = 0;
+    mLastSpawnID = -1;
     SysSoundSetExciteConstant(100);
 }
 
 
 /* SF3 unit: fog_arena1_play_cue | SF3FOG_Arena1PlayPlayerCue */
+#ifdef SF_PS1_MATCHING
+#define mRandXAFlags                             arenaCuesPlayed
+#endif
+#include "sf3/mission_names.h"
 #include <stdint.h>
 
 typedef struct { uint8_t selection; uint8_t reserved[67]; } ArenaSelection;
@@ -30,12 +35,12 @@ typedef struct { int32_t firstCue, cueCount; } ArenaCueGroup;
 extern void *arenaPlayer[], *arenaPlayer2[];
 extern ArenaSelection arenaSelection[];
 extern ArenaCueGroup arenaCueGroups[];
-extern uint32_t arenaCuesPlayed;
+extern uint32_t mRandXAFlags;
 
 extern int32_t rand(void);
 extern void SysPlayXA(int32_t id, uint8_t *actor, int32_t priority, int32_t unused, int32_t volume);
 
-void SF3FOG_Arena1PlayPlayerCue(void *player, int32_t unusedCue)
+void MultiPlayerTrashTalk(void *player, int32_t unusedCue)
 {
     int32_t side, cue, i, probes;
     int32_t first, limit, bank;
@@ -61,7 +66,7 @@ choose:
         return;
 
     cue = rand() % limit;
-    if (arenaCuesPlayed & (1u << (cue + bank))) {
+    if (mRandXAFlags & (1u << (cue + bank))) {
         uint32_t cueBit = 1;
         int32_t next = cue + 1;
         do {
@@ -70,20 +75,21 @@ choose:
                 cue = 0;
             if (probes++ >= limit) {
                 for (i = 0; i < limit; ++i)
-                    arenaCuesPlayed &= ~(cueBit << (i + bank));
+                    mRandXAFlags &= ~(cueBit << (i + bank));
                 probes = 0;
                 cue = 0;
             }
-            if (!(arenaCuesPlayed & (cueBit << (cue + bank))))
+            if (!(mRandXAFlags & (cueBit << (cue + bank))))
                 break;
             next = cue + 1;
         } while (1);
     }
-    arenaCuesPlayed |= 1u << (cue + bank);
+    mRandXAFlags |= 1u << (cue + bank);
     SysPlayXA(first + cue, 0, 0, 0, 80);
 }
 
 /* SF3 unit: fog_arena1_choose_spawn | SF3FOG_Arena1ChooseSpawn */
+#include "sf3/mission_names.h"
 #include <stdint.h>
 #include "arena_player.inc"
 
@@ -100,7 +106,7 @@ typedef struct { uint8_t reserved[12]; ArenaPoint *position; } ArenaActorPositio
 
 extern int32_t gLevelGameObjCount;
 extern uint8_t *gameObjectsInfo;
-extern int32_t arenaLastSpawn;
+extern int32_t mLastSpawnID;
 extern void ObjectIDGetPosition(int16_t id, int32_t *position);
 extern int32_t EGSGeometry_GetFuzzyXZDistancePoint2Point(int32_t *a, int32_t *b, int32_t *distance);
 extern void ObjectTeleportPlayer(uint8_t *actor, int32_t id, int32_t sector, uint8_t zoom);
@@ -113,7 +119,7 @@ extern void ObjectTeleportPlayer(uint8_t *actor, int32_t id, int32_t sector, uin
 #define KEEP_ARENA_VALUE(value) ((void)(value))
 #endif
 
-void SF3FOG_Arena1ChooseSpawn(uint8_t *player, const void *otherPlayer, int32_t unusedFirstPlayer)
+void MultiPlayerFindSpawnPoint(uint8_t *player, const void *otherPlayer, int32_t unusedFirstPlayer)
 {
     const ArenaActorPosition *opponent = otherPlayer;
     int32_t candidates[20];
@@ -167,7 +173,7 @@ void SF3FOG_Arena1ChooseSpawn(uint8_t *player, const void *otherPlayer, int32_t 
             (void)excess;
 #endif
             /* The previous spawn remains eligible but loses the distance bonus. */
-            score = arenaLastSpawn == *read ? 0 : (int32_t)((uint32_t)distance * 100u);
+            score = mLastSpawnID == *read ? 0 : (int32_t)((uint32_t)distance * 100u);
             score = (int32_t)((uint32_t)score + (uint32_t)result.distance);
             if (bestScore < score) {
                 bestScore = score;
@@ -178,10 +184,11 @@ void SF3FOG_Arena1ChooseSpawn(uint8_t *player, const void *otherPlayer, int32_t 
         } while ((int32_t)(uintptr_t)read < 4 * count + (int32_t)(uintptr_t)begin);
     }
     ObjectTeleportPlayer(player, chosen, 666, 1);
-    arenaLastSpawn = chosen;
+    mLastSpawnID = chosen;
 }
 
 /* SF3 unit: fog_arena1_done | SF3FOG_Arena1Done */
+#include "sf3/mission_names.h"
 #include "sf3/recovered.h"
 
 extern SfAddress sf3_fog_arena1_interfaces[2];
@@ -190,7 +197,7 @@ extern SfAddress sf3_fog_arena1_actor_1;
 extern uint8_t sf3_fog_arena1_done_entry[];
 extern void Arena1EndLevel(int32_t request) __asm__("GameSysEOL");
 
-void SF3FOG_Arena1Done(void)
+void MultiPlayerCheckInterfacesOff(void)
 {
     int32_t changed = 0;
     int32_t index;
@@ -225,7 +232,7 @@ void SF3FOG_Arena1Done(void)
 extern void arenaSetReferenceAnim(void *camera, void *animation);
 
 /* MultiPlayerDoDeath queues this callback separately from the loadout reset. */
-void ArenaPrepareRespawn(uint8_t *object)
+void MultiPlayerResetHitpoints(uint8_t *object)
 {
     ArenaPlayer *player = (ArenaPlayer *)object;
     player->vitals->armor = 600;
@@ -243,7 +250,7 @@ extern ArenaPlayer *sf3_fog_arena1_actor_slot;
 extern ArenaPlayer *sf3_fog_arena1_second_actor_slot;
 extern void arenaAllowSliding(ArenaPlayer *player, int32_t enabled);
 
-void ArenaResetPlayerState(ArenaPlayer *player)
+void MovementGobjResetPeek(ArenaPlayer *player)
 {
     uint8_t *view;
     if (player == 0) {
@@ -332,6 +339,11 @@ clear_text:
 }
 
 /* SF3 unit: fog_arena1_player_death | MultiPlayerDoDeath */
+#ifdef SF_PS1_MATCHING
+#define mDeadGobj                                arena_result_owner
+#endif
+#include "sf3/mission_names.h"
+#include "sf3/main_names.h"
 /* Ported from the MIT SF2 MultiPlayerDoDeath at 4ea7526c.
  * ARENA1 registers this callback when a player dies. SF3 also removes the
  * actor from active hotboxes before restoring the multiplayer loadout. */
@@ -356,7 +368,7 @@ void MultiPlayerDoDeath(void)
 #define CAMERA(a) (*(uint8_t **)(INFO(a) + 248))
 #define UI(a) (*(uint32_t *)(INFO(a) + 240))
 #define ID(a) (*(int16_t *)((a) + 2))
-    extern uint8_t *arena_result_owner, *sf_gPlayer2Info;
+    extern uint8_t *mDeadGobj, *sf_gPlayer2Info;
     extern uint8_t *sf_mp_interface_801177dc, *gLevData2;
     typedef struct { uint32_t flags, pad[7], wins, pad2[8]; } Opt;
     typedef struct { uint8_t *actor; uint8_t pad[0x560]; int32_t *stats; uint8_t tail[44]; } Slot;
@@ -367,9 +379,9 @@ void MultiPlayerDoDeath(void)
     extern uint8_t arenaWinLimit;
     extern const char arenaScoreFormat[];
     extern uint32_t TextReplaceString(uint32_t, char *);
-    extern void SF3FOG_Arena1Done(void);
+    extern void MultiPlayerCheckInterfacesOff(void);
     extern void CASReset(int32_t);
-    extern void ArenaPrepareRespawn(uint8_t *);
+    extern void MultiPlayerResetHitpoints(uint8_t *);
     extern void GameCameraResetModeToDefault(uint8_t *, int32_t);
     extern void JoystickInfoReset(int32_t);
     extern void WeaponDrop(uint8_t *, int32_t);
@@ -379,21 +391,21 @@ void MultiPlayerDoDeath(void)
     extern void WeaponSelect(uint8_t *, int32_t, int32_t);
     extern void WeaponReplace(uint8_t *);
     extern void InterfaceWeaponChange(uint32_t);
-    extern void SF3FOG_Arena1ChooseSpawn(uint8_t *, const void *, int32_t);
-    extern void SF3FOG_Arena1PlayPlayerCue(void *, int32_t);
-    extern void iPlayerRequestAction90(uint8_t *);
-    extern void ArenaResetPlayerState(ArenaPlayer *);
+    extern void MultiPlayerFindSpawnPoint(uint8_t *, const void *, int32_t);
+    extern void MultiPlayerTrashTalk(void *, int32_t);
+    extern void PlayerMakeFemale(uint8_t *);
+    extern void MovementGobjResetPeek(ArenaPlayer *);
     uint8_t *actor, *other, *scoreboard;
     register uint8_t *inventory ARENA_REGISTER("$17");
     int scoreIndex;
     int first, elapsed, i, id, weapon;
     char score[32];
 
-    if (!arena_result_owner)
+    if (!mDeadGobj)
         return;
     {
         uint8_t *one = gPlayerInfo[0].actor;
-        actor = arena_result_owner;
+        actor = mDeadGobj;
 #ifdef SF_PS1_MATCHING
         __asm__ ("" : "=r"(one) : "0"(one), "r"(actor));
 #endif
@@ -439,13 +451,13 @@ void MultiPlayerDoDeath(void)
             ++gGameOptionFlags[scoreIndex].wins;
             CONTROLS(other)[20] = 1;
             InterfaceSetMode(UI(other), 12);
-            InterfaceSetDoneCallback(UI(other), (SfAddress)(uintptr_t)SF3FOG_Arena1Done);
-            arena_result_owner = 0;
+            InterfaceSetDoneCallback(UI(other), (SfAddress)(uintptr_t)MultiPlayerCheckInterfacesOff);
+            mDeadGobj = 0;
             return;
         }
     }
     CASReset(ID(actor));
-    EGSDisplayQueueInterrupt((SfAddress)(uintptr_t)ArenaPrepareRespawn, 20, (uint32_t)(uintptr_t)actor);
+    EGSDisplayQueueInterrupt((SfAddress)(uintptr_t)MultiPlayerResetHitpoints, 20, (uint32_t)(uintptr_t)actor);
     EGSCameraSetReferenceAnim(*(uint8_t **)CAMERA(actor), *(uint8_t **)(actor + 8));
     CONTROLS(actor)[21] = 0;
     CONTROLS(other)[21] = 0;
@@ -488,13 +500,13 @@ void MultiPlayerDoDeath(void)
     WeaponReplace(actor);
     InterfaceWeaponChange(UI(actor));
     /* Retail passes these additional arguments to both helpers. */
-    SF3FOG_Arena1ChooseSpawn(actor, other, first);
-    SF3FOG_Arena1PlayPlayerCue(other, 5);
+    MultiPlayerFindSpawnPoint(actor, other, first);
+    MultiPlayerTrashTalk(other, 5);
     InterfaceSetMode(UI(actor), 1);
     CONTROLS(actor)[20] = 0;
-    arena_result_owner = 0;
-    iPlayerRequestAction90(actor);
-    ArenaResetPlayerState((ArenaPlayer *)actor);
+    mDeadGobj = 0;
+    PlayerMakeFemale(actor);
+    MovementGobjResetPeek((ArenaPlayer *)actor);
 #undef INFO
 #undef STATS
 #undef CONTROLS
@@ -504,6 +516,10 @@ void MultiPlayerDoDeath(void)
 }
 
 /* SF3 unit: fog_arena1_claim_result | SF3FOG_Arena1ClaimResult */
+#ifdef SF_PS1_MATCHING
+#define mDeadGobj                                arena_result_owner
+#endif
+#include "sf3/mission_names.h"
 #include "sf3/recovered.h"
 
 typedef struct {
@@ -522,19 +538,19 @@ typedef struct {
     ArenaPlayerView *player;
 } ArenaObjectView;
 
-extern ArenaObjectView *arena_result_owner;
+extern ArenaObjectView *mDeadGobj;
 extern uint8_t arena_result_done[];
 
-uint8_t SF3FOG_Arena1ClaimResult(ArenaObjectView *object)
+uint8_t MultiPlayerHandleDeath(ArenaObjectView *object)
 {
-    ArenaObjectView *owner = arena_result_owner;
+    ArenaObjectView *owner = mDeadGobj;
     uint8_t result;
 
     if (!owner) {
         object->player->status->active = 1;
         InterfaceSetMode(object->player->interface, 12);
         InterfaceSetDoneCallback(object->player->interface, (SfAddress)(uintptr_t)arena_result_done);
-        arena_result_owner = object;
+        mDeadGobj = object;
         result = 1;
     } else {
         result = owner == object;

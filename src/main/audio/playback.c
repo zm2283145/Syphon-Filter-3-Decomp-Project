@@ -19,15 +19,13 @@ void snd_PlayXA_LL(uint8_t mode, uint32_t sector)
 }
 
 /* SF3 unit: snd_set_xa_stream_mode | snd_SetXAStreamMode */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
-/* snd_SetXAStreamMode: GUESSED name (SF3-only 989snd setter before snd_PlaySoundVolPan); 989snd compiler gcc-2.8.1-psx (2.7.2-psx gives the same bytes). */
-
-/* snd_SetXAStreamMode: GUESSED name (SF3-only 989snd setter before snd_PlaySoundVolPan, no SYPHON.MAP counterpart); stores
- * the mode word that snd_XAReadyCallback reads (sf_xa_word_8011F3BC, the name used by the SF2-ported XA sources). */
+/* 989snd (gcc-2.8.1-psx). Store the mode word that snd_XAReadyCallback reads (sf_xa_word_8011F3BC, the name used by the SF2-ported XA sources). */
 extern uint32_t sf_xa_word_8011F3BC;
 
-void snd_SetXAStreamMode(uint32_t mode)
+void snd_SetXAPlayPad(uint32_t mode)
 {
     sf_xa_word_8011F3BC = mode;
 }
@@ -616,10 +614,10 @@ int32_t snd_GetTickRate(void)
 #include "sound_bank.inc"
 
 /* sf_func_800FD278 (no SYPHON.MAP name: the SF2 prototype lacks this 989snd routine; SF2 retail has the same 1020-byte
- * unmatched routine at 0x800FAF08 between snd_GetTickRate and snd_PanSweepEventProc; gcc-2.8.1-psx). Starts or
+ * unmatched routine at 0x800FAF08 between snd_GetTickRate and snd_AutoPanHandler; gcc-2.8.1-psx). Starts or
  * retargets a pan sweep of a playing sound: delta = target pan - current tone pan (+0x14), wrapped by direction (0 =
  * shortest way); mode 4 scales the time by |delta|/180, mode 3 rescales it against an existing sweep event; a zero
- * time sets the pan at once with snd_SetSoundVolPan, otherwise a type-2 event running snd_PanSweepEventProc is filled
+ * time sets the pan at once with snd_SetSoundVolPan, otherwise a type-2 event running snd_AutoPanHandler is filled
  * (step per tick in 1/100 degree, or a 1-degree step every N ticks) and started. Own C from the SF3 retail code; field
  * names are authored. */
 
@@ -645,9 +643,9 @@ extern void snd_RemoveEvent(SfSndEvent *ev);
 extern void snd_UnlockEventProcessing(void);
 extern SfSndEvent *snd_GetFreeEvent(void);
 extern void snd_StartEvent(SfSndEvent *ev);
-extern int32_t snd_PanSweepEventProc(SfSndEvent *ev);
+extern int32_t snd_AutoPanHandler(SfSndEvent *ev);
 
-void snd_StartPanSweep(uint8_t *bank, int16_t sound, int16_t targetPan, int16_t direction, int16_t duration, int16_t mode)
+void snd_AutoPan(uint8_t *bank, int16_t sound, int16_t targetPan, int16_t direction, int16_t duration, int16_t mode)
 {
     SfBank *soundBank = (SfBank *)bank;
     SfSound36 *entry;
@@ -735,7 +733,7 @@ void snd_StartPanSweep(uint8_t *bank, int16_t sound, int16_t targetPan, int16_t 
         event->step_18 = (delta * 100) / duration;
     }
     event->sound_0c = sound;
-    event->proc_20 = (SfAddress)(uintptr_t)snd_PanSweepEventProc;
+    event->proc_20 = (SfAddress)(uintptr_t)snd_AutoPanHandler;
     event->target_1e = targetPan;
     event->bank_08 = bank;
     event->type_14 = 2;

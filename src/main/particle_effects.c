@@ -7,7 +7,7 @@
 #undef BFT
 
 /* sf_func_80071C64: bullet-impact particle burst. Emits the hit spray along the surface normal, then a blood or secondary spray depending on whether the hit gobj is an NPC or a player. */
-void *ParticleStartImpactSpray(int32_t owner, int32_t gidx, int32_t *pos, uint32_t *dir) {
+void *ParticleHitGobj(int32_t owner, int32_t gidx, int32_t *pos, uint32_t *dir) {
     #define BFT(ptr, idx) ({ \
         uint32_t *bits_ = (uint32_t *)(ptr); \
         int32_t index_ = (idx); \
@@ -1026,6 +1026,7 @@ void ParticleTearGasLauncher(int id, int32_t *point)
 }
 
 /* SF3 unit: particle_grenade_launcher | ParticleGrenadeLauncher */
+#include "sf3/main_names.h"
 #include <stdint.h>
 
 typedef struct SfGlInfo { uint8_t pad_0[42]; uint8_t type; uint8_t pad_2b[31]; int16_t kind; uint8_t pad_4c[0]; } SfGlInfo;
@@ -1052,7 +1053,7 @@ typedef struct SfGlPart {
 extern SfGlInfo *gameObjectsInfo;
 extern SfGlGobj **gGobjArray;
 extern int16_t menuId_14D4 __asm__("gSysInfo");
-extern int16_t ssLinkedGobjB;
+extern int16_t ssBarrelId;
 extern uint8_t *ParticlePoolAllocate(int32_t count, int32_t flags, int32_t size);
 extern int32_t WeaponGetTip(SfGlGobj *gobj, int32_t *tip);
 extern void GTEMath_VectorNormal(int32_t *in, int32_t *out);
@@ -1085,7 +1086,7 @@ SfGlPart *ParticleGrenadeLauncher(int32_t id, int32_t *target)
         shift = 7;
         if (menuId_14D4 == 11 && gameObjectsInfo[id].kind == 0x42) {
             SfGlFrame *f;
-            g = gGobjArray[ssLinkedGobjB];
+            g = gGobjArray[ssBarrelId];
             f = g->node->frame;
             tip[0] = f->x;
             tip[1] = f->y;

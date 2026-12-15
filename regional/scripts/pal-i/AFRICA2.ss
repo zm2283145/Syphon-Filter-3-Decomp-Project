@@ -12,45 +12,45 @@ script NPCFACETEXTURES
     end
   endevent
   event 11 0x0000
-    ssCmd09 #33 0x0004
-    ssCmd09 #34 0x0004
-    ssCmd09 0x0088 #3
-    ssCmd09 0x0089 #3
-    ssCmd09 #2 0x0005
-    ssCmd09 #3 0x0006
-    ssCmd09 #5 0x0007
-    ssCmd09 #6 0x0008
-    ssCmd09 #39 0x0009
-    ssCmd09 #40 0x000A
-    ssCmd09 #41 0x000B
-    ssCmd09 #42 0x0005
-    ssCmd09 #43 0x0006
-    ssCmd09 #44 0x0007
-    ssCmd09 #45 0x0008
-    ssCmd09 #46 0x0009
-    ssCmd09 #47 0x000A
-    ssCmd09 #48 0x000B
-    ssCmd09 #109 0x0005
-    ssCmd09 #110 0x0006
-    ssCmd09 #111 0x0007
-    ssCmd09 #112 0x0008
-    ssCmd09 #94 0x0009
+    ssNpcSetTexture #33 0x0004
+    ssNpcSetTexture #34 0x0004
+    ssNpcSetTexture 0x0088 #3
+    ssNpcSetTexture 0x0089 #3
+    ssNpcSetTexture #2 0x0005
+    ssNpcSetTexture #3 0x0006
+    ssNpcSetTexture #5 0x0007
+    ssNpcSetTexture #6 0x0008
+    ssNpcSetTexture #39 0x0009
+    ssNpcSetTexture #40 0x000A
+    ssNpcSetTexture #41 0x000B
+    ssNpcSetTexture #42 0x0005
+    ssNpcSetTexture #43 0x0006
+    ssNpcSetTexture #44 0x0007
+    ssNpcSetTexture #45 0x0008
+    ssNpcSetTexture #46 0x0009
+    ssNpcSetTexture #47 0x000A
+    ssNpcSetTexture #48 0x000B
+    ssNpcSetTexture #109 0x0005
+    ssNpcSetTexture #110 0x0006
+    ssNpcSetTexture #111 0x0007
+    ssNpcSetTexture #112 0x0008
+    ssNpcSetTexture #94 0x0009
     end
   endevent
   event 6 0x0002
-    ssCmd09 THIS #5
+    ssNpcSetTexture THIS #5
     end
   endevent
   event 6 0x0001
-    ssCmd09 THIS #6
+    ssNpcSetTexture THIS #6
     end
   endevent
   event 6 0x0000
-    ssCmd09 THIS #7
+    ssNpcSetTexture THIS #7
     end
   endevent
   event 6 0x0003
-    ssCmd09 THIS #8
+    ssNpcSetTexture THIS #8
     end
   endevent
   leftover 0x00000000

@@ -250,22 +250,21 @@ int32_t _LOSPointAlongAngleDirectionYXZ(void *los_arg)
 #undef los
 }
 /* SF3 unit: los_get_override_value | LOSGetOverrideValue */
-/* LOSGetOverrideValue: name is a GUESS (SF3 routine reading the value LOSOverride stores in mLosOverride[3]). */
+#include "sf3/main_names.h"
+/* LOSOverride stores the flag in the fourth word. */
 extern int mLosOverride[];
 
-int LOSGetOverrideValue(void)
+int LOSGetOverrideFlag(void)
 {
     return mLosOverride[3];
 }
 
 
 /* SF3 unit: los_copy_sorted_hits | LOSCopySortedHits */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
-/* LOSCopySortedHits: GUESSED name (SF3-only routine between iCobjRemove and CobjAddBulletCollisionBoxGobj, no SYPHON.MAP counterpart); globals losSortedCount/losHitsSorted as in los_process_hits.c. */
-
-/* GUESSED name: SF3-only routine (between iCobjRemove and CobjAddBulletCollisionBoxGobj, no SYPHON.MAP counterpart).
- * Copies up to six sorted LOS hits (losHitsSorted / losSortedCount, see los_process_hits.c), skipping hits closer
+/* Copies up to six sorted LOS hits (losHitsSorted / losSortedCount, see los_process_hits.c), skipping hits closer
  * than 2 units to the previous one, into a 40-byte-record list at +0x110 of the given result block. */
 typedef struct SfLosVec4 { int32_t x, y, z, w; } SfLosVec4;
 typedef struct SfLosSortedHit {
@@ -290,7 +289,7 @@ typedef struct SfLosHitList {
     SfLosHitRecord hits_110[6];
 } SfLosHitList;
 
-void LOSCopySortedHits(SfLosHitList *list)
+void LOSInfoCreate(SfLosHitList *list)
 {
     extern uint32_t losSortedCount;
     extern SfLosSortedHit *losHitsSorted[];
@@ -621,9 +620,10 @@ void TransformGobjFaceToWorld(SfTgFace *src, SfTgMatrix *matrix, SfTgFace *dst)
 }
 
 /* SF3 unit: los_setup_anim_face | iLOSSetupAnimFace */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
-/* iLOSSetupAnimFace: name is a GUESS (SF3 routine between TransformGobjFaceToWorld and GTELOSFinish; no SF2 counterpart of this size). Fills a 3- or 4-vertex animated face (count from the sign of the poly header word) with pointers into the vertex array using the poly's vertex indices. */
+/* Fills a 3- or 4-vertex animated face (count from the sign of the poly header word) with pointers into the vertex array using the poly's vertex indices. */
 
 typedef struct SfLosPolySrc {
     uint8_t *poly_00;
@@ -635,7 +635,7 @@ typedef struct SfLosAnimFaceOut {
     uint32_t *vertex_18[4];
 } SfLosAnimFaceOut;
 
-void iLOSSetupAnimFace(SfLosPolySrc *src, SfLosAnimFaceOut *face)
+void SectorPrimInfoToAnimFace(SfLosPolySrc *src, SfLosAnimFaceOut *face)
 {
     uint8_t *poly = src->poly_00;
     int32_t count = 3;
@@ -656,9 +656,10 @@ void iLOSSetupAnimFace(SfLosPolySrc *src, SfLosAnimFaceOut *face)
 }
 
 /* SF3 unit: gte_los_finish | GTELOSFinish */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
-/* GTELOSFinish: name is a GUESS by position and role (SF2's GTELOSFinish at the same place is 672 bytes; SF3 split the face setup into iLOSSetupAnimFace). Intersects the LOS line with every candidate window face, records hits in losHitArray (max 20) and finishes with LOSVerifyHits. Global names losWindowCount/losHitCount/losHitArray follow the SF2 MAP; losWindowList, losAnimFace, losGobjFace, losLine are guesses. */
+/* GTELOSFinish: name is a GUESS by position and role (SF2's GTELOSFinish at the same place is 672 bytes; SF3 split the face setup into SectorPrimInfoToAnimFace). Intersects the LOS line with every candidate window face, records hits in losHitArray (max 20) and finishes with LOSVerifyHits. Global names losWindowCount/losHitCount/losHitArray follow the SF2 MAP; losWindowList, losAnimFace, losGobjFace, losLine are guesses. */
 
 typedef struct SfLosWindow {
     uint8_t *poly_00;
@@ -692,7 +693,7 @@ void GTELOSFinish(uint8_t *los)
     extern SfLosFaceBuf losAnimFace;
     extern SfLosFaceBuf losGobjFace __asm__("tempAnimFace");
     extern uint8_t losLine[];
-    extern void iLOSSetupAnimFace(SfLosWindow *window, SfLosFaceBuf *face);
+    extern void SectorPrimInfoToAnimFace(SfLosWindow *window, SfLosFaceBuf *face);
     extern void TransformGobjFaceToWorld(SfLosFaceBuf *src, void *matrix, SfLosFaceBuf *dst);
     extern int32_t LOSGeometry_GetIntersectLine2AnimFacePlane(uint8_t *line, SfLosFaceBuf *face, int32_t *point, int32_t *normal);
     extern void LOSVerifyHits(uint8_t *los);
@@ -713,7 +714,7 @@ void GTELOSFinish(uint8_t *los)
         count = 3;
         if (*(int32_t *)poly < 0)
             count = 4;
-        iLOSSetupAnimFace(window, &losAnimFace);
+        SectorPrimInfoToAnimFace(window, &losAnimFace);
         if (window->gobj_08) {
             face->count_14 = count;
             TransformGobjFaceToWorld(&losAnimFace, *(void **)(window->gobj_08 + 0xC), face);

@@ -239,6 +239,7 @@ void iMovementUpdateLoop0_2(void)
 }
 
 /* SF3 unit: i_movement_update_loop1_0 | iMovementUpdateLoop1_0 */
+#include "sf3/main_names.h"
 /* iMovementUpdateLoop1_0: ported from SF2 src/recovered/sf2_sweep_round4.c (iMovementUpdateLoop1_0, SF2 0x80068C38, 220 bytes; SF2 main f7dc62a)
  * onto its normalized-shape SF3 twin. Name from the SF2 twin and the existing SF3 linker label. */
 #include "sf2/recovered.h"
@@ -247,7 +248,7 @@ void iMovementUpdateLoop0_2(void)
  * list and finishes a climb-down once its orientation exceeds 0x400. */
 void iMovementUpdateLoop1_0(void) {
     extern uint8_t *mMovementList;
-    extern void iPlayerClimbDownResetOrientationCallback(uint8_t *);
+    extern void iMovementGobj180Flip(uint8_t *);
     uint8_t *n;
     uint8_t *o;
     uint8_t *next;
@@ -264,7 +265,7 @@ void iMovementUpdateLoop1_0(void) {
         if (h != 0 && (*(int32_t *)(h + 0x40) & 0x10)) {
             a = *(int16_t *)(*(uint8_t **)(*(uint8_t **)(n + 8) + 0x24) + 0x72);
             if ((a < 0 ? -a : a) > 0x400) {
-                iPlayerClimbDownResetOrientationCallback(n);
+                iMovementGobj180Flip(n);
                 *(int32_t *)(h + 0x40) &= ~0x10;
             }
         }
@@ -1077,6 +1078,7 @@ next_face:
 }
 
 /* SF3 unit: i_movement_gobj_update_cas_after_display | iMovementGobjUpdateCASAfterDisplay */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
 /* iMovementGobjUpdateCASAfterDisplay (SF3 0x8006C324, 2352 bytes).
@@ -1125,7 +1127,7 @@ void iMovementGobjUpdateCASAfterDisplay(uint8_t *obj, uint8_t *move)
     extern uint8_t *gPlayerInfo, *gOtherPlayerInfo;
     extern uint8_t D_801223A8;
     extern int16_t particleTaserState;
-    extern void PlayerResetWeaponMode(void);
+    extern void PlayerReleaseTaserCB(void);
     extern int PlayerCleanupBeforeNastiness(char *);
     extern void LevelGameOverMsg(void);
     extern void CASRequestAction(int, int);
@@ -1169,7 +1171,7 @@ void iMovementGobjUpdateCASAfterDisplay(uint8_t *obj, uint8_t *move)
                 if (!D_801223A8) {
                     int limit = H(P(obj, 12), 266) - 192;
                     if (W(P(obj, 32), 228) == 23 && particleTaserState)
-                        EGSDisplayQueueInterrupt((SfAddress)PlayerResetWeaponMode, 1, 0);
+                        EGSDisplayQueueInterrupt((SfAddress)PlayerReleaseTaserCB, 1, 0);
                     if (H(P(obj, 12), 262) >= limit && !(uint8_t)imovementGobjIsFrozen(obj, move) &&
                         !testBit(STATE, 1) && !(FLAGS & 0x20000) && !BIT(34) && !BIT(36) &&
                         STATE[12] != 5)
@@ -2005,10 +2007,11 @@ void MovementGobjGetSetPositionCAS(int16_t id, int32_t action)
 
 
 /* SF3 unit: i_player_climb_down_reset_orientation_callback | iPlayerClimbDownResetOrientationCallback */
+#include "sf3/main_names.h"
 #include "sf2/recovered.h"
 /* Ported from SF2 src/recovered/sf2_i_player_climb_down_reset_orientation_callback.c; names from the SF2 SYPHON.MAP. */
 
-void iPlayerClimbDownResetOrientationCallback(uint8_t *movement)
+void iMovementGobj180Flip(uint8_t *movement)
 {
     struct vec4 { int x, y, z, w; };
     extern void EGSGeometryFIX_VectorGetAngleFromXZPlane(struct vec4 *, int *);

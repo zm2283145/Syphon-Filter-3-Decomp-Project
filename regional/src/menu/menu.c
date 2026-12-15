@@ -1,8 +1,9 @@
 /* SF3 unit: menu_briefing_entries | MenuFunction_063C0 */
+#include "sf3/menu_names.h"
 /* PAL member of src/recovered/menu_i_setup_objectives.c, adapted from SF2 overlay_sweep_round11.c (MIT). */
 #include <stdint.h>
 
-void MenuFunction_063C0(void)
+void iSetupBriefing(void)
 {
     typedef struct { int32_t a; int32_t *b; int32_t *c; } Ent;
     extern uint8_t *MenuGlobal_80117688;
@@ -296,6 +297,7 @@ void iChangeMap(int32_t item)
 }
 
 /* SF3 unit: menu_i_change_weapon | iChangeWeapon */
+#include "sf3/menu_peer_names.h"
 /* PAL menu-state layout. The original notes below describe the US source. */
 /* SF3 retail BIN/MENU.OVL +0x32A4: iChangeWeapon. Exact at its own bytes; the standalone .text adds 8 alignment zero bytes past the retail lease (padded row, flagged unowned_alignment_pad). */
 #include "sf2/recovered.h"
@@ -313,7 +315,7 @@ void iChangeWeapon(int32_t direction)
     extern char D_80146C34[];
     extern void iChangeGeneric(int32_t direction);
     extern void iDrawInstructions(int32_t which, int32_t detail);
-    extern int32_t MenuFunction_01F44(int32_t item);
+    extern int32_t iGetWeaponID(int32_t item);
     extern void WeaponMakeRoundsString(uint32_t player, int32_t weapon, char *text);
     extern int32_t TextReplaceString(int32_t string, char *text);
     extern int32_t TextAddPersistentString(char *text, void *font, int32_t x, int32_t y);
@@ -332,7 +334,7 @@ void iChangeWeapon(int32_t direction)
     iDrawInstructions(0, 4);
     if (direction == 0x7f)
         return;
-    weapon = MenuFunction_01F44(mCurItem);
+    weapon = iGetWeaponID(mCurItem);
     EGSDisplayAddSprite((uint8_t *)gTextCamera, sprites + mCurItem * 44);
     if (gWeaponInfo[weapon][0xd] != 0) {
         int32_t *handle;
@@ -795,10 +797,12 @@ void iMenuOptionVolumeChange(int32_t delta)
 }
 
 /* SF3 unit: menu_i_menu_set_option | iMenuSetOption */
+#include "sf3/menu_peer_names.h"
+#include "sf3/menu_names.h"
 /* PAL member of src/recovered/menu_i_menu_set_option.c; original US notes below. */
 #include "sf2/recovered.h"
 
-/* iMenuSetOption (SF2 twin): sound options item handler - deselects the current volume slider or redraws the stereo item, runs the generic item change and instruction line, then selects the new slider and plays its preview or redraws the stereo item. Renamed labels: MenuFunction_03AB4->MenuPauseAudio_3E1C, MenuGlobal_80114920->MenuGlobal_80117688. */
+/* iMenuSetOption (SF2 twin): sound options item handler - deselects the current volume slider or redraws the stereo item, runs the generic item change and instruction line, then selects the new slider and plays its preview or redraws the stereo item. Renamed labels: MenuFunction_03AB4->iMenuVolumeXA, MenuGlobal_80114920->MenuGlobal_80117688. */
 /* iMenuSetOption: Sound options item handler: deselects the current volume slider (restoring the music excite level) or redraws the stereo on/off item, runs the generic item change, shows the matching instruction line, then selects the new slider and plays its preview (sfx, music or XA) or redraws the stereo item. */
 void iMenuSetOption(int32_t button)
 {
@@ -808,12 +812,12 @@ void iMenuSetOption(int32_t button)
     extern uint8_t *MenuGlobal_80117688;
     extern void iMenuSetOnOffItem(struct MenuItem *item, int32_t on, int32_t redraw);
     extern void iMenuSelectSlider(uint8_t *slider, int32_t selected);
-    extern void MenuFunction_00458(void);
+    extern void iMenuVolumeMusicStop(void);
     extern void iChangeGeneric(int32_t item);
     extern void iDrawInstructions(int32_t which, int32_t count);
     extern void iMenuVolumeSfx(void);
-    extern void MenuFunction_03A6C(void);
-    extern void MenuPauseAudio_3E1C(void);
+    extern void iMenuVolumeMusic(void);
+    extern void iMenuVolumeXA(void);
     auto inline uint8_t *MenuSliders(void);
     inline uint8_t *MenuSliders(void)
     {
@@ -828,7 +832,7 @@ void iMenuSetOption(int32_t button)
         iMenuSelectSlider(&MenuSliders()[(mCurItem - 4) * 112], 0);
         if (snd_GetGlobalExcite() < 10)
             SysSetMusicExciteLevel(10);
-        MenuFunction_00458();
+        iMenuVolumeMusicStop();
         break;
     case 7:
         iMenuSetOnOffItem(item, (uint8_t)SysSoundGetStereoFlag(), 0);
@@ -852,10 +856,10 @@ void iMenuSetOption(int32_t button)
             iMenuVolumeSfx();
             break;
         case 5:
-            MenuFunction_03A6C();
+            iMenuVolumeMusic();
             break;
         case 6:
-            MenuPauseAudio_3E1C();
+            iMenuVolumeXA();
             break;
         }
         break;
@@ -1160,6 +1164,7 @@ void iSetupWeapon(void)
 }
 
 /* SF3 unit: menu_menu_apply_selection_21c8 | MenuApplySelection_21C8 */
+#include "sf3/menu_names.h"
 /* PAL menu-state layout. The original notes below describe the US source. */
 /* SF3 retail BIN/MENU.OVL +0x21C8. Name is a guess (callback passed by MENU+0x22A8). */
 #include "sf2/recovered.h"
@@ -1176,7 +1181,7 @@ extern int32_t MenuCallee_2168(int32_t index);
 extern void MenuNative_8006606C(uint8_t *actor, int32_t value, int32_t mode);
 extern void MenuCallee_1890(int32_t message, int32_t a, int32_t b, int32_t c);
 
-void MenuApplySelection_21C8(void)
+void iSelectWeapon(void)
 {
     int32_t selection = menuLevelTable_8014FE08[menuSelection_8014F980 * 2 + 1];
     uint8_t *actor = menuPlayerActor_8012D79C;
@@ -1193,17 +1198,18 @@ void MenuApplySelection_21C8(void)
 }
 
 /* SF3 unit: menu_menu_function_05500 | MenuFunction_05500 */
+#include "sf3/menu_peer_names.h"
 /* PAL builds: the same routine as src/recovered/menu_menu_function_05500.c with the menu-state offsets that moved
  * in the PAL releases written as base + delta. SF3_PAL_MENU_DELTA_A (0x28C, all PAL)
  * shifts fields from 0x3B00, SF3_PAL_MENU_DELTA_B (language dependent) the fields from
  * 0x6C74 on; SF3_PAL_MENU_FIRST_OPTION_ID is the first option id. Values per build:
  * regional/overlay_sources.json. */
-/* SF3 retail BIN/MENU.OVL +0x56CC: MenuFunction_05500. Ported from the SF2 recovered
+/* SF3 retail BIN/MENU.OVL +0x56CC: iMapLoadingDone. Ported from the SF2 recovered
  * src/recovered/overlay_menu_round75.c (zm2283145/Syphon-Filter-2-Decomp-Project, MIT);
  * name from SF2 (prototype SYPHON.MAP where available). */
 #include "sf2/recovered.h"
 
-void MenuFunction_05500(void)
+void iMapLoadingDone(void)
 {
     extern SfAddress menuPool_80122720;
     extern SfAddress menuBase_80117688;

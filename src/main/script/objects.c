@@ -58,19 +58,23 @@ void ssGobjDamage(int16_t index, int32_t damage)
 }
 
 /* SF3 unit: script_gobj_radar_blink | ssGobjRadarBlink */
+#include "sf3/main_names.h"
 #include "sf3/script.h"
 
-/* SF3 version of the SF2 prototype ssGobjRadarBlink (SF2 calls
- * ObjectSetBlinkingRadar); the 0x800453F8 callee name is a guess. */
-void ObjectSetBlinkingRadarOn(uint16_t index);
+/* The clear call retained the SF2 setter's relocation name. */
+#ifdef SF_PS1_MATCHING
+void ObjectClearBlinkingRadar(uint16_t index) __asm__("ObjectSetBlinkingRadar");
+#else
+void ObjectClearBlinkingRadar(uint16_t index);
+#endif
 void ObjectSetBlinkingRadar(uint16_t index);
 
 void ssGobjRadarBlink(uint16_t index, uint32_t on)
 {
     if (on) {
-        ObjectSetBlinkingRadarOn(index);
-    } else {
         ObjectSetBlinkingRadar(index);
+    } else {
+        ObjectClearBlinkingRadar(index);
     }
 }
 

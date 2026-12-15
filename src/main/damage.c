@@ -310,7 +310,7 @@ void iDamageShowParticle(int32_t id, SfIdsGobj *gobj, int32_t kind, int32_t *pos
     extern SfIdsVec D_8010D664;
     extern uint8_t D_8012263C;
     extern int rand(void);
-    extern void ParticleStartImpactSpray(int32_t id, int32_t target, int32_t *pos, SfIdsVec *normal);
+    extern void ParticleHitGobj(int32_t id, int32_t target, int32_t *pos, SfIdsVec *normal);
     extern void EGSDisplayRegisterHMDDamage(SfIdsAnim *anim, int32_t bone, SfIdsVec *dir, void *pos, int32_t mode);
     extern int32_t WhichBoneIsHit(SfIdsAnim *anim, SfIdsVec *dir, int8_t **bones, int32_t *count);
     extern void NPCSoundGobj(int32_t sound, int32_t id, int32_t *pos, int32_t volume);
@@ -364,7 +364,7 @@ void iDamageShowParticle(int32_t id, SfIdsGobj *gobj, int32_t kind, int32_t *pos
             back.x = -normal->x;
             back.y = -normal->y;
             back.z = -normal->z;
-            ParticleStartImpactSpray(id, -1, pos, &back);
+            ParticleHitGobj(id, -1, pos, &back);
             if (gameObjectsInfo[gobj->id].kind == 111 && gobj->health->pending >= gobj->health->hp) {
                 ParticleWood(pos, normal, 128);
             }
@@ -386,7 +386,7 @@ void iDamageShowParticle(int32_t id, SfIdsGobj *gobj, int32_t kind, int32_t *pos
             bonePt.y = -bonePt.y;
             EGSDisplayRegisterHMDDamage(gobj->anim, tbl.b[D_8012263C & 3], &aim, &bonePt, 0);
             D_8012263C++;
-            ParticleStartImpactSpray(id, gobj->id, &hit.x, normal);
+            ParticleHitGobj(id, gobj->id, &hit.x, normal);
             break;
         }
         if ((id == gPlayerInfo->id || (gMultiPlayerFlag && id == sf_gPlayer2Info->id)) && shooter->joy->sniper != 0) {
@@ -405,7 +405,7 @@ void iDamageShowParticle(int32_t id, SfIdsGobj *gobj, int32_t kind, int32_t *pos
                 }
                 bits >>= 1;
             }
-            ParticleStartImpactSpray(id, gobj->id, pos, normal);
+            ParticleHitGobj(id, gobj->id, pos, normal);
             break;
         }
         /* FORCED (publisher r10): duplicate alias - shooter already holds gGobjArray[id]; from = shooter is not exact. */
@@ -436,7 +436,7 @@ void iDamageShowParticle(int32_t id, SfIdsGobj *gobj, int32_t kind, int32_t *pos
         } else {
             EGSDisplayRegisterHMDDamage(gobj->anim, bone, &dir, &bonePos, 0);
         }
-        ParticleStartImpactSpray(id, gobj->id, &bonePos.x, normal);
+        ParticleHitGobj(id, gobj->id, &bonePos.x, normal);
         break;
     case 23:
         NPCSoundGobj(1, id, pos, 0x640);
@@ -449,7 +449,7 @@ void iDamageShowParticle(int32_t id, SfIdsGobj *gobj, int32_t kind, int32_t *pos
         if (!gMultiPlayerFlag) {
             ParticleHitFlakJacket(id, gobj->id, pos, normal);
         } else {
-            ParticleStartImpactSpray(id, gobj->id, pos, normal);
+            ParticleHitGobj(id, gobj->id, pos, normal);
         }
         break;
     case 4:

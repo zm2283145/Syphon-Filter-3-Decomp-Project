@@ -609,7 +609,7 @@ typedef struct AgVec { int32_t vx, vy, vz, pad; } AgVec; typedef struct AgSVec {
  * renumbers the excluded weapon kinds (0x13/0x14 -> 0x1D/0x1E, 0x16/0x17 -> 0x1F/0x20) and relocates the globals. */
 #include <stdint.h>
 
-int32_t AnimationClassifyAimStance(uint8_t *ctx)
+int32_t iAnimateGobjAimPrepare(uint8_t *ctx)
 {
     auto inline uint32_t iBitArrayTestBits(uint32_t *bits, int32_t index)
     {
@@ -764,7 +764,7 @@ int32_t AnimationClassifyAimStance(uint8_t *ctx)
 void AnimateProcess(int32_t mode)
 {
     extern volatile uint8_t mAnimateAimListInfo[];
-    extern int32_t AnimationClassifyAimStance(uint8_t *);
+    extern int32_t iAnimateGobjAimPrepare(uint8_t *);
     extern void LOSGetGobjLOSTestPoint(uint8_t *, int32_t *);
     extern void PlayerEdgeGrabWithLeftHand(char *);
     extern void iAnimateGobjAim(uint8_t *);
@@ -820,7 +820,7 @@ void AnimateProcess(int32_t mode)
                     LOSGetGobjLOSTestPoint(ENTRY_PTR(24),
                                            (int32_t *)(mAnimateAimListInfo + offset + 24));
                 }
-                ready = (uint8_t)AnimationClassifyAimStance(record);
+                ready = (uint8_t)iAnimateGobjAimPrepare(record);
                 if (ready != (uint32_t)one)
                     goto processed;
                 if (!ENTRY_BYTE(8)) {

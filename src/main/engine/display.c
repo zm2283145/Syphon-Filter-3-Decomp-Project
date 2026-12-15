@@ -1972,7 +1972,7 @@ void func_80013AF0(int32_t a);
 void func_8009B56C(Pair *in, Out *out);
 uint8_t func_8001896C(Out *out, int32_t a, int32_t b);
 void func_8001FD38(Obj *o, int32_t a);
-uint16_t DisplayDrawObjectTable(uint8_t mode, int32_t arg) {
+uint16_t iSubdivideLoop(uint8_t mode, int32_t arg) {
     uint8_t *start = GsOUT_PACKET_P;
     Pair in;
     Out out;
@@ -2008,21 +2008,25 @@ uint16_t DisplayDrawObjectTable(uint8_t mode, int32_t arg) {
     return (uint32_t)(GsOUT_PACKET_P - start) / 40;
 }
 /* SF3 unit: egs_display_fog_sort | EGSDisplayFogSort */
-/* EGSDisplayFogSort: name is a GUESS (SF3 routine between EGSDisplaySortFogScrim and FogFlashlightOff); it runs
- * the fog sort pass (iEGSDisplayFogSortPass @80014054, guessed name) for both passes and formats a debug string. */
+#include "sf3/main_names.h"
+#ifdef SF_PS1_MATCHING
+#undef iSubdivideLoop
+#define iSubdivideLoop iEGSDisplayFogSortPass
+#endif
+/* Camera flag 0x10 suppresses the second subdivision pass. */
 #include <stdint.h>
 extern uint8_t gCameraArray[];
 extern int32_t gFogDebugEnable;
 extern char gFogDebugText[8];
 extern char gFogDebugFormat[8];
-extern void iEGSDisplayFogSortPass(int pass, uint8_t *camera);
+extern void iSubdivideLoop(int pass, uint8_t *camera);
 extern int sprintf(char *, const char *, ...);
 
-void EGSDisplayFogSort(void)
+void EGSDisplaySubdividePolys(void)
 {
-    iEGSDisplayFogSortPass(1, gCameraArray);
+    iSubdivideLoop(1, gCameraArray);
     if (!(*(uint16_t *)(gCameraArray + 6) & 0x10)) {
-        iEGSDisplayFogSortPass(0, gCameraArray);
+        iSubdivideLoop(0, gCameraArray);
     }
     if (gFogDebugEnable) {
         sprintf(gFogDebugText, gFogDebugFormat);
@@ -2043,6 +2047,7 @@ void FogFlashlightOff(void)
 }
 
 /* SF3 unit: egs_display_sort | EGSDisplaySort */
+#include "sf3/main_names.h"
 #include <stdint.h>
 #include "sf3/scratchpad.h"
 
@@ -2050,10 +2055,10 @@ void FogFlashlightOff(void)
  * SF2 claude-match-main as sf2_egs_display_sort.c; REMAINING-US twin SF2 proto 0x80013F5C, probable 0.70); the existing SF3 name map in
  * config/shared_functions.json already gives "EGSDisplaySort": "0x800142F4". Same call sequence as SF2 (interrupt queue, work base,
  * flashlight list, texture animations, per-camera monitor lists / OT clear / projection / view / fog / ambient / iEGSDisplaySort /
- * wash-out / IR light, fog scrim with the random fog flashlight, scratchpad-stack EGSDisplayFogSort call, packet count, buffer swap,
+ * wash-out / IR light, fog scrim with the random fog flashlight, scratchpad-stack EGSDisplaySubdividePolys call, packet count, buffer swap,
  * IR image re-link, movie path, frame-rate VSync wait). SF3 differences: no gSysInfo test, two extra frame resets.
  * Written from the SF2 logic for SF3; the SF2 empty asm barrier is not used.
- * ORIGINAL INLINE ASM: the scratchpad stack switch around the EGSDisplayFogSort call (ENTER/LEAVE asm strings from sf3/scratchpad.h; the call
+ * ORIGINAL INLINE ASM: the scratchpad stack switch around the EGSDisplaySubdividePolys call (ENTER/LEAVE asm strings from sf3/scratchpad.h; the call
  * itself is C), words 0x80014CB4-0x80014CC4 and 0x80014CCC-0x80014CD4.
  * FORCED: 4 constructs (row forced_match; 3 added by the publisher in round 8 after removal tests, marked FORCED (publisher r8)): duplicate-alias local 'lv' for the IR image record (retail keeps a second copy of the
  * record pointer in s7 for the in-loop mark reload; without it 'movie' is not spilled and the routine is 3,264 B (local/r20/esn0.c); re-reading the record through
@@ -2157,7 +2162,7 @@ extern void EGSDisplayFlashlightParams(uint32_t *light, int32_t a, int32_t b, in
 extern void EGSDisplayFlashlightOn(uint32_t *light);
 extern void FogFlashlightOff(void);
 extern void EGSDisplayQueueInterrupt(void (*fn)(void), int32_t a, int32_t b);
-extern void EGSDisplayFogSort(void);
+extern void EGSDisplaySubdividePolys(void);
 extern int32_t VSync(int32_t mode);
 extern int32_t DrawSync(int32_t mode);
 extern int32_t rand(void);
@@ -2354,7 +2359,7 @@ int32_t EGSDisplaySort(uint8_t run, int32_t tick)
 #ifdef SF_PS1_MATCHING
         __asm__ volatile (SF_SCRATCHPAD_STACK_ENTER_ASM); /* original inline asm: scratchpad stack switch */
 #endif
-        EGSDisplayFogSort();
+        EGSDisplaySubdividePolys();
 #ifdef SF_PS1_MATCHING
         __asm__ volatile (SF_SCRATCHPAD_STACK_LEAVE_ASM); /* original inline asm: restore the saved SP */
 #endif

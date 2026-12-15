@@ -27,6 +27,7 @@ void PlayerChangeSniperWpnCAS(short id)
         SniperSetMode(gobj, 1);
 }
 /* SF3 unit: player_reload_cas | PlayerReloadCAS */
+#include "sf3/main_names.h"
 #include <stdint.h>
 
 /* PlayerReloadCAS: SF2 SYPHON.MAP name by position (PlayerChangeSniperWpnCAS area: PlayerReloadCAS, PlayerReinit;
@@ -38,7 +39,7 @@ void PlayerReloadCAS(int16_t id, int32_t event)
 {
     extern uint8_t **gGobjArrayP __asm__("gGobjArray");
     extern void WeaponPlayReloadSndCASAnimCB(short id, int unused, int empty);
-    extern uint8_t SniperModeHasNoZoomScope(uint8_t *owner);
+    extern uint8_t SniperWeaponCanReload(uint8_t *owner);
     extern uint8_t WeaponReload(uint8_t *gobj, int weapon);
     extern void CASRequestAction(int16_t id, int32_t action);
     uint8_t *gobj = gGobjArrayP[id];
@@ -49,7 +50,7 @@ void PlayerReloadCAS(int16_t id, int32_t event)
         WeaponPlayReloadSndCASAnimCB(id, 100, 1);
         return;
     }
-    if (SniperModeHasNoZoomScope(gobj)) {
+    if (SniperWeaponCanReload(gobj)) {
         special = 0;
         if (weapon == 16 || weapon == 24 || weapon == 27)
             special = 1;
@@ -521,8 +522,8 @@ void MultiPlayerIRLensFlare(void *source, uint8_t on, int32_t offset, int32_t id
     }
 }
 /* SF3 unit: player_get_joystick_from_game_camera | PlayerGetJoystickFromGameCamera PlayerResetWeaponMode */
-/* PlayerGetJoystickFromGameCamera: name from the SF2 prototype SYPHON.MAP. PlayerResetWeaponMode (next routine,
- * no SF2 counterpart) is a GUESSED name. PlayerInfo layout is a guess (SF3 record is 1428 bytes). */
+#include "sf3/main_names.h"
+/* PlayerGetJoystickFromGameCamera: name from the SF2 prototype SYPHON.MAP. PlayerInfo layout is a guess (SF3 record is 1428 bytes). */
 #include <stdint.h>
 typedef struct { uint8_t *gobj; uint8_t pad4[240]; int32_t joystick; void *camera; uint8_t pad252[1176]; } PlayerInfo;
 extern PlayerInfo gPlayerInfo[];
@@ -542,7 +543,7 @@ int PlayerGetJoystickFromGameCamera(void *camera)
     return 0;
 }
 
-void PlayerResetWeaponMode(void)
+void PlayerReleaseTaserCB(void)
 {
     if (!gMultiPlayerFlag) {
         WeaponTaser(gPlayerInfo[0].gobj, 0);

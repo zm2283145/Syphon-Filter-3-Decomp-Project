@@ -233,12 +233,15 @@ int32_t iCardWaitForCompletion(void)
 }
 
 /* SF3 unit: title_card_write_file | iCardWriteFile */
+#ifdef SF_PS1_MATCHING
+#define iSaveFailed iTitleOpenWindowB
+#endif
 #include "sf3/recovered.h"
 
 extern int32_t iCardWaitForCompletion(void);
 extern void iTitlePushMode(int);
 extern void iOperationPush(int);
-extern void iTitleOpenWindowB(void);
+extern void iSaveFailed(void);
 extern void (*mCardFailedCallback)(void);
 extern void iTitleRestart(void);
 
@@ -249,7 +252,7 @@ void iCardWriteFile(int ready)
         iTitlePushMode(5);
         iOperationPush(3);
         iOperationPush(7);
-        mCardFailedCallback = iTitleOpenWindowB;
+        mCardFailedCallback = iSaveFailed;
     } else {
         iTitleRestart();
     }

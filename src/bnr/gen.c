@@ -1,4 +1,5 @@
 /* SF3 unit: obj_gen_dispatch | SF3ObjGenDispatch */
+#include "sf3/main_names.h"
 /* Adapted from SF2 src/recovered/bnr_obj_gen.c, OBJ_GEN_Dispatch.
  *
  * MIT License
@@ -45,7 +46,7 @@ void SF3ObjGenDispatch(uint8_t *message)
     extern uint8_t *linkedObject;
     extern int32_t linkIndex, steadyTicks;
     extern int16_t D_80122046;
-    extern uint8_t ssLinkedGobjActive, ssScriptFlag;
+    extern uint8_t ssTankEnabled, ssTankReady;
     extern void EGSDisplayAddAnim(void *, void *);
     extern void MovementGobjRequestTeleport(void);
     extern void movementExecuteResetFunction_ByRotation(void (*callback)(void), uint8_t *, Vec *, int32_t);
@@ -88,8 +89,8 @@ void SF3ObjGenDispatch(uint8_t *message)
         int32_t distance;
         register Vec *pointPtr GEN_REGISTER("$17");
         register Vec *directionPtr GEN_REGISTER("$18");
-        ssScriptFlag = 0;
-        if (!ssLinkedGobjActive)
+        ssTankReady = 0;
+        if (!ssTankEnabled)
             return;
         {
             register int start GEN_REGISTER("$4") = 0;
@@ -206,7 +207,7 @@ void SF3ObjGenDispatch(uint8_t *message)
         facing.y = -150;
         facing.z += delta.z;
         if (steadyTicks > 20)
-            ssScriptFlag = 1;
+            ssTankReady = 1;
         EGSFrameSetOrientation(FRAME(gobj), 0, &facing, 0);
         EGSFrameUpdateHierarchy(FRAME(gobj));
 #undef FRAME

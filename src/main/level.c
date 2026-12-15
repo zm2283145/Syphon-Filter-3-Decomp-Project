@@ -193,27 +193,30 @@ int LevelDoEOL(uint8_t force)
     return 0;
 }
 /* SF3 unit: level_empty_stub | sf3_level_restart_fourth_call_view */
-/* sf3_level_restart_fourth_call_view: name is a GUESS kept from the linker symbol other SF3 entries use
- * (empty routine with a 16-byte frame between LevelMissionCenterMsg and LevelDoRestart). */
-void sf3_level_restart_fourth_call_view(void)
+#include "sf3/main_names.h"
+#include <stdint.h>
+
+/* The restart path still passes zero, but retail no longer stores a flag. */
+void LevelSetMidiFlag(uint32_t value)
 {
     int unused[4];
 }
 
 
 /* SF3 unit: level_restart | LevelDoRestart */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
 void sf3_level_restart_first_call_view(void);
 void sf3_level_restart_second_call_view(void);
-void sf3_level_restart_fourth_call_view(uint32_t value);
+void LevelSetMidiFlag(uint32_t value);
 
 void LevelDoRestart(void)
 {
     sf3_level_restart_first_call_view();
     sf3_level_restart_second_call_view();
     InterfaceForceOff(0, 0);
-    sf3_level_restart_fourth_call_view(0);
+    LevelSetMidiFlag(0);
     SysHalt(3);
 }
 
@@ -483,19 +486,16 @@ void LevelCheckpointMsg(void)
 
 
 /* SF3 unit: level_objective_fail | LevelObjectiveFail */
+#include "sf3/main_names.h"
 #include <stdint.h>
 #include <stddef.h>
 
-/* LevelObjectiveFail: name as already used by the script objective operation (SF2 prototype
- * SYPHON.MAP). Marks an objective as failed while the player is alive and the mission is still
- * running: shows the objective message, sets the objective's failed bits (adding it to the enabled
- * sets first when needed), clears the linked parameter bit, centres the message for a time that
- * grows with its length and, unless the mission is over or the player is dying/in state 6, shows
- * the checkpoint message and creates a continue. Field names are guesses. */
+/* Script operation 4 completes an objective. Operation 3 sets the separate
+ * failure bit. Completion can create a checkpoint if the player is alive. */
 typedef struct {
     uint32_t word_00;
-    uint32_t failed_04;
-    uint32_t word_08;
+    uint32_t completed_04;
+    uint32_t failed_08;
     uint32_t enabled_0c;
     uint32_t word_10;
     uint32_t word_14;
@@ -531,7 +531,7 @@ extern void LevelMissionCenterMsg(char *msg, int time, int flag);
 extern void LevelCheckpointMsg(void);
 extern void SaveCreateContinue(void);
 
-void LevelObjectiveFail(int16_t objective)
+void LevelObjectiveComplete(int16_t objective)
 {
     extern SfPlayerGobj *gPlayerGobj[] __asm__("gPlayerInfo");
     extern uint8_t gMissionFailedFar[] __asm__("gMissionFailed");
@@ -549,14 +549,14 @@ void LevelObjectiveFail(int16_t objective)
     if (gObjectives == NULL)
         return;
     bit = 1 << objective;
-    if ((gObjectives->failed_04 & bit) || !(gObjectives->word_14 & bit))
+    if ((gObjectives->completed_04 & bit) || !(gObjectives->word_14 & bit))
         return;
     if (!(gObjectives->enabled_0c & bit)) {
         gObjectives->enabled_0c |= bit;
         gObjectives->word_10 |= bit;
         gObjectives->word_14 |= bit;
     }
-    gObjectives->failed_04 |= bit;
+    gObjectives->completed_04 |= bit;
     if (mLevelObjectives.parameter[objective] != -1 && mLevelObjectives.parameterOn[objective] && gObjectives != NULL)
         gObjectives->parameters_20 &= ~(1 << mLevelObjectives.parameter[objective]);
     time = strlen(msg) * 2 + 24;
@@ -572,6 +572,7 @@ void LevelObjectiveFail(int16_t objective)
 
 
 /* SF3 unit: level_check_objectives | LevelCheckObjectives */
+#include "sf3/main_names.h"
 /* LevelCheckObjectives: ported from SF2 src/recovered/sf2_sweep_round10.c (SF2 0x8002E0D4, 912 bytes; SF2 main 666d24b)
  * onto its normalized-shape SF3 0x8002EBC4 twin; SF3 grows the per-objective type,
  * game-object-type and destroyed arrays to 11 entries (type 0x54, gobjType 0x6A, destroyed 0x80), moves the
@@ -624,7 +625,7 @@ void LevelCheckObjectives(uint8_t *gobj, int32_t kind, int32_t destroyed) {
     extern void StringInteractObjectsRemaining();
     extern void LevelCheckpointMsg();
     extern void SaveCreateContinue();
-    extern void LevelObjectiveFail();
+    extern void LevelObjectiveComplete();
 #define L mLevelObjectives
     int32_t i;
     int32_t obj;
@@ -654,7 +655,7 @@ void LevelCheckObjectives(uint8_t *gobj, int32_t kind, int32_t destroyed) {
                     SaveCreateContinue();
                 }
             } else if (!L.noFail[i] && gObjectives && (gObjectives->active & (1 << obj))) {
-                LevelObjectiveFail((int16_t)obj);
+                LevelObjectiveComplete((int16_t)obj);
             }
             return;
         }
@@ -663,7 +664,7 @@ void LevelCheckObjectives(uint8_t *gobj, int32_t kind, int32_t destroyed) {
     for (obj = 0; obj < n; obj++) {
         if (L.type[obj] == kind && (L.gobjType[obj] == gtype || L.gobjType[obj] == -1)
             && L.destroyed[obj] == (uint8_t)destroyed && gObjectives && (gObjectives->active & (1 << obj))) {
-            LevelObjectiveFail((int16_t)obj);
+            LevelObjectiveComplete((int16_t)obj);
             return;
         }
     }
@@ -844,10 +845,11 @@ void *LevelGetMenuHogHeader(void)
     return gLevelMenuHogHeader;
 }
 /* SF3 unit: level_get_menu_default | LevelGetMenuDefault */
-/* LevelGetMenuDefault (name is a GUESS; SF3-only routine): returns the constant 704. It sits between
- * LevelGetMenuHogHeader and CameraActivate; earlier rounds gave it the LevelGetMenuHogHeader name by position, but the SF2
- * LevelGetMenuHogHeader (lw v0,gp; jr ra) is byte-identical to the SF3 routine just before it (0x8002F2EC). */
-int LevelGetMenuDefault(void)
+#ifdef SF_PS1_MATCHING
+#define LevelGetDeathLandDistance LevelGetMenuDefault
+#endif
+/* iCollisionGobjUpdateFallState uses this threshold on landing. */
+int LevelGetDeathLandDistance(void)
 {
     return 704;
 }

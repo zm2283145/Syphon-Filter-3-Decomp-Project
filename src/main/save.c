@@ -629,10 +629,11 @@ int32_t SaveIsPlayerVirginal(void)
 }
 
 /* SF3 unit: save_clear_data | SaveClearData */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 #include "save_sizes.inc"
 
-/* SF3-only routine (no SF2 prototype counterpart between SaveIsPlayerVirginal and iShadowGetColor). Name is a GUESS: clears mSolData (6864), mPlayerData (176), mLevelData (8624) with EGSMiscMemset plus two gp save words (sf3_save_word_2728 / sf3_save_word_2020, guessed names). */
+/* Clear mSolData (6864), mPlayerData (176), mLevelData (8624) with EGSMiscMemset plus two gp save words (sf3_save_word_2728 / sf3_save_word_2020, guessed names). */
 
 extern uint32_t mSolData[];
 extern uint32_t mPlayerData[];
@@ -640,7 +641,7 @@ extern uint32_t mLevelData[];
 extern uint32_t sf3_save_word_2728;
 extern int32_t sf3_save_word_2020;
 
-void SaveClearData(void)
+void SaveNewGame(void)
 {
     EGSMiscMemset(mSolData, 0, SAVE_SLOT_COUNT * SAVE_PLAYER_BYTES);
     EGSMiscMemset(mPlayerData, 0, SAVE_PLAYER_BYTES);

@@ -57,24 +57,26 @@ uint8_t iShadowGetColor(uint8_t *gobj, uint8_t *color)
     return 0;
 }
 /* SF3 unit: gobj_display_sort_depth | GobjDisplaySortDepth */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
-/* SF3-only routine (no SF2 prototype counterpart). Name is a GUESS: sort depth = view depth*3/16 + EGSDisplayHMDSortOffset, clamped by GobjClampByInfoField2 when the gobj has an info record. Compiled with gcc-2.7.2-psx. */
+/* sort depth = view depth*3/16 + EGSDisplayHMDSortOffset, clamped by CollisionGobjLimitSortZByFaceBelow when the gobj has an info record. Compiled with gcc-2.7.2-psx. */
 
-int32_t GobjClampByInfoField2(uint8_t *gobj, int32_t value, int32_t offset);
+int32_t CollisionGobjLimitSortZByFaceBelow(uint8_t *gobj, int32_t value, int32_t offset);
 
-int32_t GobjDisplaySortDepth(const uint8_t *camera, uint8_t *gobj, uint8_t *view)
+int32_t iShadowDetermineSortZ(const uint8_t *camera, uint8_t *gobj, uint8_t *view)
 {
     int16_t offset = EGSDisplayHMDSortOffset(camera, *(uint8_t **)(gobj + 8));
     int32_t depth = *(int32_t *)(view + 8) * 3 / 16 + offset;
     if (gobj && *(uint8_t **)(gobj + 0x0c) && *(uint8_t **)(*(uint8_t **)(gobj + 0x0c) + 0x160))
-        depth = GobjClampByInfoField2(gobj, depth, -1);
+        depth = CollisionGobjLimitSortZByFaceBelow(gobj, depth, -1);
     return depth;
 }
 /* SF3 unit: shadow_build_and_add_polys | iShadowBuildAndAddPolys */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
-/* iShadowBuildAndAddPolys: SYPHON.MAP name by position and shape (SF2 counterpart 396 B: same four-vertex z test, EGSDisplayBuildPoly4FT with a stacked texture record and mode 2, flag 0x02 at poly+19, sort depth at poly+8, EGSDisplayAddPoly). SF3 adds the gobj argument for GobjDisplaySortDepth and stores the camera at poly+52. Texture record field names are guesses. */
+/* iShadowBuildAndAddPolys: SYPHON.MAP name by position and shape (SF2 counterpart 396 B: same four-vertex z test, EGSDisplayBuildPoly4FT with a stacked texture record and mode 2, flag 0x02 at poly+19, sort depth at poly+8, EGSDisplayAddPoly). SF3 adds the gobj argument for iShadowDetermineSortZ and stores the camera at poly+52. Texture record field names are guesses. */
 
 typedef struct SfShadowVertex {
     int32_t x;
@@ -98,7 +100,7 @@ typedef struct SfShadowTexture {
 
 extern void EGSDisplayBuildPoly4FT(uint8_t *packet, int32_t xy0, int32_t xy1, int32_t xy3, int32_t xy2, uint32_t color,
                                    SfShadowTexture *texture, int32_t mode);
-extern int32_t GobjDisplaySortDepth(const uint8_t *camera, uint8_t *gobj, uint8_t *view);
+extern int32_t iShadowDetermineSortZ(const uint8_t *camera, uint8_t *gobj, uint8_t *view);
 
 int32_t iShadowBuildAndAddPolys(uint8_t *camera, uint8_t *gobj, uint8_t *poly, uint8_t *view, SfShadowVertex *v,
                                 int32_t unused, uint8_t *color)
@@ -118,7 +120,7 @@ int32_t iShadowBuildAndAddPolys(uint8_t *camera, uint8_t *gobj, uint8_t *poly, u
                                v[2].x - (v[2].y << 16), ((color[2] >> 2) << 16) + ((color[1] >> 2) << 8) + (color[0] >> 2),
                                &tex, 2);
         poly[19] |= 2;
-        *(int16_t *)(poly + 8) = GobjDisplaySortDepth(camera, gobj, view);
+        *(int16_t *)(poly + 8) = iShadowDetermineSortZ(camera, gobj, view);
         EGSDisplayAddPoly(camera, poly + 4);
         *(uint8_t **)(poly + 52) = camera;
         result = 1;
@@ -428,10 +430,10 @@ uint8_t iShadowCalculateVertices(void *objArg, void *centerArg, void *pointsArg,
 }
 
 /* SF3 unit: shadow_build_slot | iShadowBuildSlot */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
-/* iShadowBuildSlot is a descriptive name shared with the SF2 reconstruction.
- * It transforms the four shadow vertices and submits their polygons. */
+/* Transform the four shadow vertices and submit their polygons. */
 typedef struct SfShadowVertex {
     int32_t x;
     int32_t y;
@@ -446,7 +448,7 @@ extern void EGSDisplayTransformWorldToScreen(SfShadowVertex *in, SfShadowVertex 
 extern int32_t iShadowBuildAndAddPolys(uint8_t *camera, uint8_t *gobj, uint8_t *poly, uint8_t *view, SfShadowVertex *v,
                                        int32_t count, uint8_t *color);
 
-uint8_t iShadowBuildSlot(uint8_t *camera, uint8_t *gobj, uint8_t *poly, int32_t count)
+uint8_t iShadowAdd(uint8_t *camera, uint8_t *gobj, uint8_t *poly, int32_t count)
 {
     SfShadowVertex center;
     SfShadowVertex view;
@@ -509,9 +511,10 @@ void iShadowRemove(SfPolyOwner *owner)
     }
 }
 /* SF3 unit: shadow_is_in_front_of_camera | iShadowIsInFrontOfCamera */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
-/* iShadowIsInFrontOfCamera: SYPHON.MAP name by position and role (SF2 counterpart between iShadowCalculateVertices and iShadowAdd: camera-position minus light-position dot light normal). SF3 rewrote it: first RotTrans of the light position (reject when behind, z <= 0), then the sign of (light - camera) . normal. The light record is gobj->12->344 (+374 normal, +392 position); the double stores of the negated Y components and the stored dot product come from the stacked vector locals. */
+/* iShadowIsInFrontOfAndFacingCamera: SYPHON.MAP name by position and role (SF2 counterpart between iShadowCalculateVertices and iShadowAdd: camera-position minus light-position dot light normal). SF3 rewrote it: first RotTrans of the light position (reject when behind, z <= 0), then the sign of (light - camera) . normal. The light record is gobj->12->344 (+374 normal, +392 position); the double stores of the negated Y components and the stored dot product come from the stacked vector locals. */
 
 typedef struct SfShVec {
     int32_t x;
@@ -529,7 +532,7 @@ typedef struct SfShSVec {
 
 extern void RotTrans(SfShSVec *in, SfShVec *out, int32_t *flag);
 
-uint8_t iShadowIsInFrontOfCamera(uint8_t **camera, uint8_t *gobj)
+uint8_t iShadowIsInFrontOfAndFacingCamera(uint8_t **camera, uint8_t *gobj)
 {
     uint8_t *light = *(uint8_t **)(*(uint8_t **)(gobj + 12) + 344);
     SfShVec pos;
@@ -569,14 +572,15 @@ uint8_t iShadowIsInFrontOfCamera(uint8_t **camera, uint8_t *gobj)
     return 0;
 }
 /* SF3 unit: gobj_get_view_z | GobjGetViewZ */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
-/* SF3-only routine (no SF2 prototype counterpart). Name is a GUESS: RotTrans of the gobj position with Y negated, returns the transformed Z. Compiled with gcc-2.7.2-psx. */
+/* RotTrans of the gobj position with Y negated, returns the transformed Z. Compiled with gcc-2.7.2-psx. */
 
 typedef struct { int32_t vx, vy, vz, pad; } SfVector;
 typedef struct { int16_t vx, vy, vz, pad; } SfSVector;
 
-int32_t GobjGetViewZ(uint8_t *unused, uint8_t *gobj)
+int32_t iShadowCalculateGobjScreenZ(uint8_t *unused, uint8_t *gobj)
 {
     extern int32_t RotTrans(SfSVector *v0, SfVector *v1, int32_t *flag);
     SfVector pos;
@@ -592,9 +596,15 @@ int32_t GobjGetViewZ(uint8_t *unused, uint8_t *gobj)
     return out.vz;
 }
 /* SF3 unit: shadow_add | iShadowAdd */
+#include "sf3/main_names.h"
+#ifdef SF_PS1_MATCHING
+#undef iShadowAdd
+#define iShadowInitSlot iShadowAdd
+#endif
 #include "sf3/recovered.h"
 
-/* iShadowAdd: SYPHON.MAP name (SF2 iShadowAdd's front half: null gobj / info / light checks, the gobj model flag 0x08 test and iShadowIsInFrontOfCamera). SF3 split SF2's iShadowAdd: this part records the gobj and its GobjGetViewZ depth in the 60-byte shadow slot; the vertex/colour/poly stage moved to 0x800B1A64, which iShadowAddIfSlotAvailable calls separately. */
+/* SF2's iShadowAdd combined two stages. SF3 records the object and depth
+ * here, then calls iShadowAdd separately to build the polygons. */
 
 typedef struct SfShadow60 {
     uint8_t *gobj_00;
@@ -602,31 +612,26 @@ typedef struct SfShadow60 {
     int32_t depth_38;
 } SfShadow60;
 
-extern uint8_t iShadowIsInFrontOfCamera(uint8_t *camera, uint8_t *gobj);
-extern int32_t GobjGetViewZ(uint8_t *camera, uint8_t *gobj, SfShadow60 *shadow);
+extern uint8_t iShadowIsInFrontOfAndFacingCamera(uint8_t *camera, uint8_t *gobj);
+extern int32_t iShadowCalculateGobjScreenZ(uint8_t *camera, uint8_t *gobj, SfShadow60 *shadow);
 
-uint8_t iShadowAdd(uint8_t *camera, uint8_t *gobj, SfShadow60 *shadow)
+uint8_t iShadowInitSlot(uint8_t *camera, uint8_t *gobj, SfShadow60 *shadow)
 {
     if (gobj != NULL && *(uint8_t **)(gobj + 12) != NULL && *(uint8_t **)(*(uint8_t **)(gobj + 12) + 344) != NULL
-        && !(*(*(uint8_t **)(gobj + 8) + 8) & 8) && iShadowIsInFrontOfCamera(camera, gobj)) {
+        && !(*(*(uint8_t **)(gobj + 8) + 8) & 8) && iShadowIsInFrontOfAndFacingCamera(camera, gobj)) {
         shadow->gobj_00 = gobj;
-        shadow->depth_38 = GobjGetViewZ(camera, gobj, shadow);
+        shadow->depth_38 = iShadowCalculateGobjScreenZ(camera, gobj, shadow);
         return 1;
     }
     return 0;
 }
 /* SF3 unit: shadow_add_if_slot_available | iShadowAddIfSlotAvailable */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
-/* iShadowAddIfSlotAvailable: SYPHON.MAP name by position (SF2 counterpart, same 276 bytes); callee 0x800B1A64 authored name iShadowBuildSlot. */
+/* Both players share six slots. Draw only the slots filled for this camera. */
 
-/* iShadowAddIfSlotAvailable (SYPHON.MAP name by position: the MAP routine between iShadowRemove and ShadowProcess;
- * ShadowProcess calls it once per player with a running slot count). Sets up the world-to-screen transform, offers
- * every gobj on mShadowRequestList to iShadowAdd while fewer than 6 of the mShadowPool slots are used, then runs the
- * build stage (retail 0x800AEEF8, authored name iShadowBuildSlot, mode 4) for each slot filled by this call. The
- * retail body (276 bytes) is larger than the prototype's (124). */
-
-void iShadowAddIfSlotAvailable(SfAddress camera, int32_t *slot)
+void iShadowProcessCamera(SfAddress camera, int32_t *slot)
 {
     typedef struct SfShadow60 {
         SfAddress gobj_00;
@@ -640,27 +645,32 @@ void iShadowAddIfSlotAvailable(SfAddress camera, int32_t *slot)
     extern SfShadow60 mShadowPool[];
     extern SfShadowRequest *mShadowRequestList;
     extern void EGSDisplaySetupTransformWorldToScreen(void);
-    extern uint8_t iShadowAdd(SfAddress camera, SfAddress gobj, SfShadow60 *shadow);
-    extern void iShadowBuildSlot(SfAddress camera, SfAddress gobj, SfShadow60 *shadow, int32_t mode);
+#ifdef SF_PS1_MATCHING
+    extern uint8_t iShadowInitSlot(SfAddress, SfAddress, SfShadow60 *) __asm__("iShadowAdd");
+#else
+    extern uint8_t iShadowInitSlot(SfAddress, SfAddress, SfShadow60 *);
+#endif
+    extern void iShadowAdd(SfAddress camera, SfAddress gobj, SfShadow60 *shadow, int32_t mode);
     SfShadowRequest *req;
     int32_t i;
     int32_t first = *slot;
 
     EGSDisplaySetupTransformWorldToScreen();
     for (req = mShadowRequestList; req; req = req->next_08) {
-        if (*slot < 6 && iShadowAdd(camera, req->gobj_00, &mShadowPool[*slot]))
+        if (*slot < 6 && iShadowInitSlot(camera, req->gobj_00, &mShadowPool[*slot]))
             (*slot)++;
     }
     for (i = first; i < *slot; i++) {
         SfShadow60 *sh = &mShadowPool[i];
-        iShadowBuildSlot(camera, sh->gobj_00, sh, 4);
+        iShadowAdd(camera, sh->gobj_00, sh, 4);
     }
 }
 
 /* SF3 unit: shadow_process | ShadowProcess */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
-/* ShadowProcess: SF3 counterpart of the SF2 prototype SYPHON.MAP ShadowProcess (same call shape: remove all 6 mShadowPool shadows, add the player shadows through iShadowAddIfSlotAvailable, second player when gMultiPlayerFlag, then EGSListFlush(&mShadowRequestList)); SF3 body is shorter (180 vs 220 bytes), callee names from the SF2 MAP by the same correspondence. */
+/* ShadowProcess: SF3 counterpart of the SF2 prototype SYPHON.MAP ShadowProcess (same call shape: remove all 6 mShadowPool shadows, add the player shadows through iShadowProcessCamera, second player when gMultiPlayerFlag, then EGSListFlush(&mShadowRequestList)); SF3 body is shorter (180 vs 220 bytes), callee names from the SF2 MAP by the same correspondence. */
 
 typedef struct SfShadow60 {
     uint8_t opaque_00[60];
@@ -671,7 +681,7 @@ extern uint8_t gPlayerInfo[];
 extern uint8_t gMultiPlayerFlag_far[];
 extern SfAddress mShadowRequestList;
 extern void iShadowRemove(SfShadow60 *shadow);
-extern void iShadowAddIfSlotAvailable(SfAddress gobj, int32_t *slot);
+extern void iShadowProcessCamera(SfAddress gobj, int32_t *slot);
 
 void ShadowProcess(void)
 {
@@ -682,9 +692,9 @@ void ShadowProcess(void)
         iShadowRemove(&mShadowPool[i]);
     gobj = **(SfAddress **)(gPlayerInfo + 0xF8);
     i = 0;
-    iShadowAddIfSlotAvailable(gobj, &i);
+    iShadowProcessCamera(gobj, &i);
     if (gMultiPlayerFlag_far[0])
-        iShadowAddIfSlotAvailable(**(SfAddress **)(gPlayerInfo + 0x594 + 0xF8), &i);
+        iShadowProcessCamera(**(SfAddress **)(gPlayerInfo + 0x594 + 0xF8), &i);
     EGSListFlush(&mShadowRequestList);
 }
 /* SF3 unit: shadow_calculate_projection_matrix | ShadowCalculateProjectionMatrix */
@@ -786,12 +796,13 @@ void ShadowCalculateProjectionMatrixTranslation(const uint8_t *shadow,
 }
 
 /* SF3 unit: shadow_set_color | sf_shadow_set_color */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
 /* Ported from the SF2 repository source (src/recovered/shadow_set_color.c, SF2 retail 0x800AF980); names from the SF2 SYPHON.MAP. */
 
-/* Authored name: retail-only shadow helper (no SYPHON.MAP counterpart); sets the shadow colour and its code byte. */
-void sf_shadow_set_color(uint8_t *gobj, uint8_t *color, int32_t code)
+/* Set the shadow colour and its code byte. */
+void ShadowSetColor(uint8_t *gobj, uint8_t *color, int32_t code)
 {
     typedef struct { uint8_t r, g, b, cd; } SfColor;
     uint8_t *shadow;

@@ -2309,9 +2309,10 @@ void iGameCameraUpdateTargetOffsetAngle(uint8_t *cam)
 }
 
 /* SF3 unit: sf3_rotation_ease_update | sf3_rotation_ease_update */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
-/* sf3_rotation_ease_update 0x80037B98 (1020 bytes + 4-byte pad): no SF2/SF1 name; fresh C from the SF3
+/* iGameCameraScrimUpdateMotion 0x80037B98 (1020 bytes + 4-byte pad): no SF2/SF1 name; fresh C from the SF3
  * disassembly (copilot round 10). Its only caller is 0x80038648. Eases a 12-bit Euler rotation block at
  * owner+0x1330: steps the goal toward the destination over `steps` frames (wrapping each axis to
  * [-0x800, 0x800]), computes the clamped acceleration toward the goal (which retail leaves unused), then
@@ -2371,7 +2372,7 @@ static inline void sfClamp(int32_t *out, int32_t v, int32_t lim)
     else *out = v;
 }
 
-void sf3_rotation_ease_update(SfCrCam *cam)
+void iGameCameraScrimUpdateMotion(SfCrCam *cam)
 {
     SfCrRot *r = &cam->rot;
     int32_t d[4];
@@ -2420,12 +2421,12 @@ void sf3_rotation_ease_update(SfCrCam *cam)
 }
 
 /* SF3 unit: i_game_camera_hard_mode_message_cb | iGameCameraHardModeMessageCB */
+#include "sf3/main_names.h"
 #include <stdint.h>
 
-/* iGameCameraHardModeMessageCB (name is a GUESS: SF3-only routine with no SF2 SYPHON.MAP counterpart; its address is
- * stored by a level overlay as a callback). On hard difficulty and for levels below 19 it shows string 0 of the
+/* On hard difficulty and for levels below 19 it shows string 0 of the
  * string table as an interface message (time 80). */
-void iGameCameraHardModeMessageCB(void)
+void SolScriptCamDone(void)
 {
     extern uint8_t gDifficultyHard;
     extern int16_t gSysInfo;

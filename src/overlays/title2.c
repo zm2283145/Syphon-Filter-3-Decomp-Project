@@ -43,6 +43,7 @@ void iReinitMpInfo(void)
 }
 
 /* SF3 unit: title2_window_reveal_009b8 | Title2Function_009B8 */
+#include "sf3/title2_names.h"
 /* SF3 USA retail TITLE2 +0x9B8..+0xC9C: complete mode-15 window reveal.
  * The dispatcher at +0x17F4 calls this entry separately from +0xC9C.
  * On its first step it builds 21 border pieces and a 28-by-19 line grid,
@@ -66,7 +67,7 @@ extern void EGSDisplayAddPoly(void *, uint8_t *);
 extern void InterfaceAnimateBorder(int32_t, int32_t, uint32_t *, uint32_t *);
 extern void InterfaceAnimateGrid(int32_t, int32_t, int32_t, uint32_t *);
 
-uint8_t Title2Function_009B8(uint8_t start, int32_t step)
+uint8_t AnimateMiniScreen(uint8_t start, int32_t step)
 {
     uint8_t *line = Title2InterfaceBuffer + 0xCCC;
     uint8_t *frame, *packets;
@@ -140,6 +141,7 @@ uint8_t Title2Function_009B8(uint8_t start, int32_t step)
 }
 
 /* SF3 unit: title2_window_reveal_00c9c | Title2Function_00C9C */
+#include "sf3/title2_names.h"
 #include <stdint.h>
 
 extern uint8_t *Title2InterfaceBuffer;
@@ -156,7 +158,7 @@ extern void EGSDisplayAddPoly(void *, uint8_t *);
 extern void InterfaceAnimateBorder(int32_t, int32_t, uint32_t *, uint32_t *);
 extern void InterfaceAnimateGrid(int32_t, int32_t, int32_t, uint32_t *);
 
-uint8_t Title2Function_00C9C(uint8_t start, int32_t step)
+uint8_t AnimateTwoPlayerScreen(uint8_t start, int32_t step)
 {
     uint8_t *line = Title2InterfaceBuffer + 0xCCC;
     uint8_t *frame, *packets, *interface;
@@ -244,13 +246,14 @@ uint8_t Title2Function_00C9C(uint8_t start, int32_t step)
 }
 
 /* SF3 unit: title2_window_animate_01064 | Title2Function_01064 */
+#include "sf3/title2_names.h"
 #include "sf2/recovered.h"
 
-/* SF3 retail BIN/TITLE2.OVL +0x1064 (940 bytes): Title2Function_01064. Placeholder offset name. Title mode 13
+/* SF3 retail BIN/TITLE2.OVL +0x1064 (940 bytes): AnimateTallyScreen. Title mode 13
  * window animator: on start builds the frame/line styles and the grid lines, then the four highlight lines; on
  * close deletes them; every step animates the border and grid and sizes the highlight box. Called from
- * Title2Function_0160C (title2_window_reveal_160c.c). */
-uint8_t Title2Function_01064(uint8_t start, int32_t step)
+ * iAnimateMemCardScreen (title2_window_reveal_160c.c). */
+uint8_t AnimateTallyScreen(uint8_t start, int32_t step)
 {
     extern uint8_t *Title2InterfaceBuffer;
     extern uint8_t *mData;
@@ -342,12 +345,13 @@ uint8_t Title2Function_01064(uint8_t start, int32_t step)
 }
 
 /* SF3 unit: title2_animate_level | AnimateLevel */
-/* SF3 retail BIN/TITLE2.OVL +0x1410: AnimateLevel. Exact at its own bytes; the standalone .text adds 4 alignment zero bytes past the retail lease (padded row, flagged unowned_alignment_pad). */
+#include "sf3/title2_names.h"
+/* SF3 retail BIN/TITLE2.OVL +0x1410: iAnimateLevel. Exact at its own bytes; the standalone .text adds 4 alignment zero bytes past the retail lease (padded row, flagged unowned_alignment_pad). */
 #include "sf2/recovered.h"
 
 /* SF3 port of SF2 src/recovered/overlay_sweep_round9.c (AnimateLevel, SF2 637040a). SF3 interface lines at gInterface+0xCCC/+0xCE4 (SF2 +0xCC8/+0xCE0) and frame packets at mData+0x17CE0 (SF2 +0x19CB4); same C as TITLE AnimateLevel. Renamed SF2-address labels: D_8014BC88->D_80150DB0, D_80157388->D_8015D228, D_801578F8->D_8015D738, D_80157E68->D_8015DC48, TitleCallee_800621C4->TitleCallee_80064664, TitleCallee_800623B8->TitleCallee_80064858. */
-/* AnimateLevel: Title level-select panel animation: builds or deletes the two frame lines and animates the border and grid. */
-uint8_t AnimateLevel(uint8_t start, int32_t step)
+/* iAnimateLevel: Title level-select panel animation: builds or deletes the two frame lines and animates the border and grid. */
+uint8_t iAnimateLevel(uint8_t start, int32_t step)
 {
     extern int32_t EGSDisplayAddPoly(uint8_t *display, uint8_t *object);
     /* gInterface read as a one-element array (retail keeps its address in a saved register). */
@@ -394,6 +398,7 @@ uint8_t AnimateLevel(uint8_t start, int32_t step)
 }
 
 /* SF3 unit: title2_window_reveal_160c | Title2Function_0160C Title2Function_017F4 iSetSelection */
+#include "sf3/title2_names.h"
 /* SF3 retail BIN/TITLE2.OVL +0x160C..0x195C: the title window reveal
  * animator, its title-mode dispatcher and iSetSelection, linked as one
  * 848-byte .text. */
@@ -411,12 +416,16 @@ extern void Title2Native_80064858(uint32_t *line, int32_t cols, int32_t rows, in
                                   int32_t dx, int32_t dy, int32_t w, int32_t h);
 extern void InterfaceAnimateBorder(int32_t step, int32_t total, uint32_t *frame, uint32_t *line);
 extern void InterfaceAnimateGrid(int32_t step, int32_t cols, int32_t rows, uint32_t *line);
-extern uint8_t Title2Function_009B8(uint8_t start, int32_t step);
-extern uint8_t Title2Function_00C9C(uint8_t start, int32_t step);
-extern uint8_t Title2Function_01064(uint8_t start, int32_t step);
-extern uint8_t Title2Function_01410(uint8_t start, int32_t step);
+extern uint8_t AnimateMiniScreen(uint8_t start, int32_t step);
+extern uint8_t AnimateTwoPlayerScreen(uint8_t start, int32_t step);
+extern uint8_t AnimateTallyScreen(uint8_t start, int32_t step);
+#ifdef SF_PS1_MATCHING
+#undef iAnimateLevel
+#define iAnimateLevel Title2Function_01410
+#endif
+extern uint8_t iAnimateLevel(uint8_t start, int32_t step);
 
-uint8_t Title2Function_0160C(uint8_t start, int32_t step)
+uint8_t iAnimateMemCardScreen(uint8_t start, int32_t step)
 {
     uint8_t *iface = Title2InterfaceBuffer;
     uint8_t *line = iface + 3276;
@@ -445,17 +454,17 @@ uint8_t Title2Function_0160C(uint8_t start, int32_t step)
     return 1;
 }
 
-uint8_t Title2Function_017F4(uint8_t start, int32_t step)
+uint8_t AnimateTitleMode2(uint8_t start, int32_t step)
 {
     if (mTitleMode == 8)
-        return Title2Function_00C9C(start, step);
+        return AnimateTwoPlayerScreen(start, step);
     if (mTitleMode == 9)
-        return Title2Function_01410(start, step);
+        return iAnimateLevel(start, step);
     if (mTitleMode == 13)
-        return Title2Function_01064(start, step);
+        return AnimateTallyScreen(start, step);
     if (mTitleMode == 15)
-        return Title2Function_009B8(start, step);
-    return Title2Function_0160C(start, step);
+        return AnimateMiniScreen(start, step);
+    return iAnimateMemCardScreen(start, step);
 }
 
 void iSetSelection(int32_t index, int32_t x, int32_t y, int32_t w, int32_t h)
@@ -474,11 +483,12 @@ void iSetSelection(int32_t index, int32_t x, int32_t y, int32_t w, int32_t h)
 }
 
 /* SF3 unit: title2_function_0195c | Title2Function_0195C iKillCursor */
+#include "sf3/title2_names.h"
 /* SF3 retail BIN/TITLE2.OVL +0x195C and +0x1BAC, linked as one 688-byte .text.
  * Neither routine has an SF1/SF2 source; both are written from the retail
- * disassembly. Title2Function_0195C is named by file offset; iKillCursor
+ * disassembly. iRunSelection is named by file offset; iKillCursor
  * keeps the name the existing TITLE2 rows already link at 0x801524FC.
- * Title2Function_0195C steps selection rectangle `index` toward its target
+ * iRunSelection steps selection rectangle `index` toward its target
  * (snapping once within one step) and writes the four packed corner words.
  * iKillCursor clears that rectangle, retargets it to zero with iSetSelection
  * and steps it once. */
@@ -505,7 +515,7 @@ extern void iSetSelection(int32_t index, int32_t x, int32_t y, int32_t w, int32_
 
 #define SF_ABS(v) ((v) < 0 ? -(v) : (v))
 
-void Title2Function_0195C(int32_t index)
+void iRunSelection(int32_t index)
 {
     SfTitleSelRect *current = &mTitleSelection.current[index];
     SfTitleSelRect *target = &mTitleSelection.target[index];
@@ -561,17 +571,18 @@ void iKillCursor(int32_t index)
     *a = 0;
     *b = 0;
     iSetSelection(index, 0, 0, 0, 0);
-    Title2Function_0195C(index);
+    iRunSelection(index);
 }
 
 /* SF3 unit: title2_function_01c0c | Title2Function_01C0C */
+#include "sf3/title2_names.h"
 #include "title_card.inc"
-/* SF3 retail BIN/TITLE2.OVL +0x1C0C..+0x1F7C: Title2Function_01C0C (880 bytes); its .text is exactly the retail allocation. */
+/* SF3 retail BIN/TITLE2.OVL +0x1C0C..+0x1F7C: iDrawInstructions (880 bytes); its .text is exactly the retail allocation. */
 #include "sf2/recovered.h"
 
 /* TITLE2 counterpart of TitleFunction_00D10.
  * Renamed labels: D_80150B60->D_80150E48. */
-void Title2RebuildQueryWindows(void)
+void iDrawInstructions(void)
 {
     extern TitleCardData *mData;
     extern uint32_t mTitleMode;
@@ -944,7 +955,8 @@ void iTitleStart(void)
 }
 
 /* SF3 unit: title2_title2shutdown_2760 | Title2Shutdown_2760 */
-/* SF3 retail BIN/TITLE2.OVL +0x2760. Name is a guess (no SF1/SF2 counterpart identified). */
+#include "sf3/title2_names.h"
+/* SF3 retail BIN/TITLE2.OVL +0x2760. */
 #include "sf2/recovered.h"
 
 extern uint8_t *mData;
@@ -956,7 +968,7 @@ extern void Title2Native_80026E94(uint8_t *data);
 extern void Title2Callee_1F7C(void);
 extern void Title2Native_80015D50(void);
 
-void Title2Shutdown_2760(void)
+void iTitleStop(void)
 {
     Title2Native_801482B0();
     Title2Native_800129C8(title2Pool_80122720, title2Entries_8015E2D8);
@@ -989,7 +1001,8 @@ void Title2SaveFinished_27E0(void)
 }
 
 /* SF3 unit: title2_title2card_check_2c08 | Title2CardCheck_2C08 */
-/* SF3 retail BIN/TITLE2.OVL +0x2C08. Name is a guess: memory-card operation check; on
+#include "sf3/title2_names.h"
+/* SF3 retail BIN/TITLE2.OVL +0x2C08. Memory-card operation check; on
  * failure retries through the stored callback up to ten times, then restarts the title
  * and shows the card query. Returns 1 when the operation succeeded. */
 #include "sf2/recovered.h"
@@ -1001,7 +1014,7 @@ extern void iOperationFlush(void);
 extern void iTitleRestart(void);
 extern void iQuery(void *text, int32_t a, int32_t b, int32_t c);
 
-int32_t Title2CardCheck_2C08(void)
+int32_t iVerifyFileBuffers(void)
 {
     void (*retry)(int32_t);
     if (!Title2Native_80101E50(mData + 4, mData + 0x4004, *(int32_t *)(mData + 0x9A84))) {
@@ -1021,48 +1034,56 @@ int32_t Title2CardCheck_2C08(void)
 }
 
 /* SF3 unit: title2_title2show_query_2cd4 | Title2ShowQuery_2CD4 */
-/* SF3 retail BIN/TITLE2.OVL +0x2CD4. Name is a guess (no SF1/SF2 counterpart identified). */
+#include "sf3/title2_names.h"
+/* SF3 retail BIN/TITLE2.OVL +0x2CD4. */
 #include "sf2/recovered.h"
 
 extern void *title2QueryText_8015E91C;
 extern void iQuery(void *text, int32_t a, int32_t b, int32_t c);
 
-void Title2ShowQuery_2CD4(void)
+void iLoadFailed(void)
 {
     iQuery(title2QueryText_8015E91C, 1, 0, 0);
 }
 
 /* SF3 unit: title2_title2show_query_2d04 | Title2ShowQuery_2D04 */
-/* SF3 retail BIN/TITLE2.OVL +0x2D04. Name is a guess (no SF1/SF2 counterpart identified). */
+#include "sf3/title2_names.h"
+/* SF3 retail BIN/TITLE2.OVL +0x2D04. */
 #include "sf2/recovered.h"
 
 extern void *title2QueryText_8015E920;
 extern void iQuery(void *text, int32_t a, int32_t b, int32_t c);
 
-void Title2ShowQuery_2D04(void)
+void iSaveFailed(void)
 {
     iQuery(title2QueryText_8015E920, 1, 0, 0);
 }
 
 /* SF3 unit: title2_title2push_mode_query_2d34 | Title2PushModeQuery_2D34 */
-/* SF3 retail BIN/TITLE2.OVL +0x2D34. Name is a guess (no SF1/SF2 counterpart identified). */
+#include "sf3/title2_names.h"
+/* SF3 retail BIN/TITLE2.OVL +0x2D34. */
 #include "sf2/recovered.h"
 
 extern void *title2QueryText_8015E8E8;
 extern void iTitlePushMode(int32_t mode);
-extern int32_t Title2Check_2C08(void);
+#ifdef SF_PS1_MATCHING
+#undef iVerifyFileBuffers
+#define iVerifyFileBuffers Title2Check_2C08
+#endif
+extern int32_t iVerifyFileBuffers(void);
 extern void Title2QueryCallback_27E0(void);
 extern void iQuery(void *text, int32_t a, int32_t b, void (*callback)(void));
 
-void Title2PushModeQuery_2D34(void)
+void iSaveComplete(void)
 {
     iTitlePushMode(5);
-    if (Title2Check_2C08()) {
+    if (iVerifyFileBuffers()) {
         iQuery(title2QueryText_8015E8E8, 1, 1, Title2QueryCallback_27E0);
     }
 }
 
 /* SF3 unit: title2_load_settings_complete | Title2LoadSettingsComplete */
+#include "sf3/title2_names.h"
 /* Adapted from SF2 src/recovered/overlay_sweep_round12.c and SF3 title_i_load_settings_complete.c.
  *
  * MIT License
@@ -1098,7 +1119,7 @@ void Title2PushModeQuery_2D34(void)
 #define SETTINGS_REG(reg)
 #define SETTINGS_KEEP(x) ((void)0)
 #endif
-void Title2LoadSettingsComplete(void)
+void iLoadSettingsComplete(void)
 {
     extern int bcmp();
     extern void SysSoundSetMasterVolume();
@@ -1204,7 +1225,8 @@ void Title2LoadSettingsComplete(void)
 }
 
 /* SF3 unit: title2_title2start_card_operation_3088 | Title2StartCardOperation_3088 */
-/* SF3 retail BIN/TITLE2.OVL +0x3088. Name is a guess: prepares the memory-card file
+#include "sf3/title2_names.h"
+/* SF3 retail BIN/TITLE2.OVL +0x3088. Prepares the memory-card file
  * operation (name template, size 256, block 512, retry callback = itself) and queues
  * operation 2 with its completion/failure handlers. */
 #include "sf2/recovered.h"
@@ -1214,26 +1236,27 @@ extern int32_t title2SaveName_80150ED4[];
 extern void *title2OperationDone_8015CCDC;
 extern void *title2OperationFail_8015CCE0;
 extern void iOperationPush(int32_t operation);
-extern void Title2LoadSettingsComplete(void);
-extern void Title2ShowQuery_2CD4(void);
+extern void iLoadSettingsComplete(void);
+extern void iLoadFailed(void);
 extern void *memcpy(void *destination, const void *source, uint32_t size);
 
-void Title2StartCardOperation_3088(int32_t start)
+void iLoadSettings(int32_t start)
 {
     if (start) {
         int32_t *name = (int32_t *)(mData + 0x9A38);
         memcpy(name, title2SaveName_80150ED4, 21);
         *(int32_t *)(mData + 0x9A84) = 256;
         *(int32_t *)(mData + 0x9A88) = 512;
-        *(void (**)(int32_t))(mData + 0x9A8C) = Title2StartCardOperation_3088;
+        *(void (**)(int32_t))(mData + 0x9A8C) = iLoadSettings;
         iOperationPush(2);
-        title2OperationDone_8015CCDC = Title2LoadSettingsComplete;
-        title2OperationFail_8015CCE0 = Title2ShowQuery_2CD4;
+        title2OperationDone_8015CCDC = iLoadSettingsComplete;
+        title2OperationFail_8015CCE0 = iLoadFailed;
     }
 }
 
 
 /* SF3 unit: title2_save_settings_3178 | iSaveSettings */
+#include "sf3/title2_names.h"
 /* SF3 retail BIN/TITLE2.OVL +0x3178: iSaveSettings, a 928-byte .text.
  * Name from the SF2 overlay manifest; no SF1/SF2 source, written from the
  * retail disassembly. */
@@ -1275,8 +1298,8 @@ extern void *memcpy(void *destination, const void *source, uint32_t size);
 extern void iQuery(int32_t query, int32_t type, int32_t unused,
                    void (*callback)(int32_t choice));
 extern void iOperationPush(int32_t operation);
-extern void Title2ShowQuery_2D04(void);
-extern void Title2PushModeQuery_2D34(void);
+extern void iSaveFailed(void);
+extern void iSaveComplete(void);
 
 void iSaveSettings(int32_t start)
 {
@@ -1337,16 +1360,17 @@ void iSaveSettings(int32_t start)
         if (exists) {
             iOperationPush(3);
             iOperationPush(7);
-            mCardFailedCallback = Title2ShowQuery_2D04;
+            mCardFailedCallback = iSaveFailed;
         } else {
             iOperationPush(4);
         }
-        mCardSuccessCallback = Title2PushModeQuery_2D34;
+        mCardSuccessCallback = iSaveComplete;
     }
 }
 
 /* SF3 unit: title2_title2continue_save_3518 | Title2ContinueSave_3518 */
-/* SF3 retail BIN/TITLE2.OVL +0x3518. Name is a guess (no SF1/SF2 counterpart identified). */
+#include "sf3/title2_names.h"
+/* SF3 retail BIN/TITLE2.OVL +0x3518. */
 #include "sf2/recovered.h"
 
 extern uint8_t *mData;
@@ -1360,7 +1384,7 @@ extern void iTitlePopMode(void);
 extern void iTitleRestart(void);
 extern void iQuery(void *text, int32_t a, int32_t b, void (*callback)(void));
 
-void Title2ContinueSave_3518(void)
+void iLoadGameComplete(void)
 {
     if (Title2Native_800B0B88(mData + 4)) {
         int32_t level = Title2Native_800B0BE0(mData + 4);
@@ -1380,7 +1404,8 @@ void Title2ContinueSave_3518(void)
 
 
 /* SF3 unit: title2_title2start_card_load_35c4 | Title2StartCardLoad_35C4 */
-/* SF3 retail BIN/TITLE2.OVL +0x35C4. Name is a guess: prepares the memory-card file
+#include "sf3/title2_names.h"
+/* SF3 retail BIN/TITLE2.OVL +0x35C4. Prepares the memory-card file
  * operation (name template, size from 0x80122024, block 512, retry callback = itself) and queues
  * operation 2 with its completion/failure handlers. */
 #include "sf2/recovered.h"
@@ -1390,33 +1415,34 @@ extern int32_t title2SaveName_80150ED4[];
 extern void *title2OperationDone_8015CCDC;
 extern void *title2OperationFail_8015CCE0;
 extern void iOperationPush(int32_t operation);
-extern void Title2ContinueSave_3518(void);
+extern void iLoadGameComplete(void);
 extern int32_t title2CardSize_80122024;
-extern void Title2ShowQuery_2CD4(void);
+extern void iLoadFailed(void);
 extern void *memcpy(void *destination, const void *source, uint32_t size);
 
-void Title2StartCardLoad_35C4(int32_t start)
+void iLoadGame(int32_t start)
 {
     if (start) {
         int32_t *name = (int32_t *)(mData + 0x9A38);
         memcpy(name, title2SaveName_80150ED4, 21);
         *(int32_t *)(mData + 0x9A84) = title2CardSize_80122024;
         *(int32_t *)(mData + 0x9A88) = 512;
-        *(void (**)(int32_t))(mData + 0x9A8C) = Title2StartCardLoad_35C4;
+        *(void (**)(int32_t))(mData + 0x9A8C) = iLoadGame;
         iOperationPush(2);
-        title2OperationDone_8015CCDC = Title2ContinueSave_3518;
-        title2OperationFail_8015CCE0 = Title2ShowQuery_2CD4;
+        title2OperationDone_8015CCDC = iLoadGameComplete;
+        title2OperationFail_8015CCE0 = iLoadFailed;
     }
 }
 
 
 
 /* SF3 unit: title2_function_036b8 | Title2Function_036B8 */
+#include "sf3/title2_names.h"
 #include "title_card.inc"
-/* SF3 retail BIN/TITLE2.OVL +0x36B8..+0x37C4: Title2Function_036B8 (268 bytes); the assembler pads its .text to 272 (4 unowned alignment bytes, flagged on the row). */
+/* SF3 retail BIN/TITLE2.OVL +0x36B8..+0x37C4: iCardToSjis (268 bytes); the assembler pads its .text to 272 (4 unowned alignment bytes, flagged on the row). */
 #include "sf2/recovered.h"
 
-#define ENCODE_CARD_TITLE Title2EncodeCardTitle
+#define ENCODE_CARD_TITLE iCardToSjis
 #include "title_encode_card_title.inc"
 
 /* SF3 unit: title2_i_card_format | iCardFormat */
@@ -1453,16 +1479,17 @@ void iCardFormat(int proceed)
 }
 
 /* SF3 unit: title2_function_03928 | Title2Function_03928 */
+#include "sf3/title2_names.h"
 #include "title_card.inc"
-/* SF3 retail BIN/TITLE2.OVL +0x3928..+0x3AAC: Title2Function_03928 (388 bytes); the assembler pads its .text to 400 (12 unowned alignment bytes, flagged on the row). */
+/* SF3 retail BIN/TITLE2.OVL +0x3928..+0x3AAC: iCardCreateFile (388 bytes); the assembler pads its .text to 400 (12 unowned alignment bytes, flagged on the row). */
 #include "sf2/recovered.h"
 
 /* SF2 counterpart: title_0369C.
  * Renamed labels: D_8014BF04->D_8015106C, D_801566F8->D_8015C7E8, D_801568F8->D_8015C9E8,
  * D_801587DC->D_8015E8E0, D_80158870->D_8015E974, func_801447C4->func_80148FC4,
- * func_80144DA8->func_801495A8, func_8014ED7C->Title2Function_036B8,
- * iTitleQueryString107->Title2ShowQuery_2D04. */
-void Title2BeginCardSave(int32_t confirmed)
+ * func_80144DA8->func_801495A8, func_8014ED7C->iCardToSjis,
+ * iTitleQueryString107->iSaveFailed. */
+void iCardCreateFile(int32_t confirmed)
 {
     extern TitleCardData *mData;
     extern char titleCardFileTemplate[];
@@ -1473,7 +1500,7 @@ void Title2BeginCardSave(int32_t confirmed)
     extern TitleCardIcon title2SettingsIcon;
     extern void (*mCardFailedCallback)(void);
     extern int32_t strcmp(const char *a, const char *b);
-    extern int32_t Title2EncodeCardTitle(char *ascii, uint16_t *title);
+    extern int32_t iCardToSjis(char *ascii, uint16_t *title);
     extern uint8_t iCardWaitForCompletion(void);
     extern int32_t func_801495A8(int32_t a, uint8_t *name, int32_t blocks);
     extern int32_t iCardCheckError(int32_t error);
@@ -1481,7 +1508,7 @@ void Title2BeginCardSave(int32_t confirmed)
     extern void func_80148FC4(int32_t a, uint8_t *name, TitleCardIcon *icon, int32_t b, int32_t size);
     extern void iOperationPush(int32_t op);
     extern void iOperationFlush(void);
-    extern void Title2ShowQuery_2D04(void);
+    extern void iSaveFailed(void);
     char cardTitle[40];
     TitleCardIcon *icon;
     int32_t blocks;
@@ -1498,7 +1525,7 @@ void Title2BeginCardSave(int32_t confirmed)
             icon = &title2SettingsIcon;
             blocks = 1;
         }
-        Title2EncodeCardTitle(cardTitle, icon->title);
+        iCardToSjis(cardTitle, icon->title);
         if (iCardWaitForCompletion()) {
             createResult = func_801495A8(0, mData->fileName, blocks);
             if (createResult == 0 || iCardCheckError(createResult)) {
@@ -1508,7 +1535,7 @@ void Title2BeginCardSave(int32_t confirmed)
                 /* Write the payload after the icon, then read it back for comparison. */
                 iOperationPush(TITLE_CARD_WRITE);
                 iOperationPush(TITLE_CARD_READ_BACK);
-                mCardFailedCallback = Title2ShowQuery_2D04;
+                mCardFailedCallback = iSaveFailed;
                 mData->cardState = 6;
                 iOperationPush(0);
             }
@@ -1519,24 +1546,26 @@ void Title2BeginCardSave(int32_t confirmed)
 }
 
 /* SF3 unit: title2_i_card_check_error | iCardCheckError */
+#include "sf3/title2_names.h"
 #include "title_card.inc"
 /* SF3 retail BIN/TITLE2.OVL +0x3AAC..+0x3D3C: iCardCheckError (656 bytes); its .text is exactly the retail allocation. */
 #include "sf3/recovered.h"
 
-#define BEGIN_CARD_SAVE Title2BeginCardSave
+#define BEGIN_CARD_SAVE iCardCreateFile
 #define USED_BLOCKS title2UsedBlocks
 #include "title_card_error.inc"
 
 /* SF3 unit: title2_function_03d3c | Title2Function_03D3C */
+#include "sf3/title2_names.h"
 #include "title_card.inc"
-/* SF3 retail BIN/TITLE2.OVL +0x3D3C..+0x3ED0: Title2Function_03D3C (404 bytes); the assembler pads its .text to 416 (12 unowned alignment bytes, flagged on the row). */
+/* SF3 retail BIN/TITLE2.OVL +0x3D3C..+0x3ED0: iCardDo (404 bytes); the assembler pads its .text to 416 (12 unowned alignment bytes, flagged on the row). */
 #include "sf2/recovered.h"
 
 /* SF2 counterpart: title_03AB0.
  * Renamed labels: D_801587D4->D_8015E8D8, D_801587D8->D_8015E8DC, D_801587DC->D_8015E8E0,
  * func_80143AF0->func_801482F0, func_80143E74->func_80148674, func_8014456C->func_80148D6C,
- * func_801447C4->func_80148FC4, func_8014EFEC->Title2Function_03928. */
-void Title2RunCardOperation(uint32_t operation)
+ * func_801447C4->func_80148FC4, func_8014EFEC->iCardCreateFile. */
+void iCardDo(uint32_t operation)
 {
     extern TitleCardData *mData;
     extern char *titleCardDirectoryPrompt;
@@ -1547,7 +1576,7 @@ void Title2RunCardOperation(uint32_t operation)
     extern void func_80148674(int32_t a);
     extern void func_80148D6C(int32_t a, uint8_t *name, uint8_t *data, int32_t b, int32_t byteCount);
     extern void func_80148FC4(int32_t a, uint8_t *name, uint8_t *data, int32_t b, int32_t byteCount);
-    extern void Title2BeginCardSave(int32_t go);
+    extern void iCardCreateFile(int32_t go);
     extern void iTitlePushMode(int32_t mode);
     extern void iQuery(char *text, int32_t a, int32_t b, int32_t c);
     char *prompt;
@@ -1573,7 +1602,7 @@ void Title2RunCardOperation(uint32_t operation)
         func_80148D6C(0, mData->fileName, mData->saveBuffer, mData->fileOffset, byteCount);
         break;
     case TITLE_CARD_BEGIN_SAVE:
-        Title2BeginCardSave(1);
+        iCardCreateFile(1);
         break;
     case TITLE_CARD_WRITE:
         prompt = titleCardWritePrompt;
@@ -1616,11 +1645,12 @@ int32_t iCardFileExist(void)
 }
 
 /* SF3 unit: title2_sf_func_8014f5ec | sf_func_8014F5EC */
+#include "sf3/title_peer_names.h"
 /* SF3 TITLE2 +0x3F3C: ported from SF2 src/recovered/overlay_sweep_round6.c (sf_func_8014F5EC) by normalized-shape twin search over the re-split sweep pieces; SF3 call and data addresses relinked.
  * Renamed SF2-address labels: D_8014BF80->D_801510E8, D_80157118->D_8015E328, D_80157370->D_8015E5F8, D_80157372->D_8015E588, D_80157378->D_8015E320. */
 #include "sf2/recovered.h"
 
-void sf_func_8014F5EC(void) {
+void iCardReadDirectory(void) {
     extern uint8_t D_8015E5F8;
     extern uint8_t mNumSyphonFiles;
     extern int16_t D_8015E588;
@@ -1680,14 +1710,16 @@ void sf_func_8014F5EC(void) {
 }
 
 /* SF3 unit: title2_function_04124 | Title2Function_04124 */
+#include "sf3/title_peer_names.h"
+#include "sf3/title2_names.h"
 #include "title_card.inc"
-/* SF3 retail BIN/TITLE2.OVL +0x4124..+0x44D0: Title2Function_04124 (940 bytes); the assembler pads its .text to 944 (4 unowned alignment bytes, flagged on the row). */
+/* SF3 retail BIN/TITLE2.OVL +0x4124..+0x44D0: iCardProcess (940 bytes); the assembler pads its .text to 944 (4 unowned alignment bytes, flagged on the row). */
 #include "sf2/recovered.h"
 
 /* TITLE2 counterpart of TitleFunction_0316C.
- * Renamed labels: Title2Function_03F3C->sf_func_8014F5EC,
- * iLoadSettings->Title2StartCardOperation_3088. */
-void Title2PollCard(void)
+ * Renamed labels: Title2Function_03F3C->iCardReadDirectory,
+ * iLoadSettings->iLoadSettings. */
+void iCardProcess(void)
 {
     extern TitleCardData *mData;
     extern int32_t mTitleMode;
@@ -1696,12 +1728,12 @@ void Title2PollCard(void)
     extern void (*mCardFailedCallback)(void);
     extern int32_t MemCardSync(int32_t mode, uint32_t *command, int32_t *result);
     extern uint32_t iOperationPop(void);
-    extern void Title2RunCardOperation(uint32_t op);
+    extern void iCardDo(uint32_t op);
     extern void iTitleRestart(void);
     extern int32_t iCardCheckError(int32_t err);
     extern void iTitlePopMode(void);
-    extern void sf_func_8014F5EC(void);
-    extern void Title2StartCardOperation_3088(int32_t a);
+    extern void iCardReadDirectory(void);
+    extern void iLoadSettings(int32_t a);
     extern void iOperationFlush(void);
     uint32_t command;
     int32_t result;
@@ -1716,11 +1748,11 @@ void Title2PollCard(void)
         if (mTitleMode != 4 && mTitleMode != 7
             && mData->queue.current < mData->queue.end) {
             mData->retryCount = 0;
-            Title2RunCardOperation(iOperationPop());
+            iCardDo(iOperationPop());
         } else {
             if (mTitleMode == 5)
                 (mData->retryCount)++;
-            Title2RunCardOperation(0);
+            iCardDo(0);
         }
         break;
     case 1:
@@ -1731,7 +1763,7 @@ void Title2PollCard(void)
         case 1:
             if (result == 3) {
                 mData->cardState = 6;
-                Title2RunCardOperation(TITLE_CARD_DIRECTORY);
+                iCardDo(TITLE_CARD_DIRECTORY);
             } else if (result == 1) {
                 if (mData->cardState != 1) {
                     mData->cardState = 1;
@@ -1745,15 +1777,15 @@ void Title2PollCard(void)
                         && !(mData->queue.current < mData->queue.end))
                         iTitlePopMode();
                 } else if (cardState == 6)
-                    Title2RunCardOperation(TITLE_CARD_DIRECTORY);
+                    iCardDo(TITLE_CARD_DIRECTORY);
             }
             break;
         case 2:
             if (result == 3 || iCardCheckError(result)) {
                 if (mData->cardState == 6) {
-                    sf_func_8014F5EC();
+                    iCardReadDirectory();
                     if (mSettingsExist && (mTitleMode == 0 || mTitleMode == 15))
-                        Title2StartCardOperation_3088(1);
+                        iLoadSettings(1);
                 }
             }
             break;
@@ -1876,11 +1908,12 @@ void iExecuteQuery(void)
 }
 
 /* SF3 unit: title2_function_04730 | Title2Function_04730 */
-/* SF3 retail BIN/TITLE2.OVL +0x4730..+0x4930: Title2Function_04730 (512 bytes); its .text is exactly the retail allocation. */
+#include "sf3/title2_names.h"
+/* SF3 retail BIN/TITLE2.OVL +0x4730..+0x4930: iExecuteSave (512 bytes); its .text is exactly the retail allocation. */
 #include "sf3/recovered.h"
 
-/* Title2Function_04730: TITLE2 save menu confirm. Renamed labels: iSaveReallyComplete->Title2SaveFinished_27E0, iSaveGame->iSaveSettings. */
-void Title2Function_04730(void)
+/* iExecuteSave: TITLE2 save menu confirm. Renamed labels: iSaveReallyComplete->Title2SaveFinished_27E0, iSaveGame->iSaveSettings. */
+void iExecuteSave(void)
 {
     extern uint8_t *mData;
     extern int32_t mCurItem;
@@ -1958,12 +1991,13 @@ void Title2Function_04730(void)
 }
 
 /* SF3 unit: title2_title2push_mode_if_set_4930 | Title2PushModeIfSet_4930 */
-/* SF3 retail BIN/TITLE2.OVL +0x4930. Name is a guess (no SF1/SF2 counterpart identified). */
+#include "sf3/title2_names.h"
+/* SF3 retail BIN/TITLE2.OVL +0x4930. */
 #include "sf2/recovered.h"
 
 extern void iTitlePushMode(int32_t mode);
 
-void Title2PushModeIfSet_4930(int32_t enable)
+void iFinallyPushNamer(int32_t enable)
 {
     if (enable) {
         iTitlePushMode(7);
@@ -1971,12 +2005,13 @@ void Title2PushModeIfSet_4930(int32_t enable)
 }
 
 /* SF3 unit: title2_function_04954 | Title2Function_04954 */
-/* SF3 retail BIN/TITLE2.OVL +0x4954..+0x4AC4: Title2Function_04954 (368 bytes); its .text is exactly the retail allocation. */
+#include "sf3/title2_names.h"
+/* SF3 retail BIN/TITLE2.OVL +0x4954..+0x4AC4: iExecuteChooser (368 bytes); its .text is exactly the retail allocation. */
 #include "sf2/recovered.h"
 
-/* Title2Function_04954 (SF2 twin title_04A18): TITLE2 copy of the load/save entry select. Renamed labels: D_8014BFD4->D_80151144, D_80156BE4->mCurItem, D_80156C74->D_8015CD64, D_80158868->D_8015E96C, D_8015886C->D_8015E970, iTitlePushModeIfSet->Title2PushModeIfSet_4930, D_80156B6C->title2SaveEntries_8015CC5C. */
-/* Title2Function_04954: Title load/save entry select: for a file entry formats its card file name into the work area and pushes title mode 5; for the new-file entry copies the card game-file template and asks the overwrite/settings query; the last entry restarts the title. */
-void Title2Function_04954(void)
+/* iExecuteChooser (SF2 twin title_04A18): TITLE2 copy of the load/save entry select. Renamed labels: D_8014BFD4->D_80151144, D_80156BE4->mCurItem, D_80156C74->D_8015CD64, D_80158868->D_8015E96C, D_8015886C->D_8015E970, iTitlePushModeIfSet->iFinallyPushNamer, D_80156B6C->title2SaveEntries_8015CC5C. */
+/* iExecuteChooser: Title load/save entry select: for a file entry formats its card file name into the work area and pushes title mode 5; for the new-file entry copies the card game-file template and asks the overwrite/settings query; the last entry restarts the title. */
+void iExecuteChooser(void)
 {
     struct TitleItem { int32_t f0; char **name; int32_t *text; };
     extern uint8_t *mData;
@@ -1992,7 +2027,7 @@ void Title2Function_04954(void)
     extern void *memcpy(void *destination, const void *source, uint32_t size);
     extern void SysPlaySong(int32_t a, int32_t b, int32_t c, int32_t d);
     extern void iTitlePushMode(int32_t mode);
-    extern void Title2PushModeIfSet_4930(void);
+    extern void iFinallyPushNamer(void);
     extern void iTitleRestart(void);
     extern void iQuery(char *text, int32_t a, int32_t b, void (*cb)(void));
     int32_t idx;
@@ -2007,7 +2042,7 @@ void Title2Function_04954(void)
         } else {
             name = (int32_t *)(mData + 0x9A38);
             memcpy(name, titleCardGameFileTemplate, 13);
-            iQuery(mSettingsExist ? D_8015E96C : D_8015E970, 2, 0, Title2PushModeIfSet_4930);
+            iQuery(mSettingsExist ? D_8015E96C : D_8015E970, 2, 0, iFinallyPushNamer);
         }
     } else {
         SysPlaySong(5, 0, 0, 0);
@@ -2016,17 +2051,19 @@ void Title2Function_04954(void)
 }
 
 /* SF3 unit: title2_pop_wrapper_4ac4 | Title2PopModeWrapper_4AC4 */
+#include "sf3/title2_names.h"
 #include "sf3/recovered.h"
 
 extern void titlePopMode(void);
 
-void Title2PopModeWrapper_4AC4(void)
+void iExecuteVideo(void)
 {
     titlePopMode();
 }
 
 /* SF3 unit: title2_title2execute_game_type_4c4c | Title2ExecuteGameType_4C4C */
-/* SF3 retail BIN/TITLE2.OVL +0x4C4C. Name is a guess: confirms the single/multiplayer
+#include "sf3/title2_names.h"
+/* SF3 retail BIN/TITLE2.OVL +0x4C4C. Confirms the single/multiplayer
  * choice (item 0 -> mode 15, item 1 -> clear MP stats and mode 8). */
 #include "sf2/recovered.h"
 
@@ -2040,7 +2077,7 @@ extern void Title2Native_800A86B4(uint8_t *text, int32_t id);
 extern void iTitlePushMode(int32_t mode);
 extern void Title2ClearMpPlayerStats_0978(void);
 
-void Title2ExecuteGameType_4C4C(void)
+void iExecuteNewGame(void)
 {
     int32_t item = mCurItem;
     SysPlaySong(5, 1, 0, 0);
@@ -2063,11 +2100,12 @@ void Title2ExecuteGameType_4C4C(void)
 }
 
 /* SF3 unit: title2_pop_wrapper_4d10 | Title2PopModeWrapper_4D10 */
+#include "sf3/title2_names.h"
 #include "sf3/recovered.h"
 
 extern void titlePopMode(void);
 
-void Title2PopModeWrapper_4D10(void)
+void iExecuteTally(void)
 {
     titlePopMode();
 }
@@ -2169,11 +2207,11 @@ void iChangeChooser(int32_t item)
 }
 
 /* SF3 unit: title2_i_change_namer | iChangeNamer iTitleWrapItem */
-/* SF3 retail BIN/TITLE2.OVL +0x4FDC..+0x52EC: iTitleWrapItem (244 bytes) and iChangeNamer (540 bytes), linked as one 784-byte .text that is exactly the retail allocation (iTitleWrapItem's former 12-byte alignment pad is gone). */
+#include "sf3/title_peer_names.h"
+/* SF3 retail BIN/TITLE2.OVL +0x4FDC..+0x52EC: iChangeOther (244 bytes) and iChangeNamer (540 bytes), linked as one 784-byte .text that is exactly the retail allocation (iChangeOther's former 12-byte alignment pad is gone). */
 #include "sf2/recovered.h"
 
-/* SF3 retail TITLE2.OVL +0x4FDC. Recovered from the TITLE counterpart.
- * iTitleWrapItem is a descriptive reconstruction name. */
+/* SF3 retail TITLE2.OVL +0x4FDC. Recovered from the TITLE counterpart. */
 
 
 typedef struct TitleRow { int32_t unknown0; int32_t unknown4; SfAddress *sprite; } TitleRow;
@@ -2184,7 +2222,7 @@ extern int32_t mCurItem[];
 extern void TextSetStringIntensity(SfAddress sprite, int32_t r, int32_t g, int32_t b);
 extern void TitleCallee_80154E20(int32_t a, SfAddress *sprite, int32_t c);
 
-void iTitleWrapItem(int32_t item)
+void iChangeOther(int32_t item)
 {
     TitleModeEntry *mode = &mModes[mTitleMode];
     TitleRow *row;
@@ -2263,7 +2301,8 @@ void iChangeNamer(int32_t item)
 }
 
 /* SF3 unit: title2_title2select_item_52ec | Title2SelectItem_52EC */
-/* SF3 retail BIN/TITLE2.OVL +0x52EC. Name is a guess (no SF1/SF2 counterpart identified). */
+#include "sf3/title2_names.h"
+/* SF3 retail BIN/TITLE2.OVL +0x52EC. */
 #include "sf2/recovered.h"
 
 extern int32_t title2ItemCount_8015CE24;
@@ -2271,7 +2310,7 @@ extern int32_t title2Silent_8015E580;
 extern int32_t mCurItem;
 extern void SysPlaySong(int32_t a, int32_t b, int32_t c, int32_t d);
 
-void Title2SelectItem_52EC(int32_t item)
+void iChangeNewGame(int32_t item)
 {
     if (item < title2ItemCount_8015CE24 && item >= 0) {
         if (!title2Silent_8015E580) {
@@ -2282,10 +2321,11 @@ void Title2SelectItem_52EC(int32_t item)
 }
 
 /* SF3 unit: title2_i_setup_chooser | iSetupChooser */
+#include "sf3/title_peer_names.h"
 /* SF3 retail BIN/TITLE2.OVL +0x5354..+0x55B4: iSetupChooser (608 bytes); its .text is exactly the retail allocation. */
 #include "sf2/recovered.h"
 
-/* iSetupChooser (TITLE2 copy; SF2 twin title_0555C): chooser setup. Renamed labels: D_801566BC->D_8015C7AC, D_80156B6C->titleSaveEntries_8015CC5C, D_80157370->D_8015E5F8, D_80157372->D_8015E588, D_80157378->D_8015E320, D_80158684->D_8015E71C, D_801587EC->D_8015E8F0, D_801587F0->D_8015E8F4, D_801587F4->D_8015E8F8, func_8014F5EC->sf_func_8014F5EC. */
+/* iSetupChooser (TITLE2 copy; SF2 twin title_0555C): chooser setup. Renamed labels: D_801566BC->D_8015C7AC, D_80156B6C->titleSaveEntries_8015CC5C, D_80157370->D_8015E5F8, D_80157372->D_8015E588, D_80157378->D_8015E320, D_80158684->D_8015E71C, D_801587EC->D_8015E8F0, D_801587F0->D_8015E8F4, D_801587F4->D_8015E8F8, func_8014F5EC->iCardReadDirectory. */
 /* iSetupChooser: Chooser setup: unless the card state or file count is set, rereads the card directory; for operations 2..4 builds the title item list - the header text (load vs save), one item per used file slot (bit array) with its name and text slot, a 'new file' item when saving and enough blocks are free, and the exit item - and stores the item count; otherwise clears the count and pops the title mode. */
 void iSetupChooser(void)
 {
@@ -2317,7 +2357,7 @@ void iSetupChooser(void)
     extern char *D_8015E8F8[];
     extern char *D_8015E71C[];
     extern char *D_8015C7AC[];
-    extern void sf_func_8014F5EC(void);
+    extern void iCardReadDirectory(void);
     extern uint32_t iOperationNext(void);
     extern void iTitlePopMode(void);
     uint32_t op;
@@ -2326,7 +2366,7 @@ void iSetupChooser(void)
     int32_t reserve;
 
     if (*(int32_t *)(mData + 0x9A7C) == 0 && D_8015E320 == 0)
-        sf_func_8014F5EC();
+        iCardReadDirectory();
     op = iOperationNext();
     switch (op) {
     case 2:
@@ -2397,6 +2437,7 @@ void iSetupLevel(void)
 }
 
 /* SF3 unit: title2_mp_screen_init_56d0 | Title2Function_056D0 */
+#include "sf3/title2_names.h"
 /* SF3 retail BIN/TITLE2.OVL +0x56D0: a multiplayer-screen initializer, a
  * 688-byte .text. No SF1/SF2 source; written from the retail disassembly. */
 #include "sf2/recovered.h"
@@ -2416,7 +2457,7 @@ extern uint32_t mMpArenasUnlocked;
 extern int gCheatInfo;
 extern void iMpSpriteLoader(uint32_t index);
 
-void Title2Function_056D0(void)
+void iSetupMp(void)
 {
     int32_t left;
     int32_t middle;
@@ -2472,14 +2513,15 @@ void Title2Function_056D0(void)
 }
 
 /* SF3 unit: title2_title2select_window_5980 | Title2SelectWindow_5980 */
-/* SF3 retail BIN/TITLE2.OVL +0x5980. Name is a guess (no SF1/SF2 counterpart identified). */
+#include "sf3/title2_names.h"
+/* SF3 retail BIN/TITLE2.OVL +0x5980. */
 #include "sf2/recovered.h"
 
 extern uint8_t *mData;
 extern int16_t *Title2Native_800AA4AC(int32_t window);
 extern void iSetSelection(int32_t cursor, int32_t x, int32_t y, int32_t width, int32_t height);
 
-void Title2SelectWindow_5980(int32_t index)
+void iSelectMini(int32_t index)
 {
     int16_t *rect = Title2Native_800AA4AC(*(int32_t *)(mData + index * 4 + 0x8004));
     rect[1] += 2;
@@ -2488,18 +2530,19 @@ void Title2SelectWindow_5980(int32_t index)
 }
 
 /* SF3 unit: title2_function_059f4 | Title2Function_059F4 Title2Function_05A98 */
-/* SF3 retail BIN/TITLE2.OVL +0x59F4..+0x5C84: Title2Function_059F4 (164 bytes) and Title2Function_05A98 (492 bytes); the group's .text (656) is exactly the retail allocation. */
+#include "sf3/title2_names.h"
+/* SF3 retail BIN/TITLE2.OVL +0x59F4..+0x5C84: iValidateDifficulty (164 bytes) and iReplaceMini (492 bytes); the group's .text (656) is exactly the retail allocation. */
 #include "sf3/recovered.h"
 
-/* Title2Function_059F4: multiplayer setup - select a player's entry and redraw its line. */
-void Title2Function_059F4(int32_t player, int32_t item)
+/* iValidateDifficulty: multiplayer setup - select a player's entry and redraw its line. */
+void iValidateDifficulty(int32_t player, int32_t item)
 {
     extern uint8_t D_8012D73C[][5];
     extern int32_t D_8015C76C;
     extern int32_t D_8015C78C;
     extern char **D_8015C780;
     extern int32_t D_8015D1FC;
-    extern void Title2Function_05A98(char *name);
+    extern void iReplaceMini(char *name);
     int32_t sel;
     int32_t saved;
 
@@ -2510,7 +2553,7 @@ void Title2Function_059F4(int32_t player, int32_t item)
     if (D_8015C76C != sel) {
         D_8015C76C = sel;
         D_8015D1FC = 1;
-        Title2Function_05A98(D_8015C780[sel]);
+        iReplaceMini(D_8015C780[sel]);
         D_8015D1FC = saved;
     }
 }
@@ -2531,8 +2574,8 @@ static inline uint32_t iBitArrayTestBits(uint32_t *bits, int32_t index)
     return (bits[word] & mask) != 0;
 }
 
-/* Title2Function_05A98: multiplayer setup - format and redraw one window line. */
-void Title2Function_05A98(char *name)
+/* iReplaceMini: multiplayer setup - format and redraw one window line. */
+void iReplaceMini(char *name)
 {
     extern struct Settings {
         uint8_t sel;
@@ -2605,6 +2648,7 @@ void Title2CallWithContext_5C84(int32_t context, int32_t value)
 }
 
 /* SF3 unit: title2_function_05cc4 | Title2Function_05CC4 */
+#include "sf3/title2_names.h"
 #include "title_card.inc"
 /* SF3 retail BIN/TITLE2.OVL +0x5CC4 (runtime 0x80156614): Title2Function_05CC4 (2,500 bytes), multiplayer match-setup joystick
    handler (confirm, cancel/teardown, up/down window select, left/right value change). Written for SF3 from the retail disassembly.
@@ -2654,16 +2698,16 @@ extern char *D_8015C758[5];
 extern void *gTextCamera;
 extern void iKillCursor(int32_t);
 extern void iStartFirstLevel(int32_t);
-extern void Title2RebuildQueryWindows(void);
+extern void iDrawInstructions(void);
 extern char *strcpy(char *, const char *);
 extern void InterfaceForceOff(int32_t, int32_t);
 extern void EGSDisplayDeleteSprite(void *, SfMpSprite *);
 extern void EGSDeviceGraphicsClearScreen(int32_t);
-extern void Title2Shutdown_2760(void);
+extern void iTitleStop(void);
 extern void SysPlaySong(int32_t, int32_t, int32_t, int32_t);
-extern void Title2Function_05A98(char *);
-extern void Title2Function_059F4(int32_t, int32_t);
-extern void Title2SelectWindow_5980(int32_t);
+extern void iReplaceMini(char *);
+extern void iValidateDifficulty(int32_t, int32_t);
+extern void iSelectMini(int32_t);
 
 /* FORCED: integer address arithmetic - recover the gMpGameInfo record from the held choices pointer (choices is at +0x90) so the
    stores are addressed off the same register as retail; written plainly they assemble absolute. */
@@ -2713,7 +2757,7 @@ void Title2Function_05CC4(uint32_t pressed)
         iKillCursor(0);
         titleSelectedLevel = arena + 19;
         iStartFirstLevel(1);
-        Title2RebuildQueryWindows();
+        iDrawInstructions();
         D_80121B70 = model;
         D_80121B74 = 0;
         D_80121B72 = D_8015C76C;
@@ -2747,7 +2791,7 @@ void Title2Function_05CC4(uint32_t pressed)
         SysPlaySong(5, 0, 0, 0);
         EGSDeviceGraphicsClearScreen(0);
         D_801223B8 = 0;
-        Title2Shutdown_2760();
+        iTitleStop();
         mTitleMode = 20;
         D_80121BC0 = 0;
         titleFlagB_80121B79 = 0;
@@ -2794,13 +2838,13 @@ void Title2Function_05CC4(uint32_t pressed)
             case 3:
                 firstPlayer = (firstPlayer + 1) % 12;
                 MP_INFO_FROM_CHOICES(choices)->firstPlayer = firstPlayer;
-                Title2Function_05A98(D_8015C77C[firstPlayer]);
+                iReplaceMini(D_8015C77C[firstPlayer]);
                 break;
             case 0:
                 model = (model + 1) % 5;
                 MP_INFO_FROM_CHOICES(choices)->model = model;
-                Title2Function_05A98(D_8015C784[model]);
-                Title2Function_059F4(arena, model);
+                iReplaceMini(D_8015C784[model]);
+                iValidateDifficulty(arena, model);
                 break;
             case 1:
                 if (D_8015C76C >= 4)
@@ -2809,13 +2853,13 @@ void Title2Function_05CC4(uint32_t pressed)
                     D_8015C76C = limit == 5 ? 5 : 4;
                 else
                     D_8015C76C++;
-                Title2Function_05A98(D_8015C780[D_8015C76C]);
+                iReplaceMini(D_8015C780[D_8015C76C]);
                 break;
             case 2:
                 arena = (arena + 1) % 10;
                 MP_INFO_FROM_CHOICES(choices)->arena = arena;
-                Title2Function_05A98(D_8015C774[arena]);
-                Title2Function_059F4(arena, model);
+                iReplaceMini(D_8015C774[arena]);
+                iValidateDifficulty(arena, model);
                 break;
             }
         } else if (BitArrayTest(&pressed, 15)) {
@@ -2825,15 +2869,15 @@ void Title2Function_05CC4(uint32_t pressed)
                 if ((int32_t)firstPlayer < 0)
                     firstPlayer = 11;
                 gMpGameInfo.firstPlayer = firstPlayer;
-                Title2Function_05A98(D_8015C77C[firstPlayer]);
+                iReplaceMini(D_8015C77C[firstPlayer]);
                 break;
             case 0:
                 model--;
                 if ((int32_t)model < 0)
                     model = 4;
                 gMpGameInfo.model = model;
-                Title2Function_05A98(D_8015C784[model]);
-                Title2Function_059F4(arena, model);
+                iReplaceMini(D_8015C784[model]);
+                iValidateDifficulty(arena, model);
                 break;
             case 1:
                 if (D_8015C76C == 0)
@@ -2842,20 +2886,20 @@ void Title2Function_05CC4(uint32_t pressed)
                     D_8015C76C = 3;
                 else
                     D_8015C76C--;
-                Title2Function_05A98(D_8015C780[D_8015C76C]);
+                iReplaceMini(D_8015C780[D_8015C76C]);
                 break;
             case 2:
                 arena--;
                 if (arena < 0)
                     arena = 9;
                 gMpGameInfo.arena = arena;
-                Title2Function_05A98(D_8015C774[arena]);
-                Title2Function_059F4(arena, model);
+                iReplaceMini(D_8015C774[arena]);
+                iValidateDifficulty(arena, model);
                 break;
             }
         }
         SysPlaySong(5, 2, 0, 0);
-        Title2SelectWindow_5980(D_8015D1FC);
+        iSelectMini(D_8015D1FC);
     }
 }
 
@@ -2881,10 +2925,11 @@ int32_t Title2OptionsChanged_6688(void)
 }
 
 /* SF3 unit: title2_function_06704 | Title2Function_06704 */
+#include "sf3/title2_names.h"
 /* SF3 retail BIN/TITLE2.OVL +0x6704..+0x68D4: Title2Function_06704 (464 bytes); its .text is exactly the retail allocation. */
 #include "sf3/recovered.h"
 
-/* Title2Function_06704: multiplayer setup refresh after a cheat change. Renamed labels: Title2Function_05980->Title2SelectWindow_5980. */
+/* Title2Function_06704: multiplayer setup refresh after a cheat change. Renamed labels: Title2Function_05980->iSelectMini. */
 void Title2Function_06704(void)
 {
     extern int32_t gCheatInfo;
@@ -2900,8 +2945,8 @@ void Title2Function_06704(void)
     extern int32_t D_8015C794;
     extern int32_t D_8015C7A0;
     extern int32_t D_8015D1FC;
-    extern void Title2Function_05A98(char *name);
-    extern void Title2SelectWindow_5980(int32_t a);
+    extern void iReplaceMini(char *name);
+    extern void iSelectMini(int32_t a);
     int32_t c0;
     int32_t c1;
     int32_t c2;
@@ -2923,20 +2968,21 @@ void Title2Function_06704(void)
     if (gCheatInfo & 0x200)
         D_8015C794 |= 0x200;
     D_8015D1FC = 1;
-    Title2Function_05A98(D_8015C780[D_8015C76C]);
+    iReplaceMini(D_8015C780[D_8015C76C]);
     D_8015D1FC = 2;
-    Title2Function_05A98(D_8015C774[c0]);
+    iReplaceMini(D_8015C774[c0]);
     D_8015D1FC = 3;
-    Title2Function_05A98(D_8015C77C[c1]);
+    iReplaceMini(D_8015C77C[c1]);
     D_8015D1FC = 0;
-    Title2Function_05A98(D_8015C784[c2]);
-    Title2SelectWindow_5980(saved);
+    iReplaceMini(D_8015C784[c2]);
+    iSelectMini(saved);
     D_8015C7A0 = gCheatInfo;
 }
 
 /* SF3 unit: title2_function_068d4 | Title2Function_068D4 */
+#include "sf3/main_names.h"
 /* SF3 retail BIN/TITLE2.OVL +0x68D4: Title2Function_068D4 (1,644 bytes), the setup slot of the TITLE2 mode-table entry at 0x8015CEC4
- * (setup 0x80157224, update Title2Function_07BFC, leave Title2Function_07E3C). Written for SF3 from the retail disassembly.
+ * (setup 0x80157224, update iUpdateMini, leave Title2Function_07E3C). Written for SF3 from the retail disassembly.
  * The assembler pads its .text to 1,648 (4 unowned alignment bytes, flagged on the row). */
 #include "sf2/recovered.h"
 
@@ -2984,7 +3030,7 @@ void Title2Function_068D4(void)
     extern uint8_t MenuCallee_8008F4F4(int32_t channel);
     extern void Title2Function_06704(void);
     extern int32_t sf3_hog_open_with_buffer(const char *name, uint32_t parameter, SfAddress *hog, uint8_t *buffer, uint32_t size);
-    extern void sf3_hog_close(SfAddress *hog);
+    extern void EGSHogClose(SfAddress *hog);
     extern uint32_t EGSHogGetBlockByName(SfAddress hog, const char *name, void *output);
     extern void EGSTextureCreate(void *texture);
     extern void EGSTextureLoad(void *texture);
@@ -3084,7 +3130,7 @@ void Title2Function_068D4(void)
         sprite->b = colour.b;
         EGSTextureSetSpriteTransparency(sprite, 1);
     }
-    sf3_hog_close(&hog);
+    EGSHogClose(&hog);
     DrawSync(0);
 }
 
@@ -3247,7 +3293,8 @@ void iSetupTally(void)
 }
 
 /* SF3 unit: title2_title2reset_cursors_74cc | Title2ResetCursors_74CC */
-/* SF3 retail BIN/TITLE2.OVL +0x74CC. Name is a guess: resets both title cursors and, when
+#include "sf3/title2_names.h"
+/* SF3 retail BIN/TITLE2.OVL +0x74CC. Resets both title cursors and, when
  * the save area flag is clear, releases its six 44-byte entries. */
 #include "sf2/recovered.h"
 
@@ -3257,7 +3304,7 @@ extern int32_t title2Pool_80122720;
 extern void iKillCursor(int32_t cursor);
 extern void Title2Native_800128E4(int32_t pool, uint8_t *entry);
 
-void Title2ResetCursors_74CC(void)
+void iInitializeTitle(void)
 {
     int32_t i;
     int32_t *cursor;
@@ -3280,8 +3327,8 @@ void Title2ResetCursors_74CC(void)
 
 
 /* SF3 unit: title2_setup_yes_no | iTitleSetupYesNo */
-/* SF3 retail TITLE2.OVL +0x7590. Recovered from the TITLE counterpart.
- * iTitleSetupYesNo is a descriptive reconstruction name. */
+#include "sf3/title_peer_names.h"
+/* SF3 retail TITLE2.OVL +0x7590. Recovered from the TITLE counterpart. */
 #include <stdint.h>
 
 typedef uint32_t SfAddress;
@@ -3298,7 +3345,7 @@ extern void TextSetWindowColor(SfAddress window, int32_t a, int32_t b, int32_t c
 extern void TextSetWindowJustification(SfAddress window, int32_t a);
 extern void TextSetStringIntensity(SfAddress sprite, int32_t r, int32_t g, int32_t b);
 
-void iTitleSetupYesNo(void)
+void iInitializeQuery(void)
 {
     TitleModeEntry *mode = &mModes[mTitleMode];
     TitleRow *row = mode->rows;
@@ -3343,7 +3390,8 @@ void iInitializeChooser(void)
 }
 
 /* SF3 unit: title2_title2refresh_name_772c | Title2RefreshName_772C */
-/* SF3 retail BIN/TITLE2.OVL +0x772C. Name is a guess: copies up to eight name characters
+#include "sf3/title2_names.h"
+/* SF3 retail BIN/TITLE2.OVL +0x772C. Copies up to eight name characters
  * (space shown as '_') into one-character strings and refreshes their text entries. */
 #include "sf2/recovered.h"
 
@@ -3352,7 +3400,7 @@ extern uint8_t mNameChars[8][4];
 extern int32_t *mNameText;
 extern int32_t TextReplaceString(int32_t text, uint8_t *string);
 
-void Title2RefreshName_772C(void)
+void iInitializeNamer(void)
 {
     int32_t i;
     for (i = 0; i < 8; i++) {
@@ -3371,12 +3419,13 @@ void Title2RefreshName_772C(void)
 
 
 /* SF3 unit: title2_title2create_window_77f0 | Title2CreateWindow_77F0 */
-/* SF3 retail BIN/TITLE2.OVL +0x77F0. Name is a guess (no SF1/SF2 counterpart identified). */
+#include "sf3/title2_names.h"
+/* SF3 retail BIN/TITLE2.OVL +0x77F0. */
 #include "sf2/recovered.h"
 
 extern int32_t title2Window_8011747C;
 
-void Title2CreateWindow_77F0(void)
+void iInitializeCheckCD(void)
 {
     int32_t window = TextAddWindow(-50, -38, 100, 99);
     TextSetWindowColor(window, 110, 130, 200);
@@ -3401,27 +3450,33 @@ void iUpdateNewGame(void)
 }
 
 /* SF3 unit: title2_title2enter_mode17_7860 | Title2EnterMode17_7860 */
-/* SF3 retail BIN/TITLE2.OVL +0x7860. Name is a guess (no SF1/SF2 counterpart identified). */
+#include "sf3/title2_names.h"
+/* SF3 retail BIN/TITLE2.OVL +0x7860. */
 #include "sf2/recovered.h"
 
 extern int32_t mTitleMode;
 extern int32_t title2Word_80121BC0;
-extern void Title2Callee_2760(void);
+#ifdef SF_PS1_MATCHING
+#undef iTitleStop
+#define iTitleStop Title2Callee_2760
+#endif
+extern void iTitleStop(void);
 
-void Title2EnterMode17_7860(void)
+void iUpdateCheckCD(void)
 {
-    Title2Callee_2760();
+    iTitleStop();
     mTitleMode = 17;
     title2Word_80121BC0 = 0;
 }
 
 /* SF3 unit: title2_function_07894 | Title2Function_07894 */
-/* SF3 retail BIN/TITLE2.OVL +0x7894..+0x7A18: Title2Function_07894 (388 bytes); the assembler pads its .text to 400 (12 unowned alignment bytes, flagged on the row). */
+#include "sf3/title2_names.h"
+/* SF3 retail BIN/TITLE2.OVL +0x7894..+0x7A18: iRunMpSpriteBlock (388 bytes); the assembler pads its .text to 400 (12 unowned alignment bytes, flagged on the row). */
 #include "sf2/recovered.h"
 
-/* Title2Function_07894 (SF2 twin title_06BB0): fades a row of title sprites (selected one brightens and is displayed, the others dim and are removed at 0). */
-/* Title2Function_07894: Fades a row of title sprites: the selected sprite brightens towards 0x40 (0x80 when highlighted, with transparency mode 4) and is added to the display, the others dim by 10 and are removed when they reach 0. */
-void Title2Function_07894(struct TitleSprite { uint8_t pad00[0x14]; uint8_t r; uint8_t g; uint8_t b; uint8_t pad17[0x11]; int32_t f28; } *s, int32_t n, int32_t sel, int32_t big)
+/* iRunMpSpriteBlock (SF2 twin title_06BB0): fades a row of title sprites (selected one brightens and is displayed, the others dim and are removed at 0). */
+/* iRunMpSpriteBlock: Fades a row of title sprites: the selected sprite brightens towards 0x40 (0x80 when highlighted, with transparency mode 4) and is added to the display, the others dim by 10 and are removed when they reach 0. */
+void iRunMpSpriteBlock(struct TitleSprite { uint8_t pad00[0x14]; uint8_t r; uint8_t g; uint8_t b; uint8_t pad17[0x11]; int32_t f28; } *s, int32_t n, int32_t sel, int32_t big)
 {
     extern int32_t EGSDisplayAddSprite(uint8_t *display, uint8_t *object);
     extern void EGSTextureSetSpriteTransparency(struct TitleSprite *s, int32_t mode);
@@ -3469,12 +3524,13 @@ void Title2Function_07894(struct TitleSprite { uint8_t pad00[0x14]; uint8_t r; u
 }
 
 /* SF3 unit: title2_function_07a18 | Title2Function_07A18 */
-/* SF3 retail BIN/TITLE2.OVL +0x7A18..+0x7BFC: Title2Function_07A18 (484 bytes); the assembler pads its .text to 496 (12 unowned alignment bytes, flagged on the row). */
+#include "sf3/title2_names.h"
+/* SF3 retail BIN/TITLE2.OVL +0x7A18..+0x7BFC: iUpdateMp (484 bytes); the assembler pads its .text to 496 (12 unowned alignment bytes, flagged on the row). */
 #include "sf2/recovered.h"
 
-/* Title2Function_07A18 (SF2 twin title_06D34): multiplayer title preview update - services stream requests, shows the selected arena preview (dimmed in mode 8 unless unlocked) and both selected player previews when loaded. Renamed labels: D_8012A504->D_8012D6F8, func_80152500->Title2Function_07894. */
-/* Title2Function_07A18: Multiplayer title preview update: services stream requests, then (outside the multiplayer sub-mode) shows the selected arena preview if it is loaded - dimmed in title mode 8 unless the arena is unlocked - and shows both selected player previews when their models are loaded (title_06BB0). */
-void Title2Function_07A18(void)
+/* iUpdateMp (SF2 twin title_06D34): multiplayer title preview update - services stream requests, shows the selected arena preview (dimmed in mode 8 unless unlocked) and both selected player previews when loaded. Renamed labels: D_8012A504->D_8012D6F8, func_80152500->iRunMpSpriteBlock. */
+/* iUpdateMp: Multiplayer title preview update: services stream requests, then (outside the multiplayer sub-mode) shows the selected arena preview if it is loaded - dimmed in title mode 8 unless the arena is unlocked - and shows both selected player previews when their models are loaded (title_06BB0). */
+void iUpdateMp(void)
 {
     auto inline uint32_t BitArrayTest(uint32_t *bitarray, int32_t index);
     inline uint32_t BitArrayTest(uint32_t *bitarray, int32_t index)
@@ -3501,7 +3557,7 @@ void Title2Function_07A18(void)
     extern uint8_t gGameOptionFlagsB __asm__("gGameOptionFlags");
     extern uint8_t D_8012D6F8;
     extern void CheckStreamRequests(int32_t a);
-    extern void Title2Function_07894(uint8_t *s, int32_t n, int32_t sel, int32_t big);
+    extern void iRunMpSpriteBlock(uint8_t *s, int32_t n, int32_t sel, int32_t big);
     uint32_t ok;
     int32_t arena;
     int32_t player;
@@ -3516,24 +3572,24 @@ void Title2Function_07A18(void)
         else
             ok = 1;
         if (BitArrayTest(mMpArenasLoaded, arena))
-            Title2Function_07894(mData + 0x1C4F0, 10, arena, ok);
+            iRunMpSpriteBlock(mData + 0x1C4F0, 10, arena, ok);
     }
     player = gGameOptionFlagsB;
     if (BitArrayTest(mMpPlayersLoaded, player))
-        Title2Function_07894(mData + 0x1C6A8, 27, player, 1);
+        iRunMpSpriteBlock(mData + 0x1C6A8, 27, player, 1);
     player = D_8012D6F8;
     if (BitArrayTest(mMpPlayersLoaded, player))
-        Title2Function_07894(mData + 0x1CB78, 27, player, 1);
+        iRunMpSpriteBlock(mData + 0x1CB78, 27, player, 1);
 }
 
 /* SF3 unit: title2_function_07bfc | Title2Function_07BFC */
+#include "sf3/title2_names.h"
 #include "sf3/recovered.h"
 
-/* SF3 retail BIN/TITLE2.OVL +0x7BFC (344 bytes): Title2Function_07BFC. Placeholder offset name; no SF1/SF2
- * name is attested. Refreshes the options-screen selector rows (game option flags, controller config with
- * its availability bit, settings selection) through Title2Function_07894. Fresh C from the SF3 disassembly;
+/* SF3 retail BIN/TITLE2.OVL +0x7BFC (344 bytes): iUpdateMini. Refreshes the options-screen selector rows (game option flags, controller config with
+ * its availability bit, settings selection) through iRunMpSpriteBlock. Fresh C from the SF3 disassembly;
  * the bit-array test that retail inlines is a GNU nested auto inline helper. */
-void Title2Function_07BFC(void)
+void iUpdateMini(void)
 {
     auto inline uint32_t BitArrayTest(uint32_t *bitarray, int32_t index);
     inline uint32_t BitArrayTest(uint32_t *bitarray, int32_t index)
@@ -3564,30 +3620,31 @@ void Title2Function_07BFC(void)
     extern int32_t D_8015C76C;
     extern char **D_8015C780;
     extern uint8_t *mData;
-    extern void Title2Function_07894(uint8_t *s, int32_t n, int32_t sel, int32_t big);
+    extern void iRunMpSpriteBlock(uint8_t *s, int32_t n, int32_t sel, int32_t big);
     extern void Title2CallWithContext_5C84(int32_t context, char *value);
     struct Ctl *ctl;
     int32_t cur;
     int32_t sel;
 
-    Title2Function_07894(mData + 0x1C6A8, 12, gGameOptionFlagsB, 1);
+    iRunMpSpriteBlock(mData + 0x1C6A8, 12, gGameOptionFlagsB, 1);
     ctl = &gSettings_8012D6F8.ctl;
     cur = ctl->cur;
-    Title2Function_07894(mData + 0x1C4F0, 10, cur, BitArrayTest(D_8015C794, cur));
+    iRunMpSpriteBlock(mData + 0x1C4F0, 10, cur, BitArrayTest(D_8015C794, cur));
     sel = gSettings_8012D6F8.sel;
-    Title2Function_07894(mData + 0x1CB78, 5, sel, 1);
-    Title2Function_07894(mData + 0x1D048, 6, D_8015C76C, ctl->joy[cur][sel] >= D_8015C76C);
+    iRunMpSpriteBlock(mData + 0x1CB78, 5, sel, 1);
+    iRunMpSpriteBlock(mData + 0x1D048, 6, D_8015C76C, ctl->joy[cur][sel] >= D_8015C76C);
     Title2CallWithContext_5C84(1, D_8015C780[D_8015C76C]);
 }
 
 /* SF3 unit: title2_title2pop_when_count_reached_7d5c | Title2PopWhenCountReached_7D5C */
-/* SF3 retail BIN/TITLE2.OVL +0x7D5C. Name is a guess (no SF1/SF2 counterpart identified). */
+#include "sf3/title2_names.h"
+/* SF3 retail BIN/TITLE2.OVL +0x7D5C. */
 #include "sf2/recovered.h"
 
 extern uint8_t *mData;
 extern void iTitlePopMode(void);
 
-void Title2PopWhenCountReached_7D5C(void)
+void iUpdateSaveSettings(void)
 {
     if (!(*(int16_t *)(mData + 0x9A50) < *(int16_t *)(mData + 0x9A52))) {
         iTitlePopMode();
@@ -3718,11 +3775,12 @@ void iCreateMultiString(int32_t count, char *buffer, char **locations, ...)
 }
 
 /* SF3 unit: title2_function_08104 | Title2Function_08104 Title2Function_0849C Title2Function_08794 */
-/* SF3 retail BIN/TITLE2.OVL +0x8104..+0x8E18: Title2Function_08104 (920 bytes), Title2Function_0849C (760) and Title2Function_08794 (1,668), linked as one .text; the assembler pads the 3,348-byte group to 3,360 (12 unowned alignment bytes after the last routine, flagged on its row). Multiplayer-menu routines whose SF2 twins live in SF2 TITLE. */
+#include "sf3/title2_names.h"
+/* SF3 retail BIN/TITLE2.OVL +0x8104..+0x8E18: iAddEntriesToWindow (920 bytes), iDrawMenu (760) and Title2Function_08794 (1,668), linked as one .text; the assembler pads the 3,348-byte group to 3,360 (12 unowned alignment bytes after the last routine, flagged on its row). Multiplayer-menu routines whose SF2 twins live in SF2 TITLE. */
 #include "sf2/recovered.h"
 
-/* Title2Function_08104 (offset placeholder; SF2 twin title_071D8): adds a list of title strings to a text window. Renamed labels: D_8014C070->D_80151254, D_8015873C->D_8015E840, D_80158758->D_8015E85C, D_80158780->D_8015E884, D_801587AC->D_8015E8B0, Title_iCreateMultiString->iCreateMultiString, D_80158670->D_8015E708. */
-void Title2Function_08104(int32_t window, int32_t count, struct TitleEntry { int32_t type; char **text; int32_t *strings; } *entry)
+/* iAddEntriesToWindow (SF2 twin title_071D8): adds a list of title strings to a text window. Renamed labels: D_8014C070->D_80151254, D_8015873C->D_8015E840, D_80158758->D_8015E85C, D_80158780->D_8015E884, D_801587AC->D_8015E8B0, Title_iCreateMultiString->iCreateMultiString, D_80158670->D_8015E708. */
+void iAddEntriesToWindow(int32_t window, int32_t count, struct TitleEntry { int32_t type; char **text; int32_t *strings; } *entry)
 {
     struct SF2Font16 { uint32_t word[4]; };
     extern uint8_t *mData;
@@ -3829,9 +3887,9 @@ void Title2Function_08104(int32_t window, int32_t count, struct TitleEntry { int
     }
 }
 
-/* Title2Function_0849C (offset placeholder; SF2 twin title_07570). Renamed labels: D_80156BE4->D_8015CCD4, D_80157000->D_8015D110, func_80151228->Title2Function_056D0, func_80152B28->func_80158A54. */
-/* Title2Function_0849C: Title menu (re)build for a selection: picks the first set bit of the selection mask (clearing it from mNewMenu) and its window; in multiplayer mode 8 runs the per-player mode's leave/after/change callbacks around re-filling the window strings, otherwise resets both selections and the 30 string slots, runs the title mode's enter/leave/change callbacks, refills the strings and rebuilds the query windows. */
-void Title2Function_0849C(int32_t mode)
+/* iDrawMenu (SF2 twin title_07570). Renamed labels: D_80156BE4->D_8015CCD4, D_80157000->D_8015D110, func_80151228->iSetupMp, func_80152B28->func_80158A54. */
+/* iDrawMenu: Title menu (re)build for a selection: picks the first set bit of the selection mask (clearing it from mNewMenu) and its window; in multiplayer mode 8 runs the per-player mode's leave/after/change callbacks around re-filling the window strings, otherwise resets both selections and the 30 string slots, runs the title mode's enter/leave/change callbacks, refills the strings and rebuilds the query windows. */
+void iDrawMenu(int32_t mode)
 {
     struct TitleMode { int32_t unk0; int32_t unk4; int32_t unk8; void (*change)(); void (*enter)(); void (*leave)(); void (*after)(); int32_t unk1C; };
     extern uint8_t *mData;
@@ -3843,7 +3901,7 @@ void Title2Function_0849C(int32_t mode)
     extern int32_t D_8015CCD4[];
     extern int32_t mMpPositions[];
     extern void title_01718(void);
-    extern void Title2Function_056D0(void);
+    extern void iSetupMp(void);
     extern void func_80158A54(int32_t window, int32_t a, int32_t b);
     extern void iSetSelection(int32_t a, int32_t b, int32_t c, int32_t d, int32_t e);
     struct TitleMode *m;
@@ -3856,7 +3914,7 @@ void Title2Function_0849C(int32_t mode)
     window = ((int32_t *)(mData + 0x8004))[0];
     if (mTitleMode == 8 && mode == 7) {
         title_01718();
-        Title2Function_056D0();
+        iSetupMp();
     }
     for (i = 0; i < 7; i++) {
         if ((mode >> i) & 1) {
@@ -3901,7 +3959,7 @@ void Title2Function_0849C(int32_t mode)
     title_01718();
 }
 
-/* Title2Function_08794 (offset placeholder; SF2 twin title_078FC): multiplayer option-screen controller. Renamed labels: D_80156BE4->D_8015CCD4. */
+/* Title2Function_08794 (SF2 twin title_078FC): multiplayer option-screen controller. Renamed labels: D_80156BE4->D_8015CCD4. */
 /* Title2Function_08794: Multiplayer title controller handler for one player: picks the player's mode (shared mode 0 until the player moves to his own column), moves the cursor up/down with wrap-around and column hand-over (mode 0 to the player's own mode when the arena list allows it, modes 2-3 back to the shared column when the other player is there), sends left/right to the mode's adjust handler, passes modes 4-5 to iProgramMpController, and handles the back button (leave or pop the title mode) and the select / last-item buttons. */
 void Title2Function_08794(int32_t player, uint32_t pressed)
 {
@@ -3920,7 +3978,7 @@ void Title2Function_08794(int32_t player, uint32_t pressed)
     extern void iLeaveMpOptions(int32_t player);
     extern void EGSDeviceGraphicsClearScreen(int32_t mode);
     extern void Title2LeaveMp_7DB4(void);
-    extern void Title2Shutdown_2760(void);
+    extern void iTitleStop(void);
     extern int32_t mTitleMode;
     extern int32_t title2Word_80121BC0;
     auto inline uint32_t BitArrayTest(uint32_t *bitarray, int32_t index);
@@ -4020,7 +4078,7 @@ void Title2Function_08794(int32_t player, uint32_t pressed)
             } else if (mode - 2 < 2) {
                 EGSDeviceGraphicsClearScreen(0);
                 Title2LeaveMp_7DB4();
-                Title2Shutdown_2760();
+                iTitleStop();
                 mTitleMode = 20;
                 title2Word_80121BC0 = 0;
             } else {
@@ -4165,6 +4223,7 @@ void iTitleJoystick(int32_t mode)
 #undef BIT_ARRAY_TEST
 
 /* SF3 unit: title2_function_09358 | Title2Function_09498 iTitleLeave */
+#include "sf3/title2_names.h"
 /* TITLE2 +0x9358..+0x9680. The adjacent save entry is a separate unit. */
 #include "sf2/recovered.h"
 
@@ -4219,7 +4278,7 @@ void iTitleLeave(void)
     }
 }
 
-/* Title2Function_09498 (offset placeholder): TITLE2 per-frame title update (counterpart of TITLE TitleFunction_061D4). Renamed labels: D_80150B58->D_80150E40, D_8015744C->D_8015CCFC, iRunSelection->Title2Function_0195C, func_80153ABC->func_80154A74, func_80156328->func_80158DEC, func_80156548->func_80159768, iTitleLeave->iTitleLeave. */
+/* Title2Function_09498: TITLE2 per-frame title update (counterpart of TITLE TitleFunction_061D4). Renamed labels: D_80150B58->D_80150E40, D_8015744C->D_8015CCFC, iRunSelection->iRunSelection, func_80153ABC->func_80154A74, func_80156328->func_80158DEC, func_80156548->func_80159768, iTitleLeave->iTitleLeave. */
 
 void Title2Function_09498(void) {
     extern int32_t D_8015E5E0;
@@ -4232,7 +4291,7 @@ void Title2Function_09498(void) {
     extern void (*D_8015CCFC[][8])(void);
     extern void InterfaceAnimate(int32_t);
     extern void TextUpdate(void);
-    extern void Title2Function_0195C(int32_t);
+    extern void iRunSelection(int32_t);
     extern void iTitleLeave(void);
     extern void iTitleStart(void);
     extern void iTitlePushMode(int32_t);
@@ -4263,10 +4322,10 @@ void Title2Function_09498(void) {
     InterfaceAnimate(0);
     TextUpdate();
     if (D_8015E5E0 != 0 || D_8015E5E4 != 0) {
-        Title2Function_0195C(0);
+        iRunSelection(0);
     }
     if (D_8015E5E8 != 0 || D_8015E5EC != 0) {
-        Title2Function_0195C(1);
+        iRunSelection(1);
     }
     if (mode >= 0x11) {
         iTitleLeave();
@@ -4648,7 +4707,8 @@ void iTallySpriteLoader(uint32_t index)
 }
 
 /* SF3 unit: title2_title2confirm_player_a320 | Title2ConfirmPlayer_A320 */
-/* SF3 retail BIN/TITLE2.OVL +0xA320. Name is a guess (no SF1/SF2 counterpart identified). */
+#include "sf3/title2_names.h"
+/* SF3 retail BIN/TITLE2.OVL +0xA320. */
 #include "sf2/recovered.h"
 
 extern int32_t mCurItem[];
@@ -4656,7 +4716,7 @@ extern int32_t title2Word_8015D110;
 extern int32_t title2Silent_8015E580;
 extern void Title2Callee_B654(int32_t player, int32_t value);
 
-void Title2ConfirmPlayer_A320(int32_t player)
+void iExecuteMpMain(int32_t player)
 {
     if (mCurItem[player] == 2) {
         title2Word_8015D110 = 1;
@@ -4668,6 +4728,7 @@ void Title2ConfirmPlayer_A320(int32_t player)
 
 
 /* SF3 unit: title2_mp_execute_a388 | iExecuteMpOptions iExecuteMpPlayer */
+#include "sf3/title2_names.h"
 #include "title_card.inc"
 /* SF3 retail BIN/TITLE2.OVL +0xA388..0xA658: iExecuteMpOptions and
  * iExecuteMpPlayer, linked as one 720-byte .text. Both names come from the
@@ -4699,7 +4760,7 @@ extern void iQuery(char *text, int32_t type, int32_t unused, void (*callback)(in
 extern void iSaveSettings(int32_t save);
 extern void SysPlaySong(int32_t bank, int32_t sound, int32_t volume, int32_t position);
 extern void iStartFirstLevel(int32_t mode);
-extern void Title2RebuildQueryWindows(void);
+extern void iDrawInstructions(void);
 extern int32_t TextReplaceString(int32_t string, char *text);
 extern void iChangeMpGeneric(int32_t player, int32_t item, int32_t change);
 
@@ -4763,7 +4824,7 @@ void iExecuteMpPlayer(int32_t player)
             iKillCursor(1);
             titleSelectedLevel = D_8012D734 + 29;
             iStartFirstLevel(1);
-            Title2RebuildQueryWindows();
+            iDrawInstructions();
             break;
         }
         text = D_8015CFDC[player * 18];
@@ -4961,6 +5022,7 @@ void iChangeMpControl(int player, int option)
 }
 
 /* SF3 unit: title2_i_modify_mp | iModifyMpMain iModifyMpOptions */
+#include "sf3/title2_names.h"
 /* SF3 retail BIN/TITLE2.OVL +0xAA90..+0xAD40: iModifyMpMain and iModifyMpOptions,
  * written from the retail disassembly (no SF1/SF2 source). Names come from SF3's
  * mMpModes[0]/[1] modify slots, which match SF2's mMpModes layout. The two
@@ -4971,7 +5033,7 @@ void iModifyMpMain(int32_t player, int32_t dir)
 {
     extern int32_t mCurItem[2];
     extern uint8_t gMpGameInfo[];
-    extern void Title2InitializeMpMain_B144(int32_t player);
+    extern void iInitializeMpMain(int32_t player);
     extern void iChangeMpGeneric(int, int, int);
     uint8_t *arena;
     int32_t delta;
@@ -5002,7 +5064,7 @@ void iModifyMpMain(int32_t player, int32_t dir)
     case 2:
         break;
     }
-    Title2InitializeMpMain_B144(player);
+    iInitializeMpMain(player);
     iChangeMpGeneric(player, mCurItem[player], 0);
 }
 
@@ -5215,6 +5277,7 @@ void iSetupMpPlayer(int32_t index)
 }
 
 /* SF3 unit: title2_mp_init | Title2InitializeMpMain_B144 iInitializeMpControl iInitializeMpOptions iInitializeMpPlayer */
+#include "sf3/title2_names.h"
 /* SF3 retail BIN/TITLE2.OVL +0xB144..0xB654: the multiplayer menu
  * initializers, linked as one 1,296-byte .text. */
 #include "sf2/recovered.h"
@@ -5236,7 +5299,7 @@ extern char mMpScoreString[32];
 extern char mMpTimeString[32];
 extern int32_t TextReplaceString(int32_t string, char *text);
 
-void Title2InitializeMpMain_B144(void)
+void iInitializeMpMain(void)
 {
     uint8_t *info = &gMpGameInfo[136];
     SfTitleMpEntry *entries = mMpMainEntries;

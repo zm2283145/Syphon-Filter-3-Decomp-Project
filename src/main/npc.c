@@ -710,8 +710,9 @@ void NPCGenDispatch(uint16_t *msg)
 }
 
 /* SF3 unit: npc_reset_to_path_start | NPCResetToPathStart */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
-void NPCResetToPathStart(uint8_t *gobj)
+void NPCGobjInit(uint8_t *gobj)
 {
     typedef struct {
         uint32_t w00;
@@ -1981,7 +1982,7 @@ int32_t NPCDebugGetNoDamageFlag(void)
  * path-zone nibble of its node and of the target's node (pathInfo 12-byte records, flags +6 bits 8..11), the distance
  * (+0x0E) against 192/640/800, the courage byte (+0x13), the grenade-landed check and npcIsPosInThisDirection; calls
  * npcRequestKneelRelease on the release paths. Fresh C */
-int32_t NPCChooseCoverStance(uint8_t *npc)
+int32_t NPCGetMoveMode(uint8_t *npc)
 {
     typedef struct SfKneelB {
         uint32_t flags;
@@ -2650,7 +2651,7 @@ int32_t NPCActivate(int32_t id)
     extern void CASRequestAction(int32_t id, int32_t action);
     extern void NPCRadarAdd(int32_t id);
     extern int32_t NPCGetGeneratorIndex(int32_t id);
-    extern int32_t NPCChooseCoverStance(uint8_t *gobj);
+    extern int32_t NPCGetMoveMode(uint8_t *gobj);
     uint8_t *gobj = sGobjArray[id];
     SfNpcActInfo *npc = *(SfNpcActInfo **)(gobj + 28);
     int32_t seen;
@@ -2717,7 +2718,7 @@ int32_t NPCActivate(int32_t id)
     if (*(*(uint8_t **)(gobj + 16) + 12) == 19) {
         CASRequestAction(id, 141);
     }
-    (*(SfNpcActInfo **)(gobj + 28))->state[53] = NPCChooseCoverStance(gobj);
+    (*(SfNpcActInfo **)(gobj + 28))->state[53] = NPCGetMoveMode(gobj);
     CASRequestAction(id, 6);
     return 1;
 }

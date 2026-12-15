@@ -1,4 +1,5 @@
 /* SF3 unit: obj_part_dispatch | SF3ObjPartDispatch */
+#include "sf3/main_names.h"
 /*
  * Adapted from Syphon-Filter-2-Decomp-Project, src/recovered/bnr_obj_part.c
  * (OBJ_PART_0000), blob 00bc2501de1f3c7acab0c0d8fea1f12c90405e06.
@@ -28,7 +29,7 @@
 #include "sf3/recovered.h"
 
 extern uint8_t D_80122578;
-extern int16_t D_80122400;
+extern int16_t gWeatherObjID;
 extern void ParticleHotbox(int *box, int flag);
 extern void VirtualInitWithMessage(uint8_t *info, int32_t value, int32_t kind) __asm__("VIRTUALObjInit");
 
@@ -54,8 +55,8 @@ void SF3ObjPartDispatch(uint8_t *msg)
     } else if (type == 17) {
         if (info[36] & 4) {
             info[36] &= ~4;
-            if (D_80122400 != -1)
-                SysPostMessage(25, 5, D_80122400, D_80122400, 0, 0, 0, 0);
+            if (gWeatherObjID != -1)
+                SysPostMessage(25, 5, gWeatherObjID, gWeatherObjID, 0, 0, 0, 0);
             ParticleHotbox(*(int **)(msg + 16), 0);
         }
     } else if (type == 39) {

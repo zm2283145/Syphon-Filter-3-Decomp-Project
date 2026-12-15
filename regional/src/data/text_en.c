@@ -1,3 +1,4 @@
+#include "sf3/main_names.h"
 /* PAL variant of src/data/sdata_80121EC0.c. US symbol labels retained for comparison. */
 extern char D_8010D890[];
 extern char D_8010D8A0[];
@@ -105,11 +106,11 @@ unsigned short ssScriptList[3] = { 0x0000, 0x0000, 0x0000 };
 unsigned short ssScriptListChanged = 0x0000;
 unsigned int D_8012203C = 0x00000000;
 unsigned short ssSceneryId = 0xFFFF;
-unsigned short ssLinkedGobjA = 0xFFFF;
-unsigned short ssLinkedGobjB = 0xFFFF;
+unsigned short ssTurretId = 0xFFFF;
+unsigned short ssBarrelId = 0xFFFF;
 unsigned short D_80122046 = 0xFFFF;
-unsigned char ssLinkedGobjActive = 0x00;
-unsigned char ssScriptFlag = 0x00;
+unsigned char ssTankEnabled = 0x00;
+unsigned char ssTankReady = 0x00;
 unsigned short D_8012204A = 0x0000;
 unsigned int ssThisXA = 0xFFFFFFFF;
 unsigned int ssThisXATime = 0x00000000;

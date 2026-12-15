@@ -64,46 +64,46 @@ script NPCFACETEXTURES
   endevent
   event 11 0x0000
     ssVarSet #0 0x0009
-    ssCmd09 #89 0x0000
-    ssCmd09 #90 0x0001
-    ssCmd09 #50 0x0002
-    ssCmd09 #51 0x0003
-    ssCmd09 #52 0x0004
-    ssCmd09 #53 0x0005
-    ssCmd09 #54 0x0006
-    ssCmd09 #55 0x0007
-    ssCmd09 #56 0x0008
+    ssNpcSetTexture #89 0x0000
+    ssNpcSetTexture #90 0x0001
+    ssNpcSetTexture #50 0x0002
+    ssNpcSetTexture #51 0x0003
+    ssNpcSetTexture #52 0x0004
+    ssNpcSetTexture #53 0x0005
+    ssNpcSetTexture #54 0x0006
+    ssNpcSetTexture #55 0x0007
+    ssNpcSetTexture #56 0x0008
     end
   endevent
   event 6 0x0000
     if
       cond ssVarIsEqual 0x0000 0x0009
     then
-      ssCmd09 THIS #9
+      ssNpcSetTexture THIS #9
       ssVarSet #0 0x000A
     endif
     if
       cond ssVarIsEqual 0x0000 0x000A
     then
-      ssCmd09 THIS #10
+      ssNpcSetTexture THIS #10
       ssVarSet #0 0x0000
     endif
     if
       cond ssVarIsEqual 0x0000 0x0000
     then
-      ssCmd09 THIS #0
+      ssNpcSetTexture THIS #0
       ssVarSet #0 0x0001
     endif
     if
       cond ssVarIsEqual 0x0000 0x0001
     then
-      ssCmd09 THIS #1
+      ssNpcSetTexture THIS #1
       ssVarSet #0 0x0002
     endif
     if
       cond ssVarIsEqual 0x0000 0x0002
     then
-      ssCmd09 THIS #2
+      ssNpcSetTexture THIS #2
       ssVarSet #0 0x0003
     endif
     end
@@ -469,7 +469,7 @@ script KILLEM
   event 34 0x004B
     ssXAStop #0
     ssVarSet 0x8002 #0
-    ssCmd49 #0
+    ssGabeTeleportReturn #0
     ssCmd1E #2 0x0000
     ssNpcRadio NPCS #0
     ssScriptDisable #6

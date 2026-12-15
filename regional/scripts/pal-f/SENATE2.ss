@@ -62,12 +62,12 @@ script NPCFACETEXTURES
     end
   endevent
   event 11 0x0000
-    ssCmd09 0x00CB #0
-    ssCmd09 0x00CC #0
-    ssCmd09 0x0083 #1
-    ssCmd09 0x0084 #5
-    ssCmd09 0x0085 #7
-    ssCmd09 0x0086 #3
+    ssNpcSetTexture 0x00CB #0
+    ssNpcSetTexture 0x00CC #0
+    ssNpcSetTexture 0x0083 #1
+    ssNpcSetTexture 0x0084 #5
+    ssNpcSetTexture 0x0085 #7
+    ssNpcSetTexture 0x0086 #3
     end
   endevent
   leftover 0x00000000
@@ -872,7 +872,7 @@ script PUPPETEER02A
   event 0 0x0000
     if
       cond ssNpcIsDown 0x005B
-      cond ssCond27 0x005B /not,and
+      cond ssNpcIsInViewCone 0x005B /not,and
       cond ssNpcIsActive 0x005B /and
     then
       ssVarInc #0
@@ -884,7 +884,7 @@ script PUPPETEER02A
     endif
     if
       cond ssNpcIsDown 0x005C
-      cond ssCond27 0x005C /not,and
+      cond ssNpcIsInViewCone 0x005C /not,and
       cond ssNpcIsActive 0x005C /and
     then
       ssVarInc #1
@@ -896,7 +896,7 @@ script PUPPETEER02A
     endif
     if
       cond ssNpcIsDown 0x005D
-      cond ssCond27 0x005D /not,and
+      cond ssNpcIsInViewCone 0x005D /not,and
       cond ssNpcIsActive 0x005D /and
     then
       ssVarInc #2
@@ -908,7 +908,7 @@ script PUPPETEER02A
     endif
     if
       cond ssNpcIsDown 0x005E
-      cond ssCond27 0x005E /not,and
+      cond ssNpcIsInViewCone 0x005E /not,and
       cond ssNpcIsActive 0x005E /and
     then
       ssVarInc #3
@@ -920,7 +920,7 @@ script PUPPETEER02A
     endif
     if
       cond ssNpcIsDown 0x005F
-      cond ssCond27 0x005F /not,and
+      cond ssNpcIsInViewCone 0x005F /not,and
       cond ssNpcIsActive 0x005F /and
     then
       ssVarInc #4
@@ -932,7 +932,7 @@ script PUPPETEER02A
     endif
     if
       cond ssNpcIsDown 0x0060
-      cond ssCond27 0x0060 /not,and
+      cond ssNpcIsInViewCone 0x0060 /not,and
       cond ssNpcIsActive 0x0060 /and
     then
       ssVarInc #5
@@ -944,7 +944,7 @@ script PUPPETEER02A
     endif
     if
       cond ssNpcIsDown 0x0061
-      cond ssCond27 0x0061 /not,and
+      cond ssNpcIsInViewCone 0x0061 /not,and
       cond ssNpcIsActive 0x0061 /and
     then
       ssVarInc #6
@@ -967,7 +967,7 @@ script PUPPETEER02
   event 0 0x0000
     if
       cond ssNpcIsDown 0x0056
-      cond ssCond27 0x0056 /not,and
+      cond ssNpcIsInViewCone 0x0056 /not,and
       cond ssNpcIsActive 0x0056 /and
     then
       ssVarInc #25
@@ -979,7 +979,7 @@ script PUPPETEER02
     endif
     if
       cond ssNpcIsDown 0x0057
-      cond ssCond27 0x0057 /not,and
+      cond ssNpcIsInViewCone 0x0057 /not,and
       cond ssNpcIsActive 0x0057 /and
     then
       ssVarInc #26
@@ -991,7 +991,7 @@ script PUPPETEER02
     endif
     if
       cond ssNpcIsDown 0x0058
-      cond ssCond27 0x0058 /not,and
+      cond ssNpcIsInViewCone 0x0058 /not,and
       cond ssNpcIsActive 0x0058 /and
     then
       ssVarInc #27
@@ -1003,7 +1003,7 @@ script PUPPETEER02
     endif
     if
       cond ssNpcIsDown 0x0059
-      cond ssCond27 0x0059 /not,and
+      cond ssNpcIsInViewCone 0x0059 /not,and
       cond ssNpcIsActive 0x0059 /and
     then
       ssVarInc #28
@@ -1015,7 +1015,7 @@ script PUPPETEER02
     endif
     if
       cond ssNpcIsDown 0x005A
-      cond ssCond27 0x005A /not,and
+      cond ssNpcIsInViewCone 0x005A /not,and
       cond ssNpcIsActive 0x005A /and
     then
       ssVarInc #29
@@ -1435,7 +1435,7 @@ script MARAMOVIE
   event 0 0x0000
     if
       cond ssNpcIsDown 0x0054
-      cond ssCond27 0x0054 /not,and
+      cond ssNpcIsInViewCone 0x0054 /not,and
       cond ssNpcIsActive 0x0054 /and
     then
       ssVarInc #11
@@ -1447,7 +1447,7 @@ script MARAMOVIE
     endif
     if
       cond ssNpcIsDown 0x0055
-      cond ssCond27 0x0055 /not,and
+      cond ssNpcIsInViewCone 0x0055 /not,and
       cond ssNpcIsActive 0x0055 /and
     then
       ssVarInc #12
@@ -1630,7 +1630,7 @@ script PUPPETEER01
   event 0 0x0000
     if
       cond ssNpcIsDown 0x0048
-      cond ssCond27 0x0048 /not,and
+      cond ssNpcIsInViewCone 0x0048 /not,and
       cond ssNpcIsActive 0x0048 /and
     then
       ssVarInc #17
@@ -1642,7 +1642,7 @@ script PUPPETEER01
     endif
     if
       cond ssNpcIsDown 0x0049
-      cond ssCond27 0x0049 /not,and
+      cond ssNpcIsInViewCone 0x0049 /not,and
       cond ssNpcIsActive 0x0049 /and
     then
       ssVarInc #18
@@ -1654,7 +1654,7 @@ script PUPPETEER01
     endif
     if
       cond ssNpcIsDown 0x004A
-      cond ssCond27 0x004A /not,and
+      cond ssNpcIsInViewCone 0x004A /not,and
       cond ssNpcIsActive 0x004A /and
     then
       ssVarInc #19
@@ -1666,7 +1666,7 @@ script PUPPETEER01
     endif
     if
       cond ssNpcIsDown 0x004B
-      cond ssCond27 0x004B /not,and
+      cond ssNpcIsInViewCone 0x004B /not,and
       cond ssNpcIsActive 0x004B /and
     then
       ssVarInc #20
@@ -1678,7 +1678,7 @@ script PUPPETEER01
     endif
     if
       cond ssNpcIsDown 0x004C
-      cond ssCond27 0x004C /not,and
+      cond ssNpcIsInViewCone 0x004C /not,and
       cond ssNpcIsActive 0x004C /and
     then
       ssVarInc #21
@@ -1690,7 +1690,7 @@ script PUPPETEER01
     endif
     if
       cond ssNpcIsDown 0x004D
-      cond ssCond27 0x004D /not,and
+      cond ssNpcIsInViewCone 0x004D /not,and
       cond ssNpcIsActive 0x004D /and
     then
       ssVarInc #22
@@ -1702,7 +1702,7 @@ script PUPPETEER01
     endif
     if
       cond ssNpcIsDown 0x004E
-      cond ssCond27 0x004E /not,and
+      cond ssNpcIsInViewCone 0x004E /not,and
       cond ssNpcIsActive 0x004E /and
     then
       ssVarInc #23
@@ -1714,7 +1714,7 @@ script PUPPETEER01
     endif
     if
       cond ssNpcIsDown 0x004F
-      cond ssCond27 0x004F /not,and
+      cond ssNpcIsInViewCone 0x004F /not,and
       cond ssNpcIsActive 0x004F /and
     then
       ssVarInc #24
@@ -1726,7 +1726,7 @@ script PUPPETEER01
     endif
     if
       cond ssNpcIsDown 0x0050
-      cond ssCond27 0x0050 /not,and
+      cond ssNpcIsInViewCone 0x0050 /not,and
       cond ssNpcIsActive 0x0050 /and
     then
       ssVarInc #25
@@ -1738,7 +1738,7 @@ script PUPPETEER01
     endif
     if
       cond ssNpcIsDown 0x0051
-      cond ssCond27 0x0051 /not,and
+      cond ssNpcIsInViewCone 0x0051 /not,and
       cond ssNpcIsActive 0x0051 /and
     then
       ssVarInc #26
@@ -1750,7 +1750,7 @@ script PUPPETEER01
     endif
     if
       cond ssNpcIsDown 0x0052
-      cond ssCond27 0x0052 /not,and
+      cond ssNpcIsInViewCone 0x0052 /not,and
       cond ssNpcIsActive 0x0052 /and
     then
       ssVarInc #27
@@ -1762,7 +1762,7 @@ script PUPPETEER01
     endif
     if
       cond ssNpcIsDown 0x0053
-      cond ssCond27 0x0053 /not,and
+      cond ssNpcIsInViewCone 0x0053 /not,and
       cond ssNpcIsActive 0x0053 /and
     then
       ssVarInc #28

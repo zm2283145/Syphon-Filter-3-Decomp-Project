@@ -55,9 +55,9 @@ script NPCFACETEXTURES
     end
   endevent
   event 11 0x0000
-    ssCmd09 #55 0x0000
-    ssCmd09 #17 0x0003
-    ssCmd09 #18 0x0003
+    ssNpcSetTexture #55 0x0000
+    ssNpcSetTexture #17 0x0003
+    ssNpcSetTexture #18 0x0003
     end
   endevent
   leftover 0x00000000
@@ -790,28 +790,28 @@ script ACTIVATION
     endif
     if
       cond ssNpcIsDown 0x003A
-      cond ssCond27 0x003A /not,and
+      cond ssNpcIsInViewCone 0x003A /not,and
       cond ssNpcIsActive 0x003A /and
     then
       ssNpcDisable #58
     endif
     if
       cond ssNpcIsDown 0x003B
-      cond ssCond27 0x003B /not,and
+      cond ssNpcIsInViewCone 0x003B /not,and
       cond ssNpcIsActive 0x003B /and
     then
       ssNpcDisable #59
     endif
     if
       cond ssNpcIsDown 0x000D
-      cond ssCond27 0x000D /not,and
+      cond ssNpcIsInViewCone 0x000D /not,and
       cond ssNpcIsActive 0x000D /and
     then
       ssNpcDisable #13
     endif
     if
       cond ssNpcIsDown 0x000E
-      cond ssCond27 0x000E /not,and
+      cond ssNpcIsInViewCone 0x000E /not,and
       cond ssNpcIsActive 0x000E /and
     then
       ssNpcDisable #14

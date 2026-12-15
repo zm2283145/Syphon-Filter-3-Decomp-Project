@@ -1,3 +1,5 @@
+#include "sf3/title_peer_names.h"
+#include "sf3/title_names.h"
 /* TITLE.OVL .data file offset 0x06498-0x06D00 (runtime 0x80156DE8, 2152 bytes), 39 object(s).
  * Split at the addresses the overlay code references, at pointer targets and at string literals.
  * Names are SF2 SYPHON.MAP / SF2 overlay-data names where the SF2 object aligns uniquely with these
@@ -60,8 +62,8 @@ extern char D_8015E8B8[];
 extern char D_8015E8EC[];
 extern char D_8015E914[];
 extern char SysStopMovie[];
-extern char TitleFunction_05598[];
-extern char TitlePopModeWrapper_3EA0[];
+extern char iUpdateSaveSettings[];
+extern char iExecuteVideo[];
 extern char iChangeTitle[];
 extern char iExecuteLevel[];
 extern char iExecuteQuery[];
@@ -71,14 +73,14 @@ extern char iInitializeIntro[];
 extern char iInitializeSave[];
 extern char iLeaveLevel[];
 extern char iSetupNamer[];
-extern char iTitleCreateWindow[];
-extern char iTitleExecuteSaveMenu[];
-extern char iTitleFinishSave[];
-extern char iTitleHighlightItem[];
-extern char iTitleSelectItem[];
-extern char iTitleSetupNameLetters[];
-extern char iTitleSetupYesNo[];
-extern char iTitleWrapItem[];
+extern char iInitializeCheckCD[];
+extern char iExecuteTitle[];
+extern char iUpdateCheckCD[];
+extern char iChangeQuery[];
+extern char iChangeNewGame[];
+extern char iInitializeNamer[];
+extern char iInitializeQuery[];
+extern char iChangeOther[];
 extern char iUpdateDemo[];
 extern char iUpdateIntro[];
 extern char title_03A30[];
@@ -264,11 +266,11 @@ unsigned int D_80157424[2] = {
 unsigned int D_8015742C = 0x00000000;
 unsigned int D_80157430 = 0x00000000;
 unsigned int D_80157434[32] = {
-    0x00000002, 0x00000000, (unsigned int)iTitleExecuteSaveMenu, (unsigned int)iChangeTitle,
+    0x00000002, 0x00000000, (unsigned int)iExecuteTitle, (unsigned int)iChangeTitle,
     0x00000000, (unsigned int)title_04BFC, (unsigned int)title_050C0, 0x00000000,
-    0x00000002, (unsigned int)D_8015735C, (unsigned int)iExecuteQuery, (unsigned int)iTitleHighlightItem,
-    0x00000000, (unsigned int)iTitleSetupYesNo, 0x00000000, (unsigned int)title_055E8,
-    0x00000002, (unsigned int)D_8015737C, (unsigned int)title_03A30, (unsigned int)iTitleHighlightItem,
+    0x00000002, (unsigned int)D_8015735C, (unsigned int)iExecuteQuery, (unsigned int)iChangeQuery,
+    0x00000000, (unsigned int)iInitializeQuery, 0x00000000, (unsigned int)title_055E8,
+    0x00000002, (unsigned int)D_8015737C, (unsigned int)title_03A30, (unsigned int)iChangeQuery,
     0x00000000, (unsigned int)iInitializeSave, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, (unsigned int)title_03BBC, 0x00000000,
     0x00000000, (unsigned int)iInitializeIntro, (unsigned int)iUpdateIntro, 0x00000000
@@ -278,26 +280,26 @@ unsigned int D_801574B4[48] = {
     (unsigned int)title_04880, (unsigned int)iInitializeChooser, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, (unsigned int)TitlePopModeWrapper_3EA0, 0x00000000,
+    0x00000000, 0x00000000, (unsigned int)iExecuteVideo, 0x00000000,
     0x00000000, (unsigned int)title_04F20, (unsigned int)title_05348, (unsigned int)SysStopMovie,
     0x00000002, (unsigned int)D_80157394, (unsigned int)title_03EC0, (unsigned int)title_045FC,
-    (unsigned int)iSetupNamer, (unsigned int)iTitleSetupNameLetters, 0x00000000, 0x00000000,
+    (unsigned int)iSetupNamer, (unsigned int)iInitializeNamer, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000013, (unsigned int)D_80158E00, (unsigned int)iExecuteLevel, (unsigned int)iTitleWrapItem,
+    0x00000013, (unsigned int)D_80158E00, (unsigned int)iExecuteLevel, (unsigned int)iChangeOther,
     (unsigned int)title_04B28, 0x00000000, (unsigned int)title_05590, (unsigned int)iLeaveLevel
 };
 unsigned int D_80157574[48] = {
-    0x00000003, 0x00000000, (unsigned int)title_04028, (unsigned int)iTitleSelectItem,
+    0x00000003, 0x00000000, (unsigned int)title_04028, (unsigned int)iChangeNewGame,
     0x00000000, (unsigned int)title_04BFC, (unsigned int)title_05350, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, (unsigned int)iTitleCreateWindow, (unsigned int)iTitleFinishSave, 0x00000000,
-    0x00000000, 0x00000000, (unsigned int)TitlePopModeWrapper_3EA0, 0x00000000,
+    0x00000000, (unsigned int)iInitializeCheckCD, (unsigned int)iUpdateCheckCD, 0x00000000,
+    0x00000000, 0x00000000, (unsigned int)iExecuteVideo, 0x00000000,
     0x00000000, (unsigned int)iInitializeDemo, (unsigned int)iUpdateDemo, (unsigned int)SysStopMovie,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, (unsigned int)TitleFunction_05598, 0x00000000,
+    0x00000000, 0x00000000, (unsigned int)iUpdateSaveSettings, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000
 };

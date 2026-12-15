@@ -360,7 +360,7 @@ typedef struct {
     uint8_t targetRed, targetGreen, targetBlue;
 } FadeState;
 
-void TextStepFadeColors(FadeState *fade)
+void iTextAnimateStringColor(FadeState *fade)
 {
     int32_t i;
     SfTextGlyph16 *glyph;

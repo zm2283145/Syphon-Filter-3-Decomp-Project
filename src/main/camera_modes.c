@@ -1066,22 +1066,23 @@ void GameCameraSetCollision(uint8_t *camera, uint8_t collision)
 }
 
 /* SF3 unit: sf_func_80036380 | sf_func_80036380 */
-/* sf_func_80036380 (address name; SF2-side guess: the 228-B helper SF2 retail 0x80035860, which SF2 claude-main calls
- * CameraAdjustMultiplayerCollision - a descriptive name, not a SYPHON.MAP name; the SF2 body is multiplayer collision code,
- * so the SF3 body does not correspond and the name is not claimed). Formerly credited as iGameCameraUpdateTargetCollisionOffset
- * by position; that name belongs to the 1,660-B routine at 0x80036390 (orchestrator ruling 2026-12-13).
- * SF3 retail keeps only an empty body with its 48-byte local frame. */
-void sf_func_80036380(void)
+#include "sf3/main_names.h"
+#include <stdint.h>
+
+/* The SF3 map places this hook immediately before the collision update.
+ * Retail keeps the call and stack frame but does not move the camera here. */
+void iGameCameraDescendFastWhenTurningInPlace(uint8_t *camera)
 {
     int unused[12]; /* FORCED: unused local that only pads the frame to retail's 48 bytes (publisher flag, r8) */
 }
 
 
 /* SF3 unit: i_game_camera_update_target_collision_offset | iGameCameraUpdateTargetCollisionOffset */
+#include "sf3/main_names.h"
 /* iGameCameraUpdateTargetCollisionOffset (SF3 US 0x80036390, 1660 bytes): game-camera target collision offset update.
  * Name: SF2 prototype SYPHON.MAP (disc4 0x80035488, 1,640 B; disc8_1 0x80035B10, 1,612 B) directly after GameCameraSetCollision
  * SF2 counterpart: SF2 0x80035944 (credited in SF2 claude-main with heavy forcing; not used here). SF3 calls the
- * 0x80036380 stub (sf_func_80036380) where SF2 calls its 0x80035860 helper (SF2 alias CameraAdjustMultiplayerCollision).
+ * 0x80036380 stub (iGameCameraDescendFastWhenTurningInPlace) where SF2 calls its 0x80035860 helper (SF2 alias CameraAdjustMultiplayerCollision).
  * Fresh SF3 C (claude match-main rounds 17-19). FORCED MATCH (3 constructs, all marked FORCED below and listed in the
  * manifest row's forced_match): the CoBasis scheduling wrapper, the temp stack-slot union and the threshold vector write
  * through a 4-byte int. No register hints, asm statements, volatile or extra flags.
@@ -1094,7 +1095,7 @@ typedef struct SfCoVec { int32_t x, y, z, pad; } SfCoVec;
 typedef struct SfCoSVec { int16_t x, y, z, pad; } SfCoSVec;
 typedef struct SfCoMat { int16_t m[3][3]; int32_t t[3]; } SfCoMat;
 
-extern void sf_func_80036380(uint8_t *camera);
+extern void iGameCameraDescendFastWhenTurningInPlace(uint8_t *camera);
 extern int32_t iGameCameraGetAdditionalYOffsetDuringHang(uint8_t *camera, int32_t flag);
 extern void *memset(void *p, int c, unsigned int n);
 extern void RotMatrixYXZ(SfCoSVec *r, SfCoMat *m);
@@ -1146,7 +1147,7 @@ void iGameCameraUpdateTargetCollisionOffset(uint8_t *camera)
     target = base;
     camera[4761] = 0;
     WORD(PTR(camera, 164), 1304) = 1;
-    sf_func_80036380(camera);
+    iGameCameraDescendFastWhenTurningInPlace(camera);
     if (camera[4760] != 0) {
         mode = WORD(camera, 308);
         if (mode != 6 && mode != 17 && mode != 5) {

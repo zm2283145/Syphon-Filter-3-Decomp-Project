@@ -1,3 +1,8 @@
+#ifdef SF_PS1_MATCHING
+#define iExecuteLevel MenuFunction_01D20
+#endif
+#include "sf3/menu_peer_names.h"
+#include "sf3/menu_names.h"
 /* MENU.OVL .data file offset 0x08D60-0x0925E (runtime 0x8014F6B0, 1278 bytes), 65 object(s).
  * Split at the addresses the overlay code references, at pointer targets and at string literals.
  * Names are SF2 SYPHON.MAP / SF2 overlay-data names where the SF2 object aligns uniquely with these
@@ -46,15 +51,15 @@ extern char D_80150044[];
 extern char D_80150048[];
 extern char D_8015004C[];
 extern char D_80150054[];
-extern char MenuFunction_01BCC[];
-extern char MenuFunction_01D20[];
-extern char MenuFunction_021D4[];
-extern char MenuFunction_030C8[];
-extern char MenuOpenSlots_22A8[];
-extern char MenuPickLevelString_6618[];
+extern char iExecuteBriefing[];
+extern char iExecuteLevel[];
+extern char iExecuteCentering[];
+extern char iLeaveOptions[];
+extern char iExecuteWeapon[];
+extern char iSetupMapStandin[];
 extern char MenuSetPendingStateIfActive[];
-extern char MenuStoreAndBeginMode[];
-extern char Menu_iExecuteQuery[];
+extern char iStartSwap[];
+extern char iExecuteQuery[];
 extern char iInitializeLevel[];
 extern char iInitializeOption[];
 extern char iLeaveWeapon[];
@@ -199,21 +204,21 @@ unsigned int D_8014F9A4[8] = {
     (unsigned int)menu_066AC, 0x00000000, (unsigned int)menu_038D4, 0x00000000
 };
 unsigned int D_8014F9C4[8] = {
-    0x00000013, (unsigned int)D_8014FD18, (unsigned int)MenuFunction_01D20, (unsigned int)iInitializeLevel,
+    0x00000013, (unsigned int)D_8014FD18, (unsigned int)iExecuteLevel, (unsigned int)iInitializeLevel,
     0x00000000, 0x00000000, (unsigned int)menu_02504, 0x00000000
 };
 unsigned int D_8014F9E4[16] = {
     0x00000009, (unsigned int)D_8014F7DC, (unsigned int)menu_01F78, (unsigned int)MenuSetPendingStateIfActive,
-    (unsigned int)iInitializeOption, (unsigned int)MenuFunction_030C8, (unsigned int)menu_03AE8, 0x00000000,
+    (unsigned int)iInitializeOption, (unsigned int)iLeaveOptions, (unsigned int)menu_03AE8, 0x00000000,
     0x0000000F, (unsigned int)D_8014F894, 0x00000000, 0x00000000,
     (unsigned int)menu_068AC, 0x00000000, (unsigned int)menu_04050, 0x00000000
 };
 unsigned int D_8014FA24[8] = {
-    0x00000002, (unsigned int)D_8014F94C, (unsigned int)Menu_iExecuteQuery, 0x00000000,
+    0x00000002, (unsigned int)D_8014F94C, (unsigned int)iExecuteQuery, 0x00000000,
     0x00000000, 0x00000000, (unsigned int)menu_02ACC, 0x00000000
 };
 unsigned int D_8014FA44[16] = {
-    0x00000000, (unsigned int)&D_8014F6D4, (unsigned int)MenuOpenSlots_22A8, (unsigned int)menu_05450,
+    0x00000000, (unsigned int)&D_8014F6D4, (unsigned int)iExecuteWeapon, (unsigned int)menu_05450,
     0x00000000, (unsigned int)iLeaveWeapon, (unsigned int)menu_032A4, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, (unsigned int)menu_0587C,
     0x00000000, (unsigned int)menu_034BC, (unsigned int)menu_02BD0, (unsigned int)menu_06A70
@@ -227,14 +232,14 @@ unsigned int D_8014FAA4[8] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000
 };
 unsigned int D_8014FAC4[32] = {
-    0x00000000, (unsigned int)&D_8014F6D4, (unsigned int)MenuFunction_01BCC, (unsigned int)menu_063C0,
+    0x00000000, (unsigned int)&D_8014F6D4, (unsigned int)iExecuteBriefing, (unsigned int)menu_063C0,
     0x00000000, 0x00000000, (unsigned int)menu_02964, 0x00000000,
-    0x00000000, 0x00000000, (unsigned int)MenuFunction_021D4, (unsigned int)menu_0644C,
+    0x00000000, 0x00000000, (unsigned int)iExecuteCentering, (unsigned int)menu_0644C,
     0x00000000, (unsigned int)menu_03678, (unsigned int)menu_0329C, 0x00000000,
-    0x00000001, (unsigned int)&D_8014F888, 0x00000000, (unsigned int)MenuPickLevelString_6618,
+    0x00000001, (unsigned int)&D_8014F888, 0x00000000, (unsigned int)iSetupMapStandin,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    (unsigned int)MenuStoreAndBeginMode, (unsigned int)menu_03834, 0x00000000, (unsigned int)menu_06DA0
+    (unsigned int)iStartSwap, (unsigned int)menu_03834, 0x00000000, (unsigned int)menu_06DA0
 };
 unsigned int D_8014FB44[7] = {
     0x80C00400, 0x00460703, 0x00230005, 0x00000001,

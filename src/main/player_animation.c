@@ -632,6 +632,7 @@ void iPlayerUseCamera(uint8_t *joy, int32_t id, int32_t a, int32_t camera)
         movementExecuteResetFunction_ByXZLookAtPoint((void *)MovementGobjRequestTeleport, joy, 0, &pos, 0);
 }
 /* SF3 unit: player_use_cas | PlayerUseCAS */
+#include "sf3/main_names.h"
 /* Adapted from SF2 player_use_cas.c and SF1 demo_map_matches.c.
  *
  * MIT License
@@ -717,7 +718,7 @@ void PlayerUseCAS(int16_t id, uint32_t action)
     extern void WeaponSelect(uint8_t *, int, int);
     extern uint8_t PickupObjectIsNotMaxed(int32_t, int32_t);
     extern void PickupObjectOpenCrate(uint32_t, int32_t);
-    extern uint32_t SniperModeHasNoZoomScope(const uint8_t *);
+    extern uint32_t SniperWeaponCanReload(const uint8_t *);
     extern int32_t FriendlyGobjEdgeProcess(uint8_t *, int32_t, uint8_t);
     extern void ObjectTeleportPlayer(uint8_t *, int32_t, int32_t, uint8_t);
     extern void iPlayerUseCamera(uint8_t *, int32_t, int32_t, int32_t);
@@ -826,7 +827,7 @@ void PlayerUseCAS(int16_t id, uint32_t action)
                 }
             }
         }
-        if (!started && (uint8_t)SniperModeHasNoZoomScope((uint8_t *)gobj)) {
+        if (!started && (uint8_t)SniperWeaponCanReload((uint8_t *)gobj)) {
             CASRequestAction(id, 0x24);
             if (!particleTaserState) {
                 if (((uint8_t)FriendlyGobjEdgeProcess((uint8_t *)gobj, 4, 0) ||
@@ -1288,6 +1289,7 @@ void PlayerGogglesCAS(short gobj, int cas)
 }
 
 /* SF3 unit: player_weapon_action_update | playerWeaponActionUpdate */
+#include "sf3/main_names.h"
 /*
  * Adapted from Syphon-Filter-2-Decomp-Project, src/recovered/sf2_player_weapon_action_update.c,
  * blob 30bd43f627c4a31ca3587d41a14844c2523901d1.
@@ -1315,7 +1317,7 @@ void PlayerGogglesCAS(short gobj, int cas)
  */
 #include "sf3/recovered.h"
 
-void playerWeaponActionUpdate(uint8_t *player, uint32_t action)
+void iPlayerFindCloseTarget(uint8_t *player, uint32_t action)
 {
     typedef struct {
         int32_t position[4];

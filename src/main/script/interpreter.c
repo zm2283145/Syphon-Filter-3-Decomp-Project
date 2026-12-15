@@ -617,11 +617,12 @@ int32_t evgenCheck(int32_t index, uint32_t generator)
     return 0;
 }
 /* SF3 unit: script_event_run | iScriptEvent */
+#include "sf3/main_names.h"
 #include "sf3/script.h"
 
 /* iScriptEvent (SYPHON.MAP name; SF2 prototype iScriptEvent, 540 bytes: PushScriptState, evgobjCheck, evgenCheck,
  * ssBlockExecute, PopScriptState, recursive call). Retail split the subtitle-stop code into the 92-byte helper at
- * 0x800B6838 (iScriptEventSubtitle, guessed name). Runs a script's event handlers: sets ssData/ssThis from the event argument (packing differs
+ * 0x800B6838 (SubtitleRemove). Runs a script's event handlers: sets ssData/ssThis from the event argument (packing differs
  * per event), ticks the script timers for event 0 (firing event 8 for each timer reaching zero), then walks the
  * handler list (type byte, condition word, block) and executes the first block whose type matches and whose
  * condition (optionally a script variable) equals the argument or passes evgobjCheck/evgenCheck. */
@@ -637,7 +638,7 @@ typedef struct SfScriptRunView {
 extern int32_t ssData;
 extern int32_t ssThis;
 extern void PopScriptState(void);
-extern void iScriptEventSubtitle(int32_t id);
+extern void SubtitleRemove(int32_t id);
 extern uint8_t evgobjCheck(int32_t data, int32_t cond);
 extern uint8_t evgenCheck(int32_t data, int32_t cond);
 extern void ssBlockExecute(uint16_t *block);
@@ -654,7 +655,7 @@ void iScriptEvent(SfScriptRunView *script, uint32_t event_arg, int32_t data)
 
     PushScriptState((SfScriptView *)script, event_arg);
     if (event == 5 && script == (SfScriptRunView *)ssLevelScript) {
-        iScriptEventSubtitle(data);
+        SubtitleRemove(data);
     } else if (event == 36) {
         ssData = data;
     } else if (event == 6) {

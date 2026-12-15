@@ -531,9 +531,10 @@ void *CollisionGobjGetFaceBelow(uint8_t *gobj)
 }
 
 /* SF3 unit: collision_gobj_face_depth | iCollisionGobjFaceScreenDepth */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
-/* iCollisionGobjFaceScreenDepth: GUESSED name (SF3-only routine between GobjClampByInfoField2 and CollisionAnimFaceGetTextureClass, no SYPHON.MAP counterpart). For player 1/2 gobjs it averages EGSFastCalculateZ over the face vertices in the gobj camera's world-to-screen transform (sum>>4, or sum*3>>6 for quads), clamped at 0. */
+/* For player 1/2 gobjs it averages EGSFastCalculateZ over the face vertices in the gobj camera's world-to-screen transform (sum>>4, or sum*3>>6 for quads), clamped at 0. */
 
 typedef struct SfFaceDepthVertex { int16_t x, y, z; } SfFaceDepthVertex;
 typedef struct SfFaceDepthFace {
@@ -549,7 +550,7 @@ extern void PopMatrix(void);
 extern void EGSDisplaySetupTransformWorldToScreen(uint8_t *camera);
 extern int32_t EGSFastCalculateZ(int32_t x, int32_t y, int32_t z);
 
-int32_t iCollisionGobjFaceScreenDepth(uint8_t *gobj, SfFaceDepthFace *face)
+int32_t iCollisionGobjCalculateFaceBelowSortZ(uint8_t *gobj, SfFaceDepthFace *face)
 {
     int32_t result = 0;
     int32_t sum;
@@ -583,14 +584,15 @@ int32_t iCollisionGobjFaceScreenDepth(uint8_t *gobj, SfFaceDepthFace *face)
 }
 
 /* SF3 unit: collision_gobj_set_face_depth_info | CollisionGobjSetFaceDepthInfo */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
-/* The function name is an SF3 guess based on its callers and the depth it stores. */
+/* Cache the supporting face and its sort depth together. */
 typedef struct SfFaceDepthFace SfFaceDepthFace;
 
-extern int32_t iCollisionGobjFaceScreenDepth(uint8_t *gobj, SfFaceDepthFace *face);
+extern int32_t iCollisionGobjCalculateFaceBelowSortZ(uint8_t *gobj, SfFaceDepthFace *face);
 
-void CollisionGobjSetFaceDepthInfo(uint8_t *gobj, SfFaceDepthFace *face)
+void CollisionGobjSetFaceBelow(uint8_t *gobj, SfFaceDepthFace *face)
 {
     uint8_t *info = *(uint8_t **)(*(uint8_t **)(gobj + 12) + 352);
 
@@ -604,7 +606,7 @@ void CollisionGobjSetFaceDepthInfo(uint8_t *gobj, SfFaceDepthFace *face)
 #endif
     if (face != 0) {
         EGSMiscMemcpy(info + 312, face, 10);
-        *(int16_t *)(info + 2) = iCollisionGobjFaceScreenDepth(gobj, face);
+        *(int16_t *)(info + 2) = iCollisionGobjCalculateFaceBelowSortZ(gobj, face);
     } else {
         *(int32_t *)(info + 332) = 0;
         *(int16_t *)(info + 2) = 0;

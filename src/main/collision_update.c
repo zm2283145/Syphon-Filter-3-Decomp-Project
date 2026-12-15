@@ -262,7 +262,7 @@ void func_800231BC(VECTOR *v, int32_t *out);
 int32_t func_80010698(int32_t a, int32_t b);
 int32_t func_800B2048(VECTOR *n, void *box);
 
-void CollisionUpdatePlaneSegment(void *unused, Owner *owner, Seg *seg, uint8_t test, VECTOR *ref)
+void iCollisionGobjBasicUpdate_PathLegUpdate(void *unused, Owner *owner, Seg *seg, uint8_t test, VECTOR *ref)
 {
     VECTOR a;
     VECTOR b;

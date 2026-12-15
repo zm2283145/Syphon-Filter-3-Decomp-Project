@@ -833,10 +833,11 @@ uint32_t ssWeaponIsEqual(uint32_t var, uint32_t value)
 }
 
 /* SF3 unit: script_gabe_is_mode10 | ssGabeIsActionMode10 */
+#include "sf3/main_names.h"
 #include "sf3/script.h"
 
-/* SF3-only script condition (player state byte == 10); name is a guess. */
-uint32_t ssGabeIsActionMode10(void)
+/* Player state 10 is the falling state tested by the script. */
+uint32_t ssGabeIsFalling(void)
 {
     return *(uint8_t *)(uintptr_t)(*(SfAddress *)(uintptr_t)(gPlayerInfo + 0x10u) + 0xcu) == 10;
 }

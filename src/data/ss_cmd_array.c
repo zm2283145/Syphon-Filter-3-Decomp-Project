@@ -1,3 +1,10 @@
+#ifdef SF_PS1_MATCHING
+#define ssNpcSetTexture                          ssCmd09
+#define ssNpcMakeCopMean                         ssCmd1F
+#define ssTankOp                                 ssCmd20
+#define ssGabeTeleportReturn                     ssCmd49
+#define ssControllerShake                        ssCmd4E
+#endif
 /* ssCmdArray: script command table used by ssBlockExecute (MAIN .data 0x80117F50), 128 entries of 8 bytes:
  * handler, argument-1 kind, argument-2 kind (255 = none, 254 = literal/variable word, other
  * values select the operand type). See docs/LEVEL_SCRIPTS.md.
@@ -16,20 +23,20 @@ extern void ssBoxEnable();
 extern void ssCheckpoint();
 extern void ssCmd00();
 extern void ssCmd08();
-extern void ssCmd09();
+extern void ssNpcSetTexture();
 extern void ssCmd0A();
 extern void ssCmd1D();
 extern void ssCmd1E();
-extern void ssCmd1F();
-extern void ssCmd20();
+extern void ssNpcMakeCopMean();
+extern void ssTankOp();
 extern void ssCmd41();
 extern void ssCmd48();
-extern void ssCmd49();
+extern void ssGabeTeleportReturn();
 extern void ssCmd4A();
 extern void ssCmd4B();
 extern void ssCmd4C();
 extern void ssCmd4D();
-extern void ssCmd4E();
+extern void ssControllerShake();
 extern void ssDo();
 extern void ssFogTerrain();
 extern void ssGabeAddAmmo();
@@ -149,7 +156,7 @@ ssCmd ssCmdArray[128] = {
     { ssNpcEnable, 0, 255 }, /* 06 repo */
     { ssNpcDisable, 0, 255 }, /* 07 repo */
     { ssCmd08, 37, 13 }, /* 08 guess, SF2 slot: ssObjectiveCompleted */
-    { ssCmd09, 0, 254 }, /* 09 guess, SF2 slot: ssObjectiveFailed */
+    { ssNpcSetTexture, 0, 254 }, /* 09 SF3 map */
     { ssCmd0A, 254, 255 }, /* 0A guess, SF2 slot: ssObjectiveAdd */
     { ssScriptEnable, 9, 255 }, /* 0B SF2 */
     { ssScriptDisable, 9, 255 }, /* 0C SF2 */
@@ -171,8 +178,8 @@ ssCmd ssCmdArray[128] = {
     { ssNpcMoveNormal, 0, 255 }, /* 1C repo */
     { ssCmd1D, 0, 255 }, /* 1D guess, SF2 slot: ssObjectiveFailedFlag */
     { ssCmd1E, 38, 14 }, /* 1E guess, SF2 slot: ssParameterFailed */
-    { ssCmd1F, 0, 255 }, /* 1F guess, SF2 slot: ssParameterAdd */
-    { ssCmd20, 40, 255 }, /* 20 guess, SF2 slot: ssParameterRemove */
+    { ssNpcMakeCopMean, 0, 255 }, /* 1F SF3 map */
+    { ssTankOp, 40, 255 }, /* 20 SF3 map */
     { ssNpcStop, 0, 255 }, /* 21 repo */
     { ssNpcSetHitpoints, 0, 254 }, /* 22 repo */
     { ssNpcGetHitpointsFcn, 0, 255 }, /* 23 SF2 */
@@ -213,12 +220,12 @@ ssCmd ssCmdArray[128] = {
     { ssGobjHide, 0, 255 }, /* 46 repo */
     { ssNpcSetOnFire, 0, 255 }, /* 47 SF2 */
     { ssCmd48, 0, 254 }, /* 48 guess, SF2 slot: ssMonitorLink */
-    { ssCmd49, 255, 255 }, /* 49 guess, SF2 slot: ssMonitorOn */
+    { ssGabeTeleportReturn, 255, 255 }, /* 49 SF3 map */
     { ssCmd4A, 254, 255 }, /* 4A guess, SF2 slot: ssMonitorOff */
     { ssCmd4B, 39, 255 }, /* 4B guess, SF2 slot: ssCameraSector */
     { ssCmd4C, 39, 0 }, /* 4C guess, SF2 slot: ssCameraObjectOn */
     { ssCmd4D, 39, 255 }, /* 4D guess, SF2 slot: ssCameraObjectOff */
-    { ssCmd4E, 255, 255 }, /* 4E guess, SF2 slot: ssCameraLens */
+    { ssControllerShake, 255, 255 }, /* 4E SF3 map */
     { ssGobjSetState, 0, 24 }, /* 4F repo */
     { ssGobjClearState, 0, 24 }, /* 50 repo */
     { ssSceneryOp, 25, 254 }, /* 51 SF2 */

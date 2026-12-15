@@ -14,76 +14,76 @@ script NPCFACETEXTURES
   endevent
   event 11 0x0000
     ssVarSet #1 0x0005
-    ssCmd09 #101 0x0000
-    ssCmd09 #102 0x0001
-    ssCmd09 #103 0x0002
+    ssNpcSetTexture #101 0x0000
+    ssNpcSetTexture #102 0x0001
+    ssNpcSetTexture #103 0x0002
     end
   endevent
   event 6 0x0004
     if
       cond ssVarIsEqual 0x0000 0x0000
     then
-      ssCmd09 THIS #0
+      ssNpcSetTexture THIS #0
       ssVarInc #0
     endif
     if
       cond ssVarIsEqual 0x0000 0x0001
     then
-      ssCmd09 THIS #1
+      ssNpcSetTexture THIS #1
       ssVarInc #0
     endif
     if
       cond ssVarIsEqual 0x0000 0x0002
     then
-      ssCmd09 THIS #2
+      ssNpcSetTexture THIS #2
       ssVarInc #0
     endif
     if
       cond ssVarIsEqual 0x0000 0x0003
     then
-      ssCmd09 THIS #3
+      ssNpcSetTexture THIS #3
       ssVarInc #0
     endif
     if
       cond ssVarIsEqual 0x0000 0x0004
     then
-      ssCmd09 THIS #4
+      ssNpcSetTexture THIS #4
       ssVarInc #0
     endif
     if
       cond ssVarIsEqual 0x0000 0x0005
     then
-      ssCmd09 THIS #5
+      ssNpcSetTexture THIS #5
       ssVarInc #0
     endif
     if
       cond ssVarIsEqual 0x0000 0x0006
     then
-      ssCmd09 THIS #6
+      ssNpcSetTexture THIS #6
       ssVarInc #0
     endif
     if
       cond ssVarIsEqual 0x0000 0x0007
     then
-      ssCmd09 THIS #7
+      ssNpcSetTexture THIS #7
       ssVarInc #0
     endif
     if
       cond ssVarIsEqual 0x0000 0x0008
     then
-      ssCmd09 THIS #8
+      ssNpcSetTexture THIS #8
       ssVarInc #0
     endif
     if
       cond ssVarIsEqual 0x0000 0x0009
     then
-      ssCmd09 THIS #9
+      ssNpcSetTexture THIS #9
       ssVarInc #0
     endif
     if
       cond ssVarIsEqual 0x0000 0x000A
     then
-      ssCmd09 THIS #10
+      ssNpcSetTexture THIS #10
       ssVarSet #0 0x0000
     endif
     end
@@ -92,13 +92,13 @@ script NPCFACETEXTURES
     if
       cond ssVarIsEqual 0x0001 0x0005
     then
-      ssCmd09 THIS #5
+      ssNpcSetTexture THIS #5
       ssVarSet #1 0x0007
     endif
     if
       cond ssVarIsEqual 0x0001 0x0007
     then
-      ssCmd09 THIS #7
+      ssNpcSetTexture THIS #7
       ssVarSet #1 0x0005
     endif
     end
@@ -107,67 +107,67 @@ script NPCFACETEXTURES
     if
       cond ssVarIsEqual 0x0003 0x0000
     then
-      ssCmd09 THIS #0
+      ssNpcSetTexture THIS #0
       ssVarInc #3
     endif
     if
       cond ssVarIsEqual 0x0003 0x0001
     then
-      ssCmd09 THIS #1
+      ssNpcSetTexture THIS #1
       ssVarInc #3
     endif
     if
       cond ssVarIsEqual 0x0003 0x0002
     then
-      ssCmd09 THIS #2
+      ssNpcSetTexture THIS #2
       ssVarInc #3
     endif
     if
       cond ssVarIsEqual 0x0003 0x0003
     then
-      ssCmd09 THIS #3
+      ssNpcSetTexture THIS #3
       ssVarInc #3
     endif
     if
       cond ssVarIsEqual 0x0003 0x0004
     then
-      ssCmd09 THIS #4
+      ssNpcSetTexture THIS #4
       ssVarInc #3
     endif
     if
       cond ssVarIsEqual 0x0003 0x0005
     then
-      ssCmd09 THIS #5
+      ssNpcSetTexture THIS #5
       ssVarInc #3
     endif
     if
       cond ssVarIsEqual 0x0003 0x0006
     then
-      ssCmd09 THIS #6
+      ssNpcSetTexture THIS #6
       ssVarInc #3
     endif
     if
       cond ssVarIsEqual 0x0003 0x0007
     then
-      ssCmd09 THIS #7
+      ssNpcSetTexture THIS #7
       ssVarInc #3
     endif
     if
       cond ssVarIsEqual 0x0003 0x0008
     then
-      ssCmd09 THIS #8
+      ssNpcSetTexture THIS #8
       ssVarInc #3
     endif
     if
       cond ssVarIsEqual 0x0003 0x0009
     then
-      ssCmd09 THIS #9
+      ssNpcSetTexture THIS #9
       ssVarInc #3
     endif
     if
       cond ssVarIsEqual 0x0003 0x000A
     then
-      ssCmd09 THIS #10
+      ssNpcSetTexture THIS #10
       ssVarSet #3 0x0000
     endif
     end
@@ -1392,21 +1392,21 @@ script ACTIVATION
       ssNpcDisable #103
     endif
     if
-      cond ssCond27 0x0065 /not
+      cond ssNpcIsInViewCone 0x0065 /not
       cond ssNpcIsDown 0x0065 /and
       cond ssNpcIsActive 0x0065 /and
     then
       ssNpcDisable #101
     endif
     if
-      cond ssCond27 0x0066 /not
+      cond ssNpcIsInViewCone 0x0066 /not
       cond ssNpcIsDown 0x0066 /and
       cond ssNpcIsActive 0x0066 /and
     then
       ssNpcDisable #102
     endif
     if
-      cond ssCond27 0x0067 /not
+      cond ssNpcIsInViewCone 0x0067 /not
       cond ssNpcIsDown 0x0067 /and
       cond ssNpcIsActive 0x0067 /and
     then

@@ -5,7 +5,7 @@
 #include "sf2/recovered.h"
 
 /* sf_func_80016BD4: Updates the point light sources for a camera, following their attached objects and the player light. */
-void LightingUpdatePointLights(uint8_t *cam)
+void FinalizePointSources(uint8_t *cam)
 {
     typedef struct {
         int32_t w0;

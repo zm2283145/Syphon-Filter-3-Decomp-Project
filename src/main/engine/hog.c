@@ -17,9 +17,10 @@ int32_t sf3_hog_open_with_buffer(const char *name, uint32_t parameter,
 }
 
 /* SF3 unit: hog_close | sf3_hog_close */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
-int32_t sf3_hog_close(SfAddress *hog)
+int32_t EGSHogClose(SfAddress *hog)
 {
     if (hog == 0 || *hog == 0 ||
         ((SfHog *)(uintptr_t)*hog)->header == 0)

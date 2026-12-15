@@ -727,6 +727,7 @@ int32_t iCollisionGobjGetFaceBelow(uint8_t *gobj, uint8_t **faceOut, int32_t *yO
 }
 
 /* SF3 unit: collision_gobj_update_in_air | iCollisionGobjUpdateInAir */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
 /* iCollisionGobjUpdateInAir: SYPHON.MAP name by position (SF2 prototype 0x800A40A0, 940 bytes, same callees). */
@@ -736,7 +737,7 @@ int32_t iCollisionGobjGetFaceBelow(uint8_t *gobj, uint8_t **faceOut, int32_t *yO
  * Updates a gobj's airborne/sliding state: finds the face below, records it (0x800922D0), tags the gobj when the face
  * is of class 3, stores the face's first vertex and normal in the collision work block and recomputes its projection
  * matrix, then sets the sliding flag (0x20000) on steep ground or clears it once the gobj is off the ground.
- * Field names and the callee name CollisionGobjSetFaceDepthInfo (0x800922D0, SF3-only) are authored guesses. */
+ * Field names are authored guesses. */
 
 typedef struct SfAirVec { int32_t x, y, z, pad; } SfAirVec;
 typedef struct SfAirShort { int16_t x, y, z; } SfAirShort;
@@ -765,7 +766,7 @@ typedef struct SfAirGobj {
 } SfAirGobj;
 
 extern uint8_t iCollisionGobjGetFaceBelow(SfAirGobj *gobj, SfAirFace **face, int32_t *y, int32_t *dist);
-extern void CollisionGobjSetFaceDepthInfo(SfAirGobj *gobj, SfAirFace *face);
+extern void CollisionGobjSetFaceBelow(SfAirGobj *gobj, SfAirFace *face);
 extern int32_t ShadowCalculateProjectionMatrix(SfAirVec *normal, uint8_t *matrix);
 
 void iCollisionGobjUpdateInAir(SfAirGobj *gobj)
@@ -804,7 +805,7 @@ void iCollisionGobjUpdateInAir(SfAirGobj *gobj)
             gobj->collision_0c->flags_154 &= ~0x20000;
     }
     onGround = iCollisionGobjGetFaceBelow(gobj, &face, &y, &dist);
-    CollisionGobjSetFaceDepthInfo(gobj, face);
+    CollisionGobjSetFaceBelow(gobj, face);
     if (face && face->class_14 == 3)
         gobj->model_08[11] |= 0x80;
     else

@@ -56,7 +56,7 @@ uint8_t AnimateLevel(uint8_t start, int32_t step)
 #define PAL_HUD_SHIFT ((PAL_HUD_GLYPHS - 19) * 16)
 #include "sf3/recovered.h"
 
-/* AnimateMemCardScreen (TITLE +0x560, 488 bytes) and AnimateLevel (+0x748, 508 bytes) precede TitleFunction_00944 (+0x944, 64 bytes, which dispatches to them) and iSetSelection (+0x984, 220 bytes) in this source: the 1,280-byte .text is exactly the retail allocation 0x560-0xA60. */
+/* AnimateMemCardScreen (TITLE +0x560, 488 bytes) and AnimateLevel (+0x748, 508 bytes) precede AnimateTitleMode (+0x944, 64 bytes, which dispatches to them) and iSetSelection (+0x984, 220 bytes) in this source: the 1,280-byte .text is exactly the retail allocation 0x560-0xA60. */
 /* SF3 port of SF2 src/recovered/title_overlay_sf3_title2.c (AnimateMemCardScreen, SF2 637040a). SF3 interface lines at gInterface+(0xCCC + PAL_HUD_SHIFT)/+(0xCE4 + PAL_HUD_SHIFT) (SF2 +0xCC8/+0xCE0; the known +4 interface shift) and the frame packets at mData+0x17CE0 (SF2 +0x19CB4). Renamed SF2-address labels: D_8014BA70->D_80150A58, D_80157388->D_80157650, D_801578F8->D_80157FB0, D_80157E68->D_80158910, TitleCallee_800621C4->TitleCallee_80064664, TitleCallee_800623B8->TitleCallee_80064858. */
 uint8_t AnimateMemCardScreen(uint8_t start, int32_t step)
 {

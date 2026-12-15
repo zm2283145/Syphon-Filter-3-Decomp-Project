@@ -1,4 +1,14 @@
 /* SF3 unit: fog_jungle3_first_hook | SF3FOG_Jungle3FirstHook */
+#ifdef SF_PS1_MATCHING
+#define jungle3BossDamageTimer                   junglePhaseTimer
+#define jungle3BossSavePointIndex                jungleSavedPoint
+#define jungle3BossSavePrevPointIndex            jungleSavedMode
+#define jungle3BossSavePickNewPointFlag          jungleSavedFlag
+#define jungle3BossPathReachedFlag               jungleRestorePath
+#define jungle3BossSavePathDelta                 jungleSavedMovement
+#define jungle3BossPath                          jungleTemporaryPath
+#define jungle3BossSavePath                      jungleSavedPath
+#endif
 #include <stdint.h>
 #include "jungle_hooks.inc"
 
@@ -32,12 +42,12 @@ typedef struct {
 } JungleActor;
 typedef struct { uint8_t reserved[36]; uint16_t flags; uint8_t pad[38]; } JungleObjectInfo;
 
-extern JungleVector jungleInitialRecord[], jungleSavedMovement[];
+extern JungleVector jungleInitialRecord[], jungle3BossSavePathDelta[];
 extern JungleBytes jungleInitialBytes[];
 extern JungleObjectInfo *jungleObjectInfo[];
-extern uint8_t junglePhaseTimer, jungleSavedPoint, jungleSavedMode, jungleRestorePath[], jungleSavedFlag[];
-extern void *jungleSavedPath[];
-extern uint8_t jungleTemporaryPath[];
+extern uint8_t jungle3BossDamageTimer, jungle3BossSavePointIndex, jungle3BossSavePrevPointIndex, jungle3BossPathReachedFlag[], jungle3BossSavePickNewPointFlag[];
+extern void *jungle3BossSavePath[];
+extern uint8_t jungle3BossPath[];
 
 extern void SysPostMessage(uint32_t, uint32_t, uint32_t, uint32_t,
                            uint32_t, uint32_t, uint32_t, uint32_t);
@@ -46,7 +56,7 @@ extern int32_t LevelGetPathInfo(int32_t, int32_t *, void **);
 extern void npcChangePathData(int32_t, void *);
 extern void npcMovementGobjSetPathEndPoints(JungleActor *, int32_t, int32_t, int32_t);
 
-void JungleUpdateTemporaryPath(JungleActor *actor)
+void jungle3BossAction(JungleActor *actor)
 {
     /* Retail copies both records before testing the actor's phase. */
     JungleVector initial = jungleInitialRecord[0];
@@ -58,15 +68,15 @@ void JungleUpdateTemporaryPath(JungleActor *actor)
     JungleControl *control = actor->control;
 
     if (control->phase == 0) {
-        uint8_t ticks = junglePhaseTimer;
+        uint8_t ticks = jungle3BossDamageTimer;
         if (ticks >= 6) {
-            junglePhaseTimer = ticks - 1;
+            jungle3BossDamageTimer = ticks - 1;
             return;
         }
         position = actor->position->position;
         position.xyz[2] -= 96;
         actor->position->nextPosition = position;
-        if (--junglePhaseTimer != 0)
+        if (--jungle3BossDamageTimer != 0)
             return;
         info = jungleObjectInfo[0];
         info[actor->id].flags &= 0xffc0;
@@ -79,23 +89,23 @@ void JungleUpdateTemporaryPath(JungleActor *actor)
     if (actor->state->suspended == -1)
         return;
     control->delay = 255;
-    if (junglePhaseTimer != 0) {
-        if (--junglePhaseTimer == 0)
+    if (jungle3BossDamageTimer != 0) {
+        if (--jungle3BossDamageTimer == 0)
             actor->control->flags |= 0x800000;
         ResetProbTimers(actor->timer);
         actor->control->flags &= ~0x200u;
         return;
     }
     LevelGetPathInfo(actor->id, &pathMode, &path);
-    if (path == jungleTemporaryPath && jungleRestorePath[0] != 0) {
+    if (path == jungle3BossPath && jungle3BossPathReachedFlag[0] != 0) {
         JungleControl *restored;
-        actor->control->point = jungleSavedPoint;
-        actor->control->motion->mode = jungleSavedMode;
+        actor->control->point = jungle3BossSavePointIndex;
+        actor->control->motion->mode = jungle3BossSavePrevPointIndex;
         restored = actor->control;
-        restored->flags = (restored->flags & ~0x200u) | ((jungleSavedFlag[0] & 1u) << 9);
-        actor->control->motion->movement = jungleSavedMovement[0];
-        npcChangePathData(actor->id, jungleSavedPath[0]);
-        npcMovementGobjSetPathEndPoints(actor, jungleSavedPoint, jungleSavedMode, 0);
+        restored->flags = (restored->flags & ~0x200u) | ((jungle3BossSavePickNewPointFlag[0] & 1u) << 9);
+        actor->control->motion->movement = jungle3BossSavePathDelta[0];
+        npcChangePathData(actor->id, jungle3BossSavePath[0]);
+        npcMovementGobjSetPathEndPoints(actor, jungle3BossSavePointIndex, jungle3BossSavePrevPointIndex, 0);
         actor->control->delay = 20;
         actor->control->flags &= 0xc77cffffu;
         return;
@@ -104,22 +114,38 @@ void JungleUpdateTemporaryPath(JungleActor *actor)
 }
 
 /* SF3 unit: fog_jungle3_set_flag_if_zero | SF3FOG_Jungle3SetFlagIfZero */
+#ifdef SF_PS1_MATCHING
+#define jungle3BossPathReachedFlag sf3_fog_jungle3_flag
+#endif
 #include "sf3/recovered.h"
 #include "jungle_hooks.inc"
 
-extern uint8_t jungleRestoreRequested;
+extern uint8_t jungle3BossPathReachedFlag;
 
 /* Point zero requests restoration. The path update waits for the timer. */
-void JungleRequestPathRestore(const uint8_t *input)
+void jungle3BossPathPoint(const uint8_t *input)
 {
     const uint8_t *referenced = (const uint8_t *)(uintptr_t)
         *(const SfAddress *)(input + 28);
 
     if (referenced[18] == 0)
-        jungleRestoreRequested = 1;
+        jungle3BossPathReachedFlag = 1;
 }
 
 /* SF3 unit: fog_jungle3_react_to_threat | SF3FOG_Jungle3ReactToThreat */
+#ifdef SF_PS1_MATCHING
+#define jungle3BossDamageTimer                   junglePhaseTimer
+#define jungle3BossSavePointIndex                jungleSavedPoint
+#define jungle3BossSavePrevPointIndex            jungleSavedMode
+#define jungle3BossSavePickNewPointFlag          jungleSavedFlag
+#define jungle3BossPathReachedFlag               jungleRestorePath
+#define mJungle3BayDoorID                        jungleThreat
+#define jungle3BossID                            jungleFirstObject
+#define jungle3BossSavePathDelta                 jungleSavedMovement
+#define jungle3BossPath                          jungleTemporaryPath
+#define jungle3BossSavePath                      jungleSavedPath
+#endif
+#include "sf3/mission_names.h"
 #include <stdint.h>
 
 typedef struct { int32_t x, y, z, pad; } JungleVec;
@@ -133,11 +159,11 @@ typedef struct {
     int32_t flags, options, mode;
 } JungleTrace;
 
-extern uint8_t junglePhaseTimer, jungleSavedPoint, jungleSavedMode, jungleSavedFlag, jungleRestorePath;
-extern int32_t jungleThreat[], jungleFirstObject[], junglePlayerMode[];
-extern JungleVec jungleSavedMovement[];
-extern JunglePoint jungleTemporaryPath[];
-extern JunglePoint *jungleSavedPath[];
+extern uint8_t jungle3BossDamageTimer, jungle3BossSavePointIndex, jungle3BossSavePrevPointIndex, jungle3BossSavePickNewPointFlag, jungle3BossPathReachedFlag;
+extern int32_t mJungle3BayDoorID[], jungle3BossID[], junglePlayerMode[];
+extern JungleVec jungle3BossSavePathDelta[];
+extern JunglePoint jungle3BossPath[];
+extern JunglePoint *jungle3BossSavePath[];
 extern uint8_t *junglePlayer[], *junglePlayer2[], **jungleObjects[], *jungleObjectInfo[];
 extern uint8_t jungleHookOne[], jungleHookTwo[], jungleHookThree[];
 
@@ -166,7 +192,7 @@ static __inline__ void planarDifference(JungleVec *delta, const JungleVec *from,
     delta->z = from->z - to->z;
 }
 
-void SF3FOG_Jungle3ReactToThreat(uint8_t *actor, const JungleVec *threat, int32_t considerPlayer)
+void jungle3BossToss(uint8_t *actor, const JungleVec *threat, int32_t considerPlayer)
 {
     struct {
         JungleVec position, end, direction, threatPosition;
@@ -196,40 +222,40 @@ void SF3FOG_Jungle3ReactToThreat(uint8_t *actor, const JungleVec *threat, int32_
 #define distance frame.distance
 #define playerDistance frame.playerDistance
 
-    if (READPTR(actor, 28)[19] == 0 || junglePhaseTimer != 0)
+    if (READPTR(actor, 28)[19] == 0 || jungle3BossDamageTimer != 0)
         return;
     actorPosition = (JungleVec *)READPTR(actor, 12);
-    junglePhaseTimer = 10;
+    jungle3BossDamageTimer = 10;
     position = *actorPosition;
     LevelGetPathInfo(READ16(actor, 2), &pathMode, &path);
     adjusted = 0;
     position.y = path[0].y;
-    if (path != jungleTemporaryPath) {
+    if (path != jungle3BossPath) {
         int32_t z;
         uint16_t y;
         uint32_t flags;
         uint8_t mode, *flagControl, *moveControl, *moveView, *modeControl;
-        jungleTemporaryPath[0].x = position.x;
+        jungle3BossPath[0].x = position.x;
         z = position.z;
         y = path[READPTR(actor, 28)[18]].y;
-        jungleSavedPath[0] = path;
-        jungleTemporaryPath[0].z = z;
-        jungleTemporaryPath[0].y = y;
+        jungle3BossSavePath[0] = path;
+        jungle3BossPath[0].z = z;
+        jungle3BossPath[0].y = y;
         /* Retail reloads the NPC state link for each saved field view. */
         object = RELOADPTR(actor, 28);
         flagControl = RELOADPTR(actor, 28);
         moveControl = RELOADPTR(actor, 28);
-        jungleSavedPoint = object[18];
+        jungle3BossSavePointIndex = object[18];
         flags = READ32(flagControl, 0);
         modeControl = RELOADPTR(actor, 28);
         moveView = READPTR(moveControl, 8);
         mode = READPTR(modeControl, 8)[60];
-        jungleSavedFlag = (flags >> 9) & 1;
-        jungleSavedMode = mode;
-        jungleSavedMovement[0] = VECTOR(moveView, 16);
-        npcChangePathData(READ16(actor, 2), jungleTemporaryPath);
+        jungle3BossSavePickNewPointFlag = (flags >> 9) & 1;
+        jungle3BossSavePrevPointIndex = mode;
+        jungle3BossSavePathDelta[0] = VECTOR(moveView, 16);
+        npcChangePathData(READ16(actor, 2), jungle3BossPath);
         npcSetupHooks(READ16(actor, 2), jungleHookOne, jungleHookTwo, jungleHookThree);
-        jungleRestorePath = 0;
+        jungle3BossPathReachedFlag = 0;
     }
 
     planarDifference(&direction, &position, threat);
@@ -252,7 +278,7 @@ void SF3FOG_Jungle3ReactToThreat(uint8_t *actor, const JungleVec *threat, int32_
     position.y += 64;
     _LOSPointAlongDirection(&scratch.trace);
 
-    object = jungleObjects[0][jungleThreat[0]];
+    object = jungleObjects[0][mJungle3BayDoorID[0]];
     model = READPTR(READPTR(object, 8), 12);
     threatPosition.x = READ32(model, 20);
     threatPosition.y = READ32(model, 24);
@@ -273,7 +299,7 @@ void SF3FOG_Jungle3ReactToThreat(uint8_t *actor, const JungleVec *threat, int32_
             end.z = READ32(playerState, 100) + ((READ32(playerState, 132) * 96) >> 12);
         }
     }
-    if ((jungleObjects[0][jungleThreat[0]][39] & 2) && end.z < threatPosition.z + 96)
+    if ((jungleObjects[0][mJungle3BayDoorID[0]][39] & 2) && end.z < threatPosition.z + 96)
         end.z = threatPosition.z + 96;
 
     READ32(READPTR(READPTR(actor, 28), 8), 16) = 0;
@@ -281,9 +307,9 @@ void SF3FOG_Jungle3ReactToThreat(uint8_t *actor, const JungleVec *threat, int32_
     READ32(READPTR(READPTR(actor, 28), 8), 24) = 0;
     GTEMath_VectorNormal(&VECTOR(READPTR(READPTR(actor, 28), 8), 16),
                          &VECTOR(READPTR(READPTR(actor, 28), 8), 16));
-    jungleTemporaryPath[1].x = end.x;
-    jungleTemporaryPath[1].y = jungleTemporaryPath[0].y;
-    jungleTemporaryPath[1].z = end.z;
+    jungle3BossPath[1].x = end.x;
+    jungle3BossPath[1].y = jungle3BossPath[0].y;
+    jungle3BossPath[1].z = end.z;
     READPTR(actor, 28)[18] = 1;
     READPTR(READPTR(actor, 28), 8)[60] = 1;
     npcMovementGobjSetPathEndPoints(actor, 0, 1, 0);
@@ -308,7 +334,7 @@ void SF3FOG_Jungle3ReactToThreat(uint8_t *actor, const JungleVec *threat, int32_
     zClearance = (int32_t)((uint32_t)threatPosition.z - (uint32_t)zLimit);
     if (zClearance > 0) {
         READPTR(actor, 12)[258] = 0;
-        npcSetupHooks(jungleFirstObject[0], jungleHookOne, 0, 0);
+        npcSetupHooks(jungle3BossID[0], jungleHookOne, 0, 0);
         READPTR(actor, 28)[19] = 0;
         READ32(READPTR(actor, 28), 0) = (READ32(READPTR(actor, 28), 0) | 0x20000) & ~0x800000;
         NPCShortScream(READ16(actor, 2), 2);
@@ -345,17 +371,18 @@ void SF3FOG_Jungle3ReactToThreat(uint8_t *actor, const JungleVec *threat, int32_
 }
 
 /* SF3 unit: fog_jungle3_destroyed | SF3FOG_Jungle3Destroyed */
+#include "sf3/mission_names.h"
 #include "sf3/recovered.h"
 #include "jungle_hooks.inc"
 
 extern const JungleObjectRecord *jungleObjectTable;
-extern int32_t jungleTrackedId;
+extern int32_t jungle3BossID;
 extern void jungleReactToPosition(uint8_t *actor, const int32_t *position,
                                   uint32_t considerPlayer);
 
-void SF3FOG_Jungle3Destroyed(int16_t index)
+void iJungle3DamageDestroyedCallback(int16_t index)
 {
-    uint8_t *tracked = (uint8_t *)(uintptr_t)gGobjArray[jungleTrackedId];
+    uint8_t *tracked = (uint8_t *)(uintptr_t)gGobjArray[jungle3BossID];
 
     if (jungleObjectTable[index].category == 95) {
         const uint8_t *destroyed = (const uint8_t *)(uintptr_t)gGobjArray[index];
@@ -393,7 +420,7 @@ extern SfAddress sf3_joystick_actor_0;
 void jungleReactToPosition(uint8_t *actor, const SfOffset4 *position,
                            uint32_t considerPlayer);
 
-void JungleReactToPlayer(uint8_t *input)
+void jungle3BossDamage(uint8_t *input)
 {
     const uint8_t *state = (const uint8_t *)(uintptr_t)
         *(const SfAddress *)(input + 24);
@@ -410,16 +437,20 @@ void JungleReactToPlayer(uint8_t *input)
 }
 
 /* SF3 unit: fog_jungle3_object_event | SF3FOG_Jungle3ObjectEvent */
+#ifdef SF_PS1_MATCHING
+#define jungle3BossDamageTimer sf3_fog_jungle3_event_flag
+#endif
+#include "sf3/mission_names.h"
 #include "sf3/recovered.h"
 #include "jungle_hooks.inc"
 
 extern const JungleObjectRecord *jungleObjectTable;
-extern int32_t jungleTrackedId;
-extern int32_t jungleThreatId;
-extern uint8_t jungleHookTimer;
+extern int32_t jungle3BossID;
+extern int32_t mJungle3BayDoorID;
+extern uint8_t jungle3BossDamageTimer;
 extern uint8_t sf3_fog_jungle3_first_hook[];
 
-void SF3FOG_Jungle3ObjectEvent(const uint8_t *object, int32_t event)
+void iJungle3FinishInit(const uint8_t *object, int32_t event)
 {
     int32_t index;
 
@@ -427,12 +458,12 @@ void SF3FOG_Jungle3ObjectEvent(const uint8_t *object, int32_t event)
         index = *(const int16_t *)(object + 2);
         if (jungleObjectTable[index].subtype == 17) {
             SfAddress first = (SfAddress)(uintptr_t)sf3_fog_jungle3_first_hook;
-            SfAddress third = (SfAddress)(uintptr_t)JungleReactToPlayer;
+            SfAddress third = (SfAddress)(uintptr_t)jungle3BossDamage;
             uint8_t *state;
 
-            jungleTrackedId = index;
+            jungle3BossID = index;
             npcSetupHooks(index, first, 0, third);
-            jungleHookTimer = 0;
+            jungle3BossDamageTimer = 0;
             state = (uint8_t *)(uintptr_t)*(const SfAddress *)(object + 24);
             *(int16_t *)(state + 8) = 32767;
             npcCrouchRelease(object);
@@ -443,21 +474,22 @@ void SF3FOG_Jungle3ObjectEvent(const uint8_t *object, int32_t event)
     if (event == 35) {
         index = *(const int16_t *)(object + 2);
         if (jungleObjectTable[index].subtype == 16)
-            jungleThreatId = index;
+            mJungle3BayDoorID = index;
     }
 }
 
 /* SF3 unit: fog_jungle3_install | SF3FOG_Jungle3Install */
+#include "sf3/mission_names.h"
 #include "sf3/recovered.h"
 
 extern SfAddress sf3_fog_object_event_hook;
-extern void SF3FOG_Jungle3Destroyed(int16_t index);
-extern void SF3FOG_Jungle3ObjectEvent(const uint8_t *object, int32_t event);
+extern void iJungle3DamageDestroyedCallback(int16_t index);
+extern void iJungle3FinishInit(const uint8_t *object, int32_t event);
 
-void SF3FOG_Jungle3Install(int32_t mode)
+void Jungle3Init(int32_t mode)
 {
     (void)mode;
-    sf3_fog_object_event_hook = (SfAddress)(uintptr_t)SF3FOG_Jungle3ObjectEvent;
-    DamageSetDestroyedCallback((SfAddress)(uintptr_t)SF3FOG_Jungle3Destroyed);
+    sf3_fog_object_event_hook = (SfAddress)(uintptr_t)iJungle3FinishInit;
+    DamageSetDestroyedCallback((SfAddress)(uintptr_t)iJungle3DamageDestroyedCallback);
 }
 

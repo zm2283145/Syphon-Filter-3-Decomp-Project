@@ -69,68 +69,68 @@ script NPCFACETEXTURES
     end
   endevent
   event 11 0x0000
-    ssCmd09 #15 0x0004
-    ssCmd09 #16 0x0004
-    ssCmd09 #73 0x0002
-    ssCmd09 #74 0x0002
-    ssCmd09 #75 0x0002
-    ssCmd09 #76 0x0002
-    ssCmd09 #77 0x0003
-    ssCmd09 #78 0x0003
-    ssCmd09 #79 0x0003
-    ssCmd09 #80 0x0003
-    ssCmd09 #8 0x0005
-    ssCmd09 #9 0x0006
-    ssCmd09 #10 0x0007
-    ssCmd09 #22 0x0008
-    ssCmd09 #23 0x0009
-    ssCmd09 #24 0x0009
-    ssCmd09 #25 0x000A
-    ssCmd09 #54 0x000B
-    ssCmd09 #55 0x0005
-    ssCmd09 #56 0x0006
-    ssCmd09 #57 0x0007
-    ssCmd09 #58 0x0008
-    ssCmd09 #61 0x0009
-    ssCmd09 #62 0x000A
-    ssCmd09 #63 0x000B
-    ssCmd09 #103 0x0005
-    ssCmd09 #105 0x0006
-    ssCmd09 #106 0x0007
-    ssCmd09 #107 0x0008
-    ssCmd09 #108 0x0009
+    ssNpcSetTexture #15 0x0004
+    ssNpcSetTexture #16 0x0004
+    ssNpcSetTexture #73 0x0002
+    ssNpcSetTexture #74 0x0002
+    ssNpcSetTexture #75 0x0002
+    ssNpcSetTexture #76 0x0002
+    ssNpcSetTexture #77 0x0003
+    ssNpcSetTexture #78 0x0003
+    ssNpcSetTexture #79 0x0003
+    ssNpcSetTexture #80 0x0003
+    ssNpcSetTexture #8 0x0005
+    ssNpcSetTexture #9 0x0006
+    ssNpcSetTexture #10 0x0007
+    ssNpcSetTexture #22 0x0008
+    ssNpcSetTexture #23 0x0009
+    ssNpcSetTexture #24 0x0009
+    ssNpcSetTexture #25 0x000A
+    ssNpcSetTexture #54 0x000B
+    ssNpcSetTexture #55 0x0005
+    ssNpcSetTexture #56 0x0006
+    ssNpcSetTexture #57 0x0007
+    ssNpcSetTexture #58 0x0008
+    ssNpcSetTexture #61 0x0009
+    ssNpcSetTexture #62 0x000A
+    ssNpcSetTexture #63 0x000B
+    ssNpcSetTexture #103 0x0005
+    ssNpcSetTexture #105 0x0006
+    ssNpcSetTexture #106 0x0007
+    ssNpcSetTexture #107 0x0008
+    ssNpcSetTexture #108 0x0009
     end
   endevent
   event 6 0x0000
-    ssCmd09 THIS #5
+    ssNpcSetTexture THIS #5
     end
   endevent
   event 6 0x0001
-    ssCmd09 THIS #6
+    ssNpcSetTexture THIS #6
     end
   endevent
   event 6 0x0002
-    ssCmd09 THIS #7
+    ssNpcSetTexture THIS #7
     end
   endevent
   event 6 0x0003
-    ssCmd09 THIS #5
+    ssNpcSetTexture THIS #5
     end
   endevent
   event 6 0x0004
-    ssCmd09 THIS #7
+    ssNpcSetTexture THIS #7
     end
   endevent
   event 6 0x0005
-    ssCmd09 THIS #5
+    ssNpcSetTexture THIS #5
     end
   endevent
   event 6 0x0006
-    ssCmd09 THIS #6
+    ssNpcSetTexture THIS #6
     end
   endevent
   event 6 0x0007
-    ssCmd09 THIS #7
+    ssNpcSetTexture THIS #7
     end
   endevent
   leftover 0x00000000
@@ -711,7 +711,7 @@ script KILLDEJESUS
       ssNpcDisable #20
     endif
     if
-      cond ssCond27 0x0026 /not
+      cond ssNpcIsInViewCone 0x0026 /not
       cond ssVarIsEqual 0x000F 0x0001 /and
     then
       ssGobjHide #38
@@ -1269,7 +1269,7 @@ script GREATMINEESCAPE
     if
       cond ssVarIsEqual 0x001C 0x0001
     then
-      ssCmd4E #0
+      ssControllerShake #0
     endif
     end
   endevent
@@ -1619,21 +1619,21 @@ script BONEYARD
   event 0 0x0000
     if
       cond ssNpcIsDown 0x0008
-      cond ssCond27 0x0008 /not,and
+      cond ssNpcIsInViewCone 0x0008 /not,and
       cond ssNpcIsActive 0x0008 /and
     then
       ssNpcDisable #8
     endif
     if
       cond ssNpcIsDown 0x0009
-      cond ssCond27 0x0009 /not,and
+      cond ssNpcIsInViewCone 0x0009 /not,and
       cond ssNpcIsActive 0x0009 /and
     then
       ssNpcDisable #9
     endif
     if
       cond ssNpcIsDown 0x000A
-      cond ssCond27 0x000A /not,and
+      cond ssNpcIsInViewCone 0x000A /not,and
       cond ssNpcIsActive 0x000A /and
     then
       ssNpcDisable #10
@@ -1673,7 +1673,7 @@ script CRANEEPISODE
   event 0 0x0000
     if
       cond ssNpcIsDown 0x0016
-      cond ssCond27 0x0016 /not,and
+      cond ssNpcIsInViewCone 0x0016 /not,and
       cond ssNpcIsActive 0x0016 /and
     then
       ssGobjSetDisableNever #22 0x0000
@@ -1682,7 +1682,7 @@ script CRANEEPISODE
     endif
     if
       cond ssNpcIsDown 0x0017
-      cond ssCond27 0x0017 /not,and
+      cond ssNpcIsInViewCone 0x0017 /not,and
       cond ssNpcIsActive 0x0017 /and
     then
       ssGobjSetDisableNever #23 0x0000

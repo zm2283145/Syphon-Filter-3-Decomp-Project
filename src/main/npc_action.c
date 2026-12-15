@@ -442,6 +442,7 @@ void NPCDoDamage(uint8_t *npc)
     }
 }
 /* SF3 unit: npc_do_action | NPCDoAction */
+#include "sf3/main_names.h"
 /* SF3 MAIN 0x80084770: ported from SF2 src/recovered/sf2_sweep_round7.c (NPCDoAction) by normalized-shape twin search over the re-split sweep pieces; SF3 call and data addresses relinked.
  * Renamed SF2-address labels: D_801150A0->D_80117D74, func_8007ED60->func_8008132C. */
 #include "sf2/recovered.h"
@@ -460,7 +461,7 @@ void NPCDoAction(uint8_t *gobj)
     extern void NPCScreamPlay(int32_t);
     extern void func_8008132C(uint8_t *);
     extern void NPCAim(uint8_t *);
-    extern void sf_shadow_set_color(uint8_t *, C3 *, int32_t);
+    extern void ShadowSetColor(uint8_t *, C3 *, int32_t);
     extern void NPCPutFireOnNPCMove(int32_t);
     uint8_t *npc = *(uint8_t **)(gobj + 0x1c);
     int32_t path;
@@ -497,7 +498,7 @@ void NPCDoAction(uint8_t *gobj)
                             a = a * tbl[*(uint16_t *)(gobj + 2) & 3] >> 8;
                         }
                         col.g = col.b = a;
-                        sf_shadow_set_color(gobj, &col, flag);
+                        ShadowSetColor(gobj, &col, flag);
                     }
                 }
             }
@@ -1116,7 +1117,7 @@ void LOSOverride(int *position, int value)
 /* SF3 unit: npc_drop_pickup_stuff | NPCDropPickupStuff */
 #include "sf3/recovered.h"
 
-/* NPCDropPickupStuff: SYPHON.MAP name by position (follows LOSOverride/LOSGetOverrideValue as in SF2; SF2 368 bytes,
+/* NPCDropPickupStuff: SYPHON.MAP name by position (follows LOSOverride/LOSGetOverrideFlag as in SF2; SF2 368 bytes,
  * SF3 332). Makes gobj 'index' drop what it carries: an object without a pickup kind (low 6 bits of its object-info
  * word +36) only drops when it is one of the two players, or it is not class 65 and has flag 0x4000. A grenade carrier
  * (kind 31/32) first frees its grenade and gets its pickup kind back from its weapon (+28 -> +24); then WeaponDrop runs
@@ -1435,6 +1436,7 @@ int GetSortOrder(void)
 }
 
 /* SF3 unit: npc_los_check | NPCLosCheck */
+#include "sf3/main_names.h"
 /* Adapted from the MIT SF2 team source src/recovered/sf2_npc_los_check.c.
  * FORCED: register hints for self and target, local aliases, scoped stack
  * temporaries, bit-test ordering, player pointer reuse and the original
@@ -1670,7 +1672,7 @@ static inline void lcSPos(LcV3 *v, LcMove *m)
     v->y = m->y;
     v->z = m->z;
 }
-extern void LOSCopySortedHits(LcTarget *);
+extern void LOSInfoCreate(LcTarget *);
 void NPCLosCheck(void)
 {
 
@@ -1763,7 +1765,7 @@ void NPCLosCheck(void)
             continue;
         obj = lc_gGobjArray[id];
         if (!gMultiPlayerFlag &&
-            !(uint8_t)EGSDisplayGetAnimSector((const uint8_t *)gPlayerInfo[0].ctl->camera,
+            !(uint8_t)EGSDisplayHMDInActiveSector((const uint8_t *)gPlayerInfo[0].ctl->camera,
                                               (const uint8_t *)obj->model) &&
             obj->npc && !(obj->npc->f4.w & 0x400)) {
             obj->target->w0.b.b17 = 0;
@@ -2111,7 +2113,7 @@ void NPCLosCheck(void)
                     ray.window = &win;
                     _LOSPointAlongDirection(&ray);
                 }
-                LOSCopySortedHits(target);
+                LOSInfoCreate(target);
                 first = 0;
                 wlast = 0;
                 hit201 = 0;

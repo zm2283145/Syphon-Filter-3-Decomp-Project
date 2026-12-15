@@ -70,37 +70,37 @@ script NPCFACETEXTURES
     end
   endevent
   event 11 0x0000
-    ssCmd09 #85 0x0000
-    ssCmd09 #23 0x0001
-    ssCmd09 #28 0x0000
-    ssCmd09 #29 0x0001
-    ssCmd09 #0 0x0003
-    ssCmd09 #2 0x0004
-    ssCmd09 #3 0x0005
-    ssCmd09 #4 0x0006
-    ssCmd09 #14 0x0007
-    ssCmd09 #15 0x0008
-    ssCmd09 #16 0x0009
-    ssCmd09 #17 0x000A
-    ssCmd09 #18 0x000B
-    ssCmd09 #22 0x0002
-    ssCmd09 #57 0x0005
-    ssCmd09 #58 0x0006
-    ssCmd09 #63 0x0007
-    ssCmd09 #64 0x0008
-    ssCmd09 #90 0x0009
-    ssCmd09 #91 0x000A
-    ssCmd09 #92 0x000B
-    ssCmd09 #93 0x0004
-    ssCmd09 #94 0x0003
-    ssCmd09 #95 0x0005
-    ssCmd09 #105 0x0003
-    ssCmd09 #106 0x0006
-    ssCmd09 #107 0x0007
-    ssCmd09 #108 0x0008
-    ssCmd09 #109 0x0009
-    ssCmd09 0x0086 #10
-    ssCmd09 0x0087 #11
+    ssNpcSetTexture #85 0x0000
+    ssNpcSetTexture #23 0x0001
+    ssNpcSetTexture #28 0x0000
+    ssNpcSetTexture #29 0x0001
+    ssNpcSetTexture #0 0x0003
+    ssNpcSetTexture #2 0x0004
+    ssNpcSetTexture #3 0x0005
+    ssNpcSetTexture #4 0x0006
+    ssNpcSetTexture #14 0x0007
+    ssNpcSetTexture #15 0x0008
+    ssNpcSetTexture #16 0x0009
+    ssNpcSetTexture #17 0x000A
+    ssNpcSetTexture #18 0x000B
+    ssNpcSetTexture #22 0x0002
+    ssNpcSetTexture #57 0x0005
+    ssNpcSetTexture #58 0x0006
+    ssNpcSetTexture #63 0x0007
+    ssNpcSetTexture #64 0x0008
+    ssNpcSetTexture #90 0x0009
+    ssNpcSetTexture #91 0x000A
+    ssNpcSetTexture #92 0x000B
+    ssNpcSetTexture #93 0x0004
+    ssNpcSetTexture #94 0x0003
+    ssNpcSetTexture #95 0x0005
+    ssNpcSetTexture #105 0x0003
+    ssNpcSetTexture #106 0x0006
+    ssNpcSetTexture #107 0x0007
+    ssNpcSetTexture #108 0x0008
+    ssNpcSetTexture #109 0x0009
+    ssNpcSetTexture 0x0086 #10
+    ssNpcSetTexture 0x0087 #11
     end
   endevent
   leftover 0x00000000
@@ -419,7 +419,7 @@ script STORM
   event 1 0x0000
     ssNpcEnable 0x8500
     ssNpcRun 0x8305 #1
-    ssCmd1F 0x8305
+    ssNpcMakeCopMean 0x8305
     ssNpcSetAwareness 0x8208 #2
     end
   endevent
@@ -524,8 +524,8 @@ script STEALTHYCAMP
     ssNpcCrouch #18 0x0001
     ssNpcStop 0x8400
     ssNpcStop #18
-    ssCmd1F 0x8400
-    ssCmd1F #18
+    ssNpcMakeCopMean 0x8400
+    ssNpcMakeCopMean #18
     end
   endevent
   event 25 0x000E
@@ -610,16 +610,16 @@ script DEADINDIAN
     ssNpcActivateImmediate 0x8204
     ssGobjSetActivationDist 0x0084
     ssGobjSetDisableNever 0x0084 #1
-    ssCmd1F #57
-    ssCmd1F #58
-    ssCmd1F 0x8202
+    ssNpcMakeCopMean #57
+    ssNpcMakeCopMean #58
+    ssNpcMakeCopMean 0x8202
     ssNpcStop #57
     end
   endevent
   event 0 0x0000
     if
-      cond ssCond27 0x006C /not
-      cond ssCond27 0x006D /not,and
+      cond ssNpcIsInViewCone 0x006C /not
+      cond ssNpcIsInViewCone 0x006D /not,and
       cond ssVarIsEqual 0x000D 0x0000 /and
     then
       ssNpcDisable 0x8200
@@ -658,7 +658,7 @@ script DEADINDIAN
     endif
     if
       cond ssNpcIsDown 0x0084
-      cond ssCond27 0x0084 /not,and
+      cond ssNpcIsInViewCone 0x0084 /not,and
       cond ssNpcIsActive 0x0084 /and
     then
       ssNpcDisable 0x0084
@@ -759,7 +759,7 @@ script SEARCHPARTY
   endevent
   event 3 0x0023
     ssNpcEnable 0x8200
-    ssCmd1F 0x8200
+    ssNpcMakeCopMean 0x8200
     ssBoxDisable #35
     end
   endevent

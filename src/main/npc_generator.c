@@ -120,6 +120,7 @@ int32_t NPCFindGeneratorPath(int32_t generator, int32_t exclude)
 }
 
 /* SF3 unit: npc_create_generator | NPCCreateGenerator */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
 typedef struct {
@@ -158,7 +159,7 @@ int NPCCreateGenerator(const Generator *input, int id, int parameterIndex, int m
     extern ModelInfo *volatile generatorModelsReload;
     extern ObjectInfo *volatile generatorInfosReload;
     extern void EGSAnimHMDLinkModel(void *, void *);
-    extern void NPCResetToPathStart(uint8_t *);
+    extern void NPCGobjInit(uint8_t *);
     register const Generator *generator __asm__("$19") = input;
     register uint32_t offset __asm__("$17");
     register uint8_t *object __asm__("$18");
@@ -247,7 +248,7 @@ int NPCCreateGenerator(const Generator *input, int id, int parameterIndex, int m
     health = ((health >> 2) << 5) + 100;
     vitals[3] = health;
     vitals[4] = health;
-    NPCResetToPathStart(argObject);
+    NPCGobjInit(argObject);
     **(uint32_t **)(object + 28) |= 4;
     object[39] &= ~2u;
     GSActivateGameObject(object);

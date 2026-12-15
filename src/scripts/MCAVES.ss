@@ -1123,7 +1123,7 @@ script BUNKERBATTLE
   event 0 0x0000
     if
       cond ssVarIsEqual 0x0000 0x0001
-      cond ssCond27 0x008B /not,and
+      cond ssNpcIsInViewCone 0x008B /not,and
     then
       ssNpcDisable 0x008B
       ssVarInc #12
@@ -1132,7 +1132,7 @@ script BUNKERBATTLE
     endif
     if
       cond ssVarIsEqual 0x0001 0x0001
-      cond ssCond27 0x008C /not,and
+      cond ssNpcIsInViewCone 0x008C /not,and
     then
       ssNpcDisable 0x008C
       ssVarInc #12
@@ -1141,7 +1141,7 @@ script BUNKERBATTLE
     endif
     if
       cond ssVarIsEqual 0x0002 0x0001
-      cond ssCond27 0x008D /not,and
+      cond ssNpcIsInViewCone 0x008D /not,and
     then
       ssNpcDisable 0x008D
       ssVarInc #12
@@ -1150,7 +1150,7 @@ script BUNKERBATTLE
     endif
     if
       cond ssVarIsEqual 0x0003 0x0001
-      cond ssCond27 0x008F /not,and
+      cond ssNpcIsInViewCone 0x008F /not,and
     then
       ssNpcDisable 0x008E
       ssVarDec 0x8006
@@ -1158,7 +1158,7 @@ script BUNKERBATTLE
     endif
     if
       cond ssVarIsEqual 0x0004 0x0001
-      cond ssCond27 0x008F /not,and
+      cond ssNpcIsInViewCone 0x008F /not,and
     then
       ssNpcDisable 0x008F
       ssVarInc #12
@@ -1167,7 +1167,7 @@ script BUNKERBATTLE
     endif
     if
       cond ssVarIsEqual 0x0005 0x0001
-      cond ssCond27 0x0090 /not,and
+      cond ssNpcIsInViewCone 0x0090 /not,and
     then
       ssNpcDisable 0x0090
       ssVarInc #12
@@ -1176,7 +1176,7 @@ script BUNKERBATTLE
     endif
     if
       cond ssVarIsEqual 0x0006 0x0001
-      cond ssCond27 0x0069 /not,and
+      cond ssNpcIsInViewCone 0x0069 /not,and
     then
       ssNpcDisable #105
       ssVarDec 0x8006
@@ -1184,7 +1184,7 @@ script BUNKERBATTLE
     endif
     if
       cond ssVarIsEqual 0x0007 0x0001
-      cond ssCond27 0x006A /not,and
+      cond ssNpcIsInViewCone 0x006A /not,and
     then
       ssNpcDisable #106
       ssVarDec 0x8006
@@ -1192,7 +1192,7 @@ script BUNKERBATTLE
     endif
     if
       cond ssVarIsEqual 0x0008 0x0001
-      cond ssCond27 0x006B /not,and
+      cond ssNpcIsInViewCone 0x006B /not,and
     then
       ssNpcDisable #107
       ssVarInc #12
@@ -2407,14 +2407,14 @@ script KIDSECONDLEG
     endif
     if
       cond ssNpcIsDown 0x0085
-      cond ssCond27 0x0085 /not,and
+      cond ssNpcIsInViewCone 0x0085 /not,and
       cond ssNpcIsActive 0x0085 /and
     then
       ssNpcDisable 0x0085
     endif
     if
       cond ssNpcIsDown 0x0086
-      cond ssCond27 0x0086 /not,and
+      cond ssNpcIsInViewCone 0x0086 /not,and
       cond ssNpcIsActive 0x0086 /and
     then
       ssNpcDisable 0x0086
@@ -3038,7 +3038,7 @@ script FIRSTBADSITUATION
   event 0 0x0000
     if
       cond ssVarIsEqual 0x8001 0x0001
-      cond ssCond27 0x0042 /not,and
+      cond ssNpcIsInViewCone 0x0042 /not,and
       cond ssNpcIsDown 0x0042 /not,and
     then
       ssVarSet 0x8001 0x0063
@@ -3811,8 +3811,8 @@ script LEVEL
     ssNpcCASAction 0x0093 0x005A
     ssGobjHide #73
     ssGobjHide 0x00F4
-    ssCmd09 0x0092 #11
-    ssCmd09 0x0093 #11
+    ssNpcSetTexture 0x0092 #11
+    ssNpcSetTexture 0x0093 #11
     ssBoxDisable #95
     end
   endevent
@@ -3831,8 +3831,8 @@ script LEVEL
     ssNpcCASAction 0x0092 0x005A
     ssNpcCASAction 0x0092 0x0058
     ssNpcCASAction 0x0093 0x005A
-    ssCmd09 0x0092 #11
-    ssCmd09 0x0093 #11
+    ssNpcSetTexture 0x0092 #11
+    ssNpcSetTexture 0x0093 #11
     end
   endevent
   event 13 0x00B4

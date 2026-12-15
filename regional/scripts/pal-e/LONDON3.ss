@@ -1381,211 +1381,211 @@ script FACES
   flags 0x00FF0001
   start events +0
   event 1 0x0000
-    ssCmd09 #47 0x0005
-    ssCmd09 #73 0x0005
-    ssCmd09 #74 0x0005
-    ssCmd09 #59 0x0002
-    ssCmd09 #60 0x0002
-    ssCmd09 #61 0x0002
-    ssCmd09 #62 0x0002
+    ssNpcSetTexture #47 0x0005
+    ssNpcSetTexture #73 0x0005
+    ssNpcSetTexture #74 0x0005
+    ssNpcSetTexture #59 0x0002
+    ssNpcSetTexture #60 0x0002
+    ssNpcSetTexture #61 0x0002
+    ssNpcSetTexture #62 0x0002
     end
   endevent
   event 16 0x0000
-    ssCmd09 #47 0x0005
-    ssCmd09 #73 0x0005
-    ssCmd09 #74 0x0005
-    ssCmd09 #59 0x0002
-    ssCmd09 #60 0x0002
-    ssCmd09 #61 0x0002
-    ssCmd09 #62 0x0002
+    ssNpcSetTexture #47 0x0005
+    ssNpcSetTexture #73 0x0005
+    ssNpcSetTexture #74 0x0005
+    ssNpcSetTexture #59 0x0002
+    ssNpcSetTexture #60 0x0002
+    ssNpcSetTexture #61 0x0002
+    ssNpcSetTexture #62 0x0002
     end
   endevent
   event 6 0x0000
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x0002
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x0004
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x0005
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x0007
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x0009
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x000B
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x000D
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x000F
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x0011
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x0013
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x0015
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x0017
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x0019
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x001B
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x001D
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x001F
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x0021
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x0023
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x0025
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x0027
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x0001
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x0003
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x0006
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x0008
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x000A
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x000C
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x000E
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x0010
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x0012
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x0014
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x0016
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x0018
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x001A
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x001C
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x001E
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x0020
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x0022
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x0024
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x0026
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x0028
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x0029
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x002A
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x002B
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x002C
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x002D
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x002E
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   leftover 0x00000000

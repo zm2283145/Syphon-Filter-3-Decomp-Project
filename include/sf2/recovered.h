@@ -464,7 +464,11 @@ void iAnimateFrameSaveOffLocalMatrix(const uint8_t *frame, uint8_t *output);
 SfAddress EGSDisplayGetPointSector(const uint8_t *display,
                                    const int32_t *position);
 SfAddress EGSDisplayGetHMDSector(const uint8_t *display, const uint8_t *hmd);
+#ifdef SF_PS1_MATCHING
 int32_t EGSDisplayGetAnimSector(const uint8_t *display, const uint8_t *hmd);
+#else
+int32_t EGSDisplayHMDInActiveSector(const uint8_t *display, const uint8_t *hmd);
+#endif
 void iDamageGetDir(const int32_t *source, const uint8_t *object, int32_t *output);
 uint8_t *EGSDisplayHAGetHipMotionArray(const uint8_t *owner);
 void iFaceCollisionClearOutTempProximityBits(uint8_t *face);

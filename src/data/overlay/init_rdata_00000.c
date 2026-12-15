@@ -1,3 +1,4 @@
+#include "sf3/mission_names.h"
 /* INIT.OVL .rdata file offset 0x00000-0x004C0 (runtime 0x8015E978, 1216 bytes), 78 object(s).
  * Split at the addresses the overlay code references, at pointer targets and at string literals.
  * Names are SF2 SYPHON.MAP / SF2 overlay-data names where the SF2 object aligns uniquely with these
@@ -15,20 +16,20 @@ const char D_8015E9A0[8] = "AFRICA2";
 const char D_8015E9A8[8] = "AFRICA1";
 const char D_8015E9B0[8] = "JUNGLE3";
 const char D_8015E9B8[8] = "GENERIC";
-Sf3LevelEntry *const D_8015E9C0[39] = {
-    SF3FOG_GenericNoOp, SF3FOG_GenericNoOp, SF3FOG_Jungle3Install,
-    SF3FOG_Africa1GatedCall, SF3FOG_Africa2ClearState, SF3FOG_GenericNoOp,
-    SF3FOG_GenericNoOp, SF3FOG_GenericNoOp, SF3FOG_GenericNoOp,
-    SF3FOG_GenericNoOp, SF3FOG_GenericNoOp, SF3FOG_GenericNoOp,
-    SF3FOG_GenericNoOp, SF3FOG_GenericNoOp, SF3FOG_GenericNoOp,
-    SF3FOG_GenericNoOp, SF3FOG_GenericNoOp, SF3FOG_GenericNoOp,
-    SF3FOG_GenericNoOp, SF3FOG_Arena1ResetState, SF3FOG_Arena1ResetState,
-    SF3FOG_Arena1ResetState, SF3FOG_Arena1ResetState, SF3FOG_Arena1ResetState,
-    SF3FOG_Arena1ResetState, SF3FOG_Arena1ResetState, SF3FOG_Arena1ResetState,
-    SF3FOG_Arena1ResetState, SF3FOG_Arena1ResetState, SF3FOG_Arena1ResetState,
-    SF3FOG_Arena1ResetState, SF3FOG_Arena1ResetState, SF3FOG_Arena1ResetState,
-    SF3FOG_Arena1ResetState, SF3FOG_Arena1ResetState, SF3FOG_Arena1ResetState,
-    SF3FOG_Arena1ResetState, SF3FOG_Arena1ResetState, SF3FOG_Arena1ResetState
+Sf3LevelEntry *const gLevelSpecificInit[39] = {
+    GenericInit, GenericInit, Jungle3Init,
+    Africa1Init, AFRICA2Init, GenericInit,
+    GenericInit, GenericInit, GenericInit,
+    GenericInit, GenericInit, GenericInit,
+    GenericInit, GenericInit, GenericInit,
+    GenericInit, GenericInit, GenericInit,
+    GenericInit, Arena1Init, Arena1Init,
+    Arena1Init, Arena1Init, Arena1Init,
+    Arena1Init, Arena1Init, Arena1Init,
+    Arena1Init, Arena1Init, Arena1Init,
+    Arena1Init, Arena1Init, Arena1Init,
+    Arena1Init, Arena1Init, Arena1Init,
+    Arena1Init, Arena1Init, Arena1Init
 };
 const unsigned int D_8015EA5C[44] = {
     0x0049FFF3, 0x0059FFFC, 0x00410003, 0x004D0008,

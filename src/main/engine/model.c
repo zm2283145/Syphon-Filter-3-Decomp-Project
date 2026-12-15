@@ -197,12 +197,13 @@ int EGSAnimHMDLinkModel(char *anim, int tmd)
     return 15;
 }
 /* SF3 unit: anim_face_calculate_unit_normal | EGSAnimFaceCalculateUnitNormal */
+#include "sf3/main_names.h"
 #include "sf2/recovered.h"
-/* Ported from SF2 src/recovered/anim_face_normal.c with the SF3 operand order of OuterProduct0. EGSAnimFaceCalculateUnitNormal
+/* Ported from SF2 src/recovered/anim_face_normal.c with the SF3 operand order of OuterProduct0. iAnimFaceCalculateUnitNormal
  * is a GUESSED name: SF3-only copy of AnimFaceCalculateUnitNormal in the EGSAnim block (the SYPHON.MAP name belongs to
  * SF3 0x8009D798). */
 
-void EGSAnimFaceCalculateUnitNormal(uint8_t *face)
+void iAnimFaceCalculateUnitNormal(uint8_t *face)
 {
     extern void OuterProduct0(int32_t *a, int32_t *b, int32_t *out);
     extern void LOSVectorNormal(int32_t *in, int32_t *out);
@@ -224,10 +225,10 @@ void EGSAnimFaceCalculateUnitNormal(uint8_t *face)
 }
 
 /* SF3 unit: egs_display_gmd_find | iEGSDisplayGMDFind */
+#include "sf3/main_names.h"
 #include <stdint.h>
 
-/* iEGSDisplayGMDFind: name as used by its callers (SF2 prototype SYPHON.MAP; SF3 0x80018560 follows
- * EGSAnimFaceCalculateUnitNormal). Tests a GMD face against the camera: computes the face's unit
+/* Tests a GMD face against the camera: computes the face's unit
  * normal, checks which side of the face the camera position lies on (optionally flipping the
  * normal and reporting it through *flipped), then returns 1 when the angle between the normal and
  * the view direction is outside the 0x97B000 threshold. Field names are guesses. */
@@ -251,9 +252,9 @@ typedef struct {
     int16_t *v0;
 } GMDFace;
 
-extern void EGSAnimFaceCalculateUnitNormal(GMDFace *face);
+extern void iAnimFaceCalculateUnitNormal(GMDFace *face);
 
-int iEGSDisplayGMDFind(GMDFace *face, GMDView **view, uint8_t twoSided, uint8_t *flipped)
+int EGSDisplayIsPolyFacingCamera_1(GMDFace *face, GMDView **view, uint8_t twoSided, uint8_t *flipped)
 {
     VEC4 dir;
     VEC4 pos;
@@ -271,7 +272,7 @@ int iEGSDisplayGMDFind(GMDFace *face, GMDView **view, uint8_t twoSided, uint8_t 
     dir.vy = -dir.vy;
     pos.vy = -pos.vy;
     dir.vy = -dir.vy;
-    EGSAnimFaceCalculateUnitNormal(face);
+    iAnimFaceCalculateUnitNormal(face);
     nrm.vx = face->nx;
     nrm.vy = face->ny;
     nrm.vz = face->nz;
@@ -296,16 +297,15 @@ int iEGSDisplayGMDFind(GMDFace *face, GMDView **view, uint8_t twoSided, uint8_t 
 #include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
-/* SF3 MAIN 0x80018728 (580 bytes). sf_func_80018728 (no attested name; other SF3 rows call this address under the
- * guess iEGSDisplayGMDApply): twin of SF2 sf_func_800182E0 (opcode shape identical, 580 bytes), ported unchanged from
+/* SF3 MAIN 0x80018728: twin of SF2 sf_func_800182E0 (opcode shape identical, 580 bytes), ported unchanged from
  * SF2 claude/sf2-match-main 6418a5a (src/recovered/sf2_claude_main_r22.c); SF3 symbol addresses only. GMD face facing
- * test (descriptive guess; SF3 uses the guessed name iEGSDisplayGMDApply for its copy): for a face record whose vertex
+ * test: for a face record whose vertex
  * count (+0x14) is not 3 and when the test flag is set, transforms the four vertices (+0x18 pointers to int16 x/y/z, y
  * negated) to screen space, and for each of the two triangles (0,1,3) and (1,2,3) that is not wholly in front (some
  * screen z <= 0) takes the screen-space cross product z with OuterProduct0 and returns 0 when its sign disagrees with
  * the ccw flag; otherwise returns 1. Fresh C; the edge vectors are filled completely and their z cleared afterwards
  * (b.z then a.z), and the cross-product z is read into a local */
-int32_t DisplayTestGmdFaceFacing(uint8_t *poly, int32_t unused, uint8_t test, uint8_t ccw)
+int32_t EGSDisplayIsPolyFacingCamera_2(uint8_t *poly, int32_t unused, uint8_t test, uint8_t ccw)
 {
     typedef struct { int32_t x, y, z, pad; } SfQuadVec;
     typedef struct { int16_t x, y, z; } SfQuadPoint;
@@ -372,20 +372,23 @@ int32_t DisplayTestGmdFaceFacing(uint8_t *poly, int32_t unused, uint8_t test, ui
 }
 
 /* SF3 unit: egs_display_gmd_find_and_apply | EGSDisplayGMDFindAndApply */
-/* EGSDisplayGMDFindAndApply - NAME IS A GUESS (SF3 routine between EGSAnimHMDLinkModel and EGSDisplayGetGMDTextureInfo with
- * no SF2 map counterpart). Looks an entry up with iEGSDisplayGMDFind (0x80018560, guessed name) and, when found, applies
- * it with iEGSDisplayGMDApply (0x80018728, guessed name); returns 1 when the apply step succeeded. */
+#include "sf3/main_names.h"
+#ifdef SF_PS1_MATCHING
+#undef EGSDisplayIsPolyFacingCamera_2
+#define EGSDisplayIsPolyFacingCamera_2 iEGSDisplayGMDApply
+#endif
+/* Pass the orientation from the normal test to the screen-space test. */
 #include <stdint.h>
-extern uint8_t iEGSDisplayGMDFind(void *a, void *b, uint8_t c, uint8_t *out);
-extern uint8_t iEGSDisplayGMDApply(void *a, void *b, uint8_t c, uint8_t v);
+extern uint8_t EGSDisplayIsPolyFacingCamera_1(void *a, void *b, uint8_t c, uint8_t *out);
+extern uint8_t EGSDisplayIsPolyFacingCamera_2(void *a, void *b, uint8_t c, uint8_t v);
 
-int EGSDisplayGMDFindAndApply(void *a, void *b, uint8_t c)
+int EGSDisplayIsPolyFacingCamera(void *a, void *b, uint8_t c)
 {
     uint8_t v;
     int result = 0;
 
-    if (iEGSDisplayGMDFind(a, b, c, &v))
-        result = iEGSDisplayGMDApply(a, b, c, v) != 0;
+    if (EGSDisplayIsPolyFacingCamera_1(a, b, c, &v))
+        result = EGSDisplayIsPolyFacingCamera_2(a, b, c, v) != 0;
     return result;
 }
 
@@ -457,14 +460,13 @@ SfAddress EGSDisplayGetHMDSector(const uint8_t *display, const uint8_t *hmd)
 }
 
 /* SF3 unit: display_get_anim_sector | EGSDisplayGetAnimSector */
-/* EGSDisplayGetAnimSector: name by position from the SF2 prototype SYPHON.MAP (between
- * EGSDisplayGetHMDSector and HMDInitOT, as in SF3). The SF3 body differs from the SF2 one:
- * it only reports whether the HMD's sector exists and has a nonzero first word. */
+#include "sf3/main_names.h"
+/* Reports whether the HMD's sector exists and has a nonzero first word. */
 #include <stdint.h>
 
 extern uint32_t *EGSDisplayGetHMDSector(const uint8_t *display, const uint8_t *hmd);
 
-int32_t EGSDisplayGetAnimSector(const uint8_t *display, const uint8_t *hmd)
+int32_t EGSDisplayHMDInActiveSector(const uint8_t *display, const uint8_t *hmd)
 {
     uint32_t *sector = EGSDisplayGetHMDSector(display, hmd);
 
@@ -474,7 +476,7 @@ int32_t EGSDisplayGetAnimSector(const uint8_t *display, const uint8_t *hmd)
 }
 
 /* SF3 unit: hmd_init_ot | HMDInitOT */
-/* HMDInitOT: name by position from the SF2 prototype SYPHON.MAP (between EGSDisplayGetAnimSector and
+/* HMDInitOT: name by position from the SF2 prototype SYPHON.MAP (between EGSDisplayHMDInActiveSector and
  * EGSDisplayInfraredOn); hmdOtbl from the SF2 map. Allocates and clears the 24 HMD ordering tables: 1024-byte tables,
  * except 8-byte ones for every table with index bit 1 set unless the display mode byte (gDisplayLevelType, guessed
  * name) is 11. Returns the number of bytes allocated. */

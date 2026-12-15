@@ -1,7 +1,8 @@
 /* SF3 unit: menu2_function_036e4 | menu2_function_036e4 */
+#include "sf3/menu2_names.h"
 #include "sf3/recovered.h"
 
-int32_t MenuFunction_036E4(void)
+int32_t iMenuCheatLeft(void)
 {
     extern int32_t menuSelection_8014AC40;
     extern uint8_t menuItems_8014B1F8[];
@@ -56,7 +57,8 @@ void iInitializeOption(void)
 }
 
 /* SF3 unit: menu_menu_deactivate_current_3a50 | menu_menu_deactivate_current_3a50 */
-/* SF3 retail BIN/MENU.OVL +0x3A50. Name is a guess: deactivates the current menu entry when
+#include "sf3/menu_names.h"
+/* SF3 retail BIN/MENU.OVL +0x3A50. Deactivates the current menu entry when
  * its type is 2 or 3. */
 #include "sf2/recovered.h"
 
@@ -65,15 +67,15 @@ extern uint8_t menuEntries_8014FC88[];
 extern uint8_t menuActivated_801223E4;
 extern void MenuCallee_80148210(uint8_t *entry, int32_t value, int32_t option);
 extern void SysPlaySong(int32_t a, int32_t b, int32_t c, int32_t d);
-extern int32_t MenuOptionFromIndex_3858(int32_t index);
+extern int32_t iWhichCheat(int32_t index);
 
-int32_t MenuDeactivateCurrent_3A50(void)
+int32_t iMenuCheatLeft(void)
 {
     uint8_t *entry = menuEntries_8014FC88 + menuCurrent_8014F6C0 * 12;
     if ((uint32_t)(*(int32_t *)entry - 2) < 2) {
         MenuCallee_80148210(entry, 0, 1);
         SysPlaySong(5, 2, 0, 0);
-        if (MenuOptionFromIndex_3858(menuCurrent_8014F6C0) == 0) {
+        if (iWhichCheat(menuCurrent_8014F6C0) == 0) {
             menuActivated_801223E4 = 0;
         }
         return 1;
@@ -173,8 +175,8 @@ int32_t movieCardResultCode(int32_t status)
 }
 
 /* SF3 unit: title2_wrap_item | title2_wrap_item */
-/* SF3 retail TITLE2.OVL +0x4FDC. Recovered from the TITLE counterpart.
- * iTitleWrapItem is a descriptive reconstruction name. */
+#include "sf3/title_peer_names.h"
+/* SF3 retail TITLE2.OVL +0x4FDC. Recovered from the TITLE counterpart. */
 #include <stdint.h>
 
 typedef uint32_t SfAddress;
@@ -187,7 +189,7 @@ extern int32_t mCurItem[];
 extern void TextSetStringIntensity(SfAddress sprite, int32_t r, int32_t g, int32_t b);
 extern void TitleCallee_80154E20(int32_t a, SfAddress *sprite, int32_t c);
 
-void iTitleWrapItem(int32_t item)
+void iChangeOther(int32_t item)
 {
     TitleModeEntry *mode = &mModes[mTitleMode];
     TitleRow *row;
@@ -231,6 +233,7 @@ void iSetupTextPointers(int count, char **dest, char *text)
 }
 
 /* SF3 unit: title_wrap_item | title_wrap_item */
+#include "sf3/title_peer_names.h"
 #include "sf3/recovered.h"
 
 // SYM mTitleMode=0x8015741C
@@ -246,7 +249,7 @@ extern int32_t mCurItem[];
 extern void TitleCallee_800AAC44(SfAddress sprite, int32_t r, int32_t g, int32_t b);
 extern void TitleCallee_801540FC(int32_t a, SfAddress *sprite, int32_t c);
 
-void iTitleWrapItem(int32_t item)
+void iChangeOther(int32_t item)
 {
     TitleModeEntry *mode = &mModes[mTitleMode];
     TitleRow *row;

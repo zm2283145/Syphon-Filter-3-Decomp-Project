@@ -218,7 +218,8 @@ void ObjectRadarRemove(int id)
 
 
 /* SF3 unit: object_set_blinking_radar_on | ObjectSetBlinkingRadarOn */
-/* ObjectSetBlinkingRadarOn: name from the SF2 prototype SYPHON.MAP. Flags the game object's radar blip as blinking
+#include "sf3/main_names.h"
+/* ObjectSetBlinkingRadar: name from the SF2 prototype SYPHON.MAP. Flags the game object's radar blip as blinking
  * (+39 bit 0x20, plus 0x10 unless its class (+38) is 2 or 17) and adds it to the radar (ObjectRadarAdd) unless its
  * model is flagged and the object has no active state. Field names are guesses. */
 #include <stdint.h>
@@ -228,7 +229,7 @@ extern uint8_t *gameObjectsInfo;
 extern uint8_t *gameObjectsModelInfo;
 extern void ObjectRadarAdd(int32_t id);
 
-void ObjectSetBlinkingRadarOn(int32_t id)
+void ObjectSetBlinkingRadar(int32_t id)
 {
     uint8_t *gobj = gGobjArray[id];
     uint8_t flags = gobj[39];
@@ -2182,6 +2183,7 @@ void ObjectOrientHuman(void *gobj, int16_t id)
 
 
 /* SF3 unit: object_teleport_player | ObjectTeleportPlayer */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
 /* SF3 MAIN 0x80048E70 (908 bytes). ObjectTeleportPlayer: SF2 prototype SYPHON.MAP name (0x80046B84, opcode-shape ratio
@@ -2189,7 +2191,7 @@ void ObjectOrientHuman(void *gobj, int16_t id)
  * project branch claude/sf1-match-main, src/recovered/counterpart_matches.c, SF1 0x8002CFAC). SF3 differences: takes
  * the gobj, the object id (int), the sector and a zoom flag passed through to TerrainZoom/TerrainZoomAndOrient; in
  * multiplayer the magic sector 666 teleports to the object's initial orientation/position, otherwise it first saves
- * the current point (gSavedPointSector from the player camera, gSavedPointPos from the gobj position, gSavedPointDir
+ * the current point (gSavedPointSector from the player camera, gTeleportReturnPos from the gobj position, gTeleportReturnDir
  * from the frame's third column with y negated) and reads the object's current orientation/position; the linked door
  * has category 8; for sectors >= 0 the target height is raised by 32 (gSysInfo level >= 19) or by the gobj pivot
  * height, and sector 666 / negative sectors use the player camera sector. */
@@ -2199,8 +2201,8 @@ void ObjectTeleportPlayer(uint8_t *gobj, int32_t id, int32_t sector, uint8_t fla
 {
     extern uint8_t **gPlayerCameraF8;
     extern int16_t gSavedPointSector;
-    extern SfTeleportVector gSavedPointPos;
-    extern SfTeleportVector gSavedPointDir;
+    extern SfTeleportVector gTeleportReturnPos;
+    extern SfTeleportVector gTeleportReturnDir;
     extern int16_t gSysInfo[];
     extern void objIDGetInitOrientation(int16_t id, SfTeleportVector *dir);
     extern void objIDGetInitPosition(int16_t id, SfTeleportVector *pos);
@@ -2227,12 +2229,12 @@ void ObjectTeleportPlayer(uint8_t *gobj, int32_t id, int32_t sector, uint8_t fla
     } else {
         cur = *(SfTeleportVector **)(gobj + 0xC);
         gSavedPointSector = *(int16_t *)(*gPlayerCameraF8 + 0x1A0);
-        gSavedPointPos = *cur;
+        gTeleportReturnPos = *cur;
         sm = *(SfTeleportMatrix **)(*(uint8_t **)(gobj + 8) + 0xC);
-        gSavedPointDir.x = sm->m[0][2];
-        gSavedPointDir.y = sm->m[1][2];
-        gSavedPointDir.z = sm->m[2][2];
-        gSavedPointDir.y = -gSavedPointDir.y;
+        gTeleportReturnDir.x = sm->m[0][2];
+        gTeleportReturnDir.y = sm->m[1][2];
+        gTeleportReturnDir.z = sm->m[2][2];
+        gTeleportReturnDir.y = -gTeleportReturnDir.y;
         ObjectIDGetOrientation(id, &dir);
         ObjectIDGetPosition(id, &pos);
     }
@@ -2431,26 +2433,29 @@ void VIRTUALObjDispatch(VirtMsg *msg)
     }
 }
 /* SF3 unit: gobj_get_info_field2 | GobjGetInfoField2 */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
-/* SF3-only routine between CollisionGobjGetFaceBelow and CollisionAnimFaceGetTextureClass (no SF2 prototype counterpart). Name is a GUESS: returns the int16 at +2 of the record at gobj->info(+0x0C)->+0x160. Compiled with gcc-2.7.2-psx. */
+/* Return the signed sort depth at +2 of the record at gobj->info(+0x0C)->+0x160. Compiled with gcc-2.7.2-psx. */
 
-int32_t GobjGetInfoField2(uint8_t *gobj)
+int32_t CollisionGobjGetFaceBelowSortZ(uint8_t *gobj)
 {
     return *(int16_t *)(*(uint8_t **)(*(uint8_t **)(gobj + 0x0c) + 0x160) + 2);
 }
 /* SF3 unit: gobj_clamp_by_info_field2 | GobjClampByInfoField2 */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
-/* SF3-only routine (no SF2 prototype counterpart). Name is a GUESS: unless the gobj class flag 0x1000000 is set, clamps value to GobjGetInfoField2(gobj) + offset when that is positive. Compiled with gcc-2.7.2-psx. */
+/* Class flag 0x1000000 bypasses the depth limit. Both the face depth and
+ * the adjusted limit must be positive. Compiled with gcc-2.7.2-psx. */
 
-int32_t GobjGetInfoField2(uint8_t *gobj);
+int32_t CollisionGobjGetFaceBelowSortZ(uint8_t *gobj);
 
-int32_t GobjClampByInfoField2(uint8_t *gobj, int32_t value, int32_t offset)
+int32_t CollisionGobjLimitSortZByFaceBelow(uint8_t *gobj, int32_t value, int32_t offset)
 {
     int32_t limit;
     if (!(*(uint32_t *)(*(uint8_t **)(gobj + 8) + 0x14) & 0x1000000)) {
-        limit = GobjGetInfoField2(gobj);
+        limit = CollisionGobjGetFaceBelowSortZ(gobj);
         if (limit > 0) {
             limit += offset;
             if (limit > 0 && limit < value)
@@ -2460,12 +2465,10 @@ int32_t GobjClampByInfoField2(uint8_t *gobj, int32_t value, int32_t offset)
     return value;
 }
 /* SF3 unit: sector_post_object_messages | iSectorPostObjectMessages */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
-/* iSectorPostObjectMessages: GUESSED name (SF3-only routine between TerrainGetCollisionSector and TerrainUpdateActivation, no SYPHON.MAP counterpart). */
-
-/* GUESSED name: SF3-only routine between TerrainGetCollisionSector and TerrainUpdateActivation (no SYPHON.MAP
- * counterpart). Walks the sector's object list (+0x8C, next link at +8) and posts message 9/2 for every linked game
+/* Walks the sector's object list (+0x8C, next link at +8) and posts message 9/2 for every linked game
  * object (flag 0x2000, index in the low 10 bits) whose gobj has flag 0x40 at +0x24. */
 typedef struct SfSectorObjNode {
     int16_t *object_00;
@@ -2473,7 +2476,7 @@ typedef struct SfSectorObjNode {
     struct SfSectorObjNode *next_08;
 } SfSectorObjNode;
 
-void iSectorPostObjectMessages(uint8_t *sector)
+void TerrainDoActionMessages(uint8_t *sector)
 {
     SfSectorObjNode *node;
 
@@ -2507,11 +2510,12 @@ int32_t ObjectIDGetFuzzyXZDistance(int32_t id1, int32_t id2)
     return distance;
 }
 /* SF3 unit: gobj_get_bit30_state | GobjGetBit30State */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
-/* SF3-only routine (no SF2 prototype counterpart). Name is a GUESS: returns 5 when bit 30 of the gobj's tagged state bit array (+0x10) is set, else 4. Bit test written as the BIT_ARRAY_TEST statement-expression macro. Compiled with gcc-2.7.2-psx. */
+/* Bit 30 selects skeleton type 5 instead of 4. Compiled with gcc-2.7.2-psx. */
 
-int32_t GobjGetBit30State(uint8_t *gobj)
+int32_t iBonesModGetSkeletonType(uint8_t *gobj)
 {
 #define BIT_ARRAY_TEST(ptr, idx) ({ \
         uint32_t *bits_ = (uint32_t *)(ptr); \

@@ -457,7 +457,7 @@ script GENERATORSIN
   event 0 0x0000
     if
       cond ssNpcIsDown 0x001E
-      cond ssCond27 0x001E /not,and
+      cond ssNpcIsInViewCone 0x001E /not,and
       cond ssNpcIsActive 0x001E /and
     then
       ssNpcDisable #30
@@ -472,29 +472,29 @@ script FACESWAPPING
   flags 0x00FF0001
   start events +0
   event 1 0x0000
-    ssCmd09 #58 0x0009
-    ssCmd09 #29 0x000A
-    ssCmd09 #56 0x0008
-    ssCmd09 #18 0x0007
-    ssCmd09 #30 0x0003
-    ssCmd09 #21 0x0001
-    ssCmd09 #22 0x0002
+    ssNpcSetTexture #58 0x0009
+    ssNpcSetTexture #29 0x000A
+    ssNpcSetTexture #56 0x0008
+    ssNpcSetTexture #18 0x0007
+    ssNpcSetTexture #30 0x0003
+    ssNpcSetTexture #21 0x0001
+    ssNpcSetTexture #22 0x0002
     end
   endevent
   event 16 0x0000
-    ssCmd09 #58 0x0009
-    ssCmd09 #29 0x000A
-    ssCmd09 #56 0x0008
-    ssCmd09 #18 0x0007
-    ssCmd09 #30 0x0003
+    ssNpcSetTexture #58 0x0009
+    ssNpcSetTexture #29 0x000A
+    ssNpcSetTexture #56 0x0008
+    ssNpcSetTexture #18 0x0007
+    ssNpcSetTexture #30 0x0003
     end
   endevent
   event 6 0x0000
-    ssCmd09 THIS #4
+    ssNpcSetTexture THIS #4
     end
   endevent
   event 6 0x0001
-    ssCmd09 THIS #5
+    ssNpcSetTexture THIS #5
     end
   endevent
   leftover 0x00000000

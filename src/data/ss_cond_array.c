@@ -1,3 +1,10 @@
+#ifdef SF_PS1_MATCHING
+#define ssCheatIsEnabled                         ssCond25
+#define ssGabeIsFalling                          ssCond26
+#define ssNpcIsInViewCone                        ssCond27
+#define ssBLUE                                   ssCond29
+#define ssTankIsReady                            ssScriptFlagIsSet
+#endif
 /* ssCondArray: script condition table used by ssEvaluateIf (MAIN .data 0x80117DD0), 48 entries of 8 bytes:
  * handler, argument-1 kind, argument-2 kind (255 = none, 254 = literal/variable word, other
  * values select the operand type). See docs/LEVEL_SCRIPTS.md.
@@ -11,13 +18,13 @@ typedef struct ssCmd {
     short arg2Type;
 } ssCmd;
 
-extern void ssScriptFlagIsSet();
+extern void ssTankIsReady();
 extern void ssBoxIsInUse();
-extern void ssCond25();
-extern void ssCond26();
-extern void ssCond27();
+extern void ssCheatIsEnabled();
+extern void ssGabeIsFalling();
+extern void ssNpcIsInViewCone();
 extern void ssCond28();
-extern void ssCond29();
+extern void ssBLUE();
 extern void ssDATAIsEqual();
 extern void ssGabeIsClimbing();
 extern void ssGabeIsCrouching();
@@ -90,12 +97,12 @@ ssCmd ssCondArray[48] = {
     { ssGabeIsClimbing, 255, 255 }, /* 22 SF2 */
     { ssDATAIsEqual, 254, 255 }, /* 23 repo */
     { ssWeaponIsEqual, 4, 16 }, /* 24 SF2 */
-    { ssCond25, 36, 255 }, /* 25 new in SF3 (SF2 slot unused) */
-    { ssCond26, 255, 255 }, /* 26 new in SF3 (SF2 slot unused) */
-    { ssCond27, 0, 255 }, /* 27 new in SF3 (SF2 slot unused) */
+    { ssCheatIsEnabled, 36, 255 }, /* 25 SF3 map */
+    { ssGabeIsFalling, 255, 255 }, /* 26 SF3 map */
+    { ssNpcIsInViewCone, 0, 255 }, /* 27 SF3 map */
     { ssCond28, 0, 254 }, /* 28 new in SF3 (SF2 slot unused) */
-    { ssCond29, 255, 255 }, /* 29 new in SF3 (SF2 slot unused) */
-    { ssScriptFlagIsSet, 255, 255 }, /* 2A repo */
+    { ssBLUE, 255, 255 }, /* 29 SF3 map */
+    { ssTankIsReady, 255, 255 }, /* 2A SF3 map */
     { 0, 0, 0 }, /* 2B unused */
     { 0, 0, 0 }, /* 2C unused */
     { 0, 0, 0 }, /* 2D unused */

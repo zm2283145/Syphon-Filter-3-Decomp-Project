@@ -1,3 +1,4 @@
+#include "sf3/title2_names.h"
 /* TITLE2.OVL .data file offset 0x0BD68-0x0C8D4 (runtime 0x8015C6B8, 2924 bytes), 82 object(s).
  * Split at the addresses the overlay code references, at pointer targets and at string literals.
  * Names are SF2 SYPHON.MAP / SF2 overlay-data names where the SF2 object aligns uniquely with these
@@ -141,17 +142,17 @@ extern char D_8015E8AC[];
 extern char D_8015E8B8[];
 extern char D_8015E8EC[];
 extern char D_8015E914[];
-extern char Title2ConfirmPlayer_A320[];
-extern char Title2CreateWindow_77F0[];
-extern char Title2EnterMode17_7860[];
-extern char Title2ExecuteGameType_4C4C[];
+extern char iExecuteMpMain[];
+extern char iInitializeCheckCD[];
+extern char iUpdateCheckCD[];
+extern char iExecuteNewGame[];
 extern char Title2LeaveMp_7DB4[];
-extern char Title2PopModeWrapper_4AC4[];
-extern char Title2PopModeWrapper_4D10[];
-extern char Title2PopWhenCountReached_7D5C[];
-extern char Title2RefreshName_772C[];
-extern char Title2ResetCursors_74CC[];
-extern char Title2SelectItem_52EC[];
+extern char iExecuteVideo[];
+extern char iExecuteTally[];
+extern char iUpdateSaveSettings[];
+extern char iInitializeNamer[];
+extern char iInitializeTitle[];
+extern char iChangeNewGame[];
 extern char iChangeMpControl[];
 extern char iChangeMpOptions[];
 extern char iChangeMpPlayer[];
@@ -381,7 +382,7 @@ unsigned int D_8015CCDC = 0x00000000;
 unsigned int D_8015CCE0 = 0x00000000;
 unsigned int D_8015CCE4[32] = {
     0x00000002, 0x00000000, (unsigned int)iExecuteTitle, (unsigned int)iChangeTitle,
-    0x00000000, (unsigned int)Title2ResetCursors_74CC, (unsigned int)title2_07850, 0x00000000,
+    0x00000000, (unsigned int)iInitializeTitle, (unsigned int)title2_07850, 0x00000000,
     0x00000002, (unsigned int)D_8015CC0C, (unsigned int)iExecuteQuery, (unsigned int)title2_04DF0,
     0x00000000, (unsigned int)title2_07590, 0x00000000, (unsigned int)title2_07DAC,
     0x00000002, (unsigned int)D_8015CC2C, (unsigned int)title2_04730, (unsigned int)title2_04DF0,
@@ -394,26 +395,26 @@ unsigned int D_8015CD64[48] = {
     (unsigned int)title2_05354, (unsigned int)title2_076FC, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, (unsigned int)Title2PopModeWrapper_4AC4, 0x00000000,
+    0x00000000, 0x00000000, (unsigned int)iExecuteVideo, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000002, (unsigned int)D_8015CC44, (unsigned int)title2_04AE4, (unsigned int)title2_050D0,
-    (unsigned int)iSetupNamer, (unsigned int)Title2RefreshName_772C, 0x00000000, 0x00000000,
+    (unsigned int)iSetupNamer, (unsigned int)iInitializeNamer, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     (unsigned int)title2_056D0, 0x00000000, (unsigned int)title2_07A18, (unsigned int)Title2LeaveMp_7DB4,
     0x00000013, (unsigned int)D_8015E0D8, (unsigned int)iExecuteLevel, (unsigned int)title2_04FDC,
     (unsigned int)title2_055FC, 0x00000000, (unsigned int)title2_07D54, (unsigned int)iLeaveLevel
 };
 unsigned int D_8015CE24[56] = {
-    0x00000002, 0x00000000, (unsigned int)Title2ExecuteGameType_4C4C, (unsigned int)Title2SelectItem_52EC,
-    0x00000000, (unsigned int)Title2ResetCursors_74CC, (unsigned int)title2_07858, 0x00000000,
+    0x00000002, 0x00000000, (unsigned int)iExecuteNewGame, (unsigned int)iChangeNewGame,
+    0x00000000, (unsigned int)iInitializeTitle, (unsigned int)title2_07858, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, (unsigned int)Title2CreateWindow_77F0, (unsigned int)Title2EnterMode17_7860, 0x00000000,
-    0x00000000, 0x00000000, (unsigned int)Title2PopModeWrapper_4AC4, 0x00000000,
+    0x00000000, (unsigned int)iInitializeCheckCD, (unsigned int)iUpdateCheckCD, 0x00000000,
+    0x00000000, 0x00000000, (unsigned int)iExecuteVideo, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000007, (unsigned int)D_8015E0D8, (unsigned int)Title2PopModeWrapper_4D10, 0x00000000,
+    0x00000007, (unsigned int)D_8015E0D8, (unsigned int)iExecuteTally, 0x00000000,
     (unsigned int)iSetupTally, 0x00000000, (unsigned int)title2_07A18, (unsigned int)title2_07F44,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, (unsigned int)Title2PopWhenCountReached_7D5C, 0x00000000,
+    0x00000000, 0x00000000, (unsigned int)iUpdateSaveSettings, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     (unsigned int)title2_068D4, 0x00000000, (unsigned int)title2_07BFC, (unsigned int)title2_07E3C,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
@@ -496,7 +497,7 @@ unsigned int D_8015D118[5] = {
 unsigned int D_8015D12C = 0x00000001;
 unsigned int D_8015D130 = 0x00000001;
 unsigned int D_8015D134[48] = {
-    0x00000003, (unsigned int)D_8015CF0C, (unsigned int)Title2ConfirmPlayer_A320, (unsigned int)title2_0A710,
+    0x00000003, (unsigned int)D_8015CF0C, (unsigned int)iExecuteMpMain, (unsigned int)title2_0A710,
     (unsigned int)title2_0AA90, (unsigned int)iSetupMpMain, (unsigned int)title2_0B144, (unsigned int)title2_0B654,
     0x00000007, (unsigned int)D_8015CF3C, (unsigned int)title2_0A388, (unsigned int)iChangeMpOptions,
     (unsigned int)title2_0ABA4, (unsigned int)title2_0B018, (unsigned int)title2_0B2E0, (unsigned int)title2_0B6DC,

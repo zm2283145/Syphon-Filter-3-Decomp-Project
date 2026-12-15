@@ -136,7 +136,7 @@ SF3 retail scripts. Name source as in `src/data/ss_cmd_array.c`.
 | 0x06 | `ssNpcEnable` | 0 | - | 486 | repo |
 | 0x07 | `ssNpcDisable` | 0 | - | 586 | repo |
 | 0x08 | `ssCmd08` | 37 | 13 | 261 | guess, SF2 slot: ssObjectiveCompleted |
-| 0x09 | `ssCmd09` | 0 | word | 749 | guess, SF2 slot: ssObjectiveFailed |
+| 0x09 | `ssNpcSetTexture` | 0 | word | 749 | SF3 map |
 | 0x0A | `ssCmd0A` | word | - | 3 | guess, SF2 slot: ssObjectiveAdd |
 | 0x0B | `ssScriptEnable` | 9 | - | 390 | SF2 |
 | 0x0C | `ssScriptDisable` | 9 | - | 205 | SF2 |
@@ -158,8 +158,8 @@ SF3 retail scripts. Name source as in `src/data/ss_cmd_array.c`.
 | 0x1C | `ssNpcMoveNormal` | 0 | - | 166 | repo |
 | 0x1D | `ssCmd1D` | 0 | - | 0 | guess, SF2 slot: ssObjectiveFailedFlag |
 | 0x1E | `ssCmd1E` | 38 | 14 | 63 | guess, SF2 slot: ssParameterFailed |
-| 0x1F | `ssCmd1F` | 0 | - | 8 | guess, SF2 slot: ssParameterAdd |
-| 0x20 | `ssCmd20` | 40 | - | 4 | guess, SF2 slot: ssParameterRemove |
+| 0x1F | `ssNpcMakeCopMean` | 0 | - | 8 | SF3 map |
+| 0x20 | `ssTankOp` | 40 | - | 4 | SF3 map |
 | 0x21 | `ssNpcStop` | 0 | - | 228 | repo |
 | 0x22 | `ssNpcSetHitpoints` | 0 | word | 51 | repo |
 | 0x23 | `ssNpcGetHitpointsFcn` | 0 | - | 7 | SF2 |
@@ -200,12 +200,12 @@ SF3 retail scripts. Name source as in `src/data/ss_cmd_array.c`.
 | 0x46 | `ssGobjHide` | 0 | - | 370 | repo |
 | 0x47 | `ssNpcSetOnFire` | 0 | - | 1 | SF2 |
 | 0x48 | `ssCmd48` | 0 | word | 0 | guess, SF2 slot: ssMonitorLink |
-| 0x49 | `ssCmd49` | - | - | 1 | guess, SF2 slot: ssMonitorOn |
+| 0x49 | `ssGabeTeleportReturn` | - | - | 1 | SF3 map |
 | 0x4A | `ssCmd4A` | word | - | 0 | guess, SF2 slot: ssMonitorOff |
 | 0x4B | `ssCmd4B` | 39 | - | 156 | guess, SF2 slot: ssCameraSector |
 | 0x4C | `ssCmd4C` | 39 | 0 | 214 | guess, SF2 slot: ssCameraObjectOn |
 | 0x4D | `ssCmd4D` | 39 | - | 217 | guess, SF2 slot: ssCameraObjectOff |
-| 0x4E | `ssCmd4E` | - | - | 3 | guess, SF2 slot: ssCameraLens |
+| 0x4E | `ssControllerShake` | - | - | 3 | SF3 map |
 | 0x4F | `ssGobjSetState` | 0 | 24 | 1 | repo |
 | 0x50 | `ssGobjClearState` | 0 | 24 | 1 | repo |
 | 0x51 | `ssSceneryOp` | 25 | word | 0 | SF2 |
@@ -300,12 +300,12 @@ its kind is not `-`.
 | 0x22 | `ssGabeIsClimbing` | - | - | 1 | SF2 |
 | 0x23 | `ssDATAIsEqual` | word | - | 0 | repo |
 | 0x24 | `ssWeaponIsEqual` | 4 | 16 | 280 | SF2 |
-| 0x25 | `ssCond25` | 36 | - | 0 | new in SF3 (SF2 slot unused) |
-| 0x26 | `ssCond26` | - | - | 0 | new in SF3 (SF2 slot unused) |
-| 0x27 | `ssCond27` | 0 | - | 145 | new in SF3 (SF2 slot unused) |
+| 0x25 | `ssCheatIsEnabled` | 36 | - | 0 | SF3 map |
+| 0x26 | `ssGabeIsFalling` | - | - | 0 | SF3 map |
+| 0x27 | `ssNpcIsInViewCone` | 0 | - | 145 | SF3 map |
 | 0x28 | `ssCond28` | 0 | word | 2 | new in SF3 (SF2 slot unused) |
-| 0x29 | `ssCond29` | - | - | 1 | new in SF3 (SF2 slot unused) |
-| 0x2A | `ssScriptFlagIsSet` | - | - | 3 | repo |
+| 0x29 | `ssBLUE` | - | - | 1 | SF3 map |
+| 0x2A | `ssTankIsReady` | - | - | 3 | SF3 map |
 | 0x2B | `0` | 0 | 0 | 0 | unused |
 | 0x2C | `0` | 0 | 0 | 0 | unused |
 | 0x2D | `0` | 0 | 0 | 0 | unused |

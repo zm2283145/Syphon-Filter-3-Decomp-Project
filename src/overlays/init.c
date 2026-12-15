@@ -353,9 +353,8 @@ int32_t iPathSetupEX(uint8_t *object, uint8_t useGate, uint8_t initialize)
 #include "sf3/recovered.h"
 
 /* Adapted from the MIT-licensed SF2 recovered overlay_init_round20.c
- * (2026 Timur Gagiev); see the project LICENSE. The neutral name records
- * this function's SF3 retail INIT.OVL offset. */
-void InitPlayerAttachment(uint8_t *attachment, uint32_t actor, uint32_t frame)
+ * (2026 Timur Gagiev); see the project LICENSE. */
+void iPlayerInitGrenadeShootInfo(uint8_t *attachment, uint32_t actor, uint32_t frame)
 {
     typedef struct {
         uint8_t unknown00[0x14];
@@ -391,7 +390,7 @@ void InitPlayerAttachment(uint8_t *attachment, uint32_t actor, uint32_t frame)
 /* Adapted from the MIT-licensed SF2 recovered overlay_init_round19.c
  * (2026 Timur Gagiev); see the project LICENSE. The callee is assigned
  * a role name pending a confirmed SF3 symbol. */
-int32_t InitSetPlayerCollisionList(void *object, int32_t list)
+int32_t CollisionGobjSetPushDetectorList(void *object, int32_t list)
 {
     extern uint8_t Sf3InitSelectObjectRole(void *object, SfAddress *out);
     SfAddress selected;
@@ -680,6 +679,7 @@ int32_t SpriteSetupInterface(uint8_t *object)
 }
 
 /* SF3 unit: sys_camera_init_overlay | SYSCameraInit */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
 /* Adapted from the MIT-licensed SF2 recovered overlay_init_round92.c
@@ -688,8 +688,8 @@ void SYSCameraInit(void)
 {
     extern void Sf3CameraClearRole(void *destination, int32_t value, int32_t size);
     extern void Sf3CameraSmallClearRole(void *destination, int32_t value, int32_t size);
-    extern uint8_t Sf3CameraBuffer0;
-    extern uint8_t Sf3CameraBuffer1;
+    extern uint8_t mCameraFrameInfoPool;
+    extern uint8_t mCameraMovePartPool;
     extern uint8_t Sf3CameraBuffer2;
     extern int16_t Sf3CameraGlobal0;
     extern int32_t Sf3CameraGlobal1;
@@ -698,8 +698,8 @@ void SYSCameraInit(void)
     Sf3CameraGlobal0 = 0;
     Sf3CameraGlobal1 = 0;
     Sf3CameraGlobal2 = 0;
-    Sf3CameraClearRole(&Sf3CameraBuffer0, 0, 0x230);
-    Sf3CameraClearRole(&Sf3CameraBuffer1, 0, 0x1950);
+    Sf3CameraClearRole(&mCameraFrameInfoPool, 0, 0x230);
+    Sf3CameraClearRole(&mCameraMovePartPool, 0, 0x1950);
     Sf3CameraSmallClearRole(&Sf3CameraBuffer2, 0, 8);
     Sf3CameraGlobal3 = 0;
 }
@@ -1008,6 +1008,7 @@ void iLevelDatGetLong(uint8_t *state, uint8_t *out)
 }
 
 /* SF3 unit: init_i_lev_file_textures | iLevFileBriefing iLevFileObjectives iLevFileTextures */
+#include "sf3/main_names.h"
 /* SF3 retail BIN/INIT.OVL +0xC54..+0x1224: iLevFileTextures (664 bytes), iLevFileBriefing (372) and iLevFileObjectives (452), linked as one 1,488-byte .text that is exactly the retail allocation. */
 #include "sf2/recovered.h"
 
@@ -1026,7 +1027,7 @@ typedef struct {
 
 void iLevFileTextures(LevFile *f)
 {
-    extern LevelTexture D_8012B1E0[];
+    extern LevelTexture gTextureAnimations[];
     extern void iLevelDatGetShort();
     auto inline void iLevelDatGetByte(LevFile *f, uint8_t *out);
     auto inline void iLevelDatGetByte(LevFile *f, uint8_t *out) { *out = *f->cursor; f->cursor++; }
@@ -1038,28 +1039,28 @@ void iLevFileTextures(LevFile *f)
     for (i = 0; i < n; i++) {
         while (*f->cursor == 0xFE)
             f->cursor++;
-        iLevelDatGetShort(f, &D_8012B1E0[i].id);
-        iLevelDatGetShort(f, &D_8012B1E0[i].id2);
-        iLevelDatGetByte(f, &D_8012B1E0[i].b88);
-        iLevelDatGetByte(f, &D_8012B1E0[i].b89);
+        iLevelDatGetShort(f, &gTextureAnimations[i].id);
+        iLevelDatGetShort(f, &gTextureAnimations[i].id2);
+        iLevelDatGetByte(f, &gTextureAnimations[i].b88);
+        iLevelDatGetByte(f, &gTextureAnimations[i].b89);
         iLevelDatGetShort(f, &v);
         cnt = v;
-        D_8012B1E0[i].count = cnt;
+        gTextureAnimations[i].count = cnt;
         for (j = 0; j < cnt; j++) {
-            iLevelDatGetShort(f, &D_8012B1E0[i].pair[j].a);
-            iLevelDatGetShort(f, &D_8012B1E0[i].pair[j].b);
+            iLevelDatGetShort(f, &gTextureAnimations[i].pair[j].a);
+            iLevelDatGetShort(f, &gTextureAnimations[i].pair[j].b);
         }
         for (; j < 16; j++) {
             iLevelDatGetShort(f, &v);
             iLevelDatGetShort(f, &v);
-            D_8012B1E0[i].pair[j].a = 0;
-            D_8012B1E0[i].pair[j].b = 0;
+            gTextureAnimations[i].pair[j].a = 0;
+            gTextureAnimations[i].pair[j].b = 0;
         }
         for (j = 0; j < cnt; j++)
-            iLevelDatGetByte(f, &D_8012B1E0[i].flag[j]);
+            iLevelDatGetByte(f, &gTextureAnimations[i].flag[j]);
         for (; j < 16; j++) {
             iLevelDatGetByte(f, &b);
-            D_8012B1E0[i].flag[j] = 0;
+            gTextureAnimations[i].flag[j] = 0;
         }
     }
 }
@@ -2082,36 +2083,41 @@ void iLevelLoadStringDatFile(void)
 }
 
 /* SF3 unit: init_function_02fac | InitFunction_02FAC */
+#include "sf3/init_names.h"
 #include <stdint.h>
 
-/* SF3 INIT +0x2FAC: returns the constant 0x188 (a record size). It sits between
- * InitFunction_02EDC and InitFunction_030A8. Placeholder offset name; no SF1/SF2 name
- * is attested. */
-int32_t InitFunction_02FAC(void)
+/* Retail uses a fixed collision Y value instead of reading it from the level. */
+int32_t iLevelGetCollideY_Hack(void)
 {
     return 0x188;
 }
 /* SF3 unit: init_init_function_030a8 | InitFunction_030A8 */
 #include "sf3/init_names.h"
+#include "sf2/recovered.h"
+#ifdef SF_PS1_MATCHING
+#undef iLevelGetCollideY_Hack
+#define iLevelGetCollideY_Hack InitFunction_0304C
+#define EGSDisplaySetCollideXZ InitCallee_80017C50
+#define EGSDisplaySetCollideY InitCallee_80017C60
+#endif
 /* SF3 retail BIN/INIT.OVL +0x2FB4: InitFunction_030A8. Ported from the SF2 recovered
  * src/recovered/overlay_init_round30.c (zm2283145/Syphon-Filter-2-Decomp-Project, MIT);
  * name from SF2 (prototype SYPHON.MAP where available). */
-#include "sf2/recovered.h"
 
-void InitDisplayCollisionBounds(void)
+void iLevelInitCollideXYZ(void)
 {
     extern SfAddress initObject_80122430;
     extern int16_t initResult_8012242C;
-    extern void InitCallee_80017C50(int16_t a, int16_t b);
-    extern int32_t InitFunction_0304C(void);
-    extern void InitCallee_80017C60(int16_t a);
+    extern void EGSDisplaySetCollideXZ(int16_t a, int16_t b);
+    extern int32_t iLevelGetCollideY_Hack(void);
+    extern void EGSDisplaySetCollideY(int16_t a);
     SfAddress object = initObject_80122430;
     int32_t result;
-    InitCallee_80017C50(*(int16_t *)(uintptr_t)(object + 0x4E),
+    EGSDisplaySetCollideXZ(*(int16_t *)(uintptr_t)(object + 0x4E),
                           *(int16_t *)(uintptr_t)(object + 0x50));
-    result = InitFunction_0304C();
+    result = iLevelGetCollideY_Hack();
     initResult_8012242C = result;
-    InitCallee_80017C60((int16_t)result);
+    EGSDisplaySetCollideY((int16_t)result);
 }
 
 /* SF3 unit: init_i_level_load_dat_file | iLevelLoadDatFile iLoadCommonDatFile */
@@ -2126,7 +2132,7 @@ void iLevelLoadDatFile(uint8_t load)
     extern void iLevelLoadDatFileInit();
     extern int32_t SysLoadData();
     extern void func_801617F4();
-    extern void InitDisplayCollisionBounds();
+    extern void iLevelInitCollideXYZ();
     extern int16_t gSysInfo[];
     extern char *D_8010F594[];
     extern char *D_8016EA68[];
@@ -2148,7 +2154,7 @@ void iLevelLoadDatFile(uint8_t load)
     func_801617F4();
     sprintf(ovl, D_8015EB3C, D_8016EA68[gSysInfo[0]]);
     SysLoadOverlay(ovl, titleFlagA_80121B78 ? _SN_OVL_title2_org : _SN_OVL_title_org, 1);
-    InitDisplayCollisionBounds();
+    iLevelInitCollideXYZ();
     InterfaceSetRadarWorldRadius(0x3C);
 }
 
@@ -2413,9 +2419,9 @@ void LevelCreateGOBJ(int16_t id, uint32_t hmd)
 /* SF3 retail BIN/INIT.OVL +0x36F8..+0x3D18: InitFunction_036F8 (1,568 bytes); its .text is exactly the retail allocation. */
 #include "sf2/recovered.h"
 
-/* InitFunction_036F8 (offset placeholder; SF2 twin InitFunction_037B0). Renamed labels: D_8011F560->D_801222B0, D_80158B08->D_8015EB64, D_80158B10->D_8015EB6C, D_80158B18->D_8015EB74, D_80158B20->D_8015EB7C, InitGlobal_80168AE4->InitGlobal_8016EE04. */
+/* InitFunction_036F8 (SF2 twin InitFunction_037B0). Renamed labels: D_8011F560->D_801222B0, D_80158B08->D_8015EB64, D_80158B10->D_8015EB6C, D_80158B18->D_8015EB74, D_80158B20->D_8015EB7C, InitGlobal_80168AE4->InitGlobal_8016EE04. */
 /* InitFunction_036F8: Level model lookup: registers the infrared model when one is named, then for every game-object model entry tries the primary and secondary model names in the permanent hog with three extensions in turn, falling back to a 0xBADBAD00-marked placeholder and a default extension; finally posts a 'create' message for every game object, first those of type 0x6C and then the rest. */
-void InitModelsAndCreateObjects(void)
+void SetupGameObjects(void)
 {
     struct ModelInfo { int32_t unk0; char *name; void *model; char *name2; void *model2; };
     extern char *InitGlobal_8016EE04;
@@ -2654,8 +2660,7 @@ void iProgressSetValue(int32_t value)
 #include "sf3/init_names.h"
 #include <stdint.h>
 
-/* SF3 retail BIN/INIT.OVL +0x4198 (1,212 bytes): InitFunction_04198. Placeholder offset name; no SF3 or SF2
- * name is attested. Mission briefing screen setup: its opening (briefing window, title lines and up to two
+/* SF3 retail BIN/INIT.OVL +0x4198 (1,212 bytes): InitFunction_04198. Mission briefing screen setup: its opening (briefing window, title lines and up to two
  * objective strings drawn into the init heap's text sprites) follows SF1's authored LevelShowBriefing
  * (SF1 INIT 0x8014D5A0), and SF3 adds the plasma backdrop, its POLY_FT4, the title border/grid packets and
  * five shaded border lines. Fresh C from the SF3 disassembly; assembled with --expand-div for the
@@ -2679,7 +2684,7 @@ typedef struct {
     char *objectives[2];
 } SfInitBriefing;
 
-void InitMissionBriefing(void)
+void LevelSetUpLoadingScreen(void)
 {
     extern int32_t InitGlobal_80117478[];
     extern SfInitBriefing *menuValues_80122318;
@@ -2844,16 +2849,17 @@ void SetupMultiplayer(void)
 }
 
 /* SF3 unit: init_function_0479c | InitFunction_0479C */
+#include "sf3/main_names.h"
 #include "sf3/init_names.h"
 #include <stdint.h>
 
-/* SF3 retail BIN/INIT.OVL +0x479C (2980 bytes): InitFunction_0479C. Placeholder offset name. Master level
+/* SF3 retail BIN/INIT.OVL +0x479C (2980 bytes): InitFunction_0479C. Master level
  * initialisation: per mode it loads the common or level data, the level overlay, the VRAM page file and the
  * level hog, then initialises the level subsystems, the multiplayer model textures, scripts and the startup
  * text. Ported from SF2 InitFunction_04854 and adapted to the SF3 disassembly. */
 typedef uint32_t SfAddress;
 
-void InitLevelSubsystems(int32_t mode)
+void ENTEROverlay(int32_t mode)
 {
     struct InitRect { int16_t x, y, w, h; };
     struct InitTex { uint8_t unk0[0x10]; int16_t x; int16_t y; uint8_t unk14[8]; int16_t cx; int16_t cy; uint8_t unk20[0x10]; };
@@ -2861,11 +2867,11 @@ void InitLevelSubsystems(int32_t mode)
     struct InitLevData { uint8_t unk0; uint8_t fogColour; int16_t fogDistance; uint8_t unk4[7]; uint8_t unkB; uint8_t unkC[0x80]; int32_t unk8C; };
     struct InitHog { void *header; };
     extern int16_t gSysInfo[];
-    extern void InitResetLevelState_E790();
+    extern void EGSDisplayReinitCameras();
     extern int32_t rcos();
     extern int32_t rsin();
     extern void EGSLensFlareInitSystem();
-    extern int32_t InitAllocateGameCamera();
+    extern int32_t GameCameraCreate();
     extern int32_t D_80121D54;
     extern int32_t D_80121D58;
     extern void TextInitialize();
@@ -2887,7 +2893,7 @@ void InitLevelSubsystems(int32_t mode)
     extern struct InitHog D_80122300[];
     extern uint8_t D_800C6168[];
     extern struct InitHog *gHanHogFile;
-    extern void InitLoadLevelHmd();
+    extern void LoadPlayerAnimations();
     extern void SysSoundStartSystem();
     extern void SysInitMenuSoundBank();
     extern void func_80168638();
@@ -2912,10 +2918,10 @@ void InitLevelSubsystems(int32_t mode)
     extern SfAddress D_80121C08;
     extern uint8_t gMultiPlayerFlag;
     extern void InitDefaultCameraLens();
-    extern void InitMissionBriefing();
+    extern void LevelSetUpLoadingScreen();
     extern void EGSDeviceCounterSetPeriodicCallback();
     extern void LevelLoadCallback();
-    extern void InitTextureSectorMap();
+    extern void InitStreaming();
     extern uint8_t D_80121F30;
     extern char D_8015EBB4[];
     extern char *gLevelNames[];
@@ -2935,14 +2941,14 @@ void InitLevelSubsystems(int32_t mode)
     extern int32_t *gLevelLoadHeader;
     extern void EGSMiscMemcpy();
     extern uint32_t gLevelMenuHogHeader;
-    extern void InitDisplayCollisionBounds();
+    extern void iLevelInitCollideXYZ();
     extern struct InitHog D_801222A0[];
     extern SfAddress sf_level_permanent_hog_word;
     extern struct InitHog D_801222D4[];
     extern struct InitHog *gHanLvlHogFile;
     extern void EGSMemFree();
     extern int32_t gContinueLevel[];
-    extern void iGameCameraHardModeMessageCB();
+    extern void SolScriptCamDone();
     extern struct InitLevData *gLevData;
     extern void EGSDisplaySetTerrainFog();
     extern int16_t D_8016EDC8;
@@ -2952,7 +2958,7 @@ void InitLevelSubsystems(int32_t mode)
     extern void NPCInit();
     extern void func_8016ADA8();
     extern void SetupTerrain(int32_t sectorsPerBlock, uint8_t preload);
-    extern void InitCameraScrim();
+    extern void GameCameraScrimInit();
     extern void DamageInit();
     extern void FixupTerrain();
     extern int16_t D_80123800;
@@ -2970,10 +2976,10 @@ void InitLevelSubsystems(int32_t mode)
     extern void EGSHogGetBlockByName();
     extern void EGSTextureCreate();
     extern void EGSTextureLoad();
-    extern void InitResetPlayerRecords();
+    extern void PlayerStructInit();
     extern void AllocateGOBJ();
     extern void LevelSpecificInit();
-    extern void InitModelsAndCreateObjects();
+    extern void SetupGameObjects();
     extern void SetupMultiplayer();
     extern void LevelSetupLights();
     extern void CollisionInit();
@@ -2992,7 +2998,7 @@ void InitLevelSubsystems(int32_t mode)
     extern void iProgressSetValue();
     extern void EGSDeviceCounterUnsetPeriodicCallback();
     extern void SysStatePop();
-    extern void InitCreateRecords_5340();
+    extern void iLevelTextureAnimationInit();
     extern uint8_t sf_sys_demo_flag_801223D4;
     extern uint8_t D_8012AB73;
     extern void SysStartLevel();
@@ -3021,10 +3027,10 @@ void InitLevelSubsystems(int32_t mode)
 
     counter = 0;
     if (mode != 1)
-        InitResetLevelState_E790();
+        EGSDisplayReinitCameras();
     c = rcos(0x19D);
     EGSLensFlareInitSystem(c * 192 / rsin(0x19D), 0x180);
-    D_80121D54 = InitAllocateGameCamera();
+    D_80121D54 = GameCameraCreate();
     TextInitialize(1);
     func_8016B524();
     InterfaceCreate(0);
@@ -3042,7 +3048,7 @@ void InitLevelSubsystems(int32_t mode)
         func_8016E4DC();
         D_80122300[0].header = D_800C6168;
         gHanHogFile = D_80122300;
-        InitLoadLevelHmd(1);
+        LoadPlayerAnimations(1);
         SysSoundStartSystem();
         SysInitMenuSoundBank();
         func_80168638();
@@ -3070,14 +3076,14 @@ void InitLevelSubsystems(int32_t mode)
         SysPlaySong(3, 0, 0, 0);
         D_80121C08 = EGSMemGetHeap();
         if (gMultiPlayerFlag) {
-            D_80121D58 = InitAllocateGameCamera();
+            D_80121D58 = GameCameraCreate();
         } else {
             InitDefaultCameraLens();
             D_80121D58 = 0;
         }
-        InitMissionBriefing();
+        LevelSetUpLoadingScreen();
         EGSDeviceCounterSetPeriodicCallback((SfAddress)LevelLoadCallback, 3, &counter);
-        InitTextureSectorMap();
+        InitStreaming();
         D_80121F30 = 0;
         sprintf(name, D_8015EBB4, gLevelNames[gSysInfo[0]]);
         EGSFileOpen(name, &file);
@@ -3132,18 +3138,18 @@ void InitLevelSubsystems(int32_t mode)
         EGSMiscMemcpy(gLevelLoadHeader, header, 0x2E);
         gLevelLoadHeader[12] = (int32_t)header;
         gLevelMenuHogHeader = (uint32_t)((uint8_t *)header + gLevelLoadHeader[26]);
-        InitDisplayCollisionBounds();
+        iLevelInitCollideXYZ();
         D_801222A0[0].header = (uint8_t *)header + header[0];
         sf_level_permanent_hog_word = (SfAddress)D_801222A0;
         if (header[1] != header[2]) {
             D_801222D4[0].header = (uint8_t *)header + header[1];
             gHanLvlHogFile = D_801222D4;
-            InitLoadLevelHmd(0);
+            LoadPlayerAnimations(0);
         }
         gLevelRestartHeap = gLevelLoadHeader[12] + gLevelLoadHeader[0];
         EGSMemFree(gLevelRestartHeap);
         if (gContinueLevel[0] == 0)
-            gScriptedCamEndCallback = (int32_t)iGameCameraHardModeMessageCB;
+            gScriptedCamEndCallback = (int32_t)SolScriptCamDone;
         }
     }
     {
@@ -3164,8 +3170,8 @@ void InitLevelSubsystems(int32_t mode)
         NPCInit();
         func_8016ADA8();
         SetupTerrain(gLevData->unkB, flag);
-        InitCameraScrim(D_80121D54);
-        InitCameraScrim(D_80121D58);
+        GameCameraScrimInit(D_80121D54);
+        GameCameraScrimInit(D_80121D58);
         DamageInit();
         if (mode == 3)
             FixupTerrain();
@@ -3215,10 +3221,10 @@ void InitLevelSubsystems(int32_t mode)
                 }
             }
         }
-        InitResetPlayerRecords();
+        PlayerStructInit();
         AllocateGOBJ();
         LevelSpecificInit(8);
-        InitModelsAndCreateObjects();
+        SetupGameObjects();
         SetupMultiplayer();
         LevelSetupLights();
         CollisionInit();
@@ -3242,7 +3248,7 @@ void InitLevelSubsystems(int32_t mode)
     }
     SysStatePop();
     if (mode != 1) {
-        InitCreateRecords_5340();
+        iLevelTextureAnimationInit();
         if (mode != 3 && !sf_sys_demo_flag_801223D4) {
             D_8012AB73 = 0;
             EGSDisplayQueueInterrupt((SfAddress)SysStartLevel, 2, 0);
@@ -3274,8 +3280,16 @@ void InitLevelSubsystems(int32_t mode)
 }
 
 /* SF3 unit: init_init_create_records_5340 | InitCreateRecords_5340 */
-/* SF3 retail BIN/INIT.OVL +0x5340. Name is a guess: creates up to eight objects from the
- * 92-byte records at 0x8012B1E0, stopping at the first record with no count. */
+#include "sf3/init_names.h"
+#ifdef SF_PS1_MATCHING
+#define EGSDisplayInitTextureAnimation InitNative_80016E68
+#endif
+#include "sf3/main_names.h"
+#ifdef SF_PS1_MATCHING
+#undef gTextureAnimations
+#define gTextureAnimations initRecords_8012B1E0
+#endif
+/* The first empty record ends the list of up to eight texture animations. */
 #include "sf2/recovered.h"
 
 typedef struct InitRecord92View {
@@ -3288,21 +3302,21 @@ typedef struct InitRecord92View {
     uint8_t unknown_5a[2];
 } InitRecord92View;
 
-extern InitRecord92View initRecords_8012B1E0[8];
-extern uint8_t *InitNative_80016E68(void *textures, void *target, int32_t type, int32_t user, int32_t frame);
+extern InitRecord92View gTextureAnimations[8];
+extern uint8_t *EGSDisplayInitTextureAnimation(void *textures, void *target, int32_t type, int32_t user, int32_t frame);
 
-void InitCreateRecords_5340(void)
+void iLevelTextureAnimationInit(void)
 {
     int32_t i;
     for (i = 0; i < 8; i++) {
         uint8_t *object;
-        if (initRecords_8012B1E0[i].count <= 0) {
+        if (gTextureAnimations[i].count <= 0) {
             break;
         }
-        object = InitNative_80016E68(&initRecords_8012B1E0[i], initRecords_8012B1E0[i].data,
-                                     initRecords_8012B1E0[i].count, (int32_t)initRecords_8012B1E0[i].unknown_48, 0);
-        object[6] = initRecords_8012B1E0[i].byte_59;
-        object[5] = initRecords_8012B1E0[i].byte_58;
+        object = EGSDisplayInitTextureAnimation(&gTextureAnimations[i], gTextureAnimations[i].data,
+                                     gTextureAnimations[i].count, (int32_t)gTextureAnimations[i].unknown_48, 0);
+        object[6] = gTextureAnimations[i].byte_59;
+        object[5] = gTextureAnimations[i].byte_58;
     }
 }
 
@@ -3337,8 +3351,7 @@ void iLevelSoundStartAmbients(void)
 #include "sf3/init_names.h"
 #include <stdint.h>
 
-/* SF3 retail BIN/INIT.OVL +0x54AC (652 bytes): InitFunction_054AC. Placeholder offset name; no SF1/SF2
- * name is attested. Interact-objective counter setup: for each level objective object, counts how many of the
+/* SF3 retail BIN/INIT.OVL +0x54AC (652 bytes): InitFunction_054AC. Interact-objective counter setup: for each level objective object, counts how many of the
  * objective's interact targets are already done (destroyed with no health left, or flagged 0x20 while alive),
  * then formats the "objects remaining" string for each of the two objective slots. Fresh C from the disassembly.
  */
@@ -3395,7 +3408,7 @@ extern SfGobjInfo *gameObjectsInfo;
 extern SfGobj **gGobjArray;
 extern void StringObjectiveObjectsRemaining(char *buffer, int32_t format, int32_t plural, int32_t single, int32_t done, int32_t total);
 
-void InitObjectiveCounts(void)
+void RestoreSubobjectives(void)
 {
     SfGobj *gobj;
     int32_t k, i, n, obj, kind, gtype;
@@ -3482,11 +3495,13 @@ void FinishSettingUpGameObjects(void)
 }
 
 /* SF3 unit: init_animate_loading_screen | AnimateLoadingScreen LevelSpecificInit */
+#include "sf3/mission_names.h"
+#include "sf3/main_names.h"
 /* SF3 retail BIN/INIT.OVL +0x5894..+0x5B34: LevelSpecificInit (420 bytes) and AnimateLoadingScreen (252), linked as one 672-byte .text that is exactly the retail allocation. Both rows assemble with --dont-force-G0 and the union of their absolute externs (AnimateLoadingScreen's data labels are listed so its lui/addiu addressing is unchanged). */
 #include "sf2/recovered.h"
 #include "sf3/level_entry.h"
 
-/* LevelSpecificInit (offset placeholder): interface mode-change callback. Renamed labels: func_80163D78->iLevelSoundStartAmbients, func_8016498C->iObjectInitCleanupAssociatedFireData. */
+/* LevelSpecificInit: interface mode-change callback. Renamed labels: func_80163D78->iLevelSoundStartAmbients, func_8016498C->iObjectInitCleanupAssociatedFireData. */
 /* LevelSpecificInit: interface mode-change callback (mode 8 resets the level-start state and, when the
  * player record has a start sound, queues it; other modes run the mode's leave work and dispatch the
  * level-type mode table). The player-state pointer is read through a struct type: with gcc 2.7.2's
@@ -3523,7 +3538,7 @@ void LevelSpecificInit(int32_t mode)
     extern int16_t D_80122398;
     extern int8_t D_801223AC;
     extern uint8_t D_801223D4;
-    extern int16_t D_80122400;
+    extern int16_t gWeatherObjID;
     extern InitPlayerState2414 *D_80122414;
     extern int8_t D_80122434;
     extern int8_t D_80122438;
@@ -3541,7 +3556,7 @@ void LevelSpecificInit(int32_t mode)
         D_80122438 = 0;
         D_80122398 = -1;
         D_8012237C = -1;
-        D_80122400 = -1;
+        gWeatherObjID = -1;
         D_80122434 = 0;
         D_80121BF8 = 0;
         D_80121BF9 = 0;
@@ -3558,7 +3573,7 @@ void LevelSpecificInit(int32_t mode)
             func_80091370();
         else
             D_80121B90 = &D_80091370;
-        handler = D_8015E9C0[D_8012E2C4];
+        handler = gLevelSpecificInit[D_8012E2C4];
         if (handler != 0)
             handler(mode);
         func_801640B0();
@@ -3613,8 +3628,7 @@ int32_t AnimateLoadingScreen(uint8_t flag, void *screen)
 
 /* SF3 unit: init_function_05cac | InitFunction_05CAC */
 #include "sf3/init_names.h"
-/* SF3 retail BIN/INIT.OVL +0x5CAC (512 bytes). Placeholder offset name; no SF1/SF2 name
- * is attested. Grows a model's local bounding box to at least `size` along the box axis
+/* SF3 retail BIN/INIT.OVL +0x5CAC (512 bytes). Grows a model's local bounding box to at least `size` along the box axis
  * that is most closely aligned with world Y: the model matrix is copied with its
  * off-diagonal signs flipped (a transpose-style inverse), its columns are spread into
  * three VECTORs, and the axis whose Y component has the largest magnitude is widened by
@@ -3632,7 +3646,7 @@ typedef struct InitObject5CAC { uint8_t unk0[8]; InitModel5CAC *model; } InitObj
 
 int abs(int);
 
-void InitExpandVerticalBounds(InitObject5CAC *object, int32_t size)
+void ObjectRaiseTopOfBoxIfTooShort(InitObject5CAC *object, int32_t size)
 {
     InitModel5CAC *model = object->model;
     InitMatrix5CAC m;
@@ -4068,8 +4082,7 @@ void iFinishDoorInit(uint8_t *object)
 
 /* SF3 unit: init_function_06d28 | InitFunction_06D28 */
 #include "sf3/init_names.h"
-/* SF3 retail BIN/INIT.OVL +0x6D28. Recovered from an m2c draft (bulk sweep near-miss refinement); the name is a
- * placeholder. Object state setup: mode byte 0x10, init callee, set flag bit 3 of the attached record, then for
+/* SF3 retail BIN/INIT.OVL +0x6D28. Recovered from an m2c draft (bulk sweep near-miss refinement). Object state setup: mode byte 0x10, init callee, set flag bit 3 of the attached record, then for
  * action 0x4E copy the object's gameObjectsInfo half (+0x4A, default 1) into byte +1, or for 0x4F run the
  * 0x80169448 init step. */
 #include "sf2/recovered.h"
@@ -4077,7 +4090,7 @@ void iFinishDoorInit(uint8_t *object)
 extern void InitCallee_80161B70(int16_t id, int32_t zero);
 extern void InitCallee_80169448(uint8_t *object, int32_t one);
 
-void InitObjectActionState(uint8_t *object, int32_t action)
+void EFFECTSObjInit(uint8_t *object, int32_t action)
 {
     int16_t value;
     int8_t count;
@@ -4428,7 +4441,7 @@ void iFinishBeaconLightInit(uint8_t *object)
  * name from SF2 (prototype SYPHON.MAP where available). */
 #include "sf2/recovered.h"
 
-void InitLightBlink(uint8_t *object)
+void iLightBlinkSetup(uint8_t *object)
 {
     extern SfAddress initTable_80121BFC;
     int32_t index = *(int16_t *)(object + 2);
@@ -4459,7 +4472,7 @@ void LIGHTObjInit(struct Gobj { uint8_t f0; uint8_t f1; int16_t f2; int32_t f4; 
     extern void PathSetupEX(struct Gobj *obj, int32_t a);
     extern void ObjectMakeMaximumBox(struct Gobj *obj, int32_t x, int32_t y, int32_t z);
     extern void ObjectMakeMinimumBox(struct Gobj *obj, int32_t x, int32_t y, int32_t z);
-    extern void InitLightBlink(struct Gobj *obj);
+    extern void iLightBlinkSetup(struct Gobj *obj);
     extern void TargetInitGobj(struct Gobj *obj, uint8_t *info, int32_t a);
 
     func_80161B70(obj->f2, 0);
@@ -4478,9 +4491,9 @@ void LIGHTObjInit(struct Gobj { uint8_t f0; uint8_t f1; int16_t f2; int32_t f4; 
         obj->f24 |= 8;
         ObjectMakeMaximumBox(obj, 0x40, 0x40, 0x20);
         if (type == 0x38 || type == 0x39)
-            InitLightBlink(obj);
+            iLightBlinkSetup(obj);
     } else if (type == 0x37 || type == 0x80) {
-        InitLightBlink(obj);
+        iLightBlinkSetup(obj);
     } else if (type == 0x3B || type == 0x3C || type == 0x35) {
         obj->f24 |= 0x80;
     }
@@ -4505,7 +4518,7 @@ void LIGHTObjInit(struct Gobj { uint8_t f0; uint8_t f1; int16_t f2; int32_t f4; 
 /* INIT offset 0x7F8C (no map name). Clears the object's type and state
  * words, sets its health word to 0x7FFF and negates five of its
  * gameObjectsInfo fields. */
-void InitResetAndMirrorObject(uint8_t *gobj)
+void LIGHTIRBRIGHTObjInit(uint8_t *gobj)
 {
     extern uint8_t *gameObjectsModelInfo;
     extern void InitCallee_80161B70(int16_t id, int32_t zero);
@@ -4534,7 +4547,7 @@ void InitResetAndMirrorObject(uint8_t *gobj)
 
 /* INIT.OVL 0x8140: attaches a flashlight gobj to its holder, copying the
  * holder frame into both objects and refreshing the flashlight frame. */
-void InitAttachFlashlight(uint8_t *gobj)
+void iFinishLightPoliceInit(uint8_t *gobj)
 {
     extern void GAMESYS_CREATE_FRAME_WITH_HIERARCHY_AND_COPY_MATRIX(SfAddress dst, SfAddress src);
     extern void GAMESYS_CREATE_FRAME_WITH_HIERARCHY_AND_COPY_MATRIX__FOR_GOBJ_WITH_MOVE_INFO(uint8_t *gobj, SfAddress src);
@@ -4584,7 +4597,7 @@ void InitAttachFlashlight(uint8_t *gobj)
 /* SF3 retail BIN/INIT.OVL +0x82C4 and +0x8478: one 464-byte .text.
  * +0x8478 NIGHTVISIONObjInit is ported from the SF2 recovered src/recovered/overlay_init.c
  * (zm2283145/Syphon-Filter-2-Decomp-Project, MIT); name from SF2 (prototype SYPHON.MAP).
- * +0x82C4 was recovered from an m2c draft; its name is a placeholder. */
+ * +0x82C4 was recovered from an m2c draft. */
 #include "sf2/recovered.h"
 
 extern void InitCallee_80161B70(int16_t id, int32_t zero);
@@ -4597,7 +4610,7 @@ extern void InitCallee_80166BEC(SfAddress unused, uint8_t *light, uint32_t value
 extern void InitCallee_80017AD4(uint32_t *light, SfAddress frame, uint8_t enabled);
 extern uint8_t InitGlobal_8012FB0C;
 
-void InitFlashlightObject(uint8_t *object, int32_t mode)
+void LIGHTROTATINGObjInit(uint8_t *object, int32_t mode)
 {
     uint8_t *light;
     uint8_t *inner;
@@ -4652,8 +4665,7 @@ void NIGHTVISIONSTRINGSObjInit(uint8_t *gobj, int16_t id)
 
 /* SF3 unit: init_function_08534 | InitFunction_08534 */
 #include "sf3/init_names.h"
-/* SF3 retail BIN/INIT.OVL +0x8534 (runtime 0x80166EAC). Offset placeholder
- * name; no SF1/SF2 name is attested. Sets gobj byte +1 from the record
+/* SF3 retail BIN/INIT.OVL +0x8534 (runtime 0x80166EAC). Sets gobj byte +1 from the record
  * table's low 6 bits, or from model data +0xE4 for the two player gobjs, then
  * ORs in 0x40 when the inlined predicate holds. Rebuilt from SF3 retail. */
 typedef struct Rec { char pad0[0x24]; unsigned short lo6:6; unsigned short b6:8; unsigned short b14:1; unsigned short b15:1; char pad26[4]; unsigned char kind; char pad2b[0x21]; } Rec;
@@ -4667,7 +4679,7 @@ static inline unsigned char is_special(Gobj *g) {
         r = 1;
     return r;
 }
-void InitObjectTypeBits(Gobj *g) {
+void iPickupGetData(Gobj *g) {
     if (g == D_8012D79C || g == D_8012DD30)
         g->f1 = *(int *)(g->p20 + 0xE4);
     else
@@ -4679,12 +4691,13 @@ void InitObjectTypeBits(Gobj *g) {
 
 
 /* SF3 unit: init_sf_func_80160f74 | sf_func_80160F74 */
+#include "sf3/init_names.h"
 /* SF3 INIT +0x8644: ported from SF2 src/recovered/overlay_sweep_round8.c (sf_func_80160F74) by normalized-shape twin search over the re-split sweep pieces; SF3 call and data addresses relinked. */
 #include "sf2/recovered.h"
 
 /* Creates the animated model for a gobj from a level model name and its X-prefixed variant, places it at the object
  * start position and matrix, and attaches the secondary model when present. */
-void sf_func_80160F74(int16_t id, char *name) {
+void iCreateAutoPickupGobj(int16_t id, char *name) {
     extern void EGSFrameSetRotationMatrix(void *, int32_t, void *);
     extern void EGSFrameUpdateHierarchy(void *);
     extern void EGSAnimSimpleCreate(int32_t, uint8_t *, int32_t, uint8_t **);
@@ -4766,9 +4779,9 @@ void iFinishWeaponCrateInit(uint8_t *object, int32_t kind)
 /* SF3 retail BIN/INIT.OVL +0x8924..+0x89C4: InitFunction_08924 (160 bytes); its .text is exactly the retail allocation. */
 #include "sf2/recovered.h"
 
-/* InitFunction_08924 (offset placeholder; SF2 InitFunction_089DC): finish-init helper after iFinishWeaponCrateInit (linked type-10 chain). */
+/* InitFunction_08924 (SF2 InitFunction_089DC): finish-init helper after iFinishWeaponCrateInit (linked type-10 chain). */
 /* InitFunction_08924: Finish-init helper after iFinishWeaponCrateInit: follows the object's linked-object chain through gameObjectsInfo while each linked GOBJ exists and has type 10, giving each one the object's id at +0x48. Register hint (documented in source): more in $6. */
-void InitLinkType10Chain(struct Obj { int16_t f0; int16_t f2; } *obj)
+void iFinishPickupMultiInit(struct Obj { int16_t f0; int16_t f2; } *obj)
 {
     struct GOI { uint8_t pad00[0x30]; int32_t f30; uint8_t pad34[0x14]; int16_t f48; uint8_t pad4a[2]; };
     extern struct GOI *gGOI __asm__("gameObjectsInfo");
@@ -4785,8 +4798,9 @@ void InitLinkType10Chain(struct Obj { int16_t f0; int16_t f2; } *obj)
 }
 
 /* SF3 unit: init_pickup_obj_init | PICKUPObjInit */
+#include "sf3/init_names.h"
 /* SF3 INIT +0x89C4: ported from SF2 src/recovered/overlay_sweep_round8.c (PICKUPObjInit) by normalized-shape twin search over the re-split sweep pieces; SF3 call and data addresses relinked.
- * Renamed SF2-address labels: D_8012F624->D_80132B70, D_80158BA4->D_8015EC18, InitCallee_8015BB50->InitCallee_80161B70, func_8015E4E8->func_80164624, func_80160E64->func_80166EAC, func_80160F74->sf_func_80160F74. */
+ * Renamed SF2-address labels: D_8012F624->D_80132B70, D_80158BA4->D_8015EC18, InitCallee_8015BB50->InitCallee_80161B70, func_8015E4E8->func_80164624, func_80160E64->func_80166EAC, func_80160F74->iCreateAutoPickupGobj. */
 #include "sf2/recovered.h"
 
 /* PICKUPObjInit: January SYPHON.MAP name. Sets object type 0xA, resolves the pickup data ids, and either initialises
@@ -4798,7 +4812,7 @@ void PICKUPObjInit(uint8_t *obj, int32_t kind, int32_t subtype) {
     extern void func_80166EAC(struct Gobj *);
     extern void InitCallee_80161B70(int16_t, uint32_t);
     extern void func_80164624(struct InitObject5CAC *, int32_t);
-    extern void sf_func_80160F74(int16_t id, char *name);
+    extern void iCreateAutoPickupGobj(int16_t id, char *name);
     extern uint8_t D_80132B70[][0x24];
     extern char D_8015EC18[];
     int16_t bit6;
@@ -4824,7 +4838,7 @@ void PICKUPObjInit(uint8_t *obj, int32_t kind, int32_t subtype) {
             }
         }
     } else {
-        sf_func_80160F74(*(int16_t *)(obj + 2), dataId != 0 ? *(char **)D_80132B70[dataId] : D_8015EC18);
+        iCreateAutoPickupGobj(*(int16_t *)(obj + 2), dataId != 0 ? *(char **)D_80132B70[dataId] : D_8015EC18);
         if (bit6 == 1) {
             *(int16_t *)(*(uint8_t **)(obj + 8) + 0x16) = 0x40;
         }
@@ -4876,7 +4890,7 @@ void ROTATINGObjInit(uint8_t *object)
 
 /* SF3 unit: init_function_08cb8 | InitFunction_08CB8 */
 #include "sf3/init_names.h"
-/* SF3 retail BIN/INIT.OVL +0x8CB8. Recovered from an m2c draft; the name is a placeholder.
+/* SF3 retail BIN/INIT.OVL +0x8CB8. Recovered from an m2c draft.
  * Path-following object init: path setup and initial point, then either an attached
  * flashlight (mode 0x41), a hidden object (other modes) or the 0x72 variant. */
 #include "sf2/recovered.h"
@@ -4891,7 +4905,7 @@ extern void InitCallee_80017AE8(uint32_t *light, uint32_t red, uint32_t green, u
 extern void InitCallee_8004E24C(uint8_t *object, void *source, int32_t zero);
 extern uint8_t InitGlobal_8012FB0C;
 
-void InitPathFollowingObject(uint8_t *object, int32_t mode)
+void SECURITYObjInit(uint8_t *object, int32_t mode)
 {
     uint8_t *light;
     SfAddress path;
@@ -5183,7 +5197,7 @@ void iFinishVehicleInit(uint8_t *object)
 /* SF3 retail BIN/INIT.OVL +0x9648..+0x96BC: InitFunction_09648 (116 bytes); the assembler pads its .text to 128 (12 unowned alignment bytes, flagged on the row). */
 #include "sf2/recovered.h"
 
-/* InitFunction_09648 (offset placeholder): generic object init prologue (target, alert and flag setup). */
+/* InitFunction_09648: generic object init prologue (target, alert and flag setup). */
 typedef struct {
     uint8_t flags;
     uint8_t pad01;
@@ -5197,7 +5211,7 @@ typedef struct {
     uint8_t alert;
 } InitGobj;
 
-void InitGenericObjectFlags(InitGobj *rt)
+void WHEELObjInit(InitGobj *rt)
 {
     extern void InitFunction_031F8();
     extern void TargetInitGobj();
@@ -5356,7 +5370,7 @@ extern uint8_t **gGobjArray;
 extern int16_t D_8012E2C4;
 extern uint16_t D_80122042;
 extern uint16_t D_80122044;
-extern void InitLinkType10Chain(uint8_t *obj);
+extern void iFinishPickupMultiInit(uint8_t *obj);
 extern void UseObjectTeleportCameraSetup(uint8_t *obj);
 extern void iFinishWeaponCrateInit(uint8_t *obj, int32_t kind);
 extern void iFinishDoorInit(uint8_t *obj);
@@ -5364,7 +5378,7 @@ extern void iFinishVehicleSubPartInit(uint8_t *obj);
 extern void iFinishAssociatedFireInit(uint8_t *obj);
 extern void iFinishBeamInit(uint8_t *obj);
 extern void iFinishVehicleInit(uint8_t *obj);
-extern void InitAttachFlashlight(uint8_t *obj);
+extern void iFinishLightPoliceInit(uint8_t *obj);
 extern void iFinishElevatorSwitchInit(uint8_t *obj);
 extern void iObjMultiStateInit(uint8_t *obj);
 extern void iFinishBeaconLightInit(uint8_t *obj);
@@ -5382,7 +5396,7 @@ void iFinishGobjInit(uint8_t *obj, int32_t kind)
     int32_t link;
 
     if (kind == 0x49) {
-        InitLinkType10Chain(obj);
+        iFinishPickupMultiInit(obj);
         UseObjectTeleportCameraSetup(obj);
     } else if (obj[0x26] == 0xA) {
         iFinishWeaponCrateInit(obj, kind);
@@ -5417,7 +5431,7 @@ void iFinishGobjInit(uint8_t *obj, int32_t kind)
     } else if (kind == 0x84) {
         iFinishVehicleSubPartInit(obj);
     } else if (kind == 0x40) {
-        InitAttachFlashlight(obj);
+        iFinishLightPoliceInit(obj);
     } else if (kind == 0x55) {
         iFinishElevatorSwitchInit(obj);
         UseObjectTeleportCameraSetup(obj);
@@ -5440,6 +5454,7 @@ void iFinishGobjInit(uint8_t *obj, int32_t kind)
 }
 
 /* SF3 unit: init_cas_retail_tables | InitCasRetailTables */
+#include "sf3/init_names.h"
 #include <stdint.h>
 
 typedef struct {
@@ -5469,7 +5484,7 @@ extern CasSequenceEntry *gCASAnimSeqList[];
 /* Preserve the retail GCC register lifetimes without emitting instructions. */
 #define KEEP(x) __asm__("" : "=r"(x) : "0"(x))
 
-void InitCasRetailTables(void)
+void CASInitOnceOnly(void)
 {
     uint8_t frame[32];
     register int32_t i __asm__("$6") = 184;
@@ -5606,7 +5621,7 @@ void AckVram(void)
 #define initTexturePathFormat D_8015EC24
 #endif
 
-void InitTextureSectorMap(void)
+void InitStreaming(void)
 {
     enum { TEXTURE_FILE_COUNT = 2, TEXTURE_PAGES = 32, SECTORS_PER_PAGE = 16 };
     typedef struct {
@@ -6311,7 +6326,7 @@ void WeaponInit(void)
 /* INIT.OVL +0xA918. MAIN gameSysTable[1] calls this entry at 0x80169290.
  * End-of-level save handling: re-arm the players for a fresh or multiplayer
  * game, otherwise continue or restore the saved player, then post message 0xF. */
-void InitPlayerFromSave(void)
+void GameSysInit(void)
 {
     extern int32_t mSaveEOLLock;
     extern uint8_t *gPlayerInfo;
@@ -6341,13 +6356,13 @@ void InitPlayerFromSave(void)
 
 /* SF3 unit: init_init_function_ab18 | InitFunction_AB18 */
 #include "sf3/init_names.h"
-/* SF3 retail BIN/INIT.OVL +0xAB18. Name is a guess (no SF1/SF2 counterpart identified). */
+/* SF3 retail BIN/INIT.OVL +0xAB18. */
 #include "sf2/recovered.h"
 
 extern void InitNative_80027AB8(int32_t first, int32_t second, int32_t *out_a, int32_t *out_b);
 extern void InitNative_800277AC(int32_t *object, int32_t second, int32_t third);
 
-void InitLookupHogBlock(int32_t *archive, int32_t name, int32_t output)
+void LevelGetHMDModel(int32_t *archive, int32_t name, int32_t output)
 {
     int32_t blockInfoA;
     int32_t blockInfoB;
@@ -6362,7 +6377,7 @@ void InitLookupHogBlock(int32_t *archive, int32_t name, int32_t output)
  * name from SF2 (prototype SYPHON.MAP where available). */
 #include "sf2/recovered.h"
 
-void InitLoadLevelHmd(uint8_t use_alternate)
+void LoadPlayerAnimations(uint8_t use_alternate)
 {
     extern uint8_t initBuffer_80115FD8;
     extern uint8_t initBuffer_80116270;
@@ -6376,6 +6391,7 @@ void InitLoadLevelHmd(uint8_t use_alternate)
 }
 
 /* SF3 unit: init_collision_gobj_init | CollisionGobjInit */
+#include "sf3/main_names.h"
 #include "sf2/recovered.h"
 
 /* SF3 retail BIN/INIT.OVL +0xABC8: CollisionGobjInit, 352 bytes. Ported unchanged from SF2
@@ -6385,7 +6401,7 @@ int32_t CollisionGobjInit(uint8_t *gobj, uint8_t *mode)
 {
     extern void CollisionGobjBasicInit(uint8_t *gobj, int32_t flags, int32_t a,
                                        int32_t b, int32_t c, int32_t d);
-    extern void CollisionGobjSetFaceDepthInfo(uint8_t *gobj, int32_t info);
+    extern void CollisionGobjSetFaceBelow(uint8_t *gobj, int32_t info);
     uint8_t *info;
     uint8_t *collision;
 
@@ -6412,7 +6428,7 @@ int32_t CollisionGobjInit(uint8_t *gobj, uint8_t *mode)
     *(int32_t *)(*(uint8_t **)(info + 0x160) + 0x128) = 0;
     *(int32_t *)(*(uint8_t **)(info + 0x160) + 0x130) = 0;
     *(int32_t *)(*(uint8_t **)(info + 0x160) + 0x134) = 0;
-    CollisionGobjSetFaceDepthInfo(gobj, 0);
+    CollisionGobjSetFaceBelow(gobj, 0);
     *(int32_t *)(*(uint8_t **)(info + 0x160) + 0x4) &= ~1;
     *(int32_t *)(*(uint8_t **)(info + 0x160) + 0x4) |= 2;
     CollisionGobjSetMode((const SfCollisionGobj *)gobj, mode);
@@ -6525,7 +6541,7 @@ int32_t iPlayerCollisionInit(void *object)
     extern void CollisionGobjInit();
     extern int32_t CollisionDetectorCreate(SfAddress *, const void *, void *, uint8_t *);
     extern int32_t CollisionDetectorAddToList();
-    extern void InitSetPlayerCollisionList();
+    extern void CollisionGobjSetPushDetectorList();
     extern void CollisionGobjSetPushDetector();
     struct DetParams p;
     struct Init x;
@@ -6602,7 +6618,7 @@ int32_t iPlayerCollisionInit(void *object)
     CollisionDetectorAddToList(cb->det[1], 0, &list);
     CollisionDetectorAddToList(cb->det[2], 1, &list);
     CollisionDetectorAddToList(cb->det[3], 2, &list);
-    InitSetPlayerCollisionList(gobj, list);
+    CollisionGobjSetPushDetectorList(gobj, list);
     CollisionGobjSetPushDetector(gobj, -1);
     gobj->coll->f160->f0 = 3;
     gobj->coll->f158->f4 = 0x599;
@@ -6613,8 +6629,7 @@ int32_t iPlayerCollisionInit(void *object)
 #include "sf3/init_names.h"
 #include "sf2/recovered.h"
 
-/* SF3 retail BIN/INIT.OVL +0xB35C (816 bytes): InitFunction_0B35C. Placeholder offset name; no SF1/SF2
- * name is attested. Per-player reset of the two gPlayerInfo records (0x594 bytes each): clears the record and
+/* SF3 retail BIN/INIT.OVL +0xB35C (816 bytes): InitFunction_0B35C. Per-player reset of the two gPlayerInfo records (0x594 bytes each): clears the record and
  * reinitialises its flag words and per-slot tables. Fresh C from the SF3 disassembly. */
 typedef struct {
     uint8_t pad000[0x10];
@@ -6675,7 +6690,7 @@ typedef struct {
     int32_t f590;
 } SfPlayerInfoInit;
 
-void InitResetPlayerRecords(void)
+void PlayerStructInit(void)
 {
     extern SfPlayerInfoInit gPlayerInfo[2];
     extern void *memset();
@@ -6846,7 +6861,7 @@ typedef struct SfPiCameraArray {
     int16_t h1A2;
 } SfPiCameraArray;
 
-void InitPlayerObject(SfPiGobj *gobj, uint32_t *frame, uint8_t *move)
+void PlayerInit(SfPiGobj *gobj, uint32_t *frame, uint8_t *move)
 {
     /* FORCED: one empty asm statement (scheduling barrier) between the gobj->info store and the gobj->b26 = 1 store.
      * Natural C reaches 5 differing words (r10 sched1 dump: both stores use the same base register, so gcc 2.7.2 sees no
@@ -6871,7 +6886,7 @@ void InitPlayerObject(SfPiGobj *gobj, uint32_t *frame, uint8_t *move)
     extern uint8_t D_8012241C, D_80122420, D_801223DC, sf3_player_no_fall_flag;
     extern int32_t playerWeaponActionPending;
     extern uint32_t InterfaceCreate(SfPiPlayer *player);
-    extern void InitLookupHogBlock(uint32_t hog, const char *name, uint32_t *out);
+    extern void LevelGetHMDModel(uint32_t hog, const char *name, uint32_t *out);
     extern void EGSDisplayFixupMPC(uint32_t hmd, int32_t a, int32_t b);
     extern void EGSAnimHMDCreate(uint32_t hmd, uint8_t *buffer, int32_t a, int32_t b, SfPiAnim **out, int32_t c);
     extern void InitBxv(SfPiBounds *bounds);
@@ -6895,9 +6910,9 @@ void InitPlayerObject(SfPiGobj *gobj, uint32_t *frame, uint8_t *move)
     extern void EGSFrameCreate(uint32_t *frame);
     extern void EGSAnimSimpleCreate(uint32_t model, uint32_t frame, uint32_t flags, SfPiAnim **out);
     extern void CollisionGobjBasicInit(SfPiGobj *gobj, int32_t a, int32_t b, int32_t c, int32_t d, int32_t e);
-    extern void InitPlayerAttachment(uint8_t *attach, SfPiGobj *gobj, uint32_t frame);
+    extern void iPlayerInitGrenadeShootInfo(uint8_t *attach, SfPiGobj *gobj, uint32_t frame);
     extern void SysSoundClearCBINFO(void);
-    extern void InitPlayerHotboxBitsets(SfPiGobj *gobj);
+    extern void HotboxGobjInit(SfPiGobj *gobj);
     extern void InitFunction_0DEC0(SfPiGobj *gobj);
     SfPiMatrix matrix;
     uint32_t hmd[2];
@@ -6927,7 +6942,7 @@ void InitPlayerObject(SfPiGobj *gobj, uint32_t *frame, uint8_t *move)
     if (D_80121B78) {
         if (index == 0 || gMultiPlayerFlag) {
             if (gMultiPlayerFlag) {
-                InitLookupHogBlock(D_8012240C[index], D_8015EC0C, &hmd[0]);
+                LevelGetHMDModel(D_8012240C[index], D_8015EC0C, &hmd[0]);
                 EGSDisplayFixupMPC(hmd[0], index ? 15 : 14, index ? 510 : 490);
             } else {
                 hmd[0] = D_8016EB60;
@@ -6935,7 +6950,7 @@ void InitPlayerObject(SfPiGobj *gobj, uint32_t *frame, uint8_t *move)
             }
             EGSAnimHMDCreate(hmd[0], initBuffer_8012D3C8, 0, 30, &gobj->anim, 0);
             if (gMultiPlayerFlag) {
-                InitLookupHogBlock(D_8012240C[index], D_8015EC70, &hmd[1]);
+                LevelGetHMDModel(D_8012240C[index], D_8015EC70, &hmd[1]);
                 EGSDisplayFixupMPC(hmd[1], index ? 15 : 14, index ? 510 : 490);
                 gobj->anim->bounds->model = hmd[1];
                 gobj->anim->flags |= 8;
@@ -6952,7 +6967,7 @@ void InitPlayerObject(SfPiGobj *gobj, uint32_t *frame, uint8_t *move)
             }
         }
     } else {
-        InitLookupHogBlock(sf3_level_permanent_hog_word, D_8015EC7C, &gobj->player->hmd);
+        LevelGetHMDModel(sf3_level_permanent_hog_word, D_8015EC7C, &gobj->player->hmd);
         EGSAnimHMDCreate(gobj->player->hmd, initBuffer_8012D3C8, 0, 30, &gobj->anim, 0);
     }
     gobj->anim->id = gobj->id + 0x2000;
@@ -7011,7 +7026,7 @@ void InitPlayerObject(SfPiGobj *gobj, uint32_t *frame, uint8_t *move)
         obj->f10 = 0;
         obj->kind = 0x1F;
         if (i == 0) {
-            InitPlayerAttachment(gobj->player->attach, obj, objFrame);
+            iPlayerInitGrenadeShootInfo(gobj->player->attach, obj, objFrame);
         } else {
             D_8012E2CC[i] = obj;
             D_8012E348[i] = objFrame;
@@ -7036,7 +7051,7 @@ void InitPlayerObject(SfPiGobj *gobj, uint32_t *frame, uint8_t *move)
     D_801223DC = 0;
     SysSoundClearCBINFO();
     sf3_player_no_fall_flag = 0;
-    InitPlayerHotboxBitsets(gobj);
+    HotboxGobjInit(gobj);
     player->b124 = 0;
     InitFunction_0DEC0(gobj);
 }
@@ -7263,8 +7278,8 @@ typedef struct {
 } InitVector;
 
 /* SF3 INIT +0xC478: clears the x/y/z words of five consecutive vectors at +0x1330
- * of the passed object. Placeholder offset name; no SF1/SF2 name is attested. */
-void InitClearCameraVectors(uint8_t *camera)
+ * of the passed object. */
+void GameCameraScrimInitMotion(uint8_t *camera)
 {
     InitVector *v = (InitVector *)(camera + 0x1330);
 
@@ -7275,11 +7290,11 @@ void InitClearCameraVectors(uint8_t *camera)
     v[4].vx = 0; v[4].vy = 0; v[4].vz = 0;
 }
 /* SF3 unit: init_function_0c4b8 | InitFunction_0C4B8 */
+#include "sf3/main_names.h"
 #include "sf3/init_names.h"
 #include <stdint.h>
 
-/* SF3 retail BIN/INIT.OVL +0xC4B8 (1,128 bytes): InitFunction_0C4B8. Placeholder offset name; no SF1/SF2
- * name is attested. Scrim setup: sets the camera's scrim flag depending on whether the level model is found,
+/* SF3 retail BIN/INIT.OVL +0xC4B8 (1,128 bytes): InitFunction_0C4B8. Scrim setup: sets the camera's scrim flag depending on whether the level model is found,
  * then builds the thirteen DR_MOVE scrim primitives and their source rectangles and creates the scrim
  * animation. Fresh C from the SF3 disassembly. */
 typedef struct { int16_t x, y, w, h; } SfRect;
@@ -7289,7 +7304,7 @@ typedef struct { void *next; int16_t flag; int16_t pad; SfDrMove prim; } SfScrim
 
 extern uint8_t *gLevData;
 extern SfScrimMove mPMI[13];
-extern SfRect D_8012D360[13];
+extern SfRect mPMIRect[13];
 extern char D_8015ECA0[];
 extern char D_8015ECAC[];
 extern void LevelGetModel(char *name, uint8_t **model);
@@ -7297,9 +7312,9 @@ extern uint8_t *GameCameraCreateScrimAnim(uint8_t *camera, uint8_t *model);
 extern void GameCameraSetScrimFlag(uint8_t *camera, int flag);
 extern void GameCameraSetScrimFR(uint8_t *camera, int fr);
 extern void SetDrawMove(SfDrMove *p, SfRect *rect, int x, int y);
-extern void InitClearCameraVectors(uint8_t *camera);
+extern void GameCameraScrimInitMotion(uint8_t *camera);
 
-void InitCameraScrim(uint8_t *camera)
+void GameCameraScrimInit(uint8_t *camera)
 {
     uint8_t *model = 0;
     uint8_t found = 0;
@@ -7336,53 +7351,53 @@ void InitCameraScrim(uint8_t *camera)
         vram.vy = *(int16_t *)(gLevData + 0x56);
         tex.vx = *(int16_t *)(gLevData + 0x58);
         tex.vy = *(int16_t *)(gLevData + 0x5A);
-        D_8012D360[0].x = vram.vx;        D_8012D360[0].y = vram.vy;        D_8012D360[0].w = 1; D_8012D360[0].h = 0x40;
-        D_8012D360[1].x = vram.vx + 0x3F; D_8012D360[1].y = vram.vy + 0x40; D_8012D360[1].w = 1; D_8012D360[1].h = 0x40;
-        D_8012D360[2].x = vram.vx;        D_8012D360[2].y = vram.vy + 0x40; D_8012D360[2].w = 1; D_8012D360[2].h = 0x40;
-        D_8012D360[3].x = vram.vx;        D_8012D360[3].y = vram.vy + 0x80; D_8012D360[3].w = 1; D_8012D360[3].h = 0x40;
-        D_8012D360[4].x = vram.vx + 0x3F; D_8012D360[4].y = vram.vy + 0xC0; D_8012D360[4].w = 1; D_8012D360[4].h = 0x40;
-        D_8012D360[5].x = vram.vx;        D_8012D360[5].y = vram.vy + 0xC0; D_8012D360[5].w = 1; D_8012D360[5].h = 0x40;
+        mPMIRect[0].x = vram.vx;        mPMIRect[0].y = vram.vy;        mPMIRect[0].w = 1; mPMIRect[0].h = 0x40;
+        mPMIRect[1].x = vram.vx + 0x3F; mPMIRect[1].y = vram.vy + 0x40; mPMIRect[1].w = 1; mPMIRect[1].h = 0x40;
+        mPMIRect[2].x = vram.vx;        mPMIRect[2].y = vram.vy + 0x40; mPMIRect[2].w = 1; mPMIRect[2].h = 0x40;
+        mPMIRect[3].x = vram.vx;        mPMIRect[3].y = vram.vy + 0x80; mPMIRect[3].w = 1; mPMIRect[3].h = 0x40;
+        mPMIRect[4].x = vram.vx + 0x3F; mPMIRect[4].y = vram.vy + 0xC0; mPMIRect[4].w = 1; mPMIRect[4].h = 0x40;
+        mPMIRect[5].x = vram.vx;        mPMIRect[5].y = vram.vy + 0xC0; mPMIRect[5].w = 1; mPMIRect[5].h = 0x40;
         for (i = 0; i < 6; i++) {
-            SetDrawMove(&mPMI[i].prim, &D_8012D360[i], tex.vx + i, tex.vy);
+            SetDrawMove(&mPMI[i].prim, &mPMIRect[i], tex.vx + i, tex.vy);
             m = &mPMI[i];
             m->flag = 1;
             m->next = 0;
         }
-        D_8012D360[6].x = vram.vx + 1; D_8012D360[6].y = vram.vy; D_8012D360[6].w = 0x3F; D_8012D360[6].h = 0x100;
-        SetDrawMove(&mPMI[6].prim, &D_8012D360[6], vram.vx, vram.vy);
+        mPMIRect[6].x = vram.vx + 1; mPMIRect[6].y = vram.vy; mPMIRect[6].w = 0x3F; mPMIRect[6].h = 0x100;
+        SetDrawMove(&mPMI[6].prim, &mPMIRect[6], vram.vx, vram.vy);
         mPMI[6].flag = 1;
         mPMI[6].next = 0;
         for (i = 7; i < 13; i++) {
             int16_t x = tex.vx - 7;
 
-            D_8012D360[i].x = x + i;
-            D_8012D360[i].y = tex.vy;
-            D_8012D360[i].w = 1;
-            D_8012D360[i].h = 0x40;
+            mPMIRect[i].x = x + i;
+            mPMIRect[i].y = tex.vy;
+            mPMIRect[i].w = 1;
+            mPMIRect[i].h = 0x40;
         }
-        SetDrawMove(&mPMI[7].prim, &D_8012D360[7], vram.vx + 0x3F, vram.vy + 0x40);
+        SetDrawMove(&mPMI[7].prim, &mPMIRect[7], vram.vx + 0x3F, vram.vy + 0x40);
         mPMI[7].flag = 1;
         mPMI[7].next = 0;
-        SetDrawMove(&mPMI[8].prim, &D_8012D360[8], vram.vx + 0x3E, vram.vy + 0x40);
+        SetDrawMove(&mPMI[8].prim, &mPMIRect[8], vram.vx + 0x3E, vram.vy + 0x40);
         mPMI[8].flag = 1;
         mPMI[8].next = 0;
-        SetDrawMove(&mPMI[9].prim, &D_8012D360[9], vram.vx + 0x3F, vram.vy);
+        SetDrawMove(&mPMI[9].prim, &mPMIRect[9], vram.vx + 0x3F, vram.vy);
         mPMI[9].flag = 1;
         mPMI[9].next = 0;
-        SetDrawMove(&mPMI[10].prim, &D_8012D360[10], vram.vx + 0x3F, vram.vy + 0xC0);
+        SetDrawMove(&mPMI[10].prim, &mPMIRect[10], vram.vx + 0x3F, vram.vy + 0xC0);
         mPMI[10].flag = 1;
         mPMI[10].next = 0;
-        SetDrawMove(&mPMI[11].prim, &D_8012D360[11], vram.vx + 0x3E, vram.vy + 0xC0);
+        SetDrawMove(&mPMI[11].prim, &mPMIRect[11], vram.vx + 0x3E, vram.vy + 0xC0);
         mPMI[11].flag = 1;
         mPMI[11].next = 0;
-        SetDrawMove(&mPMI[12].prim, &D_8012D360[12], vram.vx + 0x3F, vram.vy + 0x80);
+        SetDrawMove(&mPMI[12].prim, &mPMIRect[12], vram.vx + 0x3F, vram.vy + 0x80);
         mPMI[12].flag = 1;
         mPMI[12].next = 0;
         GameCameraSetScrimFR(camera, 1);
     } else {
         GameCameraSetScrimFR(camera, 0);
     }
-    InitClearCameraVectors(camera);
+    GameCameraScrimInitMotion(camera);
 }
 /* SF3 unit: init_init_function_0c6b4 | InitFunction_0C6B4 */
 #include "sf3/init_names.h"
@@ -7397,7 +7412,7 @@ typedef struct {
     SfAddress scratch;
 } InitHotboxState;
 
-void InitPlayerHotboxBitsets(uint8_t *object)
+void HotboxGobjInit(uint8_t *object)
 {
     extern int32_t initAllocLength_80121F78;
     extern int32_t initAllocBytes_80121F7C;
@@ -7495,8 +7510,7 @@ void ScriptInit(int32_t level)
 #include "sf3/init_names.h"
 #include "sf2/recovered.h"
 
-/* SF3 retail BIN/INIT.OVL +0xCBEC (912 bytes): InitFunction_0CBEC. Placeholder offset name; no SF1/SF2
- * name is attested. Builds the multiplayer split-screen interface block (sf_mp_interface_801177dc, read by
+/* SF3 retail BIN/INIT.OVL +0xCBEC (912 bytes): InitFunction_0CBEC. Builds the multiplayer split-screen interface block (sf_mp_interface_801177dc, read by
  * iInterfaceAnimateMP): frame triangles, boxes, divider and tick lines, the text sprites and the score strings,
  * positioned by gSplitVertical; with the third string disabled the unused frame/box/tick primitives are
  * deleted again. Fresh C from the SF3 disassembly. */
@@ -7513,7 +7527,7 @@ typedef struct SfMpInterface {
     uint8_t sprites[14][16];
 } SfMpInterface;
 
-void InitSplitScreenInterface(void)
+void iInterfaceCreateMultiplayer(void)
 {
     extern uint8_t *TextAddPersistentString();
     extern void TextSetStringJustification();
@@ -7818,13 +7832,14 @@ void InterfaceHealthMeterTexture(uint8_t *texture)
 }
 
 /* SF3 unit: init_init_set_texture_info_d84c | InitSetTextureInfo_D84C */
-/* SF3 retail BIN/INIT.OVL +0xD84C. Name is a guess: fills a 16-byte texture descriptor
+#include "sf3/init_names.h"
+/* SF3 retail BIN/INIT.OVL +0xD84C. Fills a 16-byte texture descriptor
  * (mode, texture page, U/V, size, CLUT) from a loaded TIM header view. */
 #include "sf2/recovered.h"
 
 extern uint8_t initTextureInfo_80132084[];
 
-void InitSetTextureInfo_D84C(uint8_t *tim, int32_t slot)
+void SpriteCreateMap(uint8_t *tim, int32_t slot)
 {
     uint8_t *info = initTextureInfo_80132084 + slot * 16;
     int32_t mode = *(int32_t *)(tim + 12) & 3;
@@ -8398,7 +8413,8 @@ int32_t EGSAnimHMDCreate(void *model, int32_t animations, int32_t unused, uint8_
 }
 
 /* SF3 unit: init_init_reset_level_state_e790 | InitResetLevelState_E790 */
-/* SF3 retail BIN/INIT.OVL +0xE790. Name is a guess: resets level-start globals and the
+#include "sf3/init_names.h"
+/* SF3 retail BIN/INIT.OVL +0xE790. Resets level-start globals and the
  * 12-entry table at 0x80123FC0, then calls two native initialisers. */
 #include "sf2/recovered.h"
 
@@ -8428,7 +8444,7 @@ extern int16_t initObjectIndex_801219E2;
 extern void InitNative_80019B6C(void);
 extern void InitNative_800171D8(void);
 
-void InitResetLevelState_E790(void)
+void EGSDisplayReinitCameras(void)
 {
     int32_t i;
     initHalf_80121944 = 0;
@@ -8663,7 +8679,7 @@ uint8_t *CameraInit(const SfOffset4 *defaults, int32_t angle, int32_t fov, uint8
 /* SF3 retail BIN/INIT.OVL +0xF034..+0xF108: InitFunction_0F034 (212 bytes); the assembler pads its .text to 224 (12 unowned alignment bytes, flagged on the row). */
 #include "sf2/recovered.h"
 
-/* InitFunction_0F034 (offset placeholder; SF2 InitFunction_0EDC0): camera lens setup after CameraInit. Renamed labels: D_8011F04C->D_80121D44, D_80158BEC->D_8015EC60, func_80167510->CameraInit. */
+/* InitFunction_0F034 (SF2 InitFunction_0EDC0): camera lens setup after CameraInit. Renamed labels: D_8011F04C->D_80121D44, D_80158BEC->D_8015EC60, func_80167510->CameraInit. */
 /* InitFunction_0F034: Camera lens setup after CameraInit: copies the default 16-byte vector at 0x80158BEC twice and calls 0x80167510 with the projection distance rcos(0x19D) * 192 / rsin(0x19D), the table at 0x8011F04C, 0 and 2400. */
 void InitDefaultCameraLens(void)
 {
@@ -8682,6 +8698,7 @@ void InitDefaultCameraLens(void)
 }
 
 /* SF3 unit: init_function_0f108 | InitFunction_0F108 */
+#include "sf3/main_names.h"
 #include "sf3/init_names.h"
 #include "sf2/recovered.h"
 
@@ -8712,8 +8729,8 @@ typedef struct {
 uint8_t InitCameraView(SfCamFull *cam, void **display, SfCamVec *pos, SfCamVec *angle, int32_t fov, uint8_t *view, uint8_t priority, uint32_t seventh, int32_t infoCount, int32_t dataCount, uint8_t *mode, SfCamParams *params, uint8_t activate, uint8_t show)
 {
     extern SfCamVec D_8015EC60;
-    extern SfCamFrameInfo Sf3CameraBuffer0[];
-    extern SfCamFrameData Sf3CameraBuffer1[];
+    extern SfCamFrameInfo mCameraFrameInfoPool[];
+    extern SfCamFrameData mCameraMovePartPool[];
     extern int32_t Sf3CameraGlobal1;
     extern int32_t Sf3CameraGlobal2;
     extern void *memset();
@@ -8736,10 +8753,10 @@ uint8_t InitCameraView(SfCamFull *cam, void **display, SfCamVec *pos, SfCamVec *
     } else {
         memset(cam, 0, sizeof(*cam));
         cam->infoCount = infoCount;
-        cam->info = &Sf3CameraBuffer0[Sf3CameraGlobal1];
+        cam->info = &mCameraFrameInfoPool[Sf3CameraGlobal1];
         Sf3CameraGlobal1 += infoCount;
         cam->dataCount = dataCount;
-        cam->data = &Sf3CameraBuffer1[Sf3CameraGlobal2];
+        cam->data = &mCameraMovePartPool[Sf3CameraGlobal2];
         Sf3CameraGlobal2 += dataCount;
         if (pos == 0)
             pos = &defPos;
@@ -8783,16 +8800,20 @@ uint8_t InitCameraView(SfCamFull *cam, void **display, SfCamVec *pos, SfCamVec *
 
 /* SF3 unit: init_init_function_0f1bc | InitFunction_0F1BC */
 #include "sf3/init_names.h"
+#ifdef SF_PS1_MATCHING
+#undef GameCameraInit
+#define GameCameraInit InitCallee_8016DDE0
+#endif
 /* SF3 retail BIN/INIT.OVL +0xF430: InitFunction_0F1BC. Ported from the SF2 recovered
  * src/recovered/overlay_init_round8.c (zm2283145/Syphon-Filter-2-Decomp-Project, MIT);
  * name from SF2 (prototype SYPHON.MAP where available). */
 #include "sf2/recovered.h"
 
-SfAddress InitAllocateGameCamera(void)
+SfAddress GameCameraCreate(void)
 {
-    extern void InitCallee_8016DDE0(SfAddress object);
+    extern void GameCameraInit(SfAddress object);
     SfAddress camera = EGSMemMalloc(0x1D44);
-    InitCallee_8016DDE0(camera);
+    GameCameraInit(camera);
     return camera;
 }
 
@@ -8800,8 +8821,7 @@ SfAddress InitAllocateGameCamera(void)
 #include "sf3/init_names.h"
 #include "sf3/camera_move.h"
 
-/* SF3 retail BIN/INIT.OVL +0xF468 (1,272 bytes): InitFunction_0F468. Placeholder offset name; no SF1/SF2
- * name is attested. Game camera setup: clears the camera block, runs the full camera setup (InitFunction_0F108)
+/* SF3 retail BIN/INIT.OVL +0xF468 (1,272 bytes): InitFunction_0F468. Game camera setup: clears the camera block, runs the full camera setup (InitFunction_0F108)
  * with the rcos/rsin(0x19D) projection distance, copies the default mode, target and channel tables, resets the
  * per-channel state, scrim and target slots, then seeds move channel 0 (0xAD, then 0x33B twice) through
  * CameraSetMoveValue. Retail keeps an empty five-iteration counting loop after the channel registration calls;
@@ -8877,7 +8897,7 @@ extern uint8_t InitCameraView(void *cam, void **display, SfGcVec *pos, SfGcVec *
                                   int32_t dataCount, uint8_t *mode, void *params, uint8_t activate, uint8_t show);
 extern void func_800372A0(SfGameCam *cam, int32_t value, int32_t index, uint8_t flag);
 
-void InitGameCamera(SfGameCam *cam)
+void GameCameraInit(SfGameCam *cam)
 {
     SfGcVec pos = D_8015EDC8;
     SfGcVec angle = D_8015EDD8;
@@ -8963,12 +8983,13 @@ void InitGameCamera(SfGameCam *cam)
 }
 
 /* SF3 unit: init_init_function_0f6ec | InitFunction_0F6EC */
-/* SF3 retail BIN/INIT.OVL +0xF960: InitFunction_0F6EC. Ported from the SF2 recovered
+#include "sf3/init_names.h"
+/* SF3 retail BIN/INIT.OVL +0xF960: ShadowInit. Ported from the SF2 recovered
  * src/recovered/overlay_init_round87.c (zm2283145/Syphon-Filter-2-Decomp-Project, MIT);
  * name from SF2 (prototype SYPHON.MAP where available). */
 #include "sf2/recovered.h"
 
-void InitFunction_0F6EC(void)
+void ShadowInit(void)
 {
     extern int32_t InitGlobal_8012272C;
     extern volatile uint8_t InitArray_80140310;

@@ -39,14 +39,14 @@ void NPCActionDoneCAS(short id, int action)
 }
 
 /* SF3 unit: player_reset_action_records | PlayerResetActionRecords */
-/* PlayerResetActionRecords: name is a GUESS (SF3-only routine between NPCActionDoneCAS and
- * PlayerCleanupBeforeNastiness; no SF2 map counterpart). Record layout and global names are guesses.
+#include "sf3/main_names.h"
+/* SYSPlayerInit: record layout and global names are guesses.
  * Built with cc1/as -G16 so the 12-byte records stay gp-relative as in retail. */
 #include <stdint.h>
 typedef struct { int16_t id; int16_t a; int16_t b; int16_t c; int32_t d; } PlayerActionRecord;
 extern PlayerActionRecord gPlayerActionRecordA;
 extern PlayerActionRecord gPlayerActionRecordB;
-void PlayerResetActionRecords(void)
+void SYSPlayerInit(void)
 {
     gPlayerActionRecordA.id = -1;
     gPlayerActionRecordA.a = 0;
@@ -72,13 +72,11 @@ int PlayerCleanupBeforeNastiness(char *gobj)
 }
 
 /* SF3 unit: i_player_request_action90 | iPlayerRequestAction90 */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
-/* iPlayerRequestAction90 (GUESS name - SF3-only helper, no SYPHON.MAP counterpart; called once from 0x8003B59C in the
- * player dispatch). Requests CAS action 90 for the player gobj when: in multiplayer the player's model record has flag
- * 0x1000 and is named "BAGLAD"; or the 0x80121B78 mode flag is set and player word 0x8012D6B4 has flag 0x1000; or, in
- * single player outside that mode, bit (level 0x8012E2C4) of bit array 0x801223FC is clear - in which case the request
- * goes to player 1's gobj. Global names are guesses. */
+/* Request action 90 for the selected model. Multiplayer excludes BAGLAD;
+ * the single-player fallback tests the current level's Gabe bit. */
 extern uint8_t sf_sys_alt_flag_80121B78;
 extern uint32_t sf_player_flags_8012D6B4;
 extern int16_t sf_level_index_8012E2C4;
@@ -88,7 +86,7 @@ extern int strcmp(const char *a, const char *b);
 extern void CASRequestAction(int32_t id, int32_t action);
 extern uint8_t *gPlayerInfo_gobj __asm__("gPlayerInfo");
 
-void iPlayerRequestAction90(uint8_t *gobj)
+void PlayerMakeFemale(uint8_t *gobj)
 {
 #define BIT_ARRAY_TEST(ptr, idx) ({ \
         uint32_t *bits_ = (uint32_t *)(ptr); \
@@ -120,6 +118,8 @@ void iPlayerRequestAction90(uint8_t *gobj)
 #undef BIT_ARRAY_TEST
 }
 /* SF3 unit: player_obj_dispatch | PLAYERObjDispatch */
+#include "sf3/mission_names.h"
+#include "sf3/main_names.h"
 #include <stdint.h>
 
 /* PLAYERObjDispatch 0x8003B488 (4,360 B; jump table 0x8010CB90, 45 entries). Player object message dispatcher.
@@ -173,10 +173,10 @@ extern void InitFunction_0B6E4(struct SfPiGobj *gobj, uint32_t *frame, uint8_t *
 extern void TargetInitGobj(PoGobj *gobj, void *a, int32_t b);
 extern void PlayerCASInit(PoGobj *gobj, int32_t hold);
 extern void CASRequestAction(int32_t id, int32_t action);
-extern void iPlayerRequestAction90(PoGobj *gobj);
+extern void PlayerMakeFemale(PoGobj *gobj);
 extern void SysPostMessage(int32_t msg, int32_t a, int32_t from, int32_t to, int32_t b, int32_t c, int32_t d, int32_t e);
 extern void SysSoundUpdate(PoGobj *gobj);
-extern void SF3FOG_Arena1PlayPlayerCue(PoGobj *gobj, int32_t a);
+extern void MultiPlayerTrashTalk(PoGobj *gobj, int32_t a);
 extern uint8_t *WeaponGetAnim(PoGobj *gobj);
 extern void ssModelOp(int32_t a, int32_t b);
 extern void WeaponTaser(PoGobj *gobj, int32_t a);
@@ -265,7 +265,7 @@ void PLAYERObjDispatch(PoMsg *msg)
         gobj->player[1408] = 0;
         PlayerCASInit(gobj, PO_HOLD(*(int32_t *)(pl + 228)));
         CASRequestAction(gobj->id, 2);
-        iPlayerRequestAction90(gobj);
+        PlayerMakeFemale(gobj);
         SysPostMessage(9, 4, gobj->id, gobj->id, 0, 0, 0, 0);
         break;
     }    case 9:
@@ -274,7 +274,7 @@ void PLAYERObjDispatch(PoMsg *msg)
         if (gMultiPlayerFlag) {
             if (gSystemTick - D_8012234C >= 901) {
                 D_8012234C = gSystemTick;
-                SF3FOG_Arena1PlayPlayerCue(gobj, 10);
+                MultiPlayerTrashTalk(gobj, 10);
             }
             if (*(int32_t *)(*(uint8_t **)(gobj->player + 240) + 104) == 1)
                 gPlayerFlags[PO_PIDX(gobj)].on = 1;
@@ -507,9 +507,10 @@ void PLAYERObjDispatch(PoMsg *msg)
     }
 }
 /* SF3 unit: player_land_cas_anim_cb | PlayerLandCASAnimCB */
+#include "sf3/main_names.h"
 /* SF3 MAIN 0x8003C590: ported from SF2 src/recovered/sf2_sweep_round5.c (sf_func_8003B5FC) by normalized-shape twin search; SF3 call and data addresses relinked.
  * SF3 drops SF2's level-8 deep-footprint test (texture classes 3/0x13); the footprint flag stays 0.
- * Renamed SF2-address labels: D_8011F6B0->D_80122400, D_8011F828->D_80122578. */
+ * Renamed SF2-address labels: D_8011F6B0->gWeatherObjID, D_8011F828->D_80122578. */
 #include "sf2/recovered.h"
 
 void PlayerLandCASAnimCB(int16_t id) {
@@ -518,7 +519,7 @@ void PlayerLandCASAnimCB(int16_t id) {
     extern uint8_t *sf_gPlayer2Info;
     extern int16_t gSysInfo;
     extern uint8_t *gLevData2;
-    extern int16_t D_80122400;
+    extern int16_t gWeatherObjID;
     extern uint8_t D_80122578;
     extern void *CollisionGobjGetFaceBelow(uint8_t *);
     extern int32_t CollisionAnimFaceGetTextureClass(void *);
@@ -539,11 +540,11 @@ void PlayerLandCASAnimCB(int16_t id) {
         if (face != 0) {
             cls = CollisionAnimFaceGetTextureClass(face);
             SysPlaySong(0, ((uint8_t *)&gSysInfo)[cls + 0x68] + 2, gobj, 0);
-            if (D_80122400 != -1 && (cls == 0x12 || D_80122578 == 1)) {
-                SysPostMessage(0x18, 4, 1, D_80122400, 0, 0, 0, 0);
+            if (gWeatherObjID != -1 && (cls == 0x12 || D_80122578 == 1)) {
+                SysPostMessage(0x18, 4, 1, gWeatherObjID, 0, 0, 0, 0);
             }
-        } else if (D_80122400 != -1 && D_80122578 == 1) {
-            SysPostMessage(0x18, 4, 1, D_80122400, 0, 0, 0, 0);
+        } else if (gWeatherObjID != -1 && D_80122578 == 1) {
+            SysPostMessage(0x18, 4, 1, gWeatherObjID, 0, 0, 0, 0);
         }
         pad = (gobj != gPlayerInfo) * 4;
         if (*(*(uint8_t **)(gobj + 0x10) + 0xC) == 6) {
@@ -560,9 +561,10 @@ void PlayerLandCASAnimCB(int16_t id) {
 }
 
 /* SF3 unit: player_foot_cb | PlayerFootCB */
+#include "sf3/main_names.h"
 /* SF3 MAIN 0x8003C7C0: ported from SF2 src/recovered/sf2_sweep_round6.c (sf_func_8003B85C) by normalized-shape twin search; SF3 call and data addresses relinked.
  * SF3 has no AirbasexLeafActive branch, plays footstep songs 0x16/0x17 (SF2 0x2B/0x2A) when save bit 0x24 is set, and drops SF2's level-8 deep-footprint test.
- * Renamed SF2-address labels: D_8011F6B0->D_80122400, D_8011F828->D_80122578, D_8012B094->D_8012E32C. */
+ * Renamed SF2-address labels: D_8011F6B0->gWeatherObjID, D_8011F828->D_80122578, D_8012B094->D_8012E32C. */
 #include "sf2/recovered.h"
 
 void PlayerFootCB(int16_t idx, int32_t unused1, int32_t unused2, uint8_t right) {
@@ -572,7 +574,7 @@ void PlayerFootCB(int16_t idx, int32_t unused1, int32_t unused2, uint8_t right) 
     extern uint8_t *gPlayerInfo[];
     extern uint8_t *sf_gPlayer2Info[];
     extern int16_t gSysInfo[];
-    extern int16_t D_80122400;
+    extern int16_t gWeatherObjID;
     extern uint8_t D_80122578;
     extern uint8_t *gLevData2;
     extern uint8_t D_8012E32C[];
@@ -624,11 +626,11 @@ void PlayerFootCB(int16_t idx, int32_t unused1, int32_t unused2, uint8_t right) 
                 }
                 SysPlaySong(0, song, g, 0);
             }
-            if (!fx && D_80122400 != -1 && (cls == 0x12 || D_80122578 == 1)) {
-                SysPostMessage(0x18, 4, right, D_80122400, 0, 0, 0, 0);
+            if (!fx && gWeatherObjID != -1 && (cls == 0x12 || D_80122578 == 1)) {
+                SysPostMessage(0x18, 4, right, gWeatherObjID, 0, 0, 0, 0);
             }
-        } else if (D_80122400 != -1 && D_80122578 == 1) {
-            SysPostMessage(0x18, 4, right, D_80122400, 0, 0, 0, 0);
+        } else if (gWeatherObjID != -1 && D_80122578 == 1) {
+            SysPostMessage(0x18, 4, right, gWeatherObjID, 0, 0, 0, 0);
         }
     } else {
         uint8_t *bits = *(uint8_t **)(g + 0x10);
@@ -744,7 +746,8 @@ void PlayerChangeWpnCAS(int16_t id, int32_t msg) {
 }
 
 /* SF3 unit: sf3_player_target_los_update | sf3_player_target_los_update */
-/* sf3_player_target_los_update (SF3 0x8003F190, 1068 bytes; no SF1/SF2 counterpart or MAP name, placeholder name).
+#include "sf3/main_names.h"
+/* PlayerCheckKnifeTaserLOS (SF3 0x8003F190, 1068 bytes; no SF1/SF2 counterpart).
  * If the player's control record holds a target gobj id, runs _LOSPoint2Point from the player to the target and
  * drops the target (-1) when the line is blocked; otherwise an awareness-2 NPC target is forced to level 0 and
  * flagged. Then, for each active player (both in multiplayer), picks a +/-20 nudge from the other player's
@@ -782,7 +785,7 @@ extern int abs(int);
 extern void _LOSPoint2Point(SfKLos *los);
 extern void npcForceAwarenessLevel(uint8_t *npc, int32_t level);
 
-void sf3_player_target_los_update(uint8_t *gobj)
+void PlayerCheckKnifeTaserLOS(uint8_t *gobj)
 {
     uint8_t *ctl = *(uint8_t **)(gobj + 0x20);
     uint8_t *state = ctl + 4;
@@ -880,15 +883,18 @@ void sf3_player_target_los_update(uint8_t *gobj)
 }
 
 /* SF3 unit: player_sniper_shoot | PlayerSniperShoot */
-/* PlayerSniperShoot: name is a GUESS (SF3 routine after the 0x8003FC28 callback, which is named
- * iPlayerSniperShotCB here as a guess); copies the sniper target into the shot record and queues the callback. */
+#include "sf3/main_names.h"
+#ifdef SF_PS1_MATCHING
+#define iPlayerCountdownGrenadeTargetPointAvailableTime_Callback iPlayerSniperShotCB
+#endif
+/* Keep the manually aimed grenade target for eight ticks after aim release. */
 #include <stdint.h>
 typedef struct { int32_t vx, vy, vz, pad; } VECTOR_;
 extern VECTOR_ *SniperGetTarget(uint8_t *sniper, int32_t *hit);
-extern void iPlayerSniperShotCB();
+extern void iPlayerCountdownGrenadeTargetPointAvailableTime_Callback();
 extern void EGSDisplayQueueInterrupt(void (*fn)(), int a, void *b);
 
-void PlayerSniperShoot(uint8_t *sniper)
+void PlayerRecordGrenadeTargetPointUponManualAimRelease(uint8_t *sniper)
 {
     uint8_t *obj = *(uint8_t **)(sniper + 32);
     uint8_t *link = obj + 4;
@@ -897,7 +903,7 @@ void PlayerSniperShoot(uint8_t *sniper)
     if (!(*(int32_t *)(obj + 52) & 0x10)) {
         *(VECTOR_ *)(obj + 32) = *SniperGetTarget(sniper, &hit);
         obj[53] = 8;
-        EGSDisplayQueueInterrupt(iPlayerSniperShotCB, 1, link);
+        EGSDisplayQueueInterrupt(iPlayerCountdownGrenadeTargetPointAvailableTime_Callback, 1, link);
     }
 }
 
@@ -1025,15 +1031,16 @@ void iParachuteModifyPlayerCollisionRadius_Callback(uint8_t *gobj) {
 }
 
 /* SF3 unit: sf3_player_return_to_saved_point | sf3_player_return_to_saved_point */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
 /* sf3_player_return_to_saved_point: SF3-only routine (no SF2 prototype counterpart between
  * ObjectTeleportPlayer and ObjectDoQuip); the name is the guess already used by the matched caller
- * ssGabeReturnToSavedPoint. Teleports the player to the saved point and faces it along the saved
+ * ssGabeTeleportReturn. Teleports the player to the saved point and faces it along the saved
  * direction. Saved-point global names are guesses. */
 extern int16_t gSavedPointSector;    /* guess (gp) */
-extern int32_t gSavedPointDir[4];    /* guess */
-extern int32_t gSavedPointPos[4];    /* guess */
+extern int32_t gTeleportReturnDir[4];
+extern int32_t gTeleportReturnPos[4];
 extern void TerrainZoom(SfAddress gobj, int32_t *point, int sector, int flag);
 extern int32_t ratan2(int32_t y, int32_t x);
 
@@ -1043,9 +1050,9 @@ void sf3_player_return_to_saved_point(SfAddress player)
 
     if (gSavedPointSector == -1)
         return;
-    TerrainZoom(player, gSavedPointPos, gSavedPointSector, 1);
-    rot.word[1] = ratan2(gSavedPointDir[0], gSavedPointDir[2]);
-    EGSGeometryFIX_VectorGetAngleFromXZPlane((SfOffset4 *)gSavedPointDir, rot.word);
+    TerrainZoom(player, gTeleportReturnPos, gSavedPointSector, 1);
+    rot.word[1] = ratan2(gTeleportReturnDir[0], gTeleportReturnDir[2]);
+    EGSGeometryFIX_VectorGetAngleFromXZPlane((SfOffset4 *)gTeleportReturnDir, rot.word);
     rot.word[2] = 0;
     *(SfOffset4 *)(*(uint8_t **)((uint8_t *)player + 12) + 192) = rot;
     gSavedPointSector = -1;

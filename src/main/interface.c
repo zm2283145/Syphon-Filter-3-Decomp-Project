@@ -3177,6 +3177,7 @@ int InterfaceIRView(char *iface, int on)
 }
 
 /* SF3 unit: interface_setup_border | InterfaceSetupBorder */
+#include "sf3/main_names.h"
 /*
  * Adapted from Syphon-Filter-2-Decomp-Project, src/recovered/sf2_interface_setup_border.c
  * (InterfaceSetupBorder), blob d4b109cbcbe10d4d23eda49c8a862d14430c7334.
@@ -3208,7 +3209,7 @@ int InterfaceIRView(char *iface, int on)
 void InterfaceSetupBorder(int32_t count, const uint8_t *points, uint8_t *polys,
                           uint8_t *linePackets, const uint8_t *texture)
 {
-    extern void InterfaceBuildBorderPackets(const uint8_t *, uint8_t *, int32_t, int32_t);
+    extern void PlasmaInitPolys(const uint8_t *, uint8_t *, int32_t, int32_t);
     register int32_t limit __asm__("$23") = count;
     register const uint8_t *base __asm__("$20") = points;
     register uint8_t *quads __asm__("$16") = polys;
@@ -3235,7 +3236,7 @@ void InterfaceSetupBorder(int32_t count, const uint8_t *points, uint8_t *polys,
                 : "0"(quadArg), "1"(countArg), "2"(textureArg), "3"(blendArg));
     i = 0;
     __asm__ ("" : "=r"(i) : "0"(i));
-    InterfaceBuildBorderPackets(textureArg, quadArg, countArg, blendArg);
+    PlasmaInitPolys(textureArg, quadArg, countArg, blendArg);
     if (limit <= 0)
         return;
     lineOffset = 0x18;
@@ -3660,6 +3661,7 @@ void iInterfaceAnimateMP(int step)
 
 
 /* SF3 unit: interface_build_border_packets | InterfaceBuildBorderPackets */
+#include "sf3/main_names.h"
 /*
  * Adapted from Syphon-Filter-2-Decomp-Project, src/recovered/sf2_interface_border_packets.c
  * (MainFunction_800C2350), blob b4ceb3ebb2165ffc624d64db756d89d38bb8d8ff.
@@ -3688,7 +3690,7 @@ void iInterfaceAnimateMP(int step)
  */
 #include "sf3/recovered.h"
 
-void InterfaceBuildBorderPackets(const uint8_t *texture, uint8_t *packets, int32_t count,
+void PlasmaInitPolys(const uint8_t *texture, uint8_t *packets, int32_t count,
                            int32_t blendMode)
 {
     struct Image {

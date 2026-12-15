@@ -3,8 +3,7 @@
 /* PAL adaptation of src/recovered/init_function_04198.c. Address notes refer to the US source. */
 #include <stdint.h>
 
-/* SF3 retail BIN/INIT.OVL +0x4198 (1,212 bytes): InitFunction_04198. Placeholder offset name; no SF3 or SF2
- * name is attested. Mission briefing screen setup: its opening (briefing window, title lines and up to two
+/* SF3 retail BIN/INIT.OVL +0x4198 (1,212 bytes): InitFunction_04198. Mission briefing screen setup: its opening (briefing window, title lines and up to two
  * objective strings drawn into the init heap's text sprites) follows SF1's authored LevelShowBriefing
  * (SF1 INIT 0x8014D5A0), and SF3 adds the plasma backdrop, its POLY_FT4, the title border/grid packets and
  * five shaded border lines. Fresh C from the SF3 disassembly; assembled with --expand-div for the
@@ -28,7 +27,7 @@ typedef struct {
     char *objectives[2];
 } SfInitBriefing;
 
-void InitMissionBriefing(void)
+void LevelSetUpLoadingScreen(void)
 {
     extern int32_t InitGlobal_80117478[];
     extern SfInitBriefing *menuValues_80122318;

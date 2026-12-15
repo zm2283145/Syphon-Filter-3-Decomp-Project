@@ -1164,11 +1164,12 @@ int16_t *iTextWindowRect(SfTextWindowView *window)
 }
 
 /* SF3 unit: text_window_rect | TextWindowRect */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
 uint32_t iTextWindowRect(SfTextWindowView *window);
 
-uint32_t TextWindowRect(uint32_t index)
+uint32_t TextGetWindowRect(uint32_t index)
 {
     SfTextWindowView *window;
 
@@ -1616,13 +1617,14 @@ queue:
 }
 
 /* SF3 unit: script_event_subtitle | iScriptEventSubtitle */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
 /* Ported from the SF2 repository source (src/recovered/script_subtitle.c, SF2 retail 0x800B3644); global names from the SF2 SYPHON.MAP.
- * iScriptEventSubtitle is a GUESSED name: the 92-byte subtitle-stop helper that retail split out of SYPHON.MAP iScriptEvent
+ * SubtitleRemove is the 92-byte subtitle-stop helper that retail split out of SYPHON.MAP iScriptEvent
  * (the 540-byte event runner at 0x800B6894, which calls it for event 5 on the level script). */
 
-void iScriptEventSubtitle(int32_t id)
+void SubtitleRemove(int32_t id)
 {
     extern int32_t ssSubtitleXAPlaying;
     extern void Subtitle(char *text);

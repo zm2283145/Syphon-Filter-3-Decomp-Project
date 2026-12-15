@@ -128,12 +128,13 @@ void PickupObjectSet(int32_t object, int16_t id, int32_t value_36, int32_t value
 }
 
 /* SF3 unit: pickup_complete_notify | sf_pickup_complete_notify */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
 /* Ported from the SF2 repository source (src/recovered/pickup_complete.c, SF2 retail 0x800AB8E8); names from the SF2 SYPHON.MAP. */
 
-/* Authored name: retail-only helper split out of the MAP's iPickupComplete; no SYPHON.MAP counterpart. */
-void sf_pickup_complete_notify(uint8_t *gobj, int32_t arg)
+/* Notify the objective and interaction handlers after pickup. */
+void iPickupObjectivesCode(uint8_t *gobj, int32_t arg)
 {
     extern void (*gObjectInteractionCallback)(int32_t);
     extern void LevelCheckObjectives(uint8_t *, int32_t, int32_t);
@@ -144,6 +145,7 @@ void sf_pickup_complete_notify(uint8_t *gobj, int32_t arg)
 }
 
 /* SF3 unit: i_pickup_complete | iPickupComplete */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
 /* Ported from the SF2 repository source (src/recovered/pickup_complete.c, SF2 retail 0x800AB96C); names from the SF2 SYPHON.MAP. */
@@ -155,10 +157,10 @@ void iPickupComplete(uint8_t *gobj, int32_t arg)
     extern uint8_t gMultiPlayerFlag_far[];
     extern void UseObjReactivate();
     extern void SysExeTickQueueTimer(SfAddress, int32_t, uint8_t *);
-    extern void sf_pickup_complete_notify(uint8_t *, int32_t);
+    extern void iPickupObjectivesCode(uint8_t *, int32_t);
     uint16_t bit6, data_id;
     gobj[0] |= 0x20;
-    sf_pickup_complete_notify(gobj, arg);
+    iPickupObjectivesCode(gobj, arg);
     PickupSetDataIDs(gobj[1], &bit6, &data_id);
     if (gMultiPlayerFlag_far[0] != 0)
         SysExeTickQueueTimer((SfAddress)UseObjReactivate, 600, gobj);
@@ -370,9 +372,10 @@ int32_t iPickupHandleMatchedWeaponID(int32_t id, int32_t weapon)
 }
 
 /* SF3 unit: pickup_object_is_not_maxed | PickupObjectIsNotMaxed */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
-/* PickupObjectIsNotMaxed: SYPHON.MAP name (SF2 counterpart between iPickupHandleMatchedWeaponID and iPickupUpdateData; same calls PickupSetDataIDs, iPickupHandleMatchedWeaponID, WeaponHasMaxAmmo, StringTakeObjectMsg, iPickupObjectTakenMsg). SF3 drops SF2's SysPostMessage, takes the 600-unit armour check message type 36 and finishes with sf_pickup_complete_notify. result is set after the first StringTakeObjectMsg call to keep retail's scheduling. */
+/* PickupObjectIsNotMaxed: SYPHON.MAP name (SF2 counterpart between iPickupHandleMatchedWeaponID and iPickupUpdateData; same calls PickupSetDataIDs, iPickupHandleMatchedWeaponID, WeaponHasMaxAmmo, StringTakeObjectMsg, iPickupObjectTakenMsg). SF3 drops SF2's SysPostMessage, takes the 600-unit armour check message type 36 and finishes with iPickupObjectivesCode. result is set after the first StringTakeObjectMsg call to keep retail's scheduling. */
 
 typedef struct SfWeaponPickupView {
     uint8_t ammo_00;
@@ -388,7 +391,7 @@ extern SfWeaponPickupView gWeaponPickupAmmo[];
 extern int32_t iPickupHandleMatchedWeaponID(int32_t id, int32_t weapon);
 extern uint8_t WeaponHasMaxAmmo(uint8_t *gobj, int32_t weapon);
 extern void iPickupObjectTakenMsg(int32_t id, SfAddress msg, int32_t type);
-extern void sf_pickup_complete_notify(uint8_t *, int32_t);
+extern void iPickupObjectivesCode(uint8_t *, int32_t);
 
 uint8_t PickupObjectIsNotMaxed(int32_t id, int32_t pickupId)
 {
@@ -418,7 +421,7 @@ uint8_t PickupObjectIsNotMaxed(int32_t id, int32_t pickupId)
     }
     if (result == 0) {
         iPickupObjectTakenMsg(id, msg, 40);
-        sf_pickup_complete_notify(pickup, gameObjectsInfo[*(int16_t *)(pickup + 2) * 76 + 42]);
+        iPickupObjectivesCode(pickup, gameObjectsInfo[*(int16_t *)(pickup + 2) * 76 + 42]);
     }
     return result;
 }
@@ -457,6 +460,7 @@ void iPickupUpdateData(uint8_t *data, int32_t index)
 }
 
 /* SF3 unit: pickup_object_take | PickupObjectTake */
+#include "sf3/mission_names.h"
 #include "sf3/recovered.h"
 
 /* PickupObjectTake: SYPHON.MAP name (SF2 counterpart 0x800A6DA4; SF1 0x8008CF8C). Takes every pending pickup slot of the taker's pickup list (player 1, player 2 in multiplayer, or the shared record, as in iPickupObjectTakenMsg): automatic slots, or with manual set the slots whose object is not flagged in use. Weapons the taker owns get ammunition (or the maxed message), new weapons are added (moving matching ammunition first when the weapon transfers), flak jackets give +250 armour capped at 600 (a full 600 when the pickup stays), crate pickups are completed for manual takes, consumed slots are removed and the equip sound timer is queued. Own SF3 C reconstruction; two forced constructs (see FORCED comments). */
@@ -495,7 +499,7 @@ extern void iPickupObjectTakenMsg(int32_t id, SfAddress msg, int32_t slot);
 extern void iPickupUpdateData(uint8_t *data, int32_t index);
 extern void SysExeTickQueueTimer(void *callback, uint32_t ticks, void *data);
 extern void iPickupEquipSound(uint8_t *gobj);
-extern void SF3FOG_Arena1PlayPlayerCue(uint8_t *gobj, int32_t cue);
+extern void MultiPlayerTrashTalk(uint8_t *gobj, int32_t cue);
 extern void PickupItemFromCrateComplete(int32_t id, int32_t index, int32_t arg);
 
 #define PT_BIT(base, n) ({                                  \
@@ -624,7 +628,7 @@ uint8_t PickupObjectTake(int32_t id, uint8_t manual)
     if (refresh) {
         SysExeTickQueueTimer(iPickupEquipSound, 1, gobj);
         if (gMultiPlayerFlag)
-            SF3FOG_Arena1PlayPlayerCue(gobj, 8);
+            MultiPlayerTrashTalk(gobj, 8);
     }
     return any;
 }

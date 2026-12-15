@@ -1600,7 +1600,7 @@ void iInterfaceSetScopeDoodads(uint8_t *iface, int zoom)
 /* 24-byte interface strip sprite: colour word at +12, two x coordinates at +16 and +20. */
 typedef struct SfStripSprite { int32_t pad0[3]; uint32_t color; int16_t x0, pad1, x1, pad2; } SfStripSprite;
 
-void InterfaceUpdateMode5Strip(uint8_t *iface)
+void iInterfaceDoSniffer(uint8_t *iface)
 {
     uint32_t color = 0x404DAEFF;
     uint8_t *edges = iface + (3168 + PAL_HUD_SHIFT);

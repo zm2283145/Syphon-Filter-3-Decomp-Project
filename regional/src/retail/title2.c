@@ -1,12 +1,13 @@
 /* SF3 unit: title2_animate_level | AnimateLevel */
+#include "sf3/title2_names.h"
 /* PAL adaptation of src/recovered/title2_animate_level.c. Each extra text sprite moves subsequent fields by 16 bytes. */
 #define PAL_HUD_SHIFT ((PAL_HUD_GLYPHS - 19) * 16)
-/* SF3 retail BIN/TITLE2.OVL +0x1410: AnimateLevel. Exact at its own bytes; the standalone .text adds 4 alignment zero bytes past the retail lease (padded row, flagged unowned_alignment_pad). */
+/* SF3 retail BIN/TITLE2.OVL +0x1410: iAnimateLevel. Exact at its own bytes; the standalone .text adds 4 alignment zero bytes past the retail lease (padded row, flagged unowned_alignment_pad). */
 #include "sf2/recovered.h"
 
 /* SF3 port of SF2 src/recovered/overlay_sweep_round9.c (AnimateLevel, SF2 637040a). SF3 interface lines at gInterface+(0xCCC + PAL_HUD_SHIFT)/+(0xCE4 + PAL_HUD_SHIFT) (SF2 +0xCC8/+0xCE0) and frame packets at mData+0x17CE0 (SF2 +0x19CB4); same C as TITLE AnimateLevel. Renamed SF2-address labels: D_8014BC88->D_80150DB0, D_80157388->D_8015D228, D_801578F8->D_8015D738, D_80157E68->D_8015DC48, TitleCallee_800621C4->TitleCallee_80064664, TitleCallee_800623B8->TitleCallee_80064858. */
-/* AnimateLevel: Title level-select panel animation: builds or deletes the two frame lines and animates the border and grid. */
-uint8_t AnimateLevel(uint8_t start, int32_t step)
+/* iAnimateLevel: Title level-select panel animation: builds or deletes the two frame lines and animates the border and grid. */
+uint8_t iAnimateLevel(uint8_t start, int32_t step)
 {
     extern int32_t EGSDisplayAddPoly(uint8_t *display, uint8_t *object);
     /* gInterface read as a one-element array (retail keeps its address in a saved register). */
@@ -53,6 +54,7 @@ uint8_t AnimateLevel(uint8_t start, int32_t step)
 }
 
 /* SF3 unit: title2_function_059f4 | Title2Function_05A98 */
+#include "sf3/title2_names.h"
 /* PAL adaptation of src/recovered/title2_function_059f4.c. Address notes refer to the US source. */
 #include "sf3/recovered.h"
 
@@ -72,8 +74,8 @@ static inline uint32_t iBitArrayTestBits(uint32_t *bits, int32_t index)
     return (bits[word] & mask) != 0;
 }
 
-/* Title2Function_05A98: multiplayer setup - format and redraw one window line. */
-void Title2Function_05A98(char *name)
+/* iReplaceMini: multiplayer setup - format and redraw one window line. */
+void iReplaceMini(char *name)
 {
     extern struct Settings {
         uint8_t sel;
@@ -130,15 +132,16 @@ void Title2Function_05A98(char *name)
 }
 
 /* SF3 unit: title2_window_animate_01064 | Title2Function_01064 */
+#include "sf3/title2_names.h"
 /* PAL adaptation of src/recovered/title2_window_animate_01064.c. Each extra text sprite moves subsequent fields by 16 bytes. */
 #define PAL_HUD_SHIFT ((PAL_HUD_GLYPHS - 19) * 16)
 #include "sf2/recovered.h"
 
-/* SF3 retail BIN/TITLE2.OVL +0x1064 (940 bytes): Title2Function_01064. Placeholder offset name. Title mode 13
+/* SF3 retail BIN/TITLE2.OVL +0x1064 (940 bytes): AnimateTallyScreen. Title mode 13
  * window animator: on start builds the frame/line styles and the grid lines, then the four highlight lines; on
  * close deletes them; every step animates the border and grid and sizes the highlight box. Called from
- * Title2Function_0160C (title2_window_reveal_160c.c). */
-uint8_t Title2Function_01064(uint8_t start, int32_t step)
+ * iAnimateMemCardScreen (title2_window_reveal_160c.c). */
+uint8_t AnimateTallyScreen(uint8_t start, int32_t step)
 {
     extern uint8_t *Title2InterfaceBuffer;
     extern uint8_t *mData;
@@ -230,6 +233,7 @@ uint8_t Title2Function_01064(uint8_t start, int32_t step)
 }
 
 /* SF3 unit: title2_window_reveal_009b8 | Title2Function_009B8 */
+#include "sf3/title2_names.h"
 /* PAL adaptation of src/recovered/title2_window_reveal_009b8.c. Each extra text sprite moves subsequent fields by 16 bytes. */
 #define PAL_HUD_SHIFT ((PAL_HUD_GLYPHS - 19) * 16)
 /* SF3 USA retail TITLE2 +0x9B8..+0xC9C: complete mode-15 window reveal.
@@ -255,7 +259,7 @@ extern void EGSDisplayAddPoly(void *, uint8_t *);
 extern void InterfaceAnimateBorder(int32_t, int32_t, uint32_t *, uint32_t *);
 extern void InterfaceAnimateGrid(int32_t, int32_t, int32_t, uint32_t *);
 
-uint8_t Title2Function_009B8(uint8_t start, int32_t step)
+uint8_t AnimateMiniScreen(uint8_t start, int32_t step)
 {
     uint8_t *line = Title2InterfaceBuffer + (0xCCC + PAL_HUD_SHIFT);
     uint8_t *frame, *packets;
@@ -329,6 +333,7 @@ uint8_t Title2Function_009B8(uint8_t start, int32_t step)
 }
 
 /* SF3 unit: title2_window_reveal_00c9c | Title2Function_00C9C */
+#include "sf3/title2_names.h"
 /* PAL adaptation of src/recovered/title2_window_reveal_00c9c.c. Each extra text sprite moves subsequent fields by 16 bytes. */
 #define PAL_HUD_SHIFT ((PAL_HUD_GLYPHS - 19) * 16)
 #include <stdint.h>
@@ -347,7 +352,7 @@ extern void EGSDisplayAddPoly(void *, uint8_t *);
 extern void InterfaceAnimateBorder(int32_t, int32_t, uint32_t *, uint32_t *);
 extern void InterfaceAnimateGrid(int32_t, int32_t, int32_t, uint32_t *);
 
-uint8_t Title2Function_00C9C(uint8_t start, int32_t step)
+uint8_t AnimateTwoPlayerScreen(uint8_t start, int32_t step)
 {
     uint8_t *line = Title2InterfaceBuffer + (0xCCC + PAL_HUD_SHIFT);
     uint8_t *frame, *packets, *interface;
@@ -435,6 +440,7 @@ uint8_t Title2Function_00C9C(uint8_t start, int32_t step)
 }
 
 /* SF3 unit: title2_window_reveal_160c | Title2Function_0160C */
+#include "sf3/title2_names.h"
 /* PAL adaptation of src/recovered/title2_window_reveal_160c.c. Each extra text sprite moves subsequent fields by 16 bytes. */
 #define PAL_HUD_SHIFT ((PAL_HUD_GLYPHS - 19) * 16)
 /* SF3 retail BIN/TITLE2.OVL +0x160C..0x195C: the title window reveal
@@ -454,12 +460,16 @@ extern void Title2Native_80064858(uint32_t *line, int32_t cols, int32_t rows, in
                                   int32_t dx, int32_t dy, int32_t w, int32_t h);
 extern void InterfaceAnimateBorder(int32_t step, int32_t total, uint32_t *frame, uint32_t *line);
 extern void InterfaceAnimateGrid(int32_t step, int32_t cols, int32_t rows, uint32_t *line);
-extern uint8_t Title2Function_009B8(uint8_t start, int32_t step);
-extern uint8_t Title2Function_00C9C(uint8_t start, int32_t step);
-extern uint8_t Title2Function_01064(uint8_t start, int32_t step);
-extern uint8_t Title2Function_01410(uint8_t start, int32_t step);
+extern uint8_t AnimateMiniScreen(uint8_t start, int32_t step);
+extern uint8_t AnimateTwoPlayerScreen(uint8_t start, int32_t step);
+extern uint8_t AnimateTallyScreen(uint8_t start, int32_t step);
+#ifdef SF_PS1_MATCHING
+#undef iAnimateLevel
+#define iAnimateLevel Title2Function_01410
+#endif
+extern uint8_t iAnimateLevel(uint8_t start, int32_t step);
 
-uint8_t Title2Function_0160C(uint8_t start, int32_t step)
+uint8_t iAnimateMemCardScreen(uint8_t start, int32_t step)
 {
     uint8_t *iface = Title2InterfaceBuffer;
     uint8_t *line = iface + (3276 + PAL_HUD_SHIFT);

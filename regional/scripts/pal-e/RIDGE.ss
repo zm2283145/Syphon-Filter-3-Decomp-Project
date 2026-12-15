@@ -64,80 +64,80 @@ script NPCFACETEXTURES
   endevent
   event 11 0x0000
     ssVarSet #0 0x0001
-    ssCmd09 0x00DA #1
-    ssCmd09 0x00DB #2
-    ssCmd09 0x00DC #7
-    ssCmd09 0x00DD #7
-    ssCmd09 0x00DE #4
-    ssCmd09 0x00DF #4
-    ssCmd09 0x00E0 #5
-    ssCmd09 0x00E1 #5
-    ssCmd09 0x00E2 #6
-    ssCmd09 0x00E3 #7
-    ssCmd09 0x00E4 #8
-    ssCmd09 0x00E5 #9
-    ssCmd09 0x00E6 #10
+    ssNpcSetTexture 0x00DA #1
+    ssNpcSetTexture 0x00DB #2
+    ssNpcSetTexture 0x00DC #7
+    ssNpcSetTexture 0x00DD #7
+    ssNpcSetTexture 0x00DE #4
+    ssNpcSetTexture 0x00DF #4
+    ssNpcSetTexture 0x00E0 #5
+    ssNpcSetTexture 0x00E1 #5
+    ssNpcSetTexture 0x00E2 #6
+    ssNpcSetTexture 0x00E3 #7
+    ssNpcSetTexture 0x00E4 #8
+    ssNpcSetTexture 0x00E5 #9
+    ssNpcSetTexture 0x00E6 #10
     end
   endevent
   event 6 0x0003
     if
       cond ssVarIsEqual 0x0000 0x0001
     then
-      ssCmd09 THIS #1
+      ssNpcSetTexture THIS #1
       ssVarInc #0
     endif
     if
       cond ssVarIsEqual 0x0000 0x0002
     then
-      ssCmd09 THIS #2
+      ssNpcSetTexture THIS #2
       ssVarInc #0
     endif
     if
       cond ssVarIsEqual 0x0000 0x0003
     then
-      ssCmd09 THIS #3
+      ssNpcSetTexture THIS #3
       ssVarInc #0
     endif
     if
       cond ssVarIsEqual 0x0000 0x0004
     then
-      ssCmd09 THIS #4
+      ssNpcSetTexture THIS #4
       ssVarInc #0
     endif
     if
       cond ssVarIsEqual 0x0000 0x0005
     then
-      ssCmd09 THIS #5
+      ssNpcSetTexture THIS #5
       ssVarInc #0
     endif
     if
       cond ssVarIsEqual 0x0000 0x0006
     then
-      ssCmd09 THIS #6
+      ssNpcSetTexture THIS #6
       ssVarInc #0
     endif
     if
       cond ssVarIsEqual 0x0000 0x0007
     then
-      ssCmd09 THIS #7
+      ssNpcSetTexture THIS #7
       ssVarInc #0
     endif
     if
       cond ssVarIsEqual 0x0000 0x0008
     then
-      ssCmd09 THIS #8
+      ssNpcSetTexture THIS #8
       ssVarInc #0
     endif
     if
       cond ssVarIsEqual 0x0000 0x0009
     then
-      ssCmd09 THIS #9
+      ssNpcSetTexture THIS #9
       ssVarInc #0
     endif
     if
       cond ssVarIsEqual 0x0000 0x000A
     then
-      ssCmd09 THIS #10
+      ssNpcSetTexture THIS #10
       ssVarSet #0 0x0001
     endif
     end
@@ -643,7 +643,7 @@ script SNIPERWAR
   event 0 0x0000
     if
       cond ssNpcIsDown 0x00E4
-      cond ssCond27 0x00E4 /not,and
+      cond ssNpcIsInViewCone 0x00E4 /not,and
       cond ssNpcIsActive 0x00E4 /and
     then
       ssNpcDisable 0x00E4
@@ -664,7 +664,7 @@ script SNIPERWAR
       ssBoxDisable #53
     endif
     if
-      cond ssCond27 0x00F3 /not
+      cond ssNpcIsInViewCone 0x00F3 /not
       cond ssNpcIsDown 0x00F3 /and
       cond ssNpcIsActive 0x00F3 /and
     then
@@ -677,7 +677,7 @@ script SNIPERWAR
       endif
     endif
     if
-      cond ssCond27 0x00F4 /not
+      cond ssNpcIsInViewCone 0x00F4 /not
       cond ssNpcIsDown 0x00F4 /and
       cond ssNpcIsActive 0x00F4 /and
     then
@@ -690,7 +690,7 @@ script SNIPERWAR
       endif
     endif
     if
-      cond ssCond27 0x00F5 /not
+      cond ssNpcIsInViewCone 0x00F5 /not
       cond ssNpcIsDown 0x00F5 /and
       cond ssNpcIsActive 0x00F5 /and
     then
@@ -756,7 +756,7 @@ script SNIPERWAR
   event 11 0x0000
     ssNpcSetTarget 0x8305 0x00D8
     ssNpcSetFireMode 0x8305 #3
-    ssCmd1F 0x8305
+    ssNpcMakeCopMean 0x8305
     ssBoxDisable #53
     ssVarSet #12 0x0064
     ssVarSet #13 0x0064
@@ -2499,7 +2499,7 @@ script ACTIVATION
   endevent
   event 0 0x0000
     if
-      cond ssCond27 0x00DA
+      cond ssNpcIsInViewCone 0x00DA
       cond ssVarIsEqual 0x0017 0x0000 /and
     then
       ssVarSet #23 0x0001

@@ -1,11 +1,12 @@
 /* SF3 unit: sound_start_system | SysSoundStartSystem */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
-/* SysSoundStartSystem: SYPHON.MAP name by position (before iSndRegisterXA) with the same SF2 references; SF3 also calls snd_SetXAStreamMode (0x800FC2CC) and clears mStereoModeFlag. */
+/* SysSoundStartSystem: SYPHON.MAP name by position (before iSndRegisterXA) with the same SF2 references; SF3 also calls snd_SetXAPlayPad (0x800FC2CC) and clears mStereoModeFlag. */
 
 /* SysSoundStartSystem: SYPHON.MAP name by position (between DamageGasCloud's module and iSndRegisterXA) with the same
  * SF2 references (snd_StartSoundSystem, snd_MIDIFunctionsNeeded, snd_AMEFunctionsNeeded, snd_XAFunctionsNeeded,
- * mXAScenesCDLoc, mXADisc, mXAScenes, mXATrash); SF3 also calls snd_SetXAStreamMode (0x800FC2CC, GUESSED name) and
+ * mXAScenesCDLoc, mXADisc, mXAScenes, mXATrash); SF3 also calls snd_SetXAPlayPad (0x800FC2CC) and
  * clears mStereoModeFlag. */
 extern int32_t mXAScenesCDLoc;
 extern int32_t mXADisc;
@@ -16,7 +17,7 @@ extern void snd_StartSoundSystem(int32_t mode);
 extern void snd_MIDIFunctionsNeeded(void);
 extern void snd_AMEFunctionsNeeded(void);
 extern void snd_XAFunctionsNeeded(void);
-extern void snd_SetXAStreamMode(int32_t mode);
+extern void snd_SetXAPlayPad(int32_t mode);
 
 void SysSoundStartSystem(void)
 {
@@ -24,7 +25,7 @@ void SysSoundStartSystem(void)
     snd_MIDIFunctionsNeeded();
     snd_AMEFunctionsNeeded();
     snd_XAFunctionsNeeded();
-    snd_SetXAStreamMode(4);
+    snd_SetXAPlayPad(4);
     mXAScenesCDLoc = -1;
     mXADisc = -1;
     mXAScenes = 0;
@@ -437,6 +438,7 @@ void SysStopSong(uint32_t bank, uint32_t sound)
 }
 
 /* SF3 unit: sys_stop_all_songs | SysStopAllSongs */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
 /* Ported from the SF2 repository source (src/recovered/sound_song_control.c, SF2 retail 0x8008D59C); names from the SF2 SYPHON.MAP. */
@@ -449,7 +451,7 @@ void SysStopAllSongs(void)
     extern int32_t mLoopSongUpdateCounter;
     extern SfLoopSong mLoopSongUpdateList[];
     extern void snd_StopAllSoundsInBank(int32_t);
-    extern void sf_sound_periodic_reset(void);
+    extern void iClearPeriodicSong(void);
     int32_t i;
 
     if (mSoundSystemInitFlag != 0) {
@@ -465,7 +467,7 @@ void SysStopAllSongs(void)
         }
         mLoopSongUpdateCounter = 0;
         mExciteShootFlag = 0;
-        sf_sound_periodic_reset();
+        iClearPeriodicSong();
         snd_SetGlobalExcite(0);
     }
 }
@@ -480,7 +482,7 @@ void SysSetSongVolPan(int32_t bank, int32_t sound, int32_t a2, int32_t a3, int32
 {
     extern uint8_t *mSndBankList[];
     extern void iSndCalcVolPan(int32_t, int32_t, int32_t, int32_t, int16_t *, int16_t *);
-    extern void snd_StartPanSweep(uint8_t *, int16_t, int16_t, int16_t, int16_t, int16_t);
+    extern void snd_AutoPan(uint8_t *, int16_t, int16_t, int16_t, int16_t, int16_t);
     extern void snd_SetSoundVolPan(uint8_t *, int32_t, int32_t, int32_t);
     int16_t vol, pan;
     iSndCalcVolPan(bank, sound, a2, a3, &vol, &pan);
@@ -488,7 +490,7 @@ void SysSetSongVolPan(int32_t bank, int32_t sound, int32_t a2, int32_t a3, int32
         vol = vol_override;
     if (pan_override != -1)
         pan = pan_override;
-    snd_StartPanSweep(mSndBankList[bank], (int16_t)sound, pan, 0, 30, 4);
+    snd_AutoPan(mSndBankList[bank], (int16_t)sound, pan, 0, 30, 4);
     snd_SetSoundVolPan(mSndBankList[bank], sound, vol, -2);
 }
 
@@ -582,6 +584,7 @@ void SysXASetFrameCB(uint32_t argument)
 }
 
 /* SF3 unit: snd_xa_callback | iSndXACB */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
 /* iSndXACB: SYPHON.MAP name by position (SF2 prototype 0x80089260, between SysXASetFrameCB and iSndQueueXACB; it re-queues itself via EGSDisplayQueueInterrupt). Display-interrupt XA monitor: while the current XA (mSndCallbackInfo[0]) plays it tracks the stream position, updates the XA volume/pan from the speaking gobj (iSndCalcVolPan, subtitle when quiet) and re-arms; when the stream ends or stalls for 61 ticks it stops it, posts the end messages and resets the record; resumes a paused stream (-6) and starts a queued one (mSndCallbackInfo[2], -2) via SysPlayXA. */
@@ -609,7 +612,7 @@ extern void snd_ContinueXA(void);
 extern void snd_SetXAVolPan(int32_t vol, int32_t pan);
 extern void SysFlushXAId(int32_t id) __asm__("SysFlushXA");
 extern void iSndCalcVolPan(int32_t a, int32_t b, void *gobj, int32_t d, int16_t *vol, int16_t *pan);
-extern void iScriptEventSubtitle(int32_t id);
+extern void SubtitleRemove(int32_t id);
 extern void SysPlayXA(int32_t id, void *gobj, int32_t a, int32_t b, int32_t c);
 
 void iSndXACB(void)
@@ -644,7 +647,7 @@ void iSndXACB(void)
                 iSndCalcVolPan(4, -1, (void *)((SfAddress *)gGobjArray_far[0])[cb->b], 0, &vol, &pan);
                 snd_SetXAVolPan(vol, pan);
                 if (vol < 20)
-                    iScriptEventSubtitle(cb->id);
+                    SubtitleRemove(cb->id);
             }
             cb->state = -1;
             EGSDisplayQueueInterrupt((SfAddress)iSndXACB, 1, 0xE0C00000);
@@ -1250,12 +1253,13 @@ void SysSoundUpdate(void)
 }
 
 /* SF3 unit: sound_periodic_reset | sf_sound_periodic_reset */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
 /* Ported from the SF2 repository source (src/recovered/sound_periodic_song.c, SF2 retail 0x8008EA90); names from the SF2 SYPHON.MAP. */
 
-/* Authored name: no SYPHON.MAP counterpart (retail-only periodic-song reset). */
-void sf_sound_periodic_reset(void)
+/* Clear the periodic song and its delay together. */
+void iClearPeriodicSong(void)
 {
     extern int32_t mPeriodicDelay, mPeriodicSndBankIndex, mPeriodicSongIndex;
     extern int32_t mPeriodicPos, mPeriodicGobj, mPeriodicTick;
@@ -1290,6 +1294,7 @@ void SysSoundPlayPeriodicSong(int32_t bank, int32_t song, int32_t gobj, int32_t 
 }
 
 /* SF3 unit: sys_sound_stop_periodic_song | SysSoundStopPeriodicSong */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
 /* Ported from the SF2 repository source (src/recovered/sound_periodic_song.c, SF2 retail 0x8008EAE8); names from the SF2 SYPHON.MAP. */
@@ -1299,11 +1304,11 @@ void SysSoundStopPeriodicSong(void)
     extern int32_t mPeriodicDelay, mPeriodicSndBankIndex, mPeriodicSongIndex;
     extern uint8_t mPeriodicSongFlag;
     extern void SysStopSong(int32_t, int32_t);
-    extern void sf_sound_periodic_reset(void);
+    extern void iClearPeriodicSong(void);
     mPeriodicDelay = -1;
     if (mPeriodicSongFlag == 1)
         SysStopSong(mPeriodicSndBankIndex, mPeriodicSongIndex);
-    sf_sound_periodic_reset();
+    iClearPeriodicSong();
 }
 
 /* SF3 unit: sound_start_ambients_after_solm | SoundStartAmbientsAfterSOLM */

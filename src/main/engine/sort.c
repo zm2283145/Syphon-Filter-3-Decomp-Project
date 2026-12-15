@@ -134,9 +134,9 @@ extern void GsSetFlatLight(int id, void *light);
 extern void SetDrawMove(SfHmdMove *p, SfHmdRect *rect, int x, int y);
 extern void AddPrim(void *ot, void *p);
 extern void DoSortHMD(void *hmd, int key, uint32_t *ot, SfHmdObj *obj);
-extern int GobjClampByInfoField2(SfHmdOwner *gobj, int value, int offset);
+extern int CollisionGobjLimitSortZByFaceBelow(SfHmdOwner *gobj, int value, int offset);
 extern void GsSortOt(SfHmdOT *src, SfHmdOT *dst);
-extern void LightingUpdatePointLights(SfHmdCamera *camera);
+extern void FinalizePointSources(SfHmdCamera *camera);
 static inline int SfMin(int a, int b)
 {
     if (a > b)
@@ -410,7 +410,7 @@ void SortHMDs(SfHmdCamera *camera, SfHmdList *list, int otIndex)
             if (z <= 0)
                 z = 1;
             if (isSelf)
-                z = GobjClampByInfoField2(owner, z, -1);
+                z = CollisionGobjLimitSortZByFaceBelow(owner, z, -1);
             hmdOtbl[ot].point = z;
         }
         GsSortOt(&hmdOtbl[ot], &gOtbl[otIndex]);
@@ -424,7 +424,7 @@ void SortHMDs(SfHmdCamera *camera, SfHmdList *list, int otIndex)
             gPointSourceCount = c + 1;
             D_80123340[c].obj = D_801259E4[fogStart];
         }
-        LightingUpdatePointLights(camera);
+        FinalizePointSources(camera);
     }
 }
 /* SF3 unit: display_register_infrared_model | EGSDisplayRegisterInfraredModel */

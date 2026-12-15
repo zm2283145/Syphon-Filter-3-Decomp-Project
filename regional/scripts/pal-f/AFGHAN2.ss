@@ -1186,98 +1186,98 @@ script ACTIVATION
     endif
     if
       cond ssNpcIsDown 0x0000
-      cond ssCond27 0x0000 /not,and
+      cond ssNpcIsInViewCone 0x0000 /not,and
       cond ssNpcIsActive 0x0000 /and
     then
       ssNpcDisable #0
     endif
     if
       cond ssNpcIsDown 0x0001
-      cond ssCond27 0x0001 /not,and
+      cond ssNpcIsInViewCone 0x0001 /not,and
       cond ssNpcIsActive 0x0001 /and
     then
       ssNpcDisable #1
     endif
     if
       cond ssNpcIsDown 0x0002
-      cond ssCond27 0x0002 /not,and
+      cond ssNpcIsInViewCone 0x0002 /not,and
       cond ssNpcIsActive 0x0002 /and
     then
       ssNpcDisable #2
     endif
     if
       cond ssNpcIsDown 0x0003
-      cond ssCond27 0x0003 /not,and
+      cond ssNpcIsInViewCone 0x0003 /not,and
       cond ssNpcIsActive 0x0003 /and
     then
       ssNpcDisable #3
     endif
     if
       cond ssNpcIsDown 0x0004
-      cond ssCond27 0x0004 /not,and
+      cond ssNpcIsInViewCone 0x0004 /not,and
       cond ssNpcIsActive 0x0004 /and
     then
       ssNpcDisable #4
     endif
     if
       cond ssNpcIsDown 0x0005
-      cond ssCond27 0x0005 /not,and
+      cond ssNpcIsInViewCone 0x0005 /not,and
       cond ssNpcIsActive 0x0005 /and
     then
       ssNpcDisable #5
     endif
     if
       cond ssNpcIsDown 0x0006
-      cond ssCond27 0x0006 /not,and
+      cond ssNpcIsInViewCone 0x0006 /not,and
       cond ssNpcIsActive 0x0006 /and
     then
       ssNpcDisable #6
     endif
     if
       cond ssNpcIsDown 0x0007
-      cond ssCond27 0x0007 /not,and
+      cond ssNpcIsInViewCone 0x0007 /not,and
       cond ssNpcIsActive 0x0007 /and
     then
       ssNpcDisable #7
     endif
     if
       cond ssNpcIsDown 0x0008
-      cond ssCond27 0x0008 /not,and
+      cond ssNpcIsInViewCone 0x0008 /not,and
       cond ssNpcIsActive 0x0008 /and
     then
       ssNpcDisable #8
     endif
     if
       cond ssNpcIsDown 0x0096
-      cond ssCond27 0x0096 /not,and
+      cond ssNpcIsInViewCone 0x0096 /not,and
       cond ssNpcIsActive 0x0096 /and
     then
       ssNpcDisable 0x0096
     endif
     if
       cond ssNpcIsDown 0x0097
-      cond ssCond27 0x0097 /not,and
+      cond ssNpcIsInViewCone 0x0097 /not,and
       cond ssNpcIsActive 0x0097 /and
     then
       ssNpcDisable 0x0097
     endif
     if
       cond ssNpcIsDown 0x0098
-      cond ssCond27 0x0098 /not,and
+      cond ssNpcIsInViewCone 0x0098 /not,and
       cond ssNpcIsActive 0x0098 /and
     then
       ssNpcDisable 0x0098
     endif
     if
       cond ssNpcIsDown 0x0099
-      cond ssCond27 0x0099 /not,and
+      cond ssNpcIsInViewCone 0x0099 /not,and
       cond ssNpcIsActive 0x0099 /and
     then
       ssNpcDisable 0x0099
     endif
     if
       cond ssNpcIsDown 0x009A
-      cond ssCond27 0x009A /not,and
+      cond ssNpcIsInViewCone 0x009A /not,and
       cond ssNpcIsActive 0x009A /and
     then
       ssNpcDisable 0x009A
@@ -1545,7 +1545,7 @@ script SNIPERACTIVATION
   event 0 0x0000
     if
       cond ssNpcIsDown 0x0083
-      cond ssCond27 0x0083 /not,and
+      cond ssNpcIsInViewCone 0x0083 /not,and
       cond ssNpcIsActive 0x0083 /and
     then
       ssNpcDisable 0x0083
@@ -1553,7 +1553,7 @@ script SNIPERACTIVATION
     endif
     if
       cond ssNpcIsDown 0x0084
-      cond ssCond27 0x0084 /not,and
+      cond ssNpcIsInViewCone 0x0084 /not,and
       cond ssNpcIsActive 0x0084 /and
     then
       ssNpcDisable 0x0084
@@ -1561,7 +1561,7 @@ script SNIPERACTIVATION
     endif
     if
       cond ssNpcIsDown 0x0085
-      cond ssCond27 0x0085 /not,and
+      cond ssNpcIsInViewCone 0x0085 /not,and
       cond ssNpcIsActive 0x0085 /and
     then
       ssNpcDisable 0x0085
@@ -1569,7 +1569,7 @@ script SNIPERACTIVATION
     endif
     if
       cond ssNpcIsDown 0x0086
-      cond ssCond27 0x0086 /not,and
+      cond ssNpcIsInViewCone 0x0086 /not,and
       cond ssNpcIsActive 0x0086 /and
     then
       ssNpcDisable 0x0086
@@ -1577,7 +1577,7 @@ script SNIPERACTIVATION
     endif
     if
       cond ssNpcIsDown 0x0087
-      cond ssCond27 0x0087 /not,and
+      cond ssNpcIsInViewCone 0x0087 /not,and
       cond ssNpcIsActive 0x0087 /and
     then
       ssNpcDisable 0x0087
@@ -1585,7 +1585,7 @@ script SNIPERACTIVATION
     endif
     if
       cond ssNpcIsDown 0x0088
-      cond ssCond27 0x0088 /not,and
+      cond ssNpcIsInViewCone 0x0088 /not,and
       cond ssNpcIsActive 0x0088 /and
     then
       ssNpcDisable 0x0088
@@ -1593,7 +1593,7 @@ script SNIPERACTIVATION
     endif
     if
       cond ssNpcIsDown 0x0089
-      cond ssCond27 0x0089 /not,and
+      cond ssNpcIsInViewCone 0x0089 /not,and
       cond ssNpcIsActive 0x0089 /and
     then
       ssNpcDisable 0x0089
@@ -2311,187 +2311,187 @@ script FACESWAPPING
   flags 0x00FF0001
   start events +0
   event 1 0x0000
-    ssCmd09 #0 0x0000
-    ssCmd09 #1 0x0001
-    ssCmd09 #2 0x0002
-    ssCmd09 #3 0x0003
-    ssCmd09 #4 0x0004
-    ssCmd09 #5 0x0005
-    ssCmd09 #6 0x0006
-    ssCmd09 #7 0x0007
-    ssCmd09 #8 0x0008
+    ssNpcSetTexture #0 0x0000
+    ssNpcSetTexture #1 0x0001
+    ssNpcSetTexture #2 0x0002
+    ssNpcSetTexture #3 0x0003
+    ssNpcSetTexture #4 0x0004
+    ssNpcSetTexture #5 0x0005
+    ssNpcSetTexture #6 0x0006
+    ssNpcSetTexture #7 0x0007
+    ssNpcSetTexture #8 0x0008
     end
   endevent
   event 6 0x0000
-    ssCmd09 THIS #6
+    ssNpcSetTexture THIS #6
     end
   endevent
   event 6 0x0001
-    ssCmd09 THIS #7
+    ssNpcSetTexture THIS #7
     end
   endevent
   event 6 0x0002
-    ssCmd09 THIS #8
+    ssNpcSetTexture THIS #8
     end
   endevent
   event 6 0x0003
-    ssCmd09 THIS #0
+    ssNpcSetTexture THIS #0
     end
   endevent
   event 6 0x0004
-    ssCmd09 THIS #1
+    ssNpcSetTexture THIS #1
     end
   endevent
   event 6 0x0005
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x0006
-    ssCmd09 THIS #3
+    ssNpcSetTexture THIS #3
     end
   endevent
   event 6 0x0007
-    ssCmd09 THIS #4
+    ssNpcSetTexture THIS #4
     end
   endevent
   event 6 0x0008
-    ssCmd09 THIS #5
+    ssNpcSetTexture THIS #5
     end
   endevent
   event 6 0x0009
-    ssCmd09 THIS #6
+    ssNpcSetTexture THIS #6
     end
   endevent
   event 6 0x000A
-    ssCmd09 THIS #7
+    ssNpcSetTexture THIS #7
     end
   endevent
   event 6 0x000B
-    ssCmd09 THIS #8
+    ssNpcSetTexture THIS #8
     end
   endevent
   event 6 0x000C
-    ssCmd09 THIS #0
+    ssNpcSetTexture THIS #0
     end
   endevent
   event 6 0x000D
-    ssCmd09 THIS #1
+    ssNpcSetTexture THIS #1
     end
   endevent
   event 6 0x000E
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x000F
-    ssCmd09 THIS #3
+    ssNpcSetTexture THIS #3
     end
   endevent
   event 6 0x0010
-    ssCmd09 THIS #4
+    ssNpcSetTexture THIS #4
     end
   endevent
   event 6 0x0011
-    ssCmd09 THIS #5
+    ssNpcSetTexture THIS #5
     end
   endevent
   event 6 0x0012
-    ssCmd09 THIS #6
+    ssNpcSetTexture THIS #6
     end
   endevent
   event 6 0x0013
-    ssCmd09 THIS #7
+    ssNpcSetTexture THIS #7
     end
   endevent
   event 6 0x0014
-    ssCmd09 THIS #8
+    ssNpcSetTexture THIS #8
     end
   endevent
   event 6 0x0015
-    ssCmd09 THIS #0
+    ssNpcSetTexture THIS #0
     end
   endevent
   event 6 0x0016
-    ssCmd09 THIS #1
+    ssNpcSetTexture THIS #1
     end
   endevent
   event 6 0x0017
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x0018
-    ssCmd09 THIS #3
+    ssNpcSetTexture THIS #3
     end
   endevent
   event 6 0x0019
-    ssCmd09 THIS #4
+    ssNpcSetTexture THIS #4
     end
   endevent
   event 6 0x001A
-    ssCmd09 THIS #5
+    ssNpcSetTexture THIS #5
     end
   endevent
   event 6 0x001B
-    ssCmd09 THIS #6
+    ssNpcSetTexture THIS #6
     end
   endevent
   event 6 0x001C
-    ssCmd09 THIS #7
+    ssNpcSetTexture THIS #7
     end
   endevent
   event 6 0x001D
-    ssCmd09 THIS #8
+    ssNpcSetTexture THIS #8
     end
   endevent
   event 6 0x001E
-    ssCmd09 THIS #0
+    ssNpcSetTexture THIS #0
     end
   endevent
   event 6 0x001F
-    ssCmd09 THIS #1
+    ssNpcSetTexture THIS #1
     end
   endevent
   event 6 0x0020
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x0021
-    ssCmd09 THIS #3
+    ssNpcSetTexture THIS #3
     end
   endevent
   event 6 0x0022
-    ssCmd09 THIS #4
+    ssNpcSetTexture THIS #4
     end
   endevent
   event 6 0x0023
-    ssCmd09 THIS #5
+    ssNpcSetTexture THIS #5
     end
   endevent
   event 6 0x0024
-    ssCmd09 THIS #6
+    ssNpcSetTexture THIS #6
     end
   endevent
   event 6 0x0025
-    ssCmd09 THIS #7
+    ssNpcSetTexture THIS #7
     end
   endevent
   event 6 0x0026
-    ssCmd09 THIS #8
+    ssNpcSetTexture THIS #8
     end
   endevent
   event 6 0x0027
-    ssCmd09 THIS #0
+    ssNpcSetTexture THIS #0
     end
   endevent
   event 6 0x0028
-    ssCmd09 THIS #1
+    ssNpcSetTexture THIS #1
     end
   endevent
   event 6 0x0029
-    ssCmd09 THIS #2
+    ssNpcSetTexture THIS #2
     end
   endevent
   event 6 0x002A
-    ssCmd09 THIS #3
+    ssNpcSetTexture THIS #3
     end
   endevent
   leftover 0x00000000

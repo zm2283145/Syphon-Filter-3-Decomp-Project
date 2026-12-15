@@ -28,7 +28,7 @@ extern Face D_80140958[];
 extern SVECTOR D_80140988[][4];
 extern uint8_t D_80122780[1];
 
-void *CollisionBuildFloorQuad(Arg *arg)
+void *iCollisionGobjGetFaceList(Arg *arg)
 {
     auto inline uint32_t testBit(uint32_t *bits, int32_t bit);
     inline uint32_t testBit(uint32_t *bits, int32_t bit)

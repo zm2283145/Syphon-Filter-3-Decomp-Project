@@ -494,6 +494,7 @@ int16_t TerrainGetCollisionSector(uint8_t *gobj)
 
 
 /* SF3 unit: terrain_update_activation | TerrainUpdateActivation */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
 typedef struct SfAsTerr {
@@ -516,7 +517,7 @@ typedef struct SfTuVec {
  * Ported from SF2 TerrainUpdateActivation (src/recovered/terrain_update_activation.c) with SF2's register bindings and
  * asm statements removed and the SF3 additions written as C: a pending VRAM page flag (D_80121F30 -> StreamVramPage(29, 0)),
  * a level-5 camera-position cache at 0x8013A0BC whose hit reuses the current camera sector, the early
- * iSectorPostObjectMessages call when no sector is found, and that call in place of SF2's camera-node message loop.
+ * TerrainDoActionMessages call when no sector is found, and that call in place of SF2's camera-node message loop.
  * KEYS (natural): frame position read through a struct view (the gTUTime store then schedules above the camera stores),
  * 'on' variable for the constant-1 stores and 'changed' tested between force and the sector compare (retail reloads both
  * as constants), the -1 sector store through gCameraArray+416.
@@ -552,7 +553,7 @@ void TerrainUpdateActivation(uint8_t force)
     extern int EGSDisplayGetFuzzyFoggedOutDistance(void);
     extern void ActivateSector(int32_t, uint8_t, uint8_t);
     extern int16_t TerrainGetCollisionSector(uint8_t *);
-    extern void iSectorPostObjectMessages(uint8_t *);
+    extern void TerrainDoActionMessages(uint8_t *);
     extern void FindBadCacheEntries(void);
     extern int FindSectorInNewMap(int16_t, uint8_t *, uint8_t);
     extern void DeactivateSector(int);
@@ -615,7 +616,7 @@ void TerrainUpdateActivation(uint8_t force)
     if (gStreamEnabled) {
         uint8_t mode;
         if (current < 0) {
-            iSectorPostObjectMessages(gCameraArray);
+            TerrainDoActionMessages(gCameraArray);
             return;
         }
         mode = 0;
@@ -707,7 +708,7 @@ void TerrainUpdateActivation(uint8_t force)
                 break;
         }
     }
-    iSectorPostObjectMessages(gCameraArray);
+    TerrainDoActionMessages(gCameraArray);
     if (multi || !force) {
         for (i = 0; i < gSHCount; ++i) {
             Request *req = &gSHArray[i];

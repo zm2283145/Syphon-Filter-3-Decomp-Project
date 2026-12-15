@@ -1,30 +1,32 @@
+#include "sf3/menu_peer_names.h"
+#include "sf3/menu2_names.h"
 /* MENU2.OVL .rdata file offset 0x00008-0x00430 (runtime 0x80146958, 1064 bytes), 32 object(s).
  * Split at the addresses the overlay code references, at pointer targets and at string literals.
  * Names are SF2 SYPHON.MAP / SF2 overlay-data names where the SF2 object aligns uniquely with these
  * bytes, otherwise D_<address> placeholders (authored); <ovl>_<offset> labels code inside the overlay.
  * Element types are storage widths; the original declarations are not reconstructed. */
 
-extern char MenuFunction_00504[];
-extern char MenuFunction_00568[];
-extern char MenuFunction_0070C[];
-extern char MenuFunction_007DC[];
-extern char MenuFunction_00898[];
-extern char MenuFunction_00980[];
-extern char MenuFunction_00BA4[];
-extern char MenuFunction_00CC0[];
-extern char MenuTransform_0628[];
-extern char MenuTransform_068C[];
-extern char MenuTransform_06F0[];
-extern char MenuTransform_07C0[];
-extern char MenuTransform_0834[];
-extern char MenuTransform_0954[];
-extern char MenuTransform_09B4[];
-extern char MenuTransform_0A14[];
-extern char MenuTransform_0A2C[];
-extern char MenuTransform_0A8C[];
-extern char MenuTransform_0AF0[];
-extern char MenuTransform_0C44[];
-extern char MenuTransform_0D2C[];
+extern char iTokyoMapPosition[];
+extern char iTokyoWhichMap[];
+extern char iAfrica2WhichMap[];
+extern char iAfghan2WhichMap[];
+extern char iLondon1WhichMap[];
+extern char iRidgeMapPosition[];
+extern char iTriage2WhichMap[];
+extern char iRidgeWhichMap[];
+extern char iJungleMapPosition[];
+extern char iAfrica1MapPosition[];
+extern char iAfrica2MapPosition[];
+extern char iAfghan2MapPosition[];
+extern char iLondon1MapPosition[];
+extern char iLondon2MapPosition[];
+extern char iLondon3MapPosition[];
+extern char iAfghan1MapPosition[];
+extern char iAfghan3MapPosition[];
+extern char iTriage1MapPosition[];
+extern char iTriage2MapPosition[];
+extern char iSnowcampMapPosition[];
+extern char iSenateMapPosition[];
 extern char menu2_00DF0[];
 extern char menu2_04184[];
 extern char menu2_041A8[];
@@ -144,24 +146,24 @@ const unsigned int D_80146AE8[4] = {
     0x0AF03402, 0x0B607103, 0x00F7BA01, 0x01509C00
 };
 const unsigned int D_80146AF8[76] = {
-    0x00000005, (unsigned int)D_80146990, (unsigned int)MenuFunction_00504, (unsigned int)MenuFunction_00568,
-    0x00000007, (unsigned int)D_801469A4, (unsigned int)MenuTransform_0628, 0x00000000,
+    0x00000005, (unsigned int)D_80146990, (unsigned int)iTokyoMapPosition, (unsigned int)iTokyoWhichMap,
+    0x00000007, (unsigned int)D_801469A4, (unsigned int)iJungleMapPosition, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000006, (unsigned int)D_801469C0, (unsigned int)MenuTransform_068C, 0x00000000,
-    0x00000006, (unsigned int)D_801469D8, (unsigned int)MenuTransform_06F0, (unsigned int)MenuFunction_0070C,
-    0x00000007, (unsigned int)D_801469F0, (unsigned int)MenuTransform_07C0, (unsigned int)MenuFunction_007DC,
-    0x0000000A, (unsigned int)D_80146A0C, (unsigned int)MenuTransform_0834, (unsigned int)MenuFunction_00898,
+    0x00000006, (unsigned int)D_801469C0, (unsigned int)iAfrica1MapPosition, 0x00000000,
+    0x00000006, (unsigned int)D_801469D8, (unsigned int)iAfrica2MapPosition, (unsigned int)iAfrica2WhichMap,
+    0x00000007, (unsigned int)D_801469F0, (unsigned int)iAfghan2MapPosition, (unsigned int)iAfghan2WhichMap,
+    0x0000000A, (unsigned int)D_80146A0C, (unsigned int)iLondon1MapPosition, (unsigned int)iLondon1WhichMap,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000003, (unsigned int)D_80146A34, (unsigned int)MenuTransform_0954, 0x00000000,
-    0x00000004, (unsigned int)D_80146A40, (unsigned int)MenuTransform_09B4, 0x00000000,
-    0x00000009, (unsigned int)D_80146A50, (unsigned int)MenuTransform_0A14, 0x00000000,
-    0x00000002, (unsigned int)D_80146A74, (unsigned int)MenuTransform_0A2C, 0x00000000,
-    0x0000000B, (unsigned int)D_80146A7C, (unsigned int)MenuTransform_0A8C, 0x00000000,
-    0x00000003, (unsigned int)D_80146AA8, (unsigned int)MenuTransform_0AF0, (unsigned int)MenuFunction_00BA4,
-    0x00000006, (unsigned int)D_80146AB4, (unsigned int)MenuTransform_0C44, 0x00000000,
-    0x00000007, (unsigned int)D_80146ACC, (unsigned int)MenuFunction_00980, (unsigned int)MenuFunction_00CC0,
+    0x00000003, (unsigned int)D_80146A34, (unsigned int)iLondon2MapPosition, 0x00000000,
+    0x00000004, (unsigned int)D_80146A40, (unsigned int)iLondon3MapPosition, 0x00000000,
+    0x00000009, (unsigned int)D_80146A50, (unsigned int)iAfghan1MapPosition, 0x00000000,
+    0x00000002, (unsigned int)D_80146A74, (unsigned int)iAfghan3MapPosition, 0x00000000,
+    0x0000000B, (unsigned int)D_80146A7C, (unsigned int)iTriage1MapPosition, 0x00000000,
+    0x00000003, (unsigned int)D_80146AA8, (unsigned int)iTriage2MapPosition, (unsigned int)iTriage2WhichMap,
+    0x00000006, (unsigned int)D_80146AB4, (unsigned int)iSnowcampMapPosition, 0x00000000,
+    0x00000007, (unsigned int)D_80146ACC, (unsigned int)iRidgeMapPosition, (unsigned int)iRidgeWhichMap,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000004, (unsigned int)D_80146AE8, (unsigned int)MenuTransform_0D2C, (unsigned int)menu2_00DF0,
+    0x00000004, (unsigned int)D_80146AE8, (unsigned int)iSenateMapPosition, (unsigned int)menu2_00DF0,
     0x00000000, 0x00000000, 0x00000000, 0x00000000
 };
 const char D_80146C28[12] = "%s    %s";

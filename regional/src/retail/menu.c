@@ -61,11 +61,13 @@ void iMenuTextFinallyHere(void)
 }
 
 /* SF3 unit: menu_joystick | iMenuJoystickHandle */
+#include "sf3/menu_peer_names.h"
+#include "sf3/menu_names.h"
 /* PAL adaptation of src/recovered/menu_i_menu_text_finally_here.c. Address notes refer to the US source. */
 /* SF3 retail BIN/MENU.OVL +0x712C..+0x829C: iMenuJoystickHandle (2,920 bytes), iMenuTextFinallyHere (396), iMenuAllocate (948) and iMenuStart (200), linked as one 4,464-byte .text that is exactly the retail allocation. iMenuJoystickHandle is ported from the SF2 reconstruction (src/recovered/overlay_claude_co1.c, SF2 branch claude/sf2-match-ovl a9e5897, MIT); iMenuTextFinallyHere/iMenuAllocate from SF2 src/recovered/overlay_menu_ovlb7.c and iMenuStart from SF2 src/recovered/overlay_menu_round118.c (zm2283145/Syphon-Filter-2-Decomp-Project, MIT). SF3 copies 776 words from interface offset 0x6C74, sets up 120 strings, places the font at 0x3BA0 and asks query text 76 (SF2: 700, 0x5F9C, 118, 0x3288 and 75). iMenuAllocate is named by its MENU.OVL file offset; it allocates the menu work area, streams the menu HOG block with iMenuTextFinallyHere as the completion callback, and builds the text windows, frame lines and plasma. */
 #include "sf2/recovered.h"
 
-/* SF3 port of SF2 src/recovered/overlay_claude_co1.c (iMenuJoystickHandle, SF2 branch claude/sf2-match-ovl a9e5897). MENU variant: the cheat sequences are only checked with the sound settings at their cheat-entry values (master volume 0 == 127, volume 1 < 2, mono); a hit restores the saved stereo flag and volumes and leaves through iMenuStop. iMenuJoystickHandle: menu joystick handler (pad polling with unplug/replug handling, edge detection, direction dispatch to the mode callbacks, key repeat and the cheat key sequences). Renamed labels: D_8014B0C8->D_8014FB50, D_8014B110->D_8014FB9C, D_8014B114->D_8014FBA0, D_8014B118->D_8014FBA4, D_8014B11A->D_8014FBA6, D_8014B11C->D_8014FBA8, D_8014B11E->D_8014FBAA, D_8014B120->D_8014FBAC, MenuCallee_801434C8->iMenuPopMenu, MenuFunction_03648->MenuActivateCurrent_39B8, MenuFunction_036E4->MenuDeactivateCurrent_3A50, MenuGlobal_8014AEF8->MenuGlobal_8014F980, func_801461A8->func_8014ACFC, iChangeQuery_menu->iChangeQuery, MenuCallee_8014A1AC->iMenuStop, D_8014B0BC->D_8014FB44. */
+/* SF3 port of SF2 src/recovered/overlay_claude_co1.c (iMenuJoystickHandle, SF2 branch claude/sf2-match-ovl a9e5897). MENU variant: the cheat sequences are only checked with the sound settings at their cheat-entry values (master volume 0 == 127, volume 1 < 2, mono); a hit restores the saved stereo flag and volumes and leaves through iMenuStop. iMenuJoystickHandle: menu joystick handler (pad polling with unplug/replug handling, edge detection, direction dispatch to the mode callbacks, key repeat and the cheat key sequences). Renamed labels: D_8014B0C8->D_8014FB50, D_8014B110->D_8014FB9C, D_8014B114->D_8014FBA0, D_8014B118->D_8014FBA4, D_8014B11A->D_8014FBA6, D_8014B11C->D_8014FBA8, D_8014B11E->D_8014FBAA, D_8014B120->D_8014FBAC, MenuCallee_801434C8->iMenuPopMenu, MenuFunction_03648->iMenuCheatRight, MenuFunction_036E4->iMenuCheatLeft, MenuGlobal_8014AEF8->MenuGlobal_8014F980, func_801461A8->func_8014ACFC, iChangeQuery_menu->iChangeQuery, MenuCallee_8014A1AC->iMenuStop, D_8014B0BC->D_8014FB44. */
 /* iMenuJoystickHandle: Menu joystick handler: polls pad 0 (and pad 4 in multiplayer) through EGSDeviceControllerRead, handling unplug/replug, edge-detects new presses against the previous buttons, maps START/SELECT to the menu exit, turns d-pad presses into a direction (1 left, 2 right, 3 up, 4 down), dispatches them to the current menu mode's change callback and per-mode handlers (options, query, screen centering, controller page), confirms through the mode's select callback, runs the key-repeat timers and checks the three cheat key sequences. */
 void iMenuJoystickHandle(void)
 {
@@ -112,11 +114,11 @@ void iMenuJoystickHandle(void)
     extern int16_t D_8014F6CC, D_8014F6CE, palSavedVolume2, D_8014F6D0;
     extern int32_t D_8014FBB0;
     extern void EGSDeviceControllerRead(struct Pad **pad, int32_t port);
-    extern void MenuFunction_06F4C(int32_t port);
+    extern void iMenuQueryJoystickMissing(int32_t port);
     extern void iMenuStop(void);
     extern void iMenuPopMenu(void);
-    extern int32_t MenuActivateCurrent_39B8(void);
-    extern int32_t MenuDeactivateCurrent_3A50(void);
+    extern int32_t iMenuCheatRight(void);
+    extern int32_t iMenuCheatLeft(void);
     extern int32_t iMenuOptionChange(int32_t delta);
     extern void iChangeQuery(int32_t item);
     extern void SysPlaySong(int32_t a, int32_t b, int32_t c, int32_t d);
@@ -139,14 +141,14 @@ void iMenuJoystickHandle(void)
         EGSDeviceControllerRead(&pad, 4);
         if (pad->status == 0xff) {
             if (D_8014FBA0 == 0)
-                MenuFunction_06F4C(1);
+                iMenuQueryJoystickMissing(1);
             D_8014FBA0 |= 2;
         } else if (D_8014FBA0 & 2) {
             if (pad->buttons != 0) {
                 D_8014FBA0 &= ~2;
                 if (D_8014FBA0 == 0)
                     goto restart;
-                MenuFunction_06F4C(0);
+                iMenuQueryJoystickMissing(0);
             }
         } else
             buttons = pad->buttons;
@@ -154,14 +156,14 @@ void iMenuJoystickHandle(void)
     EGSDeviceControllerRead(&pad, 0);
     if (pad->status == 0xff) {
         if (D_8014FBA0 == 0)
-            MenuFunction_06F4C(0);
+            iMenuQueryJoystickMissing(0);
         D_8014FBA0 |= 1;
     } else if (D_8014FBA0 & 1) {
         if (pad->buttons != 0) {
             D_8014FBA0 &= ~1;
             if (D_8014FBA0 == 0)
                 goto restart;
-            MenuFunction_06F4C(1);
+            iMenuQueryJoystickMissing(1);
         }
     }
     if (D_8014FBA0 != 0)
@@ -212,9 +214,9 @@ restart:
         switch (mMenuMode) {
         case 1:
             if (dir == 2)
-                handled = MenuActivateCurrent_39B8();
+                handled = iMenuCheatRight();
             if (dir == 1)
-                handled = MenuDeactivateCurrent_3A50();
+                handled = iMenuCheatLeft();
             break;
         case 3:
             if (dir == 2)
@@ -438,13 +440,14 @@ void MenuExecute(void)
 }
 
 /* SF3 unit: menu_menu_function_05500 | iWeaponLoader */
+#include "sf3/menu_peer_names.h"
 /* PAL adaptation of src/recovered/menu_menu_function_05500.c. Address notes refer to the US source. */
-/* SF3 retail BIN/MENU.OVL +0x56CC: MenuFunction_05500. Ported from the SF2 recovered
+/* SF3 retail BIN/MENU.OVL +0x56CC: iMapLoadingDone. Ported from the SF2 recovered
  * src/recovered/overlay_menu_round75.c (zm2283145/Syphon-Filter-2-Decomp-Project, MIT);
  * name from SF2 (prototype SYPHON.MAP where available). */
 #include "sf2/recovered.h"
 
-/* iWeaponLoader (MENU +0x5264, 492 bytes) and iSetupWeapon (+0x5450, 636 bytes) precede MenuFunction_05500 (+0x56CC, 152 bytes) in this source: the 1,280-byte .text is exactly the retail allocation 0x5264-0x5764. */
+/* iWeaponLoader (MENU +0x5264, 492 bytes) and iSetupWeapon (+0x5450, 636 bytes) precede iMapLoadingDone (+0x56CC, 152 bytes) in this source: the 1,280-byte .text is exactly the retail allocation 0x5264-0x5764. */
 /* SF3 port of SF2 src/recovered/overlay_sweep_round14.c (menu_05098, SF2 637040a). SF3 picture work buffer at MenuGlobal+0x6C74 (SF2 +0x5F9C) and sprite records at +0x1DCCC (SF2 +0x1CFF4) (the +0xCD8 menu-area shift); 40 pictures (SF2 34), special id 0x20 (SF2 0x17), 3000-byte palette copy +0xC20 -> +0x3B00 (SF2 2500, +0xAF0 -> +0x3200). Name from the SF2 SYPHON.MAP (iWeaponLoader). Renamed SF2-address labels: D_8013E6AA->D_80142EAA, D_801424E8->D_80146D08, D_801424F4->D_80146D14, MenuGlobal_80114920->MenuGlobal_80117688, MenuGlobal_8014AC44->MenuGlobal_8014F6C4. */
 /* iWeaponLoader: Chained menu picture loader. For an index below 40 it uploads the picture already streamed into the work buffer (MenuGlobal_80117688+0x6C74) as a texture sprite for slot index, marks the sprite ready and syncs. Unless the abort flag 0x40 is set, it then queues the next picture by name through StreamHogBlock with itself as the completion callback, wrapping to the closing request when the list returns to the first entry. For index 40 and above it copies the buffer into the palette area, runs MenuFunction_00F2C over the 40 entries and sets flag 0x40. */
 void iWeaponLoader(uint32_t index)
@@ -456,7 +459,7 @@ void iWeaponLoader(uint32_t index)
     extern uint16_t D_80142EAA;
     extern struct HogName D_80146D08;
     extern char D_80146D14[];
-    extern int32_t MenuFunction_01F44(int32_t index);
+    extern int32_t iGetWeaponID(int32_t index);
     extern void MenuFunction_05004(int32_t id, char *name);
     extern void MenuFunction_00F2C(int32_t count, uint8_t *dst, uint8_t *src);
     extern void EGSTextureCreate(void *texture);
@@ -473,7 +476,7 @@ void iWeaponLoader(uint32_t index)
 
     if (index < 40) {
         sprite = base + (0x1dccc + SF3_PAL_MENU_DELTA_B) + index * 44;
-        first = MenuFunction_01F44(0);
+        first = iGetWeaponID(0);
         texture[0] = buffer;
         EGSTextureCreate(texture);
         EGSTextureCreateSprite(texture, sprite, POSITION + 0x27, D_80142EAA - 0x56, 0, 0);
@@ -484,7 +487,7 @@ void iWeaponLoader(uint32_t index)
             return;
         index++;
         do {
-            id = MenuFunction_01F44(index);
+            id = iGetWeaponID(index);
             if (id != first) {
                 if (id == 0x20)
                     *(struct HogName *)name = D_80146D08;
@@ -566,8 +569,9 @@ void iDrawInstructions(int32_t first, int32_t second)
 }
 
 /* SF3 unit: menu_menu_open_slots_22a8 | MenuOpenSlots_22A8 */
+#include "sf3/menu_names.h"
 /* PAL adaptation of src/recovered/menu_menu_open_slots_22a8.c. Address notes refer to the US source. */
-/* SF3 retail BIN/MENU.OVL +0x22A8. Name is a guess (no SF1/SF2 counterpart identified). */
+/* SF3 retail BIN/MENU.OVL +0x22A8. */
 #include "sf2/recovered.h"
 
 extern uint8_t *menuState_80117688;
@@ -579,7 +583,7 @@ extern void MenuCallee_21C8(void);
 extern uint8_t MenuCallee_204C(void);
 extern void MenuCallee_0E9C(int32_t a, int32_t b);
 
-void MenuOpenSlots_22A8(void)
+void iExecuteWeapon(void)
 {
     int32_t *slots = (int32_t *)(menuState_80117688 + (15104 + 0x28c));
     int32_t *slot = slots;

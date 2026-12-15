@@ -164,6 +164,7 @@ void iSniperUpdateMode(uint8_t *gobj, int32_t mode)
 }
 
 /* SF3 unit: i_sniper_clear_mode | iSniperClearMode */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
 /* SF3 MAIN 0x80049CB0 (820 bytes). iSniperClearMode: twin of SF2 iSniperClearMode (SF2 0x80048B20, prototype
@@ -197,7 +198,7 @@ void iSniperClearMode(uint8_t *gobj)
     extern void JoystickSetCamtrollerModeGrenade(uint8_t *gobj, int32_t a, int32_t b);
     extern void JoystickSetCamtrollerModeAim(uint8_t *gobj, int32_t a, int32_t b);
     extern void JoystickSetCamtrollerModeLook(uint8_t *gobj, int32_t a, int32_t b);
-    extern void PlayerSniperShoot(uint8_t *gobj);
+    extern void PlayerRecordGrenadeTargetPointUponManualAimRelease(uint8_t *gobj);
     extern void iSniperUpdateMode(uint8_t *gobj, int32_t mode);
     extern uint32_t sfSetMode(uint8_t *iface, int32_t mode) __asm__("InterfaceSetMode");
     uint8_t *state;
@@ -248,7 +249,7 @@ void iSniperClearMode(uint8_t *gobj)
         cleared = 1;
         break;
     case 7:
-        PlayerSniperShoot(gobj);
+        PlayerRecordGrenadeTargetPointUponManualAimRelease(gobj);
     case 8:
         JoystickSetCamtrollerModeGrenade(gobj, 0, 0);
         cleared = 1;
@@ -686,7 +687,7 @@ void SniperGetLineOfSightPoint(uint8_t *gobj, uint8_t *camera, int32_t *out)
 /* SniperCheckLOS (SF3 0x8004AC88): SF2 SniperCheckLOS (SF2 0x80049940, claude/sf2 round 29) adapted to SF3.
  * SF3 changes: player block offsets +24 (camera +248, hits weapon +228, weapon +540, sniper block +536, marker strings
  * +1416/+1420/+1424, scope window records +636/+640); the cast direction is kept in the aim block (+252); after
- * SniperCheckHits the sorted LOS hits are copied (LOSCopySortedHits) and the aim test point (+236) is taken from
+ * SniperCheckHits the sorted LOS hits are copied (LOSInfoCreate) and the aim test point (+236) is taken from
  * losTestHit or the hit position. Field and helper names are authored. */
 typedef struct SfSlVec { int32_t x, y, z, pad; } SfSlVec;
 typedef struct SfSlHit { int32_t pad_00[2]; int32_t kind; int32_t pad_0c; SfSlVec normal; SfSlVec pos; uint8_t pad_30[24]; uint8_t *owner; int16_t *poly; } SfSlHit;
@@ -751,7 +752,7 @@ extern int32_t _LOSPointAlongAngleDirectionYXZ(SfSlRequest *req);
 extern int32_t _LOSPointAlongDirection(SfSlRequest *req);
 extern void AnimateGobjRequestAim(uint8_t *gobj, SfSlVec *point, uint32_t target, uint8_t use_gobj, uint8_t kind, uint8_t request, int32_t data);
 extern void SniperCheckHits(uint8_t *gobj, int32_t weapon);
-extern void LOSCopySortedHits(SfSlAim *aim);
+extern void LOSInfoCreate(SfSlAim *aim);
 extern int32_t TextIsStringShowing(int32_t id);
 extern void TextRemoveString(int32_t id);
 
@@ -840,7 +841,7 @@ void SniperCheckLOS(uint8_t *gobj)
     ai->flags = (ai->flags & ~0x20000) | ((nohit & 1) << 17);
     AnimateGobjRequestAim(gobj, &ai->hit_pos, 0, 0, 0, 0, 7);
     SniperCheckHits(gobj, hits);
-    LOSCopySortedHits(ai);
+    LOSInfoCreate(ai);
     if (losTestHit != 0) {
         ai->test_pos = losTestHit->pos;
     } else {

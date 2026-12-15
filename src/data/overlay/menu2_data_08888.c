@@ -1,3 +1,8 @@
+#ifdef SF_PS1_MATCHING
+#define iExecuteLevel MenuFunction_01D20
+#endif
+#include "sf3/menu_peer_names.h"
+#include "sf3/menu2_names.h"
 /* MENU2.OVL .data file offset 0x08888-0x08D52 (runtime 0x8014F1D8, 1226 bytes), 59 object(s).
  * Split at the addresses the overlay code references, at pointer targets and at string literals.
  * Names are SF2 SYPHON.MAP / SF2 overlay-data names where the SF2 object aligns uniquely with these
@@ -42,24 +47,24 @@ extern char D_8014FB34[];
 extern char D_8014FB38[];
 extern char D_8014FB3C[];
 extern char D_8014FB44[];
-extern char MenuFunction_01BCC[];
-extern char MenuFunction_01CE4[];
-extern char MenuFunction_01D20[];
-extern char MenuFunction_01E68[];
-extern char MenuFunction_01F0C[];
-extern char MenuFunction_021D4[];
-extern char MenuFunction_02210[];
-extern char MenuFunction_02A34[];
-extern char MenuFunction_030C8[];
-extern char MenuFunction_0379C[];
-extern char MenuFunction_03814[];
-extern char MenuFunction_04D58[];
+extern char iExecuteBriefing[];
+extern char iExecuteMain[];
+extern char iExecuteLevel[];
+extern char iExecuteCheat[];
+extern char iExecuteOption[];
+extern char iExecuteCentering[];
+extern char iExecuteWeapon[];
+extern char iChangeQuery[];
+extern char iLeaveOptions[];
+extern char iLeaveSwap[];
+extern char iMenuSetCheat[];
+extern char iSetupCheat[];
 extern char MenuFunction_04E00[];
-extern char MenuFunction_06268[];
-extern char MenuFunction_062FC[];
-extern char MenuFunction_06990[];
-extern char MenuStoreAndBeginMode[];
-extern char Menu_iExecuteQuery[];
+extern char iSetupMapStandin[];
+extern char iInitializeCheat[];
+extern char iCheckForSwappedCD[];
+extern char iStartSwap[];
+extern char iExecuteQuery[];
 extern char iInitializeLevel[];
 extern char iInitializeOption[];
 extern char iLeaveWeapon[];
@@ -178,30 +183,30 @@ unsigned int D_8014F474 = 0x00000003;
 unsigned int D_8014F478 = 0x00000000;
 unsigned int D_8014F47C = 0x00000000;
 unsigned int D_8014F480[6] = {
-    0x00000005, (unsigned int)D_8014F2B4, (unsigned int)MenuFunction_01CE4, 0x00000000,
+    0x00000005, (unsigned int)D_8014F2B4, (unsigned int)iExecuteMain, 0x00000000,
     0x00000000, 0x00000000
 };
 unsigned int D_8014F498[2] = {
     (unsigned int)menu2_02620, 0x00000000
 };
 unsigned int D_8014F4A0[16] = {
-    0x00000000, (unsigned int)D_8014F778, (unsigned int)MenuFunction_01E68, (unsigned int)MenuFunction_04D58,
-    (unsigned int)MenuFunction_062FC, 0x00000000, (unsigned int)MenuFunction_03814, 0x00000000,
-    0x00000013, (unsigned int)D_8014F808, (unsigned int)MenuFunction_01D20, (unsigned int)iInitializeLevel,
+    0x00000000, (unsigned int)D_8014F778, (unsigned int)iExecuteCheat, (unsigned int)iSetupCheat,
+    (unsigned int)iInitializeCheat, 0x00000000, (unsigned int)iMenuSetCheat, 0x00000000,
+    0x00000013, (unsigned int)D_8014F808, (unsigned int)iExecuteLevel, (unsigned int)iInitializeLevel,
     0x00000000, 0x00000000, (unsigned int)iMenuSelectCurrent, 0x00000000
 };
 unsigned int D_8014F4E0[16] = {
-    0x00000007, (unsigned int)D_8014F2F0, (unsigned int)MenuFunction_01F0C, (unsigned int)MenuFunction_04E00,
-    (unsigned int)iInitializeOption, (unsigned int)MenuFunction_030C8, (unsigned int)menu2_03A28, 0x00000000,
+    0x00000007, (unsigned int)D_8014F2F0, (unsigned int)iExecuteOption, (unsigned int)MenuFunction_04E00,
+    (unsigned int)iInitializeOption, (unsigned int)iLeaveOptions, (unsigned int)menu2_03A28, 0x00000000,
     0x0000000F, (unsigned int)D_8014F390, 0x00000000, 0x00000000,
     (unsigned int)menu2_0649C, 0x00000000, (unsigned int)menu2_03F90, 0x00000000
 };
 unsigned int D_8014F520[8] = {
-    0x00000002, (unsigned int)D_8014F448, (unsigned int)Menu_iExecuteQuery, 0x00000000,
-    0x00000000, 0x00000000, (unsigned int)MenuFunction_02A34, 0x00000000
+    0x00000002, (unsigned int)D_8014F448, (unsigned int)iExecuteQuery, 0x00000000,
+    0x00000000, 0x00000000, (unsigned int)iChangeQuery, 0x00000000
 };
 unsigned int D_8014F540[16] = {
-    0x00000000, (unsigned int)&D_8014F1F4, (unsigned int)MenuFunction_02210, (unsigned int)menu2_050AC,
+    0x00000000, (unsigned int)&D_8014F1F4, (unsigned int)iExecuteWeapon, (unsigned int)menu2_050AC,
     0x00000000, (unsigned int)iLeaveWeapon, (unsigned int)menu2_0320C, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, (unsigned int)menu2_054D0,
     0x00000000, (unsigned int)menu2_03424, (unsigned int)menu2_02B38, (unsigned int)menu2_06660
@@ -215,14 +220,14 @@ unsigned int D_8014F5A0[8] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000
 };
 unsigned int D_8014F5C0[32] = {
-    0x00000000, (unsigned int)&D_8014F1F4, (unsigned int)MenuFunction_01BCC, (unsigned int)menu2_06010,
+    0x00000000, (unsigned int)&D_8014F1F4, (unsigned int)iExecuteBriefing, (unsigned int)menu2_06010,
     0x00000000, 0x00000000, (unsigned int)menu2_028CC, 0x00000000,
-    0x00000000, 0x00000000, (unsigned int)MenuFunction_021D4, (unsigned int)menu2_0609C,
+    0x00000000, 0x00000000, (unsigned int)iExecuteCentering, (unsigned int)menu2_0609C,
     0x00000000, (unsigned int)menu2_035E0, (unsigned int)menu2_03204, 0x00000000,
-    0x00000001, (unsigned int)&D_8014F384, 0x00000000, (unsigned int)MenuFunction_06268,
+    0x00000001, (unsigned int)&D_8014F384, 0x00000000, (unsigned int)iSetupMapStandin,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    (unsigned int)MenuStoreAndBeginMode, (unsigned int)MenuFunction_0379C, 0x00000000, (unsigned int)MenuFunction_06990
+    (unsigned int)iStartSwap, (unsigned int)iLeaveSwap, 0x00000000, (unsigned int)iCheckForSwappedCD
 };
 unsigned int D_8014F640[5] = {
     0x01E19A00, 0x20E30000, 0x00000001, 0x00000004,

@@ -1,45 +1,46 @@
 /* SF3 unit: script_flag2_is_set | ssScriptFlag2IsSet */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
-/* SF3-only script condition between ssHARD and ssScriptFlagIsSet: returns the byte at 0x80122278.
- * Function and global names are guesses; the unsized declaration keeps absolute (lui) addressing. */
+/* The unsized declaration keeps the absolute load of the mode byte. */
 extern uint8_t ssScriptFlag2[];
 
-uint32_t ssScriptFlag2IsSet(void)
+uint32_t ssBLUE(void)
 {
     return ssScriptFlag2[0];
 }
 /* SF3 unit: script_flag_is_set | ssScriptFlagIsSet */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
-/* SF3-only script condition between ssHARD and ssNpcIsDown: returns the script byte flag at
- * 0x80122049 (sdata, next to ssLinkedGobjActive). Names are best guesses (no SF2/SF1 counterpart;
- * the 12-byte SF2 prototype SysSoundGetStereoFlag masks the same but SF3's real
- * SysSoundGetStereoFlag is at 0x8008F4A0 beside SysSoundSetStereoFlag). */
-extern uint8_t ssScriptFlag;
+/* The ready flag is separate from the enable flag written by ssTankOp. */
+extern uint8_t ssTankReady;
 
-uint32_t ssScriptFlagIsSet(void)
+uint32_t ssTankIsReady(void)
 {
-    return ssScriptFlag;
+    return ssTankReady;
 }
 /* SF3 unit: script_level_flag_is_set | ssLevelFlagIsSet */
+#include "sf3/main_names.h"
+#ifdef SF_PS1_MATCHING
+#define gCheatInfo ssLevelFlags
+#endif
 #include "sf3/script.h"
 
-/* SF3-only script condition; function and global names are guesses. */
-extern uint32_t ssLevelFlags;
+extern uint32_t gCheatInfo;
 
-uint32_t ssLevelFlagIsSet(uint32_t flag)
+uint32_t ssCheatIsEnabled(uint32_t flag)
 {
-    return (ssLevelFlags & (1 << flag)) != 0;
+    return (gCheatInfo & (1 << flag)) != 0;
 }
 
 /* SF3 unit: script_npc_is_active_flagged | ssNpcIsActiveAndFlagged */
+#include "sf3/main_names.h"
 #include "sf3/script.h"
 
-/* SF3-only script condition; name is a guess. */
 uint8_t ssNpcIsActive(uint16_t index);
 
-uint32_t ssNpcIsActiveAndFlagged(int16_t index)
+uint32_t ssNpcIsInViewCone(int16_t index)
 {
     SfAddress gobj = SS_GOBJ(index);
     uint32_t result = 0;
@@ -54,22 +55,24 @@ uint32_t ssNpcIsActiveAndFlagged(int16_t index)
 
 
 /* SF3 unit: script_gabe_return_saved_point | ssGabeReturnToSavedPoint */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
 /* SF3-only script command after ssGabeTeleport: runs a player routine (0x800491FC, which re-places the
- * player via TerrainZoom/ratan2 from a saved point) on player 0. All names here are guesses. */
+ * player via TerrainZoom/ratan2 from a saved point) on player 0. */
 extern SfAddress gPlayerInfo[];
 void sf3_player_return_to_saved_point(SfAddress player);
 
-void ssGabeReturnToSavedPoint(void)
+void ssGabeTeleportReturn(void)
 {
     sf3_player_return_to_saved_point(gPlayerInfo[0]);
 }
 /* SF3 unit: script_npc_make_cop_alt | ssNpcMakeCopAlerted */
+#include "sf3/main_names.h"
 #include "sf3/script.h"
 
-/* SF3-only variant of ssNpcMakeCop that sets the +0xc bit 14; name is a guess. */
-void ssNpcMakeCopAlerted(int16_t index)
+/* Also set bit 14 of the NPC flags, unlike ssNpcMakeCop. */
+void ssNpcMakeCopMean(int16_t index)
 {
     SfAddress gobj = SS_GOBJ(index);
 
@@ -79,19 +82,19 @@ void ssNpcMakeCopAlerted(int16_t index)
 }
 
 /* SF3 unit: script_controller_vibrate | ssControllerVibrate */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
-/* SF3-only script command (between ssNpcRadarBlink and ssNpcSetAggression): controller vibration.
- * Function name is a guess; EGSDeviceControllerVibrate is the existing SF3 name of the callee. */
-void ssControllerVibrate(void)
+void ssControllerShake(void)
 {
     EGSDeviceControllerVibrate(1, 0, 80, 1);
 }
 /* SF3 unit: script_npc_brightness | ssNpcSetBrightness */
+#include "sf3/main_names.h"
 #include "sf3/script.h"
 
-/* SF3-only script command (model byte +9 = value + 128); name is a guess. */
-void ssNpcSetBrightness(int16_t index, uint8_t value)
+/* The model stores the texture selector biased by 128. */
+void ssNpcSetTexture(int16_t index, uint8_t value)
 {
     *(uint8_t *)(uintptr_t)(SS_GOBJ_FIELD(index, 8u) + 9u) = value + 128;
 }
@@ -110,6 +113,7 @@ void ssGobjSetCollisionValue(uint32_t index, int32_t value)
 }
 
 /* SF3 unit: script_objective_op | ssObjectiveOp */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
 /* SF3 merges the SF2 ssObjective* / ssParameter* script commands into
@@ -132,7 +136,7 @@ extern SfObjectiveWords *gObjectives;
 
 void LevelObjectiveAdd(int16_t objective, int32_t message);
 void LevelMissionFailed(int16_t objective, int32_t message, uint8_t secondary);
-void LevelObjectiveFail(int16_t objective);
+void LevelObjectiveComplete(int16_t objective);
 void ssObjectiveOp(uint16_t operation, int32_t objective)
 {
     if (operation == 0) {
@@ -152,11 +156,12 @@ void ssObjectiveOp(uint16_t operation, int32_t objective)
             gObjectives->failed_08 |= 1u << objective;
         }
     } else if (operation == 4) {
-        LevelObjectiveFail(objective);
+        LevelObjectiveComplete(objective);
     }
 }
 
 /* SF3 unit: script_parameter_op | ssParameterOp */
+#include "sf3/main_names.h"
 #include "sf3/recovered.h"
 
 /* SF3 merges the SF2 ssObjective* / ssParameter* script commands into
@@ -179,7 +184,7 @@ extern SfObjectiveWords *gObjectives;
 
 void LevelObjectiveAdd(int16_t objective, int32_t message);
 void LevelMissionFailed(int16_t objective, int32_t message, uint8_t secondary);
-void LevelObjectiveFail(int16_t objective);
+void LevelObjectiveComplete(int16_t objective);
 void ssParameterOp(uint16_t operation, int32_t parameter)
 {
     if (operation == 0) {
@@ -196,24 +201,25 @@ void ssParameterOp(uint16_t operation, int32_t parameter)
 }
 
 /* SF3 unit: script_linked_gobj_op | ssLinkedGobjOp */
+#include "sf3/main_names.h"
 #include "sf3/script.h"
 
-/* SF3-only script command; function and global names are guesses. */
-extern int16_t ssLinkedGobjA;
-extern int16_t ssLinkedGobjB;
-extern uint8_t ssLinkedGobjActive;
+/* Enable both pieces together, then send the turret its activation message. */
+extern int16_t ssTurretId;
+extern int16_t ssBarrelId;
+extern uint8_t ssTankEnabled;
 
-void ssLinkedGobjOp(uint16_t operation)
+void ssTankOp(uint16_t operation)
 {
     if (operation == 0) {
-        ssLinkedGobjActive = 1;
-        SysPostMessage(16, 5, ssLinkedGobjA, ssLinkedGobjA, 0, 0, 0, 0);
-        SysPostMessage(16, 5, ssLinkedGobjB, ssLinkedGobjB, 0, 0, 0, 0);
-        SysPostMessage(9, 5, ssLinkedGobjA, ssLinkedGobjA, 0, 0, 0, 0);
+        ssTankEnabled = 1;
+        SysPostMessage(16, 5, ssTurretId, ssTurretId, 0, 0, 0, 0);
+        SysPostMessage(16, 5, ssBarrelId, ssBarrelId, 0, 0, 0, 0);
+        SysPostMessage(9, 5, ssTurretId, ssTurretId, 0, 0, 0, 0);
     } else if (operation == 1) {
-        ssLinkedGobjActive = 0;
+        ssTankEnabled = 0;
     } else if (operation == 2) {
-        SysPostMessage(6, 5, ssLinkedGobjA, ssLinkedGobjA, 0, 0, 0, 0);
+        SysPostMessage(6, 5, ssTurretId, ssTurretId, 0, 0, 0, 0);
     }
 }
 

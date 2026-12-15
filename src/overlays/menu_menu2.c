@@ -1,4 +1,5 @@
 /* SF3 unit: menu_peer_0458 | MenuFunction_00458 */
+#include "sf3/menu_peer_names.h"
 #include "sf3/recovered.h"
 
 extern void MenuCallee_8008FFC4(uint32_t mode);
@@ -6,7 +7,7 @@ extern void MenuCallee_8008FCD8(uint32_t mode, uint32_t value);
 extern uint8_t MenuCallee_80090028(void);
 extern void MenuCallee_800907A4(void);
 
-void MenuFunction_00458(void)
+void iMenuVolumeMusicStop(void)
 {
     MenuCallee_8008FFC4(1);
     MenuCallee_8008FCD8(1, 27);
@@ -15,10 +16,11 @@ void MenuFunction_00458(void)
 }
 
 /* SF3 unit: menu_peer_0b80 | MenuFunction_00B80 */
+#include "sf3/menu_peer_names.h"
 #include "sf3/recovered.h"
 
 #ifdef SF_PS1_MATCHING
-#define MenuCurrentMapSection MenuFunction_00B80
+#define iCrawlWhichMap MenuFunction_00B80
 #define menuPlayerActor menuState_00B80
 #endif
 
@@ -29,7 +31,7 @@ typedef struct MenuMapActor {
 
 extern SfAddress menuPlayerActor;
 
-int32_t MenuCurrentMapSection(void)
+int32_t iCrawlWhichMap(void)
 {
     const MenuMapActor *actor = (const MenuMapActor *)(uintptr_t)menuPlayerActor;
     SfAddress bits = actor->flags;
@@ -51,9 +53,10 @@ int32_t MenuCurrentMapSection(void)
 }
 
 /* SF3 unit: menu_transform_0628 | MenuTransform_0628 */
+#include "sf3/menu_peer_names.h"
 #include "sf3/recovered.h"
 
-int32_t MenuTransform_0628(const int32_t *input, uint32_t *output)
+int32_t iJungleMapPosition(const int32_t *input, uint32_t *output)
 {
     int32_t x = input[0] / 129 - 27;
     int32_t y = input[2] / -127 - 47;
@@ -62,9 +65,10 @@ int32_t MenuTransform_0628(const int32_t *input, uint32_t *output)
 }
 
 /* SF3 unit: menu_transform_068c | MenuTransform_068C */
+#include "sf3/menu_peer_names.h"
 #include "sf3/recovered.h"
 
-int32_t MenuTransform_068C(const int32_t *input, uint32_t *output)
+int32_t iAfrica1MapPosition(const int32_t *input, uint32_t *output)
 {
     int32_t x = input[0] / 186 - 1;
     int32_t y = input[2] / -182 + 12;
@@ -73,9 +77,10 @@ int32_t MenuTransform_068C(const int32_t *input, uint32_t *output)
 }
 
 /* SF3 unit: menu_transform_06f0 | MenuTransform_06F0 */
+#include "sf3/menu_peer_names.h"
 #include "sf3/recovered.h"
 
-int32_t MenuTransform_06F0(const int32_t *input, uint32_t *output)
+int32_t iAfrica2MapPosition(const int32_t *input, uint32_t *output)
 {
     int32_t x = input[0] / 185;
     int32_t y = input[2] / -188 + 11;
@@ -84,9 +89,10 @@ int32_t MenuTransform_06F0(const int32_t *input, uint32_t *output)
 }
 
 /* SF3 unit: menu_transform_07c0 | MenuTransform_07C0 */
+#include "sf3/menu_peer_names.h"
 #include "sf3/recovered.h"
 
-int32_t MenuTransform_07C0(const int32_t *input, uint32_t *output)
+int32_t iAfghan2MapPosition(const int32_t *input, uint32_t *output)
 {
     int32_t x = input[0] / 51 - 51;
     int32_t y = input[2] / -52 - 8;
@@ -95,9 +101,10 @@ int32_t MenuTransform_07C0(const int32_t *input, uint32_t *output)
 }
 
 /* SF3 unit: menu_transform_0954 | MenuTransform_0954 */
+#include "sf3/menu_peer_names.h"
 #include "sf3/recovered.h"
 
-int32_t MenuTransform_0954(const int32_t *input, uint32_t *output)
+int32_t iLondon2MapPosition(const int32_t *input, uint32_t *output)
 {
     int32_t x = input[0] / 119 - 33;
     int32_t y = input[2] / -115 + 35;
@@ -106,9 +113,10 @@ int32_t MenuTransform_0954(const int32_t *input, uint32_t *output)
 }
 
 /* SF3 unit: menu_transform_09b4 | MenuTransform_09B4 */
+#include "sf3/menu_peer_names.h"
 #include "sf3/recovered.h"
 
-int32_t MenuTransform_09B4(const int32_t *input, uint32_t *output)
+int32_t iLondon3MapPosition(const int32_t *input, uint32_t *output)
 {
     int32_t x = input[0] / 104 - 199;
     int32_t y = input[2] / -103 + 154;
@@ -117,9 +125,10 @@ int32_t MenuTransform_09B4(const int32_t *input, uint32_t *output)
 }
 
 /* SF3 unit: menu_transform_0a14 | MenuTransform_0A14 */
+#include "sf3/menu_peer_names.h"
 #include "sf3/recovered.h"
 
-int32_t MenuTransform_0A14(const int32_t *input, uint32_t *output)
+int32_t iAfghan1MapPosition(const int32_t *input, uint32_t *output)
 {
     int32_t low = input[2] / 175 - 13;
     int32_t high = input[0] / 197 - 4;
@@ -128,9 +137,10 @@ int32_t MenuTransform_0A14(const int32_t *input, uint32_t *output)
 }
 
 /* SF3 unit: menu_transform_0c44 | MenuTransform_0C44 */
+#include "sf3/menu_peer_names.h"
 #include "sf3/recovered.h"
 
-int32_t MenuTransform_0C44(const int32_t *input, uint32_t *output)
+int32_t iSnowcampMapPosition(const int32_t *input, uint32_t *output)
 {
     int32_t low = input[0] / 155 + 65;
     int32_t high = input[2] / -153 + 53;
@@ -139,9 +149,10 @@ int32_t MenuTransform_0C44(const int32_t *input, uint32_t *output)
 }
 
 /* SF3 unit: menu_peer_0980 | MenuFunction_00980 */
+#include "sf3/menu_peer_names.h"
 #include "sf3/recovered.h"
 
-int32_t MenuFunction_00980(const int32_t *input, uint32_t *output)
+int32_t iRidgeMapPosition(const int32_t *input, uint32_t *output)
 {
     int32_t x = input[0] / 87 - 18;
     int32_t y = input[2] / -86 - 76;
@@ -150,18 +161,20 @@ int32_t MenuFunction_00980(const int32_t *input, uint32_t *output)
 }
 
 /* SF3 unit: menu_peer_0eec | MenuFunction_00EEC */
+#include "sf3/menu_peer_names.h"
 #include "sf3/recovered.h"
 
 extern void MenuCallee_801479A8(int32_t left, int32_t top,
                                 int32_t right, int32_t bottom);
 
-void MenuFunction_00EEC(const int16_t *rect)
+void iSetStandardTargetRect(const int16_t *rect)
 {
     MenuCallee_801479A8(rect[0] - 3, rect[1] - 4,
                         rect[2] + 6, rect[3] + 8);
 }
 
 /* SF3 unit: menu_peer_14d4 | MenuFunction_014D4 */
+#include "sf3/menu_peer_names.h"
 #include "sf3/recovered.h"
 
 extern void MenuCallee_14D4_A(void);
@@ -172,7 +185,7 @@ extern void MenuCallee_14D4_E(void);
 extern void MenuCallee_14D4_F(int32_t id, uint32_t a, uint32_t b);
 extern int16_t menuId_14D4;
 
-void MenuFunction_014D4(int32_t enabled)
+void iMenuRestartLevel(int32_t enabled)
 {
     if (enabled) {
         MenuCallee_14D4_A();
@@ -185,12 +198,13 @@ void MenuFunction_014D4(int32_t enabled)
 }
 
 /* SF3 unit: menu_peer_1634 | MenuFunction_01634 */
+#include "sf3/menu_peer_names.h"
 #include "sf3/recovered.h"
 
 extern SfAddress menuPointerTable_8014FF60[];
 extern void MenuCallee_801480DC(SfAddress value);
 
-void MenuFunction_01634(int32_t index)
+void iMenuQuery(int32_t index)
 {
     MenuCallee_801480DC(menuPointerTable_8014FF60[index]);
 }
@@ -277,17 +291,19 @@ void iMenuDeleteSlider(uint8_t *widget)
 }
 
 /* SF3 unit: menu_peer_1bcc | MenuFunction_01BCC */
+#include "sf3/menu_peer_names.h"
 #include "sf3/recovered.h"
 
 extern uint32_t menuWord_8014F6C0;
 extern void MenuCallee_801492B4(uint32_t value);
 
-void MenuFunction_01BCC(void)
+void iExecuteBriefing(void)
 {
     MenuCallee_801492B4(menuWord_8014F6C0 + 1);
 }
 
 /* SF3 unit: menu_peer_1bf4 | MenuFunction_01BF4 */
+#include "sf3/menu_peer_names.h"
 #include "sf3/recovered.h"
 
 extern uint32_t menuWord_8012238C;
@@ -295,7 +311,7 @@ extern void MenuCallee_8014EBEC(void);
 extern void MenuCallee_800137C8(void *callback, uint32_t a, uint32_t b);
 extern void MenuCallback_8002E24C(void);
 
-void MenuFunction_01BF4(void)
+void iDoEndLevelCheat(void)
 {
     menuWord_8012238C = 1;
     MenuCallee_8014EBEC();
@@ -304,24 +320,28 @@ void MenuFunction_01BF4(void)
 
 /* SF3 unit: menu_peer_1d20 | MenuFunction_01D20 */
 #include "sf3/recovered.h"
+#ifdef SF_PS1_MATCHING
+#define iExecuteLevel MenuFunction_01D20
+#endif
 
 extern void MenuCallee_80147E20(uint32_t value);
 extern void MenuCallee_801479A8(uint32_t a, uint32_t b,
                                 uint32_t c, uint32_t d);
 
-void MenuFunction_01D20(void)
+void iExecuteLevel(void)
 {
     MenuCallee_80147E20(13);
     MenuCallee_801479A8(0, 0, 0, 0);
 }
 
 /* SF3 unit: menu_peer_1f44 | MenuFunction_01F44 */
+#include "sf3/menu_peer_names.h"
 #include "sf3/recovered.h"
 
 extern SfAddress menuState_1F44;
 extern int32_t MenuCallee_1F44(SfAddress state, int32_t previous);
 
-int32_t MenuFunction_01F44(int32_t count)
+int32_t iGetWeaponID(int32_t count)
 {
     int32_t previous = 0;
     SfAddress state = menuState_1F44;
@@ -331,6 +351,7 @@ int32_t MenuFunction_01F44(int32_t count)
 }
 
 /* SF3 unit: menu_execute_query | Menu_iExecuteQuery */
+#include "sf3/menu_peer_names.h"
 #include "sf3/recovered.h"
 
 extern int32_t menuQuerySaved;
@@ -338,7 +359,7 @@ extern uint32_t menuQueryMode;
 extern SfAddress menuQueryCallback;
 extern void menuQueryPrepare(void);
 
-void Menu_iExecuteQuery(void)
+void iExecuteQuery(void)
 {
     int32_t saved;
     uint32_t mode;
@@ -366,13 +387,14 @@ saved_mode:
 }
 
 /* SF3 unit: menu_peer_21d4 | MenuFunction_021D4 */
+#include "sf3/menu_peer_names.h"
 #include "sf3/recovered.h"
 
 extern uint16_t menuSourcePair_80121ACC[2];
 extern uint16_t menuDestinationPair_8014F6C0[2];
 extern void MenuCallee_80147F24(void);
 
-void MenuFunction_021D4(void)
+void iExecuteCentering(void)
 {
     menuDestinationPair_8014F6C0[0] = menuSourcePair_80121ACC[0];
     menuDestinationPair_8014F6C0[1] = menuSourcePair_80121ACC[1];
@@ -380,6 +402,7 @@ void MenuFunction_021D4(void)
 }
 
 /* SF3 unit: menu_empty_mode_callback | MenuFunction_0329C */
+#include "sf3/menu_peer_names.h"
 /* MENU +0x329C and MENU2 +0x3204: independent empty enter callbacks
  * selected through the mode tables at +0x91AC/+0x8CA8. iMenuSetMenu
  * passes a mode argument and ignores returns. The neutral offset name
@@ -388,17 +411,18 @@ void MenuFunction_021D4(void)
  * table entries and complete preceding native boundaries do. */
 #include <stdint.h>
 
-void MenuFunction_0329C(int32_t mode)
+void iChangeVertCentering(int32_t mode)
 {
 }
 
 /* SF3 unit: menu_peer_30c8 | MenuFunction_030C8 */
+#include "sf3/menu_peer_names.h"
 #include "sf3/recovered.h"
 
 extern SfAddress menuHeap_30C8;
 extern void MenuCallee_30C8(void *slot);
 
-void MenuFunction_030C8(void)
+void iLeaveOptions(void)
 {
     uint8_t *slot = (uint8_t *)(uintptr_t)(menuHeap_30C8 + 0x6C74);
     int32_t index;
@@ -407,6 +431,7 @@ void MenuFunction_030C8(void)
 }
 
 /* SF3 unit: menu_peer_3a6c | MenuFunction_03A6C */
+#include "sf3/menu_peer_names.h"
 #include "sf3/recovered.h"
 
 extern void MenuCallee_8008FFC4(uint32_t mode);
@@ -414,7 +439,7 @@ extern void MenuCallee_8008FCD8(uint32_t mode, uint32_t value);
 extern uint8_t MenuCallee_80090028(void);
 extern void MenuCallee_800907A4(void);
 
-void MenuFunction_03A6C(void)
+void iMenuVolumeMusic(void)
 {
     MenuCallee_8008FFC4(0);
     MenuCallee_8008FCD8(1, 27);
@@ -758,6 +783,7 @@ found_extension:
 }
 
 /* SF3 unit: menu_store_and_start | MenuStoreAndBeginMode */
+#include "sf3/menu_peer_names.h"
 #include "sf3/recovered.h"
 
 extern uint32_t menuSelectedWord;
@@ -765,7 +791,7 @@ extern uint32_t menuSavedWord;
 extern void menuApplyOption(int32_t option, int32_t extra);
 extern void menuBeginMode(int32_t mode, int32_t count);
 
-void MenuStoreAndBeginMode(void)
+void iStartSwap(void)
 {
     menuSavedWord = menuSelectedWord;
     menuApplyOption(0, 0);
@@ -773,12 +799,13 @@ void MenuStoreAndBeginMode(void)
 }
 
 /* SF3 unit: menu_peer_6f4c | MenuFunction_06F4C */
+#include "sf3/menu_peer_names.h"
 #include "sf3/recovered.h"
 
 extern void MenuCallee_801481E0(void *field, uint32_t a,
                                 uint32_t b, uint32_t c);
 
-void MenuFunction_06F4C(uint8_t *object)
+void iMenuQueryJoystickMissing(uint8_t *object)
 {
     MenuCallee_801481E0(object + 0x49, 0, 0, 0);
 }
