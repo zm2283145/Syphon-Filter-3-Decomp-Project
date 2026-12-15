@@ -29,6 +29,8 @@ def check_switch(row, obj, linked, entries):
         "iCardCheckError": (*range(0, 28, 4), *range(32, 60, 4)),
         "TitleFunction_02D98": range(0, 32, 4), "Title2Function_03D3C": range(0, 32, 4),
         "TitleFunction_056AC": range(0, 36, 4), "iLoadTitleSprites": range(0, 24, 4),
+        "Title2Function_01C0C": range(0, 48, 4), "Title2Function_08104": range(0, 36, 4),
+        "iModifyMpMain": range(0, 24, 4),
     }[row["function"]]
     size = offsets[-1] + 4
     raw, = [s["data"] for s in obj["sections"] if s["name"] == ".rodata"]
@@ -49,15 +51,17 @@ def check_switch(row, obj, linked, entries):
                     or delta or struct.unpack_from("<I", data, pos)[0] != target):
                 raise ValueError("Invalid title sprite name pointer")
             continue
+        # The second function in this shared object emits the switch.
+        lo, hi = (276, 688) if row["function"] == "iModifyMpMain" else (0, row["size"])
         if (info & 255 != 2 or symbol["type"] != 3 or obj["sections"][symbol["section"]]["name"] != ".text"
-                or delta % 4 or delta >= row["size"]
+                or delta % 4 or not lo <= delta < hi
                 or struct.unpack_from("<I", data, pos)[0] != row["address"] + delta):
             raise ValueError("Invalid card switch target")
     return size
 
 
 def pointer_leaves(bank, objects, inputs):
-    """Retain the query pointer and TITLE's four relocated movie descriptors."""
+    """Check the original query, movie and multiplayer settings pointers."""
     from combined_link import BUILD, Object
 
     name = {"TITLE": "D_80156DE8", "TITLE2": "D_8015C6B8"}[bank]
@@ -68,6 +72,13 @@ def pointer_leaves(bank, objects, inputs):
     if bank == "TITLE":
         pointers.update({"D_80156EEC": ("D_80156E5C", "D_80156E74"),
                          "D_80156EF4": ("D_80156E8C",), "D_80156EF8": ("D_80156EBC",)})
+    else:
+        pointers.update({
+            "D_8015C758": ("D_80150AD0", "D_80150AC4", "D_80150ABC", "D_80150AB4", "D_80150AA8"),
+            "D_8015C770": ("D_8013C42C",), "D_8015C774": ("D_8013C404",),
+            "D_8015C778": ("D_8015E738",), "D_8015C77C": ("D_8015E7A4",),
+            "D_8015C780": ("D_8015E7E8",), "D_8015C784": ("D_8015E7D4",),
+        })
     leaves = []
     for symbol, targets in pointers.items():
         address = owner.exports[symbol]

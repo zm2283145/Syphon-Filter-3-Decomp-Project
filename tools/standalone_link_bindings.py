@@ -12,6 +12,8 @@ MAIN_MP_FIELDS = {"gMpGameInfo": {
     "gGameOptionFlags": 8, "D_8012D6F8": 0x4C, "mpOptionIndex_8012D738": 140,
     # iLoadSettingsComplete copies ten five-byte rows at +8 from this view.
     "gControllerSettings": 0x88,
+    "D_8012D6F0": 0x44, "D_8012D739": 0x8D, "D_8012D73A": 0x8E,
+    "D_8012D73B": 0x8F, "D_8012D73C": 0x90,
 }}
 
 RUNTIME = {
@@ -39,6 +41,7 @@ RUNTIME = {
         # The cold save path pushes modes 0, 8, 13 and 2.
         "mTitleModeStack": (0x8015E590, 4 * 4),
         "mFilenameLetters": (0x8015E0B8, 8 * 4),
+        "D_8015E0D8": (0x8015E0D8, 19 * 12),
         "mTitleSelectionCorners": (0x8015E2D8, 2 * 32),
         "mTitleSelection": (0x8015E5C0, 6 * 8),
         "D_8015D228": (0x8015D228, 1296),
@@ -82,9 +85,8 @@ def query_text_fields(bank, runtime):
     if runtime.get(table) != (0x8015E708, 156 * 4):
         raise ValueError("Invalid title text pointer table")
     prefix = {"TITLE": "titleWindow", "TITLE2": "title2QueryText"}[bank]
-    indices = (108, 116, 117, 118, 155)
-    if bank == "TITLE":
-        indices += (5, 7, 8, 10, 78, 85, 95, 106, 121, 122, 123, 124, 128, 129, 131, 153, 154)
+    indices = (5, 7, 8, 10, 78, 85, 95, 106, 108, 116, 117, 118, 122, 123, 124, 128, 129, 153, 154, 155)
+    indices += (121, 131) if bank == "TITLE" else (11, 12, 39, 51, 56, 62, 63, 152)
     return {table: {**{f"D_{0x8015E708 + i * 4:08X}": i * 4 for i in indices},
                     "D_8015E72C": 9 * 4, "mStrings": 27 * 4,
                     prefix + "_8015E8E8": 120 * 4, "D_8015E910": 130 * 4,
@@ -345,6 +347,20 @@ ALIASES = {
         "Title2Native_80015D50": "EGSDisplayPacketAreaFree", "mMpArenasUnlocked": "D_8015C794",
         "title2OperationFail_8015CCE0": "D_8015CCE0", "title2OperationDone_8015CCDC": "D_8015CCDC",
         "title2SaveName_80150ED4": "D_80150ED4",
+        "D_8012D734": "gControllerSettings", "D_8012D6B4": "gGameOptionFlags",
+        "D_8015E5B8": "mSettingsExist", "MenuSource_8013C3B8": "D_8013C3B8",
+        "titleLevelStartState": "gSaveContinueFlag", "titleFinishLevelSelection": "iKillCursor",
+        "title2Silent_8015E580": "mNewMenu", "title2Byte_80122374": "gMultiPlayerFlag",
+        "title2Byte_80122388": "gDifficultyHard", "title2Byte_80121B76": "titleHalf_80121B76",
+        "MenuCallee_8008F4F4": "SysSoundGetMasterVolume", "D_801223B8": "gSystemTick",
+        "storedLayout": "D_8015C76C", "previousCheats": "D_8015C7A0",
+        "gSettings": "D_8012D6F0", "gSettings_8012D6F8": "D_8012D6F8",
+        "title2Option_8012D739": "D_8012D739", "title2Option_8012D73A": "D_8012D73A",
+        "title2Option_8012D73B": "D_8012D73B",
+        "selectedController": "D_80121B70", "selectedLayout": "D_80121B72",
+        "applyLayout": "D_80121B74", "title2ContextWord_8015D1FC": "D_8015D1FC",
+        "Title2Callee_5A98": "Title2Function_05A98", "title_01718": "Title2Function_01C0C",
+        "sf_elevator_door_info_npc": "gControllerSettings", "mTitleMpMode": "D_8015D110",
         "Title2Native_80101E50": "memcmp", "Title2Check_2C08": "Title2CardCheck_2C08",
         "Title2QueryCallback_27E0": "Title2SaveFinished_27E0", "title2Word_8015CCC8": "D_8015CCC8",
         "Title2Native_800B0B88": "SaveVerifyData", "Title2Native_800B0BE0": "SaveMemoryCardLoaded",

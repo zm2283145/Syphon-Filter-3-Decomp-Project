@@ -1,4 +1,4 @@
-"""Reassemble TITLE's two read-only units without duplicating compiler tables."""
+"""Reassemble both title banks' read-only units without duplicating compiler tables."""
 import hashlib
 import struct
 
@@ -7,13 +7,22 @@ from elf32 import read_elf, write_data_elf
 from title_card_start import _relocs
 
 
-TABLES = {
+TABLES = {"TITLE": {
     "TitleRdata_00008": (0x80150BE8, 0x80150D70, 0x80150DB0, 0x80150E20),
     "TitleRdata_00538": (0x80150E88,),
+}, "TITLE2": {
+    "Title2Rdata_00008": (0x80150E88, 0x80150F00, 0x80151088, 0x801510C8, 0x80151260, 0x801512B0),
+}}
+
+# TITLE2 stores these pointers in the data object, not in a code object's switch.
+VECTORS = {
+    0x8015112C: (0x801510F0, 0x801510F8, 0x80151104, 0x80151110, 0x80151120),
+    0x80151284: (0x8015C790, 0x801511CC, 0x8010F608),
+    0x80151298: (0x8015C798, 0x801511CC, 0x8015C6BC),
 }
 
 
-def _literal(owner, raw, start, end):
+def _literal(owner, raw, start, end, refs):
     from combined_link import BUILD, Object
 
     offset = start - owner.start
@@ -22,28 +31,39 @@ def _literal(owner, raw, start, end):
     first = next((k for k, a in exports.items() if a == start), f"title_literal_{start:X}")
     exports[first] = start
     path = BUILD / "sdk" / f"title_literal_{start:X}.o"
-    write_data_elf(path, raw[offset:offset + size], first)
+    write_data_elf(path, raw[offset:offset + size], first, relocations=refs)
     args = ["mipsel-linux-gnu-objcopy", "--rename-section", ".data=.rodata,alloc,load,readonly,data,contents"]
     for name, address in exports.items():
         if name != first:
             args.extend(["--add-symbol", f"{name}=.rodata:{address - start},global,object"])
     linux_run([*args, path.relative_to(ROOT).as_posix()])
-    return Object(path, ".rodata", start, size, [], exports, {})
+    if _relocs(read_elf(path), ".rel.rodata") != [(p, 2, n) for p, n in refs]:
+        raise ValueError("Changed title literal relocations")
+    imports = {n: int(n[2:], 16) for _, n in refs}
+    return Object(path, ".rodata", start, size, [], exports, imports)
 
 
-def prepare(objects):
+def prepare(bank, objects):
     """Compare the aggregate's named targets to the compiler's section-relative cases."""
     from combined_link import Table
 
     result = list(objects)
     fragments = []
-    for key, starts in TABLES.items():
+    for key, starts in TABLES[bank].items():
         owner, = [o for o in objects if any(u.get("object") == key for u in o.units)]
         unit, = owner.units
         result.remove(owner)
         elf = read_elf(owner.path)
         raw, = [s["data"] for s in elf["sections"] if s["name"] == ".rodata"]
-        expected = []
+        vectors = []
+        if bank == "TITLE2":
+            for address, targets in VECTORS.items():
+                for i, target in enumerate(targets):
+                    name = f"D_{target:08X}"
+                    if owner.exports.get(name, owner.imports.get(name)) != target:
+                        raise ValueError("Incorrect TITLE2 vector target")
+                    vectors.append((address + 4 * i - owner.start, 2, name))
+        expected = list(vectors)
         cursor = owner.start
         spans = []
         for start in starts:
@@ -56,7 +76,7 @@ def prepare(objects):
             for pos, kind, name in _relocs(compiled, ".rel.rodata"):
                 if not name:
                     target = code.start + struct.unpack_from("<I", payload, pos)[0]
-                    name = f"title_{target - 0x80150950:05X}"
+                    name = f"{bank.lower()}_{target - 0x80150950:05X}"
                     if owner.imports.get(name) != target:
                         raise ValueError("TITLE case label differs from compiler target")
                 expected.append((start + pos - owner.start, kind, name))
@@ -64,13 +84,20 @@ def prepare(objects):
                 spans.append((cursor, start))
             table.owner = unit
             cursor = start + table.size
-        if (_relocs(elf, ".rel.rodata") != expected
+        if (_relocs(elf, ".rel.rodata") != sorted(expected)
                 or any(raw[pos:pos + 4] != bytes(4) for pos, _, _ in expected)):
             raise ValueError("Incorrect TITLE aggregate relocations")
         if cursor < owner.start + owner.size:
             spans.append((cursor, owner.start + owner.size))
-        for start, end in spans:
-            result.append(_literal(owner, raw, start, end))
-            digest = hashlib.sha256(raw[start - owner.start:end - owner.start]).hexdigest()
-            fragments.append(Table(start, end - start, unit, digest))
+        for lo, hi in spans:
+            # Separate the sprite vector from the strings it references.
+            cuts = [lo, *([0x8015112C] if lo < 0x8015112C < hi else []), hi]
+            for start, end in zip(cuts, cuts[1:]):
+                refs = [(owner.start + p - start, n) for p, _, n in vectors if start <= owner.start + p < end]
+                result.append(_literal(owner, raw, start, end, refs))
+                payload = bytearray(raw[start - owner.start:end - owner.start])
+                for pos, name in refs:
+                    struct.pack_into("<I", payload, pos, int(name[2:], 16))
+                digest = hashlib.sha256(payload).hexdigest()
+                fragments.append(Table(start, end - start, unit, digest))
     return result, fragments

@@ -91,10 +91,15 @@ class CombinedLinkTests(unittest.TestCase):
             fields = query_text_fields(bank, storage)["D_8015E708"]
             extra = {"D_8015E71C": 20, "D_8015E724": 28, "D_8015E728": 32, "D_8015E730": 40,
                      "D_8015E840": 312, "D_8015E85C": 340, "D_8015E884": 380,
-                     "D_8015E8B0": 424, "D_8015E8EC": 484, "D_8015E8F0": 488,
+                     "D_8015E8B0": 424, "D_8015E8F0": 488,
                      "D_8015E8F4": 492, "D_8015E8F8": 496, "D_8015E908": 512,
-                     "D_8015E90C": 516, "D_8015E914": 524, "D_8015E96C": 612,
-                     "D_8015E970": 616} if bank == "TITLE" else {}
+                     "D_8015E90C": 516, "D_8015E96C": 612, "D_8015E970": 616}
+            if bank == "TITLE":
+                extra.update({"D_8015E8EC": 484, "D_8015E914": 524})
+            else:
+                extra.update({"D_8015E734": 44, "D_8015E738": 48, "D_8015E7A4": 156,
+                              "D_8015E7D4": 204, "D_8015E7E8": 224, "D_8015E800": 248,
+                              "D_8015E804": 252, "D_8015E968": 608})
             self.assertEqual(fields, {**extra, "D_8015E8B8": 432, "D_8015E8D8": 464, "D_8015E8DC": 468,
                                       "D_8015E8E0": 472, "D_8015E974": 620,
                                       "D_8015E72C": 36, "mStrings": 108,
@@ -249,6 +254,23 @@ class CombinedLinkTests(unittest.TestCase):
         source["sections"][1]["data"] = struct.pack("<I", 384) + raw[4:]
         with self.assertRaisesRegex(ValueError, "switch target"):
             check_switch(row, source, linked, entries)
+
+    def test_title2_grouped_switch_targets_only_the_second_function(self):
+        from title_card_start import check_switch
+        entries = [(i, 2) for i in range(0, 24, 4)]
+        for offset in (272, 276, 684, 688):
+            raw = struct.pack("<6I", *([offset] * 6))
+            data = struct.pack("<6I", *([0x8015B3E0 + offset] * 6))
+            row = dict(function="iModifyMpMain", address=0x8015B3E0, size=276,
+                       rdata_address="801512B0", rdata_sha256=hashlib.sha256(data).hexdigest())
+            source = dict(sections=[dict(name=".text"), dict(name=".rodata", data=raw)],
+                          symbols=[dict(type=3, section=0)])
+            linked = dict(sections=[dict(name=".rdata", address=0x801512B0, data=data)])
+            if 276 <= offset < 688:
+                self.assertEqual(check_switch(row, source, linked, entries), 24)
+            else:
+                with self.assertRaisesRegex(ValueError, "switch target"):
+                    check_switch(row, source, linked, entries)
 
     def test_normalization_shared_entry_requires_original_export(self):
         defs = {1: ("VectorNormalSS", 61442, 208)}

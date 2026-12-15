@@ -756,7 +756,7 @@ RUNTIME_FIELDS = {
                      "D_8013C34C": 36, "D_8013C350": 40, "D_8013C354": 44,
                      "D_8013C358": 48, "D_80138590": 60, "D_80138594": 64,
                      "sniperTargetLabel": 64, "D_8013C36C": 68, "InitArray_8013C3B4": 35 * 4},
-    "D_8013C3B8": {"InitArray_8013C450": 38 * 4},
+    "D_8013C3B8": {"D_8013C404": 19 * 4, "D_8013C42C": 29 * 4, "InitArray_8013C450": 38 * 4},
     "gCameraArray": {"D_80123666": 6, "contactList": 0x8C, "specialContact": 0x1A2,
                      "scrimCameraFlags": 4, "scrimProjection": 4, "scrimViewMode": 0x18,
                      "scrimViewMatrix": 0x1C, "D_80123744": 0xE4,
@@ -1108,6 +1108,7 @@ POOLS = {
 DATA_FIELDS = {
     "D_8016EB78": {"D_8016EB7C": 4},
     "D_80157434": {"D_8015744C": 24},
+    "gLevelNames": {"D_8010F608": 29 * 4},
     "mProbTable": {"Sf3TargetResultRole": 0x4E},
     "sysTable": {"D_8010F340": 4},
     "gImageColors": {"D_8010F0AC": 4},
@@ -1326,6 +1327,9 @@ def candidate(path, units, data=()):
     linked = read_elf(path.with_suffix(".elf"))
     if (len(sections) == 2 and [s["name"] for s in sections] == [".text", ".rodata"]
             and "rdata_address" in units[0]):
+        if units[0].get("function") == "iModifyMpMain" and [
+                (u["function"], u["size"]) for u in units] != [("iModifyMpMain", 276), ("iModifyMpOptions", 412)]:
+            raise ValueError("Incorrect TITLE2 multiplayer switch ownership")
         address = int(units[0]["rdata_address"], 16)
         if address in POOLS:
             if (len(sections[1]["data"]) != POOLS[address][2]
@@ -3432,8 +3436,9 @@ def link(target, objects, resident, image, base, boundaries=None, *, gp=GP, modu
     group = closed(objects, providers, aliases, gp=gp)
     # INIT literals are selected before solving the two-image callback cycle.
     fragments = []
-    if target == "TITLE":
-        inputs, fragments = title_rodata.prepare(objects)
+    if target in ("TITLE", "TITLE2"):
+        inputs, fragments = title_rodata.prepare(target, objects)
+        inputs = overlay_literals.independent_leaves(target, inputs, group)
     else:
         inputs = objects if target == "INIT" else overlay_literals.independent_leaves(target, objects, group)
     if target in ("TITLE", "TITLE2"):
