@@ -130,7 +130,14 @@ def us_groups():
             group["linker_symbols"] = {**group["linker_symbols"], **symbols}
     # Region-specific C (a routine whose regional code differs from the US routine).
     regional = json.loads(SOURCES.read_text())["functions"] if SOURCES.exists() else []
+    assigned = set()
     for entry in regional:
+        # A localized source can serve multiple layouts, but only one per version.
+        for version in entry["versions"]:
+            key = (entry["source_path"], version)
+            if key in assigned:
+                raise ValueError(f"Overlapping MAIN source variants: {key}")
+            assigned.add(key)
         if not entry["source_path"].startswith("regional/src/"):
             raise ValueError("Region-specific C lives under regional/src/")
         result.append(dict(source_path=entry["source_path"],
@@ -144,6 +151,10 @@ def us_groups():
                            us_address=int(entry["reference_address"], 16), size=entry["size"],
                            versions=entry["versions"], reference_build=entry["reference_build"],
                            us_counterpart=entry.get("us_counterpart_address")))
+        if entry.get("defines"):
+            result[-1]["defines"] = entry["defines"]
+        if entry.get("rdata_sha256"):
+            result[-1]["items"][0]["rdata_sha256"] = entry["rdata_sha256"]
         if "code_parts" in entry:
             # ParticleUpdateGlass contains an excluded runtime slot. Link and
             # compare the entire group but credit only the two named code spans.
@@ -435,6 +446,20 @@ def source_sha(source):
     return sha((ROOT / source).read_bytes().replace(b"\r\n", b"\n"))
 
 
+def saved_anchors(version, ledger, exe):
+    """Reuse established placements only for a second copy of a matching body."""
+    if ledger.get("executable_sha256") != version["executable_sha256"]:
+        return {}
+    anchors = {}
+    for row in ledger["functions"]:
+        if row.get("location_evidence") != "anchored_function_alignment" or not row.get("us_address"):
+            continue
+        offset = int(row["address"], 16) - exe["load"]
+        if offset >= 0 and sha(exe["payload"][offset:offset + row["size"]]) == row["target_sha256"]:
+            anchors[row["us_address"]] = row["address"]
+    return anchors
+
+
 def discover(analysis, selected, incremental=False):
     manifest, groups = us_groups()
     config = load_versions()
@@ -454,14 +479,17 @@ def discover(analysis, selected, incremental=False):
 
         def word(a, exe=exe):
             return struct.unpack_from("<I", exe["payload"], a - exe["load"])[0]
-        vhints = hints.get(version["build"], {})
+        ledger_path = FUNCTIONS / f"{version['version']}.json"
+        ledger = json.loads(ledger_path.read_text()) if ledger_path.exists() else {}
+        vhints = hints.get(version["build"])
+        if vhints is None:
+            vhints = saved_anchors(version, ledger, exe)
         anchors = sorted((int(a, 16), int(b, 16)) for a, b in vhints.items())
         anchor_keys = [a for a, _ in anchors]
         rows, missing = [], []
         previous_rows = defaultdict(list)
-        ledger_path = FUNCTIONS / f"{version['version']}.json"
-        if incremental and ledger_path.exists():
-            for row in json.loads(ledger_path.read_text())["functions"]:
+        if incremental and ledger.get("executable_sha256") == exe["sha256"]:
+            for row in ledger["functions"]:
                 previous_rows[row["source_path"]].append(row)
         for group in groups:
             source = group["source_path"]
@@ -599,6 +627,8 @@ def discover(analysis, selected, incremental=False):
                                         pos = original - us_exe["load"]
                                         row["bytes_identical_to_us"] = (
                                             sha(us_exe["payload"][pos:pos + row["size"]]) == row["target_sha256"])
+                            if group.get("defines"):
+                                rows[first]["defines"] = group["defines"]
                             rows[first]["source_sha256"] = source_sha(source)
                             rows[first]["group_linker_symbols"] = dict(sorted(symbols.items()))
                             if rdata is not None:
@@ -632,7 +662,6 @@ def discover(analysis, selected, incremental=False):
 # ---------------------------------------------------------------- CI verify
 def verify(selected):
     manifest, groups = us_groups()
-    by_source = {g["source_path"]: g for g in groups}
     config = load_versions()
     objects = {}
     for version in config["versions"]:
@@ -644,14 +673,22 @@ def verify(selected):
         rows = defaultdict(list)
         for row in ledger["functions"]:
             rows[row["source_path"]].append(row)
+        by_source = {g["source_path"]: g for g in groups
+                     if "versions" not in g or version["version"] in g["versions"]}
         results = []
         for source, items in rows.items():
             group = by_source.get(source)
             if group is None or [i["name"] for i in group["items"]] != [r["name"] for r in items]:
                 raise ValueError(f"Regional rows differ from the US manifest group: {source}")
-            if source not in objects:
-                objects[source] = compile_object(manifest, group)
-            obj, asm = objects[source]
+            if items[0].get("defines", {}) != group.get("defines", {}):
+                raise ValueError(f"Regional layout changed for {source}")
+            if "source_sha256" in items[0] and items[0]["source_sha256"] != source_sha(source):
+                raise ValueError(f"Regional source changed for {source}")
+            key = (source, tuple(sorted(group.get("defines", {}).items())), group["compiler"],
+                   tuple(group["assembler_flags"]), tuple(group["extra_flags"]))
+            if key not in objects:
+                objects[key] = compile_object(manifest, group)
+            obj, asm = objects[key]
             address = int(items[0]["address"], 16)
             elf, code = link(obj, asm, group, address, items[0]["group_linker_symbols"],
                              BUILD / version["version"] / stem_of(source),

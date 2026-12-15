@@ -300,7 +300,11 @@ gp-relative immediates. This comparison is research only and earns no credit.
 `config/shared_functions.json`, compiles the same tracked C with the same
 compiler, flags and assembler settings, and locates it in each regional
 executable. A location must be a unique relocation-masked occurrence, or the
-occurrence chosen by the anchored function alignment. The tool decodes the
+occurrence chosen by the anchored function alignment. When no local hints
+are supplied, the matcher can use placements from the previous ledger for
+ambiguous bodies. Both the executable hash and the previous body hash
+must agree with the input. Each selected candidate still goes through the
+relocation, link, boundary and exact comparison checks. The tool decodes the
 regional value of every external symbol from the regional relocation sites;
 all sites must agree. It then relinks the object at the regional address. A
 routine earns credit only if the linked bytes equal the regional executable
@@ -360,6 +364,33 @@ The 192-byte `ParticleUpdateGlass` layout includes an 80-byte entry, a 96-byte
 runtime slot and a 16-byte return. The regional linker verifies the entire
 layout. Only the entry and return count as code.
 
+### Localized MAIN routines
+
+The final French, German and Italian passes added 65 routines each. Spanish
+added 64. These routines live in `regional/src/pal_lang/`. The source
+manifest selects one set of compiler definitions per file and build.
+The ledger records the values used to compile each localized layout.
+Each switch table must match the retail data through its verified extent.
+
+* 57 routines read a HUD field or menu field whose offset depends on the
+  language. The HUD displacement is 16 bytes per glyph relative to the 19
+  glyphs initialized by English INIT. The first two bar labels occupy 6 and
+  5 glyphs in French, 10 and 4 in German, and 9 and 10 in Italian and Spanish.
+  The third label starts immediately after them. The MAIN menu animation
+  also uses the late field shift from the MENU overlay.
+* The six text routines use eight-pixel line spacing. The character switch
+  includes 0xA1, 0xBF, 0xC0 through 0xDD and 0xDF through 0xFC. Both ranges
+  use the same three-byte glyph table, with 0xC0 starting at its second
+  cell. The sprite routine still uses the narrow-mode argument for spacing.
+* The radio dispatcher reads the timestamp at GP + 0x704 in all four
+  localized builds. The French and Italian movie callbacks pass 100 as the
+  first sound argument. The other three builds pass 80.
+* German `NPCDoAction` is 384 bytes. It omits the shadow colour transition
+  present in the 728-byte version. In the German binary `ShadowRequestDraw`
+  immediately follows `ShadowCalculateProjectionMatrixTranslation`.
+  There is no 72-byte `sf_shadow_set_color` helper between them. Together
+  the two differences explain the 416-byte reduction in German MAIN code.
+
 ## Current status
 
 These counts measure exact byte matches. They do not measure a full executable link.
@@ -369,17 +400,17 @@ bytes of level overlay code. Script bytes are already included in data.
 | Version | MAIN code | Overlay code | Combined code | Data | Script bytes |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | `SCES_036.97_MAIN` | 846,720 / 846,720 | 303,648 / 303,648 | 100.00% | 262,794 / 262,938 | 145,916 |
-| `SCES_036.98_MAIN` | 798,516 / 846,156 | 303,648 / 303,648 | 95.86% | 261,830 / 261,974 | 145,060 |
-| `SCES_036.99_MAIN` | 797,920 / 845,740 | 303,648 / 303,648 | 95.84% | 262,130 / 262,274 | 145,364 |
-| `SCES_037.00_MAIN` | 798,516 / 846,156 | 303,648 / 303,648 | 95.86% | 261,802 / 261,946 | 145,032 |
-| `SCES_037.01_MAIN` | 798,720 / 846,156 | 303,648 / 303,648 | 95.87% | 261,770 / 261,914 | 145,000 |
+| `SCES_036.98_MAIN` | 846,156 / 846,156 | 303,648 / 303,648 | 100.00% | 261,830 / 261,974 | 145,060 |
+| `SCES_036.99_MAIN` | 845,740 / 845,740 | 303,648 / 303,648 | 100.00% | 262,130 / 262,274 | 145,364 |
+| `SCES_037.00_MAIN` | 846,156 / 846,156 | 303,648 / 303,648 | 100.00% | 261,802 / 261,946 | 145,032 |
+| `SCES_037.01_MAIN` | 846,156 / 846,156 | 303,648 / 303,648 | 100.00% | 261,770 / 261,914 | 145,000 |
 
 
 The functions listed under `not_verified` include US originals for which a
 regional variant may already have matched. Use the matched intervals to
 measure outstanding bytes. A name in that list alone does not establish a gap.
 
-The regional source manifest lists the English variants and their candidate
+The regional source manifest lists the PAL variants and their candidate
 builds. The corresponding function ledger records which variants rebuilt
 exactly in each language. The PAL-only wait routine has no US counterpart.
 

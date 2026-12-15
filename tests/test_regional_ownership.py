@@ -58,17 +58,68 @@ class RegionalOwnershipTests(unittest.TestCase):
                 hashes.add(tuple(r["target_sha256"] for r, _, _ in scripts))
         self.assertEqual(len(hashes), 5)
 
-    def test_english_main_coverage_uses_disjoint_intervals(self):
-        version, = report.select(["SCES_036.97_MAIN"])
-        rows = report.ledger_for(version)["functions"] + report.regional_sdk.rows(version)
-        spans = [(int(r["address"], 16), int(r["address"], 16) + r["size"]) for r in rows]
-        cursor = int(version["code_start"], 16)
-        for start, end in sorted(spans + exclusions(version)):
-            self.assertEqual(cursor, start)
-            self.assertGreater(end, start)
-            cursor = end
-        self.assertEqual(cursor, int(version["code_end_exclusive"], 16))
-        self.assertEqual(sum(end - start for start, end in spans), 846720)
+    def test_main_coverage_uses_disjoint_intervals_in_every_build(self):
+        sizes = {"pal-e": 846720, "pal-f": 846156, "pal-g": 845740, "pal-i": 846156, "pal-s": 846156}
+        for version in report.select(None):
+            with self.subTest(build=version["build"]):
+                rows = report.ledger_for(version)["functions"] + report.regional_sdk.rows(version)
+                spans = [(int(r["address"], 16), int(r["address"], 16) + r["size"]) for r in rows]
+                cursor = int(version["code_start"], 16)
+                for start, end in sorted(spans + exclusions(version)):
+                    self.assertEqual(cursor, start)
+                    self.assertGreater(end, start)
+                    cursor = end
+                self.assertEqual(cursor, int(version["code_end_exclusive"], 16))
+                self.assertEqual(sum(end - start for start, end in spans), sizes[version["build"]])
+
+    def test_main_and_overlays_use_the_same_localized_layout(self):
+        for version in report.select(None):
+            with self.subTest(build=version["build"]):
+                main = {r["name"]: r for r in report.ledger_for(version)["functions"]}
+                if version["build"] == "pal-g":
+                    self.assertNotIn("sf_shadow_set_color", main)
+                    self.assertEqual(main["NPCDoAction"]["size"], 384)
+                else:
+                    self.assertEqual(main["sf_shadow_set_color"]["size"], 72)
+                    self.assertEqual(main["NPCDoAction"]["size"], 728)
+                if version["build"] == "pal-e":
+                    continue
+                overlay = {(r["file"], r["name"]): r for r in report.overlay_rows_in_scope(version)}
+                init = overlay["BIN/INIT.OVL", "InterfaceCreate"]["defines"]
+                menu = overlay["BIN/MENU.OVL", "iMenuAllocate"]["defines"]
+                for row in main.values():
+                    settings = row.get("defines", {})
+                    if "PAL_HUD_GLYPHS" in settings:
+                        self.assertEqual(settings["PAL_HUD_GLYPHS"], init["PAL_HUD_GLYPHS"])
+                self.assertEqual(main["iAnimateMenu"]["defines"]["PAL_MENU_SHIFT"],
+                                 menu["SF3_PAL_MENU_DELTA_B"])
+                self.assertEqual(main["iTextGetCharUVCoords"]["size"], 388)
+                self.assertEqual(main["iTextConvertCharToSprite"]["size"], 136)
+
+    def test_ambiguous_body_requires_an_authenticated_anchor(self):
+        payload = b"12341234"
+        exe = {"payload": payload, "load": 0x80010000}
+        version = {"executable_sha256": "expected"}
+        row = dict(location_evidence="anchored_function_alignment", us_address="0x80010010",
+                   address="0x80010004", size=4, target_sha256=match_regional.sha(payload[4:]))
+        ledger = dict(version, functions=[row])
+        anchors = match_regional.saved_anchors
+        self.assertEqual(anchors(version, ledger, exe), {"0x80010010": "0x80010004"})
+        self.assertFalse(anchors(version, dict(ledger, executable_sha256="other"), exe))
+        self.assertFalse(anchors(version, ledger, dict(exe, payload=b"12341235")))
+        row["location_evidence"] = "unique_relocation_masked_occurrence"
+        self.assertFalse(anchors(version, ledger, exe))
+
+    def test_named_calls_to_and_from_localized_main_match_their_owners(self):
+        for version in report.select(None):
+            with self.subTest(build=version["build"]):
+                rows = report.ledger_for(version)["functions"]
+                by_name = {r["name"]: r for r in rows}
+                local = {r["name"] for r in rows if r["source_path"].startswith("regional/src/pal_lang/")}
+                for row in rows:
+                    for name, address in row.get("group_linker_symbols", {}).items():
+                        if name in by_name and (row["name"] in local or name in local):
+                            self.assertEqual(address, by_name[name]["address"], (row["name"], name))
 
     def test_scanline_wait_uses_the_regional_counter_export(self):
         for version in report.select(None):
