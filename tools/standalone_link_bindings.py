@@ -8,7 +8,11 @@ from title_card_start import _caller, _relocs
 # MAIN startup clears the whole multiplayer record, including the first
 # player's flags word that was previously allocated as its own runtime slot.
 MAIN_MP_RUNTIME = {"gMpGameInfo": (0x8012D6AC, 0xC4)}
-MAIN_MP_FIELDS = {"gMpGameInfo": {"gGameOptionFlags": 8, "mpOptionIndex_8012D738": 140}}
+MAIN_MP_FIELDS = {"gMpGameInfo": {
+    "gGameOptionFlags": 8, "D_8012D6F8": 0x4C, "mpOptionIndex_8012D738": 140,
+    # iLoadSettingsComplete copies ten five-byte rows at +8 from this view.
+    "gControllerSettings": 0x88,
+}}
 
 RUNTIME = {
     "MENU": {"D_8014FC68": (0x8014FC68, 6 * 4)},
@@ -17,6 +21,7 @@ RUNTIME = {
         "D_80158DC0": (0x80158DC0, 1), "mNumSyphonFiles": (0x80158DC1, 1),
         "D_80158DC2": (0x80158DC2, 2), "mSettingsExist": (0x80158DC4, 1),
         "D_80158DC8": (0x80158DC8, 4), "D_80158F30": (0x80158F30, 15 * 40),
+        "mStartLevel": (0x80158DD0, 4),
         "mFilenameLetters": (0x80158DE0, 8 * 4),
         "mTitleSelectionCorners": (0x80158EF0, 2 * 32),
         "D_80157650": (0x80157650, 2400),
@@ -27,6 +32,7 @@ RUNTIME = {
         "D_8015E5F8": (0x8015E5F8, 1), "mNumSyphonFiles": (0x8015E318, 1),
         "D_8015E588": (0x8015E588, 2), "mSettingsExist": (0x8015E5B8, 1),
         "D_8015E320": (0x8015E320, 4), "D_8015E328": (0x8015E328, 15 * 40),
+        "titleSelectedLevel": (0x8015E0B0, 4),
         "mNewMenu": (0x8015E580, 4),
         # The cold save path pushes modes 0, 8, 13 and 2.
         "mTitleModeStack": (0x8015E590, 4 * 4),
@@ -63,7 +69,9 @@ def query_text_fields(bank, runtime):
         raise ValueError("Invalid title text pointer table")
     prefix = {"TITLE": "titleWindow", "TITLE2": "title2QueryText"}[bank]
     return {table: {**{f"D_{0x8015E708 + i * 4:08X}": i * 4 for i in (108, 116, 117, 118, 155)},
-                    "D_8015E72C": 9 * 4, prefix + "_8015E91C": 133 * 4,
+                    "D_8015E72C": 9 * 4, "mStrings": 27 * 4,
+                    prefix + "_8015E8E8": 120 * 4, "D_8015E910": 130 * 4,
+                    prefix + "_8015E91C": 133 * 4,
                     prefix + "_8015E920": 134 * 4}}
 
 
@@ -133,6 +141,7 @@ MENU_VIEWS = {
 }
 
 CARD_CALLS = {
+    "bcmp": "memcmp", "titleBeginLevel": "iTitlePushMode",
     "func_801495A8": "MemCardCreateFile", "func_80148FC4": "MemCardWriteFile",
     "func_801482F0": "MemCardExist", "func_80148674": "MemCardAccept",
     "func_80148D6C": "MemCardReadFile",
@@ -227,6 +236,18 @@ ALIASES = {
         "titleCardFileTemplate": "D_80150BBC", "titleCardGameFileTemplate": "D_80150BD4",
         "D_80156F38": "mFileHeader", "iCardDo": "TitleFunction_02D98",
         "func_801532A4": "TitleFunction_02954",
+        "TitleCallee_80101E50": "memcmp", "TitleCallee_8015236C": "iTitleRestart",
+        "TitleCallee_801525B8": "iCardDoRetry", "titleVerifyFileBuffers": "iCardDoRetry",
+        "titleLevelStartState": "gSaveContinueFlag", "titleLevelIndex": "gSysInfo",
+        "titleData_80152144": "iSaveReallyComplete", "titleSaveCheats": "iSaveCheats",
+        "gSaveBufferSize": "D_80122024", "iLoadGameComplete": "iTitleLoadComplete",
+        "iTitleQueryString106": "iTitleOpenWindowA", "titleLevel_80158DD0": "mStartLevel",
+        "TitleCallee_800B0B88": "SaveVerifyData", "TitleCallee_800B0BE0": "SaveMemoryCardLoaded",
+        "TitleCallee_80058EE4": "InterfaceForceOff", "titleQueryCallback_8015236C": "iTitleRestart",
+        "titleQueryWindow_8015E91C": "titleWindow_8015E91C",
+        "sf3_title_screen_done_role": "TitleScreenDone", "sf3_title_push_mode_role": "iTitlePushMode",
+        "TitleCallee_801520AC": "iTitleStop", "TitleCallee_80062D10": "InterfaceSetMode",
+        "TitleCallee_800A6C8C": "SwapExec",
     },
     "TITLE2": {
         "titlePopMode": "iTitlePopMode",
@@ -273,6 +294,11 @@ ALIASES = {
         "Title2Native_80015D50": "EGSDisplayPacketAreaFree", "mMpArenasUnlocked": "D_8015C794",
         "title2OperationFail_8015CCE0": "D_8015CCE0", "title2OperationDone_8015CCDC": "D_8015CCDC",
         "title2SaveName_80150ED4": "D_80150ED4",
+        "Title2Native_80101E50": "memcmp", "Title2Check_2C08": "Title2CardCheck_2C08",
+        "Title2QueryCallback_27E0": "Title2SaveFinished_27E0", "title2Word_8015CCC8": "D_8015CCC8",
+        "Title2Native_800B0B88": "SaveVerifyData", "Title2Native_800B0BE0": "SaveMemoryCardLoaded",
+        "title2CardSize_80122024": "D_80122024", "Title2Callee_35C4": "Title2StartCardLoad_35C4",
+        "Title2Native_800A86B4": "TextSpriteInitialize", "Title2Native_80062D10": "InterfaceSetMode",
         "D_8012D6AC": "gMpGameInfo",
     },
     "MOVIE": {

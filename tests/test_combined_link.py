@@ -69,7 +69,9 @@ class CombinedLinkTests(unittest.TestCase):
             fields = query_text_fields(bank, storage)["D_8015E708"]
             self.assertEqual(fields, {"D_8015E8B8": 432, "D_8015E8D8": 464, "D_8015E8DC": 468,
                                       "D_8015E8E0": 472, "D_8015E974": 620,
-                                      "D_8015E72C": 36, prompt + "_8015E91C": 532,
+                                      "D_8015E72C": 36, "mStrings": 108,
+                                      prompt + "_8015E8E8": 480, "D_8015E910": 520,
+                                      prompt + "_8015E91C": 532,
                                       prompt + "_8015E920": 536})
             with self.assertRaises(ValueError):
                 query_text_fields(bank, {"D_8015E708": (0x8015E708, 134 * 4)})

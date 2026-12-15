@@ -10,10 +10,11 @@ excludes only those 19 bytecode files from the native upload. The
 [full retail view](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project/SCUS_946.40_RETAIL) retains all 4,680 units.
 Both views describe the same build. Never add their totals. The data
 denominator for linking changes from 262,930 to 117,014 bytes. Each view
-contains the same 101,820 linked data bytes and 4,405 linked units.
+contains the same 101,820 linked data bytes and 4,426 linked units.
 The 144 [accepted opaque bytes](DATA.md#opaque-us-read-only-span) also
-link in a file-backed MAIN section. The inherited `OBJ_SCEN` module
-remains outside the tracked scope.
+link in a file-backed MAIN section. Both reports count the inherited
+`OBJ_SCEN` module once for matching (3,032 code and 1,584 data bytes).
+Its SF2 addresses do not establish SF3 runtime linkage.
 
 `SCUS_946.40_MODULES` groups the default report by exact C or assembly
 source path. Manifest and tool entries keep their original unit names.
@@ -100,7 +101,7 @@ bytes of MAIN code, 42,424 bytes of overlay code, 5,772 bytes of MAIN
 data and 1,216 bytes of INIT data. No previously complete units dropped.
 The collision link adds 1,664 MAIN code bytes. The animation and movement
 link adds another 5,468 and `SortGs` adds 4,728. The combined links cover
-1,038,648 of 1,150,036 code bytes, including 5,972 from the door link,
+1,043,720 of 1,150,036 code bytes, including 5,972 from the door link,
 9,732 from FNPC and VEH, 7,720 from GEN, INTR and SNOW, 8,112 from PARA
 followed by 3,260 from EFX, ROT and LDET and 1,800 from BEAM, SNKF and INIT.
 The demo and level inputs add 5,328 code bytes in five units. The two
@@ -123,6 +124,11 @@ boundaries identify loader addresses only; neither archive earns data credit.
 MENU and MENU2 add 6,560 code bytes across 24 units. Each bank links its
 own 19 map records, marker arrays and callbacks. The menu index uses the
 same four bytes as the two halfwords saved during screen centering.
+
+The two title banks add another 5,072 bytes across 21 save, load and
+menu routines. The saved controller mappings occupy 50 bytes inside
+the existing multiplayer record. Each title bank uses its own callbacks
+and level selection, even when a function address overlaps another bank.
 Boot and gameplay remain unverified.
 
 Both title banks populate 156 text pointers. Query setup takes the address
