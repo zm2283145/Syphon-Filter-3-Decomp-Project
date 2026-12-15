@@ -32,7 +32,7 @@ int32_t CobjLoop(void *qv)
             bits_ = (uint32_t *)((uint32_t)bits_ & ~3u); \
         } \
         word_ = index_ >> 5; \
-        mask_ = 1 << (index_ & 0x1f); \
+        mask_ = 1u << (index_ & 0x1f); \
         (bits_[word_] & mask_) != 0; \
     })
 #define BIT_ARRAY_SET(ptr, idx) do { \
@@ -45,12 +45,12 @@ int32_t CobjLoop(void *qv)
             bits_ = (uint32_t *)((uint32_t)bits_ & ~3u); \
         } \
         word_ = index_ >> 5; \
-        mask_ = 1 << (index_ & 0x1f); \
+        mask_ = 1u << (index_ & 0x1f); \
         bits_[word_] |= mask_; \
     } while (0)
-    extern uint8_t *D_80122430;
-    extern SfClSector *D_801223D0;
-    extern int32_t D_801223B0;
+    extern uint8_t *gLevData;
+    extern SfClSector *gTerrSector;
+    extern int32_t gTerrSectorCount;
     extern int32_t D_80121F7C;
     extern SfClSector gCobjDummySector_Gobj;
     extern SfClSector gCobjDummySector_RotBox;
@@ -96,20 +96,20 @@ int32_t CobjLoop(void *qv)
     EGSMiscMemset(inside, 0, D_80121F7C);
     if (q->sector_00 < 0)
         return 0;
-    ids = D_80122430 + (q->sector_00 * 16 + 144);
+    ids = gLevData + (q->sector_00 * 16 + 144);
     for (i = -3; ; i++) {
         switch (i) {
         default:
             if (i == -1) {
                 n = q->sector_00;
-                if (n < D_801223B0 && n >= 0)
-                    sector = &D_801223D0[n];
+                if (n < gTerrSectorCount && n >= 0)
+                    sector = &gTerrSector[n];
                 else
                     sector = 0;
             } else {
                 n = ids[i];
-                if (n < D_801223B0)
-                    sector = &D_801223D0[n];
+                if (n < gTerrSectorCount)
+                    sector = &gTerrSector[n];
                 else
                     sector = 0;
             }

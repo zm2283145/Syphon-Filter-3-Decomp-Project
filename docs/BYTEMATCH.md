@@ -79,8 +79,19 @@ The US build gains 242,944 code bytes and 6,988 initialized data bytes
 compared with `93caac7c`. The 529 newly complete units include 200,520
 bytes of MAIN code, 42,424 bytes of overlay code, 5,772 bytes of MAIN
 data and 1,216 bytes of INIT data. No previously complete units dropped.
-The partial links cover 927,076 of 1,150,036 code bytes and 100,644 of
-262,930 data bytes. Boot and gameplay remain unverified.
+The subsequent collision link adds 1,664 MAIN code bytes. The partial
+links now cover 928,740 of 1,150,036 code bytes and 100,644 of 262,930
+data bytes. Boot and gameplay remain unverified.
+
+`CobjLoop` reads the same 16-byte neighbor lists at offset 0x90 in
+`gLevData` that INIT uses in `SetupTerrain`. It checks the sector index
+against `gTerrSectorCount` before indexing the 64-byte records in
+`gTerrSector`. The list array at offset 0x28 agrees with `CobjInit` and
+the forced-exit path uses the same neighbor layout and stride. These
+three references use existing four-byte BSS allocations. The bit masks
+use unsigned shifts, including bit 31. The combined link also resolves
+`iMovementUpdateLoop4`, `iCollisionGobj2HotBoxes` and
+`FriendlyGobjUpdateAfterCollision`.
 
 `tools/message_link.py` checks the original relocations. At
 `0x8002B608`, `SysPostMessage` reads `sysTable` and `gDispatchFunctions`.
