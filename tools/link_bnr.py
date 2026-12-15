@@ -238,6 +238,40 @@ def fnpc_storage(module, base, payload):
     return {f"OBJ_FNPC_D_{i:X}": (base + i, size) for i, size in sizes.items()}
 
 
+def effect_imports(module, main):
+    """Require the paired accesses in each bank before resolving its resident state."""
+    bank = module["id"]
+    if bank not in {"OBJ_EFX", "OBJ_ROT", "OBJ_LDET"}:
+        return {}
+    accesses = {row["name"]: row["main_bss_direct_accesses"] for row in module["functions"]}
+    if bank == "OBJ_EFX":
+        refs = accesses["SF3ObjEfxDispatch"]["sf3_packet_area_word0"]
+        if (refs != [["load_word", 256, 260], ["load_word", 288, 292], ["store_word", 304, 308],
+                     ["load_word", 376, 380], ["store_word", 392, 396], ["store_word", 416, 420],
+                     ["store_word", 456, 460]] or main.get("sf3_packet_area_word0") == 0x8012245C):
+            raise ValueError("Invalid scroll effect counter")
+        return {"sf3_packet_area_word0": "activeScrollEffects"}
+    if bank == "OBJ_ROT":
+        refs = accesses["SF3ObjRotDispatch"]
+        sounds = module["functions"][0]["main_word_addresses"]
+        if (refs["gRotationPitch"] != [["load_word", 284, 288], ["load_word", 328, 332],
+                                       ["load_word", 504, 508], ["store_word", 364, 368],
+                                       ["store_word", 1580, 1584]]
+                or sounds["mVehicleSndData"]["sites"] != [308, 312]
+                or sounds["gRotLoopSound"]["sites"] != [1320, 1324]):
+            raise ValueError("Invalid rotating object references")
+        return {"rotatingLevelIndex": "sf_level_index_8012E2C4",
+                "mVehicleSndData": "mVehicleEngineSndData", "gRotLoopSound": "mFanSndData"}
+    dispatch = accesses["SF3ObjLdetDispatch"]
+    trigger = accesses["SF3ObjLdetTrigger"]
+    for symbol, width in (("ldetThreshold", "word"), ("ldetObjectID", "halfword"), ("ldetArmed", "byte")):
+        if (not dispatch[symbol] or any(op != "store_" + width for op, _, _ in dispatch[symbol])
+                or trigger[symbol][0][0] != "load_" + width
+                or combined_link.RUNTIME[symbol][1] != {"word": 4, "halfword": 2, "byte": 1}[width]):
+            raise ValueError("Incorrect LDET access width")
+    return {}
+
+
 def providers_for(objects, module, main, init):
     """Keep INIT calls in their proved domain, not in MAIN or another overlay."""
     init_names = {site["symbol"] for row in module["functions"]
@@ -250,7 +284,7 @@ def providers_for(objects, module, main, init):
             local_export_names.update(row.get(field, {}))
     external = {name for obj in objects for name in obj.imports} - local_export_names - {"_gp"}
     aliases = (MAIN_ALIASES.get(module["id"], {}) | door_actors(module, main)
-               | vehicle_sound(module) | para_lists(module, main))
+               | vehicle_sound(module) | para_lists(module, main) | effect_imports(module, main))
     providers = {name: init[name] for name in external & init_names & init.keys()}
     for name in external - init_names:
         owner = aliases.get(name, name)

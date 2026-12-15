@@ -26,6 +26,27 @@ class NativeBnrLinkTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "player selection"):
             door_actors(module, main)
 
+    def test_effect_counter_cannot_borrow_the_packet_area(self):
+        from link_bnr import bnr_modules
+
+        module, = [m for m in bnr_modules() if m["id"] == "OBJ_EFX"]
+        entry = Object(None, ".text", 0x80150000, 488, [], {}, {"sf3_packet_area_word0": 0x8012245C})
+        main = {"sf3_packet_area_word0": 0x801219A4}
+        self.assertFalse(providers_for([entry], module, main, {}))
+        main["activeScrollEffects"] = 0x8012245C
+        self.assertEqual(providers_for([entry], module, main, {}), entry.imports)
+        self.assertEqual(main["sf3_packet_area_word0"], 0x801219A4)
+
+    def test_ldet_rejects_widened_identifier(self):
+        from link_bnr import bnr_modules, effect_imports
+
+        module, = [m for m in bnr_modules() if m["id"] == "OBJ_LDET"]
+        self.assertEqual(effect_imports(module, {}), {})
+        row, = [r for r in module["functions"] if r["name"] == "SF3ObjLdetTrigger"]
+        row["main_bss_direct_accesses"]["ldetObjectID"][0][0] = "load_word"
+        with self.assertRaisesRegex(ValueError, "width"):
+            effect_imports(module, {})
+
     def test_para_lists_do_not_borrow_the_timer_head(self):
         from link_bnr import bnr_modules
 

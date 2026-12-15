@@ -90,8 +90,17 @@ bytes of MAIN code, 42,424 bytes of overlay code, 5,772 bytes of MAIN
 data and 1,216 bytes of INIT data. No previously complete units dropped.
 The collision link adds 1,664 MAIN code bytes. The animation and movement
 link adds another 5,468 and `SortGs` adds 4,728. The combined links cover
-970,472 of 1,150,036 code bytes, including 5,972 from the door link,
-9,732 from FNPC and VEH, 7,720 from GEN, INTR and SNOW and 8,112 from PARA. Boot and gameplay remain unverified.
+973,732 of 1,150,036 code bytes, including 5,972 from the door link,
+9,732 from FNPC and VEH, 7,720 from GEN, INTR and SNOW, 8,112 from PARA
+and 3,260 from EFX, ROT and LDET. Boot and gameplay remain unverified.
+
+EFX increments, decrements and resets the camera scroll effect count.
+The module spelling `sf3_packet_area_word0` refers to 0x8012245C.
+The actual MAIN packet counter is at 0x801219A4. ROT writes 128 to
+the adjacent pitch word and decrements it on updates. The level index,
+engine and fan sounds use their resident providers. LDET stores a word,
+halfword and byte that its trigger reads with the same widths.
+These five runtime slots do not contribute initialized data.
 
 The parachute module clears two resident list heads. Reset adds a
 chute to the available list at 0x80122394. Attachment removes it and

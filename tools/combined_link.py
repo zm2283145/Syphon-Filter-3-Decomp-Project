@@ -91,6 +91,14 @@ RUNTIME = {
     "D_801223D4": (0x801223D4, 1),
     "D_8012241C": (0x8012241C, 1),
     "D_80122434": (0x80122434, 1),
+    # OBJ_EFX increments and clears the camera scroll count. OBJ_ROT
+    # sets the adjacent pitch to 128 and decrements it on updates.
+    "activeScrollEffects": (0x8012245C, 4),
+    "gRotationPitch": (0x80122460, 4),
+    # OBJ_LDET's dispatch and trigger share a word, a halfword and a byte.
+    "ldetThreshold": (0x801223BC, 4),
+    "ldetObjectID": (0x801223C8, 2),
+    "ldetArmed": (0x801223F8, 1),
     "gNotKilledByMovingObject": (0x80122464, 1),
     "D_80122474": (0x80122474, 1),
     "D_80122596": (0x80122596, 2),
