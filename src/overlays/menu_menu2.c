@@ -17,17 +17,29 @@ void MenuFunction_00458(void)
 /* SF3 unit: menu_peer_0b80 | MenuFunction_00B80 */
 #include "sf3/recovered.h"
 
-extern SfAddress menuState_00B80;
+#ifdef SF_PS1_MATCHING
+#define MenuCurrentMapSection MenuFunction_00B80
+#define menuPlayerActor menuState_00B80
+#endif
 
-int32_t MenuFunction_00B80(void)
+typedef struct MenuMapActor {
+    uint8_t unknown00[0x10];
+    SfAddress flags;
+} MenuMapActor;
+
+extern SfAddress menuPlayerActor;
+
+int32_t MenuCurrentMapSection(void)
 {
-    const SfAddress *state = (const SfAddress *)(uintptr_t)menuState_00B80;
-    SfAddress bits = state[4];
-    int32_t bit = 0x24;
+    const MenuMapActor *actor = (const MenuMapActor *)(uintptr_t)menuPlayerActor;
+    SfAddress bits = actor->flags;
+    enum { SECOND_SECTION_BIT = 0x24 };
+    int32_t bit = SECOND_SECTION_BIT;
     uint32_t tag = bits & 3;
     int32_t word_index;
     uint32_t mask;
     uint32_t word;
+    /* Align the load without losing the flag array's starting byte. */
     if (tag != 0) {
         bit += tag << 3;
         bits &= ~3u;
@@ -185,52 +197,59 @@ void MenuFunction_01634(int32_t index)
 
 /* SF3 unit: menu_slider_select | iMenuSelectSlider */
 #include "sf3/recovered.h"
+#include "menu_slider.inc"
 
 void iMenuSelectSlider(uint8_t *widget, int32_t selected)
 {
-    uint32_t color = 0xC8826E;
-    uint8_t *primitive;
+    uint32_t color = MENU_SLIDER_DIM;
+    MenuSliderLine *line;
+    MenuSlider *slider = (MenuSlider *)widget;
+    int32_t dimmed;
     if (selected) {
-        color = 0xF0B4B4;
+        color = MENU_SLIDER_BRIGHT;
     }
-    primitive = widget;
-    *(uint32_t *)(widget + 0xC) = color | 0x40000000u;
-    selected = (selected == 0);
-    if (selected) {
-        widget[0xF] |= 2;
+    line = slider->lines;
+    /* Only the first line and last quad become opaque on selection. */
+    slider->lines[0].primitive.draw.colorCommand = color | MENU_LINE_COMMAND;
+    dimmed = (selected == 0);
+    if (dimmed) {
+        slider->lines[0].primitive.draw.bytes[3] |= MENU_SEMITRANSPARENT;
     } else {
-        widget[0xF] &= 0xFD;
+        slider->lines[0].primitive.draw.bytes[3] &= ~MENU_SEMITRANSPARENT;
     }
-    primitive += 0x18;
-    *(uint32_t *)(primitive + 0xC) = color | 0x40000000u;
-    primitive[0xF] |= 2;
-    *(uint32_t *)(widget + 0x5C) = color | 0x28000000u;
-    widget[0x3F] |= 2;
-    if (selected) {
-        widget[0x5F] |= 2;
+    line++;
+    line->primitive.draw.colorCommand = color | MENU_LINE_COMMAND;
+    line->primitive.draw.bytes[3] |= MENU_SEMITRANSPARENT;
+    slider->quads[1].primitive.draw.colorCommand = color | MENU_QUAD_COMMAND;
+    slider->quads[0].primitive.draw.bytes[3] |= MENU_SEMITRANSPARENT;
+    if (dimmed) {
+        slider->quads[1].primitive.draw.bytes[3] |= MENU_SEMITRANSPARENT;
     } else {
-        widget[0x5F] &= 0xFD;
+        slider->quads[1].primitive.draw.bytes[3] &= ~MENU_SEMITRANSPARENT;
     }
 }
 
 /* SF3 unit: menu_change_slider | iMenuChangeSlider */
 #include "sf3/recovered.h"
+#include "menu_slider.inc"
 
 extern void menuUpdateSliderPrimitive(uint8_t *item, int32_t x, uint32_t value,
                                       int32_t mode, int32_t option);
 
-void iMenuChangeSlider(uint8_t *widget, int32_t amount)
+void iMenuChangeSlider(uint8_t *widget, int32_t volume)
 {
-    int32_t position = *(int16_t *)(widget + 0x10) + amount;
-    uint32_t packed = (position & 0xFFFF) | (*(int16_t *)(widget + 0x12) << 16);
-    *(int16_t *)(widget + 0x14) = position;
-    *(int16_t *)(widget + 0x2C) = position;
-    menuUpdateSliderPrimitive(widget + 0x30, 0, packed, 3, 1);
-    menuUpdateSliderPrimitive(widget + 0x50, 0, packed, 5, 2);
+    MenuSlider *slider = (MenuSlider *)widget;
+    int32_t endX = slider->lines[0].x + volume;
+    uint32_t packedXY = (endX & 0xFFFF) | ((uint32_t)slider->lines[0].y << 16);
+    slider->lines[0].endX = endX;
+    slider->lines[1].endX = endX;
+    menuUpdateSliderPrimitive((uint8_t *)&slider->quads[0], 0, packedXY, 3, 1);
+    menuUpdateSliderPrimitive((uint8_t *)&slider->quads[1], 0, packedXY, 5, 2);
 }
 
 /* SF3 unit: menu_slider_delete | iMenuDeleteSlider */
 #include "sf3/recovered.h"
+#include "menu_slider.inc"
 
 extern uint32_t menuDisplay;
 extern void menuDeletePrimitive(uint32_t display, uint8_t *item);
@@ -238,21 +257,22 @@ extern void menuDeletePrimitive(uint32_t display, uint8_t *item);
 void iMenuDeleteSlider(uint8_t *widget)
 {
     uint32_t display = menuDisplay;
-    uint8_t *item;
-    if (*(uint32_t *)(widget + 0)) {
+    MenuSlider *slider = (MenuSlider *)widget;
+    MenuSliderPrimitive *item;
+    if (slider->lines[0].primitive.handle) {
         menuDeletePrimitive(display, widget);
     }
-    item = widget + 0x18;
-    if (*(uint32_t *)item) {
-        menuDeletePrimitive(display, item);
+    item = &slider->lines[1].primitive;
+    if (item->handle) {
+        menuDeletePrimitive(display, (uint8_t *)item);
     }
-    item = widget + 0x30;
-    if (*(uint32_t *)item) {
-        menuDeletePrimitive(display, item);
+    item = &slider->quads[0].primitive;
+    if (item->handle) {
+        menuDeletePrimitive(display, (uint8_t *)item);
     }
-    item = widget + 0x50;
-    if (*(uint32_t *)item) {
-        menuDeletePrimitive(display, item);
+    item = &slider->quads[1].primitive;
+    if (item->handle) {
+        menuDeletePrimitive(display, (uint8_t *)item);
     }
 }
 
@@ -404,47 +424,51 @@ void MenuFunction_03A6C(void)
 
 /* SF3 unit: menu_compare_candidates | MenuFunction_03FB0 */
 #include "sf3/recovered.h"
+#include "menu_controls.inc"
 
-extern uint8_t menuReference[];
-extern uint8_t menuCandidates;
+extern uint8_t menuEditedButtons[];
+extern uint8_t menuPresetMaps[];
 
-int32_t MenuFunction_03FB0(void)
+/* Index 2 selects the custom label when neither preset matches. */
+int32_t iGetControllerConfig(void)
 {
-    uint32_t record = 0;
-    int32_t width = 9;
-    uint8_t *candidate = &menuCandidates;
-    uint8_t *position;
-    int32_t i;
-    while (record < 2) {
-        i = 0;
-        position = candidate;
-        while (i < 9) {
-            if (menuReference[i] != *position) {
+    uint32_t preset = 0;
+    int32_t width = MENU_BUTTON_COUNT;
+    uint8_t *candidate = menuPresetMaps;
+    uint8_t *binding;
+    int32_t button;
+    while (preset < MENU_PRESET_COUNT) {
+        button = 0;
+        binding = candidate;
+        while (button < MENU_BUTTON_COUNT) {
+            if (menuEditedButtons[button] != *binding) {
                 break;
             }
-            i++;
-            position++;
+            button++;
+            binding++;
         }
-        if (i == width) {
-            return record;
+        if (button == width) {
+            return preset;
         }
-        record++;
-        candidate += 9;
+        preset++;
+        candidate += MENU_BUTTON_COUNT;
     }
-    return record;
+    return preset;
 }
 
 /* SF3 unit: menu_peer_4014 | MenuFunction_04014 */
 #include "sf3/recovered.h"
+#include "menu_controls.inc"
 
-extern uint8_t menuByteTable_4014[];
-extern uint32_t mainWordTable_4014[];
+extern uint8_t menuPendingButtons[];
+extern uint32_t menuActiveButtons[];
 
-int32_t MenuFunction_04014(void)
+/* The menu edits bytes; the active joystick map stores one word per button. */
+int32_t iControllerChanged(void)
 {
-    int32_t index;
-    for (index = 0; index < 9; ++index) {
-        if (menuByteTable_4014[index] != mainWordTable_4014[index])
+    int32_t button;
+    for (button = 0; button < MENU_BUTTON_COUNT; ++button) {
+        if (menuPendingButtons[button] != menuActiveButtons[button])
             return 1;
     }
     return 0;

@@ -52,10 +52,27 @@ class DataProgressTests(unittest.TestCase):
         self.assertTrue(all(a[1] == b[0] for a, b in zip(spans, spans[1:])))
         self.assertEqual(spans[-1][1], end)
         self.assertEqual(sum(u["size"] for u in units), 93384 - 136)
-        self.assertEqual([(u["address"], u["size"]) for u in units if not u["recovered"]],
-                         [(0x8010C260, 144)])
+        self.assertEqual([(u["address"], u["size"]) for u in units if not u["recovered"]], [])
+        self.assertEqual([(u["address"], u["size"]) for u in units
+                          if "main_data_accepted_opaque" in u["categories"]], [(0x8010C260, 144)])
         self.assertTrue(all(u["kind"] == "data" and "main_data" in u["categories"]
                             for u in units))
+
+    def test_accepted_opaque_storage_is_limited_to_the_exact_zero_span(self):
+        def rejects(name, change):
+            objects = data_progress.data_objects()
+            objects["objects"] = [dict(r, **change) if r["name"] == name else r
+                                  for r in objects["objects"]]
+            with tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / "objects.json"
+                path.write_text(json.dumps(objects))
+                with patch.object(data_progress, "DATA_OBJECTS", path), self.assertRaises(ValueError):
+                    data_progress.data_objects()
+        for change in ({"accepted_opaque": 1}, {"address": "0x8010C264"}, {"size": 140},
+                       {"target_sha256": "0" * 64}, {"name": "D_8010C260"}):
+            with self.subTest(change=change):
+                rejects("opaque_8010C260", change)
+        rejects("D_8010C2F0", {"accepted_opaque": True})
 
     def test_alignment_requires_exact_gap_and_anchored_zero_fingerprint(self):
         for change in ({"end": "0x8010C178"}, {"alignment": "CAMERAObjDispatch"},

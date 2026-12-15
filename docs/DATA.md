@@ -2,15 +2,45 @@
 
 ## Opaque US read-only span
 
-`tools/match_data.py` also links the actual camera switch and animation
-string objects together in `local/build/data/camera_strings/module.elf`.
-The 42-entry table ends at `0x8010C260`; `D_8010C2F0` begins the strings.
-Between them, `opaque_8010C260` marks 144 file-backed zero bytes, not a
-claim about the original allocation, contents' purpose or padding. The
+The 144 bytes at `[0x8010C260,0x8010C2F0)` are **reproduced but not
+identified**. The user accepted them as opaque storage after a bounded
+search for an owner found none. Padding is possible but not proven.
+
+- **Reproduction (verified):** `src/data/opaque_8010C260.c` declares one
+  144-byte zero array. The pinned compiler places it in `.rdata`, and its
+  bytes, length and address match retail. It receives ordinary data credit
+  under the extra `main_data_accepted_opaque` category. The denominator
+  is unchanged.
+- **Identification (unknown):** the source does not describe the original
+  declarations, their boundaries or their purpose. The name is a
+  placeholder. `data_progress.ACCEPTED_OPAQUE` allows this one exact zero
+  object and rejects any other row marked `accepted_opaque`.
+
+`tools/match_data.py` links the switch table, this object and the animation
+strings in that order in `local/build/data/camera_strings/module.elf`. The
+42-entry table ends at `0x8010C260`; `D_8010C2F0` begins the strings. The
 entire read-only section `[0x8010C1B8,0x8010CB30)` is fingerprinted and
 compared directly with retail when `--target-exe` is supplied. This is a
-native partial link, not a bootable executable. The interval remains one
-target-only unit; it adds no recovered bytes and removes no eligible bytes.
+native partial link, not a bootable executable.
+
+### Reference search before acceptance
+
+A December 2026 scan of the US executable and its six overlays found
+no reference to the interval:
+
+- No 32-bit value in `[0x8010C260,0x8010C2F0)` occurs at any byte
+  offset, aligned or not.
+- No `lui` of `0x8011` (or `0x8010` before `ori`) in any register is
+  followed within 256 instructions by an immediate that completes an
+  address in the interval. The earlier scan stopped at 32 instructions.
+- The only switch reference to `0x8010C1B8` is at `0x80039C7C`. The bound
+  check at `0x80039C64` is `sltiu 42`, so the index cannot run past
+  the table into the interval.
+- The first animation string is reached only through its
+  `gGabeAnimFiles` pointer.
+
+The SF2 December `SYPHON.MAP` lists only group sections, with no symbol
+or object in the equivalent interval. A computed access remains possible.
 
 ### Cross-build evidence for the 144 bytes
 
@@ -60,7 +90,7 @@ symbols distinguished those declarations.
 
 This comparison suggests the gap could contain several source files'
 constants. It cannot establish the original US SF3 declarations or even
-their boundaries. The full interval remains uncredited.
+their boundaries, so the single reproducing array is not a claim about them.
 
 ## MAIN layout
 
@@ -121,11 +151,20 @@ MAIN, the six `BIN/*.OVL` files and the four unique FOG level modules for HOG
 headers finds exactly these five HOGs (four top-level plus the nested TITLE
 HOG) and nothing in the overlays.
 
-A fourth embedded HOG, the player animations (166 blocks, `CLIMBA.HAN` ...
-`WKRHL2.UPR`), sits inside core `.text` at `0x800C6168`-`0x800F2964` (game
-code ends at `0x800C6168`, the SDK starts at `0x800F2980`). It is currently
-excluded from `main_code` by `config/main_code_exclusions.json` (user decision
-2026-12-03; old and new denominators in [BYTEMATCH](BYTEMATCH.md)).
+A fourth embedded HOG holds 166 player animations (`CLIMBA.HAN` ...
+`WKRHL2.UPR`). Its terminal offset at `0x800C6414`, relative to the data
+start at `0x800C6B1C`, puts the end at `0x800EF7D4`. Using the next SDK
+function as the end of the last block would include unrelated tables.
+The existing `main_code` exclusion through `0x800F2980` is unchanged.
+
+| US range (exclusive end) | Evidence after the final animation |
+| --- | --- |
+| `0x800EF7D4`-`0x800F13C4` | `InitCasRetailTables` walks 149 actions at 48-byte intervals. Their indices cover 0 through 148 once each. |
+| `0x800F13C4`-`0x800F1640` | `iSndRegisterXA` selects SCN1 or SCN2 and registers TRSH separately. The three records start at `0x800F13C4`, `0x800F14E8` and `0x800F159C`. |
+| `0x800F1640`-`0x800F2960` | `InitCasRetailTables` walks 153 animation records at a 32-byte stride before the signed `-1` index at `0x800F2960`. |
+
+These observations establish references, not reconstructed table contents.
+They grant no new code or data credit. The SDK starts at `0x800F2980`.
 
 ## Overlay data
 
@@ -271,7 +310,8 @@ not proof of a contiguous text member. The BIOS data also matches the
 versions match the entire section. SF1 `2687a1d1` independently distinguishes
 the 1,025 entries from the assembler tail.
 
-**Still tracked:** `[8010C260,8010C2F0)` (144 bytes). `CAMERAObjDispatch`
+**Accepted opaque, semantics unknown:** `[8010C260,8010C2F0)` (144 bytes;
+[see above](#opaque-us-read-only-span)). `CAMERAObjDispatch`
 ends its 42-entry table exactly at the start, with no assembler overrun.
 The last non-null `gGabeAnimFiles` pointer selects the string at the end.
 SF2 `8305c483` `src/data/rdata_80109558.c` explicitly borrows this SF3 split,

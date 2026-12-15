@@ -51,6 +51,11 @@ def sha256(data):
     return hashlib.sha256(data).hexdigest()
 
 
+# The only user-accepted opaque object (docs/DATA.md#opaque-us-read-only-span):
+# unreferenced zero bytes whose declarations, and whether any are padding, are unknown.
+ACCEPTED_OPAQUE = ("opaque_8010C260", "rdata", 0x8010C260, 144, sha256(bytes(144)))
+
+
 def main_data_scope():
     scope = json.loads(MAIN_DATA_SCOPE.read_text(encoding="utf-8"))
     if scope["schema_version"] != 1 or scope["version"] != "SCUS_946.40_MAIN":
@@ -97,6 +102,11 @@ def data_objects():
                 raise ValueError("Embedded data object must cover its complete named exclusion")
         elif row["section"] not in SECTION_CATEGORY:
             raise ValueError(f"Unknown initialized data section: {row['section']}")
+        if "accepted_opaque" in row and (
+                row["accepted_opaque"] is not True
+                or (row["name"], row["section"], int(row["address"], 16), row["size"],
+                    row["target_sha256"]) != ACCEPTED_OPAQUE):
+            raise ValueError(f"Unaccepted opaque data object: {row['name']}")
     return manifest
 
 
@@ -158,12 +168,16 @@ def main_data_units():
             if address < cursor or address + row["size"] > end:
                 raise ValueError(f"Overlapping or out-of-section data object: {row['name']}")
             gap(address)
-            units.append({"name": f"main_data/{section['id']}/{row['name']}",
-                          "section": section["id"], "address": address,
-                          "size": row["size"], "kind": "data",
-                          "categories": categories, "recovered": True,
-                          "source_path": row["source_path"], "symbol": row["name"],
-                          "target_sha256": row["target_sha256"]})
+            unit = {"name": f"main_data/{section['id']}/{row['name']}",
+                    "section": section["id"], "address": address,
+                    "size": row["size"], "kind": "data",
+                    "categories": categories, "recovered": True,
+                    "source_path": row["source_path"], "symbol": row["name"],
+                    "target_sha256": row["target_sha256"]}
+            if row.get("accepted_opaque"):
+                unit["categories"] = categories + ["main_data_accepted_opaque"]
+                unit["accepted_opaque"] = True
+            units.append(unit)
             cursor = address + row["size"]
         gap(end)
     if padding:
@@ -307,6 +321,8 @@ def category_definitions():
             {"id": "main_rdata", "name": "Main read-only data (.rdata)"},
             {"id": "main_idata", "name": "Main initialized data (.data)"},
             {"id": "main_sdata", "name": "Main small data (.sdata)"},
+            {"id": "main_data_accepted_opaque",
+             "name": "Main data accepted as opaque storage (semantics unknown)"},
             {"id": "sdk_library", "name": "Sony SDK library code (PsyQ, 989snd)"},
             {"id": "level_script", "name": "Level scripts (FOG .SS bytecode)"}] + (
                 [{"id": "main_asm", "name": "Main code matched as hand-written assembly"}]

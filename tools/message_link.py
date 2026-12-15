@@ -5,6 +5,9 @@ from elf32 import read_elf
 
 # (MAIN caller, offset of its JAL, INIT callee, actual INIT entry).
 CALLS = {
+    # SysChangeLevel loads INIT.OVL before either call.
+    "sf3_change_init_sound": ("SysChangeLevel", 0x154, "SysInitSound", 0x8016E60C),
+    "sf3_change_clear_heap": ("SysChangeLevel", 0x170, "ClearHeapBelow", 0x80162FCC),
     "PathSetupEX_NoMoveInfo": ("CAMERAObjDispatch", 0x9B0, "PathSetupEX_NoMoveInfo", 0x8016946C),
     "InitFunction_0B6E4": ("PLAYERObjDispatch", 0x9C, "InitFunction_0B6E4", 0x8016A05C),
     "LevelCreateGOBJ": ("RELOC_OBJ_SCEN", 0xE8, "LevelCreateGOBJ", 0x80161B70),

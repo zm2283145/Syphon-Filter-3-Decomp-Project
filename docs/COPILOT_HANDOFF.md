@@ -1,10 +1,19 @@
 # Syphon Filter 3 — GitHub Copilot handoff
 
+## US accepted opaque read-only span
+
+The 144 zero bytes at `0x8010C260` are now reproduced by
+`src/data/opaque_8010C260.c` and credited as
+[accepted opaque storage](DATA.md#opaque-us-read-only-span). A wider
+reference scan found no owner; the original declarations, and whether any
+bytes are padding, remain unknown. Do not extend `accepted_opaque` to other
+rows; `data_progress.ACCEPTED_OPAQUE` rejects them.
+
 ## US contextual stubs and opaque link after 77bb062b
 
 [24 unowned intervals](DATA.md#us-initialized-section-alignment) remove
 136 bytes from the US data denominator, with no new matches. The 144-byte
-camera-to-animation gap is [linked but not recovered](DATA.md#opaque-us-read-only-span).
+camera-to-animation gap was then linked but not recovered.
 
 For the nine withdrawals in `fd1f9e08`, rebuild the sources and manifest
 rows from `02bcbd4ced2aeb7f1e39e3b3f377c68ccb23f4a2` in an isolated
@@ -150,8 +159,9 @@ Both are forced C. The new MAIN forced subtotal is 52 routines, 137,896 bytes.
 ## US SDK data after 6e888a7e
 
 [Five original SDK exports](DATA.md#us-psyq-scalar-exports) add 18 data
-bytes without changing code. All 284 remaining MAIN data bytes are zero;
-do not presume the 144-byte interval at `0x8010C260` is alignment.
+bytes without changing code. All 284 then-remaining MAIN data bytes were
+zero; do not presume the 144-byte interval at `0x8010C260` is alignment
+(it is now accepted opaque storage, not identified data).
 
 ## US ParticleWind after 351838a3
 

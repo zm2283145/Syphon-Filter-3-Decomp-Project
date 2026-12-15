@@ -36,7 +36,8 @@ checking their bounds and fingerprints for each build.
 
 MAIN data covers initialized, read-only, small and embedded objects plus
 three PsyQ signatures. The 144 bytes after the camera table remain target-only
-as in the US report. The 39 overlay objects are attributed to their own files
+in the PAL reports; the US acceptance of them as
+[opaque storage](DATA.md#opaque-us-read-only-span) does not carry over. The 39 overlay objects are attributed to their own files
 and to the overlay data category. Level scripts are read from entry 14 of each
 level's FOG container. Generation verifies the image hash, record count, script
 extent and sector fill. CI assembles each script against its own fingerprint.

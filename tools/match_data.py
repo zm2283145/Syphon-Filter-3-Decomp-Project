@@ -71,30 +71,29 @@ def verify_camera_link(linked, original=None):
 
 
 def link_camera_data(grouped):
-    table, strings = "src/data/jtbl_8010C1B8.c", "src/data/strings_8010C2F0.c"
-    gaps = [(u["address"], u["size"]) for u in main_data_units()
-            if not u["recovered"] and u["address"] < STRINGS_START
-            and u["address"] + u["size"] > OPAQUE_START]
-    if gaps != [(OPAQUE_START, STRINGS_START - OPAQUE_START)]:
-        raise ValueError("Opaque preservation must cover exactly the uncredited gap")
+    table, opaque, strings = ("src/data/jtbl_8010C1B8.c", "src/data/opaque_8010C260.c",
+                              "src/data/strings_8010C2F0.c")
+    if [(int(r["address"], 16), r["size"], bool(r.get("accepted_opaque")))
+            for r in grouped.get(opaque, [])] != [(OPAQUE_START, STRINGS_START - OPAQUE_START, True)]:
+        raise ValueError("Accepted opaque object must cover exactly the camera/strings gap")
     CAMERA_LINK.mkdir(parents=True, exist_ok=True)
     script = CAMERA_LINK / "module.ld"
     elf = CAMERA_LINK / "module.elf"
+    objects = [(BUILD / Path(path).stem / "module.o").relative_to(ROOT).as_posix()
+               for path in (table, opaque, strings)]
     symbols = grouped[table][0]["linker_symbols"]
-    script.write_text("".join(f"{k} = {v};\n" for k, v in symbols.items()) + """
-SECTIONS {
-  .rdata 0x8010C1B8 (READONLY) : SUBALIGN(1) {
-    *(.rodata)
-    opaque_8010C260 = .;
-    BYTE(0)
-    . += 143;
-    *(.rdata)
-  }
-  /DISCARD/ : { *(.reginfo) *(.MIPS.abiflags) *(.pdr) *(.comment) *(.gnu.attributes) }
-}
+    script.write_text("".join(f"{k} = {v};\n" for k, v in symbols.items()) + f"""
+SECTIONS {{
+  .rdata 0x8010C1B8 (READONLY) : SUBALIGN(1) {{
+    {objects[0]}(.rodata .rdata)
+    {objects[1]}(.rodata .rdata)
+    {objects[2]}(.rodata .rdata)
+  }}
+  /DISCARD/ : {{ *(.reginfo) *(.MIPS.abiflags) *(.pdr) *(.comment) *(.gnu.attributes) }}
+}}
 """, encoding="ascii")
-    run_checked(["mipsel-linux-gnu-ld", "-T", str(script), "-o", str(elf),
-                 *(str(BUILD / Path(path).stem / "module.o") for path in (table, strings))])
+    run_checked(["mipsel-linux-gnu-ld", "-T", script.relative_to(ROOT).as_posix(),
+                 "-o", elf.relative_to(ROOT).as_posix(), *objects])
     verify_camera_link(read_elf(elf))
 
 

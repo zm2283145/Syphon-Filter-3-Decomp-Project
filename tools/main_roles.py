@@ -27,7 +27,11 @@ def qualify(objects, directory, *, init=False, title=False):
     by_start = {o.start: o for o in objects}
     # MAIN exports Sf3InitObjectTableRole as the AFRICA1 string. The
     # identically spelled external in BEAM is the 76-byte object table.
-    rows = {0x801653C0: ("Sf3InitObjectTableRole", "InitGlobal_80121BFC", 0x80121BFC)} if init else ROWS
+    rows = {
+        0x801653C0: ("Sf3InitObjectTableRole", "InitGlobal_80121BFC", 0x80121BFC),
+        # INIT resets a word, not MAIN's byte at 0x8012229C.
+        0x8015EE9C: ("gStallLoaded", "D_801223C4", 0x801223C4),
+    } if init else ROWS
     if title:
         # Only the shared query reader uses TITLE2's mask spelling. In
         # TITLE the same name also denotes the memory card filename format.
@@ -44,6 +48,11 @@ def qualify(objects, directory, *, init=False, title=False):
             if (obj.exports.get("iQuery") != start or refs != [(0x1C, 5), (0x20, 6)]
                     or struct.unpack_from("<II", code, 0x1C) != (0x3C040000, 0x24840000)):
                 raise ValueError("Incorrect TITLE query mask")
+        elif old == "gStallLoaded":
+            if (obj.exports.get("iLevelLoadDatFileInit") != 0x8015F200
+                    or refs != [(0x5F8, 5), (0x5FC, 6)]
+                    or struct.unpack_from("<II", code, 0x5F8) != (0x3C010000, 0xAC200000)):
+                raise ValueError("Invalid INIT common string count reset")
         elif init:
             if (obj.exports.get("BEAMObjInit") != start or refs != [(96, 5), (100, 6)]
                     or obj.imports.get("Sf3InitLookupObjectRole") != 0x80161B70

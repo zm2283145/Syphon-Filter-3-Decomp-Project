@@ -20,14 +20,17 @@ does not yet produce a bootable game.**
   its dependencies at the original addresses. Linked bytes are part of the
   matched total, not extra credit.
 
-The default report covers native code and data. Of 117,014 native data
-bytes, 116,870 match (99.88%) and 100,644 link (86.01%). The
+The default report covers native code and data. All 117,014 native data
+bytes match (100%), including 144 bytes of
+[accepted opaque storage](docs/DATA.md#opaque-us-read-only-span).
+The combined build links 101,820 native data bytes (87.02%) and
+1,025,708 code bytes (89.19%). The
 [full retail view](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project?version=SCUS_946.40_RETAIL) also tracks
 19 interpreted scripts. All 145,916 script bytes assemble exactly.
 
-We have identified **99.95% of tracked US data** including scripts. The remaining
-[144 bytes](docs/DATA.md#opaque-us-read-only-span) are preserved in place,
-but their purpose is unknown. They still count as unrecovered. The
+Every tracked US data byte is now reproduced, including scripts. The
+144 opaque bytes match retail, but their original declarations and purpose
+are unknown, and they may be padding. The
 inherited `OBJ_SCEN` module is present on disc; we have not established
 that SF3 runs it. Progress measures tracked code and data, not game assets
 or playability.

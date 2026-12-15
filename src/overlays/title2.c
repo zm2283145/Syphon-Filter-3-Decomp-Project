@@ -565,79 +565,83 @@ void iKillCursor(int32_t index)
 }
 
 /* SF3 unit: title2_function_01c0c | Title2Function_01C0C */
+#include "title_card.inc"
 /* SF3 retail BIN/TITLE2.OVL +0x1C0C..+0x1F7C: Title2Function_01C0C (880 bytes); its .text is exactly the retail allocation. */
 #include "sf2/recovered.h"
 
-/* Title2Function_01C0C (offset placeholder; TITLE2 copy of TitleFunction_00D10): title query windows for title modes 4/7, 8, 13 and 15. Renamed labels: D_80150B60->D_80150E48. */
-/* Title2Function_01C0C: Title query windows: removes the two title query windows, then for title modes 4/7, 8 and 13 creates the matching window set (colour, justification) from the rectangle table and adds the prompt strings. */
-void Title2Function_01C0C(void)
+/* TITLE2 counterpart of TitleFunction_00D10.
+ * Renamed labels: D_80150B60->D_80150E48. */
+void Title2RebuildQueryWindows(void)
 {
-    struct Rect { int32_t x; int32_t y; int32_t w; int32_t h; };
-    extern uint8_t *mData;
+    extern TitleCardData *mData;
     extern uint32_t mTitleMode;
-    extern struct Rect D_80150E48[];
+    extern TitleQueryRect title2QueryRects[];
     extern char *D_8015E730;
     extern char *D_8015E728;
     extern char *D_8015E724;
 
     extern int32_t TextAddString(int32_t window, char *text, int32_t a, int32_t b);
-    int32_t i;
-    int32_t *rect;
-    int32_t w1;
-    int32_t w2;
-    int32_t w4;
-    int32_t w5;
+    int32_t slot;
+    TitleQueryRect *rect;
+    int32_t promptWindow;
+    int32_t leftWindow;
+    int32_t rightWindow;
+    int32_t singleWindow;
 
-    for (i = 0; i < 2; i++) {
-        if (*(int32_t *)(mData + 0x9a90 + i * 4) != -1) {
-            TextRemoveWindowNow(*(int32_t *)(mData + 0x9a90 + i * 4));
-            *(int32_t *)(mData + 0x9a90 + i * 4) = -1;
+    /* Modes without a prompt still need the previous windows removed. */
+    for (slot = 0; slot < 2; slot++) {
+        if (mData->queryWindows[slot] != TITLE_NO_WINDOW) {
+            TextRemoveWindowNow(mData->queryWindows[slot]);
+            mData->queryWindows[slot] = TITLE_NO_WINDOW;
         }
     }
     switch (mTitleMode) {
     case 4:
     case 7:
-        w1 = TextAddWindow(D_80150E48[0].x, D_80150E48[0].y, D_80150E48[0].w, D_80150E48[0].h);
-        TextSetWindowColor(w1, 0x6e, 0x82, 0xc8);
-        TextSetWindowJustification(w1, 1);
-        *(int32_t *)(mData + 0x9a90) = w1;
-        TextAddString(w1, D_8015E730, -1, 0);
-        TextAddString(*(int32_t *)(mData + 0x9a90), D_8015E728, -1, 0);
+        rect = &title2QueryRects[0];
+        promptWindow = TextAddWindow(rect->x, rect->y, rect->width, rect->height);
+        TextSetWindowColor(promptWindow, 0x6e, 0x82, 0xc8);
+        TextSetWindowJustification(promptWindow, 1);
+        TITLE_WORD(mData, queryWindows[0]) = promptWindow;
+        TextAddString(promptWindow, D_8015E730, -1, 0);
+        TextAddString(TITLE_WORD(mData, queryWindows[0]), D_8015E728, -1, 0);
         break;
     case 8:
-        rect = &D_80150E48[1].x;
-        w2 = TextAddWindow(rect[0], rect[1], rect[2], rect[3]);
-        TextSetWindowColor(w2, 0x6e, 0x82, 0xc8);
-        TextSetWindowJustification(w2, 1);
-        *(int32_t *)(mData + 0x9a90) = w2;
-        TextAddString(w2, D_8015E730, -1, 0);
-        rect += 4;
-        w4 = TextAddWindow(rect[0], rect[1], rect[2], rect[3]);
-        TextSetWindowColor(w4, 0x6e, 0x82, 0xc8);
-        TextSetWindowJustification(w4, -1);
-        *(int32_t *)(mData + 0x9a94) = w4;
-        TextAddString(w4, D_8015E724, -1, 0);
-        TextAddString(*(int32_t *)(mData + 0x9a94), D_8015E728, -1, 0);
+        rect = &title2QueryRects[1];
+        leftWindow = TextAddWindow(rect->x, rect->y, rect->width, rect->height);
+        TextSetWindowColor(leftWindow, 0x6e, 0x82, 0xc8);
+        TextSetWindowJustification(leftWindow, 1);
+        TITLE_WORD(mData, queryWindows[0]) = leftWindow;
+        TextAddString(leftWindow, D_8015E730, -1, 0);
+        rect++;
+        rightWindow = TextAddWindow(rect->x, rect->y, rect->width, rect->height);
+        TextSetWindowColor(rightWindow, 0x6e, 0x82, 0xc8);
+        TextSetWindowJustification(rightWindow, -1);
+        TITLE_WORD(mData, queryWindows[1]) = rightWindow;
+        TextAddString(rightWindow, D_8015E724, -1, 0);
+        TextAddString(TITLE_WORD(mData, queryWindows[1]), D_8015E728, -1, 0);
         break;
     case 13:
-        w5 = TextAddWindow(D_80150E48[3].x, D_80150E48[3].y, D_80150E48[3].w, D_80150E48[3].h);
-        TextSetWindowColor(w5, 0x6e, 0x82, 0xc8);
-        TextSetWindowJustification(w5, -1);
-        *(int32_t *)(mData + 0x9a90) = w5;
-        TextAddString(w5, D_8015E728, -1, 0);
+        rect = &title2QueryRects[3];
+        singleWindow = TextAddWindow(rect->x, rect->y, rect->width, rect->height);
+        TextSetWindowColor(singleWindow, 0x6e, 0x82, 0xc8);
+        TextSetWindowJustification(singleWindow, -1);
+        TITLE_WORD(mData, queryWindows[0]) = singleWindow;
+        TextAddString(singleWindow, D_8015E728, -1, 0);
         break;
     case 15:
-        w1 = TextAddWindow(-178, -103, 68, 50);
-        TextSetWindowColor(w1, 0x6e, 0x82, 0xc8);
-        TextSetWindowJustification(w1, 1);
-        *(int32_t *)(mData + 0x9a90) = w1;
-        TextAddString(w1, D_8015E730, -1, 0);
-        w4 = TextAddWindow(100, 77, 84, 20);
-        TextSetWindowColor(w4, 0x6e, 0x82, 0xc8);
-        TextSetWindowJustification(w4, -1);
-        *(int32_t *)(mData + 0x9a94) = w4;
-        TextAddString(w4, D_8015E724, -1, 0);
-        TextAddString(*(int32_t *)(mData + 0x9a94), D_8015E728, -1, 0);
+        /* TITLE2 uses fixed corners here, not the mode 8 rectangle pair. */
+        promptWindow = TextAddWindow(-178, -103, 68, 50);
+        TextSetWindowColor(promptWindow, 0x6e, 0x82, 0xc8);
+        TextSetWindowJustification(promptWindow, 1);
+        TITLE_WORD(mData, queryWindows[0]) = promptWindow;
+        TextAddString(promptWindow, D_8015E730, -1, 0);
+        rightWindow = TextAddWindow(100, 77, 84, 20);
+        TextSetWindowColor(rightWindow, 0x6e, 0x82, 0xc8);
+        TextSetWindowJustification(rightWindow, -1);
+        TITLE_WORD(mData, queryWindows[1]) = rightWindow;
+        TextAddString(rightWindow, D_8015E724, -1, 0);
+        TextAddString(TITLE_WORD(mData, queryWindows[1]), D_8015E728, -1, 0);
         break;
     }
 }
@@ -1408,65 +1412,23 @@ void Title2StartCardLoad_35C4(int32_t start)
 
 
 /* SF3 unit: title2_function_036b8 | Title2Function_036B8 */
+#include "title_card.inc"
 /* SF3 retail BIN/TITLE2.OVL +0x36B8..+0x37C4: Title2Function_036B8 (268 bytes); the assembler pads its .text to 272 (4 unowned alignment bytes, flagged on the row). */
 #include "sf2/recovered.h"
 
-/* Title2Function_036B8 (SF2 twin title_0342C): TITLE2 copy of the ASCII to Shift-JIS card title conversion. */
-/* Title2Function_036B8: Converts an ASCII card title to Shift-JIS (byte-swapped halfwords): letters and digits to full-width, space and % : ( ) - to their full-width forms, anything else to a space with a failure result; terminates the output. */
-int32_t Title2Function_036B8(char *s, uint16_t *out)
-{
-    extern int32_t strlen(const char *s);
-    int32_t ok;
-    int32_t i, n;
-    int32_t w;
-
-    ok = 1;
-    n = strlen(s);
-    for (i = 0; i < n; i++) {
-        switch (s[i]) {
-        case 'a' ... 'z':
-            w = s[i] - 0x7DE0;
-            break;
-        case '0' ... '9':
-        case 'A' ... 'Z':
-            w = s[i] + 0x821F;
-            break;
-        default:
-            ok = 0;
-        case ' ':
-            w = 0x8140;
-            break;
-        case '%':
-            w = 0x8193;
-            break;
-        case ':':
-            w = 0x8146;
-            break;
-        case '(':
-            w = 0x8169;
-            break;
-        case ')':
-            w = 0x816A;
-            break;
-        case '-':
-            w = 0x817C;
-            break;
-        }
-        out[i] = (w << 8) | ((uint16_t)w >> 8);
-    }
-    out[i] = 0;
-    return ok;
-}
+#define ENCODE_CARD_TITLE Title2EncodeCardTitle
+#include "title_encode_card_title.inc"
 
 /* SF3 unit: title2_i_card_format | iCardFormat */
 /* SF3 retail BIN/TITLE2.OVL +0x380C: iCardFormat. Ported from the SF2 recovered
  * src/recovered/title_overlay_round37.c (zm2283145/Syphon-Filter-2-Decomp-Project, MIT);
  * name from SF2 (prototype SYPHON.MAP where available). */
 #include "sf2/recovered.h"
+#include "title_card.inc"
 
 void iCardFormat(int proceed)
 {
-    extern uint8_t *mData;
+    extern TitleCardData *mData;
     extern uint8_t iCardWaitForCompletion(void);
     extern void iCardDo(int);
     extern int MemCardFormat(int);
@@ -1480,10 +1442,10 @@ void iCardFormat(int proceed)
         iCardDo(0);
         if (iCardWaitForCompletion()) {
             if (iCardCheckError(MemCardFormat(0))) {
-                *(int32_t *)(mData + 0x9A7C) = 6;
+                mData->cardState = 6;
                 iCardDo(1);
             }
-        } else if (*(int32_t *)(mData + 0x9A7C) == 6) {
+        } else if (mData->cardState == 6) {
             iTitleRestart();
             iQuery(*(void **)(mQueryData + 12), 1, 0, 0);
         }
@@ -1491,58 +1453,63 @@ void iCardFormat(int proceed)
 }
 
 /* SF3 unit: title2_function_03928 | Title2Function_03928 */
+#include "title_card.inc"
 /* SF3 retail BIN/TITLE2.OVL +0x3928..+0x3AAC: Title2Function_03928 (388 bytes); the assembler pads its .text to 400 (12 unowned alignment bytes, flagged on the row). */
 #include "sf2/recovered.h"
 
-/* Title2Function_03928 (SF2 twin title_0369C): memory-card save - builds and converts the card file title, creates the card file and on success queries, writes the icon block and queues the card operations; otherwise flushes the operation queue. Renamed labels: D_8014BF04->D_8015106C, D_801566F8->D_8015C7E8, D_801568F8->D_8015C9E8, D_801587DC->D_8015E8E0, D_80158870->D_8015E974, func_801447C4->func_80148FC4, func_80144DA8->func_801495A8, func_8014ED7C->Title2Function_036B8, iTitleQueryString107->Title2ShowQuery_2D04. */
-/* Title2Function_03928: Memory-card save: builds the card file title (game file or settings file icon), converts it with Title2Function_036B8 (SF2 title_0342C), creates the card file and, on success, queries, writes the icon block and queues the card operations (failure callback Title2ShowQuery_2D04); otherwise flushes the operation queue. */
-void Title2Function_03928(int32_t go)
+/* SF2 counterpart: title_0369C.
+ * Renamed labels: D_8014BF04->D_8015106C, D_801566F8->D_8015C7E8, D_801568F8->D_8015C9E8,
+ * D_801587DC->D_8015E8E0, D_80158870->D_8015E974, func_801447C4->func_80148FC4,
+ * func_80144DA8->func_801495A8, func_8014ED7C->Title2Function_036B8,
+ * iTitleQueryString107->Title2ShowQuery_2D04. */
+void Title2BeginCardSave(int32_t confirmed)
 {
-    struct CardIcon { int32_t f0; uint16_t title[1]; };
-    extern uint8_t *mData;
+    extern TitleCardData *mData;
     extern char titleCardFileTemplate[];
-    extern char D_8015106C[];
-    extern char *D_8015E974;
-    extern char *D_8015E8E0;
-    extern struct CardIcon D_8015C7E8;
-    extern struct CardIcon D_8015C9E8;
+    extern char title2GameNameFormat[];
+    extern char *titleSettingsName;
+    extern char *titleCardWritePrompt;
+    extern TitleCardIcon title2GameIcon;
+    extern TitleCardIcon title2SettingsIcon;
     extern void (*mCardFailedCallback)(void);
     extern int32_t strcmp(const char *a, const char *b);
-    extern int32_t Title2Function_036B8(char *s, uint16_t *out);
+    extern int32_t Title2EncodeCardTitle(char *ascii, uint16_t *title);
     extern uint8_t iCardWaitForCompletion(void);
     extern int32_t func_801495A8(int32_t a, uint8_t *name, int32_t blocks);
-    extern int32_t iCardCheckError(int32_t err);
+    extern int32_t iCardCheckError(int32_t error);
     extern void iQuery(char *text, int32_t a, int32_t b, int32_t c);
-    extern void func_80148FC4(int32_t a, uint8_t *name, struct CardIcon *icon, int32_t b, int32_t size);
+    extern void func_80148FC4(int32_t a, uint8_t *name, TitleCardIcon *icon, int32_t b, int32_t size);
     extern void iOperationPush(int32_t op);
     extern void iOperationFlush(void);
     extern void Title2ShowQuery_2D04(void);
-    char buf[40];
-    struct CardIcon *icon;
+    char cardTitle[40];
+    TitleCardIcon *icon;
     int32_t blocks;
-    int32_t err;
+    int32_t createResult;
 
-    if (go) {
-        if (strcmp((char *)(mData + 0x9A38), titleCardFileTemplate) != 0) {
-            sprintf(buf, D_8015106C, mData + 0x9A44);
-            icon = &D_8015C7E8;
+    /* Declining cancels the queue. A pending card request leaves it intact. */
+    if (confirmed) {
+        if (strcmp((char *)mData->fileName, titleCardFileTemplate) != 0) {
+            sprintf(cardTitle, title2GameNameFormat, mData->fileName + TITLE_NAME_PREFIX);
+            icon = &title2GameIcon;
             blocks = 2;
         } else {
-            strcpy(buf, D_8015E974);
-            icon = &D_8015C9E8;
+            strcpy(cardTitle, titleSettingsName);
+            icon = &title2SettingsIcon;
             blocks = 1;
         }
-        Title2Function_036B8(buf, icon->title);
+        Title2EncodeCardTitle(cardTitle, icon->title);
         if (iCardWaitForCompletion()) {
-            err = func_801495A8(0, mData + 0x9A38, blocks);
-            if (err == 0 || iCardCheckError(err)) {
-                *(int32_t *)(mData + 0x9A7C) = 0;
-                iQuery(D_8015E8E0, 4, 0, 0);
-                func_80148FC4(0, mData + 0x9A38, icon, 0, 0x200);
-                iOperationPush(3);
-                iOperationPush(7);
+            createResult = func_801495A8(0, mData->fileName, blocks);
+            if (createResult == 0 || iCardCheckError(createResult)) {
+                TITLE_WORD(mData, cardState) = 0;
+                iQuery(titleCardWritePrompt, 4, 0, 0);
+                func_80148FC4(0, mData->fileName, icon, 0, TITLE_CARD_ICON_BYTES);
+                /* Write the payload after the icon, then read it back for comparison. */
+                iOperationPush(TITLE_CARD_WRITE);
+                iOperationPush(TITLE_CARD_READ_BACK);
                 mCardFailedCallback = Title2ShowQuery_2D04;
-                *(int32_t *)(mData + 0x9A7C) = 6;
+                mData->cardState = 6;
                 iOperationPush(0);
             }
         }
@@ -1552,159 +1519,77 @@ void Title2Function_03928(int32_t go)
 }
 
 /* SF3 unit: title2_i_card_check_error | iCardCheckError */
+#include "title_card.inc"
 /* SF3 retail BIN/TITLE2.OVL +0x3AAC..+0x3D3C: iCardCheckError (656 bytes); its .text is exactly the retail allocation. */
 #include "sf3/recovered.h"
 
-/* iCardCheckError (TITLE2 copy): memory-card error dispatcher. */
-int32_t iCardCheckError(int32_t err)
-{
-    extern uint8_t *mData;
-    extern char **mQueryData;
-    extern void (*mCardSuccessCallback)(void);
-    extern void (*mCardFailedCallback)(void);
-    extern uint8_t mSettingsExist;
-    extern uint8_t D_8015E5F8;
-    extern void iOperationFlush(void);
-    extern void iOperationPush(int32_t op);
-    extern void iTitleRestart(void);
-    extern void iQuery(char *text, int32_t a, int32_t b, void (*cb)(int32_t));
-    extern void iCardWriteFile(int32_t go);
-    extern void Title2Function_03928(int32_t go);
-    extern void iCardFormat(int32_t go);
-    void (*cb)(void);
-
-    if (err == 0) {
-        if (*(int16_t *)(mData + 0x9A50) >= *(int16_t *)(mData + 0x9A52)) {
-            cb = mCardSuccessCallback;
-            mCardFailedCallback = 0;
-            if (cb) {
-                mCardSuccessCallback = 0;
-                cb();
-            }
-        }
-        return 1;
-    }
-    switch (err) {
-    case 3:
-        *(int32_t *)(mData + 0x9A7C) = 6;
-        break;
-    case 1:
-        mSettingsExist = 0;
-        D_8015E5F8 = 0;
-        *(int32_t *)(mData + 0x9A7C) = 1;
-        break;
-    case 2:
-        mSettingsExist = 0;
-        D_8015E5F8 = 0;
-        *(int32_t *)(mData + 0x9A7C) = 2;
-        break;
-    case 7:
-        *(int32_t *)(mData + 0x9A7C) = 5;
-        break;
-    case 4:
-        mSettingsExist = 0;
-        D_8015E5F8 = 0;
-        *(int32_t *)(mData + 0x9A7C) = 4;
-        break;
-    case 5:
-    case 6:
-        break;
-    default:
-        *(int32_t *)(mData + 0x9A7C) = 2;
-        break;
-    }
-    cb = mCardFailedCallback;
-    if (cb) {
-        mCardFailedCallback = 0;
-        cb();
-        return 0;
-    }
-    switch (err) {
-    case 3:
-        iOperationFlush();
-        iOperationPush(1);
-        break;
-    case 6:
-        iQuery(mQueryData[err], 2, 0, iCardWriteFile);
-        break;
-    case 1:
-    case 2:
-    case 7:
-        iTitleRestart();
-        iQuery(mQueryData[err], 1, 0, 0);
-        break;
-    case 5:
-        iQuery(mQueryData[err], 2, 0, Title2Function_03928);
-        break;
-    case 4:
-        iQuery(mQueryData[err], 2, 0, iCardFormat);
-        break;
-    default:
-        *(int32_t *)(mData + 0x9A7C) = 2;
-        break;
-    }
-    return 0;
-}
+#define BEGIN_CARD_SAVE Title2BeginCardSave
+#define USED_BLOCKS title2UsedBlocks
+#include "title_card_error.inc"
 
 /* SF3 unit: title2_function_03d3c | Title2Function_03D3C */
+#include "title_card.inc"
 /* SF3 retail BIN/TITLE2.OVL +0x3D3C..+0x3ED0: Title2Function_03D3C (404 bytes); the assembler pads its .text to 416 (12 unowned alignment bytes, flagged on the row). */
 #include "sf2/recovered.h"
 
-/* Title2Function_03D3C (SF2 twin title_03AB0, size differs): TITLE2 card operation dispatcher; operation 1's query only in multiplayer. Renamed labels: D_801587D4->D_8015E8D8, D_801587D8->D_8015E8DC, D_801587DC->D_8015E8E0, func_80143AF0->func_801482F0, func_80143E74->func_80148674, func_8014456C->func_80148D6C, func_801447C4->func_80148FC4, func_8014EFEC->Title2Function_03928. */
-/* Title2Function_03D3C: Card operation dispatcher: runs card operation 0-7 (format, read directory, read/write game or settings file, save, push mode 4) and shows the operation's query text; operation 8 does nothing. */
-void Title2Function_03D3C(uint32_t op)
+/* SF2 counterpart: title_03AB0.
+ * Renamed labels: D_801587D4->D_8015E8D8, D_801587D8->D_8015E8DC, D_801587DC->D_8015E8E0,
+ * func_80143AF0->func_801482F0, func_80143E74->func_80148674, func_8014456C->func_80148D6C,
+ * func_801447C4->func_80148FC4, func_8014EFEC->Title2Function_03928. */
+void Title2RunCardOperation(uint32_t operation)
 {
-    extern uint8_t *mData;
-    extern char *D_8015E8D8;
+    extern TitleCardData *mData;
+    extern char *titleCardDirectoryPrompt;
     extern uint8_t gMultiPlayerFlag;
-    extern char *D_8015E8DC;
-    extern char *D_8015E8E0;
+    extern char *titleCardReadPrompt;
+    extern char *titleCardWritePrompt;
     extern void func_801482F0(int32_t a);
     extern void func_80148674(int32_t a);
-    extern void func_80148D6C(int32_t a, uint8_t *name, uint8_t *data, int32_t b, int32_t size);
-    extern void func_80148FC4(int32_t a, uint8_t *name, uint8_t *data, int32_t b, int32_t size);
-    extern void Title2Function_03928(int32_t go);
+    extern void func_80148D6C(int32_t a, uint8_t *name, uint8_t *data, int32_t b, int32_t byteCount);
+    extern void func_80148FC4(int32_t a, uint8_t *name, uint8_t *data, int32_t b, int32_t byteCount);
+    extern void Title2BeginCardSave(int32_t go);
     extern void iTitlePushMode(int32_t mode);
     extern void iQuery(char *text, int32_t a, int32_t b, int32_t c);
-    char *msg;
-    int32_t size;
+    char *prompt;
+    int32_t byteCount;
 
-    msg = 0;
-    if (op == 8)
+    prompt = 0;
+    if (operation == TITLE_CARD_NO_OPERATION)
         return;
-    switch (op) {
+    switch (operation) {
     case 0:
         func_801482F0(0);
         break;
-    case 1:
+    case TITLE_CARD_DIRECTORY:
+        /* Only the prompt is multiplayer-specific; always request the directory. */
         if (gMultiPlayerFlag)
-            msg = D_8015E8D8;
+            prompt = titleCardDirectoryPrompt;
         func_80148674(0);
         break;
-    case 2:
-        size = *(int32_t *)(mData + 0x9A84);
-        if (size > 0x400)
-            msg = D_8015E8DC;
-        func_80148D6C(0, mData + 0x9A38, mData + 4, *(int32_t *)(mData + 0x9A88), size);
+    case TITLE_CARD_READ:
+        byteCount = mData->transferSize;
+        if (byteCount > 0x400)
+            prompt = titleCardReadPrompt;
+        func_80148D6C(0, mData->fileName, mData->saveBuffer, mData->fileOffset, byteCount);
         break;
-    case 4:
-        Title2Function_03928(1);
+    case TITLE_CARD_BEGIN_SAVE:
+        Title2BeginCardSave(1);
         break;
-    case 3:
-        msg = D_8015E8E0;
-        func_80148FC4(0, mData + 0x9A38, mData + 4, *(int32_t *)(mData + 0x9A88), *(int32_t *)(mData + 0x9A84));
+    case TITLE_CARD_WRITE:
+        prompt = titleCardWritePrompt;
+        func_80148FC4(0, mData->fileName, mData->saveBuffer, mData->fileOffset, mData->transferSize);
         break;
     case 5:
         break;
     case 6:
         iTitlePushMode(4);
         break;
-    case 7:
-        func_80148D6C(0, mData + 0x9A38, mData + 0x4004, *(int32_t *)(mData + 0x9A88), *(int32_t *)(mData + 0x9A84));
+    case TITLE_CARD_READ_BACK:
+        func_80148D6C(0, mData->fileName, mData->readBackBuffer, mData->fileOffset, mData->transferSize);
         break;
     }
-    if (msg)
-        iQuery(msg, 4, 0, 0);
+    if (prompt)
+        iQuery(prompt, 4, 0, 0);
 }
 
 /* SF3 unit: title2_i_card_file_exist | iCardFileExist */
@@ -1795,74 +1680,77 @@ void sf_func_8014F5EC(void) {
 }
 
 /* SF3 unit: title2_function_04124 | Title2Function_04124 */
+#include "title_card.inc"
 /* SF3 retail BIN/TITLE2.OVL +0x4124..+0x44D0: Title2Function_04124 (940 bytes); the assembler pads its .text to 944 (4 unowned alignment bytes, flagged on the row). */
 #include "sf2/recovered.h"
 
-/* Title2Function_04124: TITLE2 memory-card completion handler (counterpart of TITLE TitleFunction_0316C). Renamed labels: Title2Function_03F3C->sf_func_8014F5EC, iLoadSettings->Title2StartCardOperation_3088. */
-void Title2Function_04124(void)
+/* TITLE2 counterpart of TitleFunction_0316C.
+ * Renamed labels: Title2Function_03F3C->sf_func_8014F5EC,
+ * iLoadSettings->Title2StartCardOperation_3088. */
+void Title2PollCard(void)
 {
-    extern uint8_t *mData;
+    extern TitleCardData *mData;
     extern int32_t mTitleMode;
     extern int32_t mQueryType;
     extern uint8_t mSettingsExist;
     extern void (*mCardFailedCallback)(void);
-    extern int32_t MemCardSync(int32_t mode, uint32_t *cmd, int32_t *result);
+    extern int32_t MemCardSync(int32_t mode, uint32_t *command, int32_t *result);
     extern uint32_t iOperationPop(void);
-    extern void Title2Function_03D3C(uint32_t op);
+    extern void Title2RunCardOperation(uint32_t op);
     extern void iTitleRestart(void);
     extern int32_t iCardCheckError(int32_t err);
     extern void iTitlePopMode(void);
     extern void sf_func_8014F5EC(void);
     extern void Title2StartCardOperation_3088(int32_t a);
     extern void iOperationFlush(void);
-    uint32_t cmd;
+    uint32_t command;
     int32_t result;
-    int32_t state;
+    int32_t cardState;
 
-    switch (MemCardSync(1, &cmd, &result)) {
+    switch (MemCardSync(1, &command, &result)) {
     case 0:
         break;
     case -1:
         if (mTitleMode == 1 && mQueryType != 4)
             break;
         if (mTitleMode != 4 && mTitleMode != 7
-            && *(int16_t *)(mData + 0x9A50) < *(int16_t *)(mData + 0x9A52)) {
-            *(int32_t *)(mData + 0x9A80) = 0;
-            Title2Function_03D3C(iOperationPop());
+            && mData->queue.current < mData->queue.end) {
+            mData->retryCount = 0;
+            Title2RunCardOperation(iOperationPop());
         } else {
             if (mTitleMode == 5)
-                (*(int32_t *)(mData + 0x9A80))++;
-            Title2Function_03D3C(0);
+                (mData->retryCount)++;
+            Title2RunCardOperation(0);
         }
         break;
     case 1:
         if (mTitleMode == 1 && mQueryType == 4
-            && !(*(int16_t *)(mData + 0x9A50) < *(int16_t *)(mData + 0x9A52)))
+            && !(mData->queue.current < mData->queue.end))
             iTitlePopMode();
-        switch (cmd) {
+        switch (command) {
         case 1:
             if (result == 3) {
-                *(int32_t *)(mData + 0x9A7C) = 6;
-                Title2Function_03D3C(1);
+                mData->cardState = 6;
+                Title2RunCardOperation(TITLE_CARD_DIRECTORY);
             } else if (result == 1) {
-                if (*(int32_t *)(mData + 0x9A7C) != 1) {
-                    *(int32_t *)(mData + 0x9A7C) = 1;
+                if (mData->cardState != 1) {
+                    mData->cardState = 1;
                     iTitleRestart();
                 }
             } else {
-                state = *(int32_t *)(mData + 0x9A7C);
-                if (state == 0) {
+                cardState = mData->cardState;
+                if (cardState == 0) {
                     iCardCheckError(result);
                     if (mTitleMode == 5
-                        && !(*(int16_t *)(mData + 0x9A50) < *(int16_t *)(mData + 0x9A52)))
+                        && !(mData->queue.current < mData->queue.end))
                         iTitlePopMode();
-                } else if (state == 6)
-                    Title2Function_03D3C(1);
+                } else if (cardState == 6)
+                    Title2RunCardOperation(TITLE_CARD_DIRECTORY);
             }
             break;
         case 2:
             if (result == 3 || iCardCheckError(result)) {
-                if (*(int32_t *)(mData + 0x9A7C) == 6) {
+                if (mData->cardState == 6) {
                     sf_func_8014F5EC();
                     if (mSettingsExist && (mTitleMode == 0 || mTitleMode == 15))
                         Title2StartCardOperation_3088(1);
@@ -1870,8 +1758,9 @@ void Title2Function_04124(void)
             }
             break;
         case 3:
-            if (*(int32_t *)(mData + 0x9A7C) == 6)
+            if (mData->cardState == 6)
                 mCardFailedCallback = iOperationFlush;
+            /* Fall through: both commands report their result to the same handler. */
         case 4:
             iCardCheckError(result);
             break;
@@ -2716,12 +2605,14 @@ void Title2CallWithContext_5C84(int32_t context, int32_t value)
 }
 
 /* SF3 unit: title2_function_05cc4 | Title2Function_05CC4 */
+#include "title_card.inc"
 /* SF3 retail BIN/TITLE2.OVL +0x5CC4 (runtime 0x80156614): Title2Function_05CC4 (2,500 bytes), multiplayer match-setup joystick
    handler (confirm, cancel/teardown, up/down window select, left/right value change). Written for SF3 from the retail disassembly.
    FORCED (see the config row's forced_match): the three right-press stores of firstPlayer/model/arena go through the held
    choices pointer with integer address arithmetic (MP_INFO_FROM_CHOICES). Retail addresses them as -0x88/-0x44/-0x8 off the
    &choices register; plain 'gMpGameInfo.x = v' stores are emitted absolute because gcc 2.7.2 cse's path from the function top
-   (PATHLENGTH 10) ends at the switch tree. Best natural form: 48 aligned diff lines (2,492/2,500 bytes). */#include <stdint.h>
+   (PATHLENGTH 10) ends at the switch tree. Best natural form: 48 aligned diff lines (2,492/2,500 bytes). */
+#include <stdint.h>
 
 typedef struct MatchSelectionView {
     char name[8];
@@ -2763,7 +2654,7 @@ extern char *D_8015C758[5];
 extern void *gTextCamera;
 extern void iKillCursor(int32_t);
 extern void iStartFirstLevel(int32_t);
-extern void Title2Function_01C0C(void);
+extern void Title2RebuildQueryWindows(void);
 extern char *strcpy(char *, const char *);
 extern void InterfaceForceOff(int32_t, int32_t);
 extern void EGSDisplayDeleteSprite(void *, SfMpSprite *);
@@ -2822,7 +2713,7 @@ void Title2Function_05CC4(uint32_t pressed)
         iKillCursor(0);
         titleSelectedLevel = arena + 19;
         iStartFirstLevel(1);
-        Title2Function_01C0C();
+        Title2RebuildQueryWindows();
         D_80121B70 = model;
         D_80121B74 = 0;
         D_80121B72 = D_8015C76C;
@@ -4777,6 +4668,7 @@ void Title2ConfirmPlayer_A320(int32_t player)
 
 
 /* SF3 unit: title2_mp_execute_a388 | iExecuteMpOptions iExecuteMpPlayer */
+#include "title_card.inc"
 /* SF3 retail BIN/TITLE2.OVL +0xA388..0xA658: iExecuteMpOptions and
  * iExecuteMpPlayer, linked as one 720-byte .text. Both names come from the
  * execute slots of SF3's mMpModes table (the same layout as SF2's
@@ -4807,7 +4699,7 @@ extern void iQuery(char *text, int32_t type, int32_t unused, void (*callback)(in
 extern void iSaveSettings(int32_t save);
 extern void SysPlaySong(int32_t bank, int32_t sound, int32_t volume, int32_t position);
 extern void iStartFirstLevel(int32_t mode);
-extern void Title2Function_01C0C(void);
+extern void Title2RebuildQueryWindows(void);
 extern int32_t TextReplaceString(int32_t string, char *text);
 extern void iChangeMpGeneric(int32_t player, int32_t item, int32_t change);
 
@@ -4871,7 +4763,7 @@ void iExecuteMpPlayer(int32_t player)
             iKillCursor(1);
             titleSelectedLevel = D_8012D734 + 29;
             iStartFirstLevel(1);
-            Title2Function_01C0C();
+            Title2RebuildQueryWindows();
             break;
         }
         text = D_8015CFDC[player * 18];

@@ -48,6 +48,9 @@ def definitions(b):
     if local:
         variants["mcapitallettercoords_etc"] = "letter_coords"
     for item in data_objects()["objects"]:
+        if item.get("accepted_opaque"):
+            # The US acceptance is not evidence for PAL; plan() keeps this span target-only.
+            continue
         name = item["name"]
         a = int(item["address"], 16)
         src = item["source_path"]

@@ -39,6 +39,7 @@ import sdk_tags
 BUILD = ROOT / "local/build/combined"
 GP = 0x80121938
 TEXT_STORAGE = {
+    "_patch1Array": (0x800112FC, 12 * 4),
     "gSortInfo": (0x8001CD9C, 4),
     "D_8001D7A8": (0x8001D7A8, 8),
     "gLOSFace": (0x8009BDEC, 4),
@@ -78,6 +79,7 @@ RUNTIME = {
     "D_801222AC": (0x801222AC, 4),
     "mNextTickAllowMsgIncompleteObjectives": (0x801222C4, 4),
     "D_8011F580": (0x801222D0, 4),
+    "generatorActivationList": (0x801222DC, 4),
     "D_80122314": (0x80122314, 1),
     "gScriptedCamObjID": (0x80122334, 4),
     "gScriptedCamActive": (0x80122338, 1),
@@ -90,6 +92,9 @@ RUNTIME = {
     "gScriptedCamEndCallback": (0x80122368, 4),
     "D_801223AC": (0x801223AC, 1),
     "D_801223D4": (0x801223D4, 1),
+    # iCmnFileStringTable retains only the first common string and the count.
+    "D_801223C4": (0x801223C4, 4),
+    "D_801223D8": (0x801223D8, 4),
     "D_8012241C": (0x8012241C, 1),
     "D_80122434": (0x80122434, 1),
     # OBJ_EFX increments and clears the camera scroll count. OBJ_ROT
@@ -105,6 +110,8 @@ RUNTIME = {
     "D_80122596": (0x80122596, 2),
     "playAllClearID": (0x80122628, 2),
     "mXAScenes": (0x80122644, 4),
+    "mXADisc": (0x80122648, 4),
+    "mXAScenesCDLoc": (0x80122650, 4),
     "mXAStallTicks": (0x80122664, 4),
     "mXALastPos": (0x8012266C, 4),
     "sf3_stream_hog_sector": (0x80122700, 4),
@@ -116,9 +123,12 @@ RUNTIME = {
     "gModelHogs": (0x80122754, 8),
     "gStreamingModel": (0x8012275C, 4),
     "gStreamingModelGobjID": (0x80122778, 2),
+    "mObjectTargetableList": (0x8012F9B8, 4 + 3 * 4),
     "mHStringObjectInfo": (0x8012F9C8, 36),
     "gObjectStringTable": (0x8012F9EC, 164),
     "D_801369E8": (0x801369E8, 16),
+    "D_801369F8": (0x801369F8, 3 * 4),
+    "D_80136A08": (0x80136A08, 3 * 4),
     # StringInitMessages clears two (message, key) pairs, ending at gStringTable.
     "mStringSubObjectiveInfo": (0x8013C318, 2 * 8),
     "gModelHeaders": (0x80140494, 80),
@@ -131,7 +141,8 @@ RUNTIME = {
     # EGSDisplaySortSector caps the count at 95 and indexes by 32 bytes.
     "D_80122224": (0x80122224, 4),
     "D_801240A0": (0x801240A0, 95 * 32),
-    "sf3_clock_counter_word": (0x80122268, 4),
+    # Render's three GP loads use +4, the tick word updated by ServiceCallbacks.
+    "gSystemClock": (0x80122264, 8),
     "gNumSectors": (0x801222F8, 4),
     "gInEOLState": (0x801222FC, 1),
     "gPointSourceHMD": (0x801221E8, 4),
@@ -152,6 +163,8 @@ RUNTIME = {
     "gIsCounterCallbackCodeInProgress": (0x80122270, 1),
     "ssScriptFlag2": (0x80122278, 1),
     "gStallCallback": (0x80122284, 4),
+    "sf_sys_demo_string_8012227C": (0x8012227C, 4),
+    "sf_sys_demo_blink_80122280": (0x80122280, 1),
     "gExeTickTimerList": (0x80122290, 4),
     "gStallFaded": (0x80122294, 1),
     "gStallTicks": (0x80122298, 2),
@@ -159,6 +172,9 @@ RUNTIME = {
     "sf3_fog_object_event_hook": (0x801222A8, 4),
     "gLevelUniqueGameObjCount_801222B0": (0x801222B0, 4),
     "gLevelGameObjCount": (0x801222B4, 4),
+    "D_801222B8": (0x801222B8, 4),
+    "gWorldBin": (0x801222F4, 4),
+    "gBriefings": (0x80122318, 4),
     "gObjectives": (0x801222C0, 4),
     "gNextTickAllowMsgLongText": (0x801222CC, 4),
     "objActivationList": (0x801222E0, 4),
@@ -307,31 +323,41 @@ RUNTIME = {
     "D_80122588": (0x80122588, 1),
     "D_8012258C": (0x8012258C, 2),
     "npcGetActiveIndex": (0x80122590, 4),
+    "npcScheduleIndex": (0x80122594, 1),
+    "D_80122595": (0x80122595, 1),
     "pathInfo": (0x80122598, 4),
     "deactivatedIDTick": (0x8012259C, 4),
     "npcReturnEnemyNPCIDIndex": (0x801225A0, 1),
     "NPCPopRemoveID": (0x801225A8, 2),
     "pointActionMoveMode": (0x801225AC, 2),
+    "D_801225B0": (0x801225B0, 2),
     "npcDeathfallScreamFlag": (0x801225B8, 1),
     # The player path stores one word in the LOS update. The view
     # cone check and visibility helper both apply the 160-unit margin.
     "npcVisibilityDistance": (0x801225BC, 4),
+    "D_801225C0": (0x801225C0, 2),
+    "D_801225C4": (0x801225C4, 2),
     "msggameDamageSenderID": (0x801225C8, 2),
     "NPCEndActivationFlag": (0x801225CC, 1),
+    "D_801225D0": (0x801225D0, 1),
     "npcCluelessVisibilityOverride": (0x801225D8, 4),
     "npcCombatVisibilityOverride": (0x801225DC, 4),
     "aimID": (0x801225E0, 2),
     "NPCPopAddID": (0x801225E4, 2),
     "D_801225E8": (0x801225E8, 4),
+    "D_801225EC": (0x801225EC, 1),
     "npcGenSlotInc": (0x801225F0, 2),
+    "npcGeneratorDirection": (0x801225F4, 1),
     "generatedID": (0x801225F8, 2),
     "mNPCAlertGobjID": (0x801225FC, 2),
     "npcGrenadeLandedCheck": (0x80122600, 1),
+    "D_80122604": (0x80122604, 2),
     "sf_npc_threat_limit_8012260C": (0x8012260C, 2),
     "generatorSlotID": (0x80122610, 2),
     "NPCNumActive": (0x80122614, 1),
     "npcGrenadeThrowerID": (0x80122618, 4 * 2),
     "mNPCAlertActive": (0x80122620, 1),
+    "D_80122624": (0x80122624, 1),
     "rightHitMinCos": (0x8012262C, 4),
     "leftHitMinCos": (0x80122630, 4),
     "frontHitMinCos": (0x80122634, 4),
@@ -362,6 +388,8 @@ RUNTIME = {
     "gTerrainCache": (0x801226C4, 4),
     "gNumTerrainDataBlocks": (0x801226C8, 4),
     "gTerrainCacheFreeBlocks": (0x801226CC, 4),
+    "terrainHeader": (0x801226D4, 4),
+    "terrainCacheBase": (0x801226D8, 4),
     "gTerrainCacheInactiveBlocks": (0x801226DC, 4),
     "gTextureCache": (0x801226E0, 4),
     "gSectorsPerBlock": (0x801226E8, 4),
@@ -373,6 +401,7 @@ RUNTIME = {
     "D_8012270C": (0x8012270C, 8),
     "sf_text_window_rect": (0x80122714, 8),
     "mShadowRequestList": (0x8012272C, 4),
+    "D_80122730": (0x80122730, 4),
     "mNextUpdate": (0x8012271C, 4),
     "gTextCamera": (0x80122720, 4),
     "gDeviceDetonated": (0x80122724, 1),
@@ -394,6 +423,10 @@ RUNTIME = {
     "sf3_xa_callback_context_word": (0x801227A4, 4),
     "sf3_xa_callback_argument_word": (0x801227A8, 4),
     "D_801227AC": (0x801227AC, 16),
+    # Five cameras, two screens per camera, indexed like gOtbl.
+    "gDrawAreaPackets": (0x801227BC, 10 * 12),
+    "gDrawOffsetPackets": (0x8012283C, 10 * 12),
+    "gDrawCenters": (0x801228BC, 10 * 4),
     "sf_view_801228E4": (0x801228E4, 32 + 4),
     # Init clears the used word at offsets 2236 down to 0 in steps
     # of 172. FindFreeHAnimation probes the same fourteen records.
@@ -402,12 +435,16 @@ RUNTIME = {
     "gPointSourceArray": (0x80123338, 10 * 44),
     "sf_view_flag_801235B0": (0x801235B0, 80),
     "sf_ws_matrix_80123600": (0x80123600, 32),
+    "D_80123620": (0x80123620, 32),
     "sf_ws_matrix_80123640": (0x80123640, 32),
     "gCameraArray": (0x80123660, 5 * 480),
     # EGSDisplaySort publishes a run byte, count, selected index and
     # 16-byte position/angle records for SortGs. Only reserve the
     # first proven record. The list walk has no explicit capacity.
     "D_801221FC": (0x801221FC, 1),
+    "counter2": (0x801221F8, 4),
+    "sf_fog_scrim_info_word": (0x80122200, 4),
+    "counter1": (0x8012220C, 4),
     "D_80122230": (0x80122230, 4),
     "D_80122238": (0x80122238, 2),
     "D_80124050": (0x80124050, 16),
@@ -426,6 +463,7 @@ RUNTIME = {
     "gControllerStates": (0x8012604C, 8 * 60),
     "gControllerBufSlot": (0x8012622C, 2 * 34),
     "mVibInstr": (0x8012627C, 6 * 16),
+    "gFrameTicks": (0x801262DC, 100 * 4),
     "gCallbackArray": (0x8012646C, 5 * 16),
     # EGSListInit chains 910 nodes with value, previous and next words.
     "sf3_list_pool": (0x80126714, 910 * 12),
@@ -436,6 +474,9 @@ RUNTIME = {
     # SysInit clears 100 entries at a 28-byte stride; SysPostMessage indexes +4.
     "sysMsgQueue": (0x80129520, 4),
     "sf3_sys_messages": (0x80129524, 100 * 28),
+    # SysCopyMsgQueue copies at most the posted count, once per priority match.
+    "D_8012A020": (0x8012A020, 4 + 100 * 28),
+    "sf_sys_demo_sprites_8012AB20": (0x8012AB20, 5 * 16),
     "gMovieInfo": (0x8012AB70, 24),
     # SysStall appends ".OVL" to MENU, MENU2 or MOVIE, including the NUL.
     "gStallName": (0x8012AB88, 10),
@@ -469,8 +510,9 @@ RUNTIME = {
     "gNPCGrenadeGobj": (0x8012E2D0, 3 * 4),
     "D_8012E32C": (0x8012E32C, 30),
     "InitBytes_8012E358": (0x8012E358, 2 * 39),
-    # CASGetHipMotion fills fourteen four-byte rows beginning at +4.
-    "D_8012C110": (0x8012F3A4, 4 + 14 * 4),
+    # The 0x1000-byte level read ends where CASGetHipMotion writes row one.
+    "D_8012E3A8": (0x8012E3A8, 0x1000),
+    "hipMotionRows": (0x8012F3A8, 14 * 4),
     # iCASCopyRequestList sets one byte per action ID. CASProcessActionRequests clears it.
     "mActFlagList": (0x8012F3E8, 149),
     "gCASActionList": (0x8012F480, 149 * 4),
@@ -481,6 +523,7 @@ RUNTIME = {
     # Multiple INIT constructors supply the same mode-zero TargetInfo.
     # TargetInitGobj uses 512 bytes for its own allocation of this record.
     "D_8012FB0C": (0x8012FB0C, 512),
+    "mFlashlightData": (0x8012FD50, 17 * 4),
     "mTargetTimerList": (0x8012FD94, 8 * 8),
     "mJoyBtnInfo": (0x8012FDD4, 2 * 8 * 16 * 24),
     "D_801315D4": (0x801315D4, 6 * 44),
@@ -573,6 +616,9 @@ RUNTIME = {
     "gSHArray": (0x8013A0CC, 0x8013A2C0 - 0x8013A0CC),
     "gVRAMMap": (0x8013A2C0, 2 * 33 * 16),
     "gTexturePageMap": (0x8013A6E0, 2 * 32),
+    # Reserve only the longest formatted path among the 39 level names.
+    "terrainHogPath": (0x8013A720, len(b"\\12345678\\WLDEMD.HOG;1\0")),
+    "D_8013A748": (0x8013A748, len(b"\\12345678\\VRAM1.HOG;1\0")),
     "sf3_stream_requests": (0x8013A770, 30 * 36),
     "gHotboxQueue": (0x8013ABA8, 30 * 16),
     "mTextSpriteCache": (0x8013AD88, 175 * 16),
@@ -591,6 +637,7 @@ RUNTIME = {
     "ssScriptArray": (0x80140830, 64 * 4),
     "ssScriptStack": (0x80140930, 10 * 4),
     # INIT +0xEA60 produces both four-element clip limits read at 0x800C1A58.
+    "Sf3LensFlareResultsRole": (0x801411B0, 4 * 4),
     "lensFlareLimitX": (0x801411C0, 4 * 4),
     "lensFlareLimitY": (0x801411D0, 4 * 4),
     "GsWSMATRIX_ORG": (0x801413F0, 32),
@@ -626,6 +673,9 @@ RUNTIME = {
     "IsoDirectoryStorage": (0x801431F0, 9216),
     "TheCue": (0x801455F0, 8 * 32),
     "sf_xa_sector_header": (0x801456F0, 16 * 4),
+    "gAMEGroups": (0x80145730, 16 * 52),
+    "gAMERegisters": (0x80145A70, 16),
+    "gAMEMacros": (0x80145A80, 16 * 4),
     "gChannelStatus": (0x80145AC0, 24 * 72),
     "StreamInterruptScratch": (0x80146180, 16),
     "StFunc1": (0x80146190, 4),
@@ -665,6 +715,8 @@ RUNTIME = {
     "D_80146920": (0x80146920, 16),  # LIBGTE PATCHGTE section allocation.
 }
 RUNTIME_FIELDS = {
+    "D_8012E3A8": {"D_8012C110": 0xFFC},
+    "gSystemClock": {"sf3_clock_counter_word": 4},
     **standalone_link_bindings.MAIN_MP_FIELDS,
     "gLevelIsGabe": {"D_80122400": 4},
     "D_80140704": {"D_80140710": 12},
@@ -675,7 +727,9 @@ RUNTIME_FIELDS = {
     "gLevelNpcStrings": {"npcData_80138490": 4},
     "gLevelIsCarryover": {"gHanHogFile": 4},
     "gUseMsgs": {"useMessageRow6": 6 * 16},
-    "mLevelObjectives": {"levelInteractObjectives": 0x24},
+    "mLevelObjectives": {"levelInteractObjectives": 0x24, "gLevelParameters": 0x18},
+    "D_8012B1E0": {"D_8012B1E4": 4},
+    "mShadowPool": {"InitArray_80140310": 4, "InitArray_80140340": 0x34},
     "StCdIntrFlag": {"D_8014619C": 0},
     "D_8001D7A8": {"D_8001D7AC": 4},
     "gTestHit": {"gTestRay": 4},
@@ -701,6 +755,8 @@ RUNTIME_FIELDS = {
                      "sniperTargetLabel": 64, "D_8013C36C": 68, "InitArray_8013C3B4": 35 * 4},
     "D_8013C3B8": {"InitArray_8013C450": 38 * 4},
     "gCameraArray": {"D_80123666": 6, "contactList": 0x8C, "specialContact": 0x1A2,
+                     "scrimCameraFlags": 4, "scrimProjection": 4, "scrimViewMode": 0x18,
+                     "scrimViewMatrix": 0x1C, "D_80123744": 0xE4,
                      "gLevelSerial": 0x9C, "displayDrawMode": 3 * 480 + 6,
                      "displayOrderingTable": 3 * 480 + 0xA0, "gDisplayLevelType": 3 * 480 + 10,
                      "cameraView": 0x9C, "cameraSector": 416, "sf3_pause_second_camera": 3 * 480},
@@ -716,6 +772,45 @@ RUNTIME_FIELDS = {
     },
 }
 ALIASES = {
+    "gDrawCameraCount": "gCameraID",
+    "sf_sys_empty_text_80121BB0": "sf3_change_fog_primary",
+    "sf_sys_demo_flag_801223D4": "D_801223D4",
+    "D_80122378": "gLevelReady",
+    "D_801222FC": "gInEOLState",
+    "D_8012D894": "gPlayerCameraF8",
+    "D_8012DE28": "sf3_pause_title_display",
+    "scrimViewSlot": "gCameraArray",
+    "sf_scrim_add_packet": "a_prim",
+    "scrimPacketOut": "GsOUT_PACKET_P",
+    "lightDefault": "gFoo",
+    "displayMode": "sf3_stream_state",
+    "sortSprite": "GsSortFastSprite",
+    "sortFast": "GsSortSprite",
+    "sortAlternate": "SortHMDs",
+    "initLighting": "sf_func_80016BD4",
+    "sortScene": "SortEMDs",
+    "sortScratch": "SortGs",
+    "setPage": "SetDrawTPage",
+    "sf3_change_multiplayer": "gMultiPlayerFlag",
+    "sf3_level_names": "gLevelNames",
+    "generatedIDTick": "D_801225E8",
+    "direction": "npcGeneratorDirection",
+    "D_80122384": "targetDistanceLimit",
+    "D_8011F844": "npcScheduleIndex",
+    "D_801348DC": "npcList",
+    "func_80083DA8": "NPCTakeShot",
+    "npcPCInvisibleFlag": "D_80121EA8",
+    "losMaxDistance": "losEndPointZ",
+    "mVehicleSndData": "mVehicleEngineSndData",
+    "sf3_xa_process_tick_entry": "snd_ProcessXATick",
+    "gUserXACallback": "sf3_xa_callback_word",
+    "gUserXACallbackFrame": "sf3_xa_callback_argument_word",
+    "gUserXACallbackData": "sf3_xa_callback_context_word",
+    "sf_xa_word_8011F3A4": "D_801220EC",
+    "gLockMasterTick": "D_801221BC",
+    "g_sndproc_AMEFunction": "D_80122198",
+    "sf_ame_word_8011F394": "sf3_sound_excite_word",
+    "gGlobalExcite": "sf3_sound_excite_word",
     # INIT writes the 0x800 halfword read by the two threat comparisons.
     "bossSafeThreshold": "sf_npc_threat_limit_8012260C",
     "gNPCVisibilityRange": "npcVisibilityDistance",
@@ -1008,6 +1103,10 @@ POOLS = {
     0x8010D7A0: ("D_8010D7A0", 0, 16),
 }
 DATA_FIELDS = {
+    "mProbTable": {"Sf3TargetResultRole": 0x4E},
+    "sysTable": {"D_8010F340": 4},
+    "gImageColors": {"D_8010F0AC": 4},
+    "bone": {"D_80121EBC": 4},
     **cas_link.FIELDS,
     # EdgeGobjInit copies the first 1,341 words. The remaining four
     # vectors are read by iEdgeValidate and iFriendlyGobjHandleEdges.
@@ -2373,6 +2472,7 @@ OVERLAY_RUNTIME = {
         "D_8016FA38": (0x8016FA38, 5 * 24),
         "shadowTexture_8016FAB8": (0x8016FAB8, 32 * 16 * 2),
         "mLevelInitSounds": (0x8016FEB8, 4 + 8 * 4),
+        "D_8016FEE0": (0x8016FEE0, 12 + 2 * 10 * 32),
         "gLevelAmbientObjectSounds": (0x801706F0, 4 + 8 * 6),
     },
     "MENU": {"mSelectionRect": (0x8014FC48, 24), "mMenuStringTable": (0x8014FF60, 120 * 4)},
@@ -2511,7 +2611,8 @@ def main_views(objects):
         for unit in obj.units:
             # Private SDK objects are absent during source-only replay.
             if unit["kind"] == "code" and not unit.get("sdk"):
-                symbol = unit["name"].removeprefix("core/")
+                # Case-colliding report keys have an address suffix, unlike ELF symbols.
+                symbol = unit.get("function", unit["name"].removeprefix("core/"))
                 if obj.exports.get(symbol) == unit["address"]:
                     functions[unit["address"]].add(symbol)
                 continue
@@ -2640,6 +2741,94 @@ INIT_IMPORTS = {
     "InitFunction_0A790": "InitFunction_0A790",
 }
 INIT_ALIASES = {
+    "Sf3TargetArrayRole": "mTargetTimerList",
+    "Sf3TargetOwnerRole": "gLevData",
+    "SpriteCreateMap": "InitSetTextureInfo_D84C",
+    "Sf3LensFlareSourcesRole": "mOffsetFractions",
+    "Sf3LensFlareCreateRole": "EGSMathFIXMul",
+    "menuValues_80122318": "gBriefings",
+    "MenuCallee_80062D10": "InterfaceSetMode",
+    "D_8016EB64": "mBorderPaletteColors",
+    "MenuPlasmaCallee_800C5168": "InterfaceBuildBorderPackets",
+    "TitleCallee_80064664": "InterfaceSetupBorder",
+    "TitleCallee_80064858": "InterfaceSetupGrid",
+    "terrainLoadMode": "targetDistanceLimit",
+    "initTable_80123FC0": "gDisplayInterruptPool",
+    "initHalf_80121944": "gCameraID",
+    "initHalf_80122234": "gHMDVertTriplets",
+    "initWord_801219C8": "gPointSourceCount",
+    "initWord_80121948": "gEGSMonitor",
+    "initByte_8012196E": "reserveMore",
+    "initByte_8012196D": "D_8012196D",
+    "initWord_801219DC": "D_801219DC",
+    "initWord_80121978": "sf3_point_source_head",
+    "initWord_80121970": "gFlashEffect",
+    "initByte_8012196C": "D_8012196C",
+    "initWord_80121968": "D_80121968",
+    "initWord_80121964": "D_80121964",
+    "initWord_8012197C": "gTextureAnimationList",
+    "initWord_801219D0": "D_801219D0",
+    "InitNative_80019B6C": "InitImages",
+    "InitNative_800171D8": "InitDamagePolys",
+    # LoadLevFileBlock's offset labels are entries in this bank, not MAIN.
+    "init_00C54": "iLevFileTextures",
+    "init_00EEC": "iLevFileBriefing",
+    "init_01060": "iLevFileObjectives",
+    "init_01224": "iLevFileSubobjectives",
+    "init_0146C": "iLevFileParameters",
+    "init_015E8": "iLevFileUseStrings",
+    "init_0172C": "iLevFileLockStrings",
+    "init_01934": "iLevFileNpcStrings",
+    "init_01CA4": "iLevFileFootSounds",
+    "init_01D70": "iLevFileInitSounds",
+    "init_01E74": "iLevFileSOLMSounds",
+    "init_01F78": "iLevFileEOLMSounds",
+    "init_0226C": "iCmnFileStringTable",
+    "init_026B0": "iCmnFileWeaponTable",
+    "init_01B88": "iLevFileAmbientObjectSounds",
+    "init_01830": "iLevFileObjectStrings",
+    "init_020E4": "iLevFileMovies",
+    "init_0251C": "iCmnFileItemStringTable",
+    "init_01A54": "iLevFileUseObjectSounds",
+    "init_02198": "iLevFileMovieData",
+    "D_8016EB04": "LoadLevFileBlock",
+    "Sf3SpriteInterfaceTableRole": "D_8016EC30",
+    "Sf3SpriteSetupCheckRole": "EGSTextureLoad",
+    "Sf3FootEffect0": "D_8016EDA8",
+    "Sf3FootEffect1": "D_8016EDAC",
+    "Sf3FootEffectBuffer": "sf3_foot_fx_texture_table",
+    "gLensFlareTextureFnames": "D_8016EDB0",
+    "D_8012205A": "ssRadioXA",
+    "D_8012205C": "ssRadioXAData",
+    "D_8010F594": "gLevelNames",
+    "func_801617F4": "iLevelLoadStringDatFile",
+    "_SN_OVL_title2_org": "_SN_OVL_title_org",
+    "D_801222D0": "D_8011F580",
+    "generatorActivationList_801222DC": "generatorActivationList",
+    "D_80121F80": "gbfHotboxOn",
+    "D_80121F78": "initAllocLength_80121F78",
+    "levelLoadHeader_801222E8": "relocHog",
+    "gLevelLoadHeader": "relocHog",
+    "gWorldBin_801222F4": "gWorldBin",
+    "mSndHogFile": "D_80121ED4",
+    "sndHeaderSuffix_8015EDE8": "D_8015EDE8",
+    "sndBodySuffix_8015EDEC": "D_8015EDEC",
+    "gLevelUseObjectSounds": "gObjectSoundTable",
+    "gLevelObjectStrings": "gObjectStringTable",
+    "gLevelLockStrings": "gLockedStringTable",
+    "gLevelUseStrings": "gUseStringTable",
+    "D_8012E358": "InitBytes_8012E358",
+    "D_8013C328": "gStringTable",
+    "initResult_8012242C": "gLevDataCollideY",
+    "initObject_80122430": "gLevData",
+    "InitCallee_80017C50": "EGSDisplaySetCollideXZ",
+    "InitCallee_80017C60": "EGSDisplaySetCollideY",
+    "InitFunction_0304C": "InitFunction_02FAC",
+    "mVestMasterAnim": "mWeaponPickupDefaultData",
+    "initTextureInfo_80132084": "gMapList",
+    "InitGlobal_8012272C": "mShadowRequestList",
+    "D_80122618": "npcGrenadeThrowerID",
+    "D_80122628": "playAllClearID",
     "D_801222B0": "gLevelUniqueGameObjCount_801222B0",
     "mLevelBriefings_8012B4C0": "mLevelBriefings",
     "D_80122420": "gPlayerRadioFlag",
@@ -2817,7 +3006,6 @@ LEVEL_ALIASES = {
     },
     "ARENA1": {
         **arena1_bindings.VIEWS,
-        "losMaxDistance": "losEndPointZ",
         "sf3_fog_arena1_word_1188": "D_80151AD8",
         "sf3_fog_arena1_word_118C": "D_80151ADC",
         "sf3_fog_arena1_word_1190": "D_80151AE0",
@@ -3050,6 +3238,7 @@ def playback_imports(main, movie):
     edges = {}
     for name, target, caller, start, offset in (
             ("MovieClose", 0x80147CE0, "SysStopMovie", 0x8002C930, 0x98),
+            ("MoviePlayNextFrame", 0x80147960, "EGSDisplayDraw", 0x800152AC, 0xF0),
             ("MovieOpen", 0x80147660, "iSysStartMovie", 0x8002CC50, 0xEC),
             ("MovieSetStreamBufferNumSectors", 0x80147650, "iSysStartMovie", 0x8002CC50, 0x28),
             ("MovieSetDoubleDecodeBuffers", 0x8014762C, "iSysStartMovie", 0x8002CC50, 0x30)):
@@ -3295,7 +3484,7 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
         root = match_sdk.BUILD / "source" if row.get("sdk") else match_shared.BUILD
         address = int(row["address"], 16)
         path = root / source_units.stem(row) / "module.o"
-        grouped["MAIN"][path].append(dict(row, address=address, kind="code",
+        grouped["MAIN"][path].append(dict(row, address=address, kind="code", function=row["name"],
                                          name="core/" + keys[row["name"], address]))
     for row in data:
         if row["recovered"] and "address" in row and "sdk_tag" not in row:
@@ -3427,6 +3616,7 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
             movie = controller_import(main, {**extra, **exports})
             title_card = {"MemCardStart": (callbacks if image is None else exports)["MemCardStart"]}
         if bank in ("TITLE", "TITLE2"):
+            title_card_start.check_packet_owner(bank, exports)
             title.update(title_animation_import(main, bank, objects, exports))
             role, target = save[bank]
             if exports.get(target) != save_refs[role]:
@@ -3448,6 +3638,7 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
     # Other overlays see only the first resident closure, never MOVIE's exports.
     if set(title) != {"AnimateTitleMode", "AnimateAltTitleMode"}:
         raise ValueError("Both title animation providers are required")
+    title["irPacketBase"] = title_card_start.PACKET_SLOT
     final, exports = link("MAIN", main, {**interface, **reverse, **movie, **title},
                           original, 0x80010000 - 2048, boundaries)
     message_link.verify_final(exports, init_exports)

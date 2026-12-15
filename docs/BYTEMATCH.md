@@ -10,8 +10,10 @@ excludes only those 19 bytecode files from the native upload. The
 [full retail view](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project?version=SCUS_946.40_RETAIL) retains all 4,680 units.
 Both views describe the same build. Never add their totals. The data
 denominator for linking changes from 262,930 to 117,014 bytes. Each view
-contains the same 100,668 linked data bytes. Both views include the 144
-unidentified bytes and inherited scenery.
+contains the same 101,820 linked data bytes and 4,358 linked units.
+The 144 [accepted opaque bytes](DATA.md#opaque-us-read-only-span) also
+link in a file-backed MAIN section. The inherited `OBJ_SCEN` module
+remains outside the tracked scope.
 
 ## Combined US links
 
@@ -90,11 +92,18 @@ bytes of MAIN code, 42,424 bytes of overlay code, 5,772 bytes of MAIN
 data and 1,216 bytes of INIT data. No previously complete units dropped.
 The collision link adds 1,664 MAIN code bytes. The animation and movement
 link adds another 5,468 and `SortGs` adds 4,728. The combined links cover
-983,536 of 1,150,036 code bytes, including 5,972 from the door link,
+1,025,708 of 1,150,036 code bytes, including 5,972 from the door link,
 9,732 from FNPC and VEH, 7,720 from GEN, INTR and SNOW, 8,112 from PARA
 followed by 3,260 from EFX, ROT and LDET and 1,800 from BEAM, SNKF and INIT.
 The demo and level inputs add 5,328 code bytes in five units. The two
-title banks add another 2,676 bytes in 20 units.
+title banks add another 2,676 bytes in 20 units. NPC initialization,
+visibility and scheduling, object setup, audio and `_Patch1` add 17,676
+code bytes and a 152-byte switch table without displacing earlier units.
+Display, level loading, the frame update and INIT add another 24,496 code
+bytes and the 856-byte INIT data table. The frame update binds to the
+case-sensitive `CameraUpdate` export, not its disambiguated report key
+`CameraUpdate_800319F0`. Neither matched nor linked bytes establish
+the original purpose of the 144 opaque bytes.
 Boot and gameplay remain unverified.
 
 Both title banks populate 156 text pointers. Query setup takes the address
@@ -280,6 +289,29 @@ labels. Its first slot references `D_801110BC`, a separate 60-byte unit
 between the last callback terminator and `seq_auto_target`. The sequence
 now builds separately from the callback lists. Its original extent and
 fingerprint are unchanged; unresolved callbacks receive no credit.
+
+`SysChangeLevel` loads `INIT.OVL` before calling `SysInitSound` at
+`+0x154` and `ClearHeapBelow` at `+0x170`. Both calls require the final
+INIT exports. The level block table has a null slot followed by 22
+reader relocations. INIT's `gStallLoaded` label on the common string
+count reset refers to a word at `0x801223C4`, not MAIN's byte at
+`0x8012229C`. Only that object's verified store pair changes symbol.
+The 4 KiB level read ends at `0x8012F3A8`; the CAS hip table uses a base
+four bytes earlier and initializes rows 1 through 14.
+
+The combined link reserves `_patch1Array` between the two assembly units
+as 12 zero words of `NOLOAD` storage. The original exclusion and its hash
+stay in force. Other runtime reservations include the 17 words written by
+`ObjectSpecialLightDataInit`, the three-ID targetable list and its count,
+and the generator's input and projected three-component vectors. The two
+adjacent NPC cursor bytes have separate users: the five-slot scheduler
+and the multiplayer visibility check.
+
+The XA tick uses the existing callback, frame and context words. The AME
+initializer clears 16 groups of 52 bytes. The following 16 byte registers
+and macro pointer area end at the first channel record. These reservations
+earn no data credit; both compiler switch fragments must link before the
+152-byte table at `0x8010EA98` counts.
 
 Runtime storage follows the pointer and record accesses in the sources:
 `NPCInit` clears 11 list entries, `NPCFindGeneratorPath` scans five slots,
@@ -630,7 +662,7 @@ pan sweep at `0x800FD278`, then `snd_SetSoundVolPan`. These functions and
 
 `SysPlayMovie` requests the MOVIE bank through the stall path using the
 `MOVIE` token and `%s.OVL` format. The startup path loads the same bank.
-MAIN's playback imports are limited to four direct calls. The offsets
+MAIN's playback imports are limited to five direct calls. The offsets
 below are relative to the start of each caller.
 
 | Caller | Call offset | MOVIE provider | Address |
@@ -639,6 +671,13 @@ below are relative to the start of each caller.
 | iSysStartMovie | 0x30 | MovieSetDoubleDecodeBuffers | 0x8014762C |
 | iSysStartMovie | 0xEC | MovieOpen | 0x80147660 |
 | SysStopMovie | 0x98 | MovieClose | 0x80147CE0 |
+| EGSDisplayDraw | 0xF0 | MoviePlayNextFrame | 0x80147960 |
+
+After `MovieOpen` succeeds, `SysPlayMovieCB` calls `EGSDisplayAddMovie`
+to set bit 1 of the first camera's flags. `EGSDisplayDraw` tests that bit
+before calling MOVIE. `SysStopMovie` removes the flag. Each of five cameras
+uses two screen slots for draw packets and centers. The frame history
+wraps at 100 ticks; its clock reads use the word `ServiceCallbacks` updates.
 
 The linker checks each call relocation, requires a matching MOVIE text
 owner and checks the final MOVIE exports. The seventh argument to
@@ -646,6 +685,12 @@ owner and checks the final MOVIE exports. The seventh argument to
 after TITLE2. MENU and MENU2 occupy the same cache but cannot supply
 the playback calls. Both playback paths and `MoviePlayNextFrame` now
 link with their resident dependencies.
+
+The state-4 sprite sorter uses a separate title-bank pointer. TITLE
+allocates `0x1D524` bytes. TITLE2 skips the first `0x29810` bytes of a
+`0x46D34` allocation, leaving the same amount. Both initializers store
+the pointer at `0x8015E5F0`. The final MAIN link requires both providers
+before using the two 512-byte screen buffers starting at `+0x1D124`.
 
 ### INIT object setup
 
@@ -966,7 +1011,7 @@ subtracts it from the `main_code` total (the provenance pins the file's hash).
 
 | Range | Bytes | Content | Evidence |
 | --- | ---: | --- | --- |
-| `0x800C6168`-`0x800F2980` | 182,296 | player-animation HOG (166 blocks, `CLIMBA.HAN` ... `WKRHL2.UPR`, data to `0x800F2964`) + 28 zero bytes | HOG header/block table at `0x800C6168` (`docs/formats/tools/hog.py`); the last game function returns at `0x800C6160` (`jr ra` + delay slot); the SDK starts at `0x800F2980`; no J/JAL target or recovered function inside |
+| `0x800C6168`-`0x800F2980` | 182,296 | player-animation HOG (166 blocks) followed by [CAS and XA tables](DATA.md#main-layout), terminator and alignment | The terminal HOG offset puts the archive end at `0x800EF7D4`. The last game function returns at `0x800C6160` (`jr ra` + delay slot); the SDK starts at `0x800F2980`; no J/JAL target or recovered function inside. |
 
 The LOS routines also use three writable words inside the text range. LOSRotBoxV
 sets the face selector at `0x8009BDEC` for each triangle and stores its two

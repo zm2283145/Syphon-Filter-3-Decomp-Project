@@ -5,6 +5,14 @@ import struct
 from bootstrap_matching import ROOT, linux_run
 from elf32 import read_elf
 
+PACKET_SLOT = 0x8015E5F0
+
+
+def check_packet_owner(bank, exports):
+    start = {"TITLE": 0x80151D80, "TITLE2": 0x80152DA8}[bank]
+    if exports.get("mData") != PACKET_SLOT or exports.get("iTitleStart") != start:
+        raise ValueError(f"Missing {bank} display packet producer")
+
 
 def _relocs(elf, section=".rel.text"):
     return [(pos, info & 255, elf["symbols"][info >> 8]["name"])
@@ -28,6 +36,15 @@ def _caller(objects, name, address, sites):
 
 def check_state(main, original):
     """US state 4 selects a title bank then loads or retains the MOVIE cache."""
+    sort, elf = _caller(main, "iEGSDisplaySort", 0x80013154, (
+        ("displayMode", 0x80121B88, 5, 0x160), ("screenIndex", 0x8012195E, 7, 0x178),
+        ("irPacketBase", PACKET_SLOT, 5, 0x184)))
+    code, = [s["data"] for s in elf["sections"] if s["name"] == ".text"]
+    if ([o for o in main if "irPacketBase" in o.imports] != [sort]
+            or struct.unpack_from("<5I", code, 0x15C) != (0x24020004, 0x3C030000, 0x8C630000, 0, 0x1462000E)
+            or struct.unpack_from("<2I", code, 0x170) != (0x3C040001, 0x3484D124)
+            or struct.unpack_from("<3I", code, 0x184) != (0x3C020000, 0x8C420000, 0x00031A40)):
+        raise ValueError("Incorrect state-4 display packet access")
     _, state = _caller(main, "iSysStartState", 0x8002C3F8, (
         ("sf_sys_alt_flag_80121B78", 0x80121B78, 7, 0x1FC),
         ("sf_sys_title_overlay_name_8010BDC0", 0x8010BDC0, 5, 0x200),
@@ -72,11 +89,21 @@ def qualify(bank, objects, movie_card):
     }[bank]
     if movie_card.get("MemCardStart") != 0x80148240:
         raise ValueError("Missing linked MOVIE MemCardStart")
+    alloc, store = (0xC8, 0xD4) if bank == "TITLE" else (0x40, 0x5C)
     start, elf = _caller(objects, "iTitleStart", address, (
+        ("EGSDisplayPacketAreaMalloc", 0x80015CC0, 4, alloc), ("mData", PACKET_SLOT, 5, store),
         ("TitleCallee_80148240", movie_card["MemCardStart"], 4, call), (depth, current - 4, 5, index)))
     sites = [(o.start, pos, kind) for o in objects if "TitleCallee_80148240" in o.imports
              for pos, kind, n in _relocs(read_elf(o.path)) if n == "TitleCallee_80148240"]
     text, = [s["data"] for s in elf["sections"] if s["name"] == ".text"]
+    # TITLE2 prefixes the same 0x1D524-byte area with 0x29810 bytes.
+    high, low, adjust = ((0xBC, 0x3C040001), 0x3484D524, (0x00402021,)) if bank == "TITLE" else (
+        (0x28, 0x3C040004), 0x34846D34, (0x3C040002, 0x34849810, 0x00442021))
+    if (struct.unpack_from("<I", text, high[0])[0] != high[1]
+            or struct.unpack_from("<II", text, alloc) != (0x0C000000, low)
+            or struct.unpack_from("<II", text, store) != (0x3C010000, 0xAC240000)
+            or struct.unpack_from(f"<{len(adjust)}I", text, alloc + 8) != adjust):
+        raise ValueError(f"Incorrect {bank} packet allocation")
     # Both callers load only the title assets between entry and card startup.
     # The SDK export takes no arguments. Its result is ignored on both paths.
     prefix = [n for pos, kind, n in _relocs(elf)

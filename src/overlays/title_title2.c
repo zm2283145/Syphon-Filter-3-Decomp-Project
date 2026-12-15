@@ -80,111 +80,95 @@ void iQuery(int32_t query, int32_t type, int32_t unused,
 }
 /* SF3 unit: title_remove_windows | iRemoveWindows */
 #include "sf3/recovered.h"
+#include "title_card.inc"
 
-extern uint8_t *mData;
+extern TitleCardData *mData;
 
 void iRemoveWindows(void)
 {
     int32_t index;
 
     for (index = 0; index < 7; index++) {
-        int32_t value = ((int32_t *)(mData + 0x8004))[index];
-        if (value != -1)
-            TextRemoveWindowNow((uint32_t)value);
+        int32_t window = mData->windows[index];
+        if (window != TITLE_NO_WINDOW)
+            TextRemoveWindowNow((uint32_t)window);
+        /* Slot zero keeps its handle even after removal. */
         if (index != 0)
-            ((int32_t *)(mData + 0x8004))[index] = -1;
+            mData->windows[index] = TITLE_NO_WINDOW;
     }
 }
 
 /* SF3 unit: title_init_data | iTitleInit */
 #include "sf3/recovered.h"
+#include "title_card.inc"
 
-void iTitleInit(uint32_t *data)
+void iTitleInit(TitleCardData *data)
 {
     int32_t index;
 
-    EGSMiscMemset(data, 0, 0x1D524);
+    EGSMiscMemset((uint32_t *)data, 0, 0x1D524);
     for (index = 0; index < 7; index++)
-        *(int32_t *)((uint8_t *)data + 0x8004 + index * 4) = -1;
-    *(int32_t *)((uint8_t *)data + 0x9A90) = -1;
-    *(int32_t *)((uint8_t *)data + 0x9A94) = -1;
-    *(int32_t *)((uint8_t *)data + 0x9A7C) = 6;
+        data->windows[index] = TITLE_NO_WINDOW;
+    data->queryWindows[0] = TITLE_NO_WINDOW;
+    data->queryWindows[1] = TITLE_NO_WINDOW;
+    data->cardState = 6;
 }
 
 /* SF3 unit: title_operation_queue | iOperationFlush iOperationNext iOperationPop iOperationPush */
 #include "sf3/recovered.h"
+#include "title_card.inc"
 
+extern uint32_t mCardFailedCallback;
+extern uint32_t mCardSuccessCallback;
+extern TitleCardData *mData;
+
+/* Retail addresses the tail from mData but indexes entries from the queue. */
 void iOperationPush(int32_t operation)
 {
-    typedef struct TitleOperationState {
-        uint8_t prefix[0x9A52];
-        uint16_t end;
-    } TitleOperationState;
-    extern uint8_t *mData;
-    TitleOperationState *state = (TitleOperationState *)mData;
-    int16_t *current = (int16_t *)((uint8_t *)state + 0x9A50);
+    TitleCardData *state = mData;
+    TitleOperationQueue *queue = &state->queue;
 
-    ++state->end;
-    if ((int16_t)state->end >= 10)
-        state->end = 0;
-    ((int32_t *)(current + 2))[(int16_t)state->end] = operation;
+    ++state->queue.end;
+    if (state->queue.end >= TITLE_CARD_QUEUE_SIZE)
+        state->queue.end = 0;
+    queue->operations[state->queue.end] = operation;
 }
 
 int32_t iOperationPop(void)
 {
-    typedef struct TitleOperationState {
-        uint8_t prefix[0x9A52];
-        int16_t end;
-    } TitleOperationState;
-    extern uint8_t *mData;
-    uint8_t *state = mData;
-    int16_t *current = (int16_t *)(state + 0x9A50);
-    TitleOperationState *operation_state = (TitleOperationState *)state;
+    TitleCardData *state = mData;
+    TitleOperationQueue *queue = &state->queue;
 
-    if (*current == operation_state->end)
-        return 8;
-    ++*current;
-    if (*current >= 10)
-        *current = 0;
-    return ((int32_t *)(current + 2))[*current];
+    if (queue->current == state->queue.end)
+        return TITLE_CARD_NO_OPERATION;
+    ++queue->current;
+    if (queue->current >= TITLE_CARD_QUEUE_SIZE)
+        queue->current = 0;
+    return queue->operations[queue->current];
 }
 
 void iOperationFlush(void)
 {
-    typedef struct TitleGameState {
-        uint8_t previous[0x9A50];
-        int16_t operation_a;
-        int16_t operation_b;
-    } TitleGameState;
-    extern uint8_t *mData;
-    extern uint32_t mCardSuccessCallback;
-    extern uint32_t mCardFailedCallback;
-
     mCardSuccessCallback = 0;
     mCardFailedCallback = 0;
-    ((TitleGameState *)mData)->operation_a = -1;
-    ((TitleGameState *)mData)->operation_b = -1;
+    mData->queue.current = -1;
+    mData->queue.end = -1;
 }
 
 int32_t iOperationNext(void)
 {
-    extern uint8_t *mData;
-    uint8_t *state = mData;
-    typedef struct TitleOperationState {
-        uint8_t prefix[0x9A52];
-        int16_t end;
-    } TitleOperationState;
-    int16_t *current = (int16_t *)(state + 0x9A50);
-    TitleOperationState *operation_state = (TitleOperationState *)state;
+    TitleCardData *state = mData;
+    TitleOperationQueue *queue = &state->queue;
     int32_t next;
 
-    if (*current < operation_state->end) {
-        next = *current + 1;
-        if (next >= 10)
+    /* Unlike Pop, the retail peek does not see pending entries across a wrap. */
+    if (queue->current < state->queue.end) {
+        next = queue->current + 1;
+        if (next >= TITLE_CARD_QUEUE_SIZE)
             next = 0;
-        return ((int32_t *)(current + 2))[next];
+        return queue->operations[next];
     }
-    return 8;
+    return TITLE_CARD_NO_OPERATION;
 }
 
 /* SF3 unit: title_restart | iTitleRestart */
@@ -273,6 +257,7 @@ void iCardWriteFile(int ready)
 
 /* SF3 unit: title_execute_namer | iExecuteNamer */
 #include "sf2/recovered.h"
+#include "title_card.inc"
 
 /* SF3 retail BIN/TITLE.OVL +0x3EC0 and BIN/TITLE2.OVL +0x4AE4: iExecuteNamer, 296 bytes each.
  * Ported unchanged from SF2 src/recovered/title_overlay_execnamer.c (SF2 TITLE.OVL +0x4BA8);
@@ -297,16 +282,16 @@ void iExecuteNamer(void)
         uint8_t c = mFilenameLetters[i][1];
 
         if (c == '_') {
-            mData[i + 0x9A44] = ' ';
+            mData[i + TITLE_EDITABLE_NAME] = ' ';
         } else {
-            mData[i + 0x9A44] = c;
+            mData[i + TITLE_EDITABLE_NAME] = c;
             last = i;
         }
     }
     if (last >= 0) {
         last++;
         if (last < 8)
-            mData[last + 0x9A44] = 0;
+            mData[last + TITLE_EDITABLE_NAME] = 0;
         iTitlePopMode();
         if (iCardFileExist())
             iCardCheckError(6);

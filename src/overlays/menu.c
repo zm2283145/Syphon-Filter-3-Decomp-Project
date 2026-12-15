@@ -1826,7 +1826,10 @@ int32_t iMenuOptionChange(int32_t direction)
 #include "sf2/recovered.h"
 
 /* SF3 port of SF2 src/recovered/overlay_sweep_round14.c (iMenuSetController, SF2 637040a). SF3 reads the gobj joystick field at +0xF4 (SF2 +0xDC); its 15-entry jump table is checked at 0x80146C88. Renamed SF2-address labels: D_8012A90D->D_8012DB4D, D_8014AE0C->D_8014F894. */
-/* iMenuSetController: Controller options page handler: dims the previously selected item (on/off items for vibration, the player's stick setting and D_8012DB4D, intensity changes for the button rows), remaps the incoming selection (13 wraps back to 26-current, page wrap between items 5 and 14 when MenuFunction_04014 reports the long list, 4 maps to 8-current), selects it with iChangeGeneric, draws the matching instructions, then highlights the new item. */
+#include "menu_controls.inc"
+
+/* While edits are pending, keep navigation on the button rows and confirm
+ * item. Dim the old selection before highlighting its replacement. */
 void iMenuSetController(int32_t button)
 {
     struct MenuText { int32_t string0; int32_t string1; int32_t string2; };
@@ -1838,7 +1841,6 @@ void iMenuSetController(int32_t button)
     extern int32_t ControllerVibrateResult(uint32_t a, uint32_t b, uint32_t c, uint32_t d) __asm__("EGSDeviceControllerVibrate");
     extern void iMenuSetOnOffItem(struct MenuItem *item, int32_t on, int32_t redraw);
     extern void TextSetStringIntensity(int32_t string, int32_t r, int32_t g, int32_t b);
-    extern int32_t MenuFunction_04014(void);
     extern void iChangeGeneric(int32_t item);
     extern void iDrawInstructions(int32_t which, int32_t count);
     struct MenuItem *item = &D_8014F894[mCurItem];
@@ -1862,7 +1864,7 @@ void iMenuSetController(int32_t button)
     }
     if (button == 13)
         button = 26 - mCurItem;
-    else if (MenuFunction_04014()) {
+    else if (iControllerChanged()) {
         if (button < 5)
             button = 14;
         else if (button >= 15)
@@ -2603,7 +2605,10 @@ void iInitializeLevel(void)
 #include "sf2/recovered.h"
 
 /* SF3 port of SF2 src/recovered/overlay_sweep_round14.c (iInitializeController, SF2 637040a). SF3 reads the gobj joystick field at +0xF4 (SF2 +0xDC). Renamed SF2-address labels: D_8012A90D->D_8012DB4D, D_8014AE0C->D_8014F894, D_8014B0E0->D_8014FB68, D_8014B638->D_801500C8. */
-/* iInitializeController: Initializes the controller options page: copies the nine gJoyMap entries into the menu's button map, refreshes the configuration-name string, sets the vibration, player-flag and D_8012DB4D on/off items, and replaces the text for each mapped button item with its gButtonStrings label. One local register-variable hint (documented in source, no instructions emitted) reproduces retail's s0/s1 assignment in the second loop. */
+#include "menu_controls.inc"
+
+/* Snapshot the active bindings before choosing a preset label. Edits stay
+ * in the menu copy until confirmation. */
 void iInitializeController(void)
 {
     struct MenuText { int32_t unk0; int32_t string; };
@@ -2615,7 +2620,6 @@ void iInitializeController(void)
     extern char *gButtonStrings[];
     extern uint8_t D_8012DB4D;
     extern uint8_t **gPlayerInfo;
-    extern int32_t MenuFunction_03FB0(void);
     extern int32_t TextReplaceString(int32_t string, char *text);
     extern void TextSetStringJustification(int32_t string, int32_t justification);
     extern int32_t ControllerVibrateResult(uint32_t a, uint32_t b, uint32_t c, uint32_t d) __asm__("EGSDeviceControllerVibrate");
@@ -2625,9 +2629,9 @@ void iInitializeController(void)
     char **buttons;
     struct MenuItem *item;
 
-    for (i = 0; i < 9; i++)
+    for (i = 0; i < MENU_BUTTON_COUNT; i++)
         D_8014FB68[i] = gJoyMap[i];
-    string = MenuFunction_03FB0();
+    string = iGetControllerConfig();
     item = D_8014F894;
     D_8014F894[3].text->string = TextReplaceString(D_8014F894[3].text->string, D_801500C8[string]);
     iMenuSetOnOffItem(item, ControllerVibrateResult(5, 0, 0, 0) == 7, 0);

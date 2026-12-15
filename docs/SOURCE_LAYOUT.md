@@ -20,15 +20,21 @@ Historical `source_file` and `sf2_source` fields still identify upstream files.
 
 ## Reading the TITLE overlays
 
-Some symbols still use offsets. These pairs have similar roles but different
-placements; the names below describe behavior, not recovered debug symbols.
+The [card and query names](../src/overlays/title_card.inc) describe behavior,
+not recovered debug symbols. Matching builds keep separate offset labels
+for the two overlays. For example, `TitleEncodeCardTitle` and
+`Title2EncodeCardTitle` compile the [same encoder](../src/overlays/title_encode_card_title.inc)
+into different objects.
 
 | Role | [TITLE](../src/overlays/title.c) | [TITLE2](../src/overlays/title2.c) |
 | --- | --- | --- |
-| Encode a memory-card title as Shift-JIS | `TitleFunction_026E4` | `Title2Function_036B8` |
-| Rebuild the active mode's query windows | `TitleFunction_00D10` | `Title2Function_01C0C` |
+| `EncodeCardTitle` | `TitleFunction_026E4` | `Title2Function_036B8` |
+| `RebuildQueryWindows` | `TitleFunction_00D10` | `Title2Function_01C0C` |
+| `BeginCardSave` | `TitleFunction_02954` | `Title2Function_03928` |
+| `RunCardOperation` | `TitleFunction_02D98` | `Title2Function_03D3C` |
+| `PollCard` | `TitleFunction_0316C` | `Title2Function_04124` |
 
-The encoders write byte-swapped halfwords, replacing unsupported characters
+The encoders write byte-swapped Shift-JIS halfwords, replacing unsupported characters
 with a space and reporting failure. The window builders remove old windows
 before adding prompts. TITLE2 also handles mode 15 with two fixed rectangles.
 

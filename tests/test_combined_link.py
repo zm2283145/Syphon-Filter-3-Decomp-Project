@@ -22,6 +22,15 @@ def obj(address, name, imports):
 
 
 class CombinedLinkTests(unittest.TestCase):
+    def test_display_packets_require_both_the_slot_and_the_selected_initializer(self):
+        from title_card_start import check_packet_owner
+
+        for bank, other in (("TITLE", 0x80152DA8), ("TITLE2", 0x80151D80)):
+            with self.assertRaisesRegex(ValueError, "packet producer"):
+                check_packet_owner(bank, {"mData": 0x8015E5F0, "iTitleStart": other})
+        with self.assertRaisesRegex(ValueError, "packet producer"):
+            check_packet_owner("TITLE", {"iTitleStart": 0x80151D80})
+
     def test_title_animation_cannot_use_another_banks_entry(self):
         from combined_link import title_animation_import
 
@@ -291,22 +300,26 @@ class CombinedLinkTests(unittest.TestCase):
         start = obj(0x8002CC50, "iSysStartMovie", {
             "MovieOpen": 0x80147660, "MovieSetDoubleDecodeBuffers": 0x8014762C,
             "MovieSetStreamBufferNumSectors": 0x80147650})
-        expected = {**stop.imports, **start.imports}
+        draw = obj(0x800152AC, "EGSDisplayDraw", {"MoviePlayNextFrame": 0x80147960})
+        main = [start, stop, draw]
+        expected = {**stop.imports, **start.imports, **draw.imports}
         movie = [obj(address, name, {}) for name, address in expected.items()]
         for owner in movie:
             owner.units = [{"file": "BIN/MOVIE.OVL", "function": owner.path.name, "address": owner.start}]
 
         sites = {"MovieClose": 0x98, "MovieOpen": 0xEC, "MovieSetDoubleDecodeBuffers": 0x30,
-                 "MovieSetStreamBufferNumSectors": 0x28}
+                 "MovieSetStreamBufferNumSectors": 0x28, "MoviePlayNextFrame": 0xF0}
 
         def calls(path):
-            names = list(stop.imports if path == stop.path else start.imports)
+            names = list(next(o.imports for o in main if o.path == path))
             data = b"".join(struct.pack("<II", sites[name], (i << 8) | 4) for i, name in enumerate(names))
             return {"symbols": [{"name": name} for name in names],
                     "sections": [{"name": ".rel.text", "type": 9, "data": data}]}
 
         with patch("combined_link.read_elf", side_effect=calls):
-            self.assertEqual(playback_imports([start, stop], movie), expected)
+            self.assertEqual(playback_imports(main, movie), expected)
+            with self.assertRaisesRegex(ValueError, "MoviePlayNextFrame"):
+                playback_imports(main, movie[:-1])
             for callers, owners in (([start, obj(stop.start, "other", stop.imports)], movie),
                                     ([start, stop], movie[1:]), ([start, stop], movie + movie[:1])):
                 with self.assertRaisesRegex(ValueError, "MovieClose"):
@@ -315,9 +328,11 @@ class CombinedLinkTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "MovieClose"):
                 playback_imports([start, stop], movie)
             movie[0].units[0]["file"] = "BIN/MOVIE.OVL"
-            sites["MovieOpen"] += 4
-            with self.assertRaisesRegex(ValueError, "relocation"):
-                playback_imports([start, stop], movie)
+            for name in ("MovieOpen", "MoviePlayNextFrame"):
+                sites[name] += 4
+                with self.assertRaisesRegex(ValueError, "relocation"):
+                    playback_imports(main, movie)
+                sites[name] -= 4
 
         check_playback_exports(expected, expected)
         for exports in (start.imports, dict(expected, MovieOpen=0x80147664)):
@@ -466,6 +481,11 @@ class CombinedLinkTests(unittest.TestCase):
         self.assertEqual(views, {"func_00000010": "handler"})
         self.assertEqual(closed(group, {}, views), [])
         self.assertEqual(closed(group, {"storage": 32}, views), group)
+        owner.units[0].update(name="core/handler_00000010", function="handler")
+        self.assertEqual(main_views(group), views)
+        owner.units[0]["function"] = "Handler"
+        self.assertEqual(main_views(group), {})
+        owner.units[0]["function"] = "handler"
         self.assertEqual(main_views(group + [obj(24, "other", {"func_00000010": 20})]), {})
         owner.units[0]["sdk"] = True
         self.assertEqual(main_views(group), {})
