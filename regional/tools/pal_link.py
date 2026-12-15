@@ -123,6 +123,41 @@ def main_layout(version, skips, objects):
     return runtime, joint.RUNTIME_FIELDS, main_views(objects, runtime)
 
 
+def overlay_layout(scope, original, base, image):
+    bank = Path(scope["file"]).stem
+    aliases = joint.INIT_ALIASES if bank == "INIT" else joint.LEVEL_ALIASES.get(bank, {})
+    if bank not in joint.OVERLAY_RUNTIME:
+        return {}, {}, aliases
+    storage = joint.OVERLAY_RUNTIME[bank]
+    # MENU grows by 0x48 and TITLE2 shrinks by 0x20 before the data tail.
+    delta = int(scope["code_end"], 16) - int(scope["us_code_end"], 16)
+    shift = base - int(original["load_address"], 16) + delta
+    cursor = base + max(int(s["end"], 16) for s in original["sections"]) + delta
+    runtime = {}
+    for name, (address, size) in sorted(storage.items(), key=lambda pair: pair[1]):
+        address += shift
+        end = address + size
+        if (size <= 0 or address < cursor or end > base + len(image)
+                or any(image[address-base:end-base])):
+            raise ValueError(f"Invalid PAL {bank} storage: {name}")
+        runtime[name] = address, size
+        cursor = end
+    fields = {}
+    bindings = joint.standalone_link_bindings
+    if bank in ("MENU", "MENU2"):
+        if cursor != base + len(image):
+            raise ValueError(f"Invalid PAL {bank} string table extent")
+        fields = bindings.menu_fields(bank, storage)
+    elif bank == "INIT":
+        fields = joint.INIT_FIELDS
+    elif bank == "MOVIE":
+        fields = {"movieCardEvents": joint.movie_card_tables.FIELDS}
+    elif bank == "TITLE2":
+        fields = {**bindings.TITLE2_FIELDS, **bindings.title_fields(storage, bank),
+                  **bindings.query_text_fields(bank, storage)}
+    return runtime, fields, aliases
+
+
 def rodata(obj, address, units, owners, image, base, pools):
     sections = obj["sections"]
     raw, = [s["data"] for s in sections if s["name"] == ".rodata"]
@@ -374,6 +409,8 @@ def packed_units(version, disc_root, files, resident, init):
 
 def build(version, root, manifest, groups, banks, routines, counter, disc_root):
     files, skips = images(version, root)
+    scopes = {s["file"]: s for s in report.overlay_scope(version)}
+    original = json.loads(match_overlay_data.MANIFEST.read_text())["files"]
     objects = defaultdict(list)
     pools = defaultdict(dict)
     for file, obj in code_inputs(version, manifest, groups, banks, skips, files, pools):
@@ -389,8 +426,7 @@ def build(version, root, manifest, groups, banks, routines, counter, disc_root):
             layout = main_layout(version, skips, objects[file])
             objects[file].extend(sdk_inputs(version, image, layout[0], objects[file], routines, counter))
         else:
-            aliases = joint.INIT_ALIASES if bank == "INIT" else joint.LEVEL_ALIASES.get(bank, {})
-            layout = {}, {}, aliases
+            layout = overlay_layout(scopes[file], original.get(file), base, image)
         bounds = boundaries(version, files) if file == "MAIN" else None
         names, exports = joint.link(version["build"] + "_" + bank, objects[file], resident,
                                     image, base, bounds, gp=int(version["runtime_gp"], 16),

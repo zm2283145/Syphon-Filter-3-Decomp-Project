@@ -1,3 +1,4 @@
+import json
 import struct
 import sys
 import unittest
@@ -83,6 +84,20 @@ class RegionalLink(unittest.TestCase):
         files["BIN/INIT.OVL"] = cache + 0xA008, bytes(32)
         with self.assertRaisesRegex(ValueError, "load boundaries"):
             pal.boundaries(version, files)
+
+    def test_menu_storage_follows_code_growth_and_rejects_initialized_bytes(self):
+        original = json.loads(pal.match_overlay_data.MANIFEST.read_text())["files"]["BIN/MENU.OVL"]
+        for version in pal.report.select(None):
+            scope, = [s for s in pal.report.overlay_scope(version) if s["file"] == "BIN/MENU.OVL"]
+            base = int(version["startup_bss"]["end"], 16)
+            image = bytearray(0x9838)
+            runtime, fields, _ = pal.overlay_layout(scope, original, base, image)
+            self.assertEqual(runtime["mMenuStringTable"], (base + len(image) - 480, 480))
+            self.assertEqual(pal.joint.runtime_symbols(runtime, fields)["mCursorStep"],
+                             runtime["mSelectionRect"][0] + 16)
+            image[-1] = 1
+            with self.assertRaisesRegex(ValueError, "mMenuStringTable"):
+                pal.overlay_layout(scope, original, base, image)
 
     def test_storage_follows_each_build_not_gp_or_us(self):
         for version in pal.report.select(None):
