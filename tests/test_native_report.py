@@ -1,4 +1,5 @@
 import json
+from collections import Counter
 from pathlib import Path
 import sys
 import unittest
@@ -6,6 +7,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import bytematch
+from module_view import module_measures, module_report
 
 
 class NativeReportTests(unittest.TestCase):
@@ -51,3 +53,46 @@ class NativeReportTests(unittest.TestCase):
         self.report["units"].remove(self.script)
         with self.assertRaises(ValueError):
             bytematch.native_report(self.report)
+
+    def test_module_view_keeps_every_placement_and_only_whole_file_filters(self):
+        native = bytematch.native_report(self.report)
+        before = json.dumps(native)
+        view = module_report(native)
+        self.assertEqual(json.dumps(native), before)
+        self.assertLess(len(view["units"]), len(native["units"]))
+        modules = {u["name"]: u for u in view["units"]}
+        self.assertEqual(len(modules), view["measures"]["total_units"])
+        self.assertEqual(sum(u["metadata"]["complete"] for u in modules.values()),
+                         view["measures"]["complete_units"])
+        for field, value in native["measures"].items():
+            if not field.endswith("_units"):
+                self.assertEqual(view["measures"][field], value)
+
+        def placements(report):
+            return Counter((u["metadata"]["source_path"], f["name"], f["size"])
+                           for u in report["units"] for f in u.get("functions", []))
+
+        self.assertEqual(placements(view), placements(native))
+        shared = modules["src/overlays/menu_menu2.c"]
+        self.assertNotIn("overlay_menu", {c["id"] for c in view["categories"]})
+        self.assertIn("overlay_code", shared["metadata"]["progress_categories"])
+        addresses = [int(f["metadata"]["virtual_address"]) for f in shared["functions"]
+                     if f["name"] == "MenuFunction_00B80"]
+        self.assertCountEqual(addresses, [0x80146950 + 0x4E8, 0x80146950 + 0x4A0])
+        for u in native["units"]:
+            if not u["metadata"]["source_path"].startswith("src/"):
+                self.assertIn(u["name"], modules)
+
+    def test_partial_module_preserves_byte_credit_without_completing_the_file(self):
+        linked = dict(total_code="12", total_data="4", complete_code="12", complete_data="4",
+                      matched_code="12", matched_data="4", fuzzy_match_percent=100)
+        pending = dict(total_code="4", total_data="12", matched_code="2", matched_data="8",
+                       fuzzy_match_percent=50)
+        measures = module_measures([dict(metadata=dict(complete=True), measures=linked),
+                                    dict(metadata=dict(complete=False), measures=pending)])
+        self.assertEqual(measures["complete_units"], 0)
+        self.assertEqual(measures["complete_code_percent"], 75)
+        self.assertEqual(measures["complete_data_percent"], 25)
+        self.assertEqual(measures["matched_code_percent"], 87.5)
+        self.assertEqual(measures["matched_data_percent"], 75)
+        self.assertEqual(measures["fuzzy_match_percent"], 87.5)

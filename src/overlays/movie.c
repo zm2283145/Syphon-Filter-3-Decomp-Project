@@ -75,6 +75,8 @@ int32_t movieStartStreaming(void)
  */
 #include "sf3/recovered.h"
 
+#include "movie_status.inc"
+
 int32_t movieJustOpenedInitialization(const uint16_t *movieHeader, int32_t clipX, int32_t clipY,
     uint32_t *memory, int32_t bytesRemaining, int32_t count, int32_t movieMode, void *drawRect,
     void *stripRect, uint32_t **decoded, uint32_t *decodedSize, uint32_t **partial,
@@ -178,7 +180,7 @@ int32_t movieJustOpenedInitialization(const uint16_t *movieHeader, int32_t clipX
     if (0) {
 exhausted:
         MovieClose();
-        return 31;
+        return MOVIE_BUFFER_TOO_SMALL;
     }
     sliceWords = extent * 8;
 set_decoded_size:
@@ -284,6 +286,8 @@ int movieGetFrameFromStream(unsigned long **addr, StHeader **header)
  * Ported from the SF2 reconstruction in src/recovered/movie_overlay_ovlb2.c (MIT). */
 #include "sf2/recovered.h"
 
+#include "movie_status.inc"
+
 int32_t movieVLCDecodeFrame(uint32_t *frame, uint32_t *output)
 {
     extern uint32_t gPartlyDecodedDataSize_LongWords;
@@ -292,10 +296,10 @@ int32_t movieVLCDecodeFrame(uint32_t *frame, uint32_t *output)
     extern void DecDCTvlc3(uint32_t *frame, uint32_t *output);
     if (gPartlyDecodedDataSize_LongWords < DecDCTBufSize(frame)) {
         StFreeRing(frame);
-        return 31;
+        return MOVIE_BUFFER_TOO_SMALL;
     }
     DecDCTvlc3(frame, output);
-    return StFreeRing(frame) == 1 ? 38 : 0;
+    return StFreeRing(frame) == 1 ? MOVIE_RING_RELEASE_FAILED : 0;
 }
 
 /* SF3 unit: movie_movie_start_dctdecompress_and_draw_frame | movieStartDCTDecompressAndDrawFrame */
@@ -483,6 +487,8 @@ int32_t MovieSetStreamBufferNumSectors(int32_t sector_count)
  * Data names follow the SF2 movie.data layout (+0x3E0). */
 #include "movie_stream.inc"
 
+#include "movie_status.inc"
+
 extern MovieStream gMovieFileFake;
 extern int gMovieMinXOnScreen, gMovieMinYOnScreen;
 extern int gEndOfMovieCallbackFunction, gUserSpecifiedBufferRemaining;
@@ -507,8 +513,8 @@ extern void StSetRing(int buffer, int sectors);
 int MovieOpen(int startSector, int endSector, int minX, int minY, int endFrame,
     int callback, int buffer, int bufferSize)
 {
-    int r;
-    int pos;
+    int closeResult;
+    int bufferStart;
 
     gMovieFile = &gMovieFileFake;
     CdIntToPos(startSector, &gMovieFileFake.loc);
@@ -518,10 +524,10 @@ int MovieOpen(int startSector, int endSector, int minX, int minY, int endFrame,
     if (minX < 0 || minY < 0)
         return 1;
     if (gMovieOpenFlag != 0) {
-        r = MovieClose();
-        if (r != 0) {
+        closeResult = MovieClose();
+        if (closeResult != 0) {
             MovieClose();
-            return r;
+            return closeResult;
         }
     }
     gMovieMinXOnScreen = minX;
@@ -541,15 +547,15 @@ int MovieOpen(int startSector, int endSector, int minX, int minY, int endFrame,
     gMustStartStreamingFlag = 1;
     EGSDeviceGraphicsGetColorMode(&gMovieColorMode);
     DecDCTvlcBuild3();
-    pos = gUserSpecifiedBufferRemaining;
-    gRingBuffer = pos;
-    gUserSpecifiedBufferRemaining = pos + (gRingBufferNumSectors << MOVIE_SECTOR_SHIFT);
+    bufferStart = gUserSpecifiedBufferRemaining;
+    gRingBuffer = bufferStart;
+    gUserSpecifiedBufferRemaining = bufferStart + (gRingBufferNumSectors << MOVIE_SECTOR_SHIFT);
     gUserSpecifiedBufferSizeRemaining -= gRingBufferNumSectors << MOVIE_SECTOR_SHIFT;
     if (gUserSpecifiedBufferSizeRemaining < 0) {
         MovieClose();
-        return 0x1F;
+        return MOVIE_BUFFER_TOO_SMALL;
     }
-    StSetRing(pos, gRingBufferNumSectors);
+    StSetRing(bufferStart, gRingBufferNumSectors);
     StClearRing();
     StSetStream(gMovieColorMode == 1, 1, gEndFrameNumber, 0, 0);
     DecDCTReset(0);
@@ -571,32 +577,44 @@ void MovieResync(void)
 
 /* SF3 unit: movie_rewind | MovieRewind */
 #include "sf3/recovered.h"
+#include "movie_status.inc"
+
+/* MovieOpen initializes these same flags. Retain the rewind object's
+ * relocation names in both US and PAL builds. */
+#ifdef SF_PS1_MATCHING
+#define gStartOfMovieFlag movieFlag19
+#define gEndOfFrameFlag movieFlag1A
+#define gEndOfMovieFlag movieFlag1B
+#define gPauseFlag movieFlag1C
+#define gMustStartStreamingFlag movieFlag1E
+#define MovieClose movieRewindComplete
+#endif
 
 extern uint8_t movieOpenFlag;
 extern uint32_t movieStateWord;
-extern uint8_t movieFlag19;
-extern uint8_t movieFlag1A;
-extern uint8_t movieFlag1B;
-extern uint8_t movieFlag1C;
-extern uint8_t movieFlag1E;
+extern uint8_t gStartOfMovieFlag;
+extern uint8_t gEndOfFrameFlag;
+extern uint8_t gEndOfMovieFlag;
+extern uint8_t gPauseFlag;
+extern uint8_t gMustStartStreamingFlag;
 extern int32_t movieRewindStream(uint32_t state);
 extern void movieClearDecoder(uint32_t mode);
-extern void movieRewindComplete(void);
+extern int32_t MovieClose(void);
 
 int32_t MovieRewind(void)
 {
     int32_t result;
     if (!movieOpenFlag)
-        return 28;
+        return MOVIE_NOT_OPEN;
 
-    movieFlag19 = 1;
-    movieFlag1A = 1;
-    movieFlag1B = 0;
-    movieFlag1C = 0;
-    movieFlag1E = 1;
+    gStartOfMovieFlag = 1;
+    gEndOfFrameFlag = 1;
+    gEndOfMovieFlag = 0;
+    gPauseFlag = 0;
+    gMustStartStreamingFlag = 1;
     result = movieRewindStream(movieStateWord);
     if (result) {
-        movieRewindComplete();
+        MovieClose();
         return result;
     }
     movieClearDecoder(0);
@@ -608,8 +626,11 @@ int32_t MovieRewind(void)
  * Ported from the SF2 reconstruction in src/recovered/movie_overlay_ovlb5.c (MIT). */
 #include "sf2/recovered.h"
 
+#include "movie_status.inc"
+
 int32_t MoviePlayNextFrame(void)
 {
+    enum { MOVIE_START_ATTEMPTS = 10 };
     struct MovieCdErrorText {
         char text[7];
     };
@@ -635,7 +656,7 @@ int32_t MoviePlayNextFrame(void)
     int32_t result;
     int32_t tries;
     if (!gMovieOpenFlag)
-        return 28;
+        return MOVIE_NOT_OPEN;
     if (gMustStartStreamingFlag && !gPauseFlag) {
         result = movieStartStreaming();
         if (result)
@@ -643,7 +664,7 @@ int32_t MoviePlayNextFrame(void)
         gMustStartStreamingFlag = 0;
     }
     if (gStartOfMovieFlag && !gPauseFlag) {
-        for (tries = 0; tries < 10; tries++) {
+        for (tries = 0; tries < MOVIE_START_ATTEMPTS; tries++) {
             gEndOfMovieFlag = 0;
             result = movieStepA_GetFrame();
             if (result)
@@ -662,6 +683,7 @@ int32_t MoviePlayNextFrame(void)
         MovieClose();
         SysStopMovie();
         *(struct MovieCdErrorText *)cdError = movieCdErrorText;
+        /* Retail still clears the startup flags and enters the draw step. */
 started:
         gStartOfMovieFlag = 0;
         gMovieJustOpenedFlag = 0;
@@ -704,9 +726,10 @@ close:
 /* SF3 unit: movie_wait_till_finish_draw_frame | MovieWaitTillFinishDrawFrame */
 #include "sf3/recovered.h"
 
-/* MovieWaitTillFinishDrawFrame: SF2 prototype SYPHON.MAP name by position and size (128 bytes, directly before
- * MoviePause in both). Decompiled for SF3 retail MOVIE +0x129C (bulk sweep near-miss refinement). Returns 28 when no
- * movie is open; otherwise spins a bounded busy-wait for the end-of-frame flag and then forces it set. */
+#include "movie_status.inc"
+
+/* SF2 SYPHON.MAP name by position and size, immediately before MoviePause.
+ * Retail MOVIE +0x129C checks the flag again after the delay, not inside it. */
 
 extern uint8_t movieOpenFlag;
 extern uint8_t gEndOfFrameFlag;
@@ -718,7 +741,7 @@ int32_t MovieWaitTillFinishDrawFrame(void)
     int32_t done;
 
     if (movieOpenFlag == 0)
-        return 28;
+        return MOVIE_NOT_OPEN;
     if (gEndOfFrameFlag == 0) {
         limit = 1000000;
         done = 0;
@@ -734,23 +757,31 @@ int32_t MovieWaitTillFinishDrawFrame(void)
 
 /* SF3 unit: movie_pause | MoviePause */
 #include "sf3/recovered.h"
+#include "movie_status.inc"
+
+#ifdef SF_PS1_MATCHING
+#define gEndFrameNumber movieStreamWord
+#define EGSFileStreamPause moviePauseDisplay
+#define StSetMask moviePauseStream
+#define StClearRing movieSyncStream
+#endif
 
 extern uint8_t movieOpenFlag;
 extern uint8_t moviePausedFlag;
-extern uint32_t movieStreamWord;
-extern void moviePauseDisplay(int32_t mode);
-extern void moviePauseStream(int32_t mode, int32_t zero, uint32_t state);
-extern void movieSyncStream(void);
+extern int32_t gEndFrameNumber;
+extern int32_t EGSFileStreamPause(int32_t mode);
+extern void StSetMask(int32_t mode, int32_t start, int32_t endFrame);
+extern void StClearRing(void);
 
 int32_t MoviePause(void)
 {
     if (!movieOpenFlag)
-        return 28;
+        return MOVIE_NOT_OPEN;
     if (moviePausedFlag)
         return 0;
-    moviePauseDisplay(1);
-    moviePauseStream(1, 0, movieStreamWord);
-    movieSyncStream();
+    EGSFileStreamPause(1);
+    StSetMask(1, 0, gEndFrameNumber);
+    StClearRing();
     moviePausedFlag = 1;
     return 0;
 }

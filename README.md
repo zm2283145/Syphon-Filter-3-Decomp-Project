@@ -10,7 +10,7 @@ does not yet produce a bootable game.**
 [![US code linked](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project.svg?version=SCUS_946.40_MAIN&label=US%20code%20linked&measure=complete_code_percent)][progress]
 [![US native data linked](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project.svg?version=SCUS_946.40_MAIN&label=US%20native%20data%20linked&measure=complete_data_percent)][progress]
 
-[View live progress on ByteMatch][progress] · [Full retail report](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project?version=SCUS_946.40_RETAIL) · [Latest US totals](config/progress/SCUS_946.40_MAIN/build.json) · [Regional versions](docs/REGIONAL_VERSIONS.md)
+[View live progress on ByteMatch][progress] · [By source file](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project/SCUS_946.40_MODULES) · [Full retail report](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project/SCUS_946.40_RETAIL) · [Latest US totals](config/progress/SCUS_946.40_MAIN/build.json) · [Regional versions](docs/REGIONAL_VERSIONS.md)
 
 ## Reading the progress bars
 
@@ -25,8 +25,13 @@ bytes match (100%), including 144 bytes of
 [accepted opaque storage](docs/DATA.md#opaque-us-read-only-span).
 The combined build links 101,820 native data bytes (87.02%) and
 1,025,708 code bytes (89.19%). The
-[full retail view](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project?version=SCUS_946.40_RETAIL) also tracks
+[full retail view](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project/SCUS_946.40_RETAIL) also tracks
 19 interpreted scripts. All 145,916 script bytes assemble exactly.
+
+The **By source file** view groups native units into larger tiles. It
+counts linked bytes even in a partly linked file, but counts the file as
+complete only when every unit links. SDK entries without a source file
+stay separate. Use the default view to inspect individual overlay banks.
 
 Every tracked US data byte is now reproduced, including scripts. The
 144 opaque bytes match retail, but their original declarations and purpose

@@ -7,13 +7,21 @@ contains current code and data totals for the executable and each overlay.
 The default US view includes all native code and data. CI checks the full
 report first. It compares the script inventory with the FOG manifest and
 excludes only those 19 bytecode files from the native upload. The
-[full retail view](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project?version=SCUS_946.40_RETAIL) retains all 4,680 units.
+[full retail view](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project/SCUS_946.40_RETAIL) retains all 4,680 units.
 Both views describe the same build. Never add their totals. The data
 denominator for linking changes from 262,930 to 117,014 bytes. Each view
 contains the same 101,820 linked data bytes and 4,358 linked units.
 The 144 [accepted opaque bytes](DATA.md#opaque-us-read-only-span) also
 link in a file-backed MAIN section. The inherited `OBJ_SCEN` module
 remains outside the tracked scope.
+
+`SCUS_946.40_MODULES` groups the default report by exact C or assembly
+source path. Manifest and tool entries keep their original unit names.
+The byte and function totals must agree with MAIN, including partially
+linked files. Only the unit counts change. ByteMatch applies a filter to
+a whole tile, so the module view omits filters that split shared files
+across banks. Repeated function names in a shared file use the bank's
+load address and the function's placement offset for navigation.
 
 ## Combined US links
 

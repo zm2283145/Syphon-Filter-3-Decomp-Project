@@ -332,12 +332,15 @@ def main():
     print(message)
     if args.ci:
         if ready:
+            from module_view import module_report
+
             # Keep the complete retail report intact for the second artifact.
             native = native_report(json.loads((output / "report.json").read_bytes()))
-            folder = output / "native"
-            folder.mkdir(exist_ok=True)
-            (folder / "report.json").write_text(
-                json.dumps(native, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            for view, report in (("native", native), ("modules", module_report(native))):
+                folder = output / view
+                folder.mkdir(exist_ok=True)
+                (folder / "report.json").write_text(
+                    json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         if os.environ.get("GITHUB_OUTPUT"):
             with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as stream:
                 stream.write(f"ready={str(ready).lower()}\n")

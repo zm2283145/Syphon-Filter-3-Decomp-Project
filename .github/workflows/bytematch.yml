@@ -117,6 +117,13 @@ jobs:
           name: SCUS_946.40_RETAIL_report
           path: local/build/bytematch/SCUS_946.40_MAIN/report.json
           if-no-files-found: error
+      - name: Upload US native coverage grouped by source file
+        if: steps.bytematch.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: SCUS_946.40_MODULES_report
+          path: local/build/bytematch/SCUS_946.40_MAIN/modules/report.json
+          if-no-files-found: error
 
   regional:
     # Supplemental regional builds (regional/versions.json); must not block the US report.
