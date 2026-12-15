@@ -103,6 +103,33 @@ def boundaries(version, files):
     }
 
 
+def texture_boundaries(base, raw, hud):
+    # The last block offset, not the executable's sector padding, ends each HOG.
+    cursor = hud - base
+    result = {}
+    for count, names, data, first, pad, owner, following in (
+            (97, 0x19C, 0x5D8, b"AMGA.TIM", 4, "gINTRFACEHog", "D_8018B338"),
+            (118, 0x1F0, 0x750, b"90SIDE.TIM", 0, "D_8018B338", "sf_hog_base_801AB4A0"),
+            (8, 0x38, 0x8C, b"BEEPSX.VB", 0, "sf_hog_base_801AB4A0", None)):
+        if (cursor < 0 or cursor + data > len(raw)
+                or struct.unpack_from("<4I", raw, cursor + 4) != (count, 20, names, data)):
+            raise ValueError(f"Invalid PAL archive header: {owner}")
+        offsets = struct.unpack_from(f"<{count + 1}I", raw, cursor + 20)
+        entries = raw[cursor + names:cursor + data].rstrip(b"\0").split(b"\0")
+        length = data + offsets[-1] + pad
+        end = cursor + length
+        if (len(entries) != count or entries[0] != first or offsets[0]
+                or any(a >= b for a, b in zip(offsets, offsets[1:]))
+                or end > len(raw) or any(raw[end-pad:end])):
+            raise ValueError(f"Invalid PAL archive extent: {owner}")
+        if following:
+            result[following] = base + end, f"{owner} + {length:#x}"
+        cursor = end
+    if len(raw) - cursor >= 2048 or any(raw[cursor:]):
+        raise ValueError("Invalid PAL XLOAD padding")
+    return result
+
+
 def main_layout(version, skips, objects):
     start, end = (int(version["startup_bss"][k], 16) for k in ("start", "end"))
     if end - start != 0x80146950 - 0x801221D8:
@@ -447,6 +474,23 @@ def packed_units(version, disc_root, files, resident, init):
                                      size=unit["size"], sha256=unit["target_sha256"])
 
 
+def private_archive(version, raw, skips):
+    end = regional_sdk.sdk_address(version, 0x800F2980)
+    start, = [a for a, stop in skips if stop == end]
+    pins = json.loads(pal_scope.SCOPES.read_text())[version["version"]]
+    span = dict(start=hex(start), end=hex(end), size=end - start, sha256=pins["archive_sha256"])
+    objects, _ = joint.cas_link.private_inputs(raw, joint.BUILD / version["build"] / "private",
+                                               span=span, first_count=38 if version["build"] == "pal-g" else 37)
+    base = int(version["load_address"], 16) - 2048
+    archive = raw[start-base:end-base]
+    exports = {name: address for obj in objects for name, address in obj.exports.items()}
+    for name, identity in (("gXAScenes1", b"1NCS\\SCENES1;1\0"), ("gXAScenes2", b"2NCS/SCENE2;1\0"),
+                           ("gXATrash", b"HSRT/TRASH;1\0")):
+        if archive.count(identity) != 1 or start + archive.index(identity) != exports[name]:
+            raise ValueError(f"Incorrect PAL XA identity: {name}")
+    return objects
+
+
 def build(version, root, manifest, groups, banks, routines, counter, disc_root):
     files, skips = images(version, root)
     scopes = {s["file"]: s for s in report.overlay_scope(version)}
@@ -459,10 +503,13 @@ def build(version, root, manifest, groups, banks, routines, counter, disc_root):
         objects[file].append(obj)
     gp = int(version["runtime_gp"], 16)
     bounds = boundaries(version, files)
+    bounds.update(texture_boundaries(*files["MAIN"], bounds["gINTRFACEHog"][0]))
     layouts = {f: overlay_layout(scopes[f], original.get(f), base, image)
                for f, (base, image) in files.items() if f != "MAIN"}
     runtime, fields, aliases = layouts["MAIN"] = main_layout(version, skips, objects["MAIN"])
     objects["MAIN"].extend(sdk_inputs(version, files["MAIN"][1], runtime, objects["MAIN"], routines, counter))
+    archive = private_archive(version, files["MAIN"][1], skips)
+    objects["MAIN"].extend(archive)
     providers = joint.runtime_symbols(runtime, fields)
     providers.update({name: address for name, (address, _) in bounds.items()})
     init_file = "BIN/INIT.OVL"
@@ -478,6 +525,8 @@ def build(version, root, manifest, groups, banks, routines, counter, disc_root):
                                     regional_layout=layouts[file], pools=pools[file])
         if file == "MAIN":
             resident = exports
+            if any(obj.units or exports.get(n) != obj.start for obj in archive for n in obj.exports):
+                raise ValueError("Incorrect PAL private archive ownership")
         elif bank == "INIT":
             init = exports
             for role, address in reverse.items():

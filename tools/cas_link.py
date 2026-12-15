@@ -160,16 +160,19 @@ def check_group(group):
             raise ValueError("Incomplete CAS table in MAIN link")
 
 
-def private_inputs(original, folder):
+def private_inputs(original, folder, *, span=None, first_count=37):
     """Keep the excluded HOG, CAS and XA inputs out of the report and public build."""
     from combined_link import Object
 
-    ranges = json.loads((ROOT / "config/main_code_exclusions.json").read_text())["ranges"]
-    span, = [r for r in ranges if r["start"] == "0x800C6168"]
+    if span is None:
+        ranges = json.loads((ROOT / "config/main_code_exclusions.json").read_text())["ranges"]
+        span, = [r for r in ranges if r["start"] == "0x800C6168"]
+    elif original is None:
+        raise ValueError("Regional archive providers require a private executable")
     start = int(span["start"], 16)
     actions = start + 0x9B4 + 0x28CB8
     scenes = actions + 149 * 48
-    blocks = {"gXAScenes1": (b"1NCS", 37), "gXAScenes2": (b"2NCS", 9), "gXATrash": (b"HSRT", 5)}
+    blocks = {"gXAScenes1": (b"1NCS", first_count), "gXAScenes2": (b"2NCS", 9), "gXATrash": (b"HSRT", 5)}
     exports = {"D_800C6168": start, "casRetailActions": actions}
     for name, (_, count) in blocks.items():
         exports[name] = scenes
@@ -186,7 +189,7 @@ def private_inputs(original, folder):
             or struct.unpack_from("<4I", raw, 4) != (166, 20, 0x2B0, 0x9B4)
             or struct.unpack_from("<I", raw, 20 + 166 * 4)[0] != 0x28CB8):
         raise ValueError("Incorrect animation archive or packed records")
-    verify_retail(original)
+    verify_retail(original, action_base=actions, animation_base=scenes)
     folder.mkdir(parents=True, exist_ok=True)
     objects = []
     stops = [*exports.values(), end]
@@ -203,8 +206,8 @@ def private_inputs(original, folder):
     return objects, {}
 
 
-def verify_retail(original):
-    """Check the indices emitted by the packed US CAS inputs, without claiming them."""
+def verify_retail(original, *, action_base=0x800EF7D4, animation_base=0x800F1640):
+    """Check the indices emitted by the packed CAS inputs, without claiming them."""
     if original is None:
         return
 
@@ -212,7 +215,7 @@ def verify_retail(original):
         return address - 0x8000F800
 
     # InitCasRetailTables reads exactly 149 actions, each 48 bytes.
-    actions = [struct.unpack_from("<hhh", original, main(0x800EF7D4) + i * 48)
+    actions = [struct.unpack_from("<hhh", original, main(action_base) + i * 48)
                for i in range(149)]
     if ({i for i, _, _ in actions} != set(range(149))
             or any(not -1 <= seq <= 96 or not -1 <= fn <= 22 for _, seq, fn in actions)
@@ -222,7 +225,7 @@ def verify_retail(original):
     # INIT stores the last occurrence of duplicate animation keys.
     slots = {}
     for i in range(154):
-        key, event = struct.unpack_from("<hh", original, main(0x800F1640) + i * 32)
+        key, event = struct.unpack_from("<hh", original, main(animation_base) + i * 32)
         if i == 153:
             if key != -1:
                 raise ValueError("Missing CAS animation sentinel")

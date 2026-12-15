@@ -425,6 +425,11 @@ the linked PAL routine. Localized text uses the accent and atlas tables
 instead of the English button table.
 The startup clear loop sets the cache boundary. TITLE2 starts 0xA000 bytes
 later, and its file extent determines the INIT base.
+The private link checks the embedded animation archive against each release's
+hash and identifies the XA directories by tag and filename. German has 38
+offsets in `SCENES1` rather than 37. The HUD, effects and XLOAD boundaries
+come from the regional archive headers. None of these retail inputs earns
+code or initialized data credit.
 Standalone runtime storage follows each bank's load address and code length.
 MENU grows by 72 bytes and TITLE2 shrinks by 32 relative to US. Each allocation
 must be zero-filled and outside initialized data; none earns data credit.
@@ -443,11 +448,11 @@ ByteMatch reports below.
 
 | Build | Linked code / scope (bytes) | Linked functions / scope | Linked initialized data / scope (bytes) |
 | --- | ---: | ---: | ---: |
-| English | 634,488 / 1,150,368 | 2,171 / 3,232 | 92,672 / 117,022 |
-| French | 633,892 / 1,149,804 | 2,170 / 3,232 | 92,564 / 116,914 |
-| German | 633,820 / 1,149,388 | 2,169 / 3,231 | 92,560 / 116,910 |
-| Italian | 633,892 / 1,149,804 | 2,170 / 3,232 | 92,564 / 116,914 |
-| Spanish | 633,892 / 1,149,804 | 2,170 / 3,232 | 92,564 / 116,914 |
+| English | 634,844 / 1,150,368 | 2,172 / 3,232 | 92,672 / 117,022 |
+| French | 634,248 / 1,149,804 | 2,171 / 3,232 | 92,564 / 116,914 |
+| German | 634,176 / 1,149,388 | 2,170 / 3,231 | 92,560 / 116,910 |
+| Italian | 634,248 / 1,149,804 | 2,171 / 3,232 | 92,564 / 116,914 |
+| Spanish | 634,248 / 1,149,804 | 2,171 / 3,232 | 92,564 / 116,914 |
 
 The code scope retains the published denominator, including five inherited
 `OBJ_SCEN.BNR` functions (3,032 bytes) that have no confirmed SF3 runtime.
@@ -455,6 +460,12 @@ The linked totals include 60 packed functions (13,848 bytes) and 448 bytes
 of initialized module data per build. The data scope excludes
 scripts and BSS but includes the 144 unrecovered camera bytes. Isolated
 matches, unlinked dependencies and alignment do not earn joint credit.
+
+All five builds still lack the complete message dispatch cycle. MAIN's
+`sysTable` needs INIT's `InitFunction_0A790`, which calls `SysPostMessage`
+back in MAIN. The dispatch table also needs AFRICA2's boulder callback,
+and the damage path needs ARENA1's `MultiPlayerDamageRadius`. Matching their
+addresses alone cannot establish those links.
 
 ## Current status
 

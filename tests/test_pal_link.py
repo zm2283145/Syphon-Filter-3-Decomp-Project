@@ -10,6 +10,33 @@ import pal_link as pal
 
 
 class RegionalLink(unittest.TestCase):
+    def test_texture_archives_reject_nonzero_sector_padding(self):
+        image = bytearray()
+        ends = []
+        for count, names, data, first, pad in ((97, 412, 1496, b"AMGA.TIM", 4),
+                                               (118, 496, 1872, b"90SIDE.TIM", 0),
+                                               (8, 56, 140, b"BEEPSX.VB", 0)):
+            block = bytearray(data + count * 4 + pad)
+            struct.pack_into("<4I", block, 4, count, 20, names, data)
+            struct.pack_into(f"<{count+1}I", block, 20, *range(0, 4 * (count + 1), 4))
+            labels = first + b"\0x" * (count - 1)
+            block[names:names + len(labels)] = labels
+            image.extend(block)
+            ends.append(len(image))
+        bounds = pal.texture_boundaries(0, image + bytes(8), 0)
+        self.assertEqual(bounds["sf_hog_base_801AB4A0"][0], ends[1])
+        with self.assertRaisesRegex(ValueError, "XLOAD padding"):
+            pal.texture_boundaries(0, image + b"\1", 0)
+
+    def test_private_archive_rejects_public_replay_and_wrong_german_extent(self):
+        version, = pal.report.select(["SCES_036.99_MAIN"])
+        skips = pal.report.exclusions(version)
+        with self.assertRaisesRegex(ValueError, "private executable"):
+            pal.private_archive(version, None, skips)
+        end = pal.regional_sdk.sdk_address(version, 0x800F2980)
+        with self.assertRaisesRegex(ValueError, "CAS/XA extent"):
+            pal.private_archive(version, b"", [(end - 182296, end)])
+
     def test_level_data_rejects_relocations_against_the_nominal_base(self):
         row = dict(name="level", address="0x1008", file_offset="0x8", symbols={"entry": "0x100C"})
         elf = dict(sections=[dict(type=9, size=8)])
