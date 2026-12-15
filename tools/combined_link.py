@@ -16,6 +16,7 @@ import match_sdk
 import match_shared
 import main_sdk_private
 import movie_card_events
+import movie_card_tables
 import movie_press_link
 import overlay_literals
 import standalone_link_bindings
@@ -38,6 +39,7 @@ RUNTIME = {
     "D_80122224": (0x80122224, 4),
     "D_801240A0": (0x801240A0, 95 * 32),
     "sf3_clock_counter_word": (0x80122268, 4),
+    "gNumSectors": (0x801222F8, 4),
     "gInEOLState": (0x801222FC, 1),
     "gPointSourceHMD": (0x801221E8, 4),
     "gOutPacket": (0x801221EC, 2 * 4),
@@ -69,6 +71,7 @@ RUNTIME = {
     "relocHog": (0x801222E8, 4),
     "gameObjectsModelInfo": (0x801222EC, 4),
     "generatorInfo": (0x80122308, 4),
+    "gLevelMenuHogHeader": (0x80122310, 4),
     "gLevelAlerted": (0x8012230C, 1),
     "Sf3CameraGlobal1": (0x8012231C, 4),
     "gCameraList": (0x80122320, 8),
@@ -103,6 +106,7 @@ RUNTIME = {
     "sf3_level_timer_target_word": (0x80122414, 4),
     "gSectorMap": (0x80122418, 4),
     "gPlayerRadioFlag": (0x80122420, 1),
+    "gLevDataCollideY": (0x8012242C, 2),
     "mSndFarSoundsEnabled": (0x80122428, 1),
     "gLevData": (0x80122430, 4),
     "gUsingSndBigFire": (0x80122438, 1),
@@ -212,6 +216,7 @@ RUNTIME = {
     "aimID": (0x801225E0, 2),
     "NPCPopAddID": (0x801225E4, 2),
     "D_801225E8": (0x801225E8, 4),
+    "npcGenSlotInc": (0x801225F0, 2),
     "generatedID": (0x801225F8, 2),
     "npcGrenadeLandedCheck": (0x80122600, 1),
     "sf_npc_threat_limit_8012260C": (0x8012260C, 2),
@@ -258,6 +263,7 @@ RUNTIME = {
     "sf3_stream_pause_head": (0x80122708, 4),
     "D_8012270C": (0x8012270C, 8),
     "sf_text_window_rect": (0x80122714, 8),
+    "mShadowRequestList": (0x8012272C, 4),
     "mNextUpdate": (0x8012271C, 4),
     "gTextCamera": (0x80122720, 4),
     "gDeviceDetonated": (0x80122724, 1),
@@ -280,6 +286,9 @@ RUNTIME = {
     "sf3_xa_callback_argument_word": (0x801227A8, 4),
     "D_801227AC": (0x801227AC, 16),
     "sf_view_801228E4": (0x801228E4, 32 + 4),
+    # Init clears the used word at offsets 2236 down to 0 in steps
+    # of 172. FindFreeHAnimation probes the same fourteen records.
+    "gHAnimationArray": (0x80122908, 14 * 172),
     "gOtbl": (0x80123270, 10 * 20),
     "gPointSourceArray": (0x80123338, 10 * 44),
     "sf_view_flag_801235B0": (0x801235B0, 80),
@@ -302,7 +311,11 @@ RUNTIME = {
     "gControllerBufSlot": (0x8012622C, 2 * 34),
     "mVibInstr": (0x8012627C, 6 * 16),
     "gCallbackArray": (0x8012646C, 5 * 16),
+    # EGSListInit chains 910 nodes with value, previous and next words.
+    "sf3_list_pool": (0x80126714, 910 * 12),
     "sf3_file_slots": (0x801291BC, 5 * 20),
+    # EGSFileOpenFog copies 144 words through EGSMiscMemcpy.
+    "sf3_fog_header_buffer": (0x80129220, 144 * 4),
     "gExeTickTimerPool": (0x80129460, 16 * 12),
     # SysInit clears 100 entries at a 28-byte stride; SysPostMessage indexes +4.
     "sysMsgQueue": (0x80129520, 4),
@@ -315,8 +328,10 @@ RUNTIME = {
     "gMoveRequests": (0x8012AC70, 30 * 4),
     "gPrevMoveRequests": (0x8012ACF0, 30 * 4),
     "mLevelObjectives": (0x8012AE68, 0x178 + 2 * 256),
+    "gCameraOriginalProjections": (0x8012B58C, 2 * 4),
     "Sf3CameraBuffer0": (0x8012B5A0, 0x230),
     "Sf3CameraBuffer1": (0x8012B7D0, 0x1950),
+    "gCameraOriginalMatrices": (0x8012D120, 2 * 32),
     "levelHmdBlocks": (0x8012D3C8, (165 + 20) * 4),
     **standalone_link_bindings.MAIN_MP_RUNTIME,
     "gPlayerInfo": (0x8012D79C, 0x594),
@@ -331,6 +346,7 @@ RUNTIME = {
     "gObjectSoundTable": (0x8012FA90, 4 + 8 * (3 * 2 + 1 + 4)),
     "gSavedPointDir": (0x8012FAEC, 16),
     "gSavedPointPos": (0x8012FAFC, 16),
+    "mTargetTimerList": (0x8012FD94, 8 * 8),
     "mJoyBtnInfo": (0x8012FDD4, 2 * 8 * 16 * 24),
     "D_801315D4": (0x801315D4, 6 * 44),
     "D_801316E4": (0x801316E4, 4 * 44),
@@ -432,6 +448,7 @@ RUNTIME = {
     "mSolData": (0x8013C5DC, 39 * 176),
     "mPlayerData": (0x8013E0AC, 176),
     "mLevelData": (0x8013E15C, 2156 * 4),
+    "mShadowPool": (0x8014030C, 6 * 60),
     "ssEventStack": (0x80140480, 10 * 2),
     "ssScriptArray": (0x80140830, 64 * 4),
     "ssScriptStack": (0x80140930, 10 * 4),
@@ -552,6 +569,9 @@ RUNTIME_FIELDS = {
     },
 }
 ALIASES = {
+    "sf3_hanimation_records": "gHAnimationArray",
+    "sf3_terrain_fog_word": "gTerrainFog",
+    "sf_level_serial_8012099c": "gLevelSerial",
     "func_800F3B10": "PushMatrix",
     "func_800F3BB4": "PopMatrix",
     "gFogDebugText": "lastMessage",
@@ -2075,7 +2095,7 @@ MOVIE_CARD_EXPORTS = {"_card_info", "_card_load", "InitCARD2", "StartCARD2",
                       "_card_write", "_card_read", "_new_card"}
 OVERLAY_RUNTIME = {
     "TITLE2": {"mData": (0x8015E5F0, 4)},
-    "MOVIE": {"cardPatchReturn": (0x8014C320, 16), **movie_card_events.RUNTIME},
+    "MOVIE": {"cardPatchReturn": (0x8014C320, 16), **movie_card_events.RUNTIME, **movie_card_tables.SCRATCH},
     "INIT": {
         "CameraGlobal0": (0x8016EDC0, 2),
         "D_8016EDC8": (0x8016EDC8, 4 + 7 * 4 + 7 * 4),
@@ -2559,6 +2579,7 @@ def runtime_symbols():
     return definitions
 
 
+LEVEL_ALIASES["MOVIE"].update(movie_card_tables.VIEWS)
 for bank, allocations in standalone_link_bindings.RUNTIME.items():
     OVERLAY_RUNTIME.setdefault(bank, {}).update(allocations)
 for bank, views in standalone_link_bindings.ALIASES.items():
@@ -2711,6 +2732,9 @@ def link(target, objects, resident, image, base, boundaries=None, *, gp=GP, modu
     if target == "INIT":
         aliases = INIT_ALIASES
     definitions = runtime_symbols() if target == "MAIN" else {k: v[0] for k, v in runtime.items()}
+    if target == "MOVIE":
+        fields = {"movieCardEvents": movie_card_tables.FIELDS}
+        definitions.update(movie_card_tables.fields(runtime))
     if target == "TITLE2":
         fields = standalone_link_bindings.TITLE2_FIELDS
         definitions.update(standalone_link_bindings.title2_fields(runtime))
@@ -2899,14 +2923,16 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
         if file == "BIN/MOVIE.OVL":
             cards, local, replay = movie_card_inputs(overlays, base, image is not None)
             members, extra, spans, wrappers = movie_card_members(overlays, base, image is not None, resident)
-            press, decoder, press_data = movie_press_link.inputs(objects, base, image, resident)
-            events, callbacks, event_spans = movie_card_events.inputs(overlays, base, image, resident)
+            press, decoder, press_data, press_spans = movie_press_link.inputs(objects, base, image, resident, overlays)
+            card_exports = {name: addr for card in cards for name, addr in card.exports.items()}
+            events, callbacks, event_spans = movie_card_events.inputs(
+                overlays, base, image, {**resident, **card_exports}, objects)
             objects.extend(cards + members + press + events)
             imports = {**resident, **local, **extra}
             if image is None:
                 imports.update(decoder)
                 imports.update(callbacks)
-            names.update(replay | spans | event_spans)
+            names.update(replay | spans | event_spans | press_spans)
         linked, exports = link(Path(file).stem, objects, imports, image, base)
         if file == "BIN/MOVIE.OVL":
             if (any(exports.get(k) != v for k, v in press_data.exports.items())
@@ -2914,6 +2940,8 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
                 raise ValueError("Missing MOVIE decoder provider")
             if any(exports.get(k) != v for k, v in wrappers.items()):
                 raise ValueError("Missing MOVIE memory card wrapper")
+            if exports.get("D_80146A00") != 0x80146A00 or exports.get("D_80146B94") != 0x80146B94:
+                raise ValueError("Missing MOVIE read-only dispatch tables")
             if image is not None and any(exports.get(k) != v for k, v in callbacks.items()):
                 raise ValueError("Missing MOVIE card event provider")
             check_playback_exports(playback, exports)

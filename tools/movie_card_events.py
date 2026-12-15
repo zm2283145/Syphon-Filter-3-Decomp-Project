@@ -6,6 +6,7 @@ import struct
 from bootstrap_matching import ROOT
 from elf32 import write_text_elf
 import match_overlay_sdk as sdk
+import movie_card_tables as tables
 
 
 # These three original SDK BSS allocations follow gMovieDrawArea and its strip.
@@ -16,20 +17,22 @@ STORAGE = {
     "MOVIE_LIBMCRD_BIOS": ("movieCardBios", 0x8014C020, 64),
 }
 RUNTIME = {name: (start, size) for name, start, size in STORAGE.values()}
-EVENTS = {"MemCardStart", "MemCardStop", "MemCardCallback", "MemCardSync", "PrivateVSyncCallback"}
+MODULES = {*STORAGE, "MOVIE_LIBCARD_CARD"}
+PRIVATE = {"PrivateVSyncCallback", "PrivateCardPath", "PrivateCardError", "ReadDataCallback",
+           "WriteDataCallback", "ReadFileCallback", "WriteFileCallback"}
 
 
 def _records(manifest, units, base):
     records = []
     for row in manifest["functions"]:
         module = row["module_id"]
-        if module not in STORAGE:
+        if module not in MODULES:
             continue
         name = row["symbol"]
-        if name == ".text" and row["name"] == "MOVIE_LIBMCRD_EVENTS_PrivateVSyncCallback":
-            name = "PrivateVSyncCallback"
-        if module == "MOVIE_LIBMCRD_EVENTS" and name not in EVENTS:
-            continue
+        if name == ".text":
+            name = row["name"].removeprefix("MOVIE_LIBMCRD_EVENTS_")
+            if name not in PRIVATE:
+                raise ValueError("Unexpected private MOVIE callback")
         unit, = [u for u in units if u.get("function") == row["name"] and u["file"] == "BIN/MOVIE.OVL"]
         address = base + unit["offset"]
         if (not unit["sdk"] or not unit["recovered"] or unit["size"] != row["size"]
@@ -37,8 +40,8 @@ def _records(manifest, units, base):
                 or int(row["address"], 16) != address):
             raise ValueError(f"Inconsistent MOVIE event span: {name}")
         records.append((name, row, dict(unit, address=address)))
-    if (len(records) != 24 or len({name for name, _, _ in records}) != 24
-            or sum(u["size"] for _, _, u in records) != 2556):
+    if (len(records) != 38 or len({name for name, _, _ in records}) != 38
+            or sum(u["size"] for _, _, u in records) != 5384):
         raise ValueError("Incomplete MOVIE memory card event inventory")
     return records
 
@@ -46,6 +49,13 @@ def _records(manifest, units, base):
 def _member(module, manifest, image, base):
     root = Path(os.environ.get("SF_PSYQ_LIB", ROOT / "../../sdk/4.4/lib"))
     obj = sdk.original_object(module, root)
+    overlay = sdk.overlay_export_addresses(manifest)
+    if module["id"] == "MOVIE_LIBCARD_CARD":
+        if (module["library"] != "LIBCARD.LIB" or module["module"] != "CARD"
+                or sdk.sha(image) != module["target_file_sha256"] or len(obj.sections[61442].data) != 64):
+            raise ValueError("Unexpected MOVIE card-clear member")
+        sdk.verify_object(module, obj, image, overlay)
+        return obj, overlay, {}
     binding = module["section_bindings"][".bss"]
     bss = obj.sections[binding["object_section"]]
     _, start, size = STORAGE[module["id"]]
@@ -55,7 +65,6 @@ def _member(module, manifest, image, base):
             or base + int(binding["target_file_offset"], 16) != start or binding["size"] != size):
         raise ValueError("Unexpected MOVIE memory card event member")
     # Recheck the full retained placements, including unlinked neighbors.
-    overlay = sdk.overlay_export_addresses(manifest)
     callbacks = {}
     for row in manifest["functions"]:
         if row["module_id"] == module["id"] and row.get("span_kind") == "export_with_successor_callback":
@@ -78,6 +87,9 @@ def _reference(module, obj, expression, overlay, callbacks, records, resident):
         raise ValueError("Unsupported card relocation expression")
     section = obj.sections[term[1]].name
     if section == ".text":
+        if target in callbacks.values() and target in (0x80148358, 0x801486DC):
+            name = "MemCardExistCallback" if target == 0x80148358 else "MemCardAcceptCallback"
+            return name, target, 0
         name, _, owner = next_record(records, module["id"], target)
         return name, owner["address"], target - owner["address"]
     if section == ".bss":
@@ -89,7 +101,14 @@ def _reference(module, obj, expression, overlay, callbacks, records, resident):
             return "D_80146C60", target, 0
         if section == ".data" and target == 0x8014BF00:
             return "D_8014BF00", target, 0
-    raise ValueError("Unowned MOVIE card storage")
+    if module["id"] == "MOVIE_LIBMCRD_EVENTS":
+        if section == ".rdata" and target in (0x80146B98, 0x80146BF8):
+            return "D_80146B94", 0x80146B94, target - 0x80146B94
+        if ((section == ".rdata" and target in (0x801469D0, 0x80146ACC, 0x80146AF4, 0x80146B18,
+                                               0x80146B44, 0x80146B74, 0x80146C54))
+                or (section == ".data" and target in (0x8014BED8, 0x8014BEDC, 0x8014BEE0, 0x8014BEE4))):
+            return f"D_{target:08X}", target, 0
+    raise ValueError(f"Unowned MOVIE card storage at {target:#x}")
 
 
 def next_record(records, module, address):
@@ -98,18 +117,20 @@ def next_record(records, module, address):
     return entry
 
 
-def inputs(units, base, image, resident):
+def inputs(units, base, image, resident, objects):
     """Private links use original PsyQ relocations. Public replay follows the SDK ledger."""
     from combined_link import BUILD, Object
 
     manifest = sdk.load_manifest()
     records = _records(manifest, units, base)
     required = {name: u["address"] for name, _, u in records}
+    accept, switches = tables.prepare(manifest, objects, units)
+    required.update({n: a for targets in switches.values() for n, a in targets})
     if image is None:
-        return [], required, {u["name"] for _, _, u in records}
+        return [accept], required, {u["name"] for _, _, u in records}
     members = {m["id"]: (m, *_member(m, manifest, image, base))
-               for m in manifest["modules"] if m["id"] in STORAGE}
-    objects = []
+               for m in manifest["modules"] if m["id"] in MODULES}
+    objects = [accept]
     for name, row, unit in records:
         module, obj, overlay, callbacks = members[row["module_id"]]
         first = sdk.verify_source_span(row, obj, module, image, manifest)
@@ -118,6 +139,13 @@ def inputs(units, base, image, resident):
             raise ValueError(f"Unexpected card text placement: {name}")
         text = obj.sections[61442]
         code = bytearray(text.data[first:first + size])
+        targets = switches.get(name, [])
+        if targets:
+            table, = [t for t in module["section_bindings"][".rdata"]["jump_tables"]
+                      if int(t["callback"], 16) == first]
+            _, entries = sdk.verify_callback_switch(obj, module, image, text, table)
+            if [unit["address"] + off - first for off in entries] != [addr for _, addr in targets]:
+                raise ValueError(f"MOVIE SDK and C tables disagree for {name}")
         imports, relocs, pending = {}, [], None
         for site, kind, expr in text.patches:
             if not first <= site < first + size:
@@ -142,7 +170,8 @@ def inputs(units, base, image, resident):
         if pending is not None:
             raise ValueError(f"Unpaired MOVIE relocation in {name}")
         path = BUILD / "sdk" / f"movie_card_{name}.o"
-        write_text_elf(path, code, 0, function=name, relocatable=True, relocations=relocs)
         address = unit["address"]
-        objects.append(Object(path, ".text", address, size, [unit], {name: address}, imports))
+        labels = [(n, v - address) for n, v in sorted(set(targets))]
+        write_text_elf(path, code, 0, function=name, labels=labels, relocatable=True, relocations=relocs)
+        objects.append(Object(path, ".text", address, size, [unit], {name: address, **dict(targets)}, imports))
     return objects, required, set()

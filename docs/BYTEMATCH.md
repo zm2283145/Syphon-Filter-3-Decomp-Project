@@ -307,8 +307,15 @@ branches also require the original PADENTRY table relocations. MENU and
 MENU2 call the resident `InterfacePlaceQuad`; the MOVIE setters and frame
 wait use only their own linked data exports.
 
-The MOVIE decoder uses three retained LIBPRESS text ranges and a private
-read-only pool. These support authored callers but do not add SDK units.
+The MOVIE link verifies all five LIBPRESS export spans against their
+original object extents, 90 relocations and retail hashes. The linked MOVIE
+read-only object supplies the decoder constants and all 97 memory-card
+switch entries once. The 1,012-byte DecDCToutCallback span and 24-byte
+UserFuncComplete span each include eight original SDK alignment bytes.
+Those bytes are already within the two pinned SDK units. No additional
+padding range or compiler overrun earns credit. Writable storage follows
+the reconstructed US objects, including the two words that differ from
+the library's decoder data.
 The two menu banks use separate cursor records and setters. Only TITLE2
 owns the pointer slot at `0x8015E5F0` within its file.
 TITLE initializes the corresponding pointer and cursor beyond its own
@@ -479,6 +486,24 @@ references stay inside their respective arrays. The level animation
 takes both the start flag and the step. Small data declarations used
 by these links retain their original bank and leave their parent units
 incomplete until every dependency of the full unit resolves.
+
+### MAIN working storage and MOVIE callback tables
+
+The list initializer chains 910 three-word nodes. File loading copies
+144 words into the FOG header. Animation startup and allocation traverse
+the same 14 records at a stride of 172 bytes. The two camera save and
+restore paths agree on two 32-byte matrices and two projections. The
+shadow and target loops bound their pools at six 60-byte and eight
+8-byte records respectively. These allocations and the scalar slots
+used by the other MAIN callers are BSS. They add no tracked data.
+The MAIN changes link 21 more functions (4,176 bytes).
+
+MOVIE uses a single compiled 824-byte read-only object. Its 51 accept,
+23 read and 23 write callback pointers must agree with the corresponding
+compiled C or original SDK switch destinations. The memory card paths add
+21 linked functions (7,968 bytes). The five retained decoder exports add
+1,232 bytes. These changes leave MoviePlayNextFrame waiting for the
+resident SysStopMovie dependency.
 
 ### MOVIE memory card events
 
