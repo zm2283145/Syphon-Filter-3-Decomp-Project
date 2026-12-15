@@ -67,22 +67,6 @@ LEAVES = {
               ("D_8014F1E8", 2, True), ("D_8014F1EA", 2, True),
               ("D_8014F45C", 4, True), ("D_8014F460", 4, True),
               ("mPresetControllerConfiguration", 20, True), ("D_8014F4E0", 4, True), ("D_8014F1EC", 4, True)),
-    "TITLE2": (
-               ("mFileHeader", 512, True), ("D_8015C794", 4, True),
-               ("D_8015C9E8", 464, True), ("D_8015CBB8", 8, True), ("D_8015CBC0", 40, True),
-               ("D_8015CC08", 4, True), ("D_8015CC18", 4, True), ("D_8015CC1C", 8, True),
-               ("D_8015CC24", 4, True), ("D_8015CC28", 4, True),
-               ("D_8015C76C", 4, True), ("D_8015C788", 4, True), ("D_8015C78C", 4, True),
-               ("D_8015C79C", 4, True), ("D_8015C7A0", 4, True),
-               ("D_8015C7A4", 2, True), ("D_8015C7A6", 2, True), ("D_8015C7A8", 2, True),
-               ("D_8015C7AA", 2, True), ("D_8015CCC8", 4, True), ("D_8015CCD8", 4, True),
-               ("D_8015D110", 4, True), ("D_8015D114", 4, True), ("D_8015D118", 20, True),
-               ("D_8015D12C", 4, True), ("D_8015D130", 4, True),
-               ("D_8015C790", 4, True), ("D_8015C798", 4, True),
-               ("D_8015CCD4", 4, True), ("D_8015CC58", 4, True),
-               ("D_8015CCDC", 4, True), ("D_8015CCE0", 4, True),
-               ("D_8015CCCC", 4, True), ("D_8015CCD0", 4, True), ("D_8015D1F4", 4, True),
-               ("D_8015D1F8", 4, True), ("D_8015D1FC", 4, True)),
     "MOVIE": (("D_80146978", 8, False), ("D_80146C60", 28, False)),
 }
 

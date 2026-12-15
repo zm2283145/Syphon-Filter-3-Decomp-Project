@@ -42,6 +42,11 @@ RUNTIME = {
         "mTitleModeStack": (0x8015E590, 4 * 4),
         "mFilenameLetters": (0x8015E0B8, 8 * 4),
         "D_8015E0D8": (0x8015E0D8, 19 * 12),
+        **{f"D_{a:08X}": (a, 32) for a in range(0x8015E1C8, 0x8015E268, 32)},
+        "D_8015E268": (0x8015E268, 2 * 50),
+        "D_8015E700": (0x8015E700, 4),
+        # Two player/controller handle banks, followed by shared option handles.
+        "D_8015E600": (0x8015E600, 2 * 0x58 + 0x50),
         "mTitleSelectionCorners": (0x8015E2D8, 2 * 32),
         "mTitleSelection": (0x8015E5C0, 6 * 8),
         "D_8015D228": (0x8015D228, 1296),
@@ -67,15 +72,22 @@ TITLE_RUNTIME_TAIL = {
     "D_8015E708": (0x8015E708, 156 * 4),
 }
 
-def title_fields(runtime):
+def title_fields(runtime, bank="TITLE"):
     views = {}
+    second = bank == "TITLE2"
+    letters, directory = (0x8015E0B8, 0x8015E328) if second else (0x80158DE0, 0x80158F30)
     for name, base, count, stride, first in (
-            ("mFilenameLetters", 0x80158DE0, 8, 4, 0),
-            ("D_80158F30", 0x80158F30, 15, 40, 1),
+            ("mFilenameLetters", letters, 8, 4, 0),
+            (f"D_{directory:08X}", directory, 15, 40, 1),
             ("mTitleSelection", 0x8015E5C0, 12, 4, 8)):
         if runtime.get(name) != (base, count * stride):
             raise ValueError(f"Incorrect TITLE array: {name}")
         views[name] = {f"D_{base + i * stride:08X}": i * stride for i in range(first, count)}
+    if second:
+        if runtime.get("D_8015E268") != (0x8015E268, 100) or runtime.get("D_8015E600") != (0x8015E600, 256):
+            raise ValueError("Invalid TITLE2 player text storage")
+        views["D_8015E268"] = {"D_8015E29A": 50}
+        views["D_8015E600"] = {f"D_{0x8015E600 + i:08X}": i for i in range(4, 256, 4)}
     return views
 
 
@@ -86,7 +98,10 @@ def query_text_fields(bank, runtime):
         raise ValueError("Invalid title text pointer table")
     prefix = {"TITLE": "titleWindow", "TITLE2": "title2QueryText"}[bank]
     indices = (5, 7, 8, 10, 78, 85, 95, 106, 108, 116, 117, 118, 122, 123, 124, 128, 129, 153, 154, 155)
-    indices += (121, 131) if bank == "TITLE" else (11, 12, 39, 51, 56, 62, 63, 152)
+    indices += (121, 131)
+    if bank == "TITLE2":
+        indices += (4, 11, 12, 39, 51, 56, 62, 63, 67, 70, 74, 77, 84, 86, 87, 88, 89, 90,
+                    92, 93, 94, 96, 97, 98, 99, 100, 101, 102, 103, 105, 144, 149, 152)
     return {table: {**{f"D_{0x8015E708 + i * 4:08X}": i * 4 for i in indices},
                     "D_8015E72C": 9 * 4, "mStrings": 27 * 4,
                     prefix + "_8015E8E8": 120 * 4, "D_8015E910": 130 * 4,
@@ -311,9 +326,6 @@ ALIASES = {
         "mQueryType": "D_8015CC24",
         "mQueryCallback": "D_8015CC28",
         "mMpPositions": "D_8015D12C",
-        "title2_07DAC": "iLeaveQuery",
-        "title2_07F44": "iLeaveTally",
-        "title2_07E3C": "Title2Function_07E3C",
         "mMpArenasLoaded": "D_8015C790", "mMpPlayersLoaded": "D_8015C798",
         "title2Word_8015C790": "D_8015C790", "title2Word_8015C798": "D_8015C798",
         "Title2Callee_B654": "Title2Function_0B654",
@@ -361,6 +373,35 @@ ALIASES = {
         "applyLayout": "D_80121B74", "title2ContextWord_8015D1FC": "D_8015D1FC",
         "Title2Callee_5A98": "Title2Function_05A98", "title_01718": "Title2Function_01C0C",
         "sf_elevator_door_info_npc": "gControllerSettings", "mTitleMpMode": "D_8015D110",
+        "Title2Native_800128E4": "EGSDisplayAddSprite", "TitleCallee_8002ACBC": "SysChangeLevel",
+        "TitleCallee_8002C728": "SysStatePop", "TitleCallee_8002C888": "SysHalt",
+        "func_800C54EC": "PlasmaRun", "titleMpPlayerCopy": "sprintf", "D_80116E84": "gButtonStrings",
+        "title2Window_8011747C": "Sf3InterfaceGlobal1", "titleByte_80121B7B": "gEOLMultiPlayerDone",
+        "title2Word_80121BC0": "gLoadHogFile", "tallyElapsedTicks": "gSaveTimer",
+        "titleWord_8012236C": "gSaveContinueFlag", "titleByte_80122374": "gMultiPlayerFlag",
+        "tallyPlayers": "gMpGameInfo", "tallyArena": "gControllerSettings",
+        "mNamerLetters": "D_80151154", "titleMpHogName": "D_80151180",
+        "tallyTimeFormat": "D_80151200", "tallyBreak": "D_80151210", "tallyNoBreak": "D_80151214",
+        "tallyRoundFormat": "D_80151218", "tallyTotalFormat": "D_80151230",
+        "Title2ClearMpPlayerStats_0978": "iReinitMpInfo", "Title2Callee_2760": "Title2Shutdown_2760",
+        "func_80154A74": "Title2Function_04124", "TitleCallee_80154E20": "iSetTextRect",
+        "titleContinueSaveInitialization": "iTitleSetupYesNo", "func_80158A54": "Title2Function_08104",
+        "func_80158DEC": "Title2Function_0849C", "func_80159768": "iTitleJoystick",
+        "iLeaveMpOptions": "Title2Function_0B6DC", "titleMpProgramController": "iProgramMpController",
+        "tallyArenaNames": "D_8015C770", "mMpArenaNames": "D_8015C770", "mMpModelNames": "D_8015C778",
+        "mNamerSprites": "D_8015CC58", "title2SaveEntries_8015CC5C": "D_8015CC5C",
+        "titleSaveEntries_8015CC5C": "D_8015CC5C", "titleMpCurrentItem": "D_8015CCD4",
+        "mModes": "D_8015CCE4", "title2ItemCount_8015CE24": "D_8015CE24",
+        "tallyHeaderText": "D_8015CF04", "mMpMainEntries": "D_8015CF0C", "mMpOptionsEntries": "D_8015CF3C",
+        "controllerAssignments": "D_8015D100", "title2Word_8015D110": "D_8015D110",
+        "mMpModes": "D_8015D134", "titleLevel_8015E0B0": "titleSelectedLevel",
+        "tallyLabels": "D_8015E0D8", "tallyArenaText": "D_8015E1C8", "mMpScoreString": "D_8015E1C8",
+        "tallyElapsedText": "D_8015E1E8", "mMpTimeString": "D_8015E1E8",
+        "mMpSfxString": "D_8015E208", "mMpMusicString": "D_8015E228", "mMpVoiceString": "D_8015E248",
+        "titleMpPlayerEntries": "D_8015E268", "mMpPlayerHandicapString": "D_8015E268",
+        "mCursors": "mTitleSelection", "mMpOffString": "D_8015E718", "mMpLockedString": "D_8015E734",
+        "titleMpPlayerSource": "D_8015E868", "mMpPlayerHStrings": "D_8015E87C",
+        "tallyShortLabels": "D_8015E948", "tallyStatsHeading": "D_8015E95C",
         "Title2Native_80101E50": "memcmp", "Title2Check_2C08": "Title2CardCheck_2C08",
         "Title2QueryCallback_27E0": "Title2SaveFinished_27E0", "title2Word_8015CCC8": "D_8015CCC8",
         "Title2Native_800B0B88": "SaveVerifyData", "Title2Native_800B0BE0": "SaveMemoryCardLoaded",

@@ -96,11 +96,13 @@ class MessageLinkTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 title2_names.check_strings(exports, 16, 24, 3, 16, payload)
 
-    def test_leave_column_requires_all_modes_in_the_selected_bank(self):
-        for bank, (start, addend, count) in title_leave.LAYOUT.items():
-            column = {f"sf3_leave_{i:02d}": start + 28 + 32 * i for i in range(count)}
+    def test_leave_column_requires_whole_owner_in_the_selected_bank(self):
+        for bank, (start, addend, _) in title_leave.LAYOUT.items():
+            column = {f"D_{start:08X}": start}
             column[title_leave.TABLE] = start + 28 - addend
-            self.assertIn("sf3_leave_00", title_leave.assignment(bank, column))
+            self.assertIn(f"D_{start:08X}", title_leave.assignment(bank, column))
+            with self.assertRaises(ValueError):
+                title_leave.assignment(bank, {title_leave.TABLE: column[title_leave.TABLE], "sf3_leave_00": start + 28})
             for key in column:
                 with self.assertRaises(ValueError):
                     title_leave.assignment(bank, {**column, key: column[key] + 4})

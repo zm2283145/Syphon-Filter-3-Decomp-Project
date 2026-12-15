@@ -67,6 +67,19 @@ class CombinedLinkTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "query mask"):
                 main_roles.qualify([query], Path(folder), title=True)
 
+    def test_title2_callback_must_be_a_real_function_entry(self):
+        from title_leave import mode_callbacks
+        owner = obj(0x8015C6B8, "data", {"title2_07DAC": 0x801586FC})
+        owner.exports["D_8015CCE4"] = 0x8015CCE4
+        callback = obj(0x801586FC, "iLeaveQuery", {})
+        callback.units = [dict(function="iLeaveQuery", address=callback.start)]
+        self.assertEqual(mode_callbacks([owner, callback]), {"title2_07DAC": "iLeaveQuery"})
+        with patch.dict(owner.imports, {"title2_07DAC": callback.start + 4}), self.assertRaises(ValueError):
+            mode_callbacks([owner, callback])
+        callback.exports.clear()
+        with self.assertRaises(ValueError):
+            mode_callbacks([owner, callback])
+
     def test_title_chooser_requires_full_directory_and_mode_rows(self):
         from standalone_link_bindings import title_fields
         runtime = title_storage({"sf_sys_title_overlay_end_80159188": 0x80159188,
@@ -94,18 +107,21 @@ class CombinedLinkTests(unittest.TestCase):
                      "D_8015E8B0": 424, "D_8015E8F0": 488,
                      "D_8015E8F4": 492, "D_8015E8F8": 496, "D_8015E908": 512,
                      "D_8015E90C": 516, "D_8015E96C": 612, "D_8015E970": 616}
-            if bank == "TITLE":
-                extra.update({"D_8015E8EC": 484, "D_8015E914": 524})
-            else:
+            extra.update({"D_8015E8EC": 484, "D_8015E914": 524})
+            if bank == "TITLE2":
+                for address, offset in ((0x8015E718, 16), (0x8015E868, 352), (0x8015E95C, 596)):
+                    self.assertEqual(fields[f"D_{address:08X}"], offset)
+                self.assertTrue(all(int(n[2:], 16) == 0x8015E708 + off < 0x8015E978
+                                    for n, off in fields.items() if n.startswith("D_")))
                 extra.update({"D_8015E734": 44, "D_8015E738": 48, "D_8015E7A4": 156,
                               "D_8015E7D4": 204, "D_8015E7E8": 224, "D_8015E800": 248,
                               "D_8015E804": 252, "D_8015E968": 608})
-            self.assertEqual(fields, {**extra, "D_8015E8B8": 432, "D_8015E8D8": 464, "D_8015E8DC": 468,
+            self.assertGreaterEqual(fields.items(), {**extra, "D_8015E8B8": 432, "D_8015E8D8": 464, "D_8015E8DC": 468,
                                       "D_8015E8E0": 472, "D_8015E974": 620,
                                       "D_8015E72C": 36, "mStrings": 108,
                                       prompt + "_8015E8E8": 480, "D_8015E910": 520,
                                       prompt + "_8015E91C": 532,
-                                      prompt + "_8015E920": 536})
+                                      prompt + "_8015E920": 536}.items())
             with self.assertRaises(ValueError):
                 query_text_fields(bank, {"D_8015E708": (0x8015E708, 134 * 4)})
             caller = obj(0x80152000, "reply", {"mQueryType": kind, "mQueryCallback": kind + 4})

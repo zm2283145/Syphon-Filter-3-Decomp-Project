@@ -4,7 +4,7 @@ import hashlib
 import struct
 
 from bootstrap_matching import ROOT, linux_run
-from elf32 import read_elf, write_data_elf
+from elf32 import read_elf
 
 PACKET_SLOT = 0x8015E5F0
 
@@ -60,10 +60,8 @@ def check_switch(row, obj, linked, entries):
     return size
 
 
-def pointer_leaves(bank, objects, inputs):
+def check_pointers(bank, objects):
     """Check the original query, movie and multiplayer settings pointers."""
-    from combined_link import BUILD, Object
-
     name = {"TITLE": "D_80156DE8", "TITLE2": "D_8015C6B8"}[bank]
     owner, = [o for o in objects if name in o.exports]
     elf = read_elf(owner.path)
@@ -79,7 +77,6 @@ def pointer_leaves(bank, objects, inputs):
             "D_8015C778": ("D_8015E738",), "D_8015C77C": ("D_8015E7A4",),
             "D_8015C780": ("D_8015E7E8",), "D_8015C784": ("D_8015E7D4",),
         })
-    leaves = []
     for symbol, targets in pointers.items():
         address = owner.exports[symbol]
         offset = address - owner.start
@@ -90,15 +87,6 @@ def pointer_leaves(bank, objects, inputs):
                 or any(owner.exports.get(t, owner.imports.get(t)) != a for t, a in imports.items())
                 or not 0 <= offset <= owner.size - size or raw[offset:offset + size] != bytes(size)):
             raise ValueError(f"Invalid title pointer: {symbol}")
-        if owner in inputs:
-            continue
-        path = BUILD / "sdk" / (symbol + ".o")
-        write_data_elf(path, raw[offset:offset + size], symbol, relocations=[(p, t) for p, _, t in refs])
-        # The intro loop dereferences entry 2 before testing the index.
-        if symbol == "D_80156EEC":
-            imports["D_80156EF4"] = owner.exports["D_80156EF4"]
-        leaves.append(Object(path, ".data", address, size, [], {symbol: address}, imports))
-    return inputs + leaves
 
 
 def playback(objects, exports):

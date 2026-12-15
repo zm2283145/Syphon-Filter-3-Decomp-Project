@@ -1108,6 +1108,9 @@ POOLS = {
 DATA_FIELDS = {
     "D_8016EB78": {"D_8016EB7C": 4},
     "D_80157434": {"D_8015744C": 24},
+    "D_8015CCE4": {"D_8015CCFC": 24},
+    "D_8015CF98": {"mMpPlayerEntries": 40, "D_8015CFDC": 68},
+    "D_8015D210": {"D_8015D218": 8},
     "gLevelNames": {"D_8010F608": 29 * 4},
     "mProbTable": {"Sf3TargetResultRole": 0x4E},
     "sysTable": {"D_8010F340": 4},
@@ -1295,6 +1298,18 @@ def referenced_symbols(obj):
 
 def export_data_fields(units, exports):
     for unit in units:
+        if unit.get("object") == "Title2Data_0BD68":
+            for name, end in (("D_8015CCE4", 0x8015CD64), ("D_8015CF98", 0x8015CFE0),
+                              ("D_8015D210", 0x8015D224)):
+                base = int(name[2:], 16)
+                if (exports.get(name) != base or min((v for v in exports.values() if v > base),
+                                                     default=unit["address"] + unit["size"]) != end):
+                    raise ValueError(f"Invalid TITLE2 data extent: {name}")
+                for field, offset in DATA_FIELDS[name].items():
+                    if field in exports or not 0 <= offset <= end - base - 4:
+                        raise ValueError(f"Invalid TITLE2 field: {field}")
+                    exports[field] = base + offset
+            continue
         if unit.get("object") == "TitleData_06498":
             if (exports.get("D_80157434") != 0x80157434 or exports.get("D_801574B4") != 0x801574B4
                     or exports.get("D_80157574") != 0x80157574 or "D_8015744C" in exports):
@@ -3419,14 +3434,15 @@ def link(target, objects, resident, image, base, boundaries=None, *, gp=GP, modu
     if target == "TITLE2":
         fields = standalone_link_bindings.TITLE2_FIELDS
         definitions.update(standalone_link_bindings.title2_fields(runtime))
+        aliases = {**aliases, **title_leave.mode_callbacks(objects)}
     if target == "TITLE":
-        views = title_save_fields.corners(target, objects, runtime)
-        fields = {**fields, **views, **standalone_link_bindings.title_fields(runtime)}
+        fields = title_save_fields.corners(target, objects, runtime)
     if target in ("MENU", "MENU2"):
         fields = standalone_link_bindings.menu_fields(target, runtime)
     if target in ("TITLE", "TITLE2"):
         standalone_link_bindings.check_queries(target, objects)
-        fields = {**fields, **standalone_link_bindings.query_text_fields(target, runtime)}
+        fields = {**fields, **standalone_link_bindings.title_fields(runtime, target),
+                  **standalone_link_bindings.query_text_fields(target, runtime)}
     if target in ("MENU", "MENU2", "TITLE", "TITLE2"):
         for owner, parts in fields.items():
             definitions.update({n: runtime[owner][0] + offset for n, offset in parts.items()})
@@ -3438,14 +3454,13 @@ def link(target, objects, resident, image, base, boundaries=None, *, gp=GP, modu
     fragments = []
     if target in ("TITLE", "TITLE2"):
         inputs, fragments = title_rodata.prepare(target, objects)
-        inputs = overlay_literals.independent_leaves(target, inputs, group)
     else:
         inputs = objects if target == "INIT" else overlay_literals.independent_leaves(target, objects, group)
     if target in ("TITLE", "TITLE2"):
-        inputs = title_card_start.pointer_leaves(target, objects, inputs)
+        title_card_start.check_pointers(target, objects)
         inputs = title_leave.prepare(target, objects, inputs, runtime)
         if target == "TITLE2":
-            inputs = title2_names.extract(objects, inputs)
+            title2_names.check(objects)
     if inputs is not objects:
         group = closed(inputs, providers, aliases, gp=gp)
     if target == "INIT":
@@ -3454,8 +3469,8 @@ def link(target, objects, resident, image, base, boundaries=None, *, gp=GP, modu
             available = {**providers, **{n: a for o in group for n, a in o.exports.items()}}
             missing = [n for n, a in setup.imports.items() if available.get(aliases.get(n, n)) != a]
             raise ValueError(f"Unlinked INIT texture providers: {missing}")
-    if target in ("TITLE", "TITLE2"):
-        group = title_leave.complete(group)
+    if target in ("TITLE", "TITLE2") and len(group) != len(inputs):
+        raise ValueError(f"Incomplete {target} link: {[hex(o.start) for o in inputs if o not in group]}")
     if target in ("MENU", "MENU2"):
         standalone_link_bindings.check_selection(target, group)
     if target == "MAIN":

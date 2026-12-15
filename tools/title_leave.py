@@ -3,7 +3,7 @@ from dataclasses import replace
 import hashlib
 import struct
 
-from elf32 import read_elf, write_data_elf
+from elf32 import read_elf
 from title_card_start import _caller, _relocs
 
 
@@ -19,6 +19,21 @@ CALLBACKS = {
 TABLE = "mTitleModeTable"
 # First descriptor, field addend used by the compiled caller, static row count.
 LAYOUT = {"TITLE": (0x80157434, 16, 16), "TITLE2": (0x8015CCE4, 0, 17)}
+
+
+def mode_callbacks(objects):
+    """Resolve TITLE2's offset labels only to actual entry points in this bank."""
+    owner, = [o for o in objects if "D_8015CCE4" in o.exports]
+    names = {}
+    for label, address in owner.imports.items():
+        if not label.startswith("title2_"):
+            continue
+        if label != f"title2_{address - 0x80150950:05X}":
+            raise ValueError(f"Invalid TITLE2 callback label: {label}")
+        entry, = [u["function"] for o in objects if o.section == ".text" for u in o.units
+                  if u["address"] == address and o.exports.get(u["function"]) == address]
+        names[label] = entry
+    return names
 
 
 def _text(elf):
@@ -59,8 +74,7 @@ def _check_start(objects, runtime, address):
 
 
 def prepare(bank, objects, inputs, runtime):
-    """Use the complete owner when available, otherwise retain only accessed fields."""
-    from combined_link import BUILD, Object
+    """Check every leave relocation before exposing the original table view."""
 
     start, addend, count = LAYOUT[bank]
     first = start + 28
@@ -84,7 +98,6 @@ def prepare(bank, objects, inputs, runtime):
             raise ValueError("Unexpected TITLE mode-16 boundary")
         _check_start(objects, runtime, first + count * 32)
     rel = _relocs(elf, ".rel.data")
-    leaves = []
     for i in range(count):
         addr = first + 32 * i
         pos = addr - owner.start
@@ -96,35 +109,13 @@ def prepare(bank, objects, inputs, runtime):
                 or struct.unpack_from("<I", data, pos)[0] != target
                 or name and owner.imports.get(name) != target):
             raise ValueError(f"Incorrect {bank} leave relocation for mode {i}")
-        if owner in inputs:
-            continue
-        symbol = f"sf3_leave_{i:02d}"
-        path = BUILD / "sdk" / f"{bank.lower()}_{symbol}.o"
-        write_data_elf(path, value, symbol, relocations=[(p, n) for p, _, n in entries])
-        if _relocs(read_elf(path), ".rel.data") != entries:
-            raise ValueError("Changed title callback relocation")
-        leaves.append(Object(path, ".data", addr, 4, [], {symbol: addr}, {name: target} if name else {}))
-
-    if owner in inputs:
-        whole = replace(owner, exports={**owner.exports, TABLE: base})
-        return [whole if o is owner else o for o in inputs]
-
-    # The single base relocation represents every indexed load. Require the
-    # entire column in the same fixed point, including both calls to SysStopMovie.
-    head = leaves[0]
-    head.exports[TABLE] = base
-    head.imports.update({n: a for o in leaves[1:] for n, a in o.exports.items()})
+    if owner not in inputs:
+        raise ValueError(f"Missing {bank} mode data owner")
+    whole = replace(owner, exports={**owner.exports, TABLE: base}, imports=dict(owner.imports))
     if bank == "TITLE":
-        head.imports["D_80157650"] = first + count * 32
-        head.imports["iTitleStart"] = 0x80151D80
-    return inputs + leaves
-
-
-def complete(group):
-    """Keep a partial owner only when all of its leave fields can link."""
-    if any(TABLE in o.exports for o in group):
-        return group
-    return [o for o in group if not any(name.startswith("sf3_leave_") for name in o.exports)]
+        whole.imports["D_80157650"] = first + count * 32
+        whole.imports["iTitleStart"] = 0x80151D80
+    return [whole if o is owner else o for o in inputs]
 
 
 def assignment(bank, definitions):
@@ -132,11 +123,6 @@ def assignment(bank, definitions):
     start, addend, _ = LAYOUT[bank]
     if definitions[TABLE] != start + 28 - addend:
         raise ValueError("Incorrect title mode descriptor base")
-    if "sf3_leave_00" in definitions:
-        if any(definitions.get(f"sf3_leave_{i:02d}") != start + 28 + i * 32
-               for i in range(LAYOUT[bank][2])):
-            raise ValueError("Incomplete title mode column")
-        return f"{TABLE} = sf3_leave_00 - {addend};"
     name = f"D_{start:08X}"
     if definitions.get(name) != start:
         raise ValueError("Missing title mode data anchor")

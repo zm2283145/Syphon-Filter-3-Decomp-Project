@@ -1,7 +1,7 @@
 """Retain TITLE2's two player-name tables and their original R_MIPS_32 entries."""
 import struct
 
-from elf32 import read_elf, write_data_elf
+from elf32 import read_elf
 
 
 TABLES = (
@@ -32,18 +32,13 @@ def check_refs(symbol, count, expected, refs, words):
         raise ValueError(f"Wrong TITLE2 name relocation in {symbol}")
 
 
-def extract(objects, inputs):
-    from combined_link import BUILD, Object
-
+def check(objects):
     owner, = [o for o in objects if "D_8015C6BC" in o.exports]
     strings, = [o for o in objects if "D_80150978" in o.exports]
-    if owner in inputs:
-        return inputs
     elf = read_elf(owner.path)
     raw, = [s["data"] for s in elf["sections"] if s["name"] == ".data"]
     rel, = [s["data"] for s in elf["sections"] if s["name"] == ".rel.data"]
     names, = [s["data"] for s in read_elf(strings.path)["sections"] if s["name"] == ".rodata"]
-    leaves = []
     for symbol, count, first, end, limit in TABLES:
         start = owner.exports[symbol]
         pos = start - owner.start
@@ -56,8 +51,3 @@ def extract(objects, inputs):
         expected = check_strings(strings.exports, first, end, limit, strings.start, names)
         words = raw[pos:pos + size]
         check_refs(symbol, count, expected, refs, words)
-        path = BUILD / "sdk" / (symbol + ".o")
-        write_data_elf(path, words, symbol, relocations=[(off, name) for off, _, name in refs])
-        leaves.append(Object(path, ".data", start, size, [], {symbol: start},
-                             {name: addr for addr, name in expected}))
-    return inputs + leaves
