@@ -3425,7 +3425,7 @@ def link(target, objects, resident, image, base, boundaries=None, *, gp=GP, modu
     inputs = objects if target == "INIT" else overlay_literals.independent_leaves(target, objects, group)
     if target in ("TITLE", "TITLE2"):
         inputs = title_leave.prepare(target, objects, inputs, runtime)
-        inputs = title_card_start.query_pointer(target, objects, inputs)
+        inputs = title_card_start.pointer_leaves(target, objects, inputs)
         if target == "TITLE2":
             inputs = title2_names.extract(objects, inputs)
     if inputs is not objects:
@@ -3647,6 +3647,7 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
     resident.update(interface)
     movie = {}
     title_card = {}
+    title_playback = {}
     mission_exports = {}
     title = {}
     init_exports = {}
@@ -3664,9 +3665,10 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
         imports = {**resident, **level_callbacks} if bank == "INIT" else resident
         if bank in ("TITLE", "TITLE2"):
             objects = title_card_start.qualify(bank, objects, title_card)
+            imports = {**resident, **title_card}
             if bank == "TITLE":
                 objects = main_roles.qualify(objects, BUILD / "roles", title=True)
-            imports = {**resident, **title_card}
+                imports.update(title_card_start.playback(objects, title_playback))
         if bank == "AFRICA2":
             imports = {**resident, **{k: v for k, v in init_exports.items() if k in AFRICA2_INIT}}
         if file == "BIN/MOVIE.OVL":
@@ -3696,6 +3698,7 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
             check_playback_exports(playback, exports)
             movie = controller_import(main, {**extra, **exports})
             title_card = title_card_start.services({**callbacks, **exports} if image is None else exports)
+            title_playback = exports
         if bank in ("TITLE", "TITLE2"):
             title_card_start.check_packet_owner(bank, exports)
             title.update(title_animation_import(main, bank, objects, exports))

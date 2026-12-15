@@ -49,26 +49,67 @@ def check_switch(row, obj, linked, entries):
     return size
 
 
-def query_pointer(bank, objects, inputs):
-    """Only the first pointer is mQueryData, not the adjacent name strings."""
+def pointer_leaves(bank, objects, inputs):
+    """Retain the query pointer and TITLE's four relocated movie descriptors."""
     from combined_link import BUILD, Object
 
     name = {"TITLE": "D_80156DE8", "TITLE2": "D_8015C6B8"}[bank]
     owner, = [o for o in objects if name in o.exports]
     if owner in inputs:
         return inputs
-    address = owner.exports[name]
-    offset = address - owner.start
     elf = read_elf(owner.path)
     raw, = [s["data"] for s in elf["sections"] if s["name"] == ".data"]
-    refs = [(p - offset, k, n) for p, k, n in _relocs(elf, ".rel.data") if offset - 3 <= p < offset + 4]
-    target = "D_8015E8B8"
-    if (refs != [(0, 2, target)] or owner.imports.get(target) != 0x8015E8B8
-            or not 0 <= offset <= owner.size - 4 or raw[offset:offset + 4] != bytes(4)):
-        raise ValueError("Invalid card query pointer")
-    path = BUILD / "sdk" / (name + ".o")
-    write_data_elf(path, raw[offset:offset + 4], name, relocations=[(0, target)])
-    return inputs + [Object(path, ".data", address, 4, [], {name: address}, {target: owner.imports[target]})]
+    pointers = {name: ("D_8015E8B8",)}
+    if bank == "TITLE":
+        pointers.update({"D_80156EEC": ("D_80156E5C", "D_80156E74"),
+                         "D_80156EF4": ("D_80156E8C",), "D_80156EF8": ("D_80156EBC",)})
+    leaves = []
+    for symbol, targets in pointers.items():
+        address = owner.exports[symbol]
+        offset = address - owner.start
+        size = 4 * len(targets)
+        refs = [(p - offset, k, n) for p, k, n in _relocs(elf, ".rel.data") if offset - 3 <= p < offset + size]
+        imports = {t: int(t[2:], 16) for t in targets}
+        if (address != int(symbol[2:], 16) or refs != [(4 * i, 2, t) for i, t in enumerate(targets)]
+                or any(owner.exports.get(t, owner.imports.get(t)) != a for t, a in imports.items())
+                or not 0 <= offset <= owner.size - size or raw[offset:offset + size] != bytes(size)):
+            raise ValueError(f"Invalid title pointer: {symbol}")
+        path = BUILD / "sdk" / (symbol + ".o")
+        write_data_elf(path, raw[offset:offset + size], symbol, relocations=[(p, t) for p, _, t in refs])
+        # The intro loop dereferences entry 2 before testing the index.
+        if symbol == "D_80156EEC":
+            imports["D_80156EF4"] = owner.exports["D_80156EF4"]
+        leaves.append(Object(path, ".data", address, size, [], {symbol: address}, imports))
+    return inputs + leaves
+
+
+def playback(objects, exports):
+    """State 4 keeps MOVIE below TITLE; TITLE2 does not use these three exports."""
+    required = {"MovieResync": 0x801478A8, "D_8014AF10": 0x8014AF10, "D_8014AF14": 0x8014AF14}
+    if any(exports.get(n) != a for n, a in required.items()):
+        raise ValueError("Missing resident title playback provider")
+    for name, address, flag, pos, frame in (
+        ("TitleFunction_03BBC", 0x8015450C, "movieOpenFlag", 0x3C, None),
+        ("iInitializeTitle", 0x8015554C, "gMovieOpenFlag", 0x19C, None),
+        ("iUpdateTitle", 0x80155A10, "gMovieOpenFlag", 0x44, 0x12C),
+        ("iUpdateIntro", 0x80155C6C, "movieOpenFlag", 0, None),
+        ("iUpdateNewGame", 0x80155CA0, "gMovieOpenFlag", 0, 0x7C),
+        ("iUpdateDemo", 0x80155EB4, "movieOpenFlag", 0, None),
+    ):
+        sites = [(flag, required["D_8014AF10"], 5, pos)]
+        if frame is not None:
+            sites.append(("gMovieFrameNumber", required["D_8014AF14"], 5, frame))
+        _, elf = _caller(objects, name, address, sites)
+        raw, = [s["data"] for s in elf["sections"] if s["name"] == ".text"]
+        if (struct.unpack_from("<I", raw, pos + 4)[0] != 0x90420000
+                or frame is not None and struct.unpack_from("<I", raw, frame + 4)[0] != 0x8C420000):
+            raise ValueError(f"Incorrect MOVIE status load: {name}")
+    _, poll = _caller(objects, "TitleFunction_0316C", 0x80153ABC,
+                      (("func_801478A8", required["MovieResync"], 4, 0x2B8),))
+    raw, = [s["data"] for s in poll["sections"] if s["name"] == ".text"]
+    if struct.unpack_from("<I", raw, 0x2B8)[0] != 0x0C000000:
+        raise ValueError("Incorrect title resync call")
+    return {name: exports[name] for name in required}
 
 
 def check_packet_owner(bank, exports):

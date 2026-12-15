@@ -22,6 +22,13 @@ def obj(address, name, imports):
 
 
 class CombinedLinkTests(unittest.TestCase):
+    def test_title_playback_rejects_swapped_movie_status_fields(self):
+        from title_card_start import playback
+
+        with self.assertRaisesRegex(ValueError, "playback provider"):
+            playback([], {"MovieResync": 0x801478A8, "D_8014AF10": 0x8014AF14,
+                          "D_8014AF14": 0x8014AF10})
+
     def test_display_packets_require_both_the_slot_and_the_selected_initializer(self):
         from title_card_start import check_packet_owner
 
