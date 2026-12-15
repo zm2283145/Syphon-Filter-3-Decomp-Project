@@ -56,6 +56,8 @@ RUNTIME = {
     "D_801222D4": (0x801222D4, 4),
     "D_80122300": (0x80122300, 4),
     "D_801223E0": (0x801223E0, 4),
+    "D_80122380": (0x80122380, 4),
+    "snSavedReturn": (0x8012278C, 4),
     # MainLoop state 7 sets this byte. INIT and PlayerClearNoFallFlag clear
     # it before the next action.
     "sf3_player_no_fall_flag": (0x801223A8, 1),
@@ -783,6 +785,10 @@ RUNTIME_FIELDS = {
     },
 }
 ALIASES = {
+    "sf_main_cheat_available_801223a4": "D_801223A4",
+    "D_80121B79": "titleFlagB_80121B79",
+    "D_80121B7A": "titleFlagC_80121B7A",
+    "D_80122358": "gCurrentDisc",
     "gDrawCameraCount": "gCameraID",
     "sf_sys_empty_text_80121BB0": "sf3_change_fog_primary",
     "sf_sys_demo_flag_801223D4": "D_801223D4",
@@ -1115,6 +1121,7 @@ POOLS = {
     0x8010D7A0: ("D_8010D7A0", 0, 16),
 }
 DATA_FIELDS = {
+    "CD_read_dma_mode": {"snConstructed": 236},
     "D_8016EB78": {"D_8016EB7C": 4},
     "D_80157434": {"D_8015744C": 24},
     "D_8015CCE4": {"D_8015CCFC": 24},
@@ -1139,6 +1146,7 @@ DATA_FIELDS = {
     "mBarRGB": {"D_8010D16C": 4, "D_8010D170": 8, "D_8010D174": 12},
     "mCurrentMarker": {"sf_str_percent_d_80121e78": 4},
     "gInterface": {
+        "D_80117470": 4,
         "sf3_radar_scale": 8, "RadarHorizontalScale": 8,
         "InitGlobal_80117478": 0xC, "D_80117478": 0xC,
         "Sf3InterfaceGlobal0": 0xC, "Sf3InterfaceGlobal1": 0x10,
@@ -1220,27 +1228,33 @@ def switch_table(obj, row, data, linked):
     if row.get("file") in ("BIN/TITLE.OVL", "BIN/TITLE2.OVL", "BIN/MENU.OVL", "BIN/MENU2.OVL"):
         size = title_card_start.check_switch(row, obj, linked, entries)
         return Table(start, size, None, row["rdata_sha256"])
-    if start == 0x8010E170:
+    if start in (0x8010E170, 0x8010B7D4):
+        code, size, literal, count = {
+            0x8010E170: (0x800B2B70, 952, b"\\%s\\NPC.HOG;1\0\0\0", 7),
+            0x8010B7D4: (0x80029FB8, 2588, b"\\COMMON\\%s.DEM;1" + bytes(8), 14),
+        }[start]
+        prefix = len(literal)
+        end = prefix + count * 4
         raw, = [s["data"] for s in sections if s["name"] == ".rodata"]
-        path, = [u for u in data if u.get("address") == start and u["recovered"] and u["size"] == 16]
-        owner, = [u for u in data if u.get("address") == start + 16 and u["recovered"] and u["size"] == 28]
+        path, = [u for u in data if u.get("address") == start and u["recovered"] and u["size"] == prefix]
+        owner, = [u for u in data if u.get("address") == start + prefix and u["recovered"] and u["size"] == count * 4]
         original, = [s for s in linked["sections"] if s["name"] == ".rdata"]
         payload = original["data"]
-        if (row["address"] != 0x800B2B70 or row["size"] != 952 or len(raw) != 48
+        if (row["address"] != code or row["size"] != size or len(raw) != (end + 15) // 16 * 16
                 or original["address"] != start or not match_shared.rdata_matches(payload, row["rdata_sha256"])
-                or raw[:16] != b"\\%s\\NPC.HOG;1\0\0\0" or payload[:16] != raw[:16]
-                or path["symbol"] != "D_8010E170" or hashlib.sha256(raw[:16]).hexdigest() != path["target_sha256"]
-                or any(raw[44:] + payload[44:]) or [off for off, _ in entries] != list(range(16, 44, 4))
-                or hashlib.sha256(payload[16:44]).hexdigest() != owner["target_sha256"]):
-            raise ValueError("Incorrect ssModelOp string or switch")
+                or raw[:prefix] != literal or payload[:prefix] != literal
+                or path["symbol"] != f"D_{start:X}" or hashlib.sha256(literal).hexdigest() != path["target_sha256"]
+                or any(raw[end:] + payload[end:]) or [off for off, _ in entries] != list(range(prefix, end, 4))
+                or hashlib.sha256(payload[prefix:end]).hexdigest() != owner["target_sha256"]):
+            raise ValueError(f"Incorrect string or switch at {start:#x}")
         for offset, info in entries:
             symbol = obj["symbols"][info >> 8]
             delta, = struct.unpack_from("<I", raw, offset)
             if (info & 255 != 2 or symbol["type"] != 3 or sections[symbol["section"]]["name"] != ".text"
                     or delta % 4 or delta >= row["size"]
                     or struct.unpack_from("<I", payload, offset)[0] != row["address"] + delta):
-                raise ValueError("Incorrect ssModelOp case")
-        return Table(start + 16, 28, owner, owner["target_sha256"])
+                raise ValueError(f"Incorrect switch case at {start + offset:#x}")
+        return Table(start + prefix, count * 4, owner, owner["target_sha256"])
     if start == 0x8010D370:
         return menu_switches(obj, row, data, linked, entries)
     for i, (offset, info) in enumerate(entries):
@@ -1428,8 +1442,8 @@ def candidate(path, units, data=(), *, constraints=None, regional_rodata=None):
         imports[owner] = pool - delta
         if pool == 0x8010D724:
             imports["D_8010D734"] = pool + 16
-    if table and table.start == 0x8010E180:
-        imports["D_8010E170"] = 0x8010E170
+    if table and table.start in (0x8010E180, 0x8010B7EC):
+        imports[f"D_{address:X}"] = address
     export_data_fields(ordered, exports)
     return Object(path, section["name"], start, size, ordered, exports, imports, table, pool)
 
@@ -2439,6 +2453,40 @@ def write_sdk_member(path, name, payload, relocs, labels, signature=b""):
                    labels=[(n, p + offset) for n, p in labels])
 
 
+def startup_object(row, routine):
+    """Resolve SNMAIN section operations against the actual output layout."""
+    raw, patches, refs, defs = routine
+    name = row["symbol"]
+    if (name not in ("__main", "__SN_ENTRY_POINT")
+            or (row["library"], row["module"], len(raw)) != ("LIBSN.LIB", "SNMAIN", row["size"])):
+        raise ValueError("Unexpected SNMAIN member")
+    sections = {
+        ("secstart", 11572): "snClearStart",
+        ("secend", 11573): "sf3_stream_texture_cache_base",
+        ("secstart", 11571): "_gp",
+        ("secstart", 11568): "snCtors",
+        (("op", 50), ("const", 4), (("op", 46), ("secstart", 11568), ("secend", 11568))): "snCtorCount",
+        (("op", 44), ("secbase", 11572), ("const", 0)): "snSavedReturn",
+        (("op", 44), ("secbase", 11570), ("const", 0)): "snConstructed",
+        (("op", 44), ("secbase", 11570), ("const", 4)): "D_8011FC70",
+        (("op", 44), ("secbase", 11570), ("const", 8)): "D_8011FC74",
+    }
+    targets = {**{("sym", k): v for k, v in refs.items()}, **sections}
+    if any(expr not in targets for _, _, expr in patches):
+        raise ValueError("Unknown SNMAIN section expression")
+    symbols = {i: targets[expr] for i, (_, _, expr) in enumerate(patches)}
+    normalized = [(off, kind, ("sym", i)) for i, (off, kind, _) in enumerate(patches)]
+    if name == "__main":
+        tables = {"snConstructed", "snCtors", "snCtorCount"}
+        calls = set()
+    else:
+        tables = {"snClearStart", "sf3_stream_texture_cache_base", "_gp", "snSavedReturn",
+                  "D_8011FC70", "D_8011FC74", "_stacksize", "_ramsize"}
+        calls = {"main", "InitHeap"}
+    return translate_patches(name, row["library"], row["module"], (raw, normalized, symbols, defs),
+                             (11567, 168 if name == "__main" else 0), tables, calls)
+
+
 def sdk_inputs(matches, keys, data, image):
     """Private links contain original LIB text. CI can replay only their symbol interface."""
     approved = json.loads((ROOT / "config/sdk_link_exports.json").read_text())["symbols"]
@@ -2454,6 +2502,15 @@ def sdk_inputs(matches, keys, data, image):
     check_pad_data(data, image, root)
     if private:
         table = match_sdk.library_routines(root)
+        sn, = [m.obj for m in psyq_lib.parse_lib((root / "LIBSN.LIB").read_bytes()) if m.name == "SNMAIN"]
+        if ([sn.sections[i].name for i in range(11567, 11574)] !=
+                [".text", ".ctors", ".dtors", ".data", ".sdata", ".sbss", ".bss"]
+                or sn.sections[11568].data or sn.sections[11568].bss
+                or sn.sections[11572].bss != RUNTIME["snSavedReturn"][1]
+                or sn.sections[11570].data != bytes(36)
+                or not {("__heapbase", 11570, 4), ("__heapsize", 11570, 8),
+                        ("__SN_ENTRY_POINT", 11567, 0), ("__main", 11567, 168)} <= set(sn.xdefs.values())):
+            raise ValueError("Invalid SDK startup sections")
         prefixes = sdk_tags.verify(image, match_sdk.load_manifest()["functions"], routines=table)
         check_sdk_sections(root, image)
         first, = [m.obj for m in psyq_lib.parse_lib((root / "LIBAPI.LIB").read_bytes()) if m.name == "FIRST"]
@@ -2495,6 +2552,10 @@ def sdk_inputs(matches, keys, data, image):
     for symbols in SDK_STORAGE.values():
         addresses.update({name: RUNTIME[name][0] for name in symbols})
     addresses.update({r["symbol"]: int(r["address"], 16) for r in rows})
+    addresses.update({"snClearStart": addresses["D_801221D4"] + 4, "snCtors": addresses["D_801221D4"] + 4,
+                      "snCtorCount": 0, "snSavedReturn": RUNTIME["snSavedReturn"][0],
+                      "snConstructed": addresses["CD_read_dma_mode"] + 236,
+                      "sf3_stream_texture_cache_base": 0x80146950, "main": 0x80029ED8})
     if {r["symbol"]: r["size"] for r in rows if r["symbol"] in PAD_TARGETS} != {
             n: size for n, (_, size) in PAD_TARGETS.items()}:
         raise ValueError("Invalid split LIBPAD target extents")
@@ -2510,7 +2571,8 @@ def sdk_inputs(matches, keys, data, image):
             routine = cd_prefix(addresses, image) if name == "BIOS_text_0000" else table[row["library"], row["module"], name]
             if (not routine[1]) != (name in approved):
                 raise ValueError(f"Changed SDK relocation inventory: {name}")
-        if name not in approved and name not in SDK_REFERENCES and name not in SDK_CALLS:
+        startup = name in ("__SN_ENTRY_POINT", "__main")
+        if not startup and name not in approved and name not in SDK_REFERENCES and name not in SDK_CALLS:
             continue
         start = int(row["address"], 16)
         unit = dict(row, kind="code", address=start, name="core/" + keys[row["name"], start])
@@ -2519,8 +2581,8 @@ def sdk_inputs(matches, keys, data, image):
         if private:
             path = BUILD / "sdk" / f"{start:X}.o"
             imports = {}
-            if name in SDK_REFERENCES or name in SDK_CALLS:
-                payload, relocs = sdk_object(row, routine)
+            if startup or name in SDK_REFERENCES or name in SDK_CALLS:
+                payload, relocs = startup_object(row, routine) if startup else sdk_object(row, routine)
                 imports = {sym: addresses[sym] for _, _, sym in relocs if sym != name}
             else:
                 payload, relocs = sdk_payload(row, routine), []
@@ -2759,7 +2821,7 @@ def share_vector(data, shoff, elf, address, *, model=False):
     strings = sections[sym]["link"]
     names = sections[strings]["data"]
     external = struct.pack("<IIIBBH", len(names), 0, 0, 0x10, 0, 0)
-    label = "D_8010E170" if model else f"pool_{address:X}"
+    label = f"D_{address:X}" if model else f"pool_{address:X}"
     for i, suffix in ((sym, external), (strings, (label + "\0").encode("ascii"))):
         payload = sections[i]["data"] + suffix
         struct.pack_into("<II", data, shoff + 40*i + 16, len(data), len(payload))
@@ -2774,18 +2836,20 @@ def share_vector(data, shoff, elf, address, *, model=False):
             sites.append(site)
             struct.pack_into("<I", data, start + i*8 + 4, len(elf["symbols"]) << 8 | (info & 255))
     if model:
-        # Preserve the compiler's string-base and switch-base (+16) addends.
-        # Only the table moves within this ET_REL. The named string is already
-        # emitted by its own .rdata owner immediately before the seven cases.
+        # Leave both original .text addends relative to the existing string.
+        prefix, count, expected = {
+            0x8010E170: (16, 7, [0x44, 0x4C, 0x28C, 0x290]),
+            0x8010B7D4: (24, 14, [0x2B8, 0x2C0, 0x668, 0x66C]),
+        }[address]
         text = sections[indices[".text"]]["data"]
-        if (sites != [0x44, 0x4C, 0x28C, 0x290] or kinds != [5, 6, 5, 6]
-                or [struct.unpack_from("<H", text, site)[0] for site in sites] != [0, 16, 0, 0]):
-            raise ValueError("Unexpected ssModelOp table and path references")
+        if (sites != expected or kinds != [5, 6, 5, 6]
+                or [struct.unpack_from("<H", text, site)[0] for site in sites] != [0, prefix, 0, 0]):
+            raise ValueError(f"Unexpected table and path references at {address:#x}")
         pos, = struct.unpack_from("<I", data, shoff + 40*ro + 16)
-        struct.pack_into("<II", data, shoff + 40*ro + 16, pos + 16, 28)
+        struct.pack_into("<II", data, shoff + 40*ro + 16, pos + prefix, count * 4)
         rel = indices[".rel.rodata"]
         pos, = struct.unpack_from("<I", data, shoff + 40*rel + 16)
-        for i in range(7):
+        for i in range(count):
             struct.pack_into("<I", data, pos + 8*i, 4*i)
         return
     if address == 0x8010D724:
@@ -2815,8 +2879,8 @@ def trimmed(obj):
     if obj.table:
         index, = [i for i, s in enumerate(sections) if s["name"] == ".rodata"]
         struct.pack_into("<I", data, shoff + index * 40 + 20, obj.table.size)
-    if obj.table and obj.table.start == 0x8010E180:
-        share_vector(data, shoff, elf, 0x8010E170, model=True)
+    if obj.table and obj.table.start in (0x8010E180, 0x8010B7EC):
+        share_vector(data, shoff, elf, int(obj.units[0]["rdata_address"], 16), model=True)
     if obj.pool:
         share_vector(data, shoff, elf, obj.pool)
     return data
@@ -3399,6 +3463,40 @@ def check_playback_exports(playback, exports):
             raise ValueError(f"MAIN import missing from final MOVIE link: {name}")
 
 
+def loop_imports(main, bank, objects, exports):
+    """Expose only final bank entries used by the resident state machine."""
+    calls = {
+        "TITLE": (("TitleFunction_061D4", 0x80156B24, (0x448,)),),
+        "TITLE2": (("Title2OptionsChanged_6688", 0x80156FD8, (0x140,)),
+                   ("Title2Function_09680", 0x80159FD0, (0x154, 0x164)),
+                   ("Title2Function_09498", 0x80159DE8, (0x438,))),
+        "MENU": (("MenuExecute", 0x8014F51C, (0x480,)),),
+        "MENU2": (("MenuExecute", 0x8014F07C, (0x470,)),),
+    }
+    fields = {
+        "MOVIE": {"D_8014AF10": ("gMovieOpenFlag", 0x8014AF10, (0x2D0,))},
+        "INIT": {"gLoadingString": ("D_8016EB74", 0x8016EB74, (0x5F4, 0x62C, 0x704)),
+                 "D_8016FEE0": ("D_8016FEE0", 0x8016FEE0, (0x6DC,))},
+    }
+    if bank not in calls and bank not in fields:
+        return {}
+    loop, = [o for o in main if o.exports.get("MainLoop") == 0x80029FB8]
+    imports = {}
+    for owner, address, sites in calls.get(bank, ()):
+        role = f"sf_func_{address:X}"
+        message_link.require(loop, role, address, [(pos, 4) for pos in sites])
+        message_link.entry(objects, owner, address, bank)
+        if exports.get(owner) != address:
+            raise ValueError(f"Missing {bank} state entry: {owner}")
+        imports[role] = exports[owner]
+    for role, (owner, address, sites) in fields.get(bank, {}).items():
+        message_link.require(loop, role, address, [(pos + i * 4, 5 + i) for pos in sites for i in range(2)])
+        if exports.get(owner) != address:
+            raise ValueError(f"Missing {bank} state field: {owner}")
+        imports[role] = exports[owner]
+    return imports
+
+
 def controller_import(main, movie):
     callers = [obj for obj in main if "MemCardInit" in obj.imports]
     if (len(callers) != 1 or callers[0].exports.get("EGSDeviceControllerInit") != 0x80021FF4
@@ -3447,6 +3545,10 @@ def load_boundaries(layout, images, original=None):
             or heap != bases["INIT"] or end != int(region["end"], 16)):
         raise ValueError("Inconsistent overlay load boundaries")
     return {
+        "snClearStart": (int(bss["start"], 16), "D_801221D4 + 4"),
+        "snCtors": (int(bss["start"], 16), "ADDR(.ctors)"),
+        "snCtorCount": (0, "SIZEOF(.ctors) / 4"),
+        "D_8014E950": (cache + 0x8000, "sf3_stream_texture_cache_base + 0x8000"),
         "sf3_stream_texture_cache_base": (cache, f"{bss['start']} + {cache - int(bss['start'], 16):#x}"),
         "sf3_stall_selected_texture_cache": (cache, "sf3_stream_texture_cache_base"),
         "_SN_OVL_title_org": (title, "sf3_stream_texture_cache_base + 0xA000"),
@@ -3595,6 +3697,8 @@ def link(target, objects, resident, image, base, boundaries=None, *, gp=GP, modu
         if owner in definitions or owner in resident:
             lines.append(f"{alias} = {owner};")
             definitions[alias] = definitions[owner] if owner in definitions else resident[owner]
+    if target == "MAIN":
+        lines.append(".ctors (D_801221D4 + 4) : { *(.ctors) }")
     lines.append("/DISCARD/ : { *(.reginfo .MIPS.abiflags .pdr .comment .gnu.attributes) }\n}")
     for name, (value, expr) in (boundaries or {}).items():
         lines.append(f"{name} = ABSOLUTE({expr});")
@@ -3754,6 +3858,7 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
     title_card = {}
     title_playback = {}
     mission_exports = {}
+    loop = {}
     title = {}
     init_exports = {}
     for file in sorted(bases, key=lambda key: (key != init_file, key != "BIN/MOVIE.OVL")):
@@ -3777,7 +3882,7 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
         if bank == "AFRICA2":
             imports = {**resident, **{k: v for k, v in init_exports.items() if k in AFRICA2_INIT}}
         if file == "BIN/MOVIE.OVL":
-            cards, local, replay = movie_card_inputs(overlays, base, image is not None)
+            cards, local, card_replay = movie_card_inputs(overlays, base, image is not None)
             members, extra, spans, wrappers = movie_card_members(overlays, base, image is not None, resident)
             press, decoder, press_data, press_spans = movie_press_link.inputs(objects, base, image, resident, overlays)
             card_exports = {name: addr for card in cards for name, addr in card.exports.items()}
@@ -3788,7 +3893,7 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
             if image is None:
                 imports.update(decoder)
                 imports.update(callbacks)
-            names.update(replay | spans | event_spans | press_spans)
+            names.update(card_replay | spans | event_spans | press_spans)
         linked, exports = link(Path(file).stem, objects, imports, image, base)
         if file == "BIN/MOVIE.OVL":
             if (any(exports.get(k) != v for k, v in press_data.exports.items())
@@ -3810,6 +3915,7 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
             role, target = save[bank]
             if exports.get(target) != save_refs[role]:
                 raise ValueError("Missing final title save-screen export")
+        loop.update(loop_imports(main, bank, objects, exports))
         if bank in missions:
             mission_exports[bank] = exports
         if file == init_file:
@@ -3827,15 +3933,18 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
     # Other overlays see only the first resident closure, never MOVIE's exports.
     if set(title) != {"AnimateTitleMode", "AnimateAltTitleMode"}:
         raise ValueError("Both title animation providers are required")
-    final, exports = link("MAIN", main, {**interface, **reverse, **movie, **title},
+    final, exports = link("MAIN", main, {**interface, **reverse, **movie, **title, **loop},
                           original, 0x80010000 - 2048, boundaries)
     message_link.verify_final(exports, init_exports)
     if (exports.get("EGSDeviceControllerInit") != 0x80021FF4
             or any(exports.get(k) != v for k, v in resident.items() if k not in interface)):
         raise ValueError("Final MAIN link lost resident providers")
     if not first_main <= final or not {"core/SysPostMessage", "core/SysSaveScreen",
+            "core/main", "core/MainLoop", "main_data/rdata/jtbl_8010B7EC",
             "main_data/data/gDispatchFunctions", "main_data/data/gameSysTable"} <= final:
         raise ValueError("Incomplete final MAIN dispatch units")
+    if not {"core/__SN_ENTRY_POINT", "core/__main"} <= (final if original is not None else replay):
+        raise ValueError("Missing SDK startup link")
     names.update(final)
     if (not {"core/SysInit", "core/iSndRegisterXA", "overlay/INIT/InitFunction_0479C",
              "overlay/INIT/InitCasRetailTables"} <= names

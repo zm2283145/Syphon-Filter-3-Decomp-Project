@@ -50,6 +50,25 @@ class CombinedLinkTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Incorrect title animation provider"):
             title_animation_import([caller], "TITLE", [provider], provider.exports)
 
+    def test_main_loop_rejects_other_banks_menu_execute(self):
+        from combined_link import loop_imports
+        caller = obj(0x80029FB8, "MainLoop", {"sf_func_8014F07C": 0x8014F07C})
+        provider = obj(0x8014F07C, "MenuExecute", {})
+        provider.units = [dict(file="BIN/MENU.OVL", function="MenuExecute", address=provider.start)]
+        with patch("message_link.require"):
+            with self.assertRaisesRegex(ValueError, "Wrong MENU2 entry"):
+                loop_imports([caller], "MENU2", [provider], provider.exports)
+            provider.units[0]["file"] = "BIN/MENU2.OVL"
+            with self.assertRaisesRegex(ValueError, "Missing MENU2 state entry"):
+                loop_imports([caller], "MENU2", [provider], {"MenuExecute": 0x8014F51C})
+
+    def test_startup_rejects_destructor_count_in_constructor_loop(self):
+        from combined_link import startup_object
+        row = dict(symbol="__main", library="LIBSN.LIB", module="SNMAIN", size=112)
+        expr = (("op", 50), ("const", 4), (("op", 46), ("secstart", 11569), ("secend", 11569)))
+        with self.assertRaisesRegex(ValueError, "section expression"):
+            startup_object(row, (bytes(112), [(48, 82, expr)], {}, {}))
+
     def test_title_query_mask_cannot_bind_the_filename(self):
         import main_roles
         from standalone_link_bindings import ALIASES
