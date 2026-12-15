@@ -2,6 +2,7 @@
 
 import argparse
 from collections import defaultdict
+from dataclasses import replace
 import json
 import os
 from pathlib import Path
@@ -200,6 +201,25 @@ def rodata(obj, address, units, owners, image, base, pools):
     return joint.Table(address, size, owner, mr.sha(target)), None
 
 
+def glass_input(path, units, constraints, skips):
+    # The assembler owns the entire allocation. Only the head and return are code.
+    head, tail = units
+    slot = head["address"] + 80
+    if (head["size"] != 80 or tail["function"] != "ParticleUpdateGlassReturn"
+            or tail["address"] != slot + 96 or tail["size"] != 16 or (slot, slot + 96) not in skips):
+        raise ValueError("Invalid PAL particle code spans")
+    elf = joint.read_elf(path)
+    symbol, = [s for s in elf["symbols"] if s["name"] == "ParticleTransformWorldToScreen"]
+    section = elf["sections"][symbol["section"]]
+    if ((symbol["type"], symbol["value"], symbol["size"]) != (1, 80, 96)
+            or section["name"] != ".text" or section["data"][80:176] != bytes(96)):
+        raise ValueError("Invalid PAL particle storage")
+    obj = joint.candidate(path, [dict(head, size=192)], constraints=constraints)
+    if not obj or obj.exports.get(symbol["name"]) != slot:
+        raise ValueError("Missing PAL particle slot export")
+    return replace(obj, units=units)
+
+
 def code_inputs(version, manifest, groups, banks, skips, files, pools):
     main = {source_units.key(g): g for g in groups
             if "versions" not in g or version["version"] in g["versions"]}
@@ -239,8 +259,11 @@ def code_inputs(version, manifest, groups, banks, skips, files, pools):
             base, image = files[file]
             return rodata(elf, address, units, owners if file == "MAIN" else [], image, base, pools[file])
 
-        candidate = joint.candidate(obj, units, constraints=constraints,
-                                    regional_rodata=local_data if items[0].get("rdata_address") else None)
+        if file == "MAIN" and units[0]["function"] == "ParticleUpdateGlass":
+            candidate = glass_input(obj, units, constraints, skips)
+        else:
+            candidate = joint.candidate(obj, units, constraints=constraints,
+                                        regional_rodata=local_data if items[0].get("rdata_address") else None)
         if candidate:
             if any(candidate.exports.get(u["function"]) != u["address"] for u in units):
                 raise ValueError(f"Incorrect regional function placement: {source}")

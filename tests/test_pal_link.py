@@ -3,12 +3,30 @@ import struct
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "regional/tools"))
 import pal_link as pal
 
 
 class RegionalLink(unittest.TestCase):
+    def test_glass_slot_stays_in_assembly_but_out_of_credited_units(self):
+        units = [dict(function="ParticleUpdateGlass", address=0x1000, size=80),
+                 dict(function="ParticleUpdateGlassReturn", address=0x10B0, size=16)]
+        slot = "ParticleTransformWorldToScreen"
+        elf = dict(symbols=[dict(name=slot, type=1, value=80, size=96, section=1)],
+                   sections=[{}, dict(name=".text", data=bytes(192))])
+        obj = pal.joint.Object(None, ".text", 0x1000, 192, [], {slot: 0x1050}, {})
+        with patch.object(pal.joint, "read_elf", return_value=elf), patch.object(
+                pal.joint, "candidate", return_value=obj):
+            linked = pal.glass_input(None, units, {}, [(0x1050, 0x10B0)])
+            self.assertEqual(sum(u["size"] for u in linked.units), 96)
+            with self.assertRaisesRegex(ValueError, "code spans"):
+                pal.glass_input(None, units, {}, [])
+            elf["symbols"][0]["type"] = 2
+            with self.assertRaisesRegex(ValueError, "particle storage"):
+                pal.glass_input(None, units, {}, [(0x1050, 0x10B0)])
+
     def test_relocated_ram_label_requires_the_pal_storage_address(self):
         name = "GsWSMATRIX"
         old, size = pal.joint.RUNTIME[name]

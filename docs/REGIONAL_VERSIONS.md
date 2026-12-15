@@ -427,6 +427,9 @@ later, and its file extent determines the INIT base.
 Standalone runtime storage follows each bank's load address and code length.
 MENU grows by 72 bytes and TITLE2 shrinks by 32 relative to US. Each allocation
 must be zero-filled and outside initialized data; none earns data credit.
+The `ParticleUpdateGlass` assembly links as one 192-byte allocation. Only its
+80-byte head and 16-byte return count. The 96-byte runtime slot between them
+is neither code nor initialized data.
 Each credited section must match the retail image and each unit's own hash.
 Switch entries must point into the same compiler object's code. A shared
 table earns data credit only when all its fragments link. A pooled constant
@@ -437,11 +440,11 @@ ByteMatch reports below.
 
 | Build | Linked code / scope (bytes) | Linked functions / scope | Linked initialized data / scope (bytes) |
 | --- | ---: | ---: | ---: |
-| English | 625,992 / 1,150,368 | 2,151 / 3,232 | 91,936 / 117,022 |
-| French | 625,396 / 1,149,804 | 2,150 / 3,232 | 91,828 / 116,914 |
-| German | 625,324 / 1,149,388 | 2,149 / 3,231 | 91,824 / 116,910 |
-| Italian | 625,396 / 1,149,804 | 2,150 / 3,232 | 91,828 / 116,914 |
-| Spanish | 625,396 / 1,149,804 | 2,150 / 3,232 | 91,828 / 116,914 |
+| English | 632,628 / 1,150,368 | 2,161 / 3,232 | 91,984 / 117,022 |
+| French | 632,032 / 1,149,804 | 2,160 / 3,232 | 91,876 / 116,914 |
+| German | 631,960 / 1,149,388 | 2,159 / 3,231 | 91,872 / 116,910 |
+| Italian | 632,032 / 1,149,804 | 2,160 / 3,232 | 91,876 / 116,914 |
+| Spanish | 632,032 / 1,149,804 | 2,160 / 3,232 | 91,876 / 116,914 |
 
 The code scope retains the published denominator, including five inherited
 `OBJ_SCEN.BNR` functions (3,032 bytes) that have no confirmed SF3 runtime.
