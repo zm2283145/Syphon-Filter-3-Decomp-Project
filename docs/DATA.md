@@ -12,6 +12,44 @@ compared directly with retail when `--target-exe` is supplied. This is a
 native partial link, not a bootable executable. The interval remains one
 target-only unit; it adds no recovered bytes and removes no eligible bytes.
 
+### Cross-build evidence for the 144 bytes
+
+The camera switch and animation filenames identify the same interval in
+six authenticated SF3 builds. The 42 case targets in each PAL build are
+each US target plus `0xD0`. The next `0x840` bytes starting at
+`DETH90.HAN` match the US strings in all five builds.
+
+| Build | First zero after the switch | First animation string |
+| --- | --- | --- |
+| US | `8010C260` | `8010C2F0` |
+| PAL English | `8010C380` | `8010C410` |
+| PAL French, Italian, Spanish | `8010C14C` | `8010C1DC` |
+| PAL German | `8010BFB0` | `8010C040` |
+
+The start address changes modulo 16 while the length stays fixed. Ordinary
+alignment to the next 8- or 16-byte boundary cannot explain the interval.
+A scan of each executable and its six standalone overlays found the switch
+base and the pointer to the first string, with no direct reference into the
+gap. The scan checked aligned pointers and same-register LUI pairs within
+32 instructions. Indirect access through a computed offset remains possible.
+
+Four SF2 development executables have a longer interval in the equivalent
+position. The December and January builds with symbol maps place its start
+at `80102BEC` and `8010726C`. Each development interval contains 80 zero bytes, the
+word-aligned `s/path.c` filename, 32 zero bytes, `h/object.h`, another 32
+zero bytes and a second `h/object.h`. Five path assertions reference the
+first filename. Removing the three 12-byte literals leaves exactly the
+144 zero bytes seen in US and PAL SF2 retail and all six SF3 builds.
+
+With the pinned GCC 2.7.2 compiler at `-O2 -G8`, an unused 80-byte
+constant and three unused constants of 32, 16 and 32 bytes produced
+identical linked code and read-only data in test cases. Only the object
+symbols distinguished those declarations.
+
+This comparison suggests the gap could contain several source files'
+constants. It cannot establish the original US SF3 declarations or even
+their boundaries. The full interval remains uncredited.
+
 ## MAIN layout
 
 SF3 has no linker map. The MAIN executable (`SCUS_946.40`, PS-X payload

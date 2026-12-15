@@ -614,6 +614,9 @@ def expected_overlay_units():
                           "source_path": original["source_path"],
                           "manifest": manifest_name,
                           "function": credit["name"],
+                          **({key: original[key] for key in ("rdata_address", "rdata_sha256")}
+                             if manifest_name == "overlay_ovlb" and filename == "BIN/INIT.OVL"
+                             and credit["name"] == "CollisionDetectorInitParams" else {}),
                           "kind": "code", "category": "overlay_code",
                           "recovered": True,
                           "symbols": [(credit["name"], 0, size)]})

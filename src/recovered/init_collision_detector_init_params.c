@@ -7,18 +7,17 @@
 int32_t CollisionDetectorInitParams(void *detector_view, const void *params_view, void *gobj)
 {
     typedef struct { int32_t word[4]; } SfCdiQuad;
-    typedef struct { int32_t word[3]; } SfCdiV3;
     typedef struct {
         SfAddress frame_00; SfCdiQuad offset_04; int16_t h_14; int16_t pad_16; int16_t h_18[4]; int32_t w_20[4];
-        uint8_t move_30[128]; uint8_t rot_b0[128];
+        uint32_t move_30[32]; uint32_t rot_b0[32];
         int32_t z_130[3]; int32_t pad_13c; int32_t z_140[3]; int32_t pad_14c; int32_t z_150[3]; int32_t pad_15c;
         int32_t w_160; int32_t w_164; int32_t pad_168; int32_t w_16c;
     } SfCdiDetector;
     typedef struct { SfAddress frame_00; SfCdiQuad offset_04; int16_t h_14; int16_t h_16[4]; int16_t pad_1e; int32_t w_20[4]; } SfCdiParams;
-    extern void MovementGobjGetPosition(void *gobj, int32_t *position);
-    SfCdiV3 offset;
+    extern int MovementGobjGetPosition(char *gobj, int *position);
+    SfOffset4 offset;
     SfCdiQuad position;
-    SfCdiQuad zero = { { 0, 0, 0, 0 } };
+    SfOffset4 zero = { { 0, 0, 0, 0 } };
     SfCdiDetector *det = (SfCdiDetector *)detector_view;
     SfCdiParams *params = (SfCdiParams *)params_view;
 
@@ -42,8 +41,8 @@ int32_t CollisionDetectorInitParams(void *detector_view, const void *params_view
         offset.word[1] -= position.word[1];
         offset.word[2] -= position.word[2];
     }
-    MovementBasicInfoReset((uint32_t)(uintptr_t)det->move_30, (uint32_t)(uintptr_t)&offset);
-    MovementBasicInfoReset((uint32_t)(uintptr_t)det->rot_b0, (uint32_t)(uintptr_t)&zero);
+    MovementBasicInfoReset(det->move_30, &offset);
+    MovementBasicInfoReset(det->rot_b0, &zero);
     det->z_130[0] = 0; det->z_130[1] = 0; det->z_130[2] = 0;
     det->z_140[0] = 0; det->z_140[1] = 0; det->z_140[2] = 0;
     det->z_150[0] = 0; det->z_150[1] = 0; det->z_150[2] = 0;

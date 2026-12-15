@@ -46,7 +46,8 @@ extern uint8_t D_8012241C;
 extern uint8_t gPlayerRadioFlag;
 extern PoVec D_8010CB30, D_8010CB40;
 
-extern void InitFunction_0B6E4(PoGobj *gobj, uint8_t **frame, uint8_t *move);
+struct SfPiGobj;
+extern void InitFunction_0B6E4(struct SfPiGobj *gobj, uint32_t *frame, uint8_t *move);
 extern void TargetInitGobj(PoGobj *gobj, void *a, int32_t b);
 extern void PlayerCASInit(PoGobj *gobj, int32_t hold);
 extern void CASRequestAction(int32_t id, int32_t action);
@@ -113,13 +114,13 @@ static inline int32_t PoNoAim(PoGobj *g)
 void PLAYERObjDispatch(PoMsg *msg)
 {
     PoGobj *gobj = gGobjArray[msg->to];
-    uint8_t *frame = 0;
+    uint32_t frame = 0;
     uint8_t *move;
     uint8_t *sh;
     uint8_t *cam;
     int32_t port;
 
-    frame = ((PoAnim *)gobj->anim)->frame;
+    frame = (uint32_t)(uintptr_t)((PoAnim *)gobj->anim)->frame;
     move = gobj->move;
     cam = 0;
     sh = 0;
@@ -131,7 +132,7 @@ void PLAYERObjDispatch(PoMsg *msg)
     case 2: {
         uint8_t *pl;
 
-        InitFunction_0B6E4(gobj, &frame, move);
+        InitFunction_0B6E4((struct SfPiGobj *)gobj, &frame, move);
         pl = gobj->player;
         D_80121DE4 = 0;
         D_80121DE8 = 0;

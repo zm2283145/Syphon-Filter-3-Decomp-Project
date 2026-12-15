@@ -106,7 +106,7 @@ typedef struct SfPiCameraArray {
     int16_t h1A2;
 } SfPiCameraArray;
 
-void InitFunction_0B6E4(SfPiGobj *gobj, uint32_t *frame)
+void InitFunction_0B6E4(SfPiGobj *gobj, uint32_t *frame, uint8_t *move)
 {
     /* FORCED: one empty asm statement (scheduling barrier) between the gobj->info store and the gobj->b26 = 1 store.
      * Natural C reaches 5 differing words (r10 sched1 dump: both stores use the same base register, so gcc 2.7.2 sees no
@@ -148,7 +148,7 @@ void InitFunction_0B6E4(SfPiGobj *gobj, uint32_t *frame)
     extern void MovementGobjInit(SfPiGobj *gobj, SfPiMatrix *matrix, int32_t a, int32_t b, int32_t c);
     extern void MovementGobjInitCAS(SfPiGobj *gobj, int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f);
     extern void PhysicsGobjBasicInit(SfPiGobj *gobj, int32_t a, int32_t b);
-    extern void iPlayerCollisionInit(SfPiGobj *gobj);
+    extern int32_t iPlayerCollisionInit(void *object);
     extern void JoystickCameraRequestCutToBehind(SfPiGobj *gobj);
     extern void LevelGetModel(const char *name, uint32_t *model);
     extern void *EGSMemMalloc(int32_t size);
@@ -173,6 +173,7 @@ void InitFunction_0B6E4(SfPiGobj *gobj, uint32_t *frame)
     int32_t count;
     int32_t i;
 
+    (void)move;
     for (i = 0; i < 2; i++) {
         if (gPlayerInfo[i].actor == 0) {
             gPlayerInfo[i].actor = gobj;

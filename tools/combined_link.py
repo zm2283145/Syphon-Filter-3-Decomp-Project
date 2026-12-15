@@ -847,6 +847,7 @@ for index, glyph in enumerate((
         "MiniQuote", "MiniComma", "MiniDash", "MiniUnderscore", "ButtonD", "ButtonU", "ButtonRL")):
     ALIASES[f"m{glyph}Coords"] = f"D_{0x80121F94 + 4*index:X}"
 POOLS = {
+    0x8015EC60: ("D_8015EC60", 0, 16),
     0x8010B634: ("gEGSMathIdentityMatrix", 32, 16),
     0x8010D45C: ("D_8010D45C", 0, 48),
     0x8010D540: ("D_8010D540", 0, 16),

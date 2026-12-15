@@ -2,9 +2,9 @@
  * Ported from the SF2 reconstruction in src/recovered/overlay_init_ovla_c.c (MIT). */
 #include "sf2/recovered.h"
 
-int32_t CollisionDetectorCreate(SfAddress *detector, int32_t first, int32_t second, uint8_t *buffer)
+int32_t CollisionDetectorCreate(SfAddress *detector, const void *params, void *gobj, uint8_t *buffer)
 {
-    extern void CollisionDetectorInitParams(SfAddress detector, int32_t first, int32_t second);
+    extern int32_t CollisionDetectorInitParams(void *detector, const void *params, void *gobj);
     int32_t i;
     if (detector == 0 || (*detector = EGSMemMalloc(368)) == 0) {
         return 0;
@@ -18,6 +18,6 @@ int32_t CollisionDetectorCreate(SfAddress *detector, int32_t first, int32_t seco
                 (SfAddress)(uintptr_t)(buffer + i * 168);
         }
     }
-    CollisionDetectorInitParams(*detector, first, second);
+    CollisionDetectorInitParams((void *)(uintptr_t)*detector, params, gobj);
     return 1;
 }
