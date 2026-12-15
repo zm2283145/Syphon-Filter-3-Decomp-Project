@@ -71,7 +71,6 @@ ALIASES = {
         "menuByteTable_4014": "controllerAssignments",
         "menuPendingState": "D_8014F9E4",
         "menuActive": "gCheatInfo",
-        "sf3_player_no_fall_flag": "gLanguage",
         "menuState_80117688": "D_80117688",
     },
     "MENU2": {

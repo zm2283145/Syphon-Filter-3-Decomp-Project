@@ -9,6 +9,8 @@ import struct
 
 from bootstrap_matching import ROOT, linux_run
 from elf32 import read_elf, write_text_elf
+import jungle3_bindings
+import level_entry_link
 import match_data
 import match_overlay_data
 import match_overlay_sdk
@@ -95,6 +97,9 @@ RUNTIME = {
     "gNightVisionGobjID": (0x80122398, 2),
     "gHanLvlHogFile": (0x8012239C, 4),
     "mSndListenAtCamera": (0x801223A0, 1),
+    # MainLoop state 7 sets this byte. INIT and PlayerClearNoFallFlag clear
+    # it; the movement update tests it before requesting the next action.
+    "sf3_player_no_fall_flag": (0x801223A8, 1),
     "gTerrSectorCount": (0x801223B0, 4),
     "gNPCGeneratorCount": (0x801223B4, 4),
     "gSystemTick": (0x801223B8, 4),
@@ -682,6 +687,7 @@ ALIASES = {
     "sf3_unprepare_xa_call_view": "snd_UnprepareXA",
     "streamDisc": "gCurrentDisc",
     "gLanguage": "gCurrentDisc",
+    "D_801223A8": "sf3_player_no_fall_flag",
     "streamSuppressErrors": "gPlayerRadioFlag",
     "sf3_level_objective_delay_byte": "gPlayerRadioFlag",
     "sf_sys_alt_flag_copy_80121B7A": "titleFlagC_80121B7A",
@@ -2551,7 +2557,7 @@ LEVEL_ALIASES = {
         "sf3_fog_arena1_native_call_160E8": "EGSCameraSetReferenceAnim",
         "sf3_fog_arena1_native_call_920DC": "CollisionGobjAllowSlidingFlag",
     },
-    "JUNGLE3": {"sf3_fog_jungle3_flag": "D_80151768"},
+    "JUNGLE3": jungle3_bindings.VIEWS,
 }
 
 
@@ -2607,7 +2613,7 @@ def check_hmd_lists(image):
             raise ValueError(f"Invalid LevelLoadHMD name list at {address:#x}")
 
 
-def init_imports(main, init, resident, aliases, africa2=(), arena1=(), *, playback=None):
+def init_imports(main, init, resident, aliases, africa2=(), arena1=(), *, playback=None, level_entries=None):
     """Keep reverse edges only when all participating images close together."""
     def exports(group):
         return {name: address for obj in group for name, address in obj.exports.items()}
@@ -2626,7 +2632,7 @@ def init_imports(main, init, resident, aliases, africa2=(), arena1=(), *, playba
         providers = {**resident, **exports(group)}
         providers.update({alias: providers[owner] for alias, owner in aliases.items() if owner in providers})
         runtime = {k: v[0] for k, v in OVERLAY_RUNTIME["INIT"].items()}
-        linked = closed(init, {**providers, **runtime}, INIT_ALIASES)
+        linked = closed(init, {**providers, **runtime, **(level_entries or {})}, INIT_ALIASES)
         available = imports(linked)
         if ARENA_DAMAGE in edges and "DamageExplosion" in providers:
             arena = closed(arena1, providers, LEVEL_ALIASES["ARENA1"])
@@ -2972,12 +2978,39 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
     possible = {**providers, **{k: v for obj in main for k, v in obj.exports.items()},
                 **{k: v[0] for k, v in OVERLAY_RUNTIME["INIT"].items()}}
     possible.update({k: possible[v] for k, v in {**ALIASES, **main_views(main)}.items() if v in possible})
-    init = overlay_literals.independent_leaves("INIT", init, closed(init, possible, INIT_ALIASES))
-    missions = {Path(file).stem: inputs(file) for file in bases if Path(file).stem in ("AFRICA2", "ARENA1")}
+    missions = {Path(file).stem: inputs(file) for file in bases if Path(file).stem in level_entry_link.BANKS}
     check_mission_imports(main)
-    reverse = init_imports(main, init, providers, {**ALIASES, **main_views(main)},
-                           missions["AFRICA2"], missions["ARENA1"], playback=playback)
-    reverse.update(playback)
+    jungle3_bindings.check(missions["JUNGLE3"])
+    entries = level_entry_link.candidates(init, missions)
+    aliases = {**ALIASES, **main_views(main)}
+
+    def solve(level_callbacks):
+        # Start with candidate exports to admit cycles. If any level drops out,
+        # solve again without the table, keeping existing independent literals.
+        selected = overlay_literals.independent_leaves(
+            "INIT", init, closed(init, {**possible, **level_callbacks}, INIT_ALIASES))
+        reverse = init_imports(main, selected, providers, aliases, missions["AFRICA2"], missions["ARENA1"],
+                               playback=playback, level_entries=level_callbacks)
+        reverse.update(playback)
+        return selected, reverse
+
+    level_callbacks = dict(entries.values())
+    selected, reverse = solve(level_callbacks)
+    group = closed(main, {**providers, **reverse}, aliases)
+    available = {**providers, **{n: a for obj in group for n, a in obj.exports.items()}}
+    available.update({n: available[v] for n, v in aliases.items() if v in available})
+    runtime = {k: v[0] for k, v in OVERLAY_RUNTIME["INIT"].items()}
+    linked_init = closed(selected, {**available, **runtime, **level_callbacks}, INIT_ALIASES)
+    africa = {n: a for obj in linked_init for n, a in obj.exports.items() if n in AFRICA2_INIT}
+    banks = {}
+    for bank, objects in missions.items():
+        imports = {**available, **africa} if bank == "AFRICA2" else available
+        candidates = closed(objects, imports, LEVEL_ALIASES.get(bank))
+        banks[bank] = {n: a for obj in candidates for n, a in obj.exports.items()}
+    if not level_entry_link.imports(entries, banks):
+        level_callbacks = {}
+        selected, reverse = solve(level_callbacks)
+    init = selected
     names, resident = link("MAIN", main, {**interface, **reverse}, original, 0x80010000 - 2048, boundaries)
     required = set(SDK_REFERENCES).union(SDK_CALLS, *SDK_CALLS.values(), PADIF_DATA, PADIF_CALLS)
     required.update(CDREAD_DATA, CDREAD_CALLS, {"CdRead", "CdReadSync"})
@@ -2991,6 +3024,7 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
     movie = {}
     title = {}
     init_exports = {}
+    mission_exports = {}
     for file in sorted(bases, key=lambda key: key != init_file):
         base = bases[file]
         image = images[file] if images is not None else None
@@ -3002,7 +3036,7 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
             objects = init
         else:
             objects = missions[bank] if bank in missions else inputs(file)
-        imports = resident
+        imports = {**resident, **level_callbacks} if bank == "INIT" else resident
         if bank == "AFRICA2":
             imports = {**resident, **{k: v for k, v in init_exports.items() if k in AFRICA2_INIT}}
         if file == "BIN/MOVIE.OVL":
@@ -3031,6 +3065,8 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
                 raise ValueError("Missing MOVIE card event provider")
             check_playback_exports(playback, exports)
             movie = controller_import(main, {**extra, **exports})
+        if bank in missions:
+            mission_exports[bank] = exports
         if bank in ("TITLE", "TITLE2"):
             title.update(title_animation_import(main, bank, objects, exports))
         if file == init_file:
@@ -3042,6 +3078,9 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
         if bank == "ARENA1" and ARENA_DAMAGE in reverse and exports.get(ARENA_DAMAGE) != reverse[ARENA_DAMAGE]:
             raise ValueError("MAIN import missing from final ARENA1 link")
         names.update(linked)
+    if (level_entry_link.imports(entries, mission_exports) != level_callbacks
+            or ("D_8015E9C0" in init_exports) != bool(level_callbacks)):
+        raise ValueError("INIT callback table disagrees with final linked level banks")
     # Other overlays see only the first resident closure, never MOVIE's exports.
     if set(title) != {"AnimateTitleMode", "AnimateAltTitleMode"}:
         raise ValueError("Both title animation providers are required")

@@ -40694,10 +40694,11 @@
       "sf2_january_prototype_interval_size": 16,
       "linker_symbols": {
         "_gp": "0x80121938",
-        "sf3_move_request_counts": "0x80121BF0",
+        "gMoveRequestCount": "0x80121BF0",
+        "gPrevMoveRequestCount": "0x80121BF2",
         "sf3_game_init_word": "0x80121F84"
       },
-      "data_provenance": "Both SF2 maps name adjacent halfwords gMoveRequestCount/gPrevMoveRequestCount. The C uses an authored two-halfword view, not a proven original array. SF3 additionally clears an unnamed absolute word; its storage label and incomplete-array view are authored.",
+      "data_provenance": "Both SF2 maps name adjacent halfwords gMoveRequestCount/gPrevMoveRequestCount. The two halfword stores target the same independent counters used in GameSysClearMoveRequests. SF3 additionally clears an unnamed absolute word; its storage label and incomplete-array view are authored.",
       "behavior_notes": "Clear both observed GP-relative halfwords, then the additional absolute word. Nonemitting memory barriers retain store ordering and the empty return delay slot. Use the complete 24-byte entry, not its 16-byte suffix.",
       "entry_evidence": {
         "unique_full_body_in_all_five_builds": true,
@@ -40717,10 +40718,10 @@
         "instruction_offsets": ["0x0", "0x4", "0x8", "0xc"]
       },
       "regional_linker_symbols": {
-        "august": {"_gp": "0x80123A80", "sf3_move_request_counts": "0x80123D7C", "sf3_game_init_word": "0x80124118"},
-        "october": {"_gp": "0x80121A58", "sf3_move_request_counts": "0x80121D18", "sf3_game_init_word": "0x801220AC"},
-        "demo_ntsc": {"_gp": "0x801223F0", "sf3_move_request_counts": "0x801226F8", "sf3_game_init_word": "0x80122A94"},
-        "demo_pal_s": {"_gp": "0x801202A0", "sf3_move_request_counts": "0x80120574", "sf3_game_init_word": "0x80120908"}
+        "august": {"_gp": "0x80123A80", "gMoveRequestCount": "0x80123D7C", "gPrevMoveRequestCount": "0x80123D7E", "sf3_game_init_word": "0x80124118"},
+        "october": {"_gp": "0x80121A58", "gMoveRequestCount": "0x80121D18", "gPrevMoveRequestCount": "0x80121D1A", "sf3_game_init_word": "0x801220AC"},
+        "demo_ntsc": {"_gp": "0x801223F0", "gMoveRequestCount": "0x801226F8", "gPrevMoveRequestCount": "0x801226FA", "sf3_game_init_word": "0x80122A94"},
+        "demo_pal_s": {"_gp": "0x801202A0", "gMoveRequestCount": "0x80120574", "gPrevMoveRequestCount": "0x80120576", "sf3_game_init_word": "0x80120908"}
       },
       "unowned_alignment_pad": {"bytes": 8}
     },

@@ -1,5 +1,6 @@
 /* SF3 retail BIN/INIT.OVL +0x5894..+0x5B34: LevelSpecificInit (420 bytes) and AnimateLoadingScreen (252), linked as one 672-byte .text that is exactly the retail allocation. Both rows assemble with --dont-force-G0 and the union of their absolute externs (AnimateLoadingScreen's data labels are listed so its lui/addiu addressing is unchanged). */
 #include "sf2/recovered.h"
+#include "sf3/level_entry.h"
 
 /* LevelSpecificInit (offset placeholder): interface mode-change callback. Renamed labels: func_80163D78->iLevelSoundStartAmbients, func_8016498C->iObjectInitCleanupAssociatedFireData. */
 /* LevelSpecificInit: interface mode-change callback (mode 8 resets the level-start state and, when the
@@ -43,8 +44,7 @@ void LevelSpecificInit(int32_t mode)
     extern int8_t D_80122434;
     extern int8_t D_80122438;
     extern int16_t D_8012E2C4;
-    extern int32_t (*D_8015E9C0[])(int32_t);
-    int32_t (*handler)(int32_t);
+    Sf3LevelEntry *handler;
 
     if (mode == 8) {
         func_8008B8D4(0);

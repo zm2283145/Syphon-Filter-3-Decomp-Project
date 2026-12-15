@@ -8,10 +8,10 @@
  */
 #include <stdint.h>
 
-extern int8_t sf3_player_no_fall_flag;
+extern int8_t gLanguage;
 
 void MenuFunction_03834(void)
 {
-    if (sf3_player_no_fall_flag == -1)
-        sf3_player_no_fall_flag = 0;
+    if (gLanguage == -1)
+        gLanguage = 0;
 }

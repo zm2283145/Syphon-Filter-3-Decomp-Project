@@ -4,9 +4,7 @@
  * bytes, otherwise D_<address> placeholders (authored); <ovl>_<offset> labels code inside the overlay.
  * Element types are storage widths; the original declarations are not reconstructed. */
 
-extern char D_80150978[];
-extern char D_80150980[];
-extern char D_801516EC[];
+#include "sf3/level_entry.h"
 
 const unsigned int D_8015E978[8] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
@@ -17,17 +15,20 @@ const char D_8015E9A0[8] = "AFRICA2";
 const char D_8015E9A8[8] = "AFRICA1";
 const char D_8015E9B0[8] = "JUNGLE3";
 const char D_8015E9B8[8] = "GENERIC";
-const unsigned int D_8015E9C0[39] = {
-    (unsigned int)D_80150978, (unsigned int)D_80150978, (unsigned int)D_801516EC, (unsigned int)D_80150978,
-    (unsigned int)D_80150978, (unsigned int)D_80150978, (unsigned int)D_80150978, (unsigned int)D_80150978,
-    (unsigned int)D_80150978, (unsigned int)D_80150978, (unsigned int)D_80150978, (unsigned int)D_80150978,
-    (unsigned int)D_80150978, (unsigned int)D_80150978, (unsigned int)D_80150978, (unsigned int)D_80150978,
-    (unsigned int)D_80150978, (unsigned int)D_80150978, (unsigned int)D_80150978, (unsigned int)D_80150980,
-    (unsigned int)D_80150980, (unsigned int)D_80150980, (unsigned int)D_80150980, (unsigned int)D_80150980,
-    (unsigned int)D_80150980, (unsigned int)D_80150980, (unsigned int)D_80150980, (unsigned int)D_80150980,
-    (unsigned int)D_80150980, (unsigned int)D_80150980, (unsigned int)D_80150980, (unsigned int)D_80150980,
-    (unsigned int)D_80150980, (unsigned int)D_80150980, (unsigned int)D_80150980, (unsigned int)D_80150980,
-    (unsigned int)D_80150980, (unsigned int)D_80150980, (unsigned int)D_80150980
+Sf3LevelEntry *const D_8015E9C0[39] = {
+    SF3FOG_GenericNoOp, SF3FOG_GenericNoOp, SF3FOG_Jungle3Install,
+    SF3FOG_Africa1GatedCall, SF3FOG_Africa2ClearState, SF3FOG_GenericNoOp,
+    SF3FOG_GenericNoOp, SF3FOG_GenericNoOp, SF3FOG_GenericNoOp,
+    SF3FOG_GenericNoOp, SF3FOG_GenericNoOp, SF3FOG_GenericNoOp,
+    SF3FOG_GenericNoOp, SF3FOG_GenericNoOp, SF3FOG_GenericNoOp,
+    SF3FOG_GenericNoOp, SF3FOG_GenericNoOp, SF3FOG_GenericNoOp,
+    SF3FOG_GenericNoOp, SF3FOG_Arena1ResetState, SF3FOG_Arena1ResetState,
+    SF3FOG_Arena1ResetState, SF3FOG_Arena1ResetState, SF3FOG_Arena1ResetState,
+    SF3FOG_Arena1ResetState, SF3FOG_Arena1ResetState, SF3FOG_Arena1ResetState,
+    SF3FOG_Arena1ResetState, SF3FOG_Arena1ResetState, SF3FOG_Arena1ResetState,
+    SF3FOG_Arena1ResetState, SF3FOG_Arena1ResetState, SF3FOG_Arena1ResetState,
+    SF3FOG_Arena1ResetState, SF3FOG_Arena1ResetState, SF3FOG_Arena1ResetState,
+    SF3FOG_Arena1ResetState, SF3FOG_Arena1ResetState, SF3FOG_Arena1ResetState
 };
 const unsigned int D_8015EA5C[44] = {
     0x0049FFF3, 0x0059FFFC, 0x00410003, 0x004D0008,

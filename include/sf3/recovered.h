@@ -3,6 +3,7 @@
 
 #include <stddef.h>
 #include <stdint.h>
+#include "sf3/level_entry.h"
 
 /* Bounded field views for the confirmed shared routines. Field and local
  * names are authored descriptions; the original source names are unknown. */
@@ -26,9 +27,6 @@ typedef struct SfSpriteRecord44 { uint32_t word[11]; } SfSpriteRecord44;
 
 int32_t CameraDisplay(const SfCameraDisplayView *camera, uint32_t enabled);
 void GameCameraDisplay(const SfCameraDisplayView *camera, uint32_t flags);
-void SF3FOG_GenericNoOp(void);
-void SF3FOG_Africa2ClearState(void);
-void SF3FOG_Africa1GatedCall(void);
 void SF3FOG_Jungle3SetFlagIfZero(const uint8_t *input);
 void SF3FOG_Jungle3GatedVectorCall(uint8_t *input);
 uint32_t EGSHogGetBlockByName(SfHogHandleView4 *handle, const char *name,
