@@ -1,12 +1,12 @@
 #include "sf3/recovered.h"
 
-/* iFriendlyGobjEdgeProcess: name from the SF2 prototype SYPHON.MAP (SF2 0x800B7E08, 912 bytes, same callees: FriendlyGobjGetReferenceY, iFriendlyLinkUpEdges, iFriendlyGobjClassifyEdge, iFriendlyGobjHandleEdges*); mode switch uses the jump table at 0x8010E22C (first 80 bytes). iFriendlyGobjPrepareEdges (0x80051F50) is a guessed name. */
+/* iFriendlyGobjEdgeProcess: name from the SF2 prototype SYPHON.MAP (SF2 0x800B7E08, 912 bytes, same callees: FriendlyGobjGetReferenceY, iFriendlyLinkUpEdges, iFriendlyGobjClassifyEdge, iFriendlyGobjHandleEdges*); mode switch uses the jump table at 0x8010E22C (first 80 bytes). JoystickGobjGetIntendedClimbDir (0x80051F50) is a guessed name. */
 
 /* iFriendlyGobjEdgeProcess: name from the SF2 prototype SYPHON.MAP (SF2 0x800B7E08, 912 bytes, followed
    by FriendlyGobjEdgeProcess in both games). Once per frame it snapshots the game object's position,
    two bone vectors and its velocity into the friendly-edge work area, links up and classifies the
    collected edges, then runs the edge handler selected by the mode (switch, jump table 0x8010E22C).
-   Callee names from the same MAP; iFriendlyGobjPrepareEdges (0x80051F50, SF3-only call) is a GUESS.
+   Callee names from the same MAP; the call at 0x800C08C8 prepares the same direction vector as EdgeGobjUpdateBeforeCollision.
    The work-area layout is partial (offsets as in retail). */
 
 typedef struct SfFeVec {
@@ -80,7 +80,7 @@ typedef struct SfFeGobj {
     uint8_t *player;
 } SfFeGobj;
 
-extern void iFriendlyGobjPrepareEdges(SfFeGobj *gobj, uint8_t *area, int32_t jump);
+extern void JoystickGobjGetIntendedClimbDir(uint8_t *gobj, int32_t *area, uint8_t jump);
 extern int32_t FriendlyGobjGetReferenceY(SfFeGobj *gobj, int32_t mode);
 extern void iFriendlyLinkUpEdges(SfFeWork *work);
 extern void iFriendlyGobjClassifyEdge(SfFeGobj *gobj, SfFeWork *work, uint8_t *edge);
@@ -99,7 +99,7 @@ void iFriendlyGobjEdgeProcess(SfFeGobj *gobj, int32_t mode)
     SfFeMotion *motion;
     int32_t i;
 
-    iFriendlyGobjPrepareEdges(gobj, base + 14328, mode == 3 || mode == 5);
+    JoystickGobjGetIntendedClimbDir((uint8_t *)gobj, (int32_t *)(base + 14328), mode == 3 || mode == 5);
     if (!work->processed) {
         work->processed = 1;
         work->pos = *gobj->pos;

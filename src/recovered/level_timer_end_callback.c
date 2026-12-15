@@ -2,7 +2,7 @@
 
 extern uint8_t *gPlayerInfo[];
 extern uint8_t *gLevData2;
-extern void LevelMissionFailed(int16_t objective, int32_t a, int32_t b);
+extern void LevelMissionFailed(int16_t objective, int32_t a, uint8_t secondary);
 extern void DamageGOBJDestroy(uint8_t *target, uint8_t *source, int16_t cause);
 
 static inline void failTimedObjective(int16_t objective)

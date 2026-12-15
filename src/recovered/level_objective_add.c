@@ -13,7 +13,7 @@ void LevelObjectiveAdd(int32_t bit, int32_t quip)
     extern uint8_t gPlayerRadioFlag;
     extern void LevelRemoveContactMeiXingMsgForAddingObjectiveMsg(int32_t a);
     extern int32_t ObjectDoQuip(int32_t quip);
-    extern void iLevelAddingObjectiveMsgDelayed(void);
+    extern void iLevelAddingObjectiveMsgDelayed(uint32_t unused);
     extern void iLevelAddingObjectiveMsgDelayedByXA(void);
     uint8_t *obj = gObjectives;
     uint32_t mask;

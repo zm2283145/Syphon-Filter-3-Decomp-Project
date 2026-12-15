@@ -125,14 +125,31 @@ def write_text_elf(path, code, address, function=None, functions=None, *, reloca
     Path(path).write_bytes(data)
 
 
-def write_data_elf(path, payload, symbol='Data'):
+def write_data_elf(path, payload, symbol='Data', *, relocations=()):
     """Wrap a verified local byte range as ELF .data with one object symbol."""
     names = b'\0.data\0.symtab\0.strtab\0.shstrtab\0'
     strings = b'\0' + symbol.encode('ascii') + b'\0'
     symbols = (bytes(16)
                + struct.pack('<IIIBBH', 0, 0, 0, 3, 0, 1)
                + struct.pack('<IIIBBH', 1, 0, len(payload), 0x11, 0, 1))
+    rel = bytearray()
+    refs, occupied = {}, set()
+    for offset, name in relocations:
+        if (not name or name == symbol or offset in occupied or offset % 4
+                or not 0 <= offset <= len(payload) - 4):
+            raise ValueError('Invalid MIPS data relocation')
+        occupied.add(offset)
+        if name not in refs:
+            refs[name] = len(symbols) // 16
+            symbols += struct.pack('<IIIBBH', len(strings), 0, 0, 0x10, 0, 0)
+            strings += name.encode('ascii') + b'\0'
+        rel.extend(struct.pack('<II', offset, refs[name] << 8 | 2))  # R_MIPS_32
+    rel_name = len(names)
+    if rel:
+        names += b'.rel.data\0'
     payloads = [bytes(), payload, symbols, strings, names]
+    if rel:
+        payloads.append(rel)
     offsets, data = [0], bytearray(bytes(52))
     for part in payloads[1:]:
         while len(data) % 4:
@@ -147,9 +164,11 @@ def write_data_elf(path, payload, symbol='Data'):
                 struct.pack('<10I', 7, 2, 0, 0, offsets[2], len(symbols), 3, 2, 4, 16),
                 struct.pack('<10I', 15, 3, 0, 0, offsets[3], len(strings), 0, 0, 1, 0),
                 struct.pack('<10I', 23, 3, 0, 0, offsets[4], len(names), 0, 0, 1, 0)]
+    if rel:
+        sections.append(struct.pack('<10I', rel_name, 9, 0x40, 0, offsets[5], len(rel), 2, 1, 4, 8))
     data.extend(b''.join(sections))
     ident = b'\x7fELF\x01\x01\x01' + bytes(9)
     data[:52] = ident + struct.pack('<HHIIIIIHHHHHH', 1, 8, 1, 0, 0, shoff,
-                                    0x1001, 52, 0, 0, 40, 5, 4)
+                                    0x1001, 52, 0, 0, 40, len(sections), 4)
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     Path(path).write_bytes(data)

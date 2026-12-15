@@ -1,4 +1,4 @@
-/* SF3 retail BIN/TITLE2.OVL +0x9358..+0x9818: iTitleLeave (320 bytes), Title2Function_09498 (488) and Title2Function_09680 (408), linked as one 1,216-byte .text that is exactly the retail allocation. */
+/* TITLE2 +0x9358..+0x9680. The adjacent save entry is a separate unit. */
 #include "sf2/recovered.h"
 
 /* iTitleLeave (offset placeholder; TITLE2 counterpart of TITLE iTitleLeave): deletes the six row sprites, flushes the text camera list and leaves the current title mode (save/load or new-game setup). Renamed labels: titleLevel_80158DD0->titleLevel_8015E0B0. */
@@ -131,55 +131,4 @@ void Title2Function_09498(void) {
     if (mTitleModeU != 3 && mTitleModeU < 0x10) {
         func_80154A74();
     }
-}
-
-/* Title2Function_09680 (offset placeholder): saves/restores the player selections and names and returns to the title interface. */
-void Title2Function_09680(int32_t arg)
-{
-    /* Two native single-player names contain eight characters. Their NUL
-     * occupies the selection byte at +8. Keep the full record accessible
-     * to strcpy, including this overlap, as on the original hardware. */
-    typedef uint8_t Title2PlayerRec[68];
-    extern Title2PlayerRec D_8012D6AC[2];
-    extern int16_t D_8015C7A4[4];
-    extern int32_t D_8015CCC8;
-    extern uint8_t D_8012D734;
-    extern char *D_8015C728[];
-    extern char *D_8015C6BC[];
-    extern uint16_t D_80121B72;
-    extern uint8_t gMultiPlayerFlag;
-    extern uint8_t titleByte_80121B7B;
-    extern int32_t mTitleMode;
-    extern char *strcpy(char *dst, const char *src);
-    extern void iTitleStart(void);
-    extern void iTitlePushMode(int32_t mode);
-
-    D_8015C7A4[0] = D_8012D6AC[0][8];
-    D_8015C7A4[1] = D_8012D6AC[1][8];
-    D_8015C7A4[2] = D_8012D734;
-    D_8015C7A4[3] = D_80121B72;
-    D_8015CCC8 = arg;
-    if (mTitleMode == 16) {
-        iTitleStart();
-        iTitlePushMode(0);
-        if (gMultiPlayerFlag) {
-            iTitlePushMode(8);
-            if (titleByte_80121B7B)
-                iTitlePushMode(13);
-        } else
-            iTitlePushMode(15);
-    }
-    D_8012D6AC[1][8] = D_8015C7A4[1];
-    D_8012D734 = D_8015C7A4[2];
-    D_8012D6AC[0][8] = D_8015C7A4[0];
-    if (!gMultiPlayerFlag)
-        strcpy((char *)D_8012D6AC[0], D_8015C728[D_8015C7A4[0]]);
-    else {
-        strcpy((char *)D_8012D6AC[0], D_8015C6BC[D_8015C7A4[0]]);
-        strcpy((char *)D_8012D6AC[1], D_8015C6BC[D_8015C7A4[1]]);
-    }
-    if (arg != -1)
-        iTitlePushMode(2);
-    InterfaceForceOff(0, 0);
-    InterfaceSetMode(0, 10);
 }

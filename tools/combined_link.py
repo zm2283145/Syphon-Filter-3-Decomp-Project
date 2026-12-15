@@ -9,7 +9,12 @@ import struct
 
 from bootstrap_matching import ROOT, linux_run
 from elf32 import read_elf, write_text_elf
-import jungle3_bindings
+import arena1_bindings
+import cas_link
+import main_roles
+import message_link
+import pickup_link
+import init_player_bindings
 import level_entry_link
 import match_data
 import match_overlay_data
@@ -17,11 +22,16 @@ import match_overlay_sdk
 import match_sdk
 import match_shared
 import main_sdk_private
+import jungle3_bindings
 import movie_card_events
 import movie_card_tables
 import movie_press_link
 import overlay_literals
 import standalone_link_bindings
+import title2_names
+import title_card_start
+import title_leave
+import title_save_fields
 import psyq_lib
 import sdk_tags
 
@@ -37,6 +47,78 @@ TEXT_STORAGE = {
 # The two player records have stride 0x594 (cas_process, collision_gobj2_hot_boxes).
 RUNTIME = {
     **TEXT_STORAGE,
+    # MainLoop state 7 sets this byte. INIT and PlayerClearNoFallFlag clear
+    # it before the next action.
+    "sf3_player_no_fall_flag": (0x801223A8, 1),
+    # EGSDisplayFlashlightInit writes words 0..7 and 19 down through 16.
+    "gFogFlashlight": (0x80123510, 20 * 4),
+    **init_player_bindings.RUNTIME,
+    "sf_level_objective_tick_801222BC": (0x801222BC, 4),
+    # US objective strings contain one %d. Longest is 36 bytes, so allow
+    # a full signed decimal including sign and NUL. Reserve only that view.
+    "D_80127BA0": (0x8012AD68, 36 - 2 + 11 + 1),
+    "contactScratchBase": (0x80139D20, 32),
+    # GLOBAL.DAT string 31 has one %s, the longest button name is 3 bytes.
+    "mContactLianXingMsg": (0x8013C038, 42 - 2 + 3 + 1),
+    # Indexed face pointers end at the edge workspace (0x80140FE8).
+    "negatedList": (0x801409A8, 400 * 4),
+    # iEdgeValidate uses four sets of five vectors, a 16-byte validity
+    # array, an input matrix and one face with four vertices and a normal.
+    "D_8013C7E8": (0x80140FE8, 4 * 5 * 16 + 16),
+    "D_8013C938": (0x80141138, 32),
+    "D_8013C958": (0x80141158, 4 + 5 * 16),
+    # sf_func_800B9C64 constructs exactly one floor quad and returns
+    # its Face. Its flag and four SVECTORs have independent stores.
+    "D_80122780": (0x80122780, 1),
+    "D_80140958": (0x80140958, 48),
+    "D_80140988": (0x80140988, 4 * 8),
+    # Static move record lies between lensFlareLimitY and gSceneryAnims.
+    "dummyMoveInfo": (0x801411E0, 400),
+    "D_801222AC": (0x801222AC, 4),
+    "mNextTickAllowMsgIncompleteObjectives": (0x801222C4, 4),
+    "D_8011F580": (0x801222D0, 4),
+    "D_80122314": (0x80122314, 1),
+    "gScriptedCamObjID": (0x80122334, 4),
+    "gScriptedCamActive": (0x80122338, 1),
+    "gScriptedCamPoint": (0x8012233C, 4),
+    "D_80122344": (0x80122344, 4),
+    "playerWeaponActionPending": (0x80122348, 4),
+    "D_8012234C": (0x8012234C, 4),
+    "D_80122350": (0x80122350, 4),
+    "D_80122360": (0x80122360, 4),
+    "gScriptedCamEndCallback": (0x80122368, 4),
+    "D_801223AC": (0x801223AC, 1),
+    "D_801223D4": (0x801223D4, 1),
+    "D_8012241C": (0x8012241C, 1),
+    "D_80122434": (0x80122434, 1),
+    "gNotKilledByMovingObject": (0x80122464, 1),
+    "D_80122474": (0x80122474, 1),
+    "D_80122596": (0x80122596, 2),
+    "playAllClearID": (0x80122628, 2),
+    "mXAScenes": (0x80122644, 4),
+    "mXAStallTicks": (0x80122664, 4),
+    "mXALastPos": (0x8012266C, 4),
+    "sf3_stream_hog_sector": (0x80122700, 4),
+    "sf3_stream_hog_header": (0x80122704, 4),
+    "gStreamingHog": (0x8012273C, 4),
+    "D_80122744": (0x80122744, 4),
+    "gStreamingModelSlot": (0x8012274C, 2),
+    "gStreamingModelName": (0x80122750, 4),
+    "gModelHogs": (0x80122754, 8),
+    "gStreamingModel": (0x8012275C, 4),
+    "gStreamingModelGobjID": (0x80122778, 2),
+    "mHStringObjectInfo": (0x8012F9C8, 36),
+    "gObjectStringTable": (0x8012F9EC, 164),
+    "D_801369E8": (0x801369E8, 16),
+    # StringInitMessages clears two (message, key) pairs, ending at gStringTable.
+    "mStringSubObjectiveInfo": (0x8013C318, 2 * 8),
+    "gModelHeaders": (0x80140494, 80),
+    "ssSubtitlePacket": (0x801406E4, 32),
+    "D_80140704": (0x80140704, 40),
+    "ssSubtitleBuffer": (0x80140730, 256),
+    "gSceneryAnims": (0x80141370, 48),
+    "gSceneryMasterAnims": (0x801413A0, 48),
+    "mScenerySlotModels": (0x801413D0, 16),
     # EGSDisplaySortSector caps the count at 95 and indexes by 32 bytes.
     "D_80122224": (0x80122224, 4),
     "D_801240A0": (0x801240A0, 95 * 32),
@@ -97,9 +179,6 @@ RUNTIME = {
     "gNightVisionGobjID": (0x80122398, 2),
     "gHanLvlHogFile": (0x8012239C, 4),
     "mSndListenAtCamera": (0x801223A0, 1),
-    # MainLoop state 7 sets this byte. INIT and PlayerClearNoFallFlag clear
-    # it; the movement update tests it before requesting the next action.
-    "sf3_player_no_fall_flag": (0x801223A8, 1),
     "gTerrSectorCount": (0x801223B0, 4),
     "gNPCGeneratorCount": (0x801223B4, 4),
     "gSystemTick": (0x801223B8, 4),
@@ -216,6 +295,9 @@ RUNTIME = {
     "NPCPopRemoveID": (0x801225A8, 2),
     "pointActionMoveMode": (0x801225AC, 2),
     "npcDeathfallScreamFlag": (0x801225B8, 1),
+    # The player path stores one word in the LOS update. The view
+    # cone check and visibility helper both apply the 160-unit margin.
+    "npcVisibilityDistance": (0x801225BC, 4),
     "msggameDamageSenderID": (0x801225C8, 2),
     "NPCEndActivationFlag": (0x801225CC, 1),
     "npcCluelessVisibilityOverride": (0x801225D8, 4),
@@ -300,8 +382,6 @@ RUNTIME = {
     "gHAnimationArray": (0x80122908, 14 * 172),
     "gOtbl": (0x80123270, 10 * 20),
     "gPointSourceArray": (0x80123338, 10 * 44),
-    # EGSDisplayFlashlightInit writes words 0..7 and 19 down through 16.
-    "gFogFlashlight": (0x80123510, 20 * 4),
     "sf_view_flag_801235B0": (0x801235B0, 80),
     "sf_ws_matrix_80123600": (0x80123600, 32),
     "sf_ws_matrix_80123640": (0x80123640, 32),
@@ -472,8 +552,6 @@ RUNTIME = {
     "mStringCache": (0x8013B878, 64 * 28),
     "mWindowList": (0x8013BF78, 8 * 24),
     "gUseMsgs": (0x8013C078, 42 * 4 * 4),
-    # StringInitMessages clears two (message, key) pairs, ending at gStringTable.
-    "mStringSubObjectiveInfo": (0x8013C318, 2 * 8),
     "gStringTable": (0x8013C328, 36 * 4),
     "D_8013C3B8": (0x8013C3B8, 39 * 4),
     "gLockedStringTable": (0x8013C454, 0x14 + 4 * 4),
@@ -560,13 +638,16 @@ RUNTIME = {
     "D_80146920": (0x80146920, 16),  # LIBGTE PATCHGTE section allocation.
 }
 RUNTIME_FIELDS = {
+    **standalone_link_bindings.MAIN_MP_FIELDS,
+    "gLevelIsGabe": {"D_80122400": 4},
+    "D_80140704": {"D_80140710": 12},
+    "losLine": {"contactRayX": 0, "contactRayY": 4, "contactRayZ": 8,
+                "contactDirX": 16, "contactDirY": 20, "contactDirZ": 24},
     # NPCInitData clears the six category / subtype / status / string rows
     # after the count word, through the last pointer at +56.
     "gLevelNpcStrings": {"npcData_80138490": 4},
     "gLevelIsCarryover": {"gHanHogFile": 4},
-    "levelHmdBlocks": {"sf_use_item_list_npc": 0x1F4, "sf_use_string_list_npc": 0x218,
-                       "gSharedPickups": 0x27C},
-    **standalone_link_bindings.MAIN_MP_FIELDS,
+    "gUseMsgs": {"useMessageRow6": 6 * 16},
     "mLevelObjectives": {"levelInteractObjectives": 0x24},
     "StCdIntrFlag": {"D_8014619C": 0},
     "D_8001D7A8": {"D_8001D7AC": 4},
@@ -578,7 +659,7 @@ RUNTIME_FIELDS = {
     "particleWind": {"D_80136924": 4, "D_80136928": 8},
     "cosTable": {"windSin512": 8, "windCos512": 24},
     "mPointSrcLights": {"D_80136974": 4, "D_80136998": 40, "D_801369A0": 48},
-    "gWeaponInfo": {"contactClassParams": 4, "gWeaponSpriteInfo": 8, "D_8012F630": 12,
+    "gWeaponInfo": {**cas_link.FLASH, "itemRow9": 9 * 36, "contactClassParams": 4, "gWeaponSpriteInfo": 8, "D_8012F630": 12,
                     "D_80132B7C": 12, "sf_weaponAimTable_80132B7C": 12,
                     "bonesWeaponTable": 12, "playerWeaponActionReady": 12,
                     "statusTable": 12, "targetStatuses": 12, "gWeaponInfoFlags": 0x10,
@@ -586,13 +667,13 @@ RUNTIME_FIELDS = {
     "mLosOverride": {"D_8013845C": 3 * 4},
     "losWindowList": {"D_80139A18": 8},
     "gCobjDummySector_Gobj": {"D_80139C2C": 0x28},
-    "losAnimFace": {"contactMode": 0x14},
-    "gStringTable": {"gLevelCheckpointText": 8, "gLevelGameOverText": 32,
+    "losAnimFace": {"contactMode": 0x14, "contactModeBase": 8},
+    "gStringTable": {"contactStrings": 16, "gLevelCheckpointText": 8, "gLevelGameOverText": 32,
                      "D_8013C34C": 36, "D_8013C350": 40, "D_8013C354": 44,
                      "D_8013C358": 48, "D_80138590": 60, "D_80138594": 64,
                      "sniperTargetLabel": 64, "D_8013C36C": 68, "InitArray_8013C3B4": 35 * 4},
     "D_8013C3B8": {"InitArray_8013C450": 38 * 4},
-    "gCameraArray": {"D_80123666": 6, "contactList": 0x8C,
+    "gCameraArray": {"D_80123666": 6, "contactList": 0x8C, "specialContact": 0x1A2,
                      "gLevelSerial": 0x9C, "displayDrawMode": 3 * 480 + 6,
                      "displayOrderingTable": 3 * 480 + 0xA0, "gDisplayLevelType": 3 * 480 + 10,
                      "cameraView": 0x9C, "cameraSector": 416, "sf3_pause_second_camera": 3 * 480},
@@ -608,9 +689,16 @@ RUNTIME_FIELDS = {
     },
 }
 ALIASES = {
+    # INIT writes the 0x800 halfword read by the two threat comparisons.
+    "bossSafeThreshold": "sf_npc_threat_limit_8012260C",
+    "gNPCVisibilityRange": "npcVisibilityDistance",
+    # InterfaceUpdate's mode 5 passes the same interface to the strip update.
+    "iInterfaceModeFiveUpdate": "sf_func_80063224",
     "iCollisionGobjBasicUpdate_PathLegUpdate": "sf_func_80094670",
     "iObjectBeamSetLensFlare": "MultiPlayerLensFlare",
-
+    "D_801223A8": "sf3_player_no_fall_flag",
+    "gAddingObjectiveViaQuip": "D_80122314",
+    "sf_level_objective_msg_pending_80122314": "D_80122314",
     "sf3_friendly_word": "gFaceListPreparedCount",
     "initWord_80121A80": "sf3_infrared_active",
     "D_8012A574": "gPlayerInfo",
@@ -626,6 +714,33 @@ ALIASES = {
     "func_800F3BB4": "PopMatrix",
     "gFogDebugText": "lastMessage",
     "L_80062B00": "iAnimateFade",
+    "EGSDisplayStopMonitors": "EGSDisplayStopLevel",
+    "sf3_level_restart_first_call_view": "SysStopXA",
+    "sf3_level_restart_second_call_view": "ScriptFlush",
+    "sf3_level_contact_queue_view": "SysExeTickQueueTimer",
+    "sf3_level_objective_delay_call_view": "iLevelAddingObjectiveMsgDelayed",
+    "sf_sys_demo_flag_8011F684": "D_801223D4",
+    "mFadeGobjID": "gScriptedCamObjID",
+    "mFadeCameraFlag": "gScriptedCamActive",
+    "mStartCamID": "gScriptedCamPoint",
+    "gScriptedCamTime": "mScriptedCamInUse",
+    "gScriptedCamPending": "mSndListenAtCamera",
+    "sf_camera_fade_flag_8011f650": "mSndListenAtCamera",
+    "gPlayerFlags": "gGameOptionFlags",
+    "sub_8004B64C": "SniperShoot",
+    # EGSCameraSetReferenceAnim stores a reference at camera + 0x9c.
+    # PLAYERObjDispatch and GobjCollideLoop compare against this pointer.
+    "specialModel": "cameraView",
+    "D_8011F6CC": "D_8012241C",
+    "D_8012A64C": "gFlakJacketMarker",
+    "D_8012D88C": "gFlakJacketMarker",
+    "D_8011F14C": "mCurrentMarker",
+    "contactObjectInfo": "InitGlobal_80121BFC",
+    "func_800FB5B4": "strlen",
+    "D_801222EC": "gameObjectsModelInfo",
+    "gMissionFailedFar": "gMissionFailed",
+    "MenuCallee_800AA6AC": "TextUpdate",
+    "ssCmd08": "ssObjectiveOp",
     "radarBlinkPeriod": "ssScriptSelectedItem",
     "iEGSDisplayFogSortPass": "sf_func_80014054",
     "sf3_clock_callback_entry": "ServiceCallbacks",
@@ -687,7 +802,6 @@ ALIASES = {
     "sf3_unprepare_xa_call_view": "snd_UnprepareXA",
     "streamDisc": "gCurrentDisc",
     "gLanguage": "gCurrentDisc",
-    "D_801223A8": "sf3_player_no_fall_flag",
     "streamSuppressErrors": "gPlayerRadioFlag",
     "sf3_level_objective_delay_byte": "gPlayerRadioFlag",
     "sf_sys_alt_flag_copy_80121B7A": "titleFlagC_80121B7A",
@@ -711,7 +825,6 @@ ALIASES = {
     "mScriptedCamInUse_far": "mScriptedCamInUse",
     "mExciteShootFlag": "sf3_shooting_excite_byte",
     "mExciteConstant": "sf3_sound_excite_constant_word",
-    "D_801222EC": "generatorInfo",
     "generatorModelsReload": "gameObjectsModelInfo",
     "generatorInfosReload": "InitGlobal_80121BFC",
     "sf3_texture_origin": "POSITION",
@@ -860,6 +973,7 @@ for index, glyph in enumerate((
         "MiniQuote", "MiniComma", "MiniDash", "MiniUnderscore", "ButtonD", "ButtonU", "ButtonRL")):
     ALIASES[f"m{glyph}Coords"] = f"D_{0x80121F94 + 4*index:X}"
 POOLS = {
+    0x8010E20C: ("D_8010E20C", 0, 32),
     0x8015EC60: ("D_8015EC60", 0, 16),
     0x8010B634: ("gEGSMathIdentityMatrix", 32, 16),
     0x8010D45C: ("D_8010D45C", 0, 48),
@@ -867,21 +981,27 @@ POOLS = {
     0x8010D7A0: ("D_8010D7A0", 0, 16),
 }
 DATA_FIELDS = {
+    **cas_link.FIELDS,
+    # EdgeGobjInit copies the first 1,341 words. The remaining four
+    # vectors are read by iEdgeValidate and iFriendlyGobjHandleEdges.
+    "mEdgeDetectionInfo": {"D_80116B70": 0x14F4, "D_80116B80": 0x1504,
+                           "D_80116B90": 0x1514, "mEdgeConstrainInfo": 0x1524},
+    "peek": {"D_80117D74": 32},
     "cdError": {"D_80117DBC": 0x14},
     "D_80115FC8": {"initBuffer_80115FD8": 0x10},
     "mBarRGB": {"D_8010D16C": 4, "D_8010D170": 8, "D_8010D174": 12},
     "mCurrentMarker": {"sf_str_percent_d_80121e78": 4},
     "gInterface": {
         "sf3_radar_scale": 8, "RadarHorizontalScale": 8,
-        "InitGlobal_80117478": 0xC,
+        "InitGlobal_80117478": 0xC, "D_80117478": 0xC,
         "Sf3InterfaceGlobal0": 0xC, "Sf3InterfaceGlobal1": 0x10,
-        "D_80117688": 0x21C,
+        "D_80117680": 0x214, "D_80117688": 0x21C,
         "sf_mp_interface_801177dc": 0x370, "sf_mp_boxes_801177e0": 0x374,
         "sf_mp_frame_80117860": 0x3F4, "sf_mp_dividers_801178f0": 0x484, "sf_mp_ticks_80117910": 0x4A4,
     },
     "sdk_static_8011EA6C": {"D_8011EAC4": 88},
     "particleEffectTexture": {"D_80117AD8": 216},
-    "gMultiTextures": {"gHwayTexture_8011468C": 20, "gHwayTexture_801173E4": 20},
+    "gMultiTextures": {"D_801173F0": 32, "gHwayTexture_8011468C": 20, "gHwayTexture_801173E4": 20},
 }
 
 
@@ -949,6 +1069,27 @@ def switch_table(obj, row, data, linked):
     if not reloc:
         return None
     entries = list(struct.iter_unpack("<II", reloc["data"]))
+    if start == 0x8010E170:
+        raw, = [s["data"] for s in sections if s["name"] == ".rodata"]
+        path, = [u for u in data if u.get("address") == start and u["recovered"] and u["size"] == 16]
+        owner, = [u for u in data if u.get("address") == start + 16 and u["recovered"] and u["size"] == 28]
+        original, = [s for s in linked["sections"] if s["name"] == ".rdata"]
+        payload = original["data"]
+        if (row["address"] != 0x800B2B70 or row["size"] != 952 or len(raw) != 48
+                or original["address"] != start or not match_shared.rdata_matches(payload, row["rdata_sha256"])
+                or raw[:16] != b"\\%s\\NPC.HOG;1\0\0\0" or payload[:16] != raw[:16]
+                or path["symbol"] != "D_8010E170" or hashlib.sha256(raw[:16]).hexdigest() != path["target_sha256"]
+                or any(raw[44:] + payload[44:]) or [off for off, _ in entries] != list(range(16, 44, 4))
+                or hashlib.sha256(payload[16:44]).hexdigest() != owner["target_sha256"]):
+            raise ValueError("Incorrect ssModelOp string or switch")
+        for offset, info in entries:
+            symbol = obj["symbols"][info >> 8]
+            delta, = struct.unpack_from("<I", raw, offset)
+            if (info & 255 != 2 or symbol["type"] != 3 or sections[symbol["section"]]["name"] != ".text"
+                    or delta % 4 or delta >= row["size"]
+                    or struct.unpack_from("<I", payload, offset)[0] != row["address"] + delta):
+                raise ValueError("Incorrect ssModelOp case")
+        return Table(start + 16, 28, owner, owner["target_sha256"])
     if start == 0x8010D370:
         return menu_switches(obj, row, data, linked, entries)
     for i, (offset, info) in enumerate(entries):
@@ -1083,6 +1224,8 @@ def candidate(path, units, data=()):
     if pool:
         owner, delta, _ = POOLS[pool]
         imports[owner] = pool - delta
+    if table and table.start == 0x8010E180:
+        imports["D_8010E170"] = 0x8010E170
     export_data_fields(ordered, exports)
     return Object(path, section["name"], start, size, ordered, exports, imports, table, pool)
 
@@ -2351,7 +2494,7 @@ def closed(objects, resident, aliases=None, *, gp=GP):
             del active[key]
 
 
-def share_vector(data, shoff, elf, address):
+def share_vector(data, shoff, elf, address, *, model=False):
     """Retarget one local HI/LO pair to an external view, without touching .text."""
     sections = elf["sections"]
     indices = {s["name"]: i for i, s in enumerate(sections)}
@@ -2363,18 +2506,42 @@ def share_vector(data, shoff, elf, address):
     strings = sections[sym]["link"]
     names = sections[strings]["data"]
     external = struct.pack("<IIIBBH", len(names), 0, 0, 0x10, 0, 0)
-    for i, suffix in ((sym, external), (strings, f"pool_{address:X}\0".encode("ascii"))):
+    label = "D_8010E170" if model else f"pool_{address:X}"
+    for i, suffix in ((sym, external), (strings, (label + "\0").encode("ascii"))):
         payload = sections[i]["data"] + suffix
         struct.pack_into("<II", data, shoff + 40*i + 16, len(data), len(payload))
         data.extend(payload)
     rel = indices[".rel.text"]
     start, = struct.unpack_from("<I", data, shoff + 40*rel + 16)
     kinds = []
-    for i, (_, info) in enumerate(struct.iter_unpack("<II", sections[rel]["data"])):
+    sites = []
+    for i, (site, info) in enumerate(struct.iter_unpack("<II", sections[rel]["data"])):
         if info >> 8 == local:
             kinds.append(info & 255)
+            sites.append(site)
             struct.pack_into("<I", data, start + i*8 + 4, len(elf["symbols"]) << 8 | (info & 255))
-    if kinds != [5, 6]:
+    if model:
+        # Preserve the compiler's string-base and switch-base (+16) addends.
+        # Only the table moves within this ET_REL. The named string is already
+        # emitted by its own .rdata owner immediately before the seven cases.
+        text = sections[indices[".text"]]["data"]
+        if (sites != [0x44, 0x4C, 0x28C, 0x290] or kinds != [5, 6, 5, 6]
+                or [struct.unpack_from("<H", text, site)[0] for site in sites] != [0, 16, 0, 0]):
+            raise ValueError("Unexpected ssModelOp table and path references")
+        pos, = struct.unpack_from("<I", data, shoff + 40*ro + 16)
+        struct.pack_into("<II", data, shoff + 40*ro + 16, pos + 16, 28)
+        rel = indices[".rel.rodata"]
+        pos, = struct.unpack_from("<I", data, shoff + 40*rel + 16)
+        for i in range(7):
+            struct.pack_into("<I", data, pos + 8*i, 4*i)
+        return
+    if address == 0x8010E20C:
+        text = sections[indices[".text"]]["data"]
+        if (sites != [0x38, 0x3C, 0x278, 0x27C] or kinds != [5, 6, 5, 6]
+                or [struct.unpack_from("<I", text, site)[0] for site in sites] !=
+                [0x3C050000, 0x24A50000, 0x3C050000, 0x24A50010]):
+            raise ValueError("Unexpected iEdgeValidate constants")
+    elif kinds != [5, 6]:
         raise ValueError("Expected paired local vector references")
     struct.pack_into("<I", data, shoff + ro*40 + 20, 0)
 
@@ -2390,12 +2557,16 @@ def trimmed(obj):
     if obj.table:
         index, = [i for i, s in enumerate(sections) if s["name"] == ".rodata"]
         struct.pack_into("<I", data, shoff + index * 40 + 20, obj.table.size)
+    if obj.table and obj.table.start == 0x8010E180:
+        share_vector(data, shoff, elf, 0x8010E170, model=True)
     if obj.pool:
         share_vector(data, shoff, elf, obj.pool)
     return data
 
 
+INIT_CALLS = {role: row[2] for role, row in message_link.CALLS.items()}
 INIT_IMPORTS = {
+    **INIT_CALLS,
     "AnimateLoadingScreen": "AnimateLoadingScreen",
     "EGSAnimSimpleCreate": "EGSAnimSimpleCreate",
     "NPCDispatchInit": "NPCDispatchInit",
@@ -2404,12 +2575,32 @@ INIT_IMPORTS = {
     "InitFunction_0A790": "InitFunction_0A790",
 }
 INIT_ALIASES = {
+    "D_80122420": "gPlayerRadioFlag",
+    "InitFunction_0DEC0": "SniperGobjInit",
+    "menuDisplay": "gTextCamera",
     "D_80132B70": "gWeaponInfo",
     "func_80164624": "InitFunction_05CAC",
     "func_80166EAC": "InitFunction_08534",
     "D_80122042": "ssLinkedGobjA",
     "D_80122044": "ssLinkedGobjB",
     "func_8002DA48": "GAMESYS_CREATE_FRAME_WITH_HIERARCHY_AND_COPY_MATRIX",
+    "D_8010D168": "mBarRGB",
+    "func_8016B564": "InitFunction_0CBEC",
+    "func_8016829C": "iFinishGobjInit",
+    "gLevelSpecificFinishGobjInitCallback": "sf3_fog_object_event_hook",
+    "D_8002E7E4": "LevelTimerEndCallback",
+    "D_80091370": "SoundStartAmbientsAfterSOLM",
+    "D_80121BF8": "mMissionFailedMsgFlag",
+    "D_801222A8": "sf3_fog_object_event_hook",
+    "D_8012237C": "gSneakFailObjID",
+    "D_80122414": "sf3_level_timer_target_word",
+    "D_80122438": "gUsingSndBigFire",
+    "func_8005E1E4": "InterfaceStartCountdown",
+    "func_8007D5FC": "npcSetLevelAlert",
+    "func_8008B8D4": "DamageSetDamagedCallback",
+    "func_8008B8E4": "DamageSetDestroyedCallback",
+    "func_80091370": "SoundStartAmbientsAfterSOLM",
+    "func_801640B0": "FinishSettingUpGameObjects",
     "InitCallee_8009B464": "InitBxv",
     "InitCallee_8016946C": "PathSetupEX_NoMoveInfo",
     "InitCallee_8003AB20": "PathGetPoint",
@@ -2541,6 +2732,10 @@ LEVEL_ALIASES = {
         "sf3_fog_africa1_native_call": "CASRequestAction",
     },
     "AFRICA2": {
+        "africaSmokeActive": "D_801511B0", "africaTriggerCount": "D_801511AC",
+        "fixedShakeOrigin": "D_801511B4", "shakeOrigin": "D_80151158", "shakeParameters": "D_80151148",
+        "africaObjectInfo": "InitGlobal_80121BFC", "africaObjects": "InitGlobal_80121C00",
+        "firstCamera": "gPlayerCameraF8", "secondCamera": "sf3_pause_title_display", "isMultiplayer": "gMultiPlayerFlag",
         "sf3_fog_africa2_word_a": "D_801511AC",
         "sf3_fog_africa2_word_b": "D_801511B0",
         "sf3_fog_africa2_byte": "D_801511B4",
@@ -2548,6 +2743,7 @@ LEVEL_ALIASES = {
         "sf3_fog_africa2_shake": "D_80151168",
     },
     "ARENA1": {
+        **arena1_bindings.VIEWS,
         "losMaxDistance": "losEndPointZ",
         "sf3_fog_arena1_word_1188": "D_80151AD8",
         "sf3_fog_arena1_word_118C": "D_80151ADC",
@@ -2618,15 +2814,17 @@ def init_imports(main, init, resident, aliases, africa2=(), arena1=(), *, playba
     def exports(group):
         return {name: address for obj in group for name, address in obj.exports.items()}
 
+    requested = {name for obj in main for name in obj.imports}
+
     def imports(group):
         symbols = exports(group)
-        return {name: symbols[owner] for name, owner in INIT_IMPORTS.items() if owner in symbols}
+        return {name: symbols[owner] for name, owner in INIT_IMPORTS.items()
+                if owner in symbols and (name not in INIT_CALLS or name in requested)}
 
     edges = imports(init)
     if exports(africa2).get(BOULDER) == 0x80150998:
         edges["D_80150998"] = 0x80150998
-    if exports(arena1).get(ARENA_DAMAGE) == 0x80151680:
-        edges[ARENA_DAMAGE] = 0x80151680
+    edges.update(arena1_bindings.imports(exports(arena1)))
     while edges:
         group = closed(main, {**resident, **(playback or {}), **edges}, aliases)
         providers = {**resident, **exports(group)}
@@ -2634,10 +2832,11 @@ def init_imports(main, init, resident, aliases, africa2=(), arena1=(), *, playba
         runtime = {k: v[0] for k, v in OVERLAY_RUNTIME["INIT"].items()}
         linked = closed(init, {**providers, **runtime, **(level_entries or {})}, INIT_ALIASES)
         available = imports(linked)
-        if ARENA_DAMAGE in edges and "DamageExplosion" in providers:
-            arena = closed(arena1, providers, LEVEL_ALIASES["ARENA1"])
-            if exports(arena).get(ARENA_DAMAGE) == edges[ARENA_DAMAGE]:
-                available[ARENA_DAMAGE] = edges[ARENA_DAMAGE]
+        if arena1_bindings.IMPORTS.keys() & edges.keys():
+            views = (arena1_bindings.fields(arena1, providers)
+                     if arena1_bindings.CUE in edges or "sub_801515F4" in edges else {})
+            arena = closed(arena1, {**providers, **views}, LEVEL_ALIASES["ARENA1"])
+            available.update(arena1_bindings.imports(exports(arena), group))
         if "D_80150998" in edges and "gDispatchFunctions" in providers:
             providers.update({k: v for k, v in exports(linked).items() if k in AFRICA2_INIT})
             mission = closed(africa2, providers, LEVEL_ALIASES["AFRICA2"])
@@ -2811,6 +3010,8 @@ def title_storage(resident):
 
 
 def link(target, objects, resident, image, base, boundaries=None, *, gp=GP, module_storage=None):
+    if target == "JUNGLE3":
+        jungle3_bindings.check(objects)
     runtime = RUNTIME if target == "MAIN" else OVERLAY_RUNTIME.get(target, {})
     if target == "TITLE":
         runtime = title_storage(resident)
@@ -2823,20 +3024,36 @@ def link(target, objects, resident, image, base, boundaries=None, *, gp=GP, modu
     if target == "INIT":
         aliases = INIT_ALIASES
     definitions = runtime_symbols() if target == "MAIN" else {k: v[0] for k, v in runtime.items()}
+    if target == "ARENA1":
+        fields = arena1_bindings.FIELDS
+        definitions.update(arena1_bindings.fields(objects, resident))
     if target == "MOVIE":
         fields = {"movieCardEvents": movie_card_tables.FIELDS}
         definitions.update(movie_card_tables.fields(runtime))
     if target == "TITLE2":
         fields = standalone_link_bindings.TITLE2_FIELDS
         definitions.update(standalone_link_bindings.title2_fields(runtime))
+    if target == "TITLE":
+        views = title_save_fields.corners(target, objects, runtime)
+        fields = {**fields, **views}
+        for owner, parts in views.items():
+            definitions.update({n: runtime[owner][0] + offset for n, offset in parts.items()})
     if boundaries:
         definitions.update({name: value for name, (value, _) in boundaries.items()})
     providers = {**resident, **definitions}
     group = closed(objects, providers, aliases, gp=gp)
     # INIT literals are selected before solving the two-image callback cycle.
     inputs = objects if target == "INIT" else overlay_literals.independent_leaves(target, objects, group)
+    if target in ("TITLE", "TITLE2"):
+        inputs = title_leave.prepare(target, objects, inputs, runtime)
+        if target == "TITLE2":
+            inputs = title2_names.extract(objects, inputs)
     if inputs is not objects:
         group = closed(inputs, providers, aliases, gp=gp)
+    if target in ("TITLE", "TITLE2"):
+        group = title_leave.complete(group)
+    if target == "MAIN":
+        cas_link.check_group(group)
     if not group:
         return set(), {}
     folder = BUILD / target
@@ -2847,6 +3064,7 @@ def link(target, objects, resident, image, base, boundaries=None, *, gp=GP, modu
     # Import only the symbols consumed here. Check reverse edges against the final INIT link.
     used = {name for obj in group for name in obj.imports if name in resident}
     used.update(owner for owner in aliases.values() if owner in resident)
+    used.update(owner for owner in fields if owner in resident)
     lines = [f"{name} = {resident[name]:#x};" for name in sorted(used)]
     if not any("_gp" in obj.exports for obj in group):
         lines.append(f"_gp = {gp:#x};")
@@ -2871,6 +3089,8 @@ def link(target, objects, resident, image, base, boundaries=None, *, gp=GP, modu
         end = start + size
         lines.append(f".u{start:X} {start:#x} : SUBALIGN(1) "
                      f"{{ {path.relative_to(ROOT).as_posix()}({section}) }}")
+    if target in ("TITLE", "TITLE2") and "mTitleModeTable" in definitions:
+        lines.append(title_leave.assignment(target, definitions))
     for name, (address, size) in runtime.items():
         lines.append(f".bss.{name} {address:#x} (NOLOAD) : {{ {name} = .; . += {size}; }}")
     for owner, views in fields.items():
@@ -2924,12 +3144,13 @@ def link(target, objects, resident, image, base, boundaries=None, *, gp=GP, modu
             if (symbols[f"pool_{obj.pool:X}"] != obj.pool
                     or hashlib.sha256(owner["data"][delta:delta + length]).hexdigest() != obj.units[0]["rdata_sha256"]):
                 raise ValueError(f"Invalid shared constant: {obj.path}")
-    print(f"{target}: linked {len(group)}/{len(objects)} candidates, {len(names)} units")
+    print(f"{target}: linked {len(group)}/{len(inputs)} candidates, {len(names)} units")
     return names, {name: symbols[name] for name in definitions}
 
 
 def build(matches, keys, data, overlays, overlay_root, original=None, images=None):
     check_text_storage(original)
+    cas_link.verify_retail(original)
     if original is not None:
         check_hmd_lists(original)
         check_fog_records(original)
@@ -2970,7 +3191,10 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
     sdk, interface, replay = sdk_inputs(matches, keys, data, original)
     init_file, = [file for file in bases if Path(file).stem == "INIT"]
     init = inputs(init_file)
-    main = inputs("MAIN") + sdk
+    main = main_roles.qualify(inputs("MAIN") + sdk, BUILD / "roles")
+    main = pickup_link.qualify(main, RUNTIME, BUILD / "roles")
+    main = cas_link.qualify(main, RUNTIME, BUILD / "roles")
+    init = init_player_bindings.qualify(init, main, RUNTIME, BUILD / "roles")
     boundaries = load_boundaries(layout, images)
     movie_objects = inputs("BIN/MOVIE.OVL")
     playback = playback_imports(main, movie_objects)
@@ -2978,39 +3202,36 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
     possible = {**providers, **{k: v for obj in main for k, v in obj.exports.items()},
                 **{k: v[0] for k, v in OVERLAY_RUNTIME["INIT"].items()}}
     possible.update({k: possible[v] for k, v in {**ALIASES, **main_views(main)}.items() if v in possible})
+
     missions = {Path(file).stem: inputs(file) for file in bases if Path(file).stem in level_entry_link.BANKS}
-    check_mission_imports(main)
-    jungle3_bindings.check(missions["JUNGLE3"])
     entries = level_entry_link.candidates(init, missions)
-    aliases = {**ALIASES, **main_views(main)}
-
-    def solve(level_callbacks):
-        # Start with candidate exports to admit cycles. If any level drops out,
-        # solve again without the table, keeping existing independent literals.
-        selected = overlay_literals.independent_leaves(
-            "INIT", init, closed(init, {**possible, **level_callbacks}, INIT_ALIASES))
-        reverse = init_imports(main, selected, providers, aliases, missions["AFRICA2"], missions["ARENA1"],
-                               playback=playback, level_entries=level_callbacks)
-        reverse.update(playback)
-        return selected, reverse
-
     level_callbacks = dict(entries.values())
-    selected, reverse = solve(level_callbacks)
-    group = closed(main, {**providers, **reverse}, aliases)
-    available = {**providers, **{n: a for obj in group for n, a in obj.exports.items()}}
-    available.update({n: available[v] for n, v in aliases.items() if v in available})
-    runtime = {k: v[0] for k, v in OVERLAY_RUNTIME["INIT"].items()}
-    linked_init = closed(selected, {**available, **runtime, **level_callbacks}, INIT_ALIASES)
-    africa = {n: a for obj in linked_init for n, a in obj.exports.items() if n in AFRICA2_INIT}
-    banks = {}
-    for bank, objects in missions.items():
-        imports = {**available, **africa} if bank == "AFRICA2" else available
-        candidates = closed(objects, imports, LEVEL_ALIASES.get(bank))
-        banks[bank] = {n: a for obj in candidates for n, a in obj.exports.items()}
-    if not level_entry_link.imports(entries, banks):
-        level_callbacks = {}
-        selected, reverse = solve(level_callbacks)
-    init = selected
+    init = overlay_literals.independent_leaves("INIT", init, closed(init, {**possible, **level_callbacks}, INIT_ALIASES))
+    # These calls are cyclic. Admit only the actual bank's candidate
+    # exports and require them again after each final link below.
+    save = {"TITLE": ("sf3_save_screen_default", "TitleSaveScreen"),
+            "TITLE2": ("sf3_save_screen_selected", "Title2Function_09680")}
+    save_refs = {}
+    for bank, (role, target) in save.items():
+        caller, = [o for o in main if role in o.imports]
+        candidates = inputs(f"BIN/{bank}.OVL")
+        address = {"TITLE": 0x80156D78, "TITLE2": 0x80159FD0}[bank]
+        owner = message_link.entry(candidates, target, address, bank)
+        if (caller.exports.get("SysSaveScreen") != 0x8002C764
+                or caller.imports[role] != owner.exports[target] or owner.section != ".text"
+                or owner.start != owner.exports[target]):
+            raise ValueError(f"Incorrect save-screen call into {bank}")
+        save_refs[role] = owner.exports[target]
+        save_refs.update(title_animation_import(main, bank, candidates,
+                                                {k: v for o in candidates for k, v in o.exports.items()}))
+    message_link.check(main, init)
+    check_mission_imports(main)
+    arena1_bindings.check_main(main)
+    arena1_bindings.check(missions["ARENA1"], RUNTIME)
+    reverse = init_imports(main, init, providers, {**ALIASES, **main_views(main)},
+                           missions["AFRICA2"], missions["ARENA1"], playback={**playback, **save_refs}, level_entries=level_callbacks)
+    reverse.update(save_refs)
+    reverse.update(playback)
     names, resident = link("MAIN", main, {**interface, **reverse}, original, 0x80010000 - 2048, boundaries)
     required = set(SDK_REFERENCES).union(SDK_CALLS, *SDK_CALLS.values(), PADIF_DATA, PADIF_CALLS)
     required.update(CDREAD_DATA, CDREAD_CALLS, {"CdRead", "CdReadSync"})
@@ -3019,13 +3240,16 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
         required.update(tables)
     if not required <= (resident.keys() | interface.keys()):
         raise ValueError("Missing linked SDK provider")
+    first_main = names.copy()
     names.update(replay)
     resident.update(interface)
+    title_card_start.check_state(main, original)
     movie = {}
+    title_card = {}
+    mission_exports = {}
     title = {}
     init_exports = {}
-    mission_exports = {}
-    for file in sorted(bases, key=lambda key: key != init_file):
+    for file in sorted(bases, key=lambda key: (key != init_file, key != "BIN/MOVIE.OVL")):
         base = bases[file]
         image = images[file] if images is not None else None
         check_overlay_runtime(Path(file).stem, base, layout["files"][file]["sections"], image)
@@ -3037,6 +3261,9 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
         else:
             objects = missions[bank] if bank in missions else inputs(file)
         imports = {**resident, **level_callbacks} if bank == "INIT" else resident
+        if bank in ("TITLE", "TITLE2"):
+            objects = title_card_start.qualify(bank, objects, title_card)
+            imports = {**resident, **title_card}
         if bank == "AFRICA2":
             imports = {**resident, **{k: v for k, v in init_exports.items() if k in AFRICA2_INIT}}
         if file == "BIN/MOVIE.OVL":
@@ -3065,30 +3292,38 @@ def build(matches, keys, data, overlays, overlay_root, original=None, images=Non
                 raise ValueError("Missing MOVIE card event provider")
             check_playback_exports(playback, exports)
             movie = controller_import(main, {**extra, **exports})
-        if bank in missions:
-            mission_exports[bank] = exports
+            title_card = {"MemCardStart": (callbacks if image is None else exports)["MemCardStart"]}
         if bank in ("TITLE", "TITLE2"):
             title.update(title_animation_import(main, bank, objects, exports))
+            role, target = save[bank]
+            if exports.get(target) != save_refs[role]:
+                raise ValueError("Missing final title save-screen export")
+        if bank in missions:
+            mission_exports[bank] = exports
         if file == init_file:
             if any(exports.get(INIT_IMPORTS[k]) != v for k, v in reverse.items() if k in INIT_IMPORTS):
                 raise ValueError("MAIN import missing from final INIT link")
             init_exports = exports
         if bank == "AFRICA2" and "D_80150998" in reverse and exports.get(BOULDER) != reverse["D_80150998"]:
             raise ValueError("MAIN import missing from final AFRICA2 link")
-        if bank == "ARENA1" and ARENA_DAMAGE in reverse and exports.get(ARENA_DAMAGE) != reverse[ARENA_DAMAGE]:
-            raise ValueError("MAIN import missing from final ARENA1 link")
+        if bank == "ARENA1":
+            arena1_bindings.verify_final(reverse, exports)
         names.update(linked)
     if (level_entry_link.imports(entries, mission_exports) != level_callbacks
-            or ("D_8015E9C0" in init_exports) != bool(level_callbacks)):
-        raise ValueError("INIT callback table disagrees with final linked level banks")
+            or init_exports.get("D_8015E9C0") != 0x8015E9C0):
+        raise ValueError("INIT level callback table missing or using an unlinked bank")
     # Other overlays see only the first resident closure, never MOVIE's exports.
     if set(title) != {"AnimateTitleMode", "AnimateAltTitleMode"}:
         raise ValueError("Both title animation providers are required")
     final, exports = link("MAIN", main, {**interface, **reverse, **movie, **title},
                           original, 0x80010000 - 2048, boundaries)
+    message_link.verify_final(exports, init_exports)
     if (exports.get("EGSDeviceControllerInit") != 0x80021FF4
             or any(exports.get(k) != v for k, v in resident.items() if k not in interface)):
-        raise ValueError("Controller link lost resident providers")
+        raise ValueError("Final MAIN link lost resident providers")
+    if not first_main <= final or not {"core/SysPostMessage", "core/SysSaveScreen",
+            "main_data/data/gDispatchFunctions", "main_data/data/gameSysTable"} <= final:
+        raise ValueError("Incomplete final MAIN dispatch units")
     names.update(final)
     from link_bnr import link_modules
     names.update(link_modules(images, ROOT / "local/build", resident, init_exports))

@@ -13,7 +13,7 @@ typedef struct SfHeEdges {
     int32_t mode_a;
     int32_t mode_b;
     uint8_t pad_0c[24];
-    uint8_t *faces;
+    int32_t radius;
 } SfHeEdges;
 
 typedef struct SfHeEdge {
@@ -32,12 +32,12 @@ typedef struct SfHeGobj {
     uint8_t *bits;
 } SfHeGobj;
 
-extern uint8_t mEdgeConstrainInfo[];
+extern int32_t mEdgeConstrainInfo[4];
 extern void iEdgeListUpdateMovingEdgePositions(SfHeEdges *edges);
 extern SfHeEdge *iEdgeFind(SfHeGobj *gobj, uint8_t *friendly, SfHeEdges *edges);
 extern uint8_t iEdgeValidate(SfHeEdge *edge, uint8_t *friendly, SfHeEdges *edges);
-extern void CollisionGobj2ConstrainingEdge(SfHeGobj *gobj, uint8_t *faces, int32_t radius, uint8_t *info,
-                                           SfHeEdge *edge, uint8_t *edge_line, uint8_t *free_a,
+extern void CollisionGobj2ConstrainingEdge(uint8_t *gobj, int32_t radius, int32_t hand_radius, int32_t *info,
+                                           int32_t *edge, int32_t *edge_line, uint8_t *free_a,
                                            uint8_t *free_b, int32_t *box);
 extern uint8_t iEdgeCheckYRange(SfHeEdge *edge, int32_t *box, uint8_t *friendly, SfHeEdges *edges);
 
@@ -69,8 +69,8 @@ void iFriendlyGobjHandleEdges(SfHeGobj *gobj, uint8_t *friendly, SfHeEdges *edge
         return;
     }
     ok = 1;
-    CollisionGobj2ConstrainingEdge(gobj, edges->faces, iBitArrayTest(gobj->bits, 1) ? 24 : 12,
-                                   mEdgeConstrainInfo, edge, (uint8_t *)edge + 32, &free_a, &free_b, box);
+    CollisionGobj2ConstrainingEdge((uint8_t *)gobj, edges->radius, iBitArrayTest(gobj->bits, 1) ? 24 : 12,
+                                   mEdgeConstrainInfo, (int32_t *)edge, (int32_t *)((uint8_t *)edge + 32), &free_a, &free_b, box);
     if (gobj->bits[12] != 8) {
         ok = iEdgeCheckYRange(edge, box, friendly, edges);
     }

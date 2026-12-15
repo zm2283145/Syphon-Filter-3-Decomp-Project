@@ -25,7 +25,7 @@ class EdgeTaggedBitsTests(unittest.TestCase):
 #include <stdlib.h>
 #include "i_friendly_gobj_handle_edges.c"
 
-uint8_t mEdgeConstrainInfo[1];
+int32_t mEdgeConstrainInfo[4];
 static SfHeGobj *expected_gobj;
 static SfHeEdges *expected_edges;
 static SfHeEdge *expected_edge;
@@ -50,13 +50,14 @@ uint8_t iEdgeValidate(SfHeEdge *edge, uint8_t *friendly, SfHeEdges *edges)
     assert(edges == expected_edges && calls++ == 2);
     return 1;
 }
-void CollisionGobj2ConstrainingEdge(SfHeGobj *gobj, uint8_t *faces, int32_t radius,
-                                   uint8_t *info, SfHeEdge *edge, uint8_t *edge_line,
+void CollisionGobj2ConstrainingEdge(uint8_t *gobj, int32_t radius, int32_t hand_radius,
+                                   int32_t *info, int32_t *edge, int32_t *edge_line,
                                    uint8_t *free_a, uint8_t *free_b, int32_t *box)
 {
-    assert(gobj == expected_gobj && faces == expected_edges->faces);
-    assert(radius == expected_radius && info == mEdgeConstrainInfo);
-    assert(edge == expected_edge && edge_line == (uint8_t *)edge + 32);
+    assert(gobj == (uint8_t *)expected_gobj && radius == expected_edges->radius);
+    assert(radius == 0x12345678);
+    assert(hand_radius == expected_radius && info == mEdgeConstrainInfo);
+    assert(edge == (int32_t *)expected_edge && (uint8_t *)edge_line == (uint8_t *)edge + 32);
     assert(calls++ == 3 && box != NULL);
     *free_a = 1;
     *free_b = 1;
@@ -71,12 +72,12 @@ void probe(uint8_t *bits, int32_t tag, int32_t set)
     SfHeGobj gobj = {0};
     SfHeEdges edges = {0};
     SfHeEdge edge = {0};
-    uint8_t friendly[1], faces[1];
+    uint8_t friendly[1];
 
     assert(sizeof(uintptr_t) == 8 && (uintptr_t)bits > UINT32_MAX);
     assert(((uintptr_t)bits & 3) == 0 && tag >= 0 && tag <= 3);
     gobj.bits = bits + tag;
-    edges.faces = faces;
+    edges.radius = 0x12345678;
     edges.mode_any = -1;
     edge.flags = 0xA5A5A5A5u;
     expected_gobj = &gobj;

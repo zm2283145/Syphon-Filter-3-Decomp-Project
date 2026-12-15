@@ -569,6 +569,12 @@ EGSDisplaySortHMD:
 	sb	$zero, 3($t7)
 	j	.LEGSDisplaySortHMD_B844
 	addiu	$s4, $s4, 24
+
+# A second entry in this tracked assembly block. INIT PlayerInit calls
+# it twice to update texture-page and palette fields. The 72-byte loop matches both
+# SF2 prototype EGSDisplayFixupMPC bodies and ends at the next unit.
+	.globl	EGSDisplayFixupMPC
+EGSDisplayFixupMPC:
 	addiu	$t4, $a0, 36
 	lw	$t5, 8($a0)
 	sll	$a2, $a2, 0x6
@@ -588,4 +594,5 @@ EGSDisplaySortHMD:
 	addiu	$t5, $t5, -1
 	jr	$ra
 	nop
+	.size	EGSDisplayFixupMPC, .-EGSDisplayFixupMPC
 	.end	EGSDisplaySortHMD

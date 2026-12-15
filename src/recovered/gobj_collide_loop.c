@@ -61,7 +61,7 @@ void GobjCollideLoop(uint8_t *input)
     extern void GsSetProjection(int32_t);
     extern void EGSDisplaySetAlternateViewpoint(ContactFrame *);
     extern void InitBxv(uint8_t *);
-    extern void UpdateContact(uint8_t *, uint8_t *, uint32_t, uint32_t, uint32_t);
+    extern void iFaceListAddCollisionBox(uint8_t *, uint8_t *, uint32_t, uint32_t, uint32_t);
     extern int32_t ParticleFireGetRadius(int32_t);
     extern uint8_t CollisionHumanSphere2Cylinder(uint8_t *, int32_t, int32_t, uint8_t *);
     extern uint8_t CollisionHumanSphere2Box(uint8_t *, int32_t, int32_t, uint8_t *);
@@ -226,7 +226,7 @@ void GobjCollideLoop(uint8_t *input)
             {
                 register uint32_t restore __asm__("$17") = (uint8_t)replace;
                 __asm__("" : "=r"(restore) : "0"(restore));
-                UpdateContact(other, object, flags & 4, active, restore);
+                iFaceListAddCollisionBox(other, object, flags & 4, active, restore);
                 saved_replace = restore;
             }
             if ((uint8_t)grow) {

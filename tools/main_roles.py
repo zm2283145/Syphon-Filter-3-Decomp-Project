@@ -1,0 +1,59 @@
+"""Give ambiguous legacy external names a module-specific owner."""
+from dataclasses import replace
+import struct
+
+from bootstrap_matching import ROOT, linux_run
+from elf32 import read_elf
+
+
+ROWS = {
+    **{a: ("gWeaponInfo", "D_80132B7C", 0x80132B7C)
+       for a in (0x8003B488, 0x8003FD00, 0x8004B64C, 0x8004F2F8, 0x80066E58)},
+    0x800AC694: ("gWeaponInfo", "itemRow9", 0x80132CB4),
+    0x8008B910: ("gUseMsgs", "useMessageRow6", 0x8013C0D8),
+    0x800ACA10: ("gStringTable", "contactStrings", 0x8013C338),
+    0x800C5CD4: ("mPersistentText", "D_801220B8", 0x801220B8),
+}
+
+
+def relocations(elf, rename=None):
+    rename = rename or {}
+    return [(s["name"], p, t & 255, rename.get(n, n)) for s in elf["sections"] if s["type"] == 9
+            for p, t in struct.iter_unpack("<II", s["data"]) for n in [elf["symbols"][t >> 8]["name"]]]
+
+
+def qualify(objects, directory):
+    directory.mkdir(exist_ok=True, parents=True)
+    by_start = {o.start: o for o in objects}
+    for start, (old, new, address) in ROWS.items():
+        obj = by_start[start]
+        elf = read_elf(obj.path)
+        refs = [(p, t) for sec, p, t, n in relocations(elf) if n == old and sec == ".rel.text"]
+        if (obj.imports.get(old) != address or new in obj.imports or not refs or elf["type"] != 1
+                or any(s["section"] for s in elf["symbols"] if s["name"] == old)):
+            raise ValueError(f"Invalid external role for {start:#x}")
+        code, = [s["data"] for s in elf["sections"] if s["name"] == ".text"]
+        if old == "mPersistentText":
+            if refs != [(0xA0, 7)]:
+                raise ValueError("Incorrect scenery radius access")
+        else:
+            if [t for _, t in refs] != [5, 6] * (len(refs) // 2):
+                raise ValueError(f"Unexpected role relocations: {start:#x}")
+            bound = {"gUseMsgs": 0x8013C318, "gStringTable": 0x8013C3B8, "gWeaponInfo": 0x80133110}[old]
+            for p, kind in refs:
+                value, = struct.unpack_from("<H", code, p)
+                if (kind == 5 and value) or (kind == 6 and address + value >= bound):
+                    raise ValueError("Invalid field addend")
+        path = directory / f"role_{start:X}.o"
+        linux_run(["mipsel-linux-gnu-objcopy", "--redefine-sym", f"{old}={new}",
+                   obj.path.relative_to(ROOT).as_posix(), path.relative_to(ROOT).as_posix()])
+        final = read_elf(path)
+        def payload(e):
+            return {s["name"]: s["data"] for s in e["sections"] if s["flags"] & 2}
+        if (final["type"] != 1 or payload(elf) != payload(final)
+                or relocations(elf, {old: new}) != relocations(final)):
+            raise ValueError(f"Changed section content or relocation at {start:#x}")
+        refs = dict(obj.imports)
+        refs[new] = refs.pop(old)
+        by_start[start] = replace(obj, imports=refs, path=path)
+    return [by_start[o.start] for o in objects]

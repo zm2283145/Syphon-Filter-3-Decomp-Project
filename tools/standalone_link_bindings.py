@@ -1,5 +1,7 @@
 """Bank-local storage and symbol views for standalone link closures."""
 
+import title_save_fields
+
 # MAIN startup clears the whole multiplayer record, including the first
 # player's flags word that was previously allocated as its own runtime slot.
 MAIN_MP_RUNTIME = {"gMpGameInfo": (0x8012D6AC, 0xC4)}
@@ -14,6 +16,9 @@ RUNTIME = {
         "D_80158910": (0x80158910, 1200),
     },
     "TITLE2": {
+        "mNewMenu": (0x8015E580, 4),
+        # The cold save path pushes modes 0, 8, 13 and 2.
+        "mTitleModeStack": (0x8015E590, 4 * 4),
         "mFilenameLetters": (0x8015E0B8, 8 * 4),
         "mTitleSelectionCorners": (0x8015E2D8, 2 * 32),
         "mTitleSelection": (0x8015E5C0, 6 * 8),
@@ -34,6 +39,7 @@ RUNTIME = {
 # TITLE initializes these in the shared TITLE/TITLE2 allocation, beyond TITLE's
 # file bytes. Their upper bound is the linked INIT/heap origin, not the file end.
 TITLE_RUNTIME_TAIL = {
+    **title_save_fields.TAIL,
     "mTitleSelection": (0x8015E5C0, 6 * 8),
     "mData": (0x8015E5F0, 4),
     "D_8015E708": (0x8015E708, 156 * 4),
@@ -89,6 +95,8 @@ ALIASES = {
         "menuBase_80114920": "D_80117688",
     },
     "TITLE": {
+        "title_055E8": "iLeaveQuery",
+        **title_save_fields.VIEWS,
         "titleMode_8015741C": "D_8015741C",
         "TitleCallee_80064664": "InterfaceSetupBorder",
         "TitleCallee_80064858": "InterfaceSetupGrid",
@@ -98,11 +106,24 @@ ALIASES = {
         "MenuCallee_800F045C": "sprintf",
         "titleModeWord": "D_80157424",
         "mFilenameLettersDefault": "D_80150E70",
-        "mTitleModeStackDepth": "D_80157424",
+        "mCurItem": "D_80157424",
+        "mTitleModeDepth": "D_80157420",
+        "titleByte_80122358": "gLanguage",
+        "TitleCallee_80148240": "MemCardStart",
         "mCardSuccessCallback": "D_8015742C",
         "mCardFailedCallback": "D_80157430",
     },
     "TITLE2": {
+        "mMpPositions": "D_8015D12C",
+        "title2_07DAC": "iLeaveQuery",
+        "title2_07F44": "iLeaveTally",
+        "title2_07E3C": "Title2Function_07E3C",
+        "mMpArenasLoaded": "D_8015C790", "mMpPlayersLoaded": "D_8015C798",
+        "title2Word_8015C790": "D_8015C790", "title2Word_8015C798": "D_8015C798",
+        "Title2Callee_B654": "Title2Function_0B654",
+        "Title2Callee_B6E4": "Title2Function_0B6E4",
+        "MenuCallee_800A6BA0": "FlushAllStreamRequests",
+        "Title2Native_80026E94": "EGSFileClose",
         "Title2InterfaceBuffer": "gInterface",
         "Title2Native_80064664": "InterfaceSetupBorder",
         "TitleCallee_80064664": "InterfaceSetupBorder",
@@ -114,7 +135,9 @@ ALIASES = {
         "MenuCallee_800F3170": "sprintf",
         "titleModeWord": "D_8015CCD4",
         "mFilenameLettersDefault": "D_8015117C",
-        "mTitleModeStackDepth": "D_8015CCD4",
+        "mCurItem": "D_8015CCD4",
+        "mTitleModeStackDepth": "D_8015CCD0",
+        "TitleCallee_80148240": "MemCardStart",
         "mNameChars": "mFilenameLetters",
         "mNameText": "D_8015CC58",
         "mCardSuccessCallback": "D_8015CCDC",

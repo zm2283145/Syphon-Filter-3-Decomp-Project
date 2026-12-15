@@ -2,6 +2,7 @@
  * No SF1/SF2 source; written from the retail disassembly. The name is the
  * one the existing TITLE2 rows already link at 0x8015296C. */
 #include "sf2/recovered.h"
+#include "sf3/mp_game_info.h"
 
 typedef struct SfTitleModeDesc {
     void (*leave)(void);
@@ -12,21 +13,12 @@ extern SfTitleModeDesc mTitleModeTable[];
 extern int32_t mTitleMode;
 extern int32_t mNewMenu;
 extern int32_t mCurItem[2];
-extern int32_t mTitleMpMode[3];
+extern uint32_t D_8015D110, D_8015D114, D_8015D118[5];
 extern int32_t mMpPositions[2];
-typedef struct SfTitleMpPlayer {
-    char name[8];
-    unsigned int team : 8;
-    unsigned int ready : 1;
-    unsigned int unknown_bits : 23;
-    uint8_t unknown_0c[56];
-} SfTitleMpPlayer;
-
-extern SfTitleMpPlayer gMpGameInfo[];
 extern uint8_t gEOLMultiPlayerDone;
-extern char *D_8015C6BC;
-extern int32_t D_8015E2E8[4];
-extern int32_t D_8015E308[4];
+extern uint32_t D_8015C6BC[27];
+typedef struct { uint8_t unknown[16]; int32_t xy[4]; } TitleCorner;
+extern TitleCorner mTitleSelectionCorners[2];
 extern int32_t mTitleSelection[12];
 extern void iRemoveWindows(void);
 
@@ -43,17 +35,17 @@ void iTitleSetMode(int32_t mode)
         mCurItem[0] = 0;
     } else {
         int32_t *item = mCurItem;
-        SfTitleMpPlayer *player = gMpGameInfo;
+        SfMpPlayer *player = gMpGameInfo.player;
 
-        mTitleMpMode[1] = 2;
-        mTitleMpMode[0] = 0;
-        mTitleMpMode[2] = 3;
+        D_8015D114 = 2;
+        D_8015D110 = 0;
+        D_8015D118[0] = 3;
         i = 0;
     next_player:
-        player->ready = 0;
+        player->flags8 = 0;
         if (!gEOLMultiPlayerDone) {
-            player->team = 0;
-            strcpy(player->name, D_8015C6BC);
+            player->flags0 = 0;
+            strcpy((char *)player, (const char *)D_8015C6BC[0]);
         }
         *item++ = 0;
         mMpPositions[i] = 1;
@@ -66,14 +58,14 @@ void iTitleSetMode(int32_t mode)
     if (mode == 0) {
         int32_t j;
 
-        D_8015E2E8[3] = 0;
-        D_8015E2E8[2] = 0;
-        D_8015E2E8[1] = 0;
-        D_8015E2E8[0] = 0;
-        D_8015E308[3] = 0;
-        D_8015E308[2] = 0;
-        D_8015E308[1] = 0;
-        D_8015E308[0] = 0;
+        mTitleSelectionCorners[0].xy[3] = 0;
+        mTitleSelectionCorners[0].xy[2] = 0;
+        mTitleSelectionCorners[0].xy[1] = 0;
+        mTitleSelectionCorners[0].xy[0] = 0;
+        mTitleSelectionCorners[1].xy[3] = 0;
+        mTitleSelectionCorners[1].xy[2] = 0;
+        mTitleSelectionCorners[1].xy[1] = 0;
+        mTitleSelectionCorners[1].xy[0] = 0;
         for (j = 0; j < 6; j++) {
             mTitleSelection[j * 2] = mTitleSelection[j * 2 + 1] = 0;
         }

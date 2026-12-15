@@ -8,7 +8,7 @@ void EdgeGobjUpdateBeforeCollision(uint8_t *gobj)
     typedef struct SfEdgeWork {
         uint8_t pad_000[1780];
         SfEdgeVec pos_6f4;
-        uint8_t dir_704[16];
+        int32_t dir_704[4];
         int32_t vel_714[4];
         SfEdgeVec ref_724;
         SfEdgeVec hand0_734;
@@ -16,7 +16,7 @@ void EdgeGobjUpdateBeforeCollision(uint8_t *gobj)
         uint8_t *anim_754;
     } SfEdgeWork;
     extern int32_t FriendlyGobjGetReferenceY(uint8_t *gobj, int32_t mode);
-    extern void JoystickGobjGetIntendedClimbDir(uint8_t *gobj, uint8_t *dir, int32_t mode);
+    extern void JoystickGobjGetIntendedClimbDir(uint8_t *gobj, int32_t *dir, uint8_t mode);
     extern void iEdgeGobjFindFloorEdgesAndPutUpFakePolys(uint8_t *gobj, SfEdgeWork *work);
     uint8_t *base = *(uint8_t **)(*(uint8_t **)(gobj + 32) + 288);
     SfEdgeWork *work = (SfEdgeWork *)(base + 12532);

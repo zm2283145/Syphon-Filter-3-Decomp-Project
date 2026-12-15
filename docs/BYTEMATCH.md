@@ -70,8 +70,61 @@ at `0x8010D45C`, including its terminator and without duplicate data credit.
 `SysInit` and `SysPostMessage` establish the queue header and 100 28-byte
 slots. Other new NOLOAD storage covers the system index and table pointer,
 two players' controller records, the bank pointer used by `SysInitSound`
-and `GlSectorInfo` in `gte_los_loop.c`. Queue storage alone does not link
-`SysPostMessage`: both dispatch tables still need their callback providers.
+and `GlSectorInfo` in `gte_los_loop.c`. The US link now includes both dispatch tables and the
+INIT callback that posts back to MAIN.
+
+### Message dispatch and selected banks
+
+The US build gains 242,944 code bytes and 6,988 initialized data bytes
+compared with `93caac7c`. The 529 newly complete units include 200,520
+bytes of MAIN code, 42,424 bytes of overlay code, 5,772 bytes of MAIN
+data and 1,216 bytes of INIT data. No previously complete units dropped.
+The partial links cover 927,076 of 1,150,036 code bytes and 100,644 of
+262,930 data bytes. Boot and gameplay remain unverified.
+
+`tools/message_link.py` checks the original relocations. At
+`0x8002B608`, `SysPostMessage` reads `sysTable` and `gDispatchFunctions`.
+`GameSysTableHook` addresses the game rows 24 bytes into the system
+table object. The pointer at object offset 40 relocates to INIT's
+`InitFunction_0A790`. Its call at offset 204 returns to `SysPostMessage`.
+Six additional calls must reach actual INIT functions, including both
+paths used by resident `RELOC_OBJ_SCEN`. The inherited scenery module
+still receives no native credit.
+
+The first MAIN link admits candidate imports to close this cycle.
+Each final bank must supply its own providers. INIT's 39 callback words
+must select the linked entries in GENERIC, AFRICA1, AFRICA2, JUNGLE3
+and ARENA1. A single wrong relocation invalidates the table, even when
+two functions have the same address. ARENA1's result callback chain and
+the multiplayer gates on MAIN calls are checked separately. The final
+MAIN link must preserve every unit in the first link.
+
+The assembly block containing `EGSDisplaySortHMD` exports its existing
+72-byte `EGSDisplayFixupMPC` tail to INIT. This creates no new code unit.
+The model script operation retains the compiled string and all seven
+local switch relocations. Its shared path has a single data owner.
+
+### Animation callbacks and edge handling
+
+The 23 action callbacks start at `gCASFuncList + 12` and the last
+three occupy the first 12 bytes of `gCASAnimCBList`. The 38 frame-list
+pointers start 12 bytes into that second object and end in the first
+16 bytes of `D_80115FC8`. The next word points to an animation filename.
+All 167 frame callbacks require relocations to linked functions. The
+jump-up preparation callback calls the foot callback, so the old shared
+label needs separate resolutions in the list and the caller. Slot 30
+selects the frame-1 entry at `0x80110F5C` in the US file. The packed
+action and animation indices serve as evidence and add no data credit.
+
+`EdgeGobjInit` copies the first 1,341 words of `mEdgeDetectionInfo`.
+The last four vectors serve the edge validator and constraint solver.
+The validator uses both constant vectors at `0x8010E20C` and
+`0x8010E21C` from the existing read-only data owner. The floor face,
+four vertices, flag, edge probes, matrix and temporary face occupy
+runtime storage. Both callers of `JoystickGobjGetIntendedClimbDir`
+supply a four-word direction output at offset 14,328 in the work area.
+
+### Other MAIN bindings
 
 MAIN can bind a `D_XXXXXXXX` import to a named data export or vice versa
 only when the address in that label is both the beginning of the recovered
@@ -335,8 +388,8 @@ which calls MAIN's `LevelGetPathInfo` and `MovementGobjBasicInit`.
 
 INIT's `.HAN` and other file-name literals come from relocation-free
 declarations in the compiled read-only object. They can supply callers
-such as `LevelCreateGOBJ` without crediting the unresolved level callback
-table in the same object. The subobjective reader's two 256-byte buffers
+such as `LevelCreateGOBJ` independently of the callback table. The full
+table now links through the five verified bank entries. The subobjective reader's two 256-byte buffers
 end at `0x8012B1E0`, bounding the `0x378`-byte objective record. The INIT
 interaction counter addresses this record at `+0x24`, matching the count,
 type and message offsets used by MAIN. The multiplayer flags likewise
@@ -388,19 +441,18 @@ These runtime definitions contribute no initialized data credit.
 `SaveClearData` clears 6,864, 176 and 8,624 bytes. `SaveMemoryCardLoaded`
 independently copies 39 start-of-level slots of 44 words, one player slot
 of 44 words and 2,156 level words into those same three buffers. These
-definitions link the save preparation and end-of-level code, not the full
-restore path. MAIN's `gameSysTable` record 1 points to INIT at file offset
+definitions support the save and restore paths, including
+`SaveRestoreContinue`. MAIN's `gameSysTable` record 1 points to INIT at file offset
 `0xA918` (`InitFunction_0A790`), which calls MAIN's `SysPostMessage`.
 The linker removes unavailable INIT providers and their MAIN dependents
 until both sides agree, then checks imports against the separate linked
 images. This resolves the particle floor dispatch call to `VIRTUALObjInit`
-and the stream callback comparison against `AckVram`. The `SysPostMessage`
-cycle still lacks providers. INIT exports are not passed on as resident
+and the stream callback comparison against `AckVram`. INIT exports are not passed on as resident
 MAIN symbols to other overlays. INIT's `InitMasters` and `FindMasterAnim`
 use two MAIN pointer slots and the actual halfword count. Resolving the
 allocator, registration, box and cache calls also links `EGSAnimSimpleCreate`
 back to MAIN's `GameCameraCreateScrimAnim`. The `NPCDispatchInit` edge
-still requires a complete `LevelCreateGOBJ` link.
+also resolves through the complete `LevelCreateGOBJ` link.
 
 The LIBCD BIOS check relocates the original `.data` and compares the 792
 bytes from `CD_cbsync` through the end of `CD_intstr` with retail. The
@@ -415,7 +467,7 @@ exports. For instance, `0x801511AC` is an AFRICA2 state word but also a
 TITLE2 string. Only AFRICA2's definition can satisfy its clear routine.
 The AFRICA1 callback uses MAIN's continue flag, first player and
 `CASRequestAction`. None of these local definitions are shared between
-missions or used to fill INIT's loading table.
+missions. Only the selected entry points supply INIT's loading table.
 
 MAIN class 112 is the single `R_MIPS_32` at `gDispatchFunctions + 448`.
 Only AFRICA2's boulder handler can supply it. The linker closes that cycle
@@ -453,8 +505,8 @@ The linker checks each call relocation, requires a matching MOVIE text
 owner and checks the final MOVIE exports. The seventh argument to
 `MovieOpen` supplies ring-buffer space at the heap origin, immediately
 after TITLE2. MENU and MENU2 occupy the same cache but cannot supply
-the playback calls. The larger `SysPostMessage` cycle still holds the
-start and stop routines. `MoviePlayNextFrame` has no reverse import.
+the playback calls. Both playback paths and `MoviePlayNextFrame` now
+link with their resident dependencies.
 
 ### INIT object setup
 
@@ -465,7 +517,7 @@ target and the combined retail call must agree. The object-info table
 indexes 76-byte records through the pointer at `0x80121BFC`. Its neighbor
 at `0x80121C00` points to the object-pointer array. INIT's loading-screen
 buffers occupy uncredited runtime storage. `AnimateLoadingScreen` shares
-a compilation unit with `LevelSpecificInit` and remains incomplete.
+a compilation unit with `LevelSpecificInit`. Both now link.
 
 The two menu banks each call their own `iMenuDeleteSlider` through
 `MenuCallee_30C8`. MENU calls `0x80148604` and MENU2 calls `0x801485A4`.
@@ -502,8 +554,7 @@ MOVIE uses a single compiled 824-byte read-only object. Its 51 accept,
 23 read and 23 write callback pointers must agree with the corresponding
 compiled C or original SDK switch destinations. The memory card paths add
 21 linked functions (7,968 bytes). The five retained decoder exports add
-1,232 bytes. These changes leave MoviePlayNextFrame waiting for the
-resident SysStopMovie dependency.
+1,232 bytes. The resident `SysStopMovie` dependency now resolves.
 
 ### MOVIE memory card events
 
@@ -514,7 +565,23 @@ and requires the resulting MOVIE exports. Its three SDK BSS allocations
 add no data credit. The public replay checks the same function inventory
 against the SDK manifest and uses the existing verified spans.
 
-### Title animation dispatch
+### Title save and animation dispatch
+
+State 4 loads the selected title bank and retains or loads MOVIE in
+the texture cache. `SysSaveScreen` calls TITLE at `0x80156D78` or
+TITLE2 at `0x80159FD0`. Both title startup routines call MOVIE's
+`MemCardStart`. No other cache overlay can provide that import.
+TITLE2's save function now compiles separately. The eight alignment
+bytes at each split boundary stay uncredited.
+
+The two mode tables have different shapes. The linker retains all
+leave fields, including their original callback relocations. On
+TITLE's initial mode 16 the load reaches the first cleared packet word.
+TITLE2 has a seventeenth row. The cold save paths demonstrate three
+and four stack entries respectively. These are minimum observed
+extents. TITLE2's 27 multiplayer and 12 single-player name pointers
+must reference the original strings in order. These field and string
+views carry no separate unit credit.
 
 The US loader and iAnimateTitle use the same selection byte. The link checks
 the two overlay names, the loader branches and the dispatch instructions.
@@ -559,10 +626,13 @@ the reservation, not the original declaration or a limit checked by the game.
 
 `LevelLoadHMD` indexes 165 common and 20 additional block pointers. The
 two name-list terminators bound one shared runtime range ending at
-`gMpGameInfo`. The NPC use lists and shared pickups are views inside
-that range, not extra allocations. The common HOG handle also occupies
-the second carryover word. These are address overlaps, not a claim about
-the original declarations or when the game reuses the storage.
+`gMpGameInfo`. Pickup and use-list address calculations derive
+from the player base with signed offsets. The nonplayer path selects
+one stride before the first player field. The second player path adds
+two strides to that biased address. These accesses overlap the HMD
+range without establishing additional objects there. INIT's two
+attachment arrays likewise retain the original one-based indexing
+through a negative four-byte relocation addend.
 
 AFRICA2 smoke calls MAIN's `ParticleSmoke`. Its texture lookup uses the
 sprite pointer at `gMultiTextures + 20`, which is available only when

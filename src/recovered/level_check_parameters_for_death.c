@@ -15,7 +15,7 @@ void LevelCheckParametersForDeath(int16_t *gobj, int32_t type, uint8_t param)
     extern SfLevelObjectives mLevelObjectives;
     extern uint8_t *gObjectives;
     extern uint8_t gLevelAlerted;
-    extern void LevelMissionFailed(int16_t objective, int32_t a, int32_t b);
+    extern void LevelMissionFailed(int16_t objective, int32_t a, uint8_t secondary);
     int32_t refID;
     int32_t i;
     int32_t count;

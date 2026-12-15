@@ -5982,7 +5982,7 @@
       "compiler": "gcc-2.7.2-psx",
       "assembler_flags": [],
       "linker_symbols": {
-        "iFriendlyGobjPrepareEdges": "0x80051F50",
+        "JoystickGobjGetIntendedClimbDir": "0x80051F50",
         "FriendlyGobjGetReferenceY": "0x800AC2C4",
         "iFriendlyLinkUpEdges": "0x800BCE20",
         "iFriendlyGobjClassifyEdge": "0x800BD298",
@@ -5995,7 +5995,7 @@
       },
       "rdata_address": "0x8010E22C",
       "rdata_sha256": "336146b70873f23f2d451596f8dfd5692bba1d5eff6fcff7b5d8357bad8de1b2",
-      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iFriendlyGobjEdgeProcess: name from the SF2 prototype SYPHON.MAP (SF2 0x800B7E08, 912 bytes, same callees: FriendlyGobjGetReferenceY, iFriendlyLinkUpEdges, iFriendlyGobjClassifyEdge, iFriendlyGobjHandleEdges*); mode switch uses the jump table at 0x8010E22C (first 80 bytes). iFriendlyGobjPrepareEdges (0x80051F50) is a guessed name. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail.",
+      "source_provenance": "Decompiled for SF3 from retail bytes (no SF2 matched source). iFriendlyGobjEdgeProcess: name from the SF2 prototype SYPHON.MAP (SF2 0x800B7E08, 912 bytes, same callees: FriendlyGobjGetReferenceY, iFriendlyLinkUpEdges, iFriendlyGobjClassifyEdge, iFriendlyGobjHandleEdges*); mode switch uses the jump table at 0x8010E22C (first 80 bytes). JoystickGobjGetIntendedClimbDir (0x80051F50) is a guessed name. Compiler gcc-2.7.2-psx. Whole function rebuilds byte-exact against SF3 retail.",
       "unowned_alignment_pad": {"bytes": 8}
     },
     {
@@ -11892,7 +11892,7 @@
       "linker_symbols": {
         "gObjectives": "0x801222C0",
         "LevelObjectiveAdd": "0x8002F1D8",
-        "LevelObjectiveComplete": "0x8002E528",
+        "LevelMissionFailed": "0x8002E528",
         "LevelObjectiveFail": "0x8002E9F4"
       },
       "source_provenance": "Own SF3 C reconstruction of an SF3-specific routine with no SF2/SF1 prototype MAP counterpart; the function name is a best guess in engine style. Whole function rebuilds byte-exact against SF3 retail.",
@@ -11909,7 +11909,7 @@
       "assembler_flags": [],
       "linker_symbols": {
         "gObjectives": "0x801222C0",
-        "LevelObjectiveComplete": "0x8002E528"
+        "LevelMissionFailed": "0x8002E528"
       },
       "source_provenance": "Own SF3 C reconstruction of an SF3-specific routine with no SF2/SF1 prototype MAP counterpart; the function name is a best guess in engine style. Whole function rebuilds byte-exact against SF3 retail.",
       "unowned_alignment_pad": {"bytes": 8}
@@ -58148,7 +58148,7 @@
         "InitBxv": "0x8009B464",
         "ParticleFireGetRadius": "0x80072D78",
         "SysPostMessage": "0x8002B608",
-        "UpdateContact": "0x8009DA98",
+        "iFaceListAddCollisionBox": "0x8009DA98",
         "_gp": "0x80121938",
         "contactClassParams": "0x80132B74",
         "contactDirX": "0x80139CD0",
@@ -58176,7 +58176,7 @@
       "target_sha256": "c33019260bba5fc92e7567bef778323e0806e9d4cd75f610d8c125a7dbf0d2c4",
       "source_project": "sf2",
       "source_commit": "c7c3889",
-      "name_source": "SF2 SYPHON.MAP name; SF3 body is the SF2 GobjCollideLoop (SF2 0x8009C044, 1,864 bytes) plus the SF3 level-11 skip, normalized shape 0.90; same callers/callees (UpdateContact, CollisionHumanSphere2Box/Cylinder, ParticleFireGetRadius).",
+      "name_source": "SF2 SYPHON.MAP name; SF3 body is the SF2 GobjCollideLoop (SF2 0x8009C044, 1,864 bytes) plus the SF3 level-11 skip, normalized shape 0.90; same callers/callees (iFaceListAddCollisionBox, CollisionHumanSphere2Box/Cylinder, ParticleFireGetRadius).",
       "source_provenance": "Adapted from MIT SF2 main c7c3889 src/recovered/gobj_collide_loop.c (heavily forced SF2 form). SF3 retail adds a level-11 (sf_level_index_8012E2C4) skip of the gobj whose id equals D_80122046, re-derives gameObjectsInfo[other->id] in the replace path and reads the player record at +288. FORCED per owner rule 2026-12-13: natural C (all bindings/barriers removed) is 1,912 bytes and 415 words off. No inline asm instructions. Restricted match_shared build EXACT.",
       "forced_match": [
         "register variable bindings (12, two renumbered for SF3)",

@@ -20,7 +20,7 @@ void CAMERAObjDispatch(uint8_t *message)
             bits_ = (uint32_t *)((uint32_t)bits_ & ~3u); \
         } \
         word_ = index_ >> 5; \
-        mask_ = 1 << (index_ & 0x1f); \
+        mask_ = 1u << (index_ & 0x1f); \
         (bits_[word_] & mask_) != 0; \
     })
 #define NEAR(a, b) ((a) - (b) >= -1 && (a) - (b) <= 1)
@@ -148,7 +148,10 @@ void CAMERAObjDispatch(uint8_t *message)
         ref = infos[gobj->id].ref;
         if (ref == -1 || infos[ref].type == 0x4C) {
             other = infos[gobj->id].other;
-            if (infos[ref].type == 0x4C) {
+            /* Retail also reads the type byte for the -1 sentinel. That
+               byte precedes the info array in the loaded world image. */
+            if (*(uint8_t *)((uintptr_t)infos + (uint32_t)ref * sizeof(*infos)
+                             + offsetof(SfCoInfo, type)) == 0x4C) {
                 gobj->partner = ref;
             }
             if (other != -1) {

@@ -2,7 +2,7 @@
 /* Ported from SF2 src/recovered/sf2_i_level_adding_objective_msg_delayed.c; names from the SF2 SYPHON.MAP. */
 #include <stddef.h>
 
-void iLevelAddingObjectiveMsgDelayed(void)
+void iLevelAddingObjectiveMsgDelayed(uint32_t unused)
 {
     extern int gStringTable[];
     extern int InterfaceMessage(int, int, int);
