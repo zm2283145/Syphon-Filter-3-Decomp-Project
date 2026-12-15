@@ -3,7 +3,7 @@
 > **CI status (2026-12-13, owner decision):** the regional jobs in `.github/workflows/bytematch.yml` run only on
 > manual `workflow_dispatch`. Push and pull-request runs skip them so work can focus on the US version. To re-enable, remove the `if:` line on the `regional` job.
 
-The December 14 PAL reports include MAIN code and data, overlay code and
+The PAL reports include MAIN code and data, overlay code and
 data, and all 19 scripts in each language. Each release has its own category
 totals. See [Current status](#current-status) for the measured byte counts.
 
@@ -255,7 +255,7 @@ gp-relative immediates. This comparison is research only and earns no credit.
   `EGSDisplayAddMovie` (240) and `EGSDisplayDeleteMovie` (254). They also include
   single-constant timing/height edits, the boot path string, and a new 104-byte
   wait loop at `0x8002300C` that polls `GetRCnt(RCntCNT1)` for 250·N
-  horizontal blanks (PAL frame pacing; name not established). That loop pulls
+  horizontal blanks. The C reconstruction calls this loop `palWaitForScanlines`. It pulls
   the SDK `GetRCnt` into the link, so the root-counter module moves.
 * **PAL-F/G/I/S**: the PAL-E changes, plus localisation changes in the HUD and
   interface text layout (`0x80059000`-`0x80064FFF`) and in the text system
@@ -316,6 +316,19 @@ checks the report totals and provenance, then uploads one
 `<VERSION>_report` artifact per version. The job is `continue-on-error` so it
 never blocks the US report.
 
+## PAL executable differences
+
+The English build needs PAL-specific display and timing code even where it
+shares US assets. The display path uses 255 lines, selects the PAL video
+mode and adjusts the display rectangle. The frame loop records `VSync(1)`.
+The display sorter uses the separate scanline wait routine, whose native call
+targets the 56-byte `GetRCnt` export in the regional LIBAPI counter module.
+Both the call and the linked library object were verified in every build.
+
+The 192-byte `ParticleUpdateGlass` layout includes an 80-byte entry, a 96-byte
+runtime slot and a 16-byte return. The regional linker verifies the entire
+layout. Only the entry and return count as code.
+
 ## Current status
 
 These counts measure exact byte matches. They do not measure a full executable link.
@@ -324,26 +337,20 @@ bytes of level overlay code. Script bytes are already included in data.
 
 | Version | MAIN code | Overlay code | Combined code | Data | Script bytes |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `SCES_036.97_MAIN` | 830,868 / 846,720 | 231,276 / 303,684 | 92.33% | 262,794 / 262,938 | 145,916 |
-| `SCES_036.98_MAIN` | 786,356 / 846,156 | 210,044 / 303,684 | 86.66% | 261,830 / 261,974 | 145,060 |
-| `SCES_036.99_MAIN` | 785,760 / 845,740 | 210,044 / 303,684 | 86.64% | 262,130 / 262,274 | 145,364 |
-| `SCES_037.00_MAIN` | 786,356 / 846,156 | 213,460 / 303,684 | 86.95% | 261,802 / 261,946 | 145,032 |
-| `SCES_037.01_MAIN` | 786,560 / 846,156 | 210,044 / 303,684 | 86.67% | 261,770 / 261,914 | 145,000 |
+| `SCES_036.97_MAIN` | 846,720 / 846,720 | 231,276 / 303,684 | 93.71% | 262,794 / 262,938 | 145,916 |
+| `SCES_036.98_MAIN` | 798,516 / 846,156 | 210,044 / 303,684 | 87.71% | 261,830 / 261,974 | 145,060 |
+| `SCES_036.99_MAIN` | 797,920 / 845,740 | 210,044 / 303,684 | 87.69% | 262,130 / 262,274 | 145,364 |
+| `SCES_037.00_MAIN` | 798,516 / 846,156 | 213,460 / 303,684 | 88.01% | 261,802 / 261,946 | 145,032 |
+| `SCES_037.01_MAIN` | 798,720 / 846,156 | 210,044 / 303,684 | 87.73% | 261,770 / 261,914 | 145,000 |
 
 
 The functions listed under `not_verified` include US originals for which a
 regional variant may already have matched. Use the matched intervals to
 measure outstanding bytes. A name in that list alone does not establish a gap.
 
-Region-specific C (`regional/sources.json`):
-
-* `EGSDisplayAddMovie`: `regional/src/pal/display_add_movie.c`, versions SCES_036.97_MAIN, SCES_036.98_MAIN, SCES_036.99_MAIN, SCES_037.00_MAIN, SCES_037.01_MAIN
-* `EGSDisplayDeleteMovie`: `regional/src/pal/delete_movie.c`, versions SCES_036.97_MAIN, SCES_036.98_MAIN, SCES_036.99_MAIN, SCES_037.00_MAIN, SCES_037.01_MAIN
-* `TextSetWindowMini`: `regional/src/pal_lang/text_window_mini.c`, versions SCES_036.98_MAIN, SCES_036.99_MAIN, SCES_037.00_MAIN, SCES_037.01_MAIN
-* `iSubtitle`: `regional/src/pal_lang/subtitle_internal.c`, versions SCES_036.98_MAIN, SCES_036.99_MAIN, SCES_037.00_MAIN, SCES_037.01_MAIN
-
-Each listed US routine that is not reproduced differs in that build. Where a region-specific
-routine of the same name is verified, the region-specific C replaces it for that build.
+The regional source manifest lists the English variants and their candidate
+builds. The corresponding function ledger records which variants rebuilt
+exactly in each language. The PAL-only wait routine has no US counterpart.
 
 Mapping `ARENA1.OVL` entry 10 adds `0x30..0x10AC` (4,220 bytes) to each denominator.
 The TITLE `iLoadTitleSprites` table binds six string pointers verified against their US

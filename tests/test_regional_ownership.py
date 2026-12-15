@@ -57,3 +57,27 @@ class RegionalOwnershipTests(unittest.TestCase):
                 self.assertEqual(len({r["name"] for r, _, _ in scripts}), 19)
                 hashes.add(tuple(r["target_sha256"] for r, _, _ in scripts))
         self.assertEqual(len(hashes), 5)
+
+    def test_english_main_coverage_uses_disjoint_intervals(self):
+        version, = report.select(["SCES_036.97_MAIN"])
+        rows = report.ledger_for(version)["functions"] + report.regional_sdk.rows(version)
+        spans = [(int(r["address"], 16), int(r["address"], 16) + r["size"]) for r in rows]
+        cursor = int(version["code_start"], 16)
+        for start, end in sorted(spans + exclusions(version)):
+            self.assertEqual(cursor, start)
+            self.assertGreater(end, start)
+            cursor = end
+        self.assertEqual(cursor, int(version["code_end_exclusive"], 16))
+        self.assertEqual(sum(end - start for start, end in spans), 846720)
+
+    def test_scanline_wait_uses_the_regional_counter_export(self):
+        for version in report.select(None):
+            rows = report.ledger_for(version)["functions"] + report.regional_sdk.rows(version)
+            by_name = {r["name"]: r for r in rows}
+            wait = by_name["palWaitForScanlines"]
+            self.assertIsNone(wait["us_address"])
+            self.assertFalse(wait["bytes_identical_to_us"])
+            self.assertEqual(int(wait["group_linker_symbols"]["GetRCnt"], 16),
+                             int(by_name["GetRCnt"]["address"], 16))
+            self.assertEqual(by_name["ParticleUpdateGlass"]["size"], 80)
+            self.assertEqual(by_name["ParticleUpdateGlassReturn"]["size"], 16)

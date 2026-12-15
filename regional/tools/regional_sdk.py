@@ -47,6 +47,14 @@ def rows(b, retail=None):
         else:
             row["source_path"] = "regional/sdk/" + b["version"] + ".json"
         result.append(row)
+    # PAL uses GetRCnt between the two other COUNTER exports for frame pacing.
+    setter, = [r for r in result if r["symbol"] == "SetRCnt"]
+    start, = [r for r in result if r["symbol"] == "StartRCnt"]
+    address = int(setter["address"], 16) + setter["size"]
+    if address + 56 != int(start["address"], 16):
+        raise ValueError("Unexpected PAL counter layout")
+    result.append(dict(name="GetRCnt", symbol="GetRCnt", library="LIBAPI.LIB", module="COUNTER",
+                       address=hex(address), size=56, source_path=setter["source_path"]))
     pins = HERE / (b["version"] + ".json")
     if retail is None:
         records = json.loads(pins.read_text())

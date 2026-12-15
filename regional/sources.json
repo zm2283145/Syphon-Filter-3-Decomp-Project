@@ -1,119 +1,859 @@
 {
- "note": "Region-specific C. Each entry is compiled with the shared SF3 compiler settings, linked at reference_address in reference_build with reference_linker_symbols, then located/verified in every listed version exactly like the US matches.",
- "functions": [
-  {
-   "name": "EGSDisplayAddMovie",
-   "source_path": "regional/src/pal/display_add_movie.c",
-   "versions": [
-    "SCES_036.97_MAIN",
-    "SCES_036.98_MAIN",
-    "SCES_036.99_MAIN",
-    "SCES_037.00_MAIN",
-    "SCES_037.01_MAIN"
-   ],
-   "reference_build": "pal-e",
-   "reference_address": "0x800127F0",
-   "size": 56,
-   "reference_linker_symbols": {
-    "sf3_GsDISPENV_screen_h": "0x80142FE2"
-   },
-   "us_counterpart_address": "0x800127F0"
-  },
-  {
-   "name": "EGSDisplayDeleteMovie",
-   "source_path": "regional/src/pal/delete_movie.c",
-   "versions": [
-    "SCES_036.97_MAIN",
-    "SCES_036.98_MAIN",
-    "SCES_036.99_MAIN",
-    "SCES_037.00_MAIN",
-    "SCES_037.01_MAIN"
-   ],
-   "reference_build": "pal-e",
-   "reference_address": "0x80012828",
-   "size": 36,
-   "reference_linker_symbols": {
-    "sf3_GsDISPENV_screen_h": "0x80142FE2"
-   },
-   "us_counterpart_address": "0x8001281C"
-  },
-  {
-   "name": "TextSetWindowMini",
-   "source_path": "regional/src/pal_lang/text_window_mini.c",
-   "versions": [
-    "SCES_036.98_MAIN",
-    "SCES_036.99_MAIN",
-    "SCES_037.00_MAIN",
-    "SCES_037.01_MAIN"
-   ],
-   "reference_build": "pal-f",
-   "compiler": "gcc-2.7.2-psx",
-   "reference_address": "0x800A8BD4",
-   "size": 72,
-   "reference_linker_symbols": {
-    "mWindowList": "0x8013BE00"
-   },
-   "us_counterpart_address": "0x800A8AEC"
-  },
-  {
-   "name": "iSubtitle",
-   "source_path": "regional/src/pal_lang/subtitle_internal.c",
-   "versions": [
-    "SCES_036.98_MAIN",
-    "SCES_036.99_MAIN",
-    "SCES_037.00_MAIN",
-    "SCES_037.01_MAIN"
-   ],
-   "reference_build": "pal-f",
-   "compiler": "gcc-2.7.2-psx",
-   "assembler_flags": [
-    "--dont-force-G0"
-   ],
-   "reference_address": "0x800B5F44",
-   "size": 568,
-   "reference_linker_symbols": {
-    "EGSDisplayBuildPoly4FTrans": "0x80012B38",
-    "EGSDisplayQueueInterrupt": "0x800137E0",
-    "Subtitle": "0x800B5E44",
-    "SubtitleContinue": "0x800B5E10",
-    "TextAddString": "0x800A9790",
-    "TextAddWindow": "0x800A87E8",
-    "TextIsStringShowing": "0x800A9E6C",
-    "TextRemoveWindowNow": "0x800A8A6C",
-    "TextSetStringIntensity": "0x800AABAC",
-    "TextSetWindowBackground": "0x800A8C60",
-    "TextSetWindowJustification": "0x800A8B28",
-    "TextShowStringNow": "0x800A9F20",
-    "_gp": "0x801217D4",
-    "ssSubtitlePacket": "0x8014056C",
-    "ssSubtitleString": "0x80121F14"
-   },
-   "us_counterpart_address": "0x800B6090"
-  },
-  {
-   "name": "ssNearestChainObjectWithin",
-   "source_path": "regional/src/pal/ss_nearest_chain.c",
-   "versions": [
-    "SCES_036.97_MAIN",
-    "SCES_036.98_MAIN",
-    "SCES_036.99_MAIN",
-    "SCES_037.00_MAIN",
-    "SCES_037.01_MAIN"
-   ],
-   "reference_build": "pal-e",
-   "reference_address": "0x800B5B88",
-   "size": 80,
-   "compiler": "gcc-2.7.2-psx",
-   "assembler_flags": [
-    "--dont-force-G0"
-   ],
-   "reference_linker_symbols": {
-    "_gp": "0x80121A58",
-    "ssNearestChainDistance": "0x8012218C",
-    "ssNearestChainObjectUpdate": "0x800B5A0C",
-    "ssNearestChainValid": "0x80122186"
-   },
-   "us_counterpart_address": "0x800B5AA0"
-  }
- ]
+  "note": "Region-specific C. Each entry is compiled with the shared SF3 compiler settings, linked at reference_address in reference_build with reference_linker_symbols, then located/verified in every listed version exactly like the US matches.",
+  "functions": [
+    {
+      "name": "EGSDisplayAddMovie",
+      "source_path": "regional/src/pal/display_add_movie.c",
+      "versions": [
+        "SCES_036.97_MAIN",
+        "SCES_036.98_MAIN",
+        "SCES_036.99_MAIN",
+        "SCES_037.00_MAIN",
+        "SCES_037.01_MAIN"
+      ],
+      "reference_build": "pal-e",
+      "reference_address": "0x800127F0",
+      "size": 56,
+      "reference_linker_symbols": {
+        "sf3_GsDISPENV_screen_h": "0x80142FE2"
+      },
+      "us_counterpart_address": "0x800127F0"
+    },
+    {
+      "name": "EGSDisplayDeleteMovie",
+      "source_path": "regional/src/pal/delete_movie.c",
+      "versions": [
+        "SCES_036.97_MAIN",
+        "SCES_036.98_MAIN",
+        "SCES_036.99_MAIN",
+        "SCES_037.00_MAIN",
+        "SCES_037.01_MAIN"
+      ],
+      "reference_build": "pal-e",
+      "reference_address": "0x80012828",
+      "size": 36,
+      "reference_linker_symbols": {
+        "sf3_GsDISPENV_screen_h": "0x80142FE2"
+      },
+      "us_counterpart_address": "0x8001281C"
+    },
+    {
+      "name": "TextSetWindowMini",
+      "source_path": "regional/src/pal_lang/text_window_mini.c",
+      "versions": [
+        "SCES_036.98_MAIN",
+        "SCES_036.99_MAIN",
+        "SCES_037.00_MAIN",
+        "SCES_037.01_MAIN"
+      ],
+      "reference_build": "pal-f",
+      "compiler": "gcc-2.7.2-psx",
+      "reference_address": "0x800A8BD4",
+      "size": 72,
+      "reference_linker_symbols": {
+        "mWindowList": "0x8013BE00"
+      },
+      "us_counterpart_address": "0x800A8AEC"
+    },
+    {
+      "name": "iSubtitle",
+      "source_path": "regional/src/pal_lang/subtitle_internal.c",
+      "versions": [
+        "SCES_036.98_MAIN",
+        "SCES_036.99_MAIN",
+        "SCES_037.00_MAIN",
+        "SCES_037.01_MAIN"
+      ],
+      "reference_build": "pal-f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "reference_address": "0x800B5F44",
+      "size": 568,
+      "reference_linker_symbols": {
+        "EGSDisplayBuildPoly4FTrans": "0x80012B38",
+        "EGSDisplayQueueInterrupt": "0x800137E0",
+        "Subtitle": "0x800B5E44",
+        "SubtitleContinue": "0x800B5E10",
+        "TextAddString": "0x800A9790",
+        "TextAddWindow": "0x800A87E8",
+        "TextIsStringShowing": "0x800A9E6C",
+        "TextRemoveWindowNow": "0x800A8A6C",
+        "TextSetStringIntensity": "0x800AABAC",
+        "TextSetWindowBackground": "0x800A8C60",
+        "TextSetWindowJustification": "0x800A8B28",
+        "TextShowStringNow": "0x800A9F20",
+        "_gp": "0x801217D4",
+        "ssSubtitlePacket": "0x8014056C",
+        "ssSubtitleString": "0x80121F14"
+      },
+      "us_counterpart_address": "0x800B6090"
+    },
+    {
+      "name": "ssNearestChainObjectWithin",
+      "source_path": "regional/src/pal/ss_nearest_chain.c",
+      "versions": [
+        "SCES_036.97_MAIN",
+        "SCES_036.98_MAIN",
+        "SCES_036.99_MAIN",
+        "SCES_037.00_MAIN",
+        "SCES_037.01_MAIN"
+      ],
+      "reference_build": "pal-e",
+      "reference_address": "0x800B5B88",
+      "size": 80,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "reference_linker_symbols": {
+        "_gp": "0x80121A58",
+        "ssNearestChainDistance": "0x8012218C",
+        "ssNearestChainObjectUpdate": "0x800B5A0C",
+        "ssNearestChainValid": "0x80122186"
+      },
+      "us_counterpart_address": "0x800B5AA0"
+    },
+    {
+      "name": "EGSDisplaySortScreenOverlay",
+      "source_path": "regional/src/pal/egs_display_sort_screen_overlay.c",
+      "versions": [
+        "SCES_036.97_MAIN",
+        "SCES_036.98_MAIN",
+        "SCES_036.99_MAIN",
+        "SCES_037.00_MAIN",
+        "SCES_037.01_MAIN"
+      ],
+      "reference_build": "pal-e",
+      "reference_address": "0x80013B98",
+      "size": 264,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "compiler_extra_flags": [],
+      "reference_linker_symbols": {
+        "GsOUT_PACKET_P": "0x80143004",
+        "EGSMiscMemcpy": "0x80010750",
+        "a_prim": "0x8001312C",
+        "GetTPage": "0x800F76B8",
+        "SetDrawMode": "0x800F6680"
+      },
+      "us_counterpart_address": "0x80013B80"
+    },
+    {
+      "name": "sf_func_800150A0",
+      "source_path": "regional/src/pal/sf_func_800150a0.c",
+      "versions": [
+        "SCES_036.97_MAIN",
+        "SCES_036.98_MAIN",
+        "SCES_036.99_MAIN",
+        "SCES_037.00_MAIN",
+        "SCES_037.01_MAIN"
+      ],
+      "reference_build": "pal-e",
+      "reference_address": "0x800150D8",
+      "size": 524,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "compiler_extra_flags": [],
+      "reference_linker_symbols": {
+        "D_80121A14": "0x80121B34",
+        "D_80121A08": "0x80121B28",
+        "D_80121E68": "0x80121F90",
+        "EGSDisplayPatchOTPrimitives": "0x800110E0",
+        "D_80121A10": "0x80121B30",
+        "ClearImage": "0x800F4304",
+        "SetDrawArea": "0x800F4C70",
+        "DrawSync": "0x800F4180",
+        "AddPrim": "0x800F7008",
+        "DrawOTag": "0x800F4614",
+        "D_80121A0C": "0x80121B2C",
+        "gDisplayFrameCounter": "0x80121A60",
+        "DrawPrim": "0x800F45B8",
+        "_gp": "0x80121A58"
+      },
+      "us_counterpart_address": "0x800150A0"
+    },
+    {
+      "name": "EGSDisplayDraw",
+      "source_path": "regional/src/pal/egs_display_draw.c",
+      "versions": [
+        "SCES_036.97_MAIN",
+        "SCES_036.98_MAIN",
+        "SCES_036.99_MAIN",
+        "SCES_037.00_MAIN",
+        "SCES_037.01_MAIN"
+      ],
+      "reference_build": "pal-e",
+      "reference_address": "0x800152E4",
+      "size": 1488,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gDrawDirectSwap,gInfraredMode,gInfraredColor,POSITION"
+      ],
+      "compiler_extra_flags": [],
+      "reference_linker_symbols": {
+        "gDisplayFrameCounter": "0x80121A60",
+        "gCameraArray": "0x80123788",
+        "DrawSync": "0x800F4180",
+        "sf_func_800150A0": "0x800150D8",
+        "ResetGraph": "0x800F3F74",
+        "gDrawDirectSwap": "0x80121C23",
+        "GsSwapDispBuff": "0x800F6980",
+        "PlayerExitSniperMode": "0x8004218C",
+        "EGSDeviceProtectedCall": "0x800111B0",
+        "EGSDeviceGraphicsGetResolution": "0x80021FDC",
+        "SetDispMask": "0x800F40E8",
+        "MoviePlayNextFrame": "0x80147A88",
+        "gDrawCameraCount": "0x80121A64",
+        "gOtbl": "0x80123398",
+        "screenIndex": "0x80121A7E",
+        "GsDrawOt": "0x800F3AE8",
+        "GetDispEnv": "0x800F4C3C",
+        "D_80121A08": "0x80121B28",
+        "D_80121A0C": "0x80121B2C",
+        "gDrawCenters": "0x801229E4",
+        "D_80121A10": "0x80121B30",
+        "gDrawAreaPackets": "0x801228E4",
+        "SetDrawArea": "0x800F4C70",
+        "AddPrim": "0x800F7008",
+        "gDrawOffsetPackets": "0x80122964",
+        "SetDrawOffset": "0x800F4CF0",
+        "gInfraredMode": "0x80121BA0",
+        "gInfraredColor": "0x80122368",
+        "ClearImage": "0x800F4304",
+        "POSITION": "0x80142FD0",
+        "GsSortBoxFill": "0x800F3B18",
+        "_gp": "0x80121A58"
+      },
+      "us_counterpart_address": "0x800152AC"
+    },
+    {
+      "name": "main",
+      "source_path": "regional/src/pal/main.c",
+      "versions": [
+        "SCES_036.97_MAIN",
+        "SCES_036.98_MAIN",
+        "SCES_036.99_MAIN",
+        "SCES_037.00_MAIN",
+        "SCES_037.01_MAIN"
+      ],
+      "reference_build": "pal-e",
+      "reference_address": "0x80029F94",
+      "size": 224,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "compiler_extra_flags": [],
+      "reference_linker_symbols": {
+        "__main": "0x800FB634",
+        "gMpGameInfo": "0x8012D7D4",
+        "ssScriptFlag2": "0x801223A0",
+        "sf_main_cheat_available_801223a4": "0x801224CC",
+        "EGSMiscMemset": "0x80026764",
+        "sf_main_default_player_name_80121b60": "0x80121C88",
+        "ResetCallback": "0x800F7A78",
+        "EGSDeviceSetVideoType": "0x80021C9C",
+        "gLanguage": "0x80122480",
+        "MainLoop": "0x8002A074",
+        "_gp": "0x80121A58"
+      },
+      "us_counterpart_address": "0x80029ED8"
+    },
+    {
+      "name": "__relocDispatch",
+      "source_path": "regional/src/pal/reloc_dispatch.c",
+      "versions": [
+        "SCES_036.97_MAIN",
+        "SCES_036.98_MAIN",
+        "SCES_036.99_MAIN",
+        "SCES_037.00_MAIN",
+        "SCES_037.01_MAIN"
+      ],
+      "reference_build": "pal-e",
+      "reference_address": "0x8002AAE8",
+      "size": 192,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=relocHog"
+      ],
+      "compiler_extra_flags": [],
+      "reference_linker_symbols": {
+        "relocHog": "0x80122410",
+        "sprintf": "0x800F3258",
+        "EGSHogGetBlockByName": "0x80027868",
+        "_gp": "0x80121A58"
+      },
+      "us_counterpart_address": "0x8002AA18"
+    },
+    {
+      "name": "SysInit",
+      "source_path": "regional/src/pal/sys_init.c",
+      "versions": [
+        "SCES_036.97_MAIN",
+        "SCES_036.98_MAIN",
+        "SCES_036.99_MAIN",
+        "SCES_037.00_MAIN",
+        "SCES_037.01_MAIN"
+      ],
+      "reference_build": "pal-e",
+      "reference_address": "0x8002AF7C",
+      "size": 652,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gLevelGameObjCount,gGobjArray,gLevelReady,mSaveEOLLock,gCurrentDisc"
+      ],
+      "compiler_extra_flags": [],
+      "reference_linker_symbols": {
+        "gSystemTick": "0x801224E0",
+        "gLoadHogFile": "0x80121CE8",
+        "EGSDebugInit": "0x8002687C",
+        "EGSMemInit": "0x800262E8",
+        "gLevelGameObjCount": "0x801223DC",
+        "gGobjArray": "0x80121D28",
+        "EGSHMDSetAnimationFinishedCallback": "0x80019C3C",
+        "mSaveEOLLock": "0x801224B4",
+        "EGSDeviceGraphicsInit": "0x80021D14",
+        "EGSDisplayInit": "0x8001278C",
+        "EGSDeviceCdInit": "0x80023088",
+        "mSystemStateDepth": "0x80121CAC",
+        "sf_hog_entry_80122288": "0x801223B0",
+        "sf_hog_base_801AB4A0": "0x801AB5A8",
+        "D_8010BD60": "0x8010BE80",
+        "SysLoadTextureCacheOverlay": "0x8002BDB8",
+        "EGSDeviceCounterInitSystemClock": "0x80022E98",
+        "EGSDeviceControllerInit": "0x80022048",
+        "gCurrentDisc": "0x80122480",
+        "PauseTerrainStream": "0x800A7544",
+        "UnpauseTerrainStream": "0x800A75A4",
+        "EGSDeviceRender": "0x80021BE0",
+        "BreakDraw": "0x800FB6A4",
+        "D_8010BD44": "0x8010BE64",
+        "sf3_heap_origin": "0x8015EA80",
+        "SysLoadOverlay": "0x8002BF3C",
+        "SYSRelocInit": "0x8002AAA4",
+        "SYSCasInit": "0x80042E34",
+        "SYSCameraInit": "0x8016D920",
+        "SYSMovementInit": "0x80069080",
+        "SYSGameInit": "0x8002D358",
+        "PlayerResetActionRecords": "0x8003B3C0",
+        "InitFunction_0F6EC": "0x8016E3E0",
+        "SysJoystickInit": "0x8005099C",
+        "gPlayerInfo": "0x8012D8C4",
+        "memset": "0x800F6FE8",
+        "sysMsgQueue": "0x80129648",
+        "GameSysTableHook": "0x8002D38C",
+        "gLevelReady": "0x801224A0",
+        "sf_init_entry_80163114": "0x8016321C",
+        "TerrainUpdateActivation": "0x800A5310",
+        "SysStatePush": "0x8002C7BC",
+        "mDemoWin": "0x80121CC8",
+        "_gp": "0x80121A58"
+      },
+      "us_counterpart_address": "0x8002AEAC"
+    },
+    {
+      "name": "SysStopMovie",
+      "source_path": "regional/src/pal/sys_stop_movie.c",
+      "versions": [
+        "SCES_036.97_MAIN",
+        "SCES_036.98_MAIN",
+        "SCES_036.99_MAIN",
+        "SCES_037.00_MAIN",
+        "SCES_037.01_MAIN"
+      ],
+      "reference_build": "pal-e",
+      "reference_address": "0x8002CA00",
+      "size": 596,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gMovieInfo,gTexturePageMap"
+      ],
+      "compiler_extra_flags": [],
+      "reference_linker_symbols": {
+        "SysSoundGetMasterVolume": "0x8008F5DC",
+        "SysSoundSetMasterVolume": "0x8008F594",
+        "gCameraArray": "0x80123788",
+        "EGSDisplayDeleteMovie": "0x80012828",
+        "EGSDeviceGraphicsSetResolution": "0x80021FB8",
+        "EGSDeviceGraphicsSetColorMode": "0x80021F78",
+        "EGSDisplayMovieMalloc": "0x80015988",
+        "UnpauseTerrainStream": "0x800A75A4",
+        "gSystemState": "0x80121CB0",
+        "SysStatePop": "0x8002C7F8",
+        "gMovieInfo": "0x8012AC98",
+        "MovieClose": "0x80147E08",
+        "EGSDisplayFlush": "0x80015020",
+        "gTexturePageMap": "0x8013A808",
+        "StreamVramPage": "0x800A4BB0",
+        "StreamSynchronous": "0x800A6A80",
+        "InterfaceForceOff": "0x80058FB4",
+        "InterfaceSetMode": "0x80062DF8",
+        "FadeCB": "0x8002C974",
+        "InterfaceSetDoneCallback": "0x80059374",
+        "GameSysEOL": "0x8002D4C4",
+        "EGSDisplayQueueInterrupt": "0x800137E0",
+        "SysPostMessage": "0x8002B6D8",
+        "gSysMovieDoneCallback": "0x80121CB8",
+        "_gp": "0x80121A58"
+      },
+      "us_counterpart_address": "0x8002C930"
+    },
+    {
+      "name": "InterfaceSetClientRegion",
+      "source_path": "regional/src/pal/interface_set_client_region.c",
+      "versions": [
+        "SCES_036.97_MAIN",
+        "SCES_036.98_MAIN",
+        "SCES_036.99_MAIN",
+        "SCES_037.00_MAIN",
+        "SCES_037.01_MAIN"
+      ],
+      "reference_build": "pal-e",
+      "reference_address": "0x800594A0",
+      "size": 308,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "compiler_extra_flags": [],
+      "reference_linker_symbols": {},
+      "us_counterpart_address": "0x800593D0"
+    },
+    {
+      "name": "iAnimateMenu",
+      "source_path": "regional/src/pal/i_animate_menu.c",
+      "versions": [
+        "SCES_036.97_MAIN",
+        "SCES_036.98_MAIN",
+        "SCES_036.99_MAIN",
+        "SCES_037.00_MAIN",
+        "SCES_037.01_MAIN"
+      ],
+      "reference_build": "pal-e",
+      "reference_address": "0x80061E2C",
+      "size": 2332,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "compiler_extra_flags": [],
+      "reference_linker_symbols": {
+        "D_80121B78": "0x80121CA0",
+        "D_80117688": "0x801177A8",
+        "iModifyAnimateFactor": "0x8005EE3C",
+        "D_8010D1AC": "0x8010D2CC",
+        "InterfaceSetupBorder": "0x8006474C",
+        "InterfaceSetupGrid": "0x80064940",
+        "EGSDisplayBuildLineF": "0x80012DA4",
+        "gTextCamera": "0x80122848",
+        "EGSDisplayAddPoly": "0x80012978",
+        "iInterfaceUpdateRadar": "0x8005A9B8",
+        "InterfaceAnimateBorder": "0x80064A54",
+        "InterfaceAnimateGrid": "0x80064C34",
+        "EGSDisplayDeletePoly": "0x800129E0"
+      },
+      "us_counterpart_address": "0x80061D44",
+      "rdata_address": "0x8010d490"
+    },
+    {
+      "name": "ParticleDisplayPolyFlat4",
+      "source_path": "regional/src/pal/particle_display_poly_flat4.c",
+      "versions": [
+        "SCES_036.97_MAIN",
+        "SCES_036.98_MAIN",
+        "SCES_036.99_MAIN",
+        "SCES_037.00_MAIN",
+        "SCES_037.01_MAIN"
+      ],
+      "reference_build": "pal-e",
+      "reference_address": "0x80077FB8",
+      "size": 1492,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gMultiPlayerFlag",
+        "--expand-div"
+      ],
+      "compiler_extra_flags": [],
+      "reference_linker_symbols": {
+        "camera": "0x801225E8",
+        "D_80117A00": "0x80117B20",
+        "ParticleTransformWorldToScreen": "0x800785DC",
+        "gMultiPlayerFlag": "0x8012249C",
+        "particleDeletePoly": "0x8006EE40",
+        "player2UpdateFlag": "0x80122670",
+        "camera2Particle": "0x8012266C",
+        "ParticleFree": "0x8006F0A4",
+        "POSITION": "0x80142FD0",
+        "cosTable": "0x80136A58",
+        "EGSDisplayFogSprite": "0x80017E70",
+        "particleUpdateSpriteCamera2": "0x80077DEC",
+        "particleAddPoly": "0x8006EF2C",
+        "_gp": "0x80121A58"
+      },
+      "us_counterpart_address": "0x80077ED0"
+    },
+    {
+      "name": "sf_func_800B5AF8",
+      "source_path": "regional/src/pal/script_dispatch_radio.c",
+      "versions": [
+        "SCES_036.97_MAIN",
+        "SCES_036.98_MAIN",
+        "SCES_036.99_MAIN",
+        "SCES_037.00_MAIN",
+        "SCES_037.01_MAIN"
+      ],
+      "reference_build": "pal-e",
+      "reference_address": "0x800B5BE0",
+      "size": 356,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gPlayerInfo"
+      ],
+      "compiler_extra_flags": [],
+      "reference_linker_symbols": {
+        "ssRadioXA": "0x80122182",
+        "gPlayerInfo": "0x8012D8C4",
+        "ssExecuteTime": "0x8012217C",
+        "ssRadioXAData": "0x80122184",
+        "ssThisXA": "0x80122174",
+        "ssRadioScript": "0x80122888",
+        "PlayerRequestRadio": "0x80042208",
+        "ssXAVolume": "0x80122180",
+        "ssRadioWait": "0x801221B0",
+        "_gp": "0x80121A58"
+      },
+      "us_counterpart_address": "0x800B5AF8"
+    },
+    {
+      "name": "EGSDisplaySort",
+      "source_path": "regional/src/pal/egs_display_sort.c",
+      "versions": [
+        "SCES_036.97_MAIN",
+        "SCES_036.98_MAIN",
+        "SCES_036.99_MAIN",
+        "SCES_037.00_MAIN",
+        "SCES_037.01_MAIN"
+      ],
+      "reference_build": "pal-e",
+      "reference_address": "0x8001430C",
+      "size": 3348,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gSystemState,D_80121ADC,D_80121AE0,contactList,GsOUT_PACKET_P,gImagePtr"
+      ],
+      "compiler_extra_flags": [],
+      "reference_linker_symbols": {
+        "gCameraArray": "0x80123788",
+        "gDisplayFrameCounter": "0x80121A60",
+        "D_801219C4": "0x80121AE4",
+        "D_80122224": "0x8012234C",
+        "lastMessage": "0x80122340",
+        "packetOverflow": "0x80121ABC",
+        "D_801221FC": "0x80122324",
+        "D_80121AE0": "0x80121C00",
+        "D_80121ADC": "0x80121BFC",
+        "EGSDisplayCheckInterruptQueue": "0x800138E4",
+        "bufferIndex": "0x80121A80",
+        "gOutPacket": "0x80122314",
+        "GsSetWorkBase": "0x800F3248",
+        "gFlashlightList": "0x80121A84",
+        "D_80122230": "0x80122358",
+        "D_80122238": "0x80122360",
+        "ratan2": "0x800F30A8",
+        "D_80124050": "0x80124178",
+        "gTextureAnimationList": "0x80121A9C",
+        "EGSDisplayRunTextureAnimations": "0x8001303C",
+        "D_80121A00": "0x80121B20",
+        "cameraDefaultParameters": "0x80141558",
+        "sf_view_801228E4": "0x80122A0C",
+        "sf_view_flag_801235B0": "0x801236D8",
+        "GsInitCoordinate2": "0x800F6E48",
+        "gCameraID": "0x80121A64",
+        "gOtbl": "0x80123398",
+        "EGSListFlush": "0x8002670C",
+        "gSystemState": "0x80121CB0",
+        "CreateMonitorAnimList": "0x80018248",
+        "contactList": "0x80123814",
+        "tableIndex": "0x80121A82",
+        "gCurrentCamera": "0x80121A66",
+        "GsSetView2": "0x800F7058",
+        "GsWSMATRIX": "0x80141578",
+        "GsClearOt": "0x800F67A0",
+        "GsSetProjection": "0x800F3228",
+        "gFlashEffect": "0x80121A90",
+        "D_80123620": "0x80123748",
+        "gTerrainFog": "0x80121A78",
+        "gTerrainFogEnable": "0x80121A6C",
+        "GsSetLightMode": "0x800F6720",
+        "D_80123744": "0x8012386C",
+        "GsSetFogParam": "0x800F76F8",
+        "EGSDisplaySetGTEAmbient": "0x8001AE74",
+        "GsOUT_PACKET_P": "0x80143004",
+        "iEGSDisplaySort": "0x8001316C",
+        "iEGSDisplaySortScreenWashOut": "0x80013CA8",
+        "iEGSDisplaySortScreenIRLight": "0x80013D1C",
+        "gPacketAreaSize": "0x80121AC4",
+        "reserveMore": "0x80121A8E",
+        "sf_fog_scrim_info_word": "0x80122328",
+        "EGSDisplaySortFogScrim": "0x80013D5C",
+        "D_8012195C": "0x80121A7C",
+        "gFogFlashlight": "0x80123638",
+        "EGSDisplayFlashlightInit": "0x80017AB8",
+        "EGSDisplayFlashlightFrame": "0x80017B0C",
+        "rand": "0x800F7048",
+        "EGSDisplayFlashlightParams": "0x80017B20",
+        "EGSDisplayFlashlightOn": "0x80017B30",
+        "FogFlashlightOff": "0x800142E4",
+        "EGSDisplayQueueInterrupt": "0x800137E0",
+        "EGSDisplayFogSort": "0x80014270",
+        "screenIndex": "0x80121A7E",
+        "D_80121998": "0x80121AB8",
+        "VSync": "0x800F7748",
+        "DrawSync": "0x800F4180",
+        "D_8010F0AC": "0x8010F1CC",
+        "gImagePtr": "0x80121B9C",
+        "gImages": "0x80125F60",
+        "AddPrim": "0x800F7008",
+        "EGSDeviceRender": "0x80021BE0",
+        "D_80121984": "0x80121AA4",
+        "D_80121A04": "0x80121B24",
+        "palWaitForScanlines": "0x8002300C",
+        "gMaxPackets": "0x80122364",
+        "dTicks": "0x80121AA8",
+        "_gp": "0x80121A58"
+      },
+      "us_counterpart_address": "0x800142F4"
+    },
+    {
+      "name": "EGSDeviceGraphicsInit",
+      "source_path": "regional/src/pal/egs_device_graphics_init.c",
+      "versions": [
+        "SCES_036.97_MAIN",
+        "SCES_036.98_MAIN",
+        "SCES_036.99_MAIN",
+        "SCES_037.00_MAIN",
+        "SCES_037.01_MAIN"
+      ],
+      "reference_build": "pal-e",
+      "reference_address": "0x80021D14",
+      "size": 208,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "compiler_extra_flags": [],
+      "reference_linker_symbols": {
+        "GsInitGraph": "0x800F6A30",
+        "GsDefDispBuff": "0x800F92B8",
+        "sf3_GsDISPENV_screen": "0x80142FDC",
+        "GsInit3D": "0x800F9238",
+        "gScreenWidth": "0x80122382",
+        "gScreenHeight": "0x80122384",
+        "mColorMode": "0x80121BCC",
+        "EGSDeviceGraphicsClearScreen": "0x80021EC0",
+        "_gp": "0x80121A58"
+      },
+      "us_counterpart_address": "0x80021CDC"
+    },
+    {
+      "name": "MainLoop",
+      "source_path": "regional/src/pal/main_loop.c",
+      "versions": [
+        "SCES_036.97_MAIN",
+        "SCES_036.98_MAIN",
+        "SCES_036.99_MAIN",
+        "SCES_037.00_MAIN",
+        "SCES_037.01_MAIN"
+      ],
+      "reference_build": "pal-e",
+      "reference_address": "0x8002A074",
+      "size": 2608,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gSystemTick,D_80122380,D_801223D4,gSystemState,gSysHaltState,mSystemStateDepth,D_80121B78,D_80121B79,D_80121B7A,gMultiPlayerFlag,gLevelStageRestart,D_801223A4,D_8014AF10,D_80122358,gSaveTimer,gInterface,D_80117470,D_801223A8,gLoadingString,D_80117478,D_801223EC,gSysInfo,gScreenOffset,POSITION,gExeTick"
+      ],
+      "compiler_extra_flags": [],
+      "reference_linker_symbols": {
+        "gPlayerInfo": "0x8012D8C4",
+        "D_80117478": "0x80117598",
+        "gSystemTick": "0x801224E0",
+        "D_80122380": "0x801224A8",
+        "D_801223D4": "0x801224FC",
+        "gSystemState": "0x80121CB0",
+        "gSysHaltState": "0x80121CB4",
+        "mSystemStateDepth": "0x80121CAC",
+        "SysStatePop": "0x8002C7F8",
+        "D_80121B7A": "0x80121CA2",
+        "D_80121B79": "0x80121CA1",
+        "SysStatePush": "0x8002C7BC",
+        "D_80121B78": "0x80121CA0",
+        "gMultiPlayerFlag": "0x8012249C",
+        "gLevelStageRestart": "0x80121C9C",
+        "sf_func_80156FD8": "0x801570E0",
+        "sf_func_80159FD0": "0x8015A0D8",
+        "SysInit": "0x8002AF7C",
+        "D_801223A4": "0x801224CC",
+        "EGSDeviceControllerRead": "0x80022AB4",
+        "EGSDeviceControllerPoll": "0x8002292C",
+        "D_8014AF10": "0x8014B038",
+        "SysStopMovie": "0x8002CA00",
+        "JoystickProcess": "0x80050E18",
+        "D_80122358": "0x80122480",
+        "SwapStart": "0x800A6F84",
+        "sf_func_8002B138": "0x8002B208",
+        "gSaveTimer": "0x80122148",
+        "MovementAddGobj": "0x80069090",
+        "SysGetMovieStatus": "0x8002C964",
+        "GameSysEOL": "0x8002D4C4",
+        "SysHalt": "0x8002C958",
+        "memset": "0x800F6FE8",
+        "gInterface": "0x8011758C",
+        "D_80117470": "0x80117590",
+        "sf_func_80159DE8": "0x80159EF0",
+        "sf_func_80156B24": "0x80156C4C",
+        "D_801223A8": "0x801224D0",
+        "sf_func_8014F07C": "0x8014F1A4",
+        "sf_func_8014F51C": "0x8014F680",
+        "StreamSynchronous": "0x800A6A80",
+        "PlayerClearNoFallFlag": "0x800425AC",
+        "EGSDisplayQueueInterrupt": "0x800137E0",
+        "SysPauseXA": "0x800909CC",
+        "CheckStreamRequests": "0x800A7094",
+        "gLoadingString": "0x8016EC7C",
+        "D_80121B6C": "0x80121C94",
+        "TextReplaceString": "0x800AAD84",
+        "TextRemoveString": "0x800A9E40",
+        "TextRemoveWindowNow": "0x800A8A6C",
+        "InterfaceForceOff": "0x80058FB4",
+        "EGSMemAvail": "0x80026320",
+        "EGSDisplayMalloc": "0x80015BC0",
+        "D_801223EC": "0x80122514",
+        "gSysInfo": "0x8012E3EC",
+        "gLevelNames": "0x8010F6B4",
+        "D_8014E950": "0x8014EA78",
+        "sprintf": "0x800F3258",
+        "SysLoadData": "0x8002BB20",
+        "TextUpdate": "0x800AA794",
+        "D_8016FEE0": "0x8016FFE8",
+        "PlasmaRun": "0x800C55D4",
+        "TextSetStringIntensity": "0x800AAD2C",
+        "MovementRemoveGobj": "0x8006911C",
+        "InterfaceAnimate": "0x800591A8",
+        "SysStallCheck": "0x8002C3DC",
+        "SwapExec": "0x800A6D74",
+        "gScreenOffset": "0x80121BEC",
+        "EGSDeviceGraphicsGetResolution": "0x80021FDC",
+        "D_80121B68": "0x80121C90",
+        "POSITION": "0x80142FD0",
+        "SysIsPaused": "0x8002C88C",
+        "gExeTick": "0x8012247C",
+        "EGSDisplaySort": "0x8001430C",
+        "EGSDisplayNoSort": "0x80017E08",
+        "VSync": "0x800F7748",
+        "palFrameVSync": "0x80121C84",
+        "SysReallyHalt": "0x8002C8BC",
+        "_gp": "0x80121A58"
+      },
+      "us_counterpart_address": "0x80029FB8",
+      "rdata_address": "0x8010b8f4"
+    },
+    {
+      "name": "sf_func_8006089C",
+      "source_path": "regional/src/pal/sf_func_8006089c.c",
+      "versions": [
+        "SCES_036.97_MAIN",
+        "SCES_036.98_MAIN",
+        "SCES_036.99_MAIN",
+        "SCES_037.00_MAIN",
+        "SCES_037.01_MAIN"
+      ],
+      "reference_build": "pal-e",
+      "reference_address": "0x8006096C",
+      "size": 1004,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "compiler_extra_flags": [],
+      "reference_linker_symbols": {
+        "iModifyAnimateFactor": "0x8005EE3C",
+        "iInterfaceHUDColor": "0x800595D4",
+        "SysPlaySong": "0x8008FB40",
+        "EGSDisplayBuildLineF": "0x80012DA4",
+        "EGSDisplayAddPoly": "0x80012978",
+        "iDeleteDoodads": "0x80058EBC",
+        "D_80121E6A": "0x80121F92",
+        "D_80121E6C": "0x80121F94",
+        "_gp": "0x80121A58"
+      },
+      "us_counterpart_address": "0x8006089C"
+    },
+    {
+      "name": "palWaitForScanlines",
+      "source_path": "regional/src/pal/wait_for_scanlines.c",
+      "versions": [
+        "SCES_036.97_MAIN",
+        "SCES_036.98_MAIN",
+        "SCES_036.99_MAIN",
+        "SCES_037.00_MAIN",
+        "SCES_037.01_MAIN"
+      ],
+      "reference_build": "pal-e",
+      "reference_address": "0x8002300C",
+      "size": 104,
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=palDisplayInterval"
+      ],
+      "reference_linker_symbols": {
+        "GetRCnt": "0x800F9168",
+        "palLastCounter": "0x80121C28",
+        "palDisplayInterval": "0x80121AA4",
+        "_gp": "0x80121A58"
+      }
+    },
+    {
+      "name": "ParticleUpdateGlass",
+      "source_path": "regional/src/pal/particle_update_glass.s",
+      "versions": [
+        "SCES_036.97_MAIN",
+        "SCES_036.98_MAIN",
+        "SCES_036.99_MAIN",
+        "SCES_037.00_MAIN",
+        "SCES_037.01_MAIN"
+      ],
+      "reference_build": "pal-e",
+      "reference_address": "0x8007858C",
+      "size": 192,
+      "reference_linker_symbols": {
+        "EGSDisplayTransformWorldToScreen": "0x800107B4",
+        "EGSMiscMemcpy": "0x80010750"
+      },
+      "us_counterpart_address": "0x800784A4",
+      "code_parts": [
+        {
+          "name": "ParticleUpdateGlass",
+          "offset": 0,
+          "size": 80
+        },
+        {
+          "name": "ParticleUpdateGlassReturn",
+          "offset": 176,
+          "size": 16
+        }
+      ]
+    }
+  ]
 }

@@ -139,9 +139,16 @@ def us_groups():
                            assembler_flags=entry.get("assembler_flags", []),
                            extra_flags=entry.get("compiler_extra_flags", []),
                            linker_symbols=entry["reference_linker_symbols"],
+                           rdata_address=entry.get("rdata_address"),
                            us_address=int(entry["reference_address"], 16), size=entry["size"],
                            versions=entry["versions"], reference_build=entry["reference_build"],
                            us_counterpart=entry.get("us_counterpart_address")))
+        if "code_parts" in entry:
+            # ParticleUpdateGlass contains an excluded runtime slot. Link and
+            # compare the entire group but credit only the two named code spans.
+            base = int(entry["reference_address"], 16)
+            result[-1]["items"] = [dict(part, address=hex(base + part["offset"]))
+                                   for part in entry["code_parts"]]
     return manifest, result
 
 
@@ -458,7 +465,8 @@ def discover(analysis, selected, incremental=False):
                 # A shared group can grow to cover a formerly standalone PAL variant.
                 continue
             old = previous_rows.get(source)
-            if (old and "assembly" not in group and [r["name"] for r in old] == [i["name"] for i in group["items"]]
+            if (old and "assembly" not in group and "reference_build" not in group
+                    and [r["name"] for r in old] == [i["name"] for i in group["items"]]
                     and [r["us_address"] for r in old] == [
                         group.get("us_counterpart") or i["address"] for i in group["items"]][:len(old)]
                     and old[0].get("source_sha256", source_sha(source)) == source_sha(source)):
@@ -563,6 +571,7 @@ def discover(analysis, selected, incremental=False):
                             offset = 0
                             first = len(rows)
                             for item in group["items"]:
+                                offset = item.get("offset", offset)
                                 piece = code[offset:offset + item["size"]]
                                 rows.append(dict(name=item["name"], source_path=source,
                                                  us_address=item["address"],
@@ -571,8 +580,18 @@ def discover(analysis, selected, incremental=False):
                                                  bytes_identical_to_us=piece == us_code[offset:offset + item["size"]]))
                                 offset += item["size"]
                             if "reference_build" in group:
-                                rows[first]["us_address"] = group["us_counterpart"]
-                                rows[first]["regional_variant"] = True
+                                for row in rows[first:]:
+                                    row["regional_variant"] = True
+                                    counterpart = group["us_counterpart"]
+                                    offset = int(row["address"], 16) - address
+                                    row["us_address"] = None
+                                    row["bytes_identical_to_us"] = False
+                                    if counterpart:
+                                        original = int(counterpart, 16) + offset
+                                        row["us_address"] = f"0x{original:08X}"
+                                        pos = original - us_exe["load"]
+                                        row["bytes_identical_to_us"] = (
+                                            sha(us_exe["payload"][pos:pos + row["size"]]) == row["target_sha256"])
                             rows[first]["source_sha256"] = source_sha(source)
                             rows[first]["group_linker_symbols"] = dict(sorted(symbols.items()))
                             if rdata is not None:
@@ -632,7 +651,11 @@ def verify(selected):
                              int(items[0]["rdata_address"], 16) if items[0].get("rdata_address") else None,
                              items[0].get("absolute_symbols"))
             offset = 0
-            for row in items:
+            for row, member in zip(items, group["items"], strict=True):
+                start = member.get("offset", offset)
+                if start < offset or any(code[offset:start]) or row["size"] != member["size"]:
+                    raise ValueError("Unexpected code partition or runtime storage")
+                offset = start
                 piece = code[offset:offset + row["size"]]
                 if (int(row["address"], 16) != address + offset or sha(piece) != row["target_sha256"]
                         or function_bytes(elf, row["name"]) != piece):
