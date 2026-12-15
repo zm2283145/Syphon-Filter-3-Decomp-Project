@@ -8,6 +8,24 @@ import pal_link as pal
 
 
 class RegionalLink(unittest.TestCase):
+    def test_relocated_ram_label_requires_the_pal_storage_address(self):
+        name = "GsWSMATRIX"
+        old, size = pal.joint.RUNTIME[name]
+        runtime = {name: (old + 0x128, size)}
+        label = f"ram_{old:08X}"
+        caller = pal.joint.Object(None, ".text", 0, 4, [], {}, {label: old + 0x128})
+        self.assertEqual(pal.main_views([caller], runtime)[label], name)
+        caller.imports[label] = old
+        self.assertNotIn(label, pal.main_views([caller], runtime))
+
+    def test_localized_atlas_replaces_only_the_english_button_view(self):
+        owner = pal.joint.Object(None, ".rodata", 32, 144, [],
+                                 {"palAccentCoords": 32, "palAtlasParams": 124}, {})
+        aliases = pal.main_views([owner])
+        self.assertEqual(aliases["palExtendedGlyphs"], "palAccentCoords")
+        self.assertEqual(aliases["mButtonCoords"], "palAtlasParams")
+        self.assertEqual(pal.main_views([])["mButtonCoords"], "D_8010DA60")
+
     def test_english_timer_at_us_parachute_address_is_not_a_collision(self):
         module, = [m for m in pal.report.bnr_modules() if m["id"] == "OBJ_PARA"]
         shift = int(pal.report.select(["SCES_036.97_MAIN"])[0]["startup_bss"]["start"], 16) - 0x801221D8

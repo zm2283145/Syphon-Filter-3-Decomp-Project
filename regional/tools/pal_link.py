@@ -41,7 +41,7 @@ def images(version, root):
     return result, skips
 
 
-def main_views(objects):
+def main_views(objects, runtime=None):
     """US address labels survive in the source, but not at their original addresses."""
     original = {r["name"]: int(r["address"], 16) for r in pal_main.data_objects()["objects"]}
     uses = defaultdict(set)
@@ -57,6 +57,13 @@ def main_views(objects):
             if old and obj.exports.get(symbol) == unit["address"]:
                 owners[unit["address"]] = symbol, old, unit["kind"]
     aliases = dict(joint.ALIASES)
+    for symbol, (address, _) in (runtime or {}).items():
+        label = f"ram_{joint.RUNTIME[symbol][0]:08X}"
+        if uses.get(label) == {address} and label not in exported and label not in runtime:
+            aliases.setdefault(label, symbol)
+    for name, symbol in (("palExtendedGlyphs", "palAccentCoords"), ("mButtonCoords", "palAtlasParams")):
+        if symbol in exported:
+            aliases[name] = symbol
     for name, addresses in uses.items():
         if len(addresses) != 1 or name in exported or name in aliases or name in joint.RUNTIME:
             continue
@@ -112,7 +119,7 @@ def main_layout(version, skips, objects):
             if not start <= address < address + size <= end:
                 raise ValueError(f"Invalid startup storage: {name}")
         runtime[name] = address, size
-    return runtime, joint.RUNTIME_FIELDS, main_views(objects)
+    return runtime, joint.RUNTIME_FIELDS, main_views(objects, runtime)
 
 
 def rodata(obj, address, units, owners, image, base, pools):
@@ -227,6 +234,8 @@ def data_inputs(version, raw):
 
 def sdk_inputs(version, raw, runtime, objects, routines, counter):
     rows = regional_sdk.rows(version)
+    original = {r["symbol"]: int(r["address"], 16) for r in joint.match_sdk.load_manifest()["functions"]
+                if r.get("symbol") in joint.SDK_LABELS}
     approved = json.loads((mr.ROOT / "config/sdk_link_exports.json").read_text())["symbols"]
     tags = joint.sdk_tags.verify(raw, rows, tags=regional_sdk.tags(version), routines=routines)
     signatures = {r["sdk_tag"]: dict(r, kind="data") for r in regional_sdk.tag_rows(version)}
@@ -253,7 +262,8 @@ def sdk_inputs(version, raw, runtime, objects, routines, counter):
         if not required <= addresses.keys():
             continue
         path = joint.BUILD / version["build"] / "sdk" / f"{start:X}.o"
-        labels = [(f"L_{start + offset:X}", offset) for offset in joint.SDK_LABELS.get(name, ())]
+        # The source tables retain US label spellings, not US placements.
+        labels = [(f"L_{original[name] + offset:X}", offset) for offset in joint.SDK_LABELS.get(name, ())]
         signature = tags.get(name, b"")
         joint.write_sdk_member(path, name, payload, relocs, labels, signature)
         units = [signatures[name]] if signature else []

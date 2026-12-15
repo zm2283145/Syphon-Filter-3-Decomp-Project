@@ -417,6 +417,9 @@ and links MAIN before its separate overlay banks. An isolated symbol address
 constrains an import; it cannot supply a missing definition. The PAL counter
 section sits at `CD_read_dma_mode + 0x8C`, shifting the video fields by 32 bytes.
 US address labels can name a PAL owner only at its exact exported start.
+SDK jump tables retain the source label names, but their targets move with
+the linked PAL routine. Localized text uses the accent and atlas tables
+instead of the English button table.
 The startup clear loop sets the cache boundary. TITLE2 starts 0xA000 bytes
 later, and its file extent determines the INIT base.
 Each credited section must match the retail image and each unit's own hash.
@@ -429,15 +432,15 @@ ByteMatch reports below.
 
 | Build | Linked code / scope (bytes) | Linked functions / scope | Linked initialized data / scope (bytes) |
 | --- | ---: | ---: | ---: |
-| English | 508,952 / 1,150,368 | 1,880 / 3,232 | 90,724 / 117,022 |
-| French | 500,152 / 1,149,804 | 1,859 / 3,232 | 89,400 / 116,914 |
-| German | 500,080 / 1,149,388 | 1,858 / 3,231 | 89,396 / 116,910 |
-| Italian | 500,152 / 1,149,804 | 1,859 / 3,232 | 89,400 / 116,914 |
-| Spanish | 500,152 / 1,149,804 | 1,859 / 3,232 | 89,400 / 116,914 |
+| English | 578,472 / 1,150,368 | 2,029 / 3,232 | 91,820 / 117,022 |
+| French | 577,876 / 1,149,804 | 2,028 / 3,232 | 91,712 / 116,914 |
+| German | 577,804 / 1,149,388 | 2,027 / 3,231 | 91,708 / 116,910 |
+| Italian | 577,876 / 1,149,804 | 2,028 / 3,232 | 91,712 / 116,914 |
+| Spanish | 577,876 / 1,149,804 | 2,028 / 3,232 | 91,712 / 116,914 |
 
 The code scope retains the published denominator, including five inherited
 `OBJ_SCEN.BNR` functions (3,032 bytes) that have no confirmed SF3 runtime.
-The linked totals include 46 packed functions (8,828 bytes) and 448 bytes
+The linked totals include 60 packed functions (13,848 bytes) and 448 bytes
 of initialized module data per build. The data scope excludes
 scripts and BSS but includes the 144 unrecovered camera bytes. Isolated
 matches, unlinked dependencies and alignment do not earn joint credit.
