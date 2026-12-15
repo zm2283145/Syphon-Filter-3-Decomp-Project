@@ -415,7 +415,9 @@ Each module counts once, regardless of repeated placements.
 The linker checks each file's hash, derives startup storage from that executable
 and links MAIN before its separate overlay banks. An isolated symbol address
 constrains an import; it cannot supply a missing definition. The PAL counter
-section sits at `CD_read_dma_mode + 0x8C`, shifting the video fields by 32 bytes.
+section sits at `CD_read_dma_mode + 0x8C`, shifting the later video and CDREAD
+fields by 32 bytes but leaving direct DMA mode references unchanged. GPU and CD
+code comes from original SDK members with relocations applied at PAL addresses.
 US address labels can name a PAL owner only at its exact exported start.
 SDK jump tables retain the source label names, but their targets move with
 the linked PAL routine. Localized text uses the accent and atlas tables
@@ -432,11 +434,11 @@ ByteMatch reports below.
 
 | Build | Linked code / scope (bytes) | Linked functions / scope | Linked initialized data / scope (bytes) |
 | --- | ---: | ---: | ---: |
-| English | 578,472 / 1,150,368 | 2,029 / 3,232 | 91,820 / 117,022 |
-| French | 577,876 / 1,149,804 | 2,028 / 3,232 | 91,712 / 116,914 |
-| German | 577,804 / 1,149,388 | 2,027 / 3,231 | 91,708 / 116,910 |
-| Italian | 577,876 / 1,149,804 | 2,028 / 3,232 | 91,712 / 116,914 |
-| Spanish | 577,876 / 1,149,804 | 2,028 / 3,232 | 91,712 / 116,914 |
+| English | 618,364 / 1,150,368 | 2,121 / 3,232 | 91,936 / 117,022 |
+| French | 617,768 / 1,149,804 | 2,120 / 3,232 | 91,828 / 116,914 |
+| German | 617,696 / 1,149,388 | 2,119 / 3,231 | 91,824 / 116,910 |
+| Italian | 617,768 / 1,149,804 | 2,120 / 3,232 | 91,828 / 116,914 |
+| Spanish | 617,768 / 1,149,804 | 2,120 / 3,232 | 91,828 / 116,914 |
 
 The code scope retains the published denominator, including five inherited
 `OBJ_SCEN.BNR` functions (3,032 bytes) that have no confirmed SF3 runtime.

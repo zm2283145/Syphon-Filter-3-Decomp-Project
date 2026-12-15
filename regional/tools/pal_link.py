@@ -11,6 +11,7 @@ import match_regional as mr
 import match_regional_overlays as overlays
 import report_regional as report
 import combined_link as joint
+from data_progress import sdk_range
 import link_bnr
 import match_overlay_data
 import pal_main
@@ -232,10 +233,26 @@ def data_inputs(version, raw):
             yield row["file"], obj
 
 
+def bios_prefix(version, raw, module, addresses):
+    regional_sdk.place_module(version, module)
+    obj = regional_sdk.original_object(module, regional_sdk.library_dir())
+    module["external_bindings"] = {name: hex(addresses[name]) for name in obj.xrefs.values()}
+    regional_sdk.verify_object(module, obj, raw[2048:])
+    pins, _, units = pal_main.plan(version)
+    owners = {u["symbol"]: dict(u, address=hex(u["address"]),
+                                linker_symbols=pins["symbols"].get(u["source_path"], {})) for u in units}
+    low, _ = sdk_range()
+    joint.main_sdk_private.verify_cd_bios(module, obj, raw[2048:], owners,
+                                          code_range=(regional_sdk.sdk_address(version, low),
+                                                      int(version["code_end_exclusive"], 16)))
+    text = obj.sections[61442]
+    return text.data[:1380], [p for p in text.patches if p[0] < 1380], obj.xrefs, obj.xdefs
+
+
 def sdk_inputs(version, raw, runtime, objects, routines, counter):
     rows = regional_sdk.rows(version)
-    original = {r["symbol"]: int(r["address"], 16) for r in joint.match_sdk.load_manifest()["functions"]
-                if r.get("symbol") in joint.SDK_LABELS}
+    manifest = joint.match_sdk.load_manifest()
+    original = {r["name"]: int(r["address"], 16) for r in manifest["functions"]}
     approved = json.loads((mr.ROOT / "config/sdk_link_exports.json").read_text())["symbols"]
     tags = joint.sdk_tags.verify(raw, rows, tags=regional_sdk.tags(version), routines=routines)
     signatures = {r["sdk_tag"]: dict(r, kind="data") for r in regional_sdk.tag_rows(version)}
@@ -246,11 +263,29 @@ def sdk_inputs(version, raw, runtime, objects, routines, counter):
     offset = addresses["CD_read_dma_mode"] + 0x8C - int(version["load_address"], 16) + 2048
     if len(counter) != 32 or raw[offset:offset+32] != counter or raw.count(counter) != 1:
         raise ValueError("Unexpected PAL COUNTER storage")
+    output = joint.BUILD / version["build"] / "sdk"
+    output.mkdir(parents=True, exist_ok=True)
+    lib = Path(os.environ["SF_PSYQ_LIB"])
+    keys = {(r["name"], int(r["address"], 16)): r["name"] for r in rows}
+    modules, _ = joint.main_sdk_private.validate_private_modules(manifest)
+    cdread = modules["LIBCD.LIB", "CDREAD"]
+    regional_sdk.place_module(version, cdread)
+    gpu, _, _ = joint.gpu_input(rows, keys, addresses, raw, lib, output=output,
+                                start=addresses["ResetGraph"])
+    cd, _, _ = joint.cdread_input(rows, keys, addresses, raw, lib, output=output,
+                                  start=addresses["CDREAD.text+0x0"], pal_module=cdread)
+    yield from gpu
+    yield from cd
+    addresses["BIOS_text_0000"] = addresses["BIOS.text+0x0"]
     for row in rows:
-        if "object_text_offset" in row or "module" not in row:
+        if row["name"] == "BIOS_text_0000":
+            row = dict(row, symbol=row["name"])
+            routine = bios_prefix(version, raw, modules[joint.main_sdk_private.CD_BIOS], addresses)
+        elif "object_text_offset" in row or "module" not in row:
             continue
+        else:
+            routine = routines[row["library"], row["module"], row["symbol"]]
         name = row["symbol"]
-        routine = routines[row["library"], row["module"], name]
         start = int(row["address"], 16)
         if name in approved:
             payload, relocs = joint.sdk_payload(row, routine), []
@@ -261,9 +296,9 @@ def sdk_inputs(version, raw, runtime, objects, routines, counter):
         required = {symbol for _, _, symbol in relocs if symbol != name}
         if not required <= addresses.keys():
             continue
-        path = joint.BUILD / version["build"] / "sdk" / f"{start:X}.o"
+        path = output / f"{start:X}.o"
         # The source tables retain US label spellings, not US placements.
-        labels = [(f"L_{original[name] + offset:X}", offset) for offset in joint.SDK_LABELS.get(name, ())]
+        labels = [(f"L_{original[row['name']] + offset:X}", offset) for offset in joint.SDK_LABELS.get(name, ())]
         signature = tags.get(name, b"")
         joint.write_sdk_member(path, name, payload, relocs, labels, signature)
         units = [signatures[name]] if signature else []

@@ -60,7 +60,7 @@ def validate_private_modules(manifest):
     return modules, grouped
 
 
-def verify_cd_bios(module, obj, image, data):
+def verify_cd_bios(module, obj, image, data, *, code_range=None):
     import match_overlay_sdk as sdk
     from data_progress import sdk_range
 
@@ -90,7 +90,7 @@ def verify_cd_bios(module, obj, image, data):
             + table["offset"] or owner["size"] != 4 * table["count"]):
         raise ValueError("LIBCD switch differs from the registered table")
     switch = sdk.verify_callback_switch(obj, module, image, text, table)
-    low, high = sdk_range()
+    low, high = sdk_range() if code_range is None else code_range
     sdk.verify_paired_cfg(obj, text, module, image, 0, 1380, sdk.target_offset(module, 0),
                           low - base, high - base, signed=True, switch=switch)
 

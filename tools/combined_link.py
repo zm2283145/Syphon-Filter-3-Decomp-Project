@@ -2004,7 +2004,8 @@ def translate_patches(name, library, module, routine, text, tables, calls, *, pa
                             or (table in SDK_STORAGE.get((library, module), ())
                                 and defs.get(expr[1]) == (table, 61446, None))))
                            or (expr[0] == "secbase" and (table, expr[1], 0) in defs.values())]
-            if pal_counter and symbol == "CD_read_dma_mode" and module in ("VMODE", "CDREAD", "ISO9660"):
+            if (pal_counter and symbol == "CD_read_dma_mode" and addend >= 140
+                    and module in ("VMODE", "CDREAD", "ISO9660")):
                 addend += 32
             if kind == 0x52:
                 if pending is not None:
@@ -2282,8 +2283,7 @@ def cdread_offset(offset):
     raise ValueError("Reference to omitted CDREAD text")
 
 
-def cdread_input(matches, keys, addresses, image, root):
-    start = 0x800F9DD8
+def cdread_input(matches, keys, addresses, image, root, *, start=0x800F9DD8, output=None, pal_module=None):
     rows = sorted((r for r in matches if r.get("library") == "LIBCD.LIB" and r.get("module") == "CDREAD"),
                   key=lambda r: int(r["address"], 16))
     entries, units = [], []
@@ -2302,7 +2302,7 @@ def cdread_input(matches, keys, addresses, image, root):
         return [], exports, {u["name"] for u in units}
     manifest = json.loads((ROOT / "config/sdk_functions.json").read_text())
     modules, _ = main_sdk_private.validate_private_modules(manifest)
-    module = dict(modules["LIBCD.LIB", "CDREAD"])
+    module = dict(modules["LIBCD.LIB", "CDREAD"]) if pal_module is None else pal_module
     obj = match_overlay_sdk.original_object(module, root)
     refs = {i: module["data_aliases"].get(name, name) for i, name in obj.xrefs.items()}
     module["external_bindings"] = {name: hex(addresses[refs[i]]) for i, name in obj.xrefs.items()}
@@ -2315,8 +2315,8 @@ def cdread_input(matches, keys, addresses, image, root):
         raise ValueError("Unexpected CDREAD exports or relocation count")
     routine = text.data[:1376] + text.data[1792:2464], patches, refs, obj.xdefs
     code, relocs = translate_patches(entries[0][0], "LIBCD.LIB", "CDREAD", routine,
-                                    (61442, 0), CDREAD_DATA, CDREAD_CALLS)
-    path = BUILD / "sdk" / "cdread.o"
+                                    (61442, 0), CDREAD_DATA, CDREAD_CALLS, pal_counter=pal_module is not None)
+    path = (output or BUILD / "sdk") / "cdread.o"
     write_text_elf(path, code, 0, functions=entries, relocatable=True, relocations=relocs)
     imports = {n: addresses[n] for n in CDREAD_DATA | CDREAD_CALLS}
     return [Object(path, ".text", start, len(code), units, exports, imports)], {}, set()
@@ -2359,8 +2359,7 @@ def gpu_field(expr, offset, defs):
     raise ValueError("Unsupported GPU storage reference")
 
 
-def gpu_input(matches, keys, addresses, image, root):
-    start = 0x800F3E8C
+def gpu_input(matches, keys, addresses, image, root, *, start=0x800F3E8C, output=None):
     rows = sorted((r for r in matches if r.get("library") == "LIBGPU.LIB" and r.get("module") == "SYS"),
                   key=lambda r: int(r["address"], 16))
     entries, units, cursor = [], [], 0
@@ -2373,7 +2372,7 @@ def gpu_input(matches, keys, addresses, image, root):
         cursor += row["size"]
     if len(entries) != 17 or cursor != sum(b - a for a, b in GPU_RANGES) or entries[0][0] != "ResetGraph":
         raise ValueError("Incorrect GPU coverage")
-    labels = [(f"L_{start + gpu_offset(off):X}", gpu_offset(off)) for off in GPU_CALLBACKS]
+    labels = [(f"L_{0x800F3E8C + gpu_offset(off):X}", gpu_offset(off)) for off in GPU_CALLBACKS]
     exports = {name: start + off for name, off, _ in entries}
     exports.update({name: start + off for name, off in labels})
     if image is None:
@@ -2404,7 +2403,7 @@ def gpu_input(matches, keys, addresses, image, root):
         raise ValueError("Unexpected GPU relocation count")
     routine = raw, patches, obj.xrefs, obj.xdefs
     code, relocs = translate_patches("ResetGraph", "LIBGPU.LIB", "SYS", routine, (61442, 0), GPU_DATA, GPU_CALLS)
-    path = BUILD / "sdk" / "gpu.o"
+    path = (output or BUILD / "sdk") / "gpu.o"
     write_text_elf(path, code, 0, functions=entries, relocatable=True, relocations=relocs, labels=labels)
     imports = {n: addresses[n] for n in GPU_DATA | GPU_CALLS}
     return [Object(path, ".text", start, cursor, units, exports, imports)], {}, set()

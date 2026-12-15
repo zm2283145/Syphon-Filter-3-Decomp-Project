@@ -99,6 +99,12 @@ class RegionalLink(unittest.TestCase):
                                     skips, [])
 
     def test_counter_relocation_moves_only_later_fields(self):
+        for expr, expected in ((("sym", 1), 0), (("secbase", 61443), 188)):
+            patches = [(0, 0x52, expr), (4, 0x54, expr)]
+            code, _ = pal.joint.translate_patches(
+                "CdRead", "LIBCD.LIB", "CDREAD", (bytes(8), patches, {1: "CD_read_dma_mode"}, {}),
+                (61442, 0), {"CD_read_dma_mode"}, set(), pal_counter=True)
+            self.assertEqual(int.from_bytes(code[4:], "little"), expected)
         for pal_counter, expected in ((False, 140), (True, 172)):
             patches = [(0, 0x52, ("secbase", 61443)), (4, 0x54, ("secbase", 61443))]
             code, relocs = pal.joint.translate_patches(

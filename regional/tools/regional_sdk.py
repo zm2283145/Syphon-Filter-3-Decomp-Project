@@ -35,6 +35,15 @@ def data_address(b, a):
     return a + int(b["code_end_exclusive"], 16) - 0x8010B510 - (80 if b["build"] != "pal-e" else 0)
 
 
+def place_module(b, module):
+    for mapping in module["text_placements"]:
+        offset = int(mapping["target_file_offset"], 16)
+        mapping["target_file_offset"] = hex(sdk_address(b, LOAD + offset) - LOAD)
+    for mapping in module["section_bindings"].values():
+        offset = int(mapping["target_file_offset"], 16)
+        mapping["target_file_offset"] = hex(data_address(b, LOAD + offset) - LOAD)
+
+
 def rows(b, retail=None):
     manifest = sdk.load_manifest()
     result = []
@@ -88,12 +97,7 @@ def verify(b, retail=None, *, record=False):
     for module in sdk.load_manifest()["private_modules"]:
         key = module["module"]
         obj = original_object(module, library_dir() if key == "BIOS" else lib)
-        for mapping in module["text_placements"]:
-            offset = int(mapping["target_file_offset"], 16)
-            mapping["target_file_offset"] = hex(sdk_address(b, LOAD + offset) - LOAD)
-        for mapping in module["section_bindings"].values():
-            offset = int(mapping["target_file_offset"], 16)
-            mapping["target_file_offset"] = hex(data_address(b, LOAD + offset) - LOAD)
+        place_module(b, module)
         bindings = {}
         for name in obj.xrefs.values():
             alias = module.get("data_aliases", {}).get(name, name)
