@@ -218,39 +218,8 @@ def validate_report(report, expected_total):
 
 
 def native_report(report):
-    """Keep every native unit, including unlinked ones, after full report validation."""
-    from level_scripts import script_units
-
-    scripts = {row["name"]: row["size"] for row in script_units()}
-    units = []
-    for unit in report["units"]:
-        tags = unit["metadata"]["progress_categories"]
-        if "level_script" not in tags:
-            units.append(unit)
-            continue
-        if (tags != ["level_script"] or unit["metadata"].get("complete")
-                or int(unit["measures"].get("total_code", 0))
-                or scripts.pop(unit["name"], None) != int(unit["measures"]["total_data"])):
-            raise ValueError(f"Invalid interpreted unit: {unit['name']}")
-    if scripts:
-        raise ValueError("Incomplete script inventory")
-
-    def data_bytes(field):
-        return sum(int(u["measures"].get(field, 0)) for u in units)
-
-    measures = dict(report["measures"])
-    total = data_bytes("total_data")
-    matched = data_bytes("matched_data")
-    linked = sum(int(u["measures"].get("total_data", 0))
-                 for u in units if u["metadata"].get("complete"))
-    if (not total or linked != int(measures["complete_data"])
-            or data_bytes("total_code") != int(measures["total_code"])
-            or sum(bool(u["metadata"].get("complete")) for u in units) != measures["complete_units"]):
-        raise ValueError("Native report would change link credit or code scope")
-    measures.update(total_units=len(units), total_data=str(total), matched_data=str(matched),
-                    matched_data_percent=100 * matched / total, complete_data_percent=100 * linked / total)
-    categories = [c for c in report["categories"] if c["id"] != "level_script"]
-    return dict(report, measures=measures, units=units, categories=categories)
+    from native_views import native
+    return native(report)
 
 
 def prepare(config):

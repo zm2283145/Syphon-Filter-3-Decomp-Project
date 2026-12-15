@@ -151,10 +151,30 @@ jobs:
       - name: Verify the regional objdiff report
         id: bytematch
         run: python regional/tools/report_regional.py --verify --version ${{ matrix.version }}
+      - name: Check joint proof and stage native, module and retail views
+        id: views
+        run: |
+          version="${{ matrix.version }}"
+          python regional/tools/native_reports.py --version "$version"
+          echo "serial=${version%_MAIN}" >> "$GITHUB_OUTPUT"
       - name: Upload objdiff report for ByteMatch
         if: steps.bytematch.outputs.ready == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.version }}_report
-          path: local/build/bytematch/${{ matrix.version }}/report.json
+          path: local/build/bytematch/${{ matrix.version }}/native/report.json
+          if-no-files-found: error
+      - name: Upload full regional retail inventory
+        if: steps.bytematch.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.views.outputs.serial }}_RETAIL_report
+          path: local/build/bytematch/${{ matrix.version }}/retail/report.json
+          if-no-files-found: error
+      - name: Upload regional native coverage grouped by source file
+        if: steps.bytematch.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.views.outputs.serial }}_MODULES_report
+          path: local/build/bytematch/${{ matrix.version }}/modules/report.json
           if-no-files-found: error

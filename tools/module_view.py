@@ -28,7 +28,7 @@ def module_measures(units):
     return out
 
 
-def module_functions(units, overlays, layout):
+def module_functions(units, overlays, layout, addresses):
     # ByteMatch selects a function by name and virtual address. Shared bank
     # sources can contain the same function twice, each at object offset zero.
     names = Counter(f["name"] for u in units for f in u.get("functions", []))
@@ -36,10 +36,15 @@ def module_functions(units, overlays, layout):
     for unit in units:
         for f in unit.get("functions", []):
             if names[f["name"]] > 1:
-                row = overlays[unit["name"]]
-                offset, = [start for name, start, size in row["symbols"]
-                           if name == f["name"] and size == int(f["size"])]
-                address = int(layout[row["file"]]["load_address"], 16) + row["offset"] + offset
+                if addresses is not None:
+                    if len(unit["functions"]) != 1:
+                        raise ValueError("Ambiguous regional function placement")
+                    address = addresses[unit["name"]]
+                else:
+                    row = overlays[unit["name"]]
+                    offset, = [start for name, start, size in row["symbols"]
+                               if name == f["name"] and size == int(f["size"])]
+                    address = int(layout[row["file"]]["load_address"], 16) + row["offset"] + offset
                 f = dict(f, metadata=dict(f.get("metadata", {}), virtual_address=str(address)))
             result.append(f)
     if len({(f["name"], f.get("metadata", {}).get("virtual_address")) for f in result}) != len(result):
@@ -47,12 +52,12 @@ def module_functions(units, overlays, layout):
     return result
 
 
-def module_report(native):
+def module_report(native, *, addresses=None):
     groups = defaultdict(list)
     for unit in native["units"]:
         path = unit["metadata"].get("source_path", "")
         # SDK manifests and tool paths are evidence, not shared game source.
-        source = (path.startswith("src/") and path.endswith((".c", ".s"))
+        source = (path.startswith(("src/", "regional/src/")) and path.endswith((".c", ".s"))
                   and ".." not in path.split("/") and (ROOT / path).is_file())
         groups[path if source else unit["name"]].append(unit)
 
@@ -63,8 +68,8 @@ def module_report(native):
         tags = [set(u["metadata"]["progress_categories"]) for u in members]
         split.update(set.union(*tags) - set.intersection(*tags))
 
-    layout = json.loads(DATA_OBJECTS.read_bytes())["files"]
-    overlays = {r["name"]: r for r in expected_overlay_units()}
+    layout = json.loads(DATA_OBJECTS.read_bytes())["files"] if addresses is None else {}
+    overlays = {r["name"]: r for r in expected_overlay_units()} if addresses is None else {}
     modules = []
     for name, members in groups.items():
         first = members[0]["metadata"]
@@ -73,7 +78,7 @@ def module_report(native):
         modules.append(dict(name=name, measures=measures,
                             metadata=dict(first, progress_categories=tags, complete=bool(measures["complete_units"])),
                             sections=[s for u in members for s in u.get("sections", [])],
-                            functions=module_functions(members, overlays, layout)))
+                            functions=module_functions(members, overlays, layout, addresses)))
 
     def recount(original, rows):
         for key in ("total_code", "matched_code", "complete_code", "total_data", "matched_data",

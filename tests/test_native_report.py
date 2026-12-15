@@ -18,25 +18,28 @@ class NativeReportTests(unittest.TestCase):
         self.script = next(u for u in self.report["units"]
                            if "level_script" in u["metadata"]["progress_categories"])
 
-    def test_only_the_interpreter_inventory_is_separate(self):
+    def test_only_scripts_and_inherited_module_are_separate_in_us(self):
         raw = json.dumps(self.report)
         native = bytematch.native_report(self.report)
         self.assertEqual(json.dumps(self.report), raw)
         full = self.report["measures"]
         view = native["measures"]
-        self.assertEqual(view["total_units"], full["total_units"] - 19)
-        self.assertEqual(int(view["total_data"]), int(full["total_data"]) - 145916)
-        self.assertEqual(view["total_code"], full["total_code"])
+        self.assertEqual(view["total_units"], full["total_units"] - 25)
+        self.assertEqual(int(view["total_data"]), int(full["total_data"]) - 145916 - 1584)
+        self.assertEqual(int(view["total_code"]), int(full["total_code"]) - 3032)
+        self.assertEqual(view["total_functions"], full["total_functions"] - 5)
         self.assertEqual(view["complete_units"], full["complete_units"])
         self.assertNotIn("level_script", {c["id"] for c in native["categories"]})
         self.assertEqual(native["units"], [u for u in self.report["units"]
-                                           if "level_script" not in u["metadata"]["progress_categories"]])
+                                           if not {"level_script", "overlay_obj_scen"}.intersection(
+                                               u["metadata"]["progress_categories"])])
 
     def test_unlinked_native_data_stays_in_scope(self):
         before = bytematch.native_report(self.report)["measures"]
         unit = next(u for u in self.report["units"]
                     if u["metadata"].get("complete") and int(u["measures"].get("total_data", 0)))
         unit["metadata"]["complete"] = False
+        unit["measures"]["complete_data"] = "0"
         with self.assertRaises(ValueError):
             bytematch.native_report(self.report)
         full = self.report["measures"]
@@ -45,6 +48,36 @@ class NativeReportTests(unittest.TestCase):
         after = bytematch.native_report(self.report)["measures"]
         self.assertEqual(before["total_data"], after["total_data"])
         self.assertLess(after["complete_data_percent"], before["complete_data_percent"])
+
+    def test_pal_does_not_inherit_us_acceptance_or_link_credit(self):
+        from native_views import native
+        for v in json.loads((ROOT / "regional/versions.json").read_bytes())["versions"]:
+            path = ROOT / "regional/progress" / v["version"] / "report.json"
+            full = json.loads(path.read_bytes())
+            result = native(full, v["build"])
+            self.assertEqual(result["measures"]["complete_units"], 0)
+            self.assertEqual(len(result["units"]), len(full["units"]) - 26)
+            self.assertEqual(result["measures"]["total_functions"], full["measures"]["total_functions"] - 5)
+            self.assertIn("core/RELOC_OBJ_SCEN", {u["name"] for u in result["units"]})
+            opaque = next(u for u in full["units"] if u["name"].endswith("/unrecovered_camera_range"))
+            opaque["measures"]["matched_data"] = "144"
+            with self.assertRaisesRegex(ValueError, "retail-only"):
+                native(full, v["build"])
+
+    def test_joint_evidence_rejects_missing_or_swapped_units(self):
+        sys.path.insert(0, str(ROOT / "regional/tools"))
+        from native_reports import check_joint
+        a = dict(file="MAIN", kind="code", size=16, sha256="a", address="0x100")
+        expected = {"core/a": a, "core/b": dict(a, address="0x110")}
+        proof = dict(version="test", totals=dict(code=32, functions=2, data=0),
+                     units={"core/a": a})
+        with self.assertRaisesRegex(ValueError, "inventory"):
+            check_joint(proof, "test", expected)
+        proof["units"]["core/b"] = proof["units"]["core/a"]
+        with self.assertRaisesRegex(ValueError, "placement"):
+            check_joint(proof, "test", expected)
+        proof["units"]["core/b"] = dict(expected["core/b"])
+        self.assertEqual(check_joint(proof, "test", expected), expected)
 
     def test_rejects_script_credit_or_missing_script(self):
         self.script["metadata"]["complete"] = True

@@ -3,7 +3,7 @@
 > **CI status (2026-12-13, owner decision):** the regional jobs in `.github/workflows/bytematch.yml` run only on
 > manual `workflow_dispatch`. Push and pull-request runs skip them so work can focus on the US version. To re-enable, remove the `if:` line on the `regional` job.
 
-The PAL reports include MAIN code and data, overlay code and
+The PAL RETAIL reports include MAIN code and data, overlay code and
 data, and all 19 scripts in each language. Each release has its own category
 totals. See [Current status](#current-status) for the measured byte counts.
 
@@ -141,7 +141,7 @@ The inventory uses the US convention of offset zero through the last `JR RA`
 and its delay slot. A PAL scope is recorded only when the return and delay slot
 end at the established US boundary; otherwise it is `unknown`. These are raw
 byte differences, which may include address relocations, not a count of changed
-instructions or proof of different behavior. The canonical PAL ByteMatch reports
+instructions or proof of different behavior. The PAL RETAIL reports
 include 73,008 BNR code bytes per build under `bnr_code` and in
 `overlay_code`. The suffix and unknown scopes are excluded from the denominator;
 unknown scopes are listed in each regional `build.json` (none in these builds).
@@ -348,8 +348,8 @@ python regional\tools\report_regional.py --verify
 Keep the regional sources, ledgers, manifests and report files together.
 The regional job rebuilds C, assembly and scripts without discs and checks
 the recorded fingerprints for private archive objects. It
-checks the report totals and provenance, then uploads one
-`<VERSION>_report` artifact per version. The job is `continue-on-error` so it
+checks the report totals and provenance, then stages MAIN, MODULES and RETAIL
+artifacts for each release. The job is `continue-on-error` so it
 never blocks the US report.
 
 ## PAL executable differences
@@ -483,8 +483,17 @@ gap between them nor the compiler's trailing padding counts. Localized
 `TextInitialize` reads the last 16 bytes of `palAtlasParams` rather than
 using the separate English camera declaration.
 `local/build/regional/<VERSION>/joint.json` lists the linked units, addresses,
-sizes and hashes. This private measurement is separate from the isolated
-ByteMatch reports below.
+sizes and hashes. After building BNR, run `python regional/tools/native_reports.py
+--version SCES_036.97_MAIN --analysis-root DIR --disc-root DISCS` for each
+version to rebuild the private link and record `joint-proof.json`. The command
+compares every eligible name, bank, address or relative offset, size, kind and
+hash. Without the two private roots, CI checks the recorded digest against the
+source, linker, report and reconstructed inventory. It does not relink private SDK
+members. The original isolated reports remain the matching baseline.
+
+MAIN and MODULES count the same eligible placements. RETAIL preserves the 19
+interpreted scripts, inherited scenery and unmatched 144-byte camera range
+without link credit. The US opaque exception does not apply to these bytes.
 
 | Build | Linked code / scope (bytes) | Linked functions / scope | Linked initialized data / scope (bytes) |
 | --- | ---: | ---: | ---: |

@@ -2,8 +2,8 @@
 
 **100% of the tracked US PlayStation code matches the original game.**
 That covers 3,227 function placements in the main executable and overlays
-(modules the game loads as needed). **Linking is underway. The project
-does not yet produce a bootable game.**
+(modules the game loads as needed). **All eligible native units link in
+the US and five PAL builds. This is not a bootable game.**
 
 [![US code matched](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project.svg?version=SCUS_946.40_MAIN&label=US%20code%20matched&measure=matched_code_percent)][progress]
 [![US native data matched](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project.svg?version=SCUS_946.40_MAIN&label=US%20native%20data%20matched&measure=matched_data_percent)][progress]
@@ -20,13 +20,14 @@ does not yet produce a bootable game.**
   its dependencies at the original addresses. Linked bytes are part of the
   matched total, not extra credit.
 
-The default report covers native code and data. All 117,014 native data
-bytes match (100%), including 144 bytes of
+The default US report covers 3,222 eligible functions (1,147,004 code bytes)
+and 115,430 initialized data bytes, including 144 bytes of
 [accepted opaque storage](docs/DATA.md#opaque-us-read-only-span).
-The combined build links 115,430 native data bytes (98.65%) and
-1,147,004 code bytes (99.74%). The
-[full retail view](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project/SCUS_946.40_RETAIL) also tracks
-19 interpreted scripts. All 145,916 script bytes assemble exactly.
+All 4,655 units link. Including the inherited `OBJ_SCEN` file, the link
+covers 99.74% of tracked code and 98.65% of 117,014 native data bytes.
+The [full retail view](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project/SCUS_946.40_RETAIL)
+keeps that file and all 19 interpreted scripts (145,916 exact bytes).
+Each PAL retail view also keeps 144 unmatched bytes without link credit.
 
 The **By source file** view groups native units into larger tiles. It
 counts linked bytes even in a partly linked file, but counts the file as

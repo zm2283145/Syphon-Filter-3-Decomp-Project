@@ -4,15 +4,15 @@ The [SF3 project](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project
 tracks the USA retail build as `SCUS_946.40_MAIN`. The [generated retail report](../config/progress/SCUS_946.40_MAIN/report.json)
 contains current code and data totals for the executable and each overlay.
 
-The default US view includes all native code and data. CI checks the full
-report first. It compares the script inventory with the FOG manifest and
-excludes only those 19 bytecode files from the native upload. The
+The default US view includes every eligible native unit. CI checks the full
+report first, then separates the 19 interpreted scripts and six inherited
+`OBJ_SCEN` units by name and extent, not by completion status. The
 [full retail view](https://bytematch.dev/zm2283145/Syphon-Filter-3-Decomp-Project/SCUS_946.40_RETAIL) retains all 4,680 units.
 Both views describe the same build. Never add their totals. The data
-denominator for linking changes from 262,930 to 117,014 bytes. Each view
+denominator for linking changes from 262,930 to 115,430 bytes. Each view
 contains the same 115,430 linked data bytes and 4,655 linked units.
 The 144 [accepted opaque bytes](DATA.md#opaque-us-read-only-span) also
-link in a file-backed MAIN section. Both reports count the inherited
+link in a file-backed MAIN section. Only RETAIL counts the inherited
 `OBJ_SCEN` module once for matching (3,032 code and 1,584 data bytes).
 These six units are the only outstanding native links. Two direct calls
 in the inherited code target `0x800DB0A0` and `0x800DB100`, both inside
@@ -1018,8 +1018,8 @@ The 39 overlay objects reproduce all 23,350 scoped data bytes.
 On pushes and pull requests, `.github/workflows/bytematch.yml` rebuilds the
 main, standalone and module-separated FOG overlay C routines, checks report provenance, and runs
 `python tools/matching.py --verify` against the rebuilt exact matches.
-Only then does CI upload the two metadata artifacts
-`SCUS_946.40_MAIN_report` and `SCUS_946.40_RETAIL_report`. The workflow includes no game data or upload
+Only then does CI upload `SCUS_946.40_MAIN_report`, `SCUS_946.40_MODULES_report`
+and `SCUS_946.40_RETAIL_report`. The workflow includes no game data or upload
 token. ByteMatch accepts history from successful default-branch push runs.
 
 The artifact format and push-run behavior follow the
