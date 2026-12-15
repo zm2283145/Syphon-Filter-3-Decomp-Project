@@ -332,6 +332,10 @@ RUNTIME = {
     "Sf3CameraBuffer0": (0x8012B5A0, 0x230),
     "Sf3CameraBuffer1": (0x8012B7D0, 0x1950),
     "gCameraOriginalMatrices": (0x8012D120, 2 * 32),
+    # INIT +0xC4B8 writes thirteen 32-byte move packets and thirteen
+    # 8-byte source rectangles. Both MAIN scrim loops reuse the same packets.
+    "mPMI": (0x8012D1C0, 13 * 32),
+    "D_8012D360": (0x8012D360, 13 * 8),
     "levelHmdBlocks": (0x8012D3C8, (165 + 20) * 4),
     **standalone_link_bindings.MAIN_MP_RUNTIME,
     "gPlayerInfo": (0x8012D79C, 0x594),
@@ -452,6 +456,9 @@ RUNTIME = {
     "ssEventStack": (0x80140480, 10 * 2),
     "ssScriptArray": (0x80140830, 64 * 4),
     "ssScriptStack": (0x80140930, 10 * 4),
+    # INIT +0xEA60 produces both four-element clip limits read at 0x800C1A58.
+    "lensFlareLimitX": (0x801411C0, 4 * 4),
+    "lensFlareLimitY": (0x801411D0, 4 * 4),
     "GsWSMATRIX_ORG": (0x801413F0, 32),
     "GsIDMATRIX": (0x80141410, 32),
     "GsIDMATRIX2": (0x80141430, 32),
@@ -649,6 +656,11 @@ ALIASES = {
     "sf_sys_alt_flag_80121B78": "titleFlagA_80121B78",
     "sf3_hog_store_cd_footer": "titleFlagA_80121B78",
     "sf_level_bits_801223FC": "gLevelIsGabe",
+    "D_8012D1C0": "mPMI",
+    "D_8012E2C4": "gSysInfo",
+    "D_801411C0": "lensFlareLimitX",
+    "D_801411D0": "lensFlareLimitY",
+    "func_80102FD4": "SetGeomScreen",
     "sf_level_index_8012E2C4": "gSysInfo",
     "sf3SniperScopeAltFlag": "gSysInfo",
     "gExeTickFar": "gExeTick",
